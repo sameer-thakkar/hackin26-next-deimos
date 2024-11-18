@@ -11,11 +11,8 @@ import {
 } from 'Containers/mobile/customFields.style';
 
 import Conditional from 'Components/common/conditional';
-
-import {
-	RadioButtonSelected,
-	RadioButtonUnselected,
-} from 'Assets/svg/bookingPage';
+import { TAvailablePaymentMethod } from 'Components/common/multiPaymentMethodSelection';
+import { RadioButton } from 'Components/common/radioButton';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
@@ -58,11 +55,16 @@ const RadioButtonWrapper = styled.div`
 
 	svg {
 		height: 1.25rem;
-		align-self: center;
+		align-self: flex-start;
 		display: inline;
 	}
 
 	.label-container {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.title-icon-container {
 		display: flex;
 		gap: 6px;
 		align-items: center;
@@ -76,35 +78,38 @@ const RadioButtonWrapper = styled.div`
 const PaymentContent = styled.div<{
 	$isLastCard: boolean;
 	$hasOnlySinglePaymentMethod: boolean;
+	$decreaseOpacity?: boolean;
 }>`
 	padding: 1.5rem 0;
 	border-bottom: 1px solid ${colors.GREY.G7};
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
+	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 
 	${({ $hasOnlySinglePaymentMethod }) =>
 		$hasOnlySinglePaymentMethod && 'padding-top: 0.75rem'};
 	${({ $isLastCard }) => $isLastCard && 'border-bottom: initial'};
 `;
 
-export const MultiPaymentMethodSelection = ({
+const MobileMultiPaymentMethodSelection = ({
 	availablePaymentMethods,
 	selectedPaymentMethod,
 	onPaymentMethodSelected,
 	customFieldsSection,
 	renderCardDetails,
 	supportedPaymentMethods,
+	minimumEligibleAmountUSD,
+	isMobile,
 }: {
-	availablePaymentMethods?: Array<{
-		Icon: ReactElement;
-		paymentMethod: string;
-	}>;
+	availablePaymentMethods?: TAvailablePaymentMethod[];
 	supportedPaymentMethods?: Array<any>;
 	selectedPaymentMethod?: string;
 	onPaymentMethodSelected: (...arg: any) => void;
 	customFieldsSection?: ReactElement;
 	renderCardDetails: any;
+	minimumEligibleAmountUSD?: number;
+	isMobile?: boolean;
 }) => {
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -146,7 +151,13 @@ export const MultiPaymentMethodSelection = ({
 			<PaymentMethodContainer>
 				{availablePaymentMethods?.map(
 					(
-						{ Icon, value: paymentMethod, subtext }: any,
+						{
+							Icon,
+							value: paymentMethod,
+							subtext,
+							decreaseOpacity,
+							disabledRadioButton,
+						}: TAvailablePaymentMethod,
 						index: number,
 					) => {
 						const isSelected =
@@ -154,7 +165,7 @@ export const MultiPaymentMethodSelection = ({
 
 						return (
 							<PaymentContent
-								key={paymentMethod}
+								key={paymentMethod + index}
 								onClick={(
 									e: React.MouseEvent<
 										HTMLDivElement,
@@ -165,6 +176,7 @@ export const MultiPaymentMethodSelection = ({
 										e,
 										index,
 										paymentMethod,
+										decreaseOpacity && disabledRadioButton,
 									)
 								}
 								onKeyDown={e =>
@@ -173,6 +185,7 @@ export const MultiPaymentMethodSelection = ({
 										onPaymentMethodSelected,
 										index,
 										paymentMethod,
+										decreaseOpacity && disabledRadioButton,
 									)
 								}
 								$hasOnlySinglePaymentMethod={
@@ -184,6 +197,7 @@ export const MultiPaymentMethodSelection = ({
 								}
 								tabIndex={0}
 								role='button'
+								$decreaseOpacity={decreaseOpacity}
 							>
 								<Conditional if={!hasOnlySinglePaymentMethod}>
 									<RadioButtonWrapper
@@ -191,26 +205,29 @@ export const MultiPaymentMethodSelection = ({
 										aria-checked={isSelected}
 										role='radio'
 									>
-										{isSelected ? (
-											<RadioButtonSelected
-												aria-label={`selected - ${paymentMethod}`}
-											/>
-										) : (
-											<RadioButtonUnselected
-												aria-label={`unselected - ${paymentMethod}`}
-											/>
-										)}
+										<RadioButton
+											paymentMethod={paymentMethod}
+											disabled={disabledRadioButton}
+											isSelected={isSelected}
+										/>
 										<div className='label-container'>
-											<HeadingXS>
-												{getPaymentMethodDisplayName(
-													supportedPaymentMethods,
-													paymentMethod,
-												)}
-											</HeadingXS>
+											<div className='title-icon-container'>
+												<HeadingXS>
+													{getPaymentMethodDisplayName(
+														supportedPaymentMethods,
+														paymentMethod,
+													)}
+												</HeadingXS>
+												<Icon />
+											</div>
 											<Conditional if={subtext}>
-												<HeadingXS>{subtext}</HeadingXS>
+												{typeof subtext === 'function'
+													? subtext({
+															isMobile,
+															amount: minimumEligibleAmountUSD,
+													  })
+													: subtext}
 											</Conditional>
-											<Icon />
 										</div>
 									</RadioButtonWrapper>
 								</Conditional>
@@ -235,3 +252,5 @@ export const MultiPaymentMethodSelection = ({
 		</PaymentLayout>
 	);
 };
+
+export default MobileMultiPaymentMethodSelection;

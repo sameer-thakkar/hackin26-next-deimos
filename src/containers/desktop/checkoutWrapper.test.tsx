@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import { act, screen } from '@testing-library/react';
+import { act, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
@@ -25,9 +25,25 @@ jest.mock(
 	},
 );
 
+const initialState = cloneDeep({
+	...initialStateForSelect,
+	paymentGatewayStore: { supportedPaymentMethods },
+});
+
+const renderCheckoutPage = (initialState: any) =>
+	renderWithEnv(<CheckoutWrapper />, {
+		initialState: initialState,
+		initialRoute: {
+			pathname: '/book/[id]/[...slug]',
+			query: {
+				id: '9379',
+				slug: ['checkout'],
+			},
+		},
+	});
+
 describe('Desktop >> Checkout Screen', () => {
 	it('should render the component successfully', async () => {
-		const initialState = cloneDeep(initialStateForSelect);
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
 
@@ -88,7 +104,7 @@ describe('Desktop >> Checkout Screen', () => {
 		expect(adultIncrement).toBeEnabled();
 		expect(childIncrement).toBeEnabled();
 		expect(infantIncrement).toBeEnabled();
-		expect(screen.getByText('€640.33')).toBeInTheDocument(); // 1 selected Adult
+		expect(screen.getByText('$640.33')).toBeInTheDocument(); // 1 selected Adult
 
 		await act(async () => {
 			await userEvent.click(adultIncrement);
@@ -97,25 +113,21 @@ describe('Desktop >> Checkout Screen', () => {
 		});
 
 		expect(screen.getAllByText('2')).toBeTruthy();
-		expect(screen.getByText('€1,280.66')).toBeInTheDocument(); // 2 selected Adult
-		expect(screen.getByText('€1,043.50')).toBeInTheDocument(); // 2 selected Child
+		expect(screen.getByText('$1,280.66')).toBeInTheDocument(); // 2 selected Adult
+		expect(screen.getByText('$1,043.50')).toBeInTheDocument(); // 2 selected Child
 
 		await act(async () => {
 			await userEvent.click(adultDecrement);
 			await userEvent.click(childDecrement);
 		});
 
-		expect(screen.getByText('€640.33')).toBeInTheDocument(); // 1 selected Adult
-		expect(screen.getByText('€521.75')).toBeInTheDocument(); // 1 selected Child
-		expect(screen.queryByText('€1,280.66')).not.toBeInTheDocument();
-		expect(screen.queryByText('€1,043.50')).not.toBeInTheDocument();
+		expect(screen.getByText('$640.33')).toBeInTheDocument(); // 1 selected Adult
+		expect(screen.getByText('$521.75')).toBeInTheDocument(); // 1 selected Child
+		expect(screen.queryByText('$1,280.66')).not.toBeInTheDocument();
+		expect(screen.queryByText('$1,043.50')).not.toBeInTheDocument();
 	});
 
 	it('should successfully try to create a booking', async () => {
-		const initialState = cloneDeep({
-			...initialStateForSelect,
-			paymentGatewayStore: { supportedPaymentMethods },
-		});
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
 		initialState.bookings[9379].userFields[0][0].value = 'Manas Kumar';
@@ -146,16 +158,7 @@ describe('Desktop >> Checkout Screen', () => {
 			response: {},
 		});
 
-		const { container, store } = renderWithEnv(<CheckoutWrapper />, {
-			initialState: initialState,
-			initialRoute: {
-				pathname: '/book/[id]/[...slug]',
-				query: {
-					id: '9379',
-					slug: ['checkout'],
-				},
-			},
-		});
+		const { container, store } = renderCheckoutPage(initialState);
 
 		expect(
 			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
@@ -205,5 +208,45 @@ describe('Desktop >> Checkout Screen', () => {
 		expect(
 			screen.getByText('Please do not close or refresh this page.'),
 		).toBeInTheDocument();
+	});
+});
+
+describe('Desktop >> Checkout Screen >> Affirm Payment Method', () => {
+	beforeEach(() => {
+		mockAPICall({
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v5/booking`,
+			method: 'post',
+			status: 200,
+			response: {},
+		});
+	});
+
+	it('should disable the Affirm option when checkoutAmount is less than $150', async () => {
+		initialState.breakupStore.breakupResponse.billablePrice.value = 149.99;
+		const { container } = renderCheckoutPage(initialState);
+
+		expect(
+			within(container).getByLabelText('disabled - AFFIRM'),
+		).toBeInTheDocument();
+		expect(
+			within(container).getByText(
+				'Available only for bookings above $150',
+			),
+		).toBeInTheDocument();
+	});
+
+	it('should render the Affirm Promotional Message option when checkoutAmount is more than $150', async () => {
+		initialState.breakupStore.breakupResponse.billablePrice.value = 159.99;
+		const { container } = renderCheckoutPage(initialState);
+
+		expect(
+			within(container).getByLabelText('unselected - AFFIRM'),
+		).toBeInTheDocument();
+
+		expect(
+			container.querySelectorAll(
+				'div[data-qa-marker="affirm-promotional-message"]',
+			).length,
+		).toEqual(1);
 	});
 });

@@ -330,8 +330,8 @@ export type TSupportedPaymentMethods = {
 	customFields: any;
 	displayName: string;
 	metadata?: {
-		parameters: string;
-		scriptUrl: string;
+		parameters?: string;
+		scriptUrl?: string;
 	} | null;
 	paymentGateway: string;
 	paymentGatewayType: TPaymentGatewayType;

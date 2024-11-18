@@ -271,9 +271,9 @@ const BiLinkGenerator = () => {
 			? setBiLinkFromCodeEditor(e.target.value)
 			: setBiLink(e.target.value);
 	};
-	
+
 	const setBiLinkObject = (value: any) => setBiLinkObj(value);
-	
+
 	const handleShowEditor = (e: any) => {
 		setShowEditor(e.target.value !== 'true');
 	};

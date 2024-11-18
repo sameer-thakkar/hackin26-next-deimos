@@ -154,6 +154,7 @@ const PaymentFailureModal = ({
 	const isBookingStatusPending =
 		bookingStatus === BOOKING_STATUS.PENDING ||
 		redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING ||
+		redirectType === PAYMENT_METHOD.AFFIRM ||
 		(paymentMethod === PAYMENT_METHOD.PAYPAL &&
 			bookingStatus === BOOKING_STATUS.UNCAPTURED);
 

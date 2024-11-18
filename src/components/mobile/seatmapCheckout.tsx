@@ -7,6 +7,7 @@ import withCookies from 'HOC/withCookies';
 
 import BookingUserDetails from 'Containers/mobile/customFields';
 
+import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import ApplePayButton from 'Components/common/applePayButton';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
@@ -29,7 +30,10 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
+import {
+	checkWhichPaymentMethod,
+	hasRedirectedFromPaymentFlow,
+} from 'Utils/paymentUtils';
 import {
 	scrollToFirstInputError,
 	scrollToPaymentMethodsContainer,
@@ -41,6 +45,7 @@ import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	PAYMENT_METHOD,
+	TPaymentMethod,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -178,18 +183,21 @@ class SeatmapCheckout extends ProductMainCheckout {
 			);
 		}
 		if (paymentDetailsValidity) {
+			const isPaymentMethod = checkWhichPaymentMethod(paymentMethod);
+			const isParticularPaymentMethod =
+				isPaymentMethod.isCard ||
+				isPaymentMethod.isIdeal ||
+				isPaymentMethod.isFpx;
+
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
-					paymentMethod === PAYMENT_METHOD.CARD ||
-					paymentMethod === PAYMENT_METHOD.IDEAL ||
-					paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING
-						? TRIGGERED_BY.USER
-						: TRIGGERED_BY.AUTOMATIC,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isParticularPaymentMethod
+					? TRIGGERED_BY.USER
+					: TRIGGERED_BY.AUTOMATIC,
 			});
 		}
 	}
@@ -217,7 +225,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	validateBookingRequest = (paymentMethod: string) => {
+	validateBookingRequest = (paymentMethod: TPaymentMethod) => {
 		const {
 			booking,
 			breakup,
@@ -244,7 +252,17 @@ class SeatmapCheckout extends ProductMainCheckout {
 			tour,
 		});
 
-		if (!paymentMethod && finalPrice > 0) {
+		const isAffirmPaymentSelectedAndIneligible =
+			isAffirmPaymentSelectedAndIneligibleFn({
+				paymentMethod,
+				supportedPaymentMethods,
+				checkoutAmount: this.getProcessedData().billablePrice,
+			});
+
+		if (
+			(!paymentMethod && finalPrice > 0) ||
+			isAffirmPaymentSelectedAndIneligible
+		) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;

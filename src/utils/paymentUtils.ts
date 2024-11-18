@@ -559,3 +559,15 @@ export const getAdyenEnv = () => {
 
 	return ADYEN.ENV.TEST;
 };
+
+export const checkWhichPaymentMethod = (paymentMethod: any) => {
+	return {
+		isCard: paymentMethod === PAYMENT_METHOD.CARD,
+		isPaypal: paymentMethod === PAYMENT_METHOD.PAYPAL,
+		isApplePay: paymentMethod === PAYMENT_METHOD.APPLE_PAY,
+		isGooglePay: paymentMethod === PAYMENT_METHOD.GOOGLE_PAY,
+		isFpx: paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING,
+		isIdeal: paymentMethod === PAYMENT_METHOD.IDEAL,
+		isAffirm: paymentMethod === PAYMENT_METHOD.AFFIRM,
+	};
+};

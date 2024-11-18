@@ -19,6 +19,7 @@ import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import CustomFieldsContainer from 'Containers/desktop/customFields';
 
+import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -262,7 +263,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			position,
 		});
 
-		if (!paymentMethod && finalPrice > 0) {
+		const isAffirmPaymentSelectedAndIneligible =
+			isAffirmPaymentSelectedAndIneligibleFn({
+				paymentMethod,
+				supportedPaymentMethods,
+				checkoutAmount: this.getProcessedData().billablePrice,
+			});
+
+		if (
+			(!paymentMethod && finalPrice > 0) ||
+			isAffirmPaymentSelectedAndIneligible
+		) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: false });
 			return;
@@ -1046,6 +1057,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const {
 			pricePayableAsString,
 			pricePayable,
+			billablePrice,
 			billablePriceAsString,
 			billableCurrency,
 		} = this.getProcessedData();
@@ -1084,10 +1096,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							this.debouncedTrackPaymentDetailsAdded
 						}
 						renderCardDetails={this.renderSecurePaymentInfo}
+						renderAffirmPromotionalMessage={
+							this.renderAffirmPromotionalMessage
+						}
+						checkoutAmount={billablePrice}
 					/>
 				</Conditional>
 
-				<hr className='border-chalk mt-3' />
+				<hr className='border-chalk mt-4' />
 				<Container tailwind='mt-4'>
 					<Text
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}

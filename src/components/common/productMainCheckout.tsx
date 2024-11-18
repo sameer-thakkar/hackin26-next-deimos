@@ -3,7 +3,6 @@ import { Component } from 'react';
 import Router from 'next/router';
 
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
-import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
 import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
@@ -47,6 +46,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
 import { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
+	checkWhichPaymentMethod,
 	getGooglePayClient,
 	getGooglePayTokenizationSpecifications,
 	getPaymentGatewayCredentials,
@@ -91,7 +91,9 @@ import {
 	TPaymentGatewayType,
 } from 'Constants/constants';
 
+import AdyenPaymentFields from './paymentFields/adyenPaymentFields';
 import { TPaymentCard } from './paymentFields/interface';
+import { AffirmPromotionalMessages } from './affirmPromotionalMessages';
 
 type Props = {
 	lang?: string;
@@ -423,6 +425,35 @@ export class ProductMainCheckout extends Component<Props, State> {
 		}
 	};
 
+	renderAffirmPromotionalMessage = ({ isMobile }: { isMobile?: boolean }) => {
+		const { supportedPaymentMethods, paymentGatewayCredentials } =
+			this.props;
+
+		const { paymentGateway, metadata } =
+			getPaymentMethodInfo({
+				supportedPaymentMethods,
+				paymentMethod: PAYMENT_METHOD.AFFIRM,
+			}) ?? {};
+
+		const { scriptUrl: affirmScript } = metadata ?? {};
+		const { billablePrice } = this.getProcessedData();
+
+		const { affirmPublicKey } = getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway,
+		});
+
+		return (
+			<AffirmPromotionalMessages
+				amount={billablePrice}
+				affirmPublicKey={affirmPublicKey}
+				affirmScript={affirmScript ?? ''}
+				isMobile={isMobile}
+				supportedPaymentMethods={supportedPaymentMethods}
+			/>
+		);
+	};
+
 	getProcessedData = () => {
 		const {
 			product,
@@ -561,10 +592,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			const { product, booking, breakup } = this.props;
 			const { id } = booking;
 			const cartValue = getRetailPriceInUSD(breakup);
-			const isCardPaymentMethod = paymentMethod === PAYMENT_METHOD.CARD;
-			const isIdealPaymentMethod = paymentMethod === PAYMENT_METHOD.IDEAL;
-			const isFpxPaymentMethod =
-				paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING;
+			const isPaymentMethod = checkWhichPaymentMethod(paymentMethod);
+			const isParticularPaymentMethod =
+				isPaymentMethod.isCard ||
+				isPaymentMethod.isIdeal ||
+				isPaymentMethod.isFpx;
 
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
@@ -572,13 +604,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
-					isCardPaymentMethod ||
-					isIdealPaymentMethod ||
-					isFpxPaymentMethod
-						? TRIGGERED_BY.USER
-						: TRIGGERED_BY.AUTOMATIC,
-				...(isCardPaymentMethod && {
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isParticularPaymentMethod
+					? TRIGGERED_BY.USER
+					: TRIGGERED_BY.AUTOMATIC,
+				...(isPaymentMethod.isCard && {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
 				}),
@@ -697,6 +726,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 						this.debouncedTrackPaymentDetailsAdded
 					}
 					renderCardDetails={this.getPaymentCardSection}
+					renderAffirmPromotionalMessage={
+						this.renderAffirmPromotionalMessage
+					}
+					checkoutAmount={this.getProcessedData().billablePrice}
 					isMobile
 				/>
 			</div>

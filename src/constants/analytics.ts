@@ -399,6 +399,11 @@ export const ANALYTICS_EVENTS = {
 	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
 	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
 	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
+	AFFIRM: {
+		AFFIRM_PAYMENT_METHOD_TOGGLED: 'Affirm Payment Method Toggled',
+		AFFIRM_PAYMENT_METHOD_CTA_CLICKED:
+			'Affirm Payment Method More Details Clicked',
+	},
 };
 
 export const SELECT_PAGE = {

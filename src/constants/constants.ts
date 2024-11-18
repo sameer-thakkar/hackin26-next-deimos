@@ -3,6 +3,7 @@
  */
 import { ApplePaySvg } from 'Assets/svg/checkout/ApplePaySvg';
 import { GooglePaySvg } from 'Assets/svg/checkout/GooglePaySvg';
+import { AffirmSvg } from 'Assets/svg/payment/AffirmSvg';
 import { CardSvg } from 'Assets/svg/payment/CardSvg';
 import { FPXSvg } from 'Assets/svg/payment/FPX';
 import { IDealSvg } from 'Assets/svg/payment/IDealSvg';
@@ -735,6 +736,7 @@ export const PAYMENT_METHOD = {
 	PAYPAL: 'PAYPAL_CHECKOUT',
 	IDEAL: 'IDEAL_CHECKOUT',
 	FPX_ONLINE_BANKING: 'FPX_ONLINE_BANKING',
+	AFFIRM: 'AFFIRM',
 } as const;
 
 export type TPaymentMethod =
@@ -759,7 +761,10 @@ export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.PAYPAL]: PayPalSvg,
 	[PAYMENT_METHOD.IDEAL]: IDealSvg,
 	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: FPXSvg,
+	[PAYMENT_METHOD.AFFIRM]: AffirmSvg,
 };
+export type TPaymentMethodIcon =
+	(typeof PAYMENT_METHOD_ICONS)[keyof typeof PAYMENT_METHOD_ICONS];
 
 export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
 

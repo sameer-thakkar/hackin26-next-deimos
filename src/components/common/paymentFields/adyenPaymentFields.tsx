@@ -19,6 +19,7 @@ import FormElement from '@headout/aer/src/molecules/FormElement';
 import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
 import { UserFieldsLayout as PaymentFieldLayout } from 'Containers/mobile/customFields.style';
 
+import Conditional from 'Components/common/conditional';
 import {
 	customAdyenStyles,
 	ExpiryAndCVVContainer,
@@ -62,7 +63,6 @@ import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import Conditional from '../conditional';
 import { TGetBookingRequestReturn } from '../productMainCheckout';
 
 import { ChallengeModal } from './challengeModal';
@@ -221,9 +221,7 @@ const AdyenPaymentFields = ({
 			encryptedSecurityCode: encryptedSecurityCodeError,
 		} = arg.errors;
 
-		setCardNumberEmptyState(
-			!encryptedCardNumber && !encryptedCardNumberError,
-		);
+		setCardNumberEmptyState(!encryptedCardNumber && !Error);
 		setExpiryEmptyState(
 			!encryptedExpiryMonth &&
 				!encryptedExpiryYear &&

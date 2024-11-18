@@ -13,6 +13,7 @@ import withCookies from 'HOC/withCookies';
 import BookingUserDetails from 'Containers/mobile/customFields';
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
+import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import ApplePayButton from 'Components/common/applePayButton';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
@@ -519,7 +520,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isValid: bookingDataValidity.isValid,
 		});
 
-		if (!paymentMethod && finalPrice > 0) {
+		const isAffirmPaymentSelectedAndIneligible =
+			isAffirmPaymentSelectedAndIneligibleFn({
+				paymentMethod,
+				supportedPaymentMethods,
+				checkoutAmount: this.getProcessedData().billablePrice,
+			});
+
+		if (
+			(!paymentMethod && finalPrice > 0) ||
+			isAffirmPaymentSelectedAndIneligible
+		) {
 			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
 			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;

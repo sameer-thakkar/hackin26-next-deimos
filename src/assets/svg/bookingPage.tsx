@@ -38,6 +38,19 @@ export const LongRightArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
+export const RadioButtonDisabled = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		width='24'
+		height='24'
+		viewBox='0 0 24 24'
+		fill='none'
+		xmlns='http://www.w3.org/2000/svg'
+		{...props}
+	>
+		<circle cx='12' cy='12.0001' r='11.5' fill='#F0F0F0' stroke='#E2E2E2' />
+	</svg>
+);
+
 export const RadioButtonSelected = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg viewBox='0 0 24 24' fill='none' {...props}>
 		<circle cx='12' cy='12' r='12' fill='#8000FF' />

@@ -1,4 +1,5 @@
-import React, { useEffect } from 'react';
+import React, { ReactNode, useEffect } from 'react';
+import { ReactElement } from 'react-markdown/lib/react-markdown';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -11,18 +12,15 @@ import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
 
 import Conditional from 'Components/common/conditional';
 import SelectionDropdown from 'Components/common/selectionDropdown';
-import { MultiPaymentMethodSelection as MobileMultiPaymentMethodSelection } from 'Components/mobile/multiPaymentMethodSelection';
-
-import {
-	RadioButtonSelected,
-	RadioButtonUnselected,
-} from 'Assets/svg/bookingPage';
+import MobileMultiPaymentMethodSelection from 'Components/mobile/multiPaymentMethodSelection';
 
 import {
 	trackCheckoutDropdownClicked,
+	trackEvent,
 	trackPaymentFieldAdded,
 } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
+import { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
@@ -32,27 +30,41 @@ import {
 import PlatformUtils from 'Utils/platformUtils';
 import { formatErrorMessage } from 'Utils/validationUtils';
 
-import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	TRIGGERED_BY,
+} from 'Constants/analytics';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
 	TPaymentMethod,
+	TPaymentMethodIcon,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import {
+	AffirmDisabledMessage,
+	affirmStatus,
+	trackAffirmPaymentStatusEventProps,
+} from './affirmPromotionalMessages';
+import { RadioButton } from './radioButton';
+
 const StyledPaymentMethodCard = styled.div<{
 	isLastCard?: boolean;
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
+	$decreaseOpacity?: boolean;
 }>`
 	cursor: pointer;
 	text-align: left;
+	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 	svg {
-		height: 20px;
+		height: 24px;
 		max-height: 1.5625rem;
 		align-self: center;
 		display: inline;
@@ -62,7 +74,7 @@ const StyledPaymentMethodCard = styled.div<{
 		width: auto;
 		display: flex;
 		flex-direction: row;
-		padding-top: 2.5rem;
+		padding-top: 2rem;
 
 		.radio-button {
 			margin-right: 1.25rem;
@@ -70,11 +82,14 @@ const StyledPaymentMethodCard = styled.div<{
 		}
 		.text-content {
 			flex-grow: 1;
+			display: flex;
+			flex-direction: column;
+			gap: 8px;
 			${({ isLastCard, isSelected }) =>
 				isLastCard || isSelected
 					? ''
 					: `
-                    padding-bottom: 1.875rem;
+                    padding-bottom: 32px;
                     border-bottom: 1px solid ${colors.GREY_DS.G6};
 				`};
 
@@ -83,9 +98,6 @@ const StyledPaymentMethodCard = styled.div<{
 				svg {
 					margin-left: 0.625rem;
 				}
-			}
-			.subtext {
-				margin-top: 0.625rem;
 			}
 		}
 	}
@@ -117,6 +129,9 @@ const StyledPaymentMethodCard = styled.div<{
 				margin-right: 0.75rem;
 			}
 			.text-content {
+				display: flex;
+				flex-direction: column;
+				gap: 8px;
 				${({ isLastCard, isSelected }) =>
 					isLastCard || isSelected
 						? ''
@@ -129,9 +144,6 @@ const StyledPaymentMethodCard = styled.div<{
 					svg {
 						margin-left: 0.5rem;
 					}
-				}
-				.subtext {
-					margin-top: 0.5rem;
 				}
 			}
 		}
@@ -194,6 +206,12 @@ type Props = {
 	renderCardDetails?: (...args: any[]) => any;
 	trackPaymentDetailsAdded: (args: any) => void;
 	isMobile?: boolean;
+	renderAffirmPromotionalMessage: ({
+		isMobile,
+	}: {
+		isMobile?: boolean;
+	}) => ReactNode;
+	checkoutAmount?: number;
 };
 
 const MultiPaymentMethodSelection = ({
@@ -206,6 +224,8 @@ const MultiPaymentMethodSelection = ({
 	trackPaymentDetailsAdded,
 	renderCardDetails,
 	isMobile,
+	renderAffirmPromotionalMessage: renderAffirmPromotionalMessage,
+	checkoutAmount,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const paymentMethodInfo = getPaymentMethodInfo({
@@ -218,6 +238,27 @@ const MultiPaymentMethodSelection = ({
 	const customFields = supportedPaymentMethods?.find(
 		({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
+
+	const {
+		isAffirmPaymentMethodAvailable,
+		isAmountLessThenMinEligibilityAmount,
+	} = affirmStatus({
+		supportedPaymentMethods,
+		checkoutAmount,
+	});
+
+	useEffect(() => {
+		if (isAffirmPaymentMethodAvailable) {
+			trackEvent({
+				eventName:
+					ANALYTICS_EVENTS.AFFIRM.AFFIRM_PAYMENT_METHOD_TOGGLED,
+				...trackAffirmPaymentStatusEventProps({
+					supportedPaymentMethods,
+					checkoutAmount,
+				}),
+			});
+		}
+	}, [isAffirmPaymentMethodAvailable, isAmountLessThenMinEligibilityAmount]);
 
 	useEffect(() => {
 		if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
@@ -361,7 +402,10 @@ const MultiPaymentMethodSelection = ({
 		e: React.MouseEvent<HTMLDivElement, MouseEvent>,
 		index: number,
 		paymentMethod: any,
+		disableClick?: boolean,
 	) => {
+		if (disableClick) return; // Disable click
+
 		if (selectedPaymentMethod !== paymentMethod) {
 			onChange(paymentMethod);
 
@@ -389,15 +433,32 @@ const MultiPaymentMethodSelection = ({
 		}
 	};
 
+	const modifiedPaymentMethods = modifyPaymentMethodsParams({
+		availablePaymentMethods,
+		supportedPaymentMethods,
+		checkoutAmount,
+		renderAffirmPromotionalMessage,
+	});
+
+	const { metadata } =
+		getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: PAYMENT_METHOD.AFFIRM,
+		}) ?? {};
+	const { parameters } = metadata ?? {};
+	const { minimumEligibleAmountUSD } = JSON.parse(parameters ?? '{}');
+
 	if (isMobile) {
 		return (
 			<MobileMultiPaymentMethodSelection
-				availablePaymentMethods={availablePaymentMethods}
+				availablePaymentMethods={modifiedPaymentMethods}
 				selectedPaymentMethod={selectedPaymentMethod}
 				onPaymentMethodSelected={onPaymentMethodSelected}
 				customFieldsSection={customFieldsSection}
 				renderCardDetails={renderCardDetails}
 				supportedPaymentMethods={supportedPaymentMethods}
+				minimumEligibleAmountUSD={minimumEligibleAmountUSD}
+				isMobile={isMobile}
 			/>
 		);
 	}
@@ -429,16 +490,22 @@ const MultiPaymentMethodSelection = ({
 			</Conditional>
 
 			<StyledPaymentMethodsCardsWrapper>
-				{availablePaymentMethods?.map(
+				{modifiedPaymentMethods?.map(
 					(
-						{ Icon, value: paymentMethod, subtext }: any,
+						{
+							Icon,
+							value: paymentMethod,
+							subtext,
+							decreaseOpacity,
+							disabledRadioButton,
+						}: TAvailablePaymentMethod,
 						index: number,
 					) => {
 						const isSelected =
 							paymentMethod === selectedPaymentMethod;
 						return (
 							<StyledPaymentMethodCard
-								key={paymentMethod}
+								key={paymentMethod + index}
 								isLastCard={
 									availablePaymentMethods?.length ===
 									index + 1
@@ -457,6 +524,7 @@ const MultiPaymentMethodSelection = ({
 										e,
 										index,
 										paymentMethod,
+										decreaseOpacity && disabledRadioButton,
 									)
 								}
 								tabIndex={0}
@@ -466,8 +534,10 @@ const MultiPaymentMethodSelection = ({
 										onPaymentMethodSelected,
 										index,
 										paymentMethod,
+										decreaseOpacity && disabledRadioButton,
 									)
 								}
+								$decreaseOpacity={decreaseOpacity}
 							>
 								<Conditional if={!hasOnlySinglePaymentMethod}>
 									<div
@@ -477,15 +547,11 @@ const MultiPaymentMethodSelection = ({
 										id={`radio-button-${paymentMethod}`}
 									>
 										<div className='radio-button'>
-											{isSelected ? (
-												<RadioButtonSelected
-													aria-label={`selected - ${paymentMethod}`}
-												/>
-											) : (
-												<RadioButtonUnselected
-													aria-label={`unselected - ${paymentMethod}`}
-												/>
-											)}
+											<RadioButton
+												paymentMethod={paymentMethod}
+												disabled={disabledRadioButton}
+												isSelected={isSelected}
+											/>
 										</div>
 										<div className='text-content'>
 											<Text
@@ -503,15 +569,23 @@ const MultiPaymentMethodSelection = ({
 												)}
 												<Icon className='icon' />
 											</Text>
-											<Text
-												color={colors.GREY_DS.G2}
-												typeSetLabel={
-													TYPE_LABELS.UI_LABEL_REGULAR
-												}
-												className='block subtext'
-											>
-												{subtext}
-											</Text>
+											<Conditional if={subtext}>
+												<Text
+													color={colors.GREY_DS.G2}
+													typeSetLabel={
+														TYPE_LABELS.UI_LABEL_REGULAR
+													}
+													className='block'
+												>
+													{typeof subtext ===
+													'function'
+														? subtext({
+																isMobile,
+																amount: minimumEligibleAmountUSD,
+														  })
+														: subtext}
+												</Text>
+											</Conditional>
 										</div>
 									</div>
 								</Conditional>
@@ -543,3 +617,56 @@ const MultiPaymentMethodSelection = ({
 };
 
 export default MultiPaymentMethodSelection;
+
+export type TAvailablePaymentMethod = {
+	Icon: TPaymentMethodIcon;
+	value: string;
+	subtext?:
+		| string
+		| ReactElement
+		| ((props: { isMobile?: boolean; amount?: number }) => ReactNode);
+	decreaseOpacity?: boolean;
+	disabledRadioButton?: boolean;
+};
+const modifyPaymentMethodsParams = ({
+	availablePaymentMethods,
+	supportedPaymentMethods,
+	checkoutAmount,
+	renderAffirmPromotionalMessage,
+}: {
+	availablePaymentMethods: TAvailablePaymentMethod[];
+	supportedPaymentMethods?: TSupportedPaymentMethods;
+	checkoutAmount?: number;
+	renderAffirmPromotionalMessage: ({
+		isMobile,
+	}: {
+		isMobile?: boolean | undefined;
+	}) => ReactNode;
+}) => {
+	const {
+		isAffirmPaymentMethodAvailable,
+		isAmountLessThenMinEligibilityAmount,
+	} = affirmStatus({
+		supportedPaymentMethods,
+		checkoutAmount,
+	});
+
+	const AffirmSubText = !isAmountLessThenMinEligibilityAmount
+		? renderAffirmPromotionalMessage
+		: AffirmDisabledMessage;
+
+	return availablePaymentMethods?.map((paymentMethod: any) => ({
+		...paymentMethod,
+		subtext:
+			isAffirmPaymentMethodAvailable &&
+			paymentMethod.value === PAYMENT_METHOD.AFFIRM
+				? AffirmSubText
+				: paymentMethod.subtext,
+		decreaseOpacity:
+			isAmountLessThenMinEligibilityAmount &&
+			paymentMethod.value === PAYMENT_METHOD.AFFIRM,
+		disabledRadioButton:
+			isAmountLessThenMinEligibilityAmount &&
+			paymentMethod.value === PAYMENT_METHOD.AFFIRM,
+	}));
+};

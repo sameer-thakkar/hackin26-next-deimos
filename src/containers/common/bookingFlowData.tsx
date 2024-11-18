@@ -150,6 +150,7 @@ class BookingFlowData extends Component<
 			// @ts-expect-error TS(2339): Property 'hasCalendarData' does not exist on type ... Remove this comment to see the full error message
 			hasCalendarData,
 			location,
+			userGeoLocation,
 		} = this.props;
 		if (!(window as any).google?.payments) {
 			embedScript({
@@ -173,13 +174,15 @@ class BookingFlowData extends Component<
 		) {
 			loadCheckoutLibrary();
 		}
+
+		const { userCountryCode } = userGeoLocation;
 		if (pricing && product) {
 			this.setState(
 				{
 					hasDataLoaded: true,
 				},
 				async () => {
-					await requestUserGeoLocation();
+					if (!userCountryCode) await requestUserGeoLocation();
 					this.postProductFetch();
 					this.hydrateBookingStore();
 				},
@@ -206,17 +209,25 @@ class BookingFlowData extends Component<
 	}
 
 	componentDidUpdate(prevProps: BookingFlowDataProps) {
-		const { product, pricing, citiesMap, supportedPaymentMethods } =
-			this.props;
+		const {
+			product,
+			pricing,
+			citiesMap,
+			supportedPaymentMethods, // @ts-expect-error TS(2339): Property 'requestUserGeoLocation' does not exist o... Remove this comment to see the full error message
+			requestUserGeoLocation,
+			userGeoLocation,
+		} = this.props;
 
 		const { hasDataLoaded, initializedCheckoutLibrary } = this.state;
+		const { userCountryCode } = userGeoLocation;
 		if (prevProps.pricing !== pricing) {
 			if (pricing && product && !hasDataLoaded) {
 				this.setState(
 					{
 						hasDataLoaded: true,
 					},
-					() => {
+					async () => {
+						if (!userCountryCode) await requestUserGeoLocation();
 						this.postProductFetch();
 						this.hydrateBookingStore();
 					},
@@ -482,7 +493,7 @@ class BookingFlowData extends Component<
 		);
 	};
 
-	postProductFetch = () => {
+	postProductFetch = async () => {
 		const {
 			id,
 			lang,
@@ -580,7 +591,10 @@ class BookingFlowData extends Component<
 		};
 
 		if (secureId && redirectResult) {
-			if (redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING) {
+			if (
+				redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING ||
+				redirectType === PAYMENT_METHOD.AFFIRM
+			) {
 				// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 				if (!FPX_FAILURE_CASES.includes(resultCode)) {
 					await pollPaymentVerification();
@@ -612,6 +626,7 @@ class BookingFlowData extends Component<
 
 		if (
 			redirectType !== PAYMENT_METHOD.FPX_ONLINE_BANKING &&
+			redirectType !== PAYMENT_METHOD.AFFIRM &&
 			(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
 				ckoSessionId ||
 				redirectResult)
@@ -631,7 +646,7 @@ class BookingFlowData extends Component<
 				onPaymentError({
 					id,
 					error: {
-						message: strings.PAYMENT_FAILED_RETRY,
+						message: strings.FAILED_PAYMENT_RETRY,
 						code: 8000,
 					},
 				});

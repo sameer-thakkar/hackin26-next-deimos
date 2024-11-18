@@ -41,9 +41,9 @@ describe('bookingItineraryCard', () => {
 			),
 		).toHaveLength(2);
 		expect(screen.getAllByText('English Guided Tour')).toHaveLength(2);
-		expect(screen.getByText('1 Adult (€640.33 each)')).toBeInTheDocument();
+		expect(screen.getByText('1 Adult ($640.33 each)')).toBeInTheDocument();
 		expect(screen.getAllByText('Total payable')).toHaveLength(2);
-		expect(screen.getAllByText('€73')).toHaveLength(4);
+		expect(screen.getAllByText('$640')).toHaveLength(4);
 		expect(screen.getByText('Order details')).toBeInTheDocument();
 
 		const promoInputNull = container.querySelector('#promo-code-input');
