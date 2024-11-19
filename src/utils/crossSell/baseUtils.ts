@@ -12,6 +12,7 @@ import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { concatenateWith } from 'Utils/arrayUtils';
 import { addDurationToDate } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getTour } from 'Utils/pricingUtils';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
@@ -533,4 +534,21 @@ export const getDiscountedPrice = (
 	const discount = value * (discountPercentage / 100);
 	const discountedValue = value - discount;
 	return Math.round(discountedValue * 100) / 100;
+};
+
+export const calculateAllowedGuestsNumber = (
+	pricingDetails: any,
+	selectedTourId: string | number,
+	baseExperienceBooking: any,
+	baseExperiencePriceProfile: IPriceProfile,
+): number => {
+	const maxAllowedTourPax =
+		getTour(pricingDetails, selectedTourId)?.maxPax ?? Infinity;
+	const cumulativeGuests = getCumulativeNumberOfGuests({
+		groupSize: baseExperienceBooking.groupSize,
+		selectionMap: baseExperienceBooking.selectionMap,
+		priceProfile: baseExperiencePriceProfile,
+	});
+
+	return Math.min(maxAllowedTourPax, cumulativeGuests);
 };

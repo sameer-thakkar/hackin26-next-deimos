@@ -17,6 +17,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPaxValidation, getPriceProfile } from 'Utils/bookingUtils';
 import {
+	calculateAllowedGuestsNumber,
 	calculateClosestAvailableDate,
 	checkIsEmptyObject,
 	getCumulativeNumberOfGuests,
@@ -432,16 +433,17 @@ export const useProductSelectionManager = ({
 
 		/* pax selection for the add-ons only */
 		/* logic is that we fill in the first-available pax type by default */
-		const cumulativeNumberOfGuests = getCumulativeNumberOfGuests({
-			groupSize: baseExperienceBooking?.groupSize,
-			selectionMap: baseExperienceBooking?.selectionMap,
-			priceProfile: baseExperiencePriceProfile,
-		});
+		const allowedGuests = calculateAllowedGuestsNumber(
+			pricingDetails,
+			selectedTourId,
+			baseExperienceBooking,
+			baseExperiencePriceProfile,
+		);
 
 		const firstAvailablePriceProfileType =
 			getFirstAvailablePaxType(priceProfile);
 		const selectionMap = {
-			[firstAvailablePriceProfileType]: cumulativeNumberOfGuests,
+			[firstAvailablePriceProfileType]: allowedGuests,
 		};
 
 		if (

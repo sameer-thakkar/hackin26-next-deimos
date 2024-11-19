@@ -23,6 +23,7 @@ import Price from 'Components/common/price';
 import LoadingDots from 'Assets/svg/loadingDots';
 
 import {
+	calculateAllowedGuestsNumber,
 	checkIsEmptyObject,
 	getCumulativeNumberOfGuests,
 	getUpdatedAddOnSelectionMap,
@@ -124,14 +125,21 @@ const AddOnProductCard: React.FC<IAddOnProductCard> = memo(
 
 		const maximumPax = useMemo(() => {
 			if (baseExperiencePriceProfile && baseExperienceBooking) {
-				return getCumulativeNumberOfGuests({
-					groupSize: baseExperienceBooking.groupSize,
-					selectionMap: baseExperienceBooking.selectionMap,
-					priceProfile: baseExperiencePriceProfile,
-				});
+				return calculateAllowedGuestsNumber(
+					pricingDetails,
+					selectedTourId,
+					baseExperienceBooking,
+					baseExperiencePriceProfile,
+				);
 			}
+
 			return 5;
-		}, [baseExperienceBooking, baseExperiencePriceProfile]);
+		}, [
+			baseExperienceBooking,
+			baseExperiencePriceProfile,
+			pricingDetails,
+			selectedTourId,
+		]);
 
 		const initialStepperValue = useMemo(() => {
 			if (!isCardSelected) return;
@@ -146,6 +154,7 @@ const AddOnProductCard: React.FC<IAddOnProductCard> = memo(
 					priceProfile,
 				});
 			}
+
 			return maximumPax;
 		}, [
 			isCardSelected,
