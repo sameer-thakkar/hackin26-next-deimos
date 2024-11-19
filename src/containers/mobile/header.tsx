@@ -516,7 +516,6 @@ class HeaderElements extends React.Component<
 				onClose={this.deactivateModal}
 				isSelectorModal
 				allowTouchEvents
-				fullHeight={false}
 			>
 				<LanguageSelector
 					// @ts-expect-error TS(2769): No overload matches this call.
