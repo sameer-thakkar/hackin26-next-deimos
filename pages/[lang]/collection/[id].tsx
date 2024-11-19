@@ -55,6 +55,7 @@ import {
 	fetchCityCollectionsBySubCategoryId,
 	fetchCollectionById,
 	fetchCollectionProductCardsById,
+	fetchCollections,
 	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
 } from 'Thunks/collections';
@@ -502,6 +503,7 @@ CollectionsPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(changeCity({ cityCode })),
+		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(fetchBlogPosts({ collectionId: id })),
 		store.dispatch(
