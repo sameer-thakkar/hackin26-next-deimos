@@ -1429,6 +1429,7 @@ class ProductPageElements extends ProductPageBase {
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
+								isAccordionPanelOpen
 							/>
 						</Conditional>
 
