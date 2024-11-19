@@ -344,6 +344,11 @@ export const EN = {
 		START_POINT_SAME_AS_END_POINT:
 			'Your ending point would be same as your start point',
 		ROUTES: 'Routes',
+		SIGHTS_COVERED: 'Sights covered',
+		BOARDING_POINT: 'Boarding point',
+		BOARDING_POINTS: 'Boarding points',
+		LANDMARKS: 'Landmarks',
+		VIEW_IN_MAPS: 'View in maps',
 	},
 
 	COOKIE_CONSENT: {

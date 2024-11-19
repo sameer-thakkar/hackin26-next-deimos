@@ -246,6 +246,11 @@ export const PL = {
 		START_POINT_SAME_AS_END_POINT:
 			'Twój punkt końcowy byłby taki sam jak punkt startowy',
 		ROUTES: 'Routes',
+		SIGHTS_COVERED: 'Sights covered',
+		BOARDING_POINT: 'Boarding point',
+		BOARDING_POINTS: 'Boarding points',
+		LANDMARKS: 'Zabytki',
+		VIEW_IN_MAPS: 'Wyświetl na mapie',
 	},
 
 	CP_PERSON_TYPES: {

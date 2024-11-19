@@ -54,7 +54,10 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { isHOHOItinerary as checkIfHOHOItinerary } from 'Utils/itineraryUtils';
+import {
+	isCruisesItinerary as checkIfCruisesItinerary,
+	isHOHOItinerary as checkIfHOHOItinerary,
+} from 'Utils/itineraryUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -230,6 +233,10 @@ const ProductPageWrapper = styled.div<{
 
 	.bread-crumb-container {
 		margin: 0 0 1.5rem;
+	}
+
+	.itinerary-section {
+		max-width: calc(100vw - 3rem);
 	}
 `;
 
@@ -1183,6 +1190,7 @@ class ProductPageElements extends ProductPageBase {
 
 		const showItinerarySection = this.shouldShowItinerarySection();
 		const isHOHOItinerary = checkIfHOHOItinerary(itineraryData![0]);
+		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 
@@ -1383,40 +1391,46 @@ class ProductPageElements extends ProductPageBase {
 								trackSectionClick={this.trackSectionInteraction}
 								isAccordionPanelOpen
 							>
-								<Itinerary
-									itineraryData={itineraryData as any}
-									strings={{
-										ITINERARY: strings.ITINERARY,
-										formatString: strings.formatString,
-										PREVIOUS: strings.PREVIOUS,
-										NEXT: strings.NEXT,
-									}}
-									lang={lang!}
-									trackEventFn={trackEvent}
-									isMobile={true}
-									isBot={isBot}
-									isHohoItinerary={isHOHOItinerary}
-									onToggleItinerarySwipeSheet={
-										this.onToggleItinerarySwipeSheet
-									}
-									showTitle={false}
-									additionalTrackingProperties={{
-										city: currentCity.cityCode,
-										categoryId: primaryCategoryId,
-										subCategoryId: primarySubCategoryId,
-										categoryName: primaryCategoryName,
-										subCategoryName: primarySubCategoryName,
-										collectionId: primaryCollectionId,
-										collectionName: primaryCollectionName,
-										country,
-										currency: currency.currency,
-										experienceName: product.name,
-										tgid: product.id,
-										pageType: isHOHOItinerary
-											? 'Hop-On Hop-Off'
-											: 'Day-Trips',
-									}}
-								/>
+								<div className='itinerary-section'>
+									<Itinerary
+										itineraryData={itineraryData as any}
+										strings={{
+											ITINERARY: strings.ITINERARY,
+											formatString: strings.formatString,
+											PREVIOUS: strings.PREVIOUS,
+											NEXT: strings.NEXT,
+											SEE_ALL: strings.CMN_SEE_ALL,
+										}}
+										lang={lang!}
+										trackEventFn={trackEvent}
+										isMobile={true}
+										isBot={isBot}
+										isHohoItinerary={isHOHOItinerary}
+										isCruisesItinerary={isCruisesItinerary}
+										onToggleItinerarySwipeSheet={
+											this.onToggleItinerarySwipeSheet
+										}
+										showTitle={false}
+										additionalTrackingProperties={{
+											city: currentCity.cityCode,
+											categoryId: primaryCategoryId,
+											subCategoryId: primarySubCategoryId,
+											categoryName: primaryCategoryName,
+											subCategoryName:
+												primarySubCategoryName,
+											collectionId: primaryCollectionId,
+											collectionName:
+												primaryCollectionName,
+											country,
+											currency: currency.currency,
+											experienceName: product.name,
+											tgid: product.id,
+											pageType: isHOHOItinerary
+												? 'Hop-On Hop-Off'
+												: 'Day-Trips',
+										}}
+									/>
+								</div>
 							</AccordionContentSection>
 						</Conditional>
 
@@ -1748,16 +1762,17 @@ class ProductPageElements extends ProductPageBase {
 						</ContentOverlayWrapper>
 					</ContentOverlay>
 				</Conditional>
-
-				<SectionNavigator
-					sections={navigatorSections}
-					topOffset={96}
-					listingPrice={listingPrice}
-					onSectionClick={(section: string) => {
-						this.trackFloatingNavigatorItemClicked(section);
-					}}
-					onMenuToggle={this.trackFloatingNavigatorClicked}
-				/>
+				<Conditional if={!isItinerarySwipeSheetOpen}>
+					<SectionNavigator
+						sections={navigatorSections}
+						topOffset={96}
+						listingPrice={listingPrice}
+						onSectionClick={(section: string) => {
+							this.trackFloatingNavigatorItemClicked(section);
+						}}
+						onMenuToggle={this.trackFloatingNavigatorClicked}
+					/>
+				</Conditional>
 			</ProductPageWrapper>
 		);
 	}

@@ -272,11 +272,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		const { itineraryData } = this.props;
 		return (
 			itineraryData?.length &&
-			itineraryData.every(
-				itinerary =>
-					isItineraryValid(itinerary) &&
-					!isCruisesItinerary(itinerary),
-			)
+			itineraryData.every(itinerary => isItineraryValid(itinerary))
 		);
 	}
 
