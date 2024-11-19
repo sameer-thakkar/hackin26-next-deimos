@@ -73,6 +73,7 @@ const CollectionSwipeSheetComponent = (props: TProps) => {
 				highlightsMoreDetails:
 					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS,
 				mainCta: strings.CBB_CHECK_AVAIL,
+				discount: strings.CMN_SAVE_UPTO_PERCENT,
 			}}
 			onCloseSwipeSheet={onCloseSwipeSheet}
 			onCtaClick={handleCtaClick}
