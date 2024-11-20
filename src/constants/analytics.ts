@@ -195,6 +195,7 @@ export const ANALYTICS_PROPERTIES = {
 	DESTINATION: 'Destination',
 	PRICE: 'Price',
 	LINK_TYPE: 'Link Type',
+	IS_SESSION_RECORDED: 'Is Session Recorded',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -399,6 +400,7 @@ export const ANALYTICS_EVENTS = {
 	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
 	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
 	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
+	MIXPANEL_SESSION_REPLAY: 'Mixpanel Session Replay',
 	AFFIRM: {
 		AFFIRM_PAYMENT_METHOD_TOGGLED: 'Affirm Payment Method Toggled',
 		AFFIRM_PAYMENT_METHOD_CTA_CLICKED:
