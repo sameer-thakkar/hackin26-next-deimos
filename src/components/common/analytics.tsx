@@ -28,7 +28,7 @@ const Analytics = ({ host }: any) => {
 	useEffect(() => {
 		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
 			const ABTestingVariant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
+				EXPERIMENT_NAMES.MIXPANEL_SESSION_REPLAY,
 				hsid,
 				true,
 			);
