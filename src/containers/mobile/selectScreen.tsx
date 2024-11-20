@@ -508,7 +508,7 @@ class SelectScreen extends React.Component<
 		const { product } = this.props;
 
 		if (isFilterPropertiesFlow(product))
-			return strings.SELECT_PREFERRED_LANGUAGE;
+			return strings.VP_TITLE_SELECT_PREFERENCE;
 
 		return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
 	};

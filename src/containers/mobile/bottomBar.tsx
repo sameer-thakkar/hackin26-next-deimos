@@ -294,6 +294,10 @@ const BottomBarElements = ({
 		}
 
 		if (!selectedDate || !selectedTime || !selectedTourId) {
+			if (selectedDate && selectedTourId && !selectedTime)
+				return localDateTimeToDayJSDate(selectedDate).format(
+					'ddd, MMM D',
+				);
 			return '--:-- --';
 		}
 		const isFlexStart = isFlexiStart(getTourFromTourId(selectedTourId));
