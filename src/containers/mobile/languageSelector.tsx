@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router, { withRouter } from 'next/router';
+import Router, { NextRouter, withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -17,6 +17,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { filterPredicateFactory } from 'Utils/gen';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
+import { getHost } from 'Utils/stateUtils';
 import {
 	getApiString,
 	getLocationObjectFromRouter,
@@ -26,6 +27,7 @@ import {
 import { changeLanguage } from 'Actions/language';
 
 import { strings } from 'Constants/strings';
+import { BLOCKED_QUERY_PARAMS } from 'Constants/url';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -55,6 +57,9 @@ type LanguageSelectorElementsProps = {
 	paramLang?: string;
 	deactivateModal?: (...args: any[]) => any;
 	cookies?: any;
+	host?: string;
+	router?: NextRouter;
+	urlSlugsLanguageMap?: Record<string, string>;
 };
 
 class LanguageSelectorElements extends React.Component<LanguageSelectorElementsProps> {
@@ -80,23 +85,25 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 
 	// @ts-expect-error TS(7006): Parameter 'code' implicitly has an 'any' type.
 	getLanguageUrl = (paramLang = 'en', code) => {
-		// @ts-expect-error TS(2339): Property 'urlSlugsLanguageMap' does not exist on t... Remove this comment to see the full error message
-		const { location, urlSlugsLanguageMap } = this.props;
-		const queryString = location?.search ?? '';
+		const { host, location, urlSlugsLanguageMap } = this.props;
+		const url = new URL('https://' + host + location?.asPath);
+
+		BLOCKED_QUERY_PARAMS.forEach(q => url.searchParams.delete(q));
 
 		// If we have URl slug map, return URL Slug for particular language.
-		// This is computed on backend.
+		// This is computed on backend
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap?.[getApiString(code)] + queryString;
+			const urlSlug = urlSlugsLanguageMap?.[getApiString(code)];
+			return urlSlug + url.search;
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${location.href}${queryString}`;
+			return `/${code}${url.pathname + url.search}`;
 		}
 
 		// Refactor this block. This should be differently handled for entities.
-		return `${location.href}${queryString}`.replace(
+		return `${url.pathname + url.search}`.replace(
 			`/${paramLang}/`,
 			`/${code}/`,
 		);
@@ -187,12 +194,14 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const params = location.query;
 	const pageData = getPageDataFromLocation(state, location);
 	const urlSlugsLanguageMap = pageData && pageData?.urlSlugs;
+	const host = getHost(state);
 
 	return {
 		urlSlugsLanguageMap,
 		languageMap,
 		paramLang: params.lang,
 		location,
+		host,
 	};
 };
 

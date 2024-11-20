@@ -8,12 +8,14 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfSitemapPage, checkIfStudentDiscountPage } from 'Utils/gen';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
 
 import { changeLanguage } from 'Actions/language';
 
 import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { BLOCKED_QUERY_PARAMS } from 'Constants/url';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -53,6 +55,7 @@ const LanguageList = (props: any) => {
 		languageCode,
 		location,
 		onAfterLanguageSelect,
+		host,
 	} = props;
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
@@ -79,20 +82,29 @@ const LanguageList = (props: any) => {
 
 		if (isFallback) router.push(url);
 	};
+
 	// @ts-expect-error TS(7006): Parameter 'code' implicitly has an 'any' type.
 	const getLanguageUrl = (paramLang = 'en', code) => {
+		const url = new URL('https://' + host + location?.asPath);
+
+		BLOCKED_QUERY_PARAMS.forEach(q => url.searchParams.delete(q));
+
 		// If we have URl slug map, return URL Slug for particular language.
 		// This is computed on backend
-		const queryString = location?.search ?? '';
 		if (urlSlugsLanguageMap) {
-			return urlSlugsLanguageMap?.[getApiString(code)] + queryString;
+			const urlSlug = urlSlugsLanguageMap?.[getApiString(code)];
+			return urlSlug + url.search;
 		}
 
 		const pathHasEnglishLangToken = location.href.indexOf('/en/') > -1;
 		if (paramLang === 'en' && code !== 'en' && !pathHasEnglishLangToken) {
-			return `/${code}${location.asPath}`;
+			return `/${code}${url.pathname + url.search}`;
 		}
-		return `${location.asPath}`.replace(`/${paramLang}/`, `/${code}/`);
+
+		return `${url.pathname + url.search}`.replace(
+			`/${paramLang}/`,
+			`/${code}/`,
+		);
 	};
 
 	languageMap.sort(
@@ -121,7 +133,7 @@ const LanguageList = (props: any) => {
 				$isActive={code === languageCode}
 			>
 				<StyledAnchor
-					href={isFallback ? null : url}
+					href={isFallback ? undefined : url}
 					as={isFallback ? 'div' : 'a'}
 					className='core-language-link block'
 				>
@@ -138,6 +150,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pageData = getPageDataFromLocation(state, location);
 	const currentPage = state?.page?.currentPage;
 	const urlSlugsLanguageMap = pageData?.urlSlugs;
+	const host = getHost(state);
 
 	return {
 		urlSlugsLanguageMap,
@@ -145,6 +158,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		languageMap,
 		paramLang: ownProps.paramLang,
 		currentPage,
+		host,
 	};
 };
 
