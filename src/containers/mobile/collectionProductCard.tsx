@@ -83,6 +83,15 @@ const CollectionProductCardComponent = (props: Props) => {
 
 	const { id: productId, productURL } = productCardInfo;
 	const { displayName: cityDisplayName, country } = cityInfo ?? {};
+	const { cityCode: productCityCode } = cityInfo;
+	const clickUrl =
+		productURL ||
+		getProductCardClickUrl({
+			productCard: productCardInfo,
+			paramLang: lang,
+			paramCity:
+				productCityCode !== currentCityCode ? currentCityCode : '',
+		});
 
 	const trackCardContentClicked = (section?: string) => {
 		let eventsData = {
@@ -157,16 +166,6 @@ const CollectionProductCardComponent = (props: Props) => {
 			trackCardContentClicked();
 		}
 
-		const { cityCode: productCityCode } = cityInfo;
-		const clickUrl =
-			productURL ||
-			getProductCardClickUrl({
-				productCard: productCardInfo,
-				paramLang: lang,
-				paramCity:
-					productCityCode !== currentCityCode ? currentCityCode : '',
-			});
-
 		if (isDesktop) {
 			window.open(clickUrl, '_blank');
 		} else {
@@ -198,6 +197,7 @@ const CollectionProductCardComponent = (props: Props) => {
 			isDesktop={isDesktop}
 			lang={lang as TLanguageCode}
 			tour={productCardInfo}
+			productUrl={clickUrl}
 			currenciesMap={currenciesMap}
 			isPinnedCard={userPickPinnedCard}
 			labels={{

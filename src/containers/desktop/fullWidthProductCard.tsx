@@ -82,6 +82,14 @@ const FullWidthProductCardComponent = (props: Props) => {
 		displayName: cityDisplayName,
 		country,
 	} = cityInfo ?? {};
+	const clickUrl =
+		productURL ||
+		getProductCardClickUrl({
+			productCard: productCardInfo,
+			paramLang: lang,
+			paramCity:
+				productCityCode !== currentCityCode ? currentCityCode : '',
+		});
 
 	const trackCardContentClicked = (section?: string) => {
 		let eventsData = {
@@ -158,15 +166,6 @@ const FullWidthProductCardComponent = (props: Props) => {
 			trackCardContentClicked();
 		}
 
-		const clickUrl =
-			productURL ||
-			getProductCardClickUrl({
-				productCard: productCardInfo,
-				paramLang: lang,
-				paramCity:
-					productCityCode !== currentCityCode ? currentCityCode : '',
-			});
-
 		const finalUrl =
 			sectionElement?.getAttribute('data-section') === 'details'
 				? `${clickUrl}?scrollTo=${strings.PP_HEADING_HIGHLIGHTS}`
@@ -186,6 +185,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		<HorizontalProductCardDweb
 			lang={lang as TLanguageCode}
 			tour={productCardInfo}
+			productUrl={clickUrl}
 			city={cityInfo}
 			currenciesMap={currenciesMap}
 			isPinnedCard={userPickPinnedCard}
