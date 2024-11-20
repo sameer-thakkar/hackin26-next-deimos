@@ -38,6 +38,8 @@ export const useVariantOrdering = ({
 	sortByLanguage?: boolean;
 	selectedFilter?: string;
 }) => {
+	const dayjsLocale = dayjs?.locale();
+
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -407,6 +409,7 @@ export const useVariantOrdering = ({
 			inventoryData,
 			selectedFilter,
 			filterAdditionalProperty,
+			dayjsLocale,
 		],
 	);
 
