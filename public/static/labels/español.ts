@@ -2213,4 +2213,5 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
+	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
 };

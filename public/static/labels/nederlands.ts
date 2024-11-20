@@ -2156,4 +2156,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
+	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
 };

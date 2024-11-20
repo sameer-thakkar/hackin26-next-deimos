@@ -55,6 +55,7 @@ import {
 import {
 	areAllBroadwaySectionsSoldOut,
 	bookingFlowPush,
+	getBroadwayVariantPrice,
 	getDefaultPaxType,
 	getSortedTourSlotsProps,
 	getValidBroadwayPax,
@@ -271,6 +272,13 @@ const ModalCTAButtonWrapper = styled.div<{ marginBottom?: string }>`
 	margin-bottom: ${({ marginBottom }) => marginBottom};
 `;
 
+const ExperimentalCTAWrapper = styled.div`
+	display: flex;
+	flex-direction: row-reverse;
+	gap: 0.5rem;
+	margin-top: 0.75rem;
+`;
+
 export const ReleaseModalWrapper = styled.div`
 	${({
 		// @ts-expect-error TS(2339): Property 'isDesktop' does not exist on type
@@ -321,6 +329,7 @@ const BroadwaySelectPage = ({
 	} = booking;
 
 	const [isExperiment, toggleExperiment] = useState<boolean | null>(null);
+	const [disableHifiMap, toggleHifiMap] = useState<boolean>(false);
 	const [fetchedSvg, setFetchedSvg] = useState<string | null>(null);
 	const [experimentalSeatSvg, setExperimentalSeatSvg] = useState<
 		string | null
@@ -328,24 +337,21 @@ const BroadwaySelectPage = ({
 
 	useLayoutEffect(() => {
 		if (BROADWAY_SVG_INCLUDED_TGIDS.includes(Number(id))) {
-			if (isDesktop) {
-				toggleExperiment(true);
-			} else {
-				const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
-				const hsid = sandboxCookie['h-sid'];
-				if (!hsid || hsid === HSID_DEFAULT_VALUE) {
-					toggleExperiment(false);
-					return;
-				}
-
-				const showExperiment =
-					getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
-						hsid,
-					) === VARIANTS.TREATMENT;
-
-				toggleExperiment(showExperiment);
+			toggleExperiment(true);
+			const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
+			const hsid = sandboxCookie['h-sid'];
+			if (!hsid || hsid === HSID_DEFAULT_VALUE) {
+				toggleExperiment(false);
+				return;
 			}
+
+			const showExperiment =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
+					hsid,
+				) === VARIANTS.TREATMENT;
+
+			toggleHifiMap(showExperiment);
 		} else {
 			toggleExperiment(false);
 		}
@@ -450,9 +456,9 @@ const BroadwaySelectPage = ({
 	const seatmapSelectorRef = createRef();
 	const flowType = ANALYTICS_FLOW_TYPE.LOFI_SEATMAP;
 	const mbName = domainConfig.name === 'Headout' ? null : domainConfig.name;
-	const showSeatmap = BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(
-		parseInt(id),
-	);
+	const showSeatmap = disableHifiMap
+		? false
+		: BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(parseInt(id));
 
 	if (!pageViewed) {
 		setPageViewed(true);
@@ -1270,6 +1276,9 @@ const BroadwaySelectPage = ({
 			({ row, seatNumbers }: any) =>
 				seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
 		)}`;
+		const expiryTime = new Date(
+			savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
+		);
 		switch (displayModal) {
 			case 'loader':
 				modalContent = (
@@ -1282,63 +1291,145 @@ const BroadwaySelectPage = ({
 			case 'confirmation':
 				ctaContent = (
 					<>
-						<ModalCTASectionWrapper gap='0rem'>
-							<ModalCTAButtonWrapper marginBottom='0.75rem'>
-								<Button
-									as='button'
-									onClick={() => {
-										trackEvent({
-											eventName:
-												'Select Page CTA Clicked',
-											Label: 'Confirm',
-											'Drawer Type': 'confirmation',
-										});
-										navigateToCheckout();
-									}}
-									primaryText={
-										strings.BROADWAY_SELECT
-											.BUTTON_PROCEED_TO_PAYMENT
+						{disableHifiMap && !isDesktop ? (
+							<ExperimentalCTAWrapper>
+								<ModalCTAButtonWrapper
+									marginBottom={
+										disableHifiMap ? '0' : '0.75rem'
 									}
-									size='medium'
-									state='default'
-									btnType='primary'
-									variant='primary'
-									data-qa-marker={'cta-proceed-to-payment'}
-									data-qa-id={'cta-proceed-to-payment'}
-								/>
-							</ModalCTAButtonWrapper>
-							<ModalCTAButtonWrapper>
-								<Button
-									as='button'
-									primaryText={
-										strings.BROADWAY_SELECT.BUTTON_CANCEL
+								>
+									<Button
+										as='button'
+										onClick={() => {
+											trackEvent({
+												eventName:
+													'Select Page CTA Clicked',
+												Label: 'Confirm',
+												'Drawer Type': 'confirmation',
+											});
+											navigateToCheckout();
+										}}
+										primaryText={
+											strings.BROADWAY_SELECT
+												.BUTTON_CONFIRM
+										}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='primary'
+										data-qa-marker={
+											'cta-proceed-to-payment'
+										}
+										data-qa-id={'cta-proceed-to-payment'}
+									/>
+								</ModalCTAButtonWrapper>
+								<ModalCTAButtonWrapper
+									marginBottom={
+										disableHifiMap && !isDesktop
+											? '0'
+											: '0.75rem'
 									}
-									size='medium'
-									state='default'
-									btnType='primary'
-									variant='tertiary'
-									onClick={() => {
-										trackEvent({
-											eventName:
-												'Select Page CTA Clicked',
-											Label: 'Cancel',
-											'Drawer Type': 'confirmation',
-										});
-										setDisplayModal(prevModal => {
-											prevModal !== false &&
-												trackEvent({
-													eventName:
-														'Select Page Drawer Closed',
-													'Drawer Type': prevModal,
-												});
-											return 'release';
-										});
-									}}
-									data-qa-marker={'cta-cancel'}
-									data-qa-id={'cta-cancel'}
-								/>
-							</ModalCTAButtonWrapper>
-						</ModalCTASectionWrapper>
+								>
+									<Button
+										as='button'
+										primaryText={
+											strings.BROADWAY_SELECT
+												.BUTTON_CANCEL
+										}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='tertiary'
+										onClick={() => {
+											trackEvent({
+												eventName:
+													'Select Page CTA Clicked',
+												Label: 'Cancel',
+												'Drawer Type': 'confirmation',
+											});
+											setDisplayModal(prevModal => {
+												prevModal !== false &&
+													trackEvent({
+														eventName:
+															'Select Page Drawer Closed',
+														'Drawer Type':
+															prevModal,
+													});
+												return 'release';
+											});
+										}}
+										data-qa-marker={'cta-cancel'}
+										data-qa-id={'cta-cancel'}
+									/>
+								</ModalCTAButtonWrapper>
+							</ExperimentalCTAWrapper>
+						) : (
+							<ModalCTASectionWrapper gap='0rem'>
+								<ModalCTAButtonWrapper marginBottom={'0.75rem'}>
+									<Button
+										as='button'
+										onClick={() => {
+											trackEvent({
+												eventName:
+													'Select Page CTA Clicked',
+												Label: 'Confirm',
+												'Drawer Type': 'confirmation',
+											});
+											navigateToCheckout();
+										}}
+										primaryText={
+											strings.BROADWAY_SELECT
+												.BUTTON_CONFIRM
+										}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='primary'
+										data-qa-marker={
+											'cta-proceed-to-payment'
+										}
+										data-qa-id={'cta-proceed-to-payment'}
+									/>
+								</ModalCTAButtonWrapper>
+								<ModalCTAButtonWrapper
+									marginBottom={
+										disableHifiMap ? '0' : '0.75rem'
+									}
+								>
+									<Button
+										as='button'
+										primaryText={
+											strings.BROADWAY_SELECT
+												.BUTTON_CANCEL
+										}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='tertiary'
+										onClick={() => {
+											trackEvent({
+												eventName:
+													'Select Page CTA Clicked',
+												Label: 'Cancel',
+												'Drawer Type': 'confirmation',
+											});
+											setDisplayModal(prevModal => {
+												prevModal !== false &&
+													trackEvent({
+														eventName:
+															'Select Page Drawer Closed',
+														'Drawer Type':
+															prevModal,
+													});
+												return 'release';
+											});
+										}}
+										data-qa-marker={'cta-cancel'}
+										data-qa-id={'cta-cancel'}
+									/>
+								</ModalCTAButtonWrapper>
+							</ModalCTASectionWrapper>
+						)}
 					</>
 				);
 				modalContent = (
@@ -1365,6 +1456,19 @@ const BroadwaySelectPage = ({
 						}
 						seatsObject={seatsObject}
 						isDesktop={isDesktop}
+						isMinimapExperiment={disableHifiMap}
+						svgData={experimentalSeatSvg as string}
+						timer={
+							<Timer
+								expiryTime={expiryTime}
+								text={
+									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
+								}
+								onTimeOver={onTimeOver}
+								isDesktop={isDesktop}
+								isModal
+							/>
+						}
 					/>
 				);
 				break;
@@ -1592,9 +1696,7 @@ const BroadwaySelectPage = ({
 				);
 				break;
 		}
-		const expiryTime = new Date(
-			savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
-		);
+
 		if (showSeatmap && displayModal === 'confirmation') {
 			if (isDesktop)
 				return (
@@ -1630,6 +1732,9 @@ const BroadwaySelectPage = ({
 			});
 			return;
 		}
+		const shouldShowTimer =
+			displayModal === 'confirmation' || displayModal === 'release';
+
 		return isDesktop ? (
 			<SlimModal
 				alertComponent={
@@ -1643,6 +1748,7 @@ const BroadwaySelectPage = ({
 							expiryTime={expiryTime}
 							isDesktop={isDesktop}
 							isModal
+							experimentalTimer={disableHifiMap}
 						/>
 					) : null
 				}
@@ -1654,12 +1760,9 @@ const BroadwaySelectPage = ({
 			<GenericDrawer
 				content={
 					<>
-						{displayModal === 'confirmation' ||
-						displayModal === 'release' ? (
+						<Conditional if={shouldShowTimer && !disableHifiMap}>
 							<Timer
 								expiryTime={expiryTime}
-								// @ts-expect-error
-								duration={BROADWAY_TIMER_DEFAULT}
 								text={
 									strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT
 								}
@@ -1667,9 +1770,32 @@ const BroadwaySelectPage = ({
 								isDesktop={isDesktop}
 								isModal
 							/>
-						) : null}
+						</Conditional>
 						{modalContent}
 					</>
+				}
+				timer={
+					<Conditional if={shouldShowTimer && disableHifiMap}>
+						<Timer
+							expiryTime={expiryTime}
+							text={strings.BROADWAY_SELECT.COUNTDOWN_TIMER_TEXT}
+							onTimeOver={onTimeOver}
+							isDesktop={isDesktop}
+							isModal
+							experimentalTimer={disableHifiMap}
+						/>
+					</Conditional>
+				}
+				variantPrice={
+					selectedVariantId &&
+					displayModal === 'confirmation' &&
+					disableHifiMap
+						? getBroadwayVariantPrice({
+								booking,
+								pricing,
+								lang,
+						  })
+						: 0
 				}
 				cta={ctaContent}
 				onVisibilityChange={({ isVisible }) => {
@@ -1682,7 +1808,7 @@ const BroadwaySelectPage = ({
 					});
 				}}
 				onClose={onLayerClose}
-			></GenericDrawer>
+			/>
 		);
 	};
 	return (

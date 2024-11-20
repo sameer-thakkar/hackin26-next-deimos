@@ -2176,4 +2176,5 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	},
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
+	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
 };

@@ -1,5 +1,5 @@
 /* Packages */
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -25,7 +25,9 @@ const ModalOverlay = styled.div`
 	opacity: 0.6;
 `;
 
-export const ModalWrapper = styled.div<{ $width: string }>`
+export const ModalWrapper = styled.div<{
+	$width: string;
+}>`
 	width: ${({ $width }) => $width};
 	background-color: ${colors.WHITE};
 	position: fixed;
@@ -34,6 +36,7 @@ export const ModalWrapper = styled.div<{ $width: string }>`
 	transform: translate(-50%, -50%);
 	z-index: 1001;
 	border-radius: 0.75rem;
+	transition: max-height 0.3s cubic-bezier(0, 0, 0.3, 1);
 	overflow: hidden;
 	box-shadow: 0px 1px 4px rgba(0, 0, 0, 0.1), 0px 4px 22px rgba(0, 0, 0, 0.2);
 `;
@@ -62,6 +65,9 @@ const SlimModal = ({
 	closeOnOverlayClick?: boolean;
 }) => {
 	const [displayModal, setDisplayModal] = useState(true);
+	const [maxHeight, setMaxHeight] = useState('100vh');
+	const modalRef = React.useRef<HTMLDivElement>(null);
+
 	const overlayClickHandler = () => {
 		if (closeOnOverlayClick) {
 			setDisplayModal(false);
@@ -69,13 +75,21 @@ const SlimModal = ({
 
 		onClose && onClose();
 	};
+
+	useEffect(() => {
+		if (modalRef.current) {
+			const contentHeight = modalRef.current.scrollHeight;
+			setMaxHeight(`${contentHeight}px`);
+		}
+	}, [children]);
+
 	return (
 		<Conditional if={displayModal}>
 			<ModalOverlay
 				onClick={overlayClickHandler}
 				data-testid='modalOverlay'
 			></ModalOverlay>
-			<ModalWrapper $width={width}>
+			<ModalWrapper style={{ maxHeight }} ref={modalRef} $width={width}>
 				<Conditional if={alertComponent}>{alertComponent}</Conditional>
 				<ModalContainer>{children}</ModalContainer>
 			</ModalWrapper>

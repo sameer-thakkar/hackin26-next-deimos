@@ -6,6 +6,7 @@ type BroadwaySvgProps = {
 	selectedTourId: string;
 	svgData: string;
 	isSoldOut: boolean;
+	isInBookingItineraryCard?: boolean;
 };
 
 const SeatingChartWrapper = css({
@@ -15,6 +16,11 @@ const SeatingChartWrapper = css({
 	alignItems: 'center',
 	justifyContent: 'center',
 	flexShrink: 0,
+
+	'&[id="custom-dimensions"]': {
+		height: '72px',
+		width: '76px',
+	},
 
 	'& svg': {
 		height: '100% !important',
@@ -40,6 +46,7 @@ export const BroadwayMinimap: React.FC<BroadwaySvgProps> = ({
 	selectedTourId,
 	svgData,
 	isSoldOut,
+	isInBookingItineraryCard,
 }) => {
 	const svgContainer = useRef<HTMLDivElement>(null);
 
@@ -104,6 +111,7 @@ export const BroadwayMinimap: React.FC<BroadwaySvgProps> = ({
 	return (
 		<div
 			className={SeatingChartWrapper}
+			id={isInBookingItineraryCard ? 'custom-dimensions' : ''}
 			dangerouslySetInnerHTML={{
 				__html: svgData,
 			}}

@@ -13,4 +13,7 @@ export type BroadwayItineraryCardProps = {
 	editClickHandler?: Record<'date' | 'time' | 'pax' | 'variant', () => void>;
 	isDesktop: boolean;
 	seatsObject?: any;
+	svgData?: string;
+	isMinimapExperiment?: boolean;
+	timer?: React.ReactNode | null;
 };

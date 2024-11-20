@@ -2238,4 +2238,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	USER_CURRENCY_PAYABLE: 'You will pay {0}',
+	BEST_SEATS: 'The best adjacent seats in this section',
 };

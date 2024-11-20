@@ -19,6 +19,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 type CommonStyleProps = {
 	isDesktop: boolean;
 	isModal: boolean;
+	experimentalTimer?: boolean;
 };
 
 export const TimerWrapper = styled.div<CommonStyleProps>`
@@ -29,6 +30,7 @@ export const TimerWrapper = styled.div<CommonStyleProps>`
 			isDesktop,
 		)}
 	display: flex;
+	gap: 0.25rem;
 	align-items: center;
 	${({ isDesktop, isModal }) =>
 		!isDesktop &&
@@ -38,6 +40,8 @@ export const TimerWrapper = styled.div<CommonStyleProps>`
 		isModal && isDesktop
 			? `justify-content:space-between;`
 			: `justify-content:center; align-items:center; gap: 0.25rem`}
+	${({ experimentalTimer }) =>
+		experimentalTimer && `padding: 6px 16px !important;`}
 `;
 
 const TextWrapper = styled.div<CommonStyleProps>`
@@ -51,9 +55,7 @@ const TextWrapper = styled.div<CommonStyleProps>`
 			},
 			isDesktop,
 		);
-		style += isModal
-			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR);
+		style += getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR);
 		return style;
 	}};
 `;
@@ -68,7 +70,7 @@ const TimeWrapper = styled.div<CommonStyleProps>`
 			},
 			isDesktop,
 		)}
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 `;
 
 interface Interval {
@@ -78,18 +80,18 @@ interface Interval {
 
 const Timer = ({
 	expiryTime,
-	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'String'.
 	text = null,
-	// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'Function'.
 	onTimeOver = null,
 	isDesktop = false,
 	isModal = false,
+	experimentalTimer = false,
 }: {
 	expiryTime: Date;
-	text: String;
-	onTimeOver: Function;
+	text: String | null;
+	onTimeOver: Function | null;
 	isDesktop?: boolean;
 	isModal?: boolean;
+	experimentalTimer?: boolean;
 }) => {
 	const [timeLeft, setTimeLeft] = useState(calculateTimeLeft(expiryTime));
 	let intervalRef = useRef<Interval>();
@@ -109,8 +111,14 @@ const Timer = ({
 
 	return (
 		<Conditional if={expiryTime && text && timeLeft > 0}>
-			<TimerWrapper isDesktop={isDesktop} isModal={isModal}>
-				<TimerSmall />
+			<TimerWrapper
+				experimentalTimer={experimentalTimer}
+				isDesktop={isDesktop}
+				isModal={isModal}
+			>
+				<Conditional if={!experimentalTimer}>
+					<TimerSmall />
+				</Conditional>
 				<TextWrapper isDesktop={isDesktop} isModal={isModal}>
 					{text}
 				</TextWrapper>

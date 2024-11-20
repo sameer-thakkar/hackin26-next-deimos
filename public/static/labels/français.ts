@@ -2217,4 +2217,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
+	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
 };

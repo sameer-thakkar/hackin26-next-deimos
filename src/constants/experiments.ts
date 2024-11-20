@@ -43,7 +43,7 @@ const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.5';
 const HOHO_REVAMP = 'HOHO Select Page';
 const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
-const BROADWAY_SVG_EXPERIMENT = 'Broadway SVG Section Selection v2';
+const BROADWAY_SVG_EXPERIMENT = 'Broadway Disable Hifi Map Experiment';
 const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 const DAY_TRIPS_COLLECTION_PAGE_REVAMP = 'Day Trips Collection Page Revamp';
 const HOME_CURRENCY_EXPERIMENT = 'Home Currency Experiment v2';
@@ -75,7 +75,7 @@ export const EXPERIMENTS = {
 	[BROADWAY_SVG_EXPERIMENT]: new Experiment(
 		BROADWAY_SVG_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[100, 0],
+		[50, 50],
 	),
 	[CROSS_SELL_EXPERIMENT]: new Experiment(
 		CROSS_SELL_EXPERIMENT,

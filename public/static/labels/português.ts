@@ -2167,4 +2167,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	USER_CURRENCY_PAYABLE: 'Você pagará {0}',
+	BEST_SEATS: 'Os melhores assentos vizinhos neste setor',
 };

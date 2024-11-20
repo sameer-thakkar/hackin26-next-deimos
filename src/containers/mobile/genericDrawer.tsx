@@ -3,7 +3,12 @@ import { createPortal } from 'react-dom';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { FlattenSimpleInterpolation } from 'styled-components';
 
+import { PayableWrapper } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
 
 const GenericDrawerWrapper = styled.div<{
 	visible: boolean;
@@ -40,6 +45,7 @@ export const GenericDrawerContainer = styled.div<{
 	&.active {
 		bottom: 0%;
 	}
+	transition: all ease-in-out 0.4s;
 	animation: flyIn 0.4s ease forwards;
 	@keyframes flyIn {
 		from {
@@ -55,12 +61,21 @@ export const ContentWrapper = styled.div`
 	background-color: #ffffff;
 	border-radius: 20px 20px 0px 0px;
 	overflow: hidden;
+	transition: all ease-in-out 0.4s;
 `;
-const CTAWrapper = styled.div`
-	background-color: #ffffff;
-	padding: 0.75rem 1.5rem 1.5rem 1.5rem;
+
+const CTAWrapper = styled.div<{ $hasVariantPrice?: boolean }>`
+	background-color: ${colors.WHITE};
+	padding: ${({ $hasVariantPrice }) =>
+		!$hasVariantPrice
+			? '0.75rem 1.5rem 1.5rem 1.5rem'
+			: '0 1rem 1.5rem 1rem'};
+`;
+
+const ShadowWrapper = styled.div`
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 `;
+
 const GenericDrawer = ({
 	content,
 	cta,
@@ -72,6 +87,8 @@ const GenericDrawer = ({
 	onClose = () => {},
 	onVisibilityChange,
 	isOverHeader = false,
+	timer = null,
+	variantPrice = 0,
 }: {
 	content?: React.ReactNode;
 	children?: React.ReactNode;
@@ -83,6 +100,8 @@ const GenericDrawer = ({
 	onClose?: Function;
 	onVisibilityChange?: (arg: { isVisible: boolean }) => void;
 	isOverHeader?: boolean;
+	timer?: React.ReactNode | null;
+	variantPrice?: any;
 }) => {
 	const [visible, setVisible] = useState(isVisible ?? true);
 
@@ -119,7 +138,19 @@ const GenericDrawer = ({
 					{content || children}
 				</ContentWrapper>
 				<Conditional if={cta}>
-					<CTAWrapper>{cta}</CTAWrapper>
+					<ShadowWrapper>
+						<Conditional if={timer}>{timer}</Conditional>
+						<CTAWrapper $hasVariantPrice={Boolean(variantPrice)}>
+							<Conditional if={variantPrice}>
+								<PayableWrapper $disableTopBorder={true}>
+									<div>{strings.CP_TOTAL_PAYABLE}</div>
+									<div>{variantPrice}</div>
+								</PayableWrapper>
+							</Conditional>
+
+							{cta}
+						</CTAWrapper>
+					</ShadowWrapper>
 				</Conditional>
 			</GenericDrawerContainer>
 		</>

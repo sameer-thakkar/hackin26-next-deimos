@@ -20,9 +20,12 @@ import {
 	PriceBreakupWrapper,
 	SeatBoxWrapper,
 	SeatDetailsContainer,
+	SeatMapContainer,
+	SeatsContainer,
 	TicketTearPoint,
 } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';
+import { BroadwayMinimap } from 'Components/mobile/broadway/broadwayMinimap';
 
 import {
 	CalendarIcon,
@@ -44,6 +47,7 @@ import {
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -59,6 +63,8 @@ export const BookingItineraryCard = ({
 	customDisclaimerHeadingFontStyling = null,
 	addPadding = false,
 	seatsObject,
+	svgData,
+	isMinimapExperiment = false,
 }: BroadwayItineraryCardProps) => {
 	const router = useRouter();
 	const lang = (router.query.lang || 'en') as string;
@@ -110,44 +116,60 @@ export const BookingItineraryCard = ({
 		: 0;
 
 	return (
-		<ItineraryCard $displayBorder={displayBorder} $addPadding={addPadding}>
+		<ItineraryCard
+			$displayBorder={displayBorder}
+			$addPadding={addPadding}
+			$isMinimapExperiment={isMinimapExperiment}
+		>
 			<ItineraryCardHeading>{productName}</ItineraryCardHeading>
-			<ItineraryCardBody>
-				<ItineraryDetail>
-					<ItineraryDetailWrapper>
-						<CalendarIcon color={COLORS.GRAY.G2} />
-						<div className='details'>{dateString}</div>
-					</ItineraryDetailWrapper>
+			<ItineraryCardBody $isMinimapExperiment={isMinimapExperiment}>
+				<div className='itinerary-details-wrapper'>
+					<ItineraryDetail $isMinimapExperiment={isMinimapExperiment}>
+						<ItineraryDetailWrapper
+							$isMinimapExperiment={isMinimapExperiment}
+						>
+							<CalendarIcon color={COLORS.GRAY.G2} />
+							<div className='details'>{dateString}</div>
+						</ItineraryDetailWrapper>
 
-					<Conditional if={selectedDate && editClickHandler?.date}>
-						<EditLink
-							onClick={editClickHandler?.date}
-							aria-label={strings.CMN_EDIT}
-							title='Edit date'
-							role='button'
+						<Conditional
+							if={selectedDate && editClickHandler?.date}
 						>
-							{strings.CMN_EDIT}
-						</EditLink>
-					</Conditional>
-				</ItineraryDetail>
-				<ItineraryDetail>
-					<ItineraryDetailWrapper>
-						<ClockIcon />
-						<div className='details'>{timeString}</div>
-					</ItineraryDetailWrapper>
-					<Conditional if={selectedTime && editClickHandler?.time}>
-						<EditLink
-							onClick={editClickHandler?.time}
-							aria-label={strings.CMN_EDIT}
-							title='Edit time'
-							role='button'
+							<EditLink
+								onClick={editClickHandler?.date}
+								aria-label={strings.CMN_EDIT}
+								title='Edit date'
+								role='button'
+							>
+								{strings.CMN_EDIT}
+							</EditLink>
+						</Conditional>
+					</ItineraryDetail>
+					<ItineraryDetail $isMinimapExperiment={isMinimapExperiment}>
+						<ItineraryDetailWrapper
+							$isMinimapExperiment={isMinimapExperiment}
 						>
-							{strings.CMN_EDIT}
-						</EditLink>
-					</Conditional>
-				</ItineraryDetail>
-				<ItineraryDetail>
-					<ItineraryDetailWrapper>
+							<ClockIcon />
+							<div className='details'>{timeString}</div>
+						</ItineraryDetailWrapper>
+						<Conditional
+							if={selectedTime && editClickHandler?.time}
+						>
+							<EditLink
+								onClick={editClickHandler?.time}
+								aria-label={strings.CMN_EDIT}
+								title='Edit time'
+								role='button'
+							>
+								{strings.CMN_EDIT}
+							</EditLink>
+						</Conditional>
+					</ItineraryDetail>
+				</div>
+				<ItineraryDetail $isMinimapExperiment={isMinimapExperiment}>
+					<ItineraryDetailWrapper
+						$isMinimapExperiment={isMinimapExperiment}
+					>
 						<UserIcon />
 						<div className='details'>{paxCount}</div>
 					</ItineraryDetailWrapper>
@@ -163,8 +185,14 @@ export const BookingItineraryCard = ({
 					</Conditional>
 				</ItineraryDetail>
 				<Conditional if={!seatNumbers}>
-					<ItineraryDetail $isLast $displayBorder={displayBorder}>
-						<ItineraryDetailWrapper>
+					<ItineraryDetail
+						$isLast
+						$displayBorder={displayBorder}
+						$isMinimapExperiment={isMinimapExperiment}
+					>
+						<ItineraryDetailWrapper
+							$isMinimapExperiment={isMinimapExperiment}
+						>
 							<ChairIcon />
 							<div className='details'>{seatVariantName}</div>
 						</ItineraryDetailWrapper>
@@ -183,7 +211,7 @@ export const BookingItineraryCard = ({
 					</ItineraryDetail>
 				</Conditional>
 
-				<Conditional if={seatNumbers}>
+				<Conditional if={seatNumbers && !isMinimapExperiment}>
 					<SeatDetailsContainer>
 						<SeatBoxWrapper $paddingBottom={'0.2rem'}>
 							<div className='seatbox-section-title'>
@@ -215,6 +243,24 @@ export const BookingItineraryCard = ({
 					</SeatDetailsContainer>
 				</Conditional>
 
+				<Conditional if={seatNumbers && isMinimapExperiment}>
+					<SeatMapContainer>
+						<BroadwayMinimap
+							selectedTourId={selectedTourId}
+							svgData={svgData as string}
+							isSoldOut={false}
+							isInBookingItineraryCard
+						/>
+						<SeatsContainer>
+							<div className='seat-numbers'>{seatNumbers}</div>
+							<div className='tour-name'>{seatVariantName}</div>
+							<div className='helper-text'>
+								{strings.BEST_SEATS}
+							</div>
+						</SeatsContainer>
+					</SeatMapContainer>
+				</Conditional>
+
 				<Conditional if={disclaimerText || disclaimerHeading}>
 					<ItineraryDisclaimer $displayBorder={displayBorder}>
 						<Conditional if={disclaimerHeading}>
@@ -234,12 +280,17 @@ export const BookingItineraryCard = ({
 						</Conditional>
 					</ItineraryDisclaimer>
 				</Conditional>
-				<PriceBreakupWrapper>
-					<PayableWrapper>
-						<div>{strings.CP_TOTAL_PAYABLE}</div>
-						<div>{variantPrice}</div>
-					</PayableWrapper>
-				</PriceBreakupWrapper>
+				<Conditional
+					if={!isMinimapExperiment || PlatformUtils.isDesktop()}
+				>
+					<PriceBreakupWrapper>
+						<PayableWrapper>
+							<div>{strings.CP_TOTAL_PAYABLE}</div>
+							<div>{variantPrice}</div>
+						</PayableWrapper>
+					</PriceBreakupWrapper>
+				</Conditional>
+
 				{ctaSection}
 			</ItineraryCardBody>
 		</ItineraryCard>

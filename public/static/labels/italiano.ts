@@ -2160,4 +2160,5 @@ export const IT = {
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
+	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 };
