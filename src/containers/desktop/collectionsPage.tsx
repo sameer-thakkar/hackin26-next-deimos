@@ -735,7 +735,7 @@ const CollectionsPage = ({
 								headingType={'h2'}
 								newDesignSystem
 							/>
-							<SpaceBlock />
+							<SpaceBlock size={0.5} />
 							<ProductCardGrid
 								isCollectionGrid
 								collectionId={id}
@@ -838,7 +838,9 @@ const CollectionsPage = ({
 						</SectionContainer>
 					</LazyComponent>
 				</Conditional>
-				<Conditional if={transportationOptions}>
+				<Conditional
+					if={transportationOptions && transportationOptions?.length}
+				>
 					<LazyComponent>
 						<SectionContainer className='about-poi'>
 							<FeedSectionHeader
