@@ -72,15 +72,17 @@ const DateTimeDetails = ({
 				openDateTimeDrawerOnClick={openDateTimeDrawerOnClick}
 				onClick={handleClick}
 			>
-				<CalendarIcon
-					color={
-						openDateTimeDrawerOnClick
-							? COLORS.GRAY.G3
-							: COLORS.GRAY.G4
-					}
-					width={'16'}
-					height={'16'}
-				/>
+				<div>
+					<CalendarIcon
+						color={
+							openDateTimeDrawerOnClick
+								? COLORS.GRAY.G3
+								: COLORS.GRAY.G4
+						}
+						width={'16'}
+						height={'16'}
+					/>
+				</div>
 				{dateDetails}
 				<span className='date-time-separator' />
 				<span className='time-heading'>
