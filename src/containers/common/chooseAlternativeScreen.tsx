@@ -95,12 +95,27 @@ const Section = styled.div`
 	grid-row-gap: 2rem;
 	max-width: 49.5rem;
 
+	.calendar-main-wrapper {
+		z-index: 9999;
+	}
+
+	.core-dropdown .list-wrapper {
+		z-index: 0;
+	}
+
 	&.hidden-element {
 		display: none;
 	}
 
 	&:empty {
 		display: none;
+	}
+
+	@media (max-width: 768px) {
+		.date-list-wrapper {
+			margin-inline: -1.875rem;
+			padding-left: 1.875rem;
+		}
 	}
 
 	@media (min-width: 1024px) and (max-width: 1280px) {
@@ -538,7 +553,6 @@ const ChooseAlternativePage = ({
 						inventoryData={inventoryData}
 						id={id}
 						lang={lang}
-						hidePrice
 						isAltFlow
 					/>
 				</Section>
