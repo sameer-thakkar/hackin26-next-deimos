@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect, ConnectedProps } from 'react-redux';
+import { NextRouter } from 'next/router';
 
 import { Itinerary } from 'Containers/common/Itinerary/interface';
 
@@ -89,6 +90,7 @@ type ProductPageElementsProps = {
 	isBot?: boolean;
 	poiInfo?: any;
 	itineraryData?: Itinerary[];
+	router: NextRouter;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {

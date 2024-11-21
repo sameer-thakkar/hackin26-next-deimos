@@ -94,7 +94,9 @@ import {
 	BOOKING_FLOW_TYPE,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	LANDMARK_MAP_MARKER_URL,
+	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
+	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -619,13 +621,26 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product } = this.props;
-		const { product: prevProduct } = prevProps;
+		const { product, router } = this.props;
+		const { product: prevProduct, router: prevRouter } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.FLOW_TYPE,
 				value: getAnalyticsFlowType(product),
 			});
+
+		if (router.asPath !== prevRouter.asPath) {
+			if (router.asPath.includes(REVIEW_SECTION_HASH)) {
+				this.renderOverlay('reviews');
+			} else if (router.asPath.includes(LOCATION_MAP_SECTION_HASH)) {
+				this.renderOverlay('map');
+			} else {
+				removeBodyScroll(false);
+				this.setState({
+					overlayVisible: false,
+				});
+			}
+		}
 
 		if (product) this.initialiseSectionNavigator();
 	}
@@ -663,10 +678,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	onOverlayCloseClick = () => {
-		removeBodyScroll(false);
-		this.setState({
-			overlayVisible: false,
-		});
+		this.props.router.back();
 	};
 
 	onToggleItinerarySwipeSheet = (open: boolean) => {
@@ -715,7 +727,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
-	showMapOverlay = () => {
+	renderMapOverlay = () => {
 		const { product } = this.props;
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -753,7 +765,7 @@ class ProductPageElements extends ProductPageBase {
 					]}
 				/>
 				<MapSectionWrapper>
-					<MapDetailsContent onClick={this.showMapOverlay}>
+					<MapDetailsContent onClick={this.renderMapOverlay}>
 						<DetailsContentMarker>
 							<LocationSvg />
 							<DangerousHTML
@@ -778,10 +790,11 @@ class ProductPageElements extends ProductPageBase {
 				</MapSectionWrapper>
 			</MapOverlayWrapper>
 		);
+
 		this.setOverlay(header, body, null);
 	};
 
-	showReviewsOverlay = () => {
+	renderReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
 		const { product, reviews } = this.props;
@@ -827,7 +840,30 @@ class ProductPageElements extends ProductPageBase {
 				/>
 			</ReviewOverlayWrapper>
 		);
+
 		this.setOverlay(header, body, null);
+	};
+
+	renderOverlay = (type: 'map' | 'reviews') => {
+		if (type === 'map') {
+			this.renderMapOverlay();
+		} else if (type === 'reviews') {
+			this.renderReviewsOverlay();
+		}
+	};
+
+	showOverlay = (type: 'map' | 'reviews') => {
+		const { router } = this.props;
+
+		const currentURL = new URL(router.asPath, window.location.origin);
+		currentURL.hash =
+			type === 'reviews'
+				? REVIEW_SECTION_HASH
+				: LOCATION_MAP_SECTION_HASH;
+		router.push(currentURL.toString(), currentURL.toString(), {
+			shallow: true,
+			scroll: false,
+		});
 	};
 
 	showAddress = () => {
@@ -852,7 +888,7 @@ class ProductPageElements extends ProductPageBase {
 					longitude={longitude}
 					address={address}
 					showMap={false}
-					onAddressClick={this.showMapOverlay}
+					onAddressClick={() => this.showOverlay('map')}
 					isMobile
 				/>
 			</AccordionContentSection>
@@ -1464,8 +1500,8 @@ class ProductPageElements extends ProductPageBase {
 									isAccordionPanelOpen
 								>
 									<ReviewSection
-										onShowMoreClick={
-											this.showReviewsOverlay
+										onShowMoreClick={() =>
+											this.showOverlay('reviews')
 										}
 										userReviews={topUserReviews}
 										averageRating={averageRating}

@@ -2818,3 +2818,7 @@ export const HOME_CURRENCY_MB_LIST = [
 	'thames-river-cruise.com',
 	'miraclegardentickets.com',
 ];
+
+// Product Page Overlay Sections
+export const REVIEW_SECTION_HASH = 'showReviews';
+export const LOCATION_MAP_SECTION_HASH = 'showLocationMap';
