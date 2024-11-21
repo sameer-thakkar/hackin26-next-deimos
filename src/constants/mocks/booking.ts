@@ -57622,7 +57622,7 @@ export const supportedPaymentMethods = [
 		paymentMethod: 'CARD',
 		paymentGatewayType: 'CHECKOUT',
 		paymentGateway: 'CHECKOUT_EU',
-		displayName: 'Credit or Debit Card',
+		displayName: 'Credit or debit card',
 		customFields: [],
 	},
 	{

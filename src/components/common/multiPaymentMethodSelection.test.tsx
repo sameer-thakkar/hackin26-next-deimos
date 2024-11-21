@@ -62,7 +62,7 @@ describe('MultiPaymentMethodSelection', () => {
 		expect(screen.getByText('5 options available')).toBeInTheDocument();
 		expect(screen.getByText('Google Pay')).toBeInTheDocument();
 		expect(screen.getByText('PayPal')).toBeInTheDocument();
-		expect(screen.getByText('Credit or Debit Card')).toBeInTheDocument();
+		expect(screen.getByText('Credit or debit card')).toBeInTheDocument();
 		expect(screen.getByText('iDEAL')).toBeInTheDocument();
 		expect(screen.getByText('Affirm')).toBeInTheDocument();
 
@@ -96,7 +96,7 @@ describe('MultiPaymentMethodSelection', () => {
 			screen.getByLabelText('selected - PAYPAL_CHECKOUT'),
 		).toBeInTheDocument();
 
-		await userEvent.click(screen.getByText('Credit or Debit Card'));
+		await userEvent.click(screen.getByText('Credit or debit card'));
 
 		expect(screen.getByLabelText('selected - CARD')).toBeInTheDocument();
 		expect(
@@ -155,7 +155,7 @@ describe('MultiPaymentMethodSelection', () => {
 		);
 
 		const ideal = screen.getByText('iDEAL');
-		const creditCard = screen.getByText('Credit or Debit Card');
+		const creditCard = screen.getByText('Credit or debit card');
 		const paypal = screen.getByText('PayPal');
 		const gpay = screen.getByText('Google Pay');
 		const affirm = screen.getByText('Affirm');
@@ -210,7 +210,7 @@ describe('MultiPaymentMethodSelection', () => {
 
 		await userEvent.click(screen.getByText('PayPal'));
 
-		await userEvent.click(screen.getByText('Credit or Debit Card'));
+		await userEvent.click(screen.getByText('Credit or debit card'));
 
 		expect(screen.getByLabelText('selected - CARD')).toBeInTheDocument();
 		expect(

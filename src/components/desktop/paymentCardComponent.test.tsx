@@ -31,8 +31,8 @@ describe('PaymentCardComponent', () => {
 			},
 		});
 
-		expect(screen.getByText('Name on Card')).toBeInTheDocument();
-		expect(screen.getByText('Card Number')).toBeInTheDocument();
+		expect(screen.getByText('Name on card')).toBeInTheDocument();
+		expect(screen.getByText('Card number')).toBeInTheDocument();
 		expect(
 			screen.getByPlaceholderText('0000 0000 0000 0000'),
 		).toBeInTheDocument();
@@ -106,7 +106,7 @@ describe('PaymentCardComponent', () => {
 			'#credit-card-number',
 		) as Element;
 
-		const nameOnCard = screen.getByText('Name on Card');
+		const nameOnCard = screen.getByText('Name on card');
 
 		await userEvent.type(cardInputField, '424242424242');
 		await userEvent.click(nameOnCard); // Fire up input blur

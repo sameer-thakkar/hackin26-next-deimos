@@ -710,7 +710,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// paymentCardComponent.jsx
 	PMP_CARD_NUMBER: {
-		title: 'Card Number',
+		title: 'Card number',
 	},
 
 	PMP_CARD_EXPIRY: { title: 'Expiry', hint: 'MM/YY' },
@@ -720,7 +720,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	PMP_HOLDER_NAME: {
-		title: 'Name on Card',
+		title: 'Name on card',
 	},
 
 	/* ********** Confirmation Page ******************* */
@@ -1254,7 +1254,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	BREADCRUMB_HOME: 'Home',
 
 	PAYMENT_METHOD: {
-		CARD: 'Credit or Debit Card',
+		CARD: 'Credit or debit card',
 	},
 
 	WISHLIST_BTN_SAVED: 'saved',
