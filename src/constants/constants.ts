@@ -386,6 +386,7 @@ export const COOKIE = {
 	CONCIERGE_USER_TOKEN: 'user.token',
 	USER_PROFILE_TYPE: 'user-profile-type',
 	SANDBOX_ID: 'h-sid',
+	CURRENT_CHANNEL: 'currentChannel',
 	IS_DISPLAY_TRAFFIC: 'isDisplayTraffic',
 	LOCATION_POPUP: 'locationPopup',
 	CONTENT_LANG: 'content_lang',
@@ -428,6 +429,7 @@ export const CUSTOM_HEADER = {
 	HEADOUT_FEES: 'X-Headout-Fee-Experiment-Bucket',
 	FINGERPRINT: 'x-headout-fingerprint',
 	TGID: 'X-headout-tgid',
+	CHANNEL: 'x-channel',
 };
 
 export const CHANNEL_NAME_ID_MAP = {

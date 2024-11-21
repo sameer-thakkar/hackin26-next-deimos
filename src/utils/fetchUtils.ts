@@ -1,4 +1,5 @@
 import {
+	getChannel,
 	getEncodedTTDPromoDetails,
 	getUserCountryCode,
 } from 'Utils/stateUtils';
@@ -89,10 +90,14 @@ export const getBaseRequestOptions = (
 	const headers = new Headers(baseOptions?.headers || {});
 
 	const ttdPromoDetails = getEncodedTTDPromoDetails(state);
+	const channel = getChannel(state);
 	if (ttdPromoDetails?.length) {
 		const country = getUserCountryCode(state);
 		headers.set(CUSTOM_HEADER.FORWARDED_COUNTRY_CODE, country);
 		headers.set(CUSTOM_HEADER.PROMO_DETAILS, ttdPromoDetails);
+	}
+	if (channel) {
+		headers.set(CUSTOM_HEADER.CHANNEL, channel);
 	}
 
 	return Object.assign({}, baseOptions, { headers });

@@ -9,11 +9,13 @@ export const setUserAgent = ({
 	deviceType,
 	countryCode,
 	isUABot,
+	channel,
 }: any) => ({
 	deviceType,
 	userAgent,
 	host,
 	countryCode,
 	isUABot,
+	channel,
 	type: deviceActions.SET_USER_AGENT,
 });

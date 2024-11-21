@@ -128,6 +128,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	COLLECTION_TYPE,
 	COOKIE,
+	CUSTOM_HEADER,
 	EVENTS,
 	GLOBAL_CITY_CODE,
 	HEADER,
@@ -1105,6 +1106,18 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		const countryCode =
 			req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE] || query.countryCode;
 
+		const headerChannel =
+			req.headers[CUSTOM_HEADER.CHANNEL] || query['channel'];
+		let cookieChannel = cookies[COOKIE.CURRENT_CHANNEL];
+
+		if (headerChannel && cookieChannel !== headerChannel) {
+			setCookie(ctx, COOKIE.CURRENT_CHANNEL, headerChannel, {
+				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
+				path: '/',
+			});
+			cookieChannel = headerChannel;
+		}
+
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);
 
@@ -1166,6 +1179,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				deviceType,
 				countryCode,
 				isUABot,
+				channel: cookieChannel,
 			}),
 		);
 	}
