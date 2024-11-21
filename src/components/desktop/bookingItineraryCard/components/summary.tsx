@@ -20,10 +20,11 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getCurrenciesMap, getHost, getSandboxID } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
+import type {
+	TPaymentMethod} from 'Constants/constants';
 import {
 	CREDITS_TERMS_AND_CONDITIONS_LINK,
-	PAGE_TYPE,
-	TPaymentMethod,
+	PAGE_TYPE
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';

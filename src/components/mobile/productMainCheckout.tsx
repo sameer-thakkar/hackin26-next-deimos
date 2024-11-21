@@ -1,4 +1,5 @@
-import { createRef, Ref } from 'react';
+import type { Ref } from 'react';
+import { createRef } from 'react';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */

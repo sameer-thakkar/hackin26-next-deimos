@@ -22,13 +22,14 @@ import {
 } from 'Utils/collectionsUtils';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
+import type {
+	VideoMetaInfo} from 'Utils/metaTagUtils';
 import {
 	getBannerImage,
 	getCollectionRatingsScriptMeta,
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
-	getVideoScriptMeta,
-	VideoMetaInfo,
+	getVideoScriptMeta
 } from 'Utils/metaTagUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';

@@ -1,15 +1,11 @@
 import React from 'react';
 
-import { isDevelopmentEnvironment } from 'Utils/envUtils';
 import { log } from 'Utils/logUtils';
 
 /* eslint-disable */
 
 class ServiceWorker extends React.Component {
 	componentDidMount() {
-		if (isDevelopmentEnvironment()) {
-			return;
-		}
 		setTimeout(() => {
 			this.registerServiceWorker();
 		}, 12000);

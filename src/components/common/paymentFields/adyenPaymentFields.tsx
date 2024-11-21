@@ -1,12 +1,14 @@
+import type {
+	MutableRefObject} from 'react';
 import {
-	MutableRefObject,
 	useCallback,
 	useEffect,
 	useMemo,
 	useRef,
 	useState,
 } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import AdyenCheckout from '@adyen/adyen-web';
 
@@ -63,11 +65,11 @@ import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { TGetBookingRequestReturn } from '../productMainCheckout';
+import type { TGetBookingRequestReturn } from '../productMainCheckout';
 
 import { ChallengeModal } from './challengeModal';
 import { FloatingPaymentField } from './floatingPaymentField';
-import { TPaymentCard } from './interface';
+import type { TPaymentCard } from './interface';
 
 const initialErrorState = {
 	[ADYEN.FIELD_TYPE.CARD_NUMBER]: null,

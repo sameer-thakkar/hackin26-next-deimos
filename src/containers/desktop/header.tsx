@@ -1257,7 +1257,9 @@ class HeaderElements extends React.Component<
 													: ''
 											}`}
 										>
-											<DownloadAppSection />
+											<DownloadAppSection
+												languageCode={languageCode}
+											/>
 										</DropdownContainer>
 									</AppDownloadSection>
 								</Conditional>

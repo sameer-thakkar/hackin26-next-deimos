@@ -1,4 +1,4 @@
-import { TPaymentCard } from 'Components/common/paymentFields/interface';
+import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	getBooking,
@@ -27,9 +27,10 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 
+import type {
+	TBookingRequest} from 'Thunks/booking';
 import {
 	makeBooking,
-	TBookingRequest,
 	validateBookingLivePriceBreakup,
 } from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
@@ -77,14 +78,15 @@ import { changePage } from 'Actions/page';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 
+import type {
+	TPaymentGatewayType,
+	TPaymentMethod} from 'Constants/constants';
 import {
 	HEADOUT_SUPPORT_LINE,
 	HOME_CURRENCY_COUNTRY_LIST,
 	HOME_CURRENCY_MB_LIST,
 	PAGE_TYPE,
-	SORT_TYPE,
-	TPaymentGatewayType,
-	TPaymentMethod,
+	SORT_TYPE
 } from 'Constants/constants';
 
 import { isComboVariant, isSeatmap } from './bookingFlowUtils';

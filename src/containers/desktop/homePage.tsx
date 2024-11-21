@@ -86,6 +86,7 @@ type HomePageProps = {
 	headoutPicksProductIds: number[];
 	location?: any;
 	helmetFunctions?: any;
+	languageCode: string;
 };
 
 const HomePage = ({
@@ -93,6 +94,7 @@ const HomePage = ({
 	headoutPicksProductIds,
 	location,
 	helmetFunctions,
+	languageCode,
 }: HomePageProps) => {
 	const headoutPicksCarouselRef = useRef<SwiperRefActions>(null);
 	const citiesCarouselRef = useRef<SwiperRefActions>(null);
@@ -247,7 +249,7 @@ const HomePage = ({
 				)}
 			/>
 			<SpaceBlock space={6} />
-			<DownloadAppSection isMid={true} />
+			<DownloadAppSection isMid={true} languageCode={languageCode} />
 		</div>
 	);
 };

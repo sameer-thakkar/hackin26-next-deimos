@@ -1,9 +1,6 @@
 import * as React from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-// eslint-disable-next-line import/no-unresolved
-import tokens from '@headout/aer/src/tokens/index';
+import { css, cva } from '@headout/pixie/css';
 
 import {
 	FbLogoFilledSvg,
@@ -15,38 +12,44 @@ import {
 
 import { SOCIAL_LINKS } from 'Constants/constants';
 
-const StyledSocialLinks = styled.ul<{
-	isDarkBg: boolean;
-}>`
-	display: flex;
-	justify-content: flex-start;
-	gap: 0.1875rem;
-	align-items: center;
-`;
+const styledSocialLinks = css({
+	display: 'flex',
+	justifyContent: 'flex-start',
+	gap: '0.1875rem',
+	alignItems: 'center',
+});
 
-const SocialIcon = styled.li<{
-	isDarkBg: boolean;
-}>`
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
+const socialIcon = cva({
+	base: {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		width: 28,
+		height: 28,
+	},
+	variants: {
+		background: {
+			light: {
+				'& svg': {
+					color: 'semantic.text.grey.3',
 
-	& svg {
-		fill: ${({ isDarkBg }) =>
-			isDarkBg ? tokens.colors.GRAY.G8 : tokens.colors.GRAY.G3};
-	}
+					_hover: {
+						fill: 'semantic.icon.primary',
+					},
+				},
+			},
+			dark: {
+				'& svg': {
+					color: 'semantic.surface.light.grey.2',
 
-	&:hover {
-		& svg {
-			fill: ${({ isDarkBg }) =>
-				isDarkBg
-					? tokens.colors.BRAND_COLORS.WHITE
-					: tokens.colors.BRAND_COLORS.PURPS};
-		}
-	}
-`;
+					_hover: {
+						fill: 'semantic.text.white',
+					},
+				},
+			},
+		},
+	},
+});
 
 const SocialMedia = ({
 	isDarkBg = false,
@@ -82,10 +85,15 @@ const SocialMedia = ({
 	];
 
 	return (
-		<StyledSocialLinks isDarkBg={isDarkBg}>
+		<ul className={styledSocialLinks}>
 			{SOCIAL_DETAILS.map(item => {
 				return (
-					<SocialIcon key={item.icon.key} isDarkBg={isDarkBg}>
+					<li
+						key={item.icon.key}
+						className={socialIcon({
+							background: isDarkBg ? 'dark' : 'light',
+						})}
+					>
 						<a
 							href={item.href}
 							target='_blank'
@@ -93,10 +101,10 @@ const SocialMedia = ({
 						>
 							{item.icon}
 						</a>
-					</SocialIcon>
+					</li>
 				);
 			})}
-		</StyledSocialLinks>
+		</ul>
 	);
 };
 

@@ -1,4 +1,5 @@
-import { forwardRef, SVGAttributes } from 'react';
+import type { SVGAttributes } from 'react';
+import { forwardRef } from 'react';
 
 export interface IconProps extends SVGAttributes<SVGElement> {
 	children?: never;

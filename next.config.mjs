@@ -1,8 +1,12 @@
+// @ts-check
+
+// @ts-ignore
 import withImages from 'next-images';
-import withOffline from 'next-offline';
 import moduleTranspiler from 'next-transpile-modules';
+import nextPwa from '@ducanh2912/next-pwa';
 import bundleAnalyser from '@next/bundle-analyzer';
 import { withSentryConfig } from '@sentry/nextjs';
+import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 
 import {
 	apiRewrites,
@@ -25,45 +29,57 @@ const imageDomains = [
 	'cdn-s3-open.headout.com',
 ];
 
-const workboxOpts = {
-	cacheId: 'headout',
-	clientsClaim: true,
-	swDest: '../public/service-worker.js',
-	importScripts: ['https://ssl.widgets.webengage.com/js/service-worker.js'],
-	exclude: [/.*src\/css\/generated/, /\.map$/, /.*manifest.*\.js(?:on)?$/],
-	runtimeCaching: [
-		{
-			urlPattern:
-				/(?:www|api)\.(test-)?headout\.com\/api(\/v\d+)?\/(banners|city|language|currency|category|collection|blog|ugc|review)\//,
-			handler: 'NetworkFirst',
-			options: {
-				networkTimeoutSeconds: 3,
-				cacheName: 'api-cache',
-				expiration: {
-					maxEntries: 100,
-					maxAgeSeconds: 60 * 60,
-				},
-				cacheableResponse: {
-					statuses: [0, 200],
-				},
-			},
-		},
-		{
-			urlPattern: /https:\/\/use\.typekit\.net\/af\//,
-			handler: 'CacheFirst',
-			options: {
-				cacheName: 'cdn-fonts-cache',
-				expiration: {
-					maxEntries: 20,
-					maxAgeSeconds: 60 * 60 * 24 * 7,
-				},
-				cacheableResponse: {
-					statuses: [0, 200],
+const withNextPwa = nextPwa({
+	dest: 'public',
+	disable: process.env.NODE_ENV === 'development',
+	sw: 'service-worker.js',
+	register: false, // we manually register after 12s.
+	workboxOptions: {
+		cacheId: 'headout',
+		clientsClaim: true,
+		swDest: '../public/service-worker.js',
+		importScripts: [
+			'https://ssl.widgets.webengage.com/js/service-worker.js',
+		],
+		exclude: [
+			/.*src\/css\/generated/,
+			/\.map$/,
+			/.*manifest.*\.js(?:on)?$/,
+		],
+		runtimeCaching: [
+			{
+				urlPattern:
+					/(?:www|api)\.(test-)?headout\.com\/api(\/v\d+)?\/(banners|city|language|currency|category|collection|blog|ugc|review)\//,
+				handler: 'NetworkFirst',
+				options: {
+					networkTimeoutSeconds: 3,
+					cacheName: 'api-cache',
+					expiration: {
+						maxEntries: 100,
+						maxAgeSeconds: 60 * 60,
+					},
+					cacheableResponse: {
+						statuses: [0, 200],
+					},
 				},
 			},
-		},
-	],
-};
+			{
+				urlPattern: /https:\/\/use\.typekit\.net\/af\//,
+				handler: 'CacheFirst',
+				options: {
+					cacheName: 'cdn-fonts-cache',
+					expiration: {
+						maxEntries: 20,
+						maxAgeSeconds: 60 * 60 * 24 * 7,
+					},
+					cacheableResponse: {
+						statuses: [0, 200],
+					},
+				},
+			},
+		],
+	},
+});
 
 const withBundleAnalyzer = bundleAnalyser({
 	enabled: process.env.ANALYZE === 'true',
@@ -82,7 +98,7 @@ const withTM = moduleTranspiler([
 
 const moduleExports = withTM(
 	withBundleAnalyzer(
-		withOffline(
+		withNextPwa(
 			withImages({
 				rewrites: async () => {
 					return rewriteRules;
@@ -128,9 +144,6 @@ const moduleExports = withTM(
 				trailingSlash: true,
 				productionBrowserSourceMaps:
 					process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
-				generateInDevMode: false, // Generate service worker in dev mode
-				workboxOpts: workboxOpts,
-				dontAutoRegisterSw: true,
 				compiler: {
 					styledComponents: true,
 				},
@@ -162,6 +175,63 @@ const moduleExports = withTM(
 						test: /\.wasm$/,
 						use: ['url-loader'],
 					});
+
+					/* Handle node_modules css separately, as we would want to dynamically load 
+					them as per their use cases, instead of bundling them in the main css file */
+					config.module.rules.unshift({
+						test: /\.css$/i,
+						include: /node_modules/,
+						use: [
+							MiniCssExtractPlugin.loader,
+							{
+								loader: 'css-loader',
+								options: {
+									importLoaders: 1,
+									modules: false,
+									import: false,
+									url: false,
+								},
+							},
+						],
+					});
+
+					config.module.rules.push({
+						test: /\.css$/i,
+						exclude: /node_modules/,
+						use: [
+							{
+								loader: MiniCssExtractPlugin.loader,
+							},
+							{
+								loader: 'css-loader',
+								options: {
+									importLoaders: 1,
+									modules: {
+										auto: true,
+										localIdentName: '[local]',
+									},
+								},
+							},
+							{
+								loader: 'postcss-loader',
+								options: {
+									postcssOptions: {
+										plugins: [
+											'postcss-import',
+											'autoprefixer',
+										],
+									},
+								},
+							},
+						],
+					});
+
+					config.plugins.push(
+						new MiniCssExtractPlugin({
+							filename: 'static/css/[name].[contenthash].css',
+							chunkFilename: 'static/css/[id].[contenthash].css',
+						}),
+					);
 
 					// react-native-web
 					config.resolve.alias = {
@@ -214,6 +284,7 @@ const moduleExports = withTM(
 					return config;
 				},
 				assetPrefix: ['ondemand', 'development'].includes(
+					// @ts-ignore
 					process.env.NEXT_PUBLIC_NODE_ENV,
 				)
 					? null
@@ -231,6 +302,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);

@@ -1,12 +1,12 @@
 import * as React from 'react';
-import { HTMLProps } from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-const ChevronRightStyle = styled.svg`
-	width: 0.8025rem;
-	height: 0.8025rem;
-`;
+import { css, cx } from '@headout/pixie/css';
+
+const chevronRightStyles = css({
+	width: '0.8025rem',
+	height: '0.8025rem',
+});
+
 export const CloseSvg = (props: Record<string, any>) => {
 	return (
 		<svg viewBox='0 0 24 24' {...props}>
@@ -19,12 +19,13 @@ export const CloseSvg = (props: Record<string, any>) => {
 	);
 };
 
-export const ChevronRight = (props: any) => {
+export const ChevronRight = ({ className = '', ...props }: any) => {
 	return (
-		<ChevronRightStyle
+		<svg
 			viewBox='0 0 16 16'
 			fill='none'
 			xmlns='http://www.w3.org/2000/svg'
+			className={cx(chevronRightStyles, className || '')}
 			{...props}
 		>
 			<path
@@ -33,7 +34,7 @@ export const ChevronRight = (props: any) => {
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>
-		</ChevronRightStyle>
+		</svg>
 	);
 };
 

@@ -1,8 +1,9 @@
 import React from 'react';
-import { connect, ConnectedProps } from 'react-redux';
-import { NextRouter } from 'next/router';
+import type { ConnectedProps } from 'react-redux';
+import { connect } from 'react-redux';
+import type { NextRouter } from 'next/router';
 
-import { Itinerary } from 'Containers/common/Itinerary/interface';
+import type { Itinerary } from 'Containers/common/Itinerary/interface';
 
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
 
@@ -22,6 +23,7 @@ import {
 	getCalendarInventories,
 	getCitiesMap,
 	getCollectionCardIdsByCityCode,
+	getCurrentLanguageCode,
 	getCurrentPage,
 	getHost,
 	getItineraries,
@@ -90,6 +92,7 @@ type ProductPageElementsProps = {
 	isBot?: boolean;
 	poiInfo?: any;
 	itineraryData?: Itinerary[];
+	languageCode: string;
 	router: NextRouter;
 };
 
@@ -366,6 +369,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		isBot,
 		poiInfo,
 		itineraryData: getItineraries(state, id)?.itineraries,
+		languageCode: getCurrentLanguageCode(state),
 	};
 };
 

@@ -5,11 +5,12 @@ import styled from 'styled-components';
 import { css as pixieCSS, cx } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
-import { TSupportedPaymentMethods } from 'Utils/mappedProps';
+import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import { getPaymentMethodInfo } from 'Utils/paymentUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { PAYMENT_METHOD } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 

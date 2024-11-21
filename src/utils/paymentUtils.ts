@@ -20,6 +20,8 @@ import { handleBookingError } from 'Thunks/booking';
 import { setBookingId, setBookingResponseData } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import type {
+	TPaymentMethod} from 'Constants/constants';
 import {
 	ADYEN,
 	APPLE_PAY,
@@ -32,8 +34,7 @@ import {
 	PAYMENT_METHOD_ICONS,
 	PAYPAL_SDK,
 	QUERY_PARAM,
-	SENTRY_TAGS,
-	TPaymentMethod,
+	SENTRY_TAGS
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -42,7 +43,7 @@ import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
-import { mappedStateTypes, TSupportedPaymentMethods } from './mappedProps';
+import type { mappedStateTypes, TSupportedPaymentMethods } from './mappedProps';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,

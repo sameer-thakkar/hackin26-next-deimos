@@ -90,7 +90,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 

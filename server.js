@@ -36,6 +36,8 @@ const removeScripts = html => {
 const getByteLength = payload =>
 	new TextEncoder().encode(payload).buffer.byteLength;
 
+const appRouterRoutes = ['privacy-policy'];
+
 app.prepare().then(() => {
 	const server = express();
 
@@ -151,6 +153,41 @@ app.prepare().then(() => {
 		} else {
 			next();
 		}
+	});
+
+	// need a better solution of this using nextjs middleware.
+	server.use((req, res, next) => {
+		const path = req.path;
+
+		if (appRouterRoutes.some(route => path.includes(route))) {
+			const pathArray = path.split('/').filter(Boolean);
+			const query = req.query;
+			const searchParams = new URLSearchParams(query);
+			const hasLang = pathArray.length > 1;
+
+			if (!hasLang) {
+				searchParams.set('isFallbackLang', 'true');
+				req.url = `/en/${pathArray[0]}/?${searchParams.toString()}`;
+				req.query = {
+					...query,
+					isFallbackLang: 'true',
+				};
+			}
+		}
+
+		next();
+	});
+
+	server.use((req, res, next) => {
+		const path = req.path;
+		const query = req.query;
+
+		req.headers = Object.assign({}, req.headers, {
+			'x-query': JSON.stringify(query),
+			'x-pathname': path,
+		});
+
+		next();
 	});
 
 	server.use((req, res, next) => {

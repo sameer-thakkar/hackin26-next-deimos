@@ -1,9 +1,8 @@
-import React, { MutableRefObject, useRef, useState } from 'react';
-import classNames from 'classnames';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+'use client';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import React, { MutableRefObject, useRef, useState } from 'react';
+
+import { css, cva, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 
@@ -11,173 +10,173 @@ import { CancelSvg } from 'Assets/svg/product';
 
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+const corePopupSlide = cva({
+	base: {
+		position: 'fixed',
+		top: 0,
+		left: 0,
+		right: 0,
+		bottom: 0,
+		zIndex: 999,
+		visibility: 'hidden',
+		transition: 'visibility 0.2s',
 
-const CorePopupSlideStyled = styled.div<{
-	isSelectorModal?: boolean;
-	$allowTouchEvents?: boolean;
-	$fullHeight?: boolean;
-	$zIndex?: number;
-}>`
-	position: fixed;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	z-index: 999;
-	z-index: ${props => props.$zIndex ?? 999};
-	visibility: hidden;
-	transition: visibility 0.2s;
+		'&.core-popup-show': {
+			visibility: 'visible',
 
-	&.core-popup-show {
-		visibility: visible;
+			'& .core-popup-background, .core-popup-slide-header': {
+				opacity: 1,
+			},
 
-		.core-popup-background,
-		.core-popup-slide-header {
-			opacity: 1;
-		}
+			'& .core-popup-slide-body': {
+				transform: 'translate3d(0, 0, 0)',
+			},
+		},
 
-		.core-popup-slide-body {
-			transform: translate3d(0, 0, 0);
-		}
-	}
+		'& .core-popup-slide-body': {
+			position: 'fixed',
+			bottom: 0,
+			left: 0,
+			background: 'semantic.surface.light.white',
+			width: '100%',
+			transform: 'translate3d(0, 100%, 0)',
+			transition: '200ms linear',
+			borderRadius: '1.25rem 1.25rem 0 0',
 
-	.core-popup-slide-body {
-		position: fixed;
-		top: ${({ $fullHeight }) => ($fullHeight ? '4.0625rem' : '')};
-		bottom: 0;
-		left: 0;
-		background: ${colors.WHITE};
-		height: ${({ $fullHeight }) =>
-			$fullHeight ? 'calc(100% - 4.0625rem)' : 'max-content'};
-		width: 100%;
-		transform: translate3d(0, 100%, 0);
-		transition: 200ms linear;
-	}
+			'& .selector-modal': {
+				height: '100%',
+				padding: '0.9375rem 0 0',
 
-	.core-popup-slide-body {
-		border-radius: 1.25rem 1.25rem 0px 0px;
+				'& .selection-list-item': {
+					padding: '1rem 0',
+					borderBottom: '1px solid',
+					borderColor: 'semantic.dividers.dark',
 
-		.selector-modal {
-			height: 100%;
-		}
+					'& span': {
+						textStyle: 'Semantics/UI Label/Medium',
+					},
 
-		.selection-list {
-			height: calc(100% - 5.625rem);
-			overflow: auto;
-			padding: 0 1.5rem;
-		}
+					'& .selected-check': {
+						width: '1.25rem',
+						height: '1.25rem',
+					},
+				},
+			},
 
-		.modal-header {
-			width: 100vw;
-		}
+			'& .selection-list': {
+				height: 'calc(100% - 5.625rem)',
+				overflow: 'auto',
+				padding: '0 1.5rem',
+			},
 
-		.search-bar {
-			height: 3.25rem;
-			width: calc(100vw - 3rem);
-			border-radius: 0.5rem;
-			border: 1px solid ${colors.GREY_DS.G6};
-			background: ${colors.WHITE};
-			margin: 0 auto;
+			'& .modal-header': {
+				width: '100vw',
+			},
 
-			.search-icon {
-				margin: 0 0.625rem 0 1.125rem;
-				width: 0.75rem;
-				height: 0.75rem;
-				fill: ${colors.GREY_DS.G2};
-			}
+			'& .search-bar': {
+				height: '3.25rem',
+				width: 'calc(100vw - 3rem)',
+				borderRadius: '0.5rem',
+				border: '1px solid',
+				borderColor: 'semantic.dividers.dark',
+				background: 'semantic.surface.light.white',
+				margin: '0 auto',
 
-			input {
-				background: ${colors.WHITE};
-				color: ${colors.GREY_DS.G4a};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-			}
-		}
+				'& .search-icon': {
+					margin: '0 0.625rem 0 1.125rem',
+					width: '0.75rem',
+					height: '0.75rem',
+					fill: 'semantic.text.grey.2',
+				},
 
-		.selector-modal .close-icon {
-			display: none;
-		}
+				'& input': {
+					background: 'semantic.surface.light.white',
+					color: 'semantic.text.grey.2',
+					textStyle: 'Semantics/UI Label/Medium',
+				},
+			},
 
-		.selector-modal {
-			padding: 0.9375rem 0 0;
+			'& .selector-modal .close-icon': {
+				display: 'none',
+			},
+		},
+	},
+	variants: {
+		fullHeight: {
+			true: {
+				'& .core-popup-slide-body': {
+					top: '4.0625rem',
+					height: 'calc(100% - 4.0625rem)',
+				},
+			},
+			false: {
+				'& .core-popup-slide-body': {
+					top: '',
+					height: 'max-content',
+				},
+			},
+		},
+		allowTouchEvents: {
+			true: {
+				'& .core-popup-slide-body, .core-popup-background': {
+					touchAction: 'none',
+				},
+			},
+		},
+	},
+});
 
-			.selection-list-item {
-				padding: 1rem 0;
-				border-bottom: 1px solid ${colors.GREY_DS.G6};
+const corePoppupSlideHeader = css({
+	position: 'absolute',
+	left: '0',
+	right: '0',
+	padding: '1.25rem 1.25rem 0',
+	opacity: 0,
+	transition: '200ms linear',
 
-				span {
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-				}
+	'& .core-popup-slide-heading': {
+		color: 'semantic.text.light.white',
+		fontSize: '1.25rem',
+		lineHeight: '1.5625rem',
+	},
 
-				.selected-check {
-					width: 1.25rem;
-					height: 1.25rem;
-				}
-			}
-		}
-	}
+	'& svg': {
+		height: '1.5625rem',
+		width: '1.5625rem',
+		float: 'right',
+		fill: 'semantic.text.light.white',
+	},
+});
 
-	${({ $allowTouchEvents }) =>
-		$allowTouchEvents &&
-		`
-		.core-popup-slide-body, .core-popup-background {
-			touch-action: none;
-		}
-	`}
-`;
+const corePopupBackground = css({
+	position: 'absolute',
+	top: '0',
+	left: '0',
+	right: '0',
+	bottom: '0',
+	opacity: 0,
+	backgroundColor: 'rgba(0, 0, 0, 0.7)',
+	transition: '200ms linear',
+});
 
-const CorePopupSlideHeader = styled.div`
-	position: absolute;
-	left: 0;
-	right: 0;
-	padding: 1.25rem 1.25rem 0;
-	opacity: 0;
-	transition: 200ms linear;
+const topNotch = css({
+	height: '0.25rem',
+	width: '2.125rem',
+	position: 'absolute',
+	left: '50%',
+	top: '0.375rem',
+	borderRadius: '0.75rem',
+	background: 'core.grey.300',
+	transform: 'translateX(-50%)',
+});
 
-	.core-popup-slide-heading {
-		color: ${colors.WHITE};
-		font-size: 1.25rem;
-		line-height: 1.5625rem;
-	}
-
-	svg {
-		height: 1.5625rem;
-		width: 1.5625rem;
-		float: right;
-		fill: ${colors.WHITE};
-	}
-`;
-
-const CorePopupBackground = styled.div`
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	bottom: 0;
-	opacity: 0;
-	background-color: rgba(0, 0, 0, 0.7);
-	transition: 200ms linear;
-`;
-
-const TopNotch = styled.div`
-	height: 0.25rem;
-	width: 2.125rem;
-	position: absolute;
-	left: 50%;
-	top: 0.375rem;
-	border-radius: 0.75rem;
-	background: ${colors.GREY_DS.G6};
-	transform: translateX(-50%);
-`;
-
-const TopDragger = styled.div`
-	position: absolute;
-	top: 0;
-	left: 0;
-	right: 0;
-	height: 1.25rem;
-`;
+const topDragger = css({
+	position: 'absolute',
+	top: '0',
+	left: '0',
+	right: '0',
+	height: '1.25rem',
+});
 
 type Props = {
 	heading?: string;
@@ -267,53 +266,59 @@ const PopUpSlide = ({
 		setStartY(0);
 	};
 
-	const contentClassName = classNames({
-		'core-popup-slide-body': true,
-		'modal-categories-selection': isCategoriesModal,
-		'modal-filters-selection': isFiltersModal,
-	});
-
 	return (
-		<CorePopupSlideStyled
-			isSelectorModal
-			$allowTouchEvents={allowTouchEvents}
-			$fullHeight={fullHeight}
-			$zIndex={zIndex}
-			className={`core-popup-container ${ContainerClassName} ${
-				visible ? 'core-popup-show' : ''
-			}`}
+		<div
+			className={cx(
+				corePopupSlide({ fullHeight, allowTouchEvents }),
+				'core-popup-container',
+				ContainerClassName,
+				visible && 'core-popup-show',
+			)}
+			style={{ zIndex: zIndex ?? 999 }}
 		>
-			<CorePopupBackground
-				className='core-popup-background'
+			<div
+				className={cx(corePopupBackground, 'core-popup-background')}
 				onClick={clickEvent}
 			/>
 
 			<Conditional
 				if={!(isCategoriesModal || isFiltersModal || isSelectorModal)}
 			>
-				<CorePopupSlideHeader className='core-popup-slide-header'>
+				<div
+					className={cx(
+						corePoppupSlideHeader,
+						'core-popup-slide-header',
+					)}
+				>
 					<span className='core-popup-slide-heading'>{heading}</span>
 					<span onClick={clickEvent}>
 						<CancelSvg />
 					</span>
-				</CorePopupSlideHeader>
+				</div>
 			</Conditional>
 			<div
 				ref={popupRef}
-				className={contentClassName}
+				className={cx(
+					'core-popup-slide-body',
+					isCategoriesModal && 'modal-categories-selection',
+					isFiltersModal && 'modal-filters-selection',
+				)}
 				onTouchStart={allowTouchEvents ? onTouchStart : () => {}}
 				onTouchMove={allowTouchEvents ? onTouchMove : () => {}}
 				onTouchEnd={allowTouchEvents ? onTouchEnd : () => {}}
 			>
-				<TopDragger className='top-dragger' ref={topDraggerRef} />
+				<div
+					className={cx(topDragger, 'top-dragger')}
+					ref={topDraggerRef}
+				/>
 				<Conditional
 					if={isCategoriesModal || isFiltersModal || isSelectorModal}
 				>
-					<TopNotch />
+					<div className={topNotch} />
 				</Conditional>
 				{children}
 			</div>
-		</CorePopupSlideStyled>
+		</div>
 	);
 };
 

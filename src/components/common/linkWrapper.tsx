@@ -9,6 +9,7 @@ type Props = {
 	className?: string;
 	linkProps?: any;
 	href?: any;
+	prefetch?: boolean;
 };
 
 const LinkWrapper = ({
@@ -19,6 +20,7 @@ const LinkWrapper = ({
 	className,
 	href,
 	linkProps,
+	prefetch = false,
 }: Props) => {
 	switch (true) {
 		case noLinkCondition:
@@ -38,7 +40,7 @@ const LinkWrapper = ({
 		default:
 			return (
 				<Link
-					prefetch={false}
+					prefetch={prefetch}
 					href={href}
 					as={url}
 					className={className}
