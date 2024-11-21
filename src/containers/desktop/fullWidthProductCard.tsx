@@ -3,7 +3,7 @@ import React, { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
-import type { TLanguageCode } from '@headout/aqua';
+import { TLanguageCode } from '@headout/aqua';
 import { HorizontalProductCardDweb } from '@headout/espeon/components';
 
 import { trackEvent } from 'Utils/analytics';

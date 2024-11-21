@@ -1,6 +1,6 @@
 import { useState } from 'react';
-
-import { css, cva } from '@headout/pixie/css';
+/* eslint-disable-next-line no-restricted-imports */
+import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -12,68 +12,61 @@ import { StackedCardSvg } from 'Assets/svg/feedPage/StackedCardSvg';
 
 import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 
-const mainContainer = css({
-	position: 'relative',
-});
+import colors from 'Static/typography/colors';
 
-const iconContainer = cva({
-	base: {
-		display: 'flex',
-		justifyContent: 'center',
-		alignItems: 'center',
-		width: '2.625rem',
-		minWidth: '2.625rem',
-		height: '2.625rem',
-		borderRadius: '0.25rem',
-		border: '1px solid',
-		borderColor: 'semantic.dividers.dark',
-		backgroundColor: 'semantic.surface.light.grey.2',
-		overflow: 'hidden',
+const MainContainer = styled.div`
+	position: relative;
+`;
 
-		'& svg': {
-			width: '1.125rem',
-			height: '1.125rem',
-		},
-	},
-	variants: {
-		showStackedCards: {
-			true: {
-				position: 'relative',
-			},
-			false: {},
-		},
-	},
-});
+const IconContainer = styled.div<{
+	$showStackedCards?: boolean;
+	$isFallback?: boolean;
+}>`
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	width: 2.625rem;
+	min-width: 2.625rem;
+	height: 2.625rem;
+	border-radius: 0.25rem;
+	border: 1px solid ${colors.GREY.E2};
+	background-color: ${colors.GREY.F8};
+	overflow: hidden;
 
-const resultImage = cva({
-	base: {
-		borderRadius: '0',
-	},
-	variants: {
-		showStackedCards: {
-			true: {
-				position: 'relative',
-				zIndex: 1,
-				border: '1px solid',
-				borderColor: 'core.primary.white',
-				boxShadow:
-					'0px -1px 2px rgba(0, 0, 0, 0.08), 0px 4px 8px rgba(0, 0, 0, 0.12)',
-			},
-			false: {},
-		},
-	},
-});
+	.result-image {
+		border-radius: 0;
+	}
 
-const stackedCardContainer = css({
-	position: 'absolute',
-	marginLeft: '-0.3125rem',
-	marginTop: '-0.4375rem',
+	svg {
+		width: 1.125rem;
+		height: 1.125rem;
+	}
 
-	'& svg': {
-		width: '3.25rem',
-		height: '3.25rem',
-	},
-});
+	${({ $showStackedCards }) =>
+		$showStackedCards &&
+		`
+		position: relative;
+
+		.result-image {
+			position: relative;
+			z-index: 1;
+			border: 1px solid ${colors.WHITE};
+			box-shadow: 0px -1px 2px rgba(0, 0, 0, 0.08),
+				0px 4px 8px rgba(0, 0, 0, 0.12);
+		}
+	`}
+`;
+
+const StackedCardContainer = styled.div`
+	position: absolute;
+	margin-left: -0.3125rem;
+	margin-top: -0.4375rem;
+
+	svg {
+		width: 3.25rem;
+		height: 3.25rem;
+	}
+`;
 
 const FallbackIcons = {
 	city: <LocationSvg />,
@@ -106,30 +99,30 @@ const SearchItemImage = ({
 		searchType !== SEARCH_ENTITY_TYPE.CITY
 	) {
 		return (
-			<div className={mainContainer}>
+			<MainContainer>
 				<Conditional if={showStackedCards}>
-					<div className={stackedCardContainer}>
+					<StackedCardContainer>
 						<StackedCardSvg />
-					</div>
+					</StackedCardContainer>
 				</Conditional>
-				<div className={iconContainer({ showStackedCards })}>
+				<IconContainer $showStackedCards={showStackedCards}>
 					<Image
-						className={resultImage({ showStackedCards })}
+						className='result-image'
 						src={imageUrl}
 						width={42}
 						height={42}
 						alt={alt}
 						onError={handleImageError}
 					/>
-				</div>
-			</div>
+				</IconContainer>
+			</MainContainer>
 		);
 	}
 
 	return (
-		<div className={iconContainer()}>
+		<IconContainer $isFallback={isFallback}>
 			{FallbackIcons[searchType] || FallbackIcons['default']}
-		</div>
+		</IconContainer>
 	);
 };
 

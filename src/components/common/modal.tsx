@@ -1,8 +1,6 @@
-'use client';
-
 import React, { ReactNode } from 'react';
-
-import { css, cx } from '@headout/pixie/css';
+/* eslint-disable-next-line no-restricted-imports */
+import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 
@@ -10,92 +8,86 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
-const coreModalContainer = css({
-	alignItems: 'center',
-	background: 'rgba(0, 0, 0, 0.5)',
-	WebkitBoxSizing: 'border-box',
-	MozBoxSizing: 'border-box',
-	boxSizing: 'border-box',
-	display: 'flex',
-	height: '100%',
-	justifyContent: 'center',
-	left: '0',
-	opacity: 1,
-	position: 'fixed',
-	top: '0',
-	WebkitTransition: 'all 0.2s ease',
-	MozTransition: 'all 0.2s ease',
-	msTransition: 'all 0.2s ease',
-	OTransition: 'all 0.2s ease',
-	width: '100%',
-	zIndex: 999,
+const CoreModalContainer = styled.div`
+	align-items: center;
+	background: rgba(0, 0, 0, 0.5);
+	-webkit-box-sizing: border-box;
+	-moz-box-sizing: border-box;
+	box-sizing: border-box;
+	display: flex;
+	height: 100%;
+	justify-content: center;
+	left: 0;
+	opacity: 1;
+	position: fixed;
+	top: 0;
+	-webkit-transition: all 0.2s ease;
+	-moz-transition: all 0.2s ease;
+	-ms-transition: all 0.2s ease;
+	-o-transition: all 0.2s ease;
+	width: 100%;
+	z-index: 999;
 
-	'& .right-end-modal': {
-		alignItems: 'flex-start !important',
-		justifyContent: 'flex-end !important',
-	},
+	.right-end-modal {
+		align-items: flex-start !important;
+		justify-content: flex-end !important;
+	}
 
-	'& .core-modal-content': {
-		alignItems: 'center',
-		background: '#fff',
-		// @ts-expect-error
-		WebkitBoxShadow: '0 0 20px rgba(0, 0, 0, 0.1)',
-		MozBoxShadow: '0 0 20px rgba(0, 0, 0, 0.1)',
-		boxShadow: '0 0 20px rgba(0, 0, 0, 0.1)',
-		WebkitBoxSizing: 'border-box',
-		MozBoxSizing: 'border-box',
-		boxSizing: 'border-box',
-		display: 'flex',
-		flexDirection: 'column',
-		justifyContent: 'center',
-		minHeight: '50%',
-		minWidth: '80%',
-		overflow: 'auto',
-		position: 'relative',
-	},
+	.core-modal-content {
+		align-items: center;
+		background: #fff;
+		-webkit-box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		-moz-box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+		-webkit-box-sizing: border-box;
+		-moz-box-sizing: border-box;
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		min-height: 50%;
+		min-width: 80%;
+		overflow: auto;
+		position: relative;
+	}
 
-	'& .core-modal-content.display-block': {
-		display: 'block',
-	},
+	.core-modal-content.display-block {
+		display: block;
+	}
+	.core-modal-content.fixed-width {
+		min-width: auto;
+		width: 23.4375rem;
+	}
+	.core-modal-content.large-fixed-width {
+		min-width: auto;
+		width: 37.5rem;
+	}
+	.core-modal-content.full-width {
+		min-width: auto;
+		width: 100vw;
+	}
+	.core-modal-content.full-width-height {
+		height: 100vh;
+		min-width: auto;
+		width: 100vw;
+	}
+	.core-modal-hide {
+		height: 0;
+		opacity: 0;
+		top: 50%;
+	}
+`;
 
-	'& .core-modal-content.fixed-width': {
-		minWidth: 'auto',
-		width: '23.4375rem',
-	},
-
-	'& .core-modal-content.large-fixed-width': {
-		minWidth: 'auto',
-		width: '37.5rem',
-	},
-
-	'& .core-modal-content.full-width': {
-		minWidth: 'auto',
-		width: '100vw',
-	},
-
-	'& .core-modal-content.full-width-height': {
-		height: '100vh',
-		minWidth: 'auto',
-		width: '100vw',
-	},
-
-	'& .core-modal-hide': {
-		height: '0',
-		opacity: 0,
-		top: '50%',
-	},
-});
-
-const closeButton = css({
-	height: '1.5rem',
-	width: '1.5rem',
-	zIndex: 2,
-	position: 'absolute',
-	top: '1.5rem',
-	right: '0.75rem',
-	margin: '0.5rem',
-	cursor: 'pointer',
-});
+export const CloseButton = styled.div`
+	height: 1.5rem;
+	width: 1.5rem;
+	z-index: 2;
+	position: absolute;
+	top: 1.5rem;
+	right: 0.75rem;
+	margin: 0.5rem;
+	cursor: pointer;
+`;
 
 type OwnProps = {
 	containerClassName?: string;
@@ -175,14 +167,10 @@ class Modal extends React.Component<OwnProps> {
 			showCloseButton,
 		} = this.props;
 		return preserveContent || open ? (
-			<div
-				className={cx(
-					coreModalContainer,
-					'core-modal-container',
-					containerClassName,
-					!open ? 'core-modal-hide' : '',
-					!open ? containerHideClassName : '',
-				)}
+			<CoreModalContainer
+				className={`core-modal-container ${containerClassName} ${
+					!open ? `core-modal-hide ${containerHideClassName}` : ''
+				}`}
 				onClick={e => {
 					e.preventDefault();
 					if (onRequestClose) {
@@ -200,8 +188,8 @@ class Modal extends React.Component<OwnProps> {
 					style={dimensionsStyle}
 				>
 					<Conditional if={showCloseButton}>
-						<div
-							className={cx(closeButton, 'modal-close-button')}
+						<CloseButton
+							className='modal-close-button'
 							onClick={() =>
 								onRequestClose?.(
 									MODAL_CLOSE_REASON.CLOSE_BUTTON,
@@ -209,11 +197,11 @@ class Modal extends React.Component<OwnProps> {
 							}
 						>
 							<CloseIcon />
-						</div>
+						</CloseButton>
 					</Conditional>
 					{children}
 				</div>
-			</div>
+			</CoreModalContainer>
 		) : null;
 	}
 }

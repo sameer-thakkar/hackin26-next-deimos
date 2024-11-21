@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import Swiper from 'Components/common/customSwiper';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';

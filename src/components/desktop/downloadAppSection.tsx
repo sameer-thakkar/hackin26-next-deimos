@@ -1,10 +1,15 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
+/* eslint-disable-next-line no-restricted-imports */
+import styled from 'styled-components';
 
-import { css, sva } from '@headout/pixie/css';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
 	getAppVendorIcons,
@@ -12,117 +17,90 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const downloadAppSectionRecipe = sva({
-	slots: ['container', 'phoneWrapper', 'appDetails'],
-	base: {
-		container: {
-			display: 'flex',
-			justifyContent: 'space-between',
-			alignItems: 'center',
-			minWidth: '70rem',
-			maxWidth: '75rem',
-			margin: '0 auto',
-			overflow: 'hidden',
-		},
-		phoneWrapper: {
-			'& img': {
-				objectFit: 'cover',
-			},
-		},
-		appDetails: {
-			display: 'flex',
-			flexDirection: 'column',
-			justifyContent: 'center',
-		},
-	},
-	variants: {
-		isMid: {
-			true: {
-				container: {
-					height: '21.625rem',
-					background: 'core.purps.10',
-					borderRadius: '0.75rem',
-				},
-				phoneWrapper: {
-					'& img': {
-						background: 'core.purps.10',
-					},
-				},
-				appDetails: {
-					marginTop: '0',
-					padding: '4rem 4.875rem 5.25rem',
-				},
-			},
-			false: {
-				container: {
-					height: '24.125rem',
-					background: 'semantic.surface.light.white',
-					borderRadius: 0,
-				},
-				phoneWrapper: {
-					'& img': {
-						background: 'semantic.surface.light.white',
-					},
-				},
-				appDetails: {
-					marginTop: '0.875rem',
-					padding: 0,
-				},
-			},
-		},
-	},
-});
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
 
-const sectionTitle = css({
-	color: 'semantic.text.grey.2',
-	cursor: 'default',
-	marginTop: '0.9375rem',
-	textStyle: 'Semantics/Display/Small',
-});
+const DownloadAppContainer = styled.div`
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	min-width: 70rem;
+	max-width: 75rem;
+	height: ${props => ((props as any).isMid ? '21.625rem' : '24.125rem')};
+	margin: 0 auto;
+	background: ${props =>
+		(props as any).isMid ? colors.GREY.FLOATING : 'colors.WHITE'};
+	border-radius: ${props => ((props as any).isMid ? '0.75rem' : 0)};
+	overflow: hidden;
 
-const sectionSubtitle = css({
-	marginTop: '1rem',
-	color: 'semantic.text.grey.2',
-	width: '27rem',
-	cursor: 'default',
-	textStyle: 'Semantics/Para/Large',
-});
+	.phone-wrapper {
+		img {
+			background: ${props =>
+				(props as any).isMid ? colors.GREY.FLOATING : colors.WHITE};
+			object-fit: cover;
+		}
+	}
 
-const downloadLinks = css({
-	display: 'flex',
-	marginTop: '3rem',
+	.on-visible picture > img {
+		background: none;
+	}
+`;
 
-	'& a img': {
-		height: '2.5rem',
-	},
-});
+const AppDetailsSection = styled.div`
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	margin-top: ${props => ((props as any).isMid ? '0' : '0.875rem')};
+	padding: ${props => ((props as any).isMid ? '4rem 4.875rem 5.25rem' : 0)};
 
-const playStore = css({
-	marginLeft: '1rem',
-});
+	.title {
+		color: ${colors.GREY_DS.G2};
+		cursor: default;
+		margin-top: 0.9375rem;
+		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+	}
 
-type Props = {
-	isMid?: boolean;
-	languageCode?: string;
-};
+	.subtitle {
+		margin-top: 1rem;
+		color: ${colors.GREY_DS.G2};
+		width: 27rem;
+		cursor: default;
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	}
 
-const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
+	.download-links {
+		display: flex;
+		margin-top: 3rem;
+
+		a img {
+			height: 2.5rem;
+		}
+	}
+
+	.play-store {
+		margin-left: 1rem;
+	}
+`;
+
+// TODO: combine all related components into a single component
+const DownloadAppSection = ({ isMid }: { isMid?: boolean }) => {
+	const languageCode = useSelector(state =>
+		getCurrentLanguageCode(state),
+	)?.toLowerCase();
 	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
-	const { container, phoneWrapper, appDetails } = downloadAppSectionRecipe({
-		isMid,
-	});
 
 	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(languageCode);
+
 	return (
-		<div className={container}>
-			<div className={appDetails}>
-				<LH2 className={sectionTitle}>
-					{strings.DOWNLOAD_APPS.TITLE}
-				</LH2>
-				<LSpan className={sectionSubtitle}>
+		// @ts-expect-error TS(2769): No overload matches this call.
+		<DownloadAppContainer isMid={isMid}>
+			{/* @ts-expect-error TS(2769): No overload matches this call. */}
+			<AppDetailsSection isMid={isMid}>
+				<LH2 className='title'>{strings.DOWNLOAD_APPS.TITLE}</LH2>
+				<LSpan className='subtitle'>
 					{strings.DOWNLOAD_APPS.SUB_HEADING}
 				</LSpan>
-				<div className={downloadLinks}>
+				<div className='download-links'>
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
@@ -142,7 +120,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 						rel='noopener noreferrer'
 						target='_blank'
 						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode}`}
-						className={playStore}
+						className='play-store'
 						onMouseDown={e => {
 							e.stopPropagation();
 						}}
@@ -155,9 +133,9 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 						/>
 					</a>
 				</div>
-			</div>
-			<div className={phoneWrapper}>
-				<div>
+			</AppDetailsSection>
+			<div className='phone-wrapper'>
+				<div className='iphone-wrapper'>
 					<Image
 						alt='iphone'
 						className='image'
@@ -167,7 +145,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					/>
 				</div>
 			</div>
-		</div>
+		</DownloadAppContainer>
 	);
 };
 

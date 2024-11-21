@@ -1,5 +1,4 @@
-import type { ReactElement} from 'react';
-import React, { useEffect, useRef } from 'react';
+import React, { ReactElement, useEffect, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -12,7 +11,7 @@ import {
 } from 'Containers/mobile/customFields.style';
 
 import Conditional from 'Components/common/conditional';
-import type { TAvailablePaymentMethod } from 'Components/common/multiPaymentMethodSelection';
+import { TAvailablePaymentMethod } from 'Components/common/multiPaymentMethodSelection';
 import { RadioButton } from 'Components/common/radioButton';
 
 import useOnScreen from 'Hooks/useOnScreen';

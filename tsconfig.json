@@ -26,10 +26,7 @@
 			"Reducers/*": ["src/reducers/*"],
 			"ReduxTypes/*": ["src/reduxTypes/*"],
 			"Tests/*": ["tests/*"],
-			"Models/*": ["src/models/*"],
-			"State/*": ["src/state/*"],
-			"ServerUtils/*": ["app/src/utils/*"],
-			"Api/*": ["app/src/api/*"]
+			"Models/*": ["src/models/*"]
 		},
 		"skipLibCheck": true,
 		"strict": true,
@@ -41,20 +38,8 @@
 		"isolatedModules": true,
 		"incremental": true,
 		"noUnusedParameters": true,
-		"noImplicitAny": true,
-		"plugins": [
-			{
-				"name": "next"
-			}
-		]
+		"noImplicitAny": true
 	},
-	"include": [
-		"next-env.d.ts",
-		"**/*.ts",
-		"**/*.tsx",
-		"**/*.js",
-		"**/*.jsx",
-		".next/types/**/*.ts"
-	],
+	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "**/*.js", "**/*.jsx"],
 	"exclude": ["node_modules"]
 }

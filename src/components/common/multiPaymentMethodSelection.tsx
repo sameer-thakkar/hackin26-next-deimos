@@ -1,6 +1,5 @@
-import type { ReactNode} from 'react';
-import React, { useEffect } from 'react';
-import type { ReactElement } from 'react-markdown/lib/react-markdown';
+import React, { ReactNode, useEffect } from 'react';
+import { ReactElement } from 'react-markdown/lib/react-markdown';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -21,7 +20,7 @@ import {
 	trackPaymentFieldAdded,
 } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
-import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
+import { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
@@ -36,13 +35,12 @@ import {
 	ANALYTICS_PROPERTIES,
 	TRIGGERED_BY,
 } from 'Constants/analytics';
-import type {
-	TPaymentMethod,
-	TPaymentMethodIcon} from 'Constants/constants';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
-	PAYMENT_METHODS_CONTAINER_ID
+	PAYMENT_METHODS_CONTAINER_ID,
+	TPaymentMethod,
+	TPaymentMethodIcon,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

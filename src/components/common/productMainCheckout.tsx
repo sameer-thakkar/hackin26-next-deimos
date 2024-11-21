@@ -44,7 +44,7 @@ import { debounce, formatPrice } from 'Utils/gen';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { error } from 'Utils/logUtils';
-import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
+import { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	checkWhichPaymentMethod,
 	getGooglePayClient,
@@ -74,9 +74,6 @@ import {
 } from 'Utils/urlUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
-import type {
-	TExpressCheckoutOptions,
-	TPaymentGatewayType} from 'Constants/constants';
 import {
 	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
@@ -89,11 +86,13 @@ import {
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	SURVEY,
-	THREE_DS_REDIRECT_TYPE
+	TExpressCheckoutOptions,
+	THREE_DS_REDIRECT_TYPE,
+	TPaymentGatewayType,
 } from 'Constants/constants';
 
 import AdyenPaymentFields from './paymentFields/adyenPaymentFields';
-import type { TPaymentCard } from './paymentFields/interface';
+import { TPaymentCard } from './paymentFields/interface';
 import { AffirmPromotionalMessages } from './affirmPromotionalMessages';
 
 type Props = {

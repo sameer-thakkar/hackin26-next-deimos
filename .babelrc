@@ -1,9 +1,5 @@
 {
-	"presets": [
-		"next/babel",
-		"@babel/preset-env",
-		["@babel/preset-react", { "runtime": "automatic" }]
-	],
+	"presets": ["next/babel"],
 	"plugins": [
 		"babel-plugin-styled-components",
 		[

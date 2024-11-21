@@ -2,8 +2,7 @@ import { useState } from 'react';
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
-import type { TPaymentMethod } from 'Constants/constants';
-import { PAYMENT_METHOD } from 'Constants/constants';
+import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
 import { supportedPaymentMethods } from 'Constants/mocks/booking';
 
 import MultiPaymentMethodSelection from './multiPaymentMethodSelection';

@@ -27,7 +27,6 @@ export const isWhitelabel = ({ host }: { host?: string }) => {
 	}
 	switch (host) {
 		case 'www.localhost.com':
-		case 'localhost:4000':
 		case 'www.test-headout.com':
 		case 'www.stage-headout.com':
 		case 'next-deimos.test-headout.internal':

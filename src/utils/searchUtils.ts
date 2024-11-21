@@ -128,7 +128,7 @@ export const getSearchPageUrl = ({
 }: {
 	lang: string;
 	query: string;
-	currentCity?: { displayName: string; name: string } | null;
+	currentCity?: { displayName: string; name: string };
 }) => {
 	return `${lang ? `/${lang}` : ''}/search?q=${query}&c=${getWebPathString(
 		currentCity?.name || '',

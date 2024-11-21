@@ -77,14 +77,8 @@ interface Props {
 }
 
 const CityCollectionsPage = (props: Props) => {
-	const {
-		helmetFunctions,
-		collectionIds,
-		cityDisplayName,
-		query,
-		city,
-		languageCode,
-	} = props;
+	const { helmetFunctions, collectionIds, cityDisplayName, query, city } =
+		props;
 	const { lang } = query;
 	const urlSlugs = city.urlSlugs;
 	const linkTexts = [
@@ -122,7 +116,7 @@ const CityCollectionsPage = (props: Props) => {
 			<BreadCrumbContainer>
 				<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 			</BreadCrumbContainer>
-			<DownloadAppSection isMid languageCode={languageCode} />
+			<DownloadAppSection isMid />
 		</CityCollectionWrapper>
 	);
 };

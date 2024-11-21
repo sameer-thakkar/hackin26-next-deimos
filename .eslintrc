@@ -36,15 +36,7 @@
 					["^Containers", "^(/.*|$)"],
 					["^Components", "^(/.*|$)"],
 					["^Assets", "^(/.*|$)"],
-					[
-						"^State",
-						"^Api",
-						"^ServerUtils",
-						"^Hooks",
-						"^Contexts",
-						"^Utils",
-						"^(/.*|$)"
-					],
+					["^Hooks", "^Contexts", "^Utils", "^(/.*|$)"],
 					[
 						"^Store",
 						"^Thunks",
@@ -104,8 +96,7 @@
 			{
 				"patterns": ["styled-components"]
 			}
-		],
-		"@typescript-eslint/consistent-type-imports": "warn"
+		]
 	},
 	"overrides": [
 		{

@@ -1,5 +1,4 @@
-import type { ReactElement, ReactNode} from 'react';
-import { useMemo, useRef } from 'react';
+import { ReactElement, ReactNode, useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import cookie from 'nookies';

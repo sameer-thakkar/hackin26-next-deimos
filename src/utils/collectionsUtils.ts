@@ -1,4 +1,4 @@
-import type { RootStateOrAny } from 'react-redux';
+import { RootStateOrAny } from 'react-redux';
 
 import { TLanguageCode } from '@headout/aqua';
 
@@ -47,7 +47,7 @@ import {
 	fetchCollectionById,
 	fetchCollectionsInfoById,
 } from 'Thunks/collections';
-import type { TPOIObj } from 'ReduxTypes/generics';
+import { TPOIObj } from 'ReduxTypes/generics';
 
 import {
 	ALL_COLLECTIONS,

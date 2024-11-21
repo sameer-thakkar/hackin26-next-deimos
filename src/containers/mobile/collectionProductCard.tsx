@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
-import type { TLanguageCode } from '@headout/aqua';
+import { TLanguageCode } from '@headout/aqua';
 import { HorizontalProductCardMweb } from '@headout/espeon/components';
 
 import { trackEvent } from 'Utils/analytics';

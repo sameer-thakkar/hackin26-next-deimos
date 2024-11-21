@@ -6,6 +6,7 @@ import Router from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
 import Cookies from 'js-cookie';
 import cookie, { setCookie } from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
@@ -838,10 +839,7 @@ class AppElements extends App<Props> {
 								<GoogleOneTapSignin />
 							</Conditional>
 							{!pageLoaded && <PageLoader />}
-							<Notifications
-								key='notifications'
-								isDesktop={PlatformUtils.isDesktop()}
-							/>
+							<Notifications key='notifications' />
 							<NotificationToast />
 							<Conditional
 								if={!isBiLinkGeneratorPage && pageLoaded}

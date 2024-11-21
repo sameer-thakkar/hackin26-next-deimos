@@ -1,4 +1,4 @@
-import type { MutableRefObject } from 'react';
+import { MutableRefObject } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';

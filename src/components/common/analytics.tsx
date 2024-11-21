@@ -43,9 +43,12 @@ const Analytics = ({ host }: any) => {
 	return (
 		<>
 			{initializeGTM(
-				getGTMKey(DEVICE_TYPE.COMMON),
-				getGTMAuth(),
-				getGTMPreview(),
+				// @ts-expect-error TS(2554): Expected 0-1 arguments, but got 2.
+				getGTMKey(DEVICE_TYPE.COMMON, host),
+				// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
+				getGTMAuth(host),
+				// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
+				getGTMPreview(host),
 			)}
 			{/* @ts-expect-error TS(2554): Expected 3 arguments, but got 1. */}
 			{externalGTMKey ? initializeGTM(externalGTMKey) : null}

@@ -1,4 +1,4 @@
-import type { MutableRefObject, ReactElement } from 'react';
+import { MutableRefObject, ReactElement } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

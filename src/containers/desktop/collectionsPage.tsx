@@ -13,7 +13,7 @@ import withCookies from 'HOC/withCookies';
 
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';

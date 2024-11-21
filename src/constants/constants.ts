@@ -2819,8 +2819,6 @@ export const HOME_CURRENCY_MB_LIST = [
 	'miraclegardentickets.com',
 ];
 
-export const DEFAULT_LANG = 'en';
-
 // Product Page Overlay Sections
 export const REVIEW_SECTION_HASH = 'showReviews';
 export const LOCATION_MAP_SECTION_HASH = 'showLocationMap';

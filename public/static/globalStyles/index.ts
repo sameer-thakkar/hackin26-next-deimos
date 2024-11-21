@@ -36,11 +36,14 @@ export const globalStyles = defineGlobalStyles({
 		MozTabSize: '4',
 		OTabSize: '4',
 		tabSize: 4,
+		fontFamily:
+			'ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,\n      Segoe UI, Roboto, Helvetica Neue, Arial, Noto Sans, sans-serif,\n      Apple Color Emoji, Segoe UI Emoji, Segoe UI Symbol, Noto Color Emoji',
 	},
 	'html body': { margin: '0 auto' },
 	body: {
 		backgroundColor: '#fff',
 		top: '0 !important',
+		fontFamily: 'inherit',
 		margin: '0',
 		lineHeight: 0.9375,
 	},

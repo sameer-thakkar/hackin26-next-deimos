@@ -1,5 +1,4 @@
-import type { Dispatch, SetStateAction} from 'react';
-import { useState } from 'react';
+import { Dispatch, SetStateAction, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
 import {

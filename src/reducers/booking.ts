@@ -30,7 +30,10 @@ import {
 	THUNK_ERROR_CODES,
 } from 'Constants/constants';
 
-export const bookings = (state: any = {}, action: any) => {
+export const bookings = (
+	state: any = getAllBookingsFromStore(),
+	action: any,
+) => {
 	switch (action.type) {
 		case ActionTypes.SET_BOOKING_SLOT: {
 			const {
