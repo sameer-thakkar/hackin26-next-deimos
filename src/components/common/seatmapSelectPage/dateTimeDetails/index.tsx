@@ -21,7 +21,10 @@ import {
 
 import { setBookingDate } from 'Actions/booking';
 
-import { HARRY_POTTER_CURSED_CHILD_TGID } from 'Constants/constants';
+import {
+	CHECKOUT_DATE_TIME_DELIMITER,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+} from 'Constants/constants';
 
 const DateTimeDetails = ({
 	id,
@@ -84,7 +87,9 @@ const DateTimeDetails = ({
 					/>
 				</div>
 				{dateDetails}
-				<span className='date-time-separator' />
+				<span className='date-time-separator'>
+					{CHECKOUT_DATE_TIME_DELIMITER}
+				</span>
 				<span className='time-heading'>
 					{timeDetails}
 					<Conditional if={isTwoPartShow}>

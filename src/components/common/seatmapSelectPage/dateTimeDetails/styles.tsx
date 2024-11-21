@@ -25,11 +25,8 @@ export const DateTimeWrapper = styled.div<{
 	color: ${({ openDateTimeDrawerOnClick }) =>
 		openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
 	.date-time-separator {
-		width: 0.1875rem;
-		height: 0.1875rem;
 		margin: 0 0.375rem;
-		border-radius: 50%;
-		background-color: ${({ openDateTimeDrawerOnClick }) =>
+		color: ${({ openDateTimeDrawerOnClick }) =>
 			openDateTimeDrawerOnClick ? COLORS.GRAY.G3 : COLORS.GRAY.G4};
 	}
 	span {
