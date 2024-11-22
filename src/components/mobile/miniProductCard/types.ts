@@ -1,7 +1,7 @@
 import { MediaType, TMedia } from 'ReduxTypes/generics';
 
 type TCatObj = { displayName: string; id: number };
-type TListingPrice = {
+export type TListingPrice = {
 	bestDiscount: number;
 	cashbackType: string;
 	cashbackValue: number;
@@ -32,4 +32,5 @@ export type TProductCardDataV2 = {
 export interface TMiniProductCardProps extends TProductCardDataV2 {
 	index: number;
 	clickEvent?: () => void;
+	parentIdenfitier?: string;
 }

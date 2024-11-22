@@ -7,4 +7,7 @@ export type TProps = {
 	cardComponent: ElementType;
 	productCardsData: TProductCardDataV2[];
 	hasMore: boolean;
+	loadMoreBtn: boolean;
+	cityCode: string;
+	filterApplied: boolean;
 };

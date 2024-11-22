@@ -16882,10 +16882,10 @@ react-leaflet@^4.2.1:
   dependencies:
     "@react-leaflet/core" "^2.1.0"
 
-react-light-marquee@^0.1.14:
-  version "0.1.14"
-  resolved "https://registry.yarnpkg.com/react-light-marquee/-/react-light-marquee-0.1.14.tgz#64eff4da649504a1e588e6abfb79f7fe0f3faa0f"
-  integrity sha512-3cbprgWUWh18rPFzLDZAoZFySa4A/f4dfH1U4wggmablpH/PTJ7vHz/0j4Mv4lMDCl3ogdJJ90YQI8GC/I15vw==
+react-light-marquee@^0.1.15:
+  version "0.1.15"
+  resolved "https://registry.yarnpkg.com/react-light-marquee/-/react-light-marquee-0.1.15.tgz#f7cc1a435684df961412811741618ba3e84459c8"
+  integrity sha512-qrNMGpCkg0JQfnLpkMGi6xOBHy6tEpiOFaEPEt/ZFUULENsrRlvIfXweGoS5Sbfzq8udiFCkwKYjOJhYPc8+ng==
 
 react-loading-skeleton@^3.4.0:
   version "3.4.0"
@@ -19047,6 +19047,11 @@ svgs@^4.2.0:
   dependencies:
     prop-types "^15.7.2"
     rip-out "^1.0.0"
+
+swiper@^11.1.12:
+  version "11.1.14"
+  resolved "https://registry.yarnpkg.com/swiper/-/swiper-11.1.14.tgz#7901b4955c46dd0ad76fac1e9de2a69f04f34abb"
+  integrity sha512-VbQLQXC04io6AoAjIUWuZwW4MSYozkcP9KjLdrsG/00Q/yiwvhz9RQyt0nHXV10hi9NVnDNy1/wv7Dzq1lkOCQ==
 
 swiper@^11.1.12:
   version "11.1.14"

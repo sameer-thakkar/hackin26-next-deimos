@@ -333,3 +333,23 @@ export const DividerDotSvg = (props: any) => (
 		></path>
 	</svg>
 );
+
+export const ChevronRight = () => {
+	return (
+		<svg
+			width='12'
+			height='12'
+			viewBox='0 0 12 12'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+		>
+			<path
+				d='M3.5 11L8.5 6L3.5 1'
+				stroke='#444444'
+				stroke-width='1.2'
+				stroke-linecap='round'
+				stroke-linejoin='round'
+			/>
+		</svg>
+	);
+};

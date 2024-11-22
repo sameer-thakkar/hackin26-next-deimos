@@ -1958,7 +1958,10 @@ export const isHopOnHopOffRevampEligible = (product: any) =>
 	getPrimarySubCategoryId(product) === 1011 ||
 	getPrimarySubCategoryId(product) === 1009;
 
-export const getProductFeedSortKey = (sortType: string, ids: number[] = []) => {
+export const getProductFeedSortKey = (
+	sortType: string,
+	ids: (string | number)[] = [],
+) => {
 	return `pf-${sortType}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
 };
 

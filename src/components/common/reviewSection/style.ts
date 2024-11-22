@@ -1,9 +1,19 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { token } from '@headout/pixie/tokens';
 
 import TYPE_LABELS from 'Static/typography/labels';
+
+import {
+	LocalizeText,
+	ReadMoreBtn,
+	ReviewContent,
+	ReviewerCountryName,
+	ReviewWrapper,
+	StyledLink,
+} from '../reviewElement/style';
 
 export const Container = styled.div`
 	margin: auto auto 0;
@@ -47,12 +57,56 @@ export const Heading = styled.h2`
 	}
 `;
 
-export const GradientWrapper = styled.div<{ isCollectionPage?: boolean }>`
+const darkVariantStyles = css`
+	background: #150029;
+
+	${Heading} {
+		color: ${token('colors.core.primary.white')};
+	}
+
+	${ReviewWrapper} {
+		border: 1px solid #ffffff33;
+		background: #ffffff1a;
+		backdrop-filter: blur(12px);
+
+		.reviewer-name.block {
+			color: ${token('colors.core.primary.white')};
+		}
+
+		${ReviewerCountryName} {
+			color: ${token('colors.core.primary.white')};
+		}
+
+		.review-time {
+			color: #ffffffcc;
+		}
+
+		${ReviewContent}, ${ReadMoreBtn}, ${LocalizeText} {
+			color: #ffffffcc;
+		}
+
+		${StyledLink} {
+			border-color: ${token('colors.core.primary.white') + '33'};
+			color: ${token('colors.core.primary.white')};
+			&.block {
+				padding-top: 1rem;
+				margin-top: 1rem;
+			}
+		}
+	}
+`;
+
+export const GradientWrapper = styled.div<{
+	isCollectionPage?: boolean;
+	$isDarkVariant?: boolean;
+}>`
 	background: linear-gradient(
 		180deg,
 		rgba(248, 246, 255, 0) 0%,
 		#f8f6ff 100%
 	);
+
+	${({ $isDarkVariant }) => $isDarkVariant && darkVariantStyles}
 
 	@media (max-width: 768px) {
 		${({ isCollectionPage }) =>

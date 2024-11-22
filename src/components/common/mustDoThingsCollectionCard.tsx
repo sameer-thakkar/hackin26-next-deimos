@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -9,40 +10,59 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 /* Components, Assets */
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	StyledCollectionCardRating,
+	StyledCollectionRankContainer,
+} from 'Components/mobile/collectionCard';
 
-import { ChevronRightCitiesPage } from 'Assets/svg/feedPage';
+import {
+	ChevronRight,
+	ChevronRightCitiesPage,
+	StarSvg,
+} from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
+import { formatPrice, truncateNumber } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import Conditional from './conditional';
+
 const StyledCard = styled.div`
 	display: flex;
 	cursor: pointer;
-
+	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	&:active,
+	&:focus {
+		transform: scale(0.98);
+	}
 	@media (max-width: 768px) {
 		flex-direction: column;
 	}
 `;
 
-const ImageContainer = styled.div`
+const ImageContainer = styled.div<{ topAttrVariant: boolean }>`
 	width: 11.25rem;
 	max-height: 15rem;
 	flex-shrink: 0;
+	position: relative;
 
 	img {
 		width: 100%;
 		height: 100%;
 		object-fit: contain;
-		border-radius: 0.25rem;
+		border-radius: ${({ topAttrVariant }) =>
+			topAttrVariant ? '0.5rem' : '0.25rem'};
 	}
 
 	@media (max-width: 768px) {
@@ -57,7 +77,7 @@ const ImageContainer = styled.div`
 	}
 `;
 
-const CollectionDetails = styled.div`
+const CollectionDetails = styled.div<{ topAttrVariant: boolean }>`
 	margin-left: 1.5rem;
 
 	.collection-subtext {
@@ -69,11 +89,16 @@ const CollectionDetails = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 1rem 0 0;
+		margin: ${({ topAttrVariant }) => (topAttrVariant ? '0' : '1rem 0 0')};
 
 		.collection-subtext {
 			-webkit-line-clamp: 3;
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+			${({ topAttrVariant }) =>
+				getFontDetailsByLabel(
+					topAttrVariant
+						? TYPE_LABELS.UI_LABEL_SMALL
+						: TYPE_LABELS.PARAGRAPH_MEDIUM,
+				)};
 		}
 	}
 
@@ -82,10 +107,12 @@ const CollectionDetails = styled.div`
 	}
 `;
 
-const CollectionHeader = styled.h3`
+const CollectionHeader = styled.h3<{ topAttrVariant: boolean }>`
 	display: flex;
 	align-items: center;
-	margin-bottom: 0.5rem;
+	margin-bottom: ${({ topAttrVariant }) =>
+		topAttrVariant ? '0.25rem' : '0.5rem'};
+	margin-top: ${({ topAttrVariant }) => (topAttrVariant ? '2px' : '0')};
 
 	&.collection-name {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -106,6 +133,8 @@ const CollectionHeader = styled.h3`
 
 	@media (max-width: 768px) {
 		&.collection-name {
+			color: ${({ topAttrVariant }) =>
+				topAttrVariant ? colors.GREY_DS.G2 : 'inherit'};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 		}
 	}
@@ -131,6 +160,26 @@ const CollectionsLink = styled.span`
 		}
 	}
 `;
+const CollectionPriceLink = styled.span`
+	cursor: pointer;
+	margin-top: 10px;
+	display: flex;
+	align-items: center;
+	color: ${colors.GREY_DS.G2};
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+	svg {
+		width: 0.75rem;
+		height: 0.75rem;
+		margin-left: 0.25rem;
+		margin-top: 2px;
+	}
+
+	&:hover {
+		span {
+			text-decoration: underline;
+		}
+	}
+`;
 
 const MustDoThingsCollectionCard = ({
 	collectionInfo,
@@ -138,12 +187,14 @@ const MustDoThingsCollectionCard = ({
 	lang,
 	parentIdentifier,
 	sectionDataPayload = {},
+	variant = 'default',
 }: {
 	collectionInfo: any;
 	index: number;
 	lang: string;
 	parentIdentifier?: string;
 	sectionDataPayload?: Record<string, any>;
+	variant: 'default' | 'top-attraction';
 }) => {
 	const cardRef = useRef<HTMLDivElement | null>(null);
 	const router = useRouter();
@@ -163,6 +214,8 @@ const MustDoThingsCollectionCard = ({
 		id,
 		cityCode,
 		name,
+		ratingsInfo: ratings,
+		startingPrice,
 	} = collectionInfo;
 	const collectionUrlHref = getCollectionUrlAsPath({
 		urlSlugs,
@@ -229,9 +282,31 @@ const MustDoThingsCollectionCard = ({
 		});
 	};
 
+	const topAttrVariant = variant === 'top-attraction';
+
+	const currenciesMap = useSelector((state: any) => getCurrenciesMap(state));
+	let collectionStartingPrice = '';
+	if (startingPrice) {
+		const { listingPrice, currency } = startingPrice;
+		const currencyObj = currenciesMap?.[currency];
+		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
+	}
+
+	const priceLabel = `${strings.FROM} ${collectionStartingPrice}`;
+
 	return (
 		<StyledCard onClick={handleClick} ref={cardRef}>
-			<ImageContainer>
+			<ImageContainer topAttrVariant={topAttrVariant}>
+				<Conditional if={topAttrVariant && index + 1}>
+					<StyledCollectionRankContainer>
+						<Image
+							src={COLLECTION_CARD_RANK_FONTS[index]}
+							width={26}
+							height={30}
+							alt={'rank-' + (index + 1)}
+						/>
+					</StyledCollectionRankContainer>
+				</Conditional>
 				<Image
 					src={imageUrl}
 					width={isDesktop ? 180 : 343}
@@ -239,25 +314,51 @@ const MustDoThingsCollectionCard = ({
 					alt={displayName}
 				/>
 			</ImageContainer>
-			<CollectionDetails>
+			<CollectionDetails topAttrVariant={topAttrVariant}>
+				<Conditional if={topAttrVariant && ratings?.ratingsCount}>
+					<StyledCollectionCardRating>
+						<StarSvg
+							className={'rating-star'}
+							role='img'
+							aria-hidden='true'
+						/>
+						<LSpan className={'average-rating'} aria-hidden='true'>
+							{ratings?.averageRating?.toPrecision(2)}
+						</LSpan>
+						<LSpan className={'ratings-count'} aria-hidden='true'>
+							({truncateNumber(ratings?.ratingsCount)})
+						</LSpan>
+					</StyledCollectionCardRating>
+				</Conditional>
 				<Link href={collectionUrlHref} aria-label={displayName}>
 					<CollectionHeader
 						onClick={handleClick}
 						className='collection-name'
+						topAttrVariant={topAttrVariant}
 					>
-						<LSpan className='collection-index'>{index}</LSpan>
+						<Conditional if={!topAttrVariant}>
+							<LSpan className='collection-index'>{index}</LSpan>
+						</Conditional>
 						{displayName}
 					</CollectionHeader>
 				</Link>
 				<LSpan className='collection-subtext'>{subtext}</LSpan>
-				<CollectionsLink>
-					<LSpan>{strings.SEE_TICKETS}</LSpan>
-					<ChevronRightCitiesPage
-						strokeColor={colors.CANDY_PINK}
-						height={12}
-						width={12}
-					/>
-				</CollectionsLink>
+				<Conditional if={!topAttrVariant}>
+					<CollectionsLink>
+						<LSpan>{strings.SEE_TICKETS}</LSpan>
+						<ChevronRightCitiesPage
+							strokeColor={colors.CANDY_PINK}
+							height={12}
+							width={12}
+						/>
+					</CollectionsLink>
+				</Conditional>
+				<Conditional if={topAttrVariant && priceLabel}>
+					<CollectionPriceLink>
+						<LSpan>{priceLabel}</LSpan>
+						<ChevronRight />
+					</CollectionPriceLink>
+				</Conditional>
 			</CollectionDetails>
 		</StyledCard>
 	);

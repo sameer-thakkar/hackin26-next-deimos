@@ -11,4 +11,5 @@ export interface TBlogsSectionProps {
 	posts: Array<TBlogPostType>;
 	collectionId?: number;
 	city?: string;
+	tofuVariant?: boolean;
 }

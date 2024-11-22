@@ -998,7 +998,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1124,7 +1124,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1279,7 +1279,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1410,7 +1410,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1565,7 +1565,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1718,7 +1718,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -1868,7 +1868,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2018,7 +2018,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2168,7 +2168,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2328,7 +2328,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2454,7 +2454,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2604,7 +2604,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -2725,7 +2725,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       />
                     </div>
                   </div>
@@ -2874,7 +2874,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
@@ -3034,7 +3034,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       class="c22"
                     >
                       <div
-                        class="c24"
+                        class="c24 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"

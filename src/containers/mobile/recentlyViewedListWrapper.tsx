@@ -7,6 +7,8 @@ import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { MiniVerticalCardWithV1Data } from 'Components/mobile/miniProductCard/verticalCard';
+import { MiniVerticalProductCardSkeleton } from 'Components/mobile/miniProductCard/verticalCard/skeleton';
 
 import { trackEvent } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
@@ -33,6 +35,7 @@ type Props = {
 	fullWidthCards?: boolean;
 	lang?: string;
 	showUpdatedProductCard?: boolean;
+	showMiniProductCard?: boolean;
 };
 const RecentlyViewedListWrapper = ({
 	onScrollIntoView,
@@ -44,11 +47,8 @@ const RecentlyViewedListWrapper = ({
 	fullWidthCards,
 	lang = 'en',
 	showUpdatedProductCard = false,
+	showMiniProductCard = false,
 }: Props) => {
-	const productCardClassname = showUpdatedProductCard
-		? 'product-card-v3'
-		: '';
-
 	const productListRef = useRef(null);
 
 	useEffect(() => {
@@ -60,6 +60,7 @@ const RecentlyViewedListWrapper = ({
 	const productGripWrapperClass = classNames({
 		'product-grid-wrapper': true,
 		'vertical-list': showAsVerticalList,
+		'mini-product-card-list': showMiniProductCard,
 	});
 
 	const pageHeading = strings.CTP_CFP_RECENTLY_CHECKED;
@@ -113,26 +114,40 @@ const RecentlyViewedListWrapper = ({
 								'dummy-product-card': !id,
 								'full-width-mobile-card': fullWidthCards,
 								'product-card-on-visible': true,
-								productCardClassname,
+								'product-card-v3': showUpdatedProductCard,
 							});
 
 							return id ? (
-								<ProductCardComponent
-									key={id}
-									cardIndex={index}
-									id={id}
-									className={cardClassNames}
-									fullWidthCards={fullWidthCards}
-									isRecentlyViewed
-									isCardInCarousel
-									parentIdentifier={parentIdentifier}
-									onCardVisible={trackViewExperienceCard}
-									showUpdatedProductCard={
-										showUpdatedProductCard
-									}
+								!showMiniProductCard ? (
+									<ProductCardComponent
+										key={id}
+										cardIndex={index}
+										id={id}
+										className={cardClassNames}
+										fullWidthCards={fullWidthCards}
+										isRecentlyViewed
+										isCardInCarousel
+										parentIdentifier={parentIdentifier}
+										onCardVisible={trackViewExperienceCard}
+										showUpdatedProductCard={
+											showUpdatedProductCard
+										}
+									/>
+								) : (
+									<MiniVerticalCardWithV1Data
+										id={id}
+										key={id}
+										parentIdenfitier={parentIdentifier}
+										index={index}
+									/>
+								)
+							) : !showMiniProductCard ? (
+								<DummyProductCard
+									className='product-card-wrap'
+									key={index}
 								/>
 							) : (
-								<DummyProductCard
+								<MiniVerticalProductCardSkeleton
 									className='product-card-wrap'
 									key={index}
 								/>

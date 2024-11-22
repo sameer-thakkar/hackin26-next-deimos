@@ -63,6 +63,10 @@ const ReviewSection = ({
 	city,
 	collection,
 	persona,
+	variant = 'light',
+	heading,
+	customIllustration,
+	index,
 	isDayTripsCollection = false,
 }: TProps) => {
 	const [reviewIndex, setReviewIndex] = useState(0);
@@ -130,7 +134,13 @@ const ReviewSection = ({
 					[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.REVIEWS,
 				});
 			} else {
-				trackEvent({ eventName: 'Review Section Viewed' });
+			  trackEvent({
+          eventName: 'Review Section Viewed',
+          ...(index !== undefined && {
+            Ranking: Math.floor(index / 4),
+            [ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
+          }),
+        });
 			}
 			setDataRecorded(true);
 		}
@@ -171,7 +181,10 @@ const ReviewSection = ({
 	));
 
 	return (
-		<GradientWrapper isCollectionPage={!!collection}>
+		<GradientWrapper
+			isCollectionPage={!!collection}
+			$isDarkVariant={variant === 'dark'}
+		>
 			<ModalContainer>
 				<Modal
 					open={showStoryCarousel}
@@ -198,10 +211,15 @@ const ReviewSection = ({
 				</Modal>
 			</ModalContainer>
 			<Container className='review-section-container' ref={containerRef}>
-				<HeadingWrapper>
-					<Heading>
-						{strings.REVIEW_SECTION.HEADING}{' '}
-						<LottieContainer ref={lottieContainerRef} role='none' />
+				<HeadingWrapper className='review-section-heading-wrapper'>
+					<Heading className='review-section-heading'>
+						{heading ?? strings.REVIEW_SECTION.HEADING}{' '}
+						{customIllustration ?? (
+							<LottieContainer
+								ref={lottieContainerRef}
+								role='none'
+							/>
+						)}
 					</Heading>
 					<Conditional if={reviewItems?.length > 4 && isDesktop}>
 						<NavigationButtons
@@ -228,7 +246,9 @@ const ReviewSection = ({
 					>
 						{reviewItems}
 					</LateralCarousel>
-					<MobileCarousel>{reviewItems}</MobileCarousel>
+					<MobileCarousel className='review-section-carousel'>
+						{reviewItems}
+					</MobileCarousel>
 				</RenderOneOf>
 			</Container>
 		</GradientWrapper>

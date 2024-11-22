@@ -448,6 +448,7 @@ export const fetchProductCardsByCityCode =
 		limit,
 		offset,
 		sortType = SORT_MODE_KEY.POPULARITY,
+		filterType = '',
 		subCategories = [],
 		pageNumber,
 	}: TCityProductListThunkParam) =>
@@ -458,7 +459,7 @@ export const fetchProductCardsByCityCode =
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 
 		const urlBase = `${getApiCDNBaseUrlV2({
-			state: getState(),
+			state,
 		})}/api/v3/cities/${cityCode}/product-cards/`;
 
 		const url = `${addQueryParamsToUrl(urlBase, {
@@ -467,8 +468,9 @@ export const fetchProductCardsByCityCode =
 			limit,
 			subcategories: subCategories?.join(',') || '',
 			'sort-type': sortType,
+			...(filterType && { 'filter-type': filterType }),
 		})!}${currencyParam}`;
-
+		if (filterType) subCategories?.push(filterType);
 		const params = getProductFeedSortKey(sortType, subCategories);
 
 		dispatch(

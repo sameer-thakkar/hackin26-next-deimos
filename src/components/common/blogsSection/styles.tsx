@@ -27,11 +27,11 @@ export const BlogsContainer = styled.div<{
 	}
 `;
 
-export const SectionHeaderContainer = styled.div`
+export const SectionHeaderContainer = styled.div<{ tofuVariant: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	margin-bottom: 1.5rem;
+	margin-bottom: ${({ tofuVariant }) => (tofuVariant ? '1rem' : '1.5rem')};
 
 	@media only screen and (min-width: 768px), print {
 		margin-bottom: 0.75rem;

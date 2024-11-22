@@ -1,4 +1,6 @@
-import { defineGlobalStyles } from '@pandacss/dev';
+import { defineGlobalStyles, defineKeyframes } from '@pandacss/dev';
+
+import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 
 export const globalStyles = defineGlobalStyles({
 	'*': {
@@ -998,4 +1000,8 @@ export const globalStyles = defineGlobalStyles({
 	'.grecaptcha-badge': {
 		visibility: 'hidden !important',
 	},
+});
+
+export const keyframeTokens = defineKeyframes({
+	shimmerSkeletonKeyframe,
 });

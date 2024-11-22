@@ -63,6 +63,8 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { SHOW_CONTENT_PAGE_HASH } from './citiesFeedPage';
+
 const PopUpSlide = dynamic(
 	() =>
 		import(
@@ -99,6 +101,7 @@ const StyledMobileHeader = styled.header<{
 	$transparentBg?: boolean;
 	$currentPage?: string;
 	$isAtTop?: boolean;
+	$isTravelGuidePage?: boolean;
 	$isCollectionPage?: boolean;
 }>`
 	&.mobile-header {
@@ -108,8 +111,8 @@ const StyledMobileHeader = styled.header<{
 		height: 3.5rem;
 		background-color: ${({ $transparentBg }) =>
 			!$transparentBg && colors.WHITE};
-		background: ${({ $transparentBg }) =>
-			$transparentBg && transparentBgGradient};
+		background: ${({ $transparentBg, $isTravelGuidePage }) =>
+			!$isTravelGuidePage ? $transparentBg && transparentBgGradient : ''};
 		z-index: ${({ $currentPage }) =>
 			$currentPage === PAGE_TYPE.SEARCH_LIST ||
 			$currentPage === PAGE_TYPE.MANAGE_BOOKING
@@ -458,9 +461,14 @@ class HeaderElements extends React.Component<
 	shouldShowBackButton = () => {
 		// @ts-expect-error TS(2339): Property 'pathname' does not exist on type 'Readon... Remove this comment to see the full error message
 		const { location, pathname } = this.props;
+		const travelGuidePage = doesCurrentRouteIncludeString(
+			SHOW_CONTENT_PAGE_HASH,
+			location,
+		);
+
 		const isInWebviewMode = getSourceFromUrl(location) === 'app';
 		const isExperiencePage = isExperiencePageUrl(pathname);
-		return isInWebviewMode && isExperiencePage;
+		return (isInWebviewMode && isExperiencePage) || travelGuidePage;
 	};
 
 	selfRef = React.createRef();
@@ -562,6 +570,8 @@ class HeaderElements extends React.Component<
 			router,
 			transparentBar,
 			className = '',
+			isCityPageRevamped,
+			location,
 			isAtTop,
 		} = this.props;
 		const { activeModal } = this.props;
@@ -581,11 +591,16 @@ class HeaderElements extends React.Component<
 		const isErrorPage = checkIfErrorPage(currentPage);
 		const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 
+		const travelGuidePage = doesCurrentRouteIncludeString(
+			SHOW_CONTENT_PAGE_HASH,
+			location,
+		);
 		return (
 			<StyledMobileHeader
 				className={classNames('mobile-header', className)}
 				$currentPage={currentPage}
 				$transparentBg={transparentBar}
+				$isTravelGuidePage={travelGuidePage}
 				$isAtTop={isAtTop}
 				// @ts-expect-error TS(2769): No overload matches this call.
 				ref={this.selfRef}
@@ -619,7 +634,8 @@ class HeaderElements extends React.Component<
 							>
 								<SearchIcon
 									stroke={
-										!transparentBar && colors.GREY_DS.G2
+										!(transparentBar && !travelGuidePage) &&
+										colors.GREY_DS.G2
 									}
 									role='img'
 									aria-label={
@@ -629,7 +645,7 @@ class HeaderElements extends React.Component<
 							</HeaderElementSection>
 						</Conditional>
 						<HeaderElementSection
-							$whiteText={transparentBar}
+							$whiteText={transparentBar && !travelGuidePage}
 							onClick={this.changeLanguageOnClick}
 						>
 							<Conditional
@@ -642,7 +658,11 @@ class HeaderElements extends React.Component<
 								<GlobeIcon
 									isMobile={true}
 									className='descriptionIcon'
-									stroke={transparentBar && colors.WHITE}
+									stroke={
+										transparentBar &&
+										!travelGuidePage &&
+										colors.WHITE
+									}
 									role='img'
 									aria-label={strings.LANGUAGE}
 								/>
@@ -658,7 +678,7 @@ class HeaderElements extends React.Component<
 							}
 						>
 							<HeaderElementSection
-								$whiteText={transparentBar}
+								$whiteText={transparentBar && !travelGuidePage}
 								onClick={this.changeCurrencyOnClick}
 							>
 								<span className='elementText no-margin currency-local-symbol'>

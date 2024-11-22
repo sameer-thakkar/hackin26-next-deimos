@@ -159,6 +159,7 @@ export const PAYMENT_POLLING_STATE = {
 export const PAGE_TYPE = {
 	HOME: 'Home Page',
 	CITY: 'City Page',
+	CITY_CONTENT: 'City Content Page',
 	PERSONA: 'Persona Page',
 	SEARCH_LIST: 'Search Results Page',
 	TOUR_LIST: 'TOUR_LIST',
@@ -653,6 +654,11 @@ export const SORT_TYPE = {
 	CHRONOLOGICAL: 'CHRONOLOGICAL',
 	RECOMMENDED: 'RECOMMENDED',
 	DISCOUNT: 'DISCOUNT',
+};
+
+export const CITY_FILTER_TYPE = {
+	CITY_TOP_OFFERS: 'CITY_TOP_OFFERS',
+	COMBOS: 'COMBOS',
 };
 
 export const SORT_ORDER = {
@@ -1463,6 +1469,7 @@ export const PRODUCT_CARD_TYPE = {
 	PINNED: 'Pinned',
 	GOOGLE_TTD_PINNED: 'Google TTD Pinned',
 	RECENTLY_VIEWED: 'Recently Viewed',
+	TOP_OFFERS: 'Top Offers',
 };
 
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
@@ -2624,6 +2631,10 @@ export const CITY_COLLECTION_SORT_TYPES = {
 	POPULAR: 'POPULAR',
 };
 
+export const TOFU_CITY_PAGE_EXP_CITY_CODES = ['PARIS', 'DUBAI'];
+
+export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
+
 export const CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT = 20;
 export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
 
@@ -2818,6 +2829,203 @@ export const HOME_CURRENCY_MB_LIST = [
 	'thames-river-cruise.com',
 	'miraclegardentickets.com',
 ];
+
+export const CITY_TRAVEL_GUIDE_BG_BANNER_URLS: {
+	[k: string]: string;
+} = {
+	DUBAI: 'https://cdn-imgix.headout.com/media/images/8b72941ffa3bbdff893b4cc935425211-City%3DDubai.svg',
+	PARIS: 'https://cdn-imgix.headout.com/media/images/e47f8fa27fb9474cc493c8efa7fe95a6-Paris-content-page-banner.svg',
+};
+
+export const CITY_BLOGS_DATA: {
+	[k: string]: {
+		image: {
+			url: string;
+			alt: string;
+		};
+		title: string;
+		url: string;
+		subText?: string;
+	}[];
+} = {
+	DUBAI: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/d2d864342d133551e45bd28603f94b3b-skyviews%20banner.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/top-observation-decks-dubai/',
+			title: 'Observation decks',
+			subText:
+				"Dubai is a city of wonders, where modern meets traditional, and old-world glamour meets cutting-edge opulence. It's no surprise that some of the best views in Dubai can be found just about everywhere you turn.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/tour/29579/TOUR-IMAGE/28442eb1-4d34-4306-bd84-31002339229b-15810-dubai-ski-dubai--snow-daycation-pass-01-3-.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/beat-the-heat-dubai/',
+			title: 'Beat the heat',
+			subText:
+				'Dubai is a mesmerizing desert city, where soaring temperatures during the hot months can be quite a challenge. As the mercury rises, locals and tourists alike seek refuge from the scorching sun in various indoor attractions and cool destinations throughout the city. ',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/820b1fc14e3c14f074b7a6789f41f3d4-Shopping%20in%20Dubai.jpg',
+				alt: 'blog',
+			},
+			title: 'Shoppers paradise',
+			url: 'https://www.headout.com/blog/shopping-in-dubai/',
+			subText:
+				'Dubai is a city of luxury and extravagance, and nowhere is this more evident than in its retail therapy experiences. From high-end designer boutiques to traditional Souks, Dubai offers a shopping experience like no other.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/tour/16393/TOUR-IMAGE/1005edd4-6ca3-4c35-8650-ae756feed694-9088-dubai-laguna-waterpark-04.jpg',
+				alt: 'blog',
+			},
+			title: 'Dubai with kids',
+			url: 'https://www.headout.com/blog/dubai-with-kids/',
+			subText:
+				"Welcome to the dazzling city of Dubai, a captivating destination that offers a multitude of adventures for both adults and children alike. If you're planning a family vacation, Dubai is the perfect choice, as it seamlessly combines entertainment, culture, and luxury.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/ece58f692d163e54c6df0898c8bc0b79-dubai%20palm%20hotel.jpg',
+				alt: 'blog',
+			},
+			title: 'Travel guide',
+			url: 'https://www.headout.com/blog/dubai-travel-guide/',
+			subText:
+				"Get ready to go on an epic adventure as I spill the beans on one of the most dazzling gems of the Middle East – Dubai! I've called this city home for quite some time, and let me tell you, it's a place that never ceases to amaze me.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-content/unsplash/image/8c3a73cf8bd2eada721538a30cd9a0f9-zq-lee-DcyL0IoCY0A-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Best time to visit',
+			url: 'https://www.headout.com/blog/best-time-to-visit-dubai/',
+			subText:
+				'Get ready to uncover the key insights for an unforgettable Dubai experience! When you think of Dubai, you might picture golden deserts, towering skyscrapers (yes, the Burj Khalifa!), and delicious shawarma.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/9ed435ddd26ddcef33b8eea26774c982-dubai.jpg',
+				alt: 'blog',
+			},
+			title: 'Tips',
+			url: 'https://www.headout.com/blog/dubai-travel-tips/',
+			subText:
+				"Dubai's meteoric rise as a travel hotspot is nothing short of remarkable. Once barely a blip on travelers' radars, the UAE now boasts two world-class destinations, with Dubai leading the charge.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-content/image/1af4fb7ce9fd23e02b05fcd2deb8e5f0-sid-balachandran-cUpp1gAEtiU-unsplash%20(1).jpg',
+				alt: 'blog',
+			},
+			title: 'Day trips',
+			url: 'https://www.headout.com/blog/best-day-trips-from-dubai/',
+			subText:
+				"If you've already soaked the sun in Dubai's many beaches, taken a dhow cruise on the Dubai Creek and climbed atop the world's tallest building - the Burj Khalifa, it's maybe time to head out of the glitzy city and discover what the other emirates have to offer.",
+		},
+	],
+	PARIS: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/37eb5c984759cd3dc6b15b28031a1333-palacewhatis.jpg',
+				alt: 'blog',
+			},
+			title: 'Emily in Paris locations',
+			url: 'https://www.headout.com/blog/emily-in-paris-locations/',
+			subText:
+				"If you've ever dreamed of living your best Parisian life, Emily in Paris starring Lily Collins, has undoubtedly fueled your desire to visit the City of Love, Light, Fashion and Croissants.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/66745bb4a4daea95f97bea1d0b12369f-Arc-de-Triomphe-and-Christmas-Illuminations-on-Champs-Elysees%2C-Paris-in-France.jpg',
+				alt: 'blog',
+			},
+			title: 'Christmas in Paris',
+			url: 'https://www.headout.com/blog/christmas-in-paris/',
+			subText:
+				"If you've ever dreamed of living your best Parisian life, Emily in Paris starring Lily Collins, has undoubtedly fueled your desire to visit the City of Love, Light, Fashion and Croissants.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/d08251597af27f3ae6cbc7ef426dd566-the-paris-photographer-V1BANGpdi0E-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Romantic things to do',
+			url: 'https://www.headout.com/blog/romantic-things-to-do-in-paris/',
+			subText:
+				'Every travel brochure and blog waxes eloquent about Paris as the ‘City of Love,’ but no matter how clichéd the city deserves all the adulation.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/80463489a6c729734b161dfc0f647719-paris.jpg',
+				alt: 'blog',
+			},
+			title: 'Best time to visit',
+			url: 'https://www.headout.com/blog/best-time-to-visit-paris/',
+			subText:
+				"Thinking about strolling down the charming streets of Paris? Whether you're a first-timer or a seasoned traveler, deciding when to visit the City of Lights is key.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/9f047249e9d81282deff95f389268728-filip-mishevski-eZ2aHgA6Xds-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Budget trip',
+			url: 'https://www.headout.com/blog/paris-on-a-budget/',
+			subText:
+				"So, you've got this burning desire to experience the magic of Paris but without burning a hole in your pocket, right? Well, you've landed in the right place!",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/f693d03867bffb1f88a17d8ce5cbcdd1-24655-Paris-ParisCityPass-allwhatyouneed-HoponHopoff-60-Museumsandguidedtour-005.jpg',
+				alt: 'blog',
+			},
+			title: 'Tips',
+			url: 'https://www.headout.com/blog/top-things-to-know-before-visiting-paris/',
+			subText:
+				'Paris, often hailed as a dream destination, is a must-visit for its rich artistic heritage and myriad attractions. With over 45 million tourists flocking to Paris in 2023 there’s no reason why you shouldn’t be one of them?',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/tour/7310/TOUR-IMAGE/f53c2c7b-966e-4cf5-bf44-5fe38eb1e6d4-5030-Paris-Notre-02.jpg',
+				alt: 'blog',
+			},
+			title: 'Travel guide',
+			url: 'https://www.headout.com/blog/where-to-stay-in-paris/',
+			subText:
+				"Paris: a city that caters to all, from sightseers to shopaholics to families seeking a good vacation! When planning your Parisian adventure, location is key. You'll want to stay somewhere central, with easy access to major attractions and local culinary delights.",
+		},
+	],
+};
+
+export const CITY_TRAVEL_GUIDE_VIDEO: {
+	[k: string]: {
+		videoUrl: string;
+		thumbnailUrl: string;
+		durationLabel: string;
+	};
+} = {
+	DUBAI: {
+		videoUrl:
+			'https://cdn-imgix.headout.com/media/videos/cf8cad5456208ec958e645f6629bd35e-Dubai-Travel-Guide-Video-720.mp4',
+		thumbnailUrl:
+			'https://cdn-imgix.headout.com/media/images/81c1d5a01903c5bec6375420668c6e06-Dubai-Video-Thumbnail.jpg',
+		durationLabel: '10:31',
+	},
+	PARIS: {
+		videoUrl:
+			'https://cdn-imgix.headout.com/media/videos/769f8ba6f765acd35be1673827395dad-Paris-Travel-Guide-Video-720.mp4',
+		thumbnailUrl:
+			'https://cdn-imgix.headout.com/media/images/beb151c611b1f8dc92ff5213ae314671-Paris-Video-Thumbnail.jpg',
+		durationLabel: '9:43',
+	},
+};
 
 // Product Page Overlay Sections
 export const REVIEW_SECTION_HASH = 'showReviews';

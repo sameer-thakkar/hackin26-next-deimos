@@ -6,6 +6,10 @@ import classNames from 'classnames';
 
 import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
+import {
+	shouldResolveTofuExperiment,
+	showRevampedCityPageVariant,
+} from 'Utils/cityUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode, isBot } from 'Utils/stateUtils';
@@ -65,7 +69,24 @@ const CommonHeader = (props: any) => {
 	const { lang = 'en' } = query;
 	const isUser = useSelector(state => !isBot(state));
 
-	const showRevampedCityPage = false;
+	const cityPageVariant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuExperiment({
+			isUser,
+			pageType: currentPage,
+			cityCode,
+			paramLang: lang,
+		}),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		noTrack: true,
+	});
+
+	const showRevampedCityPage = showRevampedCityPageVariant({
+		isUser,
+		pageType: currentPage,
+		cityCode,
+		paramLang: lang,
+		cityPageVariant,
+	});
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);

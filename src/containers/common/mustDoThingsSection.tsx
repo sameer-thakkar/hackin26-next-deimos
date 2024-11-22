@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+// eslint-disable-next-line import/namespace
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
@@ -141,6 +142,7 @@ const MustDoThingsSection = ({
 										  }
 										: {}
 								}
+								variant='default'
 							/>
 						))}
 				</CollectionsWrapper>

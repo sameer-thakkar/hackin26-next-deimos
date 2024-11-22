@@ -3541,7 +3541,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -3667,7 +3667,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -3822,7 +3822,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -3953,7 +3953,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4108,7 +4108,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4261,7 +4261,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4411,7 +4411,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4561,7 +4561,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4711,7 +4711,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4871,7 +4871,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -4997,7 +4997,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5147,7 +5147,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5268,7 +5268,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         />
                       </div>
                     </div>
@@ -5417,7 +5417,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -5577,7 +5577,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7532,7 +7532,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7699,7 +7699,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7856,7 +7856,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -7984,7 +7984,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -8151,7 +8151,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -8308,7 +8308,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -8470,7 +8470,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -8627,7 +8627,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -8789,7 +8789,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         />
                       </div>
                     </div>
@@ -8911,7 +8911,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -9073,7 +9073,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         />
                       </div>
                     </div>
@@ -9229,7 +9229,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         />
                       </div>
                     </div>
@@ -9380,7 +9380,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -9542,7 +9542,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         />
                       </div>
                     </div>
@@ -9693,7 +9693,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -9855,7 +9855,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"
@@ -10012,7 +10012,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         class="c44"
                       >
                         <div
-                          class="c46"
+                          class="c46 price-block-container"
                         >
                           <div
                             class="tour-scratch-price"

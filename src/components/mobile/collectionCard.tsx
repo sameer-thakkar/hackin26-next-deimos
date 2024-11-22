@@ -127,7 +127,7 @@ export const StyledCollectionCardRating = styled.span`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;
-const StyledCollectionRankContainer = styled.span`
+export const StyledCollectionRankContainer = styled.span`
 	position: absolute;
 	bottom: -2px;
 	left: -4px;

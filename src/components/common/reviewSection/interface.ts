@@ -1,4 +1,4 @@
-// @ts-ignore
+import type { ReactNode } from 'react';
 import type { RequireExactlyOne } from 'type-fest';
 
 export type TProps = RequireExactlyOne<
@@ -7,6 +7,10 @@ export type TProps = RequireExactlyOne<
 		collection?: string;
 		persona?: number;
 		isDesktop?: boolean;
+		variant?: 'light' | 'dark';
+		heading?: string;
+		customIllustration?: ReactNode;
+		index?: number;
 		isDayTripsCollection?: boolean;
 	},
 	'city' | 'collection'

@@ -2,7 +2,7 @@ import { defineConfig } from '@pandacss/dev';
 
 import Preset from '@headout/eevee/tokens';
 
-import { globalStyles } from 'Static/globalStyles';
+import { globalStyles, keyframeTokens } from 'Static/globalStyles';
 
 export default defineConfig({
 	preflight: false,
@@ -15,7 +15,9 @@ export default defineConfig({
 	],
 	exclude: [],
 	theme: {
-		extend: {},
+		extend: {
+			keyframes: keyframeTokens,
+		},
 	},
 	outdir: 'styled-system',
 	importMap: ['@headout/pixie'],

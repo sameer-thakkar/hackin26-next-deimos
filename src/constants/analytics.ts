@@ -189,6 +189,10 @@ export const ANALYTICS_PROPERTIES = {
 	PAGE_NUMBER: 'Page Number',
 	LIMIT: 'Limit',
 	TOTAL_CARDS: 'Total Cards',
+	INSERT_TYPE: 'Insert Type',
+	ICON_TYPE: 'Icon Type',
+	EMAIL: 'Email',
+	MILESTONE: 'Milestone',
 	NUMBER_OF_FILTERS: 'Number Of Filters',
 	LAYOUT_STYLE: 'Layout Style',
 	SOURCE: 'Source',
@@ -399,6 +403,10 @@ export const ANALYTICS_EVENTS = {
 	FILTER_CLEAR_CTA_CLICKED: 'Filter Clear CTA Clicked',
 	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
 	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
+	VERTICAL_LIST_INSERT_VIEWED: 'Vertical List Insert Viewed',
+	FAB_ICON_CLICKED: 'Fab Icon Clicked',
+	EMAIL_ENTERED: 'Email Entered',
+	EMAIL_SAVED: 'Email Saved',
 	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
 	MIXPANEL_SESSION_REPLAY: 'Mixpanel Session Replay',
 	AFFIRM: {
@@ -451,6 +459,12 @@ export const CITY_PAGE = {
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	NEARBY_CITIES: 'Nearby Cities',
 	PERSONA_AFFINITY: 'Persona Affinity',
+	TOP_ATTRACTIONS: 'Top attractions',
+	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
+	TOP_OFFERS_TODAY: 'Top offers today',
+	CITY_LONG_VIDEO_SECTION: 'City long Video Section',
+	COMBOS: 'Combos',
+	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 };
 
 export const PRODUCT_PAGE = {

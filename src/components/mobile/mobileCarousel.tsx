@@ -1,19 +1,49 @@
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import { cva } from '@headout/pixie/css';
 
-export const MobileCarouselContainer = styled.div`
-	display: flex;
-	padding: 0 0.75rem;
-	overflow-x: auto;
+const mobileCarouselContainerStyles = cva({
+	base: {
+		position: 'relative',
+		display: 'flex',
+		flexDirection: 'row',
+		overflowX: 'auto',
+		overflowY: 'hidden',
+		'&::-webkit-scrollbar': {
+			display: 'none',
+			height: '0',
+		},
+	},
+	variants: {
+		gridSpace: {
+			small: {
+				paddingInline: 'space.16',
+			},
+			medium: {
+				paddingInline: 'space.24',
+			},
+		},
+		gap: {
+			small: {
+				gap: 'space.16',
+			},
+			medium: {
+				gap: 'space.24',
+			},
+		},
+	},
+});
 
-	&::-webkit-scrollbar {
-		display: none;
-		height: 0;
-	}
-`;
-
-const MobileCarousel = ({ children }: any) => {
-	return <MobileCarouselContainer>{children}</MobileCarouselContainer>;
+type TProps = {
+	gap?: 'small' | 'medium';
+	gridSpace?: 'small' | 'medium';
+	children: React.ReactNode;
 };
 
+const MobileCarousel = ({
+	gridSpace = 'small',
+	gap = 'small',
+	children,
+}: TProps) => {
+	const containerClass = mobileCarouselContainerStyles({ gridSpace, gap });
+	return <div className={containerClass}>{children}</div>;
+};
 export default MobileCarousel;

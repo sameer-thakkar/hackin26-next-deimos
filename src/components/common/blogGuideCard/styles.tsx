@@ -3,16 +3,20 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
+import { token } from '@headout/pixie/tokens';
 
 import Colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const BlogGuideCardImageContainer = styled.div`
+export const BlogGuideCardImageContainer = styled.div<{
+	lightVariant?: boolean;
+}>`
 	width: 100%;
-	height: 9.5rem;
+	height: ${({ lightVariant }) => (lightVariant ? '13.375rem' : '9.5rem')};
 	border-radius: 0.5rem;
 	flex-shrink: 0;
 	overflow: hidden;
+	display: flex;
 
 	.guide-cover-image {
 		object-fit: cover;
@@ -79,7 +83,16 @@ export const BlogGuideCardContent = styled.div<{
 			}
 		}
 	}
-
+	&.light-card {
+		.heading {
+			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+			color: ${Colors.GREY_DS.G2};
+		}
+		.description {
+			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+			color: ${Colors.GREY_DS.G2};
+		}
+	}
 	@media only screen and (min-width: 768px), print {
 		.description {
 			display: -webkit-box;
@@ -133,20 +146,37 @@ export const BlogBgBubbleImageContainer = styled.div`
 	}
 `;
 
-export const BlogGuideCardWrapper = styled.div`
+export const BlogGuideCardWrapper = styled.div<{ lightVariant?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	border-radius: 0.75rem;
-	background-color: ${Colors.DARK_PURPLE};
-	padding: 1rem;
-	gap: 1rem;
+	background-color: ${({ lightVariant }) =>
+		lightVariant ? 'inherit' : Colors.DARK_PURPLE};
+	padding: ${({ lightVariant }) =>
+		lightVariant ? `0 0 ${token('spacing.space.20')} 0` : '1rem'};
+
+	gap: ${({ lightVariant }) =>
+		lightVariant ? token('spacing.space.12') : '1rem'};
 	width: 100%;
 	height: 100%;
 	position: relative;
-	margin-bottom: 1.5rem;
+	margin-bottom: ${({ lightVariant }) => (lightVariant ? '20px' : '1.5rem')};
+	border-bottom: ${({ lightVariant }) =>
+		lightVariant ? '1px solid #F0F0F0' : 'none'};
+	border-radius: ${({ lightVariant }) => (lightVariant ? '0' : 'inherit')};
 	overflow: hidden;
 	flex-shrink: 0;
 	cursor: pointer;
+
+	${({ lightVariant }) =>
+		lightVariant &&
+		`
+		transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
+		&:active,
+		&:focus {
+			transform: scale(0.98);
+		}
+	`}
 
 	@media only screen and (min-width: 768px), print {
 		flex-direction: row;

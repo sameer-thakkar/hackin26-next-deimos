@@ -1,4 +1,4 @@
-import React, { MouseEvent } from 'react';
+import React, { MouseEvent, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -9,11 +9,16 @@ import PriceBlock from 'Components/common/priceBlock';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
 import { getProductCardClickUrlV2 } from 'Utils/productUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -40,12 +45,31 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	primaryCity,
 	index,
 	ratings,
+	parentIdenfitier,
 }) => {
 	const { url: imageUrl, metadata } = medias[0] ?? {};
 	const { altText } = metadata ?? {};
 	const showRatings = ratings.count > 0;
 	const productUrl = getProductCardClickUrlV2({ urlSlug });
 	const router = useRouter();
+	const productCardRef = useRef<HTMLDivElement | null>(null);
+	const isOnScreen = useOnScreen({
+		ref: productCardRef,
+		options: {
+			threshold: 0.5,
+		},
+	});
+	useEffect(() => {
+		if (id && isOnScreen) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.SECTION]: parentIdenfitier,
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				[ANALYTICS_PROPERTIES.CITY]: primaryCity?.code,
+			});
+		}
+	}, [isOnScreen, id, index, primaryCity?.code, parentIdenfitier]);
 
 	const sendAnalyticsEvent = () => {
 		trackEvent({
@@ -62,7 +86,8 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]:
 				primarySubCategory?.displayName,
 			[ANALYTICS_PROPERTIES.POSITION]: index,
-			[ANALYTICS_PROPERTIES.SECTION]: 'product-card-feed',
+			[ANALYTICS_PROPERTIES.SECTION]:
+				CITY_PAGE.CITY_VERTICAL_PRODUCT_FEED,
 			[ANALYTICS_PROPERTIES.RANKING]: index! + 1,
 			[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.STANDARD,
 		});
@@ -77,7 +102,7 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	};
 
 	return (
-		<CardContainer onClick={onCardClick}>
+		<CardContainer ref={productCardRef} onClick={onCardClick}>
 			<Image
 				src={imageUrl}
 				alt={altText || displayName}

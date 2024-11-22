@@ -84,6 +84,7 @@ const BlogGuideCard = ({
 	blogPageType,
 	city,
 	rank,
+	variant = 'dark',
 }: BlogGuideCardProps) => {
 	const blogGuideCardRef = useRef(null);
 	const [imageWidth, setImageWidth] = useState(
@@ -149,9 +150,14 @@ const BlogGuideCard = ({
 		setImageDimensions();
 	}, [setImageDimensions]);
 
+	const isLightVariant = variant === 'light';
 	return (
-		<BlogGuideCardWrapper ref={blogGuideCardRef} onClick={handleClick}>
-			<BlogGuideCardImageContainer>
+		<BlogGuideCardWrapper
+			lightVariant={isLightVariant}
+			ref={blogGuideCardRef}
+			onClick={handleClick}
+		>
+			<BlogGuideCardImageContainer lightVariant={isLightVariant}>
 				<Image
 					src={imageUrl}
 					alt={postTitle}
@@ -161,60 +167,73 @@ const BlogGuideCard = ({
 					layout={'fill'}
 				/>
 			</BlogGuideCardImageContainer>
-			<BlogGuideCardContent $showCityFeatures={showCityFeatures}>
+			<BlogGuideCardContent
+				className={isLightVariant ? 'light-card' : ''}
+				$showCityFeatures={showCityFeatures}
+			>
 				<h2 className='heading'>{heading}</h2>
 				<p className='description'>{description}</p>
-				<Conditional if={showCityFeatures}>
-					<hr className='separator' />
-					<ul className='features-list'>
-						{featuresList.map(({ icon, description }, index) => (
-							<li className='feature-item' key={index}>
-								<img
-									className='info-icon'
-									src={icon.url}
-									alt={icon.alt}
-								/>
-								<p className='info-text'>{description}</p>
-							</li>
-						))}
-					</ul>
+				<Conditional if={!isLightVariant && showCityFeatures}>
+					<>
+						<hr className='separator' />
+						<ul className='features-list'>
+							{featuresList.map(
+								({ icon, description }, index) => (
+									<li className='feature-item' key={index}>
+										<img
+											className='info-icon'
+											src={icon.url}
+											alt={icon.alt}
+										/>
+										<p className='info-text'>
+											{description}
+										</p>
+									</li>
+								),
+							)}
+						</ul>
+					</>
 				</Conditional>
-				<div className={buttonWrapper}>
-					<Button
-						as='anchor'
-						href={url}
-						target='_blank'
-						size={'small'}
-						variant={'primary'}
-						btnType={'white'}
-						state={'default'}
-						overrideStyles={{
-							root: getInspiredButtonStyles,
-						}}
-						primaryText={strings.GET_INSPIRED}
-						data-qa-marker={'get-inspired-button'}
-						data-qa-id={'get-inspired-button'}
-					/>
-				</div>
+				<Conditional if={!isLightVariant}>
+					<div className={buttonWrapper}>
+						<Button
+							as='anchor'
+							href={url}
+							target='_blank'
+							size={'small'}
+							variant={'primary'}
+							btnType={'white'}
+							state={'default'}
+							overrideStyles={{
+								root: getInspiredButtonStyles,
+							}}
+							primaryText={strings.GET_INSPIRED}
+							data-qa-marker={'get-inspired-button'}
+							data-qa-id={'get-inspired-button'}
+						/>
+					</div>
+				</Conditional>
 			</BlogGuideCardContent>
-			<BlogBgMapImageContainer>
-				<Image
-					src={mapIcon}
-					alt='map'
-					width={mapIconWidth}
-					height={mapIconHeight}
-					className='map-img'
-				/>
-			</BlogBgMapImageContainer>
-			<BlogBgBubbleImageContainer>
-				<Image
-					src={bubbleIcon}
-					alt='bubble'
-					width={16}
-					height={18}
-					className='bubble'
-				/>
-			</BlogBgBubbleImageContainer>
+			<Conditional if={!isLightVariant}>
+				<BlogBgMapImageContainer>
+					<Image
+						src={mapIcon}
+						alt='map'
+						width={mapIconWidth}
+						height={mapIconHeight}
+						className='map-img'
+					/>
+				</BlogBgMapImageContainer>
+				<BlogBgBubbleImageContainer>
+					<Image
+						src={bubbleIcon}
+						alt='bubble'
+						width={16}
+						height={18}
+						className='bubble'
+					/>
+				</BlogBgBubbleImageContainer>
+			</Conditional>
 		</BlogGuideCardWrapper>
 	);
 };

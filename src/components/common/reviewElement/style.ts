@@ -164,7 +164,7 @@ export const DesktopCarouselContainer = styled.div`
 export const MobileCarouselContainer = styled.div<TExpandedProp>`
 	display: flex;
 	margin-top: ${({ $isExpanded }) => ($isExpanded ? 0 : 1)}rem;
-	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 1.25 : 2)}rem;
+	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 0 : 2)}rem;
 `;
 
 const mobileCarouselWrapperExpandedStyles = css`

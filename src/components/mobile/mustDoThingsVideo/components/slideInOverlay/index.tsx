@@ -1,0 +1,129 @@
+import React from 'react';
+import Link from 'next/link';
+
+import { VideoPlayerWithControls } from '@headout/espeon/components';
+
+import Conditional from 'Components/common/conditional';
+import Image from 'Components/common/image';
+
+import { RightArrow } from 'Assets/svg/header/RightArrow';
+import { RightArrowChevron } from 'Assets/svg/selectScreen';
+import { StarFullSvg } from 'Assets/svg/star';
+
+import { truncateNumber } from 'Utils/gen';
+
+import { strings } from 'Constants/strings';
+
+import { collectionItem, fullPageSlideIn } from './styles';
+
+export type TCollectionCardData = {
+	title: string;
+	price: number;
+	currency: string;
+	url: string;
+	ratings: {
+		show: boolean;
+		count: number;
+		average: number;
+	};
+	image: string;
+};
+type Props = {
+	videoUrl: string;
+	fallbackImageURl: string;
+	title: string;
+	onBackAction: () => void;
+
+	collectionsInfo: TCollectionCardData[];
+};
+
+const SlideInOverlay = ({
+	collectionsInfo,
+	videoUrl,
+	fallbackImageURl,
+	title,
+	onBackAction,
+}: Props) => {
+	const styles = fullPageSlideIn();
+	const collectionItemStyles = collectionItem();
+
+	const showCollections = !!collectionsInfo.length;
+
+	return (
+		<div className={styles.container}>
+			<div className={styles.navbar}>
+				<button className={styles.backButton} onClick={onBackAction}>
+					<RightArrow />
+				</button>
+				<h3>{title}</h3>
+			</div>
+
+			<VideoPlayerWithControls
+				source={{
+					src: videoUrl,
+					provider: 'html5',
+				}}
+				thumbnailUrl={fallbackImageURl}
+				containerClass={styles.video}
+				controlType='complex'
+				autoplay
+			/>
+
+			<Conditional if={showCollections}>
+				<div className={styles.collectionCarousel}>
+					{collectionsInfo.map(
+						({ image, ratings, title, price, currency, url }) => (
+							<Link
+								className={collectionItemStyles.container}
+								href={url}
+								key={title}
+							>
+								<Image
+									src={image}
+									alt={title}
+									className={collectionItemStyles.image}
+									height={78}
+									width={58}
+								/>
+								<div
+									className={collectionItemStyles.textContent}
+								>
+									<Conditional if={ratings.show}>
+										<div
+											className={
+												collectionItemStyles.rating
+											}
+										>
+											<StarFullSvg
+												height={10}
+												width={10}
+											/>
+											<>
+												{ratings.average}{' '}
+												{`(${truncateNumber(
+													ratings.count,
+												)})`}
+											</>
+										</div>
+									</Conditional>
+									<h4 className={collectionItemStyles.title}>
+										{title}
+									</h4>
+									<h5 className={collectionItemStyles.price}>
+										{strings.FROM} {currency}
+										{price}
+									</h5>
+								</div>
+								<div className={collectionItemStyles.arrow}>
+									<RightArrowChevron />
+								</div>
+							</Link>
+						),
+					)}
+				</div>
+			</Conditional>
+		</div>
+	);
+};
+
+export default SlideInOverlay;

@@ -5,4 +5,5 @@ export type BlogGuideCardProps = {
 	blogPageType: string;
 	city?: string;
 	rank?: number;
+	variant?: 'light' | 'dark';
 };

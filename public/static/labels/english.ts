@@ -1531,6 +1531,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	BLOG: {
 		SECTION_HEADING: 'Travel guides and tips',
 		CITY_SECTION_HEADING: 'Get inspired for your {0} visit',
+		CITY_EXPLORE_LOCAL_HEADING: 'Explore {0} like a local',
 		BROADWAY_SECTION_HEADING: 'More About Broadway Shows',
 		LTD_SECTION_HEADING: 'More About West End Shows',
 		CITY_HEADING: '{0} Travel Guide',
@@ -2238,5 +2239,34 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	USER_CURRENCY_PAYABLE: 'You will pay {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Stroll charming streets, savor macarons by the Seine and marvel at the sparkling Eiffel Tower.',
+		DUBAI: 'Ascend Burj Khalifa, dash across golden deserts, shop in souks and unwind on Jumeirah beaches.',
+		ROME: 'Toss a coin in Trevi Fountain, explore the Colosseum and indulge in gelato by the Spanish Steps.',
+		SINGAPORE:
+			'Wander through Marina Bay, savor street food at hawker centers and marvel at futuristic gardens.',
+		BARCELONA:
+			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
+	},
+	PLAN_YOUR_TRIP: 'Plan your trip',
+	YOUR_TRAVEL_GUIDE_FOR_DUBAI: 'Your travel guide for Dubai',
+	TYPE_SOMETHING: 'Type something...',
+	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
+		'Email has been submitted successfully',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER:
+		'Error subscribing to the newsletter: ',
+	ENTER_A_VALID_EMAIL_ID: 'Enter a valid email ID',
+	SIGN_UP_FOR_THE_LATEST: 'Sign up for the latest {0} travel guides',
+	TRAVEL_TIPS_TO_YOUR_INBOX:
+		'Travel tips, blogs, and itineraries delivered straight to your inbox.',
+	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
+	DAY_PLAN: 'DAY PLAN',
+	CITY_IN_FOCUS: '{0} in focus',
+	SAVE_AT_LEAST_10: 'Save at least 10%',
+	TOP_OFFERS: 'Top offers',
+	GUARANTEED_SAVINGS: 'Guaranteed savings',
+	TOP_OFFERS_TODAY: 'Top offers today',
+	EXPLORE_DUBAI_LIKE_LOCAL: 'Explore Dubai like a local',
 	BEST_SEATS: 'The best adjacent seats in this section',
+	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
 };

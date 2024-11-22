@@ -41,12 +41,16 @@ import { strings } from 'Constants/strings';
 
 import { ProductFeedSkeleton } from './skeleton';
 
-const CityPageProductFeed = ({ cityCode = '' }) => {
+type TProps = {
+	cityCode?: string;
+	onScrollIntoView?: (ref: any) => void;
+};
+
+const CityPageProductFeed = ({ cityCode = '', onScrollIntoView }: TProps) => {
 	const pageNumberRef = useRef(1);
 	const filterContainerRef = useRef<HTMLDivElement>(null);
 	const filterTopRef = useRef<HTMLDivElement>(null);
 	const dispatch = useDispatch();
-	const onScrollIntoView = () => {};
 	const subCats = useSelector(state =>
 		getSubCategoriesListByCityCode(state, cityCode),
 	) as any[];
@@ -83,7 +87,7 @@ const CityPageProductFeed = ({ cityCode = '' }) => {
 	);
 
 	const paramKey = getProductFeedSortKey(
-		SORT_TYPE.DISCOUNT,
+		SORT_TYPE.POPULARITY,
 		selectedSubcatList,
 	);
 
@@ -131,7 +135,7 @@ const CityPageProductFeed = ({ cityCode = '' }) => {
 					offset,
 					cityCode,
 					subCategories: selectedSubcatList,
-					sortType: SORT_TYPE.DISCOUNT,
+					sortType: SORT_TYPE.POPULARITY,
 					pageNumber: pageNumberRef.current,
 				}),
 			);
@@ -262,6 +266,9 @@ const CityPageProductFeed = ({ cityCode = '' }) => {
 					hasMore={hasMore}
 					cardComponent={MiniProductCard}
 					productCardsData={productCardsData}
+					loadMoreBtn
+					cityCode={cityCode}
+					filterApplied={selectedSubcatList?.length > 0}
 				/>
 				<ProductFeedSkeleton />
 			</RenderOneOf>

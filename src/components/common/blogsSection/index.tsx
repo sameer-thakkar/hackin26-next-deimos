@@ -48,6 +48,7 @@ const BlogsSection = ({
 	posts,
 	city,
 	collectionId,
+	tofuVariant = false,
 }: TBlogsSectionProps): JSX.Element => {
 	const isDesktop = PlatformUtils.isDesktop();
 
@@ -99,6 +100,7 @@ const BlogsSection = ({
 					blogPageType={blogPageType}
 					city={city}
 					rank={index}
+					variant={tofuVariant ? 'light' : 'dark'}
 				/>
 				<BlogCard
 					blogPageType={blogPageType}
@@ -161,7 +163,7 @@ const BlogsSection = ({
 						(post, index) => getBlogCardElement(post, index),
 					)}
 				</LateralCarousel>
-				<MobileBlogsContainer>
+				<MobileBlogsContainer className='revamped-blogs-grid'>
 					{populateBlogGuideInBlogPosts(blogPosts, guide).map(
 						(post, index) => getBlogCardElement(post, index),
 					)}
@@ -255,7 +257,9 @@ const BlogsSection = ({
 		switch (blogPageType) {
 			case BLOG_PAGE_TYPE.CITY:
 				return strings.formatString(
-					strings.BLOG.CITY_SECTION_HEADING,
+					tofuVariant
+						? strings.BLOG.CITY_EXPLORE_LOCAL_HEADING
+						: strings.BLOG.CITY_SECTION_HEADING,
 					city,
 				);
 			case BLOG_PAGE_TYPE.BROADWAY:
@@ -281,7 +285,7 @@ const BlogsSection = ({
 			className='blogs-section-container'
 			hasGreyBackground={hasGreyBackground}
 		>
-			<SectionHeaderContainer>
+			<SectionHeaderContainer tofuVariant={tofuVariant}>
 				<SectionHeading className='section-heading'>
 					{getSectionHeading()}
 				</SectionHeading>

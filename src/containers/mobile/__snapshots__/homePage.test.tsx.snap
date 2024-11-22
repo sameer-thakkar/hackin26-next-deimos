@@ -3286,7 +3286,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -3412,7 +3412,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -3567,7 +3567,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -3698,7 +3698,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -3853,7 +3853,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4006,7 +4006,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4156,7 +4156,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4306,7 +4306,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4456,7 +4456,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4616,7 +4616,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4742,7 +4742,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -4892,7 +4892,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -5013,7 +5013,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   />
                 </div>
               </div>
@@ -5162,7 +5162,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -5322,7 +5322,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -6788,7 +6788,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -6948,7 +6948,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7098,7 +7098,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7219,7 +7219,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7379,7 +7379,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7529,7 +7529,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7684,7 +7684,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7834,7 +7834,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -7989,7 +7989,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   />
                 </div>
               </div>
@@ -8104,7 +8104,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -8259,7 +8259,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   />
                 </div>
               </div>
@@ -8408,7 +8408,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   />
                 </div>
               </div>
@@ -8552,7 +8552,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -8707,7 +8707,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   />
                 </div>
               </div>
@@ -8851,7 +8851,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -9006,7 +9006,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"
@@ -9156,7 +9156,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   class="c36"
                 >
                   <div
-                    class="c38"
+                    class="c38 price-block-container"
                   >
                     <div
                       class="tour-scratch-price"

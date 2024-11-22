@@ -48,6 +48,7 @@ const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 const DAY_TRIPS_COLLECTION_PAGE_REVAMP = 'Day Trips Collection Page Revamp';
 const MIXPANEL_SESSION_REPLAY = 'Mixpanel Session Replay';
 const HOME_CURRENCY_EXPERIMENT = 'Home Currency Experiment v2';
+const TOFU_CITY_PAGE = 'Tofu City Page Revamp M2';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
@@ -66,6 +67,7 @@ export const EXPERIMENT_NAMES = {
 	SEARCH_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
+	TOFU_CITY_PAGE,
 };
 
 export const EXPERIMENTS = {
@@ -141,6 +143,11 @@ export const EXPERIMENTS = {
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
+	),
+	[TOFU_CITY_PAGE]: new Experiment(
+		EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
+		[100, 0],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

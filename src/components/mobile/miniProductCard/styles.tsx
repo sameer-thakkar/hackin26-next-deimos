@@ -15,6 +15,11 @@ export const CardContainer = styled.div`
 	align-items: stretch;
 	margin: 1.5rem 1rem;
 	height: 120px;
+	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	&:active,
+	&:focus {
+		transform: scale(0.98);
+	}
 	img {
 		border-radius: 8px;
 		width: 164px;

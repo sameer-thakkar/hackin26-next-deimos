@@ -181,13 +181,17 @@ const PriceBlock = ({
 			itemProp='offers'
 			itemType='https://schema.org/Offer'
 			$isPinnedCard={isPinnedCard}
+			className='price-block-container'
 		>
 			<meta itemProp='price' content={finalPrice} />
 			<meta itemProp='priceCurrency' content={currencyCode} />
 			{getStyledPriceBlockInternalMarkup()}
 		</StyledPriceBlock>
 	) : (
-		<StyledPriceBlock $isPinnedCard={isPinnedCard}>
+		<StyledPriceBlock
+			className='price-block-container'
+			$isPinnedCard={isPinnedCard}
+		>
 			{getStyledPriceBlockInternalMarkup()}
 		</StyledPriceBlock>
 	);

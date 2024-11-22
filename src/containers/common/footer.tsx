@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -21,7 +21,12 @@ import SocialMedia from 'Components/common/socialMedia';
 import { MailIcon, MessageIcon, PhoneIcon } from 'Assets/svg/contact';
 import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
+import useABTesting from 'Hooks/useABTesting';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import {
+	shouldResolveTofuExperiment,
+	showRevampedCityPageVariant,
+} from 'Utils/cityUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -33,11 +38,13 @@ import {
 	getDomainLogoConfig,
 	getHost,
 	getUserLandingUrl,
+	isBot,
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
+	isCityPageUrl,
 	isCollectionUrl,
 } from 'Utils/urlUtils';
 import { openZendeskChatWidget } from 'Utils/zenchatUtils';
@@ -54,6 +61,7 @@ import {
 	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -153,6 +161,9 @@ const FooterBottom = styled.div<{
 		padding: 0 1.5rem 3.75rem;
 		display: flex;
 		flex-direction: column-reverse;
+		&.revamped-footer {
+			padding: 0 1rem 3.75rem;
+		}
 	}
 `;
 
@@ -243,6 +254,9 @@ const FooterHeader = styled.div`
 	@media (max-width: ${breakpoint}px) {
 		padding: 2.875rem 1.5rem;
 		justify-items: flex-start;
+		&.revamped-footer {
+			padding: 2.875rem 1rem;
+		}
 	}
 
 	&& > logo {
@@ -257,7 +271,9 @@ const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
 	grid-auto-rows: auto;
 	padding: 0 ${({ $isCollectionPage }) => ($isCollectionPage ? 1 : 1.5)}rem;
 	width: 100%;
-
+	&.revamped-footer {
+		padding: 0rem 1rem;
+	}
 	a {
 		text-decoration: none;
 		color: ${tokens.colors.GRAY.G3};
@@ -361,6 +377,29 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isEnglish = languageCode === 'en';
 	const isAppTicketsPage = doesCurrentRouteIncludeString('/apps', location);
 	const hideFooterLists = !isAppTicketsPage;
+	const isUser = useSelector(state => !isBot(state));
+	const currentPage = useSelector(state => getCurrentPage(state));
+	const cityCode = useSelector(state => getCurrentCityCode(state));
+	const cityPageVariant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuExperiment({
+			isUser,
+			pageType: currentPage,
+			cityCode,
+			paramLang: languageCode || '',
+		}),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		noTrack: true,
+	});
+
+	const showRevampedCityPage = showRevampedCityPageVariant({
+		isUser,
+		pageType: currentPage,
+		cityCode,
+		paramLang: languageCode || '',
+		cityPageVariant,
+	});
+	const isCityPageRevamped =
+		isCityPageUrl(location.pathname) && showRevampedCityPage;
 
 	const getShowMoreText = () => {
 		return strings.formatString(
@@ -499,7 +538,9 @@ const FooterElements = (props: FooterElementsProps) => {
 	return (
 		<FooterWrapper id='Footer' isDarkBg={isAppTicketsPage}>
 			<Conditional if={hideFooterLists}>
-				<FooterHeader>
+				<FooterHeader
+					className={isCityPageRevamped ? 'revamped-footer' : ''}
+				>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
 					<Logo
 						clickUrl={
@@ -512,6 +553,7 @@ const FooterElements = (props: FooterElementsProps) => {
 				</FooterHeader>
 
 				<FooterContent
+					className={isCityPageRevamped ? 'revamped-footer' : ''}
 					$isCollectionPage={isCollectionUrl(location.pathname)}
 				>
 					<FooterBlock className='help-1'>
@@ -664,7 +706,10 @@ const FooterElements = (props: FooterElementsProps) => {
 					</FooterBlock>
 				</FooterContent>
 			</Conditional>
-			<FooterBottom isDarkBg={isAppTicketsPage}>
+			<FooterBottom
+				className={isCityPageRevamped ? 'revamped-footer' : ''}
+				isDarkBg={isAppTicketsPage}
+			>
 				<FooterBottomLinks
 					isDarkBg={isAppTicketsPage}
 					className='FooterBottomLinks'

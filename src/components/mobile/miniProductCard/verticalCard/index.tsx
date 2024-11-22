@@ -1,0 +1,221 @@
+import React, { MouseEvent, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+
+// eslint-disable-next-line import/namespace
+import { Text } from '@headout/eevee';
+
+import Image from 'Components/common/image';
+import PriceBlock from 'Components/common/priceBlock';
+
+import useOnScreen from 'Hooks/useOnScreen';
+import { trackEvent } from 'Utils/analytics';
+import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import {
+	getProductCardClickUrl,
+	getProductCardClickUrlV2,
+} from 'Utils/productUtils';
+import { getCurrentLanguageCode, getProductCard } from 'Utils/stateUtils';
+
+import { MediaSourceType, MediaType, TMedia } from 'ReduxTypes/generics';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+
+import Ratings from './ratings';
+import { miniVerticalCardStyles } from './styles';
+import { type TProps } from './types';
+
+const MiniVerticalCard = (props: TProps) => {
+	const {
+		id,
+		medias,
+		displayName,
+		listingPrice,
+		primaryCollection,
+		primaryCategory,
+		primarySubCategory,
+		primaryCity,
+		urlSlug,
+		index,
+		parentIdenfitier,
+		ratings,
+	} = props;
+	const { url: imageUrl, metadata } = medias[0] ?? {};
+	const altText = metadata?.altText;
+	const isFirstImage = false;
+	const isFirstIndex = false;
+	const productUrl = getProductCardClickUrlV2({ urlSlug });
+	const router = useRouter();
+	const productCardRef = useRef<HTMLDivElement>(null);
+	const isOnScreen = useOnScreen({
+		ref: productCardRef,
+		options: {
+			threshold: 0.5,
+		},
+	});
+	useEffect(() => {
+		if (id && isOnScreen) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.SECTION]: parentIdenfitier,
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				[ANALYTICS_PROPERTIES.CITY]: primaryCity?.code,
+			});
+		}
+	}, [isOnScreen, id, index, primaryCity?.code, parentIdenfitier]);
+
+	const classes = miniVerticalCardStyles();
+	const sendAnalyticsEvent = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: displayName,
+			[ANALYTICS_PROPERTIES.CATEGORY_ID]: primaryCategory?.id,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: primaryCategory?.displayName,
+			[ANALYTICS_PROPERTIES.CITY]: primaryCity?.code,
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: primaryCollection?.id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]:
+				primaryCollection?.displayName,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: primarySubCategory?.id,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]:
+				primarySubCategory?.displayName,
+			[ANALYTICS_PROPERTIES.POSITION]: index,
+			[ANALYTICS_PROPERTIES.SECTION]: 'Top Offers',
+			[ANALYTICS_PROPERTIES.RANKING]: index! + 1,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.TOP_OFFERS,
+		});
+	};
+	const onCardClick = (e: MouseEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+		e.preventDefault();
+
+		sendAnalyticsEvent();
+		router.push(productUrl);
+	};
+	return (
+		<div onClick={onCardClick} className={classes.container}>
+			<div className={classes.mediaContainer}>
+				<Image
+					src={imageUrl}
+					alt={altText || ''}
+					width={156}
+					height={98}
+					{...(isFirstImage
+						? {
+								priority: true,
+								fetchPriority: 'high',
+						  }
+						: {})}
+					{...(!isFirstIndex && {
+						loading: 'lazy',
+					})}
+					{...(!isFirstImage && {
+						placeholder: 'blur',
+					})}
+				/>
+			</div>
+			<div className={classes.contentContainer}>
+				<div className={classes.ratingContainer}>
+					<Ratings
+						ratings={{
+							count: ratings.count,
+							value: ratings.value,
+						}}
+					/>
+				</div>
+				<Link
+					prefetch={false}
+					href={productUrl}
+					passHref
+					legacyBehavior
+				>
+					<Text
+						className={classes.title}
+						lineClamp={3}
+						marginBottom={'space.6'}
+					>
+						{displayName}
+					</Text>
+				</Link>
+				<div className={classes.priceContainer}>
+					<PriceBlock
+						listingPrice={listingPrice}
+						newDiscountTag={true}
+						showSavings={true}
+						showBestDiscount
+					/>
+				</div>
+			</div>
+		</div>
+	);
+};
+
+export const MiniVerticalCardWithV1Data = ({
+	id,
+	...rest
+}: {
+	id: number;
+	index: number;
+	parentIdenfitier?: string;
+}) => {
+	const productCardData: MCrossSellRecommendations.IProduct = useSelector(
+		state => getProductCard(state, id),
+	);
+	const {
+		media,
+		name,
+		listingPrice,
+		primaryCollection,
+		primaryCategory,
+		primarySubCategory,
+		cityCode,
+		ratingCount,
+		averageRating,
+	} = productCardData;
+
+	let medias: TMedia<MediaType.IMAGE>[] = media.productImages.map(
+		({ url, altText, credit }) => ({
+			type: MediaType.IMAGE,
+			url: url,
+			mediaType: MediaType.IMAGE,
+			metaData: {
+				altText,
+				uploadDate: '',
+			},
+			info: {
+				sourceType: MediaSourceType.IN_HOUSE,
+				credit,
+			},
+		}),
+	);
+	const currentLanguage = useSelector(state => getCurrentLanguageCode(state));
+	const currentProductUrl = getProductCardClickUrl({
+		productCard: productCardData,
+		paramLang: currentLanguage,
+	});
+	const cardData = {
+		id,
+		displayName: name,
+		medias,
+		listingPrice,
+		primaryCollection,
+		primaryCategory,
+		primarySubCategory,
+		primaryCity: {
+			code: cityCode,
+			displayName: '',
+		},
+		urlSlug: currentProductUrl,
+		ratings: {
+			count: ratingCount,
+			value: averageRating,
+		},
+	};
+
+	return <MiniVerticalCard {...cardData} {...rest} />;
+};
+
+export default MiniVerticalCard;

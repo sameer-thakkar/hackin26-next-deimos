@@ -6,6 +6,7 @@ import FocusTrap from 'focus-trap-react';
 import styled, { createGlobalStyle } from 'styled-components';
 
 import { isServer } from 'Utils/envUtils';
+import PlatformUtils from 'Utils/platformUtils';
 
 import colors from 'Static/typography/colors';
 
@@ -85,6 +86,9 @@ export const GlobalModalStyles = createGlobalStyle`
 				transform: translateY(0%);
 			}
 		}
+	}
+	.drawer-container.mobile-drawer .full-width{
+		width: 100% !important;
 	}
 	.drawer-container.in.open .backdrop {
 		visibility: visible;
@@ -200,6 +204,7 @@ const Drawer = forwardRef<HTMLDivElement, TDrawerPropsCommon>(
 		},
 		ref,
 	) => {
+		const isMobile = !PlatformUtils.isDesktop();
 		const direction =
 			typeof position === 'object'
 				? customTransition
@@ -239,6 +244,8 @@ const Drawer = forwardRef<HTMLDivElement, TDrawerPropsCommon>(
 		}, [isOpen]);
 
 		useEffect(() => {
+			if (isMobile) return;
+
 			const onKeyPress = (e: KeyboardEvent) => {
 				if (e.key === 'Escape') {
 					onClose?.();
@@ -276,6 +283,7 @@ const Drawer = forwardRef<HTMLDivElement, TDrawerPropsCommon>(
 									in: isTransitioning,
 									className,
 									'full-width': fullWidth,
+									'mobile-drawer': isMobile,
 								})}
 							>
 								<StyledDrawer
