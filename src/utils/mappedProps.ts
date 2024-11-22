@@ -27,11 +27,8 @@ import {
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 
-import {
-	makeBooking,
-	TBookingRequest,
-	validateBookingLivePriceBreakup,
-} from 'Thunks/booking';
+import type { TBookingRequest } from 'Thunks/booking';
+import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchPricingForRange } from 'Thunks/pricing';
@@ -80,7 +77,6 @@ import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 import {
 	HEADOUT_SUPPORT_LINE,
 	HOME_CURRENCY_COUNTRY_LIST,
-	HOME_CURRENCY_MB_LIST,
 	PAGE_TYPE,
 	SORT_TYPE,
 	TPaymentGatewayType,
@@ -89,6 +85,7 @@ import {
 
 import { isComboVariant, isSeatmap } from './bookingFlowUtils';
 import { getCurrency } from './breakupUtils';
+import { isWhitelabel } from './hostUtils';
 import { getLocationObjectFromRouter } from './urlUtils';
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
@@ -451,15 +448,18 @@ export const mapStateToProps = (
 	const tourCountry = productGeoInfo?.code;
 	const userCurrencyCode = state?.currencies?.locationCurrencyCode;
 	const userCountry = getUserCountryCode(state);
+	const isWhitelabelMicrobrand = !!(
+		isWhitelabel({ host }) || host?.startsWith('book.')
+	);
 
 	const shouldTrackHomeCurrencyExperiment =
+		isWhitelabelMicrobrand &&
 		!isSeatmapProduct &&
 		!isCombo &&
 		tourCurrency?.code !== userCurrencyCode &&
 		breakupCurrencyCode !== userCurrencyCode &&
 		tourCountry !== userCountry &&
-		HOME_CURRENCY_COUNTRY_LIST.includes(userCountry) &&
-		HOME_CURRENCY_MB_LIST.some(mb => host?.includes(mb));
+		HOME_CURRENCY_COUNTRY_LIST.includes(userCountry);
 
 	return {
 		id,

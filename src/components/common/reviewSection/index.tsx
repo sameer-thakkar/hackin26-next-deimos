@@ -134,13 +134,13 @@ const ReviewSection = ({
 					[ANALYTICS_PROPERTIES.SECTION]: COLLECTION_PAGE.REVIEWS,
 				});
 			} else {
-			  trackEvent({
-          eventName: 'Review Section Viewed',
-          ...(index !== undefined && {
-            Ranking: Math.floor(index / 4),
-            [ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
-          }),
-        });
+				trackEvent({
+					eventName: 'Review Section Viewed',
+					...(index !== undefined && {
+						Ranking: Math.floor(index / 4),
+						[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
+					}),
+				});
 			}
 			setDataRecorded(true);
 		}

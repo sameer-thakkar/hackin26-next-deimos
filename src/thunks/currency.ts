@@ -1,6 +1,7 @@
 import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
+import { isWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import { getHost } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
@@ -12,8 +13,6 @@ import {
 	requestCurrencies,
 } from 'Actions/currency';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-
-import { HOME_CURRENCY_MB_LIST } from 'Constants/constants';
 
 export const fetchCurrencies =
 	({
@@ -31,8 +30,9 @@ export const fetchCurrencies =
 	} = {}) =>
 	(dispatch: any, getState: any) => {
 		const resolvedHost = host ?? getHost(getState());
-		const isSupportedMicrobrand = HOME_CURRENCY_MB_LIST.some(mb =>
-			resolvedHost?.includes(mb),
+		const isWhitelabelMicrobrand = !!(
+			isWhitelabel({ host: resolvedHost }) ||
+			resolvedHost?.startsWith('book.')
 		);
 
 		dispatch(requestCurrencies());
@@ -78,7 +78,7 @@ export const fetchCurrencies =
 
 		const fetchPromisesArr = [fetchCurrencyMap];
 		const shouldFetchLocationCurrency =
-			isSupportedMicrobrand || (!currencyFromUrl && !cookieCurrency);
+			isWhitelabelMicrobrand || (!currencyFromUrl && !cookieCurrency);
 
 		if (!skipLocationBased && shouldFetchLocationCurrency && countryCode) {
 			fetchPromisesArr.push(fetchUserLocationCurrency);

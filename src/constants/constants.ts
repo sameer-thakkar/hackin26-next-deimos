@@ -2800,36 +2800,6 @@ export const HOME_CURRENCY_COUNTRY_LIST = [
 	'PT',
 ];
 
-export const HOME_CURRENCY_MB_LIST = [
-	'thevaticantickets.com',
-	'acropolis-tickets.com',
-	'accademia-tickets.com',
-	'penapalacetickets.com',
-	'london-tickets.co.uk',
-	'tickets-paris.fr',
-	'pompeii-tickets.com',
-	'paristickets.com',
-	'parkguell-tickets.com',
-	'hagia-sophia-tickets.com',
-	'st-peters-basilica-tickets.com',
-	'tickets-florence.it',
-	'dubai-tickets.co',
-	'jeronimosmonasterytickets.com',
-	'basilicacisterntickets.com',
-	'tickets-rome.com',
-	'theauschwitztours.com',
-	'schindlers-factory-tickets.com',
-	'praguecastletickets.com',
-	'tickets-amsterdam.com',
-	'kennedyspacecenter-tickets.com',
-	'new-york-tickets.com',
-	'budapest-baths.com',
-	'topkapipalace-tickets.com',
-	'seville-cathedral-tickets.com',
-	'thames-river-cruise.com',
-	'miraclegardentickets.com',
-];
-
 export const CITY_TRAVEL_GUIDE_BG_BANNER_URLS: {
 	[k: string]: string;
 } = {
