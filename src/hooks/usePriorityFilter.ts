@@ -31,7 +31,7 @@ const usePriorityFilter = ({ id }: { id: string | number }) => {
 			) ?? [];
 		return {
 			priorityFilterType,
-			skipFilterSelection: filterValues?.length < 3,
+			skipFilterSelection: filterValues?.length < 2,
 		};
 	}, [product]);
 	return { priorityFilterType, skipFilterSelection };
