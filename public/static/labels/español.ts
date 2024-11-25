@@ -1333,7 +1333,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SELECT_PREFERRED_LANGUAGE: 'Selecciona el idioma',
 	CHOOSE_LANGUAGE: 'Elegir idioma',
 	SELECT_TIME: 'Selecciona una hora de inicio',
-	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
+	GROUP_PRICE_DISPLAYED:
+		'El precio indicado es el importe total para todo el grupo.',
 	GROUP_OF: 'Grupo de {0}',
 	PRIMARY_GUEST: 'Visitante principal',
 	LEAD_GUEST: 'Participante principal',

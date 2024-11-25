@@ -1312,7 +1312,8 @@ export const IT = {
 	CHOOSE_LANGUAGE: 'Seleziona la lingua',
 	SINGLE_TIME: 'Orario',
 	SELECT_TIME: "Seleziona l'orario desiderato",
-	GROUP_PRICE_DISPLAYED: 'Il prezzo visualizzato è il totale per il gruppo',
+	GROUP_PRICE_DISPLAYED:
+		"Il prezzo indicato corrisponde all'importo totale da pagare per l'intero gruppo",
 	GROUP_OF: 'Gruppo di {0}',
 	PRIMARY_GUEST: 'Ospite principale',
 	LEAD_GUEST: 'Ospite principale',

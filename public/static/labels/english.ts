@@ -1298,7 +1298,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	UNAVAILABLE_ON_DATE: 'Unavailable on this date',
-	GROUP_PRICE_DISPLAYED: 'Price displayed is total for the group',
+	GROUP_PRICE_DISPLAYED:
+		'The price displayed is the total amount payable for the entire group collectively',
 	GROUP_OF: 'Group of {0}',
 	PRIMARY_GUEST: 'Primary guest',
 	LEAD_GUEST: 'Lead guest',

@@ -87,11 +87,11 @@ const MobileGroupSelection = styled.div`
 	}
 
 	.group-selection-info {
-		margin: 1rem 0;
+		margin: 1rem 0 1.5rem;
 		color: ${colors.GREY_DS.G2};
-		text-align: right;
+		text-align: left;
 		width: 100%;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 `;
 

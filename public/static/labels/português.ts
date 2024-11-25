@@ -1283,7 +1283,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CHOOSE_LANGUAGE: 'Escolher idioma',
 	SINGLE_TIME: 'Horário',
 	SELECT_TIME: 'Selecione o horário de início',
-	GROUP_PRICE_DISPLAYED: 'O preço apresentado é o total para o grupo',
+	GROUP_PRICE_DISPLAYED:
+		'O preço exibido é o valor total a ser pago pelo grupo inteiro.',
 	GROUP_OF: 'Grupo de {0}',
 	PRIMARY_GUEST: 'Visitante principal',
 	LEAD_GUEST: 'Participante principal',

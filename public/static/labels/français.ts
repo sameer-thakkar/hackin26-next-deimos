@@ -1336,7 +1336,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CHOOSE_LANGUAGE: 'Choisissez une langue',
 	SINGLE_TIME: 'Horaires',
 	SELECT_TIME: 'Sélectionnez un créneau horaire',
-	GROUP_PRICE_DISPLAYED: 'Le prix affiché est le total pour le groupe',
+	GROUP_PRICE_DISPLAYED:
+		"Le prix affiché est le montant total à payer pour l'ensemble du groupe.",
 	GROUP_OF: 'Groupe de {0} personnes',
 	PRIMARY_GUEST: 'Personne principale',
 	LEAD_GUEST: 'Participant·e principal·e',

@@ -1302,7 +1302,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	CHOOSE_LANGUAGE: 'Sprache wählen',
 	SINGLE_TIME: 'Uhrzeit',
 	SELECT_TIME: 'Wählen Sie Ihre gewünschte Uhrzeit',
-	GROUP_PRICE_DISPLAYED: 'Der angezeigte Preis gilt für die gesamte Gruppe.',
+	GROUP_PRICE_DISPLAYED:
+		'Der angezeigte Preis ist der Gesamtbetrag für die ganze Gruppe zusammen.',
 	GROUP_OF: 'Gruppe mit {0} Personen',
 	PRIMARY_GUEST: 'Hauptgast',
 	LEAD_GUEST: 'Hauptgast',

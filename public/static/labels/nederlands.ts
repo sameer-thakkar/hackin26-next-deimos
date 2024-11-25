@@ -1282,7 +1282,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CHOOSE_LANGUAGE: 'Kies een taal',
 	SINGLE_TIME: 'Tijd',
 	SELECT_TIME: 'Selecteer tijd',
-	GROUP_PRICE_DISPLAYED: 'De weergegeven prijs is het totaal voor de groep',
+	GROUP_PRICE_DISPLAYED:
+		'De getoonde prijs is het totaalbedrag voor de hele groep samen.',
 	GROUP_OF: 'Groep van {0}',
 	PRIMARY_GUEST: 'Hoofdgast',
 	LEAD_GUEST: 'Hoofdgast',
