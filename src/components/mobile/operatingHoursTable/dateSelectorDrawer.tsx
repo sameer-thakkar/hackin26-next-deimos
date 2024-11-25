@@ -18,12 +18,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 import PopUpSlide from '../popUpSlide';
 
 const StyledDateRangeSliderContainer = styled.div`
-	padding: 1.25rem 1.5rem;
 	display: flex;
 	flex-direction: column;
 	gap: 1.5rem;
+	max-height: 100%;
 
 	.selector-header {
+		padding: 1.25rem 1.5rem 0;
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
@@ -32,10 +33,13 @@ const StyledDateRangeSliderContainer = styled.div`
 	}
 
 	ul.drawer-list {
+		padding: 0 1.5rem 1.5rem;
 		display: flex;
 		flex-direction: column;
 		gap: 0.75rem;
 		padding-bottom: 1.25rem;
+		max-height: 100%;
+		overflow: auto;
 		li.drawer-item {
 			padding: 1rem 0.75rem;
 			border-radius: 6px;
@@ -87,8 +91,9 @@ export const DateSelectorDrawer = ({
 			<PopUpSlide
 				visible={showSelector}
 				allowTouchEvents
-				fullHeight={false}
 				onClose={() => setShowSelector(false)}
+				zIndex={100001}
+				isSelectorModal
 			>
 				<StyledDateRangeSliderContainer>
 					<div className='selector-header'>

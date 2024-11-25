@@ -1336,7 +1336,7 @@ export const getCancellationPolicyString = ({
 		if (cancellableUptoHours === 0)
 			preBookingCancellationString =
 				strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME;
-		else if (cancellableUptoHours <= 72)
+		else if (cancellableUptoHours < 72)
 			preBookingCancellationString = strings.formatString(
 				strings.CANCELLATION_POLICY.CANCELLABLE_HOURS,
 				cancellableUptoHours,

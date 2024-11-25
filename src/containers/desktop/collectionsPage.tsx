@@ -477,9 +477,11 @@ const CollectionsPage = ({
 		highlightTGID = Number(product_id);
 	}
 
-	const hasValidHighlightedTGID = useSelector(
-		state => !!getProductCard(state, highlightTGID),
-	);
+	const hasValidHighlightedTGID = useSelector(state => {
+		const { primaryCollection } =
+			getProductCard(state, highlightTGID) ?? {};
+		return id === primaryCollection?.id;
+	});
 
 	let filteredProductIdList = [...productIds];
 

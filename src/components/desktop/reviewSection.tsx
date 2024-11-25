@@ -396,7 +396,7 @@ const ReviewSection = ({
 		<Wrapper>
 			<Ratings
 				$hideBottomBorder={
-					!userReviews || !!reviewCountries?.countries?.length
+					!userReviews?.length || !!reviewCountries?.countries?.length
 				}
 			>
 				<RatingsStarsAndAverage

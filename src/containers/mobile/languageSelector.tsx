@@ -34,6 +34,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const LanguageSelectorStyled = styled.div`
 	height: 100%;
 	padding-top: 1.5rem;
+	padding-bottom: 1rem;
 
 	.selector-header {
 		display: flex;

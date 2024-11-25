@@ -230,7 +230,8 @@ const CollectionWrapper = styled.div`
 	}
 
 	${StyledMwebCarousel} {
-		.tips-card:first-child {
+		.tips-card:first-child,
+		.tips-card:last-child {
 			margin-inline-start: 16px;
 		}
 	}
@@ -655,9 +656,11 @@ const CollectionsPage = ({
 		highlightTGID = Number(product_id);
 	}
 
-	const hasValidHighlightedTGID = useSelector(
-		state => !!getProductCard(state, highlightTGID),
-	);
+	const hasValidHighlightedTGID = useSelector(state => {
+		const { primaryCollection } =
+			getProductCard(state, highlightTGID) ?? {};
+		return id === primaryCollection?.id;
+	});
 
 	let filteredProductIdList = [...productIds];
 

@@ -194,6 +194,7 @@ const CategoryNameContainer = styled.div`
 		width: 1rem;
 		height: 1rem;
 		margin-left: 0.5rem;
+		margin-top: 0.25rem;
 
 		path {
 			stroke: ${colors.GREY['44']};
@@ -679,8 +680,11 @@ const GlobalCategoryPageElements = ({
 
 				<PopUpSlide
 					visible={isCategoryModalOpen}
-					isCategoriesModal
+					isSelectorModal
 					onClose={onHideCategoriesModalClick}
+					fullHeight={false}
+					allowTouchEvents
+					zIndex={100001} //header's zIndex
 				>
 					<CategoryModalContent>
 						<CategoryHeadingSection>

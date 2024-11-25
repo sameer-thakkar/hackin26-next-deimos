@@ -774,7 +774,7 @@ export const PAYMENT_METHOD_ICONS = {
 export type TPaymentMethodIcon =
 	(typeof PAYMENT_METHOD_ICONS)[keyof typeof PAYMENT_METHOD_ICONS];
 
-export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'MYR'];
+export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'GBP'];
 
 export const SEO_INDEXABLE_LANGUAGE_CODES = [
 	'en',

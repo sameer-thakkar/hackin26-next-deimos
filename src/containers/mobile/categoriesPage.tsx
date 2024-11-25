@@ -44,7 +44,7 @@ export const CategoryBlock = styled.div`
 	border: 1px solid ${colors.GREY['E2']};
 	border-radius: 0.25rem;
 	padding: 0.875rem 0.75rem;
-	margin: 0.75rem 0.5rem 0 0.5rem;
+	margin: 0.5rem;
 	background: ${colors.WHITE};
 
 	.category-icon-wrapper {

@@ -2043,7 +2043,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	ALSO_KNOWN_AS: 'Also known as',
 	YEAR_OPENED: 'Year opened',
 	FOUNDED_BY: 'Founded by',
-	VISITORS_PER_YEAR: 'Visitor’s per year',
+	VISITORS_PER_YEAR: 'Visitors per year',
 	EXPECTED_WAIT_TIME_STANDARD: 'Expected wait time - Standard',
 	UNESCO_STATUS: 'Unesco status',
 	ARCHITECTURE_STYLE: 'Architecture style',

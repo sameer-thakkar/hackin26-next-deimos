@@ -61,7 +61,7 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 
 	@media only screen and (max-width: 767px), print {
 		${MobileSubCategoryCarouselContainer} {
-			padding-left: 1.5rem;
+			padding-left: 0;
 		}
 
 		.top-experiences {
