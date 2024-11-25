@@ -11,7 +11,7 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
+import { getFingerprintVisitorId } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
@@ -37,17 +37,12 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	HOHO_ALLOWED_CITIES,
-	HOHO_V2_ALLOWED_CITIES,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
@@ -284,7 +279,6 @@ const BookingFlowRouteScreen = ({
 	}
 	const { id, lang } = query;
 	const product = useSelector(state => getProduct(state, id) ?? {});
-	const { city } = product;
 
 	const isOpenDated = isTourGroupOpenDated(product);
 
@@ -297,7 +291,7 @@ const BookingFlowRouteScreen = ({
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 		host.includes('hop-on-hop-off') &&
-		(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
+		showHoHoExperimentV2;
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';

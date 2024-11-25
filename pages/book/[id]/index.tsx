@@ -13,10 +13,8 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 import SmartLook from 'Components/common/smartLook';
 
 import usePriorityFilter from 'Hooks/usePriorityFilter';
-import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
-	checkVariantIdValidity,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
 	getCorrectRouteToBookingFlow,
@@ -136,13 +134,11 @@ import {
 	DISABLE_SELECT_PAGE_COLLECTIONS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
-	HOHO_EXPERIMENT_EXCLUDED_CITIES,
 	HOHO_V2_ALLOWED_CITIES,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
 	QUERY_PARAM,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -344,12 +340,7 @@ const BookingFlow = (props: any) => {
 
 BookingFlow.getInitialProps = async (ctx: any) => {
 	const { store, query, pathname, req, asPath, res, localizedStrings } = ctx;
-	const {
-		id,
-		lang,
-		[QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId,
-		showHOHORevamp,
-	} = query;
+	const { id, lang, [QUERY_PARAM.EDIT_VARIANT_ID]: editVariantId } = query;
 	const isServer = !!req;
 	const isMobile = !PlatformUtils.isDesktop();
 	const isCheckoutPage = asPath.includes('checkout');
@@ -369,10 +360,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		strings.setContent({
 			default: localizedStrings,
 		});
-	}
-
-	if (showHOHORevamp && isServer) {
-		cookie.set(ctx, COOKIE.HOHO_REVAMP, showHOHORevamp);
 	}
 
 	let isOpenDated, isPrivateAirportTransferFlow;
@@ -684,16 +671,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		(isCrossSellEnabled || isAddOnEnabled) &&
 		getCartExperimentVariant() === VARIANTS.TREATMENT;
 
-	const showHOHORevampCookie = cookies[COOKIE.HOHO_REVAMP];
 	const showHoHoExperimentV2 = HOHO_V2_ALLOWED_CITIES.includes(
 		product?.city?.code,
-	)
-		? HOHO_EXPERIMENT_EXCLUDED_CITIES.includes(product?.city?.code)
-			? true
-			: showHOHORevamp
-			? !!(showHOHORevamp === VARIANTS.TREATMENT)
-			: !!(showHOHORevampCookie === VARIANTS.TREATMENT)
-		: false;
+	);
 
 	if (showRevampExperiment) {
 		store.dispatch(

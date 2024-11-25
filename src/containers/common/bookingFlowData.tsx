@@ -78,7 +78,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
-	HOHO_ALLOWED_CITIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PLATFORM,
@@ -376,8 +375,7 @@ class BookingFlowData extends Component<
 			const isHopOnHopOff =
 				product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 				host?.includes('hop-on-hop-off') &&
-				(HOHO_ALLOWED_CITIES.includes(city?.code) ||
-					showHoHoExperimentV2);
+				showHoHoExperimentV2;
 
 			if (!isHopOnHopOff) {
 				trackEvent({
@@ -439,14 +437,13 @@ class BookingFlowData extends Component<
 			showHoHoExperimentV2,
 			host,
 		} = this.props as any;
-		const { city } = product;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
 
 		const isHopOnHopOff =
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 			host?.includes('hop-on-hop-off') &&
-			(HOHO_ALLOWED_CITIES.includes(city?.code) || showHoHoExperimentV2);
+			showHoHoExperimentV2;
 
 		const showDateTime =
 			isExternalSeatmapProduct(product) ||

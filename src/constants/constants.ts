@@ -411,7 +411,6 @@ export const COOKIE = {
 	TTD_TGIDS: 'ttd-tgids',
 	PARTNER_TRACE_ID: 'partner-trace-id',
 	USER_PREFERENCES: 'user-preferences',
-	HOHO_REVAMP: 'showHOHORevamp',
 };
 
 export const PROMOTION_TYPES = {
@@ -2607,9 +2606,18 @@ export const LANG_ICON_ID_MAP: {
 	},
 };
 
-export const HOHO_EXPERIMENT_EXCLUDED_CITIES = ['ROME', 'LONDON'];
-export const HOHO_ALLOWED_CITIES = ['BARCELONA', 'PARIS'];
-export const HOHO_V2_ALLOWED_CITIES = ['BARCELONA', 'PARIS', 'ROME', 'LONDON'];
+export const HOHO_V2_ALLOWED_CITIES = [
+	'BARCELONA',
+	'PARIS',
+	'ROME',
+	'LONDON',
+	'DUBAI',
+	'VIENNA',
+	'NEW_YORK',
+	'SINGAPORE',
+	'MADRID',
+	'VALENCIA',
+];
 
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
