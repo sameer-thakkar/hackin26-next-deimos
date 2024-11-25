@@ -79,6 +79,10 @@ const ButtonContainer = styled.div`
 	align-items: center;
 
 	${GooglePayButtonWrapper} {
+		.gpay-card-info-container {
+			min-width: revert;
+		}
+
 		height: 2.5rem;
 	}
 `;
