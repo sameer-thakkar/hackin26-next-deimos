@@ -82,8 +82,12 @@ const CollectionProductCardComponent = (props: Props) => {
 	let productCardInfo = productCardInfoProps;
 
 	const { id: productId, productURL } = productCardInfo;
-	const { displayName: cityDisplayName, country } = cityInfo ?? {};
-	const { cityCode: productCityCode } = cityInfo;
+	const {
+		displayName: cityDisplayName,
+		country,
+		cityCode: productCityCode,
+	} = cityInfo ?? {};
+
 	const clickUrl =
 		productURL ||
 		getProductCardClickUrl({

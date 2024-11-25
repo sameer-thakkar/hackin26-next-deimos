@@ -231,7 +231,7 @@ const PinnedCardComponent = (props: Props) => {
 		e.preventDefault();
 		sendCtaEvent(e.target === ctaRef?.current);
 
-		const { cityCode: productCityCode } = cityInfo;
+		const { cityCode: productCityCode } = cityInfo ?? {};
 		const clickUrl =
 			productURL ||
 			getProductCardClickUrl({
