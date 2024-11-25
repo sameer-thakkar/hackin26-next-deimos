@@ -15,18 +15,26 @@ import { trackEvent, trackPageView } from 'Utils/analytics';
 import { isValidTTDParams } from 'Utils/collectionsUtils';
 import { mapStateToProps } from 'Utils/dayTripCollectionUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCollectionReviews, getProductCard } from 'Utils/stateUtils';
+import {
+	getCollectionReviews,
+	getGuestCount,
+	getProductCard,
+} from 'Utils/stateUtils';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 } from 'Constants/analytics';
-import { COLLECTION_TYPE, PAGE_TYPE } from 'Constants/constants';
+import {
+	COLLECTION_TYPE,
+	FALLBACK_GUEST_COUNT,
+	PAGE_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { dayTripsCollectionPageRecipe } from './styles';
-import { TDayTripsCollectionPageProps } from './types';
+import type { TDayTripsCollectionPageProps } from './types';
 import { getJumpLinkItems } from './utils';
 
 const CollectionHeaderDesktop = dynamic(
@@ -91,6 +99,14 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	const hasValidHighlightedTGID = useSelector(
 		state => !!getProductCard(state, highlightTGID),
 	);
+
+	const guestCount = useSelector(state => {
+		return getGuestCount(state);
+	});
+	const totalServed =
+		guestCount === FALLBACK_GUEST_COUNT
+			? FALLBACK_GUEST_COUNT
+			: Math.floor(guestCount / 1e6);
 
 	const experiencesSectionProps = {
 		...props,
@@ -180,7 +196,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 				<CollectionHeaderDesktop
 					{...props}
 					hasReviews={hasReviews}
-					items={getJumpLinkItems(hasReviews, isDesktop)}
+					items={getJumpLinkItems(hasReviews, isDesktop, totalServed)}
 				/>
 				<div ref={experiencesSectionRef}>
 					<ExperiencesSectionDesktop {...experiencesSectionProps} />
@@ -191,7 +207,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 				<CollectionHeaderMobile
 					{...props}
 					hasReviews={hasReviews}
-					items={getJumpLinkItems(hasReviews, isDesktop)}
+					items={getJumpLinkItems(hasReviews, isDesktop, totalServed)}
 				/>
 				<div ref={experiencesSectionRef}>
 					<ExperiencesSectionMobile {...experiencesSectionProps} />

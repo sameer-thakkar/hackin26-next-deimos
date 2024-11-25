@@ -103,7 +103,7 @@ import { isSignedIn } from 'Utils/userUtils';
 import { configureStore } from 'Store/configureStore';
 import { fetchCities } from 'Thunks/city';
 import { fetchCurrencies } from 'Thunks/currency';
-import { getDomainConfig } from 'Thunks/domain';
+import { fetchGuestCount, getDomainConfig } from 'Thunks/domain';
 import { fetchLanguages } from 'Thunks/language';
 import { fetchUserDetails } from 'Thunks/user';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
@@ -1123,6 +1123,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),
+			store.dispatch(fetchGuestCount()),
 			store.dispatch(fetchCities()),
 			store.dispatch(
 				fetchCurrencies({

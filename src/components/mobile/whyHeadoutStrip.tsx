@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -13,9 +13,10 @@ import {
 	TrustPilotLogoMobile,
 } from 'Assets/svg/trust';
 
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getGuestCount } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
+import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -82,6 +83,10 @@ const WhyHeadoutStrip = ({
 	className = '',
 	marginTopOverride,
 }: WhyHeadoutStripProps) => {
+	const guestCount = useSelector(state => {
+		return getGuestCount(state);
+	});
+
 	const shouldHideStrip = () => {
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'confirmation',
@@ -98,6 +103,11 @@ const WhyHeadoutStrip = ({
 	if (shouldHideStrip()) {
 		return null;
 	}
+
+	const totalServed =
+		guestCount === FALLBACK_GUEST_COUNT
+			? FALLBACK_GUEST_COUNT
+			: Math.floor(guestCount / 1e6);
 
 	const getSvg = (svg: any) => {
 		if (svg === 'happy-customers-mobile')
@@ -147,11 +157,16 @@ const WhyHeadoutStrip = ({
 			$marginTopOverride={marginTopOverride}
 			className={className}
 		>
-			<h2 className='title'>{strings.GWHS_TITLE_DESKTOP}</h2>
+			<h2 className='title'>
+				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
+			</h2>
 			<div className='content'>
 				{getWhyBlock(
 					'happy-customers-mobile',
-					strings.GWHS_ITEMS_MOBILE[0].title,
+					strings.formatString(
+						strings.GWHS_ITEMS_MOBILE[0].title,
+						totalServed,
+					),
 					strings.GWHS_ITEMS_MOBILE[0].description,
 				)}
 				{getWhyBlock(

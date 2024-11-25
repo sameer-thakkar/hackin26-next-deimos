@@ -762,11 +762,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	GMHS_WHY_HEADOUT: 'Why Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		"We've served 32 million+ guests and we are here for you",
+		"We've served {0} million+ guests and we are here for you",
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32 million+',
+			title: '{0} million+',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -786,7 +786,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31 million+',
+			title: '{0} million+',
 			description: 'Happy customers across 10,000+ experiences',
 		},
 		{
@@ -2220,7 +2220,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
-				TITLE: '32M+ travellers love us',
+				TITLE: '{0}M+ travellers love us',
 				SUBTITLE_WITH_REVIEWS: 'Read real reviews from real travellers',
 				SUBTITLE_WITHOUT_REVIEWS: 'Delivering best in class experience',
 			},

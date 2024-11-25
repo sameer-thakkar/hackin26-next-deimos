@@ -25,6 +25,7 @@ import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 import {
 	BANNER_NON_CITY_KEY,
 	BANNERS_PLATFORM,
+	FALLBACK_GUEST_COUNT,
 	GLOBAL_CITY_CODE,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
@@ -1217,4 +1218,8 @@ export const getProductFeatureFlags = (
 	id: string | number,
 ): Record<string, boolean> => {
 	return state?.productStore?.productFeatureFlags?.[String(id)];
+};
+
+export const getGuestCount = (state: any) => {
+	return state?.domainConfig?.guestCount?.totalServed ?? FALLBACK_GUEST_COUNT;
 };

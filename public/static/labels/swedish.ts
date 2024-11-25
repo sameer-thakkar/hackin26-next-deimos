@@ -721,11 +721,11 @@ export const SV = {
 	GMHS_WHY_HEADOUT: 'Varför Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Vi har betjänat över 32 miljoner gäster och vi finns här för dig',
+		'Vi har betjänat över {0} miljoner gäster och vi finns här för dig',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Över 32 miljoner',
+			title: 'Över {0} miljoner',
 			description: 'nöjda kunder med över 10 000 upplevelser',
 		},
 		{
@@ -746,7 +746,7 @@ export const SV = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Över 31 miljoner',
+			title: 'Över {0} miljoner',
 			description: 'nöjda kunder med över 10 000 upplevelser',
 		},
 		{

@@ -737,11 +737,11 @@ export const IT = {
 	GMHS_WHY_HEADOUT: 'Perché scegliere Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Abbiamo servito oltre 32 milioni di ospiti e lavoriamo per far sì che le tue esperienze siano sempre eccezionali.',
+		'Abbiamo servito oltre {0} milioni di ospiti e lavoriamo per far sì che le tue esperienze siano sempre eccezionali.',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Oltre 32 milioni di',
+			title: 'Oltre {0} milioni di',
 			description:
 				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
 		},
@@ -764,7 +764,7 @@ export const IT = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Oltre 31 milioni di',
+			title: 'Oltre {0} milioni di',
 			description:
 				'utenti soddifatti che hanno usufruito di 10.000 esperienze',
 		},
@@ -2140,7 +2140,7 @@ export const IT = {
 		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
-				TITLE: 'Ci hanno scelto 32 milioni di turisti',
+				TITLE: 'Ci hanno scelto {0} milioni di turisti',
 				SUBTITLE_WITH_REVIEWS:
 					'Leggi le recensioni oneste dei viaggiatori',
 				SUBTITLE_WITHOUT_REVIEWS: 'Ti offriamo la migliore esperienza',

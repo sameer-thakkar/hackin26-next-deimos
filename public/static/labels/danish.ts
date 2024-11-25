@@ -719,11 +719,11 @@ export const DA = {
 	GMHS_WHY_HEADOUT: 'Hvorfor Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Vi har betjent mere end 32 millioner gæster, og vi er her for dig',
+		'Vi har betjent mere end {0} millioner gæster, og vi er her for dig',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32+ millioner',
+			title: '{0}+ millioner',
 			description: 'glade kunder på tværs af 10.000+ oplevelser',
 		},
 		{
@@ -744,7 +744,7 @@ export const DA = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31+ millioner',
+			title: '{0}+ millioner',
 			description: 'glade kunder på tværs af 10.000+ oplevelser',
 		},
 		{

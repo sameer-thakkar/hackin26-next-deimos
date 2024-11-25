@@ -732,11 +732,11 @@ export const RO = {
 	GMHS_WHY_HEADOUT: 'De ce Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Am servit peste 32 de milioane de oaspeți și suntem aici pentru tine',
+		'Am servit peste {0} de milioane de oaspeți și suntem aici pentru tine',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Peste 32 de milioane de',
+			title: 'Peste {0} de milioane de',
 			description: 'Clienți mulțumiți în peste 10.000 de experiențe',
 		},
 		{
@@ -757,7 +757,7 @@ export const RO = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Peste 31 de milioane de',
+			title: 'Peste {0} de milioane de',
 			description: 'Clienți mulțumiți în peste 10.000 de experiențe',
 		},
 		{

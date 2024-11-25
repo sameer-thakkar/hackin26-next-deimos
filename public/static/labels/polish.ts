@@ -651,11 +651,11 @@ export const PL = {
 	GMHS_WHY_HEADOUT: 'Czemu Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Obsłużyliśmy ponad 32 milionów gości i jesteśmy do Twojej dyspozycji',
+		'Obsłużyliśmy ponad {0} milionów gości i jesteśmy do Twojej dyspozycji',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32 milionów+',
+			title: '{0} milionów+',
 			description: 'klientów zadowolonych z 10 000+ wycieczek',
 		},
 		{
@@ -676,7 +676,7 @@ export const PL = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31 milionów+',
+			title: '{0} milionów+',
 			description: 'klientów zadowolonych z 10 000+ wycieczek',
 		},
 		{

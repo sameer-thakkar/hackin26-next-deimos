@@ -763,11 +763,11 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 	GMHS_WHY_HEADOUT: 'Ihre Vorteile mit Headout',
 
 	GWHS_TITLE_DESKTOP:
-		'Über 32 Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
+		'Über {0} Millionen zufriedene Kunden – auf uns können Sie sich verlassen.',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Über 32 Millionen',
+			title: 'Über {0} Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -788,7 +788,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Über 31 Millionen',
+			title: 'Über {0} Millionen',
 			description: 'zufriedene Kunden bei mehr als 10.000 Erlebnissen',
 		},
 		{
@@ -2157,7 +2157,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
-				TITLE: 'Mehr als 32 Millionen Reisende lieben uns',
+				TITLE: 'Mehr als {0} Millionen Reisende lieben uns',
 				SUBTITLE_WITH_REVIEWS: 'Echte Bewertungen von echten Reisenden',
 				SUBTITLE_WITHOUT_REVIEWS: 'Wir bieten die besten Erlebnisse',
 			},

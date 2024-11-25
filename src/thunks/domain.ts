@@ -6,6 +6,7 @@ import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { setDomainConfig } from 'Actions/domainConfig';
+import { receivedGuestCount, requestGuestCount } from 'Actions/guestCount';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import { CUSTOM_HEADER } from 'Constants/constants';
@@ -47,3 +48,17 @@ export const getDomainConfig =
 				notify.showNetworkError(err);
 			});
 	};
+
+export const fetchGuestCount = () => (dispatch: any, getState: any) => {
+	dispatch(requestGuestCount());
+	const url = `${getApiCDNBaseUrlV2(getState())}/api/v1/guest-count/`;
+	return fetch(url)
+		.then(response => response.json())
+		.then(data => {
+			dispatch(receivedGuestCount(data));
+		})
+		.catch(err => {
+			error(err);
+			notify.showNetworkError(err);
+		});
+};

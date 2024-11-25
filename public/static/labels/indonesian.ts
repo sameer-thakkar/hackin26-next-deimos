@@ -551,11 +551,11 @@ export const ID = {
 	GMHS_WHY_HEADOUT: 'Mengapa Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Kami telah melayani 32+ tamu dan kami hadir untuk Anda',
+		'Kami telah melayani {0}+ tamu dan kami hadir untuk Anda',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32 juta+',
+			title: '{0} juta+',
 			description: 'Pelanggan yang puas dengan 10.000+ pengalaman',
 		},
 		{
@@ -577,7 +577,7 @@ export const ID = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31 juta+',
+			title: '{0} juta+',
 			description: 'Pelanggan yang puas dengan 10.000+ pengalaman',
 		},
 		{

@@ -710,11 +710,11 @@ export const NO = {
 	GMHS_WHY_HEADOUT: 'Hvorfor bør du velge Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Vi har hjulpet mer enn 32 millioner gjester, og vi er her for deg også',
+		'Vi har hjulpet mer enn {0} millioner gjester, og vi er her for deg også',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mer enn 32 millioner',
+			title: 'Mer enn {0} millioner',
 			description:
 				'fornøyde kunder på tvers av mer enn 10 000 opplevelser',
 		},
@@ -736,7 +736,7 @@ export const NO = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Mer enn 31 millioner',
+			title: 'Mer enn {0} millioner',
 			description:
 				'fornøyde kunder på tvers av mer enn 10 000 opplevelser',
 		},

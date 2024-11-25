@@ -2997,6 +2997,11 @@ export const CITY_TRAVEL_GUIDE_VIDEO: {
 	},
 };
 
+
+export const FALLBACK_GUEST_COUNT = 32;
+
+export const DEFAULT_LANG = 'en';
+
 // Product Page Overlay Sections
 export const REVIEW_SECTION_HASH = 'showReviews';
 export const LOCATION_MAP_SECTION_HASH = 'showLocationMap';

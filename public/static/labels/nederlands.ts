@@ -744,11 +744,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	GMHS_WHY_HEADOUT: 'Waarom Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'We hebben meer dan 32 miljoen gasten geholpen en we staan voor je klaar',
+		'We hebben meer dan {0} miljoen gasten geholpen en we staan voor je klaar',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Meer dan 32 miljoen',
+			title: 'Meer dan {0} miljoen',
 			description:
 				'Tevreden klanten met gezamenlijk meer dan 10.000 ervaringen',
 		},
@@ -770,7 +770,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Meer dan 31 miljoen',
+			title: 'Meer dan {0} miljoen',
 			description: 'Tevreden klanten met meer dan 10.000 ervaringen',
 		},
 		{
@@ -2135,7 +2135,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
-				TITLE: 'Meer dan 32 miljoen reizigers houden van ons',
+				TITLE: 'Meer dan {0} miljoen reizigers houden van ons',
 				SUBTITLE_WITH_REVIEWS:
 					'Ontdek wat onze reizigers te zeggen hebben',
 				SUBTITLE_WITHOUT_REVIEWS:

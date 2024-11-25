@@ -5,10 +5,17 @@ import { strings } from 'Constants/strings';
 
 import { TExperiencesSectionProps } from './types';
 
-export const getJumpLinkItems = (hasReviews: boolean, isDesktop: boolean) => {
+export const getJumpLinkItems = (
+	hasReviews: boolean,
+	isDesktop: boolean,
+	totalServed: string | number,
+) => {
 	return [
 		{
-			title: strings.DAY_TRIPS.JUMP_LINK_ITEMS.TESTIMONIALS.TITLE,
+			title: strings.formatString(
+				strings.DAY_TRIPS.JUMP_LINK_ITEMS.TESTIMONIALS.TITLE,
+				totalServed,
+			),
 			subtitle: hasReviews
 				? strings.DAY_TRIPS.JUMP_LINK_ITEMS.TESTIMONIALS
 						.SUBTITLE_WITH_REVIEWS

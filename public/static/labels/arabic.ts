@@ -592,11 +592,12 @@ export const AR = {
 	// whyHeadoutStrip.jsx
 	GMHS_WHY_HEADOUT: 'لماذا Headout?',
 
-	GWHS_TITLE_DESKTOP: 'لقد قمنا بخدمة أكثر من 32 ملايين ضيف ونحن هنا من أجلك',
+	GWHS_TITLE_DESKTOP:
+		'لقد قمنا بخدمة أكثر من {0} ملايين ضيف ونحن هنا من أجلك',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32 مليون+',
+			title: '{0} مليون+',
 			description: 'عملاء سعداء عبر أكثر من 10000 تجربة',
 		},
 		{
@@ -617,7 +618,7 @@ export const AR = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31 مليون+',
+			title: '{0} مليون+',
 			description: 'عملاء سعداء عبر أكثر من 10000 تجرب',
 		},
 		{

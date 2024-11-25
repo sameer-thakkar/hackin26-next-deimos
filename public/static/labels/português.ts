@@ -750,11 +750,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	GMHS_WHY_HEADOUT: 'Por que escolher a Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 32 milhões de viajantes e estamos aqui para ajudar',
+		'Já servimos mais de {0} milhões de viajantes e estamos aqui para ajudar',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mais de 32 milhões',
+			title: 'Mais de {0} milhões',
 			description:
 				'de clientes satisfeitos com mais de 20 mil experiências',
 		},
@@ -776,7 +776,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Mais de 31 milhões',
+			title: 'Mais de {0} milhões',
 			description:
 				'de clientes satisfeitos com mais de 20 mil experiências',
 		},
@@ -2147,7 +2147,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
-				TITLE: 'Mais de 32M de viajantes satisfeitos',
+				TITLE: 'Mais de {0}M de viajantes satisfeitos',
 				SUBTITLE_WITH_REVIEWS:
 					'Leia as avaliações dos nossos viajantes',
 				SUBTITLE_WITHOUT_REVIEWS: 'Oferecemos a melhor experiência',

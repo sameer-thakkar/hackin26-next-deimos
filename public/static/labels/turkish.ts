@@ -718,11 +718,11 @@ export const TR = {
 	GMHS_WHY_HEADOUT: 'Neden Headout?',
 
 	GWHS_TITLE_DESKTOP:
-		'32 milyondan fazla ziyaretçiye hizmet verdik ve sizin için de buradayız',
+		'{0} milyondan fazla ziyaretçiye hizmet verdik ve sizin için de buradayız',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '32 milyon+',
+			title: '{0} milyon+',
 			description: "10.000'den fazla deneyime katılmış mutlu müşteriler",
 		},
 		{
@@ -743,7 +743,7 @@ export const TR = {
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: '31 milyon+',
+			title: '{0} milyon+',
 			description: "10.000'den fazla deneyime katılmış mutlu müşteriler",
 		},
 		{

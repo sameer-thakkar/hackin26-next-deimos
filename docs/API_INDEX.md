@@ -19,6 +19,8 @@ Page URL: [headout.com](http://headout.com/)
     2. Request for nearby cities: https:///api/v3/search/nearby-cities/
 5. The city carousel is rendered using the city list API - we show only the cities which are marked as `discoverable` in the data.
     1. Request: https://api.headout.com/api/v2/city/list
+6. The # of guests served is fetched using the guest-count API
+    1. Request: https://headout.com/api/v1/guest-count
 
 ![image](https://github.com/user-attachments/assets/43f3e694-27dd-4d92-ad49-57816994a011)
 
