@@ -29,7 +29,7 @@ export const ChevronRight = (props: any) => {
 		>
 			<path
 				d='M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337'
-				stroke='#444444'
+				stroke={props.fill || 'currentColor'}
 				strokeLinecap='round'
 				strokeLinejoin='round'
 			/>

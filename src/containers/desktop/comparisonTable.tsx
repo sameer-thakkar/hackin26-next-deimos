@@ -22,6 +22,7 @@ import DateListWrapper from 'Containers/desktop/dateListWrapper';
 
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
+import LinkCTA from 'Components/common/linkCTA';
 import ProductCard from 'Components/common/productCardComponent';
 import ReadMoreBox from 'Components/common/readMoreBox';
 import ShimmerBlock from 'Components/desktop/shimmerBlock';
@@ -109,19 +110,17 @@ const InclusionElement = ({ children }: any) => (
 const MoreDetailsLink = ({ urlSlug }: any) => {
 	return (
 		<MoreDetailsSection>
-			<a
-				href={urlSlug}
-				target={'_blank'}
-				className={'product-page-link'}
+			<LinkCTA
+				as='anchor'
+				isExternalLink={true}
 				rel='noreferrer'
-			>
-				<TableText className={'table-text more-details'}>
-					{strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
-				</TableText>
-				<SvgContainer>
-					<ChevronRight className={'tick-icon'} />
-				</SvgContainer>
-			</a>
+				target='_blank'
+				href={urlSlug}
+				text={strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS}
+				trailingIcon={<ChevronRight />}
+				size={'regular'}
+				underline={false}
+			/>
 		</MoreDetailsSection>
 	);
 };

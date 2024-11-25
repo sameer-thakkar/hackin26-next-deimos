@@ -136,14 +136,10 @@ describe('Desktop >> Home Page', () => {
 			},
 		);
 
-		const seeAllCtas = container.querySelectorAll('.view-all-link-text');
-		expect(seeAllCtas[0].parentElement).toHaveAttribute(
-			'href',
-			'/es/cities',
+		const seeAllCtas = container.querySelectorAll(
+			'[data-testid="view-all-link-cta"]',
 		);
-		expect(seeAllCtas[1].parentElement).toHaveAttribute(
-			'href',
-			'/es/collections',
-		);
+		expect(seeAllCtas[0]).toHaveAttribute('href', '/es/cities');
+		expect(seeAllCtas[1]).toHaveAttribute('href', '/es/collections');
 	});
 });

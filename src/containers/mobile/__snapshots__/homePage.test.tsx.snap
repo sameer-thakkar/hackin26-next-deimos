@@ -5371,7 +5371,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             >
               <path
                 d="M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337"
-                stroke="#444444"
+                stroke="currentColor"
                 stroke-linecap="round"
                 stroke-linejoin="round"
               />
@@ -10046,7 +10046,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <path
                   d="M4.66666 14.6667L11.3333 8.00004L4.66666 1.33337"
-                  stroke="#444444"
+                  stroke="currentColor"
                   stroke-linecap="round"
                   stroke-linejoin="round"
                 />

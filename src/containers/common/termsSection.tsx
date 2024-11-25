@@ -1,11 +1,12 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+
+import LinkCTA from 'Components/common/linkCTA';
 
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -21,13 +22,6 @@ export const StyledTermsSection = styled.div<{
 	$decoratedLink?: boolean;
 	$isWhitelabel?: boolean;
 }>`
-	&& a {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${({ $decoratedLink }) =>
-			$decoratedLink ? colors.GREY['66'] : colors.BEACH};
-		text-decoration: underline;
-	}
-
 	& > p {
 		line-height: 20px;
 		color: ${({ $decoratedLink }) => $decoratedLink && colors.GREY['66']};
@@ -36,14 +30,11 @@ export const StyledTermsSection = styled.div<{
 	@media (max-width: 768px) {
 		margin-bottom: ${({ $isWhitelabel }) =>
 			$isWhitelabel ? '1.75rem' : '3rem'};
-
-		&& a {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
-			color: ${({ $decoratedLink }) =>
-				$decoratedLink ? colors.GREY['66'] : colors.BEACH};
-			text-decoration: underline;
-		}
 	}
+`;
+
+const LinkWrapper = styled.span`
+	display: inline-flex;
 `;
 
 type TermsSectionProps = {
@@ -87,44 +78,56 @@ const TermsSection = ({
 			>
 				{strings.formatString(
 					strings.TERMS_AND_CONDITION,
-					<Link
-						prefetch={false}
-						href={
-							isWhitelabel
-								? microbrandUrl
-									? `${microbrandUrl}/terms/`
-									: 'www.headout.com'
-								: '' + termsOfUsageLink
-						}
-						target='_blank'
-					>
-						{strings.PMPCMN_TERMS_2}
-					</Link>,
-					<Link
-						prefetch={false}
-						href={
-							isWhitelabel
-								? microbrandUrl
-									? `${microbrandUrl}/cancellation-policy/`
-									: 'www.headout.com'
-								: '' + cancellationPolicyLink
-						}
-						target='_blank'
-					>
-						{strings.CANCELLATION_POLICY_HEADING.toLocaleLowerCase()}
-					</Link>,
-					<Link
-						href={
-							isWhitelabel
-								? microbrandUrl
-									? `${microbrandUrl}/privacy-policy/`
-									: 'www.headout.com'
-								: '' + privacyPolicyLink
-						}
-						target='_blank'
-					>
-						{strings.PMPCMN_TERMS_4}
-					</Link>,
+					<LinkWrapper>
+						<LinkCTA
+							as='anchor'
+							prefetch={false}
+							href={
+								isWhitelabel
+									? microbrandUrl
+										? `${microbrandUrl}/terms/`
+										: 'www.headout.com'
+									: '' + termsOfUsageLink
+							}
+							target='_blank'
+							text={strings.PMPCMN_TERMS_2}
+							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							size='small'
+						/>
+					</LinkWrapper>,
+					<LinkWrapper>
+						<LinkCTA
+							as='anchor'
+							prefetch={false}
+							href={
+								isWhitelabel
+									? microbrandUrl
+										? `${microbrandUrl}/cancellation-policy/`
+										: 'www.headout.com'
+									: '' + cancellationPolicyLink
+							}
+							target='_blank'
+							text={strings.CANCELLATION_POLICY_HEADING.toLocaleLowerCase()}
+							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							size='small'
+						/>
+					</LinkWrapper>,
+					<LinkWrapper>
+						<LinkCTA
+							as='anchor'
+							href={
+								isWhitelabel
+									? microbrandUrl
+										? `${microbrandUrl}/privacy-policy/`
+										: 'www.headout.com'
+									: '' + privacyPolicyLink
+							}
+							target='_blank'
+							text={strings.PMPCMN_TERMS_4}
+							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							size='small'
+						/>
+					</LinkWrapper>,
 				)}
 			</Text>
 		</StyledTermsSection>

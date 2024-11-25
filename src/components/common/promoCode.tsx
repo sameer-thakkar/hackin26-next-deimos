@@ -47,6 +47,7 @@ import Close from 'Static/svg/desktop/close.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import LinkCTA from '../common/linkCTA';
 import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
@@ -434,29 +435,15 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 
 	showPromoInputText = () => (
 		<PromoCodeContent>
-			<Container align='center'>
-				<PromoCodeText
-					onClick={this.showPromoCode}
-					style={{ cursor: 'pointer', display: 'flex' }}
-					role='button'
-					aria-label='Click to show promo code'
-				>
-					<ContainerItem style={{ marginTop: 3 }}>
-						<PromoSvg className='w-2 h-2 mb-.25' />
-					</ContainerItem>
-					<ContainerItem tailwind='promo-label'>
-						{this.props.customPromoHeading ?? (
-							<Text
-								typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
-								color={colors.GREEN_3}
-								className='block'
-							>
-								{strings.CPPC_HAVE_COUPON}
-							</Text>
-						)}
-					</ContainerItem>
-				</PromoCodeText>
-			</Container>
+			<LinkCTA
+				as='button'
+				onClick={this.showPromoCode}
+				text={this.props.customPromoHeading ?? strings.CPPC_HAVE_COUPON}
+				linkType='positive'
+				size='large'
+				heavy={true}
+				aria-label='Click to show promo code'
+			/>
 		</PromoCodeContent>
 	);
 

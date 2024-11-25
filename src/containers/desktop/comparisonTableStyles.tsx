@@ -111,12 +111,9 @@ export const TableText = styled.span`
 
 export const MoreDetailsSection = styled.div`
 	margin-top: 1.5rem;
-
-	a {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-	}
+	display: flex;
+	justify-content: center;
+	align-items: center;
 `;
 
 export const AvailabilityContainer = styled.div`
