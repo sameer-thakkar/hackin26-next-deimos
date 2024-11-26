@@ -2107,6 +2107,22 @@ export const IT = {
 		SUB_HEADING_REMAINING:
 			"Ogni ospite deve aggiungere il proprio nome per evitare problemi all'ingresso.",
 	},
+	DELETE_ACCOUNT: 'Elimina account',
+	REQUEST_SUCCESSFUL: 'Richiesta riuscita',
+	PLEASE_PAGE_DO_CLOSE:
+		'Ti preghiamo di non chiudere o aggiornare questa pagina.',
+	THANK_HEADING_YOU_FOR: 'Grazie per averci scelti!',
+	ACCOUNT_BE_DAYS_DELETED: 'Il tuo account sarà eliminato entro 30 giorni.',
+	REQUEST_FAILED: 'Richiesta non riuscita',
+	WERE_DELETION_INITIATE_REQUEST:
+		"A causa di un errore non siamo stati in grado di avviare la tua richiesta di cancellazione. Ti preghiamo di scriverci all'indirizzo",
+	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Se cancelli il tuo account, perderai la cronologia delle prenotazioni, le informazioni salvate, i crediti Headout e altri vantaggi. Una volta cancellati, questi dati non possono essere recuperati, ma puoi creare un nuovo account in qualsiasi momento.`,
+	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Non sarà più possibile accedere alle prenotazioni o ai rimborsi in sospeso e Headout potrebbe posticipare la cancellazione se ci sono questioni irrisolte con le prenotazioni o le cancellazioni. Gli annunci relativi alle prenotazioni attive e ai problemi aperti saranno mantenuti fino alla loro risoluzione. Per ulteriori informazioni, scrivi a support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout può conservare alcuni dati per motivi di sicurezza, per prevenire le frodi, garantire la conformità legale o per altri motivi legittimi come richiesto dalla legge.`,
+	RE_SEE_GO_WE: 'Vuoi davvero andare via?',
+	SAD_TO_SEE: 'Ci mancherai!',
+	OKAY: 'OK',
+	PROCESSING_DELETION: 'Stiamo elaborando la tua richiesta',
 
 	DAY_TRIPS: {
 		BANNER: {

@@ -24,6 +24,7 @@ import { trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
 import { convertibleFormatPrice, debounce } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
 	getCitiesMap,
@@ -255,6 +256,10 @@ const ProfilePageBody = styled.div`
 				margin: 0 0.4688rem;
 			}
 		}
+			&.delete-section {
+			display: 'flex', 
+			justifyContent: 'space-between'
+			}
 	}
 
 	.help-section {
@@ -529,6 +534,24 @@ class ProfilePageElements extends React.Component<
 			</div>
 		);
 	}
+	getAcounDeleteSection = () => {
+		const { user } = this.props;
+		const isDektop = PlatformUtils.isDesktop();
+		if (!user || isDektop) return null;
+		return (
+			<div className='profile-page-item'>
+				<Link href={`/profile/account-settings`}>
+					<div className='left-side'>
+						<LSpan>{strings.SETTINGS}</LSpan>
+					</div>
+
+					<div className='right-side'>
+						<RightNoTailArrow className='down-arrow' />
+					</div>
+				</Link>
+			</div>
+		);
+	};
 
 	getSimpleLink(
 		className: any,
@@ -928,6 +951,7 @@ class ProfilePageElements extends React.Component<
 					{this.getChangeCurrency()}
 					{this.getPriceMarkupLink()}
 					{this.getWalletInfo()}
+					{this.getAcounDeleteSection()}
 					{this.getHelpSection()}
 					{this.getLegalSection(lang)}
 					{user ? (

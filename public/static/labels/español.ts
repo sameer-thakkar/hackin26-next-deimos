@@ -2159,6 +2159,20 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SUB_HEADING_REMAINING:
 			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
 	},
+	DELETE_ACCOUNT: 'Eliminar cuenta',
+	REQUEST_SUCCESSFUL: 'Solicitud aceptada',
+	PROCESSING_DELETION: 'Procesando tu solicitud',
+	PLEASE_PAGE_DO_CLOSE: 'Por favor, no cierres ni actualices esta página.',
+	THANK_HEADING_YOU_FOR: '¡Gracias por explorar el mundo con Headout!',
+	ACCOUNT_BE_DAYS_DELETED: 'Tu cuenta se eliminará en un plazo de 30 días.',
+	OKAY: 'Vale',
+	REQUEST_FAILED: 'La solicitud ha fallado',
+	WERE_DELETION_INITIATE_REQUEST:
+		'No hemos podido procesar tu solicitud para eliminar tu cuenta debido a un error. Escríbenos a privacy@headout.com para que podamos llevarlo a cabo manualmente.',
+	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Si eliminas tu cuenta, perderás el historial de reservas, los datos guardados, los créditos de Headout y todas las demás ventajas. Una vez eliminados, estos datos no se podrán recuperar, pero puedes crear una cuenta nueva en cualquier momento.`,
+	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} No se podrá acceder a las reservas ni a los reembolsos pendientes. En caso de problemas no resueltos con reservas o cancelaciones, se podría retrasar la eliminación de tu cuenta. Se seguirán enviando notificaciones sobre las reservas activas y los problemas pendientes hasta que finalice la experiencia reservada. Si tienes alguna pregunta, ponte en contacto con nosotros en support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout podrá conservar determinados datos por motivos de seguridad, para prevenir el fraude, garantizar el cumplimiento de la legislación o por otros motivos legítimos exigidos por la ley.`,
+	RE_SEE_GO_WE: '¿De verdad quieres eliminar tu cuenta?',
 
 	DAY_TRIPS: {
 		BANNER: {

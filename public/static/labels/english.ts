@@ -2187,6 +2187,26 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SUB_HEADING_REMAINING:
 			'Add the names of each guest for seamless access.',
 	},
+	RE_SEE_GO_WE: `Are you sure you want to leave us?`,
+	SAD_TO_SEE: "We're sad to see you go!",
+	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} By deleting your account, you will lose your booking history, saved details, Headout credits, and any other benefits. Once deleted, these cannot be recovered, but you can always create a new account.`,
+	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Any pending bookings or refunds will no longer be accessible, and Headout may delay deletion if there are unresolved issues with bookings or cancellations. Communications for active bookings and open issues will continue until they expire. For any questions, write to us at support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout may retain certain data for security, fraud prevention, legal compliance, or other legitimate reasons as required by law.`,
+	PROCESSING_DELETION: 'Processing your request',
+	PLEASE_PAGE_DO_CLOSE: 'Please do not close or refresh this page.',
+	REQUEST_SUCCESSFUL: 'Request Successful',
+	THANK_HEADING_YOU_FOR: 'Thank you for heading out with us!',
+	ACCOUNT_BE_DAYS_DELETED: 'Your account will be deleted within 30 days.',
+	PLEASE_NOTE_USING_SIGN:
+		'Please note that if you sign in using the same email, a new account will be created for you.',
+	OKAY: 'Okay',
+	REQUEST_FAILED: 'Request failed',
+	WERE_DELETION_INITIATE_REQUEST:
+		'We were unable to initiate your deletion request due to an error. Please write to us at privacy@headout.com to initiate the deletion manually',
+	DELETE_ACCOUNT: 'Delete Account',
+	DELETE: 'Delete',
+	CANCEL: 'Cancel',
+	SETTINGS: 'Settings',
 
 	DAY_TRIPS: {
 		BANNER: {

@@ -1,0 +1,267 @@
+import React, { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/router';
+/* eslint-disable-next-line no-restricted-imports */
+import styled, { keyframes } from 'styled-components';
+
+import { Button } from '@headout/eevee';
+import { css as pixiecss } from '@headout/pixie/css';
+
+import PopUpSlide from 'Components/mobile/popUpSlide';
+
+import { DeleteAppleIcon } from 'Assets/svg/DeleteAppleIcon';
+import { RightNoTailArrow } from 'Assets/svg/profilePage';
+
+import { ENDPOINTS } from 'Utils/apiEndpoints';
+import { error } from 'Utils/logUtils';
+import { getApiBaseUrl } from 'Utils/urlUtils';
+
+import { signOut } from 'Thunks/user';
+
+import { strings } from 'Constants/strings';
+
+import colors from 'Static/typography/colors';
+
+const spinAnimation = keyframes`
+	0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+`;
+const Loader = styled.div`
+	height: 1.5rem;
+	width: 1.5rem;
+	border-radius: 50%;
+	border: 4px solid ${colors.GREY_DS.G6};
+	border-top: 4px solid ${colors.BLACK};
+	animation: ${spinAnimation} 1s infinite;
+
+	@media (max-width: 768px) {
+		width: 2.5rem;
+		height: 2.5rem;
+	}
+`;
+const AccountSettings = () => {
+	const [modalVisibleName, setModalVisibleName] = useState<string | null>(
+		null,
+	);
+	const router = useRouter();
+	const dispatch = useDispatch();
+	const postDeleteAccount = async () => {
+		const url = `${getApiBaseUrl()}${ENDPOINTS.REQUEST_ACCOUNT_DELETION}`;
+		setModalVisibleName('LOADING-MODAL');
+		return fetch(url, {
+			method: 'POST',
+		})
+			.then(response => response.json())
+			.then(res => {
+				if (res.error) {
+					setModalVisibleName('ERROR-MODAL');
+				} else {
+					setModalVisibleName(null);
+					dispatch(signOut());
+					router.push('/profile/account-settings/delete-success');
+				}
+			})
+			.catch(err => {
+				setModalVisibleName('ERROR-MODAL');
+				error(err);
+			});
+	};
+
+	return (
+		<div className={container}>
+			<div
+				onClick={() => setModalVisibleName('DELETE-MODAL')}
+				onKeyDown={e => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						setModalVisibleName('DELETE-MODAL');
+					}
+				}}
+				className={deleteAccountCTAContainer}
+				tabIndex={0}
+				role='button'
+			>
+				<span>{strings.DELETE_ACCOUNT}</span>
+				<RightNoTailArrow className='down-arrow' />
+			</div>
+			<PopUpSlide
+				visible={modalVisibleName === 'DELETE-MODAL'}
+				onClose={() => setModalVisibleName(null)}
+				zIndex={1000000}
+				isSelectorModal
+				fullHeight={false}
+				allowTouchEvents
+			>
+				<div className={deleteConfirmationModalContainer}>
+					<div>
+						<DeleteAppleIcon />
+						<div className={legalTextHeadingWithMargin}>
+							{strings.RE_SEE_GO_WE}
+						</div>
+						<div className={legalTextHeading}>
+							{strings.SAD_TO_SEE}
+						</div>
+						<div className={legalTextWithMargin}>
+							{strings.ACCOUNT_DELETE_TEXT_1}
+						</div>
+						<div className={legalText}>
+							{strings.ACCOUNT_DELETE_TEXT_2}
+						</div>
+						<div className={legalText}>
+							{strings.ACCOUNT_DELETE_TEXT_3}
+						</div>
+					</div>
+					<div className={deleteButtonContainer}>
+						<Button
+							as={'button'}
+							size='medium'
+							variant='tertiary'
+							state={'default'}
+							btnType='black'
+							primaryText={strings.CANCEL}
+							onClick={() => setModalVisibleName(null)}
+						/>
+						<Button
+							as={'button'}
+							btnType='black'
+							size='medium'
+							variant='primary'
+							state={'default'}
+							primaryText={strings.DELETE}
+							onClick={postDeleteAccount}
+						/>
+					</div>
+				</div>
+			</PopUpSlide>
+			<PopUpSlide
+				visible={modalVisibleName === 'LOADING-MODAL'}
+				zIndex={1000000}
+				isSelectorModal
+				fullHeight={false}
+				allowTouchEvents
+			>
+				<div className={loadingModalContainer}>
+					<div className={loadingAnimation}>
+						<Loader />
+					</div>
+					<div className={processingTextHeading}>
+						{strings.PROCESSING_DELETION}
+					</div>
+					<div className={doNotCloseText}>
+						{strings.PLEASE_PAGE_DO_CLOSE}
+					</div>
+				</div>
+			</PopUpSlide>
+			<PopUpSlide
+				visible={modalVisibleName === 'ERROR-MODAL'}
+				zIndex={1000000}
+				isSelectorModal
+				fullHeight={false}
+				allowTouchEvents
+				onClose={() => setModalVisibleName(null)}
+			>
+				<div className={container}>
+					<div className={failedHeadingText}>
+						{strings.REQUEST_FAILED}
+					</div>
+					<div className={failedSubText}>
+						{strings.WERE_DELETION_INITIATE_REQUEST}
+					</div>
+					<Button
+						as={'button'}
+						size='large'
+						variant='primary'
+						state={'default'}
+						primaryText={strings.OKAY}
+						btnType='black'
+						onClick={() => setModalVisibleName(null)}
+						className={okayCTA}
+					/>
+				</div>
+			</PopUpSlide>
+		</div>
+	);
+};
+
+export default AccountSettings;
+
+const container = pixiecss({
+	padding: '2rem 1.5rem',
+});
+const failedHeadingText = pixiecss({
+	textStyle: 'Semantics/Heading/Regular',
+	color: 'Color/Semantic/Text/grey-1',
+	fontWeight: 'Font/Font Weight/600',
+});
+const failedSubText = pixiecss({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'Color/Semantic/Text/grey-2',
+	fontWeight: 'Font/Font Weight/300',
+	marginTop: '8px',
+});
+
+const legalText = pixiecss({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'Color/Semantic/Text/grey-2',
+	fontWeight: 'Font/Font Weight/300',
+});
+const legalTextWithMargin = pixiecss({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'Color/Semantic/Text/grey-2',
+	fontWeight: 'Font/Font Weight/300',
+	marginTop: '12px',
+});
+const legalTextHeading = pixiecss({
+	textStyle: 'Semantics/Heading/Regular',
+	color: 'Color/Semantic/Text/grey-1',
+	fontWeight: 'Font/Font Weight/600',
+});
+const legalTextHeadingWithMargin = pixiecss({
+	textStyle: 'Semantics/Heading/Regular',
+	color: 'Color/Semantic/Text/grey-1',
+	fontWeight: 'Font/Font Weight/600',
+	marginTop: '12px',
+});
+const processingTextHeading = pixiecss({
+	textStyle: 'Semantics/Heading/Regular',
+	color: 'Color/Semantic/Text/grey-1',
+	fontWeight: 'Font/Font Weight/600',
+	marginTop: '16px',
+	textAlign: 'center',
+});
+const doNotCloseText = pixiecss({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'Color/Semantic/Text/grey-2',
+	fontWeight: 'Font/Font Weight/300',
+	marginTop: '8px',
+	marginBottom: '72px',
+	textAlign: 'center',
+});
+const deleteAccountCTAContainer = pixiecss({
+	display: 'flex',
+	justifyContent: 'space-between',
+});
+const deleteConfirmationModalContainer = pixiecss({
+	paddingLeft: '16px',
+	paddingRight: '16px',
+	justifyContent: 'space-between',
+	marginTop: '20px',
+	marginBottom: '20px',
+});
+const deleteButtonContainer = pixiecss({
+	display: 'flex',
+	flexDirection: 'row',
+	marginTop: '24px',
+	gap: '12px',
+});
+const loadingModalContainer = pixiecss({
+	display: 'flex',
+	flexDirection: 'column',
+	alignItems: 'center',
+	justifyContent: 'center',
+});
+const loadingAnimation = pixiecss({
+	alignContent: 'center',
+	display: 'flex',
+	marginTop: '72px',
+});
+const okayCTA = pixiecss({ marginTop: '32px' });
