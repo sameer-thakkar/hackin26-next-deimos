@@ -39,6 +39,8 @@ const getByteLength = payload =>
 app.prepare().then(() => {
 	const server = express();
 
+	server.disable('x-powered-by');
+
 	// @ts-expect-error TS(7006): Parameter 'req' implicitly has an 'any' type.
 	server.get('/covid-travel-restrictions/*', (req, res) => {
 		res.redirect(
