@@ -31,52 +31,12 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { strings } from 'Constants/strings';
 
-const RedirectToLandingPage = (tgid: number) => {
-	if (
-		typeof window !== 'undefined' &&
-		window.location.href.includes('hop-on-hop-off')
-	) {
-		if ([3436, 7677].includes(tgid)) {
-			Router.push(
-				'https://www.hop-on-hop-off-tickets.com/barcelona-bus-tours/',
-			);
-		} else if (
-			[2895, 9774, 26765, 10883, 25082, 26767, 26369].includes(tgid)
-		) {
-			Router.push(
-				'https://www.hop-on-hop-off-tickets.com/paris-bus-tours/',
-			);
-		} else if (
-			[25706, 27327, 9649, 27397, 15898, 10321, 10297, 9646].includes(
-				tgid,
-			)
-		) {
-			Router.push(
-				'https://www.hop-on-hop-off-tickets.com/rome-bus-tours/',
-			);
-		} else if (
-			[
-				27299, 27439, 24018, 26623, 9907, 4851, 7312, 28235, 19791,
-				9883,
-			].includes(tgid)
-		) {
-			Router.push(
-				'https://www.hop-on-hop-off-tickets.com/london-bus-tours/',
-			);
-		} else {
-			Router.push('https://www.hop-on-hop-off-tickets.com/');
-		}
-	} else {
-		Router.back();
-	}
-};
-
 const HopOnHopOffHeader = ({
 	showHoHoExperimentV2,
 }: {
 	showHoHoExperimentV2?: boolean;
 }) => {
-	const { query, pathname, asPath } = useRouter();
+	const { query, pathname, asPath, back } = useRouter();
 	const { lang: paramLang, id } = query;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 
@@ -168,7 +128,7 @@ const HopOnHopOffHeader = ({
 			</Conditional>
 			<Conditional if={isMobile}>
 				<ChevronContainer
-					onClick={() => RedirectToLandingPage(Number(id))}
+					onClick={back}
 					$showHoHoExperimentV2={showHoHoExperimentV2}
 				>
 					{showHoHoExperimentV2 ? <Arrow /> : <ChevronBack />}
