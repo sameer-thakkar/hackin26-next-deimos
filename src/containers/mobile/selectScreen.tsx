@@ -48,6 +48,7 @@ import { getHumanReadableDate } from 'Utils/dateUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
+	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,
 	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
@@ -487,7 +488,6 @@ class SelectScreen extends React.Component<
 		const {
 			product,
 			inventoryData: { inventoryMap },
-			showFilters,
 		} = this.props;
 
 		if (isUnavailableProduct(inventoryMap)) return null;
@@ -495,20 +495,19 @@ class SelectScreen extends React.Component<
 		if (!hasMultipleAvailableVariants(product))
 			return strings.VP_TITLE_TIME;
 
-		if (showFilters && isGuidedTourFlow(product))
-			return strings.SELECT_PREFERRED_LANGUAGE;
-
-		if (isFilterPropertiesFlow(product))
-			return strings.VP_TITLE_SELECT_PREFERENCE;
-
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
 	};
 
 	getFilterSectionTitle = () => {
-		const { product } = this.props;
+		const { product, priorityFilterType } = this.props;
 
-		if (isFilterPropertiesFlow(product))
-			return strings.VP_TITLE_SELECT_PREFERENCE;
+		if (isFilterPropertiesFlow(product) && priorityFilterType) {
+			const prioFilterDisplayName = getPropertyTypeLocalisation({
+				product,
+				propertyTypeLabel: priorityFilterType,
+			});
+			return prioFilterDisplayName;
+		}
 
 		return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
 	};

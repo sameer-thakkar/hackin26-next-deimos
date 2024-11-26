@@ -22,6 +22,7 @@ import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
 import {
+	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
@@ -163,7 +164,10 @@ export const FilterSelectorWrapper = ({
 			>
 				{isGuidedTourFlow(product)
 					? strings.SELECT_PREFERRED_LANGUAGE
-					: strings.VP_TITLE_SELECT_PREFERENCE}
+					: getPropertyTypeLocalisation({
+							product,
+							propertyTypeLabel: priorityFilterType,
+					  })}
 			</div>
 			<DropDown
 				ref={dropdownRef}
