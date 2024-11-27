@@ -122,6 +122,12 @@ class MyDocument extends Document {
 			<Html dir={textDirection} lang={getSEOLanguageLabel(lang)}>
 				<Head prefix='og: http://ogp.me/ns# fb: http://ogp.me/ns/fb# product: http://ogp.me/ns/product#'>
 					<meta charSet='UTF-8' />
+					{process.env.NEXT_PUBLIC_ENABLE_REACT_SCAN === 'true' && (
+						<Script
+							src='https://unpkg.com/react-scan/dist/auto.global.js'
+							strategy='beforeInteractive'
+						/>
+					)}
 					<link rel='alternate' href={APP_DEEP_LINKS.ANDROID} />
 					<link rel='alternate' href={APP_DEEP_LINKS.IOS} />
 					<link
