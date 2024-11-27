@@ -2639,7 +2639,7 @@ export const CITY_COLLECTION_SORT_TYPES = {
 	POPULAR: 'POPULAR',
 };
 
-export const TOFU_CITY_PAGE_EXP_CITY_CODES = ['PARIS', 'DUBAI'];
+export const TOFU_CITY_PAGE_EXP_CITY_CODES = ['PARIS', 'SINGAPORE'];
 
 export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
 
@@ -2813,6 +2813,8 @@ export const CITY_TRAVEL_GUIDE_BG_BANNER_URLS: {
 } = {
 	DUBAI: 'https://cdn-imgix.headout.com/media/images/8b72941ffa3bbdff893b4cc935425211-City%3DDubai.svg',
 	PARIS: 'https://cdn-imgix.headout.com/media/images/e47f8fa27fb9474cc493c8efa7fe95a6-Paris-content-page-banner.svg',
+	SINGAPORE:
+		'https://cdn-imgix.headout.com/media/images/d9f1d1c7b63c1709fdd959ba91a54fed-City%3DSingapore.svg',
 };
 
 export const CITY_BLOGS_DATA: {
@@ -2823,7 +2825,7 @@ export const CITY_BLOGS_DATA: {
 		};
 		title: string;
 		url: string;
-		subText?: string;
+		subText: string;
 	}[];
 } = {
 	DUBAI: [
@@ -2980,6 +2982,68 @@ export const CITY_BLOGS_DATA: {
 				"Paris: a city that caters to all, from sightseers to shopaholics to families seeking a good vacation! When planning your Parisian adventure, location is key. You'll want to stay somewhere central, with easy access to major attractions and local culinary delights.",
 		},
 	],
+	SINGAPORE: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/6a14cb832efc47d3cadb708ff5d8965c-25431-singapore-singapore-flyer-skip-the-line-tickets-with-premium-beverage-04.jpg',
+				alt: 'blog',
+			},
+			title: 'Travel guide',
+			url: 'https://www.headout.com/blog/singapore-travel-guide/',
+			subText:
+				'A melting pot of global culture, hanging out on an island off the southern coast of Malaysia is the city-state of Singapore, or the Lion City - epitomised in the spirit of the land and immortalised in its name.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/d2e9c3590e54f929186716d926bd6406-7371-singapore-ticket-to-marina-bay-sands-skypark-observation-deck-03.jpg',
+				alt: 'blog',
+			},
+			title: 'Budget trip',
+			url: 'https://www.headout.com/blog/singapore-budget-travel/',
+			subText:
+				"Ready to delve into the diverse and vibrant city of Singapore without breaking the bank? You're in the right place! In this guide, we'll show you how to make the most of your visit to Singapore while keeping your budget intact.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/d073849ac89ad90381c6038f6fc5cee6-Marina-By-Sands-Skypark.jpg',
+				alt: 'blog',
+			},
+			title: 'Bucket list',
+			url: 'https://www.headout.com/blog/singapore-bucket-list/',
+			subText:
+				'Often referred to as the Lion City, Singapore stands as the urban jewel of Southeast Asia. It is an amazing place for visitors of all ages, offering a wealth of activities, sights, and culinary experiences. This melting pot of cultures is especially renowned for its diverse and affordable culinary scene, featuring some of the best Indian and Chinese cuisine.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/496b861501f81f2703d980b0ea1e2a8e-jisun-han-cjSsSQ7Yedk-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Best time to visit',
+			url: 'https://www.headout.com/blog/best-time-to-visit-singapore/',
+			subText:
+				'Singapore needs no introduction. This ‘Lion City’ has made a splash in almost every corner of the world, with good reason. Located just off the southern tip of Malaysia, this uber cosmopolitan city-state boasts a beautiful blend of Malaysian, Indian, Chinese, Arab and English cultures – all with its own Singaporean twist.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/mircobrands-content/image/73b86a107513aea307d24faa8de4712f-Travel%20Essentials%20in%20Singapore.jpg',
+				alt: 'blog',
+			},
+			title: 'Tips',
+			url: 'https://www.headout.com/blog/singapore-travel-tips/',
+			subText:
+				'Singapore might seem pricey, but you can totally experience it on a budget. It’s one of the safest countries to visit with its own unique charm. You’ll be amazed by their focus on sustainability, especially at places like Gardens by the Bay. This quirky island city offers tons of exciting activities and unique experiences for every traveler.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/496b861501f81f2703d980b0ea1e2a8e-jisun-han-cjSsSQ7Yedk-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Day trips',
+			url: 'https://www.headout.com/blog/best-day-trips-from-singapore/',
+			subText:
+				"Cable car rides, adventure sports, kayaking among the mangroves, and beautiful ferry rides - you will find all this and more within a few hours' drive from the city. If you're looking for an adventure, take a day trip from Singapore to any of the destinations listed below.",
+		},
+	],
 };
 
 export const CITY_TRAVEL_GUIDE_VIDEO: {
@@ -2998,13 +3062,19 @@ export const CITY_TRAVEL_GUIDE_VIDEO: {
 	},
 	PARIS: {
 		videoUrl:
-			'https://cdn-imgix.headout.com/media/videos/769f8ba6f765acd35be1673827395dad-Paris-Travel-Guide-Video-720.mp4',
+			'https://cdn-imgix.headout.com/media/videos/20286e4f193c0f6a6aa610837b0e2ba2-Paris%20City%20Guide(Final%20File)%20(1).mp4',
 		thumbnailUrl:
 			'https://cdn-imgix.headout.com/media/images/beb151c611b1f8dc92ff5213ae314671-Paris-Video-Thumbnail.jpg',
 		durationLabel: '9:43',
 	},
+	SINGAPORE: {
+		videoUrl:
+			'https://cdn-imgix.headout.com/media/videos/98a6b364e45e0cb066219d61358cf0a0-Singapore%20Travel%20Guide%20for%202024%20%20%20Things%20to%20do%20in%20SINGAPORE.mp4',
+		thumbnailUrl:
+			'https://cdn-imgix.headout.com/media/images/7d307330304c05d1ba7efca3b9ad00e3-singapore-video-thumbnail.jpg',
+		durationLabel: '15:11',
+	},
 };
-
 
 export const FALLBACK_GUEST_COUNT = 32;
 

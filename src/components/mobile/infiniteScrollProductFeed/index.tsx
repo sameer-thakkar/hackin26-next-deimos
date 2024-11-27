@@ -16,7 +16,7 @@ import HeartEnvelope from 'Assets/svg/heartEnvelope';
 
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
-import { getUser } from 'Utils/stateUtils';
+import { getCurrentCity, getUser } from 'Utils/stateUtils';
 
 import { CITY_PAGE } from 'Constants/analytics';
 import { CITY_BLOGS_DATA } from 'Constants/constants';
@@ -37,6 +37,9 @@ const InfiniteScrollProductFeed = ({
 }: TProps) => {
 	const feedBottomBarRef = useRef<HTMLDivElement | null>(null);
 	const isUserLoggedIn = useSelector((state: any) => Boolean(getUser(state)));
+	const { displayName: cityDisplayName } = useSelector(state =>
+		getCurrentCity(state),
+	);
 
 	useEffect(() => {
 		if (loadMoreBtn) return;
@@ -77,6 +80,7 @@ const InfiniteScrollProductFeed = ({
 						<TravelGuidesBlog
 							index={index}
 							items={CITY_BLOGS_DATA[cityCode?.toUpperCase()]}
+							cityDisplayName={cityDisplayName}
 						/>
 					</Conditional>
 					<Conditional
@@ -84,7 +88,12 @@ const InfiniteScrollProductFeed = ({
 					>
 						<EmailSubscriptionBanner index={index} />
 					</Conditional>
-					<Conditional if={!filterApplied && index === 12}>
+					<Conditional
+						if={
+							!filterApplied &&
+							(isUserLoggedIn ? index === 8 : index === 12) // If user is logged in, show review section at index 8, else show at index 12
+						}
+					>
 						<ReviewSection
 							city={cityCode}
 							customIllustration={

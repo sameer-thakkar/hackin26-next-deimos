@@ -1,23 +1,46 @@
 import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
-import Drawer from 'Components/common/sideDrawer';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import Video from 'Components/common/video';
 
 import { PlaySvg } from 'Assets/commonSvgs';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCity } from 'Utils/stateUtils';
+import {
+	getCollectionCardById,
+	getCollectionCardIdsByCityCode,
+	getCurrentCity,
+} from 'Utils/stateUtils';
 
-import SlideInOverlay, {
-	TCollectionCardData,
-} from './components/slideInOverlay';
+import { TCollection } from 'ReduxTypes/collection';
+
 import { container, heading, videoContainer, videoOverlay } from './styles';
+
+const Drawer = dynamic(
+	() =>
+		import(
+			/** webpackChunkName: "SideDrawer" */ 'Components/common/sideDrawer'
+		),
+	{
+		ssr: false,
+	},
+);
+
+const SlideInOverlay = dynamic(
+	() =>
+		import(
+			/** webpackChunkName: "SlideInOverlay" */ './components/slideInOverlay'
+		),
+	{
+		ssr: false,
+	},
+);
 
 type Props = {
 	videoUrl: string;
@@ -28,18 +51,6 @@ type Props = {
 };
 
 const VIDEO_OVERLAY_HASH = 'showCollectionVideo';
-const COLLECTION_DUMMY_DATA: TCollectionCardData = {
-	title: 'AYA Universe Tickets',
-	price: 100,
-	currency: '$',
-	url: 'https://www.headout.com/exclusive-aya-universe-tickets-save-25-headout-c-4669/',
-	ratings: {
-		show: true,
-		count: 100,
-		average: 4.5,
-	},
-	image: '//cdn-imgix.headout.com/category/111/image/1c4705c2-4bd2-4e19-860f-7f2c46d37f3f-DD.jpg',
-};
 
 const MustDoThingsVideo = ({
 	videoUrl,
@@ -52,9 +63,36 @@ const MustDoThingsVideo = ({
 	const router = useRouter();
 	const [fullScreenVideoPlayer, setFullScreenVideoPlayer] = useState(false);
 
+	const cityCode = useSelector(state => getCurrentCity(state)?.cityCode);
+	const collectionIds = useSelector(state =>
+		getCollectionCardIdsByCityCode(state, cityCode),
+	);
+	const collectionsArray: TCollection[] = useSelector(state =>
+		collectionIds.map((collectionId: any) =>
+			getCollectionCardById(state, collectionId),
+		),
+	);
+
+	const formattedCollections = collectionsArray.map(collection => ({
+		displayName: collection.displayName,
+		price: collection.startingPrice.listingPrice,
+		currency: collection.startingPrice.currency,
+		url: collection.urlSlug,
+		ratings: {
+			show: true,
+			count: collection.ratingsInfo.ratingsCount,
+			average: collection.ratingsInfo.averageRating,
+		},
+		image: collection.cardImageUrl,
+	}));
+
 	useEffect(() => {
 		const shouldShowOverlay = router.asPath.includes(VIDEO_OVERLAY_HASH);
-		setFullScreenVideoPlayer(shouldShowOverlay);
+		if (shouldShowOverlay) setFullScreenVideoPlayer(shouldShowOverlay);
+	}, []);
+	useEffect(() => {
+		const shouldShowOverlay = router.asPath.includes(VIDEO_OVERLAY_HASH);
+		if (!shouldShowOverlay) setFullScreenVideoPlayer(shouldShowOverlay);
 	}, [router.asPath]);
 
 	const showOverlay = () => {
@@ -123,14 +161,15 @@ const MustDoThingsVideo = ({
 				backdrop={true}
 				disablePageScroll={true}
 				onClose={hideOverlay}
-				removeWhenClosed={false}
+				removeWhenClosed={true}
+				className='drawer-container-svj'
 			>
 				<SlideInOverlay
 					title={title}
 					videoUrl={videoUrl}
 					fallbackImageURl={fallbackImageUrl}
 					onBackAction={hideOverlay}
-					collectionsInfo={[]}
+					collectionsInfo={formattedCollections}
 				/>
 			</Drawer>
 		</div>

@@ -2270,7 +2270,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
 	},
 	PLAN_YOUR_TRIP: 'Plan your trip',
-	YOUR_TRAVEL_GUIDE_FOR_DUBAI: 'Your travel guide for Dubai',
+	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Your travel guide for {0}',
 	TYPE_SOMETHING: 'Type something...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
 		'Email has been submitted successfully',
@@ -2287,7 +2287,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOP_OFFERS: 'Top offers',
 	GUARANTEED_SAVINGS: 'Guaranteed savings',
 	TOP_OFFERS_TODAY: 'Top offers today',
-	EXPLORE_DUBAI_LIKE_LOCAL: 'Explore Dubai like a local',
+	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
 	BEST_SEATS: 'The best adjacent seats in this section',
 	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
 };

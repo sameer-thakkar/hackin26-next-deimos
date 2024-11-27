@@ -227,8 +227,8 @@ const Drawer = forwardRef<HTMLDivElement, TDrawerPropsCommon>(
 			const bodyEl = bodyRef.current;
 
 			return () => {
-				portal.remove();
 				bodyEl.style.overflow = '';
+				portalRootRef.current = false;
 			};
 		}, []);
 

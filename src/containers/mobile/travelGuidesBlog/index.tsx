@@ -19,7 +19,11 @@ import {
 } from './styles';
 import { TTravelGuidesBlogProps } from './types';
 
-const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
+const TravelGuidesBlog = ({
+	items,
+	index,
+	cityDisplayName,
+}: TTravelGuidesBlogProps) => {
 	const isSingleBlog = items.length === 1;
 
 	const blogItemStyles = blogItem(isSingleBlog ? { item: 'single' } : {});
@@ -47,7 +51,12 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 
 	return (
 		<div ref={sectionRef} className={container}>
-			<h2 className={heading}>{strings.EXPLORE_DUBAI_LIKE_LOCAL}</h2>
+			<h2 className={heading}>
+				{strings.formatString(
+					strings.EXPLORE_CITY_LIKE_LOCAL,
+					cityDisplayName,
+				)}
+			</h2>
 			<div className={mapIllustration}>
 				<MapWithPointer />
 			</div>

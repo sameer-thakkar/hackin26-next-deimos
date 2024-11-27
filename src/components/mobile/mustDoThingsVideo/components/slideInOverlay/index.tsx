@@ -1,4 +1,5 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
 
 import { VideoPlayerWithControls } from '@headout/espeon/components';
@@ -10,14 +11,15 @@ import { RightArrow } from 'Assets/svg/header/RightArrow';
 import { RightArrowChevron } from 'Assets/svg/selectScreen';
 import { StarFullSvg } from 'Assets/svg/star';
 
-import { truncateNumber } from 'Utils/gen';
+import { formatPrice, truncateNumber } from 'Utils/gen';
+import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
 import { collectionItem, fullPageSlideIn } from './styles';
 
 export type TCollectionCardData = {
-	title: string;
+	displayName: string;
 	price: number;
 	currency: string;
 	url: string;
@@ -46,8 +48,15 @@ const SlideInOverlay = ({
 }: Props) => {
 	const styles = fullPageSlideIn();
 	const collectionItemStyles = collectionItem();
+	const currenciesMap = useSelector((state: any) => getCurrenciesMap(state));
 
 	const showCollections = !!collectionsInfo.length;
+	const getPriceLabel = (price: number, currency: string) => {
+		const currencyObj = currenciesMap?.[currency];
+		const collectionStartingPrice = formatPrice(price, currencyObj);
+		const priceLabel = `${strings.FROM} ${collectionStartingPrice}`;
+		return priceLabel;
+	};
 
 	return (
 		<div className={styles.container}>
@@ -72,15 +81,22 @@ const SlideInOverlay = ({
 			<Conditional if={showCollections}>
 				<div className={styles.collectionCarousel}>
 					{collectionsInfo.map(
-						({ image, ratings, title, price, currency, url }) => (
+						({
+							image,
+							ratings,
+							displayName,
+							price,
+							currency,
+							url,
+						}) => (
 							<Link
 								className={collectionItemStyles.container}
 								href={url}
-								key={title}
+								key={displayName}
 							>
 								<Image
 									src={image}
-									alt={title}
+									alt={displayName}
 									className={collectionItemStyles.image}
 									height={78}
 									width={58}
@@ -107,11 +123,10 @@ const SlideInOverlay = ({
 										</div>
 									</Conditional>
 									<h4 className={collectionItemStyles.title}>
-										{title}
+										{displayName}
 									</h4>
 									<h5 className={collectionItemStyles.price}>
-										{strings.FROM} {currency}
-										{price}
+										{getPriceLabel(price, currency)}
 									</h5>
 								</div>
 								<div className={collectionItemStyles.arrow}>

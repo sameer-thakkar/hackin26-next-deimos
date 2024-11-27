@@ -523,7 +523,7 @@ const CitiesPageElements = ({
 					backdrop={true}
 					disablePageScroll={true}
 					onClose={closeTravelGuideDrawer}
-					removeWhenClosed={false}
+					removeWhenClosed
 				>
 					<TravelGuidePage
 						slices={slices}

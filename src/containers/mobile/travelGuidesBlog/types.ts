@@ -9,4 +9,5 @@ export type TTravelGuidesBlogProps = {
 		subText?: string;
 	}[];
 	index: number;
+	cityDisplayName: string;
 };

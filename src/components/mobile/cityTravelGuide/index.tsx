@@ -7,7 +7,12 @@ import { Text } from '@headout/eevee';
 
 import Footer from 'Containers/common/footer';
 
-import BlogsSection from 'Components/common/blogsSection';
+import BlogCard from 'Components/common/blogCard';
+import BlogGuideCard from 'Components/common/blogGuideCard';
+import {
+	MobileBlogsContainer,
+	SectionHeading,
+} from 'Components/common/blogsSection/styles';
 import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
@@ -22,6 +27,8 @@ import { getCitiesMap, getUser } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, CITY_PAGE } from 'Constants/analytics';
 import {
+	BLOG_POSTS_TYPE,
+	CITY_BLOGS_DATA,
 	CITY_PAGE_CONTENT_START_ID,
 	CITY_TRAVEL_GUIDE_BG_BANNER_URLS,
 	CITY_TRAVEL_GUIDE_VIDEO,
@@ -45,7 +52,6 @@ const TravelGuidePage = ({
 	cityCode,
 	paramLang,
 	nearByCityCodes,
-	blogPosts,
 }: TProps) => {
 	const citiesMap = useSelector((state: any) => getCitiesMap(state));
 	const styles = travelGuideStyles();
@@ -53,6 +59,20 @@ const TravelGuidePage = ({
 	const [transparentBar, setTransparentBar] = useState(true);
 	const router = useRouter();
 	const isUserLoggedIn = useSelector((state: any) => Boolean(getUser(state)));
+	const blogData = CITY_BLOGS_DATA[cityCode?.toUpperCase()]
+		.slice(0, 4)
+		.map((obj, index) => {
+			return {
+				title: obj.title,
+				summary: obj.subText,
+				imageUrl: obj.image.url,
+				type:
+					index === 0
+						? BLOG_POSTS_TYPE.CITY_GUIDE
+						: BLOG_POSTS_TYPE.CITY[3],
+				url: obj.url,
+			};
+		});
 
 	useEffect(() => {
 		if (!contentStartRef.current) return;
@@ -109,18 +129,42 @@ const TravelGuidePage = ({
 					marginLeft={'space.16'}
 					marginTop={'space.8'}
 				>
-					{strings.YOUR_TRAVEL_GUIDE_FOR_DUBAI}
+					{strings.formatString(
+						strings.YOUR_TRAVEL_GUIDE_FOR_CITY,
+						cityDisplayName,
+					)}
 				</Text>
 				<ItinerariesBlogSection cityCode={cityCode} />
 			</div>
-			<Conditional if={blogPosts.length >= 3}>
+			<Conditional if={blogData.length >= 3}>
 				<>
-					<BlogsSection
-						city={cityDisplayName}
-						pageType={PAGE_TYPE.CITY}
-						posts={blogPosts}
-						tofuVariant={true}
-					/>
+					<SectionHeading className='section-heading blogs-section-heading'>
+						{strings.formatString(
+							strings.BLOG.CITY_EXPLORE_LOCAL_HEADING,
+							cityDisplayName,
+						)}
+					</SectionHeading>
+					<MobileBlogsContainer className='revamped-blogs-grid'>
+						{blogData.map((post, index) =>
+							index === 0 ? (
+								<BlogGuideCard
+									key={index}
+									post={post}
+									blogPageType={PAGE_TYPE.CITY}
+									city={cityDisplayName}
+									rank={index}
+									variant={'light'}
+								/>
+							) : (
+								<BlogCard
+									blogPageType={PAGE_TYPE.CITY}
+									key={post.title}
+									post={post}
+									rank={index}
+								/>
+							),
+						)}
+					</MobileBlogsContainer>
 				</>
 			</Conditional>
 			<div className='mt-3'>

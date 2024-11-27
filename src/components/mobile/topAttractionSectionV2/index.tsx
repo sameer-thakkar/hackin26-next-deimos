@@ -18,6 +18,7 @@ import {
 
 import { strings } from 'Constants/strings';
 
+import { CE_SUBTEXTS } from '../itinerariesBlogSection/constants';
 import MobileCarousel from '../mobileCarousel';
 import { FeedSectionHeader } from '../topAttractionSection';
 
@@ -31,9 +32,15 @@ const TopAttractionSectionV2 = ({
 	collectionsArray,
 }: TProps) => {
 	const sectionHeading = strings.CITY_PAGE_TOP_ATTR;
-	const filteredCollections = collectionsArray.filter(
-		(collection: any) => !!collection.subtext,
-	);
+	const filteredCollections = collectionsArray
+		.filter((collection: any) => !!collection.subtext)
+		?.slice(0, 8)
+		.map(collection => ({
+			...collection,
+			subtext:
+				CE_SUBTEXTS[cityCode?.toUpperCase()]?.[collection.id].subtext ||
+				collection.subtext,
+		}));
 	const styles = topAttrCarouselContainerStyles();
 	return (
 		<div className={styles.container}>
@@ -59,25 +66,20 @@ const TopAttractionSectionV2 = ({
 				</FeedSectionHeader>
 			</TrackScrollIntoView>
 			<MobileCarousel>
-				{filteredCollections
-					.slice(0, 8)
-					.map((collection: any, index: number) => (
-						<div
+				{filteredCollections?.map((collection: any, index: number) => (
+					<div key={collection.id} className={styles.cardContainer}>
+						<MustDoThingsCollectionCard
 							key={collection.id}
-							className={styles.cardContainer}
-						>
-							<MustDoThingsCollectionCard
-								key={collection.id}
-								index={index}
-								lang={lang}
-								collectionInfo={collection}
-								parentIdentifier={createSanitisedIdentifer(
-									sectionHeading,
-								)}
-								variant='top-attraction'
-							/>
-						</div>
-					))}
+							index={index}
+							lang={lang}
+							collectionInfo={collection}
+							parentIdentifier={createSanitisedIdentifer(
+								sectionHeading,
+							)}
+							variant='top-attraction'
+						/>
+					</div>
+				))}
 			</MobileCarousel>
 		</div>
 	);

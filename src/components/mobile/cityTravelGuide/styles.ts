@@ -51,6 +51,9 @@ export const travelGuideStyles = sva({
 		},
 		container: {
 			backgroundColor: 'semantic.surface.light.white',
+			'& .blogs-section-heading': {
+				marginBottom: '1rem',
+			},
 			'& .heading-text': {
 				// oldFontToken: Heading/Small;
 				fontFamily: 'font.family.hd',
