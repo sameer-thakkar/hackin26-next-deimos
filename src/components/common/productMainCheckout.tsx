@@ -594,9 +594,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			const cartValue = getRetailPriceInUSD(breakup);
 			const isPaymentMethod = checkWhichPaymentMethod(paymentMethod);
 			const isParticularPaymentMethod =
-				isPaymentMethod.isCard ||
-				isPaymentMethod.isIdeal ||
-				isPaymentMethod.isFpx;
+				isPaymentMethod.isCard || isPaymentMethod.isFpx;
 
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',

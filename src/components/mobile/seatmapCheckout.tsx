@@ -185,9 +185,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		if (paymentDetailsValidity) {
 			const isPaymentMethod = checkWhichPaymentMethod(paymentMethod);
 			const isParticularPaymentMethod =
-				isPaymentMethod.isCard ||
-				isPaymentMethod.isIdeal ||
-				isPaymentMethod.isFpx;
+				isPaymentMethod.isCard || isPaymentMethod.isFpx;
 
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',

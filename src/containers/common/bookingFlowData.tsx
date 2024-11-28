@@ -603,7 +603,10 @@ class BookingFlowData extends Component<
 			}
 		}
 
-		if (redirectType === THREE_DS_REDIRECT_TYPE.FAILURE) {
+		if (
+			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
+			redirectType === PAYMENT_METHOD.IDEAL
+		) {
 			if (secureId && ckoSessionId) {
 				const status = 'fail';
 				await confirmPayment({
@@ -621,6 +624,9 @@ class BookingFlowData extends Component<
 			});
 		}
 
+		/**
+		 *  @TODO:- Review the conditions here in this IF block to see if we can remove these conditions
+		 */
 		if (
 			redirectType !== PAYMENT_METHOD.FPX_ONLINE_BANKING &&
 			redirectType !== PAYMENT_METHOD.AFFIRM &&

@@ -290,6 +290,10 @@ const MultiPaymentMethodSelection = ({
 		trackPaymentDetailsAdded,
 	]);
 
+	/**
+	 * This block handles customFields from the supportedPaymentMethods from /api/v3/payment-gateway API.
+	 * Currently, only FPX payment method has customFields.
+	 */
 	let customFieldsSection: any;
 	if (customFields?.length > 0) {
 		customFieldsSection = customFields?.map(

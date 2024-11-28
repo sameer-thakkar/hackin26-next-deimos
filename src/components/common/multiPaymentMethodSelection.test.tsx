@@ -90,39 +90,32 @@ describe('MultiPaymentMethodSelection', () => {
 			screen.getByLabelText('unselected - IDEAL_CHECKOUT'),
 		).toBeInTheDocument();
 
+		// Select PayPal Payment Method
 		await userEvent.click(screen.getByText('PayPal'));
-
 		expect(
 			screen.getByLabelText('selected - PAYPAL_CHECKOUT'),
 		).toBeInTheDocument();
 
+		// Select Card Payment Method
 		await userEvent.click(screen.getByText('Credit or debit card'));
-
 		expect(screen.getByLabelText('selected - CARD')).toBeInTheDocument();
 		expect(
 			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
 		).toBeInTheDocument();
 		expect(screen.getByText('Card Input fields')).toBeInTheDocument();
 
+		// Select iDEAL Payment Method
 		await userEvent.click(screen.getByText('iDEAL'));
-
 		expect(screen.queryByText('Card Input fields')).not.toBeInTheDocument();
-		expect(screen.getByText('Issuer Name')).toBeInTheDocument();
-		const selectText = screen.getByText('Select an option');
+		expect(
+			screen.getByLabelText('selected - IDEAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(
+			screen.getByLabelText('unselected - PAYPAL_CHECKOUT'),
+		).toBeInTheDocument();
+		expect(screen.getByLabelText('unselected - CARD')).toBeInTheDocument();
 
-		await userEvent.click(selectText);
-
-		expect(screen.getByText('Nederland-ABN AMRO')).toBeInTheDocument();
-		expect(screen.getByText('Nederland-ABN AMRO')).toBeInTheDocument();
-
-		await userEvent.click(screen.getByText('Nederland-ABN AMRO'));
-
-		expect(setFieldValue).toBeCalledWith(
-			'IDEAL_CHECKOUT',
-			'bic',
-			'ABNANL2A',
-		);
-
+		// Select Affirm Payment Method
 		await userEvent.click(screen.getByText('Affirm'));
 		expect(screen.getByLabelText('selected - AFFIRM')).toBeInTheDocument();
 		expect(

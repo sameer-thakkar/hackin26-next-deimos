@@ -57630,22 +57630,7 @@ export const supportedPaymentMethods = [
 		paymentGatewayType: 'CHECKOUT',
 		paymentGateway: 'CHECKOUT_EU',
 		displayName: 'iDEAL',
-		customFields: [
-			{
-				label: 'Issuer Name',
-				id: 'bic',
-				options: [
-					{
-						value: 'ABNANL2A',
-						label: 'Nederland-ABN AMRO',
-					},
-					{
-						value: 'ASNBNL21',
-						label: 'Nederland-ASN Bank',
-					},
-				],
-			},
-		],
+		customFields: [],
 	},
 ];
 
