@@ -239,7 +239,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		if (
 			inventoryMap?.[firstDateToDisplay] &&
 			!selectedTourDate &&
-			tourIndex === 0
+			this.shouldTriggerDefaultDateSelect(tourIndex)
 		) {
 			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
@@ -288,7 +288,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		if (
 			inventoryMap?.[firstDateToDisplay] &&
 			!selectedTourDate &&
-			tourIndex === 0
+			this.shouldTriggerDefaultDateSelect(tourIndex)
 		) {
 			this.onDateBlockClick(firstDateToDisplay, true, false);
 		}
@@ -321,6 +321,9 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 				((index - 1.5) / (datesToDisplay.length + 1)) * width; // To align it to center
 		}
 	}
+
+	shouldTriggerDefaultDateSelect = (tourIndex: number) =>
+		PlatformUtils.isDesktop() ? tourIndex === 0 : tourIndex === 1;
 
 	trackDateSelected = ({ date, tourId, id }: any) => {
 		// @ts-expect-error TS(2339): Property 'currentCityCode' does not exist on type ... Remove this comment to see the full error message
