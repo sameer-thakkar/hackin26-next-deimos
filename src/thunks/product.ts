@@ -138,6 +138,15 @@ export const fetchProduct =
 export const fetchProductFeatureFlags =
 	({ id }: { id: string | number }) =>
 	(dispatch: Dispatch, getState: any) => {
+		if (!id) {
+			sendCoralogixLog({
+				title: 'product id not found for fetching feature flags',
+				severity: LOG_LEVELS.WARNING as any,
+				methodName: 'fetchProductFeatureFlags',
+				category: LOG_CATEGORIES.TGID_NOT_FOUND,
+			});
+			return;
+		}
 		const hostName = getApiCDNBaseUrl({ state: getState() });
 		const featureFlagsAPIEndpoint = `${hostName}${ENDPOINTS.FEATURE_FLAGS}${id}`;
 
