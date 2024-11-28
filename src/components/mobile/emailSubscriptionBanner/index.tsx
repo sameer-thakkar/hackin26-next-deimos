@@ -7,7 +7,8 @@ import EmailMagnifyingGlass, {
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCity } from 'Utils/stateUtils';
+import fetchWrapper from 'Utils/fetchWrapper';
+import { getCurrentCity, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { checkEmail } from 'Utils/validationUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -18,6 +19,7 @@ import { arrowIllustration, emailIllustration, sectionStyles } from './styles';
 
 let typeEventHasFiredOnce = false;
 const EmailSubscriptionBanner = ({ index }: { index: number }) => {
+	const languageCode = useSelector(state => getCurrentLanguageCode(state));
 	const { displayName } = useSelector(state => getCurrentCity(state));
 	const styles = sectionStyles();
 
@@ -58,6 +60,48 @@ const EmailSubscriptionBanner = ({ index }: { index: number }) => {
 			[ANALYTICS_PROPERTIES.MILESTONE]: 2,
 		});
 	};
+	const subscribeEmail = async (email: string) => {
+		try {
+			const getTimezoneOffset = () => {
+				function z(n: number) {
+					return (n < 10 ? '0' : '') + n;
+				}
+				let offset = new Date().getTimezoneOffset();
+				const sign = offset < 0 ? '+' : '-';
+				offset = Math.abs(offset);
+				return sign + z((offset / 60) | 0) + z(offset % 60);
+			};
+			const date = new Date();
+			const userTimezoneOffset = date.getTimezoneOffset() * 60000;
+			const d = new Date(date.getTime() - userTimezoneOffset);
+			const currentTime =
+				d.toISOString().split('.')[0] + getTimezoneOffset();
+
+			const postData = {
+				email: email,
+				eventTime: currentTime,
+				position: 'Email Subscription Banner',
+				url: window.location.href,
+				cityName: displayName,
+				languageCode: languageCode,
+				eventName: 'Blog Subscribe',
+			};
+
+			const response = await fetch(
+				'https://vivillion.netlify.app/api/ho/webengage',
+				{
+					method: 'POST',
+					body: JSON.stringify(postData),
+				},
+			);
+			const { status } = await response.json();
+			if (status === 'success') trackOnSubmitEmail(email);
+			else throw new Error(strings.ERROR_SUBSCRIBING_TO_THE_NEWSLETTER);
+			return;
+		} catch (error) {
+			throw new Error(strings.ERROR_SUBSCRIBING_TO_THE_NEWSLETTER);
+		}
+	};
 	return (
 		<div ref={sectionRef} className={styles.container}>
 			<EmailMagnifyingGlass className={emailIllustration} />
@@ -78,24 +122,7 @@ const EmailSubscriptionBanner = ({ index }: { index: number }) => {
 					successMessage={
 						strings.EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY
 					}
-					fetchFunction={async (email: string) => {
-						const delay = (ms: number) =>
-							new Promise(resolve => setTimeout(resolve, ms));
-
-						try {
-							await delay(1000);
-							trackOnSubmitEmail(email);
-
-							return;
-						} catch (error) {
-							// eslint-disable-next-line no-console
-							console.error(
-								strings.ERROR_SUBSCRIBING_TO_THE_NEWSLETTER,
-								error,
-							);
-							throw error;
-						}
-					}}
+					fetchFunction={subscribeEmail}
 					validate={value =>
 						checkEmail(value) ? '' : strings.ENTER_A_VALID_EMAIL_ID
 					}

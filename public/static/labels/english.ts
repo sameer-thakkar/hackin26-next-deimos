@@ -2274,8 +2274,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TYPE_SOMETHING: 'Type something...',
 	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
 		'Email has been submitted successfully',
-	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER:
-		'Error subscribing to the newsletter: ',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' subscribing to the newsletter: ',
 	ENTER_A_VALID_EMAIL_ID: 'Enter a valid email ID',
 	SIGN_UP_FOR_THE_LATEST: 'Sign up for the latest {0} travel guides',
 	TRAVEL_TIPS_TO_YOUR_INBOX:
