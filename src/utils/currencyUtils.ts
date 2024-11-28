@@ -205,6 +205,8 @@ export const getShortPriceParts = (() => {
 			useGrouping: true,
 			minimumFractionDigits: 2,
 			maximumFractionDigits: 2,
+			maximumSignificantDigits: 5,
+			minimumSignificantDigits: 3,
 		};
 
 		const currencyOptions: Intl.NumberFormatOptions =
