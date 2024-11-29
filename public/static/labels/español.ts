@@ -2176,9 +2176,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'Viaja de',
-			TITLE: '{0} a {1}',
-			TITLE_POSTFIX: 'sin complicaciones',
 			SUBTEXT: `Olvídate del estrés antes de viajar. Nosotros nos ocupamos de todos los detalles (itinerario, traslados y guías) para que visites tranquilamente los principales puntos de interés.`,
 		},
 		WHY_WITH_HO: {

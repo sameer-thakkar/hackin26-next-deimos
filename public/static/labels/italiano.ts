@@ -2126,9 +2126,6 @@ export const IT = {
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'Viaggia da',
-			TITLE: '{0} a {1}',
-			TITLE_POSTFIX: 'in tutta facilità',
 			SUBTEXT: `Evita lo stress di pianificare il viaggio: all'itinerario, alle guide e ai trasporti ci pensiamo noi. A te non resta altro che esplorare.`,
 		},
 		WHY_WITH_HO: {

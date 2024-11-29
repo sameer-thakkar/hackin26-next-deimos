@@ -2181,9 +2181,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'De',
-			TITLE: '{0} à {1}',
-			TITLE_POSTFIX: 'en toute simplicité',
 			SUBTEXT: `Oubliez le stress du voyage. Nous nous occupons de tous les détails : itinéraire, navettes confortables et guides. Voilà le meilleur moyen de visiter sans se compliquer la vie.`,
 		},
 		WHY_WITH_HO: {

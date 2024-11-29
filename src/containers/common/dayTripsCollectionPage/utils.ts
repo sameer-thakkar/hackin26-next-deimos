@@ -3,6 +3,7 @@ import { getProductListDetails } from 'Utils/categoryUtils';
 import { ANALYTICS_PROPERTIES, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
+import { MAX_FULL_WIDTH_PRODUCT_CARDS } from './const';
 import { TExperiencesSectionProps } from './types';
 
 export const getJumpLinkItems = (
@@ -75,4 +76,13 @@ export const getFilteredProductIdsByTTD = ({
 	}
 
 	return { productIds, totalItems };
+};
+
+export const canShowFullWidthCards = (
+	hasValidHighlightedTGID: boolean,
+	totalItems: number,
+) => {
+	return (
+		hasValidHighlightedTGID || totalItems <= MAX_FULL_WIDTH_PRODUCT_CARDS
+	);
 };

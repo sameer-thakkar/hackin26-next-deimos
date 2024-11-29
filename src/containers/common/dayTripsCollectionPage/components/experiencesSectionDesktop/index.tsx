@@ -21,12 +21,11 @@ import {
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
+import { MAX_FULL_WIDTH_PRODUCT_CARDS } from '../../const';
 import { TExperiencesSectionProps } from '../../types';
-import { getFilteredProductIdsByTTD } from '../../utils';
+import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';
-
-const MAX_FULL_WIDTH_PRODUCT_CARDS = 5;
 
 const FullWidthProductCard = dynamic(
 	() =>
@@ -60,8 +59,10 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 
 	const { productIds = [], totalItems } = getFilteredProductIdsByTTD(props);
 
-	const shouldShowFullWidthCards =
-		hasValidHighlightedTGID || totalItems <= MAX_FULL_WIDTH_PRODUCT_CARDS;
+	const shouldShowFullWidthCards = canShowFullWidthCards(
+		hasValidHighlightedTGID,
+		totalItems,
+	);
 
 	const FULL_WIDTH_SLICE_LENGTH = productIds.length > 3 ? 2 : 3;
 	const GRID_SLICE_LENGTH = productIds.length <= 7 ? 7 : 6;

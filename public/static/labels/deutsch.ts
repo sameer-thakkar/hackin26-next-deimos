@@ -2144,9 +2144,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'Von',
-			TITLE: '{0} nach {1}',
-			TITLE_POSTFIX: 'ohne Probleme',
 			SUBTEXT: `Planungsstress gehört der Vergangenheit an! Wir kümmern uns um jedes Detail – eine maßgeschneiderte Reiseroute, bequeme Transfers und fachkundige Reiseleiter.`,
 		},
 		WHY_WITH_HO: {

@@ -110,12 +110,12 @@ const CollectionProductCardComponent = (props: Props) => {
 
 		if (pageType === PAGE_TYPE.DAY_TRIPS_COLLECTION) {
 			const {
-				primaryCollection: {
-					id: collectionId = '',
-					displayName: collectionName = '',
-				} = { id: '', displayName: '' },
+				primaryCollection,
 				ratings: { value: averageRating = 0 } = {},
 			} = productCardInfo;
+
+			const { id: collectionId, displayName: collectionName } =
+				primaryCollection || {};
 
 			eventsData = {
 				...eventsData,

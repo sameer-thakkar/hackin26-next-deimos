@@ -33,15 +33,6 @@ export const collectionHeaderMobileRecipe = sva({
 		header: {
 			textStyle: 'Semantics/Display/XS',
 			color: 'semantic.text.grey.1',
-			'& span': {
-				textStyle: 'Semantics/Display/XS',
-				background:
-					'linear-gradient(90deg, #8000FF 0%, #7300E5 48%, #8D1AFF 100%)',
-				WebkitTextFillColor: 'transparent',
-				// ['-webkit-background-clip']: 'text',
-				// backgroundClip: 'text',
-				color: 'transparent',
-			},
 		},
 		subtext: {
 			textStyle: 'Semantics/Para/Small',

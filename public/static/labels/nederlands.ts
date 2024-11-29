@@ -2119,9 +2119,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'Van',
-			TITLE: '{0} naar {1}',
-			TITLE_POSTFIX: 'met gemak',
 			SUBTEXT: `Vergeet de stress van het reizen. Wij zorgen voor alle details: routebeschrijving, comfortabel vervoer en gidsen. Het is de beste manier om een bezoek te brengen zonder gedoe.`,
 		},
 		WHY_WITH_HO: {

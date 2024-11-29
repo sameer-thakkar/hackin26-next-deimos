@@ -88,9 +88,11 @@ const NearByDestinationsSection: React.FC<TNearByDestinationsSectionProps> = ({
 			>
 				{collectionCardsInfo.map(
 					(collectionItem: any, index: number) => {
-						const { id, name, destination } = collectionItem;
-
-						const displayName = destination?.displayName ?? name;
+						const {
+							id,
+							displayName,
+							alternateDisplayName = '',
+						} = collectionItem;
 
 						return (
 							<CollectionCardExpandable
@@ -104,7 +106,11 @@ const NearByDestinationsSection: React.FC<TNearByDestinationsSectionProps> = ({
 									formatString: strings.formatString,
 								}}
 								onClick={() =>
-									trackCardClick(id, displayName, index + 1)
+									trackCardClick(
+										id,
+										alternateDisplayName || displayName,
+										index + 1,
+									)
 								}
 							/>
 						);

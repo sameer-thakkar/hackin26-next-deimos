@@ -31,15 +31,6 @@ export const collectionHeaderDesktopRecipe = sva({
 			display: 'block',
 			textStyle: 'Semantics/Display/Medium',
 			color: 'semantic.text.grey.1',
-			'& span': {
-				textStyle: 'Semantics/Display/Medium',
-				background:
-					'linear-gradient(90deg, #8000FF 0%, #7300E5 48%, #8D1AFF 100%)',
-				WebkitTextFillColor: 'transparent',
-				// ['-webkit-background-clip']: 'text',
-				// backgroundClip: 'text',
-				color: 'transparent',
-			},
 		},
 		subtext: {
 			textStyle: 'Semantics/Para/Medium',

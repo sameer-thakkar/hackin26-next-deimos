@@ -2,11 +2,7 @@ export type TCollectionHeaderMobileProps = {
 	items: any[]; // TODO replace with TJumpLinkItem
 	hasReviews: boolean;
 	collectionsInfo: {
-		destination: {
-			displayName: string;
-		};
-		cityCode: string;
-		displayName: string;
+		pageTitle: string;
 		subtext: string;
 	};
 	collectionBannerMedia: {

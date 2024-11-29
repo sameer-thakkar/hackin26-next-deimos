@@ -2132,9 +2132,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'De',
-			TITLE: '{0} a {1}',
-			TITLE_POSTFIX: 'do jeito mais simples',
 			SUBTEXT: `Esqueça o estresse antes de viajar. Nós cuidamos de todos os detalhes: itinerário, traslados confortáveis e guias. É a melhor forma de fazer turismo sem complicar sua vida.`,
 		},
 		WHY_WITH_HO: {

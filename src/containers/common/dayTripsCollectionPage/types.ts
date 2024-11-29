@@ -6,6 +6,7 @@ export type TDayTripsCollectionPageProps = {
 	collectionBannerMedia: any;
 	collectionsInfo: any;
 	paginationParams: any;
+	helmetFunctions: any;
 };
 
 export type TExperiencesSectionProps = {

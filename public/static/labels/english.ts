@@ -2210,9 +2210,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	DAY_TRIPS: {
 		BANNER: {
-			TITLE_PREFIX: 'Experience',
-			TITLE: '{0} to {1}',
-			TITLE_POSTFIX: 'the easy way',
 			SUBTEXT: `Skip the stress of planning. We cover every detail - curated itinerary, comfortable transfers and expert guides. It's the best way to see the sights without the hassle.`,
 		},
 		WHY_WITH_HO: {

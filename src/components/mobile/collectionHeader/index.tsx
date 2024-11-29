@@ -1,5 +1,4 @@
 import React, { useCallback, useRef } from 'react';
-import { useSelector } from 'react-redux';
 
 import { Text } from '@headout/eevee';
 import {
@@ -10,7 +9,6 @@ import {
 import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCitiesMap } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -19,8 +17,6 @@ import { collectionHeaderMobileRecipe } from './styles';
 import { TCollectionHeaderMobileProps } from './types';
 
 const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
-	const citiesMap = useSelector(state => getCitiesMap(state));
-
 	const isFirstEvent = useRef(true);
 
 	const onSlideChanged = useCallback(
@@ -55,12 +51,11 @@ const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
 	}
 
 	const {
-		collectionsInfo: { cityCode, destination, displayName },
-		collectionBannerMedia: { images },
+		collectionsInfo: { pageTitle },
+		collectionBannerMedia: { images = [] } = {},
 		items,
 	} = props;
 
-	const sourceCity = citiesMap?.[cityCode!];
 	const hasMediaForCarousel = !!(images.length > 0);
 
 	const styles = collectionHeaderMobileRecipe.raw();
@@ -69,23 +64,7 @@ const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
 		<>
 			<div className={css(styles.root)}>
 				<Text as='h1' className={css(styles.header)}>
-					{strings.DAY_TRIPS.BANNER.TITLE_PREFIX}{' '}
-					<Text
-						style={{
-							backgroundClip: 'text',
-							WebkitBackgroundClip: 'text',
-						}}
-						as='span'
-					>
-						{sourceCity?.displayName && destination?.displayName
-							? strings.formatString(
-									strings.DAY_TRIPS.BANNER.TITLE,
-									sourceCity?.displayName,
-									destination?.displayName,
-							  )
-							: displayName}{' '}
-					</Text>
-					{strings.DAY_TRIPS.BANNER.TITLE_POSTFIX}
+					{pageTitle}
 				</Text>
 				<Text as='p' className={css(styles.subtext)}>
 					{strings.DAY_TRIPS.BANNER.SUBTEXT}

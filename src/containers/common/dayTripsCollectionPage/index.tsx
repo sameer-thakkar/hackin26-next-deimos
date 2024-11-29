@@ -14,6 +14,7 @@ import { Chevron } from 'Assets/commonSvgs';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { isValidTTDParams } from 'Utils/collectionsUtils';
 import { mapStateToProps } from 'Utils/dayTripCollectionUtils';
+import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCollectionReviews,
@@ -86,7 +87,13 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);
 	const fabViewedEventTriggered = useRef(false);
 
-	const { id: collectionId, cityCode, currentCityCode, query } = props;
+	const {
+		id: collectionId,
+		cityCode,
+		currentCityCode,
+		query,
+		helmetFunctions,
+	} = props;
 
 	const { product_id, utm_source, utm_medium } = query;
 
@@ -132,7 +139,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 
 	const scrollToTop = useCallback(() => {
 		if (experiencesSectionRef.current) {
-			const scrollTopOffset = isDesktop ? 80 : 56;
+			const scrollTopOffset = 80;
 			const elementPosition =
 				experiencesSectionRef.current.getBoundingClientRect().top +
 				window.scrollY;
@@ -163,6 +170,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 
 	return (
 		<div className={styles.root}>
+			<HelmetUtilities {...helmetFunctions} />
 			<div className={styles.floatingActionButtonContainer}>
 				<Button
 					as='button'
@@ -192,35 +200,49 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 				/>
 			</div>
 
-			<Conditional if={isDesktop}>
-				<CollectionHeaderDesktop
-					{...props}
-					hasReviews={hasReviews}
-					items={getJumpLinkItems(hasReviews, isDesktop, totalServed)}
-				/>
-				<div ref={experiencesSectionRef}>
-					<ExperiencesSectionDesktop {...experiencesSectionProps} />
-				</div>
-			</Conditional>
+			<div className={styles.collectionPageContainer}>
+				<Conditional if={isDesktop}>
+					<CollectionHeaderDesktop
+						{...props}
+						hasReviews={hasReviews}
+						items={getJumpLinkItems(
+							hasReviews,
+							isDesktop,
+							totalServed,
+						)}
+					/>
+					<div ref={experiencesSectionRef}>
+						<ExperiencesSectionDesktop
+							{...experiencesSectionProps}
+						/>
+					</div>
+				</Conditional>
 
-			<Conditional if={!isDesktop}>
-				<CollectionHeaderMobile
-					{...props}
-					hasReviews={hasReviews}
-					items={getJumpLinkItems(hasReviews, isDesktop, totalServed)}
-				/>
-				<div ref={experiencesSectionRef}>
-					<ExperiencesSectionMobile {...experiencesSectionProps} />
-				</div>
-			</Conditional>
+				<Conditional if={!isDesktop}>
+					<CollectionHeaderMobile
+						{...props}
+						hasReviews={hasReviews}
+						items={getJumpLinkItems(
+							hasReviews,
+							isDesktop,
+							totalServed,
+						)}
+					/>
+					<div ref={experiencesSectionRef}>
+						<ExperiencesSectionMobile
+							{...experiencesSectionProps}
+						/>
+					</div>
+				</Conditional>
 
-			<LazyComponent>
-				<NearByDestinationsSection
-					{...props}
-					isDesktop={isDesktop}
-					subCategoryId='1143'
-				/>
-			</LazyComponent>
+				<LazyComponent>
+					<NearByDestinationsSection
+						{...props}
+						isDesktop={isDesktop}
+						subCategoryId='1143'
+					/>
+				</LazyComponent>
+			</div>
 
 			<div id='reviews-section' className={styles.reviewSectionContainer}>
 				<LazyComponent>

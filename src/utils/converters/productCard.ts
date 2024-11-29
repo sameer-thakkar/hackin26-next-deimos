@@ -14,13 +14,16 @@ const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 	const { standardDescriptors, inclusionBasedDescriptors } =
 		combinedDescriptors.reduce(
 			(acc: any, curr: any) => {
-				// special case for duration and Inclusion based descriptors
-				if (
-					curr.code === ProductDescriptor.DURATION ||
-					curr.type === 'INCLUSION_BASED'
-				) {
+				// special case for Inclusion based descriptors
+				if (curr.type === 'INCLUSION_BASED') {
 					const description = curr.description ?? '';
 					curr.displayName = description || curr.displayName;
+				} else if (curr.code === ProductDescriptor.DURATION) {
+					// special case for duration, if description has a number, use it as displayName otherwise use the original displayName
+					const description = curr.description ?? '';
+					curr.displayName = /\d/.test(description)
+						? description
+						: curr.displayName;
 				}
 
 				if (curr.type === 'STANDARD') {

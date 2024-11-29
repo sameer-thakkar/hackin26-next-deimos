@@ -421,7 +421,7 @@ CollectionsPage.getInitialProps = async ({
 				params: paginationParams,
 				cityCode,
 				lang,
-				limit: PRODUCTS_GRID_DEFAULT_COUNT,
+				limit: 9,
 			}),
 		);
 
@@ -433,7 +433,7 @@ CollectionsPage.getInitialProps = async ({
 				secondaryCityCode: paramCityCode,
 				cityCode: collectionPrimaryCityCode,
 				lang,
-				limit: 12,
+				limit: 9,
 			}),
 		);
 

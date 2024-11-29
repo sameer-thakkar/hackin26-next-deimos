@@ -6,6 +6,7 @@ export const dayTripsCollectionPageRecipe = sva({
 		'reviewSectionContainer',
 		'floatingActionButtonContainer',
 		'floatingActionButton',
+		'collectionPageContainer',
 	],
 	base: {
 		root: {
@@ -42,6 +43,12 @@ export const dayTripsCollectionPageRecipe = sva({
 				},
 				reviewSectionContainer: {
 					marginTop: 'space.40',
+				},
+			},
+			true: {
+				collectionPageContainer: {
+					maxWidth: '75rem',
+					minWidth: '63.5rem',
 				},
 			},
 		},

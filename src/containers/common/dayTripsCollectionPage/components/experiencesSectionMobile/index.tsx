@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -21,7 +27,7 @@ import {
 import { PAGE_TYPE } from 'Constants/constants';
 
 import { TExperiencesSectionProps } from '../../types';
-import { getFilteredProductIdsByTTD } from '../../utils';
+import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';
 
@@ -32,12 +38,20 @@ const CollectionProductCard = dynamic(
 		),
 );
 
+const CollectionSwipeSheet = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CollectionSwipeSheet' */ 'Components/mobile/collectionSwipeSheet'
+		),
+);
+
 const ExperiencesSection = (props: TExperiencesSectionProps) => {
 	const {
 		setShowFloatingActionButton,
 		highlightTGID,
 		hasValidHighlightedTGID,
 	} = props;
+	const [highlightTourId, setHighlightTourId] = useState<number | null>(null);
 
 	const firstContainerRef = useRef<HTMLDivElement | null>(null);
 	const secondContainerRef = useRef<HTMLDivElement | null>(null);
@@ -48,6 +62,11 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 	});
 
 	const { productIds = [], totalItems } = getFilteredProductIdsByTTD(props);
+
+	const fullWidthCardsEnabledInDesktop = canShowFullWidthCards(
+		hasValidHighlightedTGID,
+		totalItems,
+	);
 
 	const GRID_SLICE_LENGTH = productIds.length === 4 ? 4 : 3;
 
@@ -102,6 +121,10 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 		};
 	}, [handleIntersection]);
 
+	const handleProductCardInfoClick = (productId: number) => {
+		setHighlightTourId(productId);
+	};
+
 	const styles = experiencesSectionStylesRecipe();
 
 	return (
@@ -125,6 +148,11 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 						userPickPinnedCard={
 							hasValidHighlightedTGID &&
 							productId === highlightTGID
+						}
+						onInfoClick={
+							fullWidthCardsEnabledInDesktop
+								? handleProductCardInfoClick
+								: undefined
 						}
 					/>
 				))}
@@ -151,9 +179,21 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 								hasValidHighlightedTGID &&
 								productId === highlightTGID
 							}
+							onInfoClick={
+								fullWidthCardsEnabledInDesktop
+									? handleProductCardInfoClick
+									: undefined
+							}
 						/>
 					))}
 				</div>
+			</Conditional>
+
+			<Conditional if={!!highlightTourId}>
+				<CollectionSwipeSheet
+					id={highlightTourId}
+					onCloseSwipeSheet={() => setHighlightTourId(null)}
+				/>
 			</Conditional>
 		</section>
 	);
