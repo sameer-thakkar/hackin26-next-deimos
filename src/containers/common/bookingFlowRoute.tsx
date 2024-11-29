@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
@@ -10,12 +10,17 @@ import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
@@ -25,6 +30,7 @@ import {
 	getPricing,
 	getProduct,
 	getSandboxID,
+	getSelectedDate,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -37,12 +43,15 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
@@ -271,9 +280,10 @@ const BookingFlowRouteScreen = ({
 	showHopOnHopOffRevampExperiment,
 	showHoHoExperimentV2,
 	host,
+	hsid,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
-
+	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -304,6 +314,14 @@ const BookingFlowRouteScreen = ({
 	const isHOHOPaxSelection = useRef(
 		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
 	);
+
+	const { pricing, selectedDate } = useSelector(state => {
+		return {
+			hsid: getSandboxID(state),
+			pricing: getPricing(state, id) ?? {},
+			selectedDate: getSelectedDate(state, id),
+		};
+	});
 
 	useEffect(() => {
 		if (
@@ -377,6 +395,67 @@ const BookingFlowRouteScreen = ({
 	// 				: VARIANTS.CONTROL,
 	// 		});
 	// }, []);
+	const {
+		showDateLevelLikelyToSellOutBooster,
+		toursWithTopLevelLikelyToSellOut,
+		toursWithTopLevelXTicketsLeft,
+	} = useScarcityBoosters();
+
+	const scarcityBoostersProperties = useMemo(() => {
+		let scarcityBoostersProperties: Record<string, any> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			toursWithTopLevelLikelyToSellOut.length > 0
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TOURS]:
+					toursWithTopLevelLikelyToSellOut.join(', '),
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Variant Booster',
+			};
+		}
+		if (Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0) {
+			scarcityBoostersProperties = {
+				...scarcityBoostersProperties,
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TOURS]: Object.keys(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: Object.values(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER]:
+					toursWithTopLevelXTicketsLeft,
+			};
+		}
+
+		return scarcityBoostersProperties;
+	}, [
+		toursWithTopLevelXTicketsLeft,
+		showDateLevelLikelyToSellOutBooster,
+		toursWithTopLevelLikelyToSellOut,
+	]);
+
+	useEffect(() => {
+		if (
+			!hsid ||
+			hsid === HSID_DEFAULT_VALUE ||
+			!shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate })
+		)
+			return;
+
+		const variant =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				false,
+				scarcityBoostersProperties,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS;
+
+		setUsingScarcityBoosters(variant);
+	}, [hsid]);
 
 	useEffect(() => {
 		if (calculatedLocationFromQuery) {

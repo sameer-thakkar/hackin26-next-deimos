@@ -1700,6 +1700,7 @@ export const triggerSelectPageEvents = ({
 	mbName,
 	isLivePricingEnabled,
 	numberOfFilters,
+	scarcityBoostersProperties,
 }: any) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1737,6 +1738,7 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
 			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled,
+			...scarcityBoostersProperties,
 		});
 	}
 };

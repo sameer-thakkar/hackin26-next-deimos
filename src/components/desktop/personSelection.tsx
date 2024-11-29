@@ -40,6 +40,7 @@ export default class PersonSelection extends PersonSelectionBase {
 			tour,
 			product,
 			breakup,
+			showScarcityBooster,
 		} = this.props;
 
 		const { livePricingSupported } = product ?? {};
@@ -130,6 +131,7 @@ export default class PersonSelection extends PersonSelectionBase {
 						greaterThanMaxSelectionAttempted={
 							this.greaterThanMaxSelectionAttempted
 						}
+						showScarcityBooster={showScarcityBooster}
 					/>
 				);
 			},

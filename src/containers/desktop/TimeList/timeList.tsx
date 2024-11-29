@@ -14,6 +14,11 @@ import Conditional from 'Components/common/conditional';
 import TimeButton from 'Components/desktop/timeButton';
 import TimeListDropdown from 'Components/desktop/timeListDropdown';
 
+import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+	returnScarcityBoostersConfig,
+} from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -265,13 +270,65 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	};
 
 	onDropdownOpen = () => {
-		const { product, id, booking } = this.props;
-		const { selectedTourId } = booking;
+		const { product, id, booking, pricing } = this.props;
+		const { selectedTourId, selectedDate, selectedTime } = booking;
+		const {
+			showDateLevelLikelyToSellOutBooster,
+			toursWithTopLevelXTicketsLeft,
+		} = returnScarcityBoostersConfig({
+			pricing,
+			selectedDate,
+		});
+		const currentTimeslotHasLikelyToSellOutBooster =
+			doesCurrentTimeslotHaveLikelyToSellOutBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+
+		let scarcityBoostersProperties: Record<string, string> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			currentTimeslotHasLikelyToSellOutBooster
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Time Booster',
+			};
+		}
+
+		if (
+			Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0 ||
+			shouldShowTicketsRemainingBooster
+		) {
+			scarcityBoostersProperties = {
+				...scarcityBoostersProperties,
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TYPE]:
+					shouldShowTicketsRemainingBooster
+						? 'Time Booster'
+						: 'Global Booster',
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: remaining,
+			};
+		}
+
 		trackEvent({
 			eventName: 'Experience Time Dropdown Clicked',
 			'Tour Group ID': Number(id),
 			'Tour ID': selectedTourId,
 			'Flow Type': getAnalyticsFlowType(product),
+			...scarcityBoostersProperties,
 		});
 
 		this.setState({ isDropdownOpen: true });

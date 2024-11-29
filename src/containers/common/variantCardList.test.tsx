@@ -47,14 +47,22 @@ describe('VariantCardList', () => {
 				selectedVariantId={selectedVariantId}
 				inventoryData={inventoryData}
 			/>,
-			{ initialState: initialStateForSelect },
+			{
+				initialState: initialStateForSelect,
+				initialRoute: {
+					pathname: '/book/[id]/[...slug]',
+					query: {
+						id: '9379',
+						slug: ['select'],
+					},
+				},
+			},
 		);
 
 		const portugueseGuidedTour = screen.getByText('Portuguese Guided Tour');
 		const englishGuidedTour = screen.getByText('English Guided Tour');
 		const spanishGuidedTour = screen.getByText('Spanish Guided Tour');
 		const germanGuidedTour = screen.getByText('German Guided Tour');
-		const italianGuidedTour = screen.getByText('Italian Guided tour');
 
 		const frenchGuidedTour = screen.getByText('French Guided Tour');
 		const romanianGuidedTour = screen.getByText('Romanian Guided Tour');

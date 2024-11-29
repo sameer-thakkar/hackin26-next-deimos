@@ -31,6 +31,10 @@ jest.mock('../src/utils/coralogix/log', () => ({
 	initializeCoralogixRum: jest.fn(),
 }));
 
+jest.mock('Utils/experiments/experimentUtils', () => ({
+	getABTestingVariantBySandboxId: jest.fn().mockResolvedValue('CONTROL'),
+}));
+
 const MockedObserver = class {
 	readonly root: Element | null;
 

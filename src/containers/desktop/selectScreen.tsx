@@ -23,6 +23,9 @@ import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
+import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
+import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
+import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
@@ -30,8 +33,12 @@ import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
-import { trackPageLoaded } from 'Utils/analytics';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	checkNonFilterToursExist,
@@ -311,6 +318,7 @@ const SelectScreen = ({
 	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const [dateUpdated, setDateUpdated] = useState(false);
 	const [autoScrollTimeEl, toggleAutoScrollTimeEl] = useState(false);
+	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
 	const pillRef = useRef<HTMLDivElement>(null);
 	const datePickerRef = useRef<HTMLDivElement>(null);
 	const isLtt = isLttShow(host);
@@ -324,6 +332,12 @@ const SelectScreen = ({
 	} = useLiveInventorySupport({
 		tourGroupId: Number(router.query.id),
 	});
+
+	const {
+		showDateLevelLikelyToSellOutBooster,
+		toursWithTopLevelLikelyToSellOut,
+		toursWithTopLevelXTicketsLeft,
+	} = useScarcityBoosters();
 
 	const { hsid, breakup } = useSelector(state => ({
 		hsid: getSandboxID(state),
@@ -409,6 +423,43 @@ const SelectScreen = ({
 		toggleHighlightTimeSelection(false);
 	}, [selectedTime]);
 
+	const scarcityBoostersProperties = useMemo(() => {
+		let scarcityBoostersProperties: Record<string, any> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			toursWithTopLevelLikelyToSellOut.length > 0
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TOURS]:
+					toursWithTopLevelLikelyToSellOut.join(', '),
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Variant Booster',
+			};
+		}
+		if (Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0) {
+			scarcityBoostersProperties = {
+				...scarcityBoostersProperties,
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TOURS]: Object.keys(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: Object.values(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER]:
+					toursWithTopLevelXTicketsLeft,
+			};
+		}
+
+		return scarcityBoostersProperties;
+	}, [
+		toursWithTopLevelXTicketsLeft,
+		showDateLevelLikelyToSellOutBooster,
+		toursWithTopLevelLikelyToSellOut,
+	]);
+
 	useEffect(() => {
 		const { listingPrice, livePricingSupported } = product;
 		const { selectedTourId } = booking;
@@ -448,8 +499,23 @@ const SelectScreen = ({
 			id,
 			isLivePricingEnabled,
 			numberOfFilters,
+			scarcityBoostersProperties,
 		});
 	}, []);
+
+	useEffect(() => {
+		if (!hsid) return;
+		const variant =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+				scarcityBoostersProperties,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		setUsingScarcityBoosters(variant);
+	}, [hsid]);
 
 	useDidUpdateEffect(() => {
 		// Reset time selection on date change.
@@ -742,8 +808,9 @@ const SelectScreen = ({
 		selectedDate,
 		selectedTourId,
 	);
-	const isSingleDate = isSingleDateProduct(inventoryMap);
 	const hasSingleVariant = isSingleVariantProduct(product);
+	const isSingleDate = isSingleDateProduct(inventoryMap);
+
 	const firstTour = getFirstAvailableTour({ pricing, selectedDate });
 	let isMultiVariantSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
@@ -978,6 +1045,14 @@ const SelectScreen = ({
 							isLtt={isLtt}
 							closeDateChangedBanner={closeDateChangedBanner}
 						/>
+						<Conditional
+							if={
+								showDateLevelLikelyToSellOutBooster &&
+								usingScarcityBoosters
+							}
+						>
+							<DateLevelLikelyToSellOutScarcityBooster />
+						</Conditional>
 					</Conditional>
 				</Section>
 				<Conditional

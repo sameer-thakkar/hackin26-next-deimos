@@ -1,19 +1,29 @@
 import { useRef } from 'react';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
+import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import Sticky from 'Components/common/sticky';
 import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/usePromoContext';
 
 import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
+import {
 	isComboVariant,
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getSandboxID, getSelectedDate } from 'Utils/stateUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
 import { BOOKING_FLOW_TYPE, TPaymentMethod } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';
 
@@ -110,6 +120,28 @@ export const BookingItineraryCard = ({
 	const isPrivateAirportTransferFlow =
 		flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
+	const {
+		currentTimeslotHasLikelyToSellOutBooster,
+		currentTimeslotTicketsRemaining: {
+			shouldShowTicketsRemainingBooster,
+			remaining,
+			shouldShowTicketsRemainingBoosterForAnyIndividualPaxGroup,
+		},
+	} = useScarcityBoosters();
+
+	const { hsid, selectedDate } = useSelector((state: any) => ({
+		hsid: getSandboxID(state),
+		selectedDate: getSelectedDate(state, id),
+	}));
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
 	return (
 		<StickyContainer>
 			<Container ref={iternaryCardContainerRef}>
@@ -176,6 +208,21 @@ export const BookingItineraryCard = ({
 			</Container>
 			<Conditional if={!isOnSelectPage}>
 				<Cashback seatNumbers={seatNumbers} id={id} />
+			</Conditional>
+			<Conditional if={usingScarcityBoosters}>
+				<RenderOneOf
+					positionalConditions={[
+						shouldShowTicketsRemainingBooster ||
+							shouldShowTicketsRemainingBoosterForAnyIndividualPaxGroup,
+						currentTimeslotHasLikelyToSellOutBooster,
+						true,
+					]}
+					noDefault
+				>
+					<CheckoutTicketsLeftBooster ticketCount={remaining} />
+					<CheckoutLikelyToSellBooster />
+					{null}
+				</RenderOneOf>
 			</Conditional>
 		</StickyContainer>
 	);

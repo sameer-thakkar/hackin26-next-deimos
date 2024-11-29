@@ -11,13 +11,27 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceInfo from 'Components/common/priceInfo';
 import TourSchedule from 'Components/desktop/tourSchedule';
 
+import Duration from 'Assets/svg/descriptors/duration';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
-import { ClockMin } from 'Assets/svg/selectScreen';
+import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
+import { HourGlassIcon } from 'Assets/svg/scarcityBoosters';
+import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
 
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isElementInViewport } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import { moveContainer } from 'Utils/scrollUtils';
-import { getProduct } from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getSandboxID,
+	getSelectedDate,
+} from 'Utils/stateUtils';
 
 import {
 	AVAILABILITY_TYPE,
@@ -26,18 +40,25 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_DURATION_TYPE,
 	INVENTORY_TYPE,
+	SCARCITY_BOOSTER_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import LSpan from './localizedTags/localizedSpan';
+import { TimeSlotLevelBooster } from './scarcityBoosters/TimeSlotLevelBooster';
+import { VariantLevelBooster } from './scarcityBoosters/VariantLevelBooster';
 
 const TimeListWrapper = styled.div<{
 	isSelectedOption?: boolean;
 	isActive?: boolean;
 	$isExperimentalCard?: boolean;
+	$showScarcityBoostersTimeListItem?: boolean;
+	$showTimeslotLevelBooster?: boolean;
+	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -49,7 +70,7 @@ const TimeListWrapper = styled.div<{
 	cursor: pointer;
 	border-bottom: ${({ isSelectedOption }) =>
 		isSelectedOption ? 'none' : `1px solid ${colors.GREY_DS.G7}`};
-
+	overflow: hidden;
 	.time-availability {
 		display: flex;
 		flex-direction: column;
@@ -175,13 +196,24 @@ const TimeListWrapper = styled.div<{
       }
       `
 			: ''};
-	&.hovered {
-		border-radius: 0.25rem;
-	}
+	${({ $showScarcityBoostersTimeListItem }) =>
+		!$showScarcityBoostersTimeListItem &&
+		`
+		&.hovered {
+			border-radius: 0.25rem;
+		}
+	`}
+
 	&:hover {
 		&:not(.single-time-slot-mode) {
-			${({ isActive, $isExperimentalCard }) =>
-				!isActive && !$isExperimentalCard
+			${({
+				isActive,
+				$isExperimentalCard,
+				$showScarcityBoostersTimeListItem,
+			}) =>
+				!isActive &&
+				!$isExperimentalCard &&
+				!$showScarcityBoostersTimeListItem
 					? `
           background: ${colors.GREY_DS.G8}; 
           border-radius: 0.25rem;
@@ -191,9 +223,111 @@ const TimeListWrapper = styled.div<{
 		}
 	}
 
+	${({
+		$showScarcityBoostersTimeListItem,
+		$isExperimentalCard,
+		isActive,
+		$showTimeslotLevelBooster,
+	}) =>
+		$showScarcityBoostersTimeListItem &&
+		`
+		padding: 0.75rem;
+		border: 0.0625rem solid;
+		border-radius: 0.5rem;
+		position: relative;
+
+		.slot-info {
+			${$showTimeslotLevelBooster ? 'margin-bottom: 0.625rem;' : ''}
+		}
+	
+		.time-availability {
+			.time {
+				font-weight: 500;
+			}
+		}
+
+		.from-price-wrapper {
+			display: grid;
+			grid-row-gap: 0.25rem;
+
+			.discount {
+				background: ${$isExperimentalCard ? '#088943' : colors.SOOTHING_GREEN};
+				color: ${$isExperimentalCard ? colors.WHITE : colors.GREEN_3};
+				${getFontDetailsByLabel(TYPE_LABELS.MISC_BADGE_SMALL)};
+				padding: 0.125rem 0.25rem;
+				border-radius: 2px;
+				display: inline-block;
+			}
+		}
+
+		.from-price-wrapper {
+			.final-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+				${$isExperimentalCard && `color: ${colors.GREY_DS.G2};`}
+			}
+
+			.original-price {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
+			}
+		}
+
+		&.single-time-slot-mode {
+			margin-top: 0;
+			width: auto;
+		}
+
+		${
+			isActive
+				? `
+			background: ${colors.PURPS_LEVEL[10]};
+			color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
+			border-color: transparent;
+			
+			.time-availability {
+				.time,
+				.single-time-slot {
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
+				}
+			}
+			
+			.from-price-wrapper {
+				.final-price,
+				.original-price {
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
+				}
+				.discount { 
+					background:${colors.SOFT_WHITE};
+					color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
+				}
+			}
+			
+			&:not(.single-time-slot-mode) {
+				.slot-info {
+					.slot-info-text {
+						color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
+					}
+				}
+			}
+			&.single-time-slot-mode {
+				color: ${colors.PEACHY_ORANGE}
+			}
+		`
+				: `
+			border-color: ${colors.GREY['E2']};
+		`
+		};
+
+		box-sizing: border-box;
+	`}
+
 	@media (max-width: 768px) {
 		padding: 0.75rem;
 		border: 0.0625rem solid;
+
+		.slot-info {
+			${({ $showTimeslotLevelBooster }) =>
+				$showTimeslotLevelBooster ? 'margin-bottom: 0.625rem;' : ''}
+		}
 
 		.time-availability {
 			.time {
@@ -277,9 +411,58 @@ const TimeListWrapper = styled.div<{
 		box-sizing: border-box;
 		border-radius: 0.375rem;
 	}
+
+	${({ $isScarcityBoosterWithSingleTimeSlotMode }) =>
+		$isScarcityBoosterWithSingleTimeSlotMode &&
+		`
+
+		&.single-time-slot-mode {
+			padding: 1.5rem 1.5rem 0.75rem;
+			background-color: ${colors.WHITE};
+			border: solid 1px ${colors.GREY_DS.G6};
+			position: relative;
+			overflow: visible;
+
+			.time-availability {
+				.single-time-slot {
+					color: ${colors.GREY_DS.G2};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+				}
+				.time {
+					color: ${colors.GREY_DS.G2};
+					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+				}
+			}
+		}
+		
+		.variant-level-booster {
+			position: absolute;
+			top: -12px;
+			left: 1.5rem;
+		}
+
+		@media (max-width: 768px) {
+			&.single-time-slot-mode {
+				padding: 1rem;
+				padding-bottom: 0.5rem;
+
+				.time-availability {
+					.single-time-slot {
+						${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+					}
+					.time {
+						${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+					}
+				}
+			}
+		}
+	`}
 `;
 
-const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
+const TimeListStrip = styled.div<{
+	$isExperimentalFlow?: boolean;
+	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
+}>`
 	display: flex;
 	flex-direction: row;
 	align-items: center;
@@ -290,7 +473,7 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 	background-color: ${({ $isExperimentalFlow }) =>
 		$isExperimentalFlow ? colors.PURPS_LEVEL[10] : colors.FADED_PALE};
 
-	div {
+	div.single-time-slot {
 		color: ${colors.PEACHY_ORANGE};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
@@ -308,6 +491,73 @@ const TimeListStrip = styled.div<{ $isExperimentalFlow?: boolean }>`
 			margin-top: 0.0313rem;
 		}
 	}
+
+	${({ $isScarcityBoosterWithSingleTimeSlotMode }) =>
+		$isScarcityBoosterWithSingleTimeSlotMode &&
+		`
+		padding: 1.5rem 1.5rem 1.25rem;
+		background-color: ${colors.WHITE};
+		border: solid 1px ${colors.GREY_DS.G6};
+		position: relative;
+
+		.header {
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+			color: ${colors.GREY_DS.G2};
+		}
+
+		.descriptor {
+			display: flex;
+			justify-content: flex-start;
+			align-items: center;
+			margin-top: 0.5rem;
+			
+			&.duration {
+				svg {
+					margin-right: 6px;
+					margin-top: 1px;
+				}	
+			}
+
+			.descriptor-icon { 
+				margin-right: 6px;
+				margin-top: 1px;
+
+				path {
+					stroke: ${colors.GREY_DS.G3};
+				}
+			}
+			.descriptor-text {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+				color: ${colors.GREY_DS.G3};
+			}
+		}
+
+		.variant-level-booster {
+			position: absolute;
+			top: -12px;
+		}
+
+
+		@media (max-width: 768px) {
+			padding: 1rem;
+			margin-top: 0.875rem;
+			
+			.header {
+				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+				color: ${colors.GREY['22']};
+			}
+
+			.descriptor {
+				.descriptor-icon { 
+					margin-top: 2px;
+				}
+
+				.descriptor-text {
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+				}
+			}
+		}
+	`}
 `;
 
 const Time = styled.span`
@@ -385,6 +635,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	inventory?: any;
 	isExperimentalCard?: boolean;
 	isCrossSell?: boolean;
+	showScarcityBoostersTimeListItem?: boolean;
 };
 
 const TimeListItem = ({
@@ -404,8 +655,38 @@ const TimeListItem = ({
 	inventory,
 	isExperimentalCard,
 	isCrossSell = false,
+	showScarcityBoostersTimeListItem,
 }: Props) => {
 	const timeItemRef = useRef(null) as any;
+
+	const {
+		shouldShowTimeslotLevelLikelyToSelloutBooster,
+		shouldShowTimeslotLevelTicketsRemainingBooster,
+	} = useScarcityBoosters();
+
+	const showTimeslotLevelLikelyToSelloutBooster =
+		shouldShowTimeslotLevelLikelyToSelloutBooster(inventory);
+	const { shouldShowTicketsRemainingBooster, remaining } =
+		shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
+
+	const { pricing, selectedDate, hsid } = useSelector(state => {
+		return {
+			hsid: getSandboxID(state),
+			pricing: getPricing(state, tour?.productId) ?? {},
+			selectedDate: getSelectedDate(state, tour?.productId),
+		};
+	});
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+	const isScarcityBoosterWithSingleTimeSlotMode =
+		usingScarcityBoosters && singleTimeSlotMode;
 
 	useEffect(() => {
 		let timeoutId: NodeJS.Timeout | null = null;
@@ -483,21 +764,70 @@ const TimeListItem = ({
 			<TimeListStrip
 				className='timelist-strip'
 				$isExperimentalFlow={isExperimentalCard}
+				$isScarcityBoosterWithSingleTimeSlotMode={
+					isScarcityBoosterWithSingleTimeSlotMode
+				}
 			>
-				<ClockMin className='min-clock' />
-				<div className='single-time-slot'>
-					{isSharedAirportTransferFlow
-						? strings.SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME
-						: strings.VPTLI_ENTER_INFO}
-					{': '}
-					<Time>
-						{strings.formatString(
-							'{0} - {1}',
-							getHumanReadableTime(startTime),
-							getHumanReadableTime(endTime),
-						)}
-					</Time>
-				</div>
+				<Conditional if={!isScarcityBoosterWithSingleTimeSlotMode}>
+					<ClockMin className='min-clock' />
+					<div className='single-time-slot'>
+						{isSharedAirportTransferFlow
+							? strings.SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME
+							: strings.VPTLI_ENTER_INFO}
+						{': '}
+						<Time>
+							{strings.formatString(
+								'{0} - {1}',
+								getHumanReadableTime(startTime),
+								getHumanReadableTime(endTime),
+							)}
+						</Time>
+					</div>
+				</Conditional>
+				<Conditional if={isScarcityBoosterWithSingleTimeSlotMode}>
+					<Conditional if={hasSingleVariant}>
+						<VariantLevelBooster
+							boosterType={
+								shouldShowTicketsRemainingBooster
+									? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+									: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+							}
+							ticketCount={
+								shouldShowTicketsRemainingBooster
+									? remaining
+									: undefined
+							}
+							showIcon
+						/>
+					</Conditional>
+					<div className='single-time-slot'>
+						<div className='header'>
+							{isSharedAirportTransferFlow
+								? strings.SHARED_AIRPORT_TRANSFER
+										.TRAVEL_ANY_TIME
+								: strings.VPTLI_ENTER_INFO}
+						</div>
+
+						<div className='descriptor operating-hours'>
+							<ClockMin className='descriptor-icon min-clock' />
+							<span className='descriptor-text'>
+								{strings.formatString(
+									'{0} - {1}',
+									getHumanReadableTime(startTime),
+									getHumanReadableTime(endTime),
+								)}
+							</span>
+						</div>
+						<Conditional if={true}>
+							<div className='descriptor operating-hours duration'>
+								<HourGlassIcon />
+								<span className='descriptor-text'>
+									{durationText}
+								</span>
+							</div>
+						</Conditional>
+					</div>
+				</Conditional>
 			</TimeListStrip>
 		);
 	}
@@ -505,13 +835,20 @@ const TimeListItem = ({
 	if (tgid === HARRY_POTTER_CURSED_CHILD_TGID) {
 		return <HpccShowTimingsSection inventory={inventory} />;
 	}
-
 	return (
 		<TimeListWrapper
 			isActive={isActive}
 			data-active={isActive}
 			data-qa-marker='time-list-item'
 			$isExperimentalCard={isExperimentalCard}
+			$showScarcityBoostersTimeListItem={showScarcityBoostersTimeListItem}
+			$showTimeslotLevelBooster={
+				showTimeslotLevelLikelyToSelloutBooster ||
+				shouldShowTicketsRemainingBooster
+			}
+			$isScarcityBoosterWithSingleTimeSlotMode={
+				isScarcityBoosterWithSingleTimeSlotMode
+			}
 			isSelectedOption={isSelectedOption}
 			className={`${isHovered && !isActive ? 'hovered' : ''} ${
 				singleTimeSlotMode ? 'single-time-slot-mode' : ''
@@ -589,7 +926,51 @@ const TimeListItem = ({
 					/>
 				</PriceBlock>
 			</Conditional>
-			{getBooster({ inventory })}
+			<Conditional if={!usingScarcityBoosters}>
+				{getBooster({ inventory })}
+			</Conditional>
+
+			<Conditional
+				if={
+					(showTimeslotLevelLikelyToSelloutBooster ||
+						shouldShowTicketsRemainingBooster) &&
+					!isSelectedOption &&
+					usingScarcityBoosters &&
+					!isScarcityBoosterWithSingleTimeSlotMode
+				}
+			>
+				<TimeSlotLevelBooster
+					boosterType={
+						shouldShowTicketsRemainingBooster
+							? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+							: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+					}
+					ticketCount={
+						shouldShowTicketsRemainingBooster
+							? remaining
+							: undefined
+					}
+					isActive={isActive}
+				/>
+			</Conditional>
+
+			<Conditional
+				if={isScarcityBoosterWithSingleTimeSlotMode && hasSingleVariant}
+			>
+				<VariantLevelBooster
+					boosterType={
+						shouldShowTicketsRemainingBooster
+							? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+							: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+					}
+					ticketCount={
+						shouldShowTicketsRemainingBooster
+							? remaining
+							: undefined
+					}
+					showIcon
+				/>
+			</Conditional>
 		</TimeListWrapper>
 	);
 };

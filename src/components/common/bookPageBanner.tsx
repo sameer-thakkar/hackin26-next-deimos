@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import ReactMarkdown from 'react-markdown';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -9,8 +10,15 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { Info } from 'Assets/commonSvgs';
 
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { getPricing, getSandboxID, getSelectedDate } from 'Utils/stateUtils';
 
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -23,6 +31,7 @@ export const StyledBanner = styled.div<{
 	$isArabianGrandPrixProduct: boolean;
 	$isExperimentalSelectPage?: boolean;
 	containerStyles?: React.CSSProperties;
+	$showGrayBackground?: boolean;
 }>`
 	width: 100%;
 	max-width: 75rem;
@@ -64,6 +73,18 @@ export const StyledBanner = styled.div<{
 		p {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		}
+
+		${({ $showGrayBackground }) =>
+			$showGrayBackground &&
+			`
+			background: ${colors.GREY_DS.G8};
+			color: ${colors.GREY_DS.G2};
+			svg {
+				path {
+					stroke: ${colors.GREY_DS.G2};
+				}
+			}
+		`}
 	}
 
 	@media (max-width: 768px) {
@@ -166,6 +187,13 @@ const BookPageBanner = ({
 
 	const unClampText = () => setClampText(false);
 
+	const { pricing, selectedDate } = useSelector(state => {
+		return {
+			pricing: getPricing(state, id) ?? {},
+			selectedDate: getSelectedDate(state, id),
+		};
+	});
+
 	useEffect(() => {
 		const element = document.querySelector('.markdown-wrapper');
 		if (!element) return;
@@ -178,6 +206,18 @@ const BookPageBanner = ({
 		? markdown.replace(/ /g, '')?.indexOf('\n-') === -1
 		: false;
 
+	const { hsid } = useSelector((state: any) => ({
+		hsid: getSandboxID(state),
+	}));
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}
@@ -186,6 +226,7 @@ const BookPageBanner = ({
 			isSingleItem={isSingleItem}
 			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			$isExperimentalSelectPage={isExperimentalSelectPage}
+			$showGrayBackground={usingScarcityBoosters}
 			containerStyles={containerStyles}
 		>
 			<div className='markdown-container'>

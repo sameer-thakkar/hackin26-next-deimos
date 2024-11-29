@@ -3084,3 +3084,11 @@ export const DEFAULT_LANG = 'en';
 // Product Page Overlay Sections
 export const REVIEW_SECTION_HASH = 'showReviews';
 export const LOCATION_MAP_SECTION_HASH = 'showLocationMap';
+
+export const SCARCITY_BOOSTER_TYPE: Record<
+	string,
+	'xTicketsLeft' | 'likelyToSellOut'
+> = {
+	X_TICKETS_LEFT: 'xTicketsLeft',
+	LIKELY_TO_SELL_OUT: 'likelyToSellOut',
+};

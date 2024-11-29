@@ -28,6 +28,7 @@ export const TimeSelectionWrapper = styled.div<{
 export const StyledTimeListDropdown = styled.div<{
 	openUpwards?: boolean;
 	highlight?: boolean;
+	shouldShowScarcityBoosters?: boolean;
 }>`
 	padding: 0;
 	display: grid;
@@ -78,8 +79,15 @@ export const StyledTimeListDropdown = styled.div<{
 			background: ${colors.WHITE};
 			min-width: 100%;
 
+			${({ shouldShowScarcityBoosters }) =>
+				shouldShowScarcityBoosters && 'padding-bottom: 0;'};
+
 			.list {
-				padding: 0.875rem 0.25rem 0.875rem 0;
+				${({ shouldShowScarcityBoosters }) =>
+					shouldShowScarcityBoosters
+						? 'padding: 0rem 0.25rem 0rem 0;'
+						: 'padding: 0.875rem 0.25rem 0.875rem 0;'};
+
 				box-shadow: 0 0 1px rgba(0, 0, 0, 0.1),
 					0 2px 8px rgba(0, 0, 0, 0.1);
 				border: 0.5px solid rgba(250, 250, 250, 0.6);
@@ -130,8 +138,27 @@ export const StyledTimeListDropdown = styled.div<{
 					display: none;
 				}
 			}
+
 			.list-item:last-child > div {
-				border-bottom: none;
+				${({ shouldShowScarcityBoosters }) =>
+					shouldShowScarcityBoosters
+						? `
+					margin-bottom: 0.875rem;
+				`
+						: `
+					border-bottom: none;
+			`};
+			}
+
+			.list-item:first-child > div {
+				${({ shouldShowScarcityBoosters }) =>
+					shouldShowScarcityBoosters
+						? `
+					margin-top: 0.875rem;
+				`
+						: `
+					border-top: none;
+			`};
 			}
 		}
 
@@ -273,7 +300,15 @@ export const StyledTimeListDropdown = styled.div<{
 			border-bottom: 0.25rem solid ${colors.PURPS};
 		}
 	}
-
+	${({ shouldShowScarcityBoosters }) =>
+		shouldShowScarcityBoosters &&
+		`
+		.list-content {
+		    gap: 12px;
+			display: flex;
+			flex-direction: column;
+		}
+	`}
 	@media (max-width: 768px) {
 		padding-bottom: 2.5rem;
 		grid-row-gap: 0.75rem;

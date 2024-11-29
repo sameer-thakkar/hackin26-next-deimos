@@ -1,0 +1,61 @@
+import { css } from '@headout/pixie/css';
+
+import {
+	LikelyToSellOutIcon,
+	TicketsLeftIcon,
+} from 'Assets/svg/scarcityBoosters';
+
+import { strings } from 'Constants/strings';
+
+import { BoosterType } from './interface';
+
+const wrapperStyles = css({
+	display: 'flex',
+	flexDirection: 'row',
+	alignItems: 'center',
+	height: '42px',
+	paddingX: 'space.16',
+	paddingTop: 'space.6',
+	paddingBottom: 'space.16',
+	gap: 'space.6',
+	textStyle: 'Semantics/Para/Small',
+	color: 'core.candy.800',
+	background:
+		'linear-gradient(180deg, #FFF2F8 0%, rgba(255, 242, 248, 0) 100%)',
+	'& svg': {
+		marginTop: 'space.2',
+		height: '16px',
+		width: '16px',
+	},
+	position: 'absolute',
+	width: '100vw',
+	left: 0,
+});
+
+export const SwipesheetLevelBooster = ({
+	boosterType = 'likelyToSellOut',
+	ticketCount,
+}: BoosterType) => {
+	return (
+		<div className={wrapperStyles}>
+			{boosterType === 'likelyToSellOut' ? (
+				<>
+					<LikelyToSellOutIcon />
+					{
+						strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
+							.SELLING_OUT_FAST
+					}
+				</>
+			) : (
+				<>
+					<TicketsLeftIcon />
+					{strings.formatString(
+						strings.SCARCITY_BOOSTERS.TICKETS_LEFT
+							.X_TICKETS_LEFT_GET_YOURS,
+						ticketCount,
+					)}
+				</>
+			)}
+		</div>
+	);
+};

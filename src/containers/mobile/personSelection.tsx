@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,10 +15,15 @@ import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/common/notify';
 import NumberPicker from 'Components/common/numberPicker';
+import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
 import BookingPriceBreakup from 'Components/mobile/priceSummary/bookingPriceBreakup';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
+import {
+	getPaxLevelTicketsRemainingBooster,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
 import { hasSeatingChart } from 'Utils/bookingFlowUtils';
 import {
@@ -28,6 +34,7 @@ import {
 import { getBookingPriceBreakupByPaxType } from 'Utils/breakupUtils';
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
 import { getBooking, setBookingPeople } from 'Utils/crossSell/stateSelectors';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
@@ -43,6 +50,7 @@ import {
 	getHost,
 	getPricing,
 	getProduct,
+	getSelectedDate,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
@@ -51,9 +59,11 @@ import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
+	COOKIE,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -445,6 +455,7 @@ interface IPersonSelectionElementsProp {
 	hideDiscountEntities?: boolean;
 	paxValidation?: any;
 	trackOnPeopleChange?: (count?: any, type?: any) => void;
+	selectedDate?: string;
 }
 
 class PersonSelectionElements extends React.Component<IPersonSelectionElementsProp> {
@@ -594,7 +605,10 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			breakupByPaxType,
 			isLivePricingEnabled,
 			hideDiscountEntities = false,
+			inventory,
 			isCrossSell = false,
+			pricing,
+			selectedDate,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
@@ -653,6 +667,26 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 
 		const remainingText = getRemainingForPersonTypeText({
 			paxAvailability,
+			personType: type!,
+		});
+
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		const {
+			remaining,
+			shouldShowTicketsRemainingBooster,
+			hasSharedInventory,
+		} = getPaxLevelTicketsRemainingBooster({
+			inventory,
 			personType: type!,
 		});
 
@@ -720,7 +754,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 					if={
 						remainingText &&
 						remainingText !== strings.CVRB.SELL_OUT_SOON &&
-						paxAvailability.length > 1
+						paxAvailability.length > 1 &&
+						!usingScarcityBoosters
 					}
 				>
 					<RemainingPaxCount>
@@ -733,6 +768,18 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 							{remainingText}
 						</Text>
 					</RemainingPaxCount>
+				</Conditional>
+				<Conditional
+					if={
+						usingScarcityBoosters &&
+						shouldShowTicketsRemainingBooster &&
+						!hasSharedInventory
+					}
+				>
+					<PaxLevelBooster
+						ticketCount={remaining}
+						sharedInventory={false}
+					/>
 				</Conditional>
 			</div>
 		);
@@ -787,6 +834,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, String(id));
 	const booking = getBooking(state, String(id), Boolean(isCrossSell));
 	const pricing = getPricing(state, String(id));
+	const selectedDate = getSelectedDate(state, String(id));
 	const breakup = getBreakup(state);
 	const inventory = getSelectedInventory(pricing, booking);
 	const selectionMap = booking?.selectionMap ?? {};
@@ -827,6 +875,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakupByPaxType,
 		isLivePricingEnabled,
 		selectedVariantId,
+		selectedDate,
 	};
 };
 

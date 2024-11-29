@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import Router, { withRouter } from 'next/router';
+import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -24,6 +25,8 @@ import {
 } from 'Components/common/iconTextStrip';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import NewBookPageBanner from 'Components/common/newBookPageBanner';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { SwipesheetLevelBooster } from 'Components/common/scarcityBoosters/SwipesheetLevelBooster';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -31,6 +34,12 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 import { RightArrowSvg } from 'Assets/svg/product';
 
+import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+	returnScarcityBoostersConfig,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { checkIsMicroband, trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
@@ -48,6 +57,7 @@ import {
 import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -82,12 +92,13 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	COOKIE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	PROFILE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -184,6 +195,8 @@ const SelectPaxScreenWrapper = styled.div<{
 	$hasSharedInventory?: boolean;
 	$experimentalSelectScreen?: boolean;
 	$hasBooster?: any;
+	$showPaxSelectionLevelBooster?: boolean;
+	$usingScarcityBoosters?: boolean;
 }>`
 	${StyledBanner} {
 		margin: 0;
@@ -206,14 +219,24 @@ const SelectPaxScreenWrapper = styled.div<{
 				$hasSharedInventory,
 				$experimentalSelectScreen,
 				$hasBooster,
+				$usingScarcityBoosters,
+				$showPaxSelectionLevelBooster,
 			}) =>
-				$experimentalSelectScreen && !$hasBooster
+				($experimentalSelectScreen && !$hasBooster) ||
+				($usingScarcityBoosters && !$showPaxSelectionLevelBooster)
 					? 'margin-top: 0;'
 					: $hasSharedInventory
 					? 'margin-top: 1.5rem'
 					: 'margin-top: 1rem'}
 		}
 	}
+
+	${({ $showPaxSelectionLevelBooster, $usingScarcityBoosters }) =>
+		$showPaxSelectionLevelBooster &&
+		$usingScarcityBoosters &&
+		`
+			padding-top: 2.625rem;
+	`}
 `;
 
 type selectPaxScreenProps = {
@@ -335,7 +358,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	};
 
 	sendAnalyticsEvent = () => {
-		const { id, booking, product } = this.props;
+		const { id, booking, product, pricing } = this.props;
 		const { selectedDate, selectedTime, selectedTourId } = booking;
 		const isMultiVariant = hasMultipleAvailableVariants(product);
 		const flowType = isMultiVariant
@@ -344,12 +367,51 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		const isInFullPage = this.props.showInFullPage;
 
+		const {
+			showDateLevelLikelyToSellOutBooster,
+			toursWithTopLevelLikelyToSellOut,
+		} = returnScarcityBoostersConfig({ pricing, selectedDate });
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+		const inventory = getSelectedInventory(pricing, booking);
+
+		let scarcityBoostersProperties: Record<string, string> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			toursWithTopLevelLikelyToSellOut.length > 0
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Time Booster',
+			};
+		}
+		if (shouldShowTicketsRemainingBooster) {
+			scarcityBoostersProperties[ANALYTICS_PROPERTIES.TICKETS_LEFT] =
+				remaining;
+			scarcityBoostersProperties[
+				ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TYPE
+			] =
+				inventory?.paxAvailability?.length <= 1
+					? 'Global Booster'
+					: 'Pax Booster';
+		}
+
 		if (!isInFullPage)
 			trackMwebDrawer({
 				isOpen: true,
 				type: MWEB_DRAWER_TYPES.PAX_DRAWER,
 				flowType: getAnalyticsFlowType(product),
 				tgid: id,
+				...scarcityBoostersProperties,
 			});
 
 		trackEvent({
@@ -377,7 +439,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			shouldShowRemainingAvailabilityText = true,
 		} = this.props;
 
-		const { instantCheckout } = booking;
+		const { instantCheckout, selectedDate, selectedTime } = booking;
 
 		const stage = getCurrentBookingStage(location);
 
@@ -401,6 +463,38 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			getSharedRemainingAvailabilityText(paxAvailability);
 		const hasSharedInventory = paxAvailability?.length <= 1;
 
+		const showPaxSelectionLevelBooster =
+			doesCurrentTimeslotHaveLikelyToSellOutBooster({
+				pricing,
+				selectedDate,
+				selectedTourId: String(selectedTourId),
+				selectedTime,
+			});
+
+		const { shouldShowTicketsRemainingBooster } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId: String(selectedTourId),
+				selectedTime,
+			});
+
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		const showPaxSelectionLevelTicketsRemainingBooster =
+			shouldShowTicketsRemainingBooster &&
+			usingScarcityBoosters &&
+			inventory?.paxAvailability?.length === 1;
+
 		return (
 			<>
 				<SelectPaxScreenWrapper
@@ -417,6 +511,15 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 								availability => availability.remaining > 20,
 							)) &&
 						shouldShowRemainingAvailabilityText
+					}
+					$showPaxSelectionLevelBooster={
+						showPaxSelectionLevelBooster ||
+						showPaxSelectionLevelTicketsRemainingBooster
+					}
+					$usingScarcityBoosters={
+						usingScarcityBoosters &&
+						(showPaxSelectionLevelBooster ||
+							showPaxSelectionLevelTicketsRemainingBooster)
 					}
 				>
 					<Conditional if={instantCheckout}>
@@ -439,7 +542,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							</CustomHeader>
 						</>
 					</Conditional>
-
 					<Conditional
 						if={isInFullPage && !booking?.isExperimentalFlow}
 					>
@@ -453,7 +555,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 								: strings.CP_SELECT_NUMBER_OF_TIX}
 						</PaxSelectionHeading>
 					</Conditional>
-
 					<Conditional
 						if={!!paxSelectionInfo && !booking?.isExperimentalFlow}
 					>
@@ -465,14 +566,14 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							}
 						/>
 					</Conditional>
-
 					<Conditional
 						if={
 							remainingText &&
 							(hasSharedInventory ||
 								(paxAvailability as PaxAvailability[]).every(
 									availability => availability.remaining > 20,
-								))
+								)) &&
+							!usingScarcityBoosters
 						}
 					>
 						<RemainingPaxCount
@@ -509,6 +610,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	render() {
 		const {
 			id,
+			pricing,
 			params: { lang, couponCode },
 			selectedDate,
 			selectedTourId,
@@ -606,6 +708,36 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						: VARIANTS.CONTROL,
 			});
 		};
+		const showPaxSelectionLevelBooster =
+			doesCurrentTimeslotHaveLikelyToSellOutBooster({
+				pricing,
+				selectedDate,
+				selectedTourId: String(selectedTourId),
+				selectedTime,
+			});
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId: String(selectedTourId),
+				selectedTime,
+			});
+		const inventory = getSelectedInventory(pricing, booking);
+
+		const showPaxSelectionLevelTicketsRemainingBooster =
+			shouldShowTicketsRemainingBooster &&
+			inventory?.paxAvailability?.length === 1;
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
 		return (
 			<>
@@ -636,7 +768,33 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 									: 0.5
 							}
 							showCloseButton={!isOpenDated}
+							headerStyles={
+								(showPaxSelectionLevelBooster ||
+									showPaxSelectionLevelTicketsRemainingBooster) &&
+								usingScarcityBoosters
+									? { marginBottom: 0 }
+									: undefined
+							}
 						>
+							<Conditional if={usingScarcityBoosters}>
+								<RenderOneOf
+									positionalConditions={[
+										showPaxSelectionLevelTicketsRemainingBooster,
+										showPaxSelectionLevelBooster,
+									]}
+									noDefault
+								>
+									<SwipesheetLevelBooster
+										boosterType='xTicketsLeft'
+										ticketCount={remaining}
+									/>
+									<SwipesheetLevelBooster
+										boosterType='likelyToSellOut'
+										ticketCount={undefined}
+									/>
+								</RenderOneOf>
+							</Conditional>
+
 							{this.renderContents()}
 						</SlideUpPopup>
 					)}

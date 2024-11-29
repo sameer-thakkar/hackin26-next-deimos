@@ -2181,4 +2181,18 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	USER_CURRENCY_PAYABLE: 'Você pagará {0}',
 	BEST_SEATS: 'Os melhores assentos vizinhos neste setor',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Estas datas estão quase esgotadas, reserve já!',
+			SELLING_OUT_FAST: 'Quase esgotando',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Estes ingressos estão quase esgotando!',
+			CONFIRM_YOUR_TICKETS: 'Confirme seus ingressos antes que acabem',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Only {0} tickets left—get yours before they’re gone!',
+			X_TICKETS_LEFT: 'Apenas {0} restantes',
+		},
+	},
 };

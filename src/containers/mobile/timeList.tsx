@@ -34,8 +34,15 @@ const TimeListWrapper = styled.div`
 	width: 100%;
 `;
 
-const TimeListContainer = styled.div`
+const TimeListContainer = styled.div<{
+	$showTimeSwipesheetLevelBooster?: boolean;
+}>`
 	padding-bottom: 3.875rem;
+
+	${({ $showTimeSwipesheetLevelBooster }) =>
+		$showTimeSwipesheetLevelBooster &&
+		`
+	padding-top: 3.375rem;`}
 `;
 
 type VerticalTimeListProps = {
@@ -45,6 +52,7 @@ type VerticalTimeListProps = {
 	isSeatmapFlow?: boolean;
 	scrollIntoView?: boolean;
 	disableDefaultSelection?: boolean;
+	showTimeSwipesheetLevelBooster?: boolean;
 	shouldAutoScroll?: boolean;
 	tourId?: any;
 };
@@ -56,6 +64,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	scrollIntoView,
 	changeBookingStage,
 	isSeatmapFlow,
+	showTimeSwipesheetLevelBooster,
 }) => {
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -277,7 +286,11 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	}
 
 	return (
-		<TimeListContainer ref={containerRef} className='time-list'>
+		<TimeListContainer
+			ref={containerRef}
+			className='time-list'
+			$showTimeSwipesheetLevelBooster={showTimeSwipesheetLevelBooster}
+		>
 			<TimeListWrapper>{getTimeSlotHTML()}</TimeListWrapper>
 		</TimeListContainer>
 	);

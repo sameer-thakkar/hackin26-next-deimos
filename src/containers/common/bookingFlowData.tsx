@@ -13,6 +13,11 @@ import CustomHeader from 'Components/mobile/customHeader';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
+import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+	returnScarcityBoostersConfig,
+} from 'Hooks/useScarcityBoosters';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
@@ -308,6 +313,42 @@ class BookingFlowData extends Component<
 					? getAvailableToursCount(inventoryData, date)
 					: null;
 
+			const {
+				showDateLevelLikelyToSellOutBooster,
+				toursWithTopLevelLikelyToSellOut,
+				toursWithTopLevelXTicketsLeft,
+			} = returnScarcityBoostersConfig({ pricing, selectedDate: date });
+
+			let scarcityBoostersProperties: Record<string, any> = {};
+
+			if (
+				showDateLevelLikelyToSellOutBooster ||
+				toursWithTopLevelLikelyToSellOut.length > 0
+			) {
+				scarcityBoostersProperties = {
+					[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TOURS]:
+						toursWithTopLevelLikelyToSellOut.join(', '),
+					[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+						showDateLevelLikelyToSellOutBooster
+							? 'Global Booster'
+							: 'Variant Booster',
+				};
+			}
+
+			if (Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0) {
+				scarcityBoostersProperties = {
+					...scarcityBoostersProperties,
+					[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TOURS]:
+						Object.keys(toursWithTopLevelXTicketsLeft ?? {}).join(
+							', ',
+						),
+					[ANALYTICS_PROPERTIES.TICKETS_LEFT]: Object.values(
+						toursWithTopLevelXTicketsLeft ?? {},
+					).join(', '),
+					[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER]:
+						toursWithTopLevelXTicketsLeft,
+				};
+			}
 			trackDateSelected({
 				tgid: id,
 				isDefaultDate,
@@ -317,6 +358,7 @@ class BookingFlowData extends Component<
 				tourId,
 				hasDiscount,
 				availableToursCount,
+				...scarcityBoostersProperties,
 			});
 		}
 		if (time && time !== FLEXIBLE_START_TIME && time !== prevTime) {
@@ -338,6 +380,58 @@ class BookingFlowData extends Component<
 					}),
 				});
 			} else {
+				const {
+					showDateLevelLikelyToSellOutBooster,
+					toursWithTopLevelXTicketsLeft,
+				} = returnScarcityBoostersConfig({
+					pricing,
+					selectedDate: date,
+				});
+				const currentTimeslotHasLikelyToSellOutBooster =
+					doesCurrentTimeslotHaveLikelyToSellOutBooster({
+						pricing,
+						selectedDate: date,
+						selectedTourId: tourId,
+						selectedTime: time,
+					});
+
+				const { shouldShowTicketsRemainingBooster, remaining } =
+					doesCurrentTimeslotHaveTicketsRemainingBooster({
+						pricing,
+						selectedDate: date,
+						selectedTourId: tourId,
+						selectedTime: time,
+					});
+
+				let scarcityBoostersProperties: Record<string, string> = {};
+
+				if (
+					showDateLevelLikelyToSellOutBooster ||
+					currentTimeslotHasLikelyToSellOutBooster
+				) {
+					scarcityBoostersProperties = {
+						[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+							showDateLevelLikelyToSellOutBooster
+								? 'Global Booster'
+								: 'Time Booster',
+					};
+				}
+
+				if (
+					Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length >
+						0 ||
+					shouldShowTicketsRemainingBooster
+				) {
+					scarcityBoostersProperties = {
+						...scarcityBoostersProperties,
+						[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TYPE]:
+							shouldShowTicketsRemainingBooster
+								? 'Time Booster'
+								: 'Global Booster',
+						[ANALYTICS_PROPERTIES.TICKETS_LEFT]: remaining,
+					};
+				}
+
 				trackEvent({
 					eventName: 'Experience Time Selected',
 					[ANALYTICS_PROPERTIES.TGID]: Number(id),
@@ -353,6 +447,7 @@ class BookingFlowData extends Component<
 						timeZone,
 					}),
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+					...scarcityBoostersProperties,
 				});
 			}
 		}
@@ -412,6 +507,41 @@ class BookingFlowData extends Component<
 			);
 
 			if (!updatePaxCount) return;
+
+			const currentTimeslotHasLikelyToSellOutBooster =
+				doesCurrentTimeslotHaveLikelyToSellOutBooster({
+					pricing,
+					selectedDate: date,
+					selectedTourId: tourId,
+					selectedTime: time,
+				});
+
+			const { shouldShowTicketsRemainingBooster, remaining } =
+				doesCurrentTimeslotHaveTicketsRemainingBooster({
+					pricing,
+					selectedDate: date,
+					selectedTourId: tourId,
+					selectedTime: time,
+				});
+			const inventory = getSelectedInventory(pricing, booking);
+			const scarcityBoostersProperties: Record<string, string | number> =
+				{};
+			if (currentTimeslotHasLikelyToSellOutBooster) {
+				scarcityBoostersProperties[
+					ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE
+				] = 'Global Booster';
+			}
+			if (shouldShowTicketsRemainingBooster) {
+				scarcityBoostersProperties[ANALYTICS_PROPERTIES.TICKETS_LEFT] =
+					remaining;
+				scarcityBoostersProperties[
+					ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TYPE
+				] =
+					inventory?.paxAvailability?.length <= 1
+						? 'Global Booster'
+						: 'Pax Booster';
+			}
+
 			trackEvent({
 				eventName: 'Experience Pax Updated',
 				[ANALYTICS_PROPERTIES.TGID]: Number(id),
@@ -419,6 +549,7 @@ class BookingFlowData extends Component<
 				[ANALYTICS_PROPERTIES.IS_GROUP]: !!groupSize,
 				[ANALYTICS_PROPERTIES.PAX_TYPE]: updatedPaxType,
 				[ANALYTICS_PROPERTIES.PAX_COUNT]: updatePaxCount,
+				...scarcityBoostersProperties,
 			});
 		}
 	};

@@ -8,6 +8,8 @@ import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import { GooglePayButtonWrapper } from 'Components/common/googlePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
+import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 import { Navbar } from 'Components/mobile/bookingItineraryCard/components/navbar';
@@ -16,12 +18,21 @@ import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDet
 import { useBackButtonSwipeSheet } from 'Hooks/useBackAddressableSheet';
 import { useHasScrolled } from 'Hooks/useHasScrolled';
 import useOnScreen from 'Hooks/useOnScreen';
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getBookingTgids } from 'Utils/stateUtils';
+import {
+	getBookingTgids,
+	getPricing,
+	getSandboxID,
+	getSelectedDate,
+} from 'Utils/stateUtils';
 
 import { COOKIE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -210,6 +221,30 @@ export const BookingItineraryCard = ({
 		[imageUrl],
 	);
 
+	const {
+		currentTimeslotHasLikelyToSellOutBooster,
+		currentTimeslotTicketsRemaining: {
+			shouldShowTicketsRemainingBooster,
+			remaining,
+		},
+	} = useScarcityBoosters();
+
+	const { pricing, selectedDate, hsid } = useSelector(state => {
+		return {
+			hsid: getSandboxID(state),
+			pricing: getPricing(state, id) ?? {},
+			selectedDate: getSelectedDate(state, id),
+		};
+	});
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
 	return (
 		<>
 			<Navbar
@@ -287,6 +322,20 @@ export const BookingItineraryCard = ({
 						{paymentButton}
 					</ButtonContainer>
 				</FixedContainer>
+			</Conditional>
+			<Conditional if={usingScarcityBoosters}>
+				<RenderOneOf
+					positionalConditions={[
+						shouldShowTicketsRemainingBooster,
+						currentTimeslotHasLikelyToSellOutBooster,
+						true,
+					]}
+					nodefault
+				>
+					<CheckoutTicketsLeftBooster ticketCount={remaining} />
+					<CheckoutLikelyToSellBooster />
+					{null}
+				</RenderOneOf>
 			</Conditional>
 		</>
 	);

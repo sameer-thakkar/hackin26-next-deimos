@@ -7,6 +7,10 @@ import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPayme
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
 import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+} from 'Hooks/useScarcityBoosters';
+import {
 	sendVariableToDataLayer,
 	trackEvent,
 	trackPageView,
@@ -365,6 +369,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			product,
 			supportedPaymentMethods,
 			numberOfBookingTGIDs = 0,
+			pricing,
+			booking,
 		} = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed } = this.state;
@@ -373,6 +379,43 @@ export class ProductMainCheckout extends Component<Props, State> {
 			supportedPaymentMethods,
 			paymentMethod,
 		});
+
+		const { selectedDate, selectedTime, selectedTourId } = booking;
+		const currentTimeslotHasLikelyToSellOutBooster =
+			doesCurrentTimeslotHaveLikelyToSellOutBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+		const inventory = getSelectedInventory(pricing, booking);
+
+		const scarcityBoostersProperties: Record<string, string | number> = {};
+		if (currentTimeslotHasLikelyToSellOutBooster) {
+			scarcityBoostersProperties[
+				ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE
+			] = 'Global Booster';
+		}
+
+		if (shouldShowTicketsRemainingBooster) {
+			scarcityBoostersProperties[ANALYTICS_PROPERTIES.TICKETS_LEFT] =
+				remaining;
+			scarcityBoostersProperties[
+				ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TYPE
+			] =
+				inventory?.paxAvailability?.length <= 1
+					? 'Global Booster'
+					: 'Pax Booster';
+		}
+
 		trackEvent({
 			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
@@ -386,6 +429,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
 				paymentMethodInfo?.paymentGateway,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
+			...scarcityBoostersProperties,
 		});
 	};
 
@@ -735,13 +779,40 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	sendCheckoutStartedEvent = () => {
-		const { booking, citiesMap, product, breakup } = this.props;
+		const { booking, citiesMap, product, breakup, pricing } = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(breakup);
 		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
 		const paxCount = getTotalGuestCount(booking);
 		const paxTypeCount = getTotalGuestTypeCount(booking);
+		const selectedTourId = booking?.selectedTourId;
+
+		const currentTimeslotHasLikelyToSellOutBooster =
+			doesCurrentTimeslotHaveLikelyToSellOutBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
+				selectedDate,
+				selectedTourId,
+				selectedTime,
+			});
+
+		const scarcityBoostersProperties = {
+			'Booster Type': currentTimeslotHasLikelyToSellOutBooster
+				? 'Likely To Sell Out'
+				: 'Tickets Remaining',
+			...(shouldShowTicketsRemainingBooster && {
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: remaining,
+			}),
+		};
+
 		trackEvent({
 			eventName: 'Checkout Started',
 			'Tour Group ID': id,
@@ -759,6 +830,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
 			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxTypeCount,
+			...((currentTimeslotHasLikelyToSellOutBooster ||
+				shouldShowTicketsRemainingBooster) &&
+				scarcityBoostersProperties),
 		});
 	};
 

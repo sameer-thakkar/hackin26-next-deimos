@@ -2226,4 +2226,19 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
 	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Estas fechas están casi agotadas, reserva ya.',
+			SELLING_OUT_FAST: 'Se agota rápido',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Estas entradas se agotan rápido',
+			CONFIRM_YOUR_TICKETS:
+				'Confirma tus entradas antes de que se agoten',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Solo quedan {0} entradas, reserva antes de que se agoten.',
+			X_TICKETS_LEFT: 'Quedan {0} entradas',
+		},
+	},
 };

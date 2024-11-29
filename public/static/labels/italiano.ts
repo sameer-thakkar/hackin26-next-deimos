@@ -2175,4 +2175,18 @@ export const IT = {
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'I biglietti per queste date stanno finendo. Corri!',
+			SELLING_OUT_FAST: 'In rapido esaurimento',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Questi biglietti vanno a ruba!',
+			CONFIRM_YOUR_TICKETS: 'Conferma i biglietti prima che finiscano',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Restano solo {0} biglietti. Fai in fretta!',
+			X_TICKETS_LEFT: '{0} biglietti rimasti',
+		},
+	},
 };

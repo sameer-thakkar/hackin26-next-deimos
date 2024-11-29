@@ -23,6 +23,7 @@ type Props = {
 		maxPax: number;
 	}) => void;
 	cardIndex: number;
+	showScarcityBooster?: boolean;
 };
 
 export default class PersonNumberPicker extends React.Component<Props> {

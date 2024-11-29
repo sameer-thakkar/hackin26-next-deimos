@@ -1,15 +1,26 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import cookie from 'nookies';
 
+import Conditional from 'Components/common/conditional';
+import RenderOneOf from 'Components/common/renderOneOf';
+import { SwipesheetLevelBooster } from 'Components/common/scarcityBoosters/SwipesheetLevelBooster';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
+import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+	returnScarcityBoostersConfig,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
 	hasSingleTimeSlot,
 } from 'Utils/bookingFlowUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	getBooking,
 	getDomainConfig,
@@ -22,8 +33,10 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	COOKIE,
 	MWEB_DRAWER_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import TimeList from './timeList';
@@ -48,13 +61,34 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			booking: { selectedDate, selectedTourId },
 			params: { lang },
 			product,
+			pricing,
 		} = this.props;
+
+		const {
+			showDateLevelLikelyToSellOutBooster,
+			toursWithTopLevelLikelyToSellOut,
+		} = returnScarcityBoostersConfig({ pricing, selectedDate });
+
+		let scarcityBoostersProperties: Record<string, string> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			toursWithTopLevelLikelyToSellOut.length > 0
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Time Booster',
+			};
+		}
 
 		trackMwebDrawer({
 			isOpen: true,
 			type: MWEB_DRAWER_TYPES.TIME_DRAWER,
 			flowType: getAnalyticsFlowType(product),
 			tgid: id,
+			...scarcityBoostersProperties,
 		});
 		if (!selectedDate || !selectedTourId) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
@@ -102,15 +136,50 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			product,
 			pricing,
 			selectedDate,
+			selectedTime,
 		} = this.props;
 
+		const isSingleTimeSlot = hasSingleTimeSlot(
+			pricing?.inventoryMap,
+			selectedDate,
+			selectedTourId,
+		);
 		const showCustomHeightForSharedTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER &&
-			hasSingleTimeSlot(
-				pricing?.inventoryMap,
+			isSingleTimeSlot;
+
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		const {
+			toursWithTopLevelLikelyToSellOut,
+			showDateLevelLikelyToSellOutBooster,
+		} = returnScarcityBoostersConfig({ pricing, selectedDate });
+
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			doesCurrentTimeslotHaveTicketsRemainingBooster({
+				pricing,
 				selectedDate,
-				selectedTourId,
-			);
+				selectedTourId: selectedTourId?.toString() ?? '',
+				selectedTime,
+			});
+
+		const showTimeSwipesheetLevelBooster =
+			toursWithTopLevelLikelyToSellOut.includes(
+				selectedTourId?.toString?.() ?? '',
+			) ||
+			showDateLevelLikelyToSellOutBooster ||
+			(shouldShowTicketsRemainingBooster &&
+				isSingleTimeSlot &&
+				usingScarcityBoosters);
 
 		return (
 			<div className='p-lr-20 p-b-20'>
@@ -127,8 +196,42 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 							: strings.SINGLE_TIME
 					}
 					onClose={this.onTimeListClose}
+					headerStyles={
+						showTimeSwipesheetLevelBooster && usingScarcityBoosters
+							? { marginBottom: 0 }
+							: undefined
+					}
 				>
-					<TimeList id={id} tourId={selectedTourId} />
+					<Conditional if={usingScarcityBoosters}>
+						<RenderOneOf
+							positionalConditions={[
+								shouldShowTicketsRemainingBooster &&
+									isSingleTimeSlot,
+								toursWithTopLevelLikelyToSellOut.includes(
+									selectedTourId?.toString?.() ?? '',
+								) || showDateLevelLikelyToSellOutBooster,
+							]}
+							noDefault
+						>
+							<SwipesheetLevelBooster
+								boosterType='xTicketsLeft'
+								ticketCount={remaining}
+							/>
+							<SwipesheetLevelBooster
+								boosterType='likelyToSellOut'
+								ticketCount={undefined}
+							/>
+						</RenderOneOf>
+					</Conditional>
+
+					<TimeList
+						id={id}
+						tourId={selectedTourId}
+						showTimeSwipesheetLevelBooster={
+							showTimeSwipesheetLevelBooster &&
+							usingScarcityBoosters
+						}
+					/>
 				</SlideUpPopup>
 			</div>
 		);

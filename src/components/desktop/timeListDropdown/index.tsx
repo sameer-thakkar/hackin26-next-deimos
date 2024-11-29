@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import { useSelect } from 'downshift';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
@@ -8,6 +8,7 @@ import TimeListItem from 'Components/common/timeListItem';
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import { shouldTriggerScarcityBoosterExperiment } from 'Hooks/useScarcityBoosters';
 import {
 	getFlexiTours,
 	getInventoryType,
@@ -15,16 +16,23 @@ import {
 	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getPricing,
+	getProduct,
+	getSandboxID,
+} from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { StyledPlaceholder, StyledTimeListDropdown } from './style';
@@ -57,6 +65,17 @@ const TimeListDropdown = ({
 	openUpwards,
 }: TProps) => {
 	const { selectedTime, selectedTourId, selectedDate } = booking;
+	const { hsid } = useSelector((state: any) => ({
+		hsid: getSandboxID(state),
+	}));
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
 	const timeInventoryMap = getTimeInvMap(
 		product,
@@ -154,6 +173,7 @@ const TimeListDropdown = ({
 			<StyledTimeListDropdown
 				highlight={highlight}
 				openUpwards={openUpwards}
+				shouldShowScarcityBoosters={usingScarcityBoosters}
 			>
 				<div className='core-dropdown' style={{ padding: 0 }}>
 					<StyledPlaceholder
@@ -254,6 +274,9 @@ const TimeListDropdown = ({
 													tour={tour}
 													openCloseTime={
 														openCloseTime
+													}
+													showScarcityBoostersTimeListItem={
+														usingScarcityBoosters
 													}
 												/>
 											</li>

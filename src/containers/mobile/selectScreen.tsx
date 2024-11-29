@@ -21,6 +21,7 @@ import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
+import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -28,6 +29,12 @@ import { Info } from 'Assets/commonSvgs';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
+import {
+	doesCurrentTimeslotHaveLikelyToSellOutBooster,
+	doesCurrentTimeslotHaveTicketsRemainingBooster,
+	returnScarcityBoostersConfig,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
@@ -45,6 +52,7 @@ import {
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getCartExperimentVariant } from 'Utils/crossSell/baseUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
@@ -85,6 +93,7 @@ import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	COOKIE,
 	HSID_DEFAULT_VALUE,
 	INVENTORY_STATUS,
 	MWEB_DRAWER_TYPES,
@@ -234,6 +243,7 @@ class SelectScreen extends React.Component<
 		showTicketSwipeSheet: false,
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
+		scarcityBoostersProperties: {},
 	};
 
 	componentDidMount() {
@@ -244,6 +254,14 @@ class SelectScreen extends React.Component<
 		if (couponCode) this.setState({ showPromoBanner: true });
 		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
+
+		const { selectedDate } = this.props;
+
+		const {
+			showDateLevelLikelyToSellOutBooster,
+			toursWithTopLevelLikelyToSellOut,
+			toursWithTopLevelXTicketsLeft,
+		} = returnScarcityBoostersConfig({ pricing, selectedDate });
 
 		const mbName =
 			domainConfig.name === 'Headout' ? null : domainConfig.name;
@@ -260,6 +278,40 @@ class SelectScreen extends React.Component<
 			priorityFilterType &&
 			getPropertyTypeToPropertyValueMap(product)?.[priorityFilterType]
 				.length;
+
+		let scarcityBoostersProperties: Record<string, any> = {};
+
+		if (
+			showDateLevelLikelyToSellOutBooster ||
+			toursWithTopLevelLikelyToSellOut.length > 0
+		) {
+			scarcityBoostersProperties = {
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TOURS]:
+					toursWithTopLevelLikelyToSellOut.join(', '),
+				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+					showDateLevelLikelyToSellOutBooster
+						? 'Global Booster'
+						: 'Variant Booster',
+			};
+		}
+		if (Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0) {
+			scarcityBoostersProperties = {
+				...scarcityBoostersProperties,
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TOURS]: Object.keys(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: Object.values(
+					toursWithTopLevelXTicketsLeft ?? {},
+				).join(', '),
+				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER]:
+					toursWithTopLevelXTicketsLeft,
+			};
+		}
+
+		this.setState({
+			scarcityBoostersProperties,
+		});
+
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -270,6 +322,7 @@ class SelectScreen extends React.Component<
 			mbName,
 			isLivePricingEnabled,
 			numberOfFilters,
+			scarcityBoostersProperties,
 		});
 	}
 
@@ -809,6 +862,7 @@ class SelectScreen extends React.Component<
 			showLoader,
 			isNextAvailableDateClick,
 			showTicketSwipeSheet,
+			scarcityBoostersProperties,
 		} = this.state;
 
 		const {
@@ -831,9 +885,10 @@ class SelectScreen extends React.Component<
 			showFilters,
 			priorityFilterType,
 			booking: { filterValue },
+			hsid,
 		} = this.props;
 
-		const { selectedDate, selectedTourId } = this.props;
+		const { selectedDate, selectedTourId, selectedTime } = this.props;
 
 		if (!pricing && isPriceFetchInProgress) {
 			return <PageLoader />;
@@ -853,12 +908,30 @@ class SelectScreen extends React.Component<
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const currencyCode = product?.listingPrice?.currencyCode;
+
+		const usingScarcityBoosters =
+			hsid &&
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		const { showDateLevelLikelyToSellOutBooster } =
+			returnScarcityBoostersConfig({ pricing, selectedDate });
+
+		const isScarcityBoosterWithSingleTimeSlotMode =
+			usingScarcityBoosters && isSingleTime;
+
 		const isGuidedTour = isGuidedTourFlow(product);
 		let showTimeSelection =
 			hasSingleVariant ||
 			(isSingleTime && selectedDate && selectedTourId && !isOpenDated);
 		if (showFilters && isGuidedTour && !filterValue)
 			showTimeSelection = false;
+		if (isScarcityBoosterWithSingleTimeSlotMode) showTimeSelection = true;
+
 		const showVariantCardsSelectionSection =
 			!showFilters ||
 			(!isGuidedTourFlow(product) &&
@@ -876,9 +949,18 @@ class SelectScreen extends React.Component<
 						onClickCloseBanner={this.closePromoBanner}
 					/>
 				</Conditional>
-				{hasBookPageInstructions && (
-					<BookPageBanner markdown={bookPageInstructions} />
-				)}
+
+				<Conditional
+					if={
+						hasSingleVariant ||
+						(!showDateLevelLikelyToSellOutBooster &&
+							usingScarcityBoosters)
+					}
+				>
+					{hasBookPageInstructions && (
+						<BookPageBanner markdown={bookPageInstructions} />
+					)}
+				</Conditional>
 
 				<Conditional if={!isOpenDated}>
 					<Section>
@@ -926,6 +1008,14 @@ class SelectScreen extends React.Component<
 						) : (
 							<SingleDateBlock id={id} />
 						)}
+						<Conditional
+							if={
+								showDateLevelLikelyToSellOutBooster &&
+								usingScarcityBoosters
+							}
+						>
+							<DateLevelLikelyToSellOutScarcityBooster />
+						</Conditional>
 					</Section>
 				</Conditional>
 				<Conditional if={showFilters}>
@@ -1036,7 +1126,9 @@ class SelectScreen extends React.Component<
 				>
 					{this.showBottomBar(
 						!((hasSingleVariant && !showFilters) || isSingleTime) ||
-							showTicketSwipeSheet,
+							showTicketSwipeSheet ||
+							(!isScarcityBoosterWithSingleTimeSlotMode &&
+								!showTimeSelection),
 					)}
 				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (

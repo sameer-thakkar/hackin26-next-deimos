@@ -2286,4 +2286,20 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
 	BEST_SEATS: 'The best adjacent seats in this section',
 	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
+
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'These dates are almost sold out - book soon!',
+			SELLING_OUT_FAST: 'Selling out fast',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'These tickets are selling out fast!',
+			CONFIRM_YOUR_TICKETS:
+				'Confirm your tickets before they are sold out',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Only {0} tickets left—get yours before they’re gone!',
+			X_TICKETS_LEFT: '{0} tickets left',
+		},
+	},
 };

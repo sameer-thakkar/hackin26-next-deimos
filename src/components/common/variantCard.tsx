@@ -14,6 +14,10 @@ import PriceBlock from 'Components/common/priceBlock';
 import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 
 import useOnScreen from 'Hooks/useOnScreen';
+import {
+	shouldTriggerScarcityBoosterExperiment,
+	useScarcityBoosters,
+} from 'Hooks/useScarcityBoosters';
 import useWindowSize from 'Hooks/useWindowSize';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -23,18 +27,27 @@ import {
 	getSelectedInventoryDiscount,
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
-import { getPricing, getProduct, getSelectedVariantId } from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getSandboxID,
+	getSelectedDate,
+	getSelectedVariantId,
+} from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { VariantLevelBooster } from './scarcityBoosters/VariantLevelBooster';
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
 export const StyledVariantCardWrapper = styled.div<{ hideBody: boolean }>`
@@ -112,6 +125,11 @@ export const CardHead = styled.div<{ hideBody: boolean }>`
 	grid-row-gap: 1rem;
 	flex-grow: ${({ hideBody }) => hideBody && 1};
 	height: 100%;
+
+	.variant-level-booster {
+		position: absolute;
+		top: -12px;
+	}
 `;
 
 const PriceCTAWrapper = styled.div`
@@ -200,17 +218,39 @@ const VariantCard = ({
 
 	const isOnScreen = useOnScreen({ ref: tourItemRef });
 
-	const { selectedVariantId, pricing, product } = useSelector(state => {
+	const {
+		showDateLevelLikelyToSellOutBooster,
+		toursWithTopLevelLikelyToSellOut,
+		toursWithTopLevelXTicketsLeft,
+		currentTimeslotHasLikelyToSellOutBooster,
+		currentTimeslotTicketsRemaining: {
+			shouldShowTicketsRemainingBooster,
+			remaining,
+			tourId: currentTimeslotTourId,
+		},
+	} = useScarcityBoosters();
+
+	const { selectedVariantId, pricing, product, hsid } = useSelector(state => {
 		const selectedVariantId = getSelectedVariantId(state, id);
 		const pricing = getPricing(state, id);
 		const product = getProduct(state, id);
+		const hsid = getSandboxID(state);
 
 		return {
 			selectedVariantId,
 			pricing,
 			product,
+			hsid,
 		};
 	});
+
+	const usingScarcityBoosters =
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+			hsid,
+			true,
+		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
 	const isSelected = selectedVariantId === variantId;
 
@@ -296,6 +336,35 @@ const VariantCard = ({
 				return 'Fixed Time';
 			};
 			const tourFilter = getAdditionalProperty(tour, filterType)?.[0];
+
+			let scarcityBoostersProperties: Record<string, string | number> =
+				{};
+
+			if (
+				toursWithTopLevelLikelyToSellOut.length > 0 ||
+				showDateLevelLikelyToSellOutBooster
+			) {
+				scarcityBoostersProperties = {
+					[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
+						showDateLevelLikelyToSellOutBooster
+							? 'Global Booster'
+							: 'Variant Booster',
+				};
+			}
+			if (toursWithTopLevelXTicketsLeft[tourId]) {
+				scarcityBoostersProperties = {
+					...scarcityBoostersProperties,
+					[ANALYTICS_PROPERTIES.BOOSTER_LABEL]: 'Tickets Remaining',
+					[ANALYTICS_PROPERTIES.TICKETS_LEFT]:
+						toursWithTopLevelXTicketsLeft[tourId],
+				};
+			} else if (toursWithTopLevelLikelyToSellOut.includes(tourId)) {
+				scarcityBoostersProperties = {
+					...scarcityBoostersProperties,
+					[ANALYTICS_PROPERTIES.BOOSTER_LABEL]: 'Likely To Sell Out',
+				};
+			}
+
 			trackEvent({
 				eventName: 'Variant Card Clicked',
 				[ANALYTICS_PROPERTIES.TID]: tourId,
@@ -305,6 +374,7 @@ const VariantCard = ({
 				'Tour Entry Time': getEntryTimeType(),
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
+				...scarcityBoostersProperties,
 			});
 		}
 	};
@@ -368,6 +438,11 @@ const VariantCard = ({
 		}
 	}, [showClosestAvailable, closestAvailable, inventory]);
 
+	const hasSingleTimeslotScarcityBooster =
+		(toursWithTopLevelLikelyToSellOut?.find?.(id => id === tourId) ||
+			toursWithTopLevelXTicketsLeft[tourId]) &&
+		isSingleTime;
+
 	return (
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
@@ -377,6 +452,36 @@ const VariantCard = ({
 			}`}
 		>
 			<CardHead hideBody={hideVariantDetails}>
+				<Conditional
+					if={
+						((!showDateLevelLikelyToSellOutBooster &&
+							toursWithTopLevelLikelyToSellOut.includes(
+								tourId,
+							)) ||
+							toursWithTopLevelXTicketsLeft[tourId] ||
+							(tourId === currentTimeslotTourId &&
+								shouldShowTicketsRemainingBooster) ||
+							hasSingleTimeslotScarcityBooster) &&
+						usingScarcityBoosters
+					}
+				>
+					<VariantLevelBooster
+						boosterType={
+							(shouldShowTicketsRemainingBooster &&
+								currentTimeslotTourId === tourId) ||
+							toursWithTopLevelXTicketsLeft[tourId]
+								? 'xTicketsLeft'
+								: 'likelyToSellOut'
+						}
+						ticketCount={
+							shouldShowTicketsRemainingBooster &&
+							currentTimeslotTourId === tourId
+								? remaining
+								: toursWithTopLevelXTicketsLeft[tourId] ?? 0
+						}
+					/>
+				</Conditional>
+
 				<TextBlock
 					as='h3'
 					className='block'

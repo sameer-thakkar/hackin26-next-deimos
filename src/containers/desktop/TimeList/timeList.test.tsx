@@ -27,6 +27,13 @@ describe('TimeList', () => {
 			/>,
 			{
 				initialState: initialStateForSelectMultiDate,
+				initialRoute: {
+					pathname: '/book/[id]/[...slug]',
+					query: {
+						id: '9379',
+						slug: ['select'],
+					},
+				},
 			},
 		);
 		expect(

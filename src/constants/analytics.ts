@@ -200,6 +200,13 @@ export const ANALYTICS_PROPERTIES = {
 	PRICE: 'Price',
 	LINK_TYPE: 'Link Type',
 	IS_SESSION_RECORDED: 'Is Session Recorded',
+	SCARCITY_BOOSTER_TYPE: 'Scarcity Booster Type',
+	TICKETS_LEFT_BOOSTER_TOURS: 'Tickets Left Booster Tours',
+	SCARCITY_BOOSTER_TOURS: 'Scarcity Booster Tours',
+	TICKETS_LEFT: 'Tickets Left',
+	BOOSTER_LABEL: 'Booster Label',
+	TICKETS_LEFT_BOOSTER_TYPE: 'Tickets Left Booster Type',
+	TICKETS_LEFT_BOOSTER: 'Tickets Left Booster',
 };
 
 export const ANALYTICS_EVENTS = {

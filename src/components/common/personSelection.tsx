@@ -14,6 +14,7 @@ type Props = {
 	breakup: any;
 	paxAvailability: PaxAvailability[];
 	tour: Record<string, any>;
+	showScarcityBooster?: boolean;
 };
 
 export default class PersonSelection extends React.Component<Props> {

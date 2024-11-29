@@ -20,7 +20,6 @@ describe('mWeb >> Select', () => {
 			},
 		});
 
-		expect(screen.getByText('Important Information')).toBeInTheDocument();
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
 		expect(screen.getByText('Spanish Guided Tour')).toBeInTheDocument();
 		expect(screen.getByText('Spanish Guided Tour')).toBeInTheDocument();

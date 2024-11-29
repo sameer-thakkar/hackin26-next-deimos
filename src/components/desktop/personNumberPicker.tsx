@@ -1,4 +1,5 @@
 import React from 'react';
+import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -10,13 +11,21 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Conditional from 'Components/common/conditional';
 import NumberPicker from 'Components/common/numberPicker';
 import PersonNumberPickerBase from 'Components/common/personNumberPicker';
+import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
+import {
+	getPaxLevelTicketsRemainingBooster,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { isBroadwayShow } from 'Utils/bookingUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import { getRemainingForPersonTypeText } from 'Utils/pricingUtils';
 
+import { COOKIE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -142,6 +151,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			personType,
 			greaterThanMaxSelectionAttempted,
 			cardIndex,
+			showScarcityBooster,
 		} = this.props;
 
 		const totalPrice = isPriceFromBreakup
@@ -155,6 +165,26 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 			paxAvailability,
 			personType: personType!,
 		});
+
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS && showScarcityBooster;
+
+		const {
+			remaining,
+			shouldShowTicketsRemainingBooster,
+			hasSharedInventory,
+		} = getPaxLevelTicketsRemainingBooster({
+			inventory: { paxAvailability },
+			personType: personType!,
+		});
+
 		return (
 			<Container justify='between' tailwind='mb-3 w-full'>
 				<ContainerItem width='1/2'>
@@ -176,7 +206,8 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 									remainingText &&
 									remainingText !==
 										strings.CVRB.SELL_OUT_SOON &&
-									paxAvailability.length > 1
+									paxAvailability.length > 1 &&
+									!usingScarcityBoosters
 								}
 							>
 								<RemainingPaxCount>
@@ -204,6 +235,20 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 								{profileText}
 							</Text>
 						</ContainerItem>
+						<Conditional
+							if={
+								usingScarcityBoosters &&
+								shouldShowTicketsRemainingBooster &&
+								!hasSharedInventory
+							}
+						>
+							<ContainerItem tailwind='mt-1'>
+								<PaxLevelBooster
+									ticketCount={remaining}
+									sharedInventory={false}
+								/>
+							</ContainerItem>
+						</Conditional>
 					</Container>
 				</ContainerItem>
 

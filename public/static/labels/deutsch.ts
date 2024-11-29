@@ -2192,4 +2192,19 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Diese Tickets sind fast ausverkauft – jetzt buchen!',
+			SELLING_OUT_FAST: 'Fast ausverkauft',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Diese Tickets sind fast ausverkauft!',
+			CONFIRM_YOUR_TICKETS:
+				'Bestätigen Sie Ihre Tickets, bevor sie ausverkauft sind',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Nur noch {0} Tickets übrig – jetzt buchen!',
+			X_TICKETS_LEFT: '{0} Tickets übrig',
+		},
+	},
 };

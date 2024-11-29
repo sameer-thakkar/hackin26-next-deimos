@@ -1,5 +1,6 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderWithEnv } from 'Tests/helper';
 
 import BookPageBanner from './bookPageBanner';
 
@@ -16,7 +17,9 @@ describe('BookPageBanner', () => {
 			configurable: true,
 			value: 10,
 		});
-		render(<BookPageBanner markdown={markdown} shouldClampText={true} />);
+		renderWithEnv(
+			<BookPageBanner markdown={markdown} shouldClampText={true} />,
+		);
 
 		expect(screen.getByText('Important Information')).toBeInTheDocument();
 		expect(
@@ -34,7 +37,7 @@ describe('BookPageBanner', () => {
 	});
 
 	it('should successfully render the component without heading', () => {
-		render(
+		renderWithEnv(
 			<BookPageBanner
 				markdown={markdown}
 				shouldClampText={false}
@@ -57,7 +60,9 @@ describe('BookPageBanner', () => {
 		const markdown =
 			'- All guests must pass through **airport-style security**. _During high season and/or peak hours, the wait time at the security check may be up to 30 mins_';
 
-		const { container } = render(<BookPageBanner markdown={markdown} />);
+		const { container } = renderWithEnv(
+			<BookPageBanner markdown={markdown} />,
+		);
 
 		const markDownContainer = container.querySelector('.markdown-wrapper');
 		expect(markDownContainer?.querySelector('strong')?.textContent).toBe(

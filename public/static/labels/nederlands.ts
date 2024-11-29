@@ -2169,4 +2169,19 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Snel uitverkocht, dus haast je en boek!',
+			SELLING_OUT_FAST: 'Snel uitverkocht',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Deze tickets zijn snel uitverkocht!',
+			CONFIRM_YOUR_TICKETS:
+				'Bevestig je tickets voordat ze uitverkocht zijn',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Nog maar {0} tickets beschikbaar: Boek je ticket voor ze uitverkocht zijn!',
+			X_TICKETS_LEFT: '{0} tickets beschikbaar',
+		},
+	},
 };

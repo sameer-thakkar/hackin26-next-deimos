@@ -1,6 +1,7 @@
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
+import cookie from 'nookies';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
 import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
@@ -35,6 +36,8 @@ import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPayme
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
+import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
+import { VariantLevelBooster } from 'Components/common/scarcityBoosters/VariantLevelBooster';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
@@ -44,6 +47,10 @@ import ImageModal from 'Components/desktop/imageModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
 
+import {
+	getPaxLevelTicketsRemainingBooster,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import {
 	identifyGuestUser,
 	sendVariableToDataLayer,
@@ -115,6 +122,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
+	COOKIE,
 	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
@@ -817,12 +825,20 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (this.isCombo) return null;
 		if (this.shouldSkipPaxSelection()) return null;
 		if (profileType === PROFILE_TYPE.PER_PERSON) {
+			const { pricing, booking } = this.props;
+			const { selectedDate } = booking ?? {};
+
+			const showScarcityBooster = shouldTriggerScarcityBoosterExperiment({
+				pricing,
+				selectedDate,
+			});
 			return (
 				<Container tailwind='mt-5'>
 					<PersonSelection
 						{...personSelectionProps}
 						tourGroupId={this.props.product?.id}
 						onPersonSelectionChange={this.onPersonSelectionChange}
+						showScarcityBooster={showScarcityBooster}
 					/>
 				</Container>
 			);
@@ -891,8 +907,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			checkoutMetadata,
 			booking,
 			product,
+			pricing,
 		} = this.props;
-		const { selectedTourId } = booking;
+		const { selectedTourId, selectedDate } = booking;
 		const seatsInfoContent = this.renderSeatsInfo();
 		const paxSelectionInfo = getPaxSelectionDataByTourId({
 			checkoutMetadata,
@@ -906,6 +923,28 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			this.isCombo
 		)
 			return null;
+
+		const inventory = getSelectedInventory(pricing, booking);
+
+		const cookies = cookie.get();
+		const hsid = cookies[COOKIE.SANDBOX_ID];
+
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+
+		const {
+			shouldShowTicketsRemainingBooster,
+			hasSharedInventory,
+			remaining,
+		} = getPaxLevelTicketsRemainingBooster({
+			inventory,
+			personType: null,
+		});
 
 		return (
 			<>
@@ -921,7 +960,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					{strings.GUESTS}
 				</Text>
 
-				<Container tailwind='mt-1'>{seatsInfoContent}</Container>
+				<Conditional if={!usingScarcityBoosters}>
+					<Container tailwind='mt-1'>{seatsInfoContent}</Container>
+				</Conditional>
+
+				<Conditional
+					if={
+						usingScarcityBoosters &&
+						shouldShowTicketsRemainingBooster
+					}
+				>
+					<Container tailwind='mt-1'>
+						<PaxLevelBooster
+							ticketCount={remaining}
+							sharedInventory={hasSharedInventory}
+						/>
+					</Container>
+				</Conditional>
 
 				<Conditional if={!!paxSelectionInfo}>
 					<BookPageBanner
