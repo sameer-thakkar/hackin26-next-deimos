@@ -4,6 +4,7 @@ import { fetchProductListByTag } from 'Thunks/productList';
 import { changePage } from 'Actions/page';
 
 import {
+	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
 	HEADOUT_PICKS_EXPERIENCES,
@@ -85,6 +86,7 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 				params: `sort-type=${GLOBAL_HEADOUT_PICKS_TAG}`,
 				lang: ownProps.params.lang,
 				tag: GLOBAL_HEADOUT_PICKS_TAG,
+				limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
 			}),
 		);
 	},

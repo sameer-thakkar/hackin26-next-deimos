@@ -104,7 +104,7 @@ HomePage.getInitialProps = async ({
 				lang,
 				req,
 				tag: GLOBAL_HEADOUT_PICKS_TAG,
-				limit: PRODUCT_LIST_LIMIT.DEFAULT,
+				limit: COLLECTIONS_LIMIT.GLOBAL_HOMEPAGE,
 			}),
 		),
 	]);
