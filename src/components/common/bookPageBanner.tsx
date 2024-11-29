@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -186,11 +187,13 @@ const BookPageBanner = ({
 	const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 	const unClampText = () => setClampText(false);
+	const { query } = useRouter();
+	const { id: tgid } = query;
 
 	const { pricing, selectedDate } = useSelector(state => {
 		return {
-			pricing: getPricing(state, id) ?? {},
-			selectedDate: getSelectedDate(state, id),
+			pricing: getPricing(state, tgid) ?? {},
+			selectedDate: getSelectedDate(state, tgid),
 		};
 	});
 
@@ -210,14 +213,16 @@ const BookPageBanner = ({
 		hsid: getSandboxID(state),
 	}));
 
-	const usingScarcityBoosters =
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
-
+	const usingScarcityBoosters = useMemo(
+		() =>
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate }),
+		[hsid, pricing, selectedDate],
+	);
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}

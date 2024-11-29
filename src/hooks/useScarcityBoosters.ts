@@ -153,12 +153,13 @@ export const returnScarcityBoostersConfig = ({
 		: false;
 
 	return {
-		showDateLevelLikelyToSellOutBooster:
-			allToursHaveAtleastOneLikelyToSellOutSlot &&
-			!(
-				hasSingleVariantSingleTimeSlot &&
-				defaultInventory?.boosters?.likelyToSellout
-			),
+		showDateLevelLikelyToSellOutBooster: pricing
+			? allToursHaveAtleastOneLikelyToSellOutSlot &&
+			  !(
+					hasSingleVariantSingleTimeSlot &&
+					defaultInventory?.boosters?.likelyToSellout
+			  )
+			: false,
 		toursWithTopLevelLikelyToSellOut,
 		toursWithTopLevelXTicketsLeft,
 	};
@@ -289,11 +290,14 @@ export const shouldTriggerScarcityBoosterExperiment = ({
 		const anySlotHasTicketsRemaining = Object.keys(
 			inventoryForCurrentDate,
 		).some(tourId => {
-			const { shouldShowTicketsRemainingBooster } =
-				shouldShowTimeslotLevelTicketsRemainingBooster({
-					inventory: inventoryForCurrentDate[tourId]?.[0],
-				});
-			return shouldShowTicketsRemainingBooster;
+			const hasBooster = inventoryForCurrentDate[tourId]?.some(
+				(inventory: any) =>
+					shouldShowTimeslotLevelTicketsRemainingBooster({
+						inventory,
+					})?.shouldShowTicketsRemainingBooster,
+			);
+
+			return hasBooster;
 		});
 
 		// We show date level booster if all tours have atleast one likely to sell out slot
