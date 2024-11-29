@@ -356,13 +356,12 @@ const SelectScreen = ({
 			showFilters
 		)
 			return false;
-		return (
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-				hsid,
-				true,
-			) === VARIANTS.TREATMENT
-		);
+		return false;
+		// getABTestingVariantBySandboxId(
+		// 	EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+		// 	hsid,
+		// 	true,
+		// ) === VARIANTS.TREATMENT
 	}, [hsid, showFilters]);
 
 	const [isPaxOnSelectAvailable, toggleShowPaxSelect] = useState(

@@ -800,12 +800,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
 					product?.primarySubCategory?.id,
 				);
-			const isTreatment =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-					hsid,
-					true,
-				) === VARIANTS.TREATMENT;
+			const isTreatment = false;
+			// getABTestingVariantBySandboxId(
+			// 	EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
+			// 	hsid,
+			// 	true,
+			// ) === VARIANTS.TREATMENT;
 			const isSvgFlow = product?.flowType === BOOKING_FLOW_TYPE.SVG;
 
 			return !isGuidedTour && !isSvgFlow && !isLangFilters && isTreatment;

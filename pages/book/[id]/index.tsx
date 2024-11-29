@@ -640,14 +640,15 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				showRevampExperiment = false;
 			}
 		} else {
-			showRevampExperiment =
-				hsid && hsid !== HSID_DEFAULT_VALUE
-					? getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.SELECT_REVAMP,
-							hsid,
-							true,
-					  ) === VARIANTS.TREATMENT
-					: false;
+			showRevampExperiment = false;
+			// Disabling the experiment rsolution for testing
+			// hsid && hsid !== HSID_DEFAULT_VALUE
+			// 	? getABTestingVariantBySandboxId(
+			// 			EXPERIMENT_NAMES.SELECT_REVAMP,
+			// 			hsid,
+			// 			true,
+			// 	  ) === VARIANTS.TREATMENT
+			// 	: false;
 		}
 	}
 

@@ -289,13 +289,11 @@ export const shouldTriggerScarcityBoosterExperiment = ({
 		const anySlotHasTicketsRemaining = Object.keys(
 			inventoryForCurrentDate,
 		).some(tourId => {
-			if (inventoryForCurrentDate[tourId]?.length === 1) {
-				const { shouldShowTicketsRemainingBooster } =
-					shouldShowTimeslotLevelTicketsRemainingBooster({
-						inventory: inventoryForCurrentDate[tourId]?.[0],
-					});
-				return shouldShowTicketsRemainingBooster;
-			}
+			const { shouldShowTicketsRemainingBooster } =
+				shouldShowTimeslotLevelTicketsRemainingBooster({
+					inventory: inventoryForCurrentDate[tourId]?.[0],
+				});
+			return shouldShowTicketsRemainingBooster;
 		});
 
 		// We show date level booster if all tours have atleast one likely to sell out slot
