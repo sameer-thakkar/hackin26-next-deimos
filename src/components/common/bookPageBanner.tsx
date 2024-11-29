@@ -17,7 +17,12 @@ import {
 } from 'Hooks/useScarcityBoosters';
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getPricing, getSandboxID, getSelectedDate } from 'Utils/stateUtils';
+import {
+	getPriceFetchingStatus,
+	getPricing,
+	getSandboxID,
+	getSelectedDate,
+} from 'Utils/stateUtils';
 
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -190,12 +195,15 @@ const BookPageBanner = ({
 	const { query } = useRouter();
 	const { id: tgid } = query;
 
-	const { pricing, selectedDate } = useSelector(state => {
-		return {
-			pricing: getPricing(state, tgid) ?? {},
-			selectedDate: getSelectedDate(state, tgid),
-		};
-	});
+	const { pricing, selectedDate, isPriceFetchInProgress } = useSelector(
+		state => {
+			return {
+				pricing: getPricing(state, tgid) ?? {},
+				selectedDate: getSelectedDate(state, tgid),
+				isPriceFetchInProgress: getPriceFetchingStatus(state, tgid),
+			};
+		},
+	);
 
 	useEffect(() => {
 		const element = document.querySelector('.markdown-wrapper');
@@ -219,10 +227,10 @@ const BookPageBanner = ({
 				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
 				hsid,
 				true,
-			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate }),
-		[hsid, pricing, selectedDate],
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS,
+		[hsid],
 	);
+
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}

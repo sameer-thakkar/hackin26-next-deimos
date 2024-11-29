@@ -7,6 +7,7 @@ import {
 } from 'Utils/pricingUtils';
 import { getFirstAvailableTour } from 'Utils/productUtils';
 import {
+	getPriceFetchingStatus,
 	getPricing,
 	getSelectedDate,
 	getSelectedTime,
@@ -23,11 +24,13 @@ export const useScarcityBoosters = () => {
 	const {
 		selectedDate,
 		selectedTime,
-		selectedVariantId,
+
 		pricing,
 		selectedTourId,
+		isPriceFetchInProgress,
 	} = useSelector(state => {
 		const pricing = getPricing(state, id);
+		const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 		const selectedDate = getSelectedDate(state, String(id));
 		const selectedVariantId = getSelectedVariantId(state, id);
 		const selectedTourId = getSelectedTourId(state, id);
@@ -38,6 +41,7 @@ export const useScarcityBoosters = () => {
 			pricing,
 			selectedVariantId,
 			selectedTourId,
+			isPriceFetchInProgress,
 		};
 	});
 
@@ -76,7 +80,8 @@ export const useScarcityBoosters = () => {
 		});
 
 	return {
-		showDateLevelLikelyToSellOutBooster,
+		showDateLevelLikelyToSellOutBooster:
+			showDateLevelLikelyToSellOutBooster && !isPriceFetchInProgress,
 		toursWithTopLevelLikelyToSellOut,
 		toursWithTopLevelXTicketsLeft,
 		shouldShowTimeslotLevelLikelyToSelloutBooster,
