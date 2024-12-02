@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
 import CategoriesAndSubCategories from 'Components/common/categoriesAndSubCategories';
@@ -14,7 +14,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import {
-	ICategoriesAndSubCategories,
 	IThingsToDoSectionProps,
 	TCategoriesAndSubCategoriesMap,
 	TStarredCategoriesAndSubCategoriesList,
@@ -33,86 +32,75 @@ const ThingsToDoSection = ({
 	const ref = useRef<HTMLDivElement>(null);
 	const isOnScreen = useOnScreen({ ref });
 	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
-	const [
-		starredCategoriesAndSubCategoriesList,
-		setStarredCategoriesAndSubCategoriesList,
-	] = useState<TStarredCategoriesAndSubCategoriesList>([]);
-	const [categoriesAndSubCategoriesMap, setCategoriesAndSubCategoriesMap] =
-		useState<TCategoriesAndSubCategoriesMap>(
-			new Map<number, ICategoriesAndSubCategories>(),
-		);
 	const showStarredCategories = Boolean(
-		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
-		isOnExperiencePage && starredCategoriesInfo.length,
+		isOnExperiencePage && starredCategoriesInfo?.length,
 	);
 
-	useEffect(() => {
-		let entitiesInfo = [...categoriesAndSubCategoriesInfo];
-
-		if (categoryId) {
-			entitiesInfo = entitiesInfo.filter(entity =>
+	// Transform the data immediately instead of in useEffect
+	const filteredEntities = categoryId
+		? categoriesAndSubCategoriesInfo.filter(entity =>
 				entity.isCategory
 					? entity.id !== categoryId
 					: entity.categoryId !== categoryId,
-			);
-		}
+		  )
+		: categoriesAndSubCategoriesInfo;
 
-		if (!entitiesInfo.length) return;
+	const categoriesAndSubCategoriesMap = useMemo(() => {
+		if (!filteredEntities.length) return new Map();
 
-		const catAndSubCatMap: TCategoriesAndSubCategoriesMap = new Map<
-			number,
-			ICategoriesAndSubCategories
-		>();
+		const catAndSubCatMap: TCategoriesAndSubCategoriesMap = new Map();
 
-		entitiesInfo.forEach(category => {
+		filteredEntities.forEach(category => {
 			const { id, isCategory, categoryId } = category;
 			if (isCategory) {
 				catAndSubCatMap.set(+id, {
 					entityDetails: category,
-					// @ts-expect-error TS(2322): Type 'false | never[]' is not assignable to type '... Remove this comment to see the full error message
-					subCategories:
-						(!isOnExperiencePage || !showStarredCategories) && [],
+					subCategories: [],
 				});
 			} else {
-				if (showStarredCategories)
+				if (showStarredCategories) {
 					catAndSubCatMap.set(+id, {
 						entityDetails: category,
 					});
-				else
-					catAndSubCatMap
-						.get(categoryId!)
-						?.subCategories?.push(category);
+				} else {
+					const parentCategory = catAndSubCatMap.get(categoryId!);
+					if (parentCategory?.subCategories) {
+						parentCategory.subCategories.push(category);
+					}
+				}
 			}
 		});
 
-		setCategoriesAndSubCategoriesMap(catAndSubCatMap);
+		return catAndSubCatMap;
+	}, [filteredEntities, showStarredCategories]);
 
-		if (isOnExperiencePage) {
-			const starredCatAndSubcatList: TStarredCategoriesAndSubCategoriesList =
-				[];
+	const starredCategoriesAndSubCategoriesList = useMemo(() => {
+		if (!isOnExperiencePage || !starredCategoriesInfo) return [];
 
-			starredCategoriesInfo?.forEach(({ id, rank }) => {
-				const entityData = catAndSubCatMap.get(id);
-				// If category/subcategory doesn't have any active product
-				if (!entityData) return;
+		return starredCategoriesInfo
+			.map(({ id, rank }) => {
+				const entityData = categoriesAndSubCategoriesMap.get(id);
+				if (!entityData) return null;
 
-				const { entityDetails } = entityData;
-				starredCatAndSubcatList.push({
-					entityDetails,
+				return {
+					entityDetails: entityData.entityDetails,
 					rank,
-				});
-			});
+				};
+			})
+			.filter(Boolean) as TStarredCategoriesAndSubCategoriesList;
+	}, [
+		isOnExperiencePage,
+		starredCategoriesInfo,
+		categoriesAndSubCategoriesMap,
+	]);
 
-			setStarredCategoriesAndSubCategoriesList(starredCatAndSubcatList);
-		}
-	}, []);
-
+	// Track viewed event
 	useEffect(() => {
 		if (
 			!isViewedEventTracked &&
 			isOnScreen &&
-			(starredCategoriesAndSubCategoriesList ||
-				categoriesAndSubCategoriesMap)
+			(starredCategoriesAndSubCategoriesList.length ||
+				categoriesAndSubCategoriesMap.size)
 		) {
 			trackEvent({ eventName: ANALYTICS_EVENTS.BROWSE_BY_THEMES.VIEWED });
 			setIsViewedEventTracked(true);
@@ -121,6 +109,7 @@ const ThingsToDoSection = ({
 		isOnScreen,
 		categoriesAndSubCategoriesMap,
 		starredCategoriesAndSubCategoriesList,
+		isViewedEventTracked,
 	]);
 
 	const trackThemeSelected = ({

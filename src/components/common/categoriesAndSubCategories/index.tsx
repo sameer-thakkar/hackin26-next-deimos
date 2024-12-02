@@ -2,6 +2,7 @@ import React, {
 	forwardRef,
 	MouseEventHandler,
 	useEffect,
+	useMemo,
 	useState,
 } from 'react';
 import dynamic from 'next/dynamic';
@@ -41,11 +42,15 @@ const CategoriesAndSubCategories = forwardRef<
 		{ categoriesAndSubcategories, className, city, isMobile, trackClick },
 		ref,
 	) => {
-		const [activeCategory, setActiveCategory] = useState(0);
-
-		useEffect(() => {
-			setActiveCategory(Array.from(categoriesAndSubcategories.keys())[0]);
-		}, [categoriesAndSubcategories]);
+		const initialCategory = useMemo(
+			() => Array.from(categoriesAndSubcategories.keys())[0],
+			[categoriesAndSubcategories],
+		);
+		const categoryAndSubcategoryArray = useMemo(
+			() => Array.from(categoriesAndSubcategories.values()),
+			[categoriesAndSubcategories],
+		);
+		const [activeCategory, setActiveCategory] = useState(initialCategory);
 
 		const trackClickCategory = (name: string) => {
 			trackEvent({
@@ -59,50 +64,51 @@ const CategoriesAndSubCategories = forwardRef<
 		};
 
 		const getCategoryTabs = (): React.ReactNode[] => {
-			const catAndSubcatArray = Array.from(
-				categoriesAndSubcategories.values(),
-			);
-			const lastIndex = catAndSubcatArray.length - 1;
-			return catAndSubcatArray.map(({ entityDetails }, index) => {
-				const { id, actualName, heading, name } = entityDetails;
-				const svgUrl = getCategoryIconUrl({
-					entityId: id,
-					isCategory: true,
-				});
-				const onClick: MouseEventHandler<HTMLLIElement> = () => {
-					trackClickCategory(actualName as string);
-					changeActiveCategory(+id);
-				};
-				const title = city ? heading : name;
+			const lastIndex = categoryAndSubcategoryArray.length - 1;
+			return categoryAndSubcategoryArray.map(
+				({ entityDetails }, index) => {
+					const { id, actualName, heading, name } = entityDetails;
+					const svgUrl = getCategoryIconUrl({
+						entityId: id,
+						isCategory: true,
+					});
+					const onClick: MouseEventHandler<HTMLLIElement> = () => {
+						trackClickCategory(actualName as string);
+						changeActiveCategory(+id);
+					};
+					const title = city ? heading : name;
 
-				return (
-					<Tab
-						$isActive={activeCategory === id}
-						onClick={onClick}
-						role='tab'
-						aria-selected={activeCategory === id ? 'true' : 'false'}
-						key={id}
-						$isLast={index === lastIndex}
-						$isFirst={index === 0}
-						className={classNames({
-							'first-cat-tab': index === 0,
-						})}
-					>
-						<TabContentContainer>
-							<CategorySubCategoryIcon
-								isActive={activeCategory === id}
-								svgUrl={svgUrl}
-								isCategory
-								name={title!}
-							/>
-							<span className='categoryText'>{title}</span>
-							<Conditional if={activeCategory === id}>
-								<TabHighlight />
-							</Conditional>
-						</TabContentContainer>
-					</Tab>
-				);
-			});
+					return (
+						<Tab
+							$isActive={activeCategory === id}
+							onClick={onClick}
+							role='tab'
+							aria-selected={
+								activeCategory === id ? 'true' : 'false'
+							}
+							key={id}
+							$isLast={index === lastIndex}
+							$isFirst={index === 0}
+							className={classNames({
+								'first-cat-tab': index === 0,
+							})}
+						>
+							<TabContentContainer>
+								<CategorySubCategoryIcon
+									isActive={activeCategory === id}
+									svgUrl={svgUrl}
+									isCategory
+									name={title!}
+								/>
+								<span className='categoryText'>{title}</span>
+								<Conditional if={activeCategory === id}>
+									<TabHighlight />
+								</Conditional>
+							</TabContentContainer>
+						</Tab>
+					);
+				},
+			);
 		};
 
 		if (!categoriesAndSubcategories.size || !activeCategory) return null;
