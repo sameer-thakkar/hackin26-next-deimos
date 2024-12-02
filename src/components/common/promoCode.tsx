@@ -443,6 +443,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 				size='large'
 				heavy={true}
 				aria-label='Click to show promo code'
+				data-qa-market='promo-code-text'
 			/>
 		</PromoCodeContent>
 	);
