@@ -383,10 +383,8 @@ const BroadwaySelectPage = ({
 		(svgData: string) => {
 			const filteredTourIds: string[] = [];
 			sortedSlotsProps.forEach((tourItem: any) => {
-				const { showTour } = tourItem;
 				const isAvailable = isTourAvailableAtFilteredTime(tourItem);
-				if (isAvailable && showTour)
-					filteredTourIds.push(String(tourItem.tour.id));
+				if (isAvailable) filteredTourIds.push(String(tourItem.tour.id));
 			});
 			return filterAndRemovePolygons(svgData, filteredTourIds) as string;
 		},
