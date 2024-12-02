@@ -514,7 +514,7 @@ const SelectScreen = ({
 			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
 		setUsingScarcityBoosters(variant);
-	}, [hsid, selectedDate]);
+	}, [hsid, selectedDate, pricing]);
 
 	useDidUpdateEffect(() => {
 		// Reset time selection on date change.

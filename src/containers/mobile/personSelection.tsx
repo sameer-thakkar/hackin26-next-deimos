@@ -679,7 +679,11 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 				hsid,
 				true,
 			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+			shouldTriggerScarcityBoosterExperiment({
+				pricing,
+				selectedDate,
+				accountForIndividualPaxInventory: true,
+			});
 
 		const {
 			remaining,

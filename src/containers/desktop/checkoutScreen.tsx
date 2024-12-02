@@ -831,6 +831,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			const showScarcityBooster = shouldTriggerScarcityBoosterExperiment({
 				pricing,
 				selectedDate,
+				accountForIndividualPaxInventory: true,
 			});
 			return (
 				<Container tailwind='mt-5'>

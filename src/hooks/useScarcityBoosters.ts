@@ -283,9 +283,11 @@ export const getPaxLevelTicketsRemainingBooster = ({
 export const shouldTriggerScarcityBoosterExperiment = ({
 	pricing,
 	selectedDate,
+	accountForIndividualPaxInventory = false,
 }: {
 	pricing: any;
 	selectedDate?: string;
+	accountForIndividualPaxInventory?: boolean;
 }) => {
 	const { inventoryMap } = pricing ?? {};
 
@@ -296,10 +298,21 @@ export const shouldTriggerScarcityBoosterExperiment = ({
 			inventoryForCurrentDate,
 		).some(tourId => {
 			const hasBooster = inventoryForCurrentDate[tourId]?.some(
-				(inventory: any) =>
-					shouldShowTimeslotLevelTicketsRemainingBooster({
-						inventory,
-					})?.shouldShowTicketsRemainingBooster,
+				(inventory: any) => {
+					const {
+						shouldShowTicketsRemainingBooster,
+						shouldShowTicketsRemainingBoosterForAnyIndividualPaxGroup,
+					} =
+						shouldShowTimeslotLevelTicketsRemainingBooster({
+							inventory,
+						}) ?? {};
+
+					return (
+						shouldShowTicketsRemainingBooster ||
+						(accountForIndividualPaxInventory &&
+							shouldShowTicketsRemainingBoosterForAnyIndividualPaxGroup)
+					);
+				},
 			);
 
 			return hasBooster;

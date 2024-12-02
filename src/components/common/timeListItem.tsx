@@ -445,6 +445,8 @@ const TimeListWrapper = styled.div<{
 			&.single-time-slot-mode {
 				padding: 1rem;
 				padding-bottom: 0.5rem;
+				margin-top: 1rem !important;
+
 
 				.time-availability {
 					.single-time-slot {
@@ -807,7 +809,6 @@ const TimeListItem = ({
 										.TRAVEL_ANY_TIME
 								: strings.VPTLI_ENTER_INFO}
 						</div>
-
 						<div className='descriptor operating-hours'>
 							<ClockMin className='descriptor-icon min-clock' />
 							<span className='descriptor-text'>
