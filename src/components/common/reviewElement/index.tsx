@@ -93,8 +93,9 @@ export default function ReviewElement({
 
 	const getCapitalizedFirstName = () => {
 		return capitalizeFirstLetter(
-			nonCustomerName.toLowerCase().trim() === DEFAULT_REVIEWER_NAME
-				? nonCustomerName
+			(nonCustomerName ?? '').toLowerCase().trim() ===
+				DEFAULT_REVIEWER_NAME
+				? nonCustomerName ?? ''
 				: getFirstName(nonCustomerName),
 		);
 	};
@@ -195,7 +196,7 @@ export default function ReviewElement({
 	return (
 		<>
 			<ReviewStoryWrapper
-				nonCustomerName={nonCustomerName}
+				nonCustomerName={nonCustomerName ?? ''}
 				rating={rating}
 				reviewMedias={reviewMedias}
 				content={reviewContent}

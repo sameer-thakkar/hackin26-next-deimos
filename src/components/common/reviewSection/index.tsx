@@ -173,7 +173,8 @@ const ReviewSection = ({
 			currentLanguage={currentLanguage}
 			{...review}
 			reviewerImageUrl={
-				review.reviewerImgUrl ?? getRandomImage(review.nonCustomerName)
+				review.reviewerImgUrl ??
+				getRandomImage(review.nonCustomerName ?? '')
 			}
 			isExpanded
 			onImageClick={index => onImageClick(index, review.id)}
