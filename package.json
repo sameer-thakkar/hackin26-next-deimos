@@ -41,7 +41,7 @@
 		"@headout/aqua": "1.62.6",
 		"@headout/brok": "1.2.1",
 		"@headout/eevee": "2.2.6",
-		"@headout/espeon": "1.11.6",
+		"@headout/espeon": "1.11.7",
 		"@headout/fresh-aer": "2.7.3-3",
 		"@headout/pixie": "1.4.0",
 		"@newrelic/next": "^0.4.0",
@@ -79,6 +79,7 @@
 		"lscache": "^1.3.0",
 		"lz-string": "^1.5.0",
 		"mapbox-gl": "^1.11.0",
+		"mini-css-extract-plugin": "^2.9.1",
 		"newrelic": "^11.18.0",
 		"next": "^14.2.0",
 		"next-images": "^1.8.4",
@@ -124,8 +125,7 @@
 		"svgs": "^4.2.0",
 		"swiper": "^11.1.12",
 		"use-places-autocomplete": "^4.0.1",
-		"web-vitals": "^3.5.2",
-		"mini-css-extract-plugin": "^2.9.1"
+		"web-vitals": "^3.5.2"
 	},
 	"devDependencies": {
 		"@babel/plugin-transform-runtime": "^7.25.7",

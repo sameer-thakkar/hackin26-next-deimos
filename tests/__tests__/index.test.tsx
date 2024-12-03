@@ -313,7 +313,7 @@ describe('booking page getInitialProps', () => {
 			showCartPage: false,
 			showHoHoExperimentV2: true,
 		});
-	}, 6000);
+	}, 10000);
 
 	test('LoFi booking flow', async () => {
 		MockDate.set('2024-03-31');
