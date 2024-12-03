@@ -1,6 +1,7 @@
 // @ts-nocheck
 
-import { MouseEventHandler, useRef, useState } from 'react';
+import type { MouseEventHandler} from 'react';
+import { useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';

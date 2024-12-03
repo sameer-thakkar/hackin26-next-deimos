@@ -42,7 +42,7 @@ import ItinerariesBlogSection from '../itinerariesBlogSection';
 import MustDoThingsVideo from '../mustDoThingsVideo';
 
 import { travelGuideStyles } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const TravelGuidePage = ({
 	slices,

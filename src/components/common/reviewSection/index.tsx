@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';
-import { CarouselRefActions } from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ReviewElement from 'Components/common/reviewElement';

@@ -23,7 +23,7 @@ import MobileCarousel from '../mobileCarousel';
 import { FeedSectionHeader } from '../topAttractionSection';
 
 import { topAttrCarouselContainerStyles } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const TopAttractionSectionV2 = ({
 	onScrollIntoView,

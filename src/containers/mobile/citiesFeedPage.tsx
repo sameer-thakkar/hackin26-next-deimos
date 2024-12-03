@@ -1,4 +1,5 @@
-import React, { MouseEvent, useEffect, useState } from 'react';
+import type { MouseEvent } from 'react';
+import React, { useEffect, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter, withRouter } from 'next/router';
@@ -34,7 +35,7 @@ import Drawer, { GlobalModalStyles } from 'Components/common/sideDrawer';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TravelGuidePage from 'Components/mobile/cityTravelGuide';
 import TravelGuideFab from 'Components/mobile/cityTravelGuide/fab';

@@ -10,7 +10,7 @@ import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
+import type { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
 import { getProductListByCityCode } from 'Utils/stateUtils';
 
 import {
@@ -22,7 +22,7 @@ import {
 import { PAGE_TYPE } from 'Constants/constants';
 
 import { MAX_FULL_WIDTH_PRODUCT_CARDS } from '../../const';
-import { TExperiencesSectionProps } from '../../types';
+import type { TExperiencesSectionProps } from '../../types';
 import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';

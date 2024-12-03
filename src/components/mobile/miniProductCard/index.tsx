@@ -1,4 +1,5 @@
-import React, { MouseEvent, useEffect, useRef } from 'react';
+import type { MouseEvent} from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -30,7 +31,7 @@ import {
 	Reviews,
 	Title,
 } from './styles';
-import { TMiniProductCardProps } from './types';
+import type { TMiniProductCardProps } from './types';
 
 const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	medias,

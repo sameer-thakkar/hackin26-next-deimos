@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Router, { NextRouter, withRouter } from 'next/router';
+import type { NextRouter} from 'next/router';
+import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

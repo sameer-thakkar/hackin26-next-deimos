@@ -14,7 +14,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { collectionHeaderDesktopRecipe } from './styles';
-import { TCollectionHeaderDesktopProps } from './types';
+import type { TCollectionHeaderDesktopProps } from './types';
 
 const CollectionHeaderDesktop = (props: TCollectionHeaderDesktopProps) => {
 	const isFirstEvent = useRef(true);

@@ -1,55 +1,60 @@
 import { useEffect, useRef } from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css, cva } from '@headout/pixie/css';
 
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const Container = styled.div`
-	position: absolute;
-	left: 1rem;
-	height: 20px;
-	overflow: hidden;
-	pointer-events: none;
-	display: flex;
-	margin-top: 0.0625rem;
+const container = css({
+	position: 'absolute',
+	left: '1rem',
+	height: '1.25rem',
+	overflow: 'hidden',
+	pointerEvents: 'none',
+	display: 'flex',
+	marginTop: '0.0625rem',
 
-	@media (max-width: 768px) {
-		color: ${colors.GREY_DS.G3};
-		margin-top: 0.1875rem;
-	}
-`;
+	'@media (max-width: 768px)': {
+		color: 'semantic.text.grey.3',
+		marginTop: '0.1875rem',
+	},
+});
 
-const ScrollingContainer = styled.div`
-	transform: translateY(0);
-	transition: transform 0.6s ease-in-out;
-	display: flex;
-	flex-direction: column;
-`;
+const scrollingContainer = css({
+	transform: 'translateY(0)',
+	transition: 'transform 0.6s ease-in-out',
+	display: 'flex',
+	flexDirection: 'column',
+});
 
-const StyledItem = styled.span<{ $typeLabel: string }>`
-	color: ${colors.GREY_DS.G3};
-	margin-bottom: 2px;
-	transition: opacity 0.4s ease-in-out;
-	opacity: 0;
-	margin-right: 0.25rem;
+const placeholderItem = cva({
+	base: {
+		color: 'semantic.text.grey.3',
+		marginBottom: 'space.2',
+		transition: 'opacity 0.4s ease-in-out',
+		opacity: 'opacity.0',
+		marginRight: 'space.4',
 
-	&:first-child {
-		opacity: 1;
-	}
+		_first: {
+			opacity: 'opacity.100',
+		},
 
-	&.placeholder-list-item {
-		${({ $typeLabel }) => getFontDetailsByLabel($typeLabel)};
-	}
-
-	@media (max-width: 768px) {
-		margin-right: 0.1875rem;
-	}
-`;
+		'@media (max-width: 768px)': {
+			marginRight: 'space.3',
+		},
+	},
+	variants: {
+		typeLabel: {
+			regular: {
+				textStyle: 'Semantics/UI Label/Regular',
+			},
+			medium: {
+				textStyle: 'Semantics/UI Label/Medium',
+			},
+		},
+	},
+});
 
 type SearchPlaceholderProps = {
 	itemFontLabel: string;
@@ -131,31 +136,40 @@ const SearchPlaceholder = ({ itemFontLabel }: SearchPlaceholderProps) => {
 	}, []);
 
 	return (
-		<Container>
-			<StyledItem
-				className={'placeholder-list-item'}
-				$typeLabel={itemFontLabel}
+		<div className={container}>
+			<span
+				className={placeholderItem({
+					typeLabel:
+						itemFontLabel === TYPE_LABELS.UI_LABEL_REGULAR
+							? 'regular'
+							: 'medium',
+				})}
 				role={'presentation'}
 				aria-hidden={'true'}
 			>
 				{strings.SEARCHBAR_TEXTS.SEARCH_FOR}{' '}
-			</StyledItem>
-			<ScrollingContainer
+			</span>
+			<div
+				className={scrollingContainer}
 				ref={scrollingContainerRef}
 				role={'presentation'}
 				aria-hidden={'true'}
 			>
 				{SEARCH_PLACEHOLDER_ITEMS.map((item, index) => (
-					<StyledItem
-						className={'placeholder-list-item'}
-						$typeLabel={itemFontLabel}
+					<span
+						className={placeholderItem({
+							typeLabel:
+								itemFontLabel === TYPE_LABELS.UI_LABEL_REGULAR
+									? 'regular'
+									: 'medium',
+						})}
 						key={index}
 					>
 						{item}
-					</StyledItem>
+					</span>
 				))}
-			</ScrollingContainer>
-		</Container>
+			</div>
+		</div>
 	);
 };
 

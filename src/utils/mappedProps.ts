@@ -1,4 +1,4 @@
-import { TPaymentCard } from 'Components/common/paymentFields/interface';
+import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	getBooking,
@@ -74,13 +74,12 @@ import { changePage } from 'Actions/page';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
 
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	HEADOUT_SUPPORT_LINE,
 	HOME_CURRENCY_COUNTRY_LIST,
 	PAGE_TYPE,
 	SORT_TYPE,
-	TPaymentGatewayType,
-	TPaymentMethod,
 } from 'Constants/constants';
 
 import { isComboVariant, isSeatmap } from './bookingFlowUtils';

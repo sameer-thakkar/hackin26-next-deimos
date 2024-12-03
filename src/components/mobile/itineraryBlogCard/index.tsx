@@ -9,7 +9,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { itinerariesBlogCardStyles } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const ItinerariesBlogCard = ({
 	daysCount = 3,

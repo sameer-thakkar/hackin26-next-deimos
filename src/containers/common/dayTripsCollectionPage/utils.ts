@@ -4,7 +4,7 @@ import { ANALYTICS_PROPERTIES, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { MAX_FULL_WIDTH_PRODUCT_CARDS } from './const';
-import { TExperiencesSectionProps } from './types';
+import type { TExperiencesSectionProps } from './types';
 
 export const getJumpLinkItems = (
 	hasReviews: boolean,

@@ -18,7 +18,7 @@ import {
 	getCurrentCity,
 } from 'Utils/stateUtils';
 
-import { TCollection } from 'ReduxTypes/collection';
+import type { TCollection } from 'ReduxTypes/collection';
 
 import { container, heading, videoContainer, videoOverlay } from './styles';
 

@@ -14,7 +14,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { collectionHeaderMobileRecipe } from './styles';
-import { TCollectionHeaderMobileProps } from './types';
+import type { TCollectionHeaderMobileProps } from './types';
 
 const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
 	const isFirstEvent = useRef(true);

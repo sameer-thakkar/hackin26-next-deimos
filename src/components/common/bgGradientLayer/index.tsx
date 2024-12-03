@@ -1,7 +1,7 @@
-import { CSSProperties } from 'react';
+import type { CSSProperties } from 'react';
 
 import { gradientBackgroundBoxStyles } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const GradientBackgroundLayer = (props: TProps) => {
 	const { solidColor, gradientColor, positions, dimensions, blurLevel } =

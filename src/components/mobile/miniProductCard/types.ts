@@ -1,4 +1,4 @@
-import { MediaType, TMedia } from 'ReduxTypes/generics';
+import type { MediaType, TMedia } from 'ReduxTypes/generics';
 
 type TCatObj = { displayName: string; id: number };
 export type TListingPrice = {

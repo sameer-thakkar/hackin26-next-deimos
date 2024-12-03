@@ -55,7 +55,8 @@ import {
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
+import type { TRIGGERED_BY } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,

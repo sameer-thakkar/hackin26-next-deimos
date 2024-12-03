@@ -17,6 +17,7 @@ import {
 	getCitiesMap,
 	getCurrentCityCode,
 	getCurrentCountryCode,
+	getCurrentLanguageCode,
 	getDiscoverableCityCodes,
 	getHost,
 	getProductIdListFromTag,
@@ -75,6 +76,7 @@ export const mapStateToProps = (state: any, ownProps: any) => ({
 	).slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
 	countryCode: getCurrentCountryCode(state),
+	languageCode: getCurrentLanguageCode(state),
 });
 
 export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({

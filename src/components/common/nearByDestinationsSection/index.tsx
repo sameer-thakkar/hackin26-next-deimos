@@ -21,7 +21,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { nearByDestinationsSectionStyles } from './styles';
-import { TNearByDestinationsSectionProps } from './types';
+import type { TNearByDestinationsSectionProps } from './types';
 
 const CAROUSEL_GAP_DESK = 24;
 

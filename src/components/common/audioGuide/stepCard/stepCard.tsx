@@ -10,7 +10,7 @@ import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import { useMediaQuery } from 'Hooks/useMediaQuery';
-import { audioGuideStepType } from 'Utils/audio-guide';
+import type { audioGuideStepType } from 'Utils/audio-guide';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { getAppVendorIcons } from 'Constants/constants';

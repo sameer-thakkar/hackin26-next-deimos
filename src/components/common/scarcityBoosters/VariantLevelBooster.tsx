@@ -9,7 +9,7 @@ import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 
-import { BoosterType } from './interface';
+import type { BoosterType } from './interface';
 
 const wrapperStyles = css({
 	display: 'flex',

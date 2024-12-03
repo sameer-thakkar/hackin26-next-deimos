@@ -13,7 +13,7 @@ import { thingsToDoProps } from 'Utils/collectionsUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import {
+import type {
 	IThingsToDoSectionProps,
 	TCategoriesAndSubCategoriesMap,
 	TStarredCategoriesAndSubCategoriesList,

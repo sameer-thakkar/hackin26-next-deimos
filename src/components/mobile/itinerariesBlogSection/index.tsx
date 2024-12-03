@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { PositionProperties } from 'Components/common/bgGradientLayer/types';
+import type { PositionProperties } from 'Components/common/bgGradientLayer/types';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
 import { strings } from 'Constants/strings';

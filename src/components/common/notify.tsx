@@ -1,8 +1,8 @@
-import React from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+'use client';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import React from 'react';
+
+import { css, cx } from '@headout/pixie/css';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { WarningSvg } from 'Assets/svg/checkout/WarningSvg';
@@ -10,13 +10,7 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import { UNKNOWN } from 'Utils/resolveResponse';
-
-import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import LSpan from './localizedTags/localizedSpan';
 
@@ -24,132 +18,125 @@ const defaultTimeout = 8000; // ms
 
 let toast: any = null;
 
-const ToastNotification = styled.div<{
-	topPosition: string | null;
-}>`
-	display: flex;
-	align-items: center;
-	position: fixed;
-	top: -50px;
-	left: 50%;
-	z-index: 99999;
-	pointer-events: none;
-	transition: all 300ms ease;
-	transform: translate(-50%, 0);
-	border-radius: 0.75rem;
-	background: ${colors.BRAND_COLORS.WHITE};
-	padding: 1rem !important;
-	text-align: center;
+const toastNotification = css({
+	display: 'flex',
+	alignItems: 'center',
+	position: 'fixed',
+	top: '-50px',
+	left: '50%',
+	zIndex: 99999,
+	pointerEvents: 'none',
+	transition: 'all 300ms ease',
+	transform: 'translate(-50%, 0)',
+	borderRadius: '0.75rem',
+	background: 'semantic.surface.light.white',
+	padding: '1rem',
+	textAlign: 'center',
 
-	&.confirmation {
-		width: 100%;
-		opacity: 0;
-		background: ${colors.CONFIRMATION_GREEN};
-		border-radius: 0;
-		padding: 15px 0;
-		top: 54px;
-		transform: translate(-50%, 0);
-		transition: opacity 350ms linear;
+	'&.confirmation': {
+		width: '100%',
+		opacity: 0,
+		borderRadius: '0',
+		padding: '15px 0',
+		top: '54px',
+		transform: 'translate(-50%, 0)',
+		transition: 'opacity 350ms linear',
+		background: '#34a853',
 
-		&.show {
-			opacity: 0.9;
-			transform: translate(-50%, 0);
-		}
+		'&.show': {
+			opacity: 0.9,
+			transform: 'translate(-50%, 0)',
+		},
 
-		&.hide {
-			opacity: 0;
-			transform: translate(-50%, 0);
-		}
-	}
+		'&.hide': {
+			opacity: 0,
+			transform: 'translate(-50%, 0)',
+		},
+	},
 
-	&.show {
-		transform: translate(
-			-50%,
-			${({ topPosition }) => topPosition ?? '110px'}
-		);
-	}
+	'&.hide': {
+		transform: 'translate(-50%, -125px)',
+	},
 
-	&.hide {
-		transform: translate(-50%, -125px);
-	}
+	'&.success': {
+		background: '#55ca92',
+	},
 
-	&.success {
-		background: ${colors.SUCCESS_GREEN};
-	}
+	'&.error': {
+		background: '#ffe6e6',
+		'& span': {
+			color: '#444444',
+		},
+	},
 
-	&.error {
-		background: #ffe6e6;
-		span {
-			color: #444444;
-		}
-	}
+	'&.warning': {
+		background: '#FFF8EF',
 
-	&.warning {
-		background: ${colors.FADED_PALE};
+		'& span': {
+			color: '#444444',
+		},
+	},
 
-		span {
-			color: ${colors.GREY_DS.G2};
-		}
-	}
+	'& .warning-icon': {
+		marginRight: '0.5rem',
+	},
 
-	.warning-icon {
-		margin-right: 0.5rem;
-	}
+	'& .close-icon': {
+		marginLeft: '1.25rem',
+		cursor: 'pointer',
+		pointerEvents: 'all',
+	},
 
-	.close-icon {
-		margin-left: 1.25rem;
-		cursor: pointer;
-		pointer-events: all;
-	}
+	'& span': {
+		whiteSpace: 'pre-wrap',
+		color: '#fff',
+	},
 
-	span {
-		white-space: pre-wrap;
-		color: #fff;
-	}
+	'& .header': {
+		display: 'flex',
+		justifyContent: 'space-between',
+		alignItems: 'center',
+	},
 
-	.header {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-	}
+	'& .msg-container': {
+		display: 'flex',
+	},
 
-	.msg-container {
-		display: flex;
-	}
+	'& .divider': {
+		color: 'rgba(214, 4, 4, 0.08)',
+		margin: '0.75rem 0',
+	},
 
-	.divider {
-		color: rgba(214, 4, 4, 0.08);
-		margin: 0.75rem 0;
-	}
+	'& .info-text': {
+		textStyle: 'Semantics/Heading/Small',
+		color: 'semantic.text.grey.2',
+	},
 
-	.info-text {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		color: ${colors.GREY_DS.G2};
-	}
+	'&.info': {
+		textStyle: 'Semantics/Subheading/Small',
+		background: 'semantic.surface.light.white',
+		boxShadow:
+			'0px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px -1px 2px 0px rgba(0, 0, 0, 0.08)',
 
-	&.info {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
-		background-color: ${colors.BRAND_COLORS.WHITE};
-		box-shadow: 0px 4px 8px 0px rgba(0, 0, 0, 0.12),
-			0px -1px 2px 0px rgba(0, 0, 0, 0.08);
-		span {
-			color: ${colors.GREY_DS.G2};
-		}
-	}
+		'& span': {
+			color: 'semantic.text.grey.2',
+		},
+	},
 
-	.description {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-		margin-top: 0.5rem;
-		margin-bottom: 0.75rem;
-		text-align: left;
-	}
+	'& .description': {
+		textStyle: 'Semantics/Para/Regular',
+		marginTop: '0.5rem',
+		marginBottom: '0.75rem',
+		textAlign: 'left',
+	},
 
-	@media (max-width: 768px) {
-		width: calc(100% - 3rem);
-	}
-`;
+	'@media (max-width: 768px)': {
+		width: 'calc(100% - 3rem)',
+	},
+});
 
 type ToastProps = {
+	isDesktop: boolean;
 	style?: any | boolean;
 };
 
@@ -187,25 +174,37 @@ class Toast extends React.Component<ToastProps, ToastState> {
 	};
 
 	render() {
+		const { isDesktop } = this.props;
 		const { text, type, className, showErrorIcon, topPosition } =
 			this.state;
 		return (
-			<ToastNotification
-				className={`toast-notification ${type} ${className}`}
+			<div
 				id='toast'
-				topPosition={topPosition}
+				className={cx(
+					toastNotification,
+					'toast-notification',
+					type,
+					className,
+				)}
+				style={
+					className === 'show'
+						? {
+								transform: `translate(-50%, ${
+									topPosition ?? '110px'
+								})`,
+						  }
+						: {}
+				}
 			>
-				{type === 'error' &&
-					(PlatformUtils.isDesktop() || showErrorIcon) && (
-						<WarningSvg className='warning-icon' />
-					)}
+				{type === 'error' && (isDesktop || showErrorIcon) && (
+					<WarningSvg className='warning-icon' />
+				)}
 				{type === 'warning' && <InfoIcon className='warning-icon' />}
 				<LSpan>{text}</LSpan>
-				{(type === 'error' || type === 'warning') &&
-					PlatformUtils.isDesktop() && (
-						<CloseIcon className='close-icon' onClick={this.hide} />
-					)}
-			</ToastNotification>
+				{(type === 'error' || type === 'warning') && isDesktop && (
+					<CloseIcon className='close-icon' onClick={this.hide} />
+				)}
+			</div>
 		);
 	}
 }
@@ -266,8 +265,8 @@ const showConfirmation = (msg: any, timeout: any) => {
 
 /* Export notification container */
 // eslint-disable-next-line react/display-name
-export default function ToastFunc() {
-	return <Toast ref={node => (toast = node) as any} />;
+export default function ToastFunc({ isDesktop }: { isDesktop: boolean }) {
+	return <Toast ref={node => (toast = node) as any} isDesktop={isDesktop} />;
 }
 
 /* Export notification functions */

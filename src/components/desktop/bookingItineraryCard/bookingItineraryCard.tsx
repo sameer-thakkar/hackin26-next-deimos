@@ -22,7 +22,8 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import { getSandboxID, getSelectedDate } from 'Utils/stateUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
-import { BOOKING_FLOW_TYPE, TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import colors from 'Static/typography/colors';

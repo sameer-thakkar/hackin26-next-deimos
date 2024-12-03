@@ -15,7 +15,7 @@ import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
+import type { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
 import { getProductListByCityCode } from 'Utils/stateUtils';
 
 import {
@@ -26,7 +26,7 @@ import {
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
-import { TExperiencesSectionProps } from '../../types';
+import type { TExperiencesSectionProps } from '../../types';
 import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';

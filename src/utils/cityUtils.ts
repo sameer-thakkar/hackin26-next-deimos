@@ -1,4 +1,4 @@
-import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 import { isServer } from 'Utils/envUtils';
 import { read, write } from 'Utils/localStorageUtils';

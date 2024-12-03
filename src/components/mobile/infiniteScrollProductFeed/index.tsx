@@ -24,7 +24,7 @@ import { CITY_BLOGS_DATA } from 'Constants/constants';
 import EmailSubscriptionBanner from '../emailSubscriptionBanner';
 
 import { Loader, StyledContainer } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const InfiniteScrollProductFeed = ({
 	fetchMore,

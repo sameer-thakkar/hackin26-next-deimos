@@ -1,5 +1,6 @@
+import type {
+	MouseEvent as ReactMouseEvent} from 'react';
 import {
-	MouseEvent as ReactMouseEvent,
 	useCallback,
 	useEffect,
 	useRef,
@@ -8,7 +9,7 @@ import {
 
 import { Button } from '@headout/eevee';
 
-import { BlogGuideCardProps } from 'Components/common/blogGuideCard/interface';
+import type { BlogGuideCardProps } from 'Components/common/blogGuideCard/interface';
 import {
 	BlogBgBubbleImageContainer,
 	BlogBgMapImageContainer,

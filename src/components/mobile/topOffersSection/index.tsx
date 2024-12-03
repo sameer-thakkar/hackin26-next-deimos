@@ -21,7 +21,7 @@ import { fetchProductCardsByCityCode } from 'Thunks/productList';
 import { CITY_FILTER_TYPE, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { TProductCardDataV2 } from '../miniProductCard/types';
+import type { TProductCardDataV2 } from '../miniProductCard/types';
 import MiniVerticalCard from '../miniProductCard/verticalCard';
 import MobileCarousel from '../mobileCarousel';
 

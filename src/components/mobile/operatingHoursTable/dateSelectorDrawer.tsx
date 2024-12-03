@@ -5,7 +5,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { DropdownOption } from 'Components/desktop/operatingHoursTable/dateSelectorDropdown';
+import type { DropdownOption } from 'Components/desktop/operatingHoursTable/dateSelectorDropdown';
 
 import { CalendarSvg } from 'Assets/svg/calendar';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';

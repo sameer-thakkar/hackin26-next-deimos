@@ -1,4 +1,4 @@
-import { TProductCardDataV2 } from '../types';
+import type { TProductCardDataV2 } from '../types';
 
 export interface TProps
 	extends Omit<TProductCardDataV2, 'descriptors' | 'langauge'> {

@@ -1,4 +1,5 @@
-import { createRef, Ref } from 'react';
+import type { Ref } from 'react';
+import { createRef } from 'react';
 import { withRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
@@ -41,11 +42,12 @@ import {
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
+import type {
+	TPaymentMethod} from 'Constants/constants';
 import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
-	PAYMENT_METHOD,
-	TPaymentMethod,
+	PAYMENT_METHOD
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

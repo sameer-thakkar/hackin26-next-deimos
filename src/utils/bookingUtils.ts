@@ -1,12 +1,13 @@
 import find from 'lodash/find';
-import {
-	createUserFieldModel,
+import type {
 	customUserFieldModelType,
-	customUserFieldType,
+	customUserFieldType} from 'Models/customField';
+import {
+	createUserFieldModel
 } from 'Models/customField';
-import { Booking, BookingDetailsPayload } from 'src/types/booking';
-import { BreakupResponse } from 'src/types/breakup';
-import { Pricing } from 'src/types/pricing';
+import type { Booking, BookingDetailsPayload } from 'src/types/booking';
+import type { BreakupResponse } from 'src/types/breakup';
+import type { Pricing } from 'src/types/pricing';
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
@@ -70,7 +71,7 @@ import {
 	TOUR_PROPERTIES,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';

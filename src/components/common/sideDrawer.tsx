@@ -1,4 +1,5 @@
-import { forwardRef, MouseEvent, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import classNames from 'classnames';
 import FocusTrap from 'focus-trap-react';

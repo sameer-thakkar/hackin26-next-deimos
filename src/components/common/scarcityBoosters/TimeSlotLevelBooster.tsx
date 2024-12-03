@@ -2,7 +2,7 @@ import { css } from '@headout/pixie/css';
 
 import { strings } from 'Constants/strings';
 
-import { BoosterType } from './interface';
+import type { BoosterType } from './interface';
 
 const wrapperStyles = css({
 	display: 'flex',

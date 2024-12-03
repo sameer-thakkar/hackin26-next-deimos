@@ -1,6 +1,9 @@
 import { getLocalizedMetaTags } from 'Utils/localizationUtils';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
-import { getCollectionCardIdsByCityCode } from 'Utils/stateUtils';
+import {
+	getCollectionCardIdsByCityCode,
+	getCurrentLanguageCode,
+} from 'Utils/stateUtils';
 import {
 	getBaseUrl,
 	getSEOLanguageLabel,
@@ -13,11 +16,13 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { cityCode } = ownProps;
 	const city = state?.city?.citiesMap?.[cityCode];
 	const cityDisplayName = city?.displayName;
+	const languageCode = getCurrentLanguageCode(state);
 	return {
 		collectionIds: getCollectionCardIdsByCityCode(state, cityCode),
 		cityCode,
 		cityDisplayName,
 		city,
+		languageCode,
 	};
 };
 

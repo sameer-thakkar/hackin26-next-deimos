@@ -1,7 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { parse } from 'cookie';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'js-c... Remove this comment to see the full error message
 import Cookies from 'js-cookie';
 import cookie from 'nookies';
 
@@ -93,10 +92,8 @@ import {
 
 import { fetchAirportsForTourCity } from 'Thunks/airportTransfersBookingData';
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import {
-	fetchCheckoutMetadata,
-	TTourIdRequestTypes,
-} from 'Thunks/checkoutMetadata';
+import type { TTourIdRequestTypes } from 'Thunks/checkoutMetadata';
+import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchCities } from 'Thunks/city';
 import {
 	fetchAndSetCustomFieldsToPricingStore,

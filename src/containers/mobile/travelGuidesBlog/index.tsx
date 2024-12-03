@@ -17,7 +17,7 @@ import {
 	horizontalScroll,
 	mapIllustration,
 } from './styles';
-import { TTravelGuidesBlogProps } from './types';
+import type { TTravelGuidesBlogProps } from './types';
 
 const TravelGuidesBlog = ({
 	items,

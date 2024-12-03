@@ -32,7 +32,7 @@ import {
 	requestRecentProductIdList,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import {
+import type {
 	TCityProductListThunkParam,
 	TPersonaProductListThunkParam,
 } from 'ReduxTypes/persona';

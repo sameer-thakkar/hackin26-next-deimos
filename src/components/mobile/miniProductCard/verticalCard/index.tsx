@@ -1,4 +1,5 @@
-import React, { MouseEvent, useEffect, useRef } from 'react';
+import type { MouseEvent} from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -11,14 +12,15 @@ import PriceBlock from 'Components/common/priceBlock';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import {
 	getProductCardClickUrl,
 	getProductCardClickUrlV2,
 } from 'Utils/productUtils';
 import { getCurrentLanguageCode, getProductCard } from 'Utils/stateUtils';
 
-import { MediaSourceType, MediaType, TMedia } from 'ReduxTypes/generics';
+import type { TMedia } from 'ReduxTypes/generics';
+import { MediaSourceType, MediaType } from 'ReduxTypes/generics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';

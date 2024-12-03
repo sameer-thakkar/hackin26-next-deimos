@@ -1,4 +1,4 @@
-import { TBlogPostType } from 'Components/common/blogsSection/interface';
+import type { TBlogPostType } from 'Components/common/blogsSection/interface';
 
 export type TProps = {
 	slices: Object[];

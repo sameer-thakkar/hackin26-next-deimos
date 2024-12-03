@@ -16,7 +16,7 @@ import Alert from 'Components/common/alert';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
@@ -819,6 +819,7 @@ class ProductPageElements extends ProductPageBase {
 			itineraryData,
 			isBot,
 			citiesMap,
+			languageCode,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -1487,7 +1488,7 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
-				<DownloadAppSection isMid={true} />
+				<DownloadAppSection isMid={true} languageCode={languageCode} />
 			</div>
 		);
 	}

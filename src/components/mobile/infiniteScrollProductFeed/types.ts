@@ -1,6 +1,6 @@
-import { ElementType } from 'react';
+import type { ElementType } from 'react';
 
-import { TProductCardDataV2 } from '../miniProductCard/types';
+import type { TProductCardDataV2 } from '../miniProductCard/types';
 
 export type TProps = {
 	fetchMore: ({ pageNumber }: { pageNumber?: number }) => void;

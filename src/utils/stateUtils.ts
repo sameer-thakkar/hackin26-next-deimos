@@ -1,7 +1,7 @@
-import { Pricing } from 'src/types/pricing';
+import type { Pricing } from 'src/types/pricing';
 
 import { toBase64 } from 'Components/common/image/util';
-import { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
+import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
@@ -13,7 +13,7 @@ import {
 	getApiCDNBaseUrlV2,
 } from 'Utils/urlUtils';
 
-import { reducers } from 'Reducers/rootReducer';
+import type { reducers } from 'Reducers/rootReducer';
 import type { BannersData } from 'ReduxTypes/banner';
 import type { TCategory, TSubCategory } from 'ReduxTypes/categories';
 import type { TCity } from 'ReduxTypes/city';
@@ -22,16 +22,17 @@ import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
+import type {
+	BANNERS_PLATFORM} from 'Constants/constants';
 import {
 	BANNER_NON_CITY_KEY,
-	BANNERS_PLATFORM,
 	FALLBACK_GUEST_COUNT,
 	GLOBAL_CITY_CODE,
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
 } from 'Constants/constants';
 
-import { MCartStore, MCrossSellRecommendations } from './crossSell/types';
+import type { MCartStore, MCrossSellRecommendations } from './crossSell/types';
 import { getCollectionListSortKey } from './collectionsUtils';
 
 export const getHost = (state: any) => {

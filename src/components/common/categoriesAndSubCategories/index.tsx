@@ -1,6 +1,7 @@
+import type {
+	MouseEventHandler} from 'react';
 import React, {
 	forwardRef,
-	MouseEventHandler,
 	useEffect,
 	useMemo,
 	useState,
@@ -10,7 +11,7 @@ import Link from 'next/link';
 import classNames from 'classnames';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
-import { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
+import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
 	HorizontalTabSection,
 	SubCategoriesContainer,

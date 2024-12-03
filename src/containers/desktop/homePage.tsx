@@ -12,7 +12,7 @@ import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
@@ -87,6 +87,7 @@ type HomePageProps = {
 	headoutPicksProductIds: number[];
 	location?: any;
 	helmetFunctions?: any;
+	languageCode: string;
 };
 
 const HomePage = ({
@@ -94,6 +95,7 @@ const HomePage = ({
 	headoutPicksProductIds,
 	location,
 	helmetFunctions,
+	languageCode,
 }: HomePageProps) => {
 	const headoutPicksCarouselRef = useRef<SwiperRefActions>(null);
 	const citiesCarouselRef = useRef<SwiperRefActions>(null);
@@ -248,7 +250,7 @@ const HomePage = ({
 				)}
 			/>
 			<SpaceBlock space={6} />
-			<DownloadAppSection isMid={true} />
+			<DownloadAppSection isMid={true} languageCode={languageCode} />
 		</div>
 	);
 };

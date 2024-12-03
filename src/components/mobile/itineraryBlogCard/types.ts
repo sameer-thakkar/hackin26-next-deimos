@@ -1,6 +1,6 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
-import { TProps as TGradientProps } from 'Components/common/bgGradientLayer/types';
+import type { TProps as TGradientProps } from 'Components/common/bgGradientLayer/types';
 
 export type TProps = {
 	index?: number;

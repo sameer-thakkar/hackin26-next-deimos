@@ -1,23 +1,23 @@
 import React from 'react';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+
+import { css } from '@headout/pixie/css';
 
 import Image from 'Components/common/image';
 
 import { PAYMENT_CARD_ICONS } from 'Constants/constants';
 
-const Grid = styled.div`
-	display: grid;
-	grid-template-columns: repeat(5, 35px);
-`;
+const grid = css({
+	display: 'grid',
+	gridTemplateColumns: 'repeat(5, 35px)',
+});
 
-const GridItem = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	width: 28px;
-	height: 28px;
-`;
+const gridItem = css({
+	display: 'flex',
+	alignItems: 'center',
+	justifyContent: 'center',
+	width: 28,
+	height: 28,
+});
 
 const PAYMENT_METHOD_DIM = 28;
 
@@ -25,10 +25,10 @@ const AcceptedMethods: React.FC<React.PropsWithChildren<unknown>> = () => {
 	const PAYMENT_METHODS = Object.entries(PAYMENT_CARD_ICONS);
 
 	return (
-		<Grid>
+		<div className={grid}>
 			{PAYMENT_METHODS.map(([iconName, iconURL]) => {
 				return (
-					<GridItem key={iconName}>
+					<div key={iconName} className={gridItem}>
 						<Image
 							src={iconURL}
 							alt={iconName}
@@ -37,10 +37,10 @@ const AcceptedMethods: React.FC<React.PropsWithChildren<unknown>> = () => {
 							layout={'responsive'}
 							placeholder={'empty'} // image is small, so no need for blur
 						/>
-					</GridItem>
+					</div>
 				);
 			})}
-		</Grid>
+		</div>
 	);
 };
 
