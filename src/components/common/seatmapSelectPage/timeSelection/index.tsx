@@ -261,6 +261,27 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		if (isHarryPotterTgid) {
 			return timeSlots.map((timeSlot: any, index: any) => {
 				let partTwoTime = hpPartTwoTime(timeSlot?.startTime);
+				const time1 =
+					timeSlot && timeSlot?.startTime
+						? new Date(`1970-01-01T${timeSlot?.startTime}Z`)
+						: null;
+				const time2 = partTwoTime
+					? new Date(`1970-01-01T${partTwoTime}Z`)
+					: null;
+				let interval = '2hr 20min';
+				if (time2 && time1) {
+					const diffInMilliseconds =
+						Number(time2) -
+						Number(time1) -
+						(2 * 60 + 40) * 60 * 1000;
+					const hours = Math.floor(
+						diffInMilliseconds / (1000 * 60 * 60),
+					);
+					const minutes = Math.floor(
+						(diffInMilliseconds % (1000 * 60 * 60)) / (1000 * 60),
+					);
+					interval = `${hours}hr ${minutes}min`;
+				}
 				return (
 					<>
 						<TwoPartTimeSlot
@@ -284,7 +305,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 							</div>
 							<div className='gap'>
 								<div className='spacer' />
-								{strings.LTT.INTERVAL}: 1hr 20 min
+								{strings.LTT.INTERVAL}: {interval}
 							</div>
 							<div className='time'>
 								<div className='time-index'>2</div>
