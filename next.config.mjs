@@ -34,6 +34,9 @@ const withNextPwa = nextPwa({
 	disable: process.env.NODE_ENV === 'development',
 	sw: 'service-worker.js',
 	register: false, // we manually register after 12s.
+	publicExcludes: [
+		'!**/*'
+	], // disables caching of all files from public folder
 	workboxOptions: {
 		cacheId: 'headout',
 		clientsClaim: true,
