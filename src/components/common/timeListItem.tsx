@@ -31,6 +31,7 @@ import {
 	getProduct,
 	getSandboxID,
 	getSelectedDate,
+	getSelectedTourId,
 } from 'Utils/stateUtils';
 
 import {
@@ -664,6 +665,9 @@ const TimeListItem = ({
 	const {
 		shouldShowTimeslotLevelLikelyToSelloutBooster,
 		shouldShowTimeslotLevelTicketsRemainingBooster,
+		toursWithTopLevelXTicketsLeft,
+		toursWithTopLevelLikelyToSellOut,
+		showDateLevelLikelyToSellOutBooster,
 	} = useScarcityBoosters();
 
 	const showTimeslotLevelLikelyToSelloutBooster =
@@ -671,13 +675,16 @@ const TimeListItem = ({
 	const { shouldShowTicketsRemainingBooster, remaining } =
 		shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
 
-	const { pricing, selectedDate, hsid } = useSelector(state => {
-		return {
-			hsid: getSandboxID(state),
-			pricing: getPricing(state, tour?.productId) ?? {},
-			selectedDate: getSelectedDate(state, tour?.productId),
-		};
-	});
+	const { pricing, selectedDate, hsid, selectedTourId } = useSelector(
+		state => {
+			return {
+				hsid: getSandboxID(state),
+				pricing: getPricing(state, tour?.productId) ?? {},
+				selectedDate: getSelectedDate(state, tour?.productId),
+				selectedTourId: getSelectedTourId(state, tour?.productId),
+			};
+		},
+	);
 
 	const usingScarcityBoosters =
 		getABTestingVariantBySandboxId(
@@ -787,7 +794,17 @@ const TimeListItem = ({
 					</div>
 				</Conditional>
 				<Conditional if={isScarcityBoosterWithSingleTimeSlotMode}>
-					<Conditional if={hasSingleVariant}>
+					<Conditional
+						if={
+							hasSingleVariant &&
+							!toursWithTopLevelXTicketsLeft[
+								String(selectedTourId)
+							] &&
+							!toursWithTopLevelLikelyToSellOut.includes(
+								String(selectedTourId),
+							)
+						}
+					>
 						<VariantLevelBooster
 							boosterType={
 								shouldShowTicketsRemainingBooster
@@ -956,7 +973,14 @@ const TimeListItem = ({
 			</Conditional>
 
 			<Conditional
-				if={isScarcityBoosterWithSingleTimeSlotMode && hasSingleVariant}
+				if={
+					isScarcityBoosterWithSingleTimeSlotMode &&
+					hasSingleVariant &&
+					!toursWithTopLevelXTicketsLeft[String(selectedTourId)] &&
+					!toursWithTopLevelLikelyToSellOut.includes(
+						String(selectedTourId),
+					)
+				}
 			>
 				<VariantLevelBooster
 					boosterType={

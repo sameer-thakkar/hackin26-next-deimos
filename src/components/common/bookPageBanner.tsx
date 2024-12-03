@@ -80,17 +80,20 @@ export const StyledBanner = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		}
 
-		${({ $showGrayBackground }) =>
-			$showGrayBackground &&
-			`
-			background: ${colors.GREY_DS.G8};
+		${({ $showGrayBackground }) => {
+			return (
+				$showGrayBackground &&
+				`
+			background: ${colors.GREY_DS.G8} !important;
 			color: ${colors.GREY_DS.G2};
 			svg {
 				path {
 					stroke: ${colors.GREY_DS.G2};
 				}
 			}
-		`}
+		`
+			);
+		}}
 	}
 
 	@media (max-width: 768px) {
