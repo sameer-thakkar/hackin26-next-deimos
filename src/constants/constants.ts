@@ -2618,6 +2618,8 @@ export const HOHO_V2_ALLOWED_CITIES = [
 	'SINGAPORE',
 	'MADRID',
 	'VALENCIA',
+	'EDINBURGH',
+	'AUCKLAND',
 ];
 
 // base root font at 100%

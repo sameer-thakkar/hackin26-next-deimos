@@ -8,7 +8,8 @@ import { getSandboxID } from 'Utils/stateUtils';
 
 import { disablePaymentMethod } from 'Actions/paymentGateway';
 
-import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { PAYMENT_METHOD } from 'Constants/constants';
 
 export const GooglePayButtonWrapper = styled.div`
 	width: 100%;
@@ -32,6 +33,7 @@ const GPayButton = ({ onClick, lang, disablePaymentMethod }: TGPayButton) => {
 				buttonType: 'pay',
 				buttonLocale: lang ?? 'en',
 				buttonSizeMode: 'fill',
+				buttonRadius: 12,
 				onClick,
 			});
 			if (
