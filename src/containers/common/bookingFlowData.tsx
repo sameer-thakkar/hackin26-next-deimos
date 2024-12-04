@@ -4,11 +4,11 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
+import { MBBrandLoaderWrapper } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/common/pageLoader';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import { MBBrandLoaderWrapper } from 'Components/mobile/brandLoader';
 import CustomHeader from 'Components/mobile/customHeader';
 
 import { RightArrowSvg } from 'Assets/svg/product';
@@ -811,14 +811,25 @@ class BookingFlowData extends Component<
 		const { hasDataLoaded } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 
-		if (!hasDataLoaded && !(showByHO && !isDesktop)) return <PageLoader />;
+		if (!hasDataLoaded && !showByHO) return <PageLoader />;
 
 		return isDesktop ? (
-			<div>{children}</div>
+			<div>
+				<Conditional if={showByHO}>
+					<MBBrandLoaderWrapper
+						hasDataLoaded={hasDataLoaded}
+						isDesktop={true}
+					/>
+				</Conditional>
+				{children}
+			</div>
 		) : (
 			<div className='booking-flow-entry-wrapper'>
 				<Conditional if={showByHO}>
-					<MBBrandLoaderWrapper hasDataLoaded={hasDataLoaded} />
+					<MBBrandLoaderWrapper
+						hasDataLoaded={hasDataLoaded}
+						isDesktop={false}
+					/>
 				</Conditional>
 				{this.getMobileBookingFlowHeader()}
 				{children}
