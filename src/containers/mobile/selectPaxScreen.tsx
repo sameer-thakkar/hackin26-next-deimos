@@ -816,7 +816,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
 							tourId={selectedTourId}
 							isPaxStage
-							onTrackNextClicked={trackCartPageExperiment}
+							// onTrackNextClicked={trackCartPageExperiment}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>
