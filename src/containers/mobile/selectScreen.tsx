@@ -555,10 +555,11 @@ class SelectScreen extends React.Component<
 		const { product, priorityFilterType } = this.props;
 
 		if (isFilterPropertiesFlow(product) && priorityFilterType) {
-			const prioFilterDisplayName = getPropertyTypeLocalisation({
-				product,
-				propertyTypeLabel: priorityFilterType,
-			});
+			const prioFilterDisplayName =
+				getPropertyTypeLocalisation({
+					product,
+					propertyTypeLabel: priorityFilterType,
+				}) ?? strings.CHOOSE_OPTION;
 			return prioFilterDisplayName;
 		}
 

@@ -2207,4 +2207,5 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			X_TICKETS_LEFT: '{0} Tickets übrig',
 		},
 	},
+	CHOOSE_OPTION: 'Option wählen',
 };

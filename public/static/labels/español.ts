@@ -2241,4 +2241,5 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			X_TICKETS_LEFT: 'Quedan {0} entradas',
 		},
 	},
+	CHOOSE_OPTION: 'Elige una opción',
 };

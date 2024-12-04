@@ -99,7 +99,8 @@ export const modifyProductJson = (productJson: any) => {
 
 	additionalProperties.forEach((prop: any) => {
 		if (!prop) return;
-		propertyTypes[prop.type] = prop?.localisedContent?.type;
+		if (!prop.showAsGenericType)
+			propertyTypes[prop.type] = prop?.localisedContent?.type;
 		propertyValues[prop.value] = prop?.localisedContent?.value;
 	});
 	return { ...productJson, propertyTypes, propertyValues };

@@ -2189,4 +2189,5 @@ export const IT = {
 			X_TICKETS_LEFT: '{0} biglietti rimasti',
 		},
 	},
+	CHOOSE_OPTION: "Scegli un'opzione",
 };

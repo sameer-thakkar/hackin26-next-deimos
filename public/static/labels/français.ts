@@ -2245,4 +2245,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			X_TICKETS_LEFT: '{0} billets restants',
 		},
 	},
+	CHOOSE_OPTION: 'Choisissez une option',
 };

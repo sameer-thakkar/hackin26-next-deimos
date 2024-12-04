@@ -2195,4 +2195,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			X_TICKETS_LEFT: 'Apenas {0} restantes',
 		},
 	},
+	CHOOSE_OPTION: 'Escolha uma opção',
 };

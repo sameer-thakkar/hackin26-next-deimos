@@ -1273,7 +1273,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SELECT_PREFERRED_TIME: 'Select your preferred time',
 	SELECT_PREFERRED_LANGUAGE: 'Select your language',
 	CHOOSE_LANGUAGE: 'Choose language',
-	CHOOSE_OPTION: 'Choose option',
+	CHOOSE_OPTION: 'Choose an option',
 	SINGLE_TIME: 'Time',
 	SELECT_TIME: 'Select time',
 	SELECT_TICKET_TYPE: 'Select your ticket type',

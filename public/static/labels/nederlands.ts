@@ -2184,4 +2184,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			X_TICKETS_LEFT: '{0} tickets beschikbaar',
 		},
 	},
+	CHOOSE_OPTION: 'Kies een optie',
 };

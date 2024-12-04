@@ -167,7 +167,7 @@ export const FilterSelectorWrapper = ({
 					: getPropertyTypeLocalisation({
 							product,
 							propertyTypeLabel: priorityFilterType,
-					  })}
+					  }) ?? strings.CHOOSE_OPTION}
 			</div>
 			<DropDown
 				ref={dropdownRef}
