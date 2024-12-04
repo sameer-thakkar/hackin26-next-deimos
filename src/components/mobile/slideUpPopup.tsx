@@ -152,6 +152,7 @@ export interface ISlideUpPoupup {
 	withoutBackground?: boolean;
 	shouldToggleBodyOverflow?: boolean;
 	disableTopPositionForDrawer?: boolean;
+	shouldAllowUserToClosePopup?: () => boolean;
 }
 
 const SlideUpPopup: React.ForwardRefExoticComponent<
@@ -179,6 +180,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 		withoutBackground = false,
 		shouldToggleBodyOverflow = false,
 		disableTopPositionForDrawer = false,
+		shouldAllowUserToClosePopup = () => true,
 	} = props;
 	const [animationState, setAnimationState] = useState<string>('');
 
@@ -192,6 +194,9 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 	};
 
 	const closeClickEvent = (cause: any) => {
+		if (shouldAllowUserToClosePopup && !shouldAllowUserToClosePopup())
+			return;
+
 		toggleBodyOverflow(true);
 		if (onClose) {
 			setAnimationState('exit');

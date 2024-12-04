@@ -185,13 +185,16 @@ const PaymentFailureModal = ({
 		}
 	}, [isOpen]);
 
-	const closeModal = (cause: any) => {
-		const { id } = booking ?? {};
+	const shouldAllowUserToClosePopup = () => {
 		const isSeatmapSelectPage =
 			router.pathname?.includes(BOOKING_FLOW_STAGE.SEATMAP_SELECT) ||
 			router.pathname?.includes(BOOKING_FLOW_STAGE.SEATMAP_VARIANT);
 
-		if (isPending && !paymentError && !isSeatmapSelectPage) return;
+		return !(isPending && !paymentError && !isSeatmapSelectPage);
+	};
+
+	const closeModal = (cause: any) => {
+		const { id } = booking ?? {};
 
 		const closingMethods = {
 			CTA: 'CTA clicked',
@@ -278,6 +281,9 @@ const PaymentFailureModal = ({
 						onClose={closeModal}
 						showCloseButton={!isPending}
 						takeContentHeight
+						shouldAllowUserToClosePopup={
+							shouldAllowUserToClosePopup
+						}
 					>
 						{getModalContent()}
 					</SlideUpPopup>
