@@ -1,4 +1,4 @@
-import type { MouseEvent} from 'react';
+import type { MouseEvent } from 'react';
 import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';

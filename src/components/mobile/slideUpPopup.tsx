@@ -1,7 +1,8 @@
+import type {
+	ReactNode,
+	RefAttributes} from 'react';
 import {
 	forwardRef,
-	ReactNode,
-	RefAttributes,
 	useEffect,
 	useImperativeHandle,
 	useState,

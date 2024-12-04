@@ -65,7 +65,7 @@ const ProTipsSection = ({ tipsList }: TProps) => {
 	));
 
 	return (
-		<StyledContainer>
+		<StyledContainer id='pro-tips-section'>
 			<div className='section-container'>
 				<div className='section-header-container'>
 					<FeedSectionHeader

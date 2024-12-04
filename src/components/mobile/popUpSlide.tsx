@@ -1,6 +1,7 @@
 'use client';
 
-import React, { MutableRefObject, useRef, useState } from 'react';
+import type { MutableRefObject} from 'react';
+import React, { useRef, useState } from 'react';
 
 import { css, cva, cx } from '@headout/pixie/css';
 

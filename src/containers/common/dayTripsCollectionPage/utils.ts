@@ -3,7 +3,7 @@ import { getProductListDetails } from 'Utils/categoryUtils';
 import { ANALYTICS_PROPERTIES, COLLECTION_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import { MAX_FULL_WIDTH_PRODUCT_CARDS } from './const';
+import { MAX_FULL_WIDTH_PRODUCT_CARDS } from './constants';
 import type { TExperiencesSectionProps } from './types';
 
 export const getJumpLinkItems = (
@@ -29,7 +29,7 @@ export const getJumpLinkItems = (
 				},
 			],
 			scrollToId: 'reviews-section',
-			scrollTopOffset: isDesktop ? 8 : 62,
+			scrollTopOffset: isDesktop ? 76 : 80,
 			isClickable: hasReviews,
 			eventData: {
 				[ANALYTICS_PROPERTIES.LINK_TYPE]: COLLECTION_PAGE.REVIEWS,
@@ -46,7 +46,7 @@ export const getJumpLinkItems = (
 				},
 			],
 			scrollToId: 'why-day-trips-with-ho',
-			scrollTopOffset: isDesktop ? 86 : 62,
+			scrollTopOffset: isDesktop ? 154 : 80,
 			eventData: {
 				[ANALYTICS_PROPERTIES.LINK_TYPE]:
 					COLLECTION_PAGE.WHY_DAY_TRIPS_WITH_HO,
@@ -70,9 +70,9 @@ export const getFilteredProductIdsByTTD = ({
 		const idIndex = productIds.indexOf(highlightTGID);
 
 		if (idIndex > -1) {
-			const highlightedTGID = productIds.splice(idIndex, 1)[0];
-			productIds.unshift(highlightedTGID);
+			productIds.splice(idIndex, 1)[0];
 		}
+		productIds.unshift(highlightTGID);
 	}
 
 	return { productIds, totalItems };

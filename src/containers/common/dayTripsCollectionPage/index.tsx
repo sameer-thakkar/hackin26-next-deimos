@@ -7,17 +7,22 @@ import { Conditional } from '@headout/espeon/components';
 
 import withCookies from 'HOC/withCookies';
 
+import BreadCrumb from 'Components/common/breadCrumb';
 import LazyComponent from 'Components/common/lazyComponent';
 
 import { Chevron } from 'Assets/commonSvgs';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
-import { isValidTTDParams } from 'Utils/collectionsUtils';
+import {
+	getBreadcrumbsForCollectionPage,
+	isValidTTDParams,
+} from 'Utils/collectionsUtils';
 import { mapStateToProps } from 'Utils/dayTripCollectionUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCollectionReviews,
+	getCurrentCity,
 	getGuestCount,
 	getProductCard,
 } from 'Utils/stateUtils';
@@ -80,6 +85,20 @@ const ReviewSection = dynamic(
 		),
 );
 
+const BelowFoldSectionsDesktop = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "BelowFoldSectionsDesktop" */ './components/belowFoldSectionsDesktop'
+		),
+);
+
+const BelowFoldSectionsMobile = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "BelowFoldSectionsMobile" */ './components/belowFoldSectionsMobile'
+		),
+);
+
 const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const [showFloatingActionButton, setShowFloatingActionButton] =
@@ -88,12 +107,15 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	const fabViewedEventTriggered = useRef(false);
 
 	const {
-		id: collectionId,
+		collectionsInfo = {},
 		cityCode,
 		currentCityCode,
 		query,
 		helmetFunctions,
+		lang,
 	} = props;
+
+	const { id: collectionId } = collectionsInfo;
 
 	const { product_id, utm_source, utm_medium } = query;
 
@@ -103,9 +125,11 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 		highlightTGID = Number(product_id);
 	}
 
-	const hasValidHighlightedTGID = useSelector(
-		state => !!getProductCard(state, highlightTGID),
-	);
+	const hasValidHighlightedTGID = useSelector(state => {
+		const { primaryCollection } =
+			getProductCard(state, highlightTGID) ?? {};
+		return collectionId === primaryCollection?.id;
+	});
 
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
@@ -139,7 +163,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 
 	const scrollToTop = useCallback(() => {
 		if (experiencesSectionRef.current) {
-			const scrollTopOffset = 80;
+			const scrollTopOffset = isDesktop ? 160 : 80;
 			const elementPosition =
 				experiencesSectionRef.current.getBoundingClientRect().top +
 				window.scrollY;
@@ -162,15 +186,31 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 			});
 		}
 	}, [showFloatingActionButton, fabViewedEventTriggered, collectionId]);
+	const city = useSelector(state => getCurrentCity(state));
+
+	const { linkTexts, linkUrls } = getBreadcrumbsForCollectionPage({
+		collection: collectionsInfo,
+		city,
+		lang,
+	});
 
 	const styles = dayTripsCollectionPageRecipe({
 		isDesktop,
 		showFloatingActionButton,
+		hasReviews,
 	});
 
 	return (
 		<div className={styles.root}>
 			<HelmetUtilities {...helmetFunctions} />
+
+			<div className={styles.breadCrumbContainer}>
+				<BreadCrumb
+					linkTexts={linkTexts}
+					linkUrls={linkUrls}
+					isMobile={!isDesktop}
+				/>
+			</div>
 			<div className={styles.floatingActionButtonContainer}>
 				<Button
 					as='button'
@@ -254,6 +294,20 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 							city: currentCityCode as never,
 						})}
 					/>
+				</LazyComponent>
+			</div>
+			<div
+				id='below-fold-sections'
+				className={styles.belowFoldSectionsContainer}
+			>
+				<LazyComponent>
+					<Conditional if={isDesktop}>
+						<BelowFoldSectionsDesktop {...props} />
+					</Conditional>
+
+					<Conditional if={!isDesktop}>
+						<BelowFoldSectionsMobile {...props} />
+					</Conditional>
 				</LazyComponent>
 			</div>
 		</div>

@@ -1,13 +1,6 @@
-import type {
-	MutableRefObject} from 'react';
-import {
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { MutableRefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import AdyenCheckout from '@adyen/adyen-web';

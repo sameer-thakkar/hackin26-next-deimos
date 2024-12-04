@@ -1,4 +1,4 @@
-import type { ReactNode} from 'react';
+import type { ReactNode } from 'react';
 import React, { useEffect } from 'react';
 import type { ReactElement } from 'react-markdown/lib/react-markdown';
 /* eslint-disable-next-line no-restricted-imports */
@@ -36,13 +36,11 @@ import {
 	ANALYTICS_PROPERTIES,
 	TRIGGERED_BY,
 } from 'Constants/analytics';
-import type {
-	TPaymentMethod,
-	TPaymentMethodIcon} from 'Constants/constants';
+import type { TPaymentMethod, TPaymentMethodIcon } from 'Constants/constants';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
-	PAYMENT_METHODS_CONTAINER_ID
+	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

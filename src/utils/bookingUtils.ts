@@ -1,10 +1,9 @@
 import find from 'lodash/find';
 import type {
 	customUserFieldModelType,
-	customUserFieldType} from 'Models/customField';
-import {
-	createUserFieldModel
+	customUserFieldType,
 } from 'Models/customField';
+import { createUserFieldModel } from 'Models/customField';
 import type { Booking, BookingDetailsPayload } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';

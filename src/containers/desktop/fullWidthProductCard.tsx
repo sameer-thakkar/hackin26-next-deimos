@@ -15,7 +15,7 @@ import {
 	getProductCard,
 } from 'Utils/stateUtils';
 
-import { TCurrency } from 'ReduxTypes/generics';
+import type { TCurrency } from 'ReduxTypes/generics';
 
 import {
 	ANALYTICS_EVENTS,

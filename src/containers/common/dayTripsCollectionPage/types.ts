@@ -7,6 +7,7 @@ export type TDayTripsCollectionPageProps = {
 	collectionsInfo: any;
 	paginationParams: any;
 	helmetFunctions: any;
+	lang: string;
 };
 
 export type TExperiencesSectionProps = {

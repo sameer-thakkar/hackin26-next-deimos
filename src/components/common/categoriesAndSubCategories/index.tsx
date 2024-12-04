@@ -1,11 +1,5 @@
-import type {
-	MouseEventHandler} from 'react';
-import React, {
-	forwardRef,
-	useEffect,
-	useMemo,
-	useState,
-} from 'react';
+import type { MouseEventHandler } from 'react';
+import React, { forwardRef, useEffect, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import classNames from 'classnames';

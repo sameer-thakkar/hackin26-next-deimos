@@ -42,12 +42,11 @@ import {
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
-import type {
-	TPaymentMethod} from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
 import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
-	PAYMENT_METHOD
+	PAYMENT_METHOD,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

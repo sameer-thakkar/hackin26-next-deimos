@@ -5,7 +5,7 @@ import NextFutureImage from 'next/image';
 
 import { imgixLoader, makeIMGIXUrl, sanitiseImageUrl } from 'Utils/imageUtils';
 
-import { CustomImageProps } from './interface';
+import type { CustomImageProps } from './interface';
 import {
 	getLayoutAssociatedFutureImageStyle,
 	getShimmerStringSVGMarkup,

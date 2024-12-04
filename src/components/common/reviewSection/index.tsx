@@ -183,6 +183,7 @@ const ReviewSection = ({
 
 	return (
 		<GradientWrapper
+			id='review-section-wrapper'
 			isCollectionPage={!!collection}
 			$isDarkVariant={variant === 'dark'}
 		>

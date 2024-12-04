@@ -162,6 +162,7 @@ const TopAttractionSection = ({
 	return (
 		<Conditional if={!collectionIds || updatedCollectionIds?.length > 0}>
 			<TopAttractionSectionWrapper
+				id='top-attraction-section-wrapper'
 				isCategoriesPage={isCategoriesPage}
 				$hasTransparentBackground={
 					hasTransparentBackground || showRevampedCityPage

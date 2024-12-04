@@ -9,11 +9,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import Heading from 'Components/common/heading';
 import MultiSelectionFilter from 'Components/common/multiSelectionFilter';
-import type {
-	TMultiSelectionFilterOptionItem} from 'Components/common/multiSelectionFilter/interface';
-import {
-	TMultiSelectionFilterPosition,
-} from 'Components/common/multiSelectionFilter/interface';
+import type { TMultiSelectionFilterOptionItem } from 'Components/common/multiSelectionFilter/interface';
+import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionFilter/interface';
 import { FilterSkeleton } from 'Components/common/multiSelectionFilter/skeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';

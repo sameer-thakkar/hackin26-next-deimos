@@ -1,11 +1,5 @@
-import type {
-	MouseEvent as ReactMouseEvent} from 'react';
-import {
-	useCallback,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { MouseEvent as ReactMouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 
 import { Button } from '@headout/eevee';
 

@@ -73,6 +73,7 @@ import {
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	COLLECTION_PAGE_PRODUCT_CARD_COUNT,
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
 	DEVICE_TYPE,
@@ -421,7 +422,7 @@ CollectionsPage.getInitialProps = async ({
 				params: paginationParams,
 				cityCode,
 				lang,
-				limit: 9,
+				limit: COLLECTION_PAGE_PRODUCT_CARD_COUNT,
 			}),
 		);
 
@@ -433,7 +434,7 @@ CollectionsPage.getInitialProps = async ({
 				secondaryCityCode: paramCityCode,
 				cityCode: collectionPrimaryCityCode,
 				lang,
-				limit: 9,
+				limit: COLLECTION_PAGE_PRODUCT_CARD_COUNT,
 			}),
 		);
 

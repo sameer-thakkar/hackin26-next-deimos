@@ -6,7 +6,7 @@ import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
-import { FilterTimeProps } from 'Components/common/seatmapSelectPage/timeSelection/inteface';
+import type { FilterTimeProps } from 'Components/common/seatmapSelectPage/timeSelection/inteface';
 import {
 	InlineLoader,
 	LoaderWrapper,

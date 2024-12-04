@@ -1,7 +1,7 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
-import { Booking } from 'src/types/booking';
-import { CartItem } from 'src/types/cart';
+import type { Booking } from 'src/types/booking';
+import type { CartItem } from 'src/types/cart';
 
 import {
 	getBookingId,
@@ -11,7 +11,7 @@ import {
 	initialBookingState,
 	isBroadwayShow,
 } from 'Utils/bookingUtils';
-import { ICartSelectionItemDetails } from 'Utils/crossSell/types';
+import type { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import { customMergeDeep } from 'Utils/gen';
 import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';

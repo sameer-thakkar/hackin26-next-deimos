@@ -1,10 +1,11 @@
 import {
-	// getBlogsByCollectionId,
+	getBlogsByCollectionId,
+	getCitiesMap,
 	getCollectionById,
 	getCurrentPage,
 	getFetchingStatus,
 	getNearByCityCodes,
-	// getPoiInfo,
+	getPoiInfo,
 	getProductListByCityCode,
 	getSandboxID,
 } from 'Utils/stateUtils';
@@ -21,11 +22,12 @@ export const mapStateToProps = (
 	ownProps: DayTripsCollectionPageOwnPropsType,
 ) => ({
 	collectionsInfo: getCollectionById(state, ownProps.id),
+	citiesMap: getCitiesMap(state),
 	productListInfo: getProductListByCityCode(state, ownProps.cityCode),
 	isFetching: getFetchingStatus(state),
 	pageType: getCurrentPage(state),
-	// blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
+	blogPosts: getBlogsByCollectionId({ state, collectionId: ownProps.id }),
 	nearByCityCodes: getNearByCityCodes(state),
 	hsid: getSandboxID(state),
-	// poiInfo: getPoiInfo(state, { collectionID: Number(ownProps.id) })?.[0],
+	poiInfo: getPoiInfo(state, { collectionID: Number(ownProps.id) })?.[0],
 });

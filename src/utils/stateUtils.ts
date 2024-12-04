@@ -22,8 +22,7 @@ import type { TReduxState as TPersonaReduxState } from 'ReduxTypes/persona';
 import type { TPOIThunkParams, TReduxState } from 'ReduxTypes/poi';
 import type { TIsFetching, TReviewStateReviews } from 'ReduxTypes/review';
 
-import type {
-	BANNERS_PLATFORM} from 'Constants/constants';
+import type { BANNERS_PLATFORM } from 'Constants/constants';
 import {
 	BANNER_NON_CITY_KEY,
 	FALLBACK_GUEST_COUNT,

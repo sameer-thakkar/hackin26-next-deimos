@@ -21,7 +21,7 @@ import {
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
-import { MAX_FULL_WIDTH_PRODUCT_CARDS } from '../../const';
+import { MAX_FULL_WIDTH_PRODUCT_CARDS } from '../../constants';
 import type { TExperiencesSectionProps } from '../../types';
 import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
