@@ -1120,6 +1120,13 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			cookieChannel = headerChannel;
 		}
 
+		if (countryCode) {
+			const cookieCountry = cookies[COOKIE.COUNTRY_CODE];
+			if (cookieCountry !== countryCode) {
+				setCookie(ctx, COOKIE.COUNTRY_CODE, countryCode);
+			}
+		}
+
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);
 

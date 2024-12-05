@@ -411,6 +411,7 @@ export const COOKIE = {
 	TTD_TGIDS: 'ttd-tgids',
 	PARTNER_TRACE_ID: 'partner-trace-id',
 	USER_PREFERENCES: 'user-preferences',
+	COUNTRY_CODE: 'countryCode',
 };
 
 export const PROMOTION_TYPES = {
