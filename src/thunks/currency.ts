@@ -1,9 +1,7 @@
 import { notify } from 'Components/common/notify';
 
 import fetch from 'Utils/fetchWrapper';
-import { isWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
-import { getHost } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
@@ -20,20 +18,14 @@ export const fetchCurrencies =
 		countryCode,
 		currencyFromUrl,
 		skipLocationBased = false,
-		host,
 	}: {
 		cookieCurrency?: string;
 		countryCode?: string;
 		currencyFromUrl?: string;
 		skipLocationBased?: boolean;
-		host?: string;
 	} = {}) =>
 	(dispatch: any, getState: any) => {
-		const resolvedHost = host ?? getHost(getState());
-		const isWhitelabelMicrobrand = !!(
-			isWhitelabel({ host: resolvedHost }) ||
-			resolvedHost?.startsWith('book.')
-		);
+		const isWhitelabelMicrobrand = false;
 
 		dispatch(requestCurrencies());
 		const fetchCurrencyMap = () => {

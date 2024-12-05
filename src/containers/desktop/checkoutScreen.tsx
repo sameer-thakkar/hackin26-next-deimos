@@ -37,7 +37,6 @@ import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
 import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
-import { VariantLevelBooster } from 'Components/common/scarcityBoosters/VariantLevelBooster';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
@@ -87,7 +86,6 @@ import {
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
@@ -127,7 +125,6 @@ import {
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
 	LIVE_PRICING,
-	LOG_CATEGORIES,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -455,8 +452,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			location,
 			isFetchingBreakup,
-			shouldTrackHomeCurrencyExperiment,
-			hsid,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -591,13 +586,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				this.setState({ checkoutStarted: true }, () => {
 					const shouldTrackCheckoutStartedEvent =
 						!hasRedirectedFromPaymentFlow(location);
-
-					if (shouldTrackHomeCurrencyExperiment) {
-						getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
-							hsid,
-						);
-					}
 
 					if (shouldTrackCheckoutStartedEvent) {
 						this.sendCheckoutStartedEvent();
