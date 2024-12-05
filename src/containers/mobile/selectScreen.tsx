@@ -959,7 +959,10 @@ class SelectScreen extends React.Component<
 					}
 				>
 					{hasBookPageInstructions && (
-						<BookPageBanner markdown={bookPageInstructions} />
+						<BookPageBanner
+							markdown={bookPageInstructions}
+							showGreyBannerBackground
+						/>
 					)}
 				</Conditional>
 

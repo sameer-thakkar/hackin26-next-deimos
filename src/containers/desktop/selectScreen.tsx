@@ -1011,6 +1011,7 @@ const SelectScreen = ({
 						<BookPageBanner
 							markdown={bookPageInstructions}
 							showPromoBanner={showPromoBanner}
+							showGreyBannerBackground
 						/>
 					)}
 

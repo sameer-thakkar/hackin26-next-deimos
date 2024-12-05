@@ -1,7 +1,6 @@
-import React, { useEffect, useMemo } from 'react';
+import type { CSSProperties } from 'react';
+import { useEffect, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
-import { useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -11,20 +10,8 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { Info } from 'Assets/commonSvgs';
 
-import {
-	shouldTriggerScarcityBoosterExperiment,
-	useScarcityBoosters,
-} from 'Hooks/useScarcityBoosters';
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import {
-	getPriceFetchingStatus,
-	getPricing,
-	getSandboxID,
-	getSelectedDate,
-} from 'Utils/stateUtils';
 
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -36,7 +23,7 @@ export const StyledBanner = styled.div<{
 	isSingleItem: boolean;
 	$isArabianGrandPrixProduct: boolean;
 	$isExperimentalSelectPage?: boolean;
-	containerStyles?: React.CSSProperties;
+	containerStyles?: CSSProperties;
 	$showGrayBackground?: boolean;
 }>`
 	width: 100%;
@@ -178,6 +165,7 @@ type BookPageBannerProps = {
 	showPromoBanner?: boolean;
 	shouldClampText?: boolean;
 	isExperimentalSelectPage?: boolean;
+	showGreyBannerBackground?: boolean;
 	containerStyles?: React.CSSProperties;
 };
 
@@ -188,25 +176,14 @@ const BookPageBanner = ({
 	showPromoBanner = false,
 	shouldClampText = false,
 	isExperimentalSelectPage = false,
+	showGreyBannerBackground = false,
 	containerStyles = {},
 }: BookPageBannerProps) => {
-	const [clampText, setClampText] = React.useState(shouldClampText);
-	const [isTextClamped, setIsTextClamped] = React.useState(false);
+	const [clampText, setClampText] = useState(shouldClampText);
+	const [isTextClamped, setIsTextClamped] = useState(false);
 	const isArabianGrandPrixProduct = checkIfArabianGrandPrixProduct(id);
 
 	const unClampText = () => setClampText(false);
-	const { query } = useRouter();
-	const { id: tgid } = query;
-
-	const { pricing, selectedDate, isPriceFetchInProgress } = useSelector(
-		state => {
-			return {
-				pricing: getPricing(state, tgid) ?? {},
-				selectedDate: getSelectedDate(state, tgid),
-				isPriceFetchInProgress: getPriceFetchingStatus(state, tgid),
-			};
-		},
-	);
 
 	useEffect(() => {
 		const element = document.querySelector('.markdown-wrapper');
@@ -220,20 +197,6 @@ const BookPageBanner = ({
 		? markdown.replace(/ /g, '')?.indexOf('\n-') === -1
 		: false;
 
-	const { hsid } = useSelector((state: any) => ({
-		hsid: getSandboxID(state),
-	}));
-
-	const usingScarcityBoosters = useMemo(
-		() =>
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
-				hsid,
-				true,
-			) === VARIANTS.SHOW_SCARCITY_BOOSTERS,
-		[hsid],
-	);
-
 	return (
 		<StyledBanner
 			showPromoBanner={showPromoBanner}
@@ -242,7 +205,7 @@ const BookPageBanner = ({
 			isSingleItem={isSingleItem}
 			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			$isExperimentalSelectPage={isExperimentalSelectPage}
-			$showGrayBackground={usingScarcityBoosters}
+			$showGrayBackground={showGreyBannerBackground}
 			containerStyles={containerStyles}
 		>
 			<div className='markdown-container'>
