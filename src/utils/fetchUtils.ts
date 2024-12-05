@@ -91,8 +91,7 @@ export const getBaseRequestOptions = (
 
 	const ttdPromoDetails = getEncodedTTDPromoDetails(state);
 	const country = getUserCountryCode(state);
-	if (country && isServer())
-		headers.set(CUSTOM_HEADER.FORWARDED_COUNTRY_CODE, country);
+	if (country) headers.set(CUSTOM_HEADER.FORWARDED_COUNTRY_CODE, country);
 
 	const channel = getChannel(state);
 	if (ttdPromoDetails?.length) {
