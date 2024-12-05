@@ -517,7 +517,6 @@ export const NO = {
 			'Bruk cashback til å bestille opplevelser i over 80 byer over hele verden!',
 
 		DISCOUNT: 'Rabatt',
-		FEES: 'Avgifter',
 		FEES_FOR: 'Avgifter for {0}',
 	},
 
@@ -1036,9 +1035,6 @@ export const NO = {
 
 			TOOLTIP_TEXT:
 				'Gebyrene inkluderer kostnader for betalingsbehandling og leverandørrelaterte kostnader. Det hjelper oss med å tilby kundestøtte døgnet rundt og drifte en trygg og global markedsplass.',
-
-			TOOLTIP_MESSAGE:
-				'Gebyrene inkluderer kostnader for betalingsbehandling og leverandørrelaterte kostnader.',
 		},
 	},
 

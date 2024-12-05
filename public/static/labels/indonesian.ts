@@ -351,7 +351,6 @@ export const ID = {
 		},
 
 		DISCOUNT: 'Diskon',
-		FEES: 'Biaya',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -825,9 +824,6 @@ export const ID = {
 
 			TOOLTIP_TEXT:
 				'Biaya termasuk biaya pemrosesan pembayaran dan biaya terkait pasokan. Hal ini membantu kami menawarkan dukungan concierge 24/7 dan menjalankan marketplace global yang aman.',
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 

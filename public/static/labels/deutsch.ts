@@ -528,7 +528,6 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			'Nutzen Sie Ihr Cashback, um Erlebnisse in über 80 Städten weltweit zu buchen!',
 
 		DISCOUNT: 'Rabatt',
-		FEES: 'Gebühren',
 		FEES_FOR: 'Gebühren für {0}',
 	},
 
@@ -1110,10 +1109,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 			TEXT: 'Servicegebühr',
 
 			TOOLTIP_TEXT:
-				'Die Gebühren beinhalten die Kosten für die Zahlungsabwicklung und die Lieferung. Dadurch können wir einen 24-Stunden Support anbieten und einen sicheren, globalen Marktplatz betreiben.',
-
-			TOOLTIP_MESSAGE:
-				'Im Kaufpreis sind Bearbeitungsgebühren sowie Erlebniskosten enthalten.',
+				'Esta tasa cubre los gastos de los pagos en línea, el servicio de asistencia 24/7 y nos ayuda a ofrecer un mercado global de confianza.',
 		},
 	},
 
@@ -2052,7 +2048,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		VENDOR_SERVICE_FEE: 'Servicegebühr des Anbieters',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Sitzplatzreservierung',
-		FEE: 'Gebühr',
+		FEE: 'Buchungsgebühr',
 	},
 
 	COMMON_PAX_AVAILABILITY: 'Maximal {0} Tickets pro Buchung',

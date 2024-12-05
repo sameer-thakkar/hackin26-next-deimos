@@ -533,8 +533,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 		CASHBACK_BLOCK_SUBHEADING:
 			'Utiliza tu cashback para reservar experiencias en más de 80 ciudades alrededor del mundo.',
-
-		FEES: 'Comisión',
 		FEES_FOR: 'tasas de {0}',
 	},
 
@@ -1141,10 +1139,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			TEXT: 'Cargo por servicio',
 
 			TOOLTIP_TEXT:
-				'El cargo por servicio incluye los gastos de tramitación de pagos y los gastos relacionados con proveedores. El cargo por servicio nos ayuda a ofrecer un servicio de atención al cliente 24 horas al día, 7 días a la semana y a operar una plataforma en línea, segura y global.',
-
-			TOOLTIP_MESSAGE:
-				'Las tasas incluyen los costes de tramitación del pago y de la experiencia.',
+				'Esta tasa cubre los gastos de los pagos en línea, el servicio de asistencia 24/7 y nos ayuda a ofrecer un mercado global de confianza.',
 		},
 	},
 
@@ -2089,7 +2084,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		VENDOR_SERVICE_FEE: 'Tasa de servicio del proveedor',
 		INTREPID_MEUSEUM: 'Museo Intrepid',
 		SEAT_RESERVATION_FEE: 'Tasa de reserva de asiento',
-		FEE: 'Tasa',
+		FEE: 'Tasa de reserva',
 	},
 
 	COMMON_PAX_AVAILABILITY:

@@ -223,7 +223,6 @@ export const ZH_HANT = {
 		},
 
 		DISCOUNT: '折扣',
-		FEES: '額外費用',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -651,9 +650,6 @@ export const ZH_HANT = {
 
 			TOOLTIP_TEXT:
 				'費用包括付款處理費和與供應商有關的費用。它可以幫助我們提供24/7禮賓服務，並運營一個安全的全球市場。',
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 

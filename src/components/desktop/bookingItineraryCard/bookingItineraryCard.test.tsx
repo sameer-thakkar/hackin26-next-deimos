@@ -72,10 +72,10 @@ describe('bookingItineraryCard', () => {
 
 		expect(onBookNowClick).toBeCalledTimes(1);
 
-		await userEvent.hover(screen.getByText('Fee'));
+		await userEvent.hover(screen.getByText('Booking fee'));
 		expect(
 			screen.getByText(
-				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
+				'This small fee supports online payment processing charges, 24x7 concierge service, and helps us run a trusted global marketplace.',
 			),
 		).toBeInTheDocument();
 	});
@@ -122,7 +122,7 @@ describe('bookingItineraryCard', () => {
 			screen.getByText('Skip-the-Line Tickets to Seville Cathedr...'),
 		).toBeInTheDocument();
 		expect(screen.getByText('Select a date')).toBeInTheDocument();
-		expect(screen.getByText('Fees')).toBeInTheDocument();
+		expect(screen.getByText('Booking fee')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
 		expect(screen.getByText('Headout discount')).toBeInTheDocument();
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();
@@ -130,7 +130,7 @@ describe('bookingItineraryCard', () => {
 			screen.getByText('Your card will be charged in EUR'),
 		).toBeInTheDocument();
 		expect(
-			screen.queryByText('Fees for Skip-the-Line Tickets...'),
+			screen.queryByText('Skip-the-Line Tickets to Sev...'),
 		).toBeNull();
 		const paypalBookButton = screen.getByLabelText('paypal');
 
@@ -138,13 +138,17 @@ describe('bookingItineraryCard', () => {
 
 		expect(onBookNowClick).toBeCalledTimes(1);
 
-		await userEvent.hover(screen.getByText('Fees'));
+		await userEvent.hover(screen.getByText('Booking fee'));
 		expect(
-			screen.getByText('Fees for Skip-the-Line Tickets...'),
+			screen.getByRole('heading', { name: 'Booking fee' }),
 		).toBeInTheDocument();
 		expect(
+			screen.queryByText('Skip-the-Line Tickets to Seville Cathedr...'),
+		).toBeInTheDocument();
+
+		expect(
 			screen.getByText(
-				'The fees includes payment processing charges and supply related costs.',
+				'This small fee supports online payment processing charges, 24x7 concierge service, and helps us run a trusted global marketplace.',
 			),
 		).toBeInTheDocument();
 	});

@@ -523,7 +523,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Use o seu cashback para reservar experiências em mais de 80 cidades ao redor do mundo.',
 
 		DISCOUNT: 'Desconto',
-		FEES: 'Taxas',
 		FEES_FOR: 'Preços por {0}',
 	},
 
@@ -1106,10 +1105,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			TEXT: 'Taxa de serviço',
 
 			TOOLTIP_TEXT:
-				'As taxas incluem cobranças de processamento de pagamentos e custos relativos aos fornecedores. Além de permitir que tenhamos um serviço de atendimento disponível 24h e possamos oferecer um mercado global seguro',
-
-			TOOLTIP_MESSAGE:
-				'As taxas incluem taxas de processamento de pagamento e custos relacionados a suprimentos.',
+				'Essa pequena taxa cobre os custos de transações online, atendimento 24 h por dia e nos ajuda a manter um marketplace global confiável.',
 		},
 	},
 
@@ -2044,7 +2040,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		VENDOR_SERVICE_FEE: 'Taxa do prestador de serviços',
 		INTREPID_MEUSEUM: 'Museu Intrepid',
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
-		FEE: 'Taxa',
+		FEE: 'Taxa de reserva',
 	},
 
 	COMMON_PAX_AVAILABILITY:

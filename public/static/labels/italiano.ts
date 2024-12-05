@@ -848,7 +848,6 @@ export const IT = {
 			'Usa il cashback per prenotare esperienze in oltre 80 città di tutto il mondo!',
 
 		DISCOUNT: 'Sconto',
-		FEES: 'Tariffe',
 		FEES_FOR: 'Spese per {0}',
 	},
 
@@ -1118,10 +1117,7 @@ export const IT = {
 			TEXT: 'Tariffa di gestione',
 
 			TOOLTIP_TEXT:
-				'Le tariffe di gestione includono i costi di elaborazione dei pagamenti e i costi relativi alle forniture. Le tariffe ci aiutano a offrire un supporto clienti attivo 24 ore su 24, 7 giorni su 7 e a gestire una piattaforma online globale e sicura.',
-
-			TOOLTIP_MESSAGE:
-				"Le spese includono i costi per l'elaborazione del pagamento e la fornitura dell'esperienza.",
+				'Questo contributo supporta le spese per i pagamenti online, il servizio portineria 24x7 e ci aiuta a gestire un mercato globale affidabile.',
 		},
 	},
 
@@ -2040,7 +2036,7 @@ export const IT = {
 		VENDOR_SERVICE_FEE: 'Tassa di servizio del fornitore',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Costo di prenotazione dei posti',
-		FEE: 'Costo',
+		FEE: 'Costo prenotazione',
 	},
 
 	COMMON_PAX_AVAILABILITY:

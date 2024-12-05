@@ -1,4 +1,4 @@
-import { MutableRefObject } from 'react';
+import type { MutableRefObject } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -6,8 +6,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ToolTipWrapper } from 'Components/common/toolTip';
-
-import { Info } from 'Assets/svg/checkout/Info';
 
 import {
 	getCurrency,
@@ -51,17 +49,6 @@ export const FeeText = styled(Fees)<{ $disableTooltip?: boolean }>`
 		$disableTooltip ? 'none' : 'underline'};
 `;
 
-const FeeMessageWithIcon = styled.div`
-	display: grid;
-	grid-template-columns: auto 1fr;
-	column-gap: 4px;
-	& > div {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-		color: ${colors.GREY.G3};
-		margin-top: -2px;
-	}
-`;
-
 export const FeeValue = styled(Fees)`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 	position: relative;
@@ -79,9 +66,11 @@ export const FeeValue = styled(Fees)`
 				}`};
 `;
 
-const Message = styled.div`
+const Message = styled.div<{ $showTooltipOnClick?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.LIST_SMALL)}
 	color: ${colors.GREY['66']};
+	padding: ${({ $showTooltipOnClick }) =>
+		$showTooltipOnClick ? '0.25rem' : 0};
 `;
 
 export const AdditionalFees = ({
@@ -119,23 +108,22 @@ export const AdditionalFees = ({
 					showInfoIconOnMobile={false}
 					tooltipRef={tooltipRef}
 					tooltipHTML={
-						showTooltipOnClick ? (
-							<div onClick={e => e.stopPropagation()}>
-								<FeeMessageWithIcon>
-									<Info />
-									<div>
-										{
-											strings.EXTRA_CHARGES.SERVICE_FEE
-												.TOOLTIP_TEXT
-										}
-									</div>
-								</FeeMessageWithIcon>
-							</div>
-						) : (
-							<Message>
+						<div
+							onClick={
+								showTooltipOnClick
+									? e => e.stopPropagation()
+									: undefined
+							}
+							onKeyUp={
+								showTooltipOnClick
+									? e => e.stopPropagation()
+									: undefined
+							}
+						>
+							<Message $showTooltipOnClick={showTooltipOnClick}>
 								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
 							</Message>
-						)
+						</div>
 					}
 					position='br'
 					tooltipType='service fee'

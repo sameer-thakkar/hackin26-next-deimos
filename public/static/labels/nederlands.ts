@@ -523,7 +523,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Gebruik je cashback om ervaringen te boeken in 80+ steden wereldwijd!',
 
 		DISCOUNT: 'Korting',
-		FEES: 'Vergoedingen',
 		FEES_FOR: 'Kosten voor {0}',
 	},
 
@@ -1097,10 +1096,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			TEXT: 'Servicekosten',
 
 			TOOLTIP_TEXT:
-				'De kosten omvatten verwerkingskosten en aan aanbod gerelateerde kosten. Het helpt ons om 24/7 support te bieden en een veilige, wereldwijde marktplaats te coördineren.',
-
-			TOOLTIP_MESSAGE:
-				'De uitgaven zijn de kosten voor het verwerken van de betaling en het aanbieden van de ervaring.',
+				'Deze kleine vergoeding ondersteunt de kosten voor online betalingsverwerking, 24x7 conciërgeservice en helpt ons een betrouwbare globale marktplaats te beheren.',
 		},
 	},
 
@@ -2035,7 +2031,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		VENDOR_SERVICE_FEE: 'Servicekosten verkoper',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Stoelreservering',
-		FEE: 'Kosten',
+		FEE: 'Boekingskosten',
 	},
 
 	COMMON_PAX_AVAILABILITY:

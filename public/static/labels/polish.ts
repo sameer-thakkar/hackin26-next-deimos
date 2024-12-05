@@ -454,7 +454,6 @@ export const PL = {
 			'Wykorzystaj swój rabat, aby rezerwować wycieczki w ponad 80 miastach na całym świecie!',
 
 		DISCOUNT: 'Zniżka',
-		FEES: 'Opłaty',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -936,9 +935,6 @@ export const PL = {
 
 			TOOLTIP_TEXT:
 				'Opłata zawiera koszty przetwarzania płatności oraz koszty związane z dostarczaniem. Pomaga nam oferować kompleksowe wsparcie 24/7 i prowadzić bezpieczny, globalny portal.',
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 

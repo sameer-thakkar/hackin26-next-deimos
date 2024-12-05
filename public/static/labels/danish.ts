@@ -522,7 +522,6 @@ export const DA = {
 			'Brug din cashback til at booke oplevelser i mere end 80 byer over hele verden!',
 
 		DISCOUNT: 'Rabat',
-		FEES: 'Gebyrer',
 		FEES_FOR: 'Gebyrer for {0}',
 	},
 
@@ -1048,9 +1047,6 @@ export const DA = {
 
 			TOOLTIP_TEXT:
 				'Gebyrerne inkluderer gebyrer for betalingsbehandling og forsyningsrelaterede omkostninger. De bidrager til, at vi kan tilbyde "portner"-support døgnet rundt og drive en sikker, global markedsplads.',
-
-			TOOLTIP_MESSAGE:
-				'Gebyrerne inkluderer gebyrer for betalingsbehandling og forsyningsrelaterede omkostninger.',
 		},
 	},
 

@@ -9,10 +9,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Row = styled.div`
 	display: flex;
 	justify-content: space-between;
-	gap: 0.5rem;
+	gap: 0.75rem;
+	align-items: center;
 `;
 
-const Selection = styled.div<{ $color?: string; $isMobile: boolean }>`
+export const Selection = styled.div<{ $color?: string; $isMobile: boolean }>`
 	${({ $isMobile }) =>
 		$isMobile
 			? getFontDetailsByLabel(TYPE_LABELS.TABLE_REGULAR)

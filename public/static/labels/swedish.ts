@@ -520,7 +520,6 @@ export const SV = {
 			'Använd din återbetalning för att boka upplevelser i över 80 städer över hela världen!',
 
 		DISCOUNT: 'Rabatt',
-		FEES: 'Avgifter',
 		FEES_FOR: 'Avgifter för {0}',
 	},
 
@@ -1048,9 +1047,6 @@ export const SV = {
 
 			TOOLTIP_TEXT:
 				'Avgifterna inkluderar betalningshantering och leveransrelaterade kostnader. Det hjälper oss att erbjuda conciergesupport dygnet runt och att driva en säker, global marknadsplats.',
-
-			TOOLTIP_MESSAGE:
-				'Avgifterna inkluderar betalningshantering och leveransrelaterade kostnader.',
 		},
 	},
 

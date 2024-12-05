@@ -541,7 +541,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Use your cashback to book experiences across 80+ cities worldwide!',
 
 		DISCOUNT: 'Discount',
-		FEES: 'Fees',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -1116,10 +1115,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			TEXT: 'Service Fee',
 
 			TOOLTIP_TEXT:
-				'The fees includes payment processing charges and supply related costs. It helps us offer 24/7 concierge support and run a safe, global marketplace.',
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
+				'This small fee supports online payment processing charges, 24x7 concierge service, and helps us run a trusted global marketplace.',
 		},
 	},
 
@@ -2116,7 +2112,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		VENDOR_SERVICE_FEE: 'Vendor service fee',
 		INTREPID_MEUSEUM: 'Intrepid museum',
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
-		FEE: 'Fee',
+		FEE: 'Booking fee',
 	},
 
 	COMMON_PAX_AVAILABILITY:

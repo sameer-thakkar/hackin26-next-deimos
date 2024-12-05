@@ -546,7 +546,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Utilisez votre cashback pour réserver des expériences dans plus de 80 villes du monde entier !',
 
 		DISCOUNT: 'Réduction',
-		FEES: 'Frais de réservation',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -1145,10 +1144,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			TEXT: 'Frais de service',
 
 			TOOLTIP_TEXT:
-				"Les frais comprennent le traitement des paiements et les coûts liés à l'approvisionnement. Cela nous permet d'offrir un service 24h sur 24 et 7 jours sur 7 et de gérer un marché mondial sécurisé.",
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
+				"Ce montant permet de couvrir les frais des paiements en ligne, l'assistance 24/7, et à gérer une entreprise internationale de confiance.",
 		},
 	},
 
@@ -2089,7 +2085,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VENDOR_SERVICE_FEE: 'Frais de service du vendeur',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Frais de réservation de siège',
-		FEE: 'Frais',
+		FEE: 'Frais de dossier',
 	},
 
 	COMMON_PAX_AVAILABILITY:

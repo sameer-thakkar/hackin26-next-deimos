@@ -528,7 +528,6 @@ export const TR = {
 			"Dünya çapında 80'den fazla şehirde deneyim rezervasyonu yapmak için para iadenizi kullanın!",
 
 		DISCOUNT: 'İndirim',
-		FEES: 'Ücretler',
 		FEES_FOR: '{0} için ücretler',
 	},
 
@@ -1050,9 +1049,6 @@ export const TR = {
 
 			TOOLTIP_TEXT:
 				'Ücretler, ödeme işlem ücretlerini ve tedarikle ilgili maliyetleri içerir. Bu sayede 7/24 danışmanlık desteği sağlayarak güvenli ve küresel bir platformu hayata geçirebiliyoruz.',
-
-			TOOLTIP_MESSAGE:
-				'Ücretler, ödeme işlem ücretlerini ve tedarikle ilgili maliyetleri içerir.',
 		},
 	},
 

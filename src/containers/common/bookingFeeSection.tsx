@@ -134,7 +134,7 @@ const BookingFeeSection = ({ breakup, currency, pricing }: any) => {
 				<BreakupRow onClick={() => toggleBreakup(!isBreakupActive)}>
 					{/* @ts-expect-error TS(2769): No overload matches this call. */}
 					<TotalFeeBreakup isActive={isBreakupActive}>
-						{strings.CP_BREAKUP_SECTION_TYPES.FEES}
+						{strings.FEE_TYPES.FEE}
 						<ChevronDownSvg />
 					</TotalFeeBreakup>
 					<BreakupValue>

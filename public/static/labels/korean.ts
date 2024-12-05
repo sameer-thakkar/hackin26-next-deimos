@@ -277,7 +277,6 @@ export const KO = {
 		},
 
 		DISCOUNT: '할인',
-		FEES: '비용',
 		FEES_FOR: 'Fees for {0}',
 	},
 
@@ -699,9 +698,6 @@ export const KO = {
 
 			TOOLTIP_TEXT:
 				'해당 요금에는 결제 진행 비용 및 서비스 제공 관련 비용이 포함됩니다. 24시간 상시 서포트팀, 안전한 서비스, 전 세계 상품 공급을 지원이 해당됩니다.',
-
-			TOOLTIP_MESSAGE:
-				'The fees includes payment processing charges and supply related costs.',
 		},
 	},
 

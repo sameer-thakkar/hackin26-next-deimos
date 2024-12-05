@@ -521,7 +521,6 @@ export const RO = {
 			'Folosiți cashback-ul pentru a rezerva experiențe în peste 80 de orașe din întreaga lume!',
 
 		DISCOUNT: 'Reducere',
-		FEES: 'Taxe',
 		FEES_FOR: 'Taxe pentru {0}',
 	},
 
@@ -1058,9 +1057,6 @@ export const RO = {
 
 			TOOLTIP_TEXT:
 				'Comisioanele includ taxele de procesare a plăților și costurile legate de aprovizionare. Aceasta ne ajută să oferim asistență de concierge 24/7 și să administrăm o piață globală sigură.',
-
-			TOOLTIP_MESSAGE:
-				'Comisioanele includ taxele de procesare a plăților și costurile legate de aprovizionare.',
 		},
 	},
 

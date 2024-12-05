@@ -1,28 +1,28 @@
-import { MutableRefObject } from 'react';
+import type { MutableRefObject } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ToolTipWrapper } from 'Components/common/toolTip';
+import { overflowDisableWithEllipses } from 'Components/mobile/compactBookingItineraryCard/components/style';
 
-import { Info } from 'Assets/svg/checkout/Info';
-
-import { formatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { PriceDetail } from './PriceDetail';
+import { PriceDetail, Selection } from './PriceDetail';
 
 const Row = styled.div`
 	display: flex;
@@ -57,16 +57,22 @@ const FeeValue = styled(Fees)`
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
 `;
 
-const Layout = styled.div`
+const Layout = styled.div<{ $showTooltipOnClick: boolean }>`
 	display: flex;
 	flex-direction: column;
 	gap: 0.75rem;
 	overflow: hidden;
 	${getRemValuesForStyling({ 'margin-bottom': 12 })}
+	padding: ${({ $showTooltipOnClick }) =>
+		$showTooltipOnClick ? '0.25rem' : 0};
+	${Selection} {
+		${overflowDisableWithEllipses}
+	}
 `;
 
-const Message = styled.div`
-	${getRemValuesForStyling({ padding: 8 })}
+const Message = styled.div<{ $showTooltipOnClick: boolean }>`
+	padding: ${({ $showTooltipOnClick }) =>
+		$showTooltipOnClick ? '0.75rem' : '0.5rem 1.25rem'};
 	${getFontDetailsByLabel(TYPE_LABELS.LIST_SMALL)};
 	color: ${colors.GREY['66']};
 	display: flex;
@@ -77,9 +83,13 @@ const Message = styled.div`
 const ProcessingChargeWrapper = styled.div<{ $showTooltipOnClick: boolean }>`
 	background-color: ${colors.GREY.F8};
 	margin: ${({ $showTooltipOnClick }) =>
-		$showTooltipOnClick
-			? '0 -0.3125rem -0.3125rem'
-			: '0px -1.0625rem -0.9375rem'};
+		$showTooltipOnClick ? '0 -0.5rem -0.5rem' : '0 -1.25rem -0.9375rem'};
+`;
+
+const StyledBox = styled(Box)`
+	p {
+		font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
+	}
 `;
 
 export const ComboAdditionalFees = ({
@@ -106,7 +116,16 @@ export const ComboAdditionalFees = ({
 
 	const tooltipContent = (
 		<>
-			<Layout>
+			<Layout $showTooltipOnClick={showTooltipOnClick}>
+				<StyledBox>
+					<Text
+						role='heading'
+						textStyle='Semantics/UI Label/Large (Heavy)'
+						as='p'
+					>
+						{strings.FEE_TYPES.FEE}
+					</Text>
+				</StyledBox>
 				{tourFeesList.map((breakupItem: any) => {
 					const {
 						tourId,
@@ -117,13 +136,7 @@ export const ComboAdditionalFees = ({
 					return (
 						<Conditional if={extraChargesValue !== 0} key={tourId}>
 							<PriceDetail
-								selection={strings.formatString(
-									strings.CP_BREAKUP_SECTION_TYPES.FEES_FOR,
-									truncateWithEllipsis({
-										text: getPrefixedTourName(tour),
-										limit: 25,
-									}),
-								)}
+								selection={getPrefixedTourName(tour)}
 								price={formatPrice(extraChargesValue, currency)}
 								isMobile={isMobile}
 							/>
@@ -132,9 +145,8 @@ export const ComboAdditionalFees = ({
 				})}
 			</Layout>
 			<ProcessingChargeWrapper $showTooltipOnClick={showTooltipOnClick}>
-				<Message>
-					<Info />
-					{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_MESSAGE}
+				<Message $showTooltipOnClick={showTooltipOnClick}>
+					{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
 				</Message>
 			</ProcessingChargeWrapper>
 		</>
@@ -159,7 +171,7 @@ export const ComboAdditionalFees = ({
 				trackMultiple
 			>
 				<FeeText $isDesktop={isDesktop}>
-					{strings.CP_BREAKUP_SECTION_TYPES.FEES}
+					{strings.FEE_TYPES.FEE}
 				</FeeText>
 			</PriceBreakupItemTooltip>
 			<FeeValue $isDesktop={isDesktop}>

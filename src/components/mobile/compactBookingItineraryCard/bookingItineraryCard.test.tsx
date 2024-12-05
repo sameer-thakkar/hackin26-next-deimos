@@ -86,7 +86,7 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('Mon, 16 October, 2023')).toBeInTheDocument();
 		expect(screen.getByText('11:30 AM')).toBeInTheDocument();
 
-		expect(screen.getByText('Fees')).toBeInTheDocument();
+		expect(screen.getByText('Booking fee')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
 		expect(screen.getByText('Headout discount')).toBeInTheDocument();
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();

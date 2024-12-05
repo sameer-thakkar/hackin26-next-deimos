@@ -137,7 +137,7 @@ export const ExtraChargesPriceBreakup = ({
 					trackMultiple
 				>
 					<FeeText $isDesktop={isDesktop}>
-						{strings.CP_BREAKUP_SECTION_TYPES.FEES}
+						{strings.FEE_TYPES.FEE}
 					</FeeText>
 				</PriceBreakupItemTooltip>
 				<FeeValue $isDesktop={isDesktop}>
