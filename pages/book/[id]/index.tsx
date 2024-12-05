@@ -12,6 +12,10 @@ import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 import SmartLook from 'Components/common/smartLook';
 
 import usePriorityFilter from 'Hooks/usePriorityFilter';
+import {
+	returnScarcityBoostersConfig,
+	shouldTriggerScarcityBoosterExperiment,
+} from 'Hooks/useScarcityBoosters';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
 	getBookingFlowRoutes,
@@ -42,6 +46,7 @@ import {
 	getTourSelectionState,
 	isDVTBookingFlow,
 	isGuidedTourExperiment,
+	isPropertySelectionFlow,
 } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -617,38 +622,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		productFeatureFlags = getProductFeatureFlags(store.getState(), id);
 	}
 
-	let showRevampExperiment = false;
-
-	if (
-		product &&
-		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-			Number(product?.primarySubCategory?.id),
-		) &&
-		hasMultipleAvailableVariants(product) &&
-		isMobile &&
-		id &&
-		!isGuidedTourExperiment(product) &&
-		isDVTBookingFlow(product)
-	) {
-		if (query?.experimentVariant) {
-			if (query?.experimentVariant === VARIANTS.TREATMENT) {
-				showRevampExperiment = true;
-			} else {
-				showRevampExperiment = false;
-			}
-		} else {
-			showRevampExperiment = false;
-			// Disabling the experiment rsolution for testing
-			// hsid && hsid !== HSID_DEFAULT_VALUE
-			// 	? getABTestingVariantBySandboxId(
-			// 			EXPERIMENT_NAMES.SELECT_REVAMP,
-			// 			hsid,
-			// 			true,
-			// 	  ) === VARIANTS.TREATMENT
-			// 	: false;
-		}
-	}
-
 	const isCrossSellEnabled = productFeatureFlags?.crossSellEnabled;
 	const isAddOnEnabled = productFeatureFlags?.addOnEnabled;
 	const isHsidValid = hsid && hsid !== HSID_DEFAULT_VALUE;
@@ -672,18 +645,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const showHoHoExperimentV2 = HOHO_V2_ALLOWED_CITIES.includes(
 		product?.city?.code,
 	);
-
-	if (showRevampExperiment) {
-		store.dispatch(
-			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
-		);
-	}
-
-	const experimentVariants = {
-		showRevampExperiment,
-		showCartPage,
-		showHoHoExperimentV2,
-	};
 
 	const { livePricingSupported } = product || {};
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -804,6 +765,56 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	if (product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER) {
 		defaultSelectedDate = dateFromUrl;
 	}
+
+	const usingScarcityBoosters = shouldTriggerScarcityBoosterExperiment({
+		pricing,
+		selectedDate: defaultSelectedDate,
+	});
+
+	let showRevampExperiment = false;
+
+	if (
+		product &&
+		!usingScarcityBoosters &&
+		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+			Number(product?.primarySubCategory?.id),
+		) &&
+		hasMultipleAvailableVariants(product) &&
+		isMobile &&
+		id &&
+		!isPropertySelectionFlow(product) &&
+		isDVTBookingFlow(product)
+	) {
+		if (query?.experimentVariant) {
+			if (query?.experimentVariant === VARIANTS.TREATMENT) {
+				showRevampExperiment = true;
+			} else {
+				showRevampExperiment = false;
+			}
+		} else {
+			// Disabling the experiment rsolution for testing
+			showRevampExperiment =
+				hsid && hsid !== HSID_DEFAULT_VALUE
+					? getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.SELECT_REVAMP,
+							hsid,
+							true,
+					  ) === VARIANTS.TREATMENT
+					: false;
+		}
+	}
+
+	if (showRevampExperiment) {
+		store.dispatch(
+			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
+		);
+	}
+
+	const experimentVariants = {
+		showRevampExperiment,
+		showCartPage,
+		showHoHoExperimentV2,
+	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
 	const onTourPeopleChange = ({ id, pricing, people, tourId }) =>

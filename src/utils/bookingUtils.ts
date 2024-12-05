@@ -1971,3 +1971,10 @@ export const isDVTBookingFlow = (product: any) => {
 			return false;
 	}
 };
+
+export const isPropertySelectionFlow = (product: any) => {
+	return (
+		product?.flowType === BOOKING_FLOW_TYPE.PROPERTY_SELECTION ||
+		product?.flowType === BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION
+	);
+};

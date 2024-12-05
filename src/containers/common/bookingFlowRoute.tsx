@@ -11,17 +11,24 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import {
+	returnScarcityBoostersConfig,
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId } from 'Utils/analytics';
+import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import {
+	isDVTBookingFlow,
+	isGuidedTourExperiment,
+	isPropertySelectionFlow,
+} from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
@@ -48,6 +55,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	DISABLE_SELECT_PAGE_COLLECTIONS,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -372,29 +380,37 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	// keeping this to for later iterations of the experiment
-	// useEffect(() => {
-	// 	if (
-	// 		product &&
-	// 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-	// 			Number(product?.primarySubCategory?.id),
-	// 		) &&
-	// 		!isGuidedTourExperiment(product) &&
-	// 		hsid &&
-	// 		hasMultipleAvailableVariants(product) &&
-	// 		!isDesktop &&
-	// 		hsid !== HSID_DEFAULT_VALUE &&
-	// 		isDVTBookingFlow(product) &&
-	// 		stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-	// 	)
-	// 		trackEvent({
-	// 			eventName: 'Experiment Viewed',
-	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-	// 				EXPERIMENT_NAMES.SELECT_REVAMP,
-	// 			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
-	// 				? VARIANTS.TREATMENT
-	// 				: VARIANTS.CONTROL,
-	// 		});
-	// }, []);
+	useEffect(() => {
+		if (!pricing || !selectedDate) return;
+
+		const usingScarcityBoosters = shouldTriggerScarcityBoosterExperiment({
+			pricing,
+			selectedDate,
+		});
+
+		if (
+			product &&
+			!usingScarcityBoosters &&
+			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
+				Number(product?.primarySubCategory?.id),
+			) &&
+			!isPropertySelectionFlow(product) &&
+			hsid &&
+			hasMultipleAvailableVariants(product) &&
+			!isDesktop &&
+			hsid !== HSID_DEFAULT_VALUE &&
+			isDVTBookingFlow(product) &&
+			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+		)
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SELECT_REVAMP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+			});
+	}, [pricing, selectedDate]);
 	const {
 		showDateLevelLikelyToSellOutBooster,
 		toursWithTopLevelLikelyToSellOut,

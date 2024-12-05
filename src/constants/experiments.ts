@@ -42,7 +42,7 @@ const PROXIMITY_CONF_PAGE_EXPERIMENT = 'Confirmation Page Proximity Experiment';
 const REVAMP_SELECT_PAGE = 'Revamped Select Page - 2';
 const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
-const SELECT_REVAMP = 'Select Page Revamp 2.5';
+const SELECT_REVAMP = 'Select Page Revamp 2.6';
 const HOHO_REVAMP = 'HOHO Select Page';
 const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
 const BROADWAY_SVG_EXPERIMENT = 'Broadway Disable Hifi Map Experiment';
@@ -146,7 +146,7 @@ export const EXPERIMENTS = {
 	[SELECT_REVAMP]: new Experiment(
 		EXPERIMENT_NAMES.SELECT_REVAMP,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
-		[100, 0],
+		[90, 10],
 	),
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
