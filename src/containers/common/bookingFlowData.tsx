@@ -679,7 +679,7 @@ class BookingFlowData extends Component<
 
 					if (wasAuthSuccessful) {
 						// Redirect to the confirmation page
-						bookingFlowReplace({
+						await bookingFlowReplace({
 							id,
 							lang,
 							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
