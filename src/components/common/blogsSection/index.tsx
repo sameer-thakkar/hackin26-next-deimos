@@ -258,7 +258,7 @@ const BlogsSection = ({
 			case BLOG_PAGE_TYPE.CITY:
 				return strings.formatString(
 					tofuVariant
-						? strings.BLOG.CITY_EXPLORE_LOCAL_HEADING
+						? strings.BLOG.TIPS_TRICKS_AND_MORE
 						: strings.BLOG.CITY_SECTION_HEADING,
 					city,
 				);

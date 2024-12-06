@@ -31,15 +31,15 @@ const TopAttractionSectionV2 = ({
 	cityCode,
 	collectionsArray,
 }: TProps) => {
-	const sectionHeading = strings.CITY_PAGE_TOP_ATTR;
+	const sectionHeading = strings.TOP_10_TRENDING_THINGS_TO_DO;
 	const filteredCollections = collectionsArray
-		.filter((collection: any) => !!collection.subtext)
+		?.filter((collection: any) => !!collection.subtext)
 		?.slice(0, 8)
 		.map(collection => ({
 			...collection,
 			subtext:
-				CE_SUBTEXTS[cityCode?.toUpperCase()]?.[collection.id].subtext ||
-				collection.subtext,
+				CE_SUBTEXTS[cityCode?.toUpperCase()]?.[collection.id]
+					?.subtext || collection.subtext,
 		}));
 	const styles = topAttrCarouselContainerStyles();
 	return (

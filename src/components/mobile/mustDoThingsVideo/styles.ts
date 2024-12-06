@@ -3,7 +3,6 @@ import { css, sva } from '@headout/pixie/css';
 export const container = css({
 	display: 'flex',
 	flexDirection: 'column',
-	rowGap: 'space.16',
 	margin: '0 16px 48px',
 });
 
@@ -49,7 +48,7 @@ export const videoOverlay = sva({
 				'linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)',
 			display: 'flex',
 			flexDirection: 'column',
-			padding: 'space.12',
+			padding: 'space.16',
 			justifyContent: 'end',
 			width: '100%',
 			height: '100%',
@@ -73,7 +72,7 @@ export const videoOverlay = sva({
 			},
 		},
 		heading: {
-			textStyle: 'Semantics/Subheading/Large',
+			textStyle: 'Semantics/Heading/Regular',
 			color: 'core.primary.white',
 
 			lineClamp: 1,
@@ -82,8 +81,11 @@ export const videoOverlay = sva({
 			textAlign: 'left',
 		},
 		duration: {
-			textStyle: 'Semantics/Para/Small',
+			textStyle: 'Semantics/UI Label/Medium',
 			color: 'core.primary.white',
+			marginTop: 'space.2',
+			textAlign: 'left',
+			opacity: 0.8,
 		},
 	},
 });

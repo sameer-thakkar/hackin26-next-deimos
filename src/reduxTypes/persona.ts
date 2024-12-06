@@ -91,11 +91,12 @@ export type TReduxState = {
 };
 
 export type TCityProductListThunkParam = {
-	cityCode: string;
+	cityCode?: string;
 	sortType?: string;
 	filterType?: string;
 	limit?: string | number;
 	offset?: string | number;
 	subCategories?: (number | string)[];
 	pageNumber?: number;
+	collectionId?: string;
 };

@@ -1,10 +1,16 @@
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProductFeedSortKey } from 'Utils/productUtils';
-import { getProductIdListByCityCode } from 'Utils/stateUtils';
+import {
+	getProductIdListByCityCode,
+	getProductIdListByCollectionId,
+} from 'Utils/stateUtils';
 
-import { fetchProductCardsByCityCode } from 'Thunks/productList';
+import {
+	fetchProductCardsByCityCode,
+	fetchProductCardsByCollectionId,
+} from 'Thunks/productList';
 
 import {
 	CITY_PAGE_APIS_INITIAL_OFFSET,
@@ -18,31 +24,45 @@ type TProps = {
 	sortType?: string;
 	filterType?: string;
 	sectionHeading: string;
+	collectionId?: string;
 };
 const ExperiencesSection = ({
 	cityCode,
 	sortType = '',
 	filterType = '',
 	sectionHeading,
+	collectionId = '',
 }: TProps) => {
 	const paramKey = getProductFeedSortKey(sortType, [filterType]);
-	const productCardIds = useSelector(
-		state => getProductIdListByCityCode(state, cityCode, paramKey) || [],
+	const productCardIds = useSelector(state =>
+		collectionId
+			? getProductIdListByCollectionId(state, collectionId, paramKey) ||
+			  []
+			: getProductIdListByCityCode(state, cityCode, paramKey) || [],
 	);
 
 	const dispatch = useDispatch();
 	useEffect(() => {
 		if (!cityCode) return;
 		dispatch(
-			fetchProductCardsByCityCode({
-				limit: TOP_EXPERIENCES_COUNT,
-				offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-				cityCode: cityCode,
-				sortType: sortType,
-				filterType: filterType,
-			}),
+			collectionId
+				? fetchProductCardsByCollectionId({
+						collectionId: collectionId,
+						limit: TOP_EXPERIENCES_COUNT,
+						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
+						cityCode: cityCode,
+						sortType: sortType,
+						filterType: filterType,
+				  })
+				: fetchProductCardsByCityCode({
+						limit: TOP_EXPERIENCES_COUNT,
+						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
+						cityCode: cityCode,
+						sortType: sortType,
+						filterType: filterType,
+				  }),
 		);
-	}, [cityCode, dispatch, filterType, sortType]);
+	}, [cityCode, dispatch, filterType, sortType, collectionId]);
 
 	return (
 		<div>

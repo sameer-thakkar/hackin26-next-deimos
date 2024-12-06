@@ -1,6 +1,6 @@
-import { DefaultRootState } from 'react-redux';
+import type { DefaultRootState } from 'react-redux';
 
-import { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
+import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { combineUnique, customMergeDeep } from 'Utils/gen';
 
@@ -131,6 +131,10 @@ export const productStore = (state = initialState, action: any) => {
 			const { productCards } = action;
 			return addProductCardsToState(state, productCards);
 		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY: {
+			const { productCards } = action;
+			return addProductCardsToStateV2(state, productCards);
+		}
+		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID: {
 			const { productCards } = action;
 			return addProductCardsToStateV2(state, productCards);
 		}

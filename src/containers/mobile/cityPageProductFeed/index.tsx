@@ -41,10 +41,15 @@ import { ProductFeedSkeleton } from './skeleton';
 
 type TProps = {
 	cityCode?: string;
+	cityDisplayName?: string;
 	onScrollIntoView?: (ref: any) => void;
 };
 
-const CityPageProductFeed = ({ cityCode = '', onScrollIntoView }: TProps) => {
+const CityPageProductFeed = ({
+	cityCode = '',
+	onScrollIntoView,
+	cityDisplayName = '',
+}: TProps) => {
 	const pageNumberRef = useRef(1);
 	const filterContainerRef = useRef<HTMLDivElement>(null);
 	const filterTopRef = useRef<HTMLDivElement>(null);
@@ -227,12 +232,14 @@ const CityPageProductFeed = ({ cityCode = '', onScrollIntoView }: TProps) => {
 					<h2 className={'heading-text product-feed-heading'}>
 						{total === 1
 							? strings.formatString(
-									strings.ONE_EXP_TO_EXPLORE,
+									strings.ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY,
 									total,
+									cityDisplayName,
 							  )
 							: strings.formatString(
-									strings.TOTAL_EXPS_TO_EXPLORE,
+									strings.TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY,
 									total || '',
+									cityDisplayName,
 							  )}
 					</h2>
 				</Heading>

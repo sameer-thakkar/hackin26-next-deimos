@@ -3,8 +3,6 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
-import { strings } from '@headout/aqua';
-
 import Conditional from 'Components/common/conditional';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import Video from 'Components/common/video';
@@ -20,7 +18,7 @@ import {
 
 import type { TCollection } from 'ReduxTypes/collection';
 
-import { container, heading, videoContainer, videoOverlay } from './styles';
+import { container, videoContainer, videoOverlay } from './styles';
 
 const Drawer = dynamic(
 	() =>
@@ -59,7 +57,6 @@ const MustDoThingsVideo = ({
 	duration = '10:00',
 	onScrollIntoView,
 }: Props) => {
-	const { displayName } = useSelector(state => getCurrentCity(state) ?? {});
 	const router = useRouter();
 	const [fullScreenVideoPlayer, setFullScreenVideoPlayer] = useState(false);
 
@@ -122,9 +119,7 @@ const MustDoThingsVideo = ({
 	return (
 		<div className={container}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
-				<h2 className={heading + ' core-section-header-container'}>
-					{strings.formatString(strings.CITY_IN_FOCUS, displayName)}
-				</h2>
+				<div />
 			</TrackScrollIntoView>
 			<div className={videoContainer}>
 				<Video

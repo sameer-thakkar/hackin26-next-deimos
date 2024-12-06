@@ -111,9 +111,9 @@ import {
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
-	TOFU_CITY_PAGE_EXP_CITY_CODES,
+	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -121,7 +121,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import CityBanner from './cityBanner';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
-import TravelGuidesBlog from './travelGuidesBlog';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
@@ -486,6 +485,10 @@ const CitiesPageElements = ({
 		paramLang,
 		cityPageVariant,
 	});
+	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
+		cityCode?.toUpperCase(),
+	);
+
 	return (
 		<CityPageWrapper
 			className={showRevampedCityPage ? 'revamped-city-page' : ''}
@@ -567,7 +570,7 @@ const CitiesPageElements = ({
 						cityName={cityDisplayName}
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.TOP_ATTRACTIONS,
+							CITY_PAGE.TOP_10_TRENDING_THINGS_TO_DO,
 						)}
 					/>
 				</Conditional>
@@ -608,14 +611,14 @@ const CitiesPageElements = ({
 					<ItinerariesBlogSection
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.HANDPICKED_ITINERARIES,
+							CITY_PAGE.MOST_LOVED_ITINERARIES,
 						)}
 						cityCode={cityCode}
 					/>
 					<TopOffers
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.TOP_OFFERS_TODAY,
+							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
 					<MustDoThingsVideo
@@ -632,7 +635,7 @@ const CitiesPageElements = ({
 								?.durationLabel
 						}
 						title={strings.formatString(
-							strings.DETAILED_DUBAI_ITINERARY,
+							strings.CITY_UNWRAPPED_TRAVEL_GUIDE,
 							cityDisplayName,
 						)}
 						onScrollIntoView={trackSectionViews(
@@ -642,10 +645,22 @@ const CitiesPageElements = ({
 					/>
 					<ExperiencesSection
 						cityCode={cityCode}
-						sectionHeading={CITY_PAGE.COMBOS}
+						sectionHeading={CITY_PAGE.DO_MORE_SAVE_MORE}
 						sortType={SORT_TYPE.POPULARITY}
 						filterType={CITY_FILTER_TYPE.COMBOS}
 					/>
+					{customWidgets?.map(
+						({ cityCode, collectionId, displayName }) => (
+							<ExperiencesSection
+								key={collectionId}
+								cityCode={cityCode}
+								sectionHeading={displayName}
+								sortType={SORT_TYPE.POPULARITY}
+								filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
+								collectionId={collectionId}
+							/>
+						),
+					)}
 				</Conditional>
 				<Conditional if={!showRevampedCityPage}>
 					<SpaceBlock spaceHeight={2.4} />
@@ -673,6 +688,7 @@ const CitiesPageElements = ({
 				<Conditional if={showRevampedCityPage}>
 					<CityPageProductFeed
 						cityCode={cityCode}
+						cityDisplayName={cityDisplayName}
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							CITY_PAGE.CITY_VERTICAL_PRODUCT_FEED,

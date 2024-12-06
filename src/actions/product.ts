@@ -80,6 +80,18 @@ export const requestProductListByCity = ({
 	params,
 	type: ActionTypes.REQUEST_PRODUCT_LIST_BY_CITY,
 });
+
+export const requestProductListByCollectionId = ({
+	collectionId,
+	params,
+}: {
+	collectionId: string;
+	params: string;
+}) => ({
+	collectionId,
+	params,
+	type: ActionTypes.REQUEST_PRODUCT_LIST_BY_COLLECTION_ID,
+});
 export const receiveProductListByCity = ({
 	cityCode,
 	params,
@@ -105,6 +117,38 @@ export const receiveProductListByCity = ({
 		nextPage,
 		productIdList,
 		type: ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY,
+		receivedAt: Date.now(),
+		isFetching: false,
+		url,
+		...rest,
+	};
+};
+
+export const receiveProductListByCollectionId = ({
+	collectionId,
+	params,
+	response,
+	nextPage = false,
+	url,
+}: {
+	collectionId: string;
+	params: string;
+	response: any;
+	nextPage: boolean;
+	url: string;
+}) => {
+	const { result } = response;
+	const { productCards } = result;
+	const { items, ...rest } = productCards;
+	const productIdList = items.map((item: any) => item.id);
+
+	return {
+		collectionId,
+		params,
+		productCards: items,
+		nextPage,
+		productIdList,
+		type: ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID,
 		receivedAt: Date.now(),
 		isFetching: false,
 		url,

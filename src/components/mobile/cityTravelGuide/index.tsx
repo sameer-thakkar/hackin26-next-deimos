@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -139,10 +139,7 @@ const TravelGuidePage = ({
 			<Conditional if={blogData.length >= 3}>
 				<>
 					<SectionHeading className='section-heading blogs-section-heading'>
-						{strings.formatString(
-							strings.BLOG.CITY_EXPLORE_LOCAL_HEADING,
-							cityDisplayName,
-						)}
+						{strings.TIPS_TRICKS_AND_MORE}
 					</SectionHeading>
 					<MobileBlogsContainer className='revamped-blogs-grid'>
 						{blogData.map((post, index) =>
@@ -182,7 +179,7 @@ const TravelGuidePage = ({
 							?.durationLabel
 					}
 					title={strings.formatString(
-						strings.DETAILED_DUBAI_ITINERARY,
+						strings.CITY_UNWRAPPED_TRAVEL_GUIDE,
 						cityDisplayName,
 					)}
 					onScrollIntoView={trackSectionViews(
@@ -194,7 +191,10 @@ const TravelGuidePage = ({
 			<Conditional if={!isUserLoggedIn}>
 				<EmailSubscriptionBanner index={0} />
 			</Conditional>
-			<ReviewSection city={cityCode} heading='Guest reviews' />
+			<ReviewSection
+				city={cityCode}
+				heading={strings.REVIEW_SECTION.HEADING}
+			/>
 			<div className={'feed-container margin-bottom nearby-container'}>
 				<TrackScrollIntoView
 					callback={trackSectionViews(

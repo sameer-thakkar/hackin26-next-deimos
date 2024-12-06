@@ -1,6 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
+import { strings } from '@headout/aqua';
 // eslint-disable-next-line import/namespace
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -37,9 +38,6 @@ const InfiniteScrollProductFeed = ({
 }: TProps) => {
 	const feedBottomBarRef = useRef<HTMLDivElement | null>(null);
 	const isUserLoggedIn = useSelector((state: any) => Boolean(getUser(state)));
-	const { displayName: cityDisplayName } = useSelector(state =>
-		getCurrentCity(state),
-	);
 
 	useEffect(() => {
 		if (loadMoreBtn) return;
@@ -80,7 +78,6 @@ const InfiniteScrollProductFeed = ({
 						<TravelGuidesBlog
 							index={index}
 							items={CITY_BLOGS_DATA[cityCode?.toUpperCase()]}
-							cityDisplayName={cityDisplayName}
 						/>
 					</Conditional>
 					<Conditional
@@ -100,7 +97,7 @@ const InfiniteScrollProductFeed = ({
 								<HeartEnvelope className={illustrationStyle} />
 							}
 							variant='dark'
-							heading='Guest reviews'
+							heading={strings.REVIEW_SECTION.HEADING}
 							index={index}
 						/>
 					</Conditional>

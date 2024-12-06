@@ -27,7 +27,7 @@ const ItinerariesBlogSection = ({
 						styles.sectionTitle + ' core-section-header-container'
 					}
 				>
-					{strings.HANDPICKED_ITINERARIES}
+					{strings.MOST_LOVED_ITINERARIES}
 				</h2>
 			</TrackScrollIntoView>
 			<MobileCarousel gap='small' gridSpace='small'>

@@ -291,4 +291,165 @@ export const CE_SUBTEXTS: {
 			collectionId: 518,
 		},
 	},
+	DUBAI: {
+		158: {
+			collectionName: 'Burj Khalifa',
+			subtext:
+				'Ascend the world’s tallest skyscraper for breathtaking city views and marvel at a pinnacle of modern engineering.',
+			CC: 113,
+			collectionId: 158,
+		},
+
+		2862: {
+			collectionName: 'Dubai Miracle Garden',
+			subtext:
+				'Explore 150 million blooms in the world’s largest flower garden, with themed displays and vibrant sculptures.',
+			CC: 109,
+			collectionId: 2862,
+		},
+
+		2858: {
+			collectionName: 'Dubai Safari Park',
+			subtext:
+				'Home to diverse animals, this park’s themed habitats blend close encounters with conservation-focused exploration.',
+			CC: 114,
+			collectionId: 2858,
+		},
+
+		4122: {
+			collectionName: 'Global Village',
+			subtext:
+				'A global celebration with pavilions from 90+ countries, offering unique cuisine, vibrant shopping, and cultural shows.',
+			CC: 118,
+			collectionId: 4122,
+		},
+
+		367: {
+			collectionName: 'Dubai Aquarium',
+			subtext:
+				'Explore one of the world’s largest suspended aquariums, home to thousands of marine animals and interactive encounters.',
+			CC: 119,
+			collectionId: 367,
+		},
+
+		388: {
+			collectionName: 'IMG Worlds of Adventure',
+			subtext:
+				'Dive into the world’s largest indoor theme park, with thrilling rides inspired by popular cartoon and superhero franchises.',
+			CC: 123,
+			collectionId: 388,
+		},
+
+		1447: {
+			collectionName: 'Dubai Frame',
+			subtext:
+				'Step into a towering frame for sweeping views of Dubai’s past and future, connecting the city’s rich heritage and dynamic present.',
+			CC: 130,
+			collectionId: 1447,
+		},
+
+		3700: {
+			collectionName: 'Museum of the Future',
+			subtext:
+				'A visionary cultural institution exploring future trends in science, technology, and innovation through interactive exhibits.',
+			CC: 125,
+			collectionId: 3700,
+		},
+
+		384: {
+			collectionName: 'Aquaventure Waterpark',
+			subtext:
+				'A premier waterpark featuring thrilling slides, river rides, and marine animal experiences, set within the Atlantis The Palm resort.',
+			CC: 132,
+			collectionId: 384,
+		},
+		295: {
+			collectionName: 'Ski Dubai',
+			subtext:
+				'Escape to a snowy oasis with skiing, snowboarding, and penguin encounters—all in Dubai’s indoor ski resort.',
+			CC: 107,
+			collectionId: 295,
+		},
+	},
+	ROME: {
+		220: {
+			collectionName: 'Colosseum',
+			subtext:
+				'Step into history at this ancient Roman amphitheater, where gladiators once fought, now an iconic symbol of architectural brilliance.',
+			CC: 133,
+			collectionId: 220,
+		},
+
+		189: {
+			collectionName: 'Vatican',
+			subtext:
+				'Explore the world’s smallest country, home to St. Peter’s Basilica, Vatican Museums, and the awe-inspiring Sistine Chapel.',
+			CC: 122,
+			collectionId: 189,
+		},
+
+		592: {
+			collectionName: "St. Peter's Basilica",
+			subtext:
+				"Renaissance-era basilica in Vatican City, renowned for its grand architecture, Michelangelo's dome, and ornate interiors.",
+			CC: 121,
+			collectionId: 592,
+		},
+
+		2566: {
+			collectionName: "Castel Sant'Angelo",
+			subtext:
+				'Once Hadrian’s mausoleum, this riverside fortress served as a papal refuge, prison, and now a window into Rome’s past.',
+			CC: 118,
+			collectionId: 2566,
+		},
+
+		3665: {
+			collectionName: 'Rome to Pompeii Tours',
+			subtext:
+				'Discover Pompeii on guided tours from Rome, where volcanic ash preserved homes, streets, and Roman life for centuries.',
+			CC: 118,
+			collectionId: 3665,
+		},
+
+		2637: {
+			collectionName: 'Pantheon',
+			subtext:
+				'A masterpiece of ancient Rome, this temple-turned-church wows with its massive dome and awe-inspiring oculus.',
+			CC: 109,
+			collectionId: 2637,
+		},
+
+		2984: {
+			collectionName: 'Sistine Chapel',
+			subtext:
+				'Marvel at Michelangelo’s breathtaking ceiling frescoes and "The Last Judgment" in this iconic chapel in the Vatican.',
+			CC: 116,
+			collectionId: 2984,
+		},
+
+		1171: {
+			collectionName: 'Roman Catacombs',
+			subtext:
+				'Venture into Rome’s eerie catacombs, where ancient Christian tombs and frescoes reveal a hidden world beneath the city.',
+			CC: 119,
+			collectionId: 1171,
+		},
+
+		572: {
+			collectionName: 'Borghese Gallery',
+			subtext:
+				'A treasure trove of art in Villa Borghese, showcasing masterpieces by Bernini, Caravaggio, and Raphael.',
+			CC: 103,
+			collectionId: 572,
+		},
+
+		2704: {
+			collectionName: 'Bio Parco',
+			subtext:
+				'Rome’s zoo offers up-close encounters with diverse animals in lush habitats, dedicated to conservation and education.',
+			CC: 117,
+			collectionId: 2704,
+		},
+	},
 };

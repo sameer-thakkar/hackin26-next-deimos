@@ -1,7 +1,7 @@
 import { combineUnique } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
-import { ProductsListStoreType } from 'ReduxTypes/collections';
+import type { ProductsListStoreType } from 'ReduxTypes/collections';
 
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
@@ -72,6 +72,20 @@ export const productList = (
 				},
 			};
 		}
+		case ActionTypes.REQUEST_PRODUCT_LIST_BY_COLLECTION_ID: {
+			const { collectionId, params } = action;
+			const map = { isFetching: true };
+			return {
+				...state,
+				[collectionId]: {
+					...state[collectionId],
+					[params]: {
+						...state?.[collectionId]?.[params],
+						...map,
+					},
+				},
+			};
+		}
 		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_CITY: {
 			const {
 				cityCode,
@@ -96,6 +110,35 @@ export const productList = (
 				...state,
 				[cityCode]: {
 					...state[cityCode],
+					[params]: partialMap,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID: {
+			const {
+				collectionId,
+				params,
+				nextPage,
+				productIdList,
+				receivedAt,
+				...rest
+			} = action;
+
+			const finalProductIdList = nextPage
+				? combineUnique(
+						state?.[collectionId]?.[params]?.productIdList || [],
+						productIdList,
+				  )
+				: productIdList;
+			const partialMap = {
+				productIdList: finalProductIdList,
+				receivedAt,
+				...rest,
+			};
+			return {
+				...state,
+				[collectionId]: {
+					...state[collectionId],
 					[params]: partialMap,
 				},
 			};

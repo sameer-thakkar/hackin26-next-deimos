@@ -26,9 +26,11 @@ import { decrementAPICount } from 'Actions/apiCount';
 import {
 	receiveProductList,
 	receiveProductListByCity,
+	receiveProductListByCollectionId,
 	receiveRecentProductIdList,
 	requestProductList,
 	requestProductListByCity,
+	requestProductListByCollectionId,
 	requestRecentProductIdList,
 } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
@@ -495,6 +497,78 @@ export const fetchProductCardsByCityCode =
 				const { result } = json;
 				const { productCards } = result;
 				const { total } = productCards;
+				if (sortType === SORT_TYPE.DISCOUNT && pageNumber) {
+					trackEvent({
+						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,
+						[ANALYTICS_PROPERTIES.PAGE_NUMBER]: pageNumber,
+						[ANALYTICS_PROPERTIES.LIMIT]: limit,
+						[ANALYTICS_PROPERTIES.TOTAL_CARDS]: total,
+					});
+				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
+// Client side api call
+export const fetchProductCardsByCollectionId =
+	({
+		collectionId = '',
+		limit,
+		offset,
+		sortType = SORT_MODE_KEY.POPULARITY,
+		filterType = '',
+		subCategories = [],
+		pageNumber,
+	}: TCityProductListThunkParam) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state).toUpperCase();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+
+		const urlBase = `${getApiCDNBaseUrlV2(
+			state,
+		)}/api/v2/collections/${collectionId}/product-cards/`;
+
+		const url = `${addQueryParamsToUrl(urlBase, {
+			language: lang,
+			offset,
+			limit,
+			subcategories: subCategories?.join(',') || '',
+			'sort-type': sortType,
+			...(filterType && { filterType }),
+		})!}${currencyParam}`;
+		if (filterType) subCategories?.push(filterType);
+		const params = getProductFeedSortKey(sortType, subCategories);
+
+		dispatch(
+			requestProductListByCollectionId({
+				collectionId,
+				params,
+			}),
+		);
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveProductListByCollectionId({
+						collectionId,
+						params,
+						response: json,
+						nextPage: true,
+						url,
+					}),
+				);
+				const { result } = json;
+				const { productCards } = result;
+				const { total } = productCards;
+
 				if (sortType === SORT_TYPE.DISCOUNT && pageNumber) {
 					trackEvent({
 						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,

@@ -106,14 +106,12 @@ const EmailSubscriptionBanner = ({ index }: { index: number }) => {
 		<div ref={sectionRef} className={styles.container}>
 			<EmailMagnifyingGlass className={emailIllustration} />
 			<ArrowVector className={arrowIllustration} />
-			<div className={styles.title}>
+			<div className={styles.title}>{strings.GET_A_FREE_CITY_GUIDE}</div>
+			<div className={styles.description}>
 				{strings.formatString(
-					strings.SIGN_UP_FOR_THE_LATEST,
+					strings.TRAVEL_TIPS_TO_YOUR_INBOX,
 					displayName,
 				)}
-			</div>
-			<div className={styles.description}>
-				{strings.TRAVEL_TIPS_TO_YOUR_INBOX}
 			</div>
 			<div className={styles.inputContainer}>
 				<EmailInputField

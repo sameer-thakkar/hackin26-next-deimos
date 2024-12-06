@@ -19,11 +19,7 @@ import {
 } from './styles';
 import type { TTravelGuidesBlogProps } from './types';
 
-const TravelGuidesBlog = ({
-	items,
-	index,
-	cityDisplayName,
-}: TTravelGuidesBlogProps) => {
+const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 	const isSingleBlog = items.length === 1;
 
 	const blogItemStyles = blogItem(isSingleBlog ? { item: 'single' } : {});
@@ -42,7 +38,7 @@ const TravelGuidesBlog = ({
 		if (isOnScreen) {
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.VERTICAL_LIST_INSERT_VIEWED,
-				[ANALYTICS_PROPERTIES.SECTION]: 'Travel guides for city',
+				[ANALYTICS_PROPERTIES.SECTION]: strings.TIPS_TRICKS_AND_MORE,
 				[ANALYTICS_PROPERTIES.RANKING]: Math.floor(index / 4),
 				[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Blogs',
 			});
@@ -51,12 +47,7 @@ const TravelGuidesBlog = ({
 
 	return (
 		<div ref={sectionRef} className={container}>
-			<h2 className={heading}>
-				{strings.formatString(
-					strings.EXPLORE_CITY_LIKE_LOCAL,
-					cityDisplayName,
-				)}
-			</h2>
+			<h2 className={heading}>{strings.TIPS_TRICKS_AND_MORE}</h2>
 			<div className={mapIllustration}>
 				<MapWithPointer />
 			</div>

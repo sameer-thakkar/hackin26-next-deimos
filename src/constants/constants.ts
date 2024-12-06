@@ -659,6 +659,7 @@ export const SORT_TYPE = {
 export const CITY_FILTER_TYPE = {
 	CITY_TOP_OFFERS: 'CITY_TOP_OFFERS',
 	COMBOS: 'COMBOS',
+	CUSTOM_WIDGETS: 'CUSTOM_WIDGETS',
 };
 
 export const SORT_ORDER = {
@@ -2644,9 +2645,61 @@ export const CITY_COLLECTION_SORT_TYPES = {
 	POPULAR: 'POPULAR',
 };
 
-export const TOFU_CITY_PAGE_EXP_CITY_CODES = ['PARIS', 'SINGAPORE'];
+export const TOFU_CITY_PAGE_EXP_CITY_CODES = [
+	'PARIS',
+	'SINGAPORE',
+	'DUBAI',
+	'ROME',
+];
 
 export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
+
+type CityCollectionData = {
+	displayName: string;
+	collectionId: string;
+	cityCode: string;
+	rank: string;
+};
+
+export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
+	string,
+	CityCollectionData[]
+> = new Map([
+	[
+		'DUBAI',
+		[
+			{
+				displayName: 'Best-kept secrets, shhh...',
+				collectionId: '5835',
+				cityCode: 'DUBAI',
+				rank: '',
+			},
+			{
+				displayName: "Eat like no one's watching",
+				collectionId: '5856',
+				cityCode: 'DUBAI',
+				rank: '',
+			},
+		],
+	],
+	[
+		'ROME',
+		[
+			{
+				displayName: 'Best-kept secrets, shhh...',
+				collectionId: '5857',
+				cityCode: 'ROME',
+				rank: '',
+			},
+			{
+				displayName: 'Day trips from Rome',
+				collectionId: '5858',
+				cityCode: 'ROME',
+				rank: '',
+			},
+		],
+	],
+]);
 
 export const CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT = 20;
 export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
@@ -2820,6 +2873,7 @@ export const CITY_TRAVEL_GUIDE_BG_BANNER_URLS: {
 	PARIS: 'https://cdn-imgix.headout.com/media/images/e47f8fa27fb9474cc493c8efa7fe95a6-Paris-content-page-banner.svg',
 	SINGAPORE:
 		'https://cdn-imgix.headout.com/media/images/d9f1d1c7b63c1709fdd959ba91a54fed-City%3DSingapore.svg',
+	ROME: 'https://cdn-imgix.headout.com/media/images/71bc27aeda4a13c0da89803f4e2082af-City-Rome.svg',
 };
 
 export const CITY_BLOGS_DATA: {
@@ -3049,6 +3103,68 @@ export const CITY_BLOGS_DATA: {
 				"Cable car rides, adventure sports, kayaking among the mangroves, and beautiful ferry rides - you will find all this and more within a few hours' drive from the city. If you're looking for an adventure, take a day trip from Singapore to any of the destinations listed below.",
 		},
 	],
+	ROME: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/c85d02b4183f4018f14a87eccd62f1b2-rome.jpg',
+				alt: 'blog',
+			},
+			title: 'Travel guide',
+			url: 'https://www.headout.com/blog/rome-travel-guide/',
+			subText:
+				'The ancient seat of the progenitors of Western Civilisation, Rome is a classic European city that is a mix of historic ruins, stunning works of art & architecture, great food and a vibrant city life making it one of the most beautiful and romantic cities in the world.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix-open.headout.com/blog/l-a-l-a-s-z-a-S0hS0HfH_B8-unsplash.jpg',
+				alt: 'blog',
+			},
+			title: 'Day trips',
+			url: 'https://www.headout.com/blog/day-trips-from-rome/',
+			subText:
+				"Exploring Rome and its surroundings can be a lifelong journey, what with it being full of ancient sites, historic landmarks, and captivating ruins. If you're considering mixing up your stay in the Eternal City with a few day trips, you're in for a treat.",
+		},
+		{
+			image: {
+				url: 'https://www.headout.com/blog/wp-content/uploads/2019/01/Rome.jpg',
+				alt: 'blog',
+			},
+			title: 'Best time to visit',
+			url: 'https://www.headout.com/blog/best-time-to-visit-rome/',
+			subText:
+				'Known as the Eternal City for good reason, Rome offers timeless allure for visitors year-round (pun intended!). Its winters are mild, sparing travelers bone-chilling cold, while summers, though sweltering, provide a quintessentially European charm.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/01d9653245b12c8215c30093c544787f-10321-rome-city-sightseeing-rome--24-48-72-hr-hop-on-hop-off-bus-tour---free-audio-guide-02.jpg',
+				alt: 'blog',
+			},
+			title: 'Tips',
+			url: 'https://www.headout.com/blog/best-time-to-visit-singapore/',
+			subText:
+				'Rome is a big city. Unlike other great tourist cities in Europe where attractions are usually concentrated in the city center, or in surrounding neighborhoods, the landmarks of Rome are spread out throughout the city.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/000bd87572e5d639ae4ae574023036e8-3361-rome-guided-tour-of-saint-peter-s-basilica-cupola-01.jpg',
+				alt: 'blog',
+			},
+			title: 'Free things to do',
+			url: 'https://www.headout.com/blog/free-things-to-do-in-rome/',
+			subText:
+				'Of the elite tourist destinations in Europe, Rome is one you don\'t want to miss. With its architectural brilliance and cultural heritage, however, it is not one for "budget travel" (or so you\'d think!) Evidently, there are many fascinating ways to explore the City of Seven Hills on a shoestring budget',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/2599f491f95631b34c47e0f6ec0fffba-Rome%20on%20a%20Budget.jpg',
+				alt: 'blog',
+			},
+			title: 'Budget trip',
+			url: 'https://www.headout.com/blog/rome-on-a-budget/',
+			subText:
+				'Rome is without doubt one of the most popular travel destinations in the world. Home to some of the globe’s most historic and emblematic monuments, it comes as no surprise that over 9 million people flock to the Italian capital, year after year, to get a taste of this age-old city steeped in culture and history.',
+		},
+	],
 };
 
 export const CITY_TRAVEL_GUIDE_VIDEO: {
@@ -3060,7 +3176,7 @@ export const CITY_TRAVEL_GUIDE_VIDEO: {
 } = {
 	DUBAI: {
 		videoUrl:
-			'https://cdn-imgix.headout.com/media/videos/cf8cad5456208ec958e645f6629bd35e-Dubai-Travel-Guide-Video-720.mp4',
+			'https://cdn-imgix.headout.com/media/videos/98e6e199b65980eb3ad813e540bf8ea4-Dubai-Travel%20Guide-720p.mp4',
 		thumbnailUrl:
 			'https://cdn-imgix.headout.com/media/images/81c1d5a01903c5bec6375420668c6e06-Dubai-Video-Thumbnail.jpg',
 		durationLabel: '10:31',
@@ -3078,6 +3194,13 @@ export const CITY_TRAVEL_GUIDE_VIDEO: {
 		thumbnailUrl:
 			'https://cdn-imgix.headout.com/media/images/7d307330304c05d1ba7efca3b9ad00e3-singapore-video-thumbnail.jpg',
 		durationLabel: '15:11',
+	},
+	ROME: {
+		videoUrl:
+			'https://cdn-imgix.headout.com/media/videos/7ba67cc46371fedd6da96d20275f3ec3-Rome%20City%20Guide%20720p%20(Final%20File).mov',
+		thumbnailUrl:
+			'https://cdn-imgix.headout.com/media/images/8355935b08f79b08b6d8e23d2e7c238c-rome-travel-guide.jpg',
+		durationLabel: '11:21',
 	},
 };
 

@@ -11,8 +11,11 @@ export const EN = {
 
 	CITY_PAGE_TOP_EXP: 'Top experiences',
 	CITY_PAGE_TOP_ATTR: 'Top attractions',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 trending things to do',
 	ONE_EXP_TO_EXPLORE: '{0} experience to explore',
 	TOTAL_EXPS_TO_EXPLORE: '{0} experiences to explore',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} ways to fall in love with {1}',
+	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} way to fall in love with {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'You recently checked out',
 
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2270,18 +2273,23 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' subscribing to the newsletter: ',
 	ENTER_A_VALID_EMAIL_ID: 'Enter a valid email ID',
 	SIGN_UP_FOR_THE_LATEST: 'Sign up for the latest {0} travel guides',
+	GET_A_FREE_CITY_GUIDE: 'Get a FREE city guide curated from 11K+ articles',
 	TRAVEL_TIPS_TO_YOUR_INBOX:
-		'Travel tips, blogs, and itineraries delivered straight to your inbox.',
+		'Travel tips, blogs, and itineraries for {0} delivered straight to your inbox.',
 	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
+	MOST_LOVED_ITINERARIES: 'Most-loved itineraries by our guests',
 	DAY_PLAN: 'DAY PLAN',
 	CITY_IN_FOCUS: '{0} in focus',
 	SAVE_AT_LEAST_10: 'Save at least 10%',
 	TOP_OFFERS: 'Top offers',
 	GUARANTEED_SAVINGS: 'Guaranteed savings',
 	TOP_OFFERS_TODAY: 'Top offers today',
+	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
+	TIPS_TRICKS_AND_MORE: 'Tips, tricks, and more',
 	BEST_SEATS: 'The best adjacent seats in this section',
 	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
+	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
 
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {

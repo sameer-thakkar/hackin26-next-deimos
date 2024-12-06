@@ -461,6 +461,7 @@ export const HOME_PAGE = {
 export const CITY_PAGE = {
 	RECENTLY_VIEWED: 'City Recently Viewed',
 	TOP_EXPERIENCES: 'Top Experiences',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 Trending Things To Do',
 	TOP_THINGS_TO_DO: 'Top Things To Do',
 	MUST_DO_THINGS: 'Must Do Things',
 	BROWSE_BY_THEMES: 'Browse By Themes',
@@ -468,10 +469,13 @@ export const CITY_PAGE = {
 	PERSONA_AFFINITY: 'Persona Affinity',
 	TOP_ATTRACTIONS: 'Top attractions',
 	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
+	MOST_LOVED_ITINERARIES: 'Most loved itineraries',
 	TOP_OFFERS_TODAY: 'Top offers today',
 	CITY_LONG_VIDEO_SECTION: 'City long Video Section',
 	COMBOS: 'Combos',
+	DO_MORE_SAVE_MORE: 'Do more, save more',
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
+	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 };
 
 export const PRODUCT_PAGE = {

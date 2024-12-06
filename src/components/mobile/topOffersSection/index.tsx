@@ -72,7 +72,7 @@ const TopOffers = ({
 					className={styles.title + ' core-section-header-container'}
 					marginBottom={'space.16'}
 				>
-					{strings.TOP_OFFERS_TODAY}
+					{strings.DEAL_OR_NO_DEAL}
 				</Text>
 			</TrackScrollIntoView>
 			<MobileCarousel gridSpace='small'>
