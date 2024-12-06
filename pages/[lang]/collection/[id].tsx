@@ -270,10 +270,7 @@ const CollectionsPage = (props: any) => {
 
 	if (error) return <Error statusCode={statusCode} />;
 
-	if (
-		collectionType === ECollectionType.DAY_TRIP &&
-		experimentOverride === VARIANTS.TREATMENT
-	) {
+	if (collectionType === ECollectionType.DAY_TRIP) {
 		return <DayTripsCollectionPage {...componentProps} />;
 	}
 
@@ -395,9 +392,7 @@ CollectionsPage.getInitialProps = async ({
 		type: collectionType,
 	} = collectionBasicInfo;
 
-	const isDayTripCollection =
-		collectionType === ECollectionType.DAY_TRIP &&
-		experimentOverride === VARIANTS.TREATMENT;
+	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 
 	const earlyCollectionSectionsFetchPromise = () =>
 		store.dispatch(

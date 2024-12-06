@@ -13,6 +13,7 @@ export enum ProductDescriptor {
 	MOBILE_TICKET = 'MOBILE_TICKET',
 	TRANSFERS = 'TRANSFERS',
 	HOTEL_PICKUP = 'HOTEL_PICKUP',
+	GROUP_SIZE = 'GROUP_SIZE',
 }
 
 export type TComboDaySchedule = {

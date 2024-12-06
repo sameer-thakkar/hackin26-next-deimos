@@ -16,7 +16,7 @@ import { getCurrentCity } from 'Utils/stateUtils';
 import { BROADWAY_COLLECTION_ID, LTD_COLLECTION_ID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { TDayTripsCollectionPageProps } from '../../types';
+import type { TDayTripsCollectionPageProps } from '../../types';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const LongFormContent = dynamic(
@@ -182,16 +182,6 @@ const BelowFoldSectionsDesktop = (props: TDayTripsCollectionPageProps) => {
 				</LazyComponent>
 			</Conditional>
 
-			<LazyComponent>
-				<TopAttractionSection
-					cityName={displayName}
-					lang={lang}
-					cityCode={currentCityCode}
-					currentCollectionId={id}
-					attractionsCountLimit={15}
-				/>
-			</LazyComponent>
-
 			<Conditional if={!!aboutPoiDescription}>
 				<LazyComponent>
 					<SectionContainer className='about-poi'>
@@ -288,6 +278,16 @@ const BelowFoldSectionsDesktop = (props: TDayTripsCollectionPageProps) => {
 					</SectionContainer>
 				</LazyComponent>
 			</Conditional>
+
+			<LazyComponent>
+				<TopAttractionSection
+					cityName={displayName}
+					lang={lang}
+					cityCode={currentCityCode}
+					currentCollectionId={id}
+					attractionsCountLimit={15}
+				/>
+			</LazyComponent>
 
 			<LazyComponent>
 				<ThingsToDoSection

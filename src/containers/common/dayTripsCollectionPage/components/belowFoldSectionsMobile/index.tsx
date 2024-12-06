@@ -20,7 +20,7 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { TDayTripsCollectionPageProps } from '../../types';
+import type { TDayTripsCollectionPageProps } from '../../types';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
 const HorizontalCityCardList = dynamic(
@@ -191,15 +191,6 @@ const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 				</LazyComponent>
 			</Conditional>
 
-			<LazyComponent>
-				<TopAttractionSection
-					cityName={displayName}
-					lang={lang}
-					cityCode={currentCityCode}
-					currentCollectionId={id}
-					attractionsCountLimit={15}
-				/>
-			</LazyComponent>
 			<Conditional if={aboutPoiDescription}>
 				<LazyComponent>
 					<ExploreSectionContainer className='about-poi'>
@@ -286,6 +277,17 @@ const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 					/>
 				</LazyComponent>
 			</Conditional>
+
+			<LazyComponent>
+				<TopAttractionSection
+					cityName={displayName}
+					lang={lang}
+					cityCode={currentCityCode}
+					currentCollectionId={id}
+					attractionsCountLimit={15}
+				/>
+			</LazyComponent>
+
 			<LazyComponent>
 				<ThingsToDoSection
 					cityDisplayName={displayName}
