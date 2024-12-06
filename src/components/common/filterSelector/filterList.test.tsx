@@ -1,6 +1,6 @@
 import { renderWithEnv } from 'Tests/helper';
 
-import { intialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
+import { initialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
 
 import { FilterList } from './filterList';
 
@@ -19,7 +19,7 @@ describe('language list item', () => {
 				onTourClick={onTourClick}
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(

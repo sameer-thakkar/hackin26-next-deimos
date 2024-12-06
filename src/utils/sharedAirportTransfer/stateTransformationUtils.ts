@@ -3,7 +3,6 @@ import { ParsedUrlQuery } from 'querystring';
 import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { log } from 'Utils/logUtils';
 
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
@@ -13,7 +12,7 @@ import { ITour, TTourIdPropertiesMap } from './types';
 
 export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 	const tourIdPropertiesMap: TTourIdPropertiesMap = {};
-	tours.forEach((tour: any) => {
+	tours?.forEach((tour: any) => {
 		if (tour.additionalPropertiesV2?.length) {
 			tourIdPropertiesMap[tour.id] = tour.additionalPropertiesV2;
 		}

@@ -3,7 +3,7 @@ import { renderWithEnv } from 'Tests/helper';
 
 import {
 	availableVariantObject,
-	intialStateForGuidedTour,
+	initialStateForGuidedTour,
 	soldOutVariantObject,
 	unavailableVariantObject,
 } from 'Constants/mocks/tourFilterState';
@@ -17,7 +17,7 @@ describe('language list item', () => {
 		renderWithEnv(
 			<FilterListItem
 				currency={
-					intialStateForGuidedTour.pricingStore.byProductId['9179']
+					initialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
 				}
 				tourObj={availableVariantObject}
@@ -29,7 +29,7 @@ describe('language list item', () => {
 				filterValue='EN'
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(screen.getByText('from')).toBeInTheDocument();
@@ -39,7 +39,7 @@ describe('language list item', () => {
 		renderWithEnv(
 			<FilterListItem
 				currency={
-					intialStateForGuidedTour.pricingStore.byProductId['9179']
+					initialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
 				}
 				tourObj={availableVariantObject}
@@ -51,7 +51,7 @@ describe('language list item', () => {
 				filterValue='EN'
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(screen.getByText('from')).toBeInTheDocument();
@@ -61,7 +61,7 @@ describe('language list item', () => {
 		renderWithEnv(
 			<FilterListItem
 				currency={
-					intialStateForGuidedTour.pricingStore.byProductId['9179']
+					initialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
 				}
 				tourObj={unavailableVariantObject}
@@ -73,7 +73,7 @@ describe('language list item', () => {
 				filterValue='EN'
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(
@@ -85,7 +85,7 @@ describe('language list item', () => {
 		renderWithEnv(
 			<FilterListItem
 				currency={
-					intialStateForGuidedTour.pricingStore.byProductId['9179']
+					initialStateForGuidedTour.pricingStore.byProductId['9179']
 						.currency
 				}
 				tourObj={soldOutVariantObject}
@@ -97,7 +97,7 @@ describe('language list item', () => {
 				filterValue='EN'
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(screen.getByText('Sold out')).toBeInTheDocument();

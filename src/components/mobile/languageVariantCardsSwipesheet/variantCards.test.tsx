@@ -4,7 +4,7 @@ import { renderWithEnv } from 'Tests/helper';
 
 import {
 	availableVariantObject,
-	intialStateForGuidedTour,
+	initialStateForGuidedTour,
 	soldOutVariantObject,
 	unavailableVariantObject,
 } from 'Constants/mocks/tourFilterState';
@@ -17,7 +17,7 @@ describe('language list item', () => {
 	const getProps: (tour: any) => VariantCardProps = (tour: any) => {
 		return {
 			currency:
-				intialStateForGuidedTour.pricingStore.byProductId['9179']
+				initialStateForGuidedTour.pricingStore.byProductId['9179']
 					.currency,
 			onClosestAvailableClick: onClosestAvailableClick,
 			isOpenDated: false,
@@ -28,21 +28,21 @@ describe('language list item', () => {
 	};
 	it('should render language list default item', () => {
 		renderWithEnv(<VariantCard {...getProps(availableVariantObject)} />, {
-			initialState: intialStateForGuidedTour,
+			initialState: initialStateForGuidedTour,
 		});
 		expect(screen.getByText('from')).toBeInTheDocument();
 		expect(screen.getByText('€84.90')).toBeInTheDocument();
 	});
 	it('should render language list selected item', () => {
 		renderWithEnv(<VariantCard {...getProps(availableVariantObject)} />, {
-			initialState: intialStateForGuidedTour,
+			initialState: initialStateForGuidedTour,
 		});
 		expect(screen.getByText('from')).toBeInTheDocument();
 		expect(screen.getByText('€84.90')).toBeInTheDocument();
 	});
 	it('should render language list unavailable item', () => {
 		renderWithEnv(<VariantCard {...getProps(unavailableVariantObject)} />, {
-			initialState: intialStateForGuidedTour,
+			initialState: initialStateForGuidedTour,
 		});
 		expect(
 			screen.getByText('Next available on 21st Sep'),
@@ -51,7 +51,7 @@ describe('language list item', () => {
 	});
 	it('should render language list sold out item', () => {
 		renderWithEnv(<VariantCard {...getProps(soldOutVariantObject)} />, {
-			initialState: intialStateForGuidedTour,
+			initialState: initialStateForGuidedTour,
 		});
 		expect(screen.getByText('Sold out')).toBeInTheDocument();
 	});

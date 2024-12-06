@@ -1,4 +1,4 @@
-export const intialStateForGuidedTour = {
+export const initialStateForGuidedTour = {
 	currencies: {
 		currentCurrencyCode: 'EUR',
 		locationCurrencyCode: null,
@@ -310,7 +310,7 @@ export const intialStateForGuidedTour = {
 			'9179': {
 				id: 9179,
 				name: 'Colosseum Arena, Palatine Hill & Roman Forum Guided Tour',
-				flowType: 'NORMAL',
+				flowType: 'GUIDED_TOUR_PROPERTY_SELECTION',
 				neighbourhood: '',
 				url: '/tour/9179/italy/rome/arena-floor-special-access-tour-of-the-colosseum-roman-forum-palatine-hill',
 				city: {
@@ -1126,6 +1126,16 @@ export const intialStateForGuidedTour = {
 										value: 'EN',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.89150032,
@@ -1324,6 +1334,16 @@ export const intialStateForGuidedTour = {
 										value: 'FR',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'FR',
+										localisedContent: {
+											type: 'Language',
+											value: 'French',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -1488,6 +1508,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'ES',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'ES',
+										localisedContent: {
+											type: 'Language',
+											value: 'Spanish',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -1664,6 +1694,16 @@ export const intialStateForGuidedTour = {
 										value: 'IT',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'IT',
+										localisedContent: {
+											type: 'Language',
+											value: 'Italian',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1806': {
 										latitude: 41.891486,
@@ -1816,6 +1856,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'DE',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'DE',
+										localisedContent: {
+											type: 'Language',
+											value: 'German',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -1978,6 +2028,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -2148,6 +2208,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'PT',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'PT',
+										localisedContent: {
+											type: 'Language',
+											value: 'Portugese',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -2515,6 +2585,16 @@ export const intialStateForGuidedTour = {
 										value: 'EN',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.89150032,
@@ -2713,6 +2793,16 @@ export const intialStateForGuidedTour = {
 										value: 'FR',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'FR',
+										localisedContent: {
+											type: 'Language',
+											value: 'French',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -2877,6 +2967,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'ES',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'ES',
+										localisedContent: {
+											type: 'Language',
+											value: 'Spanish',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -3053,6 +3153,16 @@ export const intialStateForGuidedTour = {
 										value: 'IT',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'IT',
+										localisedContent: {
+											type: 'Language',
+											value: 'Italian',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1806': {
 										latitude: 41.891486,
@@ -3205,6 +3315,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'DE',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'DE',
+										localisedContent: {
+											type: 'Language',
+											value: 'German',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -3367,6 +3487,16 @@ export const intialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -3539,6 +3669,16 @@ export const intialStateForGuidedTour = {
 										value: 'PT',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'PT',
+										localisedContent: {
+											type: 'Language',
+											value: 'Portugese',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8928892,
@@ -3578,6 +3718,16 @@ export const intialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
+							},
+						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'EN',
+								localisedContent: {
+									type: 'Language',
+									value: 'English',
+								},
 							},
 						],
 						vendorsMeetingLocation: {
@@ -3662,6 +3812,16 @@ export const intialStateForGuidedTour = {
 								value: 'FR',
 							},
 						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'FR',
+								localisedContent: {
+									type: 'Language',
+									value: 'French',
+								},
+							},
+						],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8922307,
@@ -3710,6 +3870,16 @@ export const intialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'ES',
+							},
+						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'ES',
+								localisedContent: {
+									type: 'Language',
+									value: 'Spanish',
+								},
 							},
 						],
 						vendorsMeetingLocation: {
@@ -3770,6 +3940,16 @@ export const intialStateForGuidedTour = {
 								value: 'IT',
 							},
 						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'IT',
+								localisedContent: {
+									type: 'Language',
+									value: 'Italian',
+								},
+							},
+						],
 						vendorsMeetingLocation: {
 							'1806': {
 								latitude: 41.891486,
@@ -3806,6 +3986,16 @@ export const intialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'DE',
+							},
+						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'DE',
+								localisedContent: {
+									type: 'Language',
+									value: 'German',
+								},
 							},
 						],
 						vendorsMeetingLocation: {
@@ -3852,6 +4042,16 @@ export const intialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
+							},
+						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'EN',
+								localisedContent: {
+									type: 'Language',
+									value: 'English',
+								},
 							},
 						],
 						vendorsMeetingLocation: {
@@ -3908,6 +4108,16 @@ export const intialStateForGuidedTour = {
 								value: 'PT',
 							},
 						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'PT',
+								localisedContent: {
+									type: 'Language',
+									value: 'Portugese',
+								},
+							},
+						],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8928892,
@@ -3943,6 +4153,16 @@ export const intialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
+								},
+							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'EN',
+									localisedContent: {
+										type: 'Language',
+										value: 'English',
+									},
 								},
 							],
 							vendorsMeetingLocation: {
@@ -4029,6 +4249,16 @@ export const intialStateForGuidedTour = {
 									value: 'EN',
 								},
 							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'EN',
+									localisedContent: {
+										type: 'Language',
+										value: 'English',
+									},
+								},
+							],
 							vendorsMeetingLocation: {
 								'1503': {
 									latitude: 41.891486295266404,
@@ -4085,6 +4315,16 @@ export const intialStateForGuidedTour = {
 									value: 'FR',
 								},
 							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'FR',
+									localisedContent: {
+										type: 'Language',
+										value: 'French',
+									},
+								},
+							],
 							vendorsMeetingLocation: {
 								'1610': {
 									latitude: 41.8922307,
@@ -4135,6 +4375,16 @@ export const intialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'ES',
+								},
+							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'ES',
+									localisedContent: {
+										type: 'Language',
+										value: 'Spanish',
+									},
 								},
 							],
 							vendorsMeetingLocation: {
@@ -4197,6 +4447,16 @@ export const intialStateForGuidedTour = {
 									value: 'IT',
 								},
 							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'IT',
+									localisedContent: {
+										type: 'Language',
+										value: 'Italian',
+									},
+								},
+							],
 							vendorsMeetingLocation: {
 								'1806': {
 									latitude: 41.891486,
@@ -4235,6 +4495,16 @@ export const intialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'DE',
+								},
+							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'DE',
+									localisedContent: {
+										type: 'Language',
+										value: 'German',
+									},
 								},
 							],
 							vendorsMeetingLocation: {
@@ -4283,6 +4553,16 @@ export const intialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'PT',
+								},
+							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'PT',
+									localisedContent: {
+										type: 'Language',
+										value: 'Portugese',
+									},
 								},
 							],
 							vendorsMeetingLocation: {
@@ -111258,6 +111538,16 @@ export const availableVariantObject = {
 				value: 'EN',
 			},
 		],
+		additionalPropertiesV2: [
+			{
+				type: 'LANGUAGE_CODE',
+				value: 'EN',
+				localisedContent: {
+					type: 'Language',
+					value: 'English',
+				},
+			},
+		],
 		vendorsMeetingLocation: {
 			'1503': {
 				latitude: 41.89150032,
@@ -111549,6 +111839,16 @@ export const unavailableVariantObject = {
 				value: 'DE',
 			},
 		],
+		additionalPropertiesV2: [
+			{
+				type: 'LANGUAGE_CODE',
+				value: 'DE',
+				localisedContent: {
+					type: 'Language',
+					value: 'German',
+				},
+			},
+		],
 		vendorsMeetingLocation: {
 			'1610': {
 				latitude: 41.8922307,
@@ -111708,6 +112008,16 @@ export const soldOutVariantObject = {
 			{
 				type: 'LANGUAGE_CODE',
 				value: 'DE',
+			},
+		],
+		additionalPropertiesV2: [
+			{
+				type: 'LANGUAGE_CODE',
+				value: 'DE',
+				localisedContent: {
+					type: 'Language',
+					value: 'German',
+				},
 			},
 		],
 		vendorsMeetingLocation: {
@@ -112100,7 +112410,7 @@ export const initialStateForSingleLanguageGuidedTour = {
 			'9179': {
 				id: 9179,
 				name: 'Colosseum Arena, Palatine Hill & Roman Forum Guided Tour',
-				flowType: 'NORMAL',
+				flowType: 'GUIDED_TOUR_PROPERTY_SELECTION',
 				neighbourhood: '',
 				url: '/tour/9179/italy/rome/arena-floor-special-access-tour-of-the-colosseum-roman-forum-palatine-hill',
 				city: {
@@ -112916,6 +113226,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 										value: 'EN',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.89150032,
@@ -113748,6 +114068,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
+									},
+								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
 									},
 								],
 								vendorsMeetingLocation: {
@@ -114280,6 +114610,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 										value: 'EN',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.89150032,
@@ -115114,6 +115454,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 										value: 'EN',
 									},
 								],
+								additionalPropertiesV2: [
+									{
+										type: 'LANGUAGE_CODE',
+										value: 'EN',
+										localisedContent: {
+											type: 'Language',
+											value: 'English',
+										},
+									},
+								],
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.891486295266404,
@@ -115318,6 +115668,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
+							},
+						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'EN',
+								localisedContent: {
+									type: 'Language',
+									value: 'English',
+								},
 							},
 						],
 						vendorsMeetingLocation: {
@@ -115574,6 +115934,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 								value: 'EN',
 							},
 						],
+						additionalPropertiesV2: [
+							{
+								type: 'LANGUAGE_CODE',
+								value: 'EN',
+								localisedContent: {
+									type: 'Language',
+									value: 'English',
+								},
+							},
+						],
 						vendorsMeetingLocation: {
 							'1503': {
 								latitude: 41.891486295266404,
@@ -115660,6 +116030,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 									value: 'EN',
 								},
 							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'EN',
+									localisedContent: {
+										type: 'Language',
+										value: 'English',
+									},
+								},
+							],
 							vendorsMeetingLocation: {
 								'1503': {
 									latitude: 41.89150032,
@@ -115742,6 +116122,16 @@ export const initialStateForSingleLanguageGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
+								},
+							],
+							additionalPropertiesV2: [
+								{
+									type: 'LANGUAGE_CODE',
+									value: 'EN',
+									localisedContent: {
+										type: 'Language',
+										value: 'English',
+									},
 								},
 							],
 							vendorsMeetingLocation: {

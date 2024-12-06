@@ -1,7 +1,7 @@
 import { screen } from '@testing-library/react';
 import { renderWithEnv } from 'Tests/helper';
 
-import { intialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
+import { initialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
 
 import { LanguageVariantSwipeSheet } from '.';
 
@@ -17,7 +17,7 @@ describe('language list item', () => {
 				onClosestAvailableClick={onClosestAvailableClick}
 			/>,
 			{
-				initialState: intialStateForGuidedTour,
+				initialState: initialStateForGuidedTour,
 			},
 		);
 		expect(screen.getByText('Date change Banner')).toBeInTheDocument();
