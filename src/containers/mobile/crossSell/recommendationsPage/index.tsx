@@ -249,6 +249,7 @@ const RecommendationsPage = memo(
 					</Conditional>
 					<Conditional if={!hideRecommendationProducts}>
 						<RecommendationCardViewTemplate
+							onCartNotFoundCTAClicked={onCartNotFoundCTAClicked}
 							isAddOnFlow={Boolean(isAddOnFlow)}
 							baseTourGroupId={baseTourGroupId}
 							currentCity={

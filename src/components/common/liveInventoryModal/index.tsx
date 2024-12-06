@@ -64,7 +64,7 @@ const TextLayout = styled.div`
 `;
 
 const drawerContainerStyles = css`
-	z-index: 1000;
+	z-index: 1001;
 	padding: 1.5rem;
 	padding-top: 1rem;
 	background-color: ${colors.WHITE};

@@ -5,9 +5,11 @@ import { useMutation } from '@tanstack/react-query';
 import cookie from 'nookies';
 import { Booking, SelectionMap } from 'src/types/booking';
 import { BreakupResponse } from 'src/types/breakup';
+import { CartItem } from 'src/types/cart';
 
 import { notify } from 'Components/common/notify';
 
+import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
@@ -31,6 +33,7 @@ import { getApiBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
 import { receiveCartBreakup } from 'Actions/breakup';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COOKIE, PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -342,20 +345,32 @@ export const useUpsertCart = () => {
 
 			if (!requestObject) return;
 
-			const apiResponse = await postCartSelectionsData(
-				requestObject,
-				hsid,
-			);
-			const data = await apiResponse.json();
-			return data;
+			const response = await postCartSelectionsData(requestObject, hsid);
+			const data = await response.json();
+			const isBaseProductUnavailable =
+				data.unavailableCartItems.findIndex(
+					(item: CartItem) => item.tourGroupId == Number(baseTgid),
+				) !== -1;
+			if (isBaseProductUnavailable)
+				trackEvent({
+					eventName: 'Error Viewed',
+					[CROSS_SELL_EVENT_PROPERTIES.ERROR]: 'No Inventory',
+					[ANALYTICS_PROPERTIES.TGID]: baseTgid,
+					[CROSS_SELL_EVENT_PROPERTIES.IS_BASE_TGID]: true,
+				});
+			return { ...data, isBaseProductUnavailable };
 		},
 		[bookingStore, currentCurrencyCode, hsid, language, pricingStore],
 	);
 
 	const onCartUpdateSuccessful = useCallback(
-		({ breakup }: { breakup: BreakupResponse }, mutationVariables: any) => {
+		(
+			{
+				breakup,
+			}: { breakup: BreakupResponse; isBaseProductUnavailable: boolean },
+			mutationVariables: any,
+		) => {
 			mutationVariables?.onSuccess?.();
-
 			dispatch(
 				receiveCartBreakup({
 					breakup,
@@ -400,7 +415,7 @@ export const useUpsertCart = () => {
 		isLoading: isCartUpdateLoading,
 		isError: isCartUpdateError,
 		reset: resetCartUpdation,
-		data: updatedCartData,
+		data: { isBaseProductUnavailable, ...updatedCartData } = {},
 	} = useMutation({
 		mutationFn: updateCart,
 		onSuccess: onCartUpdateSuccessful,
@@ -413,5 +428,6 @@ export const useUpsertCart = () => {
 		resetCartUpdation,
 		updateCartItems,
 		updatedCartData,
+		isBaseProductUnavailable,
 	};
 };

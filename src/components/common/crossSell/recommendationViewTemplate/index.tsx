@@ -12,9 +12,11 @@ import isEqual from 'lodash.isequal';
 import { useCrossSellAnalytics } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useCrossSellAnalytics';
 import { useUpsertCart } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useUpsertCart';
 
+import Conditional from 'Components/common/conditional';
 import { AllRecommendationsAddedScreen } from 'Components/common/crossSell/allRecommendationsAdded/AllRecommendationsAddedScreen';
 import { AddOnCardWrapper } from 'Components/common/crossSell/productCard/addOn/AddOnCardWrapper';
 import { ProductCardWrapper } from 'Components/common/crossSell/productCard/ProductCardWrapper';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 
 import { getCurrency, getPriceSaved } from 'Utils/breakupUtils';
 import { MCrossSellRecommendations } from 'Utils/crossSell/types';
@@ -30,6 +32,7 @@ interface IRecommendationCardViewTemplate {
 	currentCity: string;
 	isAddOnFlow: boolean;
 	updateSelectedTourGroupId: (_tgid: number | null) => void;
+	onCartNotFoundCTAClicked: () => void;
 	toggleHeroBanner: (isVisible: boolean) => void;
 }
 
@@ -44,6 +47,7 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 				isAddOnFlow,
 				updateSelectedTourGroupId,
 				toggleHeroBanner,
+				onCartNotFoundCTAClicked,
 			} = props;
 
 			const isPageViewedTracked = useRef<boolean>(false);
@@ -72,7 +76,11 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 				shallowEqual,
 			);
 
-			const { updateCartItems, resetCartUpdation } = useUpsertCart();
+			const {
+				updateCartItems,
+				resetCartUpdation,
+				isBaseProductUnavailable,
+			} = useUpsertCart();
 
 			useEffect(() => {
 				if (productCardsData?.length > 0 && baseBookingStore) {
@@ -186,6 +194,12 @@ const RecommendationCardViewTemplate: React.FC<IRecommendationCardViewTemplate> 
 							/>
 						);
 					})}
+					<Conditional if={isBaseProductUnavailable}>
+						<LiveInventoryModal
+							isMobile
+							onClick={onCartNotFoundCTAClicked}
+						/>
+					</Conditional>
 				</RecommendationCardViewTemplateContainer>
 			);
 		},
