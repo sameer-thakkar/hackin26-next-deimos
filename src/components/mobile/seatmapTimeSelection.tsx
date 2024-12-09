@@ -12,6 +12,7 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getAvailableTourId } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -461,6 +462,16 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						ref={node => (this.seatmapIframe = node)}
 						onLoad={() => {
 							this.onIframeLoaded(this.deviceType);
+						}}
+						onError={e => {
+							sendCoralogixLog({
+								title: 'Seatmap Iframe load error',
+								severity: 'WARNING',
+								metaData: {
+									error: e,
+									seatmapurl: seatmapEmbeddedUrl,
+								},
+							});
 						}}
 					/>
 				</SeatmapWrapper>
