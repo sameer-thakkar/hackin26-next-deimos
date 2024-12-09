@@ -132,7 +132,5 @@ export async function middleware(request: NextRequest) {
 		});
 	}
 
-	response.headers.set('x-source', 'm');
-
 	return response;
 }

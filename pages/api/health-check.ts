@@ -1,5 +1,6 @@
-// @ts-expect-error TS(6133): 'req' is declared but its value is never read.
-export default function handler(req: any, res: any) {
+import type { NextApiRequest, NextApiResponse } from 'next';
+
+export default function handler(_: NextApiRequest, res: NextApiResponse) {
 	res.status(200).json({
 		status: 'Ok',
 	});
