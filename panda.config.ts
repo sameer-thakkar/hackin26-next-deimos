@@ -8,14 +8,19 @@ export default defineConfig({
 	preflight: false,
 	presets: [Preset],
 	include: [
-		'./src/components/**/*.{js,jsx,ts,tsx}',
-		'./src/containers/**/*.{js,jsx,ts,tsx}',
+		'./src/(components|containers)/**/*.{js,jsx,ts,tsx}',
 		'./pages/**/*.{js,jsx,ts,tsx}',
 		'./app/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/eevee/dist/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/espeon/dist/**/*.{js,jsx,ts,tsx}',
 	],
-	exclude: ['./pages/api/**/*.{js,jsx,ts,tsx}'],
+	exclude: [
+		'**/*.d.ts',
+		'**/*/types.{js,jsx,ts,tsx}',
+		'./pages/api/**/*.{js,jsx,ts,tsx}',
+		'./app/src/(utils|api|hooks)/**/*.{js,jsx,ts,tsx}',
+		'./node_modules/@headout/espeon/dist/(constants|hooks|types|utils)/*.{js,jsx,ts,tsx}',
+	],
 	theme: {
 		extend: {
 			keyframes: {
