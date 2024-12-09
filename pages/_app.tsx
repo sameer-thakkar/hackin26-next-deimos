@@ -932,8 +932,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const isUABot = req
 		? req.headers['x-bot'] === 'true'
 		: PlatformUtils.isBot(userAgent);
-	const isQueryBot = query.bot === 'true';
-	const isBot = isUABot || isQueryBot;
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const { cookieBanner } = query;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -1141,7 +1139,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					cookieCurrency,
 					countryCode,
 					currencyFromUrl,
-					skipLocationBased: isBot,
+					skipLocationBased: isUABot,
 				}),
 			),
 			store.dispatch(fetchLanguages()),
@@ -1189,7 +1187,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				host,
 				deviceType,
 				countryCode,
-				isUABot: isBot,
+				isUABot,
 				channel: cookieChannel,
 			}),
 		);
@@ -1296,7 +1294,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		serverStatusCode,
 		host,
 		localizedStrings,
-		isBot,
+		isBot: isUABot,
 		isCookieBannerShown: cookieBanner !== 'false',
 		err: ctx.err,
 		experiments,

@@ -34,7 +34,9 @@ const withNextPwa = nextPwa({
 	disable: process.env.NODE_ENV === 'development',
 	sw: 'service-worker.js',
 	register: false, // we manually register after 12s.
-	publicExcludes: ['!**/*'], // disables caching of all files from public folder
+	publicExcludes: [
+		'!**/*'
+	], // disables caching of all files from public folder
 	workboxOptions: {
 		cacheId: 'headout',
 		clientsClaim: true,
@@ -304,6 +306,6 @@ const SentryWebpackPluginOptions = {
 	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
+	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
 	? moduleExports
 	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
