@@ -11,6 +11,10 @@ const apiRewrites = [
 		source: '/login/token/',
 		destination: '/api/login/token',
 	},
+	{
+		source: '/metrics',
+		destination: '/api/metrics',
+	},
 	// Ensures NGINX defined routes runs locally.
 	...(process.env.NEXT_PUBLIC_NODE_ENV === 'development'
 		? [
@@ -245,6 +249,10 @@ const externalRewrites = [
 		destination:
 			'https://headout.framer.website/news/headout-has-acquired-yc-backed-dabble-to-bring-ai-to-real-life-experiences',
 	},
+	{
+		source: '/join/',
+		destination: 'https://hub.headout.com',
+	},
 	//mastercard
 	{
 		source: '/priceless/:path*',
@@ -348,6 +356,16 @@ const redirects = [
 	{
 		source: '/r/:slug*/',
 		destination: 'https://links.headout.com/:slug*',
+		permanent: true,
+	},
+	{
+		source: '/covid-travel-restrictions/:slug*',
+		destination: 'https://traveltracker.headout.com/:slug*',
+		permanent: true,
+	},
+	{
+		source: '/partner/:slug*',
+		destination: 'https://partner.headout.com/:slug*',
 		permanent: true,
 	},
 	{
