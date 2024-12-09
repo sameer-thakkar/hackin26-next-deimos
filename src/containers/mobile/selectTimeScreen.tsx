@@ -199,7 +199,7 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 					headerStyles={
 						showTimeSwipesheetLevelBooster && usingScarcityBoosters
 							? { marginBottom: 0 }
-							: undefined
+							: { paddingTop: '1.5rem' }
 					}
 				>
 					<Conditional if={usingScarcityBoosters}>

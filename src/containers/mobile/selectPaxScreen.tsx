@@ -152,8 +152,8 @@ const PaxSelectionWrapper = styled.div<{
 	}
 
 	.popup-header {
-		padding-bottom: ${({ $hasPaxSelectionInfo }) =>
-			$hasPaxSelectionInfo ? '1.6rem' : '0.8rem'};
+		padding-top: 1.5rem;
+		padding-bottom: 1rem;
 	}
 `;
 
