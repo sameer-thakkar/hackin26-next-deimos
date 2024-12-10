@@ -134,6 +134,7 @@ import {
 	COMBO_SUBSTEP,
 	COOKIE,
 	DISABLE_SELECT_PAGE_COLLECTIONS,
+	DISABLE_SELECT_PAGE_TGIDS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	HOHO_V2_ALLOWED_CITIES,
@@ -783,7 +784,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isMobile &&
 		id &&
 		!isPropertySelectionFlow(product) &&
-		isDVTBookingFlow(product)
+		isDVTBookingFlow(product) &&
+		!DISABLE_SELECT_PAGE_TGIDS.includes(String(id))
 	) {
 		if (query?.experimentVariant) {
 			if (query?.experimentVariant === VARIANTS.TREATMENT) {

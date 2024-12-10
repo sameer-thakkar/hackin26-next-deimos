@@ -2463,6 +2463,7 @@ export const COUPON_ERROR = {
 };
 
 export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019];
+export const DISABLE_SELECT_PAGE_TGIDS = ['25089', '2449'];
 
 export const PAYPAL_SDK = 'PAYPAL_SDK';
 

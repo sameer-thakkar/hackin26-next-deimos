@@ -56,6 +56,7 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	DISABLE_SELECT_PAGE_COLLECTIONS,
+	DISABLE_SELECT_PAGE_TGIDS,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -400,7 +401,8 @@ const BookingFlowRouteScreen = ({
 			!isDesktop &&
 			hsid !== HSID_DEFAULT_VALUE &&
 			isDVTBookingFlow(product) &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT) &&
+			!DISABLE_SELECT_PAGE_TGIDS.includes(String(id))
 		)
 			trackEvent({
 				eventName: 'Experiment Viewed',
