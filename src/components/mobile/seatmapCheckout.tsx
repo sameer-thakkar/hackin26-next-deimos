@@ -352,7 +352,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 				<ApplePayButton lang={language} onClick={onClickCallback} />
 				<PayPalButton
 					onClick={onClickCallback}
-					paypalSDKOnClick={this.onMakeBooking}
+					paypalSDKOnClick={() =>
+						this.onMakeBooking(this.state.paymentMethod)
+					}
 					validateRequest={() => {
 						this.setState({
 							forceValidate: true,
