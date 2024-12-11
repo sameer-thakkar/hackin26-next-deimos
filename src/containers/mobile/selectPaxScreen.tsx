@@ -708,6 +708,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						: VARIANTS.CONTROL,
 			});
 		};
+
 		const showPaxSelectionLevelBooster =
 			doesCurrentTimeslotHaveLikelyToSellOutBooster({
 				pricing,
@@ -816,7 +817,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
 							tourId={selectedTourId}
 							isPaxStage
-							// onTrackNextClicked={trackCartPageExperiment}
+							onTrackNextClicked={trackCartPageExperiment}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>
