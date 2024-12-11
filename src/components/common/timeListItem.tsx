@@ -211,16 +211,24 @@ const TimeListWrapper = styled.div<{
 				isActive,
 				$isExperimentalCard,
 				$showScarcityBoostersTimeListItem,
-			}) =>
-				!isActive &&
-				!$isExperimentalCard &&
-				!$showScarcityBoostersTimeListItem
-					? `
-          background: ${colors.GREY_DS.G8}; 
-          border-radius: 0.25rem;
-      `
-					: `
-      `}
+			}) => {
+				if ($showScarcityBoostersTimeListItem) {
+					return `
+                    border: 1px solid ${colors.PURPS};
+                `;
+				}
+				if (
+					!isActive &&
+					!$isExperimentalCard &&
+					!$showScarcityBoostersTimeListItem
+				) {
+					return `
+                    background: ${colors.GREY_DS.G8}; 
+                    border-radius: 0.25rem;
+                `;
+				}
+				return '';
+			}}
 		}
 	}
 
