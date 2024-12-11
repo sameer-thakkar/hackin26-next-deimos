@@ -703,7 +703,7 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		'Ihre Buchung ist in Bearbeitung und wird beeinträchtigt, wenn Sie diese Seite verlassen.',
 
 	TERMS_AND_CONDITION:
-		'Wenn Sie fortfahren, stimmen Sie unseren {0}, {1} und unserer {2} zu.',
+		'Wenn Sie fortfahren, stimmen Sie unseren {0}, unserer {1} und unserer {2} zu.',
 
 	PMPCMN_TERMS_2: 'AGB',
 	PMPCMN_TERMS_4: 'Datenschutzrichtlinie',

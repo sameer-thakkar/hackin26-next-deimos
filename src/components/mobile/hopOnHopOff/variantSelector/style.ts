@@ -236,6 +236,7 @@ export const TimeSelectorWrapper = styled.div<{
 		width: 100%;
 		display: flex;
 		justify-content: space-between;
+		align-items: center;
 		padding: 1.25rem 1rem;
 		border-radius: 0.75rem;
 		border: 1px solid ${COLORS.GRAY.G6};

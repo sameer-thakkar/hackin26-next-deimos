@@ -107,7 +107,7 @@ const TermsSection = ({
 									: '' + cancellationPolicyLink
 							}
 							target='_blank'
-							text={strings.CANCELLATION_POLICY_HEADING.toLocaleLowerCase()}
+							text={strings.CANCELLATION_POLICY_HEADING}
 							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
 							size='small'
 						/>
