@@ -2165,6 +2165,23 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
+	FEEDBACK: {
+		MIN_CHARS: 'minimaal 30 tekens',
+		DRAG_AND_DROP_MESSAGE: 'Sleep je bestand of klik hier om te uploaden',
+		THANKS_FEEDBACK:
+			'Bedankt voor je feedback. Het helpt ons om betere ervaringen te creëren.',
+		YOUR_FEEDBACK: 'Jouw feedback maakt ons beter!',
+		EMAIL_BOOKING_ERROR: 'voer je e-mailadres of boekingsnummer in',
+		PLEASE_ENTER_FEEDBACK: 'Voer feedback in met minstens 30 tekens',
+		FEEDBACK_TITLE: 'Feedback',
+		FEEDBACK_PLACEHOLDER: 'Laat ons weten wat je denkt',
+		PHOTOS: "Foto's",
+		MAX_SIZE: '*maximale grootte van 10MB.',
+		SUBMIT: 'Verzenden',
+		ENTER_EMAIL: 'Voer je e-mailadres in',
+		ENTER_NAME: 'Voer je volledige naam in',
+		ENTER_BOOKING_ID: 'Voer je boekingsnummer in',
+	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Snel uitverkocht, dus haast je en boek!',

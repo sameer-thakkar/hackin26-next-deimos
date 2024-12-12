@@ -9,7 +9,8 @@ import {
 	unavailableVariantObject,
 } from 'Constants/mocks/tourFilterState';
 
-import { Tour, VariantCardProps } from './interface';
+import type { VariantCardProps } from './interface';
+import { Tour } from './interface';
 import { VariantCard } from './variantCards';
 
 describe('language list item', () => {

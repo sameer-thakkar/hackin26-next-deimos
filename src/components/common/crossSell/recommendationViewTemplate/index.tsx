@@ -19,7 +19,7 @@ import { ProductCardWrapper } from 'Components/common/crossSell/productCard/Prod
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 
 import { getCurrency, getPriceSaved } from 'Utils/breakupUtils';
-import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import { formatPrice } from 'Utils/gen';
 import { getBooking, getBookingTgids, getBreakup } from 'Utils/stateUtils';
 

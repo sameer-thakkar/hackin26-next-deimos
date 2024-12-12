@@ -2289,6 +2289,29 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TIPS_TRICKS_AND_MORE: 'Tips, tricks, and more',
 	BEST_SEATS: 'The best adjacent seats in this section',
 	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
+	FEEDBACK: {
+		OR: 'OR',
+		PLEASE_ENTER_NAME: 'Please enter your full name',
+		FILE_SIZE_UPLOAD: 'You can only upload a maximum of 3 images/videos.',
+		MIN_CHARS: '*min 30 characters',
+		DRAG_AND_DROP_MESSAGE:
+			'Drag and drop your file or click here to upload',
+		FEEDBACK_TITLE: 'Feedback',
+		FEEDBACK_PLACEHOLDER: 'Tell us all your inputs in detail',
+		PHOTOS: 'Photos',
+		MAX_SIZE: '*max size 10MB',
+		SUBMIT: 'Submit',
+		ENTER_EMAIL: 'Enter your email ID',
+		ENTER_NAME: 'Enter your full name',
+		ENTER_BOOKING_ID: 'Enter your booking ID',
+		THANKS_FEEDBACK:
+			'Thanks for your feedback. It helps us curate better experiences.',
+		YOUR_FEEDBACK: 'Your feedback helps us grow!',
+		EMAIL_BOOKING_ERROR:
+			'Please enter either your email ID or your booking ID',
+		PLEASE_ENTER_FEEDBACK:
+			'Please enter your feedback with a minimum of 30 characters.',
+	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
 
 	SCARCITY_BOOSTERS: {

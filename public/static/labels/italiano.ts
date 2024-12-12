@@ -2171,6 +2171,25 @@ export const IT = {
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
+	FEEDBACK: {
+		MIN_CHARS: 'min. 30 caratteri',
+		DRAG_AND_DROP_MESSAGE:
+			'Trascina il tuo file in questo spazio o clicca qui per caricarlo.',
+		FEEDBACK_TITLE: 'Feedback',
+		FEEDBACK_PLACEHOLDER: 'Raccontaci la tua esperienza',
+		PHOTOS: 'Foto',
+		MAX_SIZE: '*Massimo 10 MB',
+		SUBMIT: 'Invia',
+		ENTER_EMAIL: `Inserisci l'indirizzo e-mail`,
+		ENTER_NAME: 'Inserisci nome e cognome',
+		ENTER_BOOKING_ID: 'Inserisci il numero di prenotazione',
+		THANKS_FEEDBACK:
+			'Grazie per il feedback: ci aiuta a creare esperienze migliori.',
+		YOUR_FEEDBACK: 'il feedback ci rende migliori!',
+		EMAIL_BOOKING_ERROR:
+			'Inserisci il tuo indirizzo e-mail o il numero di prenotazione',
+		PLEASE_ENTER_FEEDBACK: 'Inserisci un feedback di almeno 30 caratteri.',
+	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'I biglietti per queste date stanno finendo. Corri!',

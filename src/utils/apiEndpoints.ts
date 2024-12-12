@@ -9,4 +9,5 @@ export const ENDPOINTS = {
 	UPSERT_CART: '/api/v1/user-cart/upsert/',
 	FEATURE_FLAGS: '/api/v1/feature-flags/',
 	REQUEST_ACCOUNT_DELETION: '/api/v2/account/request-account-deletion',
+	FEEDBACK_SUBMIT: '/api/v1/feedback/submit',
 } as const;

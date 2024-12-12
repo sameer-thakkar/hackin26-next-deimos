@@ -1,6 +1,6 @@
-import { ParsedUrlQuery } from 'querystring';
+import type { ParsedUrlQuery } from 'querystring';
 
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 
@@ -8,7 +8,7 @@ import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { filterTourPropertiesMap } from './filteringUtils';
-import { ITour, TTourIdPropertiesMap } from './types';
+import type { ITour, TTourIdPropertiesMap } from './types';
 
 export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 	const tourIdPropertiesMap: TTourIdPropertiesMap = {};

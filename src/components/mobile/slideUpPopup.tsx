@@ -1,12 +1,5 @@
-import type {
-	ReactNode,
-	RefAttributes} from 'react';
-import {
-	forwardRef,
-	useEffect,
-	useImperativeHandle,
-	useState,
-} from 'react';
+import type { ReactNode, RefAttributes } from 'react';
+import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

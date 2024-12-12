@@ -1,5 +1,6 @@
+import type {
+	MouseEventHandler} from 'react';
 import {
-	MouseEventHandler,
 	useEffect,
 	useLayoutEffect,
 	useMemo,
@@ -9,7 +10,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 
 import { FilterList } from 'Components/common/filterSelector/filterList';
-import { commonProps } from 'Components/common/filterSelector/inteface';
+import type { commonProps } from 'Components/common/filterSelector/inteface';
 import {
 	DropDown,
 	DropDownMenu,

@@ -778,6 +778,10 @@ class AppElements extends App<Props> {
 			location,
 		);
 
+		const isFeedbackPage = doesCurrentRouteIncludeString(
+			'/feedback',
+			location,
+		);
 		// to hide footer
 		const hideCommonFooter =
 			isPaymentProofPage ||
@@ -791,7 +795,10 @@ class AppElements extends App<Props> {
 
 		// to hide Header
 		const hideCommonHeader =
-			isVoucherPage || isRecommendationsPage || isCheckoutPage;
+			isVoucherPage ||
+			isRecommendationsPage ||
+			isCheckoutPage ||
+			isFeedbackPage;
 
 		const isDev = isDevelopmentEnvironment();
 

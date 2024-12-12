@@ -48,7 +48,7 @@ import {
 import { setTourDate } from 'Actions/booking';
 
 import { ANALYTICS_FLOW_TYPE, CALENDAR_CONSTS } from 'Constants/constants';
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

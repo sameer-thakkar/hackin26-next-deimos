@@ -3,9 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useMutation } from '@tanstack/react-query';
 import cookie from 'nookies';
-import { Booking, SelectionMap } from 'src/types/booking';
-import { BreakupResponse } from 'src/types/breakup';
-import { CartItem } from 'src/types/cart';
+import type { Booking, SelectionMap } from 'src/types/booking';
+import type { BreakupResponse } from 'src/types/breakup';
+import type { CartItem } from 'src/types/cart';
 
 import { notify } from 'Components/common/notify';
 
@@ -13,7 +13,7 @@ import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getPriceProfile } from 'Utils/bookingUtils';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
-import {
+import type {
 	ICartSelectionItemDetails,
 	ICartUpsertBookingItem,
 	ICartUpsertRequestObject,

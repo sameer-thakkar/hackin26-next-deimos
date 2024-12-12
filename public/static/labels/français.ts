@@ -2227,6 +2227,26 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
+	FEEDBACK: {
+		MIN_CHARS: '30 caractères min',
+		DRAG_AND_DROP_MESSAGE:
+			'Déposez votre fichier ou cliquez ici pour le télécharger.',
+		THANKS_FEEDBACK:
+			'Merci pour votre retour. Cela nous aide à améliorer notre expérience.',
+		YOUR_FEEDBACK: 'Votre avis compte pour nous !',
+		EMAIL_BOOKING_ERROR:
+			'Veuillez saisir votre adresse électronique ou votre numéro de réservation.',
+		PLEASE_ENTER_FEEDBACK:
+			'Veuillez rédiger votre commentaire en 30 caractères au minimum.',
+		FEEDBACK_TITLE: 'Feedback',
+		FEEDBACK_PLACEHOLDER: 'Faites-nous part de votre avis',
+		PHOTOS: 'Photos',
+		MAX_SIZE: '*taille maximale de 10MB.',
+		SUBMIT: 'Envoyer',
+		ENTER_EMAIL: 'Saisissez votre adresse électronique',
+		ENTER_NAME: 'Saisissez votre nom complet',
+		ENTER_BOOKING_ID: 'Saisissez votre numéro de réservation',
+	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Bientôt épuisé, dépêchez-vous de réserver !',

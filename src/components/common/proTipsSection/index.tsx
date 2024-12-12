@@ -12,7 +12,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import Conditional from '../conditional';
-import { SwiperRefActions } from '../customSwiper/interface';
+import type { SwiperRefActions } from '../customSwiper/interface';
 import FeedSectionHeader from '../feedSectionHeader';
 import LH3 from '../localizedTags/localizedHeading3';
 import RenderOneOf from '../renderOneOf';

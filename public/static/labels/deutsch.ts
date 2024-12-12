@@ -2188,6 +2188,25 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
+	FEEDBACK: {
+		MIN_CHARS: 'mind. 30 Zeichen',
+		DRAG_AND_DROP_MESSAGE:
+			'Zum Hochladen die Datei hineinziehen oder hier klicken',
+		THANKS_FEEDBACK:
+			'Danke für Ihr Feedback. Dadurch können wir verbesserte Erlebnisse erstellen.',
+		YOUR_FEEDBACK: 'Ihr Feedback macht uns besser!',
+		EMAIL_BOOKING_ERROR: 'Bitte E-Mail-Adresse oder Buchungsnummer angeben',
+		PLEASE_ENTER_FEEDBACK:
+			'Bitte Feedback mit mindestens 30 Zeichen eingeben',
+		FEEDBACK_TITLE: 'Feedback',
+		FEEDBACK_PLACEHOLDER: 'Erzählen Sie uns von Ihrem Erlebnis',
+		PHOTOS: 'Fotos',
+		MAX_SIZE: '*maximale Größe von 10 MB',
+		SUBMIT: 'Abgeben',
+		ENTER_EMAIL: 'E-Mail-Adresse angeben',
+		ENTER_NAME: 'Vollen Namen angeben',
+		ENTER_BOOKING_ID: 'Buchungsnummer angeben',
+	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Diese Tickets sind fast ausverkauft – jetzt buchen!',
