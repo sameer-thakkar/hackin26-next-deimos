@@ -2181,4 +2181,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 	},
 	CHOOSE_OPTION: 'Kies een optie',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Echte reviews van ervaringen. Vertrouwd door ontdekkingsreizigers.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Echte reviews vertrouwd door ontdekkingsreizigers.',
 };

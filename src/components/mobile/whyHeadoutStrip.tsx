@@ -1,5 +1,5 @@
-import React from 'react';
 import { connect, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -10,10 +10,13 @@ import {
 	CustomerSupportMobile,
 	FeatureMediaMobile,
 	HappyCustomersMobile,
-	TrustPilotLogoMobile,
 } from 'Assets/svg/trust';
 
-import { getDomainConfig, getGuestCount } from 'Utils/stateUtils';
+import {
+	getCurrentLanguageCode,
+	getDomainConfig,
+	getGuestCount,
+} from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
@@ -21,6 +24,16 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+const TrustpilotWidget = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "TrustpilotWidget" */ 'Containers/common/TrustpilotWidget'
+		),
+	{
+		ssr: false,
+	},
+);
 
 export const WhyHeadoutContainer = styled.div<{
 	$marginTopOverride?: string;
@@ -62,12 +75,19 @@ export const WhyHeadoutContainer = styled.div<{
 		.block-description {
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			color: ${colors.GREY_DS.G3};
+			font-size: 0.75rem;
+			line-height: 1.25rem;
 		}
 
 		.block-svg {
 			margin-bottom: 0.75rem;
 			height: 3.75rem;
 		}
+	}
+
+	.trustpilot-container {
+		width: calc(50vw - 2rem);
+		display: flex;
 	}
 `;
 
@@ -83,6 +103,10 @@ const WhyHeadoutStrip = ({
 	className = '',
 	marginTopOverride,
 }: WhyHeadoutStripProps) => {
+	const lang = useSelector(state => {
+		return getCurrentLanguageCode(state);
+	});
+
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
 	});
@@ -115,14 +139,6 @@ const WhyHeadoutStrip = ({
 				<HappyCustomersMobile
 					className='block-svg'
 					aria-label='Happy customers icon'
-					role='img'
-				/>
-			);
-		else if (svg === 'trustpilot-logo-mobile')
-			return (
-				<TrustPilotLogoMobile
-					className='block-svg'
-					aria-label='Trustpilot logo'
 					role='img'
 				/>
 			);
@@ -169,11 +185,14 @@ const WhyHeadoutStrip = ({
 					),
 					strings.GWHS_ITEMS_MOBILE[0].description,
 				)}
-				{getWhyBlock(
-					'trustpilot-logo-mobile',
-					'4.4/5',
-					strings.GWHS_ITEMS_MOBILE[1].description,
-				)}
+				<div className='trustpilot-container'>
+					<TrustpilotWidget
+						height='94px'
+						lang={lang}
+						isDesktop={false}
+						subText={strings.TRUSTPILOT_WIDGET_CAPTION_MOBILE}
+					/>
+				</div>
 				{getWhyBlock(
 					'feature-media-mobile',
 					strings.GWHS_ITEMS_MOBILE[2].title,

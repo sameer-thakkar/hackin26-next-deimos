@@ -2186,4 +2186,7 @@ export const IT = {
 		},
 	},
 	CHOOSE_OPTION: "Scegli un'opzione",
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Recensioni vere di esperienze reali vissute da esploratori come te.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Recensioni vere di veri esploratori.',
 };

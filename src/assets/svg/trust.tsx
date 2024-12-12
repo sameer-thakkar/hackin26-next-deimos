@@ -214,39 +214,6 @@ export const HappyCustomersMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const TrustPilotLogoMobile = (props: React.SVGProps<SVGSVGElement>) => (
-	<svg
-		xmlns='http://www.w3.org/2000/svg'
-		width={60}
-		height={60}
-		fill='none'
-		viewBox='0 0 60 60'
-		{...props}
-	>
-		<path fill='#fff' d='M0 0h60v60H0z' />
-		<circle cx={25} cy={30} r={25} fill='#000032' />
-		<g clipPath='url(#trust_pilot_mobile)'>
-			<path
-				d='M42 26.353l-12.988-.002L25 14l-4.012 12.35L8 26.347l10.508 7.637-4.013 12.353 10.506-7.634 10.504 7.634-4.013-12.35L42 26.353z'
-				fill='#00B67A'
-			/>
-			<path
-				d='M32.403 36.787l-.91-2.8-6.491 4.716 7.4-1.916z'
-				fill='#005128'
-			/>
-		</g>
-		<defs>
-			<clipPath id='trust_pilot_mobile'>
-				<path
-					fill='#fff'
-					transform='translate(8 14)'
-					d='M0 0h34v32.337H0z'
-				/>
-			</clipPath>
-		</defs>
-	</svg>
-);
-
 export const FeatureMediaMobile = (props: React.SVGProps<SVGSVGElement>) => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'

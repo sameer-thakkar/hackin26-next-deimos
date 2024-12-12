@@ -2192,4 +2192,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 	CHOOSE_OPTION: 'Escolha uma opção',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Comentários honestos das experiências de visitantes do mundo todo.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Comentários honestos de visitantes do mundo todo.',
 };

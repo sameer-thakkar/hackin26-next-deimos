@@ -2237,4 +2237,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 	},
 	CHOOSE_OPTION: 'Elige una opción',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Opiniones sinceras y fiables de visitantes de todo el mundo.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Opiniones sinceras de visitantes de todo el mundo.',
 };

@@ -1,5 +1,5 @@
-import React from 'react';
 import { connect, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -11,10 +11,14 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg';
 import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
 import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
-import { TrustpilotLogoSvg } from 'Assets/svg/trust/TrustpilotLogoSvg';
 
 import PlatformUtils from 'Utils/platformUtils';
-import { getDomainConfig, getGuestCount, getHost } from 'Utils/stateUtils';
+import {
+	getCurrentLanguageCode,
+	getDomainConfig,
+	getGuestCount,
+	getHost,
+} from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
 import { FALLBACK_GUEST_COUNT } from 'Constants/constants';
@@ -25,6 +29,16 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import LH2 from '../common/localizedTags/localizedHeading2';
 import LSpan from '../common/localizedTags/localizedSpan';
+
+const TrustpilotWidget = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "TrustpilotWidget" */ 'Containers/common/TrustpilotWidget'
+		),
+	{
+		ssr: false,
+	},
+);
 
 const StripContainerStyled = styled.div`
 	display: flex;
@@ -65,7 +79,18 @@ const StripContainerStyled = styled.div`
 				word-wrap: break-word;
 				white-space: normal;
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+				font-size: 0.9375rem;
+				line-height: 1.5rem;
 			}
+		}
+
+		.trustpilot-container {
+			height: 100%;
+			display: flex;
+			justify-content: start;
+			align-items: center;
+			align-self: flex-start;
+			width: 17.625rem;
 		}
 	}
 `;
@@ -81,6 +106,11 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
 	});
+	const lang = useSelector(state => {
+		return getCurrentLanguageCode(state);
+	});
+	const isDesktop = PlatformUtils.isDesktop();
+
 	const totalServed =
 		guestCount === FALLBACK_GUEST_COUNT
 			? FALLBACK_GUEST_COUNT
@@ -93,14 +123,6 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 					<HappyCustomersSvg
 						className='block-svg'
 						aria-label='Happy customers icon'
-						role='img'
-					/>
-				);
-			case 'trustpilot-logo':
-				return (
-					<TrustpilotLogoSvg
-						className='block-svg'
-						aria-label='Trustpilot logo'
 						role='img'
 					/>
 				);
@@ -161,7 +183,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		);
 	};
 
-	if (!PlatformUtils.isDesktop() || shouldHideStrip()) {
+	if (!isDesktop || shouldHideStrip()) {
 		return null;
 	}
 
@@ -179,11 +201,14 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 					),
 					strings.GWHS_ITEMS_MOBILE[0].description,
 				)}
-				{getWhyBlock(
-					'trustpilot-logo',
-					'4.4/5',
-					strings.GWHS_ITEMS_MOBILE[1].description,
-				)}
+				<div className='trustpilot-container'>
+					<TrustpilotWidget
+						height='115px'
+						lang={lang}
+						isDesktop={isDesktop}
+					/>
+				</div>
+
 				{getWhyBlock(
 					'feature-media',
 					strings.GWHS_ITEMS_DESKTOP[2].title,

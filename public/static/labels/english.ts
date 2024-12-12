@@ -2306,4 +2306,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			X_TICKETS_LEFT: '{0} tickets left',
 		},
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Real reviews of real experiences. Trusted by explorers everywhere.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Real reviews trusted by explorers everywhere.',
 };

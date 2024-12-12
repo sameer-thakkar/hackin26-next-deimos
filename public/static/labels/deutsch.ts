@@ -2204,4 +2204,8 @@ _Alle oben in Großbuchstaben geschriebenen Begriffe sind in der Datenschutzrich
 		},
 	},
 	CHOOSE_OPTION: 'Option wählen',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Echte Bewertungen, denen Entdecker auf der ganzen Welt vertrauen.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Echte Bewertungen von Entdeckern weltweit.',
 };

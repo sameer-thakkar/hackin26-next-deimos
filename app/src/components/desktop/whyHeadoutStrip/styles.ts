@@ -43,3 +43,12 @@ export const blockDescription = css({
 	whiteSpace: 'normal',
 	textStyle: 'Semantics/Para/Medium',
 });
+
+export const trustpilotContainer = css({
+	height: '100%',
+	display: 'flex',
+	justifyContent: 'center',
+	alignItems: 'center',
+	alignSelf: 'flex-start',
+	width: '17.625rem',
+});

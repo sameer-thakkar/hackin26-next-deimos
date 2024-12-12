@@ -2242,4 +2242,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 	},
 	CHOOSE_OPTION: 'Choisissez une option',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Des avis sincères et fiables pour les explorateurs du monde entier.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE: `Des avis sincères d'explorateurs du monde entier.`,
 };

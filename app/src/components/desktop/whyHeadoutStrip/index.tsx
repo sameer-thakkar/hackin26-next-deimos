@@ -10,6 +10,8 @@ import { getDomainFromHost } from 'app/src/utils/host';
 import { getDictionary } from 'app/src/utils/localization';
 import { doesPathContainsString } from 'app/src/utils/url';
 
+import TrustpilotWidget from 'Containers/common/TrustpilotWidget';
+
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -17,7 +19,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { CustomerSupportLogoSvg } from 'Assets/svg/trust/CustomerSupportLogoSvg';
 import { FeatureMediaSvg } from 'Assets/svg/trust/FeatureMediaSvg';
 import { HappyCustomersSvg } from 'Assets/svg/trust/HappyCustomersSvg';
-import { TrustpilotLogoSvg } from 'Assets/svg/trust/TrustpilotLogoSvg';
 
 import { fetchGuestCount } from 'Api/guestCount';
 import { formatString } from 'ServerUtils/strings';
@@ -31,6 +32,7 @@ import {
 	content,
 	stripContainer,
 	title,
+	trustpilotContainer,
 	whyBlock,
 } from './styles';
 
@@ -62,14 +64,6 @@ const WhyHeadoutStrip = async ({ languageParam }: TProps) => {
 					<HappyCustomersSvg
 						className={blockSvg}
 						aria-label='Happy customers icon'
-						role='img'
-					/>
-				);
-			case 'trustpilot-logo':
-				return (
-					<TrustpilotLogoSvg
-						className={blockSvg}
-						aria-label='Trustpilot logo'
 						role='img'
 					/>
 				);
@@ -151,11 +145,14 @@ const WhyHeadoutStrip = async ({ languageParam }: TProps) => {
 					),
 					dictionary.GWHS_ITEMS_MOBILE[0].description,
 				)}
-				{getWhyBlock(
-					'trustpilot-logo',
-					'4.4/5',
-					dictionary.GWHS_ITEMS_MOBILE[1].description,
-				)}
+				<div className={trustpilotContainer}>
+					<TrustpilotWidget
+						height='115px'
+						lang={languageCode}
+						isDesktop={true}
+						subText={dictionary.TRUSTPILOT_WIDGET_CAPTION_DESKTOP}
+					/>
+				</div>
 				{getWhyBlock(
 					'feature-media',
 					dictionary.GWHS_ITEMS_DESKTOP[2].title,

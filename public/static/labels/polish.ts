@@ -1902,4 +1902,8 @@ export const PL = {
 		SUB_HEADING_REMAINING:
 			'Dodaj imiona i nazwiska wszystkich odwiedzających dla bezproblemowego dostępu',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Prawdziwe recenzje wycieczek, którym ufają podróżnicy z całego świata.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Prawdziwe recenzje, którym ufają podróżnicy.',
 };

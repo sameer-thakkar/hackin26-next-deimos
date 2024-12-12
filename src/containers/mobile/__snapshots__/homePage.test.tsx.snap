@@ -1615,11 +1615,21 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -ms-letter-spacing: 0px;
   letter-spacing: 0px;
   color: #666666;
+  font-size: 0.75rem;
+  line-height: 1.25rem;
 }
 
 .c100 .why-headout-block .block-svg {
   margin-bottom: 0.75rem;
   height: 3.75rem;
+}
+
+.c100 .trustpilot-container {
+  width: calc(50vw - 2rem);
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
 }
 
 .c0 .view-all-text {
@@ -17676,62 +17686,30 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </span>
         </div>
         <div
-          class="why-headout-block"
+          class="trustpilot-container"
         >
-          <svg
-            aria-label="Trustpilot logo"
-            class="block-svg"
-            fill="none"
-            height="60"
-            role="img"
-            viewBox="0 0 60 60"
-            width="60"
-            xmlns="http://www.w3.org/2000/svg"
+          <div
+            class="d_flex flex_column gap_space.4 [@media_only_screen_and_(min-width:_768px)]:gap_0"
           >
-            <path
-              d="M0 0h60v60H0z"
-              fill="#fff"
-            />
-            <circle
-              cx="25"
-              cy="30"
-              fill="#000032"
-              r="25"
-            />
-            <g
-              clip-path="url(#trust_pilot_mobile)"
+            <div
+              class="h_var(--trustpilot-widget-height) ml_[-3px] [@media_only_screen_and_(min-width:_768px)]:mt_[0.5rem] [@media_only_screen_and_(min-width:_768px)]:w_250px"
+              style="--trustpilot-widget-height: 94px;"
             >
-              <path
-                d="M42 26.353l-12.988-.002L25 14l-4.012 12.35L8 26.347l10.508 7.637-4.013 12.353 10.506-7.634 10.504 7.634-4.013-12.35L42 26.353z"
-                fill="#00B67A"
+              <div
+                class="trustpilot-widget"
+                data-businessunit-id="59935d1d0000ff0005a8efd0"
+                data-locale="en-US"
+                data-style-height="94px"
+                data-style-width="100%"
+                data-template-id="53aa8807dec7e10d38f59f32"
               />
-              <path
-                d="M32.403 36.787l-.91-2.8-6.491 4.716 7.4-1.916z"
-                fill="#005128"
-              />
-            </g>
-            <defs>
-              <clippath
-                id="trust_pilot_mobile"
-              >
-                <path
-                  d="M0 0h34v32.337H0z"
-                  fill="#fff"
-                  transform="translate(8 14)"
-                />
-              </clippath>
-            </defs>
-          </svg>
-          <p
-            class="block-title"
-          >
-            4.4/5
-          </p>
-          <span
-            class="block-description"
-          >
-            28,000+ verified reviews with 90% excellent score
-          </span>
+            </div>
+            <p
+              class="p_0 m_0 text-align_inherit textStyle_Semantics/Para/Small text_semantic.text.grey.3"
+            >
+              Real reviews trusted by explorers everywhere.
+            </p>
+          </div>
         </div>
         <div
           class="why-headout-block"
