@@ -1,8 +1,7 @@
 import Router from 'next/router';
 import { isNumber } from 'util';
 
-import type {
-	ICurrency} from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import {
 	CURRENCY_SYMBOL_OVERRIDES,
 	CURRENCY_SYMBOL_SHORT_OVERRIDES,

@@ -1,12 +1,5 @@
-import type {
-	MouseEventHandler} from 'react';
-import {
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useState,
-} from 'react';
+import type { MouseEventHandler } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { FilterList } from 'Components/common/filterSelector/filterList';
