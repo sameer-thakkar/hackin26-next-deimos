@@ -91,7 +91,9 @@ const TermsSection = ({
 							}
 							target='_blank'
 							text={strings.PMPCMN_TERMS_2}
-							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							{...(decoratedLink
+								? {}
+								: { linkType: 'oceanblue' })}
 							size='small'
 						/>
 					</LinkWrapper>,
@@ -107,8 +109,10 @@ const TermsSection = ({
 									: '' + cancellationPolicyLink
 							}
 							target='_blank'
-							text={strings.CANCELLATION_POLICY_HEADING}
-							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							text={strings.CANCELLATION_POLICY_HEADING.toLocaleLowerCase()}
+							{...(decoratedLink
+								? {}
+								: { linkType: 'oceanblue' })}
 							size='small'
 						/>
 					</LinkWrapper>,
@@ -124,7 +128,9 @@ const TermsSection = ({
 							}
 							target='_blank'
 							text={strings.PMPCMN_TERMS_4}
-							{...(decoratedLink ? {} : { linkType: 'linkblue' })}
+							{...(decoratedLink
+								? {}
+								: { linkType: 'oceanblue' })}
 							size='small'
 						/>
 					</LinkWrapper>,

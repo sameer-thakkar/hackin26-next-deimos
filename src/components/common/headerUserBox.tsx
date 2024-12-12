@@ -194,13 +194,13 @@ const HeaderUserBoxWrapper = styled.div`
 
 				&.sign-out-wrapper {
 					.label {
-						color: ${colors.GREY['9A']};
+						color: ${colors.WARNING_RED_1};
 						transition: all 0.2s ease-in-out 0s;
 					}
 
 					&:hover {
 						.label {
-							color: ${colors.PURPS};
+							color: ${colors.WARNING_RED_800};
 						}
 					}
 				}

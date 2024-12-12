@@ -167,13 +167,13 @@ export const accountItem = css({
 
 	'&.sign-out-wrapper': {
 		'& .label': {
-			color: '#9a9a9a',
+			color: 'semantic.link.destructive',
 			transition: 'all 0.2s ease-in-out 0s',
 		},
 
 		_hover: {
 			'& .label': {
-				color: 'core.primary.purps',
+				color: 'core.warningred.800',
 			},
 		},
 	},

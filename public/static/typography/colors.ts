@@ -15,6 +15,7 @@ const colors = {
 	PINK: '#ec1943', // Rhapsody
 	WARNING_RED: '#ef0404',
 	WARNING_RED_1: '#D60404',
+	WARNING_RED_800: '#570101',
 	CANDY_PINK: '#FF007A',
 	CANDY_PINK_1: '#D41A73',
 	BG_PINK: '#FDE8EC',
