@@ -1,5 +1,7 @@
-import { ReactNode, useEffect, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { ReactNode } from 'react';
+import { useEffect, useState } from 'react';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -80,8 +82,7 @@ const ContentSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 			: `
 		margin-top: 0.5rem;
 	`}
-	padding: 0 1rem;
-	margin-bottom: 11rem;
+	padding: 0 1rem 5.5rem 1rem;
 	overflow-x: hidden;
 `;
 
