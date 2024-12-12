@@ -1,4 +1,4 @@
-import { TItineraryActionParam } from 'ReduxTypes/itinerary';
+import type { TItineraryActionParam } from 'ReduxTypes/itinerary';
 
 export enum ItineraryActions {
 	REQUEST_ITINERARY_DATA = 'REQUEST_ITINERARY_DATA',

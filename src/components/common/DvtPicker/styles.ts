@@ -298,8 +298,11 @@ export const Header = styled.div<{
 			width: 1.25rem;
 			height: 1.25rem;
 		}
-		:hover {
-			background: ${COLORS.GRAY.G7};
+		// disable hover on mobile
+		@media (min-width: 768px) {
+			:hover {
+				background: ${COLORS.GRAY.G7};
+			}
 		}
 	}
 
