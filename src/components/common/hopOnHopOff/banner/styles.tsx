@@ -57,6 +57,11 @@ export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 			text-underline-offset: 2px;
 		}
 	}
+
+	.new {
+		text-transform: uppercase;
+	}
+
 	@media (max-width: 768px) {
 		${({ $showHoHoExperimentV2 }) =>
 			$showHoHoExperimentV2

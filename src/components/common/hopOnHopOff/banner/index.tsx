@@ -126,8 +126,10 @@ const HopOnHopOffBanner = ({
 							/>
 						</Conditional>
 
-						<span className='rating-count'>
-							{averageRating.toFixed(1)}
+						<span className={showRatings ? 'rating-count' : 'new'}>
+							{showRatings
+								? averageRating.toFixed(1)
+								: strings.CMN_NEW}
 						</span>
 
 						<Conditional if={showRatings}>
