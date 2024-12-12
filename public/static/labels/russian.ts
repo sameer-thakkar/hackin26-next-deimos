@@ -623,8 +623,7 @@ export const RU = {
 
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Мы можем использовать этот адрес для обновлений.',
-		WHATSAPP:
-			'Мы можем предоставлять обновления о бронировании через SMS/Whatsapp',
+		WHATSAPP: 'Обновления о бронировании по SMS/WhatsApp',
 	},
 
 	CPUD_ERROR: 'Ошибка : ',

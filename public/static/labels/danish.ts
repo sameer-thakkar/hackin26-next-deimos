@@ -659,8 +659,7 @@ export const DA = {
 
 	PHONE_HELPER_TEXT: {
 		DEFAULT: 'Vi kan kontakte dig vedrørende opdateringer her',
-		WHATSAPP:
-			'Vi kan kontakte dig vedrørende bookingopdateringer her via sms/WhatsApp',
+		WHATSAPP: 'Til kontakt vedrørende bookingen via sms/WhatsApp',
 	},
 
 	CPUD_ERROR: 'Fejl: ',
