@@ -166,7 +166,7 @@ class MyDocument extends Document {
 							<link rel='icon' href={favicon} />
 						</>
 					)}
-					{(!isWhitelabel || !favicon) && (
+					{(!isWhitelabelHost || !favicon) && (
 						<>
 							<link
 								rel='apple-touch-icon'
