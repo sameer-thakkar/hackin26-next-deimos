@@ -459,16 +459,6 @@ class TourTimeSelection extends React.Component<Props, State> {
 						this.onApplyFilterClicked(numberOfPricesSelected);
 						break;
 					}
-					case seatMapListenerType.log: {
-						if (data?.title) {
-							sendCoralogixLog({
-								title: data?.title,
-								severity: 'WARNING',
-								metaData: data?.metaData,
-							});
-						}
-						break;
-					}
 					default:
 						break;
 				}

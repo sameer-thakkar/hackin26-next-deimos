@@ -1,6 +1,5 @@
 import { notify } from 'Components/common/notify';
 
-import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -31,14 +30,5 @@ export const fetchSelectedSeatsValidationDetails =
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
-
-				sendCoralogixLog({
-					title: 'Seatmap validate API failure',
-					severity: 'WARNING',
-					metaData: {
-						error: err,
-						request,
-					},
-				});
 			});
 	};

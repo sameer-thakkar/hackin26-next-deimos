@@ -201,13 +201,5 @@ export const fetchSeatmapBreakup =
 					if (shouldShowErrorToast) {
 						notify.showNetworkError(err);
 					}
-					sendCoralogixLog({
-						title: 'Seatmap breakup API failure',
-						severity: 'WARNING',
-						metaData: {
-							error: err,
-							request,
-						},
-					});
 				});
 		};
