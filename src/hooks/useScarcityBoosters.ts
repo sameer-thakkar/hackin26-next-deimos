@@ -115,7 +115,7 @@ export const returnScarcityBoostersConfig = ({
 					});
 				if (
 					shouldShowTicketsRemainingBooster &&
-					inventoryForCurrentDate[tourId].length > 1
+					inventoryForCurrentDate[tourId].length >= 1
 				) {
 					toursWithTopLevelXTicketsLeft[tourId] = remaining;
 				}
@@ -138,7 +138,7 @@ export const returnScarcityBoostersConfig = ({
 					inventoryForCurrentDate[tourId].every(
 						(timeslot: any) => timeslot?.boosters?.likelyToSellout,
 					) &&
-					inventoryForCurrentDate[tourId].length > 1
+					inventoryForCurrentDate[tourId].length >= 1
 				) {
 					toursWithTopLevelLikelyToSellOut.push(tourId);
 				}

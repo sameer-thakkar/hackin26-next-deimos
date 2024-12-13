@@ -458,7 +458,6 @@ const VariantCard = ({
 							toursWithTopLevelLikelyToSellOut.includes(
 								tourId,
 							)) ||
-							toursWithTopLevelXTicketsLeft[tourId] ||
 							(tourId === currentTimeslotTourId &&
 								shouldShowTicketsRemainingBooster) ||
 							hasSingleTimeslotScarcityBooster) &&

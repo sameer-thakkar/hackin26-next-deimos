@@ -805,12 +805,12 @@ const TimeListItem = ({
 					<Conditional
 						if={
 							hasSingleVariant &&
-							!toursWithTopLevelXTicketsLeft[
+							(toursWithTopLevelXTicketsLeft[
 								String(selectedTourId)
-							] &&
-							!toursWithTopLevelLikelyToSellOut.includes(
-								String(selectedTourId),
-							)
+							] ||
+								!toursWithTopLevelLikelyToSellOut.includes(
+									String(selectedTourId),
+								))
 						}
 					>
 						<VariantLevelBooster
@@ -984,10 +984,10 @@ const TimeListItem = ({
 				if={
 					isScarcityBoosterWithSingleTimeSlotMode &&
 					hasSingleVariant &&
-					!toursWithTopLevelXTicketsLeft[String(selectedTourId)] &&
-					!toursWithTopLevelLikelyToSellOut.includes(
-						String(selectedTourId),
-					)
+					(toursWithTopLevelXTicketsLeft[String(selectedTourId)] ||
+						!toursWithTopLevelLikelyToSellOut.includes(
+							String(selectedTourId),
+						))
 				}
 			>
 				<VariantLevelBooster
