@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { sendException } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import {
 	embedPaypalSDKScript,
@@ -16,6 +18,8 @@ import { madeBooking } from 'Actions/booking';
 import {
 	BOOKING_STATUS,
 	LIVE_PRICING,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAYMENT_METHOD,
 	PAYMENT_POLLING_STATE,
 	PAYPAL_SDK,
@@ -152,6 +156,14 @@ const PayPalButton = ({
 				err,
 			});
 		}
+
+		sendException({
+			exception: 'PayPal Button Error',
+			severity: LOG_LEVELS.WARNING as any,
+			methodName: 'onFail_PaypalButton',
+			metaData: err,
+			category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+		});
 	};
 
 	const onSuccess = (bookingRequest: any) => {
