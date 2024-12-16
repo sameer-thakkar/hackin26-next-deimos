@@ -34,7 +34,7 @@ const TopAttractionSectionV2 = ({
 	const sectionHeading = strings.TOP_10_TRENDING_THINGS_TO_DO;
 	const filteredCollections = collectionsArray
 		?.filter((collection: any) => !!collection.subtext)
-		?.slice(0, 8)
+		?.slice(0, 10)
 		.map(collection => ({
 			...collection,
 			subtext:

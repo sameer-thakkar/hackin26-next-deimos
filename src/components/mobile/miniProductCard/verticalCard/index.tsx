@@ -14,16 +14,21 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import {
+	getCityParamForProductUrl,
 	getProductCardClickUrl,
 	getProductCardClickUrlV2,
 } from 'Utils/productUtils';
-import { getCurrentLanguageCode, getProductCard } from 'Utils/stateUtils';
+import {
+	getCurrentCityCode,
+	getCurrentLanguageCode,
+	getProductCard,
+} from 'Utils/stateUtils';
 
 import type { TMedia } from 'ReduxTypes/generics';
 import { MediaSourceType, MediaType } from 'ReduxTypes/generics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 
 import Ratings from './ratings';
 import { miniVerticalCardStyles } from './styles';
@@ -48,7 +53,13 @@ const MiniVerticalCard = (props: TProps) => {
 	const altText = metadata?.altText;
 	const isFirstImage = false;
 	const isFirstIndex = false;
-	const productUrl = getProductCardClickUrlV2({ urlSlug });
+	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+
+	const paramCity = getCityParamForProductUrl({
+		currentCityCode,
+		primaryCityCode: primaryCity?.code,
+	});
+	const productUrl = getProductCardClickUrlV2({ urlSlug, paramCity });
 	const router = useRouter();
 	const productCardRef = useRef<HTMLDivElement>(null);
 	const isOnScreen = useOnScreen({
@@ -166,6 +177,7 @@ export const MiniVerticalCardWithV1Data = ({
 	const productCardData: MCrossSellRecommendations.IProduct = useSelector(
 		state => getProductCard(state, id),
 	);
+	const currentCityCode = useSelector(state => getCurrentCityCode(state));
 	const {
 		media,
 		name,
@@ -176,6 +188,7 @@ export const MiniVerticalCardWithV1Data = ({
 		cityCode,
 		ratingCount,
 		averageRating,
+		showRatings,
 	} = productCardData;
 
 	let medias: TMedia<MediaType.IMAGE>[] = media.productImages.map(
@@ -197,6 +210,11 @@ export const MiniVerticalCardWithV1Data = ({
 	const currentProductUrl = getProductCardClickUrl({
 		productCard: productCardData,
 		paramLang: currentLanguage,
+		paramCity:
+			getCityParamForProductUrl({
+				currentCityCode,
+				primaryCityCode: cityCode,
+			}) ?? '',
 	});
 	const cardData = {
 		id,
@@ -212,8 +230,8 @@ export const MiniVerticalCardWithV1Data = ({
 		},
 		urlSlug: currentProductUrl,
 		ratings: {
-			count: ratingCount,
-			value: averageRating,
+			count: showRatings ? ratingCount : 0,
+			value: showRatings ? averageRating : 0,
 		},
 	};
 

@@ -1,5 +1,6 @@
 import type { MouseEvent } from 'react';
 import React, { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
@@ -13,14 +14,18 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { truncateNumber } from 'Utils/gen';
-import { getProductCardClickUrlV2 } from 'Utils/productUtils';
+import {
+	getCityParamForProductUrl,
+	getProductCardClickUrlV2,
+} from 'Utils/productUtils';
+import { getCurrentCityCode } from 'Utils/stateUtils';
 
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
 	CITY_PAGE,
 } from 'Constants/analytics';
-import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import {
@@ -51,7 +56,14 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	const { url: imageUrl, metadata } = medias[0] ?? {};
 	const { altText } = metadata ?? {};
 	const showRatings = ratings.count > 0;
-	const productUrl = getProductCardClickUrlV2({ urlSlug });
+	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+
+	const paramCity = getCityParamForProductUrl({
+		currentCityCode,
+		primaryCityCode: primaryCity?.code,
+	});
+
+	const productUrl = getProductCardClickUrlV2({ urlSlug, paramCity });
 	const router = useRouter();
 	const productCardRef = useRef<HTMLDivElement | null>(null);
 	const isOnScreen = useOnScreen({

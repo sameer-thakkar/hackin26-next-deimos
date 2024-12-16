@@ -20,6 +20,7 @@ import {
 	DESCRIPTORS_RANKING_LOGIC,
 	FLEXIBLE_START_TIME,
 	getDescriptorsMap,
+	GLOBAL_CITY_CODE,
 	LTD_COLLECTION_ID,
 	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
@@ -164,12 +165,21 @@ export const getProductCardClickUrl = ({
 	const currentLang = paramLang ? paramLang.toUpperCase() : 'EN';
 	const entitySlug = productCard?.urlSlugs?.[getApiString(currentLang)];
 	const cityParam = paramCity ? `?city=${paramCity}` : '';
-
 	return `${withBase ? getBaseUrl() : ''}${entitySlug}${cityParam}`;
 };
 
-export const getProductCardClickUrlV2 = ({ urlSlug }: { urlSlug: string }) => {
-	return `${getBaseUrl()}${urlSlug}`;
+export const getProductCardClickUrlV2 = ({
+	urlSlug,
+	paramCity,
+	withBase = false,
+}: {
+	urlSlug: string;
+	paramCity?: string | null;
+	withBase?: boolean;
+}) => {
+	const cityParam = paramCity ? `?city=${paramCity}` : '';
+	const baseUrl = withBase ? getBaseUrl() : '';
+	return `${baseUrl}${urlSlug}${cityParam}`;
 };
 
 // @ts-expect-error TS(7031): Binding element 'product' implicitly has an 'any' ... Remove this comment to see the full error message
@@ -2016,3 +2026,16 @@ export const getPropertyValueLocalisation = ({
 	product: any;
 	propertyValueLabel: string;
 }) => product?.propertyValues?.[propertyValueLabel];
+
+export const getCityParamForProductUrl = ({
+	currentCityCode,
+	primaryCityCode,
+}: {
+	currentCityCode: string;
+	primaryCityCode?: string;
+}) => {
+	return currentCityCode !== primaryCityCode &&
+		currentCityCode !== GLOBAL_CITY_CODE
+		? currentCityCode
+		: null;
+};
