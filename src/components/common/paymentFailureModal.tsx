@@ -4,9 +4,8 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import OldButton from '@headout/aer/src/atoms/OldButton';
-import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -99,10 +98,7 @@ const PaymentStatusModal = styled.div<{
 		margin: 0 auto;
 		width: 24rem;
 
-		& > button {
-			border-radius: 0.3125rem;
-			padding: 12px !important;
-		}
+		padding: 0 12px;
 	}
 
 	.popup-header {
@@ -233,21 +229,14 @@ const PaymentFailureModal = ({
 						] || paymentError?.message}
 					</p>
 					<div className='button-wrapper'>
-						<OldButton
-							width='full'
-							handleClick={() => closeModal('CTA')}
-							bgcolor={colors.PURPS}
-						>
-							<Text
-								typeSetLabel={TYPE_LABELS.BUTTON_BIG}
-								className='block'
-								color='white'
-								weight='bold'
-								style={{ whiteSpace: 'pre' }}
-							>
-								{strings.RETRY}
-							</Text>
-						</OldButton>
+						<Button
+							as={'button'}
+							btnType='primary'
+							primaryText={strings.RETRY}
+							onClick={() => closeModal('CTA')}
+							role='button'
+							aria-label={strings.RETRY}
+						/>
 					</div>
 				</>
 				<>
