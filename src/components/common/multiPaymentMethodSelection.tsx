@@ -251,7 +251,8 @@ const MultiPaymentMethodSelection = ({
 		if (isAffirmPaymentMethodAvailable) {
 			trackEvent({
 				eventName:
-					ANALYTICS_EVENTS.AFFIRM.AFFIRM_PAYMENT_METHOD_TOGGLED,
+					ANALYTICS_EVENTS.AFFIRM
+						.AFFIRM_PAYMENT_METHOD_STATUS_TOGGLED,
 				...trackAffirmPaymentStatusEventProps({
 					supportedPaymentMethods,
 					checkoutAmount,

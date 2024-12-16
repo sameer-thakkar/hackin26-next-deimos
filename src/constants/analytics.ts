@@ -417,9 +417,9 @@ export const ANALYTICS_EVENTS = {
 	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
 	MIXPANEL_SESSION_REPLAY: 'Mixpanel Session Replay',
 	AFFIRM: {
-		AFFIRM_PAYMENT_METHOD_TOGGLED: 'Affirm Payment Method Toggled',
-		AFFIRM_PAYMENT_METHOD_CTA_CLICKED:
-			'Affirm Payment Method More Details Clicked',
+		AFFIRM_PAYMENT_METHOD_STATUS_TOGGLED:
+			'Affirm Payment Method Status Toggled',
+		AFFIRM_PAYMENT_METHOD_CTA_CLICKED: 'Affirm Payment Method CTA Clicked',
 	},
 };
 
