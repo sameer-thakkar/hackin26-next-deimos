@@ -6,7 +6,7 @@ import cookie from 'nookies';
 
 import { renderError } from 'Server/errors';
 
-import BookingFlowData from 'Containers/common/bookingFlowData';
+import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 import SmartLook from 'Components/common/smartLook';

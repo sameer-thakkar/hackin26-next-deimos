@@ -71,7 +71,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	componentDidUpdate() {
 		this.triggerStageChange();
 		const {
-			booking,
+			booking = {},
 			breakup,
 			onSetPromoCode,
 			onPromoCodeApply,
@@ -130,15 +130,15 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		onPeopleChange({ id, pricing, people });
 	};
 
-	hasStageChanged = (booking: any) => {
+	hasStageChanged = (booking: any = {}) => {
 		const { stage } = booking;
 		return POST_CHECKOUT_STAGES.includes(stage);
 	};
 
 	triggerStageChange = () => {
 		const {
-			product,
-			booking,
+			product = {},
+			booking = {},
 			onUrgencyBannerRemove,
 			onUrgencyBannerCouponApplied,
 			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message

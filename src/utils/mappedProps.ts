@@ -394,7 +394,7 @@ export const mapStateToProps = (
 	);
 	const params = ownProps.router.query;
 	const booking = getBooking(state, id);
-	const { selectedVariantId } = booking;
+	const { selectedVariantId } = booking ?? {};
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCityPhoneNumber = getCurrentCity(state)
 		? getCurrentCity(state)?.phoneNumber

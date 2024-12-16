@@ -1,0 +1,117 @@
+import mockRouter from 'next-router-mock';
+import { screen, waitFor } from '@testing-library/react';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.clonedeep'
+import cloneDeep from 'lodash.clonedeep';
+import { renderWithEnv } from 'Tests/helper';
+
+import CheckoutWrapper from 'Containers/desktop/checkoutWrapper';
+
+import {
+	initialStateForSelect,
+	supportedPaymentMethods,
+} from 'Constants/mocks/booking';
+import { idealQueryFixture } from 'Constants/mocks/paymentMethodsQueryFixtures';
+
+import BookingFlowData from '../bookingFlowData';
+
+import { setupConfirmPaymentHandlerFailure } from './helpers';
+
+const initialState = cloneDeep({
+	...initialStateForSelect,
+	paymentGatewayStore: { supportedPaymentMethods },
+});
+
+const renderCheckoutPage = () => {
+	renderWithEnv(
+		<BookingFlowData>
+			<CheckoutWrapper />
+		</BookingFlowData>,
+		{
+			initialState: initialState,
+			initialRoute: {
+				pathname: '/book/[id]/[...slug]',
+				query: idealQueryFixture,
+			},
+		},
+	);
+};
+
+export const setupCheckoutPageWithIdealPay = () => {
+	renderCheckoutPage();
+};
+
+describe('Handle Post Redirection Flow: Ideal Payment', () => {
+	beforeEach(() => setupCheckoutPageWithIdealPay());
+
+	it('should ensure query params (secureId, redirect, "cko-session-id") are present and have truthy values', async () => {
+		const { query } = mockRouter;
+
+		expect(query).toHaveProperty('secureId');
+		expect(query.secureId).toBeTruthy();
+
+		expect(query).toHaveProperty('redirect');
+		expect(query.redirect).toBeTruthy();
+
+		expect(query).toHaveProperty('cko-session-id');
+		expect(query.redirect).toBeTruthy();
+	});
+
+	it('should ensure query params (resultCode, redirectResult) are null and not present', async () => {
+		const { query } = mockRouter;
+
+		expect(query).not.toHaveProperty('resultCode');
+		expect(query).not.toHaveProperty('redirectResult');
+
+		if (query.resultCode !== undefined) {
+			expect(query.resultCode).toBeNull();
+		}
+
+		if (query.redirectResult !== undefined) {
+			expect(query.redirectResult).toBeNull();
+		}
+	});
+
+	it('should ensure query param redirect has the value "IDEAL_CHECKOUT"', async () => {
+		const { query } = mockRouter;
+		expect(query).toHaveProperty('redirect', 'IDEAL_CHECKOUT');
+	});
+
+	it('shows error message for ideal payment failure', async () => {
+		setupConfirmPaymentHandlerFailure();
+
+		await waitFor(() => {
+			expect(
+				screen.getByText(
+					'Please try again or choose a different payment method to complete your booking',
+				),
+			).toBeInTheDocument();
+		});
+	});
+
+	it('should remove all redirect-related query params after processing', async () => {
+		const { query } = mockRouter;
+
+		const replaceStateMock = jest.spyOn(window.history, 'replaceState');
+
+		expect(query).toHaveProperty('redirect');
+		expect(query).toHaveProperty('secureId');
+		expect(query).toHaveProperty('cko-session-id');
+
+		setupConfirmPaymentHandlerFailure();
+
+		await waitFor(() => {
+			expect(replaceStateMock).toHaveBeenCalledWith(
+				{
+					__N: true,
+					as: `/book/${query.id}/checkout?pax.adult=1&pax.child=0`,
+					options: { shallow: true },
+					url: '/book/[id]/[...slug]?pax.adult=1&pax.child=0',
+				},
+				'',
+				'/book/9379/checkout?pax.adult=1&pax.child=0',
+			);
+		});
+
+		replaceStateMock.mockRestore();
+	});
+});
