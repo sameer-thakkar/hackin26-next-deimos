@@ -202,17 +202,17 @@ const WhyHeadoutStrip = dynamic(
 );
 
 const Clarity = () => {
-	useEffect(() => {
-		let clarityProjectId = Cookies.get(COOKIE.CLARITY_PROJECT_ID);
-		if (!clarityProjectId?.length) {
-			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
-			clarityProjectId = initClarityProjectId();
-		}
+	// useEffect(() => {
+	// 	let clarityProjectId = Cookies.get(COOKIE.CLARITY_PROJECT_ID);
+	// 	if (!clarityProjectId?.length) {
+	// 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
+	// 		clarityProjectId = initClarityProjectId();
+	// 	}
 
-		if (isProductionEnvironment()) {
-			initializeClarity(clarityProjectId);
-		}
-	}, []);
+	// 	if (isProductionEnvironment()) {
+	// 		initializeClarity(clarityProjectId);
+	// 	}
+	// }, []);
 
 	return null;
 };
