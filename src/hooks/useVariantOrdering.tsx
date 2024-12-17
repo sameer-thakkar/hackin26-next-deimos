@@ -213,10 +213,12 @@ export const useVariantOrdering = ({
 							true,
 						)
 				) {
-					tourAdditionalProperties.forEach(langProperty => {
-						!additionalProperties.includes(langProperty) &&
-							additionalProperties.push(langProperty);
-					});
+					additionalProperties.push(
+						tourAdditionalProperties.filter(
+							property =>
+								!additionalProperties.includes(property),
+						)?.[0],
+					);
 				}
 			});
 
