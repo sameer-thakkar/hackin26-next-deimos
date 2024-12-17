@@ -396,7 +396,7 @@ const BroadwaySelectPage = ({
 			if (id && isExperiment && !fetchedSvg) {
 				try {
 					const svgData = await fetch(
-						`https://tourlandish.s3.amazonaws.com/lofi-seatmaps/generated/${id}.svg`,
+						`https://tourlandish.s3.amazonaws.com/lofi-seatmaps/lambda-generated-svg/${id}.svg`,
 					);
 					const svgString = await svgData.text();
 					setFetchedSvg(svgString);
