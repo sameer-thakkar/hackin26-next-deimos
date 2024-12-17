@@ -2570,6 +2570,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VIEW_LOCATION: 'Voir le lieu',
 		TOP_ATTRACTIONS: 'Principales attractions',
 		ROUTES_SCHEDULES: 'Itinéraires et horaires',
+		NEED_TO_KNOW: 'À savoir',
+		GALLERY: 'Galerie',
 		SELECT_PREFFERED_TOUR: 'Sélectionnez votre tour préféré',
 		SELECT_A_TOUR: 'Sélectionner un tour',
 		SELECT_TOUR_TO_CONTINUE: 'Sélectionnez un tour pour continuer',

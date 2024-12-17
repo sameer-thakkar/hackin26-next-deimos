@@ -2570,6 +2570,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		EVERY_X_MINS: 'A cada {0}',
 		VIEW_LOCATION: 'Ver localização',
 		ROUTES_SCHEDULES: 'Rotas e horários',
+		NEED_TO_KNOW: 'Informações importantes',
+		GALLERY: 'Galeria',
 		SELECT_TOUR_TO_CONTINUE: 'Selecione um tour para continuar',
 		SELECT_PREFFERED_TIME: 'Escolha o horário preferido',
 		SELECT_TIMESLOT: 'Selecione um horário',

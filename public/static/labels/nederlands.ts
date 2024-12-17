@@ -1996,8 +1996,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		EVERY_X_MINS: 'Every {0}',
 		VIEW_LOCATION: 'Bekijk locatie',
 		TOP_ATTRACTIONS: 'Topattracties die aan bod komen',
-		ROUTES_SCHEDULES: 'Routes & Schedule',
-
+		ROUTES_SCHEDULES: 'Routes en vertrektijden',
+		NEED_TO_KNOW: 'Belangrijke informatie',
+		GALLERY: 'Fotogalerij',
 		SELECT_PREFFERED_TOUR: 'Selecteer de tour van jouw voorkeur',
 		SELECT_A_TOUR: 'Selecteer een tour',
 		SELECT_TOUR_TO_CONTINUE: 'Selecteer een tour om verder te gaan',

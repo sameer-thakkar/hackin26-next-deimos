@@ -2078,7 +2078,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		VIEW_LOCATION: 'View Location',
 		TOP_ATTRACTIONS: 'Top attractions covered',
 		ROUTES_SCHEDULES: 'Routes & Schedule',
-
+		NEED_TO_KNOW: 'Need to know',
+		GALLERY: 'Gallery',
 		SELECT_PREFFERED_TOUR: 'Select your preferred tour',
 		SELECT_A_TOUR: 'Select a tour',
 		SELECT_TOUR_TO_CONTINUE: 'Select a tour to continue',

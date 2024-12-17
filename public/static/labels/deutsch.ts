@@ -2453,8 +2453,10 @@ export const DE = {
 		EVERY_X_MINS: 'Every {0}',
 		VIEW_LOCATION: 'Standort anzeigen',
 		TOP_ATTRACTIONS: 'Top-Attraktionen',
-		ROUTES_SCHEDULES: 'Routen und Fahrpläne',
+		ROUTES_SCHEDULES: 'Routen und Fahrplan',
 		SHOW_ALL_PHOTOS: 'Alle Fotos anzeigen',
+		NEED_TO_KNOW: 'Wissenswertes',
+		GALLERY: 'Galerie',
 
 		SELECT_PREFFERED_TOUR: 'Wählen Sie Ihre gewünschte Tour',
 		SELECT_A_TOUR: 'Tour wählen',

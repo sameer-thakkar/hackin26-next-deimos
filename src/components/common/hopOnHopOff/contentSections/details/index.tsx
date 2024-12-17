@@ -54,7 +54,7 @@ const HopOnHopOffDetailsSection = ({
 			<Conditional if={faq}>
 				<Section id='Need to Know'>
 					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						Need to know
+						{strings.HOHO.NEED_TO_KNOW}
 					</SectionHeader>
 					<HtmlContent htmlContent={faq} disableTranslate />
 				</Section>
@@ -63,7 +63,7 @@ const HopOnHopOffDetailsSection = ({
 			<Conditional if={imageUploads && imageUploads.length}>
 				<Section id='Gallery'>
 					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						Gallery
+						{strings.HOHO.GALLERY}
 					</SectionHeader>
 
 					<ImageGallery tgid={tgid} />

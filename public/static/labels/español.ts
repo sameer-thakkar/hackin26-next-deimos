@@ -2556,6 +2556,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		VIEW_LOCATION: 'Ver ubicación',
 		TOP_ATTRACTIONS: 'Principales atracciones',
 		ROUTES_SCHEDULES: 'Rutas y horarios',
+		NEED_TO_KNOW: 'Información importante',
+		GALLERY: 'Galería',
 		SHOW_ALL_PHOTOS: 'Ver todas las fotos',
 		NEXT_ON: 'Próximo disponible:',
 
