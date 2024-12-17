@@ -2614,7 +2614,6 @@ export const LANG_ICON_ID_MAP: {
 export const HOHO_V2_ALLOWED_CITIES = [
 	'BARCELONA',
 	'PARIS',
-	'ROME',
 	'LONDON',
 	'DUBAI',
 	'VIENNA',

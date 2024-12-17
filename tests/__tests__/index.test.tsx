@@ -513,7 +513,7 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showHoHoExperimentV2: true,
+			showHoHoExperimentV2: false,
 		});
 		const checkoutProps = await BookingFlow.getInitialProps({
 			req: {
@@ -584,7 +584,7 @@ describe('booking page getInitialProps', () => {
 			},
 			showRevampExperiment: false,
 			showCartPage: false,
-			showHoHoExperimentV2: true,
+			showHoHoExperimentV2: false,
 		});
 
 		// TODO: Debug and fix
