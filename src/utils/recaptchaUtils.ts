@@ -27,4 +27,6 @@ export const getRecaptchaToken = async (): Promise<string> => {
 };
 
 export const isRecaptchaEnabledTGID = (tgid: number) =>
-	[10592, 12422, 24770, 11740, 10477, 10593, 7442].includes(+tgid);
+	[10592, 12422, 24770, 11740, 10477, 10593, 7442, 10120, 21447].includes(
+		+tgid,
+	);
