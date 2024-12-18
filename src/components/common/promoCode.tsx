@@ -52,7 +52,9 @@ import LinkCTA from '../common/linkCTA';
 import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
-const ShowInputPromoCodeWrapper = styled.div``;
+const ShowInputPromoCodeWrapper = styled.div`
+	margin-top: 0.5rem;
+`;
 
 const PromocodeContainer = styled.div`
 	display: grid;
@@ -106,7 +108,6 @@ const PromocodeContainer = styled.div`
 
 const PromoCodeContent = styled.div`
 	margin-top: 2rem;
-	margin-bottom: 0.5rem;
 
 	@media (max-width: 768px) {
 		margin-top: 1.5rem;

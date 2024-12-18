@@ -949,7 +949,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					{strings.GUESTS}
 				</Text>
 
-				<Conditional if={!usingScarcityBoosters}>
+				<Conditional if={!usingScarcityBoosters && seatsInfoContent}>
 					<Container tailwind='mt-1'>{seatsInfoContent}</Container>
 				</Conditional>
 

@@ -186,7 +186,7 @@ export default class PersonNumberPicker extends PersonNumberPickerBase {
 		});
 
 		return (
-			<Container justify='between' tailwind='mb-3 w-full'>
+			<Container justify='between' tailwind='w-full'>
 				<ContainerItem width='1/2'>
 					<Container
 						data-qa-marker={`pax-details-${cardIndex + 1}`}

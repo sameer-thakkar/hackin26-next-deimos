@@ -179,7 +179,7 @@ const StyledPaymentMethodsCardsWrapper = styled.div`
 `;
 
 const StyledPaymentMethodsWrapper = styled.div`
-	margin-top: 5rem;
+	margin-top: 6.25rem;
 
 	.number-of-methods {
 		margin-top: 0.3125rem;

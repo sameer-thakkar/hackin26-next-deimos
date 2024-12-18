@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
-import { Booking } from 'src/types/booking';
+import type { Booking } from 'src/types/booking';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -107,10 +107,11 @@ const PhoneInputWrapper = styled.div`
 	margin-top: 40px;
 `;
 
-const HeadingBlock = styled.div`
+const HeadingBlock = styled.div<{ $addExtraMargin?: boolean }>`
 	display: flex;
 	flex-direction: column;
 	gap: 4px;
+	${({ $addExtraMargin }) => $addExtraMargin && 'margin-top: 6.25rem;'}
 `;
 
 const SubHeading = styled.div`
@@ -1051,10 +1052,9 @@ class CustomFields extends React.Component<any, any> {
 							{strings.USER_FIELDS.SUB_HEADING_REMAINING}
 						</SubHeading>
 					</HeadingBlock>
-					<HeadingBlock>
+					<HeadingBlock $addExtraMargin>
 						<TextBlock
 							as='h2'
-							tailwind={addExtraMargin ? 'mt-3' : ''}
 							className='block'
 							color={colors.GREY['44']}
 							typeSetLabel={TYPE_LABELS.HEADING_LARGE}

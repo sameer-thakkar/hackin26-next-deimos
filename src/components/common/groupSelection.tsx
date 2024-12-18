@@ -24,7 +24,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const GroupSelectionWrapper = styled.div`
 	width: 100%;
-	margin-top: 2.5rem;
+	margin-top: 1.5rem;
 
 	.group-price-info {
 		width: 100%;
@@ -33,7 +33,7 @@ const GroupSelectionWrapper = styled.div`
 		background-color: ${colors.GREY.F8};
 		border-radius: 4px;
 		padding: 0.75rem;
-		margin-bottom: 2rem;
+		margin-bottom: 1.25rem;
 
 		svg {
 			width: 0.75rem;
@@ -57,7 +57,7 @@ const GroupOption = styled.div`
 	display: flex;
 	align-items: flex-start;
 	justify-content: space-between;
-	margin-bottom: 1.5rem;
+	margin-bottom: 1.25rem;
 
 	&:last-child {
 		margin-bottom: 0;
@@ -71,6 +71,7 @@ const GroupOption = styled.div`
 			width: 1.5rem;
 			height: 1.5rem;
 			margin-right: 1rem;
+			cursor: pointer;
 		}
 
 		.group-number {

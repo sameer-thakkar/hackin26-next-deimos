@@ -441,7 +441,7 @@ class TourPersonSelection extends React.Component<Props> {
 		const orignalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
-		const profileText = description || getProfileText(ageFrom, ageTo);
+		const profileText = getProfileText(ageFrom, ageTo) || description;
 		const paxName = strings.CP_PERSON_TYPES[type]?.singular || displayName;
 
 		return (

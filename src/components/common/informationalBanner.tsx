@@ -25,7 +25,7 @@ const InfoBanner = styled.div`
 	padding: 0.75rem;
 	padding-right: 0.875rem;
 	border-radius: 0.25rem;
-	margin-bottom: 2.5rem;
+	margin-bottom: 2rem;
 
 	span {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};

@@ -1,4 +1,6 @@
 import React from 'react';
+// eslint-disable-next-line no-restricted-imports
+import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
@@ -24,6 +26,12 @@ import LSpan from '../common/localizedTags/localizedSpan';
 import PersonSelectionBase from '../common/personSelection';
 
 import PersonNumberPicker from './personNumberPicker';
+
+const NonGroupComponentsContainer = styled.div`
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+`;
 
 export default class PersonSelection extends PersonSelectionBase {
 	showErrorFlag = false;
@@ -250,7 +258,9 @@ export default class PersonSelection extends PersonSelectionBase {
 						</LSpan>
 					</Text>
 				</Conditional>
-				{nonGroupComponents}
+				<NonGroupComponentsContainer>
+					{nonGroupComponents}
+				</NonGroupComponentsContainer>
 			</Container>
 		);
 	}

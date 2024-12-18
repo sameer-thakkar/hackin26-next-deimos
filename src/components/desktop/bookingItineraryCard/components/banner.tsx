@@ -1,4 +1,5 @@
-import { MutableRefObject, ReactElement } from 'react';
+import type { MutableRefObject } from 'react';
+import { useMemo } from 'react';
 import Image from 'next/image';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -80,16 +81,17 @@ export const Banner = ({
 		useBookingCardCheckoutContext({ id });
 	const { name, imageUrl } = getBookingCardInfo();
 
-	const Banner = () =>
-		imageUrl ? (
+	const CachedBanner = useMemo(() => {
+		return imageUrl ? (
 			<StyledImage src={imageUrl} alt={`${name} banner`} layout='fill' />
 		) : (
 			<FallbackBackground />
 		);
+	}, [imageUrl, name]);
 
 	return (
 		<BannerContainer>
-			<Banner />
+			{CachedBanner}
 			<GradientOverlay />
 
 			<TextBlock
