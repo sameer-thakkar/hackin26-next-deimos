@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { FilterListItem } from 'Components/common/filterSelector/filterListItem';
-import {
+import type {
 	commonProps,
 	onTourSelectProps,
 } from 'Components/common/filterSelector/inteface';
@@ -95,10 +95,14 @@ export const FilterList = ({
 	const { priorityFilterType = '' } = usePriorityFilter({ id });
 
 	const { currency } = pricing ?? {};
-	const filterVsTourIdMapping = getFilterVsTourIdMapping({
-		pricing,
-		filterType: priorityFilterType,
-	});
+	const filterVsTourIdMapping = useMemo(
+		() =>
+			getFilterVsTourIdMapping({
+				pricing,
+				filterType: priorityFilterType,
+			}),
+		[pricing, priorityFilterType],
+	);
 
 	const { sortedVariantList } = useVariantOrdering({
 		tgid: id,
@@ -278,6 +282,7 @@ export const FilterList = ({
 
 		// computation of the default filter
 		let selectedTourFilter;
+
 		if (filterValue) {
 			selectedTourFilter = filterValue;
 		} else if (
@@ -288,9 +293,22 @@ export const FilterList = ({
 			)
 		) {
 			selectedTourFilter = currentBrowsingLanguageCode.toUpperCase();
-		} else if (filterValue !== null) {
+		} else if (
+			filterValue !== null &&
+			Object.keys(filterVsTourIdMapping).includes(
+				currentBrowsingLanguageCode.toUpperCase(),
+			)
+		) {
 			selectedTourFilter = Object.keys(filterVsTourIdMapping)[0];
 		}
+
+		if (
+			Object.keys(filterVsTourIdMapping).length === 1 &&
+			!selectedTourFilter
+		) {
+			selectedTourFilter = Object.keys(filterVsTourIdMapping)[0];
+		}
+
 		if (!sortedFiltersList || !selectedTourFilter) return;
 		const defaultFilter = selectedTourFilter || filterSelected;
 
@@ -350,7 +368,10 @@ export const FilterList = ({
 					tourObj,
 					filter: defaultFilter,
 				});
-			else onDefaultTourNotAvailable?.();
+			else {
+				onTourClick?.(null);
+				onDefaultTourNotAvailable?.();
+			}
 		} else if (selectedTourFilter && !isAvailable && scheduleInventory) {
 			onTourClick?.(null);
 		} else if (selectedTourFilter && isAvailable && selectByDefault) {

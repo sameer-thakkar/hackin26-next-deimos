@@ -313,6 +313,14 @@ export const initialStateForGuidedTour = {
 				flowType: 'GUIDED_TOUR_PROPERTY_SELECTION',
 				neighbourhood: '',
 				url: '/tour/9179/italy/rome/arena-floor-special-access-tour-of-the-colosseum-roman-forum-palatine-hill',
+				propertyValues: {
+					EN: 'English',
+					FR: 'French',
+					ES: 'Spanish',
+					DE: 'German',
+					IT: 'Italian',
+					PT: 'Portuguese',
+				},
 				city: {
 					code: 'ROME',
 					displayName: 'Rome',
@@ -1136,6 +1144,7 @@ export const initialStateForGuidedTour = {
 										},
 									},
 								],
+
 								vendorsMeetingLocation: {
 									'1503': {
 										latitude: 41.89150032,

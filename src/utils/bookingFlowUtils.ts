@@ -57,6 +57,7 @@ import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTr
 import {
 	getBooking,
 	getCurrencyCodesList,
+	getInventoryMapByTourDate,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
@@ -2715,4 +2716,82 @@ export const setNewUserFieldsToStore = ({
 
 		dispatch(setTourUserDetails(id, tourId, userFields));
 	}
+};
+
+export const getSortedFilterList = ({
+	sortedVariantList,
+	priorityFilterType,
+}: any) => {
+	const hashMap: Record<string, number> = {};
+	const uniqueFilters = sortedVariantList
+		.map((variant: any) => {
+			const tourFilters: string[] = getAdditionalProperty(
+				variant.tour,
+				priorityFilterType,
+			);
+			if (
+				variant.hasDuplicateProperty ||
+				!tourFilters ||
+				tourFilters?.length === 0
+			)
+				return null;
+			return { ...variant, tourFilters };
+		})
+		.filter((variant: any) => Boolean(variant));
+
+	uniqueFilters.forEach((variant: any) => {
+		variant.tourFilters.forEach((filter: string) => {
+			if (hashMap[filter]) hashMap[filter] = hashMap[filter] + 1;
+			else hashMap[filter] = 1;
+		});
+	});
+
+	const finalFilters = uniqueFilters.map((variant: any) => {
+		variant.tour.additionalPropertiesV2 =
+			variant.tour.additionalPropertiesV2.sort(
+				(filterA: any, filterB: any) =>
+					hashMap[filterA.value] - hashMap[filterB.value],
+			);
+		return variant;
+	});
+	return finalFilters;
+};
+
+export const checkTourAvailability = (
+	tourIds: string[],
+	defaultSelectedDate: string,
+	id: string,
+	state: any,
+) => {
+	if (!tourIds?.length) return false;
+
+	const inventoryMap = getInventoryMapByTourDate(state, id);
+	return tourIds.some(
+		tourId =>
+			inventoryMap[tourId] &&
+			Object.keys(inventoryMap[tourId]).includes(defaultSelectedDate),
+	);
+};
+
+export const determineLanguageFilter = (
+	languageCode: string | null,
+	filterVsTourIdMapping: any,
+	defaultSelectedDate: string,
+	id: string,
+	state: any,
+): string | null => {
+	const targetLanguage = languageCode?.toUpperCase() || 'EN';
+
+	if (!Object.keys(filterVsTourIdMapping).includes(targetLanguage)) {
+		return null;
+	}
+
+	const isAvailable = checkTourAvailability(
+		filterVsTourIdMapping[targetLanguage],
+		defaultSelectedDate,
+		id,
+		state,
+	);
+
+	return isAvailable ? targetLanguage : null;
 };

@@ -18,15 +18,21 @@ import {
 } from 'Hooks/useScarcityBoosters';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
+	determineLanguageFilter,
+	getAdditionalProperty,
 	getBookingFlowRoutes,
 	getBookingFlowUrl,
 	getCorrectRouteToBookingFlow,
+	getFilteredVariantList,
+	getFilterVsTourIdMapping,
 	getFirstAvailableTimeAcrossTours,
 	getFirstAvailableTimeInTour,
 	getFirstAvailableTimeInTourDate,
+	getSortedFilterList,
 	getValidBroadwayPax,
 	getValidPax,
 	getValidTourPax,
+	getVariantOrdering,
 	hasValidDate,
 	hasValidPax,
 	hasValidTime,
@@ -72,6 +78,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
+	getInventoryMapByTourDate,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
@@ -112,6 +119,7 @@ import {
 	resetBookingStore,
 	setAirportTransfersBookingQuoteId,
 	setBookingDate,
+	setBookingFilterValue,
 	setBookingPeople,
 	setBookingSlot,
 	setBookingTime,
@@ -829,6 +837,83 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		onVariantChange({ id, variantId });
 	}
 	const isCombo = isComboVariant(pricing, variantId);
+
+	const isGuidedTours = isGuidedTourFlow(product);
+	const filterVsTourIdMapping = getFilterVsTourIdMapping({
+		pricing,
+		filterType: 'LANGUAGE_CODE',
+	});
+
+	if (isGuidedTours && isServer && !isMobile) {
+		const filterValue = booking?.filterValue;
+
+		if (!filterValue) {
+			if (Object.keys(filterVsTourIdMapping).length === 1) {
+				await store.dispatch(
+					setBookingFilterValue({
+						id,
+						filterValue: Object.keys(filterVsTourIdMapping)[0],
+						defaultSelection: true,
+					}),
+				);
+			} else {
+				if (
+					!Object.keys(filterVsTourIdMapping)?.includes(
+						lang ? lang.toUpperCase() : 'EN',
+					)
+				) {
+					await store.dispatch(
+						setBookingFilterValue({
+							id,
+							filterValue: null,
+							defaultSelection: true,
+						}),
+					);
+				} else {
+					const variantList =
+						getFilteredVariantList({
+							pricing,
+							selectedDate: defaultSelectedDate,
+							inventoryData: tourMinInventoryData,
+						}) ?? [];
+
+					const sortedVariantList = getVariantOrdering({
+						variantList,
+						pricing,
+						lang,
+						selectedDate: defaultSelectedDate,
+						sortByLanguage: true,
+					});
+
+					const sortedFilterList = getSortedFilterList({
+						sortedVariantList,
+						priorityFilterType: 'LANGUAGE_CODE',
+					});
+
+					let filter = getAdditionalProperty(
+						sortedFilterList[0]?.tour,
+						'LANGUAGE_CODE',
+					)?.[0];
+
+					if (pricing.inventoryMapByDate[defaultSelectedDate]) {
+						filter = determineLanguageFilter(
+							lang,
+							filterVsTourIdMapping,
+							defaultSelectedDate,
+							id,
+							store.getState(),
+						);
+					}
+
+					await store.dispatch(
+						setBookingFilterValue({ id, filterValue: filter }),
+					);
+				}
+			}
+		} else {
+			store.dispatch(setBookingFilterValue({ id, filterValue }));
+		}
+	}
 
 	let airportTransferQuoteIdFromQuery: string | null = null;
 	// Airport transfer Checkout flow

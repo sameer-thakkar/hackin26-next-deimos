@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import { useSelect } from 'downshift';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
@@ -17,7 +17,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { timeComparator } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { takeOutKeys } from 'Utils/gen';
+import { isElementInViewport, takeOutKeys } from 'Utils/gen';
 import { getMinPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
@@ -69,6 +69,24 @@ const TimeListDropdown = ({
 		hsid: getSandboxID(state),
 	}));
 
+	const listRef = useRef<HTMLDivElement>(null);
+
+	useEffect(() => {
+		if (listRef.current && isOpen) {
+			const isListInViewport = isElementInViewport(
+				listRef.current,
+				0,
+				80,
+			);
+			if (!isListInViewport) {
+				listRef.current.scrollIntoView({
+					behavior: 'smooth',
+					block: 'end',
+				});
+			}
+		}
+	}, [listRef, isOpen]);
+
 	const usingScarcityBoosters =
 		getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
@@ -107,7 +125,6 @@ const TimeListDropdown = ({
 			onItemSelect(selectedItem.timeSlot);
 			onClose();
 		},
-		isOpen,
 	});
 
 	if (timeSlotsList?.length === 1) {
@@ -179,6 +196,7 @@ const TimeListDropdown = ({
 					<StyledPlaceholder
 						className='selected-list-item'
 						{...getToggleButtonProps()}
+						ref={listRef}
 					>
 						{selectedTimeSlot?.timeSlot ? (
 							<TimeListItem
@@ -206,7 +224,7 @@ const TimeListDropdown = ({
 							<Chevron orientation={isOpen ? 'up' : 'down'} />
 						</div>
 					</StyledPlaceholder>
-					<div className='list-wrapper'>
+					<div ref={listRef} className='list-wrapper'>
 						<ul
 							className={`list ${!isOpen && 'hidden'}`}
 							{...getMenuProps()}
@@ -232,7 +250,11 @@ const TimeListDropdown = ({
 										) => (
 											<li
 												className='list-item'
-												key={timeSlot}
+												key={
+													timeSlot +
+													selectedDate +
+													booking?.selectedTourId
+												}
 												{...getItemProps({
 													item: {
 														id,
@@ -252,7 +274,11 @@ const TimeListDropdown = ({
 											>
 												<TimeListItem
 													tgid={id}
-													key={timeSlot}
+													key={
+														timeSlot +
+														selectedDate +
+														booking?.selectedTourId
+													}
 													timeSlot={timeSlot}
 													isActive={isActive}
 													isHovered={

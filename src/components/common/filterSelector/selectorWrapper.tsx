@@ -42,7 +42,7 @@ export const FilterSelectorWrapper = ({
 	const {
 		pricing: { tours },
 		product,
-		booking: { selectedDate },
+		booking: { selectedDate, isDefaultFilterValue, filterValue },
 	} = useSelector(state => ({
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
@@ -65,7 +65,8 @@ export const FilterSelectorWrapper = ({
 			datePickerRef?.current?.contains(e.target as Node)
 		)
 			return;
-		if (!dialogRef.current?.contains(e.target as Node))
+
+		if (!dialogRef.current?.contains(e.target as Node) && filterValue)
 			toggleDropdown(false);
 	};
 	const handleEscapePress = (e: KeyboardEvent) => {
@@ -97,12 +98,16 @@ export const FilterSelectorWrapper = ({
 
 	useLayoutEffect(() => {
 		if (filterSelected && isFilterPropertiesFlow(product)) return;
-		if (filterSelected && isGuidedTourFlow(product)) {
+		if (
+			filterSelected &&
+			isGuidedTourFlow(product) &&
+			!isDefaultFilterValue
+		) {
 			toggleDropdown(false);
 			return;
 		}
 		toggleDropdown(true);
-	}, [filterSelected]);
+	}, [filterSelected, selectedDate]);
 
 	useEffect(() => {
 		if (!isFilterPropertiesFlow(product)) return;
@@ -125,11 +130,12 @@ export const FilterSelectorWrapper = ({
 			clearBookingObjectOnLangChange
 			showLoading={showLoading}
 			isDropdownOpen={isOpen}
-			onTourClick={filter => {
+			onTourClick={(filter, userTriggered) => {
 				dispatch(
 					setBookingFilterValue({
 						id,
 						filterValue: filter as string,
+						defaultSelection: !userTriggered,
 					}),
 				);
 				if (!filter) {

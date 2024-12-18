@@ -566,8 +566,7 @@ const SelectScreen = ({
 		if (
 			!selectedTime &&
 			defaultInventory &&
-			(isSingleDateProduct(inventoryMap) ||
-				!hasMultipleAvailableVariants(product))
+			isSingleDateProduct(inventoryMap)
 		) {
 			setDefaultTime(id, pricing, defaultInventory);
 		}

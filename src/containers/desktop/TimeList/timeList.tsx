@@ -5,12 +5,13 @@ import { animateScroll as reactScroll } from 'react-scroll';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import RenderOneOf from 'Components/common/renderOneOf';
 import TimeButton from 'Components/desktop/timeButton';
 import TimeListDropdown from 'Components/desktop/timeListDropdown';
 
@@ -36,7 +37,12 @@ import {
 	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 } from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { setBookingTime } from 'Actions/booking';
 
@@ -66,6 +72,25 @@ const TimeSelectionWrapper = styled.div<{ isSingleTimeSingleTour: boolean }>`
 	align-items: center;
 `;
 
+const shine = keyframes`
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400 0;
+  }
+`;
+
+export const Shimmer = styled.div`
+	animation: ${shine} 2s infinite linear forwards;
+	background: linear-gradient(to right, #f0f0f0 8%, #f9f7f7 38%, #f0f0f0 54%);
+	background-size: 400px 100%;
+	position: relative;
+	width: 100%;
+	height: 76px;
+	border-radius: 8px;
+`;
+
 type TimeListProps = {
 	id?: string;
 	pricing?: any;
@@ -81,6 +106,7 @@ type TimeListProps = {
 	toggleAutoScrollTimeEl?: (...args: any[]) => any;
 	shouldAutoScroll: boolean;
 	offsetFromTop?: number;
+	isPriceFetchInProgress?: boolean;
 };
 
 type TimeListState = any;
@@ -97,7 +123,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	}
 
 	state = {
-		isDropdownOpen: false,
+		isDropdownOpen: !this.props.booking?.selectedTime,
 	};
 
 	scrollToCenter = (isDropdownOffScreen?: boolean) => {
@@ -162,7 +188,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			this.getTimeItemsToDisplay().showFlexibleStartBanner;
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
-		if (!this.props.booking?.selectedTime || isFlexiStartTime) {
+		if (isFlexiStartTime) {
 			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 			this.selectFirstAvailableTimeSlot();
 		}
@@ -235,7 +261,9 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				const isDropdownOffscreen = windowHeight < top + height;
 
 				if (isDropdownOffscreen) {
-					this.scrollToCenter(isDropdownOffscreen);
+					setTimeout(() => {
+						this.scrollToCenter(isDropdownOffscreen);
+					}, 0);
 				}
 			} catch (e) {
 				//
@@ -491,7 +519,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			return;
 		}
 		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
-		// this.computeTimeInventoryMap(this.props);
+		this.computeTimeInventoryMap(this.props);
 		const firstTimeSlot = this.getFirstAvailableTimeKey();
 
 		if (
@@ -544,6 +572,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			// @ts-expect-error TS(2339): Property 'isMultiVariantSingleAvailability' does not ... Remove this comment to see the full error message
 			isMultiVariantSingleAvailability,
 			product,
+			isPriceFetchInProgress,
 		} = this.props;
 		const { inventoryMap } = pricing;
 		if (
@@ -561,32 +590,40 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const showHeading = !isSingleTimeSingleVariant && !isSingleTime;
 
 		return (
-			<TimeSelectionWrapper
-				ref={(this as any).containerRef}
-				isSingleTimeSingleTour={
-					isSingleTimeSingleVariant || isSingleTime
-				}
+			<RenderOneOf
+				positionalConditions={[
+					isPriceFetchInProgress,
+					!isPriceFetchInProgress,
+				]}
 			>
-				<Conditional if={showHeading}>
-					<TitleText>
-						<TextBlock
-							as='h2'
-							className='select-text'
-							id='select-time'
-							typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
-						>
-							{strings.SELECT_PREFERRED_TIME}
-						</TextBlock>
-					</TitleText>
-				</Conditional>
-				<TimeListDropdown
-					{...this.props}
-					isOpen={this.state.isDropdownOpen}
-					onOpen={this.onDropdownOpen}
-					onClose={this.onDropdownClose}
-					onItemSelect={this.onDropDownItemSelect}
-				/>
-			</TimeSelectionWrapper>
+				<Shimmer />
+				<TimeSelectionWrapper
+					ref={(this as any).containerRef}
+					isSingleTimeSingleTour={
+						isSingleTimeSingleVariant || isSingleTime
+					}
+				>
+					<Conditional if={showHeading}>
+						<TitleText>
+							<TextBlock
+								as='h2'
+								className='select-text'
+								id='select-time'
+								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+							>
+								{strings.SELECT_PREFERRED_TIME}
+							</TextBlock>
+						</TitleText>
+					</Conditional>
+					<TimeListDropdown
+						{...this.props}
+						isOpen={this.state.isDropdownOpen}
+						onOpen={this.onDropdownOpen}
+						onClose={this.onDropdownClose}
+						onItemSelect={this.onDropDownItemSelect}
+					/>
+				</TimeSelectionWrapper>
+			</RenderOneOf>
 		);
 	}
 }
@@ -595,6 +632,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	pricing: getPricing(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
 	product: getProduct(state, ownProps.id),
+	isPriceFetchInProgress: getPriceFetchingStatus(state, ownProps.id),
 });
 
 const mapDispatchToProps = {
