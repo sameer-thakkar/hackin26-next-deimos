@@ -16,6 +16,9 @@ import BookingFlowData from '../bookingFlowData';
 
 import {
 	setupFailItineraryHandlerSuccess,
+	setupPaymentStatusHandlerFailure,
+	setupPaymentStatusHandlerNotResolve,
+	setupPaymentStatusHandlerSuccess,
 	setupVerifyPaymentHandlerFailure,
 	setupVerifyPaymentHandlerSuccess,
 } from './helpers';
@@ -47,12 +50,13 @@ export const setupCheckoutPageWithAffirmPay = () => {
 describe('Handle Post Redirection Flow: Affirm Payment', () => {
 	beforeEach(() => setupCheckoutPageWithAffirmPay());
 
-	it('should poll the /verify-payment API a maximum of 15 times if payment verification fails and shows error by calling fail-itinerary api', async () => {
+	it('should call the /verify-payment API and poll /payment-status api of a maximum of 10 times if payment status not resolves and shows error by calling fail-itinerary api', async () => {
 		setupVerifyPaymentHandlerFailure();
 		setupFailItineraryHandlerSuccess();
+		setupPaymentStatusHandlerNotResolve();
 
 		jest.useFakeTimers();
-		for (let i = 0; i < 14; i++) {
+		for (let i = 0; i < 10; i++) {
 			await jest.advanceTimersByTimeAsync(3000);
 		}
 
@@ -69,6 +73,23 @@ describe('Handle Post Redirection Flow: Affirm Payment', () => {
 		});
 
 		jest.useRealTimers();
+	});
+
+	it('should call the /verify-payment API and poll /payment-status api of a maximum of 10 times if payment status resolves then redirects the user to the confirmation page', async () => {
+		setupVerifyPaymentHandlerFailure();
+		setupPaymentStatusHandlerSuccess();
+
+		const { query } = mockRouter;
+
+		setupVerifyPaymentHandlerSuccess();
+		const replaceMock = jest.spyOn(mockRouter, 'replace');
+
+		await waitFor(() => {
+			expect(replaceMock).toHaveBeenCalledWith(
+				'/confirmation/[piid]?trackConversion=true&showPaymentDetails=true',
+				`/confirmation/${query.secureId}?trackConversion=true&id=${query.id}`,
+			);
+		});
 	});
 
 	it('verifies the Affirm payment successfully and redirects the user to the confirmation page', async () => {
@@ -95,7 +116,7 @@ describe('Handle Post Redirection Flow: Affirm Payment', () => {
 		expect(query).toHaveProperty('redirect');
 
 		setupVerifyPaymentHandlerFailure();
-
+		setupPaymentStatusHandlerFailure();
 		setupFailItineraryHandlerSuccess();
 
 		jest.useFakeTimers();

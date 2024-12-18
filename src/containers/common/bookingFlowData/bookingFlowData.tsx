@@ -39,6 +39,7 @@ import {
 import { getPostRequest } from 'Utils/fetchUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
+import { pollPaymentStatusService } from 'Utils/paymentServices';
 import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -718,17 +719,39 @@ class BookingFlowData extends Component<
 			await poll();
 		};
 
+		const pollPaymentVerificationAffirm = async () => {
+			const verificationSuccessful = await verificationHandler();
+
+			// if verification fails, we want to poll payment-status API
+			if (!verificationSuccessful) {
+				await pollPaymentStatusService({
+					secureId: secureId as string,
+					failPaymentStatusCb: async () => {
+						await this.forceFailPayment(secureId, redirectResult);
+					},
+					successPaymentStatusCb: async () => {
+						await bookingFlowReplace({
+							id,
+							lang,
+							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+							key: secureId,
+							trackConversion: true,
+						});
+					},
+				});
+			}
+		};
+
 		if (secureId && redirectResult) {
-			if (
-				redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING ||
-				redirectType === PAYMENT_METHOD.AFFIRM
-			) {
+			if (redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING) {
 				// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 				if (!FPX_FAILURE_CASES.includes(resultCode)) {
 					await pollPaymentVerification();
 				} else {
 					await this.forceFailPayment(secureId, redirectResult);
 				}
+			} else if (redirectType === PAYMENT_METHOD.AFFIRM) {
+				await pollPaymentVerificationAffirm();
 			} else {
 				await verificationHandler();
 			}

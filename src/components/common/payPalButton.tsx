@@ -1,17 +1,18 @@
 import { useEffect, useMemo, useRef } from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { sendException } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
+import { pollPaymentStatusService } from 'Utils/paymentServices';
 import {
 	embedPaypalSDKScript,
 	handleBookingErrorState,
 } from 'Utils/paymentUtils';
 import { getSupportedPaymentMethods } from 'Utils/stateUtils';
-import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { madeBooking } from 'Actions/booking';
 
@@ -21,7 +22,6 @@ import {
 	LOG_CATEGORIES,
 	LOG_LEVELS,
 	PAYMENT_METHOD,
-	PAYMENT_POLLING_STATE,
 	PAYPAL_SDK,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -119,7 +119,6 @@ const PayPalButton = ({
 	const dispatch = useDispatch();
 	const shouldInvokeErrorFlow = useRef<boolean>(true);
 	const pollingCountRef = useRef<number>(0);
-	const pollingTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
 	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 	const hostName = useSelector((state: RootStateOrAny) =>
@@ -176,47 +175,20 @@ const PayPalButton = ({
 		onPaymentCapture();
 	};
 
-	const clearTimer = () => {
-		if (pollingTimerRef.current) {
-			clearTimeout(pollingTimerRef.current);
-		}
-	};
-
 	const validatePaymentStatus = async () => {
-		try {
-			clearTimer();
-			if (pollingCountRef.current < 10) {
-				pollingCountRef.current++;
-				const bookingRequest = getBookingRequest();
-				const bookingResponse =
-					bookingRequest?.booking?.bookingResponse;
-				const secureId = bookingResponse?.secureId;
+		const bookingRequest = getBookingRequest();
+		const bookingResponse = bookingRequest?.booking?.bookingResponse;
+		const secureId = bookingResponse?.secureId;
 
-				const response = await fetch(
-					`${getApiBaseUrl()}/api/v1/itineraries/payment-status?secureId=${secureId}`,
-				);
-				const { pollingState, data } = await response.json();
-
-				if (pollingState === PAYMENT_POLLING_STATE.STOP) {
-					if (data.paymentSuccessful) {
-						return onSuccess(bookingRequest);
-					}
-
-					return onFail(failureMessage);
-				}
-
-				if (pollingState === PAYMENT_POLLING_STATE.CONTINUE) {
-					pollingTimerRef.current = setTimeout(
-						validatePaymentStatus,
-						3000,
-					);
-				}
-			} else {
+		await pollPaymentStatusService({
+			secureId: secureId as string,
+			failPaymentStatusCb: () => {
 				onFail(failureMessage);
-			}
-		} catch (e: any) {
-			onFail(e);
-		}
+			},
+			successPaymentStatusCb: () => {
+				onSuccess(bookingRequest);
+			},
+		});
 	};
 
 	const onApprove = async () => {
@@ -231,7 +203,7 @@ const PayPalButton = ({
 				`${hostName}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${paymentContextId}`,
 			);
 
-			validatePaymentStatus();
+			await validatePaymentStatus();
 		} catch (e: any) {
 			onFail(e);
 		}
@@ -302,7 +274,6 @@ const PayPalButton = ({
 			}
 		}
 
-		return clearTimer;
 		// eslint-disable-next-line react-hooks/exhaustive-deps -- onlyOnMount
 	}, []);
 

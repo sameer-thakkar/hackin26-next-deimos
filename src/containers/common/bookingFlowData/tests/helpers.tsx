@@ -37,3 +37,37 @@ export const setupConfirmPaymentHandlerFailure = () => {
 		response: {},
 	});
 };
+
+export const setupPaymentStatusHandlerNotResolve = () => {
+	mockAPICall({
+		url: `${getApiBaseUrl()}/api/v1/itineraries/payment-status?secureId=:secureId`,
+		method: 'get',
+		status: 200,
+		response: {
+			pollingState: 'CONTINUE',
+		},
+	});
+};
+
+export const setupPaymentStatusHandlerSuccess = () => {
+	mockAPICall({
+		url: `${getApiBaseUrl()}/api/v1/itineraries/payment-status?secureId=:secureId`,
+		method: 'get',
+		status: 200,
+		response: {
+			pollingState: 'STOP',
+			data: {
+				paymentSuccessful: true,
+			},
+		},
+	});
+};
+
+export const setupPaymentStatusHandlerFailure = () => {
+	mockAPICall({
+		url: `${getApiBaseUrl()}/api/v1/itineraries/payment-status?secureId=:secureId`,
+		method: 'get',
+		status: 500,
+		response: {},
+	});
+};
