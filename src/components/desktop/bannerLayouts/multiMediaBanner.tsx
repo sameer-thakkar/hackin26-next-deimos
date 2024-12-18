@@ -7,7 +7,7 @@ import { Button } from '@headout/eevee';
 import { css as pixiecss } from '@headout/pixie/css';
 
 import Image from 'Components/common/image';
-import { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
+import type { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
 
 import { ImageSvg } from 'Assets/commonSvgs';
 
@@ -33,11 +33,19 @@ const PhotoGallery = dynamic(
 	},
 );
 
+const SnowAnimation = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SnowAnimation' */ 'Components/desktop/snowAnimation'
+		),
+);
+
 const MediaContainer = styled.div<{ $isDualLayout: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	flex-wrap: row-wrap;
 	gap: 0.5rem;
+	position: relative;
 
 	${({ $isDualLayout }) =>
 		css`
@@ -219,6 +227,7 @@ const MultiMediaBanner = ({
 				className='media-container'
 				$isDualLayout={imageUploads.length < 5}
 			>
+				<SnowAnimation />
 				<LeftMediaContainer
 					className='media-container-item'
 					$isVideo={hasVideo}
