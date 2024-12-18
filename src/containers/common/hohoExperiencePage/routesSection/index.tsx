@@ -7,7 +7,7 @@ import { strings } from '@headout/aqua';
 import AttractionsCarousel from 'Containers/common/hohoExperiencePage/AttractionsCarousel';
 import { SectionHeading } from 'Containers/common/hohoExperiencePage/AttractionsCarousel/styles';
 import RouteDetails from 'Containers/common/hohoExperiencePage/routeDetails';
-import { TItinerary } from 'Containers/common/hohoExperiencePage/routeDetails/types';
+import type { TItinerary } from 'Containers/common/hohoExperiencePage/routeDetails/types';
 import RouteTabs from 'Containers/common/hohoExperiencePage/routesTabs';
 
 import Conditional from 'Components/common/conditional';
