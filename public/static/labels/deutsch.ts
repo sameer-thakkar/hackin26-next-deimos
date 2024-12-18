@@ -1393,7 +1393,7 @@ export const DE = {
 			TEXT: 'Servicegebühr',
 			INCL: 'inkl. {0} Servicegebühren',
 			TOOLTIP_TEXT:
-				'Esta tasa cubre los gastos de los pagos en línea, el servicio de asistencia 24/7 y nos ayuda a ofrecer un mercado global de confianza.',
+				'Diese Gebühr unterstützt die Online-Zahlungsabwicklung sowie den 24-Std. Support und hilft uns, einen zuverlässigen globalen Marktplatz zu betreiben.',
 		},
 	},
 
