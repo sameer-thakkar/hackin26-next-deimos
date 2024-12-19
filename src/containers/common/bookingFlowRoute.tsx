@@ -5,8 +5,6 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import { HOHOSelectScreenMobile } from 'Containers/mobile/hohoSelectPaxScreen';
-
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
@@ -246,6 +244,16 @@ const MobileSelectScreenWrapper = dynamic(
 		import('Containers/mobile/mobileSelectScreen').then(
 			({ MobileSelectScreenWrapper }) => MobileSelectScreenWrapper,
 		),
+	{
+		loading: PageLoader,
+	},
+);
+const HOHOSelectScreenMobile = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HOHOSelectScreenMobile' */
+			'Containers/mobile/hohoSelectPaxScreen'
+		).then(({ HOHOSelectScreenMobile }) => HOHOSelectScreenMobile),
 	{
 		loading: PageLoader,
 	},

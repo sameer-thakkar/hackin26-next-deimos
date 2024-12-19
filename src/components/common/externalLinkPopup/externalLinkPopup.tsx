@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useMemo, useRef, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Document, Page, pdfjs } from 'react-pdf';
 import Head from 'next/head';
@@ -53,7 +54,7 @@ const getLinkType = (link: string) => {
 
 const ANIMATION_TIMER = 200;
 
-export const ExternalLinkPopup = ({
+const ExternalLinkPopup = ({
 	href,
 	children,
 	externalLinkPopupHeader,
@@ -276,3 +277,5 @@ export const ExternalLinkPopup = ({
 		</ExternalLinkPopupWrapper>
 	);
 };
+
+export default ExternalLinkPopup;

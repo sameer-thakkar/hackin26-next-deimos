@@ -13,7 +13,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { PaxSelectionSection } from 'Containers/common/paxSelectionSection';
 import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -23,8 +22,6 @@ import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PageLoader from 'Components/common/pageLoader';
-import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
-import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
@@ -121,6 +118,9 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const TimeListWrapper = dynamic(
+	() => import('Containers/desktop/TimeList/timeList'),
+);
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
 
 const Section = styled.div`

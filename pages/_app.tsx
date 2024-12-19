@@ -680,10 +680,6 @@ class AppElements extends App<Props> {
 		}
 	};
 
-	shouldShowStickyHeaderFooter = (location: any) =>
-		getSourceFromUrl(location) !== 'ios_app' &&
-		getSourceFromUrl(location) !== 'android_app';
-
 	getLanguageBasedGlobalStyling = (lang: any) => {
 		switch (lang) {
 			case 'ar':

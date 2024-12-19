@@ -1,5 +1,6 @@
 import React, { Component } from 'react';
 import { connect } from 'react-redux';
+import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
@@ -8,8 +9,6 @@ import { MBBrandLoaderWrapper } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
 import PageLoader from 'Components/common/pageLoader';
-import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
-import CustomHeader from 'Components/mobile/customHeader';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
@@ -94,6 +93,21 @@ import {
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
+
+const BookingFlowHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName "bookingFlowHeader" */
+			'Components/mobile/bookingFlowHeader'
+		),
+);
+const CustomHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName "customHeader" */
+			'Components/mobile/customHeader'
+		),
+);
 
 type BookingFlowDataProps = {
 	id?: string;
@@ -291,7 +305,7 @@ class BookingFlowData extends Component<
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
 		} = prevBooking;
-		const { variants, city } = product;
+		const { variants } = product;
 		const variant = variants.filter(
 			(variant: any) => String(variant.id) === String(variantId),
 		)?.[0];
@@ -610,6 +624,7 @@ class BookingFlowData extends Component<
 				isExperimentalFlow={booking?.isExperimentalFlow}
 			>
 				<BookingFlowHeader
+					// @ts-expect-error TS(2769): No overload matches this call.
 					title={headerTitle}
 					stage={stage}
 					booking={booking}

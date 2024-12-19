@@ -10,12 +10,9 @@ import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
-import DateList from 'Containers/common/horizontalDateList';
 import VariantCardList from 'Containers/common/variantCardList';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
-import { FilterList } from 'Components/common/filterSelector/filterList';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -23,15 +20,12 @@ import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
-import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { Info } from 'Assets/commonSvgs';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import {
-	doesCurrentTimeslotHaveLikelyToSellOutBooster,
-	doesCurrentTimeslotHaveTicketsRemainingBooster,
 	returnScarcityBoostersConfig,
 	shouldTriggerScarcityBoosterExperiment,
 } from 'Hooks/useScarcityBoosters';
@@ -63,7 +57,6 @@ import {
 	isGuidedTourFlow,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
-import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -110,9 +103,41 @@ import SingleDateBlock from '../common/singleDate';
 
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
 import BottomBar, { StyledBottomBar } from './bottomBar';
-import TimeList from './timeList';
 
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+const DateList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DateList' */
+			'Containers/common/horizontalDateList'
+		),
+);
+const BookPageBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BookPageBanner' */
+			'Components/common/bookPageBanner'
+		),
+);
+const FilterList = dynamic(() =>
+	import('Components/common/filterSelector/filterList').then(
+		module => module.FilterList,
+	),
+);
+const SlideUpPopup = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SlideUpPopup' */
+			'Components/mobile/slideUpPopup'
+		),
+);
+const TimeList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'TimeList' */
+			'./timeList'
+		),
+);
 
 const SelectScreenWrapper = styled.div`
 	display: flex;
@@ -210,7 +235,6 @@ type SelectScreenProps = {
 	params?: any;
 	pricing?: any;
 	product?: any;
-	reviews?: any;
 	router: any;
 	selectedDate?: string;
 	selectedTime?: string;
@@ -1153,7 +1177,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		getBooking(state, id);
 	const inventoryData = getCalendarInventories(state, id);
-	const reviews = getReviewsFromStore(state?.reviewStore, id);
 	const currenciesMap = getCurrenciesMap(state);
 	const productFeatureFlags = getProductFeatureFlags(state, String(id));
 
@@ -1174,7 +1197,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		product,
 		productFeatureFlags,
-		reviews,
 		selectedDate,
 		selectedTime,
 		selectedTourId,

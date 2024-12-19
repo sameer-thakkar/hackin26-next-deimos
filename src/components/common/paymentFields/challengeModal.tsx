@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 // eslint-disable-next-line import/no-unresolved
 import type UIElement from '@adyen/adyen-web/dist/types/components/UIElement';

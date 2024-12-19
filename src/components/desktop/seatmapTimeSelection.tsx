@@ -359,6 +359,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						<PageLoader
 							gifSrc={GIF_LOADER_URL}
 							className='seatmap-loader'
+							imgProps={{ fetchPriority: 'high' }}
 						/>
 					</Conditional>
 					<Conditional if={filteredTime}>

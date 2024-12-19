@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import ReactMarkdown from 'react-markdown';
+import dynamic from 'next/dynamic';
 import rehypeRaw from 'rehype-raw';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -9,7 +10,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { ExternalLinkPopup } from './externalLinkPopup/externalLinkPopup';
+const ExternalLinkPopup = dynamic(
+	() => import('./externalLinkPopup/externalLinkPopup'),
+);
 
 const Content = styled.div<{ $hasTopBorder: boolean }>`
 	${({ $hasTopBorder }) =>

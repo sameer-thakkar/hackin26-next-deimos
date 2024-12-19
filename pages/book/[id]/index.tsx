@@ -1,5 +1,6 @@
-import { useEffect, useMemo } from 'react';
+import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { parse } from 'cookie';
 import Cookies from 'js-cookie';
 import cookie from 'nookies';
@@ -9,13 +10,8 @@ import { renderError } from 'Server/errors';
 import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
-import SmartLook from 'Components/common/smartLook';
-
 import usePriorityFilter from 'Hooks/usePriorityFilter';
-import {
-	returnScarcityBoostersConfig,
-	shouldTriggerScarcityBoosterExperiment,
-} from 'Hooks/useScarcityBoosters';
+import { shouldTriggerScarcityBoosterExperiment } from 'Hooks/useScarcityBoosters';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
 	determineLanguageFilter,
@@ -51,7 +47,6 @@ import {
 import {
 	getTourSelectionState,
 	isDVTBookingFlow,
-	isGuidedTourExperiment,
 	isPropertySelectionFlow,
 } from 'Utils/bookingUtils';
 import { nextDateFormatted } from 'Utils/dateUtils';
@@ -112,7 +107,6 @@ import {
 	fetchPricingForRange,
 } from 'Thunks/pricing';
 import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
@@ -153,6 +147,10 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
+
+const SmartLook = dynamic(() => import('Components/common/smartLook'), {
+	ssr: false,
+});
 
 const getSelectionInfoFromUrl = (location: any) => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -421,7 +419,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		isBroadwayProduct: any,
 		productFeatureFlags: any;
 
-	await store.dispatch(changePage(PAGE_TYPE.BOOKING));
+	store.dispatch(changePage(PAGE_TYPE.BOOKING));
+
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(
@@ -434,24 +433,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			),
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
-			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 500 })),
 			store.dispatch(fetchProductFeatureFlags({ id: String(id) })),
-		]).then(() => {
-			product = getProduct(store.getState(), id);
-			productFeatureFlags = getProductFeatureFlags(store.getState(), id);
-			store.dispatch(
-				changeCity({
-					cityCode: product?.city?.code,
-				}),
-			);
-			isBroadwayProduct = isReservationFlow(product);
+		]);
 
-			isOpenDated = isTourGroupOpenDated(product);
+		product = getProduct(store.getState(), id);
+		productFeatureFlags = getProductFeatureFlags(store.getState(), id);
+		isBroadwayProduct = isReservationFlow(product);
+		isOpenDated = isTourGroupOpenDated(product);
+		isPrivateAirportTransferFlow =
+			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
-			isPrivateAirportTransferFlow =
-				product?.flowType ===
-				BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
-		});
+		store.dispatch(
+			changeCity({
+				cityCode: product?.city?.code,
+			}),
+		);
 
 		/**
 		 * Calendar Data Fetch.
@@ -615,19 +611,26 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	if (!isServer) {
+		const clientPromises = [];
 		if (!product) {
-			await store.dispatch(
-				fetchProduct({
-					id,
-					lang,
-					req,
-					message: `book page - client - ${currentUrl}`,
-				}),
+			clientPromises.push(
+				store.dispatch(
+					fetchProduct({
+						id,
+						lang,
+						req,
+						message: `book page - client - ${currentUrl}`,
+					}),
+				),
 			);
-			product = getProduct(store.getState(), id);
 		}
-
-		await store.dispatch(fetchProductFeatureFlags({ id: String(id) }));
+		if (!productFeatureFlags) {
+			clientPromises.push(
+				store.dispatch(fetchProductFeatureFlags({ id: String(id) })),
+			);
+		}
+		await Promise.all(clientPromises);
+		product = getProduct(store.getState(), id);
 		productFeatureFlags = getProductFeatureFlags(store.getState(), id);
 	}
 

@@ -1,11 +1,11 @@
 import type { BrowserInfo } from '@adyen/adyen-web/dist/types/types';
-import { CartItem } from 'src/types/cart';
-import { Pricing } from 'src/types/pricing';
+import type { CartItem } from 'src/types/cart';
+import type { Pricing } from 'src/types/pricing';
 
-import { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
+import type { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
 
 import { hasValidPax } from 'Utils/bookingFlowUtils';
-import { ICartSelectionItemDetails } from 'Utils/crossSell/types';
+import type { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import {
 	storeDateSelection,
 	storeTimeSelection,

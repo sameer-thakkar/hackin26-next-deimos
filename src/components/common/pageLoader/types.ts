@@ -4,4 +4,5 @@ export type TPageLoaderProps = {
 	className?: string;
 	textToDisplay?: string;
 	gifSrc?: string;
+	imgProps?: React.ImgHTMLAttributes<HTMLImageElement>;
 } & DynamicOptionsLoadingProps;

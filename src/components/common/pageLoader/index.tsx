@@ -22,12 +22,13 @@ export const GIFLoader = ({
 	alt = '',
 	isGIFLoaded,
 	setIsGIFLoaded,
+	...imgProps
 }: {
 	gif: string;
 	alt?: string;
 	isGIFLoaded: boolean;
 	setIsGIFLoaded: Dispatch<SetStateAction<boolean>>;
-}) => {
+} & React.ImgHTMLAttributes<HTMLImageElement>) => {
 	const onLoadComplete = () => {
 		setIsGIFLoaded(true);
 	};
@@ -35,7 +36,7 @@ export const GIFLoader = ({
 	return (
 		<GIFContainer $isLoaded={isGIFLoaded}>
 			{/* NextJS image component does not support gif, hence using <img> element */}
-			<img src={gif} alt={alt} onLoad={onLoadComplete} />
+			<img src={gif} alt={alt} onLoad={onLoadComplete} {...imgProps} />
 		</GIFContainer>
 	);
 };
@@ -51,6 +52,7 @@ const PageLoader = ({
 	className = '',
 	textToDisplay,
 	gifSrc,
+	imgProps,
 }: TPageLoaderProps) => {
 	const [isGIFLoaded, setIsGIFLoaded] = useState(false);
 
@@ -65,6 +67,7 @@ const PageLoader = ({
 					alt='Loading'
 					isGIFLoaded={isGIFLoaded}
 					setIsGIFLoaded={setIsGIFLoaded}
+					{...imgProps}
 				/>
 
 				<Conditional if={!isGIFLoaded}>

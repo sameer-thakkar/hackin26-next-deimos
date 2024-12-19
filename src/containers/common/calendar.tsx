@@ -3,8 +3,6 @@ import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
-import RegularCalendarForBroadway from 'Containers/common/regularCalendarForBroadway';
-
 import { notify } from 'Components/common/notify';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
@@ -62,6 +60,13 @@ const DateListCalendar = dynamic(
 const MobileCalendar = dynamic(() => import('Containers/mobile/calendar'));
 const CalendarLoader = dynamic(
 	() => import('Components/common/calendarLoader'),
+);
+const RegularCalendarForBroadway = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "RegularCalendarForBroadway" */
+			'Containers/common/regularCalendarForBroadway'
+		),
 );
 
 const { CAL_TYPES, MAX_INVS_IN_DATE_LIST_CAL, TOTAL_WEEK_DAYS } =

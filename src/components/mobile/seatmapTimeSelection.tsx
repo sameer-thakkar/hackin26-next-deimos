@@ -1,4 +1,5 @@
 import React from 'react';
+import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -28,7 +29,13 @@ import { EN } from 'Static/labels/english';
 import PageLoader from '../common/pageLoader';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 
-import SeatmapSeatsColumn from './SeatmapSelectionDetails';
+const SeatmapSeatsColumn = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "SeatmapSeatsColumn" */
+			'./SeatmapSelectionDetails'
+		),
+);
 
 const SelectionPageWrapper = styled.div<{
 	hasPromotionBanner?: boolean;
@@ -441,7 +448,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			];
 		return (
 			<SelectionPageWrapper hasPromotionBanner={hasPromotionBanner}>
-				{!seatmapLoaded ? <PageLoader /> : null}
+				{!seatmapLoaded ? (
+					<PageLoader imgProps={{ fetchPriority: 'high' }} />
+				) : null}
 				<SeatmapWrapper seatsSelected={seats?.length > 0}>
 					{/* have date & filtered-time as a key to force re-render on change of date or time */}
 					<iframe

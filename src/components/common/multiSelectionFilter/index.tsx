@@ -22,7 +22,7 @@ import { updateOptionInUrlParams } from './utils';
 const MultiSelectionDropDown = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: MultiSelectionDropDown*/ 'Components/common/multiSelectionDropdown'
+			/* webpackChunkName: 'MultiSelectionDropDown' */ 'Components/common/multiSelectionDropdown'
 		),
 );
 
