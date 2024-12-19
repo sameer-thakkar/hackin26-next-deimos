@@ -19,11 +19,11 @@ import Footer from 'Containers/common/footer';
 import StickyBanner from 'Containers/common/stickyBanners';
 
 import Analytics from 'Components/common/analytics';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import ServiceWorker from 'Components/common/serviceWorker';
 
 import { ProductCardProvider } from 'Contexts/productCardContext';
@@ -45,6 +45,7 @@ import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
 	initializeCoralogixRum,
+	sendCoralogixLog,
 	sendException,
 	setCoralogixClientContext,
 } from 'Utils/coralogix/log';
@@ -115,7 +116,7 @@ import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
 import { ECollectionType } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ACTIVE_LANGUAGE_CODES,
 	ANALYTICS_FLOW_TYPE,
@@ -144,6 +145,7 @@ import {
 	TIME,
 	UserProfileTypes,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { AccessibilityGlobalStyle } from 'Static/globalStyles/accessibility';
@@ -838,9 +840,7 @@ class AppElements extends App<Props> {
 							>
 								<GoogleOneTapSignin />
 							</Conditional>
-							<Conditional if={!pageLoaded}>
-								<BrandLoader isLoading />
-							</Conditional>
+							{!pageLoaded && <PageLoader />}
 							<Notifications
 								key='notifications'
 								isDesktop={PlatformUtils.isDesktop()}

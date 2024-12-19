@@ -13,9 +13,9 @@ import { ClassCards } from 'Components/common/airportTransfers/sharedTransfersSe
 import { NoResultsErrorState } from 'Components/common/airportTransfers/sharedTransfersSelectPage/errorState';
 import { SearchUnit } from 'Components/common/airportTransfers/sharedTransfersSelectPage/searchUnit';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
+import PageLoader from 'Components/common/pageLoader';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
@@ -303,7 +303,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		finalFilteredTourIds.length === 0;
 
 	if (isPriceFetchInProgress) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	return (
@@ -498,7 +498,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 			</SlideInAnimate>
 
 			{showLoader && !isCalendarOpen && pricing?.inventory ? (
-				<BrandLoader isLoading />
+				<PageLoader className={'more-date-loader'} />
 			) : null}
 		</SelectScreenWrapper>
 	);

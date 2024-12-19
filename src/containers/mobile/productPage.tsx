@@ -16,12 +16,13 @@ import ProductPageBase, {
 import BreadCrumbs from 'Containers/mobile/breadCrumbs';
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
-import { BrandLoader } from 'Components/common/brandLoader';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
+import MissingAnyInfo from 'Components/common/missingAnyInfo';
+import PageLoader from 'Components/common/pageLoader';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
@@ -1156,7 +1157,7 @@ class ProductPageElements extends ProductPageBase {
 			isItinerarySwipeSheetOpen,
 		} = this.state;
 		if (!product || !reviews || showLoaderView) {
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 		}
 		const {
 			id,

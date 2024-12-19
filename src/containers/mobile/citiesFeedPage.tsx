@@ -18,13 +18,13 @@ import {
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/common/reviewSection';
 import {
 	Heading as ReviewHeading,
@@ -476,7 +476,7 @@ const CitiesPageElements = ({
 		}) &&
 		cityPageVariant === null
 	)
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 
 	const showRevampedCityPage = showRevampedCityPageVariant({
 		isUser,

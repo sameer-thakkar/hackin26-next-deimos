@@ -304,9 +304,7 @@ const TravelerMedia = ({
 					</div>
 				</Conditional>
 			</StyledHeadingWrapper>
-			<RenderOneOf
-				positionalConditions={[Boolean(isDesktop), !isDesktop]}
-			>
+			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 				<Swiper
 					slidesToScrollBy={4}
 					slidesToShow={4}

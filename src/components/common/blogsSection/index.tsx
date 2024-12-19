@@ -93,10 +93,7 @@ const BlogsSection = ({
 	) => {
 		return (
 			<RenderOneOf
-				positionalConditions={[
-					Boolean(post.isGuideCard),
-					!post.isGuideCard,
-				]}
+				positionalConditions={[post.isGuideCard, !post.isGuideCard]}
 			>
 				<BlogGuideCard
 					post={post}

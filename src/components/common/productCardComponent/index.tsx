@@ -78,7 +78,7 @@ import {
 	Reviews,
 	StyledYourPickContainer,
 } from './styles';
-import type { Props } from './types';
+import { Props } from './types';
 
 const YourPickBadge = dynamic(
 	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),
@@ -373,7 +373,7 @@ const ProductCardComponent = ({
 			>
 				<RenderOneOf
 					positionalConditions={[
-						Boolean(l1Booster),
+						l1Booster,
 						hasFreeCancellationBooster,
 					]}
 					noDefault

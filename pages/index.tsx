@@ -1,7 +1,6 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import { isServer } from 'Utils/envUtils';
@@ -31,14 +30,15 @@ import {
 	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
+	PRODUCT_LIST_LIMIT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
-	loading: () => <HoBrandAnimation />,
+	loading: () => <PageLoader />,
 });
 const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
-	loading: () => <HoBrandAnimation />,
+	loading: () => <PageLoader />,
 });
 
 const HomePage = (props: any) => {

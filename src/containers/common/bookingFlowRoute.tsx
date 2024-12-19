@@ -5,7 +5,6 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader, HoBrandAnimation } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
@@ -64,119 +63,119 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const ComboSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/comboSelectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const OldComboSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/oldComboSelectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const CheckoutScreenDesktop = dynamic(
 	() => import('Containers/desktop/checkoutWrapper'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SvgTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/svgTourScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SeatmapTourScreenDesktop = dynamic(
 	() => import('Containers/desktop/seatmapTourScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SeatmapCheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapCheckoutScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SvgSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/svgSelectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SvgTourScreenMobile = dynamic(
 	() => import('Containers/mobile/svgTourScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SvgSelectPaxScreen = dynamic(
 	() => import('Containers/mobile/svgSelectPaxScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SeatmapTourScreenMobile = dynamic(
 	() => import('Containers/mobile/seatmapTourScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const CheckoutScreenMobile = dynamic(
 	() => import('Containers/mobile/checkoutScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SelectScreenMobile = dynamic(
 	() => import('Containers/mobile/selectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SelectTimeScreenMobile = dynamic(
 	() => import('Containers/mobile/selectTimeScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const SelectPaxScreenMobile = dynamic(
 	() => import('Containers/mobile/selectPaxScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const ReservationSelectScreen = dynamic(
 	() => import('Containers/common/reservationSelectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
@@ -187,7 +186,7 @@ const ReservationDetailsPage = dynamic(
 const ComboUpsellScreen = dynamic(
 	() => import('Components/mobile/comboUpsell'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
@@ -195,14 +194,14 @@ const PrivateAirportTransfersSelectScreenMobile = dynamic(
 	() =>
 		import('Containers/mobile/privateAirportTransfers/selectScreenMobile'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const PrivateAirportTransfersSelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/privateAirportTransfers/selectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
@@ -212,7 +211,7 @@ const SharedAirportTransferSelectScreenMobile = dynamic(
 			'Containers/mobile/sharedAirportTransfers/selectScreenMobile'
 		).then(m => m.SharedAirportTransferSelectScreenMobile),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
@@ -222,21 +221,21 @@ const SharedAirportTransferSelectScreenDesktop = dynamic(
 			'Containers/desktop/sharedAirportTransfers/selectScreenDesktop'
 		).then(m => m.SharedAirportTransferSelectScreenDesktop),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const HopOnHopOffSelectScreen = dynamic(
 	() => import('Containers/desktop/hopOnHopOff/selectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
 const HopOnHopOffSelectScreenMobile = dynamic(
 	() => import('Containers/mobile/hopOnHopOff/selectScreen'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 
@@ -246,7 +245,7 @@ const MobileSelectScreenWrapper = dynamic(
 			({ MobileSelectScreenWrapper }) => MobileSelectScreenWrapper,
 		),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const HOHOSelectScreenMobile = dynamic(
@@ -629,7 +628,7 @@ const BookingFlowRouteScreen = ({
 	};
 
 	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	switch (finalStage) {
@@ -746,7 +745,7 @@ const BookingFlowRouteScreen = ({
 			return isDesktop ? null : <ComboUpsellScreen />;
 
 		default:
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 	}
 };
 

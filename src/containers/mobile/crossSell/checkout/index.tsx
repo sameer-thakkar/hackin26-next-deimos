@@ -5,9 +5,9 @@ import { useRouter } from 'next/router';
 import CheckoutScreen from 'Containers/mobile/checkoutScreen';
 import { useSynchronizedCartFetch } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useSynchronizedCartFetch';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
+import PageLoader from 'Components/common/pageLoader';
 
 import {
 	getBookingTgids,
@@ -60,7 +60,7 @@ export const CheckoutPage = () => {
 	)
 		return (
 			<>
-				<BrandLoader isLoading />
+				<PageLoader />
 				<Conditional if={!isCartLoading}>
 					<LiveInventoryModal
 						isMobile

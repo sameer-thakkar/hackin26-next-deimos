@@ -11,7 +11,6 @@ import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
@@ -20,6 +19,7 @@ import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { StarSvg } from 'Assets/svg/feedPage';
@@ -529,7 +529,7 @@ const CollectionsPage = ({
 		);
 	}
 
-	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
+	if (isDistributionPartner && isFetching) return <PageLoader />;
 
 	return (
 		<>

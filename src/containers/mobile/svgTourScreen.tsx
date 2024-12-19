@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
+import PageLoader from 'Components/common/pageLoader';
 import TimeSlotSelection from 'Components/mobile/timeSlotSelection';
 import TourTimeSelection from 'Components/mobile/tourTimeSelection';
 
@@ -247,7 +247,7 @@ class SvgTourScreen extends React.Component<Props> {
 		} = this.props;
 
 		if (isPriceFetchInProgress) {
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 		}
 
 		const { selectedDate, selectedTime } = booking;

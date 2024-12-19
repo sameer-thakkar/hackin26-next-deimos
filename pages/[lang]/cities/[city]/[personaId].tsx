@@ -192,9 +192,7 @@ const PersonaPage = ({
 				isMobile={!isDesktop}
 			/>
 			<PersonaPageComponentsWrapper>
-				<RenderOneOf
-					positionalConditions={[Boolean(isDesktop), !isDesktop]}
-				>
+				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 					<>
 						<SpaceBlock space={6} />
 						<NearByCitiesCarousel

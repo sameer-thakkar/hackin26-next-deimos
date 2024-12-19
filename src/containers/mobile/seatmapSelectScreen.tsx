@@ -10,7 +10,6 @@ import SeatmapBottomBar from 'Containers/mobile/seatmapBottomBar';
 
 import BookingFlowTitle from 'Components/common/bookingFlowTitle';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 import LeftRightContent from 'Components/mobile/leftRightContent';
 
@@ -216,7 +215,7 @@ const SeatmapSelectScreen = ({
 	const bookPageInstructions = getBookPageInstructions(product);
 	const hasBookPageInstructions = !!bookPageInstructions;
 
-	if (isPriceFetchInProgress) return <BrandLoader isLoading />;
+	if (isPriceFetchInProgress) return <PageLoader />;
 
 	return (
 		<SelectScreenPageWrapper className='select-screen-page-wrapper m-b-50'>

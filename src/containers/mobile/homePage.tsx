@@ -6,11 +6,11 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import PageLoader from 'Components/common/pageLoader';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -143,7 +143,7 @@ class HomePage extends React.Component<HomePageProps> {
 			location,
 		} = this.props;
 
-		if (!citiesMap) return <BrandLoader isLoading />;
+		if (!citiesMap) return <PageLoader />;
 		const { query } = location;
 		const { lang } = query;
 		return (

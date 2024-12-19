@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { Transition } from 'react-transition-group';
@@ -9,9 +10,9 @@ import styled from 'styled-components';
 import { strings } from '@headout/aqua';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import PageLoader from 'Components/common/pageLoader';
 import { SelectPageProductCard } from 'Components/desktop/airportTransfersSelectPage/productCard';
 import { SearchSummary } from 'Components/mobile/airportTransfers/searchSummary';
 import { ProductCardSkeletonLoaderMobile } from 'Components/mobile/airportTransfers/selectPageProductCard/skeletonLoader';
@@ -21,7 +22,7 @@ import { isSearchFormComplete } from 'Utils/airportTransfers';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getProduct } from 'Utils/stateUtils';
 
-import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM } from 'Constants/airportTransfers';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
@@ -99,7 +100,7 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 	}, []);
 
 	if (isLoading) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	const isFetching =

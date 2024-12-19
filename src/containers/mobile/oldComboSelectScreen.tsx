@@ -8,9 +8,9 @@ import styled from 'styled-components';
 import TourSelectionSummary from 'Containers/mobile/oldTourSelectionSummary';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
+import PageLoader from 'Components/common/pageLoader';
 import TourDetailsSelection from 'Components/mobile/oldTourDetailsSelection';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
@@ -172,7 +172,7 @@ const ComboSelectScreen = ({
 	}, [pricing]);
 
 	if (!pricing || !product || !booking) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	const { id } = product;
@@ -180,7 +180,7 @@ const ComboSelectScreen = ({
 
 	// early return if tour details section is not ready.
 	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 
 	const tourId = tourIds?.[currentStep - 1];
 	const bookPageInstructions = getBookPageInstructions(product);

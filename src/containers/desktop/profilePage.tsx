@@ -11,9 +11,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import withCookies from 'HOC/withCookies';
 
 import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
-import { BrandLoader } from 'Components/common/brandLoader';
 import CreditsSection from 'Components/common/creditsSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import ResetPassword from 'Components/desktop/resetPassword';
 import VerticalProductCards from 'Components/desktop/verticalProductCards';
 
@@ -355,7 +355,7 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 		const activeTab = this.getActiveTab();
 
 		if (!user && activeTab !== PROFILE_PAGE_TAB.CREDITS) {
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 		}
 
 		return (

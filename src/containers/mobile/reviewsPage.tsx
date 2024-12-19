@@ -7,8 +7,8 @@ import ReviewsPageBase, {
 	connectReviewsPage,
 } from 'Containers/common/reviewsPage';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/mobile/reviewSection';
 
 import { LeftArrowSvg } from 'Assets/svg/product';
@@ -68,7 +68,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 			helmetFunctions,
 		} = this.props;
 		if (!product || !reviews) {
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 		}
 
 		const userReviews = (this as any).userReviews;

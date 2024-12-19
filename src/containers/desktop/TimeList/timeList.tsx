@@ -592,7 +592,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		return (
 			<RenderOneOf
 				positionalConditions={[
-					Boolean(isPriceFetchInProgress),
+					isPriceFetchInProgress,
 					!isPriceFetchInProgress,
 				]}
 			>

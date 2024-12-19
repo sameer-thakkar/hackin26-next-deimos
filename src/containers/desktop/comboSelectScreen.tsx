@@ -11,10 +11,10 @@ import { Button } from '@headout/eevee';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
@@ -243,12 +243,12 @@ const ComboSelectScreen = ({
 	}, [pricing, product]);
 
 	if (!pricing || !product || !booking) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	// early return if tour details section is not ready.
 	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 
 	let totalPayable;
 	if (breakup) {

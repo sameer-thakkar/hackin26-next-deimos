@@ -11,8 +11,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
@@ -196,7 +196,7 @@ class SvgTourScreen extends React.Component<
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
 
-		if (isPriceFetchInProgress) return <BrandLoader isLoading />;
+		if (isPriceFetchInProgress) return <PageLoader />;
 
 		return (
 			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>

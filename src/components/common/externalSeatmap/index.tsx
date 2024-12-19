@@ -1,5 +1,4 @@
-import type { FC } from 'react';
-import React from 'react';
+import React, { FC } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,8 +13,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { BrandLoader } from '../brandLoader';
 import Conditional from '../conditional';
+import PageLoader from '../pageLoader';
 import { InlineLoader } from '../pageLoader/styles';
 
 import { EventDetails } from './eventDetails';
@@ -65,7 +64,7 @@ export const ExternalIframeWrapper: FC<
 				</SlimModal>
 			</Conditional>
 			<Conditional if={!iframeLoaded}>
-				<BrandLoader isLoading />
+				<PageLoader />
 			</Conditional>
 			<IframeWrapper>
 				<Conditional if={iframeLoaded && !isMobile}>

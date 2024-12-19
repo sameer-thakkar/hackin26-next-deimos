@@ -335,7 +335,7 @@ const UniversalSearch = ({ searchLocation, autoScrollOnFocus }: TProps) => {
 				<RenderOneOf
 					positionalConditions={[
 						!universalInputValue,
-						Boolean(universalInputValue),
+						universalInputValue,
 					]}
 				>
 					<SmallSearchIconSvg

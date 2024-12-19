@@ -6,9 +6,9 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
+import PageLoader from 'Components/common/pageLoader';
 
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -149,7 +149,7 @@ class SearchListPageElements extends React.Component<Props, State> {
 			!resultFound &&
 			(isFetchingCityBasedResults || isFetchingWorldWideResults);
 
-		if (isFetching) return <BrandLoader isLoading />;
+		if (isFetching) return <PageLoader />;
 
 		if (!resultFound)
 			return <NoSearchResultFound helmetFunctions={helmetFunctions} />;

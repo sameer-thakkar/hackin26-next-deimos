@@ -8,7 +8,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
-import type {
+import {
 	IBreadCrumbProps,
 	IDropdownPosition,
 	IInnerTextOrLinkProps,
@@ -35,10 +35,7 @@ const InnerTextOrLink = ({
 			onClick={() => onBreadcrumbClick(index)}
 			onTouchStart={() => onBreadcrumbClick(index)}
 		>
-			<RenderOneOf
-				positionalConditions={[!linkUrl, Boolean(linkUrl)]}
-				noDefault
-			>
+			<RenderOneOf positionalConditions={[!linkUrl, linkUrl]} noDefault>
 				<StyledBreadCrumbText
 					className={`${index === size - 1 ? 'fade-text' : ''}`}
 				>

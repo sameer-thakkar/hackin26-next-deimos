@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+
 import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
@@ -11,11 +12,11 @@ import { ClassCards } from 'Components/common/airportTransfers/sharedTransfersSe
 import { NoResultsErrorState } from 'Components/common/airportTransfers/sharedTransfersSelectPage/errorState';
 import { SearchUnit } from 'Components/common/airportTransfers/sharedTransfersSelectPage/searchUnit';
 import BookPageBanner from 'Components/common/bookPageBanner';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
@@ -304,7 +305,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 
 	const bookPageInstructions = getBookPageInstructions(product);
 
-	if (isPriceFetchInProgress) return <BrandLoader isLoading />;
+	if (isPriceFetchInProgress) return <PageLoader />;
 
 	return (
 		<>
@@ -403,7 +404,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 					</Section>
 
 					<Conditional if={!pricing && isPriceFetchInProgress}>
-						<BrandLoader isLoading />
+						<PageLoader />
 					</Conditional>
 
 					<Section

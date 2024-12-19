@@ -3,7 +3,6 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -65,7 +64,7 @@ const GlobalCategoryPageDesktop = dynamic(
 			/* webpackChunkName: GlobalCategoryPageDesktop */ 'Containers/desktop/globalCategoryPage'
 		),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
@@ -74,7 +73,7 @@ const GlobalCategoryPageMobile = dynamic(
 			/* webpackChunkName: GlobalCategoryPageMobile */ 'Containers/mobile/globalCategoryPage'
 		),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const CitySubCategoryPage = dynamic(
@@ -83,7 +82,7 @@ const CitySubCategoryPage = dynamic(
 			/* webpackChunkName: CitySubCategoryPage */ 'Containers/common/citySubCategoryPage'
 		),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const Error = dynamic(() => import('pages/_error'));

@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 
-import { BrandLoader } from 'Components/common/brandLoader';
+import PageLoader from 'Components/common/pageLoader';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
@@ -203,7 +203,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
 			const { booking } = this.props;
 			const { stage } = booking;
-			if (this.hasStageChanged(stage)) return <BrandLoader isLoading />;
+			if (this.hasStageChanged(stage)) return <PageLoader />;
 			return this.getWrappedComponent();
 		}
 	}

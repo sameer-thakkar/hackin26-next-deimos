@@ -2,7 +2,6 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
@@ -39,13 +38,13 @@ import { strings } from 'Constants/strings';
 const GlobalCategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/globalCategoryPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
 	() => import('Containers/mobile/globalCategoryPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 

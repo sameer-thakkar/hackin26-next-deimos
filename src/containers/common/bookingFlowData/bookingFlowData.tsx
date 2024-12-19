@@ -5,8 +5,10 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader } from 'Components/common/brandLoader';
+import { MBBrandLoaderWrapper } from 'Components/common/brandLoader';
+import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
+import PageLoader from 'Components/common/pageLoader';
 
 import { RightArrowSvg } from 'Assets/svg/product';
 
@@ -843,26 +845,40 @@ class BookingFlowData extends Component<
 	};
 
 	render() {
-		const { children } = this.props;
+		const { children, showByHO } = this.props;
 		const { hasDataLoaded } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 
-		if (!hasDataLoaded) return <BrandLoader isLoading />;
+		if (!hasDataLoaded && !showByHO) return <PageLoader />;
 
-		return (
-			<BrandLoader isLoading={!hasDataLoaded} showClosing>
-				<div className={isDesktop ? '' : 'booking-flow-entry-wrapper'}>
-					{!isDesktop && this.getMobileBookingFlowHeader()}
-					{children}
-				</div>
-			</BrandLoader>
+		return isDesktop ? (
+			<div>
+				<Conditional if={showByHO}>
+					<MBBrandLoaderWrapper
+						hasDataLoaded={hasDataLoaded}
+						isDesktop={true}
+					/>
+				</Conditional>
+				{children}
+			</div>
+		) : (
+			<div className='booking-flow-entry-wrapper'>
+				<Conditional if={showByHO}>
+					<MBBrandLoaderWrapper
+						hasDataLoaded={hasDataLoaded}
+						isDesktop={false}
+					/>
+				</Conditional>
+				{this.getMobileBookingFlowHeader()}
+				{children}
+			</div>
 		);
 	}
 }
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query: params, pathname, asPath } = ownProps.router;
-	const { id, lang } = params;
+	const { id, lang, byHO = false } = params;
 	const location = getLocationObjectFromRouter(params, pathname, asPath);
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
@@ -910,6 +926,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		hasCalendarData,
 		hsid,
 		getInventoryData,
+		showByHO: !!byHO,
 		host,
 	};
 };

@@ -8,11 +8,11 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Modal from 'Components/common/modal';
 import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { PencilSvg, PlusSvg } from 'Assets/svg/bookingPage';
@@ -205,7 +205,7 @@ const TourDetailsSelection = ({
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
 
 	if (showLoader) {
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 	}
 
 	const isSingleTime = doesTourHaveSingleTimeSlot(

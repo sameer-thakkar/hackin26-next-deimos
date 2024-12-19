@@ -4,7 +4,6 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
@@ -73,19 +72,19 @@ import { strings } from 'Constants/strings';
 const GlobalCategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/globalCategoryPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
 	() => import('Containers/mobile/globalCategoryPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const CityCategoryPage = dynamic(
 	() => import('src/containers/common/cityCategoryPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: PageLoader,
 	},
 );
 const Error = dynamic(() => import('pages/_error'));

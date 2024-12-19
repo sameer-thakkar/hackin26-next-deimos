@@ -11,7 +11,6 @@ import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
 import embedStructuredData from 'Components/common/embedStructuredData';
 import PageLoader from 'Components/common/pageLoader';
 
@@ -73,13 +72,13 @@ import { strings } from 'Constants/strings';
 const ProductPageDesktop = dynamic(
 	() => import('Containers/desktop/productPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: () => <PageLoader />,
 	},
 );
 const ProductPageMobile = dynamic(
 	() => import('Containers/mobile/productPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: () => <PageLoader />,
 	},
 );
 

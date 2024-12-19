@@ -32,7 +32,7 @@ import {
 	DropdownItem,
 	DropdownItemInfoContainer,
 } from './styles';
-import type { TProps } from './types';
+import { TProps } from './types';
 
 const MultiSelectionDropDown = ({
 	options,
@@ -151,9 +151,7 @@ const MultiSelectionDropDown = ({
 				</LSpan>
 				<ChevronDownSvg />
 			</StyledButton>
-			<RenderOneOf
-				positionalConditions={[Boolean(isDesktop), !isDesktop]}
-			>
+			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 				<Dropdown $isVisible={isVisible} ref={containerRef}>
 					{optionComponents}
 				</Dropdown>

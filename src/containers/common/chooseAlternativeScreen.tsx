@@ -13,10 +13,10 @@ import TimeListWrapper from 'Containers/common/tourTimeList';
 import DesktopTimeList from 'Containers/desktop/TimeList/timeList';
 import MobileTimeList from 'Containers/mobile/timeList';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DateList from 'Components/common/dateListWrapper';
 import { notify } from 'Components/common/notify';
+import PageLoader from 'Components/common/pageLoader';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
@@ -415,7 +415,7 @@ const ChooseAlternativePage = ({
 	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
 
 	if (!isPageReady || !bookingId || !token || isPriceFetchInProgress)
-		return <BrandLoader isLoading />;
+		return <PageLoader />;
 
 	const { sortedInventoryDatesByTour, inventoryMapByTourDate } = pricing;
 	const { comboSelections, itineraryDetails } = booking;

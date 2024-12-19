@@ -11,9 +11,9 @@ import ReviewsPageBase, {
 	connectReviewsPage,
 } from 'Containers/common/reviewsPage';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import PageLoader from 'Components/common/pageLoader';
 import BookButtonCard from 'Components/desktop/bookButtonCard';
 import ReviewSection from 'Components/desktop/reviewSection';
 import SideBarAlert from 'Components/desktop/sideBarAlert';
@@ -116,7 +116,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 		const { isCalendarOpen, isButtonLoading } = this.state;
 
 		if (!product || !reviews) {
-			return <BrandLoader isLoading />;
+			return <PageLoader />;
 		}
 
 		const { id, name, listingPrice, city, reviewsDetails } = product;

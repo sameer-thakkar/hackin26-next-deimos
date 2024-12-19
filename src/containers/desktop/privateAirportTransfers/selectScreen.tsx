@@ -9,7 +9,7 @@ import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
+import PageLoader from 'Components/common/pageLoader';
 import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/dateTimeSelector';
 import { LocationPicker } from 'Components/desktop/airportTransfersSelectPage/locationPicker';
 import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
@@ -23,7 +23,7 @@ import { getBooking, getProduct } from 'Utils/stateUtils';
 
 import { setTransferType } from 'Actions/airportTransferSearch';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
-import type {
+import {
 	TAirportTransfersSearchFormState,
 	TTransferType,
 } from 'Reducers/airportTransfersBookingDataStore';
@@ -145,7 +145,7 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 		<MainContainer>
 			<BookingFlowHeader />
 
-			{isLoading && <BrandLoader isLoading />}
+			{isLoading && <PageLoader />}
 
 			<SearchContainer $showLower={!hasResults}>
 				<PaddingWrapper>

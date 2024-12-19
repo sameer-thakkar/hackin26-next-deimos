@@ -331,7 +331,7 @@ export const BookingItineraryCard = ({
 						currentTimeslotHasLikelyToSellOutBooster,
 						true,
 					]}
-					noDefault
+					nodefault
 				>
 					<CheckoutTicketsLeftBooster ticketCount={remaining} />
 					<CheckoutLikelyToSellBooster />

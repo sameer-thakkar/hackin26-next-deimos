@@ -5,7 +5,7 @@ import Error from 'pages/_error';
 
 import { renderError } from 'Server/errors';
 
-import { HoBrandAnimation } from 'Components/common/brandLoader';
+import PageLoader from 'Components/common/pageLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import {
@@ -61,13 +61,13 @@ import { strings } from 'Constants/strings';
 const CitiesFeedPageDesktop = dynamic(
 	() => import('Containers/desktop/citiesFeedPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: () => <PageLoader />,
 	},
 );
 const CitiesFeedPageMobile = dynamic(
 	() => import('Containers/mobile/citiesFeedPage'),
 	{
-		loading: () => <HoBrandAnimation />,
+		loading: () => <PageLoader />,
 	},
 );
 
