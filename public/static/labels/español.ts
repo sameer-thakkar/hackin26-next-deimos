@@ -2565,7 +2565,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SELECT_A_TOUR: 'Elige uno de los recorridos',
 		SELECT_TOUR_TO_CONTINUE: 'Selecciona un recorrido para continuar',
 		HOP_ON_OFF_ANYTIME: 'Sube y baja en cualquier momento',
-		SELECT_PREFFERED_TIME: 'Elige tu hora de preferencia ',
+		SELECT_PREFFERED_TIME: 'Selecciona una hora',
 		SELECT_TIMESLOT: 'Elige una franja horaria',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Elige una franja horaria para continuar',
 		OFF_PERCENT: '{0} % de descuento',

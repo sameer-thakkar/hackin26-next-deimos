@@ -2084,7 +2084,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SELECT_A_TOUR: 'Select a tour',
 		SELECT_TOUR_TO_CONTINUE: 'Select a tour to continue',
 		HOP_ON_OFF_ANYTIME: 'Hop on hop off any time between',
-		SELECT_PREFFERED_TIME: 'Select your preferred time',
+		SELECT_PREFFERED_TIME: 'Pick a time',
 		SELECT_TIMESLOT: 'Select a time slot',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Select a time slot to continue',
 		SHOW_ALL_PHOTOS: 'Show all photos',

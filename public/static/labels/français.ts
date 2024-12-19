@@ -2576,7 +2576,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SELECT_A_TOUR: 'Sélectionner un tour',
 		SELECT_TOUR_TO_CONTINUE: 'Sélectionnez un tour pour continuer',
 		HOP_ON_OFF_ANYTIME: 'Montez et descendez à tout moment entre',
-		SELECT_PREFFERED_TIME: "Sélectionnez l'heure de votre choix",
+		SELECT_PREFFERED_TIME: 'Choisissez votre créneau horaire',
 		SHOW_ALL_PHOTOS: 'Afficher toutes les photos',
 		NEXT_ON: 'Prochainement',
 		SELECT_TIMESLOT: 'Sélectionner un créneau horaire',

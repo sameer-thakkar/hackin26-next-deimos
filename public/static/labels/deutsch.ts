@@ -2462,7 +2462,7 @@ export const DE = {
 		SELECT_A_TOUR: 'Tour wählen',
 		SELECT_TOUR_TO_CONTINUE: 'Wählen Sie eine Tour aus, um fortzufahren',
 		HOP_ON_OFF_ANYTIME: 'Ein- und Aussteigen jederzeit möglich zwischen',
-		SELECT_PREFFERED_TIME: 'Wählen Sie Ihre gewünschte Zeit',
+		SELECT_PREFFERED_TIME: 'Zu welcher Uhrzeit?',
 		SELECT_TIMESLOT: 'Zeitfenster wählen',
 		SELECT_TIMESLOT_TO_CONTINUE:
 			'Wählen Sie ein Zeitfenster, um fortzufahren',

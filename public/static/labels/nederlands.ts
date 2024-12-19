@@ -2003,7 +2003,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		SELECT_A_TOUR: 'Selecteer een tour',
 		SELECT_TOUR_TO_CONTINUE: 'Selecteer een tour om verder te gaan',
 		HOP_ON_OFF_ANYTIME: 'Stap in en uit op elk gewenst moment',
-		SELECT_PREFFERED_TIME: 'Selecteer de tijd van je voorkeur',
+		SELECT_PREFFERED_TIME: 'Op welk tijdstip?',
 		SELECT_TIMESLOT: 'Selecteer een tijdslot',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Selecteer een tijdslot om verder te gaan',
 		SHOW_ALL_PHOTOS: 'Show all photos',

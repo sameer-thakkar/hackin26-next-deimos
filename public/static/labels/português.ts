@@ -2573,7 +2573,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		NEED_TO_KNOW: 'Informações importantes',
 		GALLERY: 'Galeria',
 		SELECT_TOUR_TO_CONTINUE: 'Selecione um tour para continuar',
-		SELECT_PREFFERED_TIME: 'Escolha o horário preferido',
+		SELECT_PREFFERED_TIME: 'Escolha um horário',
 		SELECT_TIMESLOT: 'Selecione um horário',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Selecione um horário para continuar',
 		SHOW_ALL_PHOTOS: 'Mostrar todas as fotos',

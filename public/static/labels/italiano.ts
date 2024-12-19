@@ -2586,7 +2586,7 @@ export const IT = {
 		SELECT_A_TOUR: 'Seleziona un tour',
 		SELECT_TOUR_TO_CONTINUE: 'Scegli il tour per continuare',
 		HOP_ON_OFF_ANYTIME: 'Sali e scendi quando vuoi: ',
-		SELECT_PREFFERED_TIME: 'Scegli il tuo orario',
+		SELECT_PREFFERED_TIME: 'Scegli un orario',
 		SELECT_TIMESLOT: 'Scegli una fascia oraria',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Scegli una fascia oraria per continuare',
 		SHOW_ALL_PHOTOS: 'Show all photos',
