@@ -30,3 +30,27 @@ export type TProductDescriptor = {
 	code: ProductDescriptor;
 	name: string;
 };
+
+export type TProductOperatingScheduleInfo = {
+	closestOpenDate: string;
+	openingTime: string;
+	closingTime: string;
+	status: EProductOperatingScheduleStatus;
+};
+
+export enum EProductOperatingScheduleStatus {
+	OPEN = 'OPEN',
+	OPENS_ON = 'OPENS_ON',
+	CLOSED = 'CLOSED',
+}
+
+export type TLongDescriptorData = {
+	icon: React.ReactNode;
+	background: string;
+	label: string;
+	labelColor?: string;
+	subtext?: string;
+	boldSubtext?: boolean;
+	actionLabel?: string;
+	action?: () => void;
+};

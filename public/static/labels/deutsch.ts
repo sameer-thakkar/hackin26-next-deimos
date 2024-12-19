@@ -2631,6 +2631,12 @@ export const DE = {
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Geschlossen am',
+	FREE_ENTRY_ON: 'Freier Eintritt am',
+	AND: 'und',
+
 	FEEDBACK: {
 		MIN_CHARS: 'mind. 30 Zeichen',
 		DRAG_AND_DROP_MESSAGE:

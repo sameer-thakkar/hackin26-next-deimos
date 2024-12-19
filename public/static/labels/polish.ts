@@ -1902,6 +1902,11 @@ export const PL = {
 		SUB_HEADING_REMAINING:
 			'Dodaj imiona i nazwiska wszystkich odwiedzających dla bezproblemowego dostępu',
 	},
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Zamknięte',
+	FREE_ENTRY_ON: 'Darmowy wstęp',
+	AND: 'i',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Prawdziwe recenzje wycieczek, którym ufają podróżnicy z całego świata.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

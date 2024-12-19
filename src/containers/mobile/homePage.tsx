@@ -53,9 +53,6 @@ const ImagePromoBanner = dynamic(
 );
 const ReviewsSection = dynamic(
 	() => import('Components/mobile/globalReviewSection'),
-	{
-		ssr: false,
-	},
 );
 
 const PartnersSection = dynamic(

@@ -2315,6 +2315,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
 
+	// POI Holiday Banner
+	CLOSED_ON: 'Closed on',
+	FREE_ENTRY_ON: 'Free entry on',
+	AND: 'and',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'These dates are almost sold out - book soon!',

@@ -1,5 +1,5 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -8,7 +8,13 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const LongDescriptorsWrapper = styled.div`
 	.combo-popup-content .core-popup-slide-body {
-		height: 33.75rem;
+		max-height: 90vh;
+		height: fit-content;
+		overflow-y: auto;
+
+		@supports (height: 90dvh) {
+			max-height: 90dvh;
+		}
 	}
 `;
 
@@ -290,6 +296,8 @@ export const ComboMwebDrawerContainer = styled.div`
 		align-items: center;
 		padding: 1rem 1.5rem 0 1rem;
 		color: ${colors.GREY_DS.G2};
+		height: 2.625rem;
+
 		.oh-name {
 			color: ${colors.GREY['22']};
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -305,6 +313,7 @@ export const ComboMwebDrawerContainer = styled.div`
 		padding: 1rem 1.5rem 0 1rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
 		gap: 1rem;
+		height: 2.8125rem;
 	}
 
 	.drawer-tab-item {
@@ -314,11 +323,21 @@ export const ComboMwebDrawerContainer = styled.div`
 		border-bottom: 0.0625rem solid transparent;
 		margin-bottom: -0.0625rem;
 		transition: border-bottom ease-in-out 0.3s;
+		white-space: nowrap;
 
 		&.selected {
 			color: ${colors.GREY_DS.G2};
 			border-bottom: 1px solid ${colors.GREY_DS.G2};
 		}
+	}
+
+	.poi-holiday-banner-wrapper {
+		margin-top: -1.25rem;
+	}
+
+	.oh-drawer-content {
+		max-height: calc(90vh - 2.8125rem - 2.625rem);
+		overflow-y: auto;
 	}
 `;
 
@@ -350,6 +369,8 @@ export const SingleMwebDrawerContainer = styled.div`
 		padding: 1rem 1.5rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
 		color: ${colors.GREY_DS.G2};
+		height: 4.8125rem;
+
 		.poi-name {
 			color: ${colors.GREY_DS.G3};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -361,5 +382,10 @@ export const SingleMwebDrawerContainer = styled.div`
 		.close-btn {
 			padding: 0.3125rem 0 0.3125rem 0.3125rem;
 		}
+	}
+
+	.oh-drawer-content {
+		max-height: calc(90vh - 4.8125rem);
+		overflow-y: auto;
 	}
 `;

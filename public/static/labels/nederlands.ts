@@ -2166,6 +2166,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Gesloten op',
+	FREE_ENTRY_ON: 'Gratis toegang op',
+	AND: 'en',
+
 	FEEDBACK: {
 		MIN_CHARS: 'minimaal 30 tekens',
 		DRAG_AND_DROP_MESSAGE: 'Sleep je bestand of klik hier om te uploaden',

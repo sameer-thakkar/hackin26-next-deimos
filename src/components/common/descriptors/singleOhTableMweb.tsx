@@ -1,14 +1,24 @@
+import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 
 import { strings } from '@headout/aqua';
 
+import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
+import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
+import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { SingleMwebDrawerContainer } from './style';
 
+const PoiHolidayBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "poiHolidayBanner" */
+			'Components/common/poiHolidayBanner'
+		),
+);
 const OhMwebTable = dynamic(
 	() => import('Components/mobile/operatingHoursTable/table'),
 	{
@@ -22,6 +32,8 @@ type TSingleOhTableProps = {
 	daySchedules: TOperatingDaySchedule[];
 	lang: string;
 	timezone: string;
+	holidays?: string[];
+	freeEntryDays?: string[];
 };
 
 const SingleOhTableMweb = ({
@@ -30,7 +42,18 @@ const SingleOhTableMweb = ({
 	daySchedules,
 	lang,
 	timezone,
+	holidays,
+	freeEntryDays,
 }: TSingleOhTableProps) => {
+	const validHolidays = useMemo(
+		() => getValidDates(holidays ?? []),
+		[holidays],
+	);
+	const validFreeEntryDays = useMemo(
+		() => getValidDates(freeEntryDays ?? []),
+		[freeEntryDays],
+	);
+
 	return (
 		<SingleMwebDrawerContainer>
 			<div className='drawer-header'>
@@ -46,12 +69,22 @@ const SingleOhTableMweb = ({
 				</button>
 			</div>
 
-			<OhMwebTable
-				operatingDaySchedules={daySchedules}
-				isActiveSchedule={true}
-				lang={lang}
-				timezone={timezone}
-			/>
+			<div className='oh-drawer-content'>
+				<OhMwebTable
+					operatingDaySchedules={daySchedules}
+					isActiveSchedule={true}
+					lang={lang}
+					timezone={timezone}
+				/>
+				<Conditional
+					if={!!validHolidays?.length || !!validFreeEntryDays?.length}
+				>
+					<PoiHolidayBanner
+						holidays={validHolidays || []}
+						freeEntryDays={validFreeEntryDays || []}
+					/>
+				</Conditional>
+			</div>
 		</SingleMwebDrawerContainer>
 	);
 };

@@ -2773,6 +2773,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
 	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Cierra el',
+	FREE_ENTRY_ON: 'Entrada gratuita el',
+	AND: 'y el',
+
 	FEEDBACK: {
 		MIN_CHARS: 'mínimo 30 caracteres',
 		DRAG_AND_DROP_MESSAGE:

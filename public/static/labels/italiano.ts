@@ -2750,6 +2750,12 @@ export const IT = {
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Chiuso il',
+	FREE_ENTRY_ON: 'Ingresso gratuito il',
+	AND: 'e',
+
 	FEEDBACK: {
 		MIN_CHARS: 'min. 30 caratteri',
 		DRAG_AND_DROP_MESSAGE:

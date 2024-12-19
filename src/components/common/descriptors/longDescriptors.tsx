@@ -7,9 +7,10 @@ import dayjs from 'dayjs';
 import Conditional from 'Components/common/conditional';
 import {
 	ProductDescriptor,
-	TComboDaySchedule,
-	TOperatingHoursTableInfo,
-	TProductDescriptor,
+	type TComboDaySchedule,
+	type TLongDescriptorData,
+	type TOperatingHoursTableInfo,
+	type TProductDescriptor,
 } from 'Components/common/descriptors/interface';
 import {
 	Descriptor,
@@ -40,10 +41,7 @@ import HotelPickup from 'Assets/svg/descriptors/hotelPickup';
 import InstantConfirmation from 'Assets/svg/descriptors/instantConfirmation';
 import MealsIncluded from 'Assets/svg/descriptors/mealsIncluded';
 import MobileTicket from 'Assets/svg/descriptors/mobileTicket';
-import {
-	OperatingHoursClosed,
-	OperatingHoursOpen,
-} from 'Assets/svg/descriptors/operatingHours';
+import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
 import Transfers from 'Assets/svg/descriptors/transfers';
 
 import { trackEvent } from 'Utils/analytics';
@@ -61,6 +59,8 @@ import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+
+import { getOperatingHoursDescriptorData } from './utils';
 
 const SingleOhTableMweb = dynamic(
 	() => import('Components/common/descriptors/singleOhTableMweb'),
@@ -109,7 +109,7 @@ type OperatingHoursInfo = {
 type TLongDescriptorsProps = {
 	product: Record<string, any>;
 	lang: string;
-	poiInfo: Record<string, any>;
+	poiInfo: TPoiData[];
 	excludedDescriptors?: ProductDescriptor[];
 };
 
@@ -158,7 +158,7 @@ const LongDescriptors = ({
 			? strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_DAYS
 			: strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS;
 
-	const LONG_DESCRIPTORS_MAP: Record<string, any> = {
+	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FREE_CANCELLATION: {
 			icon: <FreeCancellationSvg />,
 			background: colors.FADED_GREEN,
@@ -252,6 +252,20 @@ const LongDescriptors = ({
 		},
 	};
 
+	const holidaysByPoi = poiInfo.reduce((acc, poiData) => {
+		if (poiData.holidays) {
+			acc[poiData.name] = poiData.holidays;
+		}
+		return acc;
+	}, {} as Record<string, string[]>);
+
+	const freeEntryDaysByPoi = poiInfo.reduce((acc, poiData) => {
+		if (poiData.freeEntryDays) {
+			acc[poiData.name] = poiData.freeEntryDays;
+		}
+		return acc;
+	}, {} as Record<string, string[]>);
+
 	const getDescriptorsData = useCallback(() => {
 		const availableDescriptors = descriptors
 			.filter(
@@ -283,7 +297,8 @@ const LongDescriptors = ({
 			poiInfo?.length &&
 			poiInfo.some(
 				(poiData: TPoiData) => poiData.operatingSchedules?.length,
-			);
+			) &&
+			product.operatingScheduleInfo;
 
 		if (hasOperatingHours) {
 			availableDescriptors.push(ProductDescriptor.OPERATING_HOURS);
@@ -298,106 +313,6 @@ const LongDescriptors = ({
 			);
 
 			if (operatingHoursInfo.length > 1) {
-				const closedOperatingHours = operatingHoursInfo
-					.filter(({ isOpen }: { isOpen: boolean }) => !isOpen)
-					.sort((a: any, b: any) => {
-						if (
-							a.nextAvailableStartDate &&
-							b.nextAvailableStartDate
-						) {
-							return (
-								Date.parse(b.nextAvailableStartDate) -
-								Date.parse(a.nextAvailableStartDate)
-							);
-						} else if (a.nextAvailableStartDate) {
-							return -1;
-						} else if (b.nextAvailableStartDate) {
-							return 1;
-						} else if (
-							a.label !== strings.PPD_OPENS_TOMORROW &&
-							b.label === strings.PPD_OPENS_TOMORROW
-						) {
-							return -1;
-						} else if (
-							a.label === strings.PPD_OPENS_TOMORROW &&
-							b.label !== strings.PPD_OPENS_TOMORROW
-						) {
-							return 1;
-						} else {
-							return 0;
-						}
-					});
-
-				if (closedOperatingHours.length) {
-					const closedOperatingHoursInfo = closedOperatingHours[0];
-					let { label: closedLabel } = closedOperatingHoursInfo;
-
-					// Check the other POI if tomorrow is closed.
-					const currentPoiDay = dayjs().tz(experienceTimezone);
-					const tomorrowDayOfWeek = currentPoiDay
-						.add(1, 'day')
-						.locale('en')
-						.format('dddd')
-						.toUpperCase();
-
-					const hasClosedScheduleTomorrow = operatingHoursInfo.some(
-						({ operatingDaySchedules }) =>
-							operatingDaySchedules?.find(
-								({ closed, dayOfWeek }) =>
-									closed && dayOfWeek === tomorrowDayOfWeek,
-							),
-					);
-
-					if (hasClosedScheduleTomorrow) {
-						// Find the next available day schedule within the current week.
-						let daysUntilNextAvailableDay = 2; // Start 2 days from now (day after tomorrow).
-
-						while (daysUntilNextAvailableDay <= 7) {
-							const currentDayOfWeek = currentPoiDay.add(
-								daysUntilNextAvailableDay,
-								'day',
-							);
-
-							const hasClosedNextDaySchedule =
-								operatingHoursInfo.some(
-									({ operatingDaySchedules }) =>
-										operatingDaySchedules?.find(
-											({ closed, dayOfWeek }) =>
-												closed &&
-												dayOfWeek ===
-													currentDayOfWeek
-														.locale('en')
-														.format('dddd')
-														.toUpperCase(),
-										),
-								);
-
-							if (!hasClosedNextDaySchedule) {
-								closedLabel = strings.formatString(
-									strings.PPD_OPENS_ON,
-									currentDayOfWeek.format('dddd'),
-								);
-
-								break;
-							}
-
-							daysUntilNextAvailableDay += 1;
-						}
-					}
-
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = closedLabel;
-				} else {
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
-						<OperatingHoursOpen />
-					);
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
-						colors.FADED_GREEN;
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.labelColor =
-						colors.GREEN_3;
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label =
-						operatingHoursInfo[0].label;
-				}
-
 				const hasUnavailableSchedule = operatingHoursInfo.some(
 					({ label }) => label === strings.CLOSED,
 				);
@@ -406,7 +321,7 @@ const LongDescriptors = ({
 					setOperatingHoursTableInfo({
 						isCombo: true,
 						daySchedules: operatingHoursInfo.map(
-							({ poiName, operatingDaySchedules }: any) => ({
+							({ poiName, operatingDaySchedules }) => ({
 								poiName,
 								operatingDaySchedules,
 							}),
@@ -414,28 +329,22 @@ const LongDescriptors = ({
 					});
 				}
 			} else {
-				const { label, subtext, isOpen, operatingDaySchedules } =
-					operatingHoursInfo[0];
+				const { operatingDaySchedules } = operatingHoursInfo[0];
 
-				if (operatingDaySchedules)
-					setOperatingHoursTableInfo({
-						isCombo: false,
-						daySchedules: operatingDaySchedules,
-					});
-
-				if (isOpen) {
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.icon = (
-						<OperatingHoursOpen />
-					);
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.background =
-						colors.FADED_GREEN;
-					LONG_DESCRIPTORS_MAP.OPERATING_HOURS.labelColor =
-						colors.GREEN_3;
-				}
-
-				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.label = label;
-				LONG_DESCRIPTORS_MAP.OPERATING_HOURS.subtext = subtext;
+				setOperatingHoursTableInfo({
+					isCombo: false,
+					daySchedules: operatingDaySchedules,
+				});
 			}
+
+			const operatingHourDescriptorData = getOperatingHoursDescriptorData(
+				product.operatingScheduleInfo,
+			);
+
+			LONG_DESCRIPTORS_MAP.OPERATING_HOURS = {
+				...operatingHourDescriptorData,
+				action: showOperatingHours,
+			};
 		}
 
 		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
@@ -552,6 +461,8 @@ const LongDescriptors = ({
 								}
 								lang={lang}
 								timezone={experienceTimezone}
+								holidays={poiInfo[0].holidays}
+								freeEntryDays={poiInfo[0].freeEntryDays}
 							/>
 
 							<ComboOhTableMweb
@@ -561,6 +472,8 @@ const LongDescriptors = ({
 								closeCallback={handleClose}
 								lang={lang}
 								timezone={experienceTimezone}
+								holidays={holidaysByPoi}
+								freeEntryDays={freeEntryDaysByPoi}
 							/>
 						</RenderOneOf>
 					</PopUpSlide>
@@ -574,13 +487,15 @@ const LongDescriptors = ({
 								]}
 							>
 								<SingleOhTableDweb
-									poiName={poiInfo[0].name}
+									poiName={poiInfo?.[0]?.name}
 									closeCallback={handleClose}
 									daySchedules={
 										operatingHoursTableInfo.daySchedules as TOperatingDaySchedule[]
 									}
 									lang={lang}
 									timezone={experienceTimezone}
+									holidays={poiInfo?.[0]?.holidays}
+									freeEntryDays={poiInfo?.[0]?.freeEntryDays}
 								/>
 
 								<ComboOhTableDweb
@@ -590,6 +505,8 @@ const LongDescriptors = ({
 									closeCallback={handleClose}
 									lang={lang}
 									timezone={experienceTimezone}
+									holidays={holidaysByPoi}
+									freeEntryDays={freeEntryDaysByPoi}
 								/>
 							</RenderOneOf>
 						</Modal>

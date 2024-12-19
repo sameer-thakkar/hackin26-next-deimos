@@ -33,6 +33,8 @@ export type TPoiData = {
 	id: string;
 	name: string;
 	operatingSchedules: TOperatingHoursSchedule[];
+	holidays?: string[];
+	freeEntryDays?: string[];
 };
 export type TProps = {
 	data: TPoiData;

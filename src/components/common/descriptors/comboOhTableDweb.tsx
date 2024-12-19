@@ -1,19 +1,32 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 
 import { strings } from '@headout/aqua';
 
+import Conditional from 'Components/common/conditional';
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
 import OhDwebTable from 'Components/desktop/operatingHoursTable/table';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
+
+const PoiHolidayBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "poiHolidayBanner" */
+			'Components/common/poiHolidayBanner'
+		),
+);
 
 type TComboOhTableDwebProps = {
 	daySchedules: TComboDaySchedule[];
 	closeCallback: () => void;
 	lang: string;
 	timezone: string;
+	holidays?: Record<string, string[]>;
+	freeEntryDays?: Record<string, string[]>;
 };
 
 const ComboOhTableDweb = ({
@@ -21,9 +34,21 @@ const ComboOhTableDweb = ({
 	closeCallback,
 	lang,
 	timezone,
+	holidays = {},
+	freeEntryDays = {},
 }: TComboOhTableDwebProps) => {
-	const [currentOh, setCurrentOh] = useState<TComboDaySchedule>(
-		daySchedules[0],
+	const [selectedIndex, setSelectedIndex] = useState(0);
+	const currentOh = useMemo(
+		() => daySchedules[selectedIndex],
+		[selectedIndex, daySchedules],
+	);
+	const validHolidays = useMemo(
+		() => getValidDates(holidays[currentOh.poiName]),
+		[holidays, currentOh],
+	);
+	const validFreeEntryDays = useMemo(
+		() => getValidDates(freeEntryDays[currentOh.poiName]),
+		[freeEntryDays, currentOh],
 	);
 
 	return (
@@ -43,7 +68,7 @@ const ComboOhTableDweb = ({
 							'modal-tab-item': true,
 							selected: poiName === currentOh.poiName,
 						})}
-						onClick={() => setCurrentOh(daySchedules[index])}
+						onClick={() => setSelectedIndex(index)}
 					>
 						{poiName}
 					</button>
@@ -56,6 +81,14 @@ const ComboOhTableDweb = ({
 				lang={lang}
 				timezone={timezone}
 			/>
+			<Conditional
+				if={!!validHolidays?.length || !!validFreeEntryDays?.length}
+			>
+				<PoiHolidayBanner
+					holidays={validHolidays}
+					freeEntryDays={validFreeEntryDays}
+				/>
+			</Conditional>
 		</div>
 	);
 };

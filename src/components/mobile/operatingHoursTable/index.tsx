@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -6,11 +7,12 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
 import {
 	createDateRangeList,
 	TableOutline,
 } from 'Components/desktop/operatingHoursTable';
-import { DropdownOption } from 'Components/desktop/operatingHoursTable/dateSelectorDropdown';
+import type { DropdownOption } from 'Components/desktop/operatingHoursTable/dateSelectorDropdown';
 import type { TProps } from 'Components/desktop/operatingHoursTable/type';
 
 import { checkIfDateInBetweenDateRange } from 'Utils/dateUtils';
@@ -20,6 +22,14 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { DateSelectorDrawer } from './dateSelectorDrawer';
 import Table from './table';
+
+const PoiHolidayBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "poiHolidayBanner" */
+			'Components/common/poiHolidayBanner'
+		),
+);
 
 const TableHeadingContainer = styled.div`
 	padding: 0.75rem 1rem;
@@ -31,7 +41,7 @@ const TableHeading = styled.h4`
 `;
 
 const OperatingHoursTable = ({ data, lang }: TProps) => {
-	const { operatingSchedules, name } = data;
+	const { operatingSchedules, name, holidays, freeEntryDays } = data;
 	const [dateRangeIndex, setDateRangeIndex] = useState(0);
 
 	const handleDateRangeChange = (option: DropdownOption) => {
@@ -54,6 +64,15 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 	const hideDateRangeSelector =
 		dateRangeList?.length <= 1 && isCurrentSchedule;
 
+	const validHolidays = useMemo(
+		() => getValidDates(holidays ?? []),
+		[holidays],
+	);
+	const validFreeEntryDays = useMemo(
+		() => getValidDates(freeEntryDays ?? []),
+		[freeEntryDays],
+	);
+
 	return (
 		<TableOutline>
 			<TableHeadingContainer>
@@ -71,6 +90,14 @@ const OperatingHoursTable = ({ data, lang }: TProps) => {
 				isActiveSchedule={isCurrentSchedule}
 				lang={lang}
 			/>
+			<Conditional
+				if={!!validHolidays?.length || !!validFreeEntryDays?.length}
+			>
+				<PoiHolidayBanner
+					holidays={validHolidays || []}
+					freeEntryDays={validFreeEntryDays || []}
+				/>
+			</Conditional>
 		</TableOutline>
 	);
 };

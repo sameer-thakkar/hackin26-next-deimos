@@ -2794,6 +2794,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
+
+	// POI Holiday Banner
+	CLOSED_ON: 'Fermé le',
+	FREE_ENTRY_ON: 'Entrée gratuite le',
+	AND: 'et',
+
 	FEEDBACK: {
 		MIN_CHARS: '30 caractères min',
 		DRAG_AND_DROP_MESSAGE:

@@ -1,22 +1,35 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 
 import { strings } from '@headout/aqua';
 
+import Conditional from 'Components/common/conditional';
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import { ComboMwebDrawerContainer } from 'Components/common/descriptors/style';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
 import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { truncateWithEllipsis } from 'Utils/gen';
 
+const PoiHolidayBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "poiHolidayBanner" */
+			'Components/common/poiHolidayBanner'
+		),
+);
+
 type TComboOhTableMwebProps = {
 	daySchedules: TComboDaySchedule[];
 	closeCallback: () => void;
 	lang: string;
 	timezone: string;
+	holidays?: Record<string, string[]>;
+	freeEntryDays?: Record<string, string[]>;
 };
 
 const ComboOhTableMweb = ({
@@ -24,9 +37,21 @@ const ComboOhTableMweb = ({
 	closeCallback,
 	lang,
 	timezone,
+	holidays = {},
+	freeEntryDays = {},
 }: TComboOhTableMwebProps) => {
-	const [currentOh, setCurrentOh] = useState<TComboDaySchedule>(
-		daySchedules[0],
+	const [selectedIndex, setSelectedIndex] = useState(0);
+	const currentOh = useMemo(
+		() => daySchedules[selectedIndex],
+		[selectedIndex, daySchedules],
+	);
+	const validHolidays = useMemo(
+		() => getValidDates(holidays[currentOh.poiName]),
+		[holidays, currentOh],
+	);
+	const validFreeEntryDays = useMemo(
+		() => getValidDates(freeEntryDays[currentOh.poiName]),
+		[freeEntryDays, currentOh],
 	);
 
 	return (
@@ -51,7 +76,7 @@ const ComboOhTableMweb = ({
 							'drawer-tab-item': true,
 							selected: poiName === currentOh.poiName,
 						})}
-						onClick={() => setCurrentOh(daySchedules[index])}
+						onClick={() => setSelectedIndex(index)}
 					>
 						{truncateWithEllipsis({
 							text: poiName,
@@ -61,12 +86,24 @@ const ComboOhTableMweb = ({
 				))}
 			</div>
 
-			<OhMwebTable
-				operatingDaySchedules={currentOh.operatingDaySchedules}
-				isActiveSchedule
-				lang={lang}
-				timezone={timezone}
-			/>
+			<div className='oh-drawer-content'>
+				<OhMwebTable
+					operatingDaySchedules={currentOh.operatingDaySchedules}
+					isActiveSchedule
+					lang={lang}
+					timezone={timezone}
+				/>
+				<Conditional
+					if={!!validHolidays?.length || !!validFreeEntryDays?.length}
+				>
+					<div className='poi-holiday-banner-wrapper'>
+						<PoiHolidayBanner
+							holidays={validHolidays}
+							freeEntryDays={validFreeEntryDays}
+						/>
+					</div>
+				</Conditional>
+			</div>
 		</ComboMwebDrawerContainer>
 	);
 };
