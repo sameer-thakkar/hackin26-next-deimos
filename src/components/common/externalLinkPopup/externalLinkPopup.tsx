@@ -104,6 +104,10 @@ const ExternalLinkPopup = ({
 
 	useEffect(() => {
 		if (!href) return;
+		if (href.includes('cdn-imgix.headout.com')) {
+			setCanRenderPopup(true);
+			return;
+		}
 		(async () => {
 			try {
 				const response = await fetch(

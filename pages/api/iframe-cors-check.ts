@@ -10,10 +10,17 @@ export default async function handler(
 	if (!url) {
 		return res.status(400).json({ error: 'URL parameter is required' });
 	}
+
+	const controller = new AbortController();
+	const timeoutId = setTimeout(() => controller.abort(), 5000);
+
 	try {
 		const response = await fetch(url as string, {
 			method: 'HEAD',
+			signal: controller.signal,
 		});
+
+		clearTimeout(timeoutId);
 
 		if (!response.ok) {
 			return res.status(404).json({ error: 'URL not found' });
@@ -22,7 +29,15 @@ export default async function handler(
 		const headers = response.headers;
 		const canEmbed = checkIframeEmbedValid(headers, origin);
 		return res.status(200).json({ canEmbed });
-	} catch (error) {
+	} catch (error: any) {
+		clearTimeout(timeoutId);
+		if (error?.name === 'AbortError') {
+			return res.status(408).json({
+				error: `Request to ${url} timed out`,
+				canEmbed: false,
+			});
+		}
+
 		if (
 			error instanceof TypeError &&
 			error.message.toLowerCase().includes('failed to parse url')
