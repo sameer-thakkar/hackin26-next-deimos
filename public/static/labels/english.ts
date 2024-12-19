@@ -1684,7 +1684,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		It is prohibited to resell the ticket unless authorised.
 		Furthermore, unless otherwise agreed, the tickets must not be offered or used for any advertising or promotional purposes, i.e. lottery usage.
 		A ticket that does not have a Disneyland® Paris serial number will be invalid.
-		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2,875,978,999.40 - Licences L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695,696, 700, 702, 707, 712, 725, 730, 731 and 4484, L-D-2022-3405, 3420, 3421, 3422 and 3454.`,
+		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2,923,978,999.50 - Licences L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 and 4484, L-D-2022-3405, 3420, 3421, 3422 and 3454.`,
 	},
 
 	BROWSE_BY_THEMES: {
