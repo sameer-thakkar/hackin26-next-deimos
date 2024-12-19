@@ -904,6 +904,7 @@ class AppElements extends App<Props> {
 							</Conditional>
 
 							<HasOffers key='has-offers' />
+
 							<Conditional if={pageLoaded && !hideCommonFooter}>
 								<Conditional if={!hideWhyHeadoutStrip}>
 									<WhyHeadoutStrip key='whyHeadoutStrip' />

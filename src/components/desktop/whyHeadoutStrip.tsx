@@ -106,6 +106,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
 	});
+
 	const lang = useSelector(state => {
 		return getCurrentLanguageCode(state);
 	});
@@ -168,7 +169,6 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 			return false;
 		}
 		return (
-			host?.startsWith('book.') ||
 			!showWhyHeadoutBlock ||
 			doesCurrentRouteIncludeString('svg-tours', location) ||
 			doesCurrentRouteIncludeString('seatmap-tours', location) ||
