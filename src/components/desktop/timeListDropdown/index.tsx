@@ -218,7 +218,9 @@ const TimeListDropdown = ({
 								openCloseTime={selectedTimeSlot?.openCloseTime}
 							/>
 						) : (
-							strings.VP_TITLE_SELECT_TIME_SLOT
+							<div className='select-time-slot'>
+								{strings.VP_TITLE_SELECT_TIME_SLOT}
+							</div>
 						)}
 						<div className='core-arrow-wrapper'>
 							<Chevron orientation={isOpen ? 'up' : 'down'} />

@@ -1588,23 +1588,21 @@ export const PL = {
 	LTT: {
 		SELECT_TIME: 'Wybierz godzinę',
 		AVAILABLE_TIME: 'Dostępne godziny',
-
 		EXPERIENCE_AVAILABLE_ONLY_AT:
 			'Ta aktywność jest dostępna tylko o poniższej godzinie',
-
-		TWO_PART_SHOW: 'Two-part show',
-		INTERVAL: 'Interval',
-		EDIT: 'Edit',
-		CLEAR_ALL: 'Clear all',
-		SELECTION_CLEARED: 'Selection cleared',
-		UNDO: 'Undo',
-		TOTAL: 'Total',
-		VIEW_SELECTED_SEATS: 'View selected seats',
-		BACK_TO_SEATMAP: 'Back to the seatmap',
+		TWO_PART_SHOW: 'Spektakl w dwóch częściach',
+		INTERVAL: 'przerwa',
+		EDIT: 'Edytuj',
+		CLEAR_ALL: 'Wyczyść wszystko',
+		SELECTION_CLEARED: 'Usunięto wybór',
+		UNDO: 'Cofnij',
+		TOTAL: 'Łącznie',
+		VIEW_SELECTED_SEATS: 'Zobacz wybrane miejsca',
+		BACK_TO_SEATMAP: 'Wróć do układu siedzeń',
 
 		SEATS_SELECTED: {
-			SINGLE: '{0} seat selected',
-			PLURAL: '{0} seats selected',
+			SINGLE: 'Wybrano {0} miejsce',
+			PLURAL: 'Wybrane miejsca: {0}',
 		},
 	},
 

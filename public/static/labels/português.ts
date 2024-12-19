@@ -310,7 +310,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	// selectScreen.jsx
 	VP_TITLE_DATE: 'Data da experiência',
 
-	VP_TITLE_SELECT_DATE: 'Selecione uma data',
+	VP_TITLE_SELECT_DATE: 'Escolha uma data',
 	VP_TITLE_TIME: 'Horário de início',
 	VP_TITLE_SHOWTIME: 'Selecione um horário',
 	VP_TITLE_SELECT_TIME: 'Selecione um horário de início',
@@ -318,7 +318,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	VP_TITLE_SELECT_TIME_SLOT: 'Selecione um horário de início',
 	VP_TITLE_TWO_PART_TIME_SLOT: 'Espetáculo em duas partes',
 
-	VP_TITLE_SELECT_PREFERENCE: 'Selecione uma opção',
+	VP_TITLE_SELECT_PREFERENCE: 'O que você prefere?',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: ' h',
@@ -1674,7 +1674,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	ITINERARY_ID: 'Número do itinerário',
 	SELECT_TICKET_TYPE: 'Selecione o tipo de ingresso',
 	SELECT_PREFERRED_DATE: 'Selecione a data de sua preferência',
-	SELECT_PREFERRED_TIME: 'Selecione o horário de sua preferência',
+	SELECT_PREFERRED_TIME: 'Escolha um horário',
 	SELECT_PREFERRED_LANGUAGE: 'Escolha o idioma',
 	CHOOSE_LANGUAGE: 'Escolher idioma',
 	WHEN_DO_YOU_WANT_TO_GO: 'Quando você deseja ir?',

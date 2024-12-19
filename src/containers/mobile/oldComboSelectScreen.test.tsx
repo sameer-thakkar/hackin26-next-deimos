@@ -48,9 +48,7 @@ describe('mWeb >> Combo Select screen', () => {
 				'Skip-the-Line Tickets to Alcázar of Seville: Fast track Access',
 			),
 		);
-		expect(
-			screen.getByText('Select your preferred time'),
-		).toBeInTheDocument();
+		expect(screen.getByText('Pick a time')).toBeInTheDocument();
 
 		await userEvent.click(screen.getByText('Next'));
 

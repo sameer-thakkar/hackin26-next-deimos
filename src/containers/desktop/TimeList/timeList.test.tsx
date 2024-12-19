@@ -36,9 +36,7 @@ describe('TimeList', () => {
 				},
 			},
 		);
-		expect(
-			screen.queryByText('Select your preferred time'),
-		).toBeInTheDocument();
+		expect(screen.queryByText('Pick a time')).toBeInTheDocument();
 		expect(screen.queryByText('9:30 AM')).toBeInTheDocument();
 		expect(screen.queryByText('12:00 PM')).not.toBeInTheDocument();
 		expect(screen.queryByText('SEK 1,055.36')).toBeInTheDocument();
@@ -135,9 +133,7 @@ describe('TimeList', () => {
 				},
 			},
 		);
-		expect(
-			screen.queryByText('Select your preferred time'),
-		).not.toBeInTheDocument();
+		expect(screen.queryByText('Pick a time')).not.toBeInTheDocument();
 		expect(
 			screen.queryByText(
 				'This experience is available only at this time',

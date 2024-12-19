@@ -322,7 +322,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	VP_TITLE_SELECT_DATE: 'Selecciona una fecha',
 	VP_TITLE_TIME: 'Hora de inicio',
 	VP_TITLE_SHOWTIME: 'Selecciona una función',
-	VP_TITLE_SELECT_PREFERENCE: 'Selecciona la opción deseada',
+	VP_TITLE_SELECT_PREFERENCE: 'Selecciona una opción',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: 'h',
@@ -1721,7 +1721,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SELECT_TICKET_TYPE: 'Selecciona el tipo de entrada',
 	ITINERARY_ID: 'Número de itinerario',
 	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
-	SELECT_PREFERRED_TIME: 'Elige una hora de visita',
+	SELECT_PREFERRED_TIME: 'Selecciona una hora',
 	SELECT_PREFERRED_LANGUAGE: 'Selecciona el idioma',
 	CHOOSE_LANGUAGE: 'Elegir idioma',
 	SELECT_TIME: 'Selecciona una hora de inicio',

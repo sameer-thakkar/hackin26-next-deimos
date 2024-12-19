@@ -13,6 +13,10 @@ export const StyledPlaceholder = styled.div`
 	width: 100%;
 	padding: 0px 1rem 0px 0.5rem;
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+
+	.select-time-slot {
+		padding-left: 0.5rem;
+	}
 `;
 
 export const TimeSelectionWrapper = styled.div<{

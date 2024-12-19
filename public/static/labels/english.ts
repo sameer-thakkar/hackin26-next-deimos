@@ -226,7 +226,7 @@ export const EN = {
 	VP_TITLE_TIME: 'Your starting time',
 	VP_TITLE_SHOWTIME: 'Select a Showtime',
 	VP_TITLE_SELECT_TIME_SLOT: 'Select a time slot',
-	VP_TITLE_SELECT_PREFERENCE: 'Select your preference',
+	VP_TITLE_SELECT_PREFERENCE: 'What do you prefer?',
 	VP_DATE_CHANGED: 'Selected date has been changed to',
 
 	BOOKING_PAGE_TIME: {
@@ -1269,7 +1269,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TODAY: 'Today',
 	TOMORROW: 'Tomorrow',
 	SELECT_PREFERRED_DATE: 'Select your preferred date',
-	SELECT_PREFERRED_TIME: 'Select your preferred time',
+	SELECT_PREFERRED_TIME: 'Pick a time',
 	SELECT_PREFERRED_LANGUAGE: 'Select your language',
 	CHOOSE_LANGUAGE: 'Choose language',
 	CHOOSE_OPTION: 'Choose an option',

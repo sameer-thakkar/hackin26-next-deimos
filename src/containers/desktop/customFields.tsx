@@ -1054,7 +1054,7 @@ class CustomFields extends React.Component<any, any> {
 							{strings.USER_FIELDS.SUB_HEADING_REMAINING}
 						</SubHeading>
 					</HeadingBlock>
-					<HeadingBlock $addExtraMargin>
+					<HeadingBlock $addExtraMargin={addExtraMargin}>
 						<TextBlock
 							as='h2'
 							className='block'

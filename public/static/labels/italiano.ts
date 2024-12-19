@@ -329,7 +329,7 @@ export const IT = {
 	VP_TITLE_TIME: 'Orario di inizio',
 	VP_TITLE_SHOWTIME: 'Seleziona un orario',
 	VP_TITLE_SELECT_TIME_SLOT: 'Seleziona una fascia oraria',
-	VP_TITLE_SELECT_PREFERENCE: "Seleziona l'opzione che preferisci",
+	VP_TITLE_SELECT_PREFERENCE: 'Cosa preferisci?',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: ' ora',
@@ -1726,7 +1726,7 @@ export const IT = {
 	SELECT_TICKET_TYPE: 'Seleziona il tuo tipo di biglietto',
 	ITINERARY_ID: 'Codice itinerario',
 	SELECT_PREFERRED_DATE: 'Seleziona la data preferita',
-	SELECT_PREFERRED_TIME: "Seleziona l'orario preferito",
+	SELECT_PREFERRED_TIME: 'Scegli un orario',
 	SELECT_PREFERRED_LANGUAGE: 'Seleziona la tua lingua',
 	CHOOSE_LANGUAGE: 'Seleziona la lingua',
 	SINGLE_TIME: 'Orario',

@@ -331,7 +331,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	VP_TITLE_TIME: 'Votre horaire de début',
 	VP_TITLE_SHOWTIME: 'Sélectionnez un horaire de spectacle',
 	VP_TITLE_SELECT_TIME_SLOT: 'Sélectionner un créneau horaire',
-	VP_TITLE_SELECT_PREFERENCE: 'Indiquez votre préférence',
+	VP_TITLE_SELECT_PREFERENCE: 'Que préférez-vous ?',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: ' h',
@@ -1733,7 +1733,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SELECT_TICKET_TYPE: 'Sélectionner le type de billet',
 	ITINERARY_ID: "Numéro de l'itinéraire",
 	SELECT_PREFERRED_DATE: 'Sélectionnez votre date préférée',
-	SELECT_PREFERRED_TIME: 'Sélectionnez votre heure préférée',
+	SELECT_PREFERRED_TIME: 'Choisissez votre créneau horaire',
 	SELECT_PREFERRED_LANGUAGE: 'Sélectionnez votre langue',
 	CHOOSE_LANGUAGE: 'Choisissez une langue',
 	SINGLE_TIME: 'Horaires',

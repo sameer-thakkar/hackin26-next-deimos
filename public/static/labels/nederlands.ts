@@ -259,7 +259,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	VP_TITLE_TIME: 'Je aanvangstijd',
 	VP_TITLE_SHOWTIME: 'Kies een aanvangstijd voor de show',
 	VP_TITLE_SELECT_TIME_SLOT: 'Kies een tijdslot',
-	VP_TITLE_SELECT_PREFERENCE: 'Selecteer je voorkeur',
+	VP_TITLE_SELECT_PREFERENCE: 'Voor welke ervaring?',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: 'uur',
@@ -1273,7 +1273,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SELECT_TICKET_TYPE: 'Selecteer je type ticket',
 	ITINERARY_ID: 'Code reisroute',
 	SELECT_PREFERRED_DATE: 'Kies je gewenste datum',
-	SELECT_PREFERRED_TIME: 'Kies je gewenste tijd',
+	SELECT_PREFERRED_TIME: 'Op welk tijdstip?',
 	SELECT_PREFERRED_LANGUAGE: 'Kies je taal',
 	CHOOSE_LANGUAGE: 'Kies een taal',
 	SINGLE_TIME: 'Tijd',

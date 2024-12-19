@@ -255,11 +255,11 @@ export const DE = {
 	// selectScreen.jsx
 	VP_TITLE_DATE: 'Datum des Erlebnisses',
 
-	VP_TITLE_SELECT_DATE: 'Wählen Sie ein Datum',
+	VP_TITLE_SELECT_DATE: 'Wählen Sie ein Datum aus',
 	VP_TITLE_TIME: 'Beginn Ihres Erlebnisses',
 	VP_TITLE_SHOWTIME: 'Wählen Sie den Vorstellungsbeginn aus',
 	VP_TITLE_SELECT_TIME_SLOT: 'Zeitfenster auswählen',
-	VP_TITLE_SELECT_PREFERENCE: 'Wählen Sie die gewünschte Ticketvariante aus',
+	VP_TITLE_SELECT_PREFERENCE: 'Welches Erlebnis darf es sein?',
 
 	BOOKING_PAGE_TIME: {
 		HOUR: ' Std.',
@@ -1636,7 +1636,7 @@ export const DE = {
 	SELECT_TICKET_TYPE: 'Wählen Sie die Ticketvariante aus',
 	ITINERARY_ID: 'Reiseroutennummer',
 	SELECT_PREFERRED_DATE: 'Wunschdatum wählen',
-	SELECT_PREFERRED_TIME: 'Wunschzeit wählen',
+	SELECT_PREFERRED_TIME: 'Zu welcher Uhrzeit?',
 	SELECT_PREFERRED_LANGUAGE: 'Wählen Sie Ihre Sprache aus',
 	CHOOSE_LANGUAGE: 'Sprache wählen',
 	SINGLE_TIME: 'Uhrzeit',

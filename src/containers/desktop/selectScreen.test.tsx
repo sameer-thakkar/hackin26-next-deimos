@@ -55,7 +55,7 @@ describe('Desktop >> SelectScreen', () => {
 		expect(helpLink).toHaveAttribute('href', '/help');
 
 		expect(screen.getByText('More dates')).toBeInTheDocument();
-		expect(screen.getByText('Select your preference')).toBeInTheDocument();
+		expect(screen.getByText('What do you prefer?')).toBeInTheDocument();
 	});
 
 	/* it('should render the live inventory modal successfully', async () => {
