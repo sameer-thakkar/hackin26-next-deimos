@@ -1,6 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
-import React from 'react';
 import classNames from 'classnames';
+
+import { Text } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -8,9 +10,10 @@ import { LineDivider } from 'Components/common/vouchers/commonStyles';
 
 import { strings } from 'Constants/strings';
 
+import Image from '../image';
 import { ETourType } from '../vouchers/voucher/interface';
 
-import { TicketContainer } from './style';
+import { protectedTicketTextOverlayStyle, TicketContainer } from './style';
 
 interface ITicketSection {
 	ticketType: {
@@ -24,6 +27,8 @@ interface ITicketSection {
 	isDisneyVoucher: boolean;
 	tourType?: ETourType;
 	isChristmasRockettesVoucher?: boolean;
+	hideProtectedTicket?: boolean;
+	hideUntilProtectedTicket?: string;
 }
 
 export default function TicketSection({
@@ -33,10 +38,67 @@ export default function TicketSection({
 	isDisneyVoucher,
 	tourType,
 	isChristmasRockettesVoucher,
+	hideProtectedTicket,
+	hideUntilProtectedTicket,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	const isQRSectionVisible = qr?.length >= 1;
 	const isBarcodeSectionVisible = barcode?.length >= 1;
+
+	if (hideProtectedTicket) {
+		return (
+			<TicketContainer>
+				<div
+					className={cx(
+						css({
+							'& .grid-element': {
+								position: 'relative',
+							},
+						}),
+					)}
+				>
+					<Text
+						className={css({
+							textStyle: 'Semantics/Para/Regular',
+							marginBottom: 'space.16',
+
+							'@media (min-width: 768px)': {
+								marginBottom: 'space.24',
+							},
+						})}
+					>
+						{strings.FLEXIBLE_CANCELLATION.TICKETS_CONFIRMED}
+					</Text>
+
+					<div className='grid-element' key={`qr`}>
+						<div className={protectedTicketTextOverlayStyle}>
+							Protected until {hideUntilProtectedTicket}
+						</div>
+						<div
+							className={cx(
+								'qr-container',
+								css({
+									'& img': {
+										width: '8rem!',
+										height: '8rem',
+									},
+								}),
+							)}
+						>
+							<Image
+								width={128}
+								height={128}
+								src={
+									'https://cdn-imgix.headout.com/assets/images/qr-codes/blurred-qr.png'
+								}
+								alt='qrCode'
+							/>
+						</div>
+					</div>
+				</div>
+			</TicketContainer>
+		);
+	}
 
 	return (
 		<TicketContainer>

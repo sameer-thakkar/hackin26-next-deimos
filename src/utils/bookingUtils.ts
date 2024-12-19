@@ -8,6 +8,8 @@ import type { Booking, BookingDetailsPayload } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';
 
+import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
+
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	getFirstAvailableTimeAcrossTours,
@@ -763,6 +765,7 @@ export const getBookingDetails = ({
 	reserveSessionId,
 	breakup,
 	isExternalSeatmap = false,
+	insuranceConfigs,
 }: {
 	pricing: Pricing;
 	booking: Booking;
@@ -770,6 +773,7 @@ export const getBookingDetails = ({
 	reserveSessionId?: string;
 	breakup: BreakupResponse;
 	isExternalSeatmap?: boolean;
+	insuranceConfigs: TInsuranceConfig[];
 }) => {
 	const {
 		id,
@@ -781,6 +785,7 @@ export const getBookingDetails = ({
 		seatMapInfo,
 		itineraryComment,
 		airportTransfers,
+		flexiCancellationOptIn,
 	} = booking;
 
 	const priceProfile = getPriceProfile(pricing, booking);
@@ -804,6 +809,16 @@ export const getBookingDetails = ({
 	const airportTransferQuoteId = airportTransfers?.quoteId;
 
 	const newReserveSessionId = getBookingReserveSessionId(booking, id);
+
+	const selectedVendorId = getSelectedInventory(pricing, booking)?.vendorId;
+
+	const insuranceConfig = flexiCancellationOptIn
+		? insuranceConfigs?.find(
+				insuranceConfig =>
+					insuranceConfig.vendorId === selectedVendorId &&
+					insuranceConfig.tourId === selectedTourId,
+		  )
+		: null;
 
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
@@ -829,6 +844,14 @@ export const getBookingDetails = ({
 		...(newReserveSessionId && {
 			reserveSessionId: newReserveSessionId,
 		}),
+		...(insuranceConfig
+			? {
+					insuranceAddon: {
+						insuranceConfigProductType:
+							insuranceConfig?.productType,
+					},
+			  }
+			: {}),
 	};
 };
 
@@ -858,6 +881,8 @@ export const getBreakupRequest = ({
 	breakup,
 	id: baseProductId,
 	fetchBreakupForAllBookings,
+	insuranceConfigs,
+	flexiCancellationOptInOverride = false,
 }: {
 	productIdPricingMap: {
 		[productId: number]: Pricing;
@@ -871,6 +896,8 @@ export const getBreakupRequest = ({
 	fetchBreakupForAllBookings?: boolean;
 	breakup: BreakupResponse;
 	id: number;
+	insuranceConfigs: TInsuranceConfig[];
+	flexiCancellationOptInOverride?: boolean;
 }) => {
 	const allBookings = fetchBreakupForAllBookings
 		? sortCartBookingsArray({
@@ -892,6 +919,7 @@ export const getBreakupRequest = ({
 			language: clientLanguage,
 			selectedVariantId,
 			airportTransfers,
+			flexiCancellationOptIn,
 		} = booking;
 
 		const pricing = productIdPricingMap[id];
@@ -915,6 +943,20 @@ export const getBreakupRequest = ({
 
 		const billableValue = breakup?.billablePrice?.value;
 
+		const selectedVendorId = getSelectedInventory(
+			pricing,
+			booking,
+		)?.vendorId;
+
+		const insuranceConfig =
+			flexiCancellationOptIn || flexiCancellationOptInOverride
+				? insuranceConfigs?.find(
+						insuranceConfig =>
+							insuranceConfig.vendorId === selectedVendorId &&
+							insuranceConfig.tourId === selectedTourId,
+				  )
+				: null;
+
 		const bookingDetails = {
 			comment: `${getSmartLookUrl() || ''} | ${
 				getClarityUrl() ?? ''
@@ -930,6 +972,14 @@ export const getBreakupRequest = ({
 			billableValue,
 			itineraryComment,
 			clientTimezone,
+			...(insuranceConfig
+				? {
+						insuranceAddon: {
+							insuranceConfigProductType:
+								insuranceConfig?.productType,
+						},
+				  }
+				: {}),
 		} as BookingDetailsPayload;
 
 		const reserveSessionId = getBookingReserveSessionId(
@@ -1229,6 +1279,7 @@ export const getVariantBookingRequest = ({
 					comment,
 					applyingPromo: true,
 					isExternalSeatmap,
+					insuranceConfigs: product?.insuranceConfigs ?? [],
 				};
 				if (isReservationFlow(product)) {
 					const { selectedVariantId } = booking;

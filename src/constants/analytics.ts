@@ -200,6 +200,7 @@ export const ANALYTICS_PROPERTIES = {
 	PRICE: 'Price',
 	LINK_TYPE: 'Link Type',
 	IS_SESSION_RECORDED: 'Is Session Recorded',
+	FLEXIBLE_CANCELLATION: 'Flexible Cancellation',
 	SCARCITY_BOOSTER_TYPE: 'Scarcity Booster Type',
 	TICKETS_LEFT_BOOSTER_TOURS: 'Tickets Left Booster Tours',
 	SCARCITY_BOOSTER_TOURS: 'Scarcity Booster Tours',

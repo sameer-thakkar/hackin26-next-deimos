@@ -2789,6 +2789,31 @@ export const IT = {
 			X_TICKETS_LEFT: '{0} biglietti rimasti',
 		},
 	},
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Cancellazione flessibile',
+		DESCRIPTOR_SUBTEXT:
+			'Se cancelli la tua esperienza con {0} ore di anticipo, riceverai un rimborso completo (al netto di una piccola commissione).',
+		KNOW_MORE: 'Scopri di più',
+		FULL_REFUND: 'Rimborso completo',
+		INSTANT: 'Operazione immediata',
+		NO_QUESTIONS: 'Nessuna domanda',
+		TNC: 'Termini e condizioni',
+		ELIGIBILITY:
+			'Idoneità: la cancellazione flessibile deve essere selezionata e acquistata al momento della prenotazione.',
+		CANCELLATION_DEADLINE:
+			"Termine di cancellazione: la prenotazione può essere cancellata fino a 24 ore prima dell'inizio dell'esperienza.",
+		REFUND_AMOUNT:
+			"Importo del rimborso: riceverai un rimborso dell'importo della prenotazione originariamente pagato (meno la tassa di protezione per la cancellazione).",
+		NON_TRANSFERABLE:
+			'Non trasferibile: vale solo per questa prenotazione.',
+		GUIDELINES:
+			"Linee guida: il piano si annulla se l'ospite riscatta o utilizza una parte del biglietto prima della cancellazione. In questi casi si applicano le politiche di cancellazione standard e non è previsto alcun rimborso aggiuntivo.",
+		FLEXI_CANCEL_AT: 'Cancellazione flessibile a soli {0}',
+		INSTANT_REFUND:
+			"Rimborso completo immediato se cancelli {0} ore prima dell'inizio dell'esperienza.",
+		FLEXIBLE_CANCELLATION_FEE:
+			'Commissione per la cancellazione flessibile',
+	},
 	CHOOSE_OPTION: "Scegli un'opzione",
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Recensioni vere di esperienze reali vissute da esploratori come te.',

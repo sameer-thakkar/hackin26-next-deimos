@@ -621,3 +621,15 @@ export const transferCartSelections = (
 		type: ActionTypes.TRANSFER_CART_SELECTION_TO_BOOKINGS,
 	};
 };
+
+export const setBookingFlexiCancellationOptIn = ({
+	id,
+	optIn,
+}: {
+	id: string;
+	optIn: boolean;
+}) => ({
+	id: String(id),
+	optIn,
+	type: ActionTypes.SET_BOOKING_FLEXI_CANCELLATION_OPT_IN,
+});

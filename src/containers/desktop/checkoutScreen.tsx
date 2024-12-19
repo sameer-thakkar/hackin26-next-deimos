@@ -25,6 +25,7 @@ import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import GroupSelection from 'Components/common/groupSelection';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -1302,6 +1303,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				{this.renderUserCountSelection(childrenProps)}
 				{this.renderUserInfoSection(childrenProps)}
 				{this.renderPromoCodeSection()}
+
+				<FlexibleCancellationToggle />
 				{this.renderPaymentSection()}
 				{/* @ts-expect-error TS(2554): Expected 0 arguments, but got 1. */}
 				{this.renderFootnote(childrenProps)}

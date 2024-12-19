@@ -1,4 +1,4 @@
-import { BreakupResponse } from 'src/types/breakup';
+import type { BreakupResponse } from 'src/types/breakup';
 
 import { FEE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -385,6 +385,8 @@ export const getPricesBreakupBySeatId = (breakup: any) => {
 export const getFeeLabel = (feeType: string) => {
 	const feeString = feeType.toLowerCase();
 	switch (feeString) {
+		case FEE_LABELS.CANCELLATION_INSURANCE:
+			return strings.FLEXIBLE_CANCELLATION.FLEXIBLE_CANCELLATION_FEE;
 		case FEE_LABELS.CANCELLATION_INSURANCE_FEE:
 			return strings.FEE_TYPES.CANCELLATION_INSURANCE_FEE;
 		case FEE_LABELS.CONVENIENCE_FEE:

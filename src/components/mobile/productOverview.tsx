@@ -1,4 +1,5 @@
-import React, { FC } from 'react';
+import type { FC } from 'react';
+import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -22,9 +23,15 @@ type Props = {
 	cookies?: any;
 	lang: string;
 	poiInfo?: any;
+	cancellationInsuranceABTestingVariant?: string | null;
 };
 
-const ProductOverview: FC<Props> = ({ product, lang, poiInfo }) => {
+const ProductOverview: FC<Props> = ({
+	product,
+	lang,
+	poiInfo,
+	cancellationInsuranceABTestingVariant,
+}) => {
 	return (
 		<Wrapper>
 			<Conditional if={isTourGroupOpenDated(product)}>
@@ -41,6 +48,9 @@ const ProductOverview: FC<Props> = ({ product, lang, poiInfo }) => {
 					ProductDescriptor.TRANSFERS,
 					ProductDescriptor.HOTEL_PICKUP,
 				]}
+				cancellationInsuranceABTestingVariant={
+					cancellationInsuranceABTestingVariant ?? null
+				}
 			/>
 		</Wrapper>
 	);

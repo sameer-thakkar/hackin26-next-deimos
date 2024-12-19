@@ -114,6 +114,8 @@ class ProductPageElements extends ProductPageBase {
 				: ANALYTICS_FLOW_TYPE.OPEN_DATED_NO_VARIANT;
 		}
 
+		const isFlexibleCancellationProduct = product.insuranceConfigs?.length;
+
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,
 			...getExperiencePageEventCommonProperties(product, currentCityCode),
@@ -124,6 +126,8 @@ class ProductPageElements extends ProductPageBase {
 				query?.clusterId !== undefined && {
 					'Cluster ID': query.clusterId,
 				}),
+			[ANALYTICS_PROPERTIES.FLEXIBLE_CANCELLATION]:
+				isFlexibleCancellationProduct ? 'True' : 'False',
 		});
 
 		const {

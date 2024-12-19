@@ -418,6 +418,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 					: 'Pax Booster';
 		}
 
+		const isFlexibleCancellationProduct =
+			!!product?.insuranceConfigs?.length;
+
 		trackEvent({
 			eventName: 'Confirm & Pay Clicked',
 			'User Subscribed': userSubscribed,
@@ -432,6 +435,13 @@ export class ProductMainCheckout extends Component<Props, State> {
 				paymentMethodInfo?.paymentGateway,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
 			...scarcityBoostersProperties,
+
+			...(isFlexibleCancellationProduct
+				? {
+						[ANALYTICS_PROPERTIES.FLEXIBLE_CANCELLATION]:
+							booking.flexiCancellationOptIn ? 'True' : 'False',
+				  }
+				: {}),
 		});
 	};
 
@@ -832,6 +842,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
 			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxTypeCount,
+			[ANALYTICS_PROPERTIES.FLEXIBLE_CANCELLATION]: product
+				?.insuranceConfigs?.length
+				? 'True'
+				: 'False',
 			...((currentTimeslotHasLikelyToSellOutBooster ||
 				shouldShowTicketsRemainingBooster) &&
 				scarcityBoostersProperties),

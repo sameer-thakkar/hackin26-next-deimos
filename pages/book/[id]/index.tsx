@@ -409,6 +409,14 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		hsid = Cookies.get(COOKIE.SANDBOX_ID) ?? HSID_DEFAULT_VALUE;
 	}
 
+	if (query.cancellationInsuranceVariant) {
+		cookie.set(
+			ctx,
+			'cancellationInsuranceVariantFromMB',
+			query.cancellationInsuranceVariant,
+		);
+	}
+
 	const shouldFetchLiveInventory = validateLiveInventoryFromCache(
 		cookies,
 		`${id}`,

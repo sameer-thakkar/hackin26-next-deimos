@@ -2671,6 +2671,30 @@ export const DE = {
 			X_TICKETS_LEFT: '{0} Tickets übrig',
 		},
 	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Flexible Stornierung',
+		DESCRIPTOR_SUBTEXT:
+			'Gegen eine geringe Gebühr können Sie die Buchung bis zu {0} Stunden vor Beginn des Erlebnisses stornieren und eine volle Rückerstattung erhalten.',
+		KNOW_MORE: 'Weitere Infos',
+		FULL_REFUND: 'Volle Rückerstattung',
+		INSTANT: 'Sofort',
+		NO_QUESTIONS: 'Bedingungslos',
+		TNC: 'Nutzungshinweise',
+		ELIGIBILITY:
+			'Berechtigung: Bei der Buchung muss die Flexible Stornierung ausgewählt und erworben werden.',
+		CANCELLATION_DEADLINE:
+			'Stornierungsfrist: Die Buchung kann bis zu 24 Stunden vor Beginn des Erlebnisses storniert werden.',
+		REFUND_AMOUNT:
+			'Erstattung: Es wird der gezahlte Buchungsbetrag (abzüglich der Gebühr für die Flexible Stornierung) erstattet.',
+		NON_TRANSFERABLE: 'Nicht übertragbar: Nur für diese Buchung gültig.',
+		GUIDELINES:
+			'Richtlinien: Die Flexible Stornierung wird ungültig, wenn das Ticket vor der Stornierung ganz oder teilweise eingelöst bzw. verwendet wird. In solchen Fällen gelten die allgemeinen Stornierungsbedingungen und es wird keine zusätzliche Rückerstattung gewährt.',
+		FLEXI_CANCEL_AT: 'Flexible Stornierung für nur {0}',
+		INSTANT_REFUND:
+			'Volle Rückerstattung bei Stornierung bis zu {0} Stunden vor Erlebnisbeginn.',
+		FLEXIBLE_CANCELLATION_FEE: 'Flexible Stornierungsgebühr',
+	},
 	CHOOSE_OPTION: 'Option wählen',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Echte Bewertungen, denen Entdecker auf der ganzen Welt vertrauen.',

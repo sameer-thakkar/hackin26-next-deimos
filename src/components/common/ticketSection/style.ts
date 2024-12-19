@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -209,3 +210,17 @@ export const TicketContainer = styled.div`
 		}
 	}
 `;
+
+export const protectedTicketTextOverlayStyle = css({
+	backgroundColor: 'semantic.surface.dark.black',
+	paddingY: 'space.12',
+	paddingX: 'space.24',
+	textStyle: 'Semantics/Subheading/Small',
+	borderRadius: 'radius.8',
+	color: 'white',
+	width: 'max-content',
+	position: 'absolute',
+	top: '50%',
+	left: '50%',
+	transform: 'translate(-50%, -50%)',
+});

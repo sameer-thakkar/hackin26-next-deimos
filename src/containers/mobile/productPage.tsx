@@ -47,6 +47,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import {
 	createSanitisedIdentifer,
 	getAccordionIndex,
@@ -97,6 +98,7 @@ import {
 	QUERY_PARAM,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -583,6 +585,7 @@ class ProductPageElements extends ProductPageBase {
 	lastScrollY = 0;
 	isScrollingDown = true;
 	floatingSectionNavigatorObserver: IntersectionObserver | null = null;
+	cancellationInsuranceABTestingVariant = null;
 
 	state = {
 		overlayVisible: false,
@@ -614,6 +617,17 @@ class ProductPageElements extends ProductPageBase {
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
 		fetchReviews({ tgId: id as string, lang, limit: 500 });
+
+		const hasFlexibleCancellation = product?.insuranceConfigs?.[0];
+		const hasFreeCancellation = product?.cancellationPolicyV2?.cancellable;
+
+		if (hasFlexibleCancellation && !hasFreeCancellation) {
+			this.cancellationInsuranceABTestingVariant = getABTestingVariant(
+				EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
+				// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
+				this.props.cookies,
+			);
+		}
 
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
@@ -1296,6 +1310,9 @@ class ProductPageElements extends ProductPageBase {
 						cookies={cookies}
 						poiInfo={poiInfo}
 						lang={isSwitchedToOriginalLang ? 'en' : lang}
+						cancellationInsuranceABTestingVariant={
+							this.cancellationInsuranceABTestingVariant
+						}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

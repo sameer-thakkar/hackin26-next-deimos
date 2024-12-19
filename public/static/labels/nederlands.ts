@@ -2204,6 +2204,31 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			X_TICKETS_LEFT: '{0} tickets beschikbaar',
 		},
 	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Flexibele annulering',
+		DESCRIPTOR_SUBTEXT:
+			'Je krijgt het volledige bedrag terug, tegen een kleine vergoeding, als je je belevenis {0} uur van tevoren annuleert.',
+		KNOW_MORE: 'Meer informatie',
+		FULL_REFUND: 'Volledige terugbetaling',
+		INSTANT: 'Onmiddellijk',
+		NO_QUESTIONS: 'Geen vragen',
+		TNC: 'Gebruiksvoorwaarden',
+		ELIGIBILITY:
+			'Voorwaarden: het flexibele annuleringsprogramma moet worden geselecteerd en gekocht op het moment van boeken.',
+		CANCELLATION_DEADLINE:
+			'Annuleringsperiode: boekingen kunnen tot 24 uur voor aanvang van de belevenis worden geannuleerd.',
+		REFUND_AMOUNT:
+			'Terugbetalingsbedrag: je ontvangt het oorspronkelijke boekingsbedrag terug (minus eventuele kosten voor annuleringsbescherming).',
+		NON_TRANSFERABLE:
+			'Niet overdraagbaar: alleen geldig voor deze boeking.',
+		GUIDELINES:
+			'Instructies: het programma wordt geannuleerd als de persoon een deel van het ticket gebruikt voor de annulering. In dit geval zijn de standaard annuleringsvoorwaarden van toepassing en wordt er geen verdere restitutie gegeven.',
+		FLEXI_CANCEL_AT: 'Flexibele annulering voor slechts {0}',
+		INSTANT_REFUND:
+			'Onmiddellijk volledige terugbetaling als je {0} uur van tevoren annuleert.',
+		FLEXIBLE_CANCELLATION_FEE: 'Flexibele annuleringskosten',
+	},
 	CHOOSE_OPTION: 'Kies een optie',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Echte reviews van ervaringen. Vertrouwd door ontdekkingsreizigers.',

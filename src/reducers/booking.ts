@@ -1347,6 +1347,21 @@ export const bookings = (state: any = {}, action: any) => {
 			};
 		}
 
+		case ActionTypes.SET_BOOKING_FLEXI_CANCELLATION_OPT_IN: {
+			const { id, optIn } = action;
+			let booking = state?.[id];
+
+			booking = {
+				...booking,
+				flexiCancellationOptIn: optIn,
+			};
+
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		default:
 			return state;
 	}

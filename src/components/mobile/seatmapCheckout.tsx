@@ -12,6 +12,7 @@ import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirm
 import ApplePayButton from 'Components/common/applePayButton';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import PayPalButton from 'Components/common/payPalButton';
@@ -472,6 +473,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 							isCombo={(this as any).isCombo}
 						/>
 					</BookingUserDetails>
+
+					<FlexibleCancellationToggle isMobile />
 
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}

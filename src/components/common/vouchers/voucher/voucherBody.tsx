@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import dayjs from 'dayjs';
 
+import { getHideProtectedTicket } from '@headout/aqua';
+
 import Logo from 'Containers/common/logo';
 
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
@@ -17,7 +19,6 @@ import RedemptionInstruction from 'Components/common/redemptionInstructions/rede
 import TicketSection from 'Components/common/ticketSection/ticketSection';
 import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
 
-import { getGuidedTourLanguageCodes } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
@@ -32,11 +33,11 @@ import {
 
 import { strings } from 'Constants/strings';
 
+import type { TVoucherData } from './interface';
 import {
 	ETourType,
 	TicketRedemptionMethods,
 	TicketVisibilityOverride,
-	TVoucherData,
 } from './interface';
 import {
 	PageIndicator,
@@ -102,6 +103,7 @@ const VoucherBody = ({
 		bookingCurrencyCode,
 		language,
 		pickupLocation,
+		bookingInsurance,
 	} = bookingDetails;
 	const {
 		parentTourGroupName,
@@ -162,6 +164,12 @@ const VoucherBody = ({
 		}
 	};
 
+	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
+	const {
+		toHide: hideProtectedTicket,
+		protectedUntil: hideUntilProtectedTicket,
+	} = getHideProtectedTicket(bookingStartTime, bookingInsurance as any) || {};
+
 	return (
 		<VoucherContainer data-testid='qaid-voucher-container'>
 			<VoucherLogoContainer data-testid='qaid-voucher-logo-container'>
@@ -221,7 +229,10 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-			<VoucherTicketContainer data-testid='qaid-voucher-ticket-container'>
+			<VoucherTicketContainer
+				data-testid='qaid-voucher-ticket-container'
+				$hideProtected={hideProtectedTicket}
+			>
 				<Conditional
 					if={
 						calloutVisibilityOverride !==
@@ -302,6 +313,8 @@ const VoucherBody = ({
 
 				<Conditional if={!hideAttachments}>
 					<TicketSection
+						hideProtectedTicket={hideProtectedTicket}
+						hideUntilProtectedTicket={hideUntilProtectedTicket}
 						ticketType={ticketType}
 						multipleTickets={multipleTickets}
 						isDummy={isDummy}

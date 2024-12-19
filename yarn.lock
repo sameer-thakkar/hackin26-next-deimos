@@ -3055,10 +3055,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.64.0":
-  version "1.64.0"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.64.0/54c30de985c01c50d1bf681f8f9e749d66cdddb4#54c30de985c01c50d1bf681f8f9e749d66cdddb4"
-  integrity sha512-mXc3Id5LvXGd2AMph18ozNyKRj/L1SLs3ECOPfZfl7Ogs7Z2lY8CebuGEG6cEgdXX9Li03r8B30f2GcaUSdOuA==
+"@headout/aqua@1.66.0":
+  version "1.66.0"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.66.0/44d1f33e4b61fb76f0972fea7280797062f94fa0#44d1f33e4b61fb76f0972fea7280797062f94fa0"
+  integrity sha512-W0c9d7/lMtGzRxUKOeryhs6JbtrdQ5PEIVRbUHkqRkskBS6wB5KsJZBUCPU27nf4u2ayKLgwT2WNqtWQezXP7g==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
@@ -12936,9 +12936,9 @@ jotai@^2.10.1:
   integrity sha512-4FycO+BOTl2auLyF2Chvi6KTDqdsdDDtpaL/WHQMs8f3KS1E3loiUShQzAzFA/sMU5cJ0hz/RT1xum9YbG/zaA==
 
 jotai@^2.8.0:
-  version "2.9.3"
-  resolved "https://registry.yarnpkg.com/jotai/-/jotai-2.9.3.tgz#abcae49a737cd50e3144a6c9eb39840db077c727"
-  integrity sha512-IqMWKoXuEzWSShjd9UhalNsRGbdju5G2FrqNLQJT+Ih6p41VNYe2sav5hnwQx4HJr25jq9wRqvGSWGviGG6Gjw==
+  version "2.10.3"
+  resolved "https://registry.yarnpkg.com/jotai/-/jotai-2.10.3.tgz#5a9bbefde06fea5e4eed4677c2b0df6ab7c49b4f"
+  integrity sha512-Nnf4IwrLhNfuz2JOQLI0V/AgwcpxvVy8Ec8PidIIDeRi4KCFpwTFIpHAAcU+yCgnw/oASYElq9UY0YdUUegsSA==
 
 js-cookie@^3.0.1:
   version "3.0.5"

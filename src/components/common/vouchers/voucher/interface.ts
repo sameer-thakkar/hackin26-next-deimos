@@ -179,6 +179,21 @@ export interface TVoucherData {
 		pickupLocation?: string;
 		bookingCurrencyCode: string;
 		language: TLanguage;
+		bookingInsurance?: {
+			bookingId: string;
+			cancellationDeadline: number;
+			coverageAmount: {
+				currency: string;
+				value: number;
+			};
+			id: number;
+			insuranceConfigId: number;
+			premiumAmount: {
+				currency: string;
+				value: number;
+			};
+			status: string;
+		};
 	};
 	isDummy: boolean;
 	pages?: number;

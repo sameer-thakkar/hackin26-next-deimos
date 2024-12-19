@@ -1,8 +1,10 @@
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
-import { Booking } from 'src/types/booking';
-import { BreakupResponse } from 'src/types/breakup';
-import { Pricing } from 'src/types/pricing';
+import type { Booking } from 'src/types/booking';
+import type { BreakupResponse } from 'src/types/breakup';
+import type { Pricing } from 'src/types/pricing';
+
+import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 
 import { getFirstAvailableTimeAcrossTours } from 'Utils/bookingFlowUtils';
 
@@ -10,7 +12,7 @@ import { INVENTORY_TYPE, PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { getMaxSubarrayIncreasingByN } from './arrayUtils';
-import { getAMGroupProfile } from './bookingUtils';
+import { getAMGroupProfile, getSelectedInventory } from './bookingUtils';
 import {
 	getBillableCurrencyCode,
 	getBillablePrice,
@@ -60,12 +62,16 @@ export const getSeatmapBookingDetails = ({
 	applyingPromo = false,
 	comment,
 	breakup,
+	insuranceConfigs,
+	flexiCancellationOptInOverride,
 }: {
 	pricing: Pricing;
 	booking: Booking;
 	breakup: BreakupResponse;
 	applyingPromo?: boolean;
 	comment?: string;
+	insuranceConfigs: TInsuranceConfig[];
+	flexiCancellationOptInOverride?: boolean;
 }) => {
 	const {
 		id,
@@ -76,6 +82,7 @@ export const getSeatmapBookingDetails = ({
 		promoObject,
 		seatMapInfo,
 		itineraryComment,
+		flexiCancellationOptIn,
 	} = booking;
 	const appliedPromoCode =
 		applyingPromo && promoObject && promoObject?.isApplied
@@ -102,6 +109,26 @@ export const getSeatmapBookingDetails = ({
 	const billableValue = getBillablePrice(breakup);
 	const billableCurrency = getBillableCurrencyCode(breakup);
 
+	const selectedVendorId = getSelectedInventory(pricing, booking)?.vendorId;
+
+	const insuranceConfig =
+		flexiCancellationOptInOverride ?? flexiCancellationOptIn
+			? insuranceConfigs?.find(
+					insuranceConfig =>
+						insuranceConfig.vendorId === selectedVendorId &&
+						insuranceConfig.tourId === selectedTourId,
+			  )
+			: null;
+
+	// eslint-disable-next-line no-console
+	console.log('debug fetchSeatmapBreakup', {
+		selectedVendorId,
+		selectedTourId,
+		insuranceConfig,
+		insuranceConfigs,
+		flexiCancellationOptIn,
+	});
+
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() || ''
@@ -121,6 +148,14 @@ export const getSeatmapBookingDetails = ({
 		billableValue,
 		billableCurrency,
 		itineraryComment,
+		...(insuranceConfig
+			? {
+					insuranceAddon: {
+						insuranceConfigProductType:
+							insuranceConfig?.productType,
+					},
+			  }
+			: {}),
 	};
 };
 

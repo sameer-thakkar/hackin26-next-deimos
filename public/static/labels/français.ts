@@ -2834,6 +2834,31 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			X_TICKETS_LEFT: '{0} billets restants',
 		},
 	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Annulation flexible',
+		DESCRIPTOR_SUBTEXT:
+			"Vous serez remboursé·e intégralement, moyennant une petite somme, si vous annulez votre expérience {0} heures à l'avance.",
+		KNOW_MORE: 'En savoir plus',
+		FULL_REFUND: 'Remboursement intégral',
+		INSTANT: 'Immédiat',
+		NO_QUESTIONS: 'Sans poser de question',
+		TNC: "Conditions d'utilisation",
+		ELIGIBILITY:
+			"Éligibilité : Le programme d'annulation flexible doit être sélectionné et acheté au moment de la réservation.",
+		CANCELLATION_DEADLINE:
+			"Délai d'annulation : Les réservations peuvent être annulées jusqu'à 24 heures avant le début de l'expérience.",
+		REFUND_AMOUNT:
+			"Montant du remboursement : Vous recevrez un remboursement du montant initial de la réservation (moins les frais de protection en cas d'annulation).",
+		NON_TRANSFERABLE:
+			'Ne peut être transféré : Valable pour cette réservation uniquement.',
+		GUIDELINES:
+			"Instructions : Le programme est annulé si la personne utilise une partie du billet avant l'annulation. Dans ce cas, les politiques d'annulation standard s'appliquent et aucun remboursement supplémentaire ne sera accordé.",
+		FLEXI_CANCEL_AT: 'Annulation flexible à {0} seulement',
+		INSTANT_REFUND:
+			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance.",
+		FLEXIBLE_CANCELLATION_FEE: "Frais d'annulation flexible",
+	},
 	CHOOSE_OPTION: 'Choisissez une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Des avis sincères et fiables pour les explorateurs du monde entier.',

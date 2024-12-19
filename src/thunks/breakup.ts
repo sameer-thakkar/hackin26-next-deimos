@@ -1,5 +1,6 @@
 import type { RootStateOrAny } from 'react-redux';
 
+import { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 import { notify } from 'Components/common/notify';
 
 import {
@@ -34,9 +35,12 @@ export const triggerBreakupRequest = async (
 	breakupRequestObject: Exclude<ReturnType<typeof getBreakupRequest>, null> &
 		Exclude<ReturnType<typeof getComboBreakupRequest>, null>,
 	state: RootStateOrAny,
+	abortController?: AbortController,
 ) => {
 	const baseRequest = getPostRequest(breakupRequestObject);
 	const request = getBaseRequestOptions(state, baseRequest);
+
+	if (abortController) request.signal = abortController?.signal;
 
 	const response = await fetch(
 		`${getApiBaseUrl()}/api/v5/booking/breakup/`,
@@ -71,12 +75,14 @@ export const fetchBreakup =
 		const timestamp = new Date().getTime();
 		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
-		const product = getProduct(getState(), id);
-		const breakup = getBreakup(getState());
+		const state = getState();
+
+		const product = getProduct(state, id);
+		const breakup = getBreakup(state);
 
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
-		const state = getState();
+		const insuranceConfigs = product?.insuranceConfigs;
 
 		const breakupRequest = isCombo
 			? getComboBreakupRequest({
@@ -93,6 +99,7 @@ export const fetchBreakup =
 					isExternalSeatmap,
 					breakup,
 					fetchBreakupForAllBookings,
+					insuranceConfigs,
 			  });
 
 		if (!breakupRequest) return;
@@ -150,56 +157,69 @@ export const fetchBreakup =
 	};
 
 export const fetchSeatmapBreakup =
-	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
+	({
+		id,
+		booking,
+		pricing,
+		shouldShowErrorToast = true,
+		fetchBreakupWithInsurance,
+	}: {
+		id: number;
+		booking: any;
+		pricing: any;
+		shouldShowErrorToast?: boolean;
+		fetchBreakupWithInsurance?: boolean;
+	}) =>
+	(dispatch: any, getState: any) => {
+		const promoCode = booking?.promoObject?.promoCode;
+		const timestamp = new Date().getTime();
 
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
+		const { selectedVariantId } = booking;
 
-		({ id, booking, pricing, shouldShowErrorToast = true }) =>
-		(dispatch: any, getState: any) => {
-			const promoCode = booking?.promoObject?.promoCode;
-			const timestamp = new Date().getTime();
+		const state = getState();
+		const insuranceConfigs = getProduct(state, id)?.insuranceConfigs;
 
-			dispatch(fetchingBreakup({ id, promoCode, timestamp }));
-			const { selectedVariantId } = booking;
+		const bookingDetails = getSeatmapBookingDetails({
+			booking,
+			breakup: state?.breakupStore?.breakupResponse,
+			pricing,
+			applyingPromo: true,
+			insuranceConfigs,
+			flexiCancellationOptInOverride: fetchBreakupWithInsurance,
+		});
+		const baseRequest = getPostRequest(bookingDetails);
+		const request = getBaseRequestOptions(state, baseRequest);
 
-			const state = getState();
-			const bookingDetails = getSeatmapBookingDetails({
-				booking,
-				breakup: state?.breakupStore?.breakupResponse,
-				pricing,
-				applyingPromo: true,
+		dispatch(incrementAPICount());
+		const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
+		return fetch(url, request)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(decrementAPICount());
+				dispatch(
+					fetchedBreakup({
+						id,
+						couponCode: promoCode,
+						json,
+						selectedVariantId,
+						timestamp,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(
+					setPromoCodeError({
+						id,
+						variantId: selectedVariantId,
+						err: err?.title === COUPON_ERROR.TITLE ? err : null,
+					}),
+				);
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				log(err);
+				dispatch(decrementAPICount());
+				if (shouldShowErrorToast) {
+					notify.showNetworkError(err);
+				}
 			});
-			const baseRequest = getPostRequest(bookingDetails);
-			const request = getBaseRequestOptions(state, baseRequest);
-
-			dispatch(incrementAPICount());
-			const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
-			return fetch(url, request)
-				.then(response => response.json())
-				.then(json => {
-					dispatch(decrementAPICount());
-					dispatch(
-						fetchedBreakup({
-							id,
-							couponCode: promoCode,
-							json,
-							selectedVariantId,
-							timestamp,
-						}),
-					);
-				})
-				.catch(err => {
-					dispatch(
-						setPromoCodeError({
-							id,
-							variantId: selectedVariantId,
-							err: err?.title === COUPON_ERROR.TITLE ? err : null,
-						}),
-					);
-					dispatch(setAPIServerAPIStatus(url, err.status));
-					log(err);
-					dispatch(decrementAPICount());
-					if (shouldShowErrorToast) {
-						notify.showNetworkError(err);
-					}
-				});
-		};
+	};

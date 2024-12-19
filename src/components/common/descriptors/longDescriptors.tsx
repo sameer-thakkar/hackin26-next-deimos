@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
+import { css, cx } from '@headout/pixie/css';
+
 import Conditional from 'Components/common/conditional';
 import {
 	ProductDescriptor,
@@ -44,6 +46,7 @@ import MobileTicket from 'Assets/svg/descriptors/mobileTicket';
 import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
 import Transfers from 'Assets/svg/descriptors/transfers';
 
+import useABTesting from 'Hooks/useABTesting';
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import {
@@ -52,13 +55,17 @@ import {
 	getDurationInHours,
 } from 'Utils/dateUtils';
 import { getOperatingHoursInfo } from 'Utils/productUtils';
-import { getDeviceType } from 'Utils/stateUtils';
+import { getDeviceType, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+
+import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
+import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
 
 import { getOperatingHoursDescriptorData } from './utils';
 
@@ -83,6 +90,7 @@ const ComboOhTableDweb = dynamic(
 );
 
 const DESCRIPTORS_RANKING = [
+	ProductDescriptor.FLEXIBLE_CANCELLATION,
 	ProductDescriptor.DURATION,
 	ProductDescriptor.OPERATING_HOURS,
 	ProductDescriptor.FLEXIBLE_DURATION,
@@ -111,6 +119,7 @@ type TLongDescriptorsProps = {
 	lang: string;
 	poiInfo: TPoiData[];
 	excludedDescriptors?: ProductDescriptor[];
+	cancellationInsuranceABTestingVariant: string | null;
 };
 
 const LongDescriptors = ({
@@ -118,6 +127,7 @@ const LongDescriptors = ({
 	lang,
 	poiInfo,
 	excludedDescriptors,
+	cancellationInsuranceABTestingVariant,
 }: TLongDescriptorsProps) => {
 	const {
 		descriptors,
@@ -140,6 +150,16 @@ const LongDescriptors = ({
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
 	);
 
+	const insuranceConfig = useSelector(state => {
+		const product = getProduct(state, id);
+		return product?.insuranceConfigs?.[0];
+	});
+
+	const hasFlexibleCancellation = !!insuranceConfig;
+
+	const [showFlexibleCancellationInfo, setShowFlexibleCancellationInfo] =
+		useState(false);
+
 	const showOperatingHours = () => {
 		setShowOhTable(true);
 		trackEvent({
@@ -153,12 +173,61 @@ const LongDescriptors = ({
 		setShowOhTable(false);
 	};
 
+	const handleKnowMoreOpen = () => {
+		trackEvent({
+			eventName: isMobile ? 'Swipesheet Viewed' : 'Popup Viewed',
+			[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Flexible Cancellation',
+		});
+		setShowFlexibleCancellationInfo(true);
+	};
+
+	const handleKnowMoreClose = () => {
+		setShowFlexibleCancellationInfo(false);
+	};
+
 	const cancellationText =
 		cancellationPolicy?.cancellableUpTo >= 4320
 			? strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_DAYS
 			: strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS;
 
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
+		FLEXIBLE_CANCELLATION: {
+			icon: <FreeCancellationSvg />,
+			background: colors.FADED_GREEN,
+			label: strings.FLEXIBLE_CANCELLATION.TITLE,
+			subtext: (
+				<>
+					<span
+						className={cx(
+							css({
+								marginRight: '0.25rem',
+							}),
+							'descriptor-text',
+						)}
+					>
+						{strings.formatString(
+							strings.FLEXIBLE_CANCELLATION.DESCRIPTOR_SUBTEXT,
+							insuranceConfig?.cancellationDeadlineMinutes >= 4320
+								? getDurationInDays(
+										insuranceConfig?.cancellationDeadlineMinutes,
+								  )
+								: getDurationInHours(
+										insuranceConfig?.cancellationDeadlineMinutes,
+								  ),
+						)}
+					</span>
+					<button
+						className={css({
+							textStyle: 'Semantics/UI Label/Small',
+							color: 'semantic.surface.dark.candy',
+						})}
+						onClick={handleKnowMoreOpen}
+					>
+						{strings.FLEXIBLE_CANCELLATION.KNOW_MORE}
+					</button>
+				</>
+			),
+		},
 		FREE_CANCELLATION: {
 			icon: <FreeCancellationSvg />,
 			background: colors.FADED_GREEN,
@@ -347,15 +416,27 @@ const LongDescriptors = ({
 			};
 		}
 
+		if (
+			!hasFlexibleCancellation ||
+			cancellationPolicy?.cancellable ||
+			cancellationInsuranceABTestingVariant !== VARIANTS.TREATMENT
+		) {
+			const flexibleCancellationIndex = availableDescriptors.indexOf(
+				ProductDescriptor.FLEXIBLE_CANCELLATION,
+			);
+			availableDescriptors.splice(flexibleCancellationIndex, 1);
+		}
+
 		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
 			(code: string) => availableDescriptors.includes(code),
 		).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
 
 		return mappedDescriptorsList;
-	}, [lang]);
+	}, [lang, cancellationInsuranceABTestingVariant]);
 
 	useEffect(() => {
 		const mappedDescriptorsList = getDescriptorsData();
+
 		setExperienceDescriptors(mappedDescriptorsList);
 	}, [getDescriptorsData]);
 
@@ -513,6 +594,39 @@ const LongDescriptors = ({
 					</ModalWrapper>
 				</RenderOneOf>
 			)}
+
+			<Conditional if={hasFlexibleCancellation}>
+				<RenderOneOf positionalConditions={[isMobile, !isMobile]}>
+					<PopUpSlide
+						visible={showFlexibleCancellationInfo}
+						allowTouchEvents
+						isSelectorModal={true}
+						fullHeight={false}
+						onClose={handleKnowMoreClose}
+					>
+						<FlexibleCancellationInfo
+							isMobile={isMobile}
+							onRequestClose={handleKnowMoreClose}
+						/>
+					</PopUpSlide>
+
+					<div
+						onClick={handleKnowMoreClose}
+						className={infoPopupStyles}
+					>
+						<Modal
+							open={showFlexibleCancellationInfo}
+							showCloseButton
+							onRequestClose={handleKnowMoreClose}
+						>
+							<FlexibleCancellationInfo
+								isMobile={isMobile}
+								onRequestClose={handleKnowMoreClose}
+							/>
+						</Modal>
+					</div>
+				</RenderOneOf>
+			</Conditional>
 		</LongDescriptorsWrapper>
 	);
 };

@@ -144,7 +144,9 @@ export const VendorImage = styled.div`
 	}
 `;
 
-export const VoucherTicketContainer = styled.div`
+export const VoucherTicketContainer = styled.div<{
+	$hideProtected?: boolean;
+}>`
 	h2 {
 		color: ${colors.GREY_DS.G2};
 	}
@@ -157,7 +159,8 @@ export const VoucherTicketContainer = styled.div`
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		.voucher-ticket-header {
-			margin-bottom: 16px;
+			margin-bottom: ${({ $hideProtected }) =>
+				$hideProtected ? '6px' : '16px'};
 		}
 
 		h2 {
@@ -179,7 +182,8 @@ export const VoucherTicketContainer = styled.div`
 		h2 {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 			margin-top: 32px;
-			margin-bottom: 24px;
+			margin-bottom: ${({ $hideProtected }) =>
+				$hideProtected ? '12px' : '24px'};
 		}
 
 		.ticket-subheading {

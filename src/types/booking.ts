@@ -49,6 +49,7 @@ export type Booking = {
 	airportTransfers?: {
 		quoteId: string;
 	};
+	flexiCancellationOptIn?: boolean;
 };
 
 export type BookingResponse = {

@@ -2788,6 +2788,30 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			X_TICKETS_LEFT: 'Apenas {0} restantes',
 		},
 	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Cancelamento flexível',
+		DESCRIPTOR_SUBTEXT:
+			'Receba reembolso total por uma pequena taxa se você cancelar dentro de {0} horas antes do início da experiência.',
+		KNOW_MORE: 'Saiba mais',
+		FULL_REFUND: 'Reembolso total',
+		INSTANT: 'Em instantes',
+		NO_QUESTIONS: 'Sem questionamentos',
+		TNC: 'Termos e condições',
+		ELIGIBILITY:
+			'Elegibilidade: o plano de cancelamento flexível deve ser selecionado e comprado no momento da reserva.',
+		CANCELLATION_DEADLINE:
+			'Prazo de cancelamento: a reserva pode ser cancelada até 24 horas antes do início da experiência.',
+		REFUND_AMOUNT:
+			'Valor do reembolso: você receberá o reembolso do valor original pago na reserva (subtraindo a taxa de proteção em caso de cancelamento).',
+		NON_TRANSFERABLE: 'Intransferível: válido apenas para esta reserva.',
+		GUIDELINES:
+			'Diretrizes: o plano se torna inválido se o cliente validar ou utilizar qualquer parte do ingresso antes do cancelamento. Nesses casos, aplicam-se as políticas de cancelamento padrão e nenhum reembolso adicional será concedido.',
+		FLEXI_CANCEL_AT: 'Cancelamento flexível por apenas {0}',
+		INSTANT_REFUND:
+			'Reembolso total em instantes se você cancelar até {0} horas antes do início da experiência.',
+		FLEXIBLE_CANCELLATION_FEE: 'Taxa de cancelamento flexível',
+	},
 	CHOOSE_OPTION: 'Escolha uma opção',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Comentários honestos das experiências de visitantes do mundo todo.',

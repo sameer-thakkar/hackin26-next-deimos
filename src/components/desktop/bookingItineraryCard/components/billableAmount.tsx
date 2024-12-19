@@ -45,6 +45,7 @@ export const BillableAmount = ({
 				productIdPricingMap: state.pricingStore.byProductId,
 				isExternalSeatmap,
 				breakup: bookingContext.breakup,
+				insuranceConfigs: state.product?.insuranceConfigs,
 			});
 			if (!breakupRequest) return;
 			isBreakupInProgressRef.current = true;

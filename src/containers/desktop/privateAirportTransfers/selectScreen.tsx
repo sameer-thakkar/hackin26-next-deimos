@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -14,11 +14,8 @@ import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/
 import { LocationPicker } from 'Components/desktop/airportTransfersSelectPage/locationPicker';
 import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
 
-import type {
-	TAirportTransfersSearchFormStatePartialUpdate} from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
-import {
-	useFetchTransferQuotes,
-} from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import { useFetchTransferQuotes } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';

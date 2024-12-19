@@ -1,3 +1,5 @@
+import type { ReactNode } from 'react';
+
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 export enum ProductDescriptor {
@@ -13,6 +15,7 @@ export enum ProductDescriptor {
 	MOBILE_TICKET = 'MOBILE_TICKET',
 	TRANSFERS = 'TRANSFERS',
 	HOTEL_PICKUP = 'HOTEL_PICKUP',
+	FLEXIBLE_CANCELLATION = 'FLEXIBLE_CANCELLATION',
 	GROUP_SIZE = 'GROUP_SIZE',
 }
 
@@ -49,7 +52,7 @@ export type TLongDescriptorData = {
 	background: string;
 	label: string;
 	labelColor?: string;
-	subtext?: string;
+	subtext?: ReactNode;
 	boldSubtext?: boolean;
 	actionLabel?: string;
 	action?: () => void;

@@ -2468,6 +2468,7 @@ export const PAYPAL_SDK = 'PAYPAL_SDK';
 
 export const FEE_LABELS = {
 	CANCELLATION_INSURANCE_FEE: 'cancellation insurance fee',
+	CANCELLATION_INSURANCE: 'cancellation insurance',
 	CONVENIENCE_FEE: 'convenience fee',
 	HELIPORT_FEE: 'heliport fee',
 	PRIORITY_BOARDING: 'priority boarding',

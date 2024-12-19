@@ -1,6 +1,6 @@
-import type { ReactNode} from 'react';
+import type { ReactNode } from 'react';
 import { useEffect, useRef, useState } from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 

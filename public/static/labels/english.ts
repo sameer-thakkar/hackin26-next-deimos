@@ -2335,6 +2335,32 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			X_TICKETS_LEFT: '{0} tickets left',
 		},
 	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Flexible cancellation',
+		DESCRIPTOR_SUBTEXT:
+			'Get full refund for a small fee if you cancel {0} hours before the experience start time.',
+		KNOW_MORE: 'Know more',
+		FULL_REFUND: 'Full refund',
+		INSTANT: 'Instant',
+		NO_QUESTIONS: 'No questions asked',
+		TNC: 'Terms and conditions',
+		ELIGIBILITY:
+			'Eligibility: The Flexible cancellation plan must be selected and purchased at the time of booking.',
+		CANCELLATION_DEADLINE:
+			'Cancellation deadline: Booking can be cancelled up to 24 hours before the experience start time.',
+		REFUND_AMOUNT:
+			'Refund amount: You’ll receive a refund of the original paid booking amount (minus the cancellation protection charge). ',
+		NON_TRANSFERABLE: 'Non-Transferable: Valid for this booking only.',
+		GUIDELINES:
+			'Guidelines: This plan becomes void if the guest redeems or uses any part of the ticket before cancellation. In such cases, standard cancellation policies apply, and no additional refund will be given.',
+		FLEXI_CANCEL_AT: 'Flexible cancellation at {0} only',
+		INSTANT_REFUND:
+			'Instant full refund if you cancel {0} hours before the experience start time.',
+		FLEXIBLE_CANCELLATION_FEE: 'Flexible cancellation fee',
+		TICKETS_CONFIRMED:
+			'Your tickets are confirmed! To keep your booking safe, the tickets will be visible 24 hours before the experience start time.',
+	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Real reviews of real experiences. Trusted by explorers everywhere.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
