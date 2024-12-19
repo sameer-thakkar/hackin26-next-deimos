@@ -7,7 +7,7 @@ import styled from 'styled-components';
 
 import withCookies from 'HOC/withCookies';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { getCurrentLanguageCode, getUser } from 'Utils/stateUtils';
 
@@ -42,7 +42,7 @@ class BookingsPageComponent extends React.Component<BookingsPageComponentProps> 
 	render() {
 		const { user, languageCode } = this.props;
 		if (!user) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		return (

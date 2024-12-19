@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,13 +9,14 @@ import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';
 
 import { InputsWrapper } from 'Components/common/airportTransfers/selectPage/styles';
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import { DateTimeSelector } from 'Components/desktop/airportTransfersSelectPage/dateTimeSelector';
 import { LocationPicker } from 'Components/desktop/airportTransfersSelectPage/locationPicker';
 import { PaxSelector } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
 
+import type {
+	TAirportTransfersSearchFormStatePartialUpdate} from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import {
-	TAirportTransfersSearchFormStatePartialUpdate,
 	useFetchTransferQuotes,
 } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
@@ -24,7 +26,7 @@ import { getBooking, getProduct } from 'Utils/stateUtils';
 
 import { setTransferType } from 'Actions/airportTransferSearch';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
-import {
+import type {
 	TAirportTransfersSearchFormState,
 	TTransferType,
 } from 'Reducers/airportTransfersBookingDataStore';
@@ -146,7 +148,7 @@ const PrivateAirportTransfersSelectScreenDesktop = () => {
 		<MainContainer>
 			<BookingFlowHeader />
 
-			{isLoading && <PageLoader />}
+			{isLoading && <BrandLoader isLoading />}
 
 			<SearchContainer $showLower={!hasResults}>
 				<PaddingWrapper>

@@ -33,10 +33,10 @@ import LH2 from './localizedTags/localizedHeading2';
 import LH3 from './localizedTags/localizedHeading3';
 import LP from './localizedTags/localizedParagraph';
 import LSpan from './localizedTags/localizedSpan';
+import { BrandLoader } from './brandLoader';
 import CityCardList from './cityCardListV2';
 import Conditional from './conditional';
 import { NonLoggedInContent } from './nonLoggedInCreditsContent';
-import PageLoader from './pageLoader';
 import ProductCardList from './productCardList';
 
 const isDesktop = PlatformUtils.isDesktop();
@@ -350,7 +350,7 @@ class CreditsSectionElements extends React.Component<
 		}
 
 		if (isFetchingUserInfo || isLoading) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		} else {
 			return (
 				<NonLoggedInContent

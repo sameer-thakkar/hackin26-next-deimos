@@ -44,7 +44,7 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { TProps, TReduxStateProps } from './interface';
+import type { TProps, TReduxStateProps } from './interface';
 import {
 	ModalOverlay,
 	SearchResultLinks,
@@ -328,7 +328,7 @@ const UniversalSearch = ({
 				<RenderOneOf
 					positionalConditions={[
 						!universalInputValue,
-						universalInputValue,
+						Boolean(universalInputValue),
 					]}
 				>
 					<SmallSearchIconSvg

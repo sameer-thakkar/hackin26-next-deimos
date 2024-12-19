@@ -5,6 +5,7 @@ import { renderError } from 'Server/errors';
 
 import { serverFunctions } from 'Containers/common/reviewsPage';
 
+import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import { log } from 'Utils/logUtils';
@@ -28,13 +29,13 @@ import { strings } from 'Constants/strings';
 const ReviewsPageDesktop = dynamic(
 	() => import('Containers/desktop/reviewsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 const ReviewsPageMobile = dynamic(
 	() => import('Containers/mobile/reviewsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 

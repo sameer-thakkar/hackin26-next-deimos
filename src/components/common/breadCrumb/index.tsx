@@ -1,5 +1,6 @@
+import type {
+	MutableRefObject} from 'react';
 import React, {
-	MutableRefObject,
 	useCallback,
 	useLayoutEffect,
 	useRef,
@@ -13,7 +14,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
-import {
+import type {
 	IBreadCrumbProps,
 	IDropdownPosition,
 	IInnerTextOrLinkProps,
@@ -40,7 +41,10 @@ const InnerTextOrLink = ({
 			onClick={() => onBreadcrumbClick(index)}
 			onTouchStart={() => onBreadcrumbClick(index)}
 		>
-			<RenderOneOf positionalConditions={[!linkUrl, linkUrl]} noDefault>
+			<RenderOneOf
+				positionalConditions={[!linkUrl, Boolean(linkUrl)]}
+				noDefault
+			>
 				<StyledBreadCrumbText
 					className={`${index === size - 1 ? 'fade-text' : ''}`}
 				>

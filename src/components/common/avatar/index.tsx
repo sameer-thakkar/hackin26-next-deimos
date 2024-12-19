@@ -77,7 +77,7 @@ const Avatar = ({
 			fontToken={fontToken}
 			style={style}
 		>
-			<RenderOneOf positionalConditions={[url, !url]}>
+			<RenderOneOf positionalConditions={[Boolean(url), !url]}>
 				<Image
 					src={url || ''}
 					width={width}

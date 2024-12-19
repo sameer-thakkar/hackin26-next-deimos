@@ -1,16 +1,18 @@
-import { ReactNode, useEffect, useRef, useState } from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { ReactNode} from 'react';
+import { useEffect, useRef, useState } from 'react';
+import type { RootStateOrAny} from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { BrandLoader } from 'Components/common/brandLoader';
 import LoadingDots from 'Components/common/loadingDots';
-import PageLoader from 'Components/common/pageLoader';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
@@ -116,7 +118,7 @@ export function AirportSearchPicker({
 		}
 	};
 
-	if (isRefreshing) return <PageLoader />;
+	if (isRefreshing) return <BrandLoader isLoading />;
 
 	return (
 		<LocationSearchWrapper ref={locationDropdownRef} className='field'>

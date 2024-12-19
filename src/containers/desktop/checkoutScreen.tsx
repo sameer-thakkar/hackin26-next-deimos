@@ -23,13 +23,13 @@ import CustomFieldsContainer from 'Containers/desktop/customFields';
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import BookingEditSection from 'Components/common/bookingEditSection';
 import BookPageBanner from 'Components/common/bookPageBanner';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import GroupSelection from 'Components/common/groupSelection';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import { notify } from 'Components/common/notify';
-import PageLoader from 'Components/common/pageLoader';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
 import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
@@ -1405,7 +1405,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		)?.[0]?.metadata;
 
 		if (showLoader) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		return (

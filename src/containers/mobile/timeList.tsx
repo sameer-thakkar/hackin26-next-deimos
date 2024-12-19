@@ -5,7 +5,7 @@ import { animateScroll as reactScroll } from 'react-scroll';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { trackEvent } from 'Utils/analytics';
@@ -282,7 +282,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	};
 
 	if (!selectedTourId) {
-		return <PageLoader />;
+		return <BrandLoader isLoading />;
 	}
 
 	return (

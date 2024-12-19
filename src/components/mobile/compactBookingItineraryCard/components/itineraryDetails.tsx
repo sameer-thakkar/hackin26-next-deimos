@@ -213,7 +213,9 @@ const Itinerary = (props: IItinerary) => {
 	return (
 		<Section>
 			<HeadingContainer>
-				<RenderOneOf positionalConditions={[imageUrl, !imageUrl]}>
+				<RenderOneOf
+					positionalConditions={[Boolean(imageUrl), !imageUrl]}
+				>
 					<TourNameWithCover
 						tourName={tourName}
 						imageUrl={imageUrl ?? ''}
@@ -395,7 +397,9 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 				<RenderOneOf
 					positionalConditions={[
 						isCombo,
-						showClubbedItinerary && bookingTgids.length > 1,
+						Boolean(
+							showClubbedItinerary && bookingTgids.length > 1,
+						),
 						true,
 					]}
 				>

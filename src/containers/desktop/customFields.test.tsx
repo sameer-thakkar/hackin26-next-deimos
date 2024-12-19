@@ -56,7 +56,6 @@ describe('desktop >> customFields', () => {
 				},
 			},
 		});
-
 		expect(screen.getByText('Lead guest details')).toBeInTheDocument();
 		const nameInput = container.querySelector(
 			'[data-qa-marker="full-name-input-box"]',

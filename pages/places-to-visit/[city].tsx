@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 
 import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
+import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import { isNoIndex } from 'Utils/collectionsUtils';
@@ -24,13 +25,13 @@ import { strings } from 'Constants/strings';
 const CityCollectionsPageDesktop = dynamic(
 	() => import('Containers/desktop/cityCollectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 const CityCollectionsPageMobile = dynamic(
 	() => import('Containers/mobile/cityCollectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 

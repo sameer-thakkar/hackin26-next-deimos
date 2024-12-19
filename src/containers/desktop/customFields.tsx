@@ -1033,7 +1033,9 @@ class CustomFields extends React.Component<any, any> {
 		return (
 			<>
 				<RenderOneOf
-					positionalConditions={[remainingCustomerFieldsForm]}
+					positionalConditions={[
+						Boolean(remainingCustomerFieldsForm),
+					]}
 				>
 					<HeadingBlock>
 						<TextBlock

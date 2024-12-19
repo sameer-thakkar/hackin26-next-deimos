@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
+import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
@@ -113,7 +114,7 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 const Error = dynamic(
 	() => import(/* webpackChunkName: "error-page" */ 'pages/_error'),
 	{
-		loading: PageLoader,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 
@@ -123,7 +124,7 @@ const CollectionsDesktopPage = dynamic(
 			/* webpackChunkName: "collections-desktop-page" */ 'Containers/desktop/collectionsPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 
@@ -133,7 +134,7 @@ const CollectionsMobilePage = dynamic(
 			/* webpackChunkName: "collections-mobile-page" */ 'Containers/mobile/collectionsPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 
@@ -143,7 +144,7 @@ const DayTripsCollectionPage = dynamic(
 			/* webpackChunkName: "day-trips-collection-page" */ 'Containers/common/dayTripsCollectionPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 

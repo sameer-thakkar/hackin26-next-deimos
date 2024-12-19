@@ -9,7 +9,6 @@ import HeadoutPitch from 'Containers/common/headoutPitch';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
-import PageLoader from 'Components/common/pageLoader';
 
 import { trackPageLoaded } from 'Utils/analytics';
 import {

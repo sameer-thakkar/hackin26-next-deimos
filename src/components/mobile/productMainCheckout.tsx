@@ -16,10 +16,10 @@ import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import ApplePayButton from 'Components/common/applePayButton';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import GooglePayButton from 'Components/common/googlePayButton';
 import { notify } from 'Components/common/notify';
-import PageLoader from 'Components/common/pageLoader';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import PayPalButton from 'Components/common/payPalButton';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
@@ -761,7 +761,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			(!selectedDate || !selectedTime || !selectedTourId);
 
 		if (showLoader || hasMissingSelections) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		const { pricePayable, profileType } = this.getProcessedData();

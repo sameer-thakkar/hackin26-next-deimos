@@ -12,12 +12,12 @@ import { COLORS } from '@headout/fresh-aer';
 
 import VariantCardList from 'Containers/common/variantCardList';
 
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
-import PageLoader from 'Components/common/pageLoader';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
@@ -916,7 +916,7 @@ class SelectScreen extends React.Component<
 		const { selectedDate, selectedTourId, selectedTime } = this.props;
 
 		if (!pricing && isPriceFetchInProgress) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		const { inventory, inventoryMapByTourDate } = pricing;
@@ -1160,7 +1160,7 @@ class SelectScreen extends React.Component<
 					)}
 				</Conditional>
 				{showLoader && !isCalendarOpen && inventory ? (
-					<PageLoader className={'more-date-loader'} />
+					<BrandLoader isLoading />
 				) : null}
 			</SelectScreenWrapper>
 		);

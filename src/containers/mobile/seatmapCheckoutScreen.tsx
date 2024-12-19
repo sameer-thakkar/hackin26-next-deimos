@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
 
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
@@ -95,7 +95,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const { booking } = this.props;
 			const { stage } = booking;
 			if (this.hasStageChanged(stage)) {
-				return <PageLoader />;
+				return <BrandLoader isLoading />;
 			}
 			return this.getWrappedComponent();
 		}

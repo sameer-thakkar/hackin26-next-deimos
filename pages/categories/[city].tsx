@@ -1,6 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import { HoBrandAnimation } from 'Components/common/brandLoader';
 import PageLoader from 'Components/common/pageLoader';
 
 import { getSanitizedCityName } from 'Utils/gen';
@@ -18,7 +19,7 @@ import { strings } from 'Constants/strings';
 const CategoriesPageMobile = dynamic(
 	() => import('Containers/mobile/categoriesPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <HoBrandAnimation />,
 	},
 );
 
