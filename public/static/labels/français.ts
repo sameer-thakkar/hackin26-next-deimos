@@ -2858,6 +2858,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INSTANT_REFUND:
 			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance.",
 		FLEXIBLE_CANCELLATION_FEE: "Frais d'annulation flexible",
+		TICKETS_CONFIRMED:
+			"Vos billets sont confirmés ! Pour garantir une réservation en toute sécurité, les billets seront visibles 24 heures avant l'heure de début de l'expérience.",
+		PROTECTED_UNTIL: "Protégé jusqu'au {0}",
 	},
 	CHOOSE_OPTION: 'Choisissez une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

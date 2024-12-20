@@ -2228,6 +2228,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		INSTANT_REFUND:
 			'Onmiddellijk volledige terugbetaling als je {0} uur van tevoren annuleert.',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexibele annuleringskosten',
+		TICKETS_CONFIRMED:
+			'Je tickets zijn bevestigd! Om een veilige boeking te garanderen, zijn de tickets 24 uur voor de start van de experience zichtbaar.',
+		PROTECTED_UNTIL: 'Beschermd tot {0}',
 	},
 	CHOOSE_OPTION: 'Kies een optie',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

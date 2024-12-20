@@ -2694,6 +2694,9 @@ export const DE = {
 		INSTANT_REFUND:
 			'Volle Rückerstattung bei Stornierung bis zu {0} Stunden vor Erlebnisbeginn.',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible Stornierungsgebühr',
+		TICKETS_CONFIRMED:
+			'Ihre Tickets sind bestätigt! Um Ihre Buchung zu sichern, werden die Tickets 24 Stunden vor Beginn des Erlebnisses sichtbar.',
+		PROTECTED_UNTIL: 'Geschützt bis zum {0}',
 	},
 	CHOOSE_OPTION: 'Option wählen',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

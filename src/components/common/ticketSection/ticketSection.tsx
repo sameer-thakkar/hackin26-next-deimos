@@ -72,7 +72,10 @@ export default function TicketSection({
 
 					<div className='grid-element' key={`qr`}>
 						<div className={protectedTicketTextOverlayStyle}>
-							Protected until {hideUntilProtectedTicket}
+							{strings.formatString(
+								strings.FLEXIBLE_CANCELLATION.PROTECTED_UNTIL,
+								hideUntilProtectedTicket,
+							)}
 						</div>
 						<div
 							className={cx(

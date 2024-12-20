@@ -2837,6 +2837,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		INSTANT_REFUND:
 			'Si cancelas 24 horas antes de la hora de inicio de la experiencia, obtendrás el reembolso completo al instante.',
 		FLEXIBLE_CANCELLATION_FEE: 'Tasa de cancelación flexible',
+		TICKETS_CONFIRMED:
+			'¡Tus entradas están confirmadas! Para garantizar la seguridad de tu reserva, las entradas serán visibles 24 horas antes de la hora de inicio de la experiencia.',
+		PROTECTED_UNTIL: 'Protegido hasta el {0}',
 	},
 	CHOOSE_OPTION: 'Elige una opción',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

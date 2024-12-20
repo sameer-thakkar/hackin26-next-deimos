@@ -2811,6 +2811,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		INSTANT_REFUND:
 			'Reembolso total em instantes se você cancelar até {0} horas antes do início da experiência.',
 		FLEXIBLE_CANCELLATION_FEE: 'Taxa de cancelamento flexível',
+		TICKETS_CONFIRMED:
+			'Seus ingressos estão confirmados! Para segurança da sua reserva, os ingressos estarão visíveis 24 horas antes do início da experiência.',
+
+		PROTECTED_UNTIL: 'Protegidos até {0}',
 	},
 	CHOOSE_OPTION: 'Escolha uma opção',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

@@ -2813,6 +2813,9 @@ export const IT = {
 			"Rimborso completo immediato se cancelli {0} ore prima dell'inizio dell'esperienza.",
 		FLEXIBLE_CANCELLATION_FEE:
 			'Commissione per la cancellazione flessibile',
+		TICKETS_CONFIRMED:
+			"I tuoi biglietti sono confermati! Per garantire la sicurezza della tua prenotazione, i biglietti saranno visibili 24 ore prima dell'inizio dell'esperienza.",
+		PROTECTED_UNTIL: 'Protezione fino al giorno {0}',
 	},
 	CHOOSE_OPTION: "Scegli un'opzione",
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

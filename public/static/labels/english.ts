@@ -2361,6 +2361,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible cancellation fee',
 		TICKETS_CONFIRMED:
 			'Your tickets are confirmed! To keep your booking safe, the tickets will be visible 24 hours before the experience start time.',
+		PROTECTED_UNTIL: 'Protected until {0}',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Real reviews of real experiences. Trusted by explorers everywhere.',
