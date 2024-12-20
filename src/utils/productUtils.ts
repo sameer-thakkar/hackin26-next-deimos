@@ -25,6 +25,7 @@ import {
 	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
 	PROFILE_TYPE,
+	SENSITIVE_COLLECTION_IDS,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
 	SORT_TYPE,
@@ -2038,4 +2039,10 @@ export const getCityParamForProductUrl = ({
 		currentCityCode !== GLOBAL_CITY_CODE
 		? currentCityCode
 		: null;
+};
+
+export const shouldExcludeSnowAnimation = (primaryCollectionId?: number) => {
+	return primaryCollectionId
+		? SENSITIVE_COLLECTION_IDS.includes(primaryCollectionId)
+		: false;
 };

@@ -3249,3 +3249,5 @@ export const SCARCITY_BOOSTER_TYPE: Record<
 	X_TICKETS_LEFT: 'xTicketsLeft',
 	LIKELY_TO_SELL_OUT: 'likelyToSellOut',
 };
+
+export const SENSITIVE_COLLECTION_IDS = [4426, 2659, 2660, 5320];

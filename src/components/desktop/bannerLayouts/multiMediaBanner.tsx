@@ -6,12 +6,16 @@ import styled, { css } from 'styled-components';
 import { Button } from '@headout/eevee';
 import { css as pixiecss } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import type { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
 
 import { ImageSvg } from 'Assets/commonSvgs';
 
-import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
+import {
+	getThumbnailFromYTVideoUrl,
+	shouldExcludeSnowAnimation,
+} from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -36,7 +40,7 @@ const PhotoGallery = dynamic(
 const SnowAnimation = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'SnowAnimation' */ 'Components/desktop/snowAnimation'
+			/* webpackChunkName: 'SnowAnimation' */ 'Components/common/snowAnimation'
 		),
 );
 
@@ -143,6 +147,7 @@ type MediaBannerProps = {
 	imageUploads: Media[];
 	reviews: Review[];
 	experienceVideo: Media;
+	primaryCollectionId?: number;
 	onGalleryChange?: (galleryType: GalleryType) => void;
 	onGalleryMediaClick?: (galleryType: GalleryType, isVideo: boolean) => void;
 };
@@ -159,10 +164,14 @@ const MultiMediaBanner = ({
 	experienceVideo,
 	onGalleryChange,
 	onGalleryMediaClick,
+	primaryCollectionId,
 }: MediaBannerProps) => {
 	const [initialIndex, setInitialIndex] = useState(0);
 	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
+
+	const excludeSnowAnimation =
+		shouldExcludeSnowAnimation(primaryCollectionId);
 
 	const handleShowGallery = (index: number) => {
 		onGalleryChange?.(TAB_MAP.gallery);
@@ -227,7 +236,9 @@ const MultiMediaBanner = ({
 				className='media-container'
 				$isDualLayout={imageUploads.length < 5}
 			>
-				<SnowAnimation />
+				<Conditional if={!excludeSnowAnimation}>
+					<SnowAnimation />
+				</Conditional>
 				<LeftMediaContainer
 					className='media-container-item'
 					$isVideo={hasVideo}

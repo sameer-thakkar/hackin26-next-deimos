@@ -2,7 +2,7 @@ import { defineConfig } from '@pandacss/dev';
 
 import Preset from '@headout/eevee/tokens';
 
-import { snowflakeKeyframes } from 'Components/desktop/snowAnimation/styles';
+import { snowflakeKeyframes } from 'Components/common/snowAnimation/styles';
 
 import { globalStyles, keyframeTokens } from 'Static/globalStyles';
 

@@ -73,6 +73,7 @@ import {
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
+	shouldExcludeSnowAnimation,
 	shouldShowEntitiesInBreadcrumbs,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -211,6 +212,13 @@ const Itinerary = dynamic(
 	{
 		ssr: false,
 	},
+);
+
+const SnowAnimation = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SnowAnimation' */ 'Components/common/snowAnimation'
+		),
 );
 
 const ProductPageWrapper = styled.div<{
@@ -1244,6 +1252,9 @@ class ProductPageElements extends ProductPageBase {
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 
+		const excludeSnowAnimation =
+			shouldExcludeSnowAnimation(primaryCollectionId);
+
 		return (
 			<ProductPageWrapper
 				$hasMachineTranslatedContent={
@@ -1256,6 +1267,9 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional if={imageUploads.length > 0}>
 					<BannerContainer>
 						<BannerGradient />
+						<Conditional if={!excludeSnowAnimation}>
+							<SnowAnimation count={10} />
+						</Conditional>
 
 						<ProductBannerCarousel
 							videoUrl={videoUrl}
