@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
@@ -8,6 +9,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
@@ -17,7 +19,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 
-import { trackPageLoaded } from 'Utils/analytics';
+import { trackDateSelected, trackPageLoaded } from 'Utils/analytics';
 import {
 	checkIfBahrainGrandPrixProduct,
 	checkIfGrandPrixProduct,
@@ -25,13 +27,14 @@ import {
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { computeDaysTillExperience } from 'Utils/dateUtils';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
 } from 'Utils/exitIntentExperimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getBookPageInstructions } from 'Utils/productUtils';
+import { getBookPageInstructions, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
 	getDomainConfig,
@@ -143,10 +146,12 @@ class SvgTourScreen extends React.Component<
 	state = {
 		isExitIntentPopupOpen: false,
 		pageLoadTracked: false,
+		isCalendarOpen: false,
 	};
 
 	componentDidMount = () => {
-		const { id, router, product, pricing, domainConfig } = this.props;
+		const { id, router, product, pricing, domainConfig, booking } =
+			this.props;
 		const { listingPrice, livePricingSupported } = product;
 		const { finalPrice, currencyCode } = listingPrice;
 		const flowType = getAnalyticsFlowType(product);
@@ -158,6 +163,12 @@ class SvgTourScreen extends React.Component<
 			PAGE_TYPE.BOOKING,
 			livePricingSupported,
 		);
+
+		if (!booking?.selectedDate) {
+			this.setState({
+				isCalendarOpen: true,
+			});
+		}
 
 		triggerSelectPageEvents({
 			flowType,
@@ -189,93 +200,142 @@ class SvgTourScreen extends React.Component<
 		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	};
 
+	toggleCalendar = (state: boolean) => {
+		this.setState({
+			isCalendarOpen: state,
+		});
+	};
+
+	trackDateSelected = ({ date, tourId, id }: any) => {
+		// @ts-expect-error TS(2339): Property 'citiesMap' does not exist on type 'Reado... Remove this comment to see the full error message
+		const { citiesMap, product } = this.props;
+		const timeZone = citiesMap?.[getTourCityCode(product)]?.timeZone;
+		trackDateSelected({
+			flowType: getAnalyticsFlowType(product),
+			date,
+			tgid: id,
+			tourId,
+			leadingDays: computeDaysTillExperience(date, timeZone),
+		});
+	};
+
 	render() {
 		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<S... Remove this comment to see the full error message
-		const { id, isPriceFetchInProgress, product } = this.props;
+		const { id, isPriceFetchInProgress, product, booking } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
 
-		if (isPriceFetchInProgress) return <PageLoader />;
+		if (
+			isPriceFetchInProgress ||
+			(!this.state.isCalendarOpen && !booking?.selectedDate)
+		)
+			return <PageLoader />;
 
 		return (
 			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>
 				<BookingFlowHeader />
-				<div className='desktop-svg-select-screen-page-container'>
-					<div className='desktop-svg-select-screen-page-wrapper'>
-						<BannerWrapper>
-							<RenderOneOf
-								positionalConditions={[
-									checkIfBahrainGrandPrixProduct(id),
-									checkIfSaudiGrandPrixProduct(id),
-								]}
-								noDefault
-							>
-								<img
-									alt='Bahrain GP Banner'
-									src={getImgixUrl({
-										url: GRAND_PRIX.BAHRAIN_GP
-											.BANNER_IMAGE_URL.DESKTOP,
-										width: 1600,
-									})}
-								/>
-								<img
-									alt='Saudi GP Banner'
-									src={getImgixUrl({
-										url: GRAND_PRIX.SAUDI_GP
-											.BANNER_IMAGE_URL.DESKTOP,
-										width: 1600,
-									})}
-								/>
-							</RenderOneOf>
-						</BannerWrapper>
+				<Conditional if={this.state.isCalendarOpen}>
+					<Calendar
+						isSvgCalendar
+						id={this.props.id}
+						closeOnOverlayClicked={Boolean(booking?.selectedDate)}
+						trackDateSelected={this.trackDateSelected}
+						onClose={() => this.toggleCalendar?.(false)}
+						excludedClassesForClosingCalendar={[
+							'date-selection-wrapper',
+							'date-selection-button',
+							'dropdown-div',
+							'dropdown-svg',
+						]}
+					/>
+				</Conditional>
 
-						<Conditional if={hasBookPageInstructions}>
-							<BookPageBanner
-								id={id}
-								markdown={bookPageInstructions}
-							/>
-						</Conditional>
-						<DateTimeWrapper
-							// @ts-expect-error TS(2769): No overload matches this call.
-							hasBookPageInstructions={hasBookPageInstructions}
-							className='date-time-wrapper'
-						>
-							<div className='date-time-content'>
-								<div className='date-wrap'>
-									<TitleSelectScreen
-										text={strings.SCREEN_TITLE.DATE}
+				<Conditional if={booking?.selectedDate}>
+					<div className='desktop-svg-select-screen-page-container'>
+						<div className='desktop-svg-select-screen-page-wrapper'>
+							<BannerWrapper>
+								<RenderOneOf
+									positionalConditions={[
+										checkIfBahrainGrandPrixProduct(id),
+										checkIfSaudiGrandPrixProduct(id),
+									]}
+									noDefault
+								>
+									<img
+										alt='Bahrain GP Banner'
+										src={getImgixUrl({
+											url: GRAND_PRIX.BAHRAIN_GP
+												.BANNER_IMAGE_URL.DESKTOP,
+											width: 1600,
+										})}
 									/>
-									<DateSelector />
-								</div>
-								<div className='time-wrap'>
-									<TitleSelectScreen
-										text={
-											isGrandPrixProduct
-												? strings.SCREEN_TITLE
-														.START_TIME
-												: strings.SCREEN_TITLE.SHOWTIME
-										}
+									<img
+										alt='Saudi GP Banner'
+										src={getImgixUrl({
+											url: GRAND_PRIX.SAUDI_GP
+												.BANNER_IMAGE_URL.DESKTOP,
+											width: 1600,
+										})}
 									/>
-									<TimeSelectorWrapper
-										disableCursor={isGrandPrixProduct}
-										id={id}
-									/>
-								</div>
-							</div>
-						</DateTimeWrapper>
-						<div className='preference-wrapper'>
-							<div className='tour-wrap'>
-								<TitleSelectScreen
-									text={strings.SCREEN_TITLE.PREFERENCE}
+								</RenderOneOf>
+							</BannerWrapper>
+
+							<Conditional if={hasBookPageInstructions}>
+								<BookPageBanner
+									id={id}
+									markdown={bookPageInstructions}
 								/>
-								{/* @ts-expect-error TS(2769): No overload matches this call. */}
-								<SvgTourWrapper id={id} />
+							</Conditional>
+							<DateTimeWrapper
+								// @ts-expect-error TS(2769): No overload matches this call.
+								hasBookPageInstructions={
+									hasBookPageInstructions
+								}
+								className='date-time-wrapper'
+							>
+								<div className='date-time-content'>
+									<div className='date-wrap'>
+										<TitleSelectScreen
+											text={strings.SCREEN_TITLE.DATE}
+										/>
+										<DateSelector
+											isCalendarOpen={
+												this.state.isCalendarOpen
+											}
+											toggleCalendar={this.toggleCalendar}
+										/>
+									</div>
+									<div className='time-wrap'>
+										<TitleSelectScreen
+											text={
+												isGrandPrixProduct
+													? strings.SCREEN_TITLE
+															.START_TIME
+													: strings.SCREEN_TITLE
+															.SHOWTIME
+											}
+										/>
+										<TimeSelectorWrapper
+											disableCursor={isGrandPrixProduct}
+											id={id}
+										/>
+									</div>
+								</div>
+							</DateTimeWrapper>
+							<div className='preference-wrapper'>
+								<div className='tour-wrap'>
+									<TitleSelectScreen
+										text={strings.SCREEN_TITLE.PREFERENCE}
+									/>
+									{/* @ts-expect-error TS(2769): No overload matches this call. */}
+									<SvgTourWrapper id={id} />
+								</div>
 							</div>
 						</div>
+						<ImageModal {...getExitIntentPopupProps(this)} />
 					</div>
-					<ImageModal {...getExitIntentPopupProps(this)} />
-				</div>
+				</Conditional>
 			</SvgTourScreenWrapper>
 		);
 	}

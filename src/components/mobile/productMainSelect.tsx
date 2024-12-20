@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -11,7 +11,11 @@ import Conditional from 'Components/common/conditional';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { trackEvent, trackPageLoaded } from 'Utils/analytics';
-import { bookingFlowPush, getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
+import {
+	bookingFlowPush,
+	bookingFlowReplace,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 
@@ -55,8 +59,12 @@ const ProductMainSelect = (props: any) => {
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
 	const { inventoryMapByDateTime } = pricing;
-	const isSingleTime =
-		Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {})?.length === 1;
+	const isSingleTime = useMemo(() => {
+		return (
+			Object.keys(inventoryMapByDateTime?.[selectedDate] ?? {})
+				?.length === 1
+		);
+	}, [inventoryMapByDateTime, selectedDate]);
 
 	React.useEffect(() => {
 		const { id, product, pricing, domainConfig, router } = props;
@@ -113,15 +121,30 @@ const ProductMainSelect = (props: any) => {
 
 	const goToNextStage = useCallback(() => {
 		const stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
-		bookingFlowPush({
-			id,
-			lang,
-			stage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		});
+
+		if (isSingleTime) {
+			bookingFlowReplace({
+				id,
+				lang,
+				stage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+			});
+		} else {
+			bookingFlowPush({
+				id,
+				lang,
+				stage,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+			});
+		}
+
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [
 		id,
 		lang,
@@ -129,6 +152,8 @@ const ProductMainSelect = (props: any) => {
 		selectedTime,
 		selectedTourId,
 		selectedVariantId,
+		isSingleTime,
+		inventoryMapByDateTime,
 	]);
 
 	useEffect(() => {

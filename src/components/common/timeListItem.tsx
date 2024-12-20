@@ -25,6 +25,7 @@ import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isElementInViewport } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { isSingleVariantProduct } from 'Utils/productUtils';
 import { moveContainer } from 'Utils/scrollUtils';
 import {
 	getPricing,
@@ -683,16 +684,18 @@ const TimeListItem = ({
 	const { shouldShowTicketsRemainingBooster, remaining } =
 		shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
 
-	const { pricing, selectedDate, hsid, selectedTourId } = useSelector(
-		state => {
+	const { pricing, selectedDate, hsid, selectedTourId, product } =
+		useSelector(state => {
 			return {
 				hsid: getSandboxID(state),
 				pricing: getPricing(state, tour?.productId) ?? {},
+				product: getProduct(state, tour?.productId) ?? {},
 				selectedDate: getSelectedDate(state, tour?.productId),
 				selectedTourId: getSelectedTourId(state, tour?.productId),
 			};
-		},
-	);
+		});
+
+	const isSingleVariantTgid = isSingleVariantProduct(product);
 
 	const usingScarcityBoosters =
 		getABTestingVariantBySandboxId(
@@ -805,6 +808,7 @@ const TimeListItem = ({
 					<Conditional
 						if={
 							hasSingleVariant &&
+							isSingleVariantTgid &&
 							(toursWithTopLevelXTicketsLeft[
 								String(selectedTourId)
 							] ||
@@ -984,6 +988,7 @@ const TimeListItem = ({
 				if={
 					isScarcityBoosterWithSingleTimeSlotMode &&
 					hasSingleVariant &&
+					isSingleVariantTgid &&
 					(toursWithTopLevelXTicketsLeft[String(selectedTourId)] ||
 						!toursWithTopLevelLikelyToSellOut.includes(
 							String(selectedTourId),

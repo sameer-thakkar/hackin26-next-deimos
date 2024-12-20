@@ -45,6 +45,8 @@ type DateSelectorElementProps = {
 	booking?: any;
 	onDateChange?: (...args: any[]) => any;
 	isSeatMap?: boolean;
+	toggleCalendar: (state: boolean) => void;
+	isCalendarOpen: boolean;
 };
 
 type DateSelectorElementState = any;
@@ -53,25 +55,18 @@ class DateSelectorElement extends React.PureComponent<
 	DateSelectorElementProps,
 	DateSelectorElementState
 > {
-	state = {
-		isCalendarOpen: false,
-	};
-
 	componentDidMount() {
 		(this as any).dropdownArrowSolid = (
 			<CalendarIcon className='dropdown-svg' />
 		);
 		const { selectedDate } = this.props.booking;
 		if (!selectedDate) {
-			this.setState({
-				isCalendarOpen: true,
-			});
 			this.sendDateSelectorAnalyticsEvent();
 		}
 	}
 
 	onClickDateSelector = () => {
-		this.setState({ isCalendarOpen: !this.state.isCalendarOpen });
+		this.props.toggleCalendar?.(!this.props.isCalendarOpen);
 		this.sendDateSelectorAnalyticsEvent();
 	};
 
@@ -80,7 +75,7 @@ class DateSelectorElement extends React.PureComponent<
 			isSvgCalendar
 			id={this.props.id}
 			trackDateSelected={this.trackDateSelected}
-			onClose={() => this.setState({ isCalendarOpen: false })}
+			onClose={() => this.props.toggleCalendar?.(false)}
 			excludedClassesForClosingCalendar={[
 				'date-selection-wrapper',
 				'date-selection-button',
@@ -104,8 +99,7 @@ class DateSelectorElement extends React.PureComponent<
 	};
 
 	getDateSelector = () => {
-		const { isCalendarOpen } = this.state;
-		const { isSeatMap } = this.props;
+		const { isSeatMap, isCalendarOpen } = this.props;
 		const { selectedDate } = this.props.booking;
 		const selectDateText = isSeatMap
 			? strings.BBC_CTA_PICK_DATE
@@ -163,13 +157,11 @@ class DateSelectorElement extends React.PureComponent<
 
 	render() {
 		const { isSeatMap } = this.props;
-		const { isCalendarOpen } = this.state;
 		return (
 			<DateSelectorStyled
 				className={`date-selector${isSeatMap ? '-seatmap' : ''}`}
 			>
 				{this.getDateSelector()}
-				{isCalendarOpen ? this.getBookingCalendarHTML() : null}
 			</DateSelectorStyled>
 		);
 	}

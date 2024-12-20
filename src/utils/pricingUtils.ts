@@ -20,7 +20,7 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 
-import { IPriceProfile, ISelectionMap } from './crossSell/types';
+import type { IPriceProfile, ISelectionMap } from './crossSell/types';
 import {
 	checkVariantIdValidity,
 	isComboVariantFromProduct,
@@ -270,7 +270,9 @@ export const validatePaxSelections = ({
 	const { maxPax: tourMaxPax } = tour ?? {};
 	let totalPaxCount = 0;
 
-	for (const [paxType, paxSelectionCount] of Object.entries(selectionMap)) {
+	for (const [paxType, paxSelectionCount] of Object.entries(
+		selectionMap as Record<string, number>,
+	)) {
 		const paxGroup = paxAvailability?.find((paxGroup: any) =>
 			paxGroup?.paxTypes.includes(paxType),
 		);
@@ -293,13 +295,20 @@ export const validatePaxSelections = ({
 				0,
 			);
 			const finalMaxPax = Math.min(remaining, maxPax, tourMaxPax);
+			const minAvailablity = Math.min(remaining, tourMaxPax);
 
-			if (selectionSum > finalMaxPax)
+			if (
+				paxSelectionCount > finalMaxPax ||
+				selectionSum > minAvailablity
+			)
 				return {
 					isValid: false,
 					invalidPaxDetails: {
 						...paxValidation[paxType],
-						maxPax: finalMaxPax,
+						maxPax:
+							paxSelectionCount > finalMaxPax
+								? finalMaxPax
+								: minAvailablity,
 					},
 				};
 		}

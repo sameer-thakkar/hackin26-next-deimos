@@ -186,7 +186,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		this.computeTimeInventoryMap(this.props);
 
 		const isFlexiStartTime =
-			pricing?.tourMap?.[selectedTourId][0].inventoryType.includes(
+			pricing?.tourMap?.[selectedTourId]?.[0]?.inventoryType?.includes(
 				'FLEXIBLE_START',
 			);
 		/* using flexibleTiming condition because it will set the selectedTime
