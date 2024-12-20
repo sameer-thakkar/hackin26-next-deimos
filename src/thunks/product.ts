@@ -148,7 +148,9 @@ export const fetchProductFeatureFlags =
 			return;
 		}
 		const hostName = getApiCDNBaseUrl({ state: getState() });
-		const featureFlagsAPIEndpoint = `${hostName}${ENDPOINTS.FEATURE_FLAGS}${id}`;
+		const featureFlagsAPIEndpoint = `${hostName}${
+			ENDPOINTS.FEATURE_FLAGS
+		}${String(id)}`;
 
 		return fetch(featureFlagsAPIEndpoint)
 			.then(response => response.json())

@@ -204,7 +204,7 @@ ConfirmationPage.getInitialProps = async ({ store, query }: any) => {
 	);
 
 	if (checkIsEmptyObject(productFeatureFlags)) {
-		await store.dispatch(fetchProductFeatureFlags({ id: String(id) }));
+		await store.dispatch(fetchProductFeatureFlags({ id }));
 	}
 
 	return {};

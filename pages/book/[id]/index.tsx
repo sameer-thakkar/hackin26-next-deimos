@@ -441,7 +441,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			),
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
-			store.dispatch(fetchProductFeatureFlags({ id: String(id) })),
+			store.dispatch(fetchProductFeatureFlags({ id })),
 		]);
 
 		product = getProduct(store.getState(), id);
@@ -634,7 +634,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 		if (!productFeatureFlags) {
 			clientPromises.push(
-				store.dispatch(fetchProductFeatureFlags({ id: String(id) })),
+				store.dispatch(fetchProductFeatureFlags({ id })),
 			);
 		}
 		await Promise.all(clientPromises);
