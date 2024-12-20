@@ -184,12 +184,17 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		}
 
 		this.computeTimeInventoryMap(this.props);
+
 		const isFlexiStartTime =
-			this.getTimeItemsToDisplay().showFlexibleStartBanner;
+			pricing?.tourMap?.[selectedTourId][0].inventoryType.includes(
+				'FLEXIBLE_START',
+			);
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
 
-		if (isFlexiStartTime) {
+		const isSingleTime = (this as any)?.timeSlotsItemsLength === 1;
+
+		if (isFlexiStartTime || isSingleTime) {
 			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 			this.selectFirstAvailableTimeSlot();
 		}
@@ -390,7 +395,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const flexiToursMap = getFlexiTours(tourMap);
 		let showFlexibleStartBanner = false;
 		let flexiToursTimeInventoryMap;
-		if (Object.keys(flexiToursMap || {}).length > 0) {
+		if ((flexiToursMap as any).length > 0) {
 			const flexiToursIds = takeOutKeys(flexiToursMap);
 			showFlexibleStartBanner = true;
 			flexiToursTimeInventoryMap = (this as any).timeInventoryMap.filter(
