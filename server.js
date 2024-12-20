@@ -234,8 +234,11 @@ app.prepare().then(() => {
 	server.use((req, res, next) => {
 		const isAPIRoute = /\/(fe)?api\//.test(req.path);
 		const isBookingFlow = /\/book\//.test(req.path);
+		const isCacheBypassed = req.query.bypassCache === 'true';
 
-		if (!isAPIRoute && !isBookingFlow) {
+		if (isCacheBypassed) {
+			res.setHeader('Cache-Control', 'no-cache, no-store, private');
+		} else if (!isAPIRoute && !isBookingFlow) {
 			const isBot = req.headers['x-bot'] === 'true';
 			const isDiscoveryPage = /(-e-|-c-|-ca-|-sc-)\d+|-city-[a-z]+/.test(
 				req.path,

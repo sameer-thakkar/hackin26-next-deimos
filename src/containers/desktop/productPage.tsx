@@ -1,4 +1,4 @@
-import React, { createRef, useRef } from 'react';
+import { createRef, useRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -18,7 +18,6 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -936,6 +935,8 @@ class ProductPageElements extends ProductPageBase {
 		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
+		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
+		const itineraryPreviewId = this.getItineraryPreviewId();
 
 		return (
 			<div>
@@ -1217,6 +1218,12 @@ class ProductPageElements extends ProductPageBase {
 													isCruisesItinerary
 												}
 												showTitle={false}
+												isPreviewMode={
+													isItineraryInPreviewMode
+												}
+												itineraryPreviewId={
+													itineraryPreviewId
+												}
 												additionalTrackingProperties={{
 													city: currentCity.cityCode,
 													categoryId:

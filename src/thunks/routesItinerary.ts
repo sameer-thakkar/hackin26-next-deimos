@@ -13,16 +13,23 @@ export const fetchItineraryData =
 		id,
 		sections = true,
 		lang = 'en',
+		bypassCache = false,
 	}: {
 		id: number;
 		sections?: boolean;
 		lang?: string;
+		bypassCache?: boolean;
 	}) =>
 	(dispatch: (arg0: any) => void, getState: any) => {
 		const state = getState();
+		const queryParams = new URLSearchParams({
+			sections: sections.toString(),
+			language: lang,
+			bypassCache: bypassCache.toString(),
+		}).toString();
 		const url = `${getApiCDNBaseUrlV2({
 			state,
-		})}/api/v6/tour-groups/${id}/experience-itineraries/?&sections=${sections}&language=${lang}`;
+		})}/api/v6/tour-groups/${id}/experience-itineraries/?${queryParams}`;
 
 		dispatch(requestItinerary({ id }));
 

@@ -21,7 +21,6 @@ import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
-import MissingAnyInfo from 'Components/common/missingAnyInfo';
 import PageLoader from 'Components/common/pageLoader';
 import DownloadSection from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
@@ -1251,6 +1250,8 @@ class ProductPageElements extends ProductPageBase {
 		const isCruisesItinerary = checkIfCruisesItinerary(itineraryData![0]);
 		const showSummarySection = this.shouldShowSummarySection(summary);
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
+		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
+		const itineraryPreviewId = this.getItineraryPreviewId();
 
 		const excludeSnowAnimation =
 			shouldExcludeSnowAnimation(primaryCollectionId);
@@ -1478,6 +1479,8 @@ class ProductPageElements extends ProductPageBase {
 											this.onToggleItinerarySwipeSheet
 										}
 										showTitle={false}
+										isPreviewMode={isItineraryInPreviewMode}
+										itineraryPreviewId={itineraryPreviewId}
 										additionalTrackingProperties={{
 											city: currentCity.cityCode,
 											categoryId: primaryCategoryId,

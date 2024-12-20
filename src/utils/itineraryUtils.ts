@@ -1,10 +1,16 @@
 import {
 	EItineraryType,
-	Itinerary,
+	type Itinerary,
 } from 'Containers/common/Itinerary/interface';
 
-export const isItineraryValid = (itinerary: Itinerary) => {
-	return !(!itinerary?.active || !itinerary?.sections?.length);
+export const isItineraryValid = (
+	itinerary: Itinerary,
+	isPreviewMode: boolean = false,
+) => {
+	const isActive = isPreviewMode ? true : itinerary?.active;
+	const hasSections = itinerary?.sections?.length;
+
+	return isActive && hasSections;
 };
 
 export const isHOHOItinerary = (itinerary: Itinerary) => {

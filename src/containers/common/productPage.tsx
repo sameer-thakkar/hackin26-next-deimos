@@ -11,7 +11,6 @@ import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
 import {
-	isCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
 	isItineraryValid,
 } from 'Utils/itineraryUtils';
@@ -275,9 +274,12 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 
 	shouldShowItinerarySection() {
 		const { itineraryData } = this.props;
+		const isPreviewMode = this.isItineraryInPreviewMode();
 		return (
 			itineraryData?.length &&
-			itineraryData.every(itinerary => isItineraryValid(itinerary))
+			itineraryData.every(itinerary =>
+				isItineraryValid(itinerary, isPreviewMode),
+			)
 		);
 	}
 
@@ -293,6 +295,18 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		} else {
 			return summaryData;
 		}
+	}
+
+	isItineraryInPreviewMode() {
+		const { query } = this.props.router;
+		const { bypassCache, itineraryPreviewId } = query;
+		return !!(bypassCache && itineraryPreviewId);
+	}
+
+	getItineraryPreviewId() {
+		const { query } = this.props.router;
+		const { itineraryPreviewId } = query;
+		return Number(itineraryPreviewId);
 	}
 
 	trackContentTranslationToggle = (isSwitchedToOriginalLang: boolean) => {

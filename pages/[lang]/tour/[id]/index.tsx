@@ -213,7 +213,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		? req.headers['x-bot'] === 'true'
 		: PlatformUtils.isBot(userAgent);
 	const allCookies = req ? cookie.get(ctx) : cookie.get();
-	const { id, lang } = query;
+	const { id, lang, bypassCache, itineraryPreviewId } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -333,6 +333,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				id,
 				sections: true,
 				lang,
+				bypassCache: bypassCache === 'true' && !!itineraryPreviewId,
 			}),
 		),
 	]);
