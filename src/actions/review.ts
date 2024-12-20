@@ -4,12 +4,14 @@ import type {
 	TReviewActionCollectionParam,
 	TReviewActionPersonaParam,
 	TReviewActionTGIDParam,
+	TReviewCityCategoryParam,
+	TReviewCitySubCategoryParam,
 } from 'ReduxTypes/review';
 
 export const requestReviewsByTgid = ({
 	tgId,
 	filterType,
-}: Omit<TReviewActionTGIDParam, 'sortOrder'>) => ({
+}: TReviewActionTGIDParam) => ({
 	payload: { tgId, filterType },
 	type: ActionTypes.REQUEST_REVIEWS_BY_TGID,
 });
@@ -25,74 +27,62 @@ export const receiveReviewsByTgid = ({
 
 export const requestReviewsByCollection = ({
 	collectionId,
-	sortOrder,
 }: Omit<TReviewActionCollectionParam, 'reviews'>) => ({
 	payload: {
 		collectionId,
-		sortOrder,
 	},
 	type: ActionTypes.REQUEST_REVIEWS_BY_COLLECTION,
 });
 
 export const receiveReviewsByCollection = ({
 	collectionId,
-	sortOrder,
-	reviews,
+	reviewsData,
 }: TReviewActionCollectionParam) => ({
 	payload: {
 		collectionId,
-		sortOrder,
-		reviews,
+		reviewsData,
 	},
 	type: ActionTypes.RECEIVE_REVIEWS_BY_COLLECTION,
 });
 
 export const appendReviewsByCollection = ({
 	collectionId,
-	sortOrder,
-	reviews,
+	reviewsData,
 }: TReviewActionCollectionParam) => ({
 	payload: {
 		collectionId,
-		sortOrder,
-		reviews,
+		reviewsData,
 	},
 	type: ActionTypes.APPEND_REVIEWS_BY_COLLECTION,
 });
 
 export const requestReviewsByCity = ({
 	city,
-	sortOrder,
 }: Omit<TReviewActionCityParam, 'reviews'>) => ({
 	payload: {
 		city,
-		sortOrder,
 	},
 	type: ActionTypes.REQUEST_REVIEWS_BY_CITY,
 });
 
 export const receiveReviewsByCity = ({
 	city,
-	sortOrder,
-	reviews,
+	reviewsData,
 }: TReviewActionCityParam) => ({
 	payload: {
 		city,
-		sortOrder,
-		reviews,
+		reviewsData,
 	},
 	type: ActionTypes.RECEIVE_REVIEWS_BY_CITY,
 });
 
 export const appendReviewsByCity = ({
 	city,
-	sortOrder,
-	reviews,
+	reviewsData,
 }: TReviewActionCityParam) => ({
 	payload: {
 		city,
-		sortOrder,
-		reviews,
+		reviewsData,
 	},
 	type: ActionTypes.APPEND_REVIEWS_BY_CITY,
 });
@@ -107,4 +97,32 @@ export const requestReviewsByPersona = (
 export const receiveReviewsByPersona = (params: TReviewActionPersonaParam) => ({
 	payload: params,
 	type: ActionTypes.RECEIVE_REVIEWS_BY_PERSONA,
+});
+
+export const requestReviewsByCityAndCategory = (
+	params: TReviewCityCategoryParam,
+) => ({
+	payload: params,
+	type: ActionTypes.REQUEST_REVIEWS_BY_CITY_AND_CATEGORY,
+});
+
+export const receiveReviewsByCityAndCategory = (
+	params: TReviewCityCategoryParam,
+) => ({
+	payload: params,
+	type: ActionTypes.RECEIVE_REVIEWS_BY_CITY_AND_CATEGORY,
+});
+
+export const requestReviewsByCityAndSubCategory = (
+	params: TReviewCitySubCategoryParam,
+) => ({
+	payload: params,
+	type: ActionTypes.REQUEST_REVIEWS_BY_CITY_AND_SUBCATEGORY,
+});
+
+export const receiveReviewsByCityAndSubCategory = (
+	params: TReviewCitySubCategoryParam,
+) => ({
+	payload: params,
+	type: ActionTypes.RECEIVE_REVIEWS_BY_CITY_AND_SUBCATEGORY,
 });

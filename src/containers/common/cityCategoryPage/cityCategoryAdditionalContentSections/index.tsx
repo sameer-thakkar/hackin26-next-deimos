@@ -25,43 +25,49 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: BlogsSection */ 'Components/common/blogsSection'
+			/* webpackChunkName: "BlogsSection" */ 'Components/common/blogsSection'
 		),
 );
 const HorizontalCityCardList = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: HorizontalCityCardList */ 'Components/mobile/horizontalCityCardList'
+			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
 		),
 );
 const NearByCitiesCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: NearByCitiesCarousel */ 'Components/desktop/nearByCitiesCarousel'
+			/* webpackChunkName: "NearByCitiesCarousel" */ 'Components/desktop/nearByCitiesCarousel'
 		),
 );
 const LongFormContent = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: LongFormContent */ 'Components/common/longFormContent'
+			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
 		),
 );
 const MobDownloadSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: MobDownloadSection */ 'Components/mobile/downloadSection'
+			/* webpackChunkName: "MobDownloadSection" */ 'Components/mobile/downloadSection'
 		),
 );
 const DeskDownloadSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: DeskDownloadSection */ 'Components/desktop/downloadAppSection'
+			/* webpackChunkName: "DeskDownloadSection" */ 'Components/desktop/downloadAppSection'
 		),
 );
 const MobWhyHeadoutStrip = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: MobWhyHeadoutStrip */ 'Components/mobile/whyHeadoutStrip'
+			/* webpackChunkName: "MobWhyHeadoutStrip" */ 'Components/mobile/whyHeadoutStrip'
+		),
+);
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ReviewSection" */ 'Components/common/reviewSection'
 		),
 );
 
@@ -166,6 +172,14 @@ const CityCategoryAdditionalContentSections = ({
 					<MobWhyHeadoutStrip />
 				</LazyComponent>
 			</Conditional>
+			<LazyComponent>
+				<ReviewSection
+					city={cityCode}
+					isDesktop
+					categoryId={categoryId}
+					subCategoryId={subCategoryId}
+				/>
+			</LazyComponent>
 		</StyledCityCategoryAdditionalContentSectionsWrapper>
 	);
 };

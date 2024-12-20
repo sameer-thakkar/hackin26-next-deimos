@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -18,7 +18,9 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import { getRandomImage } from 'Utils/reviewUtils';
 import {
+	getCityCategoryReviews,
 	getCityReviews,
+	getCitySubCategoryReviews,
 	getCollectionReviews,
 	getCurrentLanguageCode,
 	getPersonaReviews,
@@ -68,13 +70,12 @@ const ReviewSection = ({
 	customIllustration,
 	index,
 	isDayTripsCollection = false,
+	categoryId,
+	subCategoryId,
 }: TProps) => {
 	const [reviewIndex, setReviewIndex] = useState(0);
 	const [mediaIndex, setMediaIndex] = useState(0);
 	const [dataRecorded, setDataRecorded] = useState(false);
-	const [reviewsWithMedia, setReviewWithMedia] = useState<
-		TReducedReviewWithMedia[]
-	>([]);
 	const [showStoryCarousel, setShowStoryCarousel] = useState(false);
 
 	const lottieContainerRef = useRef<HTMLDivElement>(null);
@@ -87,6 +88,10 @@ const ReviewSection = ({
 			reviewData = getCollectionReviews(state, collection);
 		} else if (persona) {
 			reviewData = getPersonaReviews(state, city!, persona);
+		} else if (subCategoryId && city) {
+			reviewData = getCitySubCategoryReviews(state, city, subCategoryId);
+		} else if (categoryId && city) {
+			reviewData = getCityCategoryReviews(state, city, categoryId);
 		} else {
 			reviewData = getCityReviews(state, city!);
 		}
@@ -100,24 +105,18 @@ const ReviewSection = ({
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const desktopReviewCarouselRef = useRef<CarouselRefActions>(null);
 
-	useEffect(() => {
-		if (!reviewData) return;
-		const { reviews } = reviewData;
+	const reviewsWithMedia: TReducedReviewWithMedia[] = useMemo(() => {
+		if (!reviewData?.reviews) return [];
 
-		const reviewsWithMedia: TReducedReviewWithMedia[] = reviews
+		return reviewData.reviews
 			.filter(
 				({ reviewMedias }) => reviewMedias && reviewMedias.length > 0,
 			)
-			.map(review => {
-				const reviewWithMedia = {
-					...review,
-					reviewMedias: review.reviewMedias!,
-				};
-				return reviewWithMedia;
-			});
-
-		setReviewWithMedia(reviewsWithMedia);
-	}, [city, collection]);
+			.map(review => ({
+				...review,
+				reviewMedias: review.reviewMedias!,
+			}));
+	}, [reviewData]);
 
 	useEffect(() => {
 		if (dataRecorded) return;
@@ -154,7 +153,7 @@ const ReviewSection = ({
 		},
 	});
 
-	if (!reviewData || reviewData.total < 4) return null;
+	if (!reviewData?.reviews?.length || reviewData?.total < 4) return null;
 
 	const { reviews } = reviewData;
 

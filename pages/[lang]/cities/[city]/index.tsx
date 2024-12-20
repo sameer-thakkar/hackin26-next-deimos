@@ -50,6 +50,7 @@ import { changePage } from 'Actions/page';
 import {
 	BANNERS_PLATFORM,
 	DEVICE_TYPE,
+	EXTENDED_REVIEWS_ELIGIBLE_CITIES,
 	LFC_SLICE_TYPES,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
@@ -207,7 +208,16 @@ CityPage.getInitialProps = async ({
 			}),
 		),
 		store.dispatch(fetchBlogPosts({ city: currentCityCode })),
-		store.dispatch(fetchReviewsByCity({ city: currentCityCode })),
+		store.dispatch(
+			fetchReviewsByCity({
+				city: currentCityCode,
+				limit: EXTENDED_REVIEWS_ELIGIBLE_CITIES.includes(
+					currentCityCode,
+				)
+					? 40
+					: 8,
+			}),
+		),
 		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
 	];
 

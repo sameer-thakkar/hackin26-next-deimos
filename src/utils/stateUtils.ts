@@ -6,7 +6,6 @@ import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { generateFilterKey } from 'Utils/gen';
-import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
@@ -845,31 +844,28 @@ type TReviewFetchReturn = (TIsFetching & TReviewStateReviews) | undefined;
 export const getCityReviews = (
 	state: any,
 	city: string,
-	sortOrder = 'DESC',
 ): TReviewFetchReturn => {
 	if (!state || !state.reviewStore) return;
-	const key = evaluateReviewStoreKey(city, sortOrder);
-	const { isFetching, byCityAndSortOrder } = state.reviewStore;
-	const currentFetchingStatus = isFetching?.byCityAndSortOrder[key] ?? true;
-	if (!byCityAndSortOrder[key])
+	const key = city;
+	const { isFetching, byCity } = state.reviewStore;
+	const currentFetchingStatus = isFetching?.byCity[key] ?? true;
+	if (!byCity[key])
 		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
-	const { reviews, total, nextOffset } = byCityAndSortOrder[key];
+	const { reviews, total, nextOffset } = byCity[key];
 	return { reviews, total, nextOffset, isFetching };
 };
 
 export const getCollectionReviews = (
 	state: any,
 	collection: string,
-	sortOrder = 'DESC',
 ): TReviewFetchReturn => {
 	if (!state || !state.reviewStore) return;
-	const key = evaluateReviewStoreKey(collection, sortOrder);
-	const { isFetching, byCollectionIdAndSortOrder } = state.reviewStore;
-	const currentFetchingStatus =
-		isFetching?.byCollectionIdAndSortOrder[key] ?? true;
-	if (!byCollectionIdAndSortOrder[key])
+	const key = collection;
+	const { isFetching, byCollectionId } = state.reviewStore;
+	const currentFetchingStatus = isFetching?.byCollectionId[key] ?? true;
+	if (!byCollectionId[key])
 		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
-	const { reviews, total, nextOffset } = byCollectionIdAndSortOrder[key];
+	const { reviews, total, nextOffset } = byCollectionId[key];
 	return { reviews, total, nextOffset, isFetching };
 };
 
@@ -893,20 +889,60 @@ export const getPersonaReviews = (
 	state: any,
 	city: string,
 	persona: number,
-	sortOrder = 'DESC',
 ): TReviewFetchReturn => {
 	if (!state || !state.reviewStore) return;
-	const key = generateFilterKey(persona, city, sortOrder);
-	const { isFetching, byPersonaAndCityAndSortOrder } = state.reviewStore;
-	const currentFetchingStatus =
-		isFetching?.byCollectionIdAndSortOrder[key] ?? true;
-	if (!byPersonaAndCityAndSortOrder[key])
+	const key = generateFilterKey(persona, city);
+	const { isFetching, byPersonaAndCity } = state.reviewStore;
+	const currentFetchingStatus = isFetching?.byPersonaAndCity[key] ?? true;
+	if (!byPersonaAndCity[key])
 		return {
 			isFetching: !!currentFetchingStatus,
 			total: 0,
 			reviews: [],
 		};
-	const { reviews, total, nextOffset } = byPersonaAndCityAndSortOrder[key];
+	const { reviews, total, nextOffset } = byPersonaAndCity[key];
+	return { reviews, total, nextOffset, isFetching };
+};
+
+export const getCityCategoryReviews = (
+	state: any,
+	city: string,
+	categoryId: number,
+): TReviewFetchReturn => {
+	if (!state || !state.reviewStore) return;
+
+	const key = generateFilterKey(city, categoryId);
+
+	const { isFetching, byCityAndCategory } = state.reviewStore;
+
+	const currentFetchingStatus = isFetching?.byCityAndCategory[key] ?? true;
+
+	if (!byCityAndCategory[key])
+		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
+
+	const { reviews, total, nextOffset } = byCityAndCategory[key];
+
+	return { reviews, total, nextOffset, isFetching };
+};
+
+export const getCitySubCategoryReviews = (
+	state: any,
+	city: string,
+	subCategoryId: number,
+): TReviewFetchReturn => {
+	if (!state || !state.reviewStore) return;
+
+	const key = generateFilterKey(city, subCategoryId);
+
+	const { isFetching, byCityAndSubCategory } = state.reviewStore;
+
+	const currentFetchingStatus = isFetching?.byCityAndSubCategory[key] ?? true;
+
+	if (!byCityAndSubCategory[key])
+		return { isFetching: !!currentFetchingStatus, total: 0, reviews: [] };
+
+	const { reviews, total, nextOffset } = byCityAndSubCategory[key];
+
 	return { reviews, total, nextOffset, isFetching };
 };
 

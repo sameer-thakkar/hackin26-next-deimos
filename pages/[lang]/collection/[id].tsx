@@ -77,6 +77,7 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
 	DEVICE_TYPE,
+	EXTENDED_REVIEWS_ELIGIBLE_COLLECTIONS_IDS,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
@@ -513,6 +514,11 @@ CollectionsPage.getInitialProps = async ({
 			fetchReviewsByCollection({
 				collectionId: id,
 				secondaryCity: isSecondaryCity ? cityCode : null,
+				limit: EXTENDED_REVIEWS_ELIGIBLE_COLLECTIONS_IDS.includes(
+					Number(id),
+				)
+					? 40
+					: 8,
 			}),
 		),
 	];

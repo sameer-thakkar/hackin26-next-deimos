@@ -12,6 +12,8 @@ export type TProps = RequireExactlyOne<
 		customIllustration?: ReactNode;
 		index?: number;
 		isDayTripsCollection?: boolean;
+		categoryId?: number;
+		subCategoryId?: number;
 	},
 	'city' | 'collection'
 >;

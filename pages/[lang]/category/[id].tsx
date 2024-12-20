@@ -53,12 +53,14 @@ import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { batchFetchPOIInfo } from 'Thunks/poi';
 import { fetchProductListByCategoryId } from 'Thunks/productList';
+import { fetchReviewsByCityAndCategory } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import type { TCollection } from 'ReduxTypes/collection';
 
 import {
 	DEVICE_TYPE,
+	EXTENDED_REVIEWS_ELIGIBLE_CATEGORY_IDS_BY_CITY,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	LFC_SLICE_TYPES,
@@ -256,6 +258,13 @@ CategoryPage.getInitialProps = async ({
 			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
 		}
 
+		const hasExtendedReviewsCount =
+			EXTENDED_REVIEWS_ELIGIBLE_CATEGORY_IDS_BY_CITY[
+				Number(
+					currentCity.id,
+				) as keyof typeof EXTENDED_REVIEWS_ELIGIBLE_CATEGORY_IDS_BY_CITY
+			]?.[Number(id)] || false;
+
 		pagePromisesList.push(
 			store.dispatch(changeCity({ cityCode })),
 			store.dispatch(fetchBlogPosts({ categoryId: id, city: cityCode })),
@@ -272,6 +281,13 @@ CategoryPage.getInitialProps = async ({
 					cityCode,
 					lang,
 					minProductCount: 3,
+				}),
+			),
+			store.dispatch(
+				fetchReviewsByCityAndCategory({
+					city: cityCode,
+					categoryId: id,
+					limit: hasExtendedReviewsCount ? 40 : 8,
 				}),
 			),
 		);

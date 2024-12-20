@@ -2,25 +2,31 @@ import { generateFilterKey } from 'Utils/gen';
 import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
 
 import { ActionTypes } from 'Actions/actions';
-import {
+import type {
 	TReviewActionCityParam,
 	TReviewActionCollectionParam,
 	TReviewActionPersonaParam,
 	TReviewActionTGIDParam,
+	TReviewCityCategoryParam,
+	TReviewCitySubCategoryParam,
 	TReviewState,
 } from 'ReduxTypes/review';
 
 const initialState: TReviewState = {
 	byTgIdAndFilter: {},
-	byCollectionIdAndSortOrder: {},
-	byCityAndSortOrder: {},
-	byPersonaAndCityAndSortOrder: {},
+	byCollectionId: {},
+	byCity: {},
+	byPersonaAndCity: {},
+	byCityAndCategory: {},
+	byCityAndSubCategory: {},
 	status: {
 		isFetching: {
 			byTgIdAndFilter: {},
-			byCollectionIdAndSortOrder: {},
-			byCityAndSortOrder: {},
-			byPersonaAndCityAndSortOrder: {},
+			byCollectionId: {},
+			byCity: {},
+			byPersonaAndCity: {},
+			byCityAndCategory: {},
+			byCityAndSubCategory: {},
 		},
 	},
 };
@@ -80,7 +86,7 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.REQUEST_REVIEWS_BY_COLLECTION: {
-			const { collectionId, sortOrder } = <TReviewActionCollectionParam>(
+			const { collectionId } = <TReviewActionCollectionParam>(
 				action.payload
 			);
 			return {
@@ -89,11 +95,9 @@ export const reviewStore = (
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCollectionIdAndSortOrder: {
-							...state.status.isFetching
-								.byCollectionIdAndSortOrder,
-							[evaluateReviewStoreKey(collectionId, sortOrder)]:
-								true,
+						byCollectionId: {
+							...state.status.isFetching.byCollectionId,
+							[collectionId]: true,
 						},
 					},
 				},
@@ -101,44 +105,45 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.RECEIVE_REVIEWS_BY_COLLECTION: {
-			const { reviews, collectionId, sortOrder } = <
+			const { reviewsData, collectionId } = <
 				TReviewActionCollectionParam
 			>action.payload;
-			if (!reviews) return;
-			let { items, total, nextOffset } = reviews;
-			nextOffset ??= total;
-			const reviewsMap = state?.byCollectionIdAndSortOrder;
-			const key = evaluateReviewStoreKey(collectionId, sortOrder);
+			if (!reviewsData) return;
+			const { result } = reviewsData;
+			const { items, total } = result.reviews ?? {};
+			const reviewsMap = state?.byCollectionId;
+			const key = collectionId;
 			return {
 				...state,
 				status: {
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCollectionIdAndSortOrder: {
-							...state.status.isFetching
-								.byCollectionIdAndSortOrder,
+						byCollectionId: {
+							...state.status.isFetching.byCollectionId,
 							[key]: false,
 						},
 					},
 				},
-				byCollectionIdAndSortOrder: {
+				byCollectionId: {
 					...reviewsMap,
 					[key]: {
 						reviews: items,
 						total,
-						nextOffset,
 					},
 				},
 			};
 		}
 
 		case ActionTypes.APPEND_REVIEWS_BY_COLLECTION: {
-			const { reviews, collectionId, sortOrder } = <
+			const { reviewsData, collectionId } = <
 				TReviewActionCollectionParam
 			>action.payload;
-			if (!reviews) return;
-			let { items, total, nextOffset } = reviews;
+			if (!reviewsData) return;
+
+			const { result } = reviewsData;
+			const { items, total } = result.reviews ?? {};
+
 			/**
 			 * PAGINATION LOGIC
 			 * not using this right now because we
@@ -147,14 +152,13 @@ export const reviewStore = (
 			 * plan to show more reviews, pagination
 			 * can be used.
 			 */
-			nextOffset ??= total;
-			const reviewsMap = state?.byCollectionIdAndSortOrder;
-			const key = evaluateReviewStoreKey(collectionId, sortOrder);
+			const reviewsMap = state?.byCollectionId;
+			const key = collectionId;
 			let { reviews: storedReviews = [], nextOffset: currentOffset = 0 } =
-				state.byCollectionIdAndSortOrder[key];
+				state.byCollectionId[key];
 			const currentReviews = [...storedReviews];
 			currentOffset ??= 0;
-			if (nextOffset > currentOffset) {
+			if (total > currentOffset) {
 				currentReviews.push(...items);
 			}
 			return {
@@ -163,35 +167,34 @@ export const reviewStore = (
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCollectionIdAndFilter: {
-							...state.status.isFetching
-								.byCollectionIdAndSortOrder,
+						byCollectionId: {
+							...state.status.isFetching.byCollectionId,
 							[key]: false,
 						},
 					},
 				},
-				byCollectionIdAndFilter: {
+				byCollectionId: {
 					...reviewsMap,
 					[key]: {
 						reviews: currentReviews,
 						total,
-						nextOffset: Math.max(nextOffset, currentOffset),
+						nextOffset: Math.max(total, currentOffset),
 					},
 				},
 			};
 		}
 
 		case ActionTypes.REQUEST_REVIEWS_BY_CITY: {
-			const { city, sortOrder } = <TReviewActionCityParam>action.payload;
+			const { city } = <TReviewActionCityParam>action.payload;
 			return {
 				...state,
 				status: {
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCityAndSortOrder: {
-							...state.status.isFetching.byCityAndSortOrder,
-							[evaluateReviewStoreKey(city, sortOrder)]: true,
+						byCity: {
+							...state.status.isFetching.byCity,
+							[city]: true,
 						},
 					},
 				},
@@ -199,43 +202,47 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.RECEIVE_REVIEWS_BY_CITY: {
-			const { reviews, city, sortOrder } = <TReviewActionCityParam>(
+			const { reviewsData, city } = <TReviewActionCityParam>(
 				action.payload
 			);
-			if (!reviews) return;
-			let { items, total, nextOffset } = reviews;
-			nextOffset ??= total;
-			const reviewsMap = state?.byCityAndSortOrder;
-			const key = evaluateReviewStoreKey(city, sortOrder);
+
+			if (!reviewsData) return;
+
+			const { result } = reviewsData;
+			const { items, total } = result?.reviews ?? {};
+			const reviewsMap = state?.byCity;
+			const key = city;
+
 			return {
 				...state,
 				status: {
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCityAndSortOrder: {
-							...state.status.isFetching.byCityAndSortOrder,
+						byCity: {
+							...state.status.isFetching.byCity,
 							[key]: false,
 						},
 					},
 				},
-				byCityAndSortOrder: {
+				byCity: {
 					...reviewsMap,
 					[key]: {
 						reviews: items,
 						total,
-						nextOffset,
 					},
 				},
 			};
 		}
 
 		case ActionTypes.APPEND_REVIEWS_BY_CITY: {
-			const { reviews, city, sortOrder } = <TReviewActionCityParam>(
+			const { reviewsData, city } = <TReviewActionCityParam>(
 				action.payload
 			);
-			if (!reviews) return;
-			let { items, total, nextOffset } = reviews;
+			if (!reviewsData) return;
+
+			const { result } = reviewsData;
+			const { items, total } = result?.reviews ?? {};
 			/**
 			 * PAGINATION LOGIC
 			 * not using this right now because we
@@ -244,14 +251,13 @@ export const reviewStore = (
 			 * plan to show more reviews, pagination
 			 * can be used.
 			 */
-			nextOffset ??= total;
-			const reviewsMap = state?.byCityAndSortOrder;
-			const key = evaluateReviewStoreKey(city, sortOrder);
+			const reviewsMap = state?.byCity;
+			const key = city;
 			let { reviews: storedReviews = [], nextOffset: currentOffset = 0 } =
-				state.byCityAndSortOrder[key];
+				state.byCity[key];
 			const currentReviews = [...storedReviews];
 			currentOffset ??= 0;
-			if (nextOffset > currentOffset) {
+			if (total > currentOffset) {
 				currentReviews.push(...items);
 			}
 			return {
@@ -260,39 +266,35 @@ export const reviewStore = (
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byCityAndSortOrder: {
-							...state.status.isFetching.byCityAndSortOrder,
+						byCity: {
+							...state.status.isFetching.byCity,
 							[key]: false,
 						},
 					},
 				},
-				byCityAndSortOrder: {
+				byCity: {
 					...reviewsMap,
 					[key]: {
 						reviews: currentReviews,
 						total,
-						nextOffset: Math.max(nextOffset, currentOffset),
 					},
 				},
 			};
 		}
 
 		case ActionTypes.REQUEST_REVIEWS_BY_PERSONA: {
-			const {
-				personaAffinityId,
-				city,
-				sortOrder = '',
-			} = <TReviewActionPersonaParam>action.payload;
-			const key = generateFilterKey(personaAffinityId, city, sortOrder);
+			const { personaAffinityId, city } = <TReviewActionPersonaParam>(
+				action.payload
+			);
+			const key = generateFilterKey(personaAffinityId, city);
 			return {
 				...state,
 				status: {
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byPersonaAndCityAndSortOrder: {
-							...state.status.isFetching
-								.byPersonaAndCityAndSortOrder,
+						byPersonaAndCity: {
+							...state.status.isFetching.byPersonaAndCity,
 							[key]: true,
 						},
 					},
@@ -301,36 +303,144 @@ export const reviewStore = (
 		}
 
 		case ActionTypes.RECEIVE_REVIEWS_BY_PERSONA: {
-			const {
-				reviews,
-				personaAffinityId,
-				city,
-				sortOrder = '',
-			} = <TReviewActionPersonaParam>action.payload;
-			if (!reviews) return;
-			let { items, total, nextOffset } = reviews;
-			nextOffset ??= total;
-			const reviewsMap = state?.byPersonaAndCityAndSortOrder;
-			const key = generateFilterKey(personaAffinityId, city, sortOrder);
+			const { reviewsData, personaAffinityId, city } = <
+				TReviewActionPersonaParam
+			>action.payload;
+			if (!reviewsData) return;
+			const { result } = reviewsData;
+			const { items, total } = result?.reviews ?? {};
+			const reviewsMap = state?.byPersonaAndCity;
+			const key = generateFilterKey(personaAffinityId, city);
 			return {
 				...state,
 				status: {
 					...state.status,
 					isFetching: {
 						...state.status.isFetching,
-						byPersonaAndCityAndSortOrder: {
-							...state.status.isFetching
-								.byPersonaAndCityAndSortOrder,
+						byPersonaAndCity: {
+							...state.status.isFetching.byPersonaAndCity,
 							[key]: false,
 						},
 					},
 				},
-				byPersonaAndCityAndSortOrder: {
+				byPersonaAndCity: {
 					...reviewsMap,
 					[key]: {
 						reviews: items,
 						total,
-						nextOffset,
+					},
+				},
+			};
+		}
+
+		case ActionTypes.REQUEST_REVIEWS_BY_CITY_AND_CATEGORY: {
+			const { categoryId, city } = <TReviewCityCategoryParam>(
+				action.payload
+			);
+			const key = generateFilterKey(city, categoryId);
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byCityAndCategory: {
+							...state.status.isFetching.byCityAndCategory,
+							[key]: true,
+						},
+					},
+				},
+			};
+		}
+
+		case ActionTypes.RECEIVE_REVIEWS_BY_CITY_AND_CATEGORY: {
+			const { reviewsData, categoryId, city } = <
+				TReviewCityCategoryParam
+			>action.payload;
+
+			if (!reviewsData) return;
+
+			let { result } = reviewsData;
+			const { items, total } = result?.reviews ?? {};
+
+			const key = generateFilterKey(city, categoryId);
+
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...(state.status.isFetching ?? {}),
+						byCityAndCategory: {
+							...(state.status.isFetching.byCityAndCategory ??
+								{}),
+							[key]: false,
+						},
+					},
+				},
+				byCityAndCategory: {
+					...(state.byCityAndCategory ?? {}),
+					[key]: {
+						reviews: items,
+						total,
+					},
+				},
+			};
+		}
+
+		case ActionTypes.REQUEST_REVIEWS_BY_CITY_AND_SUBCATEGORY: {
+			const { subCategoryId, city } = <TReviewCitySubCategoryParam>(
+				action.payload
+			);
+
+			const key = generateFilterKey(city, subCategoryId);
+
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...state.status.isFetching,
+						byCityAndSubCategory: {
+							...(state.status.isFetching.byCityAndSubCategory ??
+								{}),
+							[key]: true,
+						},
+					},
+				},
+			};
+		}
+
+		case ActionTypes.RECEIVE_REVIEWS_BY_CITY_AND_SUBCATEGORY: {
+			const { reviewsData, subCategoryId, city } = <
+				TReviewCitySubCategoryParam
+			>action.payload;
+
+			if (!reviewsData) return;
+
+			let { result } = reviewsData;
+			const { items, total } = result?.reviews ?? {};
+
+			const key = generateFilterKey(city, subCategoryId);
+
+			return {
+				...state,
+				status: {
+					...state.status,
+					isFetching: {
+						...(state.status.isFetching ?? {}),
+						byCityAndSubCategory: {
+							...(state.status.isFetching.byCityAndSubCategory ??
+								{}),
+							[key]: false,
+						},
+					},
+				},
+				byCityAndSubCategory: {
+					...(state.byCityAndSubCategory ?? {}),
+					[key]: {
+						reviews: items,
+						total,
 					},
 				},
 			};

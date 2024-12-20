@@ -1,4 +1,4 @@
-import { TPaginationParams } from 'ReduxTypes/generics';
+import type { TPaginationParams } from 'ReduxTypes/generics';
 
 export type TReviewMedia = {
 	url: string;
@@ -40,17 +40,29 @@ export type TReview = {
 
 export type TResponse = TPaginationParams<TReview>;
 
+export type TReviewAPIResponse = {
+	result: {
+		reviews: {
+			items: TReview[];
+			total: number;
+		};
+	};
+};
+
 export type TReviewThunkBaseParam = {
 	filterType?: string;
 	lang?: string;
 	limit?: number;
 	offset?: number;
-	sortOrder?: string;
 	secondaryCity?: string;
 };
 
 export type TReviewActionBaseParam = TReviewThunkBaseParam & {
 	reviews?: TResponse;
+};
+
+export type TReviewActionBaseParamV2 = TReviewThunkBaseParam & {
+	reviewsData?: TReviewAPIResponse;
 };
 
 // TGID
@@ -72,7 +84,8 @@ export type TReviewThunkCollectionParam = Omit<
 > &
 	TCollection;
 
-export type TReviewActionCollectionParam = TReviewActionBaseParam & TCollection;
+export type TReviewActionCollectionParam = TReviewActionBaseParamV2 &
+	TCollection;
 
 // CITY
 
@@ -81,7 +94,7 @@ export type TCity = { city: string };
 export type TReviewThunkCityParam = Omit<TReviewThunkBaseParam, 'filterType'> &
 	TCity;
 
-export type TReviewActionCityParam = TReviewActionBaseParam & TCity;
+export type TReviewActionCityParam = TReviewActionBaseParamV2 & TCity;
 
 // PERSONA
 
@@ -94,9 +107,30 @@ export type TReviewThunkPersonaParam = Omit<
 	TPersona &
 	TCity;
 
-export type TReviewActionPersonaParam = TReviewActionBaseParam &
+export type TReviewActionPersonaParam = TReviewActionBaseParamV2 &
 	TPersona &
 	TCity;
+
+// City Category
+export type TCategory = { categoryId: number };
+
+export type TReviewCityCategoryParam = Omit<
+	TReviewActionBaseParamV2,
+	'filterType' | 'secondaryCity'
+> &
+	TCity &
+	TCategory;
+
+// City Sub Category
+
+export type TSubCategory = { subCategoryId: number };
+
+export type TReviewCitySubCategoryParam = Omit<
+	TReviewActionBaseParamV2,
+	'filterType' | 'secondaryCity'
+> &
+	TCity &
+	TSubCategory;
 
 export type TReviewStateReviews = Pick<TResponse, 'nextOffset' | 'total'> & {
 	reviews: TResponse['items'];
@@ -104,15 +138,19 @@ export type TReviewStateReviews = Pick<TResponse, 'nextOffset' | 'total'> & {
 
 export type TReviewState = {
 	byTgIdAndFilter: Record<string, TReviewStateReviews>;
-	byCollectionIdAndSortOrder: Record<string, TReviewStateReviews>;
-	byCityAndSortOrder: Record<string, TReviewStateReviews>;
-	byPersonaAndCityAndSortOrder: Record<string, TReviewStateReviews>;
+	byCollectionId: Record<string, TReviewStateReviews>;
+	byCity: Record<string, TReviewStateReviews>;
+	byPersonaAndCity: Record<string, TReviewStateReviews>;
+	byCityAndCategory: Record<string, TReviewStateReviews>;
+	byCityAndSubCategory: Record<string, TReviewStateReviews>;
 	status: {
 		isFetching: {
 			byTgIdAndFilter: Record<string, boolean>;
-			byCollectionIdAndSortOrder: Record<string, boolean>;
-			byCityAndSortOrder: Record<string, boolean>;
-			byPersonaAndCityAndSortOrder: Record<string, boolean>;
+			byCollectionId: Record<string, boolean>;
+			byCity: Record<string, boolean>;
+			byPersonaAndCity: Record<string, boolean>;
+			byCityAndCategory: Record<string, boolean>;
+			byCityAndSubCategory: Record<string, boolean>;
 		};
 	};
 };

@@ -44,11 +44,13 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchProductListBySubCategoryId } from 'Thunks/productList';
+import { fetchReviewsByCityAndSubCategory } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
 	DEVICE_TYPE,
+	EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	LFC_SLICE_TYPES,
@@ -179,6 +181,13 @@ SubCategoryPage.getInitialProps = async ({
 			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
 		}
 
+		const hasExtendedReviewsCount =
+			EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY[
+				Number(
+					cityId,
+				) as keyof typeof EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY
+			]?.[Number(id)] || false;
+
 		pagePromisesList.push(
 			store.dispatch(changeCity({ cityCode })),
 			store.dispatch(
@@ -189,6 +198,13 @@ SubCategoryPage.getInitialProps = async ({
 					cityLatitude,
 					cityLongitude,
 					cityCode,
+				}),
+			),
+			store.dispatch(
+				fetchReviewsByCityAndSubCategory({
+					city: cityCode,
+					subCategoryId: id,
+					limit: hasExtendedReviewsCount ? 40 : 8,
 				}),
 			),
 		);

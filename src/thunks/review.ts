@@ -10,16 +10,22 @@ import {
 	appendReviewsByCity,
 	appendReviewsByCollection,
 	receiveReviewsByCity,
+	receiveReviewsByCityAndCategory,
+	receiveReviewsByCityAndSubCategory,
 	receiveReviewsByCollection,
 	receiveReviewsByPersona,
 	receiveReviewsByTgid,
 	requestReviewsByCity,
+	requestReviewsByCityAndCategory,
+	requestReviewsByCityAndSubCategory,
 	requestReviewsByCollection,
 	requestReviewsByPersona,
 	requestReviewsByTgid,
 } from 'Actions/review';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type {
+	TReviewCityCategoryParam,
+	TReviewCitySubCategoryParam,
 	TReviewThunkCityParam,
 	TReviewThunkCollectionParam,
 	TReviewThunkPersonaParam,
@@ -62,7 +68,6 @@ export const fetchReviewsByCollection =
 		secondaryCity,
 		limit = 8,
 		offset = 0,
-		sortOrder = 'DESC',
 	}: Omit<TReviewThunkCollectionParam, 'lang'>) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -70,32 +75,36 @@ export const fetchReviewsByCollection =
 		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
-		const urlBase = `${apiCDNBaseUrl}/api/v1/collection/${collectionId}/reviews`;
+		const urlBase = `${apiCDNBaseUrl}/api/v2/collections/${collectionId}/reviews`;
 		const url = addQueryParamsToUrl(urlBase, {
 			limit,
 			offset,
-			sortOrder,
 			language: lang.toUpperCase(),
 			...(secondaryCity && {
 				'secondary-city': secondaryCity,
 			}),
-			domain: 'HEADOUT',
 		})!;
 
-		dispatch(requestReviewsByCollection({ collectionId, sortOrder }));
+		dispatch(requestReviewsByCollection({ collectionId }));
 
 		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
-				dispatch(
-					(offset === 0
-						? receiveReviewsByCollection
-						: appendReviewsByCollection)({
-						collectionId,
-						sortOrder,
-						reviews: json,
-					}),
-				);
+				if (offset === 0) {
+					dispatch(
+						receiveReviewsByCollection({
+							collectionId,
+							reviewsData: json,
+						}),
+					);
+				} else {
+					dispatch(
+						appendReviewsByCollection({
+							collectionId,
+							reviewsData: json,
+						}),
+					);
+				}
 			})
 			.catch(err => {
 				error(err);
@@ -105,40 +114,35 @@ export const fetchReviewsByCollection =
 	};
 
 export const fetchReviewsByCity =
-	({
-		city,
-		limit = 8,
-		offset = 0,
-		sortOrder = 'DESC',
-	}: Omit<TReviewThunkCityParam, 'lang'>) =>
+	({ city, limit = 8, offset = 0 }: Omit<TReviewThunkCityParam, 'lang'>) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state);
 		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
-		const urlBase = `${apiCDNBaseUrl}/api/v2/city/${city}/reviews`;
+		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/reviews`;
 		const url = addQueryParamsToUrl(urlBase, {
 			limit,
 			offset,
-			sortOrder,
 			language: lang.toUpperCase(),
 		})!;
 
-		dispatch(requestReviewsByCity({ city, sortOrder }));
+		dispatch(requestReviewsByCity({ city }));
 
 		return fetch(url)
 			.then(response => response.json())
 			.then(json => {
-				dispatch(
-					(offset === 0 ? receiveReviewsByCity : appendReviewsByCity)(
-						{
+				if (offset === 0) {
+					dispatch(
+						receiveReviewsByCity({
 							city,
-							sortOrder,
-							reviews: json,
-						},
-					),
-				);
+							reviewsData: json,
+						}),
+					);
+				} else {
+					dispatch(appendReviewsByCity({ city, reviewsData: json }));
+				}
 			})
 			.catch(err => {
 				error(err);
@@ -153,7 +157,6 @@ export const fetchReviewsByPersona =
 		city,
 		limit = 8,
 		offset = 0,
-		sortOrder = 'DESC',
 	}: Omit<TReviewThunkPersonaParam, 'lang'>) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -161,18 +164,15 @@ export const fetchReviewsByPersona =
 		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
 			state,
 		});
-		const urlBase = `${apiCDNBaseUrl}/api/v1/persona-affinities/${personaAffinityId}/reviews`;
+		const urlBase = `${apiCDNBaseUrl}/api/v2/persona-affinities/${personaAffinityId}/reviews/`;
 		const url = addQueryParamsToUrl(urlBase, {
 			city,
 			limit,
 			offset,
-			sortOrder,
 			language: lang.toUpperCase(),
 		})!;
 
-		dispatch(
-			requestReviewsByPersona({ city, sortOrder, personaAffinityId }),
-		);
+		dispatch(requestReviewsByPersona({ city, personaAffinityId }));
 
 		return fetch(url)
 			.then(response => response.json())
@@ -181,8 +181,7 @@ export const fetchReviewsByPersona =
 					receiveReviewsByPersona({
 						personaAffinityId,
 						city,
-						sortOrder,
-						reviews: json,
+						reviewsData: json,
 					}),
 				);
 			})
@@ -190,5 +189,83 @@ export const fetchReviewsByPersona =
 				error(err);
 				notify.showNetworkError(err);
 				dispatch(decrementAPICount());
+			});
+	};
+
+export const fetchReviewsByCityAndCategory =
+	({
+		categoryId,
+		city,
+		limit = 8,
+		offset = 0,
+	}: Omit<TReviewCityCategoryParam, 'lang' | 'reviews'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/categories/${categoryId}/reviews/`;
+		const url = addQueryParamsToUrl(urlBase, {
+			limit,
+			offset,
+			language: lang.toUpperCase(),
+		})!;
+
+		dispatch(requestReviewsByCityAndCategory({ city, categoryId }));
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveReviewsByCityAndCategory({
+						city,
+						categoryId,
+						reviewsData: json,
+					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchReviewsByCityAndSubCategory =
+	({
+		subCategoryId,
+		city,
+		limit = 8,
+		offset = 0,
+	}: Omit<TReviewCitySubCategoryParam, 'lang'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state);
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v3/cities/${city}/subcategories/${subCategoryId}/reviews/`;
+		const url = addQueryParamsToUrl(urlBase, {
+			limit,
+			offset,
+			language: lang.toUpperCase(),
+		})!;
+
+		dispatch(requestReviewsByCityAndSubCategory({ city, subCategoryId }));
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveReviewsByCityAndSubCategory({
+						city,
+						subCategoryId,
+						reviewsData: json,
+					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
 			});
 	};

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
@@ -42,7 +42,6 @@ import {
 import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE,
-	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 	SEARCH_LOCATION,
@@ -58,9 +57,6 @@ const ImagePromoBanner = dynamic(
 );
 const ReviewsSection = dynamic(
 	() => import('Components/desktop/globalReviewSection'),
-	{
-		ssr: false,
-	},
 );
 
 const PartnersSection = dynamic(

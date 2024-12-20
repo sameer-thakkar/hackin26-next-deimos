@@ -33,7 +33,6 @@ import { ANALYTICS_EVENTS, HOME_PAGE } from 'Constants/analytics';
 import {
 	BANNER_HOMEPAGE_MOBILE,
 	BANNER_IMAGE_URLS_MOBILE,
-	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
