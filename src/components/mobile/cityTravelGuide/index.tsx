@@ -40,6 +40,7 @@ import EmailSubscriptionBanner from '../emailSubscriptionBanner';
 import HorizontalCityCardList from '../horizontalCityCardList';
 import ItinerariesBlogSection from '../itinerariesBlogSection';
 import MustDoThingsVideo from '../mustDoThingsVideo';
+import ReelsSection from '../reelsSection';
 
 import { travelGuideStyles } from './styles';
 import type { TProps } from './types';
@@ -52,6 +53,7 @@ const TravelGuidePage = ({
 	cityCode,
 	paramLang,
 	nearByCityCodes,
+	showM3CityPage = false,
 }: TProps) => {
 	const citiesMap = useSelector((state: any) => getCitiesMap(state));
 	const styles = travelGuideStyles();
@@ -188,6 +190,10 @@ const TravelGuidePage = ({
 					)}
 				/>
 			</div>
+			<Conditional if={showM3CityPage}>
+				<ReelsSection showBackgroundGradient />
+			</Conditional>
+
 			<Conditional if={!isUserLoggedIn}>
 				<EmailSubscriptionBanner index={0} />
 			</Conditional>

@@ -102,6 +102,7 @@
 		"react-dom": "^18.3.1",
 		"react-gmaps": "^1.6.0",
 		"react-input-range": "^1.0.2",
+		"react-insta-stories": "^2.7.0",
 		"react-light-marquee": "^0.1.15",
 		"react-localization": "^1.0.18",
 		"react-lottie": "^1.2.3",

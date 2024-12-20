@@ -77,6 +77,7 @@ export const collectionItem = sva({
 			minWidth: '235px',
 			border: '1px solid #FFFFFF33',
 			background: '#FFFFFF1A',
+			backdropFilter: 'blur(6px)',
 			transition: 'transform 300ms cubic-bezier(0.7, 0, 0.3, 1)',
 			_active: {
 				transform: 'scale(0.98)',

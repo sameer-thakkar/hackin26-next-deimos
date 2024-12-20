@@ -7,7 +7,8 @@ import classNames from 'classnames';
 import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import {
-	shouldResolveTofuExperiment,
+	shouldResolveTofuM2Experiment,
+	shouldResolveTofuM3Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
@@ -27,7 +28,7 @@ import {
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -69,29 +70,39 @@ const CommonHeader = (props: any) => {
 	const { lang = 'en' } = query;
 	const isUser = useSelector(state => !isBot(state));
 
-	const cityPageVariant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuExperiment({
+	const cityPageM2Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM2Experiment({
 			isUser,
 			pageType: currentPage,
 			cityCode,
 			paramLang: lang,
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
 		noTrack: true,
 	});
-
+	const cityPageM3Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM3Experiment({
+			isUser,
+			pageType: currentPage,
+			cityCode,
+			paramLang: lang,
+		}),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
+		noTrack: true,
+	});
 	const showRevampedCityPage = showRevampedCityPageVariant({
 		isUser,
 		pageType: currentPage,
 		cityCode,
 		paramLang: lang,
-		cityPageVariant,
+		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
 	});
+
+	const isCityPage = isCityPageUrl(location.pathname);
+	const isCityPageRevamped = isCityPage && showRevampedCityPage;
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
-	const isCityPage = isCityPageUrl(location.pathname);
-	const isCityPageRevamped = isCityPage && showRevampedCityPage;
 	const [transparentBar, setTransparentBar] = useState(
 		isHomePage || isExperiencePage || isCityPageRevamped,
 	);

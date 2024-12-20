@@ -2266,6 +2266,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		BARCELONA:
 			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
 	},
+	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Steal recommendations from experts',
 	PLAN_YOUR_TRIP: 'Plan your trip',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Your travel guide for {0}',
 	TYPE_SOMETHING: 'Type something...',

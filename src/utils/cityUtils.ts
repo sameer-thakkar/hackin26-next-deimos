@@ -20,8 +20,9 @@ import {
 	RECENTLY_VIEWED_CITIES_KEY,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SITEMAP_PAGE_LIMIT,
-	TOFU_CITY_PAGE_EXP_CITY_CODES,
 	TOFU_CITY_PAGE_EXP_LANG_CODES,
+	TOFU_M2_CITY_PAGE_EXP_CITY_CODES,
+	TOFU_M3_CITY_PAGE_EXP_CITY_CODES,
 } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 
@@ -236,7 +237,42 @@ export const shouldResolveTofuExperiment = ({
 }) =>
 	isUser &&
 	pageType === PAGE_TYPE.CITY &&
-	TOFU_CITY_PAGE_EXP_CITY_CODES.includes(cityCode?.toUpperCase()) &&
+	[
+		...TOFU_M2_CITY_PAGE_EXP_CITY_CODES,
+		...TOFU_M3_CITY_PAGE_EXP_CITY_CODES,
+	].includes(cityCode?.toUpperCase()) &&
+	TOFU_CITY_PAGE_EXP_LANG_CODES.includes(paramLang?.toLowerCase());
+
+export const shouldResolveTofuM2Experiment = ({
+	isUser,
+	pageType,
+	cityCode,
+	paramLang,
+}: {
+	isUser: boolean;
+	pageType: string;
+	cityCode: string;
+	paramLang: string;
+}) =>
+	isUser &&
+	pageType === PAGE_TYPE.CITY &&
+	TOFU_M2_CITY_PAGE_EXP_CITY_CODES.includes(cityCode?.toUpperCase()) &&
+	TOFU_CITY_PAGE_EXP_LANG_CODES.includes(paramLang?.toLowerCase());
+
+export const shouldResolveTofuM3Experiment = ({
+	isUser,
+	pageType,
+	cityCode,
+	paramLang,
+}: {
+	isUser: boolean;
+	pageType: string;
+	cityCode: string;
+	paramLang: string;
+}) =>
+	isUser &&
+	pageType === PAGE_TYPE.CITY &&
+	TOFU_M3_CITY_PAGE_EXP_CITY_CODES.includes(cityCode?.toUpperCase()) &&
 	TOFU_CITY_PAGE_EXP_LANG_CODES.includes(paramLang?.toLowerCase());
 
 export const showRevampedCityPageVariant = ({
@@ -254,6 +290,48 @@ export const showRevampedCityPageVariant = ({
 }) =>
 	cityPageVariant === VARIANTS.CITY_PAGE_REVAMPED &&
 	shouldResolveTofuExperiment({
+		isUser,
+		pageType,
+		cityCode,
+		paramLang,
+	});
+
+export const showRevampedCityPageM2Variant = ({
+	isUser,
+	pageType,
+	cityCode,
+	paramLang,
+	cityPageVariant,
+}: {
+	isUser: boolean;
+	pageType: string;
+	cityCode: string;
+	paramLang: string;
+	cityPageVariant: string | null;
+}) =>
+	cityPageVariant === VARIANTS.CITY_PAGE_REVAMPED &&
+	shouldResolveTofuM2Experiment({
+		isUser,
+		pageType,
+		cityCode,
+		paramLang,
+	});
+
+export const showRevampedCityPageM3Variant = ({
+	isUser,
+	pageType,
+	cityCode,
+	paramLang,
+	cityPageVariant,
+}: {
+	isUser: boolean;
+	pageType: string;
+	cityCode: string;
+	paramLang: string;
+	cityPageVariant: string | null;
+}) =>
+	cityPageVariant === VARIANTS.CITY_PAGE_REVAMPED &&
+	shouldResolveTofuM3Experiment({
 		isUser,
 		pageType,
 		cityCode,

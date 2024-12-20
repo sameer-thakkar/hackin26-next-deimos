@@ -2646,12 +2646,8 @@ export const CITY_COLLECTION_SORT_TYPES = {
 	POPULAR: 'POPULAR',
 };
 
-export const TOFU_CITY_PAGE_EXP_CITY_CODES = [
-	'PARIS',
-	'SINGAPORE',
-	'DUBAI',
-	'ROME',
-];
+export const TOFU_M2_CITY_PAGE_EXP_CITY_CODES = ['SINGAPORE', 'ROME'];
+export const TOFU_M3_CITY_PAGE_EXP_CITY_CODES = ['PARIS', 'DUBAI'];
 
 export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
 

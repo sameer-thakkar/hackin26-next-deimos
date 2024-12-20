@@ -47,16 +47,8 @@ const SlideInOverlay = ({
 	onBackAction,
 }: Props) => {
 	const styles = fullPageSlideIn();
-	const collectionItemStyles = collectionItem();
-	const currenciesMap = useSelector((state: any) => getCurrenciesMap(state));
 
 	const showCollections = !!collectionsInfo.length;
-	const getPriceLabel = (price: number, currency: string) => {
-		const currencyObj = currenciesMap?.[currency];
-		const collectionStartingPrice = formatPrice(price, currencyObj);
-		const priceLabel = `${strings.FROM} ${collectionStartingPrice}`;
-		return priceLabel;
-	};
 
 	return (
 		<div className={styles.container}>
@@ -79,64 +71,68 @@ const SlideInOverlay = ({
 			/>
 
 			<Conditional if={showCollections}>
-				<div className={styles.collectionCarousel}>
-					{collectionsInfo.map(
-						({
-							image,
-							ratings,
-							displayName,
-							price,
-							currency,
-							url,
-						}) => (
-							<Link
-								className={collectionItemStyles.container}
-								href={url}
-								key={displayName}
-							>
-								<Image
-									src={image}
-									alt={displayName}
-									className={collectionItemStyles.image}
-									height={78}
-									width={58}
-								/>
-								<div
-									className={collectionItemStyles.textContent}
-								>
-									<Conditional if={ratings.show}>
-										<div
-											className={
-												collectionItemStyles.rating
-											}
-										>
-											<StarFullSvg
-												height={10}
-												width={10}
-											/>
-											<>
-												{ratings.average}{' '}
-												{`(${truncateNumber(
-													ratings.count,
-												)})`}
-											</>
-										</div>
-									</Conditional>
-									<h4 className={collectionItemStyles.title}>
-										{displayName}
-									</h4>
-									<h5 className={collectionItemStyles.price}>
-										{getPriceLabel(price, currency)}
-									</h5>
-								</div>
-								<div className={collectionItemStyles.arrow}>
-									<RightArrowChevron />
-								</div>
-							</Link>
-						),
-					)}
-				</div>
+				<VideoCollectionCardsCarousel
+					collectionsInfo={collectionsInfo}
+				/>
 			</Conditional>
+		</div>
+	);
+};
+
+export const VideoCollectionCardsCarousel = ({
+	collectionsInfo,
+}: {
+	collectionsInfo: TCollectionCardData[];
+}) => {
+	const styles = fullPageSlideIn();
+	const collectionItemStyles = collectionItem();
+	const currenciesMap = useSelector((state: any) => getCurrenciesMap(state));
+	const getPriceLabel = (price: number, currency: string) => {
+		const currencyObj = currenciesMap?.[currency];
+		const collectionStartingPrice = formatPrice(price, currencyObj);
+		const priceLabel = `${strings.FROM} ${collectionStartingPrice}`;
+		return priceLabel;
+	};
+
+	return (
+		<div className={styles.collectionCarousel}>
+			{collectionsInfo.map(
+				({ image, ratings, displayName, price, currency, url }) => (
+					<Link
+						className={collectionItemStyles.container}
+						href={url}
+						key={displayName}
+					>
+						<Image
+							src={image}
+							alt={displayName}
+							className={collectionItemStyles.image}
+							height={78}
+							width={58}
+						/>
+						<div className={collectionItemStyles.textContent}>
+							<Conditional if={ratings.show}>
+								<div className={collectionItemStyles.rating}>
+									<StarFullSvg height={10} width={10} />
+									<>
+										{ratings.average}{' '}
+										{`(${truncateNumber(ratings.count)})`}
+									</>
+								</div>
+							</Conditional>
+							<h4 className={collectionItemStyles.title}>
+								{displayName}
+							</h4>
+							<h5 className={collectionItemStyles.price}>
+								{getPriceLabel(price, currency)}
+							</h5>
+						</div>
+						<div className={collectionItemStyles.arrow}>
+							<RightArrowChevron />
+						</div>
+					</Link>
+				),
+			)}
 		</div>
 	);
 };

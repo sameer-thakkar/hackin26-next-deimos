@@ -422,6 +422,9 @@ export const ANALYTICS_EVENTS = {
 			'Affirm Payment Method Status Toggled',
 		AFFIRM_PAYMENT_METHOD_CTA_CLICKED: 'Affirm Payment Method CTA Clicked',
 	},
+	REELS_SLICE_VIEWED: 'Reels Slice Viewed',
+	REEL_ITEM_CLICKED: 'Reel Item Clicked',
+	REEL_ITEM_CLOSED: 'Reel Item Closed',
 };
 
 export const SELECT_PAGE = {

@@ -50,7 +50,8 @@ const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
 const DAY_TRIPS_COLLECTION_PAGE_REVAMP = 'Day Trips Collection Page Revamp';
 const MIXPANEL_SESSION_REPLAY = 'Mixpanel Session Replay';
 const HOME_CURRENCY_EXPERIMENT = 'Home Currency Experiment v2';
-const TOFU_CITY_PAGE = 'Tofu City Page Revamp M2';
+const TOFU_CITY_PAGE_M2 = 'Tofu City Page Revamp M2';
+const TOFU_CITY_PAGE_M3 = 'Tofu City Page Revamp M3';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
 const CANCELLATION_INSURANCE_EXPERIMENT = 'Cancellation Insurance v1';
 const BRAND_LOADER_EXP = 'New Loader Experiment';
@@ -74,7 +75,8 @@ export const EXPERIMENT_NAMES = {
 	SEARCH_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
-	TOFU_CITY_PAGE,
+	TOFU_CITY_PAGE_M2,
+	TOFU_CITY_PAGE_M3,
 };
 
 export const EXPERIMENTS = {
@@ -161,10 +163,15 @@ export const EXPERIMENTS = {
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
 	),
-	[TOFU_CITY_PAGE]: new Experiment(
-		EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+	[TOFU_CITY_PAGE_M2]: new Experiment(
+		EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
 		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
 		[50, 50],
+	),
+	[TOFU_CITY_PAGE_M3]: new Experiment(
+		EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
+		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
+		[100, 0],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

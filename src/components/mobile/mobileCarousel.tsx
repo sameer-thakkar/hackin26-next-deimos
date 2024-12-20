@@ -1,3 +1,5 @@
+import { forwardRef } from 'react';
+
 import { cva } from '@headout/pixie/css';
 
 const mobileCarouselContainerStyles = cva({
@@ -38,12 +40,20 @@ type TProps = {
 	children: React.ReactNode;
 };
 
-const MobileCarousel = ({
-	gridSpace = 'small',
-	gap = 'small',
-	children,
-}: TProps) => {
-	const containerClass = mobileCarouselContainerStyles({ gridSpace, gap });
-	return <div className={containerClass}>{children}</div>;
-};
+const MobileCarousel = forwardRef<HTMLDivElement, TProps>(
+	({ gridSpace = 'small', gap = 'small', children }, ref) => {
+		const containerClass = mobileCarouselContainerStyles({
+			gridSpace,
+			gap,
+		});
+		return (
+			<div ref={ref} className={containerClass}>
+				{children}
+			</div>
+		);
+	},
+);
+
+MobileCarousel.displayName = 'MobileCarousel';
+
 export default MobileCarousel;

@@ -70,6 +70,9 @@ import {
 	getGlobalPageUrlAsPath,
 	getSectionTabInfos,
 	shouldResolveTofuExperiment,
+	shouldResolveTofuM2Experiment,
+	shouldResolveTofuM3Experiment,
+	showRevampedCityPageM3Variant,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -84,6 +87,8 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
+	getProductCard,
+	getRecentlyViewedProductIds,
 	isBot,
 } from 'Utils/stateUtils';
 import {
@@ -108,12 +113,13 @@ import {
 	CITY_FILTER_TYPE,
 	CITY_PAGE_CONTENT_START_ID,
 	CITY_TRAVEL_GUIDE_VIDEO,
+	GLOBAL_CITY_CODE,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -144,6 +150,12 @@ const SectionsTabCarousel = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'SectionTabsCarousel' */ 'Components/mobile/sectionsTabCarousel'
+		),
+);
+const ReelsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ReelsSection' */ 'Components/mobile/reelsSection'
 		),
 );
 
@@ -192,9 +204,6 @@ const CityPageWrapper = styled.div`
 	&.revamped-city-page {
 		.search-input-wrapper {
 			margin-inline: 1rem !important;
-		}
-		.search-feed-container + div {
-			margin-block-start: -10px;
 		}
 		.feed-elements-heading {
 			padding-inline: 1rem;
@@ -333,6 +342,13 @@ const CityPageWrapper = styled.div`
 		.-mt-10 {
 			margin-top: -10px;
 		}
+		.reels-background-gradient {
+			background: linear-gradient(180deg, #fff2f8 0%, #fefefe 100%);
+			width: 100%;
+			height: 23.4375rem;
+			position: absolute;
+			top: 190px;
+		}
 	}
 `;
 
@@ -376,16 +392,35 @@ const CitiesPageElements = ({
 }: any) => {
 	const [travelGuideDrawerOpen, setTravelGuideDrawerOpen] = useState(false);
 	const isUser = useSelector(state => !isBot(state));
-	const cityPageVariant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuExperiment({
+	const cityPageM2Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM2Experiment({
 			isUser,
 			pageType,
 			cityCode,
 			paramLang,
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
+	});
+	const cityPageM3Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM3Experiment({
+			isUser,
+			pageType,
+			cityCode,
+			paramLang,
+		}),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
 	});
 
+	const isRecentlyViewedSectionPresent = useSelector(state => {
+		let productIds = getRecentlyViewedProductIds(
+			state,
+			cityCode || GLOBAL_CITY_CODE,
+		);
+		productIds = productIds
+			?.map((id: any) => getProductCard(state, id))
+			?.map((p: any) => p?.id);
+		return productIds?.length > 0;
+	});
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -474,7 +509,8 @@ const CitiesPageElements = ({
 			cityCode,
 			paramLang,
 		}) &&
-		cityPageVariant === null
+		cityPageM2Variant === null &&
+		cityPageM3Variant === null
 	)
 		return <PageLoader />;
 
@@ -483,8 +519,16 @@ const CitiesPageElements = ({
 		pageType,
 		cityCode,
 		paramLang,
-		cityPageVariant,
+		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
 	});
+	const showM3CityPage = showRevampedCityPageM3Variant({
+		isUser,
+		pageType,
+		cityCode,
+		paramLang,
+		cityPageVariant: cityPageM3Variant,
+	});
+
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
 	);
@@ -538,6 +582,7 @@ const CitiesPageElements = ({
 						paramLang={paramLang}
 						nearByCityCodes={nearByCityCodes}
 						blogPosts={blogPosts}
+						showM3CityPage={showM3CityPage}
 					/>
 				</Drawer>
 			</Conditional>
@@ -563,6 +608,14 @@ const CitiesPageElements = ({
 					showUpdatedProductCard={showRevampedCityPage}
 					showMiniProductCard={showRevampedCityPage}
 				/>
+				<Conditional if={showRevampedCityPage && showM3CityPage}>
+					<Conditional if={!isRecentlyViewedSectionPresent}>
+						<div className='reels-background-gradient' />
+					</Conditional>
+					<ReelsSection
+						showBackgroundGradient={isRecentlyViewedSectionPresent}
+					/>
+				</Conditional>
 				<Conditional if={showRevampedCityPage}>
 					<TopAttractionSectionV2
 						lang={paramLang}

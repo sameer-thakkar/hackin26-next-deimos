@@ -24,7 +24,8 @@ import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 import useABTesting from 'Hooks/useABTesting';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
-	shouldResolveTofuExperiment,
+	shouldResolveTofuM2Experiment,
+	shouldResolveTofuM3Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -380,24 +381,35 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isUser = useSelector(state => !isBot(state));
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
-	const cityPageVariant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuExperiment({
+
+	const cityPageM2Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM2Experiment({
 			isUser,
 			pageType: currentPage,
 			cityCode,
 			paramLang: languageCode || '',
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
 		noTrack: true,
 	});
-
+	const cityPageM3Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM3Experiment({
+			isUser,
+			pageType: currentPage,
+			cityCode,
+			paramLang: languageCode || '',
+		}),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
+		noTrack: true,
+	});
 	const showRevampedCityPage = showRevampedCityPageVariant({
 		isUser,
 		pageType: currentPage,
 		cityCode,
 		paramLang: languageCode || '',
-		cityPageVariant,
+		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
 	});
+
 	const isCityPageRevamped =
 		isCityPageUrl(location.pathname) && showRevampedCityPage;
 

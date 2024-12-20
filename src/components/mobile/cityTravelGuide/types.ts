@@ -9,4 +9,5 @@ export type TProps = {
 	paramLang: string;
 	nearByCityCodes: string[];
 	blogPosts: Array<TBlogPostType>;
+	showM3CityPage: boolean;
 };
