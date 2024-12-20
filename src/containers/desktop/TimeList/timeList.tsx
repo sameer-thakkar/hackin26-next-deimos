@@ -188,6 +188,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			this.getTimeItemsToDisplay().showFlexibleStartBanner;
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
+
 		if (isFlexiStartTime) {
 			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
 			this.selectFirstAvailableTimeSlot();
@@ -389,7 +390,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		const flexiToursMap = getFlexiTours(tourMap);
 		let showFlexibleStartBanner = false;
 		let flexiToursTimeInventoryMap;
-		if ((flexiToursMap as any).length > 0) {
+		if (Object.keys(flexiToursMap || {}).length > 0) {
 			const flexiToursIds = takeOutKeys(flexiToursMap);
 			showFlexibleStartBanner = true;
 			flexiToursTimeInventoryMap = (this as any).timeInventoryMap.filter(
