@@ -120,15 +120,6 @@ export const getSeatmapBookingDetails = ({
 			  )
 			: null;
 
-	// eslint-disable-next-line no-console
-	console.log('debug fetchSeatmapBreakup', {
-		selectedVendorId,
-		selectedTourId,
-		insuranceConfig,
-		insuranceConfigs,
-		flexiCancellationOptIn,
-	});
-
 	return {
 		comment: `${getSmartLookUrl() || ''} | ${
 			getClarityUrl() || ''

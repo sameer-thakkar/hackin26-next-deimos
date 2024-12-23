@@ -40,7 +40,7 @@ import {
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import { getCityCountryName } from 'Utils/cityUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -80,6 +80,7 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -392,7 +393,7 @@ class ProductPageElements extends ProductPageBase {
 			hasScrolled: false,
 		};
 	}
-	cancellationInsuranceABTestingVariant = null;
+	cancellationInsuranceABTestingVariant: string | null = null;
 
 	componentDidMount() {
 		const { location, product } = this.props;
@@ -417,17 +418,6 @@ class ProductPageElements extends ProductPageBase {
 				threshold: 0,
 			},
 		);
-
-		const hasFlexibleCancellation = product?.insuranceConfigs?.[0];
-		const hasFreeCancellation = product?.cancellationPolicyV2?.cancellable;
-
-		if (hasFlexibleCancellation && !hasFreeCancellation) {
-			this.cancellationInsuranceABTestingVariant = getABTestingVariant(
-				EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-				// @ts-expect-error TS(2339): Property 'cookies' does not exist on type 'Readonl... Remove this comment to see the full error message
-				this.props.cookies,
-			);
-		}
 
 		this.sendAnalyticsEvents();
 	}
@@ -478,6 +468,22 @@ class ProductPageElements extends ProductPageBase {
 
 				this.setState({ hasScrolled: true });
 			}
+		}
+
+		const hasFlexibleCancellation = product?.insuranceConfigs?.[0];
+		const hasFreeCancellation = product?.cancellationPolicyV2?.cancellable;
+
+		if (
+			hasFlexibleCancellation &&
+			!hasFreeCancellation &&
+			!this.cancellationInsuranceABTestingVariant &&
+			this.props.hsid !== HSID_DEFAULT_VALUE
+		) {
+			this.cancellationInsuranceABTestingVariant =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
+					this.props.hsid,
+				);
 		}
 	}
 
