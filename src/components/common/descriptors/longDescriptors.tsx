@@ -367,7 +367,7 @@ const LongDescriptors = ({
 			poiInfo.some(
 				(poiData: TPoiData) => poiData.operatingSchedules?.length,
 			) &&
-			product.operatingScheduleInfo;
+			!!product.operatingScheduleInfo;
 
 		if (hasOperatingHours) {
 			availableDescriptors.push(ProductDescriptor.OPERATING_HOURS);
@@ -424,7 +424,9 @@ const LongDescriptors = ({
 			const flexibleCancellationIndex = availableDescriptors.indexOf(
 				ProductDescriptor.FLEXIBLE_CANCELLATION,
 			);
-			availableDescriptors.splice(flexibleCancellationIndex, 1);
+			if (flexibleCancellationIndex !== -1) {
+				availableDescriptors.splice(flexibleCancellationIndex, 1);
+			}
 		}
 
 		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
