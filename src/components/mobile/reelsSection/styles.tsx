@@ -5,6 +5,8 @@ export const reelTileStyles = sva({
 	base: {
 		tileContainer: {
 			minWidth: '7rem',
+			width: '7rem',
+			maxWidth: '7rem',
 			height: '10.75rem',
 			maxHeight: '10.75rem',
 			padding: '.375rem',
@@ -29,7 +31,7 @@ export const reelTileStyles = sva({
 				maxHeight: '100%',
 				height: '10rem',
 			},
-			'& video': {
+			'& img': {
 				overflow: 'hidden',
 				borderRadius: '20px',
 				maxHeight: '100%',

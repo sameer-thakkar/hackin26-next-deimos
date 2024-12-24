@@ -142,7 +142,7 @@ const ReelsSection = ({
 				{stories.map((story, index) => (
 					<ReelTile
 						key={index}
-						videoUrl={story[0].url}
+						poster={story[0].poster}
 						openReelPopup={() => openReelPopup(index)}
 						creatorId={story[0].creatorInfo.instaId}
 					/>

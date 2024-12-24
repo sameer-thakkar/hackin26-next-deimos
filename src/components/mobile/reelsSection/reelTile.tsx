@@ -1,39 +1,35 @@
 import React, { useRef } from 'react';
 
-import Video from 'Components/common/video';
+import Image from 'Components/common/image';
+import { PlayButton } from 'Components/common/video/style';
 
-import useOnScreen from 'Hooks/useOnScreen';
+import { PlaySvg } from 'Assets/commonSvgs';
 
 import { reelTileStyles } from './styles';
 
 type TProps = {
-	videoUrl: string;
+	poster: {
+		url: string;
+		alt: string;
+	};
 	openReelPopup: () => void;
 	creatorId: string;
 };
-const ReelTile = ({ videoUrl, openReelPopup, creatorId }: TProps) => {
+const ReelTile = ({ poster, openReelPopup, creatorId }: TProps) => {
 	const styles = reelTileStyles();
-	const tileRef = useRef<HTMLDivElement | null>(null);
-	const isOnScreen = useOnScreen({
-		ref: tileRef,
-		options: {
-			threshold: 0.85,
-		},
-	});
+
 	return (
-		<div
-			ref={tileRef}
-			onClick={openReelPopup}
-			className={styles.tileContainer}
-		>
+		<div onClick={openReelPopup} className={styles.tileContainer}>
 			<div className='inner-border'>
-				<Video
-					url={videoUrl}
-					isMuted
+				<Image
+					src={poster.url}
 					width={92}
-					currentlyPlaying={isOnScreen}
-					shouldAutoPlay={false}
+					height={152}
+					alt={poster.alt}
 				/>
+				<PlayButton>
+					<PlaySvg />
+				</PlayButton>
 				<div className={styles.videoOverlay}>
 					<p className={styles.creatorLabel}>{creatorId}</p>
 				</div>

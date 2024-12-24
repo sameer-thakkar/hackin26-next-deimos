@@ -127,6 +127,7 @@ const MustDoThingsVideo = ({
 					fallbackImage={{
 						url: fallbackImageUrl,
 					}}
+					shouldAutoPlay={false}
 					isMuted
 					width={343}
 					height={194}
