@@ -27,7 +27,10 @@ import {
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
+import {
+	computeDaysTillExperience,
+	formatInMonthTitleFormat,
+} from 'Utils/dateUtils';
 import {
 	getExitIntentPopupProps,
 	getOnMouseExitBehaviourConfig,
@@ -37,6 +40,7 @@ import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions, getTourCityCode } from 'Utils/productUtils';
 import {
 	getBooking,
+	getCalendarInventories,
 	getDomainConfig,
 	getHost,
 	getPriceFetchingStatus,
@@ -45,7 +49,7 @@ import {
 } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { GRAND_PRIX, PAGE_TYPE } from 'Constants/constants';
+import { CALENDAR_CONSTS, GRAND_PRIX, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -69,6 +73,8 @@ const DateTimeWrapper = styled.div`
 		hasBookPageInstructions,
 	}) =>
 		hasBookPageInstructions ? '1.875rem 0 2.25rem' : '3.125rem 0 2.25rem'};
+
+	position: relative;
 
 	.date-time-content {
 		display: flex;
@@ -135,6 +141,7 @@ type SvgTourScreenProps = {
 	host?: string;
 	domainConfig?: any;
 	router?: any;
+	inventoryData?: any;
 };
 
 type SvgTourScreenState = any;
@@ -219,12 +226,62 @@ class SvgTourScreen extends React.Component<
 		});
 	};
 
+	getInventoryStats = () => {
+		const monthWiseCount: any = {};
+		let maxInvInAMonth = 0,
+			totalInvs = 0;
+
+		let { inventoryMap } = this.props.inventoryData;
+		let minInventoryMap = new Map(Object.entries(inventoryMap));
+
+		minInventoryMap.forEach((_inv: any, date: any) => {
+			const month = formatInMonthTitleFormat(date);
+			let count = monthWiseCount[month];
+			totalInvs++;
+			if (count) {
+				monthWiseCount[month] = ++count;
+			} else {
+				monthWiseCount[month] = 1;
+			}
+		});
+
+		Object.values(monthWiseCount).forEach(invsCount => {
+			if ((invsCount as any) > maxInvInAMonth)
+				// @ts-expect-error TS(2322): Type 'unknown' is not assignable to type 'number'.
+				maxInvInAMonth = invsCount;
+		});
+
+		return {
+			totalInvs,
+			maxInvInAMonth,
+		};
+	};
+
+	getCalendarType = (totalInvs: any, maxInvInAMonth: any) => {
+		const { CAL_TYPES, MAX_INVS_IN_DATE_LIST_CAL, TOTAL_WEEK_DAYS } =
+			CALENDAR_CONSTS;
+
+		if (totalInvs <= MAX_INVS_IN_DATE_LIST_CAL)
+			return CAL_TYPES.DATE_LIST_CALENDAR;
+		if (maxInvInAMonth <= TOTAL_WEEK_DAYS)
+			return CAL_TYPES.SEVEN_DAY_CALENDAR;
+		return CAL_TYPES.REGULAR_CALENDAR;
+	};
+
 	render() {
 		// @ts-expect-error TS(2339): Property 'lang' does not exist on type 'Readonly<S... Remove this comment to see the full error message
 		const { id, isPriceFetchInProgress, product, booking } = this.props;
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const isGrandPrixProduct = checkIfGrandPrixProduct(id);
+
+		const calendarType = this.getCalendarType(
+			this.getInventoryStats().totalInvs,
+			this.getInventoryStats().maxInvInAMonth,
+		);
+
+		const isDateListCalendar =
+			calendarType === CALENDAR_CONSTS.CAL_TYPES.DATE_LIST_CALENDAR;
 
 		if (
 			isPriceFetchInProgress ||
@@ -235,7 +292,9 @@ class SvgTourScreen extends React.Component<
 		return (
 			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>
 				<BookingFlowHeader />
-				<Conditional if={this.state.isCalendarOpen}>
+				<Conditional
+					if={this.state.isCalendarOpen && !isDateListCalendar}
+				>
 					<Calendar
 						isSvgCalendar
 						id={this.props.id}
@@ -250,8 +309,7 @@ class SvgTourScreen extends React.Component<
 						]}
 					/>
 				</Conditional>
-
-				<Conditional if={booking?.selectedDate}>
+				<Conditional if={isDateListCalendar || booking?.selectedDate}>
 					<div className='desktop-svg-select-screen-page-container'>
 						<div className='desktop-svg-select-screen-page-wrapper'>
 							<BannerWrapper>
@@ -305,6 +363,32 @@ class SvgTourScreen extends React.Component<
 											}
 											toggleCalendar={this.toggleCalendar}
 										/>
+										<Conditional
+											if={
+												this.state.isCalendarOpen &&
+												isDateListCalendar
+											}
+										>
+											<Calendar
+												isSvgCalendar
+												id={this.props.id}
+												closeOnOverlayClicked={Boolean(
+													booking?.selectedDate,
+												)}
+												trackDateSelected={
+													this.trackDateSelected
+												}
+												onClose={() =>
+													this.toggleCalendar?.(false)
+												}
+												excludedClassesForClosingCalendar={[
+													'date-selection-wrapper',
+													'date-selection-button',
+													'dropdown-div',
+													'dropdown-svg',
+												]}
+											/>
+										</Conditional>
 									</div>
 									<div className='time-wrap'>
 										<TitleSelectScreen
@@ -351,6 +435,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		product: getProduct(state, id),
 		booking: getBooking(state, id),
 		isPriceFetchInProgress: getPriceFetchingStatus(state, id),
+		inventoryData: getCalendarInventories(state, id),
 		host: getHost(state),
 		domainConfig: getDomainConfig(state),
 	};

@@ -124,6 +124,7 @@ const Calendar = ({
 	changeQueryOnSelection,
 	isCrossSell = false,
 	showLoader = true,
+	isSvgCalendar = false,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -688,6 +689,7 @@ const Calendar = ({
 		onClose,
 		highlightSelectedDate,
 		showDiscountStars: isSeatmap,
+		isSvgCalendar,
 	};
 	if (hasCustomDateChange || isSingleCalendar) {
 		return <RegularCalendarForBroadway {...propsObj} />;

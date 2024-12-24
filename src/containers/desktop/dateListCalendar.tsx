@@ -16,7 +16,7 @@ import { getCurrenciesMap } from 'Utils/stateUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const CalendarWrapper = styled.div`
+const CalendarWrapper = styled.div<{ isSvgCalendar?: boolean }>`
 	position: absolute;
 	margin-top: 0.25rem;
 	background: ${colors.WHITE};
@@ -46,6 +46,14 @@ const CalendarWrapper = styled.div`
 	&::-webkit-scrollbar-thumb {
 		background-color: ${colors.GREY_DS.G5};
 	}
+
+	${({ isSvgCalendar }) =>
+		isSvgCalendar
+			? `
+			width: 100%;
+			left: 0;
+		`
+			: ''}
 `;
 
 const SelectedAndHoveredState = css`
@@ -138,6 +146,7 @@ const DateListCalendar = ({
 	sendCalendarOpenedEvent,
 	currenciesMap,
 	lang = 'en',
+	isSvgCalendar = false,
 }: any) => {
 	const inventoryMonths = inventoryListsMap.keys();
 	const pricingTrimRule = usePricingTrimingRule(
@@ -223,7 +232,11 @@ const DateListCalendar = ({
 	}, [id, sendCalendarOpenedEvent, type]);
 
 	return (
-		<CalendarWrapper ref={selfRef} className={wrapperClass}>
+		<CalendarWrapper
+			isSvgCalendar={isSvgCalendar}
+			ref={selfRef}
+			className={wrapperClass}
+		>
 			{getCalendarHTML()}
 		</CalendarWrapper>
 	);
