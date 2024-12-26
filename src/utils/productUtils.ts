@@ -394,7 +394,7 @@ export const getProductMetaDescription = (product: any) => {
 	);
 };
 
-export const htmlEscapeQuoates = (str: any) => str.replace(/\"/g, '&quot;');
+export const htmlEscapeQuotes = (str: any) => str.replace(/\"/g, '&quot;');
 
 export const getProductMetaTags = ({ product, paramLang }: any) => {
 	if (!product) return null;
@@ -405,16 +405,16 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 		`<meta property="og:url" content="${getURLSlugForEntity({
 			product,
 		})}" />`,
-		`<meta property="og:description" content="${htmlEscapeQuoates(
+		`<meta property="og:description" content="${htmlEscapeQuotes(
 			getProductMetaDescription(product),
 		)}" />`,
-		`<meta name="twitter:description" content="${htmlEscapeQuoates(
+		`<meta name="twitter:description" content="${htmlEscapeQuotes(
 			getProductMetaDescription(product),
 		)}" />`,
-		`<meta property="og:title" content="${htmlEscapeQuoates(
+		`<meta property="og:title" content="${htmlEscapeQuotes(
 			getProductPageTitle(product),
 		)}" />`,
-		`<meta property="twitter:title" content="${htmlEscapeQuoates(
+		`<meta property="twitter:title" content="${htmlEscapeQuotes(
 			getProductPageTitle(product),
 		)}" />`,
 		'<meta name="twitter:card" content="summary_large_image" />',
@@ -425,7 +425,9 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 		`<meta property="product:availability" content="${
 			listingPrice ? 'instock' : 'out of stock'
 		}" />`,
-		`<meta property="product:category" content="${product?.primaryCollection?.displayName}" />`,
+		`<meta property="product:category" content="${htmlEscapeQuotes(
+			product?.primaryCollection?.displayName,
+		)}" />`,
 		'<meta property="product:condition" content="new" />',
 		`<meta property="og:price:amount" content="${
 			listingPrice ? listingPrice?.finalPrice : ''
@@ -437,7 +439,7 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 		`<meta property="product:price:currency" content="${product?.currency?.code}" />`,
 		`<meta name="keywords" content="${displayTags.join(
 			', ',
-		)} ${getCityDisplayName(product)}, ${htmlEscapeQuoates(
+		)} ${getCityDisplayName(product)}, ${htmlEscapeQuotes(
 			name,
 		)}, tickets, discount, best price, top-rated, reviews" />`,
 	];
