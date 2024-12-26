@@ -426,7 +426,7 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 			listingPrice ? 'instock' : 'out of stock'
 		}" />`,
 		`<meta property="product:category" content="${htmlEscapeQuotes(
-			product?.primaryCollection?.displayName,
+			product?.primaryCollection?.displayName || '',
 		)}" />`,
 		'<meta property="product:condition" content="new" />',
 		`<meta property="og:price:amount" content="${
