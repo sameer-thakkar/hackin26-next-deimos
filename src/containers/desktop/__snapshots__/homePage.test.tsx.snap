@@ -7156,10 +7156,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       class="core-column-container"
     >
       <a
-        href="/mandai-wildlife-reserve-c-3715"
+        href="/paris-disneyland-tickets/disneyland-paris-1-day-ticket-e-10209"
       >
         <div
-          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:h_25rem [@media_only_screen_and_(max-width:_768px)]:w_20.4375rem [@media_only_screen_and_(min-width:_768px)]:h_18.75rem [@media_only_screen_and_(min-width:_768px)]:w_75rem"
+          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[21.375rem] [@media_only_screen_and_(max-width:_768px)]:h_[26.14rem] [@media_only_screen_and_(min-width:_768px)]:h_[25.0625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
         >
           <div />
         </div>

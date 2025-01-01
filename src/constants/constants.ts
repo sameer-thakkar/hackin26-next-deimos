@@ -1816,9 +1816,9 @@ export const HEARTS_LOTTIE_URL =
 export const FIREWORKS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/fireworksAnimation.json';
 
-export const MANDAI_PROMO_LOTTIE = {
-	MWEB: 'https://cdn-imgix.headout.com/assets/lottie/mandai-mweb.json',
-	DWEB: 'https://cdn-imgix.headout.com/assets/lottie/mandai-dweb.json',
+export const DISNEY_PROMO_LOTTIE = {
+	MWEB: 'https://cdn-imgix.headout.com/assets/lottie/disney-mweb-3.json',
+	DWEB: 'https://cdn-imgix.headout.com/assets/lottie/disney-dweb-2.json',
 };
 
 export const STUDENTBEANS_CONNECT_LINK = {

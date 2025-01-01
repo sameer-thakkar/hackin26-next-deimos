@@ -458,7 +458,7 @@ export const HOME_PAGE = {
 	BEST_PARTNERS: 'Best Partners',
 	BROWSE_BY_THEMES: 'Browse By Themes',
 	PROMO_BANNER: {
-		MANDAI_WILDLIFE: 'Mandai Wildlife Reserve Promo Banner',
+		DISNEY_PARIS: 'Disneyland Paris Promo Banner',
 	},
 };
 

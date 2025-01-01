@@ -7,7 +7,7 @@ import { css } from '@headout/pixie/css';
 import { useAutoPlayingLottieAnimation } from 'Hooks/useAutoPlayingLottieAnimation';
 import { getDeviceType } from 'Utils/stateUtils';
 
-import { DEVICE_TYPE, MANDAI_PROMO_LOTTIE } from 'Constants/constants';
+import { DEVICE_TYPE, DISNEY_PROMO_LOTTIE } from 'Constants/constants';
 
 const promoWrapperStyles = css({
 	background: 'semantic.surface.light.grey.3',
@@ -16,13 +16,13 @@ const promoWrapperStyles = css({
 	overflow: 'hidden',
 
 	'@media only screen and (max-width: 768px)': {
-		height: '25rem',
-		width: '20.4375rem',
+		width: '[21.375rem]',
+		height: '[26.14rem]',
 	},
 
 	'@media only screen and (min-width: 768px)': {
-		height: '18.75rem',
-		width: '75rem',
+		height: '[25.0625rem]',
+		width: '[75rem]',
 	},
 });
 
@@ -43,13 +43,18 @@ const ImagePromoBanner = ({ onBannerClick }: ImagePromoBannerProps) => {
 		animationProperties: {
 			loop: true,
 			path: isMobile
-				? MANDAI_PROMO_LOTTIE.MWEB
-				: MANDAI_PROMO_LOTTIE.DWEB,
+				? DISNEY_PROMO_LOTTIE.MWEB
+				: DISNEY_PROMO_LOTTIE.DWEB,
 		},
 	});
 
 	return (
-		<Link href={'/mandai-wildlife-reserve-c-3715/'} passHref>
+		<Link
+			href={
+				'/paris-disneyland-tickets/disneyland-paris-1-day-ticket-e-10209/'
+			}
+			passHref
+		>
 			<div className={promoWrapperStyles} onClick={onBannerClick}>
 				<div ref={lottieContainerRef}></div>
 			</div>

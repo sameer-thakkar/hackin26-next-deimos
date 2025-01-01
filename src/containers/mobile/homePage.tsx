@@ -185,7 +185,7 @@ class HomePage extends React.Component<HomePageProps> {
 					<TrackScrollIntoView
 						callback={trackSectionViews(
 							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+							HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
 						)}
 					>
 						<div className='image-promo-container'>
@@ -198,8 +198,7 @@ class HomePage extends React.Component<HomePageProps> {
 										'CTA Type': 'Banner',
 										Label: 'Book now',
 										Section:
-											HOME_PAGE.PROMO_BANNER
-												.MANDAI_WILDLIFE,
+											HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
 									});
 								}}
 							/>

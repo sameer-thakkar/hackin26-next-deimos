@@ -167,7 +167,7 @@ const HomePage = ({
 				<TrackScrollIntoView
 					callback={trackSectionViews(
 						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+						HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
 					)}
 				>
 					<div className='core-column-container'>
@@ -179,7 +179,7 @@ const HomePage = ({
 									'CTA Type': 'Banner',
 									Label: 'Book now',
 									Section:
-										HOME_PAGE.PROMO_BANNER.MANDAI_WILDLIFE,
+										HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
 								});
 							}}
 						/>
