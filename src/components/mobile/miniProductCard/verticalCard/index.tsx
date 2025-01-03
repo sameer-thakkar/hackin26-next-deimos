@@ -128,6 +128,7 @@ const MiniVerticalCard = (props: TProps) => {
 					{...(!isFirstImage && {
 						placeholder: 'blur',
 					})}
+					density={2.5}
 				/>
 			</div>
 			<div className={classes.contentContainer}>
