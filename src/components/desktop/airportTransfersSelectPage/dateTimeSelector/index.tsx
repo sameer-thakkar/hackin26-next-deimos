@@ -1,25 +1,22 @@
 import { useEffect, useRef, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
-import dayjs, { Dayjs } from 'dayjs';
-import { Dispatch } from 'redux';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
+import type { Dispatch } from 'redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
+import { Dropdown } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
-import Conditional from 'Components/common/conditional';
-
 import { CalendarIcon, ClockIcon } from 'Assets/svg/airportTransfers/search';
 
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
-import {
-	getOrdinatedDate,
-	pushStateToQuery,
-} from 'Utils/airportTransfers/index';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import { pushStateToQuery } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 
 import {
@@ -27,8 +24,8 @@ import {
 	setPickupDate,
 	setPickupTime,
 } from 'Actions/airportTransferSearch';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import { setBookingDate } from 'Actions/booking';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { TIME_FORMAT, TIME_FORMAT_DISPLAY } from 'Constants/airportTransfers';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
@@ -47,16 +44,6 @@ export const DateTimeSelector = ({
 	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
 	const [isTimePickerOpen, setIsTimePickerOpen] = useState(false);
-
-	const calendarDropdownRef = useRef<HTMLDivElement>(null);
-
-	const timePickerDropdownRef = useRef<HTMLDivElement>(null);
-
-	useCaptureClickOutside(calendarDropdownRef, () => setIsCalendarOpen(false));
-
-	useCaptureClickOutside(timePickerDropdownRef, () =>
-		setIsTimePickerOpen(false),
-	);
 
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
@@ -125,83 +112,105 @@ export const DateTimeSelector = ({
 		<DateTimeSelectorContainer
 			$isFocused={isCalendarOpen || isTimePickerOpen}
 		>
-			<div
-				className={css({
-					height: '100%',
-					marginRight: 'space.8',
-				})}
-				ref={calendarDropdownRef}
+			<Dropdown.Root
+				open={isCalendarOpen}
+				onOpenChange={setIsCalendarOpen}
+				modal={false}
 			>
-				<Field
-					onClick={() => {
-						setIsCalendarOpen(!isCalendarOpen);
-						trackEvent({
-							eventName:
-								ANALYTICS_EVENTS.AIRPORT_TRANSFERS
-									.FIELD_CLICKED,
-							'Field Name': 'Pickup date',
-						});
-					}}
-					icon={<CalendarIcon />}
-					title={strings.PRIVATE_AIRPORT_TRANSFER.ONWARD_JOURNEY}
-					qaMarker='Pickup Date-field'
-					placeholderTitle={
-						strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE
-					}
-					value={
-						pickupDate
-							? dayjs(pickupDate).format('MMM D, YYYY')
-							: ''
-					}
-					isFocused={isCalendarOpen}
-				/>
+				<Dropdown.Trigger
+					className={css({
+						height: '100%',
+						marginRight: 'space.8',
+						flex: '1',
+					})}
+				>
+					<Field
+						onClick={() => {
+							trackEvent({
+								eventName:
+									ANALYTICS_EVENTS.AIRPORT_TRANSFERS
+										.FIELD_CLICKED,
+								'Field Name': 'Pickup date',
+							});
+						}}
+						icon={<CalendarIcon />}
+						title={strings.PRIVATE_AIRPORT_TRANSFER.ONWARD_JOURNEY}
+						qaMarker='Pickup Date-field'
+						placeholderTitle={
+							strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE
+						}
+						value={
+							pickupDate
+								? dayjs(pickupDate).format('MMM D, YYYY')
+								: ''
+						}
+						isFocused={isCalendarOpen}
+					/>
+				</Dropdown.Trigger>
 
-				<Conditional if={isCalendarOpen}>
+				<Dropdown.Content
+					className={css({
+						padding: '0px!',
+					})}
+					align='start'
+				>
 					<BasicCalendar
 						selectedDate={pickupDate}
 						onDateSelect={handleDateSelect}
 					/>
-				</Conditional>
-			</div>
+				</Dropdown.Content>
+			</Dropdown.Root>
 
 			<Separator />
 
-			<div
-				className={css({
-					height: '100%',
-				})}
-				ref={timePickerDropdownRef}
+			<Dropdown.Root
+				modal={false}
+				open={isTimePickerOpen}
+				onOpenChange={setIsTimePickerOpen}
 			>
-				<Field
-					icon={<ClockIcon />}
-					onClick={() => {
-						setIsTimePickerOpen(!isTimePickerOpen);
-						trackEvent({
-							eventName:
-								ANALYTICS_EVENTS.AIRPORT_TRANSFERS
-									.FIELD_CLICKED,
-							'Field Name': 'Pickup time',
-						});
-					}}
-					title={strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME}
-					placeholderTitle={
-						strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME
-					}
-					value={
-						pickupTime
-							? dayjs(pickupTime, TIME_FORMAT).format(
-									TIME_FORMAT_DISPLAY,
-							  )
-							: ''
-					}
-					isFocused={isTimePickerOpen}
-					qaMarker='Pickup Time-field'
-				/>
+				<Dropdown.Trigger
+					className={css({
+						flex: '1',
+					})}
+				>
+					<Field
+						icon={<ClockIcon />}
+						onClick={() => {
+							trackEvent({
+								eventName:
+									ANALYTICS_EVENTS.AIRPORT_TRANSFERS
+										.FIELD_CLICKED,
+								'Field Name': 'Pickup time',
+							});
+						}}
+						title={strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME}
+						placeholderTitle={
+							strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME
+						}
+						value={
+							pickupTime
+								? dayjs(pickupTime, TIME_FORMAT).format(
+										TIME_FORMAT_DISPLAY,
+								  )
+								: ''
+						}
+						isFocused={isTimePickerOpen}
+						qaMarker='Pickup Time-field'
+					/>
+				</Dropdown.Trigger>
 
-				{isTimePickerOpen ? (
+				<Dropdown.Content
+					align='start'
+					className={css({
+						minWidth: '9.75rem!',
+						paddingRight: '0px!',
+						maxHeight: '20rem',
+					})}
+					showScrollbar
+				>
 					<TimePickerDropdown onTimeSelect={handleTimeSelect} />
-				) : null}
-			</div>
+				</Dropdown.Content>
+			</Dropdown.Root>
 		</DateTimeSelectorContainer>
 	);
 };
@@ -210,4 +219,5 @@ const Separator = styled.div`
 	width: 1px;
 	height: 1.5rem;
 	background-color: ${COLORS.GRAY.G6};
+	align-self: center;
 `;

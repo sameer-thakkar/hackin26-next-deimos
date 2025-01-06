@@ -8,7 +8,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronRight } from 'Assets/svg/productCard';
 
-import {
+import type {
 	IBreadCrumbProps,
 	IDropdownPosition,
 	IInnerTextOrLinkProps,

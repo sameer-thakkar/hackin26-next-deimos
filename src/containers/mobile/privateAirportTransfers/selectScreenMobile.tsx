@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { Transition } from 'react-transition-group';
@@ -22,7 +21,7 @@ import { isSearchFormComplete } from 'Utils/airportTransfers';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getProduct } from 'Utils/stateUtils';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM } from 'Constants/airportTransfers';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';

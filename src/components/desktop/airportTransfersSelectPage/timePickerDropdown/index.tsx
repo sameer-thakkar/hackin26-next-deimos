@@ -1,8 +1,11 @@
 import React from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny} from 'react-redux';
+import { useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import { Dropdown } from '@headout/eevee';
+
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { TIME_FORMAT, TIME_FORMAT_DISPLAY } from 'Constants/airportTransfers';
 
@@ -26,17 +29,16 @@ export const TimePickerDropdown = React.forwardRef<
 			ref={ref}
 			data-qa-marker='time-picker-dropdown'
 		>
-			<div className='scroll-wrap'>
-				{getDayTimes(isToday).map((time, index) => (
+			{getDayTimes(isToday).map((time, index) => (
+				<Dropdown.Item asChild key={time}>
 					<TimeListItem
-						key={time}
 						onClick={() => onTimeSelect(time)}
 						data-qa-marker={`time-list-item-${index}`}
 					>
 						{dayjs(time, TIME_FORMAT).format(TIME_FORMAT_DISPLAY)}
 					</TimeListItem>
-				))}
-			</div>
+				</Dropdown.Item>
+			))}
 		</TimePickerDropdownContainer>
 	);
 });

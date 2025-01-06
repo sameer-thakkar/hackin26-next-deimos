@@ -4,7 +4,6 @@ import styled, { css } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { TopText } from '../locationPicker/style';
@@ -16,6 +15,7 @@ export const FieldContainer = styled.div<{
 	grid-template-columns: auto 1fr;
 	column-gap: 0.5rem;
 	align-items: center;
+	justify-items: start;
 	height: 100%;
 
 	cursor: pointer;

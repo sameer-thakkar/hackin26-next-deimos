@@ -23,7 +23,7 @@ import { getBooking, getProduct } from 'Utils/stateUtils';
 
 import { setTransferType } from 'Actions/airportTransferSearch';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
-import {
+import type {
 	TAirportTransfersSearchFormState,
 	TTransferType,
 } from 'Reducers/airportTransfersBookingDataStore';

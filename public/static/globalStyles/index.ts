@@ -1,4 +1,5 @@
 import { defineGlobalStyles, defineKeyframes } from '@pandacss/dev';
+import { scaleIn, scaleOut } from 'styles/animations';
 
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 
@@ -189,7 +190,6 @@ export const globalStyles = defineGlobalStyles({
 		{ display: 'block', verticalAlign: 'middle' },
 	'img,\n  video': { height: 'auto', maxWidth: '100%' },
 	'button:active': { filter: 'brightness(0.9) !important' },
-	'button:active,\n  button:focus': { outline: 'none !important' },
 	'button:disabled,\n  button[disabled],\n  button[disabled]:active,\n  button[disabled]:focus':
 		{ filter: 'none !important', pointerEvents: 'none' },
 	'.overflow-hidden': { overflow: 'hidden !important' },
@@ -616,6 +616,8 @@ export const globalStyles = defineGlobalStyles({
 		'blockquote,\ndd,\ndl,\nfigure,\nh1,\nh2,\nh3,\nh4,\nh5,\nh6,\nhr,\np,\npre':
 			{ margin: '0' },
 		button: { backgroundColor: 'transparent', backgroundImage: 'none' },
+		'button:active,\n  button:focus': { outline: 'none !important' },
+
 		'fieldset,\nol,\nul': { margin: '0', padding: '0' },
 		'ol,\nul': { listStyle: 'none' },
 		'*,\n:after,\n:before': { border: '0 solid', boxSizing: 'border-box' },
@@ -973,10 +975,6 @@ export const globalStyles = defineGlobalStyles({
 	'.pl-3': { paddingLeft: '24px !important' },
 	'.pr-3': { paddingRight: '24px !important' },
 	'.pt-4': { paddingTop: '32px !important' },
-	'.outline-none': {
-		outline: '2px solid transparent !important',
-		outlineOffset: '2px !important',
-	},
 	'.w-1\\/2': { width: '50% !important' },
 	'.w-1\\/6': { width: '16.666667% !important' },
 	'.w-1\\/4': { width: '25% !important' },
@@ -1001,4 +999,6 @@ export const globalStyles = defineGlobalStyles({
 
 export const keyframeTokens = defineKeyframes({
 	shimmerSkeletonKeyframe,
+	scaleIn,
+	scaleOut,
 });

@@ -326,6 +326,15 @@ export const DropdownListItem = styled.div<{
 								: COLORS.GRAY.G7};
 					  `};
 		}
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	&:focus-visible {
+		outline-offset: -2px;
+		border-radius: 0.25rem;
 	}
 
 	${({ $isSelected, $isUnavailable }) =>

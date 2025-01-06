@@ -4,20 +4,21 @@ import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { Dropdown } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
 import LoadingDots from 'Components/common/loadingDots';
 import PageLoader from 'Components/common/pageLoader';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { trackEvent } from 'Utils/analytics';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 import {
-	DropdownContainer,
 	IconWrapper,
 	LocationSearchWrapper,
 	Option,
@@ -47,33 +48,27 @@ export function AirportSearchPicker({
 		TAirportTransfersSearchFormState['airportData']
 	>(state => state.airportTransfersBookingDataStore.airportData);
 
-	const [showDropdown, setShowDropdown] = useState(false);
-
+	const [isOpen, setIsOpen] = useState(false);
 	const [isRefreshing, setIsRefreshing] = useState(false);
+	const ref = useRef(null);
 
 	const { cityName, country, isLoading, airports } = useAirportsList();
-
 	const [inputValue, setInputValue] = useState(airportData.airportName ?? '');
+
+	const router = useRouter();
+	const tourGroupId = router.query.id as string;
 
 	useEffect(() => {
 		if (!airportData.airportName) return;
 		setInputValue(airportData.airportName);
 	}, [airportData.airportName]);
 
-	const locationDropdownRef = useRef(null);
-
-	useCaptureClickOutside(locationDropdownRef, () => setShowDropdown(false));
-
-	const router = useRouter();
-
-	const tourGroupId = router.query.id as string;
-
 	const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
 		setInputValue(e.target.value);
 	};
 
 	const handleFieldClick = () => {
-		setShowDropdown(!showDropdown);
+		setIsOpen(!isOpen);
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
@@ -109,7 +104,7 @@ export function AirportSearchPicker({
 		}
 
 		setInputValue(value.airportName);
-		setShowDropdown(false);
+		setIsOpen(false);
 	};
 
 	const handleInputBlur = (e: React.FocusEvent<HTMLInputElement>) => {
@@ -121,58 +116,67 @@ export function AirportSearchPicker({
 	if (isRefreshing) return <PageLoader />;
 
 	return (
-		<LocationSearchWrapper ref={locationDropdownRef} className='field'>
-			<IconWrapper>{fieldIcon}</IconWrapper>
+		<LocationSearchWrapper className='field' ref={ref}>
+			<Dropdown.Root
+				open={isOpen}
+				onOpenChange={handleFieldClick}
+				modal={false}
+			>
+				<Dropdown.Trigger asChild>
+					<div>
+						<IconWrapper>{fieldIcon}</IconWrapper>
+						<TopText $shouldDim={!!inputValue}>{topText}</TopText>
+						<StyledInput
+							aria-autocomplete='list'
+							aria-haspopup='listbox'
+							placeholder={placeholder}
+							onChange={handleInputChange}
+							value={inputValue}
+							onBlur={handleInputBlur}
+							readOnly={true}
+							data-qa-marker='airport-select-input'
+							$focused={isOpen}
+						/>
+					</div>
+				</Dropdown.Trigger>
 
-			<TopText $shouldDim={!!inputValue}>{topText}</TopText>
-
-			<StyledInput
-				aria-autocomplete='list'
-				aria-haspopup='listbox'
-				placeholder={placeholder}
-				onClick={handleFieldClick}
-				onChange={handleInputChange}
-				value={inputValue}
-				onBlur={handleInputBlur}
-				readOnly={true}
-				data-qa-marker='airport-select-input'
-			/>
-
-			{showDropdown && isLoading && (
-				<DropdownContainer>
-					<LoadingDots />
-				</DropdownContainer>
-			)}
-
-			{showDropdown && airports.length ? (
-				<DropdownContainer data-qa-marker='airport-list-dropdown'>
-					{airports.map(({ iataCode, name, tourGroupId }) => (
-						<Option
-							data-qa-marker='airport-list-option'
-							key={iataCode}
-							onClick={() =>
-								handleOptionClick({
-									airportName: name,
-									iataCode: iataCode,
-									tourGroupId: tourGroupId,
-								})
-							}
-						>
-							{dropdownListIcon}
-
-							<OptionTextWrapper>
-								<p className='option-title'>
-									{name} ({iataCode})
-								</p>
-
-								<span className='option-subtitle'>
-									Airport in {cityName}, {country}
-								</span>
-							</OptionTextWrapper>
-						</Option>
-					))}
-				</DropdownContainer>
-			) : null}
+				<Dropdown.Content
+					align='start'
+					className={css({
+						paddingRight: '0px',
+						paddingLeft: '0px',
+					})}
+				>
+					{isLoading ? (
+						<LoadingDots />
+					) : airports.length ? (
+						airports.map(({ iataCode, name, tourGroupId }) => (
+							<Dropdown.Item key={iataCode} asChild>
+								<Option
+									onClick={() =>
+										handleOptionClick({
+											airportName: name,
+											iataCode: iataCode,
+											tourGroupId: tourGroupId,
+										})
+									}
+									data-qa-marker='airport-list-option'
+								>
+									{dropdownListIcon}
+									<OptionTextWrapper>
+										<p className='option-title'>
+											{name} ({iataCode})
+										</p>
+										<span className='option-subtitle'>
+											Airport in {cityName}, {country}
+										</span>
+									</OptionTextWrapper>
+								</Option>
+							</Dropdown.Item>
+						))
+					) : null}
+				</Dropdown.Content>
+			</Dropdown.Root>
 		</LocationSearchWrapper>
 	);
 }

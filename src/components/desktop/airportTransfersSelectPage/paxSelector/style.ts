@@ -75,11 +75,6 @@ export const PaxItemContainer = styled.div`
 	}
 `;
 
-export const PaxSelectDropdownContainer = styled(DropdownContainer)`
-	width: max-content;
-	right: 0;
-
-	padding: 1.5rem;
-
+export const PaxSelectDropdownContainer = styled.div`
 	user-select: none;
 `;

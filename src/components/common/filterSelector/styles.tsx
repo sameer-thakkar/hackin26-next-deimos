@@ -3,8 +3,8 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
-import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -16,57 +16,29 @@ export const SelectorWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
 `;
+export const dropdownTriggerStyles = css({
+	fontFamily: 'font.family.hd',
+	fontWeight: 'font.weight.500',
+	fontSize: 'font.size.15',
+	lineHeight: 'lh.20',
+	letterSpacing: 'ls.6',
+	width: '25rem',
+	height: '3.25rem',
+	padding: '0.875rem 1rem',
+	border: `0.0625rem solid`,
+	borderColor: 'core.grey.300',
+	borderRadius: 'radius.8',
+	display: 'flex',
+	marginRight: '-0.0625rem',
+	alignItems: 'center',
+	justifyContent: 'space-between',
+	cursor: 'pointer',
+	position: 'relative',
 
-export const DropDown = styled.div`
-	width: 25rem;
-	height: 3.25rem;
-	padding: 0.875rem 1rem;
-	border: 0.0625rem solid ${COLORS.GRAY.G6};
-	border-radius: 0.25rem;
-	display: flex;
-	margin-right: -0.0625rem;
-	align-items: center;
-	justify-content: space-between;
-	cursor: pointer;
-	position: relative;
-	border-radius: 8px;
-
-	&:hover {
-		box-shadow: 0 0.1875rem 0.25rem ${colors.GREY.F3};
-	}
-	.selected-item {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
-	}
-	.chevron {
-		transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
-	}
-`;
-
-export const DropDownMenu = styled.dialog`
-	position: absolute;
-	cursor: default;
-	top: 3.625rem;
-	background: ${COLORS.BRAND_COLORS.WHITE};
-	padding: 0.75rem 0.5rem;
-	width: 100%;
-	max-height: 24.875rem;
-	z-index: 100;
-	box-shadow: 0 0.125rem 0.5rem 0 #0000001a, 0 0 0.0625rem 0 #0000001a;
-	border-radius: 0.5rem;
-	overflow-y: scroll;
-	::-webkit-scrollbar {
-		width: 0.25rem;
-		border-radius: 0.25rem;
-	}
-	::-webkit-scrollbar-track {
-		background: ${COLORS.GRAY.G8};
-		border-radius: 0.25rem;
-	}
-	::-webkit-scrollbar-thumb {
-		background: ${COLORS.GRAY.G6};
-		border-radius: 0.25rem;
-	}
-`;
+	_hover: {
+		boxShadow: '0 0.1875rem 0.25rem #f3f3f3',
+	},
+});
 
 export const FilterSelectorList = styled.div`
 	width: 100%;
@@ -108,6 +80,18 @@ export const FilterSelectorListItem = styled.div<{
         border-radius: 0.375rem;
         cursor: pointer;
         `};
+
+	&:hover {
+		&:focus-visible {
+			outline: none !important;
+		}
+	}
+
+	&:focus-visible {
+		border-radius: 0.5rem;
+		outline-offset: -0.25rem;
+	}
+
 	@media (max-width: 768px) {
 		padding: 0.75rem;
 		border-radius: 0.375rem;

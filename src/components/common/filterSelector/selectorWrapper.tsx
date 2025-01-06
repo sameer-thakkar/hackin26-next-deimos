@@ -1,31 +1,42 @@
-import type { MouseEventHandler } from 'react';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+
+import { Dropdown } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
 import { FilterList } from 'Components/common/filterSelector/filterList';
 import type { commonProps } from 'Components/common/filterSelector/inteface';
 import {
-	DropDown,
-	DropDownMenu,
+	dropdownTriggerStyles,
 	SelectorWrapper,
 } from 'Components/common/filterSelector/styles';
 
 import { Chevron } from 'Assets/commonSvgs';
 
+import usePreviousProps from 'Hooks/usePreviousProps';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
+import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
+import { getFilterVsTourIdMapping } from 'Utils/bookingFlowUtils';
 import {
 	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
-import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCurrentLanguageCode,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { setBookingFilterValue } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
+
+import { useOnDwebDateChange } from './useOnDwebDateChange';
 
 export const FilterSelectorWrapper = ({
 	id,
@@ -33,14 +44,11 @@ export const FilterSelectorWrapper = ({
 	filterSelected,
 	showLoading,
 	toggleAutoScrollTimeEl,
-	datePickerRef,
 }: commonProps) => {
-	const dialogRef = useRef<HTMLDialogElement | null>(null);
-	const dropdownRef = useRef<HTMLDivElement | null>(null);
 	const [isOpen, toggleDropdown] = useState(false);
 
 	const {
-		pricing: { tours },
+		pricing,
 		product,
 		booking: { selectedDate, isDefaultFilterValue, filterValue },
 	} = useSelector(state => ({
@@ -53,48 +61,46 @@ export const FilterSelectorWrapper = ({
 
 	const { priorityFilterType = '' } = usePriorityFilter({ id });
 
+	useOnDwebDateChange({
+		priorityFilterType,
+		isDesktop: true,
+		filterValue,
+		product,
+		currentBrowsingLanguageCode: getCurrentLanguageCode(id),
+		filterSelected: filterSelected ?? '',
+		pricing,
+		selectByDefault: true,
+		id,
+		onTourClick: (filter, userTriggered) => {
+			dispatch(
+				setBookingFilterValue({
+					id,
+					filterValue: filter as string,
+					defaultSelection: !userTriggered,
+				}),
+			);
+			if (!filter) {
+				toggleDropdown(true);
+				return;
+			}
+			toggleDropdown(false);
+			if (isGuidedTourFlow(product)) toggleAutoScrollTimeEl?.(true);
+		},
+	});
+
 	const isSingleLanguage = useMemo(() => {
 		const filterTypeVsFilterValueMap =
 			getPropertyTypeToPropertyValueMap(product);
 		return filterTypeVsFilterValueMap[priorityFilterType].length === 1;
-	}, [tours]);
+	}, [pricing?.tours.length]);
 
-	const handleOutsideClick = (e: MouseEvent) => {
-		if (
-			dropdownRef.current?.contains(e.target as Node) ||
-			datePickerRef?.current?.contains(e.target as Node)
-		)
-			return;
-
-		if (!dialogRef.current?.contains(e.target as Node) && filterValue)
-			toggleDropdown(false);
-	};
-	const handleEscapePress = (e: KeyboardEvent) => {
-		if (e.key === 'Escape') toggleDropdown(false);
-	};
-	const handleDropDownToggle: MouseEventHandler<HTMLDivElement> = e => {
+	const trackDropdownClick = () => {
 		if (!isOpen) trackEvent({ eventName: 'Variant Filter Clicked' });
-		if (!dialogRef.current?.contains(e.target as Node))
-			toggleDropdown(state => !state);
 	};
+
 	const defaultFallbackString = isGuidedTourFlow(product)
 		? strings.CHOOSE_LANGUAGE
 		: strings.CHOOSE_OPTION;
-
-	useEffect(() => {
-		if (isOpen) {
-			document.addEventListener('click', handleOutsideClick);
-			document.addEventListener('keydown', handleEscapePress);
-		} else {
-			document.removeEventListener('click', handleOutsideClick);
-			document.removeEventListener('keydown', handleEscapePress);
-		}
-
-		return () => {
-			document.removeEventListener('click', handleOutsideClick);
-			document.removeEventListener('keydown', handleEscapePress);
-		};
-	}, [isOpen]);
 
 	useLayoutEffect(() => {
 		if (filterSelected && isFilterPropertiesFlow(product)) return;
@@ -169,28 +175,37 @@ export const FilterSelectorWrapper = ({
 							propertyTypeLabel: priorityFilterType,
 					  }) ?? strings.CHOOSE_OPTION}
 			</div>
-			<DropDown
-				ref={dropdownRef}
-				data-qa-markers='select-page-language-selection-dropdown'
-				onClick={handleDropDownToggle}
+
+			<Dropdown.Root
+				open={isOpen}
+				onOpenChange={toggleDropdown}
+				modal={false}
 			>
-				<div className='selected-item'>
+				<Dropdown.Trigger
+					data-qa-markers='select-page-language-selection-dropdown'
+					onClick={trackDropdownClick}
+					className={cx('selected-item', dropdownTriggerStyles)}
+				>
 					{filterSelected
 						? getPropertyValueLocalisation({
 								product,
 								propertyValueLabel: filterSelected,
 						  })
 						: defaultFallbackString}
-				</div>
-				<Chevron orientation={isOpen ? 'up' : 'down'} />
-				<DropDownMenu
-					ref={dialogRef}
-					open={isOpen}
+					<Chevron orientation={isOpen ? 'up' : 'down'} />
+				</Dropdown.Trigger>
+
+				<Dropdown.Content
+					width='full'
+					className={css({
+						width: '25rem',
+						zIndex: '100',
+					})}
 					data-qa-marker='select-page-language-selection-dropdown-menu'
 				>
 					{langList}
-				</DropDownMenu>
-			</DropDown>
+				</Dropdown.Content>
+			</Dropdown.Root>
 		</SelectorWrapper>
 	);
 };

@@ -10,7 +10,6 @@ import { Chevron } from 'Assets/commonSvgs';
 import { generateDaysInMonth } from 'Utils/airportTransfers/index';
 
 import {
-	BaseCalendarContainer,
 	DatesWrapper,
 	Day,
 	HeaderContainer,
@@ -90,7 +89,7 @@ export const BasicCalendar = forwardRef<
 		.isAfter(dayjs().add(MAX_MONTH_AVAIABLE, 'month'), 'month');
 
 	return (
-		<BaseCalendarContainer ref={ref} data-qa-marker='calendar-container'>
+		<div ref={ref} data-qa-marker='calendar-container'>
 			<HeaderContainer>
 				<MonthSwitcher>
 					<Conditional if={!isPrevMonthBeforeNow}>
@@ -157,6 +156,6 @@ export const BasicCalendar = forwardRef<
 					);
 				})}
 			</DatesWrapper>
-		</BaseCalendarContainer>
+		</div>
 	);
 });

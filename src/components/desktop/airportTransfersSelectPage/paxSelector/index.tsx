@@ -1,23 +1,27 @@
-import React, { Dispatch, forwardRef, useCallback, useEffect } from 'react';
+import type { Dispatch} from 'react';
+import React, { forwardRef, useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
+import { Dropdown } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import NumberPicker from 'Components/common/numberPicker';
 
 import { PAXIcon } from 'Assets/svg/airportTransfers/search';
 
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
 
+import type {
+	TAirportTransfersSearchActions} from 'Actions/airportTransferSearch';
 import {
-	setPaxAndLuggage,
-	TAirportTransfersSearchActions,
+	setPaxAndLuggage
 } from 'Actions/airportTransferSearch';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { AIRPORT_TRANSFERS_MAX_PAX } from 'Constants/airportTransfers';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -38,10 +42,6 @@ export const PaxSelector = ({
 	const [isPaxSelectOpen, setIsPaxSelectOpen] = React.useState(false);
 
 	const paxSelectDropdownRef = React.useRef<HTMLDivElement>(null);
-
-	useCaptureClickOutside(paxSelectDropdownRef, () =>
-		setIsPaxSelectOpen(false),
-	);
 
 	const [paxAndLuggage, currentFormStep] = useSelector<
 		any,
@@ -67,7 +67,6 @@ export const PaxSelector = ({
 	}`;
 
 	const handleFieldClick = () => {
-		setIsPaxSelectOpen(!isPaxSelectOpen);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.AIRPORT_TRANSFERS.FIELD_CLICKED,
 			'Field Name': 'Passengers',
@@ -79,22 +78,42 @@ export const PaxSelector = ({
 			$isFocused={isPaxSelectOpen}
 			ref={paxSelectDropdownRef}
 		>
-			<Field
-				icon={<PAXIcon />}
-				onClick={handleFieldClick}
-				title={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
-				placeholderTitle={strings.PRIVATE_AIRPORT_TRANSFER.ADD_GUESTS}
-				value={fieldString}
-				isFocused={isPaxSelectOpen}
-				qaMarker='Passengers-field'
-			/>
+			<Dropdown.Root
+				open={isPaxSelectOpen}
+				onOpenChange={setIsPaxSelectOpen}
+				modal={false}
+			>
+				<Dropdown.Trigger
+					className={css({
+						width: '100%',
+					})}
+				>
+					<Field
+						icon={<PAXIcon />}
+						onClick={handleFieldClick}
+						title={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
+						placeholderTitle={
+							strings.PRIVATE_AIRPORT_TRANSFER.ADD_GUESTS
+						}
+						value={fieldString}
+						isFocused={isPaxSelectOpen}
+						qaMarker='Passengers-field'
+					/>
+				</Dropdown.Trigger>
 
-			{isPaxSelectOpen ? (
-				<PaxSelectDropdown
-					paxAndLuggage={paxAndLuggage}
-					onChange={onChange}
-				/>
-			) : null}
+				<Dropdown.Content
+					align='end'
+					width='auto'
+					className={css({
+						minWidth: '12rem!',
+					})}
+				>
+					<PaxSelectDropdown
+						paxAndLuggage={paxAndLuggage}
+						onChange={onChange}
+					/>
+				</Dropdown.Content>
+			</Dropdown.Root>
 		</PaxSelectorContainer>
 	);
 };

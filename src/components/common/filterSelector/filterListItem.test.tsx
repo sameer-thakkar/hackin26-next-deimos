@@ -1,6 +1,8 @@
 import { screen } from '@testing-library/react';
 import { renderWithEnv } from 'Tests/helper';
 
+import { Dropdown } from '@headout/eevee';
+
 import {
 	availableVariantObject,
 	initialStateForGuidedTour,
@@ -15,19 +17,24 @@ describe('language list item', () => {
 	const onTourSelect = jest.fn();
 	it('should render language list default item', () => {
 		renderWithEnv(
-			<FilterListItem
-				currency={
-					initialStateForGuidedTour.pricingStore.byProductId['9179']
-						.currency
-				}
-				tourObj={availableVariantObject}
-				handleNonAvailableTour={handleNonAvailableTour}
-				onTourSelect={onTourSelect}
-				showBorder
-				id='9179'
-				isSelected={false}
-				filterValue='EN'
-			/>,
+			<Dropdown.Root defaultOpen={true}>
+				<Dropdown.Content>
+					<FilterListItem
+						currency={
+							initialStateForGuidedTour.pricingStore.byProductId[
+								'9179'
+							].currency
+						}
+						tourObj={availableVariantObject}
+						handleNonAvailableTour={handleNonAvailableTour}
+						onTourSelect={onTourSelect}
+						showBorder
+						id='9179'
+						isSelected={false}
+						filterValue='EN'
+					/>
+				</Dropdown.Content>
+			</Dropdown.Root>,
 			{
 				initialState: initialStateForGuidedTour,
 			},
@@ -37,19 +44,25 @@ describe('language list item', () => {
 	});
 	it('should render language list selected item', () => {
 		renderWithEnv(
-			<FilterListItem
-				currency={
-					initialStateForGuidedTour.pricingStore.byProductId['9179']
-						.currency
-				}
-				tourObj={availableVariantObject}
-				handleNonAvailableTour={handleNonAvailableTour}
-				onTourSelect={onTourSelect}
-				showBorder
-				id='9179'
-				isSelected
-				filterValue='EN'
-			/>,
+			<Dropdown.Root defaultOpen={true}>
+				<Dropdown.Content>
+					<FilterListItem
+						currency={
+							initialStateForGuidedTour.pricingStore.byProductId[
+								'9179'
+							].currency
+						}
+						tourObj={availableVariantObject}
+						handleNonAvailableTour={handleNonAvailableTour}
+						onTourSelect={onTourSelect}
+						showBorder
+						id='9179'
+						isSelected
+						filterValue='EN'
+					/>
+					,
+				</Dropdown.Content>
+			</Dropdown.Root>,
 			{
 				initialState: initialStateForGuidedTour,
 			},
@@ -59,19 +72,26 @@ describe('language list item', () => {
 	});
 	it('should render language list unavailable item', () => {
 		renderWithEnv(
-			<FilterListItem
-				currency={
-					initialStateForGuidedTour.pricingStore.byProductId['9179']
-						.currency
-				}
-				tourObj={unavailableVariantObject}
-				handleNonAvailableTour={handleNonAvailableTour}
-				onTourSelect={onTourSelect}
-				showBorder
-				id='9179'
-				isSelected={false}
-				filterValue='EN'
-			/>,
+			<Dropdown.Root defaultOpen={true}>
+				<Dropdown.Content>
+					<FilterListItem
+						currency={
+							initialStateForGuidedTour.pricingStore.byProductId[
+								'9179'
+							].currency
+						}
+						tourObj={unavailableVariantObject}
+						handleNonAvailableTour={handleNonAvailableTour}
+						onTourSelect={onTourSelect}
+						showBorder
+						id='9179'
+						isSelected={false}
+						filterValue='EN'
+					/>
+					,
+				</Dropdown.Content>
+			</Dropdown.Root>,
+
 			{
 				initialState: initialStateForGuidedTour,
 			},
@@ -83,19 +103,25 @@ describe('language list item', () => {
 	});
 	it('should render language list sold out item', () => {
 		renderWithEnv(
-			<FilterListItem
-				currency={
-					initialStateForGuidedTour.pricingStore.byProductId['9179']
-						.currency
-				}
-				tourObj={soldOutVariantObject}
-				handleNonAvailableTour={handleNonAvailableTour}
-				onTourSelect={onTourSelect}
-				showBorder
-				id='9179'
-				isSelected={false}
-				filterValue='EN'
-			/>,
+			<Dropdown.Root defaultOpen={true}>
+				<Dropdown.Content>
+					<FilterListItem
+						currency={
+							initialStateForGuidedTour.pricingStore.byProductId[
+								'9179'
+							].currency
+						}
+						tourObj={soldOutVariantObject}
+						handleNonAvailableTour={handleNonAvailableTour}
+						onTourSelect={onTourSelect}
+						showBorder
+						id='9179'
+						isSelected={false}
+						filterValue='EN'
+					/>
+				</Dropdown.Content>
+			</Dropdown.Root>,
+
 			{
 				initialState: initialStateForGuidedTour,
 			},

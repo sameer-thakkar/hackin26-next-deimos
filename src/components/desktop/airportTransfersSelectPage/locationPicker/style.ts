@@ -4,7 +4,6 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const IconWrapper = styled.span`
@@ -54,6 +53,7 @@ export const TopText = styled.div<{
 export const StyledInput = styled.input<{
 	readOnly?: boolean;
 	$isSpacedOut?: boolean;
+	$focused?: boolean;
 }>`
 	border-radius: 0.5rem;
 	border: 1px solid ${COLORS.GRAY.G6};
@@ -61,6 +61,14 @@ export const StyledInput = styled.input<{
 		$isSpacedOut
 			? '1.8125rem 1rem 0.8125rem 2.875rem;'
 			: '1.8125rem 1rem 0.8125rem 3.125rem;'};
+
+	${({ $focused }) =>
+		$focused &&
+		`
+		outline: none;
+		border: 1px solid ${COLORS.BRAND_COLORS.PURPS};
+		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
+	`};
 
 	&:focus {
 		outline: none;
@@ -111,19 +119,20 @@ export const DropdownContainer = styled.div`
 		overflow-y: auto;
 	}
 
-	::-webkit-scrollbar-track {
-		background-color: ${COLORS.GRAY.G7};
+	/* For Webkit browsers (Chrome, Safari) */
+	::-webkit-scrollbar {
+		width: 20px;
 	}
 
-	::-webkit-scrollbar {
-		width: 8px;
+	::-webkit-scrollbar-track {
+		border: solid 4px transparent;
 	}
 
 	::-webkit-scrollbar-thumb {
-		background-color: rgb(196, 196, 196);
-		border-radius: 2px;
-		box-shadow: ${COLORS.GRAY.G7} 2.5px 0px 0px inset,
-			${COLORS.GRAY.G7} -1.5px 0px 0px inset;
+		background-color: ${COLORS.GRAY.G6};
+		border-radius: 16px;
+		box-shadow: inset 0 0 10px 10px ${COLORS.GRAY.G6};
+		border: solid 8px white;
 	}
 
 	.core-loading-dots {
@@ -153,6 +162,15 @@ export const Option = styled.div<{ $isSpacedOut?: boolean }>`
 	`};
 	&:hover {
 		background: ${COLORS.GRAY.G8};
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	&:focus-visible {
+		outline-offset: 0rem;
+		border-radius: 0.5rem;
 	}
 
 	svg {

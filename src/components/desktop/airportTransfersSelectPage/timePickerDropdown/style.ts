@@ -5,37 +5,10 @@ import { COLORS } from '@headout/fresh-aer';
 
 import fonts from 'Static/typography/fonts';
 
-import { DropdownContainer } from '../locationPicker/style';
-
-export const TimePickerDropdownContainer = styled(DropdownContainer)`
-	left: 50%;
-	width: 51%;
-
+export const TimePickerDropdownContainer = styled.div`
 	overflow: hidden;
 
 	padding: 0;
-
-	.scroll-wrap {
-		max-height: 11.875rem;
-		padding: 0.625rem 0;
-
-		overflow-y: auto;
-
-		::-webkit-scrollbar-track {
-			background-color: ${COLORS.GRAY.G7};
-		}
-
-		::-webkit-scrollbar {
-			width: 8px;
-		}
-
-		::-webkit-scrollbar-thumb {
-			background-color: rgb(196, 196, 196);
-			border-radius: 2px;
-			box-shadow: ${COLORS.GRAY.G7} 2.5px 0px 0px inset,
-				${COLORS.GRAY.G7} -1.5px 0px 0px inset;
-		}
-	}
 `;
 
 export const TimeListItem = styled.div`
@@ -51,5 +24,14 @@ export const TimeListItem = styled.div`
 
 	:hover {
 		background-color: ${COLORS.GRAY.G8};
+
+		&:focus-visible {
+			outline: none;
+		}
+	}
+
+	&:focus-visible {
+		outline-offset: -2.5px;
+		border-radius: 0.5rem;
 	}
 `;

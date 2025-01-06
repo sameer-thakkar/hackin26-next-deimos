@@ -213,7 +213,7 @@ const TimeListWrapper = styled.div<{
 				$isExperimentalCard,
 				$showScarcityBoostersTimeListItem,
 			}) => {
-				if ($showScarcityBoostersTimeListItem) {
+				if ($showScarcityBoostersTimeListItem && !isActive) {
 					return `
                     border: 1px solid ${colors.PURPS};
                 `;
@@ -238,6 +238,7 @@ const TimeListWrapper = styled.div<{
 		$isExperimentalCard,
 		isActive,
 		$showTimeslotLevelBooster,
+		isSelectedOption,
 	}) =>
 		$showScarcityBoostersTimeListItem &&
 		`
@@ -287,7 +288,7 @@ const TimeListWrapper = styled.div<{
 		}
 
 		${
-			isActive
+			isActive && !isSelectedOption
 				? `
 			background: ${colors.PURPS_LEVEL[10]};
 			color: ${!$isExperimentalCard ? colors.PURPS : colors.PURPS_DARK};
@@ -323,7 +324,7 @@ const TimeListWrapper = styled.div<{
 			}
 		`
 				: `
-			border-color: ${colors.GREY['E2']};
+			border-color: ${isSelectedOption ? 'transparent' : colors.GREY.E2};
 		`
 		};
 
@@ -632,7 +633,7 @@ const Booster = styled.div`
 
 type Props = React.HTMLAttributes<HTMLDivElement> & {
 	tgid?: string;
-	timeSlot?: string;
+	timeSlot?: string | null;
 	isActive?: boolean;
 	isHovered?: boolean;
 	singleTimeSlotMode?: boolean;
@@ -908,7 +909,7 @@ const TimeListItem = ({
 						data-qa-marker='timelistitem-slot'
 						className={`time ${isActive ? 'active' : ''}`}
 					>
-						{getHumanReadableTime(timeSlot)}
+						{getHumanReadableTime(timeSlot ?? undefined)}
 					</LSpan>
 				</Conditional>
 			</div>

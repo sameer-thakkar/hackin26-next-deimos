@@ -6,23 +6,6 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { DropdownContainer } from '../locationPicker/style';
-
-export const BaseCalendarContainer = styled(DropdownContainer)`
-	left: 0;
-	padding: 0;
-
-	width: max-content;
-	border-radius: 0.75rem;
-
-	border: none;
-
-	box-shadow: 0px 2px 8px 0px rgba(0, 0, 0, 0.1),
-		0px 0px 1px 0px rgba(0, 0, 0, 0.1);
-
-	max-height: initial;
-`;
-
 export const HeaderContainer = styled.div`
 	background-color: ${COLORS.GRAY.G8};
 	padding: 1.25rem 0.75rem 0.75rem 0.75rem;

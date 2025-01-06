@@ -1,8 +1,10 @@
-import React, { useEffect, useRef } from 'react';
+import React, { act, useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
-import { useSelect } from 'downshift';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.groupby'. Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
+
+import { Dropdown } from '@headout/eevee';
+import { cx } from '@headout/pixie/css';
 
 import TimeListItem from 'Components/common/timeListItem';
 
@@ -35,11 +37,13 @@ import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-import { StyledPlaceholder, StyledTimeListDropdown } from './style';
+import {
+	dropdownContentStyles,
+	scarcityBoosterStyles,
+	StyledTimeListDropdown,
+	triggerStyles,
+} from './style';
 
-const itemToString = (item: any) => {
-	return item ? item.timeSlot : '';
-};
 type TProps = {
 	id: string;
 	product: any;
@@ -52,6 +56,7 @@ type TProps = {
 	onClose: () => void;
 	onItemSelect: (selectedTimeKey: any) => void;
 };
+
 const TimeListDropdown = ({
 	id,
 	product,
@@ -72,19 +77,60 @@ const TimeListDropdown = ({
 	const listRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
-		if (listRef.current && isOpen) {
-			const isListInViewport = isElementInViewport(
-				listRef.current,
-				0,
-				80,
-			);
-			if (!isListInViewport) {
-				listRef.current.scrollIntoView({
-					behavior: 'smooth',
-					block: 'end',
-				});
+		const timeoutId = setTimeout(() => {
+			const dropdownContent = document.querySelector(
+				'[data-radix-popper-content-wrapper] .list-dropdown-content',
+			) as HTMLElement;
+			if (dropdownContent && isOpen) {
+				const isDropdownContentInViewport = isElementInViewport(
+					dropdownContent,
+					0,
+					80,
+				);
+
+				if (!isDropdownContentInViewport) {
+					const rect = dropdownContent.getBoundingClientRect();
+					const scrollY = window.scrollY;
+
+					// If dropdown extends below viewport
+					if (rect.bottom > window.innerHeight) {
+						const overflowBottom = rect.bottom - window.innerHeight;
+						window.scrollTo({
+							top: scrollY + overflowBottom + 20, // 20px padding
+							behavior: 'smooth',
+						});
+					}
+				}
 			}
-		}
+		}, 200);
+		return () => clearTimeout(timeoutId);
+	}, [isOpen]);
+
+	useEffect(() => {
+		const timeoutId = setTimeout(() => {
+			if (listRef.current && isOpen) {
+				const activeTimeElement = document.querySelectorAll(
+					'[data-active="true"]',
+				)?.[1] as HTMLElement;
+
+				if (!activeTimeElement) return;
+
+				const isListInViewport = isElementInViewport(
+					activeTimeElement,
+					0,
+					80,
+				);
+
+				if (!isListInViewport) {
+					activeTimeElement?.scrollIntoView({
+						behavior: 'smooth',
+						block: 'center',
+					});
+				}
+			}
+		}, 200);
+
+		return () => clearTimeout(timeoutId);
 	}, [listRef, isOpen]);
 
 	const usingScarcityBoosters =
@@ -110,23 +156,7 @@ const TimeListDropdown = ({
 		timeInventoryMap,
 	});
 
-	const {
-		getToggleButtonProps,
-		getMenuProps,
-		highlightedIndex,
-		getItemProps,
-	} = useSelect({
-		items: (timeSlotsList as any[]) ?? [],
-		itemToString,
-		onIsOpenChange: changes => {
-			changes.isOpen ? onOpen() : onClose();
-		},
-		onSelectedItemChange: ({ selectedItem }) => {
-			onItemSelect(selectedItem.timeSlot);
-			onClose();
-		},
-	});
-
+	// Single time slot case
 	if (timeSlotsList?.length === 1) {
 		const {
 			priceTag,
@@ -138,7 +168,7 @@ const TimeListDropdown = ({
 			isActive,
 			timeSlot,
 			inventoryType,
-		} = timeSlotsList[0] as any;
+		} = timeSlotsList[0];
 
 		const isFlexiStartTime = isFlexiStart(tour);
 
@@ -159,44 +189,50 @@ const TimeListDropdown = ({
 					/>
 				</div>
 			);
-		} else {
-			return (
-				<div className='single-time-single-tour-wrapper'>
-					<TimeListItem
-						tgid={id}
-						key={timeSlot}
-						timeSlot={timeSlot}
-						isActive={true}
-						isHovered={false}
-						isSelectedOption={true}
-						priceTag={priceTag}
-						singleTimeSlotMode={singleTimeSlotMode}
-						hasSingleVariant={hasSingleVariant}
-						duration={duration}
-						inventoryType={inventoryType}
-						inventory={inventory}
-						tour={tour}
-						openCloseTime={openCloseTime}
-					/>
-				</div>
-			);
 		}
-	} else if (timeSlotsList && timeSlotsList?.length > 1) {
+
+		return (
+			<div className='single-time-single-tour-wrapper'>
+				<TimeListItem
+					tgid={id}
+					key={timeSlot}
+					timeSlot={timeSlot}
+					isActive={true}
+					isHovered={false}
+					isSelectedOption={true}
+					priceTag={priceTag}
+					singleTimeSlotMode={singleTimeSlotMode}
+					hasSingleVariant={hasSingleVariant}
+					duration={duration}
+					inventoryType={inventoryType}
+					inventory={inventory}
+					tour={tour}
+					openCloseTime={openCloseTime}
+				/>
+			</div>
+		);
+	}
+
+	// Multiple time slots case
+	if (timeSlotsList && timeSlotsList.length > 1) {
 		const selectedIndex = timeSlotsList.findIndex(
 			(x: any) => x.key === selectedTime,
 		);
 		const selectedTimeSlot = timeSlotsList[selectedIndex];
+
 		return (
 			<StyledTimeListDropdown
-				highlight={highlight}
 				openUpwards={openUpwards}
+				highlight={highlight}
 				shouldShowScarcityBoosters={usingScarcityBoosters}
 			>
-				<div className='core-dropdown' style={{ padding: 0 }}>
-					<StyledPlaceholder
-						className='selected-list-item'
-						{...getToggleButtonProps()}
-						ref={listRef}
+				<Dropdown.Root
+					open={isOpen}
+					onOpenChange={open => (open ? onOpen() : onClose())}
+					modal={false}
+				>
+					<Dropdown.Trigger
+						className={cx('core-dropdown', 'list', triggerStyles)}
 					>
 						{selectedTimeSlot?.timeSlot ? (
 							<TimeListItem
@@ -216,6 +252,9 @@ const TimeListDropdown = ({
 								inventory={selectedTimeSlot?.inventory}
 								tour={selectedTimeSlot?.tour}
 								openCloseTime={selectedTimeSlot?.openCloseTime}
+								showScarcityBoostersTimeListItem={
+									usingScarcityBoosters
+								}
 							/>
 						) : (
 							<div className='select-time-slot'>
@@ -225,98 +264,64 @@ const TimeListDropdown = ({
 						<div className='core-arrow-wrapper'>
 							<Chevron orientation={isOpen ? 'up' : 'down'} />
 						</div>
-					</StyledPlaceholder>
-					<div ref={listRef} className='list-wrapper'>
-						<ul
-							className={`list ${!isOpen && 'hidden'}`}
-							{...getMenuProps()}
-						>
-							<div className='list-content'>
-								{isOpen &&
-									timeSlotsList.map(
-										(
-											{
-												id,
-												key,
-												timeSlot,
-												isActive,
-												priceTag,
-												hasSingleVariant,
-												duration,
-												inventoryType,
-												inventory,
-												tour,
-												openCloseTime,
-											}: any,
-											index,
-										) => (
-											<li
-												className='list-item'
-												key={
-													timeSlot +
-													selectedDate +
-													booking?.selectedTourId
-												}
-												{...getItemProps({
-													item: {
-														id,
-														key,
-														timeSlot,
-														isActive,
-														priceTag,
-														hasSingleVariant,
-														duration,
-														inventoryType,
-														inventory,
-														tour,
-														openCloseTime,
-													},
-													index,
-												})}
-											>
-												<TimeListItem
-													tgid={id}
-													key={
-														timeSlot +
-														selectedDate +
-														booking?.selectedTourId
-													}
-													timeSlot={timeSlot}
-													isActive={isActive}
-													isHovered={
-														highlightedIndex ===
-														index
-													}
-													priceTag={priceTag}
-													singleTimeSlotMode={
-														singleTimeSlotMode
-													}
-													hasSingleVariant={
-														hasSingleVariant
-													}
-													duration={duration}
-													inventoryType={
-														inventoryType
-													}
-													inventory={inventory}
-													tour={tour}
-													openCloseTime={
-														openCloseTime
-													}
-													showScarcityBoostersTimeListItem={
-														usingScarcityBoosters
-													}
-												/>
-											</li>
-										),
-									)}
-							</div>
-						</ul>
-					</div>
-				</div>
+					</Dropdown.Trigger>
+
+					<Dropdown.Content
+						showScrollbar
+						avoidCollisions={false}
+						className={cx(
+							dropdownContentStyles,
+							'list-dropdown-content',
+							usingScarcityBoosters ? scarcityBoosterStyles : '',
+						)}
+						side={openUpwards ? 'top' : 'bottom'}
+						align='start'
+						data-show-scarcity-boosters={usingScarcityBoosters}
+						asChild
+						onFocusOutside={e => {
+							e.preventDefault();
+						}}
+					>
+						<div ref={listRef}>
+							{timeSlotsList.map((timeSlot: any) => (
+								<Dropdown.Item
+									key={timeSlot.timeSlot}
+									className='list-item'
+									onSelect={() => {
+										onItemSelect(timeSlot.timeSlot);
+										onClose();
+									}}
+								>
+									<TimeListItem
+										tgid={id}
+										key={timeSlot.timeSlot}
+										timeSlot={timeSlot.timeSlot}
+										isActive={timeSlot.isActive}
+										isHovered={false}
+										priceTag={timeSlot.priceTag}
+										singleTimeSlotMode={singleTimeSlotMode}
+										hasSingleVariant={
+											timeSlot.hasSingleVariant
+										}
+										duration={timeSlot.duration}
+										inventoryType={timeSlot.inventoryType}
+										inventory={timeSlot.inventory}
+										tour={timeSlot.tour}
+										openCloseTime={timeSlot.openCloseTime}
+										showScarcityBoostersTimeListItem={
+											usingScarcityBoosters
+										}
+									/>
+								</Dropdown.Item>
+							))}
+						</div>
+					</Dropdown.Content>
+				</Dropdown.Root>
 			</StyledTimeListDropdown>
 		);
-	} else return null;
+	}
+
+	return null;
 };
 
 export const getTimeInvMap = (

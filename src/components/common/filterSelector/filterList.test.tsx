@@ -71,34 +71,4 @@ describe('desktop >> guidedTourLanguageList', () => {
 		expect(selectedItem).toBeInTheDocument();
 		expect(selectedItem).toHaveTextContent('Choose language');
 	});
-	it('should close the filter list when default language is selected', async () => {
-		const { container } = setupTest({
-			props: { filterSelected: null },
-			state: {
-				...initialStateForGuidedTour,
-				bookings: {
-					'9179': {
-						...initialStateForGuidedTour.bookings['9179'],
-						filterValue: 'EN',
-						isDefaultFilterValue: true,
-					},
-				},
-			},
-		});
-		const selectedItem = container.querySelector('.selected-item');
-		expect(selectedItem).toBeInTheDocument();
-		expect(selectedItem).toHaveTextContent('Choose language');
-		const firstLanguageListItem = container.querySelector(
-			'[data-qa-marker="language-list-item"]',
-		) as any;
-		expect(firstLanguageListItem).toBeInTheDocument();
-		await firstLanguageListItem?.click();
-		setTimeout(() => {
-			expect(selectedItem).toHaveTextContent('English');
-			const languageListItems = container.querySelectorAll(
-				'[data-qa-marker="language-list-item"]',
-			);
-			expect(languageListItems.length).toBe(0);
-		}, 100);
-	});
 });

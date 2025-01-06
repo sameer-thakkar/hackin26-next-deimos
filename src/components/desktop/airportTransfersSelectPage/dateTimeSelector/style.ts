@@ -7,19 +7,14 @@ export const DateTimeSelectorContainer = styled.div<{
 	$isFocused: boolean;
 }>`
 	display: flex;
-	align-items: center;
 
 	border: 1px solid ${COLORS.GRAY.G6};
 
 	border-radius: 8px;
 	background: ${COLORS.BRAND_COLORS.WHITE};
 
-	:focus-within {
-		border: 1px solid ${COLORS.PURPS.LIGHT_TONE_1};
-		box-shadow: 0px 0px 8px 0px rgba(128, 0, 255, 0.16);
-	}
 	position: relative;
-	padding: 2px 2px 2px 0;
+	z-index: 1;
 
 	@media (max-width: 1300px) {
 		width: 100%;

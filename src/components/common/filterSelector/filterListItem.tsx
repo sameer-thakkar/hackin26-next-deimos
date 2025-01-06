@@ -2,10 +2,11 @@ import { useLayoutEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
+import { Dropdown } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
-import { FilterListItemProps } from 'Components/common/filterSelector/inteface';
+import type { FilterListItemProps } from 'Components/common/filterSelector/inteface';
 import { FilterSelectorListItem } from 'Components/common/filterSelector/styles';
 import Price from 'Components/common/price';
 import SkeletonLoader from 'Components/common/skeletonLoader';
@@ -136,7 +137,7 @@ export const FilterListItem = ({
 			/>
 		);
 
-	return (
+	const content = (
 		<FilterSelectorListItem
 			selected={isSelected}
 			unavailable={isSoldOut || showClosestAvailable}
@@ -224,5 +225,11 @@ export const FilterListItem = ({
 				</Conditional>
 			</div>
 		</FilterSelectorListItem>
+	);
+
+	return isDesktop ? (
+		<Dropdown.Item asChild>{content}</Dropdown.Item>
+	) : (
+		content
 	);
 };

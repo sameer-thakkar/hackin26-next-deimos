@@ -1,9 +1,10 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect } from 'react';
 
 import { strings } from '@headout/aqua';
+import { Dropdown } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import { notify } from 'Components/common/notify';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -14,17 +15,15 @@ import {
 } from 'Assets/svg/bookingPage';
 import { ChevronDownSvg } from 'Assets/svg/productPage';
 
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 import { trackEvent } from 'Utils/analytics';
 
 import { NOTIFY_TOAST_TYPES } from 'Constants/constants';
 
-import { TOption, TPickupDropoffLocationFieldProps } from './interface';
+import type { TOption, TPickupDropoffLocationFieldProps } from './interface';
 import {
 	DropdownListItem,
 	FieldContainer,
 	FieldWrapper,
-	StyledDropdownContainer,
 	StyledLabel,
 } from './style';
 
@@ -38,7 +37,6 @@ export const PickupDropoffLocationField = ({
 	optionsIcon,
 	isMobile = false,
 	showNoBorderOnMobile,
-	ignoredClickElementRefs,
 	onOptionSelect,
 	isOptionSelectionOpen,
 	setIsOptionSelectionOpen,
@@ -46,24 +44,15 @@ export const PickupDropoffLocationField = ({
 	showSingleLocationToastOnDesktop,
 	animateChevron,
 	type,
+	ignoredClickElementRefs,
 }: TPickupDropoffLocationFieldProps) => {
 	const hasMultipleOptions = options?.length > 1;
+	const hasValue = selectedOption || displayValue;
 
-	const fieldRef = useRef<HTMLDivElement>(null);
-
-	useCaptureClickOutside(
-		fieldRef,
-		() => {
-			if (!isMobile) setIsOptionSelectionOpen(false);
-		},
-		ignoredClickElementRefs,
-	);
-
+	// Reopens the dropdown if it was open and the user clicked on one of the ignored elements
 	useLayoutEffect(() => {
 		if (!hasMultipleOptions) return;
-
 		setIsOptionSelectionOpen(false);
-
 		if (isOptionSelectionOpen) {
 			setTimeout(() => {
 				setIsOptionSelectionOpen(true);
@@ -96,7 +85,6 @@ export const PickupDropoffLocationField = ({
 					show: true,
 				});
 			}
-
 			return;
 		}
 
@@ -108,9 +96,9 @@ export const PickupDropoffLocationField = ({
 				'Drawer Type':
 					position === 'first' ? 'From' : 'To' + ' selection',
 			});
+			setIsOptionSelectionOpen(!isOptionSelectionOpen);
 		}
 
-		setIsOptionSelectionOpen(!isOptionSelectionOpen);
 		e.stopPropagation();
 	};
 
@@ -158,7 +146,6 @@ export const PickupDropoffLocationField = ({
 					const tourSelectionBar = document.querySelector(
 						'.tour-selection-section',
 					);
-
 					tourSelectionBar?.scrollIntoView({
 						behavior: 'smooth',
 						block: 'nearest',
@@ -170,177 +157,213 @@ export const PickupDropoffLocationField = ({
 		}, 300);
 	};
 
-	const hasValue = selectedOption || displayValue;
+	const triggerContent = (
+		<FieldContainer
+			$type={position}
+			$clickable={options?.length > 1}
+			$showNoBorderOnMobile={showNoBorderOnMobile}
+			onClick={handleFieldClick}
+		>
+			<span
+				className={`field-icon ${
+					isOptionSelectionOpen || (isMobile && !hasValue)
+						? 'highlighted'
+						: ''
+				}`}
+			>
+				{fieldIcon}
+			</span>
+
+			<StyledLabel
+				$hasValue={!!hasValue}
+				data-qa-marker={hasValue ? label.withValue : label.withoutValue}
+			>
+				{hasValue ? label.withValue : label.withoutValue}
+			</StyledLabel>
+
+			<Conditional if={hasValue}>
+				<div
+					className='field-value'
+					data-qa-marker={`location-field-${label.withValue}-value`}
+				>
+					{displayValue}
+				</div>
+			</Conditional>
+
+			{hasMultipleOptions && (
+				<div
+					className='dropdown-icon'
+					data-qa-marker={`location-field-${label.withValue}-chevron`}
+				>
+					<ChevronDownSvg
+						className={`chevron ${
+							isOptionSelectionOpen ? 'dropdown-open' : ''
+						} ${animateChevron ? 'animate-chevron' : ''}`}
+					/>
+				</div>
+			)}
+		</FieldContainer>
+	);
 
 	return (
 		<FieldWrapper
 			$type={position}
-			ref={fieldRef}
 			className={className}
 			data-qa-marker={`location-field-${label.withValue}`}
 		>
-			<FieldContainer
-				$type={position}
-				$clickable={options?.length > 1}
-				onClick={handleFieldClick}
-				$showNoBorderOnMobile={showNoBorderOnMobile}
-			>
-				<span
-					className={`field-icon ${
-						isOptionSelectionOpen || (isMobile && !hasValue)
-							? 'highlighted'
-							: ''
-					}`}
+			{!isMobile && hasMultipleOptions ? (
+				<Dropdown.Root
+					open={isOptionSelectionOpen}
+					onOpenChange={setIsOptionSelectionOpen}
+					modal={false}
 				>
-					{fieldIcon}
-				</span>
+					<Dropdown.Trigger asChild>
+						{triggerContent}
+					</Dropdown.Trigger>
 
-				<StyledLabel
-					$hasValue={!!hasValue}
-					data-qa-marker={
-						hasValue ? label.withValue : label.withoutValue
-					}
-				>
-					{hasValue ? label.withValue : label.withoutValue}
-				</StyledLabel>
-
-				<Conditional if={hasValue}>
-					<div
-						className='field-value'
-						data-qa-marker={`location-field-${label.withValue}-value`}
+					<Dropdown.Content
+						align='start'
+						className={css({
+							paddingInline: '0px!',
+							width: '21.25rem',
+						})}
+						onInteractOutside={e => {
+							if (
+								ignoredClickElementRefs.some(ref =>
+									ref.current?.contains(e.target as Node),
+								)
+							) {
+								e.preventDefault();
+							}
+						}}
 					>
-						{displayValue}
-					</div>
-				</Conditional>
-
-				{hasMultipleOptions ? (
-					<div
-						className='dropdown-icon'
-						data-qa-marker={`location-field-${label.withValue}-chevron`}
-					>
-						<ChevronDownSvg
-							className={`chevron ${
-								isOptionSelectionOpen ? 'dropdown-open' : ''
-							} ${animateChevron ? 'animate-chevron' : ''}`}
-						/>
-					</div>
-				) : null}
-
-				<FadeInAnimate
-					in={
-						options?.length > 1 &&
-						!isMobile &&
-						isOptionSelectionOpen
-					}
-					key={position}
-					WrapperComponent={StyledDropdownContainer}
-					wrapperQAMarker={`${label.withValue}-dropdown`}
-				>
-					{options?.map(option => (
-						<DropdownListItem
-							key={option.value}
-							onClick={e => handleValueClick(option, e)}
-							$isSelected={option.value === selectedOption?.value}
-							$isUnavailable={!option.isAvailable}
-							data-qa-marker={`location-field-${
-								label.withValue
-							}-option-${option.value}${
-								!option.isAvailable ? '-unavailable' : ''
-							}`}
-						>
-							<span className='option-icon'>{optionsIcon}</span>
-
-							<span className='title'>{option.displayValue}</span>
-
-							<Conditional if={option.isAvailable}>
-								<div className='subtext'>
-									{strings.FROM}
-									<span className='price'>
-										{option.priceString}
-									</span>
-								</div>
-							</Conditional>
-
-							<Conditional if={!option.isAvailable}>
-								<span className='unavailable'>
-									<Info />
-									{
-										strings.SHARED_AIRPORT_TRANSFER
-											.TICKET_TYPE_UNAVAILABLE
+						{options?.map(option => (
+							<Dropdown.Item key={option.value} asChild>
+								<DropdownListItem
+									$isSelected={
+										option.value === selectedOption?.value
 									}
-								</span>
-							</Conditional>
-						</DropdownListItem>
-					))}
-				</FadeInAnimate>
-			</FieldContainer>
-
-			<Conditional
-				if={options?.length > 1 && isMobile && isOptionSelectionOpen}
-			>
-				<SlideUpPopup
-					popupHeight='50vh'
-					backgroundZIndex={1001} // more than header and bottom bar z-index
-					showCloseButton
-					heading={label.withoutValue}
-					onClose={() => setIsOptionSelectionOpen(false)}
-				>
-					<div className='scroll'>
-						{options.map(option => (
-							<DropdownListItem
-								key={option.value}
-								onClick={e => handleValueClick(option, e)}
-								$isSelected={
-									option.value === selectedOption?.value
-								}
-								$isUnavailable={!option.isAvailable}
-								data-qa-marker={`location-field-${
-									label.withValue
-								}-option-${option.value}${
-									!option.isAvailable ? '-unavailable' : ''
-								}`}
-							>
-								<span className='option-icon'>
-									{optionsIcon}
-								</span>
-
-								<span className='title'>
-									{option.displayValue}
-								</span>
-
-								<Conditional if={option.isAvailable}>
-									<div className='subtext'>
-										from
-										<span className='price'>
-											{option.priceString}
-										</span>
-									</div>
-								</Conditional>
-
-								<Conditional if={!option.isAvailable}>
-									<span className='unavailable'>
-										<Info />
-										Not available on selected date
+									$isUnavailable={!option.isAvailable}
+									data-qa-marker={`location-field-${
+										label.withValue
+									}-option-${option.value}${
+										!option.isAvailable
+											? '-unavailable'
+											: ''
+									}`}
+									onClick={e => handleValueClick(option, e)}
+								>
+									<span className='option-icon'>
+										{optionsIcon}
 									</span>
-								</Conditional>
+									<span className='title'>
+										{option.displayValue}
+									</span>
 
-								{option.value === selectedOption?.value ? (
-									<RadioButtonSelected className='radio' />
-								) : (
-									<RadioButtonUnselected
-										className={
-											'radio' +
-											(!option.isAvailable
-												? ' disabled'
-												: '')
-										}
-									/>
-								)}
-							</DropdownListItem>
+									<Conditional if={option.isAvailable}>
+										<div className='subtext'>
+											{strings.FROM}
+											<span className='price'>
+												{option.priceString}
+											</span>
+										</div>
+									</Conditional>
+
+									<Conditional if={!option.isAvailable}>
+										<span className='unavailable'>
+											<Info />
+											{
+												strings.SHARED_AIRPORT_TRANSFER
+													.TICKET_TYPE_UNAVAILABLE
+											}
+										</span>
+									</Conditional>
+								</DropdownListItem>
+							</Dropdown.Item>
 						))}
-					</div>
-				</SlideUpPopup>
-			</Conditional>
+					</Dropdown.Content>
+				</Dropdown.Root>
+			) : (
+				<>
+					{triggerContent}
+					<Conditional
+						if={
+							options?.length > 1 &&
+							isMobile &&
+							isOptionSelectionOpen
+						}
+					>
+						<SlideUpPopup
+							popupHeight='50vh'
+							backgroundZIndex={1001}
+							showCloseButton
+							heading={label.withoutValue}
+							onClose={() => setIsOptionSelectionOpen(false)}
+						>
+							<div className='scroll'>
+								{options.map(option => (
+									<DropdownListItem
+										key={option.value}
+										onClick={e =>
+											handleValueClick(option, e)
+										}
+										$isSelected={
+											option.value ===
+											selectedOption?.value
+										}
+										$isUnavailable={!option.isAvailable}
+										data-qa-marker={`location-field-${
+											label.withValue
+										}-option-${option.value}${
+											!option.isAvailable
+												? '-unavailable'
+												: ''
+										}`}
+									>
+										<span className='option-icon'>
+											{optionsIcon}
+										</span>
+
+										<span className='title'>
+											{option.displayValue}
+										</span>
+
+										<Conditional if={option.isAvailable}>
+											<div className='subtext'>
+												from
+												<span className='price'>
+													{option.priceString}
+												</span>
+											</div>
+										</Conditional>
+
+										<Conditional if={!option.isAvailable}>
+											<span className='unavailable'>
+												<Info />
+												Not available on selected date
+											</span>
+										</Conditional>
+
+										{option.value ===
+										selectedOption?.value ? (
+											<RadioButtonSelected className='radio' />
+										) : (
+											<RadioButtonUnselected
+												className={
+													'radio' +
+													(!option.isAvailable
+														? ' disabled'
+														: '')
+												}
+											/>
+										)}
+									</DropdownListItem>
+								))}
+							</div>
+						</SlideUpPopup>
+					</Conditional>
+				</>
+			)}
 		</FieldWrapper>
 	);
 };
