@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 
 import { changePage } from 'Actions/page';
 
@@ -181,6 +181,7 @@ const ManageBookings = () => {
 			<Head>
 				<title>{strings.MANAGE_BOOKING_TITLE}</title>
 			</Head>
+			<GlobalProductHighlightMarkupStyle />
 			<ManageBookingScreen
 				bookingId={bookingId ? Number(bookingId) : undefined}
 				emailId={emailId ? (emailId as string) : undefined}
@@ -196,3 +197,134 @@ ManageBookings.getInitialProps = async ({ store }: any) => {
 };
 
 export default ManageBookings;
+
+const GlobalProductHighlightMarkupStyle = createGlobalStyle`
+	.aqua-html-product-highlight-markup {
+		margin-top: 0.5rem;
+		width: 90%;
+		color: #444;
+		font-weight: 300;
+		font-family: ${fonts.HALYARD.TEXT};
+
+		h3,
+		h2 {
+			font-family: ${fonts.HALYARD.DISPLAY};
+			letter-spacing: 0.0375rem;
+			color: #444;
+			font-size: 1rem;
+			font-weight: 500;
+			margin-bottom: 1rem;
+			margin-top: 1.5rem;
+
+			:first-child {
+				margin-top: 1rem;
+			}
+		}
+
+		h2:first-of-type {
+			margin-top: 0px;
+		}
+
+		h3:first-of-type {
+			margin-top: 0px;
+		}
+
+		p:first-of-type {
+			margin-top: 0px;
+		}
+
+		p,
+		li,
+		a {
+			font-size: 0.9375rem;
+		}
+
+		li {
+			line-height: 1.5rem;
+			margin-bottom: 0.5rem;
+			list-style-type: none;
+
+			strong {
+				display: inline;
+			}
+
+			::before {
+				content: '■';
+				position: absolute;
+				left: 1em;          /* Adjust this value so that it appears where you want. */
+				font-size: 0.4em;      /* Adjust this value so that it appears what size you want. */
+			}
+		}
+
+		ul {
+			list-style: initial;
+			padding: 0 1.25rem;
+
+			:not(:last-child) {
+				margin-bottom: 1rem;
+			}
+		}
+
+		p {
+			line-height: 1.75rem;
+			margin-bottom: 0.625rem;
+
+			:last-child {
+				margin-bottom: 0;
+			}
+
+			:first-child > strong {
+				margin-top: 0.5rem;
+			}
+
+			strong {
+				display: inline;
+			}
+		}
+
+		strong {
+			font-family: ${fonts.HALYARD.DISPLAY};
+			letter-spacing: 0.0375rem;
+			display: block;
+			margin-top: 1.5rem;
+			margin-bottom: 0.625rem;
+
+			+ br {
+				display: none;
+			}
+		}
+
+		a {
+			text-decoration: underline;
+		}
+
+		div {
+			max-width: 55rem;
+			align-self: stretch;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.aqua-html-product-highlight-markup {
+			h3,
+			h2 {
+				letter-spacing: 0.0375rem;
+				font-size: 0.875rem;
+			}
+
+			p,
+			li,
+			a {
+				font-size: 0.875rem;
+			}
+
+			li {
+				line-height: 1.25rem;
+			}
+
+			p {
+				line-height: 1.25rem;
+			}
+		}
+	}
+`;

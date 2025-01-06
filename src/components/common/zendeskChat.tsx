@@ -26,6 +26,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 	const isHelpPage = isHelpPageUrl(pathname);
 	const isConfirmationPage = isConfirmationPageUrl(pathname);
 	const isCartRecommendationsPage = isCartRecommendationsPageUrl(pathname);
+	const isEmbeddableVoucherPage = pathname === '/voucher/embed';
 
 	const { zendeskChatDisableStatusFromStore } = useSelector(state => ({
 		zendeskChatDisableStatusFromStore:
@@ -36,6 +37,7 @@ const ZendeskChat: React.FC<React.PropsWithChildren<IZendeskChat>> = props => {
 		() =>
 			isHelpPage ||
 			isConfirmationPage ||
+			isEmbeddableVoucherPage ||
 			zendeskChatDisableStatusFromStore ||
 			isCartRecommendationsPage ||
 			!isDesktop ||

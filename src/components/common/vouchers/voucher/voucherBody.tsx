@@ -1,9 +1,18 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import dayjs from 'dayjs';
 
-import { getHideProtectedTicket } from '@headout/aqua';
+import type { IRedemptionInstruction } from '@headout/aqua';
+import {
+	getHideProtectedTicket,
+	RedemptionGeneralInstructions,
+	RedemptionLocation,
+	RedemptionPolicies,
+	RedemptionTypeCalloutBanner,
+} from '@headout/aqua';
+import { Box, Text } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
 
@@ -11,13 +20,15 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
 import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+import { NewLH1 } from 'Components/common/localizedTags/localizedHeading1';
+import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
+import { NewLH3 } from 'Components/common/localizedTags/localizedHeading3';
+import { NewLP } from 'Components/common/localizedTags/localizedParagraph';
 import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
 import TicketSection from 'Components/common/ticketSection/ticketSection';
-import VoucherGridDetails from 'Components/common/voucherGrid/voucherGridDetails';
+import VoucherGridDetails, {
+	VoucherPartnerDetailsGrid,
+} from 'Components/common/voucherGrid/voucherGridDetails';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
@@ -33,6 +44,7 @@ import {
 
 import { strings } from 'Constants/strings';
 
+import { ImageViewer } from './imageViewer';
 import type { TVoucherData } from './interface';
 import {
 	ETourType,
@@ -48,6 +60,7 @@ import {
 	VoucherHeaderContainer,
 	VoucherHelpSection,
 	VoucherLogoContainer,
+	VoucherPartnerDetails,
 	VoucherPaxDetails,
 	VoucherTicketContainer,
 } from './styles';
@@ -65,10 +78,13 @@ const VoucherBody = ({
 	currentPage = 1,
 }: TVoucherData) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const [isFooterOpen, setIsFooterOpen] = useState<boolean>(true);
+	const [isRedemptionInstructionOpen, setIsRedemptionInstructionOpen] =
+		useState<boolean>(true);
+	const [isGeneralInstructionOpen, setIsGeneralInstructionOpen] =
+		useState<boolean>(true);
+	const [isPoliciesOpen, setIsPoliciesOpen] = useState<boolean>(true);
 
 	const {
-		calloutInstructionsHtml,
 		extraInformationHtml,
 		bookingID,
 		bookingCreationDate,
@@ -88,10 +104,12 @@ const VoucherBody = ({
 		vendor,
 		tickets,
 		calloutVisibilityOverride,
+		calloutInstructionsHtml,
 		ticketRedemptionMethod,
-		cancellationPolicy: cancellation,
+		cancellationPolicy,
 		experienceCountry: experience,
 		cardCountry: card,
+		redemptionInstructionV2,
 		isOpenDated,
 		slotSubmissionLink,
 		availableSlotsLink,
@@ -103,6 +121,7 @@ const VoucherBody = ({
 		bookingCurrencyCode,
 		language,
 		pickupLocation,
+		deliveryType,
 		bookingInsurance,
 	} = bookingDetails;
 	const {
@@ -124,8 +143,14 @@ const VoucherBody = ({
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
 	const exchangeForTicket =
 		ticketRedemptionMethod === TicketRedemptionMethods.EXCHANGE_FOR_TICKET;
+
+	const ticketRedemptionType =
+		redemptionInstructionV2?.instructions?.redemptionType;
+
 	const { ticketType, multipleTickets } = getTicket(tickets);
 	const isWalletTypeTickets = checkIfWalletTypeTickets(tickets);
+	const hideCallout =
+		calloutVisibilityOverride === TicketVisibilityOverride.HIDE;
 	const hideAttachments: boolean =
 		isWalletTypeTickets ||
 		calloutVisibilityOverride === TicketVisibilityOverride.HIDE ||
@@ -134,7 +159,6 @@ const VoucherBody = ({
 		tickets?.length < 1;
 	const experienceCountry: string = experience;
 	const cardCountry: string = card;
-	const cancellationPolicy: string = cancellation;
 	const isDurationFixed = getIsDurationFixed(tourInventoryType);
 	const isDisneyVoucher = metaData?.isDisneyVoucher ?? false;
 	const isChristmasRockettesVoucher =
@@ -150,7 +174,7 @@ const VoucherBody = ({
 	const tourGroupHeadingDisplay = comboProduct
 		? parentTourGroupName
 		: tourGroupName;
-
+	const hasStructuredRedemptionInstruction = !!redemptionInstructionV2;
 	const getVoucherTicketHeading = (): string => {
 		switch (true) {
 			case tourType === ETourType.AIRPORT_TRANSFER:
@@ -163,6 +187,16 @@ const VoucherBody = ({
 				return strings.VOUCHER.SCAN_TICKETS;
 		}
 	};
+
+	const showGeneralInstructions = useMemo(() => {
+		return (
+			redemptionInstructionV2?.instructions?.hasLateArrivalPolicy ||
+			redemptionInstructionV2?.instructions?.photoIdRequired ||
+			redemptionInstructionV2?.instructions?.reportingTime?.some(
+				reportingTime => reportingTime?.value,
+			)
+		);
+	}, [redemptionInstructionV2]);
 
 	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
 	const {
@@ -204,17 +238,32 @@ const VoucherBody = ({
 			</Conditional>
 			<VoucherHeaderContainer data-testid='qaid-voucher-header-container'>
 				<div>
-					<LH3 testId='qaid-disney-booking-id'>
+					<NewLH3
+						testId='qaid-disney-booking-id'
+						textStyle={'Semantics/Tags/Hairline-Regular'}
+						className={css({ fontSize: '12px' })}
+					>
 						{isDisneyVoucher
 							? `${metaData.disneyBookingId}`
 							: `${strings.VOUCHER.BOOKING_ID} ${bookingID}`}
-					</LH3>
-					<h2 data-testid='qaid-tour-group-heading'>
+					</NewLH3>
+					<NewLH2
+						data-testid='qaid-tour-group-heading'
+						textStyle='Semantics/Subheading/Large'
+						color='semantic.text.grey.1'
+						className={css({ fontSize: '16px' })}
+					>
 						{tourGroupHeadingDisplay}
-					</h2>
-					<p className='tour-name' data-testid='qaid-tour-name'>
+					</NewLH2>
+					<Text
+						mt='space.4'
+						textStyle={'Semantics/Para/Regular'}
+						color='semantic.text.grey.2'
+						data-testid='qaid-tour-name'
+						className={cx('tour-name', css({ fontSize: '14px' }))}
+					>
 						{tourName}
-					</p>
+					</Text>
 				</div>
 
 				<Conditional if={vendorImage}>
@@ -229,108 +278,22 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-			<VoucherTicketContainer
-				data-testid='qaid-voucher-ticket-container'
-				$hideProtected={hideProtectedTicket}
-			>
-				<Conditional
-					if={
-						calloutVisibilityOverride !==
-						TicketVisibilityOverride.HIDE
-					}
-				>
-					<hr />
-				</Conditional>
-				<Conditional if={!!calloutInstructionsHtml}>
+			<VoucherPaxDetails data-testid='qaid-voucher-pax-details'>
+				<hr className='my-24' />
+				<Conditional if={!!calloutInstructionsHtml && !hideCallout}>
 					<CalloutBanner
 						type={CalloutBannerTypes.isHTMLBasedContent}
 						htmlContent={calloutInstructionsHtml}
 						data-testid='qaid-callout-banner'
 					/>
 				</Conditional>
-
-				<Conditional if={!hideAttachments}>
-					<div
-						className='voucher-ticket-header'
-						data-testid='qaid-voucher-ticket-header'
-					>
-						<LH2 testId='qaid-voucher-ticket-heading'>
-							{getVoucherTicketHeading()}
-						</LH2>
-						<Conditional if={multipleTickets}>
-							<LP
-								className='ticket-subheading'
-								data-testid='qaid-ticket-subheading'
-							>
-								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
-							</LP>
-						</Conditional>
-
-						<Conditional
-							if={
-								ticketType.pdf?.length >= 1 &&
-								!multipleTickets &&
-								!isChristmasRockettesVoucher
-							}
-						>
-							<LP
-								className='ticket-subheading'
-								data-testid='qaid-ticket-subheading'
-							>
-								{tourType === ETourType.AIRPORT_TRANSFER
-									? strings.VOUCHER
-											.ACCESS_DRIVER_AND_RIDE_DETAILS
-									: strings.VOUCHER
-											.DOWNLOAD_AND_SHOW_PARAGRAPH}
-							</LP>
-						</Conditional>
-					</div>
-				</Conditional>
-
-				<Conditional if={escortedEntry}>
-					<CalloutBanner
-						type={CalloutBannerTypes.isEscortedEntry}
-						data-testid='qaid-callout-banner'
-					/>
-				</Conditional>
-
-				<Conditional if={exchangeForTicket}>
-					<CalloutBanner
-						type={CalloutBannerTypes.isTicketExchange}
-						data-testid='qaid-callout-banner'
-					/>
-				</Conditional>
-
-				<Conditional if={slotSubmissionLink}>
-					<CalloutBanner
-						type={CalloutBannerTypes.isPseudoOpenDated}
-						availableSlotsLink={availableSlotsLink}
-						bookingAdvanceHour={bookingAdvanceHour}
-						slotSubmissionLink={slotSubmissionLink}
-						data-testid='qaid-callout-banner'
-					/>
-				</Conditional>
-
-				<Conditional if={!hideAttachments}>
-					<TicketSection
-						hideProtectedTicket={hideProtectedTicket}
-						hideUntilProtectedTicket={hideUntilProtectedTicket}
-						ticketType={ticketType}
-						multipleTickets={multipleTickets}
-						isDummy={isDummy}
-						isDisneyVoucher={isDisneyVoucher}
-						tourType={tourType}
-						isChristmasRockettesVoucher={
-							isChristmasRockettesVoucher
-						}
-					/>
-					<hr />
-				</Conditional>
-			</VoucherTicketContainer>
-			<VoucherPaxDetails data-testid='qaid-voucher-pax-details'>
-				<LH2 testId='qaid-booking-details-heading'>
+				<NewLH2
+					testId='qaid-booking-details-heading'
+					textStyle='Semantics/Heading/Medium'
+					color='semantic.text.grey.1'
+				>
 					{strings.VOUCHER.BOOKING_DETAILS}
-				</LH2>
+				</NewLH2>
 				<VoucherGridDetails
 					customerName={customerName}
 					pickupLocation={pickupLocation}
@@ -362,7 +325,6 @@ const VoucherBody = ({
 							  )
 							: undefined
 					}
-					partnerReferenceNumber={partnerReferenceNumber}
 					validity={getValidity(validity, language)}
 					tourDate={
 						tourDate
@@ -371,8 +333,6 @@ const VoucherBody = ({
 					}
 					isOpenDated={isOpenDated}
 					seatmapDetails={getSeatmapDetailString(seatmapDetails)}
-					vendorName={vendorName}
-					vendorContactInfo={vendorContactInfo}
 					paxPrice={shouldShowPaxPrice ? paxSellingPrice : null}
 					paxString={
 						multiplePage
@@ -380,14 +340,149 @@ const VoucherBody = ({
 							  `1 ${paxDetails[currentPage - 1]?.displayName}`
 							: getPaxDetailString(paxDetails)
 					}
+					hasStructuredRedemptionInstruction={
+						hasStructuredRedemptionInstruction
+					}
 				/>
 			</VoucherPaxDetails>
 
-			<Conditional if={extraInformationHtml}>
+			<VoucherTicketContainer
+				data-testid='qaid-voucher-ticket-container'
+				$hideProtected={hideProtectedTicket}
+			>
+				<Conditional if={!hideAttachments}>
+					<div
+						className='voucher-ticket-header'
+						data-testid='qaid-voucher-ticket-header'
+					>
+						<hr />
+						<NewLH2
+							testId='qaid-voucher-ticket-heading'
+							textStyle='Semantics/Heading/Medium'
+							color='semantic.text.grey.1'
+						>
+							{getVoucherTicketHeading()}
+						</NewLH2>
+						<Conditional if={multipleTickets}>
+							<NewLP
+								className='ticket-subheading'
+								data-testid='qaid-ticket-subheading'
+							>
+								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
+							</NewLP>
+						</Conditional>
+
+						<Conditional
+							if={
+								ticketType.pdf?.length >= 1 &&
+								!multipleTickets &&
+								!isChristmasRockettesVoucher
+							}
+						>
+							<NewLP
+								className='ticket-subheading'
+								data-testid='qaid-ticket-subheading'
+							>
+								{tourType === ETourType.AIRPORT_TRANSFER
+									? strings.VOUCHER
+											.ACCESS_DRIVER_AND_RIDE_DETAILS
+									: strings.VOUCHER
+											.DOWNLOAD_AND_SHOW_PARAGRAPH}
+							</NewLP>
+						</Conditional>
+					</div>
+				</Conditional>
+
+				<Conditional
+					if={
+						!hideCallout &&
+						!calloutInstructionsHtml &&
+						!ticketRedemptionType &&
+						escortedEntry
+					}
+				>
+					<CalloutBanner
+						type={CalloutBannerTypes.isEscortedEntry}
+						data-testid='qaid-callout-banner'
+					/>
+				</Conditional>
+
+				<Conditional
+					if={
+						!hideCallout &&
+						!calloutInstructionsHtml &&
+						!ticketRedemptionType &&
+						!escortedEntry &&
+						exchangeForTicket
+					}
+				>
+					<CalloutBanner
+						type={CalloutBannerTypes.isTicketExchange}
+						data-testid='qaid-callout-banner'
+					/>
+				</Conditional>
+
+				<Conditional
+					if={
+						!hideCallout &&
+						!!ticketRedemptionType &&
+						!pickupLocation &&
+						!(
+							ticketRedemptionType === 'HOSTED' ||
+							ticketRedemptionType === 'GUIDED_TOUR' ||
+							// hide the callout if there are no attachments when redemption type is SCAN
+							(ticketRedemptionType === 'SCAN' && hideAttachments)
+						)
+					}
+				>
+					<Box
+						mt={hideAttachments ? '24px' : '20px'}
+						mb={hideAttachments ? '0' : '20px'}
+					>
+						{ticketRedemptionType ? (
+							<RedemptionTypeCalloutBanner
+								redemptionType={ticketRedemptionType}
+								data-testid='qaid-callout-banner'
+								ticketDeliveryType={deliveryType}
+							/>
+						) : null}
+					</Box>
+				</Conditional>
+
+				<Conditional if={!hideCallout && slotSubmissionLink}>
+					<CalloutBanner
+						type={CalloutBannerTypes.isPseudoOpenDated}
+						availableSlotsLink={availableSlotsLink}
+						bookingAdvanceHour={bookingAdvanceHour}
+						slotSubmissionLink={slotSubmissionLink}
+						data-testid='qaid-callout-banner'
+					/>
+				</Conditional>
+
+				<Conditional if={!hideAttachments}>
+					<TicketSection
+						ticketType={ticketType}
+						multipleTickets={multipleTickets}
+						isDummy={isDummy}
+						isDisneyVoucher={isDisneyVoucher}
+						tourType={tourType}
+						isChristmasRockettesVoucher={
+							isChristmasRockettesVoucher
+						}
+						hideProtectedTicket={hideProtectedTicket}
+						hideUntilProtectedTicket={hideUntilProtectedTicket}
+					/>
+				</Conditional>
+			</VoucherTicketContainer>
+			<Conditional
+				if={extraInformationHtml && !hasStructuredRedemptionInstruction}
+			>
 				<div>
-					<hr />
+					<hr className='my-24' />
 					<VoucherFooterSection
-						onClick={() => setIsFooterOpen(prev => !prev)}
+						onClick={() =>
+							setIsRedemptionInstructionOpen(prev => !prev)
+						}
 						open
 						data-testid='qaid-voucher-footer-section'
 					>
@@ -395,12 +490,17 @@ const VoucherBody = ({
 							className='flex-row'
 							data-testid='qaid-summary'
 						>
-							<LH1 data-testid='qaid-important-instructions-heading'>
+							<NewLH1
+								data-testid='qaid-important-instructions-heading'
+								textStyle='Semantics/Heading/Medium'
+								color='semantic.text.grey.1'
+								mb={'space.8'}
+							>
 								{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
-							</LH1>
+							</NewLH1>
 							<div
 								className={`arrow-icon ${
-									isFooterOpen ? 'rotate' : ''
+									isRedemptionInstructionOpen ? 'rotate' : ''
 								}`}
 								data-testid='qaid-arrow-icon'
 							>
@@ -431,21 +531,254 @@ const VoucherBody = ({
 				</div>
 			</Conditional>
 
-			<Conditional if={cancellationPolicy}>
+			<Conditional
+				if={
+					hasStructuredRedemptionInstruction &&
+					showGeneralInstructions
+				}
+			>
 				<div>
-					<hr />
+					<hr className='my-24' />
+					<VoucherFooterSection
+						onClick={() =>
+							setIsGeneralInstructionOpen(prev => !prev)
+						}
+						open
+						data-testid='qaid-voucher-footer-section'
+					>
+						<summary
+							className='flex-row mb-20'
+							data-testid='qaid-general-instructions-summary'
+						>
+							<div>
+								<NewLH1
+									data-testid='qaid-general-instructions-heading'
+									textStyle='Semantics/Heading/Medium'
+									color='semantic.text.grey.1'
+								>
+									{strings.MTICKETS.GENERAL_INSTRUCTIONS}
+								</NewLH1>
+							</div>
+							<div
+								className={`arrow-icon ${
+									isGeneralInstructionOpen ? 'rotate' : ''
+								}`}
+								data-testid='qaid-arrow-icon'
+							>
+								<svg
+									width='16'
+									height='11'
+									viewBox='0 0 20 11'
+									fill='none'
+									xmlns='http://www.w3.org/2000/svg'
+								>
+									<path
+										d='M1 1L10.3333 9L19 1'
+										stroke='#444'
+										strokeWidth='2'
+									></path>
+								</svg>
+							</div>
+						</summary>
+						<div
+							className='redemption-instruction'
+							data-testid='qaid-redemption-general-instructions'
+						>
+							{redemptionInstructionV2?.instructions ? (
+								<RedemptionGeneralInstructions
+									{...redemptionInstructionV2.instructions}
+								/>
+							) : null}
+						</div>
+					</VoucherFooterSection>
+				</div>
+			</Conditional>
+
+			{/* Hide this `Where to Go?` when pickup location is present  */}
+			<Conditional
+				if={hasStructuredRedemptionInstruction && !pickupLocation}
+			>
+				<div>
+					<hr className='my-24' />
+					<VoucherFooterSection
+						onClick={() =>
+							setIsRedemptionInstructionOpen(prev => !prev)
+						}
+						open
+						data-testid='qaid-voucher-footer-section'
+					>
+						<summary
+							className='flex-row'
+							data-testid='qaid-location-summary'
+						>
+							<div>
+								<NewLH1
+									data-testid='qaid-important-location-heading'
+									textStyle='Semantics/Heading/Medium'
+									color='semantic.text.grey.1'
+								>
+									{strings.MTICKETS.LOCATION_TITLE}
+								</NewLH1>
+							</div>
+							<div
+								className={`arrow-icon ${
+									isRedemptionInstructionOpen ? 'rotate' : ''
+								}`}
+								data-testid='qaid-arrow-icon'
+							>
+								<svg
+									width='16'
+									height='11'
+									viewBox='0 0 20 11'
+									fill='none'
+									xmlns='http://www.w3.org/2000/svg'
+								>
+									<path
+										d='M1 1L10.3333 9L19 1'
+										stroke='#444'
+										strokeWidth='2'
+									></path>
+								</svg>
+							</div>
+						</summary>
+						<div
+							className='mt-8'
+							data-testid='qaid-redemption-location'
+						>
+							<RedemptionLocation
+								addresses={
+									redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
+								}
+								isHostedRedemptionType={
+									!hideCallout &&
+									ticketRedemptionType === 'HOSTED'
+								}
+								ImageViewer={ImageViewer}
+								ticketDeliveryType={deliveryType}
+							/>
+						</div>
+					</VoucherFooterSection>
+				</div>
+			</Conditional>
+
+			<Conditional
+				if={hasStructuredRedemptionInstruction && cancellationPolicy}
+			>
+				<div>
+					<hr className='my-24' />
+					<VoucherFooterSection
+						onClick={() => setIsPoliciesOpen(prev => !prev)}
+						open
+						data-testid='qaid-voucher-footer-section'
+					>
+						<summary
+							className='flex-row mb-20'
+							data-testid='qaid-summary'
+						>
+							<div>
+								<NewLH1
+									data-testid='qaid-policies-heading'
+									textStyle='Semantics/Heading/Medium'
+									color='semantic.text.grey.1'
+								>
+									{strings.MTICKETS.POLICIES}
+								</NewLH1>
+							</div>
+							<div
+								className={`arrow-icon ${
+									isPoliciesOpen ? 'rotate' : ''
+								}`}
+								data-testid='qaid-arrow-icon'
+							>
+								<svg
+									width='16'
+									height='11'
+									viewBox='0 0 20 11'
+									fill='none'
+									xmlns='http://www.w3.org/2000/svg'
+								>
+									<path
+										d='M1 1L10.3333 9L19 1'
+										stroke='#444'
+										strokeWidth='2'
+									></path>
+								</svg>
+							</div>
+						</summary>
+						<div
+							className='redemption-instruction'
+							data-testid='qaid-policies'
+						>
+							<RedemptionPolicies
+								cancellationPolicy={cancellationPolicy}
+							/>
+						</div>
+					</VoucherFooterSection>
+				</div>
+			</Conditional>
+
+			<Conditional
+				if={!hasStructuredRedemptionInstruction && cancellationPolicy}
+			>
+				<div>
+					<hr className='my-24' />
 					<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
-						<LH3>{strings.VOUCHER.CANCELLATION_POLICY}</LH3>
-						<p>{cancellationPolicy}</p>
+						<NewLH3
+							textStyle='Semantics/Heading/Medium'
+							color='semantic.text.grey.1'
+						>
+							{strings.VOUCHER.CANCELLATION_POLICY}
+						</NewLH3>
+						<Text
+							className={cx(
+								'description',
+								css({ fontSize: '14px' }),
+							)}
+							textStyle={'Semantics/Para/Regular'}
+						>
+							{cancellationPolicy}
+						</Text>
 					</VoucherCancellationPolicy>
 				</div>
 			</Conditional>
+
+			<Conditional if={vendorName}>
+				<div>
+					<hr className='my-24' />
+					<VoucherPartnerDetails data-testid='qaid-voucher-partners-details'>
+						<NewLH3
+							textStyle='Semantics/Heading/Medium'
+							color='semantic.text.grey.1'
+						>
+							{strings.MTICKETS.PARTNER_DETAILS}
+						</NewLH3>
+						<VoucherPartnerDetailsGrid
+							partnerReferenceNumber={partnerReferenceNumber}
+							vendorName={vendorName}
+							vendorContactInfo={vendorContactInfo}
+						/>
+					</VoucherPartnerDetails>
+				</div>
+			</Conditional>
+
 			<VoucherHelpSection data-testid='qaid-voucher-help-section'>
-				<hr />
-				<LH3>{strings.VOUCHER.NEED_HELP}</LH3>
-				<LP className='help-section-paragraph'>
+				<hr className='my-24' />
+				<NewLH3
+					textStyle='Semantics/Heading/Medium'
+					color='semantic.text.grey.1'
+				>
+					{strings.VOUCHER.NEED_HELP}
+				</NewLH3>
+				<NewLP
+					className={cx(
+						'help-section-paragraph',
+						css({ fontSize: '14px' }),
+					)}
+					textStyle={'Semantics/UI Label/Regular'}
+					color={'semantic.text.grey.3'}
+				>
 					{strings.VOUCHER.VISIT_HELP_PAGE}
-				</LP>
+				</NewLP>
 				<div className='help-page-link'>
 					<a
 						href={`${getBaseUrl()}/help/`}
@@ -456,9 +789,16 @@ const VoucherBody = ({
 						{`${getBaseUrl()}/help`}
 					</a>
 				</div>
-				<LP className='help-section-paragraph'>
+				<NewLP
+					className={cx(
+						'help-section-paragraph',
+						css({ fontSize: '14px' }),
+					)}
+					textStyle={'Semantics/UI Label/Regular'}
+					color={'semantic.text.grey.3'}
+				>
 					{strings.VOUCHER.URGENT_CALLS}
-				</LP>
+				</NewLP>
 
 				<HelpNumbers
 					experienceCountry={experienceCountry}

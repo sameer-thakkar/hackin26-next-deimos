@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { ComponentPropsWithRef } from 'react';
+
+import { Text } from '@headout/eevee';
 
 type Props = {
 	id?: string;
@@ -11,6 +13,7 @@ type Props = {
 /**
  * Localized h3 component
  * Disable google-translate by default
+ * @deprecated Use `NewLH3` instead
  */
 const LH3 = ({ id, className, onClick, children, testId }: Props) => (
 	<h3
@@ -24,3 +27,19 @@ const LH3 = ({ id, className, onClick, children, testId }: Props) => (
 );
 
 export default LH3;
+
+
+export const NewLH3 = ({
+	className,
+	testId,
+	...props
+}: ComponentPropsWithRef<typeof Text> & {
+	testId?: string;
+}) => (
+	<Text
+		className={`notranslate ${className || ''}`}
+		{...props}
+		{...(testId && { 'data-testid': testId })}
+		as="h3"
+	/>
+);

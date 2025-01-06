@@ -6,12 +6,20 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const HeadingMediumStyle = `
+	font-size: 21px;
+	font-weight: 600;
+	font-family: halyard-text;
+	letter-spacing: 0;
+	line-height: 28px;
+`;
+
 export const VoucherContainer = styled.div`
 	-moz-column-break-after: page;
 	break-after: page;
 
 	hr {
-		border-top: 1px solid #6f6f6f;
+		border-top: 1px solid #e2e2e2;
 	}
 
 	a {
@@ -35,6 +43,10 @@ export const VoucherContainer = styled.div`
 
 		hr {
 			margin: 16px 0 24px 0;
+		}
+
+		hr.my-24 {
+			margin: 24px 0 24px 0;
 		}
 	}
 
@@ -67,31 +79,31 @@ export const VoucherHeaderContainer = styled.div`
 	display: flex;
 	justify-content: space-between;
 
-	h3 {
+	/* h3 {
 		${getFontDetailsByLabel(TYPE_LABELS.MISC_OVERLINE_LARGE)};
 		color: ${colors.GREY_DS.G2};
-	}
+	} */
 
 	img {
 		object-fit: contain;
 	}
 
-	.tour-name {
+	/* .tour-name {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 		color: ${colors.GREY_DS.G3};
-	}
+	} */
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		h2 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-			color: ${colors.GREY_DS.G2};
+			/* ${HeadingMediumStyle}
+			color: ${colors.GREY[22]}; */
 			margin-top: 12px;
 		}
 
 		.tour-name {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-			color: ${colors.GREY_DS.G2};
+			/* ${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+			color: ${colors.GREY_DS.G2}; */
 			margin-top: 4px;
 		}
 
@@ -107,14 +119,14 @@ export const VoucherHeaderContainer = styled.div`
 		align-items: start;
 
 		h2 {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-			color: ${colors.GREY_DS.G2};
+			/* ${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			color: ${colors.GREY_DS.G2}; */
 			margin-top: 16px;
 		}
 
 		p {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-			color: ${colors.GREY_DS.G2};
+			/* ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			color: ${colors.GREY_DS.G2}; */
 			margin-top: 8px;
 		}
 
@@ -148,23 +160,29 @@ export const VoucherTicketContainer = styled.div<{
 	$hideProtected?: boolean;
 }>`
 	h2 {
-		color: ${colors.GREY_DS.G2};
+		color: ${colors.GREY[22]};
 	}
+
+	/* padding-bottom: 24px; */
 
 	.ticket-subheading {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2};
 	}
 
+	hr {
+		margin: 24px 0 24px 0;
+	}
+
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		.voucher-ticket-header {
 			margin-bottom: ${({ $hideProtected }) =>
-				$hideProtected ? '6px' : '16px'};
+				$hideProtected ? '6px' : '20px'};
 		}
 
 		h2 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+			/* ${HeadingMediumStyle}; */
 			margin-top: 24px;
 		}
 
@@ -299,21 +317,21 @@ export const CalloutContainer = styled.div`
 
 export const VoucherPaxDetails = styled.div`
 	h2 {
-		color: ${colors.GREY_DS.G2};
+		/* color: ${colors.GREY[22]}; */
 	}
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		h2 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-			margin-bottom: 16px;
+			/* ${HeadingMediumStyle}; */
+			margin-bottom: 20px;
 		}
 	}
 
 	/* for mobile screen */
 	@media only screen and (max-width: 640px) {
 		h2 {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			/* ${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}; */
 			margin-bottom: 24px;
 		}
 	}
@@ -409,8 +427,15 @@ export const MachineTranslatedContentCallout = styled.div`
 `;
 
 export const VoucherFooterSection = styled.details`
-	h1 {
+	/* h1 {
 		margin-bottom: 8px;
+		color: ${colors.GREY[22]};
+	} */
+
+	p.description {
+		/* ${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
+		color: ${colors.GREY_DS.G2}; */
+		margin: 6px 0 20px;
 	}
 
 	.flex-row {
@@ -423,12 +448,19 @@ export const VoucherFooterSection = styled.details`
 		transform: rotate(180deg);
 	}
 
+	.redemption-instruction {
+		margin-top: 20px;
+	}
+
+	.mt-8 {
+		margin-top: 8px;
+	}
+
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
-		h1 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-			color: ${colors.GREY_DS.G2};
-		}
+		/* h1 {
+			${HeadingMediumStyle};
+		} */
 
 		.arrow-icon {
 			display: none;
@@ -437,27 +469,27 @@ export const VoucherFooterSection = styled.details`
 
 	/* for mobile screen */
 	@media only screen and (max-width: 640px) {
-		h1 {
+		/* h1 {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			color: ${colors.GREY_DS.G2};
-		}
+		} */
 	}
 `;
 
 export const VoucherCancellationPolicy = styled.div`
-	h3 {
-		color: ${colors.GREY_DS.G2};
+	/* h3 {
+		color: ${colors.GREY[22]};
 	}
 
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2};
-	}
+	} */
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		h3 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
+			/* ${HeadingMediumStyle}; */
 			margin-bottom: 8px;
 		}
 	}
@@ -465,9 +497,15 @@ export const VoucherCancellationPolicy = styled.div`
 	/* for mobile screen */
 	@media only screen and (max-width: 640px) {
 		h3 {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+			/* ${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}; */
 			margin-bottom: 8px;
 		}
+	}
+`;
+
+export const VoucherPartnerDetails = styled.div`
+	h3 {
+		margin-bottom: 16px;
 	}
 `;
 
@@ -501,13 +539,13 @@ export const PageIndicator = styled.div`
 
 export const VoucherHelpSection = styled.div`
 	h3 {
-		color: ${colors.GREY_DS.G2};
-		margin-bottom: 1rem;
+		/* color: ${colors.GREY[22]}; */
+		margin-bottom: 16px;
 	}
 
 	.help-section-paragraph {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-		color: ${colors.GREY_DS.G3};
+		/* ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}; */
+		/* color: ${colors.GREY_DS.G3}; */
 		margin-bottom: 0.125rem;
 	}
 
@@ -521,9 +559,9 @@ export const VoucherHelpSection = styled.div`
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
-		h3 {
-			${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-		}
+		/* h3 {
+			${HeadingMediumStyle};
+		} */
 	}
 
 	/* for mobile screen */

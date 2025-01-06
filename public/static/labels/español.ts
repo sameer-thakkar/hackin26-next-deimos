@@ -1981,12 +1981,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 		COMMON_HELP_CENTER: 'centro de atención al cliente',
 		PENDING: {
-			PENDING_EVENT_DETAILS: 'Detalles de tu reserva',
-			PENDING_STATUS_PENDING: 'Estatus: pendiente',
-			PENDING_RESERVATION_UNDER_PROGRESS:
+			EVENT_DETAILS: 'Detalles de tu reserva',
+			STATUS_PENDING: 'Estatus: pendiente',
+			RESERVATION_UNDER_PROGRESS:
 				'Tu reserva está siendo procesada. Te enviaremos tus entradas por correo electrónico en breve.',
-			PENDING_KINDLY_REFRESH:
-				'Actualiza esta página para ver tus entradas.',
+			KINDLY_REFRESH: 'Actualiza esta página para ver tus entradas.',
 		},
 		PSEUDO_OPEN_DATED: {
 			HEADING: 'Reserva un horario para tu visita',

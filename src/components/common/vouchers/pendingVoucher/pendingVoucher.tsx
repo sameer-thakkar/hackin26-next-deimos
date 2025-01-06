@@ -2,20 +2,29 @@ import React from 'react';
 import Image from 'next/image';
 import dayjs from 'dayjs';
 
+import type { IRedemptionInstruction } from '@headout/aqua';
+import {
+	RedemptionGeneralInstructions,
+	RedemptionLocation,
+} from '@headout/aqua';
+import { Box, Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
 import Logo from 'Containers/common/logo';
 
 import HelpSection from 'Components/common/helpSection/helpSection';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+import { NewLH1 } from 'Components/common/localizedTags/localizedHeading1';
+import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
+import { NewLH3 } from 'Components/common/localizedTags/localizedHeading3';
+import { NewLP } from 'Components/common/localizedTags/localizedParagraph';
 import RedemptionInstruction from 'Components/common/redemptionInstructions/redemptionInstruction';
 
 import { InfoIcon } from 'Assets/svg/infoIcon';
 
 import { strings } from 'Constants/strings';
 
-import { LineDivider } from '../commonStyles';
-import { TVoucherData } from '../voucher/interface';
+import { ImageViewer } from '../voucher/imageViewer';
+import type { TVoucherData } from '../voucher/interface';
 
 import { PendingVoucherContainer } from './styles';
 
@@ -35,27 +44,31 @@ export default function PendingVoucher({
 		tourStartTime,
 		tourDate,
 		vendor,
+		redemptionInstructionV2,
+		deliveryType,
 	} = bookingDetails;
 
 	const displayTourName = comboProduct
 		? tour?.parentTourGroupName
 		: tour?.tourGroupName;
 
+	const hasStructuredRedemptionInstruction = !!redemptionInstructionV2;
+
 	return (
 		<PendingVoucherContainer>
-			<div className='flex-container'>
+			<Box className='flex-container' pb='24px'>
 				{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 				<Logo clickUrl={'/'} />
-				<LH3 testId='qaid-booking-id'>
-					{strings.VOUCHER.BOOKING_ID} {bookingID}
-				</LH3>
-			</div>
-			<LineDivider />
+			</Box>
 			<div className=''>
 				<div className='flex-container'>
-					<LH2 testId='qaid-event-details'>
-						{strings.VOUCHER.PENDING.EVENT_DETAILS}
-					</LH2>
+					<NewLH3
+						testId='qaid-booking-id'
+						textStyle={'Semantics/Tags/Hairline-Regular'}
+						className={css({ fontSize: '12px' })}
+					>
+						{strings.VOUCHER.BOOKING_ID} {bookingID}
+					</NewLH3>
 					{vendor.imageUrl && (
 						<div className=''>
 							<Image
@@ -68,37 +81,106 @@ export default function PendingVoucher({
 						</div>
 					)}
 				</div>
-				<h2 data-testid='qaid-display-tour-name'>{displayTourName}</h2>
-				<h4 data-testid='qaid-tour-date-time'>
+				<NewLH2
+					data-testid='qaid-tour-group-heading'
+					textStyle='Semantics/Subheading/Large'
+					color='semantic.text.grey.1'
+					className={css({ fontSize: '16px', marginTop: '12px' })}
+				>
+					{displayTourName}
+				</NewLH2>
+				<Text
+					mt='space.4'
+					textStyle={'Semantics/Para/Regular'}
+					color='semantic.text.grey.2'
+					data-testid='qaid-tour-name'
+					className={css({ fontSize: '14px' })}
+				>
 					{tourDate ? dayjs(tourDate).format('MMM DD, YYYY') : ''},{' '}
 					{tourStartTime
 						? dayjs(`${tourDate} ${tourStartTime}`).format(
 								'hh:mm A',
 						  )
 						: ''}
-				</h4>
+				</Text>
 			</div>
 			<div data-testid='qaid-status-container' className='status'>
-				<InfoIcon data-testid='qaid-info-icon' />
 				<div>
-					<LH3 testId='qaid-pending-status'>
+					<InfoIcon data-testid='qaid-info-icon' />
+				</div>
+				<div>
+					<NewLH3
+						testId='qaid-pending-status'
+						className='callout-heading'
+					>
 						{strings.VOUCHER.PENDING.STATUS_PENDING}
-					</LH3>
-					<LP testId='qaid-reservation-progress'>
+					</NewLH3>
+					<NewLP testId='qaid-reservation-progress'>
 						{strings.VOUCHER.PENDING.RESERVATION_UNDER_PROGRESS}
-					</LP>
-					<LP testId='qaid-kindly-refresh'>
+					</NewLP>
+					<NewLP testId='qaid-kindly-refresh'>
 						{strings.VOUCHER.PENDING.KINDLY_REFRESH}
-					</LP>
+					</NewLP>
 				</div>
 			</div>
 
-			<LineDivider />
+			<hr />
 
-			<LH2 testId='qaid-important-instructions'>
-				{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
-			</LH2>
-			<RedemptionInstruction data={extraInformationHtml} />
+			{!hasStructuredRedemptionInstruction ? (
+				<>
+					<NewLH1
+						testId='qaid-important-instructions'
+						textStyle='Semantics/Heading/Medium'
+						color='semantic.text.grey.1'
+						mb={'space.8'}
+					>
+						{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
+					</NewLH1>
+					<Box mt='20px'>
+						<RedemptionInstruction data={extraInformationHtml} />
+					</Box>
+				</>
+			) : null}
+
+			{hasStructuredRedemptionInstruction ? (
+				<>
+					<NewLH1
+						data-testid='qaid-general-instructions-heading'
+						textStyle='Semantics/Heading/Medium'
+						color='semantic.text.grey.1'
+					>
+						{strings.MTICKETS.GENERAL_INSTRUCTIONS}
+					</NewLH1>
+					<Box
+						mt='20px'
+						data-testid='qaid-redemption-general-instructions'
+					>
+						{redemptionInstructionV2?.instructions ? (
+							<RedemptionGeneralInstructions
+								{...redemptionInstructionV2.instructions}
+							/>
+						) : null}
+					</Box>
+					<hr />
+					<NewLH1
+						testId='qaid-redemption-location-heading'
+						textStyle='Semantics/Heading/Medium'
+						color='semantic.text.grey.1'
+						mb={'space.8'}
+					>
+						{strings.MTICKETS.LOCATION_TITLE}
+					</NewLH1>
+					<Box mt='20px' data-testid='qaid-redemption-location'>
+						<RedemptionLocation
+							addresses={
+								redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
+							}
+							ImageViewer={ImageViewer}
+							ticketDeliveryType={deliveryType}
+						/>
+					</Box>
+				</>
+			) : null}
 			<HelpSection className='voucher-pending-note' language={language} />
 		</PendingVoucherContainer>
 	);

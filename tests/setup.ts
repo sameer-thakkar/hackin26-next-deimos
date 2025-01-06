@@ -1,3 +1,4 @@
+import React from 'react';
 import { jestPreviewConfigure } from 'jest-preview';
 
 //@ts-ignore -- Does not have expose to this path
@@ -6,6 +7,8 @@ import { COLORS } from '@headout/fresh-aer/lib/module/constants/colors';
 // eslint-disable-next-line import/no-unresolved
 import 'jest-styled-components';
 import 'isomorphic-fetch';
+
+const { TextDecoder, TextEncoder } = require('node:util');
 
 jest.mock('@headout/fresh-aer', () => ({
 	__esModule: true,
@@ -16,11 +19,18 @@ jest.mock('@headout/fresh-aer', () => ({
 jest.mock('@headout/aqua', () => ({
 	__esModule: true,
 	default: () => {},
-}));
-
-jest.mock('@headout/aqua/src/constants/labels/english', () => ({
-	__esModule: true,
-	default: () => {},
+	RedemptionLocation: () =>
+		React.createElement('div', {}, 'RedemptionLocation'),
+	RedemptionGeneralInstructions: () =>
+		React.createElement('div', {}, 'RedemptionGeneralInstructions'),
+	RedemptionTypeCalloutBanner: () =>
+		React.createElement('div', {}, 'RedemptionTypeCalloutBanner'),
+	RedemptionPolicies: () =>
+		React.createElement('div', {}, 'RedemptionPolicies'),
+	getHideProtectedTicket: () => ({
+		toHide: false,
+		protectedUntil: '',
+	}),
 }));
 
 jest.mock('@coralogix/browser', () => Promise.resolve({}));
@@ -80,3 +90,8 @@ window.matchMedia =
 			removeListener: function () {},
 		};
 	};
+
+Object.defineProperties(globalThis, {
+	TextDecoder: { value: TextDecoder },
+	TextEncoder: { value: TextEncoder },
+});

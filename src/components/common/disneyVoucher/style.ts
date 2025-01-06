@@ -8,15 +8,11 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const StyleWrapper = styled.div`
 	h2 {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		margin-bottom: 0.25rem;
-		color: ${colors.GREY_DS.G2};
 	}
 
 	h4 {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		margin: 1.5rem 0 0.25rem 0;
-		color: ${colors.GREY_DS.G3};
 	}
 
 	.disclaimer-paragraph {

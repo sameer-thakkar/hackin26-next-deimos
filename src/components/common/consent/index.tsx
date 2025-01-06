@@ -39,6 +39,8 @@ import {
 
 type TConsentState = 'granted' | 'denied';
 
+const NO_CONSENT_BANNER_ROUTES = [`/voucher/embed`];
+
 const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 	const [isVisible, setVisibility] = useState(false);
 	const [showModal, setShowModal] = useState(false);
@@ -159,7 +161,12 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 			COOKIE.CONSENT_POLICY_STATE
 		] as TConsentState;
 
-		if (isPrivacyPage || !isGDPRApplicable || isCartRecommendationsPage)
+		if (
+			isPrivacyPage ||
+			!isGDPRApplicable ||
+			isCartRecommendationsPage ||
+			NO_CONSENT_BANNER_ROUTES.includes(pathname)
+		)
 			return;
 		if (typeof cookieState === 'undefined' && isPageLoaded && !isVisible) {
 			setVisibility(true);

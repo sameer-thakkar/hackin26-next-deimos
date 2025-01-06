@@ -12,12 +12,12 @@ export const VoucherGridContainer = styled.div`
 	display: grid;
 	gap: 1rem;
 
-	h4 {
+	/* h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 		color: ${colors.GREY[66]};
-	}
+	} */
 
-	.voucher-grid-paragraph {
+	/* .voucher-grid-paragraph {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2};
 
@@ -25,11 +25,13 @@ export const VoucherGridContainer = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 			color: ${colors.GREY_DS.G2};
 		}
-	}
+	} */
 
 	/* for desktop & prints */
 	@media only screen and (min-width: 641px), print {
 		grid-template-columns: repeat(4, minmax(0, 1fr));
+		column-gap: 16px;
+		row-gap: 12px;
 
 		h4 {
 			margin-bottom: 0.125rem;
@@ -91,7 +93,7 @@ export const LineDivider = styled.div`
 	@media only screen and (min-width: 720px), print {
 		display: block;
 		grid-column: span 4 / span 4;
-		border-top: 1px solid ${colors.GREY_DS.G6};
+		/* border-top: 1px solid ${colors.GREY_DS.G6}; */
 	}
 `;
 

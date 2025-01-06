@@ -9,6 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 export const TicketContainer = styled.div`
 	.grid-container {
+		margin-top: 8px;
 		display: grid;
 		justify-items: start;
 		gap: 1rem;
@@ -70,6 +71,10 @@ export const TicketContainer = styled.div`
 		.disney-font-size {
 			font-size: 0.5625rem;
 		}
+	}
+
+	.pdf-container {
+		margin-top: 1rem;
 	}
 
 	.disable-a {

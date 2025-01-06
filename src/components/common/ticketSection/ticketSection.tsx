@@ -109,6 +109,7 @@ export default function TicketSection({
 				<Conditional if={pdf?.length >= 1}>
 					<div
 						className={classNames({
+							'pdf-container': true,
 							'grid-container': true,
 							external: true,
 							'dummy-blur': isDummy,

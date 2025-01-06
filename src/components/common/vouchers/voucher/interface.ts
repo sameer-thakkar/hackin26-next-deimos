@@ -1,3 +1,5 @@
+import type { IRedemptionInstruction, VoucherDeliveryType } from '@headout/aqua';
+
 export enum BOOKING_STATUS {
 	PENDING = 'PENDING',
 	COMPLETED = 'COMPLETED',
@@ -48,6 +50,7 @@ export enum TicketRedemptionMethods {
 	ESCORTED_ENTRY = 'ESCORTED_ENTRY',
 	EXCHANGE_FOR_TICKET = 'EXCHANGE_FOR_TICKET',
 }
+
 
 export enum TicketVisibilityOverride {
 	HIDE = 'HIDE',
@@ -134,9 +137,27 @@ export interface IAdditionalVoucherField {
 	additionalVoucherFieldType: EAdditionalVoucherFieldTypes;
 }
 
+export interface IRedemptionAddress {
+	type: 'MEETING_POINT' | 'REDEMPTION_POINT' | 'BOARDING_POINT';
+	addressHash: string;
+	startingPoint?: boolean;
+	addressLine1: string;
+	addressLine2: string;
+	googleMapLink: string;
+	city: string;
+	country: string;
+	zip: string;
+	landmark: string;
+	mediaLink: string[];
+	guideDetails: string;
+	linkedAddress: string[];
+}
+
 export interface TVoucherData {
 	bookingDetails: {
+		status: BOOKING_STATUS;
 		extraInformationHtml: string;
+		redemptionInstructionV2?: IRedemptionInstruction;
 		calloutInstructionsHtml: string;
 		bookingID: string;
 		comboProduct?: boolean;
@@ -157,7 +178,9 @@ export interface TVoucherData {
 		tickets: MVoucher.ITicket[];
 		calloutVisibilityOverride: TicketVisibilityOverride;
 		ticketRedemptionMethod: TicketRedemptionMethods;
+		deliveryType: VoucherDeliveryType;
 		cancellationPolicy: string;
+		reschedulePolicy: string;
 		experienceCountry: string;
 		cardCountry: string;
 		isOpenDated: boolean;
@@ -209,15 +232,19 @@ export interface TVoucherGridDetailProps {
 	tourStartTime?: string;
 	tourEndTime?: string;
 	guidedTourLanguageCode?: string[] | string;
-	partnerReferenceNumber: string;
 	validity: string;
 	pickupLocation?: string;
 	tourDate?: string;
 	seatmapDetails: string | null;
-	vendorName: string;
 	isOpenDated: boolean;
 	paxString?: string;
 	paxPrice: string | null;
-	vendorContactInfo: string;
 	inventoryType: InventoryType;
+	hasStructuredRedemptionInstruction?: boolean;
+}
+
+export interface TVendorPartnerDetails {
+	vendorName: string;
+	vendorContactInfo: string;
+	partnerReferenceNumber: string;
 }

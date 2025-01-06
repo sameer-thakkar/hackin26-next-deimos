@@ -1,4 +1,6 @@
-import React, { ComponentPropsWithoutRef } from 'react';
+import React, { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
+
+import { Text } from '@headout/eevee';
 
 interface Props extends ComponentPropsWithoutRef<'p'> {
 	id?: string;
@@ -11,6 +13,7 @@ interface Props extends ComponentPropsWithoutRef<'p'> {
 /**
  * Localized paragraph component
  * Disable google-translate by default
+ * @deprecated Use `NewLP` instead
  */
 const LP = ({ id, className, onClick, children, testId }: Props) => (
 	<p
@@ -24,3 +27,18 @@ const LP = ({ id, className, onClick, children, testId }: Props) => (
 );
 
 export default LP;
+
+
+export const NewLP = ({
+	className,
+	testId,
+	...props
+}: ComponentPropsWithRef<typeof Text> & {
+	testId?: string;
+}) => (
+	<Text
+		className={`notranslate ${className || ''}`}
+		{...props}
+		{...(testId && { 'data-testid': testId })}
+	/>
+);

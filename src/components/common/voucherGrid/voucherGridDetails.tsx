@@ -1,15 +1,15 @@
 import React from 'react';
 
 import Conditional from 'Components/common/conditional';
-import LH4 from 'Components/common/localizedTags/localizedHeading4';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { strings } from 'Constants/strings';
 
-import {
-	InventoryType,
+import type {
+	TVendorPartnerDetails,
 	TVoucherGridDetailProps,
 } from '../vouchers/voucher/interface';
+import { InventoryType } from '../vouchers/voucher/interface';
 
 import {
 	LineDivider,
@@ -21,6 +21,7 @@ import {
 	VoucherGridContainer,
 	VoucherGridLink,
 } from './style';
+import { VoucherGridCellLabel, VoucherGridCellValue } from './voucherGridCell';
 
 export default function VoucherGridDetails({
 	customerName,
@@ -33,21 +34,14 @@ export default function VoucherGridDetails({
 	tourDuration,
 	tourStartTime,
 	tourEndTime,
-	partnerReferenceNumber,
 	validity,
 	tourDate,
 	seatmapDetails,
-	vendorName,
-	vendorContactInfo,
 	isOpenDated,
 	guidedTourLanguageCode,
 	inventoryType,
+	hasStructuredRedemptionInstruction,
 }: Readonly<TVoucherGridDetailProps>) {
-	const partnerReferenceNumberList = partnerReferenceNumber
-		?.replace(/, /g, ' ')
-		?.split(',');
-	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
-
 	let guidedTourLanguage;
 
 	if (guidedTourLanguageCode) {
@@ -57,7 +51,10 @@ export default function VoucherGridDetails({
 		} else {
 			guidedTourLanguage =
 				(guidedTourLanguageCode as string[])
-					?.map((lang: string) => strings.GUIDED_TOUR_LANGUAGES[lang])
+					?.map(
+						(lang: string) => strings.GUIDED_TOUR_LANGUAGES?.[lang],
+					)
+					.filter(Boolean)
 					.join(', ') ?? '';
 		}
 	}
@@ -79,56 +76,44 @@ export default function VoucherGridDetails({
 	return (
 		<VoucherGridContainer data-testid='qaid-voucher-grid-container'>
 			<SpanTwoResponsiveContainerFixedRowOne>
-				<LH4 testId='qaid-purchased-by-heading'>
+				<VoucherGridCellLabel testId='qaid-purchased-by-heading'>
 					{strings.VOUCHER.GRID.PURCHASED_BY}
-				</LH4>
-				<p
-					className='voucher-grid-paragraph'
-					data-testid='qaid-customer-name'
-				>
+				</VoucherGridCellLabel>
+				<VoucherGridCellValue data-testid='qaid-customer-name'>
 					{customerName}
-				</p>
+				</VoucherGridCellValue>
 			</SpanTwoResponsiveContainerFixedRowOne>
 
 			<SpanTwoResponsiveContainerFixedRowOne
 				two={!paxPrice && !seatmapDetails}
 			>
-				<LH4 testId='qaid-guest-heading'>
+				<VoucherGridCellLabel testId='qaid-guest-heading'>
 					{strings.VOUCHER.GRID.GUEST}
-				</LH4>
-				<p
-					className='voucher-grid-paragraph'
-					data-testid='qaid-pax-string'
-				>
+				</VoucherGridCellLabel>
+				<VoucherGridCellValue data-testid='qaid-pax-string'>
 					{paxString}
-				</p>
+				</VoucherGridCellValue>
 			</SpanTwoResponsiveContainerFixedRowOne>
 
 			<Conditional if={paxPrice}>
 				<SpanTwoResponsiveContainerFixedRowOne>
-					<LH4 testId='qaid-price-heading'>
+					<VoucherGridCellLabel testId='qaid-price-heading'>
 						{strings.VOUCHER.PRICE}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-pax-price'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-pax-price'>
 						{paxPrice}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowOne>
 			</Conditional>
 
 			<Conditional if={seatmapDetails}>
 				<SpanTwoResponsiveContainerFixedRowOne two>
-					<LH4 testId='qaid-seats-heading'>
+					<VoucherGridCellLabel testId='qaid-seats-heading'>
 						{strings.VOUCHER.GRID.SEATS}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-seatmap-details'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-seatmap-details'>
 						{seatmapDetails}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowOne>
 			</Conditional>
 
@@ -136,43 +121,34 @@ export default function VoucherGridDetails({
 
 			<Conditional if={!isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-experience-date-heading'>
+					<VoucherGridCellLabel testId='qaid-experience-date-heading'>
 						{strings.VOUCHER.GRID.EXPERIENCE_DATE}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-date'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-date'>
 						{tourDate}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
 			<Conditional if={validity && isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-valid-until-heading'>
+					<VoucherGridCellLabel testId='qaid-valid-until-heading'>
 						{strings.VOUCHER.GRID.VALID_UNTIL}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-validity'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-validity'>
 						{validity}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
 			<Conditional if={tourStartTime}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-start-time-heading'>
+					<VoucherGridCellLabel testId='qaid-start-time-heading'>
 						{startTimeHeading(inventoryType)}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-start-time'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-start-time'>
 						{tourStartTime}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
@@ -186,29 +162,23 @@ export default function VoucherGridDetails({
 				}
 			>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-end-time-heading'>
+					<VoucherGridCellLabel testId='qaid-end-time-heading'>
 						{strings.VOUCHER.GRID.CLOSING_TIME}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-end-time'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-end-time'>
 						{tourEndTime}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
 			<Conditional if={tourDuration}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-duration-heading'>
+					<VoucherGridCellLabel testId='qaid-duration-heading'>
 						{strings.VOUCHER.GRID.DURATION}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-duration'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-duration'>
 						{tourDuration}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
@@ -216,47 +186,44 @@ export default function VoucherGridDetails({
 				if={guidedTourLanguage && (!tourDuration || !tourEndTime)}
 			>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 data-testid='qaid-language-heading'>
+					<VoucherGridCellLabel testId='qaid-language-heading'>
 						{strings.LANGUAGE}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-language'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-language'>
 						{guidedTourLanguage}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
 			<Conditional if={validity && !isOpenDated}>
 				<SpanTwoResponsiveContainerFixedRowThree>
-					<LH4 testId='qaid-valid-until-heading'>
+					<VoucherGridCellLabel testId='qaid-valid-until-heading'>
 						{strings.VOUCHER.GRID.VALID_UNTIL}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-validity'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-validity'>
 						{validity}
-					</p>
+					</VoucherGridCellValue>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
-			<Conditional if={meetingPointAddress || pickupLocation}>
+			<Conditional
+				if={
+					// Show this if pickup location is available otherwise show meeting point address if structured redemption instruction is not available
+					pickupLocation ||
+					(!hasStructuredRedemptionInstruction && meetingPointAddress)
+				}
+			>
 				<>
 					<LineDivider />
 					<SpanFourResponsiveContainer>
-						<LH4 testId='qaid-location-reach-here-heading'>
+						<VoucherGridCellLabel testId='qaid-location-reach-here-heading'>
 							{pickupLocation
 								? strings.VOUCHER.GRID.PICKUP_LOCATION
 								: strings.VOUCHER.GRID.LOCATION_REACH_HERE}
-						</LH4>
-						<p
-							data-testid='qaid-meeting-point-address'
-							className='voucher-grid-paragraph'
-						>
+						</VoucherGridCellLabel>
+						<VoucherGridCellValue data-testid='qaid-meeting-point-address'>
 							{pickupLocation ?? meetingPointAddress}
-						</p>
+						</VoucherGridCellValue>
 						<Conditional
 							if={meetingPointLatitude && !pickupLocation}
 						>
@@ -279,29 +246,37 @@ export default function VoucherGridDetails({
 
 			<Conditional if={guidedTourLanguage && tourDuration && tourEndTime}>
 				<SpanOneContainer>
-					<LH4 data-testid='qaid-language-heading'>
+					<VoucherGridCellLabel testId='qaid-language-heading'>
 						{strings.LANGUAGE}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-tour-language'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-language'>
 						{guidedTourLanguage}
-					</p>
+					</VoucherGridCellValue>
 				</SpanOneContainer>
 			</Conditional>
+		</VoucherGridContainer>
+	);
+}
 
+export const VoucherPartnerDetailsGrid = ({
+	vendorName,
+	vendorContactInfo,
+	partnerReferenceNumber,
+}: TVendorPartnerDetails) => {
+	const partnerReferenceNumberList = partnerReferenceNumber
+		?.replace(/, /g, ' ')
+		?.split(',');
+	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
+	return (
+		<VoucherGridContainer data-testid='qaid-voucher-grid-container'>
 			<Conditional if={vendorName}>
 				<SpanTwoContainer>
-					<LH4 testId='qaid-local-partner-details-heading'>
+					<VoucherGridCellLabel testId='qaid-local-partner-details-heading'>
 						{strings.VOUCHER.GRID.LOCAL_PARTNER_DETAILS}
-					</LH4>
-					<p
-						className='voucher-grid-paragraph'
-						data-testid='qaid-vendor-name'
-					>
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-vendor-name'>
 						{vendorName}
-					</p>
+					</VoucherGridCellValue>
 					{vendorContactInfo &&
 						vendorContactInfoList.map(
 							(contactNumber: any, idx: any) => (
@@ -321,20 +296,19 @@ export default function VoucherGridDetails({
 
 			{partnerReferenceNumber && (
 				<SpanTwoContainer>
-					<LH4 testId='qaid-partner-ref-number-heading'>
+					<VoucherGridCellLabel testId='qaid-partner-ref-number-heading'>
 						{strings.VOUCHER.GRID.PARTNER_REF_NUMBER}
-					</LH4>
+					</VoucherGridCellLabel>
 					{partnerReferenceNumberList.map((number: any, idx: any) => (
-						<p
-							className='voucher-grid-paragraph'
+						<VoucherGridCellValue
 							key={`ref-${idx}`}
 							data-testid={`qaid-partner-ref-number-${idx}`}
 						>
 							{number}
-						</p>
+						</VoucherGridCellValue>
 					))}
 				</SpanTwoContainer>
 			)}
 		</VoucherGridContainer>
 	);
-}
+};

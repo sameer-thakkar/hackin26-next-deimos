@@ -29,30 +29,31 @@ export const PendingVoucherContainer = styled.div`
 			margin-top: 0.25rem;
 		}
 
+		.callout-heading {
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+			color: ${colors.GREY_DS.G2};
+		}
+
 		div {
 			margin-left: 0.625rem;
 
 			p {
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+				font-size: 14px;
 				color: ${colors.GREY_DS.G2};
 			}
 		}
 	}
 
-	h2 {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
-		color: ${colors.GREY_DS.G2};
-		margin-bottom: 0.5rem;
-	}
-
-	h3 {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-		color: ${colors.GREY_DS.G2};
-	}
 
 	h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
+	}
+
+	hr {
+		border-top: 1px solid #e2e2e2;
+		margin: 24px 0;
 	}
 
 	.voucher-pending-note {

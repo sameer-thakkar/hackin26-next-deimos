@@ -7,6 +7,7 @@ import { BOOKING_STATUS } from '@headout/aqua';
 import Conditional from 'Components/common/conditional';
 import CancelledVoucher from 'Components/common/vouchers/cancelledVoucher/cancelledVoucher';
 import PendingVoucher from 'Components/common/vouchers/pendingVoucher/pendingVoucher';
+import { TVoucherData } from 'Components/common/vouchers/voucher/interface';
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 
@@ -18,11 +19,15 @@ import { changeLocalizedContentLanguage } from 'Actions/language';
 
 import { strings } from 'Constants/strings';
 
-function VoucherWrapper({
+export function StatelessVoucherWrapper({
 	voucherData,
 	isDummy = false,
 	changeVoucherLanguage,
-}: any) {
+}: {
+	voucherData: TVoucherData['bookingDetails'];
+	isDummy?: boolean;
+	changeVoucherLanguage?(arg: { lang: string }): void;
+}) {
 	const isMultiPage = voucherData.multiplePage;
 	const isCancelled =
 		voucherData.status === BOOKING_STATUS.CANCELLED ||
@@ -41,7 +46,7 @@ function VoucherWrapper({
 			});
 			if (localizedStrings) {
 				strings.setContent({ default: localizedStrings });
-				changeVoucherLanguage({ lang: language });
+				changeVoucherLanguage?.({ lang: language });
 				setVoucherLanguageData(language);
 			}
 		};
@@ -96,5 +101,5 @@ export const mapStateToProps = (state: any) => {
 };
 
 export default withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(VoucherWrapper),
+	connect(mapStateToProps, mapDispatchToProps)(StatelessVoucherWrapper),
 );

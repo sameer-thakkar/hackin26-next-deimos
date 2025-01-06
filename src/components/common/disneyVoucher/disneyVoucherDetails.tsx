@@ -1,21 +1,27 @@
 /* eslint-disable @next/next/no-img-element */
 import React from 'react';
 
+import { css } from '@headout/pixie/css';
+
 import Conditional from 'Components/common/conditional';
 
 import { strings } from 'Constants/strings';
 
-import LH2 from '../localizedTags/localizedHeading2';
-import LH4 from '../localizedTags/localizedHeading4';
+import { NewLH2 } from '../localizedTags/localizedHeading2';
+import { NewLH4 } from '../localizedTags/localizedHeading4';
 import TicketSection from '../ticketSection/ticketSection';
 
 import { StyleWrapper } from './style';
 
 const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 	<StyleWrapper>
-		<LH2 testId='qaid-disclaimer-heading'>
+		<NewLH2
+			testId='qaid-disclaimer-heading'
+			textStyle='Semantics/Heading/Medium'
+			color='semantic.text.grey.1'
+		>
 			{strings.VOUCHER.DISCLAIMER_HEADING}
-		</LH2>
+		</NewLH2>
 		<p
 			className='disclaimer-paragraph'
 			data-testid='qaid-disclaimer-paragraph'
@@ -24,9 +30,14 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 		</p>
 
 		<Conditional if={bookingPurchaseDate}>
-			<LH4 testId='qaid-purchase-date-heading'>
+			<NewLH4
+				color='semantics.text.grey.3'
+				textStyle={'Semantics/UI Label/Small'}
+				className={css({ fontSize: '12px' })}
+				testId='qaid-purchase-date-heading'
+			>
 				{strings.VOUCHER.PURCHASE_DATE}
-			</LH4>
+			</NewLH4>
 			<p className='date' data-testid='qaid-purchase-date'>
 				{bookingPurchaseDate}
 			</p>

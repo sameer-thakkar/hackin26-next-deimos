@@ -1,8 +1,9 @@
+import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
 import { COUNTRY_CODES } from 'Components/common/vouchers/voucher/interface';
 
 import { HEADOUT_HELP_NUMBERS } from 'Constants/constants';
-
-import { HelpNumbersParagraph } from './style';
 
 export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 	const isAUS =
@@ -41,123 +42,88 @@ export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 		<div>
 			{isAUS && (
 				<HelpNumbersParagraph>
-					Australia{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.AUS}`}
-					>
-						{HEADOUT_HELP_NUMBERS.AUS}
-					</a>
+					Australia <PhoneNumber number={HEADOUT_HELP_NUMBERS.AUS} />
 				</HelpNumbersParagraph>
 			)}
 			{isUAE && (
 				<HelpNumbersParagraph>
-					UAE{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.UAE}`}
-					>
-						{HEADOUT_HELP_NUMBERS.UAE}
-					</a>
+					UAE <PhoneNumber number={HEADOUT_HELP_NUMBERS.UAE} />
 				</HelpNumbersParagraph>
 			)}
 			{isES && (
 				<HelpNumbersParagraph>
-					Spain{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.ES}`}
-					>
-						{HEADOUT_HELP_NUMBERS.ES}
-					</a>
+					Spain <PhoneNumber number={HEADOUT_HELP_NUMBERS.ES} />
 				</HelpNumbersParagraph>
 			)}
 			{isSG && (
 				<HelpNumbersParagraph>
-					Singapore{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.SG}`}
-					>
-						{HEADOUT_HELP_NUMBERS.SG}
-					</a>
+					Singapore <PhoneNumber number={HEADOUT_HELP_NUMBERS.SG} />
 				</HelpNumbersParagraph>
 			)}
 			{isMY && (
 				<HelpNumbersParagraph>
-					Malaysia{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.MY}`}
-					>
-						{HEADOUT_HELP_NUMBERS.MY}
-					</a>
+					Malaysia <PhoneNumber number={HEADOUT_HELP_NUMBERS.MY} />
 				</HelpNumbersParagraph>
 			)}
 			{isPL && (
 				<HelpNumbersParagraph>
-					Poland{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.PL}`}
-					>
-						{HEADOUT_HELP_NUMBERS.PL}
-					</a>
+					Poland <PhoneNumber number={HEADOUT_HELP_NUMBERS.PL} />
 				</HelpNumbersParagraph>
 			)}
 			{isFR && (
 				<HelpNumbersParagraph>
-					France{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.FR}`}
-					>
-						{HEADOUT_HELP_NUMBERS.FR}
-					</a>
+					France <PhoneNumber number={HEADOUT_HELP_NUMBERS.FR} />
 				</HelpNumbersParagraph>
 			)}
 			{isUK && (
 				<HelpNumbersParagraph>
 					United Kingdom{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.UK}`}
-					>
-						{HEADOUT_HELP_NUMBERS.UK}
-					</a>
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.UK} />
 				</HelpNumbersParagraph>
 			)}
 			{isIT && (
 				<HelpNumbersParagraph>
-					Italy{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.IT}`}
-					>
-						{HEADOUT_HELP_NUMBERS.IT}
-					</a>
+					Italy <PhoneNumber number={HEADOUT_HELP_NUMBERS.IT} />
 				</HelpNumbersParagraph>
 			)}
 			{isPT && (
 				<HelpNumbersParagraph>
-					Portugal{' '}
-					<a
-						className='helpPageLink'
-						href={`tel:${HEADOUT_HELP_NUMBERS.PT}`}
-					>
-						{HEADOUT_HELP_NUMBERS.PT}
-					</a>
+					Portugal <PhoneNumber number={HEADOUT_HELP_NUMBERS.PT} />
 				</HelpNumbersParagraph>
 			)}
 			<HelpNumbersParagraph>
-				United States{' '}
-				<a
-					className='helpPageLink'
-					href={`tel:${HEADOUT_HELP_NUMBERS.USA}`}
-				>
-					{HEADOUT_HELP_NUMBERS.USA}
-				</a>
+				United States <PhoneNumber number={HEADOUT_HELP_NUMBERS.USA} />
 			</HelpNumbersParagraph>
 		</div>
 	);
 }
+
+const HelpNumbersParagraph = ({ children }: { children: React.ReactNode }) => (
+	<Text
+		textStyle={'Semantics/Para/Regular'}
+		color={'semantic.text.grey.2'}
+		css={{
+			fontSize: '14px',
+			'& .helpPageLink': {
+				color: 'token(colors.semantic.text.grey.2)',
+				textDecoration: 'none !important',
+				fontSize: '14px',
+			},
+		}}
+	>
+		{children}
+	</Text>
+);
+
+const PhoneNumber = ({ number }: { number: string }) => (
+	<a
+		className={css({
+			color: '{colors.semantic.text.grey.2} !important',
+			textDecoration: 'none !important',
+			fontSize: '14px',
+		})}
+		href={`tel:${number}`}
+	>
+		{number}
+	</a>
+);
