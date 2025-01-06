@@ -202,6 +202,7 @@ export const FilterSelectorWrapper = ({
 						zIndex: '100',
 					})}
 					data-qa-marker='select-page-language-selection-dropdown-menu'
+					avoidCollisions={false}
 				>
 					{langList}
 				</Dropdown.Content>
