@@ -1,4 +1,5 @@
-import React, { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
+import React from 'react';
 
 import { Text } from '@headout/eevee';
 
@@ -39,6 +40,6 @@ export const NewLH4 = ({
 		className={`notranslate ${className || ''}`}
 		{...props}
 		{...(testId && { 'data-testid': testId })}
-		as="h4"
+		as='h4'
 	/>
 );

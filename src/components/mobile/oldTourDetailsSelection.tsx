@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -13,10 +13,10 @@ import TourPeopleSection from 'Containers/common/oldTourPeopleSection';
 import TimeListWrapper from 'Containers/common/tourTimeList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
-import PageLoader from 'Components/common/pageLoader';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
@@ -154,7 +154,7 @@ const TourDetailsSelection = ({
 	paxSelectionInfo,
 	tourIds,
 }: Props) => {
-	const activeTab = React.useRef(null);
+	const activeTab = useRef(null);
 	const { inventoryMapByTourDate, tourMap } = pricing;
 	const { tourMinInventoryData, product, booking } = useSelector(state => ({
 		tourMinInventoryData: getCalendarInventories(state, id, tourId) ?? {},
@@ -180,7 +180,7 @@ const TourDetailsSelection = ({
 		trackLiveInventoryEvent,
 	} = useLiveInventorySupport({ tourGroupId: id });
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (selectionState && currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			const { selectedTourDate, selectedTourTime } = selectionState;
 			if (!selectedTourDate || !selectedTourTime) {
@@ -205,10 +205,6 @@ const TourDetailsSelection = ({
 
 		return tourSelectionText;
 	};
-
-	if (showLoader) {
-		return <PageLoader />;
-	}
 
 	const handleNextClick = async () => {
 		if (!selectionState) return;
@@ -382,6 +378,10 @@ const TourDetailsSelection = ({
 			}
 		}
 	};
+
+	if (showLoader) {
+		return <BrandLoader isLoading />;
+	}
 
 	return (
 		<TourDetailsWrapper ref={activeTab}>

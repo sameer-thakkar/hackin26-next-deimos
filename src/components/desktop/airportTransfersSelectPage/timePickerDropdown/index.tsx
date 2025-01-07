@@ -1,5 +1,5 @@
 import React from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 

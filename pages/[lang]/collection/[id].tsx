@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
@@ -114,7 +114,7 @@ const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 const Error = dynamic(
 	() => import(/* webpackChunkName: "error-page" */ 'pages/_error'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 
@@ -124,7 +124,7 @@ const CollectionsDesktopPage = dynamic(
 			/* webpackChunkName: "collections-desktop-page" */ 'Containers/desktop/collectionsPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 
@@ -134,7 +134,7 @@ const CollectionsMobilePage = dynamic(
 			/* webpackChunkName: "collections-mobile-page" */ 'Containers/mobile/collectionsPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 
@@ -144,7 +144,7 @@ const DayTripsCollectionPage = dynamic(
 			/* webpackChunkName: "day-trips-collection-page" */ 'Containers/common/dayTripsCollectionPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 

@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
@@ -66,7 +66,7 @@ const GlobalCategoryPageDesktop = dynamic(
 			/* webpackChunkName: GlobalCategoryPageDesktop */ 'Containers/desktop/globalCategoryPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
@@ -75,7 +75,7 @@ const GlobalCategoryPageMobile = dynamic(
 			/* webpackChunkName: GlobalCategoryPageMobile */ 'Containers/mobile/globalCategoryPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const CitySubCategoryPage = dynamic(
@@ -84,7 +84,7 @@ const CitySubCategoryPage = dynamic(
 			/* webpackChunkName: CitySubCategoryPage */ 'Containers/common/citySubCategoryPage'
 		),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const Error = dynamic(() => import('pages/_error'));

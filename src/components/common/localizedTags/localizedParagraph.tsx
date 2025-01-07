@@ -1,4 +1,5 @@
-import React, { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithoutRef, ComponentPropsWithRef } from 'react';
+import React from 'react';
 
 import { Text } from '@headout/eevee';
 
@@ -27,7 +28,6 @@ const LP = ({ id, className, onClick, children, testId }: Props) => (
 );
 
 export default LP;
-
 
 export const NewLP = ({
 	className,

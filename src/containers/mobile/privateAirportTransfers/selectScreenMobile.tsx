@@ -9,9 +9,9 @@ import styled from 'styled-components';
 import { strings } from '@headout/aqua';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import PageLoader from 'Components/common/pageLoader';
 import { SelectPageProductCard } from 'Components/desktop/airportTransfersSelectPage/productCard';
 import { SearchSummary } from 'Components/mobile/airportTransfers/searchSummary';
 import { ProductCardSkeletonLoaderMobile } from 'Components/mobile/airportTransfers/selectPageProductCard/skeletonLoader';
@@ -99,7 +99,7 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 	}, []);
 
 	if (isLoading) {
-		return <PageLoader />;
+		return <BrandLoader isLoading />;
 	}
 
 	const isFetching =

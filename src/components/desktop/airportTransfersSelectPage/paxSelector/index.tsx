@@ -1,4 +1,4 @@
-import type { Dispatch} from 'react';
+import type { Dispatch } from 'react';
 import React, { forwardRef, useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -16,11 +16,8 @@ import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
 
-import type {
-	TAirportTransfersSearchActions} from 'Actions/airportTransferSearch';
-import {
-	setPaxAndLuggage
-} from 'Actions/airportTransferSearch';
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
+import { setPaxAndLuggage } from 'Actions/airportTransferSearch';
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { AIRPORT_TRANSFERS_MAX_PAX } from 'Constants/airportTransfers';

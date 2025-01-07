@@ -2,8 +2,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
-import PageLoader from 'Components/common/pageLoader';
-import { TPaymentCard } from 'Components/common/paymentFields/interface';
+import { BrandLoader } from 'Components/common/brandLoader';
+import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	bookingFlowPush,
@@ -181,7 +181,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		const { booking } = this.props;
 
 		if (!booking || this.hasStageChanged(booking)) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		return (

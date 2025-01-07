@@ -13,8 +13,8 @@ import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
@@ -287,7 +287,7 @@ class SvgTourScreen extends React.Component<
 			isPriceFetchInProgress ||
 			(!this.state.isCalendarOpen && !booking?.selectedDate)
 		)
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 
 		return (
 			<SvgTourScreenWrapper className='desktop-booking-flow-entry-wrapper pad-top'>

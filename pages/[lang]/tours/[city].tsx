@@ -2,7 +2,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { getCityDisplayName } from 'Utils/cityUtils';
 import { isNoIndex } from 'Utils/collectionsUtils';
@@ -38,13 +38,13 @@ import { strings } from 'Constants/strings';
 const GlobalCategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/globalCategoryPage'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
 	() => import('Containers/mobile/globalCategoryPage'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 

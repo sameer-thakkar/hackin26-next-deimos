@@ -275,8 +275,8 @@ const CityCategoryTopExperiences = ({
 			<RenderOneOf
 				positionalConditions={[
 					!isSubCategoryPage && subCategoryFilterOptions?.length >= 3,
-					isSubCategoryPage && isDesktop,
-					isSubCategoryPage && !isDesktop,
+					Boolean(isSubCategoryPage && isDesktop),
+					Boolean(isSubCategoryPage && !isDesktop),
 				]}
 				noDefault
 			>

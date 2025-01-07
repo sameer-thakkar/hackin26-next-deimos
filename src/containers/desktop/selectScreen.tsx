@@ -15,13 +15,13 @@ import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import { FilterSelectorWrapper } from 'Components/common/filterSelector/selectorWrapper';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import PageLoader from 'Components/common/pageLoader';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
@@ -35,7 +35,7 @@ import {
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
-import { trackEvent, trackPageLoaded } from 'Utils/analytics';
+import { trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	checkNonFilterToursExist,
@@ -43,12 +43,9 @@ import {
 	getCheckoutMetadataRequestObject,
 	getCurrentBookingStage,
 	getDefaultPaxTypeMap,
-	getFilteredVariantList,
 	getFilterVsTourIdMapping,
 	getFirstSlotForSelectedTour,
-	getPropertyToursFiltered,
 	getValidatedTourTime,
-	getVariantOrdering,
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 	validateTimeSelection,
@@ -69,7 +66,6 @@ import {
 	getBookPageInstructions,
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
-	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
@@ -783,7 +779,7 @@ const SelectScreen = ({
 	]);
 
 	if (!pricing || !product) {
-		return <PageLoader />;
+		return <BrandLoader isLoading />;
 	}
 
 	const closePromoBanner = () => {
@@ -1082,7 +1078,7 @@ const SelectScreen = ({
 					</Section>
 				</Conditional>
 				<Conditional if={!pricing && isPriceFetchInProgress}>
-					<PageLoader />
+					<BrandLoader isLoading />
 				</Conditional>
 
 				<Conditional

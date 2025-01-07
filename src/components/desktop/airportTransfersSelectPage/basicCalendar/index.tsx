@@ -1,5 +1,6 @@
 import React, { forwardRef } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import isTodayPlugin from 'dayjs/plugin/isToday';
 import weekdayPlugin from 'dayjs/plugin/weekday';
 

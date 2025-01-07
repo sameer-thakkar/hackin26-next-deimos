@@ -16,7 +16,11 @@ const RenderOneOf = ({
 	children,
 	positionalConditions,
 	noDefault = false,
-}: any) => {
+}: {
+	children: any;
+	positionalConditions: boolean[];
+	noDefault?: boolean;
+}) => {
 	const indexOfFirstTrueChild = positionalConditions
 		.map((condition: any) => !!condition)
 		.indexOf(true);

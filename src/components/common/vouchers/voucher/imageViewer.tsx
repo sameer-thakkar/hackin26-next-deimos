@@ -11,17 +11,22 @@ import { CloseSvg } from 'Assets/svg/desktop/close';
 export const ImageViewer = (props: {
 	images: string[] | null;
 	isOpen: boolean;
-    currentIndex: number;
+	currentIndex: number;
 	onClose: () => void;
 }) => {
-	const { images: voucherImages, isOpen, onClose, currentIndex: currentImageIndex } = props;
-    const swiperRef = useRef<SwiperRefActions>(null);
+	const {
+		images: voucherImages,
+		isOpen,
+		onClose,
+		currentIndex: currentImageIndex,
+	} = props;
+	const swiperRef = useRef<SwiperRefActions>(null);
 
-    useEffect(() => {
-        if (swiperRef.current) {
-            swiperRef.current.scrollToSlide(currentImageIndex);
-        }
-    }, [currentImageIndex]);
+	useEffect(() => {
+		if (swiperRef.current) {
+			swiperRef.current.scrollToSlide(currentImageIndex);
+		}
+	}, [currentImageIndex]);
 
 	return isOpen ? (
 		<Box
@@ -46,9 +51,9 @@ export const ImageViewer = (props: {
 						'&': {
 							background: 'rgba(255, 255, 255, 0.3)',
 							border: 'none',
-                            _hover: {
-                                background: 'rgba(255, 255, 255, 0.5)',
-                            }
+							_hover: {
+								background: 'rgba(255, 255, 255, 0.5)',
+							},
 						},
 					})}
 					onClick={onClose}
@@ -58,7 +63,7 @@ export const ImageViewer = (props: {
 			<Swiper
 				key={voucherImages?.length}
 				nextPrevControls='show'
-                swiperRef={swiperRef}
+				swiperRef={swiperRef}
 				hasRoundedCorners={true}
 			>
 				{(voucherImages || []).map((url, index) => {

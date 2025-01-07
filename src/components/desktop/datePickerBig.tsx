@@ -1,10 +1,12 @@
-import React from 'react';
+import { useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import DateBig from 'Containers/common/dateBig';
+
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -33,8 +35,6 @@ import { setBookingDate } from 'Actions/booking';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import colors from 'Static/typography/colors';
-
-import PageLoader from '../common/pageLoader';
 
 import DatePickerBigMonth from './datePickerBigMonth';
 
@@ -112,7 +112,7 @@ const DatePickerBigElements = ({
 	goToNextStage,
 	inventoryData,
 }: DatePickerBigElementsProps) => {
-	const [minInventoryMap, setMinInventoryMap] = React.useState(null);
+	const [minInventoryMap, setMinInventoryMap] = useState(null);
 
 	const getAllDates = () => {
 		let allDates = [];
@@ -310,9 +310,9 @@ const DatePickerBigElements = ({
 			/>
 		));
 
-	const [isVisibilityTracked, setTrackVisibility] = React.useState(false);
+	const [isVisibilityTracked, setTrackVisibility] = useState(false);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!isVisibilityTracked && minInventoryMap) {
 			const flowType = getAnalyticsFlowType(product);
 			const mbName = name === 'Headout' ? null : name;
@@ -328,12 +328,12 @@ const DatePickerBigElements = ({
 		}
 	}, [minInventoryMap]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		computeMinInventoryMap();
 	}, [pricing]);
 
 	if (!minInventoryMap) {
-		return <PageLoader />;
+		return <BrandLoader isLoading />;
 	}
 
 	const { daysDiv, monthDateMap } = getProcessedData();

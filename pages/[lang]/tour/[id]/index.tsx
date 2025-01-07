@@ -11,8 +11,8 @@ import ProductPageBase, {
 	connectProductPage,
 } from 'Containers/common/productPage';
 
+import { BrandLoader } from 'Components/common/brandLoader';
 import embedStructuredData from 'Components/common/embedStructuredData';
-import PageLoader from 'Components/common/pageLoader';
 
 import {
 	getExperiencePageEventCommonProperties,
@@ -72,13 +72,13 @@ import { strings } from 'Constants/strings';
 const ProductPageDesktop = dynamic(
 	() => import('Containers/desktop/productPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const ProductPageMobile = dynamic(
 	() => import('Containers/mobile/productPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 

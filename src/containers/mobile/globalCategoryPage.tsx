@@ -103,8 +103,8 @@ const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
 const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
 );
-const DownloadSection = dynamic(
-	() => import('Components/mobile/downloadSection'),
+const DownloadSection = dynamic(() =>
+	import('Components/mobile/downloadSection').then(e => e.DownloadSection),
 );
 const SubCategoryCarousel = dynamic(
 	() => import('Components/common/subCategoryCarousel'),

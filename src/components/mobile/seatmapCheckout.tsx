@@ -10,10 +10,10 @@ import BookingUserDetails from 'Containers/mobile/customFields';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import ApplePayButton from 'Components/common/applePayButton';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import GooglePayButton from 'Components/common/googlePayButton';
-import PageLoader from 'Components/common/pageLoader';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import PayPalButton from 'Components/common/payPalButton';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -417,7 +417,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		});
 
 		if (showLoader) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		return (

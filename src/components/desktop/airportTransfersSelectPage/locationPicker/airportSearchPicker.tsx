@@ -7,8 +7,8 @@ import { useRouter } from 'next/router';
 import { Dropdown } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { BrandLoader } from 'Components/common/brandLoader';
 import LoadingDots from 'Components/common/loadingDots';
-import PageLoader from 'Components/common/pageLoader';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
 import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
@@ -113,7 +113,7 @@ export function AirportSearchPicker({
 		}
 	};
 
-	if (isRefreshing) return <PageLoader />;
+	if (isRefreshing) return <BrandLoader isLoading />;
 
 	return (
 		<LocationSearchWrapper className='field' ref={ref}>

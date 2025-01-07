@@ -46,11 +46,10 @@ const LongFormContent = dynamic(
 			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
 		),
 );
-const MobDownloadSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "MobDownloadSection" */ 'Components/mobile/downloadSection'
-		),
+const MobDownloadSection = dynamic(() =>
+	import(
+		/* webpackChunkName: "MobDownloadSection" */ 'Components/mobile/downloadSection'
+	).then(e => e.DownloadSection),
 );
 const DeskDownloadSection = dynamic(
 	() =>

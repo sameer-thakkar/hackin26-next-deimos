@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 import RenderOneOf from 'Components/common/renderOneOf';
 
-import { IDropDownProps } from '../interface';
+import type { IDropDownProps } from '../interface';
 import {
 	StyledBreadCrumbDropdown,
 	StyledBreadCrumbDropdownItem,
@@ -31,7 +31,7 @@ const DropDown = ({
 
 				return (
 					<RenderOneOf
-						positionalConditions={[!linkUrl, linkUrl]}
+						positionalConditions={[!linkUrl, Boolean(linkUrl)]}
 						noDefault
 					>
 						<StyledBreadCrumbDropdownItem title={linkTitle}>

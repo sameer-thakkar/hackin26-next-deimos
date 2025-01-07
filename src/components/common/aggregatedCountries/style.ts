@@ -119,7 +119,7 @@ export const CountryFlagsContainer = styled.div`
 	${LangHeights}
 `;
 
-export const CountryFlagItem = styled.li`
+export const CountryFlagItem = styled.div`
 	margin-bottom: 0.375rem;
 	width: 2.0313rem;
 	align-items: center;

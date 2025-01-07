@@ -18,13 +18,13 @@ import {
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
 import Heading from 'Components/common/heading';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import PageLoader from 'Components/common/pageLoader';
 import ReviewSection from 'Components/common/reviewSection';
 import {
 	Heading as ReviewHeading,
@@ -40,7 +40,7 @@ import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TravelGuidePage from 'Components/mobile/cityTravelGuide';
 import TravelGuideFab from 'Components/mobile/cityTravelGuide/fab';
 import { StyledCollectionCardRating } from 'Components/mobile/collectionCard';
-import DownloadSection from 'Components/mobile/downloadSection';
+import { DownloadSection } from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
@@ -512,7 +512,7 @@ const CitiesPageElements = ({
 		cityPageM2Variant === null &&
 		cityPageM3Variant === null
 	)
-		return <PageLoader />;
+		return <BrandLoader isLoading />;
 
 	const showRevampedCityPage = showRevampedCityPageVariant({
 		isUser,

@@ -7,7 +7,7 @@ import { BOOKING_STATUS } from '@headout/aqua';
 import Conditional from 'Components/common/conditional';
 import CancelledVoucher from 'Components/common/vouchers/cancelledVoucher/cancelledVoucher';
 import PendingVoucher from 'Components/common/vouchers/pendingVoucher/pendingVoucher';
-import { TVoucherData } from 'Components/common/vouchers/voucher/interface';
+import type { TVoucherData } from 'Components/common/vouchers/voucher/interface';
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 

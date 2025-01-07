@@ -5,7 +5,7 @@ import { renderError } from 'Server/errors';
 
 import { serverFunctions } from 'Containers/common/reviewsPage';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { log } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -28,13 +28,13 @@ import { strings } from 'Constants/strings';
 const ReviewsPageDesktop = dynamic(
 	() => import('Containers/desktop/reviewsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const ReviewsPageMobile = dynamic(
 	() => import('Containers/mobile/reviewsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 

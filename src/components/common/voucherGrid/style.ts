@@ -6,7 +6,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { SpanTwoStyleProps } from './interface';
+import type { SpanTwoStyleProps } from './interface';
 
 export const VoucherGridContainer = styled.div`
 	display: grid;

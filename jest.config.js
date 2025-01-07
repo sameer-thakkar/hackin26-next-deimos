@@ -68,8 +68,8 @@ module.exports = async () => ({
 		'react-markdown': 'react-markdown/react-markdown.min.js',
 		'^@headout/eevee$':
 			'<rootDir>/node_modules/@headout/eevee/dist/atoms/index.jsx',
-		'@headout/aqua/src/constants/labels/english': 
-		'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
+		'@headout/aqua/src/constants/labels/english':
+			'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
 	},
 	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
 	testEnvironment: 'jsdom',

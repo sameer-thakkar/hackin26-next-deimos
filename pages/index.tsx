@@ -1,7 +1,7 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { isServer } from 'Utils/envUtils';
 import { getMetaDescription, getMetaTags, getTitle } from 'Utils/homePage';
@@ -30,15 +30,14 @@ import {
 	COLLECTIONS_LIMIT,
 	GLOBAL_CITY_CODE,
 	GLOBAL_HEADOUT_PICKS_TAG,
-	PRODUCT_LIST_LIMIT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const HomePageDesktop = dynamic(() => import('Containers/desktop/homePage'), {
-	loading: () => <PageLoader />,
+	loading: () => <BrandLoader isLoading />,
 });
 const HomePageMobile = dynamic(() => import('Containers/mobile/homePage'), {
-	loading: () => <PageLoader />,
+	loading: () => <BrandLoader isLoading />,
 });
 
 const HomePage = (props: any) => {

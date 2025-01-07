@@ -1,4 +1,7 @@
-import type { IRedemptionInstruction, VoucherDeliveryType } from '@headout/aqua';
+import type {
+	IRedemptionInstruction,
+	VoucherDeliveryType,
+} from '@headout/aqua';
 
 export enum BOOKING_STATUS {
 	PENDING = 'PENDING',
@@ -50,7 +53,6 @@ export enum TicketRedemptionMethods {
 	ESCORTED_ENTRY = 'ESCORTED_ENTRY',
 	EXCHANGE_FOR_TICKET = 'EXCHANGE_FOR_TICKET',
 }
-
 
 export enum TicketVisibilityOverride {
 	HIDE = 'HIDE',

@@ -45,7 +45,6 @@ export const PendingVoucherContainer = styled.div`
 		}
 	}
 
-
 	h4 {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};

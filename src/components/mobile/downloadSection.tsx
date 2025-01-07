@@ -125,5 +125,3 @@ export const DownloadSection = () => {
 		</DownloadSectionContainer>
 	);
 };
-
-export default DownloadSection;

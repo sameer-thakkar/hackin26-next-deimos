@@ -1,5 +1,5 @@
 import type { MutableRefObject } from 'react';
-import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 
 import DropDown from 'Components/common/breadCrumb/components/dropdown';
@@ -35,7 +35,10 @@ const InnerTextOrLink = ({
 			onClick={() => onBreadcrumbClick(index)}
 			onTouchStart={() => onBreadcrumbClick(index)}
 		>
-			<RenderOneOf positionalConditions={[!linkUrl, linkUrl]} noDefault>
+			<RenderOneOf
+				positionalConditions={[!linkUrl, Boolean(linkUrl)]}
+				noDefault
+			>
 				<StyledBreadCrumbText
 					className={`${index === size - 1 ? 'fade-text' : ''}`}
 				>

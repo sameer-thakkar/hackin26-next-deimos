@@ -1,10 +1,9 @@
 import React from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
@@ -74,19 +73,19 @@ import { strings } from 'Constants/strings';
 const GlobalCategoryPageDesktop = dynamic(
 	() => import('Containers/desktop/globalCategoryPage'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const GlobalCategoryPageMobile = dynamic(
 	() => import('Containers/mobile/globalCategoryPage'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const CityCategoryPage = dynamic(
 	() => import('src/containers/common/cityCategoryPage'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const Error = dynamic(() => import('pages/_error'));

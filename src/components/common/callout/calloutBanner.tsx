@@ -1,8 +1,5 @@
-import type {
-	CalloutBannerProps} from 'Components/common/callout/interface';
-import {
-	CalloutBannerTypes,
-} from 'Components/common/callout/interface';
+import type { CalloutBannerProps } from 'Components/common/callout/interface';
+import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -198,4 +195,3 @@ const CalloutBanner = ({
 };
 
 export default CalloutBanner;
-

@@ -211,7 +211,10 @@ export default function ReviewElement({
 
 			<ReviewWrapper $isExpanded={isExpanded}>
 				<RenderOneOf
-					positionalConditions={[compactHeader, !compactHeader]}
+					positionalConditions={[
+						Boolean(compactHeader),
+						!compactHeader,
+					]}
 				>
 					<ReviewHeaderCompact>
 						<ReviewerImage>

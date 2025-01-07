@@ -13,12 +13,12 @@ import ProductPageBase, {
 
 import AccordionContentSection from 'Components/common/accordionContentSection';
 import Alert from 'Components/common/alert';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import PageLoader from 'Components/common/pageLoader';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
@@ -842,7 +842,7 @@ class ProductPageElements extends ProductPageBase {
 		} = this.props;
 
 		if (!product || !currentCity) {
-			return <PageLoader />;
+			return <BrandLoader isLoading />;
 		}
 
 		const {

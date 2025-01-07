@@ -1,4 +1,5 @@
-import React, { ComponentPropsWithRef } from 'react';
+import type { ComponentPropsWithRef } from 'react';
+import React from 'react';
 
 import { Text } from '@headout/eevee';
 
@@ -28,7 +29,6 @@ const LH3 = ({ id, className, onClick, children, testId }: Props) => (
 
 export default LH3;
 
-
 export const NewLH3 = ({
 	className,
 	testId,
@@ -40,6 +40,6 @@ export const NewLH3 = ({
 		className={`notranslate ${className || ''}`}
 		{...props}
 		{...(testId && { 'data-testid': testId })}
-		as="h3"
+		as='h3'
 	/>
 );

@@ -35,7 +35,6 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const AggregatedCountries = dynamic(
 	() =>

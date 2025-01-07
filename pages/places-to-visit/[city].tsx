@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 
 import { serverFunctions } from 'Containers/common/cityCollectionsPage';
 
-import PageLoader from 'Components/common/pageLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 
 import { isNoIndex } from 'Utils/collectionsUtils';
 import { getSanitizedCityName } from 'Utils/gen';
@@ -24,13 +24,13 @@ import { strings } from 'Constants/strings';
 const CityCollectionsPageDesktop = dynamic(
 	() => import('Containers/desktop/cityCollectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 const CityCollectionsPageMobile = dynamic(
 	() => import('Containers/mobile/cityCollectionsPage'),
 	{
-		loading: () => <PageLoader />,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 
