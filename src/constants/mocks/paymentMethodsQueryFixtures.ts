@@ -50,6 +50,24 @@ export const threeDSQueryFixture = {
 	slug: ['checkout'],
 };
 
+export const threeDSWhenFailFromPGQueryFixture = {
+	date: '2025-04-01',
+	'pax.adult': '1',
+	'pax.infant': '0',
+	'pax.senior': '0',
+	'pax.youth': '0',
+	time: '10:00:00',
+	tourId: '60487',
+	variantId: '61462',
+	redirect: '3DS_FAILURE',
+	secureId:
+		'Rg8VhcHbf1CdLmcm8n6XUCvU-9Juxoeygcw2ek3Izj1i5K2rxIi3P97ejwQcx8LWdZS8in8Pi3u_IrrQXFVt9w==',
+	id: '9379',
+	slug: ['checkout'],
+	'localized-error-message':
+		"Sorry, we couldn't authenticate this payment. Please try with a different card or payment method.",
+};
+
 export const fpxQueryAuthorizedFixture = {
 	date: '2024-12-04',
 	'pax.adult': '1',

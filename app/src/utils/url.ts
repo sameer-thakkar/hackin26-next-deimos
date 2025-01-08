@@ -30,3 +30,20 @@ export const getFaviconUrl = (
 ) => {
 	return `https://www.headout.com/static/favicons/favicon-${size}.png`;
 };
+
+export const appendQueryParam = (
+	urlString: string,
+	key: string,
+	value: string,
+) => {
+	try {
+		const url = new URL(urlString);
+
+		url.searchParams.append(key, value);
+
+		return url.toString();
+	} catch (error) {
+		// eslint-disable-next-line no-console
+		console.error('Invalid URL provided:', error);
+	}
+};

@@ -10,7 +10,10 @@ import {
 	initialStateForSelect,
 	supportedPaymentMethods,
 } from 'Constants/mocks/booking';
-import { threeDSQueryFixture } from 'Constants/mocks/paymentMethodsQueryFixtures';
+import {
+	threeDSQueryFixture,
+	threeDSWhenFailFromPGQueryFixture,
+} from 'Constants/mocks/paymentMethodsQueryFixtures';
 
 import BookingFlowData from '../bookingFlowData';
 
@@ -21,7 +24,11 @@ const initialState = cloneDeep({
 	paymentGatewayStore: { supportedPaymentMethods },
 });
 
-const renderCheckoutPage = () => {
+const renderCheckoutPage = (
+	queryFixture:
+		| typeof threeDSQueryFixture
+		| typeof threeDSWhenFailFromPGQueryFixture,
+) => {
 	renderWithEnv(
 		<BookingFlowData>
 			<CheckoutWrapper />
@@ -30,14 +37,18 @@ const renderCheckoutPage = () => {
 			initialState: initialState,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
-				query: threeDSQueryFixture,
+				query: queryFixture,
 			},
 		},
 	);
 };
 
 export const setupCheckoutPageWithThreeDSPay = () => {
-	renderCheckoutPage();
+	renderCheckoutPage(threeDSQueryFixture);
+};
+
+export const setupCheckoutPageWithThreeDSPayFail = () => {
+	renderCheckoutPage(threeDSWhenFailFromPGQueryFixture);
 };
 
 describe('Handle Post Redirection Flow: 3DS Payment', () => {
@@ -113,5 +124,18 @@ describe('Handle Post Redirection Flow: 3DS Payment', () => {
 		});
 
 		replaceStateMock.mockRestore();
+	});
+});
+
+test('Handle Post Redirection Flow: 3DS Payment > shows error message when there is a failure from PG', async () => {
+	setupCheckoutPageWithThreeDSPayFail();
+
+	await waitFor(() => {
+		expect(
+			screen.getByText(
+				"Sorry, we couldn't authenticate this payment. Please try with a different card or payment method.",
+			),
+		).toBeInTheDocument();
+		expect(screen.getByText('Transaction failed')).toBeInTheDocument();
 	});
 });

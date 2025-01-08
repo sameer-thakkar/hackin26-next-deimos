@@ -31,9 +31,9 @@ export const setupVerifyPaymentHandlerSuccess = () => {
 
 export const setupConfirmPaymentHandlerFailure = () => {
 	mockAPICall({
-		url: `${getApiBaseUrl()}/api/v1/itineraries/:secureId/payment/confirm?status=fail`,
+		url: `${getApiBaseUrl()}/api/v2/itineraries/:secureId/payment/confirm?status=fail`,
 		method: 'patch',
-		status: 500,
+		status: 200,
 		response: {},
 	});
 };

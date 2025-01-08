@@ -1,8 +1,8 @@
-import React from 'react';
+import type React from 'react';
 import { destroyCookie, parseCookies } from 'nookies';
 
 import { notify } from 'Components/common/notify';
-import { TPaymentCard } from 'Components/common/paymentFields/interface';
+import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
 	sendVariableToDataLayer,
@@ -39,6 +39,9 @@ import { fetchedBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import type {
+	TPaymentGatewayType,
+	TPaymentMethod} from 'Constants/constants';
 import {
 	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
@@ -51,9 +54,7 @@ import {
 	PAYMENT_METHOD,
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
-	THUNK_ERROR_TYPES,
-	TPaymentGatewayType,
-	TPaymentMethod,
+	THUNK_ERROR_TYPES
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

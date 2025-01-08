@@ -126,13 +126,18 @@ export const isCardNumberPotentiallyValid = (cardNo: any) => {
 	return cardValidator.number(cardNo).isPotentiallyValid;
 };
 
-export const confirmPayment = ({ secureId, sessionId, status }: any) => {
+export const confirmPayment = async ({ secureId, sessionId, status }: any) => {
 	const requestData = getPatchRequest({ sessionId });
-	return fetch(
-		`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/payment/confirm?status=${status}`,
-		requestData,
+	const url = `${getApiBaseUrl()}/api/v2/itineraries/${secureId}/payment/confirm?status=${status}`;
+
+	try {
+		const response = await fetch(url, requestData);
+		const data = await response.json();
+		return data;
+	} catch (confirmPaymentError) {
 		// eslint-disable-next-line no-console
-	).catch(confirmPaymentError => console.trace({ confirmPaymentError }));
+		console.trace({ confirmPaymentError });
+	}
 };
 
 export const getPaymentOptions = (supportedPaymentMethods: any) =>

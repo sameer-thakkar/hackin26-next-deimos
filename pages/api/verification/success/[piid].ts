@@ -1,22 +1,42 @@
 import { wrapApiHandlerWithSentry } from '@sentry/nextjs';
 
+import { appendQueryParam } from 'ServerUtils/url';
 import {
 	getBookingFlowUrl,
 	getConfirmationPageDeepLink,
 } from 'Utils/bookingFlowUtils';
 import { confirmPayment } from 'Utils/paymentUtils';
 
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
 
 import redirectToLandingPage from '../../../../src/html/redirect3DS';
 
-function handler(req: any, res: any) {
+async function handler(req: any, res: any) {
 	const {
 		query: { piid: secureId, source },
 	} = req;
 	const sessionId = req.query['cko-session-id'];
 	const status = 'success';
-	confirmPayment({ secureId, sessionId, status });
+
+	const confirmPaymentResponse = await confirmPayment({
+		secureId,
+		sessionId,
+		status,
+	});
+
+	if (
+		!confirmPaymentResponse?.accepted &&
+		confirmPaymentResponse?.failedResponse?.failureUrl &&
+		confirmPaymentResponse?.failedResponse?.localizedMessage
+	) {
+		const finalFailureUrl = appendQueryParam(
+			confirmPaymentResponse.failedResponse.failureUrl,
+			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
+			confirmPaymentResponse?.failedResponse?.localizedMessage,
+		);
+		return res.send(redirectToLandingPage(finalFailureUrl));
+	}
+
 	let confirmationUrl = getBookingFlowUrl({
 		stage: BOOKING_FLOW_STAGE.CONFIRMATION,
 		key: secureId,

@@ -596,13 +596,12 @@ export const saveAffiliateParamsToCookies = () => {
 	}
 };
 
-export const removeMultiplePageQueries = (queryParams = []) => {
+export const removeMultiplePageQueries = (queryParams: string[] = []) => {
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
 	const newQuery = fromEntries(
 		Object.entries(currentQuery).filter(
-			// @ts-expect-error TS(2345): Argument of type 'string' is not assignable to par... Remove this comment to see the full error message
 			([param]) => !queryParams.includes(param),
 		),
 	);

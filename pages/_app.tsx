@@ -418,9 +418,7 @@ class AppElements extends App<Props> {
 		Router.events.on('routeChangeError', this.routeChangeErrorHandler);
 		saveAffiliateParamsToCookies();
 		removeMultiplePageQueries([
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.CURRENCY_CODE,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.LANGUAGE_CODE,
 		]);
 		initGlobalLocale({

@@ -680,6 +680,10 @@ class BookingFlowData extends Component<
 			location,
 			QUERY_PARAM.CKO_SESSION_ID,
 		);
+		const localizedErrorMessage = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
+		);
 
 		const verificationHandler = async () => {
 			try {
@@ -782,10 +786,17 @@ class BookingFlowData extends Component<
 					status,
 				});
 			}
+
+			const showLocalizedMessage =
+				redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+				localizedErrorMessage
+					? localizedErrorMessage
+					: undefined;
+
 			onPaymentError({
 				id,
 				error: {
-					message: strings.THREE_DS_FAILURE,
+					message: showLocalizedMessage ?? strings.THREE_DS_FAILURE,
 					code: 8000,
 				},
 			});
@@ -829,16 +840,12 @@ class BookingFlowData extends Component<
 
 	removeRedirectQueryParams = () => {
 		removeMultiplePageQueries([
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.REDIRECT,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.SECURE_ID,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.CKO_SESSION_ID,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.REDIRECT_RESULT,
-			// @ts-expect-error TS(2322): Type 'string' is not assignable to type 'never'.
 			QUERY_PARAM.RESULT_CODE,
+			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
 		]);
 	};
 

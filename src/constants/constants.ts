@@ -1173,6 +1173,7 @@ export const QUERY_PARAM = {
 	UTM_TERM: 'utm_term',
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
 	UTM_CAMPAIGN: 'utm_campaign',
+	LOCALIZED_ERROR_MESSAGE: 'localized-error-message',
 };
 
 export const LSCACHE_PARAM = {
