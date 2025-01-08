@@ -1,4 +1,5 @@
-import { ReactNode, useEffect, useRef } from 'react';
+import type { ReactNode} from 'react';
+import { useEffect, useRef } from 'react';
 import isEqual from 'lodash.isequal';
 
 import { strings } from '@headout/aqua';
@@ -113,7 +114,7 @@ export const SearchAndSelectOptionBottomSheet = <T extends unknown>({
 				<StyledLoadingContainer>{noResults}</StyledLoadingContainer>
 			</Conditional>
 
-			<StyledRadioList>
+			<StyledRadioList data-qa-marker='location-list-container'>
 				{options.map(option => (
 					<StyledListItem
 						key={option.label + (option.subLabel ?? '')}

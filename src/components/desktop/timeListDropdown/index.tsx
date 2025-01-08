@@ -233,6 +233,7 @@ const TimeListDropdown = ({
 				>
 					<Dropdown.Trigger
 						className={cx('core-dropdown', 'list', triggerStyles)}
+						data-qa-marker='time-dropdown'
 					>
 						{selectedTimeSlot?.timeSlot ? (
 							<TimeListItem
@@ -281,6 +282,7 @@ const TimeListDropdown = ({
 						onFocusOutside={e => {
 							e.preventDefault();
 						}}
+						data-qa-marker='time-dropdown-list'
 					>
 						<div ref={listRef}>
 							{timeSlotsList.map((timeSlot: any) => (

@@ -616,6 +616,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 								className='select-text'
 								id='select-time'
 								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
+								data-qa-marker='pick-a-time'
 							>
 								{strings.SELECT_PREFERRED_TIME}
 							</TextBlock>

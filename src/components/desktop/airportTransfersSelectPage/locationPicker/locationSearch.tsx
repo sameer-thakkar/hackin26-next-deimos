@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
-import { Dispatch } from 'redux';
+import type { RootStateOrAny} from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import type { Dispatch } from 'redux';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
 import LoadingDots from 'Components/common/loadingDots';
@@ -11,16 +12,17 @@ import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';
 
+import type {
+	TAirportTransfersSearchActions} from 'Actions/airportTransferSearch';
 import {
 	setCurrentFormStep,
-	setLocationData,
-	TAirportTransfersSearchActions,
+	setLocationData
 } from 'Actions/airportTransferSearch';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
-import { TLocationSearchProps } from './airportSearchPicker';
+import type { TLocationSearchProps } from './airportSearchPicker';
 import {
 	DropdownContainer,
 	IconWrapper,
@@ -155,7 +157,7 @@ export function LocationSearch({
 			)}
 
 			{showDropdown && suggestions.length ? (
-				<DropdownContainer>
+				<DropdownContainer data-qa-marker='location-search-container'>
 					<div className='scroll-container'>
 						{suggestions.map(({ label, subLabel, value }) => (
 							<Option

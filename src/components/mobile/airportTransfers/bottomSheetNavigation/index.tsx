@@ -29,13 +29,18 @@ export const BottomSheetNavigation = ({
 				/>
 			))}
 		</div>
-		<button className='back' onClick={handleBackClick}>
+		<button
+			className='back'
+			onClick={handleBackClick}
+			data-qa-marker='back'
+		>
 			{capitalizeFirstLetter(strings.CMN_BACK.toLowerCase())}
 		</button>
 		<button
 			className='next'
 			onClick={handleNextClick}
 			disabled={isNextDisabled}
+			data-qa-marker='next'
 		>
 			{capitalizeFirstLetter(strings.CMN_NEXT.toLowerCase())}
 		</button>
