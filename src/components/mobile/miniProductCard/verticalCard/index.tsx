@@ -28,7 +28,6 @@ import type { TMedia } from 'ReduxTypes/generics';
 import { MediaSourceType, MediaType } from 'ReduxTypes/generics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 
 import Ratings from './ratings';
 import { miniVerticalCardStyles } from './styles';
@@ -48,6 +47,7 @@ const MiniVerticalCard = (props: TProps) => {
 		index,
 		parentIdenfitier,
 		ratings,
+		cardType,
 	} = props;
 	const { url: imageUrl, metadata } = medias[0] ?? {};
 	const altText = metadata?.altText;
@@ -96,9 +96,9 @@ const MiniVerticalCard = (props: TProps) => {
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]:
 				primarySubCategory?.displayName,
 			[ANALYTICS_PROPERTIES.POSITION]: index,
-			[ANALYTICS_PROPERTIES.SECTION]: 'Top Offers',
+			[ANALYTICS_PROPERTIES.SECTION]: parentIdenfitier,
 			[ANALYTICS_PROPERTIES.RANKING]: index! + 1,
-			[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.TOP_OFFERS,
+			[ANALYTICS_PROPERTIES.CARD_TYPE]: cardType,
 		});
 	};
 	const onCardClick = (e: MouseEvent<HTMLDivElement>) => {
@@ -174,6 +174,7 @@ export const MiniVerticalCardWithV1Data = ({
 	id: number;
 	index: number;
 	parentIdenfitier?: string;
+	cardType?: string;
 }) => {
 	const productCardData: MCrossSellRecommendations.IProduct = useSelector(
 		state => getProductCard(state, id),

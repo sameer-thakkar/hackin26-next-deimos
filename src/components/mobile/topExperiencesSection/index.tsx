@@ -76,7 +76,7 @@ const TopExperiencesSection = ({
 				showCityName={false}
 				horizontal={true}
 				parentIdentifier={createSanitisedIdentifer(
-					CITY_PAGE.TOP_EXPERIENCES,
+					sectionHeading || CITY_PAGE.TOP_EXPERIENCES,
 				)}
 				productCardClassname={
 					showRevampedCityPage ? 'product-card-v3' : ''

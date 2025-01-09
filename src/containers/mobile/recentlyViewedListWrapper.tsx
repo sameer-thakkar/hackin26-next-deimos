@@ -22,7 +22,7 @@ import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils
 import { fetchRecentProductIdList } from 'Thunks/productList';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { GLOBAL_CITY_CODE } from 'Constants/constants';
+import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 type Props = {
@@ -139,6 +139,9 @@ const RecentlyViewedListWrapper = ({
 										key={id}
 										parentIdenfitier={parentIdentifier}
 										index={index}
+										cardType={
+											PRODUCT_CARD_TYPE.RECENTLY_VIEWED
+										}
 									/>
 								)
 							) : !showMiniProductCard ? (

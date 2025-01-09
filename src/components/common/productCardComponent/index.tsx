@@ -250,6 +250,7 @@ const ProductCardComponent = ({
 			primaryCollection,
 			primaryCategory,
 			primarySubCategory,
+			primaryCity,
 		} = productCard;
 		const sectionDataPayload = sectionDataPayloadFromProps
 			? sectionDataPayloadFromProps
@@ -265,16 +266,20 @@ const ProductCardComponent = ({
 			[ANALYTICS_PROPERTIES.TGID]: id,
 			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: name,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: primaryCollection?.id,
-			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: primaryCollection?.name,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]:
+				primaryCollection?.name || primaryCollection?.displayName,
 			[ANALYTICS_PROPERTIES.CATEGORY_ID]: primaryCategory?.id,
-			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: primaryCategory?.name,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]:
+				primaryCategory?.name || primaryCategory?.displayName,
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: primarySubCategory?.id,
-			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: primarySubCategory?.name,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]:
+				primarySubCategory?.name || primarySubCategory?.displayName,
 			[ANALYTICS_PROPERTIES.POSITION]: cardIndex,
 			[ANALYTICS_PROPERTIES.SECTION]:
 				getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
 			[ANALYTICS_PROPERTIES.RANKING]: cardIndex! + 1,
-			[ANALYTICS_PROPERTIES.CITY]: productCity?.cityCode,
+			[ANALYTICS_PROPERTIES.CITY]:
+				productCity?.cityCode || primaryCity?.code,
 			'Card Type': isComparisonTable
 				? PRODUCT_CARD_TYPE.COMPARISON
 				: highlightedCard
@@ -573,6 +578,7 @@ export const ProductCardComponentV2 = forwardRef<JSX.Element, Props>(
 			ratingCount: ratings?.count,
 			averageRating: ratings?.value,
 			showRatings: ratings?.count > 10,
+			id: props.id,
 		};
 		return <ProductCardWithRef {...props} cardData={cardData} ref={ref} />;
 	},
