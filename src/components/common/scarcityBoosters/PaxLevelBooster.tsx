@@ -58,7 +58,10 @@ export const PaxLevelBooster = ({
 				sharedInventory
 					? strings.SCARCITY_BOOSTERS.TICKETS_LEFT
 							.X_TICKETS_LEFT_GET_YOURS
-					: strings.SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT,
+					: ticketCount > 1
+					? strings.SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT
+					: strings.SCARCITY_BOOSTERS.TICKETS_LEFT
+							.X_TICKETS_LEFT_SINGULAR,
 				ticketCount,
 			)}
 		</div>

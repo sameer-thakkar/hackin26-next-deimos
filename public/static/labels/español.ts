@@ -2811,6 +2811,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			X_TICKETS_LEFT_GET_YOURS:
 				'Solo quedan {0} entradas, reserva antes de que se agoten.',
 			X_TICKETS_LEFT: 'Quedan {0} entradas',
+			X_TICKETS_LEFT_SINGULAR: 'Queda {0} entrada',
 		},
 	},
 

@@ -2669,6 +2669,7 @@ export const DE = {
 			X_TICKETS_LEFT_GET_YOURS:
 				'Nur noch {0} Tickets übrig – jetzt buchen!',
 			X_TICKETS_LEFT: '{0} Tickets übrig',
+			X_TICKETS_LEFT_SINGULAR: '{0} Ticket übrig',
 		},
 	},
 

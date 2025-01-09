@@ -2202,6 +2202,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			X_TICKETS_LEFT_GET_YOURS:
 				'Nog maar {0} tickets beschikbaar: Boek je ticket voor ze uitverkocht zijn!',
 			X_TICKETS_LEFT: '{0} tickets beschikbaar',
+			X_TICKETS_LEFT_SINGULAR: 'nog {0} ticket beschikbaar',
 		},
 	},
 

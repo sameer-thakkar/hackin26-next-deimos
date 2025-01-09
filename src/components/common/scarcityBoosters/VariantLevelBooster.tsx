@@ -57,7 +57,11 @@ export const VariantLevelBooster = ({
 						<TicketsLeftIcon />
 					</Conditional>
 					{strings.formatString(
-						strings.SCARCITY_BOOSTERS.TICKETS_LEFT.X_TICKETS_LEFT,
+						ticketCount && ticketCount > 1
+							? strings.SCARCITY_BOOSTERS.TICKETS_LEFT
+									.X_TICKETS_LEFT
+							: strings.SCARCITY_BOOSTERS.TICKETS_LEFT
+									.X_TICKETS_LEFT_SINGULAR,
 						ticketCount,
 					)}
 				</>

@@ -2787,6 +2787,7 @@ export const IT = {
 			X_TICKETS_LEFT_GET_YOURS:
 				'Restano solo {0} biglietti. Fai in fretta!',
 			X_TICKETS_LEFT: '{0} biglietti rimasti',
+			X_TICKETS_LEFT_SINGULAR: '{0} biglietto rimasto',
 		},
 	},
 	FLEXIBLE_CANCELLATION: {

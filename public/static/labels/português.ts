@@ -2786,6 +2786,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			X_TICKETS_LEFT_GET_YOURS:
 				'Only {0} tickets left—get yours before they’re gone!',
 			X_TICKETS_LEFT: 'Apenas {0} restantes',
+			X_TICKETS_LEFT_SINGULAR: '{0} ingresso restante',
 		},
 	},
 

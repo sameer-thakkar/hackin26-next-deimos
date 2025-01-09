@@ -2832,6 +2832,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			X_TICKETS_LEFT_GET_YOURS:
 				'Plus que {0} billets, réservez sans attendre !',
 			X_TICKETS_LEFT: '{0} billets restants',
+			X_TICKETS_LEFT_SINGULAR: '{0} billet restant',
 		},
 	},
 

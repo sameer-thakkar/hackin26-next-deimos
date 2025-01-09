@@ -2333,6 +2333,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		TICKETS_LEFT: {
 			X_TICKETS_LEFT_GET_YOURS:
 				'Only {0} tickets left—get yours before they’re gone!',
+			X_TICKETS_LEFT_SINGULAR: '{0} ticket left',
 			X_TICKETS_LEFT: '{0} tickets left',
 		},
 	},
