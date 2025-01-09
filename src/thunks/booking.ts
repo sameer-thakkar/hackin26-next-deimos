@@ -39,9 +39,7 @@ import { fetchedBreakup } from 'Actions/breakup';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import type {
-	TPaymentGatewayType,
-	TPaymentMethod} from 'Constants/constants';
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	BOOKING_API_FLOW_EVENTS,
 	BOOKING_STATUS,
@@ -54,7 +52,7 @@ import {
 	PAYMENT_METHOD,
 	QUERY_PARAM,
 	THUNK_ERROR_CODES,
-	THUNK_ERROR_TYPES
+	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

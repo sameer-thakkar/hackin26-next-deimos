@@ -881,6 +881,22 @@ export const getCumulativeOriginalPrice = (
 	return null;
 };
 
+export const isCalendarDataForToursAvailable = (
+	pricing:
+		| {
+				tourIds: Array<string>;
+				sortedInventoryDatesByTour: Record<string, Array<any>>;
+		  }
+		| any,
+) => {
+	if (!pricing) return false;
+
+	const { tourIds, sortedInventoryDatesByTour } = pricing;
+	return tourIds.some(
+		(tid: number) => sortedInventoryDatesByTour?.[tid]?.length > 0,
+	);
+};
+
 export const formPricingRequest = ({
 	id,
 	product,

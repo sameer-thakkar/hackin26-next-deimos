@@ -44,6 +44,7 @@ import {
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
 import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
+import { isCalendarDataForToursAvailable } from 'Utils/pricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -247,8 +248,9 @@ const ComboSelectScreen = ({
 	}
 
 	// early return if tour details section is not ready.
-	if (!pricing?.sortedInventoryDatesByTour?.[tourIds?.[0]]?.length)
-		return <BrandLoader isLoading />;
+	const isCalendarDataReady = isCalendarDataForToursAvailable(pricing);
+
+	if (!isCalendarDataReady) return <BrandLoader isLoading />;
 
 	let totalPayable;
 	if (breakup) {

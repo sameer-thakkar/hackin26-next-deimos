@@ -57,7 +57,8 @@ const TourDateListWrapper = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => ({
-	inventoryData: getCalendarInventories(state, ownProps.id, ownProps.tourId),
+	inventoryData:
+		getCalendarInventories(state, ownProps.id, ownProps.tourId) || {},
 });
 
 export default connect(mapStateToProps)(TourDateListWrapper);

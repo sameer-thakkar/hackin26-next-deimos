@@ -1118,6 +1118,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			setCookie(ctx, COOKIE.CURRENT_CHANNEL, headerChannel, {
 				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
 				path: '/',
+				domain: getNakedDomain(host),
 			});
 			cookieChannel = headerChannel;
 		}

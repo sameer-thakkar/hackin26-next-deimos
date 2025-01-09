@@ -509,6 +509,9 @@ export const changePageQuery = (
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
 	);
+	const hasComboQueryParams = Object.keys(currentQuery || {}).some(key =>
+		/(tour|time|date|pax)\./gi.test(key),
+	);
 	const date = read('dateQuery');
 	const time = read('timeQuery');
 	// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
@@ -516,8 +519,8 @@ export const changePageQuery = (
 		{
 			...currentQuery,
 			...query,
-			...(isNonBookingFlow && date && { date }),
-			...(isNonBookingFlow && time && { time }),
+			...(isNonBookingFlow && !hasComboQueryParams && date && { date }),
+			...(isNonBookingFlow && !hasComboQueryParams && time && { time }),
 		},
 		refreshPage,
 	);
