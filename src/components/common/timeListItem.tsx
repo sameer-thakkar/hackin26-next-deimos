@@ -61,6 +61,7 @@ const TimeListWrapper = styled.div<{
 	$showScarcityBoostersTimeListItem?: boolean;
 	$showTimeslotLevelBooster?: boolean;
 	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
+	$usingScarcityBoosters?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -423,12 +424,12 @@ const TimeListWrapper = styled.div<{
 		border-radius: 0.375rem;
 	}
 
-	${({ $isScarcityBoosterWithSingleTimeSlotMode }) =>
+	${({ $isScarcityBoosterWithSingleTimeSlotMode, $usingScarcityBoosters }) =>
 		$isScarcityBoosterWithSingleTimeSlotMode &&
 		`
 
 		&.single-time-slot-mode {
-			padding: 1.5rem 1.5rem 0.75rem;
+			padding: ${$usingScarcityBoosters ? '1.5rem 1.5rem 0.75rem' : '0.75rem 1.5rem'};
 			background-color: ${colors.WHITE};
 			border: solid 1px ${colors.GREY_DS.G6};
 			position: relative;
@@ -877,6 +878,7 @@ const TimeListItem = ({
 				showTimeslotLevelLikelyToSelloutBooster ||
 				shouldShowTicketsRemainingBooster
 			}
+			$usingScarcityBoosters={usingScarcityBoosters}
 			$isScarcityBoosterWithSingleTimeSlotMode={
 				isScarcityBoosterWithSingleTimeSlotMode
 			}
