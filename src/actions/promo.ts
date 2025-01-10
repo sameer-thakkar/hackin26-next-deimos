@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import { TPromotionTypes } from 'Reducers/promo';
+import type { TPromotionTypes } from 'Reducers/promo';
 
 export const setPromoDetails = (
 	promoDetails: Partial<Record<TPromotionTypes, any>>,

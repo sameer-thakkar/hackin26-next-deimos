@@ -1,14 +1,6 @@
-import {
-	getChannel,
-	getEncodedTTDPromoDetails,
-	getUserCountryCode,
-} from 'Utils/stateUtils';
+import { getChannel, getUserCountryCode } from 'Utils/stateUtils';
 
-import {
-	ACTIVE_LANGUAGE_CODES,
-	CUSTOM_HEADER,
-	HEADER,
-} from 'Constants/constants';
+import { ACTIVE_LANGUAGE_CODES, CUSTOM_HEADER } from 'Constants/constants';
 
 import { hasValidCurrencyCode, hasValidLanguageCode } from './bookingFlowUtils';
 import { isServer } from './envUtils';
@@ -89,14 +81,10 @@ export const getBaseRequestOptions = (
 ) => {
 	const headers = new Headers(baseOptions?.headers || {});
 
-	const ttdPromoDetails = getEncodedTTDPromoDetails(state);
 	const country = getUserCountryCode(state);
 	if (country) headers.set(CUSTOM_HEADER.FORWARDED_COUNTRY_CODE, country);
 
 	const channel = getChannel(state);
-	if (ttdPromoDetails?.length) {
-		headers.set(CUSTOM_HEADER.PROMO_DETAILS, ttdPromoDetails);
-	}
 	if (channel) {
 		headers.set(CUSTOM_HEADER.CHANNEL, channel);
 	}
