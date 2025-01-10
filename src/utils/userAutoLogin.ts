@@ -1,4 +1,4 @@
-import { Dispatch } from 'react';
+import type { Dispatch } from 'react';
 import { destroyCookie, setCookie } from 'nookies';
 
 import { receiveUserDetails } from 'Actions/user';
@@ -60,25 +60,25 @@ const setUserCookie = (response: any) => {
 	setCookie(null, COOKIE.HEADOUT_ACCESS_TOKEN, accessToken, {
 		domain: `.${window?.location?.hostname?.replace('www.', '')}`,
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});
 	setCookie(null, COOKIE.IS_SIGNED_IN, 'true', {
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});
 	setCookie(null, COOKIE.USER_PROFILE_TYPE, 'CUSTOMER', {
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});
 	setCookie(null, COOKIE.LOGIN_SUCCESS_TRACKER, 'true', {
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});

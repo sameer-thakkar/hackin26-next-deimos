@@ -168,7 +168,7 @@ export const signOut = ({ userProfileType }: { userProfileType: string }) => {
 			}
 			cookies.set({}, COOKIE.USER_PROFILE_TYPE, '', {
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			});

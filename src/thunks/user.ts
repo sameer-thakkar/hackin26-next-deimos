@@ -44,7 +44,7 @@ const setUserProfileTypeCookie = ({ userProfileType, context = {} }: any) => {
 			UserProfileTypes.DISTRIBUTION_PARTNER,
 			{
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			},
@@ -56,7 +56,7 @@ const setUserProfileTypeCookie = ({ userProfileType, context = {} }: any) => {
 			UserProfileTypes.CUSTOMER,
 			{
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			},
@@ -68,7 +68,7 @@ const setUserProfileTypeCookie = ({ userProfileType, context = {} }: any) => {
 const setIsSignedInCookie = ({ isSignedIn, context = {} }) => {
 	Cookies.set(context, COOKIE.IS_SIGNED_IN, isSignedIn, {
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});
@@ -255,13 +255,13 @@ export const signOut = () => (dispatch: any, getState: any) => {
 			}
 			Cookies.set({}, COOKIE.USER_PROFILE_TYPE, '', {
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			});
 			Cookies.set({}, COOKIE.IS_SIGNED_IN, '', {
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			});

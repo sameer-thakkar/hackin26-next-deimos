@@ -11,7 +11,7 @@ export const setIsSignedInCookie = ({
 }) => {
 	cookies.set(context, COOKIE.IS_SIGNED_IN, String(isSignedIn), {
 		httpOnly: false,
-		maxAge: 1 * TIME.SECONDS_IN_YEARS,
+		maxAge: 1 * TIME.SECONDS_IN_MONTH,
 		path: '/',
 		secure: true,
 	});
@@ -31,7 +31,7 @@ export const setUserProfileTypeCookie = ({
 			UserProfileTypes.DISTRIBUTION_PARTNER,
 			{
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			},
@@ -43,7 +43,7 @@ export const setUserProfileTypeCookie = ({
 			UserProfileTypes.CUSTOMER,
 			{
 				httpOnly: false,
-				maxAge: 1 * TIME.SECONDS_IN_YEARS,
+				maxAge: 1 * TIME.SECONDS_IN_MONTH,
 				path: '/',
 				secure: true,
 			},
