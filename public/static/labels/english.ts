@@ -1456,7 +1456,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	PARTNERS_SECTION_HEADING: 'We have the best partners',
-	CANCELLATION_POLICY_HEADING: 'Cancellation policy',
+	CANCELLATION_POLICY_HEADING: 'cancellation policy',
 
 	CANCELLATION_POLICY: {
 		NON_CANCELLABLE_NON_RESCHEDULABLE:
