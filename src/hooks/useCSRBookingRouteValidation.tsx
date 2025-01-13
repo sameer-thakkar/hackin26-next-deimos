@@ -147,7 +147,11 @@ const useCSRBookingRouteValidation = (props: {
 	const shouldUseCSRValidation = experimentVariant === VARIANTS.TREATMENT;
 
 	useEffect(() => {
-		if (experimentVariant && !(window as any)['__csrTracked']) {
+		if (
+			shouldUseCSRValidation &&
+			experimentVariant &&
+			!(window as any)['__csrTracked']
+		) {
 			trackEvent({
 				eventName: 'Experiment Viewed',
 				'Experiment Name': EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
@@ -155,7 +159,7 @@ const useCSRBookingRouteValidation = (props: {
 			});
 			(window as any)['__csrTracked'] = true;
 		}
-	}, [experimentVariant]);
+	}, [experimentVariant, shouldUseCSRValidation]);
 
 	const isCheckoutPage = asPath.includes('/checkout');
 	const deviceType = PlatformUtils.isDesktop()
