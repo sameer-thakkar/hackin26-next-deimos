@@ -286,7 +286,7 @@ const useCSRBookingRouteValidation = (props: {
 			dispatch(fetchCalendarInventories({ id: tgid }));
 		}
 		dispatch(fetchPricingForRange(pricingRequest));
-	}, []);
+	}, [isCSRRouteValidaitonEnabled]);
 
 	const validateNonComboSelections = useCallback(() => {
 		const isDateValid = hasValidDate(tourMinInventoryData, dateFromUrl);

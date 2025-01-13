@@ -8,7 +8,7 @@ import UniqueId from 'Utils/uniqueId';
 import { getQueryObject } from 'Utils/urlUtils';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 
 const tagExperimentForSentry = (experiment: any, variant: string) => {
 	const [experimentTreatment, experimentControl] = experiment.bucketWeight;
@@ -61,6 +61,12 @@ export const getABTestingVariantBySandboxId = (
 	additionalEventProps: any = {},
 ) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_NAME as keyof typeof EXPERIMENTS];
+
+	if (
+		EXPERIMENT_NAME === EXPERIMENT_NAMES.BOOKING_FLOW_CSR &&
+		sandboxId === 'testing'
+	)
+		return VARIANTS.TREATMENT;
 
 	const experimentOverride =
 		typeof window !== 'undefined'
