@@ -1,6 +1,5 @@
 import type { RootStateOrAny } from 'react-redux';
 
-import { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 import { notify } from 'Components/common/notify';
 
 import {
@@ -218,6 +217,15 @@ export const fetchSeatmapBreakup =
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				log(err);
 				dispatch(decrementAPICount());
+				sendCoralogixLog({
+					title: 'Seatmap breakup API failure',
+					severity: 'WARNING',
+					metaData: {
+						error: err,
+						request,
+					},
+				});
+
 				if (shouldShowErrorToast) {
 					notify.showNetworkError(err);
 				}
