@@ -2043,7 +2043,7 @@ export const getCityParamForProductUrl = ({
 		: null;
 };
 
-export const shouldExcludeSnowAnimation = (primaryCollectionId?: number) => {
+export const shouldExcludeHolidayTheming = (primaryCollectionId?: number) => {
 	return primaryCollectionId
 		? SENSITIVE_COLLECTION_IDS.includes(primaryCollectionId)
 		: false;

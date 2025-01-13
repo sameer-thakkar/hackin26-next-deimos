@@ -2,8 +2,6 @@ import { defineConfig } from '@pandacss/dev';
 
 import Preset from '@headout/eevee/tokens';
 
-import { snowflakeKeyframes } from 'Components/common/snowAnimation/styles';
-
 import { globalStyles, keyframeTokens } from 'Static/globalStyles';
 
 export default defineConfig({
@@ -27,7 +25,6 @@ export default defineConfig({
 		extend: {
 			keyframes: {
 				...keyframeTokens,
-				...snowflakeKeyframes,
 				overflowAnimation: {
 					'0%': { overflow: 'hidden' },
 					'100%': { overflow: 'visible' },

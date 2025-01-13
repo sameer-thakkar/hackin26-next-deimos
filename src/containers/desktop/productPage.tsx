@@ -1011,7 +1011,6 @@ class ProductPageElements extends ProductPageBase {
 									onGalleryChange={
 										this.trackImageGalleryTypeChange
 									}
-									primaryCollectionId={primaryCollectionId}
 								/>
 
 								<SingleMediaBanner
