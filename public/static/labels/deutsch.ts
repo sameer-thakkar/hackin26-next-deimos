@@ -1376,7 +1376,7 @@ export const DE = {
 		NON_CONTINUOUS_SELECTED:
 			'Bitte benachbarte Plätze auswählen, um mit der Buchung fortzufahren.',
 		INVALID_QUANTITY_SELECTED:
-			'Die ausgewählten Plätze können derzeit nicht gebucht werden. Bitte andere Plätze auswählen.',
+			'Für diese Show können mindestens {0} und höchstens {1} Sitzplätze gewählt werden.',
 	},
 
 	PRICE_MARKUP: {

@@ -124,7 +124,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			isSeatSelectionPanelClosing,
 		} = this.state || {};
 		// @ts-expect-error TS(2339)
-		const { isFetching, isSelectedSeatsValid } =
+		const { isFetching, isSelectedSeatsValid, minSeats, maxSeats } =
 			selectedSeatsValidationDetails;
 
 		if (
@@ -178,10 +178,18 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						nextButtonClicked: false,
 					},
 					() => {
-						const errorMessage =
+						const errorMessageTemplate =
 							strings.SEATMAP_SEATS_SELECTION[
 								unvalidityReason ?? 'ERROR_MESSAGE'
 							];
+						const errorMessage =
+							unvalidityReason == 'INVALID_QUANTITY_SELECTED'
+								? strings.formatString(
+										errorMessageTemplate,
+										minSeats,
+										maxSeats,
+								  )
+								: errorMessageTemplate;
 						trackEvent({
 							eventName: 'Error Viewed',
 							'Error Message': errorMessage,

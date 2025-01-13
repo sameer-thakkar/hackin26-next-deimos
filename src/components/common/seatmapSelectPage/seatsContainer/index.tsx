@@ -3,7 +3,7 @@ import { useRef, useState } from 'react';
 import Conditional from 'Components/common/conditional';
 import SeatmapSeatDetails from 'Components/common/seatmapSelectPage/seatDetails';
 import SeatmapErrorMessage from 'Components/common/seatmapSelectPage/seatErrorMessage';
-import { seatmapSeatsContainerProps } from 'Components/common/seatmapSelectPage/seatsContainer/interface';
+import type { seatmapSeatsContainerProps } from 'Components/common/seatmapSelectPage/seatsContainer/interface';
 import {
 	SeatsWrapper,
 	SelectedSeatsHeading,
@@ -39,12 +39,9 @@ const SeatmapSeatsContainer = ({
 	const [undo, setUndo] = useState(false);
 	const [clear, setCleared] = useState(false);
 	const [undoSeat, setUndoSeat] = useState<undefined | number>();
-
 	const errorSeat = Object.keys(invalidBookableFromSelectedSeats ?? {})?.[0];
 	const { unvalidityReason } =
 		invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
-	const errorMessage =
-		strings.SEATMAP_SEATS_SELECTION[unvalidityReason ?? 'ERROR_MESSAGE'];
 	const showError = !undo && unvalidityReason;
 
 	const setSavedSeats = (seats?: any) => {
@@ -187,7 +184,7 @@ const SeatmapSeatsContainer = ({
 				<UndoSeatDeletion onClick={undoSeatRemoval} />
 			</Conditional>
 			<Conditional if={showError}>
-				<SeatmapErrorMessage content={errorMessage} />
+				<SeatmapErrorMessage />
 			</Conditional>
 		</SelectedSeatsWrapper>
 	);

@@ -917,6 +917,8 @@ export const PL = {
 			'Obok wybranych przez Ciebie miejsc pozostaje pojedyncze wolne miejsce. Wybierz inne miejsca.',
 		ALL_SEATS_AT_TABLE_NOT_SELECTED:
 			'Musisz zarezerwować wszystkie miejsca przy stole.',
+		INVALID_QUANTITY_SELECTED:
+			'Minimalna liczba miejsc, które możesz wybrać na ten spektakl, to {0}, a maksymalna {1}.',
 		ERROR_MESSAGE: 'Ten wybór jest niedostępny. Wybierz inne',
 	},
 

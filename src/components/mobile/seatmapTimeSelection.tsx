@@ -220,17 +220,25 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				!toastMessageShown
 			) {
 				// @ts-expect-error TS(2339): Property 'invalidBookableFromSelectedSeats' does not exist on typ... Remove this comment to see the full error message
-				const { invalidBookableFromSelectedSeats } =
+				const { invalidBookableFromSelectedSeats, minSeats, maxSeats } =
 					selectedSeatsValidationDetails;
 				const errorSeat = Object.keys(
 					invalidBookableFromSelectedSeats ?? {},
 				)[0];
 				const { unvalidityReason } =
 					invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
-				const errorMessage =
+				const errorMessageTemplate =
 					strings.SEATMAP_SEATS_SELECTION[
 						unvalidityReason ?? 'ERROR_MESSAGE'
 					];
+				const errorMessage =
+					unvalidityReason == 'INVALID_QUANTITY_SELECTED'
+						? strings.formatString(
+								errorMessageTemplate,
+								minSeats,
+								maxSeats,
+						  )
+						: errorMessageTemplate;
 
 				this.setState(
 					{
@@ -443,10 +451,6 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 		)?.[0];
 		const { unvalidityReason } =
 			modifiedInvalidBookableFromSelectedSeats?.[errorSeat] ?? {};
-		const errorMessage =
-			strings.SEATMAP_SEATS_SELECTION[
-				unvalidityReason ?? 'ERROR_MESSAGE'
-			];
 		return (
 			<SelectionPageWrapper hasPromotionBanner={hasPromotionBanner}>
 				{!seatmapLoaded ? (
@@ -493,7 +497,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				</Conditional>
 				{/* @ts-expect-error this state is in extended classes state */}
 				<Conditional if={!this.state.showUndo && unvalidityReason}>
-					<SeatmapErrorMessage isOnSeatmap content={errorMessage} />
+					<SeatmapErrorMessage isOnSeatmap />
 				</Conditional>
 				{!isSeatCleared && seatmapLoaded && seats?.length !== 0 && (
 					<SeatmapSeatsColumn

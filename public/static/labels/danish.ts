@@ -1026,7 +1026,7 @@ export const DA = {
 		NON_CONTINUOUS_SELECTED:
 			'Vælg venligst pladser ved siden af hinanden for at fortsætte med bookingen.',
 		INVALID_QUANTITY_SELECTED:
-			'De valgte pladser kan ikke bookes i øjeblikket. Vælg venligst pladserne igen.',
+			'Du kan kun vælge mindst {0} og maksimalt {1} pladser til denne forestilling.',
 		ERROR_MESSAGE:
 			'Dette valg er ikke muligt. Vælg venligst en anden mulighed.',
 	},

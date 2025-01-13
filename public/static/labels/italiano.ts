@@ -1456,7 +1456,7 @@ export const IT = {
 		NON_CONTINUOUS_SELECTED:
 			'Per procedere con la prenotazione, seleziona posti adiacenti.',
 		INVALID_QUANTITY_SELECTED:
-			'I posti scelti non sono disponibili al momento. Selezionane altri.',
+			'Puoi selezionare solo un minimo di {0} e un massimo di {1} posti per questo spettacolo.',
 	},
 
 	PRICE_MARKUP: {

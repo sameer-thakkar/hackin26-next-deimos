@@ -1029,7 +1029,7 @@ export const TR = {
 		NON_CONTINUOUS_SELECTED:
 			'Rezervasyona devam etmek için lütfen bitişik koltukları seçin.',
 		INVALID_QUANTITY_SELECTED:
-			'Seçilen koltuklar için şu anda rezervasyon yapılamamaktadır. Lütfen koltukları yeniden seçin.',
+			'Bu gösteri için minimum {0} ve maksimum {1} adet koltuk seçebilirsiniz.',
 		ERROR_MESSAGE:
 			'Bu seçim kullanılamamaktadır. Lütfen başka bir seçim yapın.',
 	},

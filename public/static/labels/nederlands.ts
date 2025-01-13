@@ -1079,7 +1079,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		NON_CONTINUOUS_SELECTED:
 			'Selecteer aangrenzende zitplaatsen om door te gaan met boeken.',
 		INVALID_QUANTITY_SELECTED:
-			'De gekozen plaatsen kunnen momenteel niet worden geboekt. Kies een andere combinatie van stoelen.',
+			'Voor deze show kunnen minimaal {0} en maximaal {1} zitplaatsen worden geselecteerd.',
 	},
 
 	PRICE_MARKUP: {

@@ -1015,7 +1015,7 @@ export const NO = {
 		NON_CONTINUOUS_SELECTED:
 			'Velg seter ved siden av hverandre for å fortsette med bestillingen.',
 		INVALID_QUANTITY_SELECTED:
-			'De valgte setene kan ikke bestilles for øyeblikket. Velg setene på nytt.',
+			'Du må velge minst {0} og ikke mer enn {1} seter for denne forestillingen.',
 		ERROR_MESSAGE:
 			'Dette valget er ikke tilgjengelig. Vennligst velg et annet.',
 	},

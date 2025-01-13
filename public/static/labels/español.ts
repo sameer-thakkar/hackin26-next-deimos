@@ -1458,7 +1458,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Estos asientos no están disponibles. Elige otros asientos.',
 		UNAVAILABLE: 'Estos asientos ya no está disponibles.',
 		INVALID_QUANTITY_SELECTED:
-			'Los asientos elegidos no están disponibles en este momento. Selecciona otros asientos.',
+			'Solo puedes seleccionar un mínimo de {0} y un máximo de {1} asientos para este espectáculo.',
 		NON_CONTINUOUS_SELECTED:
 			'Selecciona asientos contiguos para proceder con la reserva.',
 	},

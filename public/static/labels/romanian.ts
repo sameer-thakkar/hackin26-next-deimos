@@ -1037,7 +1037,7 @@ export const RO = {
 		NON_CONTINUOUS_SELECTED:
 			'Vă rugăm să selectați locurile adiacente pentru a continua rezervarea.',
 		INVALID_QUANTITY_SELECTED:
-			'Locurile alese nu sunt disponibile pentru rezervare în acest moment. Vă rugăm să selectați din nou locurile.',
+			'Puteți selecta un număr minim de {0} locuri și un număr maxim de {1} locuri pentru acest spectacol.',
 		ERROR_MESSAGE:
 			'Această selecție nu este disponibilă. Vă rog să alegeți alta.',
 	},

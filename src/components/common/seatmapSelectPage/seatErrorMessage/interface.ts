@@ -1,4 +1,4 @@
 export interface SeatmapErrorMessageProps {
-	content: string;
+	content?: string;
 	isOnSeatmap?: boolean;
 }

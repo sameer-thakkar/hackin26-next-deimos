@@ -353,7 +353,7 @@ export const getSeatSelectionInfo = (seatsSelected: any) => {
 };
 
 export const getSeatSelectionValidationData = (validationData: any) => {
-	const { invalidBookableList } = validationData;
+	const { invalidBookableList, minSeats, maxSeats } = validationData;
 	const invalidSeatReasonMap = {};
 	invalidBookableList.forEach((invalidSeatData: any) => {
 		const bookableIds = invalidSeatData.invalidBookableIds;
@@ -376,6 +376,8 @@ export const getSeatSelectionValidationData = (validationData: any) => {
 	});
 	return {
 		seatsSelectionValidationInfo: invalidSeatReasonMap,
+		minSeats,
+		maxSeats,
 		isSelectedSeatsValid: invalidBookableList.length === 0,
 	};
 };

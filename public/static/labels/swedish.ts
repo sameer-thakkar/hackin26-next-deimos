@@ -1028,7 +1028,7 @@ export const SV = {
 		NON_CONTINUOUS_SELECTED:
 			'Välj intilliggande platser för att fortsätta med bokningen.',
 		INVALID_QUANTITY_SELECTED:
-			'De valda platserna kan inte bokas för tillfället. Välj andra platser.',
+			'Du kan endast välja minst {0} och som mest {1} platser till den här föreställningen.',
 		ERROR_MESSAGE: 'Detta val är tyvärr inte tillgängligt. Välj en annan.',
 	},
 

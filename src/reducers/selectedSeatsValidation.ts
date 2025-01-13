@@ -23,8 +23,12 @@ export const selectedSeatsValidationDetails = (
 		}
 		case ActionTypes.RECEIVE_VALIDATED_SEAT_SELECTION: {
 			const { validationData } = action;
-			const { seatsSelectionValidationInfo, isSelectedSeatsValid } =
-				getSeatSelectionValidationData(validationData);
+			const {
+				seatsSelectionValidationInfo,
+				isSelectedSeatsValid,
+				minSeats,
+				maxSeats,
+			} = getSeatSelectionValidationData(validationData);
 			return {
 				...state,
 				isFetching: false,
@@ -32,6 +36,8 @@ export const selectedSeatsValidationDetails = (
 				modifiedInvalidBookableFromSelectedSeats:
 					seatsSelectionValidationInfo,
 				isSelectedSeatsValid: isSelectedSeatsValid,
+				minSeats: minSeats,
+				maxSeats: maxSeats,
 			};
 		}
 		case ActionTypes.DELETE_INVALID_SELECTED_SEATS: {

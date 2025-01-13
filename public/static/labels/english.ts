@@ -1099,7 +1099,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		NON_CONTINUOUS_SELECTED:
 			'Please select adjacent seats to proceed with the booking.',
 		INVALID_QUANTITY_SELECTED:
-			'Seats chosen are not available for booking at the moment. Please reselect the seats.',
+			'You can only select a minimum of {0} and a maximum of {1} seats for this show',
 		ERROR_MESSAGE:
 			'This selection is not available. Please pick another one.',
 	},

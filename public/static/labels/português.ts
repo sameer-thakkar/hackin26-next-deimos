@@ -1423,9 +1423,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		ALL_SEATS_AT_TABLE_NOT_SELECTED:
 			'É importante notar que você precisa comprar todos os assentos da mesa.',
 		INVALID_QUANTITY_SELECTED:
-			'Os assentos escolhidos não estão disponíveis no momento. Selecione outros assentos.',
+			'Só é possível selecionar no mínimo {0} e no máximo {1} assentos para esse espetáculo',
 		ERROR_MESSAGE: 'Esta seleção não está disponível. Selecione outros.',
-
 		NON_CONTINUOUS_SELECTED:
 			'Selecione assentos adjacentes para prosseguir com a reserva.',
 	},

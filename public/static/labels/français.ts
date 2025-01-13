@@ -1465,7 +1465,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		NON_CONTINUOUS_SELECTED:
 			'Veuillez sélectionner des sièges côte à côte pour poursuivre la réservation.',
 		INVALID_QUANTITY_SELECTED:
-			"Les sièges choisis ne peuvent pas être réservés pour le moment. Veuillez sélectionner d'autres sièges.",
+			"Vous ne pouvez sélectionner qu'un minimum de {0} et un maximum de {1} sièges pour ce spectacle.",
 	},
 
 	PRICE_MARKUP: {
