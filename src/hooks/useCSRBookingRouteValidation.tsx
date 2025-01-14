@@ -142,24 +142,10 @@ const useCSRBookingRouteValidation = (props: {
 	const comboConfigDataRef = useRef(comboConfigInitialValue);
 	const experimentVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
+		noTrack: true,
 	});
 
 	const shouldUseCSRValidation = experimentVariant === VARIANTS.TREATMENT;
-
-	useEffect(() => {
-		if (
-			shouldUseCSRValidation &&
-			experimentVariant &&
-			!(window as any)['__csrTracked']
-		) {
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				'Experiment Name': EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
-				'Experiment Variant': experimentVariant,
-			});
-			(window as any)['__csrTracked'] = true;
-		}
-	}, [experimentVariant, shouldUseCSRValidation]);
 
 	const isCheckoutPage = asPath.includes('/checkout');
 	const deviceType = PlatformUtils.isDesktop()
@@ -227,6 +213,21 @@ const useCSRBookingRouteValidation = (props: {
 	const isCSRRouteValidaitonEnabled =
 		shouldUseCSRValidation && checkIfProductEnabledForCSRFlow(product);
 	const isPricingReady = pricing?.availabilities?.length;
+
+	useEffect(() => {
+		if (
+			isCSRRouteValidaitonEnabled &&
+			experimentVariant &&
+			!(window as any)['__csrTracked']
+		) {
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				'Experiment Name': EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
+				'Experiment Variant': experimentVariant,
+			});
+			(window as any)['__csrTracked'] = true;
+		}
+	}, [experimentVariant, isCSRRouteValidaitonEnabled]);
 
 	useEffect(() => {
 		const isMultiVariantComboProduct =
