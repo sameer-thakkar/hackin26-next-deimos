@@ -1972,4 +1972,8 @@ export const RU = {
 		SUB_HEADING_REMAINING:
 			'Введите имена каждого гостя для  беспрепятственного входа.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Настоящие отзывы о настоящих путешествиях. Нам доверяют по всему миру.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Настоящие отзывы, которым доверяют путешественники',
 };

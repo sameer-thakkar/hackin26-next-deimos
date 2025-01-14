@@ -3,11 +3,8 @@ import { css } from '@headout/pixie/css';
 export const trustpilotWidgetContainerStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
-	gap: 'space.4',
-
-	'@media only screen and (min-width: 768px)': {
-		gap: 0,
-	},
+	gap: 'space.2',
+	width: '100%',
 });
 
 export const trustpilotWidgetContentStyles = css({
@@ -16,6 +13,6 @@ export const trustpilotWidgetContentStyles = css({
 
 	'@media only screen and (min-width: 768px)': {
 		marginTop: '[0.5rem]',
-		width: '250px',
+		width: '[15.625rem]',
 	},
 });

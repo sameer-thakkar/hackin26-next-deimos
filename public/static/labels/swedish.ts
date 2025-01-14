@@ -2091,4 +2091,8 @@ export const SV = {
 		SUB_HEADING_REMAINING:
 			'Ange namnen på alla gäster för en smidig process.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Äkta recensioner, verkliga upplevelser, från äventyrare världen över.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Äkta recensioner från äventyrare världen över.',
 };

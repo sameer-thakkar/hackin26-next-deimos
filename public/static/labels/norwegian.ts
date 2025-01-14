@@ -2075,4 +2075,7 @@ export const NO = {
 		SUB_HEADING_REMAINING:
 			'Legg til navnene til alle gjestene for enkel adgang.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Ekte anmeldelser av ekte opplevelser. Brukt av eventyrere verden over.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Anmeldelser fra eventyrere verden over.',
 };

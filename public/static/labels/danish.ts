@@ -2105,4 +2105,8 @@ export const DA = {
 		SUB_HEADING_REMAINING:
 			'Tilføj hver enkelt gæsts oplysninger for at gøre adgangsprocessen nemmere.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Rigtige anmeldelser af rigtige oplevelser. Til opdagelsesrejsende.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Rigtige anmeldelser til opdagelsesrejsende.',
 };

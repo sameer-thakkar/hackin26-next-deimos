@@ -2096,4 +2096,8 @@ export const TR = {
 		SUB_HEADING_REMAINING:
 			'Sorunsuz erişim için her ziyaretçinin adını ekleyiniz.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Gerçek deneyimlere dayanan değerlendirmeler. Tüm gezginler güvenir.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Tüm Gezginlerin Güvendiği Gerçek Değerlendirmeler.',
 };

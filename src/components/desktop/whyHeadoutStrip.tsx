@@ -193,6 +193,13 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
 			</LH2>
 			<div className='content'>
+				<div className='trustpilot-container'>
+					<TrustpilotWidget
+						height='115px'
+						lang={lang}
+						isDesktop={isDesktop}
+					/>
+				</div>
 				{getWhyBlock(
 					'happy-customers',
 					strings.formatString(
@@ -201,13 +208,6 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 					),
 					strings.GWHS_ITEMS_MOBILE[0].description,
 				)}
-				<div className='trustpilot-container'>
-					<TrustpilotWidget
-						height='115px'
-						lang={lang}
-						isDesktop={isDesktop}
-					/>
-				</div>
 
 				{getWhyBlock(
 					'feature-media',

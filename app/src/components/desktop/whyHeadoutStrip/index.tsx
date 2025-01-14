@@ -137,14 +137,6 @@ const WhyHeadoutStrip = async ({ languageParam }: TProps) => {
 				className={content}
 				data-qa-marker={'why-headout-strip-content'}
 			>
-				{getWhyBlock(
-					'happy-customers',
-					formatString(
-						dictionary.GWHS_ITEMS_DESKTOP[0].title,
-						totalServed,
-					),
-					dictionary.GWHS_ITEMS_MOBILE[0].description,
-				)}
 				<div className={trustpilotContainer}>
 					<TrustpilotWidget
 						height='115px'
@@ -153,6 +145,14 @@ const WhyHeadoutStrip = async ({ languageParam }: TProps) => {
 						subText={dictionary.TRUSTPILOT_WIDGET_CAPTION_DESKTOP}
 					/>
 				</div>
+				{getWhyBlock(
+					'happy-customers',
+					formatString(
+						dictionary.GWHS_ITEMS_DESKTOP[0].title,
+						totalServed,
+					),
+					dictionary.GWHS_ITEMS_MOBILE[0].description,
+				)}
 				{getWhyBlock(
 					'feature-media',
 					dictionary.GWHS_ITEMS_DESKTOP[2].title,

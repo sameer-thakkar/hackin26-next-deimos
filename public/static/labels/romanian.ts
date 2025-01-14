@@ -2127,4 +2127,8 @@ export const RO = {
 		SUB_HEADING_REMAINING:
 			'Adăugați numele fiecărui oaspete pentru a asigura accesul fără probleme.',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Recenzii reale și autentice. Apreciate de exploratori de peste tot.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Recenzii reale, apreciate de exploratori.',
 };
