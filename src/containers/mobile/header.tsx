@@ -43,7 +43,6 @@ import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
 	getSourceFromUrl,
-	isCollectionUrl,
 	isExperiencePageUrl,
 } from 'Utils/urlUtils';
 
