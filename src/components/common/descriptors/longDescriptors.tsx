@@ -382,21 +382,15 @@ const LongDescriptors = ({
 			);
 
 			if (operatingHoursInfo.length > 1) {
-				const hasUnavailableSchedule = operatingHoursInfo.some(
-					({ label }) => label === strings.CLOSED,
-				);
-
-				if (!hasUnavailableSchedule) {
-					setOperatingHoursTableInfo({
-						isCombo: true,
-						daySchedules: operatingHoursInfo.map(
-							({ poiName, operatingDaySchedules }) => ({
-								poiName,
-								operatingDaySchedules,
-							}),
-						),
-					});
-				}
+				setOperatingHoursTableInfo({
+					isCombo: true,
+					daySchedules: operatingHoursInfo
+						.filter(info => info?.operatingDaySchedules?.length > 1)
+						.map(({ poiName, operatingDaySchedules }) => ({
+							poiName,
+							operatingDaySchedules,
+						})),
+				});
 			} else {
 				const { operatingDaySchedules } = operatingHoursInfo[0];
 
