@@ -22,6 +22,11 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 		.core-text-header {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		}
+
+		@media (max-width: 768px) {
+			padding-left: 1.5rem;
+			padding-right: 1.5rem;
+		}
 	}
 
 	${LongformWrapper} {

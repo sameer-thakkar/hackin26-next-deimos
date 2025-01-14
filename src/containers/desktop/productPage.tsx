@@ -1501,7 +1501,7 @@ class ProductPageElements extends ProductPageBase {
 							cityCode={cityCode}
 							lang={lang}
 							primaryCategory={primaryCategoryId}
-							isOnExperiencePage
+							showStarredCategories
 						/>
 					</Conditional>
 					<FeedSectionContainer>

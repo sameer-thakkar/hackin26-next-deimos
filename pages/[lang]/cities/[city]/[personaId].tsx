@@ -17,6 +17,7 @@ import Heading from 'Components/common/heading';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
+import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 
@@ -49,6 +50,11 @@ const PersonaPageWrapper = styled.div`
 	@media (max-width: 768px) {
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		}
+
+		${ThingsToDoSectionWrapper} {
+			padding-left: 1.5rem;
+			padding-right: 1.5rem;
 		}
 	}
 `;
@@ -189,6 +195,7 @@ const PersonaPage = ({
 					PERSONA_PAGE.BROWSE_BY_THEMES,
 					4,
 				)}
+				showStarredCategories
 				isMobile={!isDesktop}
 			/>
 			<PersonaPageComponentsWrapper>

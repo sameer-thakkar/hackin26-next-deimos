@@ -1,4 +1,4 @@
-import { TStarredCategoryOrSubCategory } from 'ReduxTypes/categories';
+import type { TStarredCategoryOrSubCategory } from 'ReduxTypes/categories';
 
 interface IEntity {
 	id: number | string;
@@ -18,8 +18,8 @@ export interface IThingsToDoSectionProps {
 	categoriesAndSubCategoriesInfo: Array<IEntity>;
 	isMobile?: boolean;
 	starredCategoriesInfo?: Array<TStarredCategoryOrSubCategory>;
-	isOnExperiencePage?: boolean;
 	onScrollIntoView?: (ref: any) => void;
+	showStarredCategories?: boolean;
 }
 
 export interface ICategoriesAndSubCategories {

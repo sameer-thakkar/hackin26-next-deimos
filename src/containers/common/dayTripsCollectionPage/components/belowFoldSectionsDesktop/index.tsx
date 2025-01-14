@@ -294,6 +294,7 @@ const BelowFoldSectionsDesktop = (props: TDayTripsCollectionPageProps) => {
 					cityDisplayName={displayName}
 					cityCode={currentCityCode}
 					lang={lang}
+					showStarredCategories
 				/>
 			</LazyComponent>
 

@@ -295,6 +295,7 @@ const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 					lang={lang}
 					isOnCollectionPage
 					isMobile
+					showStarredCategories
 				/>
 			</LazyComponent>
 			<Conditional if={slices && !poiInfo}>

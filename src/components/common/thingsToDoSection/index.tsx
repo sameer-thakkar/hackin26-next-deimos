@@ -25,15 +25,15 @@ const ThingsToDoSection = ({
 	categoriesAndSubCategoriesInfo,
 	starredCategoriesInfo,
 	categoryId,
-	isOnExperiencePage,
 	onScrollIntoView,
 	isMobile,
+	showStarredCategories: showStarredCategoriesProp = false,
 }: IThingsToDoSectionProps) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const isOnScreen = useOnScreen({ ref });
 	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
 	const showStarredCategories = Boolean(
-		isOnExperiencePage && starredCategoriesInfo?.length,
+		showStarredCategoriesProp && starredCategoriesInfo?.length,
 	);
 
 	// Transform the data immediately instead of in useEffect
@@ -75,7 +75,7 @@ const ThingsToDoSection = ({
 	}, [filteredEntities, showStarredCategories]);
 
 	const starredCategoriesAndSubCategoriesList = useMemo(() => {
-		if (!isOnExperiencePage || !starredCategoriesInfo) return [];
+		if (!showStarredCategories || !starredCategoriesInfo) return [];
 
 		return starredCategoriesInfo
 			.map(({ id, rank }) => {
@@ -89,7 +89,7 @@ const ThingsToDoSection = ({
 			})
 			.filter(Boolean) as TStarredCategoriesAndSubCategoriesList;
 	}, [
-		isOnExperiencePage,
+		showStarredCategories,
 		starredCategoriesInfo,
 		categoriesAndSubCategoriesMap,
 	]);
@@ -132,7 +132,9 @@ const ThingsToDoSection = ({
 		return null;
 
 	return (
-		<ThingsToDoSectionWrapper $isOnExperiencePage={isOnExperiencePage}>
+		<ThingsToDoSectionWrapper
+			$showStarredCategories={showStarredCategories}
+		>
 			<FeedSectionHeader
 				title={strings.THINGS_TO_DO.CITY}
 				headingType={'h2'}

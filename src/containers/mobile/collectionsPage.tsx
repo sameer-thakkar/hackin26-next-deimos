@@ -1187,6 +1187,7 @@ const CollectionsPage = ({
 					lang={lang}
 					isOnCollectionPage
 					isMobile
+					showStarredCategories
 				/>
 			</LazyComponent>
 			<LazyComponent>

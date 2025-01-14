@@ -7,7 +7,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const ThingsToDoSectionWrapper = styled.div<{
-	$isOnExperiencePage?: boolean;
+	$showStarredCategories?: boolean;
 	ref?: React.MutableRefObject<any>;
 }>`
 	max-width: 75rem;
@@ -41,8 +41,8 @@ export const ThingsToDoSectionWrapper = styled.div<{
 			margin: 0 1.5rem;
 		}
 
-		${({ $isOnExperiencePage }) =>
-			$isOnExperiencePage &&
+		${({ $showStarredCategories }) =>
+			$showStarredCategories &&
 			`.feed-section-header-title {
 			margin: 0;
 		}

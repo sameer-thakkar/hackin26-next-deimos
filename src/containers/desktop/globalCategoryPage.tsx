@@ -19,9 +19,10 @@ import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
+import type {
+	getCategoriesAndSubCategoriesInfo} from 'Utils/collectionsUtils';
 import {
-	getBreadCrumbsForFilterViewPage,
-	getCategoriesAndSubCategoriesInfo,
+	getBreadCrumbsForFilterViewPage
 } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -37,9 +38,10 @@ import {
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
+import type {
+	getLocationObjectFromRouter} from 'Utils/urlUtils';
 import {
 	getFilters,
-	getLocationObjectFromRouter,
 	getPageNumberFromPageSortingParams,
 	hasUrlSortingParams,
 } from 'Utils/urlUtils';
@@ -448,6 +450,7 @@ const GlobalCategoryPageElements = ({
 						cityCode={cityCode}
 						lang={lang}
 						categoryId={Number(categoryId)}
+						showStarredCategories={cityCode !== GLOBAL_CITY_CODE}
 					/>
 				</LazyComponent>
 

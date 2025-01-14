@@ -1710,7 +1710,7 @@ class ProductPageElements extends ProductPageBase {
 									cityCode={cityCode}
 									lang={lang}
 									primaryCategory={primaryCategoryId}
-									isOnExperiencePage
+									showStarredCategories
 									isMobile
 								/>
 							</Conditional>

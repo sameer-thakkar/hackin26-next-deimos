@@ -116,6 +116,7 @@ const CityCategoryAdditionalContentSections = ({
 					cityCode={cityCode}
 					lang={lang}
 					isMobile={!isDesktop}
+					showStarredCategories
 				/>
 			</LazyComponent>
 			<Conditional if={slices}>

@@ -884,6 +884,7 @@ const CollectionsPage = ({
 						cityDisplayName={displayName}
 						cityCode={currentCityCode}
 						lang={lang}
+						showStarredCategories
 					/>
 				</LazyComponent>
 				<LazyComponent>
