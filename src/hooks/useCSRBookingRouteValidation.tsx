@@ -210,13 +210,14 @@ const useCSRBookingRouteValidation = (props: {
 	});
 	const isCombo = product?.flowType === BOOKING_FLOW_TYPE.COMBO;
 
+	const isProductEnabledForCSRFlow = checkIfProductEnabledForCSRFlow(product);
 	const isCSRRouteValidaitonEnabled =
-		shouldUseCSRValidation && checkIfProductEnabledForCSRFlow(product);
+		shouldUseCSRValidation && isProductEnabledForCSRFlow;
 	const isPricingReady = pricing?.availabilities?.length;
 
 	useEffect(() => {
 		if (
-			isCSRRouteValidaitonEnabled &&
+			isProductEnabledForCSRFlow &&
 			experimentVariant &&
 			!(window as any)['__csrTracked']
 		) {
