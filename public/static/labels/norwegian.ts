@@ -1,5 +1,6 @@
 import { NO as NO_AQUA } from '@headout/aqua/src/constants/labels/norwegian';
 
+
 export const NO = {
 	...NO_AQUA,
 	OR: 'eller',
@@ -2081,4 +2082,31 @@ export const NO = {
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Ekte anmeldelser av ekte opplevelser. Brukt av eventyrere verden over.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Anmeldelser fra eventyrere verden over.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Fleksibel avbestilling',
+		DESCRIPTOR_SUBTEXT:
+			'Få hele beløpet refundert mot et lite gebyr hvis du avbestiller {0} timer før opplevelsen starter.',
+		KNOW_MORE: 'Finn ut mer',
+		FULL_REFUND: 'Full refusjon',
+		INSTANT: 'Umiddelbar',
+		NO_QUESTIONS: 'Ingen spørsmål',
+		TNC: 'Vilkår',
+		ELIGIBILITY:
+			'Berettigelse: Planen for fleksibel avbestilling må velges og kjøpes på samme tidspunkt som selve bestillingen.',
+		CANCELLATION_DEADLINE:
+			'Avbestillingsfrist: Bestillingen kan avbestilles inntil 24 timer før opplevelsen starter.',
+		REFUND_AMOUNT:
+			'Refusjonsbeløp: Du mottar refusjon av hele bestillingsbeløpet (minus gebyret for avbestillingsbeskyttelse). ',
+		NON_TRANSFERABLE: 'Ikke overførbar: Kun gyldig for denne bestillingen.',
+		GUIDELINES:
+			'Anvisninger: Denne planen er ikke lenger gyldig hvis gjesten løser inn eller bruker deler av billetten før avbestillingen. I slike tilfeller er standard avbestillingsregler gjeldende, og det blir ikke gitt ytterligere refusjon.',
+		FLEXI_CANCEL_AT: 'Fleksibel avbestilling for kun {0}',
+		INSTANT_REFUND:
+			'Hele beløpet blir refundert umiddelbart mot et lite gebyr hvis du avbestiller {0} før opplevelsen starter.',
+		FLEXIBLE_CANCELLATION_FEE: 'Gebyr for fleksibel avbestilling',
+		TICKETS_CONFIRMED:
+			'Billettene dine er bekreftet! For å holde bestillingen trygg er billettene synlige i 24 timer før opplevelsen starter.',
+		PROTECTED_UNTIL: 'Beskyttet frem til {0}',
+	},
 };

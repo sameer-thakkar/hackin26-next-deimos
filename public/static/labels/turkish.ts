@@ -2100,4 +2100,32 @@ export const TR = {
 		'Gerçek deneyimlere dayanan değerlendirmeler. Tüm gezginler güvenir.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Tüm Gezginlerin Güvendiği Gerçek Değerlendirmeler.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Esnek iptal',
+		DESCRIPTOR_SUBTEXT:
+			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz, ufak bir ücret karşılığında tam iade alırsınız.',
+		KNOW_MORE: 'Daha fazla bilgi edinin',
+		FULL_REFUND: 'Tam iade',
+		INSTANT: 'Anında',
+		NO_QUESTIONS: 'Hiçbir soru sorulmaz',
+		TNC: 'Şartlar ve koşullar',
+		ELIGIBILITY:
+			'Uygunluk: Esnek iptal planı, rezervasyon sırasında seçilmeli ve satın alınmalıdır.',
+		CANCELLATION_DEADLINE:
+			'Son iptal tarihi: Rezervasyon, deneyimin başlangıç saatinden 24 saat öncesine kadar iptal edilebilir.',
+		REFUND_AMOUNT:
+			'İade tutarı: Ödediğiniz orijinal rezervasyon tutarından iptal koruma ücreti çıkarılarak iade alırsınız. ',
+		NON_TRANSFERABLE:
+			'Devredilemez: Sadece bu rezervasyon için geçerlidir.',
+		GUIDELINES:
+			'Kurallar: Konuğun iptalden önce biletin herhangi bir kısmını kullanması durumunda bu plan geçersiz hale gelir. Bu tür durumlarda, standart iptal politikaları geçerlidir ve ek bir iade yapılmaz.',
+		FLEXI_CANCEL_AT: 'Sadece şu saate kadar esnek iptal: {0}',
+		INSTANT_REFUND:
+			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz anında tam iade yapılır.',
+		FLEXIBLE_CANCELLATION_FEE: 'Esnek iptal ücreti',
+		TICKETS_CONFIRMED:
+			'Biletleriniz onaylanmıştır! Rezervasyonunuzu güvende tutmak için, biletler deneyim başlangıç saatinden 24 saat önce görünür olur.',
+		PROTECTED_UNTIL: '{0} tarihine kadar korunur',
+	},
 };

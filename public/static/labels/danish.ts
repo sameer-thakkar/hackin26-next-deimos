@@ -2112,4 +2112,32 @@ export const DA = {
 		'Rigtige anmeldelser af rigtige oplevelser. Til opdagelsesrejsende.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Rigtige anmeldelser til opdagelsesrejsende.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Fleksibel afbestilling',
+		DESCRIPTOR_SUBTEXT:
+			'Få fuld refundering mod et mindre gebyr, hvis du annullerer {0} timer før oplevelsens starttidspunkt.',
+		KNOW_MORE: 'Få mere at vide',
+		FULL_REFUND: 'Fuld refundering',
+		INSTANT: 'Øjeblikkelig',
+		NO_QUESTIONS: 'Uden begrundelse',
+		TNC: 'Vilkår og betingelser',
+		ELIGIBILITY:
+			'Gyldighed: Fleksibel afbestilling skal være valgt og betalt på det oprindelige bookingtidspunkt.',
+		CANCELLATION_DEADLINE:
+			'Afbestillingsfrist: En booking kan annulleres op til 24 timer før oplevelsens starttidspunkt.',
+		REFUND_AMOUNT:
+			'Refunderingens beløb: Du vil få refunderet det oprindeligt betalte bookingbeløb (fratrukket afbestillingsbeskyttelsesafgiften). ',
+		NON_TRANSFERABLE:
+			'Kan ikke overføres: Gælder udelukkende for denne booking.',
+		GUIDELINES:
+			'Retningslinjer: Denne ordning bliver ugyldig, hvis gæsten indløser eller anvender nogen som helst del af billetten før annulleringen. I sådanne tilfælde gælder standardafbestillingsreglerne, og der gives ikke nogen yderligere refundering.',
+		FLEXI_CANCEL_AT: 'Fleksibel afbestilling for blot {0}',
+		INSTANT_REFUND:
+			'Fuld refundering med det samme, hvis du annullerer {0} timer før oplevelsens starttidspunkt.',
+		FLEXIBLE_CANCELLATION_FEE: 'Gebyr for fleksibel afbestilling',
+		TICKETS_CONFIRMED:
+			'Dine billetter er blevet bekræftet! For en sikkerheds skyld vil dine billetter først være synlige 24 timer før oplevelsens starttidspunkt.',
+		PROTECTED_UNTIL: 'Skjult indtil {0}',
+	},
 };

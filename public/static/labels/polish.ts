@@ -1911,6 +1911,35 @@ export const PL = {
 		'Prawdziwe recenzje wycieczek, którym ufają podróżnicy z całego świata.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Elastyczne zasady anulowania',
+		DESCRIPTOR_SUBTEXT:
+			'Uzyskaj pełen zwrot za małą opłatą, jeśli anulujesz maksymalnie {0} godz. przed rozpoczęciem aktywności.',
+		KNOW_MORE: 'Dowiedz się więcej',
+		FULL_REFUND: 'Pełny zwrot',
+		INSTANT: 'Natychmiast',
+		NO_QUESTIONS: 'Bez żadnych pytań',
+		TNC: 'Warunki',
+		ELIGIBILITY:
+			'Kiedy przysługuje: Pakiet elastycznego anulowania należy wybrać i wykupić w momencie rezerwacji.',
+		CANCELLATION_DEADLINE:
+			'Termin anulowania: Rezerwację można anulować maksymalnie 24 godz. przed rozpoczęciem aktywności.',
+		REFUND_AMOUNT:
+			'Kwota zwrotu: Otrzymasz zwrot środków w kwocie ceny pierwotnej rezerwacji (minus opłata za ochronę w przypadku anulowania). ',
+		NON_TRANSFERABLE:
+			'Nie podlega przeniesieniu: Obejmuje tylko tą rezerwację.',
+		GUIDELINES:
+			'Wytyczne: Ten pakiet traci ważność, gdy odwiedzający odbierze lub wykorzysta dowolną część biletu przed anulowaniem. W takich przypadkach obowiązują standardowe zasady anulowania i nie zostanie przyznany żaden dodatkowy zwrot.',
+		FLEXI_CANCEL_AT: 'Elastyczne zasady anulowania za jedyne {0}',
+		INSTANT_REFUND:
+			'Natychmiastowy pełen zwrot, jeśli anulujesz maksymalnie {0} godz. przed rozpoczęciem aktywności.',
+		FLEXIBLE_CANCELLATION_FEE: 'Opłata za elastyczne zasady anulowania',
+		TICKETS_CONFIRMED:
+			'Twoje bilety zostały potwierdzone! Aby zapewnić bezpieczeństwo Twojej rezerwacji, bilety będą widoczne 24 godz. przed rozpoczęciem aktywności.',
+		PROTECTED_UNTIL: 'Ochrona do {0}',
+	},
+
 	TRUST_TOOLTIP_HEADER: 'Jak zbieramy recenzje?',
 	TRUST_TOOLTIP_CONTENT:
 		'Recenzje są zbierane od prawdziwych użytkowników Headout, którzy zarezerwowali u nas wycieczkę i ją odbyli.',

@@ -2095,4 +2095,31 @@ export const SV = {
 		'Äkta recensioner, verkliga upplevelser, från äventyrare världen över.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Äkta recensioner från äventyrare världen över.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Flexibel avbokning',
+		DESCRIPTOR_SUBTEXT:
+			'Få full återbetalning mot en mindre avgift om du avbokar {0} timmar innan upplevelsens starttid.',
+		KNOW_MORE: 'Ta reda på mer',
+		FULL_REFUND: 'Full återbetalning',
+		INSTANT: 'Omedelbar',
+		NO_QUESTIONS: 'Vi ställer inga frågor',
+		TNC: 'Villkor',
+		ELIGIBILITY:
+			'Giltighet: Den flexibla avbokningsplanen måste väljas och köpas vid bokningstillfället.',
+		CANCELLATION_DEADLINE:
+			'Avbokningsdeadline: Bokningen kan avbokas upp till 24 timmar innan upplevelsens starttid.',
+		REFUND_AMOUNT:
+			'Återbetalningsbelopp: Du får en återbetalning av det betalda bokningsbeloppet (minus avbokningsavgiften). ',
+		NON_TRANSFERABLE: 'Kan ej överlåtas: Gäller endast för denna bokning.',
+		GUIDELINES:
+			'Riktlinjer: Avbokningsplanen blir ogiltig om gästen löser in eller använder någon del av biljetten före avbokning. I dessa fall gäller vanliga avbokningspolicyer och vi ger ingen ytterligare återbetalning.',
+		FLEXI_CANCEL_AT: 'Flexibel avbokning för endast {0}',
+		INSTANT_REFUND:
+			'Omedelbar och full återbetalning om du avbokar {0} timmar innan upplevelsens starttid.',
+		FLEXIBLE_CANCELLATION_FEE: 'Avgift för flexibel avbokning',
+		TICKETS_CONFIRMED:
+			'Biljetterna är bekräftade! För bokningssäkerhet blir biljetterna synliga 24 timmar innan upplevelsens starttid.',
+		PROTECTED_UNTIL: 'Skyddad till {0}',
+	},
 };

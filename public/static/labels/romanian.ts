@@ -2134,4 +2134,32 @@ export const RO = {
 		'Recenzii reale și autentice. Apreciate de exploratori de peste tot.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Recenzii reale, apreciate de exploratori.',
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Anulare flexibilă',
+		DESCRIPTOR_SUBTEXT:
+			'Obțineți rambursarea integrală în schimbul unei mici taxe dacă anulați cu {0} ore înainte de începerea experienței.',
+		KNOW_MORE: 'Aflați mai multe',
+		FULL_REFUND: 'Rambursare integrală',
+		INSTANT: 'Imediată',
+		NO_QUESTIONS: 'Fără întrebări suplimentare',
+		TNC: 'Termeni și condiții',
+		ELIGIBILITY:
+			'Eligibilitate: Planul de anulare flexibilă trebuie selectat și achiziționat în momentul rezervării.',
+		CANCELLATION_DEADLINE:
+			'Termen limită pentru anulare: Rezervarea poate fi anulată cu până la 24 de ore înainte de ora de începere a experienței.',
+		REFUND_AMOUNT:
+			'Suma rambursată: Veți primi înapoi suma inițială plătită pentru rezervare (minus taxa de protecție pentru anulare). ',
+		NON_TRANSFERABLE:
+			'Netransmisibil: Valabil doar pentru această rezervare.',
+		GUIDELINES:
+			'Reguli: Acest plan devine nul dacă oaspetele revendică sau utilizează orice parte a biletului înainte de anulare. În astfel de cazuri, se aplică politicile standard de anulare și nu se va acorda nicio rambursare suplimentară.',
+		FLEXI_CANCEL_AT: 'Anulare flexibilă la doar {0}',
+		INSTANT_REFUND:
+			'Rambursare integrală instantanee dacă anulați cu {0} ore înainte de începerea experienței.',
+		FLEXIBLE_CANCELLATION_FEE: 'Taxă pentru anulare flexibilă',
+		TICKETS_CONFIRMED:
+			'Biletele dvs. sunt confirmate! Pentru siguranța rezervării, biletele vor fi vizibile cu 24 de ore înainte de ora de începere a experienței.',
+		PROTECTED_UNTIL: 'Protejat până la {0}',
+	},
 };
