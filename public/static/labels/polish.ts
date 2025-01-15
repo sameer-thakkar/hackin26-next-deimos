@@ -1911,4 +1911,7 @@ export const PL = {
 		'Prawdziwe recenzje wycieczek, którym ufają podróżnicy z całego świata.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
+	TRUST_TOOLTIP_HEADER: 'Jak zbieramy recenzje?',
+	TRUST_TOOLTIP_CONTENT:
+		'Recenzje są zbierane od prawdziwych użytkowników Headout, którzy zarezerwowali u nas wycieczkę i ją odbyli.',
 };

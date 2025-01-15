@@ -2105,6 +2105,9 @@ export const DA = {
 		SUB_HEADING_REMAINING:
 			'Tilføj hver enkelt gæsts oplysninger for at gøre adgangsprocessen nemmere.',
 	},
+	TRUST_TOOLTIP_HEADER: 'Hvordan indsamler vi anmeldelser?',
+	TRUST_TOOLTIP_CONTENT:
+		'Vores anmeldelser er indsamlet fra Headout-brugere, som har booket og gennemført deres oplevelse hos os. ',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Rigtige anmeldelser af rigtige oplevelser. Til opdagelsesrejsende.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

@@ -2238,4 +2238,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'Echte reviews van ervaringen. Vertrouwd door ontdekkingsreizigers.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Echte reviews vertrouwd door ontdekkingsreizigers.',
+	TRUST_TOOLTIP_HEADER: 'Hoe verzamelen we reviews?',
+	TRUST_TOOLTIP_CONTENT:
+		'We gebruiken alleen reviews van echte Headout gebruikers die ervaringen bij ons hebben geboekt en uitgevoerd.',
 };

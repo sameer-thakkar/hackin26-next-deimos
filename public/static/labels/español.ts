@@ -2847,4 +2847,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Opiniones sinceras de visitantes de todo el mundo.',
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Ver más experiencias',
+	TRUST_TOOLTIP_HEADER: '¿De quién recibimos las reseñas?',
+	TRUST_TOOLTIP_CONTENT:
+		'Las reseñas proceden de usuarios reales de Headout que han reservado y completado su experiencia con nosotros.',
 };

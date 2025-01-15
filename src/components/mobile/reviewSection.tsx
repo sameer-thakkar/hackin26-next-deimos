@@ -19,6 +19,7 @@ import type {
 	TFetchReviewsCallback,
 	TProps as TTravelerMediaProps,
 } from 'Components/common/travelerMediaTiles/interface';
+import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -296,6 +297,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			});
 		return (
 			<Wrapper>
+				<TrustOverlay />
 				<div>
 					<RatingsStarsAndAverage averageRating={averageRating} />
 					<RatingsGraph>

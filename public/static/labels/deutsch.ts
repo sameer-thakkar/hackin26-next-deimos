@@ -2779,4 +2779,7 @@ export const DE = {
 	COLLECTION_SECTION_BESTSELLER: 'Bestseller',
 	COLLECTION_SECTION_TOP_EXPERIENCES: 'Top-Erlebnisse',
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Mehr Erlebnisse',
+	TRUST_TOOLTIP_HEADER: 'Wie sammeln wir Bewertungen?',
+	TRUST_TOOLTIP_CONTENT:
+		'Bewertungen werden von echten Headout-Nutzern gesammelt, die ihr Erlebnis mit uns gebucht und abgeschlossen haben.',
 };

@@ -1972,6 +1972,9 @@ export const RU = {
 		SUB_HEADING_REMAINING:
 			'Введите имена каждого гостя для  беспрепятственного входа.',
 	},
+	TRUST_TOOLTIP_HEADER: 'Как мы собираем отзывы?',
+	TRUST_TOOLTIP_CONTENT:
+		'Отзывы собираются от реальных пользователей Headout которые забронировали и воспользовались нашим опытом.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Настоящие отзывы о настоящих путешествиях. Нам доверяют по всему миру.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

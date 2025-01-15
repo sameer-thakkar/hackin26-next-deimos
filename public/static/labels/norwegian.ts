@@ -2075,6 +2075,9 @@ export const NO = {
 		SUB_HEADING_REMAINING:
 			'Legg til navnene til alle gjestene for enkel adgang.',
 	},
+	TRUST_TOOLTIP_HEADER: 'Hvordan samler vi inn anmeldelser?',
+	TRUST_TOOLTIP_CONTENT:
+		'Anmeldelser kommer fra Headout-brukere som har bestilt og fullført opplevelser med oss.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Ekte anmeldelser av ekte opplevelser. Brukt av eventyrere verden over.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Anmeldelser fra eventyrere verden over.',

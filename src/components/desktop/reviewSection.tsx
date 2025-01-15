@@ -19,6 +19,7 @@ import type {
 	TFetchReviewsCallback,
 	TProps as TTravelerMediaProps,
 } from 'Components/common/travelerMediaTiles/interface';
+import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
 import { Chevron } from 'Assets/commonSvgs';
 
@@ -394,6 +395,8 @@ const ReviewSection = ({
 
 	return (
 		<Wrapper>
+			<TrustOverlay isDesktop />
+
 			<Ratings
 				$hideBottomBorder={
 					!userReviews?.length || !!reviewCountries?.countries?.length

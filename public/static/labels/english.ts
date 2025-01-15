@@ -2368,4 +2368,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Real reviews of real experiences. Trusted by explorers everywhere.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Real reviews trusted by explorers everywhere.',
+	TRUST_TOOLTIP_HEADER: 'How do we collect reviews?',
+	TRUST_TOOLTIP_CONTENT:
+		"Reviews are collected from real Headout users who've booked and completed their experience with us.",
 };

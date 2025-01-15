@@ -2127,6 +2127,9 @@ export const RO = {
 		SUB_HEADING_REMAINING:
 			'Adăugați numele fiecărui oaspete pentru a asigura accesul fără probleme.',
 	},
+	TRUST_TOOLTIP_HEADER: 'Cum colectăm recenziile?',
+	TRUST_TOOLTIP_CONTENT:
+		'Recenziile sunt colectate de la utilizatorii reali Headout care au rezervat și au finalizat experiența cu noi.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Recenzii reale și autentice. Apreciate de exploratori de peste tot.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

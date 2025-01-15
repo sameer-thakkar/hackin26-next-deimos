@@ -2822,4 +2822,7 @@ export const IT = {
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Recensioni vere di esperienze reali vissute da esploratori come te.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Recensioni vere di veri esploratori.',
+	TRUST_TOOLTIP_HEADER: 'Come raccogliamo le recensioni?',
+	TRUST_TOOLTIP_CONTENT:
+		'Le recensioni sono state scritte da clienti reali, che hanno prenotato la loro esperienza su Headout.',
 };

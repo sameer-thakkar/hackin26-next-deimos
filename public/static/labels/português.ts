@@ -2867,4 +2867,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	COLLECTION_SECTION_BESTSELLER: 'Mais vendido',
 	COLLECTION_SECTION_TOP_EXPERIENCES: 'Melhores experiências',
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Ver mais experiências',
+	TRUST_TOOLTIP_HEADER: 'Como obtemos as avaliações?',
+	TRUST_TOOLTIP_CONTENT:
+		'As avaliações são enviadas por usuários reais que reservaram e tiveram uma experiência com a Headout.',
 };
