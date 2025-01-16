@@ -231,7 +231,7 @@ const BookingFlow = (props: any) => {
 		);
 		if (isPriceFetchInProgress) return;
 
-		if (isLivePricingEnabled) {
+		if (isLivePricingEnabled || !Object.keys(pricing || {})?.length) {
 			let selectedDate = booking?.selectedDate;
 			const dateRange = getDateWeekRange({
 				selectedDate,
