@@ -173,9 +173,12 @@ const ConsentBanner = dynamic(
 const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
 	ssr: false,
 });
-const BiLinkBanner = dynamic(() => import('Containers/common/biLinkBanner'), {
-	ssr: false,
-});
+const ConditionalBiLinkBanner = dynamic(
+	() => import('Containers/common/biLinkBanner/conditionalBiLinkBanner'),
+	{
+		ssr: false,
+	},
+);
 const BiLinkPopup = dynamic(() => import('Containers/common/biLinkPopup'), {
 	ssr: false,
 });
@@ -844,16 +847,14 @@ class AppElements extends App<Props> {
 								isDesktop={PlatformUtils.isDesktop()}
 							/>
 							<NotificationToast />
-							<Conditional
-								if={!isBiLinkGeneratorPage && pageLoaded}
-							>
-								<BiLinkBanner
-									// @ts-expect-error
-									setShowTimerPopUp={this.setShowTimerPopUp}
-									location={location}
-									isDesktop={PlatformUtils.isDesktop()}
-								/>
-							</Conditional>
+
+							<ConditionalBiLinkBanner
+								showBiLinkBanner={
+									!isBiLinkGeneratorPage && pageLoaded
+								}
+								location={location}
+								setShowTimerPopUp={this.setShowTimerPopUp}
+							/>
 							<Conditional if={pageLoaded && !hideCommonHeader}>
 								<CommonHeader currentPage={currentPage} />
 							</Conditional>
