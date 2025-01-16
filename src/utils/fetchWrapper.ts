@@ -6,6 +6,7 @@ import { isProductionEnvironment } from 'Utils/envUtils';
 import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
 
 import { sendCoralogixLog } from './coralogix/log';
+import { trackEvent } from './analytics';
 import resolveResponse from './resolveResponse';
 
 const FETCH_PARAMS = {
@@ -69,6 +70,14 @@ const fetchWrapper = (
 					? { type: 'Network error', message: error?.message }
 					: error),
 			};
+
+			if (typeof window !== 'undefined' && error instanceof TypeError) {
+				trackEvent({
+					eventName: 'Pottiential Cors Error',
+					category: 'API',
+					metaData: errorDetails,
+				});
+			}
 
 			if (error.status >= 400 && isProductionEnvironment()) {
 				sendCoralogixLog({
