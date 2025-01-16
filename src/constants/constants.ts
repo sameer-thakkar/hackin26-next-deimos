@@ -1440,6 +1440,17 @@ export const BOOKING_API_FLOW_EVENTS = {
 	FAILURE: 'Booking API Failure',
 };
 
+export const FAIL_ITINERARY_API = {
+	USER_MESSAGE: 'Fail Itinerary API Error Message',
+	API_FAILURE: 'Fail Itinerary API Failure',
+};
+
+export const VERIFICATION_PAYMENT_API_FAILURE =
+	'Verification API Payment Failure';
+
+export const IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE =
+	'Ideal & 3ds fail payment error message';
+
 export const FILTER_VIEW_PAGE_TYPE = {
 	CATEGORY: 'Category Page',
 	SUB_CATEGORY: 'Sub Category Page',

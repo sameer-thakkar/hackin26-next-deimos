@@ -1,5 +1,5 @@
 import type { RootStateOrAny } from 'react-redux';
-import { customUserFieldType } from 'Models/customField';
+import type { customUserFieldType } from 'Models/customField';
 import cookies from 'nookies';
 import type { Dispatch } from 'redux';
 

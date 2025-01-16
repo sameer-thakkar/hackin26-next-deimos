@@ -29,6 +29,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
@@ -79,14 +80,19 @@ import {
 	BOOKING_FLOW_CHECKOUT_STAGES,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	FAIL_ITINERARY_API,
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
+	IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 	QUERY_PARAM,
 	THREE_DS_REDIRECT_TYPE,
+	VERIFICATION_PAYMENT_API_FAILURE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -686,10 +692,9 @@ class BookingFlowData extends Component<
 		);
 
 		const verificationHandler = async () => {
+			const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`;
 			try {
-				const response = await fetch(
-					`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`,
-				);
+				const response = await fetch(url);
 
 				if (response.ok) {
 					const result = await response.json();
@@ -707,8 +712,24 @@ class BookingFlowData extends Component<
 						return true;
 					}
 				}
-			} catch (error) {
+			} catch (error: unknown) {
 				log('Error occurred while verifying payment.', error);
+
+				const errorDetails = {
+					url: url,
+					...(error instanceof TypeError
+						? { type: 'Network error', message: error?.message }
+						: error ?? {}),
+				};
+
+				sendCoralogixLog({
+					title: VERIFICATION_PAYMENT_API_FAILURE,
+					severity: LOG_LEVELS.ERROR as any,
+					id: String(id),
+					methodName: 'verificationHandler',
+					category: LOG_CATEGORIES.API_ERROR,
+					metaData: errorDetails,
+				});
 			}
 
 			return false;
@@ -800,6 +821,17 @@ class BookingFlowData extends Component<
 					code: 8000,
 				},
 			});
+
+			sendCoralogixLog({
+				title: IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE,
+				severity: LOG_LEVELS.INFO as any,
+				id: String(id),
+				metaData: {
+					message: strings.THREE_DS_FAILURE,
+					code: 8000,
+				},
+				methodName: 'handlePostRedirectionParams',
+			});
 		}
 
 		/**
@@ -818,12 +850,10 @@ class BookingFlowData extends Component<
 
 	forceFailPayment = async (secureId: any, redirectResult: any) => {
 		const { id, onPaymentError } = this.props;
+		const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${redirectResult}`;
 		try {
 			const requestData = getPostRequest();
-			await fetch(
-				`${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${redirectResult}`,
-				requestData,
-			).finally(() => {
+			await fetch(url, requestData).finally(() => {
 				onPaymentError({
 					id,
 					error: {
@@ -831,9 +861,34 @@ class BookingFlowData extends Component<
 						code: 8000,
 					},
 				});
+				sendCoralogixLog({
+					title: FAIL_ITINERARY_API.USER_MESSAGE,
+					severity: LOG_LEVELS.INFO as any,
+					id: String(id),
+					metaData: {
+						message: strings.FAILED_PAYMENT_RETRY,
+					},
+					methodName: 'forceFailPayment',
+				});
 			});
-		} catch (error) {
+		} catch (error: unknown) {
 			log('Error occurred while forcing payment failure.', error);
+
+			const errorDetails = {
+				url: url,
+				...(error instanceof TypeError
+					? { type: 'Network error', message: error?.message }
+					: error ?? {}),
+			};
+
+			sendCoralogixLog({
+				title: FAIL_ITINERARY_API.API_FAILURE,
+				severity: LOG_LEVELS.ERROR as any,
+				id: String(id),
+				methodName: 'forceFailPayment',
+				category: LOG_CATEGORIES.API_ERROR,
+				metaData: errorDetails,
+			});
 		}
 		this.removeRedirectQueryParams();
 	};

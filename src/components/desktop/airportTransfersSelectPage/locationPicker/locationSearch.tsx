@@ -1,5 +1,5 @@
 import { useRef, useState } from 'react';
-import type { RootStateOrAny} from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import type { Dispatch } from 'redux';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
@@ -12,11 +12,10 @@ import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';
 
-import type {
-	TAirportTransfersSearchActions} from 'Actions/airportTransferSearch';
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
 import {
 	setCurrentFormStep,
-	setLocationData
+	setLocationData,
 } from 'Actions/airportTransferSearch';
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 

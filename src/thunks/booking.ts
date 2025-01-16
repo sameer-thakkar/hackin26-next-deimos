@@ -180,6 +180,27 @@ export const handleBookingError =
 			} else {
 				notify.showNetworkError(err);
 			}
+
+			const errorDetails = {
+				...(error instanceof TypeError
+					? {
+							type: 'Network error',
+							message:
+								err.localisedMessage ||
+								err.message ||
+								strings.FAILED_PAYMENT_RETRY,
+					  }
+					: error),
+			};
+
+			sendCoralogixLog({
+				title: 'Booking API Error Message',
+				severity: LOG_LEVELS.ERROR as any,
+				id: String(id),
+				metaData: errorDetails,
+				methodName: 'handleBookingError',
+				category: LOG_CATEGORIES.API_ERROR,
+			});
 		}
 		return Promise.reject(error);
 	};
@@ -359,6 +380,15 @@ const sendBookingRequest =
 							},
 						}),
 					);
+					sendCoralogixLog({
+						title: 'Fetch Payment Token Failure Error Message',
+						severity: LOG_LEVELS.ERROR as any,
+						id: String(booking.id),
+						metaData: {
+							message: error.localisedMessage || error.message,
+						},
+						methodName: 'sendBookingRequest',
+					});
 				},
 			);
 	};
