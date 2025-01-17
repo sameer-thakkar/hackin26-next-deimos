@@ -165,7 +165,7 @@ const ProfileHeaderContent = styled.div`
 `;
 
 const ProfilePageBody = styled.div`
-	padding: 2rem 1.5rem 3.75rem;
+	padding: 2rem 1.5rem 5.25rem;
 
 	.section-header {
 		margin-bottom: 0.75rem;

@@ -3055,10 +3055,10 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@1.67.0":
-  version "1.67.0"
-  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.67.0/4f49bff18ecd23ab3a71a6cecb0cb72f059dbd5a#4f49bff18ecd23ab3a71a6cecb0cb72f059dbd5a"
-  integrity sha512-P1lUXwS+PGi1UpIBVPX0JYPGYMS8rAqx26BYKP2d6EW+qhT0G/DXegVoWKbHm3QMmq2cZW1rNiI00F+QituGaA==
+"@headout/aqua@1.67.1":
+  version "1.67.1"
+  resolved "https://npm.pkg.github.com/download/@headout/aqua/1.67.1/c902842a1e5357ed5961678e9c4fa688ac0d4a8f#c902842a1e5357ed5961678e9c4fa688ac0d4a8f"
+  integrity sha512-NHmN0wcqtZnWaznsGGVyZxXxvdABOquD9ikxKjxcP6ghdsMpK/Z9TBfdnfLd1oWBwl4GcBeFNnSkmeOmhPCATw==
   dependencies:
     "@react-native-async-storage/async-storage" "^1.17.3"
     "@tanstack/react-query" "^4.28.0"
@@ -3082,10 +3082,10 @@
   dependencies:
     "@headout/pixie" "1.5.2"
 
-"@headout/espeon@1.12.1":
-  version "1.12.1"
-  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.12.1/de86268d87c97e12f195b89d5493b14950a6f6dd#de86268d87c97e12f195b89d5493b14950a6f6dd"
-  integrity sha512-5WbQc3S9PDzRCWz1s163E0ce8Q2ZOb/DtSJzdjAA05D5wQGN93DPV0HBDCzjNxi8K0Xwtvl5CZdeQsCw26g4HA==
+"@headout/espeon@1.12.3":
+  version "1.12.3"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.12.3/e25129fb778bbd3d0f89cd02a43fd83bca143cbd#e25129fb778bbd3d0f89cd02a43fd83bca143cbd"
+  integrity sha512-MOqWuW21Womlpnq7RfdU0yP3zZ29ntWRYzKqu2FSXm3eEsC4+Xk6bRG3GR8EF411l/ZyyDRswqM/Iv8c67BqdA==
   dependencies:
     "@googlemaps/js-api-loader" "^1.16.8"
     "@googlemaps/polyline-codec" "^1.0.28"

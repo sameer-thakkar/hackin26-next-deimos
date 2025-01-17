@@ -9,12 +9,9 @@ import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
-import {
-	getAppVendorIcons,
-	IPHONE_MOCKUP_IMAGE_URLS,
-} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -70,9 +67,14 @@ export const DownloadSection = () => {
 	const languageCode = useSelector(state =>
 		getCurrentLanguageCode(state),
 	)?.toLowerCase();
-	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
 
-	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(languageCode);
+	const {
+		PLAY_STORE_IMAGE_URL,
+		APP_STORE_IMAGE_URL,
+		PLAY_STORE_LINK,
+		APP_STORE_LINK,
+		IPHONE_MOCKUP_IMAGE_URL,
+	} = getDownloadAppAssets(languageCode);
 
 	return (
 		<DownloadSectionContainer className='download-section-container'>
@@ -87,11 +89,11 @@ export const DownloadSection = () => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://apps.apple.com${langSlug}/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
+						href={APP_STORE_LINK}
 					>
 						<Image
 							alt='Download iPhone app'
-							src={APP_STORE}
+							src={APP_STORE_IMAGE_URL}
 							height={40}
 							width={120}
 						/>
@@ -99,12 +101,12 @@ export const DownloadSection = () => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode}`}
+						href={PLAY_STORE_LINK}
 						className='playstore-link'
 					>
 						<Image
 							alt='Download Android app'
-							src={PLAY_STORE}
+							src={PLAY_STORE_IMAGE_URL}
 							height={40}
 							width={136}
 						/>
@@ -114,7 +116,7 @@ export const DownloadSection = () => {
 					<Image
 						alt='iphone'
 						className='image'
-						src={IPHONE_MOCKUP_IMAGE_URLS[languageCode]}
+						src={IPHONE_MOCKUP_IMAGE_URL}
 						density={1.5}
 						height={244}
 						width={286}

@@ -10,7 +10,7 @@ import {
 	TabSlider,
 	TabSliderHolder,
 } from './styles';
-import { TTabPanelProps, TTabProps, TTabsProps } from './types';
+import type { TTabPanelProps, TTabProps, TTabsProps } from './types';
 
 export const Tabs = ({ selectedTab, children }: TTabsProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
@@ -60,9 +60,13 @@ export const Tabs = ({ selectedTab, children }: TTabsProps) => {
 	);
 };
 
-export const TabPanel = ({ children, active }: TTabPanelProps) => {
+export const TabPanel = ({ children, active, className }: TTabPanelProps) => {
 	return (
-		<TabPanelContainer hidden={!active} active={active}>
+		<TabPanelContainer
+			hidden={!active}
+			active={active}
+			className={className}
+		>
 			{cloneElement(children, { isActive: active })}
 		</TabPanelContainer>
 	);

@@ -119,6 +119,7 @@ const CollectionHeader = styled.h3<{ topAttrVariant: boolean }>`
 	}
 
 	.collection-index {
+		padding-top: 0.0625rem;
 		width: 1.5rem;
 		height: 1.5rem;
 		border-radius: 50%;

@@ -16,9 +16,10 @@ export const SectionNavigatorWrapper = styled.nav<{
 	align-items: center;
 	border-bottom: ${({ $isVisible }) => ($isVisible ? '1px' : 0)} solid
 		${Colors.GREY.E2};
-	position: sticky;
+	position: fixed;
 	top: 4.9375rem;
-	height: ${({ $isVisible }) => ($isVisible ? '3.25rem' : 0)};
+	left: 0;
+	right: 0;
 	z-index: 6;
 	background: ${Colors.WHITE};
 	transition: transform 0.3s ease-in-out, height 0.3s ease-in-out,
@@ -26,7 +27,7 @@ export const SectionNavigatorWrapper = styled.nav<{
 
 	transform: ${({ $isVisible }) =>
 		$isVisible ? 'translateY(0)' : 'translateY(-100%)'};
-	height: ${({ $isVisible }) => ($isVisible ? '3.25rem' : '0')};
+	height: 3.25rem;
 	opacity: ${({ $isVisible }) => ($isVisible ? '1' : '0')};
 
 	.navigator-container {

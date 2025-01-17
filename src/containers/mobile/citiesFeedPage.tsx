@@ -300,7 +300,7 @@ const CityPageWrapper = styled.div`
 			margin: 3rem 1rem;
 		}
 		.circular-categories-wrapper {
-			padding: 0 0.625rem 0.625rem;
+			padding: 0 1rem 0.625rem;
 		}
 		${PersonaAffinityHeading} {
 			padding: 0 1rem;
@@ -775,9 +775,6 @@ const CitiesPageElements = ({
 						pageType={pageType}
 						posts={blogPosts}
 					/>
-					<Conditional if={!showRevampedCityPage}>
-						<SpaceBlock spaceHeight={4.8} />
-					</Conditional>
 				</>
 			</Conditional>
 			<Conditional if={showRevampedCityPage && shouldShowPersonaSection}>

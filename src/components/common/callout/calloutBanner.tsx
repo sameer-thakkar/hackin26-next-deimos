@@ -159,7 +159,7 @@ const CalloutBanner = ({
 			);
 		case CalloutBannerTypes.isMachineTranslatedContent:
 			return (
-				<MachineTranslatedContentCallout>
+				<MachineTranslatedContentCallout className='mtc-callout'>
 					<TranslateIcon className='icon-container' />
 					<div className='text-container'>
 						<LP className='text'>

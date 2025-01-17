@@ -298,6 +298,12 @@ const DetailsWrapper = styled.div`
 			}
 		}
 	}
+
+	&:has(.mtc-callout) {
+		details:first-of-type > summary {
+			margin-top: 1.5rem;
+		}
+	}
 `;
 
 const SideBarWrapper = styled.div<{ $isMultiLayout?: boolean }>`

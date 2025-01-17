@@ -1199,23 +1199,182 @@ export const HEADOUT_FROM_HOME = {
 	WAIT_TIME: 25000,
 };
 
-export const IPHONE_MOCKUP_IMAGE_URL =
-	'https://cdn-imgix-open.headout.com/assets/images/iPhoneX_mockup.png';
-
-export const IPHONE_MOCKUP_IMAGE_URLS: { [k: string]: string } = {
-	en: 'https://cdn-imgix.headout.com/assets/images/app/English.png',
-	es: 'https://cdn-imgix.headout.com/assets/images/app/Spanish.png',
-	fr: 'https://cdn-imgix.headout.com/assets/images/app/French.png',
-	de: 'https://cdn-imgix.headout.com/assets/images/app/German.png',
-	it: 'https://cdn-imgix.headout.com/assets/images/app/Italian.png',
-	nl: 'https://cdn-imgix.headout.com/assets/images/app/Netherlands.png',
-	pt: 'https://cdn-imgix.headout.com/assets/images/app/Portugal.png',
+export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
+	en: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/en.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en',
+		APP_STORE_LINK:
+			'https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	es: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/Spanish.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/es.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/es.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=es',
+		APP_STORE_LINK:
+			'https://apps.apple.com/es/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	fr: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/French.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/fr.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/fr.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=fr',
+		APP_STORE_LINK:
+			'https://apps.apple.com/fr/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	it: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/Italian.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/it.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/it.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=it',
+		APP_STORE_LINK:
+			'https://apps.apple.com/it/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	de: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/German.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/de.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/de.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=de',
+		APP_STORE_LINK:
+			'https://apps.apple.com/de/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	pt: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/Portugal.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/pt.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/pt.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=pt',
+		APP_STORE_LINK:
+			'https://apps.apple.com/pt/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	nl: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/Dutch.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/nl.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/nl.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=nl',
+		APP_STORE_LINK:
+			'https://apps.apple.com/nl/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	da: {
+		// Using English as fallback for Danish, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/da.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/da.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=da',
+		APP_STORE_LINK:
+			'https://apps.apple.com/da/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	no: {
+		// Using English as fallback for Norwegian, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/no.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/no.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=no',
+		APP_STORE_LINK:
+			'https://apps.apple.com/no/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	pl: {
+		// Using English as fallback for Polish, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/pl.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/pl.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=pl',
+		APP_STORE_LINK:
+			'https://apps.apple.com/pl/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	ro: {
+		// Using English as fallback for Romanian, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/ro.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/ro.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=ro',
+		APP_STORE_LINK:
+			'https://apps.apple.com/ro/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	ru: {
+		// Using English as fallback for Russian, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/ru.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/ru.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=ru',
+		APP_STORE_LINK:
+			'https://apps.apple.com/ru/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	sv: {
+		// Using English as fallback for Swedish, since it's currently not available.
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/sv.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/sv.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=sv',
+		APP_STORE_LINK:
+			'https://apps.apple.com/sv/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
+	tr: {
+		IPHONE_MOCKUP_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/app/English.png',
+		PLAY_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/play-store/tr.png',
+		APP_STORE_IMAGE_URL:
+			'https://cdn-imgix.headout.com/assets/images/badges/app-store/tr.png',
+		PLAY_STORE_LINK:
+			'https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=tr',
+		APP_STORE_LINK:
+			'https://apps.apple.com/tr/app/headout-travel-experiences/id899327000?ls=1&mt=8',
+	},
 };
-
-export const getAppVendorIcons = (lang = 'en') => ({
-	PLAY_STORE: `https://cdn-imgix.headout.com/assets/images/badges/play-store/${lang}.png`,
-	APP_STORE: `https://cdn-imgix.headout.com/assets/images/badges/app-store/${lang}.png`,
-});
 
 export const CONTACT_ICONS = {
 	EMAIL: 'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Mail.svg',

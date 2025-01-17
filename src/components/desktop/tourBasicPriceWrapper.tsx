@@ -19,6 +19,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const BasicPriceWrapper = styled.div`
 	.from-text {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+		margin-bottom: 0.25rem;
 	}
 `;
 

@@ -129,6 +129,7 @@ export const subCategoriesContainer = css({
 	display: 'flex',
 	flexDirection: 'column',
 	height: '26rem',
+	width: '57.5rem',
 	flexWrap: 'wrap',
 	marginLeft: '1.5rem',
 });

@@ -182,7 +182,9 @@ const PhotoGallery = ({
 			<Modal open={showGallery} onRequestClose={handleCloseGallery}>
 				<div className='gallery-modal' ref={modalRef}>
 					<TopWrapper>
-						<PhotoGalleryHeader>
+						<PhotoGalleryHeader
+							$hasMarginBottom={!mediaForReviews?.length}
+						>
 							<LH2>{productName}</LH2>
 							<CloseButton
 								onClick={handleCloseGallery}

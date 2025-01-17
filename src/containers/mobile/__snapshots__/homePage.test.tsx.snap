@@ -721,7 +721,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   font-size: 10px;
   vertical-align: top;
   width: 8.75rem;
-  margin: 0 0.375rem;
+  margin: 0 0;
 }
 
 .c42 .city-image {
@@ -1520,6 +1520,8 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -moz-letter-spacing: 0.2px;
   -ms-letter-spacing: 0.2px;
   letter-spacing: 0.2px;
+  white-space: nowrap;
+  margin-left: 1rem;
 }
 
 .c48 .view-all-link-container svg {
@@ -2766,11 +2768,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             value=""
           />
           <div
-            class="pos_absolute left_1rem h_1.25rem overflow_hidden pointer-events_none d_flex mt_0.0625rem [@media_(max-width:_768px)]:text_semantic.text.grey.3 [@media_(max-width:_768px)]:mt_0.1875rem"
+            class="pos_absolute left_1rem h_20px overflow_hidden pointer-events_none d_flex mt_0.0625rem [@media_(max-width:_768px)]:text_semantic.text.grey.3 [@media_(max-width:_768px)]:mt_0.1875rem"
           >
             <span
               aria-hidden="true"
-              class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+              class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               role="presentation"
             >
               Search for 
@@ -2781,42 +2783,42 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               role="presentation"
             >
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 experiences and cities
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Burj Khalifa
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Dubai
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Vatican Museums
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Rome
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Eiffel Tower
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 Paris
               </span>
               <span
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Regular leading_[16px]"
               >
                 experiences and cities
               </span>
@@ -5316,7 +5318,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </a>
         </div>
         <div
-          class="circular-categories-wrapper clearfix"
+          class="pos_relative d_flex flex_row overflow-x_auto overflow-y_hidden [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 [&_>_div]:flex_0_0_auto px_space.24 gap_space.16 circular-categories-wrapper"
         >
           <div
             class="c42"
@@ -6588,7 +6590,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         href="/paris-disneyland-tickets/disneyland-paris-1-day-ticket-e-10209"
       >
         <div
-          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[21.375rem] [@media_only_screen_and_(max-width:_768px)]:h_[26.14rem] [@media_only_screen_and_(min-width:_768px)]:h_[25.0625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
+          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[calc(100vw_-_3rem)] [@media_only_screen_and_(min-width:_768px)]:h_[25.0625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
         >
           <div />
         </div>
@@ -17540,7 +17542,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="download-links"
         >
           <a
-            href="https://apps.apple.com/app/headout-travel-experiences/id899327000?ls=1&mt=8"
+            href="https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8"
             rel="noopener noreferrer"
             target="_blank"
           >

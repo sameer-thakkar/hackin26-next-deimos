@@ -16,8 +16,7 @@ const promoWrapperStyles = css({
 	overflow: 'hidden',
 
 	'@media only screen and (max-width: 768px)': {
-		width: '[21.375rem]',
-		height: '[26.14rem]',
+		width: '[calc(100vw - 3rem)]',
 	},
 
 	'@media only screen and (min-width: 768px)': {

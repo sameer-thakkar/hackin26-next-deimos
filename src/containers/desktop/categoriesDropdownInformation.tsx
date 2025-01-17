@@ -83,7 +83,7 @@ const CategoryContainer = styled.div`
 	&.category-link {
 		font-size: 10px;
 		line-height: 0.625rem;
-
+		gap: 0.5rem;
 		&:last-child {
 			margin-bottom: 0;
 		}
@@ -118,6 +118,7 @@ const CategoryContainer = styled.div`
 
 	svg {
 		width: 1rem;
+		min-width: 1rem;
 		height: 1rem;
 		margin-right: 1.5rem;
 	}
@@ -132,6 +133,7 @@ const SubCategoriesContainer = styled.div`
 	display: flex;
 	flex-direction: column;
 	height: 26rem;
+	width: 57.5rem;
 	flex-wrap: wrap;
 	margin-left: 1.5rem;
 `;

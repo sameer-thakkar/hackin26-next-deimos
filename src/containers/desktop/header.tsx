@@ -3,6 +3,7 @@ import React, { createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
+import Router from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
@@ -828,9 +829,10 @@ class HeaderElements extends React.Component<
 		if (!showCategories({ host })) return null;
 
 		const bestSellers = (
-			<Link
-				href={`${this.props.paramLang ? '/[lang]' : ''}/tours/[city]`}
-				as={productClickUrl}
+			<div
+				onClick={() => {
+					Router.push(productClickUrl);
+				}}
 				key='best-sellers'
 			>
 				<div
@@ -844,7 +846,7 @@ class HeaderElements extends React.Component<
 						</StyledSpan>
 					</div>
 				</div>
-			</Link>
+			</div>
 		);
 
 		const topThreeCollections = this.getTopCollectionsLink();

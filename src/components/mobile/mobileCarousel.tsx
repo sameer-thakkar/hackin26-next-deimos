@@ -1,6 +1,6 @@
 import { forwardRef } from 'react';
 
-import { cva } from '@headout/pixie/css';
+import { cva, cx } from '@headout/pixie/css';
 
 const mobileCarouselContainerStyles = cva({
 	base: {
@@ -12,6 +12,9 @@ const mobileCarouselContainerStyles = cva({
 		'&::-webkit-scrollbar': {
 			display: 'none',
 			height: '0',
+		},
+		'& > div': {
+			flex: '0 0 auto',
 		},
 	},
 	variants: {
@@ -37,17 +40,26 @@ const mobileCarouselContainerStyles = cva({
 type TProps = {
 	gap?: 'small' | 'medium';
 	gridSpace?: 'small' | 'medium';
+	classNameOverride?: string;
 	children: React.ReactNode;
 };
 
 const MobileCarousel = forwardRef<HTMLDivElement, TProps>(
-	({ gridSpace = 'small', gap = 'small', children }, ref) => {
+	(
+		{
+			gridSpace = 'small',
+			gap = 'small',
+			children,
+			classNameOverride = '',
+		},
+		ref,
+	) => {
 		const containerClass = mobileCarouselContainerStyles({
 			gridSpace,
 			gap,
 		});
 		return (
-			<div ref={ref} className={containerClass}>
+			<div ref={ref} className={cx(containerClass, classNameOverride)}>
 				{children}
 			</div>
 		);

@@ -126,9 +126,9 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 	}
 
 	const hasValidHighlightedTGID = useSelector(state => {
-		const { primaryCollection } =
+		const { primaryCollection, listingPrice } =
 			getProductCard(state, highlightTGID) ?? {};
-		return collectionId === primaryCollection?.id;
+		return collectionId === primaryCollection?.id && listingPrice !== null;
 	});
 
 	const guestCount = useSelector(state => {

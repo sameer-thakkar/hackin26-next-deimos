@@ -1,5 +1,5 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -40,10 +40,15 @@ export const TopWrapper = styled.div`
 	gap: 0.25rem;
 `;
 
-export const PhotoGalleryHeader = styled.div`
+export const PhotoGalleryHeader = styled.div<{ $hasMarginBottom?: boolean }>`
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
+	${({ $hasMarginBottom }) =>
+		$hasMarginBottom &&
+		css`
+			margin-bottom: 0.75rem;
+		`}
 
 	h2 {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};

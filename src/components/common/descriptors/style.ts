@@ -313,7 +313,12 @@ export const ComboMwebDrawerContainer = styled.div`
 		padding: 1rem 1.5rem 0 1rem;
 		border-bottom: 1px solid ${colors.GREY.E2};
 		gap: 1rem;
-		height: 2.8125rem;
+		height: 2.875rem;
+		overflow-x: auto;
+		overflow-y: hidden;
+		scroll-padding: 1rem;
+		scroll-snap-type: x mandatory;
+		overscroll-behavior-x: auto;
 	}
 
 	.drawer-tab-item {

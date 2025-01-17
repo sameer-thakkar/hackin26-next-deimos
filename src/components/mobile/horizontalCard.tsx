@@ -12,12 +12,12 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 /* Styled Components */
-const HorizontalCardWrapper = styled.div`
+const HorizontalCardWrapper = styled.div<{ $marginX?: string }>`
 	display: inline-block;
 	font-size: 10px;
 	vertical-align: top;
 	width: 8.75rem;
-	margin: 0 0.375rem;
+	margin: 0 ${({ $marginX }) => ($marginX ? $marginX : '0.375rem')};
 
 	.city-image {
 		width: 8.75rem;
@@ -72,6 +72,7 @@ const HorizontalCard = ({
 	imageURL,
 	renderImageInServer,
 	countryName,
+	marginX,
 }: Props) => {
 	const router = useRouter();
 
@@ -80,7 +81,7 @@ const HorizontalCard = ({
 	};
 
 	return (
-		<HorizontalCardWrapper onClick={handleClick}>
+		<HorizontalCardWrapper $marginX={marginX} onClick={handleClick}>
 			<Image
 				className='city-image'
 				src={imageURL}

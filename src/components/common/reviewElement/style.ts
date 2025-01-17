@@ -168,7 +168,8 @@ export const MobileCarouselContainer = styled.div<TExpandedProp>`
 `;
 
 const mobileCarouselWrapperExpandedStyles = css`
-	width: 5rem;
+	min-width: 5rem;
+	max-width: 5rem;
 	height: 6.625rem;
 	margin-right: 0.5rem;
 
@@ -178,7 +179,8 @@ const mobileCarouselWrapperExpandedStyles = css`
 `;
 
 export const MobileCarouselWrapper = styled.div<TExpandedProp>`
-	width: 6.125rem;
+	min-width: 6.125rem;
+	max-width: 6.125rem;
 	height: 8.25rem;
 	margin-right: 1rem;
 	overflow: hidden;

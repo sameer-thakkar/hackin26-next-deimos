@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
@@ -6,7 +6,10 @@ import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
-import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
+import type {
+	SwiperRefActions,
+	SwiperSlideChangedCbProps,
+} from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
@@ -17,7 +20,7 @@ import { PRODUCT_BANNER_SIZE } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 
-import { GalleryType, ImageUpload, IProductBanner } from './interface';
+import type { GalleryType, ImageUpload, IProductBanner } from './interface';
 
 const PlayButton = dynamic(
 	() =>
@@ -93,6 +96,7 @@ const ProductBannerCarousel: React.FC<
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
 	const [galleryMedias, setGalleryMedias] = useState(imageUploads);
+	const swiperRef = useRef<SwiperRefActions | null>(null);
 
 	const onSlideChanged = (e: SwiperSlideChangedCbProps) => {
 		setActiveSlide(e.index);
@@ -159,7 +163,8 @@ const ProductBannerCarousel: React.FC<
 				>
 					<Swiper
 						loop
-						autoPlay={!isBot}
+						swiperRef={swiperRef}
+						autoPlay={!isBot && !isGalleryOpen}
 						pauseAutoPlayOnHover
 						allowLoopOnMobile
 						onSlideChanged={onSlideChanged}
@@ -199,6 +204,7 @@ const ProductBannerCarousel: React.FC<
 					}
 					onClose={() => {
 						setGalleryOpen(false);
+						swiperRef.current?.nextSlide();
 					}}
 					videoUrl={videoUrl}
 					imageUploads={galleryMedias}

@@ -685,7 +685,7 @@ export const globalStyles = defineGlobalStyles({
 			WebkitOverflowScrolling: 'touch',
 			msOverflowStyle: 'none',
 			overflow: 'auto',
-			padding: '0 1.125rem 0.625rem',
+			padding: '0 1rem 0.625rem',
 			scrollbarWidth: 'none',
 			whiteSpace: 'nowrap',
 		},

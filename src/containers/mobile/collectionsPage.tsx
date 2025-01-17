@@ -216,7 +216,7 @@ const CollectionWrapper = styled.div`
 	}
 
 	.product-list-wrapper .product-grid-wrapper {
-		padding: 0 0.5rem 1.5rem 1rem;
+		padding: 0 0 1.5rem 1rem;
 	}
 
 	.top-attractions-carousel-wrapper {
@@ -246,7 +246,8 @@ const ExploreSectionContainer = styled.div`
 		margin: 2rem 1rem 0 1rem;
 	}
 
-	&.about-poi {
+	&.about-poi,
+	&.plan-your-visit {
 		margin-block-start: 3rem;
 		margin-block-end: 1rem;
 
@@ -254,6 +255,20 @@ const ExploreSectionContainer = styled.div`
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
 			@media (min-width: 768px) {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+			}
+		}
+	}
+	&.plan-your-visit {
+		margin-left: 0;
+		margin-right: 0;
+		.feed-section-header-title {
+			@media (max-width: 768px) {
+				margin-inline: 1rem;
+			}
+		}
+		.plan-your-visit-tab-panel {
+			@media (max-width: 768px) {
+				padding-inline: 1rem;
 			}
 		}
 	}
@@ -480,7 +495,7 @@ const FeedSectionContainer = styled.div`
 	}
 
 	.circular-categories-wrapper {
-		padding: 0 0.675rem 0.625rem;
+		padding: 0 1rem 0.625rem;
 	}
 `;
 
@@ -1148,7 +1163,7 @@ const CollectionsPage = ({
 			</Conditional>
 			<Conditional if={transportationOptions}>
 				<LazyComponent>
-					<ExploreSectionContainer className='about-poi'>
+					<ExploreSectionContainer className='plan-your-visit'>
 						<FeedSectionHeader
 							title={strings.PLAN_YOUR_VISIT}
 							headingType={'h2'}

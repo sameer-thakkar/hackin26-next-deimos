@@ -2101,7 +2101,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		"Vous n'avez pas aimé ? Nous vous remboursons. Et nous nous y engageons.",
 
 	HOME_PAGE_BANNER_HEADING:
-		'Les meilleures expériences au monde choisies avec soin',
+		'Les meilleures expériences au monde choisies pour vous',
 
 	SEARCH_RESULTS: 'Résultats de la recherche',
 	SEE_MORE_RESULTS_FOR: 'Voir plus de résultats pour',

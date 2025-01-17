@@ -626,17 +626,10 @@ const GlobalCategoryPageElements = ({
 
 					<Conditional if={!isLoading}>
 						<LSpan className='numbers-info'>
-							{totalItems > 1
-								? strings.formatString(
-										strings.CATEGORY_PAGE
-											.NUMBERS_OF_EXPERIENCES,
-										totalItems || 0,
-								  )
-								: strings.formatString(
-										strings.CATEGORY_PAGE
-											.NUMBERS_OF_EXPERIENCE,
-										totalItems || 0,
-								  )}
+							{strings.formatString(
+								strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
+								totalItems || 0,
+							)}
 						</LSpan>
 					</Conditional>
 				</ResultsDataAndCityName>

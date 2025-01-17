@@ -158,7 +158,12 @@ const PlanYourVisitSection = ({
 				</Tabs>
 			</StyledTabsContainer>
 			{filteredTabs?.map((tab, index) => (
-				<TabPanel active={activeTab === index}>{tab.tabPanel}</TabPanel>
+				<TabPanel
+					active={activeTab === index}
+					className='plan-your-visit-tab-panel'
+				>
+					{tab.tabPanel}
+				</TabPanel>
 			))}
 		</StyledContainer>
 	);

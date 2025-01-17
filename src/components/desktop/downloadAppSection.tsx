@@ -6,10 +6,8 @@ import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import {
-	getAppVendorIcons,
-	IPHONE_MOCKUP_IMAGE_URLS,
-} from 'Constants/constants';
+import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
+
 import { strings } from 'Constants/strings';
 
 const downloadAppSectionRecipe = sva({
@@ -107,12 +105,18 @@ type Props = {
 };
 
 const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
-	const langSlug = languageCode !== 'en' ? '/' + languageCode : '';
 	const { container, phoneWrapper, appDetails } = downloadAppSectionRecipe({
 		isMid,
 	});
 
-	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(languageCode);
+	const {
+		PLAY_STORE_IMAGE_URL,
+		APP_STORE_IMAGE_URL,
+		PLAY_STORE_LINK,
+		APP_STORE_LINK,
+		IPHONE_MOCKUP_IMAGE_URL,
+	} = getDownloadAppAssets(languageCode);
+
 	return (
 		<div className={container} data-qa-marker={'download-app-section'}>
 			<div className={appDetails}>
@@ -126,7 +130,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://apps.apple.com${langSlug}/app/headout-travel-experiences/id899327000?ls=1&mt=8`}
+						href={APP_STORE_LINK}
 						onMouseDown={e => {
 							e.stopPropagation();
 						}}
@@ -134,7 +138,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					>
 						<Image
 							alt='Download iPhone app'
-							src={APP_STORE}
+							src={APP_STORE_IMAGE_URL}
 							height={40}
 							width={120}
 						/>
@@ -142,7 +146,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					<a
 						rel='noopener noreferrer'
 						target='_blank'
-						href={`https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=${languageCode}`}
+						href={PLAY_STORE_LINK}
 						className={playStore}
 						onMouseDown={e => {
 							e.stopPropagation();
@@ -151,7 +155,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					>
 						<Image
 							alt='Download Android app'
-							src={PLAY_STORE}
+							src={PLAY_STORE_IMAGE_URL}
 							width={136}
 							height={40}
 						/>
@@ -163,7 +167,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 					<Image
 						alt='iphone'
 						className='image'
-						src={IPHONE_MOCKUP_IMAGE_URLS[languageCode]}
+						src={IPHONE_MOCKUP_IMAGE_URL}
 						height={400}
 						width={640}
 					/>

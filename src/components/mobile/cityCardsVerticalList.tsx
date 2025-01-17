@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -100,7 +101,12 @@ export const CityVerticalCard = ({
 					alt={displayName}
 				/>
 				<div className='city-description'>
-					<h3 className='city-name'>{displayName}</h3>
+					<h3 className='city-name'>
+						{strings.formatString(
+							strings.THINGS_TO_DO_IN_CITY,
+							displayName,
+						)}
+					</h3>
 					<h3 className='country-name'>{countryDisplayName}</h3>
 				</div>
 			</CityCardLink>

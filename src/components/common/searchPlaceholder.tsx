@@ -9,7 +9,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const container = css({
 	position: 'absolute',
 	left: '1rem',
-	height: '1.25rem',
+	height: '20px',
 	overflow: 'hidden',
 	pointerEvents: 'none',
 	display: 'flex',
@@ -48,9 +48,11 @@ const placeholderItem = cva({
 		typeLabel: {
 			regular: {
 				textStyle: 'Semantics/UI Label/Regular',
+				lineHeight: '[16px]',
 			},
 			medium: {
 				textStyle: 'Semantics/UI Label/Medium',
+				lineHeight: '[20px]',
 			},
 		},
 	},

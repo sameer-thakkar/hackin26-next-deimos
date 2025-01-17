@@ -526,7 +526,7 @@ CollectionsPage.getInitialProps = async ({
 	if (isDayTripCollection) {
 		pagePromisesList.push(
 			store.dispatch(
-				fetchCollectionsInfoById({ id, type: collectionType }),
+				fetchCollectionsInfoById({ id, type: collectionType, lang }),
 			),
 			store.dispatch(
 				fetchCityCollectionsBySubCategoryId({

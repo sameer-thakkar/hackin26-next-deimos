@@ -37,7 +37,7 @@ const toastNotification = css({
 		width: '100%',
 		opacity: 0,
 		borderRadius: '0',
-		padding: '15px 0',
+		padding: '15px 1rem',
 		top: '54px',
 		transform: 'translate(-50%, 0)',
 		transition: 'opacity 350ms linear',
@@ -258,9 +258,9 @@ const showNetworkError = (err: any) => {
 	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
 };
 
-const showConfirmation = (msg: any, timeout: any) => {
+const showConfirmation = (msg: any, timeout: any, topPosition?: string) => {
 	if (isServer() || !msg) return;
-	show(msg, 'confirmation', timeout);
+	show(msg, 'confirmation', timeout, {}, false, topPosition);
 };
 
 /* Export notification container */

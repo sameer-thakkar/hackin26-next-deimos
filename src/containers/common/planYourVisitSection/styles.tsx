@@ -31,12 +31,11 @@ export const StyledContainer = styled.div`
 `;
 export const StyledTabsContainer = styled.div`
 	@media (max-width: 768px) {
-		margin-inline: -1.5rem;
 		.tabs-header-container {
-			padding-inline-start: 1.5rem;
-			.mobile-tab:last-child {
-				padding-inline-end: 1.5rem;
-			}
+			scroll-padding: 1rem;
+			scroll-snap-type: x mandatory;
+			overscroll-behavior-x: auto;
+			padding-inline: 1rem;
 		}
 	}
 `;

@@ -1,7 +1,7 @@
 //@ts-nocheck
 
-import { Action } from 'redux';
-import { ThunkAction } from 'redux-thunk';
+import type { Action } from 'redux';
+import type { ThunkAction } from 'redux-thunk';
 
 import { notify } from 'Components/common/notify';
 
@@ -36,7 +36,7 @@ import {
 } from 'Actions/collections';
 import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import { ECollectionType } from 'ReduxTypes/collection';
+import type { ECollectionType } from 'ReduxTypes/collection';
 
 import {
 	COLLECTION_PAGE_SECTIONS,

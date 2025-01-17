@@ -2830,11 +2830,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             class="c4"
           >
             <div
-              class="pos_absolute left_1rem h_1.25rem overflow_hidden pointer-events_none d_flex mt_0.0625rem [@media_(max-width:_768px)]:text_semantic.text.grey.3 [@media_(max-width:_768px)]:mt_0.1875rem"
+              class="pos_absolute left_1rem h_20px overflow_hidden pointer-events_none d_flex mt_0.0625rem [@media_(max-width:_768px)]:text_semantic.text.grey.3 [@media_(max-width:_768px)]:mt_0.1875rem"
             >
               <span
                 aria-hidden="true"
-                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 role="presentation"
               >
                 Search for 
@@ -2845,42 +2845,42 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 role="presentation"
               >
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   experiences and cities
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Burj Khalifa
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Dubai
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Vatican Museums
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Rome
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Eiffel Tower
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   Paris
                 </span>
                 <span
-                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium"
+                  class="text_semantic.text.grey.3 mb_space.2 transition_opacity_0.4s_ease-in-out opacity_opacity.0 mr_space.4 first:opacity_opacity.100 [@media_(max-width:_768px)]:mr_space.3 textStyle_Semantics/UI_Label/Medium leading_[20px]"
                 >
                   experiences and cities
                 </span>
@@ -7159,7 +7159,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         href="/paris-disneyland-tickets/disneyland-paris-1-day-ticket-e-10209"
       >
         <div
-          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[21.375rem] [@media_only_screen_and_(max-width:_768px)]:h_[26.14rem] [@media_only_screen_and_(min-width:_768px)]:h_[25.0625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
+          class="bg_semantic.surface.light.grey.3 cursor_pointer rounded_radius.16 overflow_hidden [@media_only_screen_and_(max-width:_768px)]:w_[calc(100vw_-_3rem)] [@media_only_screen_and_(min-width:_768px)]:h_[25.0625rem] [@media_only_screen_and_(min-width:_768px)]:w_[75rem]"
         >
           <div />
         </div>
@@ -18470,7 +18470,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         >
           <a
             data-qa-marker="download-app-ios"
-            href="https://apps.apple.com/app/headout-travel-experiences/id899327000?ls=1&mt=8"
+            href="https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8"
             rel="noopener noreferrer"
             target="_blank"
           >

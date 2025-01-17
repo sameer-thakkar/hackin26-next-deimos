@@ -22,6 +22,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import MobileCarousel from './mobileCarousel';
+
 type Props = {
 	citiesMap?: any;
 	paramLang?: string;
@@ -77,11 +79,12 @@ const HorizontalCityCardList = ({
 				</Link>
 			</div>
 		</Conditional>
-		<div
-			className={classNames({
-				'circular-categories-wrapper clearfix': true,
+		<MobileCarousel
+			classNameOverride={classNames({
+				'circular-categories-wrapper': true,
 				'credits-circular-categories-spacing': isCreditsPage,
 			})}
+			gridSpace='medium'
 		>
 			{cityCodes.map((cityCode: any, index: any) => {
 				if (isHomePage && index > TOP_DESTINATIONS_COUNT - 1) return;
@@ -100,10 +103,11 @@ const HorizontalCityCardList = ({
 							paramLang,
 						})}
 						renderImageInServer={index < (imagesInView || 0)}
+						marginX='0'
 					/>
 				);
 			})}
-		</div>
+		</MobileCarousel>
 	</div>
 );
 

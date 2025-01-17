@@ -1,4 +1,4 @@
-import { MouseEvent, MouseEventHandler, ReactElement, ReactNode } from 'react';
+import type { MouseEventHandler, ReactElement, ReactNode } from 'react';
 
 export type TTabProps = {
 	children: ReactNode;
@@ -10,6 +10,7 @@ export type TTabProps = {
 export type TTabPanelProps = {
 	children: ReactElement;
 	active: boolean;
+	className?: string;
 };
 
 export type TTabsProps = {

@@ -78,6 +78,8 @@ export const FeedSectionHeader = styled.div`
 		.view-all-link-text {
 			color: ${colors.GREY['44']};
 			${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)};
+			white-space: nowrap;
+			margin-left: 1rem;
 		}
 
 		svg {

@@ -7,13 +7,15 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const SectionsTabCarouselContainer = styled.div<{
+	isOnCollectionsPage?: boolean;
 	$carouselTop?: number | string;
 	$hasBoxShadow?: boolean;
 }>`
 	display: flex;
 	overflow-x: scroll;
 	margin: 0.375rem 0;
-	padding: 0.75rem 1.25rem;
+	padding: ${({ isOnCollectionsPage }) =>
+		isOnCollectionsPage ? '0.75rem 1.25rem' : '0.75rem'};
 	position: sticky;
 	top: 3.5rem;
 	z-index: 99; // if changing this to over 100 [n], ensure you increase z-index of StickyFooter to be n+1.

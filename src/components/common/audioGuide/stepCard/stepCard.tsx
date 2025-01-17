@@ -11,9 +11,8 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 
 import { useMediaQuery } from 'Hooks/useMediaQuery';
 import type { audioGuideStepType } from 'Utils/audio-guide';
+import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-
-import { getAppVendorIcons } from 'Constants/constants';
 
 import { DownloadAppIcons, StepContainer, StepContainerDetails } from './style';
 
@@ -28,7 +27,8 @@ const StepCard = ({
 	const IMAGE_WIDTH = isDesktop ? 271 : 350;
 	const IMAGE_HEIGHT = isDesktop ? 278 : 281;
 
-	const { PLAY_STORE, APP_STORE } = getAppVendorIcons(lang);
+	const { PLAY_STORE_IMAGE_URL, APP_STORE_IMAGE_URL } =
+		getDownloadAppAssets(lang);
 
 	return (
 		<StepContainer
@@ -55,7 +55,7 @@ const StepCard = ({
 						>
 							<Image
 								alt='Download iPhone app'
-								src={APP_STORE}
+								src={APP_STORE_IMAGE_URL}
 								width={120}
 								height={40}
 							/>
@@ -68,7 +68,7 @@ const StepCard = ({
 						>
 							<Image
 								alt='Download Android app'
-								src={PLAY_STORE}
+								src={PLAY_STORE_IMAGE_URL}
 								width={136}
 								height={40}
 							/>

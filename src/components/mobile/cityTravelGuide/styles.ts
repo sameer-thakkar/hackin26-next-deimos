@@ -118,7 +118,7 @@ export const travelGuideStyles = sva({
 				margin: '0 1rem 3rem',
 			},
 			'& .circular-categories-wrapper': {
-				padding: '0 0.625rem 0.625rem',
+				padding: '0 1rem 0.625rem',
 			},
 			'& .product-card-v3 .review-count': {
 				color: 'sesemantic.text.candy',

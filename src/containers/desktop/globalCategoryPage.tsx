@@ -384,15 +384,9 @@ const GlobalCategoryPageElements = ({
 								<span className={'product-count-text'}>
 									{isLoading
 										? strings.LOADING
-										: totalItems > 1
-										? strings.formatString(
-												strings.CATEGORY_PAGE
-													.NUMBERS_OF_EXPERIENCES,
-												totalItems || 0,
-										  )
 										: strings.formatString(
 												strings.CATEGORY_PAGE
-													.NUMBERS_OF_EXPERIENCE,
+													.NUMBERS_OF_EXPERIENCES,
 												totalItems || 0,
 										  )}
 								</span>

@@ -174,7 +174,7 @@ export const NL = {
 	PPRS_RATINGS_AND_REVIEWS: 'Waarderingen & Reviews',
 
 	PPRS_AGGREGATED_COUNTRIES:
-		'Bezoekers uit <strong>{0}</strong> en <strong>{0} andere landen</strong> hebben genoten van deze ervaring',
+		'Bezoekers uit <strong>{0}</strong> en <strong>{1} andere landen</strong> hebben genoten van deze ervaring',
 
 	PPPR_SHOW_MORE_CTA: 'Toon meer recensies',
 

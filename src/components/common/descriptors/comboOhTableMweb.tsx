@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 
@@ -41,6 +41,7 @@ const ComboOhTableMweb = ({
 	freeEntryDays = {},
 }: TComboOhTableMwebProps) => {
 	const [selectedIndex, setSelectedIndex] = useState(0);
+	const tabRefs = useRef<HTMLButtonElement[]>([]);
 	const currentOh = useMemo(
 		() => daySchedules[selectedIndex],
 		[selectedIndex, daySchedules],
@@ -76,11 +77,20 @@ const ComboOhTableMweb = ({
 							'drawer-tab-item': true,
 							selected: poiName === currentOh.poiName,
 						})}
-						onClick={() => setSelectedIndex(index)}
+						ref={el => {
+							tabRefs.current[index] = el!;
+						}}
+						onClick={() => {
+							setSelectedIndex(index);
+							tabRefs.current[index]?.scrollIntoView({
+								behavior: 'smooth',
+								inline: 'center',
+							});
+						}}
 					>
 						{truncateWithEllipsis({
 							text: poiName,
-							limit: 20,
+							limit: 32,
 						})}
 					</button>
 				))}

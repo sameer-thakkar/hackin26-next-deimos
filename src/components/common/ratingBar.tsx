@@ -20,8 +20,13 @@ const RatingWrapper = styled.div`
 
 const RatingLabel = styled.div`
 	margin-right: 1.25rem;
-
+	min-width: 120px;
+	width: 120px;
+	max-width: 120px;
 	@media (max-width: 768px) {
+		width: initial;
+		max-width: initial;
+		min-width: initial;
 		margin-right: 1.625rem;
 	}
 `;

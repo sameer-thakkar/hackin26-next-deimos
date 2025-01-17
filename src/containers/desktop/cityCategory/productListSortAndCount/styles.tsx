@@ -13,7 +13,7 @@ export const StyledProductListSortAndCountContainer = styled.div`
 	width: 100%;
 
 	.product-count-text {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${Colors.GREY['66']};
 	}
 
