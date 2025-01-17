@@ -6,35 +6,36 @@ import { COUNTRY_CODES } from 'Components/common/vouchers/voucher/interface';
 import { HEADOUT_HELP_NUMBERS } from 'Constants/constants';
 
 export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
+	const experienceCountryCode = getCountryCodeFromCountry(experienceCountry);
 	const isAUS =
-		experienceCountry == COUNTRY_CODES.AUS ||
+		experienceCountryCode == COUNTRY_CODES.AUS ||
 		cardCountry == COUNTRY_CODES.AUS;
 	const isUAE =
-		experienceCountry == COUNTRY_CODES.UAE ||
+		experienceCountryCode == COUNTRY_CODES.UAE ||
 		cardCountry == COUNTRY_CODES.UAE;
 	const isFR =
-		experienceCountry == COUNTRY_CODES.FRANCE ||
+		experienceCountryCode == COUNTRY_CODES.FRANCE ||
 		cardCountry == COUNTRY_CODES.FRANCE;
 	const isES =
-		experienceCountry == COUNTRY_CODES.SPAIN ||
+		experienceCountryCode == COUNTRY_CODES.SPAIN ||
 		cardCountry == COUNTRY_CODES.SPAIN;
 	const isSG =
-		experienceCountry == COUNTRY_CODES.SINGAPORE ||
+		experienceCountryCode == COUNTRY_CODES.SINGAPORE ||
 		cardCountry == COUNTRY_CODES.SINGAPORE;
 	const isMY =
-		experienceCountry == COUNTRY_CODES.MALAYSIA ||
+		experienceCountryCode == COUNTRY_CODES.MALAYSIA ||
 		cardCountry == COUNTRY_CODES.MALAYSIA;
 	const isPL =
-		experienceCountry == COUNTRY_CODES.POLAND ||
+		experienceCountryCode == COUNTRY_CODES.POLAND ||
 		cardCountry == COUNTRY_CODES.POLAND;
 	const isIT =
-		experienceCountry == COUNTRY_CODES.ITALY ||
+		experienceCountryCode == COUNTRY_CODES.ITALY ||
 		cardCountry == COUNTRY_CODES.ITALY;
 	const isPT =
-		experienceCountry == COUNTRY_CODES.PORTUGAL ||
+		experienceCountryCode == COUNTRY_CODES.PORTUGAL ||
 		cardCountry == COUNTRY_CODES.PORTUGAL;
 	const isUK =
-		experienceCountry == COUNTRY_CODES.UK ||
+		experienceCountryCode == COUNTRY_CODES.UK ||
 		cardCountry == COUNTRY_CODES.UK ||
 		(!isAUS && !isUAE && !isFR && !isES);
 
@@ -118,8 +119,6 @@ const HelpNumbersParagraph = ({ children }: { children: React.ReactNode }) => (
 const PhoneNumber = ({ number }: { number: string }) => (
 	<a
 		className={css({
-			color: '{colors.semantic.text.grey.2} !important',
-			textDecoration: 'none !important',
 			fontSize: '14px',
 		})}
 		href={`tel:${number}`}
@@ -127,3 +126,19 @@ const PhoneNumber = ({ number }: { number: string }) => (
 		{number}
 	</a>
 );
+
+/**
+ * Converts a country name to its corresponding country code using the COUNTRY_CODES enum
+ *
+ * @param country - The country name to convert (case insensitive)
+ * @returns The corresponding country code from COUNTRY_CODES enum, or undefined if not found
+ *
+ * Example:
+ * getCountryCodeFromCountry('usa') => 'US'
+ * getCountryCodeFromCountry('FRANCE') => 'FR'
+ * getCountryCodeFromCountry('invalid') => undefined
+ */
+const getCountryCodeFromCountry = (country: string) => {
+	// Convert country to uppercase to match enum keys and handle case-insensitive lookup
+	return COUNTRY_CODES[country?.toUpperCase() as keyof typeof COUNTRY_CODES];
+};
