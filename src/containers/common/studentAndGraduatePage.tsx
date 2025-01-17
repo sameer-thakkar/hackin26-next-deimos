@@ -7,13 +7,13 @@ import HelmetUtilities from 'Utils/helmetUtils';
 import { STUDENTBEANS_CONNECT_LINK } from 'Constants/constants';
 
 const StyledStudentAndGraduateSection = styled.div`
-    max-width: 75rem;
-    padding: 1.25rem 0.625rem 1.25rem;
-    @media(min-width: 720px) {
-        margin: 1.25rem auto 0 auto;
-        padding: unset;
-    }
-}`;
+	max-width: 75rem;
+	padding: 1.25rem 0.625rem 1.25rem;
+	@media (min-width: 720px) {
+		margin: 1.25rem auto 0 auto;
+		padding: unset;
+	}
+`;
 
 interface Props {
 	lang: string;
