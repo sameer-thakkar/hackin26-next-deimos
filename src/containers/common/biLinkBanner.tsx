@@ -1,6 +1,5 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 
 import { UrgencyBannerSticky } from '@headout/aqua';
 
@@ -14,12 +13,7 @@ const BiLinkBanner = ({
 	setShowTimerPopUp,
 	isBiLinkCouponApplied,
 	shouldRemoveUrgencyBanner,
-}: {
-	location: BaseRouter;
-	setShowTimerPopUp: React.Dispatch<React.SetStateAction<boolean>>;
-	isBiLinkCouponApplied?: boolean;
-	shouldRemoveUrgencyBanner?: boolean;
-}) => {
+}: any) => {
 	const canCurrentPageShowSticky = !(
 		checkRouteMatch('/confirmation', location) ||
 		checkRouteMatch('/help', location) ||
@@ -46,8 +40,8 @@ const BiLinkBanner = ({
 		<UrgencyBannerSticky
 			biLink={biLink}
 			setShowTimerPopUp={setShowTimerPopUp}
-			shouldRemoveUrgencyBanner={!!shouldRemoveUrgencyBanner}
-			isBiLinkCouponAutoApplied={!!isBiLinkCouponApplied}
+			shouldRemoveUrgencyBanner={shouldRemoveUrgencyBanner}
+			isBiLinkCouponAutoApplied={isBiLinkCouponApplied}
 		/>
 	);
 };
