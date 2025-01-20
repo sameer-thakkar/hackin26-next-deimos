@@ -120,6 +120,7 @@ const CollectionCard = ({
 }: any) => {
 	const {
 		displayName,
+		media,
 		heroImageUrl,
 		heroMedia,
 		cardMedia,
@@ -131,8 +132,14 @@ const CollectionCard = ({
 		name,
 	} = collectionCardInfo;
 
-	const imageURL =
+	let imageURL =
 		cardImageUrl || cardMedia?.url || heroImageUrl || heroMedia?.url;
+
+	// Fallback to the image url inside media array if the imageURL is a video.
+	if (imageURL.includes('.mp4')) {
+		const image = media?.find((item: any) => item.type === 'IMAGE');
+		imageURL = image?.url;
+	}
 
 	if (!urlSlugs) return null;
 
