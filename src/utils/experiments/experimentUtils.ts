@@ -61,13 +61,6 @@ export const getABTestingVariantBySandboxId = (
 	additionalEventProps: any = {},
 ) => {
 	const experiment = EXPERIMENTS[EXPERIMENT_NAME as keyof typeof EXPERIMENTS];
-
-	if (
-		EXPERIMENT_NAME === EXPERIMENT_NAMES.BOOKING_FLOW_CSR &&
-		sandboxId === 'testing'
-	)
-		return VARIANTS.TREATMENT;
-
 	const experimentOverride =
 		typeof window !== 'undefined'
 			? getQueryObject(window?.location)?.[COOKIE.EXPERIMENT_OVERRIDE] ??

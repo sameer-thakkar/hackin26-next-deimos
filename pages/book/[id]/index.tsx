@@ -507,33 +507,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		currentUrl,
 	};
 
-	const isHSIDValid = hsid && hsid !== HSID_DEFAULT_VALUE;
-
-	const experimentOverrideCookie =
-		(Object.keys(cookieData).includes(COOKIE.EXPERIMENT_OVERRIDE) &&
-			cookieData[COOKIE.EXPERIMENT_OVERRIDE]) ??
-		{};
-	const experimentOverrideQuery = query?.experimentOverride;
-	const variant =
-		experimentOverrideQuery ||
-		experimentOverrideCookie ||
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
-			hsid,
-			true,
-		);
-
-	if (checkIfProductEnabledForCSRFlow(product) && isHSIDValid) {
-		if (isServer) {
-			res.setHeader('Cache-Control', `max-age=3600`);
-		}
-		if (variant === VARIANTS.TREATMENT)
-			return {
-				helmetFunctions,
-				cookies,
-				location,
-				isServer,
-			};
+	if (checkIfProductEnabledForCSRFlow(product)) {
+		return {
+			helmetFunctions,
+			cookies,
+			location,
+			isServer,
+		};
 	}
 
 	if (isServer) {

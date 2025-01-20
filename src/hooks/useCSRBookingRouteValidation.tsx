@@ -2,8 +2,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import useABTesting from 'Hooks/useABTesting';
-import { trackEvent } from 'Utils/analytics';
 import {
 	checkIfProductEnabledForCSRFlow,
 	getBookingFlowRoutes,
@@ -84,7 +82,6 @@ import {
 	FLEXIBLE_START_TIME,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const getSelectionInfoFromUrl = (location: any) => ({
 	dateFromUrl: getDateFromUrl(location),
@@ -140,13 +137,6 @@ const useCSRBookingRouteValidation = (props: {
 		calculatedPagesRoute: ssrLocation.pathname,
 	});
 	const comboConfigDataRef = useRef(comboConfigInitialValue);
-	const experimentVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
-		noTrack: true,
-	});
-
-	const shouldUseCSRValidation = experimentVariant === VARIANTS.TREATMENT;
-
 	const isCheckoutPage = asPath.includes('/checkout');
 	const deviceType = PlatformUtils.isDesktop()
 		? DEVICE_TYPE.DESKTOP
@@ -210,25 +200,9 @@ const useCSRBookingRouteValidation = (props: {
 	});
 	const isCombo = product?.flowType === BOOKING_FLOW_TYPE.COMBO;
 
-	const isProductEnabledForCSRFlow = checkIfProductEnabledForCSRFlow(product);
 	const isCSRRouteValidaitonEnabled =
-		shouldUseCSRValidation && isProductEnabledForCSRFlow;
+		checkIfProductEnabledForCSRFlow(product);
 	const isPricingReady = pricing?.availabilities?.length;
-
-	useEffect(() => {
-		if (
-			isProductEnabledForCSRFlow &&
-			experimentVariant &&
-			!(window as any)['__csrTracked']
-		) {
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				'Experiment Name': EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
-				'Experiment Variant': experimentVariant,
-			});
-			(window as any)['__csrTracked'] = true;
-		}
-	}, [experimentVariant, isCSRRouteValidaitonEnabled]);
 
 	useEffect(() => {
 		const isMultiVariantComboProduct =

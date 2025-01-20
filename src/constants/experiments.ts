@@ -44,7 +44,6 @@ const REVIEW_MEDIA_VISIBILITY = 'Review Media Experiment';
 const SELECT_SCREEN_PAX = 'Dweb Pax Selection on Select Page 2024';
 const SELECT_REVAMP = 'Select Page Revamp 2.6';
 const HOHO_REVAMP = 'HOHO Select Page';
-const BOOKING_FLOW_CSR = 'Booking Flow CSR';
 const CROSS_SELL_EXPERIMENT = 'Cross Sell Experiment';
 const BROADWAY_SVG_EXPERIMENT = 'Broadway Disable Hifi Map Experiment';
 const SEARCH_EXPERIMENT = 'Cached Search Results Experiment';
@@ -59,7 +58,6 @@ const BRAND_LOADER_EXP = 'New Loader Experiment';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
-	BOOKING_FLOW_CSR,
 	BRAND_LOADER_EXP,
 	BROADWAY_SVG_EXPERIMENT,
 	CANCELLATION_INSURANCE_EXPERIMENT,
@@ -86,11 +84,6 @@ export const EXPERIMENTS = {
 	[ADD_ON_EXPERIMENT]: new Experiment(
 		ADD_ON_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[50, 50],
-	),
-	[BOOKING_FLOW_CSR]: new Experiment(
-		EXPERIMENT_NAMES.BOOKING_FLOW_CSR,
-		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
 		[50, 50],
 	),
 	[BRAND_LOADER_EXP]: new Experiment(
