@@ -77,6 +77,7 @@ export const BrandLoader = ({
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.BRAND_LOADER_EXP,
 				hsid,
+				true,
 			) === VARIANTS.TREATMENT
 		);
 	}, [hsid]);
