@@ -34,6 +34,7 @@ import {
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingFlexiCancellationOptIn } from 'Actions/booking';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import { FLEXI_CANCELLATION_SHIELD_SVG_URL } from '../constants';
@@ -266,7 +267,16 @@ export const FlexibleCancellationToggle = ({
 
 				<button
 					className={infoButtonStyles}
-					onClick={() => setShowFlexibleCancellationInfo(true)}
+					onClick={() => {
+						setShowFlexibleCancellationInfo(true);
+						trackEvent({
+							eventName: isMobile
+								? 'Swipesheet Viewed'
+								: 'Popup Viewed',
+							[ANALYTICS_PROPERTIES.POPUP_TYPE]:
+								'Flexible Cancellation',
+						});
+					}}
 				>
 					{strings.FLEXIBLE_CANCELLATION.KNOW_MORE}
 				</button>
