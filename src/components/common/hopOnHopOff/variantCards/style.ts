@@ -7,15 +7,18 @@ import { COLORS } from '@headout/fresh-aer';
 import { SingleTimeSlotContainer } from 'Components/common/DvtPicker/styles';
 import { SavedTag } from 'Components/common/priceBlock';
 import { PricingSection } from 'Components/common/priceTagSection';
+import { CardSliderWrapper } from 'Components/common/scrollableCardList';
 
+import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const VariantDetailsCard = styled.div<{
 	$selected: boolean;
 	$isUnavailable: boolean;
 	$showHoHoExperimentV2?: boolean;
+	$showHopOnHopOffRevampExperiment: boolean;
 }>`
-	${({ $showHoHoExperimentV2 }) =>
+	${({ $showHoHoExperimentV2, $showHopOnHopOffRevampExperiment }) =>
 		$showHoHoExperimentV2
 			? `
 		width: 13.935rem;
@@ -23,8 +26,10 @@ export const VariantDetailsCard = styled.div<{
 		position: relative;
 	`
 			: `
-		width: 9.5rem;
-		min-width: 9.5rem;
+		width: ${$showHopOnHopOffRevampExperiment ? '15.625rem' : '9.5rem'};
+		min-width: ${$showHopOnHopOffRevampExperiment ? '15.625rem' : '9.5rem'};
+		position: relative;
+
 	`}
 
 	border-radius: 0.75rem;
@@ -44,10 +49,12 @@ export const VariantDetailsCard = styled.div<{
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
-		justify-content: start;
+		justify-content: ${$showHopOnHopOffRevampExperiment =>
+			$showHopOnHopOffRevampExperiment ? 'space-between' : 'start'};
+
 		.name {
-			${({ $showHoHoExperimentV2 }) =>
-				$showHoHoExperimentV2
+			${({ $showHoHoExperimentV2, $showHopOnHopOffRevampExperiment }) =>
+				$showHoHoExperimentV2 || $showHopOnHopOffRevampExperiment
 					? `
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 				color: ${COLORS.GRAY.G1};
@@ -57,6 +64,9 @@ export const VariantDetailsCard = styled.div<{
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
 				color: ${COLORS.GRAY.G2};
 			`}
+			${({ $showHopOnHopOffRevampExperiment }) =>
+				$showHopOnHopOffRevampExperiment &&
+				`font-family: ${fonts.HALYARD.TEXT}; letter-spacing: 0`}
 		}
 
 		.next-on {
@@ -73,8 +83,12 @@ export const VariantDetailsCard = styled.div<{
 		}
 	}
 	.description {
-		${({ $showHoHoExperimentV2, $selected }) =>
-			$showHoHoExperimentV2 &&
+		${({
+			$showHoHoExperimentV2,
+			$selected,
+			$showHopOnHopOffRevampExperiment,
+		}) =>
+			($showHoHoExperimentV2 || $showHopOnHopOffRevampExperiment) &&
 			`
 			border-top: 1px solid ${$selected ? COLORS.PURPS_LEVEL[15] : COLORS.GRAY.G6};
 			padding: 12px 0 5px;
@@ -82,6 +96,7 @@ export const VariantDetailsCard = styled.div<{
 			margin-left: -12px;
 			width: calc(100% + 24px);
 			padding: 0 12px;
+			padding-top: ${$showHopOnHopOffRevampExperiment ? '0.25rem' : 'inherit'};
 			ul {
 				li {
 
@@ -104,8 +119,10 @@ export const VariantDetailsCard = styled.div<{
 	}
 
 	${PricingSection} {
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2 ? 'margin-top: 0.5rem;' : 'margin-top: 1rem;'}
+		${({ $showHoHoExperimentV2, $showHopOnHopOffRevampExperiment }) =>
+			$showHoHoExperimentV2 || $showHopOnHopOffRevampExperiment
+				? 'margin-top: 0.5rem;'
+				: 'margin-top: 1rem;'}
 		.price {
 			.scratch-price {
 				.from,
@@ -128,6 +145,14 @@ export const VariantDetailsCard = styled.div<{
 				`}
 
 				line-height: 1.125rem;
+
+				${({ $showHopOnHopOffRevampExperiment }) =>
+					$showHopOnHopOffRevampExperiment &&
+					`	${getFontDetailsByLabel(
+						TYPE_LABELS.SUBHEADING_LARGE,
+					)}; font-family: ${
+						fonts.HALYARD.TEXT
+					}; letter-spacing: 0; margin-top: 2px;`}
 			}
 		}
 
@@ -148,19 +173,27 @@ export const VariantDetailsCard = styled.div<{
 		`}
 	}
 
-	${({ $selected }) =>
+	${({ $selected, $showHopOnHopOffRevampExperiment }) =>
 		$selected &&
 		`
         background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
-        border-color: ${COLORS.BRAND_COLORS.PURPS};
+        border-color: ${
+			$showHopOnHopOffRevampExperiment
+				? COLORS.PURPS_LEVEL[40]
+				: COLORS.BRAND_COLORS.PURPS
+		}};
     `};
 
-	${({ $isUnavailable, $showHoHoExperimentV2 }) =>
+	${({
+		$isUnavailable,
+		$showHoHoExperimentV2,
+		$showHopOnHopOffRevampExperiment,
+	}) =>
 		$isUnavailable &&
 		`
         
 		${
-			$showHoHoExperimentV2
+			$showHoHoExperimentV2 || $showHopOnHopOffRevampExperiment
 				? `
 		.description {
 			ul {
@@ -214,7 +247,8 @@ export const VariantDetailsCard = styled.div<{
 	.sold-out-label {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
 		color: ${COLORS.GRAY.G4};
-		margin-top: 1rem;
+		margin-top: ${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment ? '0.5rem' : '1rem'};
 	}
 `;
 
@@ -253,6 +287,7 @@ export const TimeSelectorWrapper = styled.div<{
 
 export const VariantSelectorWrapper = styled.div<{
 	$showHoHoExperimentV2?: boolean;
+	$showHopOnHopOffRevampExperiment: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
@@ -271,18 +306,59 @@ export const VariantSelectorWrapper = styled.div<{
 		color: ${COLORS.GRAY.G2};
 	}
 
+	.error-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+		margin-bottom: 1rem;
+		margin-top: -0.5rem;
+		color: ${COLORS.TEXT.WARNING_RED_1};
+	}
+
 	.variants {
-		display: flex;
+		display: ${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment ? `block` : `flex`};
 		margin-bottom: 0.25rem;
 		gap: 0.75rem;
 		width: 100%;
+		position: relative;
+		max-width: ${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment ? `50rem` : `auto`};
 
-		overflow: scroll;
+		overflow: ${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment ? `visible` : `scroll`};
+
 		& ${VariantDetailsCard}:first-child {
-			margin-left: 1rem;
+			margin-left: ${({ $showHopOnHopOffRevampExperiment }) =>
+				$showHopOnHopOffRevampExperiment ? '0' : '1rem'};
 		}
 		& ${VariantDetailsCard}:last-child {
 			margin-right: 1rem;
+		}
+
+		& ${CardSliderWrapper} {
+			.prev-button {
+				right: 2.4rem;
+				top: -0.5rem;
+				left: unset;
+				margin-bottom: 1rem;
+
+				svg {
+					height: 1.6875rem;
+					width: 1.687rem;
+					fill: none;
+				}
+			}
+
+			.next-button {
+				right: 0rem;
+				top: -0.5rem;
+				margin-bottom: 1rem;
+				width: 2.25rem;
+				svg {
+					height: 1.6875rem;
+					width: 1.687rem;
+					fill: none;
+				}
+			}
 		}
 
 		.skeleton-card {

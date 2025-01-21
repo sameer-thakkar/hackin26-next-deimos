@@ -7,7 +7,7 @@ import { Gallery } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import Conditional from 'Components/common/conditional';
 import { Swiper } from 'Components/common/customSwiper';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
@@ -26,7 +26,7 @@ import {
 	SectionHeading,
 	SwiperContainer,
 } from './styles';
-import { TAttractionsCarousel, TAttractionsList } from './types';
+import type { TAttractionsCarousel, TAttractionsList } from './types';
 import { extractAttractionsData } from './utils';
 
 const CAROUSEL_DIR = {
@@ -51,7 +51,13 @@ const sortAttractions = (
 };
 
 const AttractionsCarousel = (props: TAttractionsCarousel) => {
-	const { routeSectionsData, index, showHoHoExperimentV2, tgid } = props;
+	const {
+		routeSectionsData,
+		index,
+		showHoHoExperimentV2,
+		tgid,
+		imageDimensions,
+	} = props;
 
 	const galleryRef = useRef<HTMLDivElement>(null);
 	const hasScrolled = useRef(false);
@@ -88,6 +94,7 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 	const topAttractions = attractionsList?.map((attraction, index) => (
 		<AttractionCard
 			{...attraction}
+			imageDimensions={imageDimensions}
 			index={index}
 			isMobile={!isDesktop}
 			key={attraction.name}
@@ -140,7 +147,7 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 							slidesToShow={5}
 							swiperRef={swiperRef}
 							onSlideChanged={onSlideChanged}
-							slideWidth={'145px'}
+							slideWidth='variable'
 						>
 							{topAttractions}
 						</Swiper>

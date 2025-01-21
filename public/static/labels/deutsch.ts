@@ -2470,10 +2470,11 @@ export const DE = {
 		OFF_PERCENT: '{0} % Rabatt',
 
 		CONTENT_TABS: {
-			Inclusions: 'Inklusive',
+			Selections: 'Auswahl',
+			Inclusions: 'Inbegriffen',
 			Routes: 'Routen',
 			Details: 'Details',
-			Reviews: 'Bewertungen',
+			Reviews: 'Rezensionen',
 		},
 	},
 

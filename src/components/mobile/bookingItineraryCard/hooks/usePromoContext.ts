@@ -17,10 +17,12 @@ export const usePromoContext = ({
 	isCombo = false,
 	shouldShowErrorToast = true,
 	id,
+	shouldSkipFetchBreakup = false,
 }: {
 	isCombo?: boolean;
 	shouldShowErrorToast?: boolean;
 	id: string;
+	shouldSkipFetchBreakup?: boolean;
 }) => {
 	const bookingContext = useBookingState({ id });
 	const previousBookingContext = usePreviousProps(bookingContext);
@@ -126,6 +128,8 @@ export const usePromoContext = ({
 		const { booking, pricing } = bookingContext;
 		const { id } = booking;
 		const isSeatmapProduct = isSeatmap(pricing);
+
+		if (shouldSkipFetchBreakup) return;
 
 		if (isSeatmapProduct) {
 			onFetchSeatmapBreakup({

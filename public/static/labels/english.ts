@@ -2092,6 +2092,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		OFF_PERCENT: '{0}% off',
 
 		CONTENT_TABS: {
+			Selections: 'Selections',
 			Inclusions: 'Inclusions',
 			Routes: 'Routes',
 			Details: 'Details',

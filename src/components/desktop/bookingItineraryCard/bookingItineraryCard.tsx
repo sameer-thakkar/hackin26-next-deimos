@@ -7,7 +7,6 @@ import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
 import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
-import Sticky from 'Components/common/sticky';
 import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/usePromoContext';
 
 import {
@@ -38,6 +37,7 @@ import { Selection } from './components/selection';
 import { Summary } from './components/summary';
 import { useBookingCardCheckoutContext } from './hooks/useBookingCardCheckoutContext';
 import { useDiscountContext } from './hooks/useDiscountContext';
+import type { BannerVariant, SummaryVariant } from './types';
 
 type BookingItineraryCardPropsType = {
 	productTags?: any;
@@ -66,9 +66,15 @@ type BookingItineraryCardPropsType = {
 	onPaymentCapture?: () => void;
 	id: string;
 	shouldTrackHomeCurrencyExperiment?: boolean;
+	bannerVariant?: BannerVariant;
+	summaryVariant?: SummaryVariant;
+	showDefaultVariantWhenNoSelection?: boolean;
+	onEditButtonClick?: (index: number) => void;
+	isEditButtonHyperLink?: boolean;
+	shouldSkipFetchBreakup?: boolean;
 };
 
-const Container = styled.div`
+export const BookingItineraryCardContainer = styled.div`
 	position: relative;
 	background: #fff;
 	border: 1px solid ${colors.GREY_DS.G6};
@@ -102,6 +108,12 @@ export const BookingItineraryCard = ({
 	paypalOnClick,
 	onPaymentCapture,
 	shouldTrackHomeCurrencyExperiment,
+	bannerVariant,
+	summaryVariant,
+	showDefaultVariantWhenNoSelection = false,
+	isEditButtonHyperLink = true,
+	onEditButtonClick,
+	shouldSkipFetchBreakup = false,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
@@ -114,7 +126,11 @@ export const BookingItineraryCard = ({
 	const hidePricingBlock =
 		isCombo && isOnSelectPage && unchosenTourDateIndexes?.length !== 0;
 
-	usePromoContext({ isCombo, id });
+	usePromoContext({
+		isCombo,
+		id,
+		shouldSkipFetchBreakup,
+	});
 
 	const iternaryCardContainerRef = useRef<HTMLDivElement | null>(null);
 
@@ -145,11 +161,12 @@ export const BookingItineraryCard = ({
 
 	return (
 		<StickyContainer>
-			<Container ref={iternaryCardContainerRef}>
+			<BookingItineraryCardContainer ref={iternaryCardContainerRef}>
 				<Banner
 					id={id}
 					itineraryCardContainerRef={iternaryCardContainerRef}
 					hideDiscountSection={hidePricingBlock}
+					variant={bannerVariant}
 				/>
 				<RenderOneOf
 					positionalConditions={[
@@ -165,11 +182,20 @@ export const BookingItineraryCard = ({
 						id={id}
 					/>
 					<>
-						<Selection id={id} seatNumbers={seatNumbers} />
+						<Selection
+							id={id}
+							seatNumbers={seatNumbers}
+							showDefaultVariantWhenNoSelection={
+								showDefaultVariantWhenNoSelection
+							}
+							onEditButtonClick={onEditButtonClick}
+							isEditButtonHyperLink={isEditButtonHyperLink}
+						/>
 						<Conditional
 							if={
-								areSelectionValidated ||
-								isExternalSeatmapProduct(product)
+								(areSelectionValidated ||
+									isExternalSeatmapProduct(product)) &&
+								summaryVariant !== 'onlyPrice'
 							}
 						>
 							<PaxDetail
@@ -182,9 +208,16 @@ export const BookingItineraryCard = ({
 
 					<AirportTransferSelectionInfo />
 				</RenderOneOf>
-				<Conditional if={hasFeeDiscountSection && !hidePricingBlock}>
+				<Conditional
+					if={
+						hasFeeDiscountSection &&
+						!hidePricingBlock &&
+						summaryVariant !== 'onlyPrice'
+					}
+				>
 					<Discount id={id} />
 				</Conditional>
+
 				<Summary
 					id={id}
 					hidePricingBlock={hidePricingBlock}
@@ -205,8 +238,9 @@ export const BookingItineraryCard = ({
 					shouldTrackHomeCurrencyExperiment={
 						shouldTrackHomeCurrencyExperiment
 					}
+					variant={summaryVariant}
 				/>
-			</Container>
+			</BookingItineraryCardContainer>
 			<Conditional if={!isOnSelectPage}>
 				<Cashback seatNumbers={seatNumbers} id={id} />
 			</Conditional>

@@ -2011,10 +2011,11 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		OFF_PERCENT: '{0}% korting',
 
 		CONTENT_TABS: {
-			Inclusions: 'Inclusies',
+			Selections: 'Opties',
+			Inclusions: 'Inbegrepen',
 			Routes: 'Routes',
 			Details: 'Details',
-			Reviews: 'Reviews',
+			Reviews: 'Beoordelingen',
 		},
 	},
 

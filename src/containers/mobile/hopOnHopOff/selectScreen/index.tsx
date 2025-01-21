@@ -106,10 +106,12 @@ const HopOnHopOffSelectScreenMobile = ({
 	children,
 	showHoHoExperimentV2,
 	isPaxSelection = false,
+	showHopOnHopOffRevampExperiment,
 }: {
 	children?: ReactNode;
 	isPaxSelection?: boolean;
 	showHoHoExperimentV2: boolean;
+	showHopOnHopOffRevampExperiment: boolean;
 }) => {
 	const { query } = useRouter();
 	const { id, lang } = query;
@@ -269,6 +271,9 @@ const HopOnHopOffSelectScreenMobile = ({
 					onProceedToCheckout(selectedTime);
 				}}
 				showHoHoExperimentV2={showHoHoExperimentV2}
+				showHopOnHopOffRevampExperiment={
+					showHopOnHopOffRevampExperiment
+				}
 			/>
 			<ContentSectionWrapper
 				id='content-section-wrapper'

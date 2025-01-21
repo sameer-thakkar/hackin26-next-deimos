@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import RouteMap from 'Containers/common/Itinerary/Map';
-import {
+import type {
 	TOnClickTrackEvent,
 	TOnZoomTrackEvent,
 } from 'Containers/common/Itinerary/Map/interface';
@@ -14,7 +14,7 @@ import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { MapContainer } from './styles';
-import { TRouteMap } from './types';
+import type { TRouteMap } from './types';
 
 const HOHORouteMap = (props: TRouteMap) => {
 	const {

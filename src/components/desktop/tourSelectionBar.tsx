@@ -141,6 +141,7 @@ type TourSelectionBarElementsProps = {
 	showPax?: boolean;
 	booking?: any;
 	priceProfileType?: string;
+	disableAutomaticScroll?: boolean;
 };
 
 const TourSelectionBarElements = ({

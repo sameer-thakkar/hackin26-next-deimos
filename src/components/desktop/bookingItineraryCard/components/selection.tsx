@@ -1,4 +1,4 @@
-import { ReactElement } from 'react';
+import type { ReactElement } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -60,7 +60,7 @@ const trackAnalytics = ({ type, id }: { type: string; id: string }) => {
 	});
 };
 
-const Container = styled.div<{
+export const Container = styled.div<{
 	$isMobileStrip?: boolean;
 	$isDesktop?: boolean;
 }>`
@@ -136,6 +136,18 @@ const EditLink = styled.button<{ $isMobileStrip?: boolean }>`
 	text-transform: uppercase;
 	color: ${colors.BEACH};
 	margin-top: 1px;
+	padding: 0.125rem 0.375rem;
+
+	&:hover {
+		background-color: ${colors.GREY_DS.G8};
+		border-radius: 0.25rem;
+		transition: background-color 0.25s ease-in-out;
+	}
+
+	&:active {
+		transform: scale(0.98);
+		transition: transform 0.25s ease-in-out;
+	}
 `;
 
 const MarginedBlock = styled.div`
@@ -199,6 +211,7 @@ export const SelectionLayout = ({
 	shouldTruncateDescription = true,
 	qaMarker,
 	isMobile,
+	isEditHyperLink = true,
 }: {
 	description: string | [string[]];
 	children: ReactElement;
@@ -214,6 +227,7 @@ export const SelectionLayout = ({
 	booking?: any;
 	qaMarker?: string;
 	isMobile?: boolean;
+	isEditHyperLink?: boolean;
 }) => {
 	const { push } = useRouter();
 	const isVariantEdit = editUrl?.includes('date');
@@ -227,6 +241,10 @@ export const SelectionLayout = ({
 	};
 
 	const onClickHandler = () => {
+		if (!isEditHyperLink) {
+			onClick?.();
+			return;
+		}
 		if (shouldShowEditLink && !isOpenDated) {
 			onClick?.();
 			push(editRoute, editUrl);
@@ -298,7 +316,7 @@ export const SelectionLayout = ({
 							</RenderOneOf>
 						)}
 					</DescriptionText>
-					<Conditional if={shouldShowEditLink}>
+					<Conditional if={shouldShowEditLink && description !== '-'}>
 						<EditLink
 							aria-label={`edit ${
 								isVariantEdit
@@ -328,11 +346,17 @@ export const Selection = ({
 	isMobileStrip = false,
 	isMobile = false,
 	id,
+	showDefaultVariantWhenNoSelection = false,
+	isEditButtonHyperLink = true,
+	onEditButtonClick,
 }: {
 	seatNumbers?: string[];
 	isMobileStrip?: boolean;
 	isMobile?: boolean;
 	id: string;
+	showDefaultVariantWhenNoSelection?: boolean;
+	isEditButtonHyperLink?: boolean;
+	onEditButtonClick?: (index: number) => void;
 }) => {
 	const { query } = useRouter();
 	const hsid = useSelector(state => getSandboxID(state));
@@ -360,10 +384,11 @@ export const Selection = ({
 	const isExternalSeatmap = isExternalSeatmapProduct(product);
 
 	const slotDescription =
-		time && product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID)
+		time &&
+		product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID) &&
+		selectedTime
 			? `${date} ${strings.AT} ${time}`
 			: date;
-
 	const editStage = getStage({
 		stageForDateSelect: true,
 		isMobile: isMobile || isMobileStrip,
@@ -426,6 +451,16 @@ export const Selection = ({
 
 	const { ticketDescription, tourFilters } = getBookingCardInfo();
 
+	const ticketDescriptionWithDefault = (() => {
+		if (Array.isArray(ticketDescription)) {
+			return ticketDescription;
+		}
+		if (showDefaultVariantWhenNoSelection) {
+			return ticketDescription ?? '-';
+		}
+		return ticketDescription;
+	})();
+
 	const getTourLanguageList = () => {
 		return tourFilters
 			?.map((lang: string) =>
@@ -453,7 +488,6 @@ export const Selection = ({
 				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
 			}),
 		);
-
 	return (
 		<Container
 			$isMobileStrip={isMobileStrip}
@@ -466,14 +500,18 @@ export const Selection = ({
 					description={slotDescription}
 					editRoute={slotEditRoute}
 					editUrl={slotEditUrl}
+					isEditHyperLink={isEditButtonHyperLink}
 					isOpenDated={isOpenDated}
 					getTicketValidityForOpenDated={
 						getTicketValidityForOpenDated
 					}
 					shouldShowEditLink={!checkIfGrandPrixProduct(product?.id)}
-					onClick={() =>
-						trackAnalytics({ type: 'Datetime', id: product?.id })
-					}
+					onClick={() => {
+						if (!isEditButtonHyperLink) {
+							onEditButtonClick?.(0);
+						}
+						trackAnalytics({ type: 'Datetime', id: product?.id });
+					}}
 					isMultiPartShow={
 						product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID)
 					}
@@ -535,13 +573,13 @@ export const Selection = ({
 				if={
 					Array.isArray(ticketDescription)
 						? ticketDescription.length > 0
-						: !!ticketDescription
+						: !!ticketDescriptionWithDefault
 				}
 			>
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
 					isMobile={isMobile}
-					description={ticketDescription}
+					description={ticketDescriptionWithDefault}
 					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}
@@ -549,9 +587,13 @@ export const Selection = ({
 					qaMarker={
 						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.VARIANT_NAME
 					}
-					onClick={() =>
-						trackAnalytics({ type: 'Tour', id: product?.id })
-					}
+					isEditHyperLink={isEditButtonHyperLink}
+					onClick={() => {
+						if (!isEditButtonHyperLink) {
+							onEditButtonClick?.(0);
+						}
+						trackAnalytics({ type: 'Tour', id: product?.id });
+					}}
 				>
 					{isMobileStrip ? (
 						<DestinationG3 aria-label='tour preference' />

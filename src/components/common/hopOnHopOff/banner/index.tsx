@@ -1,28 +1,26 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import Router, { useRouter } from 'next/router';
+import { useRouter } from 'next/router';
+
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import {
 	BackgroundElipse,
 	Banner,
 	BannerContentWrapper,
-	DescriptorSection,
 	ExperienceTitle,
 	ReviewSection,
 } from 'Components/common/hopOnHopOff/banner/styles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { LocationSvg, MapIconSvgNew, MapSvg } from 'Assets/svg/product';
-import { ClockMin } from 'Assets/svg/selectScreen';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
-import { isObject, truncateNumber } from 'Utils/gen';
+import { truncateNumber } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHohoDescriptors } from 'Utils/productUtils';
 import { getItineraries, getProduct } from 'Utils/stateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -31,8 +29,10 @@ import colors from 'Static/typography/colors';
 
 const HopOnHopOffBanner = ({
 	showHoHoExperimentV2,
+	showHopOnHopOffRevampExperiment,
 }: {
 	showHoHoExperimentV2: boolean;
+	showHopOnHopOffRevampExperiment?: boolean;
 }) => {
 	const { query } = useRouter();
 
@@ -135,7 +135,14 @@ const HopOnHopOffBanner = ({
 						<Conditional if={showRatings}>
 							<div className='review-count'>
 								{'('}
-								<LSpan className='underline'>
+								<LSpan
+									className={`underline ${css({
+										textStyle:
+											showHopOnHopOffRevampExperiment
+												? 'Semantics/UI Label/Large'
+												: undefined,
+									})}`}
+								>
 									{isMobile
 										? truncateNumber(reviewsCount)
 										: strings.formatString(
@@ -153,46 +160,6 @@ const HopOnHopOffBanner = ({
 				<ExperienceTitle $showHoHoExperimentV2={showHoHoExperimentV2}>
 					{name}
 				</ExperienceTitle>
-
-				<Conditional if={!showHoHoExperimentV2}>
-					<DescriptorSection>
-						<Conditional if={operatingHours || frequency}>
-							<div className='descriptor time-info'>
-								<ClockMin />
-								<span className='content'>
-									<Conditional if={operatingHours}>
-										{operatingHours}{' '}
-									</Conditional>
-									<Conditional if={frequency}>
-										| {frequency}
-									</Conditional>
-								</span>
-							</div>
-							<Conditional if={routeNames.length}>
-								<div className='descriptor routes-info'>
-									<MapIconSvgNew />
-									<span className='content'>
-										Routes: {routeNames.join(', ')}
-										<Conditional if={itineraries?.length}>
-											<span
-												className='details'
-												onClick={scrollToRoutesSection}
-											>
-												View details
-											</span>
-										</Conditional>
-									</span>
-								</div>
-							</Conditional>
-						</Conditional>
-						<Conditional if={startStop}>
-							<div className='descriptor time-info'>
-								<MapSvg />
-								<span className='content'>{startStop}</span>
-							</div>
-						</Conditional>
-					</DescriptorSection>
-				</Conditional>
 
 				<BackgroundElipse $position='right' />
 			</BannerContentWrapper>

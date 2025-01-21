@@ -1,8 +1,14 @@
+export type TAttractionsCarouselImageDimensions = {
+	width: number;
+	height: number;
+};
+
 export type TAttractionsCarousel = {
 	routeSectionsData: Record<string, any>[];
 	index: number;
 	tgid: number;
 	showHoHoExperimentV2?: boolean;
+	imageDimensions?: TAttractionsCarouselImageDimensions;
 };
 
 export type TAttractionsList = {
@@ -14,4 +20,5 @@ export type TAttractionsList = {
 export type TAttractionCard = TAttractionsList & {
 	index: number;
 	isMobile?: boolean;
+	imageDimensions?: TAttractionsCarouselImageDimensions;
 };

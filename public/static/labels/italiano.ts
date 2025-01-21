@@ -2594,8 +2594,9 @@ export const IT = {
 		OFF_PERCENT: '{0}% di sconto',
 
 		CONTENT_TABS: {
-			Inclusions: 'Cosa è incluso',
-			Routes: 'Itinerari',
+			Selections: 'Scelte',
+			Inclusions: 'Inclusioni',
+			Routes: 'Percorsi',
 			Details: 'Dettagli',
 			Reviews: 'Recensioni',
 		},

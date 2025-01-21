@@ -2586,10 +2586,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		OFF_PERCENT: '{0} % de réduction',
 
 		CONTENT_TABS: {
-			Inclusions: 'Inclus',
+			Selections: 'Sélections',
+			Inclusions: 'Inclusions',
 			Routes: 'Itinéraires',
 			Details: 'Détails',
-			Reviews: 'Commentaires',
+			Reviews: 'Avis',
 		},
 	},
 

@@ -294,6 +294,7 @@ describe('booking page getInitialProps', () => {
 					'Book The Lion King musical tickets in London at the best prices on Headout. Catch the show at Lyceum Theatre. ✓ Discounts ✓ Book Online ✓ Best Seats',
 				title: 'The Lion King Musical | London Tickets | Headout',
 			},
+
 			isCombo: false,
 			isServer: true,
 			location: {
@@ -312,6 +313,7 @@ describe('booking page getInitialProps', () => {
 			showRevampExperiment: false,
 			showCartPage: false,
 			showHoHoExperimentV2: true,
+			showHopOnHopOffRevampExperiment: false,
 		});
 	}, 10000);
 
@@ -418,6 +420,7 @@ describe('booking page getInitialProps', () => {
 			showRevampExperiment: false,
 			showCartPage: false,
 			showHoHoExperimentV2: true,
+			showHopOnHopOffRevampExperiment: false,
 		});
 	});
 
@@ -514,6 +517,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?variantId=34007',
 			},
+			// showHopOnHopOffRevampExperiment: false,
 			// showRevampExperiment: false,
 			// showCartPage: false,
 			// showHoHoExperimentV2: false,
@@ -588,6 +592,8 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date.19468=2024-04-05&pax.adult.19468=2&pax.child.19468=0&pax.infant.19468=0&variantId=34007&date.17000=2024-04-02&time.17000=10%3A30%3A00&pax.adult.17000=1&pax.child.17000=0&pax.infant.17000=0&time.19468=07%3A30%3A00',
 			},
+
+			// showHopOnHopOffRevampExperiment: false,
 			// showRevampExperiment: false,
 			// showCartPage: false,
 			// showHoHoExperimentV2: false,

@@ -5,7 +5,7 @@ import classNames from 'classnames';
 
 import RouteTimeline from '@headout/aer/src/molecules/RouteTimeline';
 
-import { Itinerary } from 'Containers/common/Itinerary/interface';
+import type { Itinerary } from 'Containers/common/Itinerary/interface';
 
 import Conditional from 'Components/common/conditional';
 import Modal from 'Components/common/modal';
@@ -27,7 +27,7 @@ import { DEVICE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import HOHORouteMap from '../routeMap';
-import { TItineraryMap } from '../routeMap/types';
+import type { TItineraryMap } from '../routeMap/types';
 
 import {
 	Button,
@@ -43,7 +43,7 @@ import {
 	Subtext,
 	Title,
 } from './styles';
-import { TRouteDetails } from './types';
+import type { TRouteDetails } from './types';
 import { extractStopsList, getScrollPercentage } from './utils';
 
 const RouteDetails = (props: TRouteDetails) => {

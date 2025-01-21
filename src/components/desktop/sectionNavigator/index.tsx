@@ -10,7 +10,7 @@ import { Text } from '@headout/eevee';
 
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import DynamicWidthContentCarousel from 'Components/desktop/dynamicWidthContentCarousel';
-import {
+import type {
 	SectionActiveHighlightMeta,
 	SectionNavigatorProps,
 } from 'Components/desktop/sectionNavigator/interface';

@@ -277,7 +277,7 @@ type BookingFlowRouteScreenProps = {
 	showFilters?: boolean | null;
 	priorityFilterType?: string;
 	showCartPage: boolean;
-	showHopOnHopOffRevampExperiment?: boolean;
+	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
 	isPriceFetchInProgress: boolean;
 	isRouteValidationPending: boolean;
@@ -424,6 +424,25 @@ const BookingFlowRouteScreen = ({
 					: VARIANTS.CONTROL,
 			});
 	}, [pricing, selectedDate]);
+
+	useEffect(() => {
+		if (
+			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
+			host.includes('hop-on-hop-off') &&
+			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+		) {
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					showHopOnHopOffRevampExperiment
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+			});
+		}
+	}, []);
+
 	const {
 		showDateLevelLikelyToSellOutBooster,
 		toursWithTopLevelLikelyToSellOut,
@@ -525,7 +544,12 @@ const BookingFlowRouteScreen = ({
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
 			case showHopOnHopOffRevampExperiment:
-				return <HopOnHopOffSelectScreen />;
+				return (
+					<HopOnHopOffSelectScreen
+						showHoHoExperimentV2={false}
+						showHopOnHopOffRevampExperiment
+					/>
+				);
 			default:
 				return (
 					<SelectScreenDesktop
@@ -560,6 +584,9 @@ const BookingFlowRouteScreen = ({
 				return (
 					<HopOnHopOffSelectScreenMobile
 						showHoHoExperimentV2={showHoHoExperimentV2}
+						showHopOnHopOffRevampExperiment={
+							showHopOnHopOffRevampExperiment
+						}
 					/>
 				);
 			case showRevampExperiment:
@@ -600,6 +627,9 @@ const BookingFlowRouteScreen = ({
 				<HopOnHopOffSelectScreenMobile
 					isPaxSelection
 					showHoHoExperimentV2={showHoHoExperimentV2}
+					showHopOnHopOffRevampExperiment={
+						showHopOnHopOffRevampExperiment
+					}
 				>
 					{/* <CombinedDateAndPaxSelectionDrawer /> */}
 					<SelectPaxScreenMobile />
@@ -663,6 +693,9 @@ const BookingFlowRouteScreen = ({
 					<HopOnHopOffSelectScreenMobile
 						isPaxSelection
 						showHoHoExperimentV2={showHoHoExperimentV2}
+						showHopOnHopOffRevampExperiment={
+							showHopOnHopOffRevampExperiment
+						}
 					>
 						{/* <CombinedDateAndPaxSelectionDrawer /> */}
 						<SelectTimeScreenMobile />

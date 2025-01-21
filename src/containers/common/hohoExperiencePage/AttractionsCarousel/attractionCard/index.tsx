@@ -1,15 +1,31 @@
 import Image from 'Components/common/image';
 
-import { TAttractionCard } from '../types';
+import type { TAttractionCard } from '../types';
 
 import { CardContent, CardWrapper, ImageWrapper } from './styles';
 
 const AttractionCard = (props: TAttractionCard) => {
 	const { name, imageUrl, stopName, isMobile, index } = props;
-	const IMAGE_DIMENSIONS = {
-		WIDTH: isMobile ? 104 : 133,
-		HEIGHT: isMobile ? 63 : 82,
-	};
+
+	const IMAGE_DIMENSIONS = (() => {
+		if (props.imageDimensions) {
+			return {
+				WIDTH: props.imageDimensions?.width,
+				HEIGHT: props.imageDimensions?.height,
+			};
+		}
+		if (isMobile) {
+			return {
+				WIDTH: 104,
+				HEIGHT: 63,
+			};
+		}
+		return {
+			WIDTH: 133,
+			HEIGHT: 82,
+		};
+	})();
+
 	const ATTRACTIONS_PLACEHOLDER =
 		'https://cdn-imgix-open.headout.com/MB/assets/attractions-placeholder.png';
 

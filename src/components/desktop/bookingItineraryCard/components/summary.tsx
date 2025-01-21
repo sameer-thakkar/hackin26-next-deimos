@@ -35,8 +35,10 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { useBreakupContext } from '../hooks/useBreakupContext';
 import { useSummaryCheckoutContext } from '../hooks/useSummaryCheckoutContext';
 import { useTermsAndConditionContext } from '../hooks/useTermsAndConditionContext';
+import type { SummaryVariant } from '../types';
 
 import { BillableAmount } from './billableAmount';
+import { OnlyPriceSummary } from './OnlyPriceSummary';
 
 const Layout = styled.div<{ $showBorder?: boolean }>`
 	${getRemValuesForStyling({
@@ -137,6 +139,7 @@ export const Summary = ({
 	onPaymentCapture,
 	id,
 	shouldTrackHomeCurrencyExperiment,
+	variant,
 }: {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -158,6 +161,7 @@ export const Summary = ({
 	onPaymentCapture?: () => void;
 	id: string;
 	shouldTrackHomeCurrencyExperiment?: boolean;
+	variant?: SummaryVariant;
 }) => {
 	const { lang, isDeactivated, hasValidSelections } =
 		useSummaryCheckoutContext({
@@ -214,6 +218,25 @@ export const Summary = ({
 			<BillableCurrency>{message}</BillableCurrency>
 		</PriceBreakupItemTooltip>
 	);
+
+	if (variant === 'onlyPrice') {
+		return (
+			<OnlyPriceSummary
+				productID={id}
+				onBookNowClick={onBookNowClick}
+				bookButtonText={bookButtonText}
+				paymentMethod={paymentMethod}
+				isOnSelectPage={isOnSelectPage}
+				clickToActionLoadingState={clickToActionLoadingState}
+				validateBookingRequest={validateBookingRequest}
+				getBookingRequest={getBookingRequest}
+				paypalOnClick={paypalOnClick}
+				onPaymentCapture={onPaymentCapture}
+				lang={lang}
+				isDeactivated={isDeactivated() || !hasValidSelections()}
+			/>
+		);
+	}
 
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>

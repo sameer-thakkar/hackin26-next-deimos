@@ -19,11 +19,8 @@ import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
-import type {
-	getCategoriesAndSubCategoriesInfo} from 'Utils/collectionsUtils';
-import {
-	getBreadCrumbsForFilterViewPage
-} from 'Utils/collectionsUtils';
+import type { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -38,8 +35,7 @@ import {
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
-import type {
-	getLocationObjectFromRouter} from 'Utils/urlUtils';
+import type { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import {
 	getFilters,
 	getPageNumberFromPageSortingParams,

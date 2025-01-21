@@ -10,8 +10,10 @@ export const HeaderWrapper = styled.div<{
 	$isDarkHeader?: boolean;
 	$showHoHoExperimentV2?: boolean;
 }>`
-	position: sticky;
-	top: 0;
+	position: ${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2 ? 'relative' : 'sticky'};
+	top: ${({ $showHoHoExperimentV2 }) =>
+		$showHoHoExperimentV2 ? 'unset' : 0};
 	display: flex;
 	justify-content: space-between;
 	height: 4.25rem;

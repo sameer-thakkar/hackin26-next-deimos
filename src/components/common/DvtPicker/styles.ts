@@ -248,6 +248,7 @@ export const Header = styled.div<{
 	$showHoHoExperimentV2?: boolean;
 	$hasScrolled: boolean;
 	$borderRadius?: string;
+	$showHopOnHopOffRevampExperiment?: boolean;
 }>`
 	position: relative;
 	border-radius: 0.625rem 0.625rem 0 0;
@@ -269,12 +270,25 @@ export const Header = styled.div<{
 		height: 63px;
 		background: #f8f8f8;
 	`}
+
 	min-width: 100%;
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 
 	border-bottom: 1px solid ${COLORS.GRAY.G6};
+
+	${({ $showHopOnHopOffRevampExperiment }) =>
+		$showHopOnHopOffRevampExperiment
+			? `
+
+		height: 90px;
+		background: ${COLORS.BRAND_COLORS.WHITE};
+		border-bottom: 0;
+		gap: 0.5rem
+
+`
+			: ``};
 
 	.more-dates {
 		display: flex;
@@ -284,12 +298,16 @@ export const Header = styled.div<{
 		align-items: center;
 		box-sizing: border-box;
 		width: 3.5625rem;
-		height: 100%;
+		height: ${$showHopOnHopOffRevampExperiment =>
+			$showHopOnHopOffRevampExperiment ? 'max-content' : '100%'};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		font-weight: 300;
 		gap: 0.25rem;
 		color: ${COLORS.GRAY.G2};
-		border-left: 1px solid ${COLORS.GRAY.G6};
+		border-left: ${$showHopOnHopOffRevampExperiment =>
+			$showHopOnHopOffRevampExperiment
+				? 'none'
+				: `1px solid ${COLORS.GRAY.G6}`};
 		padding: 0.5rem 0.3438rem 0.4375rem;
 		text-align: center;
 		border-radius: 0 0.625rem 0 0;
@@ -304,6 +322,15 @@ export const Header = styled.div<{
 				background: ${COLORS.GRAY.G7};
 			}
 		}
+
+		${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment &&
+			`
+		border-radius: 0.5rem;
+		border: 1px solid ${COLORS.GRAY.G6};
+		border-bottom: 2px solid ${COLORS.GRAY.G6};
+		height: max-content;
+	`}
 	}
 
 	@media (max-width: 768px) {
@@ -318,7 +345,8 @@ export const Header = styled.div<{
 	}
 	#selected-underline {
 		width: 3rem;
-		height: 0.1875rem;
+		height: ${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment ? 0 : '0.1875rem'};
 		border-radius: 0.375rem;
 		background-color: ${COLORS.BRAND_COLORS.PURPS};
 		position: absolute;
@@ -341,6 +369,7 @@ export const HeaderDateItem = styled.div<{
 	$selected?: boolean;
 	$unavailable?: boolean;
 	$showHoHoExperimentV2?: boolean;
+	$showHopOnHopOffRevampExperiment?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
@@ -355,10 +384,14 @@ export const HeaderDateItem = styled.div<{
 			height: 4.75rem;
 			justify-content: flex-start;
 			padding-top: 6px;
-
 		`
 			: 'height: 4rem;'}
-
+	${({ $showHopOnHopOffRevampExperiment }) =>
+		$showHopOnHopOffRevampExperiment &&
+		`
+			height: 4.4375rem; 
+			margin-right: 0.5rem;
+		`}
 	.item {
 		display: flex;
 		flex-direction: column;
@@ -371,6 +404,12 @@ export const HeaderDateItem = styled.div<{
 		`}
 
 		border-radius: 0.25rem;
+
+		${({ $showHopOnHopOffRevampExperiment }) =>
+			$showHopOnHopOffRevampExperiment &&
+			`
+			border-radius: 0.5rem;
+		`}
 
 		.day {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
@@ -388,6 +427,11 @@ export const HeaderDateItem = styled.div<{
 			margin-top: 0.5rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 			color: ${COLORS.GRAY.G2};
+			${({ $showHopOnHopOffRevampExperiment }) =>
+				$showHopOnHopOffRevampExperiment &&
+				`
+				font-weight: 500;
+				`}
 		}
 
 		${({ $unavailable, $showHoHoExperimentV2 }) =>
@@ -418,19 +462,72 @@ export const HeaderDateItem = styled.div<{
 				}
 			}
 		`}
-		${({ $selected, $unavailable }) =>
+
+		${({ $showHopOnHopOffRevampExperiment, $unavailable }) =>
+			$showHopOnHopOffRevampExperiment &&
+			`
+			:hover {
+				background: ${COLORS.GRAY.G8};
+				border: 1px solid ${COLORS.GRAY.G6};
+			}
+			:active {
+				background: ${COLORS.GRAY.G7};
+				border-width: 0.98px;
+
+			}
+			
+			:hover, :active {
+				transition: background ease-in-out 150ms;
+			}
+			
+			${
+				$unavailable &&
+				`
+				:hover, :active {
+					background-color: transparent;
+					border: none;
+				}
+			`
+			}
+		`};
+		${({ $selected, $unavailable, $showHopOnHopOffRevampExperiment }) =>
 			!$unavailable &&
 			$selected &&
 			`
-			.day {
-				color: ${COLORS.BRAND_COLORS.PURPS};
+			.day, .date, .price {
+				color: ${
+					$showHopOnHopOffRevampExperiment
+						? COLORS.GRAY.G2
+						: COLORS.BRAND_COLORS.PURPS
+				};
 			}
-			.date {
-				color: ${COLORS.BRAND_COLORS.PURPS};
+
+        ${
+			$showHopOnHopOffRevampExperiment &&
+			`
+			border: 1px solid ${COLORS.PURPS_LEVEL[40]};
+			border-bottom: 2px solid ${COLORS.PURPS_LEVEL[40]};
+			background: ${COLORS.BACKGROUND.FLOATING_PURPS};
+
+			`
+		}
+
+		${
+			!$unavailable &&
+			$showHopOnHopOffRevampExperiment &&
+			$selected &&
+			`
+			:hover {
+				background: ${COLORS.PURPS_LEVEL[10]};
+				border: 1px solid ${COLORS.PURPS_LEVEL[40]};
+				border-bottom-width: 2px;
 			}
-			.price {
-					color: ${COLORS.BRAND_COLORS.PURPS};
+			:active {
+				background: #ECD9FF;
 			}
+		`
+		}
+
 		`}
 	}
 `;
@@ -438,6 +535,7 @@ export const HeaderDateItem = styled.div<{
 export const HeaderMonthItem = styled.div<{
 	$isBetween?: boolean;
 	$showHoHoExperimentV2?: boolean;
+	$showHopOnHopOffRevampExperiment?: boolean;
 }>`
 	width: 1.25rem;
 	height: 2.8125rem;
@@ -457,6 +555,15 @@ export const HeaderMonthItem = styled.div<{
 
 		transform: rotate(-90deg);
 	}
+
+	${({ $showHopOnHopOffRevampExperiment }) =>
+		$showHopOnHopOffRevampExperiment
+			? `
+				height: 4.375rem; 
+				margin: 0 0.75rem; 
+				border-radius: 0.25rem;
+			`
+			: ''}
 `;
 
 export const SingleTimeSlotContainer = styled.div<{ $topMargin?: boolean }>`

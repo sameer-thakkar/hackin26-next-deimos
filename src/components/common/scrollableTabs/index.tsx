@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+
+import { css } from '@headout/pixie/css';
 
 import {
 	ActiveTabNameUnderline,
@@ -6,26 +8,35 @@ import {
 	ScrollableTabsContentWrapper,
 	ScrollableTabsWrapper,
 	TabName,
-	TabNames,
+	TabNamesContent,
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
 
 import LSpan from '../localizedTags/localizedSpan';
 
+interface Tab {
+	name: string;
+	content: React.ReactNode;
+}
+
 export type TScrollableTabsProps = {
 	tabNames: string[];
-	children: (JSX.Element | null)[];
 	isMobile: boolean;
 	onClickCallback?: (tabName: string, index: number) => void;
 	onSectionViewed?: (tabName: string) => void;
+	tabs: Tab[];
+	id: string;
 };
+
+const OBSERVER_TIMEOUT_DURATION = 1500;
 
 const ScrollableTabs = ({
 	tabNames,
-	children,
 	isMobile,
 	onClickCallback,
 	onSectionViewed,
+	id,
+	tabs,
 }: TScrollableTabsProps) => {
 	const [activeTabName, setActiveTabName] = useState(tabNames[0]);
 
@@ -83,25 +94,29 @@ const ScrollableTabs = ({
 		return () => {
 			observer.disconnect();
 		};
-	}, [tabNames.length]);
+	}, [onSectionViewed, tabNames]);
 
-	const reconnectObserverOnScroll = () => {
+	const reconnectObserver = useCallback(
+		(timeout: number = OBSERVER_TIMEOUT_DURATION) => {
+			observerResetTimeoutId.current = setTimeout(() => {
+				tabNames.forEach(tabName => {
+					const element = document.getElementById(
+						`${tabName}-scrollable-section`,
+					);
+					if (element) {
+						observerRef.current?.observe?.(element);
+					}
+				});
+				window.removeEventListener('scroll', reconnectObserverOnScroll);
+			}, timeout);
+		},
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[tabNames],
+	);
+
+	const reconnectObserverOnScroll = useCallback(() => {
 		reconnectObserver(0);
-	};
-
-	const reconnectObserver = (timeout: number = 1500) => {
-		observerResetTimeoutId.current = setTimeout(() => {
-			tabNames.forEach(tabName => {
-				const element = document.getElementById(
-					`${tabName}-scrollable-section`,
-				);
-				if (element) {
-					observerRef.current?.observe?.(element);
-				}
-			});
-			window.removeEventListener('scroll', reconnectObserverOnScroll);
-		}, timeout);
-	};
+	}, [reconnectObserver]);
 
 	useEffect(() => {
 		const ageSuitabilitySection =
@@ -125,7 +140,7 @@ const ScrollableTabs = ({
 				disconnectObserverOnJump,
 			);
 		};
-	}, []);
+	}, [reconnectObserverOnScroll]);
 
 	const onTabNameClicked = (tabName: string, index: number) => {
 		onClickCallback?.(tabName, index);
@@ -143,11 +158,12 @@ const ScrollableTabs = ({
 			observerRef.current.disconnect();
 		}
 		setActiveTabName(tabName);
+		const topScrollPos = tabNames.indexOf(tabName) === 0 ? 52 : 92;
 		window.scrollTo({
 			top:
 				(selectedTabChild?.getBoundingClientRect().top ?? 0) +
 				window.scrollY -
-				(isMobile ? 62 + 16 + 33 + 24 : 68 + 24 + 37 + 28),
+				(isMobile ? 62 + 16 + 33 + 24 : topScrollPos),
 			/**
 			 * The values being added are:
 			 * header height + header bottom margin + tabs height + tabs bottom margin
@@ -186,37 +202,43 @@ const ScrollableTabs = ({
 				});
 			}
 		}
-	}, [activeTabName]);
+	}, [activeTabName, tabNames]);
 
 	return (
 		<ScrollableTabsWrapper>
-			<TabNamesWrapper id='tab-names-wrapper'>
-				{tabNames.map((tabName, index) => (
-					<TabName
-						$isActive={tabName === activeTabName}
-						key={tabName}
-						onClick={() => onTabNameClicked(tabName, index)}
-						id={`${tabName}-tab-name`}
-						className='tab-name'
-					>
-						{capitalize(tabName)}
-					</TabName>
-				))}
-				<ActiveTabNameUnderline id='active-tab-underline' />
+			<TabNamesWrapper id={`tab-names-wrapper ${id}`}>
+				<TabNamesContent>
+					{tabNames.map((tabName, index) => (
+						<TabName
+							$isActive={tabName === activeTabName}
+							key={tabName}
+							onClick={() => onTabNameClicked(tabName, index)}
+							id={`${tabName}-tab-name`}
+							className='tab-name'
+						>
+							{capitalize(tabName)}
+						</TabName>
+					))}
+					<ActiveTabNameUnderline id='active-tab-underline' />
+				</TabNamesContent>
 			</TabNamesWrapper>
 			<ScrollableTabsContentWrapper>
-				{children
-					?.filter(child => Boolean(child))
-					.map?.((child, index) => {
-						return (
-							<ChildWrapper
-								id={`${tabNames[index]}-scrollable-section`}
-								key={index}
+				{tabs
+					?.filter(({ content }) => Boolean(content))
+					.map?.(({ content }, index) => (
+						<ChildWrapper
+							id={`${tabNames[index]}-scrollable-section`}
+							key={index}
+						>
+							<LSpan
+								className={css({
+									maxWidth: '100%',
+								})}
 							>
-								<LSpan>{child}</LSpan>
-							</ChildWrapper>
-						);
-					})}
+								{content}
+							</LSpan>
+						</ChildWrapper>
+					))}
 			</ScrollableTabsContentWrapper>
 		</ScrollableTabsWrapper>
 	);

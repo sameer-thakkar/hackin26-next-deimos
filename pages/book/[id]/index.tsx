@@ -75,6 +75,7 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
+	getHost,
 	getInventoryMapByTourDate,
 	getPriceFetchingStatus,
 	getPricing,
@@ -109,6 +110,7 @@ import {
 	fetchPricingForRange,
 } from 'Thunks/pricing';
 import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
+import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
@@ -142,6 +144,7 @@ import {
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	HOHO_V2_ALLOWED_CITIES,
+	HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	PAGE_TYPE,
@@ -177,6 +180,7 @@ const BookingFlow = (props: any) => {
 		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2,
+		showHopOnHopOffRevampExperiment,
 		comboSubstep: ssrComboSubStep,
 		comboStep: ssrComboStep,
 	} = props;
@@ -362,6 +366,9 @@ const BookingFlow = (props: any) => {
 					priorityFilterType={priorityFilterType}
 					showCartPage={showCartPage}
 					showHoHoExperimentV2={showHoHoExperimentV2}
+					showHopOnHopOffRevampExperiment={
+						showHopOnHopOffRevampExperiment
+					}
 					isRouteValidationPending={isRouteValidationPending}
 				/>
 			</BookingFlowData>
@@ -541,6 +548,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		if (isHOHO) {
 			hohoItineraryPromise.push(
 				store.dispatch(fetchItineraryData({ id: id, sections: true })),
+			);
+			hohoItineraryPromise.push(
+				store.dispatch(
+					fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }),
+				),
 			);
 		}
 
@@ -863,7 +875,27 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 	}
 
+	const host = getHost(store.getState());
+	const isHopOnHopOffMB = host?.includes('hop-on-hop-off');
+
+	const showHopOnHopOffRevampExperiment =
+		isHopOnHopOffMB &&
+		HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP.includes(
+			product?.city?.code,
+		) &&
+		hsid &&
+		hsid !== HSID_DEFAULT_VALUE
+			? getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
+					hsid,
+					true,
+			  ) === VARIANTS.TREATMENT &&
+			  !isMobile &&
+			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
+			: false;
+
 	const experimentVariants = {
+		showHopOnHopOffRevampExperiment,
 		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2,

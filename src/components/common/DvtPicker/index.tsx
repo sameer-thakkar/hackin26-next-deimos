@@ -47,6 +47,7 @@ import {
 } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
 	INVENTORY_DURATION_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -296,6 +297,13 @@ export const useDvtPicker = () => {
 
 	useEffect(() => {
 		const isMobile = !PlatformUtils.isDesktop();
+
+		const isHopOnHopOff =
+			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
+
+		if (!isMobile && isHopOnHopOff) {
+			return;
+		}
 
 		if (!isMobile || sortedVariantList?.length === 1) {
 			resetVariant(selectedDate);

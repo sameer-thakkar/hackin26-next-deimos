@@ -2590,6 +2590,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		HOP_ON_OFF_ANYTIME: 'Embarque e desembarque livre entre',
 
 		CONTENT_TABS: {
+			Selections: 'Opções',
 			Inclusions: 'O que inclui',
 			Routes: 'Rotas',
 			Details: 'Detalhes',

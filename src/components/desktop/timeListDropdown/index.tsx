@@ -3,9 +3,10 @@ import { connect, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.groupby'. Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
-import { Dropdown } from '@headout/eevee';
-import { cx } from '@headout/pixie/css';
+import { Dropdown, Text } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { Chevron } from 'Assets/commonSvgs';
@@ -50,6 +51,7 @@ type TProps = {
 	pricing: any;
 	booking: any;
 	highlight: boolean;
+	highlightText?: string;
 	openUpwards: boolean;
 	isOpen: boolean;
 	onOpen: () => void;
@@ -68,6 +70,7 @@ const TimeListDropdown = ({
 	onClose,
 	onItemSelect,
 	openUpwards,
+	highlightText,
 }: TProps) => {
 	const { selectedTime, selectedTourId, selectedDate } = booking;
 	const { hsid } = useSelector((state: any) => ({
@@ -319,6 +322,16 @@ const TimeListDropdown = ({
 						</div>
 					</Dropdown.Content>
 				</Dropdown.Root>
+				<Conditional if={highlight && highlightText}>
+					<Text
+						color='core.warningred.600'
+						className={css({
+							marginTop: 'space.6',
+						})}
+					>
+						{highlightText}
+					</Text>
+				</Conditional>
 			</StyledTimeListDropdown>
 		);
 	}

@@ -1,6 +1,5 @@
 import { NO as NO_AQUA } from '@headout/aqua/src/constants/labels/norwegian';
 
-
 export const NO = {
 	...NO_AQUA,
 	OR: 'eller',

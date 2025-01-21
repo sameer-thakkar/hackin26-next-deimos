@@ -9,7 +9,10 @@ import colors from 'Static/typography/colors';
 
 import ArrowButton from './arrowButton';
 
-const CardSliderWrapper = styled.div<{ isMobile: boolean; columnGap: number }>`
+export const CardSliderWrapper = styled.div<{
+	isMobile: boolean;
+	columnGap: number;
+}>`
 	.prev-button {
 		left: -3.75rem;
 	}

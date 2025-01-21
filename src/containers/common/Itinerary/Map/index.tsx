@@ -9,11 +9,8 @@ import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-import {
-	CHILD_SECTION_TYPE,
-	Location as MarkerLocation,
-	SECTION_TYPE,
-} from '../interface';
+import type { Location as MarkerLocation } from '../interface';
+import { CHILD_SECTION_TYPE, SECTION_TYPE } from '../interface';
 
 import type { TMapController, TMapProps, TZoomInfo } from './interface';
 import ResetButton from './ResetButton';

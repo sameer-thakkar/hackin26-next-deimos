@@ -5,19 +5,22 @@ import Image from 'next/image';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { COLORS } from '@headout/fresh-aer';
 
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { QA_MARKERS } from 'Constants/qaMarkers';
 
 import colors from 'Static/typography/colors';
+import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { useBookingCardCheckoutContext } from '../hooks/useBookingCardCheckoutContext';
+import type { BannerVariant } from '../types';
 
 import { DiscountStrip } from './discountStrip';
 
-const BannerContainer = styled.div`
+export const BannerContainer = styled.div`
 	position: relative;
 	width: 100%;
 	border-top-left-radius: 12px;
@@ -59,6 +62,22 @@ const TextBlock = styled.h2`
 	z-index: 2;
 `;
 
+const TextualBannerHeader = styled.h2`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
+	font-weight: ${fonts.FONT_WEIGHT.SEMI_BOLD};
+	font-family: ${fonts.HALYARD.TEXT};
+	font-size: 1.125rem;
+	line-height: 1.33;
+	letter-spacing: unset;
+	color: ${COLORS.GRAY.G1};
+	${getRemValuesForStyling({
+		'padding-left': 20,
+		'padding-right': 20,
+		'padding-bottom': 0,
+		'padding-top': 20,
+	})};
+`;
+
 const FallbackBackground = styled.div`
 	width: 100%;
 	height: 100%;
@@ -68,15 +87,19 @@ const FallbackBackground = styled.div`
 	z-index: 0;
 `;
 
+interface BannerProps {
+	itineraryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
+	hideDiscountSection?: boolean;
+	id: string;
+	variant?: BannerVariant;
+}
+
 export const Banner = ({
 	itineraryCardContainerRef,
 	hideDiscountSection = false,
 	id,
-}: {
-	itineraryCardContainerRef: MutableRefObject<HTMLDivElement | null>;
-	hideDiscountSection?: boolean;
-	id: string;
-}) => {
+	variant = 'image',
+}: BannerProps) => {
 	const { getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext({ id });
 	const { name, imageUrl } = getBookingCardInfo();
@@ -89,25 +112,32 @@ export const Banner = ({
 		);
 	}, [imageUrl, name]);
 
-	return (
-		<BannerContainer>
-			{CachedBanner}
-			<GradientOverlay />
+	const renderBannerContent = () => {
+		if (variant === 'textual') {
+			return <TextualBannerHeader>{name}</TextualBannerHeader>;
+		}
 
-			<TextBlock
-				data-qa-marker={
-					QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
-				}
-			>
-				{name}
-			</TextBlock>
+		return (
+			<>
+				{CachedBanner}
+				<GradientOverlay />
+				<TextBlock
+					data-qa-marker={
+						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.PRODUCT_NAME
+					}
+				>
+					{name}
+				</TextBlock>
+				{priceSavedAsString && !hideDiscountSection && (
+					<DiscountStrip
+						priceSavedAsString={priceSavedAsString}
+						itineraryCardContainerRef={itineraryCardContainerRef}
+					/>
+				)}
+				;
+			</>
+		);
+	};
 
-			{priceSavedAsString && !hideDiscountSection && (
-				<DiscountStrip
-					priceSavedAsString={priceSavedAsString}
-					itineraryCardContainerRef={itineraryCardContainerRef}
-				/>
-			)}
-		</BannerContainer>
-	);
+	return <BannerContainer>{renderBannerContent()}</BannerContainer>;
 };

@@ -19,7 +19,23 @@ import { getProduct } from 'Utils/stateUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-const ImageGallery = ({ tgid }: { tgid: number }) => {
+interface ImageGalleryProps {
+	tgid: number;
+	heroImageDimension?: {
+		width: number;
+		height: number;
+	};
+	imageDimensions?: {
+		width: number;
+		height: number;
+	};
+}
+
+const ImageGallery = ({
+	tgid,
+	heroImageDimension,
+	imageDimensions,
+}: ImageGalleryProps) => {
 	const [isGalleryOpen, setIsGalleryOpen] = useState(false);
 	const [initialIndex, setInitialIndex] = useState(0);
 
@@ -45,6 +61,13 @@ const ImageGallery = ({ tgid }: { tgid: number }) => {
 		});
 	};
 
+	const getImageDimensions = (index: number) => {
+		if (index === 0) {
+			return heroImageDimension ?? { width: 414, height: 294 };
+		}
+		return imageDimensions ?? { width: 142, height: 143 };
+	};
+
 	return (
 		<ImageGalleryWrapper>
 			<Conditional if={!isMobile}>
@@ -57,8 +80,8 @@ const ImageGallery = ({ tgid }: { tgid: number }) => {
 						<Image
 							alt={image.caption}
 							src={image.url}
-							width={index == 0 ? 414 : 142}
-							height={index === 0 ? 294 : 143}
+							width={getImageDimensions(index).width}
+							height={getImageDimensions(index).height}
 						/>
 						<Conditional if={index === 4}>
 							<ViewMoreOverlay>

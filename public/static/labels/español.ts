@@ -2570,6 +2570,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		OFF_PERCENT: '{0} % de descuento',
 
 		CONTENT_TABS: {
+			Selections: 'Opciones',
 			Inclusions: 'Incluye',
 			Routes: 'Rutas',
 			Details: 'Detalles',

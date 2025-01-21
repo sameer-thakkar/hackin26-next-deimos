@@ -100,6 +100,7 @@ type TimeListProps = {
 	disableScroll?: boolean;
 	openUpwards?: boolean;
 	highlight?: boolean;
+	highlightText?: string;
 	disableAutoSelect?: boolean;
 	trackSelectionEventName?: string;
 	scrollIntoView?: boolean;

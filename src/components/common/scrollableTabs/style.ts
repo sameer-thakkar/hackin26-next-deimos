@@ -33,17 +33,9 @@ export const TabNames = styled.div`
 
 export const TabNamesWrapper = styled.div`
 	width: 100%;
-
-	display: flex;
-	justify-content: flex-start;
-	gap: 2rem;
-	padding: 1.5rem 0;
-	padding-bottom: 0.5rem;
-	margin-bottom: 1.75rem;
-
-	border-bottom: solid 1px ${COLORS.GRAY.G6};
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
-	z-index: 1;
+	border-bottom: solid 1px ${COLORS.GRAY.G6};
+	margin-bottom: 1.75rem;
 	::-webkit-scrollbar {
 		display: none;
 	}
@@ -51,15 +43,37 @@ export const TabNamesWrapper = styled.div`
 	scrollbar-width: none;
 `;
 
-export const TabName = styled.span<{ $isActive: boolean }>`
+export const TabNamesContent = styled.div`
+	height: 3.25rem;
+	width: 100%;
+	display: flex;
+	justify-content: flex-start;
+	gap: 2rem;
+
+	z-index: 1;
+	align-items: center;
+	::-webkit-scrollbar {
+		display: none;
+	}
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+`;
+
+export const TabName = styled.span<{
+	$isActive: boolean;
+}>`
 	&.tab-name {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		color: ${COLORS.GRAY.G3};
 		cursor: pointer;
 		${({ $isActive }) =>
 			$isActive &&
 			`
-        color: ${COLORS.TEXT.PURPS_3};
+        color: ${COLORS.GRAY.G1};
+
+		:hover, :active {
+			color: ${COLORS.GRAY.G1} !important;
+		}
     `}
 	}
 `;
@@ -84,7 +98,7 @@ export const ScrollableTabsContentWrapper = styled.div`
 export const ActiveTabNameUnderline = styled.div`
 	height: 0.125rem;
 	width: 4.0625rem;
-	background-color: ${COLORS.BRAND_COLORS.PURPS};
+	background-color: ${COLORS.GRAY.G1};
 	position: absolute;
 	bottom: -1px;
 	transition: all 0.3s ease-in-out;

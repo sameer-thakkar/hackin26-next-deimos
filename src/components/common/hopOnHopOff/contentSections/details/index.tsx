@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
+
 import Conditional from 'Components/common/conditional';
 import {
 	DetailsWrapper,
@@ -21,9 +23,21 @@ import ImageGallery from '../../imageGallery';
 const HopOnHopOffDetailsSection = ({
 	tgid,
 	showHoHoExperimentV2,
+	showHopOnHopOffRevampExperiment,
+	heroImageDimension,
+	imageDimensions,
 }: {
 	tgid: number;
 	showHoHoExperimentV2?: boolean;
+	showHopOnHopOffRevampExperiment?: boolean;
+	heroImageDimension?: {
+		width: number;
+		height: number;
+	};
+	imageDimensions?: {
+		width: number;
+		height: number;
+	};
 }) => {
 	const product = useSelector(state => getProduct(state, tgid));
 	const {
@@ -52,46 +66,66 @@ const HopOnHopOffDetailsSection = ({
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
 			<Conditional if={faq}>
-				<Section id='Need to Know'>
-					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						{strings.HOHO.NEED_TO_KNOW}
-					</SectionHeader>
-					<HtmlContent htmlContent={faq} disableTranslate />
-				</Section>
+				<Divider showDivider={showHopOnHopOffRevampExperiment}>
+					<Section id='Need to Know'>
+						<SectionHeader
+							$showHoHoExperimentV2={showHoHoExperimentV2}
+						>
+							{strings.HOHO.NEED_TO_KNOW}
+						</SectionHeader>
+						<HtmlContent htmlContent={faq} disableTranslate />
+					</Section>
+				</Divider>
 			</Conditional>
 
 			<Conditional if={imageUploads && imageUploads.length}>
-				<Section id='Gallery'>
-					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						{strings.HOHO.GALLERY}
-					</SectionHeader>
+				<Divider showDivider={showHopOnHopOffRevampExperiment}>
+					<Section id='Gallery'>
+						<SectionHeader
+							$showHoHoExperimentV2={showHoHoExperimentV2}
+						>
+							{strings.HOHO.GALLERY}
+						</SectionHeader>
 
-					<ImageGallery tgid={tgid} />
-				</Section>
+						<ImageGallery
+							tgid={tgid}
+							heroImageDimension={heroImageDimension}
+							imageDimensions={imageDimensions}
+						/>
+					</Section>
+				</Divider>
 			</Conditional>
 
 			<Conditional if={ticketDeliveryInfo && !showHoHoExperimentV2}>
-				<Section id='Tickets'>
-					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						{strings.TICKETS}
-					</SectionHeader>
-					<HtmlContent
-						htmlContent={ticketDeliveryInfo}
-						disableTranslate
-					/>
-				</Section>
+				<Divider showDivider={showHopOnHopOffRevampExperiment}>
+					<Section id='Tickets'>
+						<SectionHeader
+							$showHoHoExperimentV2={showHoHoExperimentV2}
+						>
+							{strings.TICKETS}
+						</SectionHeader>
+						<HtmlContent
+							htmlContent={ticketDeliveryInfo}
+							disableTranslate
+						/>
+					</Section>
+				</Divider>
 			</Conditional>
 
 			<Conditional if={cancellationPolicyContent}>
-				<Section id='Cancellation Policy'>
-					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
-						{strings.CANCELLATION_POLICY_HEADING}
-					</SectionHeader>
-					<HtmlContent
-						htmlContent={cancellationPolicyContent}
-						disableTranslate
-					/>
-				</Section>
+				<Divider showDivider={showHopOnHopOffRevampExperiment}>
+					<Section id='Cancellation Policy'>
+						<SectionHeader
+							$showHoHoExperimentV2={showHoHoExperimentV2}
+						>
+							{strings.CANCELLATION_POLICY_HEADING}
+						</SectionHeader>
+						<HtmlContent
+							htmlContent={cancellationPolicyContent}
+							disableTranslate
+						/>
+					</Section>
+				</Divider>
 			</Conditional>
 		</DetailsWrapper>
 	);

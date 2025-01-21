@@ -2797,6 +2797,19 @@ export const HOHO_V2_ALLOWED_CITIES = [
 	'AUCKLAND',
 ];
 
+export const HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP = [
+	'SINGAPORE',
+	'PARIS',
+	'KUALA_LUMPUR',
+	'BARCELONA',
+	'LONDON',
+	'SYDNEY',
+	'DUBAI',
+	'NEW_YORK',
+	'ROME',
+	'TOKYO',
+];
+
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
 

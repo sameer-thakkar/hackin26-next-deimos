@@ -2,6 +2,10 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
+import { Box } from '@headout/eevee';
+import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
+
 import {
 	Header,
 	HeaderDateItem,
@@ -11,14 +15,16 @@ import {
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
+import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getSelectedDate,
 	setBookingDate,
 } from 'Utils/crossSell/stateSelectors';
+import { getPriceFormatWithTrimRule, TRIM_RULES } from 'Utils/currencyUtils';
 import { computeDaysTillExperience, generateNextXDays } from 'Utils/dateUtils';
-import { throttle } from 'Utils/gen';
 import {
 	getCalendarInventories,
+	getCurrenciesMap,
 	getCurrentCityTimeZone,
 } from 'Utils/stateUtils';
 
@@ -26,9 +32,9 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
-import Price from '../price';
 import SkeletonLoader from '../skeletonLoader';
 
+import { useIsBestPriceAvailabe } from './hooks/useIsBestPriceAvialable';
 import { useProductId } from './hooks/useProductId';
 
 interface IDatePickerHeader {
@@ -40,6 +46,8 @@ interface IDatePickerHeader {
 	showHoHoExperimentV2?: boolean;
 	onDateChange: (selectedDate: string) => void;
 	onMoreDatesClick: () => void;
+	showHopOnHopOffRevampExperiment?: boolean;
+	numberOfDaysToShow?: number;
 }
 
 export const DatePickerHeader: React.FC<IDatePickerHeader> = (
@@ -54,6 +62,8 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		tourGroupId,
 		isCrossSell = false,
 		showHoHoExperimentV2,
+		showHopOnHopOffRevampExperiment,
+		numberOfDaysToShow = 5,
 	} = props;
 
 	const { id } = useProductId({ tourGroupId, isCrossSell });
@@ -63,14 +73,18 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 	const selectedDateRef = useRef<HTMLElement>(null);
 
 	const [hasScrolled, setHasScrolled] = useState(false);
-	const { inventoryData, selectedDate, timezone } = useSelector(state => {
-		return {
-			inventoryData: getCalendarInventories(state, id),
-			selectedDate: getSelectedDate(state, String(id), isCrossSell),
-			timezone: getCurrentCityTimeZone(state),
-		};
+	const { inventoryData, selectedDate, timezone, currenciesMap } =
+		useSelector(state => {
+			return {
+				inventoryData: getCalendarInventories(state, id),
+				selectedDate: getSelectedDate(state, String(id), isCrossSell),
+				timezone: getCurrentCityTimeZone(state),
+				currenciesMap: getCurrenciesMap(state),
+			};
+		});
+	const isBestPriceAvailable = useIsBestPriceAvailabe({
+		productID: String(id),
 	});
-
 	const firstAvailableDate = selectedDate
 		? selectedDate
 		: inventoryData?.sortedInventoryDates?.[0];
@@ -78,7 +92,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 	const [dates, setDates] = useState(
 		generateNextXDays({
 			startDate: firstAvailableDate,
-			numberOfDays: 5,
+			numberOfDays: numberOfDaysToShow,
 		}),
 	);
 
@@ -89,10 +103,12 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			const banner = document.getElementById('hoho-banner');
 			if (!banner) return;
 
-			window.scrollTo({
-				top: banner.getBoundingClientRect().height + 1,
-				behavior: 'smooth',
-			});
+			if (!showHopOnHopOffRevampExperiment) {
+				window.scrollTo({
+					top: banner.getBoundingClientRect().height + 1,
+					behavior: 'smooth',
+				});
+			}
 		}
 
 		dispatch(
@@ -135,7 +151,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			setDates(
 				generateNextXDays({
 					startDate: selectedDate,
-					numberOfDays: 5,
+					numberOfDays: numberOfDaysToShow,
 				}),
 			);
 		}
@@ -188,7 +204,12 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		const items: JSX.Element[] = [];
 
 		items.push(
-			<HeaderMonthItem $showHoHoExperimentV2={showHoHoExperimentV2}>
+			<HeaderMonthItem
+				$showHopOnHopOffRevampExperiment={
+					showHopOnHopOffRevampExperiment
+				}
+				$showHoHoExperimentV2={showHoHoExperimentV2}
+			>
 				<span className='month-name'>
 					{dayjs(dates?.[0]?.date).format('MMM').toLocaleUpperCase()}
 				</span>
@@ -204,9 +225,23 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 					inventoryData?.inventoryMap?.[date] ?? {};
 				const { currency } = inventoryData;
 
+				const bestPriceAvialable = isBestPriceAvailable({
+					listingPrice,
+				});
+
+				const currencyObj = currenciesMap[currency];
+				const priceAsString = getPriceFormatWithTrimRule(
+					listingPrice,
+					currencyObj,
+					TRIM_RULES.NONE,
+				);
+
 				if (dateOfMonth === '1' && index !== 0) {
 					items.push(
 						<HeaderMonthItem
+							$showHopOnHopOffRevampExperiment={
+								showHopOnHopOffRevampExperiment
+							}
 							key='month-name'
 							$isBetween
 							$showHoHoExperimentV2={showHoHoExperimentV2}
@@ -232,17 +267,40 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 						//@ts-ignore
 						ref={isSelected ? selectedDateRef : null}
 						$showHoHoExperimentV2={showHoHoExperimentV2}
+						$showHopOnHopOffRevampExperiment={
+							showHopOnHopOffRevampExperiment
+						}
 					>
 						<div className='item'>
 							<span className='day'>{weekday}</span>
 							<span className='date'>{dateOfMonth}</span>
-							<Conditional if={showHoHoExperimentV2}>
+							<Conditional
+								if={
+									showHoHoExperimentV2 ||
+									showHopOnHopOffRevampExperiment
+								}
+							>
 								{listingPrice ? (
-									<Price
-										className='price'
-										amount={listingPrice}
-										currencyCode={currency}
-									/>
+									<Box
+										className={`price ${
+											bestPriceAvialable &&
+											showHopOnHopOffRevampExperiment
+												? css({
+														backgroundColor:
+															'semantic.surface.light.success.2',
+														textStyle:
+															'Semantics/UI Label/Extra Small',
+														color: 'semantic.text.grey.2',
+														borderRadius:
+															'radius.2',
+														padding: '0.0625rem',
+														height: '13px',
+												  })
+												: ''
+										}`}
+									>
+										{priceAsString}
+									</Box>
 								) : (
 									'_'
 								)}
@@ -268,17 +326,30 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		}
 
 		return items;
-	}, [firstAvailableDate, selectedDate, dates, showHoHoExperimentV2]);
+	}, [
+		firstAvailableDate,
+		selectedDate,
+		dates,
+		showHoHoExperimentV2,
+		showHopOnHopOffRevampExperiment,
+	]);
 
 	return (
 		<Header
+			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
 			$hasScrolled={hasScrolled}
 			$borderRadius={isCrossSell ? '0' : undefined}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
 		>
 			{headerElements}
 			<div className='more-dates notranslate' onClick={onMoreDatesClick}>
-				<CalendarIcon />
+				<CalendarIcon
+					color={
+						showHopOnHopOffRevampExperiment
+							? COLORS.GRAY.G2
+							: undefined
+					}
+				/>
 				{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
 			</div>
 			<span id='selected-underline' ref={underlineRef}></span>
