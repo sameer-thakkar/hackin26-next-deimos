@@ -27,7 +27,7 @@ export const getClarityUrl = () => {
 		: `${CLARITY_PLAYER_URL}${clarityProjectId}/${userId}/${sessionId}`;
 };
 
-export const initClarityProjectId = (res: any) => {
+export const initClarityProjectId = (res?: any) => {
 	const clarityProjectId =
 		Math.floor(Math.random() * 10) < 5
 			? CLARITY_PROJECT_ID_1
