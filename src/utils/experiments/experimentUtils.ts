@@ -8,7 +8,7 @@ import UniqueId from 'Utils/uniqueId';
 import { getQueryObject } from 'Utils/urlUtils';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, EXPERIMENTS, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 
 const tagExperimentForSentry = (experiment: any, variant: string) => {
 	const [experimentTreatment, experimentControl] = experiment.bucketWeight;
@@ -66,9 +66,15 @@ export const getABTestingVariantBySandboxId = (
 			? getQueryObject(window?.location)?.[COOKIE.EXPERIMENT_OVERRIDE] ??
 			  Cookies.get('experimentOverride')
 			: null;
-
-	const experimentOverrideVariant =
-		typeof experimentOverride === 'string' ? experimentOverride : null;
+	let experimentOverrideVariant = null;
+	if (experimentOverride === VARIANTS.CONTROL)
+		experimentOverrideVariant = VARIANTS.CONTROL;
+	else if (
+		typeof experimentOverride === 'string' &&
+		experimentOverride.substring(0, 3).toLowerCase() ===
+			EXPERIMENT_NAME.substring(0, 3).toLowerCase()
+	)
+		experimentOverrideVariant = experimentOverride.substring(4);
 
 	const fullRolloutIndex = experiment?.bucketWeight.indexOf(100);
 	const fullRolloutVariant = experiment?.bucketName[fullRolloutIndex] || '';

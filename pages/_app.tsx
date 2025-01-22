@@ -6,6 +6,7 @@ import Router, { NextRouter } from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
+import dayjs from 'dayjs';
 import Cookies from 'js-cookie';
 import cookie, { setCookie } from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
@@ -388,7 +389,7 @@ class AppElements extends App<Props> {
 				domain: nakedDomain,
 				path: '/',
 				httpOnly: false,
-				maxAge: TIME.IN_MINUTES,
+				expires: dayjs().add(60, 'minutes').toDate(),
 			});
 		}
 
