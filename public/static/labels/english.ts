@@ -552,7 +552,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CP_ANY_AGE: 'Any age',
 
 	CP_PAX_RATIO_VALIDATION_TEXT:
-		'You need to have a minimum of {0} guests here.',
+		'You need to select a minimum of {0} guests for this experience.',
 
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Please select at least one ticket to continue',

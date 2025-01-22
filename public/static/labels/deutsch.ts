@@ -602,7 +602,8 @@ export const DE = {
 
 	MIN_PAX_MESSAGE: 'Bitte mindestens {0} Tickets auswählen',
 	CP_ANY_AGE: 'alle Altersklassen',
-	CP_PAX_RATIO_VALIDATION_TEXT: 'Es sind mindestens {0} Gäste erforderlich.',
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Für dieses Erlebnis müssen mindestens {0} Gäste ausgewählt werden.',
 
 	CP_VALIDATION_TEXT: {
 		SINGULAR:

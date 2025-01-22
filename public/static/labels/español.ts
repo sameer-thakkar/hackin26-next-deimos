@@ -669,7 +669,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CP_CTA: 'PAGAR',
 
 	CP_PAX_RATIO_VALIDATION_TEXT:
-		'Para esta experiencia necesitas un mínimo de {0} participantes.',
+		'Debes seleccionar un mínimo de {0} participantes para esta experiencia.',
 
 	CP_YOU_PAY: 'Importe a pagar {0}',
 	CP_CASHBACK_DESCRIPTION: {

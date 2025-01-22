@@ -652,7 +652,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CP_ANY_AGE: 'Qualquer idade',
 
 	CP_PAX_RATIO_VALIDATION_TEXT:
-		'Você precisa de no mínimo {0} participantes para esta experiência.',
+		'Você precisa selecionar no mínimo {0} participantes para esta experiência.',
 
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecione pelo menos um ingresso para continuar',

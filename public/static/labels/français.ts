@@ -670,7 +670,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CP_ANY_AGE: 'Tout âge',
 
 	CP_PAX_RATIO_VALIDATION_TEXT:
-		'Un minimum de {0} personnes doivent participer à cette expérience.',
+		'Vous devez sélectionner un minimum de {0} personnes pour cette expérience.',
 
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',

@@ -535,7 +535,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CP_ANY_AGE: 'Elke leeftijd',
 
 	CP_PAX_RATIO_VALIDATION_TEXT:
-		'Je hebt minimaal {0} deelnemers nodig voor deze ervaring.',
+		'Voor deze ervaring moeten minstens {0} gasten worden geselecteerd.',
 
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Selecteer in elk geval 1 kaartje om verder te gaan',
