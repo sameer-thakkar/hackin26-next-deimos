@@ -158,7 +158,7 @@ const ScrollableTabs = ({
 			observerRef.current.disconnect();
 		}
 		setActiveTabName(tabName);
-		const topScrollPos = tabNames.indexOf(tabName) === 0 ? 52 : 92;
+		const topScrollPos = tabNames.indexOf(tabName) === 0 ? 50 : 92;
 		window.scrollTo({
 			top:
 				(selectedTabChild?.getBoundingClientRect().top ?? 0) +

@@ -70,6 +70,7 @@ const HopOnHopOffHeader = ({
 		<HeaderWrapper
 			$isDarkHeader={!hasScrolled || showHopOnHopOffRevampExperiment}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
+			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
 		>
 			<Conditional if={!isMobile}>
 				<HeaderContent

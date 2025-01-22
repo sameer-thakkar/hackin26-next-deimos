@@ -9,11 +9,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const HeaderWrapper = styled.div<{
 	$isDarkHeader?: boolean;
 	$showHoHoExperimentV2?: boolean;
+	$showHopOnHopOffRevampExperiment?: boolean;
 }>`
-	position: ${({ $showHoHoExperimentV2 }) =>
-		$showHoHoExperimentV2 ? 'relative' : 'sticky'};
-	top: ${({ $showHoHoExperimentV2 }) =>
-		$showHoHoExperimentV2 ? 'unset' : 0};
+	position: ${({ $showHopOnHopOffRevampExperiment }) =>
+		$showHopOnHopOffRevampExperiment ? 'relative' : 'sticky'};
+	top: ${({ $showHopOnHopOffRevampExperiment }) =>
+		$showHopOnHopOffRevampExperiment ? 'unset' : 0};
 	display: flex;
 	justify-content: space-between;
 	height: 4.25rem;
