@@ -1,6 +1,6 @@
+import type { ReactElement } from 'react';
 import {
 	createContext,
-	ReactElement,
 	useCallback,
 	useContext,
 	useEffect,
@@ -96,28 +96,33 @@ export const VariantCardProvider: React.FC<IVariantCardProvider> = ({
 		}
 	}, [cardsLoading]);
 
-	const changeBookingState = (stage: BOOKING_STAGE_TYPE | null) => {
-		let newQuery: { [key: string]: any } = { ...router.query };
+	const changeBookingState = useCallback(
+		async (stage: BOOKING_STAGE_TYPE | null) => {
+			let newQuery: { [key: string]: any } = { ...router.query };
 
-		if (stage) {
-			newQuery.selectionStage = stage;
-		} else {
-			delete newQuery.selectionStage;
-			return router.back();
-		}
+			if (stage) {
+				newQuery.selectionStage = stage;
+			} else {
+				if (router.query.selectionStage) {
+					delete newQuery.selectionStage;
+					return router.back();
+				}
+			}
 
-		const method =
-			router.query.selectionStage === undefined ? 'push' : 'replace';
+			const method =
+				router.query.selectionStage === undefined ? 'push' : 'replace';
 
-		router[method](
-			{
-				pathname: router.pathname,
-				query: newQuery,
-			},
-			undefined,
-			{ shallow: true },
-		);
-	};
+			await router[method](
+				{
+					pathname: router.pathname,
+					query: newQuery,
+				},
+				undefined,
+				{ shallow: true },
+			);
+		},
+		[router],
+	);
 
 	const toggleCalendar = (state: boolean) => setShowCalendar(state);
 

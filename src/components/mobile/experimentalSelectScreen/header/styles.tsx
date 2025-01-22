@@ -19,6 +19,10 @@ export const HeaderWrapper = styled.div<{ $imageUrl: string }>`
 	display: flex;
 	flex-direction: column;
 
+	button {
+		width: fit-content;
+	}
+
 	.page-title {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: white;

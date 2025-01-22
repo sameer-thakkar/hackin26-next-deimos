@@ -2,7 +2,7 @@ import { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
-import Router from 'next/router';
+import Router, { NextRouter } from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
@@ -344,19 +344,14 @@ class AppElements extends App<Props> {
 	componentMountedRouteStopHandler = () => {
 		this.setState({ pageLoaded: true });
 	};
-	routeChangeErrorHandler = (error: any) => {
-		const flowType = getProduct(
-			this.props.store.getState(),
-			Router.query.id,
-		)?.flowType;
 
-		if (
-			error?.cancelled &&
-			flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER
-		) {
+	routeChangeErrorHandler = (error: Error & { cancelled?: boolean }) => {
+		if (error.cancelled) {
 			this.setState({ pageLoaded: true });
+			return;
 		}
 	};
+
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown, experiments } = this.props;

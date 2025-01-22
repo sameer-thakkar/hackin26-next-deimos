@@ -392,15 +392,8 @@ const BookingFlowRouteScreen = ({
 	// keeping this to for later iterations of the experiment
 	useEffect(() => {
 		if (!pricing || !selectedDate) return;
-
-		const usingScarcityBoosters = shouldTriggerScarcityBoosterExperiment({
-			pricing,
-			selectedDate,
-		});
-
 		if (
 			product &&
-			!usingScarcityBoosters &&
 			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
 				Number(product?.primarySubCategory?.id),
 			) &&

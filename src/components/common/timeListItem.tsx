@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { memo, useCallback, useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -11,11 +11,9 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceInfo from 'Components/common/priceInfo';
 import TourSchedule from 'Components/desktop/tourSchedule';
 
-import Duration from 'Assets/svg/descriptors/duration';
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
-import { DurationIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { HourGlassIcon } from 'Assets/svg/scarcityBoosters';
-import { ClockMin, HourGlass } from 'Assets/svg/selectScreen';
+import { ClockMin } from 'Assets/svg/selectScreen';
 
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -24,7 +22,6 @@ import {
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isElementInViewport } from 'Utils/gen';
-import PlatformUtils from 'Utils/platformUtils';
 import { isSingleVariantProduct } from 'Utils/productUtils';
 import { moveContainer } from 'Utils/scrollUtils';
 import {
@@ -652,368 +649,384 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	showScarcityBoostersTimeListItem?: boolean;
 };
 
-const TimeListItem = ({
-	tgid,
-	isActive,
-	timeSlot,
-	singleTimeSlotMode,
-	onDropDownItemSelect,
-	priceTag = {},
-	hasSingleVariant = false,
-	duration,
-	inventoryType,
-	openCloseTime,
-	isSelectedOption,
-	isHovered = false,
-	tour,
-	inventory,
-	isExperimentalCard,
-	isCrossSell = false,
-	showScarcityBoostersTimeListItem,
-}: Props) => {
-	const timeItemRef = useRef(null) as any;
+const TimeListItem = memo(
+	({
+		tgid,
+		isActive,
+		timeSlot,
+		singleTimeSlotMode,
+		onDropDownItemSelect,
+		priceTag = {},
+		hasSingleVariant = false,
+		duration,
+		inventoryType,
+		openCloseTime,
+		isSelectedOption,
+		isHovered = false,
+		tour,
+		inventory,
+		isExperimentalCard,
+		isCrossSell = false,
+		showScarcityBoostersTimeListItem,
+	}: Props) => {
+		const timeItemRef = useRef(null) as any;
 
-	const {
-		shouldShowTimeslotLevelLikelyToSelloutBooster,
-		shouldShowTimeslotLevelTicketsRemainingBooster,
-		toursWithTopLevelXTicketsLeft,
-		toursWithTopLevelLikelyToSellOut,
-		showDateLevelLikelyToSellOutBooster,
-	} = useScarcityBoosters();
+		const {
+			shouldShowTimeslotLevelLikelyToSelloutBooster,
+			shouldShowTimeslotLevelTicketsRemainingBooster,
+			toursWithTopLevelXTicketsLeft,
+			toursWithTopLevelLikelyToSellOut,
+		} = useScarcityBoosters();
 
-	const showTimeslotLevelLikelyToSelloutBooster =
-		shouldShowTimeslotLevelLikelyToSelloutBooster(inventory);
-	const { shouldShowTicketsRemainingBooster, remaining } =
-		shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
+		const showTimeslotLevelLikelyToSelloutBooster =
+			shouldShowTimeslotLevelLikelyToSelloutBooster(inventory);
+		const { shouldShowTicketsRemainingBooster, remaining } =
+			shouldShowTimeslotLevelTicketsRemainingBooster({ inventory });
 
-	const { pricing, selectedDate, hsid, selectedTourId, product } =
-		useSelector(state => {
-			return {
-				hsid: getSandboxID(state),
-				pricing: getPricing(state, tour?.productId) ?? {},
-				product: getProduct(state, tour?.productId) ?? {},
-				selectedDate: getSelectedDate(state, tour?.productId),
-				selectedTourId: getSelectedTourId(state, tour?.productId),
-			};
-		});
+		const { pricing, selectedDate, hsid, selectedTourId, product } =
+			useSelector(state => {
+				return {
+					hsid: getSandboxID(state),
+					pricing: getPricing(state, tour?.productId) ?? {},
+					product: getProduct(state, tour?.productId) ?? {},
+					selectedDate: getSelectedDate(state, tour?.productId),
+					selectedTourId: getSelectedTourId(state, tour?.productId),
+				};
+			});
 
-	const isSingleVariantTgid = isSingleVariantProduct(product);
+		const isSingleVariantTgid = isSingleVariantProduct(product);
 
-	const usingScarcityBoosters =
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
-			hsid,
-			true,
-		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+		const usingScarcityBoosters =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
+				hsid,
+				true,
+			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
-	const isScarcityBoosterWithSingleTimeSlotMode =
-		usingScarcityBoosters && singleTimeSlotMode;
+		const isScarcityBoosterWithSingleTimeSlotMode =
+			usingScarcityBoosters && singleTimeSlotMode;
 
-	useEffect(() => {
-		let timeoutId: NodeJS.Timeout | null = null;
-
-		if (
-			isActive &&
-			timeItemRef.current &&
-			!isElementInViewport(timeItemRef?.current) &&
-			document.getElementById('time-wrapper')
-		) {
-			timeoutId = setTimeout(() => {
-				moveContainer(
-					document.getElementById('time-wrapper') as any,
-					timeItemRef.current,
-					100,
-				);
-			}, 600);
-		}
-
-		return () => {
-			if (timeoutId) {
-				clearTimeout(timeoutId);
-			}
-		};
-	}, [isActive, timeItemRef]);
-
-	const getBooster = ({ inventory }: any) => {
-		if (inventory) {
-			const remaining = inventory?.paxAvailability?.reduce(
-				(accSum: any, paxGroup: any) => paxGroup?.remaining + accSum,
-				0,
-			);
-			const availability = inventory?.paxAvailability?.[0]?.availability;
+		useEffect(() => {
+			let timeoutId: NodeJS.Timeout | null = null;
 
 			if (
-				availability === AVAILABILITY_TYPE.LIMITED &&
-				remaining < 10 &&
-				remaining > 0
+				isActive &&
+				timeItemRef.current &&
+				!isElementInViewport(timeItemRef?.current) &&
+				document.getElementById('time-wrapper')
 			) {
-				return (
-					<Booster className={`time-slot-booster`}>
-						<span role='img' aria-label='limited icon'>
-							<LightningSvg height='14' width='14' />
-						</span>
-						{remaining === 1
-							? strings.VPVI_TICKET_LEFT
-							: strings.formatString(
-									strings.VPVI_TICKETS_LEFT,
-									remaining,
-							  )}
-					</Booster>
-				);
+				timeoutId = setTimeout(() => {
+					moveContainer(
+						document.getElementById('time-wrapper') as any,
+						timeItemRef.current,
+						100,
+					);
+				}, 600);
 			}
-		}
-		return null;
-	};
 
-	const durationText = duration
-		? strings.formatString(strings.VPVD_FIXED, duration)
-		: null;
-
-	const isSharedAirportTransferFlow =
-		useSelector(state => getProduct(state, tour?.productId)?.flowType) ===
-		BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
-
-	if (
-		singleTimeSlotMode &&
-		openCloseTime &&
-		inventory &&
-		inventoryType !== INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
-	) {
-		const { startTime, endTime } = inventory;
-
-		return (
-			<TimeListStrip
-				className='timelist-strip'
-				$isExperimentalFlow={isExperimentalCard}
-				$isScarcityBoosterWithSingleTimeSlotMode={
-					isScarcityBoosterWithSingleTimeSlotMode
+			return () => {
+				if (timeoutId) {
+					clearTimeout(timeoutId);
 				}
-			>
-				<Conditional if={!isScarcityBoosterWithSingleTimeSlotMode}>
-					<ClockMin className='min-clock' />
-					<div className='single-time-slot'>
-						{isSharedAirportTransferFlow
-							? strings.SHARED_AIRPORT_TRANSFER.TRAVEL_ANY_TIME
-							: strings.VPTLI_ENTER_INFO}
-						{': '}
-						<Time>
-							{strings.formatString(
-								'{0} - {1}',
-								getHumanReadableTime(startTime),
-								getHumanReadableTime(endTime),
-							)}
-						</Time>
-					</div>
-				</Conditional>
-				<Conditional if={isScarcityBoosterWithSingleTimeSlotMode}>
-					<Conditional
-						if={
-							hasSingleVariant &&
-							isSingleVariantTgid &&
-							(toursWithTopLevelXTicketsLeft[
-								String(selectedTourId)
-							] ||
-								!toursWithTopLevelLikelyToSellOut.includes(
-									String(selectedTourId),
-								))
-						}
-					>
-						<VariantLevelBooster
-							boosterType={
-								shouldShowTicketsRemainingBooster
-									? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
-									: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
-							}
-							ticketCount={
-								shouldShowTicketsRemainingBooster
-									? remaining
-									: undefined
-							}
-							showIcon
-						/>
-					</Conditional>
-					<div className='single-time-slot'>
-						<div className='header'>
+			};
+		}, [isActive, timeItemRef]);
+
+		const handleClick = useCallback(() => {
+			if (onDropDownItemSelect) {
+				onDropDownItemSelect(timeSlot);
+			}
+		}, [onDropDownItemSelect, timeSlot]);
+
+		const getBooster = ({ inventory }: any) => {
+			if (inventory) {
+				const remaining = inventory?.paxAvailability?.reduce(
+					(accSum: any, paxGroup: any) =>
+						paxGroup?.remaining + accSum,
+					0,
+				);
+				const availability =
+					inventory?.paxAvailability?.[0]?.availability;
+
+				if (
+					availability === AVAILABILITY_TYPE.LIMITED &&
+					remaining < 10 &&
+					remaining > 0
+				) {
+					return (
+						<Booster className={`time-slot-booster`}>
+							<span role='img' aria-label='limited icon'>
+								<LightningSvg height='14' width='14' />
+							</span>
+							{remaining === 1
+								? strings.VPVI_TICKET_LEFT
+								: strings.formatString(
+										strings.VPVI_TICKETS_LEFT,
+										remaining,
+								  )}
+						</Booster>
+					);
+				}
+			}
+			return null;
+		};
+
+		const durationText = duration
+			? strings.formatString(strings.VPVD_FIXED, duration)
+			: null;
+
+		const isSharedAirportTransferFlow =
+			useSelector(
+				state => getProduct(state, tour?.productId)?.flowType,
+			) === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+
+		if (
+			singleTimeSlotMode &&
+			openCloseTime &&
+			inventory &&
+			inventoryType !== INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+		) {
+			const { startTime, endTime } = inventory;
+
+			return (
+				<TimeListStrip
+					className='timelist-strip'
+					$isExperimentalFlow={isExperimentalCard}
+					$isScarcityBoosterWithSingleTimeSlotMode={
+						isScarcityBoosterWithSingleTimeSlotMode
+					}
+				>
+					<Conditional if={!isScarcityBoosterWithSingleTimeSlotMode}>
+						<ClockMin className='min-clock' />
+						<div className='single-time-slot'>
 							{isSharedAirportTransferFlow
 								? strings.SHARED_AIRPORT_TRANSFER
 										.TRAVEL_ANY_TIME
 								: strings.VPTLI_ENTER_INFO}
-						</div>
-						<div className='descriptor operating-hours'>
-							<ClockMin className='descriptor-icon min-clock' />
-							<span className='descriptor-text'>
+							{': '}
+							<Time>
 								{strings.formatString(
 									'{0} - {1}',
 									getHumanReadableTime(startTime),
 									getHumanReadableTime(endTime),
 								)}
-							</span>
+							</Time>
 						</div>
-						<Conditional if={true}>
-							<div className='descriptor operating-hours duration'>
-								<HourGlassIcon />
+					</Conditional>
+					<Conditional if={isScarcityBoosterWithSingleTimeSlotMode}>
+						<Conditional
+							if={
+								hasSingleVariant &&
+								isSingleVariantTgid &&
+								(toursWithTopLevelXTicketsLeft[
+									String(selectedTourId)
+								] ||
+									!toursWithTopLevelLikelyToSellOut.includes(
+										String(selectedTourId),
+									))
+							}
+						>
+							<VariantLevelBooster
+								boosterType={
+									shouldShowTicketsRemainingBooster
+										? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+										: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+								}
+								ticketCount={
+									shouldShowTicketsRemainingBooster
+										? remaining
+										: undefined
+								}
+								showIcon
+							/>
+						</Conditional>
+						<div className='single-time-slot'>
+							<div className='header'>
+								{isSharedAirportTransferFlow
+									? strings.SHARED_AIRPORT_TRANSFER
+											.TRAVEL_ANY_TIME
+									: strings.VPTLI_ENTER_INFO}
+							</div>
+							<div className='descriptor operating-hours'>
+								<ClockMin className='descriptor-icon min-clock' />
 								<span className='descriptor-text'>
-									{durationText}
+									{strings.formatString(
+										'{0} - {1}',
+										getHumanReadableTime(startTime),
+										getHumanReadableTime(endTime),
+									)}
 								</span>
 							</div>
-						</Conditional>
-					</div>
-				</Conditional>
-			</TimeListStrip>
-		);
-	}
+							<Conditional if={true}>
+								<div className='descriptor operating-hours duration'>
+									<HourGlassIcon />
+									<span className='descriptor-text'>
+										{durationText}
+									</span>
+								</div>
+							</Conditional>
+						</div>
+					</Conditional>
+				</TimeListStrip>
+			);
+		}
 
-	if (tgid === HARRY_POTTER_CURSED_CHILD_TGID) {
-		return <HpccShowTimingsSection inventory={inventory} />;
-	}
-	return (
-		<TimeListWrapper
-			isActive={isActive}
-			data-active={isActive}
-			data-qa-marker='time-list-item'
-			$isExperimentalCard={isExperimentalCard}
-			$showScarcityBoostersTimeListItem={showScarcityBoostersTimeListItem}
-			$showTimeslotLevelBooster={
-				showTimeslotLevelLikelyToSelloutBooster ||
-				shouldShowTicketsRemainingBooster
-			}
-			$usingScarcityBoosters={usingScarcityBoosters}
-			$isScarcityBoosterWithSingleTimeSlotMode={
-				isScarcityBoosterWithSingleTimeSlotMode
-			}
-			isSelectedOption={isSelectedOption}
-			className={`${isHovered && !isActive ? 'hovered' : ''} ${
-				singleTimeSlotMode ? 'single-time-slot-mode' : ''
-			}`}
-			ref={timeItemRef}
-			// @ts-expect-error TS(2769): No overload matches this call.
-			onClick={
-				onDropDownItemSelect
-					? () => onDropDownItemSelect(timeSlot)
-					: null
-			}
-		>
-			<div className='time-availability'>
-				<Conditional if={singleTimeSlotMode}>
-					<LP className='single-time-slot'>
-						{inventoryType !==
-						INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
-							? openCloseTime
-								? strings.VPTLI_ENTER_INFO
-								: strings.AVAILABLE_ONLY_ON_TIME
-							: strings.AVAILABLE_ONLY_ON_TIME}
-					</LP>
-				</Conditional>
+		if (tgid === HARRY_POTTER_CURSED_CHILD_TGID) {
+			return <HpccShowTimingsSection inventory={inventory} />;
+		}
+		return (
+			<TimeListWrapper
+				isActive={isActive}
+				data-active={isActive}
+				data-qa-marker='time-list-item'
+				$isExperimentalCard={isExperimentalCard}
+				$showScarcityBoostersTimeListItem={
+					showScarcityBoostersTimeListItem
+				}
+				$showTimeslotLevelBooster={
+					showTimeslotLevelLikelyToSelloutBooster ||
+					shouldShowTicketsRemainingBooster
+				}
+				$usingScarcityBoosters={usingScarcityBoosters}
+				$isScarcityBoosterWithSingleTimeSlotMode={
+					isScarcityBoosterWithSingleTimeSlotMode
+				}
+				isSelectedOption={isSelectedOption}
+				className={`${isHovered && !isActive ? 'hovered' : ''} ${
+					singleTimeSlotMode ? 'single-time-slot-mode' : ''
+				}`}
+				ref={timeItemRef}
+				onClick={onDropDownItemSelect ? handleClick : undefined}
+			>
+				<div className='time-availability'>
+					<Conditional if={singleTimeSlotMode}>
+						<LP className='single-time-slot'>
+							{inventoryType !==
+							INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
+								? openCloseTime
+									? strings.VPTLI_ENTER_INFO
+									: strings.AVAILABLE_ONLY_ON_TIME
+								: strings.AVAILABLE_ONLY_ON_TIME}
+						</LP>
+					</Conditional>
 
-				<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
-					<LSpan
-						data-qa-marker='timelistitem-slot'
-						className={`time ${isActive ? 'active' : ''}`}
+					<Conditional if={timeSlot !== FLEXIBLE_START_TIME}>
+						<LSpan
+							data-qa-marker='timelistitem-slot'
+							className={`time ${isActive ? 'active' : ''}`}
+						>
+							{getHumanReadableTime(timeSlot ?? undefined)}
+						</LSpan>
+					</Conditional>
+				</div>
+				<div className='slot-info'>
+					<Conditional if={openCloseTime && !singleTimeSlotMode}>
+						<SlotInfo>
+							<span className='slot-info-text'>
+								{openCloseTime}
+							</span>
+						</SlotInfo>
+					</Conditional>
+
+					<Conditional
+						// This condition is copied from TourSchdule component
+						if={singleTimeSlotMode && tour && inventory?.length}
 					>
-						{getHumanReadableTime(timeSlot ?? undefined)}
-					</LSpan>
-				</Conditional>
-			</div>
-			<div className='slot-info'>
-				<Conditional if={openCloseTime && !singleTimeSlotMode}>
-					<SlotInfo>
-						<span className='slot-info-text'>{openCloseTime}</span>
-					</SlotInfo>
-				</Conditional>
+						<SlotInfo>
+							<TourSchedule tour={tour} inventory={inventory} />
+						</SlotInfo>
+					</Conditional>
 
-				<Conditional
-					// This condition is copied from TourSchdule component
-					if={singleTimeSlotMode && tour && inventory?.length}
-				>
-					<SlotInfo>
-						<TourSchedule tour={tour} inventory={inventory} />
-					</SlotInfo>
+					<Conditional
+						if={
+							durationText &&
+							!singleTimeSlotMode &&
+							inventoryType?.endsWith(
+								INVENTORY_DURATION_TYPE.FIXED_DURATION,
+							)
+						}
+					>
+						<SlotInfo>
+							<span className='slot-info-text'>
+								{durationText}
+							</span>
+						</SlotInfo>
+					</Conditional>
+				</div>
+
+				<Conditional if={!singleTimeSlotMode}>
+					<PriceBlock
+						data-qa-marker='timelistitem-price-block'
+						$isActive={isActive}
+						className={isActive ? `price-block` : ``}
+					>
+						<PriceInfo
+							priceTag={priceTag}
+							hasSingleVariant={hasSingleVariant}
+							isCrossSell={isCrossSell}
+						/>
+					</PriceBlock>
+				</Conditional>
+				<Conditional if={!usingScarcityBoosters}>
+					{getBooster({ inventory })}
 				</Conditional>
 
 				<Conditional
 					if={
-						durationText &&
-						!singleTimeSlotMode &&
-						inventoryType?.endsWith(
-							INVENTORY_DURATION_TYPE.FIXED_DURATION,
-						)
+						(showTimeslotLevelLikelyToSelloutBooster ||
+							shouldShowTicketsRemainingBooster) &&
+						!isSelectedOption &&
+						usingScarcityBoosters &&
+						!isScarcityBoosterWithSingleTimeSlotMode
 					}
 				>
-					<SlotInfo>
-						<span className='slot-info-text'>{durationText}</span>
-					</SlotInfo>
-				</Conditional>
-			</div>
-
-			<Conditional if={!singleTimeSlotMode}>
-				<PriceBlock
-					data-qa-marker='timelistitem-price-block'
-					$isActive={isActive}
-					className={isActive ? `price-block` : ``}
-				>
-					<PriceInfo
-						priceTag={priceTag}
-						hasSingleVariant={hasSingleVariant}
-						isCrossSell={isCrossSell}
+					<TimeSlotLevelBooster
+						boosterType={
+							shouldShowTicketsRemainingBooster
+								? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+								: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+						}
+						ticketCount={
+							shouldShowTicketsRemainingBooster
+								? remaining
+								: undefined
+						}
+						isActive={isActive}
 					/>
-				</PriceBlock>
-			</Conditional>
-			<Conditional if={!usingScarcityBoosters}>
-				{getBooster({ inventory })}
-			</Conditional>
+				</Conditional>
 
-			<Conditional
-				if={
-					(showTimeslotLevelLikelyToSelloutBooster ||
-						shouldShowTicketsRemainingBooster) &&
-					!isSelectedOption &&
-					usingScarcityBoosters &&
-					!isScarcityBoosterWithSingleTimeSlotMode
-				}
-			>
-				<TimeSlotLevelBooster
-					boosterType={
-						shouldShowTicketsRemainingBooster
-							? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
-							: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+				<Conditional
+					if={
+						isScarcityBoosterWithSingleTimeSlotMode &&
+						hasSingleVariant &&
+						isSingleVariantTgid &&
+						(toursWithTopLevelXTicketsLeft[
+							String(selectedTourId)
+						] ||
+							!toursWithTopLevelLikelyToSellOut.includes(
+								String(selectedTourId),
+							))
 					}
-					ticketCount={
-						shouldShowTicketsRemainingBooster
-							? remaining
-							: undefined
-					}
-					isActive={isActive}
-				/>
-			</Conditional>
+				>
+					<VariantLevelBooster
+						boosterType={
+							shouldShowTicketsRemainingBooster
+								? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
+								: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
+						}
+						ticketCount={
+							shouldShowTicketsRemainingBooster
+								? remaining
+								: undefined
+						}
+						showIcon
+					/>
+				</Conditional>
+			</TimeListWrapper>
+		);
+	},
+);
 
-			<Conditional
-				if={
-					isScarcityBoosterWithSingleTimeSlotMode &&
-					hasSingleVariant &&
-					isSingleVariantTgid &&
-					(toursWithTopLevelXTicketsLeft[String(selectedTourId)] ||
-						!toursWithTopLevelLikelyToSellOut.includes(
-							String(selectedTourId),
-						))
-				}
-			>
-				<VariantLevelBooster
-					boosterType={
-						shouldShowTicketsRemainingBooster
-							? SCARCITY_BOOSTER_TYPE.X_TICKETS_LEFT
-							: SCARCITY_BOOSTER_TYPE.LIKELY_TO_SELL_OUT
-					}
-					ticketCount={
-						shouldShowTicketsRemainingBooster
-							? remaining
-							: undefined
-					}
-					showIcon
-				/>
-			</Conditional>
-		</TimeListWrapper>
-	);
-};
+TimeListItem.displayName = 'TimeListItem';
 
-export default TimeListItem;
+export default memo(TimeListItem);

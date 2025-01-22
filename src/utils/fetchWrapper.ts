@@ -73,7 +73,7 @@ const fetchWrapper = (
 
 			if (typeof window !== 'undefined' && error instanceof TypeError) {
 				trackEvent({
-					eventName: 'Pottiential Cors Error',
+					eventName: 'Potential Cors Error',
 					category: 'API',
 					metaData: errorDetails,
 				});

@@ -863,6 +863,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
 			: false;
 
+
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
 		showRevampExperiment,
