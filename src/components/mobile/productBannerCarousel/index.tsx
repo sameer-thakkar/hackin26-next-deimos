@@ -4,12 +4,13 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import {
+	Swiper,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
-import type {
-	SwiperRefActions,
-	SwiperSlideChangedCbProps,
-} from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
@@ -96,9 +97,11 @@ const ProductBannerCarousel: React.FC<
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [isGalleryOpen, setGalleryOpen] = useState(false);
 	const [galleryMedias, setGalleryMedias] = useState(imageUploads);
-	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 
-	const onSlideChanged = (e: SwiperSlideChangedCbProps) => {
+	const onSlideChanged = (e: TSwiperSlideChangedCbProps) => {
+		if (e.index === undefined) return;
+
 		setActiveSlide(e.index);
 		onSwipe(e);
 	};
@@ -169,6 +172,7 @@ const ProductBannerCarousel: React.FC<
 						allowLoopOnMobile
 						onSlideChanged={onSlideChanged}
 						beforeChangeCallback={setCurrentPaginationIndex}
+						isMobile
 					>
 						{getBannerComponents()}
 					</Swiper>

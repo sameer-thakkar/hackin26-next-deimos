@@ -317,6 +317,12 @@ const ProductWrapper = styled.div`
 		}
 	}
 
+	.reviews-section {
+		.content-body {
+			max-width: calc(100vw - 3rem);
+		}
+	}
+
 	&:has(.mtc-callout) {
 		details:first-of-type > summary {
 			margin-top: 1.5rem;
@@ -1516,7 +1522,10 @@ class ProductPageElements extends ProductPageBase {
 						</Conditional>
 
 						<Conditional if={shouldShowRatings}>
-							<div id='reviews-section'>
+							<div
+								id='reviews-section'
+								className='reviews-section'
+							>
 								<AccordionContentSection
 									heading={
 										strings.REVIEWS.plural +

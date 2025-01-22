@@ -7,6 +7,7 @@ const esModules = [
 	'@headout/aqua/src/constants/labels/english',
 	'@headout/eevee',
 	'@headout/pixie',
+	'@headout/espeon',
 	'preact',
 	'rehype-raw',
 	'hast-util-raw',
@@ -26,6 +27,11 @@ const esModules = [
 	'zwitch',
 	'html-void-elements',
 	'@pnp/sp',
+	'swiper',
+	'ssr-window',
+	'dom7',
+	'@react-leaflet',
+	'react-leaflet',
 ].join('|');
 const { pathsToModuleNameMapper } = require('ts-jest');
 const { compilerOptions } = require('./tsconfig');
@@ -66,10 +72,17 @@ module.exports = async () => ({
 		'^@headout/fresh-aer$':
 			'<rootDir>/node_modules/@headout/fresh-aer/lib/module/index.js',
 		'react-markdown': 'react-markdown/react-markdown.min.js',
-		'^@headout/eevee$':
+		'swiper/css': 'identity-obj-proxy',
+		'^swiper/react': '<rootDir>/node_modules/swiper/swiper-react.d.ts',
+		'^swiper/modules':
+			'<rootDir>/node_modules/swiper/types/modules/index.d.ts',
+		'react-leaflet': '<rootDir>/tests/__mocks__/reactLeaflet.ts',
+		'@headout/eevee$':
 			'<rootDir>/node_modules/@headout/eevee/dist/atoms/index.jsx',
 		'@headout/aqua/src/constants/labels/english':
 			'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
+		'@headout/espeon$':
+			'<rootDir>/node_modules/@headout/espeon/dist/components/index.js',
 	},
 	transformIgnorePatterns: [`<rootDir>/node_modules/(?!${esModules})`],
 	testEnvironment: 'jsdom',

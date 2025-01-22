@@ -1,14 +1,13 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import { Swiper } from 'Components/common/customSwiper';
 import {
-	SwiperRefActions,
-	SwiperSlideChangedCbProps,
-} from 'Components/common/customSwiper/interface';
+	Swiper,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 
@@ -169,7 +168,7 @@ type Props = {
 };
 
 const ReviewsSection = ({ onScrollIntoView }: Props) => {
-	const slider = useRef<SwiperRefActions>(null);
+	const slider = useRef<TSwiperRefActions>(null);
 	const sliderContainer = useRef(null);
 	const lottieContainerRef = useRef<HTMLDivElement | null>(null);
 	const [showLeftArrow, setShowLeftArrow] = useState(false);
@@ -190,7 +189,7 @@ const ReviewsSection = ({ onScrollIntoView }: Props) => {
 	const onSlideChanged = ({
 		isLeftArrowEnabled,
 		isRightArrowEnabled,
-	}: SwiperSlideChangedCbProps) => {
+	}: TSwiperSlideChangedCbProps) => {
 		setShowLeftArrow(isLeftArrowEnabled);
 		setShowRightArrow(isRightArrowEnabled);
 	};

@@ -6,13 +6,14 @@ import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import withCookies from 'HOC/withCookies';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
@@ -93,8 +94,8 @@ const HomePage = ({
 	helmetFunctions,
 	languageCode,
 }: HomePageProps) => {
-	const headoutPicksCarouselRef = useRef<SwiperRefActions>(null);
-	const citiesCarouselRef = useRef<SwiperRefActions>(null);
+	const headoutPicksCarouselRef = useRef<TSwiperRefActions>(null);
+	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 
 	const headoutPicksSwiperProps = useSwiperArrows();
 	const citiesSwiperProps = useSwiperArrows();

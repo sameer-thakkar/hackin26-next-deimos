@@ -163,6 +163,9 @@ export const StyledFunfactCard = styled.div`
 		position: absolute;
 		top: -21px;
 		left: 16px;
+		height: 55px;
+		width: 55px;
+
 		@media (max-width: 768px) {
 			top: -6px;
 			width: 48px;

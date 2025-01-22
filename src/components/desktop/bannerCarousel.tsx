@@ -3,9 +3,11 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Swiper } from 'Components/common/customSwiper';
-import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
-import { SlidesWrapper } from 'Components/common/customSwiper/styles';
+import {
+	Swiper,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
+
 import Banner from 'Components/desktop/banner';
 
 import { getBanners } from 'Utils/stateUtils';
@@ -33,10 +35,6 @@ const FeedPageBanner = styled.div<{
 	.prev-button-wrapper {
 		top: 15.625rem;
 	}
-
-	${SlidesWrapper} {
-		overflow-y: hidden;
-	}
 `;
 
 type Props = {
@@ -63,7 +61,8 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 		);
 	}
 
-	const onSlideChanged = ({ index }: SwiperSlideChangedCbProps) => {
+	const onSlideChanged = ({ index }: TSwiperSlideChangedCbProps) => {
+		if (index === undefined) return;
 		setCurrentIndex(index);
 	};
 
@@ -80,6 +79,7 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 				paginationDots
 				onSlideChanged={onSlideChanged}
 				hasRoundedCorners
+				nextPrevControlPosX='25px'
 			>
 				{banners.map((banner: any, i: number) => (
 					<Banner

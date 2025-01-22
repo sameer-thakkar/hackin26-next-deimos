@@ -2,8 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import { SlidesWrapper } from 'Components/common/customSwiper/styles';
+import { css as pandaCSS } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -29,12 +28,6 @@ export const InnerContainer = styled.div`
 		max-width: none;
 		min-width: 100%;
 		gap: 0.5rem;
-	}
-
-	@media only screen and (min-width: 768px), print {
-		${SlidesWrapper} {
-			margin-left: -0.75rem;
-		}
 	}
 `;
 
@@ -136,3 +129,7 @@ export const GalleryItem = styled.div`
 		}
 	}
 `;
+
+export const personaAffinitySlidesWrapperOverrideStyles = pandaCSS.raw({
+	marginLeft: '-space.12',
+});

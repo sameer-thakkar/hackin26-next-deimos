@@ -1,11 +1,11 @@
 import { useRef } from 'react';
 import { useSelector } from 'react-redux';
 
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+
 import { Gallery } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
@@ -125,7 +125,7 @@ const AttractionsCarousel = () => {
 		},
 	];
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const swiperRef = useRef<SwiperRefActions>(null);
+	const swiperRef = useRef<TSwiperRefActions>(null);
 
 	const topAttractions = attractionsList.map((attraction, index) => (
 		<AttractionCard

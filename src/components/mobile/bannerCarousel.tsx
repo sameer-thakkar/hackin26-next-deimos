@@ -12,7 +12,7 @@ import { getBanners } from 'Utils/stateUtils';
 import { BANNERS_PLATFORM } from 'Constants/constants';
 
 const Swiper = dynamic(() =>
-	import('Components/common/customSwiper').then(module => module.Swiper),
+	import('@headout/espeon/components').then(module => module.Swiper),
 );
 
 const slideWidth = 21.4375;
@@ -118,7 +118,8 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 					beforeChangeCallback={index =>
 						setCurrentPaginatorIndex(index)
 					}
-					onSlideChanged={event => setCurrentIndex(event.index)}
+					onSlideChanged={event => setCurrentIndex(event.index ?? 0)}
+					isMobile
 				>
 					{banners.map((banner: any, i: any) => (
 						<Banner

@@ -2,14 +2,13 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pandaCSS } from '@headout/pixie/css';
 
 import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-
-import { SlidesWrapper } from '../customSwiper/styles';
 
 export const SubCategoryCarouselWrapper = styled.div<{
 	$sticky?: boolean;
@@ -130,12 +129,6 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 
 	&::-webkit-scrollbar {
 		display: none;
-	}
-
-	${SlidesWrapper} {
-		& > div:first-child {
-			padding-left: 1.5rem;
-		}
 	}
 
 	${({ $variant }) =>
@@ -281,3 +274,9 @@ export const LinkContainer = styled.li<{
 			`};
 	}
 `;
+
+export const mobileSubCategorySlidesWrapperOverrideStyles = pandaCSS.raw({
+	'& > div:first-child': {
+		paddingLeft: 'space.24',
+	},
+});

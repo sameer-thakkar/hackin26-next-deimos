@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { LightningIcon } from 'Assets/svg/tipsNotch';
 
@@ -12,7 +14,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import Conditional from '../conditional';
-import type { SwiperRefActions } from '../customSwiper/interface';
 import FeedSectionHeader from '../feedSectionHeader';
 import LH3 from '../localizedTags/localizedHeading3';
 import RenderOneOf from '../renderOneOf';
@@ -26,7 +27,11 @@ import {
 } from './styles';
 import TipsCard from './tipsCard';
 
-const Swiper = dynamic(() => import('../customSwiper'));
+const Swiper = dynamic(() =>
+	import(
+		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components'
+	).then(module => module.Swiper),
+);
 const Modal = dynamic(() => import('../modal'), { ssr: false });
 const NavigationButtons = dynamic(
 	() => import('Components/desktop/navigationButtons'),
@@ -38,7 +43,7 @@ type TProps = {
 };
 
 const ProTipsSection = ({ tipsList }: TProps) => {
-	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
@@ -98,6 +103,7 @@ const ProTipsSection = ({ tipsList }: TProps) => {
 							onSlideChanged={onSlideChanged}
 							nextPrevControlPosX={'-0.8rem'}
 							slideWidth='25.5rem' // cardWidth+spacing
+							isMobile={isMobile}
 						>
 							{cardsList}
 						</Swiper>

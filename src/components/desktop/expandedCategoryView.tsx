@@ -3,8 +3,9 @@ import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductCardList from 'Components/common/productCardList';
 import NavigationButtons from 'Components/desktop/navigationButtons';
@@ -32,7 +33,7 @@ const ExpandedCategoryViewElements = ({
 	sectionIndex,
 }: any) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const productCarouselRef = useRef<SwiperRefActions>(null);
+	const productCarouselRef = useRef<TSwiperRefActions>(null);
 
 	const { title, urlSlugs, tourGroups, heading } = section;
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

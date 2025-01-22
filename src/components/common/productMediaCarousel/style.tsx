@@ -1,7 +1,8 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css, keyframes } from 'styled-components';
 
-import { SlidesWrapper } from 'Components/common/customSwiper/styles';
+import { css as pandaCSS } from '@headout/pixie/css';
+
 import { ArrowButton } from 'Components/desktop/carousel';
 
 import colors from 'Static/typography/colors';
@@ -60,9 +61,7 @@ opacity: 0;
 opacity: 1;
 }`;
 
-export const StyledContainer = styled.div<{
-	$shouldDisablePointerEvents: boolean;
-}>`
+export const StyledContainer = styled.div`
 	position: relative;
 	height: 100%;
 	user-select: none;
@@ -116,16 +115,6 @@ export const StyledContainer = styled.div<{
 			}
 		}
 	}
-
-	@media (max-width: 768px) {
-		${SlidesWrapper} {
-			${({ $shouldDisablePointerEvents }) =>
-				$shouldDisablePointerEvents &&
-				`
-				pointer-events: none;
-			`}
-		}
-	}
 `;
 
 export const PagintorContainer = styled.div`
@@ -170,3 +159,7 @@ export const RightArrowShadow = styled.div`
 	right: 0;
 	transform: rotate(180deg);
 `;
+
+export const productMediaSlidesWrapperOverrideStyles = pandaCSS.raw({
+	pointerEvents: 'none',
+});

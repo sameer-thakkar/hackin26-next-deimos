@@ -1,5 +1,5 @@
 import type { MouseEventHandler } from 'react';
-import React, { forwardRef, useEffect, useMemo, useState } from 'react';
+import React, { forwardRef, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import classNames from 'classnames';
@@ -22,11 +22,10 @@ import { getCategoryIconUrl } from 'Utils/imageUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-const Swiper = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CustomSwiper' */ 'Components/common/customSwiper'
-		),
+const Swiper = dynamic(() =>
+	import(
+		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components'
+	).then(module => module.Swiper),
 );
 
 const CategoriesAndSubCategories = forwardRef<
@@ -114,9 +113,8 @@ const CategoriesAndSubCategories = forwardRef<
 					slideWidth='variable'
 					showBlurNearEdges
 					nextPrevControls={isMobile ? 'hide' : 'show'}
-					nextPrevControlPosX='-12px'
-					nextPrevControlPosY='12px'
 					nextPrevControlSize='small'
+					isMobile={isMobile}
 				>
 					{getCategoryTabs()}
 				</Swiper>

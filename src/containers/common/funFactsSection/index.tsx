@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
-import Swiper from 'Components/common/customSwiper';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -35,7 +35,7 @@ import {
 
 const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
@@ -64,7 +64,12 @@ const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 	}, [isOnScreen, isViewedEventTracked]);
 
 	const cardsList = funFacts?.map((fact, index) => (
-		<FunFactCard index={index} fact={fact} onClickSeeMore={handleOpen} />
+		<FunFactCard
+			key={`fun-fact-card-${index}`}
+			index={index}
+			fact={fact}
+			onClickSeeMore={handleOpen}
+		/>
 	));
 
 	return (
@@ -105,6 +110,7 @@ const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 							onSlideChanged={onSlideChanged}
 							nextPrevControlPosX={'-0.8rem'}
 							slideWidth='25.32rem' // cardWidth+spacing
+							isMobile={isMobile}
 						>
 							{cardsList}
 						</Swiper>

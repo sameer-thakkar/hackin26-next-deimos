@@ -1,7 +1,8 @@
 import { useRef } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
+
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
 
 import {
 	Container,
@@ -10,6 +11,7 @@ import {
 	Heading,
 	HeadingContainer,
 	InnerContainer,
+	personaAffinitySlidesWrapperOverrideStyles,
 } from 'Containers/common/personaAffinity/entryBox/styles';
 import type {
 	TGalleryItemProps,
@@ -18,8 +20,6 @@ import type {
 import PersonaImage from 'Containers/common/personaAffinity/image';
 
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 
@@ -78,7 +78,7 @@ const PersonaAffinityEntryBox = ({
 	onScrollIntoView,
 }: TPersonaEntryBoxProps) => {
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const swiperRef = useRef<SwiperRefActions>(null);
+	const swiperRef = useRef<TSwiperRefActions>(null);
 
 	const {
 		isDesktop,
@@ -122,7 +122,12 @@ const PersonaAffinityEntryBox = ({
 		return null;
 
 	const galleryItems = personaAffinities.map((persona, index) => (
-		<GalleryItem persona={persona} lang={lang} rank={index + 1} />
+		<GalleryItem
+			persona={persona}
+			lang={lang}
+			rank={index + 1}
+			key={`persona-galleryitem-${persona.id}`}
+		/>
 	));
 
 	return (
@@ -147,6 +152,11 @@ const PersonaAffinityEntryBox = ({
 						slidesToShow={4}
 						swiperRef={swiperRef}
 						onSlideChanged={onSlideChanged}
+						wrapperOverrideStyles={
+							isDesktop
+								? personaAffinitySlidesWrapperOverrideStyles
+								: {}
+						}
 					>
 						{galleryItems}
 					</Swiper>

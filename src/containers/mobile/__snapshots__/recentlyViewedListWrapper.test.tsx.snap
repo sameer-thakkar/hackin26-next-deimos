@@ -2,7 +2,7 @@
 
 exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedListWrapper successfully 1`] = `
 <DocumentFragment>
-  .c18 {
+  .c14 {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
@@ -30,7 +30,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   z-index: 10;
 }
 
-.c17 {
+.c13 {
   display: grid;
   grid-template-areas: 'scratch scratch' 'price saved';
   -webkit-box-pack: left;
@@ -47,7 +47,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin-right: 0.625rem;
 }
 
-.c17 .tour-price {
+.c13 .tour-price {
   grid-area: price;
   color: #666666;
   margin-right: 0.125rem;
@@ -63,7 +63,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   letter-spacing: 0px;
 }
 
-.c17 .tour-scratch-price {
+.c13 .tour-scratch-price {
   grid-area: scratch;
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -79,7 +79,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-transform: lowercase;
 }
 
-.c17 .tour-scratch-price > span {
+.c13 .tour-scratch-price > span {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -96,7 +96,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-decoration: line-through;
 }
 
-.c22 {
+.c18 {
   padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -120,7 +120,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   grid-area: saved;
 }
 
-.c16 {
+.c12 {
   padding: 0.25rem 0.5rem;
   margin-top: -0.1875rem;
   display: inline-block;
@@ -141,92 +141,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
 }
 
 .c4 {
-  position: relative;
-  height: 100%;
-  width: 100%;
-}
-
-.c6 {
-  height: 100%;
-  width: 100%;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-flex-direction: row;
-  -ms-flex-direction: row;
-  flex-direction: row;
-  overflow-x: scroll;
-  -webkit-overflow-scrolling: touch;
-  white-space: nowrap;
-  -webkit-scrollbar-width: none;
-  -moz-scrollbar-width: none;
-  -ms-scrollbar-width: none;
-  scrollbar-width: none;
-  -webkit-scroll-snap-type: x mandatory;
-  -moz-scroll-snap-type: x mandatory;
-  -ms-scroll-snap-type: x mandatory;
-  scroll-snap-type: x mandatory;
-}
-
-.c6::-webkit-scrollbar {
-  display: none;
-  height: 0;
-}
-
-.c6:before {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  height: 100%;
-  width: 6.25rem;
-  content: '';
-  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
-  z-index: 2;
-  display: none;
-  pointer-events: none;
-  left: 0;
-  background: linear-gradient( 90deg,#ffffff 25%,rgba(255,255,255,0) 100% );
-}
-
-.c6:after {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  height: 100%;
-  width: 6.25rem;
-  content: '';
-  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
-  z-index: 2;
-  display: none;
-  pointer-events: none;
-  right: 0;
-  background: linear-gradient( 270deg,#ffffff 25%,rgba(255,255,255,0) 100% );
-}
-
-.c7 {
-  -webkit-scroll-snap-align: start;
-  -moz-scroll-snap-align: start;
-  -ms-scroll-snap-align: start;
-  scroll-snap-align: start;
-  -webkit-scroll-snap-stop: always;
-  -moz-scroll-snap-stop: always;
-  -ms-scroll-snap-stop: always;
-  scroll-snap-stop: always;
-  width: 100%;
-  min-width: 100%;
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  opacity: 1;
-}
-
-.c7 > :first-child {
-  width: 100%;
-}
-
-.c8 {
   -webkit-filter: unset !important;
   filter: unset !important;
 }
@@ -310,28 +224,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   background: linear-gradient( 249.08deg,#e6e5e5 25.57%,rgba(249,247,247,0.55) 97.08% );
 }
 
-.c9 {
+.c5 {
   display: grid;
   grid-gap: 0.25rem 0;
   grid-template-columns: 1fr auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c19 {
+.c15 {
   display: grid;
   grid-gap: 0.25rem 0;
   grid-template-columns: 1fr auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c10 {
+.c6 {
   grid-area: tour-l2booster;
   -webkit-align-self: center;
   -ms-flex-item-align: center;
   align-self: center;
 }
 
-.c10 .l2-booster-label {
+.c6 .l2-booster-label {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -349,12 +263,12 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   width: 12.1875rem;
 }
 
-.c10 svg {
+.c6 svg {
   height: 1rem;
   width: 1rem;
 }
 
-.c11.product-title {
+.c7.product-title {
   grid-area: tour-name;
   color: #444;
   white-space: break-spaces;
@@ -376,7 +290,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   padding-bottom: 1px;
 }
 
-.c12 {
+.c8 {
   grid-area: tour-rating;
   justify-self: right;
   display: -webkit-box;
@@ -389,7 +303,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   align-items: center;
 }
 
-.c12 span.rating-count {
+.c8 span.rating-count {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -402,19 +316,19 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   letter-spacing: 0px;
 }
 
-.c12 svg {
+.c8 svg {
   margin: 2px 0.125rem 0 0;
   height: 0.75rem;
   width: 0.75rem;
   fill: #e5006e;
 }
 
-.c13 {
+.c9 {
   display: grid;
   grid-template-columns: auto auto;
 }
 
-.c13 .product-rating {
+.c9 .product-rating {
   -webkit-letter-spacing: 0.0313rem;
   -moz-letter-spacing: 0.0313rem;
   -ms-letter-spacing: 0.0313rem;
@@ -445,7 +359,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   letter-spacing: 0px;
 }
 
-.c14.review-count {
+.c10.review-count {
   margin-left: 0.125rem;
   text-transform: uppercase;
   color: #666666;
@@ -461,13 +375,13 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   letter-spacing: 0px;
 }
 
-.c15 {
+.c11 {
   margin-top: 0.5rem;
   grid-area: tour-price;
   color: #666666;
 }
 
-.c20 {
+.c16 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -478,7 +392,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c21 {
+.c17 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -488,7 +402,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   align-items: end;
 }
 
-.c21 .descriptor-text {
+.c17 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -496,19 +410,13 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   font-weight: 300;
 }
 
-.c21 svg {
+.c17 svg {
   height: 1rem;
   width: 1rem;
 }
 
 @media (min-width:768px) {
 
-}
-
-@media (max-width:768px) {
-  .c3 .c5 {
-    pointer-events: none;
-  }
 }
 
 @media (max-width:768px) {
@@ -579,18 +487,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="combo: royal palace of madrid skip-the-line tickets + torres bermejas flamenco show tickets-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -605,10 +521,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c9"
+              class="c5"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -617,7 +533,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/royal-palace-of-madrid-tickets/royal-palace-of-madrid-skip-the-line-tickets-torres-bermejas-flamenco-show-tickets-e-28984"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -625,10 +541,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets
               </a>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -659,7 +575,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (6.2K)
                   </span>
@@ -671,10 +587,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c16"
+                  class="c12"
                 >
                   Unavailable
                 </div>
@@ -696,18 +612,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="vatican museums & sistine chapel tickets-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -722,10 +646,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c9"
+              class="c5"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -734,7 +658,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/vatican-tickets/priority-tickets-to-vatican-museums-sistine-chapel-e-6732"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -742,10 +666,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Vatican Museums & Sistine Chapel Tickets
               </a>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -776,7 +700,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (27.4K)
                   </span>
@@ -788,10 +712,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -811,7 +735,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -822,18 +746,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="classic whale-watching helicopter tour from kaikoura-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -848,10 +780,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -860,7 +792,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/kaikoura-whale-watching-tours/30-minute-classic-whale-watch-flight-from-kaikoura-e-17700"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -868,10 +800,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Classic Whale-Watching Helicopter Tour from Kaikoura
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -897,10 +829,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -914,10 +846,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -937,7 +869,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -948,18 +880,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="luxury daytime or sunset santorini catamaran cruise with meal & open bar-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -974,10 +914,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -986,7 +926,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/sightseeing-cruises/santorini-gems-cruise-tickets-e-16683"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -994,10 +934,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1023,10 +963,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1057,7 +997,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (853)
                   </span>
@@ -1069,10 +1009,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1080,7 +1020,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c22"
+                    class="c18"
                   >
                     Save up to 10%
                   </div>
@@ -1097,7 +1037,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -1108,18 +1048,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="full-day tour of naples and pompeii with optional guide-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1134,10 +1082,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1146,7 +1094,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/day-trips/full-day-tour-of-naples-and-pompeii-with-optional-guide-e-27320"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1154,10 +1102,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Full-Day Tour of Naples and Pompeii with Optional Guide
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1183,10 +1131,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1200,10 +1148,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1223,7 +1171,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -1234,18 +1182,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="by speedboat: phiphi, khai island, pi leh lagoon & viking cave tour with park fees-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1260,10 +1216,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1272,7 +1228,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/phi-phi-islands-tickets/from-phuket-phi-phi-maya-pileh-monkey-beach-and-khai-island-speedboat-tour-e-25938"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1280,10 +1236,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1309,10 +1265,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1343,7 +1299,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (553)
                   </span>
@@ -1355,16 +1311,16 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
                   />
                   <div
-                    class="c22"
+                    class="c18"
                   >
                     Save up to 49%
                   </div>
@@ -1387,18 +1343,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="moulin rouge show with dinner & optional return transfer-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1413,10 +1377,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1425,7 +1389,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/moulin-rouge-paris-tickets/moulin-rouge-show-with-dinner-e-2903"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1433,10 +1397,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Moulin Rouge Show with Dinner & Optional Return Transfer
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1462,10 +1426,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1496,7 +1460,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (84)
                   </span>
@@ -1508,10 +1472,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1537,18 +1501,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="montserrat experience tickets with audio guide-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1563,10 +1535,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1575,7 +1547,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/montserrat-monastery/tickets-to-montserrat-monastery-experience-with-audio-guide-e-17854"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1583,10 +1555,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Montserrat Experience Tickets with Audio Guide
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1612,10 +1584,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1646,7 +1618,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (340)
                   </span>
@@ -1658,10 +1630,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1687,18 +1659,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="back to the future-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1713,10 +1693,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1725,7 +1705,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/london-theatre-tickets/back-to-the-future-e-13402"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1733,10 +1713,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Back to the Future
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1762,10 +1742,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1796,7 +1776,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (1.2K)
                   </span>
@@ -1808,10 +1788,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1837,18 +1817,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="2-park hopper: singapore zoo + river wonders tickets-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -1863,10 +1851,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -1875,7 +1863,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/singapore-zoo-tickets/playtime-at-toybox-singapore-zoo-river-wonders-tickets-singapore-residents-e-17447"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -1883,10 +1871,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 2-Park Hopper: Singapore Zoo + River Wonders Tickets
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -1912,10 +1900,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -1946,7 +1934,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (37)
                   </span>
@@ -1958,10 +1946,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1969,7 +1957,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c22"
+                    class="c18"
                   >
                     Save up to 3%
                   </div>
@@ -1986,7 +1974,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -1997,18 +1985,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="burj khalifa at the top tickets: level 124 & 125-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2023,10 +2019,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2035,7 +2031,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/burj-khalifa-tickets/burj-khalifa-at-the-top-tickets-level-124-125-e-1866"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2043,10 +2039,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Burj Khalifa At the Top Tickets: Level 124 & 125
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2072,10 +2068,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2106,7 +2102,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (21.2K)
                   </span>
@@ -2118,10 +2114,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2141,7 +2137,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -2152,18 +2148,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="tickets to burj khalifa at the top: level 124 & 125 with meal at rooftop at the burj club-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2178,10 +2182,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2190,7 +2194,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/burj-khalifa-tickets/rooftop-brunch-at-the-burj-club-e-6028"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2198,10 +2202,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2227,10 +2231,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2244,10 +2248,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2273,18 +2277,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="rome in a day: vatican museums & colosseum guided tour-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2299,10 +2311,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2311,7 +2323,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/vatican-tickets/rome-in-a-day-guided-tour-vatican-museums-colosseum-with-sistine-chapel-e-3241"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2319,10 +2331,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Rome in a Day: Vatican Museums & Colosseum Guided Tour
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2348,10 +2360,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2382,7 +2394,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (1.8K)
                   </span>
@@ -2394,10 +2406,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2423,18 +2435,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="mont-saint-michel abbey immersive night show tickets-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2449,10 +2469,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2461,7 +2481,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/mont-st-michel-tickets-and-tours/mont-saint-michel-abbey-immersive-night-show-tickets-e-27940"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2469,10 +2489,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Mont-Saint-Michel Abbey Immersive Night Show Tickets
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2498,10 +2518,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2515,10 +2535,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 />
               </div>
             </div>
@@ -2532,7 +2552,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -2543,18 +2563,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="tickets to burj khalifa at the top: level 124 & 125 with exclusive offers-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2569,10 +2597,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2581,7 +2609,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/burj-khalifa-tickets/burj-khalifa-a-the-top-ticket-level-124-and-125-e-3022"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2589,10 +2617,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2618,10 +2646,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2652,7 +2680,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (7.7K)
                   </span>
@@ -2664,10 +2692,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2675,7 +2703,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c22"
+                    class="c18"
                   >
                     Save up to 14%
                   </div>
@@ -2692,7 +2720,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c18"
+              class="c14"
             >
               Free cancellation
             </div>
@@ -2703,18 +2731,26 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 class="c3"
               >
                 <div
-                  class="c4"
+                  class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
+                  style="--blurWidth: 0;"
                 >
                   <div
-                    class="c5 c6"
+                    aria-roledescription="carousel"
+                    class="h_100% w_100% d_flex overflow-x_scroll -webkit-overflow-scrolling_touch scrollbar-width_none [&::-webkit-scrollbar]:d_none [&::-webkit-scrollbar]:h_0 flex_row snap-type_x_mandatory custom-swiper-slides-wrapper"
+                    role="region"
+                    style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
-                      class="c7"
+                      aria-roledescription="slide"
+                      class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      role="button"
+                      style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
+                      tabindex="0"
                     >
                       <img
                         alt="london eye admission tickets-1"
-                        class="c8 core-carousel-image"
+                        class="c4 core-carousel-image"
                         data-nimg="1"
                         decoding="async"
                         height="204"
@@ -2729,10 +2765,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c19"
+              class="c15"
             >
               <div
-                class="c10"
+                class="c6"
               >
                 <span
                   class="notranslate block l2-booster-label"
@@ -2741,7 +2777,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </span>
               </div>
               <a
-                class="c11 product-title block"
+                class="c7 product-title block"
                 href="/london-eye-tickets/standard-experience-tickets-to-the-london-eye-e-3336"
                 rel="noopener noreferrer"
                 target="_blank"
@@ -2749,10 +2785,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 London Eye Admission Tickets
               </a>
               <div
-                class="0 c20"
+                class="0 c16"
               >
                 <div
-                  class="1 c21"
+                  class="1 c17"
                 >
                   <svg
                     aria-hidden="true"
@@ -2778,10 +2814,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c12 product-review-wrapper"
+                class="c8 product-review-wrapper"
               >
                 <div
-                  class="c13"
+                  class="c9"
                 >
                   <div
                     class="product-rating"
@@ -2812,7 +2848,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   </div>
                   <span
                     aria-hidden="true"
-                    class="c14 review-count"
+                    class="c10 review-count"
                   >
                     (9.3K)
                   </span>
@@ -2824,10 +2860,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c15"
+                class="c11"
               >
                 <div
-                  class="c17 price-block-container"
+                  class="c13 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"

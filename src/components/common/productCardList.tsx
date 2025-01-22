@@ -1,13 +1,15 @@
-import React, { MutableRefObject } from 'react';
+import type { MutableRefObject } from 'react';
+import React from 'react';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Swiper } from 'Components/common/customSwiper';
 import {
-	SwiperRefActions,
-	SwiperSlideChangedCbProps,
-} from 'Components/common/customSwiper/interface';
+	Swiper,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
+
 import LazyComponent from 'Components/common/lazyComponent';
 
 import { trackEvent } from 'Utils/analytics';
@@ -37,8 +39,8 @@ type OwnProps = {
 	renderImagesInServer?: boolean;
 	elementsToShow?: number;
 	elementsToSlide?: number;
-	productCarouselRef?: MutableRefObject<SwiperRefActions | null>;
-	onSlideChanged?: (args: Omit<SwiperSlideChangedCbProps, 'index'>) => void;
+	productCarouselRef?: MutableRefObject<TSwiperRefActions | null>;
+	onSlideChanged?: (args: Omit<TSwiperSlideChangedCbProps, 'index'>) => void;
 	parentIdentifier: string;
 	arrowIconTopPosition?: string;
 	sectionDataPayload?: Record<string, any>;
@@ -55,6 +57,7 @@ const ProductCardList = ({
 	arrowIconTopPosition = '50%',
 	sectionDataPayload = {},
 }: OwnProps) => {
+	const isMobile = !PlatformUtils.isDesktop();
 	const cardClassName = productIds.length
 		? 'product-card-v2'
 		: 'dummy-product-card';
@@ -110,6 +113,7 @@ const ProductCardList = ({
 				onSlideChanged={onSlideChanged}
 				nextPrevControlPosX={'-0.8rem'}
 				nextPrevControlPosY={arrowIconTopPosition}
+				isMobile={isMobile}
 				onChevronClick={handleSwiperArrowClick}
 			>
 				{productCardComponents}

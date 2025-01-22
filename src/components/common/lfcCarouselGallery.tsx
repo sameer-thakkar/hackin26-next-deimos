@@ -3,10 +3,9 @@ import React, { useCallback, useEffect, useState } from 'react';
 import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import type { SwiperProps } from 'swiper/react';
-import type { Swiper } from 'swiper/types';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { TSwiperProps } from '@headout/espeon/components';
 
 import Conditional from 'Components/common/conditional';
 import LfcGalleryImage from 'Components/common/lfcGalleryImage';
@@ -17,8 +16,10 @@ import { checkIfSaudiGrandPrixProduct } from 'Utils/bookingFlowUtils';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const SwiperCarousel = dynamic(
-	() => import(/* webpackChunkName: "Swiper" */ 'Components/common/swiper'),
+const Swiper = dynamic(() =>
+	import(/* webpackChunkName: "Swiper" */ '@headout/espeon/components').then(
+		mod => mod.Swiper,
+	),
 );
 
 type CarouselGalleryProps = {
@@ -1212,50 +1213,30 @@ const LfcCarouselGallery: React.FC<
 	const heading = checkIfSaudiGrandPrixProduct(id)
 		? saudiGPHeading
 		: bahrainGPHeading;
-	const [swiper, setSwiperInstance] = useState<Swiper | null>(null);
+	const isDesktop = PlatformUtils.isDesktop();
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const [currentIndex, setCurrentIndex] = useState(0);
 
-	const updateIndex = useCallback(() => {
-		if (swiper !== null) {
-			const slideIndex = swiper.realIndex;
-			setCurrentIndex(slideIndex);
-		}
-	}, [swiper]);
+	const updateIndex = (props: TSwiperSlideChangedCbProps) => {
+		if (props.index === undefined) return;
 
-	useEffect(() => {
-		if (!swiper || swiper?.destroyed) return;
-
-		swiper.on('slideChange', updateIndex);
-
-		return () => {
-			if (swiper && !swiper.destroyed) {
-				swiper.off('slideChange', updateIndex);
-			}
-		};
-	}, [swiper, updateIndex]);
+		setCurrentIndex(props.index);
+	};
 
 	const onPrev = () => {
-		if (swiper !== null) {
-			swiper.slidePrev();
-		}
+		swiperRef.current?.prevSlide?.();
 	};
 
 	const onNext = () => {
-		if (swiper !== null) {
-			swiper.slideNext();
-		}
+		swiperRef.current?.nextSlide?.();
 	};
 
-	const swiperParams: SwiperProps = {
-		pagination: {
-			clickable: true,
-		},
-		spaceBetween: 0,
-		speed: 300,
-		grabCursor: true,
-		preloadImages: false,
-		onSlideChangeTransitionStart: updateIndex,
-		onSwiper: swiper => setSwiperInstance(swiper),
+	const swiperParams: Partial<TSwiperProps> = {
+		swiperRef,
+		paginationDots: true,
+		onSlideChanged: updateIndex,
+		beforeChangeCallback: updateIndex,
+		isMobile: !isDesktop,
 	};
 
 	const activeSlide = images[currentIndex];
@@ -1268,7 +1249,7 @@ const LfcCarouselGallery: React.FC<
 			</Heading>
 			<CarouselContainer>
 				<ImageGallery>
-					<SwiperCarousel {...swiperParams}>
+					<Swiper {...swiperParams}>
 						{images.map((image, index) => (
 							<LfcGalleryImage
 								url={image.linked_image?.url}
@@ -1276,7 +1257,7 @@ const LfcCarouselGallery: React.FC<
 								alt={image?.image_alt}
 							/>
 						))}
-					</SwiperCarousel>
+					</Swiper>
 					<div className='controls'>
 						<Conditional if={swiper && !swiper.isBeginning}>
 							<div

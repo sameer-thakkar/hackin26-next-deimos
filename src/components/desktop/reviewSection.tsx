@@ -53,6 +53,7 @@ const AggregatedCountries = dynamic(
 
 const Wrapper = styled.div`
 	margin-bottom: 1.25rem;
+	width: 100%;
 `;
 
 const Ratings = styled.div<{ $hideBottomBorder?: boolean }>`

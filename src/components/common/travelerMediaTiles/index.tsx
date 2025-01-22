@@ -1,8 +1,9 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -32,9 +33,9 @@ import {
 } from './style';
 
 const Swiper = dynamic(() =>
-	import(
-		/* webpackChunkName: "Swiper" */ 'Components/common/customSwiper'
-	).then(v => v.Swiper),
+	import(/* webpackChunkName: "Swiper" */ '@headout/espeon/components').then(
+		v => v.Swiper,
+	),
 );
 
 const MultiSlideStoryCarousel = dynamic(
@@ -105,7 +106,7 @@ const TravelerMedia = ({
 	const [isLoaded, setIsLoaded] = useState<boolean[]>([]);
 
 	const observer = useRef<IntersectionObserver | null>(null);
-	const mediaCarouselRef = useRef<SwiperRefActions>(null);
+	const mediaCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const imageHeight = isDesktop ? 240 : 130;
 	const imageWidth = isDesktop ? 180 : 98;
@@ -315,6 +316,7 @@ const TravelerMedia = ({
 						onSlideChanged(params);
 						attachObserver();
 					}}
+					isMobile={!isDesktop}
 				>
 					{carouselItems}
 				</Swiper>

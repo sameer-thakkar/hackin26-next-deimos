@@ -5,6 +5,8 @@ import Conditional from 'Components/common/conditional';
 import {
 	ImageGalleryWrapper,
 	ShowAllPhotosButton,
+	slideOverrideStyles,
+	slidesWrapperOverrideStyles,
 	ViewMoreOverlay,
 } from 'Components/common/hopOnHopOff/imageGallery/style';
 import Image from 'Components/common/image';
@@ -133,6 +135,10 @@ const ImageGallery = ({
 							[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 						});
 					}}
+					slidesWrapperOverrideStyles={
+						isMobile ? slidesWrapperOverrideStyles : {}
+					}
+					slideOverrideStyles={isMobile ? slideOverrideStyles : {}}
 				/>
 			</Conditional>
 		</ImageGalleryWrapper>

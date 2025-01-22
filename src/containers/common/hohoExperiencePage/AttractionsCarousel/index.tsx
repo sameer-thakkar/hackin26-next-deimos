@@ -2,12 +2,11 @@ import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
 
 import { Gallery } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import RenderOneOf from 'Components/common/renderOneOf';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
@@ -71,7 +70,7 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 	);
 
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 
 	const handleCarouselNext = () => {
 		swiperRef.current?.nextSlide();

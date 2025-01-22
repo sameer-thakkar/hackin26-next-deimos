@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
+import type { TSwiperRefActions } from '@headout/espeon/components';
 
 import { getRandomObjectsBetweenIndices } from 'Utils/arrayUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -47,7 +47,7 @@ export const usePhotoGallery = ({
 		width: 0,
 	});
 
-	const ref = useRef<SwiperRefActions>(null);
+	const ref = useRef<TSwiperRefActions>(null);
 	const containerRef = useRef<HTMLDivElement>(null);
 	const activeElementRef = useRef<HTMLDivElement>(null);
 	const overlayRef = useRef<any>(null);
@@ -70,7 +70,7 @@ export const usePhotoGallery = ({
 
 	useEffect(() => {
 		if (ref.current) {
-			ref.current.scrollToSlide(activeIndex);
+			ref.current.scrollToSlide?.(activeIndex);
 		}
 
 		if (timer?.current) clearTimeout(timer.current);

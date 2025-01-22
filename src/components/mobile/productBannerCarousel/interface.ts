@@ -1,4 +1,4 @@
-import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
+import { type TSwiperSlideChangedCbProps } from '@headout/espeon/components';
 
 export type ImageUpload = {
 	url: string;
@@ -18,7 +18,7 @@ export interface IProductBanner {
 	imageUploads: ImageUpload[];
 	videoUrl?: string;
 	reviews?: Review[];
-	onSwipe: (e: SwiperSlideChangedCbProps) => void;
+	onSwipe: (e: TSwiperSlideChangedCbProps) => void;
 	onGalleryOpen?: () => void;
 	onGalleryChange: (galleryType: GalleryType) => void;
 	onGalleryMediaClick: (galleryType: GalleryType, isVideo: boolean) => void;

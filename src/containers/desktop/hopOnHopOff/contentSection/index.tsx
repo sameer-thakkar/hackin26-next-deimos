@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -18,7 +18,6 @@ import {
 } from 'Containers/common/hohoExperiencePage/AttractionsCarousel/styles';
 import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
 
-import { SlidesWrapper } from 'Components/common/customSwiper/styles';
 import { useDvtPicker } from 'Components/common/DvtPicker';
 import {
 	Header,

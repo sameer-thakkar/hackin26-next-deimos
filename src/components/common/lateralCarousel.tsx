@@ -2,8 +2,9 @@ import React, { MutableRefObject, useCallback, useEffect, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components';
+
 import ArrowButtonList from 'Components/common/arrowButtonList';
-import type { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
 
 const CarouselWrapper = styled.div`
 	position: relative;
@@ -40,7 +41,7 @@ export type CarouselRefActions = {
 
 export type LateralCarouselRef = MutableRefObject<CarouselRefActions | null>;
 export type LateralCarouselOnSlideChanged = (
-	props: Omit<SwiperSlideChangedCbProps, 'index'>,
+	props: Omit<TSwiperSlideChangedCbProps, 'index'>,
 ) => void;
 
 type OwnProps = {

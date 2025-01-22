@@ -1,12 +1,12 @@
 import { useEffect, useRef } from 'react';
 
 import { Box, Button } from '@headout/eevee';
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
 import { css } from '@headout/pixie/css';
 
-import Swiper from 'Components/common/customSwiper';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
-
 import { CloseSvg } from 'Assets/svg/desktop/close';
+
+import PlatformUtils from 'Utils/platformUtils';
 
 export const ImageViewer = (props: {
 	images: string[] | null;
@@ -20,11 +20,12 @@ export const ImageViewer = (props: {
 		onClose,
 		currentIndex: currentImageIndex,
 	} = props;
-	const swiperRef = useRef<SwiperRefActions>(null);
+	const swiperRef = useRef<TSwiperRefActions>(null);
+	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
 		if (swiperRef.current) {
-			swiperRef.current.scrollToSlide(currentImageIndex);
+			swiperRef.current.scrollToSlide?.(currentImageIndex);
 		}
 	}, [currentImageIndex]);
 
@@ -47,6 +48,7 @@ export const ImageViewer = (props: {
 					as='button'
 					btnType='white'
 					size='small'
+					data-testid='voucher-image-viewer-close-button'
 					className={css({
 						'&': {
 							background: 'rgba(255, 255, 255, 0.3)',
@@ -65,6 +67,7 @@ export const ImageViewer = (props: {
 				nextPrevControls='show'
 				swiperRef={swiperRef}
 				hasRoundedCorners={true}
+				isMobile={!isDesktop}
 			>
 				{(voucherImages || []).map((url, index) => {
 					return (

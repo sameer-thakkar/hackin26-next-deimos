@@ -29,7 +29,9 @@ describe('Voucher > ImageViewer', () => {
 			).toBeInTheDocument();
 		});
 
-		expect(screen.getByRole('button')).toBeInTheDocument();
+		expect(
+			screen.getByTestId('voucher-image-viewer-close-button'),
+		).toBeInTheDocument();
 	});
 
 	it('does not render when closed', () => {
@@ -48,7 +50,9 @@ describe('Voucher > ImageViewer', () => {
 			).not.toBeInTheDocument();
 		});
 
-		expect(screen.queryByRole('button')).not.toBeInTheDocument();
+		expect(
+			screen.queryByTestId('voucher-image-viewer-close-button'),
+		).not.toBeInTheDocument();
 	});
 
 	it('calls onClose when close button is clicked', async () => {
@@ -61,7 +65,9 @@ describe('Voucher > ImageViewer', () => {
 			/>,
 		);
 
-		await userEvent.click(screen.getByRole('button'));
+		await userEvent.click(
+			screen.getByTestId('voucher-image-viewer-close-button'),
+		);
 		expect(mockOnClose).toHaveBeenCalledTimes(1);
 	});
 });

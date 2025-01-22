@@ -1,8 +1,11 @@
-import { FC, useCallback, useEffect, useRef, useState } from 'react';
+import type { FC } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
+
+import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
@@ -16,6 +19,7 @@ import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCaro
 import {
 	LinkContainer,
 	MobileSubCategoryCarouselContainer,
+	mobileSubCategorySlidesWrapperOverrideStyles,
 	SubCategoryCardContainer,
 	SubCategoryCarouselContainer,
 	SubCategoryCarouselWrapper,
@@ -35,9 +39,6 @@ import {
 
 import { ALL_SUB_CATEGORIES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import Swiper from '../customSwiper';
-import { SwiperRefActions } from '../customSwiper/interface';
 
 import { DWEB_TOP_THRESHOLD, MWEB_TOP_THRESHOLD } from './constants';
 
@@ -64,7 +65,7 @@ const SubCategoryCarousel: FC<
 	const isDesktop = PlatformUtils.isDesktop();
 	const observerRef = useRef<IntersectionObserver>();
 	const scrollEventRef = useRef<NodeJS.Timeout>();
-	const swiperRef = useRef<SwiperRefActions | null>(null);
+	const swiperRef = useRef<TSwiperRefActions | null>(null);
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 	const ticketSubCategoryData: TCategoriesAndSubCategoriesInfoItem[] =
@@ -220,7 +221,7 @@ const SubCategoryCarousel: FC<
 			return getSectionId(id.toString()) === activeTab;
 		});
 		if (activeIndex >= 0)
-			swiperRef.current?.scrollToSlide(
+			swiperRef.current?.scrollToSlide?.(
 				isDesktop
 					? activeIndex > 0
 						? activeIndex - 1
@@ -277,6 +278,7 @@ const SubCategoryCarousel: FC<
 						nextPrevControlPosX='0px'
 						nextPrevControlSize='medium'
 						swiperRef={swiperRef}
+						isMobile={false}
 					>
 						{subCollectionCards}
 					</Swiper>
@@ -293,6 +295,10 @@ const SubCategoryCarousel: FC<
 						showBlurNearEdges
 						nextPrevControls='hide'
 						swiperRef={swiperRef}
+						isMobile
+						wrapperOverrideStyles={
+							mobileSubCategorySlidesWrapperOverrideStyles
+						}
 					>
 						{subCollectionCards}
 					</Swiper>

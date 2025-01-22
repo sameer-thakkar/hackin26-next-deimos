@@ -2219,7 +2219,7 @@
     "@babel/plugin-transform-modules-commonjs" "^7.24.7"
     "@babel/plugin-transform-typescript" "^7.24.7"
 
-"@babel/preset-typescript@^7.25.7":
+"@babel/preset-typescript@^7.26.0":
   version "7.26.0"
   resolved "https://registry.yarnpkg.com/@babel/preset-typescript/-/preset-typescript-7.26.0.tgz#4a570f1b8d104a242d923957ffa1eaff142a106d"
   integrity sha512-NMk1IGZ5I/oHhoXEElcm+xUnL/szL6xflkFZmoEU9xj1qSJXpiS7rsspYo92B4DRCDvZn2erT5LdsCeXAKNCkg==
@@ -3055,7 +3055,7 @@
     styled-components "^5.3.5"
     tailwindcss "npm:@tailwindcss/postcss7-compat"
 
-"@headout/aqua@v1.68.0":
+"@headout/aqua@1.68.0":
   version "1.68.0"
   resolved "https://npm.pkg.github.com/download/@headout/aqua/1.68.0/8b61c5c0a31ad123d1761ab82b09cc258526a8aa#8b61c5c0a31ad123d1761ab82b09cc258526a8aa"
   integrity sha512-V07hd6M1PnMpfeNvxrAwXoFWrIRINC67joaqVR2NbFwHTRqVCl0ceLqYLuftVfwIVIcDqya/C7YZjkqYV6gRIg==
@@ -3082,10 +3082,10 @@
   dependencies:
     "@headout/pixie" "1.5.2"
 
-"@headout/espeon@1.12.5":
-  version "1.12.5"
-  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.12.5/de5b70f44477176c482fd2598e7a59cbc258bfc5#de5b70f44477176c482fd2598e7a59cbc258bfc5"
-  integrity sha512-Nay5HTtwI30JTcM4jr3j09ukja22CshzXWiK8zOHzl9UJ0uwRZ/+7Y2W0PDzWc+Hk02/zJDVeHXmNcwz8MKZ+A==
+"@headout/espeon@1.13.1":
+  version "1.13.1"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.13.1/9b1b5f2f18d2fbede0acd983fdea1bf50f950424#9b1b5f2f18d2fbede0acd983fdea1bf50f950424"
+  integrity sha512-EsrkPCU/gcbaC3n0rvKB+HR2ZMYlKN0JYAt2+/glGFRQF8XUuezi24A+ZoU7euSwWjlolNESbVJDZRBuhdMpxQ==
   dependencies:
     "@googlemaps/js-api-loader" "^1.16.8"
     "@googlemaps/polyline-codec" "^1.0.28"

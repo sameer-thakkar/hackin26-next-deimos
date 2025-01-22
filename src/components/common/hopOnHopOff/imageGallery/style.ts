@@ -3,8 +3,8 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
-import { Slide, SlidesWrapper } from 'Components/common/customSwiper/styles';
 import {
 	CaptionContainer,
 	MainMediaContainer,
@@ -94,19 +94,6 @@ export const ImageGalleryWrapper = styled.div`
 						${MainMediaContainer} {
 							width: 100vw;
 							height: 14.625rem;
-
-							${SlidesWrapper} {
-								border-radius: 0;
-
-								${Slide} {
-									width: 100vw;
-									height: 14.625rem;
-									img {
-										width: 100vw !important;
-										height: 14.625rem !important;
-									}
-								}
-							}
 						}
 
 						.separator {
@@ -188,3 +175,17 @@ export const ShowAllPhotosButton = styled.div`
 		margin-right: 0.25rem;
 	}
 `;
+
+export const slidesWrapperOverrideStyles = css.raw({
+	borderRadius: 0,
+});
+
+export const slideOverrideStyles = css.raw({
+	width: '[100vw]',
+	height: '[14.625rem]',
+
+	'& img': {
+		width: '[100vw !important]',
+		height: '[14.625rem]',
+	},
+});

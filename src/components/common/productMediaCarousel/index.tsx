@@ -1,15 +1,17 @@
-import { MouseEvent, useCallback, useEffect, useRef, useState } from 'react';
+import type { MouseEvent } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+
+import {
+	Swiper,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
 
 import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
 
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
-import type {
-	SwiperRefActions,
-	SwiperSlideChangedCbProps,
-} from 'Components/common/customSwiper/interface';
 import Image from 'Components/common/image';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
@@ -24,6 +26,7 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	LeftArrowShadow,
 	PagintorContainer,
+	productMediaSlidesWrapperOverrideStyles,
 	RightArrowShadow,
 	StyledContainer,
 } from './style';
@@ -57,8 +60,6 @@ const mobileDotMargin = 3;
 const mobileTabSize = 24;
 const mobileTabMargin = 3;
 
-const isDesktop = PlatformUtils.isDesktop();
-
 const ProductCardMediaCarousel = ({
 	id,
 	images,
@@ -70,12 +71,13 @@ const ProductCardMediaCarousel = ({
 	shouldDisablePointerEvents = false,
 	sectionDataPayload = {},
 }: Props) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const { isBot } = useSelector(state => ({
 		isBot: isBotfromStateUtils(state),
 	}));
 
 	const containerRef = useRef<HTMLDivElement>(null);
-	const slider = useRef<SwiperRefActions>(null);
+	const slider = useRef<TSwiperRefActions>(null);
 
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
 	const [currentIndex, setCurrentIndex] = useState(0);
@@ -124,7 +126,9 @@ const ProductCardMediaCarousel = ({
 	const onSlideChanged = ({
 		index,
 		isScrollCustom,
-	}: SwiperSlideChangedCbProps) => {
+	}: TSwiperSlideChangedCbProps) => {
+		if (index === undefined) return;
+
 		setCurrentIndex(index);
 		if (isScrollCustom !== null) {
 			trackSlideChange({
@@ -172,10 +176,7 @@ const ProductCardMediaCarousel = ({
 	}, [areAllImagesRendered, isCardActive]);
 
 	return (
-		<StyledContainer
-			ref={containerRef}
-			$shouldDisablePointerEvents={shouldDisablePointerEvents}
-		>
+		<StyledContainer ref={containerRef}>
 			<Swiper
 				loop
 				swiperRef={slider}
@@ -187,6 +188,12 @@ const ProductCardMediaCarousel = ({
 				autoPlayTimeMs={autoPlayTimeMs}
 				beforeChangeCallback={setCurrentPaginationIndex}
 				allowLoopOnMobile
+				isMobile={!isDesktop}
+				wrapperOverrideStyles={
+					shouldDisablePointerEvents && !isDesktop
+						? productMediaSlidesWrapperOverrideStyles
+						: {}
+				}
 			>
 				{productImages.map((image, i) =>
 					video?.url && i === 0 ? (

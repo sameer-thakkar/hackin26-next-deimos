@@ -1,11 +1,11 @@
 import { useState } from 'react';
 
-import { SwiperSlideChangedCbProps } from 'Components/common/customSwiper/interface';
+import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components';
 
 export const useSwiperArrows = (): {
 	showLeftArrow: boolean;
 	showRightArrow: boolean;
-	onSlideChanged: (args: Omit<SwiperSlideChangedCbProps, 'index'>) => void;
+	onSlideChanged: (args: Omit<TSwiperSlideChangedCbProps, 'index'>) => void;
 } => {
 	const [showLeftArrow, setShowLeftArrow] = useState(false);
 	const [showRightArrow, setShowRightArrow] = useState(false);
@@ -13,7 +13,7 @@ export const useSwiperArrows = (): {
 	const onSlideChanged = ({
 		isLeftArrowEnabled,
 		isRightArrowEnabled,
-	}: Omit<SwiperSlideChangedCbProps, 'index'>) => {
+	}: Omit<TSwiperSlideChangedCbProps, 'index'>) => {
 		setShowLeftArrow(isLeftArrowEnabled);
 		setShowRightArrow(isRightArrowEnabled);
 	};

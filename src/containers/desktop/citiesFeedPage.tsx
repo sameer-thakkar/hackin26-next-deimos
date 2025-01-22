@@ -7,10 +7,11 @@ import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
-import { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
 import ProductCardList from 'Components/common/productCardList';
@@ -174,7 +175,7 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const recommendedProductsCarouselRef = useRef<SwiperRefActions>(null);
+	const recommendedProductsCarouselRef = useRef<TSwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
 	const language = useSelector(state => getCurrentLanguageCode(state));
 

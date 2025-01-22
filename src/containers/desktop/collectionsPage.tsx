@@ -7,6 +7,7 @@ import classNames from 'classnames';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { TSwiperRefActions } from '@headout/espeon/components';
 import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
@@ -14,7 +15,6 @@ import withCookies from 'HOC/withCookies';
 import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -923,7 +923,7 @@ const CollectionsPage = ({
 };
 
 const CarouselSectionList = ({ title, tourGroupIds }) => {
-	const carouselRef = useRef<SwiperRefActions>(null);
+	const carouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	return (

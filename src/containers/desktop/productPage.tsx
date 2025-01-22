@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { TSwiperRefActions } from '@headout/espeon/components';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
@@ -17,7 +18,6 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
-import type { SwiperRefActions } from 'Components/common/customSwiper/interface';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -228,8 +228,15 @@ const ProductPageWrapper = styled.div<{
         `}
 	}
 
-	.itinerary-section {
+	.itinerary-section,
+	.reviews-section {
 		max-width: 49.5rem;
+	}
+
+	.reviews-section {
+		.content-body {
+			max-width: 49.5rem;
+		}
 	}
 `;
 
@@ -1281,7 +1288,10 @@ class ProductPageElements extends ProductPageBase {
 								</Conditional>
 
 								<Conditional if={showRatings}>
-									<div id='reviews-section'>
+									<div
+										id='reviews-section'
+										className='reviews-section'
+									>
 										<AccordionContentSection
 											heading={strings.REVIEWS.plural}
 											sectionLabel={
@@ -1535,7 +1545,7 @@ const SimilarProductList = ({
 }: {
 	similarProductIds: number[];
 }) => {
-	const productCarouselRef = useRef<SwiperRefActions>(null);
+	const productCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	return (

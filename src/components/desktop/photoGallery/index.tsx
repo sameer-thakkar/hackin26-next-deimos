@@ -3,8 +3,10 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
+import { Swiper } from '@headout/espeon/components';
+import type { SystemStyleObject } from '@headout/pixie/types';
+
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import Modal from 'Components/common/modal';
@@ -68,6 +70,8 @@ type PhotoGalleryProps = {
 	onTabClick?: (tabState: TabState) => void;
 	onImagePreviewClick?: (tabState: TabState, index: number) => void;
 	onActiveIndexChange?: (index: number) => void;
+	slidesWrapperOverrideStyles?: SystemStyleObject;
+	slideOverrideStyles?: SystemStyleObject;
 };
 
 const PhotoGallery = ({
@@ -80,6 +84,8 @@ const PhotoGallery = ({
 	onTabClick,
 	onImagePreviewClick,
 	onActiveIndexChange,
+	slidesWrapperOverrideStyles = {},
+	slideOverrideStyles = {},
 }: PhotoGalleryProps) => {
 	const modalRef = useRef<HTMLDivElement | null>(null);
 	const {
@@ -232,6 +238,10 @@ const PhotoGallery = ({
 									setJumpToIndex(index)
 								}
 								hasRoundedCorners={true}
+								wrapperOverrideStyles={
+									slidesWrapperOverrideStyles
+								}
+								slideOverrideStyles={slideOverrideStyles}
 							>
 								{mediaList?.map((item: any, index) => {
 									return (

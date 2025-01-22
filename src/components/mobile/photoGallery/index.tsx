@@ -3,15 +3,15 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
+import { Swiper } from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
-import { Swiper } from 'Components/common/customSwiper';
 import Image from 'Components/common/image';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { DummyImage } from 'Components/mobile/mbSelectScreen/skeletonLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { TAB_STATES, usePhotoGallery } from 'Hooks/usePhotoGallery';
-import { getCountryFlagUrl } from 'Utils/imageUtils';
 import { getFirstName } from 'Utils/stringUtils';
 
 import { strings } from 'Constants/strings';
@@ -185,7 +185,10 @@ const PhotoGallery = ({
 					/>
 
 					<Swiper
+						isMobile
 						onSlideChanged={e => {
+							if (e.index === undefined) return;
+
 							setActiveIndex(e.index);
 						}}
 						swiperRef={ref}
