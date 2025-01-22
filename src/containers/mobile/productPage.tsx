@@ -1467,7 +1467,7 @@ class ProductPageElements extends ProductPageBase {
 											NEXT: strings.NEXT,
 											SEE_ALL: strings.CMN_SEE_ALL,
 										}}
-										lang={lang!}
+										lang={lang! as any}
 										trackEventFn={trackEvent}
 										isMobile={true}
 										isBot={isBot}

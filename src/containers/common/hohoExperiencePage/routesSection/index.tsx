@@ -110,7 +110,7 @@ const RoutesSection = ({
 							NEXT: strings.NEXT,
 						}}
 						isPreviewMode
-						lang={lang as string}
+						lang={lang as any}
 						trackEventFn={trackEvent}
 						isMobile={isMobile}
 						isBot={false}

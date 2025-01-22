@@ -293,7 +293,7 @@ const HopOnHopOffSelectScreenMobile = ({
 									PREVIOUS: strings.PREVIOUS,
 									NEXT: strings.NEXT,
 								}}
-								lang={lang as string}
+								lang={lang as any}
 								trackEventFn={trackEvent}
 								isMobile={true}
 								isBot={false}
