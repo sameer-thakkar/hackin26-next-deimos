@@ -158,7 +158,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 		if (collectionId) {
 			reviewData = getCollectionReviews(state, collectionId);
 		}
-		return !!(reviewData?.total && reviewData?.total > 0);
+		return !!(reviewData?.reviews && reviewData?.reviews.length > 0);
 	});
 
 	const scrollToTop = useCallback(() => {
