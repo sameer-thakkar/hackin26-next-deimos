@@ -2665,11 +2665,6 @@ export const checkNonFilterToursExist = ({
 	return new Set(tourIds)?.size !== new Set(tourIdsWithLanguage)?.size;
 };
 
-export const checkIfProductEnabledForCSRFlow = (product: any) =>
-	[BOOKING_FLOW_TYPE.NORMAL, BOOKING_FLOW_TYPE.COMBO].includes(
-		product?.flowType,
-	);
-
 /**
  * Cleans up the variant information by removing empty lines and adding HTML tags if necessary.
  *

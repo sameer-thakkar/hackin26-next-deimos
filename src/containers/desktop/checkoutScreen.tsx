@@ -454,7 +454,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			location,
 			isFetchingBreakup,
 		} = this.props as any;
-		if (!pricing?.availabilities?.length) return;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,

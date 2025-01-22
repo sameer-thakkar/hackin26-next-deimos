@@ -778,7 +778,7 @@ const SelectScreen = ({
 		isPriceFetchInProgress,
 	]);
 
-	if (!pricing || !product || isPriceFetchInProgress) {
+	if (!pricing || !product) {
 		return <BrandLoader isLoading />;
 	}
 

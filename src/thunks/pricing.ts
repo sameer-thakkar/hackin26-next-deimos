@@ -166,14 +166,6 @@ export const fetchPricingForRange =
 			});
 	};
 
-export const wrappedFetchAndSetCustomFieldsToPricingStore =
-	(id: string) => (dispatch: any, getState: any) =>
-		fetchAndSetCustomFieldsToPricingStore({
-			state: getState(),
-			dispatch,
-			id,
-		});
-
 export const fetchAndSetCustomFieldsToPricingStore = async ({
 	state,
 	dispatch,

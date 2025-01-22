@@ -5,11 +5,12 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader } from 'Components/common/brandLoader';
+import { BrandLoader, HoBrandAnimation } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import {
+	returnScarcityBoostersConfig,
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
@@ -19,8 +20,11 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { isDVTBookingFlow, isPropertySelectionFlow } from 'Utils/bookingUtils';
-import { getCalendarFetchStatus } from 'Utils/calendarUtils';
+import {
+	isDVTBookingFlow,
+	isGuidedTourExperiment,
+	isPropertySelectionFlow,
+} from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -29,7 +33,6 @@ import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
 	getHost,
-	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -146,7 +149,6 @@ const SelectScreenDesktop = dynamic(
 	() => import('Containers/desktop/selectScreen'),
 	{
 		loading: () => <BrandLoader isLoading />,
-		ssr: false,
 	},
 );
 
@@ -154,7 +156,6 @@ const SelectScreenMobile = dynamic(
 	() => import('Containers/mobile/selectScreen'),
 	{
 		loading: () => <BrandLoader isLoading />,
-		ssr: false,
 	},
 );
 
@@ -279,8 +280,6 @@ type BookingFlowRouteScreenProps = {
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
-	isPriceFetchInProgress: boolean;
-	isRouteValidationPending: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -300,7 +299,6 @@ const BookingFlowRouteScreen = ({
 	showHoHoExperimentV2,
 	host,
 	hsid,
-	isRouteValidationPending,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
@@ -660,10 +658,7 @@ const BookingFlowRouteScreen = ({
 		);
 	};
 
-	if (
-		calculatedLocationFromQuery?.calculatedHref?.includes('/tour') ||
-		isRouteValidationPending
-	) {
+	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
 		return <BrandLoader isLoading />;
 	}
 
@@ -798,12 +793,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
 	const host = getHost(state);
-	const calendarPriceFetchInProgress = Object.values(
-		getCalendarFetchStatus({ state, id }) || {},
-	).some(val => val);
-	const isPriceFetchInProgress =
-		getPriceFetchingStatus(state, id) || calendarPriceFetchInProgress;
-
 	return {
 		location,
 		hsid,
@@ -811,7 +800,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		product,
 		host,
-		isPriceFetchInProgress,
 	};
 };
 

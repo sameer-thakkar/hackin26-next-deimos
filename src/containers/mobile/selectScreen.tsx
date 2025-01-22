@@ -44,7 +44,6 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
-import { getCalendarFetchStatus } from 'Utils/calendarUtils';
 import { getCartExperimentVariant } from 'Utils/crossSell/baseUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -914,9 +913,9 @@ class SelectScreen extends React.Component<
 			hsid,
 		} = this.props;
 
-		const { selectedDate, selectedTourId } = this.props;
+		const { selectedDate, selectedTourId, selectedTime } = this.props;
 
-		if (!pricing || !inventoryData || isPriceFetchInProgress) {
+		if (!pricing && isPriceFetchInProgress) {
 			return <BrandLoader isLoading />;
 		}
 
@@ -1174,11 +1173,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
 	const hsid = getSandboxID(state);
-	const calendarPriceFetchInProgress = Object.values(
-		getCalendarFetchStatus({ state, id }) || {},
-	).some(val => val);
-	const isPriceFetchInProgress =
-		calendarPriceFetchInProgress || getPriceFetchingStatus(state, id);
+	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		getBooking(state, id);
 	const inventoryData = getCalendarInventories(state, id);

@@ -662,7 +662,7 @@ class TourTimeList extends React.Component<
 
 	selectFirstAvailableTimeSlot = () => {
 		// If flexible timings the selectedTime should be FLEXIBLE_START_TIME otherwise select the first time slot
-		const { id, pricing, tourId, selectedTourDate } = this.props;
+		const { id, pricing, tourId } = this.props;
 		const { tourMap } = pricing;
 		const hasFlexiStartTime = isFlexiTour(tourMap, tourId);
 		if (hasFlexiStartTime) {
@@ -674,7 +674,7 @@ class TourTimeList extends React.Component<
 		} else {
 			const cachedTime = validateTourTimeSelection(
 				pricing,
-				selectedTourDate,
+				readTourDateSelection(id, tourId),
 				readTourTimeSelection(id, tourId),
 				tourId,
 			);

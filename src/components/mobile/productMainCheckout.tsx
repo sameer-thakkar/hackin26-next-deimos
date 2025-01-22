@@ -177,14 +177,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 		} = this.props;
 		const { id } = booking;
-		if (pricing?.availabilities?.length) {
-			onFetchBreakup({
-				id,
-				booking,
-				pricing,
-				fetchBreakupForAllBookings: true,
-			});
-		}
+		onFetchBreakup({
+			id,
+			booking,
+			pricing,
+			fetchBreakupForAllBookings: true,
+		});
 		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
 			booking,
 			pricing,
@@ -232,10 +230,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 			location,
 			breakup,
-			pricing,
 		} = this.props as any;
-
-		if (!pricing?.availabilities?.length) return;
 
 		const {
 			isBookingDetailsError,

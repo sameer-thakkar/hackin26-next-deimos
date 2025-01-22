@@ -10,12 +10,10 @@ import { renderError } from 'Server/errors';
 import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
-import useCSRBookingRouteValidation from 'Hooks/useCSRBookingRouteValidation';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { shouldTriggerScarcityBoosterExperiment } from 'Hooks/useScarcityBoosters';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
-	checkIfProductEnabledForCSRFlow,
 	determineLanguageFilter,
 	getAdditionalProperty,
 	getBookingFlowRoutes,
@@ -171,32 +169,20 @@ const OPTIMISED_CALENDAR_FETCH_FLAG = '__should_skip_calendar_fetch';
 
 const BookingFlow = (props: any) => {
 	const {
-		calculatedLocationFromQuery: initialPropsCalculatedLocationFromQuery,
+		calculatedLocationFromQuery,
 		isServer,
 		cookies,
 		errorMessageToShow,
 		helmetFunctions,
 		location,
+		isCombo,
+		comboStep,
+		comboSubstep,
 		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
-		comboSubstep: ssrComboSubStep,
-		comboStep: ssrComboStep,
 	} = props;
-	const {
-		location: calculatedLocationFromQuery,
-		comboStep,
-		comboSubstep,
-		isCombo,
-		isRouteValidationPending,
-	} = useCSRBookingRouteValidation({
-		initialPropsCalculatedLocationFromQuery,
-		ssrLocation: location,
-		isServer,
-		ssrComboStep,
-		ssrComboSubStep,
-	});
 	const dispatch = useDispatch();
 
 	const {
@@ -271,17 +257,10 @@ const BookingFlow = (props: any) => {
 		let selectedDate = booking?.selectedDate;
 		let isInventoryDataAvailable = inventoryMapByDate?.[selectedDate];
 
-		if (isCombo && tourIds?.length) {
+		if (isCombo) {
 			tourIds.forEach((tourId: any) => {
 				const selectionState = getTourSelectionState(booking, tourId);
-				const { selectedTourDate: bookingSelectedTourDate } =
-					selectionState || {};
-				const queryTourDate = getTourDateFromUrl(
-					location,
-					tourId,
-				) as string;
-				const selectedTourDate =
-					bookingSelectedTourDate || queryTourDate;
+				const { selectedTourDate } = selectionState || {};
 
 				// early return, date Selection for next tour in combo hasnt happened yet.
 				if (!selectedTourDate) return;
@@ -312,7 +291,7 @@ const BookingFlow = (props: any) => {
 				}),
 			);
 		}
-	}, [booking, isCombo, pricing]);
+	}, [booking, isCombo]);
 
 	useEffect(() => {
 		const instantCheckoutToursFromLocalStorage = read(
@@ -369,7 +348,6 @@ const BookingFlow = (props: any) => {
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
-					isRouteValidationPending={isRouteValidationPending}
 				/>
 			</BookingFlowData>
 		</>
@@ -485,45 +463,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				cityCode: product?.city?.code,
 			}),
 		);
-	}
 
-	product = getProduct(store.getState(), id);
-	const indexedDomain = DOMAINS_WITH_INDEXED_BOOKING_FLOWS.find(domain =>
-		currentUrl.includes(domain),
-	);
-
-	const isNoIndex = !indexedDomain;
-
-	const experiencePageUrl = getURLSlugForEntity({
-		product: product,
-		paramLang: lang,
-	});
-
-	const bookingFlowUrl = `https://${indexedDomain}${getBookingFlowUrl({
-		id,
-		lang,
-	})}/`;
-
-	const canonicalUrl = !isNoIndex ? bookingFlowUrl : experiencePageUrl;
-
-	const helmetFunctions = {
-		title: getProductPageTitle(product),
-		canonicalUrl,
-		metaDescription: getProductMetaDescription(product),
-		isNoIndex,
-		currentUrl,
-	};
-
-	if (checkIfProductEnabledForCSRFlow(product)) {
-		return {
-			helmetFunctions,
-			cookies,
-			location,
-			isServer,
-		};
-	}
-
-	if (isServer) {
+		product = getProduct(store.getState(), id);
 		/**
 		 * Calendar Data Fetch.
 		 */
@@ -756,6 +697,34 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			(window as any)[OPTIMISED_CALENDAR_FETCH_FLAG] = true;
 		}
 	}
+
+	const indexedDomain = DOMAINS_WITH_INDEXED_BOOKING_FLOWS.find(domain =>
+		currentUrl.includes(domain),
+	);
+
+	const isNoIndex = !indexedDomain;
+
+	const experiencePageUrl = getURLSlugForEntity({
+		product: getProduct(store.getState(), id),
+		paramLang: lang,
+	});
+
+	const bookingFlowUrl = `https://${indexedDomain}${getBookingFlowUrl({
+		id,
+		lang,
+	})}/`;
+
+	const canonicalUrl = !isNoIndex ? bookingFlowUrl : experiencePageUrl;
+
+	const helmetFunctions = {
+		title: getProductPageTitle(getProduct(store.getState(), id)),
+		canonicalUrl,
+		metaDescription: getProductMetaDescription(
+			getProduct(store.getState(), id),
+		),
+		isNoIndex,
+		currentUrl,
+	};
 
 	/*
 	 *
