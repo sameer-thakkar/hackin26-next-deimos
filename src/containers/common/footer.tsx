@@ -8,6 +8,7 @@ import styled from 'styled-components';
 // eslint-disable-next-line import/no-unresolved
 import tokens from '@headout/aer/src/tokens/index';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import AcceptedMethods from 'Containers/common/acceptedPayments';
 import Logo from 'Containers/common/logo';
@@ -339,6 +340,10 @@ const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
 	}
 `;
 
+const footerSocialMediaContainerStylesOverride = css.raw({
+	marginLeft: '[-0.375rem]',
+});
+
 type FooterElementsProps = {
 	city?: any;
 	host?: string;
@@ -381,6 +386,7 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isUser = useSelector(state => !isBot(state));
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
+	const isMobile = !PlatformUtils.isDesktop();
 
 	const cityPageM2Variant = useABTesting({
 		shouldResolveVariant: shouldResolveTofuM2Experiment({
@@ -756,6 +762,9 @@ const FooterElements = (props: FooterElementsProps) => {
 				<SocialMedia
 					isDarkBg={isAppTicketsPage}
 					currentCityCode={currentCityCode}
+					containerStylesOverride={
+						isMobile ? footerSocialMediaContainerStylesOverride : {}
+					}
 				/>
 			</FooterBottom>
 		</FooterWrapper>

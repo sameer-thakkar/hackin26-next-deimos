@@ -1143,7 +1143,7 @@ export const RO = {
 	ALL_CATEGORIES: 'Toate categoriile',
 
 	COLLECTIONS_PAGE: {
-		TOP_EXPERIENCES: 'Experiențe de top în {0}',
+		TOP_EXPERIENCES: 'Experiențe de top',
 
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Selectați o dată',

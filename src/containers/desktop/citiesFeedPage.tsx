@@ -18,7 +18,7 @@ import ProductCardList from 'Components/common/productCardList';
 import BannerCarousel from 'Components/desktop/bannerCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
-import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';

@@ -3037,9 +3037,9 @@
   dependencies:
     "@hapi/hoek" "^8.3.0"
 
-"@headout/aer@headout/aer#ebda998f5c3107af1bdbfbd0585f6984e3bd3222":
+"@headout/aer@headout/aer#092cb0a277be25f9a11b2dd37063d991f835e7ec":
   version "0.1.7"
-  resolved "git+ssh://git@github.com/headout/aer.git#ebda998f5c3107af1bdbfbd0585f6984e3bd3222"
+  resolved "git+ssh://git@github.com/headout/aer.git#092cb0a277be25f9a11b2dd37063d991f835e7ec"
   dependencies:
     "@googlemaps/js-api-loader" "^1.16.6"
     "@googlemaps/polyline-codec" "^1.0.28"

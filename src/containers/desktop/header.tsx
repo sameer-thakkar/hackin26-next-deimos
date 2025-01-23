@@ -583,6 +583,7 @@ type HeaderElementsProps = {
 	showSearch?: boolean;
 	transparentBar?: boolean;
 	isAtTop?: boolean;
+	isBot?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -823,7 +824,7 @@ class HeaderElements extends React.Component<
 	};
 
 	getHeaderLeftItems = () => {
-		const { host, currentPage } = this.props;
+		const { host, currentPage, isBot: isBotFromProps } = this.props;
 		const productClickUrl = this.getProductClickUrl();
 
 		if (!showCategories({ host })) return null;
@@ -851,7 +852,10 @@ class HeaderElements extends React.Component<
 
 		const topThreeCollections = this.getTopCollectionsLink();
 
-		return [bestSellers, topThreeCollections && [...topThreeCollections]];
+		return [
+			...(isBotFromProps ? [] : [bestSellers]),
+			topThreeCollections && [...topThreeCollections],
+		];
 	};
 
 	getAllCategoriesTab = () => {

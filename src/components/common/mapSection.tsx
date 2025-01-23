@@ -134,6 +134,7 @@ const MapSection = ({
 								stickyTitleVisibilityLevel: 16,
 							},
 						]}
+						unbounded
 					/>
 				</MapSectionWrapper>
 			</Conditional>

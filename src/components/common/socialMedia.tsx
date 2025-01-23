@@ -1,6 +1,7 @@
 import * as React from 'react';
 
-import { css, cva } from '@headout/pixie/css';
+import { css, cva, cx } from '@headout/pixie/css';
+import type { SystemStyleObject } from '@headout/pixie/types';
 
 import {
 	FbLogoFilledSvg,
@@ -54,9 +55,11 @@ const socialIcon = cva({
 const SocialMedia = ({
 	isDarkBg = false,
 	currentCityCode,
+	containerStylesOverride: containerStylesOverrideFromProps = {},
 }: {
 	isDarkBg?: boolean;
 	currentCityCode?: string;
+	containerStylesOverride?: SystemStyleObject;
 }) => {
 	const SOCIAL_DETAILS = [
 		{
@@ -84,8 +87,10 @@ const SocialMedia = ({
 		},
 	];
 
+	const containerStylesOverride = css(containerStylesOverrideFromProps);
+
 	return (
-		<ul className={styledSocialLinks}>
+		<ul className={cx(styledSocialLinks, containerStylesOverride)}>
 			{SOCIAL_DETAILS.map(item => {
 				return (
 					<li

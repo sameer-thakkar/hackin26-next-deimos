@@ -4004,6 +4004,12 @@ export const redirectionInfo = [
 		targetId: 18,
 	},
 	{
+		cityId: 19076,
+		id: 4194,
+		targetPage: 'SubCategory',
+		targetId: 1008,
+	},
+	{
 		id: 3966,
 		targetPage: 'SubCategory',
 		cityId: 5912,

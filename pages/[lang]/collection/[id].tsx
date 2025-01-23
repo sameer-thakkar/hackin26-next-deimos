@@ -222,6 +222,14 @@ const CollectionsPage = (props: any) => {
 				value: recentlyViewedCollectionObj,
 			});
 
+			let pageViewedDataPayload = {
+				'Layout Type': COLLECTION_TYPE.POI,
+				...(query?.clusterId !== null &&
+					query?.clusterId !== undefined && {
+						'Cluster ID': query.clusterId,
+					}),
+			};
+
 			if (collectionSectionProductMap) {
 				const comparisonTableInfo =
 					collectionSectionProductMap[
@@ -254,18 +262,21 @@ const CollectionsPage = (props: any) => {
 								!carouselSections.length
 						  ),
 				});
-
-				trackPageView({
-					pageType: PAGE_TYPE.COLLECTION,
-					'Layout Type': COLLECTION_TYPE.POI,
-					'Headout Picks': picksInfoIds.length,
-					'Experiences Shown': sectionTourGroupIds.length,
-					...(query?.clusterId !== null &&
-						query?.clusterId !== undefined && {
-							'Cluster ID': query.clusterId,
-						}),
-				});
+				pageViewedDataPayload = {
+					...pageViewedDataPayload,
+					...(picksInfoIds.length > 0 && {
+						'Headout Picks': picksInfoIds.length,
+					}),
+					...(sectionTourGroupIds.length > 0 && {
+						'Experiences Shown': sectionTourGroupIds.length,
+					}),
+				};
 			}
+
+			trackPageView({
+				pageType: PAGE_TYPE.COLLECTION,
+				...pageViewedDataPayload,
+			});
 		}
 	}, [id]);
 

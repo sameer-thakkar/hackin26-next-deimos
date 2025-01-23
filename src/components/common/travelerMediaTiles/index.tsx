@@ -61,8 +61,16 @@ const CarouselItem = ({
 }: TCarouselItemProps) => {
 	return (
 		<StyledImage
-			onClick={onClick}
-			onKeyDown={e => onEnterKeyPress(e, onClick)}
+			onClick={e => {
+				onClick();
+				(e.target as HTMLElement).blur();
+			}}
+			onKeyDown={e => {
+				onEnterKeyPress(e, () => {
+					onClick();
+					(e.target as HTMLElement).blur();
+				});
+			}}
 			$width={width}
 			$height={height}
 			className='traveler-media'
