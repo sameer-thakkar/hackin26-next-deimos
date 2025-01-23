@@ -76,7 +76,7 @@ module.exports = async () => ({
 		'^swiper/react': '<rootDir>/node_modules/swiper/swiper-react.d.ts',
 		'^swiper/modules':
 			'<rootDir>/node_modules/swiper/types/modules/index.d.ts',
-		'react-leaflet': '<rootDir>/tests/__mocks__/reactLeaflet.ts',
+		'react-leaflet': '<rootDir>/__mocks__/react-leaflet.ts',
 		'@headout/eevee$':
 			'<rootDir>/node_modules/@headout/eevee/dist/atoms/index.jsx',
 		'@headout/aqua/src/constants/labels/english':
