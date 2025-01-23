@@ -392,7 +392,6 @@ const BookingFlowRouteScreen = ({
 
 	// keeping this to for later iterations of the experiment
 	useEffect(() => {
-		if (!pricing || !selectedDate) return;
 		if (
 			product &&
 			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
@@ -415,7 +414,7 @@ const BookingFlowRouteScreen = ({
 					? VARIANTS.TREATMENT
 					: VARIANTS.CONTROL,
 			});
-	}, [pricing, selectedDate]);
+	}, []);
 
 	useEffect(() => {
 		if (

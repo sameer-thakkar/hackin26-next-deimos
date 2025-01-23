@@ -799,16 +799,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	const usingScarcityBoosters = shouldTriggerScarcityBoosterExperiment({
-		pricing,
-		selectedDate: defaultSelectedDate,
-	});
-
 	let showRevampExperiment = false;
 
 	if (
 		product &&
-		!usingScarcityBoosters &&
 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
 			Number(product?.primarySubCategory?.id),
 		) &&
@@ -862,7 +856,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			  !isMobile &&
 			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
 			: false;
-
 
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
