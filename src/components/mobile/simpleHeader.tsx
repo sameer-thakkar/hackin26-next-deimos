@@ -14,16 +14,6 @@ const TextWrapper = styled.div`
 	align-items: center;
 `;
 
-const IconWrapper = styled.div`
-	width: 3.125rem;
-	padding: 1rem;
-
-	svg {
-		height: 100%;
-		width: 100%;
-	}
-`;
-
 type Props = {
 	text?: string;
 	icon?: string;
@@ -31,16 +21,9 @@ type Props = {
 	className?: string;
 };
 
-const SimpleHeader = ({ text, icon, onIconClick, className }: Props) => (
+const SimpleHeader = ({ text, className }: Props) => (
 	<HeaderWrapper className={` ${className ? className.toString() : ''}`}>
 		<TextWrapper>{text}</TextWrapper>
-		{icon ? (
-			<IconWrapper onClick={onIconClick}>
-				<svg xmlns='http://www.w3.org/2000/svg' version='1.1'>
-					<use xlinkHref={`/static/svg/${icon}`} />
-				</svg>
-			</IconWrapper>
-		) : null}
 	</HeaderWrapper>
 );
 
