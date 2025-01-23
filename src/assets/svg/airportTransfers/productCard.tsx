@@ -104,33 +104,6 @@ export const SnowflakeIcon = ({ className }: { className?: string }) => (
 	</svg>
 );
 
-export const ArrowIcon = () => {
-	return (
-		<svg
-			xmlns='http://www.w3.org/2000/svg'
-			width='16'
-			height='16'
-			viewBox='0 0 16 16'
-			fill='none'
-		>
-			<path
-				d='M3 8L13 8'
-				stroke='#6600CC'
-				strokeWidth='1.33333'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M8 3L13 8L8 13'
-				stroke='#6600CC'
-				strokeWidth='1.33333'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
-	);
-};
-
 export const LongRightArrowSVG = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
@@ -143,78 +116,5 @@ export const LongRightArrowSVG = () => (
 			d='M20.3536 4.35355C20.5488 4.15829 20.5488 3.84171 20.3536 3.64645L17.1716 0.464466C16.9763 0.269204 16.6597 0.269204 16.4645 0.464466C16.2692 0.659728 16.2692 0.976311 16.4645 1.17157L19.2929 4L16.4645 6.82843C16.2692 7.02369 16.2692 7.34027 16.4645 7.53553C16.6597 7.7308 16.9763 7.7308 17.1716 7.53553L20.3536 4.35355ZM0 4.5H20V3.5H0V4.5Z'
 			fill='#444444'
 		/>
-	</svg>
-);
-
-export const CarTypeIcon = (props: any) => (
-	<svg
-		width='14'
-		height='14'
-		viewBox='0 0 14 14'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		{...props}
-	>
-		<g clip-path='url(#clip0_16753_7434)'>
-			<path
-				d='M2.51923 3.85602C2.68283 3.03802 3.40105 2.44922 4.23524 2.44922H9.76593C10.6001 2.44922 11.3183 3.03802 11.4819 3.85602L11.9006 5.94922H2.10059L2.51923 3.85602Z'
-				stroke='#444444'
-				stroke-width='0.875'
-			/>
-			<path
-				d='M0.700195 7.69922C0.700195 6.73272 1.4837 5.94922 2.4502 5.94922H11.5502C12.5167 5.94922 13.3002 6.73272 13.3002 7.69922V10.6742C13.3002 10.7709 13.2218 10.8492 13.1252 10.8492H0.875195C0.778546 10.8492 0.700195 10.7709 0.700195 10.6742V7.69922Z'
-				stroke='#444444'
-				stroke-width='0.875'
-			/>
-			<path
-				d='M5.6875 8.31152H8.3125'
-				stroke='#444444'
-				stroke-width='0.875'
-				stroke-linecap='round'
-			/>
-			<path
-				d='M0.875 10.9365V11.8422C0.875 12.3423 1.28045 12.7478 1.78059 12.7478V12.7478C2.28073 12.7478 2.68618 12.3423 2.68618 11.8422V10.9365'
-				stroke='#444444'
-				stroke-width='0.875'
-			/>
-			<path
-				d='M11.375 10.9365V11.8422C11.375 12.3423 11.7804 12.7478 12.2806 12.7478V12.7478C12.7807 12.7478 13.1862 12.3423 13.1862 11.8422V10.9365'
-				stroke='#444444'
-				stroke-width='0.875'
-			/>
-			<path
-				d='M2.1875 5.24902H0.875'
-				stroke='#444444'
-				stroke-width='0.875'
-				stroke-linecap='round'
-				stroke-linejoin='round'
-			/>
-			<path
-				d='M13.125 5.24902H11.8125'
-				stroke='#444444'
-				stroke-width='0.875'
-				stroke-linecap='round'
-				stroke-linejoin='round'
-			/>
-			<path
-				d='M2.40625 7.72188C2.20087 7.72188 2.03438 7.88837 2.03438 8.09375V8.8375C2.03438 9.04288 2.20087 9.20937 2.40625 9.20937H3.52188C3.93264 9.20937 4.26562 8.87639 4.26562 8.46562C4.26562 8.05486 3.93264 7.72188 3.52187 7.72188H2.40625Z'
-				stroke='#444444'
-				stroke-width='0.74375'
-				stroke-linecap='round'
-				stroke-linejoin='round'
-			/>
-			<path
-				d='M11.5938 7.72188C11.7991 7.72188 11.9656 7.88837 11.9656 8.09375V8.8375C11.9656 9.04288 11.7991 9.20937 11.5938 9.20937H10.4781C10.0674 9.20937 9.73438 8.87639 9.73438 8.46562C9.73438 8.05486 10.0674 7.72188 10.4781 7.72188H11.5938Z'
-				stroke='#444444'
-				stroke-width='0.74375'
-				stroke-linecap='round'
-				stroke-linejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath id='clip0_16753_7434'>
-				<rect width='14' height='14' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );

@@ -162,47 +162,6 @@ export const CHEVRON_BUTTON = (
 		</defs>
 	</svg>
 );
-export const ARROW = ({ orientation = 'bottom' }) => {
-	let transform = '';
-	switch (orientation) {
-		case 'down':
-			break;
-		case 'up':
-			transform = `transform: rotate(180deg);`;
-			break;
-		case 'right':
-			transform = `transform: rotate(-90deg);`;
-			break;
-		case 'left':
-			transform = `transform: rotate(90deg);`;
-			break;
-		default:
-			break;
-	}
-	return (
-		<svg
-			width='10'
-			height='10'
-			viewBox='0 0 10 10'
-			fill='none'
-			xmlns='http://www.w3.org/2000/svg'
-			css={transform}
-		>
-			<path
-				d='M5 9.5L5 0.5'
-				stroke='#888888'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M0.5 5L5 0.5L9.5 5'
-				stroke='#888888'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</svg>
-	);
-};
 export const TWITTER = (
 	<svg
 		width='34'
@@ -305,26 +264,6 @@ export const SHARE = (
 			strokeLinejoin='round'
 		/>
 	</svg>
-);
-export const CashWings = ({
-	staticWings,
-	height = null,
-	width = null,
-}: {
-	staticWings?: boolean;
-	height?: number | null;
-	width?: number | null;
-}) => (
-	<Image
-		src={getImgixUrl({
-			url: staticWings
-				? 'https://cdn-s3.headout.com/assets/images/discounted-futures/cashImage.png'
-				: 'https://cdn-s3.headout.com/assets/gif/money.gif',
-		})}
-		width={width || staticWings ? 3 : 2}
-		height={height || staticWings ? 3 : 2}
-		alt='Cash Icon'
-	/>
 );
 
 export const ChevronBack = (props: React.SVGProps<SVGSVGElement>) => (
