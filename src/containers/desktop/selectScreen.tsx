@@ -5,7 +5,7 @@ import { animateScroll as reactScroll } from 'react-scroll';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { keyframes } from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
@@ -118,6 +118,26 @@ const TimeListWrapper = dynamic(
 	() => import('Containers/desktop/TimeList/timeList'),
 );
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
+const shine = keyframes`
+  0% {
+    background-position: -400px 0;
+  }
+  100% {
+    background-position: 400 0;
+  }
+`;
+
+export const Shimmer = styled.div`
+	animation: ${shine} 2s infinite linear forwards;
+	background: linear-gradient(to right, #f0f0f0 8%, #f9f7f7 38%, #f0f0f0 54%);
+	background-size: 400px 100%;
+	position: relative;
+	width: 100%;
+	height: 76px;
+	border-radius: 8px;
+	max-width: 49.5rem;
+`;
 
 const Section = styled.div`
 	display: grid;
@@ -1098,6 +1118,9 @@ const SelectScreen = ({
 						!isOpenDated
 					}
 				>
+					<Conditional if={isPriceFetchInProgress}>
+						<Shimmer />
+					</Conditional>
 					<Section>
 						<TimeListWrapper
 							id={id}
