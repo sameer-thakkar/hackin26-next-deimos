@@ -99,11 +99,17 @@ const AboutPoiSection = ({
 
 	let finalQuickInfoPoints = { ...quickInfoPoints };
 	if (finalQuickInfoPoints?.standardWaitTime) {
-		finalQuickInfoPoints.standardWaitTime = strings.formatString(
-			strings.PEAK_OFF_PEAK_WAIT_TIME,
-			finalQuickInfoPoints.standardWaitTime.PEAK_SEASON,
-			finalQuickInfoPoints.standardWaitTime.OFF_PEAK_SEASON,
-		);
+		const { PEAK_SEASON, OFF_PEAK_SEASON } =
+			finalQuickInfoPoints.standardWaitTime;
+		if (PEAK_SEASON && OFF_PEAK_SEASON) {
+			finalQuickInfoPoints.standardWaitTime = strings.formatString(
+				strings.PEAK_OFF_PEAK_WAIT_TIME,
+				PEAK_SEASON,
+				OFF_PEAK_SEASON,
+			);
+		} else {
+			finalQuickInfoPoints.standardWaitTime = null;
+		}
 	}
 	const quickInfoListItems = QUICK_INFO_LIST.map(
 		({ icon, heading, key }) =>
