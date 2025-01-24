@@ -488,7 +488,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		const hohoItineraryPromise: any[] = [];
 		if (isHOHO) {
 			hohoItineraryPromise.push(
-				store.dispatch(fetchItineraryData({ id: id, sections: true })),
+				store.dispatch(
+					fetchItineraryData({ id: id, sections: true, lang }),
+				),
 			);
 			hohoItineraryPromise.push(
 				store.dispatch(
