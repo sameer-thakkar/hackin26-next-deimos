@@ -135,7 +135,7 @@ const PopularCollectionsSection = ({
 							urlSlug={urlSlugs[language] || urlSlug}
 							onClick={() => trackCardClick(id, name)}
 							media={{
-								image: cardMedia,
+								image: cardMedia ?? {},
 								video: videos[0] ?? null,
 							}}
 						/>
