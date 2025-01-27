@@ -76,5 +76,11 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 		.download-app-section-wrapper {
 			margin-top: 3.6875rem;
 		}
+
+		#review-section-wrapper {
+			width: 100vw;
+			position: relative;
+			left: calc(-50vw + 50%);
+		}
 	}
 `;
