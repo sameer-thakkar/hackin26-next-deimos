@@ -2,7 +2,7 @@ import { useCallback, useEffect } from 'react';
 import Cookies from 'nookies';
 
 import { partialObjectEquals } from 'Utils/gen';
-import { getNakedDomain, replacePageQuery } from 'Utils/urlUtils';
+import { getNakedDomain } from 'Utils/urlUtils';
 
 import { COOKIE, QUERY_PARAM, TIME } from 'Constants/constants';
 
@@ -32,6 +32,14 @@ const useAttribution = () => {
 		const utmCampaign = searchParams.get(QUERY_PARAM.UTM_CAMPAIGN);
 		const utmTerm = searchParams.get(QUERY_PARAM.UTM_TERM);
 		const affiliateCode = searchParams.get(QUERY_PARAM.AFFILIATE_CODE);
+		const googleCampaignId = searchParams.get(
+			QUERY_PARAM.GOOGLE_CAMPAIGN_ID,
+		);
+		const facebookCampaignId = searchParams.get(
+			QUERY_PARAM.FACEBOOK_CAMPAIGN_ID,
+		);
+		const bingCampaignId = searchParams.get(QUERY_PARAM.BING_CAMPAIGN_ID);
+
 		const currentHost = getNakedDomain(host);
 		/**
 		 * PS: is likely direct traffic, not guaranteed.
@@ -39,17 +47,17 @@ const useAttribution = () => {
 		 */
 		const isDirectTraffic = !referrer?.length;
 		const isInlinkTraffic = referrer?.includes(currentHost);
-
-		if (ci || cm) {
-			searchParams.delete(QUERY_PARAM.ATRIBUTION_CHANNEL_ID);
-			searchParams.delete(QUERY_PARAM.ATRIBUTION_CHANNEL_META);
-			const query: Record<string, any> = {};
-			const params = searchParams.entries();
-			Array.from(params).forEach(([key, value]) => {
-				query[key] = value;
-			});
-			replacePageQuery(query, false, {});
-		}
+		const campaignIdsMap = {
+			...(googleCampaignId && {
+				[QUERY_PARAM.GOOGLE_CAMPAIGN_ID]: googleCampaignId,
+			}),
+			...(facebookCampaignId && {
+				[QUERY_PARAM.FACEBOOK_CAMPAIGN_ID]: facebookCampaignId,
+			}),
+			...(bingCampaignId && {
+				[QUERY_PARAM.BING_CAMPAIGN_ID]: bingCampaignId,
+			}),
+		};
 
 		if (
 			BLACK_LISTED_ROUTES.some(partialRoute =>
@@ -106,6 +114,7 @@ const useAttribution = () => {
 					...(cm && { cm }),
 					lp: queryStrippedHref,
 					ts: Date.now(),
+					...campaignIdsMap,
 				});
 				break;
 
@@ -117,6 +126,7 @@ const useAttribution = () => {
 					...(cm && { cm }),
 					lp: queryStrippedHref,
 					ts: Date.now(),
+					...campaignIdsMap,
 				});
 				break;
 
@@ -126,6 +136,7 @@ const useAttribution = () => {
 					lp: queryStrippedHref,
 					ts: Date.now(),
 					ref: referrer,
+					...campaignIdsMap,
 				});
 				break;
 
@@ -134,6 +145,7 @@ const useAttribution = () => {
 				currentAttr.push({
 					lp: queryStrippedHref,
 					ts: Date.now(),
+					...campaignIdsMap,
 				});
 		}
 

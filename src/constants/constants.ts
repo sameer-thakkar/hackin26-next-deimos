@@ -1173,6 +1173,9 @@ export const QUERY_PARAM = {
 	EXPERIMENT_OVERRIDE: 'experimentOverride',
 	UTM_CAMPAIGN: 'utm_campaign',
 	LOCALIZED_ERROR_MESSAGE: 'localized-error-message',
+	GOOGLE_CAMPAIGN_ID: 'gclid',
+	FACEBOOK_CAMPAIGN_ID: 'fbclid',
+	BING_CAMPAIGN_ID: 'msclkid',
 };
 
 export const LSCACHE_PARAM = {
