@@ -43,13 +43,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
-const ImagePromoBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ImagePromoBanner' */ 'Components/common/imagePromoBanner'
-		),
-	{ ssr: false },
-);
 const ReviewsSection = dynamic(
 	() => import('Components/mobile/globalReviewSection'),
 );
@@ -180,31 +173,6 @@ class HomePage extends React.Component<HomePageProps> {
 						/>
 					</div>
 				</TrackScrollIntoView>
-
-				<Conditional if={!lang || lang === 'en'}>
-					<TrackScrollIntoView
-						callback={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
-						)}
-					>
-						<div className='image-promo-container'>
-							<ImagePromoBanner
-								onBannerClick={_event => {
-									trackEvent({
-										eventName:
-											ANALYTICS_EVENTS.HOME_PAGE
-												.CTA_CLICKED,
-										'CTA Type': 'Banner',
-										Label: 'Book now',
-										Section:
-											HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
-									});
-								}}
-							/>
-						</div>
-					</TrackScrollIntoView>
-				</Conditional>
 
 				<TrackScrollIntoView
 					callback={trackSectionViews(

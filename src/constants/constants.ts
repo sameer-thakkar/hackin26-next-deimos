@@ -1990,11 +1990,6 @@ export const HEARTS_LOTTIE_URL =
 export const FIREWORKS_LOTTIE_URL =
 	'https://cdn-imgix.headout.com/assets/lottie/fireworksAnimation.json';
 
-export const DISNEY_PROMO_LOTTIE = {
-	MWEB: 'https://cdn-imgix.headout.com/assets/lottie/disney-mweb-3.json',
-	DWEB: 'https://cdn-imgix.headout.com/assets/lottie/disney-dweb-2.json',
-};
-
 export const STUDENTBEANS_CONNECT_LINK = {
 	en: 'https://connect.studentbeans.com/v4/headout/us',
 	fr: 'https://connect.studentbeans.com/v4/headout/fr',

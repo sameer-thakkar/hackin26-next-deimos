@@ -49,13 +49,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-const ImagePromoBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ImagePromoBanner' */ 'Components/common/imagePromoBanner'
-		),
-	{ ssr: false },
-);
 const ReviewsSection = dynamic(
 	() => import('Components/desktop/globalReviewSection'),
 );
@@ -163,30 +156,6 @@ const HomePage = ({
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
 				/>
 			</div>
-
-			<Conditional if={!lang || lang === 'en'}>
-				<TrackScrollIntoView
-					callback={trackSectionViews(
-						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-						HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
-					)}
-				>
-					<div className='core-column-container'>
-						<ImagePromoBanner
-							onBannerClick={_event => {
-								trackEvent({
-									eventName:
-										ANALYTICS_EVENTS.HOME_PAGE.CTA_CLICKED,
-									'CTA Type': 'Banner',
-									Label: 'Book now',
-									Section:
-										HOME_PAGE.PROMO_BANNER.DISNEY_PARIS,
-								});
-							}}
-						/>
-					</div>
-				</TrackScrollIntoView>
-			</Conditional>
 
 			<div className='core-column-container'>
 				<FeedSectionHeader
