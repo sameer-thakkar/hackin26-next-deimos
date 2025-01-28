@@ -39,7 +39,7 @@ import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/inte
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import TravelGuidePage from 'Components/mobile/cityTravelGuide';
 import TravelGuideFab from 'Components/mobile/cityTravelGuide/fab';
-import { StyledCollectionCardRating } from 'Components/mobile/collectionCard';
+import { StyledCollectionCardRating } from 'Components/mobile/collectionCard/styles';
 import { DownloadSection } from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';

@@ -1222,6 +1222,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top things to do worldwide',
 		CITY: 'Top things to do in {0}',
+		SIMILAR_COLLECTION: 'Similar things to do in {0}',
 		NO_CITY: 'Top things to do',
 	},
 

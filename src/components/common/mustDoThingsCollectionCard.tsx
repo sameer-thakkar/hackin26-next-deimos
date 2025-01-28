@@ -13,7 +13,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import {
 	StyledCollectionCardRating,
 	StyledCollectionRankContainer,
-} from 'Components/mobile/collectionCard';
+} from 'Components/mobile/collectionCard/styles';
 
 import {
 	ChevronRight,

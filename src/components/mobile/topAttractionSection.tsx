@@ -23,6 +23,7 @@ import {
 	getCollectionCardIdsByCityCodeV2,
 	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
+	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
 
 import { fetchCollectionsByCityCode } from 'Thunks/collectionsList';
@@ -112,6 +113,9 @@ type TopAttractionSectionProps = {
 	showCityNameInHeading?: boolean;
 	attractionsCountLimit?: number;
 	showRevampedCityPage?: boolean;
+	useSimilarCollections?: boolean;
+	currentCollectionId?: string;
+	onScrollIntoView?: (ref: any) => void;
 };
 
 const TopAttractionSection = ({
@@ -128,6 +132,7 @@ const TopAttractionSection = ({
 	showCityNameInHeading = true,
 	attractionsCountLimit,
 	showRevampedCityPage = false,
+	useSimilarCollections = false,
 }: TopAttractionSectionProps) => {
 	const dispatch = useDispatch();
 	useEffect(() => {
@@ -151,14 +156,27 @@ const TopAttractionSection = ({
 				collectionId => collectionId !== currentCollectionId,
 		  )
 		: [];
-	const pageHeading =
-		!cityCode || isGlobalHomePage
-			? strings.TOP_ATTRACTION.GLOBAL
-			: showRevampedCityPage
-			? strings.CITY_PAGE_TOP_ATTR
-			: showCityNameInHeading
-			? strings.formatString(strings.TOP_ATTRACTION.CITY, cityName)
-			: strings.TOP_ATTRACTION.NO_CITY;
+	const getPageHeading = () => {
+		switch (true) {
+			case !cityCode || isGlobalHomePage:
+				return strings.TOP_ATTRACTION.GLOBAL;
+			case showRevampedCityPage:
+				return strings.CITY_PAGE_TOP_ATTR;
+			case useSimilarCollections:
+				return strings.formatString(
+					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+					cityName,
+				);
+			case showCityNameInHeading:
+				return strings.formatString(
+					strings.TOP_ATTRACTION.CITY,
+					cityName,
+				);
+			default:
+				return strings.TOP_ATTRACTION.NO_CITY;
+		}
+	};
+	const pageHeading = getPageHeading();
 	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
 
 	return (
@@ -181,7 +199,8 @@ const TopAttractionSection = ({
 							<Conditional
 								if={
 									!showRevampedCityPage &&
-									(isCityBasedEntity || isGlobalHomePage)
+									(isCityBasedEntity || isGlobalHomePage) &&
+									!useSimilarCollections
 								}
 							>
 								<Link
@@ -225,6 +244,7 @@ const TopAttractionSection = ({
 						}
 						parentIdentifier={sectionIdentifier}
 						showNewCollectionCard={showRevampedCityPage}
+						useSimilarCollections={useSimilarCollections}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>
@@ -232,30 +252,34 @@ const TopAttractionSection = ({
 	);
 };
 
-const mapStateToProps = (state, ownProps) => {
+const mapStateToProps = (state: any, ownProps: TopAttractionSectionProps) => {
 	const {
 		categoryId,
 		subCategoryId,
 		cityCode,
 		personaId,
 		showRevampedCityPage,
+		useSimilarCollections,
+		currentCollectionId,
 	} = ownProps;
 	let collectionIds;
 
-	if (subCategoryId)
+	if (subCategoryId) {
 		collectionIds = getCollectionCardIdsBySubcategoryId(
 			state,
 			subCategoryId,
 		);
-	else if (categoryId)
+	} else if (categoryId) {
 		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
-	else if (personaId)
+	} else if (personaId) {
 		collectionIds = getCollectionCardIdsByPersonaId(
 			state,
 			cityCode,
 			personaId,
 		);
-	else
+	} else if (useSimilarCollections && currentCollectionId) {
+		collectionIds = getSimilarCollectionCards(state, currentCollectionId);
+	} else {
 		collectionIds = showRevampedCityPage
 			? getCollectionCardIdsByCityCodeV2(
 					state,
@@ -263,6 +287,7 @@ const mapStateToProps = (state, ownProps) => {
 					SORT_TYPE.POPULARITY,
 			  )
 			: getCollectionCardIdsByCityCode(state, cityCode);
+	}
 
 	return { collectionIds };
 };

@@ -1,5 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
-import {
+import type { TCollectionCardV2 } from 'ReduxTypes/collection';
+import type {
 	CollectionByCategoryIdActionTypes,
 	CollectionByCityCodeActionTypes,
 	CollectionByIdActionTypes,
@@ -170,4 +171,19 @@ export const receiveCollectionsByCityIdSubCategoryId = (payload: {
 }) => ({
 	payload,
 	type: ActionTypes.RECEIVE_COLLECTIONS_BY_CITY_ID_SUBCATEGORY_ID,
+});
+
+export const requestSimilarCollections = (payload: {
+	collectionId: number;
+}) => ({
+	type: ActionTypes.REQUEST_SIMILAR_COLLECTIONS,
+	payload,
+});
+
+export const receiveSimilarCollections = (payload: {
+	collectionId: number;
+	data: TCollectionCardV2[];
+}) => ({
+	type: ActionTypes.RECEIVE_SIMILAR_COLLECTIONS,
+	payload,
 });

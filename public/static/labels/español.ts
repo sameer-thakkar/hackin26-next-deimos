@@ -1624,6 +1624,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TOP_ATTRACTION: {
 		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',
 		CITY: 'Las mejores cosas que hacer en {0}',
+		SIMILAR_COLLECTION: 'Experiencias similares en {0}',
 		NO_CITY: 'Las mejores cosas que hacer',
 	},
 

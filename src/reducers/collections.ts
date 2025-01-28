@@ -1,8 +1,8 @@
 import { generateFilterKey } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
-import { TCollectionCardV2 } from 'ReduxTypes/collection';
-import { CollectionByIdStoreType } from 'ReduxTypes/collections';
+import type { TCollectionCardV2 } from 'ReduxTypes/collection';
+import type { CollectionByIdStoreType } from 'ReduxTypes/collections';
 
 const initialState: CollectionByIdStoreType = {
 	byId: {},
@@ -14,6 +14,7 @@ const initialState: CollectionByIdStoreType = {
 	status: {},
 	byCityCodeAndPersonaId: {},
 	byCityCodeAndSubCategoryId: {},
+	similarCollections: {},
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -211,6 +212,42 @@ export const collectionsStore = (state = initialState, action) => {
 				byCityCodeAndSubCategoryId: {
 					...state.byCityCodeAndSubCategoryId,
 					...map,
+				},
+			};
+		}
+		case ActionTypes.REQUEST_SIMILAR_COLLECTIONS: {
+			const { collectionId } = action.payload;
+			const key = `SimilarCollections-${collectionId}`;
+			return {
+				...state,
+				status: {
+					...state.status,
+					[key]: true,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_SIMILAR_COLLECTIONS: {
+			const { collectionId, data } = action.payload;
+			const key = `SimilarCollections-${collectionId}`;
+			const mapObject: Record<number, TCollectionCardV2> = {};
+			for (const obj of data as TCollectionCardV2[]) {
+				mapObject[obj.id] = obj;
+			}
+			return {
+				...state,
+				status: {
+					...state.status,
+					[key]: false,
+				},
+				similarCollections: {
+					...state.similarCollections,
+					[key]: data
+						.map((item: TCollectionCardV2) => item.id)
+						.filter((id: number) => id !== collectionId),
+				},
+				byCardIdsV2: {
+					...state.byCardIdsV2,
+					...mapObject,
 				},
 			};
 		}

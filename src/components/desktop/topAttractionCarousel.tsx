@@ -4,10 +4,11 @@ import classNames from 'classnames';
 import PropTypes from 'prop-types';
 
 import Conditional from 'Components/common/conditional';
-import LateralCarousel, {
+import type {
 	LateralCarouselOnSlideChanged,
 	LateralCarouselRef,
 } from 'Components/common/lateralCarousel';
+import LateralCarousel from 'Components/common/lateralCarousel';
 import CollectionCard from 'Components/desktop/collectionCard';
 
 import {
@@ -15,6 +16,7 @@ import {
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
+	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
 
 import { TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
@@ -29,18 +31,20 @@ interface ITopAttractionCarouselElement {
 	attractionsCarouselRef: LateralCarouselRef;
 	attractionsCountLimit?: number;
 	parentIdentifier?: string;
+	useSimilarCollections?: boolean;
 }
 
 const TopAttractionCarouselElement = ({
 	currentCollectionId,
 	isCategoryPage,
 	showPrice,
-	collectionIds,
+	collectionIds = [],
 	showAllCards,
 	onSlideChanged,
 	attractionsCarouselRef,
 	attractionsCountLimit,
 	parentIdentifier,
+	useSimilarCollections = false,
 }: ITopAttractionCarouselElement) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	let collectionCards = collectionIds
@@ -53,6 +57,7 @@ const TopAttractionCarouselElement = ({
 				showPrice={showPrice}
 				index={index}
 				parentIdentifier={parentIdentifier}
+				useV2CollectionFormat={useSimilarCollections}
 			/>
 		));
 
@@ -99,23 +104,34 @@ const TopAttractionCarouselElement = ({
 };
 
 const mapStateToProps = (state: any, ownProps: any) => {
-	const { categoryId, subCategoryId, cityCode, personaId } = ownProps;
+	const {
+		categoryId,
+		subCategoryId,
+		cityCode,
+		personaId,
+		useSimilarCollections,
+		currentCollectionId,
+	} = ownProps;
 	let collectionIds;
 
-	if (subCategoryId)
+	if (subCategoryId) {
 		collectionIds = getCollectionCardIdsBySubcategoryId(
 			state,
 			subCategoryId,
 		);
-	else if (categoryId)
+	} else if (categoryId) {
 		collectionIds = getCollectionCardIdsByCategoryId(state, categoryId);
-	else if (personaId)
+	} else if (personaId) {
 		collectionIds = getCollectionCardIdsByPersonaId(
 			state,
 			cityCode,
 			personaId,
 		);
-	else collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+	} else if (useSimilarCollections && currentCollectionId) {
+		collectionIds = getSimilarCollectionCards(state, currentCollectionId);
+	} else {
+		collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+	}
 
 	return { collectionIds };
 };

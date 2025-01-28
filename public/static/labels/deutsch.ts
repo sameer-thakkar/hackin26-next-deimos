@@ -1534,6 +1534,7 @@ export const DE = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Top-Erlebnisse weltweit',
 		CITY: 'Top-Erlebnisse in {0}',
+		SIMILAR_COLLECTION: 'Ähnliche Erlebnisse in {0}',
 		NO_CITY: 'Die besten Erlebnisse',
 	},
 

@@ -27,16 +27,19 @@ import {
 	receiveCollectionBySubcategoryId,
 	receiveCollectionCardById,
 	receiveCollectionsByCityIdSubCategoryId,
+	receiveSimilarCollections,
 	requestCollectionByCategoryId,
 	requestCollectionByCityCode,
 	requestCollectionById,
 	requestCollectionByPersonaId,
 	requestCollectionBySubcategoryId,
 	requestCollectionsByCityIdSubCategoryId,
+	requestSimilarCollections,
 } from 'Actions/collections';
 import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type { ECollectionType } from 'ReduxTypes/collection';
+import type { TSimilarCollectionResponse } from 'ReduxTypes/collections';
 
 import {
 	COLLECTION_PAGE_SECTIONS,
@@ -632,6 +635,45 @@ export const fetchCityCollectionsBySubCategoryId =
 						cityCode,
 						subCategoryId,
 						data: mappedCollections,
+					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchSimilarCollections =
+	({
+		collectionId,
+		limit = 10,
+		lang = 'en',
+	}: {
+		collectionId: number;
+		limit: number;
+		lang: string;
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch: any, getState: any) => {
+		const langParam = getApiLanguageParameter(lang, true);
+		const limitParam = `?limit=${limit}`;
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v2/collections/${collectionId}/collection-cards${limitParam}${langParam}`;
+
+		dispatch(requestSimilarCollections({ collectionId }));
+
+		const options = getBaseRequestOptions(getState());
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then((json: TSimilarCollectionResponse) => {
+				const { result } = json ?? {};
+				const { collectionCards } = result ?? {};
+				dispatch(
+					receiveSimilarCollections({
+						collectionId,
+						data: collectionCards?.items ?? [],
 					}),
 				);
 			})

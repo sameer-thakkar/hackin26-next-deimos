@@ -7361,6 +7361,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7408,6 +7409,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7455,6 +7457,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7502,6 +7505,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7549,6 +7553,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7596,6 +7601,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7643,6 +7649,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7690,6 +7697,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7737,6 +7745,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7784,6 +7793,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7831,6 +7841,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7878,6 +7889,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7925,6 +7937,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -7972,6 +7985,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8019,6 +8033,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8066,6 +8081,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8113,6 +8129,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8160,6 +8177,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8207,6 +8225,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8254,6 +8273,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8301,6 +8321,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8348,6 +8369,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8395,6 +8417,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8442,6 +8465,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8489,6 +8513,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8536,6 +8561,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8583,6 +8609,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8630,6 +8657,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8677,6 +8705,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"
@@ -8724,6 +8753,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   </div>
                   <div
                     class="c55 collection-card"
+                    data-qa-marker="qaid-collection-card"
                   >
                     <div
                       class="c56"

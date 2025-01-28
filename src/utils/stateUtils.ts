@@ -604,6 +604,14 @@ export const getDayTripsCollectionCardById = (
 	return state?.collectionsStore?.byCityCodeAndSubCategoryId?.[id];
 };
 
+export const getSimilarCollectionCards = (
+	state: any,
+	collectionId: number,
+): TCollectionCardV2[] => {
+	const key = `SimilarCollections-${collectionId}`;
+	return state?.collectionsStore?.similarCollections?.[key];
+};
+
 export const getCategoriesInfoById = (
 	state: any,
 	id: any,

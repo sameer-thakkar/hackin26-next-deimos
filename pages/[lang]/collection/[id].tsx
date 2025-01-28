@@ -58,6 +58,7 @@ import {
 	fetchCollections,
 	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
+	fetchSimilarCollections,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProductCards } from 'Thunks/product';
@@ -530,6 +531,13 @@ CollectionsPage.getInitialProps = async ({
 				)
 					? 40
 					: 8,
+			}),
+		),
+		store.dispatch(
+			fetchSimilarCollections({
+				collectionId: Number(id),
+				limit: 16,
+				lang,
 			}),
 		),
 	];

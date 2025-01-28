@@ -1,22 +1,31 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
-
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import {
+	getCollectionCardDetails,
+	getCollectionCardDetailsV2,
+} from 'Components/desktop/collectionCard/utils';
+import {
+	CollectionCardContainer,
+	CollectionContainerWrapper,
+	CollectionIndex,
+	CollectionName,
+	CollectionPrice,
+	ImageContainer,
+	StyledCollectionCardRating,
+	StyledCollectionRankContainer,
+} from 'Components/mobile/collectionCard/styles';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
-import { formatPrice, truncateNumber } from 'Utils/gen';
+import { truncateNumber } from 'Utils/gen';
 import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
@@ -26,117 +35,8 @@ import {
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	COLLECTION_CARD_RANK_FONTS,
-	GLOBAL_CITY_CODE,
-} from 'Constants/constants';
-import { strings } from 'Constants/strings';
+import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-/* Styled Components */
-const CollectionContainerWrapper = styled.div`
-	display: flex;
-	margin: 0.75rem 0.5rem;
-	position: relative;
-
-	&.collection-card {
-		font-size: 10px;
-		line-height: 0.625rem;
-	}
-`;
-const CollectionCardContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-`;
-
-const ImageContainer = styled.div<{ $showNewCollectionCard?: boolean }>`
-	width: 9.75rem;
-	height: 13rem;
-	border-radius: ${({ $showNewCollectionCard }) =>
-		$showNewCollectionCard ? '0.5rem' : '0.25rem'};
-	position: relative;
-	& > img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-		border-radius: ${({ $showNewCollectionCard }) =>
-			$showNewCollectionCard ? '0.5rem' : '0.25rem'};
-	}
-`;
-
-const CollectionIndex = styled.div`
-	position: absolute;
-	top: 0.5rem;
-	left: 0.5rem;
-	width: 1.5rem;
-	height: 1.5rem;
-	color: ${colors.GREY_DS.G2};
-	background: ${colors.GREY_DS.G8};
-	border: 1px solid ${colors.GREY_DS.G5};
-	border-radius: 50%;
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-`;
-
-const CollectionName = styled.div<{
-	$marginTop?: string;
-}>`
-	margin-top: ${({ $marginTop }) => $marginTop ?? '0.5rem'};
-	width: 9.75rem;
-
-	.collection-name {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-		display: -webkit-box;
-		-webkit-box-orient: vertical;
-		-webkit-line-clamp: 2;
-		overflow: hidden;
-	}
-`;
-
-const CollectionPrice = styled.div`
-	margin: 0.25rem 0;
-
-	.collection-price {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-	}
-`;
-
-export const StyledCollectionCardRating = styled.span`
-	display: flex;
-	align-items: center;
-	margin-top: 0.5rem;
-
-	.rating-star {
-		margin-top: 0.0625rem;
-	}
-
-	.average-rating {
-		color: ${colors.CANDY_1};
-		margin: 0 0.25rem 0 0.125rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	}
-
-	.ratings-count {
-		color: ${colors.GREY_DS.G3};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
-`;
-export const StyledCollectionRankContainer = styled.span`
-	position: absolute;
-	bottom: -2px;
-	left: -4px;
-	img {
-		width: 100%;
-		height: 100%;
-		object-fit: contain;
-	}
-`;
 const CollectionCard = ({
 	collectionCardInfo,
 	lang,
@@ -151,47 +51,29 @@ const CollectionCard = ({
 	showNewCollectionCard = false,
 	collectionUrl,
 	router,
+	useV2CollectionFormat = false,
 }: any) => {
 	const cardRef = useRef<HTMLDivElement | null>(null);
-	const {
-		displayName,
-		cardImageUrl,
-		startingPrice,
-		urlSlugs,
-		cityCode,
-		heroImageUrl,
-		heroMedia,
-		cardMedia,
-		name,
-		cityDisplayName,
-		ratings,
-	} = collectionCardInfo;
+	const { collectionUrlAsPath, subHeading, imageURL, cityCode } =
+		useV2CollectionFormat
+			? getCollectionCardDetailsV2({
+					collectionDetails: collectionCardInfo,
+					lang,
+					currentCityCode,
+					appendCityCode,
+					isSearch: false,
+					currenciesMap,
+			  })
+			: getCollectionCardDetails({
+					collectionDetails: collectionCardInfo,
+					lang,
+					currentCityCode,
+					appendCityCode,
+					isSearch: false,
+					currenciesMap,
+			  });
+	const { name, displayName, ratings } = collectionCardInfo;
 
-	const isGlobalCity =
-		currentCityCode === null || currentCityCode === GLOBAL_CITY_CODE;
-	const cityCodeParam =
-		appendCityCode && !isGlobalCity && currentCityCode !== cityCode
-			? currentCityCode
-			: '';
-	const collectionUrlAsPath =
-		collectionUrl ||
-		getCollectionUrlAsPath({
-			urlSlugs,
-			lang,
-			city: cityCodeParam,
-		});
-	let collectionStartingPrice;
-	if (startingPrice) {
-		const { listingPrice, currency } = startingPrice;
-		const currencyObj = currenciesMap?.[currency];
-		collectionStartingPrice = formatPrice(listingPrice, currencyObj);
-	}
-	const subHeading =
-		currentCityCode &&
-		currentCityCode !== GLOBAL_CITY_CODE &&
-		collectionStartingPrice
-			? `${strings.FROM} ${collectionStartingPrice}`
-			: cityDisplayName;
 	const isOnScreen = useOnScreen({
 		ref: cardRef,
 		options: {
@@ -248,13 +130,14 @@ const CollectionCard = ({
 		});
 	};
 
-	if (!(urlSlugs || collectionUrl)) return null;
+	if (!(collectionUrl || collectionUrlAsPath)) return null;
 
 	return (
 		<CollectionContainerWrapper
 			className={'collection-card'}
 			onClick={onClick}
 			ref={cardRef}
+			data-qa-marker='qaid-collection-card'
 		>
 			<CollectionCardContainer>
 				<ImageContainer
@@ -262,12 +145,7 @@ const CollectionCard = ({
 					$showNewCollectionCard={showNewCollectionCard}
 				>
 					<Image
-						src={
-							cardImageUrl ||
-							cardMedia?.url ||
-							heroImageUrl ||
-							heroMedia?.url
-						}
+						src={imageURL}
 						width={150}
 						height={200}
 						alt={displayName}
@@ -387,12 +265,11 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		router: {
 			query: { lang = 'en' },
 		},
-		showNewCollectionCard,
-		collectionCardInfo,
+		useV2CollectionFormat,
 	} = ownProps;
 	return {
-		collectionCardInfo: showNewCollectionCard
-			? collectionCardInfo
+		collectionCardInfo: useV2CollectionFormat
+			? getCollectionCardByIdV2(state, id)
 			: getCollectionCardById(state, id),
 		currentCityCode: getCurrentCityCode(state),
 		currenciesMap: getCurrenciesMap(state),

@@ -9205,6 +9205,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         >
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9251,6 +9252,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9297,6 +9299,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9343,6 +9346,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9389,6 +9393,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9435,6 +9440,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9481,6 +9487,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9527,6 +9534,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9573,6 +9581,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9619,6 +9628,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9665,6 +9675,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9711,6 +9722,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9757,6 +9769,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9803,6 +9816,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9849,6 +9863,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9895,6 +9910,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9941,6 +9957,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -9987,6 +10004,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10033,6 +10051,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10079,6 +10098,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10125,6 +10145,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10171,6 +10192,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10217,6 +10239,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10263,6 +10286,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10309,6 +10333,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10355,6 +10380,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10401,6 +10427,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10447,6 +10474,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10493,6 +10521,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"
@@ -10539,6 +10568,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           </div>
           <div
             class="c46 collection-card"
+            data-qa-marker="qaid-collection-card"
           >
             <div
               class="c47"

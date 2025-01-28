@@ -15,6 +15,7 @@ export type TCollection = {
 	name: string;
 	displayName: string;
 	cityCode: string;
+	cityDisplayName: string;
 	urlSlug: string;
 	heroImageUrl: string;
 	cardImageUrl: string;

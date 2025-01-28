@@ -779,6 +779,7 @@ const CollectionsPage = ({
 						cityCode={currentCityCode}
 						currentCollectionId={id}
 						attractionsCountLimit={15}
+						useSimilarCollections
 					/>
 				</LazyComponent>
 

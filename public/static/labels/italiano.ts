@@ -1625,6 +1625,7 @@ export const IT = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Le migliori cose da fare in tutto il mondo',
 		CITY: 'Le migliori cose da fare a {0}',
+		SIMILAR_COLLECTION: 'Cose simili da fare a {0}',
 		NO_CITY: 'Le migliori cose da fare',
 	},
 

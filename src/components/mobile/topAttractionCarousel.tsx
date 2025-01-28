@@ -14,6 +14,7 @@ import {
 	getCollectionCardIdsByCityCodeV2,
 	getCollectionCardIdsByPersonaId,
 	getCollectionCardIdsBySubcategoryId,
+	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
 
 import { SORT_TYPE, TOP_ATTRACTIONS_COUNT } from 'Constants/constants';
@@ -54,6 +55,7 @@ const TopAttractionCarouselElement = ({
 	attractionsCountLimit,
 	parentIdentifier,
 	showNewCollectionCard = false,
+	useSimilarCollections = false,
 }) => {
 	let collectionCards = collectionIds
 		?.filter(collectionId => collectionId !== currentCollectionId)
@@ -75,6 +77,7 @@ const TopAttractionCarouselElement = ({
 					index={index}
 					parentIdentifier={parentIdentifier}
 					showNewCollectionCard={showNewCollectionCard}
+					useV2CollectionFormat={useSimilarCollections}
 				/>
 			),
 		);
@@ -103,6 +106,8 @@ const mapStateToProps = (state, ownProps) => {
 		cityCode,
 		personaId,
 		showNewCollectionCard,
+		useSimilarCollections,
+		currentCollectionId,
 	} = ownProps;
 	let collectionIds;
 
@@ -119,7 +124,9 @@ const mapStateToProps = (state, ownProps) => {
 			cityCode,
 			personaId,
 		);
-	else {
+	else if (useSimilarCollections && currentCollectionId) {
+		collectionIds = getSimilarCollectionCards(state, currentCollectionId);
+	} else {
 		collectionIds = showNewCollectionCard
 			? getCollectionCardIdsByCityCodeV2(
 					state,
@@ -143,6 +150,7 @@ TopAttractionCarousel.propTypes = {
 	collectionIds: PropTypes.object,
 	isCategoriesPage: PropTypes.bool,
 	parentIdentifier: PropTypes.string,
+	useSimilarCollections: PropTypes.bool,
 };
 
 TopAttractionCarousel.defaultProps = {

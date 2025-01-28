@@ -1593,6 +1593,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	TOP_ATTRACTION: {
 		GLOBAL: 'Melhores experiências no mundo',
 		CITY: 'Melhores experiências em {0}',
+		SIMILAR_COLLECTION: 'Experiências similares em {0}',
 		NO_CITY: 'Melhores experiências',
 	},
 

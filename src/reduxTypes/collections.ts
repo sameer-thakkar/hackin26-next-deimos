@@ -1,6 +1,6 @@
-import { ActionTypes } from 'Actions/actions';
+import type { ActionTypes } from 'Actions/actions';
 
-import { TCollectionCardV2 } from './collection';
+import type { TCollectionCardV2 } from './collection';
 
 interface requestCollectionByIdAction {
 	type: typeof ActionTypes.REQUEST_COLLECTIONS_DATA_BY_ID;
@@ -51,6 +51,7 @@ export type CollectionByIdStoreType = {
 	byCategoryId: object;
 	bySubcategoryId: object;
 	byCityCodeAndPersonaId: object;
+	similarCollections: Record<number, TCollectionCardV2[]>;
 	status: any;
 };
 
@@ -111,3 +112,11 @@ interface receiveCollectionByPersonaId {
 export type CollectionByPersonaIdActionTypes =
 	| requestCollectionByPersonaId
 	| receiveCollectionByPersonaId;
+
+export type TSimilarCollectionResponse = {
+	result: {
+		collectionCards: {
+			items: TCollectionCardV2[];
+		};
+	};
+};

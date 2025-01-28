@@ -1635,6 +1635,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TOP_ATTRACTION: {
 		GLOBAL: 'Meilleures choses à faire dans le monde entier',
 		CITY: 'Meilleures choses à faire à {0}',
+		SIMILAR_COLLECTION: 'Activités similaires à {0}',
 		NO_CITY: 'Meilleures expériences',
 	},
 

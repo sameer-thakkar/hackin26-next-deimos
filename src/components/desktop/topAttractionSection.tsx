@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -9,7 +9,7 @@ import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import { CarouselRefActions } from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';
@@ -21,6 +21,7 @@ import { createSanitisedIdentifer } from 'Utils/gen';
 import {
 	getCollectionCardIdsByCityCode,
 	getCollectionCardIdsByPersonaId,
+	getSimilarCollectionCards,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
@@ -71,6 +72,7 @@ type TopAttractionSectionProps = {
 	hasTransparentBackground?: boolean;
 	showCityNameInHeading?: boolean;
 	attractionsCountLimit?: number;
+	useSimilarCollections?: boolean;
 };
 
 const TopAttractionSection = ({
@@ -85,17 +87,32 @@ const TopAttractionSection = ({
 	hasTransparentBackground = false,
 	showCityNameInHeading = true,
 	attractionsCountLimit,
+	useSimilarCollections = false,
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const updatedCollectionIds = (collectionIds || []).filter(
 		(collectionId: any) => collectionId !== currentCollectionId,
 	);
-	const pageHeading = isGlobalHomePage
-		? strings.TOP_ATTRACTION.GLOBAL
-		: showCityNameInHeading
-		? strings.formatString(strings.TOP_ATTRACTION.CITY, cityName)
-		: strings.TOP_ATTRACTION.NO_CITY;
+	const getPageHeading = () => {
+		switch (true) {
+			case isGlobalHomePage || !cityCode:
+				return strings.TOP_ATTRACTION.GLOBAL;
+			case useSimilarCollections:
+				return strings.formatString(
+					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+					cityName,
+				);
+			case showCityNameInHeading:
+				return strings.formatString(
+					strings.TOP_ATTRACTION.CITY,
+					cityName,
+				);
+			default:
+				return strings.TOP_ATTRACTION.NO_CITY;
+		}
+	};
+	const pageHeading = getPageHeading();
 
 	const sectionIdentifier = createSanitisedIdentifer(pageHeading);
 
@@ -126,37 +143,32 @@ const TopAttractionSection = ({
 			>
 				<SectionContainer className='top-attracions-section-container'>
 					<FeedSectionHeader
-						title={
-							isGlobalHomePage
-								? strings.TOP_ATTRACTION.GLOBAL
-								: showCityNameInHeading
-								? strings.formatString(
-										strings.TOP_ATTRACTION.CITY,
-										cityName,
-								  )
-								: strings.TOP_ATTRACTION.NO_CITY
-						}
+						title={pageHeading}
 						onScrollIntoView={onScrollIntoView}
 						headingType={'h2'}
 						newDesignSystem
 					>
-						<Conditional if={(collectionIds || []).length > 6}>
+						<Conditional
+							if={(updatedCollectionIds || []).length > 6}
+						>
 							<SectionHeaderRightContainer>
-								<ViewAllLink
-									to={
-										isGlobalHomePage
-											? `${
-													lang && lang !== 'en'
-														? `/${lang}`
-														: ''
-											  }/collections/`
-											: getAllPlacesToVisitURL({
-													cityCode,
-													lang,
-											  })
-									}
-									text={strings.CMN_SEE_ALL}
-								/>
+								<Conditional if={!useSimilarCollections}>
+									<ViewAllLink
+										to={
+											isGlobalHomePage
+												? `${
+														lang && lang !== 'en'
+															? `/${lang}`
+															: ''
+												  }/collections/`
+												: getAllPlacesToVisitURL({
+														cityCode,
+														lang,
+												  })
+										}
+										text={strings.CMN_SEE_ALL}
+									/>
+								</Conditional>
 								<NavigationButtons
 									showLeftArrow={showLeftArrow}
 									showRightArrow={showRightArrow}
@@ -176,6 +188,7 @@ const TopAttractionSection = ({
 						attractionsCarouselRef={attractionsCarouselRef}
 						attractionsCountLimit={attractionsCountLimit}
 						parentIdentifier={sectionIdentifier}
+						useSimilarCollections={useSimilarCollections}
 					/>
 				</SectionContainer>
 			</TopAttractionSectionWrapper>
@@ -183,14 +196,24 @@ const TopAttractionSection = ({
 	);
 };
 
-const mapStateToProps = (
-	state: any,
-	{ personaId = -1, cityCode }: { personaId?: number; cityCode: string },
-) => ({
-	collectionIds:
-		personaId !== -1
-			? getCollectionCardIdsByPersonaId(state, cityCode, personaId)
-			: getCollectionCardIdsByCityCode(state, cityCode),
-});
+const mapStateToProps = (state: any, ownProps: TopAttractionSectionProps) => {
+	const { useSimilarCollections, currentCollectionId, cityCode, personaId } =
+		ownProps;
+	let collectionIds;
+
+	if (personaId && cityCode) {
+		collectionIds = getCollectionCardIdsByPersonaId(
+			state,
+			cityCode,
+			personaId,
+		);
+	} else if (useSimilarCollections && currentCollectionId) {
+		collectionIds = getSimilarCollectionCards(state, currentCollectionId);
+	} else {
+		collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
+	}
+
+	return { collectionIds };
+};
 
 export default connect(mapStateToProps)(TopAttractionSection);
