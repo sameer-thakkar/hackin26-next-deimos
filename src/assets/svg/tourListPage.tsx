@@ -8,22 +8,6 @@ export const DownNoTailArrowSvg = (props: any) => {
 	);
 };
 
-export const LeftNoTailArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
-	return (
-		<svg viewBox='0 0 284.9 284.9' {...props}>
-			<path d='M110.5 142.5L222.7 30.3c1.9-1.9 2.9-4.1 2.9-6.6 0-2.5-1-4.7-2.9-6.6L208.4 2.9C206.5 1 204.3 0 201.9 0c-2.5 0-4.7 1-6.6 2.9L62.2 135.9c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l133 133c1.9 1.9 4.1 2.9 6.6 2.9 2.5 0 4.7-1 6.6-2.9l14.3-14.3c1.9-1.9 2.9-4.1 2.9-6.6 0-2.5-0.9-4.7-2.9-6.6L110.5 142.5z' />
-		</svg>
-	);
-};
-
-export const RightNoTailArrowSvg = (props: React.SVGProps<SVGSVGElement>) => {
-	return (
-		<svg viewBox='0 0 284.9 284.9' {...props}>
-			<path d='M222.7 135.9L89.7 2.9C87.7 1 85.6 0 83.1 0c-2.5 0-4.7 1-6.6 2.9L62.2 17.1c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l112.2 112.2L62.2 254.7c-1.9 1.9-2.9 4.1-2.9 6.6 0 2.5 0.9 4.7 2.9 6.6l14.3 14.3c1.9 1.9 4.1 2.9 6.6 2.9 2.5 0 4.7-1 6.6-2.9l133-133c1.9-1.9 2.9-4.1 2.9-6.6S224.6 137.8 222.7 135.9z' />
-		</svg>
-	);
-};
-
 export const CheckMarkSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg

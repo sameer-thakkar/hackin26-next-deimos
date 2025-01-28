@@ -38,47 +38,6 @@ export const RadioButtonUnselected = (props: React.SVGProps<SVGSVGElement>) => (
 	</svg>
 );
 
-export const PlusSvg = (props: React.SVGProps<SVGSVGElement>) => (
-	<svg viewBox='0 0 16 16' fill='none' {...props}>
-		<g clipPath='url(#clip0_4232_6680)'>
-			<path
-				d='M8 3.33325L8 12.6666'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M3.33334 8L12.6667 8'
-				stroke='#444444'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath id='clip0_4232_6680'>
-				<rect width='16' height='16' fill='white' />
-			</clipPath>
-		</defs>
-	</svg>
-);
-
-export const PencilSvg = (props: React.SVGProps<SVGSVGElement>) => (
-	<svg viewBox='0 0 16 16' fill='none' {...props}>
-		<path
-			d='M8 13.3333H14'
-			stroke='#444444'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-		<path
-			d='M11 2.3334C11.2652 2.06819 11.6249 1.91919 12 1.91919C12.1857 1.91919 12.3696 1.95577 12.5412 2.02684C12.7128 2.09791 12.8687 2.20208 13 2.3334C13.1313 2.46472 13.2355 2.62063 13.3066 2.79221C13.3776 2.96379 13.4142 3.14769 13.4142 3.3334C13.4142 3.51912 13.3776 3.70302 13.3066 3.8746C13.2355 4.04618 13.1313 4.20208 13 4.3334L4.66667 12.6667L2 13.3334L2.66667 10.6667L11 2.3334Z'
-			stroke='#444444'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-	</svg>
-);
-
 export const CalendarIcon = ({
 	width = '20',
 	height = '20',

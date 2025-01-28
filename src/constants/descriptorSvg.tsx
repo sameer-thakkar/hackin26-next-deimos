@@ -154,17 +154,6 @@ const mobileSvg = (props: any) => {
 	);
 };
 
-export const StartIcon = (props: any) => {
-	return (
-		<svg width={16} height={16} viewBox='0 0 16 16' fill='none' {...props}>
-			<path
-				d='M8.167 1.7l2.06 4.173 4.606.674L11.5 9.793l.787 4.587-4.12-2.167-4.12 2.167.786-4.587L1.5 6.547l4.607-.674L8.167 1.7z'
-				fill='#FFBC00'
-			/>
-		</svg>
-	);
-};
-
 export const StarIcon = (props: any) => (
 	<svg
 		width='28'
@@ -184,7 +173,7 @@ export const StarIcon = (props: any) => (
 	</svg>
 );
 
-export const taxiSvg = (props: any) => {
+const taxiSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -224,7 +213,7 @@ export const taxiSvg = (props: any) => {
 	);
 };
 
-export const foodSvg = (props: any) => {
+const foodSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -248,7 +237,7 @@ export const foodSvg = (props: any) => {
 	);
 };
 
-export const headphonesSvg = (props: any) => {
+const headphonesSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -274,7 +263,7 @@ export const headphonesSvg = (props: any) => {
 	);
 };
 
-export const guideSvg = (props: any) => {
+const guideSvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
@@ -301,7 +290,7 @@ export const guideSvg = (props: any) => {
 	);
 };
 
-export const validitySvg = (props: any) => {
+const validitySvg = (props: any) => {
 	return (
 		<svg
 			xmlns='http://www.w3.org/2000/svg'
