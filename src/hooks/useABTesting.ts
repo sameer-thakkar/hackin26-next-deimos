@@ -7,7 +7,7 @@ import { getSandboxID } from 'Utils/stateUtils';
 import { getQueryObject } from 'Utils/urlUtils';
 
 import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENTS } from 'Constants/experiments';
+import { EXPERIMENTS, VARIANTS } from 'Constants/experiments';
 
 /**
  * Hook to get A/B Testing variant for `EXPERIMENT_TYPE` _(see - src/constants/experiments.js)_
@@ -32,8 +32,18 @@ const useABTesting = ({
 			? getQueryObject(window?.location)?.[COOKIE.EXPERIMENT_OVERRIDE] ??
 			  Cookies.get('experimentOverride')
 			: null;
-	const experimentOverrideVariant =
-		typeof experimentOverride === 'string' ? experimentOverride : null;
+	let experimentOverrideVariant = null;
+	if (
+		experimentOverride === VARIANTS.CONTROL ||
+		experimentOverride === VARIANTS.TREATMENT
+	)
+		experimentOverrideVariant = experimentOverride;
+	else if (
+		typeof experimentOverride === 'string' &&
+		experimentOverride.substring(0, 3).toLowerCase() ===
+			EXPERIMENT_TYPE.substring(0, 3).toLowerCase()
+	)
+		experimentOverrideVariant = experimentOverride.substring(4);
 
 	/**
 	 * identifies and avoids experiment resolution flow for full rollout, [100, 0]/[0, 100] cases.
