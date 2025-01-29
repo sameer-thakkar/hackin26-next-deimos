@@ -44,6 +44,7 @@ import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_STAGES,
+	MWEB_DRAWER_TYPES,
 	PROFILE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -123,9 +124,9 @@ const BottomBar = ({
 			[ANALYTICS_PROPERTIES.LABEL]: label,
 			[ANALYTICS_PROPERTIES.DRAWER_TYPE]: bookingStage
 				? bookingStage === BOOKING_STAGES.PAX_SELECTION
-					? 'Pax'
-					: 'Time'
-				: 'Main',
+					? MWEB_DRAWER_TYPES.PAX_DRAWER
+					: MWEB_DRAWER_TYPES.TIME_DRAWER
+				: MWEB_DRAWER_TYPES.MAIN_DRAWER,
 		});
 
 		if (isNewVariantCard) {

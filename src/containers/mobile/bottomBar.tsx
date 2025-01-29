@@ -232,7 +232,7 @@ const BottomBarElements = ({
 
 		isRevampExp
 			? trackBookingFlowCTAClick({
-					label: EN.NEXT,
+					Label: EN.NEXT,
 					tgid: id,
 					flowType,
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
@@ -241,7 +241,7 @@ const BottomBarElements = ({
 					'Tab State': tabState,
 			  })
 			: trackBookingFlowCTAClick({
-					label: EN.NEXT,
+					Label: EN.NEXT,
 					tgid: id,
 					flowType,
 					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,

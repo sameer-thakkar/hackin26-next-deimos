@@ -88,8 +88,8 @@ export const TimePaxBottomSheet = ({
 				eventName: 'Select Page Drawer Open',
 				'Drawer Type':
 					bookingStage === BOOKING_STAGES.PAX_SELECTION
-						? 'Pax Drawer'
-						: 'Time Drawer',
+						? MWEB_DRAWER_TYPES.PAX_DRAWER
+						: MWEB_DRAWER_TYPES.TIME_DRAWER,
 			});
 	}, [bookingStage]);
 
@@ -267,17 +267,27 @@ export const TimePaxBottomSheet = ({
 				}
 			>
 				<div className='heading-wrapper'>
-					<div
-						onClick={() => {
-							changeBookingState(BOOKING_STAGES.TIME_SELECTION);
-							trackEvent({
-								eventName: 'Back Button On Pax Drawer Clicked',
-							});
-						}}
-						className='arrow-container'
+					<Conditional
+						if={
+							!isDefaultTime &&
+							bookingStage === BOOKING_STAGES.PAX_SELECTION
+						}
 					>
-						<BottomsheetBack />
-					</div>
+						<div
+							onClick={() => {
+								changeBookingState(
+									BOOKING_STAGES.TIME_SELECTION,
+								);
+								trackEvent({
+									eventName:
+										'Back Button On Pax Drawer Clicked',
+								});
+							}}
+							className='arrow-container'
+						>
+							<BottomsheetBack />
+						</div>
+					</Conditional>
 
 					<div className='content'>
 						<div>
@@ -313,7 +323,9 @@ export const TimePaxBottomSheet = ({
 		trackEvent({
 			eventName: 'Select Page Drawer Closed',
 			'Drawer Type':
-				bookingStage === BOOKING_STAGES.PAX_SELECTION ? 'Pax' : 'Time',
+				bookingStage === BOOKING_STAGES.PAX_SELECTION
+					? MWEB_DRAWER_TYPES.PAX_DRAWER
+					: MWEB_DRAWER_TYPES.TIME_DRAWER,
 		});
 		changeBookingState(null);
 	}, [changeBookingState, bookingStage]);

@@ -745,7 +745,11 @@ class SelectScreen extends React.Component<
 				show={!!selectedTourId}
 				nextRoute={nextRoute}
 				nextUrl={nextUrl}
-				drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+				drawerType={
+					subStage === ''
+						? MWEB_DRAWER_TYPES.MAIN_DRAWER
+						: MWEB_DRAWER_TYPES.TIME_DRAWER
+				}
 				error={tourOrTimeError}
 				isOpenDated={isOpenDated}
 				isRevampExp={isRevampExp}

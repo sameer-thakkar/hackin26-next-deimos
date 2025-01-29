@@ -35,9 +35,6 @@ export const BottomSheetHeader = styled.div<{ $isPaxSelection: boolean }>`
 			align-items: center;
 			justify-content: center;
 			margin-top: -0.0625rem;
-			transform: ${({ $isPaxSelection }) =>
-				!$isPaxSelection ? 'translateX(-2rem)' : 'translateX(0)'};
-			transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1) 400ms;
 			border: none;
 			background: ${colors.WHITE};
 		}
@@ -46,9 +43,6 @@ export const BottomSheetHeader = styled.div<{ $isPaxSelection: boolean }>`
 	.content {
 		width: 100%;
 		overflow: hidden;
-		transform: ${({ $isPaxSelection }) =>
-			!$isPaxSelection ? 'translateX(-28px)' : 'translateX(0)'};
-		transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1) 400ms;
 
 		div {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
@@ -60,10 +54,10 @@ export const BottomSheetHeader = styled.div<{ $isPaxSelection: boolean }>`
 		}
 	}
 
-	.arrow-container .content h4 {
-		will-change: transform;
-		backface-visibility: hidden;
-	}
+	// .arrow-container .content h4 {
+	// 	will-change: transform;
+	// 	backface-visibility: hidden;
+	// }
 `;
 
 export const ContentWrapper = styled.div<{

@@ -874,6 +874,7 @@ export const MWEB_DRAWER_TYPES = {
 	TIME_DRAWER: 'Time Drawer',
 	SEATS_DRAWER: 'Selected Seats Drawer',
 	VARIANTS_DRAWER: 'Variant Selection',
+	MAIN_DRAWER: 'Main',
 };
 
 export const SEARCH_DEBOUNCE_DELAY = 250;

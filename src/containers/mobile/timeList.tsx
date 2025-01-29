@@ -227,9 +227,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			defaultSelection,
 		});
 
-		timeoutRef.current = setTimeout(() => {
-			changeBookingStage?.(BOOKING_STAGES.PAX_SELECTION);
-		}, 350);
+		changeBookingStage?.(BOOKING_STAGES.PAX_SELECTION);
 	};
 
 	const getTimeSlotHTML = () => {

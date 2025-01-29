@@ -26,8 +26,8 @@ export const StyledBottomBar = styled.div<{
 	display: flex;
 
 	justify-content: space-between;
-	transform: translateY(${({ $showCard }) => (!$showCard ? '100%' : '0')});
-	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
+	// transform: translateY(${({ $showCard }) => (!$showCard ? '100%' : '0')});
+	// transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
 
 	&.bottom-bar-show {
 		z-index: ${BOTTOM_BAR_Z_INDEX};

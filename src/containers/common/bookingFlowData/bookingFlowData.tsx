@@ -397,6 +397,9 @@ class BookingFlowData extends Component<
 						experienceTime: time,
 						timeZone,
 					}),
+					[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isDefaultTime
+						? 'Automatic'
+						: 'User',
 				});
 			} else {
 				const {
