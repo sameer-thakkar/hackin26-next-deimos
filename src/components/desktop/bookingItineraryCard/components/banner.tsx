@@ -134,7 +134,6 @@ export const Banner = ({
 						itineraryCardContainerRef={itineraryCardContainerRef}
 					/>
 				)}
-				;
 			</>
 		);
 	};
