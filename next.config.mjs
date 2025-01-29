@@ -6,7 +6,6 @@ import moduleTranspiler from 'next-transpile-modules';
 import nextPwa from '@ducanh2912/next-pwa';
 import bundleAnalyser from '@next/bundle-analyzer';
 import { withSentryConfig } from '@sentry/nextjs';
-import MiniCssExtractPlugin from 'mini-css-extract-plugin';
 
 import {
 	apiRewrites,
@@ -180,62 +179,6 @@ const moduleExports = withTM(
 						use: ['url-loader'],
 					});
 
-					/* Handle node_modules css separately, as we would want to dynamically load 
-					them as per their use cases, instead of bundling them in the main css file */
-					config.module.rules.unshift({
-						test: /\.css$/i,
-						include: /node_modules/,
-						use: [
-							MiniCssExtractPlugin.loader,
-							{
-								loader: 'css-loader',
-								options: {
-									importLoaders: 1,
-									modules: false,
-									import: false,
-									url: false,
-								},
-							},
-						],
-					});
-
-					config.module.rules.push({
-						test: /\.css$/i,
-						exclude: /node_modules/,
-						use: [
-							{
-								loader: MiniCssExtractPlugin.loader,
-							},
-							{
-								loader: 'css-loader',
-								options: {
-									importLoaders: 1,
-									modules: {
-										auto: true,
-										localIdentName: '[local]',
-									},
-								},
-							},
-							{
-								loader: 'postcss-loader',
-								options: {
-									postcssOptions: {
-										plugins: [
-											'postcss-import',
-											'autoprefixer',
-										],
-									},
-								},
-							},
-						],
-					});
-
-					config.plugins.push(
-						new MiniCssExtractPlugin({
-							filename: 'static/css/[name].[contenthash].css',
-							chunkFilename: 'static/css/[id].[contenthash].css',
-						}),
-					);
 
 					// react-native-web
 					config.resolve.alias = {
@@ -291,7 +234,7 @@ const moduleExports = withTM(
 					// @ts-ignore
 					process.env.NEXT_PUBLIC_NODE_ENV,
 				)
-					? null
+					? ''
 					: process.env.NEXT_PUBLIC_ASSETS_CDN_BASE_URL,
 			}),
 		),

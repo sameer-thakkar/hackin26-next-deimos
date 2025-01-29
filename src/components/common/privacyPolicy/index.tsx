@@ -1,33 +1,9 @@
 import React from 'react';
-import type { Metadata } from 'next';
-import { headers } from 'next/headers';
 import Link from 'next/link';
-import { redirect } from 'next/navigation';
-import { fetchCities } from 'app/src/api/city';
-import { fetchCurrencies } from 'app/src/api/currency';
-import { fetchDomainConfig } from 'app/src/api/domain';
-import { fetchLanguages } from 'app/src/api/language';
-import Footer from 'app/src/components/common/footer';
-import DesktopHeader from 'app/src/components/desktop/header';
-import WhyHeadoutStrip from 'app/src/components/desktop/whyHeadoutStrip';
-import MobileHeader from 'app/src/components/mobile/header';
-import HeaderWrapper from 'app/src/components/mobile/headerWrapper';
-import StickyFooter from 'app/src/components/mobile/stickyFooter';
-import {
-	checkIfBot,
-	checkIfDesktop,
-	getCFCountryCode,
-	getCityCodeFromCookies,
-	getCurrencyCodeFromCookies,
-	getLanguageCodeFromParams,
-	hasFallbackLangQuery,
-} from 'app/src/utils/headers';
 
-import StateProvider from 'State/providers/stateProvider';
+import HelmetUtilities from 'Utils/helmetUtils';
+import { getBaseUrl } from 'Utils/urlUtils';
 
-import { DEFAULT_LANG, PAGE_TYPE } from 'Constants/constants';
-
-import { canonicalUrl, isIndexed, title } from './constants';
 import {
 	italicUnderlineStyles,
 	pageHeading,
@@ -36,75 +12,20 @@ import {
 	policySectionStyles,
 	sectionHeading,
 } from './styles';
-import type { TProps } from './types';
 
-export const metadata: Metadata = {
-	title,
-	alternates: {
-		canonical: canonicalUrl,
-	},
-	robots: {
-		index: isIndexed,
-	},
-};
+export const title = 'Privacy Policy';
+export const canonicalUrl = `${getBaseUrl()}/privacy-policy/`;
+export const isIndexed = true;
 
-const PrivacyPolicyPage = async ({ params }: TProps) => {
-	const headersList = headers();
-	const host = headersList.get('host') as string;
-	const cloudfrontCountryCode = getCFCountryCode();
-	const isDesktop = checkIfDesktop();
-	const currentCurrency = await getCurrencyCodeFromCookies();
-
-	const currentLanguage = getLanguageCodeFromParams({
-		languageParam: params.lang,
-	});
-	const isBot = checkIfBot();
-	const currentCityCode = getCityCodeFromCookies();
-
-	if (params.lang !== currentLanguage) {
-		redirect(`/${currentLanguage}/privacy-policy/`);
-	}
-	if (currentLanguage === DEFAULT_LANG && !hasFallbackLangQuery()) {
-		redirect(`/privacy-policy/`);
-	}
-
-	const [cities, domainConfig, languages, [currencies]] = await Promise.all([
-		fetchCities({ isDesktop, languageCode: currentLanguage }),
-		fetchDomainConfig({ domain: `https://${host}` }),
-		fetchLanguages(),
-		fetchCurrencies({
-			cookieCurrency: currentCurrency,
-			countryCode: cloudfrontCountryCode,
-		}),
-	]);
-
-	const globalStateProps: Omit<
-		Parameters<typeof StateProvider>[0],
-		'children'
-	> = {
-		host,
-		domainConfig,
-		currentCurrency:
-			currencies.find(currency => currency.code === currentCurrency) ||
-			null,
-		currentPage: PAGE_TYPE.PRIVACY_POLICY,
-		currentCity:
-			cities.find(city => city.cityCode === currentCityCode) || null,
-		currentLanguage:
-			languages.find(lang => lang.code === currentLanguage) || null,
-		isBot,
-		isMobileFromHeader: !isDesktop,
-	};
-
+export const PrivacyPolicy = () => {
 	return (
-		<StateProvider {...globalStateProps}>
-			{isDesktop ? (
-				<DesktopHeader languageParam={params.lang} />
-			) : (
-				<HeaderWrapper>
-					<MobileHeader />
-				</HeaderWrapper>
-			)}
+		<>
+			<HelmetUtilities
+				// @ts-expect-error TS(2322): Type '{ isNoIndex: boolean; title: string; canonic... Remove this comment to see the full error message
+				isNoIndex={!isIndexed}
+				title={title}
+				canonicalUrl={canonicalUrl}
+			/>
 			<div className='core-column-container core-content-container-pad core-container-content-pad-mobile privacy-page'>
 				<h1
 					data-qa-marker={'privacy-policy-heading'}
@@ -989,11 +910,8 @@ const PrivacyPolicyPage = async ({ params }: TProps) => {
 					</li>
 				</ol>
 			</div>
-			{isDesktop && <WhyHeadoutStrip languageParam={params.lang} />}
-			{!isDesktop && <StickyFooter cities={cities} />}
-			<Footer languageParam={params.lang} />
-		</StateProvider>
+		</>
 	);
 };
 
-export default PrivacyPolicyPage;
+export default PrivacyPolicy;

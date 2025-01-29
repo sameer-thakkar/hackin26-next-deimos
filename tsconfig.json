@@ -26,10 +26,7 @@
 			"Reducers/*": ["src/reducers/*"],
 			"ReduxTypes/*": ["src/reduxTypes/*"],
 			"Tests/*": ["tests/*"],
-			"Models/*": ["src/models/*"],
-			"State/*": ["src/state/*"],
-			"ServerUtils/*": ["app/src/utils/*"],
-			"Api/*": ["app/src/api/*"]
+			"Models/*": ["src/models/*"]
 		},
 		"skipLibCheck": true,
 		"strict": true,

@@ -1,6 +1,5 @@
 import { wrapApiHandlerWithSentry } from '@sentry/nextjs';
 
-import { appendQueryParam } from 'ServerUtils/url';
 import {
 	getBookingFlowUrl,
 	getConfirmationPageDeepLink,
@@ -10,6 +9,19 @@ import { confirmPayment } from 'Utils/paymentUtils';
 import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
 
 import redirectToLandingPage from '../../../../src/html/redirect3DS';
+
+const appendQueryParam = (urlString: string, key: string, value: string) => {
+	try {
+		const url = new URL(urlString);
+
+		url.searchParams.append(key, value);
+
+		return url.toString();
+	} catch (error) {
+		// eslint-disable-next-line no-console
+		console.error('Invalid URL provided:', error);
+	}
+};
 
 async function handler(req: any, res: any) {
 	const {

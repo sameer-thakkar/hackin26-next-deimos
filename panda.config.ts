@@ -10,7 +10,6 @@ export default defineConfig({
 	include: [
 		'./src/(components|containers)/**/*.{js,jsx,ts,tsx}',
 		'./pages/**/*.{js,jsx,ts,tsx}',
-		'./app/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/eevee/dist/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/espeon/dist/**/*.{js,jsx,ts,tsx}',
 	],
@@ -18,7 +17,6 @@ export default defineConfig({
 		'**/*.d.ts',
 		'**/*/types.{js,jsx,ts,tsx}',
 		'./pages/api/**/*.{js,jsx,ts,tsx}',
-		'./app/src/(utils|api|hooks)/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/espeon/dist/(constants|hooks|types|utils)/*.{js,jsx,ts,tsx}',
 	],
 	theme: {
