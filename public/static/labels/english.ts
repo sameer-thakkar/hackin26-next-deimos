@@ -682,7 +682,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PMPCMN_NO_TICKETS_ERROR: 'Please select at least one ticket to continue.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No ticket selected',
 	PMPCMN_CONFIRM_EMAIL: 'Confirm email address',
-	PMPCMN_VERIFY_EMAIL_ERROR: `Oops! the email IDs don't match`,
+	PMPCMN_VERIFY_EMAIL_ERROR: `The email address needs to match exactly`,
 	PMPCMN_PHONE_NO_ERROR: 'Please enter a valid mobile number',
 	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
 	PMPCMN_FULL_NAME: 'Full name',

@@ -644,7 +644,8 @@ export const DA = {
 	PMPCMN_NO_TICKETS_ERROR: 'Vælg venligst mindst én billet for at fortsætte',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Der er ikke valgt nogen billet',
 	PMPCMN_CONFIRM_EMAIL: 'Bekræft e-mailadresse',
-	PMPCMN_VERIFY_EMAIL_ERROR: "Ups! E-mail-ID'erne er ikke ens",
+	PMPCMN_VERIFY_EMAIL_ERROR:
+		'E-mailadresserne skal være fuldstændigt identiske.',
 	PMPCMN_PHONE_NO_ERROR: 'Indtast venligst et gyldigt mobiltelefonnummer',
 	PMPCMN_NUMBER_ERROR: 'Tilføj en gyldig numerisk værdi',
 	PMPCMN_FULL_NAME: 'Fulde navn',

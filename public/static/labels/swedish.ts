@@ -645,7 +645,7 @@ export const SV = {
 	PMPCMN_NO_TICKETS_ERROR: 'Välj minst en biljett för att fortsätta.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Ingen biljett vald',
 	PMPCMN_CONFIRM_EMAIL: 'Bekräfta e-postadress',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Oj då! E-postadressernas ID:n matchar inte',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'E-postadresserna måste matcha exakt.',
 	PMPCMN_PHONE_NO_ERROR: 'Ange ett giltigt telefonnummer',
 	PMPCMN_NUMBER_ERROR: 'Lägg till ett giltigt numeriskt värde',
 	PMPCMN_FULL_NAME: 'Fullständigt namn',

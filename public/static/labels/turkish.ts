@@ -647,7 +647,7 @@ export const TR = {
 	PMPCMN_NO_TICKETS_ERROR: 'Devam etmek için lütfen en az bir bilet seçin.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Bilet seçilmedi',
 	PMPCMN_CONFIRM_EMAIL: 'Email adresini onaylayın',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Hay aksi! E-posta adresleri eşleşmiyor',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'E-posta adresleri birebir aynı olmalıdır.',
 	PMPCMN_PHONE_NO_ERROR: 'Lütfen geçerli bir cep telefonu numarası girin',
 	PMPCMN_NUMBER_ERROR: 'Geçerli bir rakam ekleyin',
 	PMPCMN_FULL_NAME: 'Ad Soyad',

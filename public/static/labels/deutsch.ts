@@ -790,7 +790,7 @@ export const DE = {
 	PMPCMN_NO_TICKETS_MESSAGE: 'Keine Tickets ausgewählt',
 	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
 	PMPCMN_VERIFY_EMAIL_ERROR:
-		'Hoppla! Die E-Mail-Adressen stimmen nicht überein.',
+		'Die E-Mail-Adressen müssen genau übereinstimmen',
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
 	TERMS_AND_CONDITION:

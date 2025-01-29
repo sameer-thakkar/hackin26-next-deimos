@@ -862,7 +862,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	PMPCMN_NO_TICKETS_MESSAGE: 'Aucun billet sélectionné',
 	PMPCMN_CONFIRM_EMAIL: "Confirmer l'adresse e-mail",
-	PMPCMN_VERIFY_EMAIL_ERROR: `Oups ! Les identifiants e-mail ne correspondent pas.`,
+	PMPCMN_VERIFY_EMAIL_ERROR: `Les adresses électroniques doivent être identiques.`,
 	PMPCMN_PHONE_NO_ERROR: 'Veuillez saisir un numéro de téléphone valide.',
 	PMPCMN_NUMBER_ERROR: 'Ajouter un chiffre valide',
 	PMPCMN_FULL_NAME: 'Nom',

@@ -660,7 +660,7 @@ export const RO = {
 
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nici un bilet selectat',
 	PMPCMN_CONFIRM_EMAIL: 'Confirmați adresa de e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ups! Adresele de e-mail nu se potrivesc',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Adresele de email trebuie să fie identice.',
 	PMPCMN_PHONE_NO_ERROR: 'Vă rugăm să introduceți un număr de telefon valid',
 	PMPCMN_NUMBER_ERROR: 'Adăugați o valoare numerică validă',
 	PMPCMN_FULL_NAME: 'Nume și prenume',

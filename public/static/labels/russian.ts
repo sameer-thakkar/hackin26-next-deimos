@@ -608,7 +608,8 @@ export const RU = {
 	PMPCMN_NO_TICKETS_ERROR: 'Выберите хотя бы один билет, чтобы продолжить.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Билет не выбран',
 	PMPCMN_CONFIRM_EMAIL: 'Подтвердите адрес электронной почты',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Упс! Адреса электронной почты не совпадают',
+	PMPCMN_VERIFY_EMAIL_ERROR:
+		'Адреса электронной почты должны полностью совпадать.',
 	PMPCMN_PHONE_NO_ERROR: 'Введите действительный номер мобильного телефона',
 	PMPCMN_NUMBER_ERROR: 'Добавьте действительное числовое значение',
 	PMPCMN_FULL_NAME: 'Полное имя',

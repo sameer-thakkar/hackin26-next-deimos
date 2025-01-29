@@ -844,7 +844,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_NO_TICKETS_ERROR:
 		'Selecciona al menos un tipo de entrada para continuar.',
 	PMPCMN_VERIFY_EMAIL_ERROR:
-		'¡Lo sentimos! La dirección de correo electrónico no coincide',
+		'Las direcciones de correo electrónico deben coincidir',
 	PMPCMN_FULL_NAME: 'Nombre',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'para asegurarnos de que es correcto',
 

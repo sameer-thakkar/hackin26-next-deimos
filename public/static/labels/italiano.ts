@@ -811,7 +811,7 @@ export const IT = {
 
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
 	PMPCMN_CONFIRM_EMAIL: 'Conferma l’indirizzo e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! gli indirizzi e-mail non corrispondono',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Gli indirizzi e-mail devono corrispondere',
 	PMPCMN_PHONE_NO_ERROR: 'Inserisci un numero di telefono valido',
 	PMPCMN_NUMBER_ERROR: 'Inserisci un numero valido',
 

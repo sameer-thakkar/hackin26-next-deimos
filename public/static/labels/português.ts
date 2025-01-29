@@ -824,7 +824,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
 	PMPCMN_CONFIRM_EMAIL: 'Confirmar endereço de e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! Os e-mails inseridos não conferem',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Os endereços de e-mail devem ser idênticos',
 	PMPCMN_PHONE_NO_ERROR: 'Insira um número de celular válido',
 	PMPCMN_NUMBER_ERROR: 'Insira um número válido',
 	PMPCMN_FULL_NAME: 'Nome completo',

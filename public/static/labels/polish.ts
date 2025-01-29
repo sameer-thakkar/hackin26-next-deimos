@@ -581,7 +581,8 @@ export const PL = {
 
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nie wybrano żadnego biletu',
 	PMPCMN_CONFIRM_EMAIL: 'Potwierdź adres e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ups! Adresy e-mail się różnią',
+	PMPCMN_VERIFY_EMAIL_ERROR:
+		'Potwierdź pole adresu email - Adresy e-mail muszą być identyczne.',
 	PMPCMN_PHONE_NO_ERROR: 'Wprowadź poprawny numer telefonu komórkowego',
 	PMPCMN_FULL_NAME: 'Imię i nazwisko',
 

@@ -661,7 +661,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_NO_TICKETS_ERROR: 'Selecteer minstens 1 kaartje om verder te gaan.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Geen kaartje geselecteerd',
 	PMPCMN_CONFIRM_EMAIL: 'Bevestig e-mailadres',
-	PMPCMN_VERIFY_EMAIL_ERROR: `Oeps! De email IDs komen niet overeen`,
+	PMPCMN_VERIFY_EMAIL_ERROR: `De e-mailadressen komen niet overeen`,
 	PMPCMN_PHONE_NO_ERROR: 'Voer een geldig mobiel nummer in',
 	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
 	PMPCMN_FULL_NAME: 'Volledige naam',

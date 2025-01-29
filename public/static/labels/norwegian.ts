@@ -639,7 +639,7 @@ export const NO = {
 	PMPCMN_NO_TICKETS_ERROR: 'Velg minst én billett for å fortsette',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Ingen billett er valgt',
 	PMPCMN_CONFIRM_EMAIL: 'Bekreft e-postadresse',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ops! E-post-ID-ene stemmer ikke overens',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'E-postadressene må stemme overens.',
 	PMPCMN_PHONE_NO_ERROR: 'Skriv inn et gyldig mobilnummer',
 	PMPCMN_NUMBER_ERROR: 'Legg til en gyldig numerisk verdi',
 	PMPCMN_FULL_NAME: 'Fullt navn',
