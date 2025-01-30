@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
@@ -16,6 +16,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import useABTesting from 'Hooks/useABTesting';
 import { useCookies } from 'Hooks/useCookies';
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getSelectedInventory, isLttShow } from 'Utils/bookingUtils';
@@ -55,6 +56,10 @@ export const FlexibleCancellationToggle = ({
 	isMobile?: boolean;
 }) => {
 	const searchParams = useSearchParams();
+	const containerRef = useRef<HTMLDivElement | null>(null);
+
+	const [isTracked, toggleTracked] = useState(false);
+
 	const [isChecked, setChecked] = useState(
 		() => searchParams?.get('flexibleCancellation') === 'true' || false,
 	);
@@ -155,6 +160,13 @@ export const FlexibleCancellationToggle = ({
 
 	const isSeatmapProduct = isSeatmap(pricing);
 
+	const showToggle =
+		experimentVariant !== VARIANTS.TREATMENT ||
+		!selectedTIDVIDInsuranceConfig ||
+		!insurancePremium ||
+		!isCurrentTimeBeforeDeadline ||
+		hasFreeCancellation;
+
 	useEffect(() => {
 		if (isChecked) {
 			dispatch(
@@ -178,14 +190,17 @@ export const FlexibleCancellationToggle = ({
 		}
 	}, []);
 
-	if (
-		experimentVariant !== VARIANTS.TREATMENT ||
-		!selectedTIDVIDInsuranceConfig ||
-		!insurancePremium ||
-		!isCurrentTimeBeforeDeadline ||
-		hasFreeCancellation
-	)
-		return null;
+	const isOnScreen = useOnScreen({
+		ref: showToggle ? { current: null } : containerRef,
+	});
+
+	useEffect(() => {
+		if (isTracked || !isOnScreen) return;
+		toggleTracked(true);
+		trackEvent({ eventName: 'Flexible Cancellation Checkbox Viewed' });
+	}, [isOnScreen]);
+
+	if (showToggle) return null;
 
 	const { cancellationDeadlineMinutes } = selectedTIDVIDInsuranceConfig;
 
@@ -236,7 +251,7 @@ export const FlexibleCancellationToggle = ({
 	};
 
 	return (
-		<div className={toggleContainerStyles}>
+		<div className={toggleContainerStyles} ref={containerRef}>
 			<Checkbox
 				checked={isChecked}
 				onToggle={handleFlexiCancellationToggle}
