@@ -2626,6 +2626,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	BROADWAY_FEE: 'El precio incluye una tasa de servicio de {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Tasa de audioguía',
 		CANCELLATION_INSURANCE_FEE: 'Tasa de seguro de cancelación',
 		CONVENIENCE_FEE: 'Tasa de administración',
 		HELIPORT_FEE: 'Tasa de helipuerto',

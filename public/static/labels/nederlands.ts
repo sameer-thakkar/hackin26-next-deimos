@@ -2023,6 +2023,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	BROADWAY_FEE: 'De prijs is inclusief servicekosten van {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Kosten audiogids',
 		CANCELLATION_INSURANCE_FEE: 'Annuleringsverzekering',
 		CONVENIENCE_FEE: 'Administratiekosten',
 		HELIPORT_FEE: 'Heliportvergoeding',

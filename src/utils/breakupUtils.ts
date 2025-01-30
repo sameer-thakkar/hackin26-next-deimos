@@ -409,6 +409,8 @@ export const getFeeLabel = (feeType: string) => {
 			return strings.FEE_TYPES.INTREPID_MEUSEUM;
 		case FEE_LABELS.SEAT_RESERVATION_FEE:
 			return strings.FEE_TYPES.SEAT_RESERVATION_FEE;
+		case FEE_LABELS.AUDIO_GUIDE_FEE:
+			return strings.FEE_TYPES.AUDIO_GUIDE_FEE;
 		default:
 			return strings.FEE_TYPES.FEE;
 	}

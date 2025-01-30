@@ -2650,6 +2650,7 @@ export const FEE_LABELS = {
 	INTREPID_MEUSEUM: 'intrepid museum',
 	SEAT_RESERVATION_FEE: 'seat reservation fee',
 	FEE: 'fee',
+	AUDIO_GUIDE_FEE: 'audio guide fee',
 };
 
 // this is also getting used to control the checkout screen experiment

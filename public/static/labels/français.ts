@@ -2598,6 +2598,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	BROADWAY_FEE: 'Le prix comprend des frais de service de {0}.',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: "Frais d'audioguide",
 		CANCELLATION_INSURANCE_FEE: "Frais d'assurance annulation",
 		CONVENIENCE_FEE: 'Frais de commodité',
 		HELIPORT_FEE: "Frais d'héliport",
@@ -2609,7 +2610,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Frais de réservation de siège',
 		TAX: 'Taxe',
-
 		FEE: 'Frais de dossier',
 	},
 

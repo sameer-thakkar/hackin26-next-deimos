@@ -2483,6 +2483,7 @@ export const DE = {
 	BROADWAY_FEE: 'Preis enthält eine Servicegebühr von {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Gebühr für den Audioguide',
 		CANCELLATION_INSURANCE_FEE: 'Rücktrittsversicherung',
 		PRIORITY_BOARDING: 'Bevorzugter Einstieg',
 		CONVENIENCE_FEE: 'Verwaltungsgebühr',

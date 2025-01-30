@@ -2613,6 +2613,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		VENDOR_SERVICE_FEE: 'Taxa do prestador de serviços',
 		INTREPID_MEUSEUM: 'Museu Intrepid',
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
+		AUDIO_GUIDE_FEE: 'Taxa do audioguia',
 		FEE: 'Taxa de reserva',
 	},
 
