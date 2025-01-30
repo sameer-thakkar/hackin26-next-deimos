@@ -254,6 +254,16 @@ describe('booking page getInitialProps', () => {
 			response: hifiProductApiMock,
 		});
 
+		mockAPICall({
+			method: 'get',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/feature-flags/3023`,
+			status: 200,
+			response: {
+				crossSellEnabled: false,
+				addOnEnabled: false,
+			},
+		});
+
 		const props = await BookingFlow.getInitialProps({
 			req: {
 				headers: {},
@@ -369,6 +379,17 @@ describe('booking page getInitialProps', () => {
 				],
 			},
 		});
+
+		mockAPICall({
+			method: 'get',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/feature-flags/508`,
+			status: 200,
+			response: {
+				crossSellEnabled: false,
+				addOnEnabled: false,
+			},
+		});
+
 		const props = await BookingFlow.getInitialProps({
 			req: {
 				headers: {},
@@ -465,6 +486,15 @@ describe('booking page getInitialProps', () => {
 			})}/api/v6/tour-groups/17798?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: comboProductApiMock,
+		});
+		mockAPICall({
+			method: 'get',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/feature-flags/17798`,
+			status: 200,
+			response: {
+				crossSellEnabled: false,
+				addOnEnabled: false,
+			},
 		});
 		const props = await BookingFlow.getInitialProps({
 			req: {
