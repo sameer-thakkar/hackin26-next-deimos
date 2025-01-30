@@ -41,7 +41,9 @@ const TourHeadingRow = styled(RowLayout)`
 
 const TourNumberWithMargin = styled(TourNumber)`
 	& > div {
-		margin-top: -3px;
+		margin-top: -1px;
+		margin-bottom: 1px;
+		font-variant-numeric: tabular-nums;
 	}
 `;
 
