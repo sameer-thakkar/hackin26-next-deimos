@@ -853,7 +853,7 @@ export const TR = {
 
 	CMN_NEW: 'Yeni',
 	CMN_UNAVAILABLE: 'Bulunamadı',
-	FROM: 'dan',
+	FROM: 'başlangıç fiyatı',
 	CMN_SAVE_UPTO_PERCENT: '%{0} oranına varan tasarruf imkanı',
 	CMN_NOTE: 'NOT:',
 	CMN_NEXT: 'SONRAKİ',
