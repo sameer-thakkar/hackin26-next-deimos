@@ -1,6 +1,7 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
+import { usePerformanceMonitoring } from 'hooks/usePerformanceMonitoring';
 import PropTypes from 'prop-types';
 
 import SeatmapTour from 'Components/mobile/seatmapTour';
@@ -9,6 +10,12 @@ import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
+
+const SeatMapTourScreenWrapper = (props: any) => {
+	usePerformanceMonitoring('longtask');
+
+	return <SeatmapTour {...props} />;
+};
 
 function propsGetterWrapper(WrappedComponent: any) {
 	class PropsGetterComponent extends React.Component {
@@ -126,6 +133,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 	);
 }
 
-const SeatmapTourScreen = propsGetterWrapper(SeatmapTour);
+const SeatmapTourScreen = propsGetterWrapper(SeatMapTourScreenWrapper);
 
 export default SeatmapTourScreen;
