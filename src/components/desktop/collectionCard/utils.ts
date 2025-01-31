@@ -131,7 +131,7 @@ export const getCollectionCardDetailsV2 = ({
 		collectionUrlAsPath: urlSlug,
 		collectionStartingPrice,
 		subHeading,
-		imageURL: medias[0].url,
+		imageURL: medias?.[0]?.url,
 		collectionDetails,
 		cityCode: primaryCity.code,
 	};
