@@ -1,4 +1,4 @@
-import type { MutableRefObject} from 'react';
+import type { MutableRefObject } from 'react';
 import React, { useCallback, useEffect, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';

@@ -67,6 +67,7 @@ const CalendarContainer = styled.div`
 `;
 
 const ContentSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	gap: 2.25rem;
