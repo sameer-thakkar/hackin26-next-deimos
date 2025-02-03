@@ -54,8 +54,15 @@ export const SelectionSection = ({
 		selectedDate,
 		selectedTourId,
 	);
+	const [disableScrollToTourSelection, setDisableScrollToTourSelection] =
+		useState(true);
 
 	const hasSingleVariant = isSingleVariantProduct(product);
+
+	const enableScrollToTourSelectionOnVariantSelect = () => {
+		onVariantSelect();
+		setDisableScrollToTourSelection(false);
+	};
 
 	return (
 		<Box
@@ -98,7 +105,7 @@ export const SelectionSection = ({
 				showHopOnHopOffRevampExperiment={
 					showHopOnHopOffRevampExperiment
 				}
-				onVariantSelect={onVariantSelect}
+				onVariantSelect={enableScrollToTourSelectionOnVariantSelect}
 				showErrorWhenNoVariantSelected={showErrorWhenNoVariantSelected}
 				onTimeSelectorClose={() => {}}
 				highlightText={strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE}
@@ -110,7 +117,8 @@ export const SelectionSection = ({
 			>
 				<TourSelectionBar
 					id={id}
-					disableScroll
+					key={disableScrollToTourSelection}
+					disableScroll={disableScrollToTourSelection}
 					selectedTourId={selectedTourId}
 					selectedDate={selectedDate}
 					hasSingleVariant={hasSingleVariant}

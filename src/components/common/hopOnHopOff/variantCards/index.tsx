@@ -281,24 +281,35 @@ export const VariantCards = ({
 							});
 						}}
 					>
-						<Conditional
-							if={
-								showHoHoExperimentV2 ||
-								showHopOnHopOffRevampExperiment
-							}
-						>
+						<div className='details-section'>
 							<div
-								className={`radio ${
-									id === selectedVariantId ? 'selected' : ''
-								}`}
+								className={css({
+									display: 'flex',
+									gap: 'space.4',
+									alignItems: 'flex-start',
+									justifyContent: 'space-between',
+								})}
 							>
-								<Conditional if={isAvailable}>
-									<div className='inner'></div>
+								<span className='name'>{name}</span>
+								<Conditional
+									if={
+										showHoHoExperimentV2 ||
+										showHopOnHopOffRevampExperiment
+									}
+								>
+									<div
+										className={`radio ${
+											id === selectedVariantId
+												? 'selected'
+												: ''
+										}`}
+									>
+										<Conditional if={isAvailable}>
+											<div className='inner'></div>
+										</Conditional>
+									</div>
 								</Conditional>
 							</div>
-						</Conditional>
-						<div className='details-section'>
-							<span className='name'>{name}</span>
 							<Conditional
 								if={
 									showHoHoExperimentV2 ||

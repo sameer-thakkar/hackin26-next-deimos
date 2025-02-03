@@ -49,6 +49,7 @@ export const VariantDetailsCard = styled.div<{
 		display: flex;
 		flex-direction: column;
 		flex-grow: 1;
+		width: 100%;
 		justify-content: ${$showHopOnHopOffRevampExperiment =>
 			$showHopOnHopOffRevampExperiment ? 'space-between' : 'start'};
 
@@ -163,8 +164,16 @@ export const VariantDetailsCard = styled.div<{
 			}
 		}
 	}
-
-	transition: all 150ms ease-in-out;
+	@media (min-width: 768px) {
+		:hover {
+			${({ $isUnavailable }) =>
+				!$isUnavailable &&
+				`
+			cursor: pointer;
+			transform: translateY(-2px);
+		`}
+		}
+	}
 	:active {
 		${({ $isUnavailable }) =>
 			!$isUnavailable &&
@@ -172,6 +181,7 @@ export const VariantDetailsCard = styled.div<{
 			transform: scale(0.97);
 		`}
 	}
+	transition: all 150ms ease-in-out;
 
 	${({ $selected, $showHopOnHopOffRevampExperiment }) =>
 		$selected &&
@@ -207,7 +217,7 @@ export const VariantDetailsCard = styled.div<{
 			background-color: ${COLORS.GRAY.G8};
 		`
 		}
-
+		cursor: default;
         border-color: ${COLORS.GRAY.G6};
         .details-section {
             .name, .description {                
@@ -222,8 +232,10 @@ export const VariantDetailsCard = styled.div<{
     `};
 
 	.radio {
-		height: 20px;
-		width: 20px;
+		min-height: 20px;
+		min-width: 20px;
+		max-height: 20px;
+		max-width: 20px;
 		border: 1px solid ${COLORS.GRAY.G5};
 		&.selected {
 			background-color: ${COLORS.BRAND_COLORS.PURPS};
@@ -233,9 +245,7 @@ export const VariantDetailsCard = styled.div<{
 		display: flex;
 		align-items: center;
 		justify-content: center;
-		position: absolute;
-		right: 12px;
-		top: 12px;
+
 		.inner {
 			height: 8px;
 			width: 8px;
