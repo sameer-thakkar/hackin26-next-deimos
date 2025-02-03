@@ -1162,7 +1162,7 @@ const CollectionsPage = ({
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
-			<Conditional if={transportationOptions}>
+			<Conditional if={transportationOptions?.length}>
 				<LazyComponent>
 					<ExploreSectionContainer className='plan-your-visit'>
 						<FeedSectionHeader

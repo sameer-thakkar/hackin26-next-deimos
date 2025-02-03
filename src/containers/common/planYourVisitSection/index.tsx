@@ -137,7 +137,7 @@ const PlanYourVisitSection = ({
 	useEffect(() => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.PLAN_YOUR_VISIT_TAB_VIEWED,
-			Section: filteredTabs[activeTab].enLabel,
+			Section: filteredTabs[activeTab]?.enLabel,
 		});
 	}, [activeTab]);
 

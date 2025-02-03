@@ -243,7 +243,7 @@ const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 					</ExploreSectionContainer>
 				</LazyComponent>
 			</Conditional>
-			<Conditional if={transportationOptions}>
+			<Conditional if={transportationOptions?.length}>
 				<LazyComponent>
 					<ExploreSectionContainer className='about-poi'>
 						<FeedSectionHeader
