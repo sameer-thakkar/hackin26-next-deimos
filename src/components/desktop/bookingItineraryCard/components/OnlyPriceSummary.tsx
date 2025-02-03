@@ -16,6 +16,8 @@ import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
 
+import { useGetPriceAndDiscount } from '../hooks/useGetPriceAndDiscount';
+
 interface OnlyPriceSummaryProps {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -53,23 +55,37 @@ export const OnlyPriceSummary = ({
 		selectedVariantId: getSelectedVariantId(state, productID),
 	}));
 
+	const getPriceAndDiscount = useGetPriceAndDiscount();
+
 	const { variants = [] } = product ?? {};
 
 	const { sortedVariantList } = useDvtPicker();
-	const selectedVariant = variants?.find(
-		(variant: any) => variant.id === selectedVariantId,
-	);
 
-	const fallbackVariant =
+	const selectedVariant =
+		variants?.find(
+			(variant: any) => variant.variantId === selectedVariantId,
+		) ??
 		variants?.find(
 			(variant: any) => variant.id === sortedVariantList?.[0]?.variantId,
-		) ?? {};
+		) ??
+		{};
 
-	const { listingPrice } = selectedVariant ?? fallbackVariant;
+	const selectedVariantInventory = sortedVariantList?.find(
+		(variant: any) => variant.variantId === selectedVariantId,
+	)?.inventory;
 
-	const { currencyCode, originalPrice, finalPrice, bestDiscount } =
-		listingPrice ?? {};
-	const hasScratchPrice = originalPrice > finalPrice;
+	const { listingPrice: productListingPrice } = selectedVariant;
+
+	const {
+		currencyCode,
+		originalPrice,
+		finalPrice,
+		hasScratchPrice,
+		bestDiscount,
+	} = getPriceAndDiscount({
+		selectedVariantInventory,
+		productListingPrice,
+	});
 
 	return (
 		<Box

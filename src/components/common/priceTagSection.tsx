@@ -10,6 +10,8 @@ import { SavedTag } from 'Components/common/priceBlock';
 
 import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
+import { getSavingsPercent } from 'Utils/productUtils';
+
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -145,6 +147,7 @@ export const PriceTagSection = ({
 	showVerticalVersion?: boolean;
 }) => {
 	const hasScratchPrice = originalPrice > finalPrice;
+
 	const discountElement = (
 		<div className='discount-wrapper'>
 			<DiscountTagOpener />

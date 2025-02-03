@@ -24,6 +24,7 @@ import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import ScrollableCardList from 'Components/common/scrollableCardList';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import TimeListItem from 'Components/common/timeListItem';
+import { useGetPriceAndDiscount } from 'Components/desktop/bookingItineraryCard/hooks/useGetPriceAndDiscount';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
@@ -42,9 +43,6 @@ import {
 import { getVariantList } from 'Utils/tourUtils';
 
 import { setBookingDate } from 'Actions/booking';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import {
 	TimeListItemWrapper,
@@ -110,6 +108,7 @@ export const VariantCards = ({
 		getPriceFetchingStatus(state, productID),
 	);
 	const pricing = useSelector(state => getPricing(state, productID));
+	const getPriceAndDiscount = useGetPriceAndDiscount();
 
 	let isMultiVariantSingleAvailability = false;
 	if (selectedDate && selectedTime && !isPriceFetchInProgress) {
@@ -245,19 +244,30 @@ export const VariantCards = ({
 				const variant = variants.find(
 					(variant: any) => variant.id === variantId,
 				);
-				const { variantInfo, id, name, listingPrice } = variant;
+
+				const {
+					variantInfo,
+					id,
+					name,
+					listingPrice: productListingPrice,
+				} = variant;
 
 				const description =
 					variantInfo?.split?.('\n')?.[0]?.slice(2)?.trim?.() ?? '';
 
+				const { closestAvailableDate, isFutureDate } =
+					closestAvailable ?? {};
+
 				const {
+					currencyCode,
 					originalPrice,
 					finalPrice,
 					bestDiscount,
-					currencyCode,
-				} = listingPrice ?? {};
-				const { closestAvailableDate, isFutureDate } =
-					closestAvailable ?? {};
+					listingPrice,
+				} = getPriceAndDiscount({
+					selectedVariantInventory: inventory,
+					productListingPrice,
+				});
 
 				return (
 					<VariantDetailsCard
@@ -347,8 +357,8 @@ export const VariantCards = ({
 									<PriceTagSection
 										currencyCode={currencyCode}
 										originalPrice={originalPrice}
-										finalPrice={finalPrice}
 										bestDiscount={bestDiscount}
+										finalPrice={finalPrice}
 										isUnavailable={!isAvailable}
 										showFrom
 										showVerticalVersion
@@ -455,8 +465,8 @@ export const VariantCards = ({
 								currencyCode={currencyCode}
 								originalPrice={originalPrice}
 								finalPrice={finalPrice}
-								bestDiscount={bestDiscount}
 								isUnavailable={!isAvailable}
+								bestDiscount={bestDiscount}
 								showFrom
 								showVerticalVersion
 							/>

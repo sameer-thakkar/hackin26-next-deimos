@@ -123,21 +123,20 @@ const HopOnHopOffReviewsSection = ({
 		getReviewsFromStore(state?.reviewStore, tgid),
 	) as TReview[];
 
-	useEffect(() => {
-		// when someone uses OS back mechanism instead of clicking our back icon
+	const isMobile = !PlatformUtils.isDesktop();
 
+	useEffect(() => {
+		if (!isMobile) return;
+		// when someone uses OS back mechanism instead of clicking our back icon
 		if (asPath.includes(REVIEW_SECTION_HASH)) {
 			setShouldShowAllReviewsOverlay(true);
 		} else {
 			document.body.style.overflowY = 'auto';
-
 			setShouldShowAllReviewsOverlay(false);
 		}
-	}, [asPath]);
+	}, [asPath, isMobile]);
 
 	if (!(showRatings && topReviews && topReviews.length > 0)) return null;
-
-	const isMobile = !PlatformUtils.isDesktop();
 
 	const onShowAllReviews = () => {
 		// hide scroll of content behind overlay
