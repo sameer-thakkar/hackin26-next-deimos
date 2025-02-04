@@ -4,7 +4,7 @@ import { useSelector } from 'react-redux';
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 import cookies from 'nookies';
 
-import { useBookingReqProcessingStatus } from 'Hooks/useBookingReqProcessingStatus';
+import { useBookingReqProcessingStatus } from 'Hooks/bookingRequestStatus/useBookingReqProcessingStatus';
 import {
 	getBooking,
 	getPricing,

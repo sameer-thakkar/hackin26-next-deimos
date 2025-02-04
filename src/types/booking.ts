@@ -27,7 +27,7 @@ export type Booking = {
 	isBookButtonLocked: boolean;
 	itineraryComment: null;
 	itineraryDetails: null;
-	language: null;
+	language: null | string;
 	paymentError: null;
 	paymentCard: null;
 	promoObject: {

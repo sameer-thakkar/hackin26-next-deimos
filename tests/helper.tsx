@@ -1,5 +1,6 @@
 import type { PropsWithChildren, ReactElement } from 'react';
-import { Provider, RootStateOrAny } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import type { UrlObject } from 'next-router-mock/dist/MemoryRouter';
 import { render as rtlRender } from '@testing-library/react';

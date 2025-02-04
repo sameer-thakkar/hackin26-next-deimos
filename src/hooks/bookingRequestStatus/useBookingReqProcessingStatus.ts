@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import type { BaseRouter } from 'next/dist/shared/lib/router/router';
 import type { Booking } from 'src/types/booking';
 import type { Pricing } from 'src/types/pricing';
 
@@ -13,15 +14,15 @@ import {
 	QUERY_PARAM,
 } from 'Constants/constants';
 
-import type { TSupportedPaymentMethods } from '../utils/mappedProps';
+import type { TSupportedPaymentMethods } from '../../utils/mappedProps';
 
 type TBookingReqProcessingStatus = {
-	product: any;
-	booking: Booking;
-	pricing: Pricing;
+	product?: any;
+	booking?: Booking;
+	pricing?: Pricing;
 	cookies?: Record<string, string>;
 	supportedPaymentMethods?: TSupportedPaymentMethods;
-	location?: any;
+	location?: BaseRouter;
 };
 
 export const useBookingReqProcessingStatus = ({
@@ -50,6 +51,7 @@ export const useBookingReqProcessingStatus = ({
 		) {
 			return null;
 		}
+
 		return getBookingStatus({ product, booking, pricing, cookies });
 	}, [product, booking, pricing, cookies]);
 

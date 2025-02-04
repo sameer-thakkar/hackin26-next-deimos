@@ -1,4 +1,4 @@
-import { customUserFieldType } from 'Models/customField';
+import type { customUserFieldType } from 'Models/customField';
 
 export type Pricing = {
 	variants: Variant[];
@@ -32,22 +32,24 @@ export type Pricing = {
 };
 
 export type AvailabilityElement = {
-	startDate: Date;
+	startDate: Date | string;
 	startTime: string;
 	tourId: number;
-	vendorId: number;
+	vendorId?: number;
 	endTime: string;
 	priceProfile: PriceProfile;
 	paxAvailability: PaxAvailability[];
 	paxValidation: {
-		[paxType: string]: {
-			displayName: string;
-			description: string;
-			minPax: number;
-			maxPax: number;
-			ageFrom: number | null;
-			ageTo: number | null;
-		};
+		[paxType: string]:
+			| {
+					displayName: string;
+					description: string;
+					minPax: number;
+					maxPax: number;
+					ageFrom: number | null;
+					ageTo: number | null;
+			  }
+			| undefined;
 	};
 };
 
@@ -68,8 +70,8 @@ export type Person = {
 	type: string;
 	retailPrice: number;
 	listingPrice: number;
-	extraCharges: number;
-	isPricingInclusiveOfExtraCharges: boolean;
+	extraCharges?: number;
+	isPricingInclusiveOfExtraCharges?: boolean;
 	discount: number;
 };
 
@@ -94,7 +96,7 @@ export type Tour = {
 	variantId: number;
 	parentProductName: string;
 	variantName: string;
-	primaryVariantName: null;
+	primaryVariantName: null | string;
 	productId: number;
 	ticketDeliveryInfo: null;
 	confirmedTicketInfo: null;
