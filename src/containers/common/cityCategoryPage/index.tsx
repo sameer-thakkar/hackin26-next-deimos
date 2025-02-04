@@ -57,7 +57,7 @@ const CitySubCategorySections = dynamic(
 const PopularCollectionsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: PopularCollectionsSection */ 'Components/common/popularCollectionsSection'
+			/* webpackChunkName: 'PopularCollectionsSection' */ 'Components/common/popularCollectionsSection'
 		),
 );
 

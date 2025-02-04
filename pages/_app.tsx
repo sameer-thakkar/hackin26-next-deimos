@@ -2,7 +2,7 @@ import { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
-import Router, { NextRouter } from 'next/router';
+import Router from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
@@ -17,7 +17,6 @@ import { initializeClarity } from 'Server/initializeTrackingScripts';
 
 import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
-import StickyBanner from 'Containers/common/stickyBanners';
 
 import Analytics from 'Components/common/analytics';
 import { BrandLoader } from 'Components/common/brandLoader';
@@ -123,7 +122,6 @@ import {
 	BARCELONA_PASS_URL,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
-	BOOKING_FLOW_TYPE,
 	COLLECTION_TYPE,
 	COOKIE,
 	CUSTOM_HEADER,
@@ -858,8 +856,6 @@ class AppElements extends App<Props> {
 								location={location}
 								isZendeskChatEnabled={isZendeskChatEnabled}
 							/>
-							{/* @ts-expect-error TS(2786): 'StickyBanner' cannot be used as a JSX component. */}
-							<StickyBanner location={location} />
 
 							<Conditional if={showComponent && pageLoaded}>
 								<main

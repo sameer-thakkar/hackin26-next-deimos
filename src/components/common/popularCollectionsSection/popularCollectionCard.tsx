@@ -1,4 +1,5 @@
-import React, { ForwardedRef, forwardRef } from 'react';
+import type { ForwardedRef} from 'react';
+import React, { forwardRef } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -18,7 +19,7 @@ import LSpan from '../localizedTags/localizedSpan';
 import { StyledCurrencyTag, StyledPill } from './styles';
 
 const ThumbsUpIcon = dynamic(
-	() => import(/* webpackChunkName: ThumbsUpIcon */ 'Assets/svg/thumbsUp'),
+	() => import(/* webpackChunkName: 'ThumbsUpIcon' */ 'Assets/svg/thumbsUp'),
 );
 
 type TPopularCollectionContentBody = {

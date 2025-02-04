@@ -5,6 +5,7 @@ import Preset from '@headout/eevee/tokens';
 import { globalStyles, keyframeTokens } from 'Static/globalStyles';
 
 export default defineConfig({
+	lightningcss: true,
 	preflight: false,
 	presets: [Preset],
 	include: [
@@ -15,39 +16,16 @@ export default defineConfig({
 	],
 	exclude: [
 		'**/*.d.ts',
-		'**/*/types.{js,jsx,ts,tsx}',
+		'**/*/(types|interface|constants|utils).{js,jsx,ts,tsx}',
+		'**/*.test.{js,jsx,ts,tsx}',
 		'./pages/api/**/*.{js,jsx,ts,tsx}',
 		'./node_modules/@headout/espeon/dist/(constants|hooks|types|utils)/*.{js,jsx,ts,tsx}',
+		'./node_modules/@headout/eevee/dist/tokens/**/*.{js,jsx,ts,tsx}',
 	],
 	theme: {
 		extend: {
 			keyframes: {
 				...keyframeTokens,
-				overflowAnimation: {
-					'0%': { overflow: 'hidden' },
-					'100%': { overflow: 'visible' },
-				},
-				searchFadeInAnimation: {
-					'0%': { top: '0', opacity: '0' },
-					'100%': { top: '4.625rem', opacity: '1' },
-				},
-				headerSearchFadeInAnimation: {
-					'0%': { top: '0', opacity: '0' },
-					'100%': { top: '3.5rem', opacity: '1' },
-				},
-				loadingDotsAnimation: {
-					'0%': { opacity: '0.4', transform: 'scale(1, 1)' },
-					'50%': { opacity: '1', transform: 'scale(1.2, 1.2)' },
-					'100%': { opacity: '0.4', transform: 'scale(1, 1)' },
-				},
-				spinAnimation: {
-					'0%': { transform: 'rotate(0deg)' },
-					'100%': { transform: 'rotate(360deg)' },
-				},
-				textShimmer: {
-					from: { backgroundPosition: '-1000px 0' },
-					to: { backgroundPosition: '1000px 0' },
-				},
 			},
 		},
 	},

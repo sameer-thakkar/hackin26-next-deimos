@@ -2,8 +2,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
-import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -16,7 +14,6 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
-import ImageModal from 'Components/desktop/imageModal';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 
 import { trackDateSelected, trackPageLoaded } from 'Utils/analytics';
@@ -31,10 +28,6 @@ import {
 	computeDaysTillExperience,
 	formatInMonthTitleFormat,
 } from 'Utils/dateUtils';
-import {
-	getExitIntentPopupProps,
-	getOnMouseExitBehaviourConfig,
-} from 'Utils/exitIntentExperimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions, getTourCityCode } from 'Utils/productUtils';
@@ -151,7 +144,6 @@ class SvgTourScreen extends React.Component<
 	SvgTourScreenState
 > {
 	state = {
-		isExitIntentPopupOpen: false,
 		pageLoadTracked: false,
 		isCalendarOpen: false,
 	};
@@ -204,7 +196,6 @@ class SvgTourScreen extends React.Component<
 				});
 			}
 		}
-		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 	};
 
 	toggleCalendar = (state: boolean) => {
@@ -417,7 +408,6 @@ class SvgTourScreen extends React.Component<
 								</div>
 							</div>
 						</div>
-						<ImageModal {...getExitIntentPopupProps(this)} />
 					</div>
 				</Conditional>
 			</SvgTourScreenWrapper>

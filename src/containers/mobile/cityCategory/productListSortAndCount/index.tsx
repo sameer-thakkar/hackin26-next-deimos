@@ -30,13 +30,13 @@ import { strings } from 'Constants/strings';
 const FloatingButton = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: FloatingButton */ 'Components/common/floatingButton'
+			/*webpackChunkName: 'FloatingButton' */ 'Components/common/floatingButton'
 		),
 );
 const PopUpSlide = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: PopUpSlide */ 'Components/mobile/popUpSlide'
+			/* webpackChunkName: 'PopUpSlide' */ 'Components/mobile/popUpSlide'
 		),
 	{
 		ssr: false,
@@ -45,7 +45,7 @@ const PopUpSlide = dynamic(
 const MobSortOrders = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: MobSortOrders */ 'Components/mobile/sortOrders'
+			/* webpackChunkName: 'MobSortOrders' */ 'Components/mobile/sortOrders'
 		),
 	{
 		ssr: false,

@@ -1,7 +1,8 @@
+import type {
+	ReactElement} from 'react';
 import React, {
 	Children,
 	cloneElement,
-	ReactElement,
 	useEffect,
 	useRef,
 	useState,
@@ -18,7 +19,7 @@ import { debounce } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { smoothScrollToWithLinearEasing } from 'Utils/scrollUtils';
 
-import { TSliderCardProps } from '../expandableCard/interface';
+import type { TSliderCardProps } from '../expandableCard/interface';
 
 import {
 	PopularCollectionsMobileCarousel,
@@ -28,13 +29,13 @@ import {
 const NavigationButtons = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: NavigationButtons */ 'Components/desktop/navigationButtons'
+			/* webpackChunkName: 'NavigationButtons' */ 'Components/desktop/navigationButtons'
 		),
 );
 const LateralCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: LateralCarousel */ 'Components/common/lateralCarousel'
+			/* webpackChunkName: 'LateralCarousel' */ 'Components/common/lateralCarousel'
 		),
 );
 

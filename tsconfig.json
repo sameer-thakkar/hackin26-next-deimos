@@ -51,7 +51,8 @@
 		"**/*.tsx",
 		"**/*.js",
 		"**/*.jsx",
-		".next/types/**/*.ts"
+		".next/types/**/*.ts",
+		"workerConfig.mjs"
 	],
 	"exclude": ["node_modules"]
 }

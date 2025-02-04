@@ -17,7 +17,7 @@ import {
 } from 'Containers/common/citySubCategoryPage/styles';
 
 import BreadCrumb from 'Components/common/breadCrumb';
-import { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
+import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 import Conditional from 'Components/common/conditional';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -60,7 +60,7 @@ import { strings } from 'Constants/strings';
 const PopularCollectionsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: PopularCollectionsSection */ 'Components/common/popularCollectionsSection'
+			/* webpackChunkName: 'PopularCollectionsSection' */ 'Components/common/popularCollectionsSection'
 		),
 );
 

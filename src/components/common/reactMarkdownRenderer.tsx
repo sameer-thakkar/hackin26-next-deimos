@@ -12,6 +12,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const ExternalLinkPopup = dynamic(
 	() => import('./externalLinkPopup/externalLinkPopup'),
+	{
+		ssr: false,
+	},
 );
 
 const Content = styled.div<{ $hasTopBorder: boolean }>`

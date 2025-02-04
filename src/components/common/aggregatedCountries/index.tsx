@@ -98,6 +98,7 @@ const AggregatedCountries = ({
 									}
 									height={22.5}
 									width={30}
+									placeholder={'empty'}
 								/>
 							</CountryFlagItem>
 						))}

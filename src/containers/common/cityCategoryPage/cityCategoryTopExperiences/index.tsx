@@ -36,25 +36,25 @@ import { strings } from 'Constants/strings';
 const DummyProductCard = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: DummyProductCard */ 'Components/common/dummyProductCard'
+			/* webpackChunkName: 'DummyProductCard' */ 'Components/common/dummyProductCard'
 		),
 );
 const MultiSelectionFilter = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: MultiSelectionFilter */ 'Components/common/multiSelectionFilter'
+			/* webpackChunkName: 'MultiSelectionFilter' */ 'Components/common/multiSelectionFilter'
 		),
 );
 const ProductListSortAndCountDesktop = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: ProductListSortAndCountDesktop */ 'Containers/desktop/cityCategory/productListSortAndCount'
+			/* webpackChunkName: 'ProductListSortAndCountDesktop' */ 'Containers/desktop/cityCategory/productListSortAndCount'
 		),
 );
 const ProductListSortAndCountMobile = dynamic(
 	() =>
 		import(
-			/*webpackChunkName: ProductListSortAndCountMobile */ 'Containers/mobile/cityCategory/productListSortAndCount'
+			/* webpackChunkName: 'ProductListSortAndCountMobile' */ 'Containers/mobile/cityCategory/productListSortAndCount'
 		),
 );
 

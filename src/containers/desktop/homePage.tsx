@@ -1,8 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
-import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -19,7 +17,6 @@ import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import ProductCardList from 'Components/common/productCardList';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import RecentlyViewedProductList from 'Components/desktop/recentlyViewedListWrapper';
@@ -27,11 +24,7 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
-import {
-	getExitIntentConfiguration,
-	trackEvent,
-	trackSectionViews,
-} from 'Utils/analytics';
+import { trackSectionViews } from 'Utils/analytics';
 import { createSanitisedIdentifer } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -50,11 +43,20 @@ import {
 import { strings } from 'Constants/strings';
 
 const ReviewsSection = dynamic(
-	() => import('Components/desktop/globalReviewSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'GlobalReviewSection' */ 'Components/desktop/globalReviewSection'
+		),
+	{
+		ssr: false,
+	},
 );
 
 const PartnersSection = dynamic(
-	() => import('Components/common/partnersSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'PartnersSection' */ 'Components/common/partnersSection'
+		),
 	{
 		ssr: false,
 	},
@@ -95,7 +97,6 @@ const HomePage = ({
 
 	useEffect(() => {
 		sendHomePageViewEvent();
-		exitIntentDetector(false, getExitIntentConfiguration());
 	}, []);
 
 	if (inTransition) return null;

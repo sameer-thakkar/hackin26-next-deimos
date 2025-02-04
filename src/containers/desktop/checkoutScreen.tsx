@@ -2,8 +2,6 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import isEqual from 'lodash.isequal';
 import cookie from 'nookies';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
-import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -43,7 +41,6 @@ import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bo
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
-import ImageModal from 'Components/desktop/imageModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
 
@@ -87,10 +84,6 @@ import {
 	getPaxSelectionDataByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import {
-	getExitIntentPopupProps,
-	getOnMouseExitBehaviourConfig,
-} from 'Utils/exitIntentExperimentUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
@@ -405,7 +398,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isFetchingBreakup,
 		} = this.props;
 		const { id } = booking;
-		this.setState({ isExitIntentPopupOpen: false });
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
 		const isPrivateAirportTranferFlow =
@@ -431,7 +423,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			fetchUserDetails({ cookies });
 		}
-		exitIntentDetector(false, getOnMouseExitBehaviourConfig(this));
 
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.HAS_COMBO_VARIANTS,
@@ -1554,7 +1545,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							isDesktop
 						/>
 					</Conditional>
-					<ImageModal {...getExitIntentPopupProps(this)} />
 				</ProductBookingWrapper>
 			</>
 		);

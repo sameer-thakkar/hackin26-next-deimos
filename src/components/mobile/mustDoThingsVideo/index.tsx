@@ -23,7 +23,7 @@ import { container, videoContainer, videoOverlay } from './styles';
 const Drawer = dynamic(
 	() =>
 		import(
-			/** webpackChunkName: 'SideDrawer' */ 'Components/common/sideDrawer'
+			/* webpackChunkName: 'SideDrawer' */ 'Components/common/sideDrawer'
 		),
 	{
 		ssr: false,
@@ -33,7 +33,7 @@ const Drawer = dynamic(
 const SlideInOverlay = dynamic(
 	() =>
 		import(
-			/** webpackChunkName: 'SlideInOverlay' */ './components/slideInOverlay'
+			/* webpackChunkName: 'SlideInOverlay' */ './components/slideInOverlay'
 		),
 	{
 		ssr: false,

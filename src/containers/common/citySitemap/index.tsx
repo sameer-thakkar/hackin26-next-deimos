@@ -33,13 +33,13 @@ import { strings } from 'Constants/strings';
 
 const CityVerticalCard = dynamic(() =>
 	import(
-		/* webpackChunkName: CityVerticalCard */ 'Components/mobile/cityCardsVerticalList'
+		/* webpackChunkName: 'CityVerticalCard' */ 'Components/mobile/cityCardsVerticalList'
 	).then(C => C.CityVerticalCard),
 );
 const CitySitemapNonDiscoverableSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: CitySitemapNonDiscoverableSection */ 'Containers/common/citySitemap/citySitemapNonDiscoverableSection'
+			/* webpackChunkName: 'CitySitemapNonDiscoverableSection' */ 'Containers/common/citySitemap/citySitemapNonDiscoverableSection'
 		),
 );
 

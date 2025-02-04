@@ -63,7 +63,7 @@ import { strings } from 'Constants/strings';
 const GlobalCategoryPageDesktop = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: GlobalCategoryPageDesktop */ 'Containers/desktop/globalCategoryPage'
+			/* webpackChunkName: 'GlobalCategoryPageDesktop' */ 'Containers/desktop/globalCategoryPage'
 		),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -72,7 +72,7 @@ const GlobalCategoryPageDesktop = dynamic(
 const GlobalCategoryPageMobile = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: GlobalCategoryPageMobile */ 'Containers/mobile/globalCategoryPage'
+			/* webpackChunkName: 'GlobalCategoryPageMobile' */ 'Containers/mobile/globalCategoryPage'
 		),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -81,7 +81,7 @@ const GlobalCategoryPageMobile = dynamic(
 const CitySubCategoryPage = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: CitySubCategoryPage */ 'Containers/common/citySubCategoryPage'
+			/* webpackChunkName: 'CitySubCategoryPage' */ 'Containers/common/citySubCategoryPage'
 		),
 	{
 		loading: () => <BrandLoader isLoading />,

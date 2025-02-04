@@ -23,7 +23,6 @@ import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
-import ImageModal from 'Components/desktop/imageModal';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
@@ -55,9 +54,7 @@ import {
 	isLttShow,
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
-import { copyTextToClipboard } from 'Utils/clipboardUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { getExitIntentPopupData } from 'Utils/exitIntentExperimentUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
@@ -323,7 +320,6 @@ const SelectScreen = ({
 		filterValue,
 	} = booking;
 	const { couponCode } = router.query;
-	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
 	const [showDateChangedBanner, toggleDateChangedBanner] = useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
@@ -815,7 +811,6 @@ const SelectScreen = ({
 		toggleLiveInventoryPopup(false);
 	};
 
-	const exitIntentPopupData = getExitIntentPopupData();
 	const { inventoryMap } = inventoryData ?? {};
 	const isSingleTime = hasSingleTimeSlot(
 		inventoryMap,
@@ -1185,20 +1180,6 @@ const SelectScreen = ({
 					onClose={onLiveInventoryModalClose}
 				/>
 			</Conditional>
-			<ImageModal
-				onClose={() => {
-					toggleExitIntentPopup(false);
-				}}
-				onBodyClick={() => {
-					copyTextToClipboard(
-						exitIntentPopupData.couponCode,
-						'Coupon code copied!',
-					);
-					toggleExitIntentPopup(false);
-				}}
-				isOpen={isExitIntentPopupOpen}
-				imageUrl={exitIntentPopupData.imageUrl}
-			/>
 		</div>
 	);
 };

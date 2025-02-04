@@ -2,8 +2,6 @@ import React, { useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-// @ts-expect-error TS(7016): Could not find a declaration file for module 'ouib... Remove this comment to see the full error message
-import exitIntentDetector from 'ouibounce';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -24,7 +22,6 @@ import ViewAllLink from 'Components/desktop/viewAllLink';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
-	getExitIntentConfiguration,
 	getTopProductIds,
 	trackEvent,
 	trackPageView,
@@ -152,8 +149,6 @@ const sendAnalyticsEvents = (availableRecommendedProductIds: any) => {
 		...(Array.isArray(top10Products) &&
 			top10Products.length && { 'Top 10 Products': top10Products }),
 	});
-	// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
-	exitIntentDetector(false, getExitIntentConfiguration({}));
 };
 
 const CitiesPageElements = ({

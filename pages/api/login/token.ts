@@ -1,5 +1,4 @@
-import { NextApiRequest, NextApiResponse } from 'next';
-import { wrapApiHandlerWithSentry } from '@sentry/nextjs';
+import type { NextApiRequest, NextApiResponse } from 'next';
 import cookie from 'nookies';
 
 import { getPostRequest } from 'Utils/fetchUtils';
@@ -57,4 +56,4 @@ function handler(req: NextApiRequest, res: NextApiResponse) {
 		.catch(e => renderTokenError(e));
 }
 
-export default wrapApiHandlerWithSentry(handler, '/api/login/token/');
+export default handler;

@@ -1,5 +1,5 @@
 import { defineGlobalStyles, defineKeyframes } from '@pandacss/dev';
-import { scaleIn, scaleOut } from 'styles/animations';
+import { loadingDotsAnimation, scaleIn, scaleOut } from 'styles/animations';
 
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 
@@ -1001,4 +1001,5 @@ export const keyframeTokens = defineKeyframes({
 	shimmerSkeletonKeyframe,
 	scaleIn,
 	scaleOut,
+	loadingDotsAnimation,
 });

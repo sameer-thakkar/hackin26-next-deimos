@@ -1,6 +1,5 @@
 /* eslint-disable no-console */
 import FingerprintJS from '@fingerprintjs/fingerprintjs-pro';
-import { Metadata } from 'libphonenumber-js/mobile';
 
 import SmartLook from 'Components/common/smartLook';
 
@@ -252,12 +251,6 @@ export const trackUserLogout = () => {
 		eventName: 'User Logout',
 	});
 };
-
-export const getExitIntentConfiguration = () => ({
-	callback: () => {},
-	timer: 5000,
-	aggressive: true,
-});
 
 export const sendUserVariablesToDataLayer = ({ name, userId }: any) => {
 	sendVariableToDataLayer({

@@ -7,14 +7,16 @@
 		"next/core-web-vitals",
 		"plugin:import/errors",
 		"plugin:import/warnings",
-		"plugin:import/typescript"
+		"plugin:import/typescript",
+		"plugin:import/recommended"
 	],
 	"plugins": [
 		"@typescript-eslint",
 		"prettier",
 		"react",
 		"jsx-a11y",
-		"simple-import-sort"
+		"simple-import-sort",
+		"unused-imports"
 	],
 	"rules": {
 		"import/extensions": [
@@ -62,6 +64,14 @@
 		"import/newline-after-import": "error",
 		"import/no-duplicates": "error",
 		"import/no-unresolved": ["error", { "ignore": ["!!.+!.+"] }],
+		"import/dynamic-import-chunkname": [
+			1,
+			{
+				"importFunctions": ["dynamicImport"],
+				"webpackChunknameFormat": "[a-zA-Z0-57-9-/_]+",
+				"allowEmpty": false
+			}
+		],
 		"@typescript-eslint/no-unused-vars": [
 			"warn",
 			{
@@ -73,6 +83,16 @@
 		"react/prop-types": "off",
 		"react/display-name": "warn",
 		"react/jsx-no-target-blank": "warn",
+		"unused-imports/no-unused-imports": "warn",
+		"unused-imports/no-unused-vars": [
+			"warn",
+			{
+				"vars": "all",
+				"varsIgnorePattern": "^_",
+				"args": "after-used",
+				"argsIgnorePattern": "^_"
+			}
+		],
 		"jsx-a11y/click-events-have-key-events": "off",
 		"jsx-a11y/no-static-element-interactions": "off",
 		"jsx-a11y/anchor-is-valid": "off",
@@ -82,6 +102,7 @@
 		"prettier/prettier": "off",
 		"react/no-deprecated": "warn",
 		"react/no-is-mounted": "warn",
+		"react/no-unknown-property": "warn",
 		"react-hooks/rules-of-hooks": "error",
 		"react-hooks/exhaustive-deps": "warn",
 		"no-useless-escape": "off",

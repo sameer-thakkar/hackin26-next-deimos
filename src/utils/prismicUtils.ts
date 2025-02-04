@@ -284,9 +284,7 @@ export const getPrismicSlicesFromApi = async ({
 	state?: any;
 }): Promise<SlicesData> => {
 	try {
-		const domain = isDevelopmentEnvironment()
-			? LOCALHOST
-			: process.env.NEXT_PUBLIC_BASE_URL;
+		const domain = process.env.NEXT_PUBLIC_BASE_URL;
 		const bypassCache̦Param = bypassCache ? '?bypassCache=true' : '';
 		const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
 

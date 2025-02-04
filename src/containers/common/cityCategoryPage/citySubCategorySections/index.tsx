@@ -46,13 +46,13 @@ import { strings } from 'Constants/strings';
 const LateralCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: LateralCarousel */ 'Components/common/lateralCarousel'
+			/* webpackChunkName: 'LateralCarousel' */ 'Components/common/lateralCarousel'
 		),
 );
 const NavigationButtons = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: NavigationButtons */ 'Components/desktop/navigationButtons'
+			/* webpackChunkName: 'NavigationButtons' */ 'Components/desktop/navigationButtons'
 		),
 );
 
