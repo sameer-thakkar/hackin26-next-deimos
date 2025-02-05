@@ -231,8 +231,8 @@ const ButtonWrapper = styled.div<{
 					{
 						'padding-top': 16,
 						'padding-bottom': 12,
-						'padding-left': 24,
-						'padding-right': 24,
+						'padding-left': 16,
+						'padding-right': 16,
 					},
 			  )}box-shadow:0px -2px 12px rgba(84, 84, 84, 0.1);`
 			: ``}

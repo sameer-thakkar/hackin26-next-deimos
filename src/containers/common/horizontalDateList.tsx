@@ -66,7 +66,7 @@ import {
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -225,7 +225,7 @@ const MoreDatesButtonWrapper = styled.button<{
 	}
 `;
 
-const DateListWrapper = styled.div<{ $isSelectPageExperiment?: boolean }>`
+const DateListWrapper = styled.div`
 	position: relative;
 
 	-ms-overflow-style: none;
@@ -271,8 +271,7 @@ const DateListWrapper = styled.div<{ $isSelectPageExperiment?: boolean }>`
 
 		.date-list-container {
 			grid-column-gap: 0;
-			padding: ${({ $isSelectPageExperiment }) =>
-				$isSelectPageExperiment ? '0 1rem' : '0 1.5rem'};
+			padding: 0 1rem;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
 			-webkit-overflow-scrolling: touch;
@@ -352,7 +351,7 @@ class HorizontalDateList extends PureComponent<
 	constructor(props: HorizontalDateListProps) {
 		super(props);
 
-		const { selectedDate, inventoryData, id } = this.props;
+		const { selectedDate, inventoryData } = this.props;
 
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 
@@ -385,7 +384,7 @@ class HorizontalDateList extends PureComponent<
 	};
 
 	componentDidMount() {
-		const { selectedDate, inventoryData, id, product } = this.props;
+		const { selectedDate, inventoryData, product } = this.props;
 		const toStartDate = this.getFirstDateToShow(this.props.selectedDate);
 
 		// Calculate dates that actually should be displayed in horizontal date list
@@ -826,12 +825,7 @@ class HorizontalDateList extends PureComponent<
 		const isLtt = isLttCollectionId(product);
 
 		return (
-			<DateListWrapper
-				$isSelectPageExperiment={isSelectPageExperiment}
-				// @ts-expect-error TS(2769): No overload matches this call.
-				isSeatMap={isSeatMap}
-				className={wrapperClassName}
-			>
+			<DateListWrapper className={wrapperClassName}>
 				<div
 					ref={node => {
 						(this as any).dateScroll = node;

@@ -20,7 +20,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const TourSelectionsWrapper = styled.div`
 	width: 100%;
-	padding: 1rem 1.5rem;
+	padding: 1rem;
 	background: ${colors.GREY.F8};
 `;
 

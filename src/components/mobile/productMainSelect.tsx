@@ -43,7 +43,7 @@ const TimeSelectorContainer = styled.div`
 `;
 
 const ButtonWrapper = styled.div`
-	padding: 1rem 1.5rem 1.25rem;
+	padding: 1rem 1rem 1.25rem;
 	box-shadow: 0px -2px 12px rgba(84, 84, 84, 0.1);
 	position: fixed;
 	bottom: 0;

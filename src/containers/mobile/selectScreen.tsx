@@ -160,14 +160,14 @@ const Section = styled.div<{ addBottomMargin?: boolean }>`
 	flex-direction: column;
 	row-gap: 1rem;
 	& > p {
-		margin-left: 1.5rem;
+		margin-left: 1rem;
 	}
 
 	${({ addBottomMargin }) => addBottomMargin && '\tmargin-bottom: 3.875rem;'}
 `;
 
 const SingleTourTimeList = styled.div`
-	margin: 0 1.5rem;
+	margin: 0 1rem;
 	.single-time-slot-mode {
 		margin: 0;
 	}
@@ -178,7 +178,7 @@ const SingleTourTimeList = styled.div`
 `;
 
 const FilterListWrapper = styled.div`
-	margin: 0 1.5rem;
+	margin: 0 1rem;
 `;
 
 const DateChangeBannerAnimation = keyframes`
@@ -996,7 +996,7 @@ class SelectScreen extends React.Component<
 
 				<Conditional if={!isOpenDated}>
 					<Section>
-						<div style={{ marginLeft: '1.5rem' }}>
+						<div style={{ marginLeft: '1rem' }}>
 							<TextBlock
 								as='h2'
 								style={{ marginBottom: '0.25rem' }}
@@ -1055,7 +1055,7 @@ class SelectScreen extends React.Component<
 						<Conditional if={filterSelectionTitle}>
 							<TextBlock
 								as='h2'
-								style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
+								style={{ marginLeft: '1rem' }} // need to apply margin if block isn't a p
 								className='block'
 								typeSetLabel={TYPE_LABELS.HEADING_XS}
 							>
@@ -1070,7 +1070,7 @@ class SelectScreen extends React.Component<
 						<Conditional if={variantSelectionTitle}>
 							<TextBlock
 								as='h2'
-								style={{ marginLeft: '1.5rem' }} // need to apply margin if block isn't a p
+								style={{ marginLeft: '1rem' }} // need to apply margin if block isn't a p
 								className='block'
 								typeSetLabel={TYPE_LABELS.HEADING_XS}
 							>

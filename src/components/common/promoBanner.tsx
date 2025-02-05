@@ -44,7 +44,7 @@ const StyledPromoCodeStrip = styled.div<{ isComboSelectScreen?: boolean }>`
 
 	@media (max-width: 768px) {
 		margin: ${({ isComboSelectScreen }) =>
-			isComboSelectScreen ? '1rem 1.5rem' : '0 1.5rem -1.25rem'};
+			isComboSelectScreen ? '1rem' : '0 1.5rem -1.25rem'};
 		width: unset;
 		.promo-notification {
 			font-size: 0.9375rem;

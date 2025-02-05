@@ -34,6 +34,10 @@ export const BookingDetailsContainer = styled.article`
 	flex-grow: 1;
 	display: flex;
 	flex-direction: column;
+	@media (max-width: 768px) {
+		padding-left: 1rem;
+		padding-right: 1rem;
+	}
 `;
 
 export const BookingDetails = styled.div`
@@ -196,7 +200,7 @@ export const BottomBar = styled.div`
 	gap: 0.75rem;
 	width: 100%;
 	box-shadow: 0 -0.125rem 0.75rem 0 #5454541a;
-	padding: 1rem 1.5rem;
+	padding: 1rem;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 	z-index: 100;
 

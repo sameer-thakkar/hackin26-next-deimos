@@ -1,4 +1,5 @@
-import React, { forwardRef, ReactElement, useEffect, useState } from 'react';
+import type { ReactElement} from 'react';
+import React, { forwardRef, useEffect, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -64,7 +65,7 @@ const HeaderWrapper = styled.div<{
 	cursor: pointer;
 	${({ isBroadway, isDesktop }) => {
 		let style = '';
-		style += isBroadway && !isDesktop ? 'padding:0 1.5rem;' : '';
+		style += isBroadway && !isDesktop ? 'padding:0 1rem;' : '';
 		return style;
 	}}
 	${({ isDisabled }) =>
@@ -109,7 +110,7 @@ const ContentBlock = styled.div<{
 		!skipPadding &&
 		getRemValuesForStyling(
 			{
-				'padding-left': isDesktop ? 32 : isFirst ? 0 : isLast ? 24 : 52,
+				'padding-left': isDesktop ? 32 : isFirst ? 0 : isLast ? 24 : 44,
 				'padding-right': isDesktop
 					? isLast
 						? 52

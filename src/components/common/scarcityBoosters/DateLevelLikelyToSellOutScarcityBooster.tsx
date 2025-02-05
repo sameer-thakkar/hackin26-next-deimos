@@ -26,7 +26,7 @@ const wrapperStyles = css({
 		paddingX: 'space.8',
 		paddingY: 'space.6',
 		textStyle: 'Semantics/Para/Small',
-		marginX: 'space.24',
+		marginX: 'space.16',
 		marginBottom: '-space.8',
 		marginTop: 'space.2',
 		alignItems: 'flex-start',

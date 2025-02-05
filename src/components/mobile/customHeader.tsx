@@ -31,18 +31,8 @@ const CustomHeaderContainer = styled.div<{
 	align-items: ${({ $showDateTime }) => !$showDateTime && 'center'};
 	justify-content: space-between;
 	height: ${({ $showDateTime }) => ($showDateTime ? '5rem' : '3.5rem')};
-	padding: ${({
-		$showDateTime,
-		$isExperimentalFlow,
-		$isCheckoutPageExperiment,
-	}) =>
-		$showDateTime
-			? '1rem 1.5rem 0.75rem'
-			: `0 ${
-					$isExperimentalFlow || $isCheckoutPageExperiment
-						? '1rem'
-						: '1.5rem'
-			  }`};
+	padding: ${({ $showDateTime }) =>
+		$showDateTime ? '1rem 1.5rem 0.75rem' : `0 1rem`};
 	background-color: ${({ $isTransparent }) =>
 		$isTransparent ? 'transparent' : 'rgb(255, 255, 255)'};
 

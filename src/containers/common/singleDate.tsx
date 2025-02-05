@@ -55,7 +55,7 @@ const SingleTourDateSectionWrapper = styled.div<{ isNarrow?: boolean }>`
 	@media (max-width: 768px) {
 		width: auto;
 		padding: 0.75rem;
-		margin: 0 1.5rem;
+		margin: 0 1rem;
 	}
 `;
 

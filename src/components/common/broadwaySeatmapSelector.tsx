@@ -54,7 +54,7 @@ const SlotsWrapper = styled.div<{
 	${({ $isExperiment, $isDesktop }) =>
 		$isExperiment && $isDesktop && 'min-height: 30rem;'}
 	${({ $isExperiment, $isDesktop }) =>
-		$isExperiment && !$isDesktop && 'padding: 0 1.5rem 1.5rem 1.5rem;'}
+		$isExperiment && !$isDesktop && 'padding: 0 1rem 1.5rem 1rem;'}
 `;
 
 const OriginalPriceTag = styled.span<{
@@ -70,11 +70,10 @@ const OriginalPriceTag = styled.span<{
 		${({ $isMobileExperiment }) =>
 			$isMobileExperiment
 				? `
-			color: ${colors.GREY_DS.G3};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-			
-		`
-				: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}}	
+					color: ${colors.GREY_DS.G3};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+				`
+				: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	}
 `;
 
@@ -106,23 +105,21 @@ const DiscountedPrice = styled.span<{
 	$isMobileExperiment?: boolean;
 }>`
 	display: inline-block !important;
-	margin-left: 0.25rem;
 	margin-left: ${({ $isMobileExperiment }) =>
 		$isMobileExperiment ? '0' : '0.25rem'};
-
 	color: ${({ $isHighlighted }) =>
 		$isHighlighted ? colors.PURPS : colors.GREY_DS.G2};
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-	
+
 	@media (max-width: 768px) {
-	${({ $isMobileExperiment }) =>
-		$isMobileExperiment
-			? `
-			color: ${colors.GREY_DS.G2};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			
-		`
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+		${({ $isMobileExperiment }) =>
+			$isMobileExperiment
+				? `
+					color: ${colors.GREY_DS.G2};
+					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
+				`
+				: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
+	}
 `;
 
 const SeatingChartWrapper = styled.div`

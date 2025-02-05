@@ -2,7 +2,7 @@ import { strings } from 'Constants/strings';
 
 import { isOnDemandEnv } from './envUtils';
 
-export const UNKNOWN = 'An unknown error occurred';
+export const UNKNOWN = strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'];
 
 const REQUEST_TIMED_OUT = strings.REQUEST_TIMEOUT_TRY_AGAIN;
 

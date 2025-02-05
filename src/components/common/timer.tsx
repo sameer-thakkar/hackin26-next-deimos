@@ -26,7 +26,10 @@ export const TimerWrapper = styled.div<CommonStyleProps>`
 	background-color: ${colors.FADED_PALE};
 	${({ isDesktop }) =>
 		getRemValuesForStyling(
-			{ 'padding-left': 24, 'padding-right': 24 },
+			{
+				'padding-left': isDesktop ? 24 : 16,
+				'padding-right': isDesktop ? 24 : 16,
+			},
 			isDesktop,
 		)}
 	display: flex;
