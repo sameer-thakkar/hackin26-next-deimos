@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from 'react';
 
-import { MediaType, TMedia } from 'ReduxTypes/generics';
+import type { MediaType, TMedia } from 'ReduxTypes/generics';
 
 export type TSliderCardProps = {
 	rank?: number;

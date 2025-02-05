@@ -2,7 +2,8 @@ import React from 'react';
 import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
-import { strings, TLanguageCode } from '@headout/aqua';
+import type { TLanguageCode } from '@headout/aqua';
+import { strings } from '@headout/aqua';
 import { DetailsSwipeSheet } from '@headout/espeon/components';
 
 import { getProductCardClickUrl } from 'Utils/productUtils';
@@ -13,7 +14,7 @@ import {
 	getProductCard,
 } from 'Utils/stateUtils';
 
-import { TCurrency } from 'ReduxTypes/generics';
+import type { TCurrency } from 'ReduxTypes/generics';
 
 interface TProps {
 	id: number;

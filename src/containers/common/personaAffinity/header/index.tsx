@@ -41,7 +41,7 @@ import {
 	PersonaInfoInnerContainer,
 	SubHeading,
 } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const DynamicWidthContentCarousel = dynamic(
 	() => import('Components/desktop/dynamicWidthContentCarousel'),

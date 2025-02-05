@@ -1,12 +1,6 @@
 import { useSelector } from 'react-redux';
 
-import { Text } from '@headout/eevee';
-
 import Image from 'Components/common/image';
-import Drawer from 'Components/common/sideDrawer';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-
-import { Chevron } from 'Assets/commonSvgs';
 
 import {
 	getCollectionCardById,

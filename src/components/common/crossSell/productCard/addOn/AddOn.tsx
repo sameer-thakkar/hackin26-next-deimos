@@ -28,7 +28,7 @@ import {
 	getCumulativeNumberOfGuests,
 	getUpdatedAddOnSelectionMap,
 } from 'Utils/crossSell/baseUtils';
-import {
+import type {
 	IPriceProfile,
 	IProductCardBase,
 	ISelectionMap,

@@ -18,8 +18,8 @@ const PageTurnPurple = (props: SVGProps<SVGSVGElement>) => {
 			<path
 				d='M23 11.65H46.35V35C46.35 41.2684 41.2684 46.35 35 46.35H11.65V23C11.65 16.7316 16.7316 11.65 23 11.65Z'
 				stroke='black'
-				stroke-opacity='0.05'
-				stroke-width='1.3'
+				strokeOpacity='0.05'
+				strokeWidth='1.3'
 			/>
 			<g filter='url(#filter0_d_4109_47351)'>
 				<path
@@ -35,9 +35,9 @@ const PageTurnPurple = (props: SVGProps<SVGSVGElement>) => {
 					width='48'
 					height='48'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'
@@ -84,8 +84,8 @@ const PageTurnOrange = (props: SVGProps<SVGSVGElement>) => {
 			<path
 				d='M23 11.65H46.35V35C46.35 41.2684 41.2684 46.35 35 46.35H11.65V23C11.65 16.7316 16.7316 11.65 23 11.65Z'
 				stroke='black'
-				stroke-opacity='0.05'
-				stroke-width='1.3'
+				strokeOpacity='0.05'
+				strokeWidth='1.3'
 			/>
 			<g filter='url(#filter0_d_4109_47347)'>
 				<path
@@ -101,9 +101,9 @@ const PageTurnOrange = (props: SVGProps<SVGSVGElement>) => {
 					width='48'
 					height='48'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'
@@ -150,8 +150,8 @@ const PageTurnGreen = (props: SVGProps<SVGSVGElement>) => {
 			<path
 				d='M23 11.65H46.35V35C46.35 41.2684 41.2684 46.35 35 46.35H11.65V23C11.65 16.7316 16.7316 11.65 23 11.65Z'
 				stroke='black'
-				stroke-opacity='0.05'
-				stroke-width='1.3'
+				strokeOpacity='0.05'
+				strokeWidth='1.3'
 			/>
 			<g filter='url(#filter0_d_4109_47354)'>
 				<path
@@ -167,9 +167,9 @@ const PageTurnGreen = (props: SVGProps<SVGSVGElement>) => {
 					width='48'
 					height='48'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'

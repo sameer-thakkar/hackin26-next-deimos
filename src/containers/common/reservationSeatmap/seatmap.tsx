@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 import { TransformComponent } from 'react-zoom-pan-pinch';
 
-import { SeatmapProps } from 'Containers/common/reservationSeatmap/interface';
+import type { SeatmapProps } from 'Containers/common/reservationSeatmap/interface';
 import { SeatmapContainer } from 'Containers/common/reservationSeatmap/style';
 import { ZoomControlPanelComponent } from 'Containers/common/reservationSeatmap/zoomControlPanel';
 

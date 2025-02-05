@@ -4,7 +4,6 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import LinkCTA from 'Components/common/linkCTA';
 

@@ -1,4 +1,4 @@
-import { ActionTypes } from 'Actions/actions';
+import type { ActionTypes } from 'Actions/actions';
 
 interface requestCalendarInventoriesAction {
 	type: typeof ActionTypes.REQUEST_CALENDAR_INVENTORIES;

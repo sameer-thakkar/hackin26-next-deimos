@@ -1,6 +1,6 @@
-import { MutableRefObject } from 'react';
+import type { MutableRefObject } from 'react';
 
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 
 export type seatmapSeatsContainerProps = {
 	selectedSeats?: any[];

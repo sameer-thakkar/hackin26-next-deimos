@@ -1,16 +1,17 @@
 import { useCallback, useState } from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
 	fetchQuotes,
 	getFetchQuotesPayload,
 } from 'Utils/airportTransfers/index';
-import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
+import type { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { log } from 'Utils/logUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 export type TQuotesFetchStatus = 'INIT' | 'FETCHING' | 'SUCCESS' | 'FAILURE';
 

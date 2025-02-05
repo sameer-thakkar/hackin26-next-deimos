@@ -37,8 +37,8 @@ export const SeatmapTickSvg = ({
 		/>
 		<path
 			id={`${id}-tick`}
-			fill-rule='evenodd'
-			clip-rule='evenodd'
+			fillRule='evenodd'
+			clipRule='evenodd'
 			d='M 277.209 86.517 C 277.474 86.769 277.484 87.188 277.232 87.453 L 272.931 91.971 C 272.806 92.102 272.632 92.177 272.451 92.177 C 272.27 92.177 272.096 92.102 271.972 91.971 L 270.016 89.917 C 269.764 89.652 269.775 89.233 270.04 88.981 C 270.304 88.729 270.723 88.739 270.976 89.004 L 272.451 90.554 L 276.273 86.54 C 276.525 86.275 276.944 86.264 277.209 86.517 Z'
 			fill='white'
 			transform='matrix(1, 0, 0, 1, 2.842170943040401e-14, 5.684341886080802e-14)'
@@ -186,28 +186,28 @@ export const SeatIcon = () => (
 		<path
 			d='M5.95469 14.5044L4.48283 2.443C4.38232 1.61932 3.68283 1.00023 2.85304 1.00054C1.86798 1.00091 1.10514 1.86282 1.22446 2.84062L2.64795 14.5056L5.95469 14.5044Z'
 			stroke='#8000FF'
-			stroke-width='1.2296'
+			strokeWidth='1.2296'
 		/>
 		<path
 			d='M2.65814 14.5166H13.1263C13.9912 14.5166 14.6924 15.2178 14.6924 16.0827V16.0827C14.6924 16.9477 13.9912 17.6488 13.1263 17.6488H4.47809C3.62701 17.6488 2.91382 17.0052 2.82683 16.1585L2.65814 14.5166Z'
 			stroke='#8000FF'
-			stroke-width='1.2296'
+			strokeWidth='1.2296'
 			strokeLinejoin='round'
 		/>
 		<path
 			d='M8.32574 11.4932L15.7954 11.4932'
 			stroke='#8000FF'
-			stroke-width='1.2296'
+			strokeWidth='1.2296'
 		/>
 		<path
 			d='M4.73303 22.5352L14.6926 22.5352'
 			stroke='#8000FF'
-			stroke-width='1.2296'
+			strokeWidth='1.2296'
 		/>
 		<path
 			d='M9.71283 22.5352L9.71283 17.6489'
 			stroke='#8000FF'
-			stroke-width='1.2296'
+			strokeWidth='1.2296'
 		/>
 	</svg>
 );
@@ -229,7 +229,7 @@ export const RightArrowChevron = ({
 		<path
 			d='M3.50049 10.9995L8.50049 5.99951L3.50049 0.999512'
 			stroke={color}
-			stroke-width='1.84615'
+			strokeWidth='1.84615'
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>

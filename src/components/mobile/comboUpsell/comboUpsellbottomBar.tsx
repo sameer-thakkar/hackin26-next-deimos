@@ -9,7 +9,6 @@ import LoadingDots from 'Assets/svg/loadingDots';
 import { ChevronUpSvg } from 'Assets/svg/productPage';
 
 import {
-	getBreakupObject,
 	getCurrency,
 	getPricePayable,
 	getPricePayableBreakup,

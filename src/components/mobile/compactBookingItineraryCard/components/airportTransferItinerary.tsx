@@ -1,4 +1,5 @@
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -12,7 +13,7 @@ import { Users } from 'Assets/svg/checkout/users';
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { formatUsingDayJS, localDateTimetoJSDate } from 'Utils/dateUtils';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
 	CHECKOUT_DATE_TIME_DELIMITER,

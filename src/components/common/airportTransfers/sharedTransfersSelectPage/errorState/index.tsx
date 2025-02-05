@@ -14,7 +14,7 @@ import { getInitialSelectionState } from 'Utils/sharedAirportTransfer/stateTrans
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { TNoResultsErrorStateProps } from './interface';
+import type { TNoResultsErrorStateProps } from './interface';
 
 export const NoResultsErrorState = ({
 	setSelectionState,

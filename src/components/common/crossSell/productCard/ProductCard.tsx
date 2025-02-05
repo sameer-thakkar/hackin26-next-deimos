@@ -25,14 +25,13 @@ import {
 	getDiscountedPrice,
 	getFormattedPaxString,
 } from 'Utils/crossSell/baseUtils';
-import {
+import type {
 	IPriceProfile,
 	IProductCardBase,
 	ISelectionMap,
 	IVariant,
 	TPaxValidation,
 } from 'Utils/crossSell/types';
-import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { stopEventPropagation, truncateNumber } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 

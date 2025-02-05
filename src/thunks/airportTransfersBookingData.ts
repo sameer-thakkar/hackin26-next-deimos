@@ -1,4 +1,4 @@
-import { Dispatch } from 'redux';
+import type { Dispatch } from 'redux';
 
 import { notify } from 'Components/common/notify';
 
@@ -7,11 +7,8 @@ import { getTourCityCode } from 'Utils/productUtils';
 import { getProduct } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
-import {
-	setAirportData,
-	setAirportsList,
-	TAirportTransfersSearchActions,
-} from 'Actions/airportTransferSearch';
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
+import { setAirportData, setAirportsList } from 'Actions/airportTransferSearch';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 export const fetchAirportsForTourCity =

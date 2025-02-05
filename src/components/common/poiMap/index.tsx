@@ -1,7 +1,7 @@
 import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 
-import { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
+import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 
 import { ICONS } from 'Containers/common/Itinerary/Map/constants';
 import type { TMapController } from 'Containers/common/Itinerary/Map/interface';

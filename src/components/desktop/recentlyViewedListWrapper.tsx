@@ -7,9 +7,8 @@ import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import LateralCarousel, {
-	CarouselRefActions,
-} from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
+import LateralCarousel from 'Components/common/lateralCarousel';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 

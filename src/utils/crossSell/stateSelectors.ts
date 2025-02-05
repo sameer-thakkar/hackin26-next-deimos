@@ -17,9 +17,9 @@ import {
 	setCartSelectionItemPax,
 	setCartSelectionItemVariantId,
 } from 'Actions/cart';
-import { reducers } from 'Reducers/rootReducer';
+import type { reducers } from 'Reducers/rootReducer';
 
-import { IPeople } from './types';
+import type { IPeople } from './types';
 
 export const getBooking = (
 	state: any,

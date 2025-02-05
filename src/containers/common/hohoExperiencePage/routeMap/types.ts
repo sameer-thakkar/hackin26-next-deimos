@@ -1,4 +1,4 @@
-import { Itinerary } from 'Containers/common/Itinerary/interface';
+import type { Itinerary } from 'Containers/common/Itinerary/interface';
 
 export type TItineraryLocationPoint = {
 	latitude: number;

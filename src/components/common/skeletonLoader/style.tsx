@@ -1,7 +1,7 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
-import { SkeletonLoaderType } from 'Components/common/skeletonLoader/inteface';
+import type { SkeletonLoaderType } from 'Components/common/skeletonLoader/inteface';
 
 import colors from 'Static/typography/colors';
 

@@ -6,7 +6,7 @@ import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import { CarouselRefActions } from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 

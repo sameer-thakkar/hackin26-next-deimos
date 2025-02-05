@@ -1,8 +1,5 @@
-import {
-	ItineraryActions,
-	receiveItineraryData,
-	requestItinerary,
-} from 'Actions/itinerary';
+import type { receiveItineraryData, requestItinerary } from 'Actions/itinerary';
+import { ItineraryActions } from 'Actions/itinerary';
 import type { TReduxState } from 'ReduxTypes/persona';
 
 const initialState: TReduxState = {};

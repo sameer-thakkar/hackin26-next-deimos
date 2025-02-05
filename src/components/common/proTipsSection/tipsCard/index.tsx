@@ -8,7 +8,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import { StyledTipsCard } from './styles';
-import { TipsCardProps } from './types';
+import type { TipsCardProps } from './types';
 
 const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 	const [isOverflowing, setIsOverflowing] = useState(false);

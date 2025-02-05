@@ -1,4 +1,4 @@
-import { SVGProps } from 'react';
+import type { SVGProps } from 'react';
 
 export const ReturnSVG = (props: SVGProps<SVGSVGElement>) => (
 	<svg
@@ -35,15 +35,15 @@ export const ArrowInCircleSVG = (props: SVGProps<SVGSVGElement>) => (
 			d='M9.25 16L22.75 16'
 			stroke='#8000FF'
 			strokeWidth='1.5'
-			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeLinecap='round'
+			strokeLinejoin='round'
 		/>
 		<path
 			d='M16 9.25L22.75 16L16 22.75'
 			stroke='#8000FF'
-			stroke-width='1.5'
-			stroke-linecap='round'
-			stroke-linejoin='round'
+			strokeWidth='1.5'
+			strokeLinecap='round'
+			strokeLinejoin='round'
 		/>
 	</svg>
 );

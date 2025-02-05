@@ -1,7 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
 
-import { getClarityUrl } from 'Utils/clarityUtils';
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
 import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { getSmartLookKey } from 'Utils/keyUtils';

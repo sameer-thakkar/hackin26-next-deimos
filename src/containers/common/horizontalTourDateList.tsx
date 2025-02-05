@@ -19,7 +19,6 @@ import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { trackDateSelected } from 'Utils/analytics';
 import {
 	isComboVariant,
-	isComboVariantFromProduct,
 	validateTourDateSelection,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -32,7 +31,6 @@ import {
 } from 'Utils/currencyUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { formatPrice } from 'Utils/gen';
 import { readTourDateSelection } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {

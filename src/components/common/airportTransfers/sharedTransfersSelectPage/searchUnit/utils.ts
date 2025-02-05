@@ -1,4 +1,4 @@
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { formatPrice } from 'Utils/gen';
 import { getInventoryWithMinPrice, getMinPriceTag } from 'Utils/pricingUtils';
@@ -6,7 +6,7 @@ import {
 	filterTourPropertiesMap,
 	findMatchingToursBasedOnSelection,
 } from 'Utils/sharedAirportTransfer/filteringUtils';
-import { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
+import type { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 import {
 	DIRECTION_OPTIONS,

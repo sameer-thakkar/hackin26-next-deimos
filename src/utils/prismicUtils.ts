@@ -1,7 +1,4 @@
-import { isDevelopmentEnvironment } from 'Utils/envUtils';
-
 import {
-	LOCALHOST,
 	LOG_CATEGORIES,
 	LOG_LEVELS,
 	PRISMIC_CUSTOM_TYPES,

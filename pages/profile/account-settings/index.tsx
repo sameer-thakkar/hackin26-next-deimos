@@ -1,4 +1,4 @@
-import React, { useEffect } from 'react';
+import React from 'react';
 import cookie from 'nookies';
 
 import AccountSettings from 'Components/common/accountSettings/accountSettings';

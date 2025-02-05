@@ -13,7 +13,7 @@ import { notify } from 'Components/common/notify';
 
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { getFormattedCartRecommendationUrl } from 'Utils/crossSell/baseUtils';
-import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,

@@ -10,7 +10,6 @@ import LeftRightContent from '../mobile/leftRightContent';
 
 import LSpan from './localizedTags/localizedSpan';
 import Conditional from './conditional';
-import RenderOneOf from './renderOneOf';
 
 type Props = {
 	priceTag: any;

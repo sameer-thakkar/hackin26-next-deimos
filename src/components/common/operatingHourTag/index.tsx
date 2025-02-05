@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import Conditional from 'Components/common/conditional';

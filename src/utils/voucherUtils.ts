@@ -1,10 +1,12 @@
 /* eslint-disable no-control-regex */
+import type {
+	MVoucher,
+	TLanguage,
+} from 'Components/common/vouchers/voucher/interface';
 import {
 	InventoryType,
-	MVoucher,
 	TicketType,
 	TicketUIType,
-	TLanguage,
 } from 'Components/common/vouchers/voucher/interface';
 
 import dayjs from './dayjsUtil';

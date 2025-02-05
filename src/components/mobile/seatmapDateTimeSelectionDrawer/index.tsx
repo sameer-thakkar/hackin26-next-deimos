@@ -7,7 +7,7 @@ import HorizontalDateList from 'Containers/common/horizontalDateList';
 import Conditional from 'Components/common/conditional';
 import { InlineLoader } from 'Components/common/pageLoader/styles';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
-import { SeatmapDateTimeSelectionDrawerProps } from 'Components/mobile/seatmapDateTimeSelectionDrawer/interface';
+import type { SeatmapDateTimeSelectionDrawerProps } from 'Components/mobile/seatmapDateTimeSelectionDrawer/interface';
 import {
 	DatesContainer,
 	LoaderContainer,

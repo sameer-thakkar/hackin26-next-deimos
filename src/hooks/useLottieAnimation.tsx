@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { AnimationItem } from 'lottie-web';
+import type { AnimationItem } from 'lottie-web';
 
 interface UseLottieAnimationProps {
 	animationData: any;

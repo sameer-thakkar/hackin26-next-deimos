@@ -15,7 +15,7 @@ import { Reviews } from 'Components/common/productCardComponent/styles';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
 import SkeletonLoader from 'Components/common/skeletonLoader';
-import { seatMapSelectionPanelProps } from 'Components/desktop/seatmapDateTimeSelectionPanel/intefrace';
+import type { seatMapSelectionPanelProps } from 'Components/desktop/seatmapDateTimeSelectionPanel/intefrace';
 import {
 	DateSelection,
 	PanelWrapper,
@@ -38,7 +38,6 @@ import { getAddressAsString } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
-	getCurrenciesMap,
 	getHost,
 	getPricing,
 	getProduct,

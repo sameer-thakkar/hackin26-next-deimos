@@ -4,8 +4,6 @@ import { LikelyToSellOutIcon } from 'Assets/svg/scarcityBoosters';
 
 import { strings } from 'Constants/strings';
 
-import { BoosterType } from './interface';
-
 const wrapperStyles = css({
 	display: 'flex',
 	flexDirection: 'row',

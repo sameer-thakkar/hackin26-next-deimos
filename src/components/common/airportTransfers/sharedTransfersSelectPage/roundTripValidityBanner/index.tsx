@@ -10,7 +10,7 @@ import { NoteSVG } from 'Assets/svg/airportTransfers/sharedAirportTransfersSelec
 
 import { truncateWithEllipsis } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { ITour } from 'Utils/sharedAirportTransfer/types';
+import type { ITour } from 'Utils/sharedAirportTransfer/types';
 
 import {
 	TRIP_TYPE_OPTIONS,

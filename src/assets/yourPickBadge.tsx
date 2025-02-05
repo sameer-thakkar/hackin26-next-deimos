@@ -15,14 +15,14 @@ const YourPickBadge = () => {
 			<g filter='url(#filter0_d_9782_24258)'>
 				<mask id='path-3-inside-1_9782_24258' fill='white'>
 					<path
-						fill-rule='evenodd'
-						clip-rule='evenodd'
+						fillRule='evenodd'
+						clipRule='evenodd'
 						d='M150.5 0H5.5L6.22864 4.875H6.22949L8.45713 19.227C9.06213 23.1249 12.4179 26 16.3625 26H138.716C142.476 26 145.729 23.3812 146.531 19.7076L149.772 4.875H149.772L150.5 0Z'
 					/>
 				</mask>
 				<path
-					fill-rule='evenodd'
-					clip-rule='evenodd'
+					fillRule='evenodd'
+					clipRule='evenodd'
 					d='M150.5 0H5.5L6.22864 4.875H6.22949L8.45713 19.227C9.06213 23.1249 12.4179 26 16.3625 26H138.716C142.476 26 145.729 23.3812 146.531 19.7076L149.772 4.875H149.772L150.5 0Z'
 					fill='url(#paint0_linear_9782_24258)'
 				/>
@@ -40,9 +40,9 @@ const YourPickBadge = () => {
 					width='149'
 					height='30'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'
@@ -76,11 +76,11 @@ const YourPickBadge = () => {
 					y2='59.6478'
 					gradientUnits='userSpaceOnUse'
 				>
-					<stop stop-color='#8B00CC' />
-					<stop offset='0.246002' stop-color='#BD00FF' />
-					<stop offset='0.513389' stop-color='#DB00FF' />
-					<stop offset='0.751898' stop-color='#B401F6' />
-					<stop offset='1' stop-color='#580066' />
+					<stop stopColor='#8B00CC' />
+					<stop offset='0.246002' stopColor='#BD00FF' />
+					<stop offset='0.513389' stopColor='#DB00FF' />
+					<stop offset='0.751898' stopColor='#B401F6' />
+					<stop offset='1' stopColor='#580066' />
 				</linearGradient>
 				<linearGradient
 					id='paint1_linear_9782_24258'
@@ -90,8 +90,8 @@ const YourPickBadge = () => {
 					y2='26'
 					gradientUnits='userSpaceOnUse'
 				>
-					<stop stop-color='#8000FF' stop-opacity='0' />
-					<stop offset='1' stop-color='#B366FF' />
+					<stop stopColor='#8000FF' stopOpacity='0' />
+					<stop offset='1' stopColor='#B366FF' />
 				</linearGradient>
 			</defs>
 		</svg>

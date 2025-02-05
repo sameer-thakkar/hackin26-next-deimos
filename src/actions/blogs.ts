@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import { BlogPostsAction } from 'ReduxTypes/blogs';
+import type { BlogPostsAction } from 'ReduxTypes/blogs';
 
 export const requestBlogPosts = ({
 	city,

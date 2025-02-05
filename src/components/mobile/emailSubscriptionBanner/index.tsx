@@ -7,7 +7,6 @@ import EmailMagnifyingGlass, {
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import fetchWrapper from 'Utils/fetchWrapper';
 import { getCurrentCity, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { checkEmail } from 'Utils/validationUtils';
 

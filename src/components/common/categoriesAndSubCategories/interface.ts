@@ -1,4 +1,4 @@
-import { TCategoriesAndSubCategoriesMap } from 'Components/common/thingsToDoSection/interface';
+import type { TCategoriesAndSubCategoriesMap } from 'Components/common/thingsToDoSection/interface';
 
 export interface ICategoriesAndSubCategoriesProps {
 	categoriesAndSubcategories: TCategoriesAndSubCategoriesMap;

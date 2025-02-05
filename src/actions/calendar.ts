@@ -1,7 +1,7 @@
 import { sortDateArray } from 'Utils/dateUtils';
 
 import { ActionTypes } from 'Actions/actions';
-import { CalendarActionTypes } from 'ReduxTypes/calendar';
+import type { CalendarActionTypes } from 'ReduxTypes/calendar';
 
 export const requestCalendarInventories = ({
 	id,

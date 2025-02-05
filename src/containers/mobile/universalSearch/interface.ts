@@ -1,5 +1,3 @@
-import type { TCity } from 'ReduxTypes/city';
-
 export type TProps = {
 	visible: boolean;
 	onClose: () => void;

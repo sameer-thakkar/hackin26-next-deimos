@@ -15,9 +15,10 @@ import dayjs from 'Utils/dayjsUtil';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { DateSelectorDropdown, DropdownOption } from './dateSelectorDropdown';
+import type { DropdownOption } from './dateSelectorDropdown';
+import { DateSelectorDropdown } from './dateSelectorDropdown';
 import Table from './table';
-import { TOperatingHoursSchedule, TProps } from './type';
+import type { TOperatingHoursSchedule, TProps } from './type';
 
 export const TableOutline = styled.div`
 	border: 1px solid ${colors.GREY_DS.G6};

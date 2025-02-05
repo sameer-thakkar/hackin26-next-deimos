@@ -1,4 +1,4 @@
-import { TOperatingSchedule } from 'Components/desktop/operatingHoursTable/type';
+import type { TOperatingSchedule } from 'Components/desktop/operatingHoursTable/type';
 
 export enum MediaType {
 	IMAGE = 'IMAGE',

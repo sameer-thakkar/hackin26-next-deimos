@@ -5,7 +5,8 @@ import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PayPalButton from 'Components/common/payPalButton';
 
-import { PAYMENT_METHOD, TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { PAYMENT_METHOD } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import lock from 'Static/svg/desktop/lock.svg';

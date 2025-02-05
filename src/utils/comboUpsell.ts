@@ -1,4 +1,4 @@
-import { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
+import type { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
 
 import { COMBO_UPSELL_TGID_TID_MAP, PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';

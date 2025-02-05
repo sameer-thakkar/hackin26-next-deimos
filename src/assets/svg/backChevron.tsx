@@ -10,14 +10,14 @@ export const BackChevronSvg = () => {
 			<path
 				d='M17.5 10L2.5 10'
 				stroke='white'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 			<path
 				d='M10 17.5L2.5 10L10 2.5'
 				stroke='white'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);

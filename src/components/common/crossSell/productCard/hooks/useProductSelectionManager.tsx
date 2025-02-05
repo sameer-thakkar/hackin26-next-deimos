@@ -20,11 +20,10 @@ import {
 	calculateAllowedGuestsNumber,
 	calculateClosestAvailableDate,
 	checkIsEmptyObject,
-	getCumulativeNumberOfGuests,
 	getCurrentCurrencyCode,
 	getFirstAvailablePaxType,
 } from 'Utils/crossSell/baseUtils';
-import { IPriceProfile, TPaxValidation } from 'Utils/crossSell/types';
+import type { IPriceProfile, TPaxValidation } from 'Utils/crossSell/types';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
 import { debounce } from 'Utils/gen';
 import {

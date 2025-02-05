@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { getFirstLocationFieldToOpen } from 'Components/common/airportTransfers/sharedTransfersSelectPage/searchUnit/utils';
 

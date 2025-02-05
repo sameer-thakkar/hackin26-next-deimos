@@ -16,8 +16,6 @@ import withCookies from 'HOC/withCookies';
 import Conditional from 'Components/common/conditional';
 import { InlineLoader } from 'Components/common/pageLoader/styles';
 
-import { PromoSvg } from 'Assets/svg/desktop/checkoutPage';
-
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import {

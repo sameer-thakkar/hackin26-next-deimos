@@ -2,8 +2,6 @@ import React from 'react';
 import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
-import { Severity } from 'coralogix-logger';
 /* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 

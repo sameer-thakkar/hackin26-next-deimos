@@ -17,7 +17,7 @@ import {
 import { trackEvent } from 'Utils/analytics';
 import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getListingPrice, getTour } from 'Utils/pricingUtils';
-import { ITour } from 'Utils/sharedAirportTransfer/types';
+import type { ITour } from 'Utils/sharedAirportTransfer/types';
 import { getPricing } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
@@ -28,7 +28,7 @@ import {
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { TClassCardProps } from './interface';
+import type { TClassCardProps } from './interface';
 import { Header, StyledContainer, VariantInfo } from './style';
 import { getTicketLabel } from './utils';
 

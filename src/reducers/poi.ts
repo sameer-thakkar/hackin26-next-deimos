@@ -1,5 +1,4 @@
-import {
-	POIActions,
+import type {
 	receiveBatchPOIInfoById,
 	receivePOIInfoByCollectionId,
 	receivePOIInfoById,
@@ -9,7 +8,8 @@ import {
 	requestPOIInfoById,
 	requestPOIInfoByTgId,
 } from 'Actions/poi';
-import { TPoi, TReduxState } from 'ReduxTypes/poi';
+import { POIActions } from 'Actions/poi';
+import type { TPoi, TReduxState } from 'ReduxTypes/poi';
 
 const initialState: TReduxState = {
 	byId: {},

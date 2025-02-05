@@ -5,20 +5,20 @@ export const Exclusion = (props: any) => (
 		xmlns='http://www.w3.org/2000/svg'
 		{...props}
 	>
-		<g clip-path='url(#clip0_9731_55440)'>
+		<g clipPath='url(#clip0_9731_55440)'>
 			<path
 				d='M18.0039 6L6.00391 18'
 				stroke='#D60404'
-				stroke-width='1.5'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='1.5'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 			<path
 				d='M6.00391 6L18.0039 18'
 				stroke='#D60404'
-				stroke-width='1.5'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='1.5'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</g>
 		<defs>

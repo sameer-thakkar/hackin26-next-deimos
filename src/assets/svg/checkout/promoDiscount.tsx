@@ -61,8 +61,8 @@ export const PromoDiscount = () => (
 				y2='-13.4048'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#ADE9CE' />
-				<stop offset='1' stop-color='white' stop-opacity='0' />
+				<stop stopColor='#ADE9CE' />
+				<stop offset='1' stopColor='white' stopOpacity='0' />
 			</linearGradient>
 			<linearGradient
 				id='paint1_linear_13743_7800'
@@ -83,7 +83,7 @@ export const PromoDiscount = () => (
 				y2='86.4738'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='white' />
+				<stop stopColor='white' />
 				<stop
 					offset='0.508771'
 					stopColor='white'

@@ -2,7 +2,6 @@ import React from 'react';
 import { connect } from 'react-redux';
 
 import { getLocalisedPrice } from 'Utils/currencyUtils';
-import { formatPrice } from 'Utils/gen';
 import { getCurrenciesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 
 type PriceElementsProps = {

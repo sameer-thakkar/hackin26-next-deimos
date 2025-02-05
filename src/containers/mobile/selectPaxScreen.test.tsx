@@ -1,5 +1,3 @@
-import { waitFor } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { renderWithEnv } from 'Tests/helper';
 
 import { getSelectedInventory } from 'Utils/bookingUtils';

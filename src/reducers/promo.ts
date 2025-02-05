@@ -1,6 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 
-import { PROMOTION_TYPES } from 'Constants/constants';
+import type { PROMOTION_TYPES } from 'Constants/constants';
 
 export type TPromotionKeys = keyof typeof PROMOTION_TYPES;
 export type TPromotionTypes = (typeof PROMOTION_TYPES)[TPromotionKeys];

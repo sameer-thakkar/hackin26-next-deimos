@@ -1,7 +1,7 @@
 import React from 'react';
 
 import Conditional from 'Components/common/conditional';
-import { SlideOutAndDeleteWrapperProps } from 'Components/common/slideOutAndDeleteWrapper/interface';
+import type { SlideOutAndDeleteWrapperProps } from 'Components/common/slideOutAndDeleteWrapper/interface';
 import { DummyComponent } from 'Components/common/slideOutAndDeleteWrapper/styles';
 
 const SlideOutAndDeleteWrapper = ({

@@ -2,7 +2,7 @@ import { useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { ReservationSeatmap } from 'Containers/common/reservationSeatmap';
-import { TReservationModalProps } from 'Containers/desktop/lofiReservationConfirmationModal/interface';
+import type { TReservationModalProps } from 'Containers/desktop/lofiReservationConfirmationModal/interface';
 import {
 	BackgroundOverlay,
 	BookingDetail,

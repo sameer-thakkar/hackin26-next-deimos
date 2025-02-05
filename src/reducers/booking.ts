@@ -13,7 +13,6 @@ import {
 } from 'Utils/bookingUtils';
 import type { ICartSelectionItemDetails } from 'Utils/crossSell/types';
 import { customMergeDeep } from 'Utils/gen';
-import { getAllBookingsFromStore } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getInventoriesForTuple,

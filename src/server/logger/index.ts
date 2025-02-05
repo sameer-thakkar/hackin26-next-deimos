@@ -1,4 +1,4 @@
-import { LOG_LEVELS } from 'Constants/constants';
+import type { LOG_LEVELS } from 'Constants/constants';
 
 interface ILogData {
 	level?: keyof typeof LOG_LEVELS;

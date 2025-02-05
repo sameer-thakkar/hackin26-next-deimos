@@ -10,7 +10,7 @@ export const TipsNotch = (props: React.SVGProps<SVGSVGElement>) => {
 			xmlns='http://www.w3.org/2000/svg'
 			{...props}
 		>
-			<g clip-path='url(#clip0_12093_43995)'>
+			<g clipPath='url(#clip0_12093_43995)'>
 				<g filter='url(#filter0_dd_12093_43995)'>
 					<path
 						d='M6.8747 20.5392L0 0H65L58.3027 20.4859C57.2274 23.7751 54.1592 26 50.6987 26H14.461C11.0212 26 7.9665 23.8011 6.8747 20.5392Z'
@@ -26,9 +26,9 @@ export const TipsNotch = (props: React.SVGProps<SVGSVGElement>) => {
 					width='81'
 					height='42'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'
@@ -104,9 +104,9 @@ export function LightningIcon(props: React.SVGProps<SVGSVGElement>) {
 					width='20'
 					height='21.3334'
 					filterUnits='userSpaceOnUse'
-					color-interpolation-filters='sRGB'
+					colorInterpolationFilters='sRGB'
 				>
-					<feFlood flood-opacity='0' result='BackgroundImageFix' />
+					<feFlood floodOpacity='0' result='BackgroundImageFix' />
 					<feColorMatrix
 						in='SourceAlpha'
 						type='matrix'

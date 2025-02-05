@@ -1,4 +1,4 @@
-import { Booking } from 'src/types/booking';
+import type { Booking } from 'src/types/booking';
 
 /**
  * Merges the userFields arrays from the given `bookings` object into a single array of userFields (booking.userFields),

@@ -1,10 +1,5 @@
-import React, {
-	ForwardedRef,
-	forwardRef,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { ForwardedRef } from 'react';
+import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
 import Conditional from 'Components/common/conditional';
@@ -21,7 +16,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import { StyledHighlightContentBody, StyledHighlightMwebCard } from './styles';
-import { THighlightContentBody, THighlightProps } from './types';
+import type { THighlightContentBody, THighlightProps } from './types';
 
 const HighlightContentBodyWithRef = (
 	props: THighlightContentBody,

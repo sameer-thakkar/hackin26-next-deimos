@@ -9,7 +9,6 @@ import { SwipesheetLevelBooster } from 'Components/common/scarcityBoosters/Swipe
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import {
-	doesCurrentTimeslotHaveLikelyToSellOutBooster,
 	doesCurrentTimeslotHaveTicketsRemainingBooster,
 	returnScarcityBoostersConfig,
 	shouldTriggerScarcityBoosterExperiment,

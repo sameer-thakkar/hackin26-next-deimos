@@ -7,7 +7,6 @@ import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
-import RenderOneOf from 'Components/common/renderOneOf';
 
 import { getAboutSectionPoiInfo } from 'Utils/collectionsUtils';
 import { isBlogSupportedLang } from 'Utils/gen';

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import { LanguageVariantSwipeSheetProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
+import type { LanguageVariantSwipeSheetProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
 import { VariantListWrapper } from 'Components/mobile/languageVariantCardsSwipesheet/styles';
 import { VariantCard } from 'Components/mobile/languageVariantCardsSwipesheet/variantCards';
 

@@ -1,10 +1,8 @@
-import { Dispatch, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 
-import type { TBlogPostType } from 'Components/common/blogsSection/interface';
+import type { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
-
-import { FILTER_VIEW_PAGE_TYPE } from 'Constants/constants';
+import type { FILTER_VIEW_PAGE_TYPE } from 'Constants/constants';
 
 export type TCategoryPageProps = {
 	cityCode: string;

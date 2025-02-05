@@ -1,4 +1,5 @@
-import React, { MutableRefObject, useEffect, useRef, useState } from 'react';
+import type { MutableRefObject } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
@@ -52,7 +53,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { TProps, TReduxStateProps } from './interface';
+import type { TProps, TReduxStateProps } from './interface';
 import {
 	BackIcon,
 	SearchBoxWrapper,

@@ -31,7 +31,7 @@ import {
 import { PickupDropoffLocationField } from '../pickupDropoffLocationField';
 import { RoundTripValidityBanner } from '../roundTripValidityBanner';
 
-import { TSearchUnitProps } from './interface';
+import type { TSearchUnitProps } from './interface';
 import {
 	BorderedContainer,
 	FlexContainer,

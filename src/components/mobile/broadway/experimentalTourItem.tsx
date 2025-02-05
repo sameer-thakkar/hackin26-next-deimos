@@ -1,4 +1,5 @@
-import React, { RefObject, useCallback, useEffect, useRef } from 'react';
+import type { RefObject } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

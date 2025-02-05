@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
 
 import Conditional from 'Components/common/conditional';
-import { TProductDescriptor } from 'Components/common/descriptors/interface';
+import type { TProductDescriptor } from 'Components/common/descriptors/interface';
 import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 

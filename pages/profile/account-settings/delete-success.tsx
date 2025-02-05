@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
-import { SystemStyleObject } from '@headout/pixie/types';
 
 import { strings } from 'Constants/strings';
 

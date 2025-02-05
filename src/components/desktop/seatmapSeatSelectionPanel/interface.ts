@@ -1,4 +1,4 @@
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 
 export type seatmapSeatSelectionPanelProps = {
 	tgid?: string;

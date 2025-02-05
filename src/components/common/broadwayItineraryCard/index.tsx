@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 
 import { COLORS } from '@headout/fresh-aer';
 
-import { BroadwayItineraryCardProps } from 'Components/common/broadwayItineraryCard/interface';
+import type { BroadwayItineraryCardProps } from 'Components/common/broadwayItineraryCard/interface';
 import {
 	DashedBorder,
 	DisclaimerBoxDetail,

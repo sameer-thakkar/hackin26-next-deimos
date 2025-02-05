@@ -8,7 +8,7 @@ import {
 	useState,
 } from 'react';
 import { connect, useDispatch } from 'react-redux';
-import Router, { withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';

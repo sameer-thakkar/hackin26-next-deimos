@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
-import dayjs, { Dayjs } from 'dayjs';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 import customParseFormat from 'dayjs/plugin/customParseFormat';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -13,10 +15,7 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { CalendarIcon, ClockIcon } from 'Assets/svg/airportTransfers/search';
 
-import {
-	getMobileOrdinatedDate,
-	pushStateToQuery as pushStateToRouteQuery,
-} from 'Utils/airportTransfers';
+import { pushStateToQuery as pushStateToRouteQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 
 import {
@@ -26,8 +25,8 @@ import {
 	setPickupDate,
 	setPickupTime,
 } from 'Actions/airportTransferSearch';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import { setBookingDate } from 'Actions/booking';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
 	MWEB_BOTTOM_SHEET_HEIGHT_VIEWPORT_UNITS,

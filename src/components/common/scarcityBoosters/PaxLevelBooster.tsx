@@ -1,15 +1,8 @@
 import { css } from '@headout/pixie/css';
 
-import {
-	LikelyToSellOutIcon,
-	TicketsLeftIcon,
-} from 'Assets/svg/scarcityBoosters';
+import { TicketsLeftIcon } from 'Assets/svg/scarcityBoosters';
 
 import { strings } from 'Constants/strings';
-
-import Conditional from '../conditional';
-
-import { BoosterType } from './interface';
 
 const wrapperStyles = css({
 	display: 'flex',

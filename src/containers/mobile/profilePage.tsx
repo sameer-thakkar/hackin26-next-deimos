@@ -48,7 +48,6 @@ import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import {
-	COOKIE,
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
 	PROFILE_PAGE_TAB,

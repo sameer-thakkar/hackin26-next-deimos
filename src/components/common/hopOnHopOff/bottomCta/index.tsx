@@ -1,6 +1,6 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
-import Router, { useRouter } from 'next/router';
+import { useRouter } from 'next/router';
 
 import Button from '@headout/aer/src/atoms/Button';
 
@@ -199,10 +199,10 @@ const AnimatedArrow = () => {
 					fill='none'
 					xmlns='http://www.w3.org/2000/svg'
 				>
-					<g clip-path='url(#clip0_12942_15055)'>
+					<g clipPath='url(#clip0_12942_15055)'>
 						<path
-							fill-rule='evenodd'
-							clip-rule='evenodd'
+							fillRule='evenodd'
+							clipRule='evenodd'
 							d='M10.7804 6.78032C10.4875 7.07322 10.0126 7.07322 9.71972 6.78032L5.50005 2.56066L1.28039 6.78032C0.987498 7.07322 0.512624 7.07322 0.219731 6.78032C-0.0731623 6.48743 -0.0731623 6.01256 0.219731 5.71966L4.96972 0.96967C5.26262 0.676777 5.73749 0.676777 6.03038 0.96967L10.7804 5.71966C11.0733 6.01256 11.0733 6.48743 10.7804 6.78032Z'
 							fill='white'
 						/>
@@ -222,10 +222,10 @@ const AnimatedArrow = () => {
 					fill='none'
 					xmlns='http://www.w3.org/2000/svg'
 				>
-					<g clip-path='url(#clip0_12942_15055)'>
+					<g clipPath='url(#clip0_12942_15055)'>
 						<path
-							fill-rule='evenodd'
-							clip-rule='evenodd'
+							fillRule='evenodd'
+							clipRule='evenodd'
 							d='M10.7804 6.78032C10.4875 7.07322 10.0126 7.07322 9.71972 6.78032L5.50005 2.56066L1.28039 6.78032C0.987498 7.07322 0.512624 7.07322 0.219731 6.78032C-0.0731623 6.48743 -0.0731623 6.01256 0.219731 5.71966L4.96972 0.96967C5.26262 0.676777 5.73749 0.676777 6.03038 0.96967L10.7804 5.71966C11.0733 6.01256 11.0733 6.48743 10.7804 6.78032Z'
 							fill='white'
 						/>

@@ -20,9 +20,9 @@ const GreenCircleCheckMark = () => {
 			<path
 				d='M9.61806 5.69995L6.44314 9.16349L5 7.58916'
 				stroke='white'
-				stroke-width='0.875'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='0.875'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);

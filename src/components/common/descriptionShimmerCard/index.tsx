@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
-import { TTopReasonsObj } from 'Containers/common/whyVisitSection';
+import type { TTopReasonsObj } from 'Containers/common/whyVisitSection';
 
-import { ChevronRightSvgNew } from 'Assets/svg/feedPage';
 import { PlusIconSvg } from 'Assets/svg/productPage';
 import { StarGlow } from 'Assets/svg/star';
 

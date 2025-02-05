@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import {
+import type {
 	CategoriesStoreType,
 	TStarredCategoryOrSubCategory,
 } from 'ReduxTypes/categories';

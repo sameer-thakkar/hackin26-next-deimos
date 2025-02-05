@@ -11,7 +11,6 @@ import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
 import usePriorityFilter from 'Hooks/usePriorityFilter';
-import { shouldTriggerScarcityBoosterExperiment } from 'Hooks/useScarcityBoosters';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
 import {
 	determineLanguageFilter,
@@ -74,7 +73,6 @@ import {
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
 	getHost,
-	getInventoryMapByTourDate,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,

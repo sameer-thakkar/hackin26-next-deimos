@@ -1,4 +1,3 @@
-import { useMemo, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';

@@ -1,13 +1,12 @@
 import React, { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
-import { Metadata } from 'libphonenumber-js/mobile';
 
 import DesktopError from 'Containers/desktop/error';
 import DesktopNotFound from 'Containers/desktop/notFound';
 import MobileError from 'Containers/mobile/error';
 import MobileNotFound from 'Containers/mobile/notFound';
 
-import { sendCoralogixLog, sendException } from 'Utils/coralogix/log';
+import { sendException } from 'Utils/coralogix/log';
 import { isProductionEnvironment } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';

@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react';
 import { useDispatch } from 'react-redux';
 import { useQuery } from '@tanstack/react-query';
-import { CartItem, CartResponse } from 'src/types/cart';
+import type { CartItem, CartResponse } from 'src/types/cart';
 
 import { trackEvent } from 'Utils/analytics';
 import { ENDPOINTS } from 'Utils/apiEndpoints';

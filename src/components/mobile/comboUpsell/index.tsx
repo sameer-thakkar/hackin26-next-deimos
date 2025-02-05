@@ -42,7 +42,7 @@ import { strings } from 'Constants/strings';
 
 import ComboScreenLoadingSkeleton from './comboScreenSkeleton';
 import UpsellBottomBar from './comboUpsellbottomBar';
-import { MComboUpsell } from './interfaces';
+import type { MComboUpsell } from './interfaces';
 import ProductScreenBottomDrawer from './productDrawer';
 import {
 	UpsellHeadingContainer,

@@ -1,9 +1,9 @@
-import { Dispatch, useEffect, useState } from 'react';
+import type { Dispatch } from 'react';
+import { useEffect, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { strings } from '@headout/aqua';
 
 import Conditional from 'Components/common/conditional';
@@ -15,13 +15,13 @@ import { PAXIcon } from 'Assets/svg/airportTransfers/search';
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
 import {
 	searchFormNextStep,
 	searchFormPrevStep,
 	setCurrentFormStep,
-	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
-import {
+import type {
 	TAirportTransfersSearchFormState,
 	TSearchFormStep,
 } from 'Reducers/airportTransfersBookingDataStore';
@@ -35,8 +35,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { BottomSheetNavigation } from '../bottomSheetNavigation';
 import { Field } from '../field';

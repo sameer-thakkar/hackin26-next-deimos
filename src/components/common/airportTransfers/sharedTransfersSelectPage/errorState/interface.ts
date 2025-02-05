@@ -1,8 +1,8 @@
-import { Dispatch, RefObject, SetStateAction } from 'react';
+import type { Dispatch, RefObject, SetStateAction } from 'react';
 
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
-import { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
+import type { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 export type TNoResultsErrorStateProps = {
 	setSelectionState: Dispatch<SetStateAction<TPropertiesSelectionState>>;

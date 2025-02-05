@@ -42,7 +42,6 @@ import { setBookingPeople } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { AVAILABILITY_TYPE, PROFILE_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

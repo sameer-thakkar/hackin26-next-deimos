@@ -1,5 +1,3 @@
-import { evaluateReviewStoreKey } from 'Utils/reviewUtils';
-
 import { ActionTypes } from 'Actions/actions';
 import type { TResponse } from 'ReduxTypes/travelerMedia';
 

@@ -8,13 +8,11 @@ import {
 	getCartExperimentName,
 	getCartExperimentVariant,
 } from 'Utils/crossSell/baseUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { debounce } from 'Utils/gen';
 import { getBookingTgids } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { COOKIE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 enum EVENT_NAMES {
 	EXPERIMENT_VIEWED = 'Experiment Viewed',

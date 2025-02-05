@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { TransformWrapper } from 'react-zoom-pan-pinch';
 import DOMPurify from 'dompurify';
 
-import {
+import type {
 	getterProps,
 	ReservationSeatmapProps,
 } from 'Containers/common/reservationSeatmap/interface';

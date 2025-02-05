@@ -19,7 +19,6 @@ import {
 	getCitiesMap,
 	getHost,
 	getProduct,
-	getTravelerMedia,
 	getUser,
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
@@ -33,7 +32,7 @@ import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
-import { BOOKING_FLOW_STAGE, PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 
 type ReviewsPageElementsProps = {
 	citiesMap?: any;

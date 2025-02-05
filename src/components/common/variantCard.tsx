@@ -33,7 +33,6 @@ import {
 	getPricing,
 	getProduct,
 	getSandboxID,
-	getSelectedDate,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';

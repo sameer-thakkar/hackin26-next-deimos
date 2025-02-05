@@ -1,7 +1,7 @@
 import React from 'react';
 
 import UpsellProductCardWrapper from './cardWrapper';
-import { MComboUpsell } from './interfaces';
+import type { MComboUpsell } from './interfaces';
 import { UpsellExperienceCardList } from './styles';
 
 interface IUpsellProductListWrapper {

@@ -18,7 +18,7 @@ import {
 	getSharedRemainingAvailability,
 } from 'Utils/pricingUtils';
 
-import { AVAILABILITY_TYPE, PAGE_TYPE } from 'Constants/constants';
+import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import Conditional from '../common/conditional';

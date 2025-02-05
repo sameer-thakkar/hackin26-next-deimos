@@ -1,4 +1,4 @@
-import { css, sva } from '@headout/pixie/css';
+import { sva } from '@headout/pixie/css';
 
 export const fullPageSlideIn = sva({
 	slots: ['container', 'navbar', 'backButton', 'video', 'collectionCarousel'],

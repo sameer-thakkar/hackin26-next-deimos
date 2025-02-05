@@ -8,7 +8,7 @@ import { getBaseUrl } from 'Utils/urlUtils';
 
 import 'plyr/dist/plyr.css';
 
-import { IYoutubeVideoProps } from './interface';
+import type { IYoutubeVideoProps } from './interface';
 import { StyledContainer, StyledVideoContainer } from './style';
 
 const YoutubeVideo = ({

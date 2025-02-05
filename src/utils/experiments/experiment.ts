@@ -1,13 +1,9 @@
-import Cookies from 'js-cookie';
-
 import {
 	isBitSet,
 	numberOfSetBits as numberOfSetBitsfromIntegerUtils,
 } from 'Utils/integerUtils';
-import { getQueryObject } from 'Utils/urlUtils';
 
-import { COOKIE, HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
+import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 
 import { hashCode } from '../gen';
 

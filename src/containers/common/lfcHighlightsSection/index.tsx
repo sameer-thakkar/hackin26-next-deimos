@@ -25,7 +25,7 @@ import { strings } from 'Constants/strings';
 import { DrawerWrapper } from './highlightCard/styles';
 import { HighlightCard, HighlightContentBody } from './highlightCard';
 import { StyledContainer } from './styles';
-import { THighlightObj, TProps } from './types';
+import type { THighlightObj, TProps } from './types';
 
 const MwebCarousel = dynamic(() => import('./mwebCarousel'));
 const ExpandableCarousel = dynamic(

@@ -1,4 +1,4 @@
-import { TItineraryMap } from '../routeMap/types';
+import type { TItineraryMap } from '../routeMap/types';
 
 export type TItinerary = {
 	active: boolean;

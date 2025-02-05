@@ -15,7 +15,6 @@ import {
 import { CalendarIcon } from 'Assets/svg/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
-import { getPriceTagFromCalendarInv } from 'Utils/calendarUtils';
 import {
 	getSelectedDate,
 	setBookingDate,

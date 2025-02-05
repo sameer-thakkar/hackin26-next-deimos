@@ -1,4 +1,5 @@
-import React, { forwardRef, MouseEvent, ReactElement, useRef } from 'react';
+import type { MouseEvent, ReactElement } from 'react';
+import React, { forwardRef, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

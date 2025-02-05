@@ -119,7 +119,7 @@ import {
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

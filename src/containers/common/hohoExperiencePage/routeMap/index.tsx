@@ -6,9 +6,6 @@ import type {
 	TOnZoomTrackEvent,
 } from 'Containers/common/Itinerary/Map/interface';
 
-import { BoardingPoints } from 'Assets/svg/BoardingPoints';
-import { Landmarks } from 'Assets/svg/landmarks';
-
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';

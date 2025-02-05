@@ -13,7 +13,7 @@ import colors from 'Static/typography/colors';
 
 import { PriceSection, SavingTag } from '../../styles';
 
-import { PriceProps } from './types';
+import type { PriceProps } from './types';
 
 export const Price = ({
 	currenciesMap,

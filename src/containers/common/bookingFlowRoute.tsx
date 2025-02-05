@@ -5,12 +5,11 @@ import Router, { withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader, HoBrandAnimation } from 'Components/common/brandLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
 import {
-	returnScarcityBoostersConfig,
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
@@ -20,11 +19,7 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import {
-	isDVTBookingFlow,
-	isGuidedTourExperiment,
-	isPropertySelectionFlow,
-} from 'Utils/bookingUtils';
+import { isDVTBookingFlow, isPropertySelectionFlow } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';

@@ -6,7 +6,7 @@ import {
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from 'Utils/productUtils';
 
-import { TReview } from 'ReduxTypes/review';
+import type { TReview } from 'ReduxTypes/review';
 
 /** ORIGINAL AUTHOR: Debanwita Mahato
  *

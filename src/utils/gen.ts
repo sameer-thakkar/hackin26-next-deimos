@@ -14,7 +14,7 @@ import {
 	STORE_JS_VERSION,
 	UNIT_ABBREVIATIONS,
 } from 'Constants/constants';
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
 import { getLocalisedPrice, isValidPrice } from './currencyUtils';

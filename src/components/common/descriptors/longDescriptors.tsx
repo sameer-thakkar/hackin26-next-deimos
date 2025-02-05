@@ -46,7 +46,6 @@ import MobileTicket from 'Assets/svg/descriptors/mobileTicket';
 import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
 import Transfers from 'Assets/svg/descriptors/transfers';
 
-import useABTesting from 'Hooks/useABTesting';
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import {
@@ -59,7 +58,7 @@ import { getDeviceType, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

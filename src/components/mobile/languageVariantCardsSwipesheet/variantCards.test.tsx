@@ -1,5 +1,4 @@
 import { screen } from '@testing-library/react';
-import { debug } from 'jest-preview';
 import { renderWithEnv } from 'Tests/helper';
 
 import {
@@ -10,7 +9,6 @@ import {
 } from 'Constants/mocks/tourFilterState';
 
 import type { VariantCardProps } from './interface';
-import { Tour } from './interface';
 import { VariantCard } from './variantCards';
 
 describe('language list item', () => {

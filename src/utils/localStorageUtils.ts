@@ -15,7 +15,6 @@ import {
 	TIME,
 } from 'Constants/constants';
 
-import { getCookie } from './cookieUtils';
 import { getNakedDomain } from './urlUtils';
 
 export const isEnabled = () => {

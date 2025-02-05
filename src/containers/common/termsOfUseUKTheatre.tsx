@@ -5,11 +5,8 @@ import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
-import {
-	StyledTermsList,
-	StyledTermsSectionTitle,
-	TermsOfUseElementsProps,
-} from './termsOfUsePage';
+import type { TermsOfUseElementsProps } from './termsOfUsePage';
+import { StyledTermsList, StyledTermsSectionTitle } from './termsOfUsePage';
 
 const TermsOfUseElements = (props: TermsOfUseElementsProps) => {
 	useEffect(() => {

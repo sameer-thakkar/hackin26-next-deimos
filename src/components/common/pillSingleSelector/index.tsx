@@ -4,7 +4,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { CrossSvg } from 'Assets/svg/crossIcon';
 
 import { Container, Icon } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 const PillSingleSelector = ({
 	text,

@@ -2,7 +2,7 @@ import { MiniMap } from 'react-zoom-pan-pinch';
 
 import { COLORS } from '@headout/fresh-aer';
 
-import { ZoomControlPanelComponentProps } from 'Containers/common/reservationSeatmap/interface';
+import type { ZoomControlPanelComponentProps } from 'Containers/common/reservationSeatmap/interface';
 import { ZoomControlPanel } from 'Containers/common/reservationSeatmap/style';
 
 import { ZoomIn, ZoomOut } from 'Assets/svg/selectScreen';

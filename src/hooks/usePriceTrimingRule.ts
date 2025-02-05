@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 
 import { getPricingTrimRule, TRIM_RULES } from 'Utils/currencyUtils';
 
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 
 const usePricingTrimingRule = (
 	inventoryListsMap: Map<String, any>,

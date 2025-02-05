@@ -1,6 +1,6 @@
-import { RefObject } from 'react';
+import type { RefObject } from 'react';
 
-import { CollectionVideo } from 'Containers/mobile/collectionsPage';
+import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
 
 export type Props = {
 	id: string | number;

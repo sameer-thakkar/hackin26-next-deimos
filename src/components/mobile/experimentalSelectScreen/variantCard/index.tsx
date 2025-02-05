@@ -1,4 +1,5 @@
-import { FC, useCallback, useEffect, useState } from 'react';
+import type { FC } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import Button from '@headout/aer/src/atoms/Button';
 import { strings } from '@headout/aqua';

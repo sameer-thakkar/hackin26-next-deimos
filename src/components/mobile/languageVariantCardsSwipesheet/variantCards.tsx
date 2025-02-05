@@ -8,7 +8,7 @@ import { COLORS } from '@headout/fresh-aer';
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
-import { VariantCardProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
+import type { VariantCardProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
 import {
 	ReadMoreSection,
 	VariantBody,

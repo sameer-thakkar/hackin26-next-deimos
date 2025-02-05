@@ -95,8 +95,8 @@ export const StarGlow = (props: React.SVGProps<SVGSVGElement>) => (
 				y2='25.0995'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#8000FF' />
-				<stop offset='1' stop-color='#BE7DFF' />
+				<stop stopColor='#8000FF' />
+				<stop offset='1' stopColor='#BE7DFF' />
 			</linearGradient>
 		</defs>
 	</svg>

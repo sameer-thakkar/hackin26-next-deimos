@@ -193,9 +193,9 @@ export const ChevronRight = () => {
 			<path
 				d='M3.5 11L8.5 6L3.5 1'
 				stroke='#444444'
-				stroke-width='1.2'
-				stroke-linecap='round'
-				stroke-linejoin='round'
+				strokeWidth='1.2'
+				strokeLinecap='round'
+				strokeLinejoin='round'
 			/>
 		</svg>
 	);

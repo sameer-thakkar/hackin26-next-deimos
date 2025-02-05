@@ -1,4 +1,5 @@
-import { ReactChild, useRef, useState } from 'react';
+import type { ReactChild } from 'react';
+import { useRef, useState } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 

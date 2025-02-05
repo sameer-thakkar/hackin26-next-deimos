@@ -4,7 +4,7 @@ import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { seatmapSeatDetailsBottomBarProps } from 'Components/mobile/seatmapSeatDetailsBottomBar/interface';
+import type { seatmapSeatDetailsBottomBarProps } from 'Components/mobile/seatmapSeatDetailsBottomBar/interface';
 import {
 	BottomBarDetails,
 	NextButtonWrapper,

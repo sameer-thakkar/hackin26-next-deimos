@@ -9,10 +9,10 @@ import FormElement from '@headout/aer/src/molecules/FormElement';
 import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
 import { UserFieldsLayout as PaymentFieldLayout } from 'Containers/mobile/customFields.style';
 
+import type { CheckoutProps } from 'Components/common/paymentFields/interface';
 import {
 	CHECKOUT_ANALYTICS_FIELD_NAME,
 	CheckoutFieldType,
-	CheckoutProps,
 } from 'Components/common/paymentFields/interface';
 import {
 	customCheckoutStyles,

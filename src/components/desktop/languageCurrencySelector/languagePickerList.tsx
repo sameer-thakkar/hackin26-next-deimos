@@ -13,7 +13,7 @@ import { getApiString } from 'Utils/urlUtils';
 
 import { changeLanguage } from 'Actions/language';
 
-import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
+import { LANGUAGE_SORT_ORDER } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 import { BLOCKED_QUERY_PARAMS } from 'Constants/url';
 

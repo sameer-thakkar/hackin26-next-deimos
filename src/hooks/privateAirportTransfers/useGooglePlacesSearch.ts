@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import usePlacesAutoComplete, { getGeocode } from 'use-places-autocomplete';
 

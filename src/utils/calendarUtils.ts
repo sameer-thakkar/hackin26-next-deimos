@@ -1,6 +1,6 @@
 import { getCalendarInventories } from 'Utils/stateUtils';
 
-import { ICurrency } from 'Constants/currency';
+import type { ICurrency } from 'Constants/currency';
 
 export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
 	if (!inventory) return null;

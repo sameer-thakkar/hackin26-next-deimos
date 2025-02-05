@@ -4,10 +4,11 @@ import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import LateralCarousel, {
+import type {
 	LateralCarouselOnSlideChanged,
 	LateralCarouselRef,
 } from 'Components/common/lateralCarousel';
+import LateralCarousel from 'Components/common/lateralCarousel';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { getCityUrl } from 'Utils/cityUtils';

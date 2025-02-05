@@ -1,4 +1,4 @@
-import { ReactChild, ReactElement } from 'react';
+import type { ReactChild, ReactElement } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 

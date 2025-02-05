@@ -54,7 +54,7 @@ import { strings } from 'Constants/strings';
 
 import BreakupDrawer from './breakupDrawer';
 import UpsellBottomBar from './comboUpsellbottomBar';
-import { MComboUpsell } from './interfaces';
+import type { MComboUpsell } from './interfaces';
 import PaxSelectionBottomDrawer from './paxSelectionDrawer';
 import UpsellProductCard from './productCard';
 import TimeSelectionBottomDrawer from './timeSelectionDrawer';

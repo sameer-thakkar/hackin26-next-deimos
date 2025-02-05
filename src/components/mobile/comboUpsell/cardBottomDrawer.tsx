@@ -1,4 +1,5 @@
-import React, { FC } from 'react';
+import type { FC } from 'react';
+import React from 'react';
 import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
@@ -25,7 +26,8 @@ import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import BottomDrawerSkeleton from './cardBottomDrawerSkeleton';
-import SelectionSection, { ISelectionSection } from './cardSelectionSection';
+import type { ISelectionSection } from './cardSelectionSection';
+import SelectionSection from './cardSelectionSection';
 import FlexiTourTimeDetails from './flexiTourTimeDetails';
 import { CardBottomDrawerStyled } from './styles';
 

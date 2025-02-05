@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import Conditional from 'Components/common/conditional';
 import TopReasonCard from 'Components/common/descriptionShimmerCard';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import { CarouselRefActions } from 'Components/common/lateralCarousel';
+import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import RenderOneOf from 'Components/common/renderOneOf';
 

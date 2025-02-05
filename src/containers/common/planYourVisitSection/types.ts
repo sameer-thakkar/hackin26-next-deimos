@@ -2,12 +2,12 @@ import type {
 	TPoiLocation,
 	TTransportationOption,
 } from 'Components/common/poiMap/types';
-import {
+import type {
 	TAmenities,
 	TEntrances,
 	TRestrictions,
 } from 'Components/common/poiTabPanels/types';
-import { TOperatingHoursSchedule } from 'Components/desktop/operatingHoursTable/type';
+import type { TOperatingHoursSchedule } from 'Components/desktop/operatingHoursTable/type';
 
 export type TPlanYourVisitSectionProps = {
 	transportationOptions: TTransportationOption[];

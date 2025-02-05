@@ -2,7 +2,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import EmptyMarker from 'Assets/svg/emptyMarkerIcon';
 
-import { TNumberedMarkerIcon } from './interface';
+import type { TNumberedMarkerIcon } from './interface';
 import { IconWrapper, MarkerText } from './styles';
 
 const NumberedMarkerIcon = ({

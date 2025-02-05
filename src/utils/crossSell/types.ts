@@ -1,4 +1,4 @@
-import { PROFILE_TYPE } from 'Constants/constants';
+import type { PROFILE_TYPE } from 'Constants/constants';
 
 export module MCrossSellRecommendations {
 	export interface ICrossSellRecommendations {

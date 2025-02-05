@@ -1,4 +1,4 @@
-import { TAttractionsList } from './types';
+import type { TAttractionsList } from './types';
 
 export const extractAttractionsData = ({
 	routeSectionsData,

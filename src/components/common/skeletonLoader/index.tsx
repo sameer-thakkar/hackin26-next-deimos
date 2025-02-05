@@ -1,4 +1,4 @@
-import { SkeletonLoaderType } from 'Components/common/skeletonLoader/inteface';
+import type { SkeletonLoaderType } from 'Components/common/skeletonLoader/inteface';
 import { SkeletonLoaderWrapper } from 'Components/common/skeletonLoader/style';
 
 const SkeletonLoader = ({

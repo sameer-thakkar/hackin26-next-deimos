@@ -17,7 +17,7 @@ import HeartEnvelope from 'Assets/svg/heartEnvelope';
 
 import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
-import { getCurrentCity, getUser } from 'Utils/stateUtils';
+import { getUser } from 'Utils/stateUtils';
 
 import { CITY_PAGE } from 'Constants/analytics';
 import { CITY_BLOGS_DATA } from 'Constants/constants';

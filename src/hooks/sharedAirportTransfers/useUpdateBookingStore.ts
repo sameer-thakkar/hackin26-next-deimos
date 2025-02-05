@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch } from 'react-redux';
 
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import { getVariantId } from 'Utils/bookingFlowUtils';
 import {

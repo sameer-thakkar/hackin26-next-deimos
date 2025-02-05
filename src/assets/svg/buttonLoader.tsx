@@ -8,7 +8,7 @@ const ButtonLoader = () => {
 			x='0px'
 			y='0px'
 			viewBox='0 0 65 100'
-			enable-background='new 0 0 0 0'
+			enableBackground='new 0 0 0 0'
 			xmlSpace='preserve'
 			style={{
 				width: '100%',

@@ -1,4 +1,4 @@
-import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 export type TSectionTabsCarouselProps = {
 	isOnCollectionsPage?: boolean;

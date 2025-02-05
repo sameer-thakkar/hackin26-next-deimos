@@ -5,7 +5,7 @@ import { Button } from '@headout/eevee';
 
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
-import { seatmapSeatSelectionPanelProps } from 'Components/desktop/seatmapSeatSelectionPanel/interface';
+import type { seatmapSeatSelectionPanelProps } from 'Components/desktop/seatmapSeatSelectionPanel/interface';
 import {
 	BottomBar,
 	PanelWrapper,

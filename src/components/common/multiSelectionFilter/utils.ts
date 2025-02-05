@@ -1,8 +1,8 @@
-import { ParsedQuery } from 'query-string';
+import type { ParsedQuery } from 'query-string';
 
 import { replacePageQuery } from 'Utils/urlUtils';
 
-import { TMultiSelectionFilterOptionItem } from './interface';
+import type { TMultiSelectionFilterOptionItem } from './interface';
 
 export const updateOptionInUrlParams = (
 	option: TMultiSelectionFilterOptionItem,

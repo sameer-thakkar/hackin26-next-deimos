@@ -1,10 +1,10 @@
 import PlatformUtils from 'Utils/platformUtils';
 
-import {
-	PRODUCT_CARD_ACTION_TYPES,
+import type {
 	setActiveProductCard,
 	updateActiveProductCardQueue,
 } from 'Actions/productCard';
+import { PRODUCT_CARD_ACTION_TYPES } from 'Actions/productCard';
 
 export type State = {
 	activeProductCard: string | null;

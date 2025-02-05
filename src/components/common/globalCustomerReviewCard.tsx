@@ -7,7 +7,6 @@ import { COLORS } from '@headout/fresh-aer';
 
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
-import { getBaseHost } from 'Utils/urlUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';

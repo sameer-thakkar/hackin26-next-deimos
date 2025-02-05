@@ -12,13 +12,13 @@ import {
 	SwapIcon,
 } from 'Assets/svg/airportTransfers/search';
 
-import { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
+import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { trackEvent } from 'Utils/analytics';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 
 import { AirportSearchPicker } from './airportSearchPicker';
-import { TLocationPickerProps } from './interface';
+import type { TLocationPickerProps } from './interface';
 import { LocationSearch } from './locationSearch';
 
 export const LocationPicker = ({

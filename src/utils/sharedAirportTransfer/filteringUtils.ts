@@ -1,11 +1,11 @@
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
 import {
 	DIRECTION_OPTIONS,
 	TOUR_PROPERTY_TYPE,
 } from 'Constants/sharedAirportTransfers';
 
-import { TTourIdPropertiesMap } from './types';
+import type { TTourIdPropertiesMap } from './types';
 
 /**
  * Matches the `TO_FROM_AIRPORT` tour direction property with `FROM_AIRPORT` or `TO_AIRPORT` selection state.

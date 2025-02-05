@@ -1,4 +1,4 @@
-import { ILayoutValue } from 'Components/common/image/interface';
+import type { ILayoutValue } from 'Components/common/image/interface';
 
 export interface ILogoSection {
 	clickUrl?: string;

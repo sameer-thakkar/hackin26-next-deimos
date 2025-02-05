@@ -1,12 +1,13 @@
 import Router from 'next/router';
-import dayjs, { Dayjs } from 'dayjs';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { getPostRequest } from '../fetchUtils';
 import { getBaseHost } from '../urlUtils';
 
-import { TAirportTransfersFetchQuotesResponse } from './types';
+import type { TAirportTransfersFetchQuotesResponse } from './types';
 
 export function generateDaysInMonth(currentMonth: Dayjs) {
 	const daysInMonth = currentMonth.daysInMonth();

@@ -5,7 +5,7 @@ import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
-import { dateTimeDetailsProps } from 'Components/common/seatmapSelectPage/dateTimeDetails/interface';
+import type { dateTimeDetailsProps } from 'Components/common/seatmapSelectPage/dateTimeDetails/interface';
 import { DateTimeWrapper } from 'Components/common/seatmapSelectPage/dateTimeDetails/styles';
 import SeatmapDateTimeSelectionDrawer from 'Components/mobile/seatmapDateTimeSelectionDrawer';
 

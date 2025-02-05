@@ -6,7 +6,7 @@ import { strings } from 'Constants/strings';
 
 import { Selection, SelectionText } from '../../styles';
 
-import { SelectionItemProps } from './types';
+import type { SelectionItemProps } from './types';
 
 export const SelectionItem: React.FC<SelectionItemProps> = ({
 	text,

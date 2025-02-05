@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import { CollectionListStoreType } from 'ReduxTypes/collections';
+import type { CollectionListStoreType } from 'ReduxTypes/collections';
 
 const initialState = {
 	byCityCode: {},

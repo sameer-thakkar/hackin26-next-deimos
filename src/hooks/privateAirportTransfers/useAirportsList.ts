@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
@@ -9,7 +10,7 @@ import {
 import { getProduct } from 'Utils/stateUtils';
 
 import { fetchAirportsForTourCity } from 'Thunks/airportTransfersBookingData';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 export const useAirportsList = () => {
 	const router = useRouter();

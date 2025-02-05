@@ -13,12 +13,9 @@ import {
 
 import { Chevron } from 'Assets/commonSvgs';
 
-import usePreviousProps from 'Hooks/usePreviousProps';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
-import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
-import { getFilterVsTourIdMapping } from 'Utils/bookingFlowUtils';
 import {
 	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,

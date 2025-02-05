@@ -1,4 +1,4 @@
-import { TStarredCategoriesAndSubCategoriesList } from 'Components/common/thingsToDoSection/interface';
+import type { TStarredCategoriesAndSubCategoriesList } from 'Components/common/thingsToDoSection/interface';
 
 export interface IStarredCategoriesProps {
 	city?: string;

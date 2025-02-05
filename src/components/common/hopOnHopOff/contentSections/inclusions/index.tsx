@@ -5,8 +5,6 @@ import Conditional from 'Components/common/conditional';
 import { InclusionExclusionWrapper } from 'Components/common/hopOnHopOff/contentSections/inclusions/style';
 import { HtmlContent } from 'Components/common/htmlContent';
 
-import { Exclusion } from 'Assets/svg/exclusion';
-import { Inclusion } from 'Assets/svg/inclusion';
 import { ChevronDownSvg } from 'Assets/svg/product';
 
 import { getProduct } from 'Utils/stateUtils';

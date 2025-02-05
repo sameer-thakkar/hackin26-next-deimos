@@ -143,8 +143,8 @@ const EmailMagnifyingGlass = (props: SVGProps<SVGSVGElement>) => {
 					y2='106.235'
 					gradientUnits='userSpaceOnUse'
 				>
-					<stop stop-color='#150029' stop-opacity='0' />
-					<stop offset='1' stop-color='#150029' />
+					<stop stopColor='#150029' stopOpacity='0' />
+					<stop offset='1' stopColor='#150029' />
 				</linearGradient>
 			</defs>
 		</svg>
@@ -165,7 +165,7 @@ export const ArrowVector = (props: SVGProps<SVGSVGElement>) => {
 				opacity='0.6'
 				d='M0.9992 1.11607C11.5353 1.68237 19.4718 2.62915 26.7899 8.46213C35.6488 15.5233 36.623 19.4972 40.1021 24.4337C41.2137 26.011 41.8125 27.7521 42.8215 29.3591C43.9326 31.1285 42.3475 25.2181 41.7816 23.2417C41.4325 22.0225 41.0834 20.8034 40.7343 19.5842'
 				stroke='white'
-				stroke-linecap='round'
+				strokeLinecap='round'
 			/>
 		</svg>
 	);

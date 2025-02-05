@@ -1,4 +1,4 @@
-import { ActionTypes } from 'Actions/actions';
+import type { ActionTypes } from 'Actions/actions';
 
 interface requestCategoryFeedAction {
 	type: typeof ActionTypes.REQUEST_CATEGORY_FEED;

@@ -1,4 +1,4 @@
-import { TPoiData } from 'Components/desktop/operatingHoursTable/type';
+import type { TPoiData } from 'Components/desktop/operatingHoursTable/type';
 
 export type TAmenities = {
 	label: string;

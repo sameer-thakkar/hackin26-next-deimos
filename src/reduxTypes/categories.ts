@@ -1,5 +1,9 @@
-import { ActionTypes } from 'Actions/actions';
-import { TMedia, TMicroBrandInfo, TRatingsInfo } from 'ReduxTypes/generics';
+import type { ActionTypes } from 'Actions/actions';
+import type {
+	TMedia,
+	TMicroBrandInfo,
+	TRatingsInfo,
+} from 'ReduxTypes/generics';
 
 interface requestCategoriesAction {
 	type: typeof ActionTypes.REQUEST_CATEGORIES_AND_SUBCATEGORIES;

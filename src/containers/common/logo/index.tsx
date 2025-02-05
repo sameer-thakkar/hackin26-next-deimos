@@ -13,7 +13,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentPage, getDomainLogoConfig, getHost } from 'Utils/stateUtils';
 
 import { LogoWrapper } from './__style';
-import { ILogoSection, IMapStateToProps } from './interface';
+import type { ILogoSection, IMapStateToProps } from './interface';
 
 const LOGO_DIMENSIONS = {
 	MOBILE: {

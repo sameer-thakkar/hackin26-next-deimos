@@ -1,4 +1,5 @@
-import React, { ReactNode } from 'react';
+import type { ReactNode } from 'react';
+import React from 'react';
 
 const Conditional: React.FC<
 	React.PropsWithChildren<{ if: any; children: ReactNode }>

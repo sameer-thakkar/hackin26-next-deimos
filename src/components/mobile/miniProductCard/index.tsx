@@ -25,7 +25,7 @@ import {
 	ANALYTICS_PROPERTIES,
 	CITY_PAGE,
 } from 'Constants/analytics';
-import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import {

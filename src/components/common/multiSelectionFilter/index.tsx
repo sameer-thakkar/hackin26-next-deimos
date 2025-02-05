@@ -13,7 +13,7 @@ import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionF
 import PillSingleSelector from 'Components/common/pillSingleSelector';
 
 import PlatformUtils from 'Utils/platformUtils';
-import { getQueryObjectFromUrl, replacePageQuery } from 'Utils/urlUtils';
+import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT } from 'Constants/constants';
 

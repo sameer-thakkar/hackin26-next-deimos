@@ -1,13 +1,11 @@
-import {
-	PersonaActions,
+import type {
 	receiveCategoriesByPersona,
 	receivePersonasByCity,
 	requestCategoriesByPersona,
 	requestPersonasByCity,
 } from 'Actions/persona';
+import { PersonaActions } from 'Actions/persona';
 import type { TCategory, TReduxState } from 'ReduxTypes/persona';
-
-import { PERSONA_ASSETS_FOLDER_LINK } from 'Constants/constants';
 
 const initialState: TReduxState = {};
 

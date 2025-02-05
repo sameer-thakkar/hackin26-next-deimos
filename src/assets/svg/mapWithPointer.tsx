@@ -137,8 +137,8 @@ const MapWithPointer = (props: SVGProps<SVGSVGElement>) => (
 				y2='96.7647'
 				gradientUnits='userSpaceOnUse'
 			>
-				<stop stop-color='#150029' stop-opacity='0' />
-				<stop offset='1' stop-color='#150029' />
+				<stop stopColor='#150029' stopOpacity='0' />
+				<stop offset='1' stopColor='#150029' />
 			</linearGradient>
 		</defs>
 	</svg>

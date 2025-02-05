@@ -63,7 +63,7 @@ import {
 	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

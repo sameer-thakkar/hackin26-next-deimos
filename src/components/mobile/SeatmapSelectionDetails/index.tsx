@@ -7,7 +7,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
 import SeatmapSeatDetailsBottomBar from 'Components/mobile/seatmapSeatDetailsBottomBar';
-import { seatmapSeatsColumnProps } from 'Components/mobile/SeatmapSelectionDetails/interface';
+import type { seatmapSeatsColumnProps } from 'Components/mobile/SeatmapSelectionDetails/interface';
 import {
 	CloseIconContainer,
 	SeatsColumnWrapper,

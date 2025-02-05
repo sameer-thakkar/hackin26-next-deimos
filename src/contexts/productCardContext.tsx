@@ -1,16 +1,13 @@
-import {
-	createContext,
-	Dispatch,
-	ReactNode,
-	useContext,
-	useReducer,
-} from 'react';
+import type { Dispatch, ReactNode } from 'react';
+import { createContext, useContext, useReducer } from 'react';
 
+import type {
+	ProductCardAction,
+	State as ProductCardState,
+} from 'Reducers/productCard';
 import {
 	initialState as productCardInitialState,
-	ProductCardAction,
 	productCardReducer,
-	State as ProductCardState,
 } from 'Reducers/productCard';
 
 type ProductCardContextType = {

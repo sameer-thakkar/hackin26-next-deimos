@@ -5,7 +5,7 @@ import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker/SingleTimeS
 
 import { ClockMin } from 'Assets/svg/selectScreen';
 
-import { IVariant } from 'Utils/crossSell/types';
+import type { IVariant } from 'Utils/crossSell/types';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getPricing } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';

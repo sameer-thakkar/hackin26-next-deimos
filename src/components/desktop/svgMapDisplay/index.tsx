@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { ISvgMapDisplay } from 'Components/desktop/svgMapDisplay/interface';
+import type { ISvgMapDisplay } from 'Components/desktop/svgMapDisplay/interface';
 import { SvgMapDisplayWrapper } from 'Components/desktop/svgMapDisplay/style';
 
 export default class SvgMapDisplay extends React.Component<ISvgMapDisplay> {

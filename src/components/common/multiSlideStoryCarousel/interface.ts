@@ -1,4 +1,4 @@
-import { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
+import type { TReducedReviewWithMedia } from 'ReduxTypes/travelerMedia';
 
 export type TProps = {
 	reviewIndex: number;

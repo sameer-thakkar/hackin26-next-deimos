@@ -6,7 +6,7 @@ import Price from 'Components/common/price';
 
 import { strings } from 'Constants/strings';
 
-import { MComboUpsell } from './interfaces';
+import type { MComboUpsell } from './interfaces';
 import { UpsellCardFinalPrice, UpsellCardPriceContainer } from './styles';
 
 type TParentComponentType = 'CARD' | 'SHEET';

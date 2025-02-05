@@ -15,7 +15,8 @@ import {
 } from 'Actions/booking';
 import { initializeCartSelectionStoreItem } from 'Actions/cart';
 
-import { AddOnProductCard, IAddOnProductCardBase } from '../addOn/AddOn';
+import type { IAddOnProductCardBase } from '../addOn/AddOn';
+import { AddOnProductCard } from '../addOn/AddOn';
 import { useProductSelectionManager } from '../hooks/useProductSelectionManager';
 import { useSelectionLoading } from '../hooks/useSelectionLoading';
 import { useStoreData } from '../hooks/useStoreData';

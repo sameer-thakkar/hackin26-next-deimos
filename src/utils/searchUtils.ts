@@ -1,4 +1,3 @@
-import { getCityCountryName } from 'Utils/cityUtils';
 import { getWebPathString } from 'Utils/urlUtils';
 
 import { SEARCH_DEBOUNCE_DELAY, SEARCH_ENTITY_TYPE } from 'Constants/constants';

@@ -7,7 +7,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import Price from 'Components/common/price';
 
 import { getDiscountedPrice } from 'Utils/crossSell/baseUtils';
-import { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import { getCurrencySymbol } from 'Utils/currencyUtils';
 import { getCurrenciesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 

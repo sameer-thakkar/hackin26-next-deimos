@@ -6,7 +6,7 @@ import {
 	SubCategoriesContainer,
 	SubCategory,
 } from 'Components/common/categoriesAndSubCategories/style';
-import { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
+import type { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
 
 import { getCategoryIconUrl } from 'Utils/imageUtils';
 

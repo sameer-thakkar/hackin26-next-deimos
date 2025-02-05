@@ -15,10 +15,7 @@ import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBoos
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
 
-import {
-	getPaxLevelTicketsRemainingBooster,
-	shouldTriggerScarcityBoosterExperiment,
-} from 'Hooks/useScarcityBoosters';
+import { getPaxLevelTicketsRemainingBooster } from 'Hooks/useScarcityBoosters';
 import { isBroadwayShow } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';

@@ -1,6 +1,6 @@
 import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
 
-import { TClassCardData } from './interface';
+import type { TClassCardData } from './interface';
 
 export function getTicketLabel({
 	tier,

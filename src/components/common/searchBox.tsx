@@ -1,10 +1,5 @@
-import React, {
-	ChangeEvent,
-	MutableRefObject,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { ChangeEvent, MutableRefObject } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */

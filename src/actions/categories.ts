@@ -1,6 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
-import { CategoriesActionTypes } from 'ReduxTypes/categories';
-import { CategoryFeedActionTypes } from 'ReduxTypes/categoryFeed';
+import type { CategoriesActionTypes } from 'ReduxTypes/categories';
+import type { CategoryFeedActionTypes } from 'ReduxTypes/categoryFeed';
 
 export const requestCategories = (cityCode: string): CategoriesActionTypes => ({
 	type: ActionTypes.REQUEST_CATEGORIES_AND_SUBCATEGORIES,

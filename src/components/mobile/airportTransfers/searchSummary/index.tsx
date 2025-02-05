@@ -1,4 +1,5 @@
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 /* eslint-disable-next-line no-restricted-imports */
@@ -19,7 +20,7 @@ import { CalendarIconMin } from 'Assets/svg/checkout';
 
 import { getMobileOrdinatedDate } from 'Utils/airportTransfers';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
 	MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM,

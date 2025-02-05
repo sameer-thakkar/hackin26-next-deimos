@@ -8,7 +8,7 @@ import Price from 'Components/common/price';
 import { LuggageIcon, PAXIcon } from 'Assets/svg/airportTransfers/productCard';
 
 import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
-import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
+import type { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import SedanSvg from 'Static/svg/desktop/airportTransfers/sedan.svg';

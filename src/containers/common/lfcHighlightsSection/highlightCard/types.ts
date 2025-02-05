@@ -1,4 +1,4 @@
-import { MediaType, TMedia } from 'ReduxTypes/generics';
+import type { MediaType, TMedia } from 'ReduxTypes/generics';
 
 export type THighlightContentBody = {
 	name: string;

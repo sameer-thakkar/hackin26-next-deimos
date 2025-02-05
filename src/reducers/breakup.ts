@@ -1,4 +1,4 @@
-import { BreakupResponse } from 'src/types/breakup';
+import type { BreakupResponse } from 'src/types/breakup';
 
 import { getModifiedBreakupObject } from 'Utils/breakupUtils';
 

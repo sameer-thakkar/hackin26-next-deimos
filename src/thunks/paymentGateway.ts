@@ -4,7 +4,7 @@ import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
-import { mappedStateTypes } from 'Utils/mappedProps';
+import type { mappedStateTypes } from 'Utils/mappedProps';
 import {
 	embedPaypalSDKScript,
 	getApplePaySupportType,

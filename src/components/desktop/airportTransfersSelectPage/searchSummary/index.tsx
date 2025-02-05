@@ -1,4 +1,5 @@
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -10,7 +11,7 @@ import { LongRightArrowSVG } from 'Assets/svg/airportTransfers/productCard';
 
 import { getOrdinatedDate } from 'Utils/airportTransfers/index';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import TYPE_LABELS from 'Static/typography/labels';
 

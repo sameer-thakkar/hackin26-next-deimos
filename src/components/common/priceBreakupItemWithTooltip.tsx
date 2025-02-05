@@ -1,6 +1,5 @@
+import type { MutableRefObject, ReactElement } from 'react';
 import React, {
-	MutableRefObject,
-	ReactElement,
 	useEffect,
 	useImperativeHandle,
 	useMemo,

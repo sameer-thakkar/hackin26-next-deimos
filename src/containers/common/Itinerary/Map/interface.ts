@@ -1,8 +1,8 @@
 import type L from 'leaflet';
 
-import { TCalculateBoundsCallback } from '@headout/aer/src/molecules/LeafletMap/map';
+import type { TCalculateBoundsCallback } from '@headout/aer/src/molecules/LeafletMap/map';
 
-import { ChildSection, Itinerary, Section } from '../interface';
+import type { ChildSection, Itinerary, Section } from '../interface';
 
 export type TZoomIntoSection = {
 	section?: Section;

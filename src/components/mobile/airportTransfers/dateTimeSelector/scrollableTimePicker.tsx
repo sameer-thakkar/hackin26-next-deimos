@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
-import dayjs, { Dayjs } from 'dayjs';
+import type { Dayjs } from 'dayjs';
+import dayjs from 'dayjs';
 
 import { TriangleIndicatorLeft } from 'Assets/svg/airportTransfers/search';
 

@@ -5,7 +5,6 @@ import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
 
-import { AirportTransferFeaturesList } from 'Components/common/airportTransfers/featuresList';
 import { EmptySearchState } from 'Components/common/airportTransfers/selectPage/emptyState';
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import Conditional from 'Components/common/conditional';
@@ -15,7 +14,7 @@ import { SkeletonLoaderWrapper } from 'Components/common/skeletonLoader/style';
 import { SelectPageProductCard } from 'Components/desktop/airportTransfersSelectPage/productCard';
 import { SearchSummary } from 'Components/desktop/airportTransfersSelectPage/searchSummary';
 
-import { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
+import type { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
 
 export const SearchResults = ({
 	status,

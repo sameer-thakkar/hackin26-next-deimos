@@ -1,7 +1,6 @@
-import { MCartStore } from 'Utils/crossSell/types';
+import type { MCartStore } from 'Utils/crossSell/types';
 
-import {
-	CartActions,
+import type {
 	initializeCartSelectionStoreItem,
 	setCartItemTourId,
 	setCartRecommendationsData,
@@ -11,6 +10,7 @@ import {
 	setCartSelectionItemTime,
 	setCartSelectionItemVariantId,
 } from 'Actions/cart';
+import { CartActions } from 'Actions/cart';
 
 const DEFAULT_CART_SELECTION_VALUES: MCartStore.ISingularCartSelection = {
 	id: null,

@@ -1,17 +1,13 @@
 import { renderToString } from 'react-dom/server';
 import type L from 'leaflet';
 
-import { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
+import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 
-import {
-	CHILD_SECTION_TYPE,
-	ChildSection,
-	Location as MarkerLocation,
-	SECTION_TYPE,
-} from '../interface';
+import type { ChildSection, Location as MarkerLocation } from '../interface';
+import { CHILD_SECTION_TYPE, SECTION_TYPE } from '../interface';
 
 import { ICONS } from './constants';
-import { TGetMarkerIconProps } from './interface';
+import type { TGetMarkerIconProps } from './interface';
 import NumberedMarkerIcon from './NumberedMarkerIcon';
 
 export const getIconProps = (url: string, size = [45, 50], anchor = [22, 38]) =>

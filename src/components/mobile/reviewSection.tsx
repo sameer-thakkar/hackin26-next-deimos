@@ -5,7 +5,6 @@ import cookies from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { css as pixieCss } from '@headout/pixie/css';
 

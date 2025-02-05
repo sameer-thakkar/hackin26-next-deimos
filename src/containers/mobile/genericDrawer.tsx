@@ -1,7 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { FlattenSimpleInterpolation } from 'styled-components';
+import type { FlattenSimpleInterpolation } from 'styled-components';
+/* eslint-disable-next-line no-restricted-imports */
+import styled from 'styled-components';
 
 import { PayableWrapper } from 'Components/common/broadwayItineraryCard/style';
 import Conditional from 'Components/common/conditional';

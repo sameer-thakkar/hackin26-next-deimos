@@ -1,11 +1,5 @@
-import {
-	Children,
-	cloneElement,
-	ReactElement,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { ReactElement } from 'react';
+import { Children, cloneElement, useEffect, useRef, useState } from 'react';
 
 import { StyledMwebCarousel } from './styles';
 

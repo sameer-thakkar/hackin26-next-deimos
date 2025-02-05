@@ -15,7 +15,6 @@ import DummyCalendar from 'Components/desktop/dummyCalendar';
 import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
-import { floorPrice } from 'Utils/gen';
 import {
 	getCitiesMap,
 	getCurrenciesMap,

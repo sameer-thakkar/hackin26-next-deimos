@@ -1,4 +1,4 @@
-import { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
+import type { DayTripsCollectionPageOwnPropsType } from 'Utils/dayTripCollectionUtils';
 
 export type TNearByDestinationsSectionProps =
 	DayTripsCollectionPageOwnPropsType & {

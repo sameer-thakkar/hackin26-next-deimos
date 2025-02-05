@@ -7,7 +7,6 @@ import React, {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import { useRouter } from 'next/router';
 
 import TimeList from 'Containers/mobile/timeList';
 
@@ -46,7 +45,7 @@ import {
 	BOOKING_STAGES,
 	MWEB_DRAWER_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {

@@ -1,4 +1,3 @@
-import { act, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 // @ts-ignore
 import preloadAll from 'jest-next-dynamic';

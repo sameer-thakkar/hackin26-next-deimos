@@ -17,7 +17,6 @@ import {
 	COOKIE,
 	COOKIE_DELIMITER,
 	LOG_CATEGORIES,
-	LOG_LEVELS,
 	TIME,
 } from 'Constants/constants';
 

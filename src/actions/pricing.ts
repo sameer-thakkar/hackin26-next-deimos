@@ -1,6 +1,6 @@
 import type { customUserFieldType } from 'Models/customField';
 
-import { TUserFieldsAPIResponse } from 'Thunks/pricing';
+import type { TUserFieldsAPIResponse } from 'Thunks/pricing';
 import { ActionTypes } from 'Actions/actions';
 
 export const pricingActions = {

@@ -58,7 +58,6 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 import type { TRIGGERED_BY } from 'Constants/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
 	COOKIE,
 	PAGE_TYPE,

@@ -2,7 +2,7 @@ import { useCallback } from 'react';
 import { useDispatch } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
-import { Pricing } from 'src/types/pricing';
+import type { Pricing } from 'src/types/pricing';
 
 import {
 	createQuery,

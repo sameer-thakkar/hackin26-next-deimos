@@ -1,4 +1,4 @@
-import { MCrossSellRecommendations } from './types';
+import type { MCrossSellRecommendations } from './types';
 
 /**
  * Extracts the IDs from the array of recommended products.

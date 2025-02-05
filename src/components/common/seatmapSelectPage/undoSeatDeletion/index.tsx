@@ -1,4 +1,4 @@
-import { undoSeatDeletionProps } from 'Components/common/seatmapSelectPage/undoSeatDeletion/interface';
+import type { undoSeatDeletionProps } from 'Components/common/seatmapSelectPage/undoSeatDeletion/interface';
 import { UndoWrapper } from 'Components/common/seatmapSelectPage/undoSeatDeletion/style';
 
 import { Undo } from 'Assets/svg/mobile/bookingPage';

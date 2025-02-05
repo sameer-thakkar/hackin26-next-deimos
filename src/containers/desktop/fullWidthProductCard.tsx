@@ -22,7 +22,6 @@ import {
 	ANALYTICS_PROPERTIES,
 	COLLECTION_PAGE,
 	LAYOUT_STYLE,
-	PLATFORM_NAME,
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';

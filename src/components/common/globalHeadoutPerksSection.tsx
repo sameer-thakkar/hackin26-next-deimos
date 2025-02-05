@@ -5,8 +5,6 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { useScrollIntoView } from 'Hooks/useScrollIntoView';
-
 import { WHY_HEADOUT_LIST_DATA } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

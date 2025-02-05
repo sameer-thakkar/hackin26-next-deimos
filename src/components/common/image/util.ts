@@ -1,4 +1,4 @@
-import { ILayoutValue } from 'Components/common/image/interface';
+import type { ILayoutValue } from 'Components/common/image/interface';
 
 export const getShimmerStringSVGMarkup = (w = 160, h = 100) => `
   <svg width="${w}" height="${h}" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">

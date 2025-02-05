@@ -1,4 +1,4 @@
-import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
+import type { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 export interface ITour {
 	userFields: Record<string, any>[];

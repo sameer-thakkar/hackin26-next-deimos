@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -15,8 +15,6 @@ import {
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
-
-import { setBookingDate } from 'Actions/booking';
 
 import { DEVICE_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';

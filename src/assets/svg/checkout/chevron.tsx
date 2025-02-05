@@ -25,7 +25,7 @@ export const ChevronUp = () => (
 		viewBox='0 0 10 10'
 		fill='none'
 	>
-		<g clip-path='url(#clip0_11348_47167)'>
+		<g clipPath='url(#clip0_11348_47167)'>
 			<path
 				d='M8.62738 6.96094L4.70578 3.03934L0.78418 6.96094'
 				stroke='#6600CC'

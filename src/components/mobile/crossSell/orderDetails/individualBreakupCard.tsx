@@ -1,10 +1,5 @@
-import React, {
-	MutableRefObject,
-	TouchEvent,
-	useEffect,
-	useRef,
-	useState,
-} from 'react';
+import type { MutableRefObject, TouchEvent } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */

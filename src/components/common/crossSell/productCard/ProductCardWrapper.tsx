@@ -26,7 +26,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 import { CloseIconWithoutBackground } from 'Assets/svg/checkout/CloseIcon';
 
 import { VariantCardProvider } from 'Contexts/variantContext';
-import {
+import type {
 	IProductCardBase,
 	TSwipeSheetPropsAndContent,
 } from 'Utils/crossSell/types';

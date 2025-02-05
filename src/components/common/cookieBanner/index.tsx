@@ -19,7 +19,7 @@ import {
 	StyledLink,
 	TextContainer,
 } from './styles';
-import { TProps } from './types';
+import type { TProps } from './types';
 
 export const HIDE_COOKIE_BANNER_KEY = 'cookie-banner-closed';
 

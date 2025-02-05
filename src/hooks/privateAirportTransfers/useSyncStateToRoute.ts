@@ -3,7 +3,7 @@ import { useRouter } from 'next/router';
 
 import { isSearchFormComplete } from 'Utils/airportTransfers';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 export const useSyncStateToRoute = (
 	state: TAirportTransfersSearchFormState,

@@ -1,5 +1,7 @@
-import { Dispatch, useEffect, useState } from 'react';
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { Dispatch } from 'react';
+import { useEffect } from 'react';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
 import { strings } from '@headout/aqua';
@@ -8,7 +10,7 @@ import { NoResults } from 'Components/common/airportTransfers/selectPage/noResul
 import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
 import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
-import { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
+import type { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
 
 import { NoResultsCarSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
 import {
@@ -24,15 +26,15 @@ import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
 import { log } from 'Utils/logUtils';
 
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
 import {
 	searchFormNextStep,
 	searchFormPrevStep,
 	setAirportData,
 	setCurrentFormStep,
 	setLocationData,
-	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import {
 	ANALYTICS_EVENTS,
@@ -43,10 +45,8 @@ import {
 import { BottomSheetNavigation } from '../bottomSheetNavigation';
 import { Field } from '../field';
 
-import {
-	SearchAndSelectOptionBottomSheet,
-	TSearchAndSelectOptionBottomSheet,
-} from './searchAndSelectOptionBottomSheet';
+import type { TSearchAndSelectOptionBottomSheet } from './searchAndSelectOptionBottomSheet';
+import { SearchAndSelectOptionBottomSheet } from './searchAndSelectOptionBottomSheet';
 import { StyledLocationPickerContainer } from './styles';
 
 export const LocationPickerMobile = ({

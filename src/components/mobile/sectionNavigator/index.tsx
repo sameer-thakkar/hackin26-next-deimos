@@ -15,7 +15,7 @@ import { truncateWithEllipsis } from 'Utils/gen';
 import { EXPERIENCE_PAGE_CONTENT_START_ID } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { SectionNavigatorProps } from './interface';
+import type { SectionNavigatorProps } from './interface';
 import {
 	GradientOverlay,
 	NavigatorIndicator,

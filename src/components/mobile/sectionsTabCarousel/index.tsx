@@ -4,7 +4,7 @@ import classNames from 'classnames';
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 import { getSectionContainerId } from 'Utils/cityUtils';
 import { getCategoryIconUrl } from 'Utils/imageUtils';

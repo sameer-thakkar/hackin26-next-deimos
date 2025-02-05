@@ -1,4 +1,4 @@
-import {
+import type {
 	TPersonaActionParam,
 	TPersonaCategoryActionParam,
 } from 'ReduxTypes/persona';

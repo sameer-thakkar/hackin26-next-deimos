@@ -1,11 +1,9 @@
-import { act, screen, waitFor } from '@testing-library/react';
-import * as userEvent from '@testing-library/user-event';
 // @ts-ignore
 import preloadAll from 'jest-next-dynamic';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
 import * as store from 'store';
-import { mockAPICall, renderWithEnv } from 'Tests/helper';
+import { renderWithEnv } from 'Tests/helper';
 
 import * as dateUtils from 'Utils/dateUtils';
 import * as genUtils from 'Utils/gen';

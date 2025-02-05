@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
-import { seatmapSeatDetailsProps } from 'Components/common/seatmapSelectPage/seatDetails/interface';
+import type { seatmapSeatDetailsProps } from 'Components/common/seatmapSelectPage/seatDetails/interface';
 import {
 	DummyPlaceHolder,
 	SeatDescription,

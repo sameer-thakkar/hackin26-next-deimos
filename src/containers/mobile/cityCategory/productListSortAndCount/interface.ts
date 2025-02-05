@@ -1,6 +1,6 @@
-import { Dispatch, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import type { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 export type TProductListSortAndCountMobileProps = {
 	isLoading?: boolean;

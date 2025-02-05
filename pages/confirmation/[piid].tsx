@@ -14,11 +14,7 @@ import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 import { useCartExperimentParamValues } from 'Hooks/useCartExperimentParamValues';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import {
-	getCurrentCityCode,
-	getProductFeatureFlags,
-	getSandboxID,
-} from 'Utils/stateUtils';
+import { getCurrentCityCode, getProductFeatureFlags } from 'Utils/stateUtils';
 
 import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';

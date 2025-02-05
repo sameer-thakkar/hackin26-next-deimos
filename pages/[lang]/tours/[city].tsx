@@ -29,7 +29,6 @@ import { changePage } from 'Actions/page';
 
 import {
 	FILTER_VIEW_PAGE_TYPE,
-	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';

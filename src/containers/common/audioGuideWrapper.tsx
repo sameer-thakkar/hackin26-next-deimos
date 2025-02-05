@@ -5,7 +5,7 @@ import VoxBanner from 'Components/common/audioGuide/banner/VoxBanner';
 import StepCard from 'Components/common/audioGuide/stepCard/stepCard';
 import VoxHeader from 'Components/common/audioGuide/voxHeading/voxHeader';
 
-import { audioGuideStepType } from 'Utils/audio-guide';
+import type { audioGuideStepType } from 'Utils/audio-guide';
 
 import { strings } from 'Constants/strings';
 

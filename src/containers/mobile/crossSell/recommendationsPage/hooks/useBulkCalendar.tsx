@@ -11,18 +11,17 @@ import {
 	getFormattedBulkCalendarFetchUrl,
 	getTourGroupParamForBulkCalendar,
 } from 'Utils/crossSell/baseUtils';
-import { MCrossSellRecommendations } from 'Utils/crossSell/types';
-import { addDurationToDate, subtractDurationFromDate } from 'Utils/dateUtils';
+import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
 import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { error as logError } from 'Utils/logUtils';
 import { QUERY_KEYS } from 'Utils/queryClient';
-import { getCurrentCityTimeZone, getCurrentCurrency } from 'Utils/stateUtils';
+import { getCurrentCurrency } from 'Utils/stateUtils';
 import { getApiCDNBaseUrl, getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { receiveCalendarInventories } from 'Actions/calendar';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { COOKIE, TIME } from 'Constants/constants';
+import { COOKIE } from 'Constants/constants';
 
 type TFetchBulkCalendarInventoryProps = {
 	state: any;

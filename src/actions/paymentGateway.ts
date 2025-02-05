@@ -1,6 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 
-import { TPaymentMethod } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
 
 export const setPaymentGatewayDetails = (paymentGatewayDetails: any) => ({
 	type: ActionTypes.SET_PAYMENT_GATEWAY_DETAILS,

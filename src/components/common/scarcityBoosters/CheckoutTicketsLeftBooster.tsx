@@ -1,15 +1,10 @@
 import { css } from '@headout/pixie/css';
 
-import {
-	LikelyToSellOutIconBoosterBackground,
-	TicketsLeftIconBoosterBackground,
-} from 'Assets/svg/scarcityBoosters';
+import { TicketsLeftIconBoosterBackground } from 'Assets/svg/scarcityBoosters';
 
 import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
-
-import Conditional from '../conditional';
 
 const wrapperStyles = css({
 	display: 'flex',

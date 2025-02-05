@@ -1,4 +1,5 @@
-import { forwardRef, HTMLAttributes, PropsWithChildren, Ref } from 'react';
+import type { HTMLAttributes, PropsWithChildren, Ref } from 'react';
+import { forwardRef } from 'react';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 

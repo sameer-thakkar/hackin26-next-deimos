@@ -13,7 +13,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { strings } from 'Constants/strings';
 
 import CardBottomDrawer from './cardBottomDrawer';
-import { MComboUpsell } from './interfaces';
+import type { MComboUpsell } from './interfaces';
 import PriceBlock from './priceBlock';
 import RatingsBlock from './ratingsBlock';
 import {

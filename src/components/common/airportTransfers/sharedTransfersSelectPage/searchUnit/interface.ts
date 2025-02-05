@@ -1,8 +1,8 @@
-import { Dispatch, SetStateAction } from 'react';
+import type { Dispatch, SetStateAction } from 'react';
 
-import { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
-import { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
+import type { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 export type TSearchUnitProps = {
 	potentialPropertyValuesMap: Record<

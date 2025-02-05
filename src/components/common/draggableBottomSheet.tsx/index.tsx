@@ -5,7 +5,7 @@ import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import Conditional from '../conditional';
 
 import { GrabBar, GrabIndicator, Overlay, Sheet } from './styles';
-import { BottomSheetProps } from './types';
+import type { BottomSheetProps } from './types';
 
 const BottomSheet = ({
 	children,

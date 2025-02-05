@@ -1,5 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
-import { TCheckoutMetadataActionTypes } from 'ReduxTypes/checkoutMetadata';
+import type { TCheckoutMetadataActionTypes } from 'ReduxTypes/checkoutMetadata';
 
 export const requestCheckoutMetadata = ({
 	id,

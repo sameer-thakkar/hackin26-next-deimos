@@ -1,8 +1,9 @@
-import { QueryFunction, UseQueryOptions } from '@tanstack/react-query';
-import dayjs, { Dayjs, extend as dayJsExtend } from 'dayjs';
+import type { QueryFunction, UseQueryOptions } from '@tanstack/react-query';
+import type { Dayjs } from 'dayjs';
+import dayjs, { extend as dayJsExtend } from 'dayjs';
 import isBetween from 'dayjs/plugin/isBetween';
 import cookie from 'nookies';
-import { Dispatch } from 'redux';
+import type { Dispatch } from 'redux';
 
 import { checkValidRecommendations } from 'Containers/mobile/crossSell/recommendationsPage/hooks/useBulkCalendar';
 
@@ -20,10 +21,9 @@ import { COOKIE, PROFILE_TYPE, TIME } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-import {
+import type {
 	IPersons,
 	IPriceProfile,
-	ISelectionMap,
 	MCartStore,
 	MCrossSellRecommendations,
 } from './types';

@@ -14,7 +14,7 @@ import { checkCardDetail } from 'Utils/validationUtils';
 
 import { strings } from 'Constants/strings';
 
-import { TPaymentCard } from './paymentFields/interface';
+import type { TPaymentCard } from './paymentFields/interface';
 
 type Props = {
 	booking?: any;

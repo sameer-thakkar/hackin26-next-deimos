@@ -1,4 +1,5 @@
-import { RootStateOrAny, useDispatch, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -15,7 +16,7 @@ import { isSearchFormComplete } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
 
 import { setTransferType } from 'Actions/airportTransferSearch';
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { SELECT_PAGE } from 'Constants/analytics';
 

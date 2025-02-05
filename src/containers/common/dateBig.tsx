@@ -1,5 +1,4 @@
 import React from 'react';
-import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
@@ -10,9 +9,6 @@ import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { PromoIcon } from 'Assets/svg/promoIcon';
-
-import { formatPrice } from 'Utils/gen';
-import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 

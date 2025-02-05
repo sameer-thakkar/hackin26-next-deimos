@@ -6,8 +6,6 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { DropdownContainer } from '../locationPicker/style';
-
 export const PaxSelectorContainer = styled.div<{
 	$isFocused: boolean;
 }>`

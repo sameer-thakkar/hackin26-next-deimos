@@ -1,3 +1,4 @@
+import type { TAirportTransfersSearchActions } from 'Actions/airportTransferSearch';
 import {
 	MWEB_NEXT_STEP,
 	MWEB_PREV_STEP,
@@ -10,7 +11,6 @@ import {
 	SET_PICKUP_TIME,
 	SET_STATE,
 	SET_TRANSFER_TYPE,
-	TAirportTransfersSearchActions,
 } from 'Actions/airportTransferSearch';
 
 export type TTransferType = 'AIRPORT_DROPOFF' | 'AIRPORT_PICKUP';

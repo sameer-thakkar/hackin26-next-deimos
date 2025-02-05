@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { RootStateOrAny, useSelector } from 'react-redux';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 /* eslint-disable-next-line no-restricted-imports */
@@ -17,13 +18,11 @@ import { Calendar } from 'Assets/svg/checkout/Calendar';
 import { Edit } from 'Assets/svg/checkout/Edit';
 
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
-import { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
+import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
-import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
