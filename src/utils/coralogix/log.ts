@@ -102,6 +102,7 @@ export const sendCoralogixLog = async ({
 			category: category ?? null,
 			traceToken: traceToken ?? null,
 			agentType: isClient ? 'CLIENT' : 'SERVER',
+			error: title,
 		};
 
 		const logData = {

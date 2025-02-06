@@ -48,6 +48,7 @@ import {
 	isDVTBookingFlow,
 	isPropertySelectionFlow,
 } from 'Utils/bookingUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -143,6 +144,7 @@ import {
 	HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
+	LOG_LEVELS,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -800,6 +802,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showRevampExperiment = false;
+	let expVariant;
 
 	if (
 		product &&
@@ -820,16 +823,28 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				showRevampExperiment = false;
 			}
 		} else {
-			// Disabling the experiment rsolution for testing
+			expVariant = getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_REVAMP,
+				hsid,
+				true,
+			);
+
 			showRevampExperiment =
 				hsid && hsid !== HSID_DEFAULT_VALUE
-					? getABTestingVariantBySandboxId(
-							EXPERIMENT_NAMES.SELECT_REVAMP,
-							hsid,
-							true,
-					  ) === VARIANTS.TREATMENT
+					? expVariant === VARIANTS.TREATMENT
 					: false;
 		}
+
+		sendCoralogixLog({
+			title: 'Select Page Experiment Resolution',
+			severity: LOG_LEVELS.INFO as any,
+			metaData: {
+				hsid: hsid,
+				currentUrl,
+				showRevampExperiment: showRevampExperiment,
+				expVariant,
+			},
+		});
 	}
 
 	if (showRevampExperiment) {
