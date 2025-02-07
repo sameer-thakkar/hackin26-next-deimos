@@ -71,7 +71,9 @@ const HelmetUtilities = (props: any) => {
 
 	const getMetaRobotsContent = () => {
 		switch (true) {
-			case isNotHOMainDomain || (isNoIndex && isNoIndexFollow):
+			case isNotHOMainDomain:
+				return 'noindex, nofollow';
+			case isNoIndex && isNoIndexFollow:
 				return 'noindex, follow';
 			case isNoIndex:
 				return 'noindex';
