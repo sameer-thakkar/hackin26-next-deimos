@@ -423,6 +423,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			},
 			product,
 			mbName,
+			setSeatmapIframeLoaded,
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -475,6 +476,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						ref={node => (this.seatmapIframe = node)}
 						onLoad={() => {
 							this.onIframeLoaded(this.deviceType);
+							setSeatmapIframeLoaded?.();
 						}}
 						onError={e => {
 							sendCoralogixLog({

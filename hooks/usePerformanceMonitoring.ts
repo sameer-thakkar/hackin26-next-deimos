@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 
 import usePageLoaded from 'Hooks/usePageLoaded';
 import { trackEvent } from 'Utils/analytics';
@@ -9,15 +9,24 @@ const taskMap = {
 };
 
 type TEntryTypes = keyof typeof taskMap;
+const MAX_TRACKING_EVENT_COUNT = 20;
 
-export const usePerformanceMonitoring = (task: TEntryTypes) => {
+export const usePerformanceMonitoring = ({
+	task,
+	startObserving = true,
+}: {
+	task: TEntryTypes;
+	startObserving?: boolean;
+}) => {
 	const isPageLoaded = usePageLoaded();
+	const eventTrackedCountRef = useRef(0);
 
 	useEffect(() => {
 		if (
 			typeof window === 'undefined' ||
 			!window.PerformanceObserver ||
-			!isPageLoaded
+			!isPageLoaded ||
+			!startObserving
 		) {
 			return;
 		}
@@ -29,11 +38,15 @@ export const usePerformanceMonitoring = (task: TEntryTypes) => {
 				0,
 			);
 
-			if (totalDuration >= taskMap[task]) {
+			if (
+				totalDuration >= taskMap[task] &&
+				eventTrackedCountRef.current < MAX_TRACKING_EVENT_COUNT
+			) {
+				eventTrackedCountRef.current += 1;
 				trackEvent({
 					eventName: 'Performance lag detected',
 					task,
-					entries,
+					entries: JSON.stringify(entries),
 				});
 			}
 		};
@@ -42,6 +55,5 @@ export const usePerformanceMonitoring = (task: TEntryTypes) => {
 		observer.observe({ entryTypes: Array.isArray(task) ? task : [task] });
 
 		return () => observer?.disconnect();
-		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isPageLoaded]);
+	}, [isPageLoaded, startObserving]);
 };

@@ -344,6 +344,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 				modifiedInvalidBookableFromSelectedSeats,
 			},
 			booking: { id },
+			setSeatmapIframeLoaded,
 		} = this.props;
 		const { seatmapEmbeddedUrl } = pricing;
 		const {
@@ -386,6 +387,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							ref={node => (this.seatmapIframe = node) as any}
 							onLoad={() => {
 								this.onIframeLoaded(this.deviceType);
+								setSeatmapIframeLoaded?.();
 							}}
 							onError={e => {
 								sendCoralogixLog({

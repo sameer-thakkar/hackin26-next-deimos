@@ -35,6 +35,7 @@ type Props = {
 	onSeatMapChange: (...args: any[]) => any;
 	onTourChange?: (...args: any[]) => any;
 	router?: Router;
+	setSeatmapIframeLoaded?: () => void;
 };
 
 type State = any;

@@ -30,6 +30,7 @@ type Props = {
 	onClearSeatSelectionValidation: (...args: any[]) => any;
 	supportedPaymentMethods: any;
 	location: any;
+	setSeatmapIframeLoaded?: () => void;
 };
 
 type State = any;

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import { usePerformanceMonitoring } from 'hooks/usePerformanceMonitoring';
@@ -12,9 +12,22 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { BOOKING_FLOW_STAGE } from 'Constants/constants';
 
 const SeatMapTourScreenWrapper = (props: any) => {
-	usePerformanceMonitoring('longtask');
+	const [hasSeatmapIframeLoadedOnce, setHasSeatmapIframeLoadedOnce] =
+		useState(false);
 
-	return <SeatmapTour {...props} />;
+	const setSeatmapIframeLoaded = () => setHasSeatmapIframeLoadedOnce(true);
+
+	usePerformanceMonitoring({
+		task: 'longtask',
+		startObserving: hasSeatmapIframeLoadedOnce,
+	});
+
+	return (
+		<SeatmapTour
+			{...props}
+			setSeatmapIframeLoaded={setSeatmapIframeLoaded}
+		/>
+	);
 };
 
 function propsGetterWrapper(WrappedComponent: any) {

@@ -103,6 +103,7 @@ class SeatmapTour extends SeatmapTourBase {
 			setPaymentError,
 			onClearSeatSelectionValidation,
 			location,
+			setSeatmapIframeLoaded,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
@@ -140,6 +141,7 @@ class SeatmapTour extends SeatmapTourBase {
 							seatmapLoadStartedTimestamp
 						}
 						mbName={mbName}
+						setSeatmapIframeLoaded={setSeatmapIframeLoaded}
 					/>
 					<PaymentFailureModal
 						booking={booking}
