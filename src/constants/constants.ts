@@ -2644,6 +2644,21 @@ export const DISABLE_SELECT_PAGE_TGIDS = [
 	'24878',
 	'18288',
 ];
+export const DISABLE_SELECT_PAGE_DOMAINS = [
+	'mount-fuji',
+	'stonehenge-london-tours',
+	'tickets-sydney',
+	'milford-sound-cruises',
+	'pompeii-tickets',
+	'tickets-melbourne',
+	'malaysia-tickets',
+	'phiphi-islands-tours',
+	'moreton-island-tours',
+	'rottnestislandtours',
+	'bruny-island-tours',
+	'dmztour.seoul-ticket',
+	'antelope-canyon-tours',
+];
 
 export const PAYPAL_SDK = 'PAYPAL_SDK';
 

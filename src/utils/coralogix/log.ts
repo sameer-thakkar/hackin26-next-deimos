@@ -129,7 +129,7 @@ export const sendCoralogixLog = async ({
 		} else {
 			sendServerLog({
 				level: severity,
-				message: JSON.stringify(errorDetails),
+				message: JSON.stringify(logData),
 				err: metaData,
 				category,
 			});

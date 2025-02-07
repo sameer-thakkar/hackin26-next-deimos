@@ -50,6 +50,7 @@ import {
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	DISABLE_SELECT_PAGE_COLLECTIONS,
+	DISABLE_SELECT_PAGE_DOMAINS,
 	DISABLE_SELECT_PAGE_TGIDS,
 	HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP,
 	HSID_DEFAULT_VALUE,
@@ -408,7 +409,12 @@ const BookingFlowRouteScreen = ({
 			hsid !== HSID_DEFAULT_VALUE &&
 			isDVTBookingFlow(product) &&
 			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT) &&
-			!DISABLE_SELECT_PAGE_TGIDS.includes(String(id))
+			!DISABLE_SELECT_PAGE_TGIDS.includes(String(id)) &&
+			!DISABLE_SELECT_PAGE_DOMAINS.includes(
+				window?.location?.hostname
+					.replace('www.', '')
+					.replace('.com', ''),
+			)
 		)
 			trackEvent({
 				eventName: 'Experiment Viewed',

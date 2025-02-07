@@ -137,6 +137,7 @@ import {
 	COMBO_SUBSTEP,
 	COOKIE,
 	DISABLE_SELECT_PAGE_COLLECTIONS,
+	DISABLE_SELECT_PAGE_DOMAINS,
 	DISABLE_SELECT_PAGE_TGIDS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
@@ -813,6 +814,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	let expVariant;
 
+	const currentDomain = currentUrl
+		?.replace('https://', '')
+		?.replace('http://', '')
+		?.replace('www.', '')
+		?.split('/')[0]
+		?.replace('.com', '');
+
 	if (
 		product &&
 		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
@@ -823,7 +831,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		id &&
 		!isPropertySelectionFlow(product) &&
 		isDVTBookingFlow(product) &&
-		!DISABLE_SELECT_PAGE_TGIDS.includes(String(id))
+		!DISABLE_SELECT_PAGE_TGIDS.includes(String(id)) &&
+		!DISABLE_SELECT_PAGE_DOMAINS.includes(currentDomain)
 	) {
 		if (query?.experimentVariant) {
 			if (query?.experimentVariant === VARIANTS.TREATMENT) {
