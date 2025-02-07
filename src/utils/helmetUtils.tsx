@@ -3,6 +3,8 @@ import { connect } from 'react-redux';
 import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
+import Conditional from 'Components/common/conditional';
+
 import { checkNoIndex } from 'Utils/hostUtils';
 import {
 	getBannerImage,
@@ -44,6 +46,9 @@ const HelmetUtilities = (props: any) => {
 		nextUrl,
 		prevUrl,
 	} = props;
+
+	const isHeadoutSubdomain =
+		host?.includes('headout') && !host?.includes('www');
 
 	const canonicalUrl = React.useMemo(() => {
 		// this updates canonical URL on client side route change (usually for filters/sort/pagination)
@@ -105,17 +110,14 @@ const HelmetUtilities = (props: any) => {
 	return (
 		<Head>
 			<title translate='no'>{title || 'Headout'}</title>
-			{canonicalUrl ? (
+			<Conditional if={!isHeadoutSubdomain || removeCanonical}>
 				<link
 					rel='canonical'
-					href={replaceTestingEnvURLwithProductionURL(canonicalUrl)}
+					href={replaceTestingEnvURLwithProductionURL(
+						canonicalUrl ? canonicalUrl : currentUrl,
+					)}
 				/>
-			) : !removeCanonical ? (
-				<link
-					rel='canonical'
-					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
-				/>
-			) : null}
+			</Conditional>
 			{nextUrl ? <link rel='next' href={nextUrl} /> : null}
 			{prevUrl ? <link rel='prev' href={prevUrl} /> : null}
 			{metaDescriptionTags
