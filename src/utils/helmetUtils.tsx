@@ -3,8 +3,7 @@ import { connect } from 'react-redux';
 import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
-import Conditional from 'Components/common/conditional';
-
+import { checkNoIndex } from 'Utils/hostUtils';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
@@ -46,9 +45,6 @@ const HelmetUtilities = (props: any) => {
 		prevUrl,
 	} = props;
 
-	const isHeadoutSubdomain =
-		host?.includes('headout') && !host?.includes('www');
-
 	const canonicalUrl = React.useMemo(() => {
 		// this updates canonical URL on client side route change (usually for filters/sort/pagination)
 		const queryParams =
@@ -72,10 +68,11 @@ const HelmetUtilities = (props: any) => {
 		: tempMetaDescription;
 
 	const getMetaRobotsContent = () => {
+		const isPageNoIndexed = checkNoIndex({ host, isNoIndex });
 		switch (true) {
-			case isHeadoutSubdomain || (isNoIndex && isNoIndexFollow):
+			case isPageNoIndexed && isNoIndexFollow:
 				return 'noindex, follow';
-			case isNoIndex:
+			case isPageNoIndexed:
 				return 'noindex';
 			default:
 				return 'index, follow';
@@ -108,14 +105,17 @@ const HelmetUtilities = (props: any) => {
 	return (
 		<Head>
 			<title translate='no'>{title || 'Headout'}</title>
-			<Conditional if={!isHeadoutSubdomain || removeCanonical}>
+			{canonicalUrl ? (
 				<link
 					rel='canonical'
-					href={replaceTestingEnvURLwithProductionURL(
-						canonicalUrl ? canonicalUrl : currentUrl,
-					)}
+					href={replaceTestingEnvURLwithProductionURL(canonicalUrl)}
 				/>
-			</Conditional>
+			) : !removeCanonical ? (
+				<link
+					rel='canonical'
+					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
+				/>
+			) : null}
 			{nextUrl ? <link rel='next' href={nextUrl} /> : null}
 			{prevUrl ? <link rel='prev' href={prevUrl} /> : null}
 			{metaDescriptionTags

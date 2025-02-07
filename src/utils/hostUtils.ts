@@ -1,6 +1,6 @@
 import { isAffiliate } from 'Utils/conciergeUtils';
 
-import { LTD_COLLECTION_ID } from 'Constants/constants';
+import { HEADOUT_DOMAIN, LTD_COLLECTION_ID } from 'Constants/constants';
 
 import { isDevelopmentEnvironment } from './envUtils';
 import { getBaseUrl } from './urlUtils';
@@ -56,6 +56,14 @@ export const isExternalWhitelabel = ({ host }: { host?: string }) => {
 export const isNonHeadoutWhitelabel = ({ host }: { host?: string }) =>
 	!(host?.includes('headout') || host?.includes('localhost')) ||
 	isExternalWhitelabel({ host });
+
+export const checkNoIndex = ({
+	host,
+	isNoIndex,
+}: {
+	host: string;
+	isNoIndex: boolean;
+}) => host !== HEADOUT_DOMAIN || isNoIndex;
 
 export const showCashbackInfoSection = (
 	cookies: Record<string, any>,
