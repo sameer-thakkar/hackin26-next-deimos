@@ -1450,6 +1450,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'No se puede dejar un asiento vacío junto a los asientos elegidos. Selecciona otro asiento.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Los asientos que has elegido dejan un asiento vacío del lado izquierdo. Elige otros asientos.',
 		SIDE_SEAT_RIGHT_NOT_SELECTED:

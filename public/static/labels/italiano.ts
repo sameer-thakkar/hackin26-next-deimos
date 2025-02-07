@@ -1446,6 +1446,8 @@ export const IT = {
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'Non puoi lasciare un singolo posto vuoto accanto ai posti che hai scelto. Modifica la selezione.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			"La tua selezione corrente lascia un posto singolo vuoto accanto ad essa. Si prega di sceglierne un'altra.",
 		SIDE_SEAT_RIGHT_NOT_SELECTED:

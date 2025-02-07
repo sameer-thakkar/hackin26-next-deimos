@@ -1455,6 +1455,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			"Il n'est pas possible de laisser un siège vide à côté des sièges que vous avez choisis. Veuillez modifier votre sélection.",
 		UNAVAILABLE: "Ce siège n'est plus disponible.",
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Votre sélection actuelle laisse un siège vide à côté. Veuillez en choisir un autre.',

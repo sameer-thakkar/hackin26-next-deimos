@@ -48,16 +48,14 @@ export const ViewMoreOverlay = ({
 				icon={
 					showViewMore ? (
 						<PointerDown width={'0.75rem'} height={'0.75rem'} />
-					) : showViewLess ? (
+					) : (
 						<PointerUp width={'0.75rem'} height={'0.75rem'} />
-					) : null
+					)
 				}
 				primaryText={
-					strings.MWEB_CHECKOUT_PAGE.VIEW_MORE
+					showViewMore
 						? strings.MWEB_CHECKOUT_PAGE.VIEW_MORE
-						: showViewLess
-						? strings.MWEB_CHECKOUT_PAGE.VIEW_LESS
-						: null
+						: strings.MWEB_CHECKOUT_PAGE.VIEW_LESS
 				}
 				onClick={handleClick}
 				overrideStyles={{ root: buttonRootStyles }}

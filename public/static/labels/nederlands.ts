@@ -1070,6 +1070,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'Er kan geen stoel leeg blijven naast de door jou gekozen zitplaatsen. Pas je keuze aan.',
 		UNAVAILABLE: 'Deze plek is niet langer beschikbaar',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Je huidige selectie laat een enkele lege plek ernaast achter. Kies een andere plek.',

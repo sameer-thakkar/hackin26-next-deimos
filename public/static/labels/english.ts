@@ -1089,6 +1089,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'A single seat cannot be left empty next to your chosen seats. Please adjust your selection.',
 		UNAVAILABLE: 'This seat is no longer available.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Your current selection leaves an empty single seat next to it. Please choose another one.',

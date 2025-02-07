@@ -19,7 +19,11 @@ import { useCookies } from 'Hooks/useCookies';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
-import { getSelectedInventory, isLttShow } from 'Utils/bookingUtils';
+import {
+	getSelectedInventory,
+	isBroadwayMB,
+	isLttShow,
+} from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getDurationInHours } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
@@ -132,7 +136,7 @@ export const FlexibleCancellationToggle = ({
 	const experimentVariantFromHSID = useABTesting({
 		shouldResolveVariant: !hasFreeCancellation,
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-		noTrack: !isLttShow(host),
+		noTrack: !(isLttShow(host) || isBroadwayMB(host)),
 	});
 
 	const experimentVariant =

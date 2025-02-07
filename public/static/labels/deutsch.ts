@@ -1367,6 +1367,8 @@ export const DE = {
 
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'Neben den gewählten Plätzen darf kein freier Einzelplatz sein. Bitte passen Sie Ihre Auswahl an.',
 		UNAVAILABLE: 'Dieser Sitzplatz ist nicht mehr verfügbar.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Ihre aktuelle Auswahl hinterlässt einen freien Einzelplatz neben Ihrem Sitzplatz. Bitte wählen Sie einen anderen Platz aus.',

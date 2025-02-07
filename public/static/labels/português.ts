@@ -1415,6 +1415,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PAY_WITH_CARD: 'Pagar com cartão',
 	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'Não é possível deixar um único assento vazio ao lado. Escolha outro assento.',
 		UNAVAILABLE: 'O assento não está mais disponível.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
 			'Sua seleção deixa um único assento vazio ao lado. Selecione outra opção.',

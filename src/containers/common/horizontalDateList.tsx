@@ -175,9 +175,6 @@ const MoreDatesButtonWrapper = styled.button<{
         svg {
             height: 1rem;
             width: 1rem;
-            path {
-                stroke: ${colors.TEXT_BEACH};
-			}
 		}
 		&:hover {
 			border: none;
@@ -187,7 +184,6 @@ const MoreDatesButtonWrapper = styled.button<{
             margin-top: 0.25rem;
             span {
                 ${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
-				color: ${colors.TEXT_BEACH} !important;
 				text-decoration: none;
 			}
 		}

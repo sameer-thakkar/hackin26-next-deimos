@@ -1724,6 +1724,9 @@ export const isBroadwayShow = (product: any) => {
 
 export const isLttShow = (host: any) => host.includes('london-theater-tickets');
 
+export const isBroadwayMB = (host: any) =>
+	host.includes('broadway-show-tickets');
+
 export const getTourSelectionState = (booking: any, tourId: any) =>
 	booking?.comboSelections?.[String(tourId)];
 
