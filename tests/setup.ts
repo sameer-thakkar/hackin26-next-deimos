@@ -95,3 +95,11 @@ Object.defineProperties(globalThis, {
 	TextDecoder: { value: TextDecoder },
 	TextEncoder: { value: TextEncoder },
 });
+
+beforeAll(() => {
+	global.ResizeObserver = class ResizeObserver {
+		observe() {}
+		unobserve() {}
+		disconnect() {}
+	};
+});

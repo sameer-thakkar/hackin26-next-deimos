@@ -22,6 +22,7 @@ import {
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { isServer } from 'Utils/envUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import fetch from 'Utils/fetchWrapper';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -34,6 +35,7 @@ import {
 	isNoIndex,
 } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 import { getProduct, getSlots } from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrlV2,
@@ -62,11 +64,13 @@ import { resetSlots } from 'Actions/slots';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
+	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	TOUR_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const ProductPageDesktop = dynamic(
@@ -87,16 +91,29 @@ class ProductPageElements extends ProductPageBase {
 
 	static getInitialProps: any;
 
+	initBroadwayRevampExperiment = () => {};
+
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { product, lang, error, currentCityCode, query, currentCity } =
-			this.props;
+		const {
+			product,
+			lang,
+
+			currentCityCode,
+			query,
+			currentCity,
+			hsid,
+			// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			setBookingBroadwayFlow,
+			// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
+			error,
+		} = this.props;
 
 		if (error) return;
 
 		super.componentDidMount();
 
-		const { id, name, urlSlugs, imageUploads, experienceVideo } = product;
+		const { id, name, urlSlugs, imageUploads, experienceVideo } =
+			product ?? {};
 
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -129,6 +146,35 @@ class ProductPageElements extends ProductPageBase {
 				isFlexibleCancellationProduct ? 'True' : 'False',
 		});
 
+		const isBroadwayProduct = isReservationFlow(product);
+
+		if (isBroadwayProduct) {
+			if (query?.experimentOverride) {
+				setBookingBroadwayFlow({
+					id,
+					isExperimentalBroadwayFlow: true,
+				});
+			} else {
+				if (isBroadwayProduct && hsid && hsid !== HSID_DEFAULT_VALUE) {
+					const isBroadwayExperiment =
+						getABTestingVariantBySandboxId(
+							EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
+							hsid,
+						) === VARIANTS.TREATMENT;
+
+					setBookingBroadwayFlow({
+						id,
+						isExperimentalBroadwayFlow: isBroadwayExperiment,
+					});
+				} else {
+					setBookingBroadwayFlow({
+						id,
+						isExperimentalBroadwayFlow: false,
+					});
+				}
+			}
+		}
+
 		const {
 			cityCode,
 			displayName: cityDisplayName,
@@ -158,16 +204,51 @@ class ProductPageElements extends ProductPageBase {
 
 	// @ts-expect-error TS(2416): Property 'componentDidUpdate' in type 'ProductPage... Remove this comment to see the full error message
 	componentDidUpdate(prevProps, prevState) {
+		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
+		const { product, hsid, setBookingBroadwayFlow } = this.props;
+		const { id } = product ?? {};
+
+		const isBroadwayProduct = isReservationFlow(product);
+
+		if (hsid !== prevProps.hsid && isBroadwayProduct && id) {
+			if (isBroadwayProduct && hsid && hsid !== HSID_DEFAULT_VALUE) {
+				const isBroadwayExperiment =
+					getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
+						hsid,
+					) === VARIANTS.TREATMENT;
+
+				setBookingBroadwayFlow({
+					id,
+					isExperimentalBroadwayFlow: isBroadwayExperiment,
+				});
+			} else {
+				setBookingBroadwayFlow({
+					id,
+					isExperimentalBroadwayFlow: false,
+				});
+			}
+		}
+
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
 	}
 
 	render() {
 		// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { error, statusCode } = this.props;
+		const { error, statusCode, product, booking } = this.props;
 		if (error) return <Error statusCode={statusCode} />;
 
 		const isDesktop = PlatformUtils.isDesktop();
+
+		if (
+			isDesktop &&
+			isReservationFlow(product) &&
+			typeof booking?.isExperimentalBroadwayFlow !== 'boolean'
+		) {
+			return <BrandLoader isLoading />;
+		}
+
 		return isDesktop ? (
 			<ProductPageDesktop {...this.props} />
 		) : (

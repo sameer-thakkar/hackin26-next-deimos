@@ -182,6 +182,7 @@ const BookingFlow = (props: any) => {
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
+		showBroadwayExperiment,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -348,6 +349,7 @@ const BookingFlow = (props: any) => {
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
+					showBroadwayExperiment={showBroadwayExperiment}
 				/>
 			</BookingFlowData>
 		</>
@@ -802,6 +804,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showRevampExperiment = false;
+
+	let showBroadwayExperiment = query?.experimentOverride
+		? query?.experimentOverride === VARIANTS.TREATMENT
+			? true
+			: false
+		: booking?.isExperimentalBroadwayFlow;
+
 	let expVariant;
 
 	if (
@@ -847,6 +856,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		});
 	}
 
+	if (
+		isReservationFlow(product) &&
+		typeof query?.experimentOverride !== 'string' &&
+		typeof booking?.isExperimentalBroadwayFlow !== 'boolean'
+	) {
+		showBroadwayExperiment =
+			hsid && hsid !== HSID_DEFAULT_VALUE
+				? getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
+						hsid,
+						true,
+				  ) === VARIANTS.TREATMENT
+				: false;
+	}
+
 	if (showRevampExperiment) {
 		store.dispatch(
 			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
@@ -877,6 +901,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2,
+		showBroadwayExperiment,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

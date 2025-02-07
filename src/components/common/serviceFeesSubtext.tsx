@@ -14,7 +14,10 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const SubtextSection = styled.div<{ $isMobile?: boolean }>`
+const SubtextSection = styled.div<{
+	$isMobile?: boolean;
+	$isNewwBroadwayScreen?: boolean;
+}>`
 	color: ${colors.GREY['66']};
 	margin-top: 2px;
 	${({ $isMobile }) =>
@@ -27,6 +30,12 @@ const SubtextSection = styled.div<{ $isMobile?: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 		margin-left: 33px;
 	`}
+	${({ $isNewwBroadwayScreen }) =>
+		$isNewwBroadwayScreen
+			? `
+		margin-left: 0;
+	`
+			: ``}
 `;
 
 const SHOW_PERCENTAGE_FEE_BROADWAY_TGIDS = [
@@ -159,10 +168,12 @@ export const ServiceFeesSubtext = ({
 	pricing,
 	booking,
 	id,
+	isNewBroadwayScreen,
 }: {
 	pricing: any;
 	booking: any;
 	id: string;
+	isNewBroadwayScreen?: boolean;
 }) => {
 	const { currency } = pricing;
 
@@ -191,7 +202,10 @@ export const ServiceFeesSubtext = ({
 	if (!extraCharges || !selectedVariantId) return <></>;
 
 	return (
-		<SubtextSection $isMobile={deviceType === DEVICE_TYPE.MOBILE}>
+		<SubtextSection
+			$isNewwBroadwayScreen={isNewBroadwayScreen}
+			$isMobile={deviceType === DEVICE_TYPE.MOBILE}
+		>
 			{strings.formatString(strings.BROADWAY_FEE, priceString)}
 		</SubtextSection>
 	);

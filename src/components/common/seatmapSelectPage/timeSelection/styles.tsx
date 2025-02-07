@@ -8,13 +8,17 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const TimeSlotContainer = styled.div<{ isInCalendar?: boolean }>`
+export const TimeSlotContainer = styled.div<{
+	isInCalendar?: boolean;
+	isBroadwayTimeSlot?: boolean;
+}>`
 	width: 100%;
 	display: flex;
 	position: relative;
 	flex-direction: column;
 	gap: ${({ isInCalendar }) => (isInCalendar ? '1rem' : '0.75rem')};
-	height: 100%;
+	height: ${({ isBroadwayTimeSlot }) =>
+		isBroadwayTimeSlot ? 'auto' : '100%'};
 	overflow: scroll;
 	&::-webkit-scrollbar {
 		width: 0;
@@ -33,23 +37,35 @@ export const TimeSlot = styled.div<{
 	isSelected: boolean;
 	isInCalendar?: boolean;
 	isInDateTimeDrawer?: boolean;
+	isBroadwayTimeSlot?: boolean;
 }>`
 	cursor: pointer;
-	height: ${({ isInCalendar, isInDateTimeDrawer }) => {
+	height: ${({ isInCalendar, isInDateTimeDrawer, isBroadwayTimeSlot }) => {
+		if (isBroadwayTimeSlot) return 'auto';
 		if (isInCalendar) return '5.125rem';
 		if (isInDateTimeDrawer) return '3.875rem';
 		return '3.75rem';
 	}};
 	width: 100%;
-	border: ${({ isSelected }) =>
-		isSelected ? '' : `0.0625rem solid ${COLORS.GRAY.G6}`};
-	border-radius: 0.25rem;
+	border: ${({ isSelected, isBroadwayTimeSlot }) =>
+		isSelected
+			? isBroadwayTimeSlot
+				? `1px solid ${colors.PURPS}`
+				: ''
+			: `0.0625rem solid ${COLORS.GRAY.G6}`};
+
+	border-radius: ${({ isBroadwayTimeSlot }) =>
+		isBroadwayTimeSlot ? '8px' : '4px'};
 	padding: 0.75rem ${({ isInCalendar }) => isInCalendar && '1rem'};
 	display: flex;
 	flex-direction: row;
-	justify-content: space-between;
+	justify-content: ${({ isBroadwayTimeSlot }) =>
+		isBroadwayTimeSlot ? 'center' : 'space-between'};
 	background-color: ${({ isSelected }) =>
 		isSelected ? colors.PURPS_LEVEL[10] : colors.WHITE};
+
+	${({ isBroadwayTimeSlot }) => isBroadwayTimeSlot && 'padding: 0.75rem;'}
+
 	&:hover {
 		background-color: ${({ isSelected }) =>
 			isSelected ? colors.PURPS_LEVEL[10] : COLORS.GRAY.G6};
@@ -137,19 +153,19 @@ export const TimeSlot = styled.div<{
 export const SingleTimeSlot = styled.div<{
 	isInCalendar?: boolean;
 	isInDateTimeDrawer?: boolean;
+	isBroadwayTimeSlot?: boolean;
+	isDesktop?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
 	padding: 1rem;
 	background: ${COLORS.BACKGROUND.FADED_PALE};
-	border-radius: 0.25rem;
+	border-radius: ${({ isDesktop }) => (isDesktop ? '0.5rem' : '0.75rem')};
 	gap: ${({ isInDateTimeDrawer }) =>
 		isInDateTimeDrawer ? '0.5rem' : '0.25rem'};
 	align-items: flex-start;
-	margin-bottom: 0.75rem;
-	@media (max-width: 768px) {
-		padding: 1rem 0.75rem;
-	}
+	margin-bottom: ${({ isBroadwayTimeSlot }) =>
+		isBroadwayTimeSlot ? '0.25rem' : '0.75rem'};
 	.sub-heading {
 		text-align: left;
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
@@ -297,10 +313,13 @@ export const InlineLoader = styled.div`
 	}
 `;
 
-export const NextButtonWrapper = styled.div`
+export const NextButtonWrapper = styled.div<{
+	isMwebBroadwayTimeSlot?: boolean;
+}>`
 	width: 100%;
 
 	@media (max-width: 768px) {
-		margin-top: auto;
+		margin-top: ${({ isMwebBroadwayTimeSlot }) =>
+			isMwebBroadwayTimeSlot ? '52px' : 'auto'};
 	}
 `;

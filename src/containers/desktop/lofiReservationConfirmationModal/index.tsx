@@ -50,6 +50,7 @@ const ReservationModal = ({
 	id,
 	seatsObject,
 	isDesktop,
+	isBroadwayExperiment = false,
 }: TReservationModalProps) => {
 	const { product, booking, pricing } = useSelector(state => ({
 		product: getProduct(state, id),
@@ -96,7 +97,7 @@ const ReservationModal = ({
 		closeOverlay();
 	};
 
-	if (transitioning)
+	if (transitioning && !isBroadwayExperiment)
 		return (
 			<BackgroundOverlay
 				onClick={onCloseOverlay}
@@ -109,12 +110,9 @@ const ReservationModal = ({
 			</BackgroundOverlay>
 		);
 
-	return (
-		<BackgroundOverlay onClick={onCloseOverlay}>
-			<ModalWrapper
-				ref={modalRef}
-				$animateContent={showTransitionState.current}
-			>
+	const getBroadwayModalContent = () => {
+		return (
+			<ModalWrapper ref={modalRef}>
 				<SvgContainer>
 					<ReservationSeatmap
 						id={id}
@@ -211,6 +209,14 @@ const ReservationModal = ({
 					{ctaContent}
 				</BookingDetailsContainer>
 			</ModalWrapper>
+		);
+	};
+
+	if (isBroadwayExperiment) return getBroadwayModalContent();
+
+	return (
+		<BackgroundOverlay onClick={onCloseOverlay}>
+			{getBroadwayModalContent()}
 		</BackgroundOverlay>
 	);
 };

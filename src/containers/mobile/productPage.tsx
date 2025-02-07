@@ -45,6 +45,7 @@ import {
 	getAnalyticsFlowType,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -92,6 +93,7 @@ import {
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_TYPE,
+	BROADWAY_SECTION_STATES,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HSID_DEFAULT_VALUE,
 	LANDMARK_MAP_MARKER_URL,
@@ -171,6 +173,10 @@ const DiscountSliver = dynamic(
 const OperatingHoursTable = dynamic(
 	() => import('Components/mobile/operatingHoursTable'),
 	{ ssr: true },
+);
+
+const BroadwayDateTimeSelectionDrawer = dynamic(
+	() => import('Components/mobile/seatmapDateTimeSelectionDrawer/broadway'),
 );
 
 const ProductPriceSection = dynamic(
@@ -619,6 +625,7 @@ class ProductPageElements extends ProductPageBase {
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
 		isItinerarySwipeSheetOpen: false,
+		selectionStage: BROADWAY_SECTION_STATES.DEFAULT,
 	};
 
 	componentDidMount() {
@@ -1159,6 +1166,7 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo,
 			itineraryData,
 			isBot,
+			booking,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -1764,9 +1772,11 @@ class ProductPageElements extends ProductPageBase {
 
 				<Conditional
 					if={
-						(!nextStepCTAClicked ||
+						((!nextStepCTAClicked ||
 							product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) &&
-						!isItinerarySwipeSheetOpen
+							!isItinerarySwipeSheetOpen) ||
+						(product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
+							booking?.isExperimentalBroadwayFlow)
 					}
 				>
 					<BookNowCTA
@@ -1787,9 +1797,23 @@ class ProductPageElements extends ProductPageBase {
 
 							<ContentBookButton
 								handleNextStepModalClick={
-									product?.flowType ===
-										BOOKING_FLOW_TYPE.SEATMAP &&
-									(() => this.handleNextStepModalClick(true))
+									(product?.flowType ===
+										BOOKING_FLOW_TYPE.SEATMAP ||
+										(product?.flowType ===
+											BOOKING_FLOW_TYPE.RESERVATION &&
+											booking?.isExperimentalBroadwayFlow)) &&
+									(() => {
+										this.handleNextStepModalClick(true);
+										if (
+											product?.flowType ===
+											BOOKING_FLOW_TYPE.RESERVATION
+										) {
+											this.setState({
+												selectionStage:
+													BROADWAY_SECTION_STATES.DATE,
+											});
+										}
+									})
 								}
 								setLoaderView={this.setLoaderView}
 								scrollToVariantSection={
@@ -1817,6 +1841,50 @@ class ProductPageElements extends ProductPageBase {
 						routeToBookingFlow
 						openCalendarFirst
 						highlightSelectedTimeSlot={false}
+					/>
+				</Conditional>
+				<Conditional
+					if={
+						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
+						booking?.isExperimentalBroadwayFlow &&
+						inventoryData &&
+						nextStepCTAClicked &&
+						this.state.selectionStage !=
+							BROADWAY_SECTION_STATES.DEFAULT
+					}
+				>
+					<BroadwayDateTimeSelectionDrawer
+						id={id}
+						isOpen={true}
+						autoSelectTimeSlots={false}
+						openCalendarFirst={
+							this.state.selectionStage ===
+							BROADWAY_SECTION_STATES.DATE
+						}
+						isInExpPage
+						isBroadway={true}
+						routeToSelectScreen
+						selectionStage={this.state.selectionStage}
+						setSelectionStage={(stage: string) => {
+							this.setState({
+								selectionStage: stage,
+							});
+						}}
+						handleToggle={() => {
+							if (getTotalGuestCount(this.props.booking) > 0) {
+								if (this.props.booking?.selectedTime) {
+									this.setState({
+										selectionStage:
+											BROADWAY_SECTION_STATES.PAX,
+									});
+								} else {
+									this.setState({
+										selectionStage:
+											BROADWAY_SECTION_STATES.DEFAULT,
+									});
+								}
+							}
+						}}
 					/>
 				</Conditional>
 				<Conditional if={overlayVisible}>

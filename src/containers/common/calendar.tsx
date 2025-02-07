@@ -124,7 +124,10 @@ const Calendar = ({
 	changeQueryOnSelection,
 	isCrossSell = false,
 	showLoader = true,
+	isBroadway = false,
 	isSvgCalendar = false,
+	showRawCalendar = false,
+	skipTimeSlotAnimation = false,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -165,7 +168,7 @@ const Calendar = ({
 			return;
 		}
 
-		if (isCalendarOpening && animateOpening) return;
+		if (isCalendarOpening && animateOpening && !isBroadway) return;
 
 		// don't close if target has excluded class
 		if (
@@ -592,7 +595,7 @@ const Calendar = ({
 	}, [node]);
 
 	useEffect(() => {
-		if (minInventoryMap)
+		if (minInventoryMap && !isBroadway)
 			setTimeout(() => {
 				setCalendarOpening(false);
 			}, OVERLAY_DISABLED_TIME);
@@ -690,6 +693,9 @@ const Calendar = ({
 		highlightSelectedDate,
 		showDiscountStars: isSeatmap,
 		isSvgCalendar,
+		showRawCalendar,
+		skipTimeSlotAnimation,
+		isBroadwayTimeSlot: isBroadway,
 	};
 	if (hasCustomDateChange || isSingleCalendar) {
 		return <RegularCalendarForBroadway {...propsObj} />;

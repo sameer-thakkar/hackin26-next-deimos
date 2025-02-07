@@ -59,6 +59,7 @@ export const ModalWrapper = styled.main<{ $animateContent?: boolean }>`
 	display: flex;
 	gap: 1rem;
 	position: relative;
+	z-index: 1000;
 `;
 
 export const SvgContainer = styled.div`

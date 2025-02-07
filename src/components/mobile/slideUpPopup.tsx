@@ -1,5 +1,11 @@
 import type { ReactNode, RefAttributes } from 'react';
-import { forwardRef, useEffect, useImperativeHandle, useState } from 'react';
+import {
+	forwardRef,
+	useEffect,
+	useImperativeHandle,
+	useRef,
+	useState,
+} from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -9,6 +15,8 @@ import { COLORS } from '@headout/fresh-aer';
 import Conditional from 'Components/common/conditional';
 
 import { CloseMin } from 'Assets/svg/selectScreen';
+
+import { useResizeObserver } from 'Hooks/useResizeObserver';
 
 import { MODAL_CLOSE_REASON } from 'Constants/constants';
 
@@ -48,7 +56,6 @@ const DrawerContainer = styled.div<{
 	}
 
 	.slideup-popup-content-wrapper {
-		height: 80%;
 		bottom: 0;
 		position: absolute;
 		width: 100%;
@@ -57,10 +64,11 @@ const DrawerContainer = styled.div<{
 		border-top-right-radius: 1.25rem;
 		padding-bottom: 3.75rem;
 		overflow-y: scroll;
+		overflow: hidden;
 
 		transform: ${({ $animationState }) =>
 			$animationState === 'enter' ? 'translateY(0)' : 'translateY(100%)'};
-		transition: all 250ms cubic-bezier(0.7, 0, 0.3, 1);
+		transition: all 300ms cubic-bezier(0.7, 0, 0.3, 1);
 
 		${({ $hideScrollBar }) =>
 			$hideScrollBar
@@ -76,11 +84,11 @@ const DrawerContainer = styled.div<{
 			padding: 0 1rem;
 			background: white;
 			display: flex;
-
 			position: relative;
 			flex-direction: column;
 			margin-top: auto;
 			overflow-y: scroll;
+			transition: height 250ms cubic-bezier(0.7, 0, 0.3, 1);
 
 			-webkit-overflow-scrolling: touch;
 			.mobile-person-selection {
@@ -147,6 +155,7 @@ export interface ISlideUpPoupup {
 	shouldToggleBodyOverflow?: boolean;
 	disableTopPositionForDrawer?: boolean;
 	shouldAllowUserToClosePopup?: () => boolean;
+	onBackgroundClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
 }
 
 const SlideUpPopup: React.ForwardRefExoticComponent<
@@ -168,15 +177,20 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 		headingStyles,
 		hideScrollBar = false,
 		wrapperStyles,
-		closeAnimationDelay = 300,
+		closeAnimationDelay = 100,
 		showHeading = true,
 		closeBtnDimensions = 20,
 		withoutBackground = false,
 		shouldToggleBodyOverflow = false,
 		disableTopPositionForDrawer = false,
 		shouldAllowUserToClosePopup = () => true,
+		onBackgroundClick,
 	} = props;
+
 	const [animationState, setAnimationState] = useState<string>('');
+	const contentRef = useRef<HTMLDivElement>(null);
+
+	const contentHeight = useResizeObserver(contentRef);
 
 	const toggleBodyOverflow = (overflow: any) => {
 		if (window?.document?.body)
@@ -241,6 +255,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 			$hideScrollBar={hideScrollBar}
 			$disableTop={disableTopPositionForDrawer}
 			className='drawer-container'
+			onClick={onBackgroundClick}
 		>
 			<Conditional if={!withoutBackground}>
 				<Background
@@ -249,11 +264,18 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 					}
 				/>
 			</Conditional>
+
 			<div
 				className={`slideup-popup-content-wrapper ${
 					isFullWidthSlider ? 'full-width' : ''
 				}`}
-				style={customStyle}
+				style={{
+					...customStyle,
+					height:
+						takeContentHeight && contentHeight
+							? `${contentHeight}px`
+							: customStyle.height,
+				}}
 			>
 				<Conditional if={showHeading}>
 					<Header
@@ -286,7 +308,11 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 						</Conditional>
 					</Header>
 				</Conditional>
-				<div style={bodyStyles} className='slideup-popup-slide-body'>
+				<div
+					ref={contentRef}
+					style={bodyStyles}
+					className='slideup-popup-slide-body'
+				>
 					{children}
 				</div>
 			</div>

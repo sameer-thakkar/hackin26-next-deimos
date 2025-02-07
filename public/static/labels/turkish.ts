@@ -1335,6 +1335,7 @@ export const TR = {
 			TIME_SELECTION_HEADER: 'Hangi saati tercih edersiniz?',
 			PAX_SELECTION_HEADER: 'Kaç adet bilet istersiniz?',
 			SEAT_SELECTION_HEADER: 'Nereye oturmak istersiniz?',
+			YOUR_PREFERENCES: 'Seçiminiz',
 		},
 
 		BUTTON_CONFIRM: 'Onayla',

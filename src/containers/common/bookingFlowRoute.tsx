@@ -57,6 +57,13 @@ import {
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
+const BroadwaySelectScreen = dynamic(
+	() => import('Containers/common/broadwaySelectScreen'),
+	{
+		loading: PageLoader,
+	},
+);
+
 const ExternalSeatmap = dynamic(
 	() => import('Containers/common/externalSeatmap'),
 	{
@@ -276,6 +283,7 @@ type BookingFlowRouteScreenProps = {
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
+	showBroadwayExperiment?: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -288,6 +296,7 @@ const BookingFlowRouteScreen = ({
 	booking,
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
+	showBroadwayExperiment,
 	showFilters,
 	priorityFilterType,
 	showCartPage,
@@ -412,6 +421,19 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	useEffect(() => {
+		if (isReservationFlow(product))
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					showBroadwayExperiment
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+			});
+	}, []);
+
+	useEffect(() => {
 		if (
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 			isDesktop &&
@@ -530,7 +552,11 @@ const BookingFlowRouteScreen = ({
 			case isCombo:
 				return <ComboSelectScreenDesktop startingStep={comboStep} />;
 			case isBroadway:
-				return <ReservationSelectScreen isDesktop />;
+				return showBroadwayExperiment ? (
+					<BroadwaySelectScreen isDesktop={true} />
+				) : (
+					<ReservationSelectScreen isDesktop={true} />
+				);
 			case isSharedAirportTransfer:
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
@@ -563,7 +589,11 @@ const BookingFlowRouteScreen = ({
 					/>
 				);
 			case isBroadway:
-				return <ReservationSelectScreen isDesktop={false} />;
+				return showBroadwayExperiment ? (
+					<BroadwaySelectScreen isDesktop={false} />
+				) : (
+					<ReservationSelectScreen isDesktop={false} />
+				);
 			case isSharedAirportTransfer:
 				return (
 					<SharedAirportTransferSelectScreenMobile

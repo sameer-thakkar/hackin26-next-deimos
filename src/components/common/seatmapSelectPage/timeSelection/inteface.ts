@@ -5,8 +5,9 @@ export type FilterTimeProps = {
 	filteredTime?: string;
 	location?: any;
 	onTimeChange?: (...args: any[]) => any;
+	handleTimeChange?: (...args: any[]) => any;
 	fetchPricing?: (...args: any[]) => any;
-	onConfirm?: () => void;
+	onConfirm?: (...args: any[]) => void;
 	autoSelect?: boolean;
 	routeToBookingFlow?: boolean;
 	lang?: string;
@@ -17,4 +18,6 @@ export type FilterTimeProps = {
 	isInDateTimeDrawer?: boolean;
 	highlightSelectedTimeSlot?: boolean;
 	showSpinningLoader?: boolean;
+	isBroadwayTimeSlot?: boolean;
+	isExperimantalTimeSlot?: boolean;
 };

@@ -92,18 +92,12 @@ const TourItem = ({
 	const tourItemRef = useRef(null) as any;
 
 	useEffect(() => {
-		if (
-			!tourItemRef.current ||
-			!selectedTourId ||
-			!isExperiment ||
-			PlatformUtils.isDesktop()
-		)
-			return;
+		if (!tourItemRef.current || !selectedTourId || !isExperiment) return;
 		if (
 			tour?.id === selectedTourId &&
 			!isElementInViewport(
 				tourItemRef.current,
-				376,
+				PlatformUtils.isDesktop() ? 76 : 376,
 				selectedTourId ? 76 : 0,
 			)
 		) {

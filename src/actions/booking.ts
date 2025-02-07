@@ -147,6 +147,17 @@ export const setBookingTourId = (
 	};
 };
 
+export const setBookingBroadwayFlow = ({
+	id,
+	isExperimentalBroadwayFlow,
+}: any) => {
+	return {
+		id: String(id),
+		isExperimentalBroadwayFlow,
+		type: ActionTypes.SET_BOOKING_BROADWAY_FLOW,
+	};
+};
+
 export const setBookingFilterValue = ({
 	id,
 	filterValue,

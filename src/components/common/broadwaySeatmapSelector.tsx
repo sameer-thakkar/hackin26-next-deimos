@@ -179,6 +179,7 @@ export const BroadwaySeatmapSelector = ({
 	hoveredTour,
 	setHoveredTour,
 	svgData,
+	hideSeatmap,
 }: any) => {
 	const dispatch = useDispatch();
 	const { booking, pricing, seatSVG } = useSelector(state => ({
@@ -407,7 +408,14 @@ export const BroadwaySeatmapSelector = ({
 				})}
 			</SlotsWrapper>
 
-			<Conditional if={seatingChartUpload && seatSVG && !isExperiment}>
+			<Conditional
+				if={
+					seatingChartUpload &&
+					seatSVG &&
+					!isExperiment &&
+					!hideSeatmap
+				}
+			>
 				<SeatingChartWrapper
 					dangerouslySetInnerHTML={{
 						__html: seatSVG,

@@ -9,6 +9,7 @@ import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/i
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import {
 	isHOHOItinerary as checkIfHOHOItinerary,
@@ -16,6 +17,7 @@ import {
 } from 'Utils/itineraryUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 import { getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
@@ -30,6 +32,7 @@ import {
 	getLocalizedContentLanguageCode,
 	getNearByCityCodes,
 	getPoiInfo,
+	getPricing,
 	getProduct,
 	getSandboxID,
 	getSelectedVariantId,
@@ -44,6 +47,7 @@ import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import {
 	resetBookingStore,
+	setBookingBroadwayFlow,
 	setBookingStage,
 	setBookingVariantId,
 } from 'Actions/booking';
@@ -51,7 +55,8 @@ import { changeLocalizedContentLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { PAGE_TYPE } from 'Constants/constants';
+import { HSID_DEFAULT_VALUE, PAGE_TYPE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 type TProductPageStoreProps = ConnectedProps<typeof connectProductPage>;
@@ -93,6 +98,7 @@ type ProductPageElementsProps = {
 	itineraryData?: Itinerary[];
 	languageCode: string;
 	router: NextRouter;
+	booking?: any;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -153,6 +159,7 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 
 			this.onComponentMount(secondaryCity);
 		}
+
 		this.updateDocumentTitle();
 	}
 
@@ -363,6 +370,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		query,
 		lang,
 		langDisplayName,
+		booking: getBooking(state, String(id)),
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
@@ -374,7 +382,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		hsid: getSandboxID(state),
 		similarProductIds,
 		cookies: ownProps.cookies,
-		booking: getBooking(state, String(id)),
 		variantId: getSelectedVariantId(state, String(id)),
 		currentPage,
 		collectionIds,
@@ -384,6 +391,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		poiInfo,
 		itineraryData: getItineraries(state, id)?.itineraries,
 		languageCode: getCurrentLanguageCode(state),
+		pricing: getPricing(state, id),
 	};
 };
 
@@ -398,6 +406,7 @@ const mapDispatchToProps = {
 	setBookingVariantId: setBookingVariantId,
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
 	fetchReviews: fetchReviewsByTgid,
+	setBookingBroadwayFlow: setBookingBroadwayFlow,
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);

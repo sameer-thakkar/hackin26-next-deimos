@@ -2332,6 +2332,7 @@ export const IT = {
 			TIME_SELECTION_HEADER: 'A che ora preferisci?',
 			PAX_SELECTION_HEADER: `Quanti biglietti?`,
 			SEAT_SELECTION_HEADER: 'Dove vorresti sederti?',
+			YOUR_PREFERENCES: 'La tua scelta',
 		},
 
 		BUTTON_CONFIRM: 'Conferma',

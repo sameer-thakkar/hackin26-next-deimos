@@ -2358,6 +2358,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			TIME_SELECTION_HEADER: 'Que hora você prefere?',
 			PAX_SELECTION_HEADER: 'Quantos ingressos?',
 			SEAT_SELECTION_HEADER: 'Onde gostaria de se sentar?',
+			YOUR_PREFERENCES: 'Sua escolha',
 		},
 
 		BUTTON_CONFIRM: 'Confirmar',

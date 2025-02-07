@@ -7,6 +7,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import DateBig from 'Containers/common/dateBig';
 
+import Loader from 'Components/common/loader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/mobile/dummyCalendar';
 
@@ -40,6 +41,7 @@ const CalendarWrapperContainer = styled.div<{
 	animateClosing?: boolean;
 	close?: boolean;
 	isSeatmap?: boolean;
+	showRawCalendar?: boolean;
 }>`
 	${({ isStaticPositioned }) =>
 		!isStaticPositioned &&
@@ -72,12 +74,19 @@ const CalendarWrapperContainer = styled.div<{
 			}
 		}
 
-		animation: ${({ animateOpening, animateClosing, close }) => {
+		animation: ${({
+			animateOpening,
+			animateClosing,
+			close,
+			showRawCalendar,
+		}) => {
+			if (showRawCalendar) return 'none';
 			if (close && animateClosing)
 				return `closeAnimation 350ms cubic-bezier(0.7, 0, 0.3, 1) forwards`;
 			if (animateOpening)
 				return `openAnimation 350ms cubic-bezier(0.7, 0, 0.3, 1) forwards`;
 		}};
+
 		${({ isStaticPositioned, isLtt }) =>
 			!isStaticPositioned &&
 			`height: ${isLtt ? 'calc(100% - 16px)' : '76vh'};
@@ -292,6 +301,7 @@ const Calendar = ({
 	animateClosing = true,
 	highlightSelectedDate = true,
 	currenciesMap,
+	showRawCalendar = false,
 }: any) => {
 	const [truncatedInvListsMap, setTruncatedInvListsMap] = useState(new Map());
 	const inventoryMonths = truncatedInvListsMap.keys();
@@ -301,6 +311,7 @@ const Calendar = ({
 		inventoryMonths.next().value,
 		currenciesMap,
 	);
+
 	const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 	const isLtt = isLttCollectionId(product);
 
@@ -510,7 +521,6 @@ const Calendar = ({
 	const getCalendarHTML = () => {
 		// @ts-expect-error TS(2531): Object is possibly 'null'.
 		const months = [...truncatedInvListsMap.keys()];
-
 		return (
 			<CalendarContainer>
 				{type === CAL_TYPES.REGULAR_CALENDAR
@@ -574,7 +584,7 @@ const Calendar = ({
 		sendCalendarOpenedEvent(id, type);
 	}, [id, sendCalendarOpenedEvent, type]);
 
-	if (!truncatedInvListsMap)
+	if (!truncatedInvListsMap) {
 		return (
 			<DummyCalendar
 				type={type}
@@ -583,6 +593,9 @@ const Calendar = ({
 				selfRef={selfRef}
 			/>
 		);
+	}
+
+	if (showRawCalendar) return <div>{getCalendarHTML()}</div>;
 
 	return (
 		<CalendarWrapperContainer
@@ -595,6 +608,7 @@ const Calendar = ({
 			animateOpening={animateOpening}
 			animateClosing={animateClosing}
 			close={isCalendarClosing}
+			showRawCalendar={showRawCalendar}
 		>
 			<div ref={selfRef} className='calendar-wrapper'>
 				{getCalendarHTML()}

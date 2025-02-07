@@ -28,6 +28,7 @@ import {
 	getAvailableToursCount,
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
+	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience, formatUsingDayJS } from 'Utils/dateUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
@@ -48,10 +49,20 @@ import {
 } from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
-import { setBookingDate, setBookingTime } from 'Actions/booking';
+import {
+	setBookingDate,
+	setBookingPeople,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	CALENDAR_CONSTS,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -162,6 +173,8 @@ type BookButtonCardElementsProps = {
 	setIsButtonLoading: (state: boolean) => void;
 	mbName?: string;
 	getInventoryData?: (...args: any[]) => any;
+	resetBookingPax: (...args: any[]) => any;
+	resetBookingVariant: (...args: any[]) => any;
 };
 
 type onFetchPricingArgs = {
@@ -253,6 +266,19 @@ class BookButtonCardElements extends React.Component<
 		});
 	};
 
+	handleCalendarClose = (args: any) => {
+		// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type
+		const { showDateSelector, product, booking, lang } = this.props;
+
+		if (args?.isFromTimeSlot) return;
+
+		if (args?.isOverlayClicked) {
+			showDateSelector();
+		} else {
+			routeToBookingFlow(product?.id, booking, { lang }, false, product);
+		}
+	};
+
 	getBookingCalendarHTML = () => {
 		const {
 			// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
@@ -261,29 +287,48 @@ class BookButtonCardElements extends React.Component<
 			onTimeChange,
 			onFetchPricing,
 			resetBookingTime,
+			resetBookingPax,
+			resetBookingVariant,
+			booking,
 		} = this.props;
 		const { isGetTicketsClicked } = this.state;
 		const isSeatmap =
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
 			isExternalSeatmapProduct(product);
+
+		const isBroadway =
+			product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
+			booking?.isExperimentalBroadwayFlow;
+
 		const isLtt = isLttCollectionId(product);
 
 		return (
 			<Calendar
 				id={String(product?.id)}
 				trackDateSelected={this.trackDateSelected}
-				onClose={showDateSelector}
+				onClose={
+					!isBroadway ? showDateSelector : this.handleCalendarClose
+				}
 				changeQueryOnSelection={false}
 				trackCalendarDateSelected={!isSeatmap}
 				onTimeChange={onTimeChange}
-				isGetTicketsClicked={isGetTicketsClicked}
-				useGetTicketsClicked={!isSeatmap}
-				showTimeSlots={isSeatmap}
+				isGetTicketsClicked={isBroadway || isGetTicketsClicked}
+				useGetTicketsClicked={!isBroadway && !isSeatmap}
+				showTimeSlots={isSeatmap || isBroadway}
 				onFetchPricing={onFetchPricing}
 				isSeatmap={isSeatmap}
+				onClickGetTickets={this.onClickGetTickets}
 				afterDateChange={() => {
 					resetBookingTime({ id: String(product?.id) });
+					resetBookingPax({ id: String(product?.id) });
+					resetBookingVariant({ id: String(product?.id) });
 				}}
+				calendarTypeOverride={
+					isBroadway
+						? CALENDAR_CONSTS.CAL_TYPES.REGULAR_CALENDAR
+						: null
+				}
+				isBroadway={isBroadway}
 				isLtt={isLtt}
 				excludedClassesForClosingCalendar={[
 					'date-selection-wrapper',
@@ -351,10 +396,14 @@ class BookButtonCardElements extends React.Component<
 			showCashbackInfo,
 			isButtonLoading,
 			setIsButtonLoading,
+			booking,
 		} = this.props;
 		const { listingPrice, flowType } = product;
 		const isInventoryAvailable = !!listingPrice;
 		const cashbackAmount = getCashbackAmount(product, lang);
+		const isBroadway =
+			product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
+			booking?.isExperimentalBroadwayFlow;
 
 		return (
 			<>
@@ -373,7 +422,8 @@ class BookButtonCardElements extends React.Component<
 									BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER &&
 								isInventoryAvailable &&
 								!hasComboVariants(product) &&
-								!isTourGroupOpenDated(product)
+								!isTourGroupOpenDated(product) &&
+								!isBroadway
 							}
 						>
 							{this.getDateSelector()}
@@ -445,6 +495,36 @@ const mapDispatchToProps = (dispatch: any) => ({
 	},
 	resetBookingTime({ id }: { id: string }) {
 		dispatch(setBookingTime({ id, time: null }));
+	},
+
+	resetBookingPax({ id, pricing }: { id: string; pricing: any }) {
+		dispatch(
+			setBookingPeople({
+				id,
+				pricing,
+				people: {
+					selectionMap: null,
+					groupSize: null,
+				},
+			}),
+		);
+	},
+
+	resetBookingVariant({ id }: { id: string }) {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: null,
+				defaultSelection: true,
+			}),
+		);
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: null,
+				defaultSelection: true,
+			}),
+		);
 	},
 });
 

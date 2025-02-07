@@ -2251,6 +2251,7 @@ export const DE = {
 			TIME_SELECTION_HEADER: 'Vorstellungszeit wählen',
 			PAX_SELECTION_HEADER: `Anzahl der Tickets`,
 			SEAT_SELECTION_HEADER: 'Sitzplatz wählen',
+			YOUR_PREFERENCES: 'Ihre Auswahl',
 		},
 
 		BUTTON_CONFIRM: 'Bestätigen',

@@ -1,0 +1,20 @@
+import { useEffect, useState } from 'react';
+
+export const useResizeObserver = (ref: React.RefObject<HTMLElement>) => {
+	const [contentHeight, setContentHeight] = useState<number | null>(null);
+
+	useEffect(() => {
+		if (!ref.current) return;
+
+		const resizeObserver = new ResizeObserver(entries => {
+			for (const entry of entries) {
+				setContentHeight(entry.contentRect.height);
+			}
+		});
+
+		resizeObserver.observe(ref.current);
+		return () => resizeObserver.disconnect();
+	}, [ref]);
+
+	return contentHeight;
+};

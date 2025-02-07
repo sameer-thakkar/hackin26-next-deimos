@@ -1347,6 +1347,7 @@ export const DA = {
 			TIME_SELECTION_HEADER: 'Hvilket tidspunkt foretrækker du?',
 			PAX_SELECTION_HEADER: 'Hvor mange billetter?',
 			SEAT_SELECTION_HEADER: 'Hvor vil du gerne sidde?',
+			YOUR_PREFERENCES: 'Dit foretrukne valg',
 		},
 
 		BUTTON_CONFIRM: 'Bekræft',

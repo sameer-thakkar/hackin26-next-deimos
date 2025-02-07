@@ -1200,6 +1200,7 @@ export const PL = {
 			TIME_SELECTION_HEADER: 'Jaką godzinę preferujesz?',
 			PAX_SELECTION_HEADER: 'Ile biletów?',
 			SEAT_SELECTION_HEADER: 'Gdzie chcesz siedzieć?',
+			YOUR_PREFERENCES: 'Twoje preferencje',
 		},
 
 		BUTTON_CONFIRM: 'Potwierdź',

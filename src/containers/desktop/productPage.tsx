@@ -65,6 +65,7 @@ import {
 	shouldShowEntitiesInBreadcrumbs,
 	shouldUseSuffixWithHypen,
 } from 'Utils/productUtils';
+import { isReservationFlow } from 'Utils/reserveUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
@@ -618,7 +619,6 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	handleVariantBarClick = () => {
-		// @ts-expect-error TS(2339): Property 'inventoryData' does not exist on type 'R... Remove this comment to see the full error message
 		const { booking, lang, product } = this.props;
 		const { id, selectedVariantId, selectedDate } = booking;
 		let flowType;

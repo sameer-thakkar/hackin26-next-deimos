@@ -24,6 +24,7 @@ import { trackEvent } from 'Utils/analytics';
 import { routeToBookingFlow } from 'Utils/bookingFlowUtils';
 import { format, getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	getBooking,
@@ -88,6 +89,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		if (!pricing) return;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
+
 		if (allTimes?.length === 0 && fetchPricing) {
 			this.setState({ showLoader: true });
 			fetchPricing({
@@ -115,6 +117,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			date,
 			onTimeChange,
 			product: { id },
+			handleTimeChange,
 		} = this.props;
 		const { availabilities } = pricing;
 		const allTimes = getDistinctTimes(availabilities, { date });
@@ -127,6 +130,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 					time: timeFromUrl,
 					defaultSelection: true,
 				});
+				handleTimeChange?.();
 			} else if (autoSelect) {
 				this.autoSelectFirstTime(this.props);
 			}
@@ -150,8 +154,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		const {
 			onTimeChange,
 			product: { id },
+			handleTimeChange,
 		} = this.props;
 
+		handleTimeChange?.();
 		onTimeChange?.({ id, time, defaultSelection });
 	};
 
@@ -207,13 +213,14 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 				? 'Seatmap page'
 				: 'Show page',
 		});
-		const { filteredTime } = this.props;
+		const { filteredTime, handleTimeChange } = this.props;
+		handleTimeChange?.();
 		if (this.props.onConfirm) {
 			this.setState({ isLoading: false });
-			this.props.onConfirm();
+			this.props.onConfirm({ isFromTimeSlot: true });
 			if (time && time !== filteredTime) this.onFilterTimeClick({ time });
 		}
-		if (this.props.routeToBookingFlow)
+		if (this.props.routeToBookingFlow && !this.props.isBroadwayTimeSlot)
 			this.routeToBookingFlow(this.props.filteredTime);
 	};
 
@@ -225,7 +232,12 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 
 	getNextButton = (time: string) => {
 		return (
-			<NextButtonWrapper>
+			<NextButtonWrapper
+				isMwebBroadwayTimeSlot={
+					!PlatformUtils.isDesktop() &&
+					this.props?.isExperimantalTimeSlot
+				}
+			>
 				<Button
 					as={'button'}
 					state={this.state.isLoading ? 'loading' : 'default'}
@@ -254,6 +266,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			date,
 			booking,
 			lang,
+			isBroadwayTimeSlot,
 		} = this.props;
 		const { selectedDate } = booking ?? {};
 		const isHarryPotterTgid = String(id) === HARRY_POTTER_CURSED_CHILD_TGID;
@@ -333,8 +346,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			return (
 				<>
 					<SingleTimeSlot
+						isDesktop={PlatformUtils.isDesktop()}
 						isInCalendar={isInCalendar}
 						isInDateTimeDrawer={isInDateTimeDrawer}
+						isBroadwayTimeSlot={isBroadwayTimeSlot}
 					>
 						<div className='sub-heading'>
 							{strings.LTT.EXPERIENCE_AVAILABLE_ONLY_AT}
@@ -348,6 +363,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						</div>
 					</SingleTimeSlot>
 					{showContinueButton &&
+						(!isBroadwayTimeSlot || isInDateTimeDrawer) &&
 						this.getNextButton(timeSlots?.[0]?.startTime)}
 				</>
 			);
@@ -377,6 +393,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						this.onFilterTimeClick({ time: timeSlot?.startTime });
 						this.onConfirm();
 					}}
+					isBroadwayTimeSlot={isBroadwayTimeSlot}
 				>
 					<div className='content-column'>
 						<div className='time'>
@@ -393,34 +410,36 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 							</div>
 						</Conditional>
 					</div>
-					<div className='right-side'>
-						<div className='content-column'>
-							<div className='price-block-time-slot'>
-								{retailPrice > listingPrice && (
-									<span className='scratch-price-time-slot'>
-										{formatPrice(retailPrice, currency)}
-									</span>
-								)}
-								<span className='original-price'>
-									{formatPrice(listingPrice, currency)}
-								</span>
-							</div>
-							<Conditional if={finalDiscount === 0}>
-								<div className='save-value-time-slot'>
-									{strings.formatString(
-										strings.SAVE_PERCENT,
-										finalDiscount,
+					<Conditional if={!isBroadwayTimeSlot}>
+						<div className='right-side'>
+							<div className='content-column'>
+								<div className='price-block-time-slot'>
+									{retailPrice > listingPrice && (
+										<span className='scratch-price-time-slot'>
+											{formatPrice(retailPrice, currency)}
+										</span>
 									)}
+									<span className='original-price'>
+										{formatPrice(listingPrice, currency)}
+									</span>
 								</div>
-							</Conditional>
+								<Conditional if={finalDiscount === 0}>
+									<div className='save-value-time-slot'>
+										{strings.formatString(
+											strings.SAVE_PERCENT,
+											finalDiscount,
+										)}
+									</div>
+								</Conditional>
+							</div>
+							{showContinueButton && (
+								<RightArrowIconSvg
+									width={isInDateTimeDrawer ? 12 : 16}
+									height={isInDateTimeDrawer ? 12 : 16}
+								/>
+							)}
 						</div>
-						{showContinueButton && (
-							<RightArrowIconSvg
-								width={isInDateTimeDrawer ? 12 : 16}
-								height={isInDateTimeDrawer ? 12 : 16}
-							/>
-						)}
-					</div>
+					</Conditional>
 				</TimeSlot>
 			);
 		});
@@ -484,7 +503,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		}
 
 		return (
-			<TimeSlotContainer isInCalendar={isInCalendar}>
+			<TimeSlotContainer
+				isBroadwayTimeSlot={this.props.isBroadwayTimeSlot}
+				isInCalendar={isInCalendar}
+			>
 				{allTimes?.length > 0 && this.getFilterTimes(allTimes)}
 			</TimeSlotContainer>
 		);

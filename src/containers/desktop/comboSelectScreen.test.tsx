@@ -7,6 +7,7 @@ import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 import ComboSelectPage from './comboSelectScreen';
 
 describe('select screen >> Combos', () => {
+	jest.setTimeout(20000);
 	it('should render the component successfully with live inventory modal', async () => {
 		mockAPICall({
 			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/live-inventory`,

@@ -9,7 +9,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const SeatsSelectionOverlayWrapper = styled.div<{ isOpen: boolean }>`
-	z-index: 200000;
+	z-index: 998;
 	width: 100vw;
 	left: 0;
 	position: fixed;
@@ -123,7 +123,7 @@ export const DatesContainer = styled.div`
 
 export const TimeContainer = styled.div`
 	min-height: 14.0625rem;
-	padding: 1.5rem;
+	padding: 1.5rem 1rem;
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
@@ -134,4 +134,39 @@ export const TimeContainer = styled.div`
 		color: black;
 		margin-bottom: 1rem;
 	}
+`;
+
+export const BroadwaySelectionContainer = styled.div<{ isOpen?: boolean }>`
+	min-height: 245px;
+`;
+
+export const BroadwaySelectionLoaderContainer = styled.div`
+	height: 100%;
+	width: 100%;
+	display: flex;
+	justify-content: center;
+	z-index: 1000000;
+	align-items: center;
+	position: fixed;
+	top: 0;
+	background-color: white;
+	left: 0;
+`;
+
+export const CalendarContainer = styled.div<{ zIndex: number }>`
+	z-index: ${({ zIndex }) => zIndex};
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100vw;
+	height: 100vh;
+`;
+
+export const CalendarWrapper = styled.div`
+	bottom: 0;
+	left: 0;
+	width: 100%;
+	height: 85vh;
+	z-index: 1000000;
+	overflow: scroll;
 `;

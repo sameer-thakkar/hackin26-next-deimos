@@ -323,11 +323,7 @@ const BroadwaySvg: React.FC<BroadwaySvgProps> = ({
 		<Conditional if={tgid}>
 			<SeatingChartWrapper
 				dangerouslySetInnerHTML={{
-					__html: isDesktop
-						? showSvg
-							? svgData
-							: "<div class='loader'></div>"
-						: svgData,
+					__html: isDesktop ? (showSvg ? svgData : '') : svgData,
 				}}
 				$showSvg={showSvg}
 				ref={svgContainer}

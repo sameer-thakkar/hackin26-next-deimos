@@ -2357,6 +2357,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			TIME_SELECTION_HEADER: 'Quelle heure préférez-vous ?',
 			PAX_SELECTION_HEADER: 'Combien de billets ?',
 			SEAT_SELECTION_HEADER: 'Où voulez-vous vous asseoir ?',
+			YOUR_PREFERENCES: 'Votre choix',
 		},
 
 		BUTTON_CONFIRM: 'Confirmer',

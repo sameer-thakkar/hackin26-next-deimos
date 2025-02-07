@@ -27,13 +27,16 @@ import {
 } from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
-import { setBookingDate } from 'Actions/booking';
+import { setBookingDate, setBookingTime } from 'Actions/booking';
 
 import {
+	BROADWAY_SECTION_STATES,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { BroadwayPaxSelection } from './broadway/broadwayPaxSelection';
 
 const SeatmapDateTimeSelectionDrawer = ({
 	id,
@@ -43,6 +46,9 @@ const SeatmapDateTimeSelectionDrawer = ({
 	openCalendarFirst = false,
 	highlightSelectedTimeSlot = true,
 	autoSelectTimeSlots = true,
+	isBroadway = false,
+	selectionStage,
+	setSelectionStage,
 }: SeatmapDateTimeSelectionDrawerProps) => {
 	const drawerRef = useRef<HTMLDivElement>(null);
 
@@ -169,12 +175,27 @@ const SeatmapDateTimeSelectionDrawer = ({
 		setTempSelectedDate(selectedDate);
 	}, [selectedDate]);
 
+	useEffect(() => {
+		if (selectedTime) {
+			setSelectionStage?.(BROADWAY_SECTION_STATES.PAX);
+		}
+	}, [selectedTime]);
+
+	useEffect(() => {
+		if (tempSelectedDate && isBroadway)
+			dispatch(
+				setBookingTime({ id, time: null, defaultSelection: true }),
+			);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [tempSelectedDate]);
+
 	return (
 		<>
 			<SeatsSelectionOverlayWrapper
 				isOpen={(isDrawerOpen || isCalendarOpen) && isOpen}
 				onClick={() => {
-					if (!inventoryData && !transitionType) return;
+					if ((!inventoryData && !transitionType) || isBroadway)
+						return;
 					setDrawerOpen(false);
 					setTransitionType('toZero');
 					setTimeout(() => {
@@ -182,59 +203,82 @@ const SeatmapDateTimeSelectionDrawer = ({
 					}, SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME);
 				}}
 			/>
-			<SeatmapDateTimeSelectionWrapper
-				ref={drawerRef}
-				transitionType={transitionType}
-				onClick={swallowClick}
+
+			<Conditional if={selectionStage === BROADWAY_SECTION_STATES.PAX}>
+				<BroadwayPaxSelection
+					id={id as any}
+					pricing={pricing}
+					booking={booking}
+					setSelectionStage={setSelectionStage as any}
+					handleClosePopup={() => {
+						setSelectionStage?.(BROADWAY_SECTION_STATES.DEFAULT);
+					}}
+				/>
+			</Conditional>
+			<Conditional
+				if={
+					!isBroadway ||
+					selectionStage !== BROADWAY_SECTION_STATES.PAX
+				}
 			>
-				{isTransitioning ? (
-					<LoaderContainer>
-						<InlineLoader />
-					</LoaderContainer>
-				) : (
-					<>
-						<DatesContainer>
-							<HorizontalDateList
-								// @ts-expect-error
-								id={id}
-								selectedDate={tempSelectedDate ?? null}
-								pricing={pricing}
-								afterDateChange={onDateChange}
-								isLtt={isLtt}
-								isNarrow
-								onSeatMapDateChange={onTempDateChange}
-								onClickMoreDates={() => {
-									setTransitionType('toCalendar');
-									setTimeout(() => {
-										setInlineCalendarOpen(true);
-									}, SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME);
-								}}
-							/>
-						</DatesContainer>
-						<TimeContainer>
-							<div className='heading'>
-								{getTimeSlotHeading()}
-							</div>
-							<FilterTime
-								pricing={pricing}
-								date={tempSelectedDate}
-								onConfirm={onConfirm}
-								filteredTime={selectedTime}
-								autoSelect={
-									!selectedTime || autoSelectTimeSlots
-								}
-								showContinueButton
-								isInDateTimeDrawer
-								routeToBookingFlow={routeToBookingFlow}
-								highlightSelectedTimeSlot={
-									highlightSelectedTimeSlot
-								}
-								fetchPricing={onFetchPricing}
-							/>
-						</TimeContainer>
-					</>
-				)}
-			</SeatmapDateTimeSelectionWrapper>
+				<SeatmapDateTimeSelectionWrapper
+					ref={drawerRef}
+					transitionType={transitionType}
+					onClick={swallowClick}
+				>
+					{isTransitioning ? (
+						<LoaderContainer>
+							<InlineLoader />
+						</LoaderContainer>
+					) : (
+						<>
+							<DatesContainer>
+								<HorizontalDateList
+									// @ts-expect-error
+									id={id}
+									selectedDate={tempSelectedDate ?? null}
+									pricing={pricing}
+									afterDateChange={onDateChange}
+									isLtt={isLtt}
+									isNarrow
+									onSeatMapDateChange={onTempDateChange}
+									onClickMoreDates={() => {
+										setTransitionType('toCalendar');
+										setTimeout(() => {
+											setInlineCalendarOpen(true);
+										}, SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME);
+									}}
+								/>
+							</DatesContainer>
+							<TimeContainer>
+								<div className='heading'>
+									{getTimeSlotHeading()}
+								</div>
+								<FilterTime
+									pricing={pricing}
+									date={tempSelectedDate}
+									onConfirm={onConfirm}
+									filteredTime={selectedTime}
+									autoSelect={
+										isBroadway
+											? false
+											: !selectedTime ||
+											  autoSelectTimeSlots
+									}
+									isBroadwayTimeSlot={isBroadway}
+									showContinueButton
+									isInDateTimeDrawer
+									routeToBookingFlow={routeToBookingFlow}
+									highlightSelectedTimeSlot={
+										highlightSelectedTimeSlot
+									}
+									fetchPricing={onFetchPricing}
+								/>
+							</TimeContainer>
+						</>
+					)}
+				</SeatmapDateTimeSelectionWrapper>
+			</Conditional>
 			<Conditional
 				if={(isCalendarOpen || isInlineCalendarOpen) && isOpen}
 			>
@@ -250,12 +294,9 @@ const SeatmapDateTimeSelectionDrawer = ({
 					highlightSelectedDate={!isCalendarOpen}
 					selectedDate={tempSelectedDate}
 					onTempDateChange={onTempDateChange}
-					afterDelayOnOverlayClick={() => {
-						handleToggle();
-						if (drawerRef && drawerRef.current)
-							drawerRef.current.style.visibility = 'visible';
-					}}
+					isBroadway={isBroadway}
 					onOverlayClick={() => {
+						if (isBroadway) return;
 						if (drawerRef && drawerRef.current) {
 							drawerRef.current.style.visibility = 'hidden';
 						}

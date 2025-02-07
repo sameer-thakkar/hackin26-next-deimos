@@ -10,4 +10,5 @@ export type TReservationModalProps = {
 	id: string;
 	seatsObject: any;
 	isDesktop: boolean;
+	isBroadwayExperiment?: boolean;
 };

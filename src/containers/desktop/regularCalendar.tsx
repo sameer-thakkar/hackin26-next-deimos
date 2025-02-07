@@ -4,8 +4,10 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
+import useSelectionState from 'Containers/common/broadwaySelectScreen/hooks/useSelectionState';
 import DateBig from 'Containers/common/dateBig';
 
 import Conditional from 'Components/common/conditional';
@@ -13,6 +15,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 /* Components, Containers */
 import Modal from 'Components/common/modalRevamped';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
+import SingleTypePaxSelector from 'Components/common/singleTypePaxSelector';
 import DummyCalendar from 'Components/desktop/dummyCalendar';
 
 import { CalendarNewSvg } from 'Assets/svg/calendar';
@@ -21,6 +24,7 @@ import { RightArrowSvgThicker } from 'Assets/svg/productPage';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
+import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getPriceFormatWithTrimRule } from 'Utils/currencyUtils';
 import { format, formatInMonthTitleFormat } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -31,6 +35,8 @@ import {
 	getCurrentCityCode,
 	getCurrentCurrency,
 } from 'Utils/stateUtils';
+
+import { setBookingPeople } from 'Actions/booking';
 
 import {
 	CALENDAR_CONSTS,
@@ -51,6 +57,7 @@ const CalendarWrapper = styled.div<{
 	animateClosing?: boolean;
 	close?: boolean;
 }>`
+	align-items: stretch;
 	@keyframes openAnimation {
 		from {
 			scale: 0.9;
@@ -263,6 +270,8 @@ const MonthScrollDir = { LEFT: -1, RIGHT: +1 };
 const TimeSlotWrapper = styled.div<{
 	delayAnimation: boolean;
 	isMultiTimeSlot?: boolean;
+	isBroadwayTimeSlot?: boolean;
+	skipAnimation?: boolean;
 }>`
 	@keyframes fadeIn {
 		from {
@@ -272,8 +281,9 @@ const TimeSlotWrapper = styled.div<{
 			opacity: 1;
 		}
 	}
-	opacity: 0;
-	animation: fadeIn 300ms ease-in
+	opacity: ${({ skipAnimation }) => (skipAnimation ? 1 : 0)};
+	animation: ${({ skipAnimation }) =>
+			skipAnimation ? 'none' : 'fadeIn 300ms ease-in'}
 		${({ delayAnimation }) => (delayAnimation ? '300ms' : '')} forwards;
 	width: 30.25rem;
 	flex-grow: 1;
@@ -281,6 +291,14 @@ const TimeSlotWrapper = styled.div<{
 	padding: 1rem
 		${({ isMultiTimeSlot }) => (isMultiTimeSlot ? '3.125rem' : '4.25rem')}
 		1rem 1.5rem;
+
+	${({ isBroadwayTimeSlot }) =>
+		isBroadwayTimeSlot &&
+		`display: flex;
+		flex-direction: column;
+		justify-content: space-between;
+		padding: 1rem 2rem;
+	`};
 	.date {
 		color: ${COLORS.GRAY.G3};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
@@ -290,6 +308,17 @@ const TimeSlotWrapper = styled.div<{
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 		margin: 0.25rem 0 1rem;
 	}
+`;
+
+const PaxSelectorWrapper = styled.div`
+	margin-top: 1.75rem;
+	.heading {
+		margin-top: 0;
+	}
+`;
+
+const ButtonWrapper = styled.div`
+	margin-top: auto;
 `;
 
 const RegularCalendar = ({
@@ -322,6 +351,9 @@ const RegularCalendar = ({
 	animateClosing = true,
 	routeToBookingFlow = true,
 	highlightSelectedDate = true,
+	isBroadwayTimeSlot = false,
+	onPeopleChange,
+	skipTimeSlotAnimation = false,
 }: any) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = useState(null);
@@ -335,6 +367,12 @@ const RegularCalendar = ({
 	);
 	const [dateSelectedInSecondMonth, setDateSelectedInSecondMonth] =
 		useState(false);
+
+	useEffect(() => {
+		if (isBroadwayTimeSlot && selectedDate) {
+			setTimeSlotsVisible(true);
+		}
+	}, [isBroadwayTimeSlot]);
 
 	const onMonthChange = (direction: any) => {
 		const months = [...inventoryListsMap.keys()];
@@ -682,6 +720,12 @@ const RegularCalendar = ({
 				?.length > 1
 		: undefined;
 	const { selectedTime } = booking ?? {};
+	const paxCount = timeSlotsVisible ? getTotalGuestCount(booking) : 0;
+
+	const allTimes =
+		timeSlotsVisible && availabilities
+			? getDistinctTimes(availabilities, { date: selectedDate })
+			: [];
 
 	if (!currVisibleMonth)
 		return (
@@ -716,33 +760,97 @@ const RegularCalendar = ({
 					</div>
 					<Conditional if={timeSlotsVisible}>
 						<TimeSlotWrapper
+							skipAnimation={skipTimeSlotAnimation}
 							delayAnimation={dateSelectedInSecondMonth}
 							isMultiTimeSlot={showTimeHeading}
+							isBroadwayTimeSlot={isBroadwayTimeSlot}
 						>
-							<Conditional if={selectedDate}>
-								<div className='date'>
-									{dayjs(selectedDate).format('MMM DD, YYYY')}
-								</div>
-							</Conditional>
+							<div>
+								<Conditional if={selectedDate}>
+									<div className='date'>
+										{dayjs(selectedDate).format(
+											'MMM DD, YYYY',
+										)}
+									</div>
+								</Conditional>
 
-							<div className='heading'>
-								{showTimeHeading
-									? strings.LTT.SELECT_TIME
-									: strings.LTT.AVAILABLE_TIME}
+								<div className='heading'>
+									{showTimeHeading
+										? strings.LTT.SELECT_TIME
+										: strings.LTT.AVAILABLE_TIME}
+								</div>
+								<FilterTime
+									pricing={pricing}
+									autoSelect={
+										!isBroadwayTimeSlot
+											? true
+											: allTimes?.length === 1
+									}
+									date={selectedDate}
+									filteredTime={selectedTime}
+									fetchPricing={onFetchPricing}
+									lang={lang}
+									showContinueButton
+									routeToBookingFlow={
+										!isBroadwayTimeSlot
+											? routeToBookingFlow
+											: false
+									}
+									isInCalendar
+									highlightSelectedTimeSlot={
+										isBroadwayTimeSlot
+									}
+									onConfirm={
+										!isBroadwayTimeSlot
+											? onClose
+											: undefined
+									}
+									isBroadwayTimeSlot={isBroadwayTimeSlot}
+								/>
+
+								<Conditional
+									if={isBroadwayTimeSlot && selectedTime}
+								>
+									<PaxSelectorWrapper>
+										<div className='heading'>
+											{strings.CP_SELECT_NUMBER_OF_TIX}
+										</div>
+										<SingleTypePaxSelector
+											id={id}
+											isInCalendar={true}
+											pricing={pricing}
+											booking={booking}
+											onPeopleChange={onPeopleChange}
+											maxPax={6}
+											broadwayClick={null}
+											isDesktop={true}
+										/>
+									</PaxSelectorWrapper>
+								</Conditional>
 							</div>
-							<FilterTime
-								pricing={pricing}
-								date={selectedDate}
-								filteredTime={selectedTime}
-								fetchPricing={onFetchPricing}
-								lang={lang}
-								autoSelect
-								showContinueButton
-								routeToBookingFlow={routeToBookingFlow}
-								isInCalendar
-								highlightSelectedTimeSlot={false}
-								onConfirm={onClose}
-							/>
+							<Conditional
+								if={
+									isBroadwayTimeSlot &&
+									selectedTime &&
+									paxCount
+								}
+							>
+								<ButtonWrapper>
+									<Button
+										as='button'
+										onClick={onClose}
+										primaryText={strings.NEXT}
+										size='medium'
+										state='default'
+										btnType='primary'
+										variant='primary'
+										data-qa-marker={
+											'cta-proceed-to-payment'
+										}
+										data-qa-id={'cta-proceed-to-payment'}
+									/>
+								</ButtonWrapper>
+							</Conditional>
 						</TimeSlotWrapper>
 					</Conditional>
 				</CalendarWrapper>
@@ -760,4 +868,12 @@ const mapStateToProps = (state: any) => {
 	};
 };
 
-export default connect(mapStateToProps)(RegularCalendar);
+const mapDispatchToProps = (dispatch: any) => {
+	return {
+		onPeopleChange({ id, pricing, people }: any) {
+			dispatch(setBookingPeople({ id, pricing, people }));
+		},
+	};
+};
+
+export default connect(mapStateToProps, mapDispatchToProps)(RegularCalendar);

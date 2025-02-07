@@ -1799,6 +1799,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			TIME_SELECTION_HEADER: 'Kies voorstellingstijd',
 			PAX_SELECTION_HEADER: 'Aantal tickets',
 			SEAT_SELECTION_HEADER: 'Kies zitplaats',
+			YOUR_PREFERENCES: 'Jouw voorkeur',
 		},
 
 		BUTTON_CONFIRM: 'Bevestigen',

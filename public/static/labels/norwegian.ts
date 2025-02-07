@@ -1328,6 +1328,7 @@ export const NO = {
 			TIME_SELECTION_HEADER: 'Hvilket tidspunkt foretrekker du?',
 			PAX_SELECTION_HEADER: 'Hvor mange billetter?',
 			SEAT_SELECTION_HEADER: 'Hvor vil du sitte?',
+			YOUR_PREFERENCES: 'Dine valg',
 		},
 
 		BUTTON_CONFIRM: 'Bekreft',

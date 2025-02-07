@@ -7,4 +7,7 @@ export type SeatmapDateTimeSelectionDrawerProps = {
 	routeToBookingFlow?: boolean;
 	openCalendarFirst?: boolean;
 	highlightSelectedTimeSlot?: boolean;
+	isBroadway?: boolean;
+	selectionStage?: string;
+	setSelectionStage?: (selectionStage: string) => void;
 };

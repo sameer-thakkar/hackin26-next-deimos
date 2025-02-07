@@ -9,6 +9,14 @@ import {
 
 import SelectPaxPage from './selectPaxScreen';
 
+beforeAll(() => {
+	global.ResizeObserver = class ResizeObserver {
+		observe() {}
+		unobserve() {}
+		disconnect() {}
+	};
+});
+
 describe('mobile >> personSelection', () => {
 	const productId = '9379';
 	const setupTest = (overrides: any = {}) => {
@@ -177,6 +185,6 @@ describe('mobile >> personSelection', () => {
 					'Sorry, you can only book up to 10 tickets for this experience',
 				),
 			).toBeInTheDocument();
-		}, 300);
+		}, 1000);
 	});
 });

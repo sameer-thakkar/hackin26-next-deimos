@@ -33,21 +33,6 @@ export const SeatingChartWrapper = styled.div<{
 	background: ${({ $isDesktop, $showShadow }) =>
 		$isDesktop ? colors.WHITE : $showShadow ? colors.WHITE : 'transparent'};
 
-	.loader {
-		height: 100% !important;
-		width: 100%;
-		border-radius: 8px;
-		background: ${colors.GREY['F8']};
-		animation: ${shine} 2s infinite linear forwards;
-		background: linear-gradient(
-			to right,
-			#f0f0f0 8%,
-			#f9f7f7 38%,
-			#f0f0f0 54%
-		);
-		background-size: 400px 100%;
-	}
-
 	svg {
 		height: 100% !important;
 		width: 100%;

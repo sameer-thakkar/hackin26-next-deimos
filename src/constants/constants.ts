@@ -2631,8 +2631,19 @@ export const COUPON_ERROR = {
 	LOGIN_ERROR_CODE: 'CAL-0408',
 };
 
-export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019];
-export const DISABLE_SELECT_PAGE_TGIDS = ['25089', '2449'];
+export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
+export const DISABLE_SELECT_PAGE_TGIDS = [
+	'25089',
+	'2449',
+	'7148',
+	'846',
+	'7654',
+	'11899',
+	'16959',
+	'16156',
+	'24878',
+	'18288',
+];
 
 export const PAYPAL_SDK = 'PAYPAL_SDK';
 
@@ -3432,3 +3443,10 @@ export const SCARCITY_BOOSTER_TYPE: Record<
 };
 
 export const SENSITIVE_COLLECTION_IDS = [4426, 2659, 2660, 5320];
+
+export const BROADWAY_SECTION_STATES = {
+	DATE: 'date',
+	TIME: 'time',
+	PAX: 'pax',
+	DEFAULT: 'default',
+};
