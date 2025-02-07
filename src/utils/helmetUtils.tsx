@@ -5,7 +5,6 @@ import stringToReactElement from 'htmr';
 
 import Conditional from 'Components/common/conditional';
 
-import { checkNoIndex } from 'Utils/hostUtils';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
@@ -73,11 +72,10 @@ const HelmetUtilities = (props: any) => {
 		: tempMetaDescription;
 
 	const getMetaRobotsContent = () => {
-		const isPageNoIndexed = checkNoIndex({ host, isNoIndex });
 		switch (true) {
-			case isPageNoIndexed && isNoIndexFollow:
+			case isHeadoutSubdomain || (isNoIndex && isNoIndexFollow):
 				return 'noindex, follow';
-			case isPageNoIndexed:
+			case isNoIndex:
 				return 'noindex';
 			default:
 				return 'index, follow';
