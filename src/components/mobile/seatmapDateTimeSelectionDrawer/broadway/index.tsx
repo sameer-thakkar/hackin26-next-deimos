@@ -202,6 +202,7 @@ const BroadwayDateTimeSelectionDrawer = ({
 							);
 						}, 300);
 					}}
+					disableContentScroll
 				>
 					<Conditional if={contentLoading}>
 						<BroadwaySelectionLoaderContainer>

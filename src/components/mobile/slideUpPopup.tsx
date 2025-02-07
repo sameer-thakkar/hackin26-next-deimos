@@ -28,6 +28,7 @@ const DrawerContainer = styled.div<{
 	$animationState?: string | null;
 	$hideScrollBar?: boolean;
 	$disableTop?: boolean;
+	$disableContentScroll?: boolean;
 }>`
 	position: fixed;
 	${({ $disableTop }) => (!$disableTop ? 'top: 0;' : '')};
@@ -64,7 +65,9 @@ const DrawerContainer = styled.div<{
 		border-top-right-radius: 1.25rem;
 		padding-bottom: 3.75rem;
 		overflow-y: scroll;
-		overflow: hidden;
+
+		${({ $disableContentScroll }) =>
+			$disableContentScroll ? 'overflow: hidden;' : ''}
 
 		transform: ${({ $animationState }) =>
 			$animationState === 'enter' ? 'translateY(0)' : 'translateY(100%)'};
@@ -156,6 +159,7 @@ export interface ISlideUpPoupup {
 	disableTopPositionForDrawer?: boolean;
 	shouldAllowUserToClosePopup?: () => boolean;
 	onBackgroundClick?: (e: React.MouseEvent<HTMLDivElement>) => void;
+	disableContentScroll?: boolean;
 }
 
 const SlideUpPopup: React.ForwardRefExoticComponent<
@@ -185,6 +189,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 		disableTopPositionForDrawer = false,
 		shouldAllowUserToClosePopup = () => true,
 		onBackgroundClick,
+		disableContentScroll,
 	} = props;
 
 	const [animationState, setAnimationState] = useState<string>('');
@@ -254,6 +259,7 @@ const SlideUpPopup: React.ForwardRefExoticComponent<
 			$animationState={animationState}
 			$hideScrollBar={hideScrollBar}
 			$disableTop={disableTopPositionForDrawer}
+			$disableContentScroll={disableContentScroll}
 			className='drawer-container'
 			onClick={onBackgroundClick}
 		>
