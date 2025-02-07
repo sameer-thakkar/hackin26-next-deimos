@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
-import { checkNoIndex } from 'Utils/hostUtils';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
@@ -18,6 +17,7 @@ import {
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
+	HEADOUT_DOMAIN,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -45,6 +45,8 @@ const HelmetUtilities = (props: any) => {
 		prevUrl,
 	} = props;
 
+	const isNotHOMainDomain = host !== HEADOUT_DOMAIN;
+
 	const canonicalUrl = React.useMemo(() => {
 		// this updates canonical URL on client side route change (usually for filters/sort/pagination)
 		const queryParams =
@@ -68,11 +70,10 @@ const HelmetUtilities = (props: any) => {
 		: tempMetaDescription;
 
 	const getMetaRobotsContent = () => {
-		const isPageNoIndexed = checkNoIndex({ host, isNoIndex });
 		switch (true) {
-			case isPageNoIndexed && isNoIndexFollow:
+			case isNotHOMainDomain || (isNoIndex && isNoIndexFollow):
 				return 'noindex, follow';
-			case isPageNoIndexed:
+			case isNoIndex:
 				return 'noindex';
 			default:
 				return 'index, follow';
@@ -102,20 +103,16 @@ const HelmetUtilities = (props: any) => {
 		return tags.reduce((tag, allTags) => `${allTags} \n ${tag}`, '');
 	};
 
+	const finalCanonicalUrl =
+		canonicalUrl && !isNotHOMainDomain
+			? replaceTestingEnvURLwithProductionURL(canonicalUrl)
+			: !removeCanonical && !isNotHOMainDomain
+			? replaceTestingEnvURLwithProductionURL(currentUrl)
+			: null;
+
 	return (
 		<Head>
 			<title translate='no'>{title || 'Headout'}</title>
-			{canonicalUrl ? (
-				<link
-					rel='canonical'
-					href={replaceTestingEnvURLwithProductionURL(canonicalUrl)}
-				/>
-			) : !removeCanonical ? (
-				<link
-					rel='canonical'
-					href={replaceTestingEnvURLwithProductionURL(currentUrl)}
-				/>
-			) : null}
 			{nextUrl ? <link rel='next' href={nextUrl} /> : null}
 			{prevUrl ? <link rel='prev' href={prevUrl} /> : null}
 			{metaDescriptionTags
@@ -127,6 +124,9 @@ const HelmetUtilities = (props: any) => {
 				<meta name='description' content={metaDescription} />
 			) : null}
 			{<meta name='robots' content={getMetaRobotsContent()} />}
+			{finalCanonicalUrl && (
+				<link rel='canonical' href={finalCanonicalUrl} />
+			)}
 			{metaTags
 				? metaTags.map((item: any) => {
 						/* Workaround to prevent `&` in query params encoded to `&amp;` */
