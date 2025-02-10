@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -188,9 +188,10 @@ type HorizontalTourDateListProps = {
 	scrollToSelectionBlock?: () => void;
 	currenciesMap: ICurrency[];
 	selectedVariantId: string;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
-class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps> {
+class HorizontalTourDateList extends Component<HorizontalTourDateListProps> {
 	static getDateStrFromMomentDate(date: any) {
 		return date.format('YYYY-MM-DD');
 	}
@@ -370,7 +371,12 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 	};
 
 	getDateBlocks = () => {
-		const { selectedTourDate, inventoryData, currenciesMap } = this.props;
+		const {
+			selectedTourDate,
+			inventoryData,
+			currenciesMap,
+			showOriginalPriceAsPrimary,
+		} = this.props;
 		// @ts-expect-error TS(7034): Variable 'dateBlocks' implicitly has type 'any[]' ... Remove this comment to see the full error message
 		const dateBlocks = [];
 		const datesToDisplay = (this as any).datesToDisplay;
@@ -378,16 +384,13 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 		const { inventoryMap: minInventoryMap, currency } = inventoryData;
 		datesToDisplay.forEach((dateStr: any, i: any) => {
 			const invList = minInventoryMap?.[dateStr];
-			const priceTag = getPriceTagFromCalendarInv(
-				minInventoryMap?.[dateStr],
-				currency,
-			);
+			const priceTag = getPriceTagFromCalendarInv(invList, currency);
 			let priceAsString = 'NA';
 			if (priceTag && this.state.trimRule != null) {
-				const { price, currency } = priceTag;
+				const { price, originalPrice, currency } = priceTag;
 				const currencyObj = currenciesMap[currency];
 				priceAsString = getPriceFormatWithTrimRule(
-					price,
+					showOriginalPriceAsPrimary ? originalPrice : price,
 					currencyObj,
 					this.state.trimRule,
 				);
@@ -531,6 +534,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 			selectedTourDate,
 			inventoryData,
 			currenciesMap,
+			showOriginalPriceAsPrimary,
 		} = this.props;
 		if (!inventoryData) return null;
 		const currencyObj = currenciesMap[inventoryData.currency];
@@ -569,6 +573,7 @@ class HorizontalTourDateList extends React.Component<HorizontalTourDateListProps
 						tourId={tourId}
 						changeTourDate={this.onTourDateChange}
 						selectedTourDate={selectedTourDate}
+						showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 					/>
 				</Conditional>
 			</TourDateListWrapper>

@@ -147,6 +147,7 @@ const DateListCalendar = ({
 	currenciesMap,
 	lang = 'en',
 	isSvgCalendar = false,
+	showOriginalPriceAsPrimary = false,
 }: any) => {
 	const inventoryMonths = inventoryListsMap.keys();
 	const pricingTrimRule = usePricingTrimingRule(
@@ -175,7 +176,7 @@ const DateListCalendar = ({
 				const cutPrice =
 					originalPrice > price ? floorPrice(originalPrice) : null;
 				const priceToDisplay = getPriceFormatWithTrimRule(
-					price,
+					showOriginalPriceAsPrimary ? cutPrice : price,
 					currencyObj,
 					pricingTrimRule,
 				);
@@ -195,7 +196,7 @@ const DateListCalendar = ({
 					>
 						<span className='formatted-date'>{localeDate}</span>
 						<div className='price-wrapper'>
-							{cutPrice && (
+							{!showOriginalPriceAsPrimary && cutPrice && (
 								<span className='original-price'>
 									{getPriceFormatWithTrimRule(
 										cutPrice,

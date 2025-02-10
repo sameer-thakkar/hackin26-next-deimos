@@ -1,7 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Router, { withRouter } from 'next/router';
+import Router, { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -42,6 +42,7 @@ import {
 	validateComboPaxRatio,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -71,10 +72,12 @@ import { resetBookingStore, setBookingVariantId } from 'Actions/booking';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
+	HSID_DEFAULT_VALUE,
 	NOTIFY_TOAST_TYPES,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -118,37 +121,38 @@ const TotalPayable = styled.div<{ $allTourDatesSelected?: boolean }>`
 	margin-bottom: 3rem;
 `;
 
-type ComboSelectScreenProps = {
-	product?: any;
-	pricing?: any;
-	booking?: any;
-	breakup?: any;
-	setTime: (...args: any[]) => any;
-	host: string;
-	router?: any;
-	domainConfig?: any;
-	checkoutMetadata?: any;
-	onFetchCheckoutMetadata?: any;
-	hsid?: string;
-	selectedVariantId: string;
-};
-
-const ComboSelectScreen = ({
-	pricing,
-	product,
-	booking,
-	breakup,
-	router,
-	domainConfig,
-	checkoutMetadata,
-	onFetchCheckoutMetadata,
-	selectedVariantId,
-}: ComboSelectScreenProps) => {
+const ComboSelectScreen = () => {
 	const dispatch = useDispatch();
+	const router = useRouter();
+	const { id, couponCode } = router.query as Record<string, string>;
 	const [pageLoadTracked, setPageLoaded] = useState(false);
 	const [showLiveInventoryPopup, toggleLiveInventoryPopup] = useState(false);
-	const { couponCode } = router.query;
-	const { id, liveInventoryCheck } = product;
+
+	const {
+		pricing,
+		product,
+		booking,
+		breakup,
+		domainConfig,
+		checkoutMetadata,
+		selectedVariantId,
+		hsid,
+	} = useSelector(state => ({
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		booking: getBooking(state, id),
+		breakup: getBreakup(state),
+		host: getHost(state),
+		hsid: getSandboxID(state),
+		domainConfig: getDomainConfig(state),
+		selectedVariantId: getSelectedVariantId(state, id),
+		checkoutMetadata: getCheckoutMetadataById({
+			state,
+			id,
+		}),
+	}));
+
+	const { liveInventoryCheck } = product;
 	const { tourIds } = pricing;
 	const tourSelections = booking?.comboSelections;
 	let unchosenTourDateIndexes: number[] = [];
@@ -192,12 +196,23 @@ const ComboSelectScreen = ({
 			booking,
 			pricing,
 		});
-		onFetchCheckoutMetadata({ ...checkoutMetadatRequestObject });
-	}, [booking, onFetchCheckoutMetadata, pricing]);
+		dispatch(fetchCheckoutMetadata({ ...checkoutMetadatRequestObject }));
+	}, [booking, pricing]);
 
 	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
+
+	const showOriginalPriceAsPrimary = useMemo(() => {
+		if (!hsid || hsid === HSID_DEFAULT_VALUE) return false;
+		return (
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.COMBO_SCRATCH_PRICE_EXPERIMENT,
+				hsid,
+				true,
+			) === VARIANTS.TREATMENT
+		);
+	}, [hsid]);
 
 	useEffect(() => {
 		if (!pricing || !product || !booking) return;
@@ -284,6 +299,20 @@ const ComboSelectScreen = ({
 				'Error Message': 'Date not selected',
 			});
 			return;
+		}
+
+		for (const tourId of tourIds) {
+			const comboSelections = booking?.comboSelections?.[tourId];
+			if (!comboSelections?.selectedTourTime) {
+				notify.show(
+					strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE,
+					NOTIFY_TOAST_TYPES.ERROR,
+					5000,
+				);
+				const tourIndex = tourIds.indexOf(tourId);
+				scrollToTour(tourIndex);
+				return;
+			}
 		}
 
 		if (hasInvalidSelections()) {
@@ -424,6 +453,7 @@ const ComboSelectScreen = ({
 			scrollRef={scrollRef}
 			displayDateErrorMessage={displayDateErrorMessage}
 			unchosenTourDateIndexes={unchosenTourDateIndexes}
+			showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 		/>
 	));
 
@@ -497,6 +527,9 @@ const ComboSelectScreen = ({
 							showPriceChangeStrip={false}
 							scrollToTour={scrollToTour}
 							unchosenTourDateIndexes={unchosenTourDateIndexes}
+							showComboDiscountApplicationBanner={
+								showOriginalPriceAsPrimary
+							}
 							clickToActionLoadingState={
 								isLiveInventoryCheckInProgress
 							}
@@ -514,30 +547,4 @@ const ComboSelectScreen = ({
 	);
 };
 
-const mapDispatchToProps = {
-	onFetchCheckoutMetadata: fetchCheckoutMetadata,
-};
-
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { id } = ownProps.router.query;
-	return {
-		pricing: getPricing(state, id),
-		product: getProduct(state, id),
-		booking: getBooking(state, id),
-		breakup: getBreakup(state),
-		host: getHost(state),
-		hsid: getSandboxID(state),
-		domainConfig: getDomainConfig(state),
-		selectedVariantId: getSelectedVariantId(state, id),
-		checkoutMetadata: getCheckoutMetadataById({
-			state,
-			id,
-		}),
-	};
-};
-
-const ComboSelectPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(ComboSelectScreen),
-);
-
-export default ComboSelectPage;
+export default ComboSelectScreen;

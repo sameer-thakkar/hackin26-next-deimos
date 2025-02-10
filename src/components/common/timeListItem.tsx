@@ -647,6 +647,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	isExperimentalCard?: boolean;
 	isCrossSell?: boolean;
 	showScarcityBoostersTimeListItem?: boolean;
+	tourId?: any;
 };
 
 const TimeListItem = memo(
@@ -668,6 +669,7 @@ const TimeListItem = memo(
 		isExperimentalCard,
 		isCrossSell = false,
 		showScarcityBoostersTimeListItem,
+		tourId,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
 
@@ -879,6 +881,7 @@ const TimeListItem = memo(
 				isActive={isActive}
 				data-active={isActive}
 				data-qa-marker='time-list-item'
+				id={`time-list-item-${tourId}`}
 				$isExperimentalCard={isExperimentalCard}
 				$showScarcityBoostersTimeListItem={
 					showScarcityBoostersTimeListItem

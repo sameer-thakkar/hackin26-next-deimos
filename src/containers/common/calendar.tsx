@@ -126,6 +126,7 @@ const Calendar = ({
 	showLoader = true,
 	isBroadway = false,
 	isSvgCalendar = false,
+	showOriginalPriceAsPrimary = false,
 	showRawCalendar = false,
 	skipTimeSlotAnimation = false,
 }: any) => {
@@ -312,6 +313,7 @@ const Calendar = ({
 
 	const priceOf = (inventory: any) => {
 		if (!inventory) return Number.MAX_SAFE_INTEGER;
+		if (showOriginalPriceAsPrimary) return inventory.retailPrice;
 		return inventory?.listingPrice;
 	};
 
@@ -693,6 +695,7 @@ const Calendar = ({
 		highlightSelectedDate,
 		showDiscountStars: isSeatmap,
 		isSvgCalendar,
+		showOriginalPriceAsPrimary,
 		showRawCalendar,
 		skipTimeSlotAnimation,
 		isBroadwayTimeSlot: isBroadway,

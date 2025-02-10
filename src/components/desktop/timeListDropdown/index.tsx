@@ -1,5 +1,6 @@
-import React, { useEffect, useRef } from 'react';
-import { connect, useSelector } from 'react-redux';
+import React, { useEffect, useRef, useState } from 'react';
+import { connect, useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.groupby'. Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
@@ -21,7 +22,7 @@ import {
 import { timeComparator } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isElementInViewport, takeOutKeys } from 'Utils/gen';
-import { getMinPriceTag } from 'Utils/pricingUtils';
+import { getMinPriceTag, getPriceTag, getTour } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
@@ -34,13 +35,16 @@ import {
 } from 'Utils/stateUtils';
 import { getOpenCloseTime } from 'Utils/tourUtils';
 
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
+import { setTourTime } from 'Actions/booking';
+
+import { BOOKING_FLOW_TYPE, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
 	dropdownContentStyles,
 	scarcityBoosterStyles,
+	scrollBarPaddingOverride,
 	StyledTimeListDropdown,
 	triggerStyles,
 } from './style';
@@ -57,6 +61,9 @@ type TProps = {
 	onOpen: () => void;
 	onClose: () => void;
 	onItemSelect: (selectedTimeKey: any) => void;
+	tourId?: string;
+	isUserTriggered?: boolean;
+	setIsTimeDropdownOpen: (open: boolean) => void;
 };
 
 const TimeListDropdown = ({
@@ -70,16 +77,24 @@ const TimeListDropdown = ({
 	onClose,
 	onItemSelect,
 	openUpwards,
+	tourId,
 	highlightText,
+	isUserTriggered,
+	setIsTimeDropdownOpen,
 }: TProps) => {
-	const { selectedTime, selectedTourId, selectedDate } = booking;
+	const { selectedTourId, selectedDate, comboSelections } = booking;
+	const { selectedTourTime, selectedTourDate } =
+		comboSelections?.[tourId as string] ?? {};
+
 	const { hsid } = useSelector((state: any) => ({
 		hsid: getSandboxID(state),
 	}));
 
 	const listRef = useRef<HTMLDivElement>(null);
+	const isCombo = product?.flowType === BOOKING_FLOW_TYPE.COMBO;
 
 	useEffect(() => {
+		if (!isUserTriggered) return;
 		const timeoutId = setTimeout(() => {
 			const dropdownContent = document.querySelector(
 				'[data-radix-popper-content-wrapper] .list-dropdown-content',
@@ -90,11 +105,9 @@ const TimeListDropdown = ({
 					0,
 					80,
 				);
-
 				if (!isDropdownContentInViewport) {
 					const rect = dropdownContent.getBoundingClientRect();
 					const scrollY = window.scrollY;
-
 					// If dropdown extends below viewport
 					if (rect.bottom > window.innerHeight) {
 						const overflowBottom = rect.bottom - window.innerHeight;
@@ -107,14 +120,14 @@ const TimeListDropdown = ({
 			}
 		}, 200);
 		return () => clearTimeout(timeoutId);
-	}, [isOpen]);
+	}, [isOpen, selectedTourDate]);
 
 	useEffect(() => {
 		const timeoutId = setTimeout(() => {
-			if (listRef.current && isOpen) {
-				const activeTimeElement = document.querySelectorAll(
-					'[data-active="true"]',
-				)?.[1] as HTMLElement;
+			if (listRef.current && isOpen && tourId) {
+				const activeTimeElement = document.getElementById(
+					`time-list-item-${tourId}`,
+				) as HTMLElement;
 
 				if (!activeTimeElement) return;
 
@@ -134,7 +147,7 @@ const TimeListDropdown = ({
 		}, 200);
 
 		return () => clearTimeout(timeoutId);
-	}, [listRef, isOpen]);
+	}, [listRef, isOpen, selectedTourDate]);
 
 	const usingScarcityBoosters =
 		getABTestingVariantBySandboxId(
@@ -150,15 +163,140 @@ const TimeListDropdown = ({
 		selectedDate,
 		selectedTourId,
 	);
-	const singleTimeSlotMode = timeInventoryMap?.length === 1;
-	const timeSlotsList = getTimeSlotsList({
-		id,
-		product,
-		pricing,
-		booking,
-		timeInventoryMap,
-	});
 
+	const isMounted = useRef(false);
+	const timeDropDownRef = useRef<HTMLDivElement>(null);
+	const triggerRef = useRef<HTMLButtonElement>(null);
+
+	const [hasContentScroll, setHasContentScroll] = useState(false);
+
+	const dispatch = useDispatch();
+	const router = useRouter();
+
+	const timeSlotsList = isCombo
+		? getComboTimeSlotsList({
+				product,
+				pricing,
+				booking,
+				tourId,
+		  })
+		: getTimeSlotsList({
+				id,
+				product,
+				pricing,
+				booking,
+				timeInventoryMap,
+		  });
+
+	useEffect(() => {
+		if (isCombo && tourId && product && pricing) {
+			const comboTimeList = getComboTimeSlotsList({
+				product,
+				pricing,
+				booking,
+				tourId,
+			});
+
+			if (!comboTimeList?.length) return;
+
+			const selectedIndex = comboTimeList?.findIndex(
+				(x: any) => x.timeSlot === selectedTourTime,
+			);
+
+			if (comboTimeList?.length === 1 || !isMounted.current) {
+				dispatch(
+					setTourTime(
+						{
+							id,
+							time: comboTimeList[0]?.timeSlot,
+							tourId,
+							tourIds: pricing.tourIds,
+							defaultSelection: true,
+						},
+						false,
+					),
+				);
+				isMounted.current = true;
+				return;
+			}
+
+			if (selectedIndex === -1) {
+				dispatch(
+					setTourTime(
+						{
+							id,
+							time: null,
+							tourId,
+							tourIds: pricing.tourIds,
+							defaultSelection: true,
+						},
+						false,
+					),
+				);
+				setIsTimeDropdownOpen(true);
+				const query = { ...router.query };
+				delete query[`time.${tourId}`];
+				router.replace({ query }, undefined, { shallow: true });
+				return;
+			}
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedTourDate, product, pricing, tourId]);
+
+	useEffect(() => {
+		if (router?.query?.[`time.${tourId}`] && isCombo) {
+			const comboTimeList = getComboTimeSlotsList({
+				product,
+				pricing,
+				booking,
+				tourId,
+			});
+			const selectedTime = router?.query?.[`time.${tourId}`];
+			const selectedIndex = comboTimeList?.findIndex(
+				(x: any) => x.timeSlot === selectedTime,
+			);
+			if (selectedIndex !== -1) {
+				dispatch(
+					setTourTime(
+						{
+							id,
+							time: selectedTime,
+							tourId,
+							tourIds: pricing.tourIds,
+							defaultSelection: false,
+						},
+						true,
+					),
+				);
+				setIsTimeDropdownOpen(false);
+				return;
+			}
+		}
+	}, []);
+
+	useEffect(() => {
+		setTimeout(() => {
+			if (timeDropDownRef.current && isOpen) {
+				const dropdownElement = timeDropDownRef.current;
+				const rootFontSize = parseFloat(
+					getComputedStyle(document.documentElement).fontSize,
+				);
+				const fullContentHeight =
+					dropdownElement.scrollHeight / rootFontSize;
+
+				if (fullContentHeight > 25) {
+					setHasContentScroll(true);
+				} else {
+					setHasContentScroll(false);
+				}
+			}
+		}, 10);
+	}, [timeDropDownRef, isOpen, selectedTourDate]);
+
+	const singleTimeSlotMode =
+		product?.flowType === BOOKING_FLOW_TYPE.COMBO
+			? timeSlotsList?.length === 1
+			: timeInventoryMap?.length === 1;
 	// Single time slot case
 	if (timeSlotsList?.length === 1) {
 		const {
@@ -218,9 +356,15 @@ const TimeListDropdown = ({
 
 	// Multiple time slots case
 	if (timeSlotsList && timeSlotsList.length > 1) {
-		const selectedIndex = timeSlotsList.findIndex(
-			(x: any) => x.key === selectedTime,
-		);
+		const selectedIndex =
+			product?.flowType === 'COMBO'
+				? timeSlotsList.findIndex(
+						(x: any) => x.timeSlot === selectedTourTime,
+				  )
+				: timeSlotsList.findIndex(
+						(x: any) => x.key === booking?.selectedTime,
+				  );
+
 		const selectedTimeSlot = timeSlotsList[selectedIndex];
 
 		return (
@@ -235,7 +379,12 @@ const TimeListDropdown = ({
 					modal={false}
 				>
 					<Dropdown.Trigger
-						className={cx('core-dropdown', 'list', triggerStyles)}
+						className={cx(
+							'core-dropdown',
+							'list',
+							triggerStyles,
+							`trigger-${tourId}`,
+						)}
 						data-qa-marker='time-dropdown'
 					>
 						{selectedTimeSlot?.timeSlot ? (
@@ -257,7 +406,9 @@ const TimeListDropdown = ({
 								tour={selectedTimeSlot?.tour}
 								openCloseTime={selectedTimeSlot?.openCloseTime}
 								showScarcityBoostersTimeListItem={
-									usingScarcityBoosters
+									product?.flowType === 'COMBO'
+										? false
+										: usingScarcityBoosters
 								}
 							/>
 						) : (
@@ -276,6 +427,7 @@ const TimeListDropdown = ({
 						className={cx(
 							dropdownContentStyles,
 							'list-dropdown-content',
+							hasContentScroll ? scrollBarPaddingOverride : '',
 							usingScarcityBoosters ? scarcityBoosterStyles : '',
 						)}
 						side={openUpwards ? 'top' : 'bottom'}
@@ -286,39 +438,79 @@ const TimeListDropdown = ({
 							e.preventDefault();
 						}}
 						data-qa-marker='time-dropdown-list'
+						onInteractOutside={event => {
+							if (!isCombo) return;
+							const target = event.target as HTMLElement;
+							const hasDateBtnParent = target.closest(
+								'[data-qa-marker="tour-date-btn"]',
+							);
+							if (hasDateBtnParent) {
+								event.preventDefault();
+							}
+						}}
 					>
-						<div ref={listRef}>
-							{timeSlotsList.map((timeSlot: any) => (
-								<Dropdown.Item
-									key={timeSlot.timeSlot}
-									className='list-item'
-									onSelect={() => {
-										onItemSelect(timeSlot.timeSlot);
-										onClose();
-									}}
-								>
-									<TimeListItem
-										tgid={id}
+						<div ref={timeDropDownRef}>
+							<div ref={listRef}>
+								{timeSlotsList.map((timeSlot: any) => (
+									<Dropdown.Item
 										key={timeSlot.timeSlot}
-										timeSlot={timeSlot.timeSlot}
-										isActive={timeSlot.isActive}
-										isHovered={false}
-										priceTag={timeSlot.priceTag}
-										singleTimeSlotMode={singleTimeSlotMode}
-										hasSingleVariant={
-											timeSlot.hasSingleVariant
-										}
-										duration={timeSlot.duration}
-										inventoryType={timeSlot.inventoryType}
-										inventory={timeSlot.inventory}
-										tour={timeSlot.tour}
-										openCloseTime={timeSlot.openCloseTime}
-										showScarcityBoostersTimeListItem={
-											usingScarcityBoosters
-										}
-									/>
-								</Dropdown.Item>
-							))}
+										className='list-item'
+										onSelect={() => {
+											onItemSelect(timeSlot.timeSlot);
+											onClose();
+										}}
+									>
+										<TimeListItem
+											tgid={id}
+											key={timeSlot.timeSlot}
+											timeSlot={timeSlot.timeSlot}
+											isActive={timeSlot.isActive}
+											isHovered={false}
+											priceTag={timeSlot.priceTag}
+											singleTimeSlotMode={
+												singleTimeSlotMode
+											}
+											tourId={tourId}
+											hasSingleVariant={
+												timeSlot.hasSingleVariant
+											}
+											duration={timeSlot.duration}
+											inventoryType={
+												timeSlot.inventoryType
+											}
+											inventory={timeSlot.inventory}
+											tour={timeSlot.tour}
+											openCloseTime={
+												timeSlot.openCloseTime
+											}
+											showScarcityBoostersTimeListItem={
+												usingScarcityBoosters
+											}
+											{...(isCombo && {
+												onDropDownItemSelect: () => {
+													dispatch(
+														setTourTime(
+															{
+																id,
+																time: timeSlot.timeSlot,
+																tourId,
+																tourIds:
+																	pricing.tourIds,
+																defaultSelection:
+																	false,
+															},
+															true,
+														),
+													);
+													setIsTimeDropdownOpen(
+														false,
+													);
+												},
+											})}
+										/>
+									</Dropdown.Item>
+								))}
+							</div>
 						</div>
 					</Dropdown.Content>
 				</Dropdown.Root>
@@ -337,6 +529,52 @@ const TimeListDropdown = ({
 	}
 
 	return null;
+};
+
+export const getComboTimeSlotsList = ({
+	id,
+	product,
+	pricing,
+	tourId,
+	booking,
+}: any) => {
+	if (!booking?.comboSelections?.[tourId]) return [];
+
+	const { selectedTourDate, selectedTourTime } = booking?.comboSelections?.[
+		tourId
+	] as any;
+	const { inventoryMapByTourDate } = pricing;
+	const hasSingleVariant = !hasMultipleAvailableVariants(product);
+	const tour = getTour(pricing, tourId);
+	const invSlots = inventoryMapByTourDate?.[tourId]?.[selectedTourDate];
+
+	return invSlots
+		?.map((timeSlot: any, index: number) => {
+			const { duration, endTime } = getSchedule(tour, timeSlot);
+
+			const { startTime } = timeSlot;
+
+			const inventoryType = getInventoryType(tour);
+
+			return {
+				id,
+				key: index,
+				timeSlot: startTime,
+				isActive: startTime === selectedTourTime,
+				priceTag: getPriceTag(timeSlot, pricing?.currency),
+				hasSingleVariant,
+				duration,
+				inventoryType,
+				inventory: timeSlot,
+				tour,
+				openCloseTime: getOpenCloseTime(
+					startTime,
+					endTime,
+					inventoryType,
+				),
+			};
+		})
+		.sort((a: any, b: any) => timeComparator(a, b));
 };
 
 export const getTimeInvMap = (

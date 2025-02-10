@@ -16,6 +16,7 @@ type Props = {
 	hasSingleVariant?: boolean;
 	showFrom?: boolean;
 	isCrossSell?: boolean;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
 const PriceInfo = ({
@@ -23,6 +24,7 @@ const PriceInfo = ({
 	priceTag,
 	showFrom,
 	isCrossSell = false,
+	showOriginalPriceAsPrimary = false,
 }: Props) => {
 	if (!priceTag) {
 		return null;
@@ -42,7 +44,9 @@ const PriceInfo = ({
 				className='left-right-section'
 				left={
 					<span className='original-price'>
-						<Conditional if={showScratchPrice}>
+						<Conditional
+							if={showScratchPrice && !showOriginalPriceAsPrimary}
+						>
 							{formatPrice(originalPrice, currency)}
 						</Conditional>
 					</span>
@@ -51,7 +55,12 @@ const PriceInfo = ({
 					<span className='final-price'>
 						{isCrossSell
 							? formatPrice(getDiscountedPrice(price), currency)
-							: formatPrice(price, currency)}
+							: formatPrice(
+									showOriginalPriceAsPrimary
+										? originalPrice
+										: price,
+									currency,
+							  )}
 					</span>
 				}
 			/>
@@ -63,7 +72,12 @@ const PriceInfo = ({
 			</Conditional>
 
 			<Conditional
-				if={discountInPercent && discountInPercent >= 3 && !isCrossSell}
+				if={
+					!showOriginalPriceAsPrimary &&
+					discountInPercent &&
+					discountInPercent >= 3 &&
+					!isCrossSell
+				}
 			>
 				<div>
 					<LSpan className='discount'>

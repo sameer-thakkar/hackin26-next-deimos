@@ -85,6 +85,10 @@ export const dropdownContentStyles = css({
 	},
 });
 
+export const scrollBarPaddingOverride = css({
+	paddingRight: '0!',
+});
+
 export const scarcityBoosterStyles = css({
 	display: 'flex',
 	gap: '12px',

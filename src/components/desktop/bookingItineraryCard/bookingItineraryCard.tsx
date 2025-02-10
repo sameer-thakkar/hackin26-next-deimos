@@ -30,6 +30,7 @@ import colors from 'Static/typography/colors';
 import { AirportTransferSelectionInfo } from './components/airportTransferSelectionInfo';
 import { Banner } from './components/banner';
 import { Cashback } from './components/cashback';
+import ComboDiscountingBanner from './components/comboDiscountingBanner';
 import { ComboSelection } from './components/comboSelection';
 import { Discount } from './components/discount';
 import { PaxDetail } from './components/paxDetail';
@@ -72,6 +73,7 @@ type BookingItineraryCardPropsType = {
 	onEditButtonClick?: (index: number) => void;
 	isEditButtonHyperLink?: boolean;
 	shouldSkipFetchBreakup?: boolean;
+	showComboDiscountApplicationBanner?: boolean;
 };
 
 export const BookingItineraryCardContainer = styled.div`
@@ -81,6 +83,7 @@ export const BookingItineraryCardContainer = styled.div`
 	border-radius: 12px;
 	display: flex;
 	flex-direction: column;
+	z-index: 1;
 `;
 
 const StickyContainer = styled.div`
@@ -114,6 +117,7 @@ export const BookingItineraryCard = ({
 	isEditButtonHyperLink = true,
 	onEditButtonClick,
 	shouldSkipFetchBreakup = false,
+	showComboDiscountApplicationBanner = false,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
@@ -243,6 +247,9 @@ export const BookingItineraryCard = ({
 			</BookingItineraryCardContainer>
 			<Conditional if={!isOnSelectPage}>
 				<Cashback seatNumbers={seatNumbers} id={id} />
+			</Conditional>
+			<Conditional if={showComboDiscountApplicationBanner}>
+				<ComboDiscountingBanner showBanner={hidePricingBlock} />
 			</Conditional>
 			<Conditional if={usingScarcityBoosters}>
 				<RenderOneOf

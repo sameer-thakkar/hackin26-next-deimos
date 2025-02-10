@@ -1,5 +1,6 @@
-import { useCallback } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -7,7 +8,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
-import TimeListWrapper from 'Containers/common/tourTimeList';
 
 import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
@@ -16,13 +16,15 @@ import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
-import { getCalendarInventories } from 'Utils/stateUtils';
+import { getCalendarInventories, getProduct } from 'Utils/stateUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import TimeListDropdown from './timeListDropdown';
 
 const TourDetailsWrapper = styled.div`
 	max-width: 50rem;
@@ -82,6 +84,10 @@ const TitleLayout = styled.div`
 	gap: 0.375rem;
 `;
 
+const TimeTitleWrapper = styled.div`
+	margin: 1.25rem 0px 1.5rem;
+`;
+
 const TitleText = styled.div`
 	.select-text {
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
@@ -95,6 +101,7 @@ const TitleText = styled.div`
 const Block = styled.div<{ $tourDateNotSelected?: boolean }>`
 	display: ${({ $tourDateNotSelected }) =>
 		$tourDateNotSelected ? 'none' : 'block'};
+	position: relative;
 `;
 
 const ErrorBlock = styled.div`
@@ -113,12 +120,16 @@ const TourDetailsSelection = ({
 	scrollRef,
 	unchosenTourDateIndexes,
 	displayDateErrorMessage,
+	showOriginalPriceAsPrimary,
 }: any) => {
 	const { inventoryMapByTourDate, tourMap } = pricing;
-	const { tourMinInventoryData } = useSelector(state => {
+	const [isUserTriggered, setIsUserTriggered] = useState(false);
+	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
+	const { tourMinInventoryData, product } = useSelector(state => {
 		return {
 			tourMinInventoryData:
 				getCalendarInventories(state, id, tourId) ?? {},
+			product: getProduct(state, id),
 		};
 	});
 	const { sortedInventoryDates } = tourMinInventoryData;
@@ -133,11 +144,24 @@ const TourDetailsSelection = ({
 		!inventoryMapByTourDate?.[tourId]?.[selectionState?.selectedTourDate];
 	const tourDateNotSelected = unchosenTourDateIndexes.includes(tourIndex);
 
-	const scrollToSelectedTour = useCallback(() => {
-		scrollRef?.current[tourIndex]?.scrollIntoView?.({
-			behavior: 'smooth',
-		});
-	}, [scrollRef, tourIndex]);
+	const router = useRouter();
+
+	useEffect(() => {
+		if (
+			!selectionState?.selectedTourTime &&
+			!router?.query?.[`time.${tourId}`]
+		) {
+			setIsTimeDropdownOpen(true);
+			return;
+		}
+		if (
+			selectionState?.isDefaultTime &&
+			!router?.query?.[`time.${tourId}`]
+		) {
+			setIsTimeDropdownOpen(true);
+			return;
+		}
+	}, [selectionState?.selectedTourDate]);
 
 	return (
 		<TourDetailsWrapper
@@ -168,12 +192,54 @@ const TourDetailsSelection = ({
 					tourId={tourId}
 					pricing={pricing}
 					tourIndex={tourIndex}
-					scrollToSelectionBlock={scrollToSelectedTour}
+					showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
+					scrollToSelectionBlock={() => {}}
 				/>
 
 				<Conditional if={!(isSingleDate && isSingleTime)}>
 					<Block $tourDateNotSelected={tourDateNotSelected}>
-						<TimeListWrapper id={id} tourId={tourId} />
+						<Conditional
+							if={
+								!isSingleTime &&
+								inventoryMapByTourDate?.[tourId]?.[
+									selectionState?.selectedTourDate
+								]?.length > 1
+							}
+						>
+							<TimeTitleWrapper>
+								<TitleLayout>
+									<TitleText>
+										<LSpan className='select-text'>
+											{strings.SELECT_PREFERRED_TIME}
+										</LSpan>
+									</TitleText>
+								</TitleLayout>
+							</TimeTitleWrapper>
+						</Conditional>
+
+						<TimeListDropdown
+							id={id}
+							product={product}
+							pricing={pricing}
+							booking={booking}
+							highlight={false}
+							isOpen={isTimeDropdownOpen}
+							onOpen={() => {
+								setIsTimeDropdownOpen(true);
+								setIsUserTriggered(true);
+							}}
+							onClose={() => {
+								setIsTimeDropdownOpen(false);
+								setIsUserTriggered(false);
+							}}
+							onItemSelect={() => {
+								setIsTimeDropdownOpen(false);
+							}}
+							openUpwards={false}
+							tourId={tourId}
+							setIsTimeDropdownOpen={setIsTimeDropdownOpen}
+							isUserTriggered={isUserTriggered}
+						/>
 					</Block>
 				</Conditional>
 				<Block $tourDateNotSelected={tourDateNotSelected}>
@@ -198,7 +264,11 @@ const TourDetailsSelection = ({
 							showHeading={false}
 						/>
 					)}
-					<TourPeopleSection id={id} tourId={tourId} />
+					<TourPeopleSection
+						id={id}
+						tourId={tourId}
+						showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
+					/>
 				</Block>
 			</TourSectionContent>
 		</TourDetailsWrapper>

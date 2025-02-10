@@ -126,6 +126,7 @@ type Props = {
 	paxValidation?: any;
 	paxAvailability?: any;
 	tour?: any;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
 const GroupSelection = ({
@@ -136,6 +137,7 @@ const GroupSelection = ({
 	paxValidation,
 	paxAvailability,
 	tour,
+	showOriginalPriceAsPrimary,
 }: Props) => {
 	const { minPax: minNumber, maxPax: maxNumber } = getMinMaxPaxForPaxType({
 		paxValidation,
@@ -181,9 +183,13 @@ const GroupSelection = ({
 					</LSpan>
 				</div>
 				<div className='price-info'>
-					<div className='final-price'>{price}</div>
+					<div className='final-price'>
+						{showOriginalPriceAsPrimary ? originalPrice : price}
+					</div>
 
-					<Conditional if={originalPrice}>
+					<Conditional
+						if={originalPrice && !showOriginalPriceAsPrimary}
+					>
 						<div className='original-price'>{originalPrice}</div>
 					</Conditional>
 				</div>

@@ -300,6 +300,7 @@ const Calendar = ({
 	animateOpening = true,
 	animateClosing = true,
 	highlightSelectedDate = true,
+	showOriginalPriceAsPrimary = false,
 	currenciesMap,
 	showRawCalendar = false,
 }: any) => {
@@ -472,13 +473,15 @@ const Calendar = ({
 					isSeatmap &&
 					(retailPrice > listingPrice || discountAvailable);
 				if (priceTag) {
-					const { price, currency } = priceTag;
+					const { price, currency, originalPrice } = priceTag;
 					displayPrice = getPriceFormatWithTrimRule(
-						price,
+						showOriginalPriceAsPrimary ? originalPrice : price,
 						currenciesMap[currency],
 						trimRule,
 					);
-					isMinPriceDate = price <= medianPrice;
+					isMinPriceDate =
+						(showOriginalPriceAsPrimary ? originalPrice : price) <=
+						medianPrice;
 				}
 
 				const handleDateSelect = () => {

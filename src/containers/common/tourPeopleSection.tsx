@@ -1,4 +1,4 @@
-import React from 'react';
+import { useEffect } from 'react';
 import { connect } from 'react-redux';
 
 import TourGroupSelection from 'Components/common/groupSelection';
@@ -29,6 +29,7 @@ type TourPeopleSectionProps = {
 	selectedTourTime: string;
 	tourSelectionMap: any;
 	tourGroupSize: number;
+	showOriginalPriceAsPrimary?: boolean;
 	changeTourPeople: (...args: any[]) => any;
 };
 
@@ -42,6 +43,7 @@ const TourPeopleSection = ({
 	pricing,
 	product,
 	changeTourPeople,
+	showOriginalPriceAsPrimary,
 }: TourPeopleSectionProps) => {
 	const { inventoryMapByTourDate } = pricing;
 	const tour = getTour(pricing, tourId);
@@ -57,7 +59,7 @@ const TourPeopleSection = ({
 		);
 	}
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!inventory || tourSelectionMap || tourGroupSize) return;
 		const people = getPeopleSelectionsFromProduct(inventory, pricing);
 		changeTourPeople({ id, tourId, pricing, people }, false);
@@ -144,6 +146,7 @@ const TourPeopleSection = ({
 				inventory={inventory}
 				pricing={pricing}
 				onPersonSelectionChange={onPersonSelectionChange}
+				showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 			/>
 		);
 	}
@@ -168,6 +171,7 @@ const TourPeopleSection = ({
 			tour={tour}
 			paxAvailability={inventory?.paxAvailability}
 			paxValidation={inventory?.paxValidation}
+			showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 		/>
 	);
 };

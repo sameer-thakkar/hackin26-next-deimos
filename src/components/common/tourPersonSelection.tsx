@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -384,10 +384,11 @@ type Props = {
 	currency: any;
 	inventory?: any;
 	pricing?: any;
+	showOriginalPriceAsPrimary?: boolean;
 	onPersonSelectionChange: (...args: any[]) => any;
 };
 
-class TourPersonSelection extends React.Component<Props> {
+class TourPersonSelection extends Component<Props> {
 	handleSelectionChange = (personType: any, val: any, changeQuery: any) => {
 		const { onPersonSelectionChange, selectionMap } = this.props;
 		const updatedSelectionMap = {
@@ -405,6 +406,7 @@ class TourPersonSelection extends React.Component<Props> {
 			inventory,
 			tourGroupId: id,
 			pricing,
+			showOriginalPriceAsPrimary,
 		} = this.props;
 		const { paxValidation, paxAvailability, tourId } = inventory;
 
@@ -437,7 +439,8 @@ class TourPersonSelection extends React.Component<Props> {
 		}
 
 		const showPrice =
-			listingPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
+			(showOriginalPriceAsPrimary ? retailPrice : listingPrice) *
+			(isOverlay ? 1 : Math.max(selectionCount, 1));
 		const orignalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
@@ -467,13 +470,14 @@ class TourPersonSelection extends React.Component<Props> {
 					<PriceWrapper selectionCount={selectionCount}>
 						<p className='list-price'>
 							<span className='original-price'>
-								{' '}
 								{formatPrice(showPrice, currency)}{' '}
 								{isOverlay ? strings.EACH : ''}
 							</span>
 						</p>
 
-						<Conditional if={hasDiscount}>
+						<Conditional
+							if={hasDiscount && !showOriginalPriceAsPrimary}
+						>
 							<span className='scratch-price'>
 								{formatPrice(orignalPrice, currency)}
 							</span>

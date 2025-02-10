@@ -222,6 +222,7 @@ type Props = {
 	duration: any;
 	inventoryType: any;
 	openCloseTime: any;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
 const TourTimeListItem = ({
@@ -234,6 +235,7 @@ const TourTimeListItem = ({
 	duration,
 	inventoryType,
 	openCloseTime,
+	showOriginalPriceAsPrimary,
 }: Props) => (
 	<TourTimeList
 		isActive={isActive}
@@ -281,6 +283,7 @@ const TourTimeListItem = ({
 				<PriceInfo
 					priceTag={priceTag}
 					hasSingleVariant={hasSingleVariant}
+					showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 				/>
 			</PriceBlock>
 		</Conditional>

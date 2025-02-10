@@ -147,7 +147,11 @@ export const ArchitectureStyle = () => (
 		fill='none'
 		xmlns='http://www.w3.org/2000/svg'
 	>
-		<path d='M1.875 18.125H18.125' stroke='#444444' strokeLinecap='round' />
+		<path
+			d='M1.875 18.125H18.125'
+			stroke='#444444'
+			strokeLinecap='round'
+		/>
 		<path
 			d='M2.5 17.5V10L8.125 5.625L13.125 10V17.5'
 			stroke='#444444'

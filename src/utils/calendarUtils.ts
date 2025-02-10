@@ -5,12 +5,12 @@ import type { ICurrency } from 'Constants/currency';
 export const getPriceTagFromCalendarInv = (inventory: any, currency: any) => {
 	if (!inventory) return null;
 
-	const { listingPrice: price, originalPrice } = inventory;
-	const discount = originalPrice > price ? originalPrice - price : 0;
-	const discountInPercent = discount ? (discount / originalPrice) * 100 : 0;
+	const { listingPrice: price, retailPrice } = inventory;
+	const discount = retailPrice > price ? retailPrice - price : 0;
+	const discountInPercent = discount ? (discount / retailPrice) * 100 : 0;
 	return {
 		price,
-		originalPrice,
+		originalPrice: retailPrice,
 		discount,
 		discountInPercent,
 		currency,

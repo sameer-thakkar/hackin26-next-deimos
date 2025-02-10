@@ -14,6 +14,7 @@ type TourDateListWrapperProps = {
 	inventoryData: any;
 	tourIndex?: number[];
 	scrollToSelectionBlock?: () => void;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
 const TourDateListWrapper = ({
@@ -23,6 +24,7 @@ const TourDateListWrapper = ({
 	inventoryData,
 	tourIndex,
 	scrollToSelectionBlock,
+	showOriginalPriceAsPrimary = false,
 }: TourDateListWrapperProps) => {
 	const [isCalendarOpen, setIsCalendarOpen] = React.useState(false);
 	const { sortedInventoryDates } = inventoryData;
@@ -48,6 +50,7 @@ const TourDateListWrapper = ({
 					onClose={() => toggleCalendar()}
 					tourIndex={tourIndex}
 					scrollToSelectionBlock={scrollToSelectionBlock}
+					showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 				/>
 			) : (
 				<SingleTourDate id={id} tourId={tourId} pricing={pricing} />

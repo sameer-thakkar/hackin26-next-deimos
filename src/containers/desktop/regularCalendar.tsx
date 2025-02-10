@@ -351,6 +351,7 @@ const RegularCalendar = ({
 	animateClosing = true,
 	routeToBookingFlow = true,
 	highlightSelectedDate = true,
+	showOriginalPriceAsPrimary = false,
 	isBroadwayTimeSlot = false,
 	onPeopleChange,
 	skipTimeSlotAnimation = false,
@@ -469,14 +470,17 @@ const RegularCalendar = ({
 						showDiscountStars &&
 						(retailPrice > listingPrice || discountAvailable);
 					if (priceTag) {
-						const { price, currency } = priceTag;
+						const { price, currency, originalPrice } = priceTag;
 						displayCurrency = currency;
 						displayPrice = getPriceFormatWithTrimRule(
-							price,
+							showOriginalPriceAsPrimary ? originalPrice : price,
 							currenciesMap?.[priceTag.currency],
 							pricingTrimRule,
 						);
-						isMinPriceDate = price <= medianPrice;
+						isMinPriceDate =
+							(showOriginalPriceAsPrimary
+								? originalPrice
+								: price) <= medianPrice;
 					}
 					return (
 						<DateBig

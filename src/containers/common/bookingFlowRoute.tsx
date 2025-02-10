@@ -19,7 +19,10 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { isDVTBookingFlow, isPropertySelectionFlow } from 'Utils/bookingUtils';
+import {
+	isDVTBookingFlow,
+	isPropertySelectionFlow,
+} from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -556,7 +559,7 @@ const BookingFlowRouteScreen = ({
 	const getDesktopSelectStage = () => {
 		switch (true) {
 			case isCombo:
-				return <ComboSelectScreenDesktop startingStep={comboStep} />;
+				return <ComboSelectScreenDesktop />;
 			case isBroadway:
 				return showBroadwayExperiment ? (
 					<BroadwaySelectScreen isDesktop={true} />

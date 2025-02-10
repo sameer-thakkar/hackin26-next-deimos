@@ -1,4 +1,4 @@
-import React, { Fragment, useEffect } from 'react';
+import { Fragment, useEffect, useState } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -132,9 +132,10 @@ const SevenDaysCalendar = ({
 	currentCityCode,
 	citiesMap,
 	sendNextClickedEvent,
+	showOriginalPriceAsPrimary = false,
 }: any) => {
-	const [firstColIndexs, setFirstColIndexs] = React.useState();
-	const [secondColIndexs, setSecondColIndexs] = React.useState();
+	const [firstColIndexs, setFirstColIndexs] = useState();
+	const [secondColIndexs, setSecondColIndexs] = useState();
 
 	const onMonthChange = (direction: any) => {
 		const monthsLength = [...inventoryListsMap.keys()].length;
@@ -177,10 +178,12 @@ const SevenDaysCalendar = ({
 					isMinPriceDate = false;
 
 				if (priceTag) {
-					const { price, currency } = priceTag;
+					const { price, originalPrice, currency } = priceTag;
 					displayCurrency = currency;
-					displayPrice = price;
-					isMinPriceDate = price <= medianPrice;
+					displayPrice = showOriginalPriceAsPrimary
+						? originalPrice
+						: price;
+					isMinPriceDate = displayPrice <= medianPrice;
 				}
 
 				return (

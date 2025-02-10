@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -418,14 +418,12 @@ type TourTimeListProps = {
 	selectedTourDate?: string;
 	selectedTourTime?: string;
 	modalView?: boolean;
+	showOriginalPriceAsPrimary?: boolean;
 };
 
 type TourTimeListState = any;
 
-class TourTimeList extends React.Component<
-	TourTimeListProps,
-	TourTimeListState
-> {
+class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 	state = {
 		isDropdownOpen: false,
 	};
@@ -540,8 +538,14 @@ class TourTimeList extends React.Component<
 	};
 
 	getTimeSlotHTMLVerticalMode = () => {
-		const { selectedTourDate, selectedTourTime, pricing, product, tourId } =
-			this.props;
+		const {
+			selectedTourDate,
+			selectedTourTime,
+			pricing,
+			product,
+			tourId,
+			showOriginalPriceAsPrimary,
+		} = this.props;
 		const { inventoryMapByTourDate, currency } = pricing;
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const tour = getTour(pricing, tourId);
@@ -575,6 +579,7 @@ class TourTimeList extends React.Component<
 						duration={duration}
 						inventoryType={inventoryType}
 						openCloseTime={openCloseTime}
+						showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
 					/>
 				);
 			})
@@ -699,7 +704,6 @@ class TourTimeList extends React.Component<
 
 		return (
 			<TourTimeDropdownWrapper className='tour-time-dropdown-wrapper'>
-				{/* eslint-disable-next-line react/no-is-mounted */}
 				{this.getTimeListDropDown()}
 			</TourTimeDropdownWrapper>
 		);

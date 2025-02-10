@@ -234,6 +234,7 @@ const RegularCalendarForBroadway = ({
 	citiesMap,
 	sendNextClickedEvent,
 	isStaticPositioned,
+	showOriginalPriceAsPrimary = false,
 }: any) => {
 	const [currVisibleMonth, setCurrVisibleMonth] = React.useState(null);
 	const [nextVisibleMonth, setNextVisibleMonth] = React.useState(null);
@@ -333,14 +334,17 @@ const RegularCalendarForBroadway = ({
 						isMinPriceDate = false;
 
 					if (priceTag) {
-						const { price, currency } = priceTag;
+						const { price, currency, originalPrice } = priceTag;
 						displayCurrency = currency;
 						displayPrice = getPriceFormatWithTrimRule(
-							price,
+							showOriginalPriceAsPrimary ? originalPrice : price,
 							currenciesMap?.[priceTag.currency],
 							pricingTrimRule,
 						);
-						isMinPriceDate = price <= medianPrice;
+						isMinPriceDate =
+							(showOriginalPriceAsPrimary
+								? originalPrice
+								: price) <= medianPrice;
 					}
 
 					return (

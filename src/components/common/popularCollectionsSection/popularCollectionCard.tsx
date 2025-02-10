@@ -1,4 +1,4 @@
-import type { ForwardedRef} from 'react';
+import type { ForwardedRef } from 'react';
 import React, { forwardRef } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
