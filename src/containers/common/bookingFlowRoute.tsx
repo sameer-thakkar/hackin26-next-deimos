@@ -19,10 +19,7 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import {
-	isDVTBookingFlow,
-	isPropertySelectionFlow,
-} from 'Utils/bookingUtils';
+import { isDVTBookingFlow, isPropertySelectionFlow } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
@@ -521,7 +518,7 @@ const BookingFlowRouteScreen = ({
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
 				hsid,
-				false,
+				true,
 				scarcityBoostersProperties,
 			) === VARIANTS.SHOW_SCARCITY_BOOSTERS;
 

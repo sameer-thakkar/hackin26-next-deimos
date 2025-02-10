@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { connect, useDispatch } from 'react-redux';
 import { withRouter } from 'next/router';
-import cookie from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -67,7 +66,6 @@ import {
 	getSelectSlotDateTimeString,
 } from 'Utils/bookingUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import PlatformUtils from 'Utils/platformUtils';
 import { filterInventoriesByDate } from 'Utils/pricingUtils';
@@ -94,14 +92,11 @@ import {
 	BROADWAY_SEAT_SELECTION_VISUALIZATION,
 	BROADWAY_TIMER_DEFAULT,
 	CALENDAR_CONSTS,
-	COOKIE,
 	ERROR_MESSAGES,
-	HSID_DEFAULT_VALUE,
 	PAGE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
 	RIV_CHAIR_ANIMATION,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -338,20 +333,7 @@ const BroadwaySelectPage = ({
 	useLayoutEffect(() => {
 		if (BROADWAY_SVG_INCLUDED_TGIDS.includes(Number(id))) {
 			toggleExperiment(true);
-			const sandboxCookie = cookie.get(COOKIE.SANDBOX_ID as any);
-			const hsid = sandboxCookie['h-sid'];
-			if (!hsid || hsid === HSID_DEFAULT_VALUE) {
-				toggleExperiment(false);
-				return;
-			}
-
-			const showExperiment =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
-					hsid,
-				) === VARIANTS.TREATMENT;
-
-			toggleHifiMap(showExperiment);
+			toggleHifiMap(false);
 		} else {
 			toggleExperiment(false);
 		}
