@@ -501,10 +501,12 @@ export const getPriceProfile = (pricing: any, booking: any) => {
 		return inventory.priceProfile;
 	}
 
-	const { seatmapEmbeddedUrl } = pricing ?? {};
+	const { seatmapEmbeddedUrlV2, seatmapEmbeddedUrl: seatmapEmbeddedUrlV1 } =
+		pricing ?? {};
 	const { seatMapInfo } = booking ?? {};
+	const seatMapEmbeddedUrl = seatmapEmbeddedUrlV2 || seatmapEmbeddedUrlV1;
 
-	if (seatmapEmbeddedUrl && seatMapInfo) {
+	if (seatMapEmbeddedUrl && seatMapInfo) {
 		return seatMapInfo.map((info: any) => ({
 			priceProfileType: PROFILE_TYPE.PER_PERSON,
 			persons: {
@@ -548,8 +550,11 @@ export const getPaxValidation = (pricing: any, booking: any) => {
 		return inventory.paxValidation;
 	}
 
-	const { seatmapEmbeddedUrl } = pricing;
+	const { seatmapEmbeddedUrlV2, seatMapEmbeddedUrl: seatMapEmbeddedUrlV1 } =
+		pricing;
 	const { seatMapInfo } = booking;
+
+	const seatmapEmbeddedUrl = seatmapEmbeddedUrlV2 || seatMapEmbeddedUrlV1;
 
 	if (seatmapEmbeddedUrl && seatMapInfo) {
 		return {

@@ -7366,6 +7366,7 @@ export const singleSlotPricingStore = {
 				toDate: '2023-12-19',
 				currencyCode: 'INR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'INR',
@@ -14735,6 +14736,7 @@ export const singleSlotPricingStore = {
 				toDate: '2023-12-19',
 				currencyCode: 'INR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'INR',

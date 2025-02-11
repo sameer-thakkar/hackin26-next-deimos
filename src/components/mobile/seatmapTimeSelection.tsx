@@ -425,7 +425,10 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			mbName,
 			setSeatmapIframeLoaded,
 		} = this.props;
-		const { seatmapEmbeddedUrl } = pricing;
+		const {
+			seatmapEmbeddedUrlV2,
+			seatmapEmbeddedUrl: seatmapEmbeddedUrlV1,
+		} = pricing;
 		const {
 			// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 			currentSelectedSeats: seats,
@@ -471,7 +474,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 						frameBorder='0'
 						scrolling='no'
 						key={`${date}-${filteredTime}-${this.refreshTime}`}
-						src={seatmapEmbeddedUrl}
+						src={seatmapEmbeddedUrlV2 || seatmapEmbeddedUrlV1}
 						// @ts-expect-error
 						ref={node => (this.seatmapIframe = node)}
 						onLoad={() => {
@@ -484,7 +487,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 								severity: 'WARNING',
 								metaData: {
 									error: e,
-									seatmapurl: seatmapEmbeddedUrl,
+									seatmapurl:
+										seatmapEmbeddedUrlV2 ||
+										seatmapEmbeddedUrlV1,
 								},
 							});
 						}}

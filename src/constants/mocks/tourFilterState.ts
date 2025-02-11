@@ -108875,6 +108875,7 @@ export const initialStateForGuidedTour = {
 				toDate: '2024-09-27',
 				currencyCode: 'EUR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'EUR',
@@ -220675,7 +220676,7 @@ export const initialStateForSingleLanguageGuidedTour = {
 				toDate: '2024-09-27',
 				currencyCode: 'EUR',
 				seatingChartUpload: null,
-				seatmapEmbeddedUrl: null,
+				seatmapEmbeddedUrlV2: null,
 				currency: {
 					code: 'EUR',
 					currencyName: 'Euro',

@@ -1,5 +1,3 @@
-import { v4 as uuidv4 } from 'uuid';
-
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
 
@@ -41,7 +39,6 @@ const fetchWrapper = (
 	{ hsid, ...options }: Record<string, any> = {},
 ) => {
 	const sourceWithTrailingSlash = addTrailingSlash(source);
-	const traceToken = uuidv4();
 
 	const reqHeaders = {
 		...(typeof options?.headers === 'object' ? options.headers : {}),
@@ -65,7 +62,6 @@ const fetchWrapper = (
 		.catch(error => {
 			const errorDetails = {
 				url: sourceWithTrailingSlash,
-				traceToken,
 				...(error instanceof TypeError
 					? { type: 'Network error', message: error?.message }
 					: error),
@@ -86,7 +82,6 @@ const fetchWrapper = (
 					methodName: 'fetchWrapper',
 					metaData: errorDetails,
 					category: LOG_CATEGORIES.API_ERROR,
-					traceToken: traceToken,
 				});
 			}
 			return Promise.reject(error);
