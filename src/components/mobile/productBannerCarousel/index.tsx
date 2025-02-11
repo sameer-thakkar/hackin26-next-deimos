@@ -39,6 +39,13 @@ const PhotoGallery = dynamic(
 	},
 );
 
+const ValentinesAnimation = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ValentinesAnimation' */ 'Components/common/valentinesAnimation'
+		),
+);
+
 const SwiperContainer = styled.div`
 	overflow: hidden;
 	position: relative;
@@ -84,6 +91,7 @@ const ProductBannerCarousel: React.FC<
 	imageUploads,
 	videoUrl,
 	reviews,
+	excludeHolidayTheming,
 	onSwipe,
 	onGalleryOpen,
 	onGalleryChange,
@@ -164,6 +172,9 @@ const ProductBannerCarousel: React.FC<
 					aria-label='View gallery images'
 					onClick={onBannerClick}
 				>
+					<Conditional if={!excludeHolidayTheming}>
+						<ValentinesAnimation count={12} />
+					</Conditional>
 					<Swiper
 						loop
 						swiperRef={swiperRef}

@@ -73,6 +73,7 @@ import {
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
+	shouldExcludeHolidayTheming,
 	shouldShowEntitiesInBreadcrumbs,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -1271,6 +1272,9 @@ class ProductPageElements extends ProductPageBase {
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
 
+		const excludeHolidayTheming =
+			shouldExcludeHolidayTheming(primaryCollectionId);
+
 		return (
 			<ProductPageWrapper
 				$hasMachineTranslatedContent={
@@ -1288,6 +1292,7 @@ class ProductPageElements extends ProductPageBase {
 							videoUrl={videoUrl}
 							imageUploads={imageUploads || []}
 							reviews={reviews}
+							excludeHolidayTheming={excludeHolidayTheming}
 							onSwipe={e => {
 								const isManuallyTriggered =
 									e.isScrollCustom !== null &&

@@ -18,6 +18,7 @@ export interface IProductBanner {
 	imageUploads: ImageUpload[];
 	videoUrl?: string;
 	reviews?: Review[];
+	excludeHolidayTheming?: boolean;
 	onSwipe: (e: TSwiperSlideChangedCbProps) => void;
 	onGalleryOpen?: () => void;
 	onGalleryChange: (galleryType: GalleryType) => void;

@@ -65,7 +65,6 @@ import {
 	shouldShowEntitiesInBreadcrumbs,
 	shouldUseSuffixWithHypen,
 } from 'Utils/productUtils';
-import { isReservationFlow } from 'Utils/reserveUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
 import { smoothScroll } from 'Utils/scrollUtils';
 import { sendAlertData } from 'Utils/subscriptionUtils';
@@ -1024,6 +1023,7 @@ class ProductPageElements extends ProductPageBase {
 									onGalleryChange={
 										this.trackImageGalleryTypeChange
 									}
+									primaryCollectionId={primaryCollectionId}
 								/>
 
 								<SingleMediaBanner
