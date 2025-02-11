@@ -3742,8 +3742,7 @@ export const seatmapBookingInitialState = {
 					type: 'SEATING_CHART',
 					url: '//s3.amazonaws.com/tourlandish/tour-group/3023/seating-chart.svg',
 				},
-				seatmapEmbeddedUrlV2: '/seatmap/tour-group/3023',
-				seatmapEmbeddedUrl: null,
+				seatmapEmbeddedUrl: '/seatmap/tour-group/3023',
 				currency: {
 					code: 'KRW',
 					currencyName: 'South Korean Won',

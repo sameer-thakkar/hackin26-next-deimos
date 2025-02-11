@@ -21687,7 +21687,6 @@ export const multiVariantInventoriesApiMock = {
 	currencyCode: 'EUR',
 	seatingChartUpload: null,
 	seatmapEmbeddedUrl: null,
-	seatmapEmbeddedUrlV2: null,
 };
 
 export const comboInventoriesApiMock = {
@@ -32874,6 +32873,5 @@ export const comboInventoriesApiMock = {
 	toDate: '2024-04-10',
 	currencyCode: 'EUR',
 	seatingChartUpload: null,
-	seatmapEmbeddedUrlV2: null,
-	seatMapEmbeddedUrl: null,
+	seatmapEmbeddedUrl: null,
 };

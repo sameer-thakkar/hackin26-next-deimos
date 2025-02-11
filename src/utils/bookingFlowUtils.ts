@@ -713,9 +713,8 @@ export const isFlexiTour = (tourMap: any, tourId: any) => {
 
 export const isSeatmap = (pricing: any) => {
 	if (!pricing) return null;
-	const { seatmapEmbeddedUrlV2, seatmapEmbeddedUrl: seatmapEmbeddedUrlV1 } =
-		pricing;
-	return !!seatmapEmbeddedUrlV2 || !!seatmapEmbeddedUrlV1;
+	const { seatmapEmbeddedUrl } = pricing;
+	return !!seatmapEmbeddedUrl;
 };
 
 export const hasSeatingChart = (pricing: any) => {
@@ -1789,7 +1788,7 @@ const getPricesWithSelectionsfromSeatmapUtils = (booking: any) => {
 				number: section.length,
 				type: section?.[0]?.seatSection,
 				price: section?.[0]?.price,
-				originalPrice: section?.[0]?.originalPrice,
+				originalPrice: section?.[0]?.price,
 			});
 		});
 	});

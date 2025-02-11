@@ -2177,7 +2177,6 @@ export const airportTransferState = {
 				toDate: '2024-03-22',
 				currencyCode: 'KRW',
 				seatingChartUpload: null,
-				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'KRW',

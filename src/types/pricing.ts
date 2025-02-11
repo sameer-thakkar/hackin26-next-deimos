@@ -23,7 +23,6 @@ export type Pricing = {
 	toDate: Date;
 	currencyCode: string;
 	seatingChartUpload: null;
-	seatmapEmbeddedUrlV2: null;
 	seatmapEmbeddedUrl: null;
 	currency: Currency;
 	userFields?: Record<

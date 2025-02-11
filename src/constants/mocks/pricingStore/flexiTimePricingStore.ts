@@ -16284,7 +16284,6 @@ export const flexiTimePricingStore = {
 				toDate: '2023-10-27',
 				currencyCode: 'SEK',
 				seatingChartUpload: null,
-				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'SEK',
@@ -32574,7 +32573,6 @@ export const flexiTimePricingStore = {
 				toDate: '2023-10-27',
 				currencyCode: 'SEK',
 				seatingChartUpload: null,
-				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'SEK',

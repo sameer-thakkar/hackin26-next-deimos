@@ -143,12 +143,17 @@ export const PaxDetail = ({
 
 	if (!paxDetailComponent && isSeatmap) {
 		paxDetailComponent = pricesWithSelections.map(
-			({ number, originalPrice, displayName, type }, index: number) => {
+			(
+				{ number, price, originalPrice, displayName, type },
+				index: number,
+			) => {
+				const priceToShow =
+					price > originalPrice ? price : originalPrice;
 				const totalPriceForSelection =
-					originalPrice *
+					priceToShow *
 					(priceProfileType === 'PER_GROUP' ? 1 : number);
 				const priceText = formatPrice(totalPriceForSelection, currency);
-				const priceForEachPax = formatPrice(originalPrice, currency);
+				const priceForEachPax = formatPrice(priceToShow, currency);
 				const paxSelectionText = `${number} ${displayName || type}`;
 
 				return (
