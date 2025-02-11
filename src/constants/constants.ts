@@ -2809,34 +2809,6 @@ export const LANG_ICON_ID_MAP: {
 	},
 };
 
-export const HOHO_V2_ALLOWED_CITIES = [
-	'BARCELONA',
-	'PARIS',
-	'ROME',
-	'LONDON',
-	'DUBAI',
-	'VIENNA',
-	'NEW_YORK',
-	'SINGAPORE',
-	'MADRID',
-	'VALENCIA',
-	'EDINBURGH',
-	'AUCKLAND',
-];
-
-export const HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP = [
-	'SINGAPORE',
-	'PARIS',
-	'KUALA_LUMPUR',
-	'BARCELONA',
-	'LONDON',
-	'SYDNEY',
-	'DUBAI',
-	'NEW_YORK',
-	'ROME',
-	'TOKYO',
-];
-
 // base root font at 100%
 export const BASE_ROOT_FONT_SIZE = 16;
 

@@ -2011,6 +2011,7 @@ export const SV = {
 	BROADWAY_FEE: 'Priset innefattar en serviceavgift på {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Avgift för ljudguide',
 		CANCELLATION_INSURANCE_FEE: 'Avgift för avbeställningsskydd',
 		CONVENIENCE_FEE: 'Bekvämlighetsavgift',
 		HELIPORT_FEE: 'Heliport-avgift',

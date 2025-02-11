@@ -11,7 +11,6 @@ import { BookingItineraryCard } from 'Components/common/broadwayItineraryCard';
 import Conditional from 'Components/common/conditional';
 import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
 import Timer from 'Components/common/timer';
-import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { trackEvent, trackMwebDrawer } from 'Utils/analytics';
 import {

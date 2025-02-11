@@ -1858,6 +1858,7 @@ export const PL = {
 		INTREPID_MEUSEUM: 'Muzeum Intrepid',
 		SEAT_RESERVATION_FEE: 'Opłata za rezerwację miejsca',
 		FEE: 'Opłata',
+		AUDIO_GUIDE_FEE: 'Opłata za audioprzewodnik',
 	},
 
 	PRO_TIPS_TO_PICK: 'Wskazówki, które pomogą Ci w wyborze',

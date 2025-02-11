@@ -52,7 +52,6 @@ import {
 	DISABLE_SELECT_PAGE_COLLECTIONS,
 	DISABLE_SELECT_PAGE_DOMAINS,
 	DISABLE_SELECT_PAGE_TGIDS,
-	HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -446,9 +445,6 @@ const BookingFlowRouteScreen = ({
 			host.includes('hop-on-hop-off') &&
 			hsid &&
 			hsid !== HSID_DEFAULT_VALUE &&
-			HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP.includes(
-				product?.city?.code,
-			) &&
 			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
 		) {
 			trackEvent({

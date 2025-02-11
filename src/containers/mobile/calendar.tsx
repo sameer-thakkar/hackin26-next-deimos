@@ -7,7 +7,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import DateBig from 'Containers/common/dateBig';
 
-import Loader from 'Components/common/loader';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/mobile/dummyCalendar';
 

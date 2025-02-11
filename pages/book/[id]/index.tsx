@@ -141,8 +141,6 @@ import {
 	DISABLE_SELECT_PAGE_TGIDS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
-	HOHO_V2_ALLOWED_CITIES,
-	HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
 	LOG_LEVELS,
@@ -680,10 +678,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		(isCrossSellEnabled || isAddOnEnabled) &&
 		getCartExperimentVariant() === VARIANTS.TREATMENT;
 
-	const showHoHoExperimentV2 = HOHO_V2_ALLOWED_CITIES.includes(
-		product?.city?.code,
-	);
-
 	const { livePricingSupported } = product || {};
 	const isLivePricingEnabled = checkIsLivePricingEnabled(
 		PAGE_TYPE.BOOKING,
@@ -890,12 +884,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const isHopOnHopOffMB = host?.includes('hop-on-hop-off');
 
 	const showHopOnHopOffRevampExperiment =
-		isHopOnHopOffMB &&
-		HOHO_V2_ALLOWED_CITIES_FOR_HOHO_V2_SELECT_PAGE_DWEB_REVAMP.includes(
-			product?.city?.code,
-		) &&
-		hsid &&
-		hsid !== HSID_DEFAULT_VALUE
+		isHopOnHopOffMB && hsid && hsid !== HSID_DEFAULT_VALUE
 			? getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
 					hsid,
@@ -909,7 +898,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showHopOnHopOffRevampExperiment,
 		showRevampExperiment,
 		showCartPage,
-		showHoHoExperimentV2,
+		showHoHoExperimentV2:
+			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		showBroadwayExperiment,
 	};
 

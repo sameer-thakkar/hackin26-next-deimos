@@ -2032,6 +2032,7 @@ export const DA = {
 	BROADWAY_FEE: 'Priserne omfatter et servicegebyr på {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Gebyr for audioguide',
 		CANCELLATION_INSURANCE_FEE: 'Afbestillingsforsikringsgebyr',
 		CONVENIENCE_FEE: 'Forudbetalingsgebyr',
 		HELIPORT_FEE: 'Heliportgebyr',

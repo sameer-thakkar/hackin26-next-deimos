@@ -2609,6 +2609,7 @@ export const IT = {
 	BROADWAY_FEE: 'Il prezzo include una tassa di servizio di {0}.',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: "Costo dell'audioguida",
 		CANCELLATION_INSURANCE_FEE: "Assicurazione per l'annullamento",
 		CONVENIENCE_FEE: 'Tassa di amministrazione',
 		HELIPORT_FEE: 'Tassa per eliporto',

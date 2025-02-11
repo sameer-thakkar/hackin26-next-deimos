@@ -7,7 +7,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
-import useSelectionState from 'Containers/common/broadwaySelectScreen/hooks/useSelectionState';
 import DateBig from 'Containers/common/dateBig';
 
 import Conditional from 'Components/common/conditional';

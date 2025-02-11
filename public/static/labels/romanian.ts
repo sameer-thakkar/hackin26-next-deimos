@@ -2053,6 +2053,7 @@ export const RO = {
 	BROADWAY_FEE: 'Prețul include o taxă de serviciu de {0}',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Taxă audio ghid',
 		CANCELLATION_INSURANCE_FEE: 'Taxă de asigurare pentru anulare',
 		CONVENIENCE_FEE: 'Taxă de conveniență',
 		HELIPORT_FEE: 'Taxă de heliport ',

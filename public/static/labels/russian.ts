@@ -1909,6 +1909,7 @@ export const RU = {
 	BROADWAY_FEE: 'Цена включает в себя сбор за услуги в размере {0}.',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Цена аудиогида',
 		CANCELLATION_INSURANCE_FEE: 'Плата за страховку от отмены',
 		CONVENIENCE_FEE: 'Сбор за удобство',
 		HELIPORT_FEE: 'Плата за использование вертолетной площадки',

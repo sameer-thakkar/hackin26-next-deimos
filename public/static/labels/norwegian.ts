@@ -2001,6 +2001,7 @@ export const NO = {
 	BROADWAY_FEE: 'Prisen inkludrerer {0} i ekspedisjonsgebyr',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Lydguide-gebyr',
 		CANCELLATION_INSURANCE_FEE: 'Avgift for avbestillingsforsikring',
 		CONVENIENCE_FEE: 'Bekvemmelighetsgebyr',
 		HELIPORT_FEE: 'Heliport-kostnad',

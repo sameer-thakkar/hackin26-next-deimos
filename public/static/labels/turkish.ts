@@ -2022,6 +2022,7 @@ export const TR = {
 	BROADWAY_FEE: 'Fiyata {0} hizmet bedeli dahildir',
 
 	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Sesli rehber ücreti',
 		CANCELLATION_INSURANCE_FEE: 'İptal sigortası ücreti',
 		CONVENIENCE_FEE: 'Hizmet kolaylık ücreti',
 		HELIPORT_FEE: 'Heliport ücreti',
