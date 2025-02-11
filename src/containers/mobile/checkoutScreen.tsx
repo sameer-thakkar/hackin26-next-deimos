@@ -95,6 +95,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 				onUrgencyBannerRemove,
 			} = this.props;
 			const { booking: prevBooking } = prevProps;
+
 			const { stage, bookingResponse } = booking;
 			const { couponCode } = router.query;
 			const bookingStatus = this.getBookingStatus(booking);
@@ -102,13 +103,15 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const hasBookingStatusChanged = prevBookingStatus !== bookingStatus;
 			const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 
+			const prevStage = prevProps?.booking?.stage;
+
 			if (hasBookingStatusChanged) {
 				if (bookingStatus === BOOKING_STATUS.PENDING)
 					this.enableRouteChangeConfirmation();
 				else this.disableRouteChangeConfirmation();
 			}
 
-			if (this.hasStageChanged(stage)) {
+			if (stage !== prevStage && this.hasStageChanged(stage)) {
 				const { secureId } = bookingResponse;
 
 				// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
@@ -123,6 +126,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 					onUrgencyBannerCouponApplied(false);
 				}
 				this.disableRouteChangeConfirmation();
+
 				bookingFlowPush({
 					id,
 					stage,
