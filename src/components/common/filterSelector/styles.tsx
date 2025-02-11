@@ -67,6 +67,7 @@ export const FilterSelectorListItem = styled.div<{
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
+	gap: 16px;
 	padding: 0.75rem 0.5rem;
 	background-color: ${({ selected }) => {
 		if (selected) return COLORS.PURPS_LEVEL[10];
