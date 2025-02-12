@@ -2,23 +2,22 @@ import { SV as SV_AQUA } from '@headout/aqua/src/constants/labels/swedish';
 
 export const SV = {
 	...SV_AQUA,
-	OR: 'eller',
-	AT: 'på',
-
+	OR: 'or',
+	AT: 'at',
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'De bästa upplevelserna i {0}',
 	},
-
 	CITY_PAGE_TOP_EXP: 'De bästa upplevelserna',
 	CITY_PAGE_TOP_ATTR: 'De bästa sevärdheterna',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Topp 10 trending saker att göra',
 	ONE_EXP_TO_EXPLORE: '{0} upplevelser att utforska',
 	TOTAL_EXPS_TO_EXPLORE: '{0} upplevelser att utforska',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} sätt att bli kär i {1}',
+	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} sätt att bli kär i {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Du har nyligen checkat ut',
-
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headouts bästa rekommendationer',
 	},
-
 	CP_SORT_POPULARITY: 'Mest populära',
 	CP_PICKED_FOR_YOU: 'Utvalt för dig',
 	CP_PRICE_LOW_HIGH: 'Pris (lågt till högt)',
@@ -36,7 +35,6 @@ export const SV = {
 	CPTF_NIGHT: 'Natt',
 	TIME_ONWARDS: '{0} vidare',
 	FROM_TO_TIME: '{0} till {1}',
-
 	STICKY_FOOTER: {
 		HEADING: {
 			CITIES: 'Städer',
@@ -48,82 +46,63 @@ export const SV = {
 			ACCEPTED_PAYMENTS: 'Vi accepterar',
 		},
 	},
-
 	CT_HEADER: 'Största städerna',
 	BBC_SAVE_DISCOUNT: 'Du sparar {0} %',
 	BBC_CTA_SELECT_DATE: 'Välj ett datum',
 	BBC_CTA_PICK_DATE: 'Välj ett datum',
 	BBC_BEST_PRICE: 'Garanterat bästa pris',
-
 	BBC_CASHBACK_INFO:
 		'Du får {0} tillbaka när du bokar denna upplevelse. Din återbetalning hamnar automatiskt på ditt Headout-konto och kan användas för framtida bokningar hos Headout.',
-
 	BBC_LOGIN_INFO:
 		'Registrera dig för att få {0} tillbaka som Headout-krediter. Använd dem som rabatt på nästa upplevelse. Gäller för evigt.',
-
 	LAST_ENTRY: 'inträde senast',
 	CLOSED: 'Stängt',
 	OPERATING_HOURS: 'Öppettider',
 	SELECT_SCHEDULE: 'Välj schema',
-
 	PRODUCT_CARD: {
 		CASHBACK: 'Få {0} tillbaka',
 		SAVE: 'Spara {0} %',
 		YOUR_PICK: 'Ditt val',
 	},
-
 	CBB_CHECK_AVAIL: 'Kontrollera tillgänglighet',
 	CBB_BOOK_NOW: 'Boka nu',
 	PPSC_CONTACT_TITLE: 'Har du några frågor?',
 	PPSC_CONTACT_DESC: 'Du är välkommen att kontakta vår support dygnet runt',
-
 	PPHP_PITCH_1:
 		'Pålitlig plattform som används av över 100 000 personer varje månad',
-
 	PPHP_PITCH_2: 'Få de lägsta priserna och sista-minuten-tillgänglighet',
 	PPHP_PITCH_3: 'Upptäck och hitta över 10 000 upplevelser',
-
 	PPHP_PITCH_4:
 		'Bläddra bland verifierade recensioner och professionella foton',
-
 	RATINGS: {
-		singular: 'Betyg',
-		plural: 'Betyg',
+		singular: 'rating',
+		plural: 'ratings',
 	},
-
 	PPD_MOBILE_TICKET: 'Mobilbiljett',
 	PPD_HOTEL_PICKUP: 'Upphämtning på hotellet',
 	PPD_INSTANT_CONFIRMATION: 'Omedelbar bekräftelse',
 	PPD_SKIP_LINE: 'Skippa kön',
 	FLEXIBLE_DURATION: 'Flexibel varaktighet',
 	PPD_FLEXIBLE_DURATION: 'Utforska i din egen takt',
-
 	PPD_FLEXIBLE_DURATION_SUBTEXT:
 		'Välj själv när du vill komma och stanna så länge du vill',
-
 	PPD_FREE_CANCEL: 'Fri avbokning',
 	PPD_AUDIO_GUIDE: 'Ljudguide',
-
 	PPD_AUDIO_GUIDE_SUBTEXT:
 		'Förbättra din upplevelse med flerspråkig ljudguide',
-
 	PPD_GUIDED_TOUR: 'Guidad rundtur',
 	PPD_RETURN_TRANSFERS: 'Transfer ingår',
 	PPD_MEALS_INCLUDED: 'Måltider ingår',
-
 	PPD_MEALS_INCLUDED_SUBTEXT:
 		'Unna dig en överdådig måltid som en del av din upplevelse',
-
 	PPD_VALIDITY: 'Utökad giltighet',
 	PPD_GROUP_SIZE: 'Gruppstorlek {0}',
 	PPD_VIEW_TIMINGS: 'Visa tidpunkter',
 	PPD_OPEN_TODAY: 'Öppet idag',
 	PPD_OPENS_TOMORROW: 'Öppnar i morgon',
 	PPD_OPENS_ON: 'Öppnar {0}',
-
 	PPD_EXTENDED_VALIDITY:
 		'Besök när som helst fram till {0} utan att oroa dig för att binda dig till ett datum idag',
-
 	GET_CASHBACK: 'Få {0} tillbaka',
 	GET_CASHBACK_LONG: 'Få {0} tillbaka vid bokningen av denna upplevelse',
 	GET_CASHBACK_HEADER: 'Få {0} tilllbaka som Headout-krediter',
@@ -136,27 +115,20 @@ export const SV = {
 	PP_HEADING_WHERE: 'Var?',
 	PP_LABEL_VIEW_GMAP: 'Visa i Google Maps',
 	PP_TRENDING: 'Trendande',
-
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
 		'Vissa delar av den här sidan har översatts automatiskt.',
-
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
 		'Innehållet på den här sidan är på originalspråket.',
-
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
 		'Se originalinnehållet på engelska',
-
 	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
 		'Se det översatta innehållet på {0}',
-
 	PP_SCROLL_TO_TOP: 'Bläddra till toppen',
 	PPRM_READ_MORE: '+ Läs mer',
 	PPRS_RATINGS_AND_REVIEWS: 'Betyg och recensioner',
 	PPPR_SHOW_MORE_CTA: 'Visa fler recensioner',
-
 	PPRS_AGGREGATED_COUNTRIES:
 		'Gäster från <strong>{0}</strong> och <strong>över {1} länder</strong> har älskat denna upplevelse',
-
 	RATING_LEVEL: {
 		'1': 'Fruktansvärd',
 		'2': 'Dålig',
@@ -164,7 +136,6 @@ export const SV = {
 		'4': 'Mycket bra',
 		'5': 'Utmärkt',
 	},
-
 	REVIEW_COUNT: '{0} recensioner',
 	SORT_BY: 'Sortera efter',
 	MOST_RELEVANT: 'Mest relevant',
@@ -172,7 +143,7 @@ export const SV = {
 	RATING_LOW_TO_HIGH: 'Betyg: lågt till högt',
 	APPLY: 'Tillämpa',
 	RESET: 'Återställning',
-	SEE_MORE: 'Se mer',
+	SEE_MORE: 'Visa mer',
 	SEE_LESS: 'Se mindre',
 	VIEW_ALL_IMAGES: 'Visa alla bilder',
 	PBTI_TITLE_1: '100 % SÄKRA BETALNINGAR',
@@ -181,10 +152,8 @@ export const SV = {
 	PBTI_TITLE_4: 'BOKA PÅ SPRÅNG',
 	PBTI_DESC_1: 'Alla större kredit- och betalkort accepteras',
 	PBTI_DESC_2: '100 % betalningsskydd och bästa prisgaranti',
-
 	PBTI_DESC_3:
 		'Livechatt med våra lokala experter dygnet runt eller bläddra igenom våra vanliga frågor',
-
 	PBTI_DESC_4: 'Ladda ned appen och få erbjudanden som bara finns i appen',
 	YES: 'Ja',
 	NO: 'Nej',
@@ -197,38 +166,31 @@ export const SV = {
 	VP_TITLE_TIME: 'Din starttid',
 	VP_TITLE_SHOWTIME: 'Välj en visningstid',
 	VP_TITLE_SELECT_TIME_SLOT: 'Välj en tid',
-	VP_TITLE_SELECT_PREFERENCE: 'Välj dina preferenser',
+	VP_TITLE_SELECT_PREFERENCE: 'Vad föredrar du?',
 	VP_DATE_CHANGED: 'Det valda datumet har ändrats till',
-
 	BOOKING_PAGE_TIME: {
 		HOUR: ' tim',
 		HOURS: ' timmar',
 		MINUTE: ' min',
 		MINUTES: ' min',
 	},
-
 	SOLD_OUT: 'Slutsålt',
 	REMOVE: 'Ta bort',
 	VPDB_TODAY: 'I dag',
 	VPDB_TOM: 'I morgon',
 	VPSM_YOUR_SEATS: 'Välj en plats',
-
 	VPSM_SEATS_SELECTED: {
 		SINGLE: '{0} plats vald',
 		PLURAL: '{0} platser valda',
 	},
-
 	VPSM_SEAT_REMOVED: 'Platsen är borttagen',
-
 	VPSM_ISI:
 		'Vårt intelligenta system väljer automatiskt de bästa tillgängliga platserna i den sektion som du valt.',
-
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: 'Fler datum',
 		FOOTNOTE: 'Alla priser är i {0}',
 		WHICH_DAY: 'Vilken dag?',
 	},
-
 	VPTLI_ENTER_INFO: 'Kliv in när som helst under öppettiderna',
 	VPPI_DISCOUNT: '{0} % RABATT',
 	VPVI_TICKETS_LEFT: 'Endast {0} biljetter kvar',
@@ -246,7 +208,6 @@ export const SV = {
 	SAVE_PERCENT: 'Spara {0} %',
 	NEXT: 'Nästa',
 	PREVIOUS: 'Föregående',
-
 	ITINERARY: {
 		TAB: 'Resplan',
 		HEADING: 'Resplan för upplevelsen',
@@ -301,12 +262,15 @@ export const SV = {
 		START_POINT_SAME_AS_END_POINT:
 			'Din slutpunkt är samma som din startpunkt',
 		ROUTES: 'Rutter',
+		SIGHTS_COVERED: 'Aktuella sevärdheter',
+		BOARDING_POINT: 'Ombordstigningsplats',
+		BOARDING_POINTS: 'Ombordstigningsplatser',
+		LANDMARKS: 'Landmärken',
+		VIEW_IN_MAPS: 'Visa i kartor',
 	},
-
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:
 			'Vi använder cookies och liknande teknik för många ändamål, bland annat i syfte att förbättra din upplevelse på vår webbplats och för annonser.',
-
 		MANAGE_PREFERENCES: 'Hantera',
 		COOKIES: 'Cookies:',
 		ACCEPT: 'Okej',
@@ -314,11 +278,9 @@ export const SV = {
 		ALLOW_ALL: 'Tillåt alla',
 		DENY_ALL: 'Avvisa alla',
 		HEADING: 'Vi värdesätter alltid din integritet',
-
 		DESCRIPTION:
 			'*   Cookies är små filer som placeras på din dator, mobila enhet eller någon annan enhet av webbplatsen/plattformen och som innehåller information om din webbhistorik och många andra användningsområden.\n*   Vi använder olika typer av cookies till att spåra din användning av vår plattform och lagra viss information som hjälper oss att ge dig mer personliga tjänster. Vissa cookies kan placeras på din enhet till följd av din användning av tjänster som är tillgängliga på vår plattform.\n*   I stort sett använder vi två olika uppsättningar teknik under denna rubrik:\n    *   **Cookies eller webbläsarcookies.** Det är en liten fil som placeras automatiskt på din enhet när du går in på vår plattform. Du kan instruera din webbläsare att neka alla cookies. Om du inte accepterar våra cookies kan det hända att du inte kan använda vissa delar av vår plattform.\n    *   **Webbfyrar.** Även kallade clear gifs, pixeltaggar och single-pixel gifs som bifogas i olika delar av vår plattform och våra e-postmeddelanden. Dessa gör det möjligt för oss att övervaka och förstå användarnas aktivitet.\n*   Cookies som lagras på din enhet kan vara permanenta eller sessionscookies. Permanenta cookies är de som finns kvar på din enhet även när du går offline, medan sessionscookies tags bort automatiskt så snart du stänger webbläsaren.\n*   Vi använder både sessionscookies och permanenta cookies för de ändamål som anges nedan:\n    *   Nödvändiga cookies\n        *   _Typ:_ Sessionscookies\n        *   _Syfte:_ Dessa cookies är nödvändiga för att du ska få tillgång till olika delar av plattformen och om dessa inte tillåts kanske du inte kan få tillgång till våra plattformstjänster. Dessa cookies hjälper oss vidare att autentisera användarna och förhindra alla typer av bedräglig aktivitet på plattformen.\n    *   Cookiepolicy/Meddelande om godkännande av cookies\n        *   _Typ:_ Permanenta cookies\n        *   _Syfte:_ Dessa cookies identifierar om användare har accepterat användningen av cookies.\n    *   Cookies för funktionalitet\n        *   _Typ:_ Permanenta cookies\n        *   _Syfte:_ Dessa cookies gör det möjligt för oss att komma ihåg val du gör när du använder plattformen, till exempel dina inloggningsuppgifter eller språkpreferenser. Det övergripande syftet med dessa cookies är att ge dig en mer personlig upplevelse varje gång du använder plattformen.\n\nAlla termer med versaler som används ovan definieras i integritetspolicyn. Besök [Integritetspolicy](/integritetspolicy/) för en detaljerad beskrivning',
 	},
-
 	CP_PERSON_TYPES: {
 		ADULT: {
 			singular: 'Vuxen',
@@ -501,51 +463,40 @@ export const SV = {
 			plural: 'Icke-malaysiska barn',
 		},
 	},
-
 	CP_ABOVE_X_YEAR: 'Över {0} år',
 	CP_X_TO_Y_YEAR: '{0} till {1} år',
 	CP_UNDER_X_YEAR: 'Under {0} år',
-
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
 			GUEST: 'Registrera dig och få {0} tillbaka!',
 			LOGGED_IN: 'Du får {0} tillbaka!',
 		},
-
 		CASHBACK_UNDERLINED: {
 			LOGGED_IN: 'Du får <u>{0} tillbaka!</u>',
 		},
-
 		CASHBACK_BLOCK_SUBHEADING:
 			'Använd din återbetalning för att boka upplevelser i över 80 städer över hela världen!',
-
 		DISCOUNT: 'Rabatt',
 		FEES_FOR: 'Avgifter för {0}',
 	},
-
 	CP_SELECT_NUMBER_OF_TIX: 'Välj antal biljetter',
 	MIN_PAX_MESSAGE: 'Vänligen välj minst {0} biljetter',
 	CP_ANY_AGE: 'Alla åldrar',
 	CP_PAX_RATIO_VALIDATION_TEXT: 'Du måste ha minst {0} gäster här.',
-
 	CP_VALIDATION_TEXT: {
 		SINGULAR: 'Välj minst en biljett för att fortsätta',
 		PLURAL: 'Välj minst {0} biljetter för att fortsätta',
 	},
-
 	CP_YOU_PAY: 'Du ska betala {0}',
 	CP_RECEIVE_CASHBACK: 'Du får {0} tillbaka',
-
 	CP_BILLABLE: {
 		CURRENCY: 'Ditt kort kommer att debiteras i {0}',
 		DESCRIPTION:
-			'Priset som visas här är i {0} enligt den aktuella omräkningskursen. Ditt kort kommer att debiteras i {1}.',
+			'Du betalar in {0} och din summa är {1}. Summan du betalar kan skilja sig något beroende på din banks växelkurs.',
 	},
-
 	CP_TOTAL_PAYABLE: 'Total betalning',
 	CPTI_SUPPORT: 'Support dygnet runt',
 	CPCD_PROMO_CODE_APPLIED: 'Kampanjkod tillämpad',
-
 	CPPT_ENTRIES: [
 		{
 			title: 'Apple',
@@ -560,34 +511,26 @@ export const SV = {
 			description: '"Reseappen som ger dig en concierge i fickan."',
 		},
 	],
-
 	CPPC_HAVE_COUPON: 'Har du en kampanjkod?',
 	CPPC_ENTER_PROMO: 'Ange kampanjkod',
 	CPPC_COPY_CODE: 'KOPIERA KOD',
 	COPY: 'Kopia',
 	COPIED: 'Kopierad',
-
 	CPPC_USE_CODE: {
 		withoutTitle: 'Använd koden <strong>{0}</strong> i kassan',
 	},
-
 	CPPC_USE_CODE_CHECKOUT: {
 		WITHOUT_TITLE: 'Använd koden <strong>{0}</strong> i kassan',
 	},
-
 	CPPC_USE_CODE_DISCOUNT: {
 		WITHOUT_TITLE: 'Använd rabattkoden <strong>{0}</strong>',
 	},
-
 	CPPC_APPLY: 'TILLÄMPA',
 	CPPC_APPLIED: 'Tillämpad',
-
 	CPPC_HURRY_LIMITED_TIME:
 		'Skynda! Erbjudandet gäller endast under en begränsad tid.',
-
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'Tillämpad {0}. Du sparade {1} och får ytterligare {2} tillbaka',
-
 	CPPC_DISCOUNT_APPLIED: 'Tillämpat {0}. Woohoo, du har sparat {1}! 🥳',
 	CPPC_CASHBACK_APPLIED: 'Tillämpat {0}. Du får ytterligare {1} tillbaka',
 	CPUD_ENTER_DETAILS: 'Gästens information',
@@ -596,17 +539,13 @@ export const SV = {
 	CPUD_MENTION_COUNTRY: 'Ange landskod',
 	CPUD_ERROR_NAME: 'Ange ett giltigt fullständigt namn',
 	CPUD_ERROR_EMAIL: 'Lägg till ett giltigt e-post-ID',
-
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
 		'E-postmeddelandet innehåller ogiltiga tecken',
-
 	CPUD_DROPDOWN_HELP: 'Sök eller välj ditt alternativ',
 	CPUD_NAME_HELPER_TEXT: 'Måste matcha ID:t',
-
 	USER_FIELDS_UNQIUE_NAME:
 		'Gästnamnen kan inte vara samma för mer än en gäst.',
-
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Ange både för- och efternamn',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Vänligen ange både för- och efternamn',
 	CPUD_ERROR_WEIGHT: 'Ange en giltig vikt',
 	CPUD_ERROR_MAX_PAX: 'Högst {0} personer är tillåtna på denna tur',
 	CARD_HOLDER_NAME_ERROR: 'Lägg till namnet som det visas på kortet',
@@ -615,86 +554,68 @@ export const SV = {
 	CPUD_EXPIRED_CARD_ERROR: 'Ogiltigt utgångsdatum',
 	CPUD_ERROR_VALUE: 'Se till att alla fält är korrekt ifyllda',
 	ERROR_IS_REQUIRED: 'Detta fält är obligatoriskt',
-
 	SIGN_IN_TO_APPLY: {
 		message: 'Du måste {0} för att använda denna kupong.',
 		sign_in: 'logga in',
 	},
-
 	CPUD_CARD_ERROR_NAME: 'Ange ett giltigt namn på kortinnehavaren',
 	CPUD_CARD_ERROR_NUMBER: 'Ange ett giltigt kortnummer',
 	CPUD_CARD_ERROR_MONTH: 'Ogiltig månad',
 	CPUD_CARD_ERROR_YEAR: 'Ogiltigt år',
 	CPUD_CARD_ERROR_CVV: 'Ogiltig CVV',
-
 	PHONE_INPUT_FIELD: {
 		displayname: 'Telefonnummer',
 		COUNTRY_CODE_PLACEHOLDER: 'Skriv landsnamn eller landskod',
 		SEARCH_COUNTRY_CODE: 'Sök landskod',
 	},
-
 	CPPM_CONTEXT_ERROR_BOARD: {
 		title: 'Tyvärr är platsen/priset är inte tillgänglig(t) längre',
 		description:
 			'Det verkar som att den här upplevelsen är mycket efterfrågad. Kan du försöka boka den igen?',
 		ctxtext: 'BOKA IGEN',
 	},
-
 	PMPCMN_RATING: '{0} stjärnbetyg av {1} kunder',
 	GUESTS: 'Gäster',
 	PMPCMN_NO_TICKETS_ERROR: 'Välj minst en biljett för att fortsätta.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Ingen biljett vald',
 	PMPCMN_CONFIRM_EMAIL: 'Bekräfta e-postadress',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'E-postadresserna måste matcha exakt.',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Oj då! E-postadressernas ID:n matchar inte',
 	PMPCMN_PHONE_NO_ERROR: 'Ange ett giltigt telefonnummer',
 	PMPCMN_NUMBER_ERROR: 'Lägg till ett giltigt numeriskt värde',
 	PMPCMN_FULL_NAME: 'Fullständigt namn',
-
 	PMPCMN_CARD_SECURE_TEXT:
 		'Dina kortuppgifter skyddas med 2048-bitars SSL-kryptering.',
-
 	CPUD_EMAIL_HELPER_TEXT: 'Vi skickar dina biljetter hit',
-
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT:
 		'Vi vill bara säkerställa att vi har förstått rätt',
-
 	PHONE_HELPER_TEXT: {
 		DEFAULT:
 			'Vi kan komma att kontakta dig här för eventuella uppdateringar',
 		WHATSAPP:
-			'Vi kan komma att kontakta dig för bokningsuppdateringar via SMS/WhatsApp',
+			'Vi kan komma att kontakta dig för uppdateringar om bokningar här via SMS/WhatsApp',
 	},
-
 	CPUD_ERROR: 'Felmeddelande: ',
 	CPUD_ERROR_PHONE: 'Ange ett giltigt telefonnummer',
-
 	CP_CONFIRM_NAVIGATION:
 		'Bokningen behandlas och kan påverkas om du stänger den här sidan.',
-
 	TERMS_AND_CONDITION: 'Genom att fortsätta godkänner du {0}, {1} och {2}.',
 	PMPCMN_TERMS_2: 'allmänna villkor',
 	PMPCMN_TERMS_4: 'integritetspolicy',
-
 	PMP_CARD_NUMBER: {
 		title: 'Kortnummer',
 	},
-
 	PMP_CARD_EXPIRY: {
 		title: 'Utgång',
 		hint: 'MM/ÅÅ',
 	},
-
 	PMP_CARD_CVV: {
 		title: 'CVV',
 	},
-
 	PMP_HOLDER_NAME: {
 		title: 'Namn på kortet',
 	},
-
 	CONFIRMATION_PAGE_TITLE: 'Headout: Bekräftelsesida',
 	CNF_ADD_TO_CALENDER: 'Lägg till i kalendern',
-
 	CNF_CONTINUE: {
 		TITLE: {
 			GOOGLE: 'Fortsätt med Google',
@@ -704,27 +625,22 @@ export const SV = {
 		DESCRIPTION:
 			'Få tillgång till orderstatus och få tillbaka mer av pengarna',
 	},
-
 	UPCOMING_MONTHS_STRIP: 'Datum är inte tillgängliga i {0}',
 	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Datum är inte tillgängliga i {0}',
 	LIMITED_DATES_AVAILABLE: 'Begränsat antal datum tillgängliga',
 	CNFSM_YOU_GOT_CASHBACK: 'Jippi! Du fick {0} tillbaka.',
 	JUST_MISSED_CASHBACK: 'Du missade precis att få {0} tillbaka!',
 	CLAIM_CASHBACK: 'Gör anspråk på återbetalning',
-
 	CASHBACK_SIGN_IN:
 		'Få tillbaka pengar genom att logga in med en enda knapptryckning.',
-
 	CNF_CASHBACK_CONGRATS: 'Grattis {0}!',
 	CNF_CASHBACK_ELIGIBLE: 'Du är berättigad till att få {0} tillbaka',
 	GMHS_WHY_HEADOUT: 'Varför Headout?',
-
 	GWHS_TITLE_DESKTOP:
-		'Vi har betjänat över {0} miljoner gäster och vi finns här för dig',
-
+		'Vi har serverat {0} miljoner+ gäster och vi finns här för dig',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Över {0} miljoner',
+			title: '{0} miljoner+',
 			description: 'nöjda kunder med över 10 000 upplevelser',
 		},
 		{
@@ -742,10 +658,9 @@ export const SV = {
 				'Har du en fråga? Livechatt med lokala experter var som helst, när som helst',
 		},
 	],
-
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Över {0} miljoner',
+			title: '{0} miljoner+',
 			description: 'nöjda kunder med över 10 000 upplevelser',
 		},
 		{
@@ -758,16 +673,13 @@ export const SV = {
 			description: 'Utvalda och rekommenderade av de bästa varumärkena',
 		},
 	],
-
 	DPCP_PRODUCT_NOT_FOUND: {
 		withFilter: 'Inga produkter med dessa filter.',
 		withoutFilter: 'Inga produkter här.',
 	},
-
 	DPCP_SIDE_BAR_ALL_EXP: 'Alla upplevelser',
 	DPCP_SIDE_BAR_BEST_SELLING: 'Bästsäljande upplevelser',
 	DPCP_SIDE_BAR_TRENDING_NOW: 'Trendigt nu',
-
 	PROFILE_PAGE: {
 		MARKUP_SECTION: {
 			TITLE: 'Markup-typ',
@@ -779,7 +691,6 @@ export const SV = {
 				PERCENTAGE: 'Procentuell',
 			},
 		},
-
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout-krediter',
@@ -794,14 +705,11 @@ export const SV = {
 			EXPLORE: 'Utforska de bästa städerna',
 			BROWSE: 'Utvalt från Headout',
 		},
-
 		CITY: 'Stad',
 	},
-
 	DBPOC_OPEN_UNTIL: 'Öppet till {0}',
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Välj ett av alternativen nedan',
 	CPCB_CONFIRM_N_PAY: 'Bekräfta och betala',
-
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: 'Biljetterna till detta datum är nästan slutsålda',
 		content: {
@@ -810,11 +718,9 @@ export const SV = {
 			line3: 'Det finns ingen väntetid om du ringer',
 		},
 	},
-
 	CPCF_EMAIL: {
 		displayname: 'E-postadress',
 	},
-
 	RP_SHOW_ALL_REVIEWS: 'Visa alla recensioner',
 	HD_BEST_SELLERS: 'Bästsäljare',
 	FT_PRIVACY_POLICY: 'Integritetspolicy',
@@ -845,26 +751,21 @@ export const SV = {
 	CMN_PROMO_CODE: 'Kampanjkod',
 	CMN_HEADOUT_DISCOUNT: 'Headout-rabatt',
 	CMN_HEADOUT_WALLET: 'Headout-plånbok',
-
 	CMN_LIVE_CHAT:
 		'Har du någon fråga? Livechatta med våra experter dygnet runt',
-
 	CMN_NEW: 'Ny',
 	CMN_UNAVAILABLE: 'Ej tillgänglig',
-	FROM: 'från',
+	FROM: 'from',
 	CMN_SAVE_UPTO_PERCENT: 'Få upp till {0} % rabatt',
 	CMN_NOTE: 'OBS!',
 	CMN_NEXT: 'NÄSTA',
 	CMN_SELECT: 'VÄLJ',
 	CMN_SOLD_OUT: 'SLUTSÅLT',
-
 	CMN_DETAILS: {
 		view: 'Visa information',
 	},
-
 	CMN_PARTNERS: 'Partner',
 	CMN_DOWNLOAD_HEADOUT: 'Ladda ned Headout-appen',
-
 	CMN_CONTACT: {
 		help: 'Hjälp',
 		chat: 'Chatt',
@@ -875,46 +776,34 @@ export const SV = {
 		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-
 	HELP: 'Hjälp',
-
 	PRODUCT_META_DESCRIPTION:
 		'Boka dina biljetter till {0} {1} nu! Bäst priser och erbjudanden på {0}. Du hittar mer information, tider, recensioner och foton här.',
-
 	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Bästa sakerna att göra på Headout',
-
 	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
 		'De bästa upplvelserna på Headout | {0} | p{1}',
-
 	COLLECTIONS_SITEMAP_META_DESCRIPTION:
 		'Upptäck och boka de bästa upplevelserna runt om i världen på Headout. Från ikoniska sevärdheter till ovanliga upplevelser, från sådant som är bra att tänka på till de senaste föreställningarna i stan.',
-
 	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
 		'De bästa städerna att besöka i världen Headout',
-
 	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
 		'De bästa städerna att besöka i {0} Headout - p{1}',
-
 	CITIES_SITEMAP_META_DESCRIPTION:
 		'Se vår lista över fantastiska städer att besöka – från ikoniska landmärken till oförglömliga upplevelser. Dessa destinationer ruvar på ditt nästa äventyr.',
-
 	TICKETS: 'Biljetter',
 	SEAT_SELECTION: 'Välj sittplatser',
 	TOURS: 'Rundturer',
 	CATEGORIES: 'Kategorier',
 	DEALS: 'Erbjudanden',
-
 	REVIEWS: {
 		plural: 'Recensioner',
 	},
-
 	INVENTORY_UNAVAILABLE: {
 		HEADING: 'Oj då! Vi har ett problem',
 		MESSAGE:
 			'Ursäkta! Alla upplevelser på detta datum är antingen slutsålda eller\n\t\tinte tillgängliga. Men vi har massor av dem på andra datum. Allt\n\t\tdu behöver vara är flexibel.',
 		CTA: 'Visa alla datum',
 	},
-
 	INVENTORY_ALERT: {
 		ALERT_HEADER: 'Denna upplevelse är inte tillgänglig',
 		ALERT_CONTENT:
@@ -922,18 +811,15 @@ export const SV = {
 		BUTTON_TEXT: 'Meddela mig',
 		INPUT_PLACEHOLDER: 'Din e-postadress',
 	},
-
 	LANGUAGE: 'Språk',
 	CURRENCY: 'Valuta',
 	POPULAR_CURRENCIES: 'Populära valutor',
 	MORE_CURRENCIES: 'Fler valutor',
 	SELECT_LANGUAGE: 'Välj språk',
 	SELECT_CURRENCY: 'Välj valuta',
-
 	SEARCH_BAR: {
 		SELECT: 'Välj stad',
 	},
-
 	UPP_TABS: {
 		RESERVATIONS: 'Mina bokningar',
 		CREDITS: 'Krediter',
@@ -944,79 +830,65 @@ export const SV = {
 		MY_ACCOUNT: 'Mitt konto',
 		PRICE_MARKUP: 'Markup-pris',
 	},
-
 	CVRB: {
 		SELL_OUT_SOON: 'Blir sannolikt slutsålt',
 		NO_ADDITIONAL_FEE: 'Inga extra avgifter',
 	},
-
 	RESET_PASSWORD: {
 		OLD_PASSWORD: 'GAMMALT LÖSENORD',
 		NEW_PASSWORD: 'NYTT LÖSENORD',
 		CONFIRM_NEW_PASSWORD: 'BEKRÄFTA NYTT LÖSENORD',
 		ERROR_TEXT: 'STÄMMER INTE ÖVERENS',
 	},
-
 	FREE_TOUR_CONTENT: {
 		POPUP_COPY: 'Kopiera koden',
 		MOBILE_BANNER_TITLE: 'Få din kostnadsfria rundtur',
 	},
-
 	SEARCH_LIST_PAGE: {
 		WORLD_COLLECTION: 'Samlingar från hela världen',
 		WORLD_EXPERIENCES: 'Världsomspännande upplevelser',
 		SHOWING_RESULTS: 'Visar resultat för',
 		NO_RESULT_FOUND: 'Hmm, inga resultat hittades.',
-
 		NO_RESULT_SUBTEXT:
 			'Vi kunde inte hitta något. Vill du prova något annat?',
-
 		GO_HOME: 'Gå till Hem',
 	},
-
 	NOT_SUPPORTED_POPUP: {
 		TITLE: 'Oj då! Den här webbläsaren stöds inte.',
 		DESC: 'Tyvärr har vi inte stöd för den här webbläsaren.\nFör bästa möjliga upplevelse bör du ladda ned den senaste versionen av Google Chrome, Safari, Firefox eller Microsoft Edge.',
 	},
-
 	YOU_SAVED: 'Du har sparat',
 	SELECT_DATE_AND_TIME: 'Välj datum och tid',
 	NOT_AVAILABLE: 'Ej tillgänglig',
-
 	SCREEN_TITLE: {
 		DATE: 'DATUM',
 		SHOWTIME: 'VISNINGSTID',
 		PREFERENCE: 'PREFERENS',
 		START_TIME: 'STARTTID',
 	},
-
 	CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: 'Bokningsinformation',
 		DATE: 'Datum',
 		TIME: 'Tid',
 		SEATS: 'Sittplatser',
 	},
-
 	SELECT_SCREEN_PROMOCODE_NOTE: 'Kampanjkoder kan användas i kassan',
-
 	SELECTOR_MODAL: {
 		CURRENCY_CHANGE: 'Valutan har ändrats till {0}',
 		LANGUAGE_CHANGE: 'Språket har ändrats till {0}',
 	},
-
 	CHECKOUT_PAGE: {
 		SUBSCRIPTION_TEXT:
 			'Du får exklusiva, personliga erbjudanden och uppdateringar som bara finns till för medlemmar. Du kan avregistrera dig när som helst.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Jag vill inte ta emot uppdateringar och erbjudanden',
 			WHATSAPP:
-				'Skicka inte erbjudanden via e-post eller uppdateringar på Whatsapp',
+				'Skicka mig inte erbjudanden via e-post eller uppdateringar på WhatsApp',
 		},
 		SELECT_PAYMENT_OPTION: 'Välj ditt betalningsalternativ',
 		BOOK_WITH: 'Boka med ',
 		PAY_WITH_CARD: 'Betala med kort',
 	},
-
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Platsen är inte längre tillgänglig.',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
@@ -1028,10 +900,9 @@ export const SV = {
 		NON_CONTINUOUS_SELECTED:
 			'Välj intilliggande platser för att fortsätta med bokningen.',
 		INVALID_QUANTITY_SELECTED:
-			'Du kan endast välja minst {0} och som mest {1} platser till den här föreställningen.',
+			'De valda platserna kan inte bokas för tillfället. Välj andra platser.',
 		ERROR_MESSAGE: 'Detta val är tyvärr inte tillgängligt. Välj en annan.',
 	},
-
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
 			APPLYING: 'Tillämpar',
@@ -1040,23 +911,19 @@ export const SV = {
 		SUCCESS_MESSAGE: 'Markup-priset har tillämpats',
 		ERROR_MESSAGE: 'Markup-priset kan inte vara lägre än 0',
 	},
-
 	EXTRA_CHARGES: {
 		SERVICE_FEE: {
 			TEXT: 'Serviceavgift',
-
 			TOOLTIP_TEXT:
-				'Avgifterna inkluderar betalningshantering och leveransrelaterade kostnader. Det hjälper oss att erbjuda conciergesupport dygnet runt och att driva en säker, global marknadsplats.',
+				'Denna lilla avgift täcker avgifter för hantering av onlinebetalningar, conciergetjänster 24x7 och hjälper oss att driva en pålitlig global marknadsplats.',
 		},
 	},
-
 	SANITARY_ALERT: {
 		TITLE: 'Vi prioriterar din säkerhet',
 		DESCRIPTION:
 			'Vi har vidtagit betydande åtgärder för att förbättra renligheten med hjälp av desinfektionsmedel och omfattande samt frekvent rengöring av ytor. Folkansamlingar kontrolleras också i syfte att förhindra trafikstockningar.',
 		READ_MORE: 'Läs mer',
 	},
-
 	FREE_CANCELLATION_BANNER: {
 		CANCELLATION_BEFORE_X_HOURS:
 			'Fri avbokning upp till {0} timmar innan din upplevelse börjar',
@@ -1065,14 +932,12 @@ export const SV = {
 		CANCELLATION_ANYTIME:
 			'Fri avbokning när som helst innan din upplevelse börjar',
 	},
-
 	LOGIN_MODAL: {
-		TITLE: 'Välkommen',
+		TITLE: 'Välkommen till Headout',
 		SUBTITLE:
-			'Logga in och få tilbaka pengar i form av krediter, erbjudanden endast för medlemmar och exklusiva erbjudanden',
+			'Logga in eller registrera dig för att få exklusiva erbjudanden som endast gäller medlemmar, personliga rekommendationer och mycket mer',
 		CONTINUE_BROWSING: 'Fortsätt bläddra',
 	},
-
 	EMAIL_LOGIN: {
 		PLACEHOLDER: 'E-postadress',
 		INPUT_ERROR: 'Ange en giltig e-postadress',
@@ -1085,29 +950,24 @@ export const SV = {
 		INSTRUCTIONS:
 			'Logga in genom att trycka på knappen i e-postmeddelandet som vi skickade till {0}',
 	},
-
 	ATTRACTION_TRACKER_PAGE: {
 		CONTENT: {
 			TOP: 'Den här listan visar alla viktiga sevärdheter och kulturella hotspots i världen samt deras nuvarande status. Temaparker, museer och sevärdheter i länder såsom Japan, Australien, Italien m.fl. har börjat öppna portarna igen med nya riktlinjer för biljettförsäljning och säkerhet.',
 			MIDDLE: 'Vissa landmärken håller fortfarande stängt men vi ser fram emot att se när deras status ändras till grönt och öppet. När den gör det kan du vara säker på att Headout kommer att finnas där för att hjälpa dig att uppleva det bästa av det.',
 			END: 'Tills dess, ta hand om dig!',
 		},
-
 		OPEN_IN_NEW_TAB: 'Öppna i en ny flik',
 		LIVE: 'Statusuppdateringar i realtid',
 	},
-
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Sök efter alla upplevelser och destinationer',
 		HEADING_MOBILE: 'Sök efter upplevelser',
 		CLOSE_CITIES: 'Bästa destinationerna nära dig',
 		RECENT_SEARCHES: 'Tidigare sökningar',
 	},
-
 	HOME_PAGE: {
 		CITIES_HEADING: 'Utforska världens bästa resmål',
 	},
-
 	HEADER: {
 		MORE_ELEMENTS_SECTION: {
 			AFFILIATE_LOGIN: 'Affiliate-inloggning',
@@ -1117,24 +977,19 @@ export const SV = {
 			DOWNLOAD_APP: 'Ladda ned app',
 		},
 	},
-
 	SELECT_OPTION: 'Välj ett alternativ',
 	PLEASE_SELECT: 'Gör ett val',
 	TOP_COLLECTIONS: 'De bästa samlingarna',
 	COLLECTIONS_IN: 'Samlingar i {0}',
 	EXPERIENCES_IN: '{0} Upplevelser i {1}',
-
 	DOWNLOAD_APPS: {
 		TITLE: 'Världen vid dina fötter.',
 		SUB_HEADING:
 			'Skaffa Headouts app för att få biljetterna till din telefon och få tillgång till erbjudanden som endast finns i appen. Snacka om en bra deal!',
 	},
-
 	ALL_CATEGORIES: 'Alla kategorier',
-
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'De bästa upplevelserna',
-
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Välj ett datum',
 			DURATION: 'Varaktighet',
@@ -1146,21 +1001,17 @@ export const SV = {
 			NEXT_AVAILABLE: 'Nästa tillgänglighet',
 		},
 	},
-
 	TOP_ATTRACTION: {
 		GLOBAL: 'Bästa upplevelserna i hela världen',
 		CITY: 'De bästa upplevelserna i {0}',
 		NO_CITY: 'De bästa upplevelserna i',
 	},
-
 	PLACES_TO_VISIT: {
 		TITLE: 'Platser att besöka i {0}',
 	},
-
 	THINGS_TO_DO: {
 		CITY: 'Bläddra efter teman',
 	},
-
 	CATEGORY_PAGE: {
 		RESET: 'ÅTERSTÄLL',
 		ALL: 'Alla',
@@ -1175,56 +1026,48 @@ export const SV = {
 		MIN_PRICE: 'Lägsta pris',
 		MAX_PRICE: 'Högsta pris',
 	},
-
 	SHOW_MORE: 'Visa mer',
 	COLLAPSE_ALL: 'Visa mindre',
 	BREADCRUMB_HOME: 'Hem',
-
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- eller betalkort',
 	},
-
-	WISHLIST_BTN_SAVED: 'Sparad',
+	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Laddar ...',
 	PLUS_MORE: 'Över {0} till',
-	MORE: 'mer',
+	MORE: 'more',
 	ALL_DATES: 'Alla datum',
 	TODAY: 'Idag',
 	TOMORROW: 'I morgon',
 	SELECT_PREFERRED_DATE: 'Välj önskat datum',
-	SELECT_PREFERRED_TIME: 'Välj önskad tid',
+	SELECT_PREFERRED_TIME: 'Välj en tidtagning',
 	SELECT_PREFERRED_LANGUAGE: 'Välj ditt språk',
 	CHOOSE_LANGUAGE: 'Välj språk',
+	CHOOSE_OPTION: 'Välj ett alternativ',
 	SINGLE_TIME: 'Tid',
 	SELECT_TIME: 'Välj tid',
 	SELECT_TICKET_TYPE: 'Välj biljettyp',
 	PROCEED_TO_PAYMENT: 'Fortsätt till betalning',
 	HERE: 'Här',
 	ITINERARY_ID: 'ID för resväg',
-
 	AVAILABLE_ONLY_ON_DATE:
 		'Denna upplevelse är endast tillgänglig på detta datum',
-
 	AVAILABLE_ONLY_ON_TIME:
 		'Denna upplevelse är endast tillgänglig vid denna tidpunkt',
-
 	AVAILABLE_ONLY_IN_LANGUAGE: 'Denna guidade tur är endast tillgänglig i',
-
 	AVAILABLE_ONLY_ON_DATE_TIME:
 		'Denna upplevelse är endast tillgänglig på detta datum och vid denna tidpunkt',
-
 	SHOW_TIMINGS: 'VISNINGSTIDER',
 	PART_ONE: 'Del 1',
 	PART_TWO: 'Del 2',
 	DURATION: 'Varaktighet',
-
 	TWO_PART_SHOW: {
 		SELECTED_SEATS_DESCRIPTION:
 			'Utvalda platser gäller för båda delarna av föreställningen',
 	},
-
 	UNAVAILABLE_ON_DATE: 'Ej tillgänglig på detta datum',
-	GROUP_PRICE_DISPLAYED: 'Priset som visas är det totala priset för gruppen',
+	GROUP_PRICE_DISPLAYED:
+		'Det pris som visas är det totala belopp som ska betalas för hela gruppen kollektivt',
 	GROUP_OF: 'Antal personer i gruppen {0}',
 	PRIMARY_GUEST: 'Huvudgäst',
 	LEAD_GUEST: 'Huvudgäst',
@@ -1233,15 +1076,12 @@ export const SV = {
 	NEXT_AVAILABLE: 'Tillgänglig härnäst den',
 	PREV_AVAILABLE: 'Tillgänglig härnäst på',
 	LFC_FALLBACK_SUFFIX: '{0} Guide',
-
 	BOOSTERS: {
 		COMBO: 'Kombination',
 		SELLING_OUT_FAST: 'Säljer slut snabbt',
 	},
-
 	REQUEST_TIMEOUT_TRY_AGAIN:
 		'Förfrågan tog för lång tid. Försök igen senare.',
-
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Det verkar som om den här länken är ogiltig.\nSvara på det första e-postmeddelandet med tider som fungerar för dig.',
@@ -1249,43 +1089,33 @@ export const SV = {
 		SLOT_UPDATED_SUCCESS:
 			'Tiden har uppdaterats. Du får dina biljetter inom kort.',
 	},
-
 	PAGE_NO_META: ' (Sida {0})',
-
 	BANNER: {
 		HEADING: 'Det bästa som världen har att erbjuda väntar på dig.',
 		SUBHEADING:
 			'Hitta exceptionella upplevelser som rekommenderas av experter. Få sista-minuten-rabatter, pengar tillbaka och mycket mer.',
 	},
-
 	BANNER_CITY: {
 		HEADING: 'De bästa upplevelserna i {0}',
 		VIDEO_HEADING: 'Upptäck de bästa upplevelserna i {0}',
 		SUB_HEADING:
 			'Hitta det bästa som {0} har att erbjuda, rekommenderat av experter. Få sista-minuten-rabatter, omedelbara biljetter, pengar tillbaka och mycket mer.',
 	},
-
 	WHO_ALL: 'Vilka är det som kommer?',
 	WHAT_TIME: 'Vilken tid föredrar du?',
 	SELECT_DATE_TO_PROCEED: 'Välj ett datum för att fortsätta',
 	SELECT_DATE: 'Välj ett datum',
-
 	CANCELLATION_CONFIRMATION_TEXT:
 		'Bekräfta om du vill avbeställa och få pengarna tillbaka.',
-
 	CANCELLATION_BUTTON_TEXT: 'Avboka bokning',
-
 	CANCELLATION_CONFIRMED_TEXT:
 		'Din bokning är nu avbokad. Du får ett e-postmeddelande som bekräftar återbetalningen inom de närmaste 30 minuterna.',
-
 	EARLIER_DATE_UNAVAILABLE:
 		'Datumet som du valde tidigare är inte tillgängligt',
-
 	THINGS_TO_DO_IN_CITY: 'Saker att göra i {0}',
 	TOP_EXPERIENCES_IN_CITY: 'De bästa upplevelserna i {0}',
 	IMPORTANT_INFORMATION: 'Viktig information',
 	POPULAR_THINGS_TO_DO: 'Populära saker att göra',
-
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': 'Ett okänt fel har inträffat med betalningsporten',
 		'PAY-0701': 'Kortet kunde inte hittas. Försök med ett annat kort.',
@@ -1314,25 +1144,19 @@ export const SV = {
 		'PAY-0302': 'Betalningstransaktionen har löpt ut.',
 		'PAY-0300': 'Valutan stöds inte.',
 	},
-
 	INVALID_CARD_DETAILS: 'Ogiltiga kortuppgifter',
 	TRANSACTION_PROCESSING: 'Vi behandlar din transaktion!',
 	DO_NOT_REFRESH: 'Stäng inte och uppdatera inte den här sidan.',
 	TRANSACTION_FAILED: 'Transaktionen misslyckades',
 	RETRY: 'Försök igen',
-
 	FAILED_PAYMENT_RETRY:
 		'Försök igen eller välj en annan betalningsmetod för att slutföra din bokning',
-
 	PAYMENT_FAILED_RETRY:
 		'Betalningen misslyckades. Försök igen eller använd en annan metod.',
-
 	THREE_DS_FAILURE:
 		'Försök igen eller välj en annan betalningsmetod för att slutföra din bokning',
-
 	MUST_DO_THINGS_IN_CITY: 'Saker du helt enkelt måste göra i {0}',
 	SEE_TICKETS: 'Visa biljetter',
-
 	BROADWAY_SELECT: {
 		HEADERS: {
 			DATE_SELECTION_HEADER: 'När vill du åka?',
@@ -1340,98 +1164,71 @@ export const SV = {
 			PAX_SELECTION_HEADER: 'Hur många biljetter?',
 			SEAT_SELECTION_HEADER: 'Var skulle du vilja sitta?',
 		},
-
 		BUTTON_CONFIRM: 'Bekräfta',
 		BUTTON_PROCEED_TO_PAYMENT: 'Fortsätt till betalning',
-		BUTTON_GET_SEATS: 'Boka sittplatser',
+		BUTTON_GET_SEATS: 'Få platser',
 		BUTTON_CANCEL: 'Avbryt',
 		BEST_AVAILABLE: 'Bäst tillgängliga',
 		SLOT_UNAVAILABLE: 'Ej tillgänglig',
-
 		BEST_SEAT_DISCLAIMER:
 			'Du får de bästa tillgängliga platserna för den sektion och det pris som du har valt i detta steg. Biljetter som köps tillsammans kommer att sitta tillsammans.',
-
 		COUNTDOWN_TIMER_TEXT: 'Vi håller dina platser i',
 		YOUR_SEATS: 'Dina sittplatser',
 		RELEASE_SEATS_CONFIRMATION_HEADING: 'Vill du släppa sittplatserna?',
-
 		RELEASE_SEATS_CONFIRMATION_TEXT:
 			'Om du ändrar din beställning frigörs de platser som du håller för närvarande. Dessa platser blir då tillgängliga för andra kunder.',
-
 		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Släpp',
 		RELEASE_SEATS_DENY_CTA_TEXT: 'Håll',
 		TIMEOUT_HEADING: 'Tiden har gått ut!',
-
 		TIMEOUT_TEXT:
 			'Tyvärr kunde vi inte hålla dina platser längre. Låt oss välja en plats igen innan dina favoritplatser blir slutsålda.',
-
 		TIMEOUT_CTA_TEXT: 'Nu kör vi!',
 		SOLDOUT_HEADING: 'Slutsålt',
-
 		SOLDOUT_TEXT:
 			'Den valda sektionen är slutsåld. Fortsätt genom att välja ett annat datum eller en annan sektion. ',
-
 		SOLDOUT_CTA_TEXT: 'Okej',
 		LOADER_HEADING: 'Vi ska hitta de bästa platserna åt er, håll ut!',
 		LOADER_TEXT: 'Stäng inte och uppdatera inte den här sidan.',
 	},
-
 	PARTNERS_SECTION_HEADING: 'Vi har de bästa partnerna',
 	CANCELLATION_POLICY_HEADING: 'Avbokningsregler',
-
 	CANCELLATION_POLICY: {
 		NON_CANCELLABLE_NON_RESCHEDULABLE:
 			'Dessa biljetter kan inte avbokas eller ombokas.',
-
 		VALID_UNTIL_DATE:
 			'Dessa biljetter kan inte avbokas. Du kan dock använda dem när som helst fram till {0}.',
-
 		VALID_WITHIN_NEXT_DAYS:
 			'Dessa biljetter kan inte avbokas eller flyttas. Du kan dock använda dem när som helst inom de närmaste {0} dagarna.',
-
 		VALID_WITHIN_NEXT_MONTHS:
 			'Dessa biljetter kan inte avbokas eller flyttas. Du kan dock använda dem när som helst inom de närmaste {0} månaderna.',
-
 		EXTENDED_BUT_UNKNOWN_VALIDITY:
 			'Dessa biljetter kan inte avbokas. De är dock giltiga under en längre tidsperiod.',
-
 		NON_CANCELLABLE_BUT_RESCHEDULABLE:
 			'Dessa biljetter kan inte avbokas. De kan dock ombokas upp till {0} timmar innan upplevelsen börjar.',
-
 		CANCELLABLE_HOURS:
 			'Du kan avboka dessa biljetter fram till {0} timmar innan upplevelsen börjar och få full återbetalning.',
-
 		CANCELLABLE_DAYS:
 			'Du kan avboka dessa biljetter fram till {0} dagar innan upplevelsen börjar och få full återbetalning.',
-
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Dessa biljetter kan inte avbokas. De kan dock ombokas före {0} lokal tid den {1}.',
-
 		CANCELLABLE_UNTIL_TIME:
 			'Du kan avboka kostnadsfritt fram till {0} lokal tid den {1}.',
 	},
-
 	VALIDITY: {
 		HEADING: 'Biljettens giltighetstid',
 		UNTIL_DATE: 'Dessa biljetter är giltiga till och med {0}.',
-
 		UNTIL_DAYS_FROM_PURCHASE:
 			'Dessa biljetter är giltiga i {0} dagar från inköpsdatumet.',
-
 		UNTIL_MONTHS_FROM_PURCHASE:
 			'Dessa biljetter är giltiga i {0} månader från inköpsdatumet.',
-
 		EXTENDED_BUT_UNKNOWN_VALIDITY:
 			'Dessa biljetter är giltiga under en längre tidsperiod. Exakt information kommer att finnas på biljetten.',
-
 		VALID_UNTIL: 'Giltig fram till: {0}',
 	},
-
 	READ_MORE: 'Läs mer',
 	GET_INSPIRED: 'Bli inspirerad',
 	CONTINUE: 'Fortsätt',
 	PICK_ANOTHER_DATE: 'Välj ett annat datum',
-
 	LIVE_PRICE: {
 		PRICE_DECREASE: {
 			TITLE: 'Grattis! Du har precis sparat {0}! 🎉',
@@ -1448,10 +1245,10 @@ export const SV = {
 				'Priserna för denna upplevelse kan komma att ändras vid bokningstillfället beroende på efterfrågan och säsongsvariationer.',
 		},
 	},
-
 	BLOG: {
 		SECTION_HEADING: 'Reseguider och tips',
 		CITY_SECTION_HEADING: 'Få inspiration inför ditt besök på {0}',
+		CITY_EXPLORE_LOCAL_HEADING: 'Utforska {0} som en lokal',
 		BROADWAY_SECTION_HEADING: 'Mer om Broadway-föreställningar',
 		LTD_SECTION_HEADING: 'Mer om West End-föreställningar',
 		CITY_HEADING: '{0} Reseguide',
@@ -1480,7 +1277,6 @@ export const SV = {
 			RESTAURANTS: '30 bästa restaurangerna i teaterdistriktet West End',
 		},
 	},
-
 	NEARBY_CITIES_TO_EXPLORE: 'Närliggande städer att utforska',
 	PAYMENT_PROOF_LEAD_GUEST: 'Huvudgäst',
 	PAYMENT_PROOF_DATE: 'Datum',
@@ -1489,41 +1285,32 @@ export const SV = {
 	PAYMENT_PROOF_HEADING: 'Bevis på betalning',
 	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Totalt belopp',
 	PAYMENT_PROOF_PAYMENT_RECIVED: 'Vi har mottagit betalningen på',
-
 	PAYMENT_PROOF_FOOTER_ONE:
 		'Namnet på den lokala tjänsteleverantören eller researrangören kommer att finnas på inträdesbiljetten. Researrangören förbehåller sig rätten att tilldela tredjepartsföretag med rättigheter och skyldigheter enligt reseavtalet. Headout Inc har inget inflytande över detta.',
-
 	PAYMENT_PROOF_PLEASE_NOTE: 'Obs!',
-
 	PAYMENT_PROOF_FOOTER_TWO:
 		'Detta är inte en faktura för momsändamål. Observera att detta dokument endast är ett betalningsbevis. Det är inte din biljett och kan inte lösas in mot den bokade upplevelsen.',
-
 	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
 	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
 	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
 	PAYMENT_PROOF_PHONE: 'Telefon: +134 789 701 00',
 	PAYMENT_PROOF_EMAIL: 'support@headout.com',
 	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
-
 	PAYPAL: {
 		PAY_WITH: 'Betala med',
 	},
-
 	SELECT_PAYMENT_METHOD: 'Välj en betalningsmetod för att fortsätta.',
 	SIMILAR_EXPERIENCES: 'Liknande upplevelser som du skulle älska',
 	NUMBER_OF_PAYMENT_METHODS: '{0} tillgängliga alternativ',
-	EACH: 'varje',
-
+	EACH: 'each',
 	RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: 'Ombokningen behandlas',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Vårt bokningsteam jobbar på det. Förvänta dig en uppdatering inom en timme. Här är dina begärda ändringar',
 		RESCHEDULE_SHEET_CTA: 'Okej',
 	},
-
 	PLEASE_SELECT_DATE: 'Välj ett datum för att fortsätta',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datum med specialerbjudanden',
-
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:
 			'Denna biljett är endast avsedd för interna tester. Ej tillgänglig för användning.',
@@ -1532,7 +1319,8 @@ export const SV = {
 		YOUR_TICKET: 'Din biljett',
 		CONFIRMATION_NUMBER: 'Visa bekräftelsenummer',
 		SCAN_TICKETS: 'Skanna biljetter',
-		DOWNLOAD_TICKETS: 'Ladda ned biljett',
+		CLAIM_TICKETS: 'Kräv biljetter',
+		DOWNLOAD_TICKETS: 'Ladda ner biljett',
 		ACCESS_TRACKING_LINK: 'Få tillgång till spårningslänken',
 		TRACKING_LINK: 'Spårningslänk',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
@@ -1598,49 +1386,33 @@ export const SV = {
 		DISCLAIMER_HEADING: 'Ansvarsfriskrivning',
 		PRICE: 'Pris',
 		DISCLAIMER_PARAGRAPH:
-			'Denna biljett ger en person inträde till den park eller det evenemang som anges ovan.  Den är endast giltig för det/de angivna datumet/datumen.\n\t\tEn odaterad biljett garanterar inte tillträde till parken/parkerna i händelse av att parken är fullsatt den dagen.\n\t\tPersonen åtar sig ansvaret att följa den procedur som anges vid ingången till det/de aktuella området/områdena.\n\t\tDet är förbjudet att sälja biljetten vidare utan tillstånd.\n\t\tVidare får biljetterna, om inget annat avtalats, inte erbjudas eller användas för reklam- eller marknadsföringsändamål såsom lotterianvändning.\n\t\tEn biljett som inte har ett serienummer från Disneyland® Paris är ogiltig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 2 923 978 999,50 EUR - Licenserna L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 och 4484, L-D-2022-3405, 3420, 3421, 3422 samt 3454.',
+			'Denna biljett ger en person inträde till den park eller det evenemang som anges ovan.  Den är endast giltig för det/de angivna datumet/datumen.\n\t\tEn odaterad biljett garanterar inte tillträde till parken/parkerna i händelse av att parken är fullsatt den dagen.\n\t\tPersonen åtar sig ansvaret att följa den procedur som anges vid ingången till det/de aktuella området/områdena.\n\t\tDet är förbjudet att sälja biljetten vidare utan tillstånd.\n\t\tVidare får biljetterna, om inget annat avtalats, inte erbjudas eller användas för reklam- eller marknadsföringsändamål såsom lotterianvändning.\n\t\tEn biljett som inte har ett serienummer från Disneyland® Paris är ogiltig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 2 923 978 999.50 € - Licenserna L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 och 4484, L-D-2022-3405, 3420, 3421, 3422 och 3454.',
 	},
-
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Visa alla {0}',
 	},
-
 	HOW_TO_ACCESS_AUDIO_GUIDE: 'Hur får jag tag på ljudguiden?',
-
 	FOLLOW_INSTRUCTIONS:
 		'Följ dessa instruktioner för att komma åt ljudguiderna',
-
 	STEP: 'Steg',
 	INSTALL_OUR_APP: 'Installera vår app',
-
 	INSTALL_OUR_APP_DESC:
 		'Ladda ned och installera Headout-appen på din smarta telefon.',
-
 	GO_TO_ACCOUNT_PAGE: 'Gå till kontosidan.',
-
 	GO_TO_ACCOUNT_PAGE_DESC:
 		'Klicka på kontoikonen som finns i appens menyrad.',
-
 	LOGIN_TO_ACCOUNT: 'Logga in på ditt konto.',
-
 	LOGIN_TO_ACCOUNT_DESC:
 		'Logga in genom att använda e-postadressen som är kopplad till din bokning.',
-
 	GO_TO_AUDIO_GUIDE: 'Gå till sidan för ljudguider.',
-
 	GO_TO_AUDIO_GUIDE_DESC:
 		'På kontosidan trycker du på menyn och väljer "Ljudguider".',
-
 	START_THE_GUIDE: 'Starta guiden',
-
 	START_THE_GUIDE_DESC:
 		'Hitta din bokade upplevelse och tryck på knappen "Spela upp ljudguide".',
-
 	HAPPY_HEADOUTING: 'Ha det så roligt med Headout 💜',
-
 	WE_HOPE_YOU_ENJOY_EXPERIENCE:
 		'Vi hoppas att du kommer att trivas med oss. Vi ser fram emot att träffa dig igen!',
-
 	BOOK_NOW_GO_LATER_BANNER: {
 		HEADER: 'Vi älskar flexibilitet',
 		DESCRIPTION: {
@@ -1651,36 +1423,25 @@ export const SV = {
 			TRAVEL_BEFORE: 'Resa innan',
 		},
 	},
-
 	B1G1: 'Köp 1 och få 1 kostnadsfritt',
 	LESS_IS_MORE_TITLE: 'Endast det bästa',
-
 	LESS_IS_MORE_TEXT:
 		'Hos Headout hittar du bara det bästa. Vi gör det hårda jobbet så att du inte behöver göra det.',
-
 	GREED_IS_GOOD_TITLE: 'Den som spar hen har',
-
 	GREED_IS_GOOD_TEXT:
 		'Förutom kvalitet får du också de lägsta priserna, sista-minuten-erbjudanden och support dygnet runt.',
-
 	WE_DONT_JUDGE_TITLE: 'Upplev allt in i minsta detalj',
-
 	WE_DONT_JUDGE_TEXT:
 		'Ovanliga eller populära resmål, en rundtur eller en föreställning, ett spel eller ett museum – vi har allt.',
-
 	NO_PAIN_ONLY_GAIN_TITLE: 'Bara vinst, utan smärta',
-
 	NO_PAIN_ONLY_GAIN_TEXT:
 		'Gillade du det inte? Vi ger dig pengarna tillbaka. Inte kaxiga, bara självsäkra.',
-
 	HOME_PAGE_BANNER_HEADING:
 		'Vi erbjuder världens bästa upplevelser bara för dig',
-
 	SEARCH_RESULTS: 'Sökresultat',
 	SEE_MORE_RESULTS_FOR: 'Se fler resultat för',
 	COUNT_EXPERIENCES: '{0} upplevelser',
 	SPECIAL_OFFER: 'Specialerbjudande',
-
 	REVIEW_LOC: {
 		VIEW_ORIGINAL: 'Visa originalrecensionen på {0}',
 		VIEW_ORIGINAL_NO_LANG:
@@ -1696,26 +1457,21 @@ export const SV = {
 			NL: 'Holländska',
 		},
 	},
-
 	COMBO_UPSELL: {
 		SCREEN_TITLE: 'Boka tillsammans och få upp till',
 		SCREEN_TITLE_OFF_PERCENT: '{0} % rabatt',
-
 		SCREEN_SUBTEXT:
 			'En resa till {0}? Välj bland alternativen nedan och skapa fler minnen samtidigt som du får spännande rabatter.',
-
 		PRODUCT_MORE_DETAILS: 'Mer information',
 		SELECT_A_DATE: 'Välj ett datum',
 		SELECT_A_TIME: 'Välj en tid',
 		OFF_WITH_PERCENT: 'Få {0}% rabatt',
 		RATINGS_TEXT: '{0} betyg',
-
 		CTA: {
 			PROCEED_TO_CHECKOUT: 'Fortsätt till kassan',
 			SKIP: 'Hoppa över',
 			SELECT_PRODUCT: 'Välj produkt',
 		},
-
 		MORE_DETAILS: 'Mer information',
 		PROCEED_TO_CHECKOUT: 'Fortsätt till kassan',
 		FAILED_TO_LOAD: 'Det gick inte att ladda om sidan',
@@ -1725,7 +1481,6 @@ export const SV = {
 		TRY_AGAIN_CTA: 'Försök igen',
 		CONFIRM_SELECTION: 'Bekräfta val',
 		TOTAL: 'Totalt',
-
 		ERROR_MSGS: {
 			ALL_MISSING: 'Fortsätt genom att välja datum, tid och antal gäster',
 			DATE_AND_PAX_MISSING:
@@ -1734,22 +1489,17 @@ export const SV = {
 				'Fortsätt genom att välja tid och antal gäster',
 			PAX_MISSING: 'Fortsätt genom att välja antal gäster',
 		},
-
 		SELECT_PRODUCT: 'Välj upplevelse',
 		OKAY: 'Ok',
 		WHO_COMING: 'Välj antal gäster',
 		PRICE_BREAKUP: 'Prisöversikt',
 	},
-
 	TRAVELER_MEDIA: 'Ögonblicksbilder från våra gäster',
-
 	LTT: {
 		SELECT_TIME: 'Välj en tid',
 		AVAILABLE_TIME: 'Tillgänglig tid',
-
 		EXPERIENCE_AVAILABLE_ONLY_AT:
 			'Denna upplevelse är endast tillgänglig vid tidpunkterna nedan',
-
 		TWO_PART_SHOW: 'Program i två delar',
 		INTERVAL: 'Paus',
 		EDIT: 'Redigera',
@@ -1759,26 +1509,21 @@ export const SV = {
 		TOTAL: 'Totalt',
 		VIEW_SELECTED_SEATS: 'Visa valda platser',
 		BACK_TO_SEATMAP: 'Tillbaka till platsöversikten',
-
 		SEATS_SELECTED: {
 			SINGLE: '{0} plats vald',
 			PLURAL: '{0} platser valda',
 		},
 	},
-
 	REVIEW_SECTION: {
 		HEADING: 'Miljontals älskar att resa med oss',
 	},
-
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, på ditt sätt',
 	},
-
 	USE_COUPON_CODE: 'Använd kupongkod',
 	MINIMUM_10_OFF: 'Minst 10 % rabatt när du bokar via Headouts app',
 	SCAN_ME: 'Skanna mig',
 	BOOK_IN_APP: 'Boka i appen',
-
 	APP_PAGE: {
 		CITY_LINE: 'Dina {0} upplevelsebiljetter väntar på dig',
 		DOWNLOAD_APP_TO_ACCESS_TICKETS:
@@ -1789,27 +1534,23 @@ export const SV = {
 		GET_APP_ONLY_DEALS: 'Få exklusiva erbjudanden som bara finns i appen',
 		AVAILABLE_ON: 'Tillgänglig på',
 	},
-
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Välj',
 		PHOTO_GALLERY: 'Fotogalleri',
 		HEADOUT_GALLERY: 'Galleri Headout',
 		GUEST_SNAPSHOTS: 'Ögonblicksbilder av gäster',
 	},
-
 	LIVE_INVENTORY: {
 		SLOT_UNAVAILABLE: 'Denna slot är inte tillgänglig längre.',
 		DIFFERENT_SLOT: 'Välj en annan tid.',
 		CTA: 'Boka en annan tid',
 	},
-
 	COOKIE_BANNER: {
 		DESKTOP:
 			'Headout använder cookies för att förbättra din webbplatsresa, en megabit i taget.',
 		MOBILE: 'Cookies gör jobbet.',
 		LEARN_MORE: 'Läs mer',
 	},
-
 	SEARCHBAR_TEXTS: {
 		SEARCH_FOR: 'Sök efter',
 		EXPERIENCES_AND_CITIES: 'upplevelser och städer',
@@ -1820,7 +1561,6 @@ export const SV = {
 		EIFFEl_TOWER: 'Eiffeltornet',
 		PARIS: 'Paris',
 	},
-
 	TOP_100: 'Topp 100',
 	ASIA: 'Asien',
 	AFRICA: 'Afrika',
@@ -1837,7 +1577,6 @@ export const SV = {
 	TICKET: 'Biljett',
 	SELECT_GUESTS: 'Välj gäster',
 	ROW: 'Rad',
-
 	EXTERNAL_SEATMAP: {
 		RESERVATION_FAILED:
 			'Platserna som du valde är inte längre tillgängliga. Välj andra platser.',
@@ -1845,7 +1584,6 @@ export const SV = {
 			'Det gick inte att hämta platserna. Välj önskad visningstid igen.',
 		LOADING_TEXT: 'Bekräftar dina sittplatser',
 	},
-
 	SHARED_AIRPORT_TRANSFER: {
 		ONE_WAY: 'Enkel',
 		ROUND_TRIP: 'Tur och retur',
@@ -1874,7 +1612,6 @@ export const SV = {
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Endast en flygplats är tillgänglig',
 		SELECT_YOUR_TICKET: 'Välj din biljett',
 	},
-
 	PRIVATE_AIRPORT_TRANSFER: {
 		SEARCH: 'Sök',
 		SELECT_PICKUP: 'Välj upphämtning',
@@ -1901,7 +1638,6 @@ export const SV = {
 		MEET_DRIVER: 'Möt upp din förare',
 		ENJOY_RIDE: 'Njut av turen',
 	},
-
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Få tillgång till dina krediter med Headout-plånboken',
 		CREDITS_SECURE_WITH_EMAIL:
@@ -1909,10 +1645,8 @@ export const SV = {
 		CREDITS_SECURE:
 			'Dina krediter lagras säkert i din Headout-plånbok. Logga in för att se saldot i din plånbok.',
 	},
-
 	PAYABLE_PER_PERSON: 'Betalas per person',
 	UPCOMING_DESTINATIONS: 'Kommande destinationer',
-
 	NEW_SELECT_PAGE: {
 		SELECT_OPTIONS: 'Dina alternativ',
 		READ_MORE: 'Läs mer',
@@ -1921,38 +1655,34 @@ export const SV = {
 		SINGLE_TIME: 'Tillgänglig tid',
 		VISIT_ANYTIME: 'Gå in när som helst',
 		SELECT_PAX: 'Välj gäster',
-		GUEST: 'gäst',
-		GUESTS: 'gäster',
+		GUEST: 'guest',
+		GUESTS: 'guests',
 		HIDE_INCLUSIONS: 'Dölj inkluderingar',
 		VIEW_INCLUSIONS: 'Visa inkluderingar',
 	},
-
 	MWEB_CHECKOUT_PAGE: {
 		REVIEW_AND_PAY: 'Granska och betala',
 		AMOUNT_SAVED: 'Jippi! Du har sparat {0}!',
 		ORDER_DETAILS: 'Beställningsinformation',
-
 		BILLABLE_CURRENCY_WARNING:
 			'Du betalar i {0} och summan är {1}. Summan du betalar kan skilja sig något beroende på din banks växelkurser.',
-
 		VIEW_MORE: 'Visa mer',
 		VIEW_LESS: 'Visa mindre',
 		EMAIL_DESTINATION: 'Dina biljetter skickas till {0}',
 		UNAVAILABLE_OPTION: 'Inget alternativ tillgängligt',
 		COUPON_APPLIED_SUCCESS: '{0} har tillämpats',
 		YAY: 'Jippi!',
-		WITH: 'med',
+		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Betala med kredit- eller betalkort',
 		ENTER_PROMO_CODE: 'Ange kampanjkod',
 		PROMO_CODE: 'Kampanjkod',
 	},
-
-	RECOMMENDED_DURATION: 'Rekommenderad varaktighet',
+	RECOMMENDED_DURATION: 'Rekommenderad Varaktighet',
 	ADDRESS: 'Adress',
 	ALSO_KNOWN_AS: 'Även känd som',
 	YEAR_OPENED: 'Öppningsår',
 	FOUNDED_BY: 'Grundat av',
-	VISITORS_PER_YEAR: 'Antal besökare per år',
+	VISITORS_PER_YEAR: 'Besökare per år',
 	EXPECTED_WAIT_TIME_STANDARD: 'Förväntad väntetid - Standard',
 	UNESCO_STATUS: 'Världsarv',
 	ARCHITECTURE_STYLE: 'Arkitekturstil',
@@ -1978,7 +1708,6 @@ export const SV = {
 	NEAREST_TRAM_STATION: 'Närmsta spårvagnshållplats',
 	NOT_ALLOWED: 'Inte tillåtet',
 	GUEST_GUIDELINES: 'Gästriktlinjer',
-
 	HOHO: {
 		STOPS_AND_ATTRACTIONS: 'Stopp och närliggande sevärdheter',
 		HOP_ON_OFF_AT: 'Hoppa på och av vid dessa {0} hållplatser',
@@ -1988,11 +1717,13 @@ export const SV = {
 		VIEW_LOCATION: 'Visa plats',
 		TOP_ATTRACTIONS: 'Vi har samlat de bästa sevärdheterna',
 		ROUTES_SCHEDULES: 'Rutter och tidtabeller',
+		NEED_TO_KNOW: 'Måste veta',
+		GALLERY: 'Galleri',
 		SELECT_PREFFERED_TOUR: 'Välj önskad tur',
 		SELECT_A_TOUR: 'Väl en tur',
 		SELECT_TOUR_TO_CONTINUE: 'Välj en tur för att fortsätta',
 		HOP_ON_OFF_ANYTIME: 'Hoppa på och av närsomhelst mellan',
-		SELECT_PREFFERED_TIME: 'Välj önskad tid',
+		SELECT_PREFFERED_TIME: 'Välj en tidtagning',
 		SELECT_TIMESLOT: 'Välj en tid',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Välj en tid för att fortsätta',
 		SHOW_ALL_PHOTOS: 'Visa alla bilder',
@@ -2007,9 +1738,7 @@ export const SV = {
 		TIMMINGS: 'Tider',
 		BOARDING_POINTS: '{0} ombordstigningsplatser',
 	},
-
 	BROADWAY_FEE: 'Priset innefattar en serviceavgift på {0}',
-
 	FEE_TYPES: {
 		AUDIO_GUIDE_FEE: 'Avgift för ljudguide',
 		CANCELLATION_INSURANCE_FEE: 'Avgift för avbeställningsskydd',
@@ -2023,25 +1752,19 @@ export const SV = {
 		VENDOR_SERVICE_FEE: 'Säljarens serviceavgift',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Avgift för platsreservation',
-		FEE: 'Avgift',
+		FEE: 'Avgift för bokning',
 	},
-
 	COMMON_PAX_AVAILABILITY:
 		'Tyvärr kan du bara boka upp till {0} biljetter för den här upplevelsen.',
-
 	PAX_AVAILABILITY:
 		'Tyvärr kan du bara boka upp till {0} {1} biljetter för den här upplevelsen.',
-
 	RECOMMENDATIONS_PAGE: {
 		DISCOUNT_REMOVAL_WARNING:
 			'Är du säker? Du går miste om ytterligare {0} % rabatt.',
-
 		VIEW_DETAILS: 'Visa information',
 		HIDE_DETAILS: 'Dölj information',
-
 		DISCOUNT_UNLOCKED_SUCCESSFULLY:
 			'Jippi! Du har sparat ytterligare {0} %',
-
 		POWERED_BY: 'drivs av',
 		ADD_MORE_EXPERIENCES: 'Lägg till fler upplevelser',
 		SELECT_PREFERENCE: 'Välj preferens',
@@ -2049,35 +1772,35 @@ export const SV = {
 		ADD: 'Lägg till',
 		SELECT: 'Välj',
 		ADD_GUESTS: 'Lägg till gäster',
-
 		COULD_NOT_ADD_EXP:
 			'Det gick inte att lägga till upplevelsen. Försök igen.',
-
 		REMOVE_EXPERIENCE: 'Ta bort upplevelsen',
 		EXPERIENCE_REMOVED: 'Upplevelsen har tagits bort',
 		REVIEW_PAY: 'Ett steg kvar! Granska och betala.',
 		YOU_ARE_SAVING_X: 'Du sparar {0} med Headout',
 		ALL_DONE: 'Klart! {0} väntar.',
-
+		ADD_ON_PRODUCT_REMOVED: 'Tillägget har tagits bort',
+		REMOVE_ADD_ON: 'Ta bort tillägget?',
+		NO_LONGER_A_PART:
+			'Tillägget kommer inte längre att vara en del av din beställning',
+		ELEVATE_YOUR_EXP_WITH: 'Förbättra din upplevelse med',
+		ADD_ONS: 'tillägg',
+		ADD_ONS_HEADING: 'Tilläggstjänster',
+		ORDER_SUMMARY: 'ORDNING SAMMANFATTNING',
 		ADD_NOW_SAVE_BIG:
 			'Du kommer garanterat att se och göra mer i {0}. Lägg till nu och spara pengar.',
-
 		LIMITED_OFFER: 'Begränsat erbjudande som endast gäller idag',
 		OFFER_DISCOUNT: 'Rabatterbjudande',
 	},
-
 	TOTAL_PAX_BROADWAY: {
 		SINGULAR: 'Totalt för {0} biljetter',
 		PLURAL: 'Totalt för {0} biljetter',
 	},
-
 	CHALLENGE_MODAL_HEADER: 'Det gick inte att verifiera betalningen',
-
 	DISCOUNT: {
 		CREDITS: 'Headout-krediter',
 		PROMO: 'Rabattkod',
 	},
-
 	GOOGLE_AUTH_ERRORS: {
 		SIGNIN_CANCELLED:
 			'Inloggningen avbröts. Inloggningsfönstret stängdes. Försök igen.',
@@ -2086,17 +1809,161 @@ export const SV = {
 		PERMISSION_DENIED:
 			'Du har nekat de begärda behörigheterna. Godkänn behörigheterna vid inloggningen om du vill fortsätta.',
 	},
-
 	USER_FIELDS: {
 		SUB_HEADING_PRIMARY: 'Bokar du för en vän? Ange hens uppgifter.',
 		SUB_HEADING_REMAINING:
 			'Ange namnen på alla gäster för en smidig process.',
 	},
-	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
-		'Äkta recensioner, verkliga upplevelser, från äventyrare världen över.',
-	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
-		'Äkta recensioner från äventyrare världen över.',
-
+	RE_SEE_GO_WE: 'Är du säker på att du vill lämna oss?',
+	SAD_TO_SEE: 'Vi är ledsna att se dig gå!',
+	ACCOUNT_DELETE_TEXT_1:
+		'• Genom att radera ditt konto förlorar du din bokningshistorik, sparade detaljer, Headout-krediter och alla andra fördelar. När de har raderats kan de inte återställas, men du kan alltid skapa ett nytt konto.',
+	ACCOUNT_DELETE_TEXT_2:
+		'- Eventuella pågående bokningar eller återbetalningar kommer inte längre att vara tillgängliga, och Headout kan försena raderingen om det finns olösta problem med bokningar eller avbokningar. Kommunikation för aktiva bokningar och öppna frågor kommer att fortsätta tills de löper ut. Om du har några frågor, skriv till oss på support@headout.com.',
+	ACCOUNT_DELETE_TEXT_3:
+		'- Headout kan behålla vissa uppgifter för säkerhet, förebyggande av bedrägerier, efterlevnad av lagar eller andra legitima skäl som krävs enligt lag.',
+	PROCESSING_DELETION: 'Behandling av din begäran',
+	PLEASE_PAGE_DO_CLOSE: 'Stäng inte och uppdatera inte den här sidan.',
+	REQUEST_SUCCESSFUL: 'Begäran framgångsrik',
+	THANK_HEADING_YOU_FOR: 'Tack för att du följde med oss ut!',
+	ACCOUNT_BE_DAYS_DELETED: 'Ditt konto kommer att raderas inom 30 dagar.',
+	PLEASE_NOTE_USING_SIGN:
+		'Observera att om du loggar in med samma e-post kommer ett nytt konto att skapas för dig.',
+	OKAY: 'Okej',
+	REQUEST_FAILED: 'Begäran misslyckades',
+	WERE_DELETION_INITIATE_REQUEST:
+		'Vi kunde inte initiera din begäran om radering på grund av ett fel. Vänligen skriv till oss på privacy@headout.com för att initiera raderingen manuellt',
+	DELETE_ACCOUNT: 'Ta bort konto',
+	DELETE: 'Radera',
+	CANCEL: 'Avbryt',
+	SETTINGS: 'Inställningar',
+	DAY_TRIPS: {
+		BANNER: {
+			SUBTEXT:
+				'Slipp stressen med att planera. Vi täcker varje detalj - kuraterad resplan, bekväma transporter och expertguider. Det är det bästa sättet att se sevärdheterna utan krångel.',
+		},
+		WHY_WITH_HO: {
+			TITLE: 'Boka stressfritt med Headout',
+			CURATED_EXPERIENCES: {
+				TITLE: 'Enkelt beslutsfattande med noggrant utvalda upplevelser. ',
+				DESCRIPTION:
+					'Vi tar hand om alla detaljer från transfer till måltider så att du får en minnesvärd resa.',
+			},
+			EXPERT_GUIDES: {
+				TITLE: 'Upplev resan genom ögonen på en lokal expert.',
+				DESCRIPTION:
+					'Våra guider ger dig rika insikter och minnesvärda berättelser på varje resa.',
+			},
+			FLEXI_CANCELLATION: {
+				TITLE: 'Få sinnesfrid med maximal flexibilitet ',
+				DESCRIPTION:
+					'Livet händer, men vi har täckt upp dig med gratis avbokningar eller enkel ombokning.',
+			},
+			GUEST_SUPPORT: {
+				TITLE: '24x7 support tillgänglig för dig hela tiden',
+				DESCRIPTION:
+					'Res tryggt med vetskapen om att vårt team bara är ett samtal eller ett meddelande bort.',
+			},
+		},
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: '{M+ resenärer älskar oss',
+				SUBTITLE_WITH_REVIEWS:
+					'Läs riktiga omdömen från riktiga resenärer',
+				SUBTITLE_WITHOUT_REVIEWS:
+					'Leverera en upplevelse som är bäst i klassen',
+			},
+			HEADOUT_VERIFIED: {
+				TITLE: 'Varför boka med oss?',
+				SUBTITLE: 'Bekymmersfria resor. Ta reda på hur det går till.',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE: 'Utforska fler destinationer från {0}',
+	},
+	MANAGE_BOOKING_TITLE: 'Headout: Hantera bokningssidan',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} sparad',
+		SUFFIX: '{0}% rabatt tillämpas!',
+	},
+	USER_CURRENCY_PAYABLE: 'Du kommer att betala {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Promenera på charmiga gator, njut av makroner vid Seine och förundras över det glittrande Eiffeltornet.',
+		DUBAI: 'Ta en tur upp i Burj Khalifa, flanera över gyllene sanddynor, shoppa i souks och varva ned på Jumeirahs stränder.',
+		ROME: 'Kasta ett mynt i Fontana di Trevi, utforska Colosseum och njut av gelato vid Spanska trappan.',
+		SINGAPORE:
+			'Vandra genom Marina Bay, njut av gatumat i food-courts och förundras över futuristiska trädgårdar.',
+		BARCELONA:
+			'Promenera längs Las Ramblas, förundras över Sagrada Familia, ät tapas och njut av medelhavssolen.',
+	},
+	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjäla rekommendationer från experter',
+	PLAN_YOUR_TRIP: 'Planera din resa',
+	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Din reseguide för {0}',
+	TYPE_SOMETHING: 'Skriv något...',
+	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
+		'E-posten har skickats framgångsrikt',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' prenumerera på nyhetsbrevet: ',
+	ENTER_A_VALID_EMAIL_ID: 'Ange ett giltigt e-post-ID',
+	SIGN_UP_FOR_THE_LATEST: 'Registrera dig för de senaste {0} reseguiderna',
+	GET_A_FREE_CITY_GUIDE:
+		'Få en GRATIS stadsguide som sammanställts från 11 000+ artiklar',
+	TRAVEL_TIPS_TO_YOUR_INBOX:
+		'Resetips, bloggar och resplaner för {0} levereras direkt till din inkorg.',
+	HANDPICKED_ITINERARIES: 'Handplockade resvägar',
+	MOST_LOVED_ITINERARIES: 'Mest älskade resvägar av våra gäster',
+	DAY_PLAN: 'DAGSPLAN',
+	CITY_IN_FOCUS: '{0} i fokus',
+	SAVE_AT_LEAST_10: 'Spara minst 10%.',
+	TOP_OFFERS: 'Bästa erbjudanden',
+	GUARANTEED_SAVINGS: 'Garanterade besparingar',
+	TOP_OFFERS_TODAY: 'Bästa erbjudanden idag',
+	DEAL_OR_NO_DEAL: 'Erbjudanden eller inte?',
+	EXPLORE_CITY_LIKE_LOCAL: 'Utforska {0} som en lokal',
+	TIPS_TRICKS_AND_MORE: 'Tips, tricks och mycket mer',
+	BEST_SEATS: 'De bästa intilliggande platserna i denna sektion',
+	DETAILED_DUBAI_ITINERARY: 'Detaljerad {0} resplan',
+	FEEDBACK: {
+		OR: 'ELLER',
+		PLEASE_ENTER_NAME: 'Vänligen ange ditt fullständiga namn',
+		FILE_SIZE_UPLOAD: 'Du kan bara ladda upp maximalt 3 bilder/videor.',
+		MIN_CHARS: '*min 30 tecken',
+		DRAG_AND_DROP_MESSAGE:
+			'Dra och släpp din fil eller klicka här för att ladda upp',
+		FEEDBACK_TITLE: 'Återkoppling',
+		FEEDBACK_PLACEHOLDER: 'Berätta för oss om alla dina ingångar i detalj',
+		PHOTOS: 'Bilder',
+		MAX_SIZE: '*max storlek 10MB',
+		SUBMIT: 'Skicka in',
+		ENTER_EMAIL: 'Ange ditt e-post-ID',
+		ENTER_NAME: 'Ange ditt fullständiga namn',
+		ENTER_BOOKING_ID: 'Ange ditt boknings-ID',
+		THANKS_FEEDBACK:
+			'Tack för din feedback. Det hjälper oss att skapa bättre upplevelser.',
+		YOUR_FEEDBACK: 'Din feedback hjälper oss att växa!',
+		EMAIL_BOOKING_ERROR:
+			'Ange antingen ditt e-post-ID eller ditt boknings-ID',
+		PLEASE_ENTER_FEEDBACK:
+			'Vänligen skriv din feedback med minst 30 tecken.',
+	},
+	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} oförpackad: Reseguide',
+	CLOSED_ON: 'Stängt på',
+	FREE_ENTRY_ON: 'Gratis inträde på',
+	AND: 'and',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Dessa datum är nästan slutsålda - bokas snart!',
+			SELLING_OUT_FAST: 'Säljer slut snabbt',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Dina biljetter säljer slut snabbt!',
+			CONFIRM_YOUR_TICKETS:
+				'Bekräfta dina biljetter innan de är slutsålda',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Endast {0} biljetter kvar - köp dem innan de är slut!',
+			X_TICKETS_LEFT_SINGULAR: '{0} biljett vänster',
+			X_TICKETS_LEFT: '{0} biljetter kvar',
+		},
+	},
 	FLEXIBLE_CANCELLATION: {
 		TITLE: 'Flexibel avbokning',
 		DESCRIPTOR_SUBTEXT:
@@ -2123,4 +1990,8 @@ export const SV = {
 			'Biljetterna är bekräftade! För bokningssäkerhet blir biljetterna synliga 24 timmar innan upplevelsens starttid.',
 		PROTECTED_UNTIL: 'Skyddad till {0}',
 	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Verkliga recensioner av verkliga erfarenheter. Betrodda av upptäcktsresande överallt.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
 };
