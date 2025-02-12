@@ -1,12 +1,13 @@
 import { useRef } from 'react';
 import { useSelector } from 'react-redux';
 
+import type { TSwiperRefActions } from '@headout/espeon/components';
+
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import CityCardList from 'Components/common/cityCardListV2';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
@@ -21,7 +22,7 @@ type TProps = {
 };
 
 const NearByCitiesCarousel = ({ onScrollIntoView }: TProps) => {
-	const citiesCarouselRef = useRef<CarouselRefActions>(null);
+	const citiesCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	const { lang, nearByCityCodes } = useSelector(state => {

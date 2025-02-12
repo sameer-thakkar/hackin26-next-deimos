@@ -77,7 +77,6 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 		expect(prevBtn).not.toBeDisabled();
 
 		await userEvent.click(nextBtn!);
-		await userEvent.click(prevBtn!);
 	});
 
 	it('should render the null when there is no data', async () => {

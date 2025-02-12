@@ -9,14 +9,16 @@ import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
 import mapNewToOldProductCard from 'Utils/converters/productCard';
 import {
 	getApiCurrencyParameter,
+	getApiCurrencyParameterValue,
 	getApiLanguageParameter,
+	getApiLanguageParameterValue,
 	getBaseRequestOptions,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCurrency, getCurrentLanguageCode } from 'Utils/stateUtils';
-import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import { addQueryParamToString, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
 import {
@@ -655,11 +657,21 @@ export const fetchSimilarCollections =
 		lang: string;
 	}): ThunkAction<void, any, unknown, Action<string>> =>
 	(dispatch: any, getState: any) => {
-		const langParam = getApiLanguageParameter(lang, true);
-		const limitParam = `?limit=${limit}`;
+		const state = getState();
+		const currentCurrencyCode = getCurrentCurrency(state);
+		const languageParamValue = getApiLanguageParameterValue(lang, true);
+		const currencyParamValue = getApiCurrencyParameterValue(
+			state,
+			currentCurrencyCode,
+		);
+		const params = addQueryParamToString('', {
+			limit,
+			language: languageParamValue,
+			currency: currencyParamValue,
+		});
 		const url = `${getApiCDNBaseUrlV2({
-			state: getState(),
-		})}/api/v2/collections/${collectionId}/collection-cards${limitParam}${langParam}`;
+			state,
+		})}/api/v2/collections/${collectionId}/collection-cards?${params}`;
 
 		dispatch(requestSimilarCollections({ collectionId }));
 

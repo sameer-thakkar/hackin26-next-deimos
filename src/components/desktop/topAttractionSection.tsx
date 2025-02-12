@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { TSwiperRefActions } from '@headout/espeon/components';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
@@ -89,7 +90,7 @@ const TopAttractionSection = ({
 	attractionsCountLimit,
 	useSimilarCollections = false,
 }: TopAttractionSectionProps) => {
-	const attractionsCarouselRef = useRef<CarouselRefActions | null>(null);
+	const attractionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 	const updatedCollectionIds = (collectionIds || []).filter(
 		(collectionId: any) => collectionId !== currentCollectionId,

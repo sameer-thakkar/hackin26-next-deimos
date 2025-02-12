@@ -45,6 +45,7 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 	const { banners } = useSelector(state => ({
 		banners: getBanners({ state, platform: BANNERS_PLATFORM.DESKTOP }),
 	}));
+
 	const [currentIndex, setCurrentIndex] = useState(0);
 
 	if (banners.length === 1) {
@@ -63,7 +64,9 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 
 	const onSlideChanged = ({ index }: TSwiperSlideChangedCbProps) => {
 		if (index === undefined) return;
-		setCurrentIndex(index);
+		if (index !== currentIndex) {
+			setCurrentIndex(index);
+		}
 	};
 
 	return (

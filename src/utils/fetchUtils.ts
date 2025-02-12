@@ -40,7 +40,7 @@ export const getDeleteRequest = () => ({
 	body: null,
 });
 
-export const getApiLanguageParameter = (
+export const getApiLanguageParameterValue = (
 	currentLanguageCode: string,
 	langUpperCase?: boolean,
 ) => {
@@ -57,10 +57,21 @@ export const getApiLanguageParameter = (
 			: '';
 	if (langUpperCase)
 		validatedLanguageCode = validatedLanguageCode.toUpperCase();
+	return validatedLanguageCode;
+};
+
+export const getApiLanguageParameter = (
+	currentLanguageCode: string,
+	langUpperCase?: boolean,
+) => {
+	const validatedLanguageCode = getApiLanguageParameterValue(
+		currentLanguageCode,
+		langUpperCase,
+	);
 	return validatedLanguageCode ? `&language=${validatedLanguageCode}` : '';
 };
 
-export const getApiCurrencyParameter = (
+export const getApiCurrencyParameterValue = (
 	state: any,
 	currentCurrencyCode: string,
 ) => {
@@ -72,6 +83,18 @@ export const getApiCurrencyParameter = (
 	})
 		? currencyFromUrl
 		: currentCurrencyCode;
+
+	return currencyCode;
+};
+
+export const getApiCurrencyParameter = (
+	state: any,
+	currentCurrencyCode: string,
+) => {
+	const currencyCode = getApiCurrencyParameterValue(
+		state,
+		currentCurrencyCode,
+	);
 	return currencyCode ? `&currency=${currencyCode}` : '';
 };
 

@@ -8,7 +8,7 @@ export const isItineraryValid = (
 	isPreviewMode: boolean = false,
 ) => {
 	const isActive = isPreviewMode ? true : itinerary?.active;
-	const hasSections = itinerary?.sections?.length;
+	const hasSections = isPreviewMode ? true : itinerary?.sections?.length;
 
 	return isActive && hasSections;
 };

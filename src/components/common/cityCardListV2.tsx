@@ -1,14 +1,17 @@
-import React, { Component } from 'react';
+import { Component, type MutableRefObject } from 'react';
 import { connect } from 'react-redux';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import type {
-	LateralCarouselOnSlideChanged,
-	LateralCarouselRef,
-} from 'Components/common/lateralCarousel';
-import LateralCarousel from 'Components/common/lateralCarousel';
+import {
+	Swiper,
+	type TSwiperProps,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
+import { css, cx } from '@headout/pixie/css';
+
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { getCityUrl } from 'Utils/cityUtils';
@@ -40,12 +43,17 @@ const AllCardsContainer = styled.div`
 	width: 78.125rem;
 `;
 
+const cityCardListWrapperStyles = css({
+	width: '[76.5rem]',
+	marginLeft: '[-0.75rem]',
+});
+
 type CityCardListElementsProps = {
 	paramLang?: string;
 	currentCityCode?: string;
 	requestCities?: (...args: any[]) => any;
-	citiesCarouselRef?: LateralCarouselRef;
-	onSlideChanged?: LateralCarouselOnSlideChanged;
+	citiesCarouselRef?: MutableRefObject<TSwiperRefActions>;
+	onSlideChanged?: (props: TSwiperSlideChangedCbProps) => void;
 };
 
 class CityCardListElements extends Component<CityCardListElementsProps> {
@@ -87,6 +95,7 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			: isNearByCitiesSection
 			? cityCodesToShow.slice(0, NEAR_BY_CITIES_COUNT)
 			: cityCodesToShow;
+		const hideArrows = !!citiesCarouselRef && !!onSlideChanged;
 		const cityCards = filteredCityCodes
 			.map((cityCode: any) => citiesMap?.[cityCode])
 			.map((city: any, index: any) => (
@@ -102,30 +111,28 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 					className={showAllCards ? 'margin-to-right' : ''}
 				/>
 			));
-		const settings = {
-			className: 'cities-card-list',
-			elementsToSlide: 5,
-			elementsToShow: 6,
-			hidePrevNextArrows: !!citiesCarouselRef && !!onSlideChanged,
+
+		const swiperSettings: Omit<TSwiperProps, 'children'> = {
+			slidesToShow: 6,
+			slidesToScrollBy: 6,
+			swiperRef: citiesCarouselRef,
+			nextPrevControls: hideArrows ? 'hide' : 'show',
+			onSlideChanged,
 		};
 
 		return (
 			<CitiesCardListWrapper
-				className={`horizontal-scroll-wrapper cities-list-v2-scroll-wrapper ${
-					isCardsArrowsRequired ? '' : 'no-arrow-button-city-search'
-				}`}
+				className={cx(
+					cityCardListWrapperStyles,
+					'horizontal-scroll-wrapper',
+					'cities-list-v2-scroll-wrapper',
+					isCardsArrowsRequired ? '' : 'no-arrow-button-city-search',
+				)}
 			>
 				<RenderOneOf
 					positionalConditions={[!showAllCards, showAllCards]}
 				>
-					<LateralCarousel
-						carouselRef={citiesCarouselRef}
-						onSlideChanged={onSlideChanged}
-						buttonsFromTop={'11.2rem'}
-						{...settings}
-					>
-						{cityCards}
-					</LateralCarousel>
+					<Swiper {...swiperSettings}>{cityCards}</Swiper>
 					<AllCardsContainer>{cityCards}</AllCardsContainer>
 				</RenderOneOf>
 			</CitiesCardListWrapper>

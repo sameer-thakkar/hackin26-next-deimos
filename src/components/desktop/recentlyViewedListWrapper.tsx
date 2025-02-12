@@ -1,14 +1,18 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import {
+	Swiper,
+	type TSwiperProps,
+	type TSwiperRefActions,
+} from '@headout/espeon/components';
+
 import Conditional from 'Components/common/conditional';
 import DummyProductCard from 'Components/common/dummyProductCard';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import type { CarouselRefActions } from 'Components/common/lateralCarousel';
-import LateralCarousel from 'Components/common/lateralCarousel';
 import ProductCardComponent from 'Components/common/productCardComponent';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 
@@ -53,7 +57,7 @@ const RecentlyViewedListWrapper = ({
 	productIds,
 	lang,
 }: Props) => {
-	const recentlyViewedCarouselRef = useRef<CarouselRefActions>(null);
+	const recentlyViewedCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
 
 	useEffect(() => {
@@ -62,10 +66,12 @@ const RecentlyViewedListWrapper = ({
 
 	if (!productIds.length) return null;
 
-	const settings = {
-		elementsToSlide,
-		elementsToShow,
-		hidePrevNextArrows: true,
+	const swiperSettings: Omit<TSwiperProps, 'children'> = {
+		slidesToShow: elementsToShow,
+		slidesToScrollBy: elementsToSlide,
+		swiperRef: recentlyViewedCarouselRef,
+		nextPrevControls: 'hide',
+		onSlideChanged,
 	};
 
 	const handlePrev = () => {
@@ -103,11 +109,7 @@ const RecentlyViewedListWrapper = ({
 				</Conditional>
 			</FeedSectionHeader>
 			<ListWrapper>
-				<LateralCarousel
-					carouselRef={recentlyViewedCarouselRef}
-					onSlideChanged={onSlideChanged}
-					{...settings}
-				>
+				<Swiper {...swiperSettings}>
 					{productIds.map((id, index) => {
 						const cardClassNames = classNames({
 							'product-card-v2': id,
@@ -133,7 +135,7 @@ const RecentlyViewedListWrapper = ({
 							/>
 						);
 					})}
-				</LateralCarousel>
+				</Swiper>
 			</ListWrapper>
 		</section>
 	);

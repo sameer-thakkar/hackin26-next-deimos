@@ -1,14 +1,15 @@
-import React from 'react';
+import React, { type MutableRefObject } from 'react';
 import { connect } from 'react-redux';
-import classNames from 'classnames';
 import PropTypes from 'prop-types';
 
-import Conditional from 'Components/common/conditional';
-import type {
-	LateralCarouselOnSlideChanged,
-	LateralCarouselRef,
-} from 'Components/common/lateralCarousel';
-import LateralCarousel from 'Components/common/lateralCarousel';
+import {
+	Swiper,
+	type TSwiperProps,
+	type TSwiperRefActions,
+	type TSwiperSlideChangedCbProps,
+} from '@headout/espeon/components';
+import { css, cx } from '@headout/pixie/css';
+
 import CollectionCard from 'Components/desktop/collectionCard';
 
 import {
@@ -27,12 +28,17 @@ interface ITopAttractionCarouselElement {
 	showPrice?: boolean;
 	collectionIds: string[];
 	showAllCards?: boolean;
-	onSlideChanged: LateralCarouselOnSlideChanged;
-	attractionsCarouselRef: LateralCarouselRef;
+	onSlideChanged: (props: TSwiperSlideChangedCbProps) => void;
+	attractionsCarouselRef: MutableRefObject<TSwiperRefActions>;
 	attractionsCountLimit?: number;
 	parentIdentifier?: string;
 	useSimilarCollections?: boolean;
 }
+
+const topAttractionsCarouselWrapperStyles = css({
+	width: '[76.5rem]',
+	marginLeft: '[-0.75rem]',
+});
 
 const TopAttractionCarouselElement = ({
 	currentCollectionId,
@@ -68,37 +74,25 @@ const TopAttractionCarouselElement = ({
 		);
 	}
 
-	const settings = {
-		className: 'cities-card-list',
-		elementsToSlide: 5,
-		elementsToShow: 6,
-		hidePrevNextArrows: !!attractionsCarouselRef && !!onSlideChanged,
+	const hideArrows = !!attractionsCarouselRef && !!onSlideChanged;
+	const swiperSettings: Omit<TSwiperProps, 'children'> = {
+		slidesToShow: 6,
+		slidesToScrollBy: 6,
+		swiperRef: attractionsCarouselRef,
+		nextPrevControls: hideArrows ? 'hide' : 'show',
+		onSlideChanged: onSlideChanged,
 	};
-	const containerClass = classNames({
-		'horizontal-scroll-wrapper': true,
-		'cities-list-v2-scroll-wrapper': true,
-		'no-arrow-button-city-search': !isCardsArrowsRequired,
-	});
+
+	const containerClass = cx(
+		topAttractionsCarouselWrapperStyles,
+		'horizontal-scroll-wrapper',
+		'cities-list-v2-scroll-wrapper',
+		!isCardsArrowsRequired && 'no-arrow-button-city-search',
+	);
 
 	return (
 		<div className={containerClass}>
-			<Conditional if={isCardsArrowsRequired}>
-				<LateralCarousel
-					buttonsFromTop={'13.8rem'}
-					isCollectionCarousel
-					onSlideChanged={onSlideChanged}
-					carouselRef={attractionsCarouselRef}
-					{...settings}
-				>
-					{collectionCards}
-				</LateralCarousel>
-			</Conditional>
-
-			<Conditional if={!isCardsArrowsRequired}>
-				<LateralCarousel {...settings}>
-					{collectionCards}
-				</LateralCarousel>
-			</Conditional>
+			<Swiper {...swiperSettings}>{collectionCards}</Swiper>
 		</div>
 	);
 };

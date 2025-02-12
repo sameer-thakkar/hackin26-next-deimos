@@ -80,6 +80,8 @@ type AccordionContentSectionProps = {
 	trackSectionClick?: (...args: any[]) => any;
 	size?: string;
 	containerClass?: string;
+	containerDataQAMarker?: string;
+	headingDataQAMarker?: string;
 };
 
 const AccordionContentSection = ({
@@ -93,6 +95,8 @@ const AccordionContentSection = ({
 	trackSectionClick,
 	size,
 	containerClass,
+	containerDataQAMarker,
+	headingDataQAMarker,
 }: AccordionContentSectionProps) => {
 	const accordionRef = useRef();
 
@@ -140,12 +144,14 @@ const AccordionContentSection = ({
 			ref={accordionRef}
 			$size={size as string}
 			className={classNames('accordion-content', containerClass)}
+			data-qa-marker={containerDataQAMarker}
 		>
 			<Accordion
 				heading={
 					<SectionHeading
 						// @ts-expect-error TS(2769): No overload matches this call.
 						$size={size}
+						data-qa-marker={headingDataQAMarker}
 					>
 						<DangerousHTML
 							html={extractedHeading?.toString()}
