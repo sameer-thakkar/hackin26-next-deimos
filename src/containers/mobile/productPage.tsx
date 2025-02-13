@@ -1162,12 +1162,12 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			// @ts-expect-error TS(2339): Property 'categoriesAndSubCategoriesInfo' does not... Remove this comment to see the full error message
 			categoriesAndSubCategoriesInfo,
+			booking,
 			inventoryData,
 			langDisplayName,
 			poiInfo,
 			itineraryData,
 			isBot,
-			booking,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -1271,6 +1271,15 @@ class ProductPageElements extends ProductPageBase {
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
+
+		const variantListingPrice =
+			booking?.selectedVariantId &&
+			checkIfMultiVariantComboProduct(product)
+				? variants?.find(
+						(variant: any) =>
+							variant?.id === booking?.selectedVariantId,
+				  )?.listingPrice
+				: null;
 
 		const excludeHolidayTheming =
 			shouldExcludeHolidayTheming(primaryCollectionId);
@@ -1799,7 +1808,9 @@ class ProductPageElements extends ProductPageBase {
 						<div className='book-cta'>
 							<ProductPriceSection
 								currency={currency}
-								listingPrice={listingPrice}
+								listingPrice={
+									variantListingPrice ?? listingPrice
+								}
 							/>
 
 							<ContentBookButton
