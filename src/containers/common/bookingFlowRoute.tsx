@@ -423,7 +423,7 @@ const BookingFlowRouteScreen = ({
 					? VARIANTS.TREATMENT
 					: VARIANTS.CONTROL,
 			});
-	}, []);
+	}, [hsid]);
 
 	useEffect(() => {
 		if (isReservationFlow(product))

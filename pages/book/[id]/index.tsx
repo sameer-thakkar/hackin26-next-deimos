@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import { useRouter } from 'next/router';
 import { parse } from 'cookie';
 import Cookies from 'js-cookie';
 import cookie from 'nookies';
@@ -188,6 +189,9 @@ const BookingFlow = (props: any) => {
 	const {
 		query: { id, time, date, lang },
 	} = location;
+
+	const router = useRouter();
+
 	const { instantCheckout, variantFromUrl } =
 		getSelectionInfoFromUrl(location);
 	const { booking, pricing, isPriceFetchInProgress, product } = useSelector(
@@ -325,6 +329,19 @@ const BookingFlow = (props: any) => {
 		if (!window.location.pathname.includes('/select')) {
 			sessionStorage.removeItem('prevPathName');
 		}
+
+		if (router?.query?.hsid) {
+			const query = { ...router.query };
+			delete query.hsid;
+			router.replace(
+				{
+					pathname: router.pathname,
+					query,
+				},
+				undefined,
+				{ shallow: true },
+			);
+		}
 	}, []);
 
 	return (
@@ -408,13 +425,32 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const cookies = req ? cookie.get(ctx) : cookie.get();
 	const isPaxOnSelectPage = false;
 
-	let hsid = HSID_DEFAULT_VALUE;
+	let hsid;
+
 	if (cookies[COOKIE.SANDBOX_ID]) {
-		// server
 		hsid = cookies[COOKIE.SANDBOX_ID];
+	} else if (Cookies.get(COOKIE.SANDBOX_ID)) {
+		hsid = Cookies.get(COOKIE.SANDBOX_ID);
+	} else if (query?.hsid) {
+		hsid = query.hsid;
+		// Set cookie when reading from query params
+		if (isServer) {
+			cookie.set(ctx, COOKIE.SANDBOX_ID, hsid);
+		} else {
+			Cookies.set(COOKIE.SANDBOX_ID, hsid);
+		}
 	} else {
-		// client
-		hsid = Cookies.get(COOKIE.SANDBOX_ID) ?? HSID_DEFAULT_VALUE;
+		hsid = HSID_DEFAULT_VALUE;
+		sendCoralogixLog({
+			title: '[Select Page Experiment Resolution]: HSID not found',
+			severity: LOG_LEVELS.INFO as any,
+			metaData: {
+				hsidFromQuery: query?.hsid,
+				hsidFromCookie: hsid,
+				currentUrl,
+				referer: req?.headers?.referer,
+			},
+		});
 	}
 
 	if (query.cancellationInsuranceVariant) {
@@ -855,6 +891,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				currentUrl,
 				showRevampExperiment: showRevampExperiment,
 				expVariant,
+				referer: req?.headers?.referer,
 			},
 		});
 	}
