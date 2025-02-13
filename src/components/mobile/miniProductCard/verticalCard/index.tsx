@@ -48,6 +48,7 @@ const MiniVerticalCard = (props: TProps) => {
 		parentIdenfitier,
 		ratings,
 		cardType,
+		collectionRanking,
 	} = props;
 	const { url: imageUrl, metadata } = medias[0] ?? {};
 	const altText = metadata?.altText;
@@ -99,6 +100,9 @@ const MiniVerticalCard = (props: TProps) => {
 			[ANALYTICS_PROPERTIES.SECTION]: parentIdenfitier,
 			[ANALYTICS_PROPERTIES.RANKING]: index! + 1,
 			[ANALYTICS_PROPERTIES.CARD_TYPE]: cardType,
+			...(collectionRanking !== undefined && {
+				[ANALYTICS_PROPERTIES.COLLECTION_RANKING]: collectionRanking,
+			}),
 		});
 	};
 	const onCardClick = (e: MouseEvent<HTMLDivElement>) => {

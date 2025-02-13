@@ -25,7 +25,6 @@ export const globalStyles = defineGlobalStyles({
 	},
 	'.revamped-header-container': {
 		padding: '0 1rem !important',
-		borderBottom: '1px solid #e2e2e2 !important',
 	},
 	'.revamped-header-container.header--transparent': {
 		borderBottom: 'none !important',

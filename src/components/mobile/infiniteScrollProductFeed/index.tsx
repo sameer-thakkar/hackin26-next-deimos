@@ -20,9 +20,10 @@ import { debounce } from 'Utils/gen';
 import { getUser } from 'Utils/stateUtils';
 
 import { CITY_PAGE } from 'Constants/analytics';
-import { CITY_BLOGS_DATA } from 'Constants/constants';
-
-import EmailSubscriptionBanner from '../emailSubscriptionBanner';
+import {
+	CITY_BLOGS_DATA,
+	TOFU_REVIEWS_SECTION_INDEX,
+} from 'Constants/constants';
 
 import { Loader, StyledContainer } from './styles';
 import type { TProps } from './types';
@@ -81,14 +82,9 @@ const InfiniteScrollProductFeed = ({
 						/>
 					</Conditional>
 					<Conditional
-						if={!isUserLoggedIn && !filterApplied && index === 8}
-					>
-						<EmailSubscriptionBanner index={index} />
-					</Conditional>
-					<Conditional
 						if={
 							!filterApplied &&
-							(isUserLoggedIn ? index === 8 : index === 12) // If user is logged in, show review section at index 8, else show at index 12
+							index === TOFU_REVIEWS_SECTION_INDEX
 						}
 					>
 						<ReviewSection

@@ -1,8 +1,7 @@
-import type { MouseEvent } from 'react';
-import React, { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import { useRouter, withRouter } from 'next/router';
+import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -31,21 +30,17 @@ import {
 	MobileCarousel,
 } from 'Components/common/reviewSection/style';
 import SearchBox from 'Components/common/searchBox';
-import Drawer, { GlobalModalStyles } from 'Components/common/sideDrawer';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
-import TravelGuidePage from 'Components/mobile/cityTravelGuide';
-import TravelGuideFab from 'Components/mobile/cityTravelGuide/fab';
 import { StyledCollectionCardRating } from 'Components/mobile/collectionCard/styles';
 import { DownloadSection } from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ItinerariesBlogSection from 'Components/mobile/itinerariesBlogSection';
-import MustDoThingsVideo from 'Components/mobile/mustDoThingsVideo';
 import TopAttractionSection, {
 	FeedSectionHeader,
 } from 'Components/mobile/topAttractionSection';
@@ -70,9 +65,7 @@ import {
 	getGlobalPageUrlAsPath,
 	getSectionTabInfos,
 	shouldResolveTofuExperiment,
-	shouldResolveTofuM2Experiment,
-	shouldResolveTofuM3Experiment,
-	showRevampedCityPageM3Variant,
+	shouldResolveTofuM4Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
@@ -87,8 +80,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	getProductCard,
-	getRecentlyViewedProductIds,
 	isBot,
 } from 'Utils/stateUtils';
 import {
@@ -112,8 +103,7 @@ import {
 import {
 	CITY_FILTER_TYPE,
 	CITY_PAGE_CONTENT_START_ID,
-	CITY_TRAVEL_GUIDE_VIDEO,
-	GLOBAL_CITY_CODE,
+	DUBAI_FOOD_TOURS_COLLECTION,
 	PAGE_TYPE,
 	SEARCH_LOCATION,
 	SORT_TYPE,
@@ -150,12 +140,6 @@ const SectionsTabCarousel = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'SectionTabsCarousel' */ 'Components/mobile/sectionsTabCarousel'
-		),
-);
-const ReelsSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ReelsSection' */ 'Components/mobile/reelsSection'
 		),
 );
 
@@ -213,6 +197,17 @@ const CityPageWrapper = styled.div`
 			margin-inline: 1rem;
 			margin-block-start: -10px;
 			margin-block-end: 1rem;
+		}
+		.custom-widgets-after-product-feed {
+			padding-top: 42px;
+
+			${CitiesPageHeadingSection} {
+				margin-block-start: 0;
+			}
+
+			.product-list-wrapper {
+				margin: 0;
+			}
 		}
 		.product-list-wrapper
 			.product-grid-wrapper
@@ -322,6 +317,8 @@ const CityPageWrapper = styled.div`
 		}
 		${Container} {
 			padding-bottom: 3rem;
+			padding-top: 0;
+			margin: 0;
 		}
 		${BreadCrumbContainer} {
 			padding-top: 0;
@@ -390,37 +387,17 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const [travelGuideDrawerOpen, setTravelGuideDrawerOpen] = useState(false);
 	const isUser = useSelector(state => !isBot(state));
-	const cityPageM2Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM2Experiment({
+	const cityPageM4Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM4Experiment({
 			isUser,
 			pageType,
 			cityCode,
 			paramLang,
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
-	});
-	const cityPageM3Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM3Experiment({
-			isUser,
-			pageType,
-			cityCode,
-			paramLang,
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
 	});
 
-	const isRecentlyViewedSectionPresent = useSelector(state => {
-		let productIds = getRecentlyViewedProductIds(
-			state,
-			cityCode || GLOBAL_CITY_CODE,
-		);
-		productIds = productIds
-			?.map((id: any) => getProductCard(state, id))
-			?.map((p: any) => p?.id);
-		return productIds?.length > 0;
-	});
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -437,37 +414,6 @@ const CitiesPageElements = ({
 	useDidUpdateEffect(() => {
 		onCityChange({ cityCode });
 	}, [cityCode]);
-
-	const router = useRouter();
-
-	const openTravelGuideDrawer = (e: MouseEvent) => {
-		e.preventDefault();
-		setTravelGuideDrawerOpen(true);
-		const currentURL = new URL(router.asPath, window.location.origin);
-		currentURL.hash = SHOW_CONTENT_PAGE_HASH;
-		router.push(currentURL.toString(), currentURL.toString(), {
-			shallow: true,
-			scroll: false,
-		});
-
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.FAB_ICON_CLICKED,
-			[ANALYTICS_PROPERTIES.PAGE_TYPE]: pageType,
-			[ANALYTICS_PROPERTIES.LABEL]: 'Plan your trip',
-		});
-	};
-
-	const closeTravelGuideDrawer = () => {
-		router.back();
-	};
-
-	// for users with hash present in the URL
-	useEffect(() => {
-		const shouldShowOverlay = router.asPath.includes(
-			SHOW_CONTENT_PAGE_HASH,
-		);
-		setTravelGuideDrawerOpen(shouldShowOverlay);
-	}, [router.asPath]);
 
 	const componentName = 'cities-page';
 
@@ -509,8 +455,7 @@ const CitiesPageElements = ({
 			cityCode,
 			paramLang,
 		}) &&
-		cityPageM2Variant === null &&
-		cityPageM3Variant === null
+		cityPageM4Variant === null
 	)
 		return <BrandLoader isLoading />;
 
@@ -519,14 +464,7 @@ const CitiesPageElements = ({
 		pageType,
 		cityCode,
 		paramLang,
-		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
-	});
-	const showM3CityPage = showRevampedCityPageM3Variant({
-		isUser,
-		pageType,
-		cityCode,
-		paramLang,
-		cityPageVariant: cityPageM3Variant,
+		cityPageVariant: cityPageM4Variant,
 	});
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
@@ -556,36 +494,6 @@ const CitiesPageElements = ({
 					fullWidth={showRevampedCityPage}
 				/>
 			</div>
-			<Conditional if={showRevampedCityPage}>
-				<TravelGuideFab onClick={openTravelGuideDrawer} />
-			</Conditional>
-			<Conditional if={showRevampedCityPage}>
-				<GlobalModalStyles />
-				<Drawer
-					position={'right'}
-					customTransition='rtl'
-					isOpen={travelGuideDrawerOpen}
-					customZIndex={100002}
-					fullWidth={true}
-					focusTrap={false}
-					backdrop={true}
-					disablePageScroll={true}
-					onClose={closeTravelGuideDrawer}
-					removeWhenClosed
-				>
-					<TravelGuidePage
-						slices={slices}
-						lfcSuffixOverride={lfcSuffixOverride}
-						cityDisplayName={cityDisplayName}
-						wrapInFAQSchema={wrapInFAQSchema}
-						cityCode={cityCode}
-						paramLang={paramLang}
-						nearByCityCodes={nearByCityCodes}
-						blogPosts={blogPosts}
-						showM3CityPage={showM3CityPage}
-					/>
-				</Drawer>
-			</Conditional>
 			<div className={showRevampedCityPage ? '-mt-10' : ''}>
 				<Conditional
 					if={!showRevampedCityPage && sectionTabInfos?.length >= 4}
@@ -608,14 +516,6 @@ const CitiesPageElements = ({
 					showUpdatedProductCard={showRevampedCityPage}
 					showMiniProductCard={showRevampedCityPage}
 				/>
-				<Conditional if={showRevampedCityPage && showM3CityPage}>
-					<Conditional if={!isRecentlyViewedSectionPresent}>
-						<div className='reels-background-gradient' />
-					</Conditional>
-					<ReelsSection
-						showBackgroundGradient={isRecentlyViewedSectionPresent}
-					/>
-				</Conditional>
 				<Conditional if={showRevampedCityPage}>
 					<TopAttractionSectionV2
 						lang={paramLang}
@@ -674,28 +574,14 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
-					<MustDoThingsVideo
-						videoUrl={
-							CITY_TRAVEL_GUIDE_VIDEO[cityCode?.toUpperCase()]
-								?.videoUrl
-						}
-						fallbackImageUrl={
-							CITY_TRAVEL_GUIDE_VIDEO[cityCode?.toUpperCase()]
-								?.thumbnailUrl
-						}
-						duration={
-							CITY_TRAVEL_GUIDE_VIDEO[cityCode?.toUpperCase()]
-								?.durationLabel
-						}
-						title={strings.formatString(
-							strings.CITY_UNWRAPPED_TRAVEL_GUIDE,
-							cityDisplayName,
-						)}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-							CITY_PAGE.CITY_LONG_VIDEO_SECTION,
-						)}
-					/>
+					<Conditional if={shouldShowPersonaSection}>
+						<PersonaAffinityEntryBox
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								CITY_PAGE.PERSONA_AFFINITY,
+							)}
+						/>
+					</Conditional>
 					<ExperiencesSection
 						cityCode={cityCode}
 						sectionHeading={CITY_PAGE.DO_MORE_SAVE_MORE}
@@ -749,6 +635,17 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 			</div>
+			<Conditional if={showRevampedCityPage && cityCode === 'DUBAI'}>
+				<div className='custom-widgets-after-product-feed'>
+					<ExperiencesSection
+						cityCode={cityCode}
+						sectionHeading={DUBAI_FOOD_TOURS_COLLECTION.displayName}
+						sortType={SORT_TYPE.POPULARITY}
+						filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
+						collectionId={DUBAI_FOOD_TOURS_COLLECTION.collectionId}
+					/>
+				</div>
+			</Conditional>
 			<Conditional if={!showRevampedCityPage}>
 				<MustDoThingsSection
 					cityName={cityDisplayName}
@@ -776,14 +673,6 @@ const CitiesPageElements = ({
 						posts={blogPosts}
 					/>
 				</>
-			</Conditional>
-			<Conditional if={showRevampedCityPage && shouldShowPersonaSection}>
-				<PersonaAffinityEntryBox
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.PERSONA_AFFINITY,
-					)}
-				/>
 			</Conditional>
 			<Conditional if={!showRevampedCityPage}>
 				<ThingsToDoSection

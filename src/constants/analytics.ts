@@ -167,6 +167,7 @@ export const ANALYTICS_PROPERTIES = {
 	DIRECTION: 'Direction',
 	CLICK_COUNT: 'Click Count',
 	CARD_TYPE: 'Card Type',
+	COLLECTION_RANKING: 'Collection Ranking',
 	EXPANSION_TYPE: 'Expansion Type',
 	VARIANT_NAME: 'Variant Name',
 	DATE_RANGE_SELECTED: 'Date Range Selected',
@@ -208,6 +209,8 @@ export const ANALYTICS_PROPERTIES = {
 	BOOSTER_LABEL: 'Booster Label',
 	TICKETS_LEFT_BOOSTER_TYPE: 'Tickets Left Booster Type',
 	TICKETS_LEFT_BOOSTER: 'Tickets Left Booster',
+	EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD:
+		'Experience card in Vertical Collection Card',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -412,6 +415,7 @@ export const ANALYTICS_EVENTS = {
 	FILTER_LIST_ITEM_CLICKED: 'Filter List Item Clicked',
 	INFINITE_SCROLL_PAGE_LOAD: 'Infinite Scroll Page Load',
 	VERTICAL_LIST_INSERT_VIEWED: 'Vertical List Insert Viewed',
+	BLOG_CARD_CLICKED: 'Blog Card Clicked',
 	FAB_ICON_CLICKED: 'Fab Icon Clicked',
 	EMAIL_ENTERED: 'Email Entered',
 	EMAIL_SAVED: 'Email Saved',
@@ -425,6 +429,14 @@ export const ANALYTICS_EVENTS = {
 	REELS_SLICE_VIEWED: 'Reels Slice Viewed',
 	REEL_ITEM_CLICKED: 'Reel Item Clicked',
 	REEL_ITEM_CLOSED: 'Reel Item Closed',
+	SEE_ALL_EXPERIENCES_CTA_CLICKED: 'See All Experiences CTA Clicked',
+	SEE_ALL_EXPERIENCES_CTA_VIEWED: 'See All Experiences CTA Viewed',
+	SEE_ALL_COLLECTIONS_CTA_VIEWED: 'See All Collections CTA Viewed',
+	SEE_ALL_COLLECTIONS_CTA_CLICKED: 'See All Collections CTA Clicked',
+	SEE_MORE_COLLECTIONS_CTA_CLICKED: 'See More Collections CTA Clicked',
+	SEE_MORE_COLLECTIONS_CTA_VIEWED: 'See More Collections CTA Viewed',
+	COLLECTION_EXPERIENCE_LIST_SCROLLED: 'Collection Experience List Scrolled',
+	EXPERIENCE_LIST_EXPANDED: 'Experience List Expanded',
 };
 
 export const SELECT_PAGE = {

@@ -392,6 +392,13 @@ export const getProductIdListByCollectionId = (
 ) => {
 	return state?.productList?.[collectionId]?.[sortingParam]?.productIdList;
 };
+export const getProductsByCollectionId = (
+	state: any,
+	collectionId: string,
+	sortingParam: string,
+) => {
+	return state?.productList?.[collectionId]?.[sortingParam];
+};
 export const getProductListDataByCityCode = (
 	state: any,
 	cityCode: string,

@@ -5,4 +5,5 @@ export interface TProps
 	index: number;
 	parentIdenfitier?: string;
 	cardType?: string;
+	collectionRanking?: number;
 }

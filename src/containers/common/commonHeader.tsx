@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -7,8 +7,7 @@ import classNames from 'classnames';
 import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import {
-	shouldResolveTofuM2Experiment,
-	shouldResolveTofuM3Experiment,
+	shouldResolveTofuM4Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
@@ -70,24 +69,14 @@ const CommonHeader = (props: any) => {
 	const { lang = 'en' } = query;
 	const isUser = useSelector(state => !isBot(state));
 
-	const cityPageM2Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM2Experiment({
+	const cityPageM4Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM4Experiment({
 			isUser,
 			pageType: currentPage,
 			cityCode,
 			paramLang: lang,
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
-		noTrack: true,
-	});
-	const cityPageM3Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM3Experiment({
-			isUser,
-			pageType: currentPage,
-			cityCode,
-			paramLang: lang,
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
 		noTrack: true,
 	});
 	const showRevampedCityPage = showRevampedCityPageVariant({
@@ -95,7 +84,7 @@ const CommonHeader = (props: any) => {
 		pageType: currentPage,
 		cityCode,
 		paramLang: lang,
-		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
+		cityPageVariant: cityPageM4Variant,
 	});
 
 	const isCityPage = isCityPageUrl(location.pathname);

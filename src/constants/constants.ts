@@ -1,6 +1,8 @@
 /**
  * Generic constants used throughout
  */
+import type { TCityLastMonthBookingsData } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/types';
+
 import { ApplePaySvg } from 'Assets/svg/checkout/ApplePaySvg';
 import { GooglePaySvg } from 'Assets/svg/checkout/GooglePaySvg';
 import { AffirmSvg } from 'Assets/svg/payment/AffirmSvg';
@@ -1645,6 +1647,7 @@ export const PRODUCT_CARD_TYPE = {
 	GOOGLE_TTD_PINNED: 'Google TTD Pinned',
 	RECENTLY_VIEWED: 'Recently Viewed',
 	TOP_OFFERS: 'Top Offers',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 Trending Things To Do',
 };
 
 export const NEXT_NEW_PRODUCTS_PAGINATION = 12;
@@ -2829,8 +2832,8 @@ export const CITY_COLLECTION_SORT_TYPES = {
 	POPULAR: 'POPULAR',
 };
 
-export const TOFU_M2_CITY_PAGE_EXP_CITY_CODES = ['SINGAPORE'];
-export const TOFU_M3_CITY_PAGE_EXP_CITY_CODES = ['DUBAI'];
+export const TOFU_M4_CITY_PAGE_EXP_CITY_CODES = ['DUBAI', 'SINGAPORE'];
+export const TOFU_REVIEWS_SECTION_INDEX = 8;
 
 export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
 
@@ -2839,6 +2842,86 @@ type CityCollectionData = {
 	collectionId: string;
 	cityCode: string;
 	rank: string;
+	isAfterProductFeed?: boolean;
+};
+
+export const TOFU_CITY_BOOKINGS_LAST_MONTH: Map<
+	string,
+	TCityLastMonthBookingsData[]
+> = new Map([
+	[
+		'DUBAI',
+		[
+			{ collectionId: 2862, visibleBookingsCount: '38K' },
+			{ collectionId: 4122, visibleBookingsCount: '28K' },
+			{ collectionId: 158, visibleBookingsCount: '14K' },
+			{ collectionId: 367, visibleBookingsCount: '8K' },
+			{ collectionId: 1447, visibleBookingsCount: '7K' },
+			{ collectionId: 2858, visibleBookingsCount: '5K' },
+			{ collectionId: 384, visibleBookingsCount: '2K' },
+			{ collectionId: 388, visibleBookingsCount: '1K' },
+			{ collectionId: 3700, visibleBookingsCount: '1K' },
+			{ collectionId: 295, visibleBookingsCount: '1K' },
+		],
+	],
+	[
+		'ROME',
+		[
+			{ collectionId: 189, visibleBookingsCount: '8K' },
+			{ collectionId: 2566, visibleBookingsCount: '7K' },
+			{ collectionId: 2984, visibleBookingsCount: '7K' },
+			{ collectionId: 592, visibleBookingsCount: '3K' },
+			{ collectionId: 220, visibleBookingsCount: '2K' },
+			{ collectionId: 2637, visibleBookingsCount: '1K' },
+			{ collectionId: 572, visibleBookingsCount: '1K' },
+			{ collectionId: 3665, visibleBookingsCount: '100' },
+			{ collectionId: 1171, visibleBookingsCount: '100' },
+			{ collectionId: 2704, visibleBookingsCount: '100' },
+		],
+	],
+	[
+		'PARIS',
+		[
+			{ collectionId: 254, visibleBookingsCount: '7K' },
+			{ collectionId: 252, visibleBookingsCount: '6K' },
+			{ collectionId: 243, visibleBookingsCount: '4K' },
+			{ collectionId: 269, visibleBookingsCount: '2K' },
+			{ collectionId: 575, visibleBookingsCount: '1K' },
+			{ collectionId: 3514, visibleBookingsCount: '1K' },
+			{ collectionId: 253, visibleBookingsCount: '1K' },
+			{ collectionId: 4208, visibleBookingsCount: '1K' },
+			{ collectionId: 257, visibleBookingsCount: '100' },
+			{ collectionId: 2646, visibleBookingsCount: '100' },
+			{ collectionId: 1305, visibleBookingsCount: '100' },
+		],
+	],
+	[
+		'SINGAPORE',
+		[
+			{ collectionId: 1173, visibleBookingsCount: '5K' },
+			{ collectionId: 517, visibleBookingsCount: '4K' },
+			{ collectionId: 518, visibleBookingsCount: '3K' },
+			{ collectionId: 522, visibleBookingsCount: '2K' },
+			{ collectionId: 1492, visibleBookingsCount: '2K' },
+			{ collectionId: 521, visibleBookingsCount: '1K' },
+			{ collectionId: 525, visibleBookingsCount: '1K' },
+			{ collectionId: 2889, visibleBookingsCount: '1K' },
+			{ collectionId: 1537, visibleBookingsCount: '1K' },
+			{ collectionId: 524, visibleBookingsCount: '100' },
+		],
+	],
+]);
+
+export const TOFU_VERTICAL_COLLECTION_LAYOUT_CITIES: string[] = [
+	'DUBAI',
+	'SINGAPORE',
+];
+
+export const DUBAI_FOOD_TOURS_COLLECTION = {
+	displayName: "Eat like no one's watching",
+	collectionId: '5856',
+	cityCode: 'DUBAI',
+	rank: '',
 };
 
 export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
@@ -2851,12 +2934,6 @@ export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
 			{
 				displayName: 'Best-kept secrets, shhh...',
 				collectionId: '5835',
-				cityCode: 'DUBAI',
-				rank: '',
-			},
-			{
-				displayName: "Eat like no one's watching",
-				collectionId: '5856',
 				cityCode: 'DUBAI',
 				rank: '',
 			},

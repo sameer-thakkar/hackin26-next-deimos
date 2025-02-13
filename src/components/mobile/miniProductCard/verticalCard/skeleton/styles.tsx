@@ -17,7 +17,6 @@ export const skeletonStyles = sva({
 			height: '6.125rem',
 			borderRadius: '8px',
 			marginBottom: '0.5rem',
-			backgroundColor: 'semantic.surface.light.grey.2',
 			animation: 'shimmerSkeletonKeyframe 1.8s linear infinite forwards',
 			background:
 				'linear-gradient(to right, #e6e5e5 8%, #f9f7f7 38%, #e6e5e5 54%)',

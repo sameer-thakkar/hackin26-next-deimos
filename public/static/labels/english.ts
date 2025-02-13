@@ -2377,5 +2377,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TRUST_TOOLTIP_HEADER: 'How do we collect reviews?',
 	TRUST_TOOLTIP_CONTENT:
 		"Reviews are collected from real Headout users who've booked and completed their experience with us.",
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Experience the best of it',
+	},
 	COMOB_DISCOUNT_BANNER: 'Your {0} combo deal unlocks after all selections',
 };

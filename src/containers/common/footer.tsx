@@ -1,4 +1,3 @@
-import React from 'react';
 import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -25,8 +24,7 @@ import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 import useABTesting from 'Hooks/useABTesting';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import {
-	shouldResolveTofuM2Experiment,
-	shouldResolveTofuM3Experiment,
+	shouldResolveTofuM4Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -388,32 +386,23 @@ const FooterElements = (props: FooterElementsProps) => {
 	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const cityPageM2Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM2Experiment({
+	const cityPageM4Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM4Experiment({
 			isUser,
 			pageType: currentPage,
 			cityCode,
 			paramLang: languageCode || '',
 		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M2,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
 		noTrack: true,
 	});
-	const cityPageM3Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM3Experiment({
-			isUser,
-			pageType: currentPage,
-			cityCode,
-			paramLang: languageCode || '',
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M3,
-		noTrack: true,
-	});
+
 	const showRevampedCityPage = showRevampedCityPageVariant({
 		isUser,
 		pageType: currentPage,
 		cityCode,
 		paramLang: languageCode || '',
-		cityPageVariant: cityPageM2Variant || cityPageM3Variant,
+		cityPageVariant: cityPageM4Variant,
 	});
 
 	const isCityPageRevamped =

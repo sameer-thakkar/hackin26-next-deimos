@@ -111,7 +111,7 @@ export const PersonaImageContainer = styled.div<{ $isHeader?: boolean }>`
 	img {
 		min-height: var(--height);
 		min-width: var(--width);
-		max-height: var(--height);
+		max-height: 10rem;
 		max-width: var(--width);
 		border-radius: var(--image-br, 0);
 		transition: all 0.3s;
