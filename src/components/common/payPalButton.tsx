@@ -93,12 +93,10 @@ type PaypalButtonPropsType = {
 	lang?: string;
 	onClick: (...arg: any) => any;
 	paypalSDKOnClick: (...arg: any) => Promise<any> | undefined;
-	validateRequest: () =>
-		| {
-				isValid: boolean;
-				error: any;
-		  }
-		| undefined;
+	validateRequest: () => {
+		isValid: boolean;
+		error: any;
+	};
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
 };

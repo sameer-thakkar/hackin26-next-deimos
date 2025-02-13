@@ -152,7 +152,10 @@ export const Summary = ({
 	hidePricingBlock?: boolean;
 	livePricingSupported?: string;
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () => any;
+	validateBookingRequest?: () => {
+		isValid: boolean;
+		error: any;
+	};
 	getBookingRequest?: () => any;
 	paypalOnClick?: (
 		position: string,

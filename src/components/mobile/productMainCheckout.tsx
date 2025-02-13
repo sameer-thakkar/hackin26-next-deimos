@@ -480,7 +480,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		});
 	};
 
-	validateBookingRequest = () => {
+	getBookingDataValidity = () => {
 		const {
 			booking,
 			paymentCard,
@@ -504,6 +504,16 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isCombo: (this as any).isCombo,
 			tour,
 		});
+
+		return bookingDataValidity;
+	};
+
+	validateBookingRequest = () => {
+		const { supportedPaymentMethods, breakup } = this.props;
+		const { paymentMethod } = this.state;
+		const finalPrice = getPricePayable(breakup);
+
+		const bookingDataValidity = this.getBookingDataValidity();
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -707,7 +717,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							forceValidate: true,
 							isBookNowClicked: true,
 						});
-						return this.validateBookingRequest();
+						return this.getBookingDataValidity();
 					}}
 					getBookingRequest={this.getBookingRequest}
 					onPaymentCapture={this.props.onStageChange}

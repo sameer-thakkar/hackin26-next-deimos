@@ -53,12 +53,10 @@ type BookingItineraryCardPropsType = {
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () =>
-		| {
-				isValid: boolean;
-				error: any;
-		  }
-		| undefined;
+	validateBookingRequest?: () => {
+		isValid: boolean;
+		error: any;
+	};
 	getBookingRequest?: () => any;
 	paypalOnClick?: (
 		position: string,

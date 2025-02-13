@@ -225,7 +225,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	validateBookingRequest = (paymentMethod: TPaymentMethod) => {
+	getBookingDataValidity = (paymentMethod: TPaymentMethod) => {
 		const {
 			booking,
 			breakup,
@@ -252,6 +252,20 @@ class SeatmapCheckout extends ProductMainCheckout {
 			tour,
 		});
 
+		return bookingDataValidity;
+	};
+
+	validateBookingRequest = (paymentMethod: TPaymentMethod) => {
+		const { breakup, supportedPaymentMethods } = this.props;
+
+		const finalPrice = getPricePayable(breakup);
+
+		const bookingDataValidity = this.getBookingDataValidity(paymentMethod);
+
+		this.sendBookButtonClickedEvent({
+			isValid: bookingDataValidity.isValid,
+		});
+
 		const isAffirmPaymentSelectedAndIneligible =
 			isAffirmPaymentSelectedAndIneligibleFn({
 				paymentMethod,
@@ -268,11 +282,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			return;
 		}
 
-		if (bookingDataValidity.isValid) {
-			this.sendBookButtonClickedEvent({
-				isValid: bookingDataValidity.isValid,
-			});
-		} else {
+		if (!bookingDataValidity.isValid) {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
 			notify.show(bookingDataValidity.error, 'error', 3000);
@@ -281,7 +291,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		return bookingDataValidity;
 	};
 
-	onMakeBooking = (paymentMethod: any) => {
+	onMakeBooking = (paymentMethod: TPaymentMethod) => {
 		const bookingDataValidity = this.validateBookingRequest(paymentMethod);
 
 		if (!bookingDataValidity) return;
@@ -361,7 +371,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 							forceValidate: true,
 							isBookNowClicked: true,
 						});
-						return this.validateBookingRequest(
+						return this.getBookingDataValidity(
 							this.state.paymentMethod,
 						);
 					}}

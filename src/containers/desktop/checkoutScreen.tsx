@@ -231,7 +231,7 @@ const tooltipTextStyles = cx(
 );
 
 class CheckoutScreen extends ProductMainCheckoutBase {
-	validateBookingRequest = (position = 'Checkout Form') => {
+	getBookingDataValidity = () => {
 		const { paymentMethod } = this.state;
 		const {
 			booking,
@@ -256,6 +256,16 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isCombo: this.isCombo,
 			tour,
 		});
+
+		return bookingDataValidity;
+	};
+
+	validateBookingRequest = (position = 'Checkout Form') => {
+		const { paymentMethod } = this.state;
+		const { supportedPaymentMethods, breakup } = this.props;
+		const finalPrice = getPricePayable(breakup);
+
+		const bookingDataValidity = this.getBookingDataValidity();
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -289,17 +299,18 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	handleBookButtonClick = (position: string, applePaySession: any = null) => {
 		const { product, booking, user } = this.props;
-		const { livePricingSupported, id } = product;
+		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
 			livePricingSupported,
 		);
 
-		const bookingDataValidity = this.validateBookingRequest(position);
+		const bookingDataValidityResponse =
+			this.validateBookingRequest(position);
 
-		if (!bookingDataValidity) return;
+		if (!bookingDataValidityResponse) return;
 
-		if (bookingDataValidity.isValid) {
+		if (bookingDataValidityResponse.isValid) {
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
 			}
@@ -1272,7 +1283,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						deactivated={deactivated}
 						validateBookingRequest={() => {
 							this.setState({ forceValidate: true });
-							return this.validateBookingRequest();
+							return this.getBookingDataValidity();
 						}}
 						getBookingRequest={this.getBookingRequest}
 						paypalOnClick={this.handleBookButtonClick}
@@ -1517,7 +1528,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								showPriceChangeStrip={showPriceChangeStrip}
 								validateBookingRequest={() => {
 									this.setState({ forceValidate: true });
-									return this.validateBookingRequest();
+									return this.getBookingDataValidity();
 								}}
 								getBookingRequest={this.getBookingRequest}
 								paypalOnClick={this.handleBookButtonClick}
