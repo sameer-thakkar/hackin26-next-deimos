@@ -631,7 +631,7 @@ export const NO = {
 	CNF_CASHBACK_ELIGIBLE: 'Du har tjent {0} i cashback',
 	GMHS_WHY_HEADOUT: 'Hvorfor bør du velge Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Vi har hjulpet mer enn 0 millioner gjester, og vi er her for deg også',
+		'Vi har hjulpet mer enn {0} millioner gjester, og vi er her for deg også',
 	GWHS_ITEMS_DESKTOP: [
 		{
 			title: 'Over {0} millioner',

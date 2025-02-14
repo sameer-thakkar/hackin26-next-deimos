@@ -934,7 +934,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CNFSM_YOU_GOT_CASHBACK: 'Oba! Você ganhou {0} em cashback.',
 
 	GWHS_TITLE_DESKTOP:
-		'Já servimos mais de 25 milhões de viajantes e estamos aqui para ajudar',
+		'Já servimos mais de {0} milhões de viajantes e estamos aqui para ajudar',
 
 	// cashbackMissed.jsx
 	JUST_MISSED_CASHBACK: 'Você deixou de receber cashback no valor de {0}!',
@@ -954,7 +954,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Mais de 25 milhões',
+			title: 'Mais de {0} milhões',
 			description:
 				'de clientes satisfeitos com mais de 10 mil experiências',
 		},
@@ -976,7 +976,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Mais de 25 milhões',
+			title: 'Mais de {0} milhões',
 			description:
 				'de clientes satisfeitos com mais de 10 mil experiências',
 		},

@@ -961,7 +961,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Tienes derecho a obtener créditos por un valor de {0}',
 	GWHS_TITLE_MOBILE: '¿Por qué confiar en Headout?',
 	GWHS_TITLE_DESKTOP:
-		'Hemos atendido a más de 25 millones de usuarios y ahora queremos estar ahí para ti',
+		'Hemos atendido a más de {0} millones de usuarios y ahora queremos estar ahí para ti',
 
 	CASHBACK_SIGN_IN: 'Recupéralo fácilmente, inicia sesión con un solo clic.',
 
@@ -971,7 +971,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: 'Más de 25 millones',
+			title: 'Más de {0} millones',
 			description:
 				'de clientes satisfechos que han disfrutado de más de 10 000 experiencias',
 		},
@@ -993,7 +993,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	GWHS_ITEMS_MOBILE: [
 		{
-			title: 'Más de 25 millones',
+			title: 'Más de {0} millones',
 			description:
 				'de clientes satisfechos, que han disfrutado más de 10,000 experiencias únicas',
 		},

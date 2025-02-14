@@ -1433,7 +1433,7 @@ export const COMPANY_BLOG_LINK = 'https://backstage.headout.com/';
 export const HEADOUT_STUDIO_LINK = 'https://www.headout.studio/';
 
 export const INFLUENCER_PROGRAM_LINK =
-	'https://form.typeform.com/to/I9Seu67S?utm_source=headout&utm_medium=web&utm_campaign=hcp_influencer';
+	'https://creators.headout.com/?utm_source=footer&utm_medium=web&utm_campaign=hfc';
 
 export const HUB_LINK = 'https://hub.headout.com/login/';
 

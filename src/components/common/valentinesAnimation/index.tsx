@@ -1,11 +1,18 @@
-import type { CSSProperties} from 'react';
+import type { CSSProperties } from 'react';
 import React, { useMemo } from 'react';
 
 import { HeartSVG } from 'Assets/svg/heart';
 
+import dayjs from 'Utils/dayjsUtil';
+
+import Conditional from '../conditional';
+
 import { heartStyles } from './styles';
 
 const HeartAnimation = ({ count = 30 }: { count?: number }) => {
+	const today = dayjs();
+	const isOnAfterFeb15 = today.isSameOrAfter(dayjs('2025-02-15'), 'day');
+
 	const hearts: {
 		id: number;
 		left: number;
@@ -25,7 +32,7 @@ const HeartAnimation = ({ count = 30 }: { count?: number }) => {
 	);
 
 	return (
-		<>
+		<Conditional if={!isOnAfterFeb15}>
 			{hearts.map(heart => (
 				<div
 					key={heart.id}
@@ -41,7 +48,7 @@ const HeartAnimation = ({ count = 30 }: { count?: number }) => {
 					<HeartSVG width={heart.size} height={heart.size} />
 				</div>
 			))}
-		</>
+		</Conditional>
 	);
 };
 
