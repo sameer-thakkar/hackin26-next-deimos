@@ -253,6 +253,14 @@ export const FilterList = ({
 		],
 	);
 
+	const currentIndex = useMemo(
+		() =>
+			sortedFiltersList.findIndex((val: any) =>
+				val?.tourFilters?.includes(filterValue),
+			),
+		[sortedFiltersList, filterValue],
+	);
+
 	const handleNonAvailableTour = useCallback(
 		(closestAvailableStrDate: string, lang: string) => {
 			onClosestAvailableClick();
@@ -451,10 +459,7 @@ export const FilterList = ({
 							idx < sortedVariantList.length &&
 							idx > 0 &&
 							filter !== filterValue &&
-							getAdditionalProperty(
-								sortedVariantList[idx - 1].tour,
-								priorityFilterType,
-							).includes(filter)
+							idx != currentIndex + 1
 						}
 						handleNonAvailableTour={handleNonAvailableTour}
 						key={`${variant?.tour?.variantName}-${variant?.variantId}-${variant?.tourId}-${idx}`}

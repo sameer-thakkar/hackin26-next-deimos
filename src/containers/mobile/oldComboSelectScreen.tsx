@@ -52,8 +52,9 @@ const ComboSelectScreenWrapper = styled.div`
 	.instructions-banner {
 		margin: 1rem 0 2rem;
 		.markdown-container {
-			margin: 1rem !important;
-			width: calc(100% - 2rem);
+			margin-left: 0 !important;
+			margin-right: 0 !important;
+			width: 100%;
 		}
 	}
 `;
@@ -206,6 +207,7 @@ const ComboSelectScreen = ({
 						<BookPageBanner
 							shouldClampText
 							markdown={bookPageInstructions}
+							disableXMargin
 						/>
 					)}
 				<TourSelectionSummary

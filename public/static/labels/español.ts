@@ -1924,6 +1924,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		RESCHEDULE_SHEET_CTA: 'Vale',
 	},
 
+	DISCOUNTED_SEATS_AVAILABLE: 'Fechas con ofertas especiales',
+
 	// ****************** Voucher Page ************************
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:

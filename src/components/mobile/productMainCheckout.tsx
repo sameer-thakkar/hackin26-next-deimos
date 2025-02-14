@@ -538,7 +538,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (!bookingDataValidity.isValid) {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
-			notify.show(bookingDataValidity.error, 'error', 3000);
 		}
 
 		return bookingDataValidity;

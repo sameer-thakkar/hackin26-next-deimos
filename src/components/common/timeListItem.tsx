@@ -59,6 +59,7 @@ const TimeListWrapper = styled.div<{
 	$showTimeslotLevelBooster?: boolean;
 	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
 	$usingScarcityBoosters?: boolean;
+	$isLastItem?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -68,8 +69,10 @@ const TimeListWrapper = styled.div<{
 	width: 100%;
 	padding: 0.75rem 0.5rem;
 	cursor: pointer;
-	border-bottom: ${({ isSelectedOption }) =>
-		isSelectedOption ? 'none' : `1px solid ${colors.GREY_DS.G7}`};
+	border-bottom: ${({ isSelectedOption, $isLastItem }) =>
+		isSelectedOption || $isLastItem
+			? 'none'
+			: `1px solid ${colors.GREY_DS.G7}`};
 	overflow: hidden;
 	.time-availability {
 		display: flex;
@@ -244,6 +247,7 @@ const TimeListWrapper = styled.div<{
 		border: 0.0625rem solid;
 		border-radius: 0.5rem;
 		position: relative;
+		margin-bottom: 0.75rem;
 
 		.slot-info {
 			${$showTimeslotLevelBooster ? 'margin-bottom: 0.625rem;' : ''}
@@ -648,6 +652,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	isCrossSell?: boolean;
 	showScarcityBoostersTimeListItem?: boolean;
 	tourId?: any;
+	isLastItem?: boolean;
 };
 
 const TimeListItem = memo(
@@ -670,6 +675,7 @@ const TimeListItem = memo(
 		isCrossSell = false,
 		showScarcityBoostersTimeListItem,
 		tourId,
+		isLastItem = false,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
 
@@ -899,6 +905,7 @@ const TimeListItem = memo(
 					singleTimeSlotMode ? 'single-time-slot-mode' : ''
 				}`}
 				ref={timeItemRef}
+				$isLastItem={isLastItem}
 				onClick={onDropDownItemSelect ? handleClick : undefined}
 			>
 				<div className='time-availability'>

@@ -451,65 +451,72 @@ const TimeListDropdown = ({
 					>
 						<div ref={timeDropDownRef}>
 							<div ref={listRef}>
-								{timeSlotsList.map((timeSlot: any) => (
-									<Dropdown.Item
-										key={timeSlot.timeSlot}
-										className='list-item'
-										onSelect={() => {
-											onItemSelect(timeSlot.timeSlot);
-											onClose();
-										}}
-									>
-										<TimeListItem
-											tgid={id}
+								{timeSlotsList.map(
+									(timeSlot: any, index: number) => (
+										<Dropdown.Item
 											key={timeSlot.timeSlot}
-											timeSlot={timeSlot.timeSlot}
-											isActive={timeSlot.isActive}
-											isHovered={false}
-											priceTag={timeSlot.priceTag}
-											singleTimeSlotMode={
-												singleTimeSlotMode
-											}
-											tourId={tourId}
-											hasSingleVariant={
-												timeSlot.hasSingleVariant
-											}
-											duration={timeSlot.duration}
-											inventoryType={
-												timeSlot.inventoryType
-											}
-											inventory={timeSlot.inventory}
-											tour={timeSlot.tour}
-											openCloseTime={
-												timeSlot.openCloseTime
-											}
-											showScarcityBoostersTimeListItem={
-												usingScarcityBoosters
-											}
-											{...(isCombo && {
-												onDropDownItemSelect: () => {
-													dispatch(
-														setTourTime(
-															{
-																id,
-																time: timeSlot.timeSlot,
-																tourId,
-																tourIds:
-																	pricing.tourIds,
-																defaultSelection:
-																	false,
-															},
-															true,
-														),
-													);
-													setIsTimeDropdownOpen(
-														false,
-													);
-												},
-											})}
-										/>
-									</Dropdown.Item>
-								))}
+											className='list-item'
+											onSelect={() => {
+												onItemSelect(timeSlot.timeSlot);
+												onClose();
+											}}
+										>
+											<TimeListItem
+												tgid={id}
+												key={timeSlot.timeSlot}
+												timeSlot={timeSlot.timeSlot}
+												isActive={timeSlot.isActive}
+												isHovered={false}
+												priceTag={timeSlot.priceTag}
+												singleTimeSlotMode={
+													singleTimeSlotMode
+												}
+												isLastItem={
+													index ===
+													timeSlotsList.length - 1
+												}
+												tourId={tourId}
+												hasSingleVariant={
+													timeSlot.hasSingleVariant
+												}
+												duration={timeSlot.duration}
+												inventoryType={
+													timeSlot.inventoryType
+												}
+												inventory={timeSlot.inventory}
+												tour={timeSlot.tour}
+												openCloseTime={
+													timeSlot.openCloseTime
+												}
+												showScarcityBoostersTimeListItem={
+													usingScarcityBoosters
+												}
+												{...(isCombo && {
+													onDropDownItemSelect:
+														() => {
+															dispatch(
+																setTourTime(
+																	{
+																		id,
+																		time: timeSlot.timeSlot,
+																		tourId,
+																		tourIds:
+																			pricing.tourIds,
+																		defaultSelection:
+																			false,
+																	},
+																	true,
+																),
+															);
+															setIsTimeDropdownOpen(
+																false,
+															);
+														},
+												})}
+											/>
+										</Dropdown.Item>
+									),
+								)}
 							</div>
 						</div>
 					</Dropdown.Content>

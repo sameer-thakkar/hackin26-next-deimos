@@ -25,6 +25,7 @@ export const StyledBanner = styled.div<{
 	$isExperimentalSelectPage?: boolean;
 	containerStyles?: CSSProperties;
 	$showGrayBackground?: boolean;
+	$disableXMargin?: boolean;
 }>`
 	width: 100%;
 	max-width: 75rem;
@@ -136,6 +137,16 @@ export const StyledBanner = styled.div<{
 				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			}
 		}
+
+		${({ $disableXMargin }) =>
+			$disableXMargin &&
+			`
+				.markdown-container {
+					margin-left: 0 !important;
+					margin-right: 0 !important;
+					width: 100% !important;
+				}
+				`}
 	}
 
 	${({ $isArabianGrandPrixProduct }) =>
@@ -167,6 +178,7 @@ type BookPageBannerProps = {
 	isExperimentalSelectPage?: boolean;
 	showGreyBannerBackground?: boolean;
 	containerStyles?: React.CSSProperties;
+	disableXMargin?: boolean;
 };
 
 const BookPageBanner = ({
@@ -178,6 +190,7 @@ const BookPageBanner = ({
 	isExperimentalSelectPage = false,
 	showGreyBannerBackground = false,
 	containerStyles = {},
+	disableXMargin = false,
 }: BookPageBannerProps) => {
 	const [clampText, setClampText] = useState(shouldClampText);
 	const [isTextClamped, setIsTextClamped] = useState(false);
@@ -206,6 +219,7 @@ const BookPageBanner = ({
 			$isArabianGrandPrixProduct={isArabianGrandPrixProduct}
 			$isExperimentalSelectPage={isExperimentalSelectPage}
 			$showGrayBackground={showGreyBannerBackground}
+			$disableXMargin={disableXMargin}
 			containerStyles={containerStyles}
 		>
 			<div className='markdown-container'>

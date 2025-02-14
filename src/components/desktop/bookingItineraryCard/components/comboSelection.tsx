@@ -151,6 +151,10 @@ const TourText = styled.div<{ $isMobile?: boolean }>`
 			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 
 	color: ${colors.GREY['44']};
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	width: 100%;
 `;
 
 const SelectDateLabel = styled.button`

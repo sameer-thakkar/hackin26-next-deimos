@@ -1941,6 +1941,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Notre équipe de réservation est sur le coup. Vous devriez recevoir une mise à jour dans l'heure qui suit. Voici les changements que vous avez demandés.`,
 		RESCHEDULE_SHEET_CTA: `D'accord`,
 	},
+	DISCOUNTED_SEATS_AVAILABLE: 'Dates avec offres spéciales',
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {

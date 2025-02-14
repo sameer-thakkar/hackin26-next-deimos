@@ -1841,6 +1841,8 @@ export const DE = {
 		RESCHEDULE_SHEET_CTA: 'Okay',
 	},
 
+	DISCOUNTED_SEATS_AVAILABLE: 'Termine mit Sonderangeboten',
+
 	// ****************** Voucher Page ************************
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:

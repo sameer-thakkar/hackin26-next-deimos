@@ -1458,6 +1458,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		RESCHEDULE_SHEET_CTA: 'Oké',
 	},
 
+	DISCOUNTED_SEATS_AVAILABLE: 'Dagen met speciale aanbiedingen',
+
 	// ****************** Voucher Page ************************
 	VOUCHER: {
 		DUMMY_CALLOUT_COPY:

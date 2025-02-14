@@ -1457,8 +1457,8 @@ export const getFormattedValidUntilDate = ({
 	const validUptoDays = ticketValidityUntilDaysFromPurchase ?? 0;
 
 	return validityType === VALIDITY_TYPES.UNTIL_DATE
-		? dayjs(validUptoDate).format('D MMM, YYYY')
-		: dayjs(addDay(creationDateTime, validUptoDays)).format('D MMM, YYYY');
+		? dayjs(validUptoDate).format('MMM DD, YYYY')
+		: dayjs(addDay(creationDateTime, validUptoDays)).format('MMM DD, YYYY');
 };
 
 export const getOpenDatedValidity = ({

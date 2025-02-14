@@ -3,11 +3,16 @@ import { useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 import { useSelector } from 'react-redux';
 
+import ExternalLinkPopup from 'Components/common/externalLinkPopup/externalLinkPopup';
+
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
+import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getBooking } from 'Utils/crossSell/stateSelectors';
 import { parseMarkdownToList } from 'Utils/gen';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import { AnimatedCard } from '../variants/variantCard/components/animatedCard';
 
@@ -23,6 +28,8 @@ interface InclusionsProps {
 		expand: string;
 		collapse: string;
 	};
+	variantName?: string;
+	variantId?: number;
 }
 
 export const Inclusions: FC<InclusionsProps> = props => {
@@ -33,6 +40,8 @@ export const Inclusions: FC<InclusionsProps> = props => {
 		isCrossSell,
 		defaultExpanded = false,
 		actionButtonText,
+		variantName,
+		variantId,
 	} = props;
 
 	const [isOpen, setIsOpen] = useState(false);
@@ -50,15 +59,37 @@ export const Inclusions: FC<InclusionsProps> = props => {
 		setMoreDetailsExpanded(isOpen);
 	}, [isOpen]);
 
+	const finalMarkdown = cleanupVariantInfo(markdown);
+
+	const markdownComponents = {
+		a({ href, children }: any) {
+			return (
+				<ExternalLinkPopup
+					href={href ?? ''}
+					externalLinkPopupHeader={variantName}
+					metadata={{
+						[ANALYTICS_PROPERTIES.VARIANT_NAME]: variantName,
+						[ANALYTICS_PROPERTIES.VID]: variantId,
+						[ANALYTICS_PROPERTIES.LABEL]: finalMarkdown,
+					}}
+				>
+					{children}
+				</ExternalLinkPopup>
+			);
+		},
+	};
+
 	return (
 		<InfoBox ref={infoBoxRef}>
 			<AnimatedCard
 				ref={cardRef}
-				fullComponentButton={true}
+				fullComponentButton={false}
 				updateParentState={setIsOpen}
 				secondaryContent={
 					<div className='openList'>
-						<ReactMarkdown>{markdown}</ReactMarkdown>
+						<ReactMarkdown components={markdownComponents}>
+							{finalMarkdown}
+						</ReactMarkdown>
 					</div>
 				}
 				trackReadMoreClick={() => {

@@ -1912,6 +1912,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
 		RESCHEDULE_SHEET_CTA: 'Confirmar',
 	},
+
 	PLEASE_SELECT_DATE: 'Selecione uma data para continuar',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datas com ofertas especiais',
 	// ****************** Voucher Page ************************

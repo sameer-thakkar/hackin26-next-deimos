@@ -187,6 +187,8 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 						markdown={tour?.tour?.variantInfo}
 						showFullContent={isCrossSell}
 						isCrossSell={isCrossSell}
+						variantName={tour?.tour?.variantName}
+						variantId={variantId}
 						actionButtonText={{
 							expand: strings.NEW_SELECT_PAGE.VIEW_INCLUSIONS,
 							collapse: strings.NEW_SELECT_PAGE.HIDE_INCLUSIONS,
