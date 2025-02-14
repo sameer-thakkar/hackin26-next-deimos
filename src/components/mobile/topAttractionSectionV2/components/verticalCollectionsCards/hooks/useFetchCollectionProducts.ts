@@ -26,7 +26,6 @@ export const useFetchCollectionProducts = (
 					fetchProductCardsByCollectionId({
 						collectionId: `${collection.id}`,
 						limit: 4,
-						offset: 4,
 						cityCode,
 					}),
 				),

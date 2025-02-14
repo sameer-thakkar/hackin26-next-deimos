@@ -519,7 +519,7 @@ export const fetchProductCardsByCollectionId =
 	({
 		collectionId = '',
 		limit,
-		offset,
+		offset = 0,
 		sortType = SORT_MODE_KEY.POPULARITY,
 		filterType = '',
 		subCategories = [],
