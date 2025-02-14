@@ -2006,4 +2006,5 @@ export const DA = {
 		'Ægte anmeldelser af ægte oplevelser. Brugt af opdagelsesrejsende overalt.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Ægte anmeldelser, som opdagelsesrejsende overalt har tillid til.',
+	COMBO_DISCOUNT_BANNER: 'Kombi-tilbuddet på {0}% låses op, når alt er valgt',
 };

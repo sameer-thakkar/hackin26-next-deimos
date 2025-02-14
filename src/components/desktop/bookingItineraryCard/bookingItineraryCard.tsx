@@ -247,7 +247,7 @@ export const BookingItineraryCard = ({
 				<Cashback seatNumbers={seatNumbers} id={id} />
 			</Conditional>
 			<Conditional if={showComboDiscountApplicationBanner}>
-				<ComboDiscountingBanner showBanner={hidePricingBlock} />
+				<ComboDiscountingBanner id={id} showBanner={hidePricingBlock} />
 			</Conditional>
 			<Conditional if={usingScarcityBoosters}>
 				<RenderOneOf

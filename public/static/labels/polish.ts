@@ -2014,4 +2014,5 @@ export const PL = {
 		'Prawdziwe recenzje wycieczek. Którym ufają podróżnicy z całego świata.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
+	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
 };

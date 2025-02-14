@@ -2876,4 +2876,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TRUST_TOOLTIP_HEADER: 'Comment recueillons-nous les avis ?',
 	TRUST_TOOLTIP_CONTENT:
 		'Les avis sont recueillis auprès de personnes qui ont réservé et vécu une expérience avec Headout.',
+	COMBO_DISCOUNT_BANNER:
+		'Offre combo de {0} % activée après votre sélection.',
 };

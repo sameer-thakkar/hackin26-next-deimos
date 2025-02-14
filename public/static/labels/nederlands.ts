@@ -2249,4 +2249,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TRUST_TOOLTIP_HEADER: 'Hoe verzamelen we reviews?',
 	TRUST_TOOLTIP_CONTENT:
 		'We gebruiken alleen reviews van echte Headout gebruikers die ervaringen bij ons hebben geboekt en uitgevoerd.',
+	COMBO_DISCOUNT_BANNER: 'De {0}% combideal wordt na je keuze actief',
 };

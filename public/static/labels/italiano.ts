@@ -2833,4 +2833,6 @@ export const IT = {
 	TRUST_TOOLTIP_HEADER: 'Come raccogliamo le recensioni?',
 	TRUST_TOOLTIP_CONTENT:
 		'Le recensioni sono state scritte da clienti reali, che hanno prenotato la loro esperienza su Headout.',
+	COMBO_DISCOUNT_BANNER:
+		'L’offerta combo {0}% si attiva al termine della selezione',
 };

@@ -1988,4 +1988,6 @@ export const NO = {
 		'Ekte anmeldelser av ekte opplevelser. Betrodd av eventyrere over hele verden.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Ekte anmeldelser fra eventyrere over hele verden.',
+	COMBO_DISCOUNT_BANNER:
+		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
 };

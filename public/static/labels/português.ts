@@ -2877,4 +2877,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	TRUST_TOOLTIP_HEADER: 'Como obtemos as avaliações?',
 	TRUST_TOOLTIP_CONTENT:
 		'As avaliações são enviadas por usuários reais que reservaram e tiveram uma experiência com a Headout.',
+	COMBO_DISCOUNT_BANNER:
+		'A oferta do combo de {0}% é ativada após sua seleção',
 };

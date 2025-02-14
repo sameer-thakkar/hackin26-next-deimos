@@ -21,7 +21,6 @@ export const EN = {
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headout’s top recommendations',
 	},
-
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: 'Most popular',
@@ -2380,5 +2379,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {
 		EXPERIENCES_CARD_TITLE: 'Experience the best of it',
 	},
-	COMOB_DISCOUNT_BANNER: 'Your {0} combo deal unlocks after all selections',
+	COMBO_DISCOUNT_BANNER: 'Your {0}% combo deal unlocks after all selections',
 };

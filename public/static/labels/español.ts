@@ -2858,4 +2858,5 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TRUST_TOOLTIP_HEADER: '¿De quién recibimos las reseñas?',
 	TRUST_TOOLTIP_CONTENT:
 		'Las reseñas proceden de usuarios reales de Headout que han reservado y completado su experiencia con nosotros.',
+	COMBO_DISCOUNT_BANNER: 'La oferta {0} % se activa al realizar tu selección',
 };

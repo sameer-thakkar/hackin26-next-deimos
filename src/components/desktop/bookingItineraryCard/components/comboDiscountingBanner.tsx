@@ -1,7 +1,11 @@
+import { useSelector } from 'react-redux';
+
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import { MoneyToken } from 'Assets/svg/MoneyToken';
+
+import { getProduct } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -54,13 +58,27 @@ const TextMessageStyles = css({
 	color: 'semantic.text.positive',
 });
 
-const ComboDiscountingBanner = ({ showBanner }: { showBanner: boolean }) => {
+const ComboDiscountingBanner = ({
+	showBanner,
+	id,
+}: {
+	showBanner: boolean;
+	id: string;
+}) => {
+	const bestDiscount = useSelector(state => {
+		const product = getProduct(state, id);
+		return product?.listingPrice?.bestDiscount;
+	});
+	if (!bestDiscount) return null;
 	return (
 		<Box className={WrapperStyles({ showBanner })}>
 			<div className={ContentBlockStyles}>
 				<MoneyToken />
 				<div className={TextMessageStyles}>
-					{strings.COMOB_DISCOUNT_BANNER}
+					{strings.formatString(
+						strings.COMBO_DISCOUNT_BANNER,
+						bestDiscount,
+					)}
 				</div>
 			</div>
 		</Box>

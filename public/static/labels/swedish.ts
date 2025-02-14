@@ -1994,4 +1994,5 @@ export const SV = {
 		'Verkliga recensioner av verkliga erfarenheter. Betrodda av upptäcktsresande överallt.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
+	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
 };

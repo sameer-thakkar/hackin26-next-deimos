@@ -2791,4 +2791,6 @@ export const DE = {
 	TRUST_TOOLTIP_HEADER: 'Wie sammeln wir Bewertungen?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bewertungen werden von echten Headout-Nutzern gesammelt, die ihr Erlebnis mit uns gebucht und abgeschlossen haben.',
+	COMBO_DISCOUNT_BANNER:
+		'{0}% Kombideal wird nach der Auswahl freigeschaltet',
 };

@@ -2000,4 +2000,5 @@ export const TR = {
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
+	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
 };

@@ -2021,4 +2021,5 @@ export const RO = {
 		'Recenzii reale și autentice. Apreciate de exploratori de peste tot.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Recenzii reale, apreciate de exploratori.',
+	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
 };
