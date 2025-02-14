@@ -209,7 +209,6 @@ const ComboSelectScreen = () => {
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.COMBO_SCRATCH_PRICE_EXPERIMENT,
 				hsid,
-				true,
 			) === VARIANTS.TREATMENT
 		);
 	}, [hsid]);
