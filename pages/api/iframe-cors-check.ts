@@ -31,24 +31,10 @@ export default async function handler(
 		return res.status(200).json({ canEmbed });
 	} catch (error: any) {
 		clearTimeout(timeoutId);
-		if (error?.name === 'AbortError') {
-			return res.status(408).json({
-				error: `Request to ${url} timed out`,
-				canEmbed: false,
-			});
-		}
 
-		if (
-			error instanceof TypeError &&
-			error.message.toLowerCase().includes('failed to parse url')
-		) {
-			return res.status(400).json({
-				error: `Invalid URL: ${url}`,
-				details: error,
-			});
-		}
-		return res.status(500).json({
+		return res.status(200).json({
 			error: `Failed to fetch URL: ${url}`,
+			canEmbed: false,
 			details: error,
 		});
 	}
