@@ -2793,4 +2793,15 @@ export const DE = {
 		'Bewertungen werden von echten Headout-Nutzern gesammelt, die ihr Erlebnis mit uns gebucht und abgeschlossen haben.',
 	COMBO_DISCOUNT_BANNER:
 		'{0}% Kombideal wird nach der Auswahl freigeschaltet',
+	PARTNER_INFO: {
+		OPERATED_BY: 'Betreiber:',
+		REGISTERED_ADDRESS: 'Eingetragene Geschäftsadresse',
+		COMPANY_NUMBER: 'Handelsregisternummer',
+		VAT_NUMBER: 'USt-IdNr.',
+		EIN_NUMBER: 'Ein-Nummer',
+		EMAIL_ADDRESS: 'E-Mail-Adresse',
+		PHONE_NUMBER: 'Telefonnummer',
+		X_MORE: '{0} mehr',
+		DELI: '+',
+	},
 };

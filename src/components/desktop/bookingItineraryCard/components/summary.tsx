@@ -3,7 +3,9 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import TermsSection from 'Containers/common/termsSection';
 
@@ -14,7 +16,11 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
+import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
 
+import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
+import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
+import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getCurrenciesMap, getHost, getSandboxID } from 'Utils/stateUtils';
@@ -76,7 +82,7 @@ const Spacing = styled.div`
 	})}
 `;
 
-const Text = styled.div`
+const StyledText = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	color: ${colors.GREY['44']};
 `;
@@ -166,7 +172,7 @@ export const Summary = ({
 	shouldTrackHomeCurrencyExperiment?: boolean;
 	variant?: SummaryVariant;
 }) => {
-	const { lang, isDeactivated, hasValidSelections } =
+	const { lang, isDeactivated, hasValidSelections, pricing, booking } =
 		useSummaryCheckoutContext({
 			isCombo,
 			minNumberofPax,
@@ -211,6 +217,14 @@ export const Summary = ({
 			hsid,
 			true,
 		) === VARIANTS.TREATMENT;
+	const vendorIds = getVendorIdsForTours(isCombo, pricing, booking);
+	const {
+		isSupplyPartnersInfoLoading,
+		supplyPartnersLegalInfo,
+		getSupplyPartnersFormattedName,
+	} = useSupplyPartnersLegalInfo({
+		vendorIds: Array.isArray(vendorIds) ? vendorIds : [vendorIds],
+	});
 
 	const getMessageWithTooltip = (message: string | null, desc: string) => (
 		<PriceBreakupItemTooltip
@@ -219,6 +233,69 @@ export const Summary = ({
 			trackMultiple
 		>
 			<BillableCurrency>{message}</BillableCurrency>
+		</PriceBreakupItemTooltip>
+	);
+
+	const getVendorDetailsWithTooltip = () => (
+		<PriceBreakupItemTooltip
+			tooltipHTML={
+				<div
+					className={css({
+						display: 'flex',
+						flexDirection: 'column',
+						maxHeight: '25rem',
+						overflowY: 'auto',
+						gap: 'space.12',
+					})}
+				>
+					<div
+						className={css({
+							textStyle: 'Semantics/Para/Small',
+						})}
+					>
+						{strings.PARTNER_INFO.OPERATED_BY.toLocaleUpperCase()}
+					</div>
+					<div
+						className={css({
+							display: 'flex',
+							flexDirection: 'column',
+							gap: 'space.16',
+						})}
+					>
+						{supplyPartnersLegalInfo?.map(vendor => (
+							<VendorDetailCard
+								vendor={vendor}
+								key={vendor.vendorId}
+							/>
+						))}
+					</div>
+				</div>
+			}
+			tooltipType='SP Details'
+			trackMultiple
+			position='tc'
+		>
+			<Text
+				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+				className='block'
+				color={colors.GREY['44']}
+			>
+				<div
+					className={css({
+						display: 'inline',
+					})}
+				>{`${strings.PARTNER_INFO.OPERATED_BY} `}</div>
+				<div
+					className={css({
+						textDecoration: 'underline',
+						display: 'inline',
+					})}
+				>
+					{getSupplyPartnersFormattedName(
+						supplyPartnersLegalInfo as TSupplyPartnersLegalInfo[],
+					)}
+				</div>
+			</Text>
 		</PriceBreakupItemTooltip>
 	);
 
@@ -251,8 +328,8 @@ export const Summary = ({
 								.TOTAL_PAYABLE
 						}
 					>
-						<Text>{strings.CP_TOTAL_PAYABLE}</Text>
-						<Text>{priceAsString}</Text>
+						<StyledText>{strings.CP_TOTAL_PAYABLE}</StyledText>
+						<StyledText>{priceAsString}</StyledText>
 					</FlexLayout>
 					<Conditional
 						if={
@@ -318,15 +395,29 @@ export const Summary = ({
 			<ColumnLayoutWithGap
 				$showBorderTop={showTermsSection && !isOnSelectPage}
 			>
-				<Conditional if={showTermsSection && !isOnSelectPage}>
-					<TermsSection
-						productTags={productTags}
-						headoutCreditsTermsLink={
-							CREDITS_TERMS_AND_CONDITIONS_LINK
-						}
-						host={host}
-					/>
-				</Conditional>
+				<div
+					className={css({
+						display: 'flex',
+						flexDirection: 'column',
+						gap: 'space.4',
+					})}
+				>
+					{!isSupplyPartnersInfoLoading &&
+						supplyPartnersLegalInfo &&
+						!isOnSelectPage &&
+						supplyPartnersLegalInfo.length > 0 && (
+							<>{getVendorDetailsWithTooltip()}</>
+						)}
+					<Conditional if={showTermsSection && !isOnSelectPage}>
+						<TermsSection
+							productTags={productTags}
+							headoutCreditsTermsLink={
+								CREDITS_TERMS_AND_CONDITIONS_LINK
+							}
+							host={host}
+						/>
+					</Conditional>
+				</div>
 				<CheckoutBookButton
 					lang={lang}
 					onBookNowClick={onBookNowClick}

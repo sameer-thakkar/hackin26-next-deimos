@@ -1,5 +1,5 @@
 import type { ReactElement, ReactNode } from 'react';
-import { useMemo, useRef } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import cookie from 'nookies';
@@ -24,6 +24,7 @@ import {
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
+import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	getBookingTgids,
@@ -42,6 +43,7 @@ import { DiscountBlockWithTransition } from './components/discountBlock';
 import { ItineraryDetails } from './components/itineraryDetails';
 import { PriceDetailWithTransition } from './components/priceDetail';
 import { ItinerarySwipeSheet } from './components/swipesheet';
+import { VendorDetailSwipeSheet } from './components/swipesheet/vendorDetail';
 
 const NAVBAR_HEIGHT = 56;
 
@@ -52,6 +54,10 @@ const Cover = styled.div`
 	margin-bottom: -${NAVBAR_HEIGHT}px;
 	padding: 1rem;
 	padding-top: ${NAVBAR_HEIGHT}px;
+
+	&:has([data-css-override='vendor-detail']) {
+		padding-bottom: 0.75rem;
+	}
 `;
 
 const StyledImage = styled(Image)`
@@ -137,7 +143,7 @@ export const BookingItineraryCard = ({
 	renderCheckoutTimeRemaining,
 	shouldTrackHomeCurrencyExperiment,
 }: BookingItineraryCardPropsType) => {
-	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString } =
+	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString, booking } =
 		useBookingCardCheckoutContext({ seatNumbers, id });
 	const { priceAsString } = useBreakupContext({ id });
 	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');
@@ -156,6 +162,7 @@ export const BookingItineraryCard = ({
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
+	const [isVendorSwipeSheetOpen, setIsVendorSwipeSheetOpen] = useState(false);
 
 	const commonAnalyticsProperties = useMemo(() => {
 		const cookies = cookie.get();
@@ -246,6 +253,8 @@ export const BookingItineraryCard = ({
 		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
 		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
+	const vendorIds = getVendorIdsForTours(isCombo, pricing, booking);
+
 	return (
 		<>
 			<Navbar
@@ -266,6 +275,13 @@ export const BookingItineraryCard = ({
 					shouldTrackHomeCurrencyExperiment={
 						shouldTrackHomeCurrencyExperiment
 					}
+					vendorIds={vendorIds}
+					openVendorSwipesheet={() => {
+						trackEvent({
+							eventName: 'SP Details Swipesheet Opened',
+						});
+						setIsVendorSwipeSheetOpen(true);
+					}}
 				/>
 			</Wrapper>
 			<Conditional
@@ -338,6 +354,16 @@ export const BookingItineraryCard = ({
 					{null}
 				</RenderOneOf>
 			</Conditional>
+			<VendorDetailSwipeSheet
+				onClose={() => {
+					trackEvent({
+						eventName: 'SP Details Swipesheet Closed',
+					});
+					setIsVendorSwipeSheetOpen(false);
+				}}
+				vendorIds={vendorIds}
+				isOpen={isVendorSwipeSheetOpen}
+			/>
 		</>
 	);
 };
