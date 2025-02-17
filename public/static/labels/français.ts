@@ -2878,15 +2878,4 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'Les avis sont recueillis auprès de personnes qui ont réservé et vécu une expérience avec Headout.',
 	COMBO_DISCOUNT_BANNER:
 		'Offre combo de {0} % activée après votre sélection.',
-	PARTNER_INFO: {
-		OPERATED_BY: 'Géré par',
-		REGISTERED_ADDRESS: 'Adresse du siège social',
-		COMPANY_NUMBER: 'Numéro SIREN',
-		VAT_NUMBER: 'Numéro de TVA',
-		EIN_NUMBER: 'Numéro EIN',
-		EMAIL_ADDRESS: 'Adresse électronique',
-		PHONE_NUMBER: 'Numéro de téléphone',
-		X_MORE: '{0} autres',
-		DELI: 'et',
-	},
 };

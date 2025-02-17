@@ -53,8 +53,6 @@ export const useSummaryCheckoutContext = ({
 		validateAllSelections({ booking, pricing });
 
 	return {
-		pricing,
-		booking,
 		lang,
 		isDeactivated,
 		hasValidSelections,

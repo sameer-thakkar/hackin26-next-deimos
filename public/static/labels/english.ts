@@ -2380,15 +2380,4 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		EXPERIENCES_CARD_TITLE: 'Experience the best of it',
 	},
 	COMBO_DISCOUNT_BANNER: 'Your {0}% combo deal unlocks after all selections',
-	PARTNER_INFO: {
-		OPERATED_BY: 'Operated by',
-		REGISTERED_ADDRESS: 'Registered business address',
-		COMPANY_NUMBER: 'Company registration number',
-		VAT_NUMBER: 'VAT number',
-		EIN_NUMBER: 'EIN number',
-		EMAIL_ADDRESS: 'Email address',
-		PHONE_NUMBER: 'Phone number',
-		X_MORE: '{0} more',
-		DELI: '+',
-	},
 };

@@ -2879,15 +2879,4 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'As avaliações são enviadas por usuários reais que reservaram e tiveram uma experiência com a Headout.',
 	COMBO_DISCOUNT_BANNER:
 		'A oferta do combo de {0}% é ativada após sua seleção',
-	PARTNER_INFO: {
-		OPERATED_BY: 'Operado por',
-		REGISTERED_ADDRESS: 'Endereço comercial registrado',
-		COMPANY_NUMBER: 'Número de registro da empresa',
-		VAT_NUMBER: 'Número de IVA',
-		EIN_NUMBER: 'Número de EIN',
-		EMAIL_ADDRESS: 'Endereço de e-mail',
-		PHONE_NUMBER: 'Número de telefone',
-		X_MORE: '{0} outros',
-		DELI: '+',
-	},
 };
