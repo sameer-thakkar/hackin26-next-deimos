@@ -14,9 +14,11 @@ const MAX_TRACKING_EVENT_COUNT = 20;
 export const usePerformanceMonitoring = ({
 	task,
 	startObserving = true,
+	triggeredBy,
 }: {
 	task: TEntryTypes;
 	startObserving?: boolean;
+	triggeredBy?: string;
 }) => {
 	const isPageLoaded = usePageLoaded();
 	const eventTrackedCountRef = useRef(0);
@@ -47,6 +49,8 @@ export const usePerformanceMonitoring = ({
 					eventName: 'Performance lag detected',
 					task,
 					entries: JSON.stringify(entries),
+					href: window.location.href,
+					triggeredBy,
 				});
 			}
 		};

@@ -200,6 +200,14 @@ const WhyHeadoutStrip = dynamic(
 	() => import('Components/desktop/whyHeadoutStrip'),
 );
 
+const PerformanceMonitor = dynamic(
+	() =>
+		import('Components/common/performanceMonitor').then(
+			m => m.PerformanceMonitor,
+		),
+	{ ssr: false },
+);
+
 const Clarity = () => {
 	useEffect(() => {
 		let clarityProjectId = Cookies.get(COOKIE.CLARITY_PROJECT_ID);
@@ -910,6 +918,9 @@ class AppElements extends App<Props> {
 						<Clarity />
 						<Conditional if={!isDev}>
 							<ConsentBanner isPageLoaded={pageLoaded} />
+						</Conditional>
+						<Conditional if={!isSeatmapSelectPage}>
+							<PerformanceMonitor />
 						</Conditional>
 					</Provider>
 				</QueryClientProvider>

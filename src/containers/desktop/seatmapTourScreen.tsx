@@ -20,6 +20,7 @@ const SeatMapTourScreenWrapper = (props: any) => {
 	usePerformanceMonitoring({
 		task: 'longtask',
 		startObserving: hasSeatmapIframeLoadedOnce,
+		triggeredBy: 'seatmap-select-page',
 	});
 
 	return (
