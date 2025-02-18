@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component, createRef } from 'react';
 import { connect } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -23,6 +23,7 @@ import {
 import { trackEvent } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
+	getFilterVsTourIdMapping,
 	getFlexiTours,
 	hasSingleTimeSlot,
 	hasValidTime,
@@ -36,6 +37,7 @@ import {
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
+	isGuidedTourFlow,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -108,14 +110,21 @@ type TimeListProps = {
 	shouldAutoScroll: boolean;
 	offsetFromTop?: number;
 	isPriceFetchInProgress?: boolean;
+	isTimeDropdownOpen?: boolean;
+	filterType?: string;
 };
 
 type TimeListState = any;
 
-class TimeList extends React.Component<TimeListProps, TimeListState> {
+class TimeList extends Component<TimeListProps, TimeListState> {
+	containerRef: React.RefObject<any>;
+	timeSlotsItemsLength: number = 0;
+	timeInventoryMap: Array<any> = [];
+	prevSelectedTourId: React.MutableRefObject<number | null> = createRef();
+
 	constructor(props: TimeListProps) {
 		super(props);
-		(this as any).containerRef = React.createRef();
+		this.containerRef = createRef();
 		const {
 			booking: { selectedDate, selectedTourId },
 		} = props;
@@ -128,7 +137,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	};
 
 	scrollToCenter = (isDropdownOffScreen?: boolean) => {
-		const containerEl = (this as any).containerRef.current;
+		const containerEl = this.containerRef.current;
 		const { shouldAutoScroll, toggleAutoScrollTimeEl, offsetFromTop } =
 			this.props;
 		if (!containerEl || !shouldAutoScroll) return;
@@ -193,7 +202,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		/* using flexibleTiming condition because it will set the selectedTime
 		 to some fixed value and onClicking back other timeSlot will became unavailable*/
 
-		const isSingleTime = (this as any)?.timeSlotsItemsLength === 1;
+		const isSingleTime = this?.timeSlotsItemsLength === 1;
 
 		if (isFlexiStartTime || isSingleTime) {
 			// @ts-expect-error TS(2554): Expected 1 arguments, but got 0.
@@ -211,7 +220,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	};
 
 	UNSAFE_componentWillUpdate(nextProps: any) {
-		const { booking: thisBooking, disableScroll } = this.props;
+		const { booking: thisBooking } = this.props;
 		const { booking: prevBooking } = nextProps;
 		const {
 			selectedDate: thisSelectedDate,
@@ -225,7 +234,6 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			thisSelectedDate !== prevSelectedDate ||
 			thisSelectedTourId !== prevSelectedTourId;
 		if (shouldUpdate) {
-			if (!disableScroll) this.scrollToCenter();
 			this.computeTimeInventoryMap(nextProps);
 		}
 	}
@@ -233,13 +241,29 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	componentDidUpdate(prevProps: TimeListProps) {
 		const { isDropdownOpen } = this.state;
 		const {
-			// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
 			isTimeDropdownOpen,
+			pricing,
+			filterType,
 			product,
+			booking: { selectedTourId, filterValue },
 		} = this.props;
-		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
-		// @ts-expect-error TS(2339): Property 'isTimeDropdownOpen' does not exist on ty... Remove this comment to see the full error message
+		const isSingleTime = this.timeSlotsItemsLength === 1;
 		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
+
+		const filterVsTourIdMapping = filterType
+			? getFilterVsTourIdMapping({
+					pricing,
+					filterType,
+			  })
+			: {};
+		const isSingleVarinatLanguage =
+			filterType && filterValue && isGuidedTourFlow(product)
+				? filterVsTourIdMapping?.[filterValue].length === 1
+				: false;
+		const shouldScrollToTimeElement =
+			!isSingleVarinatLanguage &&
+			this.prevSelectedTourId.current !== selectedTourId &&
+			selectedTourId;
 		if (isTimeDropdownOpen && !isDropdownOpen) {
 			this.setState({ isDropdownOpen: true });
 		} else if (
@@ -250,10 +274,12 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			this.setState({ isDropdownOpen: false });
 		}
 
+		if (!selectedTourId) this.prevSelectedTourId.current = null;
+
 		if (isDropdownOpen) {
 			try {
-				const isSingleTime = (this as any).timeSlotsItemsLength === 1;
-				const containerEl = (this as any).containerRef.current;
+				const isSingleTime = this.timeSlotsItemsLength === 1;
+				const containerEl = this.containerRef.current;
 				if (!containerEl) return;
 
 				const containerElChild = !isSingleTime
@@ -266,8 +292,8 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 					containerElChild.getBoundingClientRect();
 				const windowHeight = window?.innerHeight;
 				const isDropdownOffscreen = windowHeight < top + height;
-
-				if (isDropdownOffscreen) {
+				this.prevSelectedTourId.current = selectedTourId;
+				if (isDropdownOffscreen && shouldScrollToTimeElement) {
 					setTimeout(() => {
 						this.scrollToCenter(isDropdownOffscreen);
 					}, 0);
@@ -276,8 +302,10 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 				//
 			}
 		}
-		if (isSingleTime && isFilterPropertiesFlow(product))
+		if (isSingleTime && shouldScrollToTimeElement) {
+			this.prevSelectedTourId.current = selectedTourId;
 			this.scrollToCenter();
+		}
 
 		this.selectFirstAvailableTimeSlot(prevProps);
 	}
@@ -399,12 +427,12 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		if ((flexiToursMap as any).length > 0) {
 			const flexiToursIds = takeOutKeys(flexiToursMap);
 			showFlexibleStartBanner = true;
-			flexiToursTimeInventoryMap = (this as any).timeInventoryMap.filter(
+			flexiToursTimeInventoryMap = this.timeInventoryMap.filter(
 				(x: { tourId: any }) =>
 					flexiToursIds.indexOf(String(x?.tourId)) === -1,
 			);
 		} else {
-			flexiToursTimeInventoryMap = (this as any).timeInventoryMap;
+			flexiToursTimeInventoryMap = this.timeInventoryMap;
 		}
 		flexiToursTimeInventoryMap = groupBy(
 			flexiToursTimeInventoryMap,
@@ -427,7 +455,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 		// Doing map here to support the getMinPriceTag func which expects something like
 		// {id: {invObj}}
 		// Here we have {id: {0: {invObj}}}
-		const flexiInvList = (this as any).timeInventoryMap.filter(
+		const flexiInvList = this.timeInventoryMap.filter(
 			(x: { tourId: any }) =>
 				flexiToursIds.indexOf(String(x?.tourId)) !== -1,
 		);
@@ -468,7 +496,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 	);
 
 	getFirstAvailableTimeKey = () =>
-		Object.keys(groupBy((this as any).timeInventoryMap, 'startTime')).sort(
+		Object.keys(groupBy(this.timeInventoryMap, 'startTime')).sort(
 			(a, b) => dayjs(a, 'H:m:s').unix() - dayjs(b, 'H:m:s').unix(),
 		)?.[0];
 
@@ -493,8 +521,8 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 
 		const tIM = this.getInventorySlotsMapByTourDate(tourId, selectedDate);
 
-		(this as any).timeInventoryMap = tIM;
-		(this as any).timeSlotsItemsLength = tIM?.length ?? 0;
+		this.timeInventoryMap = tIM;
+		this.timeSlotsItemsLength = tIM?.length ?? 0;
 	}
 
 	selectFirstAvailableTimeSlot(prevProps: any) {
@@ -525,7 +553,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			});
 			return;
 		}
-		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
+		const isSingleTime = this.timeSlotsItemsLength === 1;
 		this.computeTimeInventoryMap(this.props);
 		const firstTimeSlot = this.getFirstAvailableTimeKey();
 
@@ -553,7 +581,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			if (isSharedAirportTransferFlow && selectedTime && !isSingleTime) {
 				// check if the selected time is available in the inventory for tour
 				selectedTimeKey =
-					(this as any).timeInventoryMap.find(
+					this.timeInventoryMap.find(
 						(i: any) => i.startTime === selectedTime,
 					)?.startTime ?? null;
 			}
@@ -593,7 +621,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			(!hasMultipleAvailableVariants(product) ||
 				isMultiVariantSingleAvailability) &&
 			hasSingleTimeSlot(inventoryMap, selectedDate, selectedTourId);
-		const isSingleTime = (this as any).timeSlotsItemsLength === 1;
+		const isSingleTime = this.timeSlotsItemsLength === 1;
 		const showHeading = !isSingleTimeSingleVariant && !isSingleTime;
 
 		return (
@@ -605,7 +633,7 @@ class TimeList extends React.Component<TimeListProps, TimeListState> {
 			>
 				<Shimmer />
 				<TimeSelectionWrapper
-					ref={(this as any).containerRef}
+					ref={this.containerRef}
 					isSingleTimeSingleTour={
 						isSingleTimeSingleVariant || isSingleTime
 					}

@@ -62,6 +62,8 @@ const SlidesWrapper = styled.div<{ columnGap: number; isMobile: boolean }>`
 			columnGap / 1.5}rem;
 
 	@media (max-width: 768px) {
+		padding: ${({ columnGap }) => columnGap}rem 0;
+		margin: -${({ columnGap }) => columnGap}rem 0;
 		overflow-y: unset;
 		overflow-x: scroll;
 		-ms-overflow-style: none;
@@ -111,6 +113,7 @@ const ScrollableCardList = ({
 	onScroll,
 	scrollToPos,
 	setScrollPos,
+	currentSlide,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const containerRef = useRef(null);
@@ -127,6 +130,8 @@ const ScrollableCardList = ({
 		(containerWidthInRem - (elementsToShow - 1) * parseFloat(columnGap)) /
 		elementsToShow;
 	const shouldRenderSlider = isDesktop && slidesCount > elementsToShow;
+	if (currentSlide)
+		currentSlide.current = slidesCount - cardsToTheRight - elementsToShow;
 
 	useEffect(() => {
 		if (

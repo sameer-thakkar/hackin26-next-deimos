@@ -1,10 +1,11 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { css } from '@headout/pixie/css';
+
 import Button from 'Components/common/button';
-import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import ScrollableCardList, {
 	CardSlider,
@@ -45,10 +46,6 @@ export const StyledWrapper = styled.div`
 	}
 	max-width: 49.5rem;
 
-	.skeleton-loader {
-		box-shadow: 0px 2px 8px 0px #0000001a, 0px 0px 1px 0px #0000001a;
-	}
-
 	@media (max-width: 768px) {
 		max-width: unset;
 		${CardSlider} {
@@ -86,6 +83,8 @@ const VariantCardList = ({
 	filterValue,
 	filterType,
 }: any) => {
+	const previousSelectedDate = useRef<string | null>(null);
+	const currentSlide = useRef<number>(0);
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -107,15 +106,26 @@ const VariantCardList = ({
 				selectedDate,
 				selectedTime,
 			);
-			onVariantCardClick(tourId, variantId, firstAvailStartTime, true);
+			onVariantCardClick({
+				tourId,
+				variantId,
+				selectedTimeFromCard: firstAvailStartTime,
+				defaultSelection: true,
+			});
 		} else {
-			onVariantCardClick(tourId, variantId, selectedTime, true);
+			onVariantCardClick({
+				tourId,
+				variantId,
+				selectedTimeFromCard: selectedTime,
+				defaultSelection: true,
+			});
 		}
 	};
 
 	const selectedDate = useSelector(state => getSelectedDate(state, id));
 
-	const [scrollToPos, setScrollPos] = useState(null);
+	const [scrollToPos, setScrollPos] = useState<number | null>(null);
+	const [showLoading, toggleLoading] = useState(false);
 
 	const isLoadingInventory = useMemo(() => {
 		const { inventoryMap } = pricing ?? {};
@@ -124,14 +134,23 @@ const VariantCardList = ({
 		return !inventoryByDate;
 	}, [pricing, selectedDate]);
 
-	const onVariantCardClick = (
-		tourId: any,
-		variantId: any,
-		selectedDateFromCard: any,
-		selectedTimeFromCard?: any,
-		defaultSelection?: any,
+	const onVariantCardClick = ({
+		tourId,
+		variantId,
+		selectedDateFromCard,
+		selectedTimeFromCard,
+		defaultSelection,
 		shallow = false,
-	) => {
+		isNextAvailableDateClicked,
+	}: {
+		tourId: any;
+		variantId: any;
+		selectedDateFromCard?: any;
+		selectedTimeFromCard?: any;
+		defaultSelection?: any;
+		shallow?: boolean;
+		isNextAvailableDateClicked?: boolean;
+	}) => {
 		const { lang, couponCode } = params;
 		onTourClick({
 			id,
@@ -167,7 +186,8 @@ const VariantCardList = ({
 
 		if (
 			!isDesktop &&
-			(routeToNextStepOnVariantClick || !isSingleTimeSlot)
+			(routeToNextStepOnVariantClick || !isSingleTimeSlot) &&
+			!isNextAvailableDateClicked
 		) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
 			const subStage = !isSingleTimeSlot && BOOKING_FLOW_SUBSTAGE.TIME;
@@ -226,14 +246,18 @@ const VariantCardList = ({
 			filterType,
 		});
 
-		if (isLoadingInventory) {
+		if (isLoadingInventory || showLoading) {
 			return Object.keys(tourMap).map((tourId: any) => {
 				return (
 					<SkeletonLoader
 						key={tourId}
 						height='26.375rem'
 						width='100%'
-						className='skeleton-loader'
+						borderRadius='8px'
+						className={css({
+							background:
+								'semantic.surface.light.grey.2 !important',
+						})}
 					/>
 				);
 			});
@@ -281,6 +305,8 @@ const VariantCardList = ({
 					isPriceFetchInProgress={isPriceFetchInProgress}
 					filterValue={filterValue}
 					filterType={filterType}
+					isDesktop={isDesktop}
+					toggleLoading={toggleLoading}
 					isSingleTime={hasSingleTimeSlot(
 						pricing.inventoryMap,
 						selectedDate,
@@ -312,8 +338,44 @@ const VariantCardList = ({
 		)
 			return;
 		const { id, variantId } = sortedVariantList[0];
-		onVariantCardClick(id, variantId, selectedDate, true);
+		onVariantCardClick({
+			tourId: id,
+			variantId,
+			selectedDateFromCard: selectedDate,
+			selectedTimeFromCard: true,
+		});
 	}, [pricing, selectedDate]);
+
+	useEffect(() => {
+		if (
+			!selectedVariantId ||
+			previousSelectedDate.current === selectedDate
+		) {
+			previousSelectedDate.current = null;
+			return;
+		}
+		if (
+			!previousSelectedDate.current &&
+			selectedDate &&
+			selectedVariantId
+		) {
+			previousSelectedDate.current = selectedDate;
+		}
+		const selectedVariantIdx = filteredVariantList.findIndex(
+			(variant: any) => variant.variantId === selectedVariantId,
+		);
+		if (
+			(isDesktop
+				? selectedVariantIdx < currentSlide.current ||
+				  selectedVariantIdx > currentSlide.current + 2
+				: selectedVariantId !== currentSlide.current) &&
+			filteredVariantList[selectedVariantIdx]?.isAvailable
+		)
+			setScrollPos(selectedVariantIdx);
+		if (!filteredVariantList[selectedVariantIdx]?.isAvailable)
+			setScrollPos(0);
+		if (selectedVariantId) previousSelectedDate.current = selectedDate;
+	}, [selectedDate, selectedVariantId]);
 
 	if (!selectedDate) {
 		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
@@ -336,34 +398,23 @@ const VariantCardList = ({
 		});
 	};
 
+	if (variantListContent?.length <= 1 && !showVariantCardForSingleVariant)
+		return <StyledWrapper>{variantListContent}</StyledWrapper>;
+
 	return (
 		<StyledWrapper>
-			<Conditional
-				if={
-					sortedVariantList?.length > 1 ||
-					showVariantCardForSingleVariant
-				}
-			>
-				<ScrollableCardList
-					columnGap={gap}
-					elementsToShow={3}
-					icon={<ChevronBordered />}
-					flatArrows
-					onScroll={trackCardsScroll}
-					scrollToPos={scrollToPos}
-					setScrollPos={setScrollPos}
-				>
-					{variantListContent}
-				</ScrollableCardList>
-			</Conditional>
-			<Conditional
-				if={
-					variantListContent?.length <= 1 &&
-					!showVariantCardForSingleVariant
-				}
+			<ScrollableCardList
+				columnGap={gap}
+				elementsToShow={3}
+				icon={<ChevronBordered />}
+				flatArrows
+				onScroll={trackCardsScroll}
+				scrollToPos={scrollToPos}
+				setScrollPos={setScrollPos}
+				currentSlide={currentSlide}
 			>
 				{variantListContent}
-			</Conditional>
+			</ScrollableCardList>
 		</StyledWrapper>
 	);
 };

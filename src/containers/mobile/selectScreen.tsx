@@ -119,9 +119,10 @@ const BookPageBanner = dynamic(
 		),
 );
 const FilterList = dynamic(() =>
-	import('Components/common/filterSelector/filterList').then(
-		module => module.FilterList,
-	),
+	import(
+		/* webpackChunkName: 'FilterList' */
+		'Components/common/filterSelector/filterList'
+	).then(module => module.FilterList),
 );
 const SlideUpPopup = dynamic(
 	() =>
@@ -796,7 +797,6 @@ class SelectScreen extends React.Component<
 						(Boolean(filterValue) || numberOfFilters === 1) &&
 						!showTicketSwipeSheet
 					}
-					filterSelected={filterValue}
 					showLoading={isPriceFetchInProgress}
 					onTourClick={async (
 						lang?: string | null,
@@ -1133,13 +1133,7 @@ class SelectScreen extends React.Component<
 					>
 						<LanguageVariantSwipeSheet
 							langSelected={filterValue}
-							dateChangeBanner={this.getDateChangeBanner({
-								addMargin: false,
-							})}
 							id={id ?? ''}
-							onClosestAvailableClick={
-								this.onClickClosestAvailableDate
-							}
 						/>
 					</SlideUpPopup>
 				</Conditional>

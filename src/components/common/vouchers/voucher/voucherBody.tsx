@@ -131,7 +131,6 @@ const VoucherBody = ({
 		meetingPointAddress,
 		meetingPointLongitude,
 		meetingPointLatitude,
-		tourProperties,
 		tourPropertiesV2,
 	} = tour || {};
 	const {
@@ -187,6 +186,21 @@ const VoucherBody = ({
 				return strings.VOUCHER.SCAN_TICKETS;
 		}
 	};
+	const guidedTourPropertyObj = tourPropertiesV2?.find(
+		property => property.type === 'LANGUAGE_CODE',
+	);
+	const {
+		value: filterPropertyValues = undefined,
+		type: filterType = strings.OPTION,
+	} =
+		!guidedTourPropertyObj &&
+		tourPropertiesV2 &&
+		tourPropertiesV2?.length > 0
+			? tourPropertiesV2[0].localisedContent
+			: {};
+	const guidedTourPropertyValues = guidedTourPropertyObj
+		? guidedTourPropertyObj.localisedContent.value
+		: undefined;
 
 	const showGeneralInstructions = useMemo(() => {
 		return (
@@ -300,11 +314,9 @@ const VoucherBody = ({
 					meetingPointAddress={meetingPointAddress}
 					meetingPointLongitude={meetingPointLongitude}
 					meetingPointLatitude={meetingPointLatitude}
-					guidedTourLanguageCode={
-						tourPropertiesV2?.LANGUAGE_CODE?.length
-							? tourPropertiesV2?.LANGUAGE_CODE
-							: tourProperties?.LANGUAGE_CODE
-					}
+					guidedTourLanguageCode={guidedTourPropertyValues}
+					filterValues={filterPropertyValues}
+					filterType={filterType}
 					inventoryType={tourInventoryType}
 					tourDuration={
 						tourDuration && isDurationFixed

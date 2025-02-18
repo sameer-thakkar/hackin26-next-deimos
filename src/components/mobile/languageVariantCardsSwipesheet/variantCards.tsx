@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
@@ -6,6 +6,7 @@ import Button from '@headout/aer/src/atoms/Button';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
 import Price from 'Components/common/price';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import type { VariantCardProps } from 'Components/mobile/languageVariantCardsSwipesheet/interface';
@@ -26,6 +27,7 @@ import {
 	hasSingleTimeSlot,
 	isSingleDateProduct,
 } from 'Utils/bookingFlowUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 import {
@@ -58,13 +60,13 @@ export const VariantCard = ({
 	closestAvailable,
 	isOpenDated,
 	tourId,
-	onClosestAvailableClick,
 	scheduleInventory,
 	tgid,
 	variantId,
 	langSelected,
 }: VariantCardProps) => {
 	const dispatch = useDispatch();
+	const variantCardRef = useRef<HTMLDivElement | null>(null);
 
 	const [isReadMoreOpen, toggleReadMore] = useState(false);
 
@@ -168,7 +170,17 @@ export const VariantCard = ({
 				eventName: 'Next Availability Clicked',
 				tourGroupId: tgid,
 			});
-			onClosestAvailableClick();
+			notify.show(
+				`${strings.VP_DATE_CHANGED} ${
+					selectedDate &&
+					getHumanReadableDate(
+						closestAvailableStrDate,
+						lang,
+						'MMMM Do',
+					)
+				}`,
+				'warning',
+			);
 			if (selectedDate !== closestAvailableStrDate) {
 				setClosestAvailableDate({
 					id: tgid,
@@ -176,7 +188,7 @@ export const VariantCard = ({
 				});
 			}
 		},
-		[tgid, onClosestAvailableClick, selectedDate, setClosestAvailableDate],
+		[tgid, selectedDate, setClosestAvailableDate],
 	);
 
 	useEffect(() => {
@@ -196,8 +208,17 @@ export const VariantCard = ({
 		}
 	}, [showClosestAvailable, closestAvailable, inventory]);
 
+	useEffect(() => {
+		if (!isSelected) return;
+		variantCardRef.current?.scrollIntoView({
+			block: 'center',
+			behavior: 'smooth',
+		});
+	}, []);
+
 	return (
 		<VariantCardWrapper
+			ref={variantCardRef}
 			isSelected={isSelected}
 			isUnavailable={!listingPrice || !isAvailable}
 			data-qa-marker='swipe-sheet-variant-card-wrapper'
@@ -283,7 +304,7 @@ export const VariantCard = ({
 						onClick={() => {
 							if (!closestAvailableStrDate) return;
 							handleNonAvailableTour(closestAvailableStrDate);
-							setTimeout(() => onTourSelect(), 1);
+							setTimeout(() => onTourSelect(), 0);
 						}}
 					>
 						<CalendarIcon

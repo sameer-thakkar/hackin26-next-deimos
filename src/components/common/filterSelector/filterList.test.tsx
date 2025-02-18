@@ -15,7 +15,6 @@ describe('desktop >> guidedTourLanguageList', () => {
 			filterSelected: 'EN',
 			showLoading: false,
 			toggleAutoScrollTimeEl: null,
-			datePickerRef: null,
 		};
 
 		const defaultState = initialStateForGuidedTour;
@@ -48,7 +47,18 @@ describe('desktop >> guidedTourLanguageList', () => {
 	});
 
 	it('should render the language list without preselected language', () => {
-		const { container } = setupTest({ props: { filterSelected: null } });
+		const { container } = setupTest({
+			state: {
+				...initialStateForGuidedTour,
+				bookings: {
+					'9179': {
+						...initialStateForGuidedTour.bookings['9179'],
+						filterValue: null,
+						isDefaultFilterValue: true,
+					},
+				},
+			},
+		});
 		const selectedItem = container.querySelector('.selected-item');
 		expect(selectedItem).toBeInTheDocument();
 		expect(selectedItem).toHaveTextContent('Choose language');
@@ -69,6 +79,6 @@ describe('desktop >> guidedTourLanguageList', () => {
 		});
 		const selectedItem = container.querySelector('.selected-item');
 		expect(selectedItem).toBeInTheDocument();
-		expect(selectedItem).toHaveTextContent('Choose language');
+		expect(selectedItem).toHaveTextContent('English');
 	});
 });

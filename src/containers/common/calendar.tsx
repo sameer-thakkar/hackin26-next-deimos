@@ -33,6 +33,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
 } from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
@@ -43,6 +44,8 @@ import {
 	getProduct,
 	getSelectedDate,
 } from 'Utils/stateUtils';
+
+import { setBookingFilterValue } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { CALENDAR_CONSTS } from 'Constants/constants';
@@ -129,6 +132,7 @@ const Calendar = ({
 	showOriginalPriceAsPrimary = false,
 	showRawCalendar = false,
 	skipTimeSlotAnimation = false,
+	onFilterChange,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -273,6 +277,9 @@ const Calendar = ({
 						true,
 					);
 				}
+
+				if (isFilterPropertiesFlow(product) && !isDesktop)
+					onFilterChange?.({ id, filterValue: null });
 			}
 			if (!showTimeSlots) closeCalendar({ isDelayed: !isSeatmap });
 		}
@@ -735,6 +742,7 @@ const mapDispatchToProps = {
 	changeBookingDate: setBookingDate,
 	onTourChange: setBookingTourId,
 	onVariantChange: setBookingVariantId,
+	onFilterChange: setBookingFilterValue,
 };
 
 export default withRouter(

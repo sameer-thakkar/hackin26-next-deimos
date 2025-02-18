@@ -98,7 +98,15 @@ const mockBookingDetails = {
 		meetingPointLongitude: '123.456',
 		meetingPointLatitude: '78.910',
 		tourProperties: { LANGUAGE_CODE: ['EN'] },
-		tourPropertiesV2: { LANGUAGE_CODE: ['EN'] },
+		tourPropertiesV2: [
+			{
+				type: 'LANGUAGE_CODE',
+				localisedContent: {
+					type: 'Language',
+					value: ['English'],
+				},
+			},
+		],
 	},
 	tourDuration: 120,
 	tourStartTime: '10:00',

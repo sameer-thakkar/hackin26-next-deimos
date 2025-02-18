@@ -107,12 +107,9 @@ export type VariantCardProps = {
 	hasOtherPrices: boolean;
 	isAvailable: boolean;
 	isOpenDated: boolean;
-	onClosestAvailableClick: (val?: any) => void;
 };
 
 export type LanguageVariantSwipeSheetProps = {
 	langSelected: string;
 	id: string;
-	onClosestAvailableClick: (val?: any) => void;
-	dateChangeBanner?: React.ReactNode | null;
 };

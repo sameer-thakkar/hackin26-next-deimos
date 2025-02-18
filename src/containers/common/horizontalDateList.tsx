@@ -40,6 +40,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
 	isLttCollectionId,
 } from 'Utils/productUtils';
 import {
@@ -53,6 +54,7 @@ import {
 
 import {
 	setBookingDate,
+	setBookingFilterValue,
 	setBookingTourId,
 	setBookingVariantId,
 } from 'Actions/booking';
@@ -325,6 +327,13 @@ type HorizontalDateListProps = {
 	wrapperClassName?: string;
 	onDateClick?: any;
 	isSelectPageExperiment?: boolean;
+	isComparisonTable?: boolean;
+	onTourChange?: (args: any) => void;
+	onFilterChange?: (args: any) => void;
+	onVariantChange?: (args: any) => void;
+	isSeatMap?: boolean;
+	onSeatMapDateChange?: (date: string) => void;
+	isAltFlow?: boolean;
 };
 
 type HorizontalDateListState = any;
@@ -464,17 +473,11 @@ class HorizontalDateList extends PureComponent<
 			id,
 			inventoryData,
 			onDateChange,
-			// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
 			isComparisonTable,
-			// @ts-expect-error TS(2339): Property 'onTourChange' does not exist on type 'Re... Remove this comment to see the full error message
 			onTourChange,
-			// @ts-expect-error TS(2339): Property 'onVariantChange' does not exist on type ... Remove this comment to see the full error message
 			onVariantChange,
-			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Reado... Remove this comment to see the full error message
 			isSeatMap,
-			// @ts-expect-error TS(2339): Property 'onSeatMapDateChange' does not exist on t... Remove this comment to see the full error message
 			onSeatMapDateChange,
-			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
 			isAltFlow,
 			booking,
 			pricing,
@@ -483,6 +486,7 @@ class HorizontalDateList extends PureComponent<
 			trackDateChangeFunc,
 			closeDateChangedBanner,
 			onDateClick,
+			onFilterChange,
 		} = this.props;
 
 		const { inventoryMap } = inventoryData;
@@ -538,8 +542,10 @@ class HorizontalDateList extends PureComponent<
 			!isAltFlow &&
 			!booking?.isExperimentalFlow
 		) {
-			onTourChange({ id, defaultSelection: true });
-			onVariantChange({ id, defaultSelection: true });
+			if (isFilterPropertiesFlow(product) && !PlatformUtils.isDesktop())
+				onFilterChange?.({ id, filterValue: null });
+			onTourChange?.({ id, defaultSelection: true });
+			onVariantChange?.({ id, defaultSelection: true });
 		}
 	};
 
@@ -709,7 +715,6 @@ class HorizontalDateList extends PureComponent<
 	}
 
 	getDatesToDisplay = ({ toStartDate }: any) => {
-		// @ts-expect-error TS(2339): Property 'isComparisonTable' does not exist on typ... Remove this comment to see the full error message
 		const { isComparisonTable, inventoryData, isNarrow, selectedDate } =
 			this.props;
 		let firstDateInView: any;
@@ -804,9 +809,7 @@ class HorizontalDateList extends PureComponent<
 			onClose,
 			afterDateChange,
 			hidePrice,
-			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Reado... Remove this comment to see the full error message
 			isSeatMap,
-			// @ts-expect-error TS(2339): Property 'isAltFlow' does not exist on type 'Reado... Remove this comment to see the full error message
 			isAltFlow,
 			showTimeSlotsInCalendar,
 			routeToBookingFlow,
@@ -881,6 +884,7 @@ const mapDispatchToProps = {
 	onDateChange: setBookingDate,
 	onTourChange: setBookingTourId,
 	onVariantChange: setBookingVariantId,
+	onFilterChange: setBookingFilterValue,
 };
 
 const DateList = connect(

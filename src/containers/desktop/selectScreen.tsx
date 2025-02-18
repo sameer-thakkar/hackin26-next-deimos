@@ -21,11 +21,11 @@ import DateListWrapper from 'Components/common/dateListWrapper';
 import { FilterSelectorWrapper } from 'Components/common/filterSelector/selectorWrapper';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { notify } from 'Components/common/notify';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
-import { CloseMin, InfoIcon, PointFinger } from 'Assets/svg/selectScreen';
+import { PointFinger } from 'Assets/svg/selectScreen';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
@@ -320,6 +320,7 @@ const SelectScreen = ({
 		filterValue,
 	} = booking;
 	const { couponCode } = router.query;
+	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
 	const [showDateChangedBanner, toggleDateChangedBanner] = useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
@@ -627,6 +628,7 @@ const SelectScreen = ({
 	}, [selectedDate, pricing]);
 
 	useEffect(() => {
+		if (selectedVariantId) return;
 		toggleAutoScrollTimeEl(false);
 	}, [selectedDate]);
 
@@ -646,7 +648,6 @@ const SelectScreen = ({
 			<FilterSelectorWrapper
 				id={id}
 				onClosestAvailableClick={onClosestAvailableClick}
-				filterSelected={filterValue ?? null}
 				showLoading={isPriceFetchInProgress}
 				toggleAutoScrollTimeEl={toggleAutoScrollTimeEl}
 				datePickerRef={datePickerRef}
@@ -964,13 +965,18 @@ const SelectScreen = ({
 		});
 	};
 
-	const onClosestAvailableClick = () => {
-		toggleDateChangedBanner(true);
-		toggleAutoScrollTimeEl(false);
-	};
-
-	const closeDateChangedBanner = () => {
-		toggleDateChangedBanner(false);
+	const onClosestAvailableClick = (props?: {
+		dateSelected?: string;
+		prevDate?: string;
+	}) => {
+		const { dateSelected } = props ?? {};
+		notify.show(
+			`${strings.VP_DATE_CHANGED} ${dayjs(
+				dateSelected ?? selectedDate,
+			).format('MMMM Do')}`,
+			'warning',
+		);
+		toggleAutoScrollTimeEl(true);
 	};
 
 	const bookPageInstructions = getBookPageInstructions(product);
@@ -1053,7 +1059,6 @@ const SelectScreen = ({
 							id={id}
 							calendarOpenByDefault={isLtt && !selectedDate}
 							isLtt={isLtt}
-							closeDateChangedBanner={closeDateChangedBanner}
 						/>
 						<Conditional
 							if={
@@ -1073,21 +1078,6 @@ const SelectScreen = ({
 					}
 				>
 					<Section id='variant_selection_section'>
-						<Conditional if={showDateChangedBanner}>
-							<InfoBanner>
-								<InfoIcon />
-								<LSpan className='block'>
-									{strings.VP_DATE_CHANGED}{' '}
-									<b>
-										{dayjs(selectedDate).format('MMMM Do')}
-									</b>
-								</LSpan>
-								<CloseMin
-									className={'close-icon'}
-									onClick={closeDateChangedBanner}
-								/>
-							</InfoBanner>
-						</Conditional>
 						<Section>{getFilters()}</Section>
 						{getHorizontalVariantCards()}
 					</Section>
@@ -1119,6 +1109,7 @@ const SelectScreen = ({
 					<Section>
 						<TimeListWrapper
 							id={id}
+							filterType={filterType}
 							tourId={selectedTourId}
 							isMultiVariantSingleAvailability={
 								isMultiVariantSingleAvailability

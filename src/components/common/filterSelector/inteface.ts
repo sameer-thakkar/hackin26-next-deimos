@@ -6,7 +6,6 @@ export type commonProps = {
 	onTourClick?: (lang: string | null, isDefaultSelection?: boolean) => void;
 	onDefaultTourNotAvailable?: () => void;
 	selectByDefault?: boolean;
-	filterSelected: string | null;
 	setSelectedFilter?: (lang: string | null) => void;
 	showLoading?: boolean;
 	clearBookingObjectOnLangChange?: boolean;

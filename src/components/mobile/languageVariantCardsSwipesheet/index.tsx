@@ -16,8 +16,6 @@ import { MWEB_DRAWER_TYPES } from 'Constants/constants';
 export const LanguageVariantSwipeSheet = ({
 	langSelected,
 	id,
-	onClosestAvailableClick,
-	dateChangeBanner,
 }: LanguageVariantSwipeSheetProps) => {
 	const { pricing, product } = useSelector(state => ({
 		pricing: getPricing(state, id),
@@ -41,7 +39,6 @@ export const LanguageVariantSwipeSheet = ({
 
 	return (
 		<VariantListWrapper data-qa-marker='variant-card-swipe-sheet'>
-			{dateChangeBanner}
 			{sortedVariantList.map((tour: any) => {
 				return (
 					<VariantCard
@@ -49,7 +46,6 @@ export const LanguageVariantSwipeSheet = ({
 						currency={currency}
 						tgid={Number(id)}
 						isOpenDated={isOpenDated}
-						onClosestAvailableClick={onClosestAvailableClick}
 						langSelected={langSelected}
 						{...tour}
 					/>

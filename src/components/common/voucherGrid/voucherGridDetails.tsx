@@ -40,23 +40,21 @@ export default function VoucherGridDetails({
 	isOpenDated,
 	guidedTourLanguageCode,
 	inventoryType,
+	filterValues,
+	filterType,
 	hasStructuredRedemptionInstruction,
 }: Readonly<TVoucherGridDetailProps>) {
 	let guidedTourLanguage;
+	let filters;
 
 	if (guidedTourLanguageCode) {
-		if (typeof guidedTourLanguage === 'string') {
-			guidedTourLanguage =
-				strings.GUIDED_TOUR_LANGUAGES[guidedTourLanguageCode as string];
-		} else {
-			guidedTourLanguage =
-				(guidedTourLanguageCode as string[])
-					?.map(
-						(lang: string) => strings.GUIDED_TOUR_LANGUAGES?.[lang],
-					)
-					.filter(Boolean)
-					.join(', ') ?? '';
-		}
+		guidedTourLanguage =
+			guidedTourLanguageCode?.map((lang: string) => lang).join(', ') ??
+			'';
+	}
+	if (!guidedTourLanguage && filterValues && filterValues.length > 0) {
+		filters =
+			filterValues?.map((filter: string) => filter).join(', ') ?? '';
 	}
 
 	const startTimeHeading = (inventoryType: InventoryType) => {
@@ -192,6 +190,20 @@ export default function VoucherGridDetails({
 					<VoucherGridCellValue data-testid='qaid-tour-language'>
 						{guidedTourLanguage}
 					</VoucherGridCellValue>
+				</SpanTwoResponsiveContainerFixedRowThree>
+			</Conditional>
+
+			<Conditional if={filters && (!tourDuration || !tourEndTime)}>
+				<SpanTwoResponsiveContainerFixedRowThree>
+					<VoucherGridCellLabel testId='qaid-language-heading'>
+						{filterType}
+					</VoucherGridCellLabel>
+					<p
+						className='voucher-grid-paragraph'
+						data-testid='qaid-tour-language'
+					>
+						{filters}
+					</p>
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 

@@ -207,6 +207,8 @@ const VariantCard = ({
 	isPriceFetchInProgress,
 	isSingleTime,
 	filterType,
+	isDesktop,
+	toggleLoading,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
@@ -217,13 +219,15 @@ const VariantCard = ({
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
 	const [isVisibilityTracked, setTrackVisibility] = useState(false);
 
-	const isOnScreen = useOnScreen({ ref: tourItemRef });
+	const isOnScreen = useOnScreen({
+		ref: tourItemRef,
+		disconnectAfterOneIntersection: true,
+	});
 
 	const {
 		showDateLevelLikelyToSellOutBooster,
 		toursWithTopLevelLikelyToSellOut,
 		toursWithTopLevelXTicketsLeft,
-		currentTimeslotHasLikelyToSellOutBooster,
 		currentTimeslotTicketsRemaining: {
 			shouldShowTicketsRemainingBooster,
 			remaining,
@@ -303,20 +307,40 @@ const VariantCard = ({
 		}
 	}, [isOnScreen]);
 
+	useEffect(() => {
+		const windowWidth =
+			document.querySelector('body')?.getBoundingClientRect().width ?? 0;
+		const { x: xPosition, width: cardWidth } =
+			tourItemRef.current?.getBoundingClientRect() ?? { x: 0, width: 0 };
+		const shouldScroll =
+			xPosition < 24 || windowWidth - 24 < xPosition + cardWidth;
+		if (!isDesktop && isSelected && shouldScroll) {
+			tourItemRef.current?.scrollIntoView({
+				inline: 'center',
+				behavior: 'instant',
+			});
+		}
+	}, [selectedDate]);
+
 	const onTourSelect = () => {
 		if (isAvailable) {
 			const { startDate, startTime } = scheduleInventory;
 			if (isSelected) {
-				onVariantCardClick(null, null, startDate, null, null, true);
+				onVariantCardClick({
+					tourId: null,
+					variantId: null,
+					selectedDateFromCard: startDate,
+					selectedTimeFromCard: null,
+					shallow: true,
+				});
 			} else {
-				onVariantCardClick(
-					Number(tourId),
-					variantId,
-					startDate,
-					startTime,
-					null,
-					true,
-				);
+				onVariantCardClick({
+					tourId: Number(tourId),
+					variantId: variantId,
+					selectedDateFromCard: startDate,
+					selectedTimeFromCard: startTime,
+					shallow: true,
+				});
 				if (toggleAutoScrollTimeEl) toggleAutoScrollTimeEl(true);
 			}
 
@@ -387,7 +411,7 @@ const VariantCard = ({
 			behavior: 'smooth',
 		});
 
-	const handleNonAvailableTour = () => {
+	const handleNonAvailableTour = async () => {
 		const { closestAvailableStrDate } = closestAvailable;
 		trackEvent({
 			eventName: 'Next Availability Clicked',
@@ -400,16 +424,24 @@ const VariantCard = ({
 		});
 
 		if (selectedDate !== closestAvailableStrDate) {
-			if (toggleAutoScrollTimeEl) toggleAutoScrollTimeEl(false);
 			setClosestAvailableDate({ id, date: closestAvailableStrDate });
-			onVariantCardClick(
-				null,
-				null,
-				closestAvailableStrDate,
-				null,
-				null,
-				true,
-			);
+		}
+
+		if (!isDesktop) {
+			toggleLoading(true);
+			await new Promise(resolve => setTimeout(resolve, 2000));
+			toggleLoading(false);
+		}
+
+		if (selectedDate !== closestAvailableStrDate) {
+			onVariantCardClick({
+				tourId: tourId,
+				variantId: variantId,
+				selectedDateFromCard: closestAvailableStrDate,
+				selectedTimeFromCard: null,
+				shallow: true,
+				isNextAvailableDateClicked: true,
+			});
 		}
 		if (!preventScroll) scrollToTop();
 	};

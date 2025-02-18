@@ -16,29 +16,30 @@ export const SelectorWrapper = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
 	}
 `;
-export const dropdownTriggerStyles = css({
-	fontFamily: 'font.family.hd',
-	fontWeight: 'font.weight.500',
-	fontSize: 'font.size.15',
-	lineHeight: 'lh.20',
-	letterSpacing: 'ls.6',
-	width: '25rem',
-	height: '3.25rem',
-	padding: '0.875rem 1rem',
-	border: `0.0625rem solid`,
-	borderColor: 'core.grey.300',
-	borderRadius: 'radius.8',
-	display: 'flex',
-	marginRight: '-0.0625rem',
-	alignItems: 'center',
-	justifyContent: 'space-between',
-	cursor: 'pointer',
-	position: 'relative',
+export const dropdownTriggerStyles = (isError?: boolean) =>
+	css({
+		fontFamily: 'font.family.hd',
+		fontWeight: 'font.weight.500',
+		fontSize: 'font.size.15',
+		lineHeight: 'lh.20',
+		letterSpacing: 'ls.6',
+		width: '25rem',
+		height: '3.25rem',
+		padding: '0.875rem 1rem',
+		border: `0.0625rem solid`,
+		borderColor: isError ? 'core.warningred.400' : 'core.grey.300',
+		borderRadius: 'radius.8',
+		display: 'flex',
+		marginRight: '-0.0625rem',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		cursor: 'pointer',
+		position: 'relative',
 
-	_hover: {
-		boxShadow: '0 0.1875rem 0.25rem #f3f3f3',
-	},
-});
+		_hover: {
+			boxShadow: '0 0.1875rem 0.25rem #f3f3f3',
+		},
+	});
 
 export const FilterSelectorList = styled.div`
 	width: 100%;

@@ -2636,13 +2636,13 @@ export const getPropertyToursFiltered = ({
 	filterType: string;
 }) => {
 	return variantsList.filter((variant: any) => {
-		const languageList = variant?.tour?.additionalPropertiesV2
+		const filterList = variant?.tour?.additionalPropertiesV2
 			?.filter((item: any) => item.type === filterType)
 			.map((item: any) => item.value);
 
-		if (!languageList?.length || filterSelected === undefined) return true;
+		if (!filterList?.length || filterSelected === undefined) return true;
 
-		return languageList.includes(filterSelected);
+		return filterList.includes(filterSelected);
 	});
 };
 

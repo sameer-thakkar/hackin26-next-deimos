@@ -145,7 +145,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 				clearTimeout(timeoutRef.current);
 			}
 		};
-	}, []);
+	}, [selectedTourId]);
 
 	useEffect(() => {
 		const timeSlots = getTimeSlots();
