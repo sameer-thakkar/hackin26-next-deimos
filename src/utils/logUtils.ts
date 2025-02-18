@@ -34,7 +34,7 @@ export const error = (...err) => {
 		(isServer() && !isDevelopmentEnvironment()) ||
 		isProductionEnvironment()
 	) {
-		// TODO: log the error in sentry
+		//
 	} else {
 		console.error(...err); // eslint-disable-line no-console
 	}

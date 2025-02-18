@@ -4,7 +4,6 @@
 import withImages from 'next-images';
 import moduleTranspiler from 'next-transpile-modules';
 import bundleAnalyser from '@next/bundle-analyzer';
-import { withSentryConfig } from '@sentry/nextjs';
 
 import {
 	apiRewrites,
@@ -132,15 +131,13 @@ const nextConfig = {
 			use: ['url-loader'],
 		});
 
-
 		// react-native-web
 		config.resolve.alias = {
 			...(config.resolve.alias || {}),
 			// Transform all direct `react-native` imports to `react-native-web`
 			'react-native$': 'react-native-web',
 			'react-native-svg': 'svgs',
-			'react-native-linear-gradient':
-				'react-native-web-linear-gradient',
+			'react-native-linear-gradient': 'react-native-web-linear-gradient',
 		};
 
 		config.resolve.extensions = [
@@ -157,9 +154,7 @@ const nextConfig = {
 		 */
 		config.snapshot = {
 			...(config.snapshot ?? {}),
-			managedPaths: [
-				/^(.+?[\\/]node_modules[\\/])(?!@headout)/,
-			],
+			managedPaths: [/^(.+?[\\/]node_modules[\\/])(?!@headout)/],
 		};
 
 		// Replace the '**/node_modules/**' with a regex that excludes node_modules except @headout
@@ -174,34 +169,17 @@ const nextConfig = {
 
 		config.plugins.push(
 			new options.webpack.DefinePlugin({
-				__SENTRY_DEBUG__: false,
 				__RRWEB_EXCLUDE_IFRAME__: true,
 				__RRWEB_EXCLUDE_SHADOW_DOM__: true,
-				__SENTRY_EXCLUDE_REPLAY_WORKER__: true,
 			}),
 		);
 
 		return config;
 	},
-}
-
-const moduleExports = withTM(
-	withBundleAnalyzer(
-		withNextPwa(
-			withImages(nextConfig),
-		),
-	),
-);
-
-const SentryWebpackPluginOptions = {
-	include: '.',
-	ignore: ['node_modules', 'next.config.js'],
-	configFile: 'sentry.properties',
-	// For all available options, see:
-	// https://github.com/getsentry/sentry-webpack-plugin#options.
 };
 
-export default process.env.NEXT_PUBLIC_NODE_ENV === 'development' ||
-	process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand'
-	? moduleExports
-	: withSentryConfig(moduleExports, SentryWebpackPluginOptions);
+const moduleExports = withTM(
+	withBundleAnalyzer(withNextPwa(withImages(nextConfig))),
+);
+
+export default moduleExports;

@@ -1,6 +1,5 @@
 import type { Dispatch } from 'react';
 import AdyenCheckout from '@adyen/adyen-web';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
 
@@ -25,6 +24,7 @@ import {
 	ADYEN,
 	APPLE_PAY,
 	customEvents,
+	ERROR_LOG_TAGS,
 	GOOGLE_PAY,
 	HEADOUT_DOMAIN,
 	LOG_CATEGORIES,
@@ -33,7 +33,6 @@ import {
 	PAYMENT_METHOD_ICONS,
 	PAYPAL_SDK,
 	QUERY_PARAM,
-	SENTRY_TAGS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -341,7 +340,7 @@ export const getGooglePaySupportType = async (
 			exception: error,
 			hint: {
 				tags: {
-					exceptionLabel: SENTRY_TAGS.GOOGLE_PAY_API_FAILED,
+					exceptionLabel: ERROR_LOG_TAGS.GOOGLE_PAY_API_FAILED,
 				},
 			},
 			title: 'google pay api failed',
@@ -525,8 +524,9 @@ export const handleBookingErrorState = async ({
 			await fetch(failItineraryEndpoint, requestData);
 		}
 	} catch (e) {
-		sendLogToSentry('Fail-Itinerary-API-exception', {
-			extra: {
+		sendException({
+			title: 'Fail-Itinerary-API-exception',
+			metaData: {
 				error: e,
 				id: bookingRequest.id,
 			},

@@ -1,5 +1,3 @@
-import { captureException } from '@sentry/nextjs';
-
 import { sendServerLog } from 'Server/logger';
 
 import { trackEvent } from 'Utils/analytics';
@@ -174,9 +172,6 @@ export const sendException = (uncaughtException: any) => {
 		if (hint?.tags?.exceptionLabel) return hint.tags.exceptionLabel;
 		return uncaughtException?.message || JSON.stringify(uncaughtException);
 	};
-
-	// send exception to sentry
-	hint ? captureException(exception, hint) : captureException(exception);
 
 	// send exception to mixpanel
 	trackEvent({

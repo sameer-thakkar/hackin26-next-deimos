@@ -54,7 +54,6 @@ import {
 	isServer as isServerfromEnvUtils,
 } from 'Utils/envUtils';
 import { waitForEventWithTimeout } from 'Utils/eventUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	checkTimerBannerStrip,
 	getHeightForContainerInPixels,
@@ -384,10 +383,6 @@ class AppElements extends App<Props> {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 			setCoralogixClientContext({ hsid: cookieHSID });
 			this.onHSIDReady({ hsid: cookieHSID });
-			// experiments getting resolved on server so tagging them here for sentry
-			(experiments || []).forEach((experiment: string) => {
-				getABTestingVariantBySandboxId(experiment, cookieHSID, true);
-			});
 		}
 
 		if (experimentOverride && typeof experimentOverride === 'string') {

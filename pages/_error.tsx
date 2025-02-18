@@ -15,10 +15,10 @@ import { fetchCities } from 'Thunks/city';
 import { changePage } from 'Actions/page';
 
 import {
+	ERROR_LOG_TAGS,
 	LOG_CATEGORIES,
 	LOG_LEVELS,
 	PAGE_TYPE,
-	SENTRY_TAGS,
 	UNKNOWN_ERROR,
 } from 'Constants/constants';
 
@@ -33,7 +33,7 @@ const ErrorPage = (props: any) => {
 				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
 				hint: {
 					tags: {
-						exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+						exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
 					},
 				},
 				title: 'ERROR_PAGE_VIEWED',
@@ -73,7 +73,7 @@ ErrorPage.getInitialProps = async ({
 				exception: err?.stack ? err : new Error(UNKNOWN_ERROR),
 				hint: {
 					tags: {
-						exceptionLabel: SENTRY_TAGS.ERROR_PAGE_VIEWED,
+						exceptionLabel: ERROR_LOG_TAGS.ERROR_PAGE_VIEWED,
 					},
 				},
 				title: `[PAGE LOADING ERROR] [${res.statusCode}] - ${asPath}`,

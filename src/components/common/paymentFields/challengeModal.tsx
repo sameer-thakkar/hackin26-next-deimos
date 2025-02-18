@@ -4,7 +4,6 @@ import { useDispatch, useSelector } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 // eslint-disable-next-line import/no-unresolved
 import type UIElement from '@adyen/adyen-web/dist/types/components/UIElement';
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
@@ -13,6 +12,7 @@ import SlideUpPopup from 'Components/mobile/slideUpPopup';
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { trackEvent } from 'Utils/analytics';
+import { sendException } from 'Utils/coralogix/log';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getAdyenEnv, handleBookingErrorState } from 'Utils/paymentUtils';
@@ -127,8 +127,9 @@ export const ChallengeModal = ({
 
 		if (!hasErrorBeenHandled) {
 			if (err) {
-				sendLogToSentry('adyen-challenge-modal-exception', {
-					extra: {
+				sendException({
+					title: 'adyen-challenge-modal-exception',
+					metaData: {
 						id,
 						error: err,
 					},

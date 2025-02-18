@@ -758,7 +758,7 @@ export const EXPRESS_CHECKOUT_OPTIONS = [
 ] as const;
 export type TExpressCheckoutOptions = (typeof EXPRESS_CHECKOUT_OPTIONS)[number];
 
-export const SENTRY_TAGS = {
+export const ERROR_LOG_TAGS = {
 	ERROR_PAGE_VIEWED: 'ERROR_PAGE_VIEWED',
 	GOOGLE_PAY_API_FAILED: 'GOOGLE_PAY_API_FAILED',
 	FINGERPRINT_ERROR: 'FINGERPRINT_ERROR',

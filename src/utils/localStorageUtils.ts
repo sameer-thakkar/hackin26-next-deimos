@@ -1,4 +1,3 @@
-import { captureException as sendLogToSentry } from '@sentry/nextjs';
 import lscache from 'lscache';
 import { parseCookies, setCookie } from 'nookies';
 import * as store from 'store';
@@ -15,6 +14,7 @@ import {
 	TIME,
 } from 'Constants/constants';
 
+import { sendException } from './coralogix/log';
 import { getNakedDomain } from './urlUtils';
 
 export const isEnabled = () => {
@@ -41,7 +41,7 @@ export const write = (key: any, value: any) => {
 			store.set(key, value);
 		} catch (e) {
 			clear();
-			sendLogToSentry(new Error('Local Store overflowed and cleared'));
+			sendException(new Error('Local Store overflowed and cleared'));
 		}
 	}
 };
