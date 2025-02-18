@@ -597,6 +597,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	variantSection = createRef<HTMLDivElement>();
+	resetSectionNavigatorElementRef = createRef<HTMLDivElement>();
 
 	scrollToVariantSection = () => {
 		const { product, inventoryData } = this.props;
@@ -968,6 +969,7 @@ class ProductPageElements extends ProductPageBase {
 							stickySectionNavigatorEventConfig
 						}
 						onTabSelection={this.handleSectionNavigatorTabSelection}
+						resetElementRef={this.resetSectionNavigatorElementRef}
 					/>
 				</Conditional>
 				<ProductPageWrapper
@@ -1494,6 +1496,7 @@ class ProductPageElements extends ProductPageBase {
 						</SideBarWrapper>
 					</MainContent>
 
+					<div ref={this.resetSectionNavigatorElementRef} />
 					<Conditional if={similarProductIds?.length}>
 						<FeedSectionContainer>
 							<SimilarProductList

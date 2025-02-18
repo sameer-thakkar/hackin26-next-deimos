@@ -7,6 +7,7 @@ export type SectionNavigatorProps = {
 		additionalProperties?: object;
 	};
 	onTabSelection?: (activeTab: string) => void;
+	resetElementRef?: React.RefObject<HTMLDivElement>;
 };
 
 export type SectionNavigatorItem = {

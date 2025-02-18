@@ -10,7 +10,6 @@ import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import type { CarouselRefActions } from 'Components/common/lateralCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import TopAttractionCarousel from 'Components/desktop/topAttractionCarousel';
 import ViewAllLink from 'Components/desktop/viewAllLink';

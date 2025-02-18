@@ -1179,7 +1179,12 @@ export const getBreadcrumbsForProductPage = ({
 
 	if (primaryCategory && showCategory) {
 		if (primaryCategory?.displayName === TICKETS_CATEGORY) {
-			linkTexts = linkTexts.concat([strings.PLACES_TO_VISIT.NAME]);
+			linkTexts = linkTexts.concat([
+				strings.formatString(
+					strings.PLACES_TO_VISIT.TITLE,
+					cityDisplayName,
+				) as string,
+			]);
 			linkTitles = linkTitles.concat([
 				strings.formatString(
 					strings.PLACES_TO_VISIT.TITLE,
@@ -1207,31 +1212,38 @@ export const getBreadcrumbsForProductPage = ({
 
 	if (collectionsFromRoot.length > 0) {
 		linkTexts = linkTexts.concat(
-			collectionsFromRoot.map(
-				(collection: any) => collection?.displayName,
-			),
+			collectionsFromRoot
+				.map((collection: any) => collection?.displayName)
+				.filter((item: string) => item),
 		);
 		linkTitles = linkTitles.concat(
-			collectionsFromRoot.map(
-				(collection: any) => collection?.displayName,
-			),
+			collectionsFromRoot
+				.map((collection: any) => collection?.displayName)
+				.filter((item: string) => item),
 		);
 		linkUrls = linkUrls.concat(
-			collectionsFromRoot.map((collection: any) => {
-				if (!collection.active) return '';
+			collectionsFromRoot
+				.map((collection: any) => {
+					if (!collection.active) return '';
 
-				const collectionLinkUrl = linkUrl(collection);
-				const isSecondaryCity = collection?.cityCode !== cityCode;
+					const collectionLinkUrl = linkUrl(collection);
+					const isSecondaryCity = collection?.cityCode !== cityCode;
 
-				if (isSecondaryCity) {
-					const linkUrlWithSecondaryCity = new URL(collectionLinkUrl);
-					linkUrlWithSecondaryCity.searchParams.set('city', cityCode);
+					if (isSecondaryCity) {
+						const linkUrlWithSecondaryCity = new URL(
+							collectionLinkUrl,
+						);
+						linkUrlWithSecondaryCity.searchParams.set(
+							'city',
+							cityCode,
+						);
 
-					return linkUrlWithSecondaryCity.toString();
-				}
+						return linkUrlWithSecondaryCity.toString();
+					}
 
-				return collectionLinkUrl;
-			}),
+					return collectionLinkUrl;
+				})
+				.filter((item: string) => item),
 		);
 		linkTypes = linkTypes.concat(
 			collectionsFromRoot.map(() => 'Collection Page'),

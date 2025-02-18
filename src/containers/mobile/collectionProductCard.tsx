@@ -173,7 +173,7 @@ const CollectionProductCardComponent = (props: Props) => {
 		if (isDesktop) {
 			window.open(clickUrl, '_blank');
 		} else {
-			router.push(clickUrl);
+			router.push(`/tour/${productId}`, clickUrl);
 		}
 	};
 

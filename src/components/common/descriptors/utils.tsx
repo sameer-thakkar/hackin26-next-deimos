@@ -82,3 +82,26 @@ export const getOperatingHoursDescriptorData = (
 			};
 	}
 };
+
+export const getCancellationDescriptorSubtext = (cancellationPolicy: {
+	cancellableUpTo: number;
+}) => {
+	const { cancellableUpTo } = cancellationPolicy;
+	let subtext = '';
+
+	switch (true) {
+		case cancellableUpTo >= 4320:
+			subtext =
+				strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_DAYS;
+			break;
+		case cancellableUpTo === 0:
+			subtext = strings.FREE_CANCELLATION_BANNER.CANCELLATION_ANYTIME;
+			break;
+		default:
+			subtext =
+				strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS;
+			break;
+	}
+
+	return subtext;
+};

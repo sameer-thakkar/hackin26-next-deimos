@@ -32,8 +32,10 @@ const SectionNavigator = ({
 	isVisible,
 	sectionTabEventConfig,
 	onTabSelection,
+	resetElementRef,
 }: SectionNavigatorProps) => {
 	const observerRef = useRef<IntersectionObserver>();
+	const resetElementObserverRef = useRef<IntersectionObserver>();
 	const [activeTab, setActiveTab] = useState<string | null>(null);
 	const [activeTabMarkerMeta, setActiveTabMarkerMeta] =
 		useState<SectionActiveHighlightMeta>({ left: '0px', width: '0px' });
@@ -63,6 +65,31 @@ const SectionNavigator = ({
 		},
 		[activeTab, sections],
 	);
+
+	const handleResetElementIntersection: IntersectionObserverCallback =
+		useCallback(entries => {
+			if (entries[0].isIntersecting) {
+				setActiveTab(null);
+				setActiveTabMarkerMeta({ ...activeTabMarkerMeta, left: '0px' });
+			}
+		}, []);
+
+	const registerResetElementObserver = useCallback(() => {
+		const observerOptions = {
+			root: null,
+			rootMargin: '0px',
+			threshold: 0,
+		};
+
+		resetElementObserverRef.current = new IntersectionObserver(
+			handleResetElementIntersection,
+			observerOptions,
+		);
+
+		if (resetElementRef?.current) {
+			resetElementObserverRef.current?.observe(resetElementRef.current);
+		}
+	}, [resetElementRef]);
 
 	const registerIntersectionObserver = useCallback(() => {
 		const observerOptions = {
@@ -185,6 +212,16 @@ const SectionNavigator = ({
 			window.removeEventListener('scroll', handleScroll);
 		};
 	}, []);
+
+	useEffect(() => {
+		if (resetElementRef?.current) {
+			registerResetElementObserver();
+		}
+
+		return () => {
+			resetElementObserverRef.current?.disconnect();
+		};
+	}, [registerResetElementObserver, resetElementRef]);
 
 	return (
 		<SectionNavigatorWrapper

@@ -2427,10 +2427,10 @@
   dependencies:
     "@headout/pixie" "1.5.2"
 
-"@headout/espeon@1.13.3":
-  version "1.13.3"
-  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.13.3/f511264e5e894d3dcc7b8a62fceae5ccc642cd58#f511264e5e894d3dcc7b8a62fceae5ccc642cd58"
-  integrity sha512-p3L6vzi6xQIiDpFNUe6XWvHCtIeoPOZ2MZAab+r7ZJcxlTiAnAvfwGokrH2j6APFnBbTrbwstbG18fA10FktiA==
+"@headout/espeon@1.13.4":
+  version "1.13.4"
+  resolved "https://npm.pkg.github.com/download/@headout/espeon/1.13.4/917aa90c2ba9902bf49c20c8f6313fe9ad0c84f1#917aa90c2ba9902bf49c20c8f6313fe9ad0c84f1"
+  integrity sha512-SBryp39kG/zoaeuiQJDugiBb8KVy8Jae+ZSwpiRdnie9dzie3iQeMCFnLAaI8t/X9aarWtp8NcOaTbvOIx9j2Q==
   dependencies:
     "@googlemaps/js-api-loader" "^1.16.8"
     "@googlemaps/polyline-codec" "^1.0.28"

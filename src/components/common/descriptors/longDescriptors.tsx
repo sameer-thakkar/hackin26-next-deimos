@@ -66,7 +66,10 @@ import colors from 'Static/typography/colors';
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
 
-import { getOperatingHoursDescriptorData } from './utils';
+import {
+	getCancellationDescriptorSubtext,
+	getOperatingHoursDescriptorData,
+} from './utils';
 
 const SingleOhTableMweb = dynamic(
 	() => import('Components/common/descriptors/singleOhTableMweb'),
@@ -185,9 +188,7 @@ const LongDescriptors = ({
 	};
 
 	const cancellationText =
-		cancellationPolicy?.cancellableUpTo >= 4320
-			? strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_DAYS
-			: strings.FREE_CANCELLATION_BANNER.CANCELLATION_BEFORE_X_HOURS;
+		getCancellationDescriptorSubtext(cancellationPolicy);
 
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FLEXIBLE_CANCELLATION: {

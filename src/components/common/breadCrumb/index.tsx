@@ -139,6 +139,7 @@ const BreadCrumb = ({
 
 					return (
 						<InnerTextOrLink
+							key={`${index}-${text}`}
 							index={index}
 							onBreadcrumbClick={onBreadcrumbClick}
 							text={text}
@@ -159,7 +160,6 @@ const BreadCrumb = ({
 					>
 						<StyledBreadCrumbText
 							className='breadcrumb-ellipsis'
-							title='More crumbs'
 							ref={ellipsisRef}
 						>
 							...
