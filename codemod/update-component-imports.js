@@ -1,4 +1,4 @@
-// usage: yarn jscodeshift src --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/update-component-imports.js
+// usage: pnpm jscodeshift src --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/update-component-imports.js
 
 module.exports = function (file, api) {
 	const j = api.jscodeshift;

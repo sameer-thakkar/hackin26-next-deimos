@@ -13,33 +13,42 @@ on:
 jobs:
     sonarcloud:
         name: SonarCloud
-        runs-on: ubuntu-latest
+        runs-on: ubuntu-latest-4-cores
         steps:
-            - uses: actions/checkout@v3
+            - uses: actions/checkout@v4
               with:
                   persist-credentials: false
                   fetch-depth: 0
-            - name: setup node
-              uses: actions/setup-node@v3
+
+            - name: Setup node
+              uses: actions/setup-node@v4
               with:
                   node-version: '20.17.0'
 
-            - name: Cache node modules
-              id: cache-node-modules
-              uses: actions/cache@v4
+            - name: Setup npm config
+              run: |
+                  echo "registry=https://registry.yarnpkg.com/" > .npmrc
+                  echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
+                  echo "//npm.pkg.github.com/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
+                  echo "always-auth=true" >> .npmrc
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
               with:
-                  path: node_modules
-                  key: ${{ runner.os }}-node-${{ hashFiles('yarn.lock') }}
+                  version: 10.2.0
+
+            - name: Node-linker hoist
+              run: pnpm addLinkerHoist
 
             - name: Install Dependencies
               run: |
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
                   echo 'Installing All Dependencies'
-                  yarn --frozen-lockfile
-              if: steps.cache-node-modules.outputs.cache-hit != 'true'
+                  pnpm install --frozen-lockfile
 
             - name: Run test suites
-              run: yarn test
+              run: pnpm test
             - name: SonarCloud Scan
               uses: SonarSource/sonarcloud-github-action@master
               env:

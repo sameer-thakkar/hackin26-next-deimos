@@ -1,4 +1,4 @@
-// usage: yarn jscodeshift src --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/eslint-statement-imports.js
+// usage: pnpm jscodeshift src --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/eslint-statement-imports.js
 
 module.exports = function (file, api) {
 	const j = api.jscodeshift;

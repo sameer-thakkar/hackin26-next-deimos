@@ -1,7 +1,7 @@
 import { defineGlobalStyles, defineKeyframes } from '@pandacss/dev';
 import { loadingDotsAnimation, scaleIn, scaleOut } from 'styles/animations';
 
-import { heartKeyframes } from 'Components/common/valentinesAnimation/styles';
+import { float } from 'Components/common/valentinesAnimation/styles';
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 
 export const globalStyles = defineGlobalStyles({
@@ -1002,5 +1002,5 @@ export const keyframeTokens = defineKeyframes({
 	scaleIn,
 	scaleOut,
 	loadingDotsAnimation,
-	...heartKeyframes,
+	float,
 });

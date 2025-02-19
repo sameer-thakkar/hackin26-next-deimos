@@ -76,7 +76,7 @@ async function runCommand(command) {
 
 	// Run the jscodeshift codemod
 	await runCommand(
-		'yarn jscodeshift -t codemod/remove-unused-constants.js public/static/labels/*.ts',
+		'pnpm jscodeshift -t codemod/remove-unused-constants.js public/static/labels/*.ts',
 	);
 
 	// Delete the files after all tasks are done

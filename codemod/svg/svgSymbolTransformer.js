@@ -1,7 +1,7 @@
 /**
  * Usage:
  * 1. Check svgrConfig.js to convert .svg to react components
- * 2. yarn jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/svg/svgSymbolTransformer.js
+ * 2. pnpm jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/svg/svgSymbolTransformer.js
  *
  * This transformer exports all child symbols to react function components
  */

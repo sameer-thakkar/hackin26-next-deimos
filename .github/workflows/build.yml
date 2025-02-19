@@ -1,12 +1,9 @@
-# Deimos CI workflow
----
-name: 'CI'
+name: 'Build & Upload'
 on:
     push:
 jobs:
     build:
         runs-on: ubuntu-latest-4-cores
-        name: 'Build and Upload'
         strategy:
             matrix:
                 env: ['test', 'production']
@@ -17,9 +14,6 @@ jobs:
                       env: 'production'
                     - hasTag: true
                       env: 'test'
-        outputs:
-            dockerImageTag: ${{ steps.docker_meta.outputs.version }}
-            ecrRegistryUrl: ${{ steps.login_ecr.outputs.registry }}
         env:
             APP_ENV: ${{ matrix.env }}
             AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
@@ -28,10 +22,12 @@ jobs:
               uses: actions/checkout@v4
               with:
                   persist-credentials: false
+
             - name: Extract branch name
               shell: bash
               run: echo "branch=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}" >> $GITHUB_OUTPUT
               id: extract_branch
+
             - name: Set AWS Credentials
               id: set-aws-credentials
               run: |
@@ -46,76 +42,98 @@ jobs:
                       echo "AWS_SECRET_KEY=${{ secrets.AWS_HEADOUT_TEST_SECRET_KEY }}" >> "$GITHUB_ENV"
                       echo "STATIC_FILES_BUCKET=web-static-assets-test-1" >> "$GITHUB_ENV"
                   fi
+
             - name: Configure AWS credentials
               uses: aws-actions/configure-aws-credentials@v4
               with:
                   aws-access-key-id: ${{ env.AWS_ACCESS_KEY }}
                   aws-secret-access-key: ${{ env.AWS_SECRET_KEY }}
                   aws-region: ${{ env.AWS_REGION }}
+
             - name: Setup Node
               uses: actions/setup-node@v4
               with:
                   node-version: '20.17.0'
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 10.2.0
+
+            - name: Setup npm config
+              run: |
+                  echo "registry=https://registry.yarnpkg.com/" > .npmrc
+                  echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
+                  echo "//npm.pkg.github.com/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
+                  echo "always-auth=true" >> .npmrc
+
             - name: Restore Node Modules
               uses: actions/cache@v4
               with:
                   path: ./node_modules_all
-                  key: ${{ runner.os }}-nodejs-${{ hashFiles('yarn.lock') }}
+                  key: ${{ runner.os }}-nodejs-${{ hashFiles('pnpm-lock.yaml') }}
+
             - name: Install Packages
               run: |
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
                   if [ -d "./node_modules_all" ]; then
                     mv ./node_modules_all ./node_modules
                   fi
-                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
                   echo 'Installing All Dependencies'
-                  yarn --frozen-lockfile
+                  pnpm install --frozen-lockfile
+
             - name: Restore NEXT Build Cache for Production Environment
               uses: actions/cache@v4
               if: matrix.env == 'production'
               with:
                   path: |
                       ./.next/cache
-                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
                   restore-keys: |
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-
+
             - name: Restore NEXT Build Cache for Other Environments
               uses: actions/cache@v4
               if: matrix.env != 'production'
               with:
                   path: |
                       ./.next/cache
-                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}-${{ steps.extract_branch.outputs.branch }}
+                  # Adding github.sha ensures that the new cache is created for each commit, which in turn keeps the next cache in its most recent state
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}-${{ github.sha }}
                   restore-keys: |
-                      ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}-
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}-
+                      ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-
-                      ${{ runner.os }}-nextjs-
+
             - name: Build NEXT
-              run: yarn build
+              run: pnpm build
               env:
                   RELEASE_VERSION: ${{ env.GIT_VERSION }}
+
             - name: Check Bundle-sizes
-              run: yarn size
+              run: pnpm size
+
             - name: Upload Assets to S3 🪣
               run: |
+                  aws configure set default.s3.max_concurrent_requests 100
                   aws s3 cp .next/static s3://$STATIC_FILES_BUCKET/deimos/_next/static --recursive
+
             - name: Warmup Assets from S3 🪣
               run: |
                   node ./ci/scripts/warmup-cache.js
+              if: matrix.env == 'production'
+
             - name: Prepare Version Label
               run: echo "GIT_VERSION=${GITHUB_REF#refs/*/}" >> $GITHUB_ENV
+
             - name: Set up Docker Buildx
               uses: docker/setup-buildx-action@v3
-            - name: Cache Docker layers
-              uses: actions/cache@v4
-              with:
-                  path: /tmp/.buildx-cache
-                  key: ${{ runner.os }}-buildx-${{ matrix.env }}-${{ hashFiles('yarn.lock') }}
-                  restore-keys: |
-                      ${{ runner.os }}-buildx-${{ matrix.env }}-
-                      ${{ runner.os }}-buildx-
+
             - name: Login to Amazon ECR
               id: login_ecr
               uses: aws-actions/amazon-ecr-login@v2
+
             - name: Docker meta
               id: docker_meta
               uses: docker/metadata-action@v3
@@ -125,20 +143,24 @@ jobs:
                       type=semver,pattern={{version}}
                       type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
                       type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'master') }}
+
             - name: Upload Source Maps To Coralogix
               run: |
-                  yarn run coralogix-rum-cli upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
+                  pnpm run coralogix-rum upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
                      -a "headout-next-deimos" \
                      -e "EU1" \
                      -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
                      -f "./.next/static/chunks"
+              if: matrix.env == 'production'
+
             - name: Prepare Node Modules required during Runtime
               run: |
-                  cp -r ./node_modules ./node_modules_all
-                  yarn --production --frozen-lockfile
+                  mv ./node_modules ./node_modules_all
+                  pnpm install --production --frozen-lockfile --ignore-scripts
+
             - name: Build and Push Docker Image
               id: docker_build
-              uses: docker/build-push-action@v3
+              uses: docker/build-push-action@v6
               with:
                   context: .
                   file: ci/Dockerfile
@@ -150,23 +172,6 @@ jobs:
                       ALT_CANCEL_SLACK_BOT_TOKEN=${{ secrets.ALT_CANCEL_SLACK_BOT_TOKEN }}
                       ZENDESK_API_TOKEN=${{ secrets.ZENDESK_API_TOKEN }}
                       RECAPTCHA_SECRET_KEY=${{ secrets.RECAPTCHA_SECRET_KEY }}
-                  cache-from: type=local,src=/tmp/.buildx-cache
-                  cache-to: type=local,dest=/tmp/.buildx-cache-new
+                  cache-from: type=gha,scope=${{ github.workflow }}
+                  cache-to: type=gha,mode=max,scope=${{ github.workflow }}
                   labels: ${{ steps.docker_meta.outputs.labels }}
-            # This ugly bit is necessary if you don't want your cache to grow forever
-            # till it hits GitHub's limit of 5GB.
-            # Temp fix
-            # https://github.com/docker/build-push-action/issues/252
-            # https://github.com/moby/buildkit/issues/1896
-            - name: Move Docker Build Cache
-              run: |
-                  rm -rf /tmp/.buildx-cache
-                  mv /tmp/.buildx-cache-new /tmp/.buildx-cache
-            - name: Display Image Tag
-              run: |
-                  echo '#### Docker Image Version' >> $GITHUB_STEP_SUMMARY
-                  echo '```' >> $GITHUB_STEP_SUMMARY
-                  echo "${{steps.docker_meta.outputs.version}}" >> $GITHUB_STEP_SUMMARY
-                  echo '```' >> $GITHUB_STEP_SUMMARY
-                  echo '' >> $GITHUB_STEP_SUMMARY
-                  echo "---" >> $GITHUB_STEP_SUMMARY

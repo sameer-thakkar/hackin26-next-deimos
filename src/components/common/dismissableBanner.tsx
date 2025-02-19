@@ -1,4 +1,5 @@
 /* Node Dependencies */
+import type { ReactNode } from 'react';
 import React, { useState } from 'react';
 import type { ReactNodeLike } from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
@@ -83,7 +84,7 @@ const DismissableBanner = ({
 	return (
 		<BannerContainer>
 			<IconTitle>
-				<Conditional if={!!icon}>{icon}</Conditional>
+				<Conditional if={!!icon}>{icon as ReactNode}</Conditional>
 				<span>{title}</span>
 			</IconTitle>
 			<Description>{description}</Description>

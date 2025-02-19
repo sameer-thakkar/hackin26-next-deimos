@@ -19,9 +19,6 @@ node_modules
 # Vercel deployment files
 .vercel
 
-# Yarn error logs
-yarn-error.log
-
 # Generated CSS files
 public/static/css/*
 !public/static/css/critical
@@ -40,9 +37,6 @@ public/workbox-*.js.map
 .env.development
 .env.local
 
-# Lighthouse report files
-.lighthouseci
-
 # Generated AMP files
 amp/pageSources
 *.min.css.tmp
@@ -59,9 +53,11 @@ yalc.lock
 # testing coverage reports
 coverage/
 
-
 #tsbuildinfo files
 *.tsbuildinfo
+
 ## Panda
 styled-system
 styled-system-studio
+
+.npmrc

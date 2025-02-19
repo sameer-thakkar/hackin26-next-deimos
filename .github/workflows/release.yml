@@ -9,27 +9,44 @@ jobs:
         runs-on: ubuntu-latest
         steps:
             - name: Checkout
-              uses: actions/checkout@v1
+              uses: actions/checkout@v4
               with:
                   persist-credentials: false
+
             - uses: actions/setup-node@v4
               with:
                   node-version: '20.17.0'
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@v4
+              with:
+                  version: 10.2.0
+
+            - name: Setup npm config
+              run: |
+                  echo "registry=https://registry.yarnpkg.com/" > .npmrc
+                  echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
+                  echo "//npm.pkg.github.com/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
+                  echo "always-auth=true" >> .npmrc
+
             - name: Restore Node Modules
               uses: actions/cache/restore@v4
               with:
                   path: ./node_modules_all
-                  key: ${{ runner.os }}-nodejs-${{ hashFiles('yarn.lock') }}
+                  key: ${{ runner.os }}-nodejs-${{ hashFiles('pnpm-lock.yaml') }}
+
             - name: Install dependencies
               run: |
                   if [ -d "./node_modules_all" ]; then
                     mv ./node_modules_all ./node_modules
                   fi
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
-                  yarn add -D semantic-release@19.0.5 @regalstreak/conventional-release-notes --frozen-lockfile
+                  git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
+                  pnpm add -D semantic-release@19.0.5 @regalstreak/conventional-release-notes --frozen-lockfile
+
             - name: Release
               env:
                   # I'm using PAT instead of GHA token so that the CI/CD workflow can be triggered for the new release tag
                   # https://github.community/t/github-actions-workflow-not-triggering-with-tag-push/17053
                   GITHUB_TOKEN: ${{ secrets.GHA_PAT }}
-              run: yarn semantic-release
+              run: pnpm semantic-release

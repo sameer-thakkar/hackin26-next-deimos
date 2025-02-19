@@ -1,8 +1,6 @@
-import { defineKeyframes } from '@pandacss/dev';
-
 import { css } from '@headout/pixie/css';
 
-const float = {
+export const float = {
 	'0%': {
 		transform: 'translateY(0) translateX(0) scale(1)',
 		opacity: 1,
@@ -12,10 +10,6 @@ const float = {
 		opacity: 0,
 	},
 };
-
-export const heartKeyframes = defineKeyframes({
-	float,
-});
 
 export const heartStyles = css({
 	zIndex: 1,

@@ -1,6 +1,3 @@
-// Please add all the dependencies needed here in .github/workflows/release.yml "Install Dependencies" step as well
-// We're not installing all packages on the Github workflow to save on some precious build minutes
-
 module.exports = {
 	branches: ['master'],
 	plugins: [
@@ -28,19 +25,7 @@ module.exports = {
 				],
 			},
 		],
-		[
-			'@semantic-release/release-notes-generator',
-			{
-				config: '@regalstreak/conventional-release-notes',
-				parserOpts: {
-					noteKeywords: [
-						'BREAKING CHANGE',
-						'BREAKING CHANGES',
-						'BREAKING',
-					],
-				},
-			},
-		],
+		'@semantic-release/release-notes-generator',
 		'@semantic-release/github',
 	],
 };

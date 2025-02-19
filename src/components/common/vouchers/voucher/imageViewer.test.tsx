@@ -23,7 +23,7 @@ describe('Voucher > ImageViewer', () => {
 			/>,
 		);
 
-		images.forEach((image, index) => {
+		images.forEach((_, index) => {
 			expect(
 				screen.getByAltText(`Voucher Location ${index}`),
 			).toBeInTheDocument();
@@ -44,7 +44,7 @@ describe('Voucher > ImageViewer', () => {
 			/>,
 		);
 
-		images.forEach((image, index) => {
+		images.forEach((_, index) => {
 			expect(
 				screen.queryByAltText(`Voucher Location ${index}`),
 			).not.toBeInTheDocument();

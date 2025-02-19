@@ -1,6 +1,6 @@
 /**
  * Usage:
- * yarn jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeFromJS.js
+ * pnpm jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeFromJS.js
  *
  * This transformer removes fromJS property from codebase
  **/

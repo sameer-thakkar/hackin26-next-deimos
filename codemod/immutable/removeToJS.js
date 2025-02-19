@@ -1,6 +1,6 @@
 /**
  * Usage:
- * yarn jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeToJS.js
+ * pnpm jscodeshift src/assets/svg --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeToJS.js
  *
  * This transformer removes the import statement from immutable
  **/

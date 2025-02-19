@@ -9,14 +9,14 @@ Next Deimos is Headout's web frontend, built with [Next.js](https://nextjs.org/)
 To run `next-deimos`, you need
 
 -   A working copy of `node` (>=10.13). To install different versions of node, use [nvm](https://github.com/nvm-sh/nvm) on `bash/zsh` or [fish-nvm](https://github.com/jorgebucaran/fish-nvm) on `fish`
--   `yarn`. See [Installing Yarn](https://yarnpkg.com/lang/en/docs/install/)
+-   `pnpm`. See [Installing pnpm](https://pnpm.io/installation)
 
 ### Installing Dependencies
 
-Please use `yarn` and **NOT** `npm`.
+Please use `pnpm` and **NOT** `npm`.
 
 ```
-$ yarn
+$ pnpm install
 ```
 
 > **Helpful Tip (hopefully)**
@@ -60,12 +60,12 @@ Mapping of `.env.local` to target env files:
 Sets `APP_ENV=development` and `NODE_ENV=development`.
 
 ```
-$ yarn dev
+$ pnpm dev
 ```
 
 > **Warning**
 >
-> Do `yarn build` before running `yarn dev` for the first time, as required css files are generated on build.
+> Do `pnpm build` before running `pnpm dev` for the first time, as required css files are generated on build.
 
 ## Local build testing
 
@@ -73,22 +73,12 @@ By default, assumes `APP_ENV=development`. Provide environment variable `APP_ENV
 Also sets `NODE_ENV=production`.
 
 ```
-$ yarn build && yarn start
+$ pnpm build && pnpm start
 ```
 
 ## Deployment
 
 See [Deployment Workflow](https://github.com/headout/deployment/wiki/Deployment-Workflow).
-
-### Performance Checks after deploying
-
-You can use the following commands for logging performance on our environments
-
-```
-$ yarn performanceChecks:prod   # For prod
-$ yarn performanceChecks:test   # For test
-$ yarn performanceChecks:stage  # For stage
-```
 
 ## Contributing
 
@@ -99,7 +89,7 @@ $ yarn performanceChecks:stage  # For stage
 
 We follow the conventional commit message spec. It's recommended that you read more about it below or on [conventionalcommits.org](https://www.conventionalcommits.org/).
 
-If you don't want to read up on this (not recommended), you can directly use the `yarn commit` script which will take care of following the conventional commits spec for your commit messages.
+If you don't want to read up on this (not recommended), you can directly use the `pnpm commit` script which will take care of following the conventional commits spec for your commit messages.
 
 Basically, the commit messages should be of the following form:
 

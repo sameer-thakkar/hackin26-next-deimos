@@ -1,4 +1,4 @@
-// yarn svgr  --config-file codemod/svg/svgToReactComponent.js public/static/svg/ --out-dir src/assets/svg
+// pnpm svgr  --config-file codemod/svg/svgToReactComponent.js public/static/svg/ --out-dir src/assets/svg
 
 const svgTemplate = (
 	{ template },

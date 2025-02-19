@@ -1,6 +1,6 @@
 /**
  * Usage:
- * yarn jscodeshift pages/ --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeHasIn.js
+ * pnpm jscodeshift pages/ --extensions=js,jsx,ts,tsx --parser=tsx --transform codemod/immutable/removeHasIn.js
  *
  * This transformer removes the getIn method and replace the arguments with bracket notation
  * Covering all the cases:

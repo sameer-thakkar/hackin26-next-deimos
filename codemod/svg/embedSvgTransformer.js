@@ -1,8 +1,8 @@
 /**
  * Usage:
  * 1. Check svgSymbolTransformer.js for instructions
- * 2. yarn jscodeshift src/components --extensions=js,jsx --transform codemod/svg/embedSvgTransformer.js
- * 3. yarn jscodeshift src/components --extensions=ts,tsx --parser=tsx --transform codemod/svg/embedSvgTransformer.js
+ * 2. pnpm jscodeshift src/components --extensions=js,jsx --transform codemod/svg/embedSvgTransformer.js
+ * 3. pnpm jscodeshift src/components --extensions=ts,tsx --parser=tsx --transform codemod/svg/embedSvgTransformer.js
  *
  * This transformer replaces EmbedSvg components with their corresponding svg react elements
  */
@@ -106,16 +106,16 @@ export default function transformer(file, api) {
 	};
 
 	/*
- 	const componentInfo = {
-    	symbolInfo: [
-          {
-          	svgPathToImportFrom: 'Static/something.svg',
-            symbolToImport: 'something',
-            isReplacable: true
-          }
-        ]
-    }
-    */
+	  const componentInfo = {
+		symbolInfo: [
+		  {
+				svgPathToImportFrom: 'Static/something.svg',
+			symbolToImport: 'something',
+			isReplacable: true
+		  }
+		]
+	}
+	*/
 	const componentInfo = {
 		symbolInfo: [],
 	};
