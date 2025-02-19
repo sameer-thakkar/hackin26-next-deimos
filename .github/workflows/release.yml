@@ -42,7 +42,7 @@ jobs:
                   fi
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf ssh://git@github.com/
                   git config --global url."https://${{ github.actor }}:${{ secrets.GHA_PAT }}@github.com/".insteadOf git@github.com:
-                  pnpm add -D semantic-release@19.0.5 @regalstreak/conventional-release-notes --frozen-lockfile
+                  pnpm install --frozen-lockfile
 
             - name: Release
               env:
