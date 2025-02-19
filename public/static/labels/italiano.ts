@@ -2835,4 +2835,15 @@ export const IT = {
 		'Le recensioni sono state scritte da clienti reali, che hanno prenotato la loro esperienza su Headout.',
 	COMBO_DISCOUNT_BANNER:
 		'L’offerta combo {0}% si attiva al termine della selezione',
+	PARTNER_INFO: {
+		OPERATED_BY: 'Gestito da',
+		REGISTERED_ADDRESS: "Indirizzo legale dell'azienda",
+		COMPANY_NUMBER: 'Numero di registrazione aziendale',
+		VAT_NUMBER: 'Partita IVA',
+		EIN_NUMBER: 'Numero EIN',
+		EMAIL_ADDRESS: 'Indirizzo email',
+		PHONE_NUMBER: 'Numero di telefono',
+		X_MORE: '{0}',
+		DELI: 'e ancora',
+	},
 };

@@ -2250,4 +2250,15 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TRUST_TOOLTIP_CONTENT:
 		'We gebruiken alleen reviews van echte Headout gebruikers die ervaringen bij ons hebben geboekt en uitgevoerd.',
 	COMBO_DISCOUNT_BANNER: 'De {0}% combideal wordt na je keuze actief',
+	PARTNER_INFO: {
+		OPERATED_BY: 'Beheerder:',
+		REGISTERED_ADDRESS: 'Geregistreerd bedrijfsadres',
+		COMPANY_NUMBER: 'Handelsregisternummer',
+		VAT_NUMBER: 'Btw-nummer',
+		EIN_NUMBER: 'EIN-nummer',
+		EMAIL_ADDRESS: 'E-mailadres',
+		PHONE_NUMBER: 'Telefoonnummer',
+		X_MORE: '{0} meer',
+		DELI: '+',
+	},
 };

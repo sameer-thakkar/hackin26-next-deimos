@@ -3,9 +3,12 @@ import type { RootStateOrAny } from 'react-redux';
 import { Provider } from 'react-redux';
 import mockRouter from 'next-router-mock';
 import type { UrlObject } from 'next-router-mock/dist/MemoryRouter';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { render as rtlRender } from '@testing-library/react';
 // We need up upgrade the @testing-library/react to get hooks functionality in the same package but the support is only for React > 17
 import { renderHook as rtlRenderHook } from '@testing-library/react-hooks';
+
+import { queryClient } from 'Utils/queryClient';
 
 import { configureStore } from 'Store/configureStore';
 
@@ -33,7 +36,9 @@ export function renderWithEnv(
 	}
 
 	const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
-		<Provider store={store}>{children}</Provider>
+		<QueryClientProvider client={queryClient}>
+			<Provider store={store}>{children}</Provider>
+		</QueryClientProvider>
 	);
 
 	return { store, ...rtlRender(ui, { wrapper: Wrapper, ...renderOptions }) };
@@ -60,7 +65,9 @@ export function renderHookWithEnv<S>(
 	}
 
 	const Wrapper = ({ children }: PropsWithChildren<{}>): JSX.Element => (
-		<Provider store={store}>{children}</Provider>
+		<QueryClientProvider client={queryClient}>
+			<Provider store={store}>{children}</Provider>
+		</QueryClientProvider>
 	);
 
 	return {

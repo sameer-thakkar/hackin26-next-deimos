@@ -2032,3 +2032,18 @@ export const isPropertySelectionFlow = (product: any) => {
 		product?.flowType === BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION
 	);
 };
+
+export const getVendorIdsForTours = (
+	isCombo: boolean,
+	pricing: any,
+	booking: any,
+) =>
+	isCombo
+		? pricing?.tourIds?.map((tourId: string | number) =>
+				getComboSelectedTourVendorId({
+					booking,
+					tourId: Number(tourId),
+					pricing,
+				}),
+		  )
+		: (getSelectedInventory(pricing, booking) ?? {}).vendorId;
