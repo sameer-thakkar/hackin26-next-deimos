@@ -109,7 +109,15 @@ export const VendorDetailCard = ({
 			<div className={isDeskop ? spNameLarge : spName}>
 				{vendor?.legalEntityName}
 			</div>
-			<div className={additionalDetailsLayout}>
+			<div
+				className={`${additionalDetailsLayout} ${
+					isDeskop
+						? css({
+								gap: 0,
+						  })
+						: ''
+				}`}
+			>
 				{Object.keys(vendorLabelMap).map(vendorKeyName => {
 					const vendorValue = String(
 						vendor[
