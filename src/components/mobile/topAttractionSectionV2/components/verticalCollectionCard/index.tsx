@@ -3,7 +3,6 @@ import { useRouter } from 'next/router';
 
 import { Text } from '@headout/eevee';
 
-import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import ExperienceCards from 'Components/mobile/topAttractionSectionV2/components/experienceCards';
 import { useCollectionAnalytics } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/hooks/useCollectionAnalytics';
@@ -14,7 +13,6 @@ import {
 	getCollectionImages,
 	getFormattedPrice,
 } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/utils';
-import { useContainerVisible } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionsCards/hooks/useContainerVisible';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
@@ -55,7 +53,6 @@ const VerticalCollectionCard = ({
 		currenciesMap,
 		collectionUrlHref,
 	} = useCollectionData(collectionId, cityCode, urlSlugs, lang);
-	const isCollectionCardVisible = useContainerVisible(cardRef);
 
 	const {
 		trackCardClick,
@@ -216,19 +213,17 @@ const VerticalCollectionCard = ({
 				</div>
 			</div>
 
-			<Conditional if={isCollectionCardVisible}>
-				<ExperienceCards
-					isExperienceCardsVisible={isExperienceCardsVisible}
-					productCards={productCards}
-					totalExperiences={totalProducts}
-					handleSeeAllCtaClick={handleSeeAllExperiencesClick}
-					cityCode={cityCode}
-					lang={lang}
-					collectionId={collectionId}
-					trackExperienceCardsScrolled={trackExperienceCardsScrolled}
-					trackExperienceListExpanded={trackExperienceListExpanded}
-				/>
-			</Conditional>
+			<ExperienceCards
+				isExperienceCardsVisible={isExperienceCardsVisible}
+				productCards={productCards}
+				totalExperiences={totalProducts}
+				handleSeeAllCtaClick={handleSeeAllExperiencesClick}
+				cityCode={cityCode}
+				lang={lang}
+				collectionId={collectionId}
+				trackExperienceCardsScrolled={trackExperienceCardsScrolled}
+				trackExperienceListExpanded={trackExperienceListExpanded}
+			/>
 		</div>
 	);
 };

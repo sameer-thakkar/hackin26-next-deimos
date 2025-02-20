@@ -54,58 +54,69 @@ const ExperienceCards = ({
 	}, [throttledScroll]);
 
 	return (
-		<div className={styles.wrapper}>
-			<div className={styles.arrow} aria-hidden='true' />
-			<Text className={styles.title}>
-				{strings.TOFU_VERTICAL_COLLECTION_LAYOUT.EXPERIENCES_CARD_TITLE}
-			</Text>
-			<div className={styles.container} ref={experienceCardsContainerRef}>
-				{totalExperiences > 0
-					? productCards.map(
-							(value: TProductCardDataV2, index: number) => (
-								<MiniVerticalCard
-									key={value.id || index}
-									parentIdenfitier={
-										PRODUCT_CARD_TYPE.TOP_10_TRENDING_THINGS_TO_DO
-									}
-									index={index}
-									cardType={
-										ANALYTICS_PROPERTIES.EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD
-									}
-									collectionRanking={index}
-									{...value}
+		<div className={styles.experienceCardsWrapper}>
+			<div className={styles.innerWrapper}>
+				<div className={styles.arrow} aria-hidden='true' />
+				<Text className={styles.title}>
+					{
+						strings.TOFU_VERTICAL_COLLECTION_LAYOUT
+							.EXPERIENCES_CARD_TITLE
+					}
+				</Text>
+				<div
+					className={styles.container}
+					ref={experienceCardsContainerRef}
+				>
+					{totalExperiences > 0
+						? productCards.map(
+								(value: TProductCardDataV2, index: number) => (
+									<MiniVerticalCard
+										key={value.id || index}
+										parentIdenfitier={
+											PRODUCT_CARD_TYPE.TOP_10_TRENDING_THINGS_TO_DO
+										}
+										index={index}
+										cardType={
+											ANALYTICS_PROPERTIES.EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD
+										}
+										collectionRanking={index}
+										{...value}
+									/>
+								),
+						  )
+						: Array.from({ length: 4 }).map((_, index) => (
+								<MiniVerticalProductCardSkeleton
+									className='product-card-wrap'
+									key={index}
 								/>
-							),
-					  )
-					: Array.from({ length: 4 }).map((_, index) => (
-							<MiniVerticalProductCardSkeleton
-								className='product-card-wrap'
-								key={index}
-							/>
-					  ))}
+						  ))}
 
-				{totalExperiences > TOFU_MIN_EXP_CARDS_COUNT && (
-					<TrackableViewportCta
-						ctaRef={seeAllCtaRef}
-						trackEventsData={{
-							cityCode,
-							lang,
-							eventName:
-								ANALYTICS_EVENTS.SEE_ALL_EXPERIENCES_CTA_VIEWED,
-							collectionId,
-						}}
-					>
-						<div
-							className={styles.viewAllCta}
-							onClick={handleSeeAllCtaClick}
+					{totalExperiences > TOFU_MIN_EXP_CARDS_COUNT && (
+						<TrackableViewportCta
+							ctaRef={seeAllCtaRef}
+							trackEventsData={{
+								cityCode,
+								lang,
+								eventName:
+									ANALYTICS_EVENTS.SEE_ALL_EXPERIENCES_CTA_VIEWED,
+								collectionId,
+							}}
 						>
-							<Text as='span' textStyle='Semantics/CTA/Regular'>
-								{strings.CMN_SEE_ALL}
-							</Text>
-							<RightArrowSvg />
-						</div>
-					</TrackableViewportCta>
-				)}
+							<div
+								className={styles.viewAllCta}
+								onClick={handleSeeAllCtaClick}
+							>
+								<Text
+									as='span'
+									textStyle='Semantics/CTA/Regular'
+								>
+									{strings.CMN_SEE_ALL}
+								</Text>
+								<RightArrowSvg />
+							</div>
+						</TrackableViewportCta>
+					)}
+				</div>
 			</div>
 		</div>
 	);

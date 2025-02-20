@@ -1,7 +1,14 @@
 import { sva } from '@headout/pixie/css';
 
 export const experienceCardStyles = sva({
-	slots: ['container', 'viewAllCta', 'wrapper', 'title', 'arrow'],
+	slots: [
+		'container',
+		'viewAllCta',
+		'innerWrapper',
+		'title',
+		'arrow',
+		'experienceCardsWrapper',
+	],
 	base: {
 		container: {
 			position: 'relative',
@@ -23,14 +30,15 @@ export const experienceCardStyles = sva({
 			minWidth: '[130px]',
 			gap: 'space.4',
 		},
-		wrapper: {
+		innerWrapper: {
+			position: 'relative',
 			width: '100%',
 			display: 'grid',
 			background: 'semantic.surface.light.grey.2',
-			position: 'relative',
-			transformOrigin: 'top',
-			transition:
-				'transform 0.3s cubic-bezier(0.7, 0, 0.3, 1), opacity 0.3s cubic-bezier(0.7, 0, 0.3, 1)',
+			border: '[1px solid token(colors.semantic.dividers.dark)]',
+			gap: 'space.16',
+			paddingY: 'space.16',
+			marginTop: 'space.16',
 		},
 		arrow: {
 			position: 'absolute',
@@ -50,27 +58,23 @@ export const experienceCardStyles = sva({
 			textStyle: 'Semantics/Subheading/Large !important',
 			color: 'semantic.text.grey.2',
 		},
+		experienceCardsWrapper: {
+			overflow: 'hidden',
+			transition: 'max-height 300ms cubic-bezier(0.7, 0, 0.3, 1)',
+			position: 'relative',
+			alignItems: 'flex-start',
+		},
 	},
 	variants: {
 		isVisible: {
 			true: {
-				wrapper: {
-					transform: 'scaleY(1)',
-					opacity: 'opacity.100',
-					height: 'auto',
-					gap: 'space.16',
-					paddingY: 'space.16',
-					marginTop: 'space.16',
-					border: '[1px solid token(colors.semantic.dividers.dark)]',
+				experienceCardsWrapper: {
+					maxHeight: '400px',
 				},
 			},
 			false: {
-				wrapper: {
-					transform: 'scaleY(0)',
-					opacity: 'opacity.0',
-					height: '[0]',
-					overflow: 'hidden',
-					border: 'none',
+				experienceCardsWrapper: {
+					maxHeight: '0',
 				},
 			},
 		},

@@ -14,7 +14,10 @@ export const useActiveCard = () => {
 		}
 
 		setActiveCardIndex(index);
-		scrollToCard(event.currentTarget);
+		const currentTarget = event.currentTarget;
+		setTimeout(() => {
+			scrollToCard(currentTarget);
+		}, 200);
 	};
 
 	return {
