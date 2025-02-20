@@ -38,6 +38,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { ProductFeedSkeleton } from './skeleton';
+import { StyledCityPageProductFeedWrapper } from './styles';
 
 type TProps = {
 	cityCode?: string;
@@ -226,7 +227,7 @@ const CityPageProductFeed = ({
 	const hasMore = !!nextOffset;
 
 	return (
-		<div>
+		<StyledCityPageProductFeedWrapper>
 			<TrackScrollIntoView callback={onScrollIntoView}>
 				<Heading className='feed-elements-heading core-section-header-container city-page-revamped-filter-header'>
 					<h2 className={'heading-text product-feed-heading'}>
@@ -277,7 +278,7 @@ const CityPageProductFeed = ({
 				/>
 				<ProductFeedSkeleton />
 			</RenderOneOf>
-		</div>
+		</StyledCityPageProductFeedWrapper>
 	);
 };
 

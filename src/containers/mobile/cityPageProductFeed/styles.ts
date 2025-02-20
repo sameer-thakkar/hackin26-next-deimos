@@ -1,6 +1,10 @@
 // eslint-disable-next-line no-restricted-imports
 import styled, { css, keyframes } from 'styled-components';
 
+export const StyledCityPageProductFeedWrapper = styled.div`
+	margin-bottom: 42px;
+`;
+
 export const StyledSkeletonFeedContainer = styled.div`
 	display: flex;
 	flex-direction: column;

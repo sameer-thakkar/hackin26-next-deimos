@@ -199,8 +199,6 @@ const CityPageWrapper = styled.div`
 			margin-block-end: 1rem;
 		}
 		.custom-widgets-after-product-feed {
-			padding-top: 42px;
-
 			${CitiesPageHeadingSection} {
 				margin-block-start: 0;
 			}
