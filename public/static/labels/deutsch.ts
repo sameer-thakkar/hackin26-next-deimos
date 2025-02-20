@@ -1530,6 +1530,18 @@ export const DE = {
 					'Dieses Ticket kann jederzeit vor Beginn des Erlebnisses storniert werden.',
 			},
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '{0}: Erleben Sie nur das Beste',
+			OUT_OF: 'Platz {0} von {1} in {2}',
+			DESCRIPTION:
+				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten 8 für Sie ausgewählt.',
+			RATINGS_LABEL: 'Von über {0} Reisenden empfohlen',
+			RATINGS_DESCRIPTION: 'Erfahrungen lesen',
+			OVERVIEW_LABEL: 'Alles auf einen Blick',
+			OVERVIEW_DESCRIPTION: '{0}: alle Details anzeigen',
+		},
+
 		PINNED_CARD_READ_MORE: 'Weitere Infos über das Erlebnis',
 	},
 

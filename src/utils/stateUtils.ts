@@ -1276,3 +1276,7 @@ export const getProductFeatureFlags = (
 export const getGuestCount = (state: any) => {
 	return state?.domainConfig?.guestCount?.totalServed ?? FALLBACK_GUEST_COUNT;
 };
+
+export const getCollectionCitiesRanking = (state: any, cityCode: string) => {
+	return state?.collectionsStore?.collectionCitiesRanking?.[cityCode];
+};

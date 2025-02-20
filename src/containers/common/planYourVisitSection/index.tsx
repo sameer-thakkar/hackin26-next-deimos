@@ -32,6 +32,7 @@ const PlanYourVisitSection = ({
 	poiOpSchedules,
 	location,
 	poiName,
+	isPopupItem = false,
 }: TPlanYourVisitSectionProps) => {
 	const [activeTab, setActiveTab] = useState<number>(0);
 
@@ -93,14 +94,26 @@ const PlanYourVisitSection = ({
 			label: strings.AMENITIES,
 			enLabel: COLLECTION_PAGE.AMENITIES_TAB,
 			isValid: amenities?.length > 0,
-			tabPanel: <AmenitiesPanel variant='blue' data={amenities} />,
+			tabPanel: (
+				<AmenitiesPanel
+					variant='blue'
+					data={amenities}
+					isPopupItem={isPopupItem}
+				/>
+			),
 		},
 		{
 			value: 4,
 			label: strings.ACCESSIBILITY,
 			enLabel: COLLECTION_PAGE.ACCESSIBILITY_TAB,
 			isValid: accessibility?.length > 0,
-			tabPanel: <AmenitiesPanel variant='purps' data={accessibility} />,
+			tabPanel: (
+				<AmenitiesPanel
+					variant='purps'
+					data={accessibility}
+					isPopupItem={isPopupItem}
+				/>
+			),
 		},
 		{
 			value: 5,
@@ -146,7 +159,11 @@ const PlanYourVisitSection = ({
 			<StyledTabsContainer>
 				<Tabs selectedTab={activeTab}>
 					{filteredTabs?.map((tab, index) => (
-						<Tab value={index} onClick={() => handleClick(index)}>
+						<Tab
+							key={index}
+							value={index}
+							onClick={() => handleClick(index)}
+						>
 							<StyledTab
 								className={index === 0 ? 'p-0' : ''}
 								active={activeTab === index}
@@ -157,8 +174,10 @@ const PlanYourVisitSection = ({
 					))}
 				</Tabs>
 			</StyledTabsContainer>
+
 			{filteredTabs?.map((tab, index) => (
 				<TabPanel
+					key={index}
 					active={activeTab === index}
 					className='plan-your-visit-tab-panel'
 				>

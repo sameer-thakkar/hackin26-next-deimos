@@ -9,4 +9,5 @@ export type TAboutPoi = {
 	quickInfoPoints?: {
 		[k: string]: any;
 	};
+	isPopupItem?: boolean;
 };

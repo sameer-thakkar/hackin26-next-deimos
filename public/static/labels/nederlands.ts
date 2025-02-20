@@ -1197,6 +1197,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			LESS_INCLUSIONS: 'Minder inclusies',
 			NEXT_AVAILABLE: 'Volgende beschikbare optie',
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Ontdek het beste van {0}',
+			OUT_OF: 'Nr. {0} van {1} tot {2}',
+			DESCRIPTION:
+				'Wij hebben ons best gedaan. Hier zijn 8 topervaringen geselecteerd uit honderden.',
+			RATINGS_LABEL: 'Ruim {0} reizigers houden van deze ervaring',
+			RATINGS_DESCRIPTION: 'Lees wat zij zeggen',
+			OVERVIEW_LABEL: 'Overzicht',
+			OVERVIEW_DESCRIPTION: 'Alles wat je moet weten over {0}',
+		},
 	},
 
 	TOP_ATTRACTION: {

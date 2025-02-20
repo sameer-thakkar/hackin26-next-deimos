@@ -28,6 +28,7 @@ import {
 	receiveCollectionByPersonaId,
 	receiveCollectionBySubcategoryId,
 	receiveCollectionCardById,
+	receiveCollectionCitiesRanking,
 	receiveCollectionsByCityIdSubCategoryId,
 	receiveSimilarCollections,
 	requestCollectionByCategoryId,
@@ -35,6 +36,7 @@ import {
 	requestCollectionById,
 	requestCollectionByPersonaId,
 	requestCollectionBySubcategoryId,
+	requestCollectionCitiesRanking,
 	requestCollectionsByCityIdSubCategoryId,
 	requestSimilarCollections,
 } from 'Actions/collections';
@@ -687,6 +689,43 @@ export const fetchSimilarCollections =
 						collectionId,
 						data: collectionCards?.items ?? [],
 					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchCollectionCitiesRanking =
+	({
+		cityCode,
+		secondaryCityCode,
+	}: {
+		cityCode: string;
+		secondaryCityCode?: string;
+	}): ThunkAction<void, any, unknown, Action<string>> =>
+	(dispatch, getState) => {
+		let url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v3/cities/${cityCode}/ranked-collections`;
+
+		if (secondaryCityCode) {
+			url += `?secondary-city=${secondaryCityCode}`;
+		}
+
+		const options = getBaseRequestOptions(getState());
+
+		dispatch(requestCollectionCitiesRanking({ cityCode }));
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				const {
+					result: { collectionIds },
+				} = json;
+				dispatch(
+					receiveCollectionCitiesRanking({ cityCode, collectionIds }),
 				);
 			})
 			.catch(err => {

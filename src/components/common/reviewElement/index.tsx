@@ -73,7 +73,10 @@ export default function ReviewElement({
 	isExpanded = false,
 	tourGroup,
 	compactHeader,
+	showCountryFlag = true,
 	onImageClick,
+	isPopupItem = false,
+	disableImageClick = false,
 }: TProps) {
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
@@ -119,7 +122,7 @@ export default function ReviewElement({
 	};
 
 	const onMediaClick = (index: number) => {
-		if (!onImageClick || onImageClick(index)) {
+		if (!disableImageClick && (!onImageClick || onImageClick(index))) {
 			reviewStoryRef.current?.showStory(index, rating);
 		}
 	};
@@ -178,7 +181,7 @@ export default function ReviewElement({
 				enhance
 			/>
 
-			<Conditional if={index === 2 && balanceImages}>
+			<Conditional if={index === 2 && balanceImages && !isPopupItem}>
 				<MobileCarouselLastSlide $isExpanded={isExpanded}>
 					<div className='flexContainer'>
 						<p className='balanceImages'>{strings.SEE_MORE}</p>
@@ -190,6 +193,7 @@ export default function ReviewElement({
 
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const hideCountryFlag =
+		!showCountryFlag ||
 		currentPage === PAGE_TYPE.EXPERIENCE ||
 		currentPage === PAGE_TYPE.REVIEW;
 
@@ -310,7 +314,10 @@ export default function ReviewElement({
 				</RenderOneOf>
 
 				<Conditional if={reviewMedias?.length && isExpanded}>
-					<MobileCarouselContainer $isExpanded={isExpanded}>
+					<MobileCarouselContainer
+						className='mobile-carousel-container'
+						$isExpanded={isExpanded}
+					>
 						{mobileCarousel}
 					</MobileCarouselContainer>
 				</Conditional>
@@ -373,12 +380,15 @@ export default function ReviewElement({
 					}
 				>
 					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-						<DesktopCarouselContainer>
+						<DesktopCarouselContainer
+							$disableImageClick={disableImageClick}
+						>
 							<LateralCarousel {...LateralCarouselSetting}>
 								{DesktopCarousel}
 							</LateralCarousel>
 						</DesktopCarouselContainer>
-						<MobileCarouselContainer>
+
+						<MobileCarouselContainer $isPopupItem={isPopupItem}>
 							{mobileCarousel}
 						</MobileCarouselContainer>
 					</RenderOneOf>

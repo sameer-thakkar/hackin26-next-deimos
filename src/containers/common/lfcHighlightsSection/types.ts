@@ -5,4 +5,5 @@ export type THighlightObj = {
 };
 export type TProps = {
 	highlights: THighlightObj[];
+	isPopupItem?: boolean;
 };

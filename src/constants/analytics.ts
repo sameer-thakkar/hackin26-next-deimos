@@ -238,6 +238,9 @@ export const ANALYTICS_EVENTS = {
 		POPUP_CLOSED: 'Checkout Page Popup Closed',
 		OFFER_OPT_OUT: 'Offer Opt Out Clicked',
 	},
+	COLLECTION_PAGE: {
+		BANNER_CARD_CLICKED: 'Banner Card Clicked',
+	},
 	OFFER_OPT_OUT_POSITION: {
 		ITINERARY_CARD: 'Itinerary Card',
 		CHECKOUT_FORM: 'Checkout Form',

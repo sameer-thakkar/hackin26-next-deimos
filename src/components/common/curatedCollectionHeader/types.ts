@@ -1,0 +1,20 @@
+export type TCuratedCollectionHeaderProps = {
+	id: number;
+	displayName: string;
+	subtext: string;
+	cityCode: string;
+	hasReviews: boolean;
+	hasOverview?: boolean;
+	image?: string;
+	video?: string;
+	ratingsInfo?: {
+		ratingsCount: number;
+		averageRating: number;
+	};
+	collectionRanking?: {
+		rank: number;
+		totalCount: number;
+	};
+	onReviewsClick?: () => void;
+	onOverviewClick?: () => void;
+};

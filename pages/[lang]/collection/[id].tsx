@@ -35,6 +35,7 @@ import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCollectionById,
 	getCollectionCardById,
+	getCollectionCitiesRanking,
 	getCurrentCity,
 	getDeviceType,
 } from 'Utils/stateUtils';
@@ -54,6 +55,7 @@ import { fetchNearByCities } from 'Thunks/city';
 import {
 	fetchCityCollectionsBySubCategoryId,
 	fetchCollectionById,
+	fetchCollectionCitiesRanking,
 	fetchCollectionProductCardsById,
 	fetchCollections,
 	fetchCollectionsInfoById,
@@ -158,19 +160,28 @@ const CollectionsPage = (props: any) => {
 		prismicLongFormUID,
 		collectionType,
 	} = props;
-	const { collectionInfo, currentCity } = useSelector(state => {
-		return {
-			collectionInfo: getCollectionById(state, id),
-			currentCity: getCurrentCity(state),
-		};
-	});
-
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en', experimentOverride = VARIANTS.CONTROL } = query;
 
-	const isDesktop = useSelector(
-		state => getDeviceType(state) === DEVICE_TYPE.DESKTOP,
-	);
+	const { isDesktop, collectionInfo, currentCity, collectionRank } =
+		useSelector(state => {
+			const currentCity = getCurrentCity(state);
+			const citiesRanking: number[] = getCollectionCitiesRanking(
+				state,
+				currentCity.cityCode,
+			);
+			const collectionRank =
+				citiesRanking?.findIndex(
+					(rank: number) => rank === Number(id),
+				) || 0;
+
+			return {
+				isDesktop: getDeviceType(state) === DEVICE_TYPE.DESKTOP,
+				collectionInfo: getCollectionById(state, id),
+				currentCity,
+				collectionRank,
+			};
+		});
 
 	const prismicLongFormContent = useCSRLongform(
 		prismicLongFormUID,
@@ -223,8 +234,14 @@ const CollectionsPage = (props: any) => {
 				value: recentlyViewedCollectionObj,
 			});
 
+			const isRankedInCity =
+				collectionType === ECollectionType.POI && collectionRank > 0;
+
 			let pageViewedDataPayload = {
 				'Layout Type': COLLECTION_TYPE.POI,
+				...(isRankedInCity && {
+					'Ranked In City': collectionRank + 1,
+				}),
 				...(query?.clusterId !== null &&
 					query?.clusterId !== undefined && {
 						'Cluster ID': query.clusterId,
@@ -406,6 +423,7 @@ CollectionsPage.getInitialProps = async ({
 	} = collectionBasicInfo;
 
 	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
+	const isPoiCollection = collectionType === ECollectionType.POI;
 
 	const earlyCollectionSectionsFetchPromise = () =>
 		store.dispatch(
@@ -582,6 +600,22 @@ CollectionsPage.getInitialProps = async ({
 				}),
 		);
 	}
+
+	if (isPoiCollection) {
+		pagePromisesList.push(
+			store.dispatch(
+				fetchCollectionCitiesRanking({
+					cityCode: collectionPrimaryCityCode,
+					secondaryCityCode:
+						paramCityCode &&
+						paramCityCode !== collectionPrimaryCityCode
+							? paramCityCode
+							: null,
+				}),
+			),
+		);
+	}
+
 	const { product_id, utm_source, utm_medium } = query;
 
 	if (isValidTTDParams(product_id, utm_source, utm_medium)) {

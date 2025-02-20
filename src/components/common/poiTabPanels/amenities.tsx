@@ -54,6 +54,7 @@ const AmenitiesCard = ({
 	description,
 	onClickMore,
 	isActive,
+	isPopupItem,
 }: TAmenitiesCardProps) => {
 	const [isOverflowing, setIsOverflowing] = useState(false);
 	const cardRef = useRef<HTMLDivElement | null>(null);
@@ -68,7 +69,7 @@ const AmenitiesCard = ({
 	const isMobile = !PlatformUtils.isDesktop();
 
 	return (
-		<Card>
+		<Card $isPopupItem={isPopupItem}>
 			<Header background={AMENITIES_CARD_VARIANTS[variant].background}>
 				<Icon
 					background={
@@ -124,6 +125,7 @@ const AmenitiesPanel = ({
 	data,
 	variant = 'purps',
 	isActive = false,
+	isPopupItem = false,
 }: TAmenitiesPanelProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
@@ -146,7 +148,7 @@ const AmenitiesPanel = ({
 	}));
 
 	return (
-		<StyledAmenitiesPanelContainer>
+		<StyledAmenitiesPanelContainer $isPopupItem={isPopupItem}>
 			<div className='cards-container'>
 				{cardData.map(
 					({ iconUrl, label, customDescription }, index) => (
@@ -155,9 +157,10 @@ const AmenitiesPanel = ({
 							iconUrl={iconUrl}
 							label={label}
 							variant={variant}
-							description={customDescription}
+							description={isPopupItem ? null : customDescription}
 							onClickMore={() => handleOpen(index)}
 							isActive={isActive}
+							isPopupItem={isPopupItem}
 						/>
 					),
 				)}

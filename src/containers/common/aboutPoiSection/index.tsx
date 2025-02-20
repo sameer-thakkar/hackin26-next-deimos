@@ -39,6 +39,7 @@ const AboutPoiSection = ({
 	description,
 	personaTags = [],
 	quickInfoPoints = {},
+	isPopupItem = false,
 }: TAboutPoi) => {
 	const ref = useRef<HTMLDivElement | null>(null);
 	const isOnScreen = useOnScreen({ ref });
@@ -133,7 +134,7 @@ const AboutPoiSection = ({
 				dangerouslySetInnerHTML={{ __html: description }}
 			/>
 			<Conditional if={personaTags?.length}>
-				<StyledPersonaTagsContainer>
+				<StyledPersonaTagsContainer $isPopupItem={isPopupItem}>
 					<div className='title-container'>
 						<span className='title block'>{strings.GREAT_FOR}</span>
 						<UnderlineVector className='underline-vector' />
@@ -144,8 +145,9 @@ const AboutPoiSection = ({
 							sortPersonaTags(personaTags)?.map(
 								({ name, id }) => (
 									<StyledPersonaTag
-										className='block'
 										key={id}
+										className='block'
+										$isPopupItem={isPopupItem}
 									>
 										{name}
 									</StyledPersonaTag>
@@ -155,8 +157,8 @@ const AboutPoiSection = ({
 				</StyledPersonaTagsContainer>
 			</Conditional>
 			<Conditional if={quickInfoListItems?.length >= 3}>
-				<StyledHr />
-				<StyledInfoPointsContainer>
+				<StyledHr $isPopupItem={isPopupItem} />
+				<StyledInfoPointsContainer $isPopupItem={isPopupItem}>
 					{quickInfoListItems?.slice(0, 6)}
 				</StyledInfoPointsContainer>
 			</Conditional>

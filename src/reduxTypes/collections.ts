@@ -52,6 +52,7 @@ export type CollectionByIdStoreType = {
 	bySubcategoryId: object;
 	byCityCodeAndPersonaId: object;
 	similarCollections: Record<number, TCollectionCardV2[]>;
+	collectionCitiesRanking: Record<string, number[]>;
 	status: any;
 };
 

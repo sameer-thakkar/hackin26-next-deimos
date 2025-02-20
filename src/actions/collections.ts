@@ -187,3 +187,18 @@ export const receiveSimilarCollections = (payload: {
 	type: ActionTypes.RECEIVE_SIMILAR_COLLECTIONS,
 	payload,
 });
+
+export const requestCollectionCitiesRanking = (payload: {
+	cityCode: string;
+}) => ({
+	type: ActionTypes.REQUEST_COLLECTION_CITIES_RANKING,
+	payload,
+});
+
+export const receiveCollectionCitiesRanking = (payload: {
+	cityCode: string;
+	collectionIds: number[];
+}) => ({
+	type: ActionTypes.RECEIVE_COLLECTION_CITIES_RANKING,
+	payload,
+});

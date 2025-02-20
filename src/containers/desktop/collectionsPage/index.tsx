@@ -1,29 +1,33 @@
 // @ts-nocheck
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+/* eslint-disable-next-line no-restricted-imports */
+import { Button } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components';
-import { COLORS } from '@headout/fresh-aer';
 
 import withCookies from 'HOC/withCookies';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
+import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
+import CollectionOverview from 'Components/desktop/collectionOverview';
 
+import { Chevron } from 'Assets/commonSvgs';
 import { StarSvg } from 'Assets/svg/feedPage';
 
+import useABTesting from 'Hooks/useABTesting';
+import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
+import { usePopupTracking } from 'Hooks/usePopupTracking';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
@@ -46,11 +50,17 @@ import {
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard } from 'Utils/stateUtils';
+import {
+	getCollectionCitiesRanking,
+	getCollectionReviews,
+	getCurrentCity,
+	getProductCard,
+	isBot,
+} from 'Utils/stateUtils';
 
-import type { Videos } from 'ReduxTypes/collection';
+import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
@@ -58,14 +68,35 @@ import {
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	NEXT_NEW_PRODUCTS_PAGINATION,
+	PAGE_TYPE,
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
+import {
+	BigSpaceBlock,
+	BreadCrumbContainer,
+	collectionsPageRecipe,
+	CollectionWrapper,
+	HeadingSection,
+	ImageWrapper,
+	SectionContainer,
+	SpaceBlock,
+} from './styles';
+
+const CollectionReviewsModal = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CollectionReviewsModal' */ 'Components/desktop/collectionReviewsModal'
+		),
+	{
+		ssr: false,
+	},
+);
 const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
 const SectionsTabCarousel = dynamic(
 	() => import('Components/desktop/sectionsTabCarousel'),
@@ -125,211 +156,9 @@ const PlanYourVisitSection = dynamic(
 	() => import('Containers/common/planYourVisitSection'),
 );
 
-/* Styled Components */
-const CollectionWrapper = styled.div`
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	justify-content: flex-start;
-	margin-bottom: 4.5rem;
-
-	.feed-section-header-title {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
-
-	.dummy-box {
-		min-width: 62.5rem;
-		max-width: 75rem;
-		height: 200px;
-		width: 75rem;
-		margin: 1px auto;
-		background: #0f9c5e;
-		display: flex;
-		justify-content: center;
-		align-items: center;
-		font-size: 10px;
-	}
-
-	@media (min-width: 768px) {
-		.blogs-section-container {
-			margin: 2.25rem 0;
-		}
-	}
-`;
-
-const SpaceBlock = styled.div<{ size: number }>`
-	width: 100%;
-	height: ${({ size }) => size || 1.6}rem;
-`;
-
-const HeadingSection = styled.div`
-	display: grid;
-	grid-template-areas: 'content collection-image';
-	grid-template-rows: 1fr;
-	grid-template-columns: 1fr 36.75rem;
-	grid-column-gap: 0.9375rem;
-	width: 100%;
-	max-width: 75rem;
-	min-width: 62.5rem;
-	margin: 1.5rem auto 0 auto;
-
-	.content-container {
-		grid-area: content;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: flex-start;
-
-		.collection-name {
-			color: ${colors.GREY['44']};
-			${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-		}
-
-		.operating-hour-tag-content-separator {
-			margin: 1rem 1.5rem 1rem 0;
-			width: 100%;
-			max-width: 26.25rem;
-			background: ${colors.GREY.E2};
-			border: none;
-			height: 0.0625rem;
-		}
-
-		.ratings-oh {
-			display: flex;
-			align-items: center;
-			gap: 1rem;
-			margin-bottom: 0.5rem;
-		}
-
-		.oh-tag {
-			position: relative;
-
-			&::before {
-				content: ' ';
-				display: block;
-				position: absolute;
-				left: -0.5rem;
-				top: 0.25rem;
-				height: 0.75rem;
-				border-left: 1px solid ${colors.GREY_DS.G6};
-			}
-		}
-
-		.ratings-hidden .oh-tag {
-			&::before {
-				display: none;
-			}
-		}
-
-		.collection-ratings {
-			display: flex;
-			align-items: center;
-			column-gap: 0.25rem;
-			margin-top: 0.5rem;
-
-			svg {
-				margin-top: 0.1625rem;
-			}
-
-			.average-rating {
-				color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-			}
-
-			.ratings-count {
-				color: ${colors.GREY_DS.G3};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-			}
-		}
-
-		.collection-desc {
-			color: ${colors.GREY_DS.G2};
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-			margin: 1.5rem 1.5rem 0 0;
-			max-width: 510px;
-		}
-	}
-`;
-
-const ImageWrapper = styled.div`
-	grid-area: collection-image;
-	display: flex;
-	justify-self: end;
-	box-shadow: 0px 12px 40px 20px rgba(0, 0, 0, 0.2);
-	border-radius: 0.75rem;
-	overflow: hidden;
-	max-height: 18.75rem;
-
-	img,
-	video {
-		border-radius: 0.75rem;
-		overflow: hidden;
-	}
-`;
-
-const BreadCrumbContainer = styled.div`
-	width: 100%;
-	max-width: 75rem;
-	min-width: 62.5rem;
-	margin: 2rem auto 0;
-`;
-
-const SectionContainer = styled.div<{ $marginTop: number }>`
-	max-width: 75rem;
-	min-width: 62.5rem;
-	display: flex;
-	margin: 0 auto;
-	margin-top: ${({ $marginTop }) => `${$marginTop}rem`};
-	flex-direction: column;
-	width: 100%;
-
-	&.headout-picks {
-		margin: 4.5rem auto 3.75rem;
-	}
-
-	&.section-top-spacer {
-		margin: 1rem auto 0;
-	}
-
-	&.pinned-cards {
-		margin: 3rem auto 0 auto;
-	}
-
-	&.product-cards {
-		margin: 6rem auto 0 auto;
-		gap: 2.875rem;
-	}
-
-	&.carousel-sections {
-		margin: 0 auto 3rem auto;
-	}
-	&.about-poi,
-	&.why-visit,
-	&.highlights {
-		margin-block: 2.25rem;
-	}
-
-	&.blogs-section {
-		margin: 0 auto -4.5rem;
-	}
-
-	&.nearby-cities-section {
-		margin: 4.5rem auto 0;
-
-		.cities-list-v2-scroll-wrapper {
-			margin-bottom: 0;
-		}
-	}
-`;
-
-const BigSpaceBlock = styled.div`
-	width: 100%;
-	height: 2.5rem;
-`;
-
 const CollectionsPage = ({
 	collectionsInfo,
+	collectionType,
 	lang,
 	location,
 	prismicLongFormContent,
@@ -348,9 +177,9 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
-
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
+	const experiencesSectionRef = useRef<HTMLDivElement>(null);
 
 	const {
 		id,
@@ -391,8 +220,17 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
+	const isPoiCollection = collectionType === ECollectionType.POI;
+	const isUser = useSelector(state => !isBot(state));
+	const headerVariant = useABTesting({
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
+		shouldResolveVariant: isUser && isPoiCollection,
+	});
+	const isRevampedHeader =
+		headerVariant === VARIANTS.SHOW_REVAMPED_COLLECTION_HEADER;
+
 	const city = useSelector(state => getCurrentCity(state));
-	const { displayName, cityCode: currentCityCode } = city;
+	const { displayName, cityCode: currentCityCode, country } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
@@ -529,16 +367,75 @@ const CollectionsPage = ({
 		);
 	}
 
+	const { hasReviews, collectionRanking } = useSelector(state => {
+		const reviewData = getCollectionReviews(state, id);
+		const citiesRanking = getCollectionCitiesRanking(state, cityCode);
+		const collectionRank = citiesRanking?.findIndex(
+			(rank: number) => rank === id,
+		);
+
+		return {
+			hasReviews: !!(
+				reviewData?.reviews && reviewData?.reviews.length > 0
+			),
+			collectionRanking: {
+				rank: collectionRank + 1,
+				totalCount: citiesRanking?.length,
+			},
+		};
+	});
+
+	const scrollToExperiencesSection = useCallback(() => {
+		if (experiencesSectionRef.current) {
+			const scrollTopOffset = 160;
+			const elementPosition =
+				experiencesSectionRef.current.getBoundingClientRect().top +
+				window.scrollY;
+			const offsetPosition = elementPosition - scrollTopOffset;
+
+			window.scrollTo({
+				top: offsetPosition,
+				behavior: 'smooth',
+			});
+		}
+	}, []);
+
+	const { showFloatingActionButton, trackViewAllExperiencesCTA } =
+		useFloatingActionButton(experiencesSectionRef, {
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: displayName,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: PLATFORM_NAME.DESKTOP,
+		});
+
+	const {
+		showOverview,
+		showReviews: showReviewsModal,
+		setShowOverview,
+		setShowReviews: setShowReviewsModal,
+	} = usePopupTracking({
+		collectionId: id,
+		collectionName: displayName,
+		isMobile: false,
+	});
+
 	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
+	const styles = collectionsPageRecipe({
+		isDesktop: true,
+		showFloatingActionButton,
+	});
 
 	return (
 		<>
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
-				<BreadCrumbContainer>
-					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
-				</BreadCrumbContainer>
-				<Conditional if={!subtext}>
+
+				<Conditional if={!isRevampedHeader}>
+					<BreadCrumbContainer>
+						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+					</BreadCrumbContainer>
+
 					<HeadingSection>
 						<div className='content-container'>
 							<div className={ratingsOHClassNames}>
@@ -547,59 +444,39 @@ const CollectionsPage = ({
 									ratingsInfo={ratingsInfo}
 								/>
 							</div>
+
 							<LH1 className={'collection-name'}>
 								{collectionDisplayName}
 							</LH1>
-							<SpaceBlock size={1.6} />
-							<Conditional
-								if={
-									operatingSchedules?.length ||
-									recommendedDuration
-								}
-							>
-								<OperatingHourTag
-									operatingSchedules={operatingSchedules}
-									recommendedDuration={recommendedDuration}
-									poiName={poiName}
-									lang={lang}
-								/>
+
+							<Conditional if={subtext}>
+								<SpaceBlock size={1.6} />
+								<LSpan className={'collection-desc'}>
+									{truncateWithEllipsis({
+										text: subtext,
+										limit: 400,
+									})}
+								</LSpan>
+
+								<Conditional
+									if={
+										operatingSchedules?.length ||
+										recommendedDuration
+									}
+								>
+									<hr className='operating-hour-tag-content-separator' />
+									<OperatingHourTag
+										operatingSchedules={operatingSchedules}
+										recommendedDuration={
+											recommendedDuration
+										}
+										poiName={poiName}
+										lang={lang}
+									/>
+								</Conditional>
 							</Conditional>
 						</div>
-					</HeadingSection>
-				</Conditional>
-				<Conditional if={subtext}>
-					<HeadingSection>
-						<div className='content-container'>
-							<div className={ratingsOHClassNames}>
-								<CollectionRating
-									showCollectionRating={showCollectionRating}
-									ratingsInfo={ratingsInfo}
-								/>
-							</div>
-							<LH1 className={'collection-name'}>
-								{collectionDisplayName}
-							</LH1>
-							<LSpan className={'collection-desc'}>
-								{truncateWithEllipsis({
-									text: subtext,
-									limit: 400,
-								})}
-							</LSpan>
-							<Conditional
-								if={
-									operatingSchedules?.length ||
-									recommendedDuration
-								}
-							>
-								<hr className='operating-hour-tag-content-separator' />
-								<OperatingHourTag
-									operatingSchedules={operatingSchedules}
-									recommendedDuration={recommendedDuration}
-									poiName={poiName}
-									lang={lang}
-								/>
-							</Conditional>
-						</div>
+
 						<ImageWrapper>
 							{videos?.length ? (
 								<Video
@@ -633,8 +510,73 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 
+				<Conditional if={isRevampedHeader}>
+					<div className={styles.floatingActionButtonContainer}>
+						<Button
+							as='button'
+							variant='primary'
+							size='medium'
+							btnType='black'
+							state='default'
+							icon={
+								<Chevron
+									orientation='up'
+									strokeColor='white'
+									height={16}
+									width={16}
+								/>
+							}
+							iconPosition='trailing'
+							onClick={event => {
+								event.stopPropagation();
+								trackViewAllExperiencesCTA();
+								scrollToExperiencesSection();
+							}}
+							primaryText={strings.CPEX_VIEW_ALL}
+							className={styles.floatingActionButton}
+						/>
+					</div>
+
+					<CuratedCollectionHeader
+						id={id}
+						displayName={collectionDisplayName}
+						subtext={subtext}
+						cityCode={cityCode}
+						image={heroImageUrl}
+						video={videos[0]?.url}
+						ratingsInfo={ratingsInfo}
+						hasOverview={attractionAndMustSeeFeatures?.length > 0}
+						hasReviews={hasReviews}
+						collectionRanking={collectionRanking}
+						onOverviewClick={() => setShowOverview(true)}
+						onReviewsClick={() => setShowReviewsModal(true)}
+					/>
+
+					<Conditional if={showOverview}>
+						<CollectionOverview
+							poiInfo={poiInfo}
+							personaAffinityTags={personaAffinityTags}
+							highlights={attractionAndMustSeeFeatures}
+							showModal={showOverview}
+							handleClose={() => setShowOverview(false)}
+						/>
+					</Conditional>
+
+					<Conditional if={hasReviews && showReviewsModal}>
+						<CollectionReviewsModal
+							collectionId={id}
+							showModal={showReviewsModal}
+							onClose={() => setShowReviewsModal(false)}
+						/>
+					</Conditional>
+				</Conditional>
+
 				<Conditional if={!useOldDesign}>
-					<SectionContainer className={'product-cards'}>
+					<SectionContainer
+						className={'product-cards'}
+						ref={experiencesSectionRef}
+						$isRevampedHeader={isRevampedHeader}
+					>
 						{filteredProductIdList.map((productId, index) => (
 							<FullWidthProductCard
 								key={productId}
@@ -913,6 +855,17 @@ const CollectionsPage = ({
 						<SectionContainer className='nearby-cities-section'>
 							<NearByCitiesCarousel />
 						</SectionContainer>
+					</LazyComponent>
+				</Conditional>
+
+				<Conditional if={isRevampedHeader}>
+					<LazyComponent>
+						<BreadCrumbContainer>
+							<BreadCrumb
+								linkTexts={linkTexts}
+								linkUrls={linkUrls}
+							/>
+						</BreadCrumbContainer>
 					</LazyComponent>
 				</Conditional>
 			</CollectionWrapper>

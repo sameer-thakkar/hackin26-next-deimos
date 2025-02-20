@@ -43,11 +43,11 @@ export const StyledDescription = styled.p`
 	color: ${colors.GREY_DS.G2};
 	margin-block-end: 8px;
 `;
-export const Card = styled.div`
+export const Card = styled.div<{ $isPopupItem?: boolean }>`
 	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY_DS.G6};
 	border-radius: 8px;
-	width: 220px;
+	width: ${({ $isPopupItem }) => ($isPopupItem ? 224 : 220)}px;
 	overflow: hidden;
 	@media (max-width: 768px) {
 		width: initial;
@@ -147,7 +147,9 @@ export const Content = styled.div<{ color?: string }>`
 		}
 	}
 `;
-export const StyledAmenitiesPanelContainer = styled.div`
+export const StyledAmenitiesPanelContainer = styled.div<{
+	$isPopupItem?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	gap: 24px;
@@ -159,7 +161,7 @@ export const StyledAmenitiesPanelContainer = styled.div`
 		@media (min-width: 768px) {
 			display: flex;
 			flex-direction: row;
-			gap: 24px;
+			gap: ${({ $isPopupItem }) => ($isPopupItem ? 16 : 24)}px;
 			flex-wrap: wrap;
 		}
 	}

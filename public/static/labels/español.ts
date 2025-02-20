@@ -1620,6 +1620,18 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 					'Cancela en cualquier momento antes de que comience tu experiencia.',
 			},
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '{0}: descubre solo lo mejor',
+			OUT_OF: 'N.º {0} de {1} en {2}',
+			DESCRIPTION:
+				'Te hemos seleccionado las 8 mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
+			RATINGS_LABEL: 'A más de {0} personas les encanta',
+			RATINGS_DESCRIPTION: 'Lee sus opiniones',
+			OVERVIEW_LABEL: 'Información general',
+			OVERVIEW_DESCRIPTION: '{0}: todo lo que tienes que saber',
+		},
+
 		PINNED_CARD_READ_MORE: 'Ver más sobre esta experiencia',
 	},
 

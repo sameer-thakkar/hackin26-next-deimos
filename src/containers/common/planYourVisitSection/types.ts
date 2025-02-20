@@ -21,4 +21,5 @@ export type TPlanYourVisitSectionProps = {
 	poiOpSchedules?: TOperatingHoursSchedule[];
 	location: TPoiLocation;
 	poiName: string;
+	isPopupItem?: boolean;
 };

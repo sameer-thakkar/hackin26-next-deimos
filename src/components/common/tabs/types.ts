@@ -11,6 +11,7 @@ export type TTabPanelProps = {
 	children: ReactElement;
 	active: boolean;
 	className?: string;
+	isPopupItem?: boolean;
 };
 
 export type TTabsProps = {

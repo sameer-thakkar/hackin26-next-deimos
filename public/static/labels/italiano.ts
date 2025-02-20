@@ -1621,6 +1621,18 @@ export const IT = {
 			LESS_INCLUSIONS: 'Meno inclusioni',
 			NEXT_AVAILABLE: 'Prossima disponibilità',
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Scopri il meglio di {0}',
+			OUT_OF: 'Numero {0} di {1} a {2}',
+			DESCRIPTION:
+				'Ci abbiamo pensato noi. Ecco 8 esperienze top selezionate su centinaia.',
+			RATINGS_LABEL: 'Oltre {0} viaggiatori amano questa esperienza',
+			RATINGS_DESCRIPTION: 'Scopri cosa dicono',
+			OVERVIEW_LABEL: 'Panoramica',
+			OVERVIEW_DESCRIPTION: '{0}: tutto quello che devi sapere',
+		},
+
 		PINNED_CARD_READ_MORE: 'Scopri di più sull’esperienza',
 	},
 

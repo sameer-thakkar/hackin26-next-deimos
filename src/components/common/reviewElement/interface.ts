@@ -2,6 +2,7 @@ import type { TReview } from 'ReduxTypes/review';
 
 export type TProps = TReview & {
 	experimentVariant?: string;
+	showCountryFlag?: boolean;
 	reviewerImageUrl?: string | null;
 	compactHeader?: boolean;
 	/**
@@ -10,6 +11,8 @@ export type TProps = TReview & {
 	 * @returns a boolean, if truthy opens in story mode
 	 */
 	onImageClick?: (index: number) => boolean;
+	isPopupItem?: boolean;
+	disableImageClick?: boolean;
 } & TExpandedProp;
 
 export type TExpandedProp = {

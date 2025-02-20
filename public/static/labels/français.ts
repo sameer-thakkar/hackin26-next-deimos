@@ -1631,6 +1631,18 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 					'Annulez à tout moment avant le début de la visite.',
 			},
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '{0} : Ne découvrez que le meilleur',
+			OUT_OF: '{0} sur {1} à {2}',
+			DESCRIPTION:
+				"Nous avons fait le travail pour vous : voici notre sélection des 8 meilleures expériences parmi des centaines d'autres.",
+			RATINGS_LABEL: '{0} autres personnes ont adoré',
+			RATINGS_DESCRIPTION: "Regardez ce qu'elles en disent",
+			OVERVIEW_LABEL: 'Aperçu',
+			OVERVIEW_DESCRIPTION: '{0} : Tout ce que vous devez savoir',
+		},
+
 		PINNED_CARD_READ_MORE: "En savoir plus sur l'expérience",
 	},
 

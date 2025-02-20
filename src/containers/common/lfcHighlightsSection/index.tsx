@@ -32,7 +32,10 @@ const ExpandableCarousel = dynamic(
 	() => import('Components/common/expandableCardCarousel'),
 );
 
-const CollectionHighlightSection = ({ highlights }: TProps) => {
+const CollectionHighlightSection = ({
+	highlights,
+	isPopupItem = false,
+}: TProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const [modalOpenIndex, setModalOpenIndex] = useState<number | null>(null);
 	const [modalOpen, setModalOpen] = useState<boolean>(false);
@@ -75,6 +78,7 @@ const CollectionHighlightSection = ({ highlights }: TProps) => {
 						}}
 						onClickSeeMore={handleModalOpen}
 						trackCardInView={trackCardViewed}
+						isPopupItem={isPopupItem}
 					/>
 				);
 			},

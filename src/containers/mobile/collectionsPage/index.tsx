@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
@@ -18,6 +18,7 @@ import {
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
+import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
@@ -36,12 +37,17 @@ import {
 } from 'Components/common/reviewSection/style';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
+import CollectionOverview from 'Components/mobile/collectionOverview';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
+import { Chevron } from 'Assets/commonSvgs';
 import { StarSvg } from 'Assets/svg/feedPage';
 import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
 
+import useABTesting from 'Hooks/useABTesting';
 import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
+import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
+import { usePopupTracking } from 'Hooks/usePopupTracking';
 import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
@@ -63,22 +69,36 @@ import {
 	truncateNumber,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getCurrentCity, getProductCard, isBot } from 'Utils/stateUtils';
+import {
+	getCollectionCitiesRanking,
+	getCollectionReviews,
+	getCurrentCity,
+	getProductCard,
+	isBot,
+} from 'Utils/stateUtils';
 
-import type { Videos } from 'ReduxTypes/collection';
+import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
+	PAGE_TYPE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { collectionsPageRecipe } from './styles';
+
+const CollectionReviewsSwipesheet = dynamic(
+	() => import('Components/mobile/collectionReviewsSwipesheet'),
+	{ ssr: false },
+);
 const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
 const ProductCard = dynamic(
 	() => import('Components/common/productCardComponent'),
@@ -512,6 +532,7 @@ enum ECollectionCardFilter {
 
 const CollectionsPage = ({
 	collectionsInfo,
+	collectionType,
 	lang,
 	prismicLongFormContent,
 	citiesMap,
@@ -536,6 +557,17 @@ const CollectionsPage = ({
 	);
 	const [isLoadingCards, setIsLoadingCards] = useState(false);
 	const [highlightTourId, setHighlightTourId] = useState(null);
+	const experiencesSectionRef = useRef<HTMLDivElement>(null);
+	const {
+		showOverview,
+		showReviews: showReviewsSwipesheet,
+		setShowOverview,
+		setShowReviews: setShowReviewsSwipesheet,
+	} = usePopupTracking({
+		collectionId: collectionsInfo.id,
+		collectionName: collectionsInfo.displayName,
+		isMobile: true,
+	});
 
 	const {
 		id,
@@ -560,6 +592,14 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
+	const isPoiCollection = collectionType === ECollectionType.POI;
+	const headerVariant = useABTesting({
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
+		shouldResolveVariant: isUser && isPoiCollection,
+	});
+	const isRevampedHeader =
+		headerVariant === VARIANTS.SHOW_REVAMPED_COLLECTION_HEADER;
+
 	const {
 		quickInfo,
 		aboutPoiDescription,
@@ -577,6 +617,24 @@ const CollectionsPage = ({
 	} = getAboutSectionPoiInfo(poiInfo);
 
 	const city = useSelector(state => getCurrentCity(state));
+	const { hasReviews, collectionRanking } = useSelector(state => {
+		const reviewData = getCollectionReviews(state, id);
+		const citiesRanking = getCollectionCitiesRanking(state, cityCode);
+		const collectionRank = citiesRanking?.findIndex(
+			(rank: number) => rank === id,
+		);
+
+		return {
+			hasReviews: !!(
+				reviewData?.reviews && reviewData?.reviews.length > 0
+			),
+			collectionRanking: {
+				rank: collectionRank + 1,
+				totalCount: citiesRanking?.length,
+			},
+		};
+	});
+
 	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
@@ -795,37 +853,127 @@ const CollectionsPage = ({
 		setHighlightTourId(productId);
 	};
 
+	const { showFloatingActionButton, trackViewAllExperiencesCTA } =
+		useFloatingActionButton(experiencesSectionRef, {
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]: displayName,
+			[ANALYTICS_PROPERTIES.CITY]: cityCode,
+			[ANALYTICS_PROPERTIES.PAGE_TYPE]: PAGE_TYPE.COLLECTION,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: PLATFORM_NAME.MOBILE,
+		});
+
+	const scrollToExperiencesSection = () => {
+		if (experiencesSectionRef.current) {
+			const offset = 24;
+			const elementPosition =
+				experiencesSectionRef.current.getBoundingClientRect().top;
+			const offsetPosition =
+				elementPosition + window.pageYOffset - offset;
+
+			setTimeout(() => {
+				window.scrollTo({
+					top: offsetPosition - offset,
+					behavior: 'smooth',
+				});
+			}, 150);
+		}
+	};
+
+	const styles = collectionsPageRecipe({
+		showFloatingActionButton,
+	});
+
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
-			<BreadCrumbContainer>
-				<BreadCrumb
-					linkTexts={linkTexts}
-					linkUrls={linkUrls}
-					isMobile
+
+			<Conditional if={isRevampedHeader}>
+				<div className={styles.floatingActionButtonContainer}>
+					<Button
+						as='button'
+						variant='primary'
+						size='small'
+						btnType='black'
+						state='default'
+						icon={
+							<Chevron
+								orientation='up'
+								strokeColor='white'
+								height={16}
+								width={16}
+							/>
+						}
+						iconPosition='trailing'
+						onClick={event => {
+							event.stopPropagation();
+							trackViewAllExperiencesCTA();
+							scrollToExperiencesSection();
+						}}
+						primaryText={strings.CPEX_VIEW_ALL}
+						className={styles.floatingActionButton}
+					/>
+				</div>
+
+				<CuratedCollectionHeader
+					id={id}
+					displayName={collectionDisplayName}
+					subtext={subtext}
+					cityCode={cityCode}
+					image={heroImageUrl}
+					video={videos[0]?.url}
+					ratingsInfo={ratingsInfo}
+					hasOverview={
+						attractionAndMustSeeFeatures?.length &&
+						attractionAndMustSeeFeatures?.length > 0
+					}
+					hasReviews={hasReviews}
+					collectionRanking={collectionRanking}
+					onOverviewClick={() => setShowOverview(true)}
+					onReviewsClick={() => setShowReviewsSwipesheet(true)}
 				/>
-			</BreadCrumbContainer>
-			<HeadingSection>
-				{getCollectionRating()}
-				<LH1 className={'collection-name'}>{collectionDisplayName}</LH1>
-				<Conditional if={subtext}>
-					<ReadMoreBox height={68} readMoreHeight={48}>
-						<LH2 className={'collection-desc'}>{subtext}</LH2>
-					</ReadMoreBox>
+
+				<Conditional if={showReviewsSwipesheet}>
+					<CollectionReviewsSwipesheet
+						collectionId={id}
+						onClose={() => setShowReviewsSwipesheet(false)}
+						onCtaClick={scrollToExperiencesSection}
+					/>
 				</Conditional>
-				<Conditional
-					if={operatingSchedules?.length || recommendedDuration}
-				>
-					<div className='operating-hour-tag-wrapper'>
-						<OperatingHourTag
-							operatingSchedules={operatingSchedules}
-							poiName={poiName}
-							lang={lang}
-							recommendedDuration={recommendedDuration}
-						/>
-					</div>
-				</Conditional>
-			</HeadingSection>
+			</Conditional>
+
+			<Conditional if={!isRevampedHeader}>
+				<BreadCrumbContainer>
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						isMobile
+					/>
+				</BreadCrumbContainer>
+
+				<HeadingSection>
+					{getCollectionRating()}
+					<LH1 className={'collection-name'}>
+						{collectionDisplayName}
+					</LH1>
+					<Conditional if={subtext}>
+						<ReadMoreBox height={68} readMoreHeight={48}>
+							<LH2 className={'collection-desc'}>{subtext}</LH2>
+						</ReadMoreBox>
+					</Conditional>
+					<Conditional
+						if={operatingSchedules?.length || recommendedDuration}
+					>
+						<div className='operating-hour-tag-wrapper'>
+							<OperatingHourTag
+								operatingSchedules={operatingSchedules}
+								poiName={poiName}
+								lang={lang}
+								recommendedDuration={recommendedDuration}
+							/>
+						</div>
+					</Conditional>
+				</HeadingSection>
+			</Conditional>
 
 			<Conditional if={pinnedCardId && useOldDesign}>
 				<PinnedSection highlightedCard={hasValidHighlightedTGID}>
@@ -858,8 +1006,27 @@ const CollectionsPage = ({
 				</PinnedSection>
 			</Conditional>
 
+			<Conditional if={showOverview}>
+				<CollectionOverview
+					poiInfo={poiInfo}
+					personaAffinityTags={personaAffinityTags}
+					highlights={attractionAndMustSeeFeatures}
+					transportationOptions={transportationOptions}
+					amenities={amenities}
+					accessibility={accessibility}
+					itemRestrictions={itemRestrictions}
+					clothingRestrictions={clothingRestrictions}
+					guestRestrictions={guestRestrictions}
+					entrances={entrances}
+					timingNotes={timingNotes}
+					poiOpSchedules={poiOpSchedules}
+					onClose={() => setShowOverview(false)}
+					onCtaClick={scrollToExperiencesSection}
+				/>
+			</Conditional>
+
 			<Conditional if={!useOldDesign}>
-				<RevampedCardSection>
+				<RevampedCardSection ref={experiencesSectionRef}>
 					<Conditional if={availableFilters.length}>
 						<RevampedFilterSection>
 							{dateFilters.map(filter => {
@@ -1238,6 +1405,18 @@ const CollectionsPage = ({
 					</FeedSectionContainer>
 				</LazyComponent>
 			</Conditional>
+
+			<Conditional if={isRevampedHeader}>
+				<LazyComponent>
+					<BreadCrumb
+						linkTexts={linkTexts}
+						linkUrls={linkUrls}
+						isMobile
+					/>
+					<SpaceBlock />
+				</LazyComponent>
+			</Conditional>
+
 			<LazyComponent>
 				<DownloadSection />
 			</LazyComponent>

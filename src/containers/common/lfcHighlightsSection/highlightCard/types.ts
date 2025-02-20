@@ -10,6 +10,7 @@ export type THighlightProps = THighlightContentBody & {
 	isIntersecting?: boolean;
 	scrolledPast: boolean;
 	media: TMedia<MediaType.IMAGE>;
+	isPopupItem?: boolean;
 	onClickSeeMore?: (index: number) => void;
 	trackCardInView?: (index: number) => void;
 };

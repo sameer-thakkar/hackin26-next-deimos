@@ -15,6 +15,7 @@ const initialState: CollectionByIdStoreType = {
 	byCityCodeAndPersonaId: {},
 	byCityCodeAndSubCategoryId: {},
 	similarCollections: {},
+	collectionCitiesRanking: {},
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -248,6 +249,16 @@ export const collectionsStore = (state = initialState, action) => {
 				byCardIdsV2: {
 					...state.byCardIdsV2,
 					...mapObject,
+				},
+			};
+		}
+		case ActionTypes.RECEIVE_COLLECTION_CITIES_RANKING: {
+			const { cityCode, collectionIds } = action.payload;
+			return {
+				...state,
+				collectionCitiesRanking: {
+					...state.collectionCitiesRanking,
+					[cityCode]: collectionIds,
 				},
 			};
 		}

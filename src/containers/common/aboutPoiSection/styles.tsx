@@ -22,7 +22,9 @@ export const StyledDesc = styled.div`
 	}
 `;
 
-export const StyledPersonaTagsContainer = styled.div`
+export const StyledPersonaTagsContainer = styled.div<{
+	$isPopupItem?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	gap: 1.25rem;
@@ -45,7 +47,8 @@ export const StyledPersonaTagsContainer = styled.div`
 		}
 	}
 	.title {
-		color: ${colors.GREY_DS.G2};
+		color: ${({ $isPopupItem }) =>
+			$isPopupItem ? colors.GREY[22] : colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)};
 		@media (min-width: 768px) {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
@@ -60,11 +63,14 @@ export const StyledPersonaTagsContainer = styled.div`
 	}
 `;
 
-export const StyledPersonaTag = styled.span`
+export const StyledPersonaTag = styled.span<{
+	$isPopupItem?: boolean;
+}>`
 	background-color: ${colors.GREY.FLOATING};
 	color: ${colors.PURPS_DARK};
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-	padding: 0.5rem 0.75rem 0.5625rem;
+	padding: ${({ $isPopupItem }) =>
+		!$isPopupItem ? '0.5rem 0.75rem 0.5625rem' : '0.5rem'};
 	border-radius: 1.25rem;
 	white-space: nowrap;
 	@media (min-width: 768px) {
@@ -72,18 +78,24 @@ export const StyledPersonaTag = styled.span`
 	}
 `;
 
-export const StyledHr = styled.hr`
+export const StyledHr = styled.hr<{
+	$isPopupItem?: boolean;
+}>`
 	margin: 0.9375rem 0;
 	color: ${colors.GREY_DS.G6};
+
 	@media (min-width: 768px) {
-		margin: 2.25rem 0;
+		margin: ${({ $isPopupItem }) =>
+			$isPopupItem ? '1.5rem 0 1.25rem' : '2.25rem 0'};
 	}
 `;
 
-export const StyledInfoPointsContainer = styled.div`
+export const StyledInfoPointsContainer = styled.div<{
+	$isPopupItem?: boolean;
+}>`
 	display: flex;
 	flex-wrap: wrap;
-	gap: 1.5rem;
+	gap: ${({ $isPopupItem }) => ($isPopupItem ? 1 : 1.5)}rem;
 `;
 
 export const StyledQuickInfo = styled.div`

@@ -1207,7 +1207,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Top experiences',
-
 		COMPARISON_TABLE: {
 			SELECT_DATE: 'Select a Date',
 			DURATION: 'Duration',
@@ -1217,6 +1216,16 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			MORE_INCLUSIONS: 'More Inclusions',
 			LESS_INCLUSIONS: 'Less Inclusions',
 			NEXT_AVAILABLE: 'Next Available',
+		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Experience only the best of {0}',
+			OUT_OF: '#{0} out of {1} in {2}',
+			DESCRIPTION:
+				'We’ve done the hard work - Find only the best 8 experiences from hundreds of them so you can choose easily.',
+			RATINGS_LABEL: '{0}+ travellers love this',
+			RATINGS_DESCRIPTION: 'See what they have to say',
+			OVERVIEW_LABEL: 'Overview',
+			OVERVIEW_DESCRIPTION: 'Know all the ins and outs of {0}',
 		},
 	},
 

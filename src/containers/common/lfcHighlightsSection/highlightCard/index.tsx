@@ -45,6 +45,7 @@ export const HighlightCard = ({
 	isIntersecting = false,
 	scrolledPast = false,
 	media,
+	isPopupItem = false,
 	onClickSeeMore,
 	trackCardInView,
 }: THighlightProps) => {
@@ -98,24 +99,28 @@ export const HighlightCard = ({
 				</div>
 				<div className='card-content'>
 					<LSpan className='card-content-heading'>{name}</LSpan>
-					<div ref={cardRef} className='description-container'>
-						<p
-							className='description'
-							dangerouslySetInnerHTML={{ __html: description }}
-						/>
-						{isIntersecting && isOverflowing && (
-							<div className='see-more-container'>
-								<div className='content-fade' />
-								<span
-									className='see-more-btn'
-									onClick={() => onClickSeeMore?.(index)}
-								>
-									{strings.SEE_MORE}
-									<PlusIconSvg stroke={colors.WHITE} />
-								</span>
-							</div>
-						)}
-					</div>
+					<Conditional if={!isPopupItem}>
+						<div ref={cardRef} className='description-container'>
+							<p
+								className='description'
+								dangerouslySetInnerHTML={{
+									__html: description,
+								}}
+							/>
+							{isIntersecting && isOverflowing && (
+								<div className='see-more-container'>
+									<div className='content-fade' />
+									<span
+										className='see-more-btn'
+										onClick={() => onClickSeeMore?.(index)}
+									>
+										{strings.SEE_MORE}
+										<PlusIconSvg stroke={colors.WHITE} />
+									</span>
+								</div>
+							)}
+						</div>
+					</Conditional>
 				</div>
 			</div>
 		</StyledHighlightMwebCard>

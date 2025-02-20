@@ -9,6 +9,7 @@ export type TAmenitiesPanelProps = {
 	data: TAmenities[];
 	variant: 'purps' | 'blue';
 	isActive?: boolean;
+	isPopupItem?: boolean;
 };
 export type TAmenitiesCardProps = {
 	iconUrl: string;
@@ -17,6 +18,7 @@ export type TAmenitiesCardProps = {
 	description: string | null;
 	onClickMore?: () => void;
 	isActive: boolean;
+	isPopupItem?: boolean;
 };
 export type TEntrances = {
 	name: string;

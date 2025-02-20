@@ -14,8 +14,9 @@ export const useBodyScrollLock = (lockScroll: boolean = false) => {
 	};
 
 	useEffect(() => {
-		toggleBodyOverflow(lockScroll);
-
-		return () => toggleBodyOverflow(false);
+		if (lockScroll) {
+			toggleBodyOverflow(true);
+			return () => toggleBodyOverflow(false);
+		}
 	}, [lockScroll]);
 };

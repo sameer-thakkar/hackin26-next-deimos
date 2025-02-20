@@ -158,21 +158,23 @@ class Modal extends React.Component<OwnProps> {
 	};
 
 	componentDidMount() {
-		this.toggleBodyOverflow(this.props.open);
+		if (this.props.open) {
+			this.toggleBodyOverflow(true);
+		}
 		window.addEventListener('keydown', this.handleKeyDown);
 	}
 
-	UNSAFE_componentWillReceiveProps(nextProps: any) {
-		this.toggleBodyOverflow(nextProps.open);
+	componentDidUpdate(prevProps: OwnProps) {
+		if (prevProps.open !== this.props.open) {
+			this.toggleBodyOverflow(this.props.open ?? false);
+		}
 	}
 
 	componentWillUnmount() {
-		this.toggleBodyOverflow(false);
+		if (this.props.open) {
+			this.toggleBodyOverflow(false);
+		}
 		window.removeEventListener('keydown', this.handleKeyDown);
-	}
-
-	bodyHasOverflowHidden() {
-		return window.document.body.className.includes('overflow-hidden');
 	}
 
 	handleKeyDown = (event: KeyboardEvent) => {
@@ -182,18 +184,14 @@ class Modal extends React.Component<OwnProps> {
 		}
 	};
 
-	toggleBodyOverflow = (isOpen: any) => {
-		if (isOpen === true && !this.bodyHasOverflowHidden()) {
-			window.document.body.className +=
-				window.document.body.className === ''
-					? 'overflow-hidden'
-					: ' overflow-hidden';
-		} else if (!isOpen) {
-			window.document.body.className =
-				window.document.body.className.replace(
-					/(?:\soverflow-hidden|overflow-hidden\s|^overflow-hidden)/,
-					'',
-				);
+	toggleBodyOverflow = (isOpen: boolean) => {
+		if (typeof window === 'undefined' || !window.document) return;
+
+		const bodyClass = window.document.body.classList;
+		if (isOpen) {
+			bodyClass.add('overflow-hidden');
+		} else {
+			bodyClass.remove('overflow-hidden');
 		}
 	};
 

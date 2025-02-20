@@ -131,7 +131,9 @@ export const ReadMoreBtn = styled.button`
 	}
 `;
 
-export const DesktopCarouselContainer = styled.div`
+export const DesktopCarouselContainer = styled.div<{
+	$disableImageClick?: boolean;
+}>`
 	max-width: 49.5rem;
 	margin: 20px 0 32px 0;
 	width: 100%;
@@ -149,7 +151,8 @@ export const DesktopCarouselContainer = styled.div`
 			height: 15rem;
 			margin-right: 1.5rem;
 			border-radius: 0.375rem;
-			cursor: pointer;
+			cursor: ${({ $disableImageClick }) =>
+				$disableImageClick ? 'default' : 'pointer'};
 
 			img {
 				width: 11.25rem;
@@ -165,10 +168,13 @@ export const DesktopCarouselContainer = styled.div`
 	}
 `;
 
-export const MobileCarouselContainer = styled.div<TExpandedProp>`
+export const MobileCarouselContainer = styled.div<
+	TExpandedProp & { $isPopupItem?: boolean }
+>`
 	display: flex;
 	margin-top: ${({ $isExpanded }) => ($isExpanded ? 0 : 1)}rem;
-	margin-bottom: ${({ $isExpanded }) => ($isExpanded ? 0 : 2)}rem;
+	margin-bottom: ${({ $isExpanded, $isPopupItem }) =>
+		$isExpanded || $isPopupItem ? 0 : 2}rem;
 `;
 
 const mobileCarouselWrapperExpandedStyles = css`

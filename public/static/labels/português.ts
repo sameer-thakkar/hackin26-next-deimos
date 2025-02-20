@@ -1589,6 +1589,18 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			LESS_INCLUSIONS: 'Menos inclusões',
 			NEXT_AVAILABLE: 'Próxima data disponível',
 		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Aproveite o que há de melhor em {0}',
+			OUT_OF: 'Nº {0} de {1} em {2}',
+			DESCRIPTION:
+				'Fizemos o trabalho pesado por você: confira apenas as 8 melhores experiências entre centenas para facilitar sua escolha.',
+			RATINGS_LABEL: 'Mais de {0} viajantes curtiram',
+			RATINGS_DESCRIPTION: 'Veja o que eles têm a dizer',
+			OVERVIEW_LABEL: 'Visão geral',
+			OVERVIEW_DESCRIPTION: 'Saiba tudo sobre {0}',
+		},
+
 		PINNED_CARD_READ_MORE: 'Saiba mais sobre a experiência',
 	},
 
