@@ -38,6 +38,7 @@ import {
 	getCollectionCitiesRanking,
 	getCurrentCity,
 	getDeviceType,
+	getPoiInfo,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -510,6 +511,7 @@ CollectionsPage.getInitialProps = async ({
 	})}`;
 
 	const urlSlugs = urlSlugsMutable;
+
 	const pagePromisesList = [
 		...(isDayTripCollection
 			? [earlyDayTripCollectionFetchPromise()]
@@ -521,14 +523,6 @@ CollectionsPage.getInitialProps = async ({
 						fetchCollectionsInfoById({ id, cityCode, lang }),
 					),
 			  ]),
-		store.dispatch(
-			fetchPoiInfo({
-				collectionId: id,
-				operatingSchedules: true,
-				content: true,
-				location: true,
-			}),
-		),
 		store.dispatch(changeCity({ cityCode })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
@@ -556,6 +550,14 @@ CollectionsPage.getInitialProps = async ({
 				collectionId: Number(id),
 				limit: 16,
 				lang,
+			}),
+		),
+		store.dispatch(
+			fetchPoiInfo({
+				collectionId: id,
+				operatingSchedules: true,
+				content: true,
+				location: true,
 			}),
 		),
 	];
@@ -630,18 +632,24 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	let prismicLongFormUID = `c-${id}`;
-	if (isServer) {
-		pagePromisesList.push(
-			getPrismicSlicesFromApi({
-				uid: prismicLongFormUID,
-				lang,
-				bypassCache,
-				state: store.getState(),
-				currentUrl,
-			}),
-		);
+
+	await Promise.all(pagePromisesList);
+
+	const poiInfo = getPoiInfo(store.getState(), {
+		collectionID: Number(id),
+	})?.[0];
+
+	let serverPrismicLongFormContent: Record<string, any> = {};
+	if (isServer && !poiInfo) {
+		serverPrismicLongFormContent = await getPrismicSlicesFromApi({
+			uid: prismicLongFormUID,
+			lang,
+			bypassCache,
+			state: store.getState(),
+			currentUrl,
+		});
 	}
-	const promiseResponsesList = await Promise.all(pagePromisesList);
+
 	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
 	if (collectionInfo && collectionInfo.apiError) {
 		const {
@@ -660,8 +668,6 @@ CollectionsPage.getInitialProps = async ({
 		noIndex: collectionNoIndexTag,
 		ratingsInfo,
 	} = collectionInfo;
-	const serverPrismicLongFormContent =
-		promiseResponsesList.find(result => !!result?.slices) ?? {};
 	const { slices } = serverPrismicLongFormContent;
 
 	const queryParamsString = getStringifiedQueryFromObject(

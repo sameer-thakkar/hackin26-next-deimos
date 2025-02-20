@@ -123,6 +123,7 @@ export const groupSlices = (slices, allowImmediateNesting = false) => {
 			ref.slices.push(slice);
 		}
 	});
+
 	return groups.slices;
 };
 
