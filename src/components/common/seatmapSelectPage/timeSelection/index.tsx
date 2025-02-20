@@ -281,7 +281,9 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 				const time2 = partTwoTime
 					? new Date(`1970-01-01T${partTwoTime}Z`)
 					: null;
-				let interval = '2hr 20min';
+				let interval = `${2}${strings.BOOKING_PAGE_TIME.HOUR} ${20}${
+					strings.BOOKING_PAGE_TIME.MINUTE
+				}`;
 				if (time2 && time1) {
 					const diffInMilliseconds =
 						Number(time2) -
@@ -293,7 +295,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 					const minutes = Math.floor(
 						(diffInMilliseconds % (1000 * 60 * 60)) / (1000 * 60),
 					);
-					interval = `${hours}hr ${minutes}min`;
+					interval = `${hours}${strings.BOOKING_PAGE_TIME.HOUR} ${minutes}${strings.BOOKING_PAGE_TIME.MINUTE}`;
 				}
 				return (
 					<>
@@ -312,7 +314,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 									)}
 									<div className='duration'>
 										<Sandclock />
-										<p>{strings.DURATION}: 2hr 40min</p>
+										<p>
+											{strings.DURATION}:{' '}
+											{`2${strings.BOOKING_PAGE_TIME.HOUR} 40${strings.BOOKING_PAGE_TIME.MINUTE}`}
+										</p>
 									</div>
 								</div>
 							</div>
@@ -330,7 +335,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 									)}
 									<div className='duration'>
 										<Sandclock />
-										<p>{strings.DURATION}: 2hr 35min</p>
+										<p>
+											{strings.DURATION}:{' '}
+											{`2${strings.BOOKING_PAGE_TIME.HOUR} 35${strings.BOOKING_PAGE_TIME.MINUTE}`}
+										</p>
 									</div>
 								</div>
 							</div>

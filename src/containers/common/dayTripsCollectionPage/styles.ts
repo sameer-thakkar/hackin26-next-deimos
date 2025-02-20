@@ -54,7 +54,7 @@ export const dayTripsCollectionPageRecipe = sva({
 		isDesktop: {
 			false: {
 				collectionPageContainer: {
-					paddingY: 'space.32',
+					paddingY: 'space.24',
 				},
 				reviewSectionContainer: {
 					marginTop: 'space.40',

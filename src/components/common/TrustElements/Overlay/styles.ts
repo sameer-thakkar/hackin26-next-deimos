@@ -114,11 +114,11 @@ export const overlayStyles = sva({
 
 		backdrop: {
 			position: 'fixed',
-			content: '',
+			content: ' ',
 			background: 'core.primary.black',
-			top: '[3.75rem]',
-			height: '100vh',
-			width: '100vw',
+			top: '[0]',
+			height: '[100vh]',
+			width: '[100vw]',
 			left: 0,
 			zIndex: 1,
 			opacity: 'opacity.0',
@@ -131,8 +131,8 @@ export const overlayStyles = sva({
 		},
 
 		portal: {
-			zIndex: 10001,
-			pos: 'fixed',
+			zIndex: 100002, // header is 100001
+			position: 'fixed',
 		},
 	},
 });

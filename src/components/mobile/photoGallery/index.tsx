@@ -130,7 +130,7 @@ const PhotoGallery = ({
 				background: colors.GREY[22],
 				textAlign: 'center',
 				color: colors.WHITE,
-				padding: '1.6rem 2.4rem',
+				padding: '1rem 1.5rem',
 				borderRadius: '1.2rem 1.2rem 0 0',
 				marginBottom: '0',
 			}}
@@ -138,6 +138,7 @@ const PhotoGallery = ({
 				padding: 0,
 				overflow: 'hidden',
 				height: '75vh',
+				minHeight: '39.75rem',
 			}}
 			wrapperStyles={{
 				padding: 0,

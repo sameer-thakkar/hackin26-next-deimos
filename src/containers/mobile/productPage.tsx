@@ -249,6 +249,10 @@ const ProductPageWrapper = styled.div<{
 	.itinerary-section {
 		max-width: calc(100vw - 3rem);
 	}
+
+	.accordion-content .heading {
+		margin-top: 0;
+	}
 `;
 
 const BannerContainer = styled.section`

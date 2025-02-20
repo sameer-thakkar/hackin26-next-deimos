@@ -101,7 +101,7 @@ export const CarouselContainer = styled.div<{ $activeSection: string }>`
 	z-index: -1;
 	width: 100%;
 	${({ $activeSection }) =>
-		$activeSection === 'reviews' ? 'height: 85vh;' : 'height: 14.6484rem'};
+		$activeSection === 'reviews' ? 'height: 85vh;' : 'height: 16.8125rem'};
 	margin: 0 auto;
 	overflow: hidden;
 	${({ $activeSection }) =>

@@ -100,7 +100,11 @@ const CommonHeader = (props: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
-		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) return;
+		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) {
+			setTransparentBar(false);
+			return;
+		}
+
 		setTransparentBar(true);
 		const observer = new IntersectionObserver(([entry]) => {
 			if (entry.isIntersecting) {

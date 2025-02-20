@@ -34,13 +34,15 @@ const StyledPickerItem = styled.div<{ $isActive: boolean }>`
 		background-color: ${colors.GREY_DS.G8};
 	}
 `;
-const StyledAnchor = styled.a`
+const StyledAnchor = styled.a<{ $isActive: boolean }>`
 	padding: 0.5rem;
 	display: flex;
 	flex-direction: row;
 	justify-items: flex-start;
 	gap: 8px;
 	align-items: center;
+	color: ${({ $isActive }) =>
+		$isActive ? colors.BRAND_COLORS.PURPS : colors.GREY_DS.G2} !important;
 `;
 
 const LanguageList = (props: any) => {
@@ -136,6 +138,7 @@ const LanguageList = (props: any) => {
 					href={isFallback ? undefined : url}
 					as={isFallback ? 'div' : 'a'}
 					className='core-language-link block'
+					$isActive={code === languageCode}
 				>
 					{displayName}
 				</StyledAnchor>

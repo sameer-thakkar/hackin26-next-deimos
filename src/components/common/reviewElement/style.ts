@@ -93,7 +93,11 @@ export const ReviewContentWrapper = styled.div`
 	flex: 1;
 	word-break: break-word;
 	hyphens: auto;
-	margin-top: 0.75rem;
+	margin-top: 0.25rem;
+
+	@media only screen and (min-width: 768px) {
+		margin-top: 0.75rem;
+	}
 `;
 
 export const reviewContentExpanded = css`

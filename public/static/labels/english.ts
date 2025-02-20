@@ -1881,9 +1881,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Select',
-		PHOTO_GALLERY: 'Photo Gallery',
-		HEADOUT_GALLERY: 'Headout Gallery',
-		GUEST_SNAPSHOTS: 'Guest Snapshots',
+		PHOTO_GALLERY: 'Photo gallery',
+		HEADOUT_GALLERY: 'Headout gallery',
+		GUEST_SNAPSHOTS: 'Guest snapshots',
 	},
 
 	LIVE_INVENTORY: {
@@ -2220,12 +2220,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		WHY_WITH_HO: {
 			TITLE: 'Book stress free with Headout',
 			CURATED_EXPERIENCES: {
-				TITLE: 'Simple decision making with carefully chosen experiences. ',
+				TITLE: 'Simple decision making with carefully chosen experiences',
 				DESCRIPTION:
 					'We handle every detail from transfers to meals so you have a memorable trip.',
 			},
 			EXPERT_GUIDES: {
-				TITLE: 'Experience the trip through the eyes of a local expert.',
+				TITLE: 'Experience the trip through the eyes of a local expert',
 				DESCRIPTION:
 					'Our guides bring rich insights and memorable stories to every journey.',
 			},
