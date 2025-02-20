@@ -263,6 +263,7 @@ const PhotoGallery = ({
 												}}
 												width={800}
 												height={500}
+												density={2.1}
 												layout='fill'
 												src={item?.url}
 												alt={item?.name}
@@ -310,6 +311,7 @@ const PhotoGallery = ({
 											<Image
 												width={160}
 												height={100}
+												density={2.1}
 												src={item.url}
 												alt={item.alt}
 												className={
@@ -347,6 +349,7 @@ const PhotoGallery = ({
 										src={reviewData?.reviewerImageUrl}
 										height={32}
 										width={32}
+										density={2.1}
 										alt={reviewData?.nonCustomerName}
 										enhance
 									/>

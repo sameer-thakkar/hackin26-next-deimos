@@ -83,6 +83,7 @@ const CarouselItem = ({
 				src={url}
 				width={width}
 				height={height}
+				density={2.1}
 				alt={fileName}
 				onLoad={onLoad}
 				enhance

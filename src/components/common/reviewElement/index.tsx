@@ -147,6 +147,7 @@ export default function ReviewElement({
 			<Image
 				width={180}
 				height={240}
+				density={2.1}
 				layout={'fill'}
 				src={url}
 				alt='review-image'
@@ -176,6 +177,7 @@ export default function ReviewElement({
 			<Image
 				width={isExpanded ? 80 : 98}
 				height={isExpanded ? 106 : 132}
+				density={2.1}
 				src={url}
 				alt='review-image'
 				enhance
@@ -231,6 +233,7 @@ export default function ReviewElement({
 								}
 								width={isExpanded ? 36 : 48}
 								height={isExpanded ? 36 : 48}
+								density={2.1}
 							/>
 						</ReviewerImage>
 
@@ -264,6 +267,7 @@ export default function ReviewElement({
 								}
 								width={isExpanded ? 36 : 48}
 								height={isExpanded ? 36 : 48}
+								density={2.1}
 							/>
 							<Conditional
 								if={nonCustomerCountryCode && !hideCountryFlag}
@@ -279,6 +283,7 @@ export default function ReviewElement({
 										}
 										height={14}
 										width={14}
+										density={2.1}
 										className='country-flag'
 									/>
 								</ReviewerCountryFlag>

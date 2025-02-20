@@ -129,6 +129,7 @@ const ProductBannerCarousel: React.FC<
 					<Image
 						width={IMAGE_BANNER_WIDTH}
 						height={IMAGE_BANNER_HEIGHT}
+						density={2.1}
 						src={item.url}
 						alt={item.alt}
 						priority={index === 0}

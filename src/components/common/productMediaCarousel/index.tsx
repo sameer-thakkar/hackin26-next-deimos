@@ -219,6 +219,7 @@ const ProductCardMediaCarousel = ({
 							src={image.url}
 							width={width}
 							height={height}
+							density={2.1}
 							alt={image?.altText ?? image?.alt ?? ''}
 							title={image?.title}
 							layout={'responsive'}

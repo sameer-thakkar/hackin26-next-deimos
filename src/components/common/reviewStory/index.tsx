@@ -84,6 +84,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 					useImg
 					width={438}
 					height={700}
+					density={2.1}
 					layout='fill'
 					src={currentStory}
 					alt='review-image'
@@ -206,5 +207,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 		);
 	},
 );
+
+ReviewStory.displayName = 'ReviewStory';
 
 export default ReviewStory;

@@ -58,6 +58,7 @@ const CityCard: React.FC<TCityCardV2Props> = ({
 							src={imageURL}
 							width={180}
 							height={180}
+							density={2.1}
 							alt={displayName}
 						/>
 					</div>

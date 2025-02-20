@@ -193,6 +193,7 @@ const MultiMediaBanner = ({
 							alt={image?.alt}
 							width={292}
 							height={183}
+							density={2.1}
 							onClick={() =>
 								handleShowGallery(index + (hasVideo ? +2 : 1))
 							}
@@ -208,6 +209,7 @@ const MultiMediaBanner = ({
 					alt={imageUploads[1]?.alt}
 					width={596}
 					height={372}
+					density={2.1}
 					onClick={() => handleShowGallery(hasVideo ? 2 : 1)}
 				/>
 			</div>
@@ -251,6 +253,7 @@ const MultiMediaBanner = ({
 						alt={imageUploads[0]?.alt}
 						width={620}
 						height={387.5}
+						density={2.1}
 						onClick={() => handleShowGallery(0)}
 					/>
 					{hasVideo && (

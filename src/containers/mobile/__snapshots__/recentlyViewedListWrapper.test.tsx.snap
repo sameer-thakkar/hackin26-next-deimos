@@ -507,7 +507,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/269ad1b788f7d342f0ad3afcde88bc2b-28984combo.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/269ad1b788f7d342f0ad3afcde88bc2b-28984combo.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -633,7 +633,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/25eae30a3a4d3f7bc44571fe7b6bca47-6732-rome-vatican-museums---sistine-chapel-tickets-20.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/25eae30a3a4d3f7bc44571fe7b6bca47-6732-rome-vatican-museums---sistine-chapel-tickets-20.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -768,7 +768,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/tour/33822/TOUR-IMAGE/e29cb4d2-d8df-48fa-8f39-ed091843bb74-17700-queenstown-30-minute-classic-whale-watch-flight-from-kaikoura-01.jpeg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/tour/33822/TOUR-IMAGE/e29cb4d2-d8df-48fa-8f39-ed091843bb74-17700-queenstown-30-minute-classic-whale-watch-flight-from-kaikoura-01.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -903,7 +903,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/78af84ad0c2a7240f96a2b6bff31e825-16683-santorini-luxury-daytime-or-sunset-santorini-catamaran-cruise-with-meal---open-bar-03.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/78af84ad0c2a7240f96a2b6bff31e825-16683-santorini-luxury-daytime-or-sunset-santorini-catamaran-cruise-with-meal---open-bar-03.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1072,7 +1072,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/e7cc6fdf1e4af333475a0f4c83647115-27320-rome-naples-and-pompeii-smart-day-tour-from-rome-01.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/e7cc6fdf1e4af333475a0f4c83647115-27320-rome-naples-and-pompeii-smart-day-tour-from-rome-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1207,7 +1207,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/43bf66e71785486b78297c978b580483-25938-phuket-phi-phi--maya--pileh--monkey-beach--and-khai-island-from-phuket-by-speedboat-01.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/43bf66e71785486b78297c978b580483-25938-phuket-phi-phi--maya--pileh--monkey-beach--and-khai-island-from-phuket-by-speedboat-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1369,7 +1369,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/3f124c35166edef536df56346068c838-6114-MoulinRougeShowwithChampagne-001232.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/3f124c35166edef536df56346068c838-6114-MoulinRougeShowwithChampagne-001232.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1528,7 +1528,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/e1421939dc1737f7b299d44ede22ceb0-17854-Barcelona-TicketstoMontserratMonasteryExperiencewithAudioGuide-11.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/e1421939dc1737f7b299d44ede22ceb0-17854-Barcelona-TicketstoMontserratMonasteryExperiencewithAudioGuide-11.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1687,7 +1687,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/d26393f7dfb72eeff192c428bab5e9ff-13402-london-back-to-the-future-01.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/d26393f7dfb72eeff192c428bab5e9ff-13402-london-back-to-the-future-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -1846,7 +1846,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/57be90a1b6511929c431e01cc9916e92-17447.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/57be90a1b6511929c431e01cc9916e92-17447.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2015,7 +2015,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/2df34b546a170836b2b8f8d83d33fbd9-1864-Dubai-TicketstoBurjKhalifaAtTheTopLevel148-124-125-06.jpeg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/2df34b546a170836b2b8f8d83d33fbd9-1864-Dubai-TicketstoBurjKhalifaAtTheTopLevel148-124-125-06.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2179,7 +2179,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/tour/10999/TOUR-IMAGE/650551bf-594b-407d-ba69-e8dc73801fe3-6028-dubai-rooftop-brunch-at-the-burj-club-01.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/tour/10999/TOUR-IMAGE/650551bf-594b-407d-ba69-e8dc73801fe3-6028-dubai-rooftop-brunch-at-the-burj-club-01.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2309,7 +2309,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/36bac8250580150a3acede69426f1bfe-AdobeStock-364749744-Editorial-Use-Only.jpeg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/36bac8250580150a3acede69426f1bfe-AdobeStock-364749744-Editorial-Use-Only.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2468,7 +2468,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/c51d352ff6fbf3476c144d2f2cbbf2ac-AdobeStock-94843956.jpeg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/c51d352ff6fbf3476c144d2f2cbbf2ac-AdobeStock-94843956.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2597,7 +2597,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/tour/4699/TOUR-IMAGE/09d6461c-6ee9-472d-8472-caf1d99eae52-ba4d35ac-9e31-4a4f-936a-a166abf87777-1866-dubai-burj-khalifa-at-the-top--level-124---125--03.jpeg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/tour/4699/TOUR-IMAGE/09d6461c-6ee9-472d-8472-caf1d99eae52-ba4d35ac-9e31-4a4f-936a-a166abf87777-1866-dubai-burj-khalifa-at-the-top--level-124---125--03.jpeg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
@@ -2766,7 +2766,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                         decoding="async"
                         height="204"
                         loading="lazy"
-                        src="https://cdn-imgix.headout.com/media/images/0b9fb97c487b551be1f0aa393d8feb9a-3336-StandardTicketstotheLondonEye---006.jpg?w=490.5&h=306&crop=faces&auto=compress%2Cformat&fit=min"
+                        src="https://cdn-imgix.headout.com/media/images/0b9fb97c487b551be1f0aa393d8feb9a-3336-StandardTicketstotheLondonEye---006.jpg?w=686.7&h=428.40000000000003&crop=faces&auto=compress%2Cformat&fit=min"
                         style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
                         width="327"
                       />
