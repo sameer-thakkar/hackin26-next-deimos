@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import Marquee from 'react-light-marquee';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -71,13 +71,9 @@ const TopOffers = ({
 	return (
 		<div className={styles.container}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
-				<Text
-					as='h2'
-					className={styles.title + ' core-section-header-container'}
-					marginBottom={'space.16'}
-				>
+				<h2 className={styles.title + ' core-section-header-container'}>
 					{strings.DEAL_OR_NO_DEAL}
-				</Text>
+				</h2>
 			</TrackScrollIntoView>
 			<MobileCarousel gridSpace='small'>
 				{productCardsData

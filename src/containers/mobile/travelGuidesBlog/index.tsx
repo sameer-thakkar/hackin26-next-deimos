@@ -45,6 +45,24 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 		}
 	}, [isOnScreen, index]);
 
+	const handleBlogCardClick = ({
+		title,
+		ranking,
+		blogUrl,
+	}: {
+		title: string;
+		ranking: number;
+		blogUrl: string;
+	}) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.BLOG_CARD_CLICKED,
+			[ANALYTICS_PROPERTIES.CARD_TITLE]: title,
+			[ANALYTICS_PROPERTIES.RANKING]: ranking,
+			[ANALYTICS_PROPERTIES.PAGE_URL]: blogUrl,
+			[ANALYTICS_PROPERTIES.SECTION]: strings.TIPS_TRICKS_AND_MORE,
+		});
+	};
+
 	return (
 		<div ref={sectionRef} className={container}>
 			<h2 className={heading}>{strings.TIPS_TRICKS_AND_MORE}</h2>
@@ -61,6 +79,13 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 							key={index}
 							className={blogItemStyles.container}
 							href={blogUrl}
+							onClick={() =>
+								handleBlogCardClick({
+									title,
+									ranking: index + 1,
+									blogUrl,
+								})
+							}
 							target='_blank'
 							rel='noopener noreferrer'
 						>
