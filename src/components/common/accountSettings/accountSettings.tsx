@@ -209,6 +209,7 @@ const legalTextWithMargin = pixiecss({
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '12px',
+	marginBottom: '12px',
 });
 const legalTextHeading = pixiecss({
 	textStyle: 'Semantics/Heading/Regular',
@@ -220,12 +221,14 @@ const legalTextHeadingWithMargin = pixiecss({
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '12px',
+	marginBottom: '12px',
 });
 const processingTextHeading = pixiecss({
 	textStyle: 'Semantics/Heading/Regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '16px',
+	marginBottom: '16px',
 	textAlign: 'center',
 });
 const doNotCloseText = pixiecss({
