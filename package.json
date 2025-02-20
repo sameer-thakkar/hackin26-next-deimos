@@ -27,7 +27,8 @@
 		"type-check": "tsc --noEmit",
 		"coralogix-rum": "coralogix-rum-cli",
 		"addLinkerHoist": "echo '\nnode-linker=hoisted' >> .npmrc",
-		"removeLinkerHoist": "sed -i '' '/node-linker=hoisted/d' .npmrc"
+		"removeLinkerHoist": "sed -i '' '/node-linker=hoisted/d' .npmrc",
+		"test:hoist": "pnpm addLinkerHoist && pnpm test && pnpm removeLinkerHoist"
 	},
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",

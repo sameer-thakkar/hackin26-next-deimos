@@ -84,7 +84,8 @@ jobs:
                   pnpm install --frozen-lockfile
 
             - name: Restore NEXT Build Cache for Production Environment
-              uses: actions/cache@v4
+              id: next-cache-prod
+              uses: actions/cache/restore@v4
               if: matrix.env == 'production'
               with:
                   path: |
@@ -94,15 +95,14 @@ jobs:
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-
 
             - name: Restore NEXT Build Cache for Other Environments
-              uses: actions/cache@v4
+              id: next-cache-test
+              uses: actions/cache/restore@v4
               if: matrix.env != 'production'
               with:
                   path: |
                       ./.next/cache
-                  # Adding github.sha ensures that the new cache is created for each commit, which in turn keeps the next cache in its most recent state
-                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}-${{ github.sha }}
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
                   restore-keys: |
-                      ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}-
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-
 
@@ -175,3 +175,33 @@ jobs:
                   cache-from: type=gha,scope=${{ github.workflow }}
                   cache-to: type=gha,mode=max,scope=${{ github.workflow }}
                   labels: ${{ steps.docker_meta.outputs.labels }}
+
+            - name: Delete existing cache for Production
+              if: matrix.env == 'production' && steps.next-cache-prod.outputs.cache-hit == 'true'
+              run: |
+                  curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
+                    -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}"
+
+            - name: Delete existing cache for Other Environments
+              if: matrix.env != 'production' && steps.next-cache-test.outputs.cache-hit == 'true'
+              run: |
+                  curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
+                    -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}"
+
+            - name: Save NEXT Build Cache for Production Environment
+              uses: actions/cache/save@v4
+              if: matrix.env == 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
+
+            - name: Save NEXT Build Cache for Other Environments
+              uses: actions/cache/save@v4
+              if: matrix.env != 'production'
+              with:
+                  path: |
+                      ./.next/cache
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
