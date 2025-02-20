@@ -314,7 +314,7 @@ export const CE_SUBTEXTS: {
 		367: {
 			collectionName: 'Dubai Aquarium',
 			subtext:
-				'Explore 140+ marine species, including sharks and rays, at this stunning aquarium in Dubai Mall.',
+				'See sharks, rays, and 140+ marine species at the world’s largest suspended aquarium in Dubai Mall.',
 			CC: 119,
 			collectionId: 367,
 		},
