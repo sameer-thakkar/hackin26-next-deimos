@@ -273,7 +273,6 @@ export const Summary = ({
 			}
 			tooltipType='SP Details'
 			trackMultiple
-			position='tc'
 		>
 			<Text
 				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
@@ -406,7 +405,13 @@ export const Summary = ({
 						supplyPartnersLegalInfo &&
 						!isOnSelectPage &&
 						supplyPartnersLegalInfo.length > 0 && (
-							<>{getVendorDetailsWithTooltip()}</>
+							<div
+								className={css({
+									zIndex: 103, // z-index of 102 is already set on the discount strip, 103 is set on this tooltip
+								})}
+							>
+								{getVendorDetailsWithTooltip()}
+							</div>
 						)}
 					<Conditional if={showTermsSection && !isOnSelectPage}>
 						<TermsSection
