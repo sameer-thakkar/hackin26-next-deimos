@@ -92,7 +92,7 @@ describe('desktop >> customFields', () => {
 		).toHaveValue('manas.kumar@headout.com');
 
 		expect(
-			screen.getByText('Date Of Birth (yyyy-mm-dd)'),
+			screen.getByText('Date of birth (yyyy-mm-dd)'),
 		).toBeInTheDocument();
 	});
 

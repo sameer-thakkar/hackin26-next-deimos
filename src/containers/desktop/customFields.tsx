@@ -48,7 +48,7 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { capitalizeFirstLetterAndLowercaseRest } from 'Utils/stringUtils';
 import { mergeUserFields } from 'Utils/userFieldsUtils';
 import {
 	checkEmail,
@@ -1005,7 +1005,7 @@ class CustomFields extends React.Component<any, any> {
 	};
 
 	getDisplayName = (displayName: any) => {
-		const result = capitalizeFirstLetter(displayName);
+		const result = capitalizeFirstLetterAndLowercaseRest(displayName);
 		if (displayName === FIELD_NAME.WEIGHT) {
 			return `${result} in kgs`;
 		}

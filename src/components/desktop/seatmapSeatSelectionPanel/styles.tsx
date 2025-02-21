@@ -77,7 +77,6 @@ export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
                 }
                 svg {
                     position: relative;
-                    top: 8px;
                 }
                 span {
                     line-height: 1.25rem;

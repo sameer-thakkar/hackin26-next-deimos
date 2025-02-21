@@ -706,8 +706,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TERMS_AND_CONDITION:
 		'By continuing, you agree to the {0}, {1} and the {2}.',
 
-	PMPCMN_TERMS_2: 'general terms',
-	PMPCMN_TERMS_4: 'privacy policy',
+	PMPCMN_TERMS_2: 'General Terms',
+	PMPCMN_TERMS_4: 'Privacy Policy',
 
 	// paymentCardComponent.jsx
 	PMP_CARD_NUMBER: {
@@ -1468,7 +1468,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	PARTNERS_SECTION_HEADING: 'We have the best partners',
-	CANCELLATION_POLICY_HEADING: 'Cancellation policy',
+	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
 
 	CANCELLATION_POLICY: {
 		NON_CANCELLABLE_NON_RESCHEDULABLE:

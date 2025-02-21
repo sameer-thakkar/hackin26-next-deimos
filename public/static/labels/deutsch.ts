@@ -689,6 +689,7 @@ export const DE = {
 	},
 
 	CPPC_APPLY: 'ANWENDEN',
+	CPPC_APPLIED: 'Angewendet',
 	CPPC_HURRY_OFFER_ENDS_IN: 'Schnell! Das Angebot endet in',
 	CPPC_HURRY_LIMITED_TIME: 'Schnell! Das Angebot gilt nur für kurze Zeit.',
 	CPPC_LOGIN_BUTTON: 'Mit Facebook anmelden und Rabatt nutzen',
