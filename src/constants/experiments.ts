@@ -206,7 +206,7 @@ export const EXPERIMENTS = {
 	[TOFU_CITY_PAGE_M4]: new Experiment(
 		EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
 		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
-		[90, 10],
+		[50, 50],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
