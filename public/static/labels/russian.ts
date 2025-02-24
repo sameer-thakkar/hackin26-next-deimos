@@ -1017,6 +1017,7 @@ export const RU = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Лучшие развлечения в мире',
 		CITY: 'Лучшие развлечения в {0}',
+		SIMILAR_COLLECTION: 'Похожие развлечения в {0}',
 		NO_CITY: 'Лучшие развлечения',
 	},
 	PLACES_TO_VISIT: {
@@ -1048,7 +1049,7 @@ export const RU = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Идет загрузка...',
 	PLUS_MORE: '+ еще {0} города',
-	MORE: 'more',
+	MORE: 'более',
 	ALL_DATES: 'Все даты',
 	TODAY: 'Сегодня',
 	TOMORROW: 'Завтра',

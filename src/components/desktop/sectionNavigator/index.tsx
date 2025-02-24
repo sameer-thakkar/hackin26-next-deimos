@@ -39,11 +39,16 @@ const SectionNavigator = ({
 	const [activeTab, setActiveTab] = useState<string | null>(null);
 	const [activeTabMarkerMeta, setActiveTabMarkerMeta] =
 		useState<SectionActiveHighlightMeta>({ left: '0px', width: '0px' });
+	const [isResetElementInView, setIsResetElementInView] = useState(false);
 	const scrollEventRef = useRef<NodeJS.Timeout>();
 	const sectionTabGap = 24;
 
 	const handleSectionIntersection: IntersectionObserverCallback = useCallback(
 		entries => {
+			if (isResetElementInView) {
+				return;
+			}
+
 			const firstSection = sections.find(({ sectionId }) =>
 				entries.some(
 					({ isIntersecting, target }) =>
@@ -63,14 +68,14 @@ const SectionNavigator = ({
 				});
 			}
 		},
-		[activeTab, sections],
+		[activeTab, sections, isResetElementInView],
 	);
 
 	const handleResetElementIntersection: IntersectionObserverCallback =
 		useCallback(entries => {
+			setIsResetElementInView(entries[0].isIntersecting);
 			if (entries[0].isIntersecting) {
 				setActiveTab(null);
-				setActiveTabMarkerMeta({ ...activeTabMarkerMeta, left: '0px' });
 			}
 		}, []);
 
@@ -108,7 +113,7 @@ const SectionNavigator = ({
 				observerRef.current?.observe(target);
 			}
 		});
-	}, [sections, topOffset]);
+	}, [sections, topOffset, handleSectionIntersection]);
 
 	const handleTabClick = (sectionId: string) => {
 		const target = document.getElementById(sectionId);
@@ -239,6 +244,7 @@ const SectionNavigator = ({
 				<SectionActiveTabMarker
 					$left={activeTabMarkerMeta.left}
 					$width={activeTabMarkerMeta.width}
+					$isResetElementInView={isResetElementInView}
 				/>
 				{sections.map(({ sectionId, label, isNew }) => (
 					<SectionNavigatorListItem

@@ -1000,6 +1000,7 @@ export const NO = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'De beste tingene å gjøre over hele verden',
 		CITY: 'De beste tingene å gjøre i {0}',
+		SIMILAR_COLLECTION: 'Lignende aktiviteter i {0}',
 		NO_CITY: 'De beste tingene å gjøre',
 	},
 	PLACES_TO_VISIT: {
@@ -1031,7 +1032,7 @@ export const NO = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Laster inn …',
 	PLUS_MORE: '+{0} flere',
-	MORE: 'more',
+	MORE: 'til',
 	ALL_DATES: 'Alle datoer',
 	TODAY: 'I dag',
 	TOMORROW: 'I morgen',

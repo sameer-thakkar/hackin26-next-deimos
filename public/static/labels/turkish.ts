@@ -1009,6 +1009,7 @@ export const TR = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Dünya çapında yapılacak en iyi aktiviteler',
 		CITY: '{0} şehrinde yapılacak en iyi aktiviteler',
+		SIMILAR_COLLECTION: 'Benzer {0} deneyimleri',
 		NO_CITY: 'Yapılacak en iyi aktiviteler',
 	},
 	PLACES_TO_VISIT: {
@@ -1040,7 +1041,7 @@ export const TR = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Yükleniyor...',
 	PLUS_MORE: '+{0} şehir',
-	MORE: 'more',
+	MORE: 'daha fazla',
 	ALL_DATES: 'Tüm tarihler',
 	TODAY: 'Bugün',
 	TOMORROW: 'Yarın',

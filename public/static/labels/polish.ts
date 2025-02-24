@@ -1014,6 +1014,7 @@ export const PL = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Popularne aktywności na całym świecie',
 		CITY: 'Popularne atrakcje: {0}',
+		SIMILAR_COLLECTION: '{0}: podobne aktywności}',
 		NO_CITY: 'Popularne atrakcje',
 	},
 	PLACES_TO_VISIT: {
@@ -1046,7 +1047,7 @@ export const PL = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Ładowanie...',
 	PLUS_MORE: '+{0} więcej',
-	MORE: 'more',
+	MORE: 'więcej',
 	ALL_DATES: 'Wszystkie daty',
 	TODAY: 'Dzisiaj',
 	TOMORROW: 'Jutro',

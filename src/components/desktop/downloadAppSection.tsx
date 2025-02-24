@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 
 import { css, sva } from '@headout/pixie/css';
 
@@ -115,7 +115,10 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 		PLAY_STORE_LINK,
 		APP_STORE_LINK,
 		IPHONE_MOCKUP_IMAGE_URL,
-	} = getDownloadAppAssets(languageCode);
+	} = useMemo(
+		() => getDownloadAppAssets(languageCode.toLowerCase()),
+		[languageCode],
+	);
 
 	return (
 		<div className={container} data-qa-marker={'download-app-section'}>

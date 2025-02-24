@@ -1004,6 +1004,7 @@ export const SV = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Bästa upplevelserna i hela världen',
 		CITY: 'De bästa upplevelserna i {0}',
+		SIMILAR_COLLECTION: 'Liknande aktiviteter i {0}',
 		NO_CITY: 'De bästa upplevelserna i',
 	},
 	PLACES_TO_VISIT: {
@@ -1035,7 +1036,7 @@ export const SV = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Laddar ...',
 	PLUS_MORE: 'Över {0} till',
-	MORE: 'more',
+	MORE: 'till',
 	ALL_DATES: 'Alla datum',
 	TODAY: 'Idag',
 	TOMORROW: 'I morgon',

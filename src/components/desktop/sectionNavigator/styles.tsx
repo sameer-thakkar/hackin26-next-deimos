@@ -167,6 +167,7 @@ export const SectionNavigatorListItem = styled.li<{
 export const SectionActiveTabMarker = styled.div<{
 	$width: string;
 	$left: string;
+	$isResetElementInView?: boolean;
 }>`
 	position: absolute;
 	bottom: -0.0625rem;
@@ -175,4 +176,11 @@ export const SectionActiveTabMarker = styled.div<{
 	height: 0.1875rem;
 	background: ${Colors.GREY_DS.G2};
 	transition: all 0.2s linear;
+	display: block;
+
+	${({ $isResetElementInView }) =>
+		$isResetElementInView &&
+		css`
+			display: none;
+		`}
 `;

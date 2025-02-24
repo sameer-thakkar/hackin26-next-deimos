@@ -1013,6 +1013,7 @@ export const RO = {
 	TOP_ATTRACTION: {
 		GLOBAL: 'Cele mai bune lucruri de făcut în întreaga lume',
 		CITY: 'Cele mai bune lucruri de făcut în {0}',
+		SIMILAR_COLLECTION: 'Activități similare în {0}',
 		NO_CITY: 'Cele mai bune lucruri de făcut',
 	},
 	PLACES_TO_VISIT: {
@@ -1045,7 +1046,7 @@ export const RO = {
 	WISHLIST_BTN_SAVED: 'saved',
 	LOADING: 'Încărcare ...',
 	PLUS_MORE: '+{0} mai mult',
-	MORE: 'more',
+	MORE: 'altele',
 	ALL_DATES: 'Toate datele',
 	TODAY: 'Astăzi',
 	TOMORROW: 'Mâine',

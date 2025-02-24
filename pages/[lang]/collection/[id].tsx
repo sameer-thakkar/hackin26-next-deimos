@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
+import { UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES } from 'Containers/desktop/collectionsPage/constants';
+
 import { BrandLoader } from 'Components/common/brandLoader';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
@@ -640,7 +642,12 @@ CollectionsPage.getInitialProps = async ({
 	})?.[0];
 
 	let serverPrismicLongFormContent: Record<string, any> = {};
-	if (isServer && !poiInfo) {
+	const shouldFetchPrismicLongFormContent =
+		isServer &&
+		!poiInfo &&
+		!UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES.includes(lang);
+
+	if (shouldFetchPrismicLongFormContent) {
 		serverPrismicLongFormContent = await getPrismicSlicesFromApi({
 			uid: prismicLongFormUID,
 			lang,

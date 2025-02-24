@@ -870,7 +870,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</CollectionWrapper>
 			<LazyComponent>
-				<DownloadAppSection isMid={true} />
+				<DownloadAppSection isMid={true} languageCode={lang} />
 			</LazyComponent>
 		</>
 	);

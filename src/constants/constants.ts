@@ -1280,7 +1280,7 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 	},
 	nl: {
 		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/Dutch.png',
+			'https://cdn-imgix.headout.com/assets/images/app/Netherlands.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/nl.png',
 		APP_STORE_IMAGE_URL:
