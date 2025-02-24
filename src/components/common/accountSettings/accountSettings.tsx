@@ -203,6 +203,7 @@ const legalText = pixiecss({
 	textStyle: 'Semantics/Para/Regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
+	marginBottom: '12px',
 });
 const legalTextWithMargin = pixiecss({
 	textStyle: 'Semantics/Para/Regular',
@@ -221,7 +222,6 @@ const legalTextHeadingWithMargin = pixiecss({
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '12px',
-	marginBottom: '12px',
 });
 const processingTextHeading = pixiecss({
 	textStyle: 'Semantics/Heading/Regular',
@@ -253,7 +253,7 @@ const deleteConfirmationModalContainer = pixiecss({
 const deleteButtonContainer = pixiecss({
 	display: 'flex',
 	flexDirection: 'row',
-	marginTop: '24px',
+	marginTop: '12px',
 	gap: '12px',
 });
 const loadingModalContainer = pixiecss({
