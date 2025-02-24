@@ -47,7 +47,6 @@ import {
 import {
 	getTourSelectionState,
 	isDVTBookingFlow,
-	isPropertySelectionFlow,
 } from 'Utils/bookingUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
@@ -64,7 +63,6 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
-	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 	isHopOnHopOffRevampEligible,
@@ -126,7 +124,6 @@ import {
 	setTourPeople,
 	setTourSlot,
 	setTourTime,
-	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -137,9 +134,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	COMBO_SUBSTEP,
 	COOKIE,
-	DISABLE_SELECT_PAGE_COLLECTIONS,
-	DISABLE_SELECT_PAGE_DOMAINS,
-	DISABLE_SELECT_PAGE_TGIDS,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
 	FLEXIBLE_START_TIME,
 	HSID_DEFAULT_VALUE,
@@ -178,7 +172,6 @@ const BookingFlow = (props: any) => {
 		isCombo,
 		comboStep,
 		comboSubstep,
-		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
@@ -357,7 +350,7 @@ const BookingFlow = (props: any) => {
 					isCombo={isCombo}
 					comboStep={comboStep}
 					comboSubstep={comboSubstep}
-					showRevampExperiment={showRevampExperiment}
+					showRevampExperiment={false}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
 					showCartPage={showCartPage}
@@ -834,67 +827,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	let showRevampExperiment = false;
-
 	let showBroadwayExperiment = query?.experimentOverride
 		? query?.experimentOverride === VARIANTS.TREATMENT
 			? true
 			: false
 		: booking?.isExperimentalBroadwayFlow;
-
-	let expVariant;
-
-	const currentDomain = currentUrl
-		?.replace('https://', '')
-		?.replace('http://', '')
-		?.replace('www.', '')
-		?.split('/')[0]
-		?.replace('.com', '');
-
-	if (
-		product &&
-		!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-			Number(product?.primarySubCategory?.id),
-		) &&
-		hasMultipleAvailableVariants(product) &&
-		isMobile &&
-		id &&
-		!isPropertySelectionFlow(product) &&
-		isDVTBookingFlow(product) &&
-		!DISABLE_SELECT_PAGE_TGIDS.includes(String(id)) &&
-		!DISABLE_SELECT_PAGE_DOMAINS.includes(currentDomain)
-	) {
-		if (query?.experimentVariant) {
-			if (query?.experimentVariant === VARIANTS.TREATMENT) {
-				showRevampExperiment = true;
-			} else {
-				showRevampExperiment = false;
-			}
-		} else {
-			expVariant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_REVAMP,
-				hsid,
-				true,
-			);
-
-			showRevampExperiment =
-				hsid && hsid !== HSID_DEFAULT_VALUE
-					? expVariant === VARIANTS.TREATMENT
-					: false;
-		}
-
-		sendCoralogixLog({
-			title: 'Select Page Experiment Resolution',
-			severity: LOG_LEVELS.INFO as any,
-			metaData: {
-				hsid: hsid,
-				currentUrl,
-				showRevampExperiment: showRevampExperiment,
-				expVariant,
-				referer: req?.headers?.referer,
-			},
-		});
-	}
 
 	if (
 		isReservationFlow(product) &&
@@ -909,12 +846,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						true,
 				  ) === VARIANTS.TREATMENT
 				: false;
-	}
-
-	if (showRevampExperiment) {
-		store.dispatch(
-			setVariantFlow({ id, isExperimentalFlow: showRevampExperiment }),
-		);
 	}
 
 	const host = getHost(store.getState());
@@ -933,7 +864,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
-		showRevampExperiment,
 		showCartPage,
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,

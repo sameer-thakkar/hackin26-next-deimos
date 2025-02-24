@@ -157,7 +157,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date=2024-03-31&variantId=16985',
 			},
-			showRevampExperiment: false,
+
 			showCartPage: false,
 		});
 
@@ -219,7 +219,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date=2024-03-28&pax.adult=2&pax.child=0&time=11%3A00%3A00&tourId=17001&variantId=16984',
 			},
-			showRevampExperiment: false,
+
 			showCartPage: false,
 		});
 	});
@@ -320,7 +320,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date=2024-04-02&time=19%3A30%3A00&variantId=4700',
 			},
-			showRevampExperiment: false,
+
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 			showHopOnHopOffRevampExperiment: false,
@@ -438,7 +438,7 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '',
 			},
-			showRevampExperiment: false,
+
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 			showHopOnHopOffRevampExperiment: false,
@@ -546,7 +546,7 @@ describe('booking page getInitialProps', () => {
 				search: '?variantId=34007',
 			},
 			showHopOnHopOffRevampExperiment: false,
-			showRevampExperiment: false,
+
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 		});
@@ -619,7 +619,7 @@ describe('booking page getInitialProps', () => {
 			},
 
 			showHopOnHopOffRevampExperiment: false,
-			showRevampExperiment: false,
+
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 		});

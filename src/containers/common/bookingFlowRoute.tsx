@@ -19,10 +19,8 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { isDVTBookingFlow, isPropertySelectionFlow } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
@@ -49,9 +47,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	DISABLE_SELECT_PAGE_COLLECTIONS,
-	DISABLE_SELECT_PAGE_DOMAINS,
-	DISABLE_SELECT_PAGE_TGIDS,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -393,37 +388,6 @@ const BookingFlowRouteScreen = ({
 			fetchAndSetFingerprintDetails();
 		}
 	}, []);
-
-	// keeping this to for later iterations of the experiment
-	useEffect(() => {
-		if (
-			product &&
-			!DISABLE_SELECT_PAGE_COLLECTIONS.includes(
-				Number(product?.primarySubCategory?.id),
-			) &&
-			!isPropertySelectionFlow(product) &&
-			hsid &&
-			hasMultipleAvailableVariants(product) &&
-			!isDesktop &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			isDVTBookingFlow(product) &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT) &&
-			!DISABLE_SELECT_PAGE_TGIDS.includes(String(id)) &&
-			!DISABLE_SELECT_PAGE_DOMAINS.includes(
-				window?.location?.hostname
-					.replace('www.', '')
-					.replace('.com', ''),
-			)
-		)
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_REVAMP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showRevampExperiment
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-	}, [hsid]);
 
 	useEffect(() => {
 		if (isReservationFlow(product))
