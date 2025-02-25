@@ -21,7 +21,9 @@ const HighlightCard = ({
 	return (
 		<div
 			className={styles.container}
-			data-qa-marker={`qaid-collection-overview-highlight-card-${index + 1}`}
+			data-qa-marker={`qaid-collection-overview-highlight-card-${
+				index + 1
+			}`}
 		>
 			<Text as='h2' className={styles.title}>
 				{name}

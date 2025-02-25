@@ -238,7 +238,7 @@ SubCategoryPage.getInitialProps = async ({
 
 	const prismicLongFormUID =
 		cityCode === GLOBAL_CITY_CODE ? `glsc-${id}` : `sc-${id}-${cityId}`;
-	if (isServer) {
+	if (isServer && !isUser) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,

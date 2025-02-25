@@ -335,6 +335,7 @@ CollectionsPage.getInitialProps = async ({
 	req,
 	res,
 	localizedStrings,
+	isBot,
 }: any) => {
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
@@ -644,6 +645,7 @@ CollectionsPage.getInitialProps = async ({
 	let serverPrismicLongFormContent: Record<string, any> = {};
 	const shouldFetchPrismicLongFormContent =
 		isServer &&
+		isBot &&
 		!poiInfo &&
 		!UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES.includes(lang);
 

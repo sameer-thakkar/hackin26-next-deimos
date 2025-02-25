@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { useCallback, useEffect,useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { trackEvent } from 'Utils/analytics';
 

@@ -44,10 +44,7 @@ import {
 	setCheckoutPageInfo,
 	validateLiveInventoryFromCache,
 } from 'Utils/bookingFlowUtils';
-import {
-	getTourSelectionState,
-	isDVTBookingFlow,
-} from 'Utils/bookingUtils';
+import { getTourSelectionState, isDVTBookingFlow } from 'Utils/bookingUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
