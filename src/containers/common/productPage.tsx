@@ -360,6 +360,14 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const productStoreKey =
 		lang === localizedContentLanguageCode ? 'byId' : 'byIdInEnglish';
 
+	/*
+	 * Doing this because while switching there is a intermediate stage, where the lang remains
+	 * the same as before causing the productKey to be byIdInEnglish. For eg: it -> en.
+	 * It stays on it in the intermediate stage before updating to en.
+	 */
+	const productData =
+		state?.productStore?.[productStoreKey]?.[String(id)] || product;
+
 	const poiInfo = getPoiInfo(state, { tgid: id });
 
 	return {
@@ -371,7 +379,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currentCity: state?.city?.citiesMap?.[currentCityCode],
 		currentCityCode,
 		citiesMap: getCitiesMap(state),
-		product: state?.productStore?.[productStoreKey]?.[String(id)],
+		product: productData,
 		inventoryData: getCalendarInventories(state, id),
 		reviews: getReviewsFromStore(state?.reviewStore, id),
 		user: getUser(state),
