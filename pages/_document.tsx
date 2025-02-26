@@ -158,14 +158,26 @@ class MyDocument extends Document {
 						rel='preconnect dns-prefetch'
 						href='//search.headout.com'
 					/>
-					{favicon && (
+					{isWhitelabelHost && (
 						<>
-							<link rel='apple-touch-icon' href={favicon} />
-							<link rel='icon' href={favicon} />
+							<link
+								rel='apple-touch-icon'
+								href={favicon || getFaviconUrl('48x48')}
+							/>
+							<link
+								rel='icon'
+								href={favicon || getFaviconUrl('48x48')}
+							/>
 						</>
 					)}
-					{(!isWhitelabelHost || !favicon) && (
+					{!isWhitelabelHost && (
 						<>
+							<link
+								rel='apple-touch-icon'
+								type='image/png'
+								href={getFaviconUrl('384x384')}
+								sizes='384x384'
+							/>
 							<link
 								rel='apple-touch-icon'
 								type='image/png'
