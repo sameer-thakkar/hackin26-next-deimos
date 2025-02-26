@@ -90,7 +90,7 @@ jobs:
               with:
                   path: |
                       ./.next/cache
-                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
                   restore-keys: |
                       ${{ runner.os }}-nextjs-${{ matrix.env }}-
 
@@ -181,7 +181,7 @@ jobs:
               run: |
                   curl -X DELETE -H "Accept: application/vnd.github.v3+json" \
                     -H "Authorization: Bearer ${{ secrets.GITHUB_TOKEN }}" \
-                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}"
+                    "https://api.github.com/repos/${{ github.repository }}/actions/caches?key=${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}"
 
             - name: Delete existing cache for Other Environments
               if: matrix.env != 'production' && steps.next-cache-test.outputs.cache-hit == 'true'
@@ -196,7 +196,7 @@ jobs:
               with:
                   path: |
                       ./.next/cache
-                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+                  key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}
 
             - name: Save NEXT Build Cache for Other Environments
               uses: actions/cache/save@v4
