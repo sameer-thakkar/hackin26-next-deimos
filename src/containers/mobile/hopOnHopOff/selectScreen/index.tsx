@@ -15,16 +15,21 @@ import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
 import BottomBar from 'Containers/mobile/bottomBar';
 
 import Conditional from 'Components/common/conditional';
+import { useDvtPicker } from 'Components/common/DvtPicker';
 import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
 import BottomCta from 'Components/common/hopOnHopOff/bottomCta';
-import HopOnHopOffDetailsSection from 'Components/common/hopOnHopOff/contentSections/details';
 import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
+import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
 import { HtmlContent } from 'Components/common/htmlContent';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import RenderOneOf from 'Components/common/renderOneOf';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import HopOnHopMobileVariantSelector from 'Components/mobile/hopOnHopOff/variantSelector';
+import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
+import { NewSelectPageDetailsSection } from 'Components/mobile/newSelectPage/details/newSelectPageContent';
+import { ScrollButton } from 'Components/mobile/newSelectPage/scrollButton';
 
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
 import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
@@ -108,16 +113,18 @@ const HopOnHopOffSelectScreenMobile = ({
 	showHoHoExperimentV2,
 	isPaxSelection = false,
 	showHopOnHopOffRevampExperiment,
+	isNewSelectPage,
 }: {
 	children?: ReactNode;
 	isPaxSelection?: boolean;
 	showHoHoExperimentV2: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
+	isNewSelectPage?: boolean;
 }) => {
-	const { query } = useRouter();
+	const router = useRouter();
+	const { query } = router;
+
 	const { id, lang } = query;
-	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
-	const [isTimeSelectorOpen, setIsTimeSelectorOpen] = useState(false);
 
 	const {
 		selectedDate,
@@ -126,6 +133,7 @@ const HopOnHopOffSelectScreenMobile = ({
 		selectedVariantId,
 		product,
 		timezone,
+		itineraryData,
 	} = useSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		selectedTime: getSelectedTime(state, id),
@@ -134,27 +142,75 @@ const HopOnHopOffSelectScreenMobile = ({
 		product: getProduct(state, id),
 		timezone: getCurrentCityTimeZone(state),
 		currentCity: getCurrency,
+		itineraryData: getItineraries(state, id)?.itineraries,
 	}));
-
-	const itineraryData = useSelector(
-		state => getItineraries(state, id)?.itineraries,
-	);
 
 	const { currentCity, country } = useSelector((state: RootStateOrAny) => {
 		const currentCityCode = state?.city?.currentCityCode;
 		const currentCity = state?.city?.citiesMap?.[currentCityCode];
-
 		const country = getCityCountryName(
 			state.citiesMap,
 			currentCity?.cityCode,
 		);
-
 		return { currentCity, country };
 	});
 
+	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+	const [isTimeSelectorOpen, setIsTimeSelectorOpen] = useState(false);
+	const [isScrollButtonActive, setIsScrollButtonActive] = useState(false);
+	const [hasUserScrolled, setHasUserScrolled] = useState(
+		Boolean(selectedTime),
+	);
+
+	const { timeSlots } = useDvtPicker();
 	const { name, summary } = product ?? {};
 
-	const nextRoute = getBookingFlowRoute({
+	useEffect(() => {
+		trackEvent({
+			eventName: SELECT_PAGE.PAGE_VIEWED,
+		});
+
+		if (isNewSelectPage) return;
+
+		trackSectionViewedEvent([
+			'Inclusions',
+			'Routes & Schedules',
+			'Need to Know',
+			'Gallery',
+			'Tickets',
+			'Cancellation Policy',
+			'Ratings & Reviews',
+		]);
+	}, []);
+
+	useEffect(() => {
+		if (isScrollButtonActive && !hasUserScrolled && isNewSelectPage) {
+			setHasUserScrolled(true);
+		}
+	}, [isScrollButtonActive, isNewSelectPage]);
+
+	const nextRouteTime = getBookingFlowRoute({
+		lang,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+		subStage: BOOKING_FLOW_SUBSTAGE.TIME,
+		date: selectedDate,
+		time: selectedTime,
+		tourId: selectedTourId,
+		variantId: selectedVariantId,
+	});
+
+	const nextUrlTime = getBookingFlowUrl({
+		id,
+		lang,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+		subStage: BOOKING_FLOW_SUBSTAGE.TIME,
+		date: selectedDate,
+		time: selectedTime,
+		tourId: selectedTourId,
+		variantId: selectedVariantId,
+	});
+
+	const nextRoutePax = getBookingFlowRoute({
 		lang,
 		stage: BOOKING_FLOW_STAGE.SELECT,
 		subStage: BOOKING_FLOW_SUBSTAGE.PAX,
@@ -163,7 +219,8 @@ const HopOnHopOffSelectScreenMobile = ({
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
 	});
-	const nextUrl = getBookingFlowUrl({
+
+	const nextUrlPax = getBookingFlowUrl({
 		id,
 		lang,
 		stage: BOOKING_FLOW_STAGE.SELECT,
@@ -173,6 +230,23 @@ const HopOnHopOffSelectScreenMobile = ({
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
 	});
+
+	const nextRoute =
+		timeSlots?.length === 1 || router.asPath.includes('/time')
+			? nextRoutePax
+			: nextRouteTime;
+
+	const nextUrl =
+		timeSlots?.length === 1 || router.asPath.includes('/time')
+			? nextUrlPax
+			: nextUrlTime;
+
+	const primaryCollectionId = getPrimaryCollectionId(product);
+	const primaryCategoryId = getPrimaryCategoryId(product);
+	const primarySubCategoryId = getPrimarySubCategoryId(product);
+	const primaryCollectionName = getPrimaryCollectionName(product);
+	const primaryCategoryName = getPrimaryCategoryName(product);
+	const primarySubCategoryName = getPrimarySubCategoryName(product);
 
 	const onProceedToCheckout = (startTime?: string) => {
 		if (!selectedTime && !startTime) {
@@ -185,24 +259,9 @@ const HopOnHopOffSelectScreenMobile = ({
 			Label: 'Next',
 			'Drawer Type': 'Main Drawer',
 		});
+
 		Router.push(nextRoute, nextUrl);
 	};
-
-	useEffect(() => {
-		trackEvent({
-			eventName: SELECT_PAGE.PAGE_VIEWED,
-		});
-
-		trackSectionViewedEvent([
-			'Inclusions',
-			'Routes & Schedules',
-			'Need to Know',
-			'Gallery',
-			'Tickets',
-			'Cancellation Policy',
-			'Ratings & Reviews',
-		]);
-	}, []);
 
 	const openCalendar = () => {
 		setIsCalendarOpen(true);
@@ -237,6 +296,9 @@ const HopOnHopOffSelectScreenMobile = ({
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: 'User',
 			[ANALYTICS_PROPERTIES.PLACEMENT]: 'Calendar',
 		});
+
+		if (isNewSelectPage) return;
+
 		const banner = document.getElementById('hoho-banner');
 		window.scrollTo({
 			top: banner?.getBoundingClientRect().height,
@@ -253,17 +315,27 @@ const HopOnHopOffSelectScreenMobile = ({
 		}
 	};
 
-	const primaryCollectionId = getPrimaryCollectionId(product);
-	const primaryCategoryId = getPrimaryCategoryId(product);
-	const primarySubCategoryId = getPrimarySubCategoryId(product);
-	const primaryCollectionName = getPrimaryCollectionName(product);
-	const primaryCategoryName = getPrimaryCategoryName(product);
-	const primarySubCategoryName = getPrimarySubCategoryName(product);
-
 	return (
 		<>
-			<HopOnHopOffHeader showHoHoExperimentV2={showHoHoExperimentV2} />
+			<HopOnHopOffHeader
+				disableStickyHeader={isNewSelectPage}
+				showHoHoExperimentV2={showHoHoExperimentV2}
+			/>
 			<HopOnHopOffBanner showHoHoExperimentV2={showHoHoExperimentV2} />
+
+			<Conditional if={isNewSelectPage}>
+				<ScrollButton
+					hasUserScrolled={hasUserScrolled}
+					isScrollButtonActive={isScrollButtonActive}
+					selectedTourId={selectedTourId}
+				/>
+				<TabContainer
+					hasScrolled={isScrollButtonActive}
+					setHasScrolled={setIsScrollButtonActive}
+					name={name}
+				/>
+			</Conditional>
+
 			<HopOnHopMobileVariantSelector
 				onMoreDatesClick={openCalendar}
 				openTimeSelector={isTimeSelectorOpen}
@@ -275,80 +347,91 @@ const HopOnHopOffSelectScreenMobile = ({
 				showHopOnHopOffRevampExperiment={
 					showHopOnHopOffRevampExperiment
 				}
+				isNewSelectPage={isNewSelectPage}
 			/>
 			<ContentSectionWrapper
 				id='content-section-wrapper'
 				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
-				{showHoHoExperimentV2 ? (
-					<div>
-						<LP className={routesSectionHeading}>
-							{strings.HOHO.ROUTES_SCHEDULES}
-						</LP>
-						{itineraryData?.length > 0 ? (
-							<Itinerary
-								itineraryData={itineraryData as any}
-								strings={{
-									ITINERARY: strings.ITINERARY,
-									formatString: strings.formatString,
-									PREVIOUS: strings.PREVIOUS,
-									NEXT: strings.NEXT,
-								}}
-								lang={lang as any}
-								trackEventFn={trackEvent}
-								isMobile={true}
-								isBot={false}
-								isHohoItinerary={true}
-								onToggleItinerarySwipeSheet={
-									onToggleItinerarySwipeSheet
-								}
-								showTitle={false}
-								additionalTrackingProperties={{
-									currency: product.currency,
-									city: (currentCity as any).cityCode,
-									categoryId: primaryCategoryId,
-									subCategoryId: primarySubCategoryId,
-									categoryName: primaryCategoryName,
-									subCategoryName: primarySubCategoryName,
-									collectionId: primaryCollectionId,
-									collectionName: primaryCollectionName,
-									country,
-									experienceName: product.name,
-									tgid: product.id,
-									pageType: 'Hop-On Hop-Off',
-								}}
-							/>
-						) : (
-							<RoutesAndScheduleWrapper>
-								<HtmlContent
-									htmlContent={summary}
-									disableTranslate
+				<Conditional if={!isNewSelectPage}>
+					{showHoHoExperimentV2 ? (
+						<div>
+							<LP className={routesSectionHeading}>
+								{strings.HOHO.ROUTES_SCHEDULES}
+							</LP>
+							{itineraryData?.length > 0 ? (
+								<Itinerary
+									itineraryData={itineraryData as any}
+									strings={{
+										ITINERARY: strings.ITINERARY,
+										formatString: strings.formatString,
+										PREVIOUS: strings.PREVIOUS,
+										NEXT: strings.NEXT,
+									}}
+									lang={lang as any}
+									trackEventFn={trackEvent}
+									isMobile={true}
+									isBot={false}
+									isHohoItinerary={true}
+									onToggleItinerarySwipeSheet={
+										onToggleItinerarySwipeSheet
+									}
+									showTitle={false}
+									additionalTrackingProperties={{
+										currency: product.currency,
+										city: (currentCity as any).cityCode,
+										categoryId: primaryCategoryId,
+										subCategoryId: primarySubCategoryId,
+										categoryName: primaryCategoryName,
+										subCategoryName: primarySubCategoryName,
+										collectionId: primaryCollectionId,
+										collectionName: primaryCollectionName,
+										country,
+										experienceName: product.name,
+										tgid: product.id,
+										pageType: 'Hop-On Hop-Off',
+									}}
 								/>
-							</RoutesAndScheduleWrapper>
-						)}
+							) : (
+								<RoutesAndScheduleWrapper>
+									<HtmlContent
+										htmlContent={summary}
+										disableTranslate
+									/>
+								</RoutesAndScheduleWrapper>
+							)}
 
-						<HopOnHopOffInclusionsSection
-							tgid={Number(id)}
-							hideInclusions
-							showHoHoExperimentV2={showHoHoExperimentV2}
-						/>
-					</div>
-				) : (
-					<>
-						<HopOnHopOffInclusionsSection
-							tgid={Number(id)}
-							hideInclusions
-							showHoHoExperimentV2={showHoHoExperimentV2}
-						/>
-						<RoutesSection
-							showHoHoExperimentV2={showHoHoExperimentV2}
-						/>
-					</>
-				)}
-				<HopOnHopOffDetailsSection
-					tgid={Number(id)}
-					showHoHoExperimentV2={showHoHoExperimentV2}
-				/>
+							<HopOnHopOffInclusionsSection
+								tgid={Number(id)}
+								hideInclusions
+								showHoHoExperimentV2={showHoHoExperimentV2}
+							/>
+						</div>
+					) : (
+						<>
+							<HopOnHopOffInclusionsSection
+								tgid={Number(id)}
+								hideInclusions
+								showHoHoExperimentV2={showHoHoExperimentV2}
+							/>
+							<RoutesSection
+								showHoHoExperimentV2={showHoHoExperimentV2}
+							/>
+						</>
+					)}
+				</Conditional>
+				<RenderOneOf
+					positionalConditions={[!isNewSelectPage, !!isNewSelectPage]}
+				>
+					<HopOnHopOffDetailsSection
+						tgid={Number(id)}
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+					<NewSelectPageDetailsSection
+						tgid={Number(id)}
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+				</RenderOneOf>
 				<HopOnHopOffReviewsSection
 					tgid={Number(id)}
 					showHoHoExperimentV2={showHoHoExperimentV2}
@@ -362,16 +445,32 @@ const HopOnHopOffSelectScreenMobile = ({
 						onClose={closeCalendar}
 						changeQueryOnSelection={true}
 						trackDateSelected={onCalendarDateSelected}
-						shouldNotFireCalendarOpenEvents
 					/>
 				</CalendarContainer>
 			</Conditional>
-			<Conditional if={!isPaxSelection && !showHoHoExperimentV2}>
-				<BottomCta onProceedClicked={onProceedToCheckout} />
+
+			<Conditional
+				if={
+					(!isNewSelectPage &&
+						!isPaxSelection &&
+						!showHoHoExperimentV2) ||
+					(isNewSelectPage && !selectedTourId)
+				}
+			>
+				<BottomCta
+					isNewSelectPage={isNewSelectPage}
+					onProceedClicked={onProceedToCheckout}
+				/>
 			</Conditional>
-			<Conditional if={showHoHoExperimentV2}>
+			<Conditional
+				if={showHoHoExperimentV2 || (isNewSelectPage && selectedTourId)}
+			>
 				<SlideInAnimate
-					in={!!selectedTourId}
+					in={
+						!!selectedTourId ||
+						(isNewSelectPage &&
+							(isScrollButtonActive || selectedTourId))
+					}
 					animateDurationInMS={300}
 					timingFunction='ease-in-out'
 					additionalStyles={{
@@ -379,7 +478,7 @@ const HopOnHopOffSelectScreenMobile = ({
 						bottom: 0,
 						left: 0,
 						right: 0,
-						zIndex: 5,
+						zIndex: isNewSelectPage ? 1000 : 5,
 					}}
 				>
 					<HohoBottomBarWrapper>
@@ -387,13 +486,14 @@ const HopOnHopOffSelectScreenMobile = ({
 							id={id}
 							show={true}
 							nextRoute={nextRoute}
+							containerClassName='bottom-bar-hoho'
 							nextUrl={nextUrl}
 							drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
 							isOpenDated={false}
 							isRevampExp={false}
 							tourId={selectedTourId}
-							containerClassName='bottom-bar-hoho'
 							onProceedToCheckout={onProceedToCheckout}
+							isNewSelectPage={isNewSelectPage}
 							showHoHoExperimentV2={showHoHoExperimentV2}
 						/>
 					</HohoBottomBarWrapper>

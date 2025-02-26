@@ -3,12 +3,12 @@ import { useSelector } from 'react-redux';
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
 import Conditional from 'Components/common/conditional';
+import { HtmlContent } from 'Components/common/htmlContent';
 import {
 	DetailsWrapper,
 	Section,
 	SectionHeader,
-} from 'Components/common/hopOnHopOff/contentSections/details/style';
-import { HtmlContent } from 'Components/common/htmlContent';
+} from 'Components/mobile/newSelectPage/details/style';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCancellationPolicyContent } from 'Utils/productUtils';
@@ -17,7 +17,7 @@ import { getProduct } from 'Utils/stateUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import ImageGallery from '../../imageGallery';
+import ImageGallery from '../../../common/hopOnHopOff/imageGallery';
 
 const HopOnHopOffDetailsSection = ({
 	tgid,

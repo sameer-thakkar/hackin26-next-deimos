@@ -10,9 +10,12 @@ export const HeaderWrapper = styled.div<{
 	$isDarkHeader?: boolean;
 	$showHoHoExperimentV2?: boolean;
 	$showHopOnHopOffRevampExperiment?: boolean;
+	$disableStickyHeader?: boolean;
 }>`
-	position: ${({ $showHopOnHopOffRevampExperiment }) =>
-		$showHopOnHopOffRevampExperiment ? 'relative' : 'sticky'};
+	position: ${({ $showHopOnHopOffRevampExperiment, $disableStickyHeader }) =>
+		$showHopOnHopOffRevampExperiment || $disableStickyHeader
+			? 'relative'
+			: 'sticky'};
 	top: ${({ $showHopOnHopOffRevampExperiment }) =>
 		$showHopOnHopOffRevampExperiment ? 'unset' : 0};
 	display: flex;
@@ -24,10 +27,13 @@ export const HeaderWrapper = styled.div<{
 	box-shadow: ${({ $isDarkHeader }) =>
 		$isDarkHeader ? `` : '0px 2px 8px 0px rgba(0, 0, 0, 0.1)'};
 	z-index: 2;
-	min-height: 3.5rem;
+	min-height: ${({ $disableStickyHeader }) =>
+		$disableStickyHeader ? 'auto' : '3.5rem'};
 
 	@media (max-width: 768px) {
-		height: auto;
+		height: ${({ $disableStickyHeader }) =>
+			$disableStickyHeader ? '2.375rem' : 'auto'};
+
 		padding: 1.5rem 1rem 0;
 		align-items: center;
 		justify-content: start;
@@ -115,23 +121,33 @@ export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
 	}
 `;
 
-export const ChevronContainer = styled.div<{ $showHoHoExperimentV2?: boolean }>`
-	height: 2rem;
-	width: 2rem;
-	background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
+export const ChevronContainer = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+	$disableStickyHeader?: boolean;
+}>`
+	${({ $disableStickyHeader }) =>
+		!$disableStickyHeader &&
+		`
+		height: 2rem;
+		width: 2rem;
+		background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
+	`}
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	border-radius: 50%;
 
 	svg {
-		height: 1rem;
-		width: 1rem;
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2 &&
-			`
+		height: ${({ $disableStickyHeader }) =>
+			$disableStickyHeader ? '1.25rem' : '1rem'};
+		width: ${({ $disableStickyHeader }) =>
+			$disableStickyHeader ? '1.25rem' : '1rem'};
+		${({ $showHoHoExperimentV2, $disableStickyHeader }) =>
+			$showHoHoExperimentV2 || $disableStickyHeader
+				? `
 			transform: rotate(180deg);
-		`}
+		`
+				: ''}
 		path {
 			stroke: ${COLORS.BRAND_COLORS.WHITE};
 		}

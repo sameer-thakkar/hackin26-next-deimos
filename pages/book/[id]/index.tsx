@@ -65,6 +65,7 @@ import {
 	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -121,6 +122,7 @@ import {
 	setTourPeople,
 	setTourSlot,
 	setTourTime,
+	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -519,12 +521,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					fetchItineraryData({ id: id, sections: true, lang }),
 				),
 			);
-			hohoItineraryPromise.push(
-				store.dispatch(
-					fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }),
-				),
-			);
 		}
+
+		hohoItineraryPromise.push(
+			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 1000 })),
+		);
 
 		let calendarAPIFetchPromises: any[] = [];
 		if (isCombo) {
@@ -824,11 +825,35 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	let showBroadwayExperiment = query?.experimentOverride
-		? query?.experimentOverride === VARIANTS.TREATMENT
-			? true
-			: false
-		: booking?.isExperimentalBroadwayFlow;
+	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
+
+	if (query?.experimentOverride || cookies[COOKIE.EXPERIMENT_OVERRIDE]) {
+		store.dispatch(
+			setVariantFlow({
+				id,
+				isSelectPageExperimentalFlow:
+					query?.experimentOverride === VARIANTS.TREATMENT ||
+					cookies[COOKIE.EXPERIMENT_OVERRIDE] === VARIANTS.TREATMENT,
+			}),
+		);
+	} else if (
+		checkSelectPageExperimentEligibility({ product, currentUrl, hsid }) &&
+		typeof showBroadwayExperiment !== 'boolean'
+	) {
+		let showNewSelectPage =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+				hsid,
+				true,
+			) === VARIANTS.TREATMENT;
+
+		store.dispatch(
+			setVariantFlow({
+				id,
+				isSelectPageExperimentalFlow: showNewSelectPage,
+			}),
+		);
+	}
 
 	if (
 		isReservationFlow(product) &&

@@ -37,9 +37,17 @@ const variantStripAdditionalStyles: Record<string, string | number> = {
 	zIndex: 0,
 };
 
-const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
+const BottomCta = ({
+	onProceedClicked,
+	isNewSelectPage = false,
+}: {
+	onProceedClicked: () => void;
+	isNewSelectPage?: boolean;
+}) => {
 	const { query } = useRouter();
 	const { id } = query;
+
+	const scrollOffset = isNewSelectPage ? 100 : 417;
 
 	const { product, selectedVariantId } = useSelector(state => ({
 		product: getProduct(state, id),
@@ -67,7 +75,9 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 
 	useEffect(() => {
 		if (sortedVariantList && sortedVariantList.length > 1) {
-			setSlideInCta(Boolean(selectedVariantId) || window.scrollY > 417);
+			setSlideInCta(
+				Boolean(selectedVariantId) || window.scrollY > scrollOffset,
+			);
 			setSlideInVariantStrip(Boolean(selectedVariantId));
 		} else {
 			setTimeout(() => {
@@ -76,7 +86,9 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 		}
 
 		const handleScroll = () => {
-			setSlideInCta(window.scrollY > 417 || Boolean(selectedVariantId));
+			setSlideInCta(
+				window.scrollY > scrollOffset || Boolean(selectedVariantId),
+			);
 		};
 
 		window.addEventListener('scroll', handleScroll);
@@ -87,6 +99,18 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 	const icon = !selectedVariantId && <AnimatedArrow />;
 
 	const onSelectTourClicked = () => {
+		if (isNewSelectPage) {
+			trackEvent({
+				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+				Label: strings.SELECT_OPTIONS,
+			});
+			window.scrollTo({
+				top: 0,
+				behavior: 'smooth',
+			});
+			return;
+		}
+
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			Label: 'Edit',
@@ -156,19 +180,25 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 					$hasSelectedVariant={Boolean(selectedVariantId)}
 					$isSingleVariant={variants.length === 1}
 				>
-					<PriceTagSection
-						currencyCode={currencyCode}
-						originalPrice={originalPrice}
-						bestDiscount={bestDiscount}
-						finalPrice={finalPrice}
-						showFrom={!selectedVariantId}
-						showVerticalVersion
-					/>
+					<Conditional if={!isNewSelectPage}>
+						<PriceTagSection
+							currencyCode={currencyCode}
+							originalPrice={originalPrice}
+							bestDiscount={bestDiscount}
+							finalPrice={finalPrice}
+							showFrom={!selectedVariantId}
+							showVerticalVersion
+						/>
+					</Conditional>
 					<Button
 						size='medium'
 						color='purps'
 						variant='primary'
-						text={selectedVariantId ? strings.NEXT : 'Select tour'}
+						text={
+							selectedVariantId
+								? strings.NEXT
+								: strings.SELECT_OPTIONS
+						}
 						aria-label='Proceed button'
 						className={`proceed-button ${
 							selectedVariantId ? 'proceed' : 'select'

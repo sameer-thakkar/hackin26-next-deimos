@@ -2648,19 +2648,14 @@ export const DISABLE_SELECT_PAGE_TGIDS = [
 	'18288',
 ];
 export const DISABLE_SELECT_PAGE_DOMAINS = [
+	'stonehenge-london-tours.com',
 	'mount-fuji',
-	'stonehenge-london-tours',
 	'tickets-sydney',
 	'milford-sound-cruises',
 	'pompeii-tickets',
-	'tickets-melbourne',
+	'greatoceanroad',
 	'malaysia-tickets',
 	'phiphi-islands-tours',
-	'moreton-island-tours',
-	'rottnestislandtours',
-	'bruny-island-tours',
-	'dmztour.seoul-ticket',
-	'antelope-canyon-tours',
 ];
 
 export const PAYPAL_SDK = 'PAYPAL_SDK';
@@ -3520,3 +3515,15 @@ export const BROADWAY_SECTION_STATES = {
 	PAX: 'pax',
 	DEFAULT: 'default',
 };
+
+export const sectionList = [
+	'highlights',
+	'ticketValidity',
+	'cancellationPolicy',
+	'operatingHours',
+	'faq',
+	'ticketDeliveryInfo',
+	'startLocation',
+	'additionalInfo',
+	'needToKnow',
+];

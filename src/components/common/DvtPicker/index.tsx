@@ -318,7 +318,8 @@ export const useDvtPicker = () => {
 			tourIdFromQuery &&
 			variants.find(
 				(variant: any) => variant.id === Number(variantIdFromQuery),
-			)
+			) &&
+			!booking?.isSelectPageExperimentalFlow
 		) {
 			onVariantSelected({
 				variantId: Number(variantIdFromQuery),

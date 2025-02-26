@@ -60,6 +60,7 @@ const TimeListWrapper = styled.div<{
 	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
 	$usingScarcityBoosters?: boolean;
 	$isLastItem?: boolean;
+	$showNewTimeSlot?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -471,12 +472,33 @@ const TimeListWrapper = styled.div<{
 				}
 			}
 		}
+			
 	`}
+
+	${({ $showNewTimeSlot }) =>
+		$showNewTimeSlot
+			? `
+		background-color: white !important;
+		border: 1px solid #e2e2e2 !important;
+		.time-availability {
+			.single-time-slot {
+				margin: 0 0 0.375rem;
+				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+				color: ${colors.GREY['22']};
+			}
+			.time {
+				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+				color: ${colors.GREY['22']};
+			}
+		}
+		`
+			: ''}
 `;
 
 const TimeListStrip = styled.div<{
 	$isExperimentalFlow?: boolean;
 	$isScarcityBoosterWithSingleTimeSlotMode?: boolean;
+	$showNewTimeSlot?: boolean;
 }>`
 	display: flex;
 	flex-direction: row;
@@ -653,6 +675,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	showScarcityBoostersTimeListItem?: boolean;
 	tourId?: any;
 	isLastItem?: boolean;
+	showNewTimeSlot?: boolean;
 };
 
 const TimeListItem = memo(
@@ -676,6 +699,7 @@ const TimeListItem = memo(
 		showScarcityBoostersTimeListItem,
 		tourId,
 		isLastItem = false,
+		showNewTimeSlot = false,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
 
@@ -801,12 +825,19 @@ const TimeListItem = memo(
 					className='timelist-strip'
 					$isExperimentalFlow={isExperimentalCard}
 					$isScarcityBoosterWithSingleTimeSlotMode={
-						isScarcityBoosterWithSingleTimeSlotMode
+						isScarcityBoosterWithSingleTimeSlotMode ||
+						showNewTimeSlot
 					}
+					$showNewTimeSlot={showNewTimeSlot}
 				>
-					<Conditional if={!isScarcityBoosterWithSingleTimeSlotMode}>
+					<Conditional
+						if={
+							!isScarcityBoosterWithSingleTimeSlotMode &&
+							!showNewTimeSlot
+						}
+					>
 						<ClockMin className='min-clock' />
-						<div className='single-time-slot'>
+						<div className='single-time-slot operating-hours'>
 							{isSharedAirportTransferFlow
 								? strings.SHARED_AIRPORT_TRANSFER
 										.TRAVEL_ANY_TIME
@@ -821,7 +852,12 @@ const TimeListItem = memo(
 							</Time>
 						</div>
 					</Conditional>
-					<Conditional if={isScarcityBoosterWithSingleTimeSlotMode}>
+					<Conditional
+						if={
+							isScarcityBoosterWithSingleTimeSlotMode ||
+							showNewTimeSlot
+						}
+					>
 						<Conditional
 							if={
 								hasSingleVariant &&
@@ -898,7 +934,7 @@ const TimeListItem = memo(
 				}
 				$usingScarcityBoosters={usingScarcityBoosters}
 				$isScarcityBoosterWithSingleTimeSlotMode={
-					isScarcityBoosterWithSingleTimeSlotMode
+					isScarcityBoosterWithSingleTimeSlotMode || showNewTimeSlot
 				}
 				isSelectedOption={isSelectedOption}
 				className={`${isHovered && !isActive ? 'hovered' : ''} ${

@@ -165,7 +165,11 @@ const ScrollableCardList = ({
 	}, [elementsToShow, slidesCount]);
 
 	const sliderContent = (
-		<SlidesWrapper columnGap={parseFloat(columnGap)} isMobile={!isDesktop}>
+		<SlidesWrapper
+			id='slides-wrapper'
+			columnGap={parseFloat(columnGap)}
+			isMobile={!isDesktop}
+		>
 			<CardSlider
 				containerWidth={containerWidthInRem}
 				sliderPos={

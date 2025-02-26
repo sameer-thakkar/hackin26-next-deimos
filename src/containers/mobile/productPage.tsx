@@ -1915,7 +1915,6 @@ class ProductPageElements extends ProductPageBase {
 							<CustomHeader
 								className={overlayHeaderClass}
 								onSVGClick={this.onOverlayCloseClick}
-								// @ts-expect-error TS(2769): No overload matches this call.
 								icon={<Chevron orientation='left' />}
 							>
 								<div>{overlayHeader}</div>

@@ -1228,13 +1228,13 @@ export const bookings = (state: any = {}, action: any) => {
 		}
 
 		case ActionTypes.SET_VARIANT_FLOW: {
-			const { id, isExperimentalFlow } = action;
+			const { id, isSelectPageExperimentalFlow } = action;
 			let booking = state?.[id];
 
 			if (booking) {
 				booking = {
 					...booking,
-					isExperimentalFlow: isExperimentalFlow,
+					isSelectPageExperimentalFlow,
 				};
 			} else {
 				throw new Error('Booking object not set-');

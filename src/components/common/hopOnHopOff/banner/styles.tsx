@@ -10,13 +10,15 @@ export const Banner = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	padding: 1rem 0 2.25rem;
+	padding: 1rem;
+	padding-top: 0.625rem;
 	background-color: #150029;
 	z-index: 1;
 	position: relative;
 	overflow: hidden;
 
 	@media (max-width: 768px) {
+		margin-top: -1px;
 		padding: 1.25rem 1rem 1.25rem;
 		${({ $showHoHoExperimentV2 }) =>
 			$showHoHoExperimentV2

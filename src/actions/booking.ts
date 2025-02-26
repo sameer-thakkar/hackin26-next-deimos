@@ -595,14 +595,14 @@ export const setBulkBookingUserFields = (
 
 export const setVariantFlow = ({
 	id,
-	isExperimentalFlow = false,
+	isSelectPageExperimentalFlow = false,
 }: {
 	id: string;
-	isExperimentalFlow?: boolean;
+	isSelectPageExperimentalFlow?: boolean;
 }) => {
 	return {
 		id: String(id),
-		isExperimentalFlow,
+		isSelectPageExperimentalFlow,
 		type: ActionTypes.SET_VARIANT_FLOW,
 	};
 };

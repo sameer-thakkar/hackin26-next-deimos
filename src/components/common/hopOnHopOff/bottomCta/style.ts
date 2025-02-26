@@ -46,8 +46,9 @@ export const BottomCtaWrapper = styled.div<{
 		flex-direction: row-reverse;
 		justify-content: center;
 		span:not(.arrow-wrapper, .arrow) {
-			margin-top: 0.3125rem;
-
+			svg {
+				transform: translateY(0.2125rem);
+			}
 			@keyframes bounceAlpha {
 				0%,
 				10.18% {

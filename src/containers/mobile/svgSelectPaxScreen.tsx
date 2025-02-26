@@ -290,7 +290,6 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 							<CustomHeader
 								onSVGClick={this.onPaxSelectionClose}
 								className='booking-flow-header'
-								// @ts-expect-error TS(2769): No overload matches this call.
 								icon={<RightArrowSvg />}
 							>
 								<BookingFlowHeader

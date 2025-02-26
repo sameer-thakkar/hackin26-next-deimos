@@ -418,7 +418,7 @@ const VariantCard = ({
 			tourGroupId: id,
 		});
 
-		onClosestAvailableClick({
+		onClosestAvailableClick?.({
 			dateSelected: closestAvailableStrDate,
 			prevDate: closestAvailableStrDate,
 		});
@@ -480,6 +480,7 @@ const VariantCard = ({
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
 			ref={tourItemRef}
+			data-variant-selected={isSelected}
 			data-qa-marker={`variant-card-${
 				isAvailable ? 'available' : 'soldout'
 			}`}

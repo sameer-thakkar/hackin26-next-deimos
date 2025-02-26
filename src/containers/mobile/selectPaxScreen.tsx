@@ -528,7 +528,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 								onSVGClick={this.onPaxSelectionClose}
 								instantCheckout={instantCheckout}
 								className='booking-flow-header'
-								// @ts-expect-error TS(2769): No overload matches this call.
 								icon={<RightArrowSvg />}
 							>
 								<BookingFlowHeader

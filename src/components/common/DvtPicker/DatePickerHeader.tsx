@@ -47,6 +47,7 @@ interface IDatePickerHeader {
 	onMoreDatesClick: () => void;
 	showHopOnHopOffRevampExperiment?: boolean;
 	numberOfDaysToShow?: number;
+	isNewSelectPage?: boolean;
 }
 
 export const DatePickerHeader: React.FC<IDatePickerHeader> = (
@@ -63,6 +64,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
 		numberOfDaysToShow = 5,
+		isNewSelectPage,
 	} = props;
 
 	const { id } = useProductId({ tourGroupId, isCrossSell });
@@ -102,7 +104,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			const banner = document.getElementById('hoho-banner');
 			if (!banner) return;
 
-			if (!showHopOnHopOffRevampExperiment) {
+			if (!showHopOnHopOffRevampExperiment && !isNewSelectPage) {
 				window.scrollTo({
 					top: banner.getBoundingClientRect().height + 1,
 					behavior: 'smooth',
@@ -169,6 +171,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 	}, [selectedDate]);
 
 	useEffect(() => {
+		if (isNewSelectPage) return;
 		dispatch(
 			setBookingDate(
 				{
@@ -265,7 +268,9 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 						key={date}
 						//@ts-ignore
 						ref={isSelected ? selectedDateRef : null}
-						$showHoHoExperimentV2={showHoHoExperimentV2}
+						$showHoHoExperimentV2={
+							showHoHoExperimentV2 || isNewSelectPage
+						}
 						$showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
@@ -276,7 +281,8 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 							<Conditional
 								if={
 									showHoHoExperimentV2 ||
-									showHopOnHopOffRevampExperiment
+									showHopOnHopOffRevampExperiment ||
+									isNewSelectPage
 								}
 							>
 								{listingPrice ? (
@@ -338,7 +344,9 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
 			$hasScrolled={hasScrolled}
 			$borderRadius={isCrossSell ? '0' : undefined}
-			$showHoHoExperimentV2={showHoHoExperimentV2}
+			$showHoHoExperimentV2={showHoHoExperimentV2 || isNewSelectPage}
+			$showNewSelectPage={isNewSelectPage}
+			id='date-picker-header'
 		>
 			{headerElements}
 			<div className='more-dates notranslate' onClick={onMoreDatesClick}>

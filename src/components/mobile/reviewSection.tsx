@@ -26,6 +26,7 @@ import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
+import { SELECT_PAGE } from 'Constants/analytics';
 import {
 	DEFAULT_TOP_REVIEWS_COUNT,
 	HSID_DEFAULT_VALUE,
@@ -115,6 +116,12 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		this.setState({ showCount: count });
 	};
 	onCollapsedShowMoreClick = (e: any) => {
+		if (this.props?.trackShowMoreReviewsClicks) {
+			trackEvent({
+				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+				Label: strings.SELECT_OPTIONS,
+			});
+		}
 		e.stopPropagation(); // prevent Accordion collapse
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		this.props.onShowMoreClick();

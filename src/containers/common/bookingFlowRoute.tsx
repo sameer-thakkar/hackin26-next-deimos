@@ -22,6 +22,7 @@ import {
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
@@ -390,6 +391,26 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	useEffect(() => {
+		if (
+			checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: location?.href,
+				hsid,
+			}) &&
+			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
+		)
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					booking?.isSelectPageExperimentalFlow
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+			});
+	}, [hsid, booking?.isSelectPageExperimentalFlow]);
+
+	useEffect(() => {
 		if (isReservationFlow(product))
 			trackEvent({
 				eventName: 'Experiment Viewed',
@@ -568,9 +589,10 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
-			case isHopOnHopOff:
+			case isHopOnHopOff || booking?.isSelectPageExperimentalFlow:
 				return (
 					<HopOnHopOffSelectScreenMobile
+						isNewSelectPage={booking?.isSelectPageExperimentalFlow}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
@@ -610,9 +632,10 @@ const BookingFlowRouteScreen = ({
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
-		if (isHopOnHopOff)
+		if (isHopOnHopOff || booking?.isSelectPageExperimentalFlow)
 			return (
 				<HopOnHopOffSelectScreenMobile
+					isNewSelectPage={booking?.isSelectPageExperimentalFlow}
 					isPaxSelection
 					showHoHoExperimentV2={showHoHoExperimentV2}
 					showHopOnHopOffRevampExperiment={
@@ -673,10 +696,11 @@ const BookingFlowRouteScreen = ({
 					</SharedAirportTransferSelectScreenMobile>
 				);
 
-			if (isHopOnHopOff)
+			if (isHopOnHopOff || booking?.isSelectPageExperimentalFlow)
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isPaxSelection
+						isPaxSelection={!booking?.isSelectPageExperimentalFlow}
+						isNewSelectPage={booking?.isSelectPageExperimentalFlow}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment

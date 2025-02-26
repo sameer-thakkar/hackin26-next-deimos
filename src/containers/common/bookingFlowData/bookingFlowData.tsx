@@ -145,6 +145,7 @@ type BookingFlowDataProps = {
 	};
 	children: React.ReactNode;
 	showHoHoExperimentV2?: boolean;
+	isNewSelectPage?: boolean;
 };
 
 type BookingFlowDataState = any;
@@ -613,7 +614,7 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			booking?.isExperimentalFlow ||
+			booking?.isSelectPageExperimentalFlow ||
 			isHopOnHopOff
 		) {
 			return null;
@@ -625,7 +626,6 @@ class BookingFlowData extends Component<
 				className={`booking-flow-header ${
 					stage === BOOKING_FLOW_STAGE.SVG_VARIANT ? 'fixed' : ''
 				}`}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				icon={<RightArrowSvg />}
 				showDateTime={showDateTime}
 				isExperimentalFlow={booking?.isExperimentalFlow}

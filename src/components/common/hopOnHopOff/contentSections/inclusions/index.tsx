@@ -58,6 +58,8 @@ const HopOnHopOffInclusionsSection = ({
 			}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
 			id='Inclusions'
+			className='tab-detail-section'
+			data-tab-name={strings.HOHO.CONTENT_TABS.Inclusions}
 		>
 			<div className='title'>{strings.PP_HEADING_INCLUSIONS}</div>
 

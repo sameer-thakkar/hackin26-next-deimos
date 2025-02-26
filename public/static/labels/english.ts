@@ -171,7 +171,7 @@ export const EN = {
 	PPRM_READ_MORE: '+ Read more',
 
 	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
-	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
+	PPRS_RATINGS_AND_REVIEWS: 'Ratings & reviews',
 
 	PPPR_SHOW_MORE_CTA: 'Show more reviews',
 
@@ -2400,4 +2400,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		X_MORE: '{0} more',
 		DELI: '+',
 	},
+	SCROLL_TO_DETAILS: 'Scroll for more details',
+	SCROLL_TO_TOP: 'Selected option',
+	SELECT_OPTIONS: 'Select options',
+	OPTIONS: 'Options',
+	MEETING_POINT: 'Meeting Point',
 };

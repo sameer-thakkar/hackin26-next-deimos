@@ -26,8 +26,6 @@ import {
 	SingleTimeSlotContainer,
 	VariantDetailsCard,
 } from 'Components/common/DvtPicker/styles';
-import HopOnHopOffDetailsSection from 'Components/common/hopOnHopOff/contentSections/details';
-import { DetailsWrapper } from 'Components/common/hopOnHopOff/contentSections/details/style';
 import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import { ImageGalleryWrapper } from 'Components/common/hopOnHopOff/imageGallery/style';
@@ -39,6 +37,8 @@ import {
 	TabNamesContent,
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
+import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
+import { DetailsWrapper } from 'Components/mobile/newSelectPage/details/style';
 
 import { trackEvent } from 'Utils/analytics';
 import { getItineraries, getProduct } from 'Utils/stateUtils';

@@ -72,7 +72,7 @@ const ContentOverlay = styled.div`
 	width: 100%;
 	top: 0;
 	margin-left: -1rem;
-	z-index: 1000;
+	z-index: 1100;
 	background: ${colors.WHITE};
 
 	.header-title {
@@ -164,6 +164,7 @@ const HopOnHopOffReviewsSection = ({
 			return (
 				<ReviewSection
 					product={product}
+					trackShowMoreReviewsClicks={true}
 					params={query}
 					userReviews={allReviewsOfUsers}
 					reviewCountries={reviewCountries}
@@ -183,6 +184,7 @@ const HopOnHopOffReviewsSection = ({
 				product={product}
 				collapsed
 				reviewsCount={reviewsCount}
+				trackShowMoreReviewsClicks={true}
 				params={query}
 				userReviews={getReviewsWithImageUrls(product?.topReviews)}
 				reviewCountries={reviewCountries}
@@ -200,6 +202,7 @@ const HopOnHopOffReviewsSection = ({
 		<>
 			<ReviewSectionWrapper
 				id='Ratings & Reviews'
+				data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
 				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
 				<Conditional if={shouldShowAllReviewsOverlay}>
@@ -207,7 +210,6 @@ const HopOnHopOffReviewsSection = ({
 						<ContentOverlayWrapper>
 							<CustomHeader
 								onSVGClick={closeAllReviewsOverlay}
-								// @ts-expect-error TS(2769): No overload matches this call.
 								icon={<Chevron orientation='left' />}
 							>
 								<SimpleHeader

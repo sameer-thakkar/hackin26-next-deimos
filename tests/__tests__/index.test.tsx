@@ -157,7 +157,6 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date=2024-03-31&variantId=16985',
 			},
-
 			showCartPage: false,
 		});
 

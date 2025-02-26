@@ -249,6 +249,7 @@ export const Header = styled.div<{
 	$hasScrolled: boolean;
 	$borderRadius?: string;
 	$showHopOnHopOffRevampExperiment?: boolean;
+	$showNewSelectPage?: boolean;
 }>`
 	position: relative;
 	border-radius: 0.625rem 0.625rem 0 0;
@@ -334,8 +335,9 @@ export const Header = styled.div<{
 	}
 
 	@media (max-width: 768px) {
-		${({ $showHoHoExperimentV2 }) =>
+		${({ $showHoHoExperimentV2, $showNewSelectPage }) =>
 			$showHoHoExperimentV2 &&
+			!$showNewSelectPage &&
 			`
 		position: sticky;
 		top: 56px;

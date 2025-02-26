@@ -94,8 +94,8 @@ export const StyledBottomBar = styled.div`
 		color: ${colors.GREY_DS.G3};
 	}
 `;
-const ButtonWrapper = styled.div`
-	width: 10.1875rem;
+const ButtonWrapper = styled.div<{ $isFullWidth?: boolean }>`
+	width: ${({ $isFullWidth }) => ($isFullWidth ? '100%' : '10.1875rem')};
 	height: 2.75rem;
 `;
 
@@ -127,6 +127,7 @@ const BottomBarElements = ({
 	showDateOnly,
 	onProceedToCheckout,
 	showHoHoExperimentV2,
+	isNewSelectPage = false,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -136,12 +137,30 @@ const BottomBarElements = ({
 	} = useLiveInventorySupport({
 		tourGroupId: Number(id),
 	});
+
 	const dispatch = useDispatch();
 
 	const onClick = async () => {
 		const { liveInventoryCheck } = product;
-		const { selectedDate, selectedTime, selectionMap, selectedVariantId } =
-			booking;
+		const {
+			selectedDate,
+			selectedTime,
+			selectionMap,
+			selectedVariantId,
+			selectedTourId,
+		} = booking;
+
+		if (
+			isNewSelectPage &&
+			!selectedTourId &&
+			typeof window !== 'undefined'
+		) {
+			window.scrollTo({
+				top: 0,
+				behavior: 'smooth',
+			});
+			return;
+		}
 
 		const flowType = getAnalyticsFlowType(product);
 		const mbName =
@@ -344,22 +363,31 @@ const BottomBarElements = ({
 				show ? 'bottom-bar-show' : ''
 			} ${containerClassName}`}
 		>
-			<div className='info'>
-				<Conditional if={!isOpenDated}>
-					<LSpan className='tour'>{getTitleText()}</LSpan>
-				</Conditional>
+			<Conditional if={booking?.selectedTourId || !isNewSelectPage}>
+				<div className='info'>
+					<Conditional if={!isOpenDated}>
+						<LSpan className='tour'>{getTitleText()}</LSpan>
+					</Conditional>
 
-				<Conditional if={!instantCheckout}>
-					<LSpan className='date-time block'>
-						{subtitleTextOverride ?? getSubtitleText()}
-					</LSpan>
-				</Conditional>
-			</div>
-			<ButtonWrapper>
+					<Conditional if={!instantCheckout}>
+						<LSpan className='date-time block'>
+							{subtitleTextOverride ?? getSubtitleText()}
+						</LSpan>
+					</Conditional>
+				</div>
+			</Conditional>
+
+			<ButtonWrapper
+				$isFullWidth={!booking?.selectedTourId && isNewSelectPage}
+			>
 				<Button
 					as={'button'}
 					onClick={onClick}
-					primaryText={strings.NEXT}
+					primaryText={
+						isNewSelectPage && !booking?.selectedTourId
+							? strings.CBB_CHECK_AVAIL
+							: strings.NEXT
+					}
 					state={
 						isLiveInventoryCheckInProgress
 							? 'loading'

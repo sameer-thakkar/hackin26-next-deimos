@@ -55,6 +55,7 @@ type VerticalTimeListProps = {
 	showTimeSwipesheetLevelBooster?: boolean;
 	shouldAutoScroll?: boolean;
 	tourId?: any;
+	showNewTimeSlot?: boolean;
 };
 
 const TimeList: React.FC<VerticalTimeListProps> = ({
@@ -65,6 +66,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	changeBookingStage,
 	isSeatmapFlow,
 	showTimeSwipesheetLevelBooster,
+	showNewTimeSlot,
 }) => {
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -274,6 +276,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 					inventory={slot}
 					tour={tour}
 					isExperimentalCard={isExperimentalFlow}
+					showNewTimeSlot={showNewTimeSlot}
 				/>
 			);
 		});

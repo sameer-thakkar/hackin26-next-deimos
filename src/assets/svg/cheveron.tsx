@@ -20,3 +20,22 @@ export const FieldCheveron = () => {
 		</svg>
 	);
 };
+
+export const ChevronSmall = () => {
+	return (
+		<svg
+			width='13'
+			height='12'
+			viewBox='0 0 13 12'
+			fill='none'
+			xmlns='http://www.w3.org/2000/svg'
+		>
+			<path
+				d='M11.5 8.5L6.5 3.5L1.5 8.5'
+				stroke='white'
+				strokeLinecap='round'
+				strokeLinejoin='round'
+			/>
+		</svg>
+	);
+};

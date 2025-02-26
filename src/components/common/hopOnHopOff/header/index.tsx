@@ -28,9 +28,11 @@ import {
 const HopOnHopOffHeader = ({
 	showHoHoExperimentV2,
 	showHopOnHopOffRevampExperiment,
+	disableStickyHeader,
 }: {
 	showHoHoExperimentV2?: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
+	disableStickyHeader?: boolean;
 }) => {
 	const { query, back } = useRouter();
 	const { id } = query;
@@ -52,6 +54,7 @@ const HopOnHopOffHeader = ({
 	const { name } = product;
 
 	useEffect(() => {
+		if (disableStickyHeader) return;
 		const checkIfScrolled = () => {
 			if (window.scrollY > 20) {
 				setHasScrolled(true);
@@ -70,6 +73,7 @@ const HopOnHopOffHeader = ({
 		<HeaderWrapper
 			$isDarkHeader={!hasScrolled || showHopOnHopOffRevampExperiment}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
+			$disableStickyHeader={disableStickyHeader}
 			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
 		>
 			<Conditional if={!isMobile}>
@@ -93,8 +97,13 @@ const HopOnHopOffHeader = ({
 				<ChevronContainer
 					onClick={back}
 					$showHoHoExperimentV2={showHoHoExperimentV2}
+					$disableStickyHeader={disableStickyHeader}
 				>
-					{showHoHoExperimentV2 ? <Arrow /> : <ChevronBack />}
+					{showHoHoExperimentV2 || disableStickyHeader ? (
+						<Arrow />
+					) : (
+						<ChevronBack />
+					)}
 				</ChevronContainer>
 				<Conditional if={hasScrolled}>
 					<LP className='experience-name'>{name}</LP>
