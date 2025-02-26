@@ -832,8 +832,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			setVariantFlow({
 				id,
 				isSelectPageExperimentalFlow:
-					query?.experimentOverride === VARIANTS.TREATMENT ||
-					cookies[COOKIE.EXPERIMENT_OVERRIDE] === VARIANTS.TREATMENT,
+					query?.experimentOverride === 'Sel_Treatment' ||
+					cookies[COOKIE.EXPERIMENT_OVERRIDE] === 'Sel_Treatment',
 			}),
 		);
 	} else if (

@@ -32,6 +32,16 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	const [activeTab, setActiveTab] = useState<string>('');
 	const [highlightPosition, setHighlightPosition] = useState(0);
 	const [highlightWidth, setHighlightWidth] = useState(0);
+	const [shouldTranslate, setShouldTranslate] = useState(true);
+
+	useEffect(() => {
+		const headingElement = document.querySelector<HTMLElement>('.heading');
+		if (headingElement) {
+			const isOverflowing =
+				headingElement.scrollWidth > headingElement.clientWidth;
+			setShouldTranslate(!isOverflowing);
+		}
+	}, [name]);
 
 	const visitedTabsRef = useRef<Set<string>>(new Set());
 
@@ -173,7 +183,9 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 				<div onClick={() => router.back()} className='arrow-container'>
 					<ArrowLarge />
 				</div>
-				<div className='heading'>{name}</div>
+				<div className={cx('heading', shouldTranslate && 'translate')}>
+					{name}
+				</div>
 			</div>
 			<div className={tabListWrapper}>
 				{tabList.map((tab, index) => (
@@ -227,6 +239,11 @@ const headingWrapper = css({
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
 		whiteSpace: 'nowrap',
+		margin: '0 auto',
+
+		'&.translate': {
+			transform: 'translateX(-24px)',
+		},
 	},
 
 	'& .arrow-container': {

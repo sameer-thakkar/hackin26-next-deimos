@@ -901,7 +901,7 @@ const TimeListItem = memo(
 									)}
 								</span>
 							</div>
-							<Conditional if={true}>
+							<Conditional if={durationText}>
 								<div className='descriptor operating-hours duration'>
 									<HourGlassIcon />
 									<span className='descriptor-text'>

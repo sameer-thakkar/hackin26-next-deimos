@@ -203,6 +203,7 @@ const HopOnHopOffReviewsSection = ({
 			<ReviewSectionWrapper
 				id='Ratings & Reviews'
 				data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
+				className='tab-detail-section'
 				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
 				<Conditional if={shouldShowAllReviewsOverlay}>
