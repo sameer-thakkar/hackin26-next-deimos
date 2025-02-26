@@ -23,6 +23,7 @@ export const sectionStyles = sva({
 			lineHeight: 'lh.24',
 			letterSpacing: 'ls.6',
 			padding: '0 0 0 1rem !important',
+			marginBottom: 'space.16',
 		},
 		marqueeContainer: {
 			marginTop: 'space.24',
