@@ -82,7 +82,6 @@ const VariantCardList = ({
 	routeToNextStepOnVariantClick = true,
 	filterValue,
 	filterType,
-	isNewSelectPage = false,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
@@ -202,7 +201,7 @@ const VariantCardList = ({
 				variantId,
 				couponCode,
 				...(isSingleTimeSlot && { time: selectedTimeFromCard }),
-				shallow: isNewSelectPage ? true : !subStage && shallow,
+				shallow: !subStage && shallow,
 			});
 		}
 	};

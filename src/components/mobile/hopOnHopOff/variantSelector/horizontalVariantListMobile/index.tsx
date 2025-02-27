@@ -149,7 +149,6 @@ export const HorizontalVariantListMobile = ({
 				isPriceFetchInProgress={isPriceFetchInProgress}
 				routeToNextStepOnVariantClick={false}
 				showVariantCardForSingleVariant={false}
-				isNewSelectPage={true}
 			/>
 			<Conditional if={!!selectedTourId && isSingleTime}>
 				<div className={timeListContainerStyles}>
