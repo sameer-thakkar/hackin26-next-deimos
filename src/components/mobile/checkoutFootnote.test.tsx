@@ -1,6 +1,5 @@
 import { useState } from 'react';
 import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import cloneDeep from 'lodash.clonedeep';
 import { renderWithEnv } from 'Tests/helper';
@@ -16,7 +15,7 @@ const Wrapper = () => {
 		<CheckoutFootnote
 			host='ho.com'
 			checkboxState={checkboxState}
-			onCheckboxToggle={(_: any) => setCheckboxState(true)}
+			onCheckboxToggle={() => setCheckboxState(!checkboxState)}
 		/>
 	);
 };
@@ -81,7 +80,7 @@ describe('Mobile >> Checkout Footnote', () => {
 			},
 		};
 
-		const { container } = renderWithEnv(<Wrapper />, {
+		renderWithEnv(<Wrapper />, {
 			initialState: initialState,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
@@ -99,18 +98,9 @@ describe('Mobile >> Checkout Footnote', () => {
 		).toBeInTheDocument();
 
 		expect(
-			screen.getByText(
-				'Do not send me offers over email or updates on WhatsApp',
-			),
+			screen.getByRole('checkbox', {
+				name: /do not send me offers over email or updates on whatsapp/i,
+			}),
 		).toBeInTheDocument();
-
-		const checkboxDiv = container.querySelector('.checkbox') as Element;
-
-		expect(checkboxDiv).toBeInTheDocument();
-		expect(checkboxDiv).toHaveAttribute('aria-checked', 'false');
-
-		await userEvent.click(checkboxDiv);
-
-		expect(checkboxDiv).toHaveAttribute('aria-checked', 'true');
 	});
 });

@@ -8,15 +8,9 @@ export const toggleContainerStyles = css({
 	display: 'flex',
 	gap: 'space.12',
 
-	'& .checkbox': {
-		marginRight: '0px!',
-		width: '1.25rem!',
-		height: '1.25rem!',
+	'& span': {
+		marginTop: '0.125rem',
 		alignSelf: 'start',
-
-		'&:not(.checked)': {
-			borderColor: 'core.grey.400!',
-		},
 	},
 
 	'& img': {

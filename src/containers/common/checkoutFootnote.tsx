@@ -2,12 +2,13 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { v4 as uuidv4 } from 'uuid';
 
+import { Checkbox } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import TermsSection from 'Containers/common/termsSection';
 
-import Checkbox from 'Components/common/checkbox';
 import Conditional from 'Components/common/conditional';
 
 import { trackEvent } from 'Utils/analytics';
@@ -91,6 +92,8 @@ const CheckoutFootnote = ({
 		onCheckboxToggle?.();
 	};
 
+	const checkBoxId = uuidv4();
+
 	return (
 		<div className={checkoutFootnoteContainerStyles}>
 			<Conditional
@@ -106,17 +109,28 @@ const CheckoutFootnote = ({
 					</SubscriptionInfo>
 
 					<Checkbox
-						checked={checkboxState}
-						onToggle={onCheckboxToggleHander}
-					>
-						<p className={checkboxTextContentStyles}>
-							{isWhatsAppUser(userCountryCode)
-								? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.WHATSAPP
-								: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.DEFAULT}
-						</p>
-					</Checkbox>
+						customLabel={
+							<p className={checkboxTextContentStyles}>
+								{isWhatsAppUser(userCountryCode)
+									? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+											.WHATSAPP
+									: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+											.DEFAULT}
+							</p>
+						}
+						onCheckedChange={onCheckboxToggleHander}
+						id={checkBoxId}
+						size='small'
+						variant='unstyled'
+						hasCheckAnimation={false}
+						defaultChecked={checkboxState ? 'yes' : 'no'}
+						css={{
+							'#checkbox-box': {
+								height: '1.25rem',
+								width: '1.25rem',
+							},
+						}}
+					/>
 				</SubscriptionCheckboxContainer>
 			</Conditional>
 

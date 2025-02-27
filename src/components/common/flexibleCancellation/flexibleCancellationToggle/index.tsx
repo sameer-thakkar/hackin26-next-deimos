@@ -5,10 +5,9 @@ import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
-import { Text } from '@headout/eevee';
+import { Checkbox, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import Checkbox from 'Components/common/checkbox';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -257,9 +256,12 @@ export const FlexibleCancellationToggle = ({
 	return (
 		<div className={toggleContainerStyles} ref={containerRef}>
 			<Checkbox
-				checked={isChecked}
-				onToggle={handleFlexiCancellationToggle}
-				renderSmallerCheckMark
+				onCheckedChange={handleFlexiCancellationToggle}
+				id={'flexible-cancellation-checkbox'}
+				size='small'
+				variant='unstyled'
+				hasCheckAnimation={false}
+				defaultChecked={isChecked ? 'yes' : 'no'}
 			/>
 
 			<div

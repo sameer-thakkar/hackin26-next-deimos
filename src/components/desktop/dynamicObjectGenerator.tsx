@@ -3,6 +3,8 @@ import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Checkbox } from '@headout/eevee';
+
 import {
 	defaultBiLinkConfig,
 	modifyBiLinkState,
@@ -179,27 +181,15 @@ const Row = ({
 		setBiLinkObject(newStateObj);
 	};
 
-	const onChangeEnableInput: ChangeEventHandler = e => {
+	const onChangeEnableInput = () => {
 		const newStateObj = [
-			...modifyBiLinkState(
-				keyProp,
-				// @ts-ignore
-				e.target.value !== 'true',
-				biLinkObject,
-				true,
-			),
+			...modifyBiLinkState(keyProp, !enabled, biLinkObject, true),
 		];
 		setBiLinkObject(newStateObj);
 	};
-	const onChangeCheckBoxInput: ChangeEventHandler = e => {
+	const onChangeCheckBoxInput = () => {
 		const newStateObj = [
-			...modifyBiLinkState(
-				keyProp,
-				// @ts-expect-error TS(2339): Property 'value' does not exist on type 'EventTarget & Element'.
-				e.target.value !== 'true',
-				biLinkObject,
-				false,
-			),
+			...modifyBiLinkState(keyProp, !value, biLinkObject, false),
 		];
 		setBiLinkObject(newStateObj);
 	};
@@ -216,11 +206,20 @@ const Row = ({
 				);
 			case 'checkbox':
 				return (
-					<input
-						type='checkbox'
-						onChange={onChangeCheckBoxInput}
-						value={value}
-						checked={value}
+					<Checkbox
+						onCheckedChange={onChangeCheckBoxInput}
+						id={`VALUE-${keyProp}`}
+						size='small'
+						variant='unstyled'
+						hasCheckAnimation={false}
+						defaultChecked={value ? 'yes' : 'no'}
+						css={{
+							'#checkbox-box': {
+								height: '0.8125rem',
+								width: '0.8125rem',
+								color: colors.WHITE,
+							},
+						}}
 					/>
 				);
 			case 'dropdown':
@@ -258,11 +257,20 @@ const Row = ({
 				) : (
 					<>
 						{!isRequired ? (
-							<input
-								type='checkbox'
-								checked={enabled}
-								value={enabled}
-								onChange={onChangeEnableInput}
+							<Checkbox
+								onCheckedChange={onChangeEnableInput}
+								id={`ENABLE-${keyProp}`}
+								size='small'
+								variant='default'
+								hasCheckAnimation={false}
+								defaultChecked={enabled ? 'yes' : 'no'}
+								css={{
+									'#checkbox-box': {
+										height: '0.8125rem',
+										width: '0.8125rem',
+										color: colors.WHITE,
+									},
+								}}
 							/>
 						) : null}
 					</>

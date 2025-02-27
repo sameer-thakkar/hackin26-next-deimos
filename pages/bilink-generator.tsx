@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Checkbox } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 import DynamicObjectGenerator from 'Components/desktop/dynamicObjectGenerator';
@@ -182,12 +184,6 @@ const UseEditorSection = styled.div`
 	display: flex;
 	align-items: center;
 
-	input {
-		&:focus {
-			outline: none;
-		}
-	}
-
 	label.useEditor {
 		margin-left: 0.25rem;
 		font-size: 0.8125rem;
@@ -274,8 +270,8 @@ const BiLinkGenerator = () => {
 
 	const setBiLinkObject = (value: any) => setBiLinkObj(value);
 
-	const handleShowEditor = (e: any) => {
-		setShowEditor(e.target.value !== 'true');
+	const handleShowEditor = () => {
+		setShowEditor(prevVal => !prevVal);
 	};
 
 	return (
@@ -354,13 +350,19 @@ const BiLinkGenerator = () => {
 					</SectionWrapper>
 				</ContentContainer>
 				<UseEditorSection>
-					<input
-						type='checkbox'
-						name='codeEditor'
-						// @ts-expect-error TS(2322): Type 'boolean' is not assignable to type 'string |... Remove this comment to see the full error message
-						value={showEditor}
-						onChange={handleShowEditor}
-						checked={showEditor}
+					<Checkbox
+						onCheckedChange={handleShowEditor}
+						id={'codeEditor'}
+						size='small'
+						variant='unstyled'
+						hasCheckAnimation={false}
+						defaultChecked={showEditor ? 'yes' : 'no'}
+						css={{
+							'#checkbox-box': {
+								height: '0.8125rem',
+								width: '0.8125rem',
+							},
+						}}
 					/>
 					<label htmlFor='codeEditor' className='useEditor'>
 						Use Code Editor

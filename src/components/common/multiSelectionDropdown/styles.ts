@@ -78,25 +78,6 @@ export const CountContainer = styled.div<{ $isVisible?: boolean }>`
 	${({ $isVisible }) => !$isVisible && hideCount}
 `;
 
-export const CheckBoxContainer = styled.span`
-	display: flex;
-	justify-content: center;
-	align-items: center;
-
-	height: 1.25rem;
-	width: 1.25rem;
-	border-radius: 0.125rem;
-
-	background-color: ${colors.WHITE};
-	border: 0.0625rem solid ${colors.GREY_DS.G6};
-
-	svg {
-		opacity: 0;
-		transform: scale(0.75);
-		transition: all 0.3s;
-	}
-`;
-
 export const DropdownItemInfoContainer = styled.div`
 	display: flex;
 	flex-direction: row;
@@ -121,28 +102,10 @@ export const DropdownItem = styled.label<{ $isSelected?: boolean }>`
 		transition: all 0.3s;
 	}
 
-	input {
-		display: none;
-	}
-
 	&:hover {
 		background-color: ${({ $isSelected }) =>
 			$isSelected ? colors.PURPS_LEVEL[10] : colors.GREY_DS.G8};
 	}
-
-	${({ $isSelected }) =>
-		$isSelected &&
-		`
-        ${CheckBoxContainer} {
-			background-color: ${colors.BRAND_COLORS.PURPS};
-            border: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
-
-            svg {
-                opacity: 1;
-                transform: scale(1);
-            }
-        }
-    `};
 `;
 
 export const Dropdown = styled.div<{

@@ -6,6 +6,7 @@ const esModules = [
 	'@headout/brok',
 	'@headout/aqua/src/constants/labels/english',
 	'@headout/eevee',
+	'@headout/onix',
 	'@headout/pixie',
 	'@headout/espeon',
 	'preact',
@@ -78,7 +79,11 @@ module.exports = async () => ({
 			'<rootDir>/node_modules/swiper/types/modules/index.d.ts',
 		'react-leaflet': '<rootDir>/__mocks__/react-leaflet.ts',
 		'@headout/eevee$':
-			'<rootDir>/node_modules/@headout/eevee/dist/atoms/index.jsx',
+			'<rootDir>/node_modules/@headout/eevee/dist/index.jsx',
+		'^@headout/onix/web/(.*)$':
+			'<rootDir>/node_modules/@headout/onix/dist/web/$1',
+		'^@headout/onix/utils':
+			'<rootDir>/node_modules/@headout/onix/dist/utils.js',
 		'@headout/aqua/src/constants/labels/english':
 			'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
 		'@headout/espeon$':

@@ -5304,7 +5304,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                   class="d_flex items_center gap_space.4"
                 >
                   <span
-                    class="p_0 m_0 text-align_inherit pb_space.2 hover:border_semantic.icon.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium border-b_token(spacing.space.1)_solid"
+                    class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium underline-offset_token(spacing.space.6) text-decoration-line_underline"
                   >
                     See all
                   </span>
@@ -7564,7 +7564,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     class="d_flex items_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit pb_space.2 hover:border_semantic.icon.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium border-b_token(spacing.space.1)_solid"
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium underline-offset_token(spacing.space.6) text-decoration-line_underline"
                     >
                       See all
                     </span>

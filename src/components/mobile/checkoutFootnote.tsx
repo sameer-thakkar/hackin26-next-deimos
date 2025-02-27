@@ -2,14 +2,15 @@ import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+import { v4 as uuidv4 } from 'uuid';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Checkbox } from '@headout/eevee';
 
 import TermsSection, {
 	StyledTermsSection,
 } from 'Containers/common/termsSection';
 
-import Checkbox, { CheckboxWrapper } from 'Components/common/checkbox';
 import Conditional from 'Components/common/conditional';
 
 import { getPriceSaved } from 'Utils/breakupUtils';
@@ -44,25 +45,6 @@ const CheckBoxContainer = styled.div`
 	padding-bottom: 0.75rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	gap: 8px;
-
-	${CheckboxWrapper} {
-		margin-top: revert;
-		display: flex;
-		align-items: center;
-
-		.checkbox {
-			width: 1rem;
-			height: 1rem;
-			border: 1px solid ${colors.GREY_DS.G6};
-			background-color: ${colors.GREY_DS.G7};
-			margin-right: 0.5rem;
-
-			&.checked {
-				background-color: ${colors.PURPS};
-				border: 1px solid ${colors.PURPS};
-			}
-		}
-	}
 `;
 
 const TermsLayout = styled.div`
@@ -101,6 +83,8 @@ export const CheckoutFootnote = ({
 		}),
 	);
 
+	const checkBoxId = uuidv4();
+
 	const priceSaved = getPriceSaved(breakup);
 	const showUserSubscriptionCheckbox =
 		domainConfig?.userSubscriptionBox?.show;
@@ -119,19 +103,28 @@ export const CheckoutFootnote = ({
 						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
 					</TextSmall>
 					<Checkbox
-						checked={checkboxState}
-						onToggle={onCheckboxToggle}
-						renderSmallerCheckMark
-						isMobile
-					>
-						<SubHeadingSmall>
-							{isWhatsAppUser(userCountryCode)
-								? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.WHATSAPP
-								: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-										.DEFAULT}
-						</SubHeadingSmall>
-					</Checkbox>
+						customLabel={
+							<SubHeadingSmall>
+								{isWhatsAppUser(userCountryCode)
+									? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+											.WHATSAPP
+									: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+											.DEFAULT}
+							</SubHeadingSmall>
+						}
+						onCheckedChange={onCheckboxToggle}
+						id={checkBoxId}
+						size='small'
+						variant='unstyled'
+						hasCheckAnimation={false}
+						defaultChecked={checkboxState ? 'yes' : 'no'}
+						css={{
+							'#checkbox-box': {
+								height: '1rem',
+								width: '1rem',
+							},
+						}}
+					/>
 				</CheckBoxContainer>
 			</Conditional>
 			<Conditional if={showTermsSection}>

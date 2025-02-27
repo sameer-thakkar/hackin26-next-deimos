@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { Button } from '@headout/eevee';
+import { Button, Checkbox } from '@headout/eevee';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
@@ -14,7 +14,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import { CrossIconSvg } from 'Assets/svg/shareItems';
-import { CheckMarkSvg } from 'Assets/svg/tourListPage';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 
@@ -25,7 +24,6 @@ import {
 	BottomSheetHeaderText,
 	BottomSheetInnerContainer,
 	ButtonsContainer,
-	CheckBoxContainer,
 	Container,
 	CountContainer,
 	Dropdown,
@@ -106,17 +104,23 @@ const MultiSelectionDropDown = ({
 							{title}
 						</LSpan>
 					</DropdownItemInfoContainer>
-					<input
-						type='checkbox'
-						value={identifier}
-						checked={isSelected}
-						onChange={e => {
-							onSelect(index, e.target.checked, identifier);
+
+					<Checkbox
+						onCheckedChange={() => {
+							onSelect(index, !isSelected, identifier);
 						}}
+						id={identifier.toString()}
+						size='small'
+						variant='unstyled'
+						css={{
+							'#checkbox-box': {
+								height: '1.125rem',
+								width: '1.125rem',
+							},
+						}}
+						hasCheckAnimation={false}
+						defaultChecked={isSelected ? 'yes' : 'no'}
 					/>
-					<CheckBoxContainer>
-						<CheckMarkSvg />
-					</CheckBoxContainer>
 				</DropdownItem>
 			);
 		},

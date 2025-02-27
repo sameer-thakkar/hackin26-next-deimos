@@ -8,45 +8,6 @@ export const DownNoTailArrowSvg = (props: any) => {
 	);
 };
 
-export const CheckMarkSvg = (props: React.SVGProps<SVGSVGElement>) => {
-	return (
-		<svg
-			xmlns='http://www.w3.org/2000/svg'
-			width='14'
-			height='11'
-			fill='none'
-			viewBox='0 0 14 11'
-			{...props}
-		>
-			<path
-				stroke='#fff'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-				strokeWidth='2'
-				d='M13 1.333L4.75 10 1 6.06'
-			></path>
-		</svg>
-	);
-};
-
-export const CheckMarkSmall = () => (
-	<svg
-		xmlns='http://www.w3.org/2000/svg'
-		width='14'
-		height='14'
-		viewBox='0 0 14 14'
-		fill='none'
-	>
-		<path
-			d='M11.7999 3.2666L5.19995 10.1999L2.19995 7.04842'
-			stroke='white'
-			strokeWidth='2'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-	</svg>
-);
-
 export const ChevronDown = (props: React.SVGProps<SVGSVGElement>) => {
 	return (
 		<svg
