@@ -4,7 +4,7 @@ import usePageLoaded from 'Hooks/usePageLoaded';
 import { trackEvent } from 'Utils/analytics';
 
 const taskMap = {
-	longtask: 500,
+	longtask: 1000,
 	'long-animation-frame': 100,
 };
 
