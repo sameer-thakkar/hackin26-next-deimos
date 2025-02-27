@@ -1221,11 +1221,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			EXPERIENCE_ONLY_THE_BEST: 'Experience only the best of {0}',
 			OUT_OF: '#{0} out of {1} in {2}',
 			DESCRIPTION:
-				'We’ve done the hard work - Find only the best 8 experiences from hundreds of them so you can choose easily.',
+				'We’ve done the hard work - Find only the best {0} experiences from hundreds of them so you can choose easily.',
 			RATINGS_LABEL: '{0}+ travellers love this',
 			RATINGS_DESCRIPTION: 'See what they have to say',
-			OVERVIEW_LABEL: 'Overview',
-			OVERVIEW_DESCRIPTION: 'Know all the ins and outs of {0}',
+			OVERVIEW_LABEL: "Visitor's Guide",
+			OVERVIEW_DESCRIPTION: 'Must-see highlights & key info',
 		},
 	},
 

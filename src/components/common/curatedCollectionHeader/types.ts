@@ -1,5 +1,6 @@
 export type TCuratedCollectionHeaderProps = {
 	id: number;
+	poiCount: number;
 	displayName: string;
 	subtext: string;
 	cityCode: string;
@@ -17,4 +18,5 @@ export type TCuratedCollectionHeaderProps = {
 	};
 	onReviewsClick?: () => void;
 	onOverviewClick?: () => void;
+	onReadMoreClick?: () => void;
 };

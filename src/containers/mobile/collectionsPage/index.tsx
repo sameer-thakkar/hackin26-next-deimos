@@ -37,6 +37,7 @@ import {
 } from 'Components/common/reviewSection/style';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
+import CollectionDescriptionSwipesheet from 'Components/mobile/collectionDescriptionSwipesheet';
 import CollectionOverview from 'Components/mobile/collectionOverview';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
 
@@ -61,7 +62,9 @@ import {
 	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
+	shouldResolveCollectionHeaderExperiment,
 	shouldShowCollectionRating,
+	showRevampedCollectionHeaderVariant,
 } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -77,7 +80,7 @@ import {
 	isBot,
 } from 'Utils/stateUtils';
 
-import { ECollectionType, type Videos } from 'ReduxTypes/collection';
+import { type Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
@@ -87,7 +90,7 @@ import {
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -561,8 +564,10 @@ const CollectionsPage = ({
 	const {
 		showOverview,
 		showReviews: showReviewsSwipesheet,
+		showDescription,
 		setShowOverview,
 		setShowReviews: setShowReviewsSwipesheet,
+		setShowDescription,
 	} = usePopupTracking({
 		collectionId: collectionsInfo.id,
 		collectionName: collectionsInfo.displayName,
@@ -592,13 +597,19 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const isPoiCollection = collectionType === ECollectionType.POI;
 	const headerVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: isUser && isPoiCollection,
+		shouldResolveVariant: shouldResolveCollectionHeaderExperiment({
+			isUser,
+			collectionType,
+		}),
 	});
-	const isRevampedHeader =
-		headerVariant === VARIANTS.SHOW_REVAMPED_COLLECTION_HEADER;
+
+	const isRevampedHeader = showRevampedCollectionHeaderVariant({
+		isUser,
+		collectionType,
+		headerVariant,
+	});
 
 	const {
 		quickInfo,
@@ -879,6 +890,10 @@ const CollectionsPage = ({
 		}
 	};
 
+	const hasOverview =
+		attractionAndMustSeeFeatures?.length &&
+		attractionAndMustSeeFeatures?.length > 0;
+
 	const styles = collectionsPageRecipe({
 		showFloatingActionButton,
 	});
@@ -916,20 +931,19 @@ const CollectionsPage = ({
 
 				<CuratedCollectionHeader
 					id={id}
+					poiCount={productIds.length}
 					displayName={collectionDisplayName}
 					subtext={subtext}
 					cityCode={cityCode}
 					image={heroImageUrl}
 					video={videos[0]?.url}
 					ratingsInfo={ratingsInfo}
-					hasOverview={
-						attractionAndMustSeeFeatures?.length &&
-						attractionAndMustSeeFeatures?.length > 0
-					}
+					hasOverview={hasOverview}
 					hasReviews={hasReviews}
 					collectionRanking={collectionRanking}
 					onOverviewClick={() => setShowOverview(true)}
 					onReviewsClick={() => setShowReviewsSwipesheet(true)}
+					onReadMoreClick={() => setShowDescription(true)}
 				/>
 
 				<Conditional if={showReviewsSwipesheet}>
@@ -1021,6 +1035,15 @@ const CollectionsPage = ({
 					timingNotes={timingNotes}
 					poiOpSchedules={poiOpSchedules}
 					onClose={() => setShowOverview(false)}
+					onCtaClick={scrollToExperiencesSection}
+				/>
+			</Conditional>
+
+			<Conditional if={showDescription}>
+				<CollectionDescriptionSwipesheet
+					label={collectionDisplayName}
+					description={subtext}
+					onClose={() => setShowDescription(false)}
 					onCtaClick={scrollToExperiencesSection}
 				/>
 			</Conditional>

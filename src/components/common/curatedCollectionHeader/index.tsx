@@ -15,6 +15,7 @@ import Video from 'Components/common/video';
 
 import BookOverview from 'Assets/svg/BookOverview';
 import { Crown } from 'Assets/svg/Crown';
+import { ChevronRightSvgNew } from 'Assets/svg/feedPage';
 import HeartBlimp from 'Assets/svg/HeartBlimp';
 import StarLaurel from 'Assets/svg/StarLaurel';
 
@@ -36,13 +37,17 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import LinkCTA from '../linkCTA';
+
 const TOP_RANKING_COUNT = 10;
 const DYNAMIC_HEADER_TEXT_LENGTH = 24;
 const MEDIA_WIDTH = 588;
 const MEDIA_HEIGHT = 367.5;
+const DESCRIPTION_LIMIT = 146;
 
 const CuratedCollectionHeader = ({
 	id,
+	poiCount,
 	displayName,
 	subtext,
 	image,
@@ -54,6 +59,7 @@ const CuratedCollectionHeader = ({
 	collectionRanking,
 	onOverviewClick,
 	onReviewsClick,
+	onReadMoreClick,
 }: TCuratedCollectionHeaderProps) => {
 	const { deviceType, cityInfo, guestCount } = useSelector(state => ({
 		deviceType: getDeviceType(state),
@@ -97,18 +103,28 @@ const CuratedCollectionHeader = ({
 		});
 	};
 
-	const collectionHeaderText =
-		collectionRanking?.rank && collectionRanking.rank <= TOP_RANKING_COUNT
-			? strings.formatString(
-					strings.COLLECTIONS_PAGE.HEADER.EXPERIENCE_ONLY_THE_BEST,
-					displayName,
-			  )
-			: displayName;
+	const collectionHeaderText = isCurated
+		? strings.formatString(
+				strings.COLLECTIONS_PAGE.HEADER.EXPERIENCE_ONLY_THE_BEST,
+				displayName,
+		  )
+		: displayName;
+
+	const collectionDescription = isCurated
+		? strings.formatString(
+				strings.COLLECTIONS_PAGE.HEADER.DESCRIPTION,
+				poiCount,
+		  )
+		: subtext;
+
+	const hasReadMore =
+		isMobile && collectionDescription.length > DESCRIPTION_LIMIT;
 
 	const styles = curatedCollectionHeaderRecipe({
 		isRegularHeader:
 			collectionHeaderText.length > DYNAMIC_HEADER_TEXT_LENGTH,
 		isMobile,
+		hasReadMore,
 	});
 
 	const hasRanking = Boolean(
@@ -167,14 +183,25 @@ const CuratedCollectionHeader = ({
 						</Text>
 
 						<Text as='p' className={styles.subtext}>
-							{isCurated
-								? strings.formatString(
-										strings.COLLECTIONS_PAGE.HEADER
-											.DESCRIPTION,
-										displayName,
-								  )
-								: subtext}
+							{collectionDescription}
 						</Text>
+						<Conditional if={hasReadMore}>
+							<LinkCTA
+								as='button'
+								className={styles.readMore}
+								text={strings.READ_MORE}
+								onClick={onReadMoreClick}
+								trailingIcon={
+									<ChevronRightSvgNew
+										height={12}
+										width={12}
+									/>
+								}
+								underline={false}
+								heavy={true}
+								size='small'
+							/>
+						</Conditional>
 					</div>
 
 					<div className={styles.buttonCards}>
@@ -221,6 +248,7 @@ const CuratedCollectionHeader = ({
 										.TESTIMONIALS.SUBTITLE_WITHOUT_REVIEWS
 								}
 								dataQAMarker={`qaid-collection-header-testimonials-button-card`}
+								isClickable={false}
 							>
 								<HeartBlimp height={36} width={36} />
 							</ButtonCard>

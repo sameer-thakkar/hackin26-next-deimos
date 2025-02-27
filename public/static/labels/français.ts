@@ -1636,7 +1636,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			EXPERIENCE_ONLY_THE_BEST: '{0} : Ne découvrez que le meilleur',
 			OUT_OF: '{0} sur {1} à {2}',
 			DESCRIPTION:
-				"Nous avons fait le travail pour vous : voici notre sélection des 8 meilleures expériences parmi des centaines d'autres.",
+				"Nous avons fait le travail pour vous : voici notre sélection des {0} meilleures expériences parmi des centaines d'autres.",
 			RATINGS_LABEL: '{0} autres personnes ont adoré',
 			RATINGS_DESCRIPTION: "Regardez ce qu'elles en disent",
 			OVERVIEW_LABEL: 'Aperçu',

@@ -42,6 +42,7 @@ import {
 
 import { setLazyOverride } from 'Thunks/app';
 import { fetchCollectionsInfoById } from 'Thunks/collections';
+import { ECollectionType } from 'ReduxTypes/collection';
 import type { TPOIObj } from 'ReduxTypes/generics';
 
 import {
@@ -57,6 +58,7 @@ import {
 	SEO_INDEXABLE_LANGUAGE_CODES,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 type OwnPropsType = {
@@ -913,3 +915,26 @@ export const sortPersonaTags = (personaTags: TPersonaTag[]) => {
 export const getCollectionListSortKey = (sortType: string) => {
 	return `sort-type=${sortType}`;
 };
+
+export const shouldResolveCollectionHeaderExperiment = ({
+	isUser,
+	collectionType,
+}: {
+	isUser: boolean;
+	collectionType: string;
+}) => {
+	const isPoiCollection = collectionType === ECollectionType.POI;
+	return isUser && isPoiCollection;
+};
+
+export const showRevampedCollectionHeaderVariant = ({
+	isUser,
+	collectionType,
+	headerVariant,
+}: {
+	isUser: boolean;
+	collectionType: string;
+	headerVariant: string | null;
+}) =>
+	headerVariant === VARIANTS.SHOW_REVAMPED_COLLECTION_HEADER &&
+	shouldResolveCollectionHeaderExperiment({ isUser, collectionType });

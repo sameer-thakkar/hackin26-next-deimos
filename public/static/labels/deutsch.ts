@@ -1536,7 +1536,7 @@ export const DE = {
 			EXPERIENCE_ONLY_THE_BEST: '{0}: Erleben Sie nur das Beste',
 			OUT_OF: 'Platz {0} von {1} in {2}',
 			DESCRIPTION:
-				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten 8 für Sie ausgewählt.',
+				'Um Ihnen die Entscheidung zu erleichtern, haben wir aus Hunderten von Erlebnissen die besten {0} für Sie ausgewählt.',
 			RATINGS_LABEL: 'Von über {0} Reisenden empfohlen',
 			RATINGS_DESCRIPTION: 'Erfahrungen lesen',
 			OVERVIEW_LABEL: 'Alles auf einen Blick',

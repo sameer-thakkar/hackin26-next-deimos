@@ -1594,7 +1594,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			EXPERIENCE_ONLY_THE_BEST: 'Aproveite o que há de melhor em {0}',
 			OUT_OF: 'Nº {0} de {1} em {2}',
 			DESCRIPTION:
-				'Fizemos o trabalho pesado por você: confira apenas as 8 melhores experiências entre centenas para facilitar sua escolha.',
+				'Fizemos o trabalho pesado por você: confira apenas as {0} melhores experiências entre centenas para facilitar sua escolha.',
 			RATINGS_LABEL: 'Mais de {0} viajantes curtiram',
 			RATINGS_DESCRIPTION: 'Veja o que eles têm a dizer',
 			OVERVIEW_LABEL: 'Visão geral',

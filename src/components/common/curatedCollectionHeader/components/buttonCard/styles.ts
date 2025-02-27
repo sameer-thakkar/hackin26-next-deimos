@@ -11,6 +11,7 @@ export const buttonCardRecipe = sva({
 			gap: 'space.10',
 			alignItems: 'center',
 			width: 'fit-content',
+			cursor: 'default',
 		},
 		content: {
 			display: 'flex',

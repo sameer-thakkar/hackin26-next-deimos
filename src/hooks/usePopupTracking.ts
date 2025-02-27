@@ -5,9 +5,13 @@ import { trackEvent } from 'Utils/analytics';
 import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 
-type PopupType = 'Overview' | 'Reviews';
+enum EPopupType {
+	Overview = 'Overview',
+	Reviews = 'Reviews',
+	Description = 'Description',
+}
 
-interface PopupTrackingProps {
+interface TPopupTrackingProps {
 	collectionId: number | string;
 	collectionName: string;
 	isMobile?: boolean;
@@ -17,19 +21,22 @@ export const usePopupTracking = ({
 	collectionId,
 	collectionName,
 	isMobile = false,
-}: PopupTrackingProps) => {
+}: TPopupTrackingProps) => {
 	const [showOverview, setShowOverview] = useState(false);
 	const [showReviews, setShowReviews] = useState(false);
-	const [previousPopupType, setPreviousPopupType] = useState<PopupType | ''>(
+	const [showDescription, setShowDescription] = useState(false);
+	const [previousPopupType, setPreviousPopupType] = useState<EPopupType | ''>(
 		'',
 	);
 
 	useEffect(() => {
-		const isOpen = showOverview || showReviews;
+		const isOpen = showOverview || showReviews || showDescription;
 		const popupType = isOpen
 			? showOverview
-				? 'Overview'
-				: 'Reviews'
+				? EPopupType.Overview
+				: showReviews
+				? EPopupType.Reviews
+				: EPopupType.Description
 			: previousPopupType;
 
 		if (isOpen) setPreviousPopupType(popupType);
@@ -47,12 +54,22 @@ export const usePopupTracking = ({
 					: PLATFORM_NAME.DESKTOP,
 			});
 		}
-	}, [showOverview, showReviews, collectionName, collectionId, isMobile]);
+	}, [
+		showOverview,
+		showReviews,
+		showDescription,
+		collectionName,
+		collectionId,
+		isMobile,
+		previousPopupType,
+	]);
 
 	return {
 		showOverview,
 		showReviews,
+		showDescription,
 		setShowOverview,
 		setShowReviews,
+		setShowDescription,
 	};
 };

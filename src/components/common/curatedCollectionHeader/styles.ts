@@ -14,6 +14,7 @@ export const curatedCollectionHeaderRecipe = sva({
 		'buttonCards',
 		'starRating',
 		'starRatingText',
+		'readMore',
 	],
 	base: {
 		root: {
@@ -51,6 +52,11 @@ export const curatedCollectionHeaderRecipe = sva({
 		subtext: {
 			textStyle: 'Semantics/Para/Medium',
 			color: 'semantic.text.grey.3',
+
+			'@media (min-width: 768px)': {
+				lineClamp: 4,
+				WebkitLineClamp: 4,
+			},
 		},
 		media: {
 			position: 'relative',
@@ -85,6 +91,11 @@ export const curatedCollectionHeaderRecipe = sva({
 		starRatingText: {
 			textStyle: 'Semantics/UI Label/Regular (Heavy)',
 			color: 'semantic.surface.dark.candy',
+		},
+		readMore: {
+			'& span': {
+				marginBottom: 0,
+			},
 		},
 	},
 	variants: {
@@ -137,6 +148,15 @@ export const curatedCollectionHeaderRecipe = sva({
 					'&::-webkit-scrollbar': {
 						display: 'none',
 					},
+				},
+			},
+		},
+		hasReadMore: {
+			true: {
+				subtext: {
+					lineClamp: 2,
+					WebkitLineClamp: 2,
+					overflow: 'hidden',
 				},
 			},
 		},

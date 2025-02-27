@@ -14,10 +14,10 @@ const ButtonCard = ({
 	subtext,
 	dataQAMarker,
 	showDivider = false,
+	isClickable = true,
 	onClick,
 }: TButtonCardProps) => {
 	const [isPressed, setIsPressed] = useState(false);
-	const isClickable = !!onClick;
 	const styles = buttonCardRecipe({
 		showDivider,
 		isClickable,

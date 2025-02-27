@@ -41,7 +41,9 @@ import {
 	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
+	shouldResolveCollectionHeaderExperiment,
 	shouldShowCollectionRating,
+	showRevampedCollectionHeaderVariant,
 } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -58,7 +60,7 @@ import {
 	isBot,
 } from 'Utils/stateUtils';
 
-import { ECollectionType, type Videos } from 'ReduxTypes/collection';
+import { type Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
@@ -72,7 +74,7 @@ import {
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -220,17 +222,22 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const isPoiCollection = collectionType === ECollectionType.POI;
 	const isUser = useSelector(state => !isBot(state));
 	const headerVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: isUser && isPoiCollection,
+		shouldResolveVariant: shouldResolveCollectionHeaderExperiment({
+			isUser,
+			collectionType,
+		}),
 	});
-	const isRevampedHeader =
-		headerVariant === VARIANTS.SHOW_REVAMPED_COLLECTION_HEADER;
+	const isRevampedHeader = showRevampedCollectionHeaderVariant({
+		isUser,
+		collectionType,
+		headerVariant,
+	});
 
 	const city = useSelector(state => getCurrentCity(state));
-	const { displayName, cityCode: currentCityCode, country } = city;
+	const { displayName, cityCode: currentCityCode } = city;
 	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
 		prismicLongFormContent || {};
 
@@ -367,6 +374,9 @@ const CollectionsPage = ({
 		);
 	}
 
+	const hasOverview =
+		attractionAndMustSeeFeatures?.length &&
+		attractionAndMustSeeFeatures?.length > 0;
 	const { hasReviews, collectionRanking } = useSelector(state => {
 		const reviewData = getCollectionReviews(state, id);
 		const citiesRanking = getCollectionCitiesRanking(state, cityCode);
@@ -411,9 +421,11 @@ const CollectionsPage = ({
 
 	const {
 		showOverview,
+		showDescription,
 		showReviews: showReviewsModal,
 		setShowOverview,
 		setShowReviews: setShowReviewsModal,
+		setShowDescription,
 	} = usePopupTracking({
 		collectionId: id,
 		collectionName: displayName,
@@ -421,6 +433,7 @@ const CollectionsPage = ({
 	});
 
 	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
+
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
 		showFloatingActionButton,
@@ -539,20 +552,22 @@ const CollectionsPage = ({
 
 					<CuratedCollectionHeader
 						id={id}
+						poiCount={productIds.length}
 						displayName={collectionDisplayName}
 						subtext={subtext}
 						cityCode={cityCode}
 						image={heroImageUrl}
 						video={videos[0]?.url}
 						ratingsInfo={ratingsInfo}
-						hasOverview={attractionAndMustSeeFeatures?.length > 0}
+						hasOverview={hasOverview}
 						hasReviews={hasReviews}
 						collectionRanking={collectionRanking}
 						onOverviewClick={() => setShowOverview(true)}
 						onReviewsClick={() => setShowReviewsModal(true)}
+						onReadMoreClick={() => setShowDescription(true)}
 					/>
 
-					<Conditional if={showOverview}>
+					<Conditional if={hasOverview && showOverview}>
 						<CollectionOverview
 							poiInfo={poiInfo}
 							personaAffinityTags={personaAffinityTags}

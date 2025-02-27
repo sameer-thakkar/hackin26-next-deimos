@@ -1625,7 +1625,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			EXPERIENCE_ONLY_THE_BEST: '{0}: descubre solo lo mejor',
 			OUT_OF: 'N.º {0} de {1} en {2}',
 			DESCRIPTION:
-				'Te hemos seleccionado las 8 mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
+				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
 			RATINGS_LABEL: 'A más de {0} personas les encanta',
 			RATINGS_DESCRIPTION: 'Lee sus opiniones',
 			OVERVIEW_LABEL: 'Información general',

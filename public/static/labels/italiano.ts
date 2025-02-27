@@ -1626,7 +1626,7 @@ export const IT = {
 			EXPERIENCE_ONLY_THE_BEST: 'Scopri il meglio di {0}',
 			OUT_OF: 'Numero {0} di {1} a {2}',
 			DESCRIPTION:
-				'Ci abbiamo pensato noi. Ecco 8 esperienze top selezionate su centinaia.',
+				'Ci abbiamo pensato noi. Ecco {0} esperienze top selezionate su centinaia.',
 			RATINGS_LABEL: 'Oltre {0} viaggiatori amano questa esperienza',
 			RATINGS_DESCRIPTION: 'Scopri cosa dicono',
 			OVERVIEW_LABEL: 'Panoramica',
