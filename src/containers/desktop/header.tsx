@@ -9,6 +9,9 @@ import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button, Icon } from '@headout/eevee';
+import Help from '@headout/onix/web/ui/stroke/Help';
+import { css } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
@@ -21,7 +24,6 @@ import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/
 
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
@@ -558,6 +560,12 @@ const AppDownloadSection = styled.div`
 		text-overflow: ellipsis;
 	}
 `;
+
+const helpIconStylesOverride = css({
+	'& svg': {
+		marginBottom: 'space.2',
+	},
+});
 
 type HeaderElementsProps = {
 	paramLang?: string;
@@ -1112,75 +1120,47 @@ class HeaderElements extends React.Component<
 							</Conditional>
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
-								{isWhiteLabelConfirmationPage ? (
-									<a
-										href='https://www.headout.com/help'
-										target='_blank'
-										rel='noreferrer'
-										onClick={() =>
-											trackEvent({
-												eventName:
-													'Help Navbar Button Clicked',
-											})
-										}
-									>
-										<HeaderElementSection
-											// @ts-expect-error TS(2769): No overload matches this call.
-											$whiteText={
-												isTransparentHeader ||
-												isDarkPurpleBg
-											}
-										>
-											<HelpIcon
-												stroke={
-													(isTransparentHeader ||
-														isDarkPurpleBg) &&
-													'#fff'
-												}
-												className='helpIcon'
-											/>
-											<span className='elementText'>
-												{strings.CMN_CONTACT.help}
-											</span>
-										</HeaderElementSection>
-									</a>
-								) : (
-									<Link
-										href={`${
-											paramLang && paramLang !== 'en'
-												? `/${paramLang}`
-												: ''
-										}/help/`}
-										target='_blank'
-										passHref
-										onClick={() =>
-											trackEvent({
-												eventName:
-													'Help Navbar Button Clicked',
-											})
-										}
-									>
-										<HeaderElementSection
-											// @ts-expect-error TS(2769): No overload matches this call.
-											$whiteText={
-												isTransparentHeader ||
-												isDarkPurpleBg
-											}
-										>
-											<HelpIcon
-												stroke={
-													(isTransparentHeader ||
-														isDarkPurpleBg) &&
-													'#fff'
-												}
-												className='helpIcon'
-											/>
-											<span className='elementText'>
-												{strings.CMN_CONTACT.help}
-											</span>
-										</HeaderElementSection>
-									</Link>
-								)}
+								<Button
+									as='anchor'
+									href={
+										isWhiteLabelConfirmationPage
+											? 'https://www.headout.com/help'
+											: `${
+													paramLang &&
+													paramLang !== 'en'
+														? `/${paramLang}`
+														: ''
+											  }/help/`
+									}
+									target='_blank'
+									rel='noreferrer'
+									data-qa-marker='help-button'
+									onClick={() =>
+										trackEvent({
+											eventName:
+												'Help Navbar Button Clicked',
+										})
+									}
+									primaryText={strings.CMN_CONTACT.help}
+									icon={
+										<Icon
+											svg={Help}
+											height={14}
+											width={16}
+											className={helpIconStylesOverride}
+										/>
+									}
+									iconPosition='leading'
+									width='fit-content'
+									btnType='transparent'
+									variant={
+										isTransparentHeader || isDarkPurpleBg
+											? 'tertiary'
+											: 'primary'
+									}
+									size='small'
+								/>
+
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox
 										// @ts-expect-error TS(2769): No overload matches this call.

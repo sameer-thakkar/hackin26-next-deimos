@@ -1,13 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import Image from 'Components/common/image';
-import LP from 'Components/common/localizedTags/localizedParagraph';
+import { Icon } from '@headout/eevee';
+import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
 
-import { PlusIconSvg } from 'Assets/svg/productPage';
+import Image from 'Components/common/image';
+import LinkCTA from 'Components/common/linkCTA';
+import LP from 'Components/common/localizedTags/localizedParagraph';
+import { plusIconStyles } from 'Components/common/proTipsSection/tipsCard/styles';
 
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import { StyledFunfactCard } from './styles';
 
@@ -45,16 +46,15 @@ export const FunFactCard = ({
 				{isOverflowing && (
 					<div className='see-more-container'>
 						<div className='content-fade' />
-						<button
-							className='see-more-btn'
+						<LinkCTA
+							as='button'
+							text={strings.SEE_MORE}
 							onClick={() => onClickSeeMore(index)}
-						>
-							{strings.SEE_MORE}
-							<PlusIconSvg
-								className='plus-icon'
-								stroke={colors.GREY_DS.G2}
-							/>
-						</button>
+							trailingIcon={<Icon svg={Plus} />}
+							size='medium'
+							heavy={true}
+							className={plusIconStyles}
+						/>
 					</div>
 				)}
 			</div>

@@ -154,6 +154,7 @@ const ThingsToDoSection = ({
 					}
 					city={cityDisplayName}
 					trackClick={trackThemeSelected}
+					isMobile={isMobile}
 					ref={ref}
 				/>
 				<CategoriesAndSubCategories

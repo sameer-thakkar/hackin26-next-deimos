@@ -179,22 +179,6 @@ export const L2Booster = styled.div`
 	}
 `;
 
-export const ProductTitle = styled.h3`
-	&.product-title {
-		grid-area: tour-name;
-		color: ${colors.GREY[44]};
-		white-space: break-spaces;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)};
-		width: 100%;
-		display: -webkit-box !important;
-		-webkit-box-orient: vertical !important;
-		-webkit-line-clamp: 3;
-		overflow: hidden;
-		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
-		padding-bottom: 1px;
-	}
-`;
-
 export const ProductRatingContainer = styled.div`
 	grid-area: tour-rating;
 	justify-self: right;
@@ -323,5 +307,19 @@ export const StyledYourPickContainer = styled.div`
 			text-align: center;
 			font-size: 0.875rem;
 		}
+	}
+`;
+
+export const StyledProductCardTitleWrapper = styled.div`
+	grid-area: tour-name;
+	span {
+		overflow: hidden;
+		white-space: break-spaces;
+		display: -webkit-box !important;
+		-webkit-box-orient: vertical !important;
+		-webkit-line-clamp: 3;
+		overflow: hidden;
+		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
+		padding-bottom: 1px;
 	}
 `;

@@ -3,10 +3,12 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import MapIcon from '@headout/onix/web/ui/stroke/Map';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-
-import { MapIconSvgNew } from 'Assets/svg/product';
+import LinkCTA from 'Components/common/linkCTA';
 
 import { LANDMARK_MAP_MARKER_URL } from 'Constants/constants';
 
@@ -22,29 +24,6 @@ const LeafletMap = dynamic(
 
 const Wrapper = styled.div`
 	margin: 0.625rem 0;
-`;
-
-const AddressWrapper = styled.div`
-	cursor: pointer;
-	display: flex;
-	align-items: center;
-
-	svg {
-		display: inline-block;
-		height: 1rem;
-		min-width: 1rem;
-		margin-right: 0.4688rem;
-
-		@media (max-width: 768px) {
-			margin-top: 0.3125rem;
-			align-self: flex-start;
-		}
-	}
-
-	.address-detail {
-		color: ${colors.BEACH1};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-	}
 `;
 
 const MapSectionWrapper = styled.div`
@@ -64,6 +43,13 @@ const MapSectionWrapper = styled.div`
 	}
 `;
 
+const mobileMapStyles = css({
+	textAlign: 'start',
+	'& > div': {
+		alignItems: 'start',
+	},
+});
+
 type MapSectionProps = {
 	disableTranslate: boolean;
 	latitude: number;
@@ -75,7 +61,6 @@ type MapSectionProps = {
 };
 
 const MapSection = ({
-	disableTranslate,
 	latitude,
 	longitude,
 	address,
@@ -96,16 +81,16 @@ const MapSection = ({
 	return (
 		<Wrapper onClick={e => e.stopPropagation()}>
 			<Conditional if={latitude}>
-				<AddressWrapper onClick={handleAddressClick}>
-					<MapIconSvgNew stroke={colors.GREY_DS.G2} />
-					<p
-						className={`address-detail ${
-							disableTranslate ? 'notranslate' : ''
-						}`}
-					>
-						{address}
-					</p>
-				</AddressWrapper>
+				<LinkCTA
+					as='button'
+					text={address}
+					onClick={handleAddressClick}
+					linkType='oceanblue'
+					leadingIcon={<Icon svg={MapIcon} width={16} />}
+					underline={false}
+					size={'large'}
+					className={isMobile ? mobileMapStyles : ''}
+				/>
 			</Conditional>
 
 			<Conditional if={latitude && showMap}>

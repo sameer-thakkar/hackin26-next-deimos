@@ -263,28 +263,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   width: 1rem;
 }
 
-.c6.product-title {
-  grid-area: tour-name;
-  color: #444;
-  white-space: break-spaces;
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 17px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 20px;
-  -webkit-letter-spacing: 0.6px;
-  -moz-letter-spacing: 0.6px;
-  -ms-letter-spacing: 0.6px;
-  letter-spacing: 0.6px;
-  width: 100%;
-  display: -webkit-box !important;
-  -webkit-box-orient: vertical !important;
-  -webkit-line-clamp: 3;
-  overflow: hidden;
-  padding-bottom: 1px;
-}
-
 .c7 {
   grid-area: tour-rating;
   justify-self: right;
@@ -410,6 +388,20 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   width: 1rem;
 }
 
+.c6 {
+  grid-area: tour-name;
+}
+
+.c6 span {
+  overflow: hidden;
+  white-space: break-spaces;
+  display: -webkit-box !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  padding-bottom: 1px;
+}
+
 @media (min-width:768px) {
 
 }
@@ -528,14 +520,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Combo
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/royal-palace-of-madrid-tickets/royal-palace-of-madrid-skip-the-line-tickets-torres-bermejas-flamenco-show-tickets-e-28984"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets
-              </a>
+                <a
+                  aria-label="Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/royal-palace-of-madrid-tickets/royal-palace-of-madrid-skip-the-line-tickets-torres-bermejas-flamenco-show-tickets-e-28984"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c7 product-review-wrapper"
               >
@@ -654,14 +660,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Rome
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/vatican-tickets/priority-tickets-to-vatican-museums-sistine-chapel-e-6732"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Vatican Museums & Sistine Chapel Tickets
-              </a>
+                <a
+                  aria-label="Vatican Museums & Sistine Chapel Tickets"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/vatican-tickets/priority-tickets-to-vatican-museums-sistine-chapel-e-6732"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Vatican Museums & Sistine Chapel Tickets
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c7 product-review-wrapper"
               >
@@ -789,14 +809,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Kaikoura
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/kaikoura-whale-watching-tours/30-minute-classic-whale-watch-flight-from-kaikoura-e-17700"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Classic Whale-Watching Helicopter Tour from Kaikoura
-              </a>
+                <a
+                  aria-label="Classic Whale-Watching Helicopter Tour from Kaikoura"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/kaikoura-whale-watching-tours/30-minute-classic-whale-watch-flight-from-kaikoura-e-17700"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Classic Whale-Watching Helicopter Tour from Kaikoura
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -924,14 +958,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Santorini
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/sightseeing-cruises/santorini-gems-cruise-tickets-e-16683"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar
-              </a>
+                <a
+                  aria-label="Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/sightseeing-cruises/santorini-gems-cruise-tickets-e-16683"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1093,14 +1141,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Rome
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/day-trips/full-day-tour-of-naples-and-pompeii-with-optional-guide-e-27320"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Full-Day Tour of Naples and Pompeii with Optional Guide
-              </a>
+                <a
+                  aria-label="Full-Day Tour of Naples and Pompeii with Optional Guide"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/day-trips/full-day-tour-of-naples-and-pompeii-with-optional-guide-e-27320"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Full-Day Tour of Naples and Pompeii with Optional Guide
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1228,14 +1290,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Phuket
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/phi-phi-islands-tickets/from-phuket-phi-phi-maya-pileh-monkey-beach-and-khai-island-speedboat-tour-e-25938"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees
-              </a>
+                <a
+                  aria-label="By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/phi-phi-islands-tickets/from-phuket-phi-phi-maya-pileh-monkey-beach-and-khai-island-speedboat-tour-e-25938"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1390,14 +1466,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Paris
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/moulin-rouge-paris-tickets/moulin-rouge-show-with-dinner-e-2903"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Moulin Rouge Show with Dinner & Optional Return Transfer
-              </a>
+                <a
+                  aria-label="Moulin Rouge Show with Dinner & Optional Return Transfer"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/moulin-rouge-paris-tickets/moulin-rouge-show-with-dinner-e-2903"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Moulin Rouge Show with Dinner & Optional Return Transfer
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1549,14 +1639,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Barcelona
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/montserrat-monastery/tickets-to-montserrat-monastery-experience-with-audio-guide-e-17854"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Montserrat Experience Tickets with Audio Guide
-              </a>
+                <a
+                  aria-label="Montserrat Experience Tickets with Audio Guide"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/montserrat-monastery/tickets-to-montserrat-monastery-experience-with-audio-guide-e-17854"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Montserrat Experience Tickets with Audio Guide
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1708,14 +1812,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   London
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/london-theatre-tickets/back-to-the-future-e-13402"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Back to the Future
-              </a>
+                <a
+                  aria-label="Back to the Future"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/london-theatre-tickets/back-to-the-future-e-13402"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Back to the Future
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -1867,14 +1985,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Singapore
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/singapore-zoo-tickets/playtime-at-toybox-singapore-zoo-river-wonders-tickets-singapore-residents-e-17447"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                2-Park Hopper: Singapore Zoo + River Wonders Tickets
-              </a>
+                <a
+                  aria-label="2-Park Hopper: Singapore Zoo + River Wonders Tickets"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/singapore-zoo-tickets/playtime-at-toybox-singapore-zoo-river-wonders-tickets-singapore-residents-e-17447"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      2-Park Hopper: Singapore Zoo + River Wonders Tickets
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2036,14 +2168,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Dubai
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/burj-khalifa-tickets/burj-khalifa-at-the-top-tickets-level-124-125-e-1866"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Burj Khalifa At the Top Tickets: Level 124 & 125
-              </a>
+                <a
+                  aria-label="Burj Khalifa At the Top Tickets: Level 124 & 125"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/burj-khalifa-tickets/burj-khalifa-at-the-top-tickets-level-124-125-e-1866"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Burj Khalifa At the Top Tickets: Level 124 & 125
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2200,14 +2346,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Dubai
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/burj-khalifa-tickets/rooftop-brunch-at-the-burj-club-e-6028"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club
-              </a>
+                <a
+                  aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/burj-khalifa-tickets/rooftop-brunch-at-the-burj-club-e-6028"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2330,14 +2490,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Rome
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/vatican-tickets/rome-in-a-day-guided-tour-vatican-museums-colosseum-with-sistine-chapel-e-3241"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Rome in a Day: Vatican Museums & Colosseum Guided Tour
-              </a>
+                <a
+                  aria-label="Rome in a Day: Vatican Museums & Colosseum Guided Tour"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/vatican-tickets/rome-in-a-day-guided-tour-vatican-museums-colosseum-with-sistine-chapel-e-3241"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Rome in a Day: Vatican Museums & Colosseum Guided Tour
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2489,14 +2663,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Mont Saint Michel
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/mont-st-michel-tickets-and-tours/mont-saint-michel-abbey-immersive-night-show-tickets-e-27940"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Mont-Saint-Michel Abbey Immersive Night Show Tickets
-              </a>
+                <a
+                  aria-label="Mont-Saint-Michel Abbey Immersive Night Show Tickets"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/mont-st-michel-tickets-and-tours/mont-saint-michel-abbey-immersive-night-show-tickets-e-27940"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Mont-Saint-Michel Abbey Immersive Night Show Tickets
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2618,14 +2806,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   Dubai
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/burj-khalifa-tickets/burj-khalifa-a-the-top-ticket-level-124-and-125-e-3022"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers
-              </a>
+                <a
+                  aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/burj-khalifa-tickets/burj-khalifa-a-the-top-ticket-level-124-and-125-e-3022"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >
@@ -2787,14 +2989,28 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   London
                 </span>
               </div>
-              <a
-                class="c6 product-title block"
-                href="/london-eye-tickets/standard-experience-tickets-to-the-london-eye-e-3336"
-                rel="noopener noreferrer"
-                target="_blank"
+              <div
+                class="c6"
               >
-                London Eye Admission Tickets
-              </a>
+                <a
+                  aria-label="London Eye Admission Tickets"
+                  class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_semantic.link.primary hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_semantic.link.primary focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2"
+                  href="/london-eye-tickets/standard-experience-tickets-to-the-london-eye-e-3336"
+                  rel="noopener noreferrer"
+                  tabindex="0"
+                  target="_blank"
+                >
+                  <div
+                    class="d_flex items_center gap_space.4"
+                  >
+                    <span
+                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                    >
+                      London Eye Admission Tickets
+                    </span>
+                  </div>
+                </a>
+              </div>
               <div
                 class="c15"
               >

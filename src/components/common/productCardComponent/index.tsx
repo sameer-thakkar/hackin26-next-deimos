@@ -7,13 +7,13 @@ import React, {
 } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import isEqual from 'lodash.isequal';
 
 import Conditional from 'Components/common/conditional';
 import L1Booster from 'Components/common/l1Booster';
+import LinkCTA from 'Components/common/linkCTA';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
 import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
@@ -73,9 +73,9 @@ import {
 	ProductContent,
 	ProductImage,
 	ProductRatingContainer,
-	ProductTitle,
 	Ratings,
 	Reviews,
+	StyledProductCardTitleWrapper,
 	StyledYourPickContainer,
 } from './styles';
 import type { Props } from './types';
@@ -424,22 +424,20 @@ const ProductCardComponent = ({
 							</LSpan>
 						</L2Booster>
 					</Conditional>
-					<Link
-						prefetch={false}
-						href={productUrl}
-						passHref
-						legacyBehavior
-					>
-						<ProductTitle
-							onClick={handleClick}
+					<StyledProductCardTitleWrapper>
+						<LinkCTA
+							as='anchor'
+							href={productUrl}
 							target='_blank'
 							rel='noopener noreferrer'
-							className='product-title block'
-							as={'a'}
-						>
-							{name}
-						</ProductTitle>
-					</Link>
+							onClick={handleClick}
+							text={name}
+							underline={false}
+							prefetch={false}
+							heavy
+							size='large'
+						/>
+					</StyledProductCardTitleWrapper>
 
 					<Conditional if={hasDescriptors && !isTopPicks}>
 						<Descriptors>

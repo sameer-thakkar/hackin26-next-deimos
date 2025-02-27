@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -135,7 +136,7 @@ export const SubCategoriesContainer = styled.div<{
 		padding: 0
 			${({ $isExperiencePage }) => ($isExperiencePage ? '0' : '1.5')}rem;
 		grid-template-columns: repeat(2, 1fr);
-		gap: 1rem 1.25rem;
+		gap: 0.6rem 1.25rem;
 	}
 `;
 
@@ -265,3 +266,25 @@ export const TabHighlight = styled.div`
 		border-bottom: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
 	}
 `;
+
+export const StyledSubCategoryLinkCTA = styled.div`
+	&:hover {
+		.subCategoryIcon > img {
+			${EntityIconActiveStyles}
+		}
+	}
+`;
+
+export const catTextStyles = pixieCss({
+	'& span': {
+		whiteSpace: 'nowrap',
+		overflow: 'hidden',
+		textOverflow: 'ellipsis',
+		maxWidth: 128,
+		display: 'block',
+		paddingBottom: 'space.6',
+	},
+	'& svg': {
+		paddingBottom: 'space.2',
+	},
+});

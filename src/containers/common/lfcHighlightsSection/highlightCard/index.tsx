@@ -2,18 +2,19 @@ import type { ForwardedRef } from 'react';
 import React, { forwardRef, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
+import { Icon } from '@headout/eevee';
+import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LinkCTA from 'Components/common/linkCTA';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { PlusIconSvg } from 'Assets/svg/productPage';
+import { plusIconStyles } from 'Components/common/proTipsSection/tipsCard/styles';
 
 import { debounce } from 'Utils/gen';
 
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import { StyledHighlightContentBody, StyledHighlightMwebCard } from './styles';
 import type { THighlightContentBody, THighlightProps } from './types';
@@ -110,13 +111,15 @@ export const HighlightCard = ({
 							{isIntersecting && isOverflowing && (
 								<div className='see-more-container'>
 									<div className='content-fade' />
-									<span
-										className='see-more-btn'
+									<LinkCTA
+										as='button'
+										text={strings.SEE_MORE}
 										onClick={() => onClickSeeMore?.(index)}
-									>
-										{strings.SEE_MORE}
-										<PlusIconSvg stroke={colors.WHITE} />
-									</span>
+										trailingIcon={<Icon svg={Plus} />}
+										size='medium'
+										heavy={true}
+										className={plusIconStyles}
+									/>
 								</div>
 							)}
 						</div>

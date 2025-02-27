@@ -207,27 +207,6 @@ export const StyledFunfactCard = styled.div`
 					#fff
 				);
 			}
-			.see-more-btn {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-				color: ${colors.GREY_DS.G2};
-				display: flex;
-				cursor: pointer;
-				align-items: center;
-				svg.plus-icon {
-					margin: 0.125rem 0 0 0.25rem;
-					transition: transform 300ms ease-out;
-				}
-				&:hover {
-					text-decoration: underline;
-					color: ${colors.PURPS};
-					svg.plus-icon {
-						transform: rotate(180deg);
-						path {
-							stroke: ${colors.PURPS};
-						}
-					}
-				}
-			}
 		}
 	}
 `;

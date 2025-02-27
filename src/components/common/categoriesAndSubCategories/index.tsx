@@ -1,23 +1,25 @@
 import type { MouseEventHandler } from 'react';
 import React, { forwardRef, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import classNames from 'classnames';
 
-import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
+import { Box, Icon } from '@headout/eevee';
+import { getEntityIcon } from '@headout/onix/web/utils/index';
+
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
+	catTextStyles,
 	HorizontalTabSection,
+	StyledSubCategoryLinkCTA,
 	SubCategoriesContainer,
-	SubCategory,
 	Tab,
 	TabContentContainer,
 	TabHighlight,
 } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -62,7 +64,7 @@ const CategoriesAndSubCategories = forwardRef<
 			return categoryAndSubcategoryArray.map(
 				({ entityDetails }, index) => {
 					const { id, actualName, heading, name } = entityDetails;
-					const svgUrl = getCategoryIconUrl({
+					const catIcon = getEntityIcon({
 						entityId: id,
 						isCategory: true,
 					});
@@ -88,12 +90,21 @@ const CategoriesAndSubCategories = forwardRef<
 							})}
 						>
 							<TabContentContainer>
-								<CategorySubCategoryIcon
-									isActive={activeCategory === id}
-									svgUrl={svgUrl}
-									isCategory
-									name={title!}
-								/>
+								<Box
+									marginRight={'space.4'}
+									color={
+										activeCategory === id
+											? 'semantic.icon.primary'
+											: 'semantic.icon.grey.1'
+									}
+								>
+									<Icon
+										svg={catIcon}
+										width={isMobile ? 14 : 18}
+										height={isMobile ? 14 : 18}
+										ariaLabel={title!}
+									/>
+								</Box>
 								<span className='categoryText'>{title}</span>
 								<Conditional if={activeCategory === id}>
 									<TabHighlight />
@@ -153,12 +164,11 @@ const CategoriesAndSubCategories = forwardRef<
 												name,
 												id,
 												as,
-												href,
 												actualName,
 												heading,
 											}) => {
-												const svgUrl =
-													getCategoryIconUrl({
+												const subCatIcon =
+													getEntityIcon({
 														entityId: id,
 														isCategory: false,
 													});
@@ -168,62 +178,68 @@ const CategoriesAndSubCategories = forwardRef<
 													: name;
 
 												return (
-													<Link
-														// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-														href={href}
-														as={as}
-														passHref
-														key={href}
-														legacyBehavior
+													<StyledSubCategoryLinkCTA
+														key={as}
 													>
-														<SubCategory
+														<LinkCTA
+															as='anchor'
+															href={as!}
+															text={
+																subCategoryText!
+															}
+															underline
 															onClick={() => {
-																if (trackClick)
-																	trackClick({
-																		name: actualName as string,
-																	});
+																trackClick?.({
+																	name: actualName,
+																});
 															}}
-														>
-															<CategorySubCategoryIcon
-																isActive={false}
-																isCategory={
-																	false
-																}
-																name={
-																	subCategoryText!
-																}
-																svgUrl={svgUrl}
-																className='subCategoryIcon'
-															/>
-															<span className='subCategoryText'>
-																{
-																	subCategoryText
-																}
-															</span>
-														</SubCategory>
-													</Link>
+															size={
+																isMobile
+																	? 'regular'
+																	: 'medium'
+															}
+															leadingIcon={
+																<Icon
+																	svg={
+																		subCatIcon
+																	}
+																	height={
+																		isMobile
+																			? ''
+																			: 16
+																	}
+																	width={
+																		isMobile
+																			? 12
+																			: 16
+																	}
+																/>
+															}
+															className={
+																isMobile
+																	? catTextStyles
+																	: ''
+															}
+														/>
+													</StyledSubCategoryLinkCTA>
 												);
 											},
 										)}
-									<Link
-										/* @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message */
-										href={href}
-										as={as}
-										passHref
-										legacyBehavior
-									>
-										<SubCategory
-											onClick={() =>
-												trackClick?.({
-													name: actualName,
-												})
-											}
-										>
-											<span className='subCategoryText'>
-												{viewAllText}
-											</span>
-										</SubCategory>
-									</Link>
+									<LinkCTA
+										as='anchor'
+										href={as!}
+										text={viewAllText}
+										underline
+										onClick={() => {
+											trackClick?.({
+												name: actualName,
+											});
+										}}
+										size={isMobile ? 'regular' : 'medium'}
+										className={
+											isMobile ? catTextStyles : ''
+										}
+									/>
 								</SubCategoriesContainer>
 							);
 						},

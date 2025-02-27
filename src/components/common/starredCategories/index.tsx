@@ -1,17 +1,18 @@
-import React, { forwardRef } from 'react';
-import Link from 'next/link';
+import { forwardRef } from 'react';
 
-import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
+import { Icon } from '@headout/eevee';
+import { getEntityIcon } from '@headout/onix/web/utils/index';
+
 import {
+	catTextStyles,
+	StyledSubCategoryLinkCTA,
 	SubCategoriesContainer,
-	SubCategory,
 } from 'Components/common/categoriesAndSubCategories/style';
+import LinkCTA from 'Components/common/linkCTA';
 import type { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
 
-import { getCategoryIconUrl } from 'Utils/imageUtils';
-
 const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
-	({ starredCategoriesAndSubcategories, trackClick }, ref) => {
+	({ starredCategoriesAndSubcategories, trackClick, isMobile }, ref) => {
 		if (!starredCategoriesAndSubcategories.length) return null;
 
 		return (
@@ -22,14 +23,13 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 							name,
 							id,
 							as,
-							href,
 							actualName,
 							isCategory,
 							heading,
 						},
 						rank,
 					}) => {
-						const svgUrl = getCategoryIconUrl({
+						const subCat = getEntityIcon({
 							entityId: id,
 							isCategory,
 						});
@@ -39,26 +39,29 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 						const subCategoryText = heading ?? finalName;
 
 						return (
-							// @ts-expect-error TS(2322): Type 'string | undefined' is not assignable to typ... Remove this comment to see the full error message
-							<Link href={href} as={as} passHref legacyBehavior>
-								<SubCategory
-									onClick={() =>
-										trackClick?.({ name: actualName, rank })
+							<StyledSubCategoryLinkCTA key={as}>
+								<LinkCTA
+									as='anchor'
+									href={as!}
+									text={subCategoryText}
+									underline
+									onClick={() => {
+										trackClick?.({
+											name: actualName,
+											rank,
+										});
+									}}
+									size={isMobile ? 'regular' : 'medium'}
+									leadingIcon={
+										<Icon
+											svg={subCat}
+											height={isMobile ? '' : 16}
+											width={isMobile ? 12 : 16}
+										/>
 									}
-								>
-									<CategorySubCategoryIcon
-										isActive={false}
-										isCategory={isCategory}
-										isStarred={true}
-										name={subCategoryText!}
-										svgUrl={svgUrl}
-										className='subCategoryIcon'
-									/>
-									<span className='subCategoryText'>
-										{subCategoryText}
-									</span>
-								</SubCategory>
-							</Link>
+									className={isMobile ? catTextStyles : ''}
+								/>
+							</StyledSubCategoryLinkCTA>
 						);
 					},
 				)}
@@ -66,5 +69,7 @@ const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
 		);
 	},
 );
+
+StarredCategories.displayName = 'StarredCategories';
 
 export default StarredCategories;

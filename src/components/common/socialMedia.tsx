@@ -1,17 +1,17 @@
 import * as React from 'react';
 
+import { Icon } from '@headout/eevee';
+import FacebookFilled from '@headout/onix/web/ui/socials/fill/FacebookFilled';
+import InstagramFilled from '@headout/onix/web/ui/socials/fill/InstagramFilled';
+import LinkedinFilled from '@headout/onix/web/ui/socials/fill/LinkedinFilled';
+import XFilled from '@headout/onix/web/ui/socials/fill/XFilled';
+import YoutubeFilled from '@headout/onix/web/ui/socials/fill/YoutubeFilled';
 import { css, cva, cx } from '@headout/pixie/css';
 import type { SystemStyleObject } from '@headout/pixie/types';
 
-import {
-	FbLogoFilledSvg,
-	InstagramLogoFilledSvg,
-	LinkedInLogoFilledSvg,
-	XLogoFilledSvg,
-	YoutubeLogoFilledSvg,
-} from 'Assets/svg/social';
-
 import { SOCIAL_LINKS } from 'Constants/constants';
+
+import LinkCTA from '../../components/common/linkCTA';
 
 const styledSocialLinks = css({
 	display: 'flex',
@@ -31,22 +31,10 @@ const socialIcon = cva({
 	variants: {
 		background: {
 			light: {
-				'& svg': {
-					color: 'semantic.text.grey.3',
-
-					_hover: {
-						fill: 'semantic.icon.primary',
-					},
-				},
+				color: 'semantic.text.grey.3',
 			},
 			dark: {
-				'& svg': {
-					color: 'semantic.surface.light.grey.2',
-
-					_hover: {
-						fill: 'semantic.text.white',
-					},
-				},
+				color: 'semantic.surface.light.grey.2',
 			},
 		},
 	},
@@ -64,26 +52,26 @@ const SocialMedia = ({
 	const SOCIAL_DETAILS = [
 		{
 			href: SOCIAL_LINKS.LINKEDIN_URL,
-			icon: <LinkedInLogoFilledSvg key={'linkedin'} />,
+			icon: <Icon svg={LinkedinFilled} key='linkedin' />,
 		},
 		{
 			href:
 				currentCityCode === 'DUBAI'
 					? SOCIAL_LINKS.INSTAGRAM_HEADOUT_DUBAI_URL
 					: SOCIAL_LINKS.INSTAGRAM_HEADOUT_URL,
-			icon: <InstagramLogoFilledSvg key={'instagram'} />,
+			icon: <Icon svg={InstagramFilled} key={'instagram'} />,
 		},
 		{
 			href: SOCIAL_LINKS.YOUTUBE_URL,
-			icon: <YoutubeLogoFilledSvg key={'youtube'} />,
+			icon: <Icon svg={YoutubeFilled} key={'youtube'} />,
 		},
 		{
 			href: SOCIAL_LINKS.FB_URL,
-			icon: <FbLogoFilledSvg key={'facebook'} />,
+			icon: <Icon svg={FacebookFilled} key={'facebook'} />,
 		},
 		{
 			href: SOCIAL_LINKS.TWITTER_URL,
-			icon: <XLogoFilledSvg key={'twitter'} />,
+			icon: <Icon svg={XFilled} key={'twitter'} />,
 		},
 	];
 
@@ -99,13 +87,13 @@ const SocialMedia = ({
 							background: isDarkBg ? 'dark' : 'light',
 						})}
 					>
-						<a
+						<LinkCTA
+							as='anchor'
+							isExternalLink={true}
 							href={item.href}
-							target='_blank'
-							rel='noreferrer noopener'
-						>
-							{item.icon}
-						</a>
+							text=''
+							leadingIcon={item.icon}
+						/>
 					</li>
 				);
 			})}

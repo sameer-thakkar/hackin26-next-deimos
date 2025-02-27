@@ -1,10 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { Icon as EeveeIcon } from '@headout/eevee';
+import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
+
+import LinkCTA from 'Components/common/linkCTA';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
-import { PlusIconSvg } from 'Assets/svg/productPage';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
@@ -20,6 +23,7 @@ import LH3 from '../localizedTags/localizedHeading3';
 import LP from '../localizedTags/localizedParagraph';
 import Modal from '../modal';
 import { ModalWrapper } from '../proTipsSection/styles';
+import { plusIconStyles } from '../proTipsSection/tipsCard/styles';
 import RenderOneOf from '../renderOneOf';
 
 import {
@@ -91,29 +95,31 @@ const AmenitiesCard = ({
 							{isOverflowing && (
 								<div className='see-more-container'>
 									<div className='content-fade' />
-									<button
-										className='see-more-btn'
+									<LinkCTA
+										as='button'
+										text={strings.SEE_MORE}
 										onClick={() => onClickMore?.()}
-									>
-										{strings.SEE_MORE}
-										<PlusIconSvg
-											className='plus-icon'
-											stroke={colors.GREY_DS.G2}
-										/>
-									</button>
+										trailingIcon={<EeveeIcon svg={Plus} />}
+										size='medium'
+										heavy={true}
+										underline={false}
+										className={plusIconStyles}
+									/>
 								</div>
 							)}
 						</div>
 					</Conditional>
 
 					<Conditional if={description && isMobile}>
-						<button
-							className='see-more-btn'
+						<LinkCTA
+							as='button'
+							text={strings.SEE_MORE}
 							onClick={() => onClickMore?.()}
-						>
-							{strings.SEE_MORE}
-							<PlusIconSvg className='plus-icon' />
-						</button>
+							trailingIcon={<EeveeIcon svg={Plus} />}
+							size='medium'
+							heavy={true}
+							className={plusIconStyles}
+						/>
 					</Conditional>
 				</div>
 			</Content>

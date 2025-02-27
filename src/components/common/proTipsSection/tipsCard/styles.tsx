@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -66,29 +67,6 @@ export const StyledTipsCard = styled.div`
 						#fff
 					);
 				}
-				.see-more-btn {
-					${getFontDetailsByLabel(
-						TYPE_LABELS.UI_LABEL_REGULAR_HEAVY,
-					)};
-					color: ${colors.GREY_DS.G2};
-					display: flex;
-					cursor: pointer;
-					align-items: center;
-					svg.plus-icon {
-						margin: 0.125rem 0 0 0.25rem;
-						transition: transform 300ms ease-out;
-					}
-					&:hover {
-						text-decoration: underline;
-						color: ${colors.PURPS};
-						svg.plus-icon {
-							transform: rotate(180deg);
-							path {
-								stroke: ${colors.PURPS};
-							}
-						}
-					}
-				}
 			}
 		}
 	}
@@ -136,3 +114,15 @@ export const StyledTipsCard = styled.div`
 		background: linear-gradient(94.48deg, #a348ff 10.3%, #4d0099 65.92%);
 	}
 `;
+
+export const plusIconStyles = css({
+	'& svg': {
+		transition: 'transform 300ms ease-out',
+	},
+
+	_hover: {
+		'& svg': {
+			transform: 'rotate(180deg)',
+		},
+	},
+});

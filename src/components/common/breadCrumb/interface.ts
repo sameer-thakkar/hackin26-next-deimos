@@ -17,6 +17,7 @@ export interface IInnerTextOrLinkProps {
 	text: string;
 	linkTitle?: string;
 	underline?: boolean;
+	isMobile?: boolean;
 }
 
 export interface IDropdownPosition {

@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { CalendarG3, CalendarGreyShade } from 'Assets/svg/checkout/Calendar';
@@ -367,12 +368,13 @@ const TourSelectionAndPax = ({
 								isMobile={isMobile}
 							/>
 						</PaxLayout>
-						<SelectDateLabel
+						<LinkCTA
+							as='button'
+							text={strings.SELECT_DATE}
 							onClick={() => scrollToTour?.(tourNumber - 1)}
+							linkType='oceanblue'
 							data-qa-marker={`select-it-date-${tourNumber}`}
-						>
-							{strings.SELECT_DATE}
-						</SelectDateLabel>
+						/>
 					</RenderOneOf>
 				</DescriptionLayout>
 			</LayoutWithoutBackground>

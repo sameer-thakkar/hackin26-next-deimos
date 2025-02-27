@@ -4,6 +4,9 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
+
+import LinkCTA from 'Components/common/linkCTA';
 
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
@@ -135,17 +138,10 @@ const StyledContent = styled.p`
 		line-height: 24px !important;
 	}
 `;
-const StyledExpName = styled.a`
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_XS)}
-	color: ${colors.GREY_DS.G5};
-	font-size: 12px !important;
-	line-height: 20px !important;
-	text-decoration: underline !important;
+
+const StyledLinkCTA = styled.div`
+	color: ${colors.GREY.C4};
 	height: 2.5rem;
-	white-space: break-spaces;
-	display: -webkit-box;
-	-webkit-line-clamp: 2;
-	-webkit-box-orient: vertical;
 	overflow: hidden;
 
 	&::before {
@@ -161,6 +157,7 @@ const StyledExpName = styled.a`
 		}
 	}
 `;
+
 const StyledFlagSvg = styled.span<{ url: string }>`
 	display: inline-block;
 	width: 16px;
@@ -237,9 +234,20 @@ const ReviewCard = ({
 						})}
 					</StyledContent>
 				</div>
-				<StyledExpName href={tgidUrl} target='_blank'>
-					{experienceName}
-				</StyledExpName>
+				<StyledLinkCTA>
+					<LinkCTA
+						as='anchor'
+						href={tgidUrl}
+						target='_blank'
+						text={experienceName}
+						size='small'
+						linkType='white'
+						underline={!isMobile}
+						className={css({
+							whiteSpace: 'break-spaces',
+						})}
+					/>
+				</StyledLinkCTA>
 			</StyledCardContent>
 		</StyledCardContainer>
 	);

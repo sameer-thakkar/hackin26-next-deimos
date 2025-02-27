@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-import { PlusIconSvg } from 'Assets/svg/productPage';
+import { Icon } from '@headout/eevee';
+import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
+
+import LinkCTA from 'Components/common/linkCTA';
+
 import { LightningIcon, TipsNotch } from 'Assets/svg/tipsNotch';
 
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-
-import { StyledTipsCard } from './styles';
+import { plusIconStyles, StyledTipsCard } from './styles';
 import type { TipsCardProps } from './types';
 
 const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
@@ -37,16 +39,16 @@ const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 					{isOverflowing && (
 						<div className='see-more-container'>
 							<div className='content-fade' />
-							<button
-								className='see-more-btn'
+							<LinkCTA
+								as='button'
+								text={strings.SEE_MORE}
 								onClick={() => onClickSeeMore?.(index)}
-							>
-								{strings.SEE_MORE}
-								<PlusIconSvg
-									className='plus-icon'
-									stroke={colors.GREY_DS.G2}
-								/>
-							</button>
+								trailingIcon={<Icon svg={Plus} />}
+								size='medium'
+								heavy={true}
+								underline={false}
+								className={plusIconStyles}
+							/>
 						</div>
 					)}
 				</div>

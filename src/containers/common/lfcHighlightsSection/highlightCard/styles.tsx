@@ -150,16 +150,6 @@ export const StyledHighlightMwebCard = styled.div`
 			height: 5rem;
 			width: 100%;
 		}
-		.see-more-btn {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-			color: ${colors.WHITE};
-			display: flex;
-			cursor: pointer;
-			align-items: center;
-			svg {
-				margin: 0.125rem 0 0 0.25rem;
-			}
-		}
 	}
 `;
 

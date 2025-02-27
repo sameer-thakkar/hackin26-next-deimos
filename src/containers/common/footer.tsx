@@ -1,5 +1,4 @@
 import { connect, useSelector } from 'react-redux';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -7,6 +6,11 @@ import styled from 'styled-components';
 // eslint-disable-next-line import/no-unresolved
 import tokens from '@headout/aer/src/tokens/index';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
+import Help from '@headout/onix/web/ui/stroke/Help';
+import Mail from '@headout/onix/web/ui/stroke/Mail';
+import Phone from '@headout/onix/web/ui/stroke/Phone';
 import { css } from '@headout/pixie/css';
 
 import AcceptedMethods from 'Containers/common/acceptedPayments';
@@ -14,12 +18,10 @@ import Logo from 'Containers/common/logo';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LinkCTA from 'Components/common/linkCTA';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
-
-import { MailIcon, MessageIcon, PhoneIcon } from 'Assets/svg/contact';
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
 
 import useABTesting from 'Hooks/useABTesting';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
@@ -54,7 +56,6 @@ import {
 	BLOG_LINK,
 	DOWNLOAD_APP_QR,
 	DOWNLOAD_APP_QR_DIM,
-	FOOTER_CONTACT_ICON_DIM,
 	HEADOUT_STUDIO_LINK,
 	HEADOUT_SUPPORT_LINE,
 	INFLUENCER_PROGRAM_LINK,
@@ -81,16 +82,7 @@ const FooterHeading = styled(LH2)`
 	}
 `;
 const FooterBlock = styled.div`
-	&& > a {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
-		color: ${tokens.colors.GRAY.G3};
-		margin-bottom: 0.75rem;
-		display: block;
-
-		&:hover {
-			color: ${tokens.colors.BRAND_COLORS.PURPS};
-		}
-	}
+	color: ${tokens.colors.GRAY.G3};
 
 	@media (max-width: ${breakpoint}px) {
 		margin-bottom: 2.875rem;
@@ -99,37 +91,8 @@ const FooterBlock = styled.div`
 
 const FooterListItem = styled.li`
 	display: flex;
-
-	&& > a {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
-		color: ${tokens.colors.GRAY.G3};
-		margin-bottom: 0.75rem;
-		display: flex;
-		align-items: center;
-		gap: 0.3125rem;
-	}
-
-	& path.helpIcon-path-fill {
-		fill: ${tokens.colors.GRAY.G3};
-		stroke: transparent;
-	}
-
-	&:hover {
-		color: ${tokens.colors.BRAND_COLORS.PURPS};
-
-		& path {
-			stroke: ${tokens.colors.BRAND_COLORS.PURPS};
-		}
-
-		& path.helpIcon-path-fill {
-			fill: ${tokens.colors.BRAND_COLORS.PURPS};
-			stroke: transparent;
-		}
-	}
-
-	&&:last-of-type svg {
-		margin-top: 3px;
-	}
+	margin-bottom: 0.75rem;
+	color: ${tokens.colors.GRAY.G3};
 `;
 
 const FooterBottom = styled.div<{
@@ -338,8 +301,18 @@ const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
 	}
 `;
 
+const StyledFooterLinkCTA = styled.div`
+	a {
+		align-items: center;
+	}
+`;
+
 const footerSocialMediaContainerStylesOverride = css.raw({
 	marginLeft: '[-0.375rem]',
+});
+
+const footerMailIconStylesOverride = css({
+	marginTop: 'space.2',
 });
 
 type FooterElementsProps = {
@@ -473,26 +446,33 @@ const FooterElements = (props: FooterElementsProps) => {
 				languageCode && languageCode !== 'en' ? `/${languageCode}` : ''
 			}/help/`,
 			rel: 'noreferrer noopener',
-			icon: <HelpIcon width={FOOTER_CONTACT_ICON_DIM} />,
+			icon: <Icon svg={Help} height={12} width={12} />,
 		},
 		{
 			label: strings.FT_CHAT,
 			href: '',
 			rel: 'noreferrer noopener',
-			icon: <MessageIcon />,
+			icon: <Icon svg={Chatbox} height={12} width={12} />,
 			onClick: openZendeskChatWidget,
 		},
 		{
 			label: strings.FT_CALL,
 			href: `tel:${HEADOUT_SUPPORT_LINE}`,
 			rel: 'noreferrer noopener',
-			icon: <PhoneIcon />,
+			icon: <Icon svg={Phone} height={12} width={12} />,
 		},
 		{
 			label: strings.FT_SUPPORT_MAIL,
 			href: 'mailto:support@headout.com',
 			rel: 'noreferrer noopener',
-			icon: <MailIcon />,
+			icon: (
+				<Icon
+					svg={Mail}
+					height={12}
+					width={12}
+					className={footerMailIconStylesOverride}
+				/>
+			),
 		},
 	];
 
@@ -574,21 +554,26 @@ const FooterElements = (props: FooterElementsProps) => {
 								return (
 									<FooterListItem key={index}>
 										{link?.onClick ? (
-											<a onClick={link.onClick}>
-												{link.icon}
-												{link.label}
-											</a>
+											<LinkCTA
+												as='button'
+												text={link.label}
+												onClick={link.onClick}
+												underline={false}
+												leadingIcon={link.icon}
+												data-qa-marker={`contact-link-${index}`}
+											/>
 										) : (
-											<Link
-												prefetch={false}
+											<LinkCTA
+												as='anchor'
 												href={link?.href}
-												as={link?.as}
+												text={link.label}
 												rel='noreferrer noopener'
 												target='_blank'
-											>
-												{link.icon}
-												{link.label}
-											</Link>
+												underline={false}
+												prefetch={false}
+												leadingIcon={link.icon}
+												data-qa-marker={`contact-link-${index}`}
+											/>
 										)}
 									</FooterListItem>
 								);
@@ -626,34 +611,39 @@ const FooterElements = (props: FooterElementsProps) => {
 											currentLang
 										];
 
+									// TODO: DO WE NEED THIS?
 									const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[
 										item
 									]?.cityCode.toLowerCase()}&lang=${currentLang.toLowerCase()}`;
 
 									return (
 										<FooterListItem key={index}>
-											<Link
-												href={pagesHref}
-												as={url}
-												target={'_blank'}
-											>
-												{citiesMap?.[item]?.displayName}
-											</Link>
+											<LinkCTA
+												as='anchor'
+												href={url}
+												text={
+													citiesMap?.[item]
+														?.displayName
+												}
+												rel='noreferrer noopener'
+												target='_blank'
+												underline={false}
+												data-qa-marker={`city-${item}`}
+											/>
 										</FooterListItem>
 									);
 								})}
 								<FooterListItem>
-									<Link
-										as={`${
-											!isEnglish ? `/${languageCode}` : ''
-										}/cities`}
+									<LinkCTA
+										as='anchor'
 										href={`${
 											!isEnglish ? `/[lang]` : ''
 										}/cities`}
-										target={'_blank'}
-									>
-										{getShowMoreText()}
-									</Link>
+										text={getShowMoreText()}
+										rel='noreferrer noopener'
+										target='_blank'
+										underline={false}
+									/>
 								</FooterListItem>
 							</ul>
 						</FooterBlock>
@@ -666,15 +656,16 @@ const FooterElements = (props: FooterElementsProps) => {
 						<ul>
 							{headoutLinks.map((link, index) => (
 								<FooterListItem key={index}>
-									<Link
-										prefetch={false}
+									<LinkCTA
+										as='anchor'
 										href={link.href}
-										as={link.as}
+										text={link.label}
 										rel='noreferrer noopener'
 										target='_blank'
-									>
-										{link.label}
-									</Link>
+										prefetch={link.prefetch}
+										underline={false}
+										data-qa-marker={`company-link-${index}`}
+									/>
 								</FooterListItem>
 							))}
 						</ul>
@@ -687,15 +678,16 @@ const FooterElements = (props: FooterElementsProps) => {
 						<ul>
 							{partnerLinks.map((link, index) => (
 								<FooterListItem key={index}>
-									<Link
-										prefetch={false}
+									<LinkCTA
+										as='anchor'
 										href={link.href}
-										as={link.as}
+										text={link.label}
 										rel='noreferrer noopener'
 										target='_blank'
-									>
-										{link.label}
-									</Link>
+										prefetch={false}
+										underline={false}
+										data-qa-marker={`partner-link-${index}`}
+									/>
 								</FooterListItem>
 							))}
 						</ul>
@@ -721,26 +713,33 @@ const FooterElements = (props: FooterElementsProps) => {
 					isDarkBg={isAppTicketsPage}
 					className='FooterBottomLinks'
 				>
-					<Link
-						prefetch={false}
-						href={'/terms-of-use'}
-						as={'/terms-of-use'}
-						rel='noreferrer noopener'
-						target='_blank'
-					>
-						{strings.FT_TERMS_USE}
-					</Link>
+					<StyledFooterLinkCTA>
+						<LinkCTA
+							as='anchor'
+							href={'/terms-of-use'}
+							prefetch={false}
+							text={strings.FT_TERMS_USE}
+							rel='noreferrer noopener'
+							target='_blank'
+							underline={false}
+							size='small'
+						/>
+					</StyledFooterLinkCTA>
+
 					<span className='dot-2' aria-hidden='true'>
 						•
 					</span>
-					<Link
-						href={'/privacy-policy'}
-						as={'/privacy-policy'}
-						rel='noreferrer noopener'
-						target='_blank'
-					>
-						{strings.FT_PRIVACY_POLICY}
-					</Link>
+					<StyledFooterLinkCTA>
+						<LinkCTA
+							as='anchor'
+							href={'/privacy-policy'}
+							text={strings.FT_PRIVACY_POLICY}
+							rel='noreferrer noopener'
+							target='_blank'
+							underline={false}
+							size='small'
+						/>
+					</StyledFooterLinkCTA>
 					<span className='dot-1' aria-hidden='true'>
 						•
 					</span>

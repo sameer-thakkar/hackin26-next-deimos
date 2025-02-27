@@ -1390,23 +1390,6 @@ export const CONTACT_ICONS = {
 		'https://cdn-imgix-open.headout.com/headout-connect/contact-icons/Message.svg',
 };
 
-export const PAYMENT_CARD_ICONS = {
-	VISA: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/Visa.svg',
-	MASTERCARD:
-		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MasterCard.svg',
-	AMEX: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/AmexCard.svg',
-	PAYPAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/PayPalLight.svg',
-	MAESTROCARD:
-		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/MaestroCard.svg',
-	APPLEPAY:
-		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/ApplePay.svg',
-	GPAY: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/GPay.svg',
-	DISCOVER:
-		'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DiscoverCard.svg',
-	DINERS: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/DinerClub.svg',
-	IDEAL: 'https://cdn-imgix-open.headout.com/headout-connect/payment-methods/IDealCard.svg',
-};
-
 export const SOCIAL_LINKS = {
 	FB_URL: 'https://www.facebook.com/headoutapp',
 	TWITTER_URL: 'https://www.twitter.com/headout',
@@ -2591,7 +2574,6 @@ export const PAYMENT_METHODS_CONTAINER_ID = 'payment-methods-wrapper';
 
 export const APP_VENDOR_IMAGE_HEIGHT = 45;
 export const APP_VENDOR_IMAGE_WIDTH = 140;
-export const FOOTER_CONTACT_ICON_DIM = 12;
 export const DOWNLOAD_APP_QR_DIM = 84;
 
 export const DEFAULT_IMAGE_DENSITY = 1.5;

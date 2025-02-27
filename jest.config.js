@@ -7,6 +7,7 @@ const esModules = [
 	'@headout/aqua/src/constants/labels/english',
 	'@headout/eevee',
 	'@headout/onix',
+	'@headout/onix',
 	'@headout/pixie',
 	'@headout/espeon',
 	'preact',
@@ -82,8 +83,6 @@ module.exports = async () => ({
 			'<rootDir>/node_modules/@headout/eevee/dist/index.jsx',
 		'^@headout/onix/web/(.*)$':
 			'<rootDir>/node_modules/@headout/onix/dist/web/$1',
-		'^@headout/onix/utils':
-			'<rootDir>/node_modules/@headout/onix/dist/utils.js',
 		'@headout/aqua/src/constants/labels/english':
 			'<rootDir>/node_modules/@headout/aqua/src/constants/labels/english.ts',
 		'@headout/espeon$':

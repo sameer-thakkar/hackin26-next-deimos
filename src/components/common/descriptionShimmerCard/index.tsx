@@ -1,9 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
+import { Icon } from '@headout/eevee';
+import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
+
 import type { TTopReasonsObj } from 'Containers/common/whyVisitSection';
 
-import { PlusIconSvg } from 'Assets/svg/productPage';
+import LinkCTA from 'Components/common/linkCTA';
+
 import { StarGlow } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
@@ -17,7 +21,7 @@ import {
 } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
+import { plusIconStyles } from '../proTipsSection/tipsCard/styles';
 
 import { StyledStarsContainer, StyledWhyVisitCard } from './styles';
 
@@ -116,16 +120,15 @@ const TopReasonCard = ({
 						{isOverflowing && (
 							<div className='see-more-container'>
 								<div className='content-fade' />
-								<button
-									className='see-more-btn'
+								<LinkCTA
+									as='button'
+									text={strings.SEE_MORE}
 									onClick={() => onClickSeeMore?.(index)}
-								>
-									{strings.SEE_MORE}
-									<PlusIconSvg
-										className='plus-icon'
-										stroke={colors.GREY_DS.G2}
-									/>
-								</button>
+									trailingIcon={<Icon svg={Plus} />}
+									size='medium'
+									heavy={true}
+									className={plusIconStyles}
+								/>
 							</div>
 						)}
 					</div>
