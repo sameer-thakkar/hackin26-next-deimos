@@ -25,10 +25,7 @@
 		"lint": "next lint",
 		"lint:fix": "eslint --fix --ext .js,.jsx,.ts,.tsx .",
 		"type-check": "tsc --noEmit",
-		"coralogix-rum": "coralogix-rum-cli",
-		"addLinkerHoist": "echo '\nnode-linker=hoisted' >> .npmrc",
-		"removeLinkerHoist": "sed -i '' '/node-linker=hoisted/d' .npmrc",
-		"test:hoist": "pnpm addLinkerHoist && pnpm test && pnpm removeLinkerHoist"
+		"coralogix-rum": "coralogix-rum-cli"
 	},
 	"dependencies": {
 		"@adyen/adyen-web": "5.37.0",

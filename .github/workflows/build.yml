@@ -66,6 +66,7 @@ jobs:
                   echo "@headout:registry=https://npm.pkg.github.com" >> .npmrc
                   echo "//npm.pkg.github.com/:_authToken=${{ secrets.NPM_TOKEN }}" >> .npmrc
                   echo "always-auth=true" >> .npmrc
+                  echo "node-linker=hoisted" >> .npmrc
 
             - name: Restore Node Modules
               uses: actions/cache@v4
