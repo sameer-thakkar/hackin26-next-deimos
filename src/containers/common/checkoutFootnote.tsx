@@ -1,8 +1,7 @@
-import React from 'react';
+import React, { useId } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { v4 as uuidv4 } from 'uuid';
 
 import { Checkbox } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -92,7 +91,7 @@ const CheckoutFootnote = ({
 		onCheckboxToggle?.();
 	};
 
-	const checkBoxId = uuidv4();
+	const checkBoxId = useId();
 
 	return (
 		<div className={checkoutFootnoteContainerStyles}>

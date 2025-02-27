@@ -1,8 +1,8 @@
+import { useId } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
-import { v4 as uuidv4 } from 'uuid';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Checkbox } from '@headout/eevee';
@@ -83,7 +83,7 @@ export const CheckoutFootnote = ({
 		}),
 	);
 
-	const checkBoxId = uuidv4();
+	const checkBoxId = useId();
 
 	const priceSaved = getPriceSaved(breakup);
 	const showUserSubscriptionCheckbox =
