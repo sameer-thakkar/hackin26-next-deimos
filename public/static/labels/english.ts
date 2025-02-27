@@ -2401,8 +2401,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		DELI: '+',
 	},
 	SCROLL_TO_DETAILS: 'Scroll for more details',
-	SCROLL_TO_TOP: 'Selected option',
 	SELECT_OPTIONS: 'Select options',
 	OPTIONS: 'Options',
 	MEETING_POINT: 'Meeting Point',
+	SCROLL_TO_TOP: 'Selected option',
 };

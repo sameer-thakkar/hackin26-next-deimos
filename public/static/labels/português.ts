@@ -2902,4 +2902,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		X_MORE: '{0} outros',
 		DELI: '+',
 	},
+	SCROLL_TO_DETAILS: 'Ver mais detalhes',
+	SELECT_OPTIONS: 'Escolher uma opção',
+	OPTIONS: 'Opções',
+	MEETING_POINT: 'Ponto de encontro',
 };

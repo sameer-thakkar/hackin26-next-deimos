@@ -2858,4 +2858,8 @@ export const IT = {
 		X_MORE: '{0}',
 		DELI: 'e ancora',
 	},
+	SCROLL_TO_DETAILS: 'Scopri i dettagli',
+	SELECT_OPTIONS: "Scegli un'opzione",
+	OPTIONS: 'Opzioni',
+	MEETING_POINT: "Punto d'incontro",
 };

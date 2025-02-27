@@ -2901,4 +2901,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		X_MORE: '{0} autres',
 		DELI: 'et',
 	},
+
+	SCROLL_TO_DETAILS: "Voir pour plus d'infos",
+	SELECT_OPTIONS: 'Choisir une option',
+	OPTIONS: 'Options',
+	MEETING_POINT: 'Point de rencontre',
 };

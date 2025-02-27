@@ -29,6 +29,10 @@ const scrollButtonStyles = css({
 	gap: '0.5rem',
 	boxShadow: '0px 6px 16px 5px #11111133, 0px 1px 8px 0px #1111111A',
 
+	'& span': {
+		whiteSpace: 'nowrap',
+	},
+
 	'&.scroll-cta-active': {
 		bottom: '100px',
 	},

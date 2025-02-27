@@ -333,6 +333,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			product,
 			mbName,
 			isOpenDated,
+			booking,
 		} = this.props;
 		if (instantCheckout) {
 			Router.back();
@@ -354,6 +355,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			stage,
 			date: selectedDate,
 			couponCode,
+			shallow: booking?.isSelectPageExperimentalFlow,
 		});
 	};
 

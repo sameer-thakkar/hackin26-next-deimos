@@ -2817,4 +2817,8 @@ export const DE = {
 		X_MORE: '{0} mehr',
 		DELI: '+',
 	},
+	SCROLL_TO_DETAILS: 'Für Details scrollen',
+	SELECT_OPTIONS: 'Option auswählen',
+	OPTIONS: 'Optionen',
+	MEETING_POINT: 'Treffpunkt',
 };

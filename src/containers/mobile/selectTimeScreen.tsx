@@ -104,6 +104,7 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			id,
 			params: { lang, couponCode },
 			selectedDate,
+			booking,
 			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
@@ -123,6 +124,7 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			stage,
 			date: selectedDate,
 			couponCode,
+			shallow: booking?.isSelectPageExperimentalFlow,
 		});
 	};
 

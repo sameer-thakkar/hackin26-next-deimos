@@ -79,7 +79,7 @@ type Props = {
 	ratingsSplit?: any;
 	reviewCountries?: TReviewCountries;
 	product?: any;
-	trackShowMoreReviewsClicks?: (...args: any[]) => any;
+	trackReviewsClicks?: (...args: any[]) => any;
 	showSortOption?: boolean;
 	sortType?: string;
 	currentLanguage?: string;
@@ -106,7 +106,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 
 	onShowMoreClick = (e: any) => {
 		e.stopPropagation(); // prevent Accordion Collapse
-		this.props.trackShowMoreReviewsClicks?.();
+		this.props?.trackReviewsClicks?.();
 		const showAllReviewsCount = this.getShowAllReviewsCount();
 		const count =
 			this.state.showCount + this.state.paginationStep >
@@ -116,10 +116,10 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		this.setState({ showCount: count });
 	};
 	onCollapsedShowMoreClick = (e: any) => {
-		if (this.props?.trackShowMoreReviewsClicks) {
+		if (this.props?.trackReviewsClicks) {
 			trackEvent({
 				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-				Label: strings.SELECT_OPTIONS,
+				Label: 'Show all reviews',
 			});
 		}
 		e.stopPropagation(); // prevent Accordion collapse

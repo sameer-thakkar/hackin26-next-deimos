@@ -164,7 +164,7 @@ const HopOnHopOffReviewsSection = ({
 			return (
 				<ReviewSection
 					product={product}
-					trackShowMoreReviewsClicks={true}
+					trackReviewsClicks={true}
 					params={query}
 					userReviews={allReviewsOfUsers}
 					reviewCountries={reviewCountries}
