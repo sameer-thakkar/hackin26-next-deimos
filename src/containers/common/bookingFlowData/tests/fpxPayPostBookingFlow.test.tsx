@@ -189,7 +189,6 @@ describe("FPX Payment: Verify 'FPX Payment' Page with authorised payment", () =>
 			expect(replaceMock).toHaveBeenCalledWith(
 				'/confirmation/[piid]?trackConversion=true&showPaymentDetails=true',
 				`/confirmation/${query.secureId}?trackConversion=true&id=${query.id}`,
-				{ shallow: false },
 			);
 		});
 

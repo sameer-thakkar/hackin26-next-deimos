@@ -124,7 +124,6 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			stage,
 			date: selectedDate,
 			couponCode,
-			shallow: booking?.isSelectPageExperimentalFlow,
 		});
 	};
 

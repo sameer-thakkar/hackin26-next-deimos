@@ -240,9 +240,7 @@ const BottomBarElements = ({
 					whitelistedQueryparams: { showInventoryPopup: true },
 				});
 
-				return Router.push(selectStageRoute, selectStageUrl, {
-					shallow: isNewSelectPage,
-				});
+				return Router.push(selectStageRoute, selectStageUrl);
 			}
 		}
 
@@ -276,7 +274,7 @@ const BottomBarElements = ({
 		if (error) {
 			notify.show(error, 'error', 3000);
 		} else if (nextUrl) {
-			Router.push(nextRoute, nextUrl, { shallow: isNewSelectPage });
+			Router.push(nextRoute, nextUrl);
 		} else {
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message
