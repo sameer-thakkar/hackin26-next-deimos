@@ -2435,6 +2435,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		FROM: 'Depuis',
 		TO: 'Vers',
 		STANDARD_TICKET: 'Billet standard',
+		PRIVATE_TRANSFER: 'Navette privée',
 		FIRST_CLASS: 'Première classe',
 		SECOND_CLASS: 'Deuxième classe',
 		BUSINESS_FIRST_CLASS_TICKET: 'Billet 1ère classe affaires',

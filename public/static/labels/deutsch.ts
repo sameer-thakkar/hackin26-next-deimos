@@ -2328,6 +2328,7 @@ export const DE = {
 		FROM: 'Von',
 		TO: 'Nach',
 		STANDARD_TICKET: 'Standardticket',
+		PRIVATE_TRANSFER: 'Privattransfer',
 		FIRST_CLASS: 'Erste Klasse',
 		SECOND_CLASS: 'Zweite Klasse',
 		BUSINESS_FIRST_CLASS_TICKET: '1. Klasse Business-Ticket',

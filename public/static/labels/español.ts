@@ -2423,6 +2423,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		FROM: 'Desde',
 		TO: 'Hacia',
 		STANDARD_TICKET: 'Billete estándar',
+		PRIVATE_TRANSFER: 'Traslado privado',
 		FIRST_CLASS: 'Primera clase',
 		SECOND_CLASS: 'Segunda clase',
 		BUSINESS_FIRST_CLASS_TICKET: 'Billete de 1.ª clase',

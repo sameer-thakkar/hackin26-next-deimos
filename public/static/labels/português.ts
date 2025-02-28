@@ -2441,6 +2441,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		FROM: 'Partida',
 		TO: 'Destino',
 		STANDARD_TICKET: 'Bilhete padrão',
+		PRIVATE_TRANSFER: 'Traslado privado',
 		FIRST_CLASS: 'Primeira classe',
 		SECOND_CLASS: 'Segunda classe',
 		BUSINESS_FIRST_CLASS_TICKET: 'Bilhete de 1ª classe executiva',

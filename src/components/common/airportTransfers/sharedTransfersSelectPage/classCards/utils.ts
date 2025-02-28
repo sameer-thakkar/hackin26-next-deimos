@@ -15,7 +15,7 @@ export function getTicketLabel({
 	isAvailable: boolean;
 	strings: Record<string, any>;
 }): string {
-	if ((!tier || isFullWidth) && isAvailable)
+	if ((!tier || isFullWidth) && isAvailable && tier !== 'PRIVATE_TRANSFER')
 		return `${strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET} ${
 			variantName ? `: ${variantName}` : ''
 		}`;
@@ -28,6 +28,7 @@ export function getTicketLabel({
 		NIGHT: strings.SHARED_AIRPORT_TRANSFER.NIGHT_TRANSFER,
 		FIRST_CLASS: strings.SHARED_AIRPORT_TRANSFER.FIRST_CLASS,
 		SECOND_CLASS: strings.SHARED_AIRPORT_TRANSFER.SECOND_CLASS,
+		PRIVATE_TRANSFER: strings.SHARED_AIRPORT_TRANSFER.PRIVATE_TRANSFER,
 	};
 
 	return (

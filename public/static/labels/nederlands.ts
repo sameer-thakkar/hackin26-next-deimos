@@ -1875,6 +1875,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		FROM: 'Van',
 		TO: 'Naar',
 		STANDARD_TICKET: 'Standaardticket',
+		PRIVATE_TRANSFER: 'Privétransfer',
 		FIRST_CLASS: 'Eerste klas',
 		SECOND_CLASS: 'Tweede klas',
 		BUSINESS_FIRST_CLASS_TICKET: '1e klas business ticket',
