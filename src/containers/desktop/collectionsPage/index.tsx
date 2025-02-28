@@ -432,8 +432,7 @@ const CollectionsPage = ({
 		isMobile: false,
 	});
 
-	if ((isDistributionPartner && isFetching) || headerVariant === null)
-		return <BrandLoader isLoading />;
+	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
