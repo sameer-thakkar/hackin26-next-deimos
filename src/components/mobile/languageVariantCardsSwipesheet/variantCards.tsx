@@ -176,7 +176,7 @@ export const VariantCard = ({
 					getHumanReadableDate(
 						closestAvailableStrDate,
 						lang,
-						'MMMM Do',
+						'MMMM DD',
 					)
 				}`,
 				'warning',

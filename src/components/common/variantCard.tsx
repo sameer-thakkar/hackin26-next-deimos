@@ -175,7 +175,7 @@ const NextAvailableBooster = ({
 					? strings.NEXT_AVAILABLE
 					: strings.PREV_AVAILABLE
 			} ${dayjs(closestAvailable?.closestAvailableStrDate).format(
-				'MMM DD',
+				'MMMM DD',
 			)}`}
 		</TextBlock>
 	</ClosestAvailableCTA>

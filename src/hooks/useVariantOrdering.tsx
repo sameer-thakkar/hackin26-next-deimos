@@ -125,7 +125,7 @@ export const useVariantOrdering = ({
 			return {
 				closestAvailableDate: dayjs(
 					localDateToJsDate(closestAvailableDate),
-				).format('Do MMM'),
+				).format('Do MMMM'),
 				closestAvailableInventory: getClosestAvailableInventory(
 					closestAvailableDate,
 					tourId,

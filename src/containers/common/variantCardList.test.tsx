@@ -104,7 +104,9 @@ describe('VariantCardList', () => {
 
 		expect(toggleAutoScrollTimeEl).toBeCalledTimes(1);
 
-		const nextAvailableTour = screen.getByText('Next available on Sep 26');
+		const nextAvailableTour = screen.getByText(
+			'Next available on September 26',
+		);
 
 		await userEvent.click(nextAvailableTour);
 

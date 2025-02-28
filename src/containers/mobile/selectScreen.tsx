@@ -850,7 +850,7 @@ class SelectScreen extends React.Component<
 					{strings.VP_DATE_CHANGED} <br />
 					<b>
 						{selectedDate &&
-							getHumanReadableDate(selectedDate, lang, 'MMMM Do')}
+							getHumanReadableDate(selectedDate, lang, 'MMMM DD')}
 					</b>
 				</p>
 			</DateChangeBanner>

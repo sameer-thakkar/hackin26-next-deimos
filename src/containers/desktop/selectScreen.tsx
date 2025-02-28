@@ -973,7 +973,7 @@ const SelectScreen = ({
 		notify.show(
 			`${strings.VP_DATE_CHANGED} ${dayjs(
 				dateSelected ?? selectedDate,
-			).format('MMMM Do')}`,
+			).format('MMMM DD')}`,
 			'warning',
 		);
 		toggleAutoScrollTimeEl(true);
