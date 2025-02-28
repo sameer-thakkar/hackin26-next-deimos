@@ -150,6 +150,7 @@ const CollectionCard = ({
 						height={200}
 						alt={displayName}
 						layout={'responsive'}
+						density={2.1}
 					/>
 					<Conditional if={showNewCollectionCard && index + 1}>
 						<StyledCollectionRankContainer>

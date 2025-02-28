@@ -97,6 +97,7 @@ const CollectionCard = ({
 						height={240}
 						alt={displayName}
 						priority={false}
+						density={2.1}
 					/>
 				</ImageContainer>
 
