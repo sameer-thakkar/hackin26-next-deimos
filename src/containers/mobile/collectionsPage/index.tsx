@@ -15,6 +15,7 @@ import {
 	MobileBlogsContainer,
 	SectionHeading as BlogsSectionHeading,
 } from 'Components/common/blogsSection/styles';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -897,6 +898,8 @@ const CollectionsPage = ({
 	const styles = collectionsPageRecipe({
 		showFloatingActionButton,
 	});
+
+	if (headerVariant === null) return <BrandLoader isLoading />;
 
 	return (
 		<CollectionWrapper>
