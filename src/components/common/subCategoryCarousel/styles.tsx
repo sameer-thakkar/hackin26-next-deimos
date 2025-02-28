@@ -124,11 +124,14 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 }>`
 	display: flex;
 	overflow-x: scroll;
-	padding: 0.125rem 0;
 	list-style: none;
 
 	&::-webkit-scrollbar {
 		display: none;
+	}
+
+	.custom-swiper-slides-wrapper {
+		padding-left: 1.5rem;
 	}
 
 	${({ $variant }) =>

@@ -95,10 +95,6 @@ const SectionContainer = styled.div<{ $marginTop: number }>`
 		margin-block: 2.25rem;
 	}
 
-	&.blogs-section {
-		margin: 0 auto -4.5rem;
-	}
-
 	&.nearby-cities-section {
 		margin: 4.5rem auto 0;
 

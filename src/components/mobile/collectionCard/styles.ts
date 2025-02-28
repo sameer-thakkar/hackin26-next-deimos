@@ -52,6 +52,10 @@ export const CollectionIndex = styled.div`
 	align-items: center;
 	justify-content: center;
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+
+	span {
+		margin-bottom: 1px;
+	}
 `;
 
 export const CollectionName = styled.div<{

@@ -171,7 +171,7 @@ export const HeadingSection = styled.div`
 		.collection-desc {
 			color: ${colors.GREY_DS.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
-			margin: 1.5rem 1.5rem 0 0;
+			margin: 0.75rem 1.5rem 0 0;
 			max-width: 510px;
 		}
 	}

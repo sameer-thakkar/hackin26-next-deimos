@@ -32,9 +32,13 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { GLOBAL_CITY_CODE } from 'Constants/constants';
 
 const ListWrapper = styled.div`
-	width: 75rem;
+	width: calc(100% + 1.5rem);
+	transform: translateX(-0.75rem);
+	height: 100%;
+	overflow: visible;
 	margin-top: 1.25rem;
 `;
+
 type Props = {
 	onScrollIntoView: any;
 	className?: string;
@@ -127,6 +131,7 @@ const RecentlyViewedListWrapper = ({
 								parentIdentifier={createSanitisedIdentifer(
 									title,
 								)}
+								isProductPage
 							/>
 						) : (
 							<DummyProductCard

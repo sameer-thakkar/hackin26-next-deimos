@@ -464,7 +464,6 @@ const CollectionsPage = ({
 							</LH1>
 
 							<Conditional if={subtext}>
-								<SpaceBlock size={1.6} />
 								<LSpan className={'collection-desc'}>
 									{truncateWithEllipsis({
 										text: subtext,

@@ -125,6 +125,7 @@ const CategoriesAndSubCategories = forwardRef<
 					showBlurNearEdges
 					nextPrevControls={isMobile ? 'hide' : 'show'}
 					nextPrevControlSize='small'
+					nextPrevControlPosX='0.3rem'
 					isMobile={isMobile}
 				>
 					{getCategoryTabs()}

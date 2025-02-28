@@ -288,7 +288,10 @@ const BlogsSection = ({
 			className='blogs-section-container'
 			hasGreyBackground={hasGreyBackground}
 		>
-			<SectionHeaderContainer tofuVariant={tofuVariant}>
+			<SectionHeaderContainer
+				tofuVariant={tofuVariant}
+				className='blogs-section-title'
+			>
 				<SectionHeading className='section-heading'>
 					{getSectionHeading()}
 				</SectionHeading>

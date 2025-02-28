@@ -884,7 +884,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   width: 17.625rem;
   cursor: pointer;
   outline: none;
-  margin: 0;
+  margin: 0.75rem;
 }
 
 .c23 a {
@@ -1108,7 +1108,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c22 {
-  width: 75rem;
+  width: calc(100% + 1.5rem);
+  -webkit-transform: translateX(-0.75rem);
+  -ms-transform: translateX(-0.75rem);
+  transform: translateX(-0.75rem);
+  height: 100%;
+  overflow: visible;
   margin-top: 1.25rem;
 }
 
@@ -2140,7 +2145,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 
 @media (max-width:768px) {
   .c23 {
-    margin: 0;
+    margin: 0 1rem 0 0;
     width: 17rem;
   }
 }

@@ -12,6 +12,10 @@ export const BlogsContainer = styled.div<{
 	margin-top: 1.5rem;
 	@media (min-width: 768px) {
 		margin-top: 2.25rem;
+
+		.blogs-section-title {
+			margin: 0;
+		}
 	}
 
 	${({ hasGreyBackground }) =>
@@ -23,7 +27,7 @@ export const BlogsContainer = styled.div<{
 
 	@media (min-width: 768px) {
 		background: ${colors.WHITE};
-		margin: 4.5rem auto;
+		margin: 4.5rem 0;
 	}
 `;
 

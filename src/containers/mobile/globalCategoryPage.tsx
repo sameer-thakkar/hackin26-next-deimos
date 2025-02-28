@@ -136,10 +136,10 @@ const CategoryPageWrapper = styled.div`
 	.modal-filters-selection {
 		border-top-left-radius: 0.625rem;
 		border-top-right-radius: 0.625rem;
-		height: auto;
+		height: 220px;
 		position: fixed;
 		bottom: 0;
-		margin-top: 0;
+		margin-top: auto;
 		padding: 0 0 1.25rem;
 
 		.sort-orders {
