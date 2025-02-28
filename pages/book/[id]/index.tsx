@@ -826,6 +826,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
+	let showSelectPageExperiment = booking?.isSelectPageExperimentalFlow;
 
 	if (query?.experimentOverride || cookies[COOKIE.EXPERIMENT_OVERRIDE]) {
 		store.dispatch(
@@ -838,7 +839,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 	} else if (
 		checkSelectPageExperimentEligibility({ product, currentUrl, hsid }) &&
-		typeof showBroadwayExperiment !== 'boolean'
+		typeof showSelectPageExperiment !== 'boolean'
 	) {
 		let showNewSelectPage =
 			getABTestingVariantBySandboxId(
