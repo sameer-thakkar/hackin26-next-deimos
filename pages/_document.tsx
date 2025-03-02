@@ -175,13 +175,25 @@ class MyDocument extends Document {
 							<link
 								rel='apple-touch-icon'
 								type='image/png'
+								href={getFaviconUrl('1024x1024')}
+								sizes='1024x1024'
+							/>
+							<link
+								rel='apple-touch-icon'
+								type='image/png'
+								href={getFaviconUrl('512x512')}
+								sizes='512x512'
+							/>
+							<link
+								rel='apple-touch-icon'
+								type='image/png'
 								href={getFaviconUrl('384x384')}
 								sizes='384x384'
 							/>
 							<link
 								rel='apple-touch-icon'
 								type='image/png'
-								href={getFaviconUrl('192x192')}
+								href={getFaviconUrl('180x180')}
 								sizes='180x180'
 							/>
 							<link
@@ -195,6 +207,12 @@ class MyDocument extends Document {
 								type='image/png'
 								href={getFaviconUrl('96x96')}
 								sizes='96x96'
+							/>
+							<link
+								rel='icon'
+								type='image/png'
+								href={getFaviconUrl('64x64')}
+								sizes='64x64'
 							/>
 							<link
 								rel='icon'

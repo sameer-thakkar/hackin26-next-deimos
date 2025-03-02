@@ -825,10 +825,14 @@ export const getSanitizedQueryParams = (
 
 export const getFaviconUrl = (
 	size:
+		| '1024x1024'
+		| '512x512'
 		| '384x384'
+		| '180x180'
 		| '192x192'
 		| '144x144'
 		| '96x96'
+		| '64x64'
 		| '48x48'
 		| '32x32'
 		| '16x16',
