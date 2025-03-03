@@ -65,9 +65,6 @@ importers:
       card-validator:
         specifier: ^8.1.1
         version: 8.1.1
-      clarity-js:
-        specifier: 0.7.56
-        version: 0.7.56
       classnames:
         specifier: ^2.3.1
         version: 2.5.1
@@ -4031,9 +4028,6 @@ packages:
 
   clamp@1.0.1:
     resolution: {integrity: sha512-kgMuFyE78OC6Dyu3Dy7vcx4uy97EIbVxJB/B0eJ3bUNAkwdNcxYzgKltnyADiYwsR7SEqkkUPsEUT//OVS6XMA==, tarball: https://registry.npmjs.org/clamp/-/clamp-1.0.1.tgz}
-
-  clarity-js@0.7.56:
-    resolution: {integrity: sha512-mqlyCLlE5QvLbbGXAUlPt6L8mrxyqRXvyg1/h1zpHdRdx31dL996h+VtuIMSLAbElnX5Kv5DbjpTMoydgzfC8A==, tarball: https://registry.npmjs.org/clarity-js/-/clarity-js-0.7.56.tgz}
 
   class-utils@0.3.6:
     resolution: {integrity: sha512-qOhPa/Fj7s6TY8H8esGu5QNpMMQxz79h+urzrNYN6mn+9BnxlDGf5QZ+XeCDsxSjPqsSR56XOZOJmpeurnLMeg==, tarball: https://registry.npmjs.org/class-utils/-/class-utils-0.3.6.tgz}
@@ -15239,8 +15233,6 @@ snapshots:
   cjs-module-lexer@1.4.1: {}
 
   clamp@1.0.1: {}
-
-  clarity-js@0.7.56: {}
 
   class-utils@0.3.6:
     dependencies:

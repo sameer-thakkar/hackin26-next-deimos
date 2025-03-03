@@ -93,14 +93,26 @@ const initializeAmplitude = (key: any) => (
 );
 
 const initializeClarity = (key: string) => {
-	import('clarity-js').then(({ clarity }) => {
-		clarity.start({
-			projectId: key,
-			upload: 'https://m.clarity.ms/collect',
-			track: true,
-			content: true,
-		});
-	});
+	(function (c, l, a, r, i, t, y) {
+		// @ts-expect-error TS(7015): Element implicitly has an 'any' type because index... Remove this comment to see the full error message
+		c[a] =
+			// @ts-expect-error TS(7015): Element implicitly has an 'any' type because index... Remove this comment to see the full error message
+			c[a] ||
+			function () {
+				// @ts-expect-error TS(7015): Element implicitly has an 'any' type because index... Remove this comment to see the full error message
+				(c[a].q = c[a].q || []).push(arguments);
+			};
+		// @ts-expect-error TS(2322): Type 'HTMLElement' is not assignable to type 'unde... Remove this comment to see the full error message
+		t = l.createElement(r);
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		t.async = 1;
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		t.src = 'https://www.clarity.ms/tag/' + i;
+		// @ts-expect-error TS(2322): Type 'Element' is not assignable to type 'undefine... Remove this comment to see the full error message
+		y = l.getElementsByTagName(r)[0];
+		// @ts-expect-error TS(2532): Object is possibly 'undefined'.
+		y.parentNode.insertBefore(t, y);
+	})(window, document, 'clarity', 'script', key);
 };
 
 export {
