@@ -70,6 +70,7 @@ export const curatedCollectionHeaderRecipe = sva({
 			display: 'flex',
 			alignItems: 'center',
 			gap: 'space.6',
+			width: 'max-content',
 		},
 		rankingText: {
 			textStyle: 'Semantics/Subheading/Regular',
