@@ -2877,4 +2877,35 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	SELECT_OPTIONS: 'Elige una opción',
 	OPTIONS: 'Opciones',
 	MEETING_POINT: 'Punto de encuentro',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Reserva ahora y paga más tarde',
+		BOOK_NOW_AT: 'Reserva ahora por {0}',
+		LAST_DATE:
+			'Reserva ahora sin pagar nada y cancela gratis hasta {0} horas antes de la experiencia.',
+		KNOW_MORE: 'Más información',
+		PAY_NOTHING_TODAY: 'Reserva sin pagar nada',
+		PAY_NOTHING_TODAY_DESC:
+			'Reserva tus entradas de forma gratuita antes de que se agoten.',
+		CANCEL_FREE: 'Cancela gratuitamente',
+		CANCEL_FREE_DETAIL:
+			'Puedes cancelar la experiencia hasta {0} horas antes.',
+		PAY_LATER: 'Paga cuando quieras',
+		PAY_LATER_DETAIL:
+			'O bien podemos cargar el importe automáticamente desde tu tarjeta cuando finalice el plazo de cancelación.',
+		NOTE: 'Nota',
+		NOTE_DETAIL:
+			'Selecciona <strong>"Reserva ahora y paga más tarde"</strong> durante el proceso de pago.',
+		WHEN_TO_PAY: '¿Cuándo quieres pagar?',
+		PAY_NOW: 'Pagar ahora',
+		RESERVE_NOW_DESC:
+			'Te cobraremos automáticamente {0} después de las {1} hora local del {2}. Puedes cancelar de forma gratuita antes de esa fecha.',
+		PAYABLE_TODAY: 'Pagas hoy',
+		PAYMENT_TRUST:
+			'Introduce los datos de tu tarjeta para garantizar tu reserva. No se te cobrará hoy.',
+		UNAVAILABLE:
+			'La opción "Reserva ahora y paga más tarde" no está disponible',
+		UNAVAILABLE_DESC:
+			'Esta opción no está disponible para tu selección. Elige la opción <strong>Pagar ahora</strong> para completar tu reserva.',
+		GOT_IT: 'Entendido',
+	},
 };

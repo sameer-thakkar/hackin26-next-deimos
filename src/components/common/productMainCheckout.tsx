@@ -77,7 +77,11 @@ import {
 	getSecureIdFromUrl,
 } from 'Utils/urlUtils';
 
-import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
+import {
+	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
+	TRIGGERED_BY,
+} from 'Constants/analytics';
 import type {
 	TExpressCheckoutOptions,
 	TPaymentGatewayType,
@@ -208,6 +212,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 		showLoader: true,
 		isTimeUpTracked: false,
 		livePriceCheckInProgress: false,
+		isReserveNowPayLaterSelected: false,
+		isReserveNowPayLaterDisabled: false,
+		isReserveNowPayLaterFailureModalOpen: false,
 	};
 
 	componentDidMount() {
@@ -375,7 +382,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 		} = this.props;
 		const { id } = product;
-		const { paymentMethod, userSubscribed } = this.state;
+		const { paymentMethod, userSubscribed, isReserveNowPayLaterSelected } =
+			this.state;
 		const flowType = getAnalyticsFlowType(product);
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -433,6 +441,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 				paymentMethodInfo?.paymentGatewayType,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
 				paymentMethodInfo?.paymentGateway,
+			[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]:
+				isReserveNowPayLaterSelected
+					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
 			...scarcityBoostersProperties,
 
@@ -665,6 +677,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
 				}),
+				[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]: this.state
+					.isReserveNowPayLaterSelected
+					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			});
 		},
 		1000,

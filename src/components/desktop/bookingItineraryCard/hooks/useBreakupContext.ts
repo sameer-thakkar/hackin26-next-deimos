@@ -21,9 +21,9 @@ export const useBreakupContext = ({
 	id,
 	showTourIdBasedBreakup,
 }: {
-	id: string;
+	id?: string;
 	showTourIdBasedBreakup?: boolean;
-}) => {
+} = {}) => {
 	const { booking, breakup, pricing } = useBookingState({ id });
 	const selectedTourId = showTourIdBasedBreakup
 		? booking.selectedTourId

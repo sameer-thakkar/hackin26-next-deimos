@@ -43,6 +43,7 @@ import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
+import { ReserveNowPaymentSection } from 'Components/desktop/reserveNowPayLater/reserveNowPaymentSection';
 
 import {
 	getPaxLevelTicketsRemainingBooster,
@@ -85,6 +86,7 @@ import {
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getPaymentGatewayCredentials,
@@ -136,6 +138,12 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 const LivePriceModal = dynamic(
 	() => import('Components/common/livePriceModal'),
+);
+
+const ReserveNowPayLaterFailureModal = dynamic(() =>
+	import('Components/desktop/reserveNowPayLater/failureModal').then(
+		module => module.ReserveNowPayLaterFailureModal,
+	),
 );
 
 const ProductBookingWrapper = styled.div`
@@ -317,6 +325,16 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 			if (!user) {
 				identifyGuestUser(booking);
+			}
+
+			if (this.state.isReserveNowPayLaterSelected) {
+				trackEvent({
+					eventName: 'Checkout Page Drawer Opened',
+					'Drawer Type': 'RNPL Unavailable',
+				});
+				return this.setState({
+					isReserveNowPayLaterFailureModalOpen: true,
+				});
 			}
 
 			return this.initiateBooking(applePaySession);
@@ -1002,7 +1020,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 		} = this.props;
-		const { forceValidate } = this.state;
+		const { forceValidate, isReserveNowPayLaterSelected } = this.state;
 		const { profileType } = this.getProcessedData();
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -1029,6 +1047,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					clientKey={publicKey}
 					getBookingRequest={this.getBookingRequest}
 					onPaymentCapture={onStageChange}
+					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				/>
 			);
 		}
@@ -1045,6 +1064,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					forceValidate={forceValidate}
 					publicKey={publicKey}
 					paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
+					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				/>
 			);
 		}
@@ -1100,13 +1120,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
-		const { forceValidate, paymentMethod } = this.state;
+		const { forceValidate, paymentMethod, isReserveNowPayLaterSelected } =
+			this.state;
 		const {
 			pricePayableAsString,
 			pricePayable,
 			billablePrice,
 			billablePriceAsString,
 			billableCurrency,
+			currency,
 		} = this.getProcessedData();
 		const {
 			currencyName: billableCurrencyName,
@@ -1114,6 +1136,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = billableCurrency ?? {};
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
+		const noPricePayable = formatPrice(0, currency);
 
 		return (
 			<>
@@ -1147,6 +1170,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							this.renderAffirmPromotionalMessage
 						}
 						checkoutAmount={billablePrice}
+						isReserveNowPayLaterSelected={
+							isReserveNowPayLaterSelected
+						}
 					/>
 				</Conditional>
 
@@ -1157,7 +1183,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						className='block'
 						color={colors.GREY['44']}
 					>
-						{strings.CP_TOTAL_PAYABLE}:
+						{isReserveNowPayLaterSelected
+							? strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY
+							: strings.CP_TOTAL_PAYABLE}
+						:
 					</Text>
 
 					<Text
@@ -1165,11 +1194,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						className='block'
 						color={colors.GREY['44']}
 					>
-						&nbsp;{pricePayableAsString}
+						&nbsp;
+						{isReserveNowPayLaterSelected
+							? noPricePayable
+							: pricePayableAsString}
 					</Text>
 				</Container>
 
-				{!showcaseOnlyCurrency ? (
+				{!showcaseOnlyCurrency && !isReserveNowPayLaterSelected ? (
 					<Container tailwind='items-center'>
 						<ContainerItem className={tooltipContainerStyles}>
 							<BreakupItemTooltip
@@ -1256,8 +1288,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	renderBookButton = () => {
 		const { lang } = this.props;
-		const { selectionMap, profileType, groupSize, product } =
+		const { selectionMap, profileType, groupSize, currency } =
 			this.getProcessedData();
+
+		const noPricePayable = formatPrice(0, currency);
 
 		let deactivated = false;
 		if (!this.isCombo) {
@@ -1278,7 +1312,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<CheckoutBookButton
 						lang={lang}
 						onBookNowClick={() => this.onBookNowClick()}
-						bookButtonText={getBookButtonText()}
+						bookButtonText={
+							this.state.isReserveNowPayLaterSelected
+								? strings.formatString(
+										strings.RESERVE_NOW_PAY_LATER
+											.BOOK_NOW_AT,
+										noPricePayable,
+								  )
+								: getBookButtonText()
+						}
 						showLock
 						deactivated={deactivated}
 						validateBookingRequest={() => {
@@ -1286,7 +1328,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							return this.getBookingDataValidity();
 						}}
 						getBookingRequest={this.getBookingRequest}
-						paypalOnClick={this.handleBookButtonClick}
+						paypalOnClick={this.handleBookButtonClick as any}
 						onPaymentCapture={this.props.onStageChange}
 						paymentMethod={
 							this.state.paymentMethod
@@ -1307,6 +1349,19 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				{this.renderPromoCodeSection()}
 
 				<FlexibleCancellationToggle />
+				<ReserveNowPaymentSection
+					isReserveNowPayLaterSelected={
+						this.state.isReserveNowPayLaterSelected
+					}
+					isReserveNowPayLaterDisabled={
+						this.state.isReserveNowPayLaterDisabled
+					}
+					onRadioButtonToggle={state => {
+						this.setState({
+							isReserveNowPayLaterSelected: state,
+						});
+					}}
+				/>
 				{this.renderPaymentSection()}
 				{/* @ts-expect-error TS(2554): Expected 0 arguments, but got 1. */}
 				{this.renderFootnote(childrenProps)}
@@ -1365,6 +1420,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			showPriceChangeStrip,
 			showLoader,
 			livePriceCheckInProgress,
+			isReserveNowPayLaterSelected,
+			isReserveNowPayLaterFailureModalOpen,
 		} = this.state;
 
 		const cancellationPolicy = getCancellationPolicyByTourId({
@@ -1531,10 +1588,15 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									return this.getBookingDataValidity();
 								}}
 								getBookingRequest={this.getBookingRequest}
-								paypalOnClick={this.handleBookButtonClick}
+								paypalOnClick={
+									this.handleBookButtonClick as any
+								}
 								onPaymentCapture={this.props.onStageChange}
 								shouldTrackHomeCurrencyExperiment={
 									shouldTrackHomeCurrencyExperiment
+								}
+								isReserveNowPayLaterSelected={
+									isReserveNowPayLaterSelected
 								}
 							/>
 						</BookingCardCheckoutWrapper>
@@ -1554,6 +1616,22 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							}}
 							onClose={this.onLivePriceModalClose}
 							isDesktop
+						/>
+					</Conditional>
+					<Conditional if={isReserveNowPayLaterFailureModalOpen}>
+						<ReserveNowPayLaterFailureModal
+							onClose={() => {
+								trackEvent({
+									eventName: 'Checkout Page Drawer Closed',
+									'Drawer Type': 'RNPL Unavailable',
+								});
+
+								this.setState({
+									isReserveNowPayLaterSelected: false,
+									isReserveNowPayLaterDisabled: true,
+									isReserveNowPayLaterFailureModalOpen: false,
+								});
+							}}
 						/>
 					</Conditional>
 				</ProductBookingWrapper>

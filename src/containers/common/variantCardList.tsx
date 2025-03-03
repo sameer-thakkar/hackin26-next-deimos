@@ -82,6 +82,7 @@ const VariantCardList = ({
 	routeToNextStepOnVariantClick = true,
 	filterValue,
 	filterType,
+	openRnplKnowMoreModal,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
@@ -312,6 +313,7 @@ const VariantCardList = ({
 						selectedDate,
 						tourId,
 					)}
+					openRnplKnowMoreModal={openRnplKnowMoreModal}
 				/>
 			),
 		);

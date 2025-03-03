@@ -211,6 +211,7 @@ export const ANALYTICS_PROPERTIES = {
 	TICKETS_LEFT_BOOSTER: 'Tickets Left Booster',
 	EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD:
 		'Experience card in Vertical Collection Card',
+	SELECTED_PAYMENT_TIME: 'Selected Payment Time',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -558,3 +559,8 @@ export const PLATFORM_NAME = {
 	DESKTOP: 'DWeb',
 	MOBILE: 'MWeb',
 };
+
+export const SELECTED_PAYMENT_TIME_OPTIONS = {
+	RNPL: 'RNPL',
+	PAY_NOW: 'Pay now',
+} as const;

@@ -46,7 +46,6 @@ const InformationalBanner = ({
 	booking,
 }: Props) => {
 	const { cancellable } = cancellationPolicy ?? {};
-	// @ts-expect-error TS(2345): Argument of type '{ cancellationPolicy: any; ticke... Remove this comment to see the full error message
 	const bannerContent = getCancellationPolicyString({
 		cancellationPolicy,
 		ticketValidity,

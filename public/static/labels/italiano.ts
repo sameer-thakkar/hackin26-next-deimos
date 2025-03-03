@@ -2863,4 +2863,33 @@ export const IT = {
 	SELECT_OPTIONS: "Scegli un'opzione",
 	OPTIONS: 'Opzioni',
 	MEETING_POINT: "Punto d'incontro",
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Prenota ora, paga più tardi',
+		BOOK_NOW_AT: 'Prenota ora a {0}',
+		LAST_DATE:
+			"Prenota il posto ora, non pagare oggi e usufruisci della cancellazione gratuita fino a {0} ore prima dell'esperienza.",
+		KNOW_MORE: 'Scopri di più',
+		PAY_NOTHING_TODAY: 'Non pagare oggi',
+		PAY_NOTHING_TODAY_DESC:
+			'Prenota gratuitamente il tuo posto prima del sold-out.',
+		CANCEL_FREE: 'Cancella gratuitamente',
+		CANCEL_FREE_DETAIL: "Fino a {0} ore prima dell'esperienza.",
+		PAY_LATER: 'Paga quando vuoi',
+		PAY_LATER_DETAIL:
+			"Oppure permettici di addebitare in automatico l'importo sulla tua carta alla scadenza del periodo di cancellazione gratuita. ",
+		NOTE: 'Nota',
+		NOTE_DETAIL:
+			'Seleziona <strong>Prenota ora, paga più</strong> tardi al checkout.',
+		WHEN_TO_PAY: 'Quando vuoi pagare?',
+		PAY_NOW: 'Paga ora',
+		RESERVE_NOW_DESC:
+			'Addebiteremo {0} in automatico dopo le {1} (ora locale) del {2}. Puoi cancellare gratis prima di questa data.',
+		PAYABLE_TODAY: 'Paghi oggi',
+		PAYMENT_TRUST:
+			"Inserisci i dati della tua carta per confermare la prenotazione. L'importo non ti verrà addebitato oggi.",
+		UNAVAILABLE: "L'opzione Prenota ora, paga più tardi non è disponibile",
+		UNAVAILABLE_DESC:
+			"Questa opzione non è disponibile per ciò che hai selezionato. Scegli l'opzione <strong>Paga ora</strong> per completare la prenotazione.",
+		GOT_IT: 'Capito',
+	},
 };

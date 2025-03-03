@@ -2907,4 +2907,33 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SELECT_OPTIONS: 'Escolher uma opção',
 	OPTIONS: 'Opções',
 	MEETING_POINT: 'Ponto de encontro',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Reservar agora, pagar depois',
+		BOOK_NOW_AT: 'Reserve hoje por {0}',
+		LAST_DATE:
+			'Garanta seu lugar, não pague nada hoje e cancele gratuitamente até X horas antes da experiência.',
+		KNOW_MORE: 'Saiba mais',
+		PAY_NOTHING_TODAY: 'Não pague nada hoje',
+		PAY_NOTHING_TODAY_DESC:
+			'Garanta seu lugar sem custo adicional antes que os ingressos acabem.',
+		CANCEL_FREE: 'Cancele gratuitamente',
+		CANCEL_FREE_DETAIL: 'Até {0} horas antes da experiência.',
+		PAY_LATER: 'Pague quando quiser',
+		PAY_LATER_DETAIL:
+			'Ou deixe que a cobrança seja feita automaticamente após o prazo de cancelamento.',
+		NOTE: 'Observação',
+		NOTE_DETAIL:
+			'Escolha a opção <strong>Reservar agora, pagar depois</strong> ao finalizar a compra.',
+		WHEN_TO_PAY: 'Escolha quando pagar',
+		PAY_NOW: 'Pagar agora',
+		RESERVE_NOW_DESC:
+			'A cobrança de {0} será feita após {1} (horário local) de {2}. Você pode cancelar gratuitamente antes disso.',
+		PAYABLE_TODAY: 'Você paga hoje',
+		PAYMENT_TRUST:
+			'Insira os dados do seu cartão para garantir a sua reserva. O valor não será cobrado hoje.',
+		UNAVAILABLE: 'Reservar hoje, pagar depois não está disponível',
+		UNAVAILABLE_DESC:
+			'Esta opção não está disponível para sua seleção. Escolha <strong>Pagar agora</strong> para concluir sua reserva.',
+		GOT_IT: 'Entendido',
+	},
 };

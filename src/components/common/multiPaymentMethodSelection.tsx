@@ -34,6 +34,7 @@ import { formatErrorMessage } from 'Utils/validationUtils';
 import {
 	ANALYTICS_EVENTS,
 	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
 	TRIGGERED_BY,
 } from 'Constants/analytics';
 import type { TPaymentMethod, TPaymentMethodIcon } from 'Constants/constants';
@@ -212,6 +213,7 @@ type Props = {
 		isMobile?: boolean;
 	}) => ReactNode;
 	checkoutAmount?: number;
+	isReserveNowPayLaterSelected?: boolean;
 };
 
 const MultiPaymentMethodSelection = ({
@@ -226,6 +228,7 @@ const MultiPaymentMethodSelection = ({
 	isMobile,
 	renderAffirmPromotionalMessage: renderAffirmPromotionalMessage,
 	checkoutAmount,
+	isReserveNowPayLaterSelected,
 }: Props) => {
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const paymentMethodInfo = getPaymentMethodInfo({
@@ -262,14 +265,24 @@ const MultiPaymentMethodSelection = ({
 	}, [isAffirmPaymentMethodAvailable, isAmountLessThenMinEligibilityAmount]);
 
 	useEffect(() => {
-		if (hasOnlySinglePaymentMethod && !selectedPaymentMethod) {
-			onChange(firstPaymentMethod, TRIGGERED_BY.AUTOMATIC);
+		if (
+			(hasOnlySinglePaymentMethod && !selectedPaymentMethod) ||
+			(isReserveNowPayLaterSelected &&
+				selectedPaymentMethod !== PAYMENT_METHOD.CARD)
+		) {
+			onChange(
+				isReserveNowPayLaterSelected
+					? PAYMENT_METHOD.CARD
+					: firstPaymentMethod,
+				TRIGGERED_BY.AUTOMATIC,
+			);
 		}
 	}, [
 		firstPaymentMethod,
 		hasOnlySinglePaymentMethod,
 		onChange,
 		selectedPaymentMethod,
+		isReserveNowPayLaterSelected,
 	]);
 
 	useEffect(() => {
@@ -306,6 +319,9 @@ const MultiPaymentMethodSelection = ({
 						paymentGateway: paymentMethodInfo?.paymentGateway,
 						paymentGatewayType:
 							paymentMethodInfo?.paymentGatewayType,
+						selectedPaymentTime: isReserveNowPayLaterSelected
+							? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+							: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 					});
 					setFieldValue?.(selectedPaymentMethod, id, value);
 				};
@@ -476,12 +492,19 @@ const MultiPaymentMethodSelection = ({
 				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				className='block'
 			>
-				{hasOnlySinglePaymentMethod
+				{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected
 					? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
 					: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 
-			<Conditional if={!hasOnlySinglePaymentMethod}>
+			<Conditional
+				if={
+					!(
+						hasOnlySinglePaymentMethod ||
+						isReserveNowPayLaterSelected
+					)
+				}
+			>
 				<Text
 					color={colors.GREY_DS.G2}
 					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
@@ -491,6 +514,15 @@ const MultiPaymentMethodSelection = ({
 						strings.NUMBER_OF_PAYMENT_METHODS,
 						availablePaymentMethods?.length ?? 0,
 					)}
+				</Text>
+			</Conditional>
+			<Conditional if={isReserveNowPayLaterSelected}>
+				<Text
+					color={colors.GREY_DS.G2}
+					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+					className='block number-of-methods'
+				>
+					{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
 				</Text>
 			</Conditional>
 
@@ -513,10 +545,12 @@ const MultiPaymentMethodSelection = ({
 								key={paymentMethod + index}
 								isLastCard={
 									availablePaymentMethods?.length ===
-									index + 1
+										index + 1 ||
+									isReserveNowPayLaterSelected
 								}
 								$hasOnlySinglePaymentMethod={
-									hasOnlySinglePaymentMethod
+									hasOnlySinglePaymentMethod ||
+									isReserveNowPayLaterSelected
 								}
 								isSelected={isSelected}
 								onClick={(
@@ -544,7 +578,14 @@ const MultiPaymentMethodSelection = ({
 								}
 								$decreaseOpacity={decreaseOpacity}
 							>
-								<Conditional if={!hasOnlySinglePaymentMethod}>
+								<Conditional
+									if={
+										!(
+											hasOnlySinglePaymentMethod ||
+											isReserveNowPayLaterSelected
+										)
+									}
+								>
 									<div
 										className='card-content radio-button'
 										role='radio'

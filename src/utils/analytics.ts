@@ -146,6 +146,7 @@ export const trackPaymentFieldAdded = ({
 	paymentType,
 	paymentGateway,
 	paymentGatewayType,
+	selectedPaymentTime,
 }: any) => {
 	trackEvent({
 		eventName: 'Payment Field Added',
@@ -153,6 +154,9 @@ export const trackPaymentFieldAdded = ({
 		[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: paymentType,
 		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]: paymentGateway,
 		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]: paymentGatewayType,
+		...(selectedPaymentTime && {
+			[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]: selectedPaymentTime,
+		}),
 	});
 };
 

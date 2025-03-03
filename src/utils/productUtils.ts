@@ -1258,23 +1258,25 @@ export const getCancellationPolicyString = ({
 	reschedulePolicy = {},
 	ticketValidity = {},
 	isBookingFlow = false,
-	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
-	// @ts-expect-error TS(7031): Binding element 'bookingId' implicitly has an 'any... Remove this comment to see the full error message
 	bookingId,
+	returnValuesInsteadOfString = false,
+}: {
+	cancellationPolicy: Record<string, any>;
+	reschedulePolicy?: Record<string, any>;
+	ticketValidity: Record<string, any>;
+	isBookingFlow?: boolean;
+	booking?: any;
+	bookingId?: string | null;
+	returnValuesInsteadOfString?: boolean;
 }) => {
-	// @ts-expect-error TS(2339): Property 'cancellable' does not exist on type '{}'... Remove this comment to see the full error message
 	const { cancellable, cancellableUpTo: cancellableUptoMinutes } =
 		cancellationPolicy;
-	// @ts-expect-error TS(2339): Property 'reschedulable' does not exist on type '{... Remove this comment to see the full error message
 	const { reschedulable, reschedulableUpTo: reschedulableUptoMinutes } =
 		reschedulePolicy;
 	const {
-		// @ts-expect-error TS(2339): Property 'ticketValidityType' does not exist on ty... Remove this comment to see the full error message
 		ticketValidityType: validityType,
-		// @ts-expect-error TS(2339): Property 'ticketValidityUntilDate' does not exist ... Remove this comment to see the full error message
 		ticketValidityUntilDate: validUptoDate,
-		// @ts-expect-error TS(2339): Property 'ticketValidityUntilDaysFromPurchase' doe... Remove this comment to see the full error message
 		ticketValidityUntilDaysFromPurchase: validUptoDays,
 	} = ticketValidity;
 
@@ -1373,6 +1375,11 @@ export const getCancellationPolicyString = ({
 			);
 		return !isBookingFlow
 			? preBookingCancellationString
+			: returnValuesInsteadOfString
+			? {
+					amendableDate,
+					amendableTime,
+			  }
 			: strings.formatString(
 					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
 					amendableTime,

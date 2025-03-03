@@ -2277,4 +2277,33 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SELECT_OPTIONS: 'Selecteer optie',
 	OPTIONS: 'Opties',
 	MEETING_POINT: 'Ontmoetingspunt',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Boek nu, betaal later',
+		BOOK_NOW_AT: 'Boek nu voor {0}',
+		LAST_DATE:
+			'Reserveer je plek, betaal vandaag niets en annuleer gratis tot {0} uur voor de ervaring.',
+		KNOW_MORE: 'Meer info',
+		PAY_NOTHING_TODAY: 'Betaal vandaag niets',
+		PAY_NOTHING_TODAY_DESC:
+			'Reserveer gratis je plek voordat het uitverkocht is',
+		CANCEL_FREE: 'Annuleer kosteloos',
+		CANCEL_FREE_DETAIL: 'Tot {0} uur voor de ervaring',
+		PAY_LATER: 'Betaal wanneer jij wilt',
+		PAY_LATER_DETAIL:
+			'Of laat ons het bedrag automatisch van je kaart afschrijven zodra het annuleringsvenster sluit.',
+		NOTE: 'Opmerking',
+		NOTE_DETAIL:
+			'Kies de optie <strong>"Boek nu, betaal later"</strong> tijdens het boeken.',
+		WHEN_TO_PAY: 'Wanneer wil je betalen?',
+		PAY_NOW: 'Nu betalen',
+		RESERVE_NOW_DESC:
+			'We zullen automatisch {0} afschrijven na {1} uur lokale tijd op {2}. Je kunt voor die tijd kosteloos annuleren.',
+		PAYABLE_TODAY: 'Je betaalt vandaag',
+		PAYMENT_TRUST:
+			'Voer je kaartgegevens in om je boeking vast te leggen. De betaling wordt vandaag nog niet afgeschreven.',
+		UNAVAILABLE: '"Nu boeken, later betalen" is niet beschikbaar',
+		UNAVAILABLE_DESC:
+			'Deze optie is niet beschikbaar voor je selectie. Kies de optie <strong>Nu betalen</strong> om je boeking af te ronden.',
+		GOT_IT: 'Begrepen',
+	},
 };

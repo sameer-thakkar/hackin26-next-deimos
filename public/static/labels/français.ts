@@ -2907,4 +2907,33 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SELECT_OPTIONS: 'Choisir une option',
 	OPTIONS: 'Options',
 	MEETING_POINT: 'Point de rencontre',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Réservez maintenant, payez plus tard',
+		BOOK_NOW_AT: 'Réserver pour {0}',
+		LAST_DATE:
+			"Réservez votre billet, ne payez rien aujourd'hui et annulez gratuitement jusqu'à {0} heures avant l'expérience.",
+		KNOW_MORE: 'En savoir plus',
+		PAY_NOTHING_TODAY: "Ne payez rien aujourd'hui",
+		PAY_NOTHING_TODAY_DESC:
+			"Réservez votre billet gratuitement avant qu'il n'y en ait plus.",
+		CANCEL_FREE: 'Annulez gratuitement',
+		CANCEL_FREE_DETAIL: "Jusqu'à {0} heures avant l'expérience.",
+		PAY_LATER: 'Payez quand vous le pouvez',
+		PAY_LATER_DETAIL:
+			"Ou laissez le montant être prélevé automatiquement dès que le délais d'annulation est écoulé.",
+		NOTE: 'Remarque',
+		NOTE_DETAIL:
+			"Sélectionnez l'option <strong>Réservez maintenant, payez plus tard</strong> lors du paiement.",
+		WHEN_TO_PAY: 'Choisir la date de paiement',
+		PAY_NOW: 'Payer maintenant',
+		RESERVE_NOW_DESC:
+			'Vous serez automatiquement débité·e de {0} après {1}, heure locale, le {2}. Annulez gratuitement avant cette date.',
+		PAYABLE_TODAY: "Vous payez aujourd'hui",
+		PAYMENT_TRUST:
+			"Indiquez les détails de votre carte pour confirmer votre réservation. Vous ne serez pas débité·e aujourd'hui.",
+		UNAVAILABLE: "Cette fonction n'est pas disponible",
+		UNAVAILABLE_DESC:
+			"La fonction n'est pas disponible pour vos sélections. Veuillez choisir l'option <strong>Payer maintenant</strong> pour finir votre réservation.",
+		GOT_IT: 'Compris',
+	},
 };

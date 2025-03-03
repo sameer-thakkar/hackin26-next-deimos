@@ -9,6 +9,7 @@ import styled, { keyframes } from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import { PaxSelectionSection } from 'Containers/common/paxSelectionSection';
 import VariantCardList from 'Containers/common/variantCardList';
@@ -27,6 +28,7 @@ import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { PointFinger } from 'Assets/svg/selectScreen';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
@@ -34,7 +36,7 @@ import {
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
-import { trackPageLoaded } from 'Utils/analytics';
+import { trackEvent, trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	checkNonFilterToursExist,
@@ -115,6 +117,18 @@ const TimeListWrapper = dynamic(
 	() => import('Containers/desktop/TimeList/timeList'),
 );
 const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+
+const RnplBanner = dynamic(() =>
+	import('Components/desktop/reserveNowPayLater/rnplBanner').then(
+		module => module.RnplBanner,
+	),
+);
+
+const KnowMoreModal = dynamic(() =>
+	import('Components/desktop/reserveNowPayLater/knowMoreModal').then(
+		module => module.KnowMoreModal,
+	),
+);
 
 const shine = keyframes`
   0% {
@@ -222,46 +236,6 @@ const Pill = styled.div`
 	}
 `;
 
-const InfoBanner = styled.div`
-	display: grid;
-	grid-template-columns: 1.25rem auto 1rem;
-	margin-bottom: -0.5rem;
-	grid-column-gap: 0.25rem;
-	align-items: center;
-	background-color: ${colors.FADED_PALE};
-	color: ${colors.GREY_DS.G2};
-	padding: 0.75rem;
-	padding-right: 0.875rem;
-	border-radius: 0.25rem;
-
-	svg {
-		height: 1.25rem;
-		width: 1.25rem;
-
-		path {
-			stroke: ${colors.JOY_MUSTARD_3};
-		}
-	}
-
-	svg.close-icon {
-		cursor: pointer;
-		height: 1rem;
-		width: 1rem;
-
-		path {
-			stroke: ${colors.GREY_DS.G2};
-		}
-	}
-
-	span {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
-
-		b {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
-		}
-	}
-`;
-
 type SelectScreenProps = {
 	id?: string;
 	product?: any;
@@ -320,8 +294,6 @@ const SelectScreen = ({
 		filterValue,
 	} = booking;
 	const { couponCode } = router.query;
-	const [isExitIntentPopupOpen, toggleExitIntentPopup] = useState(false);
-	const [showDateChangedBanner, toggleDateChangedBanner] = useState(false);
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 	const [isTimeDropdownOpen, setIsTimeDropdownOpen] = useState(false);
 	const [isFirstRender, setIsFirstRender] = useState(true);
@@ -337,6 +309,7 @@ const SelectScreen = ({
 	const isLtt = isLttShow(host);
 
 	const [isBreakupFetching, toggleBreakupFetching] = useState(false);
+	const [isKnowMoreModalVisible, setIsKnowMoreModalVisible] = useState(false);
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -380,6 +353,21 @@ const SelectScreen = ({
 	const [isPaxOnSelectAvailable, toggleShowPaxSelect] = useState(
 		Boolean(breakup),
 	);
+
+	const {
+		shouldTrackReserveNowPayLater,
+		isReserveNowPayLaterFlowEnabled,
+		getCanellationText,
+	} = useRnpl();
+
+	useEffect(() => {
+		if (shouldTrackReserveNowPayLater) {
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_DWEB,
+				hsid,
+			);
+		}
+	}, [shouldTrackReserveNowPayLater]);
 
 	useEffect(() => {
 		if (isOpenDated || showPaxOnSelectScreen) {
@@ -663,6 +651,16 @@ const SelectScreen = ({
 		);
 	};
 
+	const openKnowMoreModal = (opened: string) => {
+		trackEvent({
+			eventName: 'Select Page Drawer Open',
+			'Drawer Type': 'RNPL Know More',
+			'Opened Via': opened,
+		});
+
+		setIsKnowMoreModalVisible(true);
+	};
+
 	const getHorizontalVariantCards = useCallback(() => {
 		if (showFilters && !filterType) return null;
 		const filterVsTourIdMapping = filterType
@@ -749,6 +747,9 @@ const SelectScreen = ({
 						isPriceFetchInProgress={isPriceFetchInProgress}
 						filterValue={filterValue}
 						filterType={filterType}
+						openRnplKnowMoreModal={() =>
+							openKnowMoreModal('RNPL Variant Descriptor')
+						}
 					/>
 				</Conditional>
 			</>
@@ -1009,6 +1010,9 @@ const SelectScreen = ({
 		);
 	};
 
+	const shouldShowDateLevelBooster =
+		showDateLevelLikelyToSellOutBooster && usingScarcityBoosters;
+
 	return (
 		<div className='desktop-select-screen-page-container'>
 			<BookingFlowHeader />
@@ -1060,13 +1064,27 @@ const SelectScreen = ({
 							calendarOpenByDefault={isLtt && !selectedDate}
 							isLtt={isLtt}
 						/>
-						<Conditional
-							if={
-								showDateLevelLikelyToSellOutBooster &&
-								usingScarcityBoosters
-							}
-						>
-							<DateLevelLikelyToSellOutScarcityBooster />
+						<Conditional if={isReserveNowPayLaterFlowEnabled}>
+							<RnplBanner
+								openKnowMoreModal={() =>
+									openKnowMoreModal('RNPL Banner')
+								}
+							/>
+						</Conditional>
+						<Conditional if={shouldShowDateLevelBooster}>
+							<div
+								className={
+									isReserveNowPayLaterFlowEnabled
+										? css({
+												'& > div:first-child': {
+													marginTop: 0,
+												},
+										  })
+										: ''
+								}
+							>
+								<DateLevelLikelyToSellOutScarcityBooster />
+							</div>
 						</Conditional>
 					</Conditional>
 				</Section>
@@ -1169,6 +1187,19 @@ const SelectScreen = ({
 				<LiveInventoryModal
 					onClick={onLiveInventoryModalClose}
 					onClose={onLiveInventoryModalClose}
+				/>
+			</Conditional>
+			<Conditional if={isKnowMoreModalVisible}>
+				<KnowMoreModal
+					onClose={() => {
+						trackEvent({
+							eventName: 'Select Page Drawer Closed',
+							'Drawer Type': 'RNPL Know More',
+						});
+
+						setIsKnowMoreModalVisible(false);
+					}}
+					cancellationText={getCanellationText()}
 				/>
 			</Conditional>
 		</div>

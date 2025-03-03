@@ -72,7 +72,7 @@ const mappedProps = ({
 	};
 };
 
-export const useBookingState = ({ id }: { id: string }) => {
+export const useBookingState = ({ id }: { id?: string } = {}) => {
 	const {
 		query: { id: idFromQuery, lang = 'en' },
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };

@@ -9,6 +9,7 @@ export type CheckoutProps = {
 	publicKey: string;
 	isMobile?: boolean;
 	paymentGateway: string;
+	isReserveNowPayLaterSelected?: boolean;
 };
 
 export type TPaymentCard = {

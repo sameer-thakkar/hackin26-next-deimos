@@ -7,12 +7,15 @@ import styled from 'styled-components';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
 
+import { WalletSmall } from 'Assets/svg/rnpl';
 import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -144,6 +147,27 @@ const Body = styled.div`
 	height: max-content;
 `;
 
+const ReserveNowPayLaterBlock = styled.div`
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin-left: -1rem;
+	height: 31px;
+	color: rgba(0, 68, 82, 1);
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+	text-decoration: underline;
+	text-transform: none;
+	padding: 0.25rem 1rem;
+	background: linear-gradient(
+		90deg,
+		rgba(214, 248, 255, 0.5) 0%,
+		rgba(214, 248, 255, 0.4) 25%,
+		rgba(214, 248, 255, 0.3) 50%,
+		rgba(214, 248, 255, 0.2) 75%,
+		rgba(214, 248, 255, 0) 100%
+	);
+`;
+
 type INextAvailableBoosterProps = {
 	handleNonAvailableTour: () => void;
 	closestAvailable: any;
@@ -209,11 +233,14 @@ const VariantCard = ({
 	filterType,
 	isDesktop,
 	toggleLoading,
+	openRnplKnowMoreModal,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
 	const contentRef = useRef<HTMLDivElement | null>(null);
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+
 	const { width: windowWidth } = useWindowSize();
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
@@ -514,27 +541,53 @@ const VariantCard = ({
 						}
 					/>
 				</Conditional>
-
-				<TextBlock
-					as='h3'
-					className='block'
-					typeSetLabel={
-						hideVariantDetails
-							? TYPE_LABELS.HEADING_PRODUCT_CARD
-							: TYPE_LABELS.HEADING_SMALL
-					}
+				<div
+					className={css({
+						display: 'flex',
+						flexDirection: 'column',
+						gap: 'space.6',
+					})}
 				>
-					{variantName ? variantName : name}
-					<Conditional
-						if={hideVariantDetails && showClosestAvailable}
+					<TextBlock
+						as='h3'
+						className='block'
+						typeSetLabel={
+							hideVariantDetails
+								? TYPE_LABELS.HEADING_PRODUCT_CARD
+								: TYPE_LABELS.HEADING_SMALL
+						}
 					>
-						<NextAvailableBooster
-							handleNonAvailableTour={handleNonAvailableTour}
-							closestAvailable={closestAvailable}
-							isInTitle={hideVariantDetails}
-						/>
+						{variantName ? variantName : name}
+						<Conditional
+							if={hideVariantDetails && showClosestAvailable}
+						>
+							<NextAvailableBooster
+								handleNonAvailableTour={handleNonAvailableTour}
+								closestAvailable={closestAvailable}
+								isInTitle={hideVariantDetails}
+							/>
+						</Conditional>
+					</TextBlock>
+					<Conditional
+						if={
+							isDesktop &&
+							isAvailable &&
+							isReserveNowPayLaterFlowEnabled
+						}
+					>
+						<ReserveNowPayLaterBlock>
+							<div>
+								<WalletSmall />
+							</div>
+							<button onClick={openRnplKnowMoreModal}>
+								{
+									strings.RESERVE_NOW_PAY_LATER
+										.BOOK_NOW_PAY_LATER
+								}
+							</button>
+						</ReserveNowPayLaterBlock>
 					</Conditional>
-				</TextBlock>
+				</div>
 
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>

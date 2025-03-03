@@ -2822,4 +2822,33 @@ export const DE = {
 	SELECT_OPTIONS: 'Option auswählen',
 	OPTIONS: 'Optionen',
 	MEETING_POINT: 'Treffpunkt',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Jetzt buchen, später zahlen',
+		BOOK_NOW_AT: 'Jezt für {0} buchen',
+		LAST_DATE:
+			'Sichern Sie sich Ihren Platz, zahlen Sie heute nichts und stornieren Sie bis zu {0} Stunden vor dem Erlebnis kostenlos.',
+		KNOW_MORE: 'Mehr erfahren',
+		PAY_NOTHING_TODAY: 'Heute nichts bezahlen',
+		PAY_NOTHING_TODAY_DESC:
+			'Sichern Sie sich Ihren Platz kostenlos, bevor er ausverkauft ist.',
+		CANCEL_FREE: 'Kostenlos stornieren',
+		CANCEL_FREE_DETAIL: 'Bis zu {0} Stunden vor dem Erlebnis.',
+		PAY_LATER: 'Später bezahlen',
+		PAY_LATER_DETAIL:
+			'Oder lassen Sie den Betrag automatisch abbuchen, sobald die Stornierungsfrist abgelaufen ist.',
+		NOTE: 'Hinweis',
+		NOTE_DETAIL:
+			'Wählen Sie bei der Buchung die Option <strong>Jetzt buchen, später zahlen.</strong>',
+		WHEN_TO_PAY: 'Wann möchten Sie bezahlen?',
+		PAY_NOW: 'Jetzt bezahlen',
+		RESERVE_NOW_DESC:
+			'Wir werden am {2} nach {1} Uhr Ortszeit automatisch {0} abbuchen. Sie können vorher kostenlos stornieren.',
+		PAYABLE_TODAY: 'Du zahlst heute',
+		PAYMENT_TRUST:
+			'Geben Sie Ihre Kartendaten ein, um Ihre Buchung zu sichern. Die Zahlung wird nicht heute abgebucht.',
+		UNAVAILABLE: 'Jetzt buchen, später zahlen ist nicht verfügbar',
+		UNAVAILABLE_DESC:
+			'Die Funktion ist für Ihre Auswahl nicht verfügbar. Bitte wählen Sie die Option <strong>Jetzt bezahlen</strong>, um Ihre Buchung abzuschließen.',
+		GOT_IT: 'Verstanden',
+	},
 };

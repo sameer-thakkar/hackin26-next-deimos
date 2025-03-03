@@ -37,7 +37,10 @@ import {
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
+} from 'Constants/analytics';
 import {
 	BLANK_PLACEHOLDER,
 	CARD_NUMBER_PLACEHOLDER,
@@ -69,6 +72,7 @@ const CheckoutPaymentFields = ({
 	publicKey,
 	paymentGateway,
 	isMobile,
+	isReserveNowPayLaterSelected,
 }: CheckoutProps) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
@@ -163,6 +167,9 @@ const CheckoutPaymentFields = ({
 			paymentType: 'CARD',
 			paymentGateway,
 			paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			selectedPaymentTime: isReserveNowPayLaterSelected
+				? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+				: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 		});
 
 	const validateCardHolderName = useCallback(() => {
@@ -177,6 +184,9 @@ const CheckoutPaymentFields = ({
 					paymentType: 'CARD',
 					paymentGateway,
 					paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+					selectedPaymentTime: isReserveNowPayLaterSelected
+						? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+						: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 				});
 			}
 

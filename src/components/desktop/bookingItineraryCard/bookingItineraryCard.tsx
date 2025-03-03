@@ -72,6 +72,7 @@ type BookingItineraryCardPropsType = {
 	isEditButtonHyperLink?: boolean;
 	shouldSkipFetchBreakup?: boolean;
 	showComboDiscountApplicationBanner?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 };
 
 export const BookingItineraryCardContainer = styled.div`
@@ -116,6 +117,7 @@ export const BookingItineraryCard = ({
 	onEditButtonClick,
 	shouldSkipFetchBreakup = false,
 	showComboDiscountApplicationBanner = false,
+	isReserveNowPayLaterSelected,
 }: BookingItineraryCardPropsType) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
@@ -241,6 +243,7 @@ export const BookingItineraryCard = ({
 						shouldTrackHomeCurrencyExperiment
 					}
 					variant={summaryVariant}
+					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				/>
 			</BookingItineraryCardContainer>
 			<Conditional if={!isOnSelectPage}>

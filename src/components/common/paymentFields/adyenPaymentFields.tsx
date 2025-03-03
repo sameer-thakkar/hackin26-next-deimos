@@ -44,6 +44,7 @@ import { getBooking } from 'Utils/stateUtils';
 
 import { setBookingBrowserInfo } from 'Actions/booking';
 
+import { SELECTED_PAYMENT_TIME_OPTIONS } from 'Constants/analytics';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
@@ -97,6 +98,7 @@ type TAdyenPaymentFields = {
 	/** @TODO :- Add proper return type here */
 	getBookingRequest: () => TGetBookingRequestReturn;
 	onPaymentCapture: () => void;
+	isReserveNowPayLaterSelected?: boolean;
 };
 
 const AdyenPaymentFields = ({
@@ -113,6 +115,7 @@ const AdyenPaymentFields = ({
 	isMobile,
 	getBookingRequest,
 	onPaymentCapture,
+	isReserveNowPayLaterSelected,
 }: TAdyenPaymentFields) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
@@ -160,6 +163,9 @@ const AdyenPaymentFields = ({
 					paymentType: 'CARD',
 					paymentGateway,
 					paymentGatewayType: PAYMENT_GATEWAY_TYPE.ADYEN,
+					selectedPaymentTime: isReserveNowPayLaterSelected
+						? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+						: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 				});
 			}
 
@@ -167,7 +173,12 @@ const AdyenPaymentFields = ({
 				hasCardHolderNameError ? strings.CARD_HOLDER_NAME_ERROR : null,
 			);
 		}
-	}, [cardHolderName?.length, forceValidate, paymentGateway]);
+	}, [
+		cardHolderName?.length,
+		forceValidate,
+		isReserveNowPayLaterSelected,
+		paymentGateway,
+	]);
 
 	const trackEncryptedFieldState = ({
 		errors,
@@ -194,6 +205,9 @@ const AdyenPaymentFields = ({
 				paymentType: 'CARD',
 				paymentGateway,
 				paymentGatewayType: PAYMENT_GATEWAY_TYPE.ADYEN,
+				selectedPaymentTime: isReserveNowPayLaterSelected
+					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			});
 			trackingRef.current = true;
 		}
@@ -211,7 +225,6 @@ const AdyenPaymentFields = ({
 			encryptedSecurityCode,
 		} = arg.data.paymentMethod;
 		const {
-			encryptedCardNumber: encryptedCardNumberError,
 			encryptedExpiryDate,
 			encryptedSecurityCode: encryptedSecurityCodeError,
 		} = arg.errors;
@@ -249,6 +262,9 @@ const AdyenPaymentFields = ({
 				paymentType: PAYMENT_METHOD.CARD,
 				paymentGateway,
 				paymentGatewayType: PAYMENT_GATEWAY_TYPE.ADYEN,
+				selectedPaymentTime: isReserveNowPayLaterSelected
+					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			});
 			encryptedExpiryDateTrackedRef.current = true;
 		}

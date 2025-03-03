@@ -18,6 +18,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
@@ -82,9 +83,10 @@ const Spacing = styled.div`
 	})}
 `;
 
-const StyledText = styled.div`
+const StyledText = styled.div<{ $useRnplColor?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-	color: ${colors.GREY['44']};
+	color: ${({ $useRnplColor }) =>
+		$useRnplColor ? 'rgba(2, 129, 156, 1)' : colors.GREY['44']};
 `;
 
 const BillableCurrency = styled.div`
@@ -146,6 +148,7 @@ export const Summary = ({
 	id,
 	shouldTrackHomeCurrencyExperiment,
 	variant,
+	isReserveNowPayLaterSelected,
 }: {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -171,6 +174,7 @@ export const Summary = ({
 	id: string;
 	shouldTrackHomeCurrencyExperiment?: boolean;
 	variant?: SummaryVariant;
+	isReserveNowPayLaterSelected?: boolean;
 }) => {
 	const { lang, isDeactivated, hasValidSelections, pricing, booking } =
 		useSummaryCheckoutContext({
@@ -194,6 +198,7 @@ export const Summary = ({
 		currency,
 		breakup,
 	} = useBreakupContext({ id });
+	const { pricePayableToday: rnplPricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
@@ -320,7 +325,15 @@ export const Summary = ({
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>
 			<Conditional if={!hidePricingBlock}>
-				<Spacing>
+				<Spacing
+					className={
+						isReserveNowPayLaterSelected
+							? css({
+									paddingBottom: 'space.16',
+							  })
+							: ''
+					}
+				>
 					<FlexLayout
 						data-qa-marker={
 							QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD
@@ -368,6 +381,24 @@ export const Summary = ({
 						</BillableAmount>
 					</Conditional>
 				</Spacing>
+				<Conditional if={isReserveNowPayLaterSelected}>
+					<div
+						className={css({
+							borderTop: '1px dashed rgba(226, 226, 226, 1)',
+							padding: 'space.16',
+							paddingBottom: 0,
+						})}
+					>
+						<FlexLayout>
+							<StyledText $useRnplColor>
+								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+							</StyledText>
+							<StyledText $useRnplColor>
+								{rnplPricePayableToday}
+							</StyledText>
+						</FlexLayout>
+					</div>
+				</Conditional>
 				<RenderOneOf
 					positionalConditions={[
 						isLivePricingEnabled,
@@ -426,7 +457,14 @@ export const Summary = ({
 				<CheckoutBookButton
 					lang={lang}
 					onBookNowClick={onBookNowClick}
-					bookButtonText={bookButtonText}
+					bookButtonText={
+						isReserveNowPayLaterSelected
+							? strings.formatString(
+									strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_AT,
+									rnplPricePayableToday,
+							  )
+							: bookButtonText
+					}
 					showLock={!isOnSelectPage}
 					paymentMethod={paymentMethod}
 					deactivated={isDeactivated() || !hasValidSelections()}
