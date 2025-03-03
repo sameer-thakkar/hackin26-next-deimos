@@ -10,7 +10,7 @@ import { DatePickerHeader } from 'Components/common/DvtPicker/DatePickerHeader';
 import { VariantCards } from 'Components/common/hopOnHopOff/variantCards';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
-import { hasSingleTimeSlot } from 'Utils/bookingFlowUtils';
+import { hasSingleTimeSlot, isSingleDateProduct } from 'Utils/bookingFlowUtils';
 import { isSingleVariantProduct } from 'Utils/productUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 
@@ -63,6 +63,7 @@ export const SelectionSection = ({
 		onVariantSelect();
 		setDisableScrollToTourSelection(false);
 	};
+	const isSingleDateTour = isSingleDateProduct(pricing?.inventoryMap);
 
 	return (
 		<Box
@@ -94,6 +95,7 @@ export const SelectionSection = ({
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
+					shouldShowMoreDates={!isSingleDateTour}
 				/>
 			</Box>
 

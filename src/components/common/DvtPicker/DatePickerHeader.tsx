@@ -2,8 +2,9 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
-import { Box } from '@headout/eevee';
+import { Box, Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import CalendarIcon from '@headout/onix/web/ui/stroke/Calendar';
 import { css } from '@headout/pixie/css';
 
 import {
@@ -11,8 +12,6 @@ import {
 	HeaderDateItem,
 	HeaderMonthItem,
 } from 'Components/common/DvtPicker/styles';
-
-import { CalendarIcon } from 'Assets/svg/bookingPage';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -48,6 +47,7 @@ interface IDatePickerHeader {
 	showHopOnHopOffRevampExperiment?: boolean;
 	numberOfDaysToShow?: number;
 	isNewSelectPage?: boolean;
+	shouldShowMoreDates?: boolean;
 }
 
 export const DatePickerHeader: React.FC<IDatePickerHeader> = (
@@ -65,6 +65,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		showHopOnHopOffRevampExperiment,
 		numberOfDaysToShow = 5,
 		isNewSelectPage,
+		shouldShowMoreDates = true,
 	} = props;
 
 	const { id } = useProductId({ tourGroupId, isCrossSell });
@@ -349,16 +350,22 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 			id='date-picker-header'
 		>
 			{headerElements}
-			<div className='more-dates notranslate' onClick={onMoreDatesClick}>
-				<CalendarIcon
-					color={
-						showHopOnHopOffRevampExperiment
-							? COLORS.GRAY.G2
-							: undefined
-					}
-				/>
-				{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
-			</div>
+			<Conditional if={shouldShowMoreDates}>
+				<div
+					className='more-dates notranslate'
+					onClick={onMoreDatesClick}
+				>
+					<Icon
+						svg={CalendarIcon}
+						color={
+							showHopOnHopOffRevampExperiment
+								? COLORS.GRAY.G2
+								: undefined
+						}
+					/>
+					{strings.HORIZONTAL_DATE_LIST.MORE_DATES}
+				</div>
+			</Conditional>
 			<span id='selected-underline' ref={underlineRef}></span>
 		</Header>
 	);
