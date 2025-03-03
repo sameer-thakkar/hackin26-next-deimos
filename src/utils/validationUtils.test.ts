@@ -5,7 +5,7 @@ import { validateUniqueFullName } from './validationUtils';
 
 describe('validationUtils', () => {
 	it('util >> validateUniqueFullName', () => {
-		const bookingState = initialStateForSelectMultiDate.bookings[9379];
+		const bookingState: any = initialStateForSelectMultiDate.bookings[9379];
 		bookingState.userFields[0][0].value = 'Manas Kumar';
 
 		bookingState.userFields.push([

@@ -5,7 +5,7 @@ import { validateUserFieldsInBookingData } from './bookingValidationUtils';
 
 describe('Utils > bookingValidationUtils', () => {
 	it('validateUserFieldsInBookingData - Normal Tours', () => {
-		const bookingState = initialStateForSelectMultiDate.bookings[9379];
+		const bookingState: any = initialStateForSelectMultiDate.bookings[9379];
 		bookingState.userFields[0][0].value = '';
 		bookingState.userFields[0][1].value = '';
 		bookingState.userFields[0][2].value = '';

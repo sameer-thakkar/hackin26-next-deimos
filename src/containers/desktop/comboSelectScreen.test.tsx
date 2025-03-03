@@ -18,7 +18,7 @@ describe('select screen >> Combos', () => {
 			},
 		});
 
-		renderWithEnv(<ComboSelectPage startingStep={1} />, {
+		renderWithEnv(<ComboSelectPage />, {
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',
 				query: {

@@ -10,7 +10,8 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import { isServer } from 'Utils/envUtils';
-import { UNKNOWN } from 'Utils/resolveResponse';
+
+import { strings } from 'Constants/strings';
 
 import LSpan from './localizedTags/localizedSpan';
 
@@ -255,7 +256,8 @@ const showNetworkError = (err: any) => {
 	sendAnalyticsEvent(err);
 	if (err?.status && (err.localisedMessage || err.message))
 		show(err.localisedMessage || err.message, 'error');
-	if (!(err.message || err.localisedMessage)) show(UNKNOWN, 'error');
+	if (!(err.message || err.localisedMessage))
+		show(strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'], 'error');
 };
 
 const showConfirmation = (msg: any, timeout: any, topPosition?: string) => {

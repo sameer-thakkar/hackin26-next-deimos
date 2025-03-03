@@ -2,8 +2,6 @@ import { strings } from 'Constants/strings';
 
 import { isOnDemandEnv } from './envUtils';
 
-export const UNKNOWN = strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'];
-
 const REQUEST_TIMED_OUT = strings.REQUEST_TIMEOUT_TRY_AGAIN;
 
 const makeError = ({
@@ -21,7 +19,8 @@ const makeError = ({
 	(error as any).url = response.url;
 	(error as any).status = response.status;
 	(error as any).code = code || `STATUS-${response.status}`;
-	error.message = message || UNKNOWN;
+	error.message =
+		message || strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'];
 	(error as any).localisedMessage = localisedMessage;
 	(error as any).title = title;
 	return error;
@@ -51,8 +50,16 @@ const resolveResponse = (response: any) => {
 		return response
 			.json()
 			.catch(() =>
-				// @ts-expect-error TS(2345): Argument of type '{ response: any; message: string... Remove this comment to see the full error message
-				Promise.reject(makeError({ response, message: UNKNOWN })),
+				Promise.reject(
+					// @ts-expect-error TS(2345): Argument of type '{ response: any; message: string... Remove this comment to see the full error message
+					makeError({
+						response,
+						message:
+							strings.PAYMENT_FAILURE_ERROR_MESSAGES?.[
+								'PAY-0700'
+							],
+					}),
+				),
 			)
 			.then((errJson: any) => {
 				const { error } = errJson;
@@ -60,7 +67,7 @@ const resolveResponse = (response: any) => {
 			});
 	}
 
-	let message: string = UNKNOWN;
+	let message: string = strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'];
 	response
 		.json()
 		.then((json: any) => {
@@ -71,7 +78,7 @@ const resolveResponse = (response: any) => {
 			}
 		})
 		.catch(() => {
-			message = UNKNOWN;
+			message = strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'];
 		});
 	// @ts-expect-error TS(2345): Argument of type '{ response: any; message: string... Remove this comment to see the full error message
 	return Promise.reject(makeError({ response, message: message }));

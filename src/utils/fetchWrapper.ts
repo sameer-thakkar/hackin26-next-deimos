@@ -16,7 +16,6 @@ const FETCH_PARAMS = {
 };
 
 const HSID_HEADER = 'X-H-SID';
-const TRACE_TOKEN_HEADER = 'x-client-trace-id';
 
 const TRAILING_SLASH_SOURCES = [
 	'api.headout.com',
