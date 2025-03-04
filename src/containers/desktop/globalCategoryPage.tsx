@@ -141,7 +141,7 @@ const CategoryPageWrapper = styled.div`
 		margin: ${({
 			// @ts-expect-error TS(2339): Property 'isTourListPage' does not exist on type '... Remove this comment to see the full error message
 			isTourListPage,
-		}) => (isTourListPage ? '0 0 2rem' : '3.625rem 0 2rem')};
+		}) => (isTourListPage ? '0 0 2rem' : '3.625rem 0 1.5rem')};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
 	}
 
