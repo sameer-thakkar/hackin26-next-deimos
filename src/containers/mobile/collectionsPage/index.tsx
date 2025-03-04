@@ -15,6 +15,7 @@ import {
 	MobileBlogsContainer,
 	SectionHeading as BlogsSectionHeading,
 } from 'Components/common/blogsSection/styles';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -597,12 +598,13 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
+	const shouldResolveHeaderVariant = shouldResolveCollectionHeaderExperiment({
+		isUser,
+		collectionType,
+	});
 	const headerVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: shouldResolveCollectionHeaderExperiment({
-			isUser,
-			collectionType,
-		}),
+		shouldResolveVariant: shouldResolveHeaderVariant,
 	});
 
 	const isRevampedHeader = showRevampedCollectionHeaderVariant({
@@ -897,6 +899,11 @@ const CollectionsPage = ({
 	const styles = collectionsPageRecipe({
 		showFloatingActionButton,
 	});
+
+	const showBrandLoader =
+		shouldResolveHeaderVariant && headerVariant === null;
+
+	if (showBrandLoader) return <BrandLoader isLoading />;
 
 	return (
 		<CollectionWrapper>

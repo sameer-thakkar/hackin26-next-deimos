@@ -223,13 +223,16 @@ const CollectionsPage = ({
 		content?.data ?? {};
 
 	const isUser = useSelector(state => !isBot(state));
+	const shouldResolveHeaderVariant = shouldResolveCollectionHeaderExperiment({
+		isUser,
+		collectionType,
+	});
+
 	const headerVariant = useABTesting({
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: shouldResolveCollectionHeaderExperiment({
-			isUser,
-			collectionType,
-		}),
+		shouldResolveVariant: shouldResolveHeaderVariant,
 	});
+
 	const isRevampedHeader = showRevampedCollectionHeaderVariant({
 		isUser,
 		collectionType,
@@ -432,7 +435,11 @@ const CollectionsPage = ({
 		isMobile: false,
 	});
 
-	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
+	const showBrandLoader =
+		shouldResolveHeaderVariant && headerVariant === null;
+
+	if ((isDistributionPartner && isFetching) || showBrandLoader)
+		return <BrandLoader isLoading />;
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
