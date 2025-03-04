@@ -396,6 +396,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				identifyGuestUser(booking);
 			}
 
+			if (this.state.isReserveNowPayLaterSelected) {
+				trackEvent({
+					eventName: 'Checkout Page Drawer Opened',
+					'Drawer Type': 'RNPL Unavailable - live pricing',
+				});
+
+				return this.setState({
+					isReserveNowPayLaterFailureModalOpen: true,
+				});
+			}
+
 			return this.initiateBooking(applePaySession);
 		}
 	};
