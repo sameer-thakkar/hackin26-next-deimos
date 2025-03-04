@@ -8,12 +8,21 @@ import Dropdown from '@headout/aer/src/atoms/Dropdown';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import { Icon } from '@headout/eevee';
+import Affirm from '@headout/onix/web/ui/payment/Affirm';
+import ApplePay from '@headout/onix/web/ui/payment/ApplePay';
+import GPay from '@headout/onix/web/ui/payment/GPay';
+import IDeal from '@headout/onix/web/ui/payment/IDeal';
+import CreditCard from '@headout/onix/web/ui/stroke/CreditCard';
 
 import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
 
 import Conditional from 'Components/common/conditional';
 import SelectionDropdown from 'Components/common/selectionDropdown';
 import MobileMultiPaymentMethodSelection from 'Components/mobile/multiPaymentMethodSelection';
+
+import { FPXSvg } from 'Assets/svg/payment/FPX';
+import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
 
 import {
 	trackCheckoutDropdownClicked,
@@ -26,9 +35,9 @@ import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
 	getPaymentMethodInfo,
-	getPaymentOptions,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { formatErrorMessage } from 'Utils/validationUtils';
 
 import {
@@ -37,7 +46,7 @@ import {
 	SELECTED_PAYMENT_TIME_OPTIONS,
 	TRIGGERED_BY,
 } from 'Constants/analytics';
-import type { TPaymentMethod, TPaymentMethodIcon } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_METHOD,
@@ -65,8 +74,6 @@ const StyledPaymentMethodCard = styled.div<{
 	text-align: left;
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 	svg {
-		height: 24px;
-		max-height: 1.5625rem;
 		align-self: center;
 		display: inline;
 	}
@@ -80,6 +87,10 @@ const StyledPaymentMethodCard = styled.div<{
 		.radio-button {
 			margin-right: 1.25rem;
 			margin-top: 2px;
+			svg {
+				height: 24px;
+				max-height: 1.5625rem;
+			}
 		}
 		.text-content {
 			flex-grow: 1;
@@ -215,6 +226,42 @@ type Props = {
 	checkoutAmount?: number;
 	isReserveNowPayLaterSelected?: boolean;
 };
+
+const PAYMENT_METHOD_ICONS = {
+	[PAYMENT_METHOD.CARD]: <Icon svg={CreditCard} height={24} />,
+	[PAYMENT_METHOD.APPLE_PAY]: <Icon svg={ApplePay} height={20} />,
+	[PAYMENT_METHOD.GOOGLE_PAY]: <Icon svg={GPay} height={24} />,
+	[PAYMENT_METHOD.PAYPAL]: <Icon svg={PayPalSvg} height={24} />,
+	[PAYMENT_METHOD.IDEAL]: <Icon svg={IDeal} width={24} />,
+	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: <Icon svg={FPXSvg} height={24} />,
+	[PAYMENT_METHOD.AFFIRM]: <Icon svg={Affirm} width={20} />,
+};
+
+type TPaymentMethodIcon =
+	(typeof PAYMENT_METHOD_ICONS)[keyof typeof PAYMENT_METHOD_ICONS];
+
+const getPaymentOptions = (supportedPaymentMethods: any) =>
+	supportedPaymentMethods?.map(
+		({
+			paymentMethod,
+			displayName,
+			subtext,
+		}: {
+			paymentMethod: TPaymentMethod;
+			displayName: string;
+			subtext: string;
+		}) => ({
+			value: paymentMethod,
+			label:
+				strings.PAYMENT_METHOD[paymentMethod] ||
+				displayName ||
+				capitalizeFirstLetter(
+					String(paymentMethod).split('_').join(' '),
+				),
+			Icon: PAYMENT_METHOD_ICONS[paymentMethod],
+			subtext,
+		}),
+	);
 
 const MultiPaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -613,7 +660,7 @@ const MultiPaymentMethodSelection = ({
 													supportedPaymentMethods,
 													paymentMethod,
 												)}
-												<Icon className='icon' />
+												{Icon}
 											</Text>
 											<Conditional if={subtext}>
 												<Text

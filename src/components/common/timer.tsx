@@ -4,10 +4,11 @@ import React, { useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import Hourglass from '@headout/onix/web/ui/stroke/Hourglass';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-
-import { TimerSmall } from 'Assets/svg/checkout/timer';
 
 import { calculateTimeLeft, getHumanReadableDuration } from 'Utils/dateUtils';
 import { requestInterval } from 'Utils/gen';
@@ -113,23 +114,31 @@ const Timer = ({
 	}, [timeLeft]);
 
 	return (
-		<Conditional if={expiryTime && text && timeLeft > 0}>
-			<TimerWrapper
-				experimentalTimer={experimentalTimer}
-				isDesktop={isDesktop}
-				isModal={isModal}
-			>
-				<Conditional if={!experimentalTimer}>
-					<TimerSmall />
-				</Conditional>
-				<TextWrapper isDesktop={isDesktop} isModal={isModal}>
-					{text}
-				</TextWrapper>
-				<TimeWrapper isDesktop={isDesktop} isModal={isModal}>
-					{getHumanReadableDuration(timeLeft)}
-				</TimeWrapper>
-			</TimerWrapper>
-		</Conditional>
+		// <Conditional if={expiryTime && text && timeLeft > 0}>
+		<TimerWrapper
+			experimentalTimer={experimentalTimer}
+			isDesktop={isDesktop}
+			isModal={isModal}
+		>
+			<Conditional if={!experimentalTimer}>
+				<Icon
+					svg={Hourglass}
+					aria-label='hour glass icon'
+					height={16}
+					width={16}
+					className={css({
+						color: 'core.peachyorange.800',
+					})}
+				/>
+			</Conditional>
+			<TextWrapper isDesktop={isDesktop} isModal={isModal}>
+				{text}
+			</TextWrapper>
+			<TimeWrapper isDesktop={isDesktop} isModal={isModal}>
+				{getHumanReadableDuration(timeLeft)}
+			</TimeWrapper>
+		</TimerWrapper>
+		// </Conditional>
 	);
 };
 

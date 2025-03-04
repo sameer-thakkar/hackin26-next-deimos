@@ -8,7 +8,9 @@ import styled, { keyframes } from 'styled-components';
 import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 
 import VariantCardList from 'Containers/common/variantCardList';
 
@@ -21,7 +23,6 @@ import { notify } from 'Components/common/notify';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
-import { Info } from 'Assets/commonSvgs';
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
@@ -845,7 +846,7 @@ class SelectScreen extends React.Component<
 				addMargin={addMargin}
 				data-qa-marker='select-page-date-changed-banner'
 			>
-				<Info />
+				<Icon svg={InfoCircle} width={20} height={20} />
 				<p>
 					{strings.VP_DATE_CHANGED} <br />
 					<b>

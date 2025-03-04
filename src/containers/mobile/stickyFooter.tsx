@@ -6,11 +6,16 @@ import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import CompassFilled from '@headout/onix/web/ui/fill/CompassFilled';
+import GridFilled from '@headout/onix/web/ui/fill/GridFilled';
+import UserFilled from '@headout/onix/web/ui/fill/UserFilled';
+import Compass from '@headout/onix/web/ui/stroke/Compass';
+import Grid from '@headout/onix/web/ui/stroke/Grid';
+import User from '@headout/onix/web/ui/stroke/User';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { AccountSvg, CollectionsGridSvg, ExploreSvg } from 'Assets/svg/footer';
 
 import { hideMobileStickyFooter } from 'Utils/bookingFlowUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
@@ -50,6 +55,10 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 		justify-content: center;
 		text-align: center;
 		width: 33%;
+
+		&:active {
+			color: ${colors.GREY_DS.G3};
+		}
 	}
 
 	&.lower-zindex {
@@ -110,37 +119,6 @@ const StickyFooterWrapper = styled.div<{ isUserLoggedIn?: boolean }>`
 	.active-tab {
 		.text {
 			color: ${colors.GREY['22']};
-		}
-
-		&.feed-tab {
-			svg {
-				fill: ${colors.GREY['22']};
-			}
-			.compass {
-				stroke: ${colors.WHITE};
-				fill: ${colors.WHITE};
-			}
-		}
-
-		&.categories-tab {
-			svg {
-				path {
-					fill: ${colors.GREY['22']};
-					stroke: ${colors.GREY['22']};
-				}
-			}
-		}
-
-		&.account-tab {
-			${({ isUserLoggedIn }) =>
-				!isUserLoggedIn &&
-				`svg {
-				fill: ${colors.GREY['22']};
-				path {
-					fill: ${colors.GREY['22']};
-					stroke: ${colors.GREY['22']};
-				}
-			}`};
 		}
 	}
 `;
@@ -284,6 +262,12 @@ class StickyFooterElements extends React.Component<
 			user,
 		} = this.props;
 		const isUserLoggedIn = Boolean(user);
+		const { pathname } = location;
+		const activeTab = pathname.includes('/categories')
+			? 'categories-tab'
+			: pathname.includes('/profile')
+			? 'account-tab'
+			: 'feed-tab';
 
 		return (
 			<Conditional
@@ -304,7 +288,14 @@ class StickyFooterElements extends React.Component<
 					>
 						<>
 							<div className='icon'>
-								<ExploreSvg />
+								<Icon
+									svg={
+										activeTab === 'feed-tab'
+											? CompassFilled
+											: Compass
+									}
+									width={20}
+								/>
 							</div>
 							<div className='footer-element-text'>
 								<LSpan className={'text'}>
@@ -321,7 +312,14 @@ class StickyFooterElements extends React.Component<
 						}}
 					>
 						<div className='icon'>
-							<CollectionsGridSvg />
+							<Icon
+								svg={
+									activeTab === 'categories-tab'
+										? GridFilled
+										: Grid
+								}
+								width={20}
+							/>
 						</div>
 						<div className='footer-element-text'>
 							<LSpan className={'text'}>
@@ -340,7 +338,14 @@ class StickyFooterElements extends React.Component<
 								<>{this.getUserImage()}</>
 							) : (
 								<div className='icon'>
-									<AccountSvg />
+									<Icon
+										svg={
+											activeTab === 'account-tab'
+												? UserFilled
+												: User
+										}
+										width={20}
+									/>
 								</div>
 							)}
 							<div className='footer-element-text'>

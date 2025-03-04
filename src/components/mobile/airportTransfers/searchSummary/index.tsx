@@ -7,16 +7,14 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Edit from '@headout/onix/web/ui/stroke/Edit';
 
-import {
-	ClockSVGMobile,
-	PAXIcon,
-	PurpleEditPenSVG,
-	TransferIcon,
-} from 'Assets/svg/airportTransfers/search';
+import { PAXIcon, TransferIcon } from 'Assets/svg/airportTransfers/search';
 import { LocationPinIcon } from 'Assets/svg/bookingPage';
-import { CalendarIconMin } from 'Assets/svg/checkout';
 
 import { getMobileOrdinatedDate } from 'Utils/airportTransfers';
 
@@ -92,15 +90,15 @@ export const SearchSummary = () => {
 				onClick={handleEditClick}
 				data-qa-marker='edit-search-button'
 			>
-				<PurpleEditPenSVG />
+				<Icon svg={Edit} />
 				Edit
 			</button>
 
-			<CalendarIconMin />
+			<Icon svg={Calendar} />
 
 			<div>{getMobileOrdinatedDate(pickupDate)}</div>
 
-			<ClockSVGMobile />
+			<Icon svg={Clock} />
 
 			<div>
 				{dayjs(pickupTime, TIME_FORMAT).format(TIME_FORMAT_DISPLAY)}

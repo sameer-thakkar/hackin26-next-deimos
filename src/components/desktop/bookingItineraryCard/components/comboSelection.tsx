@@ -3,12 +3,13 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
-
-import { CalendarG3, CalendarGreyShade } from 'Assets/svg/checkout/Calendar';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -269,7 +270,25 @@ const TourSelectionDetail = ({
 				<Conditional if={tourSelectionDate}>
 					<TourSelection>
 						<TourDate>
-							{isMobile ? <CalendarG3 /> : <CalendarGreyShade />}
+							{isMobile ? (
+								<Icon
+									svg={Calendar}
+									height={15}
+									width={15}
+									className={css({
+										color: 'semantic.icon.grey.2',
+									})}
+								/>
+							) : (
+								<Icon
+									svg={Calendar}
+									height={18}
+									width={18}
+									className={css({
+										color: 'semantic.icon.grey.2',
+									})}
+								/>
+							)}
 							<TourSelectionDate $isMobile={isMobile}>
 								{tourSelectionDate}
 							</TourSelectionDate>

@@ -258,30 +258,6 @@ export const TriangleIndicatorLeft = ({
 	</svg>
 );
 
-export const PurpleEditPenSVG = () => (
-	<svg
-		xmlns='http://www.w3.org/2000/svg'
-		width='12'
-		height='12'
-		viewBox='0 0 12 12'
-		fill='none'
-	>
-		<g clipPath='url(#clip0_2045_13682)'>
-			<path
-				d='M8.5 1.49991C8.63132 1.36859 8.78722 1.26441 8.9588 1.19334C9.13038 1.12227 9.31428 1.08569 9.5 1.08569C9.68572 1.08569 9.86962 1.12227 10.0412 1.19334C10.2128 1.26441 10.3687 1.36859 10.5 1.49991C10.6313 1.63123 10.7355 1.78713 10.8066 1.95871C10.8776 2.13029 10.9142 2.31419 10.9142 2.49991C10.9142 2.68562 10.8776 2.86952 10.8066 3.0411C10.7355 3.21268 10.6313 3.36859 10.5 3.49991L3.75 10.2499L1 10.9999L1.75 8.24991L8.5 1.49991Z'
-				stroke='#8000FF'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath id='clip0_2045_13682'>
-				<rect width='12' height='12' fill='white' />
-			</clipPath>
-		</defs>
-	</svg>
-);
-
 export const TransferIcon = () => (
 	<svg
 		width='16'
@@ -314,37 +290,6 @@ export const TransferIcon = () => (
 			strokeLinecap='round'
 			strokeLinejoin='round'
 		/>
-	</svg>
-);
-
-export const ClockSVGMobile = (props: SVGProps<SVGSVGElement>) => (
-	<svg
-		width='16'
-		height='16'
-		viewBox='0 0 16 16'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-		className={props.className}
-	>
-		<g clipPath='url(#clip0_2045_13675)'>
-			<path
-				d='M8.00065 14.6666C11.6825 14.6666 14.6673 11.6818 14.6673 7.99992C14.6673 4.31802 11.6825 1.33325 8.00065 1.33325C4.31875 1.33325 1.33398 4.31802 1.33398 7.99992C1.33398 11.6818 4.31875 14.6666 8.00065 14.6666Z'
-				stroke='#666666'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-			<path
-				d='M7.5 4V8L11.5 10'
-				stroke='#666666'
-				strokeLinecap='round'
-				strokeLinejoin='round'
-			/>
-		</g>
-		<defs>
-			<clipPath id='clip0_2045_13675'>
-				<rect width='16' height='16' fill='white' />
-			</clipPath>
-		</defs>
 	</svg>
 );
 

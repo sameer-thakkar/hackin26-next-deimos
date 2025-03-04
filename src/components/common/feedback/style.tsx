@@ -175,14 +175,14 @@ export const alertBorder = pixiecss({
 	borderColor: 'core.warningred.600',
 });
 export const fullNameErroStyle = pixiecss({
-	marginTop: 12,
+	marginTop: 'space.12',
 	display: 'flex',
 	flexDirection: 'row',
 });
 export const imageCountError = pixiecss({
 	textStyle: 'Semantics/Para/Small',
 	color: 'core.warningred.600',
-	marginTop: 8,
+	marginTop: 'space.8',
 });
 export const imageErrorText = pixiecss({
 	marginTop: 8,
@@ -202,7 +202,6 @@ export const previewImageContainer = pixiecss({
 	width: 96,
 	position: 'relative',
 	borderRadius: 6,
-	paddingLeft: 10,
 	zIndex: 1000,
 });
 export const previewImage = pixiecss({
@@ -223,18 +222,19 @@ export const imagePlaceholderContainer = pixiecss({
 });
 
 export const inputNameContainermobile = pixiecss({
-	marginTop: 24,
+	marginTop: 'space.24',
 	width: '100%',
 });
 export const inputNameContainerDesktop = pixiecss({
-	marginTop: 24,
+	marginTop: 'space.24',
 	width: 495,
 });
 export const warningImagePadding = pixiecss({
-	paddingRight: 2,
+	paddingTop: 'space.2',
+	paddingRight: 'space.2',
 });
 export const marginTopFeedbackTitle = pixiecss({
-	marginTop: 24,
+	marginTop: 'space.24',
 });
 export const feedbackInfoContainer = pixiecss({
 	display: 'flex',
@@ -244,14 +244,14 @@ export const feedbackInfoContainer = pixiecss({
 export const feedbackErrorContainer = pixiecss({
 	display: 'flex',
 	flexDirection: 'row',
-	paddingTop: 8,
+	paddingTop: 'space.8',
 });
 export const feedbackPaddingHorizontal = pixiecss({
-	paddingLeft: 8,
-	paddingRight: 8,
+	paddingLeft: 'space.8',
+	paddingRight: 'space.8',
 });
 export const feedbackTickStyle = pixiecss({
-	marginTop: 10,
+	marginTop: 'space.10',
 });
 export const imageErrorContainer = pixiecss({
 	display: 'flex',
@@ -261,7 +261,7 @@ export const marginTopBookingTextWeb = pixiecss({
 	marginTop: 0,
 });
 export const marginTopBookingTextMobile = pixiecss({
-	marginTop: 12,
+	marginTop: 'space.12',
 });
 
 export const imageUploadBorderContainer = pixiecss({
@@ -273,17 +273,9 @@ export const imageUploadBorderContainer = pixiecss({
 });
 
 export const placeHolderImageMargin = pixiecss({
-	marginLeft: 10,
+	marginLeft: 'space.10',
 });
 
-export const uploadImageMobile = pixiecss({
-	height: '16px',
-	width: '22px',
-});
-export const uploadImageDesktop = pixiecss({
-	height: '24px',
-	width: '24px',
-});
 export const innerContainerEmpty = pixiecss({
 	display: 'flex',
 	flexDirection: 'row',

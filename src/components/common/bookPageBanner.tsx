@@ -5,10 +5,10 @@ import ReactMarkdown from 'react-markdown';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { Info } from 'Assets/commonSvgs';
 
 import { checkIfArabianGrandPrixProduct } from 'Utils/bookingFlowUtils';
 
@@ -225,7 +225,8 @@ const BookPageBanner = ({
 			<div className='markdown-container'>
 				{showHeading && !isArabianGrandPrixProduct && (
 					<LSpan className='banner-heading'>
-						<Info /> {strings.IMPORTANT_INFORMATION}
+						<Icon svg={InfoCircle} width={20} height={20} />{' '}
+						{strings.IMPORTANT_INFORMATION}
 					</LSpan>
 				)}
 				<div className='markdown-wrapper'>

@@ -2,16 +2,15 @@ import React, { useCallback, useMemo, useState } from 'react';
 import Image from 'next/image';
 import { useRouter } from 'next/router';
 
-import { Button } from '@headout/eevee';
-import { cx } from '@headout/pixie/css';
+import { Button, Icon } from '@headout/eevee';
+import CheckmarkInsideCircleFilled from '@headout/onix/web/ui/checkmark/CheckmarkInsideCircleFilled';
+import CloudUpload from '@headout/onix/web/ui/stroke/CloudUpload';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
+import { css, cx } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
 
 import { notify } from 'Components/common/notify';
-
-import FeedbackTick from 'Assets/svg/feedback/feedbackTick';
-import UploadImage from 'Assets/svg/feedback/uploadImage';
-import WarningRed from 'Assets/svg/feedback/warningRed';
 
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import fetchWrapper from 'Utils/fetchWrapper';
@@ -69,8 +68,6 @@ import {
 	required,
 	submitEnabled,
 	textHeading,
-	uploadImageDesktop,
-	uploadImageMobile,
 	warningImagePadding,
 	yourFeedbackText,
 	yourFeedbackTextMobile,
@@ -324,7 +321,7 @@ const FeedbackForm = () => {
 					{formError.fullName ? (
 						<LP className={cx(required, fullNameErroStyle)}>
 							<div className={warningImagePadding}>
-								<WarningRed />
+								<Icon svg={InfoCircle} width={16} />
 							</div>
 							{strings.FEEDBACK.PLEASE_ENTER_NAME}
 						</LP>
@@ -395,7 +392,7 @@ const FeedbackForm = () => {
 				{formError.bookingId && formError.email ? (
 					<LP className={cx(required, fullNameErroStyle)}>
 						<div className={warningImagePadding}>
-							<WarningRed />
+							<Icon svg={InfoCircle} width={16} />
 						</div>
 						{strings.FEEDBACK.EMAIL_BOOKING_ERROR}
 					</LP>
@@ -424,7 +421,7 @@ const FeedbackForm = () => {
 					{formError.feedback ? (
 						<LP className={cx(required, feedbackErrorContainer)}>
 							<div className={warningImagePadding}>
-								<WarningRed />
+								<Icon svg={InfoCircle} width={16} />
 							</div>
 							{strings.FEEDBACK.PLEASE_ENTER_FEEDBACK}
 							<span className={feedbackPaddingHorizontal}>|</span>
@@ -437,7 +434,13 @@ const FeedbackForm = () => {
 					)}
 					{feedBackData.feedback.length >= 30 ? (
 						<div className={feedbackTickStyle}>
-							<FeedbackTick />
+							<Icon
+								svg={CheckmarkInsideCircleFilled}
+								width={15}
+								className={css({
+									color: 'core.okaygreen.700',
+								})}
+							/>
 						</div>
 					) : null}
 					<LP
@@ -472,7 +475,13 @@ const FeedbackForm = () => {
 									)}
 								>
 									<div className={imagePlaceholderContainer}>
-										<UploadImage />
+										<Icon
+											svg={CloudUpload}
+											width={43}
+											className={css({
+												color: 'core.grey.600',
+											})}
+										/>
 										<LP className={imageUploadText}>
 											{
 												strings.FEEDBACK
@@ -507,27 +516,21 @@ const FeedbackForm = () => {
 										>
 											{/*  */}
 											{isMobile ? (
-												<div
-													className={
-														uploadImageMobile
-													}
-												>
-													<UploadImage
-														height={16}
-														width={22}
-													/>
-												</div>
+												<Icon
+													svg={CloudUpload}
+													height={16}
+													className={css({
+														color: 'core.grey.600',
+													})}
+												/>
 											) : (
-												<div
-													className={
-														uploadImageDesktop
-													}
-												>
-													<UploadImage
-														height={24}
-														width={24}
-													/>
-												</div>
+												<Icon
+													svg={CloudUpload}
+													height={24}
+													className={css({
+														color: 'core.grey.600',
+													})}
+												/>
 											)}
 
 											<input
@@ -554,7 +557,7 @@ const FeedbackForm = () => {
 						{formError.images ? (
 							<LP className={cx(required, imageErrorText)}>
 								<div className={warningImagePadding}>
-									<WarningRed />
+									<Icon svg={InfoCircle} width={16} />
 								</div>
 								{strings.FEEDBACK.FILE_SIZE_UPLOAD}
 							</LP>

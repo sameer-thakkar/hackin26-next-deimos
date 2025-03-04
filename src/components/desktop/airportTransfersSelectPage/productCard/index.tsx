@@ -1,11 +1,12 @@
 import Image from 'next/image';
 
+import { Icon } from '@headout/eevee';
+import Luggage from '@headout/onix/web/ui/stroke/Luggage';
+import Users from '@headout/onix/web/ui/stroke/Users';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Price from 'Components/common/price';
-
-import { LuggageIcon, PAXIcon } from 'Assets/svg/airportTransfers/productCard';
 
 import { usePushToCheckout } from 'Hooks/privateAirportTransfers/usePushToCheckout';
 import type { TAirportTransfersFetchQuotesResponse } from 'Utils/airportTransfers/types';
@@ -145,14 +146,14 @@ export const SelectPageProductCard = ({
 				})}
 			>
 				<div className={descriptorRowStyles}>
-					<PAXIcon className={descriptorIconStyles} />
+					<Icon svg={Users} className={descriptorIconStyles} />
 					<span className={descriptorTextStyles}>
 						{vehicle.paxCapacity.GENERAL}{' '}
 						{`guest${vehicle.paxCapacity.GENERAL > 1 ? 's' : ''}`}
 					</span>
 				</div>
 				<div className={descriptorRowStyles}>
-					<LuggageIcon className={descriptorIconStyles} />
+					<Icon svg={Luggage} className={descriptorIconStyles} />
 					<span className={descriptorTextStyles}>
 						{vehicle.luggageCapacity} medium sized luggage
 					</span>

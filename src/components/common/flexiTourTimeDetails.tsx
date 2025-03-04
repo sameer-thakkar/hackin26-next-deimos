@@ -3,11 +3,12 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Hourglass from '@headout/onix/web/ui/stroke/Hourglass';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { HourGlassSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
 
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getTour } from 'Utils/pricingUtils';
@@ -45,8 +46,6 @@ const TourInfo = styled.div`
 	align-items: center;
 
 	svg {
-		width: 0.75rem;
-		height: 0.75rem;
 		margin-right: 0.5rem;
 	}
 
@@ -84,7 +83,7 @@ const FlexiTourTimeDetails = ({ pricing, date, tourId }: Props) => {
 
 			<Conditional if={openCloseTime}>
 				<TourInfo>
-					<TimeIconSvg />
+					<Icon svg={Clock} width={14} />
 					<span className='tour-info-text'>{openCloseTime}</span>
 				</TourInfo>
 			</Conditional>
@@ -98,7 +97,7 @@ const FlexiTourTimeDetails = ({ pricing, date, tourId }: Props) => {
 				}
 			>
 				<TourInfo>
-					<HourGlassSvg />
+					<Icon svg={Hourglass} width={14} />
 					<span className='tour-info-text'>
 						{strings.formatString(strings.VPVD_FIXED, duration)}
 					</span>

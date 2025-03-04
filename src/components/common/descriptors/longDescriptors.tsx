@@ -4,6 +4,15 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
+import { Icon } from '@headout/eevee';
+import CheckmarkInsideCircleFilled from '@headout/onix/web/ui/checkmark/CheckmarkInsideCircleFilled';
+import AudioFilled from '@headout/onix/web/ui/fill/AudioFilled';
+import CarFilled from '@headout/onix/web/ui/fill/CarFilled';
+import ClockFilled from '@headout/onix/web/ui/fill/ClockFilled';
+import HotelFilled from '@headout/onix/web/ui/fill/HotelFilled';
+import MealFilled from '@headout/onix/web/ui/fill/MealFilled';
+import ShieldTickFilled from '@headout/onix/web/ui/fill/ShieldTickFilled';
+import SmartphoneFilled from '@headout/onix/web/ui/fill/SmartphoneFilled';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -34,17 +43,9 @@ import type {
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
-import AudioGuide from 'Assets/svg/descriptors/audioGuide';
-import Duration from 'Assets/svg/descriptors/duration';
 import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
-import FreeCancellationSvg from 'Assets/svg/descriptors/freeCancellation';
 import GuidedTour from 'Assets/svg/descriptors/guidedTour';
-import HotelPickup from 'Assets/svg/descriptors/hotelPickup';
-import InstantConfirmation from 'Assets/svg/descriptors/instantConfirmation';
-import MealsIncluded from 'Assets/svg/descriptors/mealsIncluded';
-import MobileTicket from 'Assets/svg/descriptors/mobileTicket';
 import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
-import Transfers from 'Assets/svg/descriptors/transfers';
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
@@ -192,7 +193,14 @@ const LongDescriptors = ({
 
 	const LONG_DESCRIPTORS_MAP: Record<string, TLongDescriptorData> = {
 		FLEXIBLE_CANCELLATION: {
-			icon: <FreeCancellationSvg />,
+			icon: (
+				<Icon
+					svg={ShieldTickFilled}
+					className={css({
+						color: 'core.okaygreen.700',
+					})}
+				/>
+			),
 			background: colors.FADED_GREEN,
 			label: strings.FLEXIBLE_CANCELLATION.TITLE,
 			subtext: (
@@ -229,7 +237,14 @@ const LongDescriptors = ({
 			),
 		},
 		FREE_CANCELLATION: {
-			icon: <FreeCancellationSvg />,
+			icon: (
+				<Icon
+					svg={ShieldTickFilled}
+					className={css({
+						color: 'core.okaygreen.700',
+					})}
+				/>
+			),
 			background: colors.FADED_GREEN,
 			label: strings.PPD_FREE_CANCEL,
 			subtext: strings.formatString(
@@ -254,13 +269,27 @@ const LongDescriptors = ({
 			),
 		},
 		FLEXIBLE_DURATION: {
-			icon: <Duration />,
+			icon: (
+				<Icon
+					svg={ClockFilled}
+					className={css({
+						color: 'core.peachyorange.700',
+					})}
+				/>
+			),
 			background: colors.FADED_PALE,
 			label: strings.PPD_FLEXIBLE_DURATION,
 			subtext: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
 		},
 		DURATION: {
-			icon: <Duration />,
+			icon: (
+				<Icon
+					svg={ClockFilled}
+					className={css({
+						color: 'core.peachyorange.700',
+					})}
+				/>
+			),
 			background: colors.FADED_PALE,
 			label: strings.DURATION,
 			boldSubtext: true,
@@ -283,34 +312,76 @@ const LongDescriptors = ({
 			action: showOperatingHours,
 		},
 		AUDIO_GUIDE: {
-			icon: <AudioGuide />,
+			icon: (
+				<Icon
+					svg={AudioFilled}
+					className={css({
+						color: '#009AB8',
+					})}
+				/>
+			),
 			background: colors.PALE_CYAN,
 			label: strings.PPD_AUDIO_GUIDE,
 			subtext: strings.PPD_AUDIO_GUIDE_SUBTEXT,
 		},
 		MEALS_INCLUDED: {
-			icon: <MealsIncluded />,
+			icon: (
+				<Icon
+					svg={MealFilled}
+					className={css({
+						color: 'core.joymustard.700',
+					})}
+				/>
+			),
 			background: colors.FADED_PALE,
 			label: strings.PPD_MEALS_INCLUDED,
 			subtext: strings.PPD_MEALS_INCLUDED_SUBTEXT,
 		},
 		INSTANT_CONFIRMATION: {
-			icon: <InstantConfirmation />,
+			icon: (
+				<Icon
+					svg={CheckmarkInsideCircleFilled}
+					className={css({
+						color: 'core.linkblue.700',
+					})}
+				/>
+			),
 			background: colors.PALE_BLUE,
 			label: strings.PPD_INSTANT_CONFIRMATION,
 		},
 		MOBILE_TICKET: {
-			icon: <MobileTicket />,
+			icon: (
+				<Icon
+					svg={SmartphoneFilled}
+					className={css({
+						color: 'core.purps.700',
+					})}
+				/>
+			),
 			background: colors.GREY.FLOATING,
 			label: strings.PPD_MOBILE_TICKET,
 		},
 		TRANSFERS: {
-			icon: <Transfers />,
+			icon: (
+				<Icon
+					svg={CarFilled}
+					className={css({
+						color: 'core.peachyorange.700',
+					})}
+				/>
+			),
 			background: colors.FADED_PALE,
 			label: strings.PPD_RETURN_TRANSFERS,
 		},
 		HOTEL_PICKUP: {
-			icon: <HotelPickup />,
+			icon: (
+				<Icon
+					svg={HotelFilled}
+					className={css({
+						color: 'core.joymustard.700',
+					})}
+				/>
+			),
 			background: colors.FADED_PALE,
 			label: strings.PPD_HOTEL_PICKUP,
 		},

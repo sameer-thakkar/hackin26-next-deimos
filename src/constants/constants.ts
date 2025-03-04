@@ -3,14 +3,6 @@
  */
 import type { TCityLastMonthBookingsData } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/types';
 
-import { ApplePaySvg } from 'Assets/svg/checkout/ApplePaySvg';
-import { GooglePaySvg } from 'Assets/svg/checkout/GooglePaySvg';
-import { AffirmSvg } from 'Assets/svg/payment/AffirmSvg';
-import { CardSvg } from 'Assets/svg/payment/CardSvg';
-import { FPXSvg } from 'Assets/svg/payment/FPX';
-import { IDealSvg } from 'Assets/svg/payment/IDealSvg';
-import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
-
 import { strings } from './strings';
 
 // @NOTE: IMPORTANT. If you are changing the versions.
@@ -763,18 +755,6 @@ export const ERROR_LOG_TAGS = {
 	GOOGLE_PAY_API_FAILED: 'GOOGLE_PAY_API_FAILED',
 	FINGERPRINT_ERROR: 'FINGERPRINT_ERROR',
 };
-
-export const PAYMENT_METHOD_ICONS = {
-	[PAYMENT_METHOD.CARD]: CardSvg,
-	[PAYMENT_METHOD.APPLE_PAY]: ApplePaySvg,
-	[PAYMENT_METHOD.GOOGLE_PAY]: GooglePaySvg,
-	[PAYMENT_METHOD.PAYPAL]: PayPalSvg,
-	[PAYMENT_METHOD.IDEAL]: IDealSvg,
-	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: FPXSvg,
-	[PAYMENT_METHOD.AFFIRM]: AffirmSvg,
-};
-export type TPaymentMethodIcon =
-	(typeof PAYMENT_METHOD_ICONS)[keyof typeof PAYMENT_METHOD_ICONS];
 
 export const TOP_CURRENCIES = ['EUR', 'USD', 'AED', 'SGD', 'INR', 'GBP'];
 

@@ -39,36 +39,6 @@ export const CalendarIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
 	);
 };
 
-export const TimeIconSvg = (props: React.SVGProps<SVGSVGElement>) => {
-	return (
-		<svg viewBox='0 0 24 24' {...props}>
-			<path
-				fillRule='nonzero'
-				d='M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm0 2c5.523 0 10 4.477 10 10s-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2zm-1.063 1.875l-.437 8.188.094.874 6.156 5.438.969-1-5.094-5.406-.438-8.094h-1.25z'
-			/>
-		</svg>
-	);
-};
-
-export const HourGlassSvg = (props: React.SVGProps<SVGSVGElement>) => (
-	<svg viewBox='0 0 10 11' {...props} fill={props?.fill || 'none'}>
-		<path
-			fillRule='evenodd'
-			clipRule='evenodd'
-			d='M1.12602 1C1.04375 1.31962 1 1.6547 1 2C1 4.20914 2.79086 6 5 6C7.20914 6 9 4.20914 9 2C9 1.6547 8.95625 1.31962 8.87398 1H7.82929C7.93985 1.31278 8 1.64936 8 2C8 3.65685 6.65685 5 5 5C3.34315 5 2 3.65685 2 2C2 1.64936 2.06015 1.31278 2.17071 1H1.12602Z'
-			fill={props?.fill || '#444444'}
-		/>
-		<path
-			fillRule='evenodd'
-			clipRule='evenodd'
-			d='M8.87398 10C8.95625 9.68038 9 9.3453 9 9C9 6.79086 7.20914 5 5 5C2.79086 5 1 6.79086 1 9C1 9.3453 1.04375 9.68038 1.12602 10L2.17071 10C2.06015 9.68722 2 9.35064 2 9C2 7.34315 3.34315 6 5 6C6.65685 6 8 7.34315 8 9C8 9.35064 7.93985 9.68722 7.82929 10L8.87398 10Z'
-			fill={props?.fill || '#444444'}
-		/>
-		<line y1='10.5' x2='10' y2='10.5' stroke={props?.fill || '#444444'} />
-		<line y1='0.5' x2='10' y2='0.5' stroke={props?.fill || '#444444'} />
-	</svg>
-);
-
 // @ts-expect-error TS(7031): Binding element 'disabled' implicitly has an 'any'... Remove this comment to see the full error message
 export const PlusIcon = ({ disabled }) => (
 	<svg

@@ -7,15 +7,16 @@ import dayjs from 'dayjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Edit from '@headout/onix/web/ui/stroke/Edit';
 
 import { notify } from 'Components/common/notify';
 
 import { CircleSVG } from 'Assets/svg/airportTransfers/checkoutPage';
 import { LocationIcon } from 'Assets/svg/airportTransfers/search';
 import { UserIcon } from 'Assets/svg/bookingPage';
-import { Calendar } from 'Assets/svg/checkout/Calendar';
-import { Edit } from 'Assets/svg/checkout/Edit';
 
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -127,7 +128,7 @@ export const AirportTransferSelectionInfo = () => {
 			/>
 
 			<InfoRow
-				icon={<Calendar aria-label='date and time' />}
+				icon={<Icon svg={Calendar} aria-label='date and time' />}
 				text={dateTimeString}
 				onEditClick={handleEdit}
 				type='date and time'
@@ -172,7 +173,7 @@ const InfoRow = ({
 				onClick={onEditClick}
 				data-qa-marker={`edit-button-${type}`}
 			>
-				<Edit aria-label={`edit ${type}`} />
+				<Icon svg={Edit} aria-label={`edit ${type}`} />
 			</EditLink>
 		</StyledRowContainer>
 	);

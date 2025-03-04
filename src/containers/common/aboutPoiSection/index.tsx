@@ -1,17 +1,19 @@
 import React, { useEffect, useRef, useState } from 'react';
 
+import { Icon } from '@headout/eevee';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Location from '@headout/onix/web/ui/stroke/Location';
+import TimeFast from '@headout/onix/web/ui/stroke/miscellaneous/TimeFast';
+import UnescoStatus from '@headout/onix/web/ui/stroke/miscellaneous/UnescoStatus';
+import Users from '@headout/onix/web/ui/stroke/Users';
+
 import Conditional from 'Components/common/conditional';
 
 import {
 	AlsoKnownAsIcon,
 	ArchitectureStyle,
-	CalendarYear,
 	FoundedByIcon,
-	LocationMarker,
 	UnderlineVector,
-	UnescoStatusIcon,
-	Users,
-	WaitTimeClock,
 } from 'Assets/svg/descriptors/quickInfo';
 
 import useOnScreen from 'Hooks/useOnScreen';
@@ -57,7 +59,7 @@ const AboutPoiSection = ({
 
 	const QUICK_INFO_LIST = [
 		{
-			icon: <LocationMarker />,
+			icon: <Icon svg={Location} />,
 			heading: strings.ADDRESS,
 			key: 'address',
 		},
@@ -67,7 +69,7 @@ const AboutPoiSection = ({
 			key: 'nickname',
 		},
 		{
-			icon: <CalendarYear />,
+			icon: <Icon svg={Calendar} />,
 			heading: strings.YEAR_OPENED,
 			key: 'yearOpened',
 		},
@@ -77,17 +79,17 @@ const AboutPoiSection = ({
 			key: 'architectedBy',
 		},
 		{
-			icon: <Users />,
+			icon: <Icon svg={Users} />,
 			heading: strings.VISITORS_PER_YEAR,
 			key: 'visitorsPerYear',
 		},
 		{
-			icon: <WaitTimeClock />,
+			icon: <Icon svg={TimeFast} />,
 			heading: strings.EXPECTED_WAIT_TIME_STANDARD,
 			key: 'standardWaitTime',
 		},
 		{
-			icon: <UnescoStatusIcon />,
+			icon: <Icon svg={UnescoStatus} />,
 			heading: strings.UNESCO_STATUS,
 			key: 'unescoYear',
 		},

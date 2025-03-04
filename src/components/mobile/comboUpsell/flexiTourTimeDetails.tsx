@@ -1,8 +1,11 @@
 import React from 'react';
 
-import Conditional from 'Components/common/conditional';
+import { Icon } from '@headout/eevee';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Hourglass from '@headout/onix/web/ui/stroke/Hourglass';
+import { css } from '@headout/pixie/css';
 
-import { HourGlassSvg, TimeIconSvg } from 'Assets/svg/mobile/bookingPage';
+import Conditional from 'Components/common/conditional';
 
 import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getTour } from 'Utils/pricingUtils';
@@ -10,8 +13,6 @@ import { getOpenCloseTime } from 'Utils/tourUtils';
 
 import { INVENTORY_DURATION_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import { FlexiTimeDetailsWrapper, TourInfo } from './styles';
 
@@ -48,10 +49,13 @@ const FlexiTourTimeDetails = ({
 		<FlexiTimeDetailsWrapper>
 			<Conditional if={openCloseTime}>
 				<TourInfo>
-					<TimeIconSvg
+					<Icon
+						svg={Clock}
 						height={ICON_DIMENSIONS.height}
 						width={ICON_DIMENSIONS.width}
-						fill={colors.PEACHY_ORANGE}
+						className={css({
+							color: 'core.peachyorange.800',
+						})}
 					/>
 					<span className='tour-info-text'>{openCloseTime}</span>
 				</TourInfo>
@@ -66,10 +70,13 @@ const FlexiTourTimeDetails = ({
 				}
 			>
 				<TourInfo>
-					<HourGlassSvg
+					<Icon
+						svg={Hourglass}
 						height={12}
 						width={12}
-						fill={colors.PEACHY_ORANGE}
+						className={css({
+							color: 'core.peachyorange.800',
+						})}
 					/>
 					<span className='tour-info-text'>
 						{strings.formatString(strings.VPVD_FIXED, duration)}

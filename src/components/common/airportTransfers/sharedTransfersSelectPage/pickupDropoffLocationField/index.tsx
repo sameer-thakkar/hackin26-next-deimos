@@ -1,14 +1,14 @@
 import { useLayoutEffect } from 'react';
 
 import { strings } from '@headout/aqua';
-import { Dropdown } from '@headout/eevee';
+import { Dropdown, Icon } from '@headout/eevee';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
-import { Info } from 'Assets/commonSvgs';
 import {
 	RadioButtonSelected,
 	RadioButtonUnselected,
@@ -271,7 +271,11 @@ export const PickupDropoffLocationField = ({
 
 									<Conditional if={!option.isAvailable}>
 										<span className='unavailable'>
-											<Info />
+											<Icon
+												svg={InfoCircle}
+												width={20}
+												height={20}
+											/>
 											{
 												strings.SHARED_AIRPORT_TRANSFER
 													.TICKET_TYPE_UNAVAILABLE
@@ -339,7 +343,6 @@ export const PickupDropoffLocationField = ({
 
 										<Conditional if={!option.isAvailable}>
 											<span className='unavailable'>
-												<Info />
 												Not available on selected date
 											</span>
 										</Conditional>

@@ -219,7 +219,7 @@ const MobileMultiPaymentMethodSelection = ({
 														paymentMethod,
 													)}
 												</HeadingXS>
-												<Icon />
+												{Icon}
 											</div>
 											<Conditional if={subtext}>
 												{typeof subtext === 'function'

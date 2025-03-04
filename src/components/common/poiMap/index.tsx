@@ -2,17 +2,17 @@ import React, { useRef } from 'react';
 import dynamic from 'next/dynamic';
 
 import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
+import { Icon } from '@headout/eevee';
+import Bus from '@headout/onix/web/ui/stroke/Bus';
+import Location from '@headout/onix/web/ui/stroke/Location';
+import Parking from '@headout/onix/web/ui/stroke/Parking';
+import Train from '@headout/onix/web/ui/stroke/Train';
+import { css } from '@headout/pixie/css';
 
 import { ICONS } from 'Containers/common/Itinerary/Map/constants';
 import type { TMapController } from 'Containers/common/Itinerary/Map/interface';
 
-import {
-	BusIcon,
-	ExternalLinkIcon,
-	LocationMarker,
-	ParkingIcon,
-	TrainIcon,
-} from 'Assets/svg/descriptors/quickInfo';
+import { ExternalLinkIcon } from 'Assets/svg/descriptors/quickInfo';
 import Reset from 'Assets/svg/reset';
 
 import { trackEvent } from 'Utils/analytics';
@@ -60,35 +60,35 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 
 	const TRANSPORTATION_OPTIONS: TTOptions = {
 		BY_BUS: {
-			icon: <BusIcon />,
+			icon: <Icon svg={Bus} />,
 			enHeading: COLLECTION_PAGE.BUS_STOP,
 			heading: strings.NEAREST_BUS_STOP,
 			key: 'BY_BUS',
 			pinUrl: MARKER_PIN.BY_BUS,
 		},
 		BY_METRO: {
-			icon: <TrainIcon />,
+			icon: <Icon svg={Train} />,
 			enHeading: COLLECTION_PAGE.METRO_STATION,
 			heading: strings.NEAREST_METRO_STATION,
 			key: 'BY_METRO',
 			pinUrl: MARKER_PIN.BY_METRO,
 		},
 		BY_TRAM: {
-			icon: <TrainIcon />,
+			icon: <Icon svg={Train} />,
 			enHeading: COLLECTION_PAGE.TRAM_STATION,
 			heading: strings.NEAREST_TRAM_STATION,
 			key: 'BY_TRAM',
 			pinUrl: MARKER_PIN.BY_TRAM,
 		},
 		BY_TRAIN: {
-			icon: <TrainIcon />,
+			icon: <Icon svg={Train} />,
 			enHeading: COLLECTION_PAGE.TRAIN_STATION,
 			heading: strings.NEAREST_TRAIN_STATION,
 			key: 'BY_TRAIN',
 			pinUrl: MARKER_PIN.BY_TRAIN,
 		},
 		BY_CAR: {
-			icon: <ParkingIcon />,
+			icon: <Icon svg={Parking} />,
 			enHeading: COLLECTION_PAGE.PARKING,
 			heading: strings.NEAREST_PARKING,
 			key: 'BY_CAR',
@@ -247,7 +247,12 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 					onMouseLeave={handleMouseLeave}
 				>
 					<StyledInfoIconBadge badgeColor={colors.PURPS_LEVEL[10]}>
-						<LocationMarker stroke={colors.PURPS} />
+						<Icon
+							svg={Location}
+							className={css({
+								color: 'semantic.text.primary',
+							})}
+						/>
 					</StyledInfoIconBadge>
 					<StyledInfoContainer>
 						<StyledInfoHeading>{strings.ADDRESS}</StyledInfoHeading>

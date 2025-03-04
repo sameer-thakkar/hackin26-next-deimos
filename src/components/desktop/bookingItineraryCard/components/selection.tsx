@@ -5,13 +5,15 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
 
-import { Calendar, CalendarG3 } from 'Assets/svg/checkout/Calendar';
 import { Destination, DestinationG3 } from 'Assets/svg/checkout/Destination';
 import { Language } from 'Assets/svg/checkout/Language';
 import { Timer } from 'Assets/svg/checkout/timer';
@@ -519,9 +521,16 @@ export const Selection = ({
 					qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
 				>
 					{isMobileStrip ? (
-						<CalendarG3 aria-label='date and time' />
+						<Icon
+							svg={Calendar}
+							height={15}
+							width={15}
+							className={css({
+								color: 'semantic.icon.grey.2',
+							})}
+						/>
 					) : (
-						<Calendar aria-label='date and time' />
+						<Icon svg={Calendar} height={18} width={18} />
 					)}
 				</SelectionLayout>
 			</Conditional>

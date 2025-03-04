@@ -1,13 +1,14 @@
 import { useState } from 'react';
 
+import { Icon } from '@headout/eevee';
+import Tickets from '@headout/onix/web/category/tickets/Tickets';
+import Location from '@headout/onix/web/ui/stroke/Location';
 import { css, cva } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 
-import { TicketSvg } from 'Assets/svg/checkout/TicketSvg';
 import { CollectionsSvg } from 'Assets/svg/feedPage/CollectionsSvg';
-import { LocationSvg } from 'Assets/svg/feedPage/LocationSvg';
 import { StackedCardSvg } from 'Assets/svg/feedPage/StackedCardSvg';
 
 import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
@@ -76,10 +77,10 @@ const stackedCardContainer = css({
 });
 
 const FallbackIcons = {
-	city: <LocationSvg />,
+	city: <Icon svg={Location} />,
 	collections: <CollectionsSvg />,
-	product: <TicketSvg />,
-	default: <LocationSvg />,
+	product: <Icon svg={Tickets} />,
+	default: <Icon svg={Location} />,
 };
 
 type SearchItemImageProps = {

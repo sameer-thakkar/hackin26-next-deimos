@@ -4,11 +4,12 @@ import { useSelector } from 'react-redux';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
 
-import { Info } from 'Assets/commonSvgs';
 import {
 	RadioButtonSelected,
 	RadioButtonUnselected,
@@ -143,7 +144,7 @@ export const ClassCard = ({
 
 					<Conditional if={!isAvailable}>
 						<p className='unavailable'>
-							<Info />
+							<Icon svg={InfoCircle} width={20} height={20} />
 							{
 								strings.SHARED_AIRPORT_TRANSFER
 									.TICKET_TYPE_UNAVAILABLE

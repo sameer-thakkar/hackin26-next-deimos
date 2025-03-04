@@ -30,7 +30,6 @@ import {
 	LOG_CATEGORIES,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
-	PAYMENT_METHOD_ICONS,
 	PAYPAL_SDK,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -138,29 +137,6 @@ export const confirmPayment = async ({ secureId, sessionId, status }: any) => {
 		console.trace({ confirmPaymentError });
 	}
 };
-
-export const getPaymentOptions = (supportedPaymentMethods: any) =>
-	supportedPaymentMethods?.map(
-		({
-			paymentMethod,
-			displayName,
-			subtext,
-		}: {
-			paymentMethod: TPaymentMethod;
-			displayName: string;
-			subtext: string;
-		}) => ({
-			value: paymentMethod,
-			label:
-				strings.PAYMENT_METHOD[paymentMethod] ||
-				displayName ||
-				capitalizeFirstLetter(
-					String(paymentMethod).split('_').join(' '),
-				),
-			Icon: PAYMENT_METHOD_ICONS[paymentMethod],
-			subtext,
-		}),
-	);
 
 export const getPaymentMethodInfo = ({
 	supportedPaymentMethods,

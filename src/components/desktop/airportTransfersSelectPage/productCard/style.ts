@@ -29,10 +29,6 @@ export const StyledProductCardContainer = styled.section`
 		:active {
 			transform: scale(0.98);
 		}
-		& svg {
-			height: 12px;
-			width: 12px;
-		}
 	}
 `;
 
@@ -118,8 +114,17 @@ export const descriptorRowStyles = css({
 	flexDirection: 'row',
 	gap: 'space.6',
 	alignItems: 'center',
+
+	'@media (max-width: 768px)': {
+		gap: 'space.4',
+	},
 });
 
 export const descriptorIconStyles = css({
 	marginTop: '1px',
+	width: '16px',
+
+	'@media (max-width: 768px)': {
+		width: '14px',
+	},
 });
