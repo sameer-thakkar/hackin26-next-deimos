@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import Router, { useRouter } from 'next/router';
 
@@ -93,6 +93,7 @@ export const useDvtPicker = () => {
 	});
 
 	const { sortedVariantList } = useVariantOrdering({ tgid: id as string });
+	const isInitialMount = useRef(true);
 
 	const isLoadingInventory = useMemo(() => {
 		const { inventoryMap } = pricing ?? {};
@@ -286,6 +287,11 @@ export const useDvtPicker = () => {
 	};
 
 	useEffect(() => {
+		if (isInitialMount.current) {
+			isInitialMount.current = false;
+			return;
+		}
+
 		onTimeSelected({
 			tgid: Number(id),
 			startTime:

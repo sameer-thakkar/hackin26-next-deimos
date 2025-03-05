@@ -19,6 +19,7 @@ import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { validateMobileBookingFlow } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -26,6 +27,7 @@ import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
+	getCalendarInventories,
 	getHost,
 	getPricing,
 	getProduct,
@@ -280,6 +282,7 @@ type BookingFlowRouteScreenProps = {
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
 	showBroadwayExperiment?: boolean;
+	tourMinInventoryData?: any;
 };
 
 const BookingFlowRouteScreen = ({
@@ -300,6 +303,7 @@ const BookingFlowRouteScreen = ({
 	showHoHoExperimentV2,
 	host,
 	hsid,
+	tourMinInventoryData,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
@@ -363,7 +367,11 @@ const BookingFlowRouteScreen = ({
 	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
 	let stageAsPerQuery, subStageAsPerQuery;
 
-	if (calculatedLocationFromQuery) {
+	const checkRoute = !booking?.isSelectPageExperimentalFlow
+		? true
+		: !href.includes('select');
+
+	if (calculatedLocationFromQuery && checkRoute) {
 		stageAsPerQuery =
 			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
 				lang ? 4 : 3
@@ -507,7 +515,39 @@ const BookingFlowRouteScreen = ({
 	}, [hsid]);
 
 	useEffect(() => {
-		if (calculatedLocationFromQuery) {
+		if (!checkRoute) {
+			const {
+				calculatedLocationFromQuery: calculatedLocationFromQueryClient,
+				allSelectionsValid,
+			} = validateMobileBookingFlow({
+				pricing,
+				booking,
+				id,
+				defaultSelectedDate: selectedDate,
+				location: window.location as any,
+				lang,
+				deviceType: 'MOBILE',
+				product,
+				tourMinInventoryData,
+			});
+
+			calculatedLocationFromQuery = calculatedLocationFromQueryClient;
+
+			stageAsPerQuery =
+				calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
+					lang ? 4 : 3
+				] || '';
+			subStageAsPerQuery =
+				calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
+					lang ? 5 : 4
+				] || '';
+
+			finalStage = allSelectionsValid
+				? 'selectpax'
+				: `${stageAsPerQuery}${
+						subStageAsPerQuery ? subStageAsPerQuery : ''
+				  }`;
+		} else if (calculatedLocationFromQuery) {
 			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
 				calculatedLocationFromQuery;
 
@@ -807,6 +847,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const booking = getBooking(state, id);
 	const host = getHost(state);
+	const tourMinInventoryData = getCalendarInventories(state, id);
 	return {
 		location,
 		hsid,
@@ -814,6 +855,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		product,
 		host,
+		tourMinInventoryData,
 	};
 };
 

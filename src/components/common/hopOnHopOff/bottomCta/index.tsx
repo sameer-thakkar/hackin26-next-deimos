@@ -102,7 +102,7 @@ const BottomCta = ({
 		if (isNewSelectPage) {
 			trackEvent({
 				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-				Label: strings.SELECT_OPTIONS,
+				Label: 'Select options',
 			});
 			window.scrollTo({
 				top: 0,
@@ -197,7 +197,7 @@ const BottomCta = ({
 						text={
 							selectedVariantId
 								? strings.NEXT
-								: strings.SELECT_OPTIONS
+								: strings.SELECT_OPTION
 						}
 						aria-label='Proceed button'
 						className={`proceed-button ${

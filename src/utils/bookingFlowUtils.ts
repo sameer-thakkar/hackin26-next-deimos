@@ -364,6 +364,7 @@ export const bookingFlowReplace = ({
 	source,
 	couponCode,
 	airportTransferQuoteId,
+	shallow = false,
 }: any) => {
 	const newRoute = getBookingFlowRoute({
 		lang,
@@ -395,7 +396,7 @@ export const bookingFlowReplace = ({
 		couponCode,
 		airportTransferQuoteId,
 	});
-	return Router.replace(newRoute, newUrl);
+	return Router.replace(newRoute, newUrl, { shallow });
 };
 
 export const isBookingStageValid = (stage: any) => {

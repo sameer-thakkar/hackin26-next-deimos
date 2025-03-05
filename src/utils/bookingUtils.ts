@@ -12,9 +12,16 @@ import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/ty
 
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
+	getCorrectRouteToBookingFlow,
 	getFirstAvailableTimeAcrossTours,
+	getFirstAvailableTimeInTour,
 	getFirstAvailableTimeInTourDate,
+	getValidPax,
 	hasReservedSessionExpired,
+	hasValidDate,
+	hasValidPax,
+	hasValidTimeUnderTour,
+	hasValidTour,
 	isComboVariant,
 	isExternalSeatmapProduct,
 	isSeatmap,
@@ -79,6 +86,16 @@ import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stat
 import { getClarityUrl } from './clarityUtils';
 import PlatformUtils from './platformUtils';
 import { getSmartLookUrl } from './smartLookUtils';
+import {
+	getCouponCodeFromUrl,
+	getDateFromUrl,
+	getInstantCheckoutFromUrl,
+	getPaxFromUrl,
+	getSanitizedPaxQuery,
+	getTimeFromUrl,
+	getTourFromUrl,
+	getVariantFromUrl,
+} from './urlUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
 	const { selectionMap, groupSize } = booking;
@@ -2047,3 +2064,162 @@ export const getVendorIdsForTours = (
 				}),
 		  )
 		: (getSelectedInventory(pricing, booking) ?? {}).vendorId;
+
+const getSelectionInfoFromUrl = (location: any) => ({
+	dateFromUrl: getDateFromUrl(location),
+	timeFromUrl: getTimeFromUrl(location),
+	tourFromUrl: getTourFromUrl(location),
+	variantFromUrl: getVariantFromUrl(location),
+	paxFromUrl: getPaxFromUrl(location),
+	couponCodeFromUrl: getCouponCodeFromUrl(location),
+	instantCheckout: getInstantCheckoutFromUrl(location),
+});
+
+type TValidateMobileBookingFlowParams = {
+	pricing: Pricing;
+	booking: Booking;
+	id: number;
+	defaultSelectedDate: string;
+	location: Location;
+	lang: string;
+	deviceType: string;
+	product: any;
+	tourMinInventoryData: any;
+};
+
+export const validateMobileBookingFlow = ({
+	pricing,
+	booking,
+	id,
+	defaultSelectedDate,
+	location,
+	lang,
+	deviceType,
+	product,
+	tourMinInventoryData,
+}: TValidateMobileBookingFlowParams) => {
+	const {
+		timeFromUrl,
+		tourFromUrl: tourIdFromUrl,
+		variantFromUrl: variantId,
+		paxFromUrl,
+	} = getSelectionInfoFromUrl(location);
+
+	// Check if date is valid
+	if (!hasValidDate(tourMinInventoryData, defaultSelectedDate)) {
+		return {
+			calculatedLocationFromQuery: getCorrectRouteToBookingFlow(
+				id,
+				booking,
+				{
+					location,
+					lang,
+					variantId,
+				},
+				product,
+				deviceType,
+			),
+		};
+	}
+
+	// Check if tour is valid for the date
+	if (!hasValidTour(pricing, defaultSelectedDate, tourIdFromUrl)) {
+		return {
+			calculatedLocationFromQuery: getCorrectRouteToBookingFlow(
+				id,
+				booking,
+				{
+					location,
+					lang,
+					variantId,
+					date: defaultSelectedDate,
+				},
+				product,
+				deviceType,
+			),
+		};
+	}
+
+	// Check if time is valid for the tour
+	if (
+		!hasValidTimeUnderTour(
+			pricing,
+			defaultSelectedDate,
+			tourIdFromUrl,
+			timeFromUrl,
+		)
+	) {
+		return {
+			calculatedLocationFromQuery: getCorrectRouteToBookingFlow(
+				id,
+				booking,
+				{
+					location,
+					lang,
+					variantId,
+					date: defaultSelectedDate,
+					tourId: tourIdFromUrl,
+				},
+				product,
+				deviceType,
+			),
+		};
+	}
+
+	// Get valid time
+	const time = getFirstAvailableTimeInTour(
+		pricing,
+		defaultSelectedDate,
+		tourIdFromUrl,
+		timeFromUrl,
+	);
+
+	// Check if pax selection is valid
+	const people = getValidPax(
+		pricing,
+		defaultSelectedDate,
+		time,
+		tourIdFromUrl,
+		paxFromUrl,
+	);
+
+	if (!hasValidPax(people)) {
+		return {
+			calculatedLocationFromQuery: getCorrectRouteToBookingFlow(
+				id,
+				booking,
+				{
+					location,
+					lang,
+					variantId,
+					date: defaultSelectedDate,
+					tourId: tourIdFromUrl,
+					time,
+				},
+				product,
+				deviceType,
+			),
+		};
+	}
+
+	// All parameters are valid
+
+	return {
+		calculatedLocationFromQuery: getCorrectRouteToBookingFlow(
+			id,
+			booking,
+			{
+				location,
+				lang,
+				variantId,
+				date: defaultSelectedDate,
+				tourId: tourIdFromUrl,
+				time,
+				pax: getSanitizedPaxQuery(people),
+			},
+			product,
+			deviceType,
+		),
+		allSelectionsValid: true,
+	};
+};

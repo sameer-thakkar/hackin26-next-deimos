@@ -118,12 +118,14 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 		});
 
 		const stage = BOOKING_FLOW_STAGE.SELECT;
+
 		bookingFlowReplace({
 			id,
 			lang,
 			stage,
 			date: selectedDate,
 			couponCode,
+			shallow: booking?.isSelectPageExperimentalFlow,
 		});
 	};
 

@@ -355,6 +355,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			stage,
 			date: selectedDate,
 			couponCode,
+			shallow: booking?.isSelectPageExperimentalFlow,
 		});
 	};
 
