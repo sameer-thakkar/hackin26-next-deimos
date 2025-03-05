@@ -45,7 +45,7 @@ export const TopAttractionSectionWrapper = styled.div<{
 	}
 `;
 
-const SectionContainer = styled.div`
+export const TopAttractionSectionContainer = styled.div`
 	max-width: 75rem;
 	min-width: 62.5rem;
 	margin: 0 auto;
@@ -141,7 +141,7 @@ const TopAttractionSection = ({
 				className='top-attracions-section-wrapper'
 				$hasTransparentBackground={hasTransparentBackground}
 			>
-				<SectionContainer className='top-attracions-section-container'>
+				<TopAttractionSectionContainer className='top-attracions-section-container'>
 					<FeedSectionHeader
 						title={pageHeading}
 						onScrollIntoView={onScrollIntoView}
@@ -190,7 +190,7 @@ const TopAttractionSection = ({
 						parentIdentifier={sectionIdentifier}
 						useSimilarCollections={useSimilarCollections}
 					/>
-				</SectionContainer>
+				</TopAttractionSectionContainer>
 			</TopAttractionSectionWrapper>
 		</Conditional>
 	);

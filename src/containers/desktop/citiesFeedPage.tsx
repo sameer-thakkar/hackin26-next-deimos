@@ -17,6 +17,7 @@ import BannerCarousel from 'Components/desktop/bannerCarousel';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import SectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
+import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
@@ -100,16 +101,28 @@ const PersonaAffinityEntryBox = dynamic(
 );
 
 const CityPageContainer = styled.div`
-	.top-experiences-container {
-		margin-bottom: 1.875rem;
-	}
-
 	.top-attracions-section-wrapper {
 		margin-top: 0;
 	}
 
 	.long-form-wrapper {
 		padding-top: 0;
+	}
+
+	${TopAttractionSectionContainer} {
+		padding: 2rem 0;
+	}
+
+	.core-column-container {
+		margin: auto auto 3rem;
+	}
+
+	.top-experiences-container {
+		margin-bottom: 2rem;
+	}
+
+	.cities-list-v2-scroll-wrapper {
+		margin-bottom: 0;
 	}
 `;
 
@@ -268,7 +281,7 @@ const CitiesPageElements = ({
 							topOffset={206}
 							resetAtTop
 						/>
-						<SpaceBlock space={3.2} />
+						<SpaceBlock space={1.5} />
 					</Conditional>
 					<RecentlyViewedProductList
 						onScrollIntoView={trackSectionViews(
@@ -344,7 +357,7 @@ const CitiesPageElements = ({
 							attractionsCountLimit={15}
 						/>
 					</LazyComponent>
-					<SpaceBlock space={1.8} />
+					<SpaceBlock space={2} />
 					<Conditional if={shouldShowPersonaSection}>
 						<LazyComponent>
 							<PersonaAffinityEntryBox
@@ -355,7 +368,7 @@ const CitiesPageElements = ({
 							/>
 						</LazyComponent>
 					</Conditional>
-					<SpaceBlock space={5.4} />
+					<SpaceBlock space={2} />
 					{sections.map((section: any, index: number) => (
 						<LazyComponent
 							key={section?.title}
@@ -418,7 +431,7 @@ const CitiesPageElements = ({
 				<LazyComponent>
 					<ReviewSection city={cityCode} isDesktop />
 				</LazyComponent>
-				<SpaceBlock space={6} />
+				<SpaceBlock space={4} />
 				<div className='core-column-container'>
 					<LazyComponent>
 						<NearByCitiesCarousel />

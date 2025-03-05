@@ -8,7 +8,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const Container = styled.div`
-	padding: 1.5rem 0 1rem;
+	padding: 1rem 0;
 
 	@media (max-width: 768px) {
 		padding: 2.625rem 0 1rem;
