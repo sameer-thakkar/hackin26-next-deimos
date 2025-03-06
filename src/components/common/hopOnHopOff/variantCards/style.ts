@@ -372,7 +372,15 @@ export const VariantSelectorWrapper = styled.div<{
 		}
 
 		.skeleton-card {
-			min-width: 9.5rem;
+			min-width: ${({
+				$showHopOnHopOffRevampExperiment,
+				$showHoHoExperimentV2,
+			}) =>
+				$showHopOnHopOffRevampExperiment
+					? '15.625rem'
+					: $showHoHoExperimentV2
+					? '13.935rem'
+					: '9.5rem'};
 			border-radius: 0.75rem;
 
 			:first-child {

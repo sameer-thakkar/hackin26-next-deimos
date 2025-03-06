@@ -3,6 +3,8 @@ import styled from 'styled-components';
 
 import { css } from '@headout/pixie/css';
 
+import PlatformUtils from 'Utils/platformUtils';
+
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 
@@ -85,8 +87,16 @@ export const dropdownContentStyles = css({
 	},
 });
 
+// firefox has a default border and width for scrollbar, which gives the impression that there is no spacing between dropdown item and scroll.
+// hence keeping the default padding for firefox and removing it for other browsers
 export const scrollBarPaddingOverride = css({
-	paddingRight: '0!',
+	paddingRight: `${
+		PlatformUtils.isFirefox(
+			typeof navigator !== 'undefined' ? navigator.userAgent : '',
+		)
+			? undefined
+			: '0!'
+	}`,
 });
 
 export const scarcityBoosterStyles = css({

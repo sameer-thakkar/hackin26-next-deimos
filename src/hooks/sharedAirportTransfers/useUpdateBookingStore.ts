@@ -41,6 +41,9 @@ export const useUpdateBookingStore = ({
 		potentialPropertyValuesMap,
 	);
 
+	const doesOnlyOneTripTypeExist =
+		potentialPropertyValuesMap.TRIP_TYPE.length === 1;
+
 	useEffect(() => {
 		if (!areAllProperitesSelected || disable) {
 			return;
@@ -70,7 +73,12 @@ export const useUpdateBookingStore = ({
 			}),
 		);
 
-		if (variantIdToSet && tourIdToSet && selectedDate) {
+		if (
+			variantIdToSet &&
+			tourIdToSet &&
+			selectedDate &&
+			!doesOnlyOneTripTypeExist
+		) {
 			dispatch(
 				setBookingSlot({
 					id: productId,
@@ -90,5 +98,6 @@ export const useUpdateBookingStore = ({
 		selectedDate,
 		areAllProperitesSelected,
 		disable,
+		doesOnlyOneTripTypeExist,
 	]);
 };

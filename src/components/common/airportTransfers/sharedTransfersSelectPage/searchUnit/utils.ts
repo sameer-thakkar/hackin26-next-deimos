@@ -267,3 +267,8 @@ export function closeAndOpenAlreadyOpenDropdown(
 		}, 300);
 	}
 }
+
+export const getTripTypeLabelMap = (strings: Record<string, any>) => ({
+	ONE_WAY: strings.SHARED_AIRPORT_TRANSFER.ONE_WAY_TRANSFER,
+	ROUND_TRIP: strings.SHARED_AIRPORT_TRANSFER.ROUND_TRIP_TRANSFER,
+});

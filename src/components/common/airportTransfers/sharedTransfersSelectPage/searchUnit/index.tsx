@@ -46,6 +46,7 @@ import {
 	generateOptions,
 	getFirstLocationFieldToOpen,
 	getTerminalDisplayValue,
+	getTripTypeLabelMap,
 	shouldShowRoundTripValidityBanner,
 } from './utils';
 
@@ -454,11 +455,6 @@ export function SearchUnit({
 		</div>
 	);
 }
-
-const getTripTypeLabelMap = (strings: Record<string, any>) => ({
-	ONE_WAY: strings.SHARED_AIRPORT_TRANSFER.ONE_WAY_TRANSFER,
-	ROUND_TRIP: strings.SHARED_AIRPORT_TRANSFER.ROUND_TRIP_TRANSFER,
-});
 
 const updateLocationFieldsOrderOnMweb = (
 	selectedDirection: 'FROM_AIRPORT' | 'TO_AIRPORT',
