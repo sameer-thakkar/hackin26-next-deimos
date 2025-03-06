@@ -14,6 +14,8 @@ import {
 
 import {
 	CITY_PAGE_APIS_INITIAL_OFFSET,
+	TOFU_EXPERIENCES_COLLECTIONS,
+	TOP_12_EXPERIENCES,
 	TOP_EXPERIENCES_COUNT,
 } from 'Constants/constants';
 
@@ -48,7 +50,9 @@ const ExperiencesSection = ({
 			collectionId
 				? fetchProductCardsByCollectionId({
 						collectionId: collectionId,
-						limit: TOP_EXPERIENCES_COUNT,
+						limit: TOFU_EXPERIENCES_COLLECTIONS.has(collectionId)
+							? TOP_12_EXPERIENCES
+							: TOP_EXPERIENCES_COUNT,
 						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
 						cityCode: cityCode,
 						sortType: sortType,

@@ -1619,6 +1619,7 @@ export const HEADOUT_PICKS_EXPERIENCES = 50;
 export const TOP_DESTINATIONS_COUNT = 30;
 export const TOP_ATTRACTIONS_COUNT = 10;
 export const TOP_EXPERIENCES_COUNT = 10;
+export const TOP_12_EXPERIENCES = 12;
 export const NEAR_BY_CITIES_COUNT = 10;
 export const COLLECTION_PAGE_PRODUCT_CARD_COUNT = 9;
 
@@ -2880,6 +2881,8 @@ export const DUBAI_FOOD_TOURS_COLLECTION = {
 	cityCode: 'DUBAI',
 	rank: '',
 };
+
+export const TOFU_EXPERIENCES_COLLECTIONS = new Set(['5835']);
 
 export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
 	string,
