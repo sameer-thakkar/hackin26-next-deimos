@@ -319,14 +319,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (!bookingDataValidityResponse) return;
 
 		if (bookingDataValidityResponse.isValid) {
-			if (isLivePricingEnabled && !this.state.livePricingReady) {
-				return this.performLivePriceCheck();
-			}
-
-			if (!user) {
-				identifyGuestUser(booking);
-			}
-
 			if (this.state.isReserveNowPayLaterSelected) {
 				trackEvent({
 					eventName: 'Checkout Page Drawer Opened',
@@ -335,6 +327,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				return this.setState({
 					isReserveNowPayLaterFailureModalOpen: true,
 				});
+			}
+
+			if (isLivePricingEnabled && !this.state.livePricingReady) {
+				return this.performLivePriceCheck();
+			}
+
+			if (!user) {
+				identifyGuestUser(booking);
 			}
 
 			return this.initiateBooking(applePaySession);
