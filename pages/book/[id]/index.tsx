@@ -176,6 +176,7 @@ const BookingFlow = (props: any) => {
 		showHopOnHopOffRevampExperiment,
 		showBroadwayExperiment,
 		isSelectPageExperimentResolved,
+		showNewSelectPage,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -362,6 +363,7 @@ const BookingFlow = (props: any) => {
 					isSelectPageExperimentResolved={
 						isSelectPageExperimentResolved
 					}
+					showNewSelectPage={showNewSelectPage}
 				/>
 			</BookingFlowData>
 		</>
@@ -831,6 +833,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
 	let isSelectPageExperimentResolved = true;
+	let showNewSelectPage = false;
 
 	if (!hsid || hsid === HSID_DEFAULT_VALUE) {
 		isSelectPageExperimentResolved = false;
@@ -847,7 +850,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				}),
 			);
 		} else {
-			const showNewSelectPage =
+			showNewSelectPage =
 				getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
 					hsid,
@@ -901,6 +904,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		showBroadwayExperiment,
 		isSelectPageExperimentResolved,
+		showNewSelectPage,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

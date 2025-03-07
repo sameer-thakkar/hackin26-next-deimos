@@ -284,6 +284,7 @@ type BookingFlowRouteScreenProps = {
 	showBroadwayExperiment?: boolean;
 	tourMinInventoryData?: any;
 	isSelectPageExperimentResolved?: boolean;
+	showNewSelectPage?: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -306,6 +307,7 @@ const BookingFlowRouteScreen = ({
 	hsid,
 	tourMinInventoryData,
 	isSelectPageExperimentResolved,
+	showNewSelectPage,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	const [showLoading, toggleLoading] = useState(
@@ -373,9 +375,7 @@ const BookingFlowRouteScreen = ({
 	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
 	let stageAsPerQuery, subStageAsPerQuery;
 
-	const checkRoute = !booking?.isSelectPageExperimentalFlow
-		? true
-		: !href.includes('select');
+	const checkRoute = !showNewSelectPage ? true : !href.includes('select');
 
 	if (calculatedLocationFromQuery && checkRoute) {
 		stageAsPerQuery =
@@ -425,20 +425,14 @@ const BookingFlowRouteScreen = ({
 				eventName: 'Experiment Viewed',
 				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
 					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					booking?.isSelectPageExperimentalFlow
-						? VARIANTS.TREATMENT
-						: VARIANTS.CONTROL,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showNewSelectPage
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
 			});
 		} else {
 			toggleLoading(false);
 		}
-	}, [
-		hsid,
-		booking?.isSelectPageExperimentalFlow,
-		isSelectPageExperimentResolved,
-		product,
-	]);
+	}, [hsid, showNewSelectPage, isSelectPageExperimentResolved, product]);
 
 	useEffect(() => {
 		if (isReservationFlow(product))
@@ -651,10 +645,10 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
-			case isHopOnHopOff || booking?.isSelectPageExperimentalFlow:
+			case isHopOnHopOff || showNewSelectPage:
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isNewSelectPage={booking?.isSelectPageExperimentalFlow}
+						isNewSelectPage={showNewSelectPage}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
@@ -694,10 +688,10 @@ const BookingFlowRouteScreen = ({
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
-		if (isHopOnHopOff || booking?.isSelectPageExperimentalFlow)
+		if (isHopOnHopOff || showNewSelectPage)
 			return (
 				<HopOnHopOffSelectScreenMobile
-					isNewSelectPage={booking?.isSelectPageExperimentalFlow}
+					isNewSelectPage={showNewSelectPage}
 					isPaxSelection
 					showHoHoExperimentV2={showHoHoExperimentV2}
 					showHopOnHopOffRevampExperiment={
@@ -761,11 +755,11 @@ const BookingFlowRouteScreen = ({
 					</SharedAirportTransferSelectScreenMobile>
 				);
 
-			if (isHopOnHopOff || booking?.isSelectPageExperimentalFlow)
+			if (isHopOnHopOff || showNewSelectPage)
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isPaxSelection={!booking?.isSelectPageExperimentalFlow}
-						isNewSelectPage={booking?.isSelectPageExperimentalFlow}
+						isPaxSelection={!showNewSelectPage}
+						isNewSelectPage={showNewSelectPage}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
