@@ -283,6 +283,7 @@ type BookingFlowRouteScreenProps = {
 	showHoHoExperimentV2: boolean;
 	showBroadwayExperiment?: boolean;
 	tourMinInventoryData?: any;
+	isSelectPageExperimentResolved?: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -304,8 +305,13 @@ const BookingFlowRouteScreen = ({
 	host,
 	hsid,
 	tourMinInventoryData,
+	isSelectPageExperimentResolved,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
+	const [showLoading, toggleLoading] = useState(
+		!isSelectPageExperimentResolved,
+	);
+
 	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -399,14 +405,22 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	useEffect(() => {
+		if (!product) return;
 		if (
+			!hsid ||
+			hsid === HSID_DEFAULT_VALUE ||
+			!isSelectPageExperimentResolved
+		) {
+			toggleLoading(true);
+		} else if (
 			checkSelectPageExperimentEligibility({
 				product,
 				currentUrl: location?.href,
 				hsid,
 			}) &&
 			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-		)
+		) {
+			toggleLoading(false);
 			trackEvent({
 				eventName: 'Experiment Viewed',
 				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
@@ -416,7 +430,15 @@ const BookingFlowRouteScreen = ({
 						? VARIANTS.TREATMENT
 						: VARIANTS.CONTROL,
 			});
-	}, [hsid, booking?.isSelectPageExperimentalFlow]);
+		} else {
+			toggleLoading(false);
+		}
+	}, [
+		hsid,
+		booking?.isSelectPageExperimentalFlow,
+		isSelectPageExperimentResolved,
+		product,
+	]);
 
 	useEffect(() => {
 		if (isReservationFlow(product))
@@ -711,7 +733,10 @@ const BookingFlowRouteScreen = ({
 		);
 	};
 
-	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
+	if (
+		calculatedLocationFromQuery?.calculatedHref?.includes('/tour') ||
+		showLoading
+	) {
 		return <BrandLoader isLoading />;
 	}
 

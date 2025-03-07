@@ -175,6 +175,7 @@ const BookingFlow = (props: any) => {
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
 		showBroadwayExperiment,
+		isSelectPageExperimentResolved,
 	} = props;
 	const dispatch = useDispatch();
 
@@ -358,6 +359,9 @@ const BookingFlow = (props: any) => {
 						showHopOnHopOffRevampExperiment
 					}
 					showBroadwayExperiment={showBroadwayExperiment}
+					isSelectPageExperimentResolved={
+						isSelectPageExperimentResolved
+					}
 				/>
 			</BookingFlowData>
 		</>
@@ -826,34 +830,39 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
-	let showSelectPageExperiment = booking?.isSelectPageExperimentalFlow;
+	let isSelectPageExperimentResolved = true;
 
-	if (query?.experimentOverride || cookies[COOKIE.EXPERIMENT_OVERRIDE]) {
-		store.dispatch(
-			setVariantFlow({
-				id,
-				isSelectPageExperimentalFlow:
-					query?.experimentOverride === 'Sel_Treatment' ||
-					cookies[COOKIE.EXPERIMENT_OVERRIDE] === 'Sel_Treatment',
-			}),
-		);
-	} else if (
-		checkSelectPageExperimentEligibility({ product, currentUrl, hsid }) &&
-		typeof showSelectPageExperiment !== 'boolean'
-	) {
-		let showNewSelectPage =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-				hsid,
-				true,
-			) === VARIANTS.TREATMENT;
+	if (!hsid || hsid === HSID_DEFAULT_VALUE) {
+		isSelectPageExperimentResolved = false;
+	}
 
-		store.dispatch(
-			setVariantFlow({
-				id,
-				isSelectPageExperimentalFlow: showNewSelectPage,
-			}),
-		);
+	if (checkSelectPageExperimentEligibility({ product, currentUrl, hsid })) {
+		if (query?.experimentOverride || cookies[COOKIE.EXPERIMENT_OVERRIDE]) {
+			store.dispatch(
+				setVariantFlow({
+					id,
+					isSelectPageExperimentalFlow:
+						query?.experimentOverride === 'Sel_Treatment' ||
+						cookies[COOKIE.EXPERIMENT_OVERRIDE] === 'Sel_Treatment',
+				}),
+			);
+		} else {
+			const showNewSelectPage =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+					hsid,
+					true,
+				) === VARIANTS.TREATMENT;
+
+			store.dispatch(
+				setVariantFlow({
+					id,
+					isSelectPageExperimentalFlow: showNewSelectPage,
+				}),
+			);
+		}
+	} else {
+		isSelectPageExperimentResolved = true;
 	}
 
 	if (
@@ -891,6 +900,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		showBroadwayExperiment,
+		isSelectPageExperimentResolved,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

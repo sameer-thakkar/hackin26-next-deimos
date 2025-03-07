@@ -323,6 +323,7 @@ describe('booking page getInitialProps', () => {
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 			showHopOnHopOffRevampExperiment: false,
+			isSelectPageExperimentResolved: true,
 		});
 	}, 10000);
 
@@ -442,6 +443,7 @@ describe('booking page getInitialProps', () => {
 			showHoHoExperimentV2: false,
 			showHopOnHopOffRevampExperiment: false,
 			showBroadwayExperiment: false,
+			isSelectPageExperimentResolved: true,
 		});
 	});
 
@@ -548,6 +550,7 @@ describe('booking page getInitialProps', () => {
 
 			showCartPage: false,
 			showHoHoExperimentV2: false,
+			isSelectPageExperimentResolved: true,
 		});
 		const checkoutProps = await BookingFlow.getInitialProps({
 			req: {
@@ -621,6 +624,7 @@ describe('booking page getInitialProps', () => {
 
 			showCartPage: false,
 			showHoHoExperimentV2: false,
+			isSelectPageExperimentResolved: true,
 		});
 
 		// TODO: Debug and fix
