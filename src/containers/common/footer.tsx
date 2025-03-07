@@ -744,7 +744,8 @@ const FooterElements = (props: FooterElementsProps) => {
 						•
 					</span>
 					<span>
-						© Headout Inc, 82 Nassau St #60351 New York, NY 10038
+						© 2014-{new Date().getFullYear()} Headout Inc, 82 Nassau
+						St #60351 New York, NY 10038
 					</span>
 				</FooterBottomLinks>
 				<SocialMedia

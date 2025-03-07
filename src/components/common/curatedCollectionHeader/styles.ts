@@ -61,8 +61,8 @@ export const curatedCollectionHeaderRecipe = sva({
 		media: {
 			position: 'relative',
 			background: 'semantic.surface.light.grey.3',
-			maxWidth: '[486px]',
-			aspectRatio: '[1.78]',
+			maxHeight: '[263px]',
+			aspectRatio: '[2]',
 			borderRadius: 'radius.12',
 			overflow: 'hidden',
 		},

@@ -41,8 +41,8 @@ import LinkCTA from '../linkCTA';
 
 const TOP_RANKING_COUNT = 10;
 const DYNAMIC_HEADER_TEXT_LENGTH = 24;
-const MEDIA_WIDTH = 588;
-const MEDIA_HEIGHT = 367.5;
+const MEDIA_WIDTH = 526;
+const MEDIA_HEIGHT = 263;
 const DESCRIPTION_LIMIT = 146;
 
 const CuratedCollectionHeader = ({

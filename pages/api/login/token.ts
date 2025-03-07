@@ -27,18 +27,23 @@ function handler(req: NextApiRequest, res: NextApiResponse) {
 			domain: nakedDomain,
 			path: '/',
 			encode: str => str,
+			secure: true,
+			httpOnly: true,
 		});
 		cookie.set({ res }, COOKIE.IS_SIGNED_IN, 'true', {
 			domain: nakedDomain,
 			path: '/',
+			secure: true,
 		});
 		cookie.set({ res }, COOKIE.USER_PROFILE_TYPE, 'CUSTOMER', {
 			domain: nakedDomain,
 			path: '/',
+			secure: true,
 		});
 		cookie.set({ res }, COOKIE.LOGIN_SUCCESS_TRACKER, 'true', {
 			domain: nakedDomain,
 			path: '/',
+			secure: true,
 		});
 
 		// If redirect url is not present, redirect to root url
