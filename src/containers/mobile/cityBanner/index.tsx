@@ -17,6 +17,7 @@ const CityBanner = ({ bannerUrl, bannerSubtext, cityName }: TProps) => {
 				<Image
 					width={320}
 					height={190}
+					density={2.1}
 					src={bannerUrl}
 					alt={bannerSubtext}
 					priority

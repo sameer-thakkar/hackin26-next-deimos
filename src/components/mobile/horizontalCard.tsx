@@ -87,6 +87,7 @@ const HorizontalCard = ({
 				src={imageURL}
 				width={130}
 				height={130}
+				density={2.1}
 				alt={moreText || title}
 				priority={renderImageInServer}
 			/>

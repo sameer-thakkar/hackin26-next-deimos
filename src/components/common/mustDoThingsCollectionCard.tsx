@@ -304,6 +304,7 @@ const MustDoThingsCollectionCard = ({
 							src={COLLECTION_CARD_RANK_FONTS[index]}
 							width={26}
 							height={30}
+							density={2.1}
 							alt={'rank-' + (index + 1)}
 						/>
 					</StyledCollectionRankContainer>
@@ -312,6 +313,7 @@ const MustDoThingsCollectionCard = ({
 					src={imageUrl}
 					width={isDesktop ? 180 : 343}
 					height={isDesktop ? 240 : 218}
+					density={2.1}
 					alt={displayName}
 				/>
 			</ImageContainer>

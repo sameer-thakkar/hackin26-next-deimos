@@ -158,6 +158,7 @@ const CollectionCard = ({
 								src={COLLECTION_CARD_RANK_FONTS[index]}
 								width={26}
 								height={30}
+								density={2.1}
 								alt={'rank-' + (index + 1)}
 							/>
 						</StyledCollectionRankContainer>

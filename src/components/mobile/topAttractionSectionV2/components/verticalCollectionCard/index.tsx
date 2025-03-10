@@ -113,6 +113,7 @@ const VerticalCollectionCard = ({
 								src={COLLECTION_CARD_RANK_FONTS[index]}
 								width={26}
 								height={30}
+								density={2.1}
 								alt={'rank-' + (index + 1)}
 							/>
 						</Text>
@@ -122,6 +123,7 @@ const VerticalCollectionCard = ({
 						src={cardImageUrl}
 						width={343}
 						height={218}
+						density={2.1}
 						alt={displayName}
 					/>
 				</div>
@@ -168,6 +170,7 @@ const VerticalCollectionCard = ({
 										src={firstUserImage}
 										width={13}
 										height={13}
+										density={2.1}
 										alt={displayName}
 									/>
 								</div>
@@ -178,6 +181,7 @@ const VerticalCollectionCard = ({
 										src={secondUserImage}
 										width={13}
 										height={13}
+										density={2.1}
 										alt={displayName}
 									/>
 								</div>

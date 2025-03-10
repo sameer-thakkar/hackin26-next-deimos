@@ -175,6 +175,7 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 											<Image
 												width={250}
 												height={194}
+												density={2.1}
 												alt='No Results illustration'
 												sizes='100vw'
 												src={
