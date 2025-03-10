@@ -355,6 +355,11 @@ const redirects = [
 		destination: '/cities',
 		permanent: true,
 	},
+	{
+		source: '/login/creators',
+		destination: `${process.env.NEXT_PUBLIC_CREATOR_LOGIN_URL}/login`,
+		permanent: true,
+	},
 ];
 
 module.exports = {
