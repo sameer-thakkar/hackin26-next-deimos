@@ -8,12 +8,12 @@ Next Deimos is Headout's web frontend, built with [Next.js](https://nextjs.org/)
 
 To run `next-deimos`, you need
 
--   A working copy of `node` (>=10.13). To install different versions of node, use [nvm](https://github.com/nvm-sh/nvm) on `bash/zsh` or [fish-nvm](https://github.com/jorgebucaran/fish-nvm) on `fish`
+-   A working copy of `node` (>=20.17.0). To install different versions of node, use [nvm](https://github.com/nvm-sh/nvm) on `bash/zsh` or [fish-nvm](https://github.com/jorgebucaran/fish-nvm) on `fish`
 -   `pnpm`. See [Installing pnpm](https://pnpm.io/installation)
 
 ### Installing Dependencies
 
-Please use `pnpm` and **NOT** `npm`.
+Please use `pnpm` and **NOT** `npm` or `yarn`.
 
 ```
 $ pnpm install
@@ -46,6 +46,17 @@ Note:
 
 1. Take `ALT_CANCEL_SLACK_BOT_TOKEN` and `ZENDESK_API_TOKEN` from #passwords slack channel.
 2. `NEXT_PUBLIC_DEV_H_AT_TOKEN` set tokens, currently used in aqua for development.
+3. Create a `.npmrc` file in the root folder, this will give you permissions to download private packages like aer/eevee/espeon, etc. Get the auth token from any dev.
+
+```
+registry=https://registry.yarnpkg.com/	
+
+@headout:registry=https://npm.pkg.github.com	
+//npm.pkg.github.com/:_authToken={NPM_AUTH_TOKEN}
+always-auth=true
+node-linker=hoisted
+```
+
 
 NPM `build` and `dev` targets are auto set to configure environment variables depending on the `APP_ENV` env variable provided. It generates a new `.env.local` locally that is hard-linked to the relevant env file.
 Mapping of `.env.local` to target env files:
@@ -55,6 +66,7 @@ Mapping of `.env.local` to target env files:
 3. `APP_ENV=production` -> .env.production
 4. Missing `APP_ENV` or `APP_ENV=development` -> .env.development
 
+
 ## Starting dev server
 
 Sets `APP_ENV=development` and `NODE_ENV=development`.
@@ -62,10 +74,6 @@ Sets `APP_ENV=development` and `NODE_ENV=development`.
 ```
 $ pnpm dev
 ```
-
-> **Warning**
->
-> Do `pnpm build` before running `pnpm dev` for the first time, as required css files are generated on build.
 
 ## Local build testing
 
@@ -76,9 +84,12 @@ Also sets `NODE_ENV=production`.
 $ pnpm build && pnpm start
 ```
 
+*Note*:
+1. As we use the `assetPrefix` option in next config, you will need to comment it out locally in order to point your production build to the correct assets. Do this before running `pnpm build`.
+
 ## Deployment
 
-See [Deployment Workflow](https://github.com/headout/deployment/wiki/Deployment-Workflow).
+Deployments are handled via nimbus for all environments (Prod, test, ODEs).
 
 ## Contributing
 
