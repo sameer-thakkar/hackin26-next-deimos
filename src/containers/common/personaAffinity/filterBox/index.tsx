@@ -67,8 +67,8 @@ const FilterBox = ({
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
 
-	const { categories, currentCityCode, isDesktop, isBot } = useSelector(
-		state => {
+	const { categories, currentCityCode, isDesktop, isBot, cityName } =
+		useSelector(state => {
 			const currentCityCode = getCurrentCityCode(state);
 			const cityName = getCurrentCity(state)?.displayName;
 			const categories = getCategoriesByPersonaId(
@@ -85,9 +85,7 @@ const FilterBox = ({
 				cityName,
 				isBot,
 			};
-		},
-		shallowEqual,
-	);
+		}, shallowEqual);
 
 	const [selectedCategories, setSelectedCategories] = useState<boolean[]>(
 		categories.map(() => false),
@@ -251,7 +249,10 @@ const FilterBox = ({
 	return (
 		<Container ref={ref}>
 			<Heading>
-				{strings.formatString(strings.COLLECTIONS_PAGE.TOP_EXPERIENCES)}
+				{strings.formatString(
+					strings.TOP_EXPERIENCES_IN_CITY,
+					cityName,
+				)}
 			</Heading>
 			{showCategorySelectors && (
 				<MultiSelectionFilter

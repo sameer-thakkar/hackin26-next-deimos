@@ -55,7 +55,7 @@ const PlanYourVisitSection = ({
 			value: 0,
 			label: strings.GETTING_THERE,
 			enLabel: COLLECTION_PAGE.GETTING_THERE_TAB,
-			isValid: transportationOptions?.length > 0,
+			isValid: transportationOptions?.length > 0 && !!location,
 			tabPanel: (
 				<PoiMap
 					poiName={poiName}
