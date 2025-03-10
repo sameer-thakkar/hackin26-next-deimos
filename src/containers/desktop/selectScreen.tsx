@@ -114,20 +114,32 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const TimeListWrapper = dynamic(
-	() => import('Containers/desktop/TimeList/timeList'),
+	() =>
+		import(
+			/* webpackChunkName: 'TimeList' */
+			'Containers/desktop/TimeList/timeList'
+		),
 );
-const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+const PromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PromoBanner' */
+			'Components/common/promoBanner'
+		),
+);
 
 const RnplBanner = dynamic(() =>
-	import('Components/desktop/reserveNowPayLater/rnplBanner').then(
-		module => module.RnplBanner,
-	),
+	import(
+		/* webpackChunkName: 'RnplBanner' */
+		'Components/common/reserveNowPayLater/rnplBanner'
+	).then(module => module.RnplBanner),
 );
 
 const KnowMoreModal = dynamic(() =>
-	import('Components/desktop/reserveNowPayLater/knowMoreModal').then(
-		module => module.KnowMoreModal,
-	),
+	import(
+		/* webpackChunkName: 'KnowMoreModal' */
+		'Components/desktop/reserveNowPayLater/knowMoreModal'
+	).then(module => module.KnowMoreModal),
 );
 
 const shine = keyframes`

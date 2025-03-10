@@ -131,6 +131,8 @@ type BookingItineraryCardPropsType = {
 	isKeyBoardOpen: boolean;
 	id: string;
 	shouldTrackHomeCurrencyExperiment?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
+	isReserveNowPayLaterDisabled?: boolean;
 };
 
 export const BookingItineraryCard = ({
@@ -142,6 +144,8 @@ export const BookingItineraryCard = ({
 	showTimerStrip,
 	renderCheckoutTimeRemaining,
 	shouldTrackHomeCurrencyExperiment,
+	isReserveNowPayLaterSelected,
+	isReserveNowPayLaterDisabled,
 }: BookingItineraryCardPropsType) => {
 	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString, booking } =
 		useBookingCardCheckoutContext({ seatNumbers, id });
@@ -282,6 +286,8 @@ export const BookingItineraryCard = ({
 						});
 						setIsVendorSwipeSheetOpen(true);
 					}}
+					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					isReserveNowPayLaterDisabled={isReserveNowPayLaterDisabled}
 				/>
 			</Wrapper>
 			<Conditional
@@ -310,6 +316,8 @@ export const BookingItineraryCard = ({
 					shouldTrackHomeCurrencyExperiment={
 						shouldTrackHomeCurrencyExperiment
 					}
+					isReserveNowPayLaterDisabled={isReserveNowPayLaterDisabled}
+					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				/>
 				<CartOrderDetailsSwipeSheet
 					baseTgid={id}
@@ -335,6 +343,9 @@ export const BookingItineraryCard = ({
 						<PriceDetailWithTransition
 							onClick={openSwipeSheet}
 							priceAsString={priceAsString}
+							isReserveNowPayLaterSelected={
+								isReserveNowPayLaterSelected
+							}
 						/>
 						{paymentButton}
 					</ButtonContainer>

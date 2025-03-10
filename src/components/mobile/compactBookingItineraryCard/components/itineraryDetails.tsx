@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -15,8 +16,9 @@ import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItinera
 import { TourNameWithCover } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/components/tourNameWithCover';
 
 import { BinIcon } from 'Assets/svg/binIcon';
-import { Chevron } from 'Assets/svg/checkout/chevron';
+import { Chevron, RnplChevron } from 'Assets/svg/checkout/chevron';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getBookingTgids, getProduct, getSandboxID } from 'Utils/stateUtils';
@@ -148,11 +150,14 @@ const PricePayableWrapper = styled.div`
 	gap: 6px;
 `;
 
-export const PricePayable = styled.div`
+export const PricePayable = styled.div<{
+	$addBottomSpacing?: boolean;
+}>`
 	display: flex;
 	justify-content: space-between;
 	padding-top: 0.5rem;
 	border-top: 1px dashed ${colors.GREY_DS.G6};
+	${({ $addBottomSpacing }) => $addBottomSpacing && 'padding-bottom: 0.5rem'};
 `;
 
 export const PricePayableContainer = styled.div`
@@ -178,6 +183,10 @@ const BillableCurrency = styled.div`
 	color: ${colors.GREY['88']};
 	text-decoration: underline;
 `;
+
+const rnplTextColor = css({
+	color: 'rgba(2, 129, 156, 1) !important',
+});
 
 interface IItinerary {
 	allowTitleOverflowTillLine?: number;
@@ -340,6 +349,8 @@ interface IItineraryDetails {
 	shouldTrackHomeCurrencyExperiment?: boolean;
 	vendorIds?: string | string[];
 	openVendorSwipesheet?: () => void;
+	isReserveNowPayLaterDisabled?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 }
 
 export const ItineraryDetails = (props: IItineraryDetails) => {
@@ -365,6 +376,8 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		shouldTrackHomeCurrencyExperiment,
 		vendorIds,
 		openVendorSwipesheet,
+		isReserveNowPayLaterDisabled,
+		isReserveNowPayLaterSelected,
 	} = props;
 
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
@@ -383,6 +396,8 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 	const { isAddOnFlow } = useBookingCardCheckoutContext({
 		id,
 	});
+
+	const { pricePayableToday } = useRnpl();
 
 	const shouldShowHomeCurrencyExperiment =
 		shouldTrackHomeCurrencyExperiment &&
@@ -423,7 +438,12 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 					/>
 				</RenderOneOf>
 				<PricePayableWrapper>
-					<PricePayable>
+					<PricePayable
+						$addBottomSpacing={
+							isReserveNowPayLaterSelected &&
+							!isReserveNowPayLaterDisabled
+						}
+					>
 						<PayableAs>
 							{showPriceLabel
 								? strings.VOUCHER.PRICE
@@ -465,6 +485,32 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 						</BillableAmount>
 					</Conditional>
 				</PricePayableWrapper>
+				<Conditional
+					if={
+						isReserveNowPayLaterSelected &&
+						!isReserveNowPayLaterDisabled
+					}
+				>
+					<PricePayable>
+						<PayableAs className={rnplTextColor}>
+							{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+						</PayableAs>
+						<PricePayableContainer>
+							<PayableAs className={rnplTextColor}>
+								<div>{pricePayableToday}</div>
+								<RnplChevron
+									className='price-chevron'
+									style={{
+										transform: isSwipeSheetOpen
+											? 'rotate(180deg)'
+											: 'revert',
+										transition: 'all 300ms ease-in-out',
+									}}
+								/>
+							</PayableAs>
+						</PricePayableContainer>
+					</PricePayable>
+				</Conditional>
 			</Layout>
 
 			<Conditional if={!!priceSavedAsString && showDiscountStrip}>

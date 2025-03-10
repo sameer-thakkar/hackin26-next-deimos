@@ -155,6 +155,13 @@ const PaxSelectionWrapper = styled.div<{
 		padding-top: 1.5rem;
 		padding-bottom: 1rem;
 	}
+
+	&:has(.rnpl-banner) {
+		.mobile-person-selection {
+			// same as timelist padding bottom
+			padding-bottom: 3.875rem;
+		}
+	}
 `;
 
 export const PaxSelectionHeading = styled.h3<{
@@ -819,6 +826,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							tourId={selectedTourId}
 							isPaxStage
 							onTrackNextClicked={trackCartPageExperiment}
+							shouldRenderRnplBanner
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>

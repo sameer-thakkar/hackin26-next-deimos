@@ -137,13 +137,18 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const LivePriceModal = dynamic(
-	() => import('Components/common/livePriceModal'),
+	() =>
+		import(
+			/* webpackChunkName: 'LivePriceModal' */
+			'Components/common/livePriceModal'
+		),
 );
 
 const ReserveNowPayLaterFailureModal = dynamic(() =>
-	import('Components/desktop/reserveNowPayLater/failureModal').then(
-		module => module.ReserveNowPayLaterFailureModal,
-	),
+	import(
+		/* webpackChunkName: 'ReserveNowPayLaterFailureModal' */
+		'Components/common/reserveNowPayLater/failureModal'
+	).then(module => module.ReserveNowPayLaterFailureModal),
 );
 
 const ProductBookingWrapper = styled.div`

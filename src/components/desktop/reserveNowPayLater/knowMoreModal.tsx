@@ -4,12 +4,12 @@ import styled from 'styled-components';
 
 import { css } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import SlimModal, { ModalWrapper } from 'Components/desktop/genericSlimModal';
 
 import {
 	Close,
-	Line,
 	Trust,
 	WalletClosed,
 	WalletLarge,
@@ -29,21 +29,54 @@ const Layout = styled.div`
 	}
 `;
 
+const headingLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.4',
+});
+
+const headingSubLayout = css({
+	display: 'flex',
+	justifyContent: 'space-between',
+	alignItems: 'flex-start',
+});
+
+const detailsContainer = css({
+	display: 'flex',
+	gap: 'space.12',
+
+	'& > div:first-child': {
+		position: 'relative',
+	},
+});
+
+const detailsLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.20',
+});
+
+const iconConnectorEl = css({
+	position: 'absolute',
+	zIndex: '-1',
+	left: '13.7px',
+	borderLeft: '2px solid rgba(190, 239, 249, 1)',
+	height: '100%',
+	top: '26px',
+});
+
+const noteLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.4',
+	padding: 'space.12',
+	backgroundColor: 'rgba(255, 248, 229, 1)',
+	borderRadius: '8px',
+});
+
 const Header = ({ onClose }: { onClose: () => void }) => (
-	<div
-		className={css({
-			display: 'flex',
-			flexDirection: 'column',
-			gap: 'space.4',
-		})}
-	>
-		<div
-			className={css({
-				display: 'flex',
-				justifyContent: 'space-between',
-				alignItems: 'flex-start',
-			})}
-		>
+	<div className={headingLayout}>
+		<div className={headingSubLayout}>
 			<div>
 				<WalletLarge />
 			</div>
@@ -74,25 +107,21 @@ const DetailsInfo = ({
 	heading,
 	details,
 	icon,
+	svgConnecterEnabled = true,
 }: {
 	heading: string;
 	details: string;
 	icon: ReactElement;
+	svgConnecterEnabled?: boolean;
 }) => (
-	<div
-		className={css({
-			display: 'flex',
-			gap: 'space.12',
-		})}
-	>
-		<div>{icon}</div>
-		<div
-			className={css({
-				display: 'flex',
-				flexDirection: 'column',
-				gap: 'space.4',
-			})}
-		>
+	<div className={detailsContainer}>
+		<div>
+			{icon}
+			<Conditional if={svgConnecterEnabled}>
+				<div className={iconConnectorEl} />
+			</Conditional>
+		</div>
+		<div className={headingLayout}>
 			<div
 				className={css({
 					textStyle: 'Semantics/Subheading/Large',
@@ -113,15 +142,8 @@ const DetailsInfo = ({
 	</div>
 );
 
-const Details = ({ cancellationText }: { cancellationText: string }) => (
-	<div
-		className={css({
-			display: 'flex',
-			flexDirection: 'column',
-			gap: 'space.20',
-			position: 'relative',
-		})}
-	>
+export const Details = ({ cancellationText }: { cancellationText: string }) => (
+	<div className={detailsLayout}>
 		<DetailsInfo
 			heading={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY}
 			details={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY_DESC}
@@ -142,16 +164,8 @@ const Details = ({ cancellationText }: { cancellationText: string }) => (
 			details={strings.RESERVE_NOW_PAY_LATER.PAY_LATER_DETAIL}
 			icon={<WalletOpen />}
 			key={strings.RESERVE_NOW_PAY_LATER.PAY_LATER}
+			svgConnecterEnabled={false}
 		/>
-		<div
-			className={css({
-				position: 'absolute',
-				zIndex: '-1',
-				left: '13.7px',
-			})}
-		>
-			<Line />
-		</div>
 	</div>
 );
 
@@ -189,16 +203,7 @@ export const KnowMoreModal = ({
 						/>
 						<Details cancellationText={cancellationText} />
 					</div>
-					<div
-						className={css({
-							display: 'flex',
-							flexDirection: 'column',
-							gap: 'space.4',
-							padding: 'space.12',
-							backgroundColor: 'rgba(255, 248, 229, 1)',
-							borderRadius: '8px',
-						})}
-					>
+					<div className={noteLayout}>
 						<div
 							className={css({
 								textStyle: 'Semantics/UI Label/Medium (Heavy)',

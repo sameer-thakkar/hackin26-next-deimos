@@ -46,3 +46,22 @@ export const ChevronUp = () => (
 		</defs>
 	</svg>
 );
+
+export const RnplChevron = (props: React.SVGProps<SVGSVGElement>) => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='20'
+		height='20'
+		viewBox='0 0 20 20'
+		fill='none'
+		{...props}
+	>
+		<path
+			d='M15.0892 7.95557L10.0002 13.0446L4.91113 7.95557'
+			stroke='#02819C'
+			strokeWidth='1.71755'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

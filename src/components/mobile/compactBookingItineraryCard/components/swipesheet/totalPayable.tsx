@@ -11,6 +11,7 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 
 import { Info } from 'Assets/svg/checkout/Info';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	getCurrenciesMap,
@@ -44,9 +45,14 @@ const Text = styled.div`
 	color: ${colors.GREY['44']};
 `;
 
-const Layout = styled.div`
+const RnplText = styled(Text)`
+	color: rgba(2, 129, 156, 1);
+`;
+
+const Layout = styled.div<{ $addBottomSpacing?: boolean }>`
 	display: flex;
 	justify-content: space-between;
+	${({ $addBottomSpacing }) => $addBottomSpacing && 'padding-bottom: 1rem'};
 `;
 
 export const CoversionLayout = styled(RowLayout)`
@@ -62,6 +68,11 @@ export const CoversionLayout = styled(RowLayout)`
 
 const TextG3 = styled(TextSmall)`
 	color: ${colors.GREY_DS.G3};
+`;
+
+const RnplContainer = styled.div`
+	padding: 1rem 0 0;
+	border-top: 1px solid rgba(226, 226, 226, 1);
 `;
 
 export const BillableCurrencyBanner = ({
@@ -165,6 +176,8 @@ export const TotalPayable = ({
 	tourPriceAsString,
 	isAddOn = false,
 	shouldTrackHomeCurrencyExperiment,
+	isReserveNowPayLaterDisabled,
+	isReserveNowPayLaterSelected,
 }: {
 	id: string;
 	isTourTotalPayableVisible?: boolean;
@@ -176,16 +189,22 @@ export const TotalPayable = ({
 	tourPriceAsString?: string;
 	isAddOn?: boolean;
 	shouldTrackHomeCurrencyExperiment?: boolean;
+	isReserveNowPayLaterDisabled?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 }) => {
 	const { priceAsString } = useBreakupContext({ id });
 	const { selectedTourId } = useSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
 	}));
+	const { pricePayableToday } = useRnpl();
+
+	const renderReserveNowPayLater =
+		isReserveNowPayLaterSelected && !isReserveNowPayLaterDisabled;
 
 	return (
 		<>
 			<Container $isAddOn={isAddOn} ref={totalPayableRef}>
-				<Layout>
+				<Layout $addBottomSpacing={renderReserveNowPayLater}>
 					<Text data-qa-marker='ot-total-payable-text'>
 						{strings.CP_TOTAL_PAYABLE}
 					</Text>
@@ -195,6 +214,16 @@ export const TotalPayable = ({
 							: priceAsString}
 					</Text>
 				</Layout>
+				<Conditional if={renderReserveNowPayLater}>
+					<RnplContainer>
+						<Layout>
+							<RnplText>
+								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
+							</RnplText>
+							<RnplText>{pricePayableToday}</RnplText>
+						</Layout>
+					</RnplContainer>
+				</Conditional>
 				<Conditional if={isBillableCurrencyBannerVisible}>
 					<BillableCurrencyBanner
 						id={id}

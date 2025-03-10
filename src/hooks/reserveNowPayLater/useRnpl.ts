@@ -11,6 +11,7 @@ import {
 import { countNoOfDaysFromToday, getDurationInHours } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
 import { getSandboxID } from 'Utils/stateUtils';
 
@@ -18,6 +19,7 @@ import { RESERVE_NOW_PAY_LATER_ALLOWED_TGIDS } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const useRnpl = () => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const {
 		selectedDate,
 		product,
@@ -70,13 +72,21 @@ export const useRnpl = () => {
 		cancellableUpTo
 	);
 
+	const experimentVariant = isDesktop
+		? getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_DWEB,
+				hsid,
+				true,
+		  )
+		: getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_MWEB,
+				hsid,
+				true,
+		  );
+
 	const isReserveNowPayLaterFlowEnabled =
 		shouldTrackReserveNowPayLater &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_DWEB,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT;
+		experimentVariant === VARIANTS.TREATMENT;
 
 	const pricePayableToday = formatPrice(0, product?.currency);
 
@@ -86,5 +96,6 @@ export const useRnpl = () => {
 		shouldTrackReserveNowPayLater,
 		getCanellationText,
 		getAmendableDateAndTime,
+		hsid,
 	};
 };

@@ -140,6 +140,20 @@ const TimeList = dynamic(
 		),
 );
 
+const RnplBanner = dynamic(() =>
+	import(
+		/* webpackChunkName: 'RnplBanner' */
+		'./reserveNowPayLater/rnplBanner'
+	).then(module => module.RnplBanner),
+);
+
+const KnowMoreSwipesheet = dynamic(() =>
+	import(
+		/* webpackChunkName: 'KnowMoreSwipeheet' */
+		'./reserveNowPayLater/knowMoreSwipeheet'
+	).then(module => module.KnowMoreSwipeSheet),
+);
+
 const SelectScreenWrapper = styled.div`
 	display: flex;
 	row-gap: 2.5rem;
@@ -269,6 +283,7 @@ class SelectScreen extends React.Component<
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
 		scarcityBoostersProperties: {},
+		isKnowMoreModalVisible: false,
 	};
 
 	componentDidMount() {
@@ -885,13 +900,25 @@ class SelectScreen extends React.Component<
 		});
 	};
 
+	openRnplKnowMoreSwipesheet = (opened: string) => {
+		trackEvent({
+			eventName: 'Select Page Drawer Open',
+			'Drawer Type': 'RNPL Know More',
+			'Opened Via': opened,
+		});
+
+		this.setState({
+			isKnowMoreModalVisible: true,
+		});
+	};
+
 	render() {
 		const {
 			isCalendarOpen,
 			showLoader,
 			isNextAvailableDateClick,
 			showTicketSwipeSheet,
-			scarcityBoostersProperties,
+			isKnowMoreModalVisible,
 		} = this.state;
 
 		const {
@@ -1040,6 +1067,11 @@ class SelectScreen extends React.Component<
 						) : (
 							<SingleDateBlock id={id} />
 						)}
+						<RnplBanner
+							openKnowMoreModal={() =>
+								this.openRnplKnowMoreSwipesheet('RNPL Banner')
+							}
+						/>
 						<Conditional
 							if={
 								showDateLevelLikelyToSellOutBooster &&
@@ -1110,6 +1142,11 @@ class SelectScreen extends React.Component<
 								}
 								filterValue={filterValue}
 								filterType={priorityFilterType}
+								openRnplKnowMoreModal={() =>
+									this.openRnplKnowMoreSwipesheet(
+										'RNPL Variant Descriptor',
+									)
+								}
 							/>
 						</Conditional>
 						<Conditional if={showTimeSelection}>
@@ -1139,6 +1176,19 @@ class SelectScreen extends React.Component<
 					</SlideUpPopup>
 				</Conditional>
 				<LivePriceBanner />
+				<KnowMoreSwipesheet
+					isOpen={isKnowMoreModalVisible}
+					onClose={() => {
+						trackEvent({
+							eventName: 'Select Page Drawer Closed',
+							'Drawer Type': 'RNPL Know More',
+						});
+
+						this.setState({
+							isKnowMoreModalVisible: false,
+						});
+					}}
+				/>
 
 				<Conditional
 					if={

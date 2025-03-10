@@ -1,11 +1,14 @@
+import { useCallback } from 'react';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import SlimModal, { ModalWrapper } from 'Components/desktop/genericSlimModal';
+import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { Close, FailedExclamation } from 'Assets/svg/rnpl';
 
@@ -18,35 +21,79 @@ import colors from 'Static/typography/colors';
 const Layout = styled.div`
 	${ModalWrapper} {
 		background-color: ${colors.WHITE};
-		padding: 32px;
+		padding: 2rem;
 	}
 `;
 
+const buttonMwebLayout = css({
+	padding: '1rem 1rem 0',
+	boxShadow: '0px -1px 8px 0px rgba(17, 17, 17, 0.08)',
+	margin: '0 -1rem',
+});
+
+const modalLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.8',
+	justifyContent: 'center',
+});
+
 export const ReserveNowPayLaterFailureModal = ({
 	onClose,
+	isMobile = false,
+	isOpen = false,
 }: {
 	onClose: () => void;
+	isMobile?: boolean;
+	isOpen?: boolean;
 }) => {
-	useBodyScrollLock(true);
+	useBodyScrollLock(!isMobile);
+	const Modal = isMobile ? PopUpSlide : SlimModal;
+	const mobileProps = {
+		visible: isOpen,
+		onClose,
+		isSelectorModal: true,
+		fullHeight: false,
+		allowTouchEvents: true,
+	};
+
+	const desktopProps = {
+		onClose,
+		width: '25.4375rem',
+	};
+
+	const closeButton = useCallback(
+		() => (
+			<Button
+				as='button'
+				size='medium'
+				primaryText={strings.RESERVE_NOW_PAY_LATER.GOT_IT}
+				variant='primary'
+				state='default'
+				btnType='black'
+				onClick={onClose}
+			/>
+		),
+		[onClose],
+	);
+
+	const closeButtonMweb = (
+		<div className={buttonMwebLayout}>{closeButton()}</div>
+	);
+
 	return (
 		<Layout>
-			<SlimModal onClose={onClose} width='407px'>
+			<Modal {...(isMobile ? mobileProps : desktopProps)}>
 				<div
 					className={css({
 						display: 'flex',
 						flexDirection: 'column',
 						gap: 'space.24',
 						position: 'relative',
+						padding: isMobile ? '2.0625rem 1rem 1.5rem' : '',
 					})}
 				>
-					<div
-						className={css({
-							display: 'flex',
-							flexDirection: 'column',
-							gap: 'space.8',
-							justifyContent: 'center',
-						})}
-					>
+					<div className={modalLayout}>
 						<div className={css({ alignSelf: 'center' })}>
 							<FailedExclamation />
 						</div>
@@ -88,27 +135,21 @@ export const ReserveNowPayLaterFailureModal = ({
 							</div>
 						</div>
 					</div>
-					<Button
-						as='button'
-						size='medium'
-						primaryText={strings.RESERVE_NOW_PAY_LATER.GOT_IT}
-						variant='primary'
-						state={'default'}
-						btnType='black'
-						onClick={onClose}
-					/>
-					<button
-						onClick={onClose}
-						className={css({
-							position: 'absolute',
-							right: '-space.16',
-							top: '-space.16',
-						})}
-					>
-						<Close />
-					</button>
+					{isMobile ? closeButtonMweb : closeButton()}
+					<Conditional if={!isMobile}>
+						<button
+							onClick={onClose}
+							className={css({
+								position: 'absolute',
+								right: '-space.16',
+								top: '-space.16',
+							})}
+						>
+							<Close />
+						</button>
+					</Conditional>
 				</div>
-			</SlimModal>
+			</Modal>
 		</Layout>
 	);
 };

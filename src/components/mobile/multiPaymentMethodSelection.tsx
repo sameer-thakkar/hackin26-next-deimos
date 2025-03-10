@@ -80,6 +80,7 @@ const PaymentContent = styled.div<{
 	$isLastCard: boolean;
 	$hasOnlySinglePaymentMethod: boolean;
 	$decreaseOpacity?: boolean;
+	$isReserveNowPayLaterSelected?: boolean;
 }>`
 	padding: 1.5rem 0;
 	border-bottom: 1px solid ${colors.GREY.G7};
@@ -88,8 +89,9 @@ const PaymentContent = styled.div<{
 	gap: 12px;
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 
-	${({ $hasOnlySinglePaymentMethod }) =>
-		$hasOnlySinglePaymentMethod && 'padding-top: 0.75rem'};
+	${({ $hasOnlySinglePaymentMethod, $isReserveNowPayLaterSelected }) =>
+		($hasOnlySinglePaymentMethod || $isReserveNowPayLaterSelected) &&
+		'padding:0; padding-top: 0.75rem'};
 	${({ $isLastCard }) => $isLastCard && 'border-bottom: initial'};
 `;
 
@@ -102,6 +104,7 @@ const MobileMultiPaymentMethodSelection = ({
 	supportedPaymentMethods,
 	minimumEligibleAmountUSD,
 	isMobile,
+	isReserveNowPayLaterSelected,
 }: {
 	availablePaymentMethods?: TAvailablePaymentMethod[];
 	supportedPaymentMethods?: Array<any>;
@@ -111,6 +114,7 @@ const MobileMultiPaymentMethodSelection = ({
 	renderCardDetails: any;
 	minimumEligibleAmountUSD?: number;
 	isMobile?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 }) => {
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -136,16 +140,28 @@ const MobileMultiPaymentMethodSelection = ({
 		<PaymentLayout id={PAYMENT_METHODS_CONTAINER_ID} ref={containerRef}>
 			<Heading>
 				<h3 data-qa-marker='card-deatils-header'>
-					{hasOnlySinglePaymentMethod
+					{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected
 						? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
 						: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 				</h3>
-				<Conditional if={!hasOnlySinglePaymentMethod}>
+				<Conditional
+					if={
+						!(
+							hasOnlySinglePaymentMethod ||
+							isReserveNowPayLaterSelected
+						)
+					}
+				>
 					<div className='total-payment-available'>
 						{strings.formatString(
 							strings.NUMBER_OF_PAYMENT_METHODS,
 							availablePaymentMethods?.length ?? 0,
 						)}
+					</div>
+				</Conditional>
+				<Conditional if={isReserveNowPayLaterSelected}>
+					<div className='total-payment-available'>
+						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
 					</div>
 				</Conditional>
 			</Heading>
@@ -194,13 +210,24 @@ const MobileMultiPaymentMethodSelection = ({
 								}
 								$isLastCard={
 									availablePaymentMethods?.length ===
-									index + 1
+										index + 1 ||
+									!!isReserveNowPayLaterSelected
+								}
+								$isReserveNowPayLaterSelected={
+									!!isReserveNowPayLaterSelected
 								}
 								tabIndex={0}
 								role='button'
 								$decreaseOpacity={decreaseOpacity}
 							>
-								<Conditional if={!hasOnlySinglePaymentMethod}>
+								<Conditional
+									if={
+										!(
+											hasOnlySinglePaymentMethod ||
+											!!isReserveNowPayLaterSelected
+										)
+									}
+								>
 									<RadioButtonWrapper
 										id={`radio-button-${paymentMethod}`}
 										aria-checked={isSelected}

@@ -5,6 +5,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { ChevronUp } from 'Assets/svg/checkout/chevron';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useDelay } from 'Hooks/useDelay';
 
 import { strings } from 'Constants/strings';
@@ -43,15 +44,22 @@ const PriceBlock = styled.div<{ $renderEl: boolean }>`
 export const PriceDetailWithTransition = ({
 	priceAsString,
 	onClick,
+	isReserveNowPayLaterSelected,
 }: {
 	priceAsString: string | null;
 	onClick: (position: string) => void;
+	isReserveNowPayLaterSelected?: boolean;
 }) => {
 	const animate = useDelay(50);
+	const { pricePayableToday } = useRnpl();
 
 	return (
 		<PriceBlock $renderEl={animate}>
-			<div>{priceAsString}</div>
+			<div>
+				{isReserveNowPayLaterSelected
+					? pricePayableToday
+					: priceAsString}
+			</div>
 			<button onClick={() => onClick('Bottom CTA')}>
 				<div data-qa-marker='view-details'>
 					{strings.CMN_DETAILS.view}

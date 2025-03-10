@@ -41,7 +41,78 @@ const PaymentDisplayName = styled.div<{ $disabled: boolean }>`
 		$disabled ? 'rgba(136, 136, 136, 1)' : 'rgba(68, 68, 68, 1)'};
 `;
 
-const PaymentMethod = ({
+const PaymentDisplaySmall = styled(PaymentDisplayName)`
+	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
+`;
+
+const container = css({
+	display: 'flex',
+	flexDirection: 'column',
+	marginTop: 'space.80',
+	gap: 'space.32',
+});
+
+const listing = css({
+	padding: 'space.20',
+	borderRadius: 16,
+	border: '1px solid rgba(226, 226, 226, 1)',
+	display: 'flex',
+	flexDirection: 'column',
+});
+
+const radioButtonLayout = css({
+	display: 'flex',
+	alignItems: 'center',
+	gap: 'space.16',
+});
+
+const alignItemsStart = css({
+	alignItems: 'flex-start',
+	gap: 'space.8',
+});
+
+const radioSVG = css({
+	'& > svg': {
+		height: '1.25rem',
+		alignSelf: 'flex-start',
+		display: 'inline',
+	},
+});
+
+const descriptionContainer = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.4',
+	alignItems: 'flex-start',
+});
+
+const descriptionStyle = css({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'rgba(68, 68, 68, 1)',
+	textAlign: 'left',
+});
+
+const descriptionStyleMobile = css({
+	textStyle: 'Semantics/Para/Small',
+	color: 'rgba(68, 68, 68, 1)',
+	textAlign: 'left',
+});
+
+const disabledDescription = css({
+	color: 'rgba(136, 136, 136, 1)',
+});
+
+const paymentTitle = css({
+	display: 'flex',
+	gap: 'space.4',
+	alignItems: 'center',
+});
+
+const space2 = css({
+	gap: 'space.2 !important',
+});
+
+export const PaymentMethod = ({
 	isSelected,
 	title,
 	desc,
@@ -49,6 +120,7 @@ const PaymentMethod = ({
 	disabled = false,
 	onRadioButtonToggle,
 	paymentName,
+	isMobile,
 }: {
 	isSelected: boolean;
 	title: string | ReactElement;
@@ -57,68 +129,60 @@ const PaymentMethod = ({
 	disabled?: boolean;
 	onRadioButtonToggle: () => void;
 	paymentName: string;
-}) => (
-	<>
-		<button
-			onClick={onRadioButtonToggle}
-			className={`${hasBottomSpacing ? spacingBottom : spacingTop} ${css({
-				display: 'flex',
-				alignItems: 'center',
-				gap: 'space.16',
+	isMobile?: boolean;
+}) => {
+	const spacingClassOnTheBasisOfProp = hasBottomSpacing
+		? spacingBottom
+		: spacingTop;
+	const spacingClass = isMobile ? '' : spacingClassOnTheBasisOfProp;
 
-				'& > svg': {
-					height: '1.25rem',
-					alignSelf: 'flex-start',
-					display: 'inline',
-				},
-			})}`}
-		>
-			<RadioButton
-				paymentMethod={paymentName}
-				disabled={disabled}
-				isSelected={isSelected}
-			/>
-			<div
-				className={css({
-					display: 'flex',
-					flexDirection: 'column',
-					gap: 'space.4',
-					alignItems: 'flex-start',
-				})}
+	const DisplayName = isMobile ? PaymentDisplaySmall : PaymentDisplayName;
+	const description = isMobile ? descriptionStyleMobile : descriptionStyle;
+
+	return (
+		<>
+			<button
+				onClick={onRadioButtonToggle}
+				className={`${spacingClass} ${radioButtonLayout} ${
+					isMobile ? alignItemsStart : ''
+				}`}
 			>
-				<PaymentDisplayName $disabled={disabled}>
-					{title}
-				</PaymentDisplayName>
-				<Conditional if={!!desc}>
-					<div
-						className={`${css({
-							textStyle: 'Semantics/Para/Regular',
-							color: 'rgba(68, 68, 68, 1)',
-							textAlign: 'left',
-						})} ${
-							disabled
-								? css({
-										color: 'rgba(136, 136, 136, 1)',
-								  })
-								: ''
-						}`}
-					>
-						{desc}
-					</div>
-				</Conditional>
-			</div>
-		</button>
-		<Conditional if={hasBottomSpacing}>
-			<div
-				className={css({
-					borderBottom: '1px solid rgba(226, 226, 226, 1)',
-					marginLeft: '-space.20',
-					marginRight: '-space.20',
-				})}
-			/>
-		</Conditional>
-	</>
-);
+				<div className={radioSVG}>
+					<RadioButton
+						paymentMethod={paymentName}
+						disabled={disabled}
+						isSelected={isSelected}
+					/>
+				</div>
+				<div
+					className={`${descriptionContainer} ${
+						isMobile ? space2 : ''
+					}`}
+				>
+					<DisplayName $disabled={disabled}>{title}</DisplayName>
+					<Conditional if={!!desc}>
+						<div
+							className={`${description} ${
+								disabled ? disabledDescription : ''
+							}`}
+						>
+							{desc}
+						</div>
+					</Conditional>
+				</div>
+			</button>
+			<Conditional if={hasBottomSpacing}>
+				<div
+					className={css({
+						borderBottom: '1px solid rgba(226, 226, 226, 1)',
+						marginLeft: isMobile ? '-space.12' : '-space.20',
+						marginRight: isMobile ? '-space.12' : '-space.20',
+					})}
+				/>
+			</Conditional>
+		</>
+	);
+};
 
 export const ReserveNowPaymentSection = ({
 	isReserveNowPayLaterSelected,
@@ -166,25 +230,9 @@ export const ReserveNowPaymentSection = ({
 	};
 
 	return (
-		<div
-			className={css({
-				display: 'flex',
-				flexDirection: 'column',
-				marginTop: 'space.80',
-				gap: 'space.32',
-			})}
-			ref={containerRef}
-		>
+		<div className={container} ref={containerRef}>
 			<Heading>{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}</Heading>
-			<div
-				className={css({
-					padding: 'space.20',
-					borderRadius: 16,
-					border: '1px solid rgba(226, 226, 226, 1)',
-					display: 'flex',
-					flexDirection: 'column',
-				})}
-			>
+			<div className={listing}>
 				<PaymentMethod
 					isSelected={!isReserveNowPayLaterSelected}
 					title={strings.RESERVE_NOW_PAY_LATER.PAY_NOW}
@@ -200,13 +248,7 @@ export const ReserveNowPaymentSection = ({
 				<PaymentMethod
 					isSelected={isReserveNowPayLaterSelected}
 					title={
-						<div
-							className={css({
-								display: 'flex',
-								gap: 'space.4',
-								alignItems: 'center',
-							})}
-						>
+						<div className={paymentTitle}>
 							<div>
 								{
 									strings.RESERVE_NOW_PAY_LATER

@@ -166,6 +166,10 @@ const ReserveNowPayLaterBlock = styled.div`
 		rgba(214, 248, 255, 0.2) 75%,
 		rgba(214, 248, 255, 0) 100%
 	);
+
+	& > button {
+		text-align: left;
+	}
 `;
 
 type INextAvailableBoosterProps = {
@@ -569,11 +573,7 @@ const VariantCard = ({
 						</Conditional>
 					</TextBlock>
 					<Conditional
-						if={
-							isDesktop &&
-							isAvailable &&
-							isReserveNowPayLaterFlowEnabled
-						}
+						if={isAvailable && isReserveNowPayLaterFlowEnabled}
 					>
 						<ReserveNowPayLaterBlock>
 							<div>

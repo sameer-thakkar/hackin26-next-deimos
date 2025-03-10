@@ -6,11 +6,15 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
+import { WalletSmall } from 'Assets/svg/rnpl';
+
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
@@ -52,20 +56,24 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const BOTTOM_BAR_Z_INDEX = 1000;
+
+const layout = css({
+	display: 'flex',
+	flexDirection: 'row',
+	justifyContent: 'space-between',
+	alignItems: 'center',
+	gap: '1rem',
+});
+
 export const StyledBottomBar = styled.div`
 	width: 100%;
 	border-radius: 1px;
 	background-color: ${colors.WHITE};
 	box-shadow: 0px -2px 6px rgba(0, 0, 0, 0.08);
 	position: fixed;
-	flex-direction: row;
 	bottom: 0;
 	left: 0;
 	padding: 0.875rem 1rem;
-	align-items: center;
-	display: flex;
-	gap: 1rem;
-	justify-content: space-between;
 
 	&.bottom-bar-show {
 		z-index: ${BOTTOM_BAR_Z_INDEX};
@@ -77,6 +85,7 @@ export const StyledBottomBar = styled.div`
 		row-gap: 0.25rem;
 		flex: 1;
 	}
+
 	.tour {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		text-align: left;
@@ -93,7 +102,34 @@ export const StyledBottomBar = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
 	}
+
+	&:has(.rnpl-banner) {
+		box-shadow: none;
+		border-top: 1px solid rgba(226, 226, 226, 1);
+	}
+
+	.rnpl-banner {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		background: linear-gradient(
+			0deg,
+			rgba(214, 248, 255, 0.4),
+			rgba(214, 248, 255, 0.4)
+		);
+		background-color: white;
+		width: 100%;
+		margin-left: -0.875rem;
+		margin-right: -0.875rem;
+		padding: 0.5rem 1rem;
+		display: flex;
+		gap: 4px;
+		color: rgba(0, 68, 82, 1);
+		position: absolute;
+		top: -37px;
+		display: flex;
+		align-items: center;
+	}
 `;
+
 const ButtonWrapper = styled.div<{ $isFullWidth?: boolean }>`
 	width: ${({ $isFullWidth }) => ($isFullWidth ? '100%' : '10.1875rem')};
 	height: 2.75rem;
@@ -128,6 +164,7 @@ const BottomBarElements = ({
 	onProceedToCheckout,
 	showHoHoExperimentV2,
 	isNewSelectPage = false,
+	shouldRenderRnplBanner = false,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -137,6 +174,8 @@ const BottomBarElements = ({
 	} = useLiveInventorySupport({
 		tourGroupId: Number(id),
 	});
+
+	const { isReserveNowPayLaterFlowEnabled, pricePayableToday } = useRnpl();
 
 	const dispatch = useDispatch();
 
@@ -365,42 +404,59 @@ const BottomBarElements = ({
 				show ? 'bottom-bar-show' : ''
 			} ${containerClassName}`}
 		>
-			<Conditional if={booking?.selectedTourId || !isNewSelectPage}>
-				<div className='info'>
-					<Conditional if={!isOpenDated}>
-						<LSpan className='tour'>{getTitleText()}</LSpan>
-					</Conditional>
-
-					<Conditional if={!instantCheckout}>
-						<LSpan className='date-time block'>
-							{subtitleTextOverride ?? getSubtitleText()}
-						</LSpan>
-					</Conditional>
+			<Conditional
+				if={isReserveNowPayLaterFlowEnabled && shouldRenderRnplBanner}
+			>
+				<div className='rnpl-banner'>
+					<div>
+						<WalletSmall />
+					</div>
+					<div>
+						{strings.formatString(
+							strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_AT,
+							pricePayableToday,
+						)}
+					</div>
 				</div>
 			</Conditional>
+			<div className={layout}>
+				<Conditional if={booking?.selectedTourId || !isNewSelectPage}>
+					<div className='info'>
+						<Conditional if={!isOpenDated}>
+							<LSpan className='tour'>{getTitleText()}</LSpan>
+						</Conditional>
 
-			<ButtonWrapper
-				$isFullWidth={!booking?.selectedTourId && isNewSelectPage}
-			>
-				<Button
-					as={'button'}
-					onClick={onClick}
-					primaryText={
-						isNewSelectPage && !booking?.selectedTourId
-							? strings.CBB_CHECK_AVAIL
-							: strings.NEXT
-					}
-					state={
-						isLiveInventoryCheckInProgress
-							? 'loading'
-							: deactivateNextButton
-							? 'disabled'
-							: 'default'
-					}
-					data-qa-marker={'bottom-bar-next-button'}
-					data-qa-id={'bottom-bar-next-button'}
-				/>
-			</ButtonWrapper>
+						<Conditional if={!instantCheckout}>
+							<LSpan className='date-time block'>
+								{subtitleTextOverride ?? getSubtitleText()}
+							</LSpan>
+						</Conditional>
+					</div>
+				</Conditional>
+
+				<ButtonWrapper
+					$isFullWidth={!booking?.selectedTourId && isNewSelectPage}
+				>
+					<Button
+						as={'button'}
+						onClick={onClick}
+						primaryText={
+							isNewSelectPage && !booking?.selectedTourId
+								? strings.CBB_CHECK_AVAIL
+								: strings.NEXT
+						}
+						state={
+							isLiveInventoryCheckInProgress
+								? 'loading'
+								: deactivateNextButton
+								? 'disabled'
+								: 'default'
+						}
+						data-qa-marker={'bottom-bar-next-button'}
+						data-qa-id={'bottom-bar-next-button'}
+					/>
+				</ButtonWrapper>
+			</div>
 		</StyledBottomBar>
 	);
 };

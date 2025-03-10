@@ -801,6 +801,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 					}
 					checkoutAmount={this.getProcessedData().billablePrice}
 					isMobile
+					isReserveNowPayLaterSelected={
+						this.state.isReserveNowPayLaterSelected
+					}
 				/>
 			</div>
 		);

@@ -59,6 +59,8 @@ export const ItinerarySwipeSheet = ({
 	isOpen,
 	id,
 	shouldTrackHomeCurrencyExperiment,
+	isReserveNowPayLaterDisabled,
+	isReserveNowPayLaterSelected,
 }: {
 	isOpen: boolean;
 	isCombo: boolean;
@@ -68,6 +70,8 @@ export const ItinerarySwipeSheet = ({
 	seatNumbers?: string[];
 	closeSwipeSheet: (position: string) => void;
 	shouldTrackHomeCurrencyExperiment?: boolean;
+	isReserveNowPayLaterDisabled?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 }) => {
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
@@ -191,6 +195,12 @@ export const ItinerarySwipeSheet = ({
 								setScrollTriggeredByMachine(true);
 							}
 						}}
+						isReserveNowPayLaterDisabled={
+							isReserveNowPayLaterDisabled
+						}
+						isReserveNowPayLaterSelected={
+							isReserveNowPayLaterSelected
+						}
 					/>
 				</div>
 				<Conditional

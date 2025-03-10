@@ -527,6 +527,7 @@ const MultiPaymentMethodSelection = ({
 				supportedPaymentMethods={supportedPaymentMethods}
 				minimumEligibleAmountUSD={minimumEligibleAmountUSD}
 				isMobile={isMobile}
+				isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 			/>
 		);
 	}

@@ -52,6 +52,7 @@ import {
 	getPricePayable,
 	getRetailPriceInUSD,
 } from 'Utils/breakupUtils';
+import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { hasRedirectedFromPaymentFlow } from 'Utils/paymentUtils';
 import { hasComboVariants } from 'Utils/productUtils';
@@ -84,15 +85,25 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { PaymentSection } from './reserveNowPayLater/paymentSection';
 import { CheckoutFootnote } from './checkoutFootnote';
 import { BookingItineraryCard as NewBookingItineraryCard } from './compactBookingItineraryCard';
 import ContextualErrorCard from './contextualErrorCard';
 import { PromoCode } from './promoCode';
 
 const LivePriceModal = dynamic(
-	() => import('Components/common/livePriceModal'),
+	() =>
+		import(
+			/* webpackChunkName: 'LivePriceModal' */ 'Components/common/livePriceModal'
+		),
 );
 
+const ReserveNowPayLaterFailureModal = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ReserveNowPayLaterFailureModal' */
+		'Components/common/reserveNowPayLater/failureModal'
+	).then(module => module.ReserveNowPayLaterFailureModal),
+);
 const ReleaseModalWrapper = styled.div`
 	padding: 1.5rem;
 	h3 {
@@ -160,6 +171,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		livePricingReady: false,
 		showLoader: true,
 		livePriceCheckInProgress: false,
+		isReserveNowPayLaterSelected: false,
+		isReserveNowPayLaterDisabled: false,
+		isReserveNowPayLaterFailureModalOpen: false,
 	};
 
 	bookingContainerRef: Ref<HTMLDivElement> = createRef();
@@ -554,6 +568,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (!bookingDataValidity) return;
 
 		if (bookingDataValidity.isValid) {
+			if (this.state.isReserveNowPayLaterSelected) {
+				trackEvent({
+					eventName: 'Checkout Page Drawer Opened',
+					'Drawer Type': 'RNPL Unavailable',
+				});
+
+				return this.setState({
+					isReserveNowPayLaterFailureModalOpen: true,
+				});
+			}
+
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
 			}
@@ -710,7 +735,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				<ApplePayButton lang={lang} onClick={onClickCallback} />
 				<PayPalButton
 					onClick={onClickCallback}
-					paypalSDKOnClick={this.onMakeBooking}
+					paypalSDKOnClick={this.onMakeBooking as any}
 					validateRequest={() => {
 						this.setState({
 							forceValidate: true,
@@ -761,6 +786,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showLivePricePopup,
 			showLoader,
 			livePriceCheckInProgress,
+			isReserveNowPayLaterFailureModalOpen,
+			isReserveNowPayLaterSelected,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -774,7 +801,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			return <BrandLoader isLoading />;
 		}
 
-		const { pricePayable, profileType } = this.getProcessedData();
+		const { pricePayable, profileType, currency } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
 		let { callToAction } = this.getButtonAction();
 		const bookingStatus = this.getBookingStatus(booking);
@@ -789,6 +816,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const shouldRenderPaypalViaSDK = supportedPaymentMethods?.filter(
 			({ paymentMethod }: any) => paymentMethod === PAYMENT_METHOD.PAYPAL,
 		)?.[0]?.metadata;
+		const noPricePayable = formatPrice(0, currency);
 
 		return (
 			<div
@@ -882,7 +910,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 										isApplePaySelected,
 										isPayPalSelected,
 										isGooglePaySelected,
-										callToAction,
+										callToAction:
+											isReserveNowPayLaterSelected
+												? strings.formatString(
+														strings
+															.RESERVE_NOW_PAY_LATER
+															.BOOK_NOW_AT,
+														noPricePayable,
+												  )
+												: callToAction,
 										onClickCallback,
 										dataQaMarker: 'Confirm & pay',
 								  })
@@ -896,6 +932,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						showTimerStrip={showTimer}
 						shouldTrackHomeCurrencyExperiment={
 							shouldTrackHomeCurrencyExperiment
+						}
+						isReserveNowPayLaterSelected={
+							isReserveNowPayLaterSelected
+						}
+						isReserveNowPayLaterDisabled={
+							this.state.isReserveNowPayLaterDisabled
 						}
 					/>
 
@@ -920,6 +962,19 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</BookingUserDetails>
 
 					<FlexibleCancellationToggle isMobile />
+					<PaymentSection
+						isReserveNowPayLaterSelected={
+							this.state.isReserveNowPayLaterSelected
+						}
+						isReserveNowPayLaterDisabled={
+							this.state.isReserveNowPayLaterDisabled
+						}
+						onRadioButtonToggle={state => {
+							this.setState({
+								isReserveNowPayLaterSelected: state,
+							});
+						}}
+					/>
 
 					<Conditional if={pricePayable}>
 						{this.getPaymentSection()}
@@ -966,6 +1021,22 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							}}
 						/>
 					</Conditional>
+					<ReserveNowPayLaterFailureModal
+						isMobile
+						isOpen={isReserveNowPayLaterFailureModalOpen}
+						onClose={() => {
+							trackEvent({
+								eventName: 'Checkout Page Drawer Closed',
+								'Drawer Type': 'RNPL Unavailable',
+							});
+
+							this.setState({
+								isReserveNowPayLaterSelected: false,
+								isReserveNowPayLaterDisabled: true,
+								isReserveNowPayLaterFailureModalOpen: false,
+							});
+						}}
+					/>
 				</div>
 			</div>
 		);
