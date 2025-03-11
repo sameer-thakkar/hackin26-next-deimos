@@ -165,6 +165,7 @@ export interface TVoucherData {
 	bookingDetails: {
 		status: BOOKING_STATUS;
 		extraInformationHtml: string;
+		additionalInfo: string;
 		redemptionInstructionV2?: IRedemptionInstruction;
 		calloutInstructionsHtml: string;
 		bookingID: string;

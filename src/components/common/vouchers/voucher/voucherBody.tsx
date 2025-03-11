@@ -1,10 +1,12 @@
-import React, { useMemo, useState } from 'react';
+import type { ReactNode } from 'react';
+import { useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import dayjs from 'dayjs';
 
 import type { IRedemptionInstruction } from '@headout/aqua';
 import {
+	AdditionalInformation,
 	getHideProtectedTicket,
 	RedemptionGeneralInstructions,
 	RedemptionLocation,
@@ -78,11 +80,6 @@ const VoucherBody = ({
 	currentPage = 1,
 }: TVoucherData) => {
 	const isDesktop = PlatformUtils.isDesktop();
-	const [isRedemptionInstructionOpen, setIsRedemptionInstructionOpen] =
-		useState<boolean>(true);
-	const [isGeneralInstructionOpen, setIsGeneralInstructionOpen] =
-		useState<boolean>(true);
-	const [isPoliciesOpen, setIsPoliciesOpen] = useState<boolean>(true);
 
 	const {
 		extraInformationHtml,
@@ -110,6 +107,7 @@ const VoucherBody = ({
 		experienceCountry: experience,
 		cardCountry: card,
 		redemptionInstructionV2,
+		additionalInfo,
 		isOpenDated,
 		slotSubmissionLink,
 		availableSlotsLink,
@@ -489,58 +487,13 @@ const VoucherBody = ({
 			<Conditional
 				if={extraInformationHtml && !hasStructuredRedemptionInstruction}
 			>
-				<div>
-					<hr className='my-24' />
-					<VoucherFooterSection
-						onClick={() =>
-							setIsRedemptionInstructionOpen(prev => !prev)
-						}
-						open
-						data-testid='qaid-voucher-footer-section'
-					>
-						<summary
-							className='flex-row'
-							data-testid='qaid-summary'
-						>
-							<NewLH1
-								data-testid='qaid-important-instructions-heading'
-								textStyle='Semantics/Heading/Medium'
-								color='semantic.text.grey.1'
-								mb={'space.8'}
-							>
-								{strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
-							</NewLH1>
-							<div
-								className={`arrow-icon ${
-									isRedemptionInstructionOpen ? 'rotate' : ''
-								}`}
-								data-testid='qaid-arrow-icon'
-							>
-								<svg
-									width='16'
-									height='11'
-									viewBox='0 0 20 11'
-									fill='none'
-									xmlns='http://www.w3.org/2000/svg'
-								>
-									<path
-										d='M1 1L10.3333 9L19 1'
-										stroke='#444'
-										strokeWidth='2'
-									></path>
-								</svg>
-							</div>
-						</summary>
-						<div
-							className='redemption-instruction'
-							data-testid='qaid-redemption-instruction'
-						>
-							<RedemptionInstruction
-								data={extraInformationHtml}
-							/>
-						</div>
-					</VoucherFooterSection>
-				</div>
+				<VoucherSection
+					title={strings.VOUCHER.IMPORTANT_INSTRUCTIONS}
+					headingTestId={'qaid-important-instructions-heading'}
+					contentTestId={'qaid-redemption-instruction'}
+				>
+					<RedemptionInstruction data={extraInformationHtml} />
+				</VoucherSection>
 			</Conditional>
 
 			<Conditional
@@ -549,209 +502,84 @@ const VoucherBody = ({
 					showGeneralInstructions
 				}
 			>
-				<div>
-					<hr className='my-24' />
-					<VoucherFooterSection
-						onClick={() =>
-							setIsGeneralInstructionOpen(prev => !prev)
-						}
-						open
-						data-testid='qaid-voucher-footer-section'
-					>
-						<summary
-							className='flex-row mb-20'
-							data-testid='qaid-general-instructions-summary'
-						>
-							<div>
-								<NewLH1
-									data-testid='qaid-general-instructions-heading'
-									textStyle='Semantics/Heading/Medium'
-									color='semantic.text.grey.1'
-								>
-									{strings.MTICKETS.GENERAL_INSTRUCTIONS}
-								</NewLH1>
-							</div>
-							<div
-								className={`arrow-icon ${
-									isGeneralInstructionOpen ? 'rotate' : ''
-								}`}
-								data-testid='qaid-arrow-icon'
-							>
-								<svg
-									width='16'
-									height='11'
-									viewBox='0 0 20 11'
-									fill='none'
-									xmlns='http://www.w3.org/2000/svg'
-								>
-									<path
-										d='M1 1L10.3333 9L19 1'
-										stroke='#444'
-										strokeWidth='2'
-									></path>
-								</svg>
-							</div>
-						</summary>
-						<div
-							className='redemption-instruction'
-							data-testid='qaid-redemption-general-instructions'
-						>
-							{redemptionInstructionV2?.instructions ? (
-								<RedemptionGeneralInstructions
-									{...redemptionInstructionV2.instructions}
-								/>
-							) : null}
-						</div>
-					</VoucherFooterSection>
-				</div>
+				<VoucherSection
+					title={strings.MTICKETS.GENERAL_INSTRUCTIONS}
+					headingTestId={'qaid-general-instructions-heading'}
+					contentTestId={'qaid-redemption-general-instructions'}
+				>
+					{redemptionInstructionV2?.instructions ? (
+						<RedemptionGeneralInstructions
+							{...redemptionInstructionV2.instructions}
+						/>
+					) : null}
+				</VoucherSection>
 			</Conditional>
 
 			{/* Hide this `Where to Go?` when pickup location is present  */}
 			<Conditional
 				if={hasStructuredRedemptionInstruction && !pickupLocation}
 			>
-				<div>
-					<hr className='my-24' />
-					<VoucherFooterSection
-						onClick={() =>
-							setIsRedemptionInstructionOpen(prev => !prev)
+				<VoucherSection
+					title={strings.MTICKETS.LOCATION_TITLE}
+					headingTestId={'qaid-location-summary'}
+					contentTestId={'qaid-redemption-location'}
+				>
+					<RedemptionLocation
+						addresses={
+							redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
 						}
-						open
-						data-testid='qaid-voucher-footer-section'
-					>
-						<summary
-							className='flex-row'
-							data-testid='qaid-location-summary'
-						>
-							<div>
-								<NewLH1
-									data-testid='qaid-important-location-heading'
-									textStyle='Semantics/Heading/Medium'
-									color='semantic.text.grey.1'
-								>
-									{strings.MTICKETS.LOCATION_TITLE}
-								</NewLH1>
-							</div>
-							<div
-								className={`arrow-icon ${
-									isRedemptionInstructionOpen ? 'rotate' : ''
-								}`}
-								data-testid='qaid-arrow-icon'
-							>
-								<svg
-									width='16'
-									height='11'
-									viewBox='0 0 20 11'
-									fill='none'
-									xmlns='http://www.w3.org/2000/svg'
-								>
-									<path
-										d='M1 1L10.3333 9L19 1'
-										stroke='#444'
-										strokeWidth='2'
-									></path>
-								</svg>
-							</div>
-						</summary>
-						<div
-							className='mt-8'
-							data-testid='qaid-redemption-location'
-						>
-							<RedemptionLocation
-								addresses={
-									redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
-								}
-								isHostedRedemptionType={
-									!hideCallout &&
-									ticketRedemptionType === 'HOSTED'
-								}
-								ImageViewer={ImageViewer}
-								ticketDeliveryType={deliveryType}
-							/>
-						</div>
-					</VoucherFooterSection>
-				</div>
+						isHostedRedemptionType={
+							!hideCallout && ticketRedemptionType === 'HOSTED'
+						}
+						ImageViewer={ImageViewer}
+						ticketDeliveryType={deliveryType}
+					/>
+				</VoucherSection>
+			</Conditional>
+
+			<Conditional if={!!additionalInfo}>
+				<VoucherSection
+					title={strings.MTICKETS.ADDITIONAL_INFORMATION}
+					headingTestId={'qaid-additiona-information-heading'}
+					contentTestId={'qaid-additional-information'}
+				>
+					<AdditionalInformation
+						additionalInformation={additionalInfo}
+					/>
+				</VoucherSection>
 			</Conditional>
 
 			<Conditional
 				if={hasStructuredRedemptionInstruction && cancellationPolicy}
 			>
-				<div>
-					<hr className='my-24' />
-					<VoucherFooterSection
-						onClick={() => setIsPoliciesOpen(prev => !prev)}
-						open
-						data-testid='qaid-voucher-footer-section'
-					>
-						<summary
-							className='flex-row mb-20'
-							data-testid='qaid-summary'
-						>
-							<div>
-								<NewLH1
-									data-testid='qaid-policies-heading'
-									textStyle='Semantics/Heading/Medium'
-									color='semantic.text.grey.1'
-								>
-									{strings.MTICKETS.POLICIES}
-								</NewLH1>
-							</div>
-							<div
-								className={`arrow-icon ${
-									isPoliciesOpen ? 'rotate' : ''
-								}`}
-								data-testid='qaid-arrow-icon'
-							>
-								<svg
-									width='16'
-									height='11'
-									viewBox='0 0 20 11'
-									fill='none'
-									xmlns='http://www.w3.org/2000/svg'
-								>
-									<path
-										d='M1 1L10.3333 9L19 1'
-										stroke='#444'
-										strokeWidth='2'
-									></path>
-								</svg>
-							</div>
-						</summary>
-						<div
-							className='redemption-instruction'
-							data-testid='qaid-policies'
-						>
-							<RedemptionPolicies
-								cancellationPolicy={cancellationPolicy}
-							/>
-						</div>
-					</VoucherFooterSection>
-				</div>
+				<VoucherSection
+					title={strings.MTICKETS.POLICIES}
+					headingTestId={'qaid-policies-heading'}
+					contentTestId={'qaid-policies'}
+				>
+					<RedemptionPolicies
+						cancellationPolicy={cancellationPolicy}
+					/>
+				</VoucherSection>
 			</Conditional>
 
 			<Conditional
 				if={!hasStructuredRedemptionInstruction && cancellationPolicy}
 			>
-				<div>
-					<hr className='my-24' />
-					<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
-						<NewLH3
-							textStyle='Semantics/Heading/Medium'
-							color='semantic.text.grey.1'
-						>
-							{strings.VOUCHER.CANCELLATION_POLICY}
-						</NewLH3>
-						<Text
-							className={cx(
-								'description',
-								css({ fontSize: '14px' }),
-							)}
-							textStyle={'Semantics/Para/Regular'}
-						>
-							{cancellationPolicy}
-						</Text>
-					</VoucherCancellationPolicy>
-				</div>
+				<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
+					<NewLH3
+						textStyle='Semantics/Heading/Medium'
+						color='semantic.text.grey.1'
+					>
+						{strings.VOUCHER.CANCELLATION_POLICY}
+					</NewLH3>
+					<Text
+						className={cx('description', css({ fontSize: '14px' }))}
+						textStyle={'Semantics/Para/Regular'}
+					>
+						{cancellationPolicy}
+					</Text>
+				</VoucherCancellationPolicy>
 			</Conditional>
 
 			<Conditional if={vendorName}>
@@ -830,6 +658,67 @@ const VoucherBody = ({
 				/>
 			</Conditional>
 		</VoucherContainer>
+	);
+};
+
+const VoucherSection = ({
+	children,
+	title,
+	headingTestId,
+	contentTestId,
+}: {
+	children: ReactNode;
+	title: string;
+	headingTestId: string;
+	contentTestId: string;
+}) => {
+	const [isOpen, setIsOpen] = useState(false);
+
+	return (
+		<div>
+			<hr className='my-24' />
+			<VoucherFooterSection
+				onClick={() => setIsOpen(prev => !prev)}
+				open
+				data-testid='qaid-voucher-footer-section'
+			>
+				<summary className='flex-row mb-20' data-testid='qaid-summary'>
+					<div>
+						<NewLH1
+							data-testid={headingTestId}
+							textStyle='Semantics/Heading/Medium'
+							color='semantic.text.grey.1'
+						>
+							{title}
+						</NewLH1>
+					</div>
+					<div
+						className={`arrow-icon ${isOpen ? 'rotate' : ''}`}
+						data-testid='qaid-arrow-icon'
+					>
+						<svg
+							width='16'
+							height='11'
+							viewBox='0 0 20 11'
+							fill='none'
+							xmlns='http://www.w3.org/2000/svg'
+						>
+							<path
+								d='M1 1L10.3333 9L19 1'
+								stroke='#444'
+								strokeWidth='2'
+							></path>
+						</svg>
+					</div>
+				</summary>
+				<div
+					className='redemption-instruction'
+					data-testid={contentTestId}
+				>
+					{children}
+				</div>
+			</VoucherFooterSection>
+		</div>
 	);
 };
 
