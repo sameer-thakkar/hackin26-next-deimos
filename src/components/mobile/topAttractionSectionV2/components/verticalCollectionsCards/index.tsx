@@ -59,6 +59,7 @@ const VerticalCollectionCards = ({
 		isSeeAllLabelVisible,
 		ctaLabel,
 		handleShowMoreClick,
+		hideCta,
 	} = useCollectionVisibility(
 		totalCollections,
 		cityCode,
@@ -111,7 +112,9 @@ const VerticalCollectionCards = ({
 					))}
 			</RenderOneOf>
 
-			<Conditional if={areCardsVisible && totalCollections > 0}>
+			<Conditional
+				if={!hideCta && areCardsVisible && totalCollections > 0}
+			>
 				<TrackableViewportCta
 					ctaRef={showMoreCtaRef}
 					trackEventsData={{

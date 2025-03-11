@@ -78,5 +78,6 @@ export const useCollectionVisibility = (
 		isSeeAllLabelVisible,
 		ctaLabel,
 		handleShowMoreClick,
+		hideCta: isSeeAllLabelVisible,
 	};
 };
