@@ -175,7 +175,7 @@ const BottomBarElements = ({
 		tourGroupId: Number(id),
 	});
 
-	const { isReserveNowPayLaterFlowEnabled, pricePayableToday } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 
 	const dispatch = useDispatch();
 
@@ -412,10 +412,7 @@ const BottomBarElements = ({
 						<WalletSmall />
 					</div>
 					<div>
-						{strings.formatString(
-							strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_AT,
-							pricePayableToday,
-						)}
+						{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
 					</div>
 				</div>
 			</Conditional>
