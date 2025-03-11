@@ -97,6 +97,7 @@ export const ProductImage = styled.div<{
 }>`
 	overflow: hidden;
 	isolation: isolate;
+	position: relative;
 	border-radius: ${({ $carousel }) => ($carousel ? '0.5rem' : '0.25rem')};
 	${({ isTopPicks }) =>
 		isTopPicks &&
@@ -142,6 +143,7 @@ export const ProductImage = styled.div<{
 export const ProductContent = styled.div<{
 	hasDescriptors?: boolean;
 	isTopPicks?: boolean;
+	$hasSubtext?: boolean;
 }>`
 	display: grid;
 	grid-gap: 0.25rem 0;
@@ -151,7 +153,10 @@ export const ProductContent = styled.div<{
 		'tour-name tour-name'
 		${({ hasDescriptors }) =>
 			hasDescriptors ? `'tour-descriptors tour-descriptors'` : ''}
-		'next-available-date next-available-date'
+		${({ $hasSubtext }) =>
+			$hasSubtext
+				? `'tour-subtext tour-subtext'`
+				: `'next-available-date next-available-date'`}
 		'tour-price tour-price';
 	${({ isTopPicks }) =>
 		isTopPicks &&
@@ -180,10 +185,10 @@ export const L2Booster = styled.div`
 `;
 
 export const ProductRatingContainer = styled.div`
-	grid-area: tour-rating;
-	justify-self: right;
 	display: flex;
 	align-items: center;
+	justify-self: start;
+	margin-right: auto;
 
 	span.rating-count {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
@@ -195,6 +200,18 @@ export const ProductRatingContainer = styled.div`
 		width: 0.75rem;
 		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	}
+`;
+
+export const ProductSubText = styled.p`
+	grid-area: tour-subtext;
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	-webkit-line-clamp: 2;
+	color: ${COLORS.GRAY.G3};
+	margin: 0;
+	padding: 0;
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 `;
 
 export const Ratings = styled.div`
@@ -221,8 +238,12 @@ export const Reviews = styled.span`
 	}
 `;
 
-export const PriceContainer = styled.div<{ $isPinnedCard?: boolean }>`
-	margin-top: ${({ $isPinnedCard }) => ($isPinnedCard ? '2rem' : '0.5rem')};
+export const PriceContainer = styled.div<{
+	$isPinnedCard?: boolean;
+	$hasSubtext?: boolean;
+}>`
+	margin-top: ${({ $isPinnedCard, $hasSubtext }) =>
+		$hasSubtext ? '0.375rem' : $isPinnedCard ? '2rem' : '0.5rem'};
 	grid-area: tour-price;
 	color: ${colors.GREY['66']};
 `;
@@ -310,14 +331,16 @@ export const StyledYourPickContainer = styled.div`
 	}
 `;
 
-export const StyledProductCardTitleWrapper = styled.div`
+export const StyledProductCardTitleWrapper = styled.div<{
+	$hasSubtext?: boolean;
+}>`
 	grid-area: tour-name;
 	span {
 		overflow: hidden;
 		white-space: break-spaces;
 		display: -webkit-box !important;
 		-webkit-box-orient: vertical !important;
-		-webkit-line-clamp: 3;
+		-webkit-line-clamp: ${({ $hasSubtext }) => ($hasSubtext ? '2' : '3')};
 		overflow: hidden;
 		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
 		padding-bottom: 1px;

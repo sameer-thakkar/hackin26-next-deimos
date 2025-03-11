@@ -73,6 +73,7 @@ import {
 	ProductContent,
 	ProductImage,
 	ProductRatingContainer,
+	ProductSubText,
 	Ratings,
 	Reviews,
 	StyledProductCardTitleWrapper,
@@ -115,6 +116,9 @@ const ProductCardComponent = ({
 	onCardVisible,
 	sectionDataPayload: sectionDataPayloadFromProps,
 	showUpdatedProductCard = false,
+	transformProductCard,
+	showBooster = true,
+	showDescriptors = true,
 }: Props) => {
 	const router = useRouter();
 	const isOnScreen = useOnScreen({
@@ -134,12 +138,16 @@ const ProductCardComponent = ({
 		pageType,
 		currentCityCode,
 	} = useSelector(state => {
-		const productCard = cardData ? cardData : getProductCard(state, id);
+		let productCard = cardData ? cardData : getProductCard(state, id);
 		const productCityCode = productCard?.cityCode;
 		const productCity = getCity(state, productCityCode);
 		const pageType = getCurrentPage(state);
 		const currentCityCode = getCurrentCityCode(state);
 		const currentPage = getCurrentPage(state);
+
+		if (transformProductCard) {
+			productCard = transformProductCard(productCard);
+		}
 
 		return {
 			productCityCode,
@@ -305,6 +313,7 @@ const ProductCardComponent = ({
 		microBrandsHighlight,
 		showRatings = true,
 		cityDisplayName,
+		subText,
 	} = productCard;
 	const { l1Booster, l2Booster } = getProductBoosters({
 		productCard,
@@ -332,7 +341,8 @@ const ProductCardComponent = ({
 		false;
 
 	const cashback = getProductCashback(productCard);
-	const hasDescriptors = !!listingPrice && hasInstantConfirmation;
+	const hasDescriptors =
+		showDescriptors && !!listingPrice && hasInstantConfirmation;
 	const ratingsPresent = averageRating > 0 && ratingCount > 0 && showRatings;
 	const hasSpecialOffer =
 		!!listingPrice &&
@@ -340,6 +350,8 @@ const ProductCardComponent = ({
 			microBrandsHighlight,
 		});
 	const isLttProduct = primaryCollection?.id === 167;
+
+	const hasSubtext = !!subText;
 
 	return (
 		<ProductCard
@@ -416,15 +428,16 @@ const ProductCardComponent = ({
 				<ProductContent
 					hasDescriptors={hasDescriptors}
 					isTopPicks={isTopPicks}
+					$hasSubtext={hasSubtext}
 				>
-					<Conditional if={l2Booster}>
+					<Conditional if={showBooster && l2Booster}>
 						<L2Booster>
 							<LSpan className='block l2-booster-label'>
 								{l2Booster}
 							</LSpan>
 						</L2Booster>
 					</Conditional>
-					<StyledProductCardTitleWrapper>
+					<StyledProductCardTitleWrapper $hasSubtext={hasSubtext}>
 						<LinkCTA
 							as='anchor'
 							href={productUrl}
@@ -479,7 +492,11 @@ const ProductCardComponent = ({
 							</Conditional>
 						</Ratings>
 					</ProductRatingContainer>
-					<PriceContainer>
+					<Conditional if={hasSubtext}>
+						<ProductSubText>{subText}</ProductSubText>
+					</Conditional>
+
+					<PriceContainer $hasSubtext={hasSubtext}>
 						<PriceBlock
 							listingPrice={listingPrice}
 							showSavings={true}

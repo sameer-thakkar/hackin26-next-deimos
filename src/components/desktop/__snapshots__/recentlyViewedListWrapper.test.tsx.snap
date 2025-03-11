@@ -223,6 +223,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
 .c6 {
   overflow: hidden;
   isolation: isolate;
+  position: relative;
   border-radius: 0.25rem;
   min-height: 11rem;
   width: 17.625rem;
@@ -278,8 +279,6 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
 }
 
 .c11 {
-  grid-area: tour-rating;
-  justify-self: right;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -288,6 +287,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+  justify-self: start;
+  margin-right: auto;
 }
 
 .c11 span.rating-count {

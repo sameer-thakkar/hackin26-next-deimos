@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import classNames from 'classnames';
@@ -42,6 +42,11 @@ type Props = {
 	sectionDataPayload?: Record<string, any>;
 	productCardClassname?: string;
 	showUpdatedProductCard?: boolean;
+	showDescriptors?: boolean;
+	transformProductCard?: (
+		productCard: Record<string, any>,
+	) => Record<string, any>;
+	showBooster?: boolean;
 };
 const RevampedProductCardGrid = ({
 	productIds = [],
@@ -58,6 +63,9 @@ const RevampedProductCardGrid = ({
 	sectionDataPayload,
 	productCardClassname = '',
 	showUpdatedProductCard = false,
+	transformProductCard,
+	showDescriptors = true,
+	showBooster = true,
 }: Props) => {
 	const productListRef = useRef<HTMLDivElement>(null);
 	let productCardComps = [];
@@ -148,6 +156,9 @@ const RevampedProductCardGrid = ({
 					parentIdentifier={parentIdentifier}
 					priority={hasPriorityImage ? index === 0 : false}
 					onCardVisible={trackViewExperienceCard}
+					transformProductCard={transformProductCard}
+					showDescriptors={showDescriptors}
+					showBooster={showBooster}
 					{...props}
 				/>
 			));

@@ -1619,7 +1619,7 @@ export const HEADOUT_PICKS_EXPERIENCES = 50;
 export const TOP_DESTINATIONS_COUNT = 30;
 export const TOP_ATTRACTIONS_COUNT = 10;
 export const TOP_EXPERIENCES_COUNT = 10;
-export const TOP_12_EXPERIENCES = 12;
+export const NEW_EXPERIENCES_CARD_COUNT = 12;
 export const NEAR_BY_CITIES_COUNT = 10;
 export const COLLECTION_PAGE_PRODUCT_CARD_COUNT = 9;
 
@@ -2795,6 +2795,277 @@ export const TOFU_REVIEWS_SECTION_INDEX = 8;
 
 export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
 
+export type TNewExperienceCardWidget = {
+	title: string;
+	subText: string;
+	productImages: Record<string, any>;
+};
+
+const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
+	[
+		19754,
+		{
+			title: 'Go on a thrilling Wildlife Safari in Dubai',
+			subText:
+				'Adventure, leisure & edutainment at Dubai Safari Park with safaris, shows & wildlife encounters.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Elephants walking in Dubai Safari Park with visitors observing.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/e6957f29affa549aeaa282a923702c63-25004-dubai-combo--save-4---dubai-safari-park-explorer-safari---aya-universe-tickets-02.jpg',
+				},
+			],
+		},
+	],
+	[
+		1878,
+		{
+			title: 'Watch Dolphins & Seals perform live at Dolphinarium',
+			subText:
+				'Enjoy the dolphin and seal show featuring juggling, singing, and dancing acts.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Dolphins and seals performing tricks at Dubai Dolphinarium show.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/aed91d9aa9c242c2fd254528a6564191-1878-dubai-dubai-dolphinarium-tickets--dolphin---seal-show-01.jpg',
+				},
+			],
+		},
+	],
+	[
+		14494,
+		{
+			title: 'Visit Sky Views Observatory',
+			subText:
+				'Get the best views of Dubai from the top of the Address Sky View Hotel.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Dubai skyline view from Sky Views Observatory with Infinity des Lumières exhibition tickets.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/tour/27397/TOUR-IMAGE/b33781d5-751c-42f4-b241-d3e6c52e4895-14494-dubai-sky-views-observatory-tickets-4.jpg',
+				},
+			],
+		},
+	],
+	[
+		10429,
+		{
+			title: 'Skydive Over Dubai',
+			subText:
+				'Take a leap with the ultimate skydiving experience in Dubai by booking the Tandem Skydive.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Skydiver tandem jumping over Palm Jumeirah, Dubai, with cityscape and coastline below.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/2bd39a5e929bffdb235a621bfd6f99e0-10429-dubai-skydive-dubai--tandem-skydiving-at-the-palm-drop-zone-01.jpg',
+				},
+			],
+		},
+	],
+	[
+		20869,
+		{
+			title: 'Explore the AYA Universe',
+			subText:
+				'Step into the future and experience virtual reality in 12 themed interactive zones.',
+			productImages: [
+				{
+					metadata: {
+						altText: 'Visitors inside AYA Universe.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/d39c3574c1f3647e6ee53b6e77de2bdf-20869---Dubai---Tickets-to-AYA-Universe---02.jpg',
+				},
+			],
+		},
+	],
+	[
+		15810,
+		{
+			title: 'Ski and Snowboard at Ski Dubai',
+			subText:
+				'Pick from multiple packages at Ski Dubai to enjoy your day of snowy fun in the desert.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Visitors enjoying snow activities at Ski Dubai indoor snow park, Dubai, UAE.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/d54ad8ee6e0a51de8870fcc02da7baef-15810-dubai-ski-dubai--snow-daycation-pass012.jpg',
+				},
+			],
+		},
+	],
+	[
+		9796,
+		{
+			title: 'Zipline Through Dubai Marina',
+			subText:
+				'Ride the Xline Dubai Marina Zipline and savor the descent from the Amwaj Towers.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Person ziplining over Dubai Marina with skyscrapers and waterfront views, XLine Dubai Marina Zip Line experience.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/f9752ebe2bff355c4417fbc8ca90dc7c-9796-dubai-xdubai-zipline-dubai-marina-01.jpg',
+				},
+			],
+		},
+	],
+	[
+		25441,
+		{
+			title: 'The Dubai Balloon ',
+			subText:
+				'Dubai Balloon at Atlantis with kids enjoying free entry offer.',
+			productImages: [
+				{
+					metadata: {
+						altText: 'XLine Dubai ziplining adventure.',
+						videoDuration: null,
+						uploadDate: '2022-11-21',
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/ec1818eebae38146d10dd7d86d782500-TheDubaiBalloonatAtlantis-23Aquaventure.jpg',
+				},
+			],
+		},
+	],
+	[
+		3841,
+		{
+			title: 'Sunrise Desert Safari with Picnic Breakfast',
+			subText:
+				'Enjoy a 4-hour sunrise desert safari with photostops, sandboarding & a picnic breakfast.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Desert safari at sunrise in Dubai with wildlife and picnic breakfast setup.',
+						videoDuration: null,
+						uploadDate: null,
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/tour/5878/TOUR-IMAGE/fb551f9f-1444-455c-9d2a-e4fa4fbfe411-3841-dubai--sunrise-safari-with-wildlife-experience-01.jpg',
+				},
+			],
+		},
+	],
+	[
+		17774,
+		{
+			title: 'Deep Dive Dubai Discover Scuba Diving',
+			subText:
+				'Scuba diver exploring underwater world at Deep Dive Dubai, UAE.',
+			productImages: [
+				{
+					metadata: {
+						altText: 'Scuba Dive in the world’s deepest pool.',
+						videoDuration: null,
+						uploadDate: null,
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/tour/33928/TOUR-IMAGE/f96a51c5-79fe-4c6f-94ab-8e782abdd53b-17774-dubai-deep-dive-dubai---discover-scuba-diving--01.jpg',
+				},
+			],
+		},
+	],
+	[
+		20884,
+		{
+			title: 'Formula Yas 3000',
+			subText:
+				'Race like a pro at Yas Marina Circuit, combining speed and luxury.',
+			productImages: [
+				{
+					metadata: {
+						altText:
+							'Yas Marina Circuit Formula Yas 3000 driving experience in Dubai.',
+						videoDuration: null,
+						uploadDate: null,
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/2470504c77f2863f5b7e056c75cf741c-20884-dubai-yas-marina-circuit-formula-yas-3000-driving-experience-01a.jpg',
+				},
+			],
+		},
+	],
+	[
+		31012,
+		{
+			title: 'Hatta Heritage Guided Tour with Kayaking at Hatta Dam',
+			subText:
+				'Experience Hatta’s heritage featuring breathtaking views & kayaking at the Dam.',
+			productImages: [
+				{
+					metadata: {
+						altText: 'Young man kayaking in Hatta Dam Dubai.',
+						videoDuration: null,
+						uploadDate: null,
+					},
+					type: 'IMAGE',
+					url: 'https://cdn-imgix.headout.com/media/images/2f51c347bdb4e8c9c7fded2f1bfffcc5-AdobeStock-287780103.jpeg',
+				},
+			],
+		},
+	],
+]);
+
+const SUBTEXT_EXPERIENCE_CARD_LAYOUT_DATA = new Map([
+	['5835', UNIQUE_DUBAI_NEW_EXP_CARDS_DATA],
+]);
+
+export const isExpCardsSubtextLayout = (
+	collectionId: string,
+	cityCode: string,
+) => {
+	return (
+		cityCode === 'DUBAI' &&
+		SUBTEXT_EXPERIENCE_CARD_LAYOUT_DATA.has(collectionId)
+	);
+};
+
+export const defaultNewExperienceCard: TNewExperienceCardWidget = {
+	title: '',
+	subText: '',
+	productImages: [],
+};
+
+export const getExperienceCardsData = (collectionId: string) => {
+	const collectionProducts =
+		SUBTEXT_EXPERIENCE_CARD_LAYOUT_DATA.get(collectionId);
+	return collectionProducts;
+};
+
 type CityCollectionData = {
 	displayName: string;
 	collectionId: string;
@@ -2892,7 +3163,7 @@ export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
 		'DUBAI',
 		[
 			{
-				displayName: 'Best-kept secrets, shhh...',
+				displayName: 'Bucket list experiences',
 				collectionId: '5835',
 				cityCode: 'DUBAI',
 				rank: '',

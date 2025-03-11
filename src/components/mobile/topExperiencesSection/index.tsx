@@ -1,4 +1,3 @@
-import React from 'react';
 import Link from 'next/link';
 
 import { strings } from '@headout/aqua';
@@ -27,6 +26,11 @@ type TProps = {
 	toursHref?: string;
 	availableRecommendedProductIds?: number[];
 	showRevampedCityPage?: boolean;
+	transformProductCard?: (
+		productCard: Record<string, any>,
+	) => Record<string, any>;
+	showProductCardBooster?: boolean;
+	showProductCardDescriptors?: boolean;
 };
 const TopExperiencesSection = ({
 	sectionHeading,
@@ -34,6 +38,9 @@ const TopExperiencesSection = ({
 	toursHref,
 	availableRecommendedProductIds,
 	showRevampedCityPage = false,
+	transformProductCard,
+	showProductCardBooster = true,
+	showProductCardDescriptors = true,
 }: TProps) => {
 	return (
 		<div className='feed-container no-padding-top'>
@@ -82,6 +89,9 @@ const TopExperiencesSection = ({
 					showRevampedCityPage ? 'product-card-v3' : ''
 				}
 				showUpdatedProductCard={showRevampedCityPage}
+				transformProductCard={transformProductCard}
+				showBooster={showProductCardBooster}
+				showDescriptors={showProductCardDescriptors}
 			/>
 		</div>
 	);

@@ -917,6 +917,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 .c20 {
   overflow: hidden;
   isolation: isolate;
+  position: relative;
   border-radius: 0.25rem;
   min-height: 11rem;
   width: 17.625rem;
@@ -972,8 +973,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c25 {
-  grid-area: tour-rating;
-  justify-self: right;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -982,6 +981,8 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+  justify-self: start;
+  margin-right: auto;
 }
 
 .c25 span.rating-count {

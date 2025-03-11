@@ -14,8 +14,11 @@ import {
 
 import {
 	CITY_PAGE_APIS_INITIAL_OFFSET,
+	defaultNewExperienceCard,
+	getExperienceCardsData,
+	isExpCardsSubtextLayout,
+	NEW_EXPERIENCES_CARD_COUNT,
 	TOFU_EXPERIENCES_COLLECTIONS,
-	TOP_12_EXPERIENCES,
 	TOP_EXPERIENCES_COUNT,
 } from 'Constants/constants';
 
@@ -35,6 +38,8 @@ const ExperiencesSection = ({
 	sectionHeading,
 	collectionId = '',
 }: TProps) => {
+	const isSubTextLayout = isExpCardsSubtextLayout(collectionId, cityCode);
+	const newExperienceCardsData = getExperienceCardsData(collectionId);
 	const paramKey = getProductFeedSortKey(sortType, [filterType]);
 	const productCardIds = useSelector(state =>
 		collectionId
@@ -42,6 +47,25 @@ const ExperiencesSection = ({
 			  []
 			: getProductIdListByCityCode(state, cityCode, paramKey) || [],
 	);
+
+	const transformProductCard = (productCardData: Record<string, any>) => {
+		if (isSubTextLayout && newExperienceCardsData) {
+			const productId = productCardData.id;
+			const newProductCardData = newExperienceCardsData.get(+productId);
+
+			const { title, subText, productImages } =
+				newProductCardData ?? defaultNewExperienceCard;
+
+			return {
+				...productCardData,
+				media: { productImages },
+				subText,
+				name: title,
+			};
+		}
+
+		return productCardData;
+	};
 
 	const dispatch = useDispatch();
 	useEffect(() => {
@@ -51,7 +75,7 @@ const ExperiencesSection = ({
 				? fetchProductCardsByCollectionId({
 						collectionId: collectionId,
 						limit: TOFU_EXPERIENCES_COLLECTIONS.has(collectionId)
-							? TOP_12_EXPERIENCES
+							? NEW_EXPERIENCES_CARD_COUNT
 							: TOP_EXPERIENCES_COUNT,
 						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
 						cityCode: cityCode,
@@ -74,6 +98,9 @@ const ExperiencesSection = ({
 				sectionHeading={sectionHeading}
 				availableRecommendedProductIds={productCardIds}
 				showRevampedCityPage={true}
+				transformProductCard={transformProductCard}
+				showProductCardBooster={!isSubTextLayout}
+				showProductCardDescriptors={!isSubTextLayout}
 			/>
 		</div>
 	);
