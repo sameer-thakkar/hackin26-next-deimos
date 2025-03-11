@@ -849,6 +849,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						cookies[COOKIE.EXPERIMENT_OVERRIDE] === 'Sel_Treatment',
 				}),
 			);
+			showNewSelectPage = true;
 		} else {
 			showNewSelectPage =
 				getABTestingVariantBySandboxId(
