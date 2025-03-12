@@ -2944,9 +2944,9 @@ const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
 	[
 		25441,
 		{
-			title: 'The Dubai Balloon ',
+			title: 'Hot air balloon ride in Dubai',
 			subText:
-				'Dubai Balloon at Atlantis with kids enjoying free entry offer.',
+				'Float up to 300m, soaking in panoramic views of Burj Khalifa and Palm Jumeirah.',
 			productImages: [
 				{
 					metadata: {
@@ -2963,7 +2963,7 @@ const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
 	[
 		3841,
 		{
-			title: 'Sunrise Desert Safari with Picnic Breakfast',
+			title: 'Ride the dunes & watch sunrise in the Desert',
 			subText:
 				'Enjoy a 4-hour sunrise desert safari with photostops, sandboarding & a picnic breakfast.',
 			productImages: [
@@ -2983,9 +2983,9 @@ const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
 	[
 		17774,
 		{
-			title: 'Deep Dive Dubai Discover Scuba Diving',
+			title: 'Scuba Dive in the world’s deepest pool',
 			subText:
-				'Scuba diver exploring underwater world at Deep Dive Dubai, UAE.',
+				"Dive into the world's largest indoor pool & explore a post-apocalyptic underwater city.",
 			productImages: [
 				{
 					metadata: {
@@ -3002,7 +3002,7 @@ const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
 	[
 		20884,
 		{
-			title: 'Formula Yas 3000',
+			title: 'Drive a Formula race car',
 			subText:
 				'Race like a pro at Yas Marina Circuit, combining speed and luxury.',
 			productImages: [
@@ -3022,7 +3022,7 @@ const UNIQUE_DUBAI_NEW_EXP_CARDS_DATA = new Map([
 	[
 		31012,
 		{
-			title: 'Hatta Heritage Guided Tour with Kayaking at Hatta Dam',
+			title: 'Enjoy heritage & kayaking adventure in Hatta',
 			subText:
 				'Experience Hatta’s heritage featuring breathtaking views & kayaking at the Dam.',
 			productImages: [
