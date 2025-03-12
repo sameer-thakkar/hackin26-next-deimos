@@ -203,7 +203,9 @@ interface HopOnHopOffContentSectionProps {
 	showHoHoExperimentV2: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	openCalendar: () => void;
-	handleNextClick: () => void;
+	handleNextClick: (
+		from: 'Booking Itinerary Card' | 'Tour Selection Bar',
+	) => void;
 	showErrorWhenNoVariantSelection: boolean;
 	onVariantSelect: () => void;
 	highlightTimeSelection: boolean;

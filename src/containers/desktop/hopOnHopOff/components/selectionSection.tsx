@@ -20,7 +20,9 @@ interface SelectionSectionProps {
 	showHopOnHopOffRevampExperiment: boolean;
 	openCalendar: () => void;
 	onDateChange: (date: string) => void;
-	handleNextClick: () => void;
+	handleNextClick: (
+		from: 'Booking Itinerary Card' | 'Tour Selection Bar',
+	) => void;
 	showErrorWhenNoVariantSelected: boolean;
 	onVariantSelect: () => void;
 	highlightTimeSelection: boolean;
@@ -128,7 +130,7 @@ export const SelectionSection = ({
 					isSingleTime={isSingleTime}
 					displaySelection
 					selectedDateFormat='ddd, MMM DD'
-					onClick={handleNextClick}
+					onClick={() => handleNextClick('Tour Selection Bar')}
 					callToActionText={strings.NEXT}
 				/>
 			</Box>

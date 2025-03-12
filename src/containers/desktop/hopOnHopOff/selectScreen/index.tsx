@@ -169,10 +169,15 @@ const HopOnHopOffSelectScreen = ({
 		});
 	};
 
-	const handleNextClick = () => {
+	const handleNextClick = (
+		from:
+			| 'Booking Itinerary Card'
+			| 'Tour Selection Bar' = 'Booking Itinerary Card',
+	) => {
 		trackEvent({
 			eventName: 'Select Page CTA Clicked',
 			label: 'Next',
+			from,
 		});
 
 		if (!selectedVariantId) {
@@ -254,7 +259,9 @@ const HopOnHopOffSelectScreen = ({
 						shouldSkipFetchBreakup
 						id={productID}
 						bannerVariant='textual'
-						onBookNowClick={handleNextClick}
+						onBookNowClick={() =>
+							handleNextClick('Booking Itinerary Card')
+						}
 						bookButtonText={strings.NEXT}
 						isOnSelectPage
 						bookingStatus={''}
