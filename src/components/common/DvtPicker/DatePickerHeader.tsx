@@ -48,6 +48,7 @@ interface IDatePickerHeader {
 	numberOfDaysToShow?: number;
 	isNewSelectPage?: boolean;
 	shouldShowMoreDates?: boolean;
+	isNewDwebSelectPage?: boolean;
 }
 
 export const DatePickerHeader: React.FC<IDatePickerHeader> = (
@@ -65,6 +66,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 		showHopOnHopOffRevampExperiment,
 		numberOfDaysToShow = 5,
 		isNewSelectPage,
+		isNewDwebSelectPage,
 		shouldShowMoreDates = true,
 	} = props;
 
@@ -275,7 +277,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 						$showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
-						$isSelectPageExperimentalFlow={isNewSelectPage}
+						$isSelectPageExperimentalFlow={isNewDwebSelectPage}
 					>
 						<div className='item'>
 							<span className='day'>{weekday}</span>

@@ -601,6 +601,11 @@ export const SingleTimeSlotContainer = styled.div<{
 		border-radius: 12px;
 		margin-top: 0.5rem !important;
 		margin-right: 0 !important;
+		svg.min-clock path {
+			stroke: ${COLORS.GRAY.G2} !important;
+			fill:  ${COLORS.GRAY.G2} !important;
+		}
+      }
 	`}
 
 	&.single-variant {

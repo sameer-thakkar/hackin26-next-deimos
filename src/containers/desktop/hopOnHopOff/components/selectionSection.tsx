@@ -112,7 +112,7 @@ export const SelectionSection = ({
 						showHopOnHopOffRevampExperiment
 					}
 					shouldShowMoreDates={!isSingleDateTour}
-					isNewSelectPage={isSelectPageExperimentalFlow?.desktop}
+					isNewDwebSelectPage={isSelectPageExperimentalFlow?.desktop}
 				/>
 			</Box>
 
