@@ -30,9 +30,11 @@ import colors from 'Static/typography/colors';
 const HopOnHopOffBanner = ({
 	showHoHoExperimentV2,
 	showHopOnHopOffRevampExperiment,
+	isNewDwebSelectPage,
 }: {
 	showHoHoExperimentV2: boolean;
 	showHopOnHopOffRevampExperiment?: boolean;
+	isNewDwebSelectPage?: boolean;
 }) => {
 	const { query } = useRouter();
 
@@ -70,10 +72,12 @@ const HopOnHopOffBanner = ({
 			[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
 		});
 
-		if (isMobile) {
+		if (isMobile || isNewDwebSelectPage) {
 			if (reviewSection) {
 				window.scroll({
-					top: reviewSection.getBoundingClientRect().top - 150,
+					top:
+						reviewSection.getBoundingClientRect().top -
+						(isNewDwebSelectPage ? 60 : 150),
 					behavior: 'smooth',
 				});
 			}

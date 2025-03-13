@@ -38,10 +38,15 @@ import {
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
 import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
+import { NewSelectPageDetailsSection } from 'Components/mobile/newSelectPage/details/newSelectPageContent';
 import { DetailsWrapper } from 'Components/mobile/newSelectPage/details/style';
 
 import { trackEvent } from 'Utils/analytics';
-import { getItineraries, getProduct } from 'Utils/stateUtils';
+import {
+	getItineraries,
+	getProduct,
+	getSelectPageExperimentFlow,
+} from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -56,7 +61,7 @@ const ContentSection = styled.div`
 
 	${ScrollableTabsContentWrapper} {
 		overflow-x: visible;
-		gap: 2.5rem;
+		gap: 2rem;
 	}
 
 	${TabNamesWrapper} {
@@ -231,6 +236,10 @@ const HopOnHopOffContentSection = ({
 		state => getItineraries(state, id) ?? {},
 	);
 
+	const isSelectPageExperimentalFlow = useSelector(state =>
+		getSelectPageExperimentFlow(state, id),
+	);
+
 	const { timeSlots, sortedVariantList } = useDvtPicker();
 
 	let TABS = showHopOnHopOffRevampExperiment
@@ -327,7 +336,7 @@ const HopOnHopOffContentSection = ({
 
 	const tabs = [
 		{
-			name: 'Selections',
+			name: strings.HOHO.CONTENT_TABS.Selections,
 			content: (
 				<SelectionSection
 					showHoHoExperimentV2={showHoHoExperimentV2}
@@ -363,18 +372,39 @@ const HopOnHopOffContentSection = ({
 				</Divider>
 			),
 		},
-		{
-			name: 'Inclusions',
-			content: (
-				<Divider>
-					<HopOnHopOffInclusionsSection tgid={Number(id)} />
-				</Divider>
-			),
-		},
+		...(!isSelectPageExperimentalFlow?.desktop
+			? [
+					{
+						name: 'Inclusions',
+						content: (
+							<Divider>
+								<HopOnHopOffInclusionsSection
+									tgid={Number(id)}
+								/>
+							</Divider>
+						),
+					},
+			  ]
+			: []),
 
 		{
 			name: 'Details',
-			content: (
+			content: isSelectPageExperimentalFlow?.desktop ? (
+				<NewSelectPageDetailsSection
+					tgid={Number(id)}
+					showHopOnHopOffRevampExperiment={
+						showHopOnHopOffRevampExperiment
+					}
+					heroImageDimension={{
+						width: 458,
+						height: 326,
+					}}
+					imageDimensions={{
+						width: 159,
+						height: 159,
+					}}
+				/>
+			) : (
 				<HopOnHopOffDetailsSection
 					tgid={Number(id)}
 					showHopOnHopOffRevampExperiment={
@@ -413,6 +443,7 @@ const HopOnHopOffContentSection = ({
 				onClickCallback={onTabClicked}
 				tabs={tabs}
 				onSectionViewed={onSectionViewed}
+				isSelectPageExperimentalFlow={isSelectPageExperimentalFlow}
 			/>
 		</ContentSection>
 	);

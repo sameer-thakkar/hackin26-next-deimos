@@ -122,7 +122,6 @@ import {
 	setTourPeople,
 	setTourSlot,
 	setTourTime,
-	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -175,9 +174,9 @@ const BookingFlow = (props: any) => {
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
 		showBroadwayExperiment,
-		isSelectPageExperimentResolved,
-		showNewSelectPage,
+		isEligibleforSelectPageExperiment,
 	} = props;
+
 	const dispatch = useDispatch();
 
 	const {
@@ -360,10 +359,9 @@ const BookingFlow = (props: any) => {
 						showHopOnHopOffRevampExperiment
 					}
 					showBroadwayExperiment={showBroadwayExperiment}
-					isSelectPageExperimentResolved={
-						isSelectPageExperimentResolved
+					isEligibleforSelectPageExperiment={
+						isEligibleforSelectPageExperiment
 					}
-					showNewSelectPage={showNewSelectPage}
 				/>
 			</BookingFlowData>
 		</>
@@ -832,42 +830,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	}
 
 	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
-	let isSelectPageExperimentResolved = true;
-	let showNewSelectPage = false;
 
-	if (!hsid || hsid === HSID_DEFAULT_VALUE) {
-		isSelectPageExperimentResolved = false;
-	}
-
-	if (checkSelectPageExperimentEligibility({ product, currentUrl, hsid })) {
-		if (query?.experimentOverride || cookies[COOKIE.EXPERIMENT_OVERRIDE]) {
-			store.dispatch(
-				setVariantFlow({
-					id,
-					isSelectPageExperimentalFlow:
-						query?.experimentOverride === 'Sel_Treatment' ||
-						cookies[COOKIE.EXPERIMENT_OVERRIDE] === 'Sel_Treatment',
-				}),
-			);
-			showNewSelectPage = true;
-		} else {
-			showNewSelectPage =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-					hsid,
-					true,
-				) === VARIANTS.TREATMENT;
-
-			store.dispatch(
-				setVariantFlow({
-					id,
-					isSelectPageExperimentalFlow: showNewSelectPage,
-				}),
-			);
-		}
-	} else {
-		isSelectPageExperimentResolved = true;
-	}
+	let isEligibleforSelectPageExperiment =
+		checkSelectPageExperimentEligibility({
+			product,
+			currentUrl,
+		});
 
 	if (
 		isReservationFlow(product) &&
@@ -904,8 +872,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		showBroadwayExperiment,
-		isSelectPageExperimentResolved,
-		showNewSelectPage,
+		isEligibleforSelectPageExperiment,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

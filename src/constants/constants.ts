@@ -3911,4 +3911,4 @@ export const sectionList = [
 	'startLocation',
 	'additionalInfo',
 	'needToKnow',
-];
+] as const;

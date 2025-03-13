@@ -46,18 +46,25 @@ import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const TourSelectionBarWrapper = styled.div<{ $marginTop?: boolean }>`
+const TourSelectionBarWrapper = styled.div<{
+	$marginTop?: boolean;
+	isNewSelectPage?: boolean;
+}>`
 	width: 100%;
 	align-items: center;
 	padding: 1rem 0;
 	border-top: 1px solid ${colors.GREY_DS.G7};
 	border-bottom: 1px solid ${colors.GREY_DS.G7};
-	max-width: 49.5rem;
 	${({ $marginTop }) =>
 		$marginTop &&
 		`
         margin-top: 1.25rem;
         border-top: none;
+    `}
+	${({ isNewSelectPage }) =>
+		!isNewSelectPage &&
+		`
+       max-width: 49.5rem;
     `}
 	@media (min-width: 1024px) and (max-width: 1280px) {
 		max-width: 61.9531rem;
@@ -142,6 +149,7 @@ type TourSelectionBarElementsProps = {
 	booking?: any;
 	priceProfileType?: string;
 	disableAutomaticScroll?: boolean;
+	isNewSelectPage?: boolean;
 };
 
 const TourSelectionBarElements = ({
@@ -175,6 +183,7 @@ const TourSelectionBarElements = ({
 	showPax,
 	booking,
 	priceProfileType,
+	isNewSelectPage,
 }: TourSelectionBarElementsProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
@@ -243,6 +252,7 @@ const TourSelectionBarElements = ({
 			$marginTop={marginTop}
 			ref={containerRef}
 			className={containerClassName}
+			isNewSelectPage={isNewSelectPage}
 		>
 			<BarContent>
 				<SelectionDetails>

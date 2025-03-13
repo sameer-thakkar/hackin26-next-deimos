@@ -12,7 +12,11 @@ import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { hasSingleTimeSlot, isSingleDateProduct } from 'Utils/bookingFlowUtils';
 import { isSingleVariantProduct } from 'Utils/productUtils';
-import { getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getPricing,
+	getProduct,
+	getSelectPageExperimentFlow,
+} from 'Utils/stateUtils';
 
 interface SelectionSectionProps {
 	id: string;
@@ -49,8 +53,18 @@ export const SelectionSection = ({
 		selectedTime,
 	} = useDvtPicker();
 
+	const getBookButtonText = () => {
+		if (!isSelectPageExperimentalFlow?.desktop) return strings.NEXT;
+		if (!selectedTourId) return strings.SELECT_OPTION;
+		if (!selectedTime) return strings.SELECT_TIME;
+		return strings.NEXT;
+	};
+
 	const pricing = useSelector((state: any) => getPricing(state, id));
 	const product = useSelector(state => getProduct(state, id));
+	const isSelectPageExperimentalFlow = useSelector(state =>
+		getSelectPageExperimentFlow(state, id),
+	);
 	const isSingleTime = hasSingleTimeSlot(
 		pricing?.inventoryMap,
 		selectedDate,
@@ -98,6 +112,7 @@ export const SelectionSection = ({
 						showHopOnHopOffRevampExperiment
 					}
 					shouldShowMoreDates={!isSingleDateTour}
+					isNewSelectPage={isSelectPageExperimentalFlow?.desktop}
 				/>
 			</Box>
 
@@ -113,10 +128,16 @@ export const SelectionSection = ({
 				showErrorWhenNoVariantSelected={showErrorWhenNoVariantSelected}
 				onTimeSelectorClose={() => {}}
 				highlightText={strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE}
+				showSelectPageDwebExperiment={
+					isSelectPageExperimentalFlow?.desktop
+				}
 			/>
 			<Box
 				className={css({
-					marginTop: 'space.32',
+					marginTop:
+						isSelectPageExperimentalFlow?.desktop && !selectedTourId
+							? '0'
+							: 'space.32',
 				})}
 			>
 				<TourSelectionBar
@@ -130,8 +151,9 @@ export const SelectionSection = ({
 					isSingleTime={isSingleTime}
 					displaySelection
 					selectedDateFormat='ddd, MMM DD'
+					callToActionText={getBookButtonText()}
+					isNewSelectPage={isSelectPageExperimentalFlow?.desktop}
 					onClick={() => handleNextClick('Tour Selection Bar')}
-					callToActionText={strings.NEXT}
 				/>
 			</Box>
 		</Box>

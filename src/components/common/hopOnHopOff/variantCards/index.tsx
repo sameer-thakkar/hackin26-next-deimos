@@ -18,9 +18,11 @@ import TimeListWrapper from 'Containers/desktop/TimeList/timeList';
 import Conditional from 'Components/common/conditional';
 import { useDvtPicker } from 'Components/common/DvtPicker';
 import { SingleTimeSlotAvailable } from 'Components/common/DvtPicker/SingleTimeSlotAvailable';
+import { HorizontalVariantList } from 'Components/common/horizontalVariantList';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import { PriceTagSection } from 'Components/common/priceTagSection';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
+import RenderOneOf from 'Components/common/renderOneOf';
 import ScrollableCardList from 'Components/common/scrollableCardList';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import TimeListItem from 'Components/common/timeListItem';
@@ -62,6 +64,7 @@ interface VariantCardsProps {
 	highlightTimeSelection: boolean;
 	toggleHighlightTimeSelection: (value: boolean) => void;
 	highlightText?: boolean;
+	showSelectPageDwebExperiment?: boolean;
 }
 
 export const VariantCards = ({
@@ -75,6 +78,7 @@ export const VariantCards = ({
 	highlightTimeSelection,
 	toggleHighlightTimeSelection,
 	highlightText,
+	showSelectPageDwebExperiment,
 }: VariantCardsProps) => {
 	const {
 		query: { id: productID },
@@ -168,7 +172,10 @@ export const VariantCards = ({
 	}, [selectedTime, timeDrawerOpen]);
 
 	useEffect(() => {
-		if (showHopOnHopOffRevampExperiment && selectedVariantId) {
+		if (
+			(showHopOnHopOffRevampExperiment && selectedVariantId) ||
+			showSelectPageDwebExperiment
+		) {
 			return;
 		}
 
@@ -538,7 +545,9 @@ export const VariantCards = ({
 						'& button:focus-visible': {
 							outline: 'none !important',
 						},
+						marginTop: '7px',
 					})}
+					id='select-time-list-wrapper'
 				>
 					<TimeListWrapper
 						id={productID}
@@ -588,6 +597,9 @@ export const VariantCards = ({
 						selectedInventoryType={timeSlots?.[0]?.inventoryType}
 						duration={timeSlots?.[0]?.duration}
 						singleVariant
+						isSelectPageExperimentalFlow={
+							showSelectPageDwebExperiment
+						}
 					/>
 				);
 			}
@@ -598,6 +610,9 @@ export const VariantCards = ({
 						endTime={timeSlots?.[0]?.inventory?.endTime}
 						selectedInventoryType={selectedInventoryType}
 						duration={timeSlots?.[0]?.duration}
+						isSelectPageExperimentalFlow={
+							showSelectPageDwebExperiment
+						}
 					/>
 				);
 			}
@@ -639,11 +654,12 @@ export const VariantCards = ({
 			id={id}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
 			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
+			$showSelectPageDwebExp={showSelectPageDwebExperiment}
 		>
 			<Conditional if={sortedVariantList.length > 1}>
 				<LP className='header'>{strings.HOHO.SELECT_PREFFERED_TOUR}</LP>
 			</Conditional>
-			<Conditional if={showErrorWhenNoVariantSelected}>
+			<Conditional if={showErrorWhenNoVariantSelected && !selectedTourId}>
 				<Text className='error-text'>
 					Select a preference to continue
 				</Text>
@@ -651,7 +667,17 @@ export const VariantCards = ({
 			<Conditional
 				if={sortedVariantList.length > 1 || !sortedVariantList?.length}
 			>
-				<div className='variants'>{getVariantCards()}</div>
+				<div className='variants'>
+					<RenderOneOf
+						positionalConditions={[
+							!showSelectPageDwebExperiment,
+							!!showSelectPageDwebExperiment,
+						]}
+					>
+						{getVariantCards()}
+						<HorizontalVariantList />
+					</RenderOneOf>
+				</div>
 			</Conditional>
 			<div className='time-slot-section'>{getTimeSlotsSection()}</div>
 			<Conditional if={timeDrawerOpen}>

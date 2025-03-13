@@ -1,4 +1,4 @@
-import { memo } from 'react';
+import { memo, useEffect, useRef } from 'react';
 
 import { HourGlass } from 'Assets/svg/selectScreen';
 
@@ -22,6 +22,7 @@ interface ISingleTimeSlotAvailable {
 	selectedInventoryType?: string;
 	duration?: string;
 	singleVariant?: boolean;
+	isSelectPageExperimentalFlow?: boolean;
 }
 
 const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
@@ -32,7 +33,19 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 			selectedInventoryType,
 			duration,
 			singleVariant,
+			isSelectPageExperimentalFlow,
 		} = props;
+
+		const timerItemRef = useRef<HTMLDivElement>(null);
+
+		useEffect(() => {
+			if (timerItemRef.current && isSelectPageExperimentalFlow) {
+				timerItemRef.current.scrollIntoView({
+					behavior: 'smooth',
+					block: 'center',
+				});
+			}
+		}, []);
 
 		const durationText = duration
 			? strings.formatString(strings.VPVD_FIXED, duration)
@@ -54,9 +67,12 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 
 		return (
 			<SingleTimeSlotContainer
+				id='single-time-slot-container'
 				className={`${
 					singleVariant ? 'single-variant' : ''
 				} single-time-slot-cntr`}
+				$isSelectPageExperimentalFlow={isSelectPageExperimentalFlow}
+				ref={timerItemRef}
 			>
 				<LP className='only-available'>
 					{strings.AVAILABLE_ONLY_ON_TIME}

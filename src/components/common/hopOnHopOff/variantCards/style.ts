@@ -298,12 +298,17 @@ export const TimeSelectorWrapper = styled.div<{
 export const VariantSelectorWrapper = styled.div<{
 	$showHoHoExperimentV2?: boolean;
 	$showHopOnHopOffRevampExperiment: boolean;
+	$showSelectPageDwebExp?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
 	padding: 1.5rem 0 1.5rem;
 	position: relative;
-	overflow: hidden;
+	${({ $showSelectPageDwebExp }) =>
+		!$showSelectPageDwebExp &&
+		`
+		overflow: hidden;
+	`}
 	& > * {
 		z-index: 1;
 	}
@@ -482,6 +487,14 @@ export const VariantSelectorWrapper = styled.div<{
 			}
 		}
 	}
+
+	${({ $showSelectPageDwebExp }) =>
+		$showSelectPageDwebExp &&
+		`
+		.variants {
+			margin-bottom: 2rem !important;
+		}
+	`}
 `;
 
 export const OperatingHoursCard = styled.div`

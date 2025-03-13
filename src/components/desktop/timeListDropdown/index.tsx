@@ -526,6 +526,7 @@ const TimeListDropdown = ({
 						color='core.warningred.600'
 						className={css({
 							marginTop: 'space.6',
+							textStyle: 'Semantics/UI Label/Regular',
 						})}
 					>
 						{highlightText}

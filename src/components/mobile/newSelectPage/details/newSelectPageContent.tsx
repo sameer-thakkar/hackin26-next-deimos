@@ -1,4 +1,5 @@
 import { useSelector } from 'react-redux';
+import { Box } from 'styled-system/jsx';
 
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
@@ -75,25 +76,27 @@ export const NewSelectPageDetailsSection: React.FC<
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
 			<Conditional if={imageUploads && imageUploads.length}>
-				<Divider showDivider={showHopOnHopOffRevampExperiment}>
-					<Section
-						data-tab-name={strings.HOHO.GALLERY}
-						className='tab-detail-section'
-						id='Gallery'
-					>
-						<SectionHeader
-							$showHoHoExperimentV2={showHoHoExperimentV2}
+				<Box marginTop='23px'>
+					<Divider showDivider={showHopOnHopOffRevampExperiment}>
+						<Section
+							data-tab-name={strings.HOHO.GALLERY}
+							className='tab-detail-section'
+							id='Gallery'
 						>
-							{strings.HOHO.GALLERY}
-						</SectionHeader>
+							<SectionHeader
+								$showHoHoExperimentV2={showHoHoExperimentV2}
+							>
+								{strings.HOHO.GALLERY}
+							</SectionHeader>
 
-						<ImageGallery
-							tgid={tgid}
-							heroImageDimension={heroImageDimension}
-							imageDimensions={imageDimensions}
-						/>
-					</Section>
-				</Divider>
+							<ImageGallery
+								tgid={tgid}
+								heroImageDimension={heroImageDimension}
+								imageDimensions={imageDimensions}
+							/>
+						</Section>
+					</Divider>
+				</Box>
 			</Conditional>
 
 			<Divider showDivider={true}>
@@ -104,7 +107,7 @@ export const NewSelectPageDetailsSection: React.FC<
 				/>
 			</Divider>
 
-			{sectionList.map((sectionName: (typeof sectionList)[number]) => {
+			{sectionList.map(sectionName => {
 				return (
 					<Conditional
 						key={sectionName}

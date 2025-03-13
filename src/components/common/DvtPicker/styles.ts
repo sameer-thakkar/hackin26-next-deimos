@@ -372,6 +372,7 @@ export const HeaderDateItem = styled.div<{
 	$unavailable?: boolean;
 	$showHoHoExperimentV2?: boolean;
 	$showHopOnHopOffRevampExperiment?: boolean;
+	$isSelectPageExperimentalFlow?: boolean;
 }>`
 	display: flex;
 	flex-direction: column;
@@ -393,6 +394,10 @@ export const HeaderDateItem = styled.div<{
 		`
 			height: 4.4375rem; 
 			margin-right: 0.5rem;
+		`}
+		${({ $isSelectPageExperimentalFlow }) =>
+		$isSelectPageExperimentalFlow &&
+		`	padding-top: 0;
 		`}
 	.item {
 		display: flex;
@@ -568,7 +573,10 @@ export const HeaderMonthItem = styled.div<{
 			: ''}
 `;
 
-export const SingleTimeSlotContainer = styled.div<{ $topMargin?: boolean }>`
+export const SingleTimeSlotContainer = styled.div<{
+	$topMargin?: boolean;
+	$isSelectPageExperimentalFlow?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	align-items: start;
@@ -578,8 +586,22 @@ export const SingleTimeSlotContainer = styled.div<{ $topMargin?: boolean }>`
 	margin: 1.25rem 0 0.25rem;
 	padding: 0.75rem;
 	border-radius: 0.5rem;
-	background-color: ${COLORS.BACKGROUND.FADED_PALE};
-	color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+
+	background-color: ${({ $isSelectPageExperimentalFlow }) =>
+		$isSelectPageExperimentalFlow
+			? COLORS.BRAND_COLORS.WHITE
+			: COLORS.BACKGROUND.FADED_PALE};
+
+	${({ $isSelectPageExperimentalFlow }) =>
+		$isSelectPageExperimentalFlow &&
+		`
+		border: 1px solid ${COLORS.GRAY.G6};
+		padding: 20px 24px;
+		
+		border-radius: 12px;
+		margin-top: 0.5rem !important;
+		margin-right: 0 !important;
+	`}
 
 	&.single-variant {
 		margin: 0;
@@ -602,7 +624,8 @@ export const SingleTimeSlotContainer = styled.div<{ $topMargin?: boolean }>`
 	.hours {
 		display: flex;
 		align-items: center;
-		margin-top: 0.25rem;
+		margin-top: ${({ $isSelectPageExperimentalFlow }) =>
+			$isSelectPageExperimentalFlow ? '0.5rem' : '0.25rem'};
 
 		p {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};

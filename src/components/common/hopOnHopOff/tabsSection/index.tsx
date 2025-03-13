@@ -3,9 +3,12 @@ import { useRouter } from 'next/router';
 
 import { css, cx } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
+
 import { ArrowLarge } from 'Assets/svg/homePage';
 
 import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
@@ -20,9 +23,6 @@ type TTabSection = Element & {
 	getBoundingClientRect: () => DOMRect;
 };
 
-// ARBITRARY OFFSET
-const SCROLL_OFFSET = 116;
-
 const TabContainer: React.FC<TTabContainerProps> = ({
 	name,
 	hasScrolled,
@@ -33,6 +33,8 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	const [highlightPosition, setHighlightPosition] = useState(0);
 	const [highlightWidth, setHighlightWidth] = useState(0);
 	const [shouldTranslate, setShouldTranslate] = useState(true);
+
+	const SCROLL_OFFSET = PlatformUtils.isDesktop() ? 60 : 116;
 
 	useEffect(() => {
 		const headingElement = document.querySelector<HTMLElement>('.heading');
@@ -61,7 +63,7 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 		if (datePickerHeader) {
 			setHasScrolled(
 				datePickerHeader.getBoundingClientRect().bottom <=
-					SCROLL_OFFSET,
+					SCROLL_OFFSET + (PlatformUtils.isDesktop() ? 100 : 0),
 			);
 		}
 
@@ -179,14 +181,25 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 
 	return (
 		<div className={cx(tabContainer, hasScrolled && 'scrolled')}>
-			<div className={headingWrapper}>
-				<div onClick={() => router.back()} className='arrow-container'>
-					<ArrowLarge />
+			<Conditional if={!PlatformUtils.isDesktop()}>
+				<div className={headingWrapper}>
+					<div
+						onClick={() => router.back()}
+						className='arrow-container'
+					>
+						<ArrowLarge />
+					</div>
+					<div
+						className={cx(
+							'heading',
+							shouldTranslate && 'translate',
+						)}
+					>
+						{name}
+					</div>
 				</div>
-				<div className={cx('heading', shouldTranslate && 'translate')}>
-					{name}
-				</div>
-			</div>
+			</Conditional>
+
 			<div className={tabListWrapper}>
 				{tabList.map((tab, index) => (
 					<div
@@ -268,9 +281,8 @@ const tabContainer = css({
 
 const tabListWrapper = css({
 	display: 'flex',
-	gap: '4px',
-	padding: '4px 8px',
-	backgroundColor: 'semantic.surface.light.white',
+	gap: 'space.4',
+	padding: 'space.4 space.8',
 	overflowX: 'auto',
 	width: '100%',
 	position: 'relative',
@@ -279,15 +291,26 @@ const tabListWrapper = css({
 		display: 'none',
 	},
 	scrollbarWidth: 'none',
+
+	'@media (min-width: 768px)': {
+		width: '76.5rem',
+		margin: '0 auto',
+	},
 });
 
 const tabItem = css({
-	padding: '10px',
+	padding: 'space.10',
 	color: 'core.grey.700',
 	textStyle: 'Semantics/UI Label/Regular (Heavy)',
 	whiteSpace: 'nowrap',
 	cursor: 'pointer',
 	transition: 'color 0.2s ease-in-out',
+
+	'@media (min-width: 768px)': {
+		textStyle: 'Semantics/Subheading/Large',
+		paddingTop: 'space.16',
+		paddingBottom: 'space.16',
+	},
 });
 
 const activeTabItem = css({

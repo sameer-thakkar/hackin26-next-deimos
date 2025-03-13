@@ -19,6 +19,7 @@ export const overlayStyles = sva({
 			pos: 'relative',
 			cursor: 'pointer',
 			alignItems: 'center',
+			marginTop: 'space.8',
 
 			'@media (max-width: 768px)': {
 				marginBottom: 'space.16',

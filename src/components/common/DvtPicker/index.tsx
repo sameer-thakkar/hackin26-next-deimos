@@ -32,6 +32,7 @@ import {
 	getSelectedDate,
 	getSelectedTime,
 	getSelectedVariantId,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 
 import {
@@ -73,12 +74,17 @@ export const useDvtPicker = () => {
 		pricing,
 		product,
 		booking,
+		isSelectPageExperimentalFlow,
 	} = useSelector(state => {
 		const selectedDate = getSelectedDate(state, String(id));
 		const pricing = getPricing(state, id);
 		const inventoryData = getCalendarInventories(state, id);
 		const product = getProduct(state, id);
 		const booking = getBooking(state, id);
+		const isSelectPageExperimentalFlow = getSelectPageExperimentFlow(
+			state,
+			id,
+		);
 		const selectedVariantId = getSelectedVariantId(state, id);
 		const selectedTime = getSelectedTime(state, id);
 		return {
@@ -89,6 +95,7 @@ export const useDvtPicker = () => {
 			product,
 			booking,
 			selectedVariantId,
+			isSelectPageExperimentalFlow,
 		};
 	});
 
@@ -302,12 +309,27 @@ export const useDvtPicker = () => {
 	}, [selectedTourId, selectedDate]);
 
 	useEffect(() => {
+		if (isInitialMount.current && isSelectPageExperimentalFlow?.desktop) {
+			isInitialMount.current = false;
+			return;
+		}
+
+		onTimeSelected({
+			tgid: Number(id),
+			startTime: selectedTime,
+		});
+	}, [selectedTime]);
+
+	useEffect(() => {
 		const isMobile = !PlatformUtils.isDesktop();
 
 		const isHopOnHopOff =
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
-		if (!isMobile && isHopOnHopOff) {
+		if (
+			!isMobile &&
+			(isHopOnHopOff || isSelectPageExperimentalFlow?.desktop)
+		) {
 			return;
 		}
 
@@ -325,7 +347,10 @@ export const useDvtPicker = () => {
 			variants.find(
 				(variant: any) => variant.id === Number(variantIdFromQuery),
 			) &&
-			!booking?.isSelectPageExperimentalFlow
+			!(
+				isSelectPageExperimentalFlow?.desktop ||
+				isSelectPageExperimentalFlow?.mweb
+			)
 		) {
 			onVariantSelected({
 				variantId: Number(variantIdFromQuery),
@@ -337,6 +362,22 @@ export const useDvtPicker = () => {
 			});
 		}
 	}, []);
+
+	useEffect(() => {
+		if (
+			isSelectPageExperimentalFlow?.desktop &&
+			timeSlots?.length === 1 &&
+			!selectedTime
+		) {
+			onTimeSelected({
+				tgid: Number(id),
+				startTime:
+					timeSlots.length === 1
+						? timeSlots?.[0]?.inventory?.startTime
+						: null,
+			});
+		}
+	}, [timeSlots]);
 
 	return {
 		selectedVariantId,
@@ -616,7 +657,7 @@ const DvtPicker = ({ onMoreDatesClick }: { onMoreDatesClick: () => void }) => {
 								? getHumanReadableTime(selectedTime)
 								: strings.HOHO.SELECT_TIMESLOT
 						}
-						isError={timeNotSelectedError}
+						isError={!selectedTime && timeNotSelectedError}
 						removeError={() => setTimeNotSelectedError(false)}
 						errorText={strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE}
 						closeDropdownKey={selectedDate}

@@ -16,13 +16,17 @@ import Conditional from 'Components/common/conditional';
 import { useDvtPicker } from 'Components/common/DvtPicker';
 import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
 import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
+import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
+import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import {
 	BookingItineraryCard,
 	BookingItineraryCardContainer,
 } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import { BannerContainer } from 'Components/desktop/bookingItineraryCard/components/banner';
 import { Container } from 'Components/desktop/bookingItineraryCard/components/selection';
+import { ScrollButton } from 'Components/mobile/newSelectPage/scrollButton';
 
+import { useDvtCheckoutRouting } from 'Hooks/useDvtCheckoutRouting';
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
 import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
@@ -30,6 +34,7 @@ import {
 	getCurrentCityTimeZone,
 	getPricing,
 	getProduct,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 import { getDateFromUrl } from 'Utils/urlUtils';
 
@@ -42,9 +47,11 @@ import {
 } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
 
-const DvtPickerContainer = styled.div`
+const DvtPickerContainer = styled.div<{
+	isSelectPageExperimentalFlow?: boolean;
+}>`
 	position: sticky;
-	top: 6.25rem;
+	top: ${props => (props.isSelectPageExperimentalFlow ? '68px' : '6.25rem')};
 	margin-top: -4rem;
 	left: 100%;
 	min-width: 25rem;
@@ -95,19 +102,30 @@ const HopOnHopOffSelectScreen = ({
 
 	const product = useSelector(state => getProduct(state, id));
 	const pricing = useSelector(state => getPricing(state, id));
+	const isSelectPageExperimentalFlow = useSelector(state =>
+		getSelectPageExperimentFlow(state, id),
+	);
 	const timezone = useSelector(state => getCurrentCityTimeZone(state));
 	const dispatch = useDispatch();
 	const [scrolledToTop, setScrolledToTop] = useState(true);
 	const [shouldShowErrorWhenNoSelection, setShouldShowErrorWhenNoSelection] =
 		useState(false);
 
-	const { selectedTourId, selectedVariantId, selectedTime } = useDvtPicker();
+	const [hasUserScrolled, setHasUserScrolled] = useState(false);
+
+	const { selectedDate, selectedTourId, selectedVariantId, selectedTime } =
+		useDvtPicker();
 
 	const { name, id: productID } = product ?? {};
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		useState(false);
 
 	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
+
+	useEffect(() => {
+		toggleHighlightTimeSelection(false);
+		setShouldShowErrorWhenNoSelection(false);
+	}, [selectedDate, selectedTourId]);
 
 	useEffect(() => {
 		trackEvent({
@@ -221,7 +239,9 @@ const HopOnHopOffSelectScreen = ({
 		const bannerHeader = document.getElementById('hoho-banner');
 		const bannerHeaderHeight =
 			bannerHeader?.getBoundingClientRect()?.height ?? (0 as number);
-		const top = bannerHeaderHeight + 68 - 52; // 68 is top header height and 52 is height of sticky header
+		const top = isSelectPageExperimentalFlow?.desktop
+			? bannerHeaderHeight + 68 - 40 // 68 is top header height and 48 is height of sticky header
+			: bannerHeaderHeight + 68 - 52; // 68 is top header height and 52 is height of sticky header
 
 		if (tourElement) {
 			window.scrollTo({
@@ -234,7 +254,35 @@ const HopOnHopOffSelectScreen = ({
 
 	const unchosenTourDateIndexes: number[] = [];
 
-	const isLiveInventoryCheckInProgress = false;
+	const [isScrollButtonActive, setIsScrollButtonActive] = useState(false);
+
+	useEffect(() => {
+		if (
+			isScrollButtonActive &&
+			!hasUserScrolled &&
+			isSelectPageExperimentalFlow?.desktop
+		) {
+			setHasUserScrolled(true);
+		}
+	}, [isScrollButtonActive, isSelectPageExperimentalFlow?.desktop]);
+
+	const getBookButtonText = () => {
+		if (!isSelectPageExperimentalFlow?.desktop) return strings.NEXT;
+		if (!selectedTourId) return strings.SELECT_OPTION;
+		if (!selectedTime) return strings.SELECT_TIME;
+		return strings.NEXT;
+	};
+
+	const {
+		onCheckoutClick,
+		showLiveInventoryPopup,
+		onLiveInventoryModalClose,
+	} = useDvtCheckoutRouting({
+		id: id as string,
+		scrollToTour,
+		setShouldShowErrorWhenNoSelection,
+		toggleHighlightTimeSelection,
+	});
 
 	return (
 		<Box
@@ -251,33 +299,63 @@ const HopOnHopOffSelectScreen = ({
 			<HopOnHopOffBanner
 				showHoHoExperimentV2={false}
 				showHopOnHopOffRevampExperiment
+				isNewDwebSelectPage={isSelectPageExperimentalFlow?.desktop}
 			/>
 
+			<Conditional if={isSelectPageExperimentalFlow?.desktop}>
+				<ScrollButton
+					hasUserScrolled={hasUserScrolled}
+					isScrollButtonActive={isScrollButtonActive}
+					selectedTourId={selectedTourId}
+				/>
+				<TabContainer
+					hasScrolled={isScrollButtonActive}
+					setHasScrolled={setIsScrollButtonActive}
+					name={name}
+				/>
+			</Conditional>
+
 			<SelectPageWrapper>
-				<DvtPickerContainer>
+				<DvtPickerContainer
+					isSelectPageExperimentalFlow={
+						isSelectPageExperimentalFlow?.desktop
+					}
+				>
 					<BookingItineraryCard
 						shouldSkipFetchBreakup
 						id={productID}
 						bannerVariant='textual'
-						onBookNowClick={() =>
-							handleNextClick('Booking Itinerary Card')
+						onBookNowClick={
+							isSelectPageExperimentalFlow?.desktop
+								? onCheckoutClick
+								: () => handleNextClick('Booking Itinerary Card')
 						}
-						bookButtonText={strings.NEXT}
+						bookButtonText={getBookButtonText()}
+
 						isOnSelectPage
 						bookingStatus={''}
 						minNumberofPax={0}
 						showPriceChangeStrip={false}
 						scrollToTour={scrollToTour}
 						unchosenTourDateIndexes={unchosenTourDateIndexes}
-						clickToActionLoadingState={
-							isLiveInventoryCheckInProgress
-						}
+						clickToActionLoadingState={false}
 						summaryVariant='onlyPrice'
 						showDefaultVariantWhenNoSelection
 						isEditButtonHyperLink={false}
 						onEditButtonClick={scrollToTour}
 					/>
 				</DvtPickerContainer>
+				<Conditional
+					if={
+						showLiveInventoryPopup &&
+						isSelectPageExperimentalFlow?.desktop
+					}
+				>
+					<LiveInventoryModal
+						onClick={onLiveInventoryModalClose}
+						onClose={onLiveInventoryModalClose}
+					/>
+				</Conditional>
 				<HopOnHopOffContentSection
 					showHoHoExperimentV2={showHoHoExperimentV2}
 					showErrorWhenNoVariantSelection={
@@ -290,7 +368,11 @@ const HopOnHopOffSelectScreen = ({
 						showHopOnHopOffRevampExperiment
 					}
 					openCalendar={openCalendar}
-					handleNextClick={handleNextClick}
+					handleNextClick={
+						isSelectPageExperimentalFlow?.desktop
+							? onCheckoutClick
+							: handleNextClick
+					}
 					highlightTimeSelection={highlightTimeSelection}
 					toggleHighlightTimeSelection={toggleHighlightTimeSelection}
 					onSectionViewed={onSectionViewed}

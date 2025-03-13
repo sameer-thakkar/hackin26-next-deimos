@@ -275,6 +275,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 						$showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
+						$isSelectPageExperimentalFlow={isNewSelectPage}
 					>
 						<div className='item'>
 							<span className='day'>{weekday}</span>

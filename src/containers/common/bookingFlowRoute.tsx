@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
 
@@ -33,6 +33,7 @@ import {
 	getProduct,
 	getSandboxID,
 	getSelectedDate,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -43,6 +44,7 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 	setFingerprintVisitorDetails,
+	setVariantFlow,
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -283,8 +285,7 @@ type BookingFlowRouteScreenProps = {
 	showHoHoExperimentV2: boolean;
 	showBroadwayExperiment?: boolean;
 	tourMinInventoryData?: any;
-	isSelectPageExperimentResolved?: boolean;
-	showNewSelectPage?: boolean;
+	isEligibleforSelectPageExperiment: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -306,22 +307,25 @@ const BookingFlowRouteScreen = ({
 	host,
 	hsid,
 	tourMinInventoryData,
-	isSelectPageExperimentResolved,
-	showNewSelectPage,
+	isEligibleforSelectPageExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 	const [showLoading, toggleLoading] = useState(
-		!isSelectPageExperimentResolved,
+		isEligibleforSelectPageExperiment,
 	);
 
-	const [usingScarcityBoosters, setUsingScarcityBoosters] = useState(false);
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
 	const { id, lang } = query;
 	const product = useSelector(state => getProduct(state, id) ?? {});
+	const isSelectPageExperimentalFlow = useSelector(state =>
+		getSelectPageExperimentFlow(state, id),
+	);
 
 	const isOpenDated = isTourGroupOpenDated(product);
+	const showSelectPageDwebExperiment = isSelectPageExperimentalFlow?.desktop;
+	const showSelectPageMwebExperiment = isSelectPageExperimentalFlow?.mweb;
 
 	const isPrivateAirportTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
@@ -375,7 +379,9 @@ const BookingFlowRouteScreen = ({
 	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
 	let stageAsPerQuery, subStageAsPerQuery;
 
-	const checkRoute = !showNewSelectPage ? true : !href.includes('select');
+	const checkRoute = !showSelectPageMwebExperiment
+		? true
+		: !href.includes('select');
 
 	if (calculatedLocationFromQuery && checkRoute) {
 		stageAsPerQuery =
@@ -404,48 +410,39 @@ const BookingFlowRouteScreen = ({
 		}
 	}, []);
 
-	useEffect(() => {
-		if (!product) return;
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			!isSelectPageExperimentResolved
-		) {
-			toggleLoading(true);
-		} else if (
-			checkSelectPageExperimentEligibility({
-				product,
-				currentUrl: location?.href,
-				hsid,
-			}) &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-		) {
-			toggleLoading(false);
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showNewSelectPage
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
-		} else {
-			toggleLoading(false);
-		}
-	}, [hsid, showNewSelectPage, isSelectPageExperimentResolved, product]);
+	const dispatch = useDispatch();
 
 	useEffect(() => {
-		if (isReservationFlow(product))
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					showBroadwayExperiment
-						? VARIANTS.TREATMENT
-						: VARIANTS.CONTROL,
-			});
-	}, []);
+		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
+			if (
+				checkSelectPageExperimentEligibility({
+					product,
+					currentUrl: location?.href,
+				})
+			) {
+				const experimentName = isDesktop
+					? EXPERIMENT_NAMES.DWEB_SELECT_FLOW_EXPERIMENT
+					: EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT;
+				const experimentVariant = getABTestingVariantBySandboxId(
+					experimentName,
+					hsid,
+				);
+				if (experimentVariant) {
+					dispatch(
+						setVariantFlow({
+							id,
+							isSelectPageExperimentalFlow: {
+								[isDesktop ? 'desktop' : 'mweb']:
+									experimentVariant === VARIANTS.TREATMENT,
+							},
+						}),
+					);
+				}
+			}
+
+			toggleLoading(false);
+		}
+	}, [hsid]);
 
 	useEffect(() => {
 		if (
@@ -526,8 +523,6 @@ const BookingFlowRouteScreen = ({
 				true,
 				scarcityBoostersProperties,
 			) === VARIANTS.SHOW_SCARCITY_BOOSTERS;
-
-		setUsingScarcityBoosters(variant);
 	}, [hsid]);
 
 	useEffect(() => {
@@ -604,7 +599,8 @@ const BookingFlowRouteScreen = ({
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
-			case showHopOnHopOffRevampExperiment:
+			case showHopOnHopOffRevampExperiment ||
+				showSelectPageDwebExperiment:
 				return (
 					<HopOnHopOffSelectScreen
 						showHoHoExperimentV2={false}
@@ -645,10 +641,10 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
-			case isHopOnHopOff || showNewSelectPage:
+			case isHopOnHopOff || showSelectPageMwebExperiment:
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isNewSelectPage={showNewSelectPage}
+						isNewSelectPage={showSelectPageMwebExperiment}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
@@ -688,10 +684,10 @@ const BookingFlowRouteScreen = ({
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
-		if (isHopOnHopOff || showNewSelectPage)
+		if (isHopOnHopOff || showSelectPageMwebExperiment)
 			return (
 				<HopOnHopOffSelectScreenMobile
-					isNewSelectPage={showNewSelectPage}
+					isNewSelectPage={showSelectPageMwebExperiment}
 					isPaxSelection
 					showHoHoExperimentV2={showHoHoExperimentV2}
 					showHopOnHopOffRevampExperiment={
@@ -754,12 +750,11 @@ const BookingFlowRouteScreen = ({
 						<SelectTimeScreenMobile />
 					</SharedAirportTransferSelectScreenMobile>
 				);
-
-			if (isHopOnHopOff || showNewSelectPage)
+			if (isHopOnHopOff || showSelectPageMwebExperiment)
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isPaxSelection={!showNewSelectPage}
-						isNewSelectPage={showNewSelectPage}
+						isPaxSelection={!showSelectPageMwebExperiment}
+						isNewSelectPage={showSelectPageMwebExperiment}
 						showHoHoExperimentV2={showHoHoExperimentV2}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment

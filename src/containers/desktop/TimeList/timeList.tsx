@@ -240,13 +240,11 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 
 	componentDidUpdate(prevProps: TimeListProps) {
 		const { isDropdownOpen } = this.state;
-		const {
-			isTimeDropdownOpen,
-			pricing,
-			filterType,
-			product,
-			booking: { selectedTourId, filterValue },
-		} = this.props;
+		const { isTimeDropdownOpen, pricing, filterType, product, booking } =
+			this.props;
+
+		const { selectedTourId, filterValue } = booking;
+
 		const isSingleTime = this.timeSlotsItemsLength === 1;
 		const { isTimeDropdownOpen: prevIsTimeDropdownOpen } = prevProps;
 
@@ -264,6 +262,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			!isSingleVarinatLanguage &&
 			this.prevSelectedTourId.current !== selectedTourId &&
 			selectedTourId;
+
 		if (isTimeDropdownOpen && !isDropdownOpen) {
 			this.setState({ isDropdownOpen: true });
 		} else if (
@@ -275,6 +274,14 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 		}
 
 		if (!selectedTourId) this.prevSelectedTourId.current = null;
+
+		if (
+			shouldScrollToTimeElement &&
+			booking?.isSelectPageExperimentalFlow?.desktop &&
+			this.state.isDropdownOpen === false
+		) {
+			this.setState({ isDropdownOpen: true });
+		}
 
 		if (isDropdownOpen) {
 			try {
@@ -603,7 +610,11 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 	render() {
 		const {
 			pricing,
-			booking: { selectedDate, selectedTourId },
+			booking: {
+				selectedDate,
+				selectedTourId,
+				isSelectPageExperimentalFlow,
+			},
 			// @ts-expect-error TS(2339): Property 'isMultiVariantSingleAvailability' does not ... Remove this comment to see the full error message
 			isMultiVariantSingleAvailability,
 			product,
@@ -657,6 +668,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 						onOpen={this.onDropdownOpen}
 						onClose={this.onDropdownClose}
 						onItemSelect={this.onDropDownItemSelect}
+						isUserTriggered={isSelectPageExperimentalFlow?.desktop}
 					/>
 				</TimeSelectionWrapper>
 			</RenderOneOf>

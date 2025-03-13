@@ -18,7 +18,7 @@ export const useGetPriceAndDiscount = () => {
 		}: UseGetPriceAndDiscountProps) => {
 			const listingPrice = getListingPrice(
 				selectedVariantInventory,
-				{ code: productListingPrice.currencyCode },
+				{ code: productListingPrice?.currencyCode },
 				selectedVariantInventory?.hasOtherPrices,
 			);
 

@@ -1,0 +1,143 @@
+import React from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import VariantCardList from 'Containers/common/variantCardList';
+
+import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import {
+	getBooking,
+	getCalendarInventories,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
+
+import {
+	setBookingDate,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
+
+import { strings } from 'Constants/strings';
+
+type TBookingVariantParams = {
+	id: string;
+	variantId: number | null;
+	defaultSelection: boolean;
+};
+
+type TBookingTourParams = {
+	id: string;
+	tourId: string | null;
+	defaultSelection: boolean;
+};
+
+type TBookingSlotParams = {
+	id: string;
+	pricing: unknown;
+	time: string;
+	tourId: string;
+};
+
+type TBookingDateParams = {
+	id: string;
+	date: string;
+};
+
+type TBookingTimeParams = {
+	id: string;
+	time: string;
+};
+
+export const HorizontalVariantList = () => {
+	const { query } = useRouter();
+	const dispatch = useDispatch();
+
+	const { id } = query;
+	const { product, pricing, booking, inventoryData, isPriceFetchInProgress } =
+		useSelector(state => ({
+			product: getProduct(state, id),
+			pricing: getPricing(state, id),
+			booking: getBooking(state, id),
+			inventoryData: getCalendarInventories(state, id),
+			isPriceFetchInProgress: getPriceFetchingStatus(state, id),
+		}));
+
+	const { selectedVariantId, selectedTourId } = booking;
+	const isOpenDated = isTourGroupOpenDated(product);
+
+	const setBookingVariant = ({
+		id,
+		variantId,
+		defaultSelection,
+	}: TBookingVariantParams) => {
+		dispatch(
+			setBookingVariantId({
+				id,
+				variantId: variantId ? Number(variantId) : null,
+				defaultSelection,
+			}),
+		);
+	};
+
+	const setBookingTour = ({
+		id,
+		tourId,
+		defaultSelection,
+	}: TBookingTourParams) => {
+		dispatch(
+			setBookingTourId({
+				id,
+				tourId: tourId ? parseInt(tourId, 10) : null,
+				defaultSelection,
+			}),
+		);
+	};
+
+	const changeBookingSlot = ({
+		id,
+		pricing,
+		time,
+		tourId,
+	}: TBookingSlotParams) => {
+		dispatch(setBookingSlot({ id, pricing, time, tourId }));
+	};
+
+	const changeBookingDate = ({ id, date }: TBookingDateParams) => {
+		dispatch(setBookingDate({ id, date }, true));
+	};
+
+	const changeBookingTime = ({ id, time }: TBookingTimeParams) => {
+		dispatch(setBookingTime({ id, time }, false));
+	};
+
+	return (
+		<div
+			data-tab-name={strings.HOHO.CONTENT_TABS.Selections}
+			className='tab-detail-section'
+			id='Selections-scrollable-section'
+		>
+			<VariantCardList
+				id={id}
+				product={product}
+				pricing={pricing}
+				isOpenDated={isOpenDated}
+				params={query}
+				onVariantChange={setBookingVariant}
+				onTourClick={setBookingTour}
+				onSlotSelect={changeBookingSlot}
+				setClosestAvailableDate={changeBookingDate}
+				setBookingTime={changeBookingTime}
+				selectedDate={changeBookingDate}
+				selectedVariantId={selectedVariantId}
+				inventoryData={inventoryData}
+				isPriceFetchInProgress={isPriceFetchInProgress}
+				routeToNextStepOnVariantClick={false}
+				showVariantCardForSingleVariant={false}
+			/>
+		</div>
+	);
+};

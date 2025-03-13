@@ -614,7 +614,7 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			booking?.isSelectPageExperimentalFlow ||
+			booking?.isSelectPageExperimentalFlow?.mweb ||
 			isHopOnHopOff
 		) {
 			return null;

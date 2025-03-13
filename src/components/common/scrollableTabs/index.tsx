@@ -12,6 +12,7 @@ import {
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
 
+import Conditional from '../conditional';
 import LSpan from '../localizedTags/localizedSpan';
 
 interface Tab {
@@ -26,6 +27,10 @@ export type TScrollableTabsProps = {
 	onSectionViewed?: (tabName: string) => void;
 	tabs: Tab[];
 	id: string;
+	isSelectPageExperimentalFlow?: {
+		desktop?: boolean;
+		mweb?: boolean;
+	};
 };
 
 const OBSERVER_TIMEOUT_DURATION = 1500;
@@ -37,6 +42,7 @@ const ScrollableTabs = ({
 	onSectionViewed,
 	id,
 	tabs,
+	isSelectPageExperimentalFlow,
 }: TScrollableTabsProps) => {
 	const [activeTabName, setActiveTabName] = useState(tabNames[0]);
 
@@ -206,22 +212,24 @@ const ScrollableTabs = ({
 
 	return (
 		<ScrollableTabsWrapper>
-			<TabNamesWrapper id={`tab-names-wrapper ${id}`}>
-				<TabNamesContent>
-					{tabNames.map((tabName, index) => (
-						<TabName
-							$isActive={tabName === activeTabName}
-							key={tabName}
-							onClick={() => onTabNameClicked(tabName, index)}
-							id={`${tabName}-tab-name`}
-							className='tab-name'
-						>
-							{capitalize(tabName)}
-						</TabName>
-					))}
-					<ActiveTabNameUnderline id='active-tab-underline' />
-				</TabNamesContent>
-			</TabNamesWrapper>
+			<Conditional if={!isSelectPageExperimentalFlow?.desktop}>
+				<TabNamesWrapper id={`tab-names-wrapper ${id}`}>
+					<TabNamesContent>
+						{tabNames.map((tabName, index) => (
+							<TabName
+								$isActive={tabName === activeTabName}
+								key={tabName}
+								onClick={() => onTabNameClicked(tabName, index)}
+								id={`${tabName}-tab-name`}
+								className='tab-name'
+							>
+								{capitalize(tabName)}
+							</TabName>
+						))}
+						<ActiveTabNameUnderline id='active-tab-underline' />
+					</TabNamesContent>
+				</TabNamesWrapper>
+			</Conditional>
 			<ScrollableTabsContentWrapper>
 				{tabs
 					?.filter(({ content }) => Boolean(content))

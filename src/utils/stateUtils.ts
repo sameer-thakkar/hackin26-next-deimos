@@ -212,6 +212,10 @@ export const getBooking = (state: any, id: any) => {
 	return state?.bookings?.[String(id)];
 };
 
+export const getSelectPageExperimentFlow = (state: any, id: any) => {
+	return getBooking(state, id)?.isSelectPageExperimentalFlow;
+};
+
 export const getBookingTgids = (state: any) => {
 	if (!state?.bookings) return [];
 	return Object.keys(state.bookings);
