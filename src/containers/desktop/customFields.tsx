@@ -1037,10 +1037,9 @@ class CustomFields extends React.Component<any, any> {
 						Boolean(remainingCustomerFieldsForm),
 					]}
 				>
-					<HeadingBlock>
+					<HeadingBlock $addExtraMargin={addExtraMargin}>
 						<TextBlock
 							as='h2'
-							tailwind={addExtraMargin ? 'mt-3' : ''}
 							className='block'
 							color={colors.GREY['44']}
 							typeSetLabel={TYPE_LABELS.HEADING_LARGE}

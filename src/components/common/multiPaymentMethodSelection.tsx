@@ -228,12 +228,14 @@ type Props = {
 };
 
 const PAYMENT_METHOD_ICONS = {
-	[PAYMENT_METHOD.CARD]: <Icon svg={CreditCard} height={24} />,
-	[PAYMENT_METHOD.APPLE_PAY]: <Icon svg={ApplePay} height={20} />,
-	[PAYMENT_METHOD.GOOGLE_PAY]: <Icon svg={GPay} height={24} />,
-	[PAYMENT_METHOD.PAYPAL]: <Icon svg={PayPalSvg} height={24} />,
+	[PAYMENT_METHOD.CARD]: <Icon svg={CreditCard} height={24} width={24} />,
+	[PAYMENT_METHOD.APPLE_PAY]: <Icon svg={ApplePay} height={20} width={20} />,
+	[PAYMENT_METHOD.GOOGLE_PAY]: <Icon svg={GPay} height={24} width={24} />,
+	[PAYMENT_METHOD.PAYPAL]: <Icon svg={PayPalSvg} height={24} width={24} />,
 	[PAYMENT_METHOD.IDEAL]: <Icon svg={IDeal} width={24} />,
-	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: <Icon svg={FPXSvg} height={24} />,
+	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: (
+		<Icon svg={FPXSvg} height={24} width={24} />
+	),
 	[PAYMENT_METHOD.AFFIRM]: <Icon svg={Affirm} width={20} />,
 };
 

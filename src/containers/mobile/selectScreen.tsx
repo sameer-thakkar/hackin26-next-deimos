@@ -192,8 +192,9 @@ const SingleTourTimeList = styled.div`
 	}
 `;
 
-const FilterListWrapper = styled.div`
+const FilterListWrapper = styled.div<{ $addBottomMargin?: boolean }>`
 	margin: 0 1rem;
+	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 3.875rem;'}
 `;
 
 const DateChangeBannerAnimation = keyframes`
@@ -787,6 +788,7 @@ class SelectScreen extends React.Component<
 			changeBookingFilterValue,
 			product,
 			priorityFilterType,
+			selectedTourId,
 		} = this.props as any;
 		const { showTicketSwipeSheet } = this.state;
 
@@ -803,8 +805,19 @@ class SelectScreen extends React.Component<
 				.length;
 
 		if (!id) return null;
+		const isGuidedTour = isGuidedTourFlow(product);
+		const { inventoryMapByTourDate } = pricing;
+		const inventoryTimeSlots =
+			inventoryMapByTourDate?.[selectedTourId ?? '']?.[
+				selectedDate ?? ''
+			];
+		const isSingleTime = inventoryTimeSlots?.length === 1;
 		return (
-			<FilterListWrapper>
+			<FilterListWrapper
+				$addBottomMargin={
+					isGuidedTour && subStage === '' && !isSingleTime
+				}
+			>
 				<FilterList
 					id={id}
 					onClosestAvailableClick={this.onClickClosestAvailableDate}
@@ -944,7 +957,7 @@ class SelectScreen extends React.Component<
 			hsid,
 		} = this.props;
 
-		const { selectedDate, selectedTourId, selectedTime } = this.props;
+		const { selectedDate, selectedTourId } = this.props;
 
 		if (!pricing && isPriceFetchInProgress) {
 			return <BrandLoader isLoading />;

@@ -10,7 +10,10 @@ import type { Pricing } from 'src/types/pricing';
 
 import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 
-import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
+import {
+	sendVariableToDataLayer,
+	trackPageView,
+} from 'Utils/analytics';
 import {
 	getCorrectRouteToBookingFlow,
 	getFirstAvailableTimeAcrossTours,
@@ -82,6 +85,7 @@ import {
 import type { ICurrency } from 'Constants/currency';
 import { strings } from 'Constants/strings';
 
+import { sendCoralogixLog } from './coralogix/log';
 import { generatePotentialPropertyValuesMap } from './sharedAirportTransfer/stateTransformationUtils';
 import { getClarityUrl } from './clarityUtils';
 import PlatformUtils from './platformUtils';
@@ -110,7 +114,7 @@ export const getCustomerCount = ({ selectionMap, groupSize }: any) =>
 		: groupSize;
 
 export const getGuestList = ({ priceProfile, selectionMap, groupSize }: any) =>
-	selectionMap && selectionMap.length !== 0
+	selectionMap && Object.keys(selectionMap).length !== 0
 		? priceProfile?.persons
 				.map(({ type: paxType }: any) =>
 					Array.from(
@@ -1375,7 +1379,19 @@ export const getBookingData = ({
 		paymentMethod === PAYMENT_METHOD.CARD
 			? THREE_DS_REDIRECT_TYPE.FAILURE
 			: paymentMethod;
-	const threeDSFailureRedirectUrl = `${window?.location.href}&${QUERY_PARAM.REDIRECT}=${redirectType}`;
+	const redirectUrl = new URL(window?.location.href);
+	redirectUrl.searchParams.delete('bi');
+	if (redirectUrl.toString().length > 1024) {
+		sendCoralogixLog({
+			title: 'Booking faliure url length is greater than 1024',
+			severity: 'WARNING',
+			metaData: {
+				redirectUrl: redirectUrl.toString(),
+			},
+		});
+		redirectUrl.searchParams.delete('_gl');
+	}
+	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);
 	const paymentDetails = {
 		cardDetails:
 			paymentMethod === PAYMENT_METHOD.CARD && finalPrice !== 0
@@ -1386,7 +1402,7 @@ export const getBookingData = ({
 		usingHeadoutWalletPay: true,
 		couponCode,
 		externalPaymentSourceInfo,
-		threeDSFailureRedirectUrl,
+		threeDSFailureRedirectUrl: redirectUrl.toString(),
 		browserInfo: browserInfo ?? null,
 	};
 
