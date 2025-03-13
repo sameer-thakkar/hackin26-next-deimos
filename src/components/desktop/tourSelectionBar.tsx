@@ -216,11 +216,14 @@ const TourSelectionBarElements = ({
 		} = router;
 		// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 		onClick();
-		trackBookingFlowCTAClick({
-			label: trackCtaLabel,
-			tgid: id as string,
-			flowType,
-		});
+
+		if (!booking?.isSelectPageExperimentalFlow?.desktop) {
+			trackBookingFlowCTAClick({
+				label: trackCtaLabel,
+				tgid: id as string,
+				flowType,
+			});
+		}
 	};
 
 	const formattedPersonString =

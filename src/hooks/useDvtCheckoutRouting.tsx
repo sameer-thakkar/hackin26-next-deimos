@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getCurrentBookingStage,
@@ -78,9 +79,21 @@ export const useDvtCheckoutRouting = ({
 		toggleLiveInventoryPopup(false);
 	};
 
-	const onCheckoutClick = async () => {
+	const getBookButtonLabel = () => {
+		if (!selectedTourId) return 'Select an option';
+		if (!selectedTime) return 'Select time';
+		return 'Next';
+	};
+
+	const onCheckoutClick = async (from: string) => {
 		const { liveInventoryCheck } = product;
 		const { query, pathname, asPath } = router;
+
+		trackEvent({
+			eventName: 'Select Page CTA Clicked',
+			label: getBookButtonLabel(),
+			from,
+		});
 
 		if (!selectedTourId) {
 			scrollToTour();

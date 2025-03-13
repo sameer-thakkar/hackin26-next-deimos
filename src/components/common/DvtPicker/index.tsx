@@ -250,7 +250,8 @@ export const useDvtPicker = () => {
 			}),
 		);
 
-		if (!startTime) return;
+		if (!startTime || booking?.isSelectPageExperimentalFlow?.desktop)
+			return;
 
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_TIME_SELECTED,

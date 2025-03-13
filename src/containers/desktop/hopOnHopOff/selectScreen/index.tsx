@@ -4,7 +4,6 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { strings } from '@headout/aqua';
 import { Box } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer/src/constants/colors';
 import { css } from '@headout/pixie/css';
@@ -46,6 +45,7 @@ import {
 	SELECT_PAGE,
 } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const DvtPickerContainer = styled.div<{
 	isSelectPageExperimentalFlow?: boolean;
@@ -327,11 +327,16 @@ const HopOnHopOffSelectScreen = ({
 						bannerVariant='textual'
 						onBookNowClick={
 							isSelectPageExperimentalFlow?.desktop
-								? onCheckoutClick
-								: () => handleNextClick('Booking Itinerary Card')
+								? () =>
+										onCheckoutClick(
+											'Booking Itinerary Card',
+										)
+								: () =>
+										handleNextClick(
+											'Booking Itinerary Card',
+										)
 						}
 						bookButtonText={getBookButtonText()}
-
 						isOnSelectPage
 						bookingStatus={''}
 						minNumberofPax={0}
@@ -370,7 +375,7 @@ const HopOnHopOffSelectScreen = ({
 					openCalendar={openCalendar}
 					handleNextClick={
 						isSelectPageExperimentalFlow?.desktop
-							? onCheckoutClick
+							? () => onCheckoutClick('Tour Selection Bar')
 							: handleNextClick
 					}
 					highlightTimeSelection={highlightTimeSelection}
