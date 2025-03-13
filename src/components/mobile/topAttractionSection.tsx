@@ -142,7 +142,6 @@ const TopAttractionSection = ({
 				limit: TOP_ATTRACTIONS_COUNT,
 				offset: CITY_PAGE_APIS_INITIAL_OFFSET,
 				cityCode,
-				sortType: SORT_TYPE.POPULARITY,
 			}),
 		);
 	}, [cityCode, dispatch, lang, showRevampedCityPage]);
