@@ -1277,7 +1277,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Minhas reservas',
+		RESERVATIONS: 'Reservas',
 		CREDITS: 'Créditos',
 		SIGN_OUT: 'Sair',
 		UPCOMING_RESERVATIONS: 'Próximas reservas',

@@ -820,7 +820,7 @@ export const DA = {
 		SELECT: 'Vælg by',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Mine bookinger',
+		RESERVATIONS: 'Bookinger',
 		CREDITS: 'Points',
 		SIGN_OUT: 'Log af',
 		SETTINGS: 'Indstillinger',

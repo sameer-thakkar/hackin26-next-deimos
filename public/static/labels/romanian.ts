@@ -829,7 +829,7 @@ export const RO = {
 		SELECT: 'Selectați orașul',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Rezervările mele',
+		RESERVATIONS: 'Rezervări',
 		CREDITS: 'Credite',
 		SIGN_OUT: 'Deconectați-vă',
 		SETTINGS: 'Setări',

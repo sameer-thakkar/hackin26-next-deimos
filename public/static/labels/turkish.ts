@@ -825,7 +825,7 @@ export const TR = {
 		SELECT: 'Şehir Seç',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Rezervasyonlarım',
+		RESERVATIONS: 'Rezervasyonlar',
 		CREDITS: 'Krediler',
 		SIGN_OUT: 'Çıkış yap',
 		SETTINGS: 'Ayarlar',

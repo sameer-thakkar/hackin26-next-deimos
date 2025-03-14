@@ -1319,7 +1319,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Mes réservations',
+		RESERVATIONS: 'Réservations',
 		CREDITS: 'Crédits',
 		SIGN_OUT: 'Se déconnecter',
 		SETTINGS: 'Paramètres',

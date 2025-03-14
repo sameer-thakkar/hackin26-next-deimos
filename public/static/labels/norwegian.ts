@@ -817,7 +817,7 @@ export const NO = {
 		SELECT: 'Velg by',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Mine bestillinger',
+		RESERVATIONS: 'Bestillinger',
 		CREDITS: 'Kreditter',
 		SIGN_OUT: 'Logg ut',
 		SETTINGS: 'Innstillinger',

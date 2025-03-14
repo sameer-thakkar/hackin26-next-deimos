@@ -1308,7 +1308,7 @@ export const IT = {
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Le mie prenotazioni',
+		RESERVATIONS: 'Prenotazioni',
 		CREDITS: 'Crediti',
 		SIGN_OUT: 'Esci',
 		UPCOMING_RESERVATIONS: 'Prenotazioni Imminenti',

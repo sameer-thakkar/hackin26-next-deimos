@@ -821,7 +821,7 @@ export const SV = {
 		SELECT: 'Välj stad',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Mina bokningar',
+		RESERVATIONS: 'Bokningar',
 		CREDITS: 'Krediter',
 		SIGN_OUT: 'Logga ut',
 		SETTINGS: 'Inställningar',

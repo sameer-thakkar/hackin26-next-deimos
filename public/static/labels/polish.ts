@@ -831,7 +831,7 @@ export const PL = {
 		SELECT: 'Wybierz miasto',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Moje rezerwacje',
+		RESERVATIONS: 'Rezerwacje',
 		CREDITS: 'Punkty',
 		SIGN_OUT: 'Wyloguj się',
 		SETTINGS: 'Ustawienia',

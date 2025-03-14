@@ -834,7 +834,7 @@ export const RU = {
 		SELECT: 'Выберите город',
 	},
 	UPP_TABS: {
-		RESERVATIONS: 'Мои бронирования',
+		RESERVATIONS: 'Брони',
 		CREDITS: 'Кредиты',
 		SIGN_OUT: 'Выйти',
 		SETTINGS: 'Настройки',

@@ -1320,7 +1320,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		MANAGE: 'Gestiona los detalles de todas tus reservas',
 		SETTINGS: 'Ajustes',
 		SIGN_OUT: 'Cerrar sesión',
-		RESERVATIONS: 'Mis reservas',
+		RESERVATIONS: 'Reservas',
 		LEGAL: 'Información legal',
 		FAQ_SHORT: 'Preguntas frecuentes',
 		MY_ACCOUNT: 'Mi cuenta',

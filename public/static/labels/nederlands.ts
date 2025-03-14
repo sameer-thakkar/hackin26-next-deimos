@@ -974,7 +974,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Mijn boekingen',
+		RESERVATIONS: 'Boekingen',
 		CREDITS: 'Credits',
 		SIGN_OUT: 'Uitloggen',
 		SETTINGS: 'Instellingen',

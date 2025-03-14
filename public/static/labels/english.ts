@@ -993,7 +993,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'My Bookings',
+		RESERVATIONS: 'Bookings',
 		CREDITS: 'Credits',
 		SIGN_OUT: 'Sign out',
 		SETTINGS: 'Settings',

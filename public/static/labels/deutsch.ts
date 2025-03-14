@@ -1234,7 +1234,7 @@ export const DE = {
 
 	// User Profile Page
 	UPP_TABS: {
-		RESERVATIONS: 'Meine Buchungen',
+		RESERVATIONS: 'Buchungen',
 		CREDITS: 'Credits',
 		SIGN_OUT: 'Abmelden',
 		UPCOMING_RESERVATIONS: 'Bevorstehende Buchungen',

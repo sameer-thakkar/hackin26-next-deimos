@@ -71,7 +71,7 @@ describe('Desktop >> Checkout Screen', () => {
 		expect(screen.getAllByText(/Confirm & pay/)).not.toBeNull();
 		expect(screen.getByText(/Help/)).toBeInTheDocument();
 		expect(screen.getAllByAltText('Manas Kumar')).not.toBeNull();
-		expect(screen.getByText('My Bookings')).toBeInTheDocument();
+		expect(screen.getByText('Bookings')).toBeInTheDocument();
 		expect(screen.getByText('Sign out')).toBeInTheDocument();
 
 		//PAX selection
