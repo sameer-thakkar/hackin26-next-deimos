@@ -147,7 +147,7 @@ export const EN = {
 
 	PP_HEADING_INCLUSIONS: 'Inclusions',
 	PP_HEADING_EXCLUSIONS: 'Exclusions',
-	PP_HEADING_ADD_INFO: 'Additional Information',
+	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_HEADING_MY_TICKETS: 'My tickets',
 	PP_HEADING_WHERE: 'Where?',
 	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
@@ -1468,7 +1468,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	PARTNERS_SECTION_HEADING: 'We have the best partners',
-	CANCELLATION_POLICY_HEADING: 'Cancellation Policy',
+	CANCELLATION_POLICY_HEADING: 'Cancellation policy',
 
 	CANCELLATION_POLICY: {
 		NON_CANCELLABLE_NON_RESCHEDULABLE:
@@ -2404,7 +2404,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SCROLL_TO_DETAILS: 'Scroll for more details',
 	SELECT_OPTIONS: 'Select options',
 	OPTIONS: 'Options',
-	MEETING_POINT: 'Meeting Point',
+	MEETING_POINT: 'Meeting point',
 	SCROLL_TO_TOP: 'Selected option',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Book now, pay later',
