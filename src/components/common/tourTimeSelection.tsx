@@ -461,11 +461,12 @@ class TourTimeSelection extends React.Component<Props, State> {
 						break;
 					}
 					case seatMapListenerType.log: {
-						if (data?.title) {
+						const { data: logData } = data ?? {};
+						if (logData?.title) {
 							sendCoralogixLog({
-								title: data?.title,
+								title: logData?.title,
 								severity: 'WARNING',
-								metaData: data?.metaData,
+								metaData: logData?.metaData,
 							});
 						}
 						break;
