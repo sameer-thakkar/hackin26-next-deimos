@@ -6,6 +6,7 @@ import { Accordion, AccordionItem, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import PlatformUtils from 'Utils/platformUtils';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -104,7 +105,7 @@ const LegacyAccordion = ({
 			>
 				<Accordion>
 					<AccordionItem
-						title={heading ?? ''}
+						title={extractInnerTextFromHTMLString(heading ?? '')}
 						size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 						flushAlignment
 						useSchema={useSchema}

@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import { Accordion, AccordionItem, Box } from '@headout/eevee';
 
 import { debounce } from 'Utils/gen';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import colors from 'Static/typography/colors';
 
@@ -117,7 +118,9 @@ const AccordionContentSection = ({
 				<AccordionItem
 					size='medium'
 					flushAlignment
-					title={extractedHeading?.toString() ?? ''}
+					title={extractInnerTextFromHTMLString(
+						extractedHeading ?? '',
+					)}
 					useSchema={false}
 					data-qa-marker='accordion-content'
 					collapsed={!isAccordionPanelOpen}

@@ -8,6 +8,8 @@ import {
 	Box,
 } from '@headout/eevee';
 
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
+
 type AccordionProps = {
 	clickHandler?: (e: MouseEvent) => void;
 	isAccordionPanelOpen?: boolean;
@@ -52,7 +54,7 @@ const Accordion = (
 			<AccordionItem
 				size={size ?? 'medium'}
 				flushAlignment
-				title={title ?? ''}
+				title={extractInnerTextFromHTMLString(title ?? '')}
 				useSchema={useSchema}
 				data-qa-marker='accordion-content'
 				collapsed={!isAccordionPanelOpen}

@@ -7,6 +7,7 @@ import { Accordion, AccordionItem, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import PlatformUtils from 'Utils/platformUtils';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -48,7 +49,7 @@ const FaqRow = ({ items, heading }: Props) => {
 		>
 			<Accordion>
 				<AccordionItem
-					title={headingText}
+					title={extractInnerTextFromHTMLString(headingText)}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
 				>

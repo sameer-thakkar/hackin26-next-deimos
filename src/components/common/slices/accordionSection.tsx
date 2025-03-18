@@ -5,6 +5,7 @@ import styled from 'styled-components';
 import { Accordion, AccordionItem } from '@headout/eevee';
 
 import PlatformUtils from 'Utils/platformUtils';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import colors from 'Static/typography/colors';
 
@@ -45,11 +46,11 @@ const AccordionSection = ({
 				<AccordionItem
 					flushAlignment
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
-					title={
+					title={extractInnerTextFromHTMLString(
 						typeof heading === 'string'
 							? heading
-							: heading?.[0]?.text ?? ''
-					}
+							: heading?.[0]?.text ?? '',
+					)}
 					useSchema={useSchema}
 					collapsed={!isAccordionPanelOpen}
 				>

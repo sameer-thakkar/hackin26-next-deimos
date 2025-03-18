@@ -9,6 +9,7 @@ import { css } from '@headout/pixie/css';
 
 import { onEnterKeyPress } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
+import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -181,7 +182,7 @@ const TabWrapper = (props: Props) => {
 		>
 			<Accordion>
 				<AccordionItem
-					title={heading ?? ''}
+					title={extractInnerTextFromHTMLString(heading ?? '')}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
 					useSchema
