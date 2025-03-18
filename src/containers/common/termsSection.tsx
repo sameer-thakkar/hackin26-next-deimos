@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Text from '@headout/aer/src/atoms/TextBlock';
+import { css } from '@headout/pixie/css';
 
 import LinkCTA from 'Components/common/linkCTA';
 
@@ -14,17 +14,14 @@ import { getDomainConfig } from 'Utils/stateUtils';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
 export const StyledTermsSection = styled.div<{
-	$decoratedLink?: boolean;
 	$isWhitelabel?: boolean;
+	$addBottomMargin?: boolean;
 }>`
 	& > p {
 		line-height: 20px;
-		color: ${({ $decoratedLink }) => $decoratedLink && colors.GREY['66']};
 	}
+	${({ $addBottomMargin }) => $addBottomMargin && 'margin-bottom: 0.25rem;'};
 
 	@media (max-width: 768px) {
 		margin-bottom: ${({ $isWhitelabel }) =>
@@ -32,9 +29,18 @@ export const StyledTermsSection = styled.div<{
 	}
 `;
 
-const LinkWrapper = styled.span`
+const LinkWrapper = styled.span<{
+	$decoratedLink?: boolean;
+}>`
 	display: inline-flex;
 `;
+
+const typographyStyles = ({ isDesktop }: { isDesktop?: boolean }) =>
+	css({
+		textStyle: 'Semantics/UI Label/Small',
+		color: isDesktop ? 'rgba(102, 102, 102, 1)' : 'rgba(68, 68, 68, 1)',
+		display: 'block',
+	});
 
 type TermsSectionProps = {
 	termsOfUsageLink?: string;
@@ -42,15 +48,14 @@ type TermsSectionProps = {
 	cancellationPolicyLink?: string;
 	productTags?: any[];
 	headoutCreditsTermsLink?: string;
-	decoratedLink?: boolean;
 	host: string | undefined;
+	addBottomMargin?: boolean;
 };
 
 const TermsSection = ({
 	termsOfUsageLink,
 	privacyPolicyLink,
 	cancellationPolicyLink,
-	decoratedLink = false,
 	host,
 }: TermsSectionProps) => {
 	const isWhitelabel =
@@ -59,20 +64,12 @@ const TermsSection = ({
 		isWhitelabel && host
 			? `https://${host.replace('book.', 'www.')}`
 			: undefined;
+	const isDesktop = PlatformUtils.isDesktop();
 
 	return (
-		<StyledTermsSection
-			$isWhitelabel={isWhitelabel}
-			$decoratedLink={decoratedLink}
-		>
-			<Text
-				typeSetLabel={
-					PlatformUtils.isDesktop()
-						? TYPE_LABELS.UI_LABEL_SMALL
-						: TYPE_LABELS.PARAGRAPH_SMALL
-				}
-				className='block'
-				color={colors.GREY['44']}
+		<StyledTermsSection $isWhitelabel={isWhitelabel}>
+			<div
+				className={typographyStyles({ isDesktop })}
 				data-qa-marker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.TERMS}
 			>
 				{strings.formatString(
@@ -90,9 +87,22 @@ const TermsSection = ({
 							}
 							target='_blank'
 							text={strings.PMPCMN_TERMS_2}
-							{...(decoratedLink
-								? {}
-								: { linkType: 'oceanblue' })}
+							size='small'
+						/>
+					</LinkWrapper>,
+
+					<LinkWrapper>
+						<LinkCTA
+							as='anchor'
+							href={
+								isWhitelabel
+									? microbrandUrl
+										? `${microbrandUrl}/privacy-policy/`
+										: 'www.headout.com'
+									: '' + privacyPolicyLink
+							}
+							target='_blank'
+							text={strings.PMPCMN_TERMS_4}
 							size='small'
 						/>
 					</LinkWrapper>,
@@ -109,9 +119,6 @@ const TermsSection = ({
 							}
 							target='_blank'
 							text={strings.CANCELLATION_POLICY_HEADING}
-							{...(decoratedLink
-								? {}
-								: { linkType: 'oceanblue' })}
 							size='small'
 						/>
 					</LinkWrapper>,
@@ -127,14 +134,11 @@ const TermsSection = ({
 							}
 							target='_blank'
 							text={strings.PMPCMN_TERMS_4}
-							{...(decoratedLink
-								? {}
-								: { linkType: 'oceanblue' })}
 							size='small'
 						/>
 					</LinkWrapper>,
 				)}
-			</Text>
+			</div>
 		</StyledTermsSection>
 	);
 };

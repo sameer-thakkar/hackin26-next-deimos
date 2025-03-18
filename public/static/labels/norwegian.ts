@@ -594,7 +594,7 @@ export const NO = {
 	CPUD_ERROR_PHONE: 'Skriv inn et gyldig telefonnummer',
 	CP_CONFIRM_NAVIGATION:
 		'Bestillingen er under behandling og blir påvirket hvis du går bort fra denne siden.',
-	TERMS_AND_CONDITION: 'Ved å fortsette godtar du {0}, {1} og {2}.',
+	TERMS_AND_CONDITION: 'Ved å fortsette godtar du {0}, {1}, og {2}.',
 	PMPCMN_TERMS_2: 'generelle vilkår',
 	PMPCMN_TERMS_4: 'vår personvernerklæring',
 	PMP_CARD_NUMBER: {
@@ -873,12 +873,10 @@ export const NO = {
 		LANGUAGE_CHANGE: 'Språk endret til {0}',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Du får eksklusiv tilgang til innsidetilbud, personlige tilbud og oppdateringer. Du kan avslutte abonnementet når som helst.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Jeg ønsker ikke å motta oppdateringer og tilbud',
 			WHATSAPP:
-				'Ikke send meg tilbud via e-post eller oppdateringer på WhatsApp',
+				'Jeg ønsker ikke å motta personlig tilpassede tilbud via e-post eller viktige oppdateringer via WhatsApp.',
 		},
 		SELECT_PAYMENT_OPTION: 'Velg betalingsalternativ',
 		BOOK_WITH: 'Bestill med ',

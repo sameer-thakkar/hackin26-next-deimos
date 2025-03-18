@@ -501,7 +501,7 @@ export const ID = {
 		'Pemesanan Anda sedang diproses dan akan terpengaruh jika Anda keluar dari halaman ini.',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: 'ketentuan umum',
 	PMPCMN_TERMS_4: 'kebijakan privasi kami',
@@ -788,8 +788,6 @@ export const ID = {
 	},
 
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Anda akan mendapatkan akses eksklusif ke diskon khusus pelanggan, penawaran yang dipersonalisasi, dan informasi terkini. Anda dapat berhenti berlangganan kapan saja.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT:
 				'Saya tidak ingin menerima informasi terkini dan penawaran',

@@ -37,7 +37,6 @@ import { ComboItinerary } from './comboItinerary';
 import { DiscountBlockWithShimmer } from './discountBlock';
 import { ItinerarySelectionDetails } from './itinerarySelectionDetails';
 import { Heading } from './style';
-import { VendorDetails } from './vendorDetail';
 
 export const ClickableArea = styled.div`
 	transition: transform 300ms cubic-bezier(0.7, 0, 0.3, 1);
@@ -347,8 +346,6 @@ interface IItineraryDetails {
 	discountedPriceAsString?: string;
 	discountAmountAsString?: string;
 	shouldTrackHomeCurrencyExperiment?: boolean;
-	vendorIds?: string | string[];
-	openVendorSwipesheet?: () => void;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 }
@@ -374,8 +371,6 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		discountedPriceAsString,
 		discountAmountAsString,
 		shouldTrackHomeCurrencyExperiment,
-		vendorIds,
-		openVendorSwipesheet,
 		isReserveNowPayLaterDisabled,
 		isReserveNowPayLaterSelected,
 	} = props;
@@ -527,18 +522,6 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 						10,
 					)}
 					isLight={true}
-				/>
-			</Conditional>
-			<Conditional
-				if={Array.isArray(vendorIds) ? vendorIds.length > 0 : vendorIds}
-			>
-				<VendorDetails
-					ids={
-						(Array.isArray(vendorIds)
-							? vendorIds
-							: [vendorIds]) as string[]
-					}
-					openVendorSwipesheet={openVendorSwipesheet}
 				/>
 			</Conditional>
 		</ClickableArea>

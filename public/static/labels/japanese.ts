@@ -360,7 +360,7 @@ export const JA = {
 	CPUD_ERROR_PHONE: '有効な電話番号を入力してください',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: '一般条項',
 	PMPCMN_TERMS_4: 'プライバシー政策',

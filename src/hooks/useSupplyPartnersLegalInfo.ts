@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
 
 import fetch from 'Utils/fetchWrapper';
@@ -31,11 +32,16 @@ export const useSupplyPartnersLegalInfo = ({
 	const { hostName } = useSelector(state => ({
 		hostName: getApiCDNBaseUrl({ state }),
 	}));
+	const {
+		query: { lang = 'en' },
+	} = useRouter() as unknown as { query: { id: string; lang?: string } };
+
 	const queryKey = [QUERY_KEYS.VENDOR_LEGAL_INFO, vendorIdsAsString];
 
 	const getSupplyPartnersFormattedName = useCallback(
 		(supplyPartnersLegalInfo: TSupplyPartnersLegalInfo[]): string => {
 			if (supplyPartnersLegalInfo?.length === 0) return '';
+			const period = lang === 'en' || lang === 'fr' ? '.' : '';
 			const [firstPartner, ...rest] = supplyPartnersLegalInfo;
 			return rest.length > 0
 				? `${firstPartner?.legalEntityName} ${
@@ -43,10 +49,10 @@ export const useSupplyPartnersLegalInfo = ({
 				  } ${strings.formatString(
 						strings.PARTNER_INFO.X_MORE,
 						rest?.length,
-				  )}`
-				: firstPartner?.legalEntityName;
+				  )}${period}`
+				: `${firstPartner?.legalEntityName}${period}`;
 		},
-		[],
+		[lang],
 	);
 
 	const formatDataWithValidVendorInfo = (

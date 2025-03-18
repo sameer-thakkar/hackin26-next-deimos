@@ -882,12 +882,10 @@ export const TR = {
 		LANGUAGE_CHANGE: 'Dil {0} olarak değiştirildi',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Yalnızca üyelere özel fırsatlara, kişiselleştirilmiş tekliflere ve güncellemelere özel erişim elde edeceksiniz. İstediğiniz zaman aboneliğinizi iptal edebilirsiniz.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Güncellemeleri ve teklifleri almak istemiyorum',
 			WHATSAPP:
-				'Bana e-posta üzerinden teklifler veya WhatsApp üzerinden güncellemeler göndermeyin',
+				'E-posta yoluyla kişiselleştirilmiş teklifleri veya WhatsApp üzerinden önemli güncellemeleri almak istemiyorum.',
 		},
 		SELECT_PAYMENT_OPTION: 'Ödeme yönteminizi seçin',
 		BOOK_WITH: 'Rezervasyon yöntemi ',

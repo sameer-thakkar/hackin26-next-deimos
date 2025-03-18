@@ -795,7 +795,7 @@ export const DE = {
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
 	TERMS_AND_CONDITION:
-		'Wenn Sie fortfahren, stimmen Sie unseren {0} und unserer {1} zu.',
+		'Wenn Sie fortfahren, stimmen Sie unseren {0}, {1}, und unserer {2} zu.',
 
 	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Handynummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
@@ -1356,12 +1356,10 @@ export const DE = {
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Mit Karte zahlen',
 		SELECT_PAYMENT_OPTION: 'Zahlungsmethode',
-		SUBSCRIPTION_TEXT:
-			'Jetzt exklusiven Zugang zu Insider-Deals, personalisierten Angeboten und Updates sichern – jederzeit abbestellbar.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Ich möchte keine Updates und Angebote erhalten',
 			WHATSAPP:
-				'Ich möchte keine Angebote und Empfehlungen per E-Mail oder Updates über WhatsApp erhalten',
+				'Ich möchte keine personalisierten Angebote per E-Mail oder wichtige Updates per WhatsApp erhalten.',
 		},
 		BOOK_WITH: 'Buchen mit ',
 	},
@@ -2809,7 +2807,7 @@ export const DE = {
 		'{0}% Kombideal wird nach der Auswahl freigeschaltet',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Betreiber:',
-		REGISTERED_ADDRESS: 'Eingetragene Geschäftsadresse',
+		REGISTERED_ADDRESS: 'Eingetragene Adresse',
 		COMPANY_NUMBER: 'Handelsregisternummer',
 		VAT_NUMBER: 'USt-IdNr.',
 		EIN_NUMBER: 'Ein-Nummer',

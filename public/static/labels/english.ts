@@ -704,7 +704,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Your booking is in progress and will get affected if you move away from this page.',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: 'General Terms',
 	PMPCMN_TERMS_4: 'Privacy Policy',
@@ -1075,11 +1075,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: "I don't want to receive updates and offers",
-			WHATSAPP: 'Do not send me offers over email or updates on WhatsApp',
+			WHATSAPP:
+				'I do not wish to receive personalized offers via email or important updates via WhatsApp.',
 		},
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
@@ -2392,7 +2391,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	COMBO_DISCOUNT_BANNER: 'Your {0}% combo deal unlocks after all selections',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Operated by',
-		REGISTERED_ADDRESS: 'Registered business address',
+		REGISTERED_ADDRESS: 'Registered address',
 		COMPANY_NUMBER: 'Company registration number',
 		VAT_NUMBER: 'VAT number',
 		EIN_NUMBER: 'EIN number',

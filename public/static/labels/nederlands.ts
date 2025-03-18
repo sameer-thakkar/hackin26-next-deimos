@@ -684,7 +684,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'Je boeking wordt verwerkt en zal worden verstoord als je deze pagina verlaat.',
 
 	TERMS_AND_CONDITION:
-		'Door verder te gaan, ga je akkoord met de {0}, {1} en de {2}.',
+		'Door verder te gaan, ga je akkoord met de {0}, {1}, en de {2}.',
 
 	PMPCMN_TERMS_2: 'algemene voorwaarden',
 	PMPCMN_TERMS_4: 'privacybeleid',
@@ -1058,12 +1058,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Met kaart betalen',
 		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
-		SUBSCRIPTION_TEXT:
-			"Je krijgt exclusieve toegang tot 'insider-only-deals', persoonlijke aanbiedingen en updates. Je kunt je op elk moment uitschrijven.",
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Ik wil geen updates en aanbiedingen meer ontvangen',
 			WHATSAPP:
-				'Ik wil geen aanbiedingen en aanbevelingen per e-mail en updates via Whatsapp ontvangen',
+				'Ik wil geen gepersonaliseerde aanbiedingen per e-mail of belangrijke updates per WhatsApp ontvangen.',
 		},
 		BOOK_WITH: 'Book with ',
 	},
@@ -2264,7 +2262,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	COMBO_DISCOUNT_BANNER: 'De {0}% combideal wordt na je keuze actief',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Beheerder:',
-		REGISTERED_ADDRESS: 'Geregistreerd bedrijfsadres',
+		REGISTERED_ADDRESS: 'Geregistreerd adres',
 		COMPANY_NUMBER: 'Handelsregisternummer',
 		VAT_NUMBER: 'Btw-nummer',
 		EIN_NUMBER: 'EIN-nummer',

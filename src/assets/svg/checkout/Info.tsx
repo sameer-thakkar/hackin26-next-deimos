@@ -34,3 +34,35 @@ export const Info = (props: React.SVGProps<SVGSVGElement>) => (
 		</defs>
 	</svg>
 );
+
+export const InfoSmall = () => (
+	<svg
+		xmlns='http://www.w3.org/2000/svg'
+		width='14'
+		height='14'
+		viewBox='0 0 14 14'
+		fill='none'
+	>
+		<path
+			d='M7.00016 1.16634C3.7785 1.16634 1.16683 3.77801 1.16683 6.99967C1.16683 10.2213 3.7785 12.833 7.00016 12.833C10.2218 12.833 12.8335 10.2213 12.8335 6.99967C12.8335 3.77801 10.2218 1.16634 7.00016 1.16634Z'
+			stroke='#666666'
+			strokeWidth='0.875'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M7 9.33301L7 6.99967'
+			stroke='#666666'
+			strokeWidth='0.875'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+		<path
+			d='M7 4.66699L6.99333 4.66699'
+			stroke='#666666'
+			strokeWidth='0.875'
+			strokeLinecap='round'
+			strokeLinejoin='round'
+		/>
+	</svg>
+);

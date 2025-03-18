@@ -10,7 +10,7 @@ import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { css, cx } from '@headout/pixie/css';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -38,12 +38,15 @@ import PromoCode from 'Components/common/promoCode';
 import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import { billableCurrencyStyles } from 'Components/desktop/bookingItineraryCard/components/summary';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
 import SlimModal from 'Components/desktop/genericSlimModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
 import { ReserveNowPaymentSection } from 'Components/desktop/reserveNowPayLater/reserveNowPaymentSection';
+
+import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import {
 	getPaxLevelTicketsRemainingBooster,
@@ -235,13 +238,6 @@ const CheckoutBookButtonWrapper = styled.div`
 const tooltipContainerStyles = css({
 	paddingTop: 12,
 });
-
-const tooltipTextStyles = cx(
-	'block',
-	css({
-		textDecoration: 'underline',
-	}),
-);
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	getBookingDataValidity = () => {
@@ -1206,7 +1202,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					</Text>
 				</Container>
 
-				{!showcaseOnlyCurrency && !isReserveNowPayLaterSelected ? (
+				{!showcaseOnlyCurrency &&
+				!isReserveNowPayLaterSelected &&
+				billableCurrency ? (
 					<Container tailwind='items-center'>
 						<ContainerItem className={tooltipContainerStyles}>
 							<BreakupItemTooltip
@@ -1227,22 +1225,20 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								tooltipType='billable currency'
 							>
 								<ContainerItem>
-									<Text
-										size='2'
-										typeSetLabel={
-											TYPE_LABELS.UI_LABEL_SMALL
-										}
-										color={colors.GREY['88']}
-										className={tooltipTextStyles}
-									>
-										{billableCurrency
-											? strings.formatString(
-													strings.CP_BILLABLE
-														.CURRENCY,
-													billableCurrencyCode,
-											  )
-											: null}
-									</Text>
+									<div className={billableCurrencyStyles}>
+										<div>
+											{billableCurrency
+												? strings.formatString(
+														strings.CP_BILLABLE
+															.CURRENCY,
+														billableCurrencyCode,
+												  )
+												: null}
+										</div>
+										<div>
+											<InfoSmall />
+										</div>
+									</div>
 								</ContainerItem>
 							</BreakupItemTooltip>
 						</ContainerItem>

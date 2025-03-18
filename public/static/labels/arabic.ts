@@ -536,7 +536,7 @@ export const AR = {
 	CP_CONFIRM_NAVIGATION: 'حجزك قيد التقدم وسيتأثر إذا ابتعدت عن هذه الصفحة.',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: 'شروط عامة',
 	PMPCMN_TERMS_4: 'سياسة الخصوصية',
@@ -858,8 +858,6 @@ export const AR = {
 
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'ستتمتع بحق الوصول الحصري إلى العروض الحصرية والعروض الشخصية والتحديثات. يمكنك إلغاء الاشتراك في أي وقت',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'لا أرغب في تلقي التحديثات والعروض',
 			WHATSAPP:

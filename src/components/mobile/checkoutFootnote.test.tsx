@@ -16,6 +16,7 @@ const Wrapper = () => {
 			host='ho.com'
 			checkboxState={checkboxState}
 			onCheckboxToggle={() => setCheckboxState(!checkboxState)}
+			openVendorSwipesheet={() => {}}
 		/>
 	);
 };
@@ -92,14 +93,8 @@ describe('Mobile >> Checkout Footnote', () => {
 		});
 
 		expect(
-			screen.getByText(
-				'You will get exclusive access to insider only deals, personalised offers and updates. You can unsubscribe anytime.',
-			),
-		).toBeInTheDocument();
-
-		expect(
 			screen.getByRole('checkbox', {
-				name: /do not send me offers over email or updates on whatsapp/i,
+				name: /I do not wish to receive personalized offers via email or important updates via WhatsApp/i,
 			}),
 		).toBeInTheDocument();
 	});

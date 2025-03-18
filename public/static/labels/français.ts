@@ -880,7 +880,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Expérience bientôt épuisée"',
-	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0} et {1}.',
+	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0}, {1} et {2}.',
 	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	CPUD_ERROR: 'Erreur : ',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',
@@ -1443,12 +1443,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Payer par carte',
 		SELECT_PAYMENT_OPTION: 'Sélectionnez votre mode de paiement',
-		SUBSCRIPTION_TEXT:
-			'Vous aurez accès à des offres exclusives, personnalisées et aux dernières mises à jour. Vous pouvez vous désabonner à tout moment.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: "Je ne souhaite pas recevoir de mises à jour ni d'offres",
 			WHATSAPP:
-				"Je ne veux pas recevoir d'offres et de recommandations par e-mail ni de mises à jour par Whatsapp",
+				"Je ne souhaite pas recevoir d'offres personnalisées par e-mail ou de mises à jour importantes via WhatsApp.",
 		},
 		BOOK_WITH: 'Payer avec ',
 	},
@@ -2893,7 +2891,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'Offre combo de {0} % activée après votre sélection.',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Géré par',
-		REGISTERED_ADDRESS: 'Adresse du siège social',
+		REGISTERED_ADDRESS: 'Adresse enregistrée',
 		COMPANY_NUMBER: 'Numéro SIREN',
 		VAT_NUMBER: 'Numéro de TVA',
 		EIN_NUMBER: 'Numéro EIN',

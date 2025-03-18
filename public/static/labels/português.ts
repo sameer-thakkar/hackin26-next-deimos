@@ -844,7 +844,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CPUD_ERROR_PHONE: 'Insira um número de telefone válido',
 	PMPCMN_PAYMENT_DETAILS: 'Insira detalhes do pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Deve esgotar em breve',
-	TERMS_AND_CONDITION: 'Ao continuar, você concorda com os {0} e com a {1}.',
+	TERMS_AND_CONDITION:
+		'Ao continuar, você concorda com os {0}, {1} e com a {2}.',
 
 	CP_CONFIRM_NAVIGATION:
 		'Sua reserva está em andamento e pode ser afetada se você sair da página.',
@@ -1401,12 +1402,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		SELECT_PAYMENT_OPTION: 'Selecione a opção de pagamento',
 		BOOK_WITH: 'Reservar com  ',
 		PAY_WITH_CARD: 'Pagar com cartão',
-		SUBSCRIPTION_TEXT:
-			'Você terá acesso a ofertas exclusivas e personalizadas e a atualizações. E pode cancelar a inscrição a qualquer momento.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Não desejo receber atualizações e ofertas',
 			WHATSAPP:
-				'Não desejo receber ofertas e recomendações por e-mail e atualizações pelo WhatsApp',
+				'Não desejo receber ofertas personalizadas por e-mail nem atualizações importantes por WhatsApp.',
 		},
 	},
 
@@ -2894,7 +2893,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'A oferta do combo de {0}% é ativada após sua seleção',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Operado por',
-		REGISTERED_ADDRESS: 'Endereço comercial registrado',
+		REGISTERED_ADDRESS: 'Endereço registrado',
 		COMPANY_NUMBER: 'Número de registro da empresa',
 		VAT_NUMBER: 'Número de IVA',
 		EIN_NUMBER: 'Número de EIN',

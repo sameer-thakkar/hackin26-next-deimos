@@ -12,7 +12,9 @@ import TermsSection, {
 } from 'Containers/common/termsSection';
 
 import Conditional from 'Components/common/conditional';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { getPriceSaved } from 'Utils/breakupUtils';
 import { isWhatsAppUser } from 'Utils/gen';
 import {
@@ -26,13 +28,15 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { VendorDetails } from './compactBookingItineraryCard/components/vendorDetail';
+
 const Layout = styled.div<{
 	$extraBottomSpacing: boolean;
 	$hasWhiteBackground: boolean;
 }>`
 	padding: 1rem;
 	padding-bottom: ${({ $extraBottomSpacing }) =>
-		$extraBottomSpacing ? '3.125rem' : '1.75rem'};
+		$extraBottomSpacing ? '4.125rem' : '2.75rem'};
 	background-color: ${({ $hasWhiteBackground }) =>
 		$hasWhiteBackground ? colors.WHITE : colors.GREY_DS.G8};
 	display: flex;
@@ -42,21 +46,19 @@ const Layout = styled.div<{
 const CheckBoxContainer = styled.div`
 	display: flex;
 	flex-direction: column;
-	padding-bottom: 0.75rem;
+	padding-bottom: 1rem;
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	gap: 8px;
 `;
 
 const TermsLayout = styled.div`
-	padding-top: 0.5rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.25rem;
+	padding-top: 0.75rem;
 	${StyledTermsSection} {
 		margin-bottom: revert;
 	}
-`;
-
-const TextSmall = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	color: ${colors.GREY_DS.G2};
 `;
 
 const SubHeadingSmall = styled.div`
@@ -68,13 +70,18 @@ type CheckoutFootnoteProps = {
 	host?: string;
 	checkboxState?: boolean;
 	onCheckboxToggle?: (...args: any[]) => any;
+	isCombo?: boolean;
+	openVendorSwipesheet: () => void;
 };
 
 export const CheckoutFootnote = ({
 	checkboxState,
 	onCheckboxToggle,
 	host,
+	isCombo,
+	openVendorSwipesheet,
 }: CheckoutFootnoteProps) => {
+	const { pricing, booking } = useBookingState();
 	const { domainConfig, userCountryCode, breakup } = useSelector(
 		(state: RootStateOrAny) => ({
 			domainConfig: getDomainConfig(state),
@@ -89,6 +96,10 @@ export const CheckoutFootnote = ({
 	const showUserSubscriptionCheckbox =
 		domainConfig?.userSubscriptionBox?.show;
 	const showTermsSection = domainConfig?.termsOfUsage?.show;
+	const vendorIds = getVendorIdsForTours(!!isCombo, pricing, booking);
+	const showVendorDetails = Array.isArray(vendorIds)
+		? vendorIds.length > 0
+		: vendorIds;
 
 	return (
 		<Layout
@@ -99,9 +110,6 @@ export const CheckoutFootnote = ({
 		>
 			<Conditional if={showUserSubscriptionCheckbox}>
 				<CheckBoxContainer>
-					<TextSmall>
-						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
-					</TextSmall>
 					<Checkbox
 						customLabel={
 							<SubHeadingSmall>
@@ -122,14 +130,29 @@ export const CheckoutFootnote = ({
 							'#checkbox-box': {
 								height: '1rem',
 								width: '1rem',
+								marginTop: '0.125rem',
 							},
+							width: '100%',
+							alignItems: 'flex-start',
 						}}
 					/>
 				</CheckBoxContainer>
 			</Conditional>
-			<Conditional if={showTermsSection}>
+			<Conditional if={showTermsSection || showVendorDetails}>
 				<TermsLayout>
-					<TermsSection host={host} />
+					<Conditional if={showVendorDetails}>
+						<VendorDetails
+							ids={
+								(Array.isArray(vendorIds)
+									? vendorIds
+									: [vendorIds]) as string[]
+							}
+							openVendorSwipesheet={openVendorSwipesheet}
+						/>
+					</Conditional>
+					<Conditional if={showTermsSection}>
+						<TermsSection host={host} />
+					</Conditional>
 				</TermsLayout>
 			</Conditional>
 		</Layout>

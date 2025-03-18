@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 import { createRef } from 'react';
+import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
@@ -23,6 +24,7 @@ import {
 	getAnalyticsFlowType,
 	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
+import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import {
 	validateBookingData,
 	validateUserFieldsInBookingData,
@@ -59,6 +61,13 @@ import { CheckoutFootnote } from './checkoutFootnote';
 import { BookingItineraryCard as NewBookingItineraryCard } from './compactBookingItineraryCard';
 import { PromoCode } from './promoCode';
 
+const VendorDetailSwipeSheet = dynamic(() =>
+	import(
+		/* webpackChunkName: 'VendorDetail' */
+		'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetail'
+	).then(module => module.VendorDetailSwipeSheet),
+);
+
 class SeatmapCheckout extends ProductMainCheckout {
 	state: any = {
 		isKeyBoardOpen: false,
@@ -71,6 +80,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		showLoader: false,
 		isBookNowClicked: false,
 		userSubscribed: true,
+		isVendorSwipeSheetOpen: false,
 	};
 
 	bookingContainerRef: Ref<HTMLDivElement> = createRef();
@@ -397,8 +407,13 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	render() {
-		const { forceValidate, isKeyBoardOpen, paymentMethod, showLoader } =
-			this.state;
+		const {
+			forceValidate,
+			isKeyBoardOpen,
+			paymentMethod,
+			showLoader,
+			isVendorSwipeSheetOpen,
+		} = this.state;
 		const {
 			booking,
 			host,
@@ -406,8 +421,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 			checkoutMetadata,
 			setPaymentError,
 			location,
-			hsid,
 			product,
+			pricing,
 		} = this.props as any;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
@@ -425,6 +440,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			checkoutMetadata,
 			tourId: selectedTourId,
 		});
+		const vendorIds = getVendorIdsForTours(false, pricing, booking);
 
 		if (showLoader) {
 			return <BrandLoader isLoading />;
@@ -493,6 +509,25 @@ class SeatmapCheckout extends ProductMainCheckout {
 						onCheckboxToggle={this.onCheckboxToggle}
 						host={host}
 						checkboxState={!this.state.userSubscribed}
+						openVendorSwipesheet={() => {
+							trackEvent({
+								eventName: 'SP Details Swipesheet Opened',
+							});
+							this.setState({
+								isVendorSwipeSheetOpen: true,
+							});
+						}}
+					/>
+					<VendorDetailSwipeSheet
+						onClose={() => {
+							trackEvent({
+								eventName: 'SP Details Swipesheet Closed',
+							});
+
+							this.setState({ isVendorSwipeSheetOpen: false });
+						}}
+						vendorIds={vendorIds}
+						isOpen={isVendorSwipeSheetOpen}
 					/>
 				</div>
 			</div>

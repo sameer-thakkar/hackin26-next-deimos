@@ -396,7 +396,7 @@ export const KO = {
 	CPUD_ERROR_PHONE: '유효한 연락처를 입력하세요',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: '일반 조항',
 	PMPCMN_TERMS_4: '개인정보보호정책',
@@ -660,8 +660,6 @@ export const KO = {
 	},
 
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'회원 전용 상품 및 맞춤형 제안 및 업데이트를 이용하실 수 있습니다. 언제든 구독을 취소할 수 있습니다.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: '업데이트 및 제안을 받지 않습니다.',
 			WHATSAPP:

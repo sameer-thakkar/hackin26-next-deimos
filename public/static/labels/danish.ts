@@ -597,7 +597,7 @@ export const DA = {
 	CPUD_ERROR_PHONE: 'Indtast venligst et gyldigt telefonnummer',
 	CP_CONFIRM_NAVIGATION:
 		'Din booking er allerede i gang og vil blive påvirket, hvis du bevæger dig væk fra denne side.',
-	TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0}, {1} og {2}.',
+	TERMS_AND_CONDITION: 'Ved at fortsætte accepterer du {0}, {1}, og {2}.',
 	PMPCMN_TERMS_2: 'generelle vilkår',
 	PMPCMN_TERMS_4: 'databeskyttelsespolitik',
 	PMP_CARD_NUMBER: {
@@ -877,12 +877,10 @@ export const DA = {
 		LANGUAGE_CHANGE: 'Sprog ændret til {0}',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Du får eksklusiv adgang til insidertilbud, personlige tilbud og opdateringer. Du kan afmelde dig når som helst.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Jeg ønsker ikke at modtage opdateringer og tilbud',
 			WHATSAPP:
-				'Send mig ikke tilbud via e-mail eller opdateringer på WhatsApp',
+				'Jeg ønsker ikke at modtage personlige tilbud via e-mail eller vigtige opdateringer via WhatsApp.',
 		},
 		SELECT_PAYMENT_OPTION: 'Vælg din betalingsmetode',
 		BOOK_WITH: 'Book med ',

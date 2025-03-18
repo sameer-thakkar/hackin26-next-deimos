@@ -878,12 +878,10 @@ export const SV = {
 		LANGUAGE_CHANGE: 'Språket har ändrats till {0}',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Du får exklusiva, personliga erbjudanden och uppdateringar som bara finns till för medlemmar. Du kan avregistrera dig när som helst.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Jag vill inte ta emot uppdateringar och erbjudanden',
 			WHATSAPP:
-				'Skicka mig inte erbjudanden via e-post eller uppdateringar på WhatsApp',
+				'Jag vill inte få personliga erbjudanden via e-post eller viktiga uppdateringar via WhatsApp.',
 		},
 		SELECT_PAYMENT_OPTION: 'Välj ditt betalningsalternativ',
 		BOOK_WITH: 'Boka med ',

@@ -3,7 +3,6 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css } from '@headout/pixie/css';
 
@@ -11,12 +10,15 @@ import TermsSection from 'Containers/common/termsSection';
 
 import Conditional from 'Components/common/conditional';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
+import LinkCTA from 'Components/common/linkCTA';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
+
+import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
@@ -89,11 +91,13 @@ const StyledText = styled.div<{ $useRnplColor?: boolean }>`
 		$useRnplColor ? 'rgba(2, 129, 156, 1)' : colors.GREY['44']};
 `;
 
-const BillableCurrency = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_SMALL)}
-	color: ${colors.GREY['88']};
-	text-decoration: underline;
-`;
+export const billableCurrencyStyles = css({
+	textStyle: 'Semantics/UI Label/Small',
+	color: 'semantic.text.grey.3',
+	display: 'flex',
+	gap: 'space.4',
+	alignItems: 'center',
+});
 
 const LivePricingContainer = styled.div<{
 	$isLivePricingDisclaimerVisible: boolean;
@@ -128,6 +132,21 @@ const BottomSpacing = styled.div<{
 }>`
 	${({ $applyStyles }) => $applyStyles && `margin-bottom: 16px;`}
 `;
+
+const partnerInfoLabel = css({
+	textStyle: 'Semantics/UI Label/Small',
+	display: 'block',
+	color: 'semantic.text.grey.3',
+	cursor: 'revert',
+
+	'& div:hover': {
+		color: 'semantic.text.grey.3 !important',
+	},
+});
+
+const inlineEl = css({
+	display: 'inline',
+});
 
 export const Summary = ({
 	onBookNowClick,
@@ -237,7 +256,12 @@ export const Summary = ({
 			tooltipType='billable currency'
 			trackMultiple
 		>
-			<BillableCurrency>{message}</BillableCurrency>
+			<div className={billableCurrencyStyles}>
+				<div>{message}</div>
+				<div>
+					<InfoSmall />
+				</div>
+			</div>
 		</PriceBreakupItemTooltip>
 	);
 
@@ -279,27 +303,19 @@ export const Summary = ({
 			tooltipType='SP Details'
 			trackMultiple
 		>
-			<Text
-				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-				className='block'
-				color={colors.GREY['44']}
-			>
+			<div className={partnerInfoLabel}>
 				<div
-					className={css({
-						display: 'inline',
-					})}
+					className={inlineEl}
 				>{`${strings.PARTNER_INFO.OPERATED_BY} `}</div>
-				<div
-					className={css({
-						textDecoration: 'underline',
-						display: 'inline',
-					})}
-				>
-					{getSupplyPartnersFormattedName(
+				<LinkCTA
+					as='button'
+					text={getSupplyPartnersFormattedName(
 						supplyPartnersLegalInfo as TSupplyPartnersLegalInfo[],
 					)}
-				</div>
-			</Text>
+					size='small'
+					className={inlineEl}
+				/>
+			</div>
 		</PriceBreakupItemTooltip>
 	);
 
@@ -451,6 +467,7 @@ export const Summary = ({
 								CREDITS_TERMS_AND_CONDITIONS_LINK
 							}
 							host={host}
+							addBottomMargin
 						/>
 					</Conditional>
 				</div>

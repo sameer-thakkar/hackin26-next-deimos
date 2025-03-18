@@ -336,7 +336,7 @@ export const ZH_HANT = {
 	CPUD_ERROR_PHONE: '請輸入一個有效的電話號碼',
 
 	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
+		'By continuing, you agree to the {0}, {1}, and the {2}.',
 
 	PMPCMN_TERMS_2: '一般條款',
 	PMPCMN_TERMS_4: '政策',

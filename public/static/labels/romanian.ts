@@ -886,12 +886,10 @@ export const RO = {
 		LANGUAGE_CHANGE: 'Limba a fost schimbată în {0}',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Veți avea acces exclusiv la oferte speciale pentru inițiați, oferte personalizate și actualizări. Vă puteți dezabona oricând.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Nu doresc să primesc actualizări și oferte',
 			WHATSAPP:
-				'Nu-mi trimiteți oferte pe e-mail sau actualizări pe Whatsapp',
+				'Nu doresc să primesc oferte personalizate prin e-mail sau actualizări importante prin WhatsApp.',
 		},
 		SELECT_PAYMENT_OPTION: 'Selectați opțiunea de plată',
 		BOOK_WITH: 'Rezervați prin ',

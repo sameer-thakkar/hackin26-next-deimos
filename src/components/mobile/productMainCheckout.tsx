@@ -41,7 +41,10 @@ import {
 	isExternalSeatmapProduct,
 	loadRecaptchaSdk,
 } from 'Utils/bookingFlowUtils';
-import { getPrimaryUserTraitsFromBooking } from 'Utils/bookingUtils';
+import {
+	getPrimaryUserTraitsFromBooking,
+	getVendorIdsForTours,
+} from 'Utils/bookingUtils';
 import {
 	getUpdatedUserFieldCount,
 	validateBookingData,
@@ -104,6 +107,14 @@ const ReserveNowPayLaterFailureModal = dynamic(() =>
 		'Components/common/reserveNowPayLater/failureModal'
 	).then(module => module.ReserveNowPayLaterFailureModal),
 );
+
+const VendorDetailSwipeSheet = dynamic(() =>
+	import(
+		/* webpackChunkName: 'VendorDetail' */
+		'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetail'
+	).then(module => module.VendorDetailSwipeSheet),
+);
+
 const ReleaseModalWrapper = styled.div`
 	padding: 1.5rem;
 	h3 {
@@ -171,6 +182,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		livePricingReady: false,
 		showLoader: true,
 		livePriceCheckInProgress: false,
+		isVendorSwipeSheetOpen: false,
 		isReserveNowPayLaterSelected: false,
 		isReserveNowPayLaterDisabled: false,
 		isReserveNowPayLaterFailureModalOpen: false,
@@ -770,6 +782,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			location,
 			supportedPaymentMethods,
 			shouldTrackHomeCurrencyExperiment,
+			pricing,
 		} = this.props as any;
 
 		const { id } = product;
@@ -786,6 +799,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showLivePricePopup,
 			showLoader,
 			livePriceCheckInProgress,
+			isVendorSwipeSheetOpen,
 			isReserveNowPayLaterFailureModalOpen,
 			isReserveNowPayLaterSelected,
 		} = this.state;
@@ -816,6 +830,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const shouldRenderPaypalViaSDK = supportedPaymentMethods?.filter(
 			({ paymentMethod }: any) => paymentMethod === PAYMENT_METHOD.PAYPAL,
 		)?.[0]?.metadata;
+		const vendorIds = getVendorIdsForTours(
+			(this as any).isCombo,
+			pricing,
+			booking,
+		);
 		const noPricePayable = formatPrice(0, currency);
 
 		return (
@@ -983,6 +1002,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						onCheckboxToggle={this.onCheckboxToggle}
 						host={host}
 						checkboxState={!this.state.userSubscribed}
+						isCombo={(this as any).isCombo}
+						openVendorSwipesheet={() => {
+							trackEvent({
+								eventName: 'SP Details Swipesheet Opened',
+							});
+							this.setState({
+								isVendorSwipeSheetOpen: true,
+							});
+						}}
 					/>
 
 					<Conditional
@@ -1036,6 +1064,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								isReserveNowPayLaterFailureModalOpen: false,
 							});
 						}}
+					/>
+					<VendorDetailSwipeSheet
+						onClose={() => {
+							trackEvent({
+								eventName: 'SP Details Swipesheet Closed',
+							});
+
+							this.setState({ isVendorSwipeSheetOpen: false });
+						}}
+						vendorIds={vendorIds}
+						isOpen={isVendorSwipeSheetOpen}
 					/>
 				</div>
 			</div>

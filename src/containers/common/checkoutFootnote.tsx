@@ -13,43 +13,22 @@ import Conditional from 'Components/common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import { isWhatsAppUser } from 'Utils/gen';
 import { getDomainConfig, getUserGeoLocation } from 'Utils/stateUtils';
-import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { CREDITS_TERMS_AND_CONDITIONS_LINK } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import fonts from 'Static/typography/fonts';
-
 const ContainerItem = styled.div`
 	display: flex;
-`;
-
-const SubscriptionInfo = styled.div`
-	max-width: ${props =>
-		(props as any).isBookingCard ? '100%' : '40.625rem'};
-	font-size: 0.75rem;
-	font-family: ${fonts.HALYARD.TEXT};
-	font-weight: ${fonts.FONT_WEIGHT.LIGHT};
-	line-height: 1rem;
-`;
-
-const SubscriptionCheckboxContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	${getRemValuesForStyling({
-		'border-radius': 8,
-		padding: 12,
-	})};
-	gap: 6px;
-	background: #f9f9f9;
 `;
 
 const checkoutFootnoteContainerStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
-	gap: '20px',
-	marginTop: '20px',
+	gap: '10px',
+	marginTop: '36px',
+	paddingTop: '24px',
+	borderTop: '1px solid #ebebeb',
 });
 
 const checkboxTextContentStyles = css({
@@ -101,36 +80,29 @@ const CheckoutFootnote = ({
 					showUserSubscriptionCheckbox
 				}
 			>
-				<SubscriptionCheckboxContainer>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
-					<SubscriptionInfo isBookingCard={isBookingCard}>
-						{strings.CHECKOUT_PAGE.SUBSCRIPTION_TEXT}
-					</SubscriptionInfo>
-
-					<Checkbox
-						customLabel={
-							<p className={checkboxTextContentStyles}>
-								{isWhatsAppUser(userCountryCode)
-									? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-											.WHATSAPP
-									: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
-											.DEFAULT}
-							</p>
-						}
-						onCheckedChange={onCheckboxToggleHander}
-						id={checkBoxId}
-						size='small'
-						variant='unstyled'
-						hasCheckAnimation={false}
-						defaultChecked={checkboxState ? 'yes' : 'no'}
-						css={{
-							'#checkbox-box': {
-								height: '1.25rem',
-								width: '1.25rem',
-							},
-						}}
-					/>
-				</SubscriptionCheckboxContainer>
+				<Checkbox
+					customLabel={
+						<p className={checkboxTextContentStyles}>
+							{isWhatsAppUser(userCountryCode)
+								? strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+										.WHATSAPP
+								: strings.CHECKOUT_PAGE.UNSUB_CHECKBOX_TEXT
+										.DEFAULT}
+						</p>
+					}
+					onCheckedChange={onCheckboxToggleHander}
+					id={checkBoxId}
+					size='small'
+					variant='unstyled'
+					hasCheckAnimation={false}
+					defaultChecked={checkboxState ? 'yes' : 'no'}
+					css={{
+						'#checkbox-box': {
+							height: '1.25rem',
+							width: '1.25rem',
+						},
+					}}
+				/>
 			</Conditional>
 
 			<Conditional if={showTermsSection}>

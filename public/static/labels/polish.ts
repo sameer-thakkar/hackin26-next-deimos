@@ -609,7 +609,7 @@ export const PL = {
 	CPUD_ERROR_PHONE: 'Wprowadź prawidłowy numer telefonu komórkowego',
 	CP_CONFIRM_NAVIGATION:
 		'Twoja rezerwacja jest w toku i zostanie zakłócona, jeśli opuścisz tę stronę.',
-	TERMS_AND_CONDITION: 'Kontynuując, wyrażasz zgodę na {0}, {1} i {2}.',
+	TERMS_AND_CONDITION: 'Kontynuując, wyrażasz zgodę na {0}, {1}, i {2}.',
 	PMPCMN_TERMS_2: 'warunki ogólne',
 	PMPCMN_TERMS_4: 'politykę prywatności',
 	PMP_CARD_NUMBER: {
@@ -888,12 +888,10 @@ export const PL = {
 		LANGUAGE_CHANGE: 'Język zmieniony na {0}',
 	},
 	CHECKOUT_PAGE: {
-		SUBSCRIPTION_TEXT:
-			'Otrzymasz ekskluzywny dostęp do ofert specjalnych, spersonalizowanych rekomendacji i aktualizacji. Możesz wypisać się w dowolnym momencie.',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Nie chcę otrzymywać aktualizacji i ofert',
 			WHATSAPP:
-				'Nie chcę otrzymywać ofert na pocztę e-mail ani aktualizacji na WhatsAppa',
+				'Nie chcę otrzymywać spersonalizowanych ofert na pocztę e-mail ani ważnych uaktualnień na WhatsAppa.',
 		},
 		SELECT_PAYMENT_OPTION: 'Wybierz opcję płatności',
 		BOOK_WITH: 'Zarezerwuj z ',

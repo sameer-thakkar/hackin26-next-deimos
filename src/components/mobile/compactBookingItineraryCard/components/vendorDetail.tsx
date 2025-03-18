@@ -2,22 +2,21 @@ import { type MouseEvent } from 'react';
 
 import { css } from '@headout/pixie/css';
 
+import LinkCTA from 'Components/common/linkCTA';
+
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { trackEvent } from 'Utils/analytics';
 
 import { strings } from 'Constants/strings';
 
 const layoutStyle = css({
-	marginTop: 'space.12',
-	color: 'rgba(255, 255, 255, 0.8)',
+	color: 'semantic.text.grey.2',
 	textStyle: 'Semantics/UI Label/Small',
 	textAlign: 'left',
-});
 
-const underlinedStyle = css({
-	display: 'inline',
-	textDecoration: 'underline',
-	textStyle: 'Semantics/UI Label/Small',
+	'& div:hover': {
+		color: 'semantic.text.grey.2 !important',
+	},
 });
 
 export const VendorDetails = ({
@@ -45,17 +44,18 @@ export const VendorDetails = ({
 		return null;
 
 	return (
-		<button
-			className={layoutStyle}
-			data-css-override='vendor-detail'
-			onClick={onClickHandler}
-		>
+		<button className={layoutStyle} onClick={onClickHandler}>
 			<div className={css({ display: 'inline' })}>
 				{`${strings.PARTNER_INFO.OPERATED_BY} `}
 			</div>
-			<div className={underlinedStyle}>
-				{getSupplyPartnersFormattedName(supplyPartnersLegalInfo)}
-			</div>
+			<LinkCTA
+				as='button'
+				text={getSupplyPartnersFormattedName(supplyPartnersLegalInfo)}
+				size='small'
+				className={css({
+					display: 'inline',
+				})}
+			/>
 		</button>
 	);
 };

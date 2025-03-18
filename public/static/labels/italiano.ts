@@ -832,7 +832,7 @@ export const IT = {
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
 	PMPCMN_TERMS_1: "Cliccando su '{0}' si accettano le nostre ",
-	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0} e l’{1}.',
+	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0}, {1} e l’{2}.',
 	CPUD_ERROR: 'Errore : ',
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
 
@@ -1434,12 +1434,10 @@ export const IT = {
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Pagamento con carta',
 		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
-		SUBSCRIPTION_TEXT:
-			"Avrai accesso esclusivo a offerte riservate agli specialisti, sconti personalizzati e aggiornamenti. Puoi annullare l'iscrizione in qualsiasi momento.",
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Non voglio ricevere aggiornamenti e offerte',
 			WHATSAPP:
-				'Non voglio ricevere offerte e aggiornamenti sulle prenotazioni via Whatsapp',
+				'Non desidero ricevere offerte personalizzate via e-mail o aggiornamenti importanti via WhatsApp.',
 		},
 		BOOK_WITH: 'Book with ',
 	},
@@ -2850,7 +2848,7 @@ export const IT = {
 		'L’offerta combo {0}% si attiva al termine della selezione',
 	PARTNER_INFO: {
 		OPERATED_BY: 'Gestito da',
-		REGISTERED_ADDRESS: "Indirizzo legale dell'azienda",
+		REGISTERED_ADDRESS: 'Indirizzo registrato',
 		COMPANY_NUMBER: 'Numero di registrazione aziendale',
 		VAT_NUMBER: 'Partita IVA',
 		EIN_NUMBER: 'Numero EIN',

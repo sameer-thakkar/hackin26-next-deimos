@@ -871,7 +871,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
 	PMPCMN_LIKELY_TO_SELL_OUT:
 		'Es probable que las entradas se agoten rápidamente',
-	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0} y la {1}.',
+	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0}, {1} y la {2}.',
 	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
 
 	PMPCMN_TERMS_2: 'términos generales',
@@ -1440,12 +1440,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'No deseo recibir actualizaciones ni ofertas',
 			WHATSAPP:
-				'No deseo recibir ofertas ni recomendaciones por correo electrónico ni actualizaciones por Whatsapp',
+				'No deseo recibir ofertas personalizadas por correo electrónico ni actualizaciones importantes a través de WhatsApp.',
 		},
 		BOOK_WITH: 'Reserva con',
 		PAY_WITH_CARD: 'Pagar con tarjeta',
-		SUBSCRIPTION_TEXT:
-			'Tendrás acceso exclusivo a descuentos únicos, ofertas personalizadas y actualizaciones. Puedes darte de baja en cualquier momento.',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2872,7 +2870,17 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TRUST_TOOLTIP_CONTENT:
 		'Las reseñas proceden de usuarios reales de Headout que han reservado y completado su experiencia con nosotros.',
 	COMBO_DISCOUNT_BANNER: 'La oferta {0} % se activa al realizar tu selección',
-
+	PARTNER_INFO: {
+		OPERATED_BY: 'Operado por',
+		REGISTERED_ADDRESS: 'Dirección registrada',
+		COMPANY_NUMBER: 'Número de registro de empresa',
+		VAT_NUMBER: 'Número de IVA',
+		EIN_NUMBER: 'Número EIN',
+		EMAIL_ADDRESS: 'Correo electrónico',
+		PHONE_NUMBER: 'Número de teléfono',
+		X_MORE: '{0} más',
+		DELI: 'y',
+	},
 	SCROLL_TO_DETAILS: 'Ver más detalles',
 	SELECT_OPTIONS: 'Elige una opción',
 	OPTIONS: 'Opciones',
