@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import { trackSearchSuggestionsViewed } from 'Utils/analytics';
 import fetchWrapper from 'Utils/fetchWrapper';
 import { debounce } from 'Utils/gen';
 import { getSuggestionsLoadTime } from 'Utils/searchUtils';
+import { getCurrentCity } from 'Utils/stateUtils';
+import { addQueryParamsToUrl } from 'Utils/urlUtils';
 
 import { SEARCH_DEBOUNCE_DELAY, SEARCH_LOCATION } from 'Constants/constants';
 
@@ -23,16 +26,18 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 		topCollectionsSearchCodeResults,
 		setTopCollectionsSearchCodeResults,
 	] = useState<Array<Object>>([]);
+	const currentCity = useSelector(state => getCurrentCity(state));
 
 	const fetchSearchResults = () => {
 		setStartTime(Date.now());
 		setShouldTrack(true);
 
-		const url = `${
-			process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH
-		}/api/v3/search/?query=${encodeURIComponent(
-			searchQuery,
-		)}&language=${language.toLowerCase()}`;
+		const urlBase = `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH}/api/v3/search/`;
+		const url = addQueryParamsToUrl(urlBase, {
+			query: searchQuery,
+			language: language.toLowerCase(),
+			...(currentCity?.cityCode && { city: currentCity?.cityCode }),
+		});
 
 		fetchWrapper(url)
 			.then(res => res.json())
