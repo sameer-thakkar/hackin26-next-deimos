@@ -45,7 +45,6 @@ import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import {
 	resetBookingStore,
-	setBookingBroadwayFlow,
 	setBookingStage,
 	setBookingVariantId,
 } from 'Actions/booking';
@@ -411,7 +410,6 @@ const mapDispatchToProps = {
 	setBookingVariantId: setBookingVariantId,
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
 	fetchReviews: fetchReviewsByTgid,
-	setBookingBroadwayFlow: setBookingBroadwayFlow,
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);

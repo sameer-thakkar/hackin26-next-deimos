@@ -289,16 +289,13 @@ class BookButtonCardElements extends React.Component<
 			resetBookingTime,
 			resetBookingPax,
 			resetBookingVariant,
-			booking,
 		} = this.props;
 		const { isGetTicketsClicked } = this.state;
 		const isSeatmap =
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
 			isExternalSeatmapProduct(product);
 
-		const isBroadway =
-			product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-			booking?.isExperimentalBroadwayFlow;
+		const isBroadway = product?.flowType === BOOKING_FLOW_TYPE.RESERVATION;
 
 		const isLtt = isLttCollectionId(product);
 
@@ -396,14 +393,11 @@ class BookButtonCardElements extends React.Component<
 			showCashbackInfo,
 			isButtonLoading,
 			setIsButtonLoading,
-			booking,
 		} = this.props;
 		const { listingPrice, flowType } = product;
 		const isInventoryAvailable = !!listingPrice;
 		const cashbackAmount = getCashbackAmount(product, lang);
-		const isBroadway =
-			product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-			booking?.isExperimentalBroadwayFlow;
+		const isBroadway = product?.flowType === BOOKING_FLOW_TYPE.RESERVATION;
 
 		return (
 			<>

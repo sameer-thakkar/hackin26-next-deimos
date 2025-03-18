@@ -442,7 +442,6 @@ describe('booking page getInitialProps', () => {
 			showCartPage: false,
 			showHoHoExperimentV2: false,
 			showHopOnHopOffRevampExperiment: false,
-			showBroadwayExperiment: false,
 			isEligibleforSelectPageExperiment: false,
 		});
 	});

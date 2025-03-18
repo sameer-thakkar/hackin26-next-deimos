@@ -1794,8 +1794,7 @@ class ProductPageElements extends ProductPageBase {
 						((!nextStepCTAClicked ||
 							product?.flowType === BOOKING_FLOW_TYPE.SEATMAP) &&
 							!isItinerarySwipeSheetOpen) ||
-						(product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-							booking?.isExperimentalBroadwayFlow)
+						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION
 					}
 				>
 					<BookNowCTA
@@ -1820,9 +1819,8 @@ class ProductPageElements extends ProductPageBase {
 								handleNextStepModalClick={
 									(product?.flowType ===
 										BOOKING_FLOW_TYPE.SEATMAP ||
-										(product?.flowType ===
-											BOOKING_FLOW_TYPE.RESERVATION &&
-											booking?.isExperimentalBroadwayFlow)) &&
+										product?.flowType ===
+											BOOKING_FLOW_TYPE.RESERVATION) &&
 									(() => {
 										this.handleNextStepModalClick(true);
 										if (
@@ -1867,7 +1865,6 @@ class ProductPageElements extends ProductPageBase {
 				<Conditional
 					if={
 						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-						booking?.isExperimentalBroadwayFlow &&
 						inventoryData &&
 						nextStepCTAClicked &&
 						this.state.selectionStage !=

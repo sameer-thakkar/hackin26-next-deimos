@@ -380,7 +380,7 @@ class AppElements extends App<Props> {
 		if (refererCollectionId && Router?.query?.id) {
 			sendVariableToDataLayer({
 				name: ANALYTICS_PROPERTIES.REFERRER_COLLECTION_ID,
-				value: refererCollectionId,
+				value: Number(refererCollectionId),
 			});
 		}
 

@@ -283,7 +283,6 @@ type BookingFlowRouteScreenProps = {
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
-	showBroadwayExperiment?: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
 };
@@ -298,7 +297,6 @@ const BookingFlowRouteScreen = ({
 	booking,
 	setFingerprintVisitorDetails,
 	showRevampExperiment,
-	showBroadwayExperiment,
 	showFilters,
 	priorityFilterType,
 	showCartPage,
@@ -590,11 +588,7 @@ const BookingFlowRouteScreen = ({
 			case isCombo:
 				return <ComboSelectScreenDesktop />;
 			case isBroadway:
-				return showBroadwayExperiment ? (
-					<BroadwaySelectScreen isDesktop={true} />
-				) : (
-					<ReservationSelectScreen isDesktop={true} />
-				);
+				return <BroadwaySelectScreen isDesktop={true} />;
 			case isSharedAirportTransfer:
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
@@ -628,11 +622,7 @@ const BookingFlowRouteScreen = ({
 					/>
 				);
 			case isBroadway:
-				return showBroadwayExperiment ? (
-					<BroadwaySelectScreen isDesktop={false} />
-				) : (
-					<ReservationSelectScreen isDesktop={false} />
-				);
+				return <BroadwaySelectScreen isDesktop={false} />;
 			case isSharedAirportTransfer:
 				return (
 					<SharedAirportTransferSelectScreenMobile

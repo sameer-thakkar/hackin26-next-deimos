@@ -157,10 +157,7 @@ const ContentBookButton = ({
 						isPrivateAirportTransferFlow) &&
 					product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 					!isExternalSeatmapProduct(product) &&
-					!(
-						product?.flowType === BOOKING_FLOW_TYPE.RESERVATION &&
-						booking?.isExperimentalBroadwayFlow
-					);
+					!(product?.flowType === BOOKING_FLOW_TYPE.RESERVATION);
 
 				if (isRouteToBookingFlow) {
 					setIsButtonLoading(true);

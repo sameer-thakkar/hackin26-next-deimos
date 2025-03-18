@@ -1361,21 +1361,6 @@ export const bookings = (state: any = {}, action: any) => {
 			};
 		}
 
-		case ActionTypes.SET_BOOKING_BROADWAY_FLOW: {
-			const { id, isExperimentalBroadwayFlow } = action;
-			let booking = state?.[id];
-
-			booking = {
-				...booking,
-				isExperimentalBroadwayFlow,
-			};
-
-			return {
-				...state,
-				[id]: booking,
-			};
-		}
-
 		default:
 			return state;
 	}

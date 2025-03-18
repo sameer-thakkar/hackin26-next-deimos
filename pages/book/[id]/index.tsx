@@ -173,7 +173,6 @@ const BookingFlow = (props: any) => {
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
-		showBroadwayExperiment,
 		isEligibleforSelectPageExperiment,
 	} = props;
 
@@ -358,7 +357,6 @@ const BookingFlow = (props: any) => {
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
-					showBroadwayExperiment={showBroadwayExperiment}
 					isEligibleforSelectPageExperiment={
 						isEligibleforSelectPageExperiment
 					}
@@ -829,28 +827,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	let showBroadwayExperiment = booking?.isExperimentalBroadwayFlow;
-
 	let isEligibleforSelectPageExperiment =
 		checkSelectPageExperimentEligibility({
 			product,
 			currentUrl,
 		});
-
-	if (
-		isReservationFlow(product) &&
-		typeof query?.experimentOverride !== 'string' &&
-		typeof booking?.isExperimentalBroadwayFlow !== 'boolean'
-	) {
-		showBroadwayExperiment =
-			hsid && hsid !== HSID_DEFAULT_VALUE
-				? getABTestingVariantBySandboxId(
-						EXPERIMENT_NAMES.BROADWAY_SELECT_PAGE_REVAMP,
-						hsid,
-						true,
-				  ) === VARIANTS.TREATMENT
-				: false;
-	}
 
 	const host = getHost(store.getState());
 	const isHopOnHopOffMB = host?.includes('hop-on-hop-off');
@@ -871,7 +852,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showCartPage,
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
-		showBroadwayExperiment,
 		isEligibleforSelectPageExperiment,
 	};
 
