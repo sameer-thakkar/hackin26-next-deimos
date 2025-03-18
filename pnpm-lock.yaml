@@ -33,11 +33,11 @@ importers:
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/eevee':
-        specifier: 2.8.1
-        version: 2.8.1(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+        specifier: 2.9.2
+        version: 2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
         specifier: 1.13.7
-        version: 1.13.7(@headout/eevee@2.8.1(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)
+        version: 1.13.7(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1724,8 +1724,8 @@ packages:
       react-native-mmkv:
         optional: true
 
-  '@headout/eevee@2.8.1':
-    resolution: {integrity: sha512-z5gX3Oqb4lOsT5bmooZ3ssxJRo2sdX7ykoteCtkj85KRMebxbRIk5fnkc7HbH2bYXf6HkMsZ8ywm4FOW3Ggp9Q==, tarball: https://npm.pkg.github.com/download/@headout/eevee/2.8.1/7129178c30ef4f31341de4e91d319a14de6806e0}
+  '@headout/eevee@2.9.2':
+    resolution: {integrity: sha512-dYFLc/SkT7Xnbs85kMDommzjQf1CbOVMUOjjddittCm8gb6QfhEBk2gdj5d/QWdCIpok6MBj1HPmFgdyGzAC2A==, tarball: https://npm.pkg.github.com/download/@headout/eevee/2.9.2/47962e0a02e5ab1963b879e6074fc3da5ce8216c}
     peerDependencies:
       '@headout/pixie': 1.5.3
       react: ^18.3.1
@@ -12217,7 +12217,7 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@headout/eevee@2.8.1(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
+  '@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       '@headout/onix': 2.0.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie': 1.5.3
@@ -12230,11 +12230,11 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@1.13.7(@headout/eevee@2.8.1(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)':
+  '@headout/espeon@1.13.7(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28
-      '@headout/eevee': 2.8.1(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/eevee': 2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie': 1.5.3
       dayjs: 1.11.13
       geojson: 0.5.0

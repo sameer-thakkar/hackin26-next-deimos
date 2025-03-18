@@ -1,13 +1,16 @@
+import type { RichTextBlock } from 'prismic-reactjs';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
-import Accordion from 'Components/common/slices/accordion';
+import PlatformUtils from 'Utils/platformUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import RichContent, { TitleTextCombo } from './richContent';
+import RichContent from './richContent';
 
 const Wrapper = styled.div`
 	width: 100%;
@@ -24,40 +27,46 @@ const FaqItemWrapper = styled.div`
 
 type Props = {
 	items?: any[];
-	heading?: string;
+	heading?: string | RichTextBlock[];
 };
 
 const FaqRow = ({ items, heading }: Props) => {
+	const headingText =
+		typeof heading === 'string' ? heading : heading?.[0]?.text ?? '';
+
 	return (
-		<Accordion
-			heading={
-				heading ? (
-					<TitleTextCombo noMargin>
-						{typeof heading === 'string' ? (
-							<h2>{heading}</h2>
-						) : (
-							<RichContent render={heading} />
-						)}
-					</TitleTextCombo>
-				) : null
-			}
-			content={
-				<Wrapper>
-					{items?.map((faqItem, index) => {
-						return (
-							<FaqItemWrapper key={index}>
-								<h3>{faqItem.question}</h3>
-								<div>
-									<span>
+		<Box
+			className={css({
+				borderTop: '1px solid',
+				borderColor: 'core.grey.300',
+				'& button[aria-expanded="false"]': {
+					transition:
+						'padding-bottom 0.3s cubic-bezier(0.6, 0, 0.4, 1)',
+					paddingBottom: '0',
+				},
+			})}
+		>
+			<Accordion>
+				<AccordionItem
+					title={headingText}
+					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
+					flushAlignment
+				>
+					<Wrapper>
+						{items?.map((faqItem, index) => {
+							return (
+								<FaqItemWrapper key={index}>
+									<h3>{faqItem.question}</h3>
+									<div>
 										<RichContent render={faqItem.answer} />
-									</span>
-								</div>
-							</FaqItemWrapper>
-						);
-					})}
-				</Wrapper>
-			}
-		/>
+									</div>
+								</FaqItemWrapper>
+							);
+						})}
+					</Wrapper>
+				</AccordionItem>
+			</Accordion>
+		</Box>
 	);
 };
 

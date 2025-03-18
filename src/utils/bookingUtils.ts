@@ -10,10 +10,7 @@ import type { Pricing } from 'src/types/pricing';
 
 import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
 
-import {
-	sendVariableToDataLayer,
-	trackPageView,
-} from 'Utils/analytics';
+import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	getCorrectRouteToBookingFlow,
 	getFirstAvailableTimeAcrossTours,

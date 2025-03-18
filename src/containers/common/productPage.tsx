@@ -224,15 +224,15 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 		}
 	};
 
-	getAccordionHeading(element: HTMLDetailsElement): string | undefined {
-		const target: HTMLHeadingElement | null =
-			element.querySelector('summary h2');
+	getAccordionHeading(element: Element): string | undefined {
+		const target: HTMLButtonElement | null =
+			element.querySelector('button');
 
 		return target?.innerText;
 	}
 
 	generateNavigationSections(): SectionNavigatorItem[] {
-		const nodes = document.querySelectorAll('details');
+		const nodes = document.querySelectorAll('.accordion-content');
 		const headings: string[] = [];
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const newSections: string[] = [itinerarySectionHeading];

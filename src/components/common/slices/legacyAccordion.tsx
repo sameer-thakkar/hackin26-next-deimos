@@ -2,13 +2,14 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
+import PlatformUtils from 'Utils/platformUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import Conditional from '../conditional';
-
-import Accordion from './accordion';
-import RichContent, { TitleTextCombo } from './richContent';
+import RichContent from './richContent';
 
 const Wrapper = styled.div`
 	width: 100%;
@@ -43,17 +44,6 @@ const LegacyAccordion = ({
 	useSchema,
 	isNested,
 }: Props) => {
-	const headingComponent = (
-		<Conditional if={heading}>
-			<TitleTextCombo noMargin>
-				{typeof heading === 'string' ? (
-					<h2>{heading}</h2>
-				) : (
-					<RichContent render={heading} />
-				)}
-			</TitleTextCombo>
-		</Conditional>
-	);
 	const contentComponent = (
 		<Wrapper
 			{...(useSchema && {
@@ -101,16 +91,30 @@ const LegacyAccordion = ({
 
 	if (!isNested) {
 		return (
-			<Accordion content={contentComponent} heading={headingComponent} />
+			<Box
+				className={css({
+					borderTop: '1px solid',
+					borderColor: 'core.grey.300',
+					'& button[aria-expanded="false"]': {
+						transition:
+							'padding-bottom 0.3s cubic-bezier(0.6, 0, 0.4, 1)',
+						paddingBottom: '0',
+					},
+				})}
+			>
+				<Accordion>
+					<AccordionItem
+						title={heading ?? ''}
+						size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
+						flushAlignment
+						useSchema={useSchema}
+					>
+						{contentComponent}
+					</AccordionItem>
+				</Accordion>
+			</Box>
 		);
 	}
-
-	return (
-		<Wrapper>
-			{headingComponent}
-			{contentComponent}
-		</Wrapper>
-	);
 };
 
 export default LegacyAccordion;

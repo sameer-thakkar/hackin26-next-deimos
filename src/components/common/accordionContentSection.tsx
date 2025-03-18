@@ -1,71 +1,42 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import DangerousHTML from 'Components/common/dangerousHTML';
-import Accordion from 'Components/common/slices/accordion';
+import { Accordion, AccordionItem, Box } from '@headout/eevee';
 
 import { debounce } from 'Utils/gen';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-import TYPE_LABELS from 'Static/typography/labels';
 
 import { HtmlContent } from './htmlContent';
-
-type SectionHeadingProps = {
-	$size: string;
-};
 
 const Container = styled.div<{
 	$size: string;
 }>`
 	margin-top: ${props => (props.$size === 'md' ? '0' : '1.5rem')};
 
-	details {
+	&.accordion-content > ul {
 		border-top: none;
 		border-bottom: 1px solid ${colors.GREY_DS.G6};
 		padding-bottom: 1.75rem;
 
-		summary {
+		li {
 			padding-top: 0;
 
 			${props => (props.$size === 'md' ? 'margin-top: 0;' : '')}
-			&:focus-visible {
+
+			button:focus-visible {
 				outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
 				outline-offset: 0.125rem;
 				border-radius: 0.25rem;
 			}
 		}
 
-		&[open] {
-			.heading {
-				margin-bottom: 1rem;
-			}
+		button[aria-expanded='false'] {
+			padding-bottom: 0;
+			transition: padding-bottom 0.3s cubic-bezier(0.6, 0, 0.4, 1);
 		}
-	}
-`;
-
-const SectionHeading = styled.h2<SectionHeadingProps>`
-	display: inline-block;
-	color: ${colors.GREY['44']};
-	font-family: ${fonts.HALYARD.DISPLAY};
-	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-	letter-spacing: 0.8px;
-	font-size: 1.5rem;
-
-	&::first-letter {
-		text-transform: uppercase;
-	}
-
-	${props =>
-		props.$size === 'md' && getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-
-	@media (max-width: 768px) {
-		font-size: 1.3125rem;
 	}
 `;
 
@@ -81,7 +52,6 @@ type AccordionContentSectionProps = {
 	size?: string;
 	containerClass?: string;
 	containerDataQAMarker?: string;
-	headingDataQAMarker?: string;
 };
 
 const AccordionContentSection = ({
@@ -96,26 +66,12 @@ const AccordionContentSection = ({
 	size,
 	containerClass,
 	containerDataQAMarker,
-	headingDataQAMarker,
 }: AccordionContentSectionProps) => {
-	const accordionRef = useRef();
+	const accordionRef = useRef<HTMLUListElement>(null);
 
 	const extractedHeading = heading
 		? heading
 		: htmlContent?.match(/<h[1-6]>([^>]*)</)?.[1] || null;
-	const trackClickEvent = ({
-		accordionState,
-		target,
-	}: {
-		accordionState: boolean;
-		target: EventTarget;
-	}) => {
-		trackSectionClick?.({
-			accordionState,
-			target,
-			extractedHeading: sectionLabel ?? extractedHeading,
-		});
-	};
 
 	useEffect(() => {
 		let hasFiredOnce = false;
@@ -138,42 +94,48 @@ const AccordionContentSection = ({
 		return () => observer.disconnect();
 	}, []);
 
+	const trackAccordionClickOnChange = useCallback(
+		(collapsed: boolean) => {
+			if (!accordionRef.current) return;
+
+			trackSectionClick?.({
+				accordionState: !collapsed,
+				target: accordionRef.current,
+				extractedHeading: sectionLabel ?? extractedHeading,
+			});
+		},
+		[extractedHeading, sectionLabel, trackSectionClick],
+	);
+
 	return (
 		<Container
-			// @ts-expect-error TS(2769): No overload matches this call.
-			ref={accordionRef}
 			$size={size as string}
 			className={classNames('accordion-content', containerClass)}
 			data-qa-marker={containerDataQAMarker}
 		>
-			<Accordion
-				heading={
-					<SectionHeading
-						// @ts-expect-error TS(2769): No overload matches this call.
-						$size={size}
-						data-qa-marker={headingDataQAMarker}
-					>
-						<DangerousHTML
-							html={extractedHeading?.toString()}
-							className={`content-html no-translate`}
-						/>
-					</SectionHeading>
-				}
-				isAccordionPanelOpen={isAccordionPanelOpen}
-				trackClickEvent={trackClickEvent}
-				content={
-					htmlContent ? (
-						<HtmlContent
-							disableTranslate={disableTranslate}
-							htmlContent={htmlContent}
-							removeFirstHeading={!heading}
-						/>
-					) : (
-						children
-					)
-				}
-				renderAsChildren
-			/>
+			<Accordion ref={accordionRef}>
+				<AccordionItem
+					size='medium'
+					flushAlignment
+					title={extractedHeading?.toString() ?? ''}
+					useSchema={false}
+					data-qa-marker='accordion-content'
+					collapsed={!isAccordionPanelOpen}
+					onChange={trackAccordionClickOnChange}
+				>
+					<Box className='content-body'>
+						{htmlContent ? (
+							<HtmlContent
+								disableTranslate={disableTranslate}
+								htmlContent={htmlContent}
+								removeFirstHeading={!heading}
+							/>
+						) : (
+							children
+						)}
+					</Box>
+				</AccordionItem>
+			</Accordion>
 		</Container>
 	);
 };

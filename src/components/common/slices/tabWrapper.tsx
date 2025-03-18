@@ -4,17 +4,18 @@ import { RichText } from 'prismic-reactjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import Accordion from 'Components/common/slices/accordion';
+import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import { onEnterKeyPress } from 'Utils/gen';
+import PlatformUtils from 'Utils/platformUtils';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from '../conditional';
 
-import RichContent, { H2, TitleTextCombo } from './richContent';
+import RichContent, { TitleTextCombo } from './richContent';
 import sliceHandler from './sliceHandler';
 
 const StyledTabWrapper = styled.div`
@@ -126,11 +127,7 @@ const TabWrapper = (props: Props) => {
 		...parentSliceProps,
 	};
 	const hasDescription = RichText.asText(description).length > 1;
-	const headingComponent = (
-		<TitleTextCombo noMargin={true}>
-			<H2 noMargin={true}>{heading}</H2>
-		</TitleTextCombo>
-	);
+
 	const contentComponent = (
 		<StyledTabWrapper>
 			<Conditional if={heading || hasDescription}>
@@ -170,7 +167,30 @@ const TabWrapper = (props: Props) => {
 		</StyledTabWrapper>
 	);
 
-	return <Accordion content={contentComponent} heading={headingComponent} />;
+	return (
+		<Box
+			className={css({
+				borderTop: '1px solid',
+				borderColor: 'core.grey.300',
+				'& button[aria-expanded="false"]': {
+					transition:
+						'padding-bottom 0.3s cubic-bezier(0.6, 0, 0.4, 1)',
+					paddingBottom: '0',
+				},
+			})}
+		>
+			<Accordion>
+				<AccordionItem
+					title={heading ?? ''}
+					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
+					flushAlignment
+					useSchema
+				>
+					{contentComponent}
+				</AccordionItem>
+			</Accordion>
+		</Box>
+	);
 };
 
 export default TabWrapper;

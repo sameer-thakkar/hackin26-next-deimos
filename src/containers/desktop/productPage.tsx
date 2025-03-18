@@ -1203,7 +1203,6 @@ class ProductPageElements extends ProductPageBase {
 								<Conditional if={showItinerarySection}>
 									<AccordionContentSection
 										containerDataQAMarker='qaid-itinerary-section'
-										headingDataQAMarker='qaid-itinerary-section-title'
 										heading={itinerarySectionHeading}
 										sectionLabel={itinerarySectionHeading}
 										isAccordionPanelOpen

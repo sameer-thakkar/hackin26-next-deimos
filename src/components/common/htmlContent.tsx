@@ -45,7 +45,7 @@ const HtmlContentWrapper = styled.div`
 		}
 
 		ul {
-			list-style: unset;
+			list-style: disc;
 			padding: 0 1.25rem;
 
 			:not(:last-child) {

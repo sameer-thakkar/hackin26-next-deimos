@@ -6,19 +6,41 @@ import styled from 'styled-components';
 
 import { LFC_SLICE_TYPES } from 'Constants/constants';
 
+
 // Slices
-const TabWrapper = dynamic(() => import('Components/common/slices/tabWrapper'));
-const Tab = dynamic(() => import('Components/common/slices/tab'));
+const TabWrapper = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "TabWrapper" */ 'Components/common/slices/tabWrapper'
+		),
+);
+const Tab = dynamic(
+	() => import(/* webpackChunkName: "Tab" */ 'Components/common/slices/tab'),
+);
 const LegacyAccordion = dynamic(
-	() => import('Components/common/slices/legacyAccordion'),
+	() =>
+		import(
+			/* webpackChunkName: "LegacyAccordion" */ 'Components/common/slices/legacyAccordion'
+		),
 );
 const RichTextBox = dynamic(
-	() => import('Components/common/slices/richTextBox'),
+	() =>
+		import(
+			/* webpackChunkName: "RichTextBox" */ 'Components/common/slices/richTextBox'
+		),
 );
 const AccordionSection = dynamic(
-	() => import('Components/common/slices/accordionSection'),
+	() =>
+		import(
+			/* webpackChunkName: "AccordionSection" */ 'Components/common/slices/accordionSection'
+		),
 );
-const FaqRow = dynamic(() => import('Components/common/slices/faqRow'));
+const FaqRow = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "FaqRow" */ 'Components/common/slices/faqRow'
+		),
+);
 
 // @ts-expect-error TS(7006): Parameter 'slice' implicitly has an 'any' type.
 const getSlice = (slice, props = {}) => {
