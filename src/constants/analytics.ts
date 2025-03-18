@@ -212,6 +212,7 @@ export const ANALYTICS_PROPERTIES = {
 	EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD:
 		'Experience card in Vertical Collection Card',
 	SELECTED_PAYMENT_TIME: 'Selected Payment Time',
+	REFERRER_COLLECTION_ID: 'Referrer Collection ID',
 };
 
 export const ANALYTICS_EVENTS = {

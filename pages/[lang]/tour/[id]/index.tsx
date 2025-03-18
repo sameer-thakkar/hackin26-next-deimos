@@ -86,6 +86,11 @@ const ProductPageMobile = dynamic(
 	},
 );
 
+const getCollectionIdFromUrl = (url: string): number | null => {
+	const match = url.match(/-c-(\d+)/);
+	return match ? parseInt(match[1], 10) : null;
+};
+
 class ProductPageElements extends ProductPageBase {
 	static getMetaScript: any;
 
@@ -114,6 +119,12 @@ class ProductPageElements extends ProductPageBase {
 
 		const { id, name, urlSlugs, imageUploads, experienceVideo } =
 			product ?? {};
+		const { host } = location;
+		const { referrer } = document;
+		const isInlinkReferrer = referrer?.includes(host);
+		const referrerCollectionId = isInlinkReferrer
+			? getCollectionIdFromUrl(referrer)
+			: null;
 
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_VIDEO_PRESENT,
@@ -131,6 +142,13 @@ class ProductPageElements extends ProductPageBase {
 		}
 
 		const isFlexibleCancellationProduct = product.insuranceConfigs?.length;
+
+		if (referrerCollectionId) {
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.REFERRER_COLLECTION_ID,
+				value: referrerCollectionId,
+			});
+		}
 
 		trackPageView({
 			pageType: PAGE_TYPE.EXPERIENCE,

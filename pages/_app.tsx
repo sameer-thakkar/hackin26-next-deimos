@@ -375,6 +375,15 @@ class AppElements extends App<Props> {
 		if (cookies?.currentCurrency)
 			setCurrencyCookie(cookies.currentCurrency);
 
+		const refererCollectionId = Router?.query?.refererCollectionId;
+
+		if (refererCollectionId && Router?.query?.id) {
+			sendVariableToDataLayer({
+				name: ANALYTICS_PROPERTIES.REFERRER_COLLECTION_ID,
+				value: refererCollectionId,
+			});
+		}
+
 		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
 		const experimentOverride =
 			getQueryObject(location)?.[COOKIE.EXPERIMENT_OVERRIDE];
