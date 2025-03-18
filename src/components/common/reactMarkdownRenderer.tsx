@@ -42,7 +42,11 @@ const Content = styled.div<{ $hasTopBorder: boolean }>`
 			li {
 				margin-top: 0.25rem;
 				margin-bottom: 0;
-				list-style: '-  ';
+				list-style-type: circle;
+
+				li {
+					list-style-type: square;
+				}
 			}
 		}
 
