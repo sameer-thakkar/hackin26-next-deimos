@@ -2717,7 +2717,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (6.2K)
+                          (6,240)
                         </span>
                         <span
                           class="sr-only"
@@ -2866,7 +2866,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (27.4K)
+                          (27,436)
                         </span>
                         <span
                           class="sr-only"
@@ -4110,7 +4110,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (1.2K)
+                          (1,160)
                         </span>
                         <span
                           class="sr-only"
@@ -4484,7 +4484,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (21.2K)
+                          (21,247)
                         </span>
                         <span
                           class="sr-only"
@@ -4824,7 +4824,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (1.8K)
+                          (1,790)
                         </span>
                         <span
                           class="sr-only"
@@ -5158,7 +5158,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (7.7K)
+                          (7,691)
                         </span>
                         <span
                           class="sr-only"
@@ -5350,7 +5350,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           aria-hidden="true"
                           class="c32 review-count"
                         >
-                          (9.3K)
+                          (9,348)
                         </span>
                         <span
                           class="sr-only"

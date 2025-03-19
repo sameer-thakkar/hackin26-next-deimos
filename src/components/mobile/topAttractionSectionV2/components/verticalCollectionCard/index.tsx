@@ -18,7 +18,7 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -150,7 +150,11 @@ const VerticalCollectionCard = ({
 										className={styles.ratingsCount}
 										aria-hidden='true'
 									>
-										({truncateNumber(ratings?.ratingsCount)}
+										(
+										{getLocalizedCount(
+											ratings?.ratingsCount,
+											lang,
+										)}
 										)
 									</Text>
 								</Text>

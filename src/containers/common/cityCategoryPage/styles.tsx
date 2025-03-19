@@ -139,7 +139,7 @@ export const StyledCategoryRatingsContainer = styled.div`
 
 	.ratings-count {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${COLORS.GREY['88']};
+		color: ${COLORS.CANDY_1};
 	}
 
 	@media only screen and (min-width: 768px), print {

@@ -19,7 +19,7 @@ export type TCategoryPageProps = {
 export type TCategoryRatingsProps = {
 	ratingsInfo: {
 		averageRating: number;
-		ratingsCount: number;
+		ratingsCount: number | string;
 		showRating?: boolean;
 	};
 };

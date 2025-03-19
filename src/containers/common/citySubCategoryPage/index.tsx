@@ -34,7 +34,6 @@ import {
 } from 'Utils/analytics';
 import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -56,6 +55,7 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const PopularCollectionsSection = dynamic(
 	() =>
@@ -128,6 +128,14 @@ const CitySubCategoryPage = ({
 	} = subCategoryDetails ?? {};
 	subCategoryDisplayName = subCategoryDisplayName || subCategoryHeading;
 	categoryDisplayName = categoryDisplayName || categoryName;
+
+	const localizedSubCategoryRatingsInfo = {
+		...subCategoryRatingsInfo,
+		ratingsCount: getLocalizedCount(
+			subCategoryRatingsInfo.ratingsCount,
+			lang,
+		),
+	};
 
 	const isNoIndex = doesUrlContainsSortingParams
 		? true
@@ -203,7 +211,7 @@ const CitySubCategoryPage = ({
 					}
 				>
 					<SubCategoryRatings
-						ratingsInfo={subCategoryRatingsInfo!}
+						ratingsInfo={localizedSubCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
 					/>
 				</Conditional>
@@ -227,7 +235,7 @@ const CitySubCategoryPage = ({
 					}
 				>
 					<SubCategoryRatings
-						ratingsInfo={subCategoryRatingsInfo!}
+						ratingsInfo={localizedSubCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
 					/>
 				</Conditional>
@@ -305,7 +313,7 @@ const SubCategoryRatings = ({
 				{averageRating.toPrecision(2)}
 			</LSpan>
 			<LSpan className='ratings-count' aria-hidden='true'>
-				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
+				({ratingsCount})
 			</LSpan>
 		</StyledSubCategoryRatingsContainer>
 	);

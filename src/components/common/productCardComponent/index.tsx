@@ -36,6 +36,7 @@ import {
 import {
 	getCity,
 	getCurrentCityCode,
+	getCurrentLanguageCode,
 	getCurrentPage,
 	getProductCard,
 	getProductCardV2,
@@ -80,6 +81,7 @@ import {
 	StyledYourPickContainer,
 } from './styles';
 import type { Props } from './types';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const YourPickBadge = dynamic(
 	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),
@@ -137,6 +139,7 @@ const ProductCardComponent = ({
 		productCity,
 		pageType,
 		currentCityCode,
+		currentLang,
 	} = useSelector(state => {
 		let productCard = cardData ? cardData : getProductCard(state, id);
 		const productCityCode = productCard?.cityCode;
@@ -144,6 +147,7 @@ const ProductCardComponent = ({
 		const pageType = getCurrentPage(state);
 		const currentCityCode = getCurrentCityCode(state);
 		const currentPage = getCurrentPage(state);
+		const currentLang = getCurrentLanguageCode(state);
 
 		if (transformProductCard) {
 			productCard = transformProductCard(productCard);
@@ -156,6 +160,7 @@ const ProductCardComponent = ({
 			productCard,
 			currentCityCode,
 			currentPage,
+			currentLang,
 		};
 	});
 
@@ -482,7 +487,12 @@ const ProductCardComponent = ({
 									className={'review-count'}
 									aria-hidden='true'
 								>
-									({truncateNumber(ratingCount)})
+									(
+									{getLocalizedCount(
+										ratingCount,
+										currentLang,
+									)}
+									)
 								</Reviews>
 
 								<span className='sr-only'>

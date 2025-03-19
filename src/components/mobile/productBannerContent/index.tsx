@@ -15,6 +15,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import { CategoryRatingText, ProductName, ProductRating } from './style';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 type Props = {
 	productName: string;
@@ -40,6 +41,7 @@ const ProductBannerContent = ({
 	lang,
 }: Props) => {
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
+	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
 	const suffixProductName = getSuffixNameFromTag({
 		allTags,
 		currentLang: lang,
@@ -107,7 +109,7 @@ const ProductBannerContent = ({
 					<Conditional if={showRatings}>
 						<div className='product-rating-text'>
 							{'('}
-							<LSpan>{truncateNumber(ratingsCount)}</LSpan>
+							<LSpan>{localizedRatingsCount}</LSpan>
 							{')'}
 						</div>
 					</Conditional>

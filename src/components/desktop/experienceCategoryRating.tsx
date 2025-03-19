@@ -15,6 +15,9 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+import { getLocalizedCount } from 'Utils/localizationUtils';
+import { useSelector } from 'react-redux';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 const ExperienceCategoryWrapper = styled.div`
 	display: flex;
@@ -98,6 +101,10 @@ const ExperienceCategoryRating = ({
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
 		reviewsDetails;
 
+	const lang = useSelector(state => getCurrentLanguageCode(state));
+
+	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
+
 	const onRatingClick = useCallback(() => {
 		if (!showRatings) return;
 		trackWidgetClick?.();
@@ -148,12 +155,7 @@ const ExperienceCategoryRating = ({
 				<Conditional if={showRatings}>
 					<div className='product-rating-text'>
 						{'('}
-						<LSpan>
-							{strings.formatString(
-								strings.COMBO_UPSELL.RATINGS_TEXT,
-								truncateNumber(ratingsCount) ?? 0,
-							)}
-						</LSpan>
+						<LSpan>{localizedRatingsCount}</LSpan>
 						{')'}
 					</div>
 				</Conditional>

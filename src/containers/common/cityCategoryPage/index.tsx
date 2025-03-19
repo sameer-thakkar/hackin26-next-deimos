@@ -27,7 +27,6 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { checkIfTicketCategory } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
-import { truncateNumber } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -50,6 +49,7 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const CitySubCategorySections = dynamic(
 	() => import('Containers/common/cityCategoryPage/citySubCategorySections'),
@@ -107,6 +107,11 @@ const CityCategoryPage = ({
 		heading: categoryHeading,
 		ratingsInfo: categoryRatingsInfo,
 	} = categoryDetails ?? {};
+
+	const localizedCategoryRatingsInfo = {
+		...categoryRatingsInfo,
+		ratingsCount: getLocalizedCount(categoryRatingsInfo.ratingsCount, lang),
+	};
 
 	categoryDisplayName = categoryDisplayName || categoryHeading;
 
@@ -223,7 +228,9 @@ const CityCategoryPage = ({
 					</StyledCategoryBreadcrumbContainer>
 				</Conditional>
 				<Conditional if={categoryRatingsInfo?.showRatings}>
-					<CategoryRatings ratingsInfo={categoryRatingsInfo!} />
+					<CategoryRatings
+						ratingsInfo={localizedCategoryRatingsInfo!}
+					/>
 				</Conditional>
 				<LH1 className='page-heading'>{categoryHeading}</LH1>
 			</div>
@@ -307,7 +314,7 @@ const CategoryRatings = ({ ratingsInfo }: TCategoryRatingsProps) => {
 				{averageRating.toPrecision(2)}
 			</LSpan>
 			<LSpan className='ratings-count' aria-hidden='true'>
-				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
+				({ratingsCount})
 			</LSpan>
 		</StyledCategoryRatingsContainer>
 	);

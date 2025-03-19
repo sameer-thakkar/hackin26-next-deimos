@@ -13,11 +13,14 @@ import { strings } from 'Constants/strings';
 import { ratingStyles } from './styles';
 
 type TProps = {
-	ratings: { count: number; value: number };
+	ratings: { count: number | string; value: number };
 };
 const Ratings = ({ ratings }: TProps) => {
 	const classes = ratingStyles();
-	const showRatings = ratings.count > 0;
+	const showRatings =
+		typeof ratings.count === 'number'
+			? ratings.count > 0
+			: ratings.count.length > 0 && ratings.count !== '0';
 
 	return (
 		<div className={classes.container}>
@@ -28,9 +31,9 @@ const Ratings = ({ ratings }: TProps) => {
 				<>{showRatings ? ratings.value.toFixed(1) : strings.CMN_NEW}</>
 			</div>
 
-			<Conditional if={ratings.count > 0}>
+			<Conditional if={showRatings}>
 				<div className={classes.ratingCount} aria-hidden='true'>
-					({truncateNumber(ratings.count)})
+					({ratings.count})
 				</div>
 
 				<span className={css({ srOnly: true })}>

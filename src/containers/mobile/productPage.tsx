@@ -49,16 +49,13 @@ import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import {
-	createSanitisedIdentifer,
-	getAccordionIndex,
-	truncateNumber,
-} from 'Utils/gen';
+import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
 	isCruisesItinerary as checkIfCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
 } from 'Utils/itineraryUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -840,7 +837,7 @@ class ProductPageElements extends ProductPageBase {
 	renderReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
-		const { product, reviews } = this.props;
+		const { product, reviews, lang } = this.props;
 		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -855,7 +852,7 @@ class ProductPageElements extends ProductPageBase {
 			reviewCountries,
 		} = reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(reviews);
-		const kFormattedRatingsCount = truncateNumber(ratingsCount);
+		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
 		const header = (
 			<SimpleHeader
 				className='header-title'
@@ -1228,7 +1225,7 @@ class ProductPageElements extends ProductPageBase {
 			showRatings,
 			reviewCountries,
 		} = reviewsDetails;
-		const kFormattedRatingsCount = truncateNumber(ratingsCount);
+		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
 		const disableTranslate = this.shouldDisableTranslate();
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,

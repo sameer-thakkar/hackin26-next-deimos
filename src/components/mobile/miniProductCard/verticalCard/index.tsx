@@ -13,6 +13,7 @@ import PriceBlock from 'Components/common/priceBlock';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCityParamForProductUrl,
 	getProductCardClickUrl,
@@ -54,7 +55,10 @@ const MiniVerticalCard = (props: TProps) => {
 	const altText = metadata?.altText;
 	const isFirstImage = false;
 	const isFirstIndex = false;
-	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+	const { currentCityCode, currentLanguage } = useSelector(state => ({
+		currentCityCode: getCurrentCityCode(state),
+		currentLanguage: getCurrentLanguageCode(state),
+	}));
 
 	const paramCity = getCityParamForProductUrl({
 		currentCityCode,
@@ -139,7 +143,10 @@ const MiniVerticalCard = (props: TProps) => {
 				<div className={classes.ratingContainer}>
 					<Ratings
 						ratings={{
-							count: ratings.count,
+							count: getLocalizedCount(
+								ratings.count,
+								currentLanguage,
+							),
 							value: ratings.value,
 						}}
 					/>

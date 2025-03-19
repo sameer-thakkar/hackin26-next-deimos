@@ -8,7 +8,7 @@ import { COLORS } from '@headout/fresh-aer';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 
 import { StarIcon } from 'Constants/descriptorSvg';
 import { strings } from 'Constants/strings';
@@ -57,10 +57,11 @@ const RatingsStarsAndAverage = ({
 	averageRating,
 	ratingsCount,
 	showRatings = true,
+	lang = 'en',
 }: any) => {
-	const kFormattedRatingsCount = truncateNumber(ratingsCount);
 	const reviewLabel =
 		ratingsCount > 1 ? strings.RATINGS.plural : strings.RATINGS.singular;
+	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
 
 	return (
 		<Wrapper>
@@ -71,7 +72,7 @@ const RatingsStarsAndAverage = ({
 
 			<Conditional if={ratingsCount && showRatings}>
 				<LSpan className='ratings-count'>
-					{kFormattedRatingsCount} {reviewLabel}
+					{localizedRatingsCount} {reviewLabel}
 				</LSpan>
 			</Conditional>
 		</Wrapper>
