@@ -63,6 +63,7 @@ const CollectionSwipeSheetComponent = (props: TProps) => {
 		<DetailsSwipeSheet
 			tour={productCardInfo}
 			lang={lang}
+			// @ts-expect-error Type 'Record<string, TCurrency>' is not assignable to type 'Record<string, TCurrency>'
 			currenciesMap={currenciesMap}
 			labels={{
 				pricing: {

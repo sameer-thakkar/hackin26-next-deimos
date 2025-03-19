@@ -28,7 +28,7 @@ importers:
         version: git+https://git@github.com:headout/aer.git#092cb0a277be25f9a11b2dd37063d991f835e7ec(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@18.3.1)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
         specifier: 1.73.1
-        version: 1.73.1(hw7y6m4ogtxteatshs3ons6jfe)
+        version: 1.73.1(181c0a39197a9c4ef18ec8ecf89050a2)
       '@headout/brok':
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -36,8 +36,8 @@ importers:
         specifier: 2.9.2
         version: 2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 1.13.7
-        version: 1.13.7(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)
+        specifier: 1.17.5
+        version: 1.17.5(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1712,17 +1712,6 @@ packages:
       react-native-fs: ^2.20.0
       react-native-logs: ^5.0.1
       react-native-mmkv: ^2.12.1
-    peerDependenciesMeta:
-      '@sentry/react-native':
-        optional: true
-      react-native-config:
-        optional: true
-      react-native-fs:
-        optional: true
-      react-native-logs:
-        optional: true
-      react-native-mmkv:
-        optional: true
 
   '@headout/eevee@2.9.2':
     resolution: {integrity: sha512-dYFLc/SkT7Xnbs85kMDommzjQf1CbOVMUOjjddittCm8gb6QfhEBk2gdj5d/QWdCIpok6MBj1HPmFgdyGzAC2A==, tarball: https://npm.pkg.github.com/download/@headout/eevee/2.9.2/47962e0a02e5ab1963b879e6074fc3da5ce8216c}
@@ -1730,8 +1719,8 @@ packages:
       '@headout/pixie': 1.5.3
       react: ^18.3.1
 
-  '@headout/espeon@1.13.7':
-    resolution: {integrity: sha512-4Uzlj7Yp5tl5t2GVpz4bx3ozkQMBUu7JwD8ZPh1OQwkpMBWNHX7SGTcMKfSjjHApnLI4rsKFU7GRqnTas6hSzA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/1.13.7/da0236be4280a6d0d17ac965bbadd0f316f9d0b6}
+  '@headout/espeon@1.17.5':
+    resolution: {integrity: sha512-8epGsYSBBnbfqTTBFYD9AzU7OwpY4hFfMl2YP0sdNI/Ef4+NA95Bg0L7F2I9OqcgenarNZfiG/GLaVfqKZkXrA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/1.17.5/719dfedf11e908fa85770b8ac71680cc987c5904}
     peerDependencies:
       '@headout/eevee': ^1.4.1
       '@headout/pixie': ^1.3.0
@@ -1750,9 +1739,6 @@ packages:
       react-native: '*'
       react-native-haptic-feedback: 2.2.0
       react-native-svg: '*'
-    peerDependenciesMeta:
-      react-native-haptic-feedback:
-        optional: true
 
   '@headout/onix@2.0.0':
     resolution: {integrity: sha512-uz7CfJpy9crn29l5DsU0yAnz+JIIhoBJjkBcWNUUYfTpQVmnVTegcwlp09AINIjGq9AKdltvfPAhqVLKHSoXyA==, tarball: https://npm.pkg.github.com/download/@headout/onix/2.0.0/2bba398777a126b92d0bdf01fdd73ad0a348a498}
@@ -1760,11 +1746,6 @@ packages:
       react: ^18.3.1
       react-native: '*'
       react-native-svg: ^15.8.0
-    peerDependenciesMeta:
-      react-native:
-        optional: true
-      react-native-svg:
-        optional: true
 
   '@headout/pixie@1.5.3':
     resolution: {integrity: sha512-wwTEU+jYx8sQqLxyz//QK0NsX6n5Jt+6J21ITCIEEVG9xFoA0QhFQOOdjysrOoCbsMDyxAQOuTip1WJT6utZkw==, tarball: https://npm.pkg.github.com/download/@headout/pixie/1.5.3/c1f4327deb8acd63649c10f4f1f9068e3a960f9b}
@@ -6351,6 +6332,11 @@ packages:
       ts-node:
         optional: true
 
+  jest-coverage-badges@1.1.2:
+    resolution: {integrity: sha512-44A7i2xR6os8+fWk8ZRM6W4fKiD2jwKOLU9eB3iTIIWACd9RbdvmiCNpQZTOsUBhKvz7aQ/ASFhu5JOEhWUOlg==, tarball: https://registry.npmjs.org/jest-coverage-badges/-/jest-coverage-badges-1.1.2.tgz}
+    engines: {node: '>=6.11', npm: '>=5.3'}
+    hasBin: true
+
   jest-diff@29.7.0:
     resolution: {integrity: sha512-LMIgiIrhigmPrs03JHpxUh2yISK3vLFPkAodPeo0+BuF7wA2FoQbkEg1u8gBYBThncu7e1oEDUfIXVuTqLRUjw==, tarball: https://registry.npmjs.org/jest-diff/-/jest-diff-29.7.0.tgz}
     engines: {node: ^14.15.0 || ^16.10.0 || >=18.0.0}
@@ -7326,6 +7312,9 @@ packages:
     resolution: {integrity: sha512-Q4r8ghd80yhO/0j1O3B2BjweX3fiHg9cdOwjJd2J76Q135c+NDxGCqdYKQ1SKBuFfgWbAUzBfvYjPUEeNgqN1A==, tarball: https://registry.npmjs.org/minimist-options/-/minimist-options-4.1.0.tgz}
     engines: {node: '>= 6'}
 
+  minimist@0.0.8:
+    resolution: {integrity: sha512-miQKw5Hv4NS1Psg2517mV4e4dYNaO3++hjAvLOAzKqZ61rH8NS1SK+vbfBWZ5PY/Me/bEWhUwqMghEW5Fb9T7Q==, tarball: https://registry.npmjs.org/minimist/-/minimist-0.0.8.tgz}
+
   minimist@1.2.7:
     resolution: {integrity: sha512-bzfL1YUZsP41gmu/qjrEk0Q6i2ix/cVeAhbCbqH9u3zYutS1cLg00qhrD0M2MVdCcx4Sc0UpP2eBWo9rotpq6g==, tarball: https://registry.npmjs.org/minimist/-/minimist-1.2.7.tgz}
 
@@ -7384,6 +7373,11 @@ packages:
 
   mkdirp-classic@0.5.3:
     resolution: {integrity: sha512-gKLcREMhtuZRwRAfqP3RFW+TK4JqApVBtOIftVgjuABpAtpxhPGaDcfvbhNvD0B8iD1oUr/txX35NjcaY6Ns/A==, tarball: https://registry.npmjs.org/mkdirp-classic/-/mkdirp-classic-0.5.3.tgz}
+
+  mkdirp@0.5.1:
+    resolution: {integrity: sha512-SknJC52obPfGQPnjIkXbmA6+5H15E+fR+E4iR2oQ3zzCLbd7/ONua69R/Gw7AgkTLsRG+r5fzksYwWe1AgTyWA==, tarball: https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.1.tgz}
+    deprecated: Legacy versions of mkdirp are no longer supported. Please update to mkdirp 1.x. (Note that the API surface has changed to use Promises in 1.x.)
+    hasBin: true
 
   mkdirp@0.5.6:
     resolution: {integrity: sha512-FP+p8RB8OWpF3YZBCrP5gtADmtXApB5AMLn+vdyA+PyxCjrCs00mjyUozssO33cwDeT3wNGdLxJ5M//YqtHAJw==, tarball: https://registry.npmjs.org/mkdirp/-/mkdirp-0.5.6.tgz}
@@ -12158,7 +12152,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.73.1(hw7y6m4ogtxteatshs3ons6jfe)':
+  '@headout/aqua@1.73.1(181c0a39197a9c4ef18ec8ecf89050a2)':
     dependencies:
       '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -12210,7 +12204,6 @@ snapshots:
       axios: 1.7.7
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-    optionalDependencies:
       react-native-fs: 2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-logs: 5.3.0
       react-native-mmkv: 2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -12230,7 +12223,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@1.13.7(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)':
+  '@headout/espeon@1.17.5(@headout/eevee@2.9.2(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(swiper@11.1.14)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28
@@ -12238,6 +12231,7 @@ snapshots:
       '@headout/pixie': 1.5.3
       dayjs: 1.11.13
       geojson: 0.5.0
+      jest-coverage-badges: 1.1.2
       leaflet: 1.9.4
       leaflet-defaulticon-compatibility: 0.1.2
       next: 14.2.16(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -12255,15 +12249,13 @@ snapshots:
       normalize-css-color: 1.0.2
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+      react-native-haptic-feedback: 2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-mask-input: 1.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       to-style: 1.3.3
-    optionalDependencies:
-      react-native-haptic-feedback: 2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
 
   '@headout/onix@2.0.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
-    optionalDependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
   '@headout/pixie@1.5.3': {}
@@ -18102,6 +18094,10 @@ snapshots:
       - babel-plugin-macros
       - supports-color
 
+  jest-coverage-badges@1.1.2:
+    dependencies:
+      mkdirp: 0.5.1
+
   jest-diff@29.7.0:
     dependencies:
       chalk: 4.1.2
@@ -19514,6 +19510,8 @@ snapshots:
       is-plain-obj: 1.1.0
       kind-of: 6.0.3
 
+  minimist@0.0.8: {}
+
   minimist@1.2.7: {}
 
   minimist@1.2.8: {}
@@ -19576,6 +19574,10 @@ snapshots:
 
   mkdirp-classic@0.5.3:
     optional: true
+
+  mkdirp@0.5.1:
+    dependencies:
+      minimist: 0.0.8
 
   mkdirp@0.5.6:
     dependencies:
@@ -20758,12 +20760,10 @@ snapshots:
       base-64: 0.1.0
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       utf8: 3.0.0
-    optional: true
 
   react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-    optional: true
 
   react-native-in-app-review@4.3.3: {}
 
@@ -20778,8 +20778,7 @@ snapshots:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
-  react-native-logs@5.3.0:
-    optional: true
+  react-native-logs@5.3.0: {}
 
   react-native-maps@0.27.1(prop-types@15.8.1)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -22642,8 +22641,7 @@ snapshots:
 
   use@3.1.1: {}
 
-  utf8@3.0.0:
-    optional: true
+  utf8@3.0.0: {}
 
   util-deprecate@1.0.2: {}
 

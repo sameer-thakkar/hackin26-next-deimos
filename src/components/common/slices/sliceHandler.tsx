@@ -6,7 +6,6 @@ import styled from 'styled-components';
 
 import { LFC_SLICE_TYPES } from 'Constants/constants';
 
-
 // Slices
 const TabWrapper = dynamic(
 	() =>

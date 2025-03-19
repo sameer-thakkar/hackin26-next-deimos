@@ -360,38 +360,49 @@ const HopOnHopOffSelectScreenMobile = ({
 								{strings.HOHO.ROUTES_SCHEDULES}
 							</LP>
 							{itineraryData?.length > 0 ? (
-								<Itinerary
-									itineraryData={itineraryData as any}
-									strings={{
-										ITINERARY: strings.ITINERARY,
-										formatString: strings.formatString,
-										PREVIOUS: strings.PREVIOUS,
-										NEXT: strings.NEXT,
-									}}
-									lang={lang as any}
-									trackEventFn={trackEvent}
-									isMobile={true}
-									isBot={false}
-									isHohoItinerary={true}
-									onToggleItinerarySwipeSheet={
-										onToggleItinerarySwipeSheet
-									}
-									showTitle={false}
-									additionalTrackingProperties={{
-										currency: product.currency,
-										city: (currentCity as any).cityCode,
-										categoryId: primaryCategoryId,
-										subCategoryId: primarySubCategoryId,
-										categoryName: primaryCategoryName,
-										subCategoryName: primarySubCategoryName,
-										collectionId: primaryCollectionId,
-										collectionName: primaryCollectionName,
-										country,
-										experienceName: product.name,
-										tgid: product.id,
-										pageType: 'Hop-On Hop-Off',
-									}}
-								/>
+								<div
+									className={css({
+										'& div#espeon-itinerary-map-swipe-sheet-mweb':
+											{
+												position: 'static',
+											},
+									})}
+								>
+									<Itinerary
+										itineraryData={itineraryData as any}
+										strings={{
+											ITINERARY: strings.ITINERARY,
+											formatString: strings.formatString,
+											PREVIOUS: strings.PREVIOUS,
+											NEXT: strings.NEXT,
+										}}
+										lang={lang as any}
+										trackEventFn={trackEvent}
+										isMobile
+										isBot={false}
+										isHohoItinerary
+										onToggleItinerarySwipeSheet={
+											onToggleItinerarySwipeSheet
+										}
+										showTitle={false}
+										additionalTrackingProperties={{
+											currency: product.currency,
+											city: (currentCity as any).cityCode,
+											categoryId: primaryCategoryId,
+											subCategoryId: primarySubCategoryId,
+											categoryName: primaryCategoryName,
+											subCategoryName:
+												primarySubCategoryName,
+											collectionId: primaryCollectionId,
+											collectionName:
+												primaryCollectionName,
+											country,
+											experienceName: product.name,
+											tgid: product.id,
+											pageType: 'Hop-On Hop-Off',
+										}}
+									/>
+								</div>
 							) : (
 								<RoutesAndScheduleWrapper>
 									<HtmlContent

@@ -202,6 +202,7 @@ const CollectionProductCardComponent = (props: Props) => {
 			lang={lang as TLanguageCode}
 			tour={productCardInfo}
 			productUrl={clickUrl}
+			// @ts-expect-error Type 'Record<string, TCurrency>' is not assignable to type 'Record<string, TCurrency>'
 			currenciesMap={currenciesMap}
 			isPinnedCard={userPickPinnedCard}
 			labels={{
