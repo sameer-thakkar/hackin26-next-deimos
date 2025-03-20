@@ -680,6 +680,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								<FooterListItem key={index}>
 									<LinkCTA
 										as='anchor'
+										isExternalLink={true}
 										href={link.href}
 										text={link.label}
 										rel='noreferrer noopener'
