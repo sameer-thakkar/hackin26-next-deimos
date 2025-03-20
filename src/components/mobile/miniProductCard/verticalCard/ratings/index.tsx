@@ -6,8 +6,6 @@ import Conditional from 'Components/common/conditional';
 
 import { StarSvg } from 'Assets/svg/feedPage';
 
-import { truncateNumber } from 'Utils/gen';
-
 import { strings } from 'Constants/strings';
 
 import { ratingStyles } from './styles';

@@ -59,7 +59,7 @@ export const CollectionIndex = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 
 	span {
-		margin-bottom: 1px;
+		margin-bottom: 4px;
 	}
 `;
 

@@ -255,6 +255,7 @@ const ExpandableSliderCard = ({
 								url: image.url,
 								altText: image.metadata?.altText,
 							}}
+							preventVideoClickEventPropagation={false}
 						/>
 					</div>
 				</Conditional>

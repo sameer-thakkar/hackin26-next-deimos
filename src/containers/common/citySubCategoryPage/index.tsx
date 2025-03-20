@@ -35,6 +35,7 @@ import {
 import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
@@ -54,8 +55,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const PopularCollectionsSection = dynamic(
 	() =>

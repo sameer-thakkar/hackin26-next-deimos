@@ -7,7 +7,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { StarFullSvg } from 'Assets/svg/star';
 
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
@@ -15,7 +15,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 import { CategoryRatingText, ProductName, ProductRating } from './style';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 type Props = {
 	productName: string;

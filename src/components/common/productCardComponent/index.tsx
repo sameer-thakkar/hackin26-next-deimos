@@ -24,7 +24,7 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 import useOnScreen from 'Hooks/useOnScreen';
 import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getDescriptorByType,
@@ -81,7 +81,6 @@ import {
 	StyledYourPickContainer,
 } from './styles';
 import type { Props } from './types';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const YourPickBadge = dynamic(
 	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),

@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -9,15 +10,13 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { StarFullSvg } from 'Assets/svg/star';
 
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
-import { getLocalizedCount } from 'Utils/localizationUtils';
-import { useSelector } from 'react-redux';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 const ExperienceCategoryWrapper = styled.div`
 	display: flex;
