@@ -2062,8 +2062,31 @@ export const getCityParamForProductUrl = ({
 		: null;
 };
 
-export const shouldExcludeHolidayTheming = (primaryCollectionId?: number) => {
-	return primaryCollectionId
-		? SENSITIVE_COLLECTION_IDS.includes(primaryCollectionId)
-		: false;
+export const shouldExcludeHolidayTheming = (
+	primaryCollectionId?: number,
+	country?: string,
+	includedCountries?: string[],
+	startDate?: string,
+	endDate?: string,
+) => {
+	const today = dayjs();
+	if (
+		!!startDate &&
+		!!endDate &&
+		!today.isBetween(startDate, endDate, 'day', '[]')
+	) {
+		return true;
+	}
+
+	if (
+		primaryCollectionId &&
+		SENSITIVE_COLLECTION_IDS.includes(primaryCollectionId)
+	)
+		return true;
+
+	return (
+		!!country &&
+		!!includedCountries?.length &&
+		!includedCountries.includes(country)
+	);
 };

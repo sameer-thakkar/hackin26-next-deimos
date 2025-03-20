@@ -12,16 +12,18 @@ import {
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import RiveFrame from 'Components/common/riveFrame';
 import SwiperIndicator from 'Components/common/swiperIndicator';
 
 import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 import { isBot as isBotFromStateUtils } from 'Utils/stateUtils';
 
-import { PRODUCT_BANNER_SIZE } from 'Constants/constants';
+import { PRODUCT_BANNER_SIZE, RAMADAN_RIVE_MWEB } from 'Constants/constants';
 
 import colors from 'Static/typography/colors';
 
 import type { GalleryType, ImageUpload, IProductBanner } from './interface';
+import { ramadanRiveFrameStyle } from './styles';
 
 const PlayButton = dynamic(
 	() =>
@@ -37,13 +39,6 @@ const PhotoGallery = dynamic(
 	{
 		ssr: false,
 	},
-);
-
-const ValentinesAnimation = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ValentinesAnimation' */ 'Components/common/valentinesAnimation'
-		),
 );
 
 const SwiperContainer = styled.div`
@@ -174,8 +169,13 @@ const ProductBannerCarousel: React.FC<
 					onClick={onBannerClick}
 				>
 					<Conditional if={!excludeHolidayTheming}>
-						<ValentinesAnimation count={12} />
+						<RiveFrame
+							src={RAMADAN_RIVE_MWEB}
+							stateMachines='State Machine 1'
+							className={ramadanRiveFrameStyle}
+						/>
 					</Conditional>
+
 					<Swiper
 						loop
 						swiperRef={swiperRef}

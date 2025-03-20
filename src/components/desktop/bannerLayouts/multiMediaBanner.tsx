@@ -8,6 +8,7 @@ import { css as pixiecss } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import RiveFrame from 'Components/common/riveFrame';
 import type { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
 
 import { ImageSvg } from 'Assets/commonSvgs';
@@ -17,6 +18,7 @@ import {
 	shouldExcludeHolidayTheming,
 } from 'Utils/productUtils';
 
+import { RAMADAN_CONFIG, RAMADAN_RIVE_DWEB } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -35,12 +37,6 @@ const PhotoGallery = dynamic(
 	{
 		ssr: false,
 	},
-);
-const ValentinesAnimation = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ValentinesAnimation' */ 'Components/common/valentinesAnimation'
-		),
 );
 
 const MediaContainer = styled.div<{ $isDualLayout: boolean }>`
@@ -126,6 +122,17 @@ const viewAllStyles = pixiecss({
 	position: 'absolute',
 	marginTop: 'space.12',
 	right: 'space.12',
+	zIndex: 1,
+});
+
+const galleryRiveStyles = pixiecss({
+	position: 'absolute',
+	width: '100%',
+	height: '100%',
+	pointerEvents: 'none',
+	zIndex: 1,
+	borderRadius: 16,
+	overflow: 'hidden',
 });
 
 type Media = {
@@ -147,6 +154,7 @@ type MediaBannerProps = {
 	reviews: Review[];
 	experienceVideo: Media;
 	primaryCollectionId?: number;
+	country?: string;
 	onGalleryChange?: (galleryType: GalleryType) => void;
 	onGalleryMediaClick?: (galleryType: GalleryType, isVideo: boolean) => void;
 };
@@ -162,6 +170,7 @@ const MultiMediaBanner = ({
 	reviews,
 	experienceVideo,
 	primaryCollectionId,
+	country,
 	onGalleryChange,
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
@@ -169,8 +178,11 @@ const MultiMediaBanner = ({
 	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
 
-	const excludeHolidayTheming =
-		shouldExcludeHolidayTheming(primaryCollectionId);
+	const excludeHolidayTheming = shouldExcludeHolidayTheming(
+		primaryCollectionId,
+		country,
+		...RAMADAN_CONFIG,
+	);
 
 	const handleShowGallery = (index: number) => {
 		onGalleryChange?.(TAB_MAP.gallery);
@@ -238,7 +250,11 @@ const MultiMediaBanner = ({
 				$isDualLayout={imageUploads.length < 5}
 			>
 				<Conditional if={!excludeHolidayTheming}>
-					<ValentinesAnimation />
+					<RiveFrame
+						src={RAMADAN_RIVE_DWEB}
+						stateMachines='State Machine 1'
+						className={galleryRiveStyles}
+					/>
 				</Conditional>
 
 				<LeftMediaContainer

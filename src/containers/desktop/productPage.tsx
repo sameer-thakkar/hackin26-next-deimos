@@ -1026,6 +1026,7 @@ class ProductPageElements extends ProductPageBase {
 										this.trackImageGalleryTypeChange
 									}
 									primaryCollectionId={primaryCollectionId}
+									country={country}
 								/>
 
 								<SingleMediaBanner

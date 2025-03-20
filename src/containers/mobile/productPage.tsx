@@ -1282,8 +1282,13 @@ class ProductPageElements extends ProductPageBase {
 				  )?.listingPrice
 				: null;
 
-		const excludeHolidayTheming =
-			shouldExcludeHolidayTheming(primaryCollectionId);
+		const excludeHolidayTheming = shouldExcludeHolidayTheming(
+			primaryCollectionId,
+			country,
+			[],
+			'2025-03-01',
+			'2025-04-01',
+		);
 
 		return (
 			<ProductPageWrapper

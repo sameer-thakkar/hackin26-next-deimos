@@ -3975,3 +3975,19 @@ export const sectionList = [
 ] as const;
 
 export const NEARBY_CITIES_DEFAULT_LIMIT = 11;
+
+export const RAMADAN_RIVE_DWEB =
+	'https://cdn-imgix-open.headout.com/rive/holiday-theming/ramadan/ramadan-gradient-ho-dweb.riv';
+
+export const RAMADAN_RIVE_MWEB =
+	'https://cdn-imgix-open.headout.com/rive/holiday-theming/ramadan/ramadan-lights-gradient-mweb.riv';
+
+export const MARKET_WISE_COUNTRIES = {
+	MENA: ['United Arab Emirates', 'Turkey', 'Egypt', 'Morocco'],
+};
+
+export const RAMADAN_CONFIG: [string[], string, string] = [
+	MARKET_WISE_COUNTRIES.MENA,
+	'2025-03-01',
+	'2025-04-02',
+];
