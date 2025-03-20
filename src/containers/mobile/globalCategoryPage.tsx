@@ -50,6 +50,7 @@ import {
 	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
+	getCountryFromCurrentCity,
 	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
@@ -69,6 +70,7 @@ import {
 	fetchProductListBySubCategoryId,
 } from 'Thunks/productList';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CATEGORY_TYPE,
 	FILTER_VIEW_PAGE_TYPE,
@@ -335,6 +337,8 @@ const GlobalCategoryPageElements = ({
 		props.pageSortingParams,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
+	const country = useSelector(state => getCountryFromCurrentCity(state));
+	const { code: countryCode } = country || {};
 
 	useEffect(() => {
 		sendPageViewEvent();
@@ -369,6 +373,9 @@ const GlobalCategoryPageElements = ({
 					? CATEGORY_TYPE.CATEGORY
 					: CATEGORY_TYPE.SUB_CATEGORY,
 			'Category Id': categoryId,
+			...(countryCode && {
+				[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+			}),
 		});
 	};
 

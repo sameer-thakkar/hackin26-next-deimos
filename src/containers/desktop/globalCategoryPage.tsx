@@ -30,6 +30,7 @@ import {
 	getCity,
 	getCollectionCardIdsByCategoryId,
 	getCollectionCardIdsBySubcategoryId,
+	getCountryFromCurrentCity,
 	getNearByCityCodes,
 	getProductListByCityCode,
 	getSubCategoriesInfoById,
@@ -229,6 +230,8 @@ const GlobalCategoryPageElements = ({
 		pageSortingParamsProp,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
+	const country = useSelector(state => getCountryFromCurrentCity(state));
+	const { code: countryCode } = country || {};
 
 	const sendPageViewEvent = () => {
 		trackPageView({
@@ -237,6 +240,9 @@ const GlobalCategoryPageElements = ({
 				FILTER_VIEW_PAGE_TYPE.CATEGORY === pageType
 					? CATEGORY_TYPE.CATEGORY
 					: CATEGORY_TYPE.SUB_CATEGORY,
+			...(countryCode && {
+				[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+			}),
 		});
 	};
 

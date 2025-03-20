@@ -162,6 +162,7 @@ const CollectionsPage = (props: any) => {
 		statusCode,
 		prismicLongFormUID,
 		collectionType,
+		countryCode,
 	} = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en', experimentOverride = VARIANTS.CONTROL } = query;
@@ -249,6 +250,9 @@ const CollectionsPage = (props: any) => {
 					query?.clusterId !== undefined && {
 						'Cluster ID': query.clusterId,
 					}),
+				...(countryCode && {
+					[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+				}),
 			};
 
 			if (collectionSectionProductMap) {
@@ -483,7 +487,10 @@ CollectionsPage.getInitialProps = async ({
 		latitude: cityLatitude,
 		longitude: cityLongitude,
 		noIndex: isCityNoIndex,
+		country,
 	} = currentCity || {};
+
+	const { code: countryCode } = country || {};
 
 	const supportedLanguages = getLowerCaseLangCodes(
 		unFormattedSupportedLanguages,
@@ -724,6 +731,7 @@ CollectionsPage.getInitialProps = async ({
 		query,
 		lang,
 		cityCode,
+		countryCode,
 		paginationParams,
 		prismicLongFormUID,
 		serverPrismicLongFormContent,

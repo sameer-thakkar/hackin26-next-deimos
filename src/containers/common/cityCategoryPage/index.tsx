@@ -28,11 +28,13 @@ import { trackEvent, trackPageView } from 'Utils/analytics';
 import { checkIfTicketCategory } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
 	getCity,
 	getCollectionCardIdsByCategoryId,
+	getCountryFromCurrentCity,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
 import {
@@ -48,8 +50,6 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const CitySubCategorySections = dynamic(
 	() => import('Containers/common/cityCategoryPage/citySubCategorySections'),
@@ -99,6 +99,8 @@ const CityCategoryPage = ({
 		id: cityId,
 		urlSlugs: cityUrlSlugs,
 	} = useSelector(state => getCity(state, cityCode));
+	const country = useSelector(state => getCountryFromCurrentCity(state));
+	const { code: countryCode } = country || {};
 
 	let {
 		urlSlugs: categoryUrlSlugs,
@@ -205,6 +207,9 @@ const CityCategoryPage = ({
 		trackPageView({
 			pageType: PAGE_TYPE.CATEGORY,
 			[ANALYTICS_PROPERTIES.ENTITY_TYPE]: CATEGORY_TYPE.CATEGORY,
+			...(countryCode && {
+				[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+			}),
 		});
 	};
 

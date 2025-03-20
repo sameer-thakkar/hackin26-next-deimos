@@ -1284,3 +1284,8 @@ export const getGuestCount = (state: any) => {
 export const getCollectionCitiesRanking = (state: any, cityCode: string) => {
 	return state?.collectionsStore?.collectionCitiesRanking?.[cityCode];
 };
+
+export const getCountryFromCurrentCity = (state: any) => {
+	const currentCity = getCurrentCity(state);
+	return currentCity?.country;
+};

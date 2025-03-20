@@ -34,7 +34,11 @@ import {
 	isNoIndex,
 } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import { getProduct, getSlots } from 'Utils/stateUtils';
+import {
+	getCountryFromCurrentCity,
+	getProduct,
+	getSlots,
+} from 'Utils/stateUtils';
 import {
 	getApiCDNBaseUrlV2,
 	getApiString,
@@ -105,6 +109,7 @@ class ProductPageElements extends ProductPageBase {
 			hsid,
 			// @ts-expect-error TS(2339): Property 'error' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			error,
+			countryCode,
 		} = this.props;
 
 		if (error) return;
@@ -156,6 +161,9 @@ class ProductPageElements extends ProductPageBase {
 				}),
 			[ANALYTICS_PROPERTIES.FLEXIBLE_CANCELLATION]:
 				isFlexibleCancellationProduct ? 'True' : 'False',
+			...(countryCode && {
+				[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+			}),
 		});
 
 		const {
@@ -368,6 +376,8 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		),
 	]);
 	const product = getProduct(store.getState(), id);
+	const country = getCountryFromCurrentCity(store.getState());
+	const { code: countryCode } = country || {};
 	const { urlSlugs, canonicalUrl } = product;
 	// In case of multiple nested url and english lang. Lang will be coming wrong.
 	const correctLangUrl =
@@ -443,6 +453,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			currentUrl,
 		},
 		isBot,
+		countryCode,
 	};
 };
 
