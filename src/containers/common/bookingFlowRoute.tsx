@@ -318,6 +318,8 @@ const BookingFlowRouteScreen = ({
 	const [showLoading, toggleLoading] = useState(
 		isEligibleforSelectPageExperiment,
 	);
+	const isBrandLoaderExperimentTracked = useRef(false);
+
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -732,14 +734,17 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SELECT:
 			if (isDesktop) return getDesktopSelectStage();
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.BRAND_LOADER_EXP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showBrandLoader
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-			});
+			if (!isBrandLoaderExperimentTracked.current) {
+				trackEvent({
+					eventName: 'Experiment Viewed',
+					[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+						EXPERIMENT_NAMES.BRAND_LOADER_EXP,
+					[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showBrandLoader
+						? VARIANTS.TREATMENT
+						: VARIANTS.CONTROL,
+				});
+				isBrandLoaderExperimentTracked.current = true;
+			}
 			return (
 				<>
 					<Conditional

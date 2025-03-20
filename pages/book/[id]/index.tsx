@@ -856,18 +856,20 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		BOOKING_FLOW_TYPE.SEATMAP !== product?.flowType &&
 		BOOKING_FLOW_TYPE.RESERVATION !== product?.flowType &&
 		BOOKING_FLOW_TYPE.SVG !== product?.flowType;
+
 	const showBrandLoader =
-		isWhiteLabelOrigin &&
 		isPreviousPageMB &&
-		hsid &&
-		hsid !== HSID_DEFAULT_VALUE &&
-		isLoadersExperimentValid
-			? getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.BRAND_LOADER_EXP,
-					hsid,
-					true,
-			  ) === VARIANTS.TREATMENT
-			: false;
+		(query?.experimentOverride ||
+			(isWhiteLabelOrigin &&
+			hsid &&
+			hsid !== HSID_DEFAULT_VALUE &&
+			isLoadersExperimentValid
+				? getABTestingVariantBySandboxId(
+						EXPERIMENT_NAMES.BRAND_LOADER_EXP,
+						hsid,
+						true,
+				  ) === VARIANTS.TREATMENT
+				: false));
 
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
