@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef,useState } from 'react';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -75,6 +75,7 @@ const CheckoutPaymentFields = ({
 	isReserveNowPayLaterSelected,
 }: CheckoutProps) => {
 	const [activeField, switchActiveField] = useState(null);
+	const activeFieldRef = useRef(null);
 	const [brand, setBrand] = useState('');
 	const [cardHolderNameError, setCardHolderNameError] = useState(null);
 	const [isCardNumberValid, setCardNumberValidity] = useState(false);
@@ -208,10 +209,15 @@ const CheckoutPaymentFields = ({
 
 	const onFieldFocus = ({ element }: any) => {
 		switchActiveField(element);
+		activeFieldRef.current = element;
 	};
 
 	const onFieldBlur = ({ element }: any) => {
-		if (element === activeField) switchActiveField(null);
+		// due to closure issue, we need to use a ref to store the active field
+		if (element === activeFieldRef.current) {
+			switchActiveField(null);
+			activeFieldRef.current = null;
+		}
 
 		if (!getValidityState(element) && !checkIfFieldEmpty(element)) {
 			const setFieldError = getErrorFieldSetter(element);
