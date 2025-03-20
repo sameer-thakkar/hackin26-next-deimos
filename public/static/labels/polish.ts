@@ -1960,9 +1960,14 @@ export const PL = {
 			'Wprowadź swoją opinię zawierającą przynajmniej 30 znaków.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0}: przewodnik turystyczny',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Zamknięte:',
 	FREE_ENTRY_ON: 'Darmowy wstęp:',
 	AND: 'and',
+	TIMEZONE_INFO:
+		'Godziny otwarcia są wyświetlane w strefie czasowej obiektu.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL:

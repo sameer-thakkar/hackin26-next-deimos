@@ -1,27 +1,23 @@
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 
-import { Text } from '@headout/eevee';
-
 import Conditional from 'Components/common/conditional';
-import RenderOneOf from 'Components/common/renderOneOf';
+import ListItem from 'Components/common/poiOHAdditionalInfoBanner/components/ListItem';
 
 import { getHumanReadableDate } from 'Utils/dateUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
-import { poiHolidayBannerStylesRecipe } from './styles';
+import { poiOHAdditionalInfoBannerStylesRecipe } from './styles';
 import type { TPoiHolidayBannerProps } from './types';
 
-const PoiHolidayBanner = ({
+const PoiOHAdditionalInfoBanner = ({
 	holidays = [],
 	freeEntryDays = [],
 }: TPoiHolidayBannerProps) => {
-	const isDesktop = PlatformUtils.isDesktop();
 	const lang = useSelector(state => getCurrentLanguageCode(state));
-	const bannerStyles = poiHolidayBannerStylesRecipe();
+	const bannerStyles = poiOHAdditionalInfoBannerStylesRecipe();
 
 	const formattedHolidaysString = useMemo(() => {
 		const formattedHolidays = holidays.map(holiday =>
@@ -57,47 +53,21 @@ const PoiHolidayBanner = ({
 
 	return (
 		<div className={bannerStyles.root}>
-			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-				<Text
-					textStyle='Semantics/Subheading/Regular'
-					color='semantic.text.grey.1'
-					marginBottom='space.2'
-				>
-					{strings.PP_HEADING_ADD_INFO}
-				</Text>
-				<Text
-					textStyle='Semantics/Subheading/Small'
-					color='semantic.text.grey.1'
-					marginBottom='space.4'
-				>
-					{strings.PP_HEADING_ADD_INFO}
-				</Text>
-			</RenderOneOf>
 			<ul className={bannerStyles.list}>
+				<ListItem text={strings.TIMEZONE_INFO} />
 				<Conditional if={!!holidays.length}>
-					<li className={bannerStyles.listItem}>
-						<Text
-							textStyle='Semantics/Para/Small'
-							color='semantic.text.grey.2'
-						>
-							{strings.CLOSED_ON} {formattedHolidaysString}.
-						</Text>
-					</li>
+					<ListItem
+						text={`${strings.CLOSED_ON} ${formattedHolidaysString}.`}
+					/>
 				</Conditional>
 				<Conditional if={!!freeEntryDays.length}>
-					<li className={bannerStyles.listItem}>
-						<Text
-							textStyle='Semantics/Para/Small'
-							color='semantic.text.grey.2'
-						>
-							{strings.FREE_ENTRY_ON}{' '}
-							{formattedFreeEntryDaysString}.
-						</Text>
-					</li>
+					<ListItem
+						text={`${strings.FREE_ENTRY_ON} ${formattedFreeEntryDaysString}.`}
+					/>
 				</Conditional>
 			</ul>
 		</div>
 	);
 };
 
-export default PoiHolidayBanner;
+export default PoiOHAdditionalInfoBanner;

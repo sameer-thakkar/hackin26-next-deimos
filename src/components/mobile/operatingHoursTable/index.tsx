@@ -7,7 +7,7 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
-import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
+import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
 import {
 	createDateRangeList,
 	TableOutline,
@@ -27,7 +27,7 @@ const PoiHolidayBanner = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: "poiHolidayBanner" */
-			'Components/common/poiHolidayBanner'
+			'Components/common/poiOHAdditionalInfoBanner'
 		),
 );
 

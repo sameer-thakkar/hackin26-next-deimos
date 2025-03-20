@@ -2812,10 +2812,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
 
-	// POI Holiday Banner
+	// POI Additional Info Banner
 	CLOSED_ON: 'Fermé le',
 	FREE_ENTRY_ON: 'Entrée gratuite le',
 	AND: 'et',
+	TIMEZONE_INFO:
+		"Les horaires sont indiqués à l'heure locale du lieu du lieu.",
 
 	FEEDBACK: {
 		MIN_CHARS: '30 caractères min',

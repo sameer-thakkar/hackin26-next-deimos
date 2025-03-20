@@ -1952,9 +1952,13 @@ export const DA = {
 			'Indtast venligst din feedback med mindst 30 tegn.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} udpakket: Rejseguide',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Lukket den',
 	FREE_ENTRY_ON: 'Gratis adgang på',
 	AND: 'and',
+	TIMEZONE_INFO: 'Tidspunkter vises i stedets lokale tidszone.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Disse datoer er næsten udsolgt - Book snart!',

@@ -1,27 +1,18 @@
 import { useMemo, useRef, useState } from 'react';
-import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 
 import { strings } from '@headout/aqua';
 
-import Conditional from 'Components/common/conditional';
 import type { TComboDaySchedule } from 'Components/common/descriptors/interface';
 import { ComboMwebDrawerContainer } from 'Components/common/descriptors/style';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
+import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
+import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
 import OhMwebTable from 'Components/mobile/operatingHoursTable/table';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { truncateWithEllipsis } from 'Utils/gen';
-
-const PoiHolidayBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "poiHolidayBanner" */
-			'Components/common/poiHolidayBanner'
-		),
-);
 
 type TComboOhTableMwebProps = {
 	daySchedules: TComboDaySchedule[];
@@ -103,16 +94,12 @@ const ComboOhTableMweb = ({
 					lang={lang}
 					timezone={timezone}
 				/>
-				<Conditional
-					if={!!validHolidays?.length || !!validFreeEntryDays?.length}
-				>
-					<div className='poi-holiday-banner-wrapper'>
-						<PoiHolidayBanner
-							holidays={validHolidays}
-							freeEntryDays={validFreeEntryDays}
-						/>
-					</div>
-				</Conditional>
+				<div className='poi-oh-additional-info-banner-wrapper'>
+					<PoiOHAdditionalInfoBanner
+						holidays={validHolidays ?? []}
+						freeEntryDays={validFreeEntryDays ?? []}
+					/>
+				</div>
 			</div>
 		</ComboMwebDrawerContainer>
 	);

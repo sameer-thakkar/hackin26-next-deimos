@@ -3,22 +3,15 @@ import dynamic from 'next/dynamic';
 
 import { strings } from '@headout/aqua';
 
-import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { getValidDates } from 'Components/common/poiHolidayBanner/utils';
+import PoiOHAdditionalInfoBanner from 'Components/common/poiOHAdditionalInfoBanner';
+import { getValidDates } from 'Components/common/poiOHAdditionalInfoBanner/utils';
 import type { TOperatingDaySchedule } from 'Components/desktop/operatingHoursTable/type';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { SingleMwebDrawerContainer } from './style';
 
-const PoiHolidayBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "poiHolidayBanner" */
-			'Components/common/poiHolidayBanner'
-		),
-);
 const OhMwebTable = dynamic(
 	() => import('Components/mobile/operatingHoursTable/table'),
 	{
@@ -76,14 +69,10 @@ const SingleOhTableMweb = ({
 					lang={lang}
 					timezone={timezone}
 				/>
-				<Conditional
-					if={!!validHolidays?.length || !!validFreeEntryDays?.length}
-				>
-					<PoiHolidayBanner
-						holidays={validHolidays || []}
-						freeEntryDays={validFreeEntryDays || []}
-					/>
-				</Conditional>
+				<PoiOHAdditionalInfoBanner
+					holidays={validHolidays || []}
+					freeEntryDays={validFreeEntryDays || []}
+				/>
 			</div>
 		</SingleMwebDrawerContainer>
 	);

@@ -1969,9 +1969,13 @@ export const RO = {
 			'Vă rugăm să introduceți feedback-ul cu un minim de 30 de caractere.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} dezvăluit: Ghid de călătorie',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Închis în data de',
 	FREE_ENTRY_ON: 'Intrare gratuită în data de',
 	AND: 'and',
+	TIMEZONE_INFO: 'Orașul este în fusul orar {0}',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Aceste date sunt aproape epuizate - rezervați curând',

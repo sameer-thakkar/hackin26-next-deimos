@@ -1944,9 +1944,13 @@ export const SV = {
 			'Vänligen skriv din feedback med minst 30 tecken.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} oförpackad: Reseguide',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Stängt på',
 	FREE_ENTRY_ON: 'Gratis inträde på',
 	AND: 'and',
+	TIMEZONE_INFO: 'Tiderna visas i platsens lokala tidzon.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Dessa datum är nästan slutsålda - bokas snart!',

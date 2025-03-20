@@ -336,7 +336,7 @@ export const ComboMwebDrawerContainer = styled.div`
 		}
 	}
 
-	.poi-holiday-banner-wrapper {
+	.poi-oh-additional-info-banner-wrapper {
 		margin-top: -1.25rem;
 	}
 

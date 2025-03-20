@@ -1960,9 +1960,13 @@ export const RU = {
 			'Пожалуйста введите ваш отзыв, минимум 30 знаков.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} с новой стороны: путеводитель',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Закрыто',
 	FREE_ENTRY_ON: 'Бесплатный вход',
 	AND: 'and',
+	TIMEZONE_INFO: 'Часы работы указаны по местному времени.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL:

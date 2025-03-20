@@ -1952,9 +1952,14 @@ export const TR = {
 			'Lütfen geri bildiriminizi en az 30 karakter olacak şekilde yazın.',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} keşfi: Seyahat rehberi',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Kapalı olan günler',
 	FREE_ENTRY_ON: 'Girişin ücretsiz olduğu günler',
 	AND: 'and',
+	TIMEZONE_INFO:
+		'Belirtilen saatler, tesisin yerel saat dilimine göre ayarlanmıştır.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL: 'Bu tarihler tükenmek üzere - hemen rezervasyon yapın!',

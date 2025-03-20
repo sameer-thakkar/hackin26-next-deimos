@@ -2770,10 +2770,11 @@ export const IT = {
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 
-	// POI Holiday Banner
+	// POI Additional Info Banner
 	CLOSED_ON: 'Chiuso il',
 	FREE_ENTRY_ON: 'Ingresso gratuito il',
 	AND: 'e',
+	TIMEZONE_INFO: "Gli orari sono nel fuso locale dell'attrazione",
 
 	FEEDBACK: {
 		MIN_CHARS: 'min. 30 caratteri',

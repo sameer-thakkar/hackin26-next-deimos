@@ -1936,9 +1936,13 @@ export const NO = {
 		PLEASE_ENTER_FEEDBACK: 'Del tilbakemeldingene dine (minst 30 tegn).',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0}-reiseguide',
+
+	// POI Additional Info Banner
 	CLOSED_ON: 'Stengt',
 	FREE_ENTRY_ON: 'Gratis inngang',
 	AND: 'and',
+	TIMEZONE_INFO: 'Tidspunkter vises i stedets lokale tidssone.',
+
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL:

@@ -2653,10 +2653,11 @@ export const DE = {
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
 
-	// POI Holiday Banner
+	// POI Additional Info Banner
 	CLOSED_ON: 'Geschlossen am',
 	FREE_ENTRY_ON: 'Freier Eintritt am',
 	AND: 'und',
+	TIMEZONE_INFO: 'Zeitangaben sind in der Ortszeit des Veranstaltungsortes.',
 
 	FEEDBACK: {
 		MIN_CHARS: 'mind. 30 Zeichen',
