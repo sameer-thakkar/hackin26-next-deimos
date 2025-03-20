@@ -18,6 +18,7 @@ import {
 	getInventoryType,
 	getSchedule,
 	getSelectedInventoryDiscount,
+	isFlexiStart,
 	isFlexiTour,
 	validateTourTimeSelection,
 } from 'Utils/bookingFlowUtils';
@@ -597,8 +598,13 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
+		const tour = getTour(pricing, tourId);
+		const hasFlexibleStartTime = isFlexiStart(tour);
 
-		if (selectedTourTime === FLEXIBLE_START_TIME) {
+		if (
+			selectedTourTime === FLEXIBLE_START_TIME ||
+			(!selectedTourTime && hasFlexibleStartTime)
+		) {
 			return (
 				<FlexiTourTimeDetails
 					pricing={pricing}

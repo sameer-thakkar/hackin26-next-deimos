@@ -146,6 +146,7 @@ const MoreDatesButtonWrapper = styled.div`
 
 const TourDateListWrapper = styled.div`
 	position: relative;
+	width: 100%;
 
 	.date-list-container {
 		padding: 0;
@@ -162,6 +163,8 @@ const TourDateListWrapper = styled.div`
 	@media (max-width: 768px) {
 		.date-list-container {
 			grid-column-gap: 0;
+			justify-content: space-between;
+			overflow-x: hidden;
 		}
 
 		.calendar-main-wrapper {

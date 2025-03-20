@@ -69,6 +69,7 @@ const TourDetailsWrapper = styled.div`
 
 	.date-list-wrapper {
 		padding-left: 0;
+		padding-right: 0;
 	}
 `;
 
@@ -394,7 +395,10 @@ const TourDetailsSelection = ({
 					</TitleText>
 					<TextBlock
 						className='block'
-						style={{ marginTop: '0.25rem' }}
+						style={{
+							marginTop: '0.25rem',
+							marginBottom: '0.75rem',
+						}}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
 					>
 						{strings.formatString(
