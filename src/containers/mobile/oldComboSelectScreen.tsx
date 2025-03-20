@@ -59,6 +59,11 @@ const ComboSelectScreenWrapper = styled.div`
 	}
 `;
 
+const PromoBannerWrapper = styled.div`
+	width: 100%;
+	padding: 0 1rem;
+`;
+
 const TourSelections = styled.div`
 	padding: 1.5rem 1rem 4.5rem;
 `;
@@ -204,11 +209,13 @@ const ComboSelectScreen = ({
 				{(currentStep === 1 || currentStep === startingStep) &&
 					currentSubstep === COMBO_SUBSTEP.DATE_TIME &&
 					hasBookPageInstructions && (
-						<BookPageBanner
-							shouldClampText
-							markdown={bookPageInstructions}
-							disableXMargin
-						/>
+						<PromoBannerWrapper>
+							<BookPageBanner
+								shouldClampText
+								markdown={bookPageInstructions}
+								disableXMargin
+							/>
+						</PromoBannerWrapper>
 					)}
 				<TourSelectionSummary
 					booking={booking}

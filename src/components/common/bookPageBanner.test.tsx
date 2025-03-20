@@ -21,7 +21,7 @@ describe('BookPageBanner', () => {
 			<BookPageBanner markdown={markdown} shouldClampText={true} />,
 		);
 
-		expect(screen.getByText('Important Information')).toBeInTheDocument();
+		expect(screen.getByText('Important information')).toBeInTheDocument();
 		expect(
 			screen.getByText(
 				'All guests must pass through airport-style security. During high season and/or peak hours, the wait time at the security check may be up to 30 mins.',

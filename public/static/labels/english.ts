@@ -1370,7 +1370,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	EARLIER_DATE_UNAVAILABLE: 'The date selected earlier is not available',
 	THINGS_TO_DO_IN_CITY: 'Things to do in {0}',
 	TOP_EXPERIENCES_IN_CITY: 'Top experiences in {0}',
-	IMPORTANT_INFORMATION: 'Important Information',
+	IMPORTANT_INFORMATION: 'Important information',
 	POPULAR_THINGS_TO_DO: 'Popular things to do',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {

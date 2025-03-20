@@ -1,5 +1,5 @@
 import React from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -9,7 +9,8 @@ import LinkCTA from 'Components/common/linkCTA';
 
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getDomainConfig } from 'Utils/stateUtils';
+import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
@@ -66,6 +67,8 @@ const TermsSection = ({
 			: undefined;
 	const isDesktop = PlatformUtils.isDesktop();
 
+	const language = useSelector(state => getCurrentLanguageCode(state));
+
 	return (
 		<StyledTermsSection $isWhitelabel={isWhitelabel}>
 			<div
@@ -118,7 +121,13 @@ const TermsSection = ({
 									: '' + cancellationPolicyLink
 							}
 							target='_blank'
-							text={strings.CANCELLATION_POLICY_HEADING}
+							text={
+								language === 'en'
+									? capitalizeFirstLetter(
+											strings.CANCELLATION_POLICY_HEADING,
+									  )
+									: strings.CANCELLATION_POLICY_HEADING
+							}
 							size='small'
 						/>
 					</LinkWrapper>,

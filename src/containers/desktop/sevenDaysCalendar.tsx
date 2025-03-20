@@ -34,6 +34,23 @@ const { MAX_MONTHS_IN_A_COL, MAX_MONTHS_AT_A_TIME } = SEVEN_DAY_CAL;
 
 const ModalWrapper = styled.div``;
 
+const LimitedDatesStrip = styled.div`
+	position: sticky;
+	top: 0;
+	z-index: 1;
+	width: 100%;
+
+	.limited-dates-text {
+		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
+		color: ${colors.PEACHY_ORANGE};
+		display: block;
+		padding: 0.75rem 0;
+		text-align: center;
+		background: ${colors.PALE_YELLOW};
+		border-radius: 0.5rem 0.5rem 0 0;
+	}
+`;
+
 const CalendarWrapper = styled.div`
 	background: ${colors.WHITE};
 	border-radius: 0.5rem;
@@ -372,6 +389,11 @@ const SevenDaysCalendar = ({
 							</StyledStrip>
 						)}
 					<div>
+						<LimitedDatesStrip>
+							<LSpan className='limited-dates-text'>
+								{strings.LIMITED_DATES_AVAILABLE}
+							</LSpan>
+						</LimitedDatesStrip>
 						{getCalendarHTML()}
 						{getFootNote()}
 					</div>

@@ -406,10 +406,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						<BrandLoader isLoading />
 					</Conditional>
 
-					<Section
-						ref={tierSelectionUnit}
-						$showBottomBorder={!showTimeListSection}
-					>
+					<Section ref={tierSelectionUnit} $showBottomBorder={false}>
 						<FadeInAnimate in={!hideTierSelection}>
 							<TextBlock
 								as='div'
