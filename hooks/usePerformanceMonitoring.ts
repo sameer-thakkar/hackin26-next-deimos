@@ -46,11 +46,11 @@ export const usePerformanceMonitoring = ({
 			) {
 				eventTrackedCountRef.current += 1;
 				trackEvent({
-					eventName: 'Performance lag detected',
-					task,
-					entries: JSON.stringify(entries),
-					href: window.location.href,
-					triggeredBy,
+					eventName: 'Performance Lag Detected',
+					Task: task,
+					Entries: JSON.stringify(entries),
+					HREF: window.location.href,
+					'Triggered By': triggeredBy,
 				});
 			}
 		};

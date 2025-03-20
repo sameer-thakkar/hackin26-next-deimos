@@ -2303,5 +2303,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		UNAVAILABLE_DESC:
 			'Deze optie is niet beschikbaar voor je selectie. Kies de optie <strong>Nu betalen</strong> om je boeking af te ronden.',
 		GOT_IT: 'Begrepen',
+		CANCEL_ANYTIME:
+			'Reserveer je plek, betaal vandaag niets en annuleer gratis op elk moment vóór de start van de ervaring.',
+		BEFORE_THE_EXPERIENCE: 'Op elk moment vóór de start van de ervaring.',
 	},
 };

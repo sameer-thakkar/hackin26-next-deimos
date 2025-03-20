@@ -2849,5 +2849,8 @@ export const DE = {
 		UNAVAILABLE_DESC:
 			'Die Funktion ist für Ihre Auswahl nicht verfügbar. Bitte wählen Sie die Option <strong>Jetzt bezahlen</strong>, um Ihre Buchung abzuschließen.',
 		GOT_IT: 'Verstanden',
+		CANCEL_ANYTIME:
+			'Sichere dir deinen Platz, zahle heute nichts und storniere kostenlos jederzeit vor Beginn der Erfahrung.',
+		BEFORE_THE_EXPERIENCE: 'Jederzeit vor Beginn der Erfahrung.',
 	},
 };

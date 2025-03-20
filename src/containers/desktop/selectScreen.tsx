@@ -370,6 +370,7 @@ const SelectScreen = ({
 		shouldTrackReserveNowPayLater,
 		isReserveNowPayLaterFlowEnabled,
 		getCanellationText,
+		cancellableUpto,
 	} = useRnpl();
 
 	useEffect(() => {
@@ -1212,6 +1213,7 @@ const SelectScreen = ({
 						setIsKnowMoreModalVisible(false);
 					}}
 					cancellationText={getCanellationText()}
+					cancellableUpto={cancellableUpto}
 				/>
 			</Conditional>
 		</div>

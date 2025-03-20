@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 import { BrandLoader } from 'Components/common/brandLoader';
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import {
 	bookingFlowPush,
 	getCheckoutMetadataRequestObject,
@@ -198,6 +199,19 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	}
 }
 
-export default withRouter(
+const CheckoutWrapperWithRouter = withRouter(
 	connect(mapStateToProps, mapDispatchToProps)(CheckoutWrapper),
 );
+
+const FunctionalCheckoutWrapper = (props: any) => {
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+
+	return (
+		<CheckoutWrapperWithRouter
+			{...props}
+			isReserveNowPayLaterFlowEnabled={isReserveNowPayLaterFlowEnabled}
+		/>
+	);
+};
+
+export default FunctionalCheckoutWrapper;

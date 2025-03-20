@@ -2935,5 +2935,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		UNAVAILABLE_DESC:
 			"La fonction n'est pas disponible pour vos sélections. Veuillez choisir l'option <strong>Payer maintenant</strong> pour finir votre réservation.",
 		GOT_IT: 'Compris',
+		CANCEL_ANYTIME:
+			'Réservez votre place, ne payez rien aujourd’hui et annulez gratuitement à tout moment avant le début de l’expérience.',
+		BEFORE_THE_EXPERIENCE: 'À tout moment avant le début de l’expérience.',
 	},
 };

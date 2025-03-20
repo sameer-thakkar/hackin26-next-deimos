@@ -142,7 +142,13 @@ const DetailsInfo = ({
 	</div>
 );
 
-export const Details = ({ cancellationText }: { cancellationText: string }) => (
+export const Details = ({
+	cancellationText,
+	cancellableUpto,
+}: {
+	cancellationText: string;
+	cancellableUpto: number | null;
+}) => (
 	<div className={detailsLayout}>
 		<DetailsInfo
 			heading={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY}
@@ -152,10 +158,14 @@ export const Details = ({ cancellationText }: { cancellationText: string }) => (
 		/>
 		<DetailsInfo
 			heading={strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE}
-			details={strings.formatString(
-				strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE_DETAIL,
-				cancellationText,
-			)}
+			details={
+				cancellableUpto
+					? strings.formatString(
+							strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE_DETAIL,
+							cancellationText,
+					  )
+					: strings.RESERVE_NOW_PAY_LATER.BEFORE_THE_EXPERIENCE
+			}
 			icon={<Trust />}
 			key={strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE}
 		/>
@@ -172,9 +182,11 @@ export const Details = ({ cancellationText }: { cancellationText: string }) => (
 export const KnowMoreModal = ({
 	onClose,
 	cancellationText,
+	cancellableUpto,
 }: {
 	cancellationText: string;
 	onClose: () => void;
+	cancellableUpto: number | null;
 }) => {
 	useBodyScrollLock(true);
 	return (
@@ -201,7 +213,10 @@ export const KnowMoreModal = ({
 									'1px solid rgba(240, 240, 240, 1)',
 							})}
 						/>
-						<Details cancellationText={cancellationText} />
+						<Details
+							cancellationText={cancellationText}
+							cancellableUpto={cancellableUpto}
+						/>
 					</div>
 					<div className={noteLayout}>
 						<div

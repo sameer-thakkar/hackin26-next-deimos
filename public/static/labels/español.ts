@@ -2917,5 +2917,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		UNAVAILABLE_DESC:
 			'Esta opción no está disponible para tu selección. Elige la opción <strong>Pagar ahora</strong> para completar tu reserva.',
 		GOT_IT: 'Entendido',
+		CANCEL_ANYTIME:
+			'Asegura tu plaza, no pagues nada hoy y cancela gratis en cualquier momento antes de que comience la experiencia.',
+		BEFORE_THE_EXPERIENCE:
+			'En cualquier momento antes de que comience la experiencia.',
 	},
 };

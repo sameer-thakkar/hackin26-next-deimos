@@ -175,6 +175,7 @@ type Props = {
 	flowType: string;
 	numberOfBookingTGIDs: number;
 	citiesMap?: any;
+	isReserveNowPayLaterFlowEnabled?: boolean;
 };
 
 export type TGetBookingRequestReturn = {
@@ -380,6 +381,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			numberOfBookingTGIDs = 0,
 			pricing,
 			booking,
+			isReserveNowPayLaterFlowEnabled,
 		} = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed, isReserveNowPayLaterSelected } =
@@ -436,6 +438,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			'Flow Type': flowType,
 			'Details Valid': isValid,
 			'Payment Method': paymentMethod,
+			Is_RNPL_Variant: isReserveNowPayLaterFlowEnabled,
 			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				paymentMethodInfo?.paymentGatewayType,
@@ -810,7 +813,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	sendCheckoutStartedEvent = () => {
-		const { booking, citiesMap, product, breakup, pricing } = this.props;
+		const {
+			booking,
+			citiesMap,
+			product,
+			breakup,
+			pricing,
+			isReserveNowPayLaterFlowEnabled,
+		} = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
 		const cartValue = getRetailPriceInUSD(breakup);
@@ -857,6 +867,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 				originalTimezone: timeZone,
 				targetTimezone: 'UTC',
 			}),
+			Is_RNPL_Variant: isReserveNowPayLaterFlowEnabled,
 			[ANALYTICS_PROPERTIES.TOUR_ID]: booking?.selectedTourId,
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,

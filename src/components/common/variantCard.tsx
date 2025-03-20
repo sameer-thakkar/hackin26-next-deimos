@@ -243,7 +243,15 @@ const VariantCard = ({
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
 	const contentRef = useRef<HTMLDivElement | null>(null);
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const {
+		isReserveNowPayLaterFlowEnabled,
+		cancellationPolicyInfoBasedOnTourId,
+	} = useRnpl();
+
+	const shouldShowRnplStrip =
+		isAvailable &&
+		isReserveNowPayLaterFlowEnabled &&
+		cancellationPolicyInfoBasedOnTourId?.[tourId]?.cancellable;
 
 	const { width: windowWidth } = useWindowSize();
 	const showClosestAvailable =
@@ -430,6 +438,7 @@ const VariantCard = ({
 				'Tour Entry Time': getEntryTimeType(),
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
+				Is_RNPL_Variant: shouldShowRnplStrip,
 				...scarcityBoostersProperties,
 			});
 		}
@@ -572,9 +581,7 @@ const VariantCard = ({
 							/>
 						</Conditional>
 					</TextBlock>
-					<Conditional
-						if={isAvailable && isReserveNowPayLaterFlowEnabled}
-					>
+					<Conditional if={shouldShowRnplStrip}>
 						<ReserveNowPayLaterBlock>
 							<div>
 								<WalletSmall />

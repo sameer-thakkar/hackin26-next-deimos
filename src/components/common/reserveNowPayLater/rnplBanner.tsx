@@ -53,7 +53,7 @@ export const RnplBanner = ({
 	openKnowMoreModal: () => void;
 	isMobile?: boolean;
 }) => {
-	const { getCanellationText } = useRnpl();
+	const { getCanellationText, cancellableUpto } = useRnpl();
 
 	return (
 		<div className={isMobile ? layoutMobile : layoutStyle}>
@@ -88,10 +88,12 @@ export const RnplBanner = ({
 						color: 'rgba(68, 68, 68, 1)',
 					})}
 				>
-					{strings.formatString(
-						strings.RESERVE_NOW_PAY_LATER.LAST_DATE,
-						getCanellationText(),
-					)}
+					{cancellableUpto
+						? strings.formatString(
+								strings.RESERVE_NOW_PAY_LATER.LAST_DATE,
+								getCanellationText(),
+						  )
+						: strings.RESERVE_NOW_PAY_LATER.CANCEL_ANYTIME}
 				</div>
 				<button
 					className={isMobile ? knowMoreButtonMobile : knowMoreButton}

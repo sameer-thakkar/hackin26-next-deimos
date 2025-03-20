@@ -62,7 +62,11 @@ export const KnowMoreSwipeSheet = ({
 	isOpen: boolean;
 	onClose: () => void;
 }) => {
-	const { isReserveNowPayLaterFlowEnabled, getCanellationText } = useRnpl();
+	const {
+		isReserveNowPayLaterFlowEnabled,
+		getCanellationText,
+		cancellableUpto,
+	} = useRnpl();
 
 	if (!isReserveNowPayLaterFlowEnabled) {
 		return null;
@@ -101,7 +105,10 @@ export const KnowMoreSwipeSheet = ({
 									'1px solid rgba(240, 240, 240, 1)',
 							})}
 						/>
-						<Details cancellationText={getCanellationText()} />
+						<Details
+							cancellationText={getCanellationText()}
+							cancellableUpto={cancellableUpto}
+						/>
 						<div className={noteLayout}>
 							<div
 								className={css({

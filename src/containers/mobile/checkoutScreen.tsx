@@ -6,6 +6,7 @@ import PropTypes from 'prop-types';
 import { BrandLoader } from 'Components/common/brandLoader';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
 import { read } from 'Utils/localStorageUtils';
@@ -218,4 +219,14 @@ function propsGetterWrapper(WrappedComponent: any) {
 
 const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
 
-export default OldCheckoutScreen;
+const FunctionalOldCheckoutScreen = (props: any) => {
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	return (
+		<OldCheckoutScreen
+			{...props}
+			isReserveNowPayLaterFlowEnabled={isReserveNowPayLaterFlowEnabled}
+		/>
+	);
+};
+
+export default FunctionalOldCheckoutScreen;

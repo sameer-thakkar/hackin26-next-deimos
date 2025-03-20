@@ -1,3 +1,5 @@
+import type { RootStateOrAny } from 'react-redux';
+
 import { notify } from 'Components/common/notify';
 
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
@@ -23,10 +25,28 @@ interface TfetchCheckoutMetadataParams {
 	requestArray: Array<TTourIdRequestTypes>;
 }
 
+export const triggerFetchCancellationPolicy = ({
+	requestArray,
+	state,
+}: {
+	requestArray: Array<TTourIdRequestTypes>;
+	state: RootStateOrAny;
+}) => {
+	const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
+	const lang: string = getCurrentLanguageCode(state);
+
+	const baseOptions = getPostRequest({
+		language: lang.toUpperCase(),
+		checkoutBookingComponents: requestArray,
+	});
+	const options = getBaseRequestOptions(state, baseOptions);
+
+	return fetch(url, options);
+};
+
 export const fetchCheckoutMetadata =
 	({ id, requestArray }: TfetchCheckoutMetadataParams) =>
 	(dispatch: any, getState: any) => {
-		const lang: string = getCurrentLanguageCode(getState());
 		const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
 		// Prevent any "Malformed request" i.e. request without any of - tourId, date or time.
 		if (
@@ -37,13 +57,11 @@ export const fetchCheckoutMetadata =
 		)
 			return Promise.resolve();
 		dispatch(requestCheckoutMetadata({ id }));
-		const baseOptions = getPostRequest({
-			language: lang.toUpperCase(),
-			checkoutBookingComponents: requestArray,
-		});
-		const options = getBaseRequestOptions(getState(), baseOptions);
 
-		return fetch(url, options)
+		return triggerFetchCancellationPolicy({
+			requestArray,
+			state: getState(),
+		})
 			.then(response => response.json())
 			.then(json => {
 				const { checkoutPageInfoItems } = json;

@@ -2890,5 +2890,9 @@ export const IT = {
 		UNAVAILABLE_DESC:
 			"Questa opzione non è disponibile per ciò che hai selezionato. Scegli l'opzione <strong>Paga ora</strong> per completare la prenotazione.",
 		GOT_IT: 'Capito',
+		CANCEL_ANYTIME:
+			'Blocca il tuo posto, non paghi nulla oggi e cancelli gratis in qualsiasi momento prima dell’inizio dell’esperienza.',
+		BEFORE_THE_EXPERIENCE:
+			'In qualsiasi momento prima dell’inizio dell’esperienza.',
 	},
 };

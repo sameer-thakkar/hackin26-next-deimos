@@ -2434,5 +2434,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		UNAVAILABLE_DESC:
 			'This feature is unavailable for your selections. Please choose the <strong>Pay now</strong> option to complete your booking.',
 		GOT_IT: 'Got it',
+		CANCEL_ANYTIME:
+			'Lock in your spot, pay nothing today, and cancel for free anytime before the experience starts',
+		BEFORE_THE_EXPERIENCE: 'Anytime before the experience starts',
 	},
 };

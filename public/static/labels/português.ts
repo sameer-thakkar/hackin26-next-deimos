@@ -2935,5 +2935,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		UNAVAILABLE_DESC:
 			'Esta opção não está disponível para sua seleção. Escolha <strong>Pagar agora</strong> para concluir sua reserva.',
 		GOT_IT: 'Entendido',
+		CANCEL_ANYTIME:
+			'Garanta seu lugar, não pague nada hoje e cancele grátis a qualquer momento antes do início da experiência.',
+		BEFORE_THE_EXPERIENCE:
+			'A qualquer momento antes do início da experiência.',
 	},
 };

@@ -1610,6 +1610,16 @@ export const getVariantId = (pricing: any, tourId: any) => {
 	return pricing.tourMap[String(tourId)][0].variantId;
 };
 
+export const getFirstTourTimeFromInventory = ({
+	pricing,
+	tourId,
+	selectedDate,
+}: {
+	pricing: any;
+	tourId: number | string;
+	selectedDate: string;
+}) => pricing?.inventoryMapByTourDate?.[tourId]?.[selectedDate]?.[0]?.startTime;
+
 export const getTourTimeFromInventory = ({
 	pricing,
 	tourId,
