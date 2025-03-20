@@ -1,5 +1,6 @@
 import type { Pricing } from 'src/types/pricing';
 
+import { toBase64 } from 'Components/common/image/util';
 import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { getProductListDetails } from 'Utils/categoryUtils';
@@ -1022,6 +1023,16 @@ export const getSubCategoryFiltersDataByCategoryId = (
 	const { categoriesStore } = state;
 
 	return categoriesStore[reduxKey][categoryId] ?? [];
+};
+
+export const getEncodedTTDPromoDetails = (state: any): string => {
+	const promoStore = state?.promoStore;
+	const ttd = promoStore?.ttd ?? {};
+	const { tourGroupIds } = ttd;
+	const sortedTgids = tourGroupIds?.sort();
+	return sortedTgids?.length
+		? toBase64(JSON.stringify({ ttd: { tourGroupIds: sortedTgids } }))
+		: '';
 };
 
 export const getFetchPoiInfoBaseApiUrl = (

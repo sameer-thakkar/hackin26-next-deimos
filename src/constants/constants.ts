@@ -419,6 +419,7 @@ export const CUSTOM_HEADER = {
 	ORIGIN: 'h-origin',
 	AFFILIATE_CODE: 'affiliate-code',
 	FORWARDED_COUNTRY_CODE: 'X-Forwarded-Country-Code',
+	PROMO_DETAILS: 'X-Promo-Details',
 	PARTNER_TRACE_ID: 'partner-trace-id',
 	HEADOUT_FEES: 'X-Headout-Fee-Experiment-Bucket',
 	FINGERPRINT: 'x-headout-fingerprint',

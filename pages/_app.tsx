@@ -961,27 +961,34 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	// TTD Promo Handler
 	const ttdProductId = query?.product_id;
 	if (ttdProductId) {
-		const activeTTDTgid = pathname.includes('/tour')
-			? ttdProductId || query?.id
-			: null;
+		const activeTTDTgid =
+			pathname.includes('/tour') || pathname.includes('/collection')
+				? ttdProductId || query?.id
+				: null;
 		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
 		const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+		let updatedTgids = [...currentTgids];
 
-		if (activeTTDTgid && !currentTgids.includes(activeTTDTgid)) {
-			currentTgids.push(activeTTDTgid);
-			setCookie(ctx, COOKIE.TTD_TGIDS, currentTgids.join(','), {
+		if (activeTTDTgid) {
+			const isTgidAlreadyPresent = currentTgids.includes(activeTTDTgid);
+			// If tgid is already present, move it to the end of the array to maintain the order
+			updatedTgids = isTgidAlreadyPresent
+				? [
+						...currentTgids.filter(tgid => tgid !== activeTTDTgid),
+						activeTTDTgid,
+				  ]
+				: [...currentTgids, activeTTDTgid];
+			setCookie(ctx, COOKIE.TTD_TGIDS, updatedTgids.join(','), {
 				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
 				path: '/',
 			});
 		}
-		cookies[COOKIE.TTD_TGIDS] = currentTgids.join(',');
+		cookies[COOKIE.TTD_TGIDS] = updatedTgids.join(',');
 	}
 	if (cookies[COOKIE.TTD_TGIDS]) {
 		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
-		const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
-		store.dispatch(
-			setPromoDetails({ ttd: { tourGroupIds: currentTgids } }),
-		);
+		const tgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+		store.dispatch(setPromoDetails({ ttd: { tourGroupIds: tgids } }));
 	}
 
 	if (location.asPath.includes(`/audio-guide/deeplink`)) {
