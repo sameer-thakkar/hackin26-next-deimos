@@ -100,11 +100,12 @@ type PriceBlockProps = {
 	showSavings?: boolean;
 	cashback?: string | null;
 	saveStringOverride?: string;
-	noPriceFallback?: ReactNode | React.Component | null;
+	noPriceFallback?: ReactNode | null;
 	addOfferMetaData?: boolean;
 	isPinnedCard?: boolean;
 	showBestDiscount?: boolean;
 	newDiscountTag?: boolean;
+	showNewLeftPointedDiscountTag?: boolean;
 };
 
 const PriceBlock = ({
@@ -119,6 +120,7 @@ const PriceBlock = ({
 	isPinnedCard = false,
 	showBestDiscount = false,
 	newDiscountTag = false,
+	showNewLeftPointedDiscountTag = false,
 }: PriceBlockProps) => {
 	if (!listingPrice)
 		return noPriceFallback ? <>{noPriceFallback}</> : <UnavailableTag />;
@@ -136,9 +138,10 @@ const PriceBlock = ({
 		: getSavingsPercent({ originalPrice, finalPrice });
 
 	const savings = listingPrice && showSavings ? savingsPercentage : 0;
-	const savingsString = newDiscountTag
-		? getProductDiscountString(savings)
-		: getSavingsString(savings, cashback, saveStringOverride);
+	const savingsString =
+		newDiscountTag && !showNewLeftPointedDiscountTag
+			? getProductDiscountString(savings)
+			: getSavingsString(savings, cashback, saveStringOverride);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
@@ -168,7 +171,12 @@ const PriceBlock = ({
 				}
 			>
 				{newDiscountTag ? (
-					<DiscountTag discount={savingsString} />
+					<DiscountTag
+						discount={savingsString}
+						showNewLeftPointedDiscountTag={
+							showNewLeftPointedDiscountTag
+						}
+					/>
 				) : (
 					<SavedTag>{savingsString}</SavedTag>
 				)}

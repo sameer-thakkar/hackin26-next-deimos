@@ -598,6 +598,9 @@ const VariantCard = ({
 								hasOtherPrices,
 							)}
 							showSavings
+							showNewLeftPointedDiscountTag
+							newDiscountTag
+							saveStringOverride={strings.HOHO.OFF_PERCENT}
 							noPriceFallback={
 								<SoldoutText>
 									<TextBlock
