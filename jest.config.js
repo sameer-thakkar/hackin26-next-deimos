@@ -68,6 +68,7 @@ module.exports = async () => ({
 	moduleNameMapper: {
 		'\\.(scss|sass|css)$': 'identity-obj-proxy',
 		'\\.svg$': '<rootDir>/tests/svg.ts',
+		'\\.wasm$': 'identity-obj-proxy',
 		...pathsToModuleNameMapper(compilerOptions.paths, {
 			prefix: '<rootDir>/',
 		}),

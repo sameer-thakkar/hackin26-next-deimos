@@ -49,6 +49,7 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -173,6 +174,7 @@ const BookingFlow = (props: any) => {
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
+		showBrandLoader,
 		isEligibleforSelectPageExperiment,
 	} = props;
 
@@ -357,6 +359,7 @@ const BookingFlow = (props: any) => {
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
+					showBrandLoader={showBrandLoader}
 					isEligibleforSelectPageExperiment={
 						isEligibleforSelectPageExperiment
 					}
@@ -846,10 +849,30 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			  !isMobile &&
 			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
 			: false;
+	const previousPage = req?.headers?.referer || '';
+	const isPreviousPageMB = !previousPage.includes('book.');
+	const isWhiteLabelOrigin = isWhitelabel({ host });
+	const isLoadersExperimentValid =
+		BOOKING_FLOW_TYPE.SEATMAP !== product?.flowType &&
+		BOOKING_FLOW_TYPE.RESERVATION !== product?.flowType &&
+		BOOKING_FLOW_TYPE.SVG !== product?.flowType;
+	const showBrandLoader =
+		isWhiteLabelOrigin &&
+		isPreviousPageMB &&
+		hsid &&
+		hsid !== HSID_DEFAULT_VALUE &&
+		isLoadersExperimentValid
+			? getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.BRAND_LOADER_EXP,
+					hsid,
+					true,
+			  ) === VARIANTS.TREATMENT
+			: false;
 
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
 		showCartPage,
+		showBrandLoader,
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		isEligibleforSelectPageExperiment,

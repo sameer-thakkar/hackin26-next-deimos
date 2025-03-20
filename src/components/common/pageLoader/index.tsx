@@ -53,6 +53,7 @@ const PageLoader = ({
 	textToDisplay,
 	gifSrc,
 	imgProps,
+	showBouncingLoader = true,
 }: TPageLoaderProps) => {
 	const [isGIFLoaded, setIsGIFLoaded] = useState(false);
 
@@ -62,15 +63,17 @@ const PageLoader = ({
 			className={`page-loader ${className}`}
 		>
 			<PageLoaderWrapper>
-				<GIFLoader
-					gif={gifSrc ?? GIF_LOADER_WHITE_BG_URL}
-					alt='Loading'
-					isGIFLoaded={isGIFLoaded}
-					setIsGIFLoaded={setIsGIFLoaded}
-					{...imgProps}
-				/>
+				<Conditional if={showBouncingLoader}>
+					<GIFLoader
+						gif={gifSrc ?? GIF_LOADER_WHITE_BG_URL}
+						alt='Loading'
+						isGIFLoaded={isGIFLoaded}
+						setIsGIFLoaded={setIsGIFLoaded}
+						{...imgProps}
+					/>
+				</Conditional>
 
-				<Conditional if={!isGIFLoaded}>
+				<Conditional if={!isGIFLoaded || !showBouncingLoader}>
 					<InlineLoader />
 				</Conditional>
 				<Conditional if={textToDisplay}>

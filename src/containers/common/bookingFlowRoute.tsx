@@ -6,8 +6,10 @@ import Router, { withRouter } from 'next/router';
 import withCookies from 'HOC/withCookies';
 
 import { BrandLoader } from 'Components/common/brandLoader';
+import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
+import { RivePageLoader } from 'Components/common/rivePageLoader';
 
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -283,6 +285,7 @@ type BookingFlowRouteScreenProps = {
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
+	showBrandLoader?: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
 };
@@ -305,13 +308,16 @@ const BookingFlowRouteScreen = ({
 	host,
 	hsid,
 	tourMinInventoryData,
+	showBrandLoader,
 	isEligibleforSelectPageExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
+	const [isBrandLoaderLoading, setIsBrandLoaderLoading] =
+		useState(showBrandLoader);
+	const [brandLoaderTriggered, setBrandLoaderTriggered] = useState(false);
 	const [showLoading, toggleLoading] = useState(
 		isEligibleforSelectPageExperiment,
 	);
-
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
 	}
@@ -725,7 +731,33 @@ const BookingFlowRouteScreen = ({
 			return <ExternalSeatmap isMobile={!isDesktop} />;
 
 		case BOOKING_FLOW_STAGE.SELECT:
-			return isDesktop ? getDesktopSelectStage() : getMobileSelectStage();
+			if (isDesktop) return getDesktopSelectStage();
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.BRAND_LOADER_EXP,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showBrandLoader
+					? VARIANTS.TREATMENT
+					: VARIANTS.CONTROL,
+			});
+			return (
+				<>
+					<Conditional
+						if={isBrandLoaderLoading && !brandLoaderTriggered}
+					>
+						<RivePageLoader
+							closeLoading={() => {
+								trackEvent({
+									eventName: 'Brand Loader Finished',
+								});
+								setIsBrandLoaderLoading(false);
+								setBrandLoaderTriggered(true);
+							}}
+						/>
+					</Conditional>
+					{getMobileSelectStage()}
+				</>
+			);
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS}`:
 			return <ReservationDetailsPage isDesktop={isDesktop} />;

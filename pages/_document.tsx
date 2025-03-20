@@ -2,6 +2,7 @@ import React from 'react';
 import { AppRegistry } from 'react-native';
 import Document, { Head, Html, Main, NextScript } from 'next/document';
 import Script from 'next/script';
+import riveWasmUrl from '@rive-app/canvas/rive.wasm';
 /* eslint-disable-next-line no-restricted-imports */
 import { ServerStyleSheet } from 'styled-components';
 
@@ -234,6 +235,12 @@ class MyDocument extends Document {
 							/>
 						</>
 					)}
+					<link
+						rel='preload'
+						href={riveWasmUrl}
+						as='fetch'
+						crossOrigin='anonymous'
+					/>
 					{PlatformUtils.isDesktop() ? null : (
 						<meta
 							name='viewport'

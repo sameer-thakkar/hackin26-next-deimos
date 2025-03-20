@@ -104,7 +104,13 @@ import SingleDateBlock from '../common/singleDate';
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
 import BottomBar, { StyledBottomBar } from './bottomBar';
 
-const PromoBanner = dynamic(() => import('Components/common/promoBanner'));
+const PromoBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PromoBanner' */
+			'Components/common/promoBanner'
+		),
+);
 const DateList = dynamic(
 	() =>
 		import(
