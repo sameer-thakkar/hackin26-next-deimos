@@ -111,11 +111,7 @@ export const getInitialProps = async ({
 	if (!citiesMap?.[cityCode]) {
 		return renderError(res, 404);
 	}
-	const {
-		latitude: cityLatitude,
-		longitude: cityLongitude,
-		noIndex: isCurrentCityNoIndex,
-	} = citiesMap?.[cityCode] || {};
+	const { noIndex: isCurrentCityNoIndex } = citiesMap?.[cityCode] || {};
 	const currentCityCode = getSanitizedCityName(city);
 
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -189,8 +185,6 @@ export const getInitialProps = async ({
 		),
 		store.dispatch(
 			fetchNearByCities({
-				cityLatitude,
-				cityLongitude,
 				cityCode: currentCityCode,
 			}),
 		),

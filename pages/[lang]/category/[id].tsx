@@ -194,8 +194,6 @@ CategoryPage.getInitialProps = async ({
 
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
 		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
-		const cityLatitude = currentCity?.latitude;
-		const cityLongitude = currentCity?.longitude;
 		const topCollectionPOIIds = getCollectionCardIdsByCategoryId(
 			store.getState(),
 			id,
@@ -269,8 +267,6 @@ CategoryPage.getInitialProps = async ({
 			store.dispatch(fetchBlogPosts({ categoryId: id, city: cityCode })),
 			store.dispatch(
 				fetchNearByCities({
-					cityLatitude,
-					cityLongitude,
 					cityCode,
 				}),
 			),

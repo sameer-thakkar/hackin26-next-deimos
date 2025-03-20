@@ -12,7 +12,7 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 		case ActionTypes.REQUEST_USER_GEO_LOCATION:
 		case ActionTypes.REQUEST_CURRENCIES:
 		case ActionTypes.REQUEST_PRODUCTS:
-		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG:
+		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_CITY_CODE:
 		case ActionTypes.INCREMENT_API_COUNT:
 		case ActionTypes.REQUEST_LANGUAGES: {
 			return {
@@ -24,7 +24,7 @@ export const fetchingStatus = (state = { isFetching: 0 }, action) => {
 		case ActionTypes.RECEIVE_REVIEWS_BY_TGID:
 		case ActionTypes.RECEIVE_PRODUCT_LIST:
 		case ActionTypes.RECEIVE_CITIES:
-		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG:
+		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_CITY_CODE:
 		case ActionTypes.RECEIVE_USER_GEO_LOCATION:
 		case ActionTypes.RECEIVE_CURRENCIES:
 		case ActionTypes.RECEIVE_PRODUCTS:

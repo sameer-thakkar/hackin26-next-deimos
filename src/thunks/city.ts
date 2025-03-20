@@ -21,7 +21,11 @@ import {
 } from 'Actions/city';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
+import {
+	LOG_CATEGORIES,
+	LOG_LEVELS,
+	NEARBY_CITIES_DEFAULT_LIMIT,
+} from 'Constants/constants';
 
 const shouldFetchCities = (state: any) => {
 	const currentCitiesCount = getCityCodes(state)?.length;
@@ -59,11 +63,11 @@ export const fetchNearByCities =
 	// @ts-expect-error TS(7031): Binding element 'cityLatitude' implicitly has an '... Remove this comment to see the full error message
 
 
-		({ cityLatitude, cityLongitude, cityCode }) =>
+		({ cityCode }) =>
 		(dispatch: any, getState: any) => {
-			if (!cityLatitude || !cityLongitude) {
+			if (!cityCode) {
 				sendCoralogixLog({
-					title: `cityLatitude or/and cityLongitude not defined`,
+					title: `cityCode not defined`,
 					severity: LOG_LEVELS.WARNING as any,
 					methodName: 'fetchNearByCities',
 					category: LOG_CATEGORIES.API_ERROR,
@@ -71,16 +75,18 @@ export const fetchNearByCities =
 				return;
 			}
 
+			const languageCode = getCurrentLanguageCode(getState());
 			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
-			})}/api/v2/city/list/location?latitude=${cityLatitude}&longitude=${cityLongitude}`;
+			})}/api/v2/city/${cityCode}/nearby-cities?limit=${NEARBY_CITIES_DEFAULT_LIMIT}&language=${languageCode}`;
 			dispatch(requestNearbyCities());
 			const options = getBaseRequestOptions(getState());
 
 			return fetch(url, options)
 				.then(response => response.json())
 				.then(json => {
-					const cityCodes = json
+					const { cities } = json;
+					const cityCodes = cities
 						.filter(
 							(city: any) =>
 								city.discoverable && city.cityCode !== cityCode,

@@ -144,11 +144,7 @@ CityPage.getInitialProps = async ({
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const apiLang = getApiString(lang);
 	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
-	const {
-		latitude: cityLatitude,
-		longitude: cityLongitude,
-		noIndex,
-	} = citiesMap?.[cityCode] || {};
+	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
@@ -185,8 +181,6 @@ CityPage.getInitialProps = async ({
 		),
 		store.dispatch(
 			fetchNearByCities({
-				cityLatitude,
-				cityLongitude,
 				cityCode: currentCityCode,
 			}),
 		),

@@ -3912,3 +3912,5 @@ export const sectionList = [
 	'additionalInfo',
 	'needToKnow',
 ] as const;
+
+export const NEARBY_CITIES_DEFAULT_LIMIT = 11;

@@ -44,7 +44,7 @@ export const city = (state = initialState, action) => {
 				isFetching: true,
 			};
 		}
-		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG: {
+		case ActionTypes.REQUEST_NEARBY_CITIES_FROM_CITY_CODE: {
 			return {
 				...state,
 				isFetchingNearBy: true,
@@ -78,7 +78,7 @@ export const city = (state = initialState, action) => {
 				closeByCities: cities,
 			};
 		}
-		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG: {
+		case ActionTypes.RECEIVE_NEARBY_CITIES_FROM_CITY_CODE: {
 			const { codes } = action;
 			return {
 				...state,

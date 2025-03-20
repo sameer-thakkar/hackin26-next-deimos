@@ -173,10 +173,6 @@ SubCategoryPage.getInitialProps = async ({
 		: productListLimit;
 
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
-		const cityLatitude = currentCity?.latitude;
-		const cityLongitude = currentCity?.longitude;
-
 		if (isUser) {
 			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
 		}
@@ -195,8 +191,6 @@ SubCategoryPage.getInitialProps = async ({
 			),
 			store.dispatch(
 				fetchNearByCities({
-					cityLatitude,
-					cityLongitude,
 					cityCode,
 				}),
 			),

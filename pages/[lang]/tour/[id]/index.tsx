@@ -323,11 +323,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const state = store.getState();
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
-	const {
-		latitude: cityLatitude,
-		longitude: cityLongitude,
-		noIndex: isCityNoIndex,
-	} = currentCity || {};
+	const { noIndex: isCityNoIndex } = currentCity || {};
 
 	/* PreRender Server Functions */
 	await Promise.all([
@@ -361,8 +357,6 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		),
 		store.dispatch(
 			fetchNearByCities({
-				cityLatitude,
-				cityLongitude,
 				cityCode: currentCityCode,
 			}),
 		),

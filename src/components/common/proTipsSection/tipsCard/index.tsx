@@ -25,7 +25,10 @@ const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 	}, []);
 
 	return (
-		<StyledTipsCard className='tips-card'>
+		<StyledTipsCard
+			className='tips-card'
+			onClick={isOverflowing ? () => onClickSeeMore?.(index) : () => {}}
+		>
 			<div className='card-body'>
 				<div className='notch-container'>
 					<TipsNotch className='notch' />
@@ -42,7 +45,6 @@ const TipsCard = ({ content, onClickSeeMore, rank, index }: TipsCardProps) => {
 							<LinkCTA
 								as='button'
 								text={strings.SEE_MORE}
-								onClick={() => onClickSeeMore?.(index)}
 								trailingIcon={<Icon svg={Plus} />}
 								size='medium'
 								heavy={true}

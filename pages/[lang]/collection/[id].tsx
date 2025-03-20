@@ -483,12 +483,7 @@ CollectionsPage.getInitialProps = async ({
 		: collectionPrimaryCityCode;
 	const currentCity = citiesMap?.[cityCode];
 
-	const {
-		latitude: cityLatitude,
-		longitude: cityLongitude,
-		noIndex: isCityNoIndex,
-		country,
-	} = currentCity || {};
+	const { noIndex: isCityNoIndex, country } = currentCity || {};
 
 	const { code: countryCode } = country || {};
 
@@ -539,8 +534,6 @@ CollectionsPage.getInitialProps = async ({
 		store.dispatch(fetchBlogPosts({ collectionId: id })),
 		store.dispatch(
 			fetchNearByCities({
-				cityLatitude,
-				cityLongitude,
 				cityCode,
 			}),
 		),

@@ -119,17 +119,17 @@ const CollectionHeader = styled.h3<{ topAttrVariant: boolean }>`
 	}
 
 	.collection-index {
-		padding-top: 0.0625rem;
 		width: 1.5rem;
 		height: 1.5rem;
 		border-radius: 50%;
 		margin-right: 0.5rem;
 		display: flex;
 		justify-content: center;
+		align-items: center;
 		flex-shrink: 0;
 		background: ${colors.GREY_DS.G2};
 		color: ${colors.WHITE};
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
 	}
 
 	@media (max-width: 768px) {

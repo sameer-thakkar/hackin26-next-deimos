@@ -637,7 +637,7 @@ const FooterElements = (props: FooterElementsProps) => {
 									<LinkCTA
 										as='anchor'
 										href={`${
-											!isEnglish ? `/[lang]` : ''
+											!isEnglish ? `/${languageCode}` : ''
 										}/cities`}
 										text={getShowMoreText()}
 										rel='noreferrer noopener'

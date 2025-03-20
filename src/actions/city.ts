@@ -45,7 +45,7 @@ export const requestCities = () => ({
 });
 
 export const requestNearbyCities = () => ({
-	type: ActionTypes.REQUEST_NEARBY_CITIES_FROM_LAT_LONG,
+	type: ActionTypes.REQUEST_NEARBY_CITIES_FROM_CITY_CODE,
 });
 
 export const receiveCities = (json: any, url: any) => ({
@@ -61,7 +61,7 @@ export const receiveCloseByCities = (cities: any) => ({
 });
 
 export const receiveNearByCities = (codes: any, url: any) => ({
-	type: ActionTypes.RECEIVE_NEARBY_CITIES_FROM_LAT_LONG,
+	type: ActionTypes.RECEIVE_NEARBY_CITIES_FROM_CITY_CODE,
 	codes,
 	url,
 });
