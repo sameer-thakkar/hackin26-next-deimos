@@ -2,7 +2,10 @@ import { useRef } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
-import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+import {
+	Swiper,
+	type TSwiperRefActions,
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import {
 	Container,

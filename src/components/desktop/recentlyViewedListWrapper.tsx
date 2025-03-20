@@ -8,7 +8,7 @@ import {
 	Swiper,
 	type TSwiperProps,
 	type TSwiperRefActions,
-} from '@headout/espeon/components';
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import Conditional from 'Components/common/conditional';
 import DummyProductCard from 'Components/common/dummyProductCard';

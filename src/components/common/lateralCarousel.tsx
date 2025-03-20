@@ -3,7 +3,7 @@ import React, { useCallback, useEffect, useRef } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components';
+import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components/common/CustomSwiper';
 
 import ArrowButtonList from 'Components/common/arrowButtonList';
 

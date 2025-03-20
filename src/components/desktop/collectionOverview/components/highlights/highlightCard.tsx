@@ -1,5 +1,5 @@
 import { Text } from '@headout/eevee';
-import { Image } from '@headout/espeon/components';
+import { Image } from '@headout/espeon/components/common/Image';
 
 import type { THighlightObj } from 'Containers/common/lfcHighlightsSection/types';
 

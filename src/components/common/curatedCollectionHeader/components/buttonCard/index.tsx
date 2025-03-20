@@ -1,7 +1,7 @@
 import { useState } from 'react';
 
 import { Text } from '@headout/eevee';
-import { Conditional } from '@headout/espeon/components';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
 

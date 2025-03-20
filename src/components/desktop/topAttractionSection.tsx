@@ -4,7 +4,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 

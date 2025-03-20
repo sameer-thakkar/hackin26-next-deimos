@@ -12,7 +12,9 @@ import { getBanners } from 'Utils/stateUtils';
 import { BANNERS_PLATFORM } from 'Constants/constants';
 
 const Swiper = dynamic(() =>
-	import('@headout/espeon/components').then(module => module.Swiper),
+	import('@headout/espeon/components/common/CustomSwiper').then(
+		module => module.Swiper,
+	),
 );
 
 const slideWidth = 21.4375;

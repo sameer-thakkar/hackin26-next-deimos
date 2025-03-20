@@ -1,7 +1,7 @@
 import { useRef } from 'react';
 import { useSelector } from 'react-redux';
 
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import { SectionHeaderRightContainer } from 'Containers/desktop/citiesFeedPage';
 

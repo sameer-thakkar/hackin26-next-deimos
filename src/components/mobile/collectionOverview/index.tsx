@@ -1,6 +1,6 @@
 import { strings } from '@headout/aqua';
 import { Button, Text } from '@headout/eevee';
-import { DraggableBottomSheet } from '@headout/espeon/components';
+import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
 
 import AboutPoiSection from 'Containers/common/aboutPoiSection';
 import CollectionHighlightSection from 'Containers/common/lfcHighlightsSection';

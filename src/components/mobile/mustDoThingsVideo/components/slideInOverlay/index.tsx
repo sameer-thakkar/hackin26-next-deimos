@@ -2,7 +2,7 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import Link from 'next/link';
 
-import { VideoPlayerWithControls } from '@headout/espeon/components';
+import { VideoPlayerWithControls } from '@headout/espeon/components/common/VideoPlayerWithControls';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';

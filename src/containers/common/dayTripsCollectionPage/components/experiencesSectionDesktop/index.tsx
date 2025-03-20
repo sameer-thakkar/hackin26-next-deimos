@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 
-import { CardGrid } from '@headout/espeon/components';
+import { CardGrid } from '@headout/espeon/components/common/CardGrid';
 import { cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';

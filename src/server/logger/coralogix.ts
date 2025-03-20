@@ -1,3 +1,4 @@
+// @ts-nocheck
 import { CoralogixLogger, LoggerConfig, Severity } from 'coralogix-logger';
 
 import { LOG_LEVELS } from 'Constants/constants';

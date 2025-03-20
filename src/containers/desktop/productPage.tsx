@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
@@ -185,7 +185,7 @@ const BookButtonCard = dynamic(
 const Itinerary = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components'
+			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components/Itinerary'
 		).then(m => m.Itinerary),
 	{
 		ssr: false,

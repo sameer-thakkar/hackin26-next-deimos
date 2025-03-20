@@ -1,7 +1,10 @@
 import { useEffect, useRef } from 'react';
 
 import { Box, Button } from '@headout/eevee';
-import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+import {
+	Swiper,
+	type TSwiperRefActions,
+} from '@headout/espeon/components/common/CustomSwiper';
 import { css } from '@headout/pixie/css';
 
 import { CloseSvg } from 'Assets/svg/desktop/close';

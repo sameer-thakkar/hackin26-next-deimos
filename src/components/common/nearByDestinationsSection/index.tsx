@@ -1,10 +1,8 @@
 import React, { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 
-import {
-	CollectionCardExpandable,
-	ExpandableCardCarousel,
-} from '@headout/espeon/components';
+import { CollectionCardExpandable } from '@headout/espeon/components/CollectionCardExpandable';
+import { ExpandableCardCarousel } from '@headout/espeon/components/common/ExpandableCardCarousel';
 
 import { trackEvent } from 'Utils/analytics';
 import {

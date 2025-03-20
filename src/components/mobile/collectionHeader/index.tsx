@@ -1,11 +1,9 @@
 import React, { useCallback, useRef } from 'react';
 
 import { Text } from '@headout/eevee';
-import {
-	CollectionHeaderCarousel,
-	Conditional,
-	JumpLinks,
-} from '@headout/espeon/components';
+import { CollectionHeaderCarousel } from '@headout/espeon/components/CollectionHeaderCarousel';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
+import { JumpLinks } from '@headout/espeon/components/JumpLinks';
 import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';

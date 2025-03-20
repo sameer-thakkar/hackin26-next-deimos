@@ -2,7 +2,10 @@ import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
-import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+import {
+	Swiper,
+	type TSwiperRefActions,
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import { Gallery } from 'Containers/common/personaAffinity/entryBox/styles';
 

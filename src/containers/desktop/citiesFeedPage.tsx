@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import withCookies from 'HOC/withCookies';
 

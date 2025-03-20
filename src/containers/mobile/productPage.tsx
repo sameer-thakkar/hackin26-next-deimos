@@ -210,7 +210,7 @@ const LeafletMap = dynamic(
 const Itinerary = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components'
+			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components/Itinerary'
 		).then(m => m.Itinerary),
 	{
 		ssr: false,

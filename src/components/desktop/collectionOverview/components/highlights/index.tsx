@@ -2,7 +2,10 @@ import { useRef } from 'react';
 import dynamic from 'next/dynamic';
 
 import { Text } from '@headout/eevee';
-import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+import {
+	Swiper,
+	type TSwiperRefActions,
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import Conditional from 'Components/common/conditional';
 

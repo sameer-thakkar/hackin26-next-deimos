@@ -26,7 +26,7 @@ import { strings } from 'Constants/strings';
 
 const Swiper = dynamic(() =>
 	import(
-		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components'
+		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components/common/CustomSwiper'
 	).then(module => module.Swiper),
 );
 

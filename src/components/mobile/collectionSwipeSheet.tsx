@@ -4,7 +4,7 @@ import { useRouter, withRouter } from 'next/router';
 
 import type { TLanguageCode } from '@headout/aqua';
 import { strings } from '@headout/aqua';
-import { DetailsSwipeSheet } from '@headout/espeon/components';
+import { DetailsSwipeSheet } from '@headout/espeon/components/DetailsSwipeSheet';
 
 import { getProductCardClickUrl } from 'Utils/productUtils';
 import {
@@ -63,7 +63,6 @@ const CollectionSwipeSheetComponent = (props: TProps) => {
 		<DetailsSwipeSheet
 			tour={productCardInfo}
 			lang={lang}
-			// @ts-expect-error Type 'Record<string, TCurrency>' is not assignable to type 'Record<string, TCurrency>'
 			currenciesMap={currenciesMap}
 			labels={{
 				pricing: {

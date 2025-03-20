@@ -6,7 +6,7 @@ import styled from 'styled-components';
 import {
 	Swiper,
 	type TSwiperSlideChangedCbProps,
-} from '@headout/espeon/components';
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import Banner from 'Components/desktop/banner';
 

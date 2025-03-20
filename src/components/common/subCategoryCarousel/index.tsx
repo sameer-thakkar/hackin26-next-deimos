@@ -5,7 +5,10 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 
-import { Swiper, type TSwiperRefActions } from '@headout/espeon/components';
+import {
+	Swiper,
+	type TSwiperRefActions,
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';

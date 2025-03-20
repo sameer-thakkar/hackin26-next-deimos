@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic';
 import classNames from 'classnames';
 import dayjs from 'dayjs';
 
-import { Swiper } from '@headout/espeon/components';
+import { Swiper } from '@headout/espeon/components/common/CustomSwiper';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';

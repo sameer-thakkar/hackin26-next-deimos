@@ -1,7 +1,7 @@
 import React, { useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 import { LightningIcon } from 'Assets/svg/tipsNotch';
@@ -29,7 +29,7 @@ import TipsCard from './tipsCard';
 
 const Swiper = dynamic(() =>
 	import(
-		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components'
+		/* webpackChunkName: 'CustomSwiper' */ '@headout/espeon/components/common/CustomSwiper'
 	).then(module => module.Swiper),
 );
 const Modal = dynamic(() => import('../modal'), { ssr: false });

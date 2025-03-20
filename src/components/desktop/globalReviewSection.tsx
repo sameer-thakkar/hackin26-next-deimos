@@ -7,7 +7,7 @@ import {
 	Swiper,
 	type TSwiperRefActions,
 	type TSwiperSlideChangedCbProps,
-} from '@headout/espeon/components';
+} from '@headout/espeon/components/common/CustomSwiper';
 
 import { ChevronRightSvg } from 'Assets/svg/feedPage/ChevronRightSvg';
 

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import { getRandomObjectsBetweenIndices } from 'Utils/arrayUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';

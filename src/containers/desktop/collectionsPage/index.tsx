@@ -6,7 +6,7 @@ import classNames from 'classnames';
 
 /* eslint-disable-next-line no-restricted-imports */
 import { Button } from '@headout/eevee';
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import withCookies from 'HOC/withCookies';
 

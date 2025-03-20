@@ -1,6 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 
-import { WhyWithHOSection } from '@headout/espeon/components';
+import { WhyWithHOSection } from '@headout/espeon/components/WhyWithHOSection';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';

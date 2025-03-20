@@ -1,6 +1,6 @@
 import { useState } from 'react';
 
-import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components';
+import type { TSwiperSlideChangedCbProps } from '@headout/espeon/components/common/CustomSwiper';
 
 export const useSwiperArrows = (): {
 	showLeftArrow: boolean;

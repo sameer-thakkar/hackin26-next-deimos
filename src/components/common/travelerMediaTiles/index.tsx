@@ -1,7 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-import type { TSwiperRefActions } from '@headout/espeon/components';
+import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -33,9 +33,9 @@ import {
 } from './style';
 
 const Swiper = dynamic(() =>
-	import(/* webpackChunkName: "Swiper" */ '@headout/espeon/components').then(
-		v => v.Swiper,
-	),
+	import(
+		/* webpackChunkName: "Swiper" */ '@headout/espeon/components/common/CustomSwiper'
+	).then(v => v.Swiper),
 );
 
 const MultiSlideStoryCarousel = dynamic(
@@ -321,7 +321,7 @@ const TravelerMedia = ({
 					slidesToScrollBy={4}
 					slidesToShow={4}
 					swiperRef={mediaCarouselRef}
-					onSlideChanged={params => {
+					onSlideChanged={(params: any) => {
 						onSlideChanged(params);
 						attachObserver();
 					}}

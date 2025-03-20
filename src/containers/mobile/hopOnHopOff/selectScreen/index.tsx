@@ -7,7 +7,7 @@ import Router, { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
-import { Itinerary } from '@headout/espeon/components';
+import { Itinerary } from '@headout/espeon/components/Itinerary';
 import { css } from '@headout/pixie/css';
 
 import Calendar from 'Containers/common/calendar';

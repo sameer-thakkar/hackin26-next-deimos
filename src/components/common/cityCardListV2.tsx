@@ -9,7 +9,7 @@ import {
 	type TSwiperProps,
 	type TSwiperRefActions,
 	type TSwiperSlideChangedCbProps,
-} from '@headout/espeon/components';
+} from '@headout/espeon/components/common/CustomSwiper';
 import { css, cx } from '@headout/pixie/css';
 
 import RenderOneOf from 'Components/common/renderOneOf';

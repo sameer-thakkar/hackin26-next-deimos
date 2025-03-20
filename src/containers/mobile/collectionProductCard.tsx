@@ -3,7 +3,7 @@ import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
 import type { TLanguageCode } from '@headout/aqua';
-import { HorizontalProductCardMweb } from '@headout/espeon/components';
+import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
 
 import { trackEvent } from 'Utils/analytics';
 import { getProductCardClickUrl } from 'Utils/productUtils';
@@ -202,7 +202,6 @@ const CollectionProductCardComponent = (props: Props) => {
 			lang={lang as TLanguageCode}
 			tour={productCardInfo}
 			productUrl={clickUrl}
-			// @ts-expect-error Type 'Record<string, TCurrency>' is not assignable to type 'Record<string, TCurrency>'
 			currenciesMap={currenciesMap}
 			isPinnedCard={userPickPinnedCard}
 			labels={{

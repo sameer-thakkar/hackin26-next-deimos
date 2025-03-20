@@ -1,4 +1,4 @@
-import { type TSwiperSlideChangedCbProps } from '@headout/espeon/components';
+import { type TSwiperSlideChangedCbProps } from '@headout/espeon/components/common/CustomSwiper';
 
 export type ImageUpload = {
 	url: string;

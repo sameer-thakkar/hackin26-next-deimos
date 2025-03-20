@@ -3,7 +3,7 @@ import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { Button } from '@headout/eevee';
-import { Conditional } from '@headout/espeon/components';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 
 import withCookies from 'HOC/withCookies';
 

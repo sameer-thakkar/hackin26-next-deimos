@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
 import { Box } from '@headout/eevee';
-import { Itinerary } from '@headout/espeon/components';
+import { Itinerary } from '@headout/espeon/components/Itinerary';
 import { css } from '@headout/pixie/css';
 
 import AttractionsCarousel from 'Containers/common/hohoExperiencePage/AttractionsCarousel';

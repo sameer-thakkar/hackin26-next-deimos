@@ -8,7 +8,7 @@ import React, {
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 
-import { Conditional } from '@headout/espeon/components';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { cx } from '@headout/pixie/css';
 
 import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection';

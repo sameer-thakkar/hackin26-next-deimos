@@ -8,7 +8,7 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
-import { Pill } from '@headout/espeon/components';
+import { Pill } from '@headout/espeon/components/common/Pill';
 import { COLORS } from '@headout/fresh-aer';
 
 import {
