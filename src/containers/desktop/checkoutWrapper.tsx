@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import {
@@ -204,12 +205,15 @@ const CheckoutWrapperWithRouter = withRouter(
 );
 
 const FunctionalCheckoutWrapper = (props: any) => {
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { cancellationPolicyInfoBasedOnTourId } = useRnpl();
+	const { selectedTourId } = useBookingState();
+	const isCancellableTourId =
+		cancellationPolicyInfoBasedOnTourId?.[selectedTourId]?.cancellable;
 
 	return (
 		<CheckoutWrapperWithRouter
 			{...props}
-			isReserveNowPayLaterFlowEnabled={isReserveNowPayLaterFlowEnabled}
+			isCancellableTourId={isCancellableTourId}
 		/>
 	);
 };

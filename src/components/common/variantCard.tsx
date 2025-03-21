@@ -247,6 +247,8 @@ const VariantCard = ({
 		isReserveNowPayLaterFlowEnabled,
 		cancellationPolicyInfoBasedOnTourId,
 	} = useRnpl();
+	const isCancellableTourId =
+		cancellationPolicyInfoBasedOnTourId?.[tourId]?.cancellable;
 
 	const shouldShowRnplStrip =
 		isAvailable &&
@@ -438,7 +440,7 @@ const VariantCard = ({
 				'Tour Entry Time': getEntryTimeType(),
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
-				Is_RNPL_Variant: shouldShowRnplStrip,
+				Is_RNPL_Variant: isCancellableTourId,
 				...scarcityBoostersProperties,
 			});
 		}

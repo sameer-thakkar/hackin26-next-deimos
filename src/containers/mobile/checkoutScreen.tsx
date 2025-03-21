@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 
 import { BrandLoader } from 'Components/common/brandLoader';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
@@ -220,11 +221,15 @@ function propsGetterWrapper(WrappedComponent: any) {
 const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
 
 const FunctionalOldCheckoutScreen = (props: any) => {
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { cancellationPolicyInfoBasedOnTourId } = useRnpl();
+	const { selectedTourId } = useBookingState();
+	const isCancellableTourId =
+		cancellationPolicyInfoBasedOnTourId?.[selectedTourId]?.cancellable;
+
 	return (
 		<OldCheckoutScreen
 			{...props}
-			isReserveNowPayLaterFlowEnabled={isReserveNowPayLaterFlowEnabled}
+			isCancellableTourId={isCancellableTourId}
 		/>
 	);
 };
