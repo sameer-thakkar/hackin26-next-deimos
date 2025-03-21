@@ -432,6 +432,10 @@ export const VoucherFooterSection = styled.details`
 		color: ${colors.GREY[22]};
 	} */
 
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
 	p.description {
 		/* ${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		color: ${colors.GREY_DS.G2}; */
