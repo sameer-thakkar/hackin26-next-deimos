@@ -1,5 +1,5 @@
 import type { FC } from 'react';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
@@ -77,38 +77,49 @@ const SubCategoryCarousel: FC<
 				state,
 				Number(selectedCategoryId),
 				true,
-			),
-		).map(({ name, displayName, id, urlSlugs }) => {
-			return {
-				name: displayName,
-				actualName: name,
-				isCategory: false,
-				id: id.toString(),
-				as: urlSlugs[lang.toUpperCase()],
-			};
+			).map(({ name, displayName, id, urlSlugs }) => {
+				return {
+					name: displayName,
+					actualName: name,
+					isCategory: false,
+					id: id.toString(),
+					as: urlSlugs[lang.toUpperCase()],
+				};
+			}),
+		);
+
+	const categoryUrlAsPath = useMemo(() => {
+		return getCategoryUrlAsPath({
+			urlSlugs: categoryUrlSlugs,
+			lang,
 		});
+	}, [categoryUrlSlugs, lang]);
 
-	const categoryUrlAsPath = getCategoryUrlAsPath({
-		urlSlugs: categoryUrlSlugs,
-		lang,
-	});
-
-	const subCategoriesInfo: TCategoriesAndSubCategoriesInfoItem[] =
-		isTicketCategoryPage
-			? [
-					{
-						name: strings.CATEGORY_PAGE.ALL,
-						id: ALL_SUB_CATEGORIES,
-						isCategory: false,
-						actualName: '',
-						as: categoryUrlAsPath,
-					},
-					...ticketSubCategoryData,
-			  ]
-			: getSubCategoriesInfoByCategoryId(
-					categoriesAndSubCategoriesInfo!,
-					selectedCategoryId,
-			  );
+	const subCategoriesInfo = useMemo<TCategoriesAndSubCategoriesInfoItem[]>(
+		() =>
+			isTicketCategoryPage
+				? [
+						{
+							name: strings.CATEGORY_PAGE.ALL,
+							id: ALL_SUB_CATEGORIES,
+							isCategory: false,
+							actualName: '',
+							as: categoryUrlAsPath,
+						},
+						...ticketSubCategoryData,
+				  ]
+				: getSubCategoriesInfoByCategoryId(
+						categoriesAndSubCategoriesInfo!,
+						selectedCategoryId,
+				  ),
+		[
+			isTicketCategoryPage,
+			categoryUrlAsPath,
+			ticketSubCategoryData,
+			categoriesAndSubCategoriesInfo,
+			selectedCategoryId,
+		],
+	);
 	const [activeTab, setActiveTab] = useState<string | null>(null);
 	const [hasBoxShadow, setHasBoxShadow] = useState(false);
 
@@ -171,7 +182,9 @@ const SubCategoryCarousel: FC<
 		}, 100);
 		if (window.scrollY <= resetTopThreshold && trackSectionIntersection) {
 			const sectionId = getSectionId(subCategoriesInfo[0].id);
-			setActiveTab(sectionId);
+			if (activeTab !== sectionId) {
+				setActiveTab(sectionId);
+			}
 		}
 		const elem = containerRef.current;
 		if (elem) {
@@ -231,7 +244,7 @@ const SubCategoryCarousel: FC<
 						: activeIndex
 					: activeIndex,
 			);
-	}, [subCategoriesInfo, activeTab]);
+	}, [activeTab]);
 
 	const subCollectionCards = subCategoriesInfo.map((subCategory, index) => {
 		const { as, id } = subCategory;

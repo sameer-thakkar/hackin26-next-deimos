@@ -130,6 +130,10 @@ const FeedSectionContainer = styled.div`
 	}
 `;
 
+export const ThingsToDoSectionContainer = styled.div`
+	margin: 0 1rem;
+`;
+
 const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 	const {
 		collectionsInfo,
@@ -289,14 +293,16 @@ const BelowFoldSectionsMobile = (props: TDayTripsCollectionPageProps) => {
 			</LazyComponent>
 
 			<LazyComponent>
-				<ThingsToDoSection
-					cityDisplayName={displayName}
-					cityCode={currentCityCode}
-					lang={lang}
-					isOnCollectionPage
-					isMobile
-					showStarredCategories
-				/>
+				<ThingsToDoSectionContainer>
+					<ThingsToDoSection
+						cityDisplayName={displayName}
+						cityCode={currentCityCode}
+						lang={lang}
+						isOnCollectionPage
+						isMobile
+						showStarredCategories
+					/>
+				</ThingsToDoSectionContainer>
 			</LazyComponent>
 			<Conditional if={slices && !poiInfo}>
 				<LongFormContent

@@ -473,7 +473,7 @@ const CollectionsPage = ({
 								<LSpan className={'collection-desc'}>
 									{truncateWithEllipsis({
 										text: subtext,
-										limit: 400,
+										limit: 500,
 									})}
 								</LSpan>
 

@@ -16,6 +16,7 @@ export type TSubCategoryCarouselElementProps = {
 		tabIndex: number,
 	) => void;
 	useAsLink?: boolean;
+	scrollToActiveTab?: boolean;
 	renderImagesInServer?: boolean;
 	showAllCards?: boolean;
 	noOfCards?: number;

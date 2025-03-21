@@ -1,5 +1,6 @@
 import React, { useRef } from 'react';
 
+import { Text } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
@@ -89,7 +90,9 @@ const LanguageCurrencyPicker = ({
 					'languageCurrencyPicker',
 				)}
 			>
-				<h3 className={heading}>{strings.LANGUAGE}</h3>
+				<Text as='h3' className={heading}>
+					{strings.LANGUAGE}
+				</Text>
 				<LanguageSelectorList
 					location={location}
 					paramLang={paramLang}

@@ -598,6 +598,7 @@ const GlobalCategoryPageElements = ({
 						isSubCategoryPage={isSubCategoryPage}
 						subCategoryId={Number(subCategoryId)}
 						useAsLink={true}
+						trackSectionIntersection={false}
 					/>
 				</Conditional>
 

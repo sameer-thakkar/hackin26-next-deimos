@@ -1,13 +1,12 @@
 import dynamic from 'next/dynamic';
 
 import { strings } from '@headout/aqua';
-import { Button, Text } from '@headout/eevee';
+import { Button, Icon, Text } from '@headout/eevee';
+import Cross from '@headout/onix/web/ui/cross/Cross';
 
 import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 import Modal from 'Components/common/modal';
-
-import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { getAboutSectionPoiInfo } from 'Utils/collectionsUtils';
 
@@ -91,7 +90,7 @@ const CollectionOverview = ({
 						<Button
 							as='button'
 							size='small'
-							icon={<CloseIcon />}
+							icon={<Icon svg={Cross} height={16} width={14} />}
 							whiteSpace={'nowrap'}
 							// @ts-ignore
 							btnType='transparent'

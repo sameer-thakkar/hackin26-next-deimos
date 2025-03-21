@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import type { UseRiveParameters } from '@rive-app/react-canvas';
-import { Alignment,Fit, Layout, useRive } from '@rive-app/react-canvas';
+import { Alignment, Fit, Layout, useRive } from '@rive-app/react-canvas';
 
 const RiveFrame = ({
 	className,

@@ -4,8 +4,8 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
-import LH3 from 'Components/common/localizedTags/localizedHeading3';
+import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
@@ -70,19 +70,11 @@ const StyledHeadingContainer = styled.div`
 	margin-left: 8px;
 	padding: 0 0 6px 0;
 	background-color: ${colors.WHITE};
-	h3.currency-heading {
-		position: relative;
-		display: inline-flex;
-		z-index: 1;
-		padding-right: 0.5rem;
-		background-color: ${colors.WHITE};
-		color: ${colors.GREY_DS.G2};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_PRODUCT_CARD)}
-	}
+
 	span.horizontal-line {
 		display: inline-block;
 		position: absolute;
-		top: 0.625rem;
+		top: 11px;
 		left: 0;
 		right: 0;
 		height: 1px;
@@ -96,6 +88,17 @@ const StyledHeadingContainer = styled.div`
 		);
 	}
 `;
+
+const currencyHeadingStyles = css({
+	position: 'relative',
+	display: 'inline-flex',
+	zIndex: 1,
+	paddingRight: 'space.8',
+	backgroundColor: 'core.primary.white',
+	color: 'core.grey.800',
+	textStyle: 'Semantics/UI Label/Large (Heavy)',
+});
+
 const CurrencyPickerList = (props: any) => {
 	const {
 		currenciesMap,
@@ -138,9 +141,9 @@ const CurrencyPickerList = (props: any) => {
 		<StyledGridContainer>
 			<StyledGridRow>
 				<StyledHeadingContainer>
-					<LH3 className='currency-heading'>
+					<Text as='h3' className={currencyHeadingStyles}>
 						{strings.POPULAR_CURRENCIES}
-					</LH3>
+					</Text>
 					<span className='horizontal-line' />
 				</StyledHeadingContainer>
 				{topCurrencyCodesList.map((currencyCode, index) => (
@@ -154,9 +157,9 @@ const CurrencyPickerList = (props: any) => {
 			</StyledGridRow>
 			<StyledGridRow>
 				<StyledHeadingContainer>
-					<LH3 className='currency-heading'>
+					<Text as='h3' className={currencyHeadingStyles}>
 						{strings.MORE_CURRENCIES}
-					</LH3>
+					</Text>
 					<span className='horizontal-line' />
 				</StyledHeadingContainer>
 				{otherCurrencyCodesList.map((currencyCode, index) => (
