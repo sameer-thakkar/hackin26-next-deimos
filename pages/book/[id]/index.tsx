@@ -849,8 +849,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			  !isMobile &&
 			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
 			: false;
-	const previousPage = req?.headers?.referer || '';
-	const isPreviousPageMB = !previousPage.includes('book.');
 	const isWhiteLabelOrigin = isWhitelabel({ host });
 	const isLoadersExperimentValid =
 		BOOKING_FLOW_TYPE.SEATMAP !== product?.flowType &&
@@ -858,7 +856,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		BOOKING_FLOW_TYPE.SVG !== product?.flowType;
 
 	const showBrandLoader =
-		isPreviousPageMB &&
+		query?.showSplashScreen &&
 		(query?.experimentOverride ||
 			(isWhiteLabelOrigin &&
 			hsid &&

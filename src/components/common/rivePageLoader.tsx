@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useRouter } from 'next/router';
 import riveWASMResource from '@rive-app/canvas/rive.wasm';
 import type { RiveFile } from '@rive-app/react-canvas';
 import {
@@ -13,6 +14,7 @@ import { css } from '@headout/pixie/css';
 import LoaderFallback from 'Assets/svg/loaderFallback';
 
 import { trackEvent } from 'Utils/analytics';
+import { removePageQuery } from 'Utils/urlUtils';
 
 RuntimeLoader.setWasmUrl(riveWASMResource);
 
@@ -90,6 +92,8 @@ export const RivePageLoader = ({
 }: {
 	closeLoading: (value: boolean) => void;
 }) => {
+	const router = useRouter();
+	const query = router.query;
 	const { riveFile, status } = useRiveFile({
 		src: RIVE_FILE_PATH,
 	});
@@ -97,6 +101,7 @@ export const RivePageLoader = ({
 	const showFallback = riveFile === null || status !== 'success';
 
 	useEffect(() => {
+		if (query?.showSplashScreen) removePageQuery('showSplashScreen');
 		trackEvent({
 			eventName: 'Brand Loader Started',
 		});
