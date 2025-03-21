@@ -21,6 +21,9 @@ export type TSupplyPartnersLegalInfo = {
 	phoneNumber?: string;
 };
 
+const PERIOD = '.';
+const EMPTY = '';
+
 export const useSupplyPartnersLegalInfo = ({
 	vendorIds,
 	shouldFetchPartnerDetails = true,
@@ -40,17 +43,25 @@ export const useSupplyPartnersLegalInfo = ({
 
 	const getSupplyPartnersFormattedName = useCallback(
 		(supplyPartnersLegalInfo: TSupplyPartnersLegalInfo[]): string => {
-			if (supplyPartnersLegalInfo?.length === 0) return '';
-			const period = lang === 'en' || lang === 'fr' ? '.' : '';
+			if (supplyPartnersLegalInfo?.length === 0) return EMPTY;
+
 			const [firstPartner, ...rest] = supplyPartnersLegalInfo;
-			return rest.length > 0
+			const hasMoreThanOneVendor = rest.length > 0;
+
+			const period = lang === 'en' || lang === 'fr' ? PERIOD : EMPTY;
+			const doesFirstVendorHasPeriodIncluded =
+				firstPartner?.legalEntityName?.split(EMPTY)?.pop() === PERIOD;
+
+			return hasMoreThanOneVendor
 				? `${firstPartner?.legalEntityName} ${
 						strings.PARTNER_INFO.DELI
 				  } ${strings.formatString(
 						strings.PARTNER_INFO.X_MORE,
 						rest?.length,
 				  )}${period}`
-				: `${firstPartner?.legalEntityName}${period}`;
+				: `${firstPartner?.legalEntityName}${
+						doesFirstVendorHasPeriodIncluded ? EMPTY : period
+				  }`;
 		},
 		[lang],
 	);
