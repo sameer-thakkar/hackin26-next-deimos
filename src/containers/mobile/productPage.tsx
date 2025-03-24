@@ -1491,6 +1491,7 @@ class ProductPageElements extends ProductPageBase {
 								trackSectionViews={this.trackSectionViews}
 								trackSectionClick={this.trackSectionInteraction}
 								isAccordionPanelOpen
+								overflow='visible'
 							>
 								<div className='itinerary-section'>
 									<Itinerary

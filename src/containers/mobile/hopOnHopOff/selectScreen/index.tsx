@@ -366,6 +366,15 @@ const HopOnHopOffSelectScreenMobile = ({
 											{
 												position: 'static',
 											},
+										'& div#espeon-itinerary-stop-swipe-sheet-mweb':
+											{
+												position: 'fixed',
+												bottom: 0,
+												left: 0,
+												width: '100vw',
+												height: '100vh',
+												zIndex: 1000001,
+											},
 									})}
 								>
 									<Itinerary
