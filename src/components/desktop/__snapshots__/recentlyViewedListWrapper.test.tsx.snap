@@ -702,7 +702,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -851,7 +851,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1009,7 +1009,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1167,7 +1167,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1363,7 +1363,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1521,7 +1521,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1710,7 +1710,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -1892,7 +1892,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2074,7 +2074,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2256,7 +2256,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2452,7 +2452,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2639,7 +2639,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2792,7 +2792,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -2974,7 +2974,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -3126,7 +3126,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
@@ -3322,7 +3322,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       target="_blank"
                     >
                       <div
-                        class="d_flex items_center gap_space.4"
+                        class="d_flex items_flex-start justify_center gap_space.4"
                       >
                         <span
                           class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
