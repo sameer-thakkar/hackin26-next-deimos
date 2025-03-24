@@ -96,7 +96,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-decoration: line-through;
 }
 
-.c17 {
+.c18 {
   padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -117,7 +117,24 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   background-color: #088229;
   text-transform: none;
   text-align: center;
+}
+
+.c17 {
+  height: 20px;
+  margin: auto 0;
   grid-area: saved;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 .c11 {
@@ -1070,7 +1087,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   <div
                     class="c17"
                   >
-                    Save up to 10%
+                    <div
+                      class="c18"
+                    >
+                      Save up to 10%
+                    </div>
                   </div>
                 </div>
               </div>
@@ -1400,7 +1421,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   <div
                     class="c17"
                   >
-                    Save up to 49%
+                    <div
+                      class="c18"
+                    >
+                      Save up to 49%
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2097,7 +2122,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   <div
                     class="c17"
                   >
-                    Save up to 3%
+                    <div
+                      class="c18"
+                    >
+                      Save up to 3%
+                    </div>
                   </div>
                 </div>
               </div>
@@ -2918,7 +2947,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   <div
                     class="c17"
                   >
-                    Save up to 14%
+                    <div
+                      class="c18"
+                    >
+                      Save up to 14%
+                    </div>
                   </div>
                 </div>
               </div>

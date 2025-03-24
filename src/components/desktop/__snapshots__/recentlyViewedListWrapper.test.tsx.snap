@@ -110,7 +110,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   text-decoration: line-through;
 }
 
-.c21 {
+.c22 {
   padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -131,7 +131,24 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   background-color: #088229;
   text-transform: none;
   text-align: center;
+}
+
+.c21 {
+  height: 20px;
+  margin: auto 0;
   grid-area: saved;
+  display: -webkit-box;
+  display: -webkit-flex;
+  display: -ms-flexbox;
+  display: flex;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
+  -webkit-box-pack: center;
+  -webkit-justify-content: center;
+  -ms-flex-pack: center;
+  justify-content: center;
 }
 
 .c15 {
@@ -1249,7 +1266,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       <div
                         class="c21"
                       >
-                        Save up to 10%
+                        <div
+                          class="c22"
+                        >
+                          Save up to 10%
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -1597,7 +1618,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       <div
                         class="c21"
                       >
-                        Save up to 49%
+                        <div
+                          class="c22"
+                        >
+                          Save up to 49%
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -2330,7 +2355,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       <div
                         class="c21"
                       >
-                        Save up to 3%
+                        <div
+                          class="c22"
+                        >
+                          Save up to 3%
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -3196,7 +3225,11 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
                       <div
                         class="c21"
                       >
-                        Save up to 14%
+                        <div
+                          class="c22"
+                        >
+                          Save up to 14%
+                        </div>
                       </div>
                     </div>
                   </div>

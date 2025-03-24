@@ -1308,6 +1308,7 @@ class ProductPageElements extends ProductPageBase {
 											trackSectionClick={
 												this.trackSectionInteraction
 											}
+											overflow='visible'
 										>
 											<ReviewSection
 												product={product}

@@ -27,10 +27,11 @@ export const TabHeaderContainer = styled.div`
 export const TabsHolder = styled.div`
 	display: flex;
 	flex-direction: row;
+	width: 100%;
+
 	@media (max-width: 768px) {
-		.mobile-tab {
-			border-bottom: 1px solid ${colors.GREY_DS.G6};
-		}
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
+
 		.spacer {
 			display: block;
 			min-width: 1.5rem;

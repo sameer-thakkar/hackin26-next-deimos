@@ -398,7 +398,7 @@ const HeaderElementSection = styled.div`
 	display: flex;
 	margin-left: 0.5rem;
 	cursor: pointer;
-	padding: 0.5625rem 0.75rem 0.6875rem;
+	padding: 0 0.75rem;
 	position: relative;
 	align-items: center;
 	justify-content: center;
@@ -422,15 +422,6 @@ const HeaderElementSection = styled.div`
 
 	.no-margin {
 		margin-left: 0;
-	}
-
-	&:hover,
-	&.selected {
-		background: ${({
-			// @ts-expect-error TS(2339): Property '$whiteText' does not exist on type 'Pick... Remove this comment to see the full error message
-			$whiteText,
-		}) => ($whiteText ? '#00000034' : colors.GREY['F8'])};
-		border-radius: 0.75rem;
 	}
 
 	&.selected {
@@ -564,6 +555,12 @@ const AppDownloadSection = styled.div`
 const helpIconStylesOverride = css({
 	'& svg': {
 		marginBottom: 'space.2',
+	},
+});
+
+const languageCurrencySelectorStylesOverride = css({
+	_focus: {
+		backgroundColor: 'core.grey.100',
 	},
 });
 
@@ -1088,14 +1085,22 @@ class HeaderElements extends React.Component<
 										showLanguageDropdown ? 'selected' : ''
 									}`}
 								>
-									<button
-										className='elementText'
+									<Button
+										as='button'
+										btnType='transparent'
+										iconPosition='leading'
 										onClick={() =>
 											this.setShowLanguageDropdown()
 										}
-									>
-										{languageText} / {currency}
-									</button>
+										primaryText={`${languageText} / ${currency}`}
+										size='small'
+										state='default'
+										variant='primary'
+										width='fit-content'
+										className={
+											languageCurrencySelectorStylesOverride
+										}
+									/>
 
 									<DropdownContainer
 										className={`currency-language-selector ${

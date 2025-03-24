@@ -149,7 +149,7 @@ export const DesktopCarouselContainer = styled.div<{
 		.review-image-container {
 			width: 11.25rem;
 			height: 15rem;
-			margin-right: 1.5rem;
+			margin-right: 1.125rem;
 			border-radius: 0.375rem;
 			cursor: ${({ $disableImageClick }) =>
 				$disableImageClick ? 'default' : 'pointer'};

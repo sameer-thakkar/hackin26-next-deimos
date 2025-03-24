@@ -75,7 +75,15 @@ export const SavedTag = styled.div`
 	background-color: ${colors.GREEN_3};
 	text-transform: none;
 	text-align: center;
+`;
+
+export const SavedTagContainer = styled.div`
+	height: 20px;
+	margin: auto 0;
 	grid-area: saved;
+	display: flex;
+	align-items: center;
+	justify-content: center;
 `;
 
 const StyledUnavailableTag = styled.div`
@@ -178,7 +186,9 @@ const PriceBlock = ({
 						}
 					/>
 				) : (
-					<SavedTag>{savingsString}</SavedTag>
+					<SavedTagContainer>
+						<SavedTag>{savingsString}</SavedTag>
+					</SavedTagContainer>
 				)}
 			</Conditional>
 		</>

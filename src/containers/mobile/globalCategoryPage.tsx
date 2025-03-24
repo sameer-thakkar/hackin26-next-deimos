@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef,useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -326,6 +326,7 @@ const GlobalCategoryPageElements = ({
 	citiesMap,
 	...props
 }: TGlobalCategoryPageProps) => {
+	const productCardGridRef = useRef(null);
 	const [filters, setFilters] = useState(getFilters(location) || {});
 	const [isFilterModalOpen, toggleFilterModal] = useState(
 		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
@@ -336,12 +337,29 @@ const GlobalCategoryPageElements = ({
 	const [pageSortingParams, setPageSortingParams] = useState(
 		props.pageSortingParams,
 	);
+	const [isFloatingButtonVisible, setFloatingButtonVisible] = useState(true);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
 	const country = useSelector(state => getCountryFromCurrentCity(state));
 	const { code: countryCode } = country || {};
 
 	useEffect(() => {
 		sendPageViewEvent();
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				setFloatingButtonVisible(entry.isIntersecting);
+			},
+			{ threshold: 0 },
+		);
+
+		if (productCardGridRef.current) {
+			observer.observe(productCardGridRef.current);
+		}
+
+		return () => {
+			if (productCardGridRef.current) {
+				observer.unobserve(productCardGridRef.current);
+			}
+		};
 	}, []);
 
 	const inferredPageNo = useMemo(() => {
@@ -642,7 +660,7 @@ const GlobalCategoryPageElements = ({
 					</Conditional>
 				</ResultsDataAndCityName>
 
-				<div className='feed-container'>
+				<div className='feed-container' ref={productCardGridRef}>
 					{!doesCategoryHaveProducts && !isLoading ? (
 						<ProductsNotFoundContainer>
 							<NotfoundSvg />
@@ -754,7 +772,7 @@ const GlobalCategoryPageElements = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={totalItems > 1}>
+				<Conditional if={totalItems > 1 && isFloatingButtonVisible}>
 					<FloatingButton clickCallback={onFilterFabClick} />
 				</Conditional>
 				<Conditional if={isFilterModalOpen}>
