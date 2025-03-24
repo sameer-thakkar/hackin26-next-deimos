@@ -1095,7 +1095,12 @@ class HeaderElements extends React.Component<
 										primaryText={`${languageText} / ${currency}`}
 										size='small'
 										state='default'
-										variant='primary'
+										variant={
+											isTransparentHeader ||
+											isDarkPurpleBg
+												? 'tertiary'
+												: 'primary'
+										}
 										width='fit-content'
 										className={
 											languageCurrencySelectorStylesOverride
