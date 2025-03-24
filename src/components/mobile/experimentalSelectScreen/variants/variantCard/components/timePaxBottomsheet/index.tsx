@@ -11,7 +11,7 @@ import dynamic from 'next/dynamic';
 import TimeList from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
-import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet.tsx';
+import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet';
 
 import { BottomsheetBack } from 'Assets/svg/bottomsheetBack';
 

@@ -214,6 +214,8 @@ export const ANALYTICS_PROPERTIES = {
 		'Experience card in Vertical Collection Card',
 	SELECTED_PAYMENT_TIME: 'Selected Payment Time',
 	REFERRER_COLLECTION_ID: 'Referrer Collection ID',
+	QR_CODE_SHOWN: 'QR Code Shown',
+	DOWNLOAD_CTA_SHOWN: 'Download CTA Shown',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -443,6 +445,8 @@ export const ANALYTICS_EVENTS = {
 	SEE_MORE_COLLECTIONS_CTA_VIEWED: 'See More Collections CTA Viewed',
 	COLLECTION_EXPERIENCE_LIST_SCROLLED: 'Collection Experience List Scrolled',
 	EXPERIENCE_LIST_EXPANDED: 'Experience List Expanded',
+	DROPS_BANNER_SHOWN: 'Drops Banner Shown',
+	DROPS_BANNER_CTA_CLICKED: 'Drops Banner CTA Clicked',
 };
 
 export const SELECT_PAGE = {

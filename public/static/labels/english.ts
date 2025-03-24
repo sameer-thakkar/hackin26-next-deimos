@@ -2438,4 +2438,29 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Lock in your spot, pay nothing today, and cancel for free anytime before the experience starts',
 		BEFORE_THE_EXPERIENCE: 'Anytime before the experience starts',
 	},
+	DROPS: {
+		DISCOUNT_TAG: 'Up to 80% off with',
+		TITLE: 'Epic experiences at just AED 49',
+		SUBTITLE:
+			'Participate and win steal deals for Dubai Dolphinarium, Miracle Garden, Yacht Cruises, and much more.',
+		CTA_BUTTON: 'Tell me more',
+		CTA_BUTTON_MOBILE: 'Download the Headout app',
+		DOWNLOAD_APP_NUDGE: {
+			TITLE: 'HOW TO PARTICIPATE AND WIN A DROP',
+			STEP_1: 'Download the Headout app',
+			STEP_2: 'Join daily at',
+			STEP_2_HIGHLIGHT: '5pm,',
+			STEP_2_PART_1: 'win your experience',
+			STEP_3: 'Book now, travel anytime',
+			QR_SCAN_TEXT: 'Scan QR to download',
+		},
+		EXIT_INTENT: {
+			TITLE: 'Walk away now, pay more later. Grab AED 49 deals on the app',
+			DESCRIPTION:
+				'Participate and win steal deals for Dubai Dolphinarium, Miracle Garden, Yacht Cruises, and much more.',
+			CTA_TEXT: 'Explore Deals',
+			DOWNLOAD_APP: 'Download the Headout app',
+			NOT_NOW: 'Not now',
+		},
+	},
 };

@@ -194,9 +194,9 @@ export const getCategoriesAndSubCategoriesInfo = (
 		categoriesAndSubCategoriesInfo.push({
 			name:
 				cityCode === GLOBAL_CITY_CODE
-					? strings.TOP_ATTRACTION.GLOBAL
-					: strings.formatString(
-							strings.TOP_ATTRACTION.CITY,
+					? strings?.TOP_ATTRACTION.GLOBAL
+					: strings?.formatString(
+							strings?.TOP_ATTRACTION.CITY,
 							state?.city?.citiesMap?.[cityCode]?.displayName,
 					  ),
 			id: ALL_COLLECTIONS,

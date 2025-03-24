@@ -91,7 +91,7 @@ const PersonaAffinityEntryBox = ({
 	} = useSelector(state => {
 		const isDesktop = getDeviceType(state) === DEVICE_TYPE.DESKTOP;
 		const currentCity = getCurrentCityCode(state);
-		const cityName = getCurrentCity(state).displayName;
+		const cityName = getCurrentCity(state)?.displayName;
 		const personas = getPersonas(state, currentCity);
 		const lang = (getCurrentLanguageCode(state) as string).toUpperCase();
 		return { isDesktop, personas, lang, cityName };

@@ -11,7 +11,7 @@ export const globalStyles = defineGlobalStyles({
 		boxSizing: 'border-box',
 	},
 	'body, html': {
-		background: '#fff',
+		backgroundColor: '#fff',
 		color: '#444',
 		fontFamily:
 			'halyard-text, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto,\n      Helvetica, Arial, sans-serif',

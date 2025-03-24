@@ -1300,3 +1300,7 @@ export const getCountryFromCurrentCity = (state: any) => {
 	const currentCity = getCurrentCity(state);
 	return currentCity?.country;
 };
+
+export const getCloudFrontCountryCode = (state: any) => {
+	return state?.device?.cloudFrontCountry;
+};

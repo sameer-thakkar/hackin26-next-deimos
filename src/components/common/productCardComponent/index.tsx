@@ -120,6 +120,7 @@ const ProductCardComponent = ({
 	transformProductCard,
 	showBooster = true,
 	showDescriptors = true,
+	customHandleClick,
 }: Props) => {
 	const router = useRouter();
 	const isOnScreen = useOnScreen({
@@ -251,7 +252,7 @@ const ProductCardComponent = ({
 						? currentCityCode
 						: null,
 			});
-
+		customHandleClick?.();
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
 	};
 

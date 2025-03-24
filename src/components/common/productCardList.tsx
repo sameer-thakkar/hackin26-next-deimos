@@ -44,6 +44,7 @@ type OwnProps = {
 	parentIdentifier: string;
 	arrowIconTopPosition?: string;
 	sectionDataPayload?: Record<string, any>;
+	customHandleClick?: () => void;
 };
 
 const ProductCardList = ({
@@ -56,6 +57,7 @@ const ProductCardList = ({
 	parentIdentifier = 'product-card-list',
 	arrowIconTopPosition = '50%',
 	sectionDataPayload = {},
+	customHandleClick,
 }: OwnProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const cardClassName = productIds.length
@@ -81,6 +83,7 @@ const ProductCardList = ({
 					cardIndex={index}
 					parentIdentifier={parentIdentifier}
 					sectionDataPayload={sectionDataPayload}
+					customHandleClick={customHandleClick}
 				/>
 			</LazyComponent>
 		);

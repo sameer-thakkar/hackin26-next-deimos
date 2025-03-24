@@ -73,7 +73,7 @@ export const mapStateToProps = (state: any, ownProps: any) => ({
 	headoutPicksProductIds: getProductIdListFromTag(
 		state,
 		GLOBAL_HEADOUT_PICKS_TAG,
-	).slice(0, HEADOUT_PICKS_EXPERIENCES),
+	)?.slice(0, HEADOUT_PICKS_EXPERIENCES),
 	paramLang: ownProps.params && ownProps.params.lang,
 	countryCode: getCurrentCountryCode(state),
 	languageCode: getCurrentLanguageCode(state),

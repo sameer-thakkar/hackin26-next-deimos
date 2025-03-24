@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -9,6 +9,12 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
+import { DropsBanner } from 'Components/common/AppDrops';
+import { DropsExitIntent } from 'Components/common/AppDrops/components/DropsExitIntent';
+import {
+	checkDropsBannerEligibility,
+	storeUserShownIntent,
+} from 'Components/common/AppDrops/utils';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -29,6 +35,7 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -42,6 +49,7 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
+	getSandboxID,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import {
@@ -65,6 +73,7 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
@@ -185,7 +194,10 @@ const CitiesPageElements = ({
 }: any) => {
 	const recommendedProductsCarouselRef = useRef<TSwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
-	const language = useSelector(state => getCurrentLanguageCode(state));
+	const { language, hsid } = useSelector((state: any) => ({
+		language: getCurrentLanguageCode(state),
+		hsid: getSandboxID(state),
+	}));
 
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies, lang: language });
@@ -248,6 +260,10 @@ const CitiesPageElements = ({
 		});
 	};
 
+	const handleProductCardClick = () => {
+		storeUserShownIntent();
+	};
+
 	const trackCategoryTabClick = ({
 		sectionTabInfo,
 		index,
@@ -261,7 +277,18 @@ const CitiesPageElements = ({
 			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: title,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 		});
+		storeUserShownIntent();
 	};
+
+	const isEligibleForDropsBanner = useMemo(
+		() =>
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.DROPS_BANNER_EXPERIMENT,
+				hsid,
+				true,
+			) === VARIANTS.TREATMENT && checkDropsBannerEligibility(cityCode),
+		[hsid, cityCode],
+	);
 
 	return (
 		<CityPageContainer className='feed-wrapper'>
@@ -342,9 +369,13 @@ const CitiesPageElements = ({
 								parentIdentifier={createSanitisedIdentifer(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								)}
+								customHandleClick={handleProductCardClick}
 							/>
 						</div>
 					) : null}
+					<Conditional if={isEligibleForDropsBanner}>
+						<DropsBanner />
+					</Conditional>
 					<LazyComponent>
 						<TopAttractionSection
 							lang={lang}
@@ -455,6 +486,9 @@ const CitiesPageElements = ({
 					<DownloadAppSection isMid={true} />
 				</LazyComponent>
 			</div>
+			<Conditional if={isEligibleForDropsBanner}>
+				<DropsExitIntent cityCode={cityCode} />
+			</Conditional>
 		</CityPageContainer>
 	);
 };

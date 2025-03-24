@@ -105,7 +105,7 @@ import { fetchUserDetails } from 'Thunks/user';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { changeCity, trimCities } from 'Actions/city';
 import { changeCurrency } from 'Actions/currency';
-import { setUserAgent } from 'Actions/device';
+import { setCloudFrontCountry, setUserAgent } from 'Actions/device';
 import { changeLanguage } from 'Actions/language';
 import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
@@ -1141,6 +1141,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 			if (cookieCountry !== countryCode) {
 				setCookie(ctx, COOKIE.COUNTRY_CODE, countryCode);
 			}
+			// Store CloudFront country code in Redux
+			store.dispatch(setCloudFrontCountry(countryCode));
 		}
 
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly

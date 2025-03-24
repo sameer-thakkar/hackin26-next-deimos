@@ -21,6 +21,13 @@ export const deviceStore = (state = {}, action: any) => {
 				channel,
 			};
 		}
+		case deviceActions.SET_CLOUDFRONT_COUNTRY: {
+			const { cloudFrontCountry } = action;
+			return {
+				...state,
+				cloudFrontCountry,
+			};
+		}
 		default:
 			return state;
 	}
