@@ -133,8 +133,7 @@ export const SubCategoriesContainer = styled.div<{
 		margin-top: ${({ $isExperiencePage }) =>
 			$isExperiencePage ? '1.5' : '1'}rem;
 		width: 100%;
-		padding: 0
-			${({ $isExperiencePage }) => ($isExperiencePage ? '0' : '1.5')}rem;
+		padding: 0;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem 1.25rem;
 	}
@@ -218,7 +217,6 @@ export const Tab = styled.li<{
 			$isFirst
 				? css`
 						padding-left: 0;
-						margin-left: 1.5rem;
 				  `
 				: null}
 		${({ $isLast }) =>
@@ -282,9 +280,6 @@ export const catTextStyles = pixieCss({
 		textOverflow: 'ellipsis',
 		maxWidth: 128,
 		display: 'block',
-		paddingBottom: 'space.6',
-	},
-	'& svg': {
 		paddingBottom: 'space.2',
 	},
 });

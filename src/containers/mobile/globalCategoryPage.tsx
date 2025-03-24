@@ -6,6 +6,7 @@ import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
@@ -736,13 +737,15 @@ const GlobalCategoryPageElements = ({
 					</LazyComponent>
 				</Conditional>
 				<LazyComponent>
-					<ThingsToDoSection
-						cityDisplayName={cityDisplayName}
-						cityCode={cityCode}
-						lang={lang}
-						categoryId={Number(categoryId)}
-						isMobile
-					/>
+					<Box paddingLeft={'space.24'}>
+						<ThingsToDoSection
+							cityDisplayName={cityDisplayName}
+							cityCode={cityCode}
+							lang={lang}
+							categoryId={Number(categoryId)}
+							isMobile
+						/>
+					</Box>
 				</LazyComponent>
 
 				<Conditional if={slices}>

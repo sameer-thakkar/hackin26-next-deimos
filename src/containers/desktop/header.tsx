@@ -558,9 +558,15 @@ const helpIconStylesOverride = css({
 	},
 });
 
-const languageCurrencySelectorStylesOverride = css({
+const languageCurrencySelectorLightStylesOverride = css({
 	_focus: {
 		backgroundColor: 'core.grey.100',
+	},
+});
+
+const languageCurrencySelectorDarkStylesOverride = css({
+	_focus: {
+		backgroundColor: 'core.black.a10',
 	},
 });
 
@@ -1103,7 +1109,10 @@ class HeaderElements extends React.Component<
 										}
 										width='fit-content'
 										className={
-											languageCurrencySelectorStylesOverride
+											isTransparentHeader ||
+											isDarkPurpleBg
+												? languageCurrencySelectorDarkStylesOverride
+												: languageCurrencySelectorLightStylesOverride
 										}
 									/>
 

@@ -97,6 +97,7 @@ import {
 	LANDMARK_MAP_MARKER_URL,
 	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
+	RAMADAN_CONFIG,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -1285,9 +1286,7 @@ class ProductPageElements extends ProductPageBase {
 		const excludeHolidayTheming = shouldExcludeHolidayTheming(
 			primaryCollectionId,
 			country,
-			[],
-			'2025-03-01',
-			'2025-04-01',
+			...RAMADAN_CONFIG,
 		);
 
 		return (

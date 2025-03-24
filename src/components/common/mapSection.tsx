@@ -45,9 +45,6 @@ const MapSectionWrapper = styled.div`
 
 const mobileMapStyles = css({
 	textAlign: 'start',
-	'& > div': {
-		alignItems: 'start',
-	},
 });
 
 type MapSectionProps = {

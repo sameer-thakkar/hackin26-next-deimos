@@ -38,7 +38,7 @@ export const ThingsToDoSectionWrapper = styled.div<{
 
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-			margin: 0 1.5rem;
+			margin: 0;
 		}
 
 		${({ $showStarredCategories }) =>
