@@ -261,19 +261,13 @@ export const LocalizeText = styled.div<TExpandedProp>`
 	}
 `;
 
-export const StyledLink = styled.a`
-	&.block {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+export const StyledLinkWrapper = styled.div`
+	a {
 		color: ${colors.GREY_DS.G3};
-		text-decoration: underline;
-		padding-top: 0.5rem;
-		border-top: 1px solid ${colors.GREY_DS.G6};
-		margin-top: 0.5rem;
-		display: -webkit-box;
-		-webkit-line-clamp: 2;
-		-webkit-box-orient: vertical;
-		overflow: hidden;
 	}
+	padding-top: 0.5rem;
+	border-top: 1px solid ${colors.GREY_DS.G6};
+	margin-top: 0.5rem;
 `;
 
 export const ReviewHeader = styled.div<

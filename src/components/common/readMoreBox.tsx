@@ -17,6 +17,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import LinkCTA from './linkCTA';
+
 const MoreInclusionsSection = styled.div`
 	display: flex;
 	align-items: center;
@@ -133,7 +135,13 @@ const ReadMoreBox = ({
 						</MoreInclusionsSection>
 					) : (
 						<span className={'expanded-read-more-text-content'}>
-							{strings.PPRM_READ_MORE}
+							<LinkCTA
+								as='button'
+								text={strings.PPRM_READ_MORE}
+								underline={false}
+								size='regular'
+								onClick={handleClick}
+							/>
 						</span>
 					)}
 				</div>

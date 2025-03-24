@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { Button } from '@headout/eevee';
 
+import LinkCTA from 'Components/common/linkCTA';
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
 import SeatmapSeatsContainer from 'Components/common/seatmapSelectPage/seatsContainer';
 import type { seatmapSeatSelectionPanelProps } from 'Components/desktop/seatmapSeatSelectionPanel/interface';
@@ -63,8 +64,16 @@ const SeatmapSeatSelectionPanel = ({
 					<div className='tour-name'>{name}</div>
 					<DateTimeDetails id={tgid} />
 				</div>
-				<div className='edit-cta' onClick={onEdit}>
-					{strings.LTT.EDIT}
+				<div className='edit-cta'>
+					<LinkCTA
+						linkType='oceanblue'
+						as='button'
+						text={strings.LTT.EDIT}
+						underline={false}
+						size='regular'
+						heavy
+						onClick={onEdit}
+					/>
 				</div>
 			</TourHeader>
 			<SeatmapSeatsContainer

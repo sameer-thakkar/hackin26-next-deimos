@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
+import LinkCTA from 'Components/common/linkCTA';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import Rating from 'Components/common/rating';
@@ -53,7 +54,7 @@ import {
 	ReviewHeaderCompact,
 	ReviewInfo,
 	ReviewWrapper,
-	StyledLink,
+	StyledLinkWrapper,
 } from './style';
 
 export default function ReviewElement({
@@ -199,6 +200,7 @@ export default function ReviewElement({
 		currentPage === PAGE_TYPE.EXPERIENCE ||
 		currentPage === PAGE_TYPE.REVIEW;
 
+	const isMobile = !PlatformUtils.isDesktop();
 	return (
 		<>
 			<ReviewStoryWrapper
@@ -342,13 +344,20 @@ export default function ReviewElement({
 						</ReviewContent>
 
 						<Conditional if={showMoreBtn && !isExpanded}>
-							<ReadMoreBtn
-								className='read-more'
-								onClick={toggleContent}
-							>
-								{readMore
-									? `${strings.READ_MORE} +`
-									: `${strings.SEE_LESS} -`}
+							<ReadMoreBtn>
+								<LinkCTA
+									as='button'
+									heavy
+									size={isMobile ? 'regular' : 'large'}
+									text={
+										readMore
+											? `${strings.READ_MORE} +`
+											: `${strings.SEE_LESS} -`
+									}
+									onClick={toggleContent}
+									underline={false}
+									className='read-more'
+								/>
 							</ReadMoreBtn>
 						</Conditional>
 						<Conditional if={useTranslatedContent}>
@@ -399,19 +408,22 @@ export default function ReviewElement({
 					</RenderOneOf>
 				</Conditional>
 				<Conditional if={isExpanded && tourGroup}>
-					<StyledLink
-						href={tourGroup?.url}
-						className='block'
-						onClick={() => {
-							trackEvent({
-								eventName: 'Collection Page CTA Clicked',
-								[ANALYTICS_PROPERTIES.CTA_TYPE]:
-									'View Experience',
-							});
-						}}
-					>
-						{tourGroup?.urlText}
-					</StyledLink>
+					<StyledLinkWrapper>
+						<LinkCTA
+							as='anchor'
+							href={tourGroup?.url ?? ''}
+							className='block'
+							text={tourGroup?.urlText ?? ''}
+							size='small'
+							onClick={() => {
+								trackEvent({
+									eventName: 'Collection Page CTA Clicked',
+									[ANALYTICS_PROPERTIES.CTA_TYPE]:
+										'View Experience',
+								});
+							}}
+						/>
+					</StyledLinkWrapper>
 				</Conditional>
 			</ReviewWrapper>
 		</>

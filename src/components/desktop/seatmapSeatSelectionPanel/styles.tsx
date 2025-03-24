@@ -92,11 +92,6 @@ export const TourHeader = styled.div<{ $isOverflowing?: boolean | null }>`
 	}
 	.edit-cta {
 		margin-left: auto;
-		font-family: ${fonts.HALYARD.TEXT};
-		font-weight: 500;
-		font-size: 0.875rem;
-		color: ${COLORS.TEXT.BEACH};
-		cursor: pointer;
 	}
 `;
 

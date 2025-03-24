@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 import SeatmapSeatDetails from 'Components/common/seatmapSelectPage/seatDetails';
 import SeatmapErrorMessage from 'Components/common/seatmapSelectPage/seatErrorMessage';
 import type { seatmapSeatsContainerProps } from 'Components/common/seatmapSelectPage/seatsContainer/interface';
@@ -172,8 +173,16 @@ const SeatmapSeatsContainer = ({
 						selectedSeats?.length,
 					)}
 				</div>
-				<div className='clear-all' onClick={onClearSeats}>
-					{strings.LTT.CLEAR_ALL}
+				<div className='clear-all'>
+					<LinkCTA
+						linkType='destructive'
+						as='button'
+						text={strings.LTT.CLEAR_ALL}
+						underline={false}
+						size='regular'
+						heavy
+						onClick={onClearSeats}
+					/>
 				</div>
 			</SelectedSeatsHeading>
 			<SeatsWrapper>

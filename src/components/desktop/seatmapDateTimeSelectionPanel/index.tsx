@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 
 import Image from '@headout/aer/src/atoms/Image';
@@ -10,6 +9,7 @@ import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleTourDate from 'Containers/common/singleDate';
 
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { Reviews } from 'Components/common/productCardComponent/styles';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
@@ -182,19 +182,18 @@ const SeatMapSelectionPanel = ({
 					alt={`${name} poster`}
 				/>
 				<TourDescriptorContent>
-					<Link href={url}>
-						<div
-							className='experience-name'
-							onClick={() => {
-								trackEvent({
-									eventName:
-										ANALYTICS_EVENTS.REDIRECT_CLICKED,
-								});
-							}}
-						>
-							{name}
-						</div>
-					</Link>
+					<LinkCTA
+						href={url as string}
+						heavy
+						as='anchor'
+						text={name}
+						size='regular'
+						onClick={() => {
+							trackEvent({
+								eventName: ANALYTICS_EVENTS.REDIRECT_CLICKED,
+							});
+						}}
+					/>
 					<div className='rating-container'>
 						<div className='product-rating'>
 							<Conditional if={showRatings}>

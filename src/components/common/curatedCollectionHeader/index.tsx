@@ -10,6 +10,7 @@ import ButtonCard from 'Components/common/curatedCollectionHeader/components/but
 import { curatedCollectionHeaderRecipe } from 'Components/common/curatedCollectionHeader/styles';
 import type { TCuratedCollectionHeaderProps } from 'Components/common/curatedCollectionHeader/types';
 import Image from 'Components/common/image';
+import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 import Video from 'Components/common/video';
 
@@ -36,8 +37,6 @@ import {
 	PAGE_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import LinkCTA from '../linkCTA';
 
 const TOP_RANKING_COUNT = 10;
 const DYNAMIC_HEADER_TEXT_LENGTH = 24;

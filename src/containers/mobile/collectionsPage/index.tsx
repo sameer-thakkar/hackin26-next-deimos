@@ -460,7 +460,6 @@ const HeadingSection = styled.div`
 
 	.expanded-read-more-text-content {
 		color: ${colors.GREY_DS.G2};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 	}
 
 	.operating-hour-tag-wrapper {

@@ -37,6 +37,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import Conditional from './conditional';
+import LinkCTA from './linkCTA';
 
 const StyledCard = styled.div`
 	display: flex;
@@ -141,25 +142,8 @@ const CollectionHeader = styled.h3<{ topAttrVariant: boolean }>`
 	}
 `;
 
-const CollectionsLink = styled.span`
-	cursor: pointer;
+const CollectionsLink = styled.div`
 	margin-top: 1rem;
-	display: flex;
-	align-items: center;
-	color: ${colors.CANDY_PINK};
-
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_SMALL)}
-	svg {
-		width: 0.75rem;
-		height: 0.75rem;
-		margin-left: 0.25rem;
-	}
-
-	&:hover {
-		span {
-			text-decoration: underline;
-		}
-	}
 `;
 const CollectionPriceLink = styled.span`
 	cursor: pointer;
@@ -348,11 +332,21 @@ const MustDoThingsCollectionCard = ({
 				<LSpan className='collection-subtext'>{subtext}</LSpan>
 				<Conditional if={!topAttrVariant}>
 					<CollectionsLink>
-						<LSpan>{strings.SEE_TICKETS}</LSpan>
-						<ChevronRightCitiesPage
-							strokeColor={colors.CANDY_PINK}
-							height={12}
-							width={12}
+						<LinkCTA
+							linkType='candy'
+							as='link'
+							href={collectionUrlHref}
+							text={strings.SEE_TICKETS}
+							heavy
+							underline={false}
+							size='regular'
+							trailingIcon={
+								<ChevronRightCitiesPage
+									strokeColor={colors.CANDY_PINK}
+									height={12}
+									width={12}
+								/>
+							}
 						/>
 					</CollectionsLink>
 				</Conditional>

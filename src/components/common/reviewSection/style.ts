@@ -12,7 +12,7 @@ import {
 	ReviewContent,
 	ReviewerCountryName,
 	ReviewWrapper,
-	StyledLink,
+	StyledLinkWrapper,
 } from '../reviewElement/style';
 
 export const Container = styled.div`
@@ -85,13 +85,13 @@ const darkVariantStyles = css`
 			color: #ffffffcc;
 		}
 
-		${StyledLink} {
-			border-color: ${token('colors.core.primary.white') + '33'};
-			color: ${token('colors.core.primary.white')};
-			&.block {
-				padding-top: 1rem;
-				margin-top: 1rem;
+		${StyledLinkWrapper} {
+			a {
+				color: ${token('colors.core.primary.white')};
 			}
+			border-color: ${token('colors.core.primary.white') + '33'};
+			padding-top: 1rem;
+			margin-top: 1rem;
 		}
 	}
 `;

@@ -33,11 +33,6 @@ export const SelectedSeatsHeading = styled.div`
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 		color: ${COLORS.GRAY.G2}
 	}
-	.clear-all {
-		cursor: pointer;
-		color: ${COLORS.TEXT.WARNING_RED_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
-	}
 	@media (max-width: 768px) {
 		padding: 1.25rem 0 0;
 	}
