@@ -31,7 +31,10 @@ export const useSupplyPartnersLegalInfo = ({
 	vendorIds: string[];
 	shouldFetchPartnerDetails?: boolean;
 }) => {
-	const vendorIdsAsString = vendorIds.join(',');
+	const filteredVendorIds = vendorIds.filter(
+		id => id && (typeof id === 'string' ? id.trim() !== '' : true),
+	);
+	const vendorIdsAsString = filteredVendorIds.join(',');
 	const { hostName } = useSelector(state => ({
 		hostName: getApiCDNBaseUrl({ state }),
 	}));
