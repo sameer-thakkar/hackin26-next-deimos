@@ -334,14 +334,11 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 	onPaxSelectionClose = () => {
 		const {
 			id,
-			params: { lang, couponCode },
-			selectedDate,
 			booking: { instantCheckout },
 			product,
 			mbName,
-			isOpenDated,
-			booking,
 		} = this.props;
+
 		if (instantCheckout) {
 			Router.back();
 		}
@@ -353,17 +350,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 
-		const stage = isOpenDated
-			? BOOKING_FLOW_STAGE.CHECKOUT
-			: BOOKING_FLOW_STAGE.SELECT;
-		bookingFlowReplace({
-			id,
-			lang,
-			stage,
-			date: selectedDate,
-			couponCode,
-			shallow: booking?.isSelectPageExperimentalFlow,
-		});
+		Router.back();
 	};
 
 	sendAnalyticsEvent = () => {

@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import { withRouter } from 'next/router';
+import Router, { withRouter } from 'next/router';
 import cookie from 'nookies';
 
 import Conditional from 'Components/common/conditional';
@@ -102,9 +102,6 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 	onTimeListClose = () => {
 		const {
 			id,
-			params: { lang, couponCode },
-			selectedDate,
-			booking,
 			product,
 			// @ts-expect-error TS(2339): Property 'mbName' does not exist on type 'Readonly... Remove this comment to see the full error message
 			mbName,
@@ -117,16 +114,7 @@ class SelectTimeScreen extends React.PureComponent<SelectTimeScreenProps> {
 			[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
 		});
 
-		const stage = BOOKING_FLOW_STAGE.SELECT;
-
-		bookingFlowReplace({
-			id,
-			lang,
-			stage,
-			date: selectedDate,
-			couponCode,
-			shallow: booking?.isSelectPageExperimentalFlow,
-		});
+		Router.back();
 	};
 
 	render() {
