@@ -2,7 +2,6 @@
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Link from 'next/link';
 import Router from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
@@ -17,6 +16,7 @@ import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 import Loader from 'Components/common/loader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import HoverLink from 'Components/desktop/hoverLink';
@@ -30,7 +30,6 @@ import { showCategories } from 'Utils/categoryUtils';
 import {
 	getCollectionLimit,
 	getCollectionUrlAsPath,
-	getCollectionUrlHref,
 	getTopCollectionCardInfoByCityCode,
 } from 'Utils/collectionsUtils';
 import { isServer } from 'Utils/envUtils';
@@ -358,13 +357,19 @@ const HeaderWrapperStyled = styled.header<{
 			}
 		}
 
+		a.header-element-wrapper {
+			color: ${colors.GREY['66']};
+			&:hover {
+				color: ${colors.PURPS};
+			}
+		}
+
 		.header-element-wrapper {
 			position: relative;
 			font-size: 10px;
 			margin-right: 1.875rem;
 			cursor: pointer !important;
 			padding: 0.75rem 0;
-
 			&:hover {
 				span.header-element-text {
 					color: ${colors.PURPS} !important;
@@ -381,10 +386,6 @@ const HeaderWrapperStyled = styled.header<{
 				align-items: center;
 				justify-content: center;
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-
-				&:hover {
-					color: ${colors.PURPS};
-				}
 
 				&:hover {
 					color: ${colors.PURPS};
@@ -810,25 +811,16 @@ class HeaderElements extends React.Component<
 							? currentCityCode
 							: '',
 				});
-				const collectionUrlHref = getCollectionUrlHref({
-					id,
-					lang,
-					city: currentCityCode !== cityCode ? currentCityCode : '',
-				});
 				return (
-					<Link
-						href={collectionUrlHref}
-						as={collectionUrlAsPath}
-						passHref
+					<LinkCTA
+						href={collectionUrlAsPath}
+						as='anchor'
 						key={id}
+						underline={false}
+						size='medium'
 						className={'header-element-wrapper'}
-					>
-						<div className='header-element'>
-							<StyledSpan className={'header-element-text'}>
-								{displayName}
-							</StyledSpan>
-						</div>
-					</Link>
+						text={displayName}
+					/>
 				);
 			})
 		);
@@ -841,26 +833,20 @@ class HeaderElements extends React.Component<
 		if (!showCategories({ host })) return null;
 
 		const bestSellers = (
-			<div
+			<LinkCTA
+				as='button'
 				onClick={() => {
 					Router.push(productClickUrl);
 				}}
 				key='best-sellers'
-			>
-				<div
-					className={`header-element-wrapper ${
-						currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
-					}`}
-				>
-					<div className='header-element'>
-						<StyledSpan className='header-element-text'>
-							{strings.HD_BEST_SELLERS}
-						</StyledSpan>
-					</div>
-				</div>
-			</div>
+				underline={false}
+				size='medium'
+				className={`header-element-wrapper ${
+					currentPage === PAGE_TYPE.COLLECTION ? 'selected' : ''
+				}`}
+				text={strings.HD_BEST_SELLERS}
+			/>
 		);
-
 		const topThreeCollections = this.getTopCollectionsLink();
 
 		return [

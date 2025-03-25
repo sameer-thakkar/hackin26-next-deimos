@@ -14,6 +14,7 @@ import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
+import LinkCTA from 'Components/common/linkCTA';
 import { InlineLoader } from 'Components/common/pageLoader/styles';
 
 import { trackEvent } from 'Utils/analytics';
@@ -46,7 +47,6 @@ import Close from 'Static/svg/desktop/close.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import LinkCTA from '../common/linkCTA';
 import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
@@ -112,13 +112,15 @@ const PromoCodeContent = styled.div`
 	}
 `;
 
-const PromoCodeText = styled.button`
+const PromoCodeText = styled.div`
 	&& .error-msg {
 		text-decoration: none;
 	}
 	.error-msg span {
-		text-decoration: underline;
 		font-size: 15px;
+	}
+	.error-msg button {
+		display: inline;
 	}
 	svg {
 		display: none;
@@ -458,13 +460,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 
 	showPromoCodeSignInError = () => (
 		<Container tailwind='mt-4 mb-1' align='center'>
-			<PromoCodeText
-				onClick={this.handleSignInButtonClick}
-				style={{
-					cursor: 'pointer',
-					display: 'flex',
-				}}
-			>
+			<PromoCodeText>
 				<ContainerItem tailwind='promo-label'>
 					<Text
 						typeSetLabel={TYPE_LABELS.UI_LABEL_LARGE_HEAVY}
@@ -473,7 +469,14 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 					>
 						{strings.formatString(
 							strings.SIGN_IN_TO_APPLY.message,
-							<span>{strings.SIGN_IN_TO_APPLY.sign_in}</span>,
+							<LinkCTA
+								as='button'
+								onClick={this.handleSignInButtonClick}
+								text={strings.SIGN_IN_TO_APPLY.sign_in}
+								linkType='positive'
+								size='large'
+								heavy={true}
+							/>,
 						)}
 					</Text>
 				</ContainerItem>

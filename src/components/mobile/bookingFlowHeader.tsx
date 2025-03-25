@@ -1,11 +1,11 @@
 import React from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import DateTimeDetails from 'Components/common/seatmapSelectPage/dateTimeDetails';
@@ -50,13 +50,9 @@ const HeaderWrapper = styled.div<{
 	.header-chat-button {
 		position: absolute;
 		right: ${({ $isCheckoutExperiment }) =>
-			$isCheckoutExperiment ? '1rem' : '1.5rem'};
-		text-decoration: none;
-		line-height: 0.625rem;
+			$isCheckoutExperiment ? '0.25rem' : '0.75rem'};
 		z-index: 999;
-		height: 1.25rem;
-		width: 1.25rem;
-		top: ${({ $showDateTime }) => $showDateTime && '1rem'};
+		top: ${({ $showDateTime }) => $showDateTime && '0'};
 	}
 `;
 
@@ -146,19 +142,27 @@ const BookingFlowHeader = ({
 			</HeaderContainer>
 
 			<Conditional if={showHelpLink}>
-				<Link
-					prefetch={false}
+				<Button
+					as={'anchor'}
 					href={'/help/'}
-					passHref
-					className='header-chat-button block'
+					size='medium'
+					variant='primary'
 					onClick={() =>
 						trackEvent({
 							eventName: 'Help Navbar Button Clicked',
 						})
 					}
-				>
-					{isTransparent ? <HelpIconLight /> : <HelpIconMobileSvg />}
-				</Link>
+					state={'default'}
+					className='header-chat-button'
+					btnType='transparent'
+					icon={
+						isTransparent ? (
+							<HelpIconLight />
+						) : (
+							<HelpIconMobileSvg />
+						)
+					}
+				/>
 			</Conditional>
 		</HeaderWrapper>
 	);

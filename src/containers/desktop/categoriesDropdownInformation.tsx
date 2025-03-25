@@ -10,6 +10,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
+import LinkCTA from 'Components/common/linkCTA';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { ChevronRight } from 'Assets/svg/productCard';
@@ -138,6 +139,18 @@ const SubCategoriesContainer = styled.div`
 	margin-left: 1.5rem;
 `;
 
+const SubcategoryNameWrapper = styled.div`
+	margin-bottom: 1rem;
+	margin-right: 1.5rem;
+	a {
+		color: ${colors.GREY['66']};
+		width: 17.625rem;
+		&:hover {
+			color: ${colors.PURPS};
+		}
+	}
+`;
+
 const CollectionCardWrapper = styled.div`
 	display: flex;
 	width: 17.625rem;
@@ -219,12 +232,18 @@ const CategoryNamesSection = ({
 const SubCategoryNamesSection = ({ category }) => {
 	const { name, as } = category;
 	return (
-		<CategoryContainer
-			className={'subcategory-section'}
-			onClick={() => Router.push(as)}
-		>
-			<LSpan className={'subCategory-name'}>{name}</LSpan>
-		</CategoryContainer>
+		<SubcategoryNameWrapper>
+			<LinkCTA
+				className={'subcategory-section'}
+				onClick={() => {
+					Router.push(as);
+				}}
+				as='button'
+				text={name}
+				underline={false}
+				size='medium'
+			/>
+		</SubcategoryNameWrapper>
 	);
 };
 
