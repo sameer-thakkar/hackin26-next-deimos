@@ -981,9 +981,9 @@ export const DA = {
 	COLLECTIONS_IN: 'Samlinger i {0}',
 	EXPERIENCES_IN: '{0} oplevelser i {1}',
 	DOWNLOAD_APPS: {
-		TITLE: 'Adgang til hele verden fra din håndflade.',
+		TITLE: 'Hent Headout-appen, spar op til 80%',
 		SUB_HEADING:
-			'Hent Headout-appen, og få billetter på din telefon og adgang til deals, der kun findes i appen. Se, det er en win-win-situation.',
+			'Få eksklusive tilbud, offlineadgang til dine billetter og live bookingopdateringer.',
 	},
 	ALL_CATEGORIES: 'Alle kategorier',
 	COLLECTIONS_PAGE: {

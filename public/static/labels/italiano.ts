@@ -1589,9 +1589,9 @@ export const IT = {
 	TOP_COLLECTIONS: 'Le collezioni più apprezzate',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'Tutto il mondo, una sola app',
+		TITLE: "Scarica l'app di Headout. Risparmia fino all'80%!",
 		SUB_HEADING:
-			"Scarica l'app di Headout: ottieni offerte esclusive e ricevi i biglietti direttamente sullo smartphone. Le migliori esperienze del mondo, in una sola app.",
+			'Offerte esclusive, biglietti offline e tutti gli ultimi aggiornamenti.',
 	},
 	VIEW_ALL: 'Visualizza tutto',
 

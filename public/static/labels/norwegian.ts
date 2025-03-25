@@ -977,9 +977,9 @@ export const NO = {
 	COLLECTIONS_IN: 'Samlinger i {0}',
 	EXPERIENCES_IN: '{0} opplevelser i {1}',
 	DOWNLOAD_APPS: {
-		TITLE: 'Hele verden er et tastetrykk unna.',
+		TITLE: 'Skaff deg Headout-appen, spar opptil 80 %',
 		SUB_HEADING:
-			'Skaff deg Headout-appen for å få billetter på mobilen og tilgang på tilbud i appen. En skikkelig vinn-vinn-situasjon.',
+			'Få eksklusive tilbud, offlinetilgang til billetter og liveoppdateringer for bookinger.',
 	},
 	ALL_CATEGORIES: 'Alle kategorier',
 	COLLECTIONS_PAGE: {

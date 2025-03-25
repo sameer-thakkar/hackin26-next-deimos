@@ -21815,12 +21815,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         <h2
           class="notranslate text_semantic.text.grey.2 cursor_default mt_0.9375rem textStyle_Semantics/Display/Small"
         >
-          World at your tap.
+          Get the Headout app, save up to 80%
         </h2>
         <span
           class="notranslate mt_1rem text_semantic.text.grey.2 w_27rem cursor_default textStyle_Semantics/Para/Large"
         >
-          Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.
+          Enjoy exclusive deals, offline access to your tickets & live booking updates.
         </span>
         <div
           class="d_flex mt_3rem [&_a_img]:h_2.5rem"

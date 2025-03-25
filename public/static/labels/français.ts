@@ -1599,9 +1599,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TOP_COLLECTIONS_IN: 'Meilleures collections à {0}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'Le monde à votre portée',
+		TITLE: "Téléchargez l'app Headout et économisez jusqu'à 80 %",
 		SUB_HEADING:
-			"Téléchargez l'application Headout pour réserver vos billets sur votre téléphone et accéder aux offres exclusives de l'application. Tout le monde y gagne !",
+			'Avec offres exclusives, accès hors ligne à vos billets et mises à jour en temps réel.',
 	},
 
 	ALL_CATEGORIES: 'Toutes les catégories',

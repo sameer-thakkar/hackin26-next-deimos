@@ -981,9 +981,9 @@ export const SV = {
 	COLLECTIONS_IN: 'Samlingar i {0}',
 	EXPERIENCES_IN: '{0} Upplevelser i {1}',
 	DOWNLOAD_APPS: {
-		TITLE: 'Världen vid dina fötter.',
+		TITLE: 'Hämta Headout-appen, spara upp till 80 %',
 		SUB_HEADING:
-			'Skaffa Headouts app för att få biljetterna till din telefon och få tillgång till erbjudanden som endast finns i appen. Snacka om en bra deal!',
+			'Njut av exklusiva erbjudanden, offlineåtkomst och realtidsbokning.',
 	},
 	ALL_CATEGORIES: 'Alla kategorier',
 	COLLECTIONS_PAGE: {

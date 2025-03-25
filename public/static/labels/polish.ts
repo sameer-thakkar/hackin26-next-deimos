@@ -991,9 +991,9 @@ export const PL = {
 	COLLECTIONS_IN: 'Kolekcje w: {0}',
 	EXPERIENCES_IN: 'Aktywności w: {1} ({0})',
 	DOWNLOAD_APPS: {
-		TITLE: 'Świat na wyciągnięcie ręki.',
+		TITLE: 'Pobierz aplikację Headout i zaoszczędź do 80%',
 		SUB_HEADING:
-			'Pobierz aplikację Headout, aby otrzymywać bilety na telefon i uzyskać dostęp do ofert specjalnych. Z nami zawsze zyskujesz!',
+			'Korzystaj z wyjątkowych ofert, dostępu do biletów offline i aktualizacji na temat rezerwacji na żywo.',
 	},
 	ALL_CATEGORIES: 'Wszystkie kategorie',
 	COLLECTIONS_PAGE: {

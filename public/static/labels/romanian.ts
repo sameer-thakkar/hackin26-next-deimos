@@ -990,9 +990,9 @@ export const RO = {
 	COLLECTIONS_IN: 'Colecții în {0}',
 	EXPERIENCES_IN: '{0} Experiențe în {1}',
 	DOWNLOAD_APPS: {
-		TITLE: 'Întreaga lume, la un singur click distanță.',
+		TITLE: 'Economisește 80% cu aplicația',
 		SUB_HEADING:
-			'Vă recomandăm să descărcați aplicația Headout; veți primi biletele pe telefon și pentru a avea acces la oferte exclusive în aplicație. Vorbim despre câștig reciproc.',
+			'Bucură-te de oferte, acces offline la bilete și actualizări în timp real.',
 	},
 	ALL_CATEGORIES: 'Toate categoriile',
 	COLLECTIONS_PAGE: {

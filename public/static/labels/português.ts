@@ -1558,9 +1558,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	TOP_COLLECTIONS_IN: 'Melhores coleções em {0}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'O mundo a um clique de distância.',
+		TITLE: 'Baixe o app da Headout, economize até 80%',
 		SUB_HEADING:
-			'Baixe o aplicativo da Headout e reserve ingressos no seu celular com ofertas especiais para o app. Você só tem vantagens!',
+			'Aproveite ofertas exclusivas, acesso offline aos ingressos e atualizações em tempo real.',
 	},
 
 	ALL_CATEGORIES: 'Todas as categorias',

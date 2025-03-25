@@ -1197,9 +1197,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	EXPERIENCES_IN: '{0} Experiences in {1}',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'World at your tap.',
+		TITLE: 'Get the Headout app, save up to 80%',
 		SUB_HEADING:
-			'Get the Headout app to get tickets on your phone and access app-only deals. Talk about win-win.',
+			'Enjoy exclusive deals, offline access to your tickets & live booking updates.',
 	},
 
 	ALL_CATEGORIES: 'All Categories',

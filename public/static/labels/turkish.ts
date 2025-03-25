@@ -986,9 +986,9 @@ export const TR = {
 	COLLECTIONS_IN: '{0} Konumundaki Koleksiyonlar',
 	EXPERIENCES_IN: '{1} Konumundaki {0} Deneyimler',
 	DOWNLOAD_APPS: {
-		TITLE: 'Dünya parmaklarınızın ucunda.',
+		TITLE: "Headout uygulamasıyla %80'e varan tasarruf",
 		SUB_HEADING:
-			'Telefonunuzdan bilet almak ve uygulamaya özel fırsatlara erişmek için Headout uygulamasını indirin. Çifte kazanç diye buna denir.',
+			'Özel tekliflerden yararlanın, biletlerinize çevrim dışı erişin ve canlı rezervasyon güncellemeleri alın.',
 	},
 	ALL_CATEGORIES: 'Tüm Kategoriler',
 	COLLECTIONS_PAGE: {

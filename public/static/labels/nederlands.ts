@@ -1175,9 +1175,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TOP_COLLECTIONS: 'Topcollecties',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'De wereld binnen handbereik',
+		TITLE: 'Bespaar tot 80% met de Headout-app',
 		SUB_HEADING:
-			'Download de Headout-app om tickets te ontvangen op je mobiel en toegang te krijgen tot app-only deals. Ontdekken loont zich!',
+			'Met exclusieve deals, offline tickets en realtime updates.',
 	},
 
 	ALL_CATEGORIES: 'Alle categorieën',

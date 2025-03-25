@@ -1499,9 +1499,9 @@ export const DE = {
 	TOP_COLLECTIONS: 'Die besten Kategorien',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'Die Welt mit einem Klick',
+		TITLE: 'Sparen Sie bis zu 80 % mit der Headout App',
 		SUB_HEADING:
-			'Mit der Headout-App erhalten Sie Tickets direkt auf Ihr Handy und exklusive App-Angebote. Entdecken lohnt sich!',
+			'Mit exklusiven Deals, offline abrufbaren Tickets und Updates in Echtzeit.',
 	},
 
 	ALL_CATEGORIES: 'Alle Kategorien',

@@ -1588,9 +1588,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TOP_COLLECTIONS: 'Experiencias más populares',
 
 	DOWNLOAD_APPS: {
-		TITLE: 'El mundo en un solo clic',
+		TITLE: 'Descarga la app Headout y ahorra un 80 %',
 		SUB_HEADING:
-			'Descarga la app de Headout para reservar tus entradas directamente en tu móvil y aprovechar las ofertas exclusivas. Todas las ventajas en un mismo lugar.',
+			'Ofertas exclusivas, acceso sin conexión y actualizaciones en tiempo real.',
 	},
 
 	ALL_CATEGORIES: 'Todas las categorías',
