@@ -2848,7 +2848,7 @@ export const IT = {
 	COMBO_DISCOUNT_BANNER:
 		'L’offerta combo {0}% si attiva al termine della selezione',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Gestito da',
+		SUPPLIED_BY: 'Esperienza gestita da',
 		REGISTERED_ADDRESS: 'Indirizzo registrato',
 		COMPANY_NUMBER: 'Numero di registrazione aziendale',
 		VAT_NUMBER: 'Partita IVA',

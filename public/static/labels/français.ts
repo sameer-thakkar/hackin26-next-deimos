@@ -2892,7 +2892,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	COMBO_DISCOUNT_BANNER:
 		'Offre combo de {0} % activée après votre sélection.',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Géré par',
+		SUPPLIED_BY: 'Géré par',
 		REGISTERED_ADDRESS: 'Adresse enregistrée',
 		COMPANY_NUMBER: 'Numéro SIREN',
 		VAT_NUMBER: 'Numéro de TVA',

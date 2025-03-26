@@ -68,7 +68,7 @@ export const VendorDetailSwipeSheet = ({
 			>
 				<div className={layout}>
 					<div className={headingStyle}>
-						{strings.PARTNER_INFO.OPERATED_BY.toLocaleUpperCase()}
+						{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}
 					</div>
 					<div className={`${detailLayout} overflow-container`}>
 						{supplyPartnersLegalInfo.map(vendor => (

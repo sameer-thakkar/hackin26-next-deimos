@@ -282,7 +282,7 @@ export const Summary = ({
 							textStyle: 'Semantics/Para/Small',
 						})}
 					>
-						{strings.PARTNER_INFO.OPERATED_BY.toLocaleUpperCase()}
+						{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}
 					</div>
 					<div
 						className={css({
@@ -306,7 +306,7 @@ export const Summary = ({
 			<div className={partnerInfoLabel}>
 				<div
 					className={inlineEl}
-				>{`${strings.PARTNER_INFO.OPERATED_BY} `}</div>
+				>{`${strings.PARTNER_INFO.SUPPLIED_BY} `}</div>
 				<LinkCTA
 					as='button'
 					text={getSupplyPartnersFormattedName(

@@ -2391,7 +2391,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	COMBO_DISCOUNT_BANNER: 'Your {0}% combo deal unlocks after all selections',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Operated by',
+		SUPPLIED_BY: 'Supplied by',
 		REGISTERED_ADDRESS: 'Registered address',
 		COMPANY_NUMBER: 'Company registration number',
 		VAT_NUMBER: 'VAT number',

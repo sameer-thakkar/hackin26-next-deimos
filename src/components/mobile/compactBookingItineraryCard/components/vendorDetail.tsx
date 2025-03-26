@@ -46,7 +46,7 @@ export const VendorDetails = ({
 	return (
 		<button className={layoutStyle} onClick={onClickHandler}>
 			<div className={css({ display: 'inline' })}>
-				{`${strings.PARTNER_INFO.OPERATED_BY} `}
+				{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
 			</div>
 			<LinkCTA
 				as='button'

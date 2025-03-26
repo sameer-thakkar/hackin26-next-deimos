@@ -2873,7 +2873,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Las reseñas proceden de usuarios reales de Headout que han reservado y completado su experiencia con nosotros.',
 	COMBO_DISCOUNT_BANNER: 'La oferta {0} % se activa al realizar tu selección',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Operado por',
+		SUPPLIED_BY: 'Experiencia gestionada por',
 		REGISTERED_ADDRESS: 'Dirección registrada',
 		COMPANY_NUMBER: 'Número de registro de empresa',
 		VAT_NUMBER: 'Número de IVA',

@@ -2807,7 +2807,7 @@ export const DE = {
 	COMBO_DISCOUNT_BANNER:
 		'{0}% Kombideal wird nach der Auswahl freigeschaltet',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Betreiber:',
+		SUPPLIED_BY: 'Anbieter:',
 		REGISTERED_ADDRESS: 'Eingetragene Adresse',
 		COMPANY_NUMBER: 'Handelsregisternummer',
 		VAT_NUMBER: 'USt-IdNr.',

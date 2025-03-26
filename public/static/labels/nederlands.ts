@@ -2261,7 +2261,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'We gebruiken alleen reviews van echte Headout gebruikers die ervaringen bij ons hebben geboekt en uitgevoerd.',
 	COMBO_DISCOUNT_BANNER: 'De {0}% combideal wordt na je keuze actief',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Beheerder:',
+		SUPPLIED_BY: 'Aangeboden door',
 		REGISTERED_ADDRESS: 'Geregistreerd adres',
 		COMPANY_NUMBER: 'Handelsregisternummer',
 		VAT_NUMBER: 'Btw-nummer',

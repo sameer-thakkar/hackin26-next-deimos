@@ -2893,7 +2893,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	COMBO_DISCOUNT_BANNER:
 		'A oferta do combo de {0}% é ativada após sua seleção',
 	PARTNER_INFO: {
-		OPERATED_BY: 'Operado por',
+		SUPPLIED_BY: 'Oferecido por',
 		REGISTERED_ADDRESS: 'Endereço registrado',
 		COMPANY_NUMBER: 'Número de registro da empresa',
 		VAT_NUMBER: 'Número de IVA',
