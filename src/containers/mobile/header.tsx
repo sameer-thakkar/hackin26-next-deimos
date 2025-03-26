@@ -646,6 +646,8 @@ class HeaderElements extends React.Component<
 						<HeaderElementSection
 							$whiteText={transparentBar && !travelGuidePage}
 							onClick={this.changeLanguageOnClick}
+							data-qa-marker='language-selector'
+							aria-label={languageText}
 						>
 							<Conditional
 								if={
@@ -679,6 +681,8 @@ class HeaderElements extends React.Component<
 							<HeaderElementSection
 								$whiteText={transparentBar && !travelGuidePage}
 								onClick={this.changeCurrencyOnClick}
+								data-qa-marker='currency-selector'
+								aria-label={currencyLocalSymbol}
 							>
 								<span className='elementText no-margin currency-local-symbol'>
 									{currencyLocalSymbol}

@@ -1078,6 +1078,7 @@ class HeaderElements extends React.Component<
 									}`}
 								>
 									<Button
+										data-qa-marker='language-currency-selector'
 										as='button'
 										btnType='transparent'
 										iconPosition='leading'
