@@ -91,6 +91,15 @@ $ pnpm build && pnpm start
 
 Deployments are handled via nimbus for all environments (Prod, test, ODEs).
 
+## Release Process 
+1. Need to have QA Approved label if the PR is QA'ed and good to go
+2. In case of QA-skip , mandatory to have test deimos regression report attached and reviewed on the same PR
+   Steps To run the deimos regression on test env :
+   - Go to https://github.com/headout/celium/actions/workflows/ui-test-workflow.yaml
+   - Run the workflow according to the attached parameters
+     ![Untitled 3](https://github.com/user-attachments/assets/18044e10-bb3f-4c06-9f64-4e129acb6427)
+   - Verify the report linked at the bottom once test run is complete
+     
 ## Contributing
 
 -   Clone
