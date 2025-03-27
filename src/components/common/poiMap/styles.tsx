@@ -1,5 +1,5 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { keyframes } from 'styled-components';
+import styled, { css, keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -43,7 +43,7 @@ export const StyledInfoText = styled.p`
 	}
 `;
 
-export const StyledAddress = styled.a`
+export const StyledAddress = styled.a<{ $isDesktop?: boolean }>`
 	display: flex;
 	flex-direction: row;
 	gap: 0.5rem;
@@ -54,11 +54,15 @@ export const StyledAddress = styled.a`
 	align-items: center;
 	gap: 8px;
 	margin-bottom: 16px;
-	&:hover {
-		${StyledInfoText} {
-			text-decoration: underline;
-		}
-	}
+	${({ $isDesktop }) =>
+		$isDesktop &&
+		css`
+			&:hover {
+				${StyledInfoText} {
+					text-decoration: underline;
+				}
+			}
+		`}
 `;
 
 export const StyledInfoIconBadge = styled.div<{ badgeColor?: string }>`
@@ -128,18 +132,22 @@ export const StyledMapContainer = styled.div`
 	}
 `;
 
-export const StyledInfoItem = styled.a`
+export const StyledInfoItem = styled.a<{ $isDesktop?: boolean }>`
 	display: flex;
 	flex-direction: row;
 	gap: 0.5rem;
 	align-items: center;
 	margin-bottom: 16px;
-	&:hover {
-		${StyledInfoText} {
-			color: ${colors.PURPS};
-			text-decoration: underline;
-		}
-	}
+	${({ $isDesktop }) =>
+		$isDesktop &&
+		css`
+			&:hover {
+				${StyledInfoText} {
+					color: ${colors.PURPS};
+					text-decoration: underline;
+				}
+			}
+		`}
 `;
 
 export const StyledResetButton = styled.button`

@@ -231,6 +231,7 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 		<StyledContainer>
 			<StyledLocationTabs>
 				<StyledAddress
+					$isDesktop={isDesktop}
 					href={getGMapUrl({
 						latitude: location.latitude,
 						longitude: location.longitude,
@@ -279,6 +280,7 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 					) =>
 						TRANSPORTATION_OPTIONS[modeOfTransport] && (
 							<StyledInfoItem
+								$isDesktop={isDesktop}
 								key={
 									TRANSPORTATION_OPTIONS[modeOfTransport]
 										.enHeading
