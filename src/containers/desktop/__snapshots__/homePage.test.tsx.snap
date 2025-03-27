@@ -2523,9 +2523,11 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
     />
     <section
       class="core-column-container"
+      data-qa-marker="qaid-recently-viewed-list-wrapper"
     >
       <div
         class="core-section-header-container"
+        data-qa-marker="qaid-recently-viewed-list-header"
       >
         <div
           class="core-section-header-main-content"
@@ -2616,6 +2618,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-0"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-28984"
               >
                 <div
@@ -2623,6 +2626,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -2676,6 +2680,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets"
@@ -2698,6 +2703,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -2744,6 +2750,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c34"
@@ -2765,6 +2772,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-1"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-6732"
               >
                 <div
@@ -2772,6 +2780,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -2825,6 +2834,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Vatican Museums & Sistine Chapel Tickets"
@@ -2847,6 +2857,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -2893,12 +2904,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -2918,6 +2931,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-2"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17700"
               >
                 <div
@@ -2925,11 +2939,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -2983,6 +2999,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Classic Whale-Watching Helicopter Tour from Kaikoura"
@@ -3005,6 +3022,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3034,6 +3052,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3051,12 +3070,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -3076,6 +3097,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-3"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-16683"
               >
                 <div
@@ -3083,11 +3105,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -3141,6 +3165,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar"
@@ -3163,6 +3188,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3192,6 +3218,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3238,12 +3265,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -3252,6 +3281,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         >
                           <div
                             class="c41"
+                            data-qa-marker="qaid-product-card-saved-tag"
                           >
                             Save up to 10%
                           </div>
@@ -3272,6 +3302,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-4"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-27320"
               >
                 <div
@@ -3279,11 +3310,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -3337,6 +3370,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Full-Day Tour of Naples and Pompeii with Optional Guide"
@@ -3359,6 +3393,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3388,6 +3423,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3405,12 +3441,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -3430,6 +3468,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-5"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-25938"
               >
                 <div
@@ -3437,11 +3476,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -3495,6 +3536,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees"
@@ -3517,6 +3559,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3546,6 +3589,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3592,18 +3636,21 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         />
                         <div
                           class="c40"
                         >
                           <div
                             class="c41"
+                            data-qa-marker="qaid-product-card-saved-tag"
                           >
                             Save up to 49%
                           </div>
@@ -3624,6 +3671,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-6"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-2903"
               >
                 <div
@@ -3631,6 +3679,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -3684,6 +3733,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Moulin Rouge Show with Dinner & Optional Return Transfer"
@@ -3706,6 +3756,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3735,6 +3786,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3781,12 +3833,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -3806,6 +3860,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-7"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17854"
               >
                 <div
@@ -3813,6 +3868,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -3866,6 +3922,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Montserrat Experience Tickets with Audio Guide"
@@ -3888,6 +3945,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -3917,6 +3975,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -3963,12 +4022,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -3988,6 +4049,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-8"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-13402"
               >
                 <div
@@ -3995,6 +4057,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4048,6 +4111,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Back to the Future"
@@ -4070,6 +4134,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4099,6 +4164,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -4145,12 +4211,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -4170,6 +4238,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-9"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-17447"
               >
                 <div
@@ -4177,6 +4246,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4230,6 +4300,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="2-Park Hopper: Singapore Zoo + River Wonders Tickets"
@@ -4252,6 +4323,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4281,6 +4353,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -4327,12 +4400,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -4341,6 +4416,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         >
                           <div
                             class="c41"
+                            data-qa-marker="qaid-product-card-saved-tag"
                           >
                             Save up to 3%
                           </div>
@@ -4361,6 +4437,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-10"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-1866"
               >
                 <div
@@ -4368,11 +4445,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4426,6 +4505,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Burj Khalifa At the Top Tickets: Level 124 & 125"
@@ -4448,6 +4528,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4477,6 +4558,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -4523,12 +4605,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -4548,6 +4632,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-11"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-6028"
               >
                 <div
@@ -4555,11 +4640,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4613,6 +4700,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club"
@@ -4635,6 +4723,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4664,6 +4753,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -4681,12 +4771,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -4706,6 +4798,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-12"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3241"
               >
                 <div
@@ -4713,6 +4806,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4766,6 +4860,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Rome in a Day: Vatican Museums & Colosseum Guided Tour"
@@ -4788,6 +4883,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4817,6 +4913,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -4863,12 +4960,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -4888,6 +4987,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-13"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-27940"
               >
                 <div
@@ -4895,6 +4995,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -4948,6 +5049,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Mont-Saint-Michel Abbey Immersive Night Show Tickets"
@@ -4970,6 +5072,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -4999,6 +5102,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -5016,6 +5120,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
@@ -5035,6 +5140,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-14"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3022"
               >
                 <div
@@ -5042,11 +5148,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -5100,6 +5208,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers"
@@ -5122,6 +5231,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -5151,6 +5261,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -5197,12 +5308,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -5211,6 +5324,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                         >
                           <div
                             class="c41"
+                            data-qa-marker="qaid-product-card-saved-tag"
                           >
                             Save up to 14%
                           </div>
@@ -5231,6 +5345,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             >
               <div
                 class="c23 product-card-wrap product-card-v2 product-card-on-visible"
+                data-qa-marker="qaid-recently-viewed-product-card-15"
                 data-unique-id="YOU_RECENTLY_CHECKED_OUT-3336"
               >
                 <div
@@ -5238,11 +5353,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <div
                     class="c36"
+                    data-qa-marker="qaid-l1-booster"
                   >
                     Free cancellation
                   </div>
                   <div
                     class="c25 product-card-image"
+                    data-qa-marker="qaid-product-card-image"
                   >
                     <div
                       class="c26"
@@ -5296,6 +5413,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c29"
+                      data-qa-marker="qaid-product-card-title"
                     >
                       <a
                         aria-label="London Eye Admission Tickets"
@@ -5318,6 +5436,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c38"
+                      data-qa-marker="qaid-product-card-descriptors"
                     >
                       <div
                         class="c39"
@@ -5347,6 +5466,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c30 product-review-wrapper"
+                      data-qa-marker="qaid-product-card-rating"
                     >
                       <div
                         class="c31"
@@ -5393,12 +5513,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                     </div>
                     <div
                       class="c33"
+                      data-qa-marker="qaid-product-card-price"
                     >
                       <div
                         class="c35 price-block-container"
                       >
                         <div
                           class="tour-scratch-price"
+                          data-qa-marker="qaid-product-card-scratch-price"
                         >
                           from 
                         </div>
@@ -9509,6 +9631,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
           >
             <h2
               class="notranslate "
+              data-qa-marker="qaid-heading-2"
             >
               Millions 
               <br />
@@ -21814,6 +21937,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       >
         <h2
           class="notranslate text_semantic.text.grey.2 cursor_default mt_0.9375rem textStyle_Semantics/Display/Small"
+          data-qa-marker="qaid-heading-2"
         >
           Get the Headout app, save up to 80%
         </h2>

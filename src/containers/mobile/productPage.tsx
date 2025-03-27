@@ -917,6 +917,7 @@ class ProductPageElements extends ProductPageBase {
 
 		return (
 			<AccordionContentSection
+				containerDataQAMarker='qaid-product-page-where-section'
 				heading={strings.PP_HEADING_WHERE}
 				sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}
 				trackSectionViews={this.trackSectionViews}
@@ -1429,6 +1430,7 @@ class ProductPageElements extends ProductPageBase {
 						</Conditional>
 						<Conditional if={highlights}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-highlights-section'
 								heading={strings.PP_HEADING_HIGHLIGHTS}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_HIGHLIGHTS
@@ -1443,6 +1445,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={inclusions}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-inclusions-section'
 								containerClass='inclusions'
 								heading={strings.PP_HEADING_INCLUSIONS}
 								sectionLabel={
@@ -1458,6 +1461,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={exclusions}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-exclusions-section'
 								containerClass='exclusions'
 								heading={strings.PP_HEADING_EXCLUSIONS}
 								sectionLabel={
@@ -1539,6 +1543,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={cancellationPolicyContent}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-cancellation-policy-section'
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_CANCELLATION_POLICY
 								}
@@ -1556,6 +1561,7 @@ class ProductPageElements extends ProductPageBase {
 								className='reviews-section'
 							>
 								<AccordionContentSection
+									containerDataQAMarker='qaid-product-page-reviews-section'
 									heading={
 										strings.REVIEWS.plural +
 										` (${kFormattedRatingsCount})`
@@ -1593,6 +1599,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={ticketValidityContent}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-ticket-validity-section'
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_TICKET_VALIDITY
 								}
@@ -1617,6 +1624,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={showOpSchedule}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-operating-hours-section'
 								sectionLabel={PRODUCT_PAGE.PP_OPERATING_HOURS}
 								heading={strings.OPERATING_HOURS}
 								disableTranslate={disableTranslate}
@@ -1639,6 +1647,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={faq}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-faq-section'
 								sectionLabel={PRODUCT_PAGE.PP_HEADING_FAQ}
 								htmlContent={faq}
 								disableTranslate={disableTranslate}
@@ -1649,6 +1658,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={ticketInfo}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-my-tickets-section'
 								heading={strings.PP_HEADING_MY_TICKETS}
 								sectionLabel={
 									PRODUCT_PAGE.PP_HEADING_MY_TICKETS
@@ -1664,6 +1674,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={additionalInfo}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-additional-info-section'
 								heading={strings.PP_HEADING_ADD_INFO}
 								sectionLabel={PRODUCT_PAGE.PP_HEADING_ADD_INFO}
 								htmlContent={additionalInfo}
@@ -1675,6 +1686,7 @@ class ProductPageElements extends ProductPageBase {
 
 						<Conditional if={adhoc}>
 							<AccordionContentSection
+								containerDataQAMarker='qaid-product-page-adhoc-section'
 								htmlContent={adhoc}
 								disableTranslate={disableTranslate}
 								trackSectionViews={this.trackSectionViews}

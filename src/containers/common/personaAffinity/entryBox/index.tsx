@@ -63,7 +63,10 @@ const GalleryItem = ({
 	};
 
 	return (
-		<StyledGalleryItem onClick={handleClick}>
+		<StyledGalleryItem
+			data-qa-marker={`qaid-persona-affinity-item-${rank}`}
+			onClick={handleClick}
+		>
 			<PersonaImage
 				displayName={displayName}
 				imageUrl={image?.url}
@@ -134,11 +137,13 @@ const PersonaAffinityEntryBox = ({
 	));
 
 	return (
-		<Container>
+		<Container data-qa-marker='qaid-persona-affinity-container'>
 			<InnerContainer>
 				<TrackScrollIntoView callback={onScrollIntoView}>
 					<HeadingContainer className='core-section-header-container'>
-						<Heading>{sectionHeading}</Heading>
+						<Heading data-qa-marker='qaid-persona-affinity-heading'>
+							{sectionHeading}
+						</Heading>
 						<Conditional if={isDesktop && galleryItems.length > 4}>
 							<NavigationButtons
 								showLeftArrow={showLeftArrow}

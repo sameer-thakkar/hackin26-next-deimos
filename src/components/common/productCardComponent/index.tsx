@@ -120,6 +120,7 @@ const ProductCardComponent = ({
 	transformProductCard,
 	showBooster = true,
 	showDescriptors = true,
+	dataQAMarker,
 	customHandleClick,
 }: Props) => {
 	const router = useRouter();
@@ -360,6 +361,7 @@ const ProductCardComponent = ({
 
 	return (
 		<ProductCard
+			data-qa-marker={dataQAMarker}
 			ref={productCardRef}
 			className={classNames('product-card-wrap', className)}
 			highlighted={highlightedCard}
@@ -413,6 +415,7 @@ const ProductCardComponent = ({
 					isTopPicks={isTopPicks}
 					isComparisonTable={isComparisonTable}
 					className={'product-card-image'}
+					data-qa-marker='qaid-product-card-image'
 				>
 					<ProductCardMediaCarousel
 						isCardActive={isProductCardActive}
@@ -437,12 +440,18 @@ const ProductCardComponent = ({
 				>
 					<Conditional if={showBooster && l2Booster}>
 						<L2Booster>
-							<LSpan className='block l2-booster-label'>
+							<LSpan
+								data-qa-marker='qaid-l2-booster'
+								className='block l2-booster-label'
+							>
 								{l2Booster}
 							</LSpan>
 						</L2Booster>
 					</Conditional>
-					<StyledProductCardTitleWrapper $hasSubtext={hasSubtext}>
+					<StyledProductCardTitleWrapper
+						data-qa-marker='qaid-product-card-title'
+						$hasSubtext={hasSubtext}
+					>
 						<LinkCTA
 							as='anchor'
 							href={productUrl}
@@ -458,7 +467,7 @@ const ProductCardComponent = ({
 					</StyledProductCardTitleWrapper>
 
 					<Conditional if={hasDescriptors && !isTopPicks}>
-						<Descriptors>
+						<Descriptors data-qa-marker='qaid-product-card-descriptors'>
 							<Conditional if={hasInstantConfirmation}>
 								<Descriptor key={'instant-confirmation'}>
 									<InstantConfirmationSvg />
@@ -469,7 +478,10 @@ const ProductCardComponent = ({
 							</Conditional>
 						</Descriptors>
 					</Conditional>
-					<ProductRatingContainer className='product-review-wrapper'>
+					<ProductRatingContainer
+						data-qa-marker='qaid-product-card-rating'
+						className='product-review-wrapper'
+					>
 						<Ratings>
 							<div className='product-rating'>
 								<Conditional if={showRatings}>
@@ -506,7 +518,10 @@ const ProductCardComponent = ({
 						<ProductSubText>{subText}</ProductSubText>
 					</Conditional>
 
-					<PriceContainer $hasSubtext={hasSubtext}>
+					<PriceContainer
+						data-qa-marker='qaid-product-card-price'
+						$hasSubtext={hasSubtext}
+					>
 						<PriceBlock
 							listingPrice={listingPrice}
 							showSavings={true}

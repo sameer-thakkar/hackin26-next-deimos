@@ -8,13 +8,23 @@ type Props = {
 	children?: React.ReactNode;
 	headingType?: 'h1' | 'h2';
 	className?: string;
+	dataQAMarker?: string;
 };
 
 const Heading = (
-	{ className, children, headingDesc = '' }: Props,
+	{
+		className,
+		children,
+		headingDesc = '',
+		dataQAMarker = 'qaid-heading',
+	}: Props,
 	ref: any,
 ) => (
-	<div ref={ref} className={`heading-wrapper ${className}`}>
+	<div
+		data-qa-marker={dataQAMarker}
+		ref={ref}
+		className={`heading-wrapper ${className}`}
+	>
 		<div className='heading'>{children}</div>
 
 		<Conditional if={headingDesc}>

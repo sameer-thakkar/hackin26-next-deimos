@@ -18,6 +18,7 @@ type Props = {
  */
 const LH2 = ({ id, className, onClick, children, testId }: Props) => (
 	<h2
+		data-qa-marker='qaid-heading-2'
 		id={id}
 		className={`notranslate ${className || ''}`}
 		onClick={onClick}
@@ -37,6 +38,7 @@ export const NewLH2 = ({
 	testId?: string;
 }) => (
 	<Text
+		data-qa-marker='qaid-heading-2'
 		className={`notranslate ${className || ''}`}
 		{...props}
 		{...(testId && { 'data-testid': testId })}

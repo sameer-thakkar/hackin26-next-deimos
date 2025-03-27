@@ -11,6 +11,7 @@ type Props = {
 	children?: React.ReactNode;
 	newDesignSystem?: boolean;
 	onScrollIntoView?: (ref: any) => void;
+	dataQAMarker?: string;
 };
 
 const FeedSectionHeader = (props: Props) => {

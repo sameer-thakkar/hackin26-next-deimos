@@ -193,8 +193,7 @@ const ContentBookButtonElements = ({
 				primaryText={getCtaText()}
 				state={buttonState}
 				onClick={isProductAvailable() ? handleCTAClick : noop}
-				data-qa-marker='content-book-button'
-				data-qa-id='content-book-button'
+				data-qa-marker='qaid-tour-CTA-button'
 			/>
 		</div>
 	);

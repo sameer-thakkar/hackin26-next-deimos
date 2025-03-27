@@ -132,7 +132,6 @@ const AccordionContentSection = ({
 						extractedHeading ?? '',
 					)}
 					useSchema={false}
-					data-qa-marker='accordion-content'
 					collapsed={!isAccordionPanelOpen}
 					onChange={trackAccordionClickOnChange}
 				>

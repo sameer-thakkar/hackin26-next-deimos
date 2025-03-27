@@ -154,7 +154,10 @@ const PriceBlock = ({
 	const getStyledPriceBlockInternalMarkup = () => (
 		<>
 			<Conditional if={otherPricesExist || scratchPriceAvailable}>
-				<div className='tour-scratch-price'>
+				<div
+					data-qa-marker='qaid-product-card-scratch-price'
+					className='tour-scratch-price'
+				>
 					{prefix && otherPricesExist ? strings.FROM + ' ' : ''}
 
 					<Conditional if={showScratchPrice && scratchPriceAvailable}>
@@ -187,7 +190,9 @@ const PriceBlock = ({
 					/>
 				) : (
 					<SavedTagContainer>
-						<SavedTag>{savingsString}</SavedTag>
+						<SavedTag data-qa-marker='qaid-product-card-saved-tag'>
+							{savingsString}
+						</SavedTag>
 					</SavedTagContainer>
 				)}
 			</Conditional>

@@ -39,5 +39,6 @@ export type Props = {
 	) => Record<string, any>;
 	showBooster?: boolean;
 	showDescriptors?: boolean;
+	dataQAMarker?: string;
 	customHandleClick?: () => void;
 };

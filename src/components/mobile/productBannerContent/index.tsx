@@ -115,7 +115,10 @@ const ProductBannerContent = ({
 				</ProductRating>
 			</CategoryRatingText>
 
-			<ProductName $hasRedesignedDescriptors={!!descriptors}>
+			<ProductName
+				data-qa-marker='qaid-product-name'
+				$hasRedesignedDescriptors={!!descriptors}
+			>
 				{`${productName}${suffixProductName}`}
 			</ProductName>
 

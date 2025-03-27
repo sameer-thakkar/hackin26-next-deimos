@@ -48,7 +48,10 @@ const DiscountTag = ({
 	}
 
 	return (
-		<StyledDiscountBadgeContainer $shouldPointLeft={pointLeft}>
+		<StyledDiscountBadgeContainer
+			data-qa-marker='qaid-discount-tag'
+			$shouldPointLeft={pointLeft}
+		>
 			<Conditional if={pointLeft}>
 				<BadgeSvg />
 			</Conditional>

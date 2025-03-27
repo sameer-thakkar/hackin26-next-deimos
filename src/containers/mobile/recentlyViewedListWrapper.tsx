@@ -99,8 +99,14 @@ const RecentlyViewedListWrapper = ({
 
 	return (
 		<TrackScrollIntoView callback={onScrollIntoView}>
-			<div className='feed-container no-top-padding core-section-header-container'>
-				<Heading className='feed-elements-heading '>
+			<div
+				data-qa-marker='recently-viewed-list-wrapper'
+				className='feed-container no-top-padding core-section-header-container'
+			>
+				<Heading
+					dataQAMarker='recently-viewed-list-header'
+					className='feed-elements-heading '
+				>
 					<LH2 className={'heading-text'}>{pageHeading}</LH2>
 				</Heading>
 				<div
@@ -120,6 +126,7 @@ const RecentlyViewedListWrapper = ({
 							return id ? (
 								!showMiniProductCard ? (
 									<ProductCardComponent
+										dataQAMarker={`recently-viewed-product-card-${index}`}
 										key={id}
 										cardIndex={index}
 										id={id}

@@ -31,7 +31,9 @@ type Props = {
 
 const L1Booster = ({ boosterText, style }: Props) => (
 	<Conditional if={boosterText}>
-		<BoosterText css={{ ...style }}>{boosterText}</BoosterText>
+		<BoosterText data-qa-marker='qaid-l1-booster' css={{ ...style }}>
+			{boosterText}
+		</BoosterText>
 	</Conditional>
 );
 

@@ -98,8 +98,12 @@ const RecentlyViewedListWrapper = ({
 	};
 
 	return (
-		<section className='core-column-container'>
+		<section
+			data-qa-marker='qaid-recently-viewed-list-wrapper'
+			className='core-column-container'
+		>
 			<FeedSectionHeader
+				dataQAMarker='qaid-recently-viewed-list-header'
 				onScrollIntoView={onScrollIntoView}
 				title={title}
 			>
@@ -123,6 +127,7 @@ const RecentlyViewedListWrapper = ({
 
 						return id ? (
 							<ProductCardComponent
+								dataQAMarker={`qaid-recently-viewed-product-card-${index}`}
 								key={id}
 								cardIndex={index}
 								id={id}

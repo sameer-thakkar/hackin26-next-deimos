@@ -23,7 +23,7 @@ const PriceElements = ({
 	const currency = currenciesMap?.[currencyCode];
 	if (!currency) return null;
 	return (
-		<span className={className}>
+		<span data-qa-marker='qaid-price' className={className}>
 			{getLocalisedPrice(amount, currency, lang)}
 		</span>
 	);

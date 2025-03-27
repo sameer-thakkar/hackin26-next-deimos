@@ -30,6 +30,7 @@ type Props = {
 	children?: React.ReactNode;
 	headingType?: 'h1' | 'h2';
 	titleStyleClassName?: string;
+	dataQAMarker?: string;
 };
 
 const SectionHeader = (props: Props, ref: any) => {
@@ -40,10 +41,15 @@ const SectionHeader = (props: Props, ref: any) => {
 		children,
 		titleStyleClassName,
 		headingType,
+		dataQAMarker,
 	} = props;
 	const computedTitleClassName = `block core-text-header core-section-header ${titleStyleClassName}`;
 	return (
-		<div ref={ref} className='core-section-header-container'>
+		<div
+			data-qa-marker={dataQAMarker}
+			ref={ref}
+			className='core-section-header-container'
+		>
 			<div className='core-section-header-main-content'>
 				<div className='core-section-text-container'>
 					<Conditional if={title}>
