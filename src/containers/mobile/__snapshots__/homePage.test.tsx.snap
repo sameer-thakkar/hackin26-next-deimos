@@ -2743,9 +2743,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -2887,9 +2889,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3042,9 +3046,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3198,9 +3204,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3393,9 +3401,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3549,9 +3559,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3736,9 +3748,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -3915,9 +3929,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4094,9 +4110,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4273,9 +4291,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4468,9 +4488,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4653,9 +4675,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4803,9 +4827,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -4982,9 +5008,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -5131,9 +5159,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -5326,9 +5356,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -6869,9 +6901,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7033,9 +7067,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7211,9 +7247,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7389,9 +7427,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7553,9 +7593,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7731,9 +7773,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -7915,9 +7959,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8093,9 +8139,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8277,9 +8325,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8448,9 +8498,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8602,9 +8654,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8779,9 +8833,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -8950,9 +9006,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -9134,9 +9192,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -9305,9 +9365,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -9489,9 +9551,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -9667,9 +9731,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                       role="region"
                     >
                       <div
+                        aria-label="Slide 1 of 1"
                         aria-roledescription="slide"
                         class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                         data-index="0"
+                        data-testid="slide-1"
                         role="button"
                         style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                         tabindex="0"
@@ -14364,9 +14430,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               style="--blurWidth: 100px;"
             >
               <div
+                aria-label="Slide 1 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="0"
+                data-testid="slide-1"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14418,9 +14486,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 2 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="1"
+                data-testid="slide-2"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14471,9 +14541,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 3 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="2"
+                data-testid="slide-3"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14569,9 +14641,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 4 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="3"
+                data-testid="slide-4"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14631,9 +14705,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 5 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="4"
+                data-testid="slide-5"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14719,9 +14795,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 6 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="5"
+                data-testid="slide-6"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14783,9 +14861,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 7 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="6"
+                data-testid="slide-7"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14842,9 +14922,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 8 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="7"
+                data-testid="slide-8"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14917,9 +14999,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 9 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="8"
+                data-testid="slide-9"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -14978,9 +15062,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 10 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="9"
+                data-testid="slide-10"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15042,9 +15128,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 11 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="10"
+                data-testid="slide-11"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15131,9 +15219,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 12 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="11"
+                data-testid="slide-12"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15194,9 +15284,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 13 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="12"
+                data-testid="slide-13"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15263,9 +15355,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 14 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="13"
+                data-testid="slide-14"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15314,9 +15408,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 15 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="14"
+                data-testid="slide-15"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"
@@ -15382,9 +15478,11 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </li>
               </div>
               <div
+                aria-label="Slide 16 of 16"
                 aria-roledescription="slide"
                 class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% mr_space.2 custom-swiper-slide"
                 data-index="15"
+                data-testid="slide-16"
                 role="button"
                 style="min-width: max-content;"
                 tabindex="0"

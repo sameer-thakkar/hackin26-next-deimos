@@ -507,9 +507,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -652,9 +654,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -808,9 +812,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -965,9 +971,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -1161,9 +1169,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -1318,9 +1328,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -1506,9 +1518,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -1686,9 +1700,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -1866,9 +1882,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2046,9 +2064,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2242,9 +2262,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2428,9 +2450,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2579,9 +2603,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2759,9 +2785,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -2909,9 +2937,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"
@@ -3105,9 +3135,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     style="width: calc(100% + 0rem); transform: translateX(-0rem);"
                   >
                     <div
+                      aria-label="Slide 1 of 1"
                       aria-roledescription="slide"
                       class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                       data-index="0"
+                      data-testid="slide-1"
                       role="button"
                       style="min-width: calc(100%); max-width: calc(100%); width: calc(100%);"
                       tabindex="0"

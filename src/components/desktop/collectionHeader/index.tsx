@@ -61,8 +61,14 @@ const CollectionHeaderDesktop = (props: TCollectionHeaderDesktopProps) => {
 	});
 
 	return (
-		<div className={css(styles.root)}>
-			<div className={css(styles.content)}>
+		<div
+			data-qa-marker='qaid-collection-header-container'
+			className={css(styles.root)}
+		>
+			<div
+				data-qa-marker='qaid-collection-header-content'
+				className={css(styles.content)}
+			>
 				<Text as='h1' className={css(styles.header)}>
 					{pageTitle}
 				</Text>
@@ -76,7 +82,10 @@ const CollectionHeaderDesktop = (props: TCollectionHeaderDesktopProps) => {
 				/>
 			</div>
 			<Conditional if={hasMediaForCarousel}>
-				<div className={css(styles.carousel)}>
+				<div
+					data-qa-marker='qaid-collection-header-carousel'
+					className={css(styles.carousel)}
+				>
 					<CollectionHeaderCarousel
 						images={
 							images.length === 2 ? images.slice(0, 1) : images

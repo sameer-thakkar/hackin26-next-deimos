@@ -40,7 +40,11 @@ const WhyDayTripsWithHoSection = ({
 	}, [isDesktop, isWhyWithHoSectionVisible]);
 
 	return (
-		<div id={WHY_DAY_TRIPS_WITH_HO_SECTION_ID} ref={whyWithHoSectionRef}>
+		<div
+			data-qa-marker='qaid-why-day-trips-with-ho-section'
+			id={WHY_DAY_TRIPS_WITH_HO_SECTION_ID}
+			ref={whyWithHoSectionRef}
+		>
 			<WhyWithHOSection
 				title={strings.DAY_TRIPS.WHY_WITH_HO.TITLE}
 				isDesktop={isDesktop}

@@ -136,7 +136,10 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 	const styles = experiencesSectionStylesRecipe();
 
 	return (
-		<section className={styles.root}>
+		<section
+			data-qa-marker='qaid-experiences-section'
+			className={styles.root}
+		>
 			<Conditional if={shouldShowFullWidthCards}>
 				<div
 					ref={firstContainerRef}

@@ -75,7 +75,10 @@ const NearByDestinationsSection: React.FC<TNearByDestinationsSectionProps> = ({
 	const styles = nearByDestinationsSectionStyles({ isDesktop });
 
 	return (
-		<section className={styles}>
+		<section
+			data-qa-marker='qaid-near-by-destinations-section'
+			className={styles}
+		>
 			<ExpandableCardCarousel
 				heading={strings.formatString(
 					strings.DAY_TRIPS.NEAR_BY_DESTINATIONS_TITLE,

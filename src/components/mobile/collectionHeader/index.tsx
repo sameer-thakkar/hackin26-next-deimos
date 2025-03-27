@@ -60,7 +60,10 @@ const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
 
 	return (
 		<>
-			<div className={css(styles.root)}>
+			<div
+				data-qa-marker='qaid-collection-header-container'
+				className={css(styles.root)}
+			>
 				<Text as='h1' className={css(styles.header)}>
 					{pageTitle}
 				</Text>
@@ -68,7 +71,10 @@ const CollectionHeaderMobile = (props: TCollectionHeaderMobileProps) => {
 					{strings.DAY_TRIPS.BANNER.SUBTEXT}
 				</Text>
 				<Conditional if={hasMediaForCarousel}>
-					<div className={css(styles.carouselContainer)}>
+					<div
+						data-qa-marker='qaid-collection-header-carousel'
+						className={css(styles.carouselContainer)}
+					>
 						<div className={css(styles.carouselPositioner)}>
 							<CollectionHeaderCarousel
 								images={

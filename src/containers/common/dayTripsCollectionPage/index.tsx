@@ -211,7 +211,10 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 					isMobile={!isDesktop}
 				/>
 			</div>
-			<div className={styles.floatingActionButtonContainer}>
+			<div
+				data-qa-marker='qaid-floating-action-button'
+				className={styles.floatingActionButtonContainer}
+			>
 				<Button
 					as='button'
 					variant='primary'
