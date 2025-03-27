@@ -468,9 +468,9 @@ export const TR = {
 			plural: 'Malezyalı Olmayan Çocuk',
 		},
 	},
-	CP_ABOVE_X_YEAR: '{0} yaşın üzerinde',
+	CP_ABOVE_X_YEAR: '{0} yaş ve üzeri',
 	CP_X_TO_Y_YEAR: '{0} ila {1} yaşında',
-	CP_UNDER_X_YEAR: '{0} yaşın altında',
+	CP_UNDER_X_YEAR: '{0} yaşına kadar',
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
 			GUEST: '{0} para iadesi kazanmak için kaydolun!',

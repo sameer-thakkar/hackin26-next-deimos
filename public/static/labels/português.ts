@@ -619,9 +619,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Mais de {0} anos',
+	CP_ABOVE_X_YEAR: 'A partir de {0} anos',
 	CP_X_TO_Y_YEAR: 'de {0} a {1} anos',
-	CP_UNDER_X_YEAR: 'Menos de {0} anos',
+	CP_UNDER_X_YEAR: '{0} anos ou menos',
 
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {

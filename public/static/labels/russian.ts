@@ -469,7 +469,7 @@ export const RU = {
 			plural: 'Дети не из Малайзии',
 		},
 	},
-	CP_ABOVE_X_YEAR: 'Старше {0} лет',
+	CP_ABOVE_X_YEAR: '{0} лет и больше',
 	CP_X_TO_Y_YEAR: '{0}–{1} лет',
 	CP_UNDER_X_YEAR: 'До {0} лет',
 	CP_BREAKUP_SECTION_TYPES: {

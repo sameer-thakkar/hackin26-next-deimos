@@ -465,9 +465,9 @@ export const PL = {
 			plural: 'Dzieci spoza Malezji',
 		},
 	},
-	CP_ABOVE_X_YEAR: 'Powyżej {0} lat',
+	CP_ABOVE_X_YEAR: 'Od {0}. roku życia',
 	CP_X_TO_Y_YEAR: '{0} do {1} lat',
-	CP_UNDER_X_YEAR: 'Poniżej {0} lat',
+	CP_UNDER_X_YEAR: 'Do {0}. roku życia',
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
 			GUEST: 'Zarejestruj się, aby otrzymać {0} cashbacku!',

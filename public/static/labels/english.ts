@@ -525,9 +525,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Above {0} yrs',
+	CP_ABOVE_X_YEAR: '{0} yrs and above',
 	CP_X_TO_Y_YEAR: '{0} to {1} yrs',
-	CP_UNDER_X_YEAR: 'Under {0} yrs',
+	CP_UNDER_X_YEAR: 'Upto {0} yrs',
 
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {

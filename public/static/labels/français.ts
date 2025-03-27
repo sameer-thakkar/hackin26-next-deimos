@@ -634,9 +634,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Au dessus de {0} ans',
+	CP_ABOVE_X_YEAR: '{0} ans et plus',
 	CP_X_TO_Y_YEAR: '{0} à {1} ans',
-	CP_UNDER_X_YEAR: 'Moins de {0} ans',
+	CP_UNDER_X_YEAR: "Jusqu'à {0} ans",
 
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {

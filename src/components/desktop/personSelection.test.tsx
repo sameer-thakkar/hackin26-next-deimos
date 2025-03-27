@@ -73,11 +73,11 @@ describe('Desktop > PersonSelection', () => {
 		);
 
 		expect(screen.getByText('Adult')).toBeInTheDocument();
-		expect(screen.getByText('Above 18 yrs')).toBeInTheDocument();
+		expect(screen.getByText('18 yrs and above')).toBeInTheDocument();
 		expect(screen.getByText('1')).toBeInTheDocument();
 
 		expect(screen.getByText('Child')).toBeInTheDocument();
-		expect(screen.getByText('Under 18 yrs')).toBeInTheDocument();
+		expect(screen.getByText('Upto 18 yrs')).toBeInTheDocument();
 
 		expect(screen.getByText('Infant')).toBeInTheDocument();
 		expect(screen.getByText('Any age')).toBeInTheDocument();

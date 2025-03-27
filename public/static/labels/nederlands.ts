@@ -505,9 +505,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Ouder dan {0} yrs',
+	CP_ABOVE_X_YEAR: '{0} jaar en ouder',
 	CP_X_TO_Y_YEAR: '{0} tot {1} yrs',
-	CP_UNDER_X_YEAR: 'Jonger dan {0} yrs',
+	CP_UNDER_X_YEAR: 'Tot {0} jaar',
 
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {

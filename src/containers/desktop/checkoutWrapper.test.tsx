@@ -79,7 +79,7 @@ describe('Desktop >> Checkout Screen', () => {
 		expect(screen.getByText('Likely to sell out')).toBeInTheDocument();
 
 		expect(screen.getByText('Adult')).toBeInTheDocument();
-		expect(screen.getByText('Above 18 yrs')).toBeInTheDocument();
+		expect(screen.getByText('18 yrs and above')).toBeInTheDocument();
 		expect(screen.getByText('1')).toBeInTheDocument();
 
 		const decrementButtonList = screen.getAllByLabelText('Decrease value');

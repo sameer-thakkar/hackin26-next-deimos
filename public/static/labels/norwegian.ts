@@ -461,7 +461,7 @@ export const NO = {
 			plural: 'Ikke-malaysiske barn',
 		},
 	},
-	CP_ABOVE_X_YEAR: 'Over {0} år',
+	CP_ABOVE_X_YEAR: 'Fra {0} år',
 	CP_X_TO_Y_YEAR: '{0} til {1} år',
 	CP_UNDER_X_YEAR: 'Under {0} år',
 	CP_BREAKUP_SECTION_TYPES: {

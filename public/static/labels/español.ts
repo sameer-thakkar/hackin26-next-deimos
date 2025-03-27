@@ -612,9 +612,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Mayor a {0} años',
+	CP_ABOVE_X_YEAR: 'A partir de {0} años',
 	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
-	CP_UNDER_X_YEAR: 'Menor a {0} años',
+	CP_UNDER_X_YEAR: 'Hasta {0} años ',
 
 	CP_BREAKUP_SECTION_TYPES: {
 		DISCOUNT: 'Descuento',

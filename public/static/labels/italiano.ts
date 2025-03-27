@@ -616,9 +616,9 @@ export const IT = {
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'Più di {0} anni di età',
+	CP_ABOVE_X_YEAR: 'A partire da {0} anni',
 	CP_X_TO_Y_YEAR: 'Tra {0} e {1} anni di età',
-	CP_UNDER_X_YEAR: 'Meno di {0} anni di età',
+	CP_UNDER_X_YEAR: 'Fino a {0} anni',
 	CP_SELECT_NUMBER_OF_TIX: 'Seleziona il numero di biglietti',
 
 	SELECT_SCREEN_PROMOCODE_NOTE:

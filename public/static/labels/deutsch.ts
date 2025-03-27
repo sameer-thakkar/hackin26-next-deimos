@@ -569,9 +569,9 @@ export const DE = {
 		},
 	},
 
-	CP_ABOVE_X_YEAR: 'ab {0} Jahre',
+	CP_ABOVE_X_YEAR: 'Ab {0} Jahren',
 	CP_X_TO_Y_YEAR: '{0} bis {1} Jahre',
-	CP_UNDER_X_YEAR: 'bis {0} Jahre',
+	CP_UNDER_X_YEAR: 'Bis {0} Jahre',
 
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
