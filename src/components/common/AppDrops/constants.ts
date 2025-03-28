@@ -1,8 +1,8 @@
 // App links
 export const DROPS_MOBILE_BANNER_LINK =
-	'https://headout.app.link/drops-mb-banner';
+	'https://headout.app.link/drops-ho-banner';
 export const DROPS_MOBILE_EXIT_INTENT_LINK =
-	'https://headout.app.link/drops-mb-intent';
+	'https://headout.app.link/drops-ho-intent';
 
 // Image and asset URLs
 export const DROPS_LOGO_URL =
@@ -23,19 +23,3 @@ export const DROPS_EXIT_INTENT_QR_CODE_URL =
 export const DROPS_RIVE_URI =
 	'https://cdn-imgix.headout.com/assets/rive/dropsBanner.riv';
 export const dropsExitIntentAvailabilityClickedKey = `drops_shown_intent`;
-
-// List of URLs eligible for Drops banner
-export const DROPS_ELIGIBLE_URLS = [
-	'dubai-tickets.co.burj-khalifa',
-	'miraclegardentickets.com',
-	'desert-safari-dxb.com',
-	'dubai-tickets.co.dubai-global-village-tickets',
-	'dubai-tickets.co.dubai-aquarium',
-	'imgworldstickets.com',
-	'dubai-tickets.co.dubai-frame',
-	'dubai-tickets.co.museum-of-the-future',
-	'dubai-tickets.co.aquaventure-waterpark',
-	'dubai-tickets.co.dubai-dolphinarium',
-	'palmtowertickets.com',
-	'dubai-tickets.co.aya-universe',
-];
