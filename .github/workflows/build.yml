@@ -17,6 +17,8 @@ jobs:
         env:
             APP_ENV: ${{ matrix.env }}
             AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
+        outputs:
+          dockerImageTag: ${{ steps.docker_meta.outputs.version }}
         steps:
             - name: Checkout branch
               uses: actions/checkout@v4
@@ -206,3 +208,22 @@ jobs:
                   path: |
                       ./.next/cache
                   key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
+    
+    qa-automation:
+      needs: build
+      runs-on: ubuntu-latest
+      steps:
+        - name: Print Docker Image Tag
+          run: |
+            echo "Docker Image Tag: ${{ needs.build.outputs.dockerImageTag }}"
+        - name: Run Sanity
+          run: |
+            curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.QaAutomationService/RunTestSuite" \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json' \
+            --data '{
+              "commit_id": "${{ github.sha }}",
+              "tag": "${{ needs.build.outputs.dockerImageTag }}",
+              "test_suite": "SANITY"
+            }'
+             
