@@ -112,7 +112,7 @@ const PromoCodeContent = styled.div`
 	}
 `;
 
-const PromoCodeText = styled.div`
+export const PromoCodeText = styled.div`
 	&& .error-msg {
 		text-decoration: none;
 	}
@@ -128,6 +128,12 @@ const PromoCodeText = styled.div`
 	.promo-label {
 		p {
 			text-decoration: underline;
+		}
+	}
+
+	@media (max-width: 768px) {
+		.error-msg span {
+			font-size: 12px;
 		}
 	}
 `;
