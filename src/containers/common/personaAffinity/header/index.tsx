@@ -44,15 +44,24 @@ import {
 import type { TProps } from './types';
 
 const DynamicWidthContentCarousel = dynamic(
-	() => import('Components/desktop/dynamicWidthContentCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "dynamic-width-content-carousel" */ 'Components/desktop/dynamicWidthContentCarousel'
+		),
 );
 
 const TopAttractionSection = dynamic(
-	() => import('Components/desktop/topAttractionSection'),
+	() =>
+		import(
+			/* webpackChunkName: "top-attraction-section" */ 'Components/desktop/topAttractionSection'
+		),
 );
 
 const MobileTopAttractionSection = dynamic(
-	() => import('Components/mobile/topAttractionSection'),
+	() =>
+		import(
+			/* webpackChunkName: "mobile-top-attraction-section" */ 'Components/mobile/topAttractionSection'
+		),
 );
 
 const Header = ({ currentPersonaId }: TProps) => {

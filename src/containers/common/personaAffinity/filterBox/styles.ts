@@ -70,8 +70,14 @@ export const SwiperContainer = styled.div<{ $stickyTop?: string }>`
 		overflow-x: auto;
 		overflow-y: hidden;
 		margin-bottom: 1.5rem;
+		display: flex;
+		flex-wrap: nowrap;
 
 		padding: 0 1.5rem;
+
+		& > * {
+			flex-shrink: 0;
+		}
 
 		&::-webkit-scrollbar {
 			display: none;

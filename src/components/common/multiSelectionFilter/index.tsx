@@ -15,8 +15,6 @@ import PillSingleSelector from 'Components/common/pillSingleSelector';
 import PlatformUtils from 'Utils/platformUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
-import { MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT } from 'Constants/constants';
-
 import { updateOptionInUrlParams } from './utils';
 
 const MultiSelectionDropDown = dynamic(
@@ -47,9 +45,15 @@ const MultiSelectionFilter = forwardRef<
 		},
 		ref,
 	) => {
-		const [multipleSelectedOptions, setMultipleSelectedOptions] =
-			useState<boolean[]>(selectedOptions);
 		const isDesktop = PlatformUtils.isDesktop();
+		const [tempMobileSelections, setTempMobileSelections] =
+			useState<boolean[]>(selectedOptions);
+
+		// Sync temp selections when selectedOptions changes
+		useEffect(() => {
+			setTempMobileSelections(selectedOptions);
+		}, [selectedOptions]);
+
 		const getOptionsByPosition = (
 			position: TMultiSelectionFilterPosition,
 		) => {
@@ -126,52 +130,82 @@ const MultiSelectionFilter = forwardRef<
 			}
 		}, [urlConfigKey, useUrlUpdates]);
 
-		const handleSelection = ({
+		const handleMultipleSelection = ({
 			identifier,
 			isSelected,
-			move = true,
-			position = TMultiSelectionFilterPosition.DROPDOWN,
+			isReset,
 		}: {
 			identifier: string | number;
 			isSelected: boolean;
-			move?: boolean;
+			isReset?: boolean;
+		}) => {
+			if (isReset) {
+				// Reset temp selections to match parent state
+				setTempMobileSelections([...selectedOptions]);
+				return;
+			}
+
+			const selectedOption = options.find(
+				option => option.id === identifier,
+			);
+			const { id, displayName } = selectedOption!;
+			onMultiOptionClick?.(id, displayName, isSelected);
+
+			if (selectedOption) {
+				const updatedSelectedOptions = [...tempMobileSelections];
+				updatedSelectedOptions[selectedOption.initialIndex] =
+					isSelected;
+				setTempMobileSelections(updatedSelectedOptions);
+			}
+		};
+
+		const handleReset = () => {
+			const newSelections = options.map(() => false);
+			setTempMobileSelections(newSelections);
+			setSelectedOptions(newSelections);
+			onReset?.(options, newSelections);
+		};
+
+		const handleApply = () => {
+			// Update parent state with mobile selections
+			setSelectedOptions([...tempMobileSelections]);
+			setTempMobileSelections([...tempMobileSelections]);
+
+			// Update shown options
+			setShownOptions(() =>
+				sortAndUpdateShownOptions(shownOptions, tempMobileSelections),
+			);
+
+			// Notify parent component
+			onApply?.(options, tempMobileSelections);
+		};
+
+		const handlePillSelection = ({
+			identifier,
+			isSelected,
+			position = TMultiSelectionFilterPosition.PILL,
+		}: {
+			identifier: string | number;
+			isSelected: boolean;
 			position?: TMultiSelectionFilterPosition;
 		}) => {
 			const selectedOption = options.find(
 				option => option.id === identifier,
 			);
 			if (selectedOption) {
-				const updatedSelectedOptions = selectedOptions.map(
-					(isOptionSelected, index) =>
-						index === selectedOption.initialIndex
-							? isSelected
-							: isOptionSelected,
-				);
+				const updatedSelectedOptions = [...selectedOptions];
+				updatedSelectedOptions[selectedOption.initialIndex] =
+					isSelected;
+
+				setSelectedOptions(updatedSelectedOptions);
+				setTempMobileSelections(updatedSelectedOptions);
+
 				if (shownOptions.find(item => item.id === selectedOption.id)) {
 					setShownOptions(() =>
 						sortAndUpdateShownOptions(
 							shownOptions,
 							updatedSelectedOptions,
 						),
-					);
-				}
-
-				setSelectedOptions(updatedSelectedOptions);
-				setMultipleSelectedOptions(updatedSelectedOptions);
-
-				if (move && isSelected) {
-					/**
-					 * need to wait for animation to end, because
-					 * the size of option pill is changing and also
-					 * wait for product cards to load, because they are
-					 * stopping the animation once rendered
-					 */
-					setTimeout(
-						() =>
-							setLastSelectedFromHorizontalCarousel(
-								selectedOption.id,
-							),
-						MULTI_SELECTION_FILTER_ANIMATION_TIMEOUT,
 					);
 				}
 
@@ -186,47 +220,6 @@ const MultiSelectionFilter = forwardRef<
 
 				onSelection?.(selectedOption, position, isSelected);
 			}
-		};
-
-		const handleMultipleSelection = ({
-			identifier,
-			isSelected,
-		}: {
-			identifier: string | number;
-			isSelected: boolean;
-		}) => {
-			const selectedOption = options.find(
-				option => option.id === identifier,
-			);
-			const { id, displayName } = selectedOption!;
-			onMultiOptionClick?.(id, displayName, isSelected);
-			if (selectedOption) {
-				const updatedSelectedOptions = multipleSelectedOptions.map(
-					(isOptionSelected, index) =>
-						index === selectedOption.initialIndex
-							? isSelected
-							: isOptionSelected,
-				);
-				setMultipleSelectedOptions([...updatedSelectedOptions]);
-			}
-		};
-
-		const handleReset = () => {
-			onReset?.(options, selectedOptions);
-			setSelectedOptions(options.map(() => false));
-			setMultipleSelectedOptions(options.map(() => false));
-		};
-		const handleApply = () => {
-			setSelectedOptions([...multipleSelectedOptions]);
-
-			setShownOptions(() =>
-				sortAndUpdateShownOptions(
-					shownOptions,
-					multipleSelectedOptions,
-				),
-			);
-
-			onApply?.(options, multipleSelectedOptions);
 		};
 
 		const dropdownOptions = getOptionsByPosition(
@@ -252,19 +245,20 @@ const MultiSelectionFilter = forwardRef<
 						}}
 						isSelected={selectedOptions[initialIndex]}
 						onSelect={() =>
-							handleSelection({
+							handlePillSelection({
 								identifier: id,
 								isSelected: true,
 								position: TMultiSelectionFilterPosition.PILL,
 							})
 						}
 						onDeselect={() =>
-							handleSelection({
+							handlePillSelection({
 								identifier: id,
 								isSelected: false,
 								position: TMultiSelectionFilterPosition.PILL,
 							})
 						}
+						id={id.toString()}
 					/>
 				);
 			},
@@ -280,21 +274,24 @@ const MultiSelectionFilter = forwardRef<
 					<div>
 						<MultiSelectionDropDown
 							options={dropdownOptions}
-							optionsStates={
+							optionsStates={selectedOptions}
+							onSelect={(
+								_index,
+								isSelected,
+								identifier,
+								isReset,
+							) =>
 								isDesktop
-									? selectedOptions
-									: multipleSelectedOptions
-							}
-							onSelect={(_index, isSelected, identifier) =>
-								isDesktop
-									? handleSelection({
+									? handlePillSelection({
 											identifier,
 											isSelected,
-											move: false,
+											position:
+												TMultiSelectionFilterPosition.DROPDOWN,
 									  })
 									: handleMultipleSelection({
 											identifier,
 											isSelected,
+											isReset,
 									  })
 							}
 							onReset={handleReset}
@@ -303,6 +300,7 @@ const MultiSelectionFilter = forwardRef<
 							isDesktop={isDesktop}
 							drawerAsPortal={!!stickyTop}
 							onDropdownClick={onMultiSelectDropdownClick}
+							tempMobileSelections={tempMobileSelections}
 						/>
 					</div>
 				</Conditional>

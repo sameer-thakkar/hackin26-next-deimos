@@ -45,7 +45,6 @@ const DummyPrice = styled.div`
 const DummyCard = styled.div`
 	min-width: 17.625rem;
 	min-height: 14.375rem;
-	margin-right: 0.625rem;
 	display: grid;
 	grid-gap: 0.75rem;
 

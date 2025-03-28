@@ -1,9 +1,9 @@
+import { Filters, Icon } from '@headout/eevee';
+import CrossSvg from '@headout/onix/web/ui/cross/Cross';
+import { getEntityIcon } from '@headout/onix/web/utils/index';
+
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { CrossSvg } from 'Assets/svg/crossIcon';
-
-import { Container, Icon } from './styles';
 import type { TProps } from './types';
 
 const PillSingleSelector = ({
@@ -12,23 +12,41 @@ const PillSingleSelector = ({
 	isSelected = false,
 	onSelect,
 	onDeselect,
-	className,
-	dataSelector,
+	id,
 }: TProps) => {
+	const categoryIcon = getEntityIcon({
+		entityId: id,
+		isCategory: false,
+	});
+
 	return (
-		<Container
-			$isSelected={isSelected}
+		<Filters
+			variant='chip selector'
+			text={text}
+			state={isSelected ? 'applied' : 'default'}
+			size='small'
 			onClick={isSelected ? onDeselect : onSelect}
-			className={className}
-			data-selector={dataSelector}
-			key={dataSelector}
-		>
-			<Conditional if={icon?.url}>
-				<Icon $svgUrl={icon!.url} $isActive={isSelected} />
-			</Conditional>
-			<LSpan className='pill-selector-text'>{text}</LSpan>
-			<CrossSvg className='pill-selector-unselect-icon' />
-		</Container>
+			leadingIcon={
+				<Conditional if={icon?.url}>
+					<Icon
+						svg={categoryIcon}
+						name={id}
+						aria-label={`${text} icon`}
+						width={16}
+						height={16}
+					/>
+				</Conditional>
+			}
+			trailingIcon={
+				!!isSelected && (
+					<Icon
+						svg={CrossSvg}
+						name='cross'
+						aria-label={`${text} cross icon`}
+					/>
+				)
+			}
+		/>
 	);
 };
 

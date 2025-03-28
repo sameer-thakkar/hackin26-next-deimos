@@ -158,32 +158,26 @@ export const SubCategoryCardContainer = styled.div<{
 	border-radius: 0.25rem;
 	background: ${colors.WHITE};
 	cursor: pointer;
-
 	a:not(.block):not(sup) {
 		font-size: unset;
 		line-height: unset;
 		text-decoration: unset;
 	}
-
 	.sub-category-name {
 		color: ${colors.GREY['44']};
 		white-space: nowrap;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	}
-
 	&.selected {
 		background: ${colors.PURPS_LEVEL[10]};
 		border: 0.0625rem solid ${colors.PURPS_LEVEL[10]};
-
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
-
 		.sub-category-icon img {
 			${EntityIconActiveStyles}
 		}
 	}
-
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 		css`
@@ -191,16 +185,13 @@ export const SubCategoryCardContainer = styled.div<{
 			padding: 0.5rem 0 0.75rem 0;
 			border-radius: unset;
 			position: relative;
-
 			.sub-category-icon {
 				margin-left: 0;
 			}
-
 			&.selected {
 				border: unset;
 				background: ${colors.WHITE};
 			}
-
 			&.selected:after {
 				position: absolute;
 				content: '';
@@ -211,38 +202,30 @@ export const SubCategoryCardContainer = styled.div<{
 				width: 100%;
 			}
 		`};
-
 	@media only screen and (min-width: 768px), print {
 		padding: 0.6875rem 0.9375rem;
 		max-height: 2.75rem;
-
 		.sub-category-name {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		}
-
 		&:hover {
 			background: ${colors.PURPS_LEVEL[10]};
 			border: 0.0625rem solid ${colors.PURPS_LEVEL[10]};
-
 			.sub-category-name {
 				color: ${colors.PURPS};
 			}
-
 			.sub-category-icon img {
 				${EntityIconActiveStyles}
 			}
 		}
-
 		${({ $variant }) =>
 			$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
 			css`
 				padding: 0.75rem 0;
-
 				&:hover {
 					border: unset;
 					background: ${colors.WHITE};
 				}
-
 				&.selected:after {
 					bottom: 0;
 				}

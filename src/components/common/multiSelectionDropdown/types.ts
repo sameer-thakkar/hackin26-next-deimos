@@ -1,19 +1,20 @@
 export type TProps = {
-	options: {
+	options: Array<{
 		identifier: string | number;
 		title: string;
-		iconUrl?: string;
-	}[];
+	}>;
+	optionsStates: boolean[];
 	onSelect: (
 		index: number,
 		isSelected: boolean,
 		identifier: string | number,
+		isReset?: boolean,
 	) => void;
-	onReset: () => void;
+	isDesktop: boolean;
+	onReset?: () => void;
 	onApply?: () => void;
-	optionsStates: Array<boolean>;
 	className?: string;
-	isDesktop?: boolean;
 	drawerAsPortal?: boolean;
 	onDropdownClick?: () => void;
+	tempMobileSelections?: boolean[];
 };

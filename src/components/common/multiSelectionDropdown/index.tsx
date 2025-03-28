@@ -1,18 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 
-import { Button, Checkbox } from '@headout/eevee';
+import { Button, Checkbox, Dropdown, Filters, Icon } from '@headout/eevee';
+import ChevronDownSvg from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
+import ChevronTopSvg from '@headout/onix/web/ui/chevron/stroke/ChevronTop';
+import { getEntityIcon } from '@headout/onix/web/utils/index';
 
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
-import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import {
-	Container as StyledButton,
-	Icon,
-} from 'Components/common/pillSingleSelector/styles';
 import RenderOneOf from 'Components/common/renderOneOf';
 
-import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 import { CrossIconSvg } from 'Assets/svg/shareItems';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
@@ -24,11 +20,8 @@ import {
 	BottomSheetHeaderText,
 	BottomSheetInnerContainer,
 	ButtonsContainer,
-	Container,
-	CountContainer,
-	Dropdown,
-	DropdownItem,
-	DropdownItemInfoContainer,
+	dropDownCheckboxStyles,
+	dropDownContentStyles,
 } from './styles';
 import type { TProps } from './types';
 
@@ -36,172 +29,199 @@ const MultiSelectionDropDown = ({
 	options,
 	onSelect,
 	optionsStates,
-	className,
 	isDesktop,
 	onReset,
 	onApply,
 	drawerAsPortal = false,
 	onDropdownClick,
+	tempMobileSelections,
 }: TProps) => {
 	const [isVisible, setIsVisible] = useState(false);
-	const [showPrevShadow, setShowPrevShadow] = useState(false);
-	const [showNextShadow, setShowNextShadow] = useState(false);
+	// Track temporary mobile selections that only commit on Apply
+	const [mobileSelectedStates, setMobileSelectedStates] =
+		useState(optionsStates);
+
+	// Sync mobile states when dropdown opens or when optionsStates changes
+	useEffect(() => {
+		setMobileSelectedStates(optionsStates);
+	}, [isVisible, optionsStates]);
 
 	const containerRef = useRef<HTMLDivElement>(null);
 	const buttonRef = useRef<HTMLDivElement>(null);
 
-	useCaptureClickOutside(containerRef, () => setIsVisible(false), [
-		buttonRef,
-	]);
+	// Reset tempMobileSelections to match optionsStates when drawer closes
+	const closeDropdown = () => {
+		if (!isDesktop) {
+			onSelect(-1, false, '', true); // Add a flag to indicate this is a reset action
+		}
+		setIsVisible(false);
+	};
+
+	useCaptureClickOutside(
+		containerRef,
+		() => {
+			closeDropdown();
+		},
+		[buttonRef],
+	);
+
 	const handleApply = () => {
+		if (!isDesktop) {
+			// Update parent state with mobile selections
+			mobileSelectedStates.forEach((isSelected, index) => {
+				if (isSelected !== optionsStates[index]) {
+					onSelect(index, isSelected, options[index].identifier);
+				}
+			});
+		}
 		onApply?.();
 		setIsVisible(false);
 	};
 
-	useEffect(() => {
-		if (options.length === 0) return;
-
-		const prevObserver = new IntersectionObserver(
-			([entry]) => setShowPrevShadow(!entry.isIntersecting),
-			{ threshold: 0.5 },
-		);
-		const firstItem = document.querySelector(
-			`[data-dropdown-id="dd-${options[0].identifier}"]`,
-		);
-		if (firstItem) prevObserver.observe(firstItem);
-
-		const nextObserver = new IntersectionObserver(
-			([entry]) => setShowNextShadow(!entry.isIntersecting),
-			{ threshold: 0.5 },
-		);
-		const lastItem = document.querySelector(
-			`[data-dropdown-id="dd-${options[options.length - 1].identifier}"]`,
-		);
-		if (lastItem) nextObserver.observe(lastItem);
-
-		return () => {
-			prevObserver.disconnect();
-			nextObserver.disconnect();
-		};
-	}, [options]);
+	const handleReset = () => {
+		if (!isDesktop) {
+			const newStates = optionsStates.map(() => false);
+			setMobileSelectedStates(newStates);
+			// Update parent state with all deselected
+			newStates.forEach((_, index) => {
+				if (optionsStates[index]) {
+					onSelect(index, false, options[index].identifier);
+				}
+			});
+		}
+		onReset?.();
+		setIsVisible(false);
+	};
 
 	if (!options.length) return null;
 
-	const optionComponents = options.map(
-		({ identifier, title, iconUrl }, index) => {
-			const isSelected = optionsStates[index];
-			return (
-				<DropdownItem
-					$isSelected={isSelected}
-					data-dropdown-id={`dd-${identifier}`}
-					key={identifier}
-				>
-					<DropdownItemInfoContainer>
-						<Conditional if={iconUrl}>
-							<Icon $svgUrl={iconUrl!} $isActive={isSelected} />
-						</Conditional>
-						<LSpan className='dropdown-content-title'>
-							{title}
-						</LSpan>
-					</DropdownItemInfoContainer>
+	const optionComponents = options.map(({ identifier, title }, index) => {
+		// Use tempMobileSelections for mobile checkbox states, but optionsStates for the count
+		const isSelected = isDesktop
+			? optionsStates[index]
+			: tempMobileSelections?.[index] ?? optionsStates[index];
 
-					<Checkbox
-						onCheckedChange={() => {
-							onSelect(index, !isSelected, identifier);
-						}}
-						id={identifier.toString()}
-						size='small'
-						variant='unstyled'
-						css={{
-							'#checkbox-box': {
-								height: '1.125rem',
-								width: '1.125rem',
-							},
-						}}
-						hasCheckAnimation={false}
-						defaultChecked={isSelected ? 'yes' : 'no'}
+		const subCategoryIcon = getEntityIcon({
+			entityId: identifier,
+			isCategory: false,
+		});
+
+		return (
+			<Checkbox
+				key={identifier}
+				onCheckedChange={() => {
+					onSelect(index, !isSelected, identifier);
+				}}
+				id={identifier.toString()}
+				size='small'
+				variant='unstyled'
+				hasCheckAnimation={true}
+				defaultChecked={isSelected ? 'yes' : 'no'}
+				icon={
+					<Icon
+						svg={subCategoryIcon}
+						name={identifier.toString()}
+						aria-label={`${title} icon`}
+						width={16}
+						height={16}
 					/>
-				</DropdownItem>
-			);
-		},
-	);
+				}
+				iconAriaLabel={`${title} icon`}
+				text={title}
+				labelAlignment='leading'
+				className={dropDownCheckboxStyles}
+			/>
+		);
+	});
 
+	// Always use optionsStates for the count
 	const numberOfSelectedItems = optionsStates.filter(
 		isSelected => isSelected,
 	).length;
 
 	return (
-		<Container
-			$showNextShadow={showNextShadow}
-			$showPrevShadow={showPrevShadow}
-			$isVisible={isVisible}
-			className={className}
-			$isSelected={numberOfSelectedItems > 0}
-		>
-			<StyledButton
-				onClick={() => {
-					setIsVisible(!isVisible);
-					onDropdownClick?.();
-				}}
-				ref={buttonRef}
-			>
-				<CountContainer $isVisible={numberOfSelectedItems > 0}>
-					<LSpan className='counter-text'>
-						{numberOfSelectedItems}
-					</LSpan>
-				</CountContainer>
-				<LSpan className='pill-selector-text'>
-					{strings.CATEGORIES}
-				</LSpan>
-				<ChevronDownSvg />
-			</StyledButton>
+		<Dropdown.Root open={isVisible}>
+			<Dropdown.Trigger asChild>
+				<Filters
+					variant='chip selector'
+					text={strings.CATEGORIES}
+					state={numberOfSelectedItems > 0 ? 'applied' : 'default'}
+					size='small'
+					onClick={() => {
+						setIsVisible(!isVisible);
+						onDropdownClick?.();
+					}}
+					selectedCount={numberOfSelectedItems}
+					counterPosition='leading'
+					trailingIcon={
+						<Icon
+							svg={isVisible ? ChevronTopSvg : ChevronDownSvg}
+							aria-label={
+								isVisible ? 'chevron up' : 'chevron down'
+							}
+						/>
+					}
+				/>
+			</Dropdown.Trigger>
+
 			<RenderOneOf
 				positionalConditions={[Boolean(isDesktop), !isDesktop]}
 			>
-				<Dropdown $isVisible={isVisible} ref={containerRef}>
-					{optionComponents}
-				</Dropdown>
-				<GenericDrawer
-					isVisible={isVisible}
-					setIsVisible={setIsVisible}
-					cta={
-						<ButtonsContainer>
-							<Button
-								as='button'
-								size='medium'
-								variant='tertiary'
-								btnType='black'
-								primaryText={strings.RESET}
-								onClick={onReset}
-								data-qa-marker={'reset-button'}
-								data-qa-id={'reset-button'}
-							/>
-							<Button
-								as='button'
-								size='medium'
-								variant='primary'
-								primaryText={strings.APPLY}
-								onClick={handleApply}
-								data-qa-marker={'apply-button'}
-								data-qa-id={'apply-button'}
-							/>
-						</ButtonsContainer>
-					}
-					asPortal={drawerAsPortal}
-					isOverHeader
-				>
-					<BottomSheetHeader>
-						<BottomSheetHeaderText>
-							{strings.CATEGORIES}
-						</BottomSheetHeaderText>
-						<CrossIconSvg onClick={() => setIsVisible(false)} />
-					</BottomSheetHeader>
-					<BottomSheetInnerContainer>
+				<Dropdown.Portal>
+					<Dropdown.Content
+						className={dropDownContentStyles}
+						onInteractOutside={closeDropdown}
+						onEscapeKeyDown={closeDropdown}
+						side='bottom'
+						align='start'
+					>
 						{optionComponents}
-					</BottomSheetInnerContainer>
-				</GenericDrawer>
+					</Dropdown.Content>
+				</Dropdown.Portal>
+
+				<div ref={containerRef}>
+					<GenericDrawer
+						isVisible={isVisible}
+						setIsVisible={setIsVisible}
+						cta={
+							<ButtonsContainer>
+								<Button
+									as='button'
+									size='medium'
+									variant='tertiary'
+									btnType='black'
+									primaryText={strings.RESET}
+									onClick={handleReset}
+									data-qa-marker={'reset-button'}
+									data-qa-id={'reset-button'}
+								/>
+								<Button
+									as='button'
+									size='medium'
+									variant='primary'
+									primaryText={strings.APPLY}
+									onClick={handleApply}
+									data-qa-marker={'apply-button'}
+									data-qa-id={'apply-button'}
+								/>
+							</ButtonsContainer>
+						}
+						asPortal={drawerAsPortal}
+						isOverHeader
+					>
+						<BottomSheetHeader>
+							<BottomSheetHeaderText>
+								{strings.CATEGORIES}
+							</BottomSheetHeaderText>
+							<CrossIconSvg onClick={closeDropdown} />
+						</BottomSheetHeader>
+						<BottomSheetInnerContainer>
+							{optionComponents}
+						</BottomSheetInnerContainer>
+					</GenericDrawer>
+				</div>
 			</RenderOneOf>
-		</Container>
+		</Dropdown.Root>
 	);
 };
 

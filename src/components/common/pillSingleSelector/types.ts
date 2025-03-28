@@ -10,4 +10,5 @@ export type TProps = {
 	onDeselect: (...params: any) => void;
 	className?: string;
 	dataSelector?: string;
+	id: string;
 };

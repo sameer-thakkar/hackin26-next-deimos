@@ -7,7 +7,6 @@ const esModules = [
 	'@headout/aqua/src/constants/labels/english',
 	'@headout/eevee',
 	'@headout/onix',
-	'@headout/onix',
 	'@headout/pixie',
 	'@headout/espeon',
 	'preact',
