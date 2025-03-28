@@ -16,9 +16,9 @@ export const DROPS_BOLT_ICON_URL =
 export const DROPS_HIGHLIGHTED_TEXT_LINE_URL =
 	'https://cdn-imgix.headout.com/assets/images/drops/highlighted-text-line.svg';
 export const DROPS_BANNER_QR_CODE_URL =
-	'https://cdn-imgix.headout.com/assets/images/drops/qr-mb-banner.png';
+	'https://cdn-imgix.headout.com/assets/images/drops/qr-ho-banner.png';
 export const DROPS_EXIT_INTENT_QR_CODE_URL =
-	'https://cdn-imgix.headout.com/assets/images/drops/qr-mb-intent.png';
+	'https://cdn-imgix.headout.com/assets/images/drops/qr-ho-intent.png';
 
 export const DROPS_RIVE_URI =
 	'https://cdn-imgix.headout.com/assets/rive/dropsBanner.riv';
