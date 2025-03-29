@@ -485,12 +485,6 @@ class AppElements extends App<Props> {
 			write(HIDE_COOKIE_BANNER_KEY, true);
 		}
 
-		// Add beforePopState handler
-		Router.beforePopState(() => {
-			this.setState({ pageLoaded: false });
-			return true;
-		});
-
 		// Add pageshow event handler for bfcache
 		window.addEventListener('pageshow', event => {
 			if (event.persisted) {
