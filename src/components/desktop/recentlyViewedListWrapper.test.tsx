@@ -52,7 +52,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 				lang='en'
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CTP_CFP_RECENTLY_CHECKED}
+				title={strings.CONTINUE_BOOKING}
 			/>,
 			{
 				initialState,
@@ -88,7 +88,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 				lang='en'
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CTP_CFP_RECENTLY_CHECKED}
+				title={strings.CONTINUE_BOOKING}
 			/>,
 			{
 				initialState,
@@ -119,7 +119,7 @@ describe('Desktop >> RecentlyViewedListWrapper', () => {
 			<RecentlyViewedListWrapper
 				className='class-name'
 				onScrollIntoView={jest.fn}
-				title={strings.CTP_CFP_RECENTLY_CHECKED}
+				title={strings.CONTINUE_BOOKING}
 			/>,
 			{
 				initialState,

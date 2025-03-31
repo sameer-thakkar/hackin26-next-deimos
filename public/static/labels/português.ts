@@ -29,6 +29,7 @@ export const PT = {
 	ONE_EXP_TO_EXPLORE: '{0} experiência para explorar',
 	TOTAL_EXPS_TO_EXPLORE: '{0} experiências para explorar',
 	CTP_CFP_RECENTLY_CHECKED: 'Vistos recentemente',
+	CONTINUE_BOOKING: 'Continuar a reserva',
 
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Melhores recomendações da Headout',
@@ -396,6 +397,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	// FromPrice.jsx
 	SAVE_PERCENT: 'Economize {0}%',
 	SAVE_UPTO_PERCENT: 'Economize até {0}%',
+	OFF_PERCENT: '{0}% de desconto',
 
 	// bottomBar.jsx
 	NEXT: 'Continuar',
@@ -2504,6 +2506,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinos futuros',
+	NEXT_ON_THE_MAP: 'Próximo destino no mapa',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

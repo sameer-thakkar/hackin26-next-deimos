@@ -29,6 +29,7 @@ export const IT = {
 	ONE_EXP_TO_EXPLORE: '{0} esperienza da scoprire',
 	TOTAL_EXPS_TO_EXPLORE: '{0} esperienze da scoprire',
 	CTP_CFP_RECENTLY_CHECKED: 'Visti di recente',
+	CONTINUE_BOOKING: 'Continua a prenotare',
 
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Le migliori proposte di Headout',
@@ -143,6 +144,7 @@ export const IT = {
 	VPVS_STARTS: 'Orario di apertura: {0}',
 	VPVS_CLOSES: 'Orario di chiusura: {0}',
 	SAVE_UPTO_PERCENT: 'Risparmia fino al {0}%',
+	OFF_PERCENT: '{0}% di sconto',
 
 	BBC_CASHBACK_INFO:
 		'Quando prenoti questa esperienza, riceverai un Cashback del {0}. ' +
@@ -2467,6 +2469,7 @@ export const IT = {
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Destinazioni in arrivo',
+	NEXT_ON_THE_MAP: 'Prossima destinazione sulla mappa',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

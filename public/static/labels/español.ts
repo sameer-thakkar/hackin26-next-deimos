@@ -24,6 +24,7 @@ export const ES = {
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
 	CTP_CFP_RECENTLY_CHECKED: 'Visto recientemente',
+	CONTINUE_BOOKING: 'Continuar con la reserva',
 
 	CITY_PAGE_TOP_EXP: 'Las mejores experiencias',
 	CITY_PAGE_TOP_ATTR: 'Las mejores atracciones',
@@ -401,6 +402,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	// FromPrice.jsx
 	SAVE_PERCENT: 'Ahorra {0}%',
 	SAVE_UPTO_PERCENT: 'Ahorra hasta un {0}%',
+	OFF_PERCENT: '{0} % de descuento',
 
 	// bottomBar.jsx
 	NEXT: 'Continuar',
@@ -2486,6 +2488,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Próximos destinos',
+	NEXT_ON_THE_MAP: 'Siguiente en el mapa',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

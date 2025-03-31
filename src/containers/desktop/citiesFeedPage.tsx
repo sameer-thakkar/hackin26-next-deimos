@@ -315,7 +315,7 @@ const CitiesPageElements = ({
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
 							HOME_PAGE.RECENTLY_VIEWED,
 						)}
-						title={strings.CTP_CFP_RECENTLY_CHECKED}
+						title={strings.CONTINUE_BOOKING}
 						lang={lang}
 					/>
 					{availableRecommendedProductIds?.length > 0 ? (

@@ -908,6 +908,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_UNAVAILABLE: 'Unavailable',
 	FROM: 'from',
 	CMN_SAVE_UPTO_PERCENT: 'Save up to {0}%',
+	OFF_PERCENT: '{0}% off',
 	CMN_NOTE: 'NOTE:',
 	CMN_NEXT: 'NEXT',
 	CMN_SELECT: 'SELECT',
@@ -2013,6 +2014,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Upcoming destinations',
+	NEXT_ON_THE_MAP: 'Next on the map',
+	CONTINUE_BOOKING: 'Continue booking',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

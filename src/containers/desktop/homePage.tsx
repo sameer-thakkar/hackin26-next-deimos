@@ -125,7 +125,7 @@ const HomePage = ({
 					ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
 					HOME_PAGE.RECENTLY_VIEWED,
 				)}
-				title={strings.CTP_CFP_RECENTLY_CHECKED}
+				title={strings.CONTINUE_BOOKING}
 			/>
 			<div className='core-column-container'>
 				<FeedSectionHeader

@@ -10,6 +10,7 @@ export const DE = {
 	ONE_EXP_TO_EXPLORE: '{0} Erlebnis zu entdecken',
 	TOTAL_EXPS_TO_EXPLORE: '{0} Erlebnisse zu entdecken',
 	CTP_CFP_RECENTLY_CHECKED: 'Kürzlich angesehen',
+	CONTINUE_BOOKING: 'Zuletzt angesehen',
 	PPD_MEALS_INCLUDED: 'Inkl. Mahlzeit',
 
 	/* ************* Tourlist Page *************** */
@@ -296,6 +297,7 @@ export const DE = {
 	VPVS_STARTS: 'Öffnungszeit: {0}',
 	VPVS_CLOSES: 'Schließzeit: {0}',
 	SAVE_UPTO_PERCENT: 'Bis zu {0} % Rabatt',
+	OFF_PERCENT: '{0} % Rabatt',
 
 	// dateButton.jsx
 	VPDB_TODAY: 'Heute',
@@ -2387,6 +2389,7 @@ export const DE = {
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Kommende Reiseziele',
+	NEXT_ON_THE_MAP: 'Als nächstes auf der Karte',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

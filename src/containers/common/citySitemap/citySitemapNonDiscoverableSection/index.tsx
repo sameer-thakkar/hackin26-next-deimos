@@ -54,7 +54,7 @@ const CitySitemapNonDiscoverableSection = ({
 	return (
 		<StyledCitySitemapNonDiscoverableSectionWrapper>
 			<div className='content-wrapper'>
-				<LH2 className='heading'>{strings.UPCOMING_DESTINATIONS}</LH2>
+				<LH2 className='heading'>{strings.NEXT_ON_THE_MAP}</LH2>
 				<div className='non-discoverable-cities-grid'>
 					{nonDiscoverableCityCodes.map((cityCode: string) => (
 						<NonDiscoverableCityItem

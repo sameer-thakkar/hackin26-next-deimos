@@ -14,6 +14,7 @@ export const NL = {
 	ONE_EXP_TO_EXPLORE: '{0} ervaring om te ontdekken',
 	TOTAL_EXPS_TO_EXPLORE: '{0} ervaringen om te ontdekken',
 	CTP_CFP_RECENTLY_CHECKED: 'Recent bekeken',
+	CONTINUE_BOOKING: 'Boeking voortzetten',
 
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Suggesties van Headout',
@@ -891,6 +892,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CMN_UNAVAILABLE: 'Niet beschikbaar',
 	FROM: 'Van',
 	CMN_SAVE_UPTO_PERCENT: 'Bespaar tot {0}%',
+	OFF_PERCENT: '{0}% korting',
 	CMN_NOTE: 'NOTITIE:',
 	CMN_NEXT: 'VOLGENDE',
 	CMN_SELECT: 'SELECTEER',
@@ -1936,6 +1938,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// City SiteMap
 	UPCOMING_DESTINATIONS: 'Aankomende bestemmingen',
+	NEXT_ON_THE_MAP: 'De volgende op de kaart',
 
 	// SELECT_PAGE_EXPERIMENT
 	NEW_SELECT_PAGE: {

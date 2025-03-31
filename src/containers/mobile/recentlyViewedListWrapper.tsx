@@ -63,7 +63,7 @@ const RecentlyViewedListWrapper = ({
 		'mini-product-card-list': showMiniProductCard,
 	});
 
-	const pageHeading = strings.CTP_CFP_RECENTLY_CHECKED;
+	const pageHeading = strings.CONTINUE_BOOKING;
 	const parentIdentifier = createSanitisedIdentifer(pageHeading);
 	const trackViewExperienceCard = ({
 		id,

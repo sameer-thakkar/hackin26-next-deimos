@@ -994,9 +994,7 @@ export const getSavingsString = (
 		savingsString = `${saveString} + ${cashbackString}`;
 	} else {
 		savingsString = strings.formatString(
-			saveStringOverride
-				? saveStringOverride
-				: strings.CMN_SAVE_UPTO_PERCENT,
+			saveStringOverride ? saveStringOverride : strings.OFF_PERCENT,
 			Math.round(savings),
 		);
 	}

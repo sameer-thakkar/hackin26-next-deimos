@@ -2708,7 +2708,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             class="notranslate heading-text"
             data-qa-marker="qaid-heading-2"
           >
-            You recently checked out
+            Continue booking
           </h2>
         </div>
       </div>
@@ -2721,7 +2721,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-0"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-28984"
+            data-unique-id="CONTINUE_BOOKING-28984"
           >
             <div
               class="c19 product-card"
@@ -2867,7 +2867,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-1"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-6732"
+            data-unique-id="CONTINUE_BOOKING-6732"
           >
             <div
               class="c19 product-card"
@@ -3018,7 +3018,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-2"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-17700"
+            data-unique-id="CONTINUE_BOOKING-17700"
           >
             <div
               class="c19 product-card"
@@ -3176,7 +3176,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-3"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-16683"
+            data-unique-id="CONTINUE_BOOKING-16683"
           >
             <div
               class="c19 product-card"
@@ -3362,7 +3362,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 10%
+                        10% off
                       </div>
                     </div>
                   </div>
@@ -3373,7 +3373,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-4"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-27320"
+            data-unique-id="CONTINUE_BOOKING-27320"
           >
             <div
               class="c19 product-card"
@@ -3531,7 +3531,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-5"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-25938"
+            data-unique-id="CONTINUE_BOOKING-25938"
           >
             <div
               class="c19 product-card"
@@ -3715,7 +3715,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 49%
+                        49% off
                       </div>
                     </div>
                   </div>
@@ -3726,7 +3726,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-6"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-2903"
+            data-unique-id="CONTINUE_BOOKING-2903"
           >
             <div
               class="c19 product-card"
@@ -3907,7 +3907,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-7"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-17854"
+            data-unique-id="CONTINUE_BOOKING-17854"
           >
             <div
               class="c19 product-card"
@@ -4088,7 +4088,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-8"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-13402"
+            data-unique-id="CONTINUE_BOOKING-13402"
           >
             <div
               class="c19 product-card"
@@ -4269,7 +4269,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-9"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-17447"
+            data-unique-id="CONTINUE_BOOKING-17447"
           >
             <div
               class="c19 product-card"
@@ -4449,7 +4449,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 3%
+                        3% off
                       </div>
                     </div>
                   </div>
@@ -4460,7 +4460,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-10"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-1866"
+            data-unique-id="CONTINUE_BOOKING-1866"
           >
             <div
               class="c19 product-card"
@@ -4647,7 +4647,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-11"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-6028"
+            data-unique-id="CONTINUE_BOOKING-6028"
           >
             <div
               class="c19 product-card"
@@ -4805,7 +4805,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-12"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-3241"
+            data-unique-id="CONTINUE_BOOKING-3241"
           >
             <div
               class="c19 product-card"
@@ -4986,7 +4986,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-13"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-27940"
+            data-unique-id="CONTINUE_BOOKING-27940"
           >
             <div
               class="c19 product-card"
@@ -5131,7 +5131,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-14"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-3022"
+            data-unique-id="CONTINUE_BOOKING-3022"
           >
             <div
               class="c19 product-card"
@@ -5317,7 +5317,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 14%
+                        14% off
                       </div>
                     </div>
                   </div>
@@ -5328,7 +5328,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           <div
             class="c18 product-card-wrap product-card-v2 product-card-on-visible"
             data-qa-marker="recently-viewed-product-card-15"
-            data-unique-id="YOU_RECENTLY_CHECKED_OUT-3336"
+            data-unique-id="CONTINUE_BOOKING-3336"
           >
             <div
               class="c19 product-card"
@@ -7029,7 +7029,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 12%
+                        12% off
                       </div>
                     </div>
                   </div>
@@ -7555,7 +7555,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                         class="c36"
                         data-qa-marker="qaid-product-card-saved-tag"
                       >
-                        Save up to 50%
+                        50% off
                       </div>
                     </div>
                   </div>
