@@ -26893,7 +26893,8 @@ export const comboBookingAndPricing = {
 				toDate: '2023-09-23',
 				currencyCode: 'MYR',
 				seatingChartUpload: null,
-				seatmapEmbeddedUrl: null,
+				seatmapEmbeddedUrlV2: null,
+				seatMapEmbeddedUrl: null,
 				currency: {
 					code: 'MYR',
 					currencyName: 'Malaysian Ringgit',

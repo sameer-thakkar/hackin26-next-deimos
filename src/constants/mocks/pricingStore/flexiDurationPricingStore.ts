@@ -12104,6 +12104,7 @@ export const flexiDurationPricingStore = {
 				toDate: '2023-11-16',
 				currencyCode: 'INR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'INR',

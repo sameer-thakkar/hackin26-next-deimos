@@ -183384,6 +183384,7 @@ export const comboBookingStore = {
 				toDate: '2023-10-20',
 				currencyCode: 'MYR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'MYR',
@@ -364742,6 +364743,7 @@ export const comboBookingStore = {
 				toDate: '2023-10-20',
 				currencyCode: 'MYR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'MYR',

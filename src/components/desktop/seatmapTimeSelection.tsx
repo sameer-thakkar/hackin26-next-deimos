@@ -346,7 +346,11 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			booking: { id },
 			setSeatmapIframeLoaded,
 		} = this.props;
-		const { seatmapEmbeddedUrl } = pricing;
+		const {
+			seatmapEmbeddedUrl: seatmapEmbeddedUrlV1,
+			seatmapEmbeddedUrlV2,
+		} = pricing;
+
 		const {
 			currentSelectedSeats: seats,
 			// @ts-expect-error TS(2339): Property 'currentCurrency' does not exist on type ... Remove this comment to see the full error message
@@ -383,7 +387,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							marginHeight='0'
 							frameBorder='0'
 							key={`${date}-${filteredTime}-${this.refreshTime}`}
-							src={seatmapEmbeddedUrl}
+							src={seatmapEmbeddedUrlV2 || seatmapEmbeddedUrlV1}
 							ref={node => (this.seatmapIframe = node) as any}
 							onLoad={() => {
 								this.onIframeLoaded(this.deviceType);
@@ -395,7 +399,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 									severity: 'WARNING',
 									metaData: {
 										error: e,
-										seatmapurl: seatmapEmbeddedUrl,
+										seatmapurl:
+											seatmapEmbeddedUrlV2 ||
+											seatmapEmbeddedUrlV1,
 									},
 								});
 							}}

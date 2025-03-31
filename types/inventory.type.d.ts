@@ -8,6 +8,7 @@ type InventoryApiV7Response = {
 		type: string;
 		url: string;
 	};
+	seatmapEmbeddedUrlV2?: string;
 	seatmapEmbeddedUrl?: string;
 	toDate: string;
 };

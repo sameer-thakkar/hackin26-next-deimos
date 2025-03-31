@@ -24036,6 +24036,7 @@ export const initialStateForSelectMultiDate = {
 				toDate: new Date('2023-09-30'),
 				currencyCode: 'SEK',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'SEK',
@@ -33815,6 +33816,7 @@ export const initialStateForGroupedPax = {
 				toDate: new Date('2024-11-01'),
 				currencyCode: 'INR',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'INR',
@@ -57824,6 +57826,7 @@ export const initialStateForUnlimitedInventory = {
 				toDate: new Date('2023-09-30'),
 				currencyCode: 'SEK',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				currency: {
 					code: 'SEK',
@@ -82977,6 +82980,7 @@ export const initialStateForSelect = {
 				toDate: new Date('2023-09-30'),
 				currencyCode: 'SEK',
 				seatingChartUpload: null,
+				seatmapEmbeddedUrlV2: null,
 				seatmapEmbeddedUrl: null,
 				userFields,
 				currency: {
