@@ -146,6 +146,7 @@ const partnerInfoLabel = css({
 
 const inlineEl = css({
 	display: 'inline',
+	textAlign: 'left',
 });
 
 export const Summary = ({

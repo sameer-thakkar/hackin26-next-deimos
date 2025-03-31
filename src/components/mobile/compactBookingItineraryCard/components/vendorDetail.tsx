@@ -19,6 +19,11 @@ const layoutStyle = css({
 	},
 });
 
+const inlineELStyle = css({
+	display: 'inline',
+	textAlign: 'left',
+});
+
 export const VendorDetails = ({
 	ids,
 	openVendorSwipesheet,
@@ -45,16 +50,14 @@ export const VendorDetails = ({
 
 	return (
 		<button className={layoutStyle} onClick={onClickHandler}>
-			<div className={css({ display: 'inline' })}>
+			<div className={inlineELStyle}>
 				{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
 			</div>
 			<LinkCTA
 				as='button'
 				text={getSupplyPartnersFormattedName(supplyPartnersLegalInfo)}
 				size='small'
-				className={css({
-					display: 'inline',
-				})}
+				className={inlineELStyle}
 			/>
 		</button>
 	);
