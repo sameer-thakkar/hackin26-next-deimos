@@ -469,6 +469,10 @@ const CitiesPageElements = ({
 		cityCode?.toUpperCase(),
 	);
 
+	const SectionContainer = styled.div`
+		padding: 0 1rem;
+	`;
+
 	return (
 		<CityPageWrapper
 			className={showRevampedCityPage ? 'revamped-city-page' : ''}
@@ -673,16 +677,18 @@ const CitiesPageElements = ({
 				</>
 			</Conditional>
 			<Conditional if={!showRevampedCityPage}>
-				<ThingsToDoSection
-					cityDisplayName={cityDisplayName}
-					cityCode={cityCode}
-					lang={paramLang}
-					onScrollIntoView={trackSectionViews(
-						ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-						CITY_PAGE.BROWSE_BY_THEMES,
-					)}
-					isMobile
-				/>
+				<SectionContainer>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={paramLang}
+						onScrollIntoView={trackSectionViews(
+							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+							CITY_PAGE.BROWSE_BY_THEMES,
+						)}
+						isMobile
+					/>
+				</SectionContainer>
 			</Conditional>
 			<Conditional if={!showRevampedCityPage}>
 				<ReviewSection city={cityCode} />

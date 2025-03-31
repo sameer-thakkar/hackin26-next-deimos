@@ -57,7 +57,7 @@ const RowWrapper = styled.div`
 	align-items: flex-start;
 
 	svg {
-		margin-top: 0.3125rem;
+		margin-top: 0.4375rem;
 		width: 0.875rem;
 		height: 0.875rem;
 	}
@@ -69,7 +69,7 @@ const RowWrapper = styled.div`
 
 const Content = styled.div`
 	flex: 1;
-	margin: 0rem 0.875rem 0.625rem 0.875rem;
+	margin: 0.3125rem 0.875rem 0.3125rem 0.875rem;
 
 	.pitch-content-heading {
 		font-size: 0.875rem;

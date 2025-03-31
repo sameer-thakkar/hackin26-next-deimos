@@ -48,7 +48,7 @@ export const ProductName = styled.h1<{ $hasRedesignedDescriptors: boolean }>`
 			: '0.125rem 1.5rem 1.5rem 1.5rem'};
 `;
 
-export const ProductRating = styled.button`
+export const ProductRating = styled.button<{ $isSafariMobile: boolean }>`
 	display: flex;
 	align-items: center;
 	padding: 0.125rem 0.25rem;
@@ -82,6 +82,7 @@ export const ProductRating = styled.button`
 	}
 
 	svg {
-		margin-top: 0.125rem;
+		margin-top: ${({ $isSafariMobile }) =>
+			$isSafariMobile ? '0' : '0.125rem'};
 	}
 `;

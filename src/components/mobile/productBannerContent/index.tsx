@@ -8,6 +8,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { getLocalizedCount } from 'Utils/localizationUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
@@ -71,6 +72,12 @@ const ProductBannerContent = ({
 		}
 	}, []);
 
+	const isSafari = PlatformUtils.isSafari(
+		typeof window !== 'undefined' ? window?.navigator?.userAgent : '',
+	);
+	const isMobile = !PlatformUtils.isDesktop();
+	const isSafariMobile = isSafari && isMobile;
+
 	return (
 		<>
 			<CategoryRatingText>
@@ -81,6 +88,7 @@ const ProductBannerContent = ({
 				</Conditional>
 
 				<ProductRating
+					$isSafariMobile={isSafariMobile}
 					ref={productRatingRef}
 					onClick={onRatingClick}
 					aria-label='Read product ratings'
