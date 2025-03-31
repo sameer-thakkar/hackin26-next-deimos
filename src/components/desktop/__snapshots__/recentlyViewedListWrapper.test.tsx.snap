@@ -422,6 +422,8 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
 
 .c10 {
   grid-area: tour-name;
+  width: 100%;
+  overflow: hidden;
 }
 
 .c10 span {
@@ -432,6 +434,7 @@ exports[`Desktop >> RecentlyViewedListWrapper should render the RecentlyViewedLi
   -webkit-line-clamp: 3;
   overflow: hidden;
   padding-bottom: 1px;
+  word-break: break-word;
 }
 
 .c1 {

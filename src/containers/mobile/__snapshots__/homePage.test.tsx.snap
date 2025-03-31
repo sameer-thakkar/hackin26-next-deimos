@@ -1116,6 +1116,8 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 
 .c24 {
   grid-area: tour-name;
+  width: 100%;
+  overflow: hidden;
 }
 
 .c24 span {
@@ -1126,6 +1128,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-line-clamp: 3;
   overflow: hidden;
   padding-bottom: 1px;
+  word-break: break-word;
 }
 
 .c46 {

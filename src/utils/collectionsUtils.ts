@@ -386,6 +386,7 @@ export const getTopCollectionCardInfoByCityCode = (
 		state,
 		cityCode || GLOBAL_CITY_CODE,
 	);
+
 	return (
 		collectionIds &&
 		collectionIds.length > 0 &&

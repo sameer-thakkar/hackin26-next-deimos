@@ -408,6 +408,8 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
 
 .c6 {
   grid-area: tour-name;
+  width: 100%;
+  overflow: hidden;
 }
 
 .c6 span {
@@ -418,6 +420,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   -webkit-line-clamp: 3;
   overflow: hidden;
   padding-bottom: 1px;
+  word-break: break-word;
 }
 
 @media (min-width:768px) {

@@ -42,7 +42,7 @@ export const ProductCard = styled.div<{
 		margin: ${props => ((props as any).isProductPage ? '0 1rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
 			fullWidthCards || isTopPicks
-				? 'calc(100vw - 3rem)'
+				? '100%'
 				: isComparisonTable
 				? '24rem'
 				: '17rem'};
@@ -335,6 +335,9 @@ export const StyledProductCardTitleWrapper = styled.div<{
 	$hasSubtext?: boolean;
 }>`
 	grid-area: tour-name;
+	width: 100%;
+	overflow: hidden;
+
 	span {
 		overflow: hidden;
 		white-space: break-spaces;
@@ -344,5 +347,6 @@ export const StyledProductCardTitleWrapper = styled.div<{
 		overflow: hidden;
 		// this is added so that overflow hidden does not clips away smallcased g and y from bottom - DIS-2724
 		padding-bottom: 1px;
+		word-break: break-word;
 	}
 `;
