@@ -14,7 +14,6 @@ import { HtmlContent } from './htmlContent';
 
 const Container = styled.div<{
 	$size: string;
-	$overflow: 'hidden' | 'visible';
 }>`
 	margin-top: ${props => (props.$size === 'md' ? '0' : '1.5rem')};
 
@@ -32,12 +31,6 @@ const Container = styled.div<{
 				outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
 				outline-offset: 0.125rem;
 				border-radius: 0.25rem;
-			}
-
-			> div {
-				> div {
-					overflow: ${props => props.$overflow};
-				}
 			}
 		}
 
@@ -75,7 +68,6 @@ const AccordionContentSection = ({
 	size,
 	containerClass,
 	containerDataQAMarker,
-	overflow = 'hidden',
 }: AccordionContentSectionProps) => {
 	const accordionRef = useRef<HTMLUListElement>(null);
 
@@ -122,7 +114,6 @@ const AccordionContentSection = ({
 			$size={size as string}
 			className={classNames('accordion-content', containerClass)}
 			data-qa-marker={containerDataQAMarker}
-			$overflow={overflow}
 		>
 			<Accordion ref={accordionRef}>
 				<AccordionItem
