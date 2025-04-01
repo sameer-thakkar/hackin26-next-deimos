@@ -8,24 +8,21 @@ import classNames from 'classnames';
 import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button, Icon } from '@headout/eevee';
-import Help from '@headout/onix/web/ui/stroke/Help';
+import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
-import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
-import Loader from 'Components/common/loader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
+import HelpButton from 'Components/desktop/HelpButton';
 import HoverLink from 'Components/desktop/hoverLink';
 import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
 
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
-import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
 import {
 	getCollectionLimit,
@@ -39,7 +36,6 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { isWhitelabel } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -553,12 +549,6 @@ const AppDownloadSection = styled.div`
 	}
 `;
 
-const helpIconStylesOverride = css({
-	'& svg': {
-		marginBottom: 'space.2',
-	},
-});
-
 const languageCurrencySelectorLightStylesOverride = css({
 	_focus: {
 		backgroundColor: 'core.grey.100',
@@ -984,8 +974,6 @@ class HeaderElements extends React.Component<
 		} = this.state;
 		const {
 			landingUrl,
-			host,
-			fetchingStatus,
 			location,
 			paramLang,
 			currentCityCode,
@@ -1025,14 +1013,6 @@ class HeaderElements extends React.Component<
 			showSearch &&
 			!doesCurrentRouteIncludeString('/audio-guide', location) &&
 			!isAppTicketsPage;
-
-		const isConfirmationPage = doesCurrentRouteIncludeString(
-			'/confirmation',
-			location,
-		);
-
-		const isWhiteLabelConfirmationPage =
-			isWhitelabel({ host }) && isConfirmationPage;
 
 		return (
 			<HeaderWrapperStyled
@@ -1126,57 +1106,7 @@ class HeaderElements extends React.Component<
 							</Conditional>
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
-								<Button
-									as='anchor'
-									href={
-										isWhiteLabelConfirmationPage
-											? 'https://www.headout.com/help'
-											: `${
-													paramLang &&
-													paramLang !== 'en'
-														? `/${paramLang}`
-														: ''
-											  }/help/`
-									}
-									target='_blank'
-									rel='noreferrer'
-									data-qa-marker='help-button'
-									onClick={() =>
-										trackEvent({
-											eventName:
-												'Help Navbar Button Clicked',
-										})
-									}
-									primaryText={strings.CMN_CONTACT.help}
-									icon={
-										<Icon
-											svg={Help}
-											height={14}
-											width={16}
-											className={helpIconStylesOverride}
-										/>
-									}
-									iconPosition='leading'
-									width='fit-content'
-									btnType='transparent'
-									variant={
-										isTransparentHeader || isDarkPurpleBg
-											? 'tertiary'
-											: 'primary'
-									}
-									size='small'
-								/>
-
-								<Conditional if={!this.hideSignUpBox()}>
-									<HeaderLoginBox
-										// @ts-expect-error TS(2769): No overload matches this call.
-										secondaryButton={
-											isTransparentHeader ||
-											isDarkPurpleBg
-										}
-									/>
-									<Loader fetchingStatus={fetchingStatus} />
-								</Conditional>
+								<HelpButton />
 							</Conditional>
 						</div>
 					</div>

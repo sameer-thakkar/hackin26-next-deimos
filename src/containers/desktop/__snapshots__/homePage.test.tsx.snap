@@ -936,7 +936,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c41 {
-  padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
+  padding: 0.125rem 0.375rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
   -webkit-letter-spacing: 0.0125rem;

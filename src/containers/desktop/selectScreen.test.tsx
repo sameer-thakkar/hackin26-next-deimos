@@ -38,7 +38,7 @@ describe('Desktop >> SelectScreen', () => {
 		const links = screen.getAllByRole('link');
 		const homeLink = links[0];
 		const ticketsLink = links[1];
-		const helpLink = links[2];
+
 		expect(
 			screen.getByText(/1. Guided Tour of Vatican Museums &.../),
 		).toBeInTheDocument();
@@ -52,7 +52,6 @@ describe('Desktop >> SelectScreen', () => {
 			'/book/9379/select?date=2023-09-25&tourId=17000&variantId=17170',
 		);
 		expect(screen.getByText(/Confirm & pay/)).toBeInTheDocument();
-		expect(helpLink).toHaveAttribute('href', '/help');
 
 		expect(screen.getByText('More dates')).toBeInTheDocument();
 		expect(screen.getByText('What do you prefer?')).toBeInTheDocument();

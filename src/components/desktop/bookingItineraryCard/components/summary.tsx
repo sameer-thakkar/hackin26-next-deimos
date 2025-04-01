@@ -104,14 +104,13 @@ const LivePricingContainer = styled.div<{
 }>`
 	margin-top: 1rem;
 	margin-bottom: 1rem;
-	border-bottom: 1px solid ${colors.GREY_DS.G6};
 	${getRemValuesForStyling({
 		'padding-inline': 16,
 	})}
 
 	${({ $isLivePricingDisclaimerVisible }) =>
 		$isLivePricingDisclaimerVisible &&
-		'margin-top: 0.75rem; margin-left: -1rem; margin-right: -1rem;'}
+		`margin-top: 0.75rem; margin-left: -1rem; margin-right: -1rem; border-bottom: 1px solid ${colors.GREY_DS.G6};`}
 
 	${LivePriceStripContainer} {
 		background: linear-gradient(

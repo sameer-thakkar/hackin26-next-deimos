@@ -1,21 +1,15 @@
 import React, { useEffect } from 'react';
 import { connect } from 'react-redux';
-import Link from 'next/link';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-
 import Logo from 'Containers/common/logo';
 
 import Conditional from 'Components/common/conditional';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
+import HelpButton from 'Components/desktop/HelpButton';
 
-import { HelpIcon } from 'Assets/svg/header/HelpIcon';
-
-import { trackEvent } from 'Utils/analytics';
 import { debounce } from 'Utils/gen';
 import {
 	getBooking,
@@ -30,48 +24,7 @@ import {
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
 import HeaderLoginBox from './headerLoginBox';
-
-const HeaderElementSection = styled.div`
-	display: flex;
-	margin-left: 0.375rem;
-	cursor: pointer;
-	padding: 0.5625rem 0.75rem 0.6875rem;
-	position: relative;
-	background: ${colors.WHITE};
-	align-items: center;
-	justify-content: center;
-
-	.descriptionIcon {
-		width: 1rem;
-		height: 1rem;
-	}
-
-	.elementText {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-		margin-left: 0.25rem;
-	}
-
-	.no-margin {
-		margin-left: 0;
-	}
-
-	&:hover {
-		background: ${colors.GREY['F8']};
-		border-radius: 0.25rem;
-	}
-
-	.helpIcon {
-		width: 1rem;
-		height: 1rem;
-	}
-`;
 
 const CheckoutHeader = styled.div`
 	top: 0;
@@ -196,28 +149,7 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 				</div>
 				<div>
 					<Conditional if={showHelpLink}>
-						<Link
-							prefetch={false}
-							href={'/help/'}
-							passHref
-							target='_blank'
-							legacyBehavior
-						>
-							<a
-								onClick={() =>
-									trackEvent({
-										eventName: 'Help Navbar Button Clicked',
-									})
-								}
-							>
-								<HeaderElementSection>
-									<HelpIcon className='h-2.5 w-2 inline' />
-									<LSpan className='elementText'>
-										{strings.HELP}
-									</LSpan>
-								</HeaderElementSection>
-							</a>
-						</Link>
+						<HelpButton />
 					</Conditional>
 				</div>
 				<div>

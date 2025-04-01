@@ -67,7 +67,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 `;
 
 export const SavedTag = styled.div`
-	padding: 0.125rem 0.25rem 0.1875rem 0.25rem;
+	padding: 0.125rem 0.375rem 0.1875rem 0.25rem;
 	color: ${colors.WHITE};
 	border-radius: 0.25rem;
 	letter-spacing: 0.0125rem;
