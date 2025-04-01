@@ -29,11 +29,20 @@ function LinkCTA<Tag extends TLinkElementTypes>({
 		return <EeveeLink as='button' text={text} {...restProps} />;
 	}
 
+	if (!href) {
+		return null;
+	}
+
+	const [pathname, query] = href.split('?');
+	const queryParams = Object.fromEntries(new URLSearchParams(query || ''));
+
 	return (
 		<EeveeLink
 			as={Link}
 			href={{
-				pathname: href,
+				// Separate pathname and query to prevent ? from being encoded as %3F
+				pathname,
+				query: queryParams,
 			}}
 			text={text}
 			{...restProps}
