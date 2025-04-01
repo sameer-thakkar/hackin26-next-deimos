@@ -110,9 +110,9 @@ export const VariantDetailsCard = styled.div<{
 					  position: relative;
 					  a {
 							font-size: 12px;
-							position: absolute;
 							margin-left: 0.2rem;	
-							top: -1.5px;
+							margin-top: -1.5px;
+							line-height: 16px;
 					  }
 				}
 			}
