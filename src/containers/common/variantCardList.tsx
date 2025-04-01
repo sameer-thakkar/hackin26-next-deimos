@@ -26,7 +26,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
-import { getSelectedDate } from 'Utils/stateUtils';
+import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
@@ -125,6 +125,9 @@ const VariantCardList = ({
 	};
 
 	const selectedDate = useSelector(state => getSelectedDate(state, id));
+	const isSelectPageExperimentalFlow = useSelector(state =>
+		getSelectPageExperimentFlow(state, id),
+	);
 
 	const [scrollToPos, setScrollPos] = useState<number | null>(null);
 	const [showLoading, toggleLoading] = useState(false);
@@ -415,6 +418,9 @@ const VariantCardList = ({
 				scrollToPos={scrollToPos}
 				setScrollPos={setScrollPos}
 				currentSlide={currentSlide}
+				isSelectPageExperimentalFlow={
+					isSelectPageExperimentalFlow?.desktop
+				}
 			>
 				{variantListContent}
 			</ScrollableCardList>

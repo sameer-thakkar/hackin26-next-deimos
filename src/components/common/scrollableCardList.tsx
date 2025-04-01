@@ -12,21 +12,61 @@ import ArrowButton from './arrowButton';
 export const CardSliderWrapper = styled.div<{
 	isMobile: boolean;
 	columnGap: number;
+	isSelectPageExperimentalFlow?: boolean;
 }>`
 	.prev-button {
-		left: -3.75rem;
+		${({ isSelectPageExperimentalFlow }) =>
+			isSelectPageExperimentalFlow
+				? `
+			top: 50% !important;
+			transform: translate(-50%, -50%) !important;
+			left: 0 !important;
+			position: absolute;
+
+			height: '1.6875rem !important',
+width: '1.6875rem !important',
+		`
+				: 'left: -3.75rem;'}
 	}
 	.next-button {
-		right: -3.75rem;
+		${({ isSelectPageExperimentalFlow }) =>
+			isSelectPageExperimentalFlow
+				? `
+			top: 50% !important;
+			transform: translate(50%, -50%) !important;
+			right: 0 !important;
+			position: absolute;
+		height: '1.6875rem !important',
+width: '1.6875rem !important',
+		`
+				: 'right: -3.75rem;'}
 	}
 
 	.prev-button,
 	.next-button {
-		top: 7.125rem;
+		${({ isSelectPageExperimentalFlow }) =>
+			isSelectPageExperimentalFlow
+				? `
+		z-index: 1000 !important;
+		cursor: pointer;
+		height: 2rem !important;
+		width: 2rem !important;
+		
+		svg {
+			background-color: ${colors.WHITE} !important;
+			height: 100% !important;
+			width: 100% !important;
+			box-shadow: 0px 4px 12px 2px #1111111a,
+					0px 1px 8px 0px #1111110d !important;
+			border-radius: 50% !important;
+		}
+		`
+				: 'top: 7.125rem;'}
 
 		&.disabled {
 			display: flex;
 			pointer-events: none;
+			display: none;
 
 			svg {
 				path {
@@ -34,7 +74,10 @@ export const CardSliderWrapper = styled.div<{
 				}
 
 				circle {
-					fill: ${colors.GREY_DS.G8};
+					fill: ${({ isSelectPageExperimentalFlow }) =>
+						isSelectPageExperimentalFlow
+							? colors.WHITE
+							: colors.GREY_DS.G8};
 				}
 			}
 		}
@@ -114,6 +157,7 @@ const ScrollableCardList = ({
 	scrollToPos,
 	setScrollPos,
 	currentSlide,
+	isSelectPageExperimentalFlow = false,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const containerRef = useRef(null);
@@ -228,6 +272,7 @@ const ScrollableCardList = ({
 			ref={containerRef}
 			isMobile={!isDesktop}
 			columnGap={parseFloat(columnGap)}
+			isSelectPageExperimentalFlow={isSelectPageExperimentalFlow}
 		>
 			{sliderContainer}
 		</CardSliderWrapper>

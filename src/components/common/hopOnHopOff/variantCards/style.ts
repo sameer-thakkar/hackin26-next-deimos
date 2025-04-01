@@ -312,13 +312,8 @@ export const VariantSelectorWrapper = styled.div<{
 	& > * {
 		z-index: 1;
 	}
+
 	.header {
-		margin: 0 1rem 0.75rem;
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2
-				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
-				: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		color: ${COLORS.GRAY.G2};
 	}
 
 	.error-text {

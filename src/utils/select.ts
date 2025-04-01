@@ -24,7 +24,7 @@ export const checkSelectPageExperimentEligibility = ({
 	return (
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
 		hasMultipleAvailableVariants(product) &&
-		currentUrl.includes('book.') &&
+		// currentUrl.includes('book.') &&
 		!DISABLE_SELECT_PAGE_DOMAINS.includes(filterDomain(currentUrl))
 	);
 };

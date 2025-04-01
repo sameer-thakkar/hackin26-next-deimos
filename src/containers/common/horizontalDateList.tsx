@@ -50,6 +50,7 @@ import {
 	getCurrenciesMap,
 	getPricing,
 	getProduct,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 
 import {
@@ -77,13 +78,17 @@ import TYPE_LABELS from 'Static/typography/labels';
 const MoreDatesButtonWrapper = styled.button<{
 	isNarrow?: boolean;
 	isTourItemWhiteWashed?: boolean;
+	isSelectPageExperimentFlow?: any;
 }>`
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
 	text-align: center;
 	align-items: center;
-	width: 4.875rem;
+	${({ isSelectPageExperimentFlow }) =>
+		!isSelectPageExperimentFlow?.mweb &&
+		!isSelectPageExperimentFlow?.desktop &&
+		'width: 4.875rem;'}
 	padding: 0.625rem 0.625rem 0.75rem;
 	border: 1px solid ${colors.WHITE};
 	background-color: ${props =>
@@ -111,7 +116,10 @@ const MoreDatesButtonWrapper = styled.button<{
 	.more-dates-button-text {
 		span {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-			text-decoration: underline;
+			${({ isSelectPageExperimentFlow }) =>
+				!isSelectPageExperimentFlow?.mweb &&
+				!isSelectPageExperimentFlow?.desktop &&
+				'text-decoration: underline;'}
 			display: inline-block;
 		}
 	}
@@ -223,7 +231,9 @@ const MoreDatesButtonWrapper = styled.button<{
 	}
 `;
 
-const DateListWrapper = styled.div`
+const DateListWrapper = styled.div<{
+	isSelectPageExperimentFlow?: any;
+}>`
 	position: relative;
 
 	-ms-overflow-style: none;
@@ -238,11 +248,21 @@ const DateListWrapper = styled.div`
 		display: grid;
 		grid-auto-flow: column;
 		align-items: end;
-		justify-content: space-between;
+		${({ isSelectPageExperimentFlow }) =>
+			!isSelectPageExperimentFlow?.desktop &&
+			'justify-content: space-between;'}
+
 		grid-column-gap: ${({
 			// @ts-expect-error TS(2339): Property 'isSeatMap' does not exist on type 'Pick<... Remove this comment to see the full error message
 			isSeatMap,
-		}) => (isSeatMap ? 0 : '0.625rem')};
+			isSelectPageExperimentFlow,
+		}) =>
+			isSeatMap
+				? 0
+				: isSelectPageExperimentFlow?.desktop ||
+				  isSelectPageExperimentFlow?.mweb
+				? '8px'
+				: '0.625rem'};
 		grid-auto-columns: max-content;
 
 		.comparison-table {
@@ -268,7 +288,12 @@ const DateListWrapper = styled.div`
 		overflow-y: hidden;
 
 		.date-list-container {
-			grid-column-gap: 0;
+			grid-column-gap: ${({ isSelectPageExperimentFlow }) =>
+				isSelectPageExperimentFlow?.desktop ||
+				isSelectPageExperimentFlow?.mweb
+					? '2px'
+					: '0'};
+
 			padding: 0 1rem;
 			-ms-overflow-style: none;
 			scrollbar-width: none;
@@ -289,7 +314,11 @@ const DateListWrapper = styled.div`
 `;
 
 const { HORIZONTAL_DATE_LIST } = CALENDAR_CONSTS;
-const { SHOW_MAX_DATES_DESKTOP, SHOW_MAX_DATES_MWEB } = HORIZONTAL_DATE_LIST;
+const {
+	SHOW_MAX_DATES_DESKTOP,
+	SHOW_MAX_DATES_MWEB,
+	SHOW_MAX_DATES_COMPACT_DATE_LIST,
+} = HORIZONTAL_DATE_LIST;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
 type HorizontalDateListProps = {
@@ -334,6 +363,7 @@ type HorizontalDateListProps = {
 	isSeatMap?: boolean;
 	onSeatMapDateChange?: (date: string) => void;
 	isAltFlow?: boolean;
+	selectPageExperimentFlow?: any;
 };
 
 type HorizontalDateListState = any;
@@ -356,12 +386,15 @@ class HorizontalDateList extends PureComponent<
 	constructor(props: HorizontalDateListProps) {
 		super(props);
 
-		const { selectedDate, inventoryData } = this.props;
+		const { selectedDate, inventoryData, selectPageExperimentFlow } =
+			this.props;
 
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
 			? SHOW_MAX_DATES_DESKTOP
+			: selectPageExperimentFlow?.mweb
+			? SHOW_MAX_DATES_COMPACT_DATE_LIST
 			: SHOW_MAX_DATES_MWEB;
 
 		// Calculate dates that actually should be displayed in horizontal date list
@@ -703,6 +736,7 @@ class HorizontalDateList extends PureComponent<
 				role='button'
 				aria-label={strings.HORIZONTAL_DATE_LIST.MORE_DATES}
 				aria-pressed={false}
+				className='more-dates-button-wrapper'
 			>
 				<div className='more-dates-button'>
 					<CalendarIconSvg aria-hidden={true} role='img' />
@@ -818,13 +852,17 @@ class HorizontalDateList extends PureComponent<
 			product,
 			closeDateChangedBanner,
 			isSelectPageExperiment,
+			selectPageExperimentFlow,
 		} = this.props;
 
 		if (!inventoryData) return null;
 		const isLtt = isLttCollectionId(product);
 
 		return (
-			<DateListWrapper className={wrapperClassName}>
+			<DateListWrapper
+				isSelectPageExperimentFlow={selectPageExperimentFlow}
+				className={wrapperClassName}
+			>
 				<div
 					ref={node => {
 						(this as any).dateScroll = node;
@@ -874,6 +912,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	currenciesMap: getCurrenciesMap(state),
 	product: getProduct(state, ownProps.id),
 	booking: getBooking(state, ownProps.id),
+	selectPageExperimentFlow: getSelectPageExperimentFlow(state, ownProps.id),
 	isCalendarFetchInProgress: getCalendarFetchStatus({
 		state,
 		id: ownProps.id,

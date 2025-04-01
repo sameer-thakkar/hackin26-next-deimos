@@ -641,6 +641,7 @@ export const VariantCards = ({
 					}}
 					scrollToPos={scrollToPos}
 					setScrollPos={setScrollPos}
+					isSelectPageExperimentalFlow={showSelectPageDwebExperiment}
 				>
 					{variantCards}
 				</ScrollableCardList>
@@ -657,7 +658,9 @@ export const VariantCards = ({
 			$showSelectPageDwebExp={showSelectPageDwebExperiment}
 		>
 			<Conditional if={sortedVariantList.length > 1}>
-				<LP className='header'>{strings.HOHO.SELECT_PREFFERED_TOUR}</LP>
+				<LP className={headingStyles}>
+					{strings.HOHO.SELECT_PREFFERED_TOUR}
+				</LP>
 			</Conditional>
 			<Conditional if={showErrorWhenNoVariantSelected && !selectedTourId}>
 				<Text className='error-text'>
@@ -693,3 +696,8 @@ export const VariantCards = ({
 		</VariantSelectorWrapper>
 	);
 };
+
+const headingStyles = css({
+	textStyle: 'Semantics/Heading/Medium',
+	marginBottom: '1rem',
+});

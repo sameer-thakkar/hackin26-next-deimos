@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { css } from '@headout/pixie/css';
+import { css, cx } from '@headout/pixie/css';
 
 import VariantCardList from 'Containers/common/variantCardList';
 import TimeList from 'Containers/mobile/timeList';
@@ -164,7 +164,7 @@ export const HorizontalVariantListMobile = ({
 					</div>
 				</div>
 			</Conditional>
-			<div className={variantListDividerStyles} />
+			<div className={cx(variantListDividerStyles)} />
 		</div>
 	);
 };
@@ -194,7 +194,7 @@ const singleTourTimeListStyles = css({
 
 const variantListDividerStyles = css({
 	height: '1px',
-	backgroundColor: 'core.grey.200',
+	backgroundColor: 'transparent',
 	marginLeft: '1rem',
 	marginRight: '1rem',
 	width: 'calc(100% - 2rem)',

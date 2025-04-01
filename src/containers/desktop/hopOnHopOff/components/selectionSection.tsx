@@ -3,15 +3,22 @@ import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
 import { Box } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { css } from '@headout/pixie/css';
 
 import { useDvtPicker } from 'Components/common/DvtPicker';
 import { DatePickerHeader } from 'Components/common/DvtPicker/DatePickerHeader';
 import { VariantCards } from 'Components/common/hopOnHopOff/variantCards';
+import RenderOneOf from 'Components/common/renderOneOf';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
+import { InfoSection } from 'Components/mobile/experimentalSelectScreen/infoSection';
+import ExperimentalDateStrip from 'Components/mobile/hopOnHopOff/variantSelector/dateStrip';
 
 import { hasSingleTimeSlot, isSingleDateProduct } from 'Utils/bookingFlowUtils';
-import { isSingleVariantProduct } from 'Utils/productUtils';
+import {
+	getBookPageInstructions,
+	isSingleVariantProduct,
+} from 'Utils/productUtils';
 import {
 	getPricing,
 	getProduct,
@@ -65,6 +72,7 @@ export const SelectionSection = ({
 	const isSelectPageExperimentalFlow = useSelector(state =>
 		getSelectPageExperimentFlow(state, id),
 	);
+	const bookPageInstructions = getBookPageInstructions(product);
 	const isSingleTime = hasSingleTimeSlot(
 		pricing?.inventoryMap,
 		selectedDate,
@@ -85,37 +93,58 @@ export const SelectionSection = ({
 		<Box
 			className={css({
 				position: 'relative',
+				'& .select-page-info-box': {
+					marginLeft: '0 !important',
+					marginRight: '0 !important',
+				},
 			})}
 		>
 			<Box
-				className={css({
-					width: 'calc(100vw + 55rem)',
-					marginLeft: '-65rem',
-					paddingLeft: '65rem',
-					borderBottomWidth: '1px',
-					borderBottomColor: 'semantic.dividers.dark',
-				})}
+				className={
+					isSelectPageExperimentalFlow?.desktop
+						? css({
+								width: 'calc(100vw + 55rem)',
+								marginLeft: '-65rem',
+								paddingLeft: '65rem',
+						  })
+						: css({
+								width: 'calc(100vw + 55rem)',
+								marginLeft: '-65rem',
+								paddingLeft: '65rem',
+								borderBottomWidth: '1px',
+								borderBottomColor: 'semantic.dividers.dark',
+						  })
+				}
 			>
-				<DatePickerHeader
-					numberOfDaysToShow={7}
-					onMoreDatesClick={openCalendar}
-					numberOfTimeSlotsAvailable={timeSlots?.length}
-					onDateChange={onDateChange}
-					numberOfTours={sortedVariantList?.length}
-					numberOfAvailableTours={
-						sortedVariantList?.filter?.(
-							(tour: any) => tour.inventory,
-						).length
-					}
-					showHoHoExperimentV2={false}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-					shouldShowMoreDates={!isSingleDateTour}
-					isNewDwebSelectPage={isSelectPageExperimentalFlow?.desktop}
-				/>
+				<RenderOneOf
+					positionalConditions={[
+						!!isSelectPageExperimentalFlow?.desktop,
+						!isSelectPageExperimentalFlow?.desktop,
+					]}
+				>
+					<ExperimentalDateStrip id={id} />
+					<DatePickerHeader
+						numberOfDaysToShow={7}
+						onMoreDatesClick={openCalendar}
+						numberOfTimeSlotsAvailable={timeSlots?.length}
+						onDateChange={onDateChange}
+						numberOfTours={sortedVariantList?.length}
+						numberOfAvailableTours={
+							sortedVariantList?.filter?.(
+								(tour: any) => tour.inventory,
+							).length
+						}
+						showHoHoExperimentV2={false}
+						showHopOnHopOffRevampExperiment={
+							showHopOnHopOffRevampExperiment
+						}
+						shouldShowMoreDates={!isSingleDateTour}
+						isNewDwebSelectPage={
+							isSelectPageExperimentalFlow?.desktop
+						}
+					/>
+				</RenderOneOf>
 			</Box>
-
 			<VariantCards
 				highlightTimeSelection={highlightTimeSelection}
 				toggleHighlightTimeSelection={toggleHighlightTimeSelection}
@@ -156,6 +185,17 @@ export const SelectionSection = ({
 					onClick={() => handleNextClick('Tour Selection Bar')}
 				/>
 			</Box>
+			<Conditional if={isSelectPageExperimentalFlow?.desktop}>
+				<Box
+					marginTop={
+						selectedTourId && isSelectPageExperimentalFlow?.desktop
+							? 'space.32'
+							: '0'
+					}
+				>
+					<InfoSection bookPageInstructions={bookPageInstructions} />
+				</Box>
+			</Conditional>
 		</Box>
 	);
 };

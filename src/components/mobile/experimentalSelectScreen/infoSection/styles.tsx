@@ -9,10 +9,16 @@ export const InfoBox = styled.div<{
 	$clampText?: boolean;
 	$hasBottomBar?: boolean;
 	$isOpen: boolean;
+	$isDesktop?: boolean;
 }>`
 	padding: 0.75rem 0.75rem 0.75rem 1.125rem;
-	margin: 1rem 1rem
-		${({ $hasBottomBar }) => ($hasBottomBar ? '6.25rem' : '2.25rem')} 1rem;
+
+	${({ $isDesktop }) =>
+		$isDesktop
+			? `
+		margin: 7px 16px 7px 16px
+	`
+			: 'margin: 1rem 1rem 2rem 1rem'};
 	background: #f1f5ff;
 	border-radius: 0.25rem;
 	overflow: hidden;
@@ -29,7 +35,11 @@ export const InfoBox = styled.div<{
 	}
 
 	h6 {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+		${({ $isDesktop }) =>
+			$isDesktop
+				? getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)
+				: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
+
 		color: #114cd6;
 	}
 
@@ -42,12 +52,18 @@ export const InfoBox = styled.div<{
 
 		ul {
 			li {
-				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+				${({ $isDesktop }) =>
+					$isDesktop
+						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
+						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 			}
 		}
 
 		p {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+			${({ $isDesktop }) =>
+				$isDesktop
+					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
+					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		}
 
 		margin-top: 0.25rem;
@@ -71,7 +87,10 @@ export const InfoBox = styled.div<{
 		`}
 		margin-top: 0.25rem;
 		p {
-			${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+			${({ $isDesktop }) =>
+				$isDesktop
+					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
+					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 		}
 		ul {
 			li {
@@ -79,7 +98,10 @@ export const InfoBox = styled.div<{
 				align-items: start;
 				gap: 0.25rem;
 				margin-bottom: 0.25rem;
-				${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)}
+				${({ $isDesktop }) =>
+					$isDesktop
+						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
+						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 				position: relative;
 				padding-left: 0.625rem;
 				&::after {

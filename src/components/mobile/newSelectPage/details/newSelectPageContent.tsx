@@ -76,7 +76,7 @@ export const NewSelectPageDetailsSection: React.FC<
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
 			<Conditional if={imageUploads && imageUploads.length}>
-				<Box marginTop='23px'>
+				<Box>
 					<Divider showDivider={showHopOnHopOffRevampExperiment}>
 						<Section
 							data-tab-name={strings.HOHO.GALLERY}
