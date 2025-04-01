@@ -979,6 +979,7 @@ class HeaderElements extends React.Component<
 			location,
 			paramLang,
 			fetchingStatus,
+
 			currentCityCode,
 			showDownloadHeadoutApp,
 			showSearch,
@@ -1109,7 +1110,7 @@ class HeaderElements extends React.Component<
 							</Conditional>
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
-								<HelpButton />
+								<HelpButton transparentBar={transparentBar} />
 
 								<Conditional if={!this.hideSignUpBox()}>
 									<HeaderLoginBox

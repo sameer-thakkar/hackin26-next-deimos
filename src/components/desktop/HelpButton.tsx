@@ -10,7 +10,6 @@ import { trackEvent } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
 	getCurrentLanguageCode,
-	getDomainConfig,
 	getHost,
 } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString, isHomePageUrl } from 'Utils/urlUtils';
@@ -23,12 +22,15 @@ const helpIconStylesOverride = css({
 	},
 });
 
-const HelpButton: React.FC = () => {
+const HelpButton = ({
+	transparentBar = false,
+}: {
+	transparentBar?: boolean;
+}) => {
 	const router = useRouter();
-	const { host, paramLang, domainConfig } = useSelector(state => ({
+	const { host, paramLang } = useSelector(state => ({
 		host: getHost(state),
 		paramLang: getCurrentLanguageCode(state),
-		domainConfig: getDomainConfig(state),
 	}));
 
 	const isConfirmationPage = doesCurrentRouteIncludeString('/confirmation', {
@@ -41,7 +43,6 @@ const HelpButton: React.FC = () => {
 		query: router.query,
 	});
 
-	const transparentBar = domainConfig?.['showTransparentBar'];
 	const isTransparentHeader =
 		transparentBar && isHomePageUrl(router.pathname);
 	const isDarkPurpleBg = isAppTicketsPage;
