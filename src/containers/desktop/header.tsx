@@ -12,9 +12,11 @@ import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
+import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
+import Loader from 'Components/common/loader';
 import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import HelpButton from 'Components/desktop/HelpButton';
 import HoverLink from 'Components/desktop/hoverLink';
@@ -976,6 +978,7 @@ class HeaderElements extends React.Component<
 			landingUrl,
 			location,
 			paramLang,
+			fetchingStatus,
 			currentCityCode,
 			showDownloadHeadoutApp,
 			showSearch,
@@ -1107,6 +1110,17 @@ class HeaderElements extends React.Component<
 
 							<Conditional if={!this.showHeaderLanguageOnly()}>
 								<HelpButton />
+
+								<Conditional if={!this.hideSignUpBox()}>
+									<HeaderLoginBox
+										// @ts-expect-error TS(2769): No overload matches this call.
+										secondaryButton={
+											isTransparentHeader ||
+											isDarkPurpleBg
+										}
+									/>
+									<Loader fetchingStatus={fetchingStatus} />
+								</Conditional>
 							</Conditional>
 						</div>
 					</div>
