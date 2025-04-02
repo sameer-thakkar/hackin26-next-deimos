@@ -3,12 +3,11 @@ import React, { forwardRef, useCallback, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
-import { Dropdown } from '@headout/eevee';
+import { Dropdown, Icon } from '@headout/eevee';
+import Users from '@headout/onix/web/ui/stroke/Users';
 import { css } from '@headout/pixie/css';
 
 import NumberPicker from 'Components/common/numberPicker';
-
-import { PAXIcon } from 'Assets/svg/airportTransfers/search';
 
 import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { pushStateToQuery } from 'Utils/airportTransfers';
@@ -85,7 +84,12 @@ export const PaxSelector = ({
 					})}
 				>
 					<Field
-						icon={<PAXIcon />}
+						icon={
+							<Icon
+								svg={Users}
+								className={LeftAlignInGridStyles}
+							/>
+						}
 						onClick={handleFieldClick}
 						title={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
 						placeholderTitle={
@@ -217,3 +221,7 @@ export const PaxItem = ({
 		</PaxItemContainer>
 	);
 };
+
+const LeftAlignInGridStyles = css({
+	gridRow: 'span 2',
+});

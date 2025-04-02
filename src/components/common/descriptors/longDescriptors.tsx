@@ -10,7 +10,8 @@ import AudioFilled from '@headout/onix/web/ui/fill/AudioFilled';
 import CarFilled from '@headout/onix/web/ui/fill/CarFilled';
 import ClockFilled from '@headout/onix/web/ui/fill/ClockFilled';
 import HotelFilled from '@headout/onix/web/ui/fill/HotelFilled';
-import MealFilled from '@headout/onix/web/ui/fill/MealFilled';
+import CalendarTickFilled from '@headout/onix/web/ui/fill/miscellaneous/CalendarTickFilled';
+import Meal2Filled from '@headout/onix/web/ui/fill/miscellaneous/Meal2Filled';
 import ShieldTickFilled from '@headout/onix/web/ui/fill/ShieldTickFilled';
 import SmartphoneFilled from '@headout/onix/web/ui/fill/SmartphoneFilled';
 import { css, cx } from '@headout/pixie/css';
@@ -43,7 +44,6 @@ import type {
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { ChevronRightSvg } from 'Assets/svg/collections';
-import ExtendedValidity from 'Assets/svg/descriptors/extendedValidity';
 import GuidedTour from 'Assets/svg/descriptors/guidedTour';
 import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
 
@@ -255,7 +255,14 @@ const LongDescriptors = ({
 			),
 		},
 		EXTENDED_VALIDITY: {
-			icon: <ExtendedValidity />,
+			icon: (
+				<Icon
+					svg={CalendarTickFilled}
+					className={css({
+						color: 'core.linkblue.700',
+					})}
+				/>
+			),
 			background: colors.PALE_BLUE,
 			label: strings.PPD_VALIDITY,
 			subtext: strings.formatString(
@@ -327,7 +334,7 @@ const LongDescriptors = ({
 		MEALS_INCLUDED: {
 			icon: (
 				<Icon
-					svg={MealFilled}
+					svg={Meal2Filled}
 					className={css({
 						color: 'core.joymustard.700',
 					})}

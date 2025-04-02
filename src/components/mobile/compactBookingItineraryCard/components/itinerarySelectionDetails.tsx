@@ -1,19 +1,19 @@
 import { useCallback } from 'react';
 
-import { COLORS } from '@headout/fresh-aer';
+import { Icon } from '@headout/eevee';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Grid from '@headout/onix/web/ui/stroke/Grid';
+import Language from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
+import Ticket from '@headout/onix/web/ui/stroke/Ticket';
+import Users from '@headout/onix/web/ui/stroke/Users';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
-import { CalendarSmall } from 'Assets/svg/checkout/Calendar';
-import { Clock } from 'Assets/svg/checkout/clock';
-import { DestinationSmall } from 'Assets/svg/checkout/Destination';
-import { LanguageIcon } from 'Assets/svg/checkout/Language';
 import { ValidtityTimer } from 'Assets/svg/checkout/timer';
-import { Users } from 'Assets/svg/checkout/users';
-import { FilterPropertySvg } from 'Assets/svg/filterPropertyIcon';
 
 import { getSelectSlotDateTime, getTotalGuestCount } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
@@ -39,6 +39,8 @@ import {
 	Text,
 	TextWithSeat,
 } from './style';
+
+const ITINERARY_ICON_DIM = 15;
 
 export const ItinerarySelectionDetails = ({
 	id,
@@ -123,7 +125,11 @@ export const ItinerarySelectionDetails = ({
 		<>
 			<Conditional if={!booking.instantCheckout}>
 				<RowLayout>
-					<CalendarSmall aria-label='date and time' />
+					<Icon
+						svg={Calendar}
+						width={ITINERARY_ICON_DIM}
+						aria-label='date and time'
+					/>
 					<Text>
 						{isOpenDated && !isAddOnFlow
 							? `${
@@ -135,7 +141,7 @@ export const ItinerarySelectionDetails = ({
 				</RowLayout>
 				<Conditional if={showExpandedTime}>
 					<RowLayout>
-						<Clock />
+						<Icon svg={Clock} width={ITINERARY_ICON_DIM} />
 						<Text data-qa-marker='ot-tour-date'>
 							{isMultiPartShow
 								? getShowPartTimeString(booking?.selectedTime)
@@ -146,7 +152,11 @@ export const ItinerarySelectionDetails = ({
 			</Conditional>
 			<Conditional if={!viewOnSwipesheet}>
 				<RowLayout>
-					<Users aria-label='user selection' />
+					<Icon
+						svg={Users}
+						width={ITINERARY_ICON_DIM}
+						aria-label='user selection'
+					/>
 					<Text data-qa-marker='it-tour-guest'>
 						<RenderOneOf
 							positionalConditions={[booking?.groupSize, true]}
@@ -184,13 +194,11 @@ export const ItinerarySelectionDetails = ({
 							isFilterPropertiesFlow(product),
 						]}
 					>
-						<LanguageIcon />
-						<FilterPropertySvg
-							width={16}
-							height={16}
-							isMweb
+						<Icon svg={Language} width={ITINERARY_ICON_DIM} />
+						<Icon
+							svg={Grid}
+							width={ITINERARY_ICON_DIM}
 							aria-label='property preference'
-							stroke={COLORS.GRAY.G3}
 						/>
 					</RenderOneOf>
 					<Text $allowOverflow>{getFiltersDisplayLabel()}</Text>
@@ -205,7 +213,11 @@ export const ItinerarySelectionDetails = ({
 				}
 			>
 				<RowLayout>
-					<DestinationSmall aria-label='tour preference' />
+					<Icon
+						svg={Ticket}
+						width={ITINERARY_ICON_DIM}
+						aria-label='tour preference'
+					/>
 					{isSeatNameAndNumber ? (
 						<SeatLayout $stacked={stackedSeatsLayout}>
 							{ticketDescription.map(

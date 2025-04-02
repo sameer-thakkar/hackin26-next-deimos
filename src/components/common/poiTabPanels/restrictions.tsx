@@ -1,6 +1,8 @@
 import React from 'react';
 
-import { CrossIcon } from 'Assets/svg/descriptors/quickInfo';
+import { Icon } from '@headout/eevee';
+import Cross from '@headout/onix/web/ui/cross/Cross';
+import { css } from '@headout/pixie/css';
 
 import Conditional from '../conditional';
 
@@ -25,7 +27,13 @@ const RestrictionsPanel = ({ data, heading }: TRestrictionsPanelProps) => {
 						.map((item: any) => (
 							<StyledRestrictionItem key={item.label}>
 								<div className='icon'>
-									<CrossIcon />
+									<Icon
+										svg={Cross}
+										width={14}
+										className={css({
+											color: 'core.warningred.600',
+										})}
+									/>
 								</div>
 								<div className='text-container'>
 									<div className='heading'>{item.label}</div>
@@ -45,7 +53,13 @@ const RestrictionsPanel = ({ data, heading }: TRestrictionsPanelProps) => {
 						.map((item: any) => (
 							<StyledRestrictionItem>
 								<div className='icon'>
-									<CrossIcon />
+									<Icon
+										svg={Cross}
+										width={14}
+										className={css({
+											color: 'core.warningred.600',
+										})}
+									/>
 								</div>
 								<div className='text-container'>
 									<div className='heading'>{item.label}</div>

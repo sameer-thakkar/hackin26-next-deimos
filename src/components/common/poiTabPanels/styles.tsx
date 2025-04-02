@@ -214,7 +214,7 @@ export const StyledRestrictionItem = styled.div`
 	.icon {
 		width: 16px;
 		height: 16px;
-		margin-top: 2px;
+		margin-top: 4px;
 	}
 	.text-container {
 		display: flex;

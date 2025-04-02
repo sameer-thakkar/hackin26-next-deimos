@@ -5,12 +5,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import Users from '@headout/onix/web/ui/stroke/Users';
 
 import Conditional from 'Components/common/conditional';
 import { PaxItem } from 'Components/desktop/airportTransfersSelectPage/paxSelector';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-
-import { PAXIcon } from 'Assets/svg/airportTransfers/search';
 
 import { pushStateToQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
@@ -88,7 +88,7 @@ export const PaxSelectorMobile = () => {
 	return (
 		<PAXItemsWrapper>
 			<Field
-				icon={<PAXIcon />}
+				icon={<Icon svg={Users} />}
 				placeholder={strings.PRIVATE_AIRPORT_TRANSFER.GUESTS}
 				onClick={handleFieldClick}
 				readOnly

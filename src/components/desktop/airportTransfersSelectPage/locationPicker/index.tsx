@@ -1,16 +1,15 @@
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import LocationFilled from '@headout/onix/web/ui/fill/LocationFilled';
+import Airplane from '@headout/onix/web/ui/stroke/Airplane';
+import Location from '@headout/onix/web/ui/stroke/Location';
 
 import {
 	LocationPickerContainer,
 	SwapButton,
 } from 'Components/common/airportTransfers/selectPage/styles';
 
-import {
-	AirplaneOutlineIcon,
-	LocationFilledGray,
-	LocationIcon,
-	SwapIcon,
-} from 'Assets/svg/airportTransfers/search';
+import { SwapIcon } from 'Assets/svg/airportTransfers/search';
 
 import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { trackEvent } from 'Utils/analytics';
@@ -51,8 +50,8 @@ export const LocationPicker = ({
 	return (
 		<LocationPickerContainer $reverse={selectedTab === 'AIRPORT_DROPOFF'}>
 			<AirportSearchPicker
-				fieldIcon={<AirplaneOutlineIcon />}
-				dropdownListIcon={<AirplaneOutlineIcon />}
+				fieldIcon={<Icon svg={Airplane} />}
+				dropdownListIcon={<Icon svg={Airplane} />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
 						? strings.PRIVATE_AIRPORT_TRANSFER.FROM
@@ -75,8 +74,10 @@ export const LocationPicker = ({
 			</SwapButton>
 
 			<LocationSearch
-				fieldIcon={<LocationIcon className='location-icon-svg' />}
-				dropdownListIcon={<LocationFilledGray />}
+				fieldIcon={
+					<Icon svg={Location} className='location-icon-svg' />
+				}
+				dropdownListIcon={<Icon svg={LocationFilled} />}
 				topText={
 					selectedTab === 'AIRPORT_PICKUP'
 						? strings.PRIVATE_AIRPORT_TRANSFER.TO

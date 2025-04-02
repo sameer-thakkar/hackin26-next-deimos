@@ -3,18 +3,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Icon } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Location from '@headout/onix/web/ui/stroke/Location';
+import AlsoKnownAs from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
+import ArchitectureStyle from '@headout/onix/web/ui/stroke/miscellaneous/ArchitectureStyle';
+import FoundedBy from '@headout/onix/web/ui/stroke/miscellaneous/FoundedBy';
 import TimeFast from '@headout/onix/web/ui/stroke/miscellaneous/TimeFast';
 import UnescoStatus from '@headout/onix/web/ui/stroke/miscellaneous/UnescoStatus';
 import Users from '@headout/onix/web/ui/stroke/Users';
 
 import Conditional from 'Components/common/conditional';
 
-import {
-	AlsoKnownAsIcon,
-	ArchitectureStyle,
-	FoundedByIcon,
-	UnderlineVector,
-} from 'Assets/svg/descriptors/quickInfo';
+import { UnderlineVector } from 'Assets/svg/descriptors/quickInfo';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
@@ -64,7 +62,7 @@ const AboutPoiSection = ({
 			key: 'address',
 		},
 		{
-			icon: <AlsoKnownAsIcon />,
+			icon: <Icon svg={AlsoKnownAs} />,
 			heading: strings.ALSO_KNOWN_AS,
 			key: 'nickname',
 		},
@@ -74,7 +72,7 @@ const AboutPoiSection = ({
 			key: 'yearOpened',
 		},
 		{
-			icon: <FoundedByIcon />,
+			icon: <Icon svg={FoundedBy} />,
 			heading: strings.FOUNDED_BY,
 			key: 'architectedBy',
 		},
@@ -94,7 +92,7 @@ const AboutPoiSection = ({
 			key: 'unescoYear',
 		},
 		{
-			icon: <ArchitectureStyle />,
+			icon: <Icon svg={ArchitectureStyle} />,
 			heading: strings.ARCHITECTURE_STYLE,
 			key: 'architecturalStyle',
 		},

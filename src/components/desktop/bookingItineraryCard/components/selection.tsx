@@ -6,18 +6,17 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Icon } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Grid from '@headout/onix/web/ui/stroke/Grid';
+import Language from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
+import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
 
-import { Destination, DestinationG3 } from 'Assets/svg/checkout/Destination';
-import { Language } from 'Assets/svg/checkout/Language';
 import { Timer } from 'Assets/svg/checkout/timer';
-import { FilterPropertySvg } from 'Assets/svg/filterPropertyIcon';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -480,7 +479,7 @@ export const Selection = ({
 	});
 
 	const { ticketValidityType: validityType } = ticketValidity;
-	const filterIconDimension = isMobileStrip ? 16 : 20;
+	const filterIconDimension = isMobileStrip ? 15 : 18;
 
 	const getTicketValidityDescription = () =>
 		strings.formatString(
@@ -520,18 +519,18 @@ export const Selection = ({
 					booking={booking}
 					qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
 				>
-					{isMobileStrip ? (
-						<Icon
-							svg={Calendar}
-							height={15}
-							width={15}
-							className={css({
-								color: 'semantic.icon.grey.2',
-							})}
-						/>
-					) : (
-						<Icon svg={Calendar} height={18} width={18} />
-					)}
+					<Icon
+						svg={Calendar}
+						height={filterIconDimension}
+						width={filterIconDimension}
+						className={
+							isMobileStrip
+								? css({
+										color: 'semantic.icon.grey.2',
+								  })
+								: ''
+						}
+					/>
 				</SelectionLayout>
 			</Conditional>
 			<Conditional
@@ -559,21 +558,27 @@ export const Selection = ({
 							isFilterPropertiesFlow(product),
 						]}
 					>
-						<Language
+						<Icon
+							svg={Language}
 							width={filterIconDimension}
 							height={filterIconDimension}
 							aria-label='language preference'
-							stroke={
-								isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2
-							}
+							className={css({
+								color: isMobileStrip
+									? 'semantic.text.grey.3'
+									: 'semantic.text.grey.2',
+							})}
 						/>
-						<FilterPropertySvg
+						<Icon
+							svg={Grid}
 							width={filterIconDimension}
 							height={filterIconDimension}
 							aria-label='property preference'
-							stroke={
-								isMobileStrip ? COLORS.GRAY.G4 : COLORS.GRAY.G2
-							}
+							className={css({
+								color: isMobileStrip
+									? 'semantic.text.grey.3'
+									: 'semantic.text.grey.2',
+							})}
 						/>
 					</RenderOneOf>
 				</SelectionLayout>
@@ -604,11 +609,16 @@ export const Selection = ({
 						trackAnalytics({ type: 'Tour', id: product?.id });
 					}}
 				>
-					{isMobileStrip ? (
-						<DestinationG3 aria-label='tour preference' />
-					) : (
-						<Destination aria-label='tour preference' />
-					)}
+					<Icon
+						width={filterIconDimension}
+						svg={Ticket}
+						aria-label='tour preference'
+						className={css({
+							color: isMobileStrip
+								? 'semantic.text.grey.3'
+								: 'semantic.text.grey.2',
+						})}
+					/>
 				</SelectionLayout>
 			</Conditional>
 			<Conditional

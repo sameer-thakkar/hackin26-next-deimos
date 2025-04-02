@@ -9,11 +9,11 @@ import type { Dispatch } from 'redux';
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
-import { Dropdown } from '@headout/eevee';
+import { Dropdown, Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
 import { css } from '@headout/pixie/css';
-
-import { CalendarIcon, ClockIcon } from 'Assets/svg/airportTransfers/search';
 
 import type { TAirportTransfersSearchFormStatePartialUpdate } from 'Hooks/privateAirportTransfers/useFetchTransferQuotes';
 import { pushStateToQuery } from 'Utils/airportTransfers/index';
@@ -133,7 +133,12 @@ export const DateTimeSelector = ({
 								'Field Name': 'Pickup date',
 							});
 						}}
-						icon={<CalendarIcon />}
+						icon={
+							<Icon
+								svg={Calendar}
+								className={LeftAlignInGridStyles}
+							/>
+						}
 						title={strings.PRIVATE_AIRPORT_TRANSFER.ONWARD_JOURNEY}
 						qaMarker='Pickup Date-field'
 						placeholderTitle={
@@ -174,7 +179,12 @@ export const DateTimeSelector = ({
 					})}
 				>
 					<Field
-						icon={<ClockIcon />}
+						icon={
+							<Icon
+								svg={Clock}
+								className={LeftAlignInGridStyles}
+							/>
+						}
 						onClick={() => {
 							trackEvent({
 								eventName:
@@ -221,3 +231,7 @@ const Separator = styled.div`
 	background-color: ${COLORS.GRAY.G6};
 	align-self: center;
 `;
+
+const LeftAlignInGridStyles = css({
+	gridRow: 'span 2',
+});

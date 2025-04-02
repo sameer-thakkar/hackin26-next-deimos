@@ -3,16 +3,15 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import AirplaneFilled from '@headout/onix/web/ui/fill/AirplaneFilled';
+import LocationFilled from '@headout/onix/web/ui/fill/LocationFilled';
+import Airplane from '@headout/onix/web/ui/stroke/Airplane';
+import Location from '@headout/onix/web/ui/stroke/Location';
 
 import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
 
-import {
-	AirplaneFilledGray,
-	AirplaneOutlineIcon,
-	LocationFilledGray,
-	LocationIcon,
-	SwapIcon,
-} from 'Assets/svg/airportTransfers/search';
+import { SwapIcon } from 'Assets/svg/airportTransfers/search';
 import {
 	ArrowInCircleSVG,
 	ReturnSVG,
@@ -308,10 +307,13 @@ export function SearchUnit({
 							]}
 							showNoBorderOnMobile={doesOnlyOneTripTypeExist}
 							isMobile={isMobile}
-							optionsIcon={<AirplaneFilledGray />}
-							fieldIcon={
-								<AirplaneOutlineIcon className='airplane-outline' />
+							optionsIcon={
+								<Icon
+									svg={AirplaneFilled}
+									color='semantic.text.grey.3'
+								/>
 							}
+							fieldIcon={<Icon svg={Airplane} />}
 							position={
 								isMobile ||
 								direction === DIRECTION_OPTIONS.FROM_AIRPORT
@@ -401,9 +403,17 @@ export function SearchUnit({
 							showNoBorderOnMobile={doesOnlyOneTripTypeExist}
 							isMobile={isMobile}
 							fieldIcon={
-								<LocationIcon className='location-field-icon' />
+								<Icon
+									svg={Location}
+									className='location-field-icon'
+								/>
 							}
-							optionsIcon={<LocationFilledGray />}
+							optionsIcon={
+								<Icon
+									svg={LocationFilled}
+									color='semantic.text.grey.3'
+								/>
+							}
 							position={
 								isMobile ||
 								direction === DIRECTION_OPTIONS.FROM_AIRPORT

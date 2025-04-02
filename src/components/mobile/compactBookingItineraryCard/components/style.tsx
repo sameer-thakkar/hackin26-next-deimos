@@ -55,6 +55,7 @@ export const RowLayout = styled.div`
 	grid-template-columns: auto 1fr;
 	column-gap: 6px;
 	align-items: flex-start;
+	color: ${colors.GREY[66]};
 `;
 
 export const SeatLayout = styled.span<{ $stacked?: boolean }>`

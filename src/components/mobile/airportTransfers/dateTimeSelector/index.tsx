@@ -9,11 +9,12 @@ import customParseFormat from 'dayjs/plugin/customParseFormat';
 import styled from 'styled-components';
 
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
 
 import Conditional from 'Components/common/conditional';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
-
-import { CalendarIcon, ClockIcon } from 'Assets/svg/airportTransfers/search';
 
 import { pushStateToQuery as pushStateToRouteQuery } from 'Utils/airportTransfers';
 import { trackEvent } from 'Utils/analytics';
@@ -162,7 +163,7 @@ export const DateTimeSelectorMobile = () => {
 	return (
 		<DateTimeContainer>
 			<Field
-				icon={<CalendarIcon />}
+				icon={<Icon svg={Calendar} />}
 				placeholder={
 					!pickupDate
 						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_DATE
@@ -198,7 +199,7 @@ export const DateTimeSelectorMobile = () => {
 			</Conditional>
 
 			<Field
-				icon={<ClockIcon />}
+				icon={<Icon svg={Clock} />}
 				placeholder={
 					!pickupTime
 						? strings.PRIVATE_AIRPORT_TRANSFER.SELECT_TIME

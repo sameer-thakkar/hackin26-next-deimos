@@ -5,6 +5,7 @@ import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 import { Icon } from '@headout/eevee';
 import Bus from '@headout/onix/web/ui/stroke/Bus';
 import Location from '@headout/onix/web/ui/stroke/Location';
+import ExternalLink from '@headout/onix/web/ui/stroke/miscellaneous/ExternalLink';
 import Parking from '@headout/onix/web/ui/stroke/Parking';
 import Train from '@headout/onix/web/ui/stroke/Train';
 import { css } from '@headout/pixie/css';
@@ -12,7 +13,6 @@ import { css } from '@headout/pixie/css';
 import { ICONS } from 'Containers/common/Itinerary/Map/constants';
 import type { TMapController } from 'Containers/common/Itinerary/Map/interface';
 
-import { ExternalLinkIcon } from 'Assets/svg/descriptors/quickInfo';
 import Reset from 'Assets/svg/reset';
 
 import { trackEvent } from 'Utils/analytics';
@@ -259,7 +259,14 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 						<StyledInfoHeading>{strings.ADDRESS}</StyledInfoHeading>
 						<StyledInfoText>
 							{location.address}
-							<ExternalLinkIcon />
+							<Icon
+								svg={ExternalLink}
+								width={16}
+								className={css({
+									alignSelf: 'start',
+									color: 'semantic.text.primary',
+								})}
+							/>
 						</StyledInfoText>
 					</StyledInfoContainer>
 				</StyledAddress>
@@ -331,7 +338,14 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 									</StyledInfoHeading>
 									<StyledInfoText>
 										{nearestStop}
-										<ExternalLinkIcon />
+										<Icon
+											svg={ExternalLink}
+											width={16}
+											className={css({
+												alignSelf: 'start',
+												color: 'semantic.text.primary',
+											})}
+										/>
 									</StyledInfoText>
 								</StyledInfoContainer>
 							</StyledInfoItem>

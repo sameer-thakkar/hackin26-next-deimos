@@ -5,6 +5,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import { getGeocode, getLatLng } from 'use-places-autocomplete';
 
 import { strings } from '@headout/aqua';
+import { Icon } from '@headout/eevee';
+import Airplane from '@headout/onix/web/ui/stroke/Airplane';
+import Location from '@headout/onix/web/ui/stroke/Location';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import { SwapButton } from 'Components/common/airportTransfers/selectPage/styles';
@@ -13,11 +16,7 @@ import LoadingDots from 'Components/common/loadingDots';
 import type { TLocationPickerProps } from 'Components/desktop/airportTransfersSelectPage/locationPicker/interface';
 
 import { NoResultsCarSVG } from 'Assets/svg/airportTransfers/noResultsSVG';
-import {
-	AirplaneOutlineIcon,
-	LocationIcon,
-	SwapIcon,
-} from 'Assets/svg/airportTransfers/search';
+import { SwapIcon } from 'Assets/svg/airportTransfers/search';
 import { LocationPinIcon } from 'Assets/svg/bookingPage';
 
 import { useAirportsList } from 'Hooks/privateAirportTransfers/useAirportsList';
@@ -253,7 +252,7 @@ export const LocationPickerMobile = ({
 			$reverse={selectedTab === 'AIRPORT_DROPOFF'}
 		>
 			<Field
-				icon={<AirplaneOutlineIcon />}
+				icon={<Icon svg={Airplane} />}
 				placeholder={
 					airportData.airportName
 						? firstInputTopLabel
@@ -271,7 +270,7 @@ export const LocationPickerMobile = ({
 					onCloseSheet={onBottomSheetClose}
 					selectedOption={airportData}
 					onOptionSelect={onSelectAirport}
-					listIcon={<AirplaneOutlineIcon />}
+					listIcon={<Icon svg={Airplane} />}
 					navigation={
 						<BottomSheetNavigation
 							handleBackClick={handleBackClick}
@@ -315,7 +314,7 @@ export const LocationPickerMobile = ({
 
 			<Field
 				readOnly
-				icon={<LocationIcon className='location-icon-svg' />}
+				icon={<Icon svg={Location} className='location-icon-svg' />}
 				placeholder={
 					locationData.addressText
 						? secondInputTopLabel

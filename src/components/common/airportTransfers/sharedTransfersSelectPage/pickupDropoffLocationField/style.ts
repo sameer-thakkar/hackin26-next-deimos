@@ -92,17 +92,17 @@ export const FieldContainer = styled.div<{
 			width: 1.125rem;
 			height: 1.125rem;
 
-			&.location-field-icon path {
-				fill: ${COLORS.GRAY.G2};
+			&.location-field-icon {
+				color: ${COLORS.GRAY.G2};
 			}
 		}
 
-		&.highlighted svg:not(.airplane-outline) path {
-			fill: ${COLORS.BRAND_COLORS.PURPS};
+		&.highlighted svg:not(.airplane-outline) {
+			color: ${COLORS.BRAND_COLORS.PURPS};
 		}
 
-		&.highlighted svg.airplane-outline path {
-			stroke: ${COLORS.BRAND_COLORS.PURPS};
+		&.highlighted svg.airplane-outline {
+			color: ${COLORS.BRAND_COLORS.PURPS};
 		}
 	}
 
