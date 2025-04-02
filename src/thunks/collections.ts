@@ -133,7 +133,7 @@ export const fetchCollectionProductCardsById =
 
 				dispatch(
 					receiveProductList({
-						cityCode,
+						cityCode: secondaryCityCode ?? cityCode,
 						params,
 						response: { pageData: { items: mappedItems, total } },
 						// TODO: add pagination data if required
