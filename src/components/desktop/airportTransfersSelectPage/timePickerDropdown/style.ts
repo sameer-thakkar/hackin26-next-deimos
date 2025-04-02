@@ -12,7 +12,7 @@ export const TimePickerDropdownContainer = styled.div`
 `;
 
 export const TimeListItem = styled.div`
-	padding: 0.625rem 0.625rem 0.625rem 1rem;
+	padding: 0.5rem 1rem;
 	color: ${COLORS.GRAY.G2};
 	font-family: ${fonts.HALYARD.TEXT};
 	font-size: 0.9375rem;

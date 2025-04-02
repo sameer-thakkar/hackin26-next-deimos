@@ -2486,6 +2486,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 		MEET_DRIVER: 'Retrouvez votre chauffeur',
 		ENJOY_RIDE: 'Profitez de votre trajet',
+		NO_OPTIONS_SEARCH: 'Aucune option ne correspond à votre recherche',
+		EDIT_SEARCH_NUDGE:
+			"Modifiez l'heure ou le lieu sélectionné pour voir les options disponibles.",
+		EDIT_SELECTION: 'Modifier la sélection',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

@@ -65,9 +65,9 @@ export const SearchResults = ({
 
 			<Conditional if={!isFetching && !quotes.length}>
 				<NoResults
-					title={strings.SHARED_AIRPORT_TRANSFER.NO_TRIPS_FOUND}
+					title={strings.PRIVATE_AIRPORT_TRANSFER.NO_OPTIONS_SEARCH}
 					description={
-						'Try changing the time of travel or location to see results.'
+						strings.PRIVATE_AIRPORT_TRANSFER.EDIT_SEARCH_NUDGE
 					}
 					image={
 						<Image

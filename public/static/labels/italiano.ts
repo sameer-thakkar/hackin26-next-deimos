@@ -2455,6 +2455,10 @@ export const IT = {
 		RECIEVE_CONFIRMATION: "Ricevi la conferma e i dettagli dell'autista",
 		MEET_DRIVER: 'Incontra il tuo autista',
 		ENJOY_RIDE: 'Goditi il viaggio',
+		NO_OPTIONS_SEARCH: 'Nessuna opzione corrisponde alla tua ricerca',
+		EDIT_SEARCH_NUDGE:
+			"Prova a cambiare l'orario o il luogo per vedere altre opzioni",
+		EDIT_SELECTION: 'Modifica la selezione',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

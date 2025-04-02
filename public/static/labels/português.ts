@@ -2490,6 +2490,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		RECIEVE_CONFIRMATION: 'Receba a confirmação e detalhes do motorista',
 		MEET_DRIVER: 'Encontre seu motorista',
 		ENJOY_RIDE: 'Aproveite a viagem',
+		NO_OPTIONS_SEARCH: 'Nenhuma opção corresponde à sua busca',
+		EDIT_SEARCH_NUDGE:
+			'Tente alterar o horário ou local selecionado para ver as opções disponíveis',
+		EDIT_SELECTION: 'Editar minha seleção',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

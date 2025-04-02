@@ -2375,6 +2375,10 @@ export const DE = {
 		RECIEVE_CONFIRMATION: 'Bestätigung und Fahrerinfos erhalten',
 		MEET_DRIVER: 'Den Fahrer treffen',
 		ENJOY_RIDE: 'Die Fahrt genießen',
+		NO_OPTIONS_SEARCH: 'Keine Optionen zu Ihrer Suche',
+		EDIT_SEARCH_NUDGE:
+			'Ändern Sie die Zeit oder den Ort, um verfügbare Optionen zu sehen.',
+		EDIT_SELECTION: 'Auswahl ändern',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

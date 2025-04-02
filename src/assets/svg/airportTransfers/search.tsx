@@ -258,41 +258,6 @@ export const TriangleIndicatorLeft = ({
 	</svg>
 );
 
-export const TransferIcon = () => (
-	<svg
-		width='16'
-		height='16'
-		viewBox='0 0 16 16'
-		fill='none'
-		xmlns='http://www.w3.org/2000/svg'
-	>
-		<path
-			d='M14 6H2'
-			stroke='#666666'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-		<path
-			d='M2 6L6 2'
-			stroke='#666666'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-		<path
-			d='M2 10L14 10'
-			stroke='#666666'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-		<path
-			d='M14 9.99999L10 14'
-			stroke='#666666'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-	</svg>
-);
-
 export const CarPlaneIcon = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'

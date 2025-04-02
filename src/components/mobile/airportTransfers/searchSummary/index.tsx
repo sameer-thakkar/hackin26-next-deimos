@@ -12,9 +12,9 @@ import { COLORS } from '@headout/fresh-aer';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Edit from '@headout/onix/web/ui/stroke/Edit';
-
-import { PAXIcon, TransferIcon } from 'Assets/svg/airportTransfers/search';
-import { LocationPinIcon } from 'Assets/svg/bookingPage';
+import Location from '@headout/onix/web/ui/stroke/Location';
+import Transfer from '@headout/onix/web/ui/stroke/Transfer';
+import Users from '@headout/onix/web/ui/stroke/Users';
 
 import { getMobileOrdinatedDate } from 'Utils/airportTransfers';
 
@@ -75,12 +75,12 @@ export const SearchSummary = () => {
 
 	return (
 		<SearchSummaryContainer data-qa-marker='search-summary'>
-			<LocationPinIcon />
+			<Icon svg={Location} />
 
 			<div className='flex-container'>
 				<span data-qa-marker='search-summary'>{sourceAddress}</span>
 
-				<TransferIcon />
+				<Icon svg={Transfer} />
 
 				<span>{destinationAddress}</span>
 			</div>
@@ -104,7 +104,7 @@ export const SearchSummary = () => {
 				{dayjs(pickupTime, TIME_FORMAT).format(TIME_FORMAT_DISPLAY)}
 			</div>
 
-			<PAXIcon />
+			<Icon svg={Users} />
 
 			<div>{`${paxAndLuggage.PASSENGERS} ${
 				paxAndLuggage.PASSENGERS > 1
@@ -143,10 +143,7 @@ const SearchSummaryContainer = styled.div`
 		svg {
 			width: 0.75rem;
 			height: 0.75rem;
-		}
-
-		svg path {
-			stroke: ${COLORS.BRAND_COLORS.PURPS};
+			color: ${COLORS.BRAND_COLORS.PURPS};
 		}
 	}
 
@@ -166,10 +163,6 @@ const SearchSummaryContainer = styled.div`
 	svg {
 		width: 1rem;
 		height: 1rem;
-	}
-	svg path {
-		stroke: ${COLORS.GRAY.G3};
-		fill: none;
-		stroke-width: 1px;
+		color: ${COLORS.GRAY.G3};
 	}
 `;

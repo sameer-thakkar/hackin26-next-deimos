@@ -2000,6 +2000,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		RECIEVE_CONFIRMATION: 'Receive confirmation and driver details',
 		MEET_DRIVER: 'Meet your driver',
 		ENJOY_RIDE: 'Enjoy your ride',
+		NO_OPTIONS_SEARCH: 'No options match your search',
+		EDIT_SEARCH_NUDGE:
+			'Try editing your selected time or location to see available options.',
+		EDIT_SELECTION: 'Edit my selection',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

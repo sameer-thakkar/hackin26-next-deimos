@@ -6,7 +6,7 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { strings } from '@headout/aqua';
+import { Button } from '@headout/eevee';
 
 import { NoResults } from 'Components/common/airportTransfers/selectPage/noResults';
 import { BrandLoader } from 'Components/common/brandLoader';
@@ -25,6 +25,7 @@ import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfers
 
 import { MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM } from 'Constants/airportTransfers';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import { TransfersSearchForm } from './transfersSearchForm';
 
@@ -56,6 +57,22 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 					...router.query,
 					[MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM]: show,
 				},
+			},
+			undefined,
+			{
+				shallow: true,
+			},
+		);
+	};
+
+	const handleEditClick = () => {
+		const { [MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM]: _, ...query } =
+			router.query;
+
+		router.push(
+			{
+				pathname: router.pathname,
+				query,
 			},
 			undefined,
 			{
@@ -165,11 +182,12 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 								<NoResultsContainer>
 									<NoResults
 										title={
-											strings.SHARED_AIRPORT_TRANSFER
-												.NO_TRIPS_FOUND
+											strings.PRIVATE_AIRPORT_TRANSFER
+												.NO_OPTIONS_SEARCH
 										}
 										description={
-											'Try changing the time of travel or location to see results.'
+											strings.PRIVATE_AIRPORT_TRANSFER
+												.EDIT_SEARCH_NUDGE
 										}
 										image={
 											<Image
@@ -183,6 +201,15 @@ const PrivateAirportTransfersSelectScreenMobile = () => {
 												}
 											/>
 										}
+									/>
+									<Button
+										as={'button'}
+										btnType='primary'
+										primaryText={
+											strings.PRIVATE_AIRPORT_TRANSFER
+												.EDIT_SELECTION
+										}
+										onClick={handleEditClick}
 									/>
 								</NoResultsContainer>
 							</Conditional>
@@ -239,6 +266,9 @@ const QuotesListContainer = styled.div`
 const NoResultsContainer = styled.div`
 	height: 70svh;
 	display: flex;
+	flex-direction: column;
+	gap: 3rem;
+	padding: 0 1.5rem;
 	align-items: center;
 	justify-content: center;
 `;
@@ -246,7 +276,6 @@ const NoResultsContainer = styled.div`
 const SlideContainer = styled.div`
 	width: 100%;
 	background-color: white;
-	box-shadow: -2px 0 10px rgba(0, 0, 0, 0.1);
 	transition: transform 300ms ease-in-out;
 	position: relative;
 `;

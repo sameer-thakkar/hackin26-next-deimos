@@ -203,8 +203,8 @@ export const DateTimeSelector = ({
 					align='start'
 					className={css({
 						minWidth: '9.75rem!',
-						paddingRight: '0px!',
-						maxHeight: '20rem',
+						paddingX: '0px!',
+						maxHeight: '15rem!',
 					})}
 					showScrollbar
 				>

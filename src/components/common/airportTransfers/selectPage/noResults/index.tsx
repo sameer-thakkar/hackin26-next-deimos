@@ -68,6 +68,7 @@ const EmptyStateText = styled.div`
 		margin-top: 0.25rem;
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		color: ${COLORS.GRAY.G3};
+		padding: 0 1.5rem;
 	}
 
 	@media (max-width: 768px) {

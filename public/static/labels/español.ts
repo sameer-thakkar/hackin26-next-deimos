@@ -2473,6 +2473,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 		MEET_DRIVER: 'Reúnete con el conductor',
 		ENJOY_RIDE: 'Disfruta del viaje',
+		NO_OPTIONS_SEARCH: 'Ninguna opción coincide con tu búsqueda',
+		EDIT_SEARCH_NUDGE:
+			'Prueba a modificar la hora o el lugar seleccionados para ver las opciones disponibles',
+		EDIT_SELECTION: 'Modificar mi selección',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {

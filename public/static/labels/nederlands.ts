@@ -1924,6 +1924,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 		MEET_DRIVER: 'Ontmoet de chauffeur',
 		ENJOY_RIDE: 'Geniet van de rit',
+		NO_OPTIONS_SEARCH: 'Geen resultaten gevonden',
+		EDIT_SEARCH_NUDGE:
+			'Pas de gekozen tijd of locatie aan om de beschikbare opties te bekijken',
+		EDIT_SELECTION: 'Selectie aanpassen',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {
