@@ -38,8 +38,6 @@ import {
 	getOriginalPrice,
 	getPricePayable,
 	getRetailPriceInUSD,
-	getUserBillableCurrency,
-	getUserBillablePrice,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import {
@@ -162,7 +160,6 @@ type Props = {
 	host?: string;
 	isBot?: boolean;
 	productTags?: any[];
-	currencies?: any;
 	hsid: string;
 	shouldFetchBreakup?: boolean;
 	onValidateBookingLivePriceBreakup: ({
@@ -536,7 +533,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 			productTags,
 			availableSeatsMap,
 			breakup,
-			currencies,
 		} = this.props;
 		const {
 			name,
@@ -555,23 +551,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { totalCashback, pricePayableClientCurrencyAmount } =
 			bookingResponse;
 
-		let billableCurrency = getBillableCurrency(breakup);
-		let billablePrice = getBillablePrice(breakup);
-		const userBillableCurrencyCode = getUserBillableCurrency(breakup);
-
+		const billableCurrency = getBillableCurrency(breakup);
+		const billablePrice = getBillablePrice(breakup);
 		let billablePriceAsString = null;
-		if (currency?.code !== userBillableCurrencyCode) {
-			// If user billable currency is different from client currency,
-			// show user billable currency and price
-			billablePrice = getUserBillablePrice(breakup);
-			billableCurrency =
-				currencies?.currenciesMap?.[userBillableCurrencyCode];
-			billablePriceAsString = formatPrice(
-				billablePrice,
-				billableCurrency,
-			);
-		} else if (billableCurrency) {
-			// Otherwise show default billable currency and price
+		if (billableCurrency) {
 			billablePriceAsString = formatPrice(
 				billablePrice,
 				billableCurrency,
@@ -1007,7 +990,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const tourCountry = getTourCountryCode(product);
 		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
 		const { billablePrice, billableCurrency } = this.getProcessedData();
-		const { code } = billableCurrency ?? {};
+		const { code } = billableCurrency;
 
 		return {
 			countryCode:
@@ -1144,7 +1127,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { paymentMethod } = this.state;
 		const { livePricingSupported } = product;
 		const { billableCurrency, billablePrice } = this.getProcessedData();
-		const { code } = billableCurrency ?? {};
+		const { code } = billableCurrency;
 
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
