@@ -131,7 +131,7 @@ export const ProductImage = styled.div<{
 	@media (max-width: 768px) {
 		width: ${({ isComparisonTable, $fullWidthCards, isTopPicks }) =>
 			$fullWidthCards || isTopPicks
-				? 'calc(100vw - 3rem)'
+				? '100%'
 				: isComparisonTable
 				? '24rem'
 				: '17rem'};
@@ -147,7 +147,7 @@ export const ProductContent = styled.div<{
 }>`
 	display: grid;
 	grid-gap: 0.25rem 0;
-	grid-template-columns: 1fr auto;
+	grid-template-columns: minmax(0, 1fr) auto;
 	grid-template-areas:
 		'tour-l2booster tour-rating'
 		'tour-name tour-name'

@@ -434,7 +434,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 								<Conditional if={finalDiscount === 0}>
 									<div className='save-value-time-slot'>
 										{strings.formatString(
-											strings.SAVE_PERCENT,
+											strings.OFF_PERCENT,
 											finalDiscount,
 										)}
 									</div>

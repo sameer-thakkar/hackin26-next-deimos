@@ -133,7 +133,7 @@ const getTimeSlotPriceTag = (
 	isMobileExperiment: boolean,
 ) => {
 	const discountString =
-		strings.formatString(strings.SAVE_PERCENT, 16) +
+		strings.formatString(strings.OFF_PERCENT, 16) +
 		getDiscountText(timeSlot);
 	return (
 		<div className='time-slot-price-tag-wrapper'>

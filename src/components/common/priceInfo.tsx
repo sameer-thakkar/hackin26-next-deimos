@@ -87,7 +87,7 @@ const PriceInfo = ({
 									discountInPercent.toFixed(),
 							  )
 							: strings.formatString(
-									strings.SAVE_PERCENT,
+									strings.OFF_PERCENT,
 									discountInPercent.toFixed(),
 							  )}
 					</LSpan>

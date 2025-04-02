@@ -89,7 +89,7 @@ export const VariantCard = ({
 		finalPrice,
 	});
 	const savings = listingPrice ? savingsPercentage : 0;
-	const savingsString = getSavingsString(savings, null, strings.SAVE_PERCENT);
+	const savingsString = getSavingsString(savings, null, strings.OFF_PERCENT);
 	const scratchPriceAvailable = originalPrice > finalPrice;
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;

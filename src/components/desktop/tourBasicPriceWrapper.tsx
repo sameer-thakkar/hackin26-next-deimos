@@ -130,7 +130,7 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 					<ListingCTA>
 						<LSpan className='discount-percentage'>
 							{strings.formatString(
-								strings.BBC_SAVE_DISCOUNT,
+								strings.OFF_PERCENT,
 								bestDiscount,
 							)}
 						</LSpan>

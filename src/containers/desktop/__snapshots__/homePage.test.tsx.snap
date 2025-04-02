@@ -1079,14 +1079,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 .c27 {
   display: grid;
   grid-gap: 0.25rem 0;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0,1fr) auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
 .c37 {
   display: grid;
   grid-gap: 0.25rem 0;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: minmax(0,1fr) auto;
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name' 'tour-descriptors tour-descriptors' 'next-available-date next-available-date' 'tour-price tour-price';
 }
 
