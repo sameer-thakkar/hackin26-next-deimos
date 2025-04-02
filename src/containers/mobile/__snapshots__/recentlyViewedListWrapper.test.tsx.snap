@@ -564,7 +564,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Combo: Royal Palace of Madrid Skip-the-Line Tickets + Torres Bermejas Flamenco Show Tickets
                     </span>
@@ -711,7 +711,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Vatican Museums & Sistine Chapel Tickets
                     </span>
@@ -869,7 +869,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Classic Whale-Watching Helicopter Tour from Kaikoura
                     </span>
@@ -1028,7 +1028,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Luxury Daytime or Sunset Santorini Catamaran Cruise with Meal & Open Bar
                     </span>
@@ -1226,7 +1226,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Full-Day Tour of Naples and Pompeii with Optional Guide
                     </span>
@@ -1385,7 +1385,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       By Speedboat: PhiPhi, Khai Island, Pi Leh Lagoon & Viking Cave Tour with Park Fees
                     </span>
@@ -1575,7 +1575,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Moulin Rouge Show with Dinner & Optional Return Transfer
                     </span>
@@ -1757,7 +1757,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Montserrat Experience Tickets with Audio Guide
                     </span>
@@ -1939,7 +1939,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Back to the Future
                     </span>
@@ -2121,7 +2121,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       2-Park Hopper: Singapore Zoo + River Wonders Tickets
                     </span>
@@ -2319,7 +2319,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Burj Khalifa At the Top Tickets: Level 124 & 125
                     </span>
@@ -2507,7 +2507,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Tickets to Burj Khalifa At the Top: Level 124 & 125 with Meal at Rooftop at The Burj Club
                     </span>
@@ -2660,7 +2660,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Rome in a Day: Vatican Museums & Colosseum Guided Tour
                     </span>
@@ -2842,7 +2842,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Mont-Saint-Michel Abbey Immersive Night Show Tickets
                     </span>
@@ -2994,7 +2994,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       Tickets to Burj Khalifa At the Top: Level 124 & 125 with Exclusive Offers
                     </span>
@@ -3192,7 +3192,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     class="d_flex items_flex-start justify_center gap_space.4"
                   >
                     <span
-                      class="p_0 m_0 text-align_inherit hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
+                      class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large_(Heavy) text-decor_none"
                     >
                       London Eye Admission Tickets
                     </span>
