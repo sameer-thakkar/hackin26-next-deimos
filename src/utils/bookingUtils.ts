@@ -30,6 +30,8 @@ import {
 	getBillableCurrencyCode,
 	getBillablePrice,
 	getPricePayable,
+	getUserBillableCurrency,
+	getUserBillablePrice,
 } from 'Utils/breakupUtils';
 import { isAffiliate, shouldAllowBooking } from 'Utils/conciergeUtils';
 import {
@@ -1370,6 +1372,9 @@ export const getBookingData = ({
 	const clientCurrency = getClientCurrency(pricing);
 	const couponCode = getAppliedPromoCode(booking);
 	const finalPrice = getPricePayable(breakup);
+	const billableCurrencyCode = getBillableCurrencyCode(breakup);
+	const userBillablePrice = getUserBillablePrice(breakup);
+	const userBillableCurrencyCode = getUserBillableCurrency(breakup);
 	const variantBookingRequestList = getVariantBookingRequest({
 		bookings,
 		comment,
@@ -1406,6 +1411,16 @@ export const getBookingData = ({
 		externalPaymentSourceInfo,
 		threeDSFailureRedirectUrl: redirectUrl.toString(),
 		browserInfo: browserInfo ?? null,
+		...(billableCurrencyCode !== userBillableCurrencyCode &&
+			userBillableCurrencyCode &&
+			!isNaN(userBillablePrice) && {
+				userPayment: {
+					billablePrice: {
+						currency: userBillableCurrencyCode,
+						value: userBillablePrice,
+					},
+				},
+			}),
 	};
 
 	let fingerPrintDetails = null;

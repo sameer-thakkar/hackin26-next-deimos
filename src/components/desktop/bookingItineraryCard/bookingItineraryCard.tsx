@@ -64,7 +64,6 @@ type BookingItineraryCardPropsType = {
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 	bannerVariant?: BannerVariant;
 	summaryVariant?: SummaryVariant;
 	showDefaultVariantWhenNoSelection?: boolean;
@@ -109,7 +108,6 @@ export const BookingItineraryCard = ({
 	getBookingRequest,
 	paypalOnClick,
 	onPaymentCapture,
-	shouldTrackHomeCurrencyExperiment,
 	bannerVariant,
 	summaryVariant,
 	showDefaultVariantWhenNoSelection = false,
@@ -239,9 +237,6 @@ export const BookingItineraryCard = ({
 					getBookingRequest={getBookingRequest}
 					paypalOnClick={paypalOnClick}
 					onPaymentCapture={onPaymentCapture}
-					shouldTrackHomeCurrencyExperiment={
-						shouldTrackHomeCurrencyExperiment
-					}
 					variant={summaryVariant}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				/>

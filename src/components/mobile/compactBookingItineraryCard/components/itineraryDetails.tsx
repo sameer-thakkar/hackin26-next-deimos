@@ -11,7 +11,6 @@ import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
-import { BillableAmount } from 'Components/desktop/bookingItineraryCard/components/billableAmount';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import { TourNameWithCover } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/components/tourNameWithCover';
 
@@ -19,13 +18,11 @@ import { BinIcon } from 'Assets/svg/binIcon';
 import { Chevron, RnplChevron } from 'Assets/svg/checkout/chevron';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getBookingTgids, getProduct, getSandboxID } from 'Utils/stateUtils';
+import { getBookingTgids, getProduct } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -345,7 +342,6 @@ interface IItineraryDetails {
 	isChildExperience?: boolean;
 	discountedPriceAsString?: string;
 	discountAmountAsString?: string;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 }
@@ -370,7 +366,6 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		isChildExperience = false,
 		discountedPriceAsString,
 		discountAmountAsString,
-		shouldTrackHomeCurrencyExperiment,
 		isReserveNowPayLaterDisabled,
 		isReserveNowPayLaterSelected,
 	} = props;
@@ -380,27 +375,15 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		id,
 	});
 
-	const { bookingTgids, hsid, userCurrencyCode } = useSelector(
-		(state: any) => ({
-			bookingTgids: getBookingTgids(state),
-			hsid: getSandboxID(state),
-			userCurrencyCode: state?.currencies?.locationCurrencyCode,
-		}),
-	);
+	const { bookingTgids } = useSelector((state: any) => ({
+		bookingTgids: getBookingTgids(state),
+	}));
 
 	const { isAddOnFlow } = useBookingCardCheckoutContext({
 		id,
 	});
 
 	const { pricePayableToday } = useRnpl();
-
-	const shouldShowHomeCurrencyExperiment =
-		shouldTrackHomeCurrencyExperiment &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT;
 
 	return (
 		<ClickableArea
@@ -467,18 +450,6 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 							</PayableAs>
 						</PricePayableContainer>
 					</PricePayable>
-					<Conditional if={shouldShowHomeCurrencyExperiment}>
-						<BillableAmount userCurrency={userCurrencyCode} id={id}>
-							{price => (
-								<BillableCurrency>
-									{strings.formatString(
-										strings.USER_CURRENCY_PAYABLE,
-										price,
-									)}
-								</BillableCurrency>
-							)}
-						</BillableAmount>
-					</Conditional>
 				</PricePayableWrapper>
 				<Conditional
 					if={

@@ -58,7 +58,6 @@ export const ItinerarySwipeSheet = ({
 	closeSwipeSheet,
 	isOpen,
 	id,
-	shouldTrackHomeCurrencyExperiment,
 	isReserveNowPayLaterDisabled,
 	isReserveNowPayLaterSelected,
 }: {
@@ -69,7 +68,6 @@ export const ItinerarySwipeSheet = ({
 	id: string;
 	seatNumbers?: string[];
 	closeSwipeSheet: (position: string) => void;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 }) => {
@@ -187,9 +185,6 @@ export const ItinerarySwipeSheet = ({
 						isOverflowing={isOverflowing}
 						isInView={isDefaultTotalPayableSectionInView}
 						totalPayableRef={totalPayableRef}
-						shouldTrackHomeCurrencyExperiment={
-							shouldTrackHomeCurrencyExperiment
-						}
 						onPriceDetailsCallback={() => {
 							if (!scrollTriggeredByUser) {
 								setScrollTriggeredByMachine(true);

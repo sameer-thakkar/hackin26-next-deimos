@@ -24,9 +24,8 @@ import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getCurrenciesMap, getHost, getSandboxID } from 'Utils/stateUtils';
+import { getHost } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
@@ -34,7 +33,6 @@ import {
 	CREDITS_TERMS_AND_CONDITIONS_LINK,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -46,7 +44,6 @@ import { useSummaryCheckoutContext } from '../hooks/useSummaryCheckoutContext';
 import { useTermsAndConditionContext } from '../hooks/useTermsAndConditionContext';
 import type { SummaryVariant } from '../types';
 
-import { BillableAmount } from './billableAmount';
 import { OnlyPriceSummary } from './OnlyPriceSummary';
 
 const Layout = styled.div<{ $showBorder?: boolean }>`
@@ -165,7 +162,6 @@ export const Summary = ({
 	paypalOnClick,
 	onPaymentCapture,
 	id,
-	shouldTrackHomeCurrencyExperiment,
 	variant,
 	isReserveNowPayLaterSelected,
 }: {
@@ -191,7 +187,6 @@ export const Summary = ({
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	id: string;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 	variant?: SummaryVariant;
 	isReserveNowPayLaterSelected?: boolean;
 }) => {
@@ -201,14 +196,9 @@ export const Summary = ({
 			minNumberofPax,
 			id,
 		});
-	const { host, hsid, userCurrencyCode, currencyMap } = useSelector(
-		(state: any) => ({
-			host: getHost(state),
-			hsid: getSandboxID(state),
-			currencyMap: getCurrenciesMap(state),
-			userCurrencyCode: state?.currencies?.locationCurrencyCode,
-		}),
-	);
+	const { host } = useSelector((state: any) => ({
+		host: getHost(state),
+	}));
 
 	const {
 		priceAsString,
@@ -216,11 +206,15 @@ export const Summary = ({
 		billablePriceAsString,
 		currency,
 		breakup,
+		userBillableCurrencyCode,
+		userBillablePriceAsString,
+		userBillableCurrency,
 	} = useBreakupContext({ id });
 	const { pricePayableToday: rnplPricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
+	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
 
 	const { showTermsSection } = useTermsAndConditionContext({ id });
 
@@ -232,15 +226,6 @@ export const Summary = ({
 		livePricingSupported,
 	);
 
-	const userCurrency = currencyMap?.[userCurrencyCode];
-
-	const shouldShowHomeCurrencyExperiment =
-		shouldTrackHomeCurrencyExperiment &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT;
 	const vendorIds = getVendorIdsForTours(isCombo, pricing, booking);
 	const {
 		isSupplyPartnersInfoLoading,
@@ -338,6 +323,29 @@ export const Summary = ({
 		);
 	}
 
+	let toolTipMessage = null,
+		toolTipDescription = null;
+	if (showUserBillableCurrency && userBillableCurrency) {
+		toolTipMessage = strings.formatString(
+			strings.CP_BILLABLE.CURRENCY,
+			userBillableCurrencyCode,
+		);
+		toolTipDescription = strings.formatString(
+			strings.CP_BILLABLE.DESCRIPTION,
+			<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
+			<b>{userBillablePriceAsString}</b>,
+		);
+	} else if (billableCurrency) {
+		toolTipMessage = strings.formatString(
+			strings.CP_BILLABLE.CURRENCY,
+			billableCurrencyCode,
+		);
+		toolTipDescription = strings.formatString(
+			strings.CP_BILLABLE.DESCRIPTION,
+			<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
+			<b>{billablePriceAsString}</b>,
+		);
+	}
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>
 			<Conditional if={!hidePricingBlock}>
@@ -361,40 +369,14 @@ export const Summary = ({
 					</FlexLayout>
 					<Conditional
 						if={
-							!shouldShowHomeCurrencyExperiment &&
-							billableCurrencyCode !== currencyCode
+							billableCurrencyCode !== currencyCode ||
+							showUserBillableCurrency
 						}
 					>
 						{getMessageWithTooltip(
-							billableCurrency
-								? strings.formatString(
-										strings.CP_BILLABLE.CURRENCY,
-										billableCurrencyCode,
-								  )
-								: null,
-							strings.formatString(
-								strings.CP_BILLABLE.DESCRIPTION,
-								<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-								<b>{billablePriceAsString}</b>,
-							),
+							toolTipMessage,
+							toolTipDescription,
 						)}
-					</Conditional>
-					<Conditional if={shouldShowHomeCurrencyExperiment}>
-						<BillableAmount userCurrency={userCurrencyCode} id={id}>
-							{price =>
-								getMessageWithTooltip(
-									strings.formatString(
-										strings.USER_CURRENCY_PAYABLE,
-										price,
-									),
-									strings.formatString(
-										strings.CP_BILLABLE.DESCRIPTION,
-										<b>{`${userCurrency?.currencyName} (${userCurrencyCode})`}</b>,
-										<b>{price}</b>,
-									),
-								)
-							}
-						</BillableAmount>
 					</Conditional>
 				</Spacing>
 				<Conditional if={isReserveNowPayLaterSelected}>

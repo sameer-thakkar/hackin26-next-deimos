@@ -53,7 +53,7 @@ export const getApiBaseUrl = () => {
 		return process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL;
 	}
 
-	return ''; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
+	return process.env.NEXT_PUBLIC_API_BASE_URL; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
 };
 
 export const getApiCDNBaseUrl = ({ state = {} }) => {
