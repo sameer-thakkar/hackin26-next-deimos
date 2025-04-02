@@ -106,3 +106,36 @@ export const italicUnderlineStyles = css({
 		textStyle: 'Semantics/Para/Regular',
 	},
 });
+
+export const tableStyles = css({
+	width: '100%',
+	borderCollapse: 'collapse',
+	marginBottom: '1.25rem',
+	border: '1px solid #ddd',
+});
+
+export const tableHeaderStyles = css({
+	backgroundColor: '#f8f8f8',
+	padding: '0.75rem',
+	textAlign: 'left',
+	fontWeight: 'bold',
+	borderBottom: '2px solid #ddd',
+	textStyle: 'Semantics/Para/Medium',
+});
+
+export const tableRowStyles = css({
+	'&:nth-of-type(even)': {
+		backgroundColor: '#f9f9f9',
+	},
+});
+
+export const tableCellStyles = css({
+	padding: '0.75rem',
+	borderBottom: '1px solid #ddd',
+	textStyle: 'Semantics/Para/Medium',
+
+	'@media (max-width: 768px)': {
+		textStyle: 'Semantics/Para/Regular',
+		padding: '0.5rem',
+	},
+});

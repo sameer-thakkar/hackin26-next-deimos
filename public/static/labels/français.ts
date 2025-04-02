@@ -2941,4 +2941,691 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Réservez votre place, ne payez rien aujourd’hui et annulez gratuitement à tout moment avant le début de l’expérience.',
 		BEFORE_THE_EXPERIENCE: 'À tout moment avant le début de l’expérience.',
 	},
+
+	TERMS_OF_USE_CONTENT: {
+		title: "Headout: Conditions d'Utilisation",
+		introduction:
+			"Les présentes Conditions d'Utilisation prennent effet à compter de la date de la dernière Mise à Jour mentionnée ci-dessus (« Conditions d'Utilisation ).",
+		lastUpdated: '2 avril 2025',
+		sections: [
+			{
+				title: 'Définitions',
+				items: [
+					"Informations complémentaires : Headout peut demander certaines informations sur l 'Utilisateur et toutes les autres personnes censées faire partie de la Réservation, afin d'évaluer l'éligibilité à la réalisation de la Réservation et/ou à l'obtention des Services concernés.",
+					"Réservation : désigne la réservation d'un Service par l'Utilisateur sur la Plateforme/le Site web Headout.",
+					"Confirmation de réservation : ceci inclut un bon de confirmation de réservation/billet ainsi qu'un e-mail de confirmation émis par Headout une fois que l'Utilisateur a effectué le paiement d'une Réservation.",
+					"Expériences/services : désigne les visites touristiques, les activités de loisirs, les billets d'entrée à des attractions et d'autres services de tourisme et de divertissement.",
+					"Headout/ Nous : Headout Inc. est une société basée dans le Delaware, dont l'adresse est 82 Nassau St #60351 New York, NY 10038, ainsi que ses sociétés affiliées, son groupe/ ses sociétés apparentées, ses successeurs et ayants droit.",
+					'Compte Headout : le compte créé par un Utilisateur lors de son inscription sur la plateforme/le site web de Headout.',
+					"Identifiants du compte Headout : correspond à l'identifiant de connexion et au mot de passe définis par tout Utilisateur lors de la création d'un compte Headout.",
+					"Crédits Headout : correspondent à crédits de réservationvalables pour les réservations futures effectuées sur la Plateforme. Ces crédits peuvent être acquis par les Utilisateurs sous forme de remboursement d'une réservation ou d'un service annulé, par le biais de campagnes de marketing ciblées ou d'autres mécanismes que Headout peut déterminer à sa discrétion. Les Crédits Headout ne sont accessibles qu'aux Utilisateurs disposant d'un compte Headout valide.",
+					"Forums interactifs : désigne les forums de discussion, tableaux d'affichage, services d'évaluation ou autres forums dans lesquels vous et d'autres utilisateurs du site web peuvent publier du contenu utilisateur.",
+					'Annonce : chaque expérience ou service inscrit sur la plateforme.',
+					"Plateforme/ Site web : désigne la plateforme de réservation Internet de Headout accessible via le site www.headout.com. Cela inclut également les sites web connexes, les sites web d'affiliés et partenaires, les applications mobiles, outils, plateformes, comptes de réseaux sociaux liés ou tout autre médium.",
+					'Politique de confidentialité : document juridique qui régit les conditions de confidentialité de Headout.',
+					"Montant du remboursement : désigne le montant traité/remboursé par un Fournisseur lors de l'annulation de la Réservation.",
+					"Canal de vente : ceci comprend les sites web, les applications mobiles, les vendeurs, les centres d'appel, les succursales, les agents, etc. de Headout.",
+					"Fournisseurs : désigne les prestataires de services finaux, c'est-à-dire les voyagistes, les organisateurs d'activités, les attractions, les agents de voyage et les fournisseurs de billets.",
+					"Conditions du fournisseur : les conditions spécifiées par le Fournisseur qui régissent la fourniture des services fournis par le Fournisseur et l'utilisation des Services.",
+					"Conditions d'utilisation : document juridique régissant l'utilisation d'un Canal de Vente par l'Utilisateur.",
+					'Sites web tiers : désigne les sites web exploités par des parties autres que Headout.',
+					"Utilisateur / Vous / Votre : toute personne qui visite / montre de l'intérêt / apprécie un service disponible sur la plateforme de Headout ou par l'intermédiaire de l'un de ses Canaux de Vente.",
+					"Contenu Utilisateur : désigne tout contenu publié par un Utilisateur sur la Plateforme de différentes manières, y compris, mais sans s'y limiter, la rédaction de critiques, la rédaction de messages, le téléchargement et la publication de photos ou de vidéos, la formulation de commentaires ou de suggestions, la soumission d'idées, l'évaluation des contributions des autres utilisateurs et d'autres contributions ou soumissions similaires sur le site web et/ou à Headout. Le Contenu Utilisateur est visible par tous les Utilisateurs de la Plateforme.",
+					"Contenu du site web : désigne le contenu et les informations disponibles sur le Site web, y compris, mais sans s'y limiter, les messages, les données, les informations, les textes, la musique, les sons, les photos, les graphiques, les vidéos, les cartes, les icônes, les logiciels, les codes ou tout autre matériel.",
+				],
+			},
+			{
+				title: 'INTRODUCTION',
+				items: [
+					"Les présentes conditions d'utilisation ainsi que la [politique de confidentialité][1], constituent un contrat liant l'Utilisateur et Headout. Les présentes conditions d'utilisation régissent notamment l'utilisation de tout Canal de Vente par l'Utilisateur, y compris, mais sans s'y limiter, la Plateforme/le Site web. Headout exploite la Plateforme/le Site web qui permet notamment (a) aux Fournisseurs de proposer aux Utilisateurs des Expériences/Services répertoriés sur la Plateforme ; et (b) la conclusion de contrats directement entre les Utilisateurs et les Fournisseurs de ces services.",
+					"La société Headout n'étant pas une agence de voyage ou de tourisme, elle ne fournit pas ces Expériences ou Services elle-même. Lorsqu'un Utilisateur réserve une Expérience ou un Service sur la Plateforme, il l'achète directement au Fournisseur. Par l'intermédiaire de sa Plateforme, Headout ne fait que faciliter l'achat de billets pour les Expériences. Headout n'agit pas non plus en tant qu'agent de l'Utilisateur, sous quelque forme que ce soit, sauf dans la mesure où il facilite les paiements de l'Utilisateur aux Fournisseurs.",
+				],
+			},
+			{
+				title: 'ACCÈS ET UTILISATION DE LA PLATEFORME',
+				items: [
+					"En accédant, en s'enregistrant et/ou en effectuant une Réservation sur la Plateforme, l'Utilisateur accepte chacun des termes mentionnés dans les Conditions d'Utilisation, sans aucune modification. L'Utilisateur déclare avoir lu et compris les Conditions d'Utilisation. Pour toutes les réservations, la personne qui effectue la réservation est réputée avoir accepté les présentes Conditions d'Utilisation au nom de toutes les personnes mentionnées dans la Réservation.",
+					"Headout se réserve le droit de modifier les présentes Conditions d'utilisation à tout moment. La version révisée prendra effet à compter de la date de sa publication, sauf indication contraire. Si des modifications/révisions des présentes Conditions d'Utilisation réduisent vos droits ou accroissent vos responsabilités, Headout publiera un avis à cet effet sur le site Web de Headout ou en informera ses Utilisateurs par e-mail. En continuant à utiliser la Plateforme après que Headout a apporté des modifications à ces Conditions d'Utilisation, vous acceptez de vous conformer à ces modifications et d'être lié par elles. Si Vous n'êtes pas d'accord avec l'une des conditions mentionnées dans le présent document, vous ne devez ni utiliser ni accéder à la Plateforme Headout.",
+					"En condition d'utilisation de la Plateforme, Vous déclarez et garantissez que : (i) toutes les informations fournies par vous lors de l'utilisation de la Plateforme et/ou lors de la réalisation d'une Réservation sont vraies, exactes, à jour et complètes, et (ii) vous avez 18 ans ou plus.",
+					"Si, en tant que mineur, Vous souhaitez effectuer une réservation sur la Plateforme, Vous êtes tenu de vous assurer que cette Réservation ne sera effectuée que par une personne ayant atteint l'âge de la majorité (parents, frères et sœurs ou tuteur légal).",
+					"Votre utilisation du Site web et la réalisation de Réservations ne sont autorisées qu'à des fins personnelles et non commerciales, et/ou pour effectuer des demandes légitimes de Réservation des Expériences que propose le Site web. Vous acceptez de ne pas utiliser le Site web pour faire des demandes de Réservations spéculatives, fausses ou frauduleuses. Si Headout prenait connaissance d'un tel cas, Headout se réserverait le droit d'annuler ces réservations et l'Utilisateur ne pourrait en aucun cas réclamer des dommages-intérêts à Headout.",
+					"Vous déclarez et garantissez en outre que (a) votre compte Headout n'est pas actuellement suspendu et que vous n'avez pas été précédemment empêché par Headout d'utiliser le site Web ; (b) vous n'agissez pas au nom d'un concurrent de Headout ; (c) Vous ne créerez pas plus d'un compte Headout ; et (d) Vous avez les pleins pouvoirs et l'autorité pour conclure cet accord juridiquement contraignant avec Headout et, ce faisant, vous ne violerez pas d'autres accords auxquels Vous êtes partie.",
+					"Nous nous réservons le droit, à notre seule discrétion, de refuser l'accès au site web à quiconque, à tout moment et pour quelque raison que ce soit, y compris, mais sans s'y limiter, en cas de violation des présentes Conditions d'Utilisation.",
+					"En accédant et en utilisant le Site Web, Vous acceptez et reconnaissez que Headout ne soutient aucune des Annonces ni contenu présent sur le Site, et que Headout ne peut garantir leur exactitude. Vous acceptez également que Headout ne soit qu'une plateforme de marché et non le Fournisseur réel d'une quelconque Expérience. Vous, par conséquent, accédez au Site web et l'utilisez à vos propres risques.",
+					"Il se peut que vous deviez créer un Compte Headout et fournir des informations Vous concernant pour utiliser certaines fonctions du Site Web, y compris lorsque vous effectuez une Réservation. Vous êtes responsable du maintien de la confidentialité de vos Identifiants de Compte Headout. Vous êtes également seul responsable de toutes les activités (y compris les Réservations) liées à votre Compte Headout. Vous acceptez de nous informer immédiatement de toute utilisation non autorisée de Votre Compte Headout en envoyant un courriel à support@headout.com. Vous acceptez également qu'en cas d'utilisation non autorisée de votre Compte Headout, Vous ne ferez aucune réclamation contre Headout. En tant qu'Utilisateur du Site, vous comprenez et acceptez que ni Headout ni ses affiliés n'auront de responsabilité envers vous ou d'autres personnes pour toute réservation non autorisée effectuée à l'aide de votre compte Headout et/ou des identifiants de votre compte Headout. Si vous constatez une utilisation non autorisée de votre Compte Headout, vous devez immédiatement (1) modifier les Identifiants de votre Compte Headout et (2) informer Headout de cette utilisation non autorisée.",
+					"Nous nous réservons le droit de résilier ou suspendre l'accès à votre Compte Headout, ainsi que votre capacité à utiliser le Site, en tout ou en partie, à notre seule discrétion, pour quelque raison que ce soit ou sans raison, et sans préavis ni responsabilité de quelque nature que ce soit. Par exemple, nous pouvons résilier ou suspendre votre Compte Headout ou votre capacité à utiliser le Site si Vous en faites un usage abusif. Une telle résiliation ou suspension pourrait vous empêcher d'accéder à votre Compte Headout, au Site Web, au Contenu Utilisateur, au Contenu du Site Web et/ou à toute autre information connexe, y compris, mais sans s'y limiter, à vos Réservations actives.",
+					"Vous pouvez suspendre votre Compte Headout à tout moment en nous contactant pour Nous demander de le désactiver et en cessant d'utiliser toutes les parties du Site Web. Si Vous suspendez votre Compte Headout, nous pouvons continuer à afficher votre Contenu Utilisateur précédemment publié et nous n'avons aucune obligation de supprimer ce Contenu Utilisateur.",
+				],
+			},
+			{
+				title: 'RECHERCHES ET RÉSERVATIONS SUR HEADOUT',
+				items: [
+					"Vous pouvez rechercher des Expériences en utilisant les différentes options disponibles sur le Site web ou en utilisant des critères tels que le type d'Expérience, la destination du voyage, etc. Les résultats de la recherche se basent sur leur pertinence par rapport à votre recherche et à d'autres critères.",
+					"Lorsque vous réservez une Annonce, Vous acceptez de payer le prix mentionné dans l'Annonce, les taxes applicables et les autres frais applicables, tels que les frais de service Headout ainsi que tous les autres frais identifiés lors du check-out. Le prix de chaque Annonce sera indiqué par personne, sauf indication contraire. Les prix sont basés sur le tarif spécifié par le Fournisseur qui a mis à disposition l'Annonce concernée sur la Plateforme. Headout ne détermine pas le prix des Annonces. Les prix seront indiqués dans la devise choisie par Vous lors de l'utilisation du Site web. Toute conversion de devise nécessaire pour effectuer le paiement de la Réservation sera effectuée au taux déterminé par Headout. Les prix indiqués pour une Annonce sont susceptibles d'être modifiés sans préavis jusqu'à ce qu'une réservation ait été effectuée.",
+					"Les services inclus dans une Réservation sont déterminés par le Fournisseur. Les prix indiqués dans une Annonce ne comprennent que les services spécifiquement indiqués sur la page de l'annonce.",
+					"Alors que les présentes Conditions d'Utilisation régissent votre utilisation du Site Internet, y compris votre demande de réservation, la fourniture des Services par le Fournisseur et votre utilisation des Services seront régies par les Conditions du Fournisseur. Ces Conditions des Fournisseurs peuvent être spécifiées dans l'Annonce, vous être communiquées après la réalisation de la Réservation, ou être disponibles sur le site Internet du Fournisseur ou de l'Expérience concernée. Vous acceptez de lire, de comprendre et d'être lié par les Conditions du Fournisseur avant de bénéficier des services dans le cadre d'une Réservation. Nonobstant ce qui précède, dans la mesure où les Conditions du Fournisseur entrent en conflit avec les présentes Conditions d'Utilisation en ce qui concerne votre relation juridique avec Headout, les présentes Conditions d'Utilisation prévaudront. Vos interactions avec les Fournisseurs se font à vos risques.",
+					"Vous acceptez et reconnaissez en outre que Headout ne sera pas tenu responsable envers Vous ou toute autre personne des pertes, dépenses, dommages (y compris les dommages matériels) ou blessures qui vous sont causés en raison (i) du fait que les Conditions du Fournisseur ne vous ont pas été communiquées ; (ii) de votre incapacité à lire et à comprendre les conditions du Fournisseur ; (iii) de la violation des Conditions du Fournisseur par le Fournisseur ; (iv) d'une erreur, d'un défaut ou d'une inexactitude dans les Conditions du Fournisseur ; ou (v) de tout autre acte, omission, erreur, déclaration, garantie, violation ou négligence de la part d'un Fournisseur.",
+					"La Réservation de certaines Annonces nécessite que Vous remplissiez certaines conditions préalables ou certains critères pour garantir votre éligibilité à la Réservation de l'Annonce et à l'utilisation des Services correspondants. Vous êtes tenu de lire et de comprendre les conditions préalables ou les critères qui font partie des Conditions du Fournisseur. Nous pouvons même demander certaines informations supplémentaires afin d' évaluer l'éligibilité de l'Utilisateur à effectuer la Réservation et/ou à obtenir les services concernés. Vous vous engagez à fournir des Informations complémentaires exactes. Si une Réservation est effectuée sur la base d'Informations complémentaires inexactes et que le Fournisseur vous juge inéligible pour obtenir les Services, Headout ne sera pas responsable des pertes, dommages ou coûts encourus par vous dans le cadre de cette Réservation. Headout ne sera pas non plus tenu de rembourser le prix de la Réservation si Vous n'êtes pas en mesure d'obtenir les Services du Fournisseur du fait que ce dernier Vous a jugé inéligible.",
+					"Lorsque vous effectuez le paiement d'une Réservation, une Confirmation de Réservation est émise par Headout. À l'issue du paiement d'une Réservation, un contrat bipartite correspondant à la fourniture et l'achat des Services est établi directement entre Vous et le Fournisseur.",
+					"En plus des présentes conditions d'utilisation, l'Utilisateur doit également lire les FAQ disponibles dans la section « Aide » du Site Web de Headout afin de comprendre en détail les services fournis par Headout. L'utilisateur accepte d'être lié par le contenu de ces FAQ en plus des présentes Conditions d'Utilisation.",
+				],
+			},
+			{
+				title: 'PAIEMENTS',
+				items: [
+					"Lorsque vous effectuez une Réservation, Headout recueille vos informations de paiement et traite le paiement pour s'assurer que le prix payé par Vous pour la Réservation est transféré et déposé sur le compte du Fournisseur, après la déduction des frais de Headout, le cas échéant. Ce faisant, Headout dispose de la responsabilité limitée de collecter le paiement de l'Utilisateur et de le transférer au Fournisseur. Le paiement intégral est exigé pour effectuer ou confirmer une Réservation, sauf indication contraire.",
+					"La valeur de la Réservation peut être soumise à des droits, des frais de transactions étrangères, des frais de change ou à d'autres frais applicables dans votre pays de résidence. Votre banque ou la société émettrice de votre carte de paiement peut convertir le paiement en devise locale (de votre pays de résidence) et peut facturer des frais, ce qui entraîne des différences entre le montant affiché sur l'Annonce et le montant final qui Vous est facturé. Headout vous recommande de contacter votre banque ou la société émettrice de votre carte si vous avez des questions concernant la conversion de devises ou les frais applicables.",
+					"Les utilisateurs enregistrés de Headout peuvent utiliser les Crédits Headout pour des réservations futures. Les Crédits Headout ne sont pas cessibles et ne peuvent pas être remboursés ou échangés contre de l'argent. Headout se réserve le droit de modifier les conditions d'utilisation de ses Crédits, y compris, mais sans s'y limiter, leur valeur, leur utilisation et leur validité, sans préavis ni intimation. Si Headout découvre que vous utilisez abusivement ses Crédits dans l'intention de lui causer une perte illégitime et un gain pour Vous-même, Headout aura tous les droits de prendre les mesures appropriées, y compris, mais sans s'y limiter, l'annulation des Crédits Headout et la désactivation du Compte Headout.",
+					"Headout étant une place de marché en ligne ne peut pas émettre de facture fiscale pour la Réservation effectuée par un Utilisateur. Toutefois, sur demande écrite de l'Utilisateur, Headout peut délivrer un reçu de paiement pour une réservation effectuée. Ce reçu comprendra des informations détaillées, notamment le montant payé, les éventuels Crédits Headout appliqués, le nom du participant et les détails de la visite. L'Utilisateur peut demander un reçu en contactant support@headout.com ; Headout s'efforcera alors de le délivrer dans les vingt-quatre (24) heures suivant la réception de la demande. Headout se réserve le droit de déterminer le format et le contenu du reçu à sa seule discrétion.",
+				],
+			},
+			{
+				title: 'ANNULATIONS ET MODIFICATIONS DE RÉSERVATIONS',
+				items: [
+					"Une fois qu'une Réservation est effectuée, Vous ne pouvez pas la modifier ni l'annuler avec un remboursement, sauf indication contraire dans l'Annonce ou dans les Conditions du Fournisseur applicables à cette Annonce.",
+					"Toutes les questions relatives à l'annulation et à la modification des réservations sont décidées et/ou déterminées par le Fournisseur. Étant donné que l'achat de l'Expérience constitue un contrat entre Vous et le Fournisseur, Headout n'encadre pas les conditions d'annulation/modification des Réservations, ni ne prend de décision concernant l'annulation/modification des Réservations, sauf accord contraire entre Headout et le Fournisseur concerné.",
+					"Sous réserve des conditions d'annulation/modification énoncées dans l'Annonce ou les Conditions du Fournisseur, Vous pouvez : (i) choisir d'annuler ou de modifier une Réservation ; ou (ii) contacter Headout aux coordonnées spécifiées dans la Confirmation de Réservation pour vous renseigner sur les options disponibles suite à l'annulation/modification d'une Réservation. Headout peut, à la réception d'une telle demande, si nécessaire, contacter le Fournisseur concerné et obtenir des informations ou demander une confirmation avant l'annulation/modification d'une Réservation.",
+					"Si une Réservation a été annulée/modifiée par Vous conformément aux conditions mentionnées dans le présent document et conformément aux conditions d'annulation du Fournisseur, Headout vous remboursera le montant applicable, sous réserve de la réception du montant du remboursement par le Fournisseur. Headout précise qu'en aucun cas Headout ne vous versera le montant du remboursement avant de l'avoir reçu du Fournisseur. Une fois que Headout aura reçu le montant du remboursement de la part du Fournisseur, Headout s'efforcera d'envoyer le remboursement à dans les sept (7) jours suivant la réception du remboursement par le Fournisseur. Par défaut, Headout traite lemontant du remboursement vers la source de paiement initiale. Toutefois, si la source de paiement initiale n'est pas disponible, Vous pouvez choisir de recevoir le remboursement sous la forme de Crédits Headout sur le compte Headout de l'Utilisateur. Ces Crédits Headout ne sont ni cessibles, ni remboursables, ni échangeables contre de l'argent. Comme indiqué précédemment, les Crédits Headout ne peuvent pas être utilisés partiellement pour une réservation. Headout se réserve le droit de modifier les conditions d'utilisation des Crédits Headout, y compris, mais sans s'y limiter, la valeur, l'utilisation et la validité, sans préavis ni intimation.",
+					"Si Vous effectuez une Réservation à l'aide d'un code promotionnel, ou si vous acceptez une réduction ou un prix promotionnel au cours de la procédure d'enregistrement, Vous pouvez invalider Votre réduction ou prix promotionnel en annulant/modifiant Votre Réservation. Headout vous remboursera après avoir ajusté la réduction ou l'offre spéciale dont Vous avez bénéficié au moment de la Réservation.",
+					"Aucun remboursement n'est possible une fois qu'une Expérience a commencé, ou en ce qui concerne le forfait d'une Expérience, l'hébergement, les repas ou tout autre service que Vous avez commencé à utiliser.",
+					"Un Fournisseur peut apporter des modifications à une Réservation après votre achat, y compris, mais sans s'y limiter, la date, le prix, les inclusions, la couverture, les conditions d'âge, et/ou toute autre caractéristique et/ou condition de l'Expérience. La société Headout s'efforcera de vous communiquer ces changements le plus tôt possible, dès qu'elle en aura connaissance. Vos droits concernant ces changements vis-à-vis du Fournisseur sont régis par les Conditions du Fournisseur. Headout ne sera pas tenu responsable envers Vous ou toute autre personne des pertes, dépenses, coûts, dommages ou blessures découlant de ces changements apportés à la réservation.",
+					"Suite à ce(s) changement(s), si le Fournisseur annule la Réservation ou Vous permet d'annuler la Réservation, Headout s'efforcera de traiter le Montant du Remboursement reçu du Fournisseur dans les sept (7) jours suivant la réception dudit montant de la part du Fournisseur. Si le Fournisseur Vous permet de modifier la Réservation conformément aux changements, toute information que Nous recevrons à ce sujet Vous sera communiquée dès que Nous en aurons connaissance. Headout ne sera pas responsable envers Vous ou toute autre personne des pertes, dépenses, coûts ou dommages découlant de ou concernant (i) votre incapacité à modifier la Réservation, (ii) le manquement du Fournisseur à communiquer sur la modification de la Réservation avec nous ou Vous, ou (iii) les services fournis suite à la modification de la Réservation.",
+					"Nous pouvons décider, à notre seule discrétion, qu'il est nécessaire ou souhaitable pour la protection de nos intérêts, des intérêts du Fournisseur et/ou de Vos intérêts, de retirer nos services, ce qui entraîne une dérogation à la politique d'annulation du Fournisseur. Nous pouvons également décider, à notre seule discrétion, de Vous rembourser tout ou partie des montants qui Vous ont été facturés. Vous acceptez que Nous ne sommes pas responsables de ces annulations ou remboursements.",
+					"En cas d'annulation d'une réservation, Vous acceptez et comprenez que Headout ne sera tenu de procéder au remboursement du montant de la Réservation qu'après avoir reçu ce remboursement de la part du Fournisseur. Vous acceptez également que toutes les responsabilités à l'égard d'une Réservation soient imputables au Fournisseur. Headout n'assumera aucune autre responsabilité de quelque nature que ce soit, y compris, mais sans s'y limiter, pour toute perte fortuite que Vous subiriez.",
+				],
+			},
+			{
+				title: 'VOTRE RESPONSABILITÉ ET VOTRE ACCEPTATION DU RISQUE',
+				items: [
+					"Vous êtes responsable de vos actes et omissions, mais également des actes et omissions de toute personne participant à l'Expérience. Par exemple, cela signifie : (i) que vous êtes responsable de laisser le lieu d'une Expérience dans le même ou substantiellement le même état qu'à votre arrivée ; (ii) que Vous devez agir avec intégrité, traiter les autres sur le lieu de l'Expérience avec respect, et toujours vous conformer à toutes les lois applicables et à tous les termes ou règles qui peuvent être établis par le Fournisseur. Sans respect de Votre part des lois locales applicables ou des conditions fixées par le Fournisseur, ce dernier peut vous demander de quitter l'Expérience ou l'attraction, ou de prendre toute autre mesure prévue par la loi.",
+					"Vous reconnaissez que les activités qui suivent la Réservation comportent des risques inhérents et acceptez par conséquent que, dans la mesure maximale autorisée par la loi applicable, vous assumiez l'intégralité des risques découlant de Votre accès et de votre utilisation de la Plateforme, de votre participation à toute Expérience, de toute autre interaction que vous avez avec d'autres personnes sur le lieu de l'Expérience ou en ligne. Cela signifie qu'il Vous incombe d'analyser et de comprendre si l'Expérience que vous avez choisie lors de la Réservation Vous convient par tous les moyens et toutes les manières. Par exemple, les Expériences peuvent comporter un risque de maladie, de blessure corporelle, d'invalidité ou de décès. Vous assumez donc librement et volontairement ces risques en choisissant de participer à ces Expériences.",
+				],
+			},
+			{
+				title: 'ACTIVITÉS INTERDITES SUR LE SITE WEB',
+				items: [
+					"Le contenu du Site Web, ainsi que l'infrastructure utilisée pour fournir ce Contenu, nous appartiennent ou nous sont accordés sous une licence valide. Vous vous engagez à ne pas modifier, copier, distribuer, transmettre, afficher, exécuter, reproduire, publier, concéder sous licence, créer des œuvres dérivées, transférer, vendre ou revendre le contenu du Site web ou les produits ou services obtenus à partir du Site web ou par son intermédiaire. Toute autre utilisation du contenu du Site Web, des produits et/ou des services nécessite l'autorisation écrite préalable de Headout.",
+					{
+						text: "En outre, vous acceptez de ne pas aider ou permettre à d'autres :",
+						subItems: [
+							"d'utiliser le Site web ou son contenu à des fins commerciales ou illégales ;",
+							"d'accéder, de surveiller ou de copier tout Contenu du Site web à l'aide d'un robot, d'un spider, d'un scraper ou de tout autre moyen automatisé ou de tout processus manuel permettant d'accéder, de scraper, d'indexer, de récupérer ou d'utiliser de toute autre manière le Site web ou tout contenu du site web à quelque fin que ce soit sans notre autorisation écrite expresse ;",
+							"de violer les restrictions applicables au Site web ou de contourner les autres mesures employées pour empêcher ou limiter l'accès au Site web ;",
+							'de prendre des mesures qui imposent ou peuvent imposer, à notre discrétion, une charge déraisonnable ou disproportionnée sur notre infrastructure ou qui imposent un trafic excessif sur le Site web ;',
+							"d'« encadrer », « refléter » ou incorporer de quelque manière que ce soit toute partie du Site web dans un autre site web sans notre autorisation écrite préalable ;",
+							'de tenter de modifier, traduire, adapter, éditer, décompiler, désassembler ou désosser tout logiciel associé au Site web ;',
+							"d'utiliser le Site pour menacer, traquer, frauder, inciter, harceler ou préconiser le harcèlement d'une autre personne, ou interférer de toute autre manière avec l'utilisation du site web par un autre utilisateur ;",
+							"d'utiliser le Site pour promouvoir le sectarisme ou la discrimination à l'encontre de populations protégées ;",
+							"d'utiliser le Site web pour violer les droits d'un tiers, y compris tout abus de confiance, droit d'auteur, marque, brevet, secret commercial, droit moral, droit à la vie privée, droit de publicité ou tout autre droit de propriété intellectuelle ou droit de propriété ;",
+							"d'utiliser le Site web pour soumettre ou transmettre de la pornographie ou des contenus illégaux ;",
+							"d'utiliser le Site web pour solliciter des informations personnelles auprès de mineurs, ou pour nuire ou menacer de nuire à toute personne, y compris les mineurs ;",
+							"de tenter d'obtenir un accès non autorisé au Site web, aux comptes utilisateurs, aux systèmes informatiques ou aux réseaux connectés au site par le biais d'un piratage, d'une extraction de mot de passe ou de tout autre moyen ;",
+							"d'utiliser le Site web pour transmettre des virus informatiques, des vers, des défauts, des chevaux de Troie ou d'autres éléments de nature destructive ;",
+							"d'utiliser un dispositif, un logiciel ou une routine qui interfère avec le bon fonctionnement du Site, ou qui tente d' interférer avec le bon fonctionnement du Site ;",
+							"d'utiliser le Site web pour violer la sécurité d'un réseau informatique, craquer des mots de passe ou des codes de cryptage de sécurité ;",
+							'de perturber ou interférer avec la sécurité du Site web ou lui porter préjudice de toute autre manière ;',
+							"de supprimer, contourner, désactiver, endommager ou interférer de toute autre manière avec les fonctions de sécurité du Site web, les fonctions qui empêchent ou restreignent l'utilisation ou la copie du contenu du Site, ou les fonctions qui imposent des limites à l'utilisation du site web ;",
+							"de publier sur le Site web un contenu qui viole ou est spécifiquement interdit par les lois des États-Unis d'Amérique ou les lois locales du pays à partir duquel on accède au Site web.",
+						],
+					},
+				],
+			},
+			{
+				title: 'ACTIVITÉS FRAUDULEUSES',
+				items: [
+					"Nous appliquons une politique de tolérance zéro à l'égard de toute activité frauduleuse. Dans certains cas, lorsque nous soupçonnons l'existence d'une transaction frauduleuse, nous pouvons vous contacter pour vous demander des informations complémentaires afin de vérifier la légitimité de Votre réservation et de nous assurer qu'elle n'est pas associée à des activités frauduleuses. Si Vous choisissez de ne pas fournir les informations demandées, nous nous réservons le droit d'annuler Votre réservation. Veuillez noter que ces actions sont strictement dans l'intérêt de tous les utilisateurs ainsi que des Fournisseurs et que Headout ne sera pas responsable de ces annulations.",
+					"Les fraudeurs peuvent utiliser différentes techniques d'hameçonnage pour obtenir des informations personnelles et confidentielles, y compris les données de paiement des particuliers, dans l'intention de les escroquer. Ces techniques d'hameçonnage peuvent impliquer la création de faux sites web, de faux messages, de faux e-mails, etc. Nous vous conseillons vivement de rester vigilant et informé sur ces méthodes d'hameçonnage. Si Vous rencontrez ou êtes victime de telles tentatives d'hameçonnage au nom de Headout, nous Vous demandons de signaler rapidement ces activités à orm@headout.com. Nous Vous encourageons également à signaler immédiatement de telles transactions à votre banque ou à toute autre autorité compétente conformément à la législation en vigueur.",
+				],
+			},
+			{
+				title: 'LES COMMUNICATIONS ÉLECTRONIQUES',
+				items: [
+					"Lorsque Vous utilisez le Site Web de Headout ou que Vous nous envoyez des courriels, des messages texte et d'autres communications à partir de votre ordinateur ou de votre appareil mobile, Vous communiquez avec nous par voie électronique et acceptez que nous puissions communiquer avec vous de diverses manières, par exemple par courriel, par des avis push in-app ou en affichant des avis et des messages sur le Site Web.",
+					'Vous pouvez vous désabonner des courriers électroniques liés au marketing en en faisant la demande sur support@headout.com. Toute demande de ce type sera traitée dans les sept (7) jours ouvrables suivant la réception de la demande. Cependant, Headout peut continuer à vous envoyer des messages non marketing, tels que des messages relatifs à des réservations à venir.',
+					"Vous vous engagez à indemniser Headout contre toute perte, dépense, coût, dommage ou préjudice résultant de ou lié à toute action entreprise par une autorité de régulation des télécommunications locale ou toute autre autorité, en raison d'une plainte erronée déposée par l'Utilisateur concernant les communications mentionnées ci-dessus, ou en raison de coordonnées incorrectes fournies par l'Utilisateur, quelle qu'en soit la raison.",
+				],
+			},
+			{
+				title: 'CONTENU',
+				items: [
+					"Vous et d'autres utilisateurs du Site pouvez afficher ou soumettre du Contenu Utilisateur à Headout ou sur son Site Web. Nous pouvons utiliser ce Contenu Utilisateur de différentes manières, notamment en l'affichant sur le Site, en le reformatant, en le traduisant dans d'autres langues, en l'éditant pour des raisons de clarté et de grammaire, en l'incorporant dans des publicités et d'autres œuvres, en créant des œuvres dérivées à partir de ce contenu, en le promouvant et en le distribuant. Vous acceptez également que Headout puisse Vous contacter pour publier des commentaires et/ou tourner des vidéos ou des images des expériences que vous avez réservées, ce qui est entièrement facultatif. Si Vous acceptez de partager ce Contenu Utilisateur avec Headout, Headout disposera alors du droit illimité d'utiliser, de réaffecter ou de reproduire ce Contenu Utilisateur sur sa Plateforme. Headout ne Vous versera aucune contrepartie pour ce Contenu Utilisateur.",
+					"En soumettant du Contenu Utilisateur, Vous accordez à Headout et à ses filiales et/ou affiliés un droit mondial, non exclusif, libre de redevances, entièrement payé, perpétuel, transférable, irrévocable et entièrement sous-licenciable pour (a) utiliser, reproduire, modifier, adapter, traduire, distribuer, publier, créer des œuvres dérivées, afficher et exécuter publiquement ce Contenu Utilisateur dans le monde entier, sur tout support, existant ou futur, à toute fin ; et (b) utiliser le nom que Vous avez soumis en lien avec ce Contenu Utilisateur. Vous reconnaissez que Headout peut choisir d'attribuer votre Contenu Utilisateur à sa discrétion. Vous reconnaissez et acceptez que le Contenu Utilisateur est non confidentiel et non exclusif. S'il est déterminé que vous conservez des droits moraux (y compris des droits d'attribution ou d'intégrité) sur le Contenu Utilisateur, Vous déclarez par la présente que (a) Vous n'exigez pas que des informations d'identification personnelle soient utilisées en relation avec le Contenu Utilisateur, ou toute œuvre dérivée ou mise à jour de celui-ci ; (b) Vous n'avez aucune objection à la publication, à l'utilisation, à la modification, à la suppression et à l'exploitation du Contenu Utilisateur par Headout ou ses licenciés, successeurs et ayants-droit ; (c) Vous renoncez à jamais et acceptez de ne pas revendiquer ou faire valoir tout droit moral d'un auteur sur le Contenu Utilisateur ; et (d) Vous libérez à jamais Headout, ainsi que ses licenciés, successeurs et ayants droit, de toute réclamation que vous pourriez autrement faire valoir contre Headout en vertu de ces droits moraux.",
+					"Le Site contient également des forums interactifs dont Vous êtes seul responsable de l'utilisation que vous en faites. Vous acceptez d'utiliser ces forums interactifs à vos propres risques. En utilisant ces forums interactifs, Vous acceptez expressément de ne pas publier, télécharger, transmettre, distribuer, stocker, créer ou publier de toute autre manière par l'intermédiaire du Site tout Contenu Utilisateur qui comprend ou inclut :",
+					{
+						text: 'Prohibited content includes:',
+						subItems: [
+							'du contenu illégal, diffamatoire, obscène, pornographique, indécent, lubrique, suggestif, harcelant, menaçant, portant atteinte à la vie privée ou aux droits de publicité, abusif, provocateur, frauduleux ou autrement répréhensible ;',
+							"du contenu qui constituerait, encouragerait ou fournirait des instructions en vue d'une infraction pénale, violerait les droits de toute partie, ou créerait autrement une responsabilité ou violerait toute loi applicable ;",
+							"du contenu susceptible d'enfreindre un brevet, une marque, un secret commercial, un droit d'auteur ou tout autre droit intellectuel ou de propriété d'une partie ;",
+							"du contenu qui usurpe l'identité d'une personne ou d'une entité ou qui représente faussement votre affiliation avec une personne ou une entité, y compris Headout ;",
+							"les informations privées d'un tiers, y compris, sans s'y limiter, le nom, l'adresse, le numéro de téléphone, l'adresse électronique et le numéro de carte de crédit ;",
+							"des virus, des données corrompues ou d'autres fichiers nuisibles, perturbateurs ou destructeurs ;",
+							'du contenu sans rapport avec le sujet de la ou des zones interactives dans lesquelles ce contenu utilisateur est publié ; ou',
+							"du contenu ou des liens vers du contenu qui, à la seule discrétion de Headout (i) viole les sous-sections précédentes de la présente, (ii) est répréhensible, (iii) restreint ou empêche toute autre personne d'utiliser ou de profiter des zones interactives ou du Site Web, et/ou (iv) peut exposer Headout, ses affiliés ou les utilisateurs du Site Web à un préjudice ou à une responsabilité de quelque type que ce soit.",
+						],
+					},
+					"Vous êtes seul responsable du Contenu Utilisateur que vous soumettez. Vous assumez tous les risques associés à ce Contenu Utilisateur, y compris le fait que quiconque se fie à son exactitude, à son exhaustivité ou à son utilité, ou toute divulgation par Vous d'informations contenues dans ce Contenu Utilisateur qui vous rendent personnellement identifiable. Vous déclarez que Vous êtes propriétaire ou que Vous disposez des autorisations nécessaires pour utiliser et autoriser l'utilisation de ce Contenu Utilisateur tel que décrit dans le présent document. Vous ne pouvez pas laisser entendre que ce Contenu Utilisateur est, de quelque façon que ce soit, commandité ou approuvé par Headout.",
+					"L'Utilisateur est seul responsable de tout Contenu Utilisateur publié, stocké ou téléchargé sur la Plateforme, ou de toute perte ou dommage qui en résulterait. L'Utilisateur s'engage à ne pas publier de Contenu Utilisateur susceptible de constituer une diffamation, une calomnie, une omission, un mensonge, une obscénité, une pornographie, un blasphème ou d'enfreindre la loi de quelque manière que ce soit. Dans le cas où Headout serait déclaré responsable par un tribunal ou une autorité gouvernementale pour tout Contenu Utilisateur publié par Vous sur le Site Web, vous acceptez d'indemniser Headout contre toute perte et/ou dommage subi par Headout.",
+					"Headout peut filtrer, éditer ou surveiller le Contenu Utilisateur. Headout se réserve le droit, à sa discrétion absolue, de supprimer, filtrer, traduire ou éditer sans préavis tout Contenu Utilisateur à tout moment et pour quelque raison que ce soit, et/ou de faire exécuter ces actions par des tiers en son nom. Vous êtes seul responsable de la création de copies de sauvegarde et de remplacements de Votre Contenu Utilisateur à Vos seuls frais et dépens. Headout n'a aucune obligation de conserver ou de vous fournir des copies de votre Contenu Utilisateur.",
+					"Si un Utilisateur identifie sur la plateforme Headout du Contenu illégal ou qui contrevient aux lois applicables, il peut soumettre une plainte écrite à legal@headout.com. Dès réception d'une telle plainte, Headout s'efforcera d'examiner et de traiter le problème dans un délai de 3 jours ouvrables. Headout informera le plaignant de sa décision dans le même délai. Headout se réserve le droit de prendre toute mesure qu'il juge appropriée, y compris, mais sans s'y limiter, la suppression ou la modification du contenu signalé.",
+					"Si un Utilisateur est affecté par une action de modération de contenu prise par Headout, il peut soulever un litige en soumettant une demande écrite à legal@headout.com dans un délai de six (6) mois à compter de la date de cette action. Headout examinera la demande et communiquera sa décision à l'Utilisateur. Si l'Utilisateur est insatisfait de la décision de Headout, il peut recourir à des mécanismes de résolution de conflit extrajudiciaires, tels qu'ils peuvent être prévus par la législation applicable.",
+					"Toute utilisation par Vous des forums interactifs ou d'autres parties du Site web en violation de ce qui précède constitue une violation des présentes Conditions d'Utilisation et peut entraîner, entre autres, la résiliation ou la suspension de Vos droits d'utilisation des Forums interactifs, du Site web et/ou la fermeture de votre Compte Headout.",
+				],
+			},
+			{
+				title: 'LIENS VERS DES SITES WEB TIERS',
+				items: [
+					"Le Site web peut contenir des hyperliens vers des sites web tiers. Ces hyperliens Vous sont fournis à titre de référence uniquement. Leur présence sur le Site ne signifie pas que Headout approuve le contenu de ces sites Web tiers ni qu'elle est associée à leurs exploitants. Nous ne contrôlons pas les Sites web de tiers et ne sommes pas responsables de leur contenu, ni des pratiques de confidentialité ou autres de ceux qui les possèdent et les exploitent. Il est de votre seule responsabilité de vous assurer que les hyperliens que vous sélectionnez et/ou les logiciels que vous téléchargez à partir de ces Sites web tiers sont exempts de virus.",
+					'Dans certains cas, il peut Vous être demandé sur un Site web tiers si Vous souhaitez lier votre profil à la Plateforme Headout. Ce choix est totalement facultatif. Si Vous décidez de lier vos profils, puis décidez par la suite de désactiver ces liens, Vous devrez contacter le Site web tiers concerné.',
+					"Il se peut que Vous remarquiez des liens vers des Sites Web tiers sur le Site de Headout. Si l'Utilisateur accède à ces liens, il le fait à ses propres risques et Headout ne peut être tenu responsable en cas de perte ou de dommage résultant de l'accès à ces liens et du partage volontaire d'informations personnelles sur ces sites. Les Utilisateurs seront liés par les conditions d'utilisation et la politique de confidentialité de ces Sites web tiers ; il leur est donc conseillé de les consulter.",
+				],
+			},
+			{
+				title: "CONFORMITÉ AVEC LA LOI DU MILLÉNAIRE SUR LE DROIT D'AUTEUR (DIGITAL MILLENNIUM COPYRIGHT ACT)",
+				items: [
+					"Si Vous pensez que Votre travail a été copié sur notre site web ou sur l'un de nos autres systèmes ou réseaux d'une manière qui constitue une violation des droits d'auteur, veuillez nous écrire à l'adresse IP@headout.com. Lors de l'envoi d'un avis de violation présumée, veuillez fournir les informations suivantes à Headout :",
+					{
+						text: 'Your notice must include:',
+						subItems: [
+							"une signature électronique ou physique de la personne autorisée à agir au nom du titulaire du droit d'auteur ;",
+							"une description de l'œuvre protégée par des droits d'auteur dont Vous prétendez qu'elle a été violée ;",
+							"une description de l'endroit où le matériel que Vous affirmez être en infraction se trouve sur le Site Web ;",
+							'votre adresse, votre numéro de téléphone et votre adresse e-mail ;',
+							"une déclaration de Votre part indiquant que Vous pensez de bonne foi que l'utilisation présumée n'est pas autorisée par le détenteur des droits d'auteur, son agent ou la loi ;",
+							"une déclaration de Votre part, sous peine de parjure, selon laquelle les informations présentes dans votre notification sont exactes et que Vous êtes le détenteur des droits d'auteur ou autorisé à agir au nom du détenteur des droits d'auteur.",
+						],
+					},
+					"Headout ne répondra qu'aux avis qui respectent en grande partie les exigences susmentionnées. Nous examinerons Votre demande et vous en informerons par le moyen de contact que Vous avez utilisé pour nous déposer votre demande.",
+					"Pour vous assurer que votre notification est conforme aux exigences du Digital Millennium Copyright Act, veuillez consulter l'article 17 U.S.C. § 512(c)(3).",
+				],
+			},
+			{
+				title: 'CLAUSE DE NON-RESPONSABILITÉ ET LIMITATION DE RESPONSABILITÉ',
+				items: [
+					"NOUS FOURNISSONS LA PLATEFORME ET TOUT LE CONTENU DU SITE WEB « EN L'ÉTAT » SANS GARANTIE D'AUCUNE SORTE ET NOUS DÉCLINONS TOUTE GARANTIE, EXPRESSE OU IMPLICITE. PAR EXEMPLE : (I) NOUS NE CAUTIONNONS NI NE GARANTISSONS L'EXISTENCE, LA CONDUITE, LA PERFORMANCE, LA SÉCURITÉ, LA QUALITÉ, LA LÉGALITÉ OU L'ADÉQUATION D'UN FOURNISSEUR, ANNONCE OU EXPÉRIENCE ; (II) NOUS NE GARANTISSONS PAS LA PERFORMANCE OU LA NON-INTERRUPTION DU SITE WEB ; ET (III) NOUS NE GARANTISSONS PAS QUE LA VÉRIFICATION, L'IDENTITÉ OU LES CONTRÔLES D'ANTÉCÉDENTS EFFECTUÉS SUR LES ANNONCES OU LES FOURNISSEURS (LE CAS ÉCHÉANT) PERMETTRONT D'IDENTIFIER LES COMPORTEMENTS RÉPRÉHENSIBLES PASSÉS OU D'EMPÊCHER LES COMPORTEMENTS RÉPRÉHENSIBLES FUTURS. LES CLAUSES DE NON-RESPONSABILITÉ FIGURANT DANS LES PRÉSENTES CONDITIONS D'UTILISATION S'APPLIQUENT DANS TOUTE LA MESURE PERMISE PAR LA LOI. SI VOUS AVEZ DES DROITS OU DES GARANTIES STATUTAIRES QUE NOUS NE POUVONS PAS EXCLURE, LA DURÉE DE CES DROITS OU GARANTIES STATUTAIRES SERA LIMITÉE DANS TOUTE LA MESURE PERMISE PAR LA LOI.",
+					"NONOBSTANT LES DISPOSITIONS DES PRÉSENTES, HEADOUT NE SERA EN AUCUN CAS RESPONSABLE ENVERS VOUS OU TOUTE AUTRE PARTIE DES DOMMAGES CONSÉCUTIFS, INDIRECTS, EXEMPLAIRES, SPÉCIAUX OU PUNITIFS, QU'ILS RÉSULTENT D'UNE RUPTURE DE CONTRAT, D'UN DÉLIT CIVIL (Y COMPRIS LA NÉGLIGENCE) OU AUTRE, QUE CES DOMMAGES AIENT ÉTÉ PRÉVISIBLES OU NON ET QUE HEADOUT AIT ÉTÉ AVISÉ OU NON DE LA POSSIBILITÉ DE TELS DOMMAGES.",
+					"EN VERTU DES PRÉSENTES CONDITIONS D'UTILISATION, LA RESPONSABILITÉ TOTALE DE HEADOUT NE SAURAIT DÉPASSER LE MONTANT QUE VOUS AVEZ PAYÉ À HEADOUT EN LIEN AVEC LA RÉSERVATION FAISANT L'OBJET D'UNE RÉCLAMATION EN VERTU DES PRÉSENTES. LES CLAUSES DE NON-RESPONSABILITÉ ET DE LIMITATION DE CETTE CLAUSE S'APPLIQUERONT INDÉPENDAMMENT DE TOUTE DÉFAILLANCE DU BUT ESSENTIEL DE TOUT RECOURS LIMITÉ ET DANS LA MESURE MAXIMALE PERMISE PAR LA LOI APPLICABLE.",
+				],
+			},
+			{
+				title: 'FORCE MAJEURE',
+				items: [
+					"L'Utilisateur accepte que certaines circonstances exceptionnelles pourraient conduire Headout et/ou le Fournisseur à ne pas être en mesure d'honorer les réservations confirmées pour diverses raisons telles qu'un cas de force majeure, une pandémie, une épidémie, des exigences commerciales, des conflits de travail, l'insolvabilité, des décisions gouvernementales, des activités terroristes, des problèmes opérationnels et techniques, ou toute autre raison indépendante de la volonté de Headout et/ou du Fournisseur.",
+					"L'Utilisateur comprend et accepte que Headout, en tant que simple place de marché, dans le cas où la Réservation a été effectuée, ne peut être tenu pour responsable de toute circonstance de Force majeure conduisant à l'annulation d'une Réservation. Cependant, si Headout a connaissance à l'avance d'un tel scénario qui peut conduire à l'annulation ou au refus de réservations, il aura une responsabilité limitée pour rembourser le montant de cette réservation après déduction des frais requis et applicables s'ils sont remboursés par le Fournisseur concerné.",
+					"L'Utilisateur accepte en outre que si la Réservation n'est pas confirmée pour des raisons techniques (comme un temps d'arrêt du réseau, un problème avec un serveur tiers, un problème avec une passerelle de paiement/banque, etc.) ou tout autre problème similaire, Headout aura la responsabilité limitée de rembourser le montant de la réservation, le cas échéant, reçu de la part de l'Utilisateur. L'utilisateur accepte également de décharger Headout de toute responsabilité une fois le remboursement effectué.",
+					"En cas de dommages indirects, punitifs, accessoires, spéciaux ou consécutifs, Headout n'en sera pas responsable et l'utilisateur ne pourra pas poursuivre Headout pour le recouvrement de telles pertes.",
+				],
+			},
+			{
+				title: 'INDEMNISATION',
+				items: [
+					"Vous vous engagez à indemniser, défendre et tenir Headout ainsi que ses employés, dirigeants, agents et Fournisseurs à l'abri de toute action, réclamation, poursuite, procédure, demande, enquête ou accusation alléguant des coûts, pertes, responsabilités, dommages, amendes, jugements, frais ou dépenses (y compris les frais d'avocat raisonnables et les frais de justice) découlant de (i) votre violation des présentes Conditions d'utilisation ou des Conditions du Fournisseur ; (ii) votre manquement à respecter la législation applicable en lien avec l'utilisation du Site Web ou l'obtention des Services ; ou (iii) toute blessure personnelle, dommage matériel ou décès résultant de votre acte ou omission, que ce soit en lien avec l'utilisation du Site Web, la participation aux Expériences ou l'utilisation de l'un des Services.",
+				],
+			},
+			{
+				title: 'DISPOSITIONS GÉNÉRALES',
+				items: [
+					"Loi applicable et juridiction : les présentes Conditions d'utilisation sont régies, interprétées et appliquées conformément aux lois de l'État de New York, sans référence aux principes de conflit de lois. Chaque Partie soumet irrévocablement sa demande à la juridiction exclusive des tribunaux d'État et fédéraux de l'État de New York pour tout litige découlant de ou lié aux présentes Conditions d'utilisation.",
+					"Mesures injonctives : Vous reconnaissez et acceptez qu'un manquement à certaines de vos obligations aux termes des présentes peut causer un préjudice substantiel à Headout, auquel il ne pourrait être remédié par le seul versement de dommages-intérêts. En conséquence, vous acceptez par la présente que Headout soit habilité à demander une mesure injonctive préliminaire et permanente, sans obligation de fournir une caution, dans toute juridiction où des dommages pourraient survenir, en plus de tous les autres recours qui lui sont disponibles en cas de violation.",
+					"Cession ; effet obligatoire : Vous ne devez pas céder ou déléguer les présentes Conditions d'Utilisation, ni l'un de vos droits ou obligations en vertu des présentes Conditions, sans le consentement écrit préalable de Headout, et toute cession prétendue sera nulle et sans effet. Headout peut librement céder ou déléguer cet Accord ou l'une de ses licences, droits ou obligations en vertu des présentes, à sa seule discrétion. Les présentes Conditions d'utilisation lieront et bénéficieront à Headout, à ses successeurs et ayant droits autorisés.",
+					"Invalidité partielle : si une disposition des présentes Conditions d'utilisation est jugée invalide ou inapplicable par un tribunal compétent, les autres dispositions resteront néanmoins en vigueur et plein effet, et cette disposition sera modifiée de manière à réaliser l'intention initiale de la disposition dans la forme dans laquelle elle a été intégrée dans les présentes Conditions d'utilisation Si une telle reformulation n'est pas possible de manière exécutoire, cette disposition sera alors dissociée des autres dispositions, et les autres dispositions resteront en vigueur.",
+					"Aucune renonciation : Aucune renonciation à un terme ou à une condition des présentes conditions d'utilisation ne sera valide ni n'engagera Headout, à moins qu'elle n'ait été approuvée par écrit par un dirigeant de Headout. Le fait que Headout ne fasse pas appliquer, à tout moment, l'une des dispositions des présentes Conditions d'utilisation, ou ne demande pas à tout moment l'exécution par Vous de l'une des dispositions des présentes Conditions d'utilisation, ne pourra en aucun cas être interprété comme une renonciation actuelle ou future à ces dispositions, ni affecter de quelque manière que ce soit la capacité de Headout à faire respecter chacune de ces dispositions par la suite.",
+					"Intégralité de l'accord : entre vous et Headout, les présentes Conditions d'Utilisation constituent l'intégralité de l'accord et de la compréhension relatifs à l'objet des présentes et remplacent toutes les communications, représentations, discussions et accords antérieurs et contemporains relatifs à cet objet.",
+					"En cas d'incohérence ou de conflit entre la version anglaise des présentes Conditions d'Utilisation et toute traduction, la version anglaise prévaudra et constituera le document de référence à toutes fins.",
+				],
+			},
+		],
+	},
+	PRIVACY_POLICY_CONTENT: {
+		title: 'Politique de confidentialité de Headout',
+		lastUpdated: '2 avril 2025',
+		sections: [
+			{
+				title: 'Pourquoi cette Politique de Confidentialité ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Headout est vigilant et engagé dans la protection et la gestion de vos Informations personnelles. C'est pourquoi Headout a mis en place cette Politique de Confidentialité qui vise à protéger Vos Données Personnelles.",
+							},
+							{
+								text: "Cette Politique décrit entre autres les procédures de Headout relatives à la collecte, au traitement, à la divulgation et à la protection de vos informations personnelles lorsque Vous i.) accédez en tant qu'utilisateur à notre site web www.headout.com ou à son application mobile (« Plateforme »), ou ii.) accédez en tant que Partenaire fournisseur à https://hub.headout.com/ (« Headout Hub ») ou iii.) accédez en tant que partenaire affilié à https://partner.headout.com/affiliate/ (« Plateforme Partenaire Headout ») ou iv.) accédez en tant que Partenaire créateur à notre site créateur (« Plateforme Créateur »)[La Plateforme, la Plateforme Fournisseur, la Plateforme Partenaire et la Plateforme Créateur sont collectivement désignées comme « la Plateforme Headout  »]. La présente Politique vise également à Vous informer de Vos droits en matière de protection de la vie privée. Dans le cadre de la présente Politique, nous avons également indiqué comment Vous pouvez Nous contacter en cas de problème ou de doute.",
+							},
+							{
+								text: "Veuillez noter que Nous utilisons Vos Données Personnelles notamment pour Vous fournir le(s) service(s) disponible(s) sur notre Plateforme de la meilleure manière possible, améliorer l'utilisation globale de la Plateforme et effectuer d'autres activités de traitement décrites dans la présente Politique.",
+							},
+							{
+								text: "La présente Politique de Confidentialité ne s'applique pas aux sites web/applications tiers qui peuvent être liés à la Plateforme Headout. Les Utilisateurs sont priés de se référer aux politiques de confidentialité des sites web/applications tiers respectifs pour comprendre comment leurs Données Personnelles seront collectées et traitées par ces sites web/applications.",
+							},
+							{
+								text: "Cette Politique de Confidentialité doit être lue conjointement avec les Conditions d'utilisation, l'Accord de Partenaire Fournisseur, les Conditions du Partenaire Affilié et les Conditions du Créateur. Tous les termes en majuscules utilisés mais non définis dans le présent document auront les significations qui leur sont attribuées dans lesdits accords et conditions. En cas de chevauchement ou de divergence dans l'interprétation, la décision finale reviendra toujours à Headout, et Vous ne pourrez pas interpréter les termes à votre propre convenance.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Comment êtes-Vous lié par les termes de la présente Politique de Confidentialité ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "En utilisant ou en accédant à notre Plateforme, Vous acceptez la collecte et l'utilisation/le traitement des Données Personnelles conformément à la présente Politique de Confidentialité. Cette collecte d'informations est nécessaire pour fournir les services sur la Plateforme Headout. En cas de doute, contactez-nous à l'adresse privacy@headout.com.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Termes utilisés dans la Politique de Confidentialité',
+				content: [
+					{
+						type: 'paragraph',
+						items: [
+							{
+								text: 'Conformément à la présente Politique de Confidentialité :',
+							},
+						],
+					},
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Le Compte désigne un compte unique créé pour Vous sur la Plateforme Headout afin d'accéder à notre service ou à des parties de notre service.",
+							},
+							{
+								text: 'La Société (désignée par « Headout », « la Société », « Nous », « Notre » ou « Nos » dans le présent Contrat) fait référence à Headout Inc., ses affiliés, ses filiales et/ou toute autre personne morale liée à Headout.',
+							},
+							{
+								text: 'Les Cookies sont de petits fichiers qui sont placés sur Votre ordinateur, votre appareil mobile ou tout autre appareil par le Site Web/la Plateforme Headout et qui contiennent, entre autres, les détails de Votre historique de navigation.',
+							},
+							{
+								text: "Appareil désigne tout appareil pouvant être utilisé pour accéder à la Plateforme Headout, tel qu'un ordinateur, un téléphone portable ou une tablette numérique.",
+							},
+							{
+								text: 'Informations personnelles désignent toutes les informations qui Vous concernent et qui permettent de vous identifier. Lesinformations personnelles sont partagées par Vous lorsque vous utilisez les services disponibles sur la plateforme Headout. Headout recueille ces informations auprès de Vous afin de Vous fournir les  services disponibles sur la plateforme Headout et de remplir ses différentes obligations légales. Veuillez vous reporter au point 5 (Quel type de DonnéesPersonnelles est collecté par Headout ?) pour obtenir des informations détaillées.',
+							},
+							{
+								text: "Politique de Confidentialité/Politique désigne et inclut le présent document et les modifications qui pourraient y être apportées à l'avenir. Cela inclut également tout autre document que Headout pourrait élaborer à l'avenir autour de cette politique.",
+							},
+							{
+								text: 'Plateformes de Réseaux Sociaux désigne des Plateformes telles que Facebook, Instagram, etc. qui sont utilisées pour communiquer avec la Société dans différents scénarios et/ou pour créer un compte de connexion sur la Plateforme Headout.',
+							},
+							{
+								text: 'Prestataires de Services désignent les vendeurs/ partenaires fournisseurs répertoriés sur la Plateforme Headout, y compris les affiliés et autres partenaires commerciaux.',
+							},
+							{
+								text: "Les Fournisseurs Tiers désignent des sociétés ou des personnes tierces qui peuvent être engagées par la Société pour assurer le bon fonctionnement et l'absence d'erreurs de la Plateforme Headout. Ces tiers peuvent également être engagés par la Société afin d'améliorer la prestation des services disponibles sur la Plateforme Headout, notamment en analysant Votre utilisation de celle-ci.",
+							},
+							{
+								text: "Utilisateur désigne toute personne qui visite, montre de l'intérêt ou utilise un service disponible sur la Plateforme.",
+							},
+							{
+								text: 'Site Web fait référence à www.headout.com.',
+							},
+							{
+								text: "Vous/Votre : désigne l'utilisateur, le Prestataire de Services et le Partenaire créateur",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Pourquoi la Société Headout recueille-t-elle vos Données Personnelles ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Les Données Personnelles et autres informations connexes sont collectées par Nous notamment pour Nous aider à Vous fournir les services disponibles sur la Plateforme Headout et également pour mener d'autres activités de traitement décrites dans la présente Politique.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Quel type de Données Personnelles collecte Headout ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Données Personnelles :',
+								subItems: [
+									{
+										text: "Les Données Personnelles que Nous recueillons à Votre sujet dépendent de diverses variables, y compris, mais sans s'y limiter, le contexte de vos interactions avec Nous, les produits, services et fonctionnalités que Vous utilisez, Votre localisation et les lois applicables. Les Données Personnelles que nous collectons peuvent être divisées en deux catégories : les Informations Non Personnelles Identifiables et les Informations Personnelles Identifiables.",
+									},
+									{
+										text: "Les « Informations Non Personnelles Identifiables » sont des informations qui ne peuvent pas être utilisées pour Vous identifier ou identifier une personne en particulier. Ces données peuvent également être anonymes. Ces données comprennent, sans s'y limiter, des données agrégées autour de l'utilisation des services disponibles sur la Plateforme, des adresses IP masquées, etc. \nLes « Informations Personnelles Identifiables » sont des informations qui permettent de Vous identifier personnellement et qui peuvent être utilisées pour distinguer ou retracer Votre identité. Ces informations sont également collectées par Nous afin de Vous permettre d'accéder à certaines fonctionnalités de la Plateforme Headout. Ces informations incluent notamment le nom, le numéro de sécurité sociale, la date et le lieu de naissance, le numéro de téléphone, l'adresse, l'adresse e-mail, les détails du paiement/de la carte, etc.",
+									},
+								],
+							},
+							{
+								text: 'Informations automatisées :',
+								subItems: [
+									{
+										text: "Lorsque Vous accédez à la Plateforme Headout, certaines de Vos informations sont saisies automatiquement. Ces informations automatisées que Nous recueillons entrent dans la catégorie des Informations Non Personnelles Identifiables. Vous trouverez ci-dessous les principaux types d'informations qui sont automatiquement saisies :",
+										bulletPoints: [
+											"Informations relatives à l'Appareil, telles que le navigateur utilisé pour accéder à la Plateforme Headout, l'appareil utilisé pour accéder à la Plateforme, le système d'exploitation, le numéro de version de l'application, etc.",
+											'Les informations IP sont également saisies lorsque Vous accédez à la Plateforme Headout.',
+											"Informations comportementales, c'est-à-dire la manière dont Vous accédez à la Plateforme Headout, les différentes sections de la Plateforme auxquelles Vous accédez, la durée de Votre accès, etc.",
+											'Date et heure auxquelles Vous accédez à la Plateforme Headout.',
+										],
+									},
+									{
+										text: 'Toutes les informations susmentionnées, saisies automatiquement, sont utilisées aux fins suivantes :',
+										bulletPoints: [
+											"Pour assurer la sécurité de Nos systèmes informatiques, par exemple, pour se défendre contre des attaques spécifiques sur Nos systèmes et pour reconnaître des schémas d'attaque ;",
+											"Pour équilibrer la charge, c'est-à-dire pour répartir l'accès à la Plateforme Headout sur plusieurs appareils et pouvoir Vous offrir les temps de chargement les plus rapides ;",
+											'Comprendre Vos données démographiques, Vos intérêts et Votre comportement afin de Vous fournir les meilleurs services ;',
+											"en cas d'indications spécifiques d'infractions pénales, afin de permettre des poursuites pénales, d'éviter des préjudices ou des sanctions légales ;",
+										],
+									},
+								],
+							},
+							{
+								text: 'Cookies :',
+								subItems: [
+									{
+										text: 'En outre, Nous utilisons également différents types de Cookies pour suivre Votre utilisation de la Plateforme Headout et stocker certaines informations qui Nous aident à Vous fournir des services plus personnalisés. Certains Cookies peuvent être placés sur Votre Appareil en raison de Votre utilisation de tout service disponible sur la Plateforme Headout.',
+									},
+									{
+										text: "D'une manière générale, Nous utilisons deux ensembles différents de technologies dans ce cadre, à savoir :",
+										bulletPoints: [
+											"Cookies ou Cookies de navigation. Il s'agit d'un petit fichier automatiquement placé sur Votre Appareil lorsque Vous accédez à la Plateforme Headout. Vous pouvez configurer Votre navigateur pour qu'il refuse tous les Cookies ou pour qu'il indique quand un Cookie doit être sauvegardé. Si Vous n'acceptez pas Nos Cookies, il se peut que Vous ne puissiez pas utiliser certaines parties de la Plateforme Headout.",
+											"Balises Web. Également appelés « GIFs clairs », « balises pixel » et « GIF à pixel unique », elles sont jointes à diverses sections de la Plateforme Headout et de Nos e-mails qui nous permettent de surveiller et de comprendre l'activité des Utilisateurs.",
+										],
+									},
+									{
+										text: 'Ces Cookies stockés sur Votre Appareil peuvent être des cookies « persistants » ou des cookies « de Session ». Les Cookies persistants sont ceux qui restent sur Votre Appareil même lorsque Vous êtes hors ligne, tandis que les Cookies de Session sont automatiquement supprimés dès que Vous fermez Votre navigateur web.',
+									},
+									{
+										text: 'Nous utilisons des Cookies de Session et des Cookies persistants aux fins décrites ci-dessous :',
+										bulletPoints: [
+											"Cookies Nécessaires / Essentiels\nType : Cookies de Session\nObjectif : ces Cookies sont essentiels pour Vous permettre d'accéder aux différentes sections de notre Plateforme et, s'ils ne sont pas autorisés, Vous risquez de ne pas pouvoir accéder aux services disponibles sur la Plateforme. Ces Cookies nous aident en outre à authentifier les Utilisateurs et à prévenir toute sorte d'activité frauduleuse sur la Plateforme Headout.",
+											"Politique des Cookies / Avis d'Acceptation des Cookies\nType : Cookies persistants\nObjectif : ces Cookies permettent de déterminer si Vous avez autorisé l'utilisation de Cookies.",
+											"Cookies de Fonctionnalité\nType : Cookies persistants\nObjectif : ces Cookies nous permettent de nous souvenir des choix que Vous faites lorsque Vous utilisez la Plateforme, par exemple concernant Vos données de connexion ou Vos préférences linguistiques. L'objectif principal de ces Cookies est de Vous offrir une expérience plus personnalisée à chaque fois que Vous utilisez la Plateforme Headout.",
+										],
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'À quelles fins utilisons-Nous vos Données Personnelles et avec qui les partageons-Nous ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Vos Données Personnelles collectées lorsque Vous accédez à la Plateforme Headout sont utilisées uniquement à des fins légales et dans le but de Vous fournir les services. Nous ne vendons ni ne louons ces informations à qui que ce soit et Nous ne les partageons pas non plus avec des tiers, sauf disposition contraire de la loi applicable et spécifiée dans la présente Politique de Confidentialité et/ou si cela s'avère nécessaire pour répondre à Votre demande. Dans le cas où Vos informations sont partagées avec un tiers conformément à la présente Politique de Confidentialité et si ce tiers traite ces informations, cela se fera conformément à leurs propres Politiques de Confidentialité. Nous Vous demandons de vous référer aux politiques de confidentialité de ces tiers respectifs de manière proactive.",
+							},
+							{
+								text: 'Les Données Personnelles recueillies auprès de Vous sont utilisées de la manière suivante :',
+								subItems: [
+									{
+										text: 'À des fins de réservation : nous utilisons vos Données personnelles, qui peuvent inclure votre nom et celui de vos compagnons de voyage, votre adresse électronique, vos informations bancaires, etc. pour nous assurer que toutes les réservations effectuées sur la plateforme Headout sont conclues et appréciées de manière satisfaisante.',
+									},
+									{
+										text: "À des fins de marketing : nous menons des campagnes de marketing et de promotion avec les Prestataires de Services et/ou tout autre tiers et Nous pouvons utiliser les Données Personnelles, lesquelles peuvent inclure le nom, l'e-mail, les coordonnées, etc. pour Nous assurer que les avantages requis sont transmis aux Utilisateurs dans le cadre de ces campagnes de marketing et de promotion. En outre, les Utilisateurs peuvent également recevoir des e-mails/notifications concernant des campagnes de marketing, des newsletters, des programmes de récompense et des promotions exclusives permettant de profiter d'offres spéciales. Dans cette section, nous utiliserons également le contenu soumis par le Créateur de Contenuvisant à organiser des activités promotionnelles pour Headout.",
+									},
+									{
+										text: "Service clientèle : Headout utilise également les informations fournies par les Prestataires de Services (qui peuvent inclure des données personnelles) pour fournir toutes sortes de services d'assistance. Il peut s'agir, entre autres, de répondre aux demandes, questions ou préoccupations des Prestataires de Services ou des Utilisateurs.",
+									},
+									{
+										text: "Enregistrement et objectifs administratifs : Headout utilise également les coordonnées et les données financières pour gérer efficacement l'accord commercial avec le Prestataire de Services. Toute information, y compris le nom et l'adresse d'un Prestataire de Services, sera utilisée conformément à la présente Politique et à l'accord conclu avec le Prestataire de Services.",
+									},
+									{
+										text: "Pour d'autres raisons : nous pouvons également utiliser Vos Données Personnelles pour plusieurs autres raisons qui incluent, mais ne sont pas limitées à :",
+										bulletPoints: [
+											'Fournir, maintenir et améliorer Nos services ;',
+											"Communiquer avec vous à différentes fins, y compris, mais sans s'y limiter, pour Vous tenir informé de toute mise à jour concernant les services proposés sur la plate-forme Headout ;",
+											'Toute modification apportée à la Plateforme Headout ;',
+											'À des fins de service à la clientèle ;',
+											'Pour obtenir des évaluations de services ;',
+											"À des fins d'enquête ;",
+											'À des fins bancaires ;',
+											'Pour toute autre raison permettant de Vous fournir les meilleurs services.',
+										],
+									},
+								],
+							},
+							{
+								text: "Nous partageons Vos informations avec divers tiers, y compris des parties situées dans des pays situés en dehors des États-Unis d'Amérique, aux fins mentionnées ci-dessous :",
+								subItems: [
+									{
+										text: "Avec les Prestataires de Services : nous pouvons partager les Données personnelles des Utilisateurs avec des Prestataires de Services afin d'offrir aux Utilisateurs certains produits, services ou promotions.",
+									},
+									{
+										text: "Avec des Fournisseurs tiers : nous pouvons partager Vos Données personnelles avec des Fournisseurs tiers afin de contrôler et d'analyser l'utilisation de Notre Service, de Vous contacter ou d'entreprendre toute action appropriée nécessaire pour vous fournir Nos services.",
+									},
+									{
+										text: 'Avec les sociétés affiliées : nous pouvons partager Vos Données Personnelles avec Nos Sociétés affiliées, auquel cas Nous demanderons à ces sociétés affiliées de respecter la présente Politique de Confidentialité. Les sociétés affiliées comprennent Notre maison mère et toute autre filiale, partenaire de co-entreprise ou autre société que Nous contrôlons ou qui se trouvent sous contrôle commun avec Nous. Pour référence, la liste de nos filiales avec lesquelles nous pouvons partager vos Données personnelles dans le cadre de nos activités est la suivante :',
+										bulletPoints: [
+											'Tourlandish Online Ventures Private Limited',
+											'Headout Europe GmbH',
+											'Headout Events Tickets LLC',
+											'Headout UK Limited',
+										],
+									},
+									{
+										text: "Avec des partenaires de paiement : pour finaliser les services fournis via la Plateforme Headout, Vous devrez effectuer un paiement ou partager vos données financières avec nous, telles que les coordonnées de votre compte bancaire/numéro de carte. Nous traiterons les informations personnelles pertinentes requises dans chaque cas en fonction des services proposés sur la Plateforme Headout. De la même manière, certaines de Vos Données Personnelles seront traitées par des parties qui aident au traitement du paiement, y compris, mais sans s'y limiter, les passerelles de paiement, les partenaires bancaires ou toute autre tierce partie pouvant être engagée dans ce processus.",
+									},
+									{
+										text: "Avec une société : nous pouvons partager ou transférer Vos Données Personnelles avec une société dans le cadre de, ou pendant les négociations de, toute fusion, vente d'actifs de la Société, financement, ou acquisition de tout ou partie de Notre entreprise à une autre société.",
+									},
+									{
+										text: "Avec d'autres utilisateurs : lorsque Vous partagez des Données Personnelles ou interagissez autrement en public avec d'autres Utilisateurs sur Notre Plateforme ou tout autre tiers/plateforme de réseaux sociaux, ces informations peuvent être vues par tous les utilisateurs et peuvent être diffusées publiquement. Si Vous interagissez avec d'autres Utilisateurs ou si Vous vous inscrivez par l'intermédiaire de tiers/plateforme de réseaux sociaux, Vos contacts sur les tiers/plateformes de réseaux sociaux peuvent voir Votre nom, Votre profil, Vos photos et la description de Vos activités.",
+									},
+									{
+										text: 'Outre les scénarios énumérés ci-dessus, vos Données Personnelles peuvent également être divulguées, si nécessaire :',
+										bulletPoints: [
+											"En vertu de la loi, d'une ordonnance d'un tribunal, d'une autorité chargée de l'application de la loi ou à des fins juridiques ;",
+											"À des fins d'audit et de conformité ;",
+											"À toute autre fin qui est dans l'intérêt supérieur de Vous en tant qu'Utilisateur.",
+										],
+									},
+								],
+							},
+							{
+								text: "Certains des tiers/vendeurs peuvent choisir de conserver certaines de vos Données Personnelles. Cependant, cela est limité à des fins spécifiques pour Vous fournir des services conformément à cette Politique ou à toute autre condition qui pourrait Vous être applicable en vertu d'arrangements distincts conclus avec Vous par Headout. Veuillez noter que ces tiers/vendeurs nous ont informés qu'ils respectent les lois respectives en matière de protection de la vie privée et qu'ils ont mis en place une politique de confidentialité détaillée. Si Vous souhaitez en savoir plus sur ces tiers/fournisseurs, vous pouvez en faire la demande par écrit à l'adresse privacy@headout.com. Nous nous efforcerons de répondre à ces demandes de la meilleure manière possible.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: "Contenu généré par l'Utilisateur et les plateformes de réseaux sociaux :",
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Tout contenu téléchargé, soumis et/ou publié par les Utilisateurs, y compris, mais sans s'y limiter, les commentaires, les évaluations, les chats ou les discussions sur la Plateforme ou toute plateforme de réseaux sociaux, est collectivement désigné comme, « Contenu de l'Utilisateur ». L'Utilisateur est seul responsable de l'authenticité et de l'exactitude de l'ensemble du Contenu de l'Utilisateur.",
+							},
+							{
+								text: "Le Contenu de l'Utilisateur publié par un Utilisateur est visible par les autres Utilisateurs qui accèdent à la Plateforme ou à la plateforme de réseaux sociaux où ce Contenu de l'Utilisateur est publié. L'Utilisateur accepte de ne pas avoir d'objection à ce sujet.",
+							},
+							{
+								text: 'Nous pouvons permettre aux Utilisateurs de créer un compte sur la Plateforme en utilisant leurs comptes personnels de réseaux sociaux tels que Facebook, Google, etc. Dans un tel scénario, Nous pouvons capturer certaines de Vos Données Personnelles à partir de Votre compte de réseaux sociaux, comme Votre prénom, Votre nom, Votre adresse e-mail, Votre numéro de téléphone, etc.',
+							},
+							{
+								text: "En outre, lorsque vous interagissez avec nous sur les réseaux sociaux ou par le biais de Nos publications, nous pouvons collecter et traiter les informations que Vous pouvez nous fournir au cours de ces interactions. Cela peut se produire lorsque Vous « aimez », « partagez » ou « retweetez » un article, laissez un commentaire ou soumettez un autre contenu sur Notre Plateforme de réseaux sociaux. Le traitement des données à cet égard est effectué en conformité avec les lois sur la protection de la vie privée et pour Vous fournir les meilleurs services. Veuillez également noter que lors d'une telle utilisation des plateformes de réseaux sociaux, les politiques de confidentialité de ces plateformes de réseaux sociaux et les paramètres de confidentialité que Vous avez définis avec ces plateformes de réseaux sociaux s'appliqueront également.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Collecte de Données auprès des Enfants',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Conformément à nos Conditions d'Utilisation, Nous suggérons que seule une personne ayant atteint l'âge de la majorité effectue la réservation sur la Plateforme. Toutefois, dans certains cas, une réservation peut être effectuée pour des enfants par une personne majeure. Dans de tels cas, Nous tenons à préciser que chez Headout, Nous respectons la vie privée de chacun, y compris des enfants. Si Nous recevons les Données Personnelles d'un enfant ou d'un mineur, Nous veillons à ce que ces informations soient traitées de manière licite et dans la mesure où le consentement au traitement de ces informations a été reçu de la part d'une personne majeure. Dans le cas où Headout apprendrait que l'Utilisateur est mineur ou n'a pas l'âge légal pour consentir dans la juridiction concernée, Headout se réserve le droit de mettre fin à tous les services à cet Utilisateur/Compte sans aucun préavis.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Pendant combien de temps conservons-Nous Vos Données Personnelles ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Vos Données Personnelles sont conservées sur Nos serveurs pendant la période nécessaire à la réalisation de l'objectif pour lequel ces informations ont été collectées. Toutefois, nous pouvons conserver Vos Données Personnelles pendant une période plus longue, si la loi l'exige. Voici le calendrier de conservation des données qui explique plus en détail la période de conservation pour chaque catégorie d'informations collectées auprès de Vous :",
+								tableData: {
+									headers: [
+										'Informations',
+										'Période de conservation',
+									],
+									rows: [
+										[
+											"Données de réservation, données d'enregistrement, données relatives aux demandes spéciales",
+											"Tant que l'utilisateur reste client",
+										],
+										[
+											"Coordonnées de l'Utilisateur",
+											"Tant que l'utilisateur reste client",
+										],
+										[
+											'Informations bancaires',
+											'Pendant la durée nécessaire au traitement la transaction/réservation, y compris toute question éventuelle.',
+										],
+										[
+											'Journaux du système',
+											'10 ans ou toute autre période plus longue requise',
+										],
+										[
+											'Informations relatives aux Partenaires fournisseurs ou à toute autre tierce partie ayant traité commercialement avec Nous',
+											'Expiration du contrat ou pour une période de 7 ans, la date la plus tardive étant retenue.',
+										],
+									],
+								},
+							},
+							{
+								text: 'La Période de Conservation peut varier si vous exercez les droits prévus à la clause 12 ci-dessous.',
+							},
+							{
+								text: "En cas de doute ou si vous estimez qu'une catégorie d'informations n'est pas couverte par le calendrier de conservation ci-dessus, n'hésitez pas à écrire à notre DPD à l'adresse suivante : dpo@headout.com.",
+							},
+							{
+								text: "Lorsque Vos données personnelles ne sont plus nécessaires, Nous veillons à ce qu'elles soient supprimées en toute sécurité ou stockées de manière à ce qu'elles ne soient plus utilisées par l'entreprise.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Comment protégeons-Nous Vos Données Personnelles ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Nous avons mis en place des mesures de sécurité raisonnables pour protéger Vos Données Personnelles contre toute forme d'accès non autorisé. Dans le cadre de ce processus de protection de Vos Données Personnelles, nous avons déployé des protocoles de sécurité ainsi que des limitations techniques et physiques d'accès. Soyez assuré que Vos Données Personnelles ne peuvent être consultées que par le personnel autorisé à accéder aux Données Personnelles dans le cadre de son travail.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Où stockons-nous Vos Données Personnelles ?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Vos Données Personnelles sont stockées dans les dossiers du personnel ou dans les dossiers électroniques (sur des serveurs situés aux États-Unis ou dans d'autres pays) de Headout.",
+							},
+						],
+					},
+				],
+			},
+			{
+				title: "Vos droits à l'égard de Vos Données Personnelles",
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Si vous avez une demande relative à la confidentialité des données, comme l'accès ou la suppression de vos données, veuillez nous contacter à l'adresse privacy@headout.com. Nous traiterons Votre demande et y répondrons dans les délais légaux applicables. Vous pouvez également demander une copie des données que nous détenons sur Vous en envoyant un courriel à la même adresse. Pour toute plainte concernant le traitement de vos données personnelles, n'hésitez pas à Nous contacter à la même adresse électronique. Si vous avez des questions ou des préoccupations nécessitant de consulter notre Délégué à la Protection des Données (DPD), veuillez adresser votre demande à dpo@headout.com ; notre DPD vous aidera en conséquence. Lors du traitement de l'une des demandes décrites ci-dessus, Nous avons le droit de vérifier l'identité du demandeur afin de nous assurer qu'il/elle est bien la personne habilitée à formuler la demande. En cas de plainte ou de litige, Vous avez le droit de contacter l'autorité de contrôle de Votre choix.",
+							},
+							{
+								text: 'En outre, conformément à la loi, Vous disposez des droits mentionnés ci-dessous. Pour exercer ces droits, Vous pouvez en faire la demande en nous écrivant à privacy@headout.com :',
+								subItems: [
+									{
+										text: "Droit d'accès aux informations",
+										bulletPoints: [
+											'Vous avez le droit de demander, à tout moment, un résumé complet des données personnelles que nous détenons à votre sujet.',
+										],
+									},
+									{
+										text: 'Droit de corriger les données inexactes',
+										bulletPoints: [
+											"si vous estimez que les données personnelles que nous conservons à Votre sujet sont incorrectes ou incomplètes, Vous pouvez demander qu'elles soient rapidement corrigées.",
+										],
+									},
+									{
+										text: "Droit à l'effacement",
+										bulletPoints: [
+											"Vous avez le droit de Nous demander d'effacer vos données à caractère personnel lorsqu'elles ne sont plus nécessaires à leur finalité initiale, lorsqu'elles ont été traitées de manière illicite ou lorsqu'il existe une obligation légale d'effacement.",
+										],
+									},
+									{
+										text: 'Droit de limiter le traitement',
+										bulletPoints: [
+											"Vous pouvez Nous demander de limiter le traitement de vos donnée personnelles dans les conditions spécifiées par la législation en vigueur. Ce droit peut être invoqué, par exemple, si Vous contestez l'exactitude de Vos données ou si Vous avez besoin qu'elles soient conservées uniquement pour la constatation, l'exercice ou la défense de droits en justice.",
+										],
+									},
+									{
+										text: 'Droit à la portabilité des données',
+										bulletPoints: [
+											'Vous avez le droit de recevoir les données personnelles que Vous Nous avez fournies dans un format structuré, couramment utilisé et lisible par machine, Vous permettant de transférer ces données à un autre Prestataire de Services.',
+										],
+									},
+									{
+										text: "Droit d'opposition",
+										bulletPoints: [
+											"Vous pouvez vous opposer, à tout moment et pour des raisons spécifiques à Votre situation, au traitement de Vos données personnelles. Dans ce cas, nous cesserons le traitement de Vs données, à moins que nous ne puissions démontrer des raisons légitimes impérieuses de continuer à les utiliser ou qu'elles soient nécessaires à l'exercice ou à la défense de droits en justice.",
+										],
+									},
+									{
+										text: 'Droit de Retrait du Consentement',
+										bulletPoints: [
+											'Vous avez le droit de retirer à tout moment le consentement que vous avez précédemment donné pour le traitement de vos Informations Personnelles.',
+										],
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Interprétation de la Politique de Confidentialité et de ses Modifications',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: "Étant donné que la présente Politique de Confidentialité s'applique à l'ensemble de nos Utilisateurs, Partenaires fournisseurs, Partenaires affiliés, Partenaires créateurs, etc., elle doit toujours être interprétée conjointement avec les [Conditions d'utilisation], [Accord de partenariat fournisseur], [Conditions partenaires affiliés] et [Conditions partenaires créateurs] pour une meilleure compréhension et une meilleure interprétation. En cas de divergence, d'incohérence ou de conflit entre la version anglaise de la présente politique et toute traduction, la version anglaise prévaudra et régira l'interprétation et l'application.",
+							},
+							{
+								text: "Nous pouvons mettre à jour Notre Politique de Confidentialité de temps à autre. Nous Vous informerons de toute modification en publiant la nouvelle Politique de Confidentialité sur cette page. Nous placerons également une date de « dernière mise à jour » en haut de la présente Politique, chaque fois qu'elle sera mise à jour. Il Vous est conseillé de consulter régulièrement la présente Politique de Confidentialité pour prendre connaissance des éventuelles modifications. Les modifications apportées à la présente Politique de Confidentialité entrent en vigueur au moment où elles sont publiées sur cette page.",
+							},
+						],
+					},
+				],
+			},
+		],
+	},
+	LAST_UPDATED: 'Dernière mise à jour',
 };
