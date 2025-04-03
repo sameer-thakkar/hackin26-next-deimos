@@ -17,14 +17,20 @@ export const containerWithImageDesktop = pixiecss({
 	display: 'flex',
 	width: 744,
 	height: '100vh',
+	paddingRight: 80,
 });
 export const container = pixiecss({
 	paddingLeft: '16px',
 	paddingRight: '16px',
 });
+export const containerGradient = pixiecss({
+	height: 72,
+	position: 'absolute',
+	width: 744 - 80,
+	background:
+		'linear-gradient(180deg, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%)',
+});
 export const containerDeskTop = pixiecss({
-	paddingLeft: '80px',
-	paddingRight: '120px',
 	height: 744,
 });
 export const imageContainer = pixiecss({
@@ -86,7 +92,7 @@ export const customFileUpload = pixiecss({
 	width: '100%',
 	height: 158,
 	borderRadius: '8px',
-	marginTop: '8px',
+	marginTop: '12px',
 	borderColor: 'core.grey.300',
 });
 export const innerContainer = pixiecss({
@@ -105,6 +111,11 @@ export const imageUploadText = pixiecss({
 	textStyle: 'Semantics/UI Label/Medium',
 	color: 'semantic.text.disabled',
 });
+export const imageSubtitles = pixiecss({
+	textStyle: 'Semantics/UI Label/Small',
+	color: 'semantic.text.disabled',
+	marginTop: 4,
+});
 export const submitEnabled = pixiecss({
 	borderRadius: '8px',
 	border: 'none',
@@ -122,7 +133,7 @@ export const minimumText = pixiecss({
 
 export const yourFeedbackText = pixiecss({
 	textStyle: 'Semantics/Display/Large',
-	color: 'core.primary.white',
+	color: 'core.oceanblue.900',
 	width: 375,
 	fontSize: 60,
 	marginTop: 132,
@@ -132,7 +143,7 @@ export const yourFeedbackText = pixiecss({
 
 export const yourFeedbackTextMobile = pixiecss({
 	textStyle: 'Semantics/Display/XS',
-	color: 'core.primary.white',
+	color: 'core.oceanblue.900',
 	width: 165,
 	fontSize: 24,
 	marginTop: 70,
@@ -234,6 +245,9 @@ export const warningImagePadding = pixiecss({
 	paddingRight: 'space.2',
 });
 export const marginTopFeedbackTitle = pixiecss({
+	marginTop: 'space.24',
+});
+export const marginTopBookingId = pixiecss({
 	marginTop: 'space.24',
 });
 export const feedbackInfoContainer = pixiecss({

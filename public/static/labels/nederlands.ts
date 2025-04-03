@@ -2199,20 +2199,25 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	TIMEZONE_INFO: 'Tijden zijn in de lokale tijd van de locatie.',
 	FEEDBACK: {
 		MIN_CHARS: 'minimaal 30 tekens',
-		DRAG_AND_DROP_MESSAGE: 'Sleep je bestand of klik hier om te uploaden',
+		DRAG_AND_DROP_MESSAGE:
+			'Sleep een bestand of klik om te uploaden (maximale grootte 10 mb)',
 		THANKS_FEEDBACK:
 			'Bedankt voor je feedback. Het helpt ons om betere ervaringen te creëren.',
 		YOUR_FEEDBACK: 'Jouw feedback maakt ons beter!',
 		EMAIL_BOOKING_ERROR: 'voer je e-mailadres of boekingsnummer in',
 		PLEASE_ENTER_FEEDBACK: 'Voer feedback in met minstens 30 tekens',
-		FEEDBACK_TITLE: 'Feedback',
-		FEEDBACK_PLACEHOLDER: 'Laat ons weten wat je denkt',
-		PHOTOS: "Foto's",
 		MAX_SIZE: '*maximale grootte van 10MB.',
 		SUBMIT: 'Verzenden',
-		ENTER_EMAIL: 'Voer je e-mailadres in',
 		ENTER_NAME: 'Voer je volledige naam in',
 		ENTER_BOOKING_ID: 'Voer je boekingsnummer in',
+		EMAIL_ID: 'E-mailadres',
+		BOOKING_ID: 'Headout boekingsnummer',
+		PHOTOS_SUBTITLES: `Deel foto's in je beoordeling om toekomstige ervaringen te verbeteren`,
+		FEEDBACK_TITLE: 'Hoe was je ervaring?',
+		FEEDBACK_PLACEHOLDER:
+			'Vertel ons wat je vooral goed vond of wat beter had gekund (minstens 30 tekens)',
+		PHOTOS: `Foto's van je ervaring`,
+		ENTER_EMAIL: 'Voer het e-mailadres in dat voor de boeking is gebruikt',
 	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {

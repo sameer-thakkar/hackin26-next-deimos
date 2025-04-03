@@ -710,6 +710,9 @@ export const isListPageUrl = (pathname: string) =>
 export const isCityPageUrl = (pathname: string) =>
 	pathname === '/[lang]/cities/[city]';
 
+export const isAppDropsUrl = (pathname: string) =>
+	pathname.includes('/apps/drops');
+
 export const isExperiencePageUrl = (pathname: string) =>
 	pathname === '/[lang]/tour/[id]';
 

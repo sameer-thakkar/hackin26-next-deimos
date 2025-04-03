@@ -176,13 +176,18 @@ const FooterBottomLinks = styled.div<{
 
 const FooterWrapper = styled.footer<{
 	isDarkBg: boolean;
+	isDropsPromotionPage: boolean;
 }>`
 	border-top: ${({ isDarkBg }) =>
 		`1px solid ${
 			isDarkBg ? tokens.colors.GRAY.G5 : tokens.colors.GRAY.G6
 		}`};
-	background: ${({ isDarkBg }) =>
-		isDarkBg ? colors.DARK_PURPLE : 'transparent'};
+	background: ${({ isDarkBg, isDropsPromotionPage }) =>
+		isDarkBg
+			? colors.DARK_PURPLE
+			: isDropsPromotionPage
+			? 'linear-gradient(to right, #FFDDE2, #FFF5EB)'
+			: 'transparent'};
 	display: flex;
 	flex-direction: column;
 	justify-content: space-between;
@@ -353,6 +358,10 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
 	const isEnglish = languageCode === 'en';
 	const isAppTicketsPage = doesCurrentRouteIncludeString('/apps', location);
+	const isDropsPromotionPage = doesCurrentRouteIncludeString(
+		'/apps/drops',
+		location,
+	);
 	const hideFooterLists = !isAppTicketsPage;
 	const isUser = useSelector(state => !isBot(state));
 	const currentPage = useSelector(state => getCurrentPage(state));
@@ -523,7 +532,11 @@ const FooterElements = (props: FooterElementsProps) => {
 	];
 
 	return (
-		<FooterWrapper id='Footer' isDarkBg={isAppTicketsPage}>
+		<FooterWrapper
+			id='Footer'
+			isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
+			isDropsPromotionPage={isDropsPromotionPage}
+		>
 			<Conditional if={hideFooterLists}>
 				<FooterHeader
 					className={isCityPageRevamped ? 'revamped-footer' : ''}
@@ -708,10 +721,10 @@ const FooterElements = (props: FooterElementsProps) => {
 			</Conditional>
 			<FooterBottom
 				className={isCityPageRevamped ? 'revamped-footer' : ''}
-				isDarkBg={isAppTicketsPage}
+				isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 			>
 				<FooterBottomLinks
-					isDarkBg={isAppTicketsPage}
+					isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 					className='FooterBottomLinks'
 				>
 					<StyledFooterLinkCTA>
@@ -750,7 +763,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					</span>
 				</FooterBottomLinks>
 				<SocialMedia
-					isDarkBg={isAppTicketsPage}
+					isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 					currentCityCode={currentCityCode}
 					containerStylesOverride={
 						isMobile ? footerSocialMediaContainerStylesOverride : {}

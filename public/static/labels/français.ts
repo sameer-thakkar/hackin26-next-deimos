@@ -2834,16 +2834,21 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		YOUR_FEEDBACK: 'Votre avis compte pour nous !',
 		EMAIL_BOOKING_ERROR:
 			'Veuillez saisir votre adresse électronique ou votre numéro de réservation.',
+		SUBMIT: 'Envoyer',
+		ENTER_NAME: 'Saisissez votre nom complet',
+		ENTER_BOOKING_ID: 'Saisissez votre numéro de réservation.',
 		PLEASE_ENTER_FEEDBACK:
 			'Veuillez rédiger votre commentaire en 30 caractères au minimum.',
-		FEEDBACK_TITLE: 'Feedback',
-		FEEDBACK_PLACEHOLDER: 'Faites-nous part de votre avis',
-		PHOTOS: 'Photos',
-		MAX_SIZE: '*taille maximale de 10MB.',
-		SUBMIT: 'Envoyer',
-		ENTER_EMAIL: 'Saisissez votre adresse électronique',
-		ENTER_NAME: 'Saisissez votre nom complet',
-		ENTER_BOOKING_ID: 'Saisissez votre numéro de réservation',
+		EMAIL_ID: 'Adresse e-mail',
+		BOOKING_ID: 'Numéro de réservation de Headout',
+		PHOTOS_SUBTITLES:
+			'Partagez des photos pour mieux illustrer votre avis et aider les prochains visiteurs à se décider.',
+		FEEDBACK_TITLE: 'Racontez-nous votre expérience',
+		FEEDBACK_PLACEHOLDER:
+			'Dites-nous ce que vous avez aimé ou ce qui pourrait être amélioré pour cette expérience (min 30 caractères).',
+		PHOTOS: 'Ajoutez des photos',
+		MAX_SIZE: 'max size 10MB',
+		ENTER_EMAIL: `Saisissez l'adresse e-mail utilisée pour la réservation.`,
 	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {

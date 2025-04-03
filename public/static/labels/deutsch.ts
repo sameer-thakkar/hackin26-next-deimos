@@ -2669,21 +2669,27 @@ export const DE = {
 	FEEDBACK: {
 		MIN_CHARS: 'mind. 30 Zeichen',
 		DRAG_AND_DROP_MESSAGE:
-			'Zum Hochladen die Datei hineinziehen oder hier klicken',
+			'Datei ziehen und ablegen oder zum Hochladen klicken (maximal Größe 10 mb)',
 		THANKS_FEEDBACK:
 			'Danke für Ihr Feedback. Dadurch können wir verbesserte Erlebnisse erstellen.',
 		YOUR_FEEDBACK: 'Ihr Feedback macht uns besser!',
 		EMAIL_BOOKING_ERROR: 'Bitte E-Mail-Adresse oder Buchungsnummer angeben',
 		PLEASE_ENTER_FEEDBACK:
 			'Bitte Feedback mit mindestens 30 Zeichen eingeben',
-		FEEDBACK_TITLE: 'Feedback',
-		FEEDBACK_PLACEHOLDER: 'Erzählen Sie uns von Ihrem Erlebnis',
-		PHOTOS: 'Fotos',
 		MAX_SIZE: '*maximale Größe von 10 MB',
 		SUBMIT: 'Abgeben',
-		ENTER_EMAIL: 'E-Mail-Adresse angeben',
 		ENTER_NAME: 'Vollen Namen angeben',
-		ENTER_BOOKING_ID: 'Buchungsnummer angeben',
+		ENTER_BOOKING_ID: 'Geben Sie Ihre Buchungsnummer ein',
+		EMAIL_ID: 'E-Mail-Adresse',
+		BOOKING_ID: 'Headout Buchungsnummer',
+		PHOTOS_SUBTITLES:
+			'Teilen Sie Fotos in Ihrer Rezension, um zukünftige Erlebnisse zu verbessern',
+		FEEDBACK_TITLE: 'Wie war Ihr Erlebnis?',
+		FEEDBACK_PLACEHOLDER:
+			'Erzählen Sie uns, was Ihnen besonders gut gefallen hat oder was hätte besser sein können (mind. 30 Zeichen)',
+		PHOTOS: 'Fotos von Ihrem Erlebnis',
+		ENTER_EMAIL:
+			'Geben Sie die für die Buchung verwendete E-Mail-Adresse ein',
 	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {

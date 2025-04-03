@@ -2809,7 +2809,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	FEEDBACK: {
 		MIN_CHARS: 'mínimo 30 caracteres',
 		DRAG_AND_DROP_MESSAGE:
-			'Arrastra y suelta el archivo o haz clic aquí para subirlo',
+			'Arrastra y suelta tu archivo o haz clic para cargarlo (tamaño máximo 10 MB)',
 		THANKS_FEEDBACK:
 			'Gracias por tu opinión. Nos ayuda a crear mejores experiencias.',
 		YOUR_FEEDBACK: 'Tu opinión nos ayuda a crecer.',
@@ -2817,14 +2817,20 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Introduce tu dirección de correo electrónico o tu número de reserva.',
 		PLEASE_ENTER_FEEDBACK:
 			'Escribe un comentario con un mínimo de 30 caracteres.',
-		FEEDBACK_TITLE: 'Feedback',
-		FEEDBACK_PLACEHOLDER: 'Cuéntanos cómo ha ido tu experiencia',
-		PHOTOS: 'Fotos',
 		MAX_SIZE: '*tamaño máximo de 10 MB',
 		SUBMIT: 'Enviar',
-		ENTER_EMAIL: 'Introduce tu correo electrónico',
 		ENTER_NAME: 'Introduce tu nombre completo',
-		ENTER_BOOKING_ID: 'Introduce el número de tu reserva',
+		ENTER_BOOKING_ID: 'Introduce el número de reserva.',
+		EMAIL_ID: 'Correo electrónico',
+		BOOKING_ID: 'Número de reserva de Headout',
+		PHOTOS_SUBTITLES:
+			'Comparte fotos para que tu reseña tenga más impacto y ayude a mejorar futuras experiencias.',
+		FEEDBACK_TITLE: 'Cuéntanos cómo fue tu experiencia',
+		FEEDBACK_PLACEHOLDER:
+			'Cuéntanos qué te ha gustado o qué podría mejorar de tu experiencia (mín. 30 caracteres)',
+		PHOTOS: 'Añade fotos',
+		ENTER_EMAIL:
+			'Introduce el correo electrónico utilizado para la reserva.',
 	},
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {

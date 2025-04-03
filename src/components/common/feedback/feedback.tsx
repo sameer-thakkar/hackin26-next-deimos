@@ -1,5 +1,4 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import Image from 'next/image';
 import { useRouter } from 'next/router';
 
 import { Button, Icon } from '@headout/eevee';
@@ -10,6 +9,7 @@ import { css, cx } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
 
+import Image from 'Components/common/image';
 import { notify } from 'Components/common/notify';
 
 import { ENDPOINTS } from 'Utils/apiEndpoints';
@@ -29,11 +29,10 @@ import {
 	alertBorder,
 	container,
 	containerDeskTop,
+	containerGradient,
 	containerWithImageDesktop,
 	containerWithImageMobile,
 	customFileUpload,
-	emailBookingContainerMobile,
-	emailBookingContainerWeb,
 	feedbackErrorContainer,
 	feedbackInfoContainer,
 	feedbackPaddingHorizontal,
@@ -43,13 +42,12 @@ import {
 	imageErrorContainer,
 	imageErrorText,
 	imagePlaceholderContainer,
+	imageSubtitles,
 	imageUploadBorderContainer,
 	imageUploadText,
 	innerContainer,
 	innerContainerEmpty,
 	innerContainerNoBorder,
-	inputEmailWidthDesktop,
-	inputEmailWidthMobile,
 	inputField,
 	inputNameContainerDesktop,
 	inputNameContainermobile,
@@ -57,12 +55,9 @@ import {
 	logoMobile,
 	mainContainerDesktop,
 	mainContainerMobile,
-	marginTopBookingTextMobile,
-	marginTopBookingTextWeb,
+	marginTopBookingId,
 	marginTopFeedbackTitle,
 	minimumText,
-	orText,
-	orTextDesktop,
 	placeHolderImageMargin,
 	previewImageContainer,
 	required,
@@ -110,8 +105,8 @@ const FeedbackForm = () => {
 
 	const { bookingId, email, feedback, fullName } = feedBackData;
 	const isSubmitButtonEnabled = useMemo(() => {
-		return (bookingId || email) && feedback.length >= 30 && fullName;
-	}, [bookingId, email, feedback, fullName]);
+		return (bookingId || email) && feedback.length >= 30;
+	}, [bookingId, email, feedback]);
 
 	const handleChange = useCallback(
 		(event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -183,12 +178,6 @@ const FeedbackForm = () => {
 		(event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
 			const inputName = event.target.name as keyof FeedBackData;
 			const textLength = event.target.value.length;
-			if (inputName === 'fullName' && textLength === 0) {
-				setFormError(prev => ({
-					...prev,
-					fullName: true,
-				}));
-			}
 
 			if (
 				(inputName === 'email' || inputName === 'bookingId') &&
@@ -282,6 +271,7 @@ const FeedbackForm = () => {
 					height={isMobile ? 198 : 800}
 					alt='feedback image'
 				/>
+				<div className={containerGradient}></div>
 				<div className={isMobile ? logoMobile : logoDesktop}>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 					<Logo clickUrl='/' forceFullyWhitewash={true} />
@@ -303,92 +293,40 @@ const FeedbackForm = () => {
 					}
 				>
 					<LH1 className={textHeading}>
-						{strings.PMPCMN_FULL_NAME}
+						{strings.FEEDBACK.EMAIL_ID}
 						<span className={required}>*</span>
 					</LH1>
 					<input
 						className={cx(
 							inputField,
-							formError.fullName && alertBorder,
+							formError.bookingId &&
+								formError.email &&
+								alertBorder,
 						)}
 						type='text'
-						name='fullName'
-						placeholder={strings.FEEDBACK.ENTER_NAME}
+						name='email'
+						placeholder={strings.FEEDBACK.ENTER_EMAIL}
 						onChange={handleChange}
 						onFocus={onInputFocus}
 						onBlur={onInputBlur}
 					/>
-					{formError.fullName ? (
-						<LP className={cx(required, fullNameErroStyle)}>
-							<div className={warningImagePadding}>
-								<Icon svg={InfoCircle} width={16} />
-							</div>
-							{strings.FEEDBACK.PLEASE_ENTER_NAME}
-						</LP>
-					) : null}
 				</div>
-				<div
-					className={
-						isMobile
-							? emailBookingContainerMobile
-							: emailBookingContainerWeb
-					}
-				>
-					<div>
-						<LH1 className={textHeading}>
-							{strings.CPCF_EMAIL.displayname}
-						</LH1>
-						<input
-							className={cx(
-								inputField,
-								formError.bookingId &&
-									formError.email &&
-									alertBorder,
-								isMobile
-									? inputEmailWidthMobile
-									: inputEmailWidthDesktop,
-							)}
-							type='text'
-							name='email'
-							placeholder={strings.FEEDBACK.ENTER_EMAIL}
-							onChange={handleChange}
-							onFocus={onInputFocus}
-							onBlur={onInputBlur}
-						/>
-					</div>
-					<div className={isMobile ? orText : orTextDesktop}>
-						{strings.FEEDBACK.OR}
-					</div>
-					<div>
-						<LH2
-							className={cx(
-								textHeading,
-								isMobile
-									? marginTopBookingTextMobile
-									: marginTopBookingTextWeb,
-							)}
-						>
-							{strings.PAYMENT_PROOF_BOOKING_ID}
-						</LH2>
-						<input
-							className={cx(
-								inputField,
-								formError.bookingId &&
-									formError.email &&
-									alertBorder,
-								isMobile
-									? inputEmailWidthMobile
-									: inputEmailWidthDesktop,
-							)}
-							type='text'
-							placeholder={strings.FEEDBACK.ENTER_BOOKING_ID}
-							name='bookingId'
-							onChange={handleChange}
-							onFocus={onInputFocus}
-							onBlur={onInputBlur}
-						/>
-					</div>
-				</div>
+				<LH2 className={cx(textHeading, marginTopBookingId)}>
+					{strings.FEEDBACK.BOOKING_ID}
+				</LH2>
+				<input
+					className={cx(
+						inputField,
+						formError.bookingId && formError.email && alertBorder,
+					)}
+					type='text'
+					placeholder={strings.FEEDBACK.ENTER_BOOKING_ID}
+					name='bookingId'
+					onChange={handleChange}
+					onFocus={onInputFocus}
+					onBlur={onInputBlur}
+				/>
+
 				{formError.bookingId && formError.email ? (
 					<LP className={cx(required, fullNameErroStyle)}>
 						<div className={warningImagePadding}>
@@ -458,6 +396,9 @@ const FeedbackForm = () => {
 				</div>
 				<div className={marginTopFeedbackTitle}>
 					<LH2 className={textHeading}>{strings.FEEDBACK.PHOTOS}</LH2>
+					<LP className={imageSubtitles}>
+						{strings.FEEDBACK.PHOTOS_SUBTITLES}
+					</LP>
 					<div
 						className={cx(
 							customFileUpload,
@@ -488,6 +429,9 @@ const FeedbackForm = () => {
 													.DRAG_AND_DROP_MESSAGE
 											}
 										</LP>
+										<LP className={imageUploadText}>
+											({strings.FEEDBACK.MAX_SIZE})
+										</LP>
 										<input
 											type='file'
 											id='input-image-upload'
@@ -514,7 +458,6 @@ const FeedbackForm = () => {
 												imageUploadBorderContainer,
 											)}
 										>
-											{/*  */}
 											{isMobile ? (
 												<Icon
 													svg={CloudUpload}
@@ -562,9 +505,7 @@ const FeedbackForm = () => {
 								{strings.FEEDBACK.FILE_SIZE_UPLOAD}
 							</LP>
 						) : (
-							<LP className={minimumText}>
-								{strings.FEEDBACK.MAX_SIZE}
-							</LP>
+							<div></div>
 						)}
 						<LP
 							className={cx(

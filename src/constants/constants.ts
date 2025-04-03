@@ -2386,6 +2386,11 @@ export const APP_PUSH_PAGE = {
 		'https://cdn-imgix.headout.com/assets/images/app-push-page/ticket-screen.png',
 };
 
+export const DROPS_PROMOTION_PAGE = {
+	DROPS_APP_DISCOUNT_IMAGE:
+		'https://cdn-imgix.headout.com/assets/images/drops/mobile_discounts.png',
+};
+
 export const BUTTON_LOADING_THRESHOLD_TIME = 45000;
 
 export const SITEMAP_PAGE_LIMIT = 102;

@@ -1007,10 +1007,14 @@ class HeaderElements extends React.Component<
 			'/apps',
 			location,
 		);
+		const isAppDropsPage = doesCurrentRouteIncludeString(
+			'/apps/drops',
+			location,
+		);
 		const isTransparentHeader =
 			transparentBar && isHomePageUrl(location.pathname);
 
-		const isDarkPurpleBg = isAppTicketsPage;
+		const isDarkPurpleBg = isAppTicketsPage && !isAppDropsPage;
 
 		const shouldShowSearchStrip =
 			!isTransparentHeader &&

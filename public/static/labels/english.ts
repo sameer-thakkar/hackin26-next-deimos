@@ -1886,6 +1886,16 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		GET_APP_ONLY_DEALS: 'Get app-only exclusive deals',
 		AVAILABLE_ON: 'Available on',
 	},
+	DROPS_PAGE: {
+		EPIC_EXPERIENCE: 'Epic experiences at just AED 49',
+		DOWNLOAD_APP: 'Download the Headout app',
+		JOIN_DAILY_AT: 'Join daily at',
+		AT_TIME: ' 5pm ',
+		WIN: 'GST (Dubai Standard Time), win your experience',
+		BOOK_NOW: 'Book now, travel anytime',
+		SCAN_TO_DOWNLOAD: 'Scan to download',
+		AVAILABLE_ON: 'Available on',
+	},
 
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
@@ -2319,12 +2329,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		MIN_CHARS: '*min 30 characters',
 		DRAG_AND_DROP_MESSAGE:
 			'Drag and drop your file or click here to upload',
-		FEEDBACK_TITLE: 'Feedback',
-		FEEDBACK_PLACEHOLDER: 'Tell us all your inputs in detail',
-		PHOTOS: 'Photos',
-		MAX_SIZE: '*max size 10MB',
 		SUBMIT: 'Submit',
-		ENTER_EMAIL: 'Enter your email ID',
 		ENTER_NAME: 'Enter your full name',
 		ENTER_BOOKING_ID: 'Enter your booking ID',
 		THANKS_FEEDBACK:
@@ -2333,7 +2338,17 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		EMAIL_BOOKING_ERROR:
 			'Please enter either your email ID or your booking ID',
 		PLEASE_ENTER_FEEDBACK:
-			'Please enter your feedback with a minimum of 30 characters.',
+			'Please enter your feedback with a minimum of 30 characters',
+		EMAIL_ID: 'Email ID',
+		BOOKING_ID: 'Headout Booking ID',
+		PHOTOS_SUBTITLES:
+			'Share photos to make your review more impactful and help improve future experiences',
+		FEEDBACK_TITLE: 'Share your experience',
+		FEEDBACK_PLACEHOLDER:
+			'Tell us what you loved or what could be better about your experience (min 30 characters)',
+		PHOTOS: 'Add photos',
+		MAX_SIZE: 'max size 10MB',
+		ENTER_EMAIL: 'Enter email ID used for booking',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
 
@@ -3125,12 +3140,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			STEP_1: 'Download the Headout app',
 			STEP_2: 'Join daily at',
 			STEP_2_HIGHLIGHT: '5pm,',
-			STEP_2_PART_1: 'win your experience',
+			STEP_2_PART_1: 'GST (Dubai Standard Time), win your experience',
 			STEP_3: 'Book now, travel anytime',
 			QR_SCAN_TEXT: 'Scan QR to download',
 		},
 		EXIT_INTENT: {
-			TITLE: 'Walk away now, pay more later. Grab AED 49 deals on the app',
+			TITLE: 'Walk away now, pay more later: Grab AED 49 deals on the app',
 			DESCRIPTION:
 				'Participate and win steal deals for Dubai Dolphinarium, Miracle Garden, Yacht Cruises, and much more.',
 			CTA_TEXT: 'Explore Deals',
