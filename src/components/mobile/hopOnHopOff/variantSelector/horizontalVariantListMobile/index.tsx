@@ -8,8 +8,10 @@ import VariantCardList from 'Containers/common/variantCardList';
 import TimeList from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
+import { notify } from 'Components/common/notify';
 
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -65,7 +67,7 @@ export const HorizontalVariantListMobile = ({
 	const { query } = useRouter();
 	const dispatch = useDispatch();
 
-	const { id } = query;
+	const { id, lang } = query;
 	const { product, pricing, booking, inventoryData, isPriceFetchInProgress } =
 		useSelector(state => ({
 			product: getProduct(state, id),
@@ -116,6 +118,14 @@ export const HorizontalVariantListMobile = ({
 	};
 
 	const changeBookingDate = ({ id, date }: TBookingDateParams) => {
+		notify.show(
+			strings.VP_DATE_CHANGED +
+				' ' +
+				getHumanReadableDate(date, lang as any, 'MMMM DD'),
+			'warning',
+			3000,
+		);
+
 		dispatch(setBookingDate({ id, date }, false));
 	};
 

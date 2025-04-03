@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import VariantCardList from 'Containers/common/variantCardList';
 
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -22,6 +23,8 @@ import {
 } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
+
+import { notify } from './notify';
 
 type TBookingVariantParams = {
 	id: string;
@@ -56,7 +59,7 @@ export const HorizontalVariantList = () => {
 	const { query } = useRouter();
 	const dispatch = useDispatch();
 
-	const { id } = query;
+	const { id, lang } = query;
 	const { product, pricing, booking, inventoryData, isPriceFetchInProgress } =
 		useSelector(state => ({
 			product: getProduct(state, id),
@@ -110,6 +113,17 @@ export const HorizontalVariantList = () => {
 		dispatch(setBookingDate({ id, date }, true));
 	};
 
+	const setClosestAvailableDate = ({ id, date }: TBookingDateParams) => {
+		notify.show(
+			strings.VP_DATE_CHANGED +
+				' ' +
+				getHumanReadableDate(date, lang as any, 'MMMM DD'),
+			'warning',
+			3000,
+		);
+		dispatch(setBookingDate({ id, date }, true));
+	};
+
 	const changeBookingTime = ({ id, time }: TBookingTimeParams) => {
 		dispatch(setBookingTime({ id, time }, false));
 	};
@@ -129,7 +143,7 @@ export const HorizontalVariantList = () => {
 				onVariantChange={setBookingVariant}
 				onTourClick={setBookingTour}
 				onSlotSelect={changeBookingSlot}
-				setClosestAvailableDate={changeBookingDate}
+				setClosestAvailableDate={setClosestAvailableDate}
 				setBookingTime={changeBookingTime}
 				selectedDate={changeBookingDate}
 				selectedVariantId={selectedVariantId}

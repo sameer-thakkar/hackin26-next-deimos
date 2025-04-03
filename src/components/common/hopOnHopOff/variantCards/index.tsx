@@ -659,7 +659,7 @@ export const VariantCards = ({
 		>
 			<Conditional if={sortedVariantList.length > 1}>
 				<LP className={headingStyles}>
-					{strings.HOHO.SELECT_PREFFERED_TOUR}
+					{strings.VP_TITLE_SELECT_PREFERENCE}
 				</LP>
 			</Conditional>
 			<Conditional if={showErrorWhenNoVariantSelected && !selectedTourId}>

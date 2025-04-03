@@ -20,11 +20,8 @@ export const checkSelectPageExperimentEligibility = ({
 }: {
 	product: any;
 	currentUrl: string;
-}) => {
-	return (
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-		hasMultipleAvailableVariants(product) &&
-		currentUrl.includes('book.') &&
-		!DISABLE_SELECT_PAGE_DOMAINS.includes(filterDomain(currentUrl))
-	);
-};
+}) =>
+	product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
+	hasMultipleAvailableVariants(product) &&
+	currentUrl.includes('book.') &&
+	!DISABLE_SELECT_PAGE_DOMAINS.some(domain => currentUrl.includes(domain));
