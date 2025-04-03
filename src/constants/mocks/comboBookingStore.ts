@@ -353,6 +353,10 @@ export const comboBookingStore = {
 				},
 				value: 16.55,
 			},
+			userBillablePrice: {
+				currency: 'EUR',
+				value: 16.55,
+			},
 			usingCoupon: false,
 			appliedCoupon: null,
 			couponError: null,
