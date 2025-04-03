@@ -1410,6 +1410,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
+			shouldTrackHomeCurrencyExperiment,
 		} = this.props as any;
 		const { id } = product;
 		const { selectedTourId, selectedVariantId } = booking;
@@ -1592,6 +1593,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									this.handleBookButtonClick as any
 								}
 								onPaymentCapture={this.props.onStageChange}
+								shouldTrackHomeCurrencyExperiment={
+									shouldTrackHomeCurrencyExperiment
+								}
 								isReserveNowPayLaterSelected={
 									isReserveNowPayLaterSelected
 								}

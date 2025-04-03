@@ -83256,10 +83256,6 @@ export const initialStateForSelect = {
 				},
 				value: 640,
 			},
-			userBillablePrice: {
-				currency: 'USD',
-				value: 640,
-			},
 			usingCoupon: false,
 			appliedCoupon: null,
 			couponError: null,

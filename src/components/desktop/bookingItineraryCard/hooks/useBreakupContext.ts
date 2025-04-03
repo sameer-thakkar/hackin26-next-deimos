@@ -1,5 +1,3 @@
-import { useSelector } from 'react-redux';
-
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { getPeopleDisplayDescription } from 'Utils/bookingUtils';
@@ -15,12 +13,9 @@ import {
 	getOriginalPrice,
 	getPricePayable,
 	getPriceSaved,
-	getUserBillableCurrency,
-	getUserBillablePrice,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
-import { getCurrenciesMap } from 'Utils/stateUtils';
 
 export const useBreakupContext = ({
 	id,
@@ -30,7 +25,6 @@ export const useBreakupContext = ({
 	showTourIdBasedBreakup?: boolean;
 } = {}) => {
 	const { booking, breakup, pricing } = useBookingState({ id });
-	const currencyMap = useSelector(state => getCurrenciesMap(state));
 	const selectedTourId = showTourIdBasedBreakup
 		? booking.selectedTourId
 		: null;
@@ -65,15 +59,6 @@ export const useBreakupContext = ({
 		cashbackAmount - pricePayable,
 		currency,
 	);
-	const userBillableCurrencyCode = getUserBillableCurrency(breakup);
-	const userBillableCurrency = userBillableCurrencyCode
-		? currencyMap?.[userBillableCurrencyCode]
-		: {};
-	const userBillablePrice = getUserBillablePrice(breakup);
-	const userBillablePriceAsString = formatPrice(
-		userBillablePrice,
-		userBillableCurrency,
-	);
 
 	return {
 		breakup,
@@ -99,9 +84,5 @@ export const useBreakupContext = ({
 		cartDiscount,
 		cartDiscountAsString,
 		pricePayable,
-		userBillableCurrency,
-		userBillablePrice,
-		userBillablePriceAsString,
-		userBillableCurrencyCode,
 	};
 };

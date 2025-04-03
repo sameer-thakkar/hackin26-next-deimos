@@ -1,7 +1,6 @@
 export type BreakupResponse = {
 	priceBreakup: PriceBreakup;
 	billablePrice: BillablePrice;
-	userBillablePrice: UserBillablePrice;
 	usingCoupon: boolean;
 	appliedCoupon: null;
 	couponError: null;
@@ -11,11 +10,6 @@ export type BreakupResponse = {
 
 export type BillablePrice = {
 	currency: Currency;
-	value: number;
-};
-
-export type UserBillablePrice = {
-	currency: string;
 	value: number;
 };
 

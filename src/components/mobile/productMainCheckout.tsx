@@ -781,6 +781,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			setPaymentError,
 			location,
 			supportedPaymentMethods,
+			shouldTrackHomeCurrencyExperiment,
 			pricing,
 		} = this.props as any;
 
@@ -948,6 +949,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							})
 						}
 						showTimerStrip={showTimer}
+						shouldTrackHomeCurrencyExperiment={
+							shouldTrackHomeCurrencyExperiment
+						}
 						isReserveNowPayLaterSelected={
 							isReserveNowPayLaterSelected
 						}
