@@ -421,11 +421,13 @@ const HopOnHopOffSelectScreenMobile = ({
 								</RoutesAndScheduleWrapper>
 							)}
 
-							<HopOnHopOffInclusionsSection
+							{/* Removing temporarily */}
+
+							{/* <HopOnHopOffInclusionsSection
 								tgid={Number(id)}
 								hideInclusions
 								showHoHoExperimentV2={showHoHoExperimentV2}
-							/>
+							/> */}
 						</div>
 					) : (
 						<>

@@ -17,7 +17,6 @@ import { getProduct } from 'Utils/stateUtils';
 import { sectionList } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import HopOnHopOffInclusionsSection from '../../../common/hopOnHopOff/contentSections/inclusions';
 import ImageGallery from '../../../common/hopOnHopOff/imageGallery';
 
 type TSelectPageDetailsSectionProps = {
@@ -99,13 +98,15 @@ export const NewSelectPageDetailsSection: React.FC<
 				</Box>
 			</Conditional>
 
-			<Divider showDivider={true}>
+			{/* Removing temporarily */}
+
+			{/* <Divider showDivider={true}>
 				<HopOnHopOffInclusionsSection
 					tgid={tgid}
 					hideInclusions
 					showHoHoExperimentV2={showHoHoExperimentV2}
 				/>
-			</Divider>
+			</Divider> */}
 
 			{sectionList.map(sectionName => {
 				return (
