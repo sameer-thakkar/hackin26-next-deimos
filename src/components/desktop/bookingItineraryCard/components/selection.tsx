@@ -10,13 +10,12 @@ import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Grid from '@headout/onix/web/ui/stroke/Grid';
 import Language from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
 import Ticket from '@headout/onix/web/ui/stroke/Ticket';
+import TicketTime from '@headout/onix/web/ui/stroke/TicketTime';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
-
-import { Timer } from 'Assets/svg/checkout/timer';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -637,7 +636,13 @@ export const Selection = ({
 					shouldShowEditLink={false}
 					editRoute=''
 				>
-					<Timer />
+					<Icon
+						width={filterIconDimension}
+						svg={TicketTime}
+						className={css({
+							color: 'semantic.text.grey.2',
+						})}
+					/>
 				</SelectionLayout>
 			</Conditional>
 		</Container>

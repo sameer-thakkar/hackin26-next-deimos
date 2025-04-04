@@ -6,14 +6,14 @@ import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Grid from '@headout/onix/web/ui/stroke/Grid';
 import Language from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
 import Ticket from '@headout/onix/web/ui/stroke/Ticket';
+import TicketTime from '@headout/onix/web/ui/stroke/TicketTime';
 import Users from '@headout/onix/web/ui/stroke/Users';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
-
-import { ValidtityTimer } from 'Assets/svg/checkout/timer';
 
 import { getSelectSlotDateTime, getTotalGuestCount } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
@@ -272,7 +272,13 @@ export const ItinerarySelectionDetails = ({
 				}
 			>
 				<RowLayout>
-					<ValidtityTimer />
+					<Icon
+						width={ITINERARY_ICON_DIM}
+						svg={TicketTime}
+						className={css({
+							color: 'semantic.text.grey.3',
+						})}
+					/>
 					<Text $allowOverflow>{getTicketValidityDescription()}</Text>
 				</RowLayout>
 			</Conditional>
