@@ -25,7 +25,6 @@ import CollectionOverview from 'Components/desktop/collectionOverview';
 import { Chevron } from 'Assets/commonSvgs';
 import { StarSvg } from 'Assets/svg/feedPage';
 
-import useABTesting from 'Hooks/useABTesting';
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
@@ -41,9 +40,7 @@ import {
 	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
-	shouldResolveCollectionHeaderExperiment,
 	shouldShowCollectionRating,
-	showRevampedCollectionHeaderVariant,
 } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -57,10 +54,9 @@ import {
 	getCollectionReviews,
 	getCurrentCity,
 	getProductCard,
-	isBot,
 } from 'Utils/stateUtils';
 
-import { type Videos } from 'ReduxTypes/collection';
+import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
@@ -74,7 +70,6 @@ import {
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	UserProfileTypes,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -222,22 +217,7 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const isUser = useSelector(state => !isBot(state));
-	const shouldResolveHeaderVariant = shouldResolveCollectionHeaderExperiment({
-		isUser,
-		collectionType,
-	});
-
-	const headerVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: shouldResolveHeaderVariant,
-	});
-
-	const isRevampedHeader = showRevampedCollectionHeaderVariant({
-		isUser,
-		collectionType,
-		headerVariant,
-	});
+	const isPoiCollection = collectionType === ECollectionType.POI;
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -435,11 +415,7 @@ const CollectionsPage = ({
 		isMobile: false,
 	});
 
-	const showBrandLoader =
-		shouldResolveHeaderVariant && headerVariant === null;
-
-	if ((isDistributionPartner && isFetching) || showBrandLoader)
-		return <BrandLoader isLoading />;
+	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
@@ -451,7 +427,7 @@ const CollectionsPage = ({
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 
-				<Conditional if={!isRevampedHeader}>
+				<Conditional if={!isPoiCollection}>
 					<BreadCrumbContainer>
 						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 					</BreadCrumbContainer>
@@ -529,7 +505,7 @@ const CollectionsPage = ({
 					</HeadingSection>
 				</Conditional>
 
-				<Conditional if={isRevampedHeader}>
+				<Conditional if={isPoiCollection}>
 					<div className={styles.floatingActionButtonContainer}>
 						<Button
 							as='button'
@@ -596,7 +572,7 @@ const CollectionsPage = ({
 					<SectionContainer
 						className={'product-cards'}
 						ref={experiencesSectionRef}
-						$isRevampedHeader={isRevampedHeader}
+						$isPoiCollection={isPoiCollection}
 					>
 						{filteredProductIdList.map((productId, index) => (
 							<FullWidthProductCard
@@ -879,7 +855,7 @@ const CollectionsPage = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={isRevampedHeader}>
+				<Conditional if={isPoiCollection}>
 					<LazyComponent>
 						<BreadCrumbContainer>
 							<BreadCrumb

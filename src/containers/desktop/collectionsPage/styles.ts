@@ -202,7 +202,7 @@ export const BreadCrumbContainer = styled.div`
 
 export const SectionContainer = styled.div<{
 	$marginTop: number;
-	$isRevampedHeader?: boolean;
+	$isPoiCollection?: boolean;
 }>`
 	max-width: 75rem;
 	min-width: 62.5rem;
@@ -225,8 +225,8 @@ export const SectionContainer = styled.div<{
 	}
 
 	&.product-cards {
-		margin: ${({ $isRevampedHeader }) =>
-			$isRevampedHeader ? '2.25rem auto 0 auto' : '6rem auto 0 auto'};
+		margin: ${({ $isPoiCollection }) =>
+			$isPoiCollection ? '2.25rem auto 0 auto' : '6rem auto 0 auto'};
 		gap: 2.875rem;
 	}
 

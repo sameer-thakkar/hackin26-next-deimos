@@ -15,7 +15,6 @@ import {
 	MobileBlogsContainer,
 	SectionHeading as BlogsSectionHeading,
 } from 'Components/common/blogsSection/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -46,7 +45,6 @@ import { Chevron } from 'Assets/commonSvgs';
 import { StarSvg } from 'Assets/svg/feedPage';
 import HOGuestBusStop from 'Assets/svg/HOGuestBusStop';
 
-import useABTesting from 'Hooks/useABTesting';
 import useAvailabilityFilter from 'Hooks/useAvailabilityFilter';
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
@@ -63,9 +61,7 @@ import {
 	isValidTTDParams,
 	mapDispatchToProps,
 	mapStateToProps,
-	shouldResolveCollectionHeaderExperiment,
 	shouldShowCollectionRating,
-	showRevampedCollectionHeaderVariant,
 } from 'Utils/collectionsUtils';
 import {
 	createSanitisedIdentifer,
@@ -81,7 +77,7 @@ import {
 	isBot,
 } from 'Utils/stateUtils';
 
-import { type Videos } from 'ReduxTypes/collection';
+import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
@@ -91,7 +87,6 @@ import {
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -597,20 +592,7 @@ const CollectionsPage = ({
 	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
 		content?.data ?? {};
 
-	const shouldResolveHeaderVariant = shouldResolveCollectionHeaderExperiment({
-		isUser,
-		collectionType,
-	});
-	const headerVariant = useABTesting({
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.REVAMPED_COLLECTION_HEADER,
-		shouldResolveVariant: shouldResolveHeaderVariant,
-	});
-
-	const isRevampedHeader = showRevampedCollectionHeaderVariant({
-		isUser,
-		collectionType,
-		headerVariant,
-	});
+	const isPoiCollection = collectionType === ECollectionType.POI;
 
 	const {
 		quickInfo,
@@ -899,16 +881,11 @@ const CollectionsPage = ({
 		showFloatingActionButton,
 	});
 
-	const showBrandLoader =
-		shouldResolveHeaderVariant && headerVariant === null;
-
-	if (showBrandLoader) return <BrandLoader isLoading />;
-
 	return (
 		<CollectionWrapper>
 			<HelmetUtilities {...helmetFunctions} />
 
-			<Conditional if={isRevampedHeader}>
+			<Conditional if={isPoiCollection}>
 				<div className={styles.floatingActionButtonContainer}>
 					<Button
 						as='button'
@@ -961,7 +938,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</Conditional>
 
-			<Conditional if={!isRevampedHeader}>
+			<Conditional if={!isPoiCollection}>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={linkTexts}
@@ -1435,7 +1412,7 @@ const CollectionsPage = ({
 				</LazyComponent>
 			</Conditional>
 
-			<Conditional if={isRevampedHeader}>
+			<Conditional if={isPoiCollection}>
 				<LazyComponent>
 					<BreadCrumb
 						linkTexts={linkTexts}
