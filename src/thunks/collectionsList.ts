@@ -64,10 +64,10 @@ type TFetchCollectionsByCityCode = {
 	limit: string;
 	offset: string;
 	cityCode: string;
-	sortType: string;
+	sortType?: string;
 };
 export const fetchCollectionsByCityCode =
-	({ limit, offset, cityCode, sortType }: TFetchCollectionsByCityCode) =>
+	({ limit, offset, cityCode, sortType = '' }: TFetchCollectionsByCityCode) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const currencyCode = getCurrentCurrency(state);

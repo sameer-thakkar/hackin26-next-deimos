@@ -99,6 +99,8 @@ const VerticalCollectionCard = ({
 
 	const styles = verticalCardStyles();
 
+	const bookingsLabel = strings.TOFU.BOOKINGS_LAST_MONTH;
+
 	return (
 		<div
 			id={`vertical-collection-card-${index}`}
@@ -193,7 +195,7 @@ const VerticalCollectionCard = ({
 							<Text as='label' className={styles.bookingsLabel}>
 								{lastMonthBookingCount?.visibleBookingsCount ??
 									'10K'}
-								+ bookings last month
+								+ {bookingsLabel}
 							</Text>
 						</div>
 

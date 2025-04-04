@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import GradientBackgroundLayer from 'Components/common/bgGradientLayer';
 
 import { trackEvent } from 'Utils/analytics';
-import { getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -21,7 +21,12 @@ const ItinerariesBlogCard = ({
 	...rest
 }: TProps) => {
 	const styles = itinerariesBlogCardStyles();
-	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+
+	const { currentCityCode, currentLang } = useSelector(state => ({
+		currentCityCode: getCurrentCityCode(state),
+		currentLang: getCurrentLanguageCode(state),
+	}));
+
 	const trackClickEvent = () => {
 		trackEvent({
 			eventName: 'Itinerary Card Clicked',
@@ -31,6 +36,14 @@ const ItinerariesBlogCard = ({
 			...(index && { Ranking: index + 1 }),
 		});
 	};
+
+	const dayPlanText =
+		currentLang === 'en'
+			? strings.DAY_PLAN
+			: daysCount === 1
+			? strings.DAY
+			: strings.DAYS;
+
 	return (
 		<a
 			href={url}
@@ -41,7 +54,7 @@ const ItinerariesBlogCard = ({
 		>
 			<div className={styles.cardTitle} style={{ color: fontColor }}>
 				<div className={styles.cardTitleDaysCount}>0{daysCount}</div>
-				{strings.DAY_PLAN}
+				{dayPlanText}
 			</div>
 			<GradientBackgroundLayer {...rest} />
 

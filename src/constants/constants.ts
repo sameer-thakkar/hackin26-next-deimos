@@ -2793,14 +2793,12 @@ export const COLLECTION_CARD_RANK_FONTS = [
 	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/10.svg',
 ];
 
-export const CITY_COLLECTION_SORT_TYPES = {
-	POPULAR: 'POPULAR',
-};
-
-export const TOFU_M4_CITY_PAGE_EXP_CITY_CODES = ['DUBAI', 'SINGAPORE'];
 export const TOFU_REVIEWS_SECTION_INDEX = 8;
-
-export const TOFU_CITY_PAGE_EXP_LANG_CODES = ['en'];
+export const TOFU_M4_VALID_CITY_LANGUAGE_MAP: { [key: string]: string[] } = {
+	en: ['DUBAI', 'SINGAPORE', 'PARIS', 'ROME'],
+	fr: ['PARIS'],
+	it: ['ROME'],
+};
 
 export type TNewExperienceCardWidget = {
 	title: string;
@@ -3074,7 +3072,8 @@ export const getExperienceCardsData = (collectionId: string) => {
 };
 
 type CityCollectionData = {
-	displayName: string;
+	displayNamePath: string[];
+	displayNameValuePath?: string[];
 	collectionId: string;
 	cityCode: string;
 	rank: string;
@@ -3151,6 +3150,8 @@ export const TOFU_CITY_BOOKINGS_LAST_MONTH: Map<
 export const TOFU_VERTICAL_COLLECTION_LAYOUT_CITIES: string[] = [
 	'DUBAI',
 	'SINGAPORE',
+	'ROME',
+	'PARIS',
 ];
 
 export const DUBAI_FOOD_TOURS_COLLECTION = {
@@ -3170,7 +3171,8 @@ export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
 		'DUBAI',
 		[
 			{
-				displayName: 'Bucket list experiences',
+				//TODO: displayNamePath should be BE driven, will work in usecases specific to this task, might fail in others
+				displayNamePath: ['BUCKET_LIST_EXPERIENCES'],
 				collectionId: '5835',
 				cityCode: 'DUBAI',
 				rank: '',
@@ -3181,13 +3183,14 @@ export const TOFU_CITY_PAGE_COLLECTIONS_DATA: Map<
 		'ROME',
 		[
 			{
-				displayName: 'Best-kept secrets, shhh...',
+				displayNamePath: ['BEST_KEPT_SECRETS'],
 				collectionId: '5857',
 				cityCode: 'ROME',
 				rank: '',
 			},
 			{
-				displayName: 'Day trips from Rome',
+				displayNamePath: ['DAY_TRIPS', 'FROM_DESTINATION'],
+				displayNameValuePath: ['SEARCHBAR_TEXTS', 'ROME'],
 				collectionId: '5858',
 				cityCode: 'ROME',
 				rank: '',

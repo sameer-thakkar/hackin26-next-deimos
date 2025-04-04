@@ -38,14 +38,16 @@ const TopAttractionSectionV2 = ({
 	const isVerticalCollectionsLayout =
 		TOFU_VERTICAL_COLLECTION_LAYOUT_CITIES.includes(uppercasedCityCode);
 	const sectionHeading = strings.TOP_10_TRENDING_THINGS_TO_DO;
+
 	const filteredCollections = collectionsArray
-		?.filter((collection: any) => !!collection.subtext)
+		?.filter((collection: any) => !!collection?.subtext)
 		?.slice(0, 10)
 		.map(collection => ({
 			...collection,
 			subtext:
-				CE_SUBTEXTS[uppercasedCityCode]?.[collection.id]?.subtext ||
-				collection.subtext,
+				CE_SUBTEXTS[uppercasedCityCode]?.[collection.id]?.subtexts[
+					lang
+				] || collection.subtext,
 		}));
 	const styles = topAttrCarouselContainerStyles();
 	const allPlacesToVisitURL = getAllPlacesToVisitURL({

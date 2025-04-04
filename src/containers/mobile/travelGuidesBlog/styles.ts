@@ -76,6 +76,7 @@ export const blogItem = sva({
 		image: {
 			position: 'relative',
 			width: '100%',
+			height: '100%',
 
 			'&::after': {
 				content: '""',

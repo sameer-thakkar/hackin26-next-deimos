@@ -26,8 +26,19 @@ export const IT = {
 
 	CITY_PAGE_TOP_EXP: 'Le esperienze migliori',
 	CITY_PAGE_TOP_ATTR: 'Le attrazioni migliori',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Le 10 migliori cose da fare',
+	MOST_LOVED_ITINERARIES: 'Gli itinerari amati dai nostri ospiti',
+	DEAL_OR_NO_DEAL: 'Offerte da non farsi scappare',
+	TOP_OFFERS: 'Migliori offerte',
+	GUARANTEED_SAVINGS: 'Risparmi garantiti',
+	SAVE_AT_LEAST_10: 'Almeno 10% di sconto',
+	DO_MORE_SAVE_MORE: 'Più cose fai, più risparmi',
+	BEST_KEPT_SECRETS: 'I segreti meglio custoditi',
+	EAT_LIKE_NO_ONE_WATCHING: 'Le migliori esperienze gastronomiche',
+	TIPS_TRICKS_AND_MORE: 'Trucchi, suggerimenti e altro',
 	ONE_EXP_TO_EXPLORE: '{0} esperienza da scoprire',
 	TOTAL_EXPS_TO_EXPLORE: '{0} esperienze da scoprire',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} modi per innamorarrsi di {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Visti di recente',
 	CONTINUE_BOOKING: 'Continua a prenotare',
 
@@ -2551,6 +2562,9 @@ export const IT = {
 	GUEST_GUIDELINES: 'Linee guida per gli ospiti',
 	NEAREST_TRAM_STATION: 'Fermata del tram più vicina',
 
+	DAY: 'Giorno',
+	DAYS: 'Giorni',
+
 	EXPERIENCE_ITINERARY: {
 		LABEL: {
 			ADMISSION_TICKET_INCLUDED: 'Biglietti inclusi',
@@ -2765,6 +2779,7 @@ export const IT = {
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Scopri più destinazioni a partire da {0}',
+		FROM_DESTINATION: 'Viaggi giornalieri da {0}',
 	},
 
 	MANAGE_BOOKING_TITLE: 'Headout: Pagina di gestione prenotazioni',
@@ -2775,6 +2790,15 @@ export const IT = {
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Scopri eleganti stradine, assapora un macaron e guarda la Torre Eiffel illuminata.',
+		DUBAI: 'Sali sul Burj Khalifa, avventurati nel deserto, visita i souk e rilassati su spiagge eleganti.',
+		ROME: 'Esplora il Colosseo e il Foro Romano, poi concediti un gelato nella cornice di Piazza di Spagna.',
+		SINGAPORE:
+			'Passeggia per Marina Bay, fai un tour dello street food nei mercatini ed entra in giardini futuristici.',
+		BARCELONA:
+			'Passeggia sulla Rambla, lasciati incantare dalla Sagrada Familia e mangia tapas nel Barrio Gotico.',
+	},
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 
 	// POI Additional Info Banner
@@ -2906,6 +2930,13 @@ export const IT = {
 			'Blocca il tuo posto, non paghi nulla oggi e cancelli gratis in qualsiasi momento prima dell’inizio dell’esperienza.',
 		BEFORE_THE_EXPERIENCE:
 			'In qualsiasi momento prima dell’inizio dell’esperienza.',
+	},
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'prenotazioni in un mese',
+		SEE_MORE: 'Vedi altri {0}',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Scopri il meglio',
 	},
 	TERMS_OF_USE_CONTENT: {
 		title: 'Headout - Termini di Servizio',
@@ -3574,6 +3605,6 @@ export const IT = {
 			},
 		],
 	},
-
+  
 	LAST_UPDATED: 'Ultimo aggiornamento',
 };

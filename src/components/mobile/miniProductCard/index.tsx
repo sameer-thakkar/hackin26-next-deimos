@@ -13,12 +13,12 @@ import { StarSvg } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCityParamForProductUrl,
 	getProductCardClickUrlV2,
 } from 'Utils/productUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
+import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
 	ANALYTICS_EVENTS,
@@ -57,6 +57,7 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 	const { altText } = metadata ?? {};
 	const showRatings = ratings.count > 0;
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
+	const currentLang = useSelector(state => getCurrentLanguageCode(state));
 
 	const paramCity = getCityParamForProductUrl({
 		currentCityCode,
@@ -142,7 +143,8 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 								className={'review-count'}
 								aria-hidden='true'
 							>
-								({truncateNumber(ratings.count)})
+								({getLocalizedCount(ratings.count, currentLang)}
+								)
 							</Reviews>
 
 							<span className='sr-only'>

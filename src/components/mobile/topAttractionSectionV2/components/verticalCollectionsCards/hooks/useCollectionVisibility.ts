@@ -26,9 +26,10 @@ export const useCollectionVisibility = (
 	);
 
 	const isSeeAllLabelVisible = visibleCollectionsCnt === totalCollections;
+	const remainingCollections = totalCollections - visibleCollectionsCnt;
 	const ctaLabel = isSeeAllLabelVisible
 		? strings.CMN_SEE_ALL
-		: `See ${totalCollections - visibleCollectionsCnt} more`;
+		: strings.formatString(strings.TOFU.SEE_MORE, remainingCollections);
 
 	const handleShowMoreClick = () => {
 		trackEvent({

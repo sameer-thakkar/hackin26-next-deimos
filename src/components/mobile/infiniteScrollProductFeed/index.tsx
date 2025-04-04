@@ -119,7 +119,7 @@ const InfiniteScrollProductFeed = ({
 						variant={'secondary'}
 						size='medium'
 						btnType='black'
-						primaryText={'See more'}
+						primaryText={strings.SEE_MORE}
 						onClick={onSeeMoreClick}
 					/>
 				</div>

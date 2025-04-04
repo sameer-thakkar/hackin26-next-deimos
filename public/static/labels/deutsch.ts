@@ -2471,6 +2471,10 @@ export const DE = {
 	GUEST_GUIDELINES: 'Gästerichtlinien',
 	NEAREST_TRAM_STATION: 'Straßenbahnhaltestelle in der Nähe',
 
+	DAY_PLAN: 'Tagesplan',
+	DAY: 'Tagesplan',
+	DAYS: 'Tagesplan',
+
 	HOHO: {
 		STOPS_AND_ATTRACTIONS: 'Haltestellen und Attraktionen',
 		HOP_ON_OFF_AT: 'Steigen Sie an diesen {0} Stationen ein/aus',
@@ -2648,6 +2652,7 @@ export const DE = {
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Weitere Reiseziele ab {0}',
+		FROM_DESTINATION: 'Tagestrips von {0}',
 	},
 
 	MANAGE_BOOKING_TITLE: 'Headout: meine Buchungen',
@@ -2658,6 +2663,15 @@ export const DE = {
 	},
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Mit dem funkelnden Eiffelturm im Rücken genießen Sie köstliche Macarons am Ufer der Seine.',
+		DUBAI: 'Neben den Höhen des Burj Khalifa erleben Sie endlos weite goldene Wüsten und belebte Suqs.',
+		ROME: 'Mit einem Gelato schlendern Sie von der Spanischen Treppe vorbei am Trevi-Brunnen zum Kolosseum.',
+		SINGAPORE:
+			'Von der Marina Bay spazieren Sie an futuristischen Gärten vorbei zu den Hawker Centern.',
+		BARCELONA:
+			'Von Las Ramblas bis zur Sagrada Familia – genießen Sie Kultur, Modernisme und leckere Tapas.',
+	},
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
 
 	// POI Additional Info Banner

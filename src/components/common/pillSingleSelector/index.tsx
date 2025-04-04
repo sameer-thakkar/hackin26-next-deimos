@@ -2,8 +2,6 @@ import { Filters, Icon } from '@headout/eevee';
 import CrossSvg from '@headout/onix/web/ui/cross/Cross';
 import { getEntityIcon } from '@headout/onix/web/utils/index';
 
-import Conditional from 'Components/common/conditional';
-
 import type { TProps } from './types';
 
 const PillSingleSelector = ({
@@ -27,7 +25,7 @@ const PillSingleSelector = ({
 			size='small'
 			onClick={isSelected ? onDeselect : onSelect}
 			leadingIcon={
-				<Conditional if={icon?.url}>
+				icon?.url ? (
 					<Icon
 						svg={categoryIcon}
 						name={id}
@@ -35,7 +33,7 @@ const PillSingleSelector = ({
 						width={16}
 						height={16}
 					/>
-				</Conditional>
+				) : null
 			}
 			trailingIcon={
 				!!isSelected && (

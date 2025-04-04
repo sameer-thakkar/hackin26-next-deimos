@@ -912,5 +912,6 @@ export const sortPersonaTags = (personaTags: TPersonaTag[]) => {
 };
 
 export const getCollectionListSortKey = (sortType: string) => {
+	if (!sortType) return '';
 	return `sort-type=${sortType}`;
 };

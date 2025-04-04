@@ -64,7 +64,6 @@ import {
 	getCityImage,
 	getGlobalPageUrlAsPath,
 	getSectionTabInfos,
-	shouldResolveTofuExperiment,
 	shouldResolveTofuM4Experiment,
 	showRevampedCityPageVariant,
 } from 'Utils/cityUtils';
@@ -447,7 +446,7 @@ const CitiesPageElements = ({
 
 	if (!citiesMap) return null;
 	if (
-		shouldResolveTofuExperiment({
+		shouldResolveTofuM4Experiment({
 			isUser,
 			pageType,
 			cityCode,
@@ -586,21 +585,44 @@ const CitiesPageElements = ({
 					</Conditional>
 					<ExperiencesSection
 						cityCode={cityCode}
-						sectionHeading={CITY_PAGE.DO_MORE_SAVE_MORE}
+						sectionHeading={strings.DO_MORE_SAVE_MORE}
 						sortType={SORT_TYPE.POPULARITY}
 						filterType={CITY_FILTER_TYPE.COMBOS}
 					/>
 					{customWidgets?.map(
-						({ cityCode, collectionId, displayName }) => (
-							<ExperiencesSection
-								key={collectionId}
-								cityCode={cityCode}
-								sectionHeading={displayName}
-								sortType={SORT_TYPE.POPULARITY}
-								filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
-								collectionId={collectionId}
-							/>
-						),
+						({
+							cityCode,
+							collectionId,
+							displayNamePath,
+							displayNameValuePath,
+						}) => {
+							let sectionHeading = displayNamePath.reduce(
+								(acc, key) => acc[key],
+								strings,
+							);
+
+							if (displayNameValuePath) {
+								//TODO: displayNamePath should be BE driven, will work in usecases specific to this task, might fail in others
+								sectionHeading = strings.formatString(
+									sectionHeading,
+									displayNameValuePath.reduce(
+										(acc, key) => acc[key],
+										strings,
+									),
+								);
+							}
+
+							return (
+								<ExperiencesSection
+									key={collectionId}
+									cityCode={cityCode}
+									sectionHeading={sectionHeading}
+									sortType={SORT_TYPE.POPULARITY}
+									filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
+									collectionId={collectionId}
+								/>
+							);
+						},
 					)}
 				</Conditional>
 				<Conditional if={!showRevampedCityPage}>

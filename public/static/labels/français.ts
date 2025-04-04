@@ -24,11 +24,21 @@ export const FR = {
 		description: 'Des activités triées sur le volet pour vous',
 	},
 	CTP_CFP_THIS_WEEK_ONLY: 'Uniquement cette semaine',
-
 	CITY_PAGE_TOP_EXP: 'Meilleures expériences',
 	CITY_PAGE_TOP_ATTR: 'Meilleures attractions',
+	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 des activités à faire',
+	MOST_LOVED_ITINERARIES: 'Itinéraires préférés de nos visiteurs',
+	DEAL_OR_NO_DEAL: 'Offres à ne pas manquer',
+	TOP_OFFERS: 'Meilleures offres',
+	GUARANTEED_SAVINGS: 'Prix réduits',
+	SAVE_AT_LEAST_10: 'Min. 10 % de réduction',
+	DO_MORE_SAVE_MORE: 'Découvrez plus en dépensant moins',
+	BEST_KEPT_SECRETS: 'Expériences insolites',
+	EAT_LIKE_NO_ONE_WATCHING: 'Expériences pour se régaler',
+	TIPS_TRICKS_AND_MORE: 'Conseils, astuces et autres',
 	ONE_EXP_TO_EXPLORE: '{0} expérience à explorer',
 	TOTAL_EXPS_TO_EXPLORE: '{0} expériences à explorer',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} façons de craquer pour {1}',
 	CTP_CFP_RECENTLY_CHECKED: 'Vous avez récemment consulté',
 	CONTINUE_BOOKING: 'Poursuivre ma réservation',
 	CTP_CFP_HEADOUT_PICKS: {
@@ -2583,6 +2593,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	GUEST_GUIDELINES: 'Directives pour les visiteurs',
 	NEAREST_TRAM_STATION: 'Arrêt de tram plus proche',
 
+	DAY: 'Jour',
+	DAYS: 'Jours',
+
 	HOHO: {
 		STOPS_AND_ATTRACTIONS: 'Arrêts et attractions à proximité',
 		HOP_ON_OFF_AT: "Montez et descendez à l'un de ces {0} arrêts.",
@@ -2806,6 +2819,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		NEAR_BY_DESTINATIONS_TITLE:
 			"Découvrir d'autres destinations depuis {0}",
+		FROM_DESTINATION: 'Excursions depuis {0}',
 	},
 
 	MANAGE_BOOKING_TITLE: 'Headout : mes réservations',
@@ -2816,6 +2830,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Flânez dans les rues, dégustez des macarons le long de la Seine et admirez la tour Eiffel.',
+		DUBAI: 'Gravissez le Burj Khalifa, arpentez les déserts et les souks et prélassez-vous à Jumeirah.',
+		ROME: "Avec une glace, flânez de la place d'Espagne au Colisée en passant par la fontaine de Trevi.",
+		SINGAPORE:
+			'Promenez-vous dans Marina Bay, savourez la cuisine de rue et admirez les jardins futuristes.',
+		BARCELONA:
+			'Flânez sur Las Ramblas, admirez la Sagrada Familia, mangez des tapas et profitez du soleil.',
+	},
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
 
 	// POI Additional Info Banner
@@ -2950,7 +2973,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Réservez votre place, ne payez rien aujourd’hui et annulez gratuitement à tout moment avant le début de l’expérience.',
 		BEFORE_THE_EXPERIENCE: 'À tout moment avant le début de l’expérience.',
 	},
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'réservations en un mois',
+		SEE_MORE: 'Voir {0} autres',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Découvrez les meilleures expériences',
+	},
 	TERMS_OF_USE_CONTENT: {
 		title: "Headout: Conditions d'Utilisation",
 		introduction:

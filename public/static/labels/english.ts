@@ -2278,6 +2278,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Explore more destinations from {0}',
+		FROM_DESTINATION: 'Day trips from {0}',
 	},
 
 	MANAGE_BOOKING_TITLE: 'Headout: Manage Booking Page',
@@ -2318,6 +2319,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	GUARANTEED_SAVINGS: 'Guaranteed savings',
 	TOP_OFFERS_TODAY: 'Top offers today',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
+	DO_MORE_SAVE_MORE: 'Do more, save more',
+	BEST_KEPT_SECRETS: 'Best-kept secrets, shhh...',
+	BUCKET_LIST_EXPERIENCES: 'Bucket list experiences',
+	EAT_LIKE_NO_ONE_WATCHING: "Eat like no one's watching",
 	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
 	TIPS_TRICKS_AND_MORE: 'Tips, tricks, and more',
 	BEST_SEATS: 'The best adjacent seats in this section',
@@ -3152,5 +3157,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			DOWNLOAD_APP: 'Download the Headout app',
 			NOT_NOW: 'Not now',
 		},
+	},
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Bookings last month',
+		SEE_MORE: 'See {0} more',
 	},
 };

@@ -2589,6 +2589,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	GUEST_GUIDELINES: 'Orientações aos visitantes',
 	NEAREST_TRAM_STATION: 'Ponto de bonde mais próximo',
 
+	DAY: 'Dia',
+	DAYS: 'Dias',
+
 	HOHO: {
 		EVERY_X_MINS: 'A cada {0}',
 		VIEW_LOCATION: 'Ver localização',
@@ -2763,6 +2766,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Descubra mais destinos saindo de {0}',
+		FROM_DESTINATION: 'Excursões saindo de {0}',
 	},
 
 	MANAGE_BOOKING_TITLE: 'Headout: minhas reservas',
@@ -2773,6 +2777,15 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	USER_CURRENCY_PAYABLE: 'Você pagará {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Caminhe por ruas charmosas, saboreie macarons à beira do Sena e maravilhe-se com a Torre Eiffel.',
+		DUBAI: 'Suba nas alturas do Burj Khalifa, atravesse desertos, compre nos souks e relaxe nas praias.',
+		ROME: 'Jogue uma moeda na Fonte de Trevi, explore o Coliseu e delicie-se com um gelato.',
+		SINGAPORE:
+			'Passeie pela Marina Bay, saboreie a comida dos hawker centers e visite os jardins futuristas.',
+		BARCELONA:
+			'Passeie pelas Ramblas, maravilhe-se com a Sagrada Família e experimente deliciosas tapas.',
+	},
 	BEST_SEATS: 'Os melhores assentos vizinhos neste setor',
 
 	// POI Additional Info Banner

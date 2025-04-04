@@ -2190,6 +2190,15 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Wandel door charmante straatjes, proef macarons aan de Seine en bewonder de fonkelende Eiffeltoren.',
+		DUBAI: 'Beklim Burj Khalifa, scheur door woestijnen, shop in souks en relax op de stranden van Jumeirah.',
+		ROME: 'Verken de Trevifontein en het Colosseum of smul van een gelato bij de Spaanse Trappen.',
+		SINGAPORE:
+			'Dwaal door Marina Bay, geniet van streetfood in hawkercenters en bewonder futuristische tuinen.',
+		BARCELONA:
+			'Wandel langs Las Ramblas, bewonder de Sagrada Familia, eet tapas en geniet van de zon.',
+	},
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
 
 	// POI Additional Info Banner
