@@ -596,7 +596,10 @@ const CitiesPageElements = ({
 						sortType={SORT_TYPE.POPULARITY}
 						filterType={CITY_FILTER_TYPE.COMBOS}
 					/>
-					<WhatsAppWidget />
+					<Conditional if={cityCode === 'DUBAI'}>
+						<WhatsAppWidget />
+					</Conditional>
+
 					{customWidgets?.map(
 						({
 							cityCode,
