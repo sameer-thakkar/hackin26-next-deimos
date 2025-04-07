@@ -45,6 +45,7 @@ import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
 	initializeCoralogixRum,
+	sendCoralogixLog,
 	sendException,
 	setCoralogixClientContext,
 } from 'Utils/coralogix/log';
@@ -258,6 +259,25 @@ class AppElements extends App<Props> {
 
 		if (!isServerfromEnvUtils()) {
 			window.addEventListener('error', err => {
+				const isGTMScriptError =
+					err?.message?.includes('googletagmanager') ||
+					err?.error?.stack?.includes('googletagmanager');
+
+				const isExternalScriptError =
+					err?.filename &&
+					err?.filename !== '' &&
+					!err?.filename?.includes(host);
+
+				if (isGTMScriptError || isExternalScriptError) {
+					sendCoralogixLog({
+						title: 'External Script Error',
+						severity: LOG_LEVELS.VERBOSE as any,
+						metaData: err,
+						category: LOG_CATEGORIES.CLIENT_EXCEPTION,
+					});
+					return;
+				}
+
 				trackEvent({
 					event: 'Javascript Error',
 					Domain: host,
