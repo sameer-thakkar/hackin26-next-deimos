@@ -3,6 +3,10 @@ import { loadingDotsAnimation, scaleIn, scaleOut } from 'styles/animations';
 
 import { float } from 'Components/common/valentinesAnimation/styles';
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
+import {
+	slideDownKeyframe,
+	slideUpKeyframe,
+} from 'Components/mobile/whatsAppWidget/styles';
 
 export const globalStyles = defineGlobalStyles({
 	'*': {
@@ -1003,4 +1007,6 @@ export const keyframeTokens = defineKeyframes({
 	scaleOut,
 	loadingDotsAnimation,
 	float,
+	slideUpKeyframe,
+	slideDownKeyframe,
 });
