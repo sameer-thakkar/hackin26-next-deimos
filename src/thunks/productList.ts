@@ -521,8 +521,6 @@ export const fetchProductCardsByCollectionId =
 		limit,
 		offset = 0,
 		sortType = SORT_MODE_KEY.POPULARITY,
-		filterType = '',
-		subCategories = [],
 		pageNumber,
 	}: TCityProductListThunkParam) =>
 	(dispatch: any, getState: any) => {
@@ -539,12 +537,9 @@ export const fetchProductCardsByCollectionId =
 			language: lang,
 			offset,
 			limit,
-			subcategories: subCategories?.join(',') || '',
 			'sort-type': sortType,
-			...(filterType && { filterType }),
 		})!}${currencyParam}`;
-		if (filterType) subCategories?.push(filterType);
-		const params = getProductFeedSortKey(sortType, subCategories);
+		const params = getProductFeedSortKey(sortType);
 
 		dispatch(
 			requestProductListByCollectionId({

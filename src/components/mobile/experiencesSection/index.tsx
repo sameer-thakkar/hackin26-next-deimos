@@ -80,7 +80,6 @@ const ExperiencesSection = ({
 						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
 						cityCode: cityCode,
 						sortType: sortType,
-						filterType: filterType,
 				  })
 				: fetchProductCardsByCityCode({
 						limit: TOP_EXPERIENCES_COUNT,
