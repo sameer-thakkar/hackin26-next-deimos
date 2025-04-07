@@ -25,8 +25,6 @@ export const fetchCurrencies =
 		skipLocationBased?: boolean;
 	} = {}) =>
 	(dispatch: any, getState: any) => {
-		const isWhitelabelMicrobrand = false;
-
 		dispatch(requestCurrencies());
 		const fetchCurrencyMap = () => {
 			const url = `${getApiCDNBaseUrlV2({
@@ -69,10 +67,12 @@ export const fetchCurrencies =
 		};
 
 		const fetchPromisesArr = [fetchCurrencyMap];
-		const shouldFetchLocationCurrency =
-			isWhitelabelMicrobrand || (!currencyFromUrl && !cookieCurrency);
-
-		if (!skipLocationBased && shouldFetchLocationCurrency && countryCode) {
+		if (
+			!skipLocationBased &&
+			!currencyFromUrl &&
+			!cookieCurrency &&
+			countryCode
+		) {
 			fetchPromisesArr.push(fetchUserLocationCurrency);
 		}
 

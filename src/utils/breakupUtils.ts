@@ -428,3 +428,9 @@ export const getModifiedBreakupObject = (breakup: BreakupResponse) => {
 			}, {});
 	return { ...breakup };
 };
+
+export const getUserBillablePrice = (breakup: any) =>
+	breakup?.userBillablePrice?.value;
+
+export const getUserBillableCurrency = (breakup: any) =>
+	breakup?.userBillablePrice?.currency;

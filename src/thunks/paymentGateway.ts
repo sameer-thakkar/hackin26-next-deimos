@@ -10,7 +10,8 @@ import {
 	getApplePaySupportType,
 	getGooglePaySupportType,
 } from 'Utils/paymentUtils';
-import { getUser } from 'Utils/stateUtils';
+import { getClientCurrency } from 'Utils/pricingUtils';
+import { getPricing, getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 
 import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
@@ -46,6 +47,7 @@ export const fetchPaymentGateway =
 	}) =>
 	async (dispatch: (...args: any[]) => void, getState: any) => {
 		const state: mappedStateTypes = getState();
+		const pricing = getPricing(state, ids[0]);
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
 		const langParam = getApiLanguageParameter(lang);
 		const applePaySupport = await getApplePaySupportType(state);
@@ -56,6 +58,7 @@ export const fetchPaymentGateway =
 		const query = {
 			tourGroupId: ids,
 			tourCity,
+			...(pricing && { clientCurrency: getClientCurrency(pricing) }),
 			...(userCountryCode && { userCountry: userCountryCode }),
 			...(applePaySupport && { applePaySupport }),
 			...(googlePaySupport && { googlePaySupport }),

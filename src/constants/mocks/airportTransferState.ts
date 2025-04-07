@@ -1,3 +1,5 @@
+import { getCurrencies } from './booking';
+
 export const airportTransferState = {
 	bookings: {
 		'25033': {
@@ -322,6 +324,10 @@ export const airportTransferState = {
 					precision: 0,
 					currency: 'JPY',
 				},
+				value: 11899,
+			},
+			userBillablePrice: {
+				currency: 'JPY',
 				value: 11899,
 			},
 			usingCoupon: false,
@@ -3188,4 +3194,5 @@ export const airportTransferState = {
 		},
 		productPageExperimentVariant: null,
 	},
+	currencies: getCurrencies(),
 };

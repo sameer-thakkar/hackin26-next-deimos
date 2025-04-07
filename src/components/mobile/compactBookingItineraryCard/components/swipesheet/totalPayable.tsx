@@ -6,20 +6,13 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
-import { BillableAmount } from 'Components/desktop/bookingItineraryCard/components/billableAmount';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import { Info } from 'Assets/svg/checkout/Info';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import {
-	getCurrenciesMap,
-	getSandboxID,
-	getSelectedTourId,
-} from 'Utils/stateUtils';
+import { getSelectedTourId } from 'Utils/stateUtils';
 
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -78,90 +71,52 @@ const RnplContainer = styled.div`
 export const BillableCurrencyBanner = ({
 	id,
 	isCrossSell = false,
-	shouldTrackHomeCurrencyExperiment,
 }: {
 	id: string;
 	isCrossSell?: boolean;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 }) => {
-	const { billableCurrency, currency, billablePriceAsString } =
-		useBreakupContext({ id });
+	const {
+		billableCurrency,
+		currency,
+		billablePriceAsString,
+		userBillableCurrencyCode,
+		userBillablePriceAsString,
+		userBillableCurrency,
+	} = useBreakupContext({ id });
 
-	const { hsid, currencyMap, userCurrencyCode } = useSelector(
-		(state: any) => ({
-			hsid: getSandboxID(state),
-			currencyMap: getCurrenciesMap(state),
-			userCurrencyCode: state?.currencies?.locationCurrencyCode,
-		}),
-	);
+	const showUserBillableCurrency =
+		currency?.code !== userBillableCurrencyCode;
 
-	const shouldShowHomeCurrencyExperiment =
-		shouldTrackHomeCurrencyExperiment &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.HOME_CURRENCY_EXPERIMENT,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT;
-	const userCurrency = currencyMap?.[userCurrencyCode];
+	let message = null;
 
-	const getMessage = (message: string | null) => (
-		<Conversion $isCrossSell={isCrossSell}>
-			<CoversionLayout>
-				<Info />
-				<TextG3
-					$allowOverflow
-					data-qa-marker='ot-currency-charged-banner'
-				>
-					{message}
-				</TextG3>
-			</CoversionLayout>
-		</Conversion>
-	);
+	if (showUserBillableCurrency && userBillableCurrency) {
+		message = strings.formatString(
+			strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+			`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
+			userBillablePriceAsString,
+		);
+	} else if (billableCurrency?.code !== currency?.code && billableCurrency) {
+		message = strings.formatString(
+			strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+			`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
+			billablePriceAsString,
+		);
+	}
 
 	return (
-		<>
-			<Conditional
-				if={
-					!shouldShowHomeCurrencyExperiment &&
-					billableCurrency?.code !== currency?.code
-				}
-			>
-				{getMessage(
-					billableCurrency
-						? strings.formatString(
-								strings.MWEB_CHECKOUT_PAGE
-									.BILLABLE_CURRENCY_WARNING,
-								`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
-								billablePriceAsString,
-						  )
-						: null,
-				)}
-			</Conditional>
-			<Conditional
-				if={
-					shouldShowHomeCurrencyExperiment &&
-					currency?.code !== userCurrencyCode
-				}
-			>
-				<BillableAmount
-					userCurrency={userCurrencyCode}
-					id={id}
-					shouldTrack={false}
-				>
-					{price => (
-						<>
-							{getMessage(
-								strings.formatString(
-									strings.CP_BILLABLE.DESCRIPTION,
-									<b>{`${userCurrency?.currencyName} (${userCurrencyCode})`}</b>,
-									<b>{price}</b>,
-								),
-							)}
-						</>
-					)}
-				</BillableAmount>
-			</Conditional>
-		</>
+		<Conditional if={message}>
+			<Conversion $isCrossSell={isCrossSell}>
+				<CoversionLayout>
+					<Info />
+					<TextG3
+						$allowOverflow
+						data-qa-marker='ot-currency-charged-banner'
+					>
+						{message}
+					</TextG3>
+				</CoversionLayout>
+			</Conversion>
+		</Conditional>
 	);
 };
 
@@ -175,7 +130,6 @@ export const TotalPayable = ({
 	isBillableCurrencyBannerVisible = true,
 	tourPriceAsString,
 	isAddOn = false,
-	shouldTrackHomeCurrencyExperiment,
 	isReserveNowPayLaterDisabled,
 	isReserveNowPayLaterSelected,
 }: {
@@ -188,7 +142,6 @@ export const TotalPayable = ({
 	onPriceDetailsCallback: () => void;
 	tourPriceAsString?: string;
 	isAddOn?: boolean;
-	shouldTrackHomeCurrencyExperiment?: boolean;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 }) => {
@@ -225,12 +178,7 @@ export const TotalPayable = ({
 					</RnplContainer>
 				</Conditional>
 				<Conditional if={isBillableCurrencyBannerVisible}>
-					<BillableCurrencyBanner
-						id={id}
-						shouldTrackHomeCurrencyExperiment={
-							shouldTrackHomeCurrencyExperiment
-						}
-					/>
+					<BillableCurrencyBanner id={id} />
 				</Conditional>
 			</Container>
 			<Conditional if={isOverflowing && !isInView}>
