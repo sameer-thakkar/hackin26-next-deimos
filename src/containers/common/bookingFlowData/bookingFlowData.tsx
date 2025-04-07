@@ -38,7 +38,11 @@ import { getPostRequest } from 'Utils/fetchUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
-import { confirmPayment, isPaymentGatewaySupported } from 'Utils/paymentUtils';
+import {
+	confirmPayment,
+	getGooglePayMerchantInfo,
+	isPaymentGatewaySupported,
+} from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getProductPageTitle,
@@ -53,6 +57,7 @@ import {
 	getCurrentCurrency,
 	getDomainConfig,
 	getHost,
+	getPaymentGatewayCredentials,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -146,9 +151,15 @@ type BookingFlowDataProps = {
 	children: React.ReactNode;
 	showHoHoExperimentV2?: boolean;
 	isNewSelectPage?: boolean;
+	paymentGatewayCredentials?: any;
+	host?: string;
 };
 
-type BookingFlowDataState = any;
+type BookingFlowDataState = {
+	hasDataLoaded: boolean;
+	initializedCheckoutLibrary: boolean;
+	hasMadeSecondPaymentGatewayCall: boolean;
+};
 
 class BookingFlowData extends Component<
 	BookingFlowDataProps,
@@ -157,6 +168,7 @@ class BookingFlowData extends Component<
 	state = {
 		hasDataLoaded: !!this.props.pricing && !!this.props.product,
 		initializedCheckoutLibrary: false,
+		hasMadeSecondPaymentGatewayCall: false,
 	};
 
 	componentDidMount() {
@@ -237,13 +249,22 @@ class BookingFlowData extends Component<
 			product,
 			pricing,
 			citiesMap,
-			supportedPaymentMethods, // @ts-expect-error TS(2339): Property 'requestUserGeoLocation' does not exist o... Remove this comment to see the full error message
+			supportedPaymentMethods,
+			// @ts-expect-error TS(2339): Property 'requestUserGeoLocation' does not exist o... Remove this comment to see the full error message
 			requestUserGeoLocation,
 			userGeoLocation,
+			paymentGatewayCredentials,
+			host,
 		} = this.props;
 
-		const { hasDataLoaded, initializedCheckoutLibrary } = this.state;
+		const {
+			hasDataLoaded,
+			initializedCheckoutLibrary,
+			hasMadeSecondPaymentGatewayCall,
+		} = this.state;
 		const { userCountryCode } = userGeoLocation;
+
+		// Call postProductFetch when data is initially loaded
 		if (prevProps.pricing !== pricing) {
 			if (pricing && product && !hasDataLoaded) {
 				this.setState(
@@ -258,9 +279,31 @@ class BookingFlowData extends Component<
 				);
 			}
 		}
+
+		// Solution for Google Pay ranking fix (https://headout.atlassian.net/browse/PAY-48)
+		// Make a second payment gateway call when all dependencies are available
+		// This ensures we include complete merchant info as suggested by Google Pay team
+		if (
+			!hasMadeSecondPaymentGatewayCall &&
+			supportedPaymentMethods &&
+			paymentGatewayCredentials &&
+			host &&
+			this.isGooglePayTestHost(host)
+		) {
+			this.setState(
+				{
+					hasMadeSecondPaymentGatewayCall: true,
+				},
+				async () => {
+					this.postProductFetch();
+				},
+			);
+		}
+
 		if (product && pricing && citiesMap) {
 			this.sendAnalyticsEvents(prevProps.booking);
 		}
+
 		if (
 			isPaymentGatewaySupported({
 				supportedPaymentMethods,
@@ -274,6 +317,21 @@ class BookingFlowData extends Component<
 			);
 		}
 	}
+
+	/**
+	 * This is a potential fix proposed by Google Pay team to solve the ranking issue (PAY-48).
+	 * To verify if the solution is working on prod or not, we are enabling these only for few MBs.
+	 * @see https://headout.atlassian.net/browse/PAY-48
+	 */
+	isGooglePayTestHost = (currentHost: string): boolean => {
+		const allowedHosts = [
+			'book.lakegenevatickets.com',
+			'book.tours-belfast.com',
+			'book.malta-tours.com',
+			'book.boston-ticket.com',
+		];
+		return allowedHosts.includes(currentHost);
+	};
 
 	sendAnalyticsEvents = (prevBooking: any) => {
 		const {
@@ -652,15 +710,30 @@ class BookingFlowData extends Component<
 			onFetchPaymentGateway,
 			userGeoLocation,
 			cookies,
+			supportedPaymentMethods,
+			paymentGatewayCredentials,
+			host,
 		} = this.props;
 		const { userCountryCode } = userGeoLocation;
+		const { hasMadeSecondPaymentGatewayCall } = this.state;
 
-		onFetchPaymentGateway?.({
+		// Get Google Pay merchant info if available
+		const merchantInfo = hasMadeSecondPaymentGatewayCall
+			? getGooglePayMerchantInfo({
+					supportedPaymentMethods,
+					paymentGatewayCredentials,
+					host,
+			  })
+			: null;
+
+		// Make a single call with all available information
+		await onFetchPaymentGateway?.({
 			ids: [id],
 			lang,
 			tourCity: getTourCityCode(product),
 			userCountryCode,
 			cookies,
+			...(merchantInfo && { merchantInfo }),
 		});
 	};
 
@@ -933,6 +1006,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
 	const supportedPaymentMethods = getSupportedPaymentMethods(state);
+	const paymentGatewayCredentials = getPaymentGatewayCredentials(state);
 	const currentCityCode = state?.city?.currentCityCode;
 	const citiesMap = getCitiesMap(state);
 	const userGeoLocation = getUserGeoLocation(state);
@@ -976,6 +1050,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		hsid,
 		getInventoryData,
 		host,
+		paymentGatewayCredentials,
 	};
 };
 

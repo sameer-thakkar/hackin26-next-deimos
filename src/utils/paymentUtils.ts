@@ -254,6 +254,11 @@ export const getGooglePayClient = () => {
 
 export const getGooglePaySupportType = async (
 	cookies: Record<string, string>,
+	merchantInfo?: {
+		merchantId: string;
+		merchantOrigin: string;
+		authJwt: string;
+	},
 ) => {
 	try {
 		const {
@@ -281,12 +286,18 @@ export const getGooglePaySupportType = async (
 
 		if (!googlePayClient) return null;
 
-		const isReadyToPayResponse = await googlePayClient?.isReadyToPay({
+		// Create the base request
+		const isReadyToPayRequest = {
 			apiVersion: API_VERSION,
 			apiVersionMinor: API_VERSION_MINOR,
 			allowedPaymentMethods: [GPAY_CARD_PAYMENT_METHOD],
 			existingPaymentMethodRequired: true,
-		});
+			...(merchantInfo && { merchantInfo }), // Add merchantInfo if provided
+		};
+
+		const isReadyToPayResponse = await googlePayClient?.isReadyToPay(
+			isReadyToPayRequest,
+		);
 		const { result: hasGpaySupport, paymentMethodPresent } =
 			isReadyToPayResponse || {};
 
@@ -551,4 +562,48 @@ export const checkWhichPaymentMethod = (paymentMethod: any) => {
 		isIdeal: paymentMethod === PAYMENT_METHOD.IDEAL,
 		isAffirm: paymentMethod === PAYMENT_METHOD.AFFIRM,
 	};
+};
+
+/**
+ * Gets Google Pay merchant information if available
+ *
+ * @param supportedPaymentMethods The list of supported payment methods
+ * @param paymentGatewayCredentials The payment gateway credentials
+ * @param host The current host
+ * @returns The merchant info object if all required data is available, null otherwise
+ */
+export const getGooglePayMerchantInfo = ({
+	supportedPaymentMethods,
+	paymentGatewayCredentials,
+	host,
+}: {
+	supportedPaymentMethods: TSupportedPaymentMethods;
+	paymentGatewayCredentials: any;
+	host?: string;
+}) => {
+	// Get Google Pay payment method info
+	const paymentMethodInfo = getPaymentMethodInfo({
+		supportedPaymentMethods,
+		paymentMethod: PAYMENT_METHOD.GOOGLE_PAY,
+	});
+
+	if (!paymentMethodInfo) return null;
+
+	// Get Google Pay credentials
+	const { googlePayMerchantID, googlePaySignedJwt } =
+		getPaymentGatewayCredentials({
+			paymentGatewayCredentials,
+			paymentGateway: paymentMethodInfo.paymentGateway,
+		});
+
+	// Return merchant info if all required data is available
+	if (googlePayMerchantID && googlePaySignedJwt && host) {
+		return {
+			merchantId: googlePayMerchantID,
+			merchantOrigin: host,
+			authJwt: googlePaySignedJwt,
+		};
+	}
+
+	return null;
 };

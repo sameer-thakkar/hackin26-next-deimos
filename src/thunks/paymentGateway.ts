@@ -31,19 +31,28 @@ export const fetchPaymentGateway =
 		tourCity,
 		userCountryCode,
 		cookies,
+		merchantInfo,
 	}: {
 		ids: (string | number)[];
 		lang?: string;
 		tourCity: string;
 		userCountryCode: string;
 		cookies: Record<string, string>;
+		merchantInfo?: {
+			merchantId: string;
+			merchantOrigin: string;
+			authJwt: string;
+		};
 	}) =>
 	async (dispatch: (...args: any[]) => void, getState: any) => {
 		const state: mappedStateTypes = getState();
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
 		const langParam = getApiLanguageParameter(lang);
 		const applePaySupport = await getApplePaySupportType(state);
-		const googlePaySupport = await getGooglePaySupportType(cookies);
+		const googlePaySupport = await getGooglePaySupportType(
+			cookies,
+			merchantInfo,
+		);
 		const query = {
 			tourGroupId: ids,
 			tourCity,
