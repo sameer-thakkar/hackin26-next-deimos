@@ -318,6 +318,7 @@ const {
 	SHOW_MAX_DATES_DESKTOP,
 	SHOW_MAX_DATES_MWEB,
 	SHOW_MAX_DATES_COMPACT_DATE_LIST,
+	SHOW_MAX_DATES_DESKTOP_COMPACT,
 } = HORIZONTAL_DATE_LIST;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
@@ -392,7 +393,9 @@ class HorizontalDateList extends PureComponent<
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
-			? SHOW_MAX_DATES_DESKTOP
+			? selectPageExperimentFlow?.desktop && window?.innerWidth < 1260
+				? SHOW_MAX_DATES_DESKTOP_COMPACT
+				: SHOW_MAX_DATES_DESKTOP
 			: selectPageExperimentFlow?.mweb
 			? SHOW_MAX_DATES_COMPACT_DATE_LIST
 			: SHOW_MAX_DATES_MWEB;
