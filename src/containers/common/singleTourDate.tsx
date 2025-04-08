@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import dayjs from 'Utils/dayjsUtil';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { setTourDate, setTourTime } from 'Actions/booking';
 
@@ -86,7 +87,9 @@ const SingleTourDateSection = ({
 	if (!date) {
 		return (
 			<div className='mt-2'>
-				<LSpan className='date-time'>{strings.NOT_AVAILABLE}</LSpan>
+				<LSpan className='date-time'>
+					{capitalizeOnlyFirstLetter(strings.NOT_AVAILABLE)}
+				</LSpan>
 			</div>
 		);
 	}

@@ -7,7 +7,7 @@ import { strings } from '@headout/aqua';
 import Conditional from 'Components/common/conditional';
 
 import { useVariantCard } from 'Contexts/variantContext';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { Inclusions } from '../inclusions';
 import { InclusionSectionWrapper } from '../inclusions/styles';
@@ -155,7 +155,7 @@ export const ExperimentalVariantCard: FC<ExperimentalVariantCardProps> = ({
 										: 'secondary'
 								}
 								disabled={isUnavailable}
-								text={capitalizeFirstLetter(ctaText)}
+								text={capitalizeOnlyFirstLetter(ctaText)}
 								onClick={
 									isUnavailable ? undefined : onCardSelection
 								}

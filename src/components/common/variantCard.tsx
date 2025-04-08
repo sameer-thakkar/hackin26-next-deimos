@@ -38,7 +38,7 @@ import {
 	getSandboxID,
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
@@ -638,7 +638,7 @@ const VariantCard = ({
 									: 'secondary'
 							}
 							state={!isAvailable ? 'disabled' : 'default'}
-							primaryText={capitalizeFirstLetter(CTA_TEXT)}
+							primaryText={capitalizeOnlyFirstLetter(CTA_TEXT)}
 							onClick={isAvailable ? onTourSelect : noop}
 							aria-label='Select'
 							aria-disabled={!isAvailable}
