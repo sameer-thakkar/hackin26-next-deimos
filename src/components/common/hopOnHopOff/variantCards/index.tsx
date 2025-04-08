@@ -699,5 +699,5 @@ export const VariantCards = ({
 
 const headingStyles = css({
 	textStyle: 'Semantics/Heading/Medium',
-	marginBottom: '1rem',
+	margin: '0 0 1rem 1rem',
 });
