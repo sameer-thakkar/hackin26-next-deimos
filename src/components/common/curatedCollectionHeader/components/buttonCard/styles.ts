@@ -1,7 +1,7 @@
 import { sva } from '@headout/pixie/css';
 
 export const buttonCardRecipe = sva({
-	slots: ['root', 'content', 'label', 'subtext'],
+	slots: ['root', 'content', 'label', 'subtext', 'chevron'],
 	base: {
 		root: {
 			background: 'semantic.surface.light.white',
@@ -28,6 +28,9 @@ export const buttonCardRecipe = sva({
 			display: 'flex',
 			alignItems: 'center',
 			columnGap: 'space.4',
+		},
+		chevron: {
+			transform: 'translateY(1.5px)',
 		},
 	},
 	variants: {

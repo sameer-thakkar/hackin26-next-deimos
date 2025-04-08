@@ -65,7 +65,7 @@ const DiscountSliver = ({ bestDiscount }: { bestDiscount: number }) => {
 	}, [sliverRef]);
 
 	return (
-		<Wrapper ref={sliverRef}>
+		<Wrapper ref={sliverRef} id='discount-sliver'>
 			<LP className='emoji'>🤑</LP>
 			{strings.formatString(strings.OFF_PERCENT, bestDiscount)}
 		</Wrapper>

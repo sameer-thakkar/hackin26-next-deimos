@@ -1814,6 +1814,7 @@ class ProductPageElements extends ProductPageBase {
 					<BookNowCTA
 						className={`lang-${lang}`}
 						$isDiscounted={isDiscounted}
+						id='book-now-cta'
 					>
 						<Conditional if={listingPrice?.bestDiscount}>
 							<DiscountSliver

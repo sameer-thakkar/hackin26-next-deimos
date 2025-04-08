@@ -3605,6 +3605,6 @@ export const IT = {
 			},
 		],
 	},
-  
+
 	LAST_UPDATED: 'Ultimo aggiornamento',
 };

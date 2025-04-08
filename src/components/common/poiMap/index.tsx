@@ -4,7 +4,7 @@ import dynamic from 'next/dynamic';
 import type { MapMarker } from '@headout/aer/src/molecules/LeafletMap/map';
 import { Icon } from '@headout/eevee';
 import Bus from '@headout/onix/web/ui/stroke/Bus';
-import Location from '@headout/onix/web/ui/stroke/Location';
+import Map from '@headout/onix/web/ui/stroke/Map';
 import ExternalLink from '@headout/onix/web/ui/stroke/miscellaneous/ExternalLink';
 import Parking from '@headout/onix/web/ui/stroke/Parking';
 import Train from '@headout/onix/web/ui/stroke/Train';
@@ -249,7 +249,7 @@ const PoiMap = ({ transportationOptions, location, poiName }: TPoiMapProps) => {
 				>
 					<StyledInfoIconBadge badgeColor={colors.PURPS_LEVEL[10]}>
 						<Icon
-							svg={Location}
+							svg={Map}
 							className={css({
 								color: 'semantic.text.primary',
 							})}

@@ -1,7 +1,7 @@
 import { connect, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { createGlobalStyle } from 'styled-components';
 
 // eslint-disable-next-line import/no-unresolved
 import tokens from '@headout/aer/src/tokens/index';
@@ -343,6 +343,26 @@ type FooterLink = {
 	onClick?: (...args: any) => void;
 };
 
+const GlobalStyle = createGlobalStyle`
+	body ${FooterBottom} {
+		@media (max-width: ${breakpoint}px) {
+			padding-bottom: 3.75rem;
+		}
+	}
+	
+	body:has(#book-now-cta) ${FooterBottom} {
+		@media (max-width: ${breakpoint}px) {
+			padding-bottom: 4.5rem;
+		}
+	}
+
+	body:has(#discount-sliver) ${FooterBottom} {
+		@media (max-width: ${breakpoint}px) {
+			padding-bottom: 6.5rem;
+		}
+	}
+`;
+
 const FooterElements = (props: FooterElementsProps) => {
 	const {
 		currentCityCode,
@@ -537,6 +557,7 @@ const FooterElements = (props: FooterElementsProps) => {
 			isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 			isDropsPromotionPage={isDropsPromotionPage}
 		>
+			<GlobalStyle />
 			<Conditional if={hideFooterLists}>
 				<FooterHeader
 					className={isCityPageRevamped ? 'revamped-footer' : ''}

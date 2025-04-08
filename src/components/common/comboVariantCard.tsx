@@ -25,7 +25,7 @@ const VariantCardWrapper = styled.div<{
 	display: grid;
 	grid-template-rows: repeat(3, max-content) auto;
 	grid-template-columns: 1fr auto;
-	grid-template-areas: 'name name' 'from-price select' 'price select' 'desc desc';
+	grid-template-areas: 'name name' 'from-price from-price' 'price price' 'select select' 'desc desc';
 	width: ${props => props.desktopCardWidth || 16.25}rem;
 	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY.E2};
@@ -81,7 +81,7 @@ const Price = styled.div`
 
 const ButtonWrapper = styled.div`
 	grid-area: select;
-	margin: 0 1rem 0 0;
+	margin: 1rem;
 	min-width: 4.6875rem;
 	height: 2.0938rem;
 

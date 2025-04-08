@@ -25,6 +25,7 @@ const StyledTable = styled.table`
 		flex-direction: column;
 		gap: 0.75rem;
 		width: 100%;
+		max-width: 100vw;
 		color: ${colors.GREY_DS.G3};
 
 		.oh-mweb-tr {

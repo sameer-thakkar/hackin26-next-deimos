@@ -43,7 +43,11 @@ const ButtonCard = ({
 					{subtext}
 
 					<Conditional if={!!onClick}>
-						<ChevronRightSvg height={10} width={10} />
+						<ChevronRightSvg
+							height={10}
+							width={10}
+							className={styles.chevron}
+						/>
 					</Conditional>
 				</Text>
 			</div>

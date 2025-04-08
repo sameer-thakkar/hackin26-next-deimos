@@ -397,7 +397,6 @@ const HeaderElementSection = styled.div`
 	display: flex;
 	margin-left: 0.5rem;
 	cursor: pointer;
-	padding: 0 0.75rem;
 	position: relative;
 	align-items: center;
 	justify-content: center;
