@@ -570,6 +570,7 @@ export const stepsRecipe = sva({
 		'iconContainer',
 		'highlightedText',
 		'textLineImage',
+		'textWithTimeStyle',
 	],
 	base: {
 		container: {
@@ -600,6 +601,9 @@ export const stepsRecipe = sva({
 			position: 'absolute',
 			bottom: '-4px',
 			right: '0',
+		},
+		textWithTimeStyle: {
+			maxWidth: '260px',
 		},
 	},
 	variants: {
