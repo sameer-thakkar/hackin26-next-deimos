@@ -143,8 +143,8 @@ export function AirportSearchPicker({
 				<Dropdown.Content
 					align='start'
 					className={css({
-						paddingRight: '0px',
-						paddingLeft: '0px',
+						paddingRight: 0,
+						paddingLeft: 0,
 					})}
 				>
 					{isLoading ? (
