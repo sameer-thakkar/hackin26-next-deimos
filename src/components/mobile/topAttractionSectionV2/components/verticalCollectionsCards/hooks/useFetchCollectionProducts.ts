@@ -7,7 +7,6 @@ import { fetchProductCardsByCollectionId } from 'Thunks/productList';
 
 export const useFetchCollectionProducts = (
 	filteredCollections: TCollectionsArray,
-	cityCode: string,
 ) => {
 	const dispatch = useDispatch();
 
@@ -26,7 +25,6 @@ export const useFetchCollectionProducts = (
 					fetchProductCardsByCollectionId({
 						collectionId: `${collection.id}`,
 						limit: 4,
-						cityCode,
 					}),
 				),
 			);
@@ -35,7 +33,7 @@ export const useFetchCollectionProducts = (
 		};
 
 		fetchProductCards();
-	}, [cityCode, dispatch]);
+	}, [dispatch]);
 
 	return { isFetching };
 };

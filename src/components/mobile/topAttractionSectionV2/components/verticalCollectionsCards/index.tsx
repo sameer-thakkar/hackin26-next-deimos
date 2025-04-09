@@ -69,10 +69,8 @@ const VerticalCollectionCards = ({
 
 	const { activeCardIndex, handleCollectionCardClick } = useActiveCard();
 
-	const { isFetching: isFetchingProducts } = useFetchCollectionProducts(
-		filteredCollections,
-		cityCode,
-	);
+	const { isFetching: isFetchingProducts } =
+		useFetchCollectionProducts(filteredCollections);
 
 	return (
 		<div ref={collectionsWrapperRef} className={styles.verticalCarousel}>

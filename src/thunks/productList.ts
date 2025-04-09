@@ -36,6 +36,7 @@ import {
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type {
 	TCityProductListThunkParam,
+	TCollectionProductCardsThunkParam,
 	TPersonaProductListThunkParam,
 } from 'ReduxTypes/persona';
 
@@ -514,15 +515,14 @@ export const fetchProductCardsByCityCode =
 			});
 	};
 
-// Client side api call
 export const fetchProductCardsByCollectionId =
 	({
 		collectionId = '',
 		limit,
 		offset = 0,
 		sortType = SORT_MODE_KEY.POPULARITY,
-		pageNumber,
-	}: TCityProductListThunkParam) =>
+		productFeedKeyIdentifier = '',
+	}: TCollectionProductCardsThunkParam) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
 		const lang = getCurrentLanguageCode(state).toUpperCase();
@@ -539,7 +539,9 @@ export const fetchProductCardsByCollectionId =
 			limit,
 			'sort-type': sortType,
 		})!}${currencyParam}`;
-		const params = getProductFeedSortKey(sortType);
+		const params = getProductFeedSortKey(sortType, [
+			productFeedKeyIdentifier,
+		]);
 
 		dispatch(
 			requestProductListByCollectionId({
@@ -560,18 +562,6 @@ export const fetchProductCardsByCollectionId =
 						url,
 					}),
 				);
-				const { result } = json;
-				const { productCards } = result;
-				const { total } = productCards;
-
-				if (sortType === SORT_TYPE.DISCOUNT && pageNumber) {
-					trackEvent({
-						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,
-						[ANALYTICS_PROPERTIES.PAGE_NUMBER]: pageNumber,
-						[ANALYTICS_PROPERTIES.LIMIT]: limit,
-						[ANALYTICS_PROPERTIES.TOTAL_CARDS]: total,
-					});
-				}
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));

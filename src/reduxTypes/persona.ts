@@ -100,3 +100,11 @@ export type TCityProductListThunkParam = {
 	pageNumber?: number;
 	collectionId?: string;
 };
+
+export type TCollectionProductCardsThunkParam = {
+	sortType?: string;
+	limit?: string | number;
+	offset?: string | number;
+	collectionId?: string;
+	productFeedKeyIdentifier?: string;
+};

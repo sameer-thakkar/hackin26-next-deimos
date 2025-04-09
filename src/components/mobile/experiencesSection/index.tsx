@@ -73,13 +73,13 @@ const ExperiencesSection = ({
 		dispatch(
 			collectionId
 				? fetchProductCardsByCollectionId({
-						collectionId: collectionId,
+						collectionId,
 						limit: TOFU_EXPERIENCES_COLLECTIONS.has(collectionId)
 							? NEW_EXPERIENCES_CARD_COUNT
 							: TOP_EXPERIENCES_COUNT,
 						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-						cityCode: cityCode,
-						sortType: sortType,
+						sortType,
+						productFeedKeyIdentifier: filterType,
 				  })
 				: fetchProductCardsByCityCode({
 						limit: TOP_EXPERIENCES_COUNT,
