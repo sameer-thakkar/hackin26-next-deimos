@@ -653,6 +653,7 @@ export const SORT_TYPE = {
 export const CITY_FILTER_TYPE = {
 	CITY_TOP_OFFERS: 'CITY_TOP_OFFERS',
 	COMBOS: 'COMBOS',
+	CUSTOM_WIDGETS: 'CUSTOM_WIDGETS',
 };
 
 export const SORT_ORDER = {
