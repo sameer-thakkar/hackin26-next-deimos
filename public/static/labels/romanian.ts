@@ -2025,4 +2025,5 @@ export const RO = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Recenzii reale, apreciate de exploratori.',
 	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
+	UNKNOWN_ERROR: 'A apărut o eroare necunoscută',
 };

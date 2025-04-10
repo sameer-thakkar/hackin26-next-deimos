@@ -2019,4 +2019,5 @@ export const PL = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
+	UNKNOWN_ERROR: 'Wystąpił nieznany błąd',
 };

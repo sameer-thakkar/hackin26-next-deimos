@@ -1998,4 +1998,5 @@ export const SV = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
 	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
+	UNKNOWN_ERROR: 'Ett okänt fel uppstod',
 };

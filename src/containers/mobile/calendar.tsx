@@ -137,7 +137,7 @@ const DayListContainer = styled.div`
 
 	.day-list {
 		display: flex;
-		justify-content: center;
+		justify-content: space-between;
 		padding: 1rem 1.25rem 0.5rem;
 		background: ${colors.GREY_DS.G8};
 		border-radius: 1.25rem 1.25rem 0 0;
@@ -156,6 +156,7 @@ const DayListContainer = styled.div`
 
 const CalendarBody = styled.div`
 	margin-bottom: 5.5rem;
+	width: 100%;
 `;
 
 const MonthWrapper = styled.div`
@@ -187,9 +188,10 @@ const MonthTitle = styled.div`
 `;
 
 const DatePicker = styled.div`
-	display: flex;
-	flex-flow: row wrap;
-	width: 21rem;
+	display: grid;
+	grid-template-columns: repeat(7, auto);
+	justify-content: space-between;
+	width: 100%;
 `;
 
 const DateWrapper = styled.div`

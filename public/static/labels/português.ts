@@ -3628,4 +3628,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	LAST_UPDATED: 'Última atualização',
+	UNKNOWN_ERROR: 'Ocorreu um erro desconhecido',
 };

@@ -8,7 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { ClockIcon } from 'Assets/svg/bookingPage';
 
-import { formatTimeLocalised } from 'Utils/dateUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getBooking, getProduct } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -33,7 +33,7 @@ export const EventDetails: React.FC<React.PropsWithChildren<ProductCardProps>> =
 			getBooking(state, id),
 		);
 
-		const localisedTime = formatTimeLocalised(
+		const localisedTime = getHumanReadableTime(
 			selectedTime,
 			(router?.query?.lang as string) ?? 'en',
 		);

@@ -3560,4 +3560,5 @@ export const DE = {
 	},
 
 	LAST_UPDATED: 'Letzte Aktualisierung',
+	UNKNOWN_ERROR: 'Ein unbekannter Fehler ist aufgetreten',
 };

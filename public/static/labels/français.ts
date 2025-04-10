@@ -3666,4 +3666,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		],
 	},
 	LAST_UPDATED: 'Dernière mise à jour',
+	UNKNOWN_ERROR: 'Une erreur inconnue est survenue',
 };

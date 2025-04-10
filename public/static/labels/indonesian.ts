@@ -1298,4 +1298,5 @@ export const ID = {
 		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 	},
+	UNKNOWN_ERROR: 'Terjadi kesalahan yang tidak diketahui',
 };

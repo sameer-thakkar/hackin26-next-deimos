@@ -6,7 +6,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { formatTimeLocalised } from 'Utils/dateUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -95,7 +95,7 @@ const TimeButton = ({
 		useBroadwayFlowStyling={useBroadwayFlowStyling}
 		isDesktop={isDesktop}
 	>
-		{formatTimeLocalised(time, lang)}
+		{getHumanReadableTime(time, lang)}
 	</StyledTimeButton>
 );
 

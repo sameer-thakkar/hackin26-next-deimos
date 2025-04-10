@@ -37,8 +37,8 @@ describe('TimeList', () => {
 			},
 		);
 		expect(screen.queryByText('Pick a time')).toBeInTheDocument();
-		expect(screen.queryByText('9:30 AM')).toBeInTheDocument();
-		expect(screen.queryByText('12:00 PM')).not.toBeInTheDocument();
+		expect(screen.queryByText('9:30am')).toBeInTheDocument();
+		expect(screen.queryByText('12:00pm')).not.toBeInTheDocument();
 		expect(screen.queryByText('SEK 1,055.36')).toBeInTheDocument();
 	});
 	it('To open dropdown list on click of user event', async () => {
@@ -56,9 +56,9 @@ describe('TimeList', () => {
 				initialState: initialStateForSelectMultiDate,
 			},
 		);
-		const selectedFirstSlot = screen.queryByText('9:30 AM');
+		const selectedFirstSlot = screen.queryByText('9:30am');
 		await userEvent.click(selectedFirstSlot!);
-		expect(screen.queryByText('12:00 PM')).toBeInTheDocument();
+		expect(screen.queryByText('12:00pm')).toBeInTheDocument();
 	});
 	it('Dropdown list opens by default', async () => {
 		const { rerender } = renderWithEnv(
@@ -89,7 +89,7 @@ describe('TimeList', () => {
 				setDefaultOpen={true}
 			/>,
 		);
-		expect(screen.queryByText('12:00 PM')).toBeInTheDocument();
+		expect(screen.queryByText('12:00pm')).toBeInTheDocument();
 	});
 
 	it('flexi time booking', async () => {
@@ -113,7 +113,7 @@ describe('TimeList', () => {
 		expect(
 			screen.queryByText('Enter anytime within operating hours'),
 		).not.toBeInTheDocument();
-		expect(screen.queryByText('9:30 AM - 10:00 PM')).toBeInTheDocument();
+		expect(screen.queryByText('9:30am - 10:00pm')).toBeInTheDocument();
 	});
 	it('single time slot available', async () => {
 		renderWithEnv(
@@ -139,7 +139,7 @@ describe('TimeList', () => {
 				'This experience is available only at this time',
 			),
 		).toBeInTheDocument();
-		expect(screen.queryByText('9:30 AM')).toBeInTheDocument();
+		expect(screen.queryByText('9:30am')).toBeInTheDocument();
 	});
 	it('should display duration in case of fixed duration inventoryType', async () => {
 		renderWithEnv(
@@ -181,8 +181,8 @@ describe('TimeList', () => {
 		expect(
 			screen.queryByText('Enter anytime within operating hours'),
 		).not.toBeInTheDocument();
-		expect(screen.queryByText('Closes at: 10:00 PM')).toBeInTheDocument();
-		expect(screen.queryByText('Closes at: 10:00 PM')).toBeInTheDocument();
+		expect(screen.queryByText('Closes at: 10:00pm')).toBeInTheDocument();
+		expect(screen.queryByText('Closes at: 10:00pm')).toBeInTheDocument();
 	});
 
 	it('Should display selling fast ticket booster in case of only 1 ticket remaining', async () => {
@@ -262,12 +262,12 @@ describe('TimeList', () => {
 				initialState: store,
 			},
 		);
-		const selectedFirstSlot = screen.queryByText('9:30 AM');
+		const selectedFirstSlot = screen.queryByText('9:30am');
 		await userEvent.click(selectedFirstSlot!);
-		const anotherSlot = screen.queryByText('3:15 PM');
+		const anotherSlot = screen.queryByText('3:15pm');
 		await userEvent.click(anotherSlot!);
 		await userEvent.click(document.body);
-		expect(screen.queryByText('3:15 PM')).toBeInTheDocument();
-		expect(screen.queryByText('9:30 AM')).not.toBeInTheDocument();
+		expect(screen.queryByText('3:15pm')).toBeInTheDocument();
+		expect(screen.queryByText('9:30am')).not.toBeInTheDocument();
 	});
 });

@@ -1,5 +1,6 @@
 import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 
+
 export const EN = {
 	...EN_AQUA,
 	OR: 'or',
@@ -3162,4 +3163,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		BOOKINGS_LAST_MONTH: 'Bookings last month',
 		SEE_MORE: 'See {0} more',
 	},
+	UNKNOWN_ERROR: 'An unknown error occurred',
 };

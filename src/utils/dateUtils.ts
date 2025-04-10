@@ -93,9 +93,10 @@ export const getHumanReadableTime = (
 ) => {
 	const format =
 		formattedTime && formattedTime?.length <= 5 ? 'HH:mm' : 'HH:mm:ss';
-	return dayjs(formattedTime, inputFormat ?? format, lang).format(
-		outputFormat,
-	);
+	return dayjs(formattedTime, inputFormat ?? format, lang)
+		.format(outputFormat)
+		.toLowerCase()
+		.replace(' ', '');
 };
 
 export const getHumanReadableDateTime = (inventory: any) => {

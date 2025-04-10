@@ -3607,4 +3607,5 @@ export const IT = {
 	},
 
 	LAST_UPDATED: 'Ultimo aggiornamento',
+	UNKNOWN_ERROR: 'Si è verificato un errore sconosciuto',
 };

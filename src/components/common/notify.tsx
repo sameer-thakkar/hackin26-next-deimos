@@ -257,7 +257,7 @@ const showNetworkError = (err: any) => {
 	if (err?.status && (err.localisedMessage || err.message))
 		show(err.localisedMessage || err.message, 'error');
 	if (!(err.message || err.localisedMessage))
-		show(strings.PAYMENT_FAILURE_ERROR_MESSAGES?.['PAY-0700'], 'error');
+		show(strings.UNKNOWN_ERROR, 'error');
 };
 
 const showConfirmation = (msg: any, timeout: any, topPosition?: string) => {

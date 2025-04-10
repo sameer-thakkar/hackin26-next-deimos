@@ -3010,4 +3010,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	LAST_UPDATED: 'Laatst bijgewerkt',
+	UNKNOWN_ERROR: 'Er is een onbekende fout opgetreden',
 };

@@ -22,9 +22,9 @@ import { getLocalisedPrice } from 'Utils/currencyUtils';
 import {
 	formatDurationToHoursMinutes,
 	formatTime,
-	formatTimeLocalised,
 	formatUsingDayJS,
 	getDayName,
+	getHumanReadableTime,
 	localDateToJsDate,
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -605,18 +605,17 @@ export const getVariantList = (pricing: any, selectedDate: any) => {
 /**
  * @param tour
  * @param inventory
+ * @param lang
  * @returns formatted startTime, endTime, duration
  */
-export const getSchedule = (tour: any, inventory: any) => {
+export const getSchedule = (tour: any, inventory: any, lang?: string) => {
 	if (inventory && tour) {
 		const { startTime, endTime } = inventory;
 		const { duration } = tour;
 
 		return {
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-			startTime: formatTimeLocalised(startTime),
-			// @ts-expect-error TS(2554): Expected 2 arguments, but got 1.
-			endTime: formatTimeLocalised(endTime),
+			startTime: getHumanReadableTime(startTime, lang),
+			endTime: getHumanReadableTime(endTime, lang),
 			duration: formatDurationToHoursMinutes(duration),
 		};
 	}

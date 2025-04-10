@@ -2019,4 +2019,5 @@ export const RU = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Настоящие отзывы, которым доверяют путешественники.',
 	COMBO_DISCOUNT_BANNER: 'Ваша скидка {0}% разблокируется в конце',
+	UNKNOWN_ERROR: 'Произошла неизвестная ошибка',
 };

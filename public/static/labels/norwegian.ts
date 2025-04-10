@@ -1993,4 +1993,5 @@ export const NO = {
 		'Ekte anmeldelser fra eventyrere over hele verden.',
 	COMBO_DISCOUNT_BANNER:
 		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
+	UNKNOWN_ERROR: 'En ukjent feil oppsto',
 };
