@@ -630,7 +630,6 @@ const CitiesPageElements = ({
 									sectionHeading={sectionHeading}
 									sortType={SORT_TYPE.POPULARITY}
 									collectionId={collectionId}
-									filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
 								/>
 							);
 						},
@@ -677,7 +676,6 @@ const CitiesPageElements = ({
 						sectionHeading={DUBAI_FOOD_TOURS_COLLECTION.displayName}
 						sortType={SORT_TYPE.POPULARITY}
 						collectionId={DUBAI_FOOD_TOURS_COLLECTION.collectionId}
-						filterType={CITY_FILTER_TYPE.CUSTOM_WIDGETS}
 					/>
 				</div>
 			</Conditional>
