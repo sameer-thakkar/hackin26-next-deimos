@@ -14,7 +14,7 @@ type THOAttribution = {
 	ts: number; // Timestamp
 };
 
-const MAX_ATTRIBUTION_LENGTH = 20;
+const MAX_ATTRIBUTION_LENGTH = 10;
 const BLACK_LISTED_ROUTES = ['/book/'];
 const CM_SEPARATOR = '_';
 
