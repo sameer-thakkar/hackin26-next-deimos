@@ -551,7 +551,7 @@ const dropBannerStyle = {
 
 	dialogRiveContainer: css({
 		height: '224px',
-		width: '476px',
+		width: '316px',
 		scale: '1.2',
 		alignSelf: 'flex-end',
 		marginBottom: '-34px',
