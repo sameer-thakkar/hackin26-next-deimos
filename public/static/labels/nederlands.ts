@@ -3011,4 +3011,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	LAST_UPDATED: 'Laatst bijgewerkt',
 	UNKNOWN_ERROR: 'Er is een onbekende fout opgetreden',
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Geliefd door',
+		GUESTS_WORLDWIDE: 'mensen wereldwijd',
+		READ_MORE: 'Alle beoordelingen tonen',
+		HEAR_FROM_OUR_GUESTS: 'Wat ze te zeggen hadden',
+		GUEST_SNAPSHOTS: 'Foto’s die zij deelden',
+		VERIFIED_BOOKING: 'Bevestigde boeking',
+	},
 };

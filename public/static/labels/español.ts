@@ -3613,4 +3613,13 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	LAST_UPDATED: 'Última actualización',
 	UNKNOWN_ERROR: 'Ocurrió un error desconocido',
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Querido por',
+		GUESTS_WORLDWIDE: 'personas en todo el mundo',
+		READ_MORE: 'Ver todas las reseñas',
+		HEAR_FROM_OUR_GUESTS: 'Lo que dijeron',
+		GUEST_SNAPSHOTS: 'Fotos que compartieron',
+		VERIFIED_BOOKING: 'Reserva verificada',
+	},
 };

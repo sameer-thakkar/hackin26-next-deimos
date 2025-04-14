@@ -3608,4 +3608,13 @@ export const IT = {
 
 	LAST_UPDATED: 'Ultimo aggiornamento',
 	UNKNOWN_ERROR: 'Si è verificato un errore sconosciuto',
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Amato da',
+		GUESTS_WORLDWIDE: 'persone in tutto il mondo',
+		READ_MORE: 'Mostra tutte le recensioni',
+		HEAR_FROM_OUR_GUESTS: 'Cosa hanno detto',
+		GUEST_SNAPSHOTS: 'Scatti condivisi da loro',
+		VERIFIED_BOOKING: 'Prenotazione verificata',
+	},
 };

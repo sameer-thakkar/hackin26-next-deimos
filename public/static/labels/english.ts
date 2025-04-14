@@ -3165,8 +3165,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	REVIEW_CARDS: {
 		LOVED_BY: 'Loved by',
 		GUESTS_WORLDWIDE: 'guests worldwide',
-		READ_MORE: 'Read more reviews',
-		HEAR_FROM_OUR_GUESTS: 'Hear from our guests',
+		READ_MORE: 'Show all reviews',
+		HEAR_FROM_OUR_GUESTS: 'Things they had to say',
+		GUEST_SNAPSHOTS: 'Snapshots that they shared',
 		VERIFIED_BOOKING: 'Verified booking',
 	},
 	UNKNOWN_ERROR: 'An unknown error occurred',

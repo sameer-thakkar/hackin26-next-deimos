@@ -16,8 +16,10 @@ import {
 	SectionHeader,
 } from 'Components/mobile/newSelectPage/details/style';
 
+import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
+import { SELECT_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 const OFFSET_HEIGHT = 240;
@@ -74,6 +76,10 @@ export const ContentSection = ({
 
 	const handleReadMore = () => {
 		if (ref.current) {
+			trackEvent({
+				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+				Label: `${sectionName} read more`,
+			});
 			if (isExpanded) {
 				ref.current.style.transition = 'all 0.3s ease-out';
 

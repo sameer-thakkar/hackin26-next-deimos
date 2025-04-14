@@ -104,7 +104,7 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 					<Text
 						className={cx(styles.subheading, styles.disablePadding)}
 					>
-						{strings.TRAVELER_MEDIA}
+						{strings.REVIEW_CARDS.GUEST_SNAPSHOTS}
 					</Text>
 
 					{/* Traveler media gallery */}

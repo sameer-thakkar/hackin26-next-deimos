@@ -3667,4 +3667,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	LAST_UPDATED: 'Dernière mise à jour',
 	UNKNOWN_ERROR: 'Une erreur inconnue est survenue',
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Apprécié par',
+		GUESTS_WORLDWIDE: 'personnes dans le monde entier',
+		READ_MORE: 'Voir tous les avis',
+		HEAR_FROM_OUR_GUESTS: 'Ce qu’ils ont dit',
+		GUEST_SNAPSHOTS: 'Photos qu’ils ont partagées',
+		VERIFIED_BOOKING: 'Réservation vérifiée',
+	},
 };
