@@ -38,7 +38,7 @@ describe('mWeb >> BottomBar', () => {
 		);
 
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
-		expect(screen.getByText('Mon, Sep 25, 9:30 AM')).toBeInTheDocument();
+		expect(screen.getByText('Mon, Sep 25, 9:30am')).toBeInTheDocument();
 		const nextCTA = screen.getByText('Next');
 		await act(async () => {
 			await userEvent.click(nextCTA);

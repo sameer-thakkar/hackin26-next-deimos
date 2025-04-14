@@ -75,7 +75,8 @@ const TimeSelectionBottomDrawer = ({
 						const { endTime, duration } = getSchedule(tour, slot);
 						const inventoryType = getInventoryType(tour);
 						const openCloseTime = getOpenCloseTime(
-							getHumanReadableTime(startTime).toUpperCase(),
+							getHumanReadableTime(startTime)?.toUpperCase() ||
+								null,
 							endTime,
 							inventoryType,
 						);

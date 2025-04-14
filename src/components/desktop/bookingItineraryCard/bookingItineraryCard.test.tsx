@@ -57,7 +57,7 @@ describe('bookingItineraryCard', () => {
 			screen.getByText('Guided Tour of Vatican Museums & Sistine Chapel'),
 		).toBeInTheDocument();
 		expect(
-			screen.getByText('Fri, Sep 22, 2023 at 7:00 PM'),
+			screen.getByText('Fri, Sep 22, 2023 at 7:00pm'),
 		).toBeInTheDocument();
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
 		expect(screen.getByText('1 Adult')).toBeInTheDocument();

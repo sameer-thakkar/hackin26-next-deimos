@@ -649,8 +649,13 @@ class AppElements extends App<Props> {
 		const pageSpecificProperties = this.getPageSpecificProperties(
 			state ?? store.getState(),
 		);
-		const country = citiesMap[currentCityCode]?.country;
-		const { displayName: countryDisplayName, currency } = country ?? {};
+		const {
+			country,
+			displayName: countryDisplayName,
+			name: countryName,
+		} = citiesMap[currentCityCode] ?? {};
+		const { currency } = country ?? {};
+
 		const {
 			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
 			location: { query, asPath },
@@ -676,6 +681,7 @@ class AppElements extends App<Props> {
 			lastVisitedCollectionId: getLastVisitedCollectionId(),
 			lastVisitedCollectionName: getLastVisitedCollectionName(),
 			currencyCode: currencyCode ?? defaultCityCurrencyCode,
+			countryName,
 			countryDisplayName,
 			...pageSpecificProperties,
 		});

@@ -56,7 +56,7 @@ const TourTimeButton = ({
 			$disableActiveCursor={disableActiveCursor}
 		>
 			<span className='tour-time'>
-				{getHumanReadableTime(timeSlot).toUpperCase()}
+				{getHumanReadableTime(timeSlot)?.toUpperCase() || null}
 			</span>
 		</StyledTimeButton>
 	);

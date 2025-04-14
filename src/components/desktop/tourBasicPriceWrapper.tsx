@@ -8,7 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getLocalisedPrice } from 'Utils/currencyUtils';
-import { getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -94,13 +94,21 @@ const ListingCTA = styled.div`
 `;
 
 const TourBasicPriceWrapper = ({ product }: any) => {
-	const { currency, listingPrice } = product;
+	const { currency, listingPrice, variants } = product;
+
+	const { language, selectedVariantId } = useSelector(state => ({
+		language: getCurrentLanguageCode(state),
+		selectedVariantId: getSelectedVariantId(state, product.id),
+	}));
+
+	const { listingPrice: selectedVariantListingPrice } =
+		variants?.find((variant: any) => variant?.id === selectedVariantId) ??
+		{};
+
 	const { finalPrice, originalPrice, bestDiscount, otherPricesExist } =
-		listingPrice;
+		selectedVariantListingPrice || listingPrice;
 	const isDiscounted = originalPrice > finalPrice;
 	const finalPriceClass = isDiscounted ? 'discounted' : 'no-discount';
-
-	const language = useSelector(state => getCurrentLanguageCode(state));
 
 	return (
 		<BasicPriceWrapper className={finalPriceClass}>

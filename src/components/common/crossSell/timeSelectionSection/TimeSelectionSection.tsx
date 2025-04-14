@@ -120,9 +120,10 @@ const TimeSelectionSection: React.FC<ITimeSelectionSection> = memo(
 				<TimeSelectionDropdownWrapper onClick={onTimeDropdownClick}>
 					<DropdownSelector
 						selectorHeading={strings.SELECT_TIME}
-						fieldValue={getHumanReadableTime(
-							selectedTime,
-						).toUpperCase()}
+						fieldValue={
+							getHumanReadableTime(selectedTime)?.toUpperCase() ||
+							null
+						}
 						onDropdownClick={onTimeDropdownClick}
 					/>
 				</TimeSelectionDropdownWrapper>

@@ -346,7 +346,8 @@ const useVariantDetails = ({
 					}),
 				);
 				setTimeText(
-					getHumanReadableTime(availableTimeSlots[0]?.startTime),
+					getHumanReadableTime(availableTimeSlots[0]?.startTime) ||
+						'',
 				);
 				setSubtext(strings.NEW_SELECT_PAGE.SINGLE_TIME);
 				setDefaultTime(true);

@@ -475,6 +475,7 @@ export const setCustomDimensions = (values: any) => {
 		reviewCount,
 		currentPageType,
 		layoutType,
+		countryName,
 	} = values;
 	const dimensionsMap = {
 		[ANALYTICS_PROPERTIES.PLATFORM_NAME]: platform,
@@ -494,7 +495,8 @@ export const setCustomDimensions = (values: any) => {
 		[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
 		[ANALYTICS_PROPERTIES.TGID]: Number(tgid) ?? null,
 		[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: experienceName,
-		[ANALYTICS_PROPERTIES.COUNTRY]: countryDisplayName,
+		[ANALYTICS_PROPERTIES.COUNTRY]: countryName,
+		[ANALYTICS_PROPERTIES.COUNTRY_LOCALISED_NAME]: countryDisplayName,
 		[ANALYTICS_PROPERTIES.COLLECTION_ID]: collectionId,
 		[ANALYTICS_PROPERTIES.COLLECTION_NAME]: collectionName,
 		[ANALYTICS_PROPERTIES.CATEGORY_ID]: categoryId,

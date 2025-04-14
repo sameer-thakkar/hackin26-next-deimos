@@ -22,6 +22,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount, getPriceProfile } from 'Utils/bookingUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
+import { formatTimeSuffix } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getPriceTag } from 'Utils/pricingUtils';
 import { getOpenDatedValidity } from 'Utils/productUtils';
@@ -244,11 +245,24 @@ const TourSelectionBarElements = ({
 
 	if (!selectedDate || !selectedTourId || !isSelectionValid) return null;
 	const dayJSDate = dayjs(selectedDate);
+	const dateString = dayJSDate.isValid()
+		? dayJSDate.format(selectedDateFormat ?? 'MMM DD')
+		: null;
+
 	const dayJSTime = dayjs(selectedTime, 'HH:mm:ss');
 
 	// Harry Potter Cursed Child Harcoded Time
 	const partTwoTime = hpPartTwoTime(selectedTime);
 	const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
+
+	const combinedTimeString =
+		dayJSTime.isValid() &&
+		!isFlexi &&
+		`${formatTimeSuffix(dayJSTime.format(', hh:mm A'))}${
+			tgid === HARRY_POTTER_CURSED_CHILD_TGID
+				? formatTimeSuffix(partTwodayJSTime.format(' & hh:mm A'))
+				: ''
+		}`;
 
 	return (
 		<TourSelectionBarWrapper
@@ -281,18 +295,8 @@ const TourSelectionBarElements = ({
 						</Conditional>
 
 						<Conditional if={!isOpenDated}>
-							{dayJSDate.isValid()
-								? dayJSDate.format(
-										selectedDateFormat ?? 'MMM DD',
-								  )
-								: null}
-							{dayJSTime.isValid() &&
-								!isFlexi &&
-								`${dayJSTime.format(', hh:mm A')}${
-									tgid === HARRY_POTTER_CURSED_CHILD_TGID
-										? partTwodayJSTime.format(' & hh:mm A')
-										: ''
-								}`}
+							{dateString}
+							{combinedTimeString}
 							{showPax && formattedPax}
 						</Conditional>
 					</TextBlock>

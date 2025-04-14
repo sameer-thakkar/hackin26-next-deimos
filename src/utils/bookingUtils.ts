@@ -38,6 +38,7 @@ import {
 	datetimeStrToTimezone,
 	formatDurationToHoursMinutes,
 	formatTime,
+	formatTimeSuffix,
 	formatUsingDayJS,
 	getLocalTimezone,
 	localDateTimeToDayJSDate,
@@ -268,7 +269,9 @@ export const getSelectSlotDateTime = (
 	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
 	return {
-		time: isFixedStart ? `${time}${trailingTextForDE}` : null,
+		time: formatTimeSuffix(
+			isFixedStart ? `${time}${trailingTextForDE}` : null,
+		),
 		date: date,
 		showTime: isFixedStart,
 	};

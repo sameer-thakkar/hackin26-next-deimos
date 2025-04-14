@@ -529,7 +529,8 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 									heading='Date & Time'
 									content={[
 										getHumanReadableDate(selectedDate),
-										getHumanReadableTime(selectedTime),
+										getHumanReadableTime(selectedTime) ||
+											'',
 									]}
 									isDate={true}
 									clickHandler={() => {

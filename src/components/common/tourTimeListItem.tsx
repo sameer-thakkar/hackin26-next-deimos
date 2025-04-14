@@ -252,7 +252,7 @@ const TourTimeListItem = ({
 				</LP>
 			</Conditional>
 			<LSpan className={`time ${isActive ? 'active' : ''}`}>
-				{getHumanReadableTime(timeSlot).toUpperCase()}
+				{getHumanReadableTime(timeSlot)?.toUpperCase() || null}
 			</LSpan>
 		</div>
 		<div className='slot-info'>

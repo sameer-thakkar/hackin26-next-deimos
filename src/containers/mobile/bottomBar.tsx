@@ -24,7 +24,7 @@ import {
 	getValidatedTourTime,
 	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
-import { localDateTimeToDayJSDate } from 'Utils/dateUtils';
+import { formatTimeSuffix, localDateTimeToDayJSDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import {
 	getFirstAvailableTour,
@@ -368,7 +368,7 @@ const BottomBarElements = ({
 				selectedTime || '',
 			);
 			const formatString = 'ddd, MMM D, LT';
-			return localDateTime.format(formatString);
+			return formatTimeSuffix(localDateTime.format(formatString));
 		}
 
 		const localDate = localDateTimeToDayJSDate(selectedDate);

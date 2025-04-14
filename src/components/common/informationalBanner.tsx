@@ -8,6 +8,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { formatTimeSuffix } from 'Utils/dateUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
 
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
@@ -58,7 +59,9 @@ const InformationalBanner = ({
 		<Conditional if={type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO}>
 			<InfoBanner>
 				<div className={'content'}>
-					<LSpan className='block'>{bannerContent}</LSpan>
+					<LSpan className='block'>
+						{formatTimeSuffix(bannerContent)}
+					</LSpan>
 				</div>
 			</InfoBanner>
 		</Conditional>

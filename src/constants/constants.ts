@@ -2128,8 +2128,8 @@ export const GRAND_PRIX = {
 		TGID: '20157',
 		BANNER_IMAGE_URL: {
 			DESKTOP:
-				'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-desktop.jpg',
-			MOBILE: 'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-mobile.jpg',
+				'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-desktop.jpg/',
+			MOBILE: 'https://cdn-s3.headout.com/assets/images/banner/SaudiGP-hires-mobile.jpg/',
 		},
 	},
 	ALL_TGIDS: [

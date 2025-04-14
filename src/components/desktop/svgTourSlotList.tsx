@@ -193,7 +193,8 @@ class SvgTourSlotList extends React.Component<Props> {
 					id,
 				);
 				if (nextAvailableTime) {
-					nextAvailableTime = getHumanReadableTime(nextAvailableTime);
+					nextAvailableTime =
+						getHumanReadableTime(nextAvailableTime) || '';
 					return {
 						nextAvailableDate: formattedNextAvailableDate,
 						nextAvailableTime,

@@ -85,6 +85,15 @@ export const getDayJSLocaleAndHumanReadableDate = (
 	return getHumanReadableDate(formattedDate);
 };
 
+export const formatTimeSuffix = (dateTimeString?: string | null) => {
+	if (!dateTimeString) return dateTimeString;
+	return dateTimeString
+		.replace(' AM', 'am')
+		.replace(' PM', 'pm')
+		.replace(' am', 'am')
+		.replace(' pm', 'pm');
+};
+
 export const getHumanReadableTime = (
 	formattedTime?: string,
 	lang?: string,
@@ -93,10 +102,9 @@ export const getHumanReadableTime = (
 ) => {
 	const format =
 		formattedTime && formattedTime?.length <= 5 ? 'HH:mm' : 'HH:mm:ss';
-	return dayjs(formattedTime, inputFormat ?? format, lang)
-		.format(outputFormat)
-		.toLowerCase()
-		.replace(' ', '');
+	return formatTimeSuffix(
+		dayjs(formattedTime, inputFormat ?? format, lang).format(outputFormat),
+	);
 };
 
 export const getHumanReadableDateTime = (inventory: any) => {

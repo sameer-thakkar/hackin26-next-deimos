@@ -28,7 +28,7 @@ const TimeButton = ({
 		<LSpan className={`time ${isActive ? 'active' : ''}`}>
 			{timeSlot === FLEXIBLE_START_TIME
 				? strings.VPVI_FLEX_ENTRY
-				: getHumanReadableTime(timeSlot).toUpperCase()}
+				: getHumanReadableTime(timeSlot)?.toUpperCase() || null}
 		</LSpan>
 	</div>
 );
