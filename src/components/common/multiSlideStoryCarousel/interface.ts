@@ -8,4 +8,5 @@ export type TProps = {
 	onUpdateReviewIndex?: (reviewIndex: number) => void;
 	onUpdateMediaIndex?: (mediaIndex: number) => void;
 	isDesktop?: boolean;
+	skipFullscreen?: boolean;
 };

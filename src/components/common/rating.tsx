@@ -24,9 +24,10 @@ type Props = {
 	isMobile?: boolean;
 	fillColor?: string;
 	emptyColor?: string;
+	showValue?: boolean;
 };
 
-const Rating = ({ value, fillColor, isMobile }: Props) => {
+const Rating = ({ value, fillColor, isMobile, showValue = true }: Props) => {
 	if (isMobile)
 		return (
 			// @ts-expect-error TS(2769): No overload matches this call.
@@ -56,7 +57,7 @@ const Rating = ({ value, fillColor, isMobile }: Props) => {
 			{stars.map((val, index) => (
 				<Star fillValue={val} key={index} fillColor={fillColor} />
 			))}
-			<span className='star-count'>{value}/5</span>
+			{showValue && <span className='star-count'>{value}/5</span>}
 		</RatingContainer>
 	);
 };

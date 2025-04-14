@@ -107,6 +107,7 @@ import {
 import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
 import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
+import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
 import {
 	resetBookingStore,
@@ -604,6 +605,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			),
 			store.dispatch(
 				fetchPricingForRange(pricingRequestWithoutDateSelection),
+			),
+			store.dispatch(
+				fetchTravelerMediaByTgid({ tgId: id, offset: 0, limit: 5 }),
 			),
 		]);
 

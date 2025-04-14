@@ -87,6 +87,9 @@ type Props = {
 	fetchTravelerMedia?: TFetchReviewsCallback;
 	paginationStep?: number;
 	isOnSelectPage?: boolean;
+	topReviews?: any[];
+	hideUserMedia?: boolean;
+	isInModal?: boolean;
 };
 
 type State = any;
@@ -102,6 +105,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		finalSortType: 'MOST_RELEVANT',
 		experimentVariant: null,
 		isExperimentTracked: false,
+		topReviewIds: [],
 	};
 
 	onShowMoreClick = (e: any) => {
@@ -223,6 +227,14 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		const cookie = cookies.get();
 		const hsid = cookie['h-sid'];
 
+		if (this.props?.topReviews) {
+			this.setState({
+				topReviewIds: this.props?.topReviews?.map(
+					(review: any) => review.id,
+				),
+			});
+		}
+
 		if (
 			!hsid ||
 			hsid === HSID_DEFAULT_VALUE ||
@@ -255,7 +267,11 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			fetchTravelerMedia,
 			product: { id },
 			reviewCountries,
+			topReviews,
+			hideUserMedia,
+			isInModal,
 		} = this.props;
+
 		const {
 			showCount,
 			sortOptionSelected,
@@ -263,16 +279,37 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			experimentVariant,
 		} = this.state;
 		const userReviews = this.getProcessedReviews(showCount);
-		const reviewSectionComps = userReviews.map(
-			(userReview: any, index: any) => (
-				<ReviewElement
-					key={index + userReview?.id}
-					experimentVariant={experimentVariant}
-					currentLanguage={currentLanguage}
-					{...userReview}
-				/>
-			),
+		const reviewSectionComps = [...userReviews].map(
+			(userReview: any, index: any) => {
+				if (
+					this.state?.topReviewIds?.includes(userReview?.id as never)
+				) {
+					return null;
+				}
+				return (
+					<ReviewElement
+						key={index + userReview?.id}
+						experimentVariant={experimentVariant}
+						currentLanguage={currentLanguage}
+						{...userReview}
+					/>
+				);
+			},
 		);
+
+		const topReviewSectionComps = [...(topReviews || [])].map(
+			(userReview: any, index: any) => {
+				return (
+					<ReviewElement
+						key={index + userReview?.id}
+						experimentVariant={experimentVariant}
+						currentLanguage={currentLanguage}
+						{...userReview}
+					/>
+				);
+			},
+		);
+
 		// @ts-expect-error TS(7034): Variable 'ratingBarComps' implicitly has type 'any... Remove this comment to see the full error message
 		const ratingBarComps = [];
 		const ratingData = {
@@ -325,13 +362,20 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					/>
 				</Conditional>
 
-				<Conditional if={travelerMediaData && travelerMediaData.total}>
+				<Conditional
+					if={
+						travelerMediaData &&
+						travelerMediaData.total &&
+						!hideUserMedia
+					}
+				>
 					<>
 						<TravelerMedia
 							{...travelerMediaData!}
 							fetchReviews={fetchTravelerMedia}
 							lang={currentLanguage}
 							tgid={id}
+							isInModal={isInModal}
 						/>
 
 						<Divider />
@@ -351,6 +395,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 
 				<Conditional if={userReviews && userReviews.length > 0}>
 					<>
+						{topReviewSectionComps}
 						{reviewSectionComps}
 
 						<Conditional

@@ -58,6 +58,7 @@ const CarouselItem = ({
 	url,
 	reviewIndex,
 	mediaIndex,
+	isOnSelectPage,
 }: TCarouselItemProps) => {
 	return (
 		<StyledImage
@@ -78,6 +79,7 @@ const CarouselItem = ({
 			data-media-index={mediaIndex}
 			$showShimmer={!isLoaded}
 			tabIndex={0}
+			$isOnSelectPage={isOnSelectPage}
 		>
 			<Image
 				src={url}
@@ -101,6 +103,8 @@ const TravelerMedia = ({
 	isFetching,
 	tgid,
 	lang = 'en',
+	isOnSelectPage = false,
+	isInModal = false,
 }: TProps) => {
 	const [reviewMedias, setReviewMedias] = useState<
 		TReviewMediaMappedToReview[]
@@ -117,8 +121,8 @@ const TravelerMedia = ({
 	const observer = useRef<IntersectionObserver | null>(null);
 	const mediaCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
-	const imageHeight = isDesktop ? 240 : 130;
-	const imageWidth = isDesktop ? 180 : 98;
+	const imageHeight = isDesktop ? 240 : isOnSelectPage ? 96 : 130;
+	const imageWidth = isDesktop ? 180 : isOnSelectPage ? 88 : 98;
 
 	const generalReviewFetchConditions = useCallback(
 		(condition?: boolean) =>
@@ -251,6 +255,11 @@ const TravelerMedia = ({
 		trackEvent({
 			eventName: 'Guest Snapshot Clicked',
 			ranking: netIndex + 1,
+			...((isOnSelectPage || isInModal) && {
+				Placement: isInModal
+					? 'Inside swipesheet'
+					: 'Outside swipesheet',
+			}),
 		});
 		const { rating } = reviews![reviewIndex];
 		trackEvent({
@@ -294,14 +303,18 @@ const TravelerMedia = ({
 				reviewIndex={reviewIndex}
 				mediaIndex={mediaIndex}
 				onLoad={() => onImageLoad(index)}
+				isOnSelectPage={isOnSelectPage}
 			/>
 		),
 	);
 
 	return (
-		<StyledContainer>
+		<StyledContainer $isOnSelectPage={isOnSelectPage}>
 			<StyledHeadingWrapper>
-				<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
+				<Conditional if={!isOnSelectPage}>
+					<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
+				</Conditional>
+
 				<Conditional if={carouselItems?.length > 4 && isDesktop}>
 					<div className='navigation-buttons-container'>
 						<NavigationButtons
@@ -329,7 +342,9 @@ const TravelerMedia = ({
 				>
 					{carouselItems}
 				</Swiper>
-				<MobileCarousel>{carouselItems}</MobileCarousel>
+				<MobileCarousel $isOnSelectPage={isOnSelectPage}>
+					{carouselItems}
+				</MobileCarousel>
 			</RenderOneOf>
 
 			<Conditional if={reviewIndex !== -1}>
@@ -359,6 +374,7 @@ const TravelerMedia = ({
 								onUpdateReviewIndex={setReviewIndex}
 								isDesktop={isDesktop}
 								hideCarousel={() => setShowStoryCarousel(false)}
+								skipFullscreen={isOnSelectPage}
 							/>
 						</ModalStoryContainer>
 					</Modal>

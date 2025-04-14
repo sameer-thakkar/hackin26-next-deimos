@@ -13,6 +13,7 @@ export const useReviewStory = ({
 	reviewIndex = 0,
 	fullscreenProps,
 	hideCarousel,
+	skipFullscreen = false,
 }: TUseReviewStoryProps) => {
 	const [currentStoryIndex, setCurrentStoryIndex] =
 		useState<number>(storyIndex);
@@ -91,7 +92,7 @@ export const useReviewStory = ({
 	};
 
 	useEffect(() => {
-		if (fullscreenProps) {
+		if (fullscreenProps && !skipFullscreen) {
 			const { containerRef } = fullscreenProps;
 			if (document.fullscreenEnabled) {
 				containerRef.current

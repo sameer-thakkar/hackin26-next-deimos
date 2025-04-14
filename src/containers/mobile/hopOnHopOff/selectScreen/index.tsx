@@ -19,7 +19,9 @@ import { useDvtPicker } from 'Components/common/DvtPicker';
 import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
 import BottomCta from 'Components/common/hopOnHopOff/bottomCta';
 import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
+import { UserReviewCards } from 'Components/common/hopOnHopOff/contentSections/reviewCards';
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
+import { DvtReviewsSection } from 'Components/common/hopOnHopOff/contentSections/reviews/dvtReviewSection';
 import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
 import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
 import { HtmlContent } from 'Components/common/htmlContent';
@@ -349,6 +351,11 @@ const HopOnHopOffSelectScreenMobile = ({
 				}
 				isNewSelectPage={isNewSelectPage}
 			/>
+
+			<Conditional if={isNewSelectPage}>
+				<UserReviewCards tgid={Number(id)} />
+			</Conditional>
+
 			<ContentSectionWrapper
 				id='content-section-wrapper'
 				$showHoHoExperimentV2={showHoHoExperimentV2}
@@ -420,14 +427,6 @@ const HopOnHopOffSelectScreenMobile = ({
 									/>
 								</RoutesAndScheduleWrapper>
 							)}
-
-							{/* Removing temporarily */}
-
-							{/* <HopOnHopOffInclusionsSection
-								tgid={Number(id)}
-								hideInclusions
-								showHoHoExperimentV2={showHoHoExperimentV2}
-							/> */}
 						</div>
 					) : (
 						<>
@@ -454,10 +453,18 @@ const HopOnHopOffSelectScreenMobile = ({
 						showHoHoExperimentV2={showHoHoExperimentV2}
 					/>
 				</RenderOneOf>
-				<HopOnHopOffReviewsSection
-					tgid={Number(id)}
-					showHoHoExperimentV2={showHoHoExperimentV2}
-				/>
+				<RenderOneOf
+					positionalConditions={[!isNewSelectPage, !!isNewSelectPage]}
+				>
+					<HopOnHopOffReviewsSection
+						tgid={Number(id)}
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+					<DvtReviewsSection
+						tgid={Number(id)}
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+				</RenderOneOf>
 			</ContentSectionWrapper>
 
 			<Conditional if={isCalendarOpen}>

@@ -6,8 +6,10 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const StyledContainer = styled.div`
-	margin-top: 1.5rem;
+export const StyledContainer = styled.div<{
+	$isOnSelectPage?: boolean;
+}>`
+	margin-top: ${({ $isOnSelectPage }) => ($isOnSelectPage ? '0' : '1.5rem')};
 	max-width: 51.6875rem;
 	width: 100%;
 	padding-bottom: 1.5rem;
@@ -35,8 +37,14 @@ export const StyledHeadingWrapper = styled.div`
 	}
 `;
 
-export const StyledHeading = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+export const StyledHeading = styled.div<{
+	$isOnSelectPage?: boolean;
+}>`
+	${({ $isOnSelectPage }) =>
+		$isOnSelectPage
+			? getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)
+			: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+
 	margin-bottom: 1.5rem;
 	color: ${colors.GREY_DS.G2};
 
@@ -77,8 +85,10 @@ export const StyledImage = styled.div<{
 	$height: number;
 	$width: number;
 	$showShimmer?: boolean;
+	$isOnSelectPage?: boolean;
 }>`
-	border-radius: 6px;
+	border-radius: ${({ $isOnSelectPage }) =>
+		$isOnSelectPage ? '12px' : '6px'};
 	width: auto;
 	height: ${({ $height }) => $height / 16}rem;
 	width: ${({ $width }) => $width / 16}rem;
@@ -108,12 +118,15 @@ export const StyledImage = styled.div<{
 	}
 `;
 
-export const MobileCarousel = styled.div`
+export const MobileCarousel = styled.div<{
+	$isOnSelectPage?: boolean;
+}>`
 	display: flex;
 	flex-direction: row;
-	gap: 1rem;
-	padding: 0 1.5rem;
-	margin-left: -1.5rem;
+	gap: ${({ $isOnSelectPage }) => ($isOnSelectPage ? '0.5rem' : '1rem')};
+	padding: 0 ${({ $isOnSelectPage }) => ($isOnSelectPage ? '1rem' : '1.5rem')};
+	margin-left: ${({ $isOnSelectPage }) =>
+		$isOnSelectPage ? '-1rem' : '-1.5rem'};
 	overflow-x: scroll;
 	overflow-y: hidden;
 	width: 100vw;

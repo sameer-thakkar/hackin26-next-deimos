@@ -1,5 +1,4 @@
 import { useSelector } from 'react-redux';
-import { Box } from 'styled-system/jsx';
 
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
@@ -17,7 +16,7 @@ import { getProduct } from 'Utils/stateUtils';
 import { sectionList } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import ImageGallery from '../../../common/hopOnHopOff/imageGallery';
+import { ContentSection } from './components';
 
 type TSelectPageDetailsSectionProps = {
 	tgid: number;
@@ -74,40 +73,6 @@ export const NewSelectPageDetailsSection: React.FC<
 
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
-			<Conditional if={imageUploads && imageUploads.length}>
-				<Box>
-					<Divider showDivider={showHopOnHopOffRevampExperiment}>
-						<Section
-							data-tab-name={strings.HOHO.GALLERY}
-							className='tab-detail-section'
-							id='Gallery'
-						>
-							<SectionHeader
-								$showHoHoExperimentV2={showHoHoExperimentV2}
-							>
-								{strings.HOHO.GALLERY}
-							</SectionHeader>
-
-							<ImageGallery
-								tgid={tgid}
-								heroImageDimension={heroImageDimension}
-								imageDimensions={imageDimensions}
-							/>
-						</Section>
-					</Divider>
-				</Box>
-			</Conditional>
-
-			{/* Removing temporarily */}
-
-			{/* <Divider showDivider={true}>
-				<HopOnHopOffInclusionsSection
-					tgid={tgid}
-					hideInclusions
-					showHoHoExperimentV2={showHoHoExperimentV2}
-				/>
-			</Divider> */}
-
 			{sectionList.map(sectionName => {
 				return (
 					<Conditional
@@ -117,25 +82,19 @@ export const NewSelectPageDetailsSection: React.FC<
 							typeof product?.[sectionName] === 'string'
 						}
 					>
-						<Divider showDivider={showHopOnHopOffRevampExperiment}>
-							<Section
-								className='tab-detail-section'
-								id={sectionName}
-								data-tab-name={
-									labels?.[sectionName] ?? sectionName
-								}
-							>
-								<SectionHeader
-									$showHoHoExperimentV2={showHoHoExperimentV2}
-								>
-									{labels?.[sectionName] ?? sectionName}
-								</SectionHeader>
-								<HtmlContent
-									htmlContent={product[sectionName]}
-									disableTranslate
-								/>
-							</Section>
-						</Divider>
+						<ContentSection
+							sectionName={sectionName}
+							showHoHoExperimentV2={showHoHoExperimentV2}
+							labels={labels}
+							product={product}
+							showHopOnHopOffRevampExperiment={
+								showHopOnHopOffRevampExperiment
+							}
+							imageUploads={imageUploads}
+							tgid={tgid}
+							heroImageDimension={heroImageDimension}
+							imageDimensions={imageDimensions}
+						/>
 					</Conditional>
 				);
 			})}

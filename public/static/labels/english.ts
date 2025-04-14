@@ -1,6 +1,5 @@
 import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 
-
 export const EN = {
 	...EN_AQUA,
 	OR: 'or',
@@ -3162,6 +3161,13 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Bookings last month',
 		SEE_MORE: 'See {0} more',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Loved by',
+		GUESTS_WORLDWIDE: 'guests worldwide',
+		READ_MORE: 'Read more reviews',
+		HEAR_FROM_OUR_GUESTS: 'Hear from our guests',
+		VERIFIED_BOOKING: 'Verified booking',
 	},
 	UNKNOWN_ERROR: 'An unknown error occurred',
 };

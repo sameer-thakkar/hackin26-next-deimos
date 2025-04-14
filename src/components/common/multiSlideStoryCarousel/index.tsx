@@ -37,6 +37,7 @@ const MultiSlideStoryCarousel = ({
 	onUpdateReviewIndex,
 	onUpdateMediaIndex,
 	isDesktop = false,
+	skipFullscreen = false,
 }: TProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const {
@@ -67,6 +68,7 @@ const MultiSlideStoryCarousel = ({
 			onUpdateReviewIndex?.(currentReviewIndex + 1);
 		},
 		fullscreenProps: !isDesktop ? { containerRef } : undefined,
+		skipFullscreen,
 	});
 
 	const showPrev = useCallback(() => {

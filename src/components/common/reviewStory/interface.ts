@@ -38,4 +38,5 @@ export type TUseReviewStoryProps = {
 		containerRef: RefObject<HTMLDivElement | null>;
 	};
 	hideCarousel?: () => void;
+	skipFullscreen?: boolean;
 };

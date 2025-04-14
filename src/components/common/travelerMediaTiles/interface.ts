@@ -17,6 +17,8 @@ export type TProps = {
 	isFetching: boolean;
 	isDesktop?: boolean;
 	reviews?: TReducedReviewWithMedia[];
+	isOnSelectPage?: boolean;
+	isInModal?: boolean;
 };
 
 export type TReviewMediaMappedToReview = TReviewMedia & {
@@ -30,4 +32,5 @@ export type TCarouselItemProps = Omit<TReviewMedia, 'fileSize' | 'fileType'> & {
 	onClick: () => void;
 	reviewIndex: number;
 	mediaIndex: number;
+	isOnSelectPage?: boolean;
 };
