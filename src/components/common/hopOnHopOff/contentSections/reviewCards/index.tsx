@@ -124,10 +124,11 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 					{strings.REVIEW_CARDS.HEAR_FROM_OUR_GUESTS}
 				</Text>
 				<Box className={styles.reviewCardContainer}>
-					{topReviews.map(review => (
+					{topReviews.map((review, rank) => (
 						<UserReviewCard
 							key={`review-${review.id || review.reviewTime}`}
 							review={review}
+							rank={rank + 1}
 							onReadMore={handleOpenModal}
 						/>
 					))}

@@ -195,12 +195,18 @@ export const FlexibleCancellationToggle = ({
 
 	const isOnScreen = useOnScreen({
 		ref: showToggle ? { current: null } : containerRef,
+		disconnectAfterOneIntersection: true,
 	});
 
 	useEffect(() => {
-		if (isTracked || !isOnScreen) return;
-		toggleTracked(true);
+		if (!isOnScreen) return;
 		trackEvent({ eventName: 'Flexible Cancellation Checkbox Viewed' });
+	}, [isOnScreen]);
+
+	useEffect(() => {
+		if (isTracked) return;
+		toggleTracked(true);
+		trackEvent({ eventName: 'Flexible Cancellation Applicable' });
 	}, [isOnScreen]);
 
 	if (showToggle) return null;

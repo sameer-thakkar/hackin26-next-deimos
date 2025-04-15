@@ -7,6 +7,7 @@ import { css, cx } from '@headout/pixie/css';
 import Image from 'Components/common/image';
 import Rating from 'Components/common/rating';
 
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
 import { getRandomImage } from 'Utils/reviewUtils';
@@ -14,12 +15,14 @@ import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReview } from 'ReduxTypes/review';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEFAULT_REVIEWER_NAME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 interface ReviewProps {
 	review: TReview;
 	onReadMore?: () => void;
+	rank: number;
 }
 
 /**
@@ -30,6 +33,7 @@ interface ReviewProps {
 export const UserReviewCard: React.FC<ReviewProps> = ({
 	review,
 	onReadMore,
+	rank,
 }) => {
 	const {
 		nonCustomerName,
@@ -58,6 +62,21 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 	const [isScalingUp, setIsScalingUp] = useState(false);
 
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
+
+	const userReviewCardRef = useRef<any>(null);
+
+	const isVisible = useOnScreen({
+		ref: userReviewCardRef,
+		disconnectAfterOneIntersection: true,
+	});
+
+	useEffect(() => {
+		if (!isVisible) return;
+		trackEvent({
+			eventName: 'Pinned Review Card Viewed',
+			[ANALYTICS_PROPERTIES.RANKING]: rank,
+		});
+	}, [isVisible, rank]);
 
 	useEffect(() => {
 		return () => {
@@ -95,6 +114,7 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 				setIsScalingUp(false);
 				trackEvent({
 					eventName: 'Pinned Review Clicked',
+					[ANALYTICS_PROPERTIES.RANKING]: rank,
 				});
 				onReadMore();
 			}, 150);
@@ -105,6 +125,7 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 		<Box
 			onClick={handleClick}
 			className={cx(styles.reviewCard, animationClass)}
+			ref={userReviewCardRef}
 		>
 			{/* User information section */}
 			<Box className={styles.reviewerDetails}>
