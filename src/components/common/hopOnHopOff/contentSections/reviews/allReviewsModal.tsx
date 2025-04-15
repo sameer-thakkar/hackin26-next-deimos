@@ -43,8 +43,8 @@ const reviewOverlayWrapper = css({
 
 const overlayBodyContainer = css({
 	flex: 1,
-	overflow: 'hidden',
-	overflowY: 'scroll',
+	overflow: 'hidden !important',
+	overflowY: 'auto !important',
 	WebkitOverflowScrolling: 'touch',
 });
 
