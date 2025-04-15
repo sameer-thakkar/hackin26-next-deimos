@@ -40,6 +40,7 @@ const CategorySubCategoryIcon = ({
 				height={20}
 				onLoad={handleImageLoaded}
 				placeholder={'empty'} // image is small, so no need for blur
+				density={2.1}
 			/>
 		</CategorySubCategoryIconContainer>
 	);

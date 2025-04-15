@@ -104,6 +104,7 @@ const BlogCard = ({ post, rank, variant }: TBlogCardPropTypes): JSX.Element => {
 					height={imageHeight}
 					layout={'responsive'}
 					alt={extractedTitle || ''}
+					density={2.1}
 				/>
 			</BlogImage>
 			<Link href={url} legacyBehavior>

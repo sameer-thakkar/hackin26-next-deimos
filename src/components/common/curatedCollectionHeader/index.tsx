@@ -305,7 +305,7 @@ const CuratedCollectionHeader = ({
 									layout={'responsive'}
 									width={MEDIA_WIDTH}
 									height={MEDIA_HEIGHT}
-									density={1}
+									density={2.1}
 									priority
 								/>
 							)}

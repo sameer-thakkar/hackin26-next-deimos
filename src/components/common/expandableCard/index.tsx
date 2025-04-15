@@ -235,6 +235,7 @@ const ExpandableSliderCard = ({
 							src={image.url}
 							alt={image.metadata?.altText ?? ''}
 							priority
+							density={2.1}
 						/>
 					</div>
 				</Conditional>

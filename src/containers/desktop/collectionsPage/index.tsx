@@ -489,6 +489,7 @@ const CollectionsPage = ({
 									aria={{
 										label: collectionDisplayName,
 									}}
+									imageDensity={2.1}
 								/>
 							) : (
 								<Image
@@ -497,7 +498,7 @@ const CollectionsPage = ({
 									layout={'responsive'}
 									width={588}
 									height={300}
-									density={1}
+									density={2.1}
 									priority
 								/>
 							)}

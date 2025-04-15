@@ -23628,7 +23628,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               decoding="async"
               height="40"
               loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/app-store/en.png?w=180&h=60&crop=faces&auto=compress%2Cformat&fit=min"
+              src="https://cdn-imgix.headout.com/assets/images/badges/app-store/en.png?w=252&h=84&crop=faces&auto=compress%2Cformat&fit=min"
               style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
               width="120"
             />
@@ -23646,7 +23646,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
               decoding="async"
               height="40"
               loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png?w=204&h=60&crop=faces&auto=compress%2Cformat&fit=min"
+              src="https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png?w=285.6&h=84&crop=faces&auto=compress%2Cformat&fit=min"
               style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
               width="136"
             />
@@ -23663,7 +23663,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
             decoding="async"
             height="244"
             loading="lazy"
-            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=429&h=366&crop=faces&auto=compress%2Cformat&fit=min"
+            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=600.6&h=512.4&crop=faces&auto=compress%2Cformat&fit=min"
             style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
             width="286"
           />

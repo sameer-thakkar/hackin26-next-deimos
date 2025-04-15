@@ -96,6 +96,7 @@ export const DownloadSection = () => {
 							src={APP_STORE_IMAGE_URL}
 							height={40}
 							width={120}
+							density={2.1}
 						/>
 					</a>
 					<a
@@ -109,6 +110,7 @@ export const DownloadSection = () => {
 							src={PLAY_STORE_IMAGE_URL}
 							height={40}
 							width={136}
+							density={2.1}
 						/>
 					</a>
 				</div>
@@ -117,10 +119,10 @@ export const DownloadSection = () => {
 						alt='iphone'
 						className='image'
 						src={IPHONE_MOCKUP_IMAGE_URL}
-						density={1.5}
 						height={244}
 						width={286}
 						layout='responsive'
+						density={2.1}
 					/>
 				</div>
 			</div>

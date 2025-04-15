@@ -143,6 +143,7 @@ const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 											width={40}
 											height={40}
 											className='card-pin'
+											density={2.1}
 										/>
 									</div>
 
@@ -170,6 +171,7 @@ const FunFactsSection = ({ funFacts }: { funFacts: string[] }) => {
 												width={40}
 												height={40}
 												className='card-pin'
+												density={2.1}
 											/>
 										</div>
 										<button onClick={handleClose}>
