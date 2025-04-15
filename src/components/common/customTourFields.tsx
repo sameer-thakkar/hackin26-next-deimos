@@ -27,7 +27,7 @@ import {
 	getTourSelectionState,
 	getTourUserFields,
 } from 'Utils/bookingUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
+import { getDisplayName } from 'Utils/userFieldsUtils';
 import { checkFullName, validateUniqueFullName } from 'Utils/validationUtils';
 
 import { FIELD_NAME } from 'Constants/constants';
@@ -88,18 +88,11 @@ const CustomTourFields = ({
 	forceValidate,
 	isMobile = false,
 	children,
+	lang,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 
 	if (!userFields) return null;
-
-	const getDisplayName = (displayName: any) => {
-		const result = capitalizeFirstLetter(displayName);
-		if (displayName === 'WEIGHT') {
-			return `${result} in kgs`;
-		}
-		return result;
-	};
 
 	const handleBlur = ({ index, guestIndex, value }: any) => {
 		const { id } = booking;
@@ -121,7 +114,7 @@ const CustomTourFields = ({
 
 		if (name !== FIELD_NAME.CUSTOM && guestIndex === 0) return null;
 
-		let displayNameLabel = getDisplayName(displayName);
+		let displayNameLabel = getDisplayName(displayName, lang);
 		let customID;
 		if (displayNameLabel) {
 			customID = `${displayNameLabel

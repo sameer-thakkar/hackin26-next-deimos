@@ -2013,7 +2013,7 @@ export const TR = {
 			'Kurallar: Konuğun iptalden önce biletin herhangi bir kısmını kullanması durumunda bu plan geçersiz hale gelir. Bu tür durumlarda, standart iptal politikaları geçerlidir ve ek bir iade yapılmaz.',
 		FLEXI_CANCEL_AT: 'Sadece şu saate kadar esnek iptal: {0}',
 		INSTANT_REFUND:
-			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz anında tam iade yapılır.',
+			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz anında tam iade yapılır. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Esnek iptal ücreti',
 		TICKETS_CONFIRMED:
 			'Biletleriniz onaylanmıştır! Rezervasyonunuzu güvende tutmak için, biletler deneyim başlangıç saatinden 24 saat önce görünür olur.',

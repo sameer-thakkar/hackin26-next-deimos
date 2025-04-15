@@ -2024,7 +2024,7 @@ export const PL = {
 			'Wytyczne: Ten pakiet traci ważność, gdy odwiedzający odbierze lub wykorzysta dowolną część biletu przed anulowaniem. W takich przypadkach obowiązują standardowe zasady anulowania i nie zostanie przyznany żaden dodatkowy zwrot.',
 		FLEXI_CANCEL_AT: 'Elastyczne zasady anulowania za jedyne {0}',
 		INSTANT_REFUND:
-			'Natychmiastowy pełen zwrot, jeśli anulujesz maksymalnie {0} godz. przed rozpoczęciem aktywności.',
+			'Natychmiastowy pełen zwrot, jeśli anulujesz maksymalnie {0} godz. przed rozpoczęciem aktywności. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Opłata za elastyczne zasady anulowania',
 		TICKETS_CONFIRMED:
 			'Twoje bilety zostały potwierdzone! Aby zapewnić bezpieczeństwo Twojej rezerwacji, bilety będą widoczne 24 godz. przed rozpoczęciem aktywności.',

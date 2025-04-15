@@ -782,6 +782,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			location,
 			supportedPaymentMethods,
 			pricing,
+			lang,
 		} = this.props as any;
 
 		const { id } = product;
@@ -967,6 +968,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						setInvalidEmailCharacterErrorMessage={
 							this.setInvalidEmailCharacterErrorMessage
 						}
+						lang={lang}
 					>
 						<PromoCode
 							id={product?.id}

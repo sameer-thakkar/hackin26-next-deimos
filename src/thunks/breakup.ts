@@ -102,17 +102,25 @@ export const fetchBreakup =
 			  });
 
 		if (!breakupRequest) return;
+		const variantId =
+			breakupRequest?.variantBookingBreakupRequestList?.[0]?.variantId;
+		const inventoryTime =
+			breakupRequest?.variantBookingBreakupRequestList?.[0]
+				?.bookingDetailsList?.[0]?.inventoryTime;
 
-		if (!breakupRequest?.variantBookingBreakupRequestList?.[0]?.variantId) {
+		if (!variantId || !inventoryTime) {
 			const trace = getStackTrace();
 			sendCoralogixLog({
-				title: 'BreakupAPI-variantId-missing',
+				title: 'breakupRequest-param-missing',
 				severity: 'WARNING',
 				metaData: {
 					request: breakupRequest,
 					trace,
 				},
 			});
+
+			// DO NOT dispatch breakup API here
+			return;
 		}
 
 		dispatch(incrementAPICount());

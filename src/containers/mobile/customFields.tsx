@@ -52,8 +52,7 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { mergeUserFields } from 'Utils/userFieldsUtils';
+import { getDisplayName, mergeUserFields } from 'Utils/userFieldsUtils';
 import {
 	checkEmail,
 	formatErrorMessage,
@@ -496,6 +495,7 @@ class CustomFields extends React.Component<any, any> {
 			bookings,
 			onSetUserDetails,
 			userGeoLocation,
+			lang,
 		} = this.props;
 		const { userCountryCode } = userGeoLocation;
 
@@ -523,7 +523,7 @@ class CustomFields extends React.Component<any, any> {
 		// Do not render custom fields on checkout page for combo flow
 		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
 
-		let displayNameLabel = this.getDisplayName(displayName);
+		let displayNameLabel = getDisplayName(displayName, lang);
 		let customID;
 		let subText =
 			customerIndex === 0
@@ -943,6 +943,7 @@ class CustomFields extends React.Component<any, any> {
 					isMobile: true,
 					children:
 						tourId === tourIdToShowPromocodeIn ? children : null,
+					lang: this.props.lang,
 				});
 			});
 
@@ -1003,14 +1004,6 @@ class CustomFields extends React.Component<any, any> {
 		}
 
 		return null;
-	};
-
-	getDisplayName = (displayName: any) => {
-		const result = capitalizeFirstLetter(displayName);
-		if (displayName === FIELD_NAME.WEIGHT) {
-			return `${result} in kgs`;
-		}
-		return result;
 	};
 
 	render() {

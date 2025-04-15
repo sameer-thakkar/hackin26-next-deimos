@@ -2901,7 +2901,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Normativa: el plan queda anulado si el participante canjea o utiliza cualquier parte de la entrada antes de la cancelación. En este caso, se aplicarán las políticas de cancelación habituales y no se efectuará ningún reembolso adicional.',
 		FLEXI_CANCEL_AT: 'Cancelación flexible por solo {0}',
 		INSTANT_REFUND:
-			'Si cancelas 24 horas antes de la hora de inicio de la experiencia, obtendrás el reembolso completo al instante.',
+			'Si cancelas 24 horas antes de la hora de inicio de la experiencia, obtendrás el reembolso completo al instante. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Tasa de cancelación flexible',
 		TICKETS_CONFIRMED:
 			'¡Tus entradas están confirmadas! Para garantizar la seguridad de tu reserva, las entradas serán visibles 24 horas antes de la hora de inicio de la experiencia.',

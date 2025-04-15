@@ -2006,7 +2006,7 @@ export const SV = {
 			'Riktlinjer: Avbokningsplanen blir ogiltig om gästen löser in eller använder någon del av biljetten före avbokning. I dessa fall gäller vanliga avbokningspolicyer och vi ger ingen ytterligare återbetalning.',
 		FLEXI_CANCEL_AT: 'Flexibel avbokning för endast {0}',
 		INSTANT_REFUND:
-			'Omedelbar och full återbetalning om du avbokar {0} timmar innan upplevelsens starttid.',
+			'Omedelbar och full återbetalning om du avbokar {0} timmar innan upplevelsens starttid. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Avgift för flexibel avbokning',
 		TICKETS_CONFIRMED:
 			'Biljetterna är bekräftade! För bokningssäkerhet blir biljetterna synliga 24 timmar innan upplevelsens starttid.',

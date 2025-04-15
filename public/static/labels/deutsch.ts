@@ -2761,7 +2761,7 @@ export const DE = {
 			'Richtlinien: Die Flexible Stornierung wird ungültig, wenn das Ticket vor der Stornierung ganz oder teilweise eingelöst bzw. verwendet wird. In solchen Fällen gelten die allgemeinen Stornierungsbedingungen und es wird keine zusätzliche Rückerstattung gewährt.',
 		FLEXI_CANCEL_AT: 'Flexible Stornierung für nur {0}',
 		INSTANT_REFUND:
-			'Volle Rückerstattung bei Stornierung bis zu {0} Stunden vor Erlebnisbeginn.',
+			'Volle Rückerstattung bei Stornierung bis zu {0} Stunden vor Erlebnisbeginn. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible Stornierungsgebühr',
 		TICKETS_CONFIRMED:
 			'Ihre Tickets sind bestätigt! Um Ihre Buchung zu sichern, werden die Tickets 24 Stunden vor Beginn des Erlebnisses sichtbar.',

@@ -423,6 +423,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			location,
 			product,
 			pricing,
+			lang,
 		} = this.props as any;
 		const { pricePayable, profileType } = this.getProcessedData();
 		const { onClickCallback } = this.getButtonAction();
@@ -491,6 +492,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					<BookingUserDetails
 						profileType={profileType}
 						forceValidate={forceValidate}
+						lang={lang}
 					>
 						<PromoCode
 							id={product?.id}

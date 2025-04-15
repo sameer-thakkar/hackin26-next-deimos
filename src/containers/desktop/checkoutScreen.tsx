@@ -1093,7 +1093,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderUserInfoSection = (childrenProps: any) => {
 		const { forceValidate } = this.state;
 		const { productTags } = childrenProps;
-		const { product } = this.props;
+		const { product, lang } = this.props;
 		const { profileType } = this.getProcessedData();
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
@@ -1111,6 +1111,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				forceValidate={forceValidate}
 				profileType={profileType}
 				addExtraMargin={showPaxSelectionElem}
+				lang={lang}
 			/>
 		);
 	};

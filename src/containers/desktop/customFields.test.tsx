@@ -200,10 +200,10 @@ describe('desktop >> customFields', () => {
 		const personTypeDropdown = container.querySelector(
 			'#react-select-2-input',
 		) as Element;
-		expect(screen.getByText('Passport Id')).toBeInTheDocument();
+		expect(screen.getByText('Passport id')).toBeInTheDocument();
 		expect(passportInputTag).toBeInTheDocument();
 		expect(passportInputTag).toHaveValue('');
-		expect(screen.getByText('Person Type')).toBeInTheDocument();
+		expect(screen.getByText('Person type')).toBeInTheDocument();
 		expect(
 			screen.getByText('Search or pick your option'),
 		).toBeInTheDocument();

@@ -29,9 +29,12 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const PaymentLayout = styled(FormFieldsLayout)`
+const PaymentLayout = styled(FormFieldsLayout)<{
+	$hasOnlySinglePaymentMethod: boolean;
+}>`
 	border-bottom: revert;
-	padding-bottom: 0;
+	padding-bottom: ${({ $hasOnlySinglePaymentMethod }) =>
+		$hasOnlySinglePaymentMethod ? '1rem' : 0};
 	gap: 0;
 `;
 
@@ -137,7 +140,11 @@ const MobileMultiPaymentMethodSelection = ({
 	}, [isInView]);
 
 	return (
-		<PaymentLayout id={PAYMENT_METHODS_CONTAINER_ID} ref={containerRef}>
+		<PaymentLayout
+			id={PAYMENT_METHODS_CONTAINER_ID}
+			ref={containerRef}
+			$hasOnlySinglePaymentMethod={hasOnlySinglePaymentMethod}
+		>
 			<Heading>
 				<h3 data-qa-marker='card-deatils-header'>
 					{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected

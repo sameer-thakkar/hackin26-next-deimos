@@ -81,7 +81,7 @@ describe('mobile >> customFields', () => {
 		);
 
 		expect(
-			screen.getByText('Date Of Birth (yyyy-mm-dd)'),
+			screen.getByText('Date of birth (yyyy-mm-dd)'),
 		).toBeInTheDocument();
 	});
 
@@ -170,10 +170,10 @@ describe('mobile >> customFields', () => {
 		const passportInputTag = container.querySelector(
 			'#passport-id-0',
 		) as Element;
-		expect(screen.getByText('Passport Id')).toBeInTheDocument();
+		expect(screen.getByText('Passport id')).toBeInTheDocument();
 		expect(passportInputTag).toBeInTheDocument();
 		expect(passportInputTag).toHaveValue('');
-		expect(screen.getByText('Person Type')).toBeInTheDocument();
+		expect(screen.getByText('Person type')).toBeInTheDocument();
 	});
 
 	it('should handle the userInput and validations', async () => {

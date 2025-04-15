@@ -2929,7 +2929,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			"Instructions : Le programme est annulé si la personne utilise une partie du billet avant l'annulation. Dans ce cas, les politiques d'annulation standard s'appliquent et aucun remboursement supplémentaire ne sera accordé.",
 		FLEXI_CANCEL_AT: 'Annulation flexible à {0} seulement',
 		INSTANT_REFUND:
-			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance.",
+			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance. ",
 		FLEXIBLE_CANCELLATION_FEE: "Frais d'annulation flexible",
 		TICKETS_CONFIRMED:
 			"Vos billets sont confirmés ! Pour garantir une réservation en toute sécurité, les billets seront visibles 24 heures avant l'heure de début de l'expérience.",

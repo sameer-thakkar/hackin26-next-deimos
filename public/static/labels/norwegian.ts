@@ -1997,7 +1997,7 @@ export const NO = {
 			'Anvisninger: Denne planen er ikke lenger gyldig hvis gjesten løser inn eller bruker deler av billetten før avbestillingen. I slike tilfeller er standard avbestillingsregler gjeldende, og det blir ikke gitt ytterligere refusjon.',
 		FLEXI_CANCEL_AT: 'Fleksibel avbestilling for kun {0}',
 		INSTANT_REFUND:
-			'Hele beløpet blir refundert umiddelbart mot et lite gebyr hvis du avbestiller {0} før opplevelsen starter.',
+			'Hele beløpet blir refundert umiddelbart mot et lite gebyr hvis du avbestiller {0} før opplevelsen starter. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Gebyr for fleksibel avbestilling',
 		TICKETS_CONFIRMED:
 			'Billettene dine er bekreftet! For å holde bestillingen trygg er billettene synlige i 24 timer før opplevelsen starter.',

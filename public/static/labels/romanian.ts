@@ -2029,7 +2029,7 @@ export const RO = {
 			'Reguli: Acest plan devine nul dacă oaspetele revendică sau utilizează orice parte a biletului înainte de anulare. În astfel de cazuri, se aplică politicile standard de anulare și nu se va acorda nicio rambursare suplimentară.',
 		FLEXI_CANCEL_AT: 'Anulare flexibilă la doar {0}',
 		INSTANT_REFUND:
-			'Rambursare integrală instantanee dacă anulați cu {0} ore înainte de începerea experienței.',
+			'Rambursare integrală instantanee dacă anulați cu {0} ore înainte de începerea experienței. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Taxă pentru anulare flexibilă',
 		TICKETS_CONFIRMED:
 			'Biletele dvs. sunt confirmate! Pentru siguranța rezervării, biletele vor fi vizibile cu 24 de ore înainte de ora de începere a experienței.',

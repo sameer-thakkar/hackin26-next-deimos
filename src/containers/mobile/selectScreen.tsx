@@ -1025,20 +1025,12 @@ class SelectScreen extends React.Component<
 					/>
 				</Conditional>
 
-				<Conditional
-					if={
-						hasSingleVariant ||
-						(!showDateLevelLikelyToSellOutBooster &&
-							usingScarcityBoosters)
-					}
-				>
-					{hasBookPageInstructions && (
-						<BookPageBanner
-							markdown={bookPageInstructions}
-							showGreyBannerBackground
-						/>
-					)}
-				</Conditional>
+				{hasBookPageInstructions && (
+					<BookPageBanner
+						markdown={bookPageInstructions}
+						showGreyBannerBackground
+					/>
+				)}
 
 				<Conditional if={!isOpenDated}>
 					<Section>

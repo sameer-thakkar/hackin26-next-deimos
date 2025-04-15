@@ -2015,7 +2015,7 @@ export const DA = {
 			'Retningslinjer: Denne ordning bliver ugyldig, hvis gæsten indløser eller anvender nogen som helst del af billetten før annulleringen. I sådanne tilfælde gælder standardafbestillingsreglerne, og der gives ikke nogen yderligere refundering.',
 		FLEXI_CANCEL_AT: 'Fleksibel afbestilling for blot {0}',
 		INSTANT_REFUND:
-			'Fuld refundering med det samme, hvis du annullerer {0} timer før oplevelsens starttidspunkt.',
+			'Fuld refundering med det samme, hvis du annullerer {0} timer før oplevelsens starttidspunkt. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Gebyr for fleksibel afbestilling',
 		TICKETS_CONFIRMED:
 			'Dine billetter er blevet bekræftet! For en sikkerheds skyld vil dine billetter først være synlige 24 timer før oplevelsens starttidspunkt.',

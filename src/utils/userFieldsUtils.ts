@@ -1,5 +1,7 @@
 import type { Booking } from 'src/types/booking';
 
+import { capitalizeFirstLetterAndLowercaseRest } from './stringUtils';
+
 /**
  * Merges the userFields arrays from the given `bookings` object into a single array of userFields (booking.userFields),
  * removing any duplicate fields. Uniqueness is determined by the combination of field name, data type, type, displayName and description.
@@ -46,3 +48,16 @@ export function mergeUserFields(bookings: { [id: number]: Booking }) {
 
 	return mergedUserFields;
 }
+
+export const getDisplayName = (displayName: string, lang = 'en') => {
+	const result =
+		lang === 'en'
+			? capitalizeFirstLetterAndLowercaseRest(displayName)
+			: displayName;
+
+	if (displayName === 'WEIGHT') {
+		return `${result} in kgs`;
+	}
+
+	return result;
+};
