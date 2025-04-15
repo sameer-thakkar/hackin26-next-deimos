@@ -56,4 +56,5 @@ export type TLongDescriptorData = {
 	boldSubtext?: boolean;
 	actionLabel?: string;
 	action?: () => void;
+	reversedColumn?: boolean;
 };

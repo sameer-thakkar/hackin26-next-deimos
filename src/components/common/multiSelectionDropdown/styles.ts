@@ -73,11 +73,10 @@ export const BottomSheetHeaderText = styled.h2`
 export const BottomSheetInnerContainer = styled.div`
 	max-height: 21.125rem;
 	overflow-y: scroll;
-	padding: 0 1.5rem;
 
 	background-color: transparent;
 	& > label {
-		padding: 0.75rem 0;
+		padding: 0.75rem 1.5rem;
 
 		&:not(:last-child) {
 			border-bottom: 0.0625rem solid ${colors.GREY_DS.G6} !important;

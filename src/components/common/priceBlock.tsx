@@ -40,7 +40,7 @@ export const StyledPriceBlock = styled.div<{ $isPinnedCard: boolean }>`
 
 	.tour-price {
 		grid-area: price;
-		color: ${colors.GREY['66']};
+		color: ${colors.GREY['44']};
 		margin-right: 0.125rem;
 		${({ $isPinnedCard }) =>
 			$isPinnedCard

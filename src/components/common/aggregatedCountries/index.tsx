@@ -6,10 +6,8 @@ import type { TAggregatedCountriesProps } from 'Components/common/aggregatedCoun
 import {
 	CountryFlagItem,
 	CountryFlagsContainer,
-	TopBorder,
 	WrapperContainer,
 } from 'Components/common/aggregatedCountries/style';
-import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import Image from 'Components/common/image';
 
@@ -69,10 +67,6 @@ const AggregatedCountries = ({
 
 	return (
 		<>
-			<Conditional if={isMobile}>
-				<TopBorder />
-			</Conditional>
-
 			<WrapperContainer
 				ref={wrapperRef}
 				$hasSlideAnimation={slideAnimation}

@@ -888,7 +888,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 
 .c35 .tour-price {
   grid-area: price;
-  color: #666666;
+  color: #444;
   margin-right: 0.125rem;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 17px;

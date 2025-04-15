@@ -26,7 +26,6 @@ import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchCities } from 'Thunks/city';
 import { fetchProduct } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { resetBookingStore } from 'Actions/booking';
 import { changeCity } from 'Actions/city';

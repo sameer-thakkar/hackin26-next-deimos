@@ -148,7 +148,6 @@ const LongDescriptors = ({
 	const [showOhTable, setShowOhTable] = useState(false);
 	const [operatingHoursTableInfo, setOperatingHoursTableInfo] =
 		useState<TOperatingHoursTableInfo | null>(null);
-	const [experienceDescriptors, setExperienceDescriptors] = useState([]);
 	const isMobile = useSelector(
 		state => getDeviceType(state) === DEVICE_TYPE.MOBILE,
 	);
@@ -413,6 +412,48 @@ const LongDescriptors = ({
 		return acc;
 	}, {} as Record<string, string[]>);
 
+	const setupOperatingHours = useCallback(() => {
+		const hasOperatingHours =
+			poiInfo?.length &&
+			poiInfo.some(
+				(poiData: TPoiData) => poiData.operatingSchedules?.length,
+			) &&
+			!!product.operatingScheduleInfo;
+
+		if (hasOperatingHours) {
+			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo.map(
+				({ name, operatingSchedules }: TPoiData) =>
+					getOperatingHoursInfo(
+						name,
+						operatingSchedules,
+						experienceTimezone,
+					),
+			);
+
+			if (operatingHoursInfo.length > 1) {
+				setOperatingHoursTableInfo({
+					isCombo: true,
+					daySchedules: operatingHoursInfo
+						.filter(info => info?.operatingDaySchedules?.length > 1)
+						.map(({ poiName, operatingDaySchedules }) => ({
+							poiName,
+							operatingDaySchedules,
+						})),
+				});
+			} else {
+				const { operatingDaySchedules } = operatingHoursInfo[0];
+				setOperatingHoursTableInfo({
+					isCombo: false,
+					daySchedules: operatingDaySchedules,
+				});
+			}
+		}
+	}, [poiInfo, experienceTimezone, product.operatingScheduleInfo]);
+
+	useEffect(() => {
+		setupOperatingHours();
+	}, [setupOperatingHours]);
+
 	const getDescriptorsData = useCallback(() => {
 		const availableDescriptors = descriptors
 			.filter(
@@ -450,34 +491,6 @@ const LongDescriptors = ({
 		if (hasOperatingHours) {
 			availableDescriptors.push(ProductDescriptor.OPERATING_HOURS);
 
-			const operatingHoursInfo: OperatingHoursInfo[] = poiInfo.map(
-				({ name, operatingSchedules }: TPoiData) =>
-					getOperatingHoursInfo(
-						name,
-						operatingSchedules,
-						experienceTimezone,
-					),
-			);
-
-			if (operatingHoursInfo.length > 1) {
-				setOperatingHoursTableInfo({
-					isCombo: true,
-					daySchedules: operatingHoursInfo
-						.filter(info => info?.operatingDaySchedules?.length > 1)
-						.map(({ poiName, operatingDaySchedules }) => ({
-							poiName,
-							operatingDaySchedules,
-						})),
-				});
-			} else {
-				const { operatingDaySchedules } = operatingHoursInfo[0];
-
-				setOperatingHoursTableInfo({
-					isCombo: false,
-					daySchedules: operatingDaySchedules,
-				});
-			}
-
 			const operatingHourDescriptorData = getOperatingHoursDescriptorData(
 				product.operatingScheduleInfo,
 			);
@@ -501,18 +514,26 @@ const LongDescriptors = ({
 			}
 		}
 
-		const mappedDescriptorsList: any = DESCRIPTORS_RANKING.filter(
+		const mappedDescriptorsList = DESCRIPTORS_RANKING.filter(
 			(code: string) => availableDescriptors.includes(code),
 		).map((code: string) => LONG_DESCRIPTORS_MAP[code]);
 
 		return mappedDescriptorsList;
-	}, [lang, cancellationInsuranceABTestingVariant]);
+	}, [
+		cancellationInsuranceABTestingVariant,
+		poiInfo,
+		product,
+		excludedDescriptors,
+		descriptors,
+		minDuration,
+		maxDuration,
+		id,
+		hasFlexibleCancellation,
+		cancellationPolicy,
+		showOperatingHours,
+	]);
 
-	useEffect(() => {
-		const mappedDescriptorsList = getDescriptorsData();
-
-		setExperienceDescriptors(mappedDescriptorsList);
-	}, [getDescriptorsData]);
+	const experienceDescriptors = getDescriptorsData();
 
 	return (
 		<LongDescriptorsWrapper>
@@ -556,7 +577,7 @@ const LongDescriptors = ({
 								<RenderOneOf
 									positionalConditions={[
 										!action || !operatingHoursTableInfo,
-										action,
+										!!action,
 									]}
 								>
 									<DescriptorTitle className='descriptor-label'>

@@ -131,6 +131,7 @@ const CollectionHeader = styled.h3<{ topAttrVariant: boolean }>`
 		background: ${colors.GREY_DS.G2};
 		color: ${colors.WHITE};
 		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+		line-height: 17px;
 	}
 
 	@media (max-width: 768px) {

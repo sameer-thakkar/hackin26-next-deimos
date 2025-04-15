@@ -7,6 +7,9 @@ export const StyledTab = styled.button`
 	background-color: transparent;
 	border: none;
 	cursor: ${p => (p.disabled ? 'default' : 'pointer')};
+	@media (max-width: 768px) {
+		border-bottom: 1px solid ${colors.GREY_DS.G6};
+	}
 `;
 export const TabPanelContainer = styled.div<{ active: boolean }>`
 	display: ${p => (p.active ? 'flex' : 'none')};
@@ -30,8 +33,6 @@ export const TabsHolder = styled.div`
 	width: 100%;
 
 	@media (max-width: 768px) {
-		border-bottom: 1px solid ${colors.GREY_DS.G6};
-
 		.spacer {
 			display: block;
 			min-width: 1.5rem;

@@ -1,12 +1,9 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css, keyframes } from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-import { css as pixieCss } from '@headout/pixie/css';
 
 export const StyledContainer = styled.div<{
 	$isOnSelectPage?: boolean;

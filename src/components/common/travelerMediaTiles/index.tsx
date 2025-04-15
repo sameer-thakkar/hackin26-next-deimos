@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 
+import { Text } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 
 import Conditional from 'Components/common/conditional';
@@ -32,7 +33,6 @@ import {
 	StyledHeadingWrapper,
 	StyledImage,
 } from './style';
-import { Text } from '@headout/eevee';
 
 const Swiper = dynamic(() =>
 	import(

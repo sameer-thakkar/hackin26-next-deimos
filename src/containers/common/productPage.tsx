@@ -40,7 +40,6 @@ import {
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import { fetchProduct } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import {

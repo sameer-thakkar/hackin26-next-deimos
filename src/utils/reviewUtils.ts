@@ -1,3 +1,5 @@
+import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
+
 import dayjs from 'Utils/dayjsUtil';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import { hashCode } from 'Utils/integerUtils';
@@ -7,7 +9,6 @@ import {
 } from 'Utils/productUtils';
 
 import type { TReview } from 'ReduxTypes/review';
-import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 
 import { strings } from 'Constants/strings';
 

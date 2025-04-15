@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Link, Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -56,7 +57,6 @@ import {
 	StyledLinkWrapper,
 	verifiedReviewContainer,
 } from './style';
-import { css } from '@headout/pixie/css';
 
 export default function ReviewElement({
 	nonCustomerName,
