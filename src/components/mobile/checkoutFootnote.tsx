@@ -36,7 +36,7 @@ const Layout = styled.div<{
 }>`
 	padding: 1rem;
 	padding-bottom: ${({ $extraBottomSpacing }) =>
-		$extraBottomSpacing ? '4.125rem' : '2.75rem'};
+		$extraBottomSpacing ? '4.75rem' : '2.75rem'};
 	background-color: ${({ $hasWhiteBackground }) =>
 		$hasWhiteBackground ? colors.WHITE : colors.GREY_DS.G8};
 	display: flex;
@@ -55,7 +55,7 @@ const TermsLayout = styled.div`
 	display: flex;
 	flex-direction: column;
 	gap: 0.25rem;
-	padding-top: 0.75rem;
+	padding-top: 1rem;
 	${StyledTermsSection} {
 		margin-bottom: revert;
 	}

@@ -34,7 +34,7 @@ const PaymentLayout = styled(FormFieldsLayout)<{
 }>`
 	border-bottom: revert;
 	padding-bottom: ${({ $hasOnlySinglePaymentMethod }) =>
-		$hasOnlySinglePaymentMethod ? '1rem' : 0};
+		$hasOnlySinglePaymentMethod ? '1.25rem' : 0};
 	gap: 0;
 `;
 
