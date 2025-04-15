@@ -1527,6 +1527,24 @@ export const RU = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Миллионы людей путешествуют с нами',
+		SORTING: {
+			MOST_RELEVANT: 'Самые актуальные',
+			MOST_RECENT: 'Самые новые',
+			SORT_BY: 'Сортировать по',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ звёзд',
+			EQUAL_TO_3: '3 звезды',
+			LESS_THAN_3: '< 3 звёзд',
+			WITH_IMAGES: 'С картинками',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING: 'Мы не смогли найти отзывы по вашим фильтрам.',
+			CTA: 'Показать все отзывы',
+		},
+		VERIFIED_REVIEW: 'Проверенный отзыв партнера',
+		REVIEW_SECTION_HEADER: 'Что говорят наши гости',
+		TRUST_VB_TAG: 'Проверенное бронирование',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} — на ваш лад',

@@ -1515,6 +1515,25 @@ export const SV = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Miljontals älskar att resa med oss',
+		SORTING: {
+			MOST_RELEVANT: 'Mest relevant',
+			MOST_RECENT: 'Senaste',
+			SORT_BY: 'Sortera efter',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ stjärnor',
+			EQUAL_TO_3: '3 stjärnor',
+			LESS_THAN_3: '< 3 stjärnor',
+			WITH_IMAGES: 'Med bilder',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Vi kunde inte hitta recensioner som matchar ditt valda filter.',
+			CTA: 'Visa alla recensioner',
+		},
+		VERIFIED_REVIEW: 'Verifierad partnerrecension',
+		REVIEW_SECTION_HEADER: 'Så här säger våra gäster',
+		TRUST_VB_TAG: 'Verifierad bokning',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, på ditt sätt',

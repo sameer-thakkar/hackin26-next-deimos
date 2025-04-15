@@ -1521,6 +1521,25 @@ export const DA = {
 	REVIEW_SECTION: {
 		HEADING:
 			'Millioner af mennesker benytter Headout, når de skal ud og opleve verden',
+		SORTING: {
+			MOST_RELEVANT: 'Mest relevant',
+			MOST_RECENT: 'Seneste',
+			SORT_BY: 'Sortér efter',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ stjerner',
+			EQUAL_TO_3: '3 stjerner',
+			LESS_THAN_3: '< 3 stjerner',
+			WITH_IMAGES: 'Med billeder',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Vi kunne ikke finde nogen anmeldelser, der passer til dine filtre.',
+			CTA: 'Vis alle anmeldelser',
+		},
+		VERIFIED_REVIEW: 'Verificeret partneranmeldelse',
+		TRUST_VB_TAG: 'Bekræftet booking',
+		REVIEW_SECTION_HEADER: 'Hvad vores gæster siger',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} på din måde',

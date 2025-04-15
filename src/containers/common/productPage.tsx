@@ -82,7 +82,6 @@ type ProductPageElementsProps = {
 	changeCity: (...args: any[]) => any;
 	setBookingVariantId: (...args: any[]) => any;
 	changeLocalizedContentLanguage: (payload: { lang: string }) => void;
-	fetchReviews: TProductPageStoreProps['fetchReviews'];
 	host: string;
 	variantId?: number;
 	countryCode?: string;
@@ -409,7 +408,6 @@ const mapDispatchToProps = {
 	setBookingStage: setBookingStage,
 	setBookingVariantId: setBookingVariantId,
 	changeLocalizedContentLanguage: changeLocalizedContentLanguage,
-	fetchReviews: fetchReviewsByTgid,
 };
 
 const connectProductPage = connect(mapStateToProps, mapDispatchToProps);

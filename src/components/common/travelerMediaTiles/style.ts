@@ -6,6 +6,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { css as pixieCss } from '@headout/pixie/css';
+
 export const StyledContainer = styled.div<{
 	$isOnSelectPage?: boolean;
 }>`
@@ -37,21 +39,13 @@ export const StyledHeadingWrapper = styled.div`
 	}
 `;
 
-export const StyledHeading = styled.div<{
-	$isOnSelectPage?: boolean;
-}>`
-	${({ $isOnSelectPage }) =>
-		$isOnSelectPage
-			? getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)
-			: getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+export const heading = pixieCss({
+	marginBottom: 'space.20',
 
-	margin-bottom: 1.5rem;
-	color: ${colors.GREY_DS.G2};
-
-	@media (max-width: 768px) {
-		margin-bottom: 1rem;
-	}
-`;
+	'@media (max-width: 768px)': {
+		marginBottom: 'space.16',
+	},
+});
 
 const shimmer = keyframes`
   from {

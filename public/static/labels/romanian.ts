@@ -1535,6 +1535,24 @@ export const RO = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Milioane de oameni iubesc să ne aleaga',
+		SORTING: {
+			MOST_RELEVANT: 'Cel mai relevant',
+			MOST_RECENT: 'Cel mai recent',
+			SORT_BY: 'Sortare după',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ stele',
+			EQUAL_TO_3: '3 stele',
+			LESS_THAN_3: '< 3 stele',
+			WITH_IMAGES: 'Cu imagini',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING: 'Nu am găsit recenzii care să corespundă filtrelor.',
+			CTA: 'Toate recenziile',
+		},
+		VERIFIED_REVIEW: 'Recenzie verificată a partenerului',
+		REVIEW_SECTION_HEADER: 'Ce spun oaspeții noștri',
+		TRUST_VB_TAG: 'Rezervare verificată',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, cum vă doriți',

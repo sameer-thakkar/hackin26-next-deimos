@@ -71,7 +71,7 @@ export const WrapperContainer = styled.div<{ $hasSlideAnimation?: boolean }>`
 	@media only screen and (min-width: 768px) {
 		border-top: none;
 		margin-left: 0;
-		width: 98%;
+		width: 100%;
 		border-radius: 0.5rem;
 		align-items: center;
 

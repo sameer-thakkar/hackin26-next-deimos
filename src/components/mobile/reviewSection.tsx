@@ -1,11 +1,14 @@
-import React from 'react';
+import React, { Suspense } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import cookies from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Button } from '@headout/eevee';
+import { Button, Text } from '@headout/eevee';
+import { EmptyState as ReviewEmptyState } from '@headout/espeon/components/ReviewSection/component/EmptyState';
+import { Filters as ReviewFilterAndSorter } from '@headout/espeon/components/ReviewSection/component/Filters';
+import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 import { css as pixieCss } from '@headout/pixie/css';
 
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
@@ -22,11 +25,20 @@ import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import {
+	fetchFilteredReviews,
+	getRatingFilterLabel,
+	getSortTypeLabel,
+} from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
-import { SELECT_PAGE } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 import {
 	DEFAULT_TOP_REVIEWS_COUNT,
 	HSID_DEFAULT_VALUE,
@@ -69,6 +81,10 @@ const buttonWrapper = pixieCss({
 	color: 'semantic.text.grey.1 !important',
 });
 
+const reviewsHeading = pixieCss({
+	marginTop: 'space.24',
+});
+
 type Props = {
 	userReviews?: any;
 	averageRating?: number;
@@ -92,7 +108,23 @@ type Props = {
 	isInModal?: boolean;
 };
 
-type State = any;
+type State = {
+	showCount: number;
+	paginationStep: number;
+	allReviews: any[];
+	displaySortOptionsDrawer: boolean;
+	sortOptionSelected: string | undefined;
+	sortType: string;
+	finalSortType: string;
+	experimentVariant: string | null;
+	isExperimentTracked: boolean;
+	reviewRatingFilter: EReviewRatingFilter | null;
+	reviewSortType: EReviewSortType;
+	hasMediaFilter: boolean;
+	offset: number | null;
+	isFetching: boolean;
+	topReviewIds?: any[];
+};
 
 class ReviewSection extends React.PureComponent<Props, State> {
 	state = {
@@ -105,20 +137,82 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		finalSortType: 'MOST_RELEVANT',
 		experimentVariant: null,
 		isExperimentTracked: false,
+		reviewRatingFilter: null as EReviewRatingFilter | null,
+		reviewSortType: EReviewSortType.MostRecent,
+		hasMediaFilter: false,
+		offset: this.props.userReviews
+			? Math.max(5, this.props.userReviews.length || 0)
+			: 0,
+		isFetching: !this.props.userReviews?.length,
 		topReviewIds: [],
+	};
+
+	fetchReviews = async (
+		hasMediaFilter = false,
+		reviewRatingFilter: EReviewRatingFilter | null = null,
+		reviewSortType = EReviewSortType.MostRelevant,
+		offset: number | null = 0,
+	) => {
+		try {
+			if (offset === null) return;
+			this.setState({ isFetching: true });
+
+			const { currentLanguage, product } = this.props;
+			const { id } = product;
+
+			const reviewsData = await fetchFilteredReviews({
+				id,
+				language: currentLanguage ?? 'en',
+				offset,
+				reviewRatingFilter,
+				reviewSortType,
+				hasMediaFilter,
+			});
+
+			this.setState({ isFetching: false });
+
+			const {
+				result: { reviews: receivedReviews },
+			} = reviewsData ?? {};
+
+			const { items: newReviews = [], nextOffset = null } =
+				receivedReviews;
+
+			const updatedReviews =
+				offset === 0
+					? newReviews
+					: [...this.state.allReviews, ...newReviews];
+
+			this.setState({
+				allReviews: updatedReviews,
+				offset: nextOffset,
+				showCount: updatedReviews.length,
+			});
+		} catch (error) {
+			this.setState({ isFetching: false });
+			return;
+		}
 	};
 
 	onShowMoreClick = (e: any) => {
 		e.stopPropagation(); // prevent Accordion Collapse
 		this.props?.trackReviewsClicks?.();
-		const showAllReviewsCount = this.getShowAllReviewsCount();
-		const count =
-			this.state.showCount + this.state.paginationStep >
-			showAllReviewsCount
-				? showAllReviewsCount
-				: this.state.showCount + this.state.paginationStep;
-		this.setState({ showCount: count });
+
+		const { hasMediaFilter, reviewRatingFilter, reviewSortType, offset } =
+			this.state;
+		this.fetchReviews(
+			hasMediaFilter,
+			reviewRatingFilter,
+			reviewSortType,
+			offset,
+		);
+
+		trackEvent({
+			eventName: 'Show More Reviews Clicked',
+			Label: 'Show more reviews',
+		});
 	};
+
 	onCollapsedShowMoreClick = (e: any) => {
 		if (this.props?.trackReviewsClicks) {
 			trackEvent({
@@ -132,14 +226,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 	};
 
 	getProcessedReviews = (showCount = 5) => {
-		if (this.props.showSortOption) {
-			return this.state.allReviews.slice(0, showCount);
-		}
-
-		if (!this.props.userReviews || this.props.userReviews.length === 0)
-			return [];
-
-		return this.props.userReviews.slice(0, showCount);
+		return this.state.allReviews.slice(0, showCount);
 	};
 
 	getShowAllReviewsCount = () =>
@@ -148,68 +235,8 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			: this.props.userReviews.length;
 
 	displaySortDrawer = () => {
-		this.setState((prevState: any) => ({
+		this.setState((prevState: State) => ({
 			displaySortOptionsDrawer: !prevState.displaySortOptionsDrawer,
-		}));
-	};
-
-	handleSortOptions = (e: any) => {
-		const sortType = e.target.dataset.sort;
-
-		this.setState(() => ({
-			sortOptionSelected: e.target.value,
-			sortType,
-		}));
-	};
-
-	applySort = () => {
-		switch (this.state.sortType) {
-			case 'LOW_TO_HIGH':
-				const ascendeingReviews = this.state.allReviews
-					.slice()
-					.sort((a: any, b: any) => a.rating - b.rating);
-				this.setState(() => ({
-					allReviews: ascendeingReviews,
-				}));
-
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					label: this.state.sortType,
-				});
-
-				break;
-
-			case 'HIGH_TO_LOW':
-				const descendingReviews = this.state.allReviews
-					.slice()
-					.sort((a: any, b: any) => b.rating - a.rating);
-				this.setState(() => ({
-					allReviews: descendingReviews,
-				}));
-
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					label: this.state.sortType,
-				});
-				break;
-
-			case 'MOST_RELEVANT':
-				this.setState(() => ({
-					allReviews: this.props.userReviews,
-				}));
-
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					label: this.state.sortType,
-				});
-				break;
-
-			default:
-				return;
-		}
-
-		this.setState(() => ({
-			displaySortOptionsDrawer: false,
 		}));
 	};
 
@@ -221,6 +248,98 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		trackEvent({
 			eventName: 'Sort By Drawer Closed',
 		});
+	};
+
+	handleSortTypeChange = (sortType: EReviewSortType) => {
+		this.setState(
+			{
+				offset: 0,
+				reviewSortType: sortType,
+			},
+			() => {
+				const { hasMediaFilter, reviewRatingFilter } = this.state;
+				this.fetchReviews(
+					hasMediaFilter,
+					reviewRatingFilter,
+					sortType,
+					0,
+				);
+			},
+		);
+
+		const { product, currentLanguage } = this.props;
+		const { allReviews } = this.state;
+
+		const {
+			id,
+			reviewsDetails: { averageRating },
+		} = product;
+
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.REVIEW_SORT_BY_CLICKED,
+			[ANALYTICS_PROPERTIES.SORTING_CRITERA]: sortType,
+			[ANALYTICS_PROPERTIES.TGID]: id,
+			[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Mobile',
+			[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]: allReviews.length,
+			[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+		});
+	};
+
+	handleFilterChange = ({
+		rating,
+		withImages,
+	}: {
+		rating: EReviewRatingFilter | null;
+		withImages: boolean;
+	}) => {
+		const { product, currentLanguage } = this.props;
+		const { allReviews, reviewRatingFilter, hasMediaFilter } = this.state;
+
+		const index = Object.values(EReviewRatingFilter).findIndex(
+			currRating => currRating === rating,
+		);
+
+		const {
+			id,
+			reviewsDetails: { averageRating },
+		} = product;
+
+		if (rating !== reviewRatingFilter)
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+				[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
+					getRatingFilterLabel(index),
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
+				[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Mobile',
+				[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]: allReviews.length,
+				[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+			});
+
+		if (withImages !== hasMediaFilter)
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+				[ANALYTICS_PROPERTIES.FILTER_CRITERIA]: 'With Images',
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
+				[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Mobile',
+				[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]: allReviews.length,
+				[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+				[ANALYTICS_PROPERTIES.IS_SELECTED]: withImages,
+			});
+
+		this.setState(
+			{
+				offset: 0,
+				reviewRatingFilter: rating,
+				hasMediaFilter: withImages,
+			},
+			() => {
+				const { reviewSortType } = this.state;
+				this.fetchReviews(withImages, rating, reviewSortType, 0);
+			},
+		);
 	};
 
 	componentDidMount() {
@@ -238,11 +357,11 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		if (
 			!hsid ||
 			hsid === HSID_DEFAULT_VALUE ||
-			(this as any).isExperimentTracked
+			this.state.isExperimentTracked
 		)
 			return;
 
-		if (!(this as any).isExperimentTracked && !this.props.isOnSelectPage) {
+		if (!this.state.isExperimentTracked && !this.props.isOnSelectPage) {
 			this.setState({ isExperimentTracked: true });
 
 			const ABTestingVariant = getABTestingVariantBySandboxId(
@@ -261,11 +380,10 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			ratingsCount,
 			averageRating,
 			ratingsSplit,
-			showSortOption,
 			currentLanguage,
 			travelerMediaData,
 			fetchTravelerMedia,
-			product: { id },
+			product: { id, reviewsDetails },
 			reviewCountries,
 			topReviews,
 			hideUserMedia,
@@ -274,12 +392,14 @@ class ReviewSection extends React.PureComponent<Props, State> {
 
 		const {
 			showCount,
-			sortOptionSelected,
-			displaySortOptionsDrawer,
 			experimentVariant,
+			isFetching,
+			reviewRatingFilter,
+			hasMediaFilter,
+			reviewSortType,
 		} = this.state;
-		const userReviews = this.getProcessedReviews(showCount);
-		const reviewSectionComps = [...userReviews].map(
+		const allReviews = this.getProcessedReviews(showCount);
+		const reviewSectionComps = [...allReviews].map(
 			(userReview: any, index: any) => {
 				if (
 					this.state?.topReviewIds?.includes(userReview?.id as never)
@@ -291,6 +411,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						key={index + userReview?.id}
 						experimentVariant={experimentVariant}
 						currentLanguage={currentLanguage}
+						isPartner={userReview.source === 'PARTNER'}
 						{...userReview}
 					/>
 				);
@@ -382,27 +503,35 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					</>
 				</Conditional>
 
-				<Conditional if={showSortOption}>
-					<SortOptions
-						displaySortDrawer={this.displaySortDrawer}
-						sortOptionSelected={sortOptionSelected}
-						displaySortOptionsDrawer={displaySortOptionsDrawer}
-						handleSortOptions={this.handleSortOptions}
-						applySort={this.applySort}
-						closeDrawerHandler={this.closeDrawerHandler}
-					/>
-				</Conditional>
+				<Text
+					textStyle={'Semantics/Heading/Regular'}
+					className={reviewsHeading}
+				>
+					{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+				</Text>
 
-				<Conditional if={userReviews && userReviews.length > 0}>
+				<Suspense>
+					<ReviewFilterAndSorter
+						currentSortType={reviewSortType}
+						currentRatingFilter={reviewRatingFilter}
+						showOnlyReviewsWithMedia={hasMediaFilter}
+						displayConfig={reviewsDetails?.displayConfig}
+						isDesktop={false}
+						onSortTypeChange={this.handleSortTypeChange}
+						onFilterChange={this.handleFilterChange}
+						labels={strings.REVIEW_SECTION}
+						getRatingFilterLabel={getRatingFilterLabel}
+						getSortTypeLabel={getSortTypeLabel}
+					/>
+				</Suspense>
+
+				<Conditional if={allReviews && allReviews.length > 0}>
 					<>
 						{topReviewSectionComps}
 						{reviewSectionComps}
 
 						<Conditional
-							if={
-								showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
-								showCount < this.getShowAllReviewsCount()
-							}
+							if={showCount >= DEFAULT_TOP_REVIEWS_COUNT}
 						>
 							{collapsed ? (
 								<div className={buttonWrapper}>
@@ -426,11 +555,35 @@ class ReviewSection extends React.PureComponent<Props, State> {
 										btnType='black'
 										primaryText={strings.PPPR_SHOW_MORE_CTA}
 										onClick={this.onShowMoreClick}
+										state={
+											isFetching ? 'loading' : 'default'
+										}
 									/>
 								</div>
 							)}
 						</Conditional>
 					</>
+				</Conditional>
+
+				<Conditional if={!allReviews || allReviews.length === 0}>
+					<ReviewEmptyState
+						labels={strings.REVIEW_SECTION}
+						onClick={() => {
+							this.setState(
+								{
+									reviewRatingFilter: null,
+									hasMediaFilter: false,
+									reviewSortType:
+										EReviewSortType.MostRelevant,
+									sortType: 'MOST_RELEVANT',
+									offset: 0,
+								},
+								() => {
+									this.fetchReviews();
+								},
+							);
+						}}
+					/>
 				</Conditional>
 			</Wrapper>
 		);

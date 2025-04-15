@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
@@ -23,14 +24,15 @@ import type {
 	TReviewMediaMappedToReview,
 } from './interface';
 import {
+	heading,
 	MobileCarousel,
 	ModalContainer,
 	ModalStoryContainer,
 	StyledContainer,
-	StyledHeading,
 	StyledHeadingWrapper,
 	StyledImage,
 } from './style';
+import { Text } from '@headout/eevee';
 
 const Swiper = dynamic(() =>
 	import(
@@ -312,7 +314,12 @@ const TravelerMedia = ({
 		<StyledContainer $isOnSelectPage={isOnSelectPage}>
 			<StyledHeadingWrapper>
 				<Conditional if={!isOnSelectPage}>
-					<StyledHeading>{strings.TRAVELER_MEDIA}</StyledHeading>
+					<Text
+						textStyle={'Semantics/Heading/Regular'}
+						className={heading}
+					>
+						{strings.TRAVELER_MEDIA}
+					</Text>
 				</Conditional>
 
 				<Conditional if={carouselItems?.length > 4 && isDesktop}>
@@ -348,37 +355,41 @@ const TravelerMedia = ({
 			</RenderOneOf>
 
 			<Conditional if={reviewIndex !== -1}>
-				<ModalContainer>
-					<Modal
-						open={showStoryCarousel}
-						containerClassName={'story-modal-container'}
-						contentClassName={'core-modal-content'}
-						onRequestClose={() => {
-							setShowStoryCarousel(false);
-							trackEvent({
-								eventName: 'Story Mode Closed',
-							});
-						}}
-						// @ts-expect-error TS(2769): No overload matches this call.
-						dimensionsStyle={{
-							marginTop: '6.25rem',
-							marginBottom: '6.25rem',
-						}}
-					>
-						<ModalStoryContainer>
-							<MultiSlideStoryCarousel
-								reviewIndex={reviewIndex}
-								mediaIndex={mediaIndex ?? 0}
-								reviews={reviews}
-								onUpdateMediaIndex={onUpdateMediaIndex}
-								onUpdateReviewIndex={setReviewIndex}
-								isDesktop={isDesktop}
-								hideCarousel={() => setShowStoryCarousel(false)}
-								skipFullscreen={isOnSelectPage}
-							/>
-						</ModalStoryContainer>
-					</Modal>
-				</ModalContainer>
+				{createPortal(
+					<ModalContainer>
+						<Modal
+							open={showStoryCarousel}
+							containerClassName={'story-modal-container'}
+							contentClassName={'core-modal-content'}
+							onRequestClose={() => {
+								setShowStoryCarousel(false);
+								trackEvent({
+									eventName: 'Story Mode Closed',
+								});
+							}}
+							// @ts-expect-error TS(2769): No overload matches this call.
+							dimensionsStyle={{
+								marginTop: '6.25rem',
+								marginBottom: '6.25rem',
+							}}
+						>
+							<ModalStoryContainer>
+								<MultiSlideStoryCarousel
+									reviewIndex={reviewIndex}
+									mediaIndex={mediaIndex ?? 0}
+									reviews={reviews}
+									onUpdateMediaIndex={onUpdateMediaIndex}
+									onUpdateReviewIndex={setReviewIndex}
+									isDesktop={isDesktop}
+									hideCarousel={() =>
+										setShowStoryCarousel(false)
+									}
+								/>
+							</ModalStoryContainer>
+						</Modal>
+					</ModalContainer>,
+					document.body.querySelector('#review-media-gallery')!,
+				)}
 			</Conditional>
 		</StyledContainer>
 	);

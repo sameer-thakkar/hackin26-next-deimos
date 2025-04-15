@@ -344,7 +344,11 @@ const ContentOverlay = styled.div`
 	height: 100%;
 	width: 100%;
 	top: 0;
-	z-index: 200000;
+	/**
+	 * because of the z-index of the header (100001)
+	 * we need to set a higher z-index
+	*/
+	z-index: 100002;
 	background: white;
 
 	.header-title {
@@ -372,6 +376,7 @@ const OverlayBodyContainer = styled.div`
 	flex: 1;
 	overflow: hidden;
 	overflow-y: scroll;
+	padding-top: 1rem;
 `;
 
 const OverlayFooterContainer = styled.div`
@@ -632,14 +637,13 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		const { location, product, fetchReviews, id, lang } = this.props;
+		const { location, product } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
-		fetchReviews({ tgId: id as string, lang, limit: 500 });
 
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
@@ -854,6 +858,7 @@ class ProductPageElements extends ProductPageBase {
 		} = reviewsDetails;
 		const userReviews = getReviewsWithImageUrls(reviews);
 		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
+
 		const header = (
 			<SimpleHeader
 				className='header-title'

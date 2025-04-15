@@ -7,6 +7,11 @@ import {
 } from 'Utils/productUtils';
 
 import type { TReview } from 'ReduxTypes/review';
+import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
+
+import { strings } from 'Constants/strings';
+
+import { addQueryParamsToUrl } from './urlUtils';
 
 /** ORIGINAL AUTHOR: Debanwita Mahato
  *
@@ -116,6 +121,82 @@ export const getReviewsFromStore = (
 
 export const evaluateReviewStoreKey = (tourGroupId: any, filterType: any) => {
 	return `${tourGroupId}-${filterType}`;
+};
+
+export const getRatingFilterLabel = (index: number, isLocalized = false) => {
+	const sortType = Object.values(EReviewRatingFilter)[index];
+
+	if (isLocalized)
+		switch (sortType) {
+			case EReviewRatingFilter.EqualTo3:
+				return strings.REVIEW_SECTION.FILTERING.EQUAL_TO_3;
+			case EReviewRatingFilter.GreaterThan4:
+				return strings.REVIEW_SECTION.FILTERING.GREATER_THAN_4;
+			default:
+				return strings.REVIEW_SECTION.FILTERING.LESS_THAN_3;
+		}
+	switch (sortType) {
+		case EReviewRatingFilter.EqualTo3:
+			return '3 stars';
+		case EReviewRatingFilter.GreaterThan4:
+			return '4+ stars';
+		default:
+			return '<3 stars';
+	}
+};
+
+export const getSortTypeLabel = (index: number) => {
+	const sortType = Object.values(EReviewSortType)[index];
+	switch (sortType) {
+		case EReviewSortType.MostRecent:
+			return strings.REVIEW_SECTION.SORTING.MOST_RECENT;
+		case EReviewSortType.MostRelevant:
+			return strings.REVIEW_SECTION.SORTING.MOST_RELEVANT;
+		default:
+			return '';
+	}
+};
+
+export const fetchFilteredReviews = async ({
+	id,
+	language = 'en',
+	offset = 0,
+	reviewRatingFilter = null,
+	reviewSortType = EReviewSortType.MostRelevant,
+	hasMediaFilter = false,
+}: {
+	id: string;
+	language: string;
+	offset?: number | null;
+	reviewRatingFilter?: EReviewRatingFilter | null;
+	reviewSortType?: EReviewSortType | null;
+	hasMediaFilter?: boolean | null;
+}) => {
+	const params = {
+		language,
+		limit: 5,
+		...(offset && {
+			offset: `${offset}`,
+		}),
+		...(reviewRatingFilter && {
+			'rating-filter': reviewRatingFilter,
+		}),
+		...(reviewSortType && {
+			'sort-type': reviewSortType,
+		}),
+		...(hasMediaFilter && {
+			'media-filter': 'true',
+		}),
+	};
+
+	const url = addQueryParamsToUrl(
+		`${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v6/tour-groups/${id}/reviews/`,
+		params,
+	);
+
+	const reviewsResponse = await fetch(new URL(url));
+
+	return await reviewsResponse.json();
 };
 
 export const getTopReviews = (allReviews: TReview[], limit = 5) => {

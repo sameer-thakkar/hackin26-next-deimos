@@ -13,6 +13,7 @@ export type TProps = TReview & {
 	onImageClick?: (index: number) => boolean;
 	isPopupItem?: boolean;
 	disableImageClick?: boolean;
+	isPartner?: boolean;
 } & TExpandedProp;
 
 export type TExpandedProp = {

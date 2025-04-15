@@ -321,6 +321,7 @@ class MyDocument extends Document {
 				<body>
 					<Main />
 					<NextScript />
+					<div id='review-media-gallery' />
 				</body>
 			</Html>
 		);

@@ -1521,6 +1521,24 @@ export const TR = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
+		SORTING: {
+			MOST_RELEVANT: 'En alakalı',
+			MOST_RECENT: 'En güncel',
+			SORT_BY: 'Sırala',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ yıldız',
+			EQUAL_TO_3: '3 yıldız',
+			LESS_THAN_3: '< 3 yıldız',
+			WITH_IMAGES: 'Fotoğraflı',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING: 'Seçtiğiniz filtrelere uygun yorum bulamadık.',
+			CTA: 'Tüm yorumları gör',
+		},
+		VERIFIED_REVIEW: 'Doğrulanmış ortak incelemesi',
+		REVIEW_SECTION_HEADER: 'Konuklarımızın görüşleri',
+		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, sizin yolunuz',

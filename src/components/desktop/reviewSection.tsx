@@ -1,12 +1,16 @@
-import { useEffect, useState } from 'react';
-import { connect } from 'react-redux';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import cookies from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
+import { Button, Text } from '@headout/eevee';
+import type { TModalRef } from '@headout/espeon/components/common/Modal';
+import { Modal } from '@headout/espeon/components/common/Modal';
+import { EmptyState as ReviewEmptyState } from '@headout/espeon/components/ReviewSection/component/EmptyState';
+import { Filters as ReviewFilterAndSorter } from '@headout/espeon/components/ReviewSection/component/Filters';
+import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 import { css as pixieCss } from '@headout/pixie/css';
 
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
@@ -21,19 +25,22 @@ import type {
 } from 'Components/common/travelerMediaTiles/interface';
 import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
-import { Chevron } from 'Assets/commonSvgs';
-
 import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { getReviewsPageUrl } from 'Utils/productUtils';
-import { getTravelerMedia } from 'Utils/stateUtils';
+import {
+	fetchFilteredReviews,
+	getRatingFilterLabel,
+	getSortTypeLabel,
+} from 'Utils/reviewUtils';
+import { getCurrentLanguageCode, getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
+import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	DEFAULT_TOP_REVIEWS_COUNT,
 	HSID_DEFAULT_VALUE,
@@ -42,7 +49,6 @@ import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
 
 const AggregatedCountries = dynamic(
 	() =>
@@ -51,9 +57,8 @@ const AggregatedCountries = dynamic(
 		),
 );
 
-const Wrapper = styled.div`
-	margin-bottom: 1.25rem;
-	width: 100%;
+const Wrapper = styled.div<{ $isPopup?: boolean }>`
+	width: ${({ $isPopup }) => ($isPopup ? '792px' : '100%')};
 `;
 
 const Ratings = styled.div<{ $hideBottomBorder?: boolean }>`
@@ -72,105 +77,10 @@ const RatingsGraph = styled.div`
 	padding-left: 2.5rem;
 	flex: 1 1 auto;
 	max-width: 28.375rem;
-	margin-right: 2%;
 `;
 
 const ReviewElementsWrapper = styled.div`
-	width: 98%;
-`;
-
-const SortContainer = styled.div`
-	margin-top: 1.5rem;
-	cursor: pointer;
-	position: relative;
-`;
-
-const SortTitleContainer = styled.div`
-	display: flex;
-	align-items: center;
-
-	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-	}
-
-	.sort-option {
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
-		margin: 0 0.5rem;
-	}
-
-	svg {
-		width: 0.75rem;
-	}
-`;
-
-const SortInputContainer = styled.div`
-	display: flex;
-	flex-direction: column;
-	background: ${colors.WHITE};
-	width: 16.5rem;
-	position: absolute;
-	top: 2.75rem;
-	z-index: 100;
-	padding: 1rem;
-	border: 1px solid ${colors.GREY.E2};
-	border-radius: 0.5rem;
-	box-shadow: 0px 0px 1px rgba(0, 0, 0, 0.1), 0px 2px 8px rgba(0, 0, 0, 0.1);
-
-	.sortInputField {
-		width: 100%;
-		margin-bottom: 1rem;
-		display: flex;
-
-		:last-child {
-			margin-bottom: 0;
-		}
-	}
-
-	.sortInputField > label {
-		width: 100%;
-		cursor: pointer;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)}
-	}
-
-	.radioContainer {
-		position: relative;
-	}
-
-	.radioContainer input {
-		cursor: pointer;
-		display: none;
-	}
-
-	.radioContainer .circle {
-		display: inline-block;
-		width: 1.25rem;
-		height: 1.25rem;
-		border-radius: 50%;
-		border: 1px solid ${colors.GREY.C4};
-		position: absolute;
-		right: 0;
-	}
-
-	.radioContainer:hover .circle {
-		border-color: ${colors.PURPS};
-	}
-
-	.radioContainer input:checked + .circle {
-		background: ${colors.PURPS};
-		border: none;
-	}
-
-	.radioContainer input:checked + .circle:before {
-		content: '';
-		width: 0.5rem;
-		height: 0.5rem;
-		background: ${colors.WHITE};
-		border-radius: 50%;
-		position: absolute;
-		top: 50%;
-		left: 50%;
-		transform: translate(-50%, -50%);
-	}
+	width: 100%;
 `;
 
 const buttonWrapper = pixieCss({
@@ -180,6 +90,16 @@ const buttonWrapper = pixieCss({
 		color: 'semantic.text.grey.1 !important',
 	},
 });
+
+const divider = pixieCss({
+	borderBottom: '1px dashed token(colors.core.grey.300)',
+});
+
+const reviewsHeading = pixieCss({
+	marginTop: 'space.32',
+});
+
+const PAGINATION_STEP = 5;
 
 type Props = {
 	product?: any;
@@ -195,55 +115,50 @@ type Props = {
 	travelerMediaData?: TTravelerMediaProps;
 	fetchTravelerMedia?: TFetchReviewsCallback;
 	reviewCountries?: TReviewCountries;
+	showPopup?: boolean;
 };
 
 const ReviewSection = ({
 	product,
 	params,
-	collapsed,
+	collapsed = false,
 	compactHeader,
 	showCount: initialShowCount,
 	totalReviews: totalReviewsCount,
 	onShowAllClick,
-	showSortOption,
 	travelerMediaData,
 	fetchTravelerMedia,
 	lang,
 	userReviews,
 	reviewCountries,
+	showPopup = true,
 }: Props) => {
 	const [showCount, setShowCount] = useState(initialShowCount || 3);
-	const [paginationStep] = useState(20);
-	const [showSortOptionsDropdown, setShowSortOptionsDropdown] =
-		useState(false);
-	const [sortOptionSelected, setSortOptionSelected] = useState(
-		strings.MOST_RELEVANT,
-	);
 	const [numberOfTimesShowMoreClicked, setNumberOfTimesShowMoreClicked] =
 		useState(0);
-	const [reviews, setReviews] = useState(userReviews);
+	const [reviews, setReviews] =
+		useState<TReviewMediasResponse['items']>(userReviews);
+	const [reviewRatingFilter, setReviewRatingFilter] =
+		useState<EReviewRatingFilter | null>(null);
+	const [reviewSortType, setReviewSortType] = useState<EReviewSortType>(
+		EReviewSortType.MostRelevant,
+	);
+	const [hasMediaFilter, setHasMediaFilter] = useState<boolean>(false);
+	const [offset, setOffset] = useState<number | null>(
+		!userReviews ? 0 : Math.max(5, userReviews?.length || 0),
+	);
+	const [isFetching, setIsFetching] = useState(!userReviews?.length);
 	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
 	const [experimentVariant, setExperimentVariant] = useState<string | null>(
 		null,
 	);
 	const cookie = cookies.get();
 	const hsid = cookie['h-sid'];
+	const modalRef = useRef<TModalRef>(null);
 
 	const { id } = product;
 
-	const handleFreeSpaceClick: EventListener = e => {
-		// @ts-ignore
-		if (!e?.target?.closest('.sort-container')) {
-			setShowSortOptionsDropdown(false);
-		}
-	};
-
-	useEffect(() => {
-		document.addEventListener('click', handleFreeSpaceClick, true);
-		return () => {
-			document.removeEventListener('click', handleFreeSpaceClick, true);
-		};
-	}, []);
+	const language = useSelector(state => getCurrentLanguageCode(state));
 
 	useEffect(() => {
 		if (!hsid || hsid === HSID_DEFAULT_VALUE || isExperimentTracked) return;
@@ -261,53 +176,59 @@ const ReviewSection = ({
 		}
 	}, [hsid]);
 
-	const handleSortOptions = (e: any) => {
-		const sortType = e.target.dataset.sort;
-		switch (sortType) {
-			case 'LOW_TO_HIGH':
-				const ascendeingReviews = reviews
-					.slice()
-					.sort((a: any, b: any) => a.rating - b.rating);
-				setReviews(ascendeingReviews);
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
+	const fetchReviews = useCallback(
+		async (
+			hasMediaFilter = false,
+			reviewRatingFilter: EReviewRatingFilter | null = null,
+			reviewSortType = EReviewSortType.MostRelevant,
+			offset: number | null = 0,
+		) => {
+			try {
+				if (offset === null) return;
+				setIsFetching(true);
+				const reviewsData = await fetchFilteredReviews({
+					id,
+					language,
+					offset,
+					reviewRatingFilter,
+					reviewSortType,
+					hasMediaFilter,
 				});
-				break;
 
-			case 'HIGH_TO_LOW':
-				const descendingReviews = reviews
-					.slice()
-					.sort((a: any, b: any) => b.rating - a.rating);
-				setReviews(descendingReviews);
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
-				});
-				break;
+				setIsFetching(false);
 
-			case 'MOST_RELEVANT':
-				setReviews(userReviews);
-				trackEvent({
-					eventName: 'Reviews Sorted',
-					[ANALYTICS_PROPERTIES.SORT_TYPE]: sortType,
-				});
-				break;
+				const {
+					result: { reviews: receivedReviews },
+				} = reviewsData ?? {};
 
-			default:
+				const { items: newReviews = [], nextOffset = null } =
+					receivedReviews;
+
+				const updatedReviews =
+					offset === 0 ? newReviews : [...reviews, ...newReviews];
+
+				setShowCount(updatedReviews.length);
+				setReviews(updatedReviews);
+				setOffset(nextOffset);
+			} catch (error) {
+				setIsFetching(false);
 				return;
-		}
+			}
+		},
+		[reviews],
+	);
 
-		setSortOptionSelected(e.target.value);
-		setShowSortOptionsDropdown(false);
-	};
+	const { reviewsDetails } = product;
+	const { ratingsCount, ratingsSplit, averageRating, displayConfig } =
+		reviewsDetails;
 
 	const onShowMoreClick = () => {
-		const count =
-			showCount + paginationStep > userReviews.length
-				? userReviews.length
-				: showCount + paginationStep;
-		setShowCount(count);
+		fetchReviews(
+			hasMediaFilter,
+			reviewRatingFilter,
+			reviewSortType,
+			offset,
+		);
 		trackEvent({
 			eventName: 'Show More Reviews Clicked',
 			...getExperiencePageEventCommonProperties(product),
@@ -317,20 +238,8 @@ const ReviewSection = ({
 	};
 
 	const getProcessedReviews = (showCount = 3) => {
-		if (!showSortOption) {
-			if (!userReviews) return [];
-
-			return userReviews.slice(0, showCount);
-		}
-
 		return reviews.slice(0, showCount);
 	};
-
-	if (!product) {
-		return null;
-	}
-	const { reviewsDetails } = product;
-	const { ratingsCount, ratingsSplit, averageRating } = reviewsDetails;
 
 	// @ts-expect-error TS(7034): Variable 'ratingBarComps' implicitly has type 'any... Remove this comment to see the full error message
 	const ratingBarComps = [];
@@ -362,40 +271,36 @@ const ReviewSection = ({
 			);
 		});
 
-	const reviewSectionComps = getProcessedReviews(showCount).map(
-		(userReview: any) => (
-			<ReviewElement
-				key={userReview.id}
-				experimentVariant={experimentVariant}
-				currentLanguage={params.lang}
-				compactHeader={compactHeader}
-				{...userReview}
-			/>
-		),
+	const getReviewSectionComps = useCallback(
+		(showCount = initialShowCount) =>
+			getProcessedReviews(showCount).map((userReview: any) => (
+				<ReviewElement
+					key={userReview.id}
+					experimentVariant={experimentVariant}
+					currentLanguage={params.lang}
+					compactHeader={compactHeader}
+					isPartner={userReview.source === 'PARTNER'}
+					{...userReview}
+				/>
+			)),
+		[reviews],
 	);
 
+	if (!product) {
+		return null;
+	}
+
 	const totalReviews = totalReviewsCount || userReviews.length;
-
-	const reviewsPageUrl = getReviewsPageUrl({
-		product,
-		paramLang: params.lang,
-	});
-
-	const displaySortOptions = () => {
-		setShowSortOptionsDropdown(!showSortOptionsDropdown);
-
-		trackEvent({
-			eventName: 'Sort By Clicked',
-		});
-	};
 
 	const handleShowAllClick = (e: any) => {
 		e.stopPropagation();
 		onShowAllClick?.();
+		fetchReviews(hasMediaFilter, reviewRatingFilter, reviewSortType, 0);
+		modalRef.current?.open();
 	};
 
-	return (
-		<Wrapper>
+	const reviewComponents = (collapsed: boolean, isPopUp = false) => (
+		<Wrapper $isPopup={isPopUp}>
 			<TrustOverlay isDesktop />
 
 			<Ratings
@@ -431,133 +336,164 @@ const ReviewSection = ({
 					fetchReviews={fetchTravelerMedia}
 					isDesktop
 				/>
+				<div className={divider} />
 			</Conditional>
 
-			<Conditional if={showSortOption}>
-				<SortContainer className='sort-container'>
-					<SortTitleContainer onClick={displaySortOptions}>
-						<span className='title'>{strings.SORT_BY}: </span>
-						<span className='sort-option'>
-							{sortOptionSelected}{' '}
-						</span>
-						<Chevron orientation='down' />
-					</SortTitleContainer>
+			<Text
+				textStyle={'Semantics/Heading/Regular'}
+				className={reviewsHeading}
+			>
+				{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+			</Text>
 
-					<Conditional if={showSortOptionsDropdown}>
-						<SortInputContainer>
-							<div className='sortInputField'>
-								<label
-									className='radioContainer'
-									htmlFor={strings.MOST_RELEVANT}
-								>
-									{strings.MOST_RELEVANT}
-									<input
-										type='radio'
-										id={strings.MOST_RELEVANT}
-										name={strings.MOST_RELEVANT}
-										value={strings.MOST_RELEVANT}
-										checked={
-											sortOptionSelected ===
-											strings.MOST_RELEVANT
-										}
-										data-sort='MOST_RELEVANT'
-										onChange={handleSortOptions}
-									/>
-									<span className='circle'></span>
-								</label>
-							</div>
+			<ReviewFilterAndSorter
+				currentSortType={reviewSortType}
+				currentRatingFilter={reviewRatingFilter}
+				showOnlyReviewsWithMedia={hasMediaFilter}
+				displayConfig={displayConfig}
+				isDesktop
+				onSortTypeChange={sortType => {
+					setOffset(0);
+					setReviewSortType(sortType);
+					fetchReviews(hasMediaFilter, reviewRatingFilter, sortType);
 
-							<div className='sortInputField'>
-								<label
-									className='radioContainer'
-									htmlFor={strings.RATING_HIGH_TO_LOW}
-								>
-									{strings.RATING_HIGH_TO_LOW}
-									<input
-										type='radio'
-										name={strings.RATING_HIGH_TO_LOW}
-										id={strings.RATING_HIGH_TO_LOW}
-										value={strings.RATING_HIGH_TO_LOW}
-										checked={
-											sortOptionSelected ===
-											strings.RATING_HIGH_TO_LOW
-										}
-										data-sort='HIGH_TO_LOW'
-										onChange={handleSortOptions}
-									/>
-									<span className='circle'></span>
-								</label>
-							</div>
+					trackEvent({
+						eventName: ANALYTICS_EVENTS.REVIEW_SORT_BY_CLICKED,
+						[ANALYTICS_PROPERTIES.SORTING_CRITERA]: sortType,
+						[ANALYTICS_PROPERTIES.TGID]: id,
+						[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+						[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
+						[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+							reviews.length,
+						[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
+					});
+				}}
+				onFilterChange={({ rating, withImages }) => {
+					const index = Object.values(EReviewRatingFilter).findIndex(
+						currRating => currRating === rating,
+					);
 
-							<div className='sortInputField'>
-								<label
-									className='radioContainer'
-									htmlFor={strings.RATING_LOW_TO_HIGH}
-								>
-									{strings.RATING_LOW_TO_HIGH}
-									<input
-										type='radio'
-										name={strings.RATING_LOW_TO_HIGH}
-										id={strings.RATING_LOW_TO_HIGH}
-										value={strings.RATING_LOW_TO_HIGH}
-										checked={
-											sortOptionSelected ===
-											strings.RATING_LOW_TO_HIGH
-										}
-										data-sort='LOW_TO_HIGH'
-										onChange={handleSortOptions}
-									/>
-									<span className='circle'></span>
-								</label>
-							</div>
-						</SortInputContainer>
-					</Conditional>
-				</SortContainer>
-			</Conditional>
+					if (reviewRatingFilter !== rating) {
+						trackEvent({
+							eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+							[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
+								getRatingFilterLabel(index),
+							[ANALYTICS_PROPERTIES.TGID]: id,
+							[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+							[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
+							[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+								reviews.length,
+							[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+								averageRating,
+						});
+					}
+
+					if (withImages !== hasMediaFilter)
+						trackEvent({
+							eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+							[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
+								'With Images',
+							[ANALYTICS_PROPERTIES.TGID]: id,
+							[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+							[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
+							[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+								reviews.length,
+							[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+								averageRating,
+							[ANALYTICS_PROPERTIES.IS_SELECTED]: withImages,
+						});
+
+					setOffset(0);
+					setReviewRatingFilter(rating);
+					setHasMediaFilter(withImages);
+					fetchReviews(withImages, rating, reviewSortType);
+				}}
+				labels={strings.REVIEW_SECTION}
+				getRatingFilterLabel={getRatingFilterLabel}
+				getSortTypeLabel={getSortTypeLabel}
+			/>
 			<Conditional if={reviews && reviews.length > 0}>
 				<>
 					<ReviewElementsWrapper>
-						{reviewSectionComps}
+						{getReviewSectionComps(
+							isPopUp
+								? showCount
+								: showPopup
+								? initialShowCount
+								: showCount,
+						)}
 					</ReviewElementsWrapper>
-					<Conditional if={showCount >= DEFAULT_TOP_REVIEWS_COUNT}>
+					<Conditional
+						if={
+							showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
+							showCount < totalReviews &&
+							offset !== null
+						}
+					>
 						{collapsed ? (
-							<Conditional if={showCount < totalReviews}>
-								<div className={buttonWrapper}>
-									<Button
-										as='anchor'
-										variant='secondary'
-										btnType='black'
-										href={reviewsPageUrl as string}
-										target='_blank'
-										rel='nofollow noreferrer noopener'
-										primaryText={
-											strings.RP_SHOW_ALL_REVIEWS
-										}
-										onClick={handleShowAllClick}
-										data-qa-marker='show-all-reviews-button'
-										data-qa-id='show-all-reviews-button'
-									/>
-								</div>
-							</Conditional>
+							<div className={buttonWrapper}>
+								<Button
+									as='button'
+									variant='secondary'
+									btnType='black'
+									primaryText={strings.RP_SHOW_ALL_REVIEWS}
+									onClick={handleShowAllClick}
+									data-qa-marker='show-all-reviews-button'
+									data-qa-id='show-all-reviews-button'
+								/>
+							</div>
 						) : (
-							<Conditional if={showCount < totalReviews}>
-								<div className={buttonWrapper}>
-									<Button
-										as='button'
-										variant='secondary'
-										btnType='black'
-										primaryText={strings.PPPR_SHOW_MORE_CTA}
-										onClick={onShowMoreClick}
-										data-qa-marker='show-more-reviews-button'
-										data-qa-id='show-more-reviews-button'
-									/>
-								</div>
-							</Conditional>
+							<div className={buttonWrapper}>
+								<Button
+									as='button'
+									variant='secondary'
+									btnType='black'
+									primaryText={strings.PPPR_SHOW_MORE_CTA}
+									onClick={onShowMoreClick}
+									data-qa-marker='show-more-reviews-button'
+									data-qa-id='show-more-reviews-button'
+									state={isFetching ? 'loading' : 'default'}
+								/>
+							</div>
 						)}
 					</Conditional>
 				</>
 			</Conditional>
+			<Conditional if={!reviews || reviews.length === 0}>
+				<ReviewEmptyState
+					labels={strings.REVIEW_SECTION}
+					onClick={() => {
+						// move to default state
+						setOffset(0);
+						setReviewRatingFilter(null);
+						setHasMediaFilter(false);
+						setReviewSortType(EReviewSortType.MostRelevant);
+						setShowCount(userReviews.length);
+						fetchReviews();
+					}}
+				/>
+			</Conditional>
 		</Wrapper>
+	);
+
+	return (
+		<>
+			<Conditional if={showPopup}>
+				<Modal
+					ref={modalRef}
+					headerScrollBehavior={false}
+					showCloseIcon
+					header={
+						<Text textStyle={'Semantics/Heading/Medium'}>
+							{strings.REVIEWS.plural}
+						</Text>
+					}
+				>
+					{reviewComponents(false, true)}
+				</Modal>
+			</Conditional>
+			{reviewComponents(collapsed)}
+		</>
 	);
 };
 

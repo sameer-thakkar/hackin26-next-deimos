@@ -1529,6 +1529,25 @@ export const PL = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Miliony ludzi uwielbiają podróże z nami',
+		SORTING: {
+			MOST_RELEVANT: 'Najistotniejsze',
+			MOST_RECENT: 'Ostatnie',
+			SORT_BY: 'Sortuj według',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ gwiazdki',
+			EQUAL_TO_3: '3 gwiazdki',
+			LESS_THAN_3: '< 3 gwiazdki',
+			WITH_IMAGES: 'Z obrazami',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Nie udało się znaleźć recenzji pasujących do wybranych filtrów.',
+			CTA: 'Pokaż wszystkie',
+		},
+		VERIFIED_REVIEW: 'Zweryfikowana opinia partnera',
+		REVIEW_SECTION_HEADER: 'Co mówią nasi podróżnicy',
+		TRUST_VB_TAG: 'Zweryfikowana rezerwacja',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, po Twojemu',

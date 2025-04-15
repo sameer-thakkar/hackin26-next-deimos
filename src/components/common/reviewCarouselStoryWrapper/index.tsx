@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 
 import Modal from 'Components/common/modal';
@@ -68,7 +69,7 @@ export default function ReviewStoryWrapper({
 
 	if (!showStoryCarousel || !reviewMedias || !nonCustomerName) return null;
 
-	return (
+	return createPortal(
 		<ModalContainer>
 			<Modal
 				open={showStoryCarousel}
@@ -122,6 +123,7 @@ export default function ReviewStoryWrapper({
 					)}
 				</ModalStoryContainer>
 			</Modal>
-		</ModalContainer>
+		</ModalContainer>,
+		document.body.querySelector('#review-media-gallery')!,
 	);
 }

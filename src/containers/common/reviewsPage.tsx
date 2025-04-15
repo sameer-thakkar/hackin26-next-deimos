@@ -115,7 +115,6 @@ const mapDispatchToProps = (dispatch: any) => ({
 			}),
 		);
 		dispatch(fetchCalendarInventories({ id }));
-		dispatch(fetchReviewsByTgid({ tgId: id.toString(), limit: 1000 })); // TODO: Implement pagination in mobile and get rid of limit.
 		dispatch(fetchTravelerMediaByTgid({ tgId: id }));
 	},
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
@@ -215,13 +214,6 @@ const fetchData = ({ store, params }: any) =>
 				message: `reviews page - server`,
 			}),
 		),
-		store.dispatch(
-			fetchReviewsByTgid({
-				tgId: params.id,
-				lang: params.lang,
-				limit: 1000,
-			}),
-		), // TODO: Implement pagination in mobile and get rid of limit.
 		store.dispatch(fetchCities()),
 	]);
 

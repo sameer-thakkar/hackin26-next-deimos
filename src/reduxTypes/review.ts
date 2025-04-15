@@ -38,6 +38,50 @@ export type TReview = {
 	tourGroup?: TTourGroupInfo;
 };
 
+export type TReducedReviewWithMedia = {
+	id?: number;
+	nonCustomerName: string;
+	reviewerImgUrl?: string | null;
+	rating?: number;
+	content?: string;
+	reviewTime: number;
+	reviewMedias: TReviewMedia[];
+	translatedContent?: string | null;
+	useTranslatedContent: boolean;
+	nonCustomerCountryCode?: string | null;
+	nonCustomerCountryName?: string | null;
+};
+
+export interface TReviewMediasResponse {
+	items: Array<{
+		id: number;
+		nonCustomerName: string;
+		reviewerImgUrl?: string;
+		rating: number;
+		content: string;
+		reviewTime: number;
+		reviewMedias: Array<{
+			url: string;
+			fileType: string;
+			fileSize: number;
+			width: any;
+			height: any;
+			fileName: string;
+		}>;
+		translatedContent?: string;
+		useTranslatedContent: boolean;
+		nonCustomerCountryCode: any;
+		sourceLanguage: string;
+		nonCustomerCountryName: any;
+		source: 'CUSTOMER' | 'TOURLANDISH' | 'PARTNER';
+	}>;
+	nextUrl: string;
+	prevUrl: string;
+	total: number;
+	nextOffset: number;
+	prevOffset: number;
+}
+
 export type TResponse = TPaginationParams<TReview>;
 
 export type TReviewAPIResponse = {

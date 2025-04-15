@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 
+import { Link, Text } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LateralCarousel from 'Components/common/lateralCarousel';
@@ -29,7 +31,6 @@ import {
 	LANGUAGE_SORT_ORDER,
 	PAGE_TYPE,
 } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -38,12 +39,10 @@ import type { TProps } from './interface';
 import {
 	CountryAndDateContainer,
 	DesktopCarouselContainer,
-	LocalizeText,
 	MobileCarouselContainer,
 	MobileCarouselLastSlide,
 	MobileCarouselWrapper,
 	RatingContainer,
-	ReadMoreBtn,
 	ReviewContent,
 	ReviewContentWrapper,
 	ReviewDateTime,
@@ -55,7 +54,9 @@ import {
 	ReviewInfo,
 	ReviewWrapper,
 	StyledLinkWrapper,
+	verifiedReviewContainer,
 } from './style';
+import { css } from '@headout/pixie/css';
 
 export default function ReviewElement({
 	nonCustomerName,
@@ -64,7 +65,6 @@ export default function ReviewElement({
 	reviewerImageUrl,
 	reviewTime,
 	reviewMedias = [],
-	experimentVariant,
 	nonCustomerCountryCode,
 	nonCustomerCountryName,
 	translatedContent,
@@ -78,6 +78,7 @@ export default function ReviewElement({
 	onImageClick,
 	isPopupItem = false,
 	disableImageClick = false,
+	isPartner = false,
 }: TProps) {
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
@@ -244,13 +245,25 @@ export default function ReviewElement({
 								{getCapitalizedFirstName()}
 							</LP>
 
+							<ReviewDateTime>
+								<Text textStyle={'Semantics/UI Label/Regular'}>
+									{getReviewTime}
+									<span className={verifiedReviewContainer}>
+										{isPartner
+											? strings.REVIEW_SECTION
+													.VERIFIED_REVIEW
+											: strings.REVIEW_SECTION
+													.TRUST_VB_TAG}
+									</span>
+								</Text>
+							</ReviewDateTime>
+						</ReviewInfo>
+						<RatingContainer>
 							<Rating
 								value={rating}
 								fillColor={colors.BRAND_COLORS.HEADOUT_CANDY}
 							/>
-						</ReviewInfo>
-
-						<ReviewDateTime>{getReviewTime}</ReviewDateTime>
+						</RatingContainer>
 					</ReviewHeaderCompact>
 
 					<ReviewHeader
@@ -267,8 +280,8 @@ export default function ReviewElement({
 									reviewerImageUrl ??
 									getRandomImage(nonCustomerName || '')
 								}
-								width={isExpanded ? 36 : 48}
-								height={isExpanded ? 36 : 48}
+								width={isExpanded ? 36 : 42}
+								height={isExpanded ? 36 : 42}
 								density={2.1}
 							/>
 							<Conditional
@@ -293,7 +306,11 @@ export default function ReviewElement({
 						</ReviewerImage>
 
 						<LP className='reviewer-name block'>
-							{getCapitalizedFirstName()}
+							<Text
+								textStyle={'Semantics/UI Label/Medium (Heavy)'}
+							>
+								{getCapitalizedFirstName()}
+							</Text>
 						</LP>
 
 						<RatingContainer $isExpanded={isExpanded}>
@@ -313,7 +330,20 @@ export default function ReviewElement({
 							</Conditional>
 							<Conditional if={!isExpanded}>
 								<LSpan className='review-time'>
-									{getReviewTime}
+									<Text
+										textStyle={'Semantics/UI Label/Small'}
+									>
+										{getReviewTime}
+										<span
+											className={verifiedReviewContainer}
+										>
+											{isPartner
+												? strings.REVIEW_SECTION
+														.VERIFIED_REVIEW
+												: strings.REVIEW_SECTION
+														.TRUST_VB_TAG}
+										</span>
+									</Text>
 								</LSpan>
 							</Conditional>
 						</CountryAndDateContainer>
@@ -344,55 +374,61 @@ export default function ReviewElement({
 						</ReviewContent>
 
 						<Conditional if={showMoreBtn && !isExpanded}>
-							<ReadMoreBtn>
-								<LinkCTA
-									as='button'
-									heavy
-									size={isMobile ? 'regular' : 'large'}
-									text={
-										readMore
-											? `${strings.READ_MORE} +`
-											: `${strings.SEE_LESS} -`
-									}
-									onClick={toggleContent}
-									underline={false}
-									className='read-more'
-								/>
-							</ReadMoreBtn>
+							<Link
+								text={
+									readMore
+										? `${strings.READ_MORE} +`
+										: `${strings.SEE_LESS} -`
+								}
+								size={isMobile ? 'regular' : 'medium'}
+								heavy
+								as={'button'}
+								onClick={toggleContent}
+								underline={false}
+								className={css({
+									marginTop: 'space.2',
+								})}
+							/>
 						</Conditional>
 						<Conditional if={useTranslatedContent}>
-							<LocalizeText
+							<Link
 								onClick={toggleReviewContent}
-								$isExpanded={isExpanded}
-							>
-								{reviewContent === content
-									? strings.formatString(
-											strings.REVIEW_LOC.TRANSLATE,
-											strings.REVIEW_LOC.LANGUAGES[
-												currentLanguage.toUpperCase()
-											] ??
-												strings.REVIEW_LOC.LANGUAGES.EN,
-									  )
-									: isSupportedLanguage
-									? strings.formatString(
-											strings.REVIEW_LOC.VIEW_ORIGINAL,
-											strings.REVIEW_LOC.LANGUAGES[
-												sourceLanguage!.toUpperCase()
-											] ??
-												strings.REVIEW_LOC.LANGUAGES.EN,
-									  )
-									: strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG}
-							</LocalizeText>
+								as={'button'}
+								size={isMobile ? 'regular' : 'medium'}
+								className={css({
+									marginTop: 'space.4',
+									color: 'core.linkblue.700',
+								})}
+								underline={false}
+								text={
+									reviewContent === content
+										? strings.formatString(
+												strings.REVIEW_LOC.TRANSLATE,
+												strings.REVIEW_LOC.LANGUAGES[
+													currentLanguage.toUpperCase()
+												] ??
+													strings.REVIEW_LOC.LANGUAGES
+														.EN,
+										  )
+										: isSupportedLanguage
+										? strings.formatString(
+												strings.REVIEW_LOC
+													.VIEW_ORIGINAL,
+												strings.REVIEW_LOC.LANGUAGES[
+													sourceLanguage!.toUpperCase()
+												] ??
+													strings.REVIEW_LOC.LANGUAGES
+														.EN,
+										  )
+										: strings.REVIEW_LOC
+												.VIEW_ORIGINAL_NO_LANG
+								}
+							/>
 						</Conditional>
 					</ReviewContentWrapper>
 				</Conditional>
 
-				<Conditional
-					if={
-						reviewMedias.length &&
-						experimentVariant === VARIANTS.SHOW_REVIEW_MEDIA
-					}
-				>
+				<Conditional if={reviewMedias.length}>
 					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 						<DesktopCarouselContainer
 							$disableImageClick={disableImageClick}

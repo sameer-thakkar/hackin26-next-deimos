@@ -103,39 +103,43 @@ const Overlay = ({ isDesktop = false }: TTrustOverlayProps) => {
 	};
 
 	return (
-		<div
-			onMouseEnter={openOverlay}
-			onMouseLeave={closeOverlay}
-			onClick={openOverlay}
-			className={styles.titleContainer}
-		>
-			<Text
-				variant='normal'
-				textStyle={'Semantics/UI Label/Regular'}
-				color={'semantic.text.grey.3'}
+		<div className={styles.aligner}>
+			<div
+				onMouseEnter={openOverlay}
+				onMouseLeave={closeOverlay}
+				onClick={openOverlay}
+				className={styles.titleContainer}
 			>
-				{strings.TRUST_TOOLTIP_HEADER}
-			</Text>
-			<span className={styles.infoIcon}>
-				<InfoIconDefault />
-			</span>
-			<Conditional if={renderOverlay}>
-				{isDesktop ? (
-					<OverlayContents
-						isDesktop
-						changeRenderOverlayState={changeRenderOverlayState}
-					/>
-				) : (
-					overlayPortal.current &&
-					createPortal(
+				<Text
+					variant='normal'
+					textStyle={'Semantics/UI Label/Regular'}
+					color={'semantic.text.grey.3'}
+				>
+					{strings.TRUST_TOOLTIP_HEADER}
+				</Text>
+				<span className={styles.infoIcon}>
+					<InfoIconDefault />
+				</span>
+				<Conditional if={renderOverlay}>
+					{isDesktop ? (
 						<OverlayContents
-							isDesktop={false}
+							isDesktop
 							changeRenderOverlayState={changeRenderOverlayState}
-						/>,
-						overlayPortal.current,
-					)
-				)}
-			</Conditional>
+						/>
+					) : (
+						overlayPortal.current &&
+						createPortal(
+							<OverlayContents
+								isDesktop={false}
+								changeRenderOverlayState={
+									changeRenderOverlayState
+								}
+							/>,
+							overlayPortal.current,
+						)
+					)}
+				</Conditional>
+			</div>
 		</div>
 	);
 };

@@ -1865,6 +1865,25 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	REVIEW_SECTION: {
 		HEADING: 'Millions love heading out with us',
+		SORTING: {
+			MOST_RELEVANT: 'Most relevant',
+			MOST_RECENT: 'Most recent',
+			SORT_BY: 'Sort by',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ stars',
+			EQUAL_TO_3: '3 stars',
+			LESS_THAN_3: '<3 stars',
+			WITH_IMAGES: 'With images',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				"We couldn't find reviews matching your selected filters.",
+			CTA: 'Show all reviews',
+		},
+		VERIFIED_REVIEW: 'Verified Partner Review',
+		TRUST_VB_TAG: 'Verified booking',
+		REVIEW_SECTION_HEADER: 'What our guests say',
 	},
 
 	PERSONA_AFFINITY: {

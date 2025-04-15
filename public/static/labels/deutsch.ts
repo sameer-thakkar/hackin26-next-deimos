@@ -2153,6 +2153,25 @@ export const DE = {
 
 	REVIEW_SECTION: {
 		HEADING: 'Unsere Gäste lieben Headout',
+		SORTING: {
+			MOST_RELEVANT: 'Relevanteste',
+			MOST_RECENT: 'Neueste',
+			SORT_BY: 'Sortieren nach',
+		},
+		FILTERING: {
+			GREATER_THAN_4: 'Ab 4 Sternen',
+			EQUAL_TO_3: '3 Sterne',
+			LESS_THAN_3: 'Unter 3 Sternen',
+			WITH_IMAGES: 'Mit Fotos',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Wir konnten keine Bewertungen für die gewählten Filter finden.',
+			CTA: 'Alle anzeigen',
+		},
+		VERIFIED_REVIEW: 'Verifizierte Partnerrezension',
+		REVIEW_SECTION_HEADER: 'Was unsere Gäste sagen',
+		TRUST_VB_TAG: 'Bestätigte Buchung',
 	},
 
 	PERSONA_AFFINITY: {

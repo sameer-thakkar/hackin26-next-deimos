@@ -2,6 +2,7 @@ import { sva } from '@headout/pixie/css';
 
 export const overlayStyles = sva({
 	slots: [
+		'aligner',
 		'titleContainer',
 		'infoIcon',
 		'overlayContainer',
@@ -12,17 +13,25 @@ export const overlayStyles = sva({
 		'portal',
 	],
 	base: {
-		titleContainer: {
+		aligner: {
 			display: 'flex',
 			flexDirection: 'row',
-			gap: 'space.8',
+			justifyContent: 'flex-start',
 			pos: 'relative',
-			cursor: 'pointer',
-			alignItems: 'center',
 
 			'@media (max-width: 768px)': {
 				marginBottom: 'space.16',
 			},
+		},
+
+		titleContainer: {
+			cursor: 'pointer',
+			display: 'flex',
+			flexDirection: 'row',
+			gap: 'space.8',
+			pos: 'relative',
+			alignItems: 'center',
+			width: 'max-content',
 		},
 
 		infoIcon: {

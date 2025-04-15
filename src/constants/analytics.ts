@@ -217,6 +217,9 @@ export const ANALYTICS_PROPERTIES = {
 	SCROLL_TYPE: 'Scroll Type',
 	THEME: 'Theme',
 	REFERRER_COLLECTION_ID: 'Referrer Collection ID',
+	FILTER_CRITERIA: 'Filter Criteria',
+	NUMBER_OF_REVIEWS: 'Number Of Reviews',
+	SORTING_CRITERA: 'Sort Criteria',
 	QR_CODE_SHOWN: 'QR Code Shown',
 	DOWNLOAD_CTA_SHOWN: 'Download CTA Shown',
 };
@@ -448,6 +451,9 @@ export const ANALYTICS_EVENTS = {
 	SEE_MORE_COLLECTIONS_CTA_VIEWED: 'See More Collections CTA Viewed',
 	COLLECTION_EXPERIENCE_LIST_SCROLLED: 'Collection Experience List Scrolled',
 	EXPERIENCE_LIST_EXPANDED: 'Experience List Expanded',
+	REVIEW_SORT_BY_CLICKED: 'Review Sort By Clicked',
+	REVIEW_FILTER_CLICKED: 'Review Filter Clicked',
+	SORT_BY_POPUP_SHOWN: 'Sort By Popup Shown',
 	TOFU_WHATSAPP_WIDGET: {
 		CTA_CLICKED: 'Whatsapp Widget CTA Clicked',
 		MESSAGE_CARD_SCROLL: 'Whatsapp Widget Message Card Scroll',

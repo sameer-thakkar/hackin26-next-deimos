@@ -163,6 +163,7 @@ class ReviewsPageElements extends ReviewsPageBase {
 										reviewsDetails.reviewCountries
 									}
 									compactHeader
+									showPopup={false}
 								/>
 							) : null}
 						</ReviewsWrapper>

@@ -1741,6 +1741,25 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	REVIEW_SECTION: {
 		HEADING: 'Miljoenen zijn dol op Headout',
+		SORTING: {
+			MOST_RELEVANT: 'Meest relevant',
+			MOST_RECENT: 'Meest recent',
+			SORT_BY: 'Sorteren op',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ sterren',
+			EQUAL_TO_3: '3 sterren',
+			LESS_THAN_3: '< 3 sterren',
+			WITH_IMAGES: 'Met afbeeldingen',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Er zijn geen beoordelingen die aan je geselecteerde filters voldoen.',
+			CTA: 'Alle beoordelingen',
+		},
+		VERIFIED_REVIEW: 'Geverifieerde partnerbeoordeling',
+		REVIEW_SECTION_HEADER: 'Wat onze gasten zeggen',
+		TRUST_VB_TAG: 'Geverifieerde boeking',
 	},
 
 	PERSONA_AFFINITY: {

@@ -1510,6 +1510,25 @@ export const NO = {
 	},
 	REVIEW_SECTION: {
 		HEADING: 'Millioner av mennesker elsker å reise med oss',
+		SORTING: {
+			MOST_RELEVANT: 'Mest relevant',
+			MOST_RECENT: 'Nyest',
+			SORT_BY: 'Sorter etter',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ stjerner',
+			EQUAL_TO_3: '3 stjerner',
+			LESS_THAN_3: '< 3 stjerner',
+			WITH_IMAGES: 'Med bilder',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'Vi fant ingen anmeldelser som samsvarer med filtrene du valgte.',
+			CTA: 'Vis alle anmeldelser',
+		},
+		VERIFIED_REVIEW: 'Verifisert partneranmeldelse',
+		REVIEW_SECTION_HEADER: 'Dette sier gjestene våre',
+		TRUST_VB_TAG: 'Verifisert bestilling',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, på din måte',

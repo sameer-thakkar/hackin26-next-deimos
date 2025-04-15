@@ -2259,6 +2259,25 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	REVIEW_SECTION: {
 		HEADING: 'Des millions de personnes adorent partir avec nous',
+		SORTING: {
+			MOST_RELEVANT: 'Le plus pertinent',
+			MOST_RECENT: 'Le plus récent',
+			SORT_BY: 'Trier par',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ étoiles',
+			EQUAL_TO_3: '3 étoiles',
+			LESS_THAN_3: '< 3 étoiles',
+			WITH_IMAGES: 'Avec images',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				"Aucun commentaire n'a été trouvé pour les filtres sélectionnés.",
+			CTA: 'Voir tous les commentaires',
+		},
+		VERIFIED_REVIEW: 'Avis de partenaire vérifié',
+		REVIEW_SECTION_HEADER: 'Les avis de nos voyageurs',
+		TRUST_VB_TAG: 'Réservation vérifiée',
 	},
 
 	PERSONA_AFFINITY: {

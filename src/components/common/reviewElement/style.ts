@@ -2,6 +2,7 @@
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -26,7 +27,7 @@ const expandedWrapperStyle = css`
 
 export const ReviewWrapper = styled.div<TExpandedProp>`
 	position: relative;
-	margin-top: 2rem;
+	margin-top: 1.5rem;
 
 	${({ $isExpanded }) => $isExpanded && expandedWrapperStyle};
 
@@ -37,20 +38,23 @@ export const ReviewWrapper = styled.div<TExpandedProp>`
 `;
 
 export const ReviewHeaderCompact = styled.div`
-	display: flex;
+	display: grid;
+	grid-template-areas: 'image name' 'image date' 'rating rating';
+	grid-template-columns: min-content 1fr;
+	column-gap: 0.75rem;
 `;
 
 export const ReviewInfo = styled.div`
 	flex-grow: 1;
 	.reviewer-name {
+		grid-area: name;
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		margin-left: 0.125rem;
 	}
 `;
 
 export const ReviewDateTime = styled.p`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	color: ${colors.GREY_DS.G3};
+	grid-area: date;
 
 	@media screen and (min-width: 768px) {
 		align-self: center;
@@ -59,25 +63,25 @@ export const ReviewDateTime = styled.p`
 
 const expandedReviewerImageStyles = css`
 	margin-right: 0.375rem;
-	width: 2.25rem;
-	height: 2.25rem;
+	width: 2rem;
+	height: 2rem;
 
 	img {
-		width: 2.25rem;
-		height: 2.25rem;
+		width: 2rem;
+		height: 2rem;
 	}
 `;
 
 export const ReviewerImage = styled.div<TExpandedProp>`
 	grid-area: image;
-	margin-right: 0.5rem;
-	width: 3rem;
-	height: 3rem;
+	width: 2.625rem;
+	height: 2.625rem;
 	position: relative;
+	align-self: center;
 
 	img {
-		width: 3rem;
-		height: 3rem;
+		width: 2.625rem;
+		height: 2.625rem;
 	}
 
 	${({ $isExpanded }) => $isExpanded && expandedReviewerImageStyles}
@@ -93,10 +97,10 @@ export const ReviewContentWrapper = styled.div`
 	flex: 1;
 	word-break: break-word;
 	hyphens: auto;
-	margin-top: 0.25rem;
+	margin-top: 0;
 
 	@media only screen and (min-width: 768px) {
-		margin-top: 0.75rem;
+		margin-top: 0.5rem;
 	}
 `;
 
@@ -109,7 +113,7 @@ export const reviewContentExpanded = css`
 export const ReviewContent = styled.div<
 	{ readMore?: boolean; $shouldLimitLines?: boolean } & TExpandedProp
 >`
-	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_LARGE)};
+	${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)};
 	display: -webkit-box;
 	-webkit-line-clamp: ${({ readMore, $shouldLimitLines, $isExpanded }) =>
 		$isExpanded ? ($shouldLimitLines ? 6 : 8) : readMore ? 2 : null};
@@ -164,6 +168,10 @@ export const DesktopCarouselContainer = styled.div<{
 		.prev-button-wrapper,
 		.next-button-wrapper {
 			top: 7.5rem;
+		}
+
+		.next-button-wrapper {
+			right: 0.25rem;
 		}
 	}
 `;
@@ -274,18 +282,11 @@ export const ReviewHeader = styled.div<
 	TExpandedProp & { $hasCountryDetails?: boolean }
 >`
 	display: grid;
-	grid-template-areas: ${({ $isExpanded, $hasCountryDetails }) =>
-		!$isExpanded
-			? "'image name' 'image country-date' 'rating rating'"
-			: $hasCountryDetails
-			? "'image name rating' 'image country-date rating'"
-			: "'image name rating'"};
+	grid-template-areas: 'image name' 'image country-date' 'rating rating';
 	grid-template-columns: min-content 1fr max-content;
-	margin: 0.625rem 0 0.75rem 0;
+	margin-bottom: 0.75rem;
 	${({ $isExpanded }) =>
-		$isExpanded
-			? 'margin-top: 0;'
-			: 'grid-row-gap: 0.25rem; grid-column-gap: 0.3125rem;'}
+		$isExpanded ? 'margin-top: 0;' : 'grid-column-gap: 0.5rem;'}
 	align-items: center;
 	.review-time {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -306,12 +307,6 @@ export const ReviewHeader = styled.div<
 		word-wrap: break-word;
 		white-space: nowrap;
 		grid-area: name;
-	}
-
-	@media (max-width: 768px) {
-		.reviewer-name {
-			margin-bottom: 0.125rem;
-		}
 	}
 `;
 
@@ -390,3 +385,21 @@ export const CountryAndDateContainer = styled.div`
 	align-items: center;
 	grid-area: country-date;
 `;
+
+export const verifiedReviewContainer = pixieCss({
+	marginLeft: 'space.12',
+	position: 'relative',
+	fontSize: 'inherit',
+	font: 'inherit',
+
+	_before: {
+		content: '""',
+		position: 'absolute',
+		left: '[-0.5rem]',
+		top: '[0.55rem]',
+		height: '[4px]',
+		width: '[4px]',
+		borderRadius: '[radius.50p]',
+		background: 'core.grey.200',
+	},
+});
