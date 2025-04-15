@@ -166,7 +166,7 @@ export const VariantCards = ({
 			toggleHighlightTimeSelection(false);
 			setIsTimeDropdownOpen(false);
 			if (!PlatformUtils.isDesktop() && timeDrawerOpen) {
-				closeTimeDrawer();
+				closeTimeDrawer(selectedTime);
 			}
 		}
 	}, [selectedTime, timeDrawerOpen]);

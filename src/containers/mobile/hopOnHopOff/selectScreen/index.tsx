@@ -312,8 +312,14 @@ const HopOnHopOffSelectScreenMobile = ({
 		const nav = document.querySelector(
 			'.booking-flow-header',
 		) as HTMLElement;
+		const bottomBar = document.querySelector(
+			'.bottom-bar-hoho',
+		) as HTMLElement;
 		if (nav) {
 			nav.style.display = open ? 'none' : 'flex';
+		}
+		if (bottomBar) {
+			bottomBar.style.display = open ? 'none' : 'block';
 		}
 	};
 
@@ -507,7 +513,7 @@ const HopOnHopOffSelectScreenMobile = ({
 						bottom: 0,
 						left: 0,
 						right: 0,
-						zIndex: isNewSelectPage ? 1000 : 5,
+						zIndex: 1000,
 					}}
 				>
 					<HohoBottomBarWrapper>
