@@ -2037,7 +2037,7 @@ export const RO = {
 	},
 	TRUST_TOOLTIP_HEADER: 'Cum colectăm recenziile?',
 	TRUST_TOOLTIP_CONTENT:
-		'Recenziile sunt colectate de la utilizatorii reali Headout care au rezervat și au finalizat experiența cu noi.',
+		'Aceste evaluări includ recenzii verificate atât de la oaspeții Headout, cât și de la partenerii noștri de încredere la nivel local. Toate recenziile provin de la călători reali.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Recenzii reale și autentice. Apreciate de exploratori de peste tot.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

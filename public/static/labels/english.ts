@@ -2431,7 +2431,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Real reviews trusted by explorers everywhere.',
 	TRUST_TOOLTIP_HEADER: 'How do we collect reviews?',
 	TRUST_TOOLTIP_CONTENT:
-		"Reviews are collected from real Headout users who've booked and completed their experience with us.",
+		"These ratings include verified reviews from both Headout guests and our trusted partners who operate this experience locally. All reviews come from real travelers who've taken this experience.",
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {
 		EXPERIENCES_CARD_TITLE: 'Experience the best of it',
 	},

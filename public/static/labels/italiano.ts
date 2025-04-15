@@ -2899,7 +2899,7 @@ export const IT = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Recensioni vere di veri esploratori.',
 	TRUST_TOOLTIP_HEADER: 'Come raccogliamo le recensioni?',
 	TRUST_TOOLTIP_CONTENT:
-		'Le recensioni sono state scritte da clienti reali, che hanno prenotato la loro esperienza su Headout.',
+		"Le valutazioni includono recensioni verificate sia da ospiti Headout che da partner di fiducia che gestiscono l'esperienza in loco. Tutte le recensioni provengono da viaggiatori reali che hanno partecipato a questa esperienza.",
 	COMBO_DISCOUNT_BANNER:
 		'L’offerta combo {0}% si attiva al termine della selezione',
 	PARTNER_INFO: {

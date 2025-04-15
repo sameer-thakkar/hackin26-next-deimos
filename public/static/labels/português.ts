@@ -2933,7 +2933,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Ver mais experiências',
 	TRUST_TOOLTIP_HEADER: 'Como obtemos as avaliações?',
 	TRUST_TOOLTIP_CONTENT:
-		'As avaliações são enviadas por usuários reais que reservaram e tiveram uma experiência com a Headout.',
+		'Essas avaliações incluem comentários verificados de clientes tanto da Headout quanto de nossos parceiros de confiança que operam essa experiência no local. Todas as avaliações são de viajantes reais que participaram dessa experiência.',
 	COMBO_DISCOUNT_BANNER:
 		'A oferta do combo de {0}% é ativada após sua seleção',
 	PARTNER_INFO: {

@@ -2023,7 +2023,7 @@ export const DA = {
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan indsamler vi anmeldelser?',
 	TRUST_TOOLTIP_CONTENT:
-		'Vores anmeldelser er indsamlet fra Headout-brugere, som har booket og gennemført deres oplevelse hos os. ',
+		'Vurderingerne omfatter verificerede anmeldelser fra både Headout-gæster og vores betroede partnere, der driver oplevelsen lokalt. Alle anmeldelser kommer fra rigtige rejsende, der har deltaget i oplevelsen.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Ægte anmeldelser af ægte oplevelser. Brugt af opdagelsesrejsende overalt.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

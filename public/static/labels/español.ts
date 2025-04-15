@@ -2915,7 +2915,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Ver más experiencias',
 	TRUST_TOOLTIP_HEADER: '¿De quién recibimos las reseñas?',
 	TRUST_TOOLTIP_CONTENT:
-		'Las reseñas proceden de usuarios reales de Headout que han reservado y completado su experiencia con nosotros.',
+		'Se trata de reseñas verificadas de personas que han disfrutado de la experiencia de Headout y de nuestros socios de confianza que ofrecen esta experiencia in situ. Todas las reseñas proceden de personas reales que han participado en la experiencia.',
 	COMBO_DISCOUNT_BANNER: 'La oferta {0} % se activa al realizar tu selección',
 	PARTNER_INFO: {
 		SUPPLIED_BY: 'Experiencia gestionada por',

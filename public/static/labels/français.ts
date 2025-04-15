@@ -2941,7 +2941,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: `Des avis sincères d'explorateurs du monde entier.`,
 	TRUST_TOOLTIP_HEADER: 'Comment recueillons-nous les avis ?',
 	TRUST_TOOLTIP_CONTENT:
-		'Les avis sont recueillis auprès de personnes qui ont réservé et vécu une expérience avec Headout.',
+		'Ces notes comprennent des avis vérifiés provenant à la fois des clients de Headout et de nos partenaires de confiance qui organisent cette expérience au niveau local. Tous les avis proviennent de personnes qui ont vécu cette expérience.',
 	COMBO_DISCOUNT_BANNER:
 		'Offre combo de {0} % activée après votre sélection.',
 	PARTNER_INFO: {

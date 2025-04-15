@@ -2298,7 +2298,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'Echte reviews vertrouwd door ontdekkingsreizigers.',
 	TRUST_TOOLTIP_HEADER: 'Hoe verzamelen we reviews?',
 	TRUST_TOOLTIP_CONTENT:
-		'We gebruiken alleen reviews van echte Headout gebruikers die ervaringen bij ons hebben geboekt en uitgevoerd.',
+		'Dit zijn geverifieerde beoordelingen van Headout-gasten en onze vertrouwde partners die deze ervaring lokaal aanbieden. Alle beoordelingen zijn van echte reizigers die hebben deelgenomen aan deze ervaring.',
 	COMBO_DISCOUNT_BANNER: 'De {0}% combideal wordt na je keuze actief',
 	PARTNER_INFO: {
 		SUPPLIED_BY: 'Aangeboden door',

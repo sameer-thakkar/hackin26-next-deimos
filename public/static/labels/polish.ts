@@ -2032,7 +2032,7 @@ export const PL = {
 	},
 	TRUST_TOOLTIP_HEADER: 'Jak zbieramy recenzje?',
 	TRUST_TOOLTIP_CONTENT:
-		'Recenzje są zbierane od prawdziwych użytkowników Headout, którzy zarezerwowali u nas wycieczkę i ją odbyli.',
+		'Te oceny zawierają zweryfikowane recenzje zarówno od klientów Headout, jak i naszych zaufanych partnerów, którzy obsługują tę aktywność na miejscu. Wszystkie recenzje pochodzą od prawdziwych podróżników, którzy wzięli udział w tej aktywności.',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Prawdziwe recenzje wycieczek. Którym ufają podróżnicy z całego świata.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:

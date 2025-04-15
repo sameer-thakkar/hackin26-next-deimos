@@ -2849,7 +2849,7 @@ export const DE = {
 	COLLECTION_SECTION_MORE_EXPERIENCES: 'Mehr Erlebnisse',
 	TRUST_TOOLTIP_HEADER: 'Wie sammeln wir Bewertungen?',
 	TRUST_TOOLTIP_CONTENT:
-		'Bewertungen werden von echten Headout-Nutzern gesammelt, die ihr Erlebnis mit uns gebucht und abgeschlossen haben.',
+		'Dies sind geprüfte Rezensionen von Headout Gästen sowie von unseren zuverlässigen Partnern, die dieses Erlebnis vor Ort anbieten. Alle Rezensionen stammen von echten Reisenden, die an diesem Erlebnis teilgenommen haben.',
 	COMBO_DISCOUNT_BANNER:
 		'{0}% Kombideal wird nach der Auswahl freigeschaltet',
 	PARTNER_INFO: {
