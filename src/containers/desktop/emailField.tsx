@@ -177,6 +177,9 @@ export const EmailField = ({
 						autoComplete={RANDOM_STR}
 						id={'primary-email'}
 						handleBlur={setEmail}
+						onPaste={(event: ClipboardEvent) =>
+							event.preventDefault()
+						}
 						data-clarity-mask='True'
 						ariaDescribedBy='primary-email-error'
 						data-qa-marker={
@@ -214,6 +217,9 @@ export const EmailField = ({
 						tailwind={verifyEmailError ? 'border-rhapsody' : ''}
 						id={`verify-${uniqueIdForLabel}`}
 						handleBlur={verifyEmail}
+						onPaste={(event: ClipboardEvent) =>
+							event.preventDefault()
+						}
 						data-clarity-mask='True'
 						autoComplete={RANDOM_STR}
 						ariaDescribedBy={`verify-${uniqueIdForLabel}-error`}
