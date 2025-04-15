@@ -1855,7 +1855,10 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   line-height: 24px !important;
   color: #F8F8F8;
   overflow: hidden;
-  white-space: break-spaces;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  white-space: normal;
 }
 
 .c69 {
@@ -12410,7 +12413,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   <p
                     class="c68"
                   >
-                    The atmosphere created with the authentic set pieces on the real film location made you believe that you really have been in Hogwarts. Headout was very helpful in helping me book despite my disability. My carer and I had a fan...
+                    The atmosphere created with the authentic set pieces on the real film location made you believe that you really have been in Hogwarts. Headout was very helpful in helping me book despite my disability. My carer and I had a fantastic day.
                   </p>
                 </div>
                 <div
@@ -13247,7 +13250,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   <p
                     class="c68"
                   >
-                    All the staff were really friendly and helpful. The helicopter was new and had Bose headsets so we could all talk to the pilot. The pilot gave us good comentry throughout the tour. We went round the Statue of Liberty to do bot...
+                    All the staff were really friendly and helpful. The helicopter was new and had Bose headsets so we could all talk to the pilot. The pilot gave us good comentry throughout the tour. We went round the Statue of Liberty to do both sides and got a good view.
                   </p>
                 </div>
                 <div

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Button, Checkbox, Dropdown, Filters, Icon } from '@headout/eevee';
 import ChevronDownSvg from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
@@ -10,8 +10,6 @@ import GenericDrawer from 'Containers/mobile/genericDrawer';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { CrossIconSvg } from 'Assets/svg/shareItems';
-
-import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
 
 import { strings } from 'Constants/strings';
 
@@ -46,9 +44,6 @@ const MultiSelectionDropDown = ({
 		setMobileSelectedStates(optionsStates);
 	}, [isVisible, optionsStates]);
 
-	const containerRef = useRef<HTMLDivElement>(null);
-	const buttonRef = useRef<HTMLDivElement>(null);
-
 	// Reset tempMobileSelections to match optionsStates when drawer closes
 	const closeDropdown = () => {
 		if (!isDesktop) {
@@ -56,14 +51,6 @@ const MultiSelectionDropDown = ({
 		}
 		setIsVisible(false);
 	};
-
-	useCaptureClickOutside(
-		containerRef,
-		() => {
-			closeDropdown();
-		},
-		[buttonRef],
-	);
 
 	const handleApply = () => {
 		if (!isDesktop) {
@@ -179,7 +166,7 @@ const MultiSelectionDropDown = ({
 					</Dropdown.Content>
 				</Dropdown.Portal>
 
-				<div ref={containerRef}>
+				<div>
 					<GenericDrawer
 						isVisible={isVisible}
 						setIsVisible={setIsVisible}

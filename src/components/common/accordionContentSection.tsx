@@ -124,7 +124,7 @@ const AccordionContentSection = ({
 					)}
 					useSchema={false}
 					collapsed={!isAccordionPanelOpen}
-					onChange={trackAccordionClickOnChange}
+					onClick={trackAccordionClickOnChange}
 				>
 					<Box className='content-body'>
 						{htmlContent ? (

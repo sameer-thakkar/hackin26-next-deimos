@@ -8,7 +8,6 @@ import { css } from '@headout/pixie/css';
 
 import LinkCTA from 'Components/common/linkCTA';
 
-import { truncateWithEllipsis } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 
 import colors from 'Static/typography/colors';
@@ -131,7 +130,10 @@ const StyledContent = styled.p`
 	line-height: 24px !important;
 	color: ${colors.GREY_DS.G8};
 	overflow: hidden;
-	white-space: break-spaces;
+	display: -webkit-box;
+	-webkit-line-clamp: 5;
+	-webkit-box-orient: vertical;
+	white-space: normal;
 	@media (max-width: 768px) {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)}
 		font-size: 15px !important;
@@ -227,12 +229,7 @@ const ReviewCard = ({
 							/>
 						</StyledRatingContainer>
 					</StyledUserReviewRow>
-					<StyledContent>
-						{truncateWithEllipsis({
-							text: content,
-							limit: isMobile ? 230 : 230,
-						})}
-					</StyledContent>
+					<StyledContent>{content}</StyledContent>
 				</div>
 				<StyledLinkCTA>
 					<LinkCTA

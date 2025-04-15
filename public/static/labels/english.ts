@@ -980,7 +980,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INPUT_PLACEHOLDER: 'Your email',
 	},
 
-	LANGUAGE: 'Languages',
+	LANGUAGE: 'Language',
 	CURRENCY: 'Currency',
 	POPULAR_CURRENCIES: 'Popular currencies',
 	MORE_CURRENCIES: 'More currencies',
@@ -989,7 +989,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// Search Bar
 	SEARCH_BAR: {
-		SELECT: 'Select City',
+		SELECT: 'Select city',
 	},
 
 	// User Profile Page

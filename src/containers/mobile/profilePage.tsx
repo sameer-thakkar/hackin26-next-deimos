@@ -736,6 +736,7 @@ class ProfilePageElements extends React.Component<
 				ContainerClassName='confirmation-popup-content language-popup-content'
 				onClose={this.deactivateModal}
 				isSelectorModal
+				zIndex={100002}
 			>
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<LanguageSelector deactivateModal={this.deactivateModal} />
