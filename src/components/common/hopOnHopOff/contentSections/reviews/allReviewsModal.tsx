@@ -124,6 +124,7 @@ export const AllReviewsModal: React.FC<AllReviewsModalProps> = ({
 			variant='85p'
 			container={document?.body}
 			scrollingContainerRef={containerRef}
+			zIndex={2000}
 		>
 			<Swipesheet.Portal>
 				<Swipesheet.Overlay />
