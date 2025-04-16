@@ -36,6 +36,7 @@ const DiscountTag = ({
 						alignItems: 'center',
 						height: '20px',
 						backgroundColor: '#088943 !important',
+						marginLeft: '-space.1',
 						textStyle:
 							'Semantics/UI Label/Small (Heavy) !important',
 					},

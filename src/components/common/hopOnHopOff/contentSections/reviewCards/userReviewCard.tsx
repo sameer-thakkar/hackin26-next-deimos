@@ -234,7 +234,7 @@ const styles = {
 			gap: 'space.4',
 
 			'& .delimiter': {
-				width: 'space.4',
+				width: '4px',
 				height: '4px',
 				marginTop: 'space.2',
 				background: 'token(colors.semantic.dividers.dark)',
