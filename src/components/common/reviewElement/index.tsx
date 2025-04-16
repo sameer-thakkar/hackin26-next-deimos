@@ -428,7 +428,7 @@ export default function ReviewElement({
 					</ReviewContentWrapper>
 				</Conditional>
 
-				<Conditional if={reviewMedias.length}>
+				<Conditional if={reviewMedias.length && !isExpanded}>
 					<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
 						<DesktopCarouselContainer
 							$disableImageClick={disableImageClick}
