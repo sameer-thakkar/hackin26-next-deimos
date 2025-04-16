@@ -31,6 +31,7 @@ export const OldSvg = ({ id }: { id: string }) => {
 				dangerouslySetInnerHTML={{
 					__html: seatSVG,
 				}}
+				data-qa-marker='broadway-svg'
 			/>
 		</Conditional>
 	);

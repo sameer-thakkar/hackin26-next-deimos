@@ -479,7 +479,10 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 				<Conditional if={shouldShowMainContent}>
 					<section>
 						<Conditional if={isDesktop}>
-							<h1 className={sectionHeadingStyles}>
+							<h1
+								data-qa-marker='broadway-select-your-preferences-heading'
+								className={sectionHeadingStyles}
+							>
 								{
 									strings.BROADWAY_SELECT.HEADERS
 										.YOUR_PREFERENCES
@@ -508,7 +511,9 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											Type: 'Datetime',
 										});
 									}}
-									icon={<SmallCalendar />}
+									icon={
+										<SmallCalendar data-qa-marker='broadway-select-datetime-icon' />
+									}
 								/>
 								<SelectionFieldDesktop
 									heading='No of tickets'
@@ -521,7 +526,9 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											Type: 'Pax',
 										});
 									}}
-									icon={<FieldCheveron />}
+									icon={
+										<FieldCheveron data-qa-marker='broadway-select-pax-icon' />
+									}
 								/>
 							</Conditional>
 							<Conditional if={!isDesktop}>
@@ -547,7 +554,9 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											Type: 'Datetime',
 										});
 									}}
-									icon={<SmallCalendarSVG />}
+									icon={
+										<SmallCalendarSVG data-qa-marker='broadway-select-datetime-icon' />
+									}
 								/>
 								<Conditional if={!isDesktop}>
 									<div className={delimiterMwebStyles} />
@@ -569,7 +578,9 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											Type: 'Pax',
 										});
 									}}
-									icon={<UsersSVG />}
+									icon={
+										<UsersSVG data-qa-marker='broadway-select-pax-icon' />
+									}
 								/>
 							</Conditional>
 						</div>
@@ -601,6 +612,7 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											? sectionHeadingStyles
 											: sectionHeadingMwebStyles
 									}
+									data-qa-marker='broadway-select-seat-selection-heading'
 								>
 									{
 										strings.BROADWAY_SELECT.HEADERS
@@ -613,6 +625,7 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 											? subheadingStyles
 											: subheadingMwebStyles
 									}
+									data-qa-marker='broadway-additional-fees-subheading'
 								>
 									<ServiceFeesSubtext
 										pricing={pricing}

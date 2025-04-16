@@ -402,6 +402,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						this.onConfirm();
 					}}
 					isBroadwayTimeSlot={isBroadwayTimeSlot}
+					data-qa-marker={`calendar-time-slot-${index}`}
 				>
 					<div className='content-column'>
 						<div className='time'>

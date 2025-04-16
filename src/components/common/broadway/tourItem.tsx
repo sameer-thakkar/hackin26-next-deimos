@@ -88,6 +88,7 @@ const TourItem = ({
 	showTour,
 	selectedTourId,
 	isExperiment,
+	index,
 }: any) => {
 	const tourItemRef = useRef(null) as any;
 
@@ -136,6 +137,7 @@ const TourItem = ({
 					});
 				}
 			}}
+			data-qa-marker={`broadway-tour-item-${index}`}
 			ref={tourItemRef}
 		>
 			<div className='tour-description-wrapper'>

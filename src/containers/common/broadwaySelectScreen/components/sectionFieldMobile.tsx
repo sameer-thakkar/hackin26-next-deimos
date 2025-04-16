@@ -70,7 +70,12 @@ export const SelectionFieldMobile = ({
 		>
 			<div className='heading'>
 				<div className='icon'>{icon}</div>
-				<div className='title'>{heading.toUpperCase()}</div>
+				<div
+					data-qa-marker={`broadway-selection-heading-${heading.toLowerCase()}`}
+					className='title'
+				>
+					{heading.toUpperCase()}
+				</div>
 			</div>
 			<div className='content-wrapper'>
 				<div className='content'>
@@ -79,13 +84,26 @@ export const SelectionFieldMobile = ({
 							<Conditional if={index !== 0}>
 								<div className='delimiter' />
 							</Conditional>
-							<div key={index} className='content-item'>
+							<div
+								data-qa-marker={`broadway-selection-value-${
+									content.length === 1
+										? 'pax'
+										: index === 0
+										? 'date'
+										: 'time'
+								}`}
+								key={index}
+								className='content-item'
+							>
 								{item}
 							</div>
 						</>
 					))}
 				</div>
-				<div className='edit-icon'>
+				<div
+					data-qa-marker='broadway-selection-edit-icon'
+					className='edit-icon'
+				>
 					<EditSmall />
 				</div>
 			</div>

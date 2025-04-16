@@ -325,6 +325,7 @@ const BroadwaySvg: React.FC<BroadwaySvgProps> = ({
 				dangerouslySetInnerHTML={{
 					__html: isDesktop ? (showSvg ? svgData : '') : svgData,
 				}}
+				data-qa-marker='broadway-svg'
 				$showSvg={showSvg}
 				ref={svgContainer}
 				$showShadow={showShadow}

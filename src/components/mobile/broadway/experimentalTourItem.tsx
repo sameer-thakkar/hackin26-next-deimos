@@ -132,6 +132,7 @@ export const ExperimentalTourItem = ({
 	selectedTourId,
 	isExperiment,
 	svgData,
+	index,
 }: any) => {
 	const tourItemRef: RefObject<HTMLDivElement> = useRef(null);
 
@@ -194,6 +195,7 @@ export const ExperimentalTourItem = ({
 			className='broadway-tour-item'
 			onClick={onTourSlotClick}
 			ref={tourItemRef}
+			data-qa-marker={`broadway-tour-item-${index}`}
 		>
 			<BroadwayMinimap
 				isSoldOut={isSoldOut}

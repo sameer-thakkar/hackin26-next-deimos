@@ -342,7 +342,7 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 					isModal
 				/>
 				<Conditional if={seatmapExpanded}>
-					<SeatmapSvgContainer>
+					<SeatmapSvgContainer data-qa-marker='broadway-seatmap-svg-container'>
 						<ReservationSeatmap
 							key='expanded-seatmap'
 							isDesktop={isDesktop}
@@ -353,14 +353,17 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 					</SeatmapSvgContainer>
 				</Conditional>
 				<Conditional if={!seatmapExpanded}>
-					<BookingDetailsContainer>
-						<BookingDetailsHeading>
+					<BookingDetailsContainer data-qa-marker='broadway-booking-details-container'>
+						<BookingDetailsHeading data-qa-marker='broadway-booking-details-heading'>
 							{productName}
 						</BookingDetailsHeading>
-						<BookingDetails>
-							<BookingIconTextWrapper>
-								<CalendarIcon />
-								<p className='block'>
+						<BookingDetails data-qa-marker='broadway-booking-details'>
+							<BookingIconTextWrapper data-qa-marker='broadway-booking-details-date-icon'>
+								<CalendarIcon data-qa-marker='broadway-booking-details-date-icon' />
+								<p
+									data-qa-marker='broadway-booking-details-date-value'
+									className='block'
+								>
 									{getSelectSlotDateTimeString(
 										booking,
 										pricing,
@@ -369,15 +372,21 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 									)}
 								</p>
 							</BookingIconTextWrapper>
-							<BookingIconTextWrapper>
-								<ClockIcon />
-								<p className='block'>
+							<BookingIconTextWrapper data-qa-marker='broadway-booking-details-time-icon'>
+								<ClockIcon data-qa-marker='broadway-booking-details-time-icon' />
+								<p
+									data-qa-marker='broadway-booking-details-time-value'
+									className='block'
+								>
 									{getHumanReadableTime(selectedTime)}
 								</p>
 							</BookingIconTextWrapper>
 							<BookingIconTextWrapper>
-								<UserIcon />
-								<p className='block'>
+								<UserIcon data-qa-marker='broadway-booking-details-pax-icon' />
+								<p
+									data-qa-marker='broadway-booking-details-pax-value'
+									className='block'
+								>
 									{Object.values(selectionMap)?.some(
 										paxNum => Number(paxNum) > 0,
 									) &&
@@ -386,12 +395,18 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 								</p>
 							</BookingIconTextWrapper>
 						</BookingDetails>
-						<TicketWrapper>
-							<TicketHeader>
-								<div className='section-label'>
+						<TicketWrapper data-qa-marker='broadway-ticket-wrapper'>
+							<TicketHeader data-qa-marker='broadway-ticket-header'>
+								<div
+									data-qa-marker='broadway-ticket-section-label'
+									className='section-label'
+								>
 									{strings.SECTION}
 								</div>
-								<div className='section-name'>
+								<div
+									data-qa-marker='broadway-ticket-section-name'
+									className='section-name'
+								>
 									{mapBroadwayInboundSectionToDisplayName(
 										sectionName,
 									)}
@@ -402,13 +417,25 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 									sectionName,
 								)}
 							>
-								<div className='seats-container'>
-									<div className='seat-color' />
-									<div className='seat-numbers'>
+								<div
+									data-qa-marker='broadway-ticket-seats-container'
+									className='seats-container'
+								>
+									<div
+										data-qa-marker='broadway-ticket-seat-color'
+										className='seat-color'
+									/>
+									<div
+										data-qa-marker='broadway-ticket-seat-numbers'
+										className='seat-numbers'
+									>
 										{selectedSeatsInfo}
 									</div>
 								</div>
-								<div className='seat-numbers-label'>
+								<div
+									data-qa-marker='broadway-ticket-seat-numbers-label'
+									className='seat-numbers-label'
+								>
 									{numPax === 1
 										? strings.SELECTION_LABEL_SINGULAR
 										: strings.SELECTION_LABEL}
@@ -416,10 +443,14 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 							</TicketBody>
 						</TicketWrapper>
 						<SeatmapContainer>
-							<div className='heading'>
+							<div
+								data-qa-marker='broadway-seatmap-heading'
+								className='heading'
+							>
 								{strings.CLICK_ON_SEATMAP}
 							</div>
 							<div
+								data-qa-marker='broadway-seatmap-svg-container'
 								className='svg-container'
 								onClick={handleSvgClick}
 							>
@@ -440,19 +471,29 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 				</Conditional>
 				<BottomBar>
 					<div>
-						<BookingTotalPayableWrapper>
-							<span className='total-payable'>
+						<BookingTotalPayableWrapper data-qa-marker='broadway-booking-total-payable-wrapper'>
+							<span
+								data-qa-marker='broadway-booking-total-payable-label'
+								className='total-payable'
+							>
 								{strings.CP_TOTAL_PAYABLE}
 							</span>
 							<TotalPayableRightSection>
-								<span className='price'>
+								<span
+									data-qa-marker='broadway-booking-total-payable-price'
+									className='price'
+								>
 									{selectedVariantId ? getVariantPrice() : 0}
 								</span>
 							</TotalPayableRightSection>
 						</BookingTotalPayableWrapper>
 					</div>
-					<div className='button-container'>
+					<div
+						data-qa-marker='broadway-button-container'
+						className='button-container'
+					>
 						<Button
+							data-qa-marker='broadway-back-button'
 							onClick={
 								seatmapExpanded
 									? handleBackClick
@@ -470,6 +511,7 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 							}
 						/>
 						<Button
+							data-qa-marker='broadway-confirm-button'
 							size='large'
 							color='purps'
 							variant='primary'

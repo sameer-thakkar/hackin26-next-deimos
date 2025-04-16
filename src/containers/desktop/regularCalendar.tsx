@@ -770,14 +770,20 @@ const RegularCalendar = ({
 						>
 							<div>
 								<Conditional if={selectedDate}>
-									<div className='date'>
+									<div
+										data-qa-marker='calendar-date-heading'
+										className='date'
+									>
 										{dayjs(selectedDate).format(
 											'MMM DD, YYYY',
 										)}
 									</div>
 								</Conditional>
 
-								<div className='heading'>
+								<div
+									data-qa-marker='calendar-time-heading'
+									className='heading'
+								>
 									{showTimeHeading
 										? strings.LTT.SELECT_TIME
 										: strings.LTT.AVAILABLE_TIME}
@@ -815,7 +821,10 @@ const RegularCalendar = ({
 									if={isBroadwayTimeSlot && selectedTime}
 								>
 									<PaxSelectorWrapper>
-										<div className='heading'>
+										<div
+											data-qa-marker='calendar-pax-selector-heading'
+											className='heading'
+										>
 											{strings.CP_SELECT_NUMBER_OF_TIX}
 										</div>
 										<SingleTypePaxSelector

@@ -479,6 +479,7 @@ const RegularCalendarForBroadway = ({
 				open={true}
 				containerClassName={'calendar-modal-container'}
 				contentClassName={'calendar-content-wrapper'}
+				data-qa-marker='broadway-calendar-modal'
 			>
 				{getCalendarWrapper()}
 			</Modal>

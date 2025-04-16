@@ -119,6 +119,7 @@ const Timer = ({
 			experimentalTimer={experimentalTimer}
 			isDesktop={isDesktop}
 			isModal={isModal}
+			data-qa-marker='seat-selection-timer'
 		>
 			<Conditional if={!experimentalTimer}>
 				<Icon

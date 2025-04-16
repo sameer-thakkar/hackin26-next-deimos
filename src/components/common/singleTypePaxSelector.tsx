@@ -157,6 +157,7 @@ const SingleTypePaxSelector = ({
 					// @ts-expect-error TS(2769): No overload matches this call.
 					isActive={selectedPax === num + 1}
 					isDesktop={isDesktop}
+					data-qa-marker={`calendar-pax-selector-${num}`}
 					addBottomMargin={
 						// @ts-expect-error TS(2802): Type 'IterableIterator<number>' can only be iterat... Remove this comment to see the full error message
 						!isDesktop && [...Array(maxPax).keys()].length - num > 3

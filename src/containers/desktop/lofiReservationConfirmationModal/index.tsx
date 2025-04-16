@@ -132,11 +132,16 @@ const ReservationModal = ({
 						isDesktop
 						isModal
 					/>
-					<BookingDetailsHeading>{productName}</BookingDetailsHeading>
+					<BookingDetailsHeading data-qa-marker='broadway-modal-product-name'>
+						{productName}
+					</BookingDetailsHeading>
 					<BookingDetail>
 						<BookingIconTextWrapper>
-							<CalendarIcon />
-							<p className='block'>
+							<CalendarIcon data-qa-marker='broadway-modal-date-icon' />
+							<p
+								data-qa-marker='broadway-modal-date-value'
+								className='block'
+							>
 								{getSelectSlotDateTimeString(
 									booking,
 									pricing,
@@ -148,16 +153,22 @@ const ReservationModal = ({
 					</BookingDetail>
 					<BookingDetail>
 						<BookingIconTextWrapper>
-							<ClockIcon />
-							<p className='block'>
+							<ClockIcon data-qa-marker='broadway-modal-time-icon' />
+							<p
+								data-qa-marker='broadway-modal-time-value'
+								className='block'
+							>
 								{getHumanReadableTime(selectedTime)}
 							</p>
 						</BookingIconTextWrapper>
 					</BookingDetail>
 					<BookingDetail>
 						<BookingIconTextWrapper>
-							<UserIcon />
-							<p className='block'>
+							<UserIcon data-qa-marker='broadway-modal-pax-icon' />
+							<p
+								data-qa-marker='broadway-modal-pax-value'
+								className='block'
+							>
 								{Object.values(selectionMap)?.some(
 									paxNum => Number(paxNum) > 0,
 								) &&
@@ -168,10 +179,16 @@ const ReservationModal = ({
 					</BookingDetail>
 					<TicketWrapper>
 						<TicketHeader>
-							<div className='section-label'>
+							<div
+								data-qa-marker='broadway-modal-section-label'
+								className='section-label'
+							>
 								{strings.SECTION}
 							</div>
-							<div className='section-name'>
+							<div
+								data-qa-marker='broadway-modal-section-name'
+								className='section-name'
+							>
 								{sectionName &&
 									mapBroadwayInboundSectionToDisplayName(
 										sectionName,
@@ -184,12 +201,21 @@ const ReservationModal = ({
 							)}
 						>
 							<div className='seats-container'>
-								<div className='seat-color' />
-								<div className='seat-numbers'>
+								<div
+									data-qa-marker='broadway-modal-seat-color'
+									className='seat-color'
+								/>
+								<div
+									data-qa-marker='broadway-modal-seat-numbers'
+									className='seat-numbers'
+								>
 									{seatNumbers}
 								</div>
 							</div>
-							<div className='seat-numbers-label'>
+							<div
+								data-qa-marker='broadway-modal-seat-numbers-label'
+								className='seat-numbers-label'
+							>
 								{numPax === 1
 									? strings.SELECTION_LABEL_SINGULAR
 									: strings.SELECTION_LABEL}
@@ -198,10 +224,16 @@ const ReservationModal = ({
 					</TicketWrapper>
 					<PriceBreakupWrapper>
 						<BookingTotalPayableWrapper>
-							<span className='total-payable'>
+							<span
+								data-qa-marker='broadway-modal-total-payable-label'
+								className='total-payable'
+							>
 								{strings.CP_TOTAL_PAYABLE}
 							</span>
-							<span className='price'>
+							<span
+								data-qa-marker='broadway-modal-price'
+								className='price'
+							>
 								{selectedVariantId ? getVariantPrice() : 0}
 							</span>
 						</BookingTotalPayableWrapper>

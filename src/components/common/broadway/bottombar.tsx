@@ -109,16 +109,25 @@ const BroadwayBottombar = ({
 		<BottomBarContainer>
 			<ContentContainer>
 				<TitleContainer>
-					<h6>{truncateText(name, 56)}</h6>
+					<h6 data-qa-marker='broadway-bottombar-tour-name'>
+						{truncateText(name, 56)}
+					</h6>
 					<SubtextContainer>
-						<span>{getHumanReadableDate(selectedDate)}</span>
+						<span data-qa-marker='broadway-bottombar-tour-date'>
+							{getHumanReadableDate(selectedDate)}
+						</span>
 						<div className='dot' />
-						<span>{getHumanReadableTime(selectedTime)}</span>
+						<span data-qa-marker='broadway-bottombar-tour-time'>
+							{getHumanReadableTime(selectedTime)}
+						</span>
 					</SubtextContainer>
 				</TitleContainer>
 				<SelectionContainer>
 					<div className='pricing'>
-						<span className='price-label'>
+						<span
+							data-qa-marker='broadway-bottombar-tour-pax'
+							className='price-label'
+						>
 							{strings.formatString(
 								pax > 1
 									? strings.TOTAL_PAX_BROADWAY.PLURAL
@@ -126,7 +135,12 @@ const BroadwayBottombar = ({
 								pax,
 							)}
 						</span>
-						<div className='pricing-value'>{variantPrice}</div>
+						<div
+							data-qa-marker='broadway-bottombar-tour-price'
+							className='pricing-value'
+						>
+							{variantPrice}
+						</div>
 					</div>
 					<div className='button-wrapper'>
 						<Button

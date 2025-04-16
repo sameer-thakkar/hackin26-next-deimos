@@ -22,9 +22,18 @@ export const SelectionFieldDesktop = ({
 	content,
 }: ISelectionFieldDesktopProps) => {
 	return (
-		<div onClick={clickHandler} className={selectionFieldStyles}>
+		<div
+			data-qa-marker={`broadway-select-${heading}-field`}
+			onClick={clickHandler}
+			className={selectionFieldStyles}
+		>
 			<div>
-				<p className={selectionFieldHeading}>{heading}</p>
+				<p
+					data-qa-marker={`broadway-select-${heading}-heading`}
+					className={selectionFieldHeading}
+				>
+					{heading}
+				</p>
 				<div className={selectionValueWrapperStyles}>
 					{content.map((ele: React.ReactNode, index: number) => {
 						return (
@@ -33,6 +42,13 @@ export const SelectionFieldDesktop = ({
 									<div className={delimiterStyles} />
 								)}
 								<div
+									data-qa-marker={`broadway-selection-value-${
+										content.length === 1
+											? 'pax'
+											: index === 0
+											? 'date'
+											: 'time'
+									}`}
 									key={index}
 									className={selectionValueStyles}
 								>

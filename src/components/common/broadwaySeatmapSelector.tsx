@@ -365,6 +365,7 @@ export const BroadwaySeatmapSelector = ({
 								selectedTourId={selectedTourId}
 								isSoldOut={isSoldOut}
 								svgData={svgData}
+								index={index}
 							/>
 						);
 
@@ -386,6 +387,7 @@ export const BroadwaySeatmapSelector = ({
 								selectedTourId={selectedTourId}
 								isSoldOut={isSoldOut}
 								svgData={svgData}
+								index={index}
 							/>
 						) : (
 							<TourItem
@@ -403,6 +405,7 @@ export const BroadwaySeatmapSelector = ({
 								showTour={showTour}
 								selectedTourId={selectedTourId}
 								isSoldOut={isSoldOut}
+								index={index}
 							/>
 						);
 				})}
