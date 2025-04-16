@@ -99,9 +99,8 @@ const AccordionContentSection = ({
 	const trackAccordionClickOnChange = useCallback(
 		(collapsed: boolean) => {
 			if (!accordionRef.current) return;
-
 			trackSectionClick?.({
-				accordionState: !collapsed,
+				accordionState: collapsed,
 				target: accordionRef.current,
 				extractedHeading: sectionLabel ?? extractedHeading,
 			});
