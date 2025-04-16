@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
@@ -35,7 +35,6 @@ import {
 	trackSectionViews,
 } from 'Utils/analytics';
 import { getGlobalPageUrlAsPath, getSectionTabInfos } from 'Utils/cityUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -73,7 +72,6 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
@@ -280,15 +278,7 @@ const CitiesPageElements = ({
 		storeUserShownIntent();
 	};
 
-	const isEligibleForDropsBanner = useMemo(
-		() =>
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.DROPS_BANNER_EXPERIMENT,
-				hsid,
-				true,
-			) === VARIANTS.TREATMENT && checkDropsBannerEligibility(cityCode),
-		[hsid, cityCode],
-	);
+	const isEligibleForDropsBanner = checkDropsBannerEligibility(cityCode);
 
 	return (
 		<CityPageContainer className='feed-wrapper'>
