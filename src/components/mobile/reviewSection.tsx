@@ -459,16 +459,28 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					/>,
 				);
 			});
+
+		const {
+			exposeRatings,
+			exposeLoadMore,
+			exposeFiltering,
+			exposeSorting,
+		} = reviewsDetails?.displayConfig ?? {};
+
+		const showReviews = topReviews && topReviews.length > 0;
+
 		return (
 			<Wrapper>
 				<TrustOverlay />
-				<div>
-					<RatingsStarsAndAverage averageRating={averageRating} />
-					<RatingsGraph>
-						{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
-						{ratingBarComps}
-					</RatingsGraph>
-				</div>
+				<Conditional if={exposeRatings}>
+					<div>
+						<RatingsStarsAndAverage averageRating={averageRating} />
+						<RatingsGraph>
+							{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
+							{ratingBarComps}
+						</RatingsGraph>
+					</div>
+				</Conditional>
 
 				<Conditional
 					if={
@@ -498,92 +510,110 @@ class ReviewSection extends React.PureComponent<Props, State> {
 							tgid={id}
 							isInModal={isInModal}
 						/>
-
-						<Divider />
 					</>
 				</Conditional>
 
-				<Text
-					textStyle={'Semantics/Heading/Regular'}
-					className={reviewsHeading}
-				>
-					{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
-				</Text>
+				<Conditional if={showReviews}>
+					<Divider />
 
-				<Suspense>
-					<ReviewFilterAndSorter
-						currentSortType={reviewSortType}
-						currentRatingFilter={reviewRatingFilter}
-						showOnlyReviewsWithMedia={hasMediaFilter}
-						displayConfig={reviewsDetails?.displayConfig}
-						isDesktop={false}
-						onSortTypeChange={this.handleSortTypeChange}
-						onFilterChange={this.handleFilterChange}
-						labels={strings.REVIEW_SECTION}
-						getRatingFilterLabel={getRatingFilterLabel}
-						getSortTypeLabel={getSortTypeLabel}
-					/>
-				</Suspense>
+					<Text
+						textStyle={'Semantics/Heading/Regular'}
+						className={reviewsHeading}
+					>
+						{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+					</Text>
 
-				<Conditional if={allReviews && allReviews.length > 0}>
-					<>
-						{topReviewSectionComps}
-						{reviewSectionComps}
+					<Conditional if={exposeSorting || exposeFiltering}>
+						<Suspense>
+							<ReviewFilterAndSorter
+								currentSortType={reviewSortType}
+								currentRatingFilter={reviewRatingFilter}
+								showOnlyReviewsWithMedia={hasMediaFilter}
+								displayConfig={reviewsDetails?.displayConfig}
+								isDesktop={false}
+								onSortTypeChange={this.handleSortTypeChange}
+								onFilterChange={this.handleFilterChange}
+								labels={strings.REVIEW_SECTION}
+								getRatingFilterLabel={getRatingFilterLabel}
+								getSortTypeLabel={getSortTypeLabel}
+							/>
+						</Suspense>
+					</Conditional>
 
-						<Conditional
-							if={showCount >= DEFAULT_TOP_REVIEWS_COUNT}
-						>
-							{collapsed ? (
-								<div className={buttonWrapper}>
-									<Button
-										as='button'
-										variant='secondary'
-										btnType='black'
-										primaryText={
-											strings.RP_SHOW_ALL_REVIEWS
-										}
-										onClick={this.onCollapsedShowMoreClick}
-										data-qa-marker='show-all-reviews-button'
-										data-qa-id='show-all-reviews-button'
-									/>
-								</div>
-							) : (
-								<div className={buttonWrapper}>
-									<Button
-										as='button'
-										variant='secondary'
-										btnType='black'
-										primaryText={strings.PPPR_SHOW_MORE_CTA}
-										onClick={this.onShowMoreClick}
-										state={
-											isFetching ? 'loading' : 'default'
-										}
-									/>
-								</div>
-							)}
-						</Conditional>
-					</>
-				</Conditional>
+					<Conditional if={allReviews && allReviews.length > 0}>
+						<>
+							{topReviewSectionComps}
+							{reviewSectionComps}
 
-				<Conditional if={!allReviews || allReviews.length === 0}>
-					<ReviewEmptyState
-						labels={strings.REVIEW_SECTION}
-						onClick={() => {
-							this.setState(
-								{
-									reviewRatingFilter: null,
-									hasMediaFilter: false,
-									reviewSortType:
-										EReviewSortType.MostRelevant,
-									sortType: 'MOST_RELEVANT',
-									offset: 0,
-								},
-								() => {
-									this.fetchReviews();
-								},
-							);
-						}}
-					/>
+							<Conditional
+								if={
+									showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
+									exposeLoadMore
+								}
+							>
+								{collapsed ? (
+									<div className={buttonWrapper}>
+										<Button
+											as='button'
+											variant='secondary'
+											btnType='black'
+											primaryText={
+												strings.RP_SHOW_ALL_REVIEWS
+											}
+											onClick={
+												this.onCollapsedShowMoreClick
+											}
+											data-qa-marker='show-all-reviews-button'
+											data-qa-id='show-all-reviews-button'
+										/>
+									</div>
+								) : (
+									<div className={buttonWrapper}>
+										<Button
+											as='button'
+											variant='secondary'
+											btnType='black'
+											primaryText={
+												strings.PPPR_SHOW_MORE_CTA
+											}
+											onClick={this.onShowMoreClick}
+											state={
+												isFetching
+													? 'loading'
+													: 'default'
+											}
+										/>
+									</div>
+								)}
+							</Conditional>
+						</>
+					</Conditional>
+
+					<Conditional
+						if={
+							(!allReviews || allReviews.length === 0) &&
+							(exposeSorting || exposeFiltering)
+						}
+					>
+						<ReviewEmptyState
+							labels={strings.REVIEW_SECTION}
+							onClick={() => {
+								this.setState(
+									{
+										reviewRatingFilter: null,
+										hasMediaFilter: false,
+										reviewSortType:
+											EReviewSortType.MostRelevant,
+										sortType: 'MOST_RELEVANT',
+										offset: 0,
+									},
+									() => {
+										this.fetchReviews();
+									},
+								);
+							}}
+						/>
+					</Conditional>
 				</Conditional>
 			</Wrapper>
 		);

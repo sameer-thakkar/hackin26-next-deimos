@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import cookies from 'nookies';
@@ -299,25 +299,33 @@ const ReviewSection = ({
 		modalRef.current?.open();
 	};
 
+	const { exposeRatings, exposeLoadMore, exposeFiltering, exposeSorting } =
+		displayConfig;
+
+	const showReviews = userReviews && userReviews.length > 0;
+
 	const reviewComponents = (collapsed: boolean, isPopUp = false) => (
 		<Wrapper $isPopup={isPopUp}>
 			<TrustOverlay isDesktop />
 
-			<Ratings
-				$hideBottomBorder={
-					!userReviews?.length || !!reviewCountries?.countries?.length
-				}
-			>
-				<RatingsStarsAndAverage
-					ratingsCount={ratingsCount}
-					averageRating={averageRating}
-				/>
+			<Conditional if={exposeRatings}>
+				<Ratings
+					$hideBottomBorder={
+						!userReviews?.length ||
+						!!reviewCountries?.countries?.length
+					}
+				>
+					<RatingsStarsAndAverage
+						ratingsCount={ratingsCount}
+						averageRating={averageRating}
+					/>
 
-				<RatingsGraph data-qa-marker='ratings-graph'>
-					{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
-					{ratingBarComps}
-				</RatingsGraph>
-			</Ratings>
+					<RatingsGraph data-qa-marker='ratings-graph'>
+						{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
+						{ratingBarComps}
+					</RatingsGraph>
+				</Ratings>
+			</Conditional>
 
 			<Conditional
 				if={
@@ -336,142 +344,177 @@ const ReviewSection = ({
 					fetchReviews={fetchTravelerMedia}
 					isDesktop
 				/>
+			</Conditional>
+
+			<Conditional if={showReviews}>
 				<div className={divider} />
-			</Conditional>
+				<Text
+					textStyle={'Semantics/Heading/Regular'}
+					className={reviewsHeading}
+				>
+					{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+				</Text>
 
-			<Text
-				textStyle={'Semantics/Heading/Regular'}
-				className={reviewsHeading}
-			>
-				{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
-			</Text>
+				<Conditional if={exposeSorting || exposeFiltering}>
+					<Suspense>
+						<ReviewFilterAndSorter
+							currentSortType={reviewSortType}
+							currentRatingFilter={reviewRatingFilter}
+							showOnlyReviewsWithMedia={hasMediaFilter}
+							displayConfig={displayConfig}
+							isDesktop
+							onSortTypeChange={sortType => {
+								setOffset(0);
+								setReviewSortType(sortType);
+								fetchReviews(
+									hasMediaFilter,
+									reviewRatingFilter,
+									sortType,
+								);
 
-			<ReviewFilterAndSorter
-				currentSortType={reviewSortType}
-				currentRatingFilter={reviewRatingFilter}
-				showOnlyReviewsWithMedia={hasMediaFilter}
-				displayConfig={displayConfig}
-				isDesktop
-				onSortTypeChange={sortType => {
-					setOffset(0);
-					setReviewSortType(sortType);
-					fetchReviews(hasMediaFilter, reviewRatingFilter, sortType);
+								trackEvent({
+									eventName:
+										ANALYTICS_EVENTS.REVIEW_SORT_BY_CLICKED,
+									[ANALYTICS_PROPERTIES.SORTING_CRITERA]:
+										sortType,
+									[ANALYTICS_PROPERTIES.TGID]: id,
+									[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+									[ANALYTICS_PROPERTIES.PLATFORM_NAME]:
+										'Desktop',
+									[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+										reviews.length,
+									[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+										averageRating,
+								});
+							}}
+							onFilterChange={({ rating, withImages }) => {
+								const index = Object.values(
+									EReviewRatingFilter,
+								).findIndex(
+									currRating => currRating === rating,
+								);
 
-					trackEvent({
-						eventName: ANALYTICS_EVENTS.REVIEW_SORT_BY_CLICKED,
-						[ANALYTICS_PROPERTIES.SORTING_CRITERA]: sortType,
-						[ANALYTICS_PROPERTIES.TGID]: id,
-						[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
-						[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
-						[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
-							reviews.length,
-						[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
-					});
-				}}
-				onFilterChange={({ rating, withImages }) => {
-					const index = Object.values(EReviewRatingFilter).findIndex(
-						currRating => currRating === rating,
-					);
+								if (reviewRatingFilter !== rating) {
+									trackEvent({
+										eventName:
+											ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+										[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
+											getRatingFilterLabel(index),
+										[ANALYTICS_PROPERTIES.TGID]: id,
+										[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+										[ANALYTICS_PROPERTIES.PLATFORM_NAME]:
+											'Desktop',
+										[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+											reviews.length,
+										[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+											averageRating,
+									});
+								}
 
-					if (reviewRatingFilter !== rating) {
-						trackEvent({
-							eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
-							[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
-								getRatingFilterLabel(index),
-							[ANALYTICS_PROPERTIES.TGID]: id,
-							[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
-							[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
-							[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
-								reviews.length,
-							[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
-								averageRating,
-						});
+								if (withImages !== hasMediaFilter)
+									trackEvent({
+										eventName:
+											ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
+										[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
+											'With Images',
+										[ANALYTICS_PROPERTIES.TGID]: id,
+										[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
+										[ANALYTICS_PROPERTIES.PLATFORM_NAME]:
+											'Desktop',
+										[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
+											reviews.length,
+										[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+											averageRating,
+										[ANALYTICS_PROPERTIES.IS_SELECTED]:
+											withImages,
+									});
+
+								setOffset(0);
+								setReviewRatingFilter(rating);
+								setHasMediaFilter(withImages);
+								fetchReviews(
+									withImages,
+									rating,
+									reviewSortType,
+								);
+							}}
+							labels={strings.REVIEW_SECTION}
+							getRatingFilterLabel={getRatingFilterLabel}
+							getSortTypeLabel={getSortTypeLabel}
+						/>
+					</Suspense>
+				</Conditional>
+				<Conditional if={reviews && reviews.length > 0}>
+					<>
+						<ReviewElementsWrapper>
+							{getReviewSectionComps(
+								isPopUp
+									? showCount
+									: showPopup
+									? initialShowCount
+									: showCount,
+							)}
+						</ReviewElementsWrapper>
+						<Conditional
+							if={
+								showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
+								showCount < totalReviews &&
+								offset !== null &&
+								exposeLoadMore
+							}
+						>
+							{collapsed ? (
+								<div className={buttonWrapper}>
+									<Button
+										as='button'
+										variant='secondary'
+										btnType='black'
+										primaryText={
+											strings.RP_SHOW_ALL_REVIEWS
+										}
+										onClick={handleShowAllClick}
+										data-qa-marker='show-all-reviews-button'
+										data-qa-id='show-all-reviews-button'
+									/>
+								</div>
+							) : (
+								<div className={buttonWrapper}>
+									<Button
+										as='button'
+										variant='secondary'
+										btnType='black'
+										primaryText={strings.PPPR_SHOW_MORE_CTA}
+										onClick={onShowMoreClick}
+										data-qa-marker='show-more-reviews-button'
+										data-qa-id='show-more-reviews-button'
+										state={
+											isFetching ? 'loading' : 'default'
+										}
+									/>
+								</div>
+							)}
+						</Conditional>
+					</>
+				</Conditional>
+				<Conditional
+					if={
+						(!reviews || reviews.length === 0) &&
+						(exposeSorting || exposeFiltering)
 					}
-
-					if (withImages !== hasMediaFilter)
-						trackEvent({
-							eventName: ANALYTICS_EVENTS.REVIEW_FILTER_CLICKED,
-							[ANALYTICS_PROPERTIES.FILTER_CRITERIA]:
-								'With Images',
-							[ANALYTICS_PROPERTIES.TGID]: id,
-							[ANALYTICS_PROPERTIES.LANGUAGE]: lang,
-							[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Desktop',
-							[ANALYTICS_PROPERTIES.NUMBER_OF_REVIEWS]:
-								reviews.length,
-							[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
-								averageRating,
-							[ANALYTICS_PROPERTIES.IS_SELECTED]: withImages,
-						});
-
-					setOffset(0);
-					setReviewRatingFilter(rating);
-					setHasMediaFilter(withImages);
-					fetchReviews(withImages, rating, reviewSortType);
-				}}
-				labels={strings.REVIEW_SECTION}
-				getRatingFilterLabel={getRatingFilterLabel}
-				getSortTypeLabel={getSortTypeLabel}
-			/>
-			<Conditional if={reviews && reviews.length > 0}>
-				<>
-					<ReviewElementsWrapper>
-						{getReviewSectionComps(
-							isPopUp
-								? showCount
-								: showPopup
-								? initialShowCount
-								: showCount,
-						)}
-					</ReviewElementsWrapper>
-					<Conditional
-						if={
-							showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
-							showCount < totalReviews &&
-							offset !== null
-						}
-					>
-						{collapsed ? (
-							<div className={buttonWrapper}>
-								<Button
-									as='button'
-									variant='secondary'
-									btnType='black'
-									primaryText={strings.RP_SHOW_ALL_REVIEWS}
-									onClick={handleShowAllClick}
-									data-qa-marker='show-all-reviews-button'
-									data-qa-id='show-all-reviews-button'
-								/>
-							</div>
-						) : (
-							<div className={buttonWrapper}>
-								<Button
-									as='button'
-									variant='secondary'
-									btnType='black'
-									primaryText={strings.PPPR_SHOW_MORE_CTA}
-									onClick={onShowMoreClick}
-									data-qa-marker='show-more-reviews-button'
-									data-qa-id='show-more-reviews-button'
-									state={isFetching ? 'loading' : 'default'}
-								/>
-							</div>
-						)}
-					</Conditional>
-				</>
-			</Conditional>
-			<Conditional if={!reviews || reviews.length === 0}>
-				<ReviewEmptyState
-					labels={strings.REVIEW_SECTION}
-					onClick={() => {
-						// move to default state
-						setOffset(0);
-						setReviewRatingFilter(null);
-						setHasMediaFilter(false);
-						setReviewSortType(EReviewSortType.MostRelevant);
-						setShowCount(userReviews.length);
-						fetchReviews();
-					}}
-				/>
+				>
+					<ReviewEmptyState
+						labels={strings.REVIEW_SECTION}
+						onClick={() => {
+							// move to default state
+							setOffset(0);
+							setReviewRatingFilter(null);
+							setHasMediaFilter(false);
+							setReviewSortType(EReviewSortType.MostRelevant);
+							setShowCount(userReviews.length);
+							fetchReviews();
+						}}
+					/>
+				</Conditional>
 			</Conditional>
 		</Wrapper>
 	);
