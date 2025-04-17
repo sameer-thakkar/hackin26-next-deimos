@@ -358,6 +358,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 						isInCalendar={isInCalendar}
 						isInDateTimeDrawer={isInDateTimeDrawer}
 						isBroadwayTimeSlot={isBroadwayTimeSlot}
+						data-qa-marker='single-time-slot'
 					>
 						<div className='sub-heading'>
 							{strings.LTT.EXPERIENCE_AVAILABLE_ONLY_AT}
