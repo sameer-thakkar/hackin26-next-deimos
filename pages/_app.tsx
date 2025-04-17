@@ -652,7 +652,7 @@ class AppElements extends App<Props> {
 		const { country } = citiesMap[currentCityCode] ?? {};
 		const { currency, code: countryCode, displayName } = country ?? {};
 		const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-		const countryName = regionNames.of(countryCode);
+		const countryName = countryCode ? regionNames.of(countryCode) : null;
 
 		const {
 			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
