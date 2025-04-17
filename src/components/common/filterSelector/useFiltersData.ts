@@ -298,6 +298,7 @@ export const useFiltersData = ({
 			tourId,
 			variantId,
 			scheduleInventory,
+			inventory,
 			isAvailable,
 			tour: tourObj,
 		} = selectedTourId && selectedVariant
@@ -358,10 +359,16 @@ export const useFiltersData = ({
 				isSingleTime &&
 				selectedTourId &&
 				selectedVariantId &&
-				!selectedTime
+				!selectedTime &&
+				(scheduleInventory || inventory)
 			)
 				dispatch(
-					setBookingTime({ id, time: scheduleInventory?.startTime }),
+					setBookingTime({
+						id,
+						time:
+							scheduleInventory?.startTime ||
+							inventory?.startTime,
+					}),
 				);
 			if (
 				isSingleFilterVariant &&
