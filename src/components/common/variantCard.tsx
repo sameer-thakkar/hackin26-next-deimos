@@ -243,6 +243,8 @@ const VariantCard = ({
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
 	const contentRef = useRef<HTMLDivElement | null>(null);
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
+	const [isDraggingCardFromButton, setIsDraggingCardFromButton] =
+		useState(false);
 	const {
 		isReserveNowPayLaterFlowEnabled,
 		cancellationPolicyInfoBasedOnTourId,
@@ -640,6 +642,22 @@ const VariantCard = ({
 							state={!isAvailable ? 'disabled' : 'default'}
 							primaryText={capitalizeOnlyFirstLetter(CTA_TEXT)}
 							onClick={isAvailable ? onTourSelect : noop}
+							// when some one dragging the card from button, we don't want to trigger the onTourSelect and just scroll
+							onTouchMove={() =>
+								setIsDraggingCardFromButton(true)
+							}
+							// on safari iOS there is an issue, where only onTouchEnd is triggered and onClick is not triggered. remove this when we find why safari behaves this way
+							onTouchEnd={(
+								event: React.TouchEvent<HTMLButtonElement>,
+							) => {
+								event.preventDefault();
+								if (isDraggingCardFromButton) {
+									setIsDraggingCardFromButton(false);
+									return;
+								}
+
+								return isAvailable ? onTourSelect() : undefined;
+							}}
 							aria-label='Select'
 							aria-disabled={!isAvailable}
 							aria-pressed={isAvailable && isSelected}
