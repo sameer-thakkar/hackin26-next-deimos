@@ -1,4 +1,3 @@
-/*eslint sort-keys: ["error", "asc", {natural: true}]*/
 import Experiment from 'Utils/experiments/experiment';
 
 export const VARIANTS = {
@@ -142,7 +141,7 @@ export const EXPERIMENTS = {
 	[DWEB_SELECT_FLOW_EXPERIMENT]: new Experiment(
 		DWEB_SELECT_FLOW_EXPERIMENT,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
-		[50, 50],
+		[100, 0],
 	),
 	[HOME_CURRENCY_EXPERIMENT]: new Experiment(
 		HOME_CURRENCY_EXPERIMENT,
