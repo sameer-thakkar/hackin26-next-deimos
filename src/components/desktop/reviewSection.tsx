@@ -93,6 +93,7 @@ const buttonWrapper = pixieCss({
 
 const divider = pixieCss({
 	borderBottom: '1px dashed token(colors.core.grey.300)',
+	marginTop: 'space.24',
 });
 
 const reviewsHeading = pixieCss({

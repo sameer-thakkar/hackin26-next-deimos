@@ -61,6 +61,7 @@ const CategoriesAndSubCategories = forwardRef<
 
 		const getCategoryTabs = (): React.ReactNode[] => {
 			const lastIndex = categoryAndSubcategoryArray.length - 1;
+
 			return categoryAndSubcategoryArray.map(
 				({ entityDetails }, index) => {
 					const { id, actualName, heading, name } = entityDetails;
@@ -120,16 +121,20 @@ const CategoriesAndSubCategories = forwardRef<
 
 		return (
 			<HorizontalTabSection className={className} ref={ref}>
-				<Swiper
-					slideWidth='variable'
-					showBlurNearEdges
-					nextPrevControls={isMobile ? 'hide' : 'show'}
-					nextPrevControlSize='small'
-					nextPrevControlPosX='0.3rem'
-					isMobile={isMobile}
-				>
-					{getCategoryTabs()}
-				</Swiper>
+				<div className='category-tabs-container'>
+					<Swiper
+						slideWidth='variable'
+						showBlurNearEdges
+						nextPrevControls={isMobile ? 'hide' : 'show'}
+						nextPrevControlSize='small'
+						nextPrevControlPosX='0.3rem'
+						isMobile={isMobile}
+					>
+						{getCategoryTabs()}
+					</Swiper>
+
+					<div className='category-tabs-container-horizontal-line' />
+				</div>
 				{categoriesAndSubcategories.size &&
 					Array.from(categoriesAndSubcategories.values()).map(
 						({ subCategories, entityDetails }) => {

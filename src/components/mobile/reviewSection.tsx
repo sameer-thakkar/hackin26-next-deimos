@@ -73,6 +73,7 @@ const RatingsGraph = styled.div`
 
 const Divider = styled.div`
 	border-bottom: 1px dashed ${colors.GREY_DS['G6']};
+	margin-top: 1.5rem;
 `;
 
 const buttonWrapper = pixieCss({

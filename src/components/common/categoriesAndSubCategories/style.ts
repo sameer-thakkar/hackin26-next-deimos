@@ -11,6 +11,27 @@ export const HorizontalTabSection = styled.div`
 	margin-top: 2rem;
 	margin-bottom: 0.75rem;
 
+	.category-tabs-container {
+		position: relative;
+	}
+
+	.category-tabs-container-horizontal-line::after {
+		content: '';
+		height: 0.0938rem;
+		width: 100%;
+		position: absolute;
+		bottom: 0;
+		left: 0;
+		background-color: ${colors.GREY_DS.G6};
+		z-index: 0;
+	}
+
+	@media (max-width: 768px) {
+		.category-tabs-container-horizontal-line::after {
+			height: 0.0625rem;
+		}
+	}
+
 	.themeTabScroller {
 		width: 100%;
 		&::after {
@@ -201,7 +222,6 @@ export const Tab = styled.li<{
 	transition: all 0.7s ease;
 	position: relative;
 	padding-right: ${({ $isLast }) => ($isLast ? '' : '1.75rem')};
-	border-bottom: 0.0938rem solid ${colors.GREY_DS.G6};
 
 	.categoryText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -256,12 +276,14 @@ export const TabContentContainer = styled.button`
 export const TabHighlight = styled.div`
 	position: absolute;
 	width: 100%;
-	border-bottom: 0.0938rem solid ${colors.BRAND_COLORS.PURPS};
-	bottom: -0.0938rem;
+	height: 0.0938rem;
+	background-color: ${colors.BRAND_COLORS.PURPS};
+	bottom: 0;
+	z-index: 1;
 
 	@media (max-width: 768px) {
+		height: 0.0625rem;
 		bottom: -0.0625rem;
-		border-bottom: 0.0625rem solid ${colors.BRAND_COLORS.PURPS};
 	}
 `;
 

@@ -11,7 +11,6 @@ export const StyledContainer = styled.div<{
 	margin-top: ${({ $isOnSelectPage }) => ($isOnSelectPage ? '0' : '1.5rem')};
 	max-width: 51.6875rem;
 	width: 100%;
-	padding-bottom: 1.5rem;
 
 	.traveler-media-carousel-container {
 		transform: translateX(-0.75rem);
