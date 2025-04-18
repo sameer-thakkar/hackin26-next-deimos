@@ -29,7 +29,7 @@ export const collectionsPageRecipe = sva({
 			},
 			false: {
 				floatingActionButtonContainer: {
-					bottom: 0,
+					transform: 'translateY(10rem)',
 				},
 			},
 		},

@@ -60,31 +60,33 @@ const ComboOhTableMweb = ({
 				</button>
 			</div>
 
-			<div className='drawer-tabs'>
-				{daySchedules.map(({ poiName }, index) => (
-					<button
-						key={index}
-						className={classNames({
-							'drawer-tab-item': true,
-							selected: poiName === currentOh.poiName,
-						})}
-						ref={el => {
-							tabRefs.current[index] = el!;
-						}}
-						onClick={() => {
-							setSelectedIndex(index);
-							tabRefs.current[index]?.scrollIntoView({
-								behavior: 'smooth',
-								inline: 'center',
-							});
-						}}
-					>
-						{truncateWithEllipsis({
-							text: poiName,
-							limit: 32,
-						})}
-					</button>
-				))}
+			<div className='drawer-tabs-wrapper'>
+				<div className='drawer-tabs'>
+					{daySchedules.map(({ poiName }, index) => (
+						<button
+							key={index}
+							className={classNames({
+								'drawer-tab-item': true,
+								selected: poiName === currentOh.poiName,
+							})}
+							ref={el => {
+								tabRefs.current[index] = el!;
+							}}
+							onClick={() => {
+								setSelectedIndex(index);
+								tabRefs.current[index]?.scrollIntoView({
+									behavior: 'smooth',
+									inline: 'center',
+								});
+							}}
+						>
+							{truncateWithEllipsis({
+								text: poiName,
+								limit: 32,
+							})}
+						</button>
+					))}
+				</div>
 			</div>
 
 			<div className='oh-drawer-content'>

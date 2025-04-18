@@ -562,6 +562,11 @@ const LongDescriptors = ({
 							<IconWrapper
 								$backgroundColor={background}
 								className='descriptor-icon'
+								onClick={
+									!!action && operatingHoursTableInfo
+										? action
+										: undefined
+								}
 							>
 								{icon}
 							</IconWrapper>

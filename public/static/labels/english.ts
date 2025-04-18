@@ -28,7 +28,7 @@ export const EN = {
 	CP_PICKED_FOR_YOU: 'Picked for you',
 	CP_PRICE_LOW_HIGH: 'Price (low to high)',
 	CP_PRICE_HIGH_LOW: 'Price (high to low)',
-	CPEX_VIEW_ALL: 'View all Experiences',
+	CPEX_VIEW_ALL: 'View all experiences',
 
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: 'Filters',
