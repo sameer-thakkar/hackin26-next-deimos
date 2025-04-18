@@ -388,6 +388,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			topReviews,
 			hideUserMedia,
 			isInModal,
+			userReviews,
 		} = this.props;
 
 		const {
@@ -467,7 +468,9 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			exposeSorting,
 		} = reviewsDetails?.displayConfig ?? {};
 
-		const showReviews = topReviews && topReviews.length > 0;
+		const showReviews =
+			(userReviews && userReviews.length > 0) ||
+			(topReviews && topReviews.length > 0);
 
 		return (
 			<Wrapper>
