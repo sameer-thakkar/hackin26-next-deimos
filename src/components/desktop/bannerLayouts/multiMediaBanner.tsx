@@ -6,19 +6,13 @@ import styled, { css } from 'styled-components';
 import { Button } from '@headout/eevee';
 import { css as pixiecss } from '@headout/pixie/css';
 
-import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import RiveFrame from 'Components/common/riveFrame';
 import type { GalleryType } from 'Components/mobile/productBannerCarousel/interface';
 
 import { ImageSvg } from 'Assets/commonSvgs';
 
-import {
-	getThumbnailFromYTVideoUrl,
-	shouldExcludeHolidayTheming,
-} from 'Utils/productUtils';
+import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 
-import { RAMADAN_CONFIG, RAMADAN_RIVE_DWEB } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -33,6 +27,16 @@ const PhotoGallery = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: 'PhotoGallery' */ 'Components/desktop/photoGallery'
+		),
+	{
+		ssr: false,
+	},
+);
+
+const HolidayTheming = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'HolidayTheming' */ 'Components/common/holidayTheming'
 		),
 	{
 		ssr: false,
@@ -125,16 +129,6 @@ const viewAllStyles = pixiecss({
 	zIndex: 1,
 });
 
-const galleryRiveStyles = pixiecss({
-	position: 'absolute',
-	width: '100%',
-	height: '100%',
-	pointerEvents: 'none',
-	zIndex: 1,
-	borderRadius: 16,
-	overflow: 'hidden',
-});
-
 type Media = {
 	url: string;
 	alt: string;
@@ -154,7 +148,7 @@ type MediaBannerProps = {
 	reviews: Review[];
 	experienceVideo: Media;
 	primaryCollectionId?: number;
-	country?: string;
+	countryCode?: string;
 	onGalleryChange?: (galleryType: GalleryType) => void;
 	onGalleryMediaClick?: (galleryType: GalleryType, isVideo: boolean) => void;
 };
@@ -170,19 +164,13 @@ const MultiMediaBanner = ({
 	reviews,
 	experienceVideo,
 	primaryCollectionId,
-	country,
+	countryCode,
 	onGalleryChange,
 	onGalleryMediaClick,
 }: MediaBannerProps) => {
 	const [initialIndex, setInitialIndex] = useState(0);
 	const [galleryMedia, setGalleryMedia] = useState(imageUploads);
 	const [showGallery, setShowGallery] = useState(false);
-
-	const excludeHolidayTheming = shouldExcludeHolidayTheming(
-		primaryCollectionId,
-		country,
-		...RAMADAN_CONFIG,
-	);
 
 	const handleShowGallery = (index: number) => {
 		onGalleryChange?.(TAB_MAP.gallery);
@@ -249,13 +237,10 @@ const MultiMediaBanner = ({
 				className='media-container'
 				$isDualLayout={imageUploads.length < 5}
 			>
-				<Conditional if={!excludeHolidayTheming}>
-					<RiveFrame
-						src={RAMADAN_RIVE_DWEB}
-						stateMachines='State Machine 1'
-						className={galleryRiveStyles}
-					/>
-				</Conditional>
+				<HolidayTheming
+					country={countryCode ?? ''}
+					primaryCollectionId={primaryCollectionId}
+				/>
 
 				<LeftMediaContainer
 					className='media-container-item'

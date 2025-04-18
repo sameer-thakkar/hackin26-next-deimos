@@ -39,7 +39,7 @@ import {
 	isTourGroupOpenDated,
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
-import { getCityCountryName } from 'Utils/cityUtils';
+import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -890,6 +890,10 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCategoryName = getPrimaryCategoryName(product);
 		const primarySubCategoryName = getPrimarySubCategoryName(product);
 		const country = getCityCountryName(citiesMap, currentCity?.cityCode);
+		const countryCode = getCityCountryCode(
+			citiesMap,
+			currentCity?.cityCode,
+		);
 
 		const { longitude, latitude } = startLocation;
 		const { reviewsCount, averageRating, showRatings, reviewCountries } =
@@ -1026,7 +1030,7 @@ class ProductPageElements extends ProductPageBase {
 										this.trackImageGalleryTypeChange
 									}
 									primaryCollectionId={primaryCollectionId}
-									country={country}
+									countryCode={countryCode}
 								/>
 
 								<SingleMediaBanner

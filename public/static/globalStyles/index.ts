@@ -3,7 +3,10 @@ import { loadingDotsAnimation } from 'styles/animations';
 
 import { animations } from '@headout/eevee/animations';
 
-import { float } from 'Components/common/valentinesAnimation/styles';
+import {
+	float,
+	floatReverse,
+} from 'Components/common/holidayTheming/particleAnimation/styles';
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 import {
 	slideDownKeyframe,
@@ -1007,6 +1010,7 @@ export const keyframeTokens = defineKeyframes({
 	shimmerSkeletonKeyframe,
 	loadingDotsAnimation,
 	float,
+	floatReverse,
 	slideUpKeyframe,
 	slideDownKeyframe,
 	...animations,

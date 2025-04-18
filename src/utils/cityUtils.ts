@@ -56,6 +56,9 @@ export const getCityImage = (citiesMap: any, cityCode: any) =>
 export const getCityCountryName = (citiesMap: any, cityCode: any) =>
 	cityCode ? citiesMap?.[cityCode]?.country?.displayName : null;
 
+export const getCityCountryCode = (citiesMap: any, cityCode: any) =>
+	cityCode ? citiesMap?.[cityCode]?.country?.code : null;
+
 export const getCitiesList = () => {
 	const url = `${getApiCDNBaseUrlV2({})}/api/v2/city/list`;
 

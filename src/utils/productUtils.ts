@@ -25,7 +25,6 @@ import {
 	MAX_DESCRIPTORS_DISPLAYED,
 	PAGE_TYPE,
 	PROFILE_TYPE,
-	SENSITIVE_COLLECTION_IDS,
 	SEO_NON_INDEXABLE_LANGUAGE_CODES,
 	SORT_ORDER,
 	SORT_TYPE,
@@ -2058,33 +2057,4 @@ export const getCityParamForProductUrl = ({
 		currentCityCode !== GLOBAL_CITY_CODE
 		? currentCityCode
 		: null;
-};
-
-export const shouldExcludeHolidayTheming = (
-	primaryCollectionId?: number,
-	country?: string,
-	includedCountries?: string[],
-	startDate?: string,
-	endDate?: string,
-) => {
-	const today = dayjs();
-	if (
-		!!startDate &&
-		!!endDate &&
-		!today.isBetween(startDate, endDate, 'day', '[]')
-	) {
-		return true;
-	}
-
-	if (
-		primaryCollectionId &&
-		SENSITIVE_COLLECTION_IDS.includes(primaryCollectionId)
-	)
-		return true;
-
-	return (
-		!!country &&
-		!!includedCountries?.length &&
-		!includedCountries.includes(country)
-	);
 };

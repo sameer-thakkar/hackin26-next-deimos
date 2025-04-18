@@ -3784,12 +3784,33 @@ export const RAMADAN_RIVE_DWEB =
 export const RAMADAN_RIVE_MWEB =
 	'https://cdn-imgix-open.headout.com/rive/holiday-theming/ramadan/ramadan-lights-gradient-mweb.riv';
 
-export const MARKET_WISE_COUNTRIES = {
-	MENA: ['United Arab Emirates', 'Turkey', 'Egypt', 'Morocco'],
+export const MARKET_WISE_COUNTRIES: Record<string, string[]> = {
+	MENA: ['AE', 'TR', 'EG', 'MA'],
+	APAC: ['ID', 'TH', 'VN', 'JP', 'HK', 'MY', 'KR', 'SG'],
+	EUROPE: [
+		'FR',
+		'IT',
+		'PT',
+		'NL',
+		'GR',
+		'ES',
+		'GB',
+		'DE',
+		'BE',
+		'RO',
+		'HU',
+		'CH',
+		'IE',
+		'HR',
+		'PL',
+		'MT',
+		'AT',
+		'AD',
+		'NO',
+		'CZ',
+		'FI',
+		'IS',
+	],
+	AMERICA: ['US', 'MX', 'CA', 'AR', 'PE', 'BR'],
+	OCEANIA: ['AU', 'NZ'],
 };
-
-export const RAMADAN_CONFIG: [string[], string, string] = [
-	MARKET_WISE_COUNTRIES.MENA,
-	'2025-03-01',
-	'2025-04-02',
-];

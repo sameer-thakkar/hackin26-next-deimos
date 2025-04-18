@@ -5,14 +5,17 @@ import { Alignment, Fit, Layout, useRive } from '@rive-app/react-canvas';
 const RiveFrame = ({
 	className,
 	src,
+	layout,
 	...rest
 }: UseRiveParameters & { className?: string }) => {
 	const { rive, RiveComponent } = useRive({
 		src,
-		layout: new Layout({
-			fit: Fit.Contain,
-			alignment: Alignment.TopCenter,
-		}),
+		layout:
+			layout ??
+			new Layout({
+				fit: Fit.Cover,
+				alignment: Alignment.TopCenter,
+			}),
 		autoplay: true,
 		...rest,
 	});

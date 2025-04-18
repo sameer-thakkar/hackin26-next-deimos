@@ -46,7 +46,7 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
-import { getCityCountryName } from 'Utils/cityUtils';
+import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
@@ -70,7 +70,6 @@ import {
 	getTicketValidityContent,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	shouldExcludeHolidayTheming,
 	shouldShowEntitiesInBreadcrumbs,
 } from 'Utils/productUtils';
 import { getReviewsWithImageUrls } from 'Utils/reviewUtils';
@@ -97,7 +96,6 @@ import {
 	LANDMARK_MAP_MARKER_URL,
 	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
-	RAMADAN_CONFIG,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -1249,6 +1247,10 @@ class ProductPageElements extends ProductPageBase {
 		const primaryCategoryName = getPrimaryCategoryName(product);
 		const primarySubCategoryName = getPrimarySubCategoryName(product);
 		const country = getCityCountryName(citiesMap, currentCity?.cityCode);
+		const countryCode = getCityCountryCode(
+			citiesMap,
+			currentCity?.cityCode,
+		);
 		const { cityCode, displayName: cityDisplayName } = currentCity;
 		const showTopAttractions = collectionIds?.filter(
 			(id: number) => id !== primaryCollectionId,
@@ -1289,12 +1291,6 @@ class ProductPageElements extends ProductPageBase {
 				  )?.listingPrice
 				: null;
 
-		const excludeHolidayTheming = shouldExcludeHolidayTheming(
-			primaryCollectionId,
-			country,
-			...RAMADAN_CONFIG,
-		);
-
 		return (
 			<ProductPageWrapper
 				$hasMachineTranslatedContent={
@@ -1312,7 +1308,8 @@ class ProductPageElements extends ProductPageBase {
 							videoUrl={videoUrl}
 							imageUploads={imageUploads || []}
 							reviews={reviews}
-							excludeHolidayTheming={excludeHolidayTheming}
+							primaryCollectionId={primaryCollectionId}
+							countryCode={countryCode ?? ''}
 							onSwipe={e => {
 								const isManuallyTriggered =
 									e.isScrollCustom !== null &&
