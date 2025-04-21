@@ -432,6 +432,7 @@ const BookingFlowRouteScreen = ({
 				const experimentVariant = getABTestingVariantBySandboxId(
 					experimentName,
 					hsid,
+					isDesktop,
 				);
 				if (experimentVariant) {
 					dispatch(
