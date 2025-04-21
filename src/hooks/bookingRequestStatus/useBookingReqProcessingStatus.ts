@@ -22,7 +22,15 @@ type TBookingReqProcessingStatus = {
 	pricing?: Pricing;
 	cookies?: Record<string, string>;
 	supportedPaymentMethods?: TSupportedPaymentMethods;
-	location?: BaseRouter;
+	location?:
+		| {
+				query: any;
+				pathname: string;
+				search: string;
+				asPath: string;
+				href: string;
+		  }
+		| BaseRouter;
 };
 
 export const useBookingReqProcessingStatus = ({

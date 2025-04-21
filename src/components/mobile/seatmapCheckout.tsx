@@ -3,21 +3,16 @@ import { createRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 
-import { Button } from '@headout/eevee';
-
 import withCookies from 'HOC/withCookies';
 
 import BookingUserDetails from 'Containers/mobile/customFields';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
-import ApplePayButton from 'Components/common/applePayButton';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
-import GooglePayButton from 'Components/common/googlePayButton';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import PayPalButton from 'Components/common/payPalButton';
-import RenderOneOf from 'Components/common/renderOneOf';
+import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
@@ -362,47 +357,31 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const language = this.props.lang;
 
 		return (
-			<RenderOneOf
-				positionalConditions={[
-					isApplePaySelected,
-					isPayPalSelected,
-					isGooglePaySelected,
-					true,
-				]}
-			>
-				<ApplePayButton lang={language} onClick={onClickCallback} />
-				<PayPalButton
-					onClick={onClickCallback}
-					paypalSDKOnClick={() =>
-						this.onMakeBooking(this.state.paymentMethod)
-					}
-					validateRequest={() => {
-						this.setState({
-							forceValidate: true,
-							isBookNowClicked: true,
-						});
-						return this.getBookingDataValidity(
-							this.state.paymentMethod,
-						);
-					}}
-					getBookingRequest={this.getBookingRequest}
-					onPaymentCapture={this.props.onStageChange}
-					lang={language}
-				/>
-				<GooglePayButton onClick={onClickCallback} lang={language} />
-				<Button
-					as={'button'}
-					primaryText={callToAction}
-					onClick={onClickCallback}
-					state={
-						bookingStatus === BOOKING_STATUS.PENDING
-							? 'disabled'
-							: 'default'
-					}
-					data-qa-marker={'seatmap-checkout-cta-button'}
-					data-qa-id={'seatmap-checkout-cta-button'}
-				/>
-			</RenderOneOf>
+			<PaymentMethodButton
+				isApplePaySelected={isApplePaySelected}
+				isPayPalSelected={isPayPalSelected}
+				isGooglePaySelected={isGooglePaySelected}
+				lang={language}
+				onClick={onClickCallback}
+				paypalSDKOnClick={() =>
+					this.onMakeBooking(this.state.paymentMethod)
+				}
+				getBookingRequest={this.getBookingRequest}
+				onPaymentCapture={this.props.onStageChange}
+				callToAction={callToAction}
+				disableButton={bookingStatus === BOOKING_STATUS.PENDING}
+				validateRequest={() => {
+					this.setState({
+						forceValidate: true,
+						isBookNowClicked: true,
+					});
+					return this.getBookingDataValidity(
+						this.state.paymentMethod,
+					);
+				}}
+				dataQaId={'seatmap-checkout-cta-button'}
+				dataQaMarker={'seatmap-checkout-cta-button'}
+			/>
 		);
 	};
 

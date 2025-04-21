@@ -5,6 +5,8 @@ import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
 import PayPalButton from 'Components/common/payPalButton';
 
+import { useGetButtonState } from 'Hooks/useGetCheckoutButtonState';
+
 import type { TPaymentMethod } from 'Constants/constants';
 import { PAYMENT_METHOD } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -47,15 +49,26 @@ const CheckoutBookButton = ({
 	onPaymentCapture = () => null,
 }: TCheckoutBookButton) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
-	let isButtonDisabled = false;
-	let isButtonLoading = false;
+	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
 
 	switch (paymentMethod) {
 		case PAYMENT_METHOD.APPLE_PAY:
-			return <ApplePayButton lang={lang} onClick={onBookNowClick} />;
+			return (
+				<ApplePayButton
+					lang={lang}
+					onClick={onBookNowClick}
+					disabled={isButtonLoading}
+				/>
+			);
 
 		case PAYMENT_METHOD.GOOGLE_PAY:
-			return <GooglePayButton onClick={onBookNowClick} lang={lang} />;
+			return (
+				<GooglePayButton
+					onClick={onBookNowClick}
+					lang={lang}
+					disabled={isButtonLoading}
+				/>
+			);
 
 		case PAYMENT_METHOD.PAYPAL:
 			return (
@@ -80,7 +93,7 @@ const CheckoutBookButton = ({
 					state={
 						isButtonLoading || clickToActionLoadingState
 							? 'loading'
-							: isButtonDisabled && deactivated
+							: isButtonDisabled || deactivated
 							? 'disabled'
 							: 'default'
 					}

@@ -11,19 +11,31 @@ import { disablePaymentMethod } from 'Actions/paymentGateway';
 import type { TPaymentMethod } from 'Constants/constants';
 import { PAYMENT_METHOD } from 'Constants/constants';
 
-export const GooglePayButtonWrapper = styled.div`
+export const GooglePayButtonWrapper = styled.div<{ $disabled?: boolean }>`
 	width: 100%;
 	height: 3rem;
+	cursor: ${props => (props.$disabled ? 'not-allowed' : 'pointer')};
 `;
 
 type TGPayButton = {
 	onClick: () => void;
 	lang?: string;
 	disablePaymentMethod: (paymentMethod: TPaymentMethod) => void;
+	disabled?: boolean;
 };
 
-const GPayButton = ({ onClick, lang, disablePaymentMethod }: TGPayButton) => {
+const GPayButton = ({
+	onClick,
+	lang,
+	disablePaymentMethod,
+	disabled = false,
+}: TGPayButton) => {
 	const buttonRef = useRef<HTMLDivElement>(null);
+
+	const handleClick = () => {
+		if (disabled) return;
+		onClick();
+	};
 
 	useEffect(() => {
 		try {
@@ -34,7 +46,7 @@ const GPayButton = ({ onClick, lang, disablePaymentMethod }: TGPayButton) => {
 				buttonLocale: lang ?? 'en',
 				buttonSizeMode: 'fill',
 				buttonRadius: 12,
-				onClick,
+				onClick: handleClick,
 			});
 			if (
 				!button ||
@@ -50,7 +62,7 @@ const GPayButton = ({ onClick, lang, disablePaymentMethod }: TGPayButton) => {
 		}
 	}, []);
 
-	return <GooglePayButtonWrapper ref={buttonRef}></GooglePayButtonWrapper>;
+	return <GooglePayButtonWrapper ref={buttonRef} $disabled={disabled} />;
 };
 
 const mapDispatchToProps = {

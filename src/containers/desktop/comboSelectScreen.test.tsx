@@ -1,10 +1,18 @@
 import { act, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.clonedeep'
+import cloneDeep from 'lodash.clonedeep';
 import { mockAPICall, renderWithEnv } from 'Tests/helper';
 
+import { supportedPaymentMethods } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
 import ComboSelectPage from './comboSelectScreen';
+
+const initialState = cloneDeep({
+	...comboBookingStore,
+	paymentGatewayStore: { supportedPaymentMethods },
+});
 
 describe('select screen >> Combos', () => {
 	jest.setTimeout(20000);
@@ -27,7 +35,7 @@ describe('select screen >> Combos', () => {
 					slug: ['select'],
 				},
 			},
-			initialState: comboBookingStore,
+			initialState: initialState,
 		});
 
 		expect(

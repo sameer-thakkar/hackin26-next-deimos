@@ -6,7 +6,6 @@ import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
 
 import enhanceWithThunkErrors from 'HOC/thunkErrorEnhancer';
 import withCookies from 'HOC/withCookies';
@@ -15,16 +14,13 @@ import BookingUserDetails from 'Containers/mobile/customFields';
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
-import ApplePayButton from 'Components/common/applePayButton';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
-import GooglePayButton from 'Components/common/googlePayButton';
 import { notify } from 'Components/common/notify';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
-import PayPalButton from 'Components/common/payPalButton';
+import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
-import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
 
 import {
@@ -733,40 +729,28 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		onClickCallback: () => void;
 		dataQaMarker?: string;
 	}) => {
-		const lang = this.props.lang;
+		const { lang, onStageChange } = this.props;
 
 		return (
-			<RenderOneOf
-				positionalConditions={[
-					isApplePaySelected,
-					isPayPalSelected,
-					isGooglePaySelected,
-					true,
-				]}
-			>
-				<ApplePayButton lang={lang} onClick={onClickCallback} />
-				<PayPalButton
-					onClick={onClickCallback}
-					paypalSDKOnClick={this.onMakeBooking as any}
-					validateRequest={() => {
-						this.setState({
-							forceValidate: true,
-							isBookNowClicked: true,
-						});
-						return this.getBookingDataValidity();
-					}}
-					getBookingRequest={this.getBookingRequest}
-					onPaymentCapture={this.props.onStageChange}
-					lang={lang}
-				/>
-				<GooglePayButton onClick={onClickCallback} lang={lang} />
-				<Button
-					as={'button'}
-					primaryText={callToAction}
-					onClick={onClickCallback}
-					data-qa-marker={dataQaMarker}
-				/>
-			</RenderOneOf>
+			<PaymentMethodButton
+				lang={lang}
+				onClick={onClickCallback}
+				paypalSDKOnClick={this.onMakeBooking as any}
+				getBookingRequest={this.getBookingRequest}
+				onPaymentCapture={onStageChange}
+				validateRequest={() => {
+					this.setState({
+						forceValidate: true,
+						isBookNowClicked: true,
+					});
+					return this.getBookingDataValidity();
+				}}
+				callToAction={callToAction}
+				dataQaMarker={dataQaMarker}
+				isApplePaySelected={isApplePaySelected}
+				isPayPalSelected={isPayPalSelected}
+				isGooglePaySelected={isGooglePaySelected}
+			/>
 		);
 	};
 
