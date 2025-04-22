@@ -11,6 +11,7 @@ export const cancellationLayoutStyle = css({
 	maxHeight: '80svh',
 	gap: 'space.12',
 	position: 'relative',
+	overflowY: 'auto',
 
 	'@media (min-width: 768px)': {
 		gap: 'space.8',
@@ -44,8 +45,7 @@ export const cancellationInfoListStyles = css({
 	paddingRight: '0.5rem',
 	paddingBottom: '1rem',
 	marginTop: '-space.4',
-	marginBottom: '4rem',
-	overflowY: 'auto',
+	marginBottom: '3.5rem',
 
 	'& li': {
 		listStyleType: 'square',
@@ -72,7 +72,7 @@ export const buttonContainerStyles = css({
 	padding: 'space.16',
 	boxShadow: 'shadow.top.1',
 	backgroundColor: 'semantic.surface.light.white',
-	position: 'absolute',
+	position: 'fixed',
 	left: 0,
 	right: 0,
 	bottom: 0,

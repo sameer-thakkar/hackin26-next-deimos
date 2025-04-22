@@ -124,9 +124,11 @@ export const CategorySubCategoryIconContainer = styled.div<{
 	width: 18px;
 	margin: 0 8px 0 0.125rem;
 
-	img {
-		${({ $isActive }) => $isActive && EntityIconActiveStyles}
-	}
+	${({ $isActive }) =>
+		$isActive &&
+		`
+		color: ${colors.BRAND_COLORS.PURPS};
+	`}
 
 	@media (max-width: 768px) {
 		height: 1rem;
@@ -184,10 +186,6 @@ export const SubCategory = styled.a`
 	&:hover {
 		.subCategoryText {
 			color: ${colors.BRAND_COLORS.PURPS};
-		}
-
-		.subCategoryIcon > img {
-			${EntityIconActiveStyles}
 		}
 	}
 

@@ -760,6 +760,7 @@ const CitiesPageElements = ({
 						CITY_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile
+					showRevampedCityPage={showRevampedCityPage}
 				/>
 			</Conditional>
 			<Conditional if={slices}>

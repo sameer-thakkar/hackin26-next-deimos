@@ -14446,7 +14446,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="c81 horizontalTabSection"
         >
           <div
-            class="category-tabs-container"
+            class="mx_-space.24"
           >
             <div
               class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -14470,7 +14470,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <li
                     aria-selected="true"
-                    class="c82 first-cat-tab"
+                    class="c82 first-cat-tab ml_1.5rem"
                     role="tab"
                   >
                     <button
@@ -15570,9 +15570,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </div>
               </div>
             </div>
-            <div
-              class="category-tabs-container-horizontal-line"
-            />
           </div>
           <div
             class="c87"

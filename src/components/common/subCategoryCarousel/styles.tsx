@@ -4,7 +4,6 @@ import styled, { css } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css as pandaCSS } from '@headout/pixie/css';
 
-import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
 import colors from 'Static/typography/colors';
@@ -174,9 +173,6 @@ export const SubCategoryCardContainer = styled.div<{
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
-		.sub-category-icon img {
-			${EntityIconActiveStyles}
-		}
 	}
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
@@ -209,13 +205,11 @@ export const SubCategoryCardContainer = styled.div<{
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		}
 		&:hover {
+			color: ${colors.PURPS};
 			background: ${colors.PURPS_LEVEL[10]};
 			border: 0.0625rem solid ${colors.PURPS_LEVEL[10]};
 			.sub-category-name {
 				color: ${colors.PURPS};
-			}
-			.sub-category-icon img {
-				${EntityIconActiveStyles}
 			}
 		}
 		${({ $variant }) =>

@@ -28,6 +28,7 @@ const ThingsToDoSection = ({
 	onScrollIntoView,
 	isMobile,
 	showStarredCategories: showStarredCategoriesProp = false,
+	showRevampedCityPage = false,
 }: IThingsToDoSectionProps) => {
 	const ref = useRef<HTMLDivElement>(null);
 	const isOnScreen = useOnScreen({ ref });
@@ -164,6 +165,7 @@ const ThingsToDoSection = ({
 					ref={ref}
 					trackClick={trackThemeSelected}
 					isMobile={isMobile}
+					showRevampedCityPage={showRevampedCityPage}
 				/>
 			</RenderOneOf>
 		</ThingsToDoSectionWrapper>

@@ -1,13 +1,11 @@
-import { useState } from 'react';
-
-import Image from 'Components/common/image';
+import { Icon, type TIconProps } from '@headout/eevee';
 
 import { CategorySubCategoryIconContainer } from './style';
 
 type Props = {
 	isActive: boolean;
 	isCategory?: boolean;
-	svgUrl: string;
+	svg: TIconProps['svg'];
 	name: string;
 	className?: string;
 	isStarred?: boolean;
@@ -16,32 +14,20 @@ type Props = {
 const CategorySubCategoryIcon = ({
 	isActive,
 	isCategory = false,
-	svgUrl,
+	svg,
 	name,
 	className = '',
 	isStarred = false,
 }: Props) => {
-	const [isImageLoaded, setIsImageLoaded] = useState(false);
-
-	const handleImageLoaded = () => setIsImageLoaded(true);
-
 	return (
 		<CategorySubCategoryIconContainer
 			className={className}
-			$isActive={isActive && isImageLoaded}
+			$isActive={isActive}
 			$isCategory={isCategory}
 			$isStarred={isStarred}
 			aria-hidden='true'
 		>
-			<Image
-				src={svgUrl}
-				alt={name}
-				width={20}
-				height={20}
-				onLoad={handleImageLoaded}
-				placeholder={'empty'} // image is small, so no need for blur
-				density={2.1}
-			/>
+			<Icon svg={svg} ariaLabel={name} width={20} height={20} />
 		</CategorySubCategoryIconContainer>
 	);
 };

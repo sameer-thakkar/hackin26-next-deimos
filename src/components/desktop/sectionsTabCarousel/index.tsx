@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
+import { getEntityIcon } from '@headout/onix/web/utils/index';
+
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -16,7 +18,6 @@ import {
 } from 'Components/desktop/sectionsTabCarousel/styles';
 
 import { getSectionContainerId } from 'Utils/cityUtils';
-import { getCategoryIconUrl } from 'Utils/imageUtils';
 
 import { TOP_THRESHOLD } from './constants';
 
@@ -188,7 +189,7 @@ const SectionsTabCarousel: React.FC<
 							isActive={isSelected}
 							name={title}
 							className={'sub-category-icon'}
-							svgUrl={getCategoryIconUrl({
+							svg={getEntityIcon({
 								entityId,
 								isCategory,
 							})}

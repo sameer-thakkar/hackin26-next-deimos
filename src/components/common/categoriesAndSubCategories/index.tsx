@@ -5,6 +5,7 @@ import classNames from 'classnames';
 
 import { Box, Icon } from '@headout/eevee';
 import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { css } from '@headout/pixie/css';
 
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
@@ -35,7 +36,14 @@ const CategoriesAndSubCategories = forwardRef<
 	ICategoriesAndSubCategoriesProps
 >(
 	(
-		{ categoriesAndSubcategories, className, city, isMobile, trackClick },
+		{
+			categoriesAndSubcategories,
+			className,
+			city,
+			isMobile,
+			trackClick,
+			showRevampedCityPage,
+		},
 		ref,
 	) => {
 		const initialCategory = useMemo(
@@ -88,6 +96,9 @@ const CategoriesAndSubCategories = forwardRef<
 							$isFirst={index === 0}
 							className={classNames({
 								'first-cat-tab': index === 0,
+								[css({
+									marginLeft: '1.5rem',
+								})]: index === 0 && isMobile,
 							})}
 						>
 							<TabContentContainer>
@@ -121,7 +132,11 @@ const CategoriesAndSubCategories = forwardRef<
 
 		return (
 			<HorizontalTabSection className={className} ref={ref}>
-				<div className='category-tabs-container'>
+				<Box
+					marginInline={
+						isMobile && !showRevampedCityPage ? '-space.24' : '0'
+					}
+				>
 					<Swiper
 						slideWidth='variable'
 						showBlurNearEdges
@@ -132,9 +147,7 @@ const CategoriesAndSubCategories = forwardRef<
 					>
 						{getCategoryTabs()}
 					</Swiper>
-
-					<div className='category-tabs-container-horizontal-line' />
-				</div>
+				</Box>
 				{categoriesAndSubcategories.size &&
 					Array.from(categoriesAndSubcategories.values()).map(
 						({ subCategories, entityDetails }) => {
@@ -142,7 +155,6 @@ const CategoriesAndSubCategories = forwardRef<
 								id: categoryId,
 								name,
 								as,
-								href,
 								actualName,
 								heading,
 							} = entityDetails;
