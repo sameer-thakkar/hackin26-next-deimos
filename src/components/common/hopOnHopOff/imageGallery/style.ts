@@ -63,6 +63,7 @@ export const ImageGalleryWrapper = styled.div`
 		}
 
 		${PhotoGalleryWrapper} {
+			z-index: 1001;
 			.core-modal-content {
 				height: 100%;
 				.gallery-modal {

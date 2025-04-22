@@ -10,6 +10,7 @@ export const InfoBox = styled.div<{
 	$hasBottomBar?: boolean;
 	$isOpen: boolean;
 	$isDesktop?: boolean;
+	$isSingleItem?: boolean;
 }>`
 	padding: 0.75rem 0.75rem 0.75rem 1.125rem;
 
@@ -103,7 +104,8 @@ export const InfoBox = styled.div<{
 						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
 						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
 				position: relative;
-				padding-left: 0.625rem;
+				padding-left: ${({ $isSingleItem }) =>
+					$isSingleItem ? '0' : '0.625rem'};
 				&::after {
 					content: '';
 					position: absolute;
@@ -113,6 +115,11 @@ export const InfoBox = styled.div<{
 					margin: 0 auto;
 					left: 0;
 					margin-top: 0.55rem;
+					${({ $isSingleItem }) =>
+						$isSingleItem &&
+						`
+						display: none;
+					`}
 				}
 			}
 		}

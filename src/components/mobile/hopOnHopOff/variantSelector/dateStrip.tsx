@@ -43,7 +43,6 @@ const dateStripContainer = css({
 			textDecoration: 'none !important',
 			fontSize: '0.75rem !important',
 			lineHeight: '1rem !important',
-			marginTop: '4px',
 		},
 	},
 	'@media (min-width: 768px)': {

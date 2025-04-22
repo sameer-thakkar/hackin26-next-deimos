@@ -36,15 +36,6 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 
 	const SCROLL_OFFSET = PlatformUtils.isDesktop() ? 60 : 116;
 
-	useEffect(() => {
-		const headingElement = document.querySelector<HTMLElement>('.heading');
-		if (headingElement) {
-			const isOverflowing =
-				headingElement.scrollWidth > headingElement.clientWidth;
-			setShouldTranslate(!isOverflowing);
-		}
-	}, [name]);
-
 	const visitedTabsRef = useRef<Set<string>>(new Set());
 
 	const isScrollingRef = useRef(false);
@@ -103,6 +94,16 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 
 		return () => window.removeEventListener('scroll', handleScroll);
 	}, [handleScroll]);
+
+	useEffect(() => {
+		const headingElement = document.querySelector<HTMLElement>('.heading');
+
+		if (headingElement) {
+			const isOverflowing =
+				headingElement.scrollWidth > headingElement.clientWidth;
+			setShouldTranslate(!isOverflowing);
+		}
+	}, []);
 
 	useEffect(() => {
 		if (!tabList.length) return;
@@ -244,8 +245,9 @@ const headingWrapper = css({
 	alignItems: 'center',
 	backgroundColor: 'semantic.surface.light.white',
 	padding: '10px 12px',
+	paddingRight: 'space.24',
 	borderBottom: '1px solid #e2e2e2',
-	gap: '12px',
+	gap: 'space.4',
 
 	'& .heading': {
 		textStyle: 'Semantics/Heading/Small',
@@ -253,14 +255,19 @@ const headingWrapper = css({
 		textOverflow: 'ellipsis',
 		whiteSpace: 'nowrap',
 		margin: '0 auto',
+		flexShrink: 1,
+
+		width: '100%',
+		textAlign: 'center',
 
 		'&.translate': {
-			transform: 'translateX(-24px)',
+			paddingRight: 'space.24',
 		},
 	},
 
 	'& .arrow-container': {
 		padding: '8px',
+		flexShrink: 0,
 	},
 });
 

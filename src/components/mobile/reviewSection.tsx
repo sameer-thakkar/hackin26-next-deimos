@@ -546,7 +546,17 @@ class ReviewSection extends React.PureComponent<Props, State> {
 
 					<Conditional if={allReviews && allReviews.length > 0}>
 						<>
-							{topReviewSectionComps}
+							<Conditional
+								if={
+									!hasMediaFilter &&
+									!reviewRatingFilter &&
+									reviewSortType ===
+										EReviewSortType.MostRecent
+								}
+							>
+								{topReviewSectionComps}
+							</Conditional>
+
 							{reviewSectionComps}
 
 							<Conditional

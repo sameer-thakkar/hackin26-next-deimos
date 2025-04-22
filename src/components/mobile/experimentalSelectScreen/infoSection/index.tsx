@@ -59,6 +59,7 @@ export const InfoSection = ({
 					$clampText={clampText && !isSingleItem}
 					$isDesktop={PlatformUtils.isDesktop()}
 					ref={infoBoxRef}
+					$isSingleItem={isSingleItem}
 					className='select-page-info-box'
 				>
 					<AnimatedCard

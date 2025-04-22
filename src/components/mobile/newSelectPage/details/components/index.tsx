@@ -145,7 +145,11 @@ export const ContentSection = ({
 							className='read-more-button'
 							size={'regular'}
 							onClick={handleReadMore}
-							text={isExpanded ? 'Read Less' : 'Read More'}
+							text={
+								isExpanded
+									? strings.SHARED_AIRPORT_TRANSFER.READ_LESS
+									: strings.READ_MORE
+							}
 							linkType='grey1'
 							heavy={false}
 							trailingIcon={

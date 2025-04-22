@@ -217,6 +217,7 @@ const styles = {
 	subheading: css({
 		textStyle: 'Semantics/Heading/Small',
 		paddingLeft: 'space.16',
+		marginTop: 'space.20',
 	}),
 
 	reviewCardContainer: css({

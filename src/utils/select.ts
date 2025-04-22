@@ -5,15 +5,6 @@ import {
 
 import { hasMultipleAvailableVariants } from './productUtils';
 
-const filterDomain = (url: string) => {
-	return url
-		?.replace('https://', '')
-		?.replace('http://', '')
-		?.replace('www.', '')
-		?.split('/')[0]
-		?.replace('.com', '');
-};
-
 export const checkSelectPageExperimentEligibility = ({
 	product,
 	currentUrl,
