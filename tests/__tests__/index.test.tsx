@@ -12,6 +12,7 @@ import {
 	hiFiCalendarApiMock,
 	lofiClendarApiMock,
 	multiVariantCalendarApiMock,
+	userFieldsApiMock,
 } from 'Constants/mocks/api/calendar';
 import { cityListApi } from 'Constants/mocks/api/cityList';
 import {
@@ -458,6 +459,14 @@ describe('booking page getInitialProps', () => {
 			status: 200,
 			response: {},
 		});
+
+		mockAPICall({
+			method: 'get',
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/user-field/tour-group/17798`,
+			status: 200,
+			response: userFieldsApiMock,
+		});
+
 		mockAPICall({
 			method: 'get',
 			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v7/tour-groups/17798/calendar/?`,
@@ -509,6 +518,7 @@ describe('booking page getInitialProps', () => {
 			asPath: '/book/17798/select/?variantId=34007',
 			pathname: '/book/[id]/[...slug]',
 		});
+
 		expect(store.getState().productStore).toEqual(
 			comboReduxInitialState.productStore,
 		);
