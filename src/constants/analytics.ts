@@ -93,7 +93,7 @@ export const ANALYTICS_PROPERTIES = {
 	IS_PINNED_CARD_PRESENT: 'Is Pinned Card Present',
 	IS_COMPARISON_CARD_PRESENT: 'Is Comparison Card Present',
 	IS_VIDEO_PRESENT: 'Is Video Present',
-	BANNER_TYPE: 'ProductBanner Type',
+	BANNER_TYPE: 'Banner Type',
 	HSID_LOAD_TIME: 'HSID Load Time',
 	EXPERIMENT_NAME: 'Experiment Name',
 	COMPONENT_NAME: 'Component Name',
