@@ -1770,7 +1770,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			'Este enlace no es válido.\nResponde al correo electrónico original e indica las franjas horarias que más te convengan.',
-
+		DATE_NOT_AVAILABLE: 'La fecha seleccionada no está disponible',
+		TIME_NOT_AVAILABLE: 'El horario seleccionado no está disponible',
 		PLEASE_SELECT_VALID_SLOT: 'Selecciona una franja horaria válida',
 		SLOT_UPDATED_SUCCESS:
 			'La franja horaria se ha actualizado con éxito. En breve recibirás tus entradas.',

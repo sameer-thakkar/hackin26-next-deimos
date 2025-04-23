@@ -1094,6 +1094,8 @@ export const PL = {
 		INVALID_LINK:
 			'Wygląda na to, że ten link jest nieprawidłowy.\nOdpowiedz na oryginalną wiadomość e-mail i wyślij przedziały czasowe, które Ci odpowiadają.',
 		PLEASE_SELECT_VALID_SLOT: 'Wybierz prawidłowy przedział czasowy',
+		DATE_NOT_AVAILABLE: 'Wybrana data nie jest dostępna',
+		TIME_NOT_AVAILABLE: 'Wybrany czas nie jest dostępny',
 		SLOT_UPDATED_SUCCESS:
 			'Przedział czasowy został zaktualizowany pomyślnie. Twoje bilety wkrótce powinny do Ciebie dotrzeć.',
 	},

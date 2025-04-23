@@ -993,6 +993,8 @@ export const ID = {
 		INVALID_LINK:
 			'Tampaknya tautan ini tidak valid.\\nSilakan balas ke email asli dengan slot yang sesuai untuk Anda.',
 		PLEASE_SELECT_VALID_SLOT: 'Silakan pilih slot yang valid',
+		DATE_NOT_AVAILABLE: 'Tanggal yang dipilih tidak tersedia',
+		TIME_NOT_AVAILABLE: 'Waktu yang dipilih tidak tersedia',
 		SLOT_UPDATED_SUCCESS:
 			'Slot telah berhasil diperbarui. Anda akan segera menerima tiket Anda.',
 	},

@@ -1088,6 +1088,8 @@ export const TR = {
 		INVALID_LINK:
 			'Bu bağlantı geçersiz.\nLütfen başlangıçtaki e-posta iletimize sizin için uygun olan rezervasyonları belirterek yanıt verin.',
 		PLEASE_SELECT_VALID_SLOT: 'Lütfen geçerli bir rezervasyon seçin',
+		DATE_NOT_AVAILABLE: 'Seçilen tarih mevcut değildir',
+		TIME_NOT_AVAILABLE: 'Seçilen saat mevcut değildir',
 		SLOT_UPDATED_SUCCESS:
 			'Rezervasyon başarıyla güncellendi. Biletleriniz kısa süre içinde tarafınıza iletilecektir.',
 	},

@@ -1794,7 +1794,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CHOOSE_ALTERNATIVE: {
 		INVALID_LINK:
 			"Il semble que ce lien ne soit pas valide.\nVeuillez répondre à l'e-mail original en indiquant les créneaux horaires qui vous conviennent.",
-
+		DATE_NOT_AVAILABLE: "La date sélectionnée n'est pas disponible",
+		TIME_NOT_AVAILABLE: "L'horaire sélectionné n'est pas disponible",
 		PLEASE_SELECT_VALID_SLOT:
 			'Veuillez sélectionner un créneau horaire valide.',
 		SLOT_UPDATED_SUCCESS:

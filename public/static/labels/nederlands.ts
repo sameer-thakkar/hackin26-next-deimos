@@ -1318,7 +1318,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-
+		DATE_NOT_AVAILABLE: 'De geselecteerde datum is niet beschikbaar',
+		TIME_NOT_AVAILABLE: 'De geselecteerde tijd is niet beschikbaar',
 		PLEASE_SELECT_VALID_SLOT: 'Selecteer een geldig slot',
 		SLOT_UPDATED_SUCCESS:
 			'Het slot is succesvol bijgewerkt. U zou uw tickets binnenkort moeten ontvangen.',

@@ -678,7 +678,8 @@ export const ZH_HANS = {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-
+		DATE_NOT_AVAILABLE: 'The date selected is not available',
+		TIME_NOT_AVAILABLE: 'The time selected is not available',
 		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
 		SLOT_UPDATED_SUCCESS:
 			'The slot has been updated successfully. You should receive your tickets shortly.',

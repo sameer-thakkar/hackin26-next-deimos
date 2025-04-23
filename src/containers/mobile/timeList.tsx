@@ -97,10 +97,10 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	const getTimeSlots = useCallback(() => {
 		if (
 			selectedTourId &&
-			pricing?.inventoryMap?.[selectedDate]?.[String(selectedTourId)]
+			pricing?.inventoryMapByTourDate?.[selectedTourId]?.[selectedDate]
 		) {
-			return pricing?.inventoryMap?.[selectedDate]?.[
-				String(selectedTourId)
+			return pricing?.inventoryMapByTourDate?.[selectedTourId]?.[
+				selectedDate
 			];
 		}
 		return [];

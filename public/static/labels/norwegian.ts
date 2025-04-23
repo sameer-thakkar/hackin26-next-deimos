@@ -1081,6 +1081,8 @@ export const NO = {
 		INVALID_LINK:
 			'Det ser ut som at denne lenken er ugyldig.\nVennligst svar på den opprinnelige e-posten med tidspunkter som fungerer for deg.',
 		PLEASE_SELECT_VALID_SLOT: 'Velg et gyldig tidspunkt',
+		DATE_NOT_AVAILABLE: 'Den valgte datoen er ikke tilgjengelig',
+		TIME_NOT_AVAILABLE: 'Det valgte tidspunktet er ikke tilgjengelig',
 		SLOT_UPDATED_SUCCESS:
 			'Tidspunktet har blitt oppdatert. Du vil motta billettene dine i løpet av kort tid.',
 	},

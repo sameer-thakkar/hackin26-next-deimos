@@ -847,6 +847,8 @@ export const KO = {
 		INVALID_LINK:
 			'잘못된 링크입니다.\n해당 슬롯이 있는 원본 이메일로 회신해 주십시오.',
 		PLEASE_SELECT_VALID_SLOT: '올바른 슬롯을 선택하세요.',
+		DATE_NOT_AVAILABLE: '선택한 날짜는 사용할 수 없습니다',
+		TIME_NOT_AVAILABLE: '선택한 시간은 사용할 수 없습니다',
 		SLOT_UPDATED_SUCCESS: '슬롯을 업데이트했습니다. 즉시 표를 받으세요.',
 	},
 

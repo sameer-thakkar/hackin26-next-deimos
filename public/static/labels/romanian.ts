@@ -1095,6 +1095,8 @@ export const RO = {
 		INVALID_LINK:
 			'Se pare că acest link nu este valid.\nVă rugăm să răspundeți la e-mailul inițial cu intervalele dorite.',
 		PLEASE_SELECT_VALID_SLOT: 'Vă rugăm să selectați un interval valid',
+		DATE_NOT_AVAILABLE: 'Data selectată nu este disponibilă',
+		TIME_NOT_AVAILABLE: 'Ora selectată nu este disponibilă',
 		SLOT_UPDATED_SUCCESS:
 			'Intervalul a fost actualizat cu succes. Urmează să primiți biletele în scurt timp.',
 	},

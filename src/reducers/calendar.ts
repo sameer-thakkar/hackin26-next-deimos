@@ -61,6 +61,27 @@ export const calendarInvsStore = (state = initialState, action: any) => {
 				},
 			};
 		}
+		case ActionTypes.REMOVE_DATE_FROM_INVENTORY: {
+			const { id, date } = payload;
+			const { sortedInventoryDates, inventoryMap } = (state as any)
+				.byProductId[String(id)];
+
+			delete inventoryMap?.[date];
+			const updatedSortedInventoryDates = sortedInventoryDates.filter(
+				(d: string) => d !== date,
+			);
+			return {
+				...state,
+				byProductId: {
+					...state.byProductId,
+					[String(id)]: {
+						...(state as any).byProductId[String(id)],
+						inventoryMap,
+						sortedInventoryDates: updatedSortedInventoryDates,
+					},
+				},
+			};
+		}
 		default:
 			return state;
 	}

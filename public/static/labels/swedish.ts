@@ -1085,6 +1085,8 @@ export const SV = {
 		INVALID_LINK:
 			'Det verkar som om den här länken är ogiltig.\nSvara på det första e-postmeddelandet med tider som fungerar för dig.',
 		PLEASE_SELECT_VALID_SLOT: 'Välj en giltig tid',
+		DATE_NOT_AVAILABLE: 'Den valda dagen är inte tillgänglig',
+		TIME_NOT_AVAILABLE: 'Den valda tiden är inte tillgänglig',
 		SLOT_UPDATED_SUCCESS:
 			'Tiden har uppdaterats. Du får dina biljetter inom kort.',
 	},

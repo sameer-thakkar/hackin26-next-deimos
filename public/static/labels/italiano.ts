@@ -1788,7 +1788,8 @@ export const IT = {
 		INVALID_LINK:
 			'Looks like this link is invalid.\n' +
 			'Please reply back to the original email with slots that work for you.',
-
+		DATE_NOT_AVAILABLE: 'La data selezionata non è disponibile',
+		TIME_NOT_AVAILABLE: "L'orario selezionato non è disponibile",
 		PLEASE_SELECT_VALID_SLOT: 'Seleziona una fascia oraria valida',
 		SLOT_UPDATED_SUCCESS:
 			'La fascia oraria è stata aggiornata con successo. Riceverai i tuoi biglietti a breve.',

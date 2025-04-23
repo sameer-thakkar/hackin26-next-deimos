@@ -1687,6 +1687,8 @@ export const DE = {
 		INVALID_LINK:
 			'Dieser Link ist ungültig. Bitte antworten Sie auf die ursprüngliche E-Mail mit den für Sie geeigneten Zeitfenstern.',
 		PLEASE_SELECT_VALID_SLOT: 'Bitte ein gültiges Zeitfenster auswählen.',
+		DATE_NOT_AVAILABLE: 'Der ausgewählte Tag ist nicht verfügbar',
+		TIME_NOT_AVAILABLE: 'Der ausgewählte Zeitpunkt ist nicht verfügbar',
 		SLOT_UPDATED_SUCCESS:
 			'Das Zeitfenster wurde erfolgreich aktualisiert. Sie erhalten Ihre Tickets in Kürze.',
 	},

@@ -35,3 +35,14 @@ export const receiveCalendarInventories = ({
 		},
 	};
 };
+
+export const removeDateFromInventory = ({
+	id,
+	date,
+}: {
+	id: string;
+	date: string;
+}): CalendarActionTypes => ({
+	type: ActionTypes.REMOVE_DATE_FROM_INVENTORY,
+	payload: { id, date },
+});

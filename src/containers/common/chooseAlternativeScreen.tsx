@@ -1,12 +1,20 @@
-import React from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+// eslint-disable-next-line import/no-named-as-default
 import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 import { Sheet } from '@headout/fresh-aer';
 
 import TimeListWrapper from 'Containers/common/tourTimeList';
@@ -52,16 +60,20 @@ import {
 	rescheduleBooking,
 } from 'Thunks/itinerary';
 import { fetchPricingForRange } from 'Thunks/pricing';
+import { setBookingDate, setBookingTime } from 'Actions/booking';
+import { removeDateFromInventory } from 'Actions/calendar';
 
 import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const Lottie = dynamic(
-	() => import('@headout/aqua').then(module => module.Lottie),
+	() =>
+		import(/* webpackChunkName: "lottie" */ '@headout/aqua').then(
+			module => module.Lottie,
+		),
 	{ ssr: false },
 );
 
@@ -150,23 +162,14 @@ const ButtonWrapper = styled.div`
 	}
 `;
 
-const NextButton = styled.button`
-	width: 25rem;
-	padding: 0.75rem 0;
-	border-radius: 8px;
-	font-family: ${fonts.HALYARD.DISPLAY};
-	${getFontDetailsByLabel(TYPE_LABELS.BUTTON_BIG)};
-	background-color: ${props =>
-		props.disabled ? colors.GREY.F0 : colors.PURPS};
-	color: ${props => (props.disabled ? colors.GREY['88'] : colors.WHITE)};
-	cursor: ${props => (props.disabled ? 'auto' : 'pointer')};
-
-	@media (max-width: 768px) {
-		width: 100%;
-		padding: 0.9375rem 0;
-		${getFontDetailsByLabel(TYPE_LABELS.BUTTON_MEDIUM)};
-	}
-`;
+const buttonStyles = {
+	root: {
+		width: '25rem',
+		'@media (max-width: 768px)': {
+			width: '100%',
+		},
+	},
+};
 
 const SheetHeading = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
@@ -283,10 +286,11 @@ const ChooseAlternativePage = ({
 		isRescheduleFlow = 'false',
 		email,
 	} = params;
-	const [isPageReady, togglePageState] = React.useState(false);
-	const [slotConfirmed, toggleConfirmationState] = React.useState(false);
-	const [selectedDateForUi, setSelectedDateForUi] = React.useState('');
-	const [selectedTimeForUi, setSelectedtimeForUi] = React.useState('');
+	const [isPageReady, togglePageState] = useState(false);
+	const [slotConfirmed, toggleConfirmationState] = useState(false);
+	const [selectedDateForUi, setSelectedDateForUi] = useState('');
+	const [selectedTimeForUi, setSelectedtimeForUi] = useState('');
+	const [isLoading, setIsLoading] = useState(false);
 	const dispatch = useDispatch();
 	const { timeZone } = useSelector(state => {
 		const timeZone = getCurrentCityTimeZone(state);
@@ -294,9 +298,9 @@ const ChooseAlternativePage = ({
 		return { timeZone };
 	});
 
-	const sheetRef = React.useRef(null);
+	const sheetRef = useRef(null);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		fetchItineraryDetails({
 			lang,
 			piid,
@@ -305,7 +309,7 @@ const ChooseAlternativePage = ({
 		});
 	}, [bookingId, fetchItineraryDetails, lang, piid]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!bookingId || !piid || !token) {
 			notify.show(
 				strings.CHOOSE_ALTERNATIVE.INVALID_LINK,
@@ -315,7 +319,7 @@ const ChooseAlternativePage = ({
 		}
 	}, [bookingId, piid, token]);
 
-	const redirectToConfirmationPage = React.useCallback(
+	const redirectToConfirmationPage = useCallback(
 		() =>
 			bookingFlowPush({
 				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
@@ -324,7 +328,7 @@ const ChooseAlternativePage = ({
 		[piid],
 	);
 
-	const redirectToBookingDetails = React.useCallback(() => {
+	const redirectToBookingDetails = useCallback(() => {
 		const bookingDetailsUrl = `/manage-booking/${bookingId}/?emailId=${email}`;
 
 		// Router push is not loading the header for some reason. Hence using window.location. Router push is a fallback here
@@ -336,7 +340,7 @@ const ChooseAlternativePage = ({
 		}
 	}, [bookingId, email]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (!pricing || !booking) return;
 
 		const {
@@ -388,7 +392,7 @@ const ChooseAlternativePage = ({
 		}
 	}, [booking, pricing, timeZone]);
 
-	React.useEffect(() => {
+	useEffect(() => {
 		if (isPageReady && bookingId && booking) {
 			const {
 				itineraryDetails: { bookings },
@@ -412,7 +416,7 @@ const ChooseAlternativePage = ({
 		redirectToConfirmationPage,
 	]);
 
-	const isMobile = React.useMemo(() => !PlatformUtils.isDesktop(), []);
+	const isMobile = useMemo(() => !PlatformUtils.isDesktop(), []);
 
 	if (!isPageReady || !bookingId || !token || isPriceFetchInProgress)
 		return <BrandLoader isLoading />;
@@ -465,6 +469,7 @@ const ChooseAlternativePage = ({
 		setSelectedtimeForUi(time);
 
 		const successCallback = () => {
+			setIsLoading(false);
 			notify.show(
 				strings.CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS,
 				'success',
@@ -480,7 +485,88 @@ const ChooseAlternativePage = ({
 			redirectToConfirmationPage();
 		};
 
+		const failureCallback = () => {
+			setIsLoading(false);
+
+			// First try to find next available time slot for the same date
+			const currentDateInventory =
+				inventoryMapByTourDate?.[tourId]?.[date] || [];
+			const currentTimeIndex = currentDateInventory.findIndex(
+				(slot: { startTime: string }) => slot.startTime === time,
+			);
+
+			// Remove the failed time slot from pricing inventory
+			if (currentTimeIndex !== -1) {
+				const updatedInventory = [...currentDateInventory];
+				updatedInventory.splice(currentTimeIndex, 1);
+				inventoryMapByTourDate[tourId][date] = updatedInventory;
+
+				// Update the Redux store with the new inventory
+				dispatch({
+					type: 'UPDATE_INVENTORY',
+					payload: {
+						id,
+						inventoryMapByTourDate: { ...inventoryMapByTourDate },
+					},
+				});
+			}
+
+			if (
+				currentTimeIndex !== -1 &&
+				currentTimeIndex < currentDateInventory.length - 1
+			) {
+				// There is a next time slot available for the same date
+				const nextTimeSlot = currentDateInventory[currentTimeIndex + 1];
+
+				if (!isCombo) {
+					// Update the booking time to the next available slot
+					dispatch(
+						setBookingTime({ id, time: nextTimeSlot.startTime }),
+					);
+				}
+				toggleConfirmationState(false);
+				notify.show(
+					strings.CHOOSE_ALTERNATIVE.TIME_NOT_AVAILABLE,
+					'error',
+					4000,
+				);
+				return;
+			}
+
+			// If no next time slot available, remove the date and find next available date
+			const availableDates = Object.keys(
+				inventoryData?.inventoryMap || {},
+			).sort();
+			const nextAvailableDate = availableDates.find(d => d > date);
+
+			if (nextAvailableDate) {
+				const nextAvailableTime = getFirstAvailableTimeInTourDate(
+					pricing,
+					tourId,
+					nextAvailableDate,
+					time,
+				);
+				if (!isCombo) {
+					dispatch(setBookingDate({ id, date: nextAvailableDate }));
+					dispatch(setBookingTime({ id, time: nextAvailableTime }));
+				}
+			} else {
+				// If no next date available, clear the booking time
+				if (!isCombo) {
+					dispatch(setBookingTime({ id, time: null }));
+				}
+			}
+			dispatch(removeDateFromInventory({ id, date }));
+			toggleConfirmationState(false);
+			notify.show(
+				strings.CHOOSE_ALTERNATIVE.DATE_NOT_AVAILABLE,
+				'error',
+				4000,
+			);
+		};
+
 		toggleConfirmationState(true);
+		setIsLoading(true);
 
 		if (JSON.parse(isRescheduleFlow)) {
 			rescheduleBooking({
@@ -489,7 +575,7 @@ const ChooseAlternativePage = ({
 				date,
 				time,
 				successCallback,
-				failureCallback: () => toggleConfirmationState(false),
+				failureCallback,
 			});
 		} else {
 			confirmAlternateSlot({
@@ -499,7 +585,7 @@ const ChooseAlternativePage = ({
 				date,
 				time,
 				successCallback,
-				failureCallback: () => toggleConfirmationState(false),
+				failureCallback,
 			});
 		}
 	};
@@ -582,15 +668,19 @@ const ChooseAlternativePage = ({
 			<PageWrapper>
 				{isCombo ? renderComboPage() : renderNonComboPage()}
 				<ButtonWrapper>
-					<NextButton
-						data-qa-marker='next-button'
-						onClick={handleClick}
-						disabled={slotConfirmed}
-					>
-						{capitalizeFirstLetter(
+					<Button
+						as='button'
+						size='medium'
+						btnType='primary'
+						primaryText={capitalizeFirstLetter(
 							strings.BROADWAY_SELECT.BUTTON_CONFIRM?.toLowerCase(),
 						)}
-					</NextButton>
+						onClick={handleClick}
+						disabled={slotConfirmed}
+						data-qa-marker='next-button'
+						overrideStyles={buttonStyles}
+						state={isLoading ? 'loading' : 'default'}
+					/>
 				</ButtonWrapper>
 			</PageWrapper>
 			<Sheet
@@ -654,9 +744,16 @@ const ChooseAlternativePage = ({
 					</LottieContainer>
 				</SheetWrapperContent>
 				<SheetBottomBar>
-					<NextButton onClick={redirectToBookingDetails}>
-						{strings.RESCHEDULE_PAGE.RESCHEDULE_SHEET_CTA}
-					</NextButton>
+					<Button
+						as='button'
+						size='medium'
+						btnType='primary'
+						primaryText={
+							strings.RESCHEDULE_PAGE.RESCHEDULE_SHEET_CTA
+						}
+						onClick={redirectToBookingDetails}
+						overrideStyles={buttonStyles}
+					/>
 				</SheetBottomBar>
 			</Sheet>
 		</>

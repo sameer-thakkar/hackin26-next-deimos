@@ -1738,6 +1738,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		INVALID_LINK:
 			'Parece que o link é inválido.\nResponda o e-mail original com os horários que você prefere.',
 		PLEASE_SELECT_VALID_SLOT: 'Selecione um horário válido.',
+		DATE_NOT_AVAILABLE: 'A data selecionada não está disponível',
+		TIME_NOT_AVAILABLE: 'O horário selecionado não está disponível',
 		SLOT_UPDATED_SUCCESS:
 			'O horário foi remarcado com sucesso. Você receberá seus ingressos em breve.',
 	},
