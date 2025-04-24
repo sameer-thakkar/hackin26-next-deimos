@@ -406,6 +406,7 @@ export const COOKIE = {
 	PARTNER_TRACE_ID: 'partner-trace-id',
 	USER_PREFERENCES: 'user-preferences',
 	COUNTRY_CODE: 'countryCode',
+	MIXPANEL_REPLAY: 'mixpanel-replay',
 };
 
 export const PROMOTION_TYPES = {
