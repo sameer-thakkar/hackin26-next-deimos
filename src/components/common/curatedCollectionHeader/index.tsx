@@ -117,7 +117,7 @@ const CuratedCollectionHeader = ({
 		: subtext;
 
 	const hasReadMore =
-		isMobile && collectionDescription.length > DESCRIPTION_LIMIT;
+		isMobile && collectionDescription?.length > DESCRIPTION_LIMIT;
 
 	const styles = curatedCollectionHeaderRecipe({
 		isRegularHeader:
