@@ -497,43 +497,43 @@ const HopOnHopOffSelectScreenMobile = ({
 					onProceedClicked={onProceedToCheckout}
 				/>
 			</Conditional>
-			<Conditional
-				if={showHoHoExperimentV2 || (isNewSelectPage && selectedTourId)}
-			>
-				<SlideInAnimate
-					in={
-						!!selectedTourId ||
+
+			<SlideInAnimate
+				in={
+					(showHoHoExperimentV2 ||
+						(isNewSelectPage && selectedTourId)) &&
+					(!!selectedTourId ||
 						(isNewSelectPage &&
-							(isScrollButtonActive || selectedTourId))
-					}
-					animateDurationInMS={300}
-					timingFunction='ease-in-out'
-					additionalStyles={{
-						position: 'fixed',
-						bottom: 0,
-						left: 0,
-						right: 0,
-						zIndex: 1000,
-					}}
-				>
-					<HohoBottomBarWrapper>
-						<BottomBar
-							id={id}
-							show={true}
-							nextRoute={nextRoute}
-							containerClassName='bottom-bar-hoho'
-							nextUrl={nextUrl}
-							drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
-							isOpenDated={false}
-							isRevampExp={false}
-							tourId={selectedTourId}
-							onProceedToCheckout={onProceedToCheckout}
-							isNewSelectPage={isNewSelectPage}
-							showHoHoExperimentV2={showHoHoExperimentV2}
-						/>
-					</HohoBottomBarWrapper>
-				</SlideInAnimate>
-			</Conditional>
+							(isScrollButtonActive || selectedTourId)))
+				}
+				animateDurationInMS={300}
+				enterTransitionDelayString='600ms'
+				timingFunction='ease-in-out'
+				additionalStyles={{
+					position: 'fixed',
+					bottom: 0,
+					left: 0,
+					right: 0,
+					zIndex: 1000,
+				}}
+			>
+				<HohoBottomBarWrapper>
+					<BottomBar
+						id={id}
+						show={true}
+						nextRoute={nextRoute}
+						containerClassName='bottom-bar-hoho'
+						nextUrl={nextUrl}
+						drawerType={MWEB_DRAWER_TYPES.TIME_DRAWER}
+						isOpenDated={false}
+						isRevampExp={false}
+						tourId={selectedTourId}
+						onProceedToCheckout={onProceedToCheckout}
+						isNewSelectPage={isNewSelectPage}
+						showHoHoExperimentV2={showHoHoExperimentV2}
+					/>
+				</HohoBottomBarWrapper>
+			</SlideInAnimate>
 
 			{children}
 		</>

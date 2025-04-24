@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const InfoBox = styled.div<{
@@ -20,7 +21,7 @@ export const InfoBox = styled.div<{
 		margin: 7px 16px 7px 16px
 	`
 			: 'margin: 1rem 1rem 2rem 1rem'};
-	background: #f1f5ff;
+	background: #f8f8f8;
 	border-radius: 0.25rem;
 	overflow: hidden;
 	position: relative;
@@ -29,7 +30,7 @@ export const InfoBox = styled.div<{
 		content: '';
 		height: 100%;
 		width: 0.375rem;
-		background: #447cff;
+		background: ${colors.GREY['66']};
 		position: absolute;
 		left: 0;
 		top: 0;
@@ -41,14 +42,13 @@ export const InfoBox = styled.div<{
 				? getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)
 				: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
 
-		color: #114cd6;
+		color: ${colors.GREY['44']};
 	}
 
 	.markdown {
 		background: #f1f5ff;
 		z-index: 100;
 		opacity: ${({ $isOpen }) => ($isOpen ? '0' : '1')};
-
 		position: absolute;
 
 		ul {
@@ -111,7 +111,7 @@ export const InfoBox = styled.div<{
 					position: absolute;
 					height: 0.1875rem;
 					width: 0.1875rem;
-					background: #444444;
+					background: ${colors.GREY['44']};
 					margin: 0 auto;
 					left: 0;
 					margin-top: 0.55rem;

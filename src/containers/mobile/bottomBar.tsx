@@ -1,14 +1,16 @@
 import React from 'react';
-import { connect, useDispatch } from 'react-redux';
+import { connect, useDispatch, useSelector } from 'react-redux';
 import Router from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
+import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import { AnimatedArrow } from 'Components/common/hopOnHopOff/bottomCta';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 
@@ -39,6 +41,7 @@ import {
 	getDomainConfig,
 	getPricing,
 	getProduct,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 
 import {
@@ -65,7 +68,7 @@ const layout = css({
 	gap: '1rem',
 });
 
-export const StyledBottomBar = styled.div`
+export const StyledBottomBar = styled.div<{ $isNewSelectPage?: boolean }>`
 	width: 100%;
 	border-radius: 1px;
 	background-color: ${colors.WHITE};
@@ -83,7 +86,14 @@ export const StyledBottomBar = styled.div`
 		display: flex;
 		flex-direction: column;
 		row-gap: 0.25rem;
-		flex: 1;
+
+		${({ $isNewSelectPage }) =>
+			$isNewSelectPage
+				? `
+    flex-shrink: 0;
+    max-width: 140px;
+  `
+				: 'flex: 1;'}
 	}
 
 	.tour {
@@ -130,9 +140,73 @@ export const StyledBottomBar = styled.div`
 	}
 `;
 
-const ButtonWrapper = styled.div<{ $isFullWidth?: boolean }>`
+const ButtonWrapper = styled.div<{
+	$isFullWidth?: boolean;
+	$startAnimation?: boolean;
+}>`
 	width: ${({ $isFullWidth }) => ($isFullWidth ? '100%' : '10.1875rem')};
 	height: 2.75rem;
+
+	span:not(.arrow-wrapper, .arrow) {
+		svg {
+			transform: translateX(3px);
+		}
+		@keyframes bounceBeta {
+			0% {
+				transform: translateY(0px) scale(1);
+			}
+			15% {
+				transform: translateY(-10px) scaleX(0.9);
+			}
+			30% {
+				transform: translateY(0px) scale(1);
+			}
+			40% {
+				transform: translateY(0px) scale(1);
+			}
+			55% {
+				transform: translateY(-10px) scaleX(0.9);
+			}
+			70% {
+				transform: translateY(0px) scale(1);
+			}
+
+			100% {
+				transform: translateY(0px) scale(1);
+			}
+		}
+		.arrow-wrapper {
+			transform: rotate(90deg);
+			display: flex;
+			flex-direction: column;
+			height: 12px;
+			width: 12px;
+
+			.arrow {
+				display: inline-block;
+
+				${({ $startAnimation }) =>
+					$startAnimation &&
+					`
+                        animation-name: bounceBeta;
+                        animation-duration: 3s;
+                        animation-iteration-count: infinite;
+                         animation-delay: 0.5s;
+                    `}
+
+				svg {
+					width: 12px;
+					height: 6px;
+					path {
+						stroke: ${COLORS.BRAND_COLORS.WHITE};
+					}
+				}
+			}
+			.segunda {
+				animation-delay: 0.535s;
+			}
+		}
+	}
 `;
 
 const BottomBarElements = ({
@@ -163,7 +237,6 @@ const BottomBarElements = ({
 	showDateOnly,
 	onProceedToCheckout,
 	showHoHoExperimentV2,
-	isNewSelectPage = false,
 	shouldRenderRnplBanner = false,
 }: any) => {
 	const {
@@ -176,9 +249,13 @@ const BottomBarElements = ({
 	});
 
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const selectPageExperimentFlow = useSelector((state: any) =>
+		getSelectPageExperimentFlow(state, id),
+	);
+
+	const isNewSelectPage = selectPageExperimentFlow?.mweb;
 
 	const dispatch = useDispatch();
-
 	const onClick = async () => {
 		const { liveInventoryCheck } = product;
 		const {
@@ -403,6 +480,7 @@ const BottomBarElements = ({
 			className={`bottom-bar ${
 				show ? 'bottom-bar-show' : ''
 			} ${containerClassName}`}
+			$isNewSelectPage={isNewSelectPage}
 		>
 			<Conditional
 				if={isReserveNowPayLaterFlowEnabled && shouldRenderRnplBanner}
@@ -432,7 +510,8 @@ const BottomBarElements = ({
 				</Conditional>
 
 				<ButtonWrapper
-					$isFullWidth={!booking?.selectedTourId && isNewSelectPage}
+					$isFullWidth={isNewSelectPage}
+					$startAnimation={true}
 				>
 					<Button
 						as={'button'}
@@ -449,6 +528,10 @@ const BottomBarElements = ({
 								? 'disabled'
 								: 'default'
 						}
+						{...(selectPageExperimentFlow?.mweb && {
+							icon: <AnimatedArrow />,
+							iconPosition: 'trailing',
+						})}
 						data-qa-marker={'bottom-bar-next-button'}
 						data-qa-id={'bottom-bar-next-button'}
 					/>

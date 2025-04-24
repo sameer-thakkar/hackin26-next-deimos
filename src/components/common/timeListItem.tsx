@@ -479,16 +479,17 @@ const TimeListWrapper = styled.div<{
 		$showNewTimeSlot
 			? `
 		background-color: white !important;
-		border: 1px solid #e2e2e2 !important;
+		border: 1px solid #c4c4c4 !important;
+		padding-bottom: 1rem !important;
 		.time-availability {
 			.single-time-slot {
 				margin: 0 0 0.375rem;
 				${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_REGULAR)};
-				color: ${colors.GREY['22']};
+				color: ${colors.GREY['22']} !important;
 			}
 			.time {
 				${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-				color: ${colors.GREY['22']};
+				color: ${colors.GREY['22']} !important;
 			}
 		}
 		`
@@ -943,6 +944,7 @@ const TimeListItem = memo(
 				ref={timeItemRef}
 				$isLastItem={isLastItem}
 				onClick={onDropDownItemSelect ? handleClick : undefined}
+				$showNewTimeSlot={showNewTimeSlot}
 			>
 				<div className='time-availability'>
 					<Conditional if={singleTimeSlotMode}>

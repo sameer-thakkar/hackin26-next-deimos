@@ -49,7 +49,7 @@ export const BottomCtaWrapper = styled.div<{
 			svg {
 				transform: translateY(0.2125rem);
 			}
-			@keyframes bounceAlpha {
+			@keyframes bounceUp {
 				0%,
 				10.18% {
 					transform: translateY(0px) scale(1);
@@ -76,7 +76,7 @@ export const BottomCtaWrapper = styled.div<{
 					${({ $startAnimation }) =>
 						$startAnimation &&
 						`
-                        animation-name: bounceAlpha;
+                        animation-name: bounceUp;
                         animation-duration: 9.8s;
                         animation-iteration-count: infinite;
                         animation-delay: 0.5s;

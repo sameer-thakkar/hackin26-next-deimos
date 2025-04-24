@@ -140,7 +140,23 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			containerRef.current?.scrollIntoView();
 		}
 
-		if (shouldAutoScroll) scrollToCenter();
+		if (shouldAutoScroll) {
+			if (!showNewTimeSlot) {
+				scrollToCenter();
+			} else if (containerRef.current) {
+				const containerRect =
+					containerRef.current.getBoundingClientRect();
+				const scrollPosition =
+					window.pageYOffset +
+					containerRect.top -
+					(window.innerHeight - containerRect.height - 100);
+
+				window.scrollTo({
+					top: scrollPosition,
+					behavior: 'smooth',
+				});
+			}
+		}
 
 		return () => {
 			if (timeoutRef.current) {
@@ -275,8 +291,8 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 					openCloseTime={openCloseTime}
 					inventory={slot}
 					tour={tour}
-					isExperimentalCard={isExperimentalFlow}
 					showNewTimeSlot={showNewTimeSlot}
+					isExperimentalCard={isExperimentalFlow}
 				/>
 			);
 		});
