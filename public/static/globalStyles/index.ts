@@ -7,6 +7,10 @@ import {
 	float,
 	floatReverse,
 } from 'Components/common/holidayTheming/particleAnimation/styles';
+import {
+	rotateSvgPageLoaderDashOffset,
+	rotateSvgPageLoaderGroup,
+} from 'Components/common/svgPageLoader';
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 import {
 	slideDownKeyframe,
@@ -1013,5 +1017,7 @@ export const keyframeTokens = defineKeyframes({
 	floatReverse,
 	slideUpKeyframe,
 	slideDownKeyframe,
+	rotateSvgPageLoaderGroup,
+	rotateSvgPageLoaderDashOffset,
 	...animations,
 });

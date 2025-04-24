@@ -1,27 +1,24 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Router, { withRouter } from 'next/router';
+import { useRouter, withRouter } from 'next/router';
 
 import withCookies from 'HOC/withCookies';
 
 import { BrandLoader } from 'Components/common/brandLoader';
-import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
-import { RivePageLoader } from 'Components/common/rivePageLoader';
 
-import {
-	shouldTriggerScarcityBoosterExperiment,
-	useScarcityBoosters,
-} from 'Hooks/useScarcityBoosters';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { validateMobileBookingFlow } from 'Utils/bookingUtils';
+import {
+	isDVTBookingFlow,
+	validateMobileBookingFlow,
+} from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -177,14 +174,6 @@ const SelectPaxScreenMobile = dynamic(
 		loading: () => <BrandLoader isLoading />,
 	},
 );
-
-const ReservationSelectScreen = dynamic(
-	() => import('Containers/common/reservationSelectScreen'),
-	{
-		loading: () => <BrandLoader isLoading />,
-	},
-);
-
 const ReservationDetailsPage = dynamic(
 	() => import('Containers/mobile/reservationDetailsPage'),
 );
@@ -285,9 +274,9 @@ type BookingFlowRouteScreenProps = {
 	showCartPage: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
-	showBrandLoader?: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
+	showBrandLoader: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -308,17 +297,14 @@ const BookingFlowRouteScreen = ({
 	host,
 	hsid,
 	tourMinInventoryData,
-	showBrandLoader,
 	isEligibleforSelectPageExperiment,
+	showBrandLoader,
 }: BookingFlowRouteScreenProps) => {
+	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
-	const [isBrandLoaderLoading, setIsBrandLoaderLoading] =
-		useState(showBrandLoader);
-	const [brandLoaderTriggered, setBrandLoaderTriggered] = useState(false);
 	const [showLoading, toggleLoading] = useState(
 		isEligibleforSelectPageExperiment,
 	);
-	const isBrandLoaderExperimentTracked = useRef(false);
 
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -382,27 +368,28 @@ const BookingFlowRouteScreen = ({
 
 	useSetUserCustomField({ id });
 
-	// @ts-expect-error TS(7034): Variable 'stageAsPerQuery' implicitly has type 'an... Remove this comment to see the full error message
-	let stageAsPerQuery, subStageAsPerQuery;
+	const checkRoute =
+		!showSelectPageMwebExperiment &&
+		!(showBrandLoader && isDVTBookingFlow(product))
+			? true
+			: !href.includes('select');
 
-	const checkRoute = !showSelectPageMwebExperiment
-		? true
-		: !href.includes('select');
-
-	if (calculatedLocationFromQuery && checkRoute) {
-		stageAsPerQuery =
+	const getStagesAsPerQuery = () => {
+		if (!calculatedLocationFromQuery || !checkRoute) return {};
+		const stage =
 			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
 				lang ? 4 : 3
 			] || '';
-		subStageAsPerQuery =
+		const subStage =
 			calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
 				lang ? 5 : 4
 			] || '';
-
-		finalStage = `${stageAsPerQuery}${
-			subStageAsPerQuery ? subStageAsPerQuery : ''
-		}`;
-	}
+		return {
+			stage,
+			subStage,
+			finalStage: `${stage}${subStage ? subStage : ''}`,
+		};
+	};
 
 	useEffect(() => {
 		const { fingerprintVisitorDetails } = booking;
@@ -472,71 +459,11 @@ const BookingFlowRouteScreen = ({
 		}
 	}, []);
 
-	const {
-		showDateLevelLikelyToSellOutBooster,
-		toursWithTopLevelLikelyToSellOut,
-		toursWithTopLevelXTicketsLeft,
-	} = useScarcityBoosters();
-
-	const scarcityBoostersProperties = useMemo(() => {
-		let scarcityBoostersProperties: Record<string, any> = {};
-
-		if (
-			showDateLevelLikelyToSellOutBooster ||
-			toursWithTopLevelLikelyToSellOut.length > 0
-		) {
-			scarcityBoostersProperties = {
-				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TOURS]:
-					toursWithTopLevelLikelyToSellOut.join(', '),
-				[ANALYTICS_PROPERTIES.SCARCITY_BOOSTER_TYPE]:
-					showDateLevelLikelyToSellOutBooster
-						? 'Global Booster'
-						: 'Variant Booster',
-			};
-		}
-		if (Object.keys(toursWithTopLevelXTicketsLeft ?? {}).length > 0) {
-			scarcityBoostersProperties = {
-				...scarcityBoostersProperties,
-				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER_TOURS]: Object.keys(
-					toursWithTopLevelXTicketsLeft ?? {},
-				).join(', '),
-				[ANALYTICS_PROPERTIES.TICKETS_LEFT]: Object.values(
-					toursWithTopLevelXTicketsLeft ?? {},
-				).join(', '),
-				[ANALYTICS_PROPERTIES.TICKETS_LEFT_BOOSTER]:
-					toursWithTopLevelXTicketsLeft,
-			};
-		}
-
-		return scarcityBoostersProperties;
-	}, [
-		toursWithTopLevelXTicketsLeft,
-		showDateLevelLikelyToSellOutBooster,
-		toursWithTopLevelLikelyToSellOut,
-	]);
-
 	useEffect(() => {
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			!shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate })
-		)
-			return;
-
-		const variant =
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
-				hsid,
-				true,
-				scarcityBoostersProperties,
-			) === VARIANTS.SHOW_SCARCITY_BOOSTERS;
-	}, [hsid]);
-
-	useEffect(() => {
+		let { stage } = getStagesAsPerQuery();
 		if (!checkRoute) {
 			const {
 				calculatedLocationFromQuery: calculatedLocationFromQueryClient,
-				allSelectionsValid,
 			} = validateMobileBookingFlow({
 				pricing,
 				booking,
@@ -551,20 +478,10 @@ const BookingFlowRouteScreen = ({
 
 			calculatedLocationFromQuery = calculatedLocationFromQueryClient;
 
-			stageAsPerQuery =
+			stage =
 				calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
 					lang ? 4 : 3
 				] || '';
-			subStageAsPerQuery =
-				calculatedLocationFromQuery?.calculatedHref?.split('/')?.[
-					lang ? 5 : 4
-				] || '';
-
-			finalStage = allSelectionsValid
-				? 'selectpax'
-				: `${stageAsPerQuery}${
-						subStageAsPerQuery ? subStageAsPerQuery : ''
-				  }`;
 		} else if (calculatedLocationFromQuery) {
 			const { calculatedRoute, calculatedHref, calculatedPagesRoute } =
 				calculatedLocationFromQuery;
@@ -580,14 +497,12 @@ const BookingFlowRouteScreen = ({
 						BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
 					);
 
-					Router.replace(calculatedPagesRoute, updatedRoute);
+					router.replace(calculatedPagesRoute, updatedRoute);
 				}
-			}
-			// @ts-expect-error TS(7005): Variable 'stageAsPerQuery' implicitly has an 'any'... Remove this comment to see the full error message
-			else if (stageAsPerQuery && stageAsPerUrl !== stageAsPerQuery) {
-				Router.replace(calculatedPagesRoute, calculatedRoute);
+			} else if (stage && stageAsPerUrl !== stage) {
+				router.replace(calculatedPagesRoute, calculatedRoute);
 			} else if (calculatedHref?.includes('/tour')) {
-				Router.replace(calculatedPagesRoute, calculatedRoute);
+				router.replace(calculatedPagesRoute, calculatedRoute);
 			}
 		}
 	}, [calculatedLocationFromQuery]);
@@ -735,35 +650,7 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.SELECT:
 			if (isDesktop) return getDesktopSelectStage();
-			if (!isBrandLoaderExperimentTracked.current) {
-				trackEvent({
-					eventName: 'Experiment Viewed',
-					[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-						EXPERIMENT_NAMES.BRAND_LOADER_EXP,
-					[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: showBrandLoader
-						? VARIANTS.TREATMENT
-						: VARIANTS.CONTROL,
-				});
-				isBrandLoaderExperimentTracked.current = true;
-			}
-			return (
-				<>
-					<Conditional
-						if={isBrandLoaderLoading && !brandLoaderTriggered}
-					>
-						<RivePageLoader
-							closeLoading={() => {
-								trackEvent({
-									eventName: 'Brand Loader Finished',
-								});
-								setIsBrandLoaderLoading(false);
-								setBrandLoaderTriggered(true);
-							}}
-						/>
-					</Conditional>
-					{getMobileSelectStage()}
-				</>
-			);
+			return getMobileSelectStage();
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS}`:
 			return <ReservationDetailsPage isDesktop={isDesktop} />;

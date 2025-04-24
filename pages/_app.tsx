@@ -19,7 +19,7 @@ import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 
 import Analytics from 'Components/common/analytics';
-import { BrandLoader } from 'Components/common/brandLoader';
+import { BrandLoader, PageLoaderModal } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
@@ -380,7 +380,7 @@ class AppElements extends App<Props> {
 
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
-		const { store, lang, isCookieBannerShown, experiments } = this.props;
+		const { store, lang, isCookieBannerShown } = this.props;
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		initializeCoralogixRum();
@@ -725,25 +725,19 @@ class AppElements extends App<Props> {
 
 	render() {
 		const {
-			// @ts-expect-error TS(2339): Property 'currentPage' does not exist on type 'Rea... Remove this comment to see the full error message
 			currentPage,
 			Component,
 			pageProps,
 			store,
-			// @ts-expect-error TS(2339): Property 'deviceType' does not exist on type 'Read... Remove this comment to see the full error message
 			deviceType,
-			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
 			location,
 			cookies,
-			// @ts-expect-error TS(2339): Property 'host' does not exist on type 'Readonly<A... Remove this comment to see the full error message
 			host,
-			// @ts-expect-error TS(2339): Property 'serverStatusCode' does not exist on type... Remove this comment to see the full error message
 			serverStatusCode,
-			// @ts-expect-error TS(2339): Property 'isBot' does not exist on type 'Readonly<... Remove this comment to see the full error message
 			isBot,
-			// @ts-expect-error TS(2339): Property 'err' does not exist on type 'Readonly<Ap... Remove this comment to see the full error message
 			err,
-		} = this.props;
+			localizedStrings,
+		} = this.props as Record<string, any>;
 		const showComponent = !serverStatusCode;
 		const { showTimerPopUp, pageLoaded, hsidReady, showCookieBanner } =
 			this.state;
@@ -950,6 +944,12 @@ class AppElements extends App<Props> {
 							<HeadoutSessionIdSetterComponent />
 						</Conditional>
 						<div id='modal-root' />
+						<PageLoaderModal
+							localisedContent={
+								localizedStrings?.RECOMMENDATIONS_PAGE
+									?.POWERED_BY
+							}
+						/>
 						<Clarity />
 						<Conditional if={!isDev}>
 							<ConsentBanner isPageLoaded={pageLoaded} />

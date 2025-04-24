@@ -1304,3 +1304,7 @@ export const getCountryFromCurrentCity = (state: any) => {
 export const getCloudFrontCountryCode = (state: any) => {
 	return state?.device?.cloudFrontCountry;
 };
+
+export const getPageLoaderCount = (state: any) => {
+	return state?.page?.pageLoaderCount || 0;
+};

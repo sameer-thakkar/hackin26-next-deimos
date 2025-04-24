@@ -1,12 +1,16 @@
-import { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import { useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 
 import PageLoader from 'Components/common/pageLoader';
+import { SvgLoader } from 'Components/common/svgPageLoader';
 
+import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getHost, getSandboxID } from 'Utils/stateUtils';
+import { getHost, getPageLoaderCount, getSandboxID } from 'Utils/stateUtils';
+
+import { hidePageLoader, showPageLoader } from 'Actions/page';
 
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -19,6 +23,7 @@ export const BrandLoader = ({
 	showClosing?: boolean;
 	children?: React.ReactNode;
 }) => {
+	const dispatch = useDispatch();
 	const { hsid, isWhiteLableHost } = useSelector(state => ({
 		hsid: getSandboxID(state),
 		isWhiteLableHost: isWhitelabel({ host: getHost(state) }),
@@ -30,7 +35,7 @@ export const BrandLoader = ({
 			!hsid ||
 			hsid === HSID_DEFAULT_VALUE ||
 			isDesktop ||
-			isWhiteLableHost
+			!isWhiteLableHost
 		)
 			return false;
 		return (
@@ -40,9 +45,32 @@ export const BrandLoader = ({
 				true,
 			) === VARIANTS.TREATMENT
 		);
-	}, [hsid]);
+	}, [hsid, isWhiteLableHost]);
 
-	if (isLoading) return <PageLoader showBouncingLoader={!showHOInLoader} />;
+	useEffect(() => {
+		if (!showHOInLoader) return;
+		if (isLoading) {
+			dispatch(showPageLoader());
+		}
+		return () => {
+			if (showHOInLoader) {
+				dispatch(hidePageLoader());
+			}
+		};
+	}, [isLoading, showHOInLoader, dispatch]);
+
+	if (isLoading && !showHOInLoader) return <PageLoader />;
 
 	return children;
+};
+
+export const PageLoaderModal = ({
+	localisedContent,
+}: {
+	localisedContent?: string;
+}) => {
+	const pageLoaderCount = useSelector(state => getPageLoaderCount(state));
+	useBodyScrollLock(pageLoaderCount > 0);
+	if (pageLoaderCount === 0) return null;
+	return <SvgLoader localisedContent={localisedContent} />;
 };
