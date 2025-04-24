@@ -139,7 +139,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		experimentVariant: null,
 		isExperimentTracked: false,
 		reviewRatingFilter: null as EReviewRatingFilter | null,
-		reviewSortType: EReviewSortType.MostRecent,
+		reviewSortType: EReviewSortType.MostRelevant,
 		hasMediaFilter: false,
 		offset: this.props.userReviews
 			? Math.max(5, this.props.userReviews.length || 0)
