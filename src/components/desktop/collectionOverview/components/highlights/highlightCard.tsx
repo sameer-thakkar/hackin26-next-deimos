@@ -34,6 +34,7 @@ const HighlightCard = ({
 				alt={name}
 				width={MEDIA_WIDTH}
 				height={MEDIA_HEIGHT}
+				density={2.1}
 			/>
 		</div>
 	);

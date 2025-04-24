@@ -160,6 +160,7 @@ const BlogGuideCard = ({
 					height={imageHeight}
 					className='guide-cover-image'
 					layout={'fill'}
+					density={2.1}
 				/>
 			</BlogGuideCardImageContainer>
 			<BlogGuideCardContent
@@ -217,6 +218,7 @@ const BlogGuideCard = ({
 						width={mapIconWidth}
 						height={mapIconHeight}
 						className='map-img'
+						density={2.1}
 					/>
 				</BlogBgMapImageContainer>
 				<BlogBgBubbleImageContainer>
@@ -226,6 +228,7 @@ const BlogGuideCard = ({
 						width={16}
 						height={18}
 						className='bubble'
+						density={2.1}
 					/>
 				</BlogBgBubbleImageContainer>
 			</Conditional>

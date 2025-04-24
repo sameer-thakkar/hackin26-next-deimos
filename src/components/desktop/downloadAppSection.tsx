@@ -144,6 +144,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 							src={APP_STORE_IMAGE_URL}
 							height={40}
 							width={120}
+							density={2.1}
 						/>
 					</a>
 					<a
@@ -161,6 +162,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 							src={PLAY_STORE_IMAGE_URL}
 							width={136}
 							height={40}
+							density={2.1}
 						/>
 					</a>
 				</div>
@@ -173,6 +175,7 @@ const DownloadAppSection = ({ isMid, languageCode = 'en' }: Props) => {
 						src={IPHONE_MOCKUP_IMAGE_URL}
 						height={400}
 						width={640}
+						density={2.1}
 					/>
 				</div>
 			</div>

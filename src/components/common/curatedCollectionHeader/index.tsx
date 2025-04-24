@@ -297,6 +297,7 @@ const CuratedCollectionHeader = ({
 									aria={{
 										label: displayName,
 									}}
+									imageDensity={2.1}
 								/>
 							) : (
 								<Image

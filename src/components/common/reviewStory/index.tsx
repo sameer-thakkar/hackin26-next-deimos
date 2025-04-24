@@ -110,6 +110,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 								src={reviewerImgUrl}
 								alt={customerName}
 								enhance
+								density={2.1}
 							/>
 							<Conditional
 								if={!hideCountryFlag && customerCountryCode}
@@ -126,6 +127,7 @@ const ReviewStory = forwardRef<HTMLDivElement, TProps>(
 										height={14}
 										width={14}
 										className='country-flag'
+										density={2.1}
 									/>
 								</ReviewerCountryFlag>
 							</Conditional>

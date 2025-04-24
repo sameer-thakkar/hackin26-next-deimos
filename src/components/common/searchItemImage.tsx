@@ -121,6 +121,7 @@ const SearchItemImage = ({
 						height={42}
 						alt={alt}
 						onError={handleImageError}
+						density={2.1}
 					/>
 				</div>
 			</div>
