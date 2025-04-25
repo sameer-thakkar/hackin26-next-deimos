@@ -41,6 +41,22 @@ export const triggerBreakupRequest = async (
 
 	if (abortController) request.signal = abortController?.signal;
 
+	if (breakupRequestObject?.variantBookingBreakupRequestList?.length) {
+		breakupRequestObject.variantBookingBreakupRequestList.forEach(
+			element => {
+				if (element && !element?.variantId) {
+					sendCoralogixLog({
+						title: '[ERROR]: variantId missing in breakup request',
+						severity: 'ERROR',
+						metaData: {
+							request: breakupRequestObject,
+						},
+					});
+				}
+			},
+		);
+	}
+
 	const response = await fetch(
 		`${getApiBaseUrl()}/api/v5/booking/breakup/`,
 		request,
