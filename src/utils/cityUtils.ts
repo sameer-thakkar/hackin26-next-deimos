@@ -265,3 +265,19 @@ export const showRevampedCityPageVariant = ({
 		cityCode,
 		paramLang,
 	});
+
+export const getCountryName = (countryCode: string | null) => {
+	if (!countryCode) return null;
+
+	try {
+		if (typeof Intl !== 'undefined' && 'DisplayNames' in Intl) {
+			const regionNames = new Intl.DisplayNames(['en'], {
+				type: 'region',
+			});
+			return regionNames.of(countryCode);
+		}
+		return countryCode;
+	} catch (error) {
+		return countryCode;
+	}
+};

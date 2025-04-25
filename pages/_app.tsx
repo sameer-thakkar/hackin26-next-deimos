@@ -41,6 +41,7 @@ import {
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
+import { getCountryName } from 'Utils/cityUtils';
 import { initClarityProjectId } from 'Utils/clarityUtils';
 import { setCurrencyCookie } from 'Utils/cookieUtils';
 import {
@@ -651,8 +652,8 @@ class AppElements extends App<Props> {
 		);
 		const { country } = citiesMap[currentCityCode] ?? {};
 		const { currency, code: countryCode, displayName } = country ?? {};
-		const regionNames = new Intl.DisplayNames(['en'], { type: 'region' });
-		const countryName = countryCode ? regionNames.of(countryCode) : null;
+
+		const countryName = getCountryName(countryCode);
 
 		const {
 			// @ts-expect-error TS(2339): Property 'location' does not exist on type 'Readon... Remove this comment to see the full error message
