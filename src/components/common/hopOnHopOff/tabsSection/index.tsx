@@ -62,7 +62,8 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 			(acc, section) => {
 				const rect = section.getBoundingClientRect();
 				// ARBITRARY OFFSET
-				if (rect.top >= 100) {
+
+				if (rect.top >= 25) {
 					if (!acc || rect.top < acc.getBoundingClientRect().top) {
 						return section;
 					}
