@@ -15,6 +15,7 @@ export const ProductCard = styled.div<{
 	verticalGapBetweenCard?: boolean;
 	isProductPage?: boolean;
 	highlighted?: boolean;
+	isCardShrinked?: boolean;
 }>`
 	position: relative;
 	display: flex;
@@ -29,15 +30,18 @@ export const ProductCard = styled.div<{
 	cursor: pointer;
 	outline: none;
 	margin: ${props => ((props as any).isProductPage ? '0.75rem' : 0)};
+	transition: transform 0.35s ease-in-out 0s;
 
 	a {
 		color: ${colors.GREY['44']};
 	}
 
-	&:active:not(:focus-within) {
-		transition: transform 0.35s ease-in-out 0s;
-		transform: scale(0.96);
-	}
+	${({ isCardShrinked }) =>
+		isCardShrinked &&
+		css`
+			transform: scale(0.96);
+		`}
+
 	@media (max-width: 768px) {
 		margin: ${props => ((props as any).isProductPage ? '0 1rem 0 0' : 0)};
 		width: ${({ isComparisonTable, fullWidthCards, isTopPicks }) =>
@@ -184,7 +188,9 @@ export const L2Booster = styled.div`
 	}
 `;
 
-export const ProductRatingContainer = styled.div`
+export const ProductRatingContainer = styled.div<{
+	$isSafari?: boolean;
+}>`
 	display: flex;
 	align-items: center;
 	justify-self: start;
@@ -195,9 +201,9 @@ export const ProductRatingContainer = styled.div`
 	}
 
 	svg {
-		margin: 2px 0.125rem 0 0;
-		height: 0.75rem;
-		width: 0.75rem;
+		margin: ${({ $isSafari }) => ($isSafari ? '0 2px 0 0' : '2px 2px 0 0')};
+		height: 12px;
+		width: 12px;
 		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	}
 `;
@@ -217,19 +223,26 @@ export const ProductSubText = styled.p`
 export const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
+	align-items: center;
 
 	.product-rating {
-		letter-spacing: 0.0313rem;
-		text-transform: uppercase;
 		display: flex;
 		justify-content: center;
 		align-items: center;
-		color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+
+		.rating-count {
+			text-transform: uppercase;
+			letter-spacing: 0.0313rem;
+			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+		}
 	}
 `;
 
-export const Reviews = styled.span`
+export const Reviews = styled.span<{
+	$isSafari?: boolean;
+}>`
+	padding-bottom: ${({ $isSafari }) => ($isSafari ? '2px' : '0')};
 	&.review-count {
 		margin-left: 0.125rem;
 		text-transform: uppercase;

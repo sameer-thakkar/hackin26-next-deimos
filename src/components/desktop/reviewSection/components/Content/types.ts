@@ -1,0 +1,27 @@
+import type { TModalRef } from '@headout/espeon/components/common/Modal';
+
+import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
+import type {
+	TFetchReviewsCallback,
+	TProps as TTravelerMediaProps,
+} from 'Components/common/travelerMediaTiles/interface';
+
+import type { TReviewMediasResponse } from 'ReduxTypes/review';
+
+export type TReviewContentProps = {
+	collapsed: boolean;
+	isPopUp: boolean;
+	id: string;
+	userReviews: TReviewMediasResponse['items'];
+	initialShowCount?: number;
+	reviewCountries?: TReviewCountries;
+	product: any;
+	travelerMediaData?: TTravelerMediaProps;
+	fetchTravelerMedia?: TFetchReviewsCallback;
+	lang: string;
+	compactHeader?: boolean;
+	showPopup: boolean;
+	totalReviews: number;
+	modalRef: React.RefObject<TModalRef>;
+	onShowAllClick?: () => void;
+};

@@ -83,10 +83,14 @@ import {
 import type { Props } from './types';
 
 const YourPickBadge = dynamic(
-	() => import(/* webchunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'),
+	() =>
+		import(
+			/* webpackChunkName: 'YourPickBadgeSVG' */ 'Assets/yourPickBadge'
+		),
 );
 const YourPickStar = dynamic(
-	() => import(/* webchunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
+	() =>
+		import(/* webpackChunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
 );
 
 const isDesktop = PlatformUtils.isDesktop();
@@ -123,6 +127,9 @@ const ProductCardComponent = ({
 	dataQAMarker,
 	customHandleClick,
 }: Props) => {
+	const isSafari = PlatformUtils.isSafari(
+		typeof window !== 'undefined' ? window?.navigator?.userAgent : '',
+	);
 	const router = useRouter();
 	const isOnScreen = useOnScreen({
 		ref: productCardRef!,
@@ -134,6 +141,9 @@ const ProductCardComponent = ({
 	const { lang: paramLang } = query as { lang: string };
 
 	const [renderAllImages, setRenderAllImages] = useState(false);
+	const touchStart = useRef({ x: 0, y: 0 });
+	const [cardShrinked, setCardShrinked] = useState(false);
+
 	const {
 		productCard,
 		productCityCode,
@@ -167,11 +177,14 @@ const ProductCardComponent = ({
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
 
-	const handleIsActiveProductCard = (isActive: boolean) => {
-		updateActiveProductCard?.(
-			isActive ? productCardUniqueIdentifier : null,
-		);
-	};
+	const handleIsActiveProductCard = useCallback(
+		(isActive: boolean) => {
+			updateActiveProductCard?.(
+				isActive ? productCardUniqueIdentifier : null,
+			);
+		},
+		[updateActiveProductCard, productCardUniqueIdentifier],
+	);
 
 	useEffect(() => {
 		if (!isProductCardActive || renderAllImages) return;
@@ -255,6 +268,30 @@ const ProductCardComponent = ({
 			});
 		customHandleClick?.();
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
+	};
+
+	const handleTouchStart = (e: React.TouchEvent) => {
+		touchStart.current = {
+			x: e.touches[0].clientX,
+			y: e.touches[0].clientY,
+		};
+		setCardShrinked(true);
+	};
+
+	const handleTouchEnd = () => {
+		setCardShrinked(false);
+	};
+
+	const handleTouchMove = (e: React.TouchEvent) => {
+		const touchY = e.touches[0].clientY;
+		const deltaY = Math.abs(touchY - touchStart.current.y);
+		const deltaX = Math.abs(e.touches[0].clientX - touchStart.current.x);
+
+		// If user has scrolled more than 5px vertically or 1px horizontally,
+		// remove the shrink effect from the card
+		if (deltaY > 5 || deltaX > 1) {
+			setCardShrinked(false);
+		}
 	};
 
 	const sendAnalyticsEvent = () => {
@@ -372,12 +409,16 @@ const ProductCardComponent = ({
 			verticalGapBetweenCard={verticalGapBetweenCard}
 			isProductPage={isProductPage}
 			data-unique-id={productCardUniqueIdentifier}
+			onTouchStart={handleTouchStart}
+			onTouchEnd={handleTouchEnd}
+			onTouchMove={handleTouchMove}
 			onMouseEnter={
 				isDesktop ? () => handleIsActiveProductCard(true) : undefined
 			}
 			onMouseLeave={
 				isDesktop ? () => handleIsActiveProductCard(false) : undefined
 			}
+			isCardShrinked={cardShrinked}
 		>
 			<Conditional if={highlightedCard}>
 				<StyledYourPickContainer>
@@ -481,6 +522,7 @@ const ProductCardComponent = ({
 					<ProductRatingContainer
 						data-qa-marker='qaid-product-card-rating'
 						className='product-review-wrapper'
+						$isSafari={!!isSafari}
 					>
 						<Ratings>
 							<div className='product-rating'>
@@ -498,6 +540,7 @@ const ProductCardComponent = ({
 								<Reviews
 									className={'review-count'}
 									aria-hidden='true'
+									$isSafari={!!isSafari}
 								>
 									(
 									{getLocalizedCount(

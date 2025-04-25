@@ -1050,19 +1050,13 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   cursor: pointer;
   outline: none;
   margin: 0.75rem;
+  -webkit-transition: -webkit-transform 0.35s ease-in-out 0s;
+  -webkit-transition: transform 0.35s ease-in-out 0s;
+  transition: transform 0.35s ease-in-out 0s;
 }
 
 .c23 a {
   color: #444;
-}
-
-.c23:active:not(:focus-within) {
-  -webkit-transition: -webkit-transform 0.35s ease-in-out 0s;
-  -webkit-transition: transform 0.35s ease-in-out 0s;
-  transition: transform 0.35s ease-in-out 0s;
-  -webkit-transform: scale(0.96);
-  -ms-transform: scale(0.96);
-  transform: scale(0.96);
 }
 
 .c24 {
@@ -1161,23 +1155,22 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 .c30 svg {
-  margin: 2px 0.125rem 0 0;
-  height: 0.75rem;
-  width: 0.75rem;
+  margin: 2px 2px 0 0;
+  height: 12px;
+  width: 12px;
   fill: #e5006e;
 }
 
 .c31 {
   display: grid;
   grid-template-columns: auto auto;
+  -webkit-align-items: center;
+  -webkit-box-align: center;
+  -ms-flex-align: center;
+  align-items: center;
 }
 
 .c31 .product-rating {
-  -webkit-letter-spacing: 0.0313rem;
-  -moz-letter-spacing: 0.0313rem;
-  -ms-letter-spacing: 0.0313rem;
-  letter-spacing: 0.0313rem;
-  text-transform: uppercase;
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1190,6 +1183,14 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-box-align: center;
   -ms-flex-align: center;
   align-items: center;
+}
+
+.c31 .product-rating .rating-count {
+  text-transform: uppercase;
+  -webkit-letter-spacing: 0.0313rem;
+  -moz-letter-spacing: 0.0313rem;
+  -ms-letter-spacing: 0.0313rem;
+  letter-spacing: 0.0313rem;
   color: #e5006e;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
@@ -1201,6 +1202,10 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -moz-letter-spacing: 0px;
   -ms-letter-spacing: 0px;
   letter-spacing: 0px;
+}
+
+.c32 {
+  padding-bottom: 0;
 }
 
 .c32.review-count {

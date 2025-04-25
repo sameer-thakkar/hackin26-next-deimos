@@ -341,7 +341,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),
-		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 10 })),
+		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 5 })),
 		store.dispatch(
 			fetchPoiInfo({ tourgroupId: id, operatingSchedules: true }),
 		),
