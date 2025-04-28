@@ -774,6 +774,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
 	CPUD_ENTER_VALID_CARD: 'Adicione um cartão válido',
 	CPUD_MIN_CVV_ERROR: 'Pelo menos 3 caracteres devem ser inseridos',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Pelo menos 4 caracteres devem ser inseridos',
 	CPUD_EXPIRED_CARD_ERROR: 'Data de vencimento inválida',
 	CPUD_ERROR_VALUE: 'Preencha todos os campos corretamente',
 
@@ -1409,6 +1410,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			WHATSAPP:
 				'Não desejo receber ofertas personalizadas por e-mail nem atualizações importantes por WhatsApp.',
 		},
+		OTHER_PAYMENT_OPTIONS: 'Outras opções de pagamento',
 	},
 
 	SELECT_PAYMENT_OPTION: 'Selecione a opção de pagamento',
@@ -2569,6 +2571,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		PAY_WITH_CARD_TYPE: 'Pagar com cartão de crédito ou débito',
 		ENTER_PROMO_CODE: 'Inserir código promocional',
 		PROMO_CODE: 'Código promocional',
+		OTHER_PAYMENT_OPTIONS: 'Outras opções de pagamento',
 	},
 
 	RECOMMENDED_DURATION: 'Duração recomendada',
@@ -3658,5 +3661,44 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		HEAR_FROM_OUR_GUESTS: 'O que eles disseram',
 		GUEST_SNAPSHOTS: 'Fotos que eles compartilharam',
 		VERIFIED_BOOKING: 'Reserva verificada',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Cartões salvos',
+		CHECKBOX: {
+			LABEL: 'Salve os dados do seu cartão para pagamentos futuros de forma segura.',
+			KNOW_MORE: 'Saiba mais',
+		},
+		INFO: {
+			TEXT: 'Salve os dados do cartão com segurança',
+			SUBTEXT1:
+				'Os dados do seu cartão são criptografados e salvos de forma segura, seguindo padrões de proteção do setor.',
+			SUBTEXT2:
+				'Você pode excluir facilmente os cartões salvos a qualquer momento nas configurações da sua “Conta” da Headout.',
+			SAFE_AND_TRUSTED: 'Seguro e confiável',
+			FASTER_CHECKOUT: 'Pagamento mais rápido',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Código de segurança do cartão',
+			CONTENT_LINE_1:
+				'Maioria dos cartões: os 3 dígitos no verso do cartão',
+			CONTENT_LINE_2:
+				'American Express: os 4 dígitos na frente do cartão',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Cartão salvo excluído',
+			FAILED_TOAST_MESSAGE:
+				'Não foi possível excluir o cartão selecionado. Tente novamente',
+			MODAL_TITLE: 'Tem certeza de que deseja excluir este cartão?',
+			MODAL_SUBTITLE:
+				'Isso excluirá seu cartão (terminado em {0}) dos métodos de pagamento salvos. Você precisará inserir os detalhes do cartão novamente para futuros pagamentos.',
+			REMOVE: 'Excluir',
+			CANCEL: 'Cancelar',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Seus cartões salvos aparecerão aqui',
+			SUBTITLE:
+				'Salve os dados do seu cartão de forma segura ao finalizar a compra para usar em pagamentos futuros',
+		},
 	},
 };

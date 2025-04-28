@@ -7,8 +7,8 @@ import { Button } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
-import HeaderUserBox from 'Components/common/headerUserBox';
 import LoadingDots from 'Components/common/loadingDots';
+import HeaderUserBox from 'Components/common/profileSection/headerUserBox';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCurrentPage, getUser, getUserFetchStatus } from 'Utils/stateUtils';

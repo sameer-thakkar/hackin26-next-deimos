@@ -1,5 +1,7 @@
 import type { customUserFieldType } from 'Models/customField';
 
+import type { TPaymentGatewayType } from 'Constants/constants';
+
 export type Pricing = {
 	variants: Variant[];
 	variantIds: number[];
@@ -176,4 +178,33 @@ export type ListingPrice = {
 	groupSize: null;
 	extraCharges: number;
 	isPricingInclusiveOfExtraCharges: boolean;
+};
+
+export type TSavedCard = {
+	id: string;
+	displayName: string;
+	cardScheme: string;
+	cardType:
+		| 'CREDIT'
+		| 'DEBIT'
+		| 'PREPAID'
+		| 'CHARGE'
+		| 'DEFERRED_DEBIT'
+		| 'UNKNOWN';
+	lastFourDigits: number;
+	expiryMonth: number;
+	expiryYear: number;
+	isCvvRequired: boolean;
+	paymentGatewayType: TPaymentGatewayType;
+};
+
+export type TSavedCardsResponse = {
+	paymentMethod: 'CARD';
+	savedCards: TSavedCard[];
+};
+
+export type TSavedCardDetails = {
+	savedCardId: string;
+	tokenizedCvv: string;
+	isCvvRequired: boolean;
 };

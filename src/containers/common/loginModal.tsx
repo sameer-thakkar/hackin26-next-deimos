@@ -4,6 +4,7 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
@@ -19,11 +20,17 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getUser,
 	isLoginModalOpen,
+	isSaveCardFlowEnabled,
+	shouldHideEmailLogin,
 	showAppleLoginButton,
 	showGoogleLoginButton,
 } from 'Utils/stateUtils';
 
-import { closeLoginModal } from 'Actions/user';
+import {
+	closeLoginModal,
+	isSaveCardFlowEnabled as resetIsSaveCardFlowEnabled,
+	shouldHideEmailLogin as resetShouldHideEmailLogin,
+} from 'Actions/user';
 
 import { strings } from 'Constants/strings';
 
@@ -59,23 +66,10 @@ const LoginModalWrapper = styled.div`
 					}
 				}
 
-				.login-modal-title {
-					grid-area: title;
-					color: ${colors.GREY_DS.G2};
-					${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-				}
-
 				.email-sent-svg {
 					height: 2.5rem;
 					width: 2.5rem;
 					margin-bottom: 0.625rem;
-				}
-
-				.login-modal-subtitle {
-					grid-area: subtitle;
-					margin-top: 0.5rem;
-					color: ${colors.GREY['22']};
-					${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 				}
 
 				.login-wrapper {
@@ -125,19 +119,23 @@ const LoginModalWrapper = styled.div`
 	&.expanded-modal {
 		.core-modal-content {
 			width: 100%;
-			height: 85%;
 			bottom: 0;
 			position: fixed;
+			border-radius: 0.5rem 0.5rem 0 0;
+			padding: 1rem 1rem 2rem 1rem;
 
 			.login-modal {
 				width: 100%;
 				height: 100%;
 				display: block;
 				overflow-y: hidden;
+				position: relative;
 
 				.login-modal-exit {
-					display: flex;
-					justify-content: flex-end;
+					position: absolute;
+					right: 0;
+					top: 4px;
+					cursor: pointer;
 				}
 
 				.email-login-box-wrapper {
@@ -206,15 +204,35 @@ const LoginModalWrapper = styled.div`
 `;
 
 type LoginModalProps = {
-	onClose?: (...args: any[]) => any;
+	onClose: (...args: any[]) => any;
 	isOpen?: boolean;
 	user?: any;
 	location?: any;
 	showGoogleLogin?: boolean;
 	showAppleLogin?: boolean;
+	shouldHideEmailLogin?: boolean;
+	isSaveCardFlowEnabled?: boolean;
+	resetShouldHideEmailLogin: (...args: any[]) => any;
+	resetIsSaveCardFlowEnabled: (...args: any[]) => any;
 };
 
 type LoginModalState = any;
+
+const titleStyles = css({
+	textStyle: 'Semantics/Heading/Medium',
+	paddingBottom: '0.75rem',
+	'@media (max-width: 768px)': {
+		textStyle: 'Semantics/Heading/Regular',
+	},
+});
+
+const subtitleStyles = css({
+	textStyle: 'Semantics/UI Label/Medium',
+	'@media (max-width: 768px)': {
+		textStyle: 'Semantics/UI Label/Small',
+		paddingTop: '0.75rem',
+	},
+});
 
 class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	state = {
@@ -235,28 +253,47 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 		}
 	};
 
+	componentWillUnmount() {
+		this.triggerClose();
+	}
+
 	onSend = (email: any) => this.setState({ email });
 
-	getLoginModalContent = (user: any) => (
-		<>
-			<LH2 className='login-modal-title'>{strings.LOGIN_MODAL.TITLE}</LH2>
-			<LP className='login-modal-subtitle'>
-				{strings.LOGIN_MODAL.SUBTITLE}
-			</LP>
-			<LoginWrapper
-				user={user}
-				showGoogleLogin={this.props.showGoogleLogin}
-				showAppleLogin={this.props.showAppleLogin}
-				hideEmailButton
-				addDivider
-			/>
-			{/* @ts-expect-error TS(2786): 'EmailLoginBox' cannot be used as a JSX component. */}
-			<EmailLoginBox onSend={this.onSend} />
-		</>
-	);
+	getLoginModalContent = (user: any) => {
+		const { isSaveCardFlowEnabled } = this.props;
+		const title = isSaveCardFlowEnabled
+			? strings.SAVED_CARDS.LOGIN_MODAL.TITLE
+			: strings.LOGIN_MODAL.TITLE;
+		const subtitle = isSaveCardFlowEnabled
+			? strings.SAVED_CARDS.LOGIN_MODAL.SUBTITLE
+			: strings.LOGIN_MODAL.SUBTITLE;
+
+		return (
+			<>
+				<LH2 className={titleStyles}>{title}</LH2>
+
+				<LP className={subtitleStyles}>{subtitle}</LP>
+				<LoginWrapper
+					user={user}
+					showGoogleLogin={this.props.showGoogleLogin}
+					showAppleLogin={this.props.showAppleLogin}
+					hideEmailButton
+					addDivider={!this.props.shouldHideEmailLogin}
+				/>
+
+				<Conditional if={!this.props.shouldHideEmailLogin}>
+					<EmailLoginBox onSend={this.onSend} />
+				</Conditional>
+			</>
+		);
+	};
 
 	triggerClose = () => {
-		this.setState({ email: '' }, this.props.onClose);
+		this.setState({ email: '' }, () => {
+			this.props.onClose();
+			this.props.resetShouldHideEmailLogin(false);
+			this.props.resetIsSaveCardFlowEnabled(false);
+		});
 	};
 
 	render() {
@@ -303,6 +340,9 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 							this.getLoginModalContent()
 						)}
 					</div>
+					<Conditional if={isMobile && !email}>
+						<MobileHorizontalDivider />
+					</Conditional>
 				</Modal>
 			</LoginModalWrapper>
 		);
@@ -314,10 +354,32 @@ const mapStateToProps = (state: any) => ({
 	user: getUser(state),
 	showGoogleLogin: showGoogleLoginButton(state),
 	showAppleLogin: showAppleLoginButton(state),
+	shouldHideEmailLogin: shouldHideEmailLogin(state),
+	isSaveCardFlowEnabled: isSaveCardFlowEnabled(state),
 });
 
 const mapDispatchToProps = {
 	onClose: closeLoginModal,
+	resetShouldHideEmailLogin: resetShouldHideEmailLogin,
+	resetIsSaveCardFlowEnabled: resetIsSaveCardFlowEnabled,
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(LoginModal);
+
+const MobileHorizontalDivider = () => (
+	<div
+		className={css({
+			'@media (max-width: 768px)': {
+				position: 'absolute',
+				top: '52px',
+				left: '0',
+				right: '0',
+				borderWidth: '1px',
+				borderBottom: 'none',
+				borderLeft: 'none',
+				borderRight: 'none',
+				borderColor: '#E2E2E2',
+			},
+		})}
+	/>
+);

@@ -302,7 +302,17 @@ export const getResetPassword = (state: any) => {
 };
 
 export const isLoginModalOpen = (state: any) => {
-	return state?.user?.isLoginModalOpen && state?.user?.isLoginModalOpen;
+	return state?.user?.isLoginModalOpen;
+};
+
+/* Determines whether the email login option should be hidden in the login modal. */
+export const shouldHideEmailLogin = (state: any) => {
+	return state?.user?.shouldHideEmailLogin;
+};
+
+/* Determines whether the save card flow is enabled. */
+export const isSaveCardFlowEnabled = (state: any) => {
+	return state?.user?.isSaveCardFlowEnabled;
 };
 
 export const getUserLandingUrl = (state: any) => {
@@ -453,6 +463,9 @@ export const getTourGroupSize = (state: any, id: any, tourId: any) =>
 
 export const getSupportedPaymentMethods = (state: any) =>
 	state?.paymentGatewayStore?.supportedPaymentMethods;
+
+export const getSavedCards = (state: any) =>
+	state?.paymentGatewayStore?.savedCards;
 
 export const getPaymentGatewayCredentials = (state: any) =>
 	state?.paymentGatewayStore?.paymentGatewayCredentials;

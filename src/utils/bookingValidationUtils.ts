@@ -13,6 +13,7 @@ import {
 	UNKNOWN_ERROR,
 	validateCardDetailsInBookingData,
 	validatePromoCodeInBookingData,
+	validateRequiredCvvForSavedCard,
 	validateUniqueFullName,
 } from 'Utils/validationUtils';
 
@@ -340,6 +341,7 @@ const validateBookingDataOnCheckoutPage = ({
 	customPaymentFieldValues,
 	isCombo,
 	tour,
+	savedCardDetails,
 }: any) => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
@@ -384,11 +386,30 @@ const validateBookingDataOnCheckoutPage = ({
 	};
 
 	const paymentDetailsError = () => {
-		if (finalPrice === 0 || paymentMethod !== PAYMENT_METHOD.CARD)
+		// Check if user is using a previously saved card for payment
+		const isUsingSavedCard =
+			!!savedCardDetails.savedCardId &&
+			paymentMethod === PAYMENT_METHOD.CARD;
+
+		// Skip validation for non-card payments or zero-value transactions
+		if (finalPrice === 0 || paymentMethod !== PAYMENT_METHOD.CARD) {
 			return '';
+		}
 
+		if (isUsingSavedCard) {
+			// For saved cards, validate CVV only if it's required
+			if (savedCardDetails?.isCvvRequired) {
+				const cvvValidity = validateRequiredCvvForSavedCard(
+					savedCardDetails.tokenizedCvv,
+					savedCardDetails.cardScheme,
+				);
+				return cvvValidity.isValid ? '' : cvvValidity.error;
+			}
+			return '';
+		}
+
+		// For new card payments, validate all card details
 		const cardValidity = validateCardDetailsInBookingData(paymentCard);
-
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
 
@@ -434,6 +455,7 @@ export const validateBookingData = ({
 	customPaymentFieldValues,
 	isCombo,
 	tour,
+	savedCardDetails,
 }: any) => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
@@ -453,6 +475,7 @@ export const validateBookingData = ({
 			customPaymentFieldValues,
 			isCombo,
 			tour,
+			savedCardDetails,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

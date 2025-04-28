@@ -5,7 +5,11 @@ import Router, { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import Conditional from 'Components/common/conditional';
+import LinkWrapper from 'Components/common/linkWrapper';
+import LSpan from 'Components/common/localizedTags/localizedSpan';
 import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
+import { ViewSavedCard } from 'Components/common/profileSection/savedCardSection/viewSavedCard';
 
 import { trackEvent } from 'Utils/analytics';
 import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
@@ -23,9 +27,9 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import LSpan from './localizedTags/localizedSpan';
-import Conditional from './conditional';
-import LinkWrapper from './linkWrapper';
+import LinkCTA from '../linkCTA';
+
+import { DESKTOP_DELETE_SAVED_CARD_MODAL_ID } from './savedCardSection/deleteSavedCard/desktopDeleteModal';
 
 const HeaderUserBoxWrapper = styled.div`
 	position: relative;
@@ -61,7 +65,7 @@ const HeaderUserBoxWrapper = styled.div`
 	}
 	.user-popup {
 		position: absolute;
-		width: 18.75rem;
+		width: 20.8125rem;
 		transform: scaleY(0);
 		transform-origin: top;
 		top: 3.75rem;
@@ -144,10 +148,12 @@ const HeaderUserBoxWrapper = styled.div`
 		}
 
 		.account-items {
-			margin: 0.625rem 1.25rem;
+			padding: 0.5rem 1.5rem 1.5rem 1.5rem;
+			display: flex;
+			flex-direction: column;
+			gap: 1.5rem;
 
 			.account-item {
-				padding: 0.625rem 0;
 				cursor: pointer;
 				display: flex;
 				align-items: center;
@@ -229,7 +235,6 @@ type HeaderUserBoxProps = {
 	currentPage?: string;
 	host?: string;
 	loginConfig?: any;
-	checkoutFlow?: boolean;
 	router: any;
 };
 
@@ -256,13 +261,22 @@ class HeaderUserBox extends React.Component<
 	};
 
 	handleUserInfoDropdown = () => {
-		this.setState({ showUserInfo: !this.state.showUserInfo });
+		this.setState((prevState: HeaderUserBoxState) => ({
+			showUserInfo: !prevState.showUserInfo,
+		}));
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.USER_PROFILE.ICON_CLICKED,
 		});
 	};
 
 	handleClickOutside = () => {
+		// If delete saved card modal is open, don't close the user info
+		const deleteModalElement = document.getElementById(
+			DESKTOP_DELETE_SAVED_CARD_MODAL_ID,
+		);
+		if (deleteModalElement) {
+			return;
+		}
 		this.setState({ showUserInfo: false });
 	};
 
@@ -314,13 +328,15 @@ class HeaderUserBox extends React.Component<
 		return (
 			<HeaderUserBoxWrapper className='header-user-box-wrapper'>
 				<Conditional if={showWrapper}>
-					<div
-						className='header-user-wrapper'
-						onClick={this.handleUserInfoDropdown}
-					>
-						<div className='user-info-wrapper'>
+					<div className='header-user-wrapper'>
+						<button
+							className='user-info-wrapper'
+							onClick={this.handleUserInfoDropdown}
+							aria-label='User profile menu'
+							type='button'
+						>
 							{this.getUserImage()}
-						</div>
+						</button>
 						<div
 							className={`user-popup ${
 								this.state.showUserInfo ? 'hovered' : ''
@@ -404,16 +420,22 @@ class HeaderUserBox extends React.Component<
 										)}
 									</CreditsWrapper>
 								</Conditional>
-								<div
-									className='account-item sign-out-wrapper'
-									onClick={this.onSignOut}
-								>
-									<div className='label'>
-										<LSpan>
-											{strings.UPP_TABS.SIGN_OUT}
-										</LSpan>
-									</div>
+
+								<div className='label'>
+									<ViewSavedCard />
 								</div>
+
+								<LinkCTA
+									as='button'
+									size='regular'
+									text={strings.UPP_TABS.SIGN_OUT}
+									onClick={this.onSignOut}
+									aria-label='Sign out'
+									className='account-item sign-out-wrapper'
+									linkType='destructive'
+									underline={false}
+									heavy={true}
+								/>
 							</div>
 						</div>
 					</div>

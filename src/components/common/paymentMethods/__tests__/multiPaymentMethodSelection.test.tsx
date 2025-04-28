@@ -1,14 +1,28 @@
 import { useState } from 'react';
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+// @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
+import cloneDeep from 'lodash.clonedeep';
+import type { TSavedCard } from 'src/types/pricing';
+import { renderWithEnv } from 'Tests/helper';
 
 import type { TPaymentMethod } from 'Constants/constants';
-import { PAYMENT_METHOD } from 'Constants/constants';
-import { supportedPaymentMethods } from 'Constants/mocks/booking';
+import { PAYMENT_GATEWAY_TYPE, PAYMENT_METHOD } from 'Constants/constants';
+import {
+	initialStateForSelect,
+	mockSavedCards,
+	supportedPaymentMethods,
+} from 'Constants/mocks/booking';
 
-import MultiPaymentMethodSelection from './multiPaymentMethodSelection';
+import type { TOnSelectPaymentMethodProps } from '../multiPaymentMethodSelection';
+import MultiPaymentMethodSelection from '../multiPaymentMethodSelection';
 
 const renderCardDetails = () => <div>Card Input fields</div>;
+
+const initialState = cloneDeep({
+	...initialStateForSelect,
+	paymentGatewayStore: { supportedPaymentMethods },
+});
 
 const Wrapper = ({
 	setFieldValue,
@@ -19,9 +33,17 @@ const Wrapper = ({
 }) => {
 	const [selectedPaymentMethod, setSelectedPaymentMethod] =
 		useState<TPaymentMethod>(PAYMENT_METHOD.GOOGLE_PAY);
+	const [selectedSavedCardId, setSelectedSavedCardId] = useState<
+		string | undefined
+	>(undefined);
 
-	const onChange = (method: TPaymentMethod) =>
-		setSelectedPaymentMethod(method);
+	const onChange = ({
+		paymentMethod,
+		savedCardId,
+	}: TOnSelectPaymentMethodProps) => {
+		setSelectedPaymentMethod(paymentMethod);
+		setSelectedSavedCardId(savedCardId);
+	};
 
 	return (
 		<MultiPaymentMethodSelection
@@ -34,6 +56,7 @@ const Wrapper = ({
 			setFieldValue={setFieldValue}
 			isMobile={isMobile}
 			renderAffirmPromotionalMessage={jest.fn()}
+			selectedSavedCardId={selectedSavedCardId}
 		/>
 	);
 };
@@ -43,7 +66,7 @@ describe('MultiPaymentMethodSelection', () => {
 		const onChange = jest.fn();
 		const setFieldValue = jest.fn();
 
-		render(
+		renderWithEnv(
 			<MultiPaymentMethodSelection
 				supportedPaymentMethods={supportedPaymentMethods}
 				selectedPaymentMethod={undefined}
@@ -54,13 +77,15 @@ describe('MultiPaymentMethodSelection', () => {
 				renderCardDetails={renderCardDetails}
 				renderAffirmPromotionalMessage={jest.fn()}
 			/>,
+			{
+				initialState: initialState,
+			},
 		);
 
 		expect(
 			screen.getByText('Select your payment option'),
 		).toBeInTheDocument();
 
-		expect(screen.getByText('5 options available')).toBeInTheDocument();
 		expect(screen.getByText('Google Pay')).toBeInTheDocument();
 		expect(screen.getByText('PayPal')).toBeInTheDocument();
 		expect(screen.getByText('Credit or debit card')).toBeInTheDocument();
@@ -72,13 +97,20 @@ describe('MultiPaymentMethodSelection', () => {
 
 		await userEvent.click(screen.getByText('PayPal'));
 
-		expect(onChange).toBeCalledWith('PAYPAL_CHECKOUT');
+		expect(onChange).toHaveBeenCalledWith({
+			paymentMethod: 'PAYPAL_CHECKOUT',
+			savedCardId: undefined,
+			isCvvRequired: false,
+			tokenizedCvv: undefined,
+		});
 	});
 
 	it('should render default selected and method change successfully', async () => {
 		const setFieldValue = jest.fn();
 
-		render(<Wrapper setFieldValue={setFieldValue} />);
+		renderWithEnv(<Wrapper setFieldValue={setFieldValue} />, {
+			initialState: initialState,
+		});
 
 		expect(
 			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
@@ -135,7 +167,7 @@ describe('MultiPaymentMethodSelection', () => {
 		const onChange = jest.fn();
 		const setFieldValue = jest.fn();
 
-		render(
+		renderWithEnv(
 			<MultiPaymentMethodSelection
 				supportedPaymentMethods={supportedPaymentMethods.reverse()}
 				selectedPaymentMethod={undefined}
@@ -146,6 +178,9 @@ describe('MultiPaymentMethodSelection', () => {
 				renderCardDetails={renderCardDetails}
 				renderAffirmPromotionalMessage={() => null}
 			/>,
+			{
+				initialState: initialState,
+			},
 		);
 
 		const ideal = screen.getByText('iDEAL');
@@ -188,7 +223,9 @@ describe('MultiPaymentMethodSelection', () => {
 	it('should render the mobile layout', async () => {
 		const setFieldValue = jest.fn();
 
-		render(<Wrapper setFieldValue={setFieldValue} isMobile />);
+		renderWithEnv(<Wrapper setFieldValue={setFieldValue} isMobile />, {
+			initialState: initialState,
+		});
 
 		expect(
 			screen.getByLabelText(/selected - GOOGLEPAY_CHECKOUT/),
@@ -224,5 +261,149 @@ describe('MultiPaymentMethodSelection', () => {
 		expect(
 			screen.getByLabelText('unselected - IDEAL_CHECKOUT'),
 		).toBeInTheDocument();
+	});
+});
+
+describe('MultiPaymentMethodSelection with Saved Cards', () => {
+	const onChange = jest.fn();
+
+	it('should render saved cards when available', () => {
+		renderWithEnv(
+			<MultiPaymentMethodSelection
+				selectedPaymentMethod={PAYMENT_METHOD.CARD}
+				supportedPaymentMethods={[
+					{
+						paymentMethod: PAYMENT_METHOD.CARD,
+						paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+					},
+					{ paymentMethod: PAYMENT_METHOD.PAYPAL },
+				]}
+				onChange={onChange}
+				customFieldValues={{}}
+				forceValidate={false}
+				savedCards={mockSavedCards}
+				selectedSavedCardId={undefined}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderAffirmPromotionalMessage={jest.fn()}
+			/>,
+			{
+				initialState: initialState,
+			},
+		);
+
+		expect(screen.getByText('Saved cards')).toBeInTheDocument();
+	});
+
+	it('should select a saved card when clicked', async () => {
+		const user = userEvent.setup();
+
+		renderWithEnv(
+			<MultiPaymentMethodSelection
+				selectedPaymentMethod={PAYMENT_METHOD.CARD}
+				supportedPaymentMethods={[
+					{
+						paymentMethod: PAYMENT_METHOD.CARD,
+						paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+					},
+					{ paymentMethod: PAYMENT_METHOD.PAYPAL },
+				]}
+				onChange={onChange}
+				customFieldValues={{}}
+				forceValidate={false}
+				savedCards={mockSavedCards}
+				selectedSavedCardId={undefined}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderAffirmPromotionalMessage={jest.fn()}
+			/>,
+			{
+				initialState: initialState,
+			},
+		);
+
+		const dsbCreditCardElement = screen.getByText('DSB Credit Card');
+		await user.click(dsbCreditCardElement);
+
+		expect(onChange).toHaveBeenCalledWith({
+			cardScheme: 'VISA',
+			isCvvRequired: true,
+			paymentMethod: 'CARD',
+			savedCardId: '01H8X840Y1N72W8A1234567890',
+			tokenizedCvv: '',
+		});
+	});
+
+	it('should show CVV input for cards that require it', async () => {
+		const user = userEvent.setup();
+
+		renderWithEnv(
+			<MultiPaymentMethodSelection
+				selectedPaymentMethod={PAYMENT_METHOD.CARD}
+				supportedPaymentMethods={[
+					{
+						paymentMethod: PAYMENT_METHOD.CARD,
+						paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+					},
+					{ paymentMethod: PAYMENT_METHOD.PAYPAL },
+				]}
+				onChange={onChange}
+				customFieldValues={{}}
+				forceValidate={false}
+				savedCards={mockSavedCards}
+				selectedSavedCardId={'01H8X840Y1N72W8A1234567890'}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderAffirmPromotionalMessage={jest.fn()}
+			/>,
+			{
+				initialState: initialState,
+			},
+		);
+
+		// Select the card that requires CVV
+		const cvvRequiredCard = mockSavedCards.find(
+			card => card.isCvvRequired,
+		) as TSavedCard;
+		const cardElement = screen.getByText(cvvRequiredCard.displayName);
+		await user.click(cardElement);
+
+		expect(
+			screen.getByRole('textbox', { name: /cvv/i }),
+		).toBeInTheDocument();
+	});
+
+	it('should hide CVV input for cards that do not require it', async () => {
+		const user = userEvent.setup();
+
+		renderWithEnv(
+			<MultiPaymentMethodSelection
+				selectedPaymentMethod={PAYMENT_METHOD.CARD}
+				supportedPaymentMethods={[
+					{
+						paymentMethod: PAYMENT_METHOD.CARD,
+						paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+					},
+					{ paymentMethod: PAYMENT_METHOD.PAYPAL },
+				]}
+				onChange={onChange}
+				customFieldValues={{}}
+				forceValidate={false}
+				savedCards={mockSavedCards}
+				selectedSavedCardId={mockSavedCards[1].id}
+				trackPaymentDetailsAdded={jest.fn()}
+				renderAffirmPromotionalMessage={jest.fn()}
+			/>,
+			{
+				initialState: initialState,
+			},
+		);
+
+		// Select the card that doesn't require CVV
+		const nonCvvCard = mockSavedCards.find(
+			card => !card.isCvvRequired,
+		) as TSavedCard;
+		const cardElement = screen.getByText(nonCvvCard.displayName);
+		await user.click(cardElement);
+
+		// CVV input should not be visible
+		expect(screen.queryByLabelText(/CVV/i)).not.toBeInTheDocument();
 	});
 });

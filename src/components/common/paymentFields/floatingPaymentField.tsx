@@ -86,6 +86,7 @@ type FloatingPaymentFieldPropsType = {
 	showBrandIcon?: boolean;
 	brand?: string;
 	children: ReactElement;
+	className?: string;
 };
 
 export const FloatingPaymentField = ({
@@ -95,9 +96,10 @@ export const FloatingPaymentField = ({
 	label,
 	showBrandIcon = false,
 	brand = '',
+	className,
 	children,
 }: FloatingPaymentFieldPropsType) => (
-	<Layout>
+	<Layout className={className}>
 		<FloatingField
 			$isEmpty={isEmpty}
 			$isActive={isActive}

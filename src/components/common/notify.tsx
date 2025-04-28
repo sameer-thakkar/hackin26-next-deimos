@@ -60,7 +60,10 @@ const toastNotification = css({
 	},
 
 	'&.success': {
-		background: '#55ca92',
+		background: '#F1FFF2',
+		'& span': {
+			color: '#444444',
+		},
 	},
 
 	'&.error': {
@@ -83,9 +86,10 @@ const toastNotification = css({
 	},
 
 	'& .close-icon': {
-		marginLeft: '1.25rem',
 		cursor: 'pointer',
 		pointerEvents: 'all',
+		position: 'absolute',
+		right: '1.25rem',
 	},
 
 	'& span': {
@@ -143,6 +147,13 @@ type ToastProps = {
 
 type ToastState = any;
 
+const toastTextStyles = css({
+	marginRight: '2.25rem',
+	'@media (max-width: 768px)': {
+		marginRight: '0',
+	},
+});
+
 /* React Notification Component */
 /* eslint-disable react/no-multi-comp */
 class Toast extends React.Component<ToastProps, ToastState> {
@@ -156,7 +167,7 @@ class Toast extends React.Component<ToastProps, ToastState> {
 
 	displayToast = (
 		text: string,
-		type: 'error' | 'warning' | 'info',
+		type: 'error' | 'warning' | 'info' | 'success',
 		timeout = defaultTimeout,
 		showErrorIcon = false,
 		topPosition: string | null,
@@ -201,8 +212,10 @@ class Toast extends React.Component<ToastProps, ToastState> {
 					<WarningSvg className='warning-icon' />
 				)}
 				{type === 'warning' && <InfoIcon className='warning-icon' />}
-				<LSpan>{text}</LSpan>
-				{(type === 'error' || type === 'warning') && isDesktop && (
+				<LSpan className={toastTextStyles}>{text}</LSpan>
+				{(type === 'error' ||
+					type === 'warning' ||
+					type === 'success') && (
 					<CloseIcon className='close-icon' onClick={this.hide} />
 				)}
 			</div>
@@ -260,7 +273,11 @@ const showNetworkError = (err: any) => {
 		show(strings.UNKNOWN_ERROR, 'error');
 };
 
-const showConfirmation = (msg: any, timeout: any, topPosition?: string) => {
+const showConfirmation = (
+	msg: any,
+	timeout: any = defaultTimeout,
+	topPosition?: string,
+) => {
 	if (isServer() || !msg) return;
 	show(msg, 'confirmation', timeout, {}, false, topPosition);
 };

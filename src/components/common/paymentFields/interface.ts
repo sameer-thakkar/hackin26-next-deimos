@@ -10,6 +10,8 @@ export type CheckoutProps = {
 	isMobile?: boolean;
 	paymentGateway: string;
 	isReserveNowPayLaterSelected?: boolean;
+	onFieldFocusCb: () => void;
+	resetCardDetails: boolean;
 };
 
 export type TPaymentCard = {
@@ -20,6 +22,7 @@ export type TPaymentCard = {
 	addressState: string;
 	addressZip: string;
 	cardFirst6: string;
+	saveCardCheckboxState: boolean;
 	cardHolderName: string;
 	cardLast4: string;
 	cardNumber: string;

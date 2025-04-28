@@ -645,3 +645,15 @@ export const subtractDurationFromDate = (
 ) => {
 	return dayjs(date).subtract(duration, unit).format('YYYY-MM-DD');
 };
+
+/**
+ * Formats card expiry date into MM/YY format
+ * @param month - Month number (1-12)
+ * @param year - Full year number (e.g. 2024)
+ * @returns Formatted date string (e.g. "03/24")
+ */
+export const formatExpiryDate = (month: number, year: number): string => {
+	const formattedMonth = String(month).padStart(2, '0');
+	const formattedYear = String(year).slice(-2);
+	return `${formattedMonth}/${formattedYear}`;
+};

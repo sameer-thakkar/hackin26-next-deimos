@@ -51,6 +51,18 @@ export const closeLoginModal = () => ({
 	type: ActionTypes.CLOSE_LOGIN_MODAL,
 });
 
+/* Hides the email login option in the login modal. */
+export const shouldHideEmailLogin = (hide: boolean) => ({
+	type: ActionTypes.SET_SHOULD_HIDE_EMAIL_LOGIN,
+	shouldHideEmailLogin: hide,
+});
+
+/* Changes the save card flow enabled state. */
+export const isSaveCardFlowEnabled = (enabled: boolean) => ({
+	type: ActionTypes.ENABLED_SAVE_CARD_FLOW,
+	isSaveCardFlowEnabled: enabled,
+});
+
 // @ts-expect-error TS(7031): Binding element 'hsid' implicitly has an 'any' typ... Remove this comment to see the full error message
 export const setSandboxID = ({ hsid }) => ({
 	type: ActionTypes.SET_SANDBOX_ID,

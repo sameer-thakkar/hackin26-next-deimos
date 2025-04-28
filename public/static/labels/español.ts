@@ -791,7 +791,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Introduce el nombre tal y como aparece en la tarjeta',
 	CPUD_ENTER_VALID_CARD: 'Introduce un número de tarjeta válido',
 
-	CPUD_MIN_CVV_ERROR: 'Se requiere un mínimo de 3 caracteres',
+	CPUD_MIN_CVV_ERROR: 'Mínimo 3 caracteres',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mínimo 4 caracteres',
 
 	CPUD_EXPIRED_CARD_ERROR:
 		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
@@ -1446,6 +1447,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		BOOK_WITH: 'Reserva con',
 		PAY_WITH_CARD: 'Pagar con tarjeta',
+		OTHER_PAYMENT_OPTIONS: 'Otros métodos de pago',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2549,6 +2551,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		PAY_WITH_CARD_TYPE: 'Paga con tarjeta de crédito o débito',
 		ENTER_PROMO_CODE: 'Introduce el código promocional',
 		PROMO_CODE: 'Código promocional',
+		OTHER_PAYMENT_OPTIONS: 'Otros métodos de pago',
 	},
 
 	RECOMMENDED_DURATION: 'Duración recomendada',
@@ -3641,5 +3644,44 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		HEAR_FROM_OUR_GUESTS: 'Lo que dijeron',
 		GUEST_SNAPSHOTS: 'Fotos que compartieron',
 		VERIFIED_BOOKING: 'Reserva verificada',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Tarjetas guardadas',
+		CHECKBOX: {
+			LABEL: 'Guarda de forma segura los datos de tu tarjeta para futuros pagos.',
+			KNOW_MORE: 'Más información',
+		},
+		INFO: {
+			TEXT: 'Guarda los datos de tu tarjeta',
+			SUBTEXT1:
+				'La información de tu tarjeta se cifra y se almacena de forma segura gracias a la protección estándar de datos.',
+			SUBTEXT2:
+				'Puedes eliminar las tarjetas guardadas en cualquier momento en la configuración de tu «Cuenta» en Headout.',
+			SAFE_AND_TRUSTED: 'Seguro y fiable',
+			FASTER_CHECKOUT: 'Pago más rápido',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Código de seguridad',
+			CONTENT_LINE_1:
+				'Mayoría de tarjetas: los 3 dígitos en el reverso de tu tarjeta',
+			CONTENT_LINE_2:
+				'American Express: los 4 dígitos de la parte frontal de tu tarjeta',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Tarjeta eliminada',
+			FAILED_TOAST_MESSAGE:
+				'No se ha podido eliminar la tarjeta seleccionada. Prueba de nuevo.',
+			MODAL_TITLE: '¿Quieres eliminar la tarjeta guardada?',
+			MODAL_SUBTITLE:
+				'De este modo, tu tarjeta (que termina en {0}) se eliminará de los métodos de pago guardados. Tendrás que volver a introducir los datos de tu tarjeta para futuros pagos.',
+			REMOVE: 'Eliminar',
+			CANCEL: 'Cancelar',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Tus tarjetas guardadas aparecerán aquí',
+			SUBTITLE:
+				'Puedes guardar de forma segura los datos de tu tarjeta durante el proceso de pago.',
+		},
 	},
 };

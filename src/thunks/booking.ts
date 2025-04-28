@@ -56,6 +56,11 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+export interface TExternalPaymentSourceInfo {
+	bic: string;
+	tokenizedCvv?: string;
+}
+
 export interface TBookingRequest {
 	id: number;
 	booking: any;
@@ -64,12 +69,13 @@ export interface TBookingRequest {
 	paymentGatewayType: TPaymentGatewayType;
 	paymentCard: TPaymentCard;
 	paymentMethod: TPaymentMethod;
-	externalPaymentSourceInfo: { bic: string } | null;
+	externalPaymentSourceInfo: TExternalPaymentSourceInfo | null;
 	subscriptions: { whatsApp: boolean };
 	product: any;
 	securityParam: {
 		recaptchaToken: string;
 	} | null;
+	savedCardId?: string;
 }
 
 interface IPaymentToken {
@@ -266,9 +272,15 @@ const createBooking =
 			externalPaymentSourceInfo,
 			subscriptions,
 			securityParam,
+			savedCardId,
 		} = bookingRequest;
-		const { cardHolderName, cardLast4, cardFirst6, encryptedCardDetails } =
-			paymentCard;
+		const {
+			cardHolderName,
+			cardLast4,
+			cardFirst6,
+			encryptedCardDetails,
+			saveCardCheckboxState,
+		} = paymentCard;
 
 		if (paymentToken) {
 			sendVariableToDataLayer({
@@ -285,6 +297,9 @@ const createBooking =
 			}),
 			...(paymentToken && { token: paymentToken.token }),
 			...(paymentToken && { country: paymentToken.issuer_country }),
+			...(paymentCard.saveCardCheckboxState && {
+				saveCard: saveCardCheckboxState,
+			}),
 		};
 		const {
 			affiliateMetadata,
@@ -308,6 +323,7 @@ const createBooking =
 			externalPaymentSourceInfo,
 			subscriptions,
 			securityParam,
+			...(savedCardId && { savedCardId }),
 		});
 
 		const reqHeaders = {
@@ -350,11 +366,18 @@ const createBooking =
 const sendBookingRequest =
 	(bookingRequest: TBookingRequest) =>
 	(dispatch: any, getState: () => any) => {
-		const { booking, paymentMethod } = bookingRequest;
+		const { booking, paymentMethod, savedCardId } = bookingRequest;
 		const breakup = getState().breakupStore.breakupResponse;
 		const finalPrice = getPricePayable(breakup);
 
-		if (paymentMethod !== PAYMENT_METHOD.CARD || finalPrice === 0) {
+		const isUsingSavedCard =
+			!!savedCardId && paymentMethod === PAYMENT_METHOD.CARD;
+
+		if (
+			paymentMethod !== PAYMENT_METHOD.CARD ||
+			finalPrice === 0 ||
+			isUsingSavedCard
+		) {
 			return dispatch(createBooking({ bookingRequest }));
 		}
 

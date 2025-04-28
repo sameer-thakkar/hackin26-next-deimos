@@ -1,6 +1,8 @@
 import type { ReactNode } from 'react';
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { ReactElement } from 'react-markdown/lib/react-markdown';
+import { useSelector } from 'react-redux';
+import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -14,12 +16,18 @@ import ApplePay from '@headout/onix/web/ui/payment/ApplePay';
 import GPay from '@headout/onix/web/ui/payment/GPay';
 import IDeal from '@headout/onix/web/ui/payment/IDeal';
 import CreditCard from '@headout/onix/web/ui/stroke/CreditCard';
+import { css } from '@headout/pixie/css';
 
 import { FloatingDropdown } from 'Containers/common/fields/floatingDropdown';
 
 import Conditional from 'Components/common/conditional';
+import { useIsSaveCardEnabled } from 'Components/common/paymentFields/saveCardCheckbox/hook/useIsSaveCardSupported';
+import {
+	HorizontalLine,
+	SavedCardSelection as DesktopSavedCardSelection,
+} from 'Components/common/paymentMethods/savedCardSelection';
 import SelectionDropdown from 'Components/common/selectionDropdown';
-import MobileMultiPaymentMethodSelection from 'Components/mobile/multiPaymentMethodSelection';
+import MobileMultiPaymentMethodSelection from 'Components/mobile/paymentMethods/multiPaymentMethodSelection';
 
 import { FPXSvg } from 'Assets/svg/payment/FPX';
 import { PayPalSvg } from 'Assets/svg/payment/PayPalSvg';
@@ -37,8 +45,12 @@ import {
 	getPaymentMethodInfo,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
+import { getUser } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { formatErrorMessage } from 'Utils/validationUtils';
+import {
+	formatErrorMessage,
+	validateRequiredCvvForSavedCard,
+} from 'Utils/validationUtils';
 
 import {
 	ANALYTICS_EVENTS,
@@ -49,6 +61,7 @@ import {
 import type { TPaymentMethod } from 'Constants/constants';
 import {
 	DROPDOWN_TYPES,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
@@ -61,18 +74,26 @@ import {
 	AffirmDisabledMessage,
 	affirmStatus,
 	trackAffirmPaymentStatusEventProps,
-} from './affirmPromotionalMessages';
-import { RadioButton } from './radioButton';
+} from '../affirmPromotionalMessages';
+import { RadioButton } from '../radioButton';
 
 const StyledPaymentMethodCard = styled.div<{
-	isLastCard?: boolean;
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
+	$isReserveNowPayLaterSelected?: boolean;
 }>`
 	cursor: pointer;
-	text-align: left;
+	padding: 1.25rem 1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
+	
+	${({ $hasOnlySinglePaymentMethod, $isReserveNowPayLaterSelected }) =>
+		($hasOnlySinglePaymentMethod || $isReserveNowPayLaterSelected) &&
+		'padding:0; '};
+
 	svg {
 		align-self: center;
 		display: inline;
@@ -82,10 +103,9 @@ const StyledPaymentMethodCard = styled.div<{
 		width: auto;
 		display: flex;
 		flex-direction: row;
-		padding-top: 2rem;
 
 		.radio-button {
-			margin-right: 1.25rem;
+			margin-right: 1rem;
 			margin-top: 2px;
 			svg {
 				height: 24px;
@@ -97,13 +117,6 @@ const StyledPaymentMethodCard = styled.div<{
 			display: flex;
 			flex-direction: column;
 			gap: 8px;
-			${({ isLastCard, isSelected }) =>
-				isLastCard || isSelected
-					? ''
-					: `
-                    padding-bottom: 32px;
-                    border-bottom: 1px solid ${colors.GREY_DS.G6};
-				`};
 
 			.display-name {
 				display: flex !important;
@@ -117,17 +130,9 @@ const StyledPaymentMethodCard = styled.div<{
 	.custom-fields {
 		${({ $hasOnlySinglePaymentMethod }) =>
 			$hasOnlySinglePaymentMethod ? '' : 'margin-left: 2.5rem;'};
-		${({ isLastCard }) =>
-			isLastCard
-				? ''
-				: `
-                    padding-bottom: 1.875rem;
-                    border-bottom: 1px solid ${colors.GREY_DS.G6};
-				`};
 
 		.custom-field-wrapper {
 			width: 50%;
-			margin-top: 2.5rem;
 		}
 	}
 
@@ -144,13 +149,6 @@ const StyledPaymentMethodCard = styled.div<{
 				display: flex;
 				flex-direction: column;
 				gap: 8px;
-				${({ isLastCard, isSelected }) =>
-					isLastCard || isSelected
-						? ''
-						: `
-                    padding-bottom: 1.5rem;
-                    border-bottom: 1px solid ${colors.GREY_DS.G6};
-				`};
 
 				.display-name {
 					svg {
@@ -162,16 +160,9 @@ const StyledPaymentMethodCard = styled.div<{
 		.custom-fields {
 			${({ $hasOnlySinglePaymentMethod }) =>
 				$hasOnlySinglePaymentMethod ? '' : 'margin-left: 2.5rem;'};
-			${({ isLastCard }) =>
-				isLastCard
-					? ''
-					: `
-                    padding-bottom: 1.5rem;
-                    border-bottom: 1px solid ${colors.GREY_DS.G6};
-				`};
+			.custom-field-wrapper {
 			.custom-field-wrapper {
 				width: 100%;
-				margin-top: 1.5rem;
 			}
 			.card-fields {
 				margin-top: -0.5rem;
@@ -180,38 +171,56 @@ const StyledPaymentMethodCard = styled.div<{
 	}
 `;
 
-const StyledPaymentMethodsCardsWrapper = styled.div`
-	display: flex;
-	flex-direction: column;
-	margin-top: 0.2344rem;
-
-	@media (max-width: 768px) {
-		margin-top: 0.1875rem;
-	}
-`;
-
 const StyledPaymentMethodsWrapper = styled.div`
 	margin-top: 6.25rem;
-
-	.number-of-methods {
-		margin-top: 0.3125rem;
-		font-weight: 300;
-		line-height: 1.25rem;
-	}
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
 
 	@media (max-width: 768px) {
 		margin-top: 2rem;
-
-		.number-of-methods {
-			margin-top: 0.25rem;
-		}
 	}
 `;
+
+const otherPaymentMethodStyles = {
+	container: css({
+		display: 'flex',
+		flexDirection: 'column',
+		gap: 'space.12',
+	}),
+	titleText: css({
+		textStyle: 'Semantics/UI Label/Regular',
+		fontSize: 'font.size.14',
+		fontWeight: 'font.weight.300',
+		lineHeight: 'lh.16',
+		letterSpacing: 'ls.0',
+	}),
+	paymentMethodsContainerBase: css({
+		display: 'flex',
+		flexDirection: 'column',
+	}),
+	paymentMethodsContainerWithBorder: css({
+		display: 'flex',
+		flexDirection: 'column',
+		borderWidth: '1px',
+		borderColor: 'semantic.surface.light.grey.3',
+		borderRadius: 'radius.12',
+	}),
+};
+
+export type TOnSelectPaymentMethodProps = {
+	paymentMethod: TPaymentMethod;
+	triggeredBy?: typeof TRIGGERED_BY.USER;
+	savedCardId?: string;
+	tokenizedCvv?: string;
+	isCvvRequired?: boolean;
+	cardScheme?: string;
+};
 
 type Props = {
 	selectedPaymentMethod?: TPaymentMethod;
 	supportedPaymentMethods?: any[];
-	onChange: (...args: any[]) => any;
+	onChange: (args: TOnSelectPaymentMethodProps) => void;
 	setFieldValue?: (...args: any[]) => any;
 	customFieldValues?: any;
 	forceValidate?: boolean;
@@ -224,6 +233,9 @@ type Props = {
 		isMobile?: boolean;
 	}) => ReactNode;
 	checkoutAmount?: number;
+	savedCards?: TSavedCard[];
+	selectedSavedCardId?: string;
+	userInputCvv?: string;
 	isReserveNowPayLaterSelected?: boolean;
 };
 
@@ -275,15 +287,22 @@ const MultiPaymentMethodSelection = ({
 	trackPaymentDetailsAdded,
 	renderCardDetails,
 	isMobile,
-	renderAffirmPromotionalMessage: renderAffirmPromotionalMessage,
+	renderAffirmPromotionalMessage,
 	checkoutAmount,
 	isReserveNowPayLaterSelected,
+	savedCards,
+	selectedSavedCardId,
+	userInputCvv,
 }: Props) => {
+	const [cardKey, setCardKey] = useState<number>(Date.now());
+	const user = useSelector((state: any) => getUser(state));
+
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
 	const paymentMethodInfo = getPaymentMethodInfo({
 		supportedPaymentMethods,
 		paymentMethod: selectedPaymentMethod ?? null,
 	});
+	const isSaveCardEnabled = useIsSaveCardEnabled();
 
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const firstPaymentMethod = availablePaymentMethods?.[0].value;
@@ -314,24 +333,38 @@ const MultiPaymentMethodSelection = ({
 	}, [isAffirmPaymentMethodAvailable, isAmountLessThenMinEligibilityAmount]);
 
 	useEffect(() => {
-		if (
+		if (savedCards && savedCards.length > 0 && !selectedPaymentMethod) {
+			onChange({
+				paymentMethod: PAYMENT_METHOD.CARD,
+				savedCardId: savedCards[0].id,
+				cardScheme: savedCards[0].cardScheme,
+				isCvvRequired: savedCards[0].isCvvRequired,
+				triggeredBy: TRIGGERED_BY.AUTOMATIC,
+			});
+
+			if (!savedCards[0]?.isCvvRequired)
+				trackPaymentDetailsAdded({
+					paymentMethod: 'SAVED_CARD',
+					triggeredBy: TRIGGERED_BY.AUTOMATIC,
+				});
+		} else if (
 			(hasOnlySinglePaymentMethod && !selectedPaymentMethod) ||
 			(isReserveNowPayLaterSelected &&
 				selectedPaymentMethod !== PAYMENT_METHOD.CARD)
 		) {
-			onChange(
-				isReserveNowPayLaterSelected
+			onChange({
+				paymentMethod: isReserveNowPayLaterSelected
 					? PAYMENT_METHOD.CARD
 					: firstPaymentMethod,
-				TRIGGERED_BY.AUTOMATIC,
-			);
+				triggeredBy: TRIGGERED_BY.AUTOMATIC,
+			});
 		}
 	}, [
 		firstPaymentMethod,
 		hasOnlySinglePaymentMethod,
-		onChange,
 		selectedPaymentMethod,
 		isReserveNowPayLaterSelected,
+		savedCards,
 	]);
 
 	useEffect(() => {
@@ -471,13 +504,29 @@ const MultiPaymentMethodSelection = ({
 	const onPaymentMethodSelected = (
 		e: React.MouseEvent<HTMLDivElement, MouseEvent>,
 		index: number,
-		paymentMethod: any,
+		paymentMethod: TPaymentMethod,
 		disableClick?: boolean,
 	) => {
 		if (disableClick) return; // Disable click
 
-		if (selectedPaymentMethod !== paymentMethod) {
-			onChange(paymentMethod);
+		const isSwitchingBetweenCardOptions =
+			selectedSavedCardId &&
+			selectedPaymentMethod === PAYMENT_METHOD.CARD &&
+			paymentMethod === PAYMENT_METHOD.CARD;
+
+		// Allow selection when:
+		// 1. Switching to a different payment method OR
+		// 2. Switching between saved card and regular card payment
+		if (
+			selectedPaymentMethod !== paymentMethod ||
+			isSwitchingBetweenCardOptions
+		) {
+			onChange({
+				paymentMethod,
+				savedCardId: undefined,
+				tokenizedCvv: undefined,
+				isCvvRequired: false,
+			});
 
 			// Handle collapsing of card fields when user selects a different payment method
 			const isPaymentMethodAfterCard =
@@ -503,6 +552,40 @@ const MultiPaymentMethodSelection = ({
 		}
 	};
 
+	const onEnterCvv = ({
+		cvv,
+		isCvvRequired,
+		cardScheme,
+	}: {
+		cvv: string;
+		isCvvRequired: boolean;
+		cardScheme: string;
+	}) => {
+		onChange({
+			paymentMethod: PAYMENT_METHOD.CARD,
+			savedCardId: selectedSavedCardId,
+			tokenizedCvv: cvv,
+			isCvvRequired,
+			cardScheme,
+		});
+
+		const { isValid } = validateRequiredCvvForSavedCard(cvv, cardScheme);
+
+		if (isValid) {
+			trackPaymentFieldAdded({
+				fieldName: 'CVV',
+				paymentType: 'SAVED_CARD',
+				paymentGateway: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+				paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			});
+
+			trackPaymentDetailsAdded({
+				paymentMethod: 'SAVED_CARD',
+				triggeredBy: TRIGGERED_BY.USER,
+			});
+		}
+	};
+
 	const modifiedPaymentMethods = modifyPaymentMethodsParams({
 		availablePaymentMethods,
 		supportedPaymentMethods,
@@ -518,6 +601,44 @@ const MultiPaymentMethodSelection = ({
 	const { parameters } = metadata ?? {};
 	const { minimumEligibleAmountUSD } = JSON.parse(parameters ?? '{}');
 
+	const onSelectSavedCard = (args: TOnSelectPaymentMethodProps) => {
+		// Force unmount/remount by changing the key
+		if (
+			selectedPaymentMethod === PAYMENT_METHOD.CARD &&
+			!selectedSavedCardId
+		)
+			setCardKey(Date.now());
+
+		// Call onChange after a minimal delay to ensure the component unmounts first
+		setTimeout(() => {
+			onChange(args);
+		}, 0);
+
+		if (!args?.isCvvRequired)
+			trackPaymentDetailsAdded({
+				paymentMethod: 'SAVED_CARD',
+				triggeredBy: TRIGGERED_BY.USER,
+			});
+	};
+
+	const showLabelForOtherPaymentMethod =
+		isSaveCardEnabled &&
+		!!savedCards?.length &&
+		supportedPaymentMethods?.some(
+			method =>
+				method?.paymentMethod === PAYMENT_METHOD.CARD &&
+				method?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT,
+		) &&
+		!!user;
+
+	const labelToShowForOtherPaymentMethod =
+		hasOnlySinglePaymentMethod &&
+		availablePaymentMethods?.some(
+			(method: any) => method?.value === PAYMENT_METHOD.CARD,
+		)
+			? strings.CHECKOUT_PAGE.OR_USE_ANOTHER_CARD
+			: strings.CHECKOUT_PAGE.OTHER_PAYMENT_OPTIONS;
+
 	if (isMobile) {
 		return (
 			<MobileMultiPaymentMethodSelection
@@ -530,6 +651,17 @@ const MultiPaymentMethodSelection = ({
 				minimumEligibleAmountUSD={minimumEligibleAmountUSD}
 				isMobile={isMobile}
 				isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+				savedCards={savedCards}
+				setCardForPayment={onChange}
+				selectedSavedCardId={selectedSavedCardId}
+				userInputCvv={userInputCvv}
+				onEnterCvv={onEnterCvv}
+				showLabelForOtherPaymentMethod={
+					!!showLabelForOtherPaymentMethod
+				}
+				labelToShowForOtherPaymentMethod={
+					labelToShowForOtherPaymentMethod
+				}
 			/>
 		);
 	}
@@ -547,167 +679,230 @@ const MultiPaymentMethodSelection = ({
 					: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 			</Text>
 
-			<Conditional
-				if={
-					!(
-						hasOnlySinglePaymentMethod ||
-						isReserveNowPayLaterSelected
-					)
-				}
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'column',
+					gap: '2rem',
+				})}
 			>
-				<Text
-					color={colors.GREY_DS.G2}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-					className='block number-of-methods'
-				>
-					{strings.formatString(
-						strings.NUMBER_OF_PAYMENT_METHODS,
-						availablePaymentMethods?.length ?? 0,
-					)}
-				</Text>
-			</Conditional>
-			<Conditional if={isReserveNowPayLaterSelected}>
-				<Text
-					color={colors.GREY_DS.G2}
-					typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-					className='block number-of-methods'
-				>
-					{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
-				</Text>
-			</Conditional>
+				<DesktopSavedCardSelection
+					savedCards={savedCards ?? []}
+					setCardForPayment={onSelectSavedCard}
+					selectedSavedCardId={selectedSavedCardId}
+					userInputCvv={userInputCvv ?? ''}
+					onEnterCvv={onEnterCvv}
+				/>
+				<div className={otherPaymentMethodStyles.container}>
+					<Conditional if={isReserveNowPayLaterSelected}>
+						<Text
+							color={colors.GREY_DS.G2}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+							className='block number-of-methods'
+						>
+							{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
+						</Text>
+					</Conditional>
+					<Conditional if={showLabelForOtherPaymentMethod}>
+						<Text
+							align='left'
+							css={otherPaymentMethodStyles.titleText}
+						>
+							{labelToShowForOtherPaymentMethod}
+						</Text>
+					</Conditional>
+					<div
+						className={
+							hasOnlySinglePaymentMethod &&
+							firstPaymentMethod === PAYMENT_METHOD.CARD
+								? otherPaymentMethodStyles.paymentMethodsContainerBase
+								: otherPaymentMethodStyles.paymentMethodsContainerWithBorder
+						}
+					>
+						{modifiedPaymentMethods?.map(
+							(
+								{
+									Icon,
+									value: paymentMethod,
+									subtext,
+									decreaseOpacity,
+									disabledRadioButton,
+								}: TAvailablePaymentMethod,
+								index: number,
+							) => {
+								const isSavedCardSelected =
+									paymentMethod === PAYMENT_METHOD.CARD &&
+									!!selectedSavedCardId;
 
-			<StyledPaymentMethodsCardsWrapper>
-				{modifiedPaymentMethods?.map(
-					(
-						{
-							Icon,
-							value: paymentMethod,
-							subtext,
-							decreaseOpacity,
-							disabledRadioButton,
-						}: TAvailablePaymentMethod,
-						index: number,
-					) => {
-						const isSelected =
-							paymentMethod === selectedPaymentMethod;
-						return (
-							<StyledPaymentMethodCard
-								key={paymentMethod + index}
-								isLastCard={
-									availablePaymentMethods?.length ===
-										index + 1 ||
-									isReserveNowPayLaterSelected
-								}
-								$hasOnlySinglePaymentMethod={
-									hasOnlySinglePaymentMethod ||
-									isReserveNowPayLaterSelected
-								}
-								isSelected={isSelected}
-								onClick={(
-									e: React.MouseEvent<
-										HTMLDivElement,
-										MouseEvent
-									>,
-								) =>
-									onPaymentMethodSelected(
-										e,
-										index,
-										paymentMethod,
-										decreaseOpacity && disabledRadioButton,
-									)
-								}
-								tabIndex={0}
-								onKeyDown={e =>
-									onEnterKeyPress(
-										e,
-										onPaymentMethodSelected,
-										index,
-										paymentMethod,
-										decreaseOpacity && disabledRadioButton,
-									)
-								}
-								$decreaseOpacity={decreaseOpacity}
-							>
-								<Conditional
-									if={
-										!(
-											hasOnlySinglePaymentMethod ||
-											isReserveNowPayLaterSelected
-										)
-									}
-								>
-									<div
-										className='card-content radio-button'
-										role='radio'
-										aria-checked={isSelected}
-										id={`radio-button-${paymentMethod}`}
-									>
-										<div className='radio-button'>
-											<RadioButton
-												paymentMethod={paymentMethod}
-												disabled={disabledRadioButton}
-												isSelected={isSelected}
-											/>
-										</div>
-										<div className='text-content'>
-											<Text
-												as='label'
-												for={`radio-button-${paymentMethod}`}
-												color={colors.GREY_DS.G2}
-												typeSetLabel={
-													TYPE_LABELS.HEADING_SMALL
-												}
-												className='block display-name'
-											>
-												{getPaymentMethodDisplayName(
-													supportedPaymentMethods,
+								const isSelected =
+									(paymentMethod === selectedPaymentMethod &&
+										!isSavedCardSelected) ||
+									hasOnlySinglePaymentMethod; // Don't show card payment method as selected when a saved card is being used;
+
+								const showDivider =
+									index !==
+									availablePaymentMethods?.length - 1;
+
+								return (
+									<>
+										<StyledPaymentMethodCard
+											key={paymentMethod + index}
+											$hasOnlySinglePaymentMethod={
+												hasOnlySinglePaymentMethod ||
+												isReserveNowPayLaterSelected
+											}
+											isSelected={isSelected}
+											onClick={(
+												e: React.MouseEvent<
+													HTMLDivElement,
+													MouseEvent
+												>,
+											) =>
+												onPaymentMethodSelected(
+													e,
+													index,
 													paymentMethod,
-												)}
-												{Icon}
-											</Text>
-											<Conditional if={subtext}>
-												<Text
-													color={colors.GREY_DS.G2}
-													typeSetLabel={
-														TYPE_LABELS.UI_LABEL_REGULAR
-													}
-													className='block'
+													decreaseOpacity &&
+														disabledRadioButton,
+												)
+											}
+											tabIndex={0}
+											onKeyDown={e =>
+												onEnterKeyPress(
+													e,
+													onPaymentMethodSelected,
+													index,
+													paymentMethod,
+													decreaseOpacity &&
+														disabledRadioButton,
+												)
+											}
+											$decreaseOpacity={decreaseOpacity}
+										>
+											<Conditional
+												if={
+													!(
+														hasOnlySinglePaymentMethod ||
+														isReserveNowPayLaterSelected
+													)
+												}
+											>
+												<div
+													className='card-content radio-button'
+													role='radio'
+													aria-checked={isSelected}
+													id={`radio-button-${paymentMethod}`}
 												>
-													{typeof subtext ===
-													'function'
-														? subtext({
-																isMobile,
-																amount: minimumEligibleAmountUSD,
-														  })
-														: subtext}
-												</Text>
+													<div className='radio-button'>
+														<RadioButton
+															paymentMethod={
+																paymentMethod
+															}
+															disabled={
+																disabledRadioButton
+															}
+															isSelected={
+																isSelected
+															}
+														/>
+													</div>
+													<div className='text-content'>
+														<Text
+															as='label'
+															for={`radio-button-${paymentMethod}`}
+															color={
+																colors.GREY_DS
+																	.G2
+															}
+															typeSetLabel={
+																TYPE_LABELS.HEADING_SMALL
+															}
+															className='block display-name'
+														>
+															{getPaymentMethodDisplayName(
+																supportedPaymentMethods,
+																paymentMethod,
+															)}
+															{Icon}
+														</Text>
+														<Conditional
+															if={subtext}
+														>
+															<Text
+																color={
+																	colors
+																		.GREY_DS
+																		.G2
+																}
+																typeSetLabel={
+																	TYPE_LABELS.UI_LABEL_REGULAR
+																}
+																className='block'
+															>
+																{typeof subtext ===
+																'function'
+																	? subtext({
+																			isMobile,
+																			amount: minimumEligibleAmountUSD,
+																	  })
+																	: subtext}
+															</Text>
+														</Conditional>
+													</div>
+												</div>
 											</Conditional>
-										</div>
-									</div>
-								</Conditional>
-								<Conditional if={isSelected}>
-									<div className='custom-fields'>
+											<Conditional if={isSelected}>
+												<Conditional
+													if={
+														selectedPaymentMethod ===
+															PAYMENT_METHOD.CARD ||
+														customFieldsSection ||
+														hasOnlySinglePaymentMethod
+													}
+												>
+													<div className='custom-fields'>
+														<Conditional
+															if={
+																selectedPaymentMethod ===
+																	PAYMENT_METHOD.CARD ||
+																hasOnlySinglePaymentMethod
+															}
+														>
+															<div
+																className='card-fields'
+																key={`card-details-${cardKey}`}
+															>
+																{renderCardDetails?.()}
+															</div>
+														</Conditional>
+														<Conditional
+															if={
+																customFieldsSection
+															}
+														>
+															{
+																customFieldsSection
+															}
+														</Conditional>
+													</div>
+												</Conditional>
+											</Conditional>
+										</StyledPaymentMethodCard>
 										<Conditional
 											if={
-												selectedPaymentMethod ===
-												PAYMENT_METHOD.CARD
+												showDivider ||
+												isReserveNowPayLaterSelected
 											}
 										>
-											<div className='card-fields'>
-												{/* @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message */}
-												{renderCardDetails()}
-											</div>
+											<HorizontalLine />
 										</Conditional>
-										<Conditional if={customFieldsSection}>
-											{customFieldsSection}
-										</Conditional>
-									</div>
-								</Conditional>
-							</StyledPaymentMethodCard>
-						);
-					},
-				)}
-			</StyledPaymentMethodsCardsWrapper>
+									</>
+								);
+							},
+						)}
+					</div>
+				</div>
+			</div>
 		</StyledPaymentMethodsWrapper>
 	);
 };
@@ -716,7 +911,7 @@ export default MultiPaymentMethodSelection;
 
 export type TAvailablePaymentMethod = {
 	Icon: TPaymentMethodIcon;
-	value: string;
+	value: TPaymentMethod;
 	subtext?:
 		| string
 		| ReactElement
@@ -736,7 +931,7 @@ const modifyPaymentMethodsParams = ({
 	renderAffirmPromotionalMessage: ({
 		isMobile,
 	}: {
-		isMobile?: boolean | undefined;
+		isMobile?: boolean;
 	}) => ReactNode;
 }) => {
 	const {

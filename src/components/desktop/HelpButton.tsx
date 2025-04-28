@@ -8,10 +8,7 @@ import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
 import { isWhitelabel } from 'Utils/hostUtils';
-import {
-	getCurrentLanguageCode,
-	getHost,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString, isHomePageUrl } from 'Utils/urlUtils';
 
 import { strings } from 'Constants/strings';

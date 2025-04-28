@@ -7,6 +7,7 @@ import { QueryClientProvider } from '@tanstack/react-query';
 import { render as rtlRender } from '@testing-library/react';
 // We need up upgrade the @testing-library/react to get hooks functionality in the same package but the support is only for React > 17
 import { renderHook as rtlRenderHook } from '@testing-library/react-hooks';
+import type { Store } from 'redux';
 
 import { queryClient } from 'Utils/queryClient';
 
@@ -78,3 +79,11 @@ export function renderHookWithEnv<S>(
 		}),
 	};
 }
+
+export const createMockStore = (initialState = {}): Store => ({
+	getState: () => initialState,
+	dispatch: jest.fn(),
+	subscribe: jest.fn(),
+	replaceReducer: jest.fn(),
+	[Symbol.observable]: jest.fn(),
+});

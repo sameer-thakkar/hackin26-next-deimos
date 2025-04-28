@@ -211,6 +211,7 @@ class CustomHeader extends React.Component<Props, State> {
 										? colors.WHITE
 										: colors.GREY_DS.G2
 								}
+								aria-label='arrow-left'
 							/>
 						)}
 					</CloseButtonWrapper>

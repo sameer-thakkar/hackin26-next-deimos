@@ -1,3 +1,5 @@
+import type { TSavedCard } from 'src/types/pricing';
+
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 
 import {
@@ -19,6 +21,7 @@ import {
 	getProductTags,
 	getReservationKeyFetchingStatus,
 	getSandboxID,
+	getSavedCards,
 	getSelectedSeatsValidationDetails,
 	getSupportedPaymentMethods,
 	getUser,
@@ -323,6 +326,8 @@ export type TSupportedPaymentMethods = {
 	metadata?: {
 		parameters?: string;
 		scriptUrl?: string;
+		saveCardEnabled?: boolean;
+		saveCardSupportedNetworks?: string[];
 	} | null;
 	paymentGateway: string;
 	paymentGatewayType: TPaymentGatewayType;
@@ -372,6 +377,7 @@ export type mappedStateTypes = {
 	breakup?: any;
 	isFetchingBreakup?: boolean;
 	supportedPaymentMethods?: TSupportedPaymentMethods;
+	savedCards?: TSavedCard[];
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
 };
@@ -407,6 +413,7 @@ export const mapStateToProps = (
 		]?.productIdList || [];
 	const paymentCard = state?.paymentCard;
 	const supportedPaymentMethods = getSupportedPaymentMethods(state);
+	const savedCards = getSavedCards(state);
 	const paymentGatewayCredentials = getPaymentGatewayCredentials(state);
 	const customPaymentFieldValues = getCustomPaymentFieldValues(state);
 	const seatSVG = state?.seatSVGs?.[String(id)]?.svg;
@@ -440,6 +447,7 @@ export const mapStateToProps = (
 		location,
 		params,
 		supportedPaymentMethods,
+		savedCards,
 		paymentGatewayCredentials,
 		customPaymentFieldValues,
 		currentCity,

@@ -1,3 +1,5 @@
+import type { TSavedCard } from 'src/types/pricing';
+
 import { userFields } from 'Constants/mocks/userFields';
 
 export const getCurrencies = (currentCurrencyCode: string = 'INR') => ({
@@ -58012,6 +58014,10 @@ export const supportedPaymentMethods = [
 		paymentGateway: 'CHECKOUT_EU',
 		displayName: 'Credit or debit card',
 		customFields: [],
+		metadata: {
+			saveCardEnabled: true,
+			saveCardSupportedNetworks: ['mastercard', 'visa'],
+		},
 	},
 	{
 		paymentMethod: 'IDEAL_CHECKOUT',
@@ -86815,3 +86821,33 @@ export const initialStateForSelect = {
 	},
 	currencies: getCurrencies(),
 };
+
+export const mockSavedCardsResponse = {
+	paymentMethod: 'CARD',
+	savedCards: [
+		{
+			id: '01H8X840Y1N72W8A1234567890',
+			displayName: 'DSB Credit Card',
+			cardScheme: 'VISA',
+			cardType: 'CREDIT',
+			lastFourDigits: 4242,
+			expiryMonth: 2,
+			expiryYear: 2028,
+			isCvvRequired: true,
+			paymentGatewayType: 'CHECKOUT',
+		},
+		{
+			id: '01H8X840Y1N72W8A1234567232',
+			displayName: 'HDFC Credit Card',
+			cardScheme: 'MASTERCARD',
+			cardType: 'CREDIT',
+			lastFourDigits: 4242,
+			expiryMonth: 2,
+			expiryYear: 2029,
+			isCvvRequired: false,
+			paymentGatewayType: 'CHECKOUT',
+		},
+	],
+};
+
+export const mockSavedCards = mockSavedCardsResponse.savedCards as TSavedCard[];

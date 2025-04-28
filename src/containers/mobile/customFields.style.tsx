@@ -33,7 +33,7 @@ export const FormFieldsLayout = styled(ColumnLayout)`
 `;
 
 export const UserFieldsLayout = styled(ColumnLayout)`
-	gap: 16px;
+	gap: 12px;
 `;
 
 export const HeadingRegular = styled.h3`

@@ -63,7 +63,10 @@ import {
 } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import {
+	validateCardDetailsInBookingData,
+	validateRequiredCvvForSavedCard,
+} from 'Utils/validationUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -182,6 +185,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		isReserveNowPayLaterSelected: false,
 		isReserveNowPayLaterDisabled: false,
 		isReserveNowPayLaterFailureModalOpen: false,
+		savedCardDetails: {
+			savedCardId: undefined,
+			tokenizedCvv: '',
+			isCvvRequired: false,
+			cardScheme: '',
+		},
+		hasSentCheckoutStartedForSavedCards: false,
 	};
 
 	bookingContainerRef: Ref<HTMLDivElement> = createRef();
@@ -252,6 +262,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			product,
 			location,
 			breakup,
+			savedCards,
+			user,
 		} = this.props as any;
 
 		const {
@@ -260,6 +272,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			windowHeight,
 			checkoutStarted,
 			paymentMethod,
+			savedCardDetails,
 		} = this.state;
 		const { paymentMethod: prevPaymentMethod } = prevState;
 		const {
@@ -280,13 +293,23 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				paymentMethod: PAYMENT_METHOD.CARD,
 			});
 		}
+
+		const isSavedCardPresent =
+			savedCards?.length &&
+			!!supportedPaymentMethods?.some(
+				(method: any) =>
+					method.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.metadata?.saveCardEnabled,
+			) &&
+			!!user;
 		if (
 			supportedPaymentMethods &&
 			prevSupportedPaymentMethods?.length !==
 				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
 				supportedPaymentMethods[0]?.paymentMethod,
-			)
+			) &&
+			!isSavedCardPresent
 		) {
 			this.setState({
 				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
@@ -306,6 +329,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
+			savedCardDetails,
 		});
 
 		this.handlePostRedirectionLoadingState(window?.location || location);
@@ -336,6 +360,17 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				});
 			}
 		}
+
+		if (
+			savedCards !== prevProps.savedCards &&
+			isSavedCardPresent &&
+			!this.state.hasSentCheckoutStartedForSavedCards
+		) {
+			this.setState({ hasSentCheckoutStartedForSavedCards: true }, () => {
+				this.sendCheckoutStartedEvent();
+			});
+		}
+
 		if (isBookingDetailsError === bookingDataValidity.isValid) {
 			this.setState({
 				isBookingDetailsError: !bookingDataValidity.isValid,
@@ -385,9 +420,25 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 		let didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
-		if (paymentMethod === PAYMENT_METHOD.CARD) {
+
+		// Skip card validation if using a saved card since those details are already validated
+		if (
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			!savedCardDetails.savedCardId
+		) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
+		} else if (
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			savedCardDetails.savedCardId &&
+			savedCardDetails.isCvvRequired
+		) {
+			// For saved cards that require CVV, validate the tokenized CVV value
+			const cvvValidity = validateRequiredCvvForSavedCard(
+				savedCardDetails.tokenizedCvv,
+				savedCardDetails.cardScheme,
+			);
+			paymentDetailsValidity = cvvValidity.isValid;
 		} else if (paymentMethod) {
 			const customFields = supportedPaymentMethods?.find(
 				({ paymentMethod: method }: any) => method === paymentMethod,
@@ -510,7 +561,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			breakup,
 		} = this.props;
-		const { paymentMethod } = this.state;
+		const { paymentMethod, savedCardDetails } = this.state;
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
 			this.getProcessedData();
@@ -525,6 +576,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: (this as any).isCombo,
 			tour,
+			savedCardDetails,
 		});
 
 		return bookingDataValidity;

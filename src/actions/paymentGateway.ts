@@ -1,3 +1,5 @@
+import type { TSavedCardsResponse } from 'src/types/pricing';
+
 import { ActionTypes } from 'Actions/actions';
 
 import type { TPaymentMethod } from 'Constants/constants';
@@ -27,5 +29,17 @@ export const setCustomPaymentFieldValue = (
 		paymentMethod,
 		customFieldId,
 		value,
+	},
+});
+
+/**
+ * Action to set saved cards
+ * @param savedCards - The saved cards to set of type TSavedCardsResponse
+ * @returns The action object
+ */
+export const setSavedCards = (savedCards: TSavedCardsResponse | null) => ({
+	type: ActionTypes.SET_SAVED_CARDS,
+	payload: {
+		savedCards,
 	},
 });

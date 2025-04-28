@@ -555,6 +555,7 @@ export const TR = {
 	CARD_HOLDER_NAME_ERROR: 'Kart üzerinde yazan ismi ekleyin',
 	CPUD_ENTER_VALID_CARD: 'Geçerli bir kart numarası girin',
 	CPUD_MIN_CVV_ERROR: 'En az 3 karakter gereklidir',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'En az 4 karakter gereklidir',
 	CPUD_EXPIRED_CARD_ERROR: 'Geçersiz son kullanma tarihi',
 	CPUD_ERROR_VALUE: 'Lütfen tüm alanların doğru doldurulduğundan emin olun',
 	ERROR_IS_REQUIRED: 'Bu alan zorunludur',
@@ -890,6 +891,7 @@ export const TR = {
 		SELECT_PAYMENT_OPTION: 'Ödeme yönteminizi seçin',
 		BOOK_WITH: 'Rezervasyon yöntemi ',
 		PAY_WITH_CARD: 'Kart ile ödeme',
+		OTHER_PAYMENT_OPTIONS: 'Diğer ödeme seçenekleri',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Bu koltuk artık temin edilememektedir.',
@@ -1704,6 +1706,7 @@ export const TR = {
 		PAY_WITH_CARD_TYPE: 'Kredi kartı veya banka kartı ile öde',
 		ENTER_PROMO_CODE: 'Promosyon kodunu girin',
 		PROMO_CODE: 'Promosyon kodu',
+		OTHER_PAYMENT_OPTIONS: 'Diğer ödeme seçenekleri',
 	},
 	RECOMMENDED_DURATION: 'Önerilen Süre',
 	ADDRESS: 'Adres',
@@ -2025,4 +2028,43 @@ export const TR = {
 		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
 	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
+
+	SAVED_CARDS: {
+		TITLE: 'Kayıtlı Kartlar',
+		CHECKBOX: {
+			LABEL: 'Sonraki ödemeleriniz için kart bilgilerinizi güvenle kaydedin.',
+			KNOW_MORE: 'Daha fazla bilgi',
+		},
+		INFO: {
+			TEXT: 'Kart bilgilerinizi güvenle kaydedin',
+			SUBTEXT1:
+				'Kart bilgileriniz sektör standardında koruma ile şifrelenir ve güvenli bir şekilde saklanır.',
+			SUBTEXT2:
+				"Kayıtlı kartları dilediğiniz zaman Headout üzerindeki 'Hesap' ayarlarınızdan kolayca kaldırabilirsiniz.",
+			SAFE_AND_TRUSTED: 'Güvenli işlem',
+			FASTER_CHECKOUT: 'Daha hızlı ödeme',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kart güvenlik kodu',
+			CONTENT_LINE_1:
+				'Çoğu kartta: Kartınızın arkasındaki 3 haneli numara',
+			CONTENT_LINE_2:
+				'American Express: Kartınızın önündeki 4 haneli numara',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Kayıtlı kart kaldırıldı',
+			FAILED_TOAST_MESSAGE:
+				'Seçtiğiniz kart kaldıralamadı. Tekrar deneyin',
+			MODAL_TITLE: 'Bu kartı kaldırmak istediğinizden emin misiniz?',
+			MODAL_SUBTITLE:
+				'Bu işlem, kartınızı ({0} ile biten) kayıtlı ödeme yöntemlerinden kaldıracaktır. Sonraki ödemeler için kart bilgilerinizi yeniden girmeniz gerekecektir.',
+			REMOVE: 'Kaldır',
+			CANCEL: 'İptal',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Kayıtlı kartlarınız burada görüntülenecek',
+			SUBTITLE:
+				'Ödeme sırasında kart bilgilerinizi sonraki ödemelerde kullanmak üzere güvenle kaydedebilirsiniz',
+		},
+	},
 };

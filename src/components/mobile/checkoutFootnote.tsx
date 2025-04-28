@@ -41,6 +41,7 @@ const Layout = styled.div<{
 		$hasWhiteBackground ? colors.WHITE : colors.GREY_DS.G8};
 	display: flex;
 	flex-direction: column;
+	margin-top: 1.5rem;
 `;
 
 const CheckBoxContainer = styled.div`

@@ -220,6 +220,10 @@ export const ANALYTICS_PROPERTIES = {
 	SORTING_CRITERA: 'Sort Criteria',
 	QR_CODE_SHOWN: 'QR Code Shown',
 	DOWNLOAD_CTA_SHOWN: 'Download CTA Shown',
+	SAVED_CARD: {
+		IS_SAVED_CARD: 'Is Saved Card',
+		SAVE_CARD_ATTEMPTED: 'Save Card Attempted',
+	},
 };
 
 export const ANALYTICS_EVENTS = {
@@ -454,6 +458,11 @@ export const ANALYTICS_EVENTS = {
 	SORT_BY_POPUP_SHOWN: 'Sort By Popup Shown',
 	DROPS_BANNER_SHOWN: 'Drops Banner Shown',
 	DROPS_BANNER_CTA_CLICKED: 'Drops Banner CTA Clicked',
+	CHECKOUT_PAGE_CTA_CLICKED: 'Checkout Page CTA Clicked',
+	SAVED_CARD: {
+		SAVED_CARD_DELETED: 'Saved Card Deleted',
+		SAVE_CARD_CHECKBOX_CLICKED: 'Save Card Checkbox Clicked',
+	},
 };
 
 export const SELECT_PAGE = {

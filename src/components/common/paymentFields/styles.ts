@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -10,12 +11,18 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const FormWrapper = styled.div`
 	display: flex;
 	flex-direction: column;
-	margin-top: 2rem;
+	gap: 1rem;
 
 	@media (max-width: 768px) {
 		margin-top: 0.5rem;
 	}
 `;
+
+export const FormInputsContainerStyles = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: '1.5rem',
+});
 
 export const FormElementWrapper = styled.div<{
 	$errored?: boolean;
@@ -41,7 +48,6 @@ export const FieldRowWrapper = styled.div<{
 	$errored?: boolean;
 }>`
 	display: flex;
-	margin-top: 2rem;
 	margin-bottom: ${({ $errored }) => ($errored ? '1.25rem' : '0')};
 
 	@media (max-width: 768px) {
@@ -61,8 +67,9 @@ export const FieldRowWrapper = styled.div<{
 export const FieldRowWrapperColumnLayout = styled(FieldRowWrapper)<{
 	$errored?: boolean;
 }>`
+	display: flex;
 	flex-direction: column;
-	gap: ${({ $errored }) => ($errored ? '3.25rem' : '2rem')};
+	gap: ${({ $errored }) => ($errored ? '2.75rem' : '1.5rem')};
 `;
 
 export const FieldWrapper = styled.div<{

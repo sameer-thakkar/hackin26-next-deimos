@@ -643,6 +643,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CARD_HOLDER_NAME_ERROR: 'Add name as printed on the card',
 	CPUD_ENTER_VALID_CARD: 'Enter a valid card number',
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'Invalid expiry date',
 	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
 	ERROR_IS_REQUIRED: 'This field is required',
@@ -1084,6 +1085,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SELECT_PAYMENT_OPTION: 'Select your payment option',
 		BOOK_WITH: 'Book with ',
 		PAY_WITH_CARD: 'Pay with card',
+		OTHER_PAYMENT_OPTIONS: 'Other payment options',
+		OR_USE_ANOTHER_CARD: 'Or use another card',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2084,6 +2087,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 		ENTER_PROMO_CODE: 'Enter promo code',
 		PROMO_CODE: 'Promo code',
+		OTHER_PAYMENT_OPTIONS: 'Other payment options',
 	},
 
 	RECOMMENDED_DURATION: 'Recommended duration',
@@ -3191,4 +3195,49 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		VERIFIED_BOOKING: 'Verified booking',
 	},
 	UNKNOWN_ERROR: 'An unknown error occurred',
+
+	SAVED_CARDS: {
+		TITLE: 'Saved cards',
+		CHECKBOX: {
+			LABEL: 'Securely save your card details for future payments.',
+			KNOW_MORE: 'Know more',
+		},
+		INFO: {
+			TEXT: 'Securely save your card details',
+			SUBTEXT1:
+				'Your card details are encrypted and safely stored with industry-standard protection.',
+			SUBTEXT2:
+				'You can easily remove saved cards at any time in your ‘Account’ settings on Headout.',
+			SAFE_AND_TRUSTED: 'Safe & trusted',
+			FASTER_CHECKOUT: 'Faster checkout',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Card security code',
+			CONTENT_LINE_1: 'Most cards: the 3 digits on the back of your card',
+			CONTENT_LINE_2:
+				'American Express: the 4 digits on the front of your card',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Saved card removed',
+			FAILED_TOAST_MESSAGE:
+				'Your selected card could not be removed. Try again',
+			MODAL_TITLE: 'Are you sure you want to remove this card?',
+			MODAL_SUBTITLE:
+				"This will remove your card (ending in {0}) from the saved payment methods. You'll need to re-enter your card details for future payments.",
+			REMOVE: 'Remove',
+			CANCEL: 'Cancel',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Your saved cards will appear here',
+			SUBTITLE:
+				'You can securely save your card details during checkout for future payments.',
+		},
+		LOGIN_MODAL: {
+			TITLE: 'Sign in to save card details',
+			SUBTITLE: 'For a secure and faster checkout experience.',
+		},
+	},
+
+	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
+	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
 };

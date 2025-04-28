@@ -8,6 +8,7 @@ import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import embedScript from 'Components/common/embedScript';
+import { notify } from 'Components/common/notify';
 
 import { AppleLogoSvg } from 'Assets/svg/trust/AppleLogoSvg';
 
@@ -65,6 +66,7 @@ const AppleLoginButtonElements = ({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.APPLE,
 		});
+		notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
 	};
 
 	const failureCallback = () => {
@@ -72,6 +74,7 @@ const AppleLoginButtonElements = ({
 			eventName: LOGIN_EVENT.FAILED,
 			source: LOGIN_OPTION.APPLE,
 		});
+		notify.show(strings.SIGN_IN_FAILED, 'error');
 	};
 
 	const handleClick = () => {

@@ -62,6 +62,7 @@ import {
 	getProduct,
 	getSandboxID,
 	getSupportedPaymentMethods,
+	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
 import {
@@ -75,7 +76,8 @@ import {
 } from 'Utils/urlUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
-import { fetchPaymentGateway } from 'Thunks/paymentGateway';
+import type { TFetchavedCardsProps } from 'Thunks/paymentGateway';
+import { fetchPaymentGateway, fetchSavedCards } from 'Thunks/paymentGateway';
 import { fetchUserGeoLocation } from 'Thunks/userGeoLocation';
 import { setBookingLang, setPaymentError } from 'Actions/booking';
 
@@ -106,14 +108,14 @@ import 'Utils/gen';
 const BookingFlowHeader = dynamic(
 	() =>
 		import(
-			/* webpackChunkName "bookingFlowHeader" */
+			/* webpackChunkName: "bookingFlowHeader" */
 			'Components/mobile/bookingFlowHeader'
 		),
 );
 const CustomHeader = dynamic(
 	() =>
 		import(
-			/* webpackChunkName "customHeader" */
+			/* webpackChunkName: "customHeader" */
 			'Components/mobile/customHeader'
 		),
 );
@@ -153,6 +155,8 @@ type BookingFlowDataProps = {
 	isNewSelectPage?: boolean;
 	paymentGatewayCredentials?: any;
 	host?: string;
+	user?: any;
+	onFetchSavedCards?: (args: TFetchavedCardsProps) => any;
 };
 
 type BookingFlowDataState = {
@@ -255,6 +259,9 @@ class BookingFlowData extends Component<
 			userGeoLocation,
 			paymentGatewayCredentials,
 			host,
+			user,
+			lang,
+			onFetchSavedCards,
 		} = this.props;
 
 		const {
@@ -278,6 +285,11 @@ class BookingFlowData extends Component<
 					},
 				);
 			}
+		}
+
+		// Fetch saved cards when user data becomes available
+		if (!prevProps.user && user) {
+			onFetchSavedCards?.({ lang });
 		}
 
 		// Solution for Google Pay ranking fix (https://headout.atlassian.net/browse/PAY-48)
@@ -708,6 +720,7 @@ class BookingFlowData extends Component<
 			lang,
 			product,
 			onFetchPaymentGateway,
+			onFetchSavedCards,
 			userGeoLocation,
 			cookies,
 			supportedPaymentMethods,
@@ -727,14 +740,18 @@ class BookingFlowData extends Component<
 			: null;
 
 		// Make a single call with all available information
-		await onFetchPaymentGateway?.({
-			ids: [id],
-			lang,
-			tourCity: getTourCityCode(product),
-			userCountryCode,
-			cookies,
-			...(merchantInfo && { merchantInfo }),
-		});
+		// Calling both APIs in parallel i.e., '/api/v3/payment-gateway/' and '/api/v1/payment/saved-cards'
+		await Promise.all([
+			onFetchPaymentGateway?.({
+				ids: [id],
+				lang,
+				tourCity: getTourCityCode(product),
+				userCountryCode,
+				cookies,
+				...(merchantInfo && { merchantInfo }),
+			}),
+			onFetchSavedCards?.({ lang }),
+		]);
 	};
 
 	hydrateBookingStore = () => {
@@ -1017,6 +1034,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const flowType = getAnalyticsFlowType(product);
 	const isCombo = flowType === ANALYTICS_FLOW_TYPE.COMBO;
 	const host = getHost(state);
+	const user = getUser(state);
 
 	let hasCalendarData = false;
 	if (pricing) {
@@ -1051,12 +1069,14 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getInventoryData,
 		host,
 		paymentGatewayCredentials,
+		user,
 	};
 };
 
 const mapDispatchToProps = {
 	onFetchCalendarInventories: fetchCalendarInventories,
 	onFetchPaymentGateway: fetchPaymentGateway,
+	onFetchSavedCards: fetchSavedCards,
 	requestUserGeoLocation: fetchUserGeoLocation,
 	onSetBookingLang: setBookingLang,
 	onPaymentError: setPaymentError,

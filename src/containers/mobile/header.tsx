@@ -445,6 +445,7 @@ class HeaderElements extends React.Component<
 
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
+
 		return (
 			this.hideOnBookingFlow(currentPage, location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
@@ -453,7 +454,8 @@ class HeaderElements extends React.Component<
 				'global-travel-reopening-tracker',
 				location,
 			) ||
-			doesCurrentRouteIncludeString('supply-partner', location)
+			doesCurrentRouteIncludeString('supply-partner', location) ||
+			doesCurrentRouteIncludeString('/profile/saved-cards', location)
 		);
 	};
 

@@ -1,8 +1,8 @@
 import { Component } from 'react';
 // eslint-disable-next-line import/no-named-as-default
 import Router from 'next/router';
+import type { TSavedCard } from 'src/types/pricing';
 
-import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
@@ -79,6 +79,8 @@ import {
 	getSecureIdFromUrl,
 } from 'Utils/urlUtils';
 
+import type { TExternalPaymentSourceInfo } from 'Thunks/booking';
+
 import {
 	ANALYTICS_PROPERTIES,
 	SELECTED_PAYMENT_TIME_OPTIONS,
@@ -105,6 +107,8 @@ import {
 
 import AdyenPaymentFields from './paymentFields/adyenPaymentFields';
 import type { TPaymentCard } from './paymentFields/interface';
+import type { TOnSelectPaymentMethodProps } from './paymentMethods/multiPaymentMethodSelection';
+import MultiPaymentMethodSelection from './paymentMethods/multiPaymentMethodSelection';
 import { AffirmPromotionalMessages } from './affirmPromotionalMessages';
 
 type Props = {
@@ -178,6 +182,7 @@ type Props = {
 	flowType: string;
 	numberOfBookingTGIDs: number;
 	citiesMap?: any;
+	savedCards?: TSavedCard[];
 	isCancellableTourId?: boolean;
 };
 
@@ -193,10 +198,11 @@ export type TGetBookingRequestReturn = {
 	paymentGatewayType?: TPaymentGatewayType;
 	publicKey: any;
 	paymentMethod: null;
-	externalPaymentSourceInfo: any;
+	externalPaymentSourceInfo: TExternalPaymentSourceInfo | null;
 	subscriptions: {
 		whatsApp: boolean;
 	};
+	savedCardId?: string;
 };
 
 type State = any;
@@ -219,6 +225,13 @@ export class ProductMainCheckout extends Component<Props, State> {
 		isReserveNowPayLaterSelected: false,
 		isReserveNowPayLaterDisabled: false,
 		isReserveNowPayLaterFailureModalOpen: false,
+		savedCardDetails: {
+			savedCardId: undefined,
+			tokenizedCvv: '',
+			isCvvRequired: false,
+			cardScheme: '',
+		},
+		hasSentCheckoutStartedForSavedCards: false,
 	};
 
 	componentDidMount() {
@@ -229,6 +242,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 			citiesMap,
 			location,
+			user,
+			savedCards,
 		} = this.props;
 
 		const { paymentMethod } = this.state;
@@ -273,13 +288,23 @@ export class ProductMainCheckout extends Component<Props, State> {
 			});
 		}
 
+		const isSavedCardPresent =
+			savedCards?.length &&
+			!!supportedPaymentMethods?.some(
+				(method: any) =>
+					method.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.metadata?.saveCardEnabled,
+			) &&
+			!!user;
+
 		if (
 			!paymentMethod &&
 			supportedPaymentMethods &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
 				supportedPaymentMethods[0]
 					?.paymentMethod as TExpressCheckoutOptions,
-			)
+			) &&
+			!isSavedCardPresent
 		) {
 			const selectedPaymentMethod =
 				supportedPaymentMethods[0]?.paymentMethod;
@@ -385,10 +410,15 @@ export class ProductMainCheckout extends Component<Props, State> {
 			pricing,
 			booking,
 			isCancellableTourId,
+			paymentCard: { saveCardCheckboxState },
 		} = this.props;
 		const { id } = product;
-		const { paymentMethod, userSubscribed, isReserveNowPayLaterSelected } =
-			this.state;
+		const {
+			paymentMethod,
+			userSubscribed,
+			isReserveNowPayLaterSelected,
+			savedCardDetails,
+		} = this.state;
 		const flowType = getAnalyticsFlowType(product);
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -440,7 +470,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 			'Tour Group ID': id,
 			'Flow Type': flowType,
 			'Details Valid': isValid,
-			'Payment Method': paymentMethod,
+			'Payment Method': savedCardDetails?.savedCardId
+				? 'SAVED_CARD'
+				: paymentMethod,
 			Is_RNPL_Variant: isCancellableTourId,
 			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
@@ -460,6 +492,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 							booking.flexiCancellationOptIn ? 'True' : 'False',
 				  }
 				: {}),
+
+			[ANALYTICS_PROPERTIES.SAVED_CARD.SAVE_CARD_ATTEMPTED]:
+				saveCardCheckboxState ? 'True' : 'False',
 		});
 	};
 
@@ -676,7 +711,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 	getBookButtonLockStatus = () => this.props.booking?.isBookButtonLocked;
 
 	debouncedTrackPaymentDetailsAdded = debounce(
-		({ paymentMethod, paymentCard }: any) => {
+		({ paymentMethod, paymentCard, triggeredBy }: any) => {
 			const { product, booking, breakup } = this.props;
 			const { id } = booking;
 			const cartValue = getRetailPriceInUSD(breakup);
@@ -690,9 +725,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
 				'Payment Type': paymentMethod,
-				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isParticularPaymentMethod
-					? TRIGGERED_BY.USER
-					: TRIGGERED_BY.AUTOMATIC,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
+					triggeredBy ??
+					(isParticularPaymentMethod
+						? TRIGGERED_BY.USER
+						: TRIGGERED_BY.AUTOMATIC),
 				...(isPaymentMethod.isCard && {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
@@ -720,7 +757,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 		} = this.props;
-		const { forceValidate } = this.state;
+		const {
+			forceValidate,
+			paymentMethod: selectedPaymentMethod,
+			savedCardDetails: { savedCardId },
+		} = this.state;
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.CARD,
@@ -729,6 +770,23 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentGatewayCredentials,
 			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
+
+		const deSelectSavedCard = () => {
+			if (selectedPaymentMethod === PAYMENT_METHOD.CARD && savedCardId) {
+				this.setState({
+					paymentMethod: PAYMENT_METHOD.CARD,
+					savedCardDetails: {
+						savedCardId: undefined,
+						tokenizedCvv: undefined,
+						isCvvRequired: false,
+						cardScheme: undefined,
+					},
+				});
+			}
+		};
+
+		const resetCardDetails = () =>
+			selectedPaymentMethod === PAYMENT_METHOD.CARD && !!savedCardId;
 
 		if (
 			paymentMethodInfo?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN
@@ -764,10 +822,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 					setCheckoutPaymentFieldValidities={
 						setCheckoutPaymentFieldValidities
 					}
-					forceValidate={forceValidate}
+					forceValidate={forceValidate && !resetCardDetails()}
 					publicKey={publicKey}
 					paymentGateway={paymentMethodInfo?.paymentGateway}
 					isMobile
+					onFieldFocusCb={deSelectSavedCard}
+					resetCardDetails={resetCardDetails()}
 				/>
 			);
 		}
@@ -786,27 +846,54 @@ export class ProductMainCheckout extends Component<Props, State> {
 			supportedPaymentMethods,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
+			savedCards,
 		} = this.props;
-		const { forceValidate, paymentMethod } = this.state;
+		const { forceValidate, paymentMethod, savedCardDetails } = this.state;
 
 		return (
 			<div>
 				<MultiPaymentMethodSelection
 					// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 					selectedPaymentMethod={paymentMethod}
-					onChange={(
+					selectedSavedCardId={savedCardDetails.savedCardId}
+					userInputCvv={savedCardDetails.tokenizedCvv}
+					onChange={({
 						paymentMethod,
 						triggeredBy = TRIGGERED_BY.USER,
-					) => {
+						savedCardId,
+						tokenizedCvv,
+						isCvvRequired,
+						cardScheme,
+					}: TOnSelectPaymentMethodProps) => {
+						// Check if payment method or saved card has changed before sending event
+						const currentPaymentMethod = this.state.paymentMethod;
+						const currentSavedCardId =
+							this.state.savedCardDetails?.savedCardId;
+						const hasPaymentMethodChanged =
+							paymentMethod !== currentPaymentMethod;
+						const hasSavedCardChanged =
+							savedCardId !== currentSavedCardId;
+
 						this.setState({
 							paymentMethod,
 							forceValidate: false,
+							savedCardDetails: {
+								savedCardId,
+								tokenizedCvv,
+								isCvvRequired,
+								cardScheme,
+							},
 						});
-						this.sendPaymentSelectedEvent(
-							paymentMethod,
-							supportedPaymentMethods,
-							triggeredBy,
-						);
+
+						// Only send the event if there's a change in payment method or saved card
+						if (hasPaymentMethodChanged || hasSavedCardChanged) {
+							this.sendPaymentSelectedEvent(
+								paymentMethod,
+								supportedPaymentMethods,
+								triggeredBy,
+								savedCardId ? 'SAVED_CARD' : paymentMethod,
+							);
+						}
 					}}
 					supportedPaymentMethods={supportedPaymentMethods}
 					setFieldValue={onSettingCustomPaymentFieldValue}
@@ -821,6 +908,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 					}
 					checkoutAmount={this.getProcessedData().billablePrice}
 					isMobile
+					savedCards={savedCards}
 					isReserveNowPayLaterSelected={
 						this.state.isReserveNowPayLaterSelected
 					}
@@ -837,6 +925,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 			breakup,
 			pricing,
 			isCancellableTourId,
+			savedCards,
+			user,
+			supportedPaymentMethods,
 		} = this.props;
 		const { profileType } = this.getProcessedData();
 		const { id, selectedDate, selectedTime } = booking;
@@ -845,6 +936,15 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const paxCount = getTotalGuestCount(booking);
 		const paxTypeCount = getTotalGuestTypeCount(booking);
 		const selectedTourId = booking?.selectedTourId;
+
+		const isSavedCardPresent =
+			savedCards?.length &&
+			!!supportedPaymentMethods?.some(
+				method =>
+					method.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.metadata?.saveCardEnabled,
+			) &&
+			!!user;
 
 		const currentTimeslotHasLikelyToSellOutBooster =
 			doesCurrentTimeslotHaveLikelyToSellOutBooster({
@@ -896,6 +996,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 			...((currentTimeslotHasLikelyToSellOutBooster ||
 				shouldShowTicketsRemainingBooster) &&
 				scarcityBoostersProperties),
+			[ANALYTICS_PROPERTIES.SAVED_CARD.IS_SAVED_CARD]: isSavedCardPresent
+				? 'True'
+				: 'False',
 		});
 	};
 
@@ -903,6 +1006,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		selectedPaymentMethod: any,
 		supportedPaymentMethods: any,
 		triggeredBy = TRIGGERED_BY.USER,
+		eventPaymentType?: string,
 	) => {
 		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
@@ -914,7 +1018,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 		trackEvent({
 			eventName: 'Payment Option Selected',
-			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
+				eventPaymentType ?? selectedPaymentMethod,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				paymentMethodInfo?.paymentGatewayType,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
@@ -1102,7 +1207,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			customPaymentFieldValues,
 		} = this.props;
 
-		const { paymentMethod, userSubscribed } = this.state;
+		const {
+			paymentMethod,
+			userSubscribed,
+			savedCardDetails: { savedCardId, tokenizedCvv },
+		} = this.state;
 
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -1113,10 +1222,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
 
-		const externalPaymentSourceInfo =
-			paymentMethod && customPaymentFieldValues?.[paymentMethod]
+		const externalPaymentSourceInfo = {
+			...(paymentMethod && customPaymentFieldValues?.[paymentMethod]
 				? customPaymentFieldValues[paymentMethod]
-				: null;
+				: {}),
+			...(tokenizedCvv ? { tokenizedCvv } : {}),
+		};
 		const subscriptions = {
 			whatsApp: userSubscribed,
 		};
@@ -1133,8 +1244,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
 			publicKey,
 			paymentMethod,
-			externalPaymentSourceInfo,
+			externalPaymentSourceInfo:
+				Object.keys(externalPaymentSourceInfo).length === 0
+					? null
+					: externalPaymentSourceInfo,
 			subscriptions,
+			savedCardId,
 		};
 	};
 
@@ -1167,7 +1282,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const makeCustomBooking = (
 			onSuccess: any,
 			onFailure: any,
-			externalPaymentSourceInfo: { bic: string } | null,
+			externalPaymentSourceInfo: TExternalPaymentSourceInfo | null,
 		) =>
 			makeBooking({
 				bookingRequest: {

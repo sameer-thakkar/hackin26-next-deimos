@@ -1,3 +1,5 @@
+import type { TSavedCardsResponse } from 'src/types/pricing';
+
 import { notify } from 'Components/common/notify';
 
 import { sendException } from 'Utils/coralogix/log';
@@ -14,7 +16,10 @@ import { getClientCurrency } from 'Utils/pricingUtils';
 import { getPricing, getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 
-import { setPaymentGatewayDetails } from 'Actions/paymentGateway';
+import {
+	setPaymentGatewayDetails,
+	setSavedCards,
+} from 'Actions/paymentGateway';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import {
@@ -49,6 +54,7 @@ export const fetchPaymentGateway =
 		const state: mappedStateTypes = getState();
 		const pricing = getPricing(state, ids[0]);
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
+
 		const langParam = getApiLanguageParameter(lang);
 		const applePaySupport = await getApplePaySupportType(state);
 		const googlePaySupport = await getGooglePaySupportType(
@@ -133,4 +139,55 @@ export const fetchPaymentGateway =
 				);
 				notify.showNetworkError(err);
 			});
+	};
+
+export type TFetchavedCardsProps = { lang?: string };
+export const fetchSavedCards =
+	({ lang = 'en' }: TFetchavedCardsProps) =>
+	async (dispatch: (...args: any[]) => void) => {
+		const baseUrl = `${getApiBaseUrl()}/api/v1/payment/saved-cards`;
+
+		const langParam = getApiLanguageParameter(lang);
+
+		const customHeaders = new Headers();
+		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+
+		const url = `${baseUrl}?${langParam}`;
+
+		try {
+			const response = await fetch(url, { headers: customHeaders });
+
+			if (response.status === 404) {
+				dispatch(setSavedCards(null)); // User not logged in - set empty saved cards
+				return;
+			}
+
+			if (!response.ok) {
+				sendException({
+					exception: `Saved cards API error - ${response.status}`,
+					hint: {
+						extra: { url: baseUrl, status: response.status },
+					},
+					title: 'Error fetching saved cards',
+					category: LOG_CATEGORIES.API_ERROR,
+					methodName: 'fetchSavedCards',
+				});
+			}
+
+			const json = (await response.json()) as TSavedCardsResponse;
+			dispatch(setSavedCards(json));
+		} catch (err) {
+			error('An error occurred while fetching saved cards', err);
+			dispatch(setSavedCards(null)); // Set empty saved cards on error
+
+			sendException({
+				exception: 'Failed to fetch saved cards',
+				hint: {
+					extra: { url: baseUrl, error: err },
+				},
+				title: 'An error occurred while fetching saved cards',
+				category: LOG_CATEGORIES.API_ERROR,
+				methodName: 'fetchSavedCards',
+			});
+		}
 	};

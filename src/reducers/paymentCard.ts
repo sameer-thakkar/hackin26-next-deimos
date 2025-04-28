@@ -11,6 +11,7 @@ export const paymentCard = (
 		addressState: '',
 		addressZip: '',
 		cardHolderName: '',
+		saveCardCheckboxState: false,
 		cardFirst6: '',
 		cardNumber: '',
 		cardLast4: '',
@@ -35,6 +36,7 @@ export const paymentCard = (
 		}
 		case ActionTypes.SET_CARD_HOLDER_NAME: {
 			const { cardHolderName } = action;
+
 			return {
 				...state,
 				cardHolderName,
@@ -61,6 +63,16 @@ export const paymentCard = (
 				cardFirst6,
 			};
 		}
+
+		case ActionTypes.SET_SAVE_CARD_CHECKBOX_STATE: {
+			const { saveCardCheckboxState } = action;
+
+			return {
+				...state,
+				saveCardCheckboxState,
+			};
+		}
+
 		case ActionTypes.SET_CARD_LAST_4: {
 			const { cardLast4 } = action;
 			return {

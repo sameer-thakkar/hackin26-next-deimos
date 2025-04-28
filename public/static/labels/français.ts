@@ -816,6 +816,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'Veillez à ce que tous les champs soient correctement remplis.',
 
 	CPUD_MIN_CVV_ERROR: 'Minimum 3 caractères requis.',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 caractères requis.',
 	CPUD_EXPIRED_CARD_ERROR: "Date d'expiration invalide",
 
 	PHONE_INPUT_FIELD: {
@@ -1460,6 +1461,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				"Je ne souhaite pas recevoir d'offres personnalisées par e-mail ou de mises à jour importantes via WhatsApp.",
 		},
 		BOOK_WITH: 'Payer avec ',
+		OTHER_PAYMENT_OPTIONS: 'Autres modes de paiement',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2571,6 +2573,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		ENTER_PROMO_CODE: 'Saisir le code promo',
 		PROMO_CODE: 'Code promo',
 		GOT_A_PROMO_CODE: 'Vous avez un code promo ?',
+		OTHER_PAYMENT_OPTIONS: 'Autres modes de paiement',
 	},
 
 	RECOMMENDED_DURATION: 'Temps recommandé',
@@ -3695,5 +3698,43 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		HEAR_FROM_OUR_GUESTS: 'Ce qu’ils ont dit',
 		GUEST_SNAPSHOTS: 'Photos qu’ils ont partagées',
 		VERIFIED_BOOKING: 'Réservation vérifiée',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Cartes sauvegardées',
+		CHECKBOX: {
+			LABEL: 'Sauvegardez les détails de votre carte pour vos futurs paiements.',
+			KNOW_MORE: 'En savoir plus.',
+		},
+		INFO: {
+			TEXT: 'Sauvegardez les détails de votre carte',
+			SUBTEXT1:
+				'Les détails de votre carte sont cryptés et stockés en toute sécurité selon les normes de protection des données.',
+			SUBTEXT2:
+				'Vous pouvez supprimer les cartes sauvegardées à tout moment dans les paramètres de votre compte Headout.',
+			SAFE_AND_TRUSTED: 'Fiable et sécurisé',
+			FASTER_CHECKOUT: 'Paiement plus rapide',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Code de sécurité de la carte',
+			CONTENT_LINE_1:
+				'Pour la plupart des cartes : les 3 chiffres au verso.',
+			CONTENT_LINE_2: 'American Express : les 4 chiffres au recto.',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Carte sauvegardée retirée',
+			FAILED_TOAST_MESSAGE:
+				'Vous pouvez enregistrer en toute sécurité les détails de votre carte au moment du paiement.',
+			MODAL_TITLE: 'Voulez-vous retirer cette carte sauvegardée ?',
+			MODAL_SUBTITLE:
+				'Cela supprimera votre carte (se terminant par {0}) des modes de paiement enregistrés. Vous devrez saisir à nouveau les détails de votre carte pour les paiements futurs.',
+			REMOVE: 'Retirer',
+			CANCEL: 'Annuler',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Vos cartes sauvegardées apparaîtront ici',
+			SUBTITLE:
+				'Vous pouvez enregistrer en toute sécurité les détails de votre carte au moment du paiement.',
+		},
 	},
 };

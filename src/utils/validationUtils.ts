@@ -186,7 +186,7 @@ export const getUserFieldErrorMessage = (field: any) => {
 	}
 };
 
-export const getPaymentFieldErrorMessage = (field: string) => {
+export const getPaymentFieldErrorMessage = (field: string): string => {
 	switch (field) {
 		case PAYMENT_FIELD_NAME.CARD_HOLDER_NAME:
 			return strings.CPUD_CARD_ERROR_NAME;
@@ -228,6 +228,59 @@ export const validatePromoCodeInBookingData = () => ({
 	isValid: true,
 	error: '',
 });
+
+/**
+ * Validates CVV for saved cards
+ * @param cvv - CVV number to validate
+ * @param cardScheme - Card scheme (e.g., 'AMERICAN_EXPRESS', 'VISA')
+ * @returns Object with validation result and error message
+ */
+export const validateRequiredCvvForSavedCard = (
+	cvv: string,
+	cardScheme: string,
+) => {
+	const requiredLength = getRequiredCvvLength(cardScheme);
+	const isAmexCard = isAmericanExpress(cardScheme);
+
+	// Early return for empty or too short CVV
+	if (!cvv || cvv.length < requiredLength) {
+		return {
+			isValid: false,
+			error: isAmexCard
+				? strings.CPUD_MIN_CVV_ERROR_FOR_AMEX
+				: strings.CPUD_MIN_CVV_ERROR,
+		};
+	}
+
+	// Check if CVV contains only numeric characters
+	const isNumeric = /^\d+$/.test(cvv);
+	const isLengthValid = cvv.length === requiredLength;
+
+	// Return validation result
+	const isValid = isNumeric && isLengthValid;
+	return {
+		isValid,
+		error: isValid
+			? ''
+			: getPaymentFieldErrorMessage(PAYMENT_FIELD_NAME.CVV),
+	};
+};
+
+/**
+ * Returns the required CVV length based on the card scheme
+ * @param cardScheme - Card scheme (e.g., 'AMERICAN_EXPRESS', 'VISA')
+ * @returns The required CVV length (4 for American Express, 3 for others)
+ */
+export const getRequiredCvvLength = (cardScheme: string): number =>
+	isAmericanExpress(cardScheme) ? 4 : 3;
+
+/**
+ * Checks if the card scheme is American Express
+ * @param cardScheme - Card scheme to check
+ * @returns Boolean indicating if the card is American Express
+ */
+export const isAmericanExpress = (cardScheme: string): boolean =>
+	cardScheme === 'AMERICAN_EXPRESS';
 
 export const validateCardDetailsInBookingData = (cardDetails: any) => {
 	const {

@@ -27,11 +27,12 @@ import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellati
 import GroupSelection from 'Components/common/groupSelection';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import MultiPaymentMethodSelection from 'Components/common/multiPaymentMethodSelection';
 import { notify } from 'Components/common/notify';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
 import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
+import type { TOnSelectPaymentMethodProps } from 'Components/common/paymentMethods/multiPaymentMethodSelection';
+import MultiPaymentMethodSelection from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
@@ -241,7 +242,7 @@ const tooltipContainerStyles = css({
 
 class CheckoutScreen extends ProductMainCheckoutBase {
 	getBookingDataValidity = () => {
-		const { paymentMethod } = this.state;
+		const { paymentMethod, savedCardDetails } = this.state;
 		const {
 			booking,
 			paymentCard,
@@ -264,6 +265,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			customPaymentFieldValues,
 			isCombo: this.isCombo,
 			tour,
+			savedCardDetails,
 		});
 
 		return bookingDataValidity;
@@ -427,6 +429,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			breakup,
 			isFetchingBreakup,
 		} = this.props;
+
 		const { id } = booking;
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 
@@ -474,6 +477,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			product,
 			location,
 			isFetchingBreakup,
+			savedCards,
+			user,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -485,6 +490,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethod,
 			isBroadwaySessionExpired,
 			isTimeUpTracked,
+			savedCardDetails: { savedCardId },
 		} = this.state;
 		const {
 			selectionMap,
@@ -552,13 +558,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			});
 		}
 
+		const isSavedCardPresent =
+			savedCards?.length &&
+			!!supportedPaymentMethods?.some(
+				(method: any) =>
+					method.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.metadata?.saveCardEnabled,
+			) &&
+			!!user;
+
 		if (
 			supportedPaymentMethods &&
 			prevSupportedPaymentMethods?.length !==
 				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
 				supportedPaymentMethods[0]?.paymentMethod,
-			)
+			) &&
+			!isSavedCardPresent
 		) {
 			const selectedPaymentMethod =
 				supportedPaymentMethods[0]?.paymentMethod;
@@ -615,6 +631,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				});
 			}
 		}
+
+		if (
+			savedCards !== prevProps.savedCards &&
+			isSavedCardPresent &&
+			!this.state.hasSentCheckoutStartedForSavedCards
+		) {
+			this.setState({ hasSentCheckoutStartedForSavedCards: true }, () => {
+				this.sendCheckoutStartedEvent();
+			});
+		}
+
 		if (
 			(!isEqual(selectionMap, prevBooking?.selectionMap) &&
 				Object.keys(selectionMap).length > 0) ||
@@ -653,7 +680,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 		let didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 		let paymentDetailsValidity;
-		if (paymentMethod === PAYMENT_METHOD.CARD) {
+
+		// Skip card validation if using a saved card since those details are already validated
+		if (paymentMethod === PAYMENT_METHOD.CARD && !savedCardId) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
@@ -674,7 +703,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		if (paymentDetailsValidity && didPaymentDetailsUpdate) {
 			// @ts-expect-error TS(2554): Expected 0 arguments, but got 1.
 			this.debouncedTrackPaymentDetailsAdded({
-				paymentMethod,
+				paymentMethod: savedCardId ? 'SAVED_CARD' : paymentMethod,
 				paymentCard,
 			});
 		}
@@ -773,7 +802,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		return this.props.booking?.bookingResponse?.status;
 	}
 
-	// @ts-expect-error TS(7031): Binding element 'bookingEditSectionProps' implicit... Remove this comment to see the full error message
+	// @ts-expect-error TS(7031): Binding element 'bookingEditSectionProps' implicitly... Remove this comment to see the full error message
 	getBookingEditSection({ bookingEditSectionProps }) {
 		return (
 			<BookingEditSection
@@ -1021,7 +1050,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 		} = this.props;
-		const { forceValidate, isReserveNowPayLaterSelected } = this.state;
+		const {
+			forceValidate,
+			isReserveNowPayLaterSelected,
+			paymentMethod: selectedPaymentMethod,
+			savedCardDetails: { savedCardId },
+		} = this.state;
 		const { profileType } = this.getProcessedData();
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -1031,6 +1065,23 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentGatewayCredentials,
 			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
+
+		const deSelectSavedCard = () => {
+			if (selectedPaymentMethod === PAYMENT_METHOD.CARD && savedCardId) {
+				this.setState({
+					paymentMethod: PAYMENT_METHOD.CARD,
+					savedCardDetails: {
+						savedCardId: undefined,
+						tokenizedCvv: undefined,
+						isCvvRequired: false,
+						cardScheme: undefined,
+					},
+				});
+			}
+		};
+
+		const resetCardDetails = () =>
+			selectedPaymentMethod === PAYMENT_METHOD.CARD && !!savedCardId;
 
 		const paymentGatewayType = paymentMethodInfo?.paymentGatewayType;
 		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
@@ -1062,10 +1113,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					setCheckoutPaymentFieldValidities={
 						setCheckoutPaymentFieldValidities
 					}
-					forceValidate={forceValidate}
+					forceValidate={forceValidate && !resetCardDetails()}
 					publicKey={publicKey}
 					paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					onFieldFocusCb={deSelectSavedCard}
+					resetCardDetails={resetCardDetails()}
 				/>
 			);
 		}
@@ -1119,11 +1172,17 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderPaymentSection = () => {
 		const {
 			supportedPaymentMethods,
+			savedCards,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 		} = this.props;
-		const { forceValidate, paymentMethod, isReserveNowPayLaterSelected } =
-			this.state;
+		const {
+			forceValidate,
+			paymentMethod,
+			isReserveNowPayLaterSelected,
+			savedCardDetails: { savedCardId, tokenizedCvv },
+		} = this.state;
+
 		const {
 			pricePayableAsString,
 			pricePayable,
@@ -1146,19 +1205,49 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					<MultiPaymentMethodSelection
 						// @ts-expect-error TS(2322): Type 'null' is not assignable to type 'string | un... Remove this comment to see the full error message
 						selectedPaymentMethod={paymentMethod}
-						onChange={(
+						selectedSavedCardId={savedCardId}
+						userInputCvv={tokenizedCvv}
+						onChange={({
 							paymentMethod,
 							triggeredBy = TRIGGERED_BY.USER,
-						) => {
+							savedCardId,
+							tokenizedCvv,
+							isCvvRequired,
+							cardScheme,
+						}: TOnSelectPaymentMethodProps) => {
+							// Check if payment method or saved card has changed before sending event
+							const currentPaymentMethod =
+								this.state.paymentMethod;
+							const currentSavedCardId =
+								this.state.savedCardDetails?.savedCardId;
+							const hasPaymentMethodChanged =
+								paymentMethod !== currentPaymentMethod;
+							const hasSavedCardChanged =
+								savedCardId !== currentSavedCardId;
+
 							this.setState({
 								paymentMethod,
 								forceValidate: false,
+								savedCardDetails: {
+									savedCardId,
+									tokenizedCvv,
+									isCvvRequired,
+									cardScheme,
+								},
 							});
-							this.sendPaymentSelectedEvent(
-								paymentMethod,
-								supportedPaymentMethods,
-								triggeredBy,
-							);
+
+							// Only send the event if there's a change in payment method or saved card
+							if (
+								hasPaymentMethodChanged ||
+								hasSavedCardChanged
+							) {
+								this.sendPaymentSelectedEvent(
+									paymentMethod,
+									supportedPaymentMethods,
+									triggeredBy,
+									savedCardId ? 'SAVED_CARD' : paymentMethod,
+								);
+							}
 						}}
 						supportedPaymentMethods={supportedPaymentMethods}
 						setFieldValue={onSettingCustomPaymentFieldValue}
@@ -1175,10 +1264,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						isReserveNowPayLaterSelected={
 							isReserveNowPayLaterSelected
 						}
+						savedCards={savedCards}
 					/>
 				</Conditional>
 
-				<hr className='border-chalk mt-4' />
 				<Container tailwind='mt-4'>
 					<Text
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}

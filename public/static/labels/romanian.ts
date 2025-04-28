@@ -557,6 +557,7 @@ export const RO = {
 	CARD_HOLDER_NAME_ERROR: 'Adăugați numele tipărit pe card',
 	CPUD_ENTER_VALID_CARD: 'Introduceți un număr de card valid',
 	CPUD_MIN_CVV_ERROR: 'Minim 3 caractere necesare',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minim 4 caractere necesare',
 	CPUD_EXPIRED_CARD_ERROR: 'Data de expirare invalidă',
 	CPUD_ERROR_VALUE:
 		'Vă rugăm să vă asigurați că toate câmpurile sunt completate corect',
@@ -894,6 +895,7 @@ export const RO = {
 		SELECT_PAYMENT_OPTION: 'Selectați opțiunea de plată',
 		BOOK_WITH: 'Rezervați prin ',
 		PAY_WITH_CARD: 'Plătiți cu cardul',
+		OTHER_PAYMENT_OPTIONS: 'Alte opțiuni de plată',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Acest loc nu mai este disponibil.',
@@ -1718,6 +1720,7 @@ export const RO = {
 		PAY_WITH_CARD_TYPE: 'Plătiți cu cardul de credit sau de debit',
 		ENTER_PROMO_CODE: 'Introduceți codul promoțional',
 		PROMO_CODE: 'Cod promoțional',
+		OTHER_PAYMENT_OPTIONS: 'Alte opțiuni de plată',
 	},
 	RECOMMENDED_DURATION: 'Durata recomandată',
 	ADDRESS: 'Adresa',
@@ -2046,4 +2049,43 @@ export const RO = {
 		'Recenzii reale, apreciate de exploratori.',
 	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
 	UNKNOWN_ERROR: 'A apărut o eroare necunoscută',
+
+	SAVED_CARDS: {
+		TITLE: 'Carduri salvate',
+		CHECKBOX: {
+			LABEL: 'Salvați detaliile cardului în siguranță pentru plăți viitoare.',
+			KNOW_MORE: 'Aflați mai multe',
+		},
+		INFO: {
+			TEXT: 'Salvați detaliile cardului în siguranță',
+			SUBTEXT1:
+				'Detaliile cardului sunt criptate și stocate în siguranță, conform standardelor din industrie.',
+			SUBTEXT2:
+				'Puteți elimina cu ușurință cardurile salvate oricând din setările contului dvs. pe Headout.',
+			SAFE_AND_TRUSTED: 'Sigur & de încredere',
+			FASTER_CHECKOUT: 'Plată mai rapidă',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Cod de securitate al cardului',
+			CONTENT_LINE_1:
+				'Pentru majoritatea cardurilor: cele 3 cifre de pe spatele cardului',
+			CONTENT_LINE_2:
+				'American Express: cele 4 cifre de pe fața cardului',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Card salvat eliminat',
+			FAILED_TOAST_MESSAGE:
+				'Cardul selectat nu a putut fi eliminat. Vă rugăm să încercați din nou.',
+			MODAL_TITLE: 'Sunteți sigur că doriți să eliminați acest card?',
+			MODAL_SUBTITLE:
+				'Această acțiune va elimina cardul (care se termină în {0}) din metodele de plată salvate. Va trebui să reintroduceți detaliile cardului pentru plățile viitoare.',
+			REMOVE: 'Eliminare',
+			CANCEL: 'Anulare',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Cardurile salvate vor apărea aici',
+			SUBTITLE:
+				'Puteți salva în siguranță detaliile cardului în timpul plății pentru achiziții viitoare.',
+		},
+	},
 };

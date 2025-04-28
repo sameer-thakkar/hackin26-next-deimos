@@ -551,6 +551,7 @@ export const SV = {
 	CARD_HOLDER_NAME_ERROR: 'Lägg till namnet som det visas på kortet',
 	CPUD_ENTER_VALID_CARD: 'Ange ett giltigt kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Minst tre tecken krävs',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minst fyra tecken krävs',
 	CPUD_EXPIRED_CARD_ERROR: 'Ogiltigt utgångsdatum',
 	CPUD_ERROR_VALUE: 'Se till att alla fält är korrekt ifyllda',
 	ERROR_IS_REQUIRED: 'Detta fält är obligatoriskt',
@@ -886,6 +887,7 @@ export const SV = {
 		SELECT_PAYMENT_OPTION: 'Välj ditt betalningsalternativ',
 		BOOK_WITH: 'Boka med ',
 		PAY_WITH_CARD: 'Betala med kort',
+		OTHER_PAYMENT_OPTIONS: 'Andra betalningsalternativ',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Platsen är inte längre tillgänglig.',
@@ -1696,6 +1698,7 @@ export const SV = {
 		PAY_WITH_CARD_TYPE: 'Betala med kredit- eller betalkort',
 		ENTER_PROMO_CODE: 'Ange kampanjkod',
 		PROMO_CODE: 'Kampanjkod',
+		OTHER_PAYMENT_OPTIONS: 'Andra betalningsalternativ',
 	},
 	RECOMMENDED_DURATION: 'Rekommenderad Varaktighet',
 	ADDRESS: 'Adress',
@@ -2020,4 +2023,43 @@ export const SV = {
 		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
 	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
 	UNKNOWN_ERROR: 'Ett okänt fel uppstod',
+
+	SAVED_CARDS: {
+		TITLE: 'Sparade kort',
+		CHECKBOX: {
+			LABEL: 'Spara dina kortuppgifter säkert för framtida betalningar.',
+			KNOW_MORE: 'Ta reda på mer',
+		},
+		INFO: {
+			TEXT: 'Spara dina kortuppgifter säkert',
+			SUBTEXT1:
+				'Dina kortuppgifter är krypterade och förvaras säkert med branschstandardskydd.',
+			SUBTEXT2:
+				'Du kan enkelt ta bort sparade kort när som helst i dina kontoinställningar på Headout.',
+			SAFE_AND_TRUSTED: 'Säkert, pålitligt',
+			FASTER_CHECKOUT: 'Snabbare betalning',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kortets säkerhetskod',
+			CONTENT_LINE_1:
+				'De flesta kort: De tre siffrorna på baksidan av kortet',
+			CONTENT_LINE_2:
+				'American Express: De fyra siffrorna på framsidan av kortet',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Sparat kort borttaget',
+			FAILED_TOAST_MESSAGE:
+				'Det gick inte att ta bort ditt valda kort. Försök igen.',
+			MODAL_TITLE: 'Är du säker på att du vill ta bort det här kortet?',
+			MODAL_SUBTITLE:
+				'Detta tar bort ditt kort (som slutar på {0}) från de sparade betalningsmetoderna. Du måste ange dina kortuppgifter igen för framtida betalningar.',
+			REMOVE: 'Ta bort',
+			CANCEL: 'Avbryt',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Dina sparade kort visas här',
+			SUBTITLE:
+				'Vid betalningen kan du spara dina kortuppgifter säkert för framtida betalningar',
+		},
+	},
 };

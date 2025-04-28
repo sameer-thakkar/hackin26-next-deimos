@@ -1364,6 +1364,7 @@ export const getBookingData = ({
 	affiliateMetadata,
 	paymentGateway,
 	paymentMethod,
+	savedCardId,
 	externalPaymentSourceInfo,
 	subscriptions,
 	product,
@@ -1424,6 +1425,7 @@ export const getBookingData = ({
 					},
 				},
 			}),
+		...(savedCardId && { savedCardId }),
 	};
 
 	let fingerPrintDetails = null;

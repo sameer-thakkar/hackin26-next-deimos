@@ -760,7 +760,8 @@ export const IT = {
 		'Inserisci il nome come viene riportato sulla carta',
 
 	CPUD_ENTER_VALID_CARD: 'Inserisci i dati di una carta valida',
-	CPUD_MIN_CVV_ERROR: 'Sono richiesti un minimo di 3 caratteri',
+	CPUD_MIN_CVV_ERROR: 'Minimo 3 caratteri',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimo 4 caratteri',
 
 	CPUD_EXPIRED_CARD_ERROR:
 		"Questa carta non è più valida, si prega di provare un'altra carta",
@@ -1453,6 +1454,7 @@ export const IT = {
 				'Non desidero ricevere offerte personalizzate via e-mail o aggiornamenti importanti via WhatsApp.',
 		},
 		BOOK_WITH: 'Book with ',
+		OTHER_PAYMENT_OPTIONS: 'Altri metodi di pagamento',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2541,6 +2543,7 @@ export const IT = {
 		PAY_WITH_CARD_TYPE: 'Paga con carta di credito o di debito',
 		ENTER_PROMO_CODE: 'Inserisci il codice promozionale',
 		PROMO_CODE: 'Codice promozionale',
+		OTHER_PAYMENT_OPTIONS: 'Altri metodi di pagamento',
 	},
 	SEE_MORE_DESCRIPTION: 'Scopri di più',
 	FUN_FACTS_ABOUT_POI: '{0} : curiosità interessanti',
@@ -3636,5 +3639,42 @@ export const IT = {
 		HEAR_FROM_OUR_GUESTS: 'Cosa hanno detto',
 		GUEST_SNAPSHOTS: 'Scatti condivisi da loro',
 		VERIFIED_BOOKING: 'Prenotazione verificata',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Carte salvate',
+		CHECKBOX: {
+			LABEL: 'Salva in modo sicuro i dati della carta per i prossimi pagamenti.',
+			KNOW_MORE: 'Scopri di più.',
+		},
+		INFO: {
+			TEXT: 'Salva in modo sicuro i dati della carta',
+			SUBTEXT1:
+				'I dati della carta sono crittografati e salvati in modo sicuro con protezione standard di settore.',
+			SUBTEXT2:
+				'Dalle impostazioni del tuo account su Headout, puoi rimuovere quando vuoi le carte salvate.',
+			SAFE_AND_TRUSTED: 'Massima sicurezza',
+			FASTER_CHECKOUT: 'Pagamento più rapido',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Codice di sicurezza',
+			CONTENT_LINE_1: 'In genere, le ultime 3 cifre sul retro',
+			CONTENT_LINE_2: 'American Express: 4 cifre sul davanti',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Carta salvata rimossa',
+			FAILED_TOAST_MESSAGE:
+				'Non è possibile rimuovere la carta selezionata. Riprova.',
+			MODAL_TITLE: 'Vuoi davvero rimuovere questa carta?',
+			MODAL_SUBTITLE:
+				'In questo modo verrà rimossa la carta che termina in {0} dai metodi di pagamento salvati. Per i pagamenti futuri, dovrai inserire di nuovo i dati.',
+			REMOVE: 'Rimuovi',
+			CANCEL: 'Annulla',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Le carte salvate appariranno qui',
+			SUBTITLE:
+				'Puoi salvare in modo sicuro i dati della carta per velocizzare i pagamenti futuri',
+		},
 	},
 };

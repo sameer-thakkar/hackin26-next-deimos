@@ -562,6 +562,7 @@ export const PL = {
 		'Dodaj imię i nazwisko takie jak wydrukowane na karcie',
 	CPUD_ENTER_VALID_CARD: 'Wprowadź prawidłowy numer karty',
 	CPUD_MIN_CVV_ERROR: 'Wymagane minimum 3 znaki',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Wymagane minimum 4 znaki',
 	CPUD_EXPIRED_CARD_ERROR: 'Nieprawidłowa data ważności',
 	CPUD_ERROR_VALUE: 'Upewnij się, że wszystkie pola są wypełnione poprawnie',
 	ERROR_IS_REQUIRED: 'To pole jest wymagane',
@@ -896,6 +897,7 @@ export const PL = {
 		SELECT_PAYMENT_OPTION: 'Wybierz opcję płatności',
 		BOOK_WITH: 'Zarezerwuj z ',
 		PAY_WITH_CARD: 'Zapłać kartą',
+		OTHER_PAYMENT_OPTIONS: 'Inne opcje płatności',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'To miejsce nie jest już dostępne.',
@@ -1711,6 +1713,7 @@ export const PL = {
 		PAY_WITH_CARD_TYPE: 'Płać kartą kredytową lub debetową',
 		ENTER_PROMO_CODE: 'Wprowadź kod promocyjny',
 		PROMO_CODE: 'Kod promocyjny',
+		OTHER_PAYMENT_OPTIONS: 'Inne opcje płatności',
 	},
 	RECOMMENDED_DURATION: 'Rekomendowany czas trwania',
 	ADDRESS: 'Adres',
@@ -2041,4 +2044,42 @@ export const PL = {
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
 	UNKNOWN_ERROR: 'Wystąpił nieznany błąd',
+
+	SAVED_CARDS: {
+		TITLE: 'Zapisane karty',
+		CHECKBOX: {
+			LABEL: 'Bezpiecznie zapisz dane karty dla przyszłych płatności.',
+			KNOW_MORE: 'Dowiedz się więcej',
+		},
+		INFO: {
+			TEXT: 'Bezpiecznie zapisz dane karty',
+			SUBTEXT1:
+				'Dane karty są szyfrowane i przechowywane przy użyciu zabezpieczeń spełniających standardy branżowe.',
+			SUBTEXT2:
+				'W dowolnym momencie możesz łatwo usunąć zapisane karty w ustawieniach konta w Headout.',
+			SAFE_AND_TRUSTED: 'Bezpieczeństwo',
+			FASTER_CHECKOUT: 'Szybsze płatności',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kod bezpieczeństwa karty',
+			CONTENT_LINE_1:
+				'W przypadku większości kart: 3 cyfry na tyle karty',
+			CONTENT_LINE_2: 'American Express: 4 cyfry z przodu karty',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Usunięto zapisaną kartę',
+			FAILED_TOAST_MESSAGE:
+				'Nie udało się usunąć wybranej karty. Spróbuj ponownie',
+			MODAL_TITLE: 'Czy na pewno chcesz usunąć tę kartę?',
+			MODAL_SUBTITLE:
+				'Spowoduje to usunięcie Twojej karty (kończącej się na {0}) z zapisanych metod płatności. Kolejne płatności będą wymagać ponownego wprowadzenia danych karty.',
+			REMOVE: 'Usuń',
+			CANCEL: 'Anuluj',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Tu pojawią się Twoje zapisane karty',
+			SUBTITLE:
+				'Możesz bezpiecznie zapisać dane swojej karty, aby w przyszłości szybciej realizować płatności.',
+		},
+	},
 };

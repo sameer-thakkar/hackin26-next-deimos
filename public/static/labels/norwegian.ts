@@ -548,6 +548,7 @@ export const NO = {
 	CARD_HOLDER_NAME_ERROR: 'Legg til navnet som står på kortet',
 	CPUD_ENTER_VALID_CARD: 'Skriv inn et gyldig kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Minimum tre tegn',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum fire tegn',
 	CPUD_EXPIRED_CARD_ERROR: 'Ugyldig utløpsdato',
 	CPUD_ERROR_VALUE: 'Sørg for at alle feltene er fylt ut korrekt',
 	ERROR_IS_REQUIRED: 'Dette feltet er obligatorisk',
@@ -881,6 +882,7 @@ export const NO = {
 		SELECT_PAYMENT_OPTION: 'Velg betalingsalternativ',
 		BOOK_WITH: 'Bestill med ',
 		PAY_WITH_CARD: 'Betal med kort',
+		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Dette setet er ikke lenger tilgjengelig.',
@@ -1693,6 +1695,7 @@ export const NO = {
 		PAY_WITH_CARD_TYPE: 'Betal med kreditt- eller debetkort',
 		ENTER_PROMO_CODE: 'Skriv inn kampanjekoden',
 		PROMO_CODE: 'Kampanjekode',
+		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',
 	},
 	RECOMMENDED_DURATION: 'Anbefalt varighet',
 	ADDRESS: 'Adresse',
@@ -2015,4 +2018,43 @@ export const NO = {
 	COMBO_DISCOUNT_BANNER:
 		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
 	UNKNOWN_ERROR: 'En ukjent feil oppsto',
+
+	SAVED_CARDS: {
+		TITLE: 'Lagrede kort',
+		CHECKBOX: {
+			LABEL: 'Lagre kortopplysningene dine sikkert for fremtidige betalinger.',
+			KNOW_MORE: 'Finn ut mer',
+		},
+		INFO: {
+			TEXT: 'Lagre kortopplysningene dine sikkert ',
+			SUBTEXT1:
+				'Kortopplysningene dine krypteres og lagres sikkert med beskyttelse som holder bransjestandard.',
+			SUBTEXT2:
+				'Du kan enkelt fjerne lagrede kort når som helst i «Konto»-innstillingene dine på Headout.',
+			SAFE_AND_TRUSTED: 'Sikkert og trygt',
+			FASTER_CHECKOUT: 'Raskere betaling',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kortets sikkerhetskode',
+			CONTENT_LINE_1:
+				'De fleste kort: de tre sifrene på baksiden av kortet',
+			CONTENT_LINE_2:
+				'American Express: de fire sifrene på forsiden av kortet',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Lagret kort er blitt fjernet',
+			FAILED_TOAST_MESSAGE:
+				'Kortet du valgte, kunne ikke fjernes. Prøv på nytt.',
+			MODAL_TITLE: 'Er du sikker på at du vil fjerne dette kortet?',
+			MODAL_SUBTITLE:
+				'Dette fjerner kortet ditt (som slutter med {0}) fra de lagrede betalingsmåtene. Du må legge inn kortopplysningene dine på nytt for fremtidige betalinger.',
+			REMOVE: 'Fjern',
+			CANCEL: 'Avbryt',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'De lagrede kortene dine vises her',
+			SUBTITLE:
+				'Under betalingsprosessen kan du lagre kortopplysningene dine trygt for fremtidige betalinger',
+		},
+	},
 };

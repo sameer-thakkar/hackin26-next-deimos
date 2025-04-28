@@ -551,6 +551,7 @@ export const DA = {
 	CARD_HOLDER_NAME_ERROR: 'Tilføj navn, som det står på kortet',
 	CPUD_ENTER_VALID_CARD: 'Indtast et gyldigt kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Skal være mindst tre tegn langt',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Skal være mindst fire tegn langt',
 	CPUD_EXPIRED_CARD_ERROR: 'Ugyldig udløbsdato',
 	CPUD_ERROR_VALUE: 'Kontrollér, at alle felter er udfyldt korrekt',
 	ERROR_IS_REQUIRED: 'Dette felt er obligatorisk',
@@ -885,6 +886,7 @@ export const DA = {
 		SELECT_PAYMENT_OPTION: 'Vælg din betalingsmetode',
 		BOOK_WITH: 'Book med ',
 		PAY_WITH_CARD: 'Betal med kort',
+		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'Denne plads er ikke længere tilgængelig.',
@@ -1705,6 +1707,7 @@ export const DA = {
 		PAY_WITH_CARD_TYPE: 'Betal med kredit- eller debetkort',
 		ENTER_PROMO_CODE: 'Indtast kampagnekode',
 		PROMO_CODE: 'Kampagnekode',
+		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',
 	},
 	RECOMMENDED_DURATION: 'Anbefalet varighed',
 	ADDRESS: 'Adresse',
@@ -2031,5 +2034,42 @@ export const DA = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Ægte anmeldelser, som opdagelsesrejsende overalt har tillid til.',
 	COMBO_DISCOUNT_BANNER: 'Kombi-tilbuddet på {0}% låses op, når alt er valgt',
+
+	SAVED_CARDS: {
+		TITLE: 'Gemte kort',
+		CHECKBOX: {
+			LABEL: 'Gem dine kortoplysninger på sikker vis til fremtidige betalinger.',
+			KNOW_MORE: 'Læs mere',
+		},
+		INFO: {
+			TEXT: 'Gem dine kortoplysninger sikkert',
+			SUBTEXT1:
+				'Dine kortoplysninger krypteres og opbevares sikkert og beskyttet efter branchens standarder.',
+			SUBTEXT2:
+				'Du kan nemt fjerne gemte kort til hver en tid under dine kontoindstillinger på Headout.',
+			SAFE_AND_TRUSTED: 'Sikker og pålidelig',
+			FASTER_CHECKOUT: 'Hurtigere betaling',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kortets sikkerhedskode',
+			CONTENT_LINE_1: 'De fleste kort: de 3 tal på bagsiden af kortet',
+			CONTENT_LINE_2: 'American Express: de 4 tal på forsiden af kortet',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Gemt kort fjernet',
+			FAILED_TOAST_MESSAGE:
+				'Dit valgte kort kunne ikke fjernes. Prøv igen',
+			MODAL_TITLE: 'Er du sikker på, du ønsker at fjerne dette kort?',
+			MODAL_SUBTITLE:
+				'Dette vil fjerne dit kort (der slutter på {0}) fra dine gemte betalingsmetoder. Du vil skulle indtaste kortoplysningerne igen for at betale med det igen i fremtiden.',
+			REMOVE: 'Fjern',
+			CANCEL: 'Annuller',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Dine gemte kort vil fremgå her',
+			SUBTITLE:
+				'Under betalingen kan du gemme dine kortoplysninger til fremtidige betalinger, sikkert og nemt',
+		},
+	},
 	UNKNOWN_ERROR: 'En ukendt fejl opstod',
 };

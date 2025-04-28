@@ -48,6 +48,14 @@ export const paymentGatewayStore = (state = {}, action: any) => {
 				},
 			};
 		}
+		case ActionTypes.SET_SAVED_CARDS: {
+			const { savedCards } = action.payload;
+			return {
+				...state,
+				savedCards: savedCards?.savedCards || [],
+				paymentMethod: savedCards?.paymentMethod || null,
+			};
+		}
 		default:
 			return state;
 	}

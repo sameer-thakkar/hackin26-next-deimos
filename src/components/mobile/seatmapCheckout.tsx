@@ -2,6 +2,7 @@ import type { Ref } from 'react';
 import { createRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
+import type { TSavedCardDetails } from 'src/types/pricing';
 
 import withCookies from 'HOC/withCookies';
 
@@ -37,7 +38,10 @@ import {
 	scrollToFirstInputError,
 	scrollToPaymentMethodsContainer,
 } from 'Utils/scrollUtils';
-import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
+import {
+	validateCardDetailsInBookingData,
+	validateRequiredCvvForSavedCard,
+} from 'Utils/validationUtils';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
@@ -75,7 +79,14 @@ class SeatmapCheckout extends ProductMainCheckout {
 		showLoader: false,
 		isBookNowClicked: false,
 		userSubscribed: true,
+		savedCardDetails: {
+			savedCardId: undefined,
+			tokenizedCvv: '',
+			isCvvRequired: false,
+			cardScheme: '',
+		},
 		isVendorSwipeSheetOpen: false,
+		hasSentCheckoutStartedForSavedCards: false,
 	};
 
 	bookingContainerRef: Ref<HTMLDivElement> = createRef();
@@ -107,18 +118,36 @@ class SeatmapCheckout extends ProductMainCheckout {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			product,
+			savedCards,
+			user,
 		} = this.props as any;
-		const { windowWidth, windowHeight, checkoutStarted, paymentMethod } =
-			this.state;
+		const {
+			windowWidth,
+			windowHeight,
+			checkoutStarted,
+			paymentMethod,
+			savedCardDetails,
+		} = this.state;
 		const { supportedPaymentMethods: prevSupportedPaymentMethods } =
 			prevProps;
+
+		const isSavedCardPresent =
+			savedCards?.length &&
+			!!supportedPaymentMethods?.some(
+				(method: any) =>
+					method.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.metadata?.saveCardEnabled,
+			) &&
+			!!user;
+
 		if (
 			supportedPaymentMethods &&
 			prevSupportedPaymentMethods?.length !==
 				supportedPaymentMethods?.length &&
 			EXPRESS_CHECKOUT_OPTIONS.includes(
 				supportedPaymentMethods[0]?.paymentMethod,
-			)
+			) &&
+			!isSavedCardPresent
 		) {
 			this.setState({
 				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
@@ -142,6 +171,16 @@ class SeatmapCheckout extends ProductMainCheckout {
 					}
 				});
 			}
+		}
+
+		if (
+			savedCards !== prevProps.savedCards &&
+			isSavedCardPresent &&
+			!this.state.hasSentCheckoutStartedForSavedCards
+		) {
+			this.setState({ hasSentCheckoutStartedForSavedCards: true }, () => {
+				this.sendCheckoutStartedEvent();
+			});
 		}
 
 		const bookingStatus = this.getBookingStatus(booking);
@@ -174,9 +213,25 @@ class SeatmapCheckout extends ProductMainCheckout {
 			});
 		}
 		let paymentDetailsValidity;
-		if (paymentMethod === PAYMENT_METHOD.CARD) {
+
+		// Skip card validation if using a saved card since those details are already validated
+		if (
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			!savedCardDetails.savedCardId
+		) {
 			const cardValidity = validateCardDetailsInBookingData(paymentCard);
 			paymentDetailsValidity = cardValidity.isValid;
+		} else if (
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			savedCardDetails.savedCardId &&
+			savedCardDetails.isCvvRequired
+		) {
+			// For saved cards that require CVV, validate the tokenized CVV value
+			const cvvValidity = validateRequiredCvvForSavedCard(
+				savedCardDetails.tokenizedCvv,
+				savedCardDetails.cardScheme,
+			);
+			paymentDetailsValidity = cvvValidity.isValid;
 		} else if (paymentMethod) {
 			const customFields = supportedPaymentMethods?.find(
 				({ paymentMethod: method }: any) => method === paymentMethod,
@@ -199,7 +254,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(product),
 				'Cart Value': cartValue,
-				'Payment Type': paymentMethod,
+				'Payment Type': savedCardDetails?.savedCardId
+					? 'SAVED_CARD'
+					: paymentMethod,
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isParticularPaymentMethod
 					? TRIGGERED_BY.USER
 					: TRIGGERED_BY.AUTOMATIC,
@@ -230,7 +287,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	getBookingDataValidity = (paymentMethod: TPaymentMethod) => {
+	getBookingDataValidity = (
+		paymentMethod: TPaymentMethod,
+		savedCardDetails?: TSavedCardDetails,
+	) => {
 		const {
 			booking,
 			breakup,
@@ -255,17 +315,24 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paxAvailability,
 			paxValidation,
 			tour,
+			savedCardDetails,
 		});
 
 		return bookingDataValidity;
 	};
 
-	validateBookingRequest = (paymentMethod: TPaymentMethod) => {
+	validateBookingRequest = (
+		paymentMethod: TPaymentMethod,
+		savedCardDetails?: TSavedCardDetails,
+	) => {
 		const { breakup, supportedPaymentMethods } = this.props;
 
 		const finalPrice = getPricePayable(breakup);
 
-		const bookingDataValidity = this.getBookingDataValidity(paymentMethod);
+		const bookingDataValidity = this.getBookingDataValidity(
+			paymentMethod,
+			savedCardDetails,
+		);
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -296,8 +363,14 @@ class SeatmapCheckout extends ProductMainCheckout {
 		return bookingDataValidity;
 	};
 
-	onMakeBooking = (paymentMethod: TPaymentMethod) => {
-		const bookingDataValidity = this.validateBookingRequest(paymentMethod);
+	onMakeBooking = (
+		paymentMethod: TPaymentMethod,
+		savedCardDetails?: TSavedCardDetails,
+	) => {
+		const bookingDataValidity = this.validateBookingRequest(
+			paymentMethod,
+			savedCardDetails,
+		);
 
 		if (!bookingDataValidity) return;
 
@@ -307,7 +380,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	onClickBook = () => {
-		const { isBookNowClicked, paymentMethod } = this.state;
+		const { isBookNowClicked, paymentMethod, savedCardDetails } =
+			this.state;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
 			this.setState(
 				{
@@ -315,7 +389,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					forceValidate: true,
 				},
 				() => {
-					this.onMakeBooking(paymentMethod);
+					this.onMakeBooking(paymentMethod, savedCardDetails);
 				},
 			);
 		}
@@ -377,6 +451,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					});
 					return this.getBookingDataValidity(
 						this.state.paymentMethod,
+						this.state.savedCardDetails,
 					);
 				}}
 				dataQaId={'seatmap-checkout-cta-button'}

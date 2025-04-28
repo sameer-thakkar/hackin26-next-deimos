@@ -624,6 +624,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CARD_HOLDER_NAME_ERROR: 'Voeg de naam toe zoals geprint op de kaart',
 	CPUD_ENTER_VALID_CARD: 'Voeg een geldige kaart toe',
 	CPUD_MIN_CVV_ERROR: 'Minimaal 3 tekens verplicht',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimaal 4 tekens vereist',
 	CPUD_EXPIRED_CARD_ERROR: 'Deze kaart is verlopen, probeert u een andere',
 
 	PHONE_INPUT_FIELD: {
@@ -1066,6 +1067,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				'Ik wil geen gepersonaliseerde aanbiedingen per e-mail of belangrijke updates per WhatsApp ontvangen.',
 		},
 		BOOK_WITH: 'Book with ',
+		OTHER_PAYMENT_OPTIONS: 'Andere betalingsopties',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -1997,6 +1999,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		PAY_WITH_CARD_TYPE: 'Betaal met credit- of debetkaart',
 		ENTER_PROMO_CODE: 'Kortingscode invoeren',
 		PROMO_CODE: 'Kortingscode',
+		OTHER_PAYMENT_OPTIONS: 'Andere betalingsopties',
 	},
 
 	RECOMMENDED_DURATION: 'Aanbevolen duur',
@@ -3039,5 +3042,44 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		HEAR_FROM_OUR_GUESTS: 'Wat ze te zeggen hadden',
 		GUEST_SNAPSHOTS: 'Foto’s die zij deelden',
 		VERIFIED_BOOKING: 'Bevestigde boeking',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Bewaarde kaarten',
+		CHECKBOX: {
+			LABEL: 'Bewaar je kaartgegevens veilig voor toekomstige betalingen.',
+			KNOW_MORE: 'Meer info',
+		},
+		INFO: {
+			TEXT: 'Bewaar je kaartgegevens veilig',
+			SUBTEXT1:
+				'Je kaartgegevens zijn versleuteld en worden veilig opgeslagen met bescherming volgens de industrienormen.',
+			SUBTEXT2:
+				"Je kunt opgeslagen kaarten eenvoudig verwijderen in je 'Account'-instellingen op Headout.",
+			SAFE_AND_TRUSTED: 'Veilig & betrouwbaar',
+			FASTER_CHECKOUT: 'Snel afrekenen',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Beveiligingscode van kaart',
+			CONTENT_LINE_1:
+				'Meeste kaarten: de 3 cijfers op de achterkant van je kaart',
+			CONTENT_LINE_2:
+				'American Express: de 4 cijfers op de voorkant van je kaart',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Bewaarde kaart verwijderd',
+			FAILED_TOAST_MESSAGE:
+				'De kaart kon niet worden verwijderd. Probeer het opnieuw.',
+			MODAL_TITLE: 'Weet je zeker dat je deze kaart wilt verwijderen?',
+			MODAL_SUBTITLE:
+				'Je kaart (eindigend op {0}) wordt dan verwijderd uit de opgeslagen betalingsmethoden. Je moet je kaartgegevens opnieuw invoeren voor toekomstige betalingen.',
+			REMOVE: 'Verwijder',
+			CANCEL: 'Annuleer',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Je opgeslagen kaarten verschijnen hier',
+			SUBTITLE:
+				'Je kunt je kaartgegevens tijdens het afrekenen veilig opslaan voor toekomstige betalingen',
+		},
 	},
 };

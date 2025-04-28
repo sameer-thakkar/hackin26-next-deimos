@@ -736,6 +736,7 @@ export const DE = {
 	CARD_HOLDER_NAME_ERROR: 'Den Namen wie auf der Karte eingeben',
 	CPUD_ENTER_VALID_CARD: 'Bitte gültige Kartendaten eingeben',
 	CPUD_MIN_CVV_ERROR: 'Mindestens 3 Zeichen erforderlich',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mindestens 4 Zeichen erforderlich',
 
 	CPUD_EXPIRED_CARD_ERROR:
 		'Karte abgelaufen. Bitte gültige Kartendaten eingeben',
@@ -1364,6 +1365,7 @@ export const DE = {
 				'Ich möchte keine personalisierten Angebote per E-Mail oder wichtige Updates per WhatsApp erhalten.',
 		},
 		BOOK_WITH: 'Buchen mit ',
+		OTHER_PAYMENT_OPTIONS: 'Andere zahlungsoptionen',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -2451,6 +2453,7 @@ export const DE = {
 		PAY_WITH_CARD_TYPE: 'Mit Kredit- oder Debitkarte zahlen',
 		ENTER_PROMO_CODE: 'Promo-Code eingeben',
 		PROMO_CODE: 'Promo-Code',
+		OTHER_PAYMENT_OPTIONS: 'Andere zahlungsoptionen',
 	},
 	SEE_MORE_DESCRIPTION: 'Mehr anzeigen',
 	FUN_FACTS_ABOUT_POI: '{0} – interessante Fakten',
@@ -3590,5 +3593,41 @@ export const DE = {
 		HEAR_FROM_OUR_GUESTS: 'Was sie zu sagen hatten',
 		GUEST_SNAPSHOTS: 'Fotos, die sie geteilt haben',
 		VERIFIED_BOOKING: 'Verifizierte Buchungg',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Gespeicherte karten',
+		CHECKBOX: {
+			LABEL: 'Speichern Sie Ihre Kartendaten sicher für zukünftige Zahlungen.',
+			KNOW_MORE: 'Weitere Infos',
+		},
+		INFO: {
+			TEXT: 'Kartendarten sicher speichern',
+			SUBTEXT1:
+				'Ihre Kartendaten werden verschlüsselt und nach Industriestandard sicher gespeichert.',
+			SUBTEXT2:
+				'Gespeicherte Karten können Sie jederzeit ganz einfach in Ihren Kontoeinstellungen auf Headout entfernen.',
+			SAFE_AND_TRUSTED: 'Sicher und geprüft',
+			FASTER_CHECKOUT: 'Schnellere Zahlung',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Sicherheitscode der Karte',
+			CONTENT_LINE_1: 'Die meisten Karten: 3 Ziffern auf der Rückseite',
+			CONTENT_LINE_2: 'American Express: 4 Ziffern auf der Vorderseite',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Gespeicherte Karte entfernt',
+			FAILED_TOAST_MESSAGE: 'Möchten Sie diese Karte wirklich entfernen?',
+			MODAL_TITLE: 'Are you sure you want to remove this card?',
+			MODAL_SUBTITLE:
+				'Dadurch wird Ihre Karte (die auf {0} endet) aus den gespeicherten Zahlungsmethoden entfernt. Bei zukünftigen Zahlungen müssen Sie Ihre Kartendaten erneut eingeben.',
+			REMOVE: 'Entfernen',
+			CANCEL: 'Abbrechen',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Gespeicherte Karten werden hier angezeigt',
+			SUBTITLE:
+				'Beim Bezahlen können Sie Ihre Kartendaten für zukünftige Zahlungen sicher speichern.',
+		},
 	},
 };

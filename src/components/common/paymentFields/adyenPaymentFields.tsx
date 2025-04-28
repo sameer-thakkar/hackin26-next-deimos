@@ -22,6 +22,7 @@ import {
 	FieldWrapper,
 	floatingLabelStyles,
 	FormElementWrapperWithCustomWidth,
+	FormInputsContainerStyles,
 	FormWrapper,
 	InputField,
 	SecurityTextWrapper,
@@ -537,155 +538,175 @@ const AdyenPaymentFields = ({
 	return (
 		<div id='adyen-payment-fields-wrapper'>
 			<FormWrapper>
-				<FormElementWrapperWithCustomWidth
-					$errored={!!adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]}
-					$customWidth={customFormWrapperWidth}
-				>
-					<FormElement
-						size='full'
-						title={strings.PMP_CARD_NUMBER.title}
-						error={adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]}
-						tailwind={`relative ${
-							adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
-								? 'input-error'
-								: ''
-						}`}
-						noSubtitle
-						forElement='credit-card-number'
-					>
-						<FieldWrapper>
-							<InputField
-								$active={
-									activeField === ADYEN.FIELD_TYPE.CARD_NUMBER
-								}
-								$invalid={
-									!!adyenFieldErrors[
-										ADYEN.FIELD_TYPE.CARD_NUMBER
-									]
-								}
-								id='credit-card-number'
-								aria-describedby='credit-card-number-error'
-							>
-								<span
-									data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER}
-									className='w-full'
-								/>
-								<Icon height={2} src={getBrandIcon(brand)} />
-							</InputField>
-						</FieldWrapper>
-					</FormElement>
-				</FormElementWrapperWithCustomWidth>
-
-				<FieldRowWrapperColumnLayout
-					$errored={paymentFieldsErrorState || !!cardHolderNameError}
-				>
+				<div className={FormInputsContainerStyles}>
 					<FormElementWrapperWithCustomWidth
-						$customWidth={customFormWrapperWidth}
-					>
-						<FieldWrapper>
-							<FormElement
-								size='full'
-								title={strings.PMP_CARD_EXPIRY.title}
-								error={
-									adyenFieldErrors[
-										ADYEN.FIELD_TYPE.EXPIRY_DATE
-									]
-								}
-								tailwind={`relative ${
-									adyenFieldErrors[
-										ADYEN.FIELD_TYPE.EXPIRY_DATE
-									]
-										? 'input-error'
-										: ''
-								}`}
-								noSubtitle
-								forElement='credit-card-expiry'
-							>
-								<InputField
-									$active={
-										activeField ===
-										ADYEN.FIELD_TYPE.EXPIRY_DATE
-									}
-									$invalid={
-										!!adyenFieldErrors[
-											ADYEN.FIELD_TYPE.EXPIRY_DATE
-										]
-									}
-									id='credit-card-expiry'
-									aria-describedby='credit-card-expiry-error'
-								>
-									<span
-										data-cse={ADYEN.FIELD_TYPE.EXPIRY_DATE}
-									/>
-								</InputField>
-							</FormElement>
-						</FieldWrapper>
-
-						<FieldWrapper>
-							<FormElement
-								size='full'
-								title={strings.PMP_CARD_CVV.title}
-								error={adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]}
-								tailwind={`relative ${
-									adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
-										? 'input-error'
-										: ''
-								}`}
-								noSubtitle
-								forElement='credit-card-cvv'
-							>
-								<InputField
-									$active={
-										activeField === ADYEN.FIELD_TYPE.CVV
-									}
-									$invalid={
-										!!adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
-									}
-									id='credit-card-cvv'
-									aria-describedby='credit-card-cvv-error'
-								>
-									<span data-cse={ADYEN.FIELD_TYPE.CVV} />
-									<Icon height={2} src={creditCVV} />
-								</InputField>
-							</FormElement>
-						</FieldWrapper>
-					</FormElementWrapperWithCustomWidth>
-					<FormElementWrapperWithCustomWidth
+						$errored={
+							!!adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
+						}
 						$customWidth={customFormWrapperWidth}
 					>
 						<FormElement
 							size='full'
-							title={strings.PMP_HOLDER_NAME.title}
-							error={cardHolderNameError}
-							noSubtitle
+							title={strings.PMP_CARD_NUMBER.title}
+							error={
+								adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
+							}
 							tailwind={`relative ${
-								cardHolderNameError ? 'input-error' : ''
+								adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER]
+									? 'input-error'
+									: ''
 							}`}
-							forElement='credit-card-name'
+							noSubtitle
+							forElement='credit-card-number'
 						>
 							<FieldWrapper>
-								<Input
-									size='full'
-									id='credit-card-name'
-									handleChange={onCardHolderNameChange}
-									value={cardHolderName}
-									placeholder={cardHolderName}
-									handleBlur={validateCardHolderName}
-									autoComplete='cc-name'
-									noSubtitle
-									data-clarity-mask='True'
-									tailwind={`fs-block ${
-										cardHolderNameError
-											? 'border-rhapsody'
-											: ''
-									}`}
-									ariaDescribedBy='credit-card-name-error'
-								/>
+								<InputField
+									$active={
+										activeField ===
+										ADYEN.FIELD_TYPE.CARD_NUMBER
+									}
+									$invalid={
+										!!adyenFieldErrors[
+											ADYEN.FIELD_TYPE.CARD_NUMBER
+										]
+									}
+									id='credit-card-number'
+									aria-describedby='credit-card-number-error'
+								>
+									<span
+										data-cse={ADYEN.FIELD_TYPE.CARD_NUMBER}
+										className='w-full'
+									/>
+									<Icon
+										height={2}
+										src={getBrandIcon(brand)}
+									/>
+								</InputField>
 							</FieldWrapper>
 						</FormElement>
 					</FormElementWrapperWithCustomWidth>
-				</FieldRowWrapperColumnLayout>
 
+					<FieldRowWrapperColumnLayout
+						$errored={
+							paymentFieldsErrorState || !!cardHolderNameError
+						}
+					>
+						<FormElementWrapperWithCustomWidth
+							$customWidth={customFormWrapperWidth}
+						>
+							<FieldWrapper>
+								<FormElement
+									size='full'
+									title={strings.PMP_CARD_EXPIRY.title}
+									error={
+										adyenFieldErrors[
+											ADYEN.FIELD_TYPE.EXPIRY_DATE
+										]
+									}
+									tailwind={`relative ${
+										adyenFieldErrors[
+											ADYEN.FIELD_TYPE.EXPIRY_DATE
+										]
+											? 'input-error'
+											: ''
+									}`}
+									noSubtitle
+									forElement='credit-card-expiry'
+								>
+									<InputField
+										$active={
+											activeField ===
+											ADYEN.FIELD_TYPE.EXPIRY_DATE
+										}
+										$invalid={
+											!!adyenFieldErrors[
+												ADYEN.FIELD_TYPE.EXPIRY_DATE
+											]
+										}
+										id='credit-card-expiry'
+										aria-describedby='credit-card-expiry-error'
+									>
+										<span
+											data-cse={
+												ADYEN.FIELD_TYPE.EXPIRY_DATE
+											}
+										/>
+									</InputField>
+								</FormElement>
+							</FieldWrapper>
+
+							<FieldWrapper>
+								<FormElement
+									size='full'
+									title={strings.PMP_CARD_CVV.title}
+									error={
+										adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
+									}
+									tailwind={`relative ${
+										adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
+											? 'input-error'
+											: ''
+									}`}
+									noSubtitle
+									forElement='credit-card-cvv'
+								>
+									<InputField
+										$active={
+											activeField === ADYEN.FIELD_TYPE.CVV
+										}
+										$invalid={
+											!!adyenFieldErrors[
+												ADYEN.FIELD_TYPE.CVV
+											]
+										}
+										id='credit-card-cvv'
+										aria-describedby='credit-card-cvv-error'
+									>
+										<span data-cse={ADYEN.FIELD_TYPE.CVV} />
+										<Icon height={2} src={creditCVV} />
+									</InputField>
+								</FormElement>
+							</FieldWrapper>
+						</FormElementWrapperWithCustomWidth>
+						<FormElementWrapperWithCustomWidth
+							$customWidth={customFormWrapperWidth}
+						>
+							<FormElement
+								size='full'
+								title={strings.PMP_HOLDER_NAME.title}
+								error={cardHolderNameError}
+								noSubtitle
+								tailwind={`relative ${
+									cardHolderNameError ? 'input-error' : ''
+								}`}
+								forElement='credit-card-name'
+							>
+								<FieldWrapper>
+									<Input
+										size='full'
+										id='credit-card-name'
+										handleChange={onCardHolderNameChange}
+										value={cardHolderName}
+										placeholder={cardHolderName}
+										handleBlur={validateCardHolderName}
+										autoComplete='cc-name'
+										noSubtitle
+										data-clarity-mask='True'
+										tailwind={`fs-block ${
+											cardHolderNameError
+												? 'border-rhapsody'
+												: ''
+										}`}
+										ariaDescribedBy='credit-card-name-error'
+									/>
+								</FieldWrapper>
+							</FormElement>
+						</FormElementWrapperWithCustomWidth>
+					</FieldRowWrapperColumnLayout>
+				</div>
+			</FormWrapper>
+
+			<div>
 				<SecurityTextWrapper>
 					<Text
 						className={'block'}
@@ -695,9 +716,6 @@ const AdyenPaymentFields = ({
 						{strings.PMPCMN_CARD_SECURE_TEXT}
 					</Text>
 				</SecurityTextWrapper>
-			</FormWrapper>
-
-			<div>
 				<Image
 					fit='contain'
 					style={{ width: 250 }}

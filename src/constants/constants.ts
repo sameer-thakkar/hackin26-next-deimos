@@ -1067,6 +1067,7 @@ export const PROFILE_PAGE_TAB = {
 	PRICE_MARKUP: 'markup',
 	SIGN_OUT: 'sign-out',
 	RESET_PASSWORD: 'reset',
+	SAVED_CARDS: 'saved-cards',
 };
 
 export const SEATMAP_RESIZE_THRESHOLD = 100;

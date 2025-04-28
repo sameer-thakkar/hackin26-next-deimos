@@ -32,7 +32,7 @@
 		"@coralogix/browser": "^1.2.10",
 		"@ducanh2912/next-pwa": "^10.2.9",
 		"@fingerprintjs/fingerprintjs-pro": "^3.8.1",
-		"@headout/aer": "headout/aer#092cb0a277be25f9a11b2dd37063d991f835e7ec",
+		"@headout/aer": "headout/aer#c68da2ac715c06ea082674458eed3131cfe9d5b3",
 		"@headout/aqua": "1.75.1",
 		"@headout/brok": "1.2.1",
 		"@headout/eevee": "2.14.1",

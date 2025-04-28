@@ -65,9 +65,10 @@ const EmailLoginBoxWrapper = styled.div`
 `;
 
 type EmailLoginBoxSectionProps = {
-	onSend?: (...args: any[]) => any;
+	onSend?: (email: string) => void;
 	sendLoginEmail?: (...args: any[]) => any;
 	host?: string;
+	router?: any;
 };
 
 type EmailLoginBoxSectionState = any;
@@ -84,7 +85,6 @@ class EmailLoginBoxSection extends React.Component<
 	onClickingSend = () => {
 		const { isSending, email } = this.state;
 		if (isSending) return;
-		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
 		const { sendLoginEmail, router, host } = this.props;
 		const { query, pathname, asPath } = router;
 		const { lang = 'en' } = query;
@@ -176,8 +176,15 @@ const mapDispatchToProps = {
 	sendLoginEmail: requestEmailLoginLink,
 };
 
+const ConnectedEmailLoginBox = connect(
+	mapStateToProps,
+	mapDispatchToProps,
+)(EmailLoginBoxSection);
+
 const EmailLoginBox = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(EmailLoginBoxSection),
-);
+	ConnectedEmailLoginBox,
+) as React.ComponentType<{
+	onSend?: (email: string) => void;
+}>;
 
 export default EmailLoginBox;

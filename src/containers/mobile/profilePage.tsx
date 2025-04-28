@@ -5,6 +5,7 @@ import Link from 'next/link';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -14,13 +15,14 @@ import LoadingDots from 'Components/common/loadingDots';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Modal from 'Components/common/modal';
+import { SavedCardCount } from 'Components/common/profileSection/savedCardSection/SavedCardCount';
 import SocialMedia from 'Components/common/socialMedia';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
-import { trackPageView } from 'Utils/analytics';
+import { trackEvent, trackPageView } from 'Utils/analytics';
 import { getDefaultCurrency } from 'Utils/cityUtils';
 import { convertibleFormatPrice, debounce } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -46,7 +48,7 @@ import { fetchCurrencies } from 'Thunks/currency';
 import { fetchUserDetails, signOut, updateAffiliateDetails } from 'Thunks/user';
 import { changePage } from 'Actions/page';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	PAGE_TYPE,
 	PROFILE_PAGE_MODAL,
@@ -323,6 +325,10 @@ const UserDetailsWrapper = styled.div`
 	border-bottom: 1px solid ${colors.GREY_DS.G6};
 `;
 
+const rightSideContentStyles = css({
+	paddingBottom: 'space.3',
+});
+
 type ProfilePageElementsProps = {
 	params?: any;
 	helmetFunctions?: any;
@@ -503,6 +509,38 @@ class ProfilePageElements extends React.Component<
 		);
 	}
 
+	getSavedCardsInfo = () => {
+		const { user } = this.props;
+		const isDektop = PlatformUtils.isDesktop();
+		if (!user || isDektop) return null;
+
+		return (
+			<div className='profile-page-item'>
+				<Link
+					href={`/profile/saved-cards`}
+					onClick={() => {
+						trackEvent({
+							eventName: 'Account Page Option Clicked',
+							[ANALYTICS_PROPERTIES.SECTION_NAVIGATION_OPTION_TYPE]:
+								'Saved Cards',
+						});
+					}}
+				>
+					<div className='left-side'>
+						<LSpan>{strings.SAVED_CARDS.TITLE}</LSpan>
+					</div>
+
+					<div className='right-side'>
+						<span className={rightSideContentStyles}>
+							<SavedCardCount />
+						</span>
+						<RightNoTailArrow className='down-arrow' />
+					</div>
+				</Link>
+			</div>
+		);
+	};
+
 	getCityInfo() {
 		const { currentCity, params } = this.props;
 		const { lang } = params;
@@ -526,7 +564,9 @@ class ProfilePageElements extends React.Component<
 						href={`${lang ? '/[lang]' : ''}/cities`}
 						as={`${lang ? `/${lang}` : ''}/cities`}
 					>
-						<span>{cityName}</span>
+						<span className={rightSideContentStyles}>
+							{cityName}
+						</span>
 					</Link>
 					<RightNoTailArrow className='down-arrow' />
 				</div>
@@ -823,7 +863,9 @@ class ProfilePageElements extends React.Component<
 				</div>
 				{currentCurrencyCode ? (
 					<div className='right-side'>
-						<span>{currentCurrencyCode}</span>
+						<span className={rightSideContentStyles}>
+							{currentCurrencyCode}
+						</span>
 						<RightNoTailArrow className='down-arrow' />
 					</div>
 				) : null}
@@ -844,7 +886,7 @@ class ProfilePageElements extends React.Component<
 
 				<Conditional if={languages}>
 					<div className='right-side'>
-						<span>
+						<span className={rightSideContentStyles}>
 							{
 								// @ts-expect-error TS(2532): Object is possibly 'undefined'.
 								languages.find(
@@ -951,7 +993,9 @@ class ProfilePageElements extends React.Component<
 					{this.getChangeCurrency()}
 					{this.getPriceMarkupLink()}
 					{this.getWalletInfo()}
+					{this.getSavedCardsInfo()}
 					{this.getAcounDeleteSection()}
+
 					{this.getHelpSection()}
 					{this.getLegalSection(lang)}
 					{user ? (

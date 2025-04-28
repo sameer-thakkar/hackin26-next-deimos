@@ -109,6 +109,18 @@ const closeLoginModal = (state: any) => ({
 	isLoginModalOpen: false,
 });
 
+/* Hides the email login option in the login modal. */
+const shouldHideEmailLogin = (state: any, action: any) => ({
+	...state,
+	shouldHideEmailLogin: action.shouldHideEmailLogin,
+});
+
+/* Changes the save card flow enabled state. */
+const isSaveCardFlowEnabled = (state: any, action: any) => ({
+	...state,
+	isSaveCardFlowEnabled: action.isSaveCardFlowEnabled,
+});
+
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
 export const userStore = (state = initialStateReducer, action) => {
 	switch (action.type) {
@@ -144,6 +156,12 @@ export const userStore = (state = initialStateReducer, action) => {
 		}
 		case ActionTypes.CLOSE_LOGIN_MODAL: {
 			return closeLoginModal(state);
+		}
+		case ActionTypes.SET_SHOULD_HIDE_EMAIL_LOGIN: {
+			return shouldHideEmailLogin(state, action);
+		}
+		case ActionTypes.ENABLED_SAVE_CARD_FLOW: {
+			return isSaveCardFlowEnabled(state, action);
 		}
 		case ActionTypes.SET_SANDBOX_ID: {
 			return setSandboxID(state, action);
