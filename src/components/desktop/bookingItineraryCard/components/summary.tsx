@@ -143,6 +143,10 @@ const partnerInfoLabel = css({
 const inlineEl = css({
 	display: 'inline',
 	textAlign: 'left',
+
+	'& > *': {
+		display: 'inline',
+	},
 });
 
 export const Summary = ({
@@ -293,7 +297,7 @@ export const Summary = ({
 					className={inlineEl}
 				>{`${strings.PARTNER_INFO.SUPPLIED_BY} `}</div>
 				<LinkCTA
-					as='button'
+					as='div'
 					text={getSupplyPartnersFormattedName(
 						supplyPartnersLegalInfo as TSupplyPartnersLegalInfo[],
 					)}

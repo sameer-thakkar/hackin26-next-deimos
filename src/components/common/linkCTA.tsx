@@ -25,6 +25,10 @@ function LinkCTA<Tag extends TLinkElementTypes>({
 		return <EeveeLink as='anchor' href={href} text={text} {...restProps} />;
 	}
 
+	if (as === 'div') {
+		return <EeveeLink as='div' text={text} {...restProps} />;
+	}
+
 	if (as === 'button') {
 		return <EeveeLink as='button' text={text} {...restProps} />;
 	}

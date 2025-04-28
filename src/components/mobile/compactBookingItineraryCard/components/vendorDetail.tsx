@@ -22,6 +22,10 @@ const layoutStyle = css({
 const inlineELStyle = css({
 	display: 'inline',
 	textAlign: 'left',
+
+	'& > *': {
+		display: 'inline',
+	},
 });
 
 export const VendorDetails = ({
@@ -54,7 +58,7 @@ export const VendorDetails = ({
 				{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
 			</div>
 			<LinkCTA
-				as='button'
+				as='div'
 				text={getSupplyPartnersFormattedName(supplyPartnersLegalInfo)}
 				size='small'
 				className={inlineELStyle}
