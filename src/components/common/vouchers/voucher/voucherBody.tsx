@@ -6,7 +6,6 @@ import dayjs from 'dayjs';
 
 import type { IRedemptionInstruction } from '@headout/aqua';
 import {
-	AdditionalInformation,
 	getHideProtectedTicket,
 	RedemptionGeneralInstructions,
 	RedemptionLocation,
@@ -46,6 +45,7 @@ import {
 
 import { strings } from 'Constants/strings';
 
+import { AdditionalInformation } from './AdditionalInformation';
 import { ImageViewer } from './imageViewer';
 import type { TVoucherData } from './interface';
 import {
