@@ -214,8 +214,6 @@ export const ANALYTICS_PROPERTIES = {
 	EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD:
 		'Experience card in Vertical Collection Card',
 	SELECTED_PAYMENT_TIME: 'Selected Payment Time',
-	SCROLL_TYPE: 'Scroll Type',
-	THEME: 'Theme',
 	REFERRER_COLLECTION_ID: 'Referrer Collection ID',
 	FILTER_CRITERIA: 'Filter Criteria',
 	NUMBER_OF_REVIEWS: 'Number Of Reviews',
@@ -454,10 +452,6 @@ export const ANALYTICS_EVENTS = {
 	REVIEW_SORT_BY_CLICKED: 'Review Sort By Clicked',
 	REVIEW_FILTER_CLICKED: 'Review Filter Clicked',
 	SORT_BY_POPUP_SHOWN: 'Sort By Popup Shown',
-	TOFU_WHATSAPP_WIDGET: {
-		CTA_CLICKED: 'Whatsapp Widget CTA Clicked',
-		MESSAGE_CARD_SCROLL: 'Whatsapp Widget Message Card Scroll',
-	},
 	DROPS_BANNER_SHOWN: 'Drops Banner Shown',
 	DROPS_BANNER_CTA_CLICKED: 'Drops Banner CTA Clicked',
 };
@@ -512,7 +506,6 @@ export const CITY_PAGE = {
 	DO_MORE_SAVE_MORE: 'Do more, save more',
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
-	WHATSAPP_WIDGET: 'Whatsapp Widget',
 };
 
 export const PRODUCT_PAGE = {

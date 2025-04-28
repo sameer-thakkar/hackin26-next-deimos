@@ -12,10 +12,6 @@ import {
 	rotateSvgPageLoaderGroup,
 } from 'Components/common/svgPageLoader';
 import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
-import {
-	slideDownKeyframe,
-	slideUpKeyframe,
-} from 'Components/mobile/whatsAppWidget/styles';
 
 export const globalStyles = defineGlobalStyles({
 	'*': {
@@ -1015,8 +1011,6 @@ export const keyframeTokens = defineKeyframes({
 	loadingDotsAnimation,
 	float,
 	floatReverse,
-	slideUpKeyframe,
-	slideDownKeyframe,
 	rotateSvgPageLoaderGroup,
 	rotateSvgPageLoaderDashOffset,
 	...animations,

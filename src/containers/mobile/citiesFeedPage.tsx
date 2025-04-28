@@ -128,13 +128,6 @@ const PersonaAffinityEntryBox = dynamic(
 			/* webpackChunkName: 'PersonaAffinityEntryBox' */ 'Containers/common/personaAffinity/entryBox'
 		),
 );
-const WhatsAppWidget = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'WhatsAppWidget' */
-			'Components/mobile/whatsAppWidget'
-		),
-);
 const CityPageProductFeed = dynamic(
 	() =>
 		import(
@@ -596,9 +589,6 @@ const CitiesPageElements = ({
 						sortType={SORT_TYPE.POPULARITY}
 						filterType={CITY_FILTER_TYPE.COMBOS}
 					/>
-					<Conditional if={cityCode === 'DUBAI'}>
-						<WhatsAppWidget />
-					</Conditional>
 
 					{customWidgets?.map(
 						({
