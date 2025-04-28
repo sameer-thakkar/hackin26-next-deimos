@@ -289,7 +289,7 @@ class BookingFlowData extends Component<
 
 		// Fetch saved cards when user data becomes available
 		if (!prevProps.user && user) {
-			onFetchSavedCards?.({ lang });
+			onFetchSavedCards?.({ lang, skipApiCall: !user });
 		}
 
 		// Solution for Google Pay ranking fix (https://headout.atlassian.net/browse/PAY-48)
@@ -726,6 +726,7 @@ class BookingFlowData extends Component<
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 			host,
+			user,
 		} = this.props;
 		const { userCountryCode } = userGeoLocation;
 		const { hasMadeSecondPaymentGatewayCall } = this.state;
@@ -750,7 +751,7 @@ class BookingFlowData extends Component<
 				cookies,
 				...(merchantInfo && { merchantInfo }),
 			}),
-			onFetchSavedCards?.({ lang }),
+			onFetchSavedCards?.({ lang, skipApiCall: !user }),
 		]);
 	};
 

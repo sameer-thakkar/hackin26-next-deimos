@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { fetchSavedCards } from 'src/thunks/paymentGateway';
 import type { TSavedCard } from 'src/types/pricing';
-import { getSavedCards } from 'src/utils/stateUtils';
+import { getSavedCards, getUser } from 'src/utils/stateUtils';
 
 interface UseGetSavedCardsResult {
 	savedCards: TSavedCard[] | null;
@@ -26,6 +26,7 @@ export const useGetSavedCards = (): UseGetSavedCardsResult => {
 	const [error, setError] = useState<Error | null>(null);
 
 	const savedCards = useSelector((state: any) => getSavedCards(state));
+	const user = useSelector((state: any) => getUser(state));
 
 	// Fix noSavedCards logic - separate error state from empty state
 	const noSavedCards =
@@ -38,7 +39,12 @@ export const useGetSavedCards = (): UseGetSavedCardsResult => {
 		try {
 			setIsLoading(true);
 			setError(null);
-			dispatch(fetchSavedCards({ lang: lang as string }));
+			dispatch(
+				fetchSavedCards({
+					lang: lang as string,
+					skipApiCall: !user,
+				}),
+			);
 		} catch (err) {
 			setError(
 				err instanceof Error
@@ -48,7 +54,7 @@ export const useGetSavedCards = (): UseGetSavedCardsResult => {
 		} finally {
 			setIsLoading(false);
 		}
-	}, [dispatch, lang]);
+	}, [dispatch, lang, user]);
 
 	useEffect(() => {
 		fetchCards();

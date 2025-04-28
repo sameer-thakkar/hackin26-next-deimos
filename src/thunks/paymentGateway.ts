@@ -141,10 +141,17 @@ export const fetchPaymentGateway =
 			});
 	};
 
-export type TFetchavedCardsProps = { lang?: string };
+export type TFetchavedCardsProps = {
+	lang?: string;
+	skipApiCall?: boolean;
+};
 export const fetchSavedCards =
-	({ lang = 'en' }: TFetchavedCardsProps) =>
+	({ lang = 'en', skipApiCall = false }: TFetchavedCardsProps) =>
 	async (dispatch: (...args: any[]) => void) => {
+		if (skipApiCall) {
+			return;
+		}
+
 		const baseUrl = `${getApiBaseUrl()}/api/v1/payment/saved-cards`;
 
 		const langParam = getApiLanguageParameter(lang);
