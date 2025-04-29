@@ -650,7 +650,8 @@ class AppElements extends App<Props> {
 		const pageSpecificProperties = this.getPageSpecificProperties(
 			state ?? store.getState(),
 		);
-		const { country } = citiesMap[currentCityCode] ?? {};
+		const { country, displayName: cityDisplayName } =
+			citiesMap[currentCityCode] ?? {};
 		const { currency, code: countryCode, displayName } = country ?? {};
 
 		const countryName = getCountryName(countryCode);
@@ -674,6 +675,7 @@ class AppElements extends App<Props> {
 			host,
 			path: asPath,
 			currentCity: currentCityCode,
+			cityDisplayName,
 			currentPageType: currentPage,
 			currentLanguage: lang ? lang.toUpperCase() : 'EN',
 			pageId: (query && id) || null,

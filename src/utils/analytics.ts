@@ -476,12 +476,14 @@ export const setCustomDimensions = (values: any) => {
 		currentPageType,
 		layoutType,
 		countryName,
+		cityDisplayName,
 	} = values;
 	const dimensionsMap = {
 		[ANALYTICS_PROPERTIES.PLATFORM_NAME]: platform,
 		[ANALYTICS_PROPERTIES.SIGNED_IN]: isSignedIn,
 		[ANALYTICS_PROPERTIES.HSID]: hsId,
 		[ANALYTICS_PROPERTIES.CITY]: currentCity,
+		[ANALYTICS_PROPERTIES.CITY_LOCALISED_NAME]: cityDisplayName,
 		[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,
 		[ANALYTICS_PROPERTIES.PAGE_TYPE]: currentPageType,
 		[ANALYTICS_PROPERTIES.LAYOUT_TYPE]: layoutType,

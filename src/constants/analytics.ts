@@ -67,6 +67,7 @@ export const ANALYTICS_PROPERTIES = {
 	ITINERARY_ID: 'Itinerary ID',
 	COUNTRY: 'Country',
 	COUNTRY_LOCALISED_NAME: 'Country Localised Name',
+	CITY_LOCALISED_NAME: 'City Localised Name',
 	COUNTRY_CODE: 'Country Code',
 	EXPERIENCE_NAME: 'Experience Name',
 	CATEGORY_ID: 'Category ID',
