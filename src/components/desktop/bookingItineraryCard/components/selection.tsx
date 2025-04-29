@@ -1,5 +1,4 @@
 import type { ReactElement } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -20,7 +19,6 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { trackEvent } from 'Utils/analytics';
 import {
 	checkIfGrandPrixProduct,
-	getBookingFlowRoute,
 	getBookingFlowUrl,
 	isExternalSeatmapProduct,
 } from 'Utils/bookingFlowUtils';
@@ -34,7 +32,6 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
-import { getSandboxID } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
@@ -200,7 +197,6 @@ export const SelectionLayout = ({
 	description,
 	children,
 	editUrl,
-	editRoute,
 	shouldShowEditLink = true,
 	isOpenDated,
 	getTicketValidityForOpenDated,
@@ -216,7 +212,6 @@ export const SelectionLayout = ({
 	description: string | [string[]];
 	children: ReactElement;
 	editUrl?: string;
-	editRoute: string;
 	shouldShowEditLink?: boolean;
 	onClick?: () => void;
 	isOpenDated?: boolean;
@@ -229,7 +224,7 @@ export const SelectionLayout = ({
 	isMobile?: boolean;
 	isEditHyperLink?: boolean;
 }) => {
-	const { push } = useRouter();
+	const { back } = useRouter();
 	const isVariantEdit = editUrl?.includes('date');
 	const getTruncatedDesription = () => {
 		const capitalizedDescription = capitalizeOnlyFirstLetter(description);
@@ -247,7 +242,7 @@ export const SelectionLayout = ({
 		}
 		if (shouldShowEditLink && !isOpenDated) {
 			onClick?.();
-			push(editRoute, editUrl);
+			back();
 		}
 	};
 
@@ -358,9 +353,6 @@ export const Selection = ({
 	isEditButtonHyperLink?: boolean;
 	onEditButtonClick?: (index: number) => void;
 }) => {
-	const { query } = useRouter();
-	const hsid = useSelector(state => getSandboxID(state));
-
 	const {
 		booking,
 		pricing,
@@ -396,16 +388,6 @@ export const Selection = ({
 
 	const { selectedVariantId, selectedTourId, isExperimentalFlow } = booking;
 
-	const slotEditRoute = getBookingFlowRoute({
-		lang,
-		stage: isExternalSeatmap
-			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
-			: editStage,
-		...(isExperimentalFlow && {
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		}),
-	});
 	const slotEditUrl = getBookingFlowUrl({
 		id: product?.id,
 		lang,
@@ -422,18 +404,6 @@ export const Selection = ({
 		isMobile: isMobile || isMobileStrip,
 	});
 
-	const lastStageRoute = getBookingFlowRoute({
-		lang,
-		stage: isExternalSeatmap
-			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
-			: lastStage,
-		date: selectedDate,
-		time: selectedTime,
-		...(isExperimentalFlow && {
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		}),
-	});
 	const lastStageUrl = getBookingFlowUrl({
 		id: product?.id,
 		lang,
@@ -498,7 +468,6 @@ export const Selection = ({
 					isMobileStrip={isMobileStrip}
 					isMobile={isMobile}
 					description={slotDescription}
-					editRoute={slotEditRoute}
 					editUrl={slotEditUrl}
 					isEditHyperLink={isEditButtonHyperLink}
 					isOpenDated={isOpenDated}
@@ -542,7 +511,6 @@ export const Selection = ({
 				<SelectionLayout
 					isMobileStrip={isMobileStrip}
 					description={getTourLanguageList()}
-					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}
 					shouldTruncateDescription={shouldTruncateDescription}
@@ -593,7 +561,6 @@ export const Selection = ({
 					isMobileStrip={isMobileStrip}
 					isMobile={isMobile}
 					description={ticketDescriptionWithDefault}
-					editRoute={lastStageRoute}
 					editUrl={lastStageUrl}
 					shouldShowEditLink={!booking.instantCheckout}
 					shouldTruncateDescription={shouldTruncateDescription}
@@ -634,7 +601,6 @@ export const Selection = ({
 					shouldTruncateDescription={false}
 					description={getTicketValidityDescription()}
 					shouldShowEditLink={false}
-					editRoute=''
 				>
 					<Icon
 						width={filterIconDimension}

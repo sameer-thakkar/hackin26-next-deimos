@@ -848,9 +848,16 @@ class CustomFields extends React.Component<any, any> {
 				<FormElement
 					size='full'
 					title={displayNameLabel}
-					subtitle={subText}
+					subtitle={subText || undefined}
 					error={showErrorMessage}
 					forElement={customID}
+					css={{
+						'input[id^="phone-model"]': {
+							marginBottom: !subText
+								? '-0.25rem !important'
+								: undefined,
+						},
+					}}
 				>
 					<Input
 						height={null}

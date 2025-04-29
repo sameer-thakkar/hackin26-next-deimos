@@ -925,7 +925,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		return (
 			<Container align='center'>
-				<ContainerItem>
+				<ContainerItem
+					css={{
+						marginRight: '0.25rem',
+					}}
+				>
 					<Icon src={Lightning} height={2} />
 				</ContainerItem>
 				<ContainerItem tailwind='ml-.5'>

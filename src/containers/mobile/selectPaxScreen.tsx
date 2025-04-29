@@ -154,6 +154,7 @@ const PaxSelectionWrapper = styled.div<{
 	.popup-header {
 		padding-top: 1.5rem;
 		padding-bottom: 1rem;
+		margin-bottom: 1.25rem;
 	}
 
 	&:has(.rnpl-banner) {
@@ -228,13 +229,16 @@ const SelectPaxScreenWrapper = styled.div<{
 				$hasBooster,
 				$usingScarcityBoosters,
 				$showPaxSelectionLevelBooster,
-			}) =>
-				($experimentalSelectScreen && !$hasBooster) ||
-				($usingScarcityBoosters && !$showPaxSelectionLevelBooster)
+				$paxSelectionInfo,
+			}) => {
+				return ($experimentalSelectScreen && !$hasBooster) ||
+					(!$paxSelectionInfo && !$hasBooster) ||
+					($usingScarcityBoosters && !$showPaxSelectionLevelBooster)
 					? 'margin-top: 0;'
 					: $hasSharedInventory
 					? 'margin-top: 1.5rem'
-					: 'margin-top: 1rem'}
+					: 'margin-top: 1rem';
+			}}
 		}
 	}
 
@@ -491,6 +495,14 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			usingScarcityBoosters &&
 			inventory?.paxAvailability?.length === 1;
 
+		const hasBoosters =
+			remainingText &&
+			(hasSharedInventory ||
+				(paxAvailability as PaxAvailability[]).every(
+					availability => availability.remaining > 20,
+				)) &&
+			shouldShowRemainingAvailabilityText;
+
 		return (
 			<>
 				<SelectPaxScreenWrapper
@@ -500,14 +512,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					}
 					$paxSelectionInfo={!!paxSelectionInfo}
 					$experimentalSelectScreen={booking?.isExperimentalFlow}
-					$hasBooster={
-						remainingText &&
-						(hasSharedInventory ||
-							(paxAvailability as PaxAvailability[]).every(
-								availability => availability.remaining > 20,
-							)) &&
-						shouldShowRemainingAvailabilityText
-					}
+					$hasBooster={hasBoosters}
 					$showPaxSelectionLevelBooster={
 						showPaxSelectionLevelBooster ||
 						showPaxSelectionLevelTicketsRemainingBooster

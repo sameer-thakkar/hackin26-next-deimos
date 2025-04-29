@@ -332,10 +332,19 @@ const TourSelectionAndPax = ({
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
-	const { push, asPath } = useRouter();
+	const { push, asPath, back } = useRouter();
 	const removeBottomPadding = totalFees <= 0 && isLastTour;
 
 	const onTourEdit = () => {
+		if (!isMobile) {
+			back();
+			trackAnalytics({
+				type: 'Combo Product',
+				id: productId,
+			});
+			return;
+		}
+
 		const query = getQueryObjectFromUrl(window?.location.href || asPath);
 		const modifiedQuery = {
 			...query,

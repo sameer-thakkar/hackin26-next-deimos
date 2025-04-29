@@ -15,7 +15,11 @@ import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
-import { getSelectSlotDateTime, getTotalGuestCount } from 'Utils/bookingUtils';
+import {
+	getPeopleDisplayDescription,
+	getSelectSlotDateTime,
+	getTotalGuestCount,
+} from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import {
@@ -92,6 +96,7 @@ export const ItinerarySelectionDetails = ({
 	);
 
 	const guestCount = getTotalGuestCount(booking);
+	const paxDescription = getPeopleDisplayDescription(booking, pricing);
 	const isSeatNameAndNumber = Array.isArray(ticketDescription);
 
 	const ticketValidity = getTicketValidityByTourId({
@@ -167,14 +172,7 @@ export const ItinerarySelectionDetails = ({
 									guestCount ?? 0,
 								)}
 							</>
-							<>
-								{`${guestCount} ${
-									guestCount > 1
-										? strings.CP_PERSON_TYPES.GENERAL.plural
-										: strings.CP_PERSON_TYPES.GENERAL
-												.singular
-								}`}
-							</>
+							<>{paxDescription}</>
 						</RenderOneOf>
 					</Text>
 				</RowLayout>

@@ -27,7 +27,7 @@ export const Text = styled.div<{ $allowOverflow?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 	${({ $allowOverflow }) => !$allowOverflow && overflowDisableWithEllipses}
 	color: ${colors.GREY_DS.G2};
-	margin-top: -1px;
+	line-height: 1.4;
 `;
 
 export const TextSmall = styled(Text)`
@@ -54,7 +54,7 @@ export const RowLayout = styled.div`
 	display: grid;
 	grid-template-columns: auto 1fr;
 	column-gap: 6px;
-	align-items: flex-start;
+	align-items: center;
 	color: ${colors.GREY[66]};
 `;
 

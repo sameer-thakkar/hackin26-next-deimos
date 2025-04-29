@@ -157,8 +157,9 @@ export const PromoCode = ({
 		clearPromoCode,
 		setShowPromoSuccessModal,
 	} = usePromoCode({ isCombo, onPromoCodeApply, onPromoCodeInputChange, id });
-	const [hasPromocodeTriggerOpened, setHasPromocodeTriggerOpened] =
-		useState(false);
+	const [hasPromocodeTriggerOpened, setHasPromocodeTriggerOpened] = useState(
+		!!couponError,
+	);
 	const [hasPromoValueChanged, setPromoValueChanged] = useState(false);
 	const [hasClearedPromoCode, setHasClearedPromoCode] = useState(false);
 	const inputWrapperRef = useRef<HTMLDivElement>(null);

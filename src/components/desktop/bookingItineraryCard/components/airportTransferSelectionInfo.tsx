@@ -60,16 +60,8 @@ export const AirportTransferSelectionInfo = () => {
 	const quoteId = router.query.airportTransferQuoteId;
 
 	const handleEdit = () => {
-		router.replace({
-			pathname: `/${lang}/book/${productId}/select`,
-			query: {
-				locationData: router.query.locationData,
-				transferType: router.query.transferType,
-				pickupDate: router.query.pickupDate,
-				pickupTime: router.query.pickupTime,
-				paxAndLuggage: router.query.paxAndLuggage,
-			},
-		});
+		router.back();
+		return;
 	};
 
 	const [vehicleCategory, setVehicleCategory] = useState('');
