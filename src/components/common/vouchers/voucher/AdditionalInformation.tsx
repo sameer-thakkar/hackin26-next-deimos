@@ -14,7 +14,9 @@ export const AdditionalInformation = ({
 			data-testid='qaid-additional-information'
 			className={styles.container}
 			dangerouslySetInnerHTML={{
-				__html: DOMPurify.sanitize(additionalInformation),
+				__html: DOMPurify.sanitize(additionalInformation, {
+					ADD_ATTR: ['target'],
+				}),
 			}}
 		/>
 	);
