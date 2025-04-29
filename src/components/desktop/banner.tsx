@@ -166,8 +166,8 @@ const Banner = ({
 					aria={{
 						label: altText,
 					}}
+					imageDensity={1.2}
 					priortizeImage={bannerIndex === 0}
-					imageDensity={2.1}
 				/>
 			) : (
 				<Image
@@ -177,7 +177,6 @@ const Banner = ({
 					layout={'responsive'}
 					priority={renderImage}
 					alt={altText}
-					density={2.1}
 				/>
 			)}
 		</SliderImageWrapper>

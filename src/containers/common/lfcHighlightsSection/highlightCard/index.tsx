@@ -96,7 +96,6 @@ export const HighlightCard = ({
 						width={270}
 						src={imageUrl ?? ''}
 						alt={name}
-						density={2.1}
 					/>
 				</div>
 				<div className='card-content'>

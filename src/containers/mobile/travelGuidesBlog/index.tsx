@@ -95,7 +95,6 @@ const TravelGuidesBlog = ({ items, index }: TTravelGuidesBlogProps) => {
 									alt={alt}
 									height={height}
 									width={width}
-									density={2.1}
 								/>
 							</div>
 							<div className={blogItemStyles.textContainer}>

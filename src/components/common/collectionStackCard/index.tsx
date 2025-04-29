@@ -110,7 +110,6 @@ const CollectionStackCard = ({
 								height={IMAGE_HEIGHT}
 								width={IMAGE_WIDTH}
 								useEmptyPlaceholder
-								density={2.1}
 							/>
 						</div>
 					</Conditional>
@@ -127,7 +126,6 @@ const CollectionStackCard = ({
 									url: cardImageUrl,
 									altText: cardImageAltText,
 								}}
-								imageDensity={2.1}
 							/>
 						</div>
 					</Conditional>

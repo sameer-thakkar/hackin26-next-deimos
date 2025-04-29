@@ -77,7 +77,6 @@ const LogoSection: React.FC<
 					priority
 					layout={layout}
 					{...logoDimensions}
-					density={2.1}
 				/>
 				<Conditional if={showPoweredLogo}>
 					<PoweredByHeadout className='powered-by-headout' />

@@ -209,7 +209,6 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 							{strings.COOKIE_CONSENT.HEADING}
 						</div>
 						<Image
-							density={2.1}
 							height={64}
 							width={126}
 							alt='privacy icon'

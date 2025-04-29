@@ -290,7 +290,6 @@ const CollectionCard = ({
 				width={48}
 				height={48}
 				alt={displayName}
-				density={2.1}
 			/>
 			<CollectionContentInfo>
 				<LSpan className={'collection-name'}>{displayName}</LSpan>
