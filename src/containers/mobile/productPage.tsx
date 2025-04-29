@@ -7,6 +7,7 @@ import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import type { EReviewRatingFilter , EReviewSortType } from '@headout/espeon/types';
 
 import withCookies from 'HOC/withCookies';
 
@@ -81,6 +82,7 @@ import {
 } from 'Utils/urlUtils';
 
 import { updateUserAttributes } from 'Actions/user';
+import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
 import {
 	ANALYTICS_EVENTS,
@@ -632,6 +634,10 @@ class ProductPageElements extends ProductPageBase {
 		isStickySectionNavigationObservableInitialized: false,
 		isItinerarySwipeSheetOpen: false,
 		selectionStage: BROADWAY_SECTION_STATES.DEFAULT,
+		userReviews: [],
+		reviewRatingFilter: null,
+		reviewSortType: null,
+		mediaFilter: false,
 	};
 
 	componentDidMount() {
@@ -642,6 +648,12 @@ class ProductPageElements extends ProductPageBase {
 			}
 			removePageQuery(QUERY_PARAM.VARIANT_ID);
 		}
+
+		const userReviews = getReviewsWithImageUrls(this.props.reviews);
+
+		this.setState({
+			userReviews,
+		});
 
 		this.setMachineTranslateCalloutBannerVisibility();
 		this.sendAnalyticsEvents();
@@ -738,6 +750,30 @@ class ProductPageElements extends ProductPageBase {
 	handleNextStepModalClick = (val: boolean) => {
 		this.setState({
 			nextStepCTAClicked: val,
+		});
+	};
+
+	handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
+		this.setState({
+			reviewRatingFilter: filter,
+		});
+	};
+
+	handleReviewSortChange = (sort: EReviewSortType | null) => {
+		this.setState({
+			reviewSortType: sort,
+		});
+	};
+
+	handleMediaFilterChange = (hasMediaFilter: boolean) => {
+		this.setState({
+			mediaFilter: hasMediaFilter,
+		});
+	};
+
+	handleReviewsDataChange = (reviews: TReviewMediasResponse['items']) => {
+		this.setState({
+			userReviews: reviews,
 		});
 	};
 
@@ -854,7 +890,6 @@ class ProductPageElements extends ProductPageBase {
 			ratingsSplit,
 			reviewCountries,
 		} = reviewsDetails;
-		const userReviews = getReviewsWithImageUrls(reviews);
 		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
 
 		const header = (
@@ -868,7 +903,10 @@ class ProductPageElements extends ProductPageBase {
 		const body = (
 			<ReviewOverlayWrapper>
 				<ReviewSection
-					userReviews={userReviews}
+					userReviews={this.state.userReviews}
+					initialReviewRatingFilter={this.state.reviewRatingFilter}
+					initialReviewSortType={this.state.reviewSortType}
+					initialMediaFilter={this.state.mediaFilter}
 					averageRating={averageRating}
 					collapsed={false}
 					compactHeader
@@ -1594,6 +1632,18 @@ class ProductPageElements extends ProductPageBase {
 											this.trackShowMoreReviewsClicks
 										}
 										currentLanguage={this.props.lang}
+										onReviewFilterChange={
+											this.handleReviewFilterChange
+										}
+										onReviewSortChange={
+											this.handleReviewSortChange
+										}
+										onMediaFilterChange={
+											this.handleMediaFilterChange
+										}
+										onReviewsDataChange={
+											this.handleReviewsDataChange
+										}
 									/>
 								</AccordionContentSection>
 							</div>

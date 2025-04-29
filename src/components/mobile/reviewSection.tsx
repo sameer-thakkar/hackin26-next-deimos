@@ -1,7 +1,6 @@
 import React, { Suspense } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-import cookies from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -24,7 +23,6 @@ import type {
 import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
 import { trackEvent } from 'Utils/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	fetchFilteredReviews,
 	getRatingFilterLabel,
@@ -33,6 +31,7 @@ import {
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
+import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
 import {
 	ANALYTICS_EVENTS,
@@ -41,9 +40,7 @@ import {
 } from 'Constants/analytics';
 import {
 	DEFAULT_TOP_REVIEWS_COUNT,
-	HSID_DEFAULT_VALUE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -107,6 +104,13 @@ type Props = {
 	topReviews?: any[];
 	hideUserMedia?: boolean;
 	isInModal?: boolean;
+	initialReviewRatingFilter?: EReviewRatingFilter | null;
+	initialReviewSortType?: EReviewSortType;
+	initialMediaFilter?: boolean;
+	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
+	onReviewSortChange?: (sort: EReviewSortType | null) => void;
+	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
+	onReviewsDataChange?: (reviews: TReviewMediasResponse['items']) => void;
 };
 
 type State = {
@@ -132,11 +136,12 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		allReviews: this.props.userReviews,
 		displaySortOptionsDrawer: false,
 		sortOptionSelected: this.props.sortType,
-		sortType: 'MOST_RELEVANT',
+		sortType: this.props.initialReviewSortType ?? 'MOST_RELEVANT',
 		finalSortType: 'MOST_RELEVANT',
-		reviewRatingFilter: null as EReviewRatingFilter | null,
-		reviewSortType: EReviewSortType.MostRelevant,
-		hasMediaFilter: false,
+		reviewRatingFilter: this.props.initialReviewRatingFilter ?? null,
+		reviewSortType:
+			this.props.initialReviewSortType ?? EReviewSortType.MostRelevant,
+		hasMediaFilter: this.props.initialMediaFilter ?? false,
 		offset: this.props.userReviews
 			? Math.max(5, this.props.userReviews.length || 0)
 			: 0,
@@ -185,6 +190,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				offset: nextOffset,
 				showCount: updatedReviews.length,
 			});
+			this.props.onReviewsDataChange?.(updatedReviews);
 		} catch (error) {
 			this.setState({ isFetching: false });
 			return;
@@ -261,6 +267,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					sortType,
 					0,
 				);
+				this.props.onReviewSortChange?.(sortType);
 			},
 		);
 
@@ -335,6 +342,8 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			() => {
 				const { reviewSortType } = this.state;
 				this.fetchReviews(withImages, rating, reviewSortType, 0);
+				this.props.onReviewFilterChange?.(rating);
+				this.props.onMediaFilterChange?.(withImages);
 			},
 		);
 	};
@@ -594,6 +603,9 @@ class ReviewSection extends React.PureComponent<Props, State> {
 									},
 									() => {
 										this.fetchReviews();
+										this.props.onReviewFilterChange?.(null);
+										this.props.onReviewSortChange?.(null);
+										this.props.onMediaFilterChange?.(false);
 									},
 								);
 							}}

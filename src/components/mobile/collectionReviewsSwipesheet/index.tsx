@@ -1,13 +1,12 @@
+import { useRef } from 'react';
 import { useSelector } from 'react-redux';
 
-import { Button, Text } from '@headout/eevee';
-import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
+import { Button, Swipesheet, Text } from '@headout/eevee';
 
 import ReviewElement from 'Components/common/reviewElement';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import { getRandomImage } from 'Utils/reviewUtils';
 import { getCollectionReviews } from 'Utils/stateUtils';
 
@@ -18,10 +17,13 @@ import type { TCollectionReviewsSwipesheet } from './types';
 
 const CollectionReviewsSwipesheet = ({
 	collectionId,
-	onClose,
 	onCtaClick,
+	open,
+	setOpen,
+	containerRef,
 }: TCollectionReviewsSwipesheet) => {
 	const styles = collectionReviewsSwipesheetRecipe();
+	const contentWrapperRef = useRef<HTMLDivElement>(null);
 	const collectionReviews = useSelector(state => {
 		let reviewData;
 
@@ -31,8 +33,6 @@ const CollectionReviewsSwipesheet = ({
 
 		return reviewData;
 	});
-
-	useBodyScrollLock(true);
 
 	const reviewElements = collectionReviews?.reviews.map(review => (
 		<ReviewElement
@@ -49,35 +49,46 @@ const CollectionReviewsSwipesheet = ({
 	));
 
 	return (
-		<div className={styles.root}>
-			<DraggableBottomSheet
-				sheetHeight='90%'
-				isOverHeader
-				onCloseCompletion={onClose}
-			>
-				<div className={styles.header}>
-					<Text
-						as='h2'
-						textStyle='Semantics/Heading/Small'
-						color='semantic.text.grey.1'
-					>
-						{strings.REVIEW_SECTION.HEADING}
-					</Text>
+		<Swipesheet.Root
+			drag
+			closeOnTapOutside
+			open={open}
+			setOpen={setOpen}
+			variant='85p'
+			container={document.body}
+			scrollingContainerRef={containerRef}
+			zIndex={100002} // 100001 is the z-index of the page header.
+		>
+			<Swipesheet.Portal>
+				<Swipesheet.Overlay />
+				<Swipesheet.Content
+					className={styles.swipesheetContentWrapper}
+					contentWrapperRef={contentWrapperRef}
+				>
+					<div className={styles.header}>
+						<Text
+							as='h2'
+							textStyle='Semantics/Heading/Small'
+							color='semantic.text.grey.1'
+						>
+							{strings.REVIEW_SECTION.HEADING}
+						</Text>
 
-					<Button
-						as='button'
-						size='small'
-						icon={<CloseIcon />}
-						whiteSpace={'nowrap'}
-						// @ts-ignore
-						btnType='transparent'
-						onClick={onClose}
-						className={styles.closeButton}
-					/>
-				</div>
+						<Button
+							as='button'
+							size='small'
+							icon={<CloseIcon />}
+							whiteSpace={'nowrap'}
+							btnType='transparent'
+							onClick={() => setOpen(false)}
+							className={styles.closeButton}
+						/>
+					</div>
 
-				<div className={styles.reviews}>{reviewElements}</div>
-
+					<div className={styles.reviews} ref={containerRef}>
+						{reviewElements}
+					</div>
+				</Swipesheet.Content>
 				<div className={styles.footer}>
 					<div className={styles.footerBlock}>
 						<Button
@@ -86,14 +97,14 @@ const CollectionReviewsSwipesheet = ({
 							btnType='primary'
 							primaryText={strings.CPEX_VIEW_ALL}
 							onClick={() => {
-								onClose();
+								setOpen(false);
 								onCtaClick();
 							}}
 						/>
 					</div>
 				</div>
-			</DraggableBottomSheet>
-		</div>
+			</Swipesheet.Portal>
+		</Swipesheet.Root>
 	);
 };
 

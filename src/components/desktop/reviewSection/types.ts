@@ -1,3 +1,8 @@
+import type {
+	EReviewRatingFilter,
+	EReviewSortType,
+} from '@headout/espeon/types';
+
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
 import type {
 	TFetchReviewsCallback,
@@ -31,4 +36,11 @@ export type TUseReviewsProps = {
 	initialShowCount?: number;
 	ratingsSplit?: Record<number, number>;
 	product: any;
+	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
+	onReviewSortChange?: (sort: EReviewSortType | null) => void;
+	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
+	onReviewsDataChange?: (reviews: TReviewMediasResponse['items']) => void;
+	initialMediaFilter?: boolean;
+	initialReviewSortType?: EReviewSortType | null;
+	initialReviewRatingFilter?: EReviewRatingFilter | null;
 };

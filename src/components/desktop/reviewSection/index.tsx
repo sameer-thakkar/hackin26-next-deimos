@@ -1,9 +1,13 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
 import { Text } from '@headout/eevee';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { Modal } from '@headout/espeon/components/common/Modal';
+import type {
+	EReviewRatingFilter,
+	EReviewSortType,
+} from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -14,6 +18,7 @@ import type { TReviewContentProps } from 'Components/desktop/reviewSection/compo
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
+import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
 import { strings } from 'Constants/strings';
 
@@ -37,6 +42,14 @@ const ReviewSection = ({
 }: TReviewSectionProps) => {
 	const { id } = product;
 	const modalRef = useRef<TModalRef>(null);
+	const [filteredReviews, setFilteredReviews] = useState<
+		TReviewMediasResponse['items']
+	>(userReviews || []);
+	const [pageReviewFilter, setPageReviewFilter] =
+		useState<EReviewRatingFilter | null>(null);
+	const [pageReviewSort, setPageReviewSort] =
+		useState<EReviewSortType | null>(null);
+	const [pageMediaFilter, setPageMediaFilter] = useState<boolean>(false);
 
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
@@ -101,6 +114,18 @@ const ReviewSection = ({
 		travelerMediaData,
 	};
 
+	const handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
+		setPageReviewFilter(filter);
+	};
+
+	const handleReviewSortChange = (sort: EReviewSortType | null) => {
+		setPageReviewSort(sort);
+	};
+
+	const handleMediaFilterChange = (hasMedia: boolean) => {
+		setPageMediaFilter(hasMedia);
+	};
+
 	return (
 		<>
 			<Conditional if={showPopup}>
@@ -119,6 +144,10 @@ const ReviewSection = ({
 						collapsed={false}
 						isPopUp={true}
 						{...commonReviewContentProps}
+						initialMediaFilter={pageMediaFilter}
+						initialReviewSortType={pageReviewSort}
+						initialReviewRatingFilter={pageReviewFilter}
+						userReviews={filteredReviews}
 					/>
 				</Modal>
 			</Conditional>
@@ -128,6 +157,10 @@ const ReviewSection = ({
 					collapsed={collapsed}
 					isPopUp={false}
 					{...commonReviewContentProps}
+					onReviewFilterChange={handleReviewFilterChange}
+					onReviewSortChange={handleReviewSortChange}
+					onMediaFilterChange={handleMediaFilterChange}
+					onReviewsDataChange={setFilteredReviews}
 				/>
 			</Conditional>
 		</>

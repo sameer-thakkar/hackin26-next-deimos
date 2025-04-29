@@ -21,6 +21,13 @@ export const useReviews = ({
 	initialShowCount = 3,
 	ratingsSplit,
 	product,
+	onReviewFilterChange,
+	onReviewSortChange,
+	onMediaFilterChange,
+	onReviewsDataChange,
+	initialMediaFilter = false,
+	initialReviewSortType = EReviewSortType.MostRelevant,
+	initialReviewRatingFilter = null,
 }: TUseReviewsProps) => {
 	const [showCount, setShowCount] = useState(initialShowCount);
 	const [numberOfTimesShowMoreClicked, setNumberOfTimesShowMoreClicked] =
@@ -29,11 +36,12 @@ export const useReviews = ({
 		initialReviews || [],
 	);
 	const [reviewRatingFilter, setReviewRatingFilter] =
-		useState<EReviewRatingFilter | null>(null);
+		useState<EReviewRatingFilter | null>(initialReviewRatingFilter);
 	const [reviewSortType, setReviewSortType] = useState<EReviewSortType>(
-		EReviewSortType.MostRelevant,
+		initialReviewSortType!,
 	);
-	const [hasMediaFilter, setHasMediaFilter] = useState<boolean>(false);
+	const [hasMediaFilter, setHasMediaFilter] =
+		useState<boolean>(initialMediaFilter);
 	const [offset, setOffset] = useState<number | null>(
 		!initialReviews ? 0 : Math.max(5, initialReviews?.length || 0),
 	);
@@ -83,6 +91,7 @@ export const useReviews = ({
 
 				setShowCount(updatedReviews.length);
 				setReviews(updatedReviews);
+				onReviewsDataChange?.(updatedReviews);
 				setOffset(nextOffset);
 			} catch (error) {
 				setIsFetching(false);
@@ -133,6 +142,8 @@ export const useReviews = ({
 			setOffset(0);
 			setReviewRatingFilter(rating);
 			setHasMediaFilter(withImages);
+			onReviewFilterChange?.(rating);
+			onMediaFilterChange?.(withImages);
 			fetchReviews(withImages, rating, reviewSortType);
 		},
 		[fetchReviews, reviewSortType],
@@ -142,6 +153,7 @@ export const useReviews = ({
 		(sortType: EReviewSortType) => {
 			setOffset(0);
 			setReviewSortType(sortType);
+			onReviewSortChange?.(sortType);
 			fetchReviews(hasMediaFilter, reviewRatingFilter, sortType);
 		},
 		[fetchReviews, hasMediaFilter, reviewRatingFilter],
@@ -152,6 +164,9 @@ export const useReviews = ({
 		setReviewRatingFilter(null);
 		setHasMediaFilter(false);
 		setReviewSortType(EReviewSortType.MostRelevant);
+		onReviewFilterChange?.(null);
+		onReviewSortChange?.(null);
+		onMediaFilterChange?.(false);
 		setShowCount(initialReviews?.length || 3);
 		fetchReviews();
 	}, [fetchReviews, initialReviews?.length]);

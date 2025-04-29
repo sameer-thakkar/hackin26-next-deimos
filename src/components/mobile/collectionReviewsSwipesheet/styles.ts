@@ -2,19 +2,16 @@ import { sva } from '@headout/pixie/css';
 
 export const collectionReviewsSwipesheetRecipe = sva({
 	slots: [
-		'root',
 		'reviews',
 		'header',
 		'footer',
 		'footerBlock',
 		'closeButton',
+		'swipesheetContentWrapper',
 	],
 	base: {
-		root: {
-			zIndex: 100002, // This is so that the modal is above the page header.
-			position: 'fixed',
-			overflow: 'hidden',
-			touchAction: 'none',
+		swipesheetContentWrapper: {
+			position: 'relative',
 		},
 		reviews: {
 			padding:
@@ -28,6 +25,7 @@ export const collectionReviewsSwipesheetRecipe = sva({
 			flexDirection: 'column',
 			WebkitOverflowScrolling: 'touch',
 			position: 'relative',
+			paddingBottom: 'space.80',
 
 			'& .mobile-carousel-container': {
 				marginBottom: 0,
@@ -40,7 +38,7 @@ export const collectionReviewsSwipesheetRecipe = sva({
 			padding:
 				'[token(spacing.space.4) token(spacing.space.16) token(spacing.space.16)]',
 			marginTop: 'space.12',
-			position: 'fixed',
+			position: 'absolute',
 			top: 0,
 			left: 0,
 			zIndex: 10000, // This is so that the modal header is above the content.
@@ -54,7 +52,7 @@ export const collectionReviewsSwipesheetRecipe = sva({
 			position: 'fixed',
 			width: '[100%]',
 			bottom: 0,
-			zIndex: 2,
+			zIndex: 100003, // 100002 is the z-index of the swipesheet content.
 			background: 'semantic.surface.light.white',
 		},
 		footerBlock: {

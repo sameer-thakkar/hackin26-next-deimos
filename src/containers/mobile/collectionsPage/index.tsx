@@ -545,6 +545,7 @@ const CollectionsPage = ({
 	poiInfo,
 	query,
 }: any) => {
+	const collectionWrapperRef = useRef<HTMLDivElement>(null);
 	const isUser = useSelector(state => !isBot(state));
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
@@ -882,7 +883,7 @@ const CollectionsPage = ({
 	});
 
 	return (
-		<CollectionWrapper>
+		<CollectionWrapper ref={collectionWrapperRef}>
 			<HelmetUtilities {...helmetFunctions} />
 
 			<Conditional if={isPoiCollection}>
@@ -932,8 +933,10 @@ const CollectionsPage = ({
 				<Conditional if={showReviewsSwipesheet}>
 					<CollectionReviewsSwipesheet
 						collectionId={id}
-						onClose={() => setShowReviewsSwipesheet(false)}
+						open={showReviewsSwipesheet}
+						setOpen={setShowReviewsSwipesheet}
 						onCtaClick={scrollToExperiencesSection}
+						containerRef={collectionWrapperRef}
 					/>
 				</Conditional>
 			</Conditional>

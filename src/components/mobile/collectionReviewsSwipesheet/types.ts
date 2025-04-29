@@ -1,5 +1,7 @@
 export type TCollectionReviewsSwipesheet = {
 	collectionId: string;
-	onClose: () => void;
 	onCtaClick: () => void;
+	open: boolean;
+	setOpen: (open: boolean) => void;
+	containerRef: React.RefObject<HTMLDivElement>;
 };

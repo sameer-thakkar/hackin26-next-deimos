@@ -55,6 +55,13 @@ const ReviewContent = ({
 	totalReviews,
 	onShowAllClick,
 	modalRef,
+	onReviewFilterChange,
+	onReviewSortChange,
+	onMediaFilterChange,
+	onReviewsDataChange,
+	initialMediaFilter,
+	initialReviewSortType,
+	initialReviewRatingFilter,
 }: TReviewContentProps) => {
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit, averageRating, displayConfig } =
@@ -82,6 +89,13 @@ const ReviewContent = ({
 		initialShowCount,
 		product,
 		ratingsSplit,
+		onReviewFilterChange,
+		onReviewSortChange,
+		onMediaFilterChange,
+		onReviewsDataChange,
+		initialMediaFilter,
+		initialReviewSortType,
+		initialReviewRatingFilter,
 	});
 
 	const ratingBarComps: React.ReactNode[] = [];
