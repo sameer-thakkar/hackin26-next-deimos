@@ -930,15 +930,13 @@ const CollectionsPage = ({
 					onReadMoreClick={() => setShowDescription(true)}
 				/>
 
-				<Conditional if={showReviewsSwipesheet}>
-					<CollectionReviewsSwipesheet
-						collectionId={id}
-						open={showReviewsSwipesheet}
-						setOpen={setShowReviewsSwipesheet}
-						onCtaClick={scrollToExperiencesSection}
-						containerRef={collectionWrapperRef}
-					/>
-				</Conditional>
+				<CollectionReviewsSwipesheet
+					collectionId={id}
+					open={showReviewsSwipesheet}
+					setOpen={setShowReviewsSwipesheet}
+					onCtaClick={scrollToExperiencesSection}
+					containerRef={collectionWrapperRef}
+				/>
 			</Conditional>
 
 			<Conditional if={!isPoiCollection}>
