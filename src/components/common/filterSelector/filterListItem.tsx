@@ -2,17 +2,15 @@ import { useLayoutEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
-import { Dropdown } from '@headout/eevee';
-import { COLORS } from '@headout/fresh-aer';
+import { Dropdown, Link } from '@headout/eevee';
+import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 
 import Conditional from 'Components/common/conditional';
 import type { FilterListItemProps } from 'Components/common/filterSelector/inteface';
 import { FilterSelectorListItem } from 'Components/common/filterSelector/styles';
 import Price from 'Components/common/price';
 import SkeletonLoader from 'Components/common/skeletonLoader';
-
-import { CalendarIcon } from 'Assets/svg/bookingPage';
-import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
@@ -150,31 +148,23 @@ export const FilterListItem = ({
 					{tourLang}
 				</div>
 				<Conditional if={!isSoldOut && showClosestAvailable}>
-					<div
-						aria-roledescription='language item button'
-						className='closest-availability'
+					<Link
+						heavy={false}
+						as='button'
+						leadingIcon={<Calendar height={12} width={12} />}
+						trailingIcon={<ChevronRight height={12} width={12} />}
+						linkType='oceanblue'
 						data-qa-marker='language-closest-availability-cta'
+						size='small'
+						text={`${
+							closestAvailable?.isFutureDate
+								? strings.NEXT_AVAILABLE
+								: strings.PREV_AVAILABLE
+						} ${dayjs(
+							closestAvailable?.closestAvailableStrDate,
+						).format('MMMM DD')}`}
 						onClick={clickHandler}
-					>
-						<CalendarIcon
-							width='14'
-							height='14'
-							color={COLORS.TEXT.PEACHY_ORANGE_3}
-						/>
-						<span>
-							{`${
-								closestAvailable?.isFutureDate
-									? strings.NEXT_AVAILABLE
-									: strings.PREV_AVAILABLE
-							} ${closestAvailable?.closestAvailableDate}`}
-						</span>
-						<RightArrowChevron
-							className='right-arrow-chevron'
-							width='10'
-							height='10'
-							color={COLORS.TEXT.PEACHY_ORANGE_3}
-						/>
-					</div>
+					/>
 				</Conditional>
 			</div>
 			<div

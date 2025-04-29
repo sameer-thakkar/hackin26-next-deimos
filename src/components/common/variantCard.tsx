@@ -6,14 +6,15 @@ import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
+import { Button, Link } from '@headout/eevee';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
 
 import { WalletSmall } from 'Assets/svg/rnpl';
-import { InfoIcon, TickSvg } from 'Assets/svg/selectScreen';
+import { TickSvg } from 'Assets/svg/selectScreen';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import useOnScreen from 'Hooks/useOnScreen';
@@ -31,6 +32,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPricing,
@@ -61,7 +63,6 @@ export const StyledVariantCardWrapper = styled.div<{ hideBody: boolean }>`
 		hideBody
 			? 'display: flex; flex-direction: column'
 			: 'display: grid; grid-template-rows: subgrid; grid-row-start: span 2'};
-	grid-row-gap: 1rem;
 	align-content: start;
 	&.default-auto-height {
 		grid-template-rows: 1fr auto;
@@ -104,19 +105,14 @@ const SoldoutText = styled.div`
 
 const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	cursor: pointer;
-	display: grid;
-	grid-template-columns: auto auto;
-	grid-column-gap: 0.25rem;
-	align-items: center;
-	justify-content: left;
-	color: ${colors.PEACHY_ORANGE};
-	margin: ${({ $isInTitle }) => $isInTitle && '0.5rem 0 0'};
-	text-decoration-line: ${({ $isInTitle }) => $isInTitle && 'underline'};
-	svg {
-		height: 1rem;
-		width: 1rem;
-		path {
-			stroke: ${colors.PEACHY_ORANGE};
+	div {
+		display: flex;
+		align-items: center;
+		div {
+			margin: 0;
+		}
+		svg {
+			margin-top: 0.1875rem;
 		}
 	}
 `;
@@ -183,29 +179,27 @@ const NextAvailableBooster = ({
 	closestAvailable,
 	isInTitle,
 }: INextAvailableBoosterProps) => (
-	<ClosestAvailableCTA
-		$isInTitle={isInTitle}
-		onClick={handleNonAvailableTour}
-	>
-		<InfoIcon />
-		<TextBlock
-			as='span'
-			color={colors.PEACHY_ORANGE}
-			className='block'
-			typeSetLabel={
-				isInTitle
-					? TYPE_LABELS.UI_LABEL_SMALL
-					: TYPE_LABELS.UI_LABEL_SMALL_HEAVY
+	<ClosestAvailableCTA>
+		<Link
+			heavy={isInTitle}
+			as='button'
+			leadingIcon={
+				<InfoCircle
+					height={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
+					width={PlatformUtils.isDesktop() ? '1rem' : '0.75rem'}
+				/>
 			}
-		>
-			{`${
+			linkType='oceanblue'
+			size='small'
+			text={`${
 				closestAvailable?.isFutureDate
 					? strings.NEXT_AVAILABLE
 					: strings.PREV_AVAILABLE
 			} ${dayjs(closestAvailable?.closestAvailableStrDate).format(
 				'MMMM DD',
 			)}`}
-		</TextBlock>
+			onClick={handleNonAvailableTour}
+		/>
 	</ClosestAvailableCTA>
 );
 

@@ -48,11 +48,6 @@ export const VariantCardWrapper = styled.div<{
 		display: flex;
 		align-items: end;
 		gap: 0.25rem;
-		span {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-			text-decoration: underline;
-			color: ${COLORS.TEXT.PEACHY_ORANGE_3};
-		}
 	}
 `;
 

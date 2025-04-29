@@ -44,7 +44,7 @@ describe('language list item', () => {
 			initialState: initialStateForGuidedTour,
 		});
 		expect(
-			screen.getByText('Next available on 21st Sep'),
+			screen.getByText('Next available on September 21'),
 		).toBeInTheDocument();
 		expect(screen.getByText('€79')).toBeInTheDocument();
 	});

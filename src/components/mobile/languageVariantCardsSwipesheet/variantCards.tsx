@@ -3,7 +3,9 @@ import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import Button from '@headout/aer/src/atoms/Button';
-import { COLORS } from '@headout/fresh-aer';
+import { Link } from '@headout/eevee';
+import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
+import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 
 import Conditional from 'Components/common/conditional';
 import { notify } from 'Components/common/notify';
@@ -18,8 +20,6 @@ import {
 } from 'Components/mobile/languageVariantCardsSwipesheet/styles';
 
 import { Chevron } from 'Assets/commonSvgs';
-import { CalendarIcon } from 'Assets/svg/bookingPage';
-import { RightArrowChevron } from 'Assets/svg/selectScreen';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -28,6 +28,7 @@ import {
 	isSingleDateProduct,
 } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import { getSavingsPercent, getSavingsString } from 'Utils/productUtils';
 import {
@@ -298,31 +299,54 @@ export const VariantCard = ({
 					/>
 				</VariantBody>
 				<Conditional if={showClosestAvailable}>
-					<div
-						className='closest-availability'
-						data-qa-marker='swipe-sheet-variant-closest-availability-cta'
-						onClick={() => {
-							if (!closestAvailableStrDate) return;
-							handleNonAvailableTour(closestAvailableStrDate);
-							setTimeout(() => onTourSelect(), 0);
-						}}
-					>
-						<CalendarIcon
-							width='14'
-							height='14'
-							color={COLORS.TEXT.PEACHY_ORANGE_3}
-						/>
-						<span>
-							{`${
+					<div>
+						<Link
+							heavy={false}
+							as='button'
+							leadingIcon={
+								<Calendar
+									height={
+										PlatformUtils.isDesktop()
+											? '1rem'
+											: '0.75rem'
+									}
+									width={
+										PlatformUtils.isDesktop()
+											? '1rem'
+											: '0.75rem'
+									}
+								/>
+							}
+							trailingIcon={
+								<ChevronRight
+									height={
+										PlatformUtils.isDesktop()
+											? '1rem'
+											: '0.75rem'
+									}
+									width={
+										PlatformUtils.isDesktop()
+											? '1rem'
+											: '0.75rem'
+									}
+								/>
+							}
+							linkType='oceanblue'
+							size='regular'
+							text={`${
 								closestAvailable?.isFutureDate
 									? strings.NEXT_AVAILABLE
 									: strings.PREV_AVAILABLE
-							} ${closestAvailable?.closestAvailableDate}`}
-						</span>
-						<RightArrowChevron
-							width='10'
-							height='10'
-							color={COLORS.TEXT.PEACHY_ORANGE_3}
+							} ${dayjs(
+								closestAvailable?.closestAvailableStrDate,
+							).format('MMMM DD')}`}
+							onClick={() => {
+								if (!closestAvailableStrDate) return;
+								handleNonAvailableTour(closestAvailableStrDate);
+								setTimeout(() => onTourSelect(), 0);
+							}}
+							className='closest-availability'
+							data-qa-marker='swipe-sheet-variant-closest-availability-cta'
 						/>
 					</div>
 				</Conditional>
