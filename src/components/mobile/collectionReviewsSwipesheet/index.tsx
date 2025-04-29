@@ -38,7 +38,6 @@ const CollectionReviewsSwipesheet = ({
 		<ReviewElement
 			key={review.id}
 			{...review}
-			experimentVariant='Treatment'
 			showCountryFlag={false}
 			reviewerImageUrl={
 				review.reviewerImgUrl ??

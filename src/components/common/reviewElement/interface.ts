@@ -1,7 +1,6 @@
 import type { TReview } from 'ReduxTypes/review';
 
 export type TProps = TReview & {
-	experimentVariant?: string;
 	showCountryFlag?: boolean;
 	reviewerImageUrl?: string | null;
 	compactHeader?: boolean;

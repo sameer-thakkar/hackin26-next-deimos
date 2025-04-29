@@ -70,7 +70,6 @@ const ReviewContent = ({
 		hasMediaFilter,
 		offset,
 		isFetching,
-		experimentVariant,
 		onShowMoreClick,
 		getProcessedReviews,
 		handleFilterChange,
@@ -111,7 +110,6 @@ const ReviewContent = ({
 			getProcessedReviews(showCount).map((userReview: any) => (
 				<ReviewElement
 					key={userReview.id}
-					experimentVariant={experimentVariant}
 					currentLanguage={lang}
 					compactHeader={compactHeader}
 					isPartner={userReview.source === 'PARTNER'}

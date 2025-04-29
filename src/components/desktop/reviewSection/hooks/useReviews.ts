@@ -1,6 +1,5 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
-import cookies from 'nookies';
 
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
@@ -9,14 +8,10 @@ import {
 	getExperiencePageEventCommonProperties,
 	trackEvent,
 } from 'Utils/analytics';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { fetchFilteredReviews } from 'Utils/reviewUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import type { TReviewMediasResponse } from 'ReduxTypes/review';
-
-import { HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 import type { TUseReviewsProps } from '../types';
 
@@ -43,14 +38,8 @@ export const useReviews = ({
 		!initialReviews ? 0 : Math.max(5, initialReviews?.length || 0),
 	);
 	const [isFetching, setIsFetching] = useState(!initialReviews?.length);
-	const [isExperimentTracked, setIsExperimentTracked] = useState(false);
-	const [experimentVariant, setExperimentVariant] = useState<string | null>(
-		null,
-	);
 
 	const language = useSelector(state => getCurrentLanguageCode(state));
-	const cookie = cookies.get();
-	const hsid = cookie['h-sid'];
 
 	const ratingData: Record<number, number> = {
 		5: 0,
@@ -60,22 +49,6 @@ export const useReviews = ({
 		1: 0,
 		...ratingsSplit,
 	};
-
-	useEffect(() => {
-		if (!hsid || hsid === HSID_DEFAULT_VALUE || isExperimentTracked) return;
-
-		if (!isExperimentTracked) {
-			setIsExperimentTracked(true);
-
-			const ABTestingVariant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
-				hsid,
-				true,
-			);
-
-			setExperimentVariant(ABTestingVariant);
-		}
-	}, [hsid]);
 
 	const fetchReviews = useCallback(
 		async (
@@ -192,7 +165,6 @@ export const useReviews = ({
 		hasMediaFilter,
 		offset,
 		isFetching,
-		experimentVariant,
 		fetchReviews,
 		onShowMoreClick,
 		getProcessedReviews,

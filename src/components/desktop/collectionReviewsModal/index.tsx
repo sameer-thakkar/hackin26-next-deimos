@@ -40,7 +40,6 @@ const CollectionReviewsModal = ({
 			<ReviewElement
 				key={key}
 				{...review}
-				experimentVariant='Treatment'
 				showCountryFlag={false}
 				compactHeader={true}
 				reviewerImageUrl={reviewerImageUrl}

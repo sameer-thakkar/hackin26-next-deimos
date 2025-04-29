@@ -117,8 +117,6 @@ type State = {
 	sortOptionSelected: string | undefined;
 	sortType: string;
 	finalSortType: string;
-	experimentVariant: string | null;
-	isExperimentTracked: boolean;
 	reviewRatingFilter: EReviewRatingFilter | null;
 	reviewSortType: EReviewSortType;
 	hasMediaFilter: boolean;
@@ -136,8 +134,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 		sortOptionSelected: this.props.sortType,
 		sortType: 'MOST_RELEVANT',
 		finalSortType: 'MOST_RELEVANT',
-		experimentVariant: null,
-		isExperimentTracked: false,
 		reviewRatingFilter: null as EReviewRatingFilter | null,
 		reviewSortType: EReviewSortType.MostRelevant,
 		hasMediaFilter: false,
@@ -344,34 +340,12 @@ class ReviewSection extends React.PureComponent<Props, State> {
 	};
 
 	componentDidMount() {
-		const cookie = cookies.get();
-		const hsid = cookie['h-sid'];
-
 		if (this.props?.topReviews) {
 			this.setState({
 				topReviewIds: this.props?.topReviews?.map(
 					(review: any) => review.id,
 				),
 			});
-		}
-
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			this.state.isExperimentTracked
-		)
-			return;
-
-		if (!this.state.isExperimentTracked && !this.props.isOnSelectPage) {
-			this.setState({ isExperimentTracked: true });
-
-			const ABTestingVariant = getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.REVIEW_MEDIA_VISIBILITY,
-				hsid,
-				true,
-			);
-
-			this.setState({ experimentVariant: ABTestingVariant });
 		}
 	}
 
@@ -394,7 +368,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 
 		const {
 			showCount,
-			experimentVariant,
 			isFetching,
 			reviewRatingFilter,
 			hasMediaFilter,
@@ -411,7 +384,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				return (
 					<ReviewElement
 						key={index + userReview?.id}
-						experimentVariant={experimentVariant}
 						currentLanguage={currentLanguage}
 						isPartner={userReview.source === 'PARTNER'}
 						{...userReview}
@@ -425,7 +397,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				return (
 					<ReviewElement
 						key={index + userReview?.id}
-						experimentVariant={experimentVariant}
 						currentLanguage={currentLanguage}
 						{...userReview}
 					/>
