@@ -194,6 +194,12 @@ const styles = {
 		willChange: 'transform',
 		boxShadow:
 			'0px -4px 0px 0px #E2E2E280 inset, 0px 2px 6px -2px #E2E2E2, 0px 0px 0px 1px #E2E2E2',
+
+		'@media (min-width: 768px)': {
+			boxShadow:
+				'0px -4px 0px 0px #F8F8F8 inset, 0px 2px 6px -2px #E2E2E2, 0px 0px 0px 1px #E2E2E2',
+			marginRight: '12px',
+		},
 	}),
 
 	scaleDown: css({
@@ -251,6 +257,10 @@ const styles = {
 	ratingContainer: css({
 		marginTop: 'space.12',
 		marginBottom: 'space.6',
+
+		'@media (min-width: 768px)': {
+			marginBottom: 'space.4',
+		},
 	}),
 
 	reviewContent: css({

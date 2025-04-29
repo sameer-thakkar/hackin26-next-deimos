@@ -30,6 +30,7 @@ import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentS
 import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import { ImageGalleryWrapper } from 'Components/common/hopOnHopOff/imageGallery/style';
 import { VariantSelectorWrapper } from 'Components/common/hopOnHopOff/variantCards/style';
+import { NewSelectPageDetailsSection } from 'Components/common/newSelectScreen/newSelectPageContent';
 import ScrollableTabs from 'Components/common/scrollableTabs';
 import {
 	ScrollableTabsContentWrapper,
@@ -38,7 +39,6 @@ import {
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
 import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
-import { NewSelectPageDetailsSection } from 'Components/mobile/newSelectPage/details/newSelectPageContent';
 import { DetailsWrapper } from 'Components/mobile/newSelectPage/details/style';
 
 import { trackEvent } from 'Utils/analytics';

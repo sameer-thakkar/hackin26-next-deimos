@@ -1,4 +1,4 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { connect } from 'react-redux';
 
 import { Text } from '@headout/eevee';
@@ -32,12 +32,20 @@ const ReviewSection = ({
 	userReviews,
 	reviewCountries,
 	showPopup = true,
+	onlyShowPopup = false,
+	handleModalClose,
 }: TReviewSectionProps) => {
 	const { id } = product;
 	const modalRef = useRef<TModalRef>(null);
 
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
+
+	useEffect(() => {
+		if (onlyShowPopup) {
+			modalRef.current?.open();
+		}
+	}, [onlyShowPopup]);
 
 	const ratingBarComps = [];
 
@@ -100,6 +108,7 @@ const ReviewSection = ({
 					ref={modalRef}
 					headerScrollBehavior={false}
 					showCloseIcon
+					onClose={handleModalClose}
 					header={
 						<Text textStyle={'Semantics/Heading/Medium'}>
 							{strings.REVIEWS.plural}
@@ -114,11 +123,13 @@ const ReviewSection = ({
 				</Modal>
 			</Conditional>
 
-			<ReviewContent
-				collapsed={collapsed}
-				isPopUp={false}
-				{...commonReviewContentProps}
-			/>
+			<Conditional if={!onlyShowPopup}>
+				<ReviewContent
+					collapsed={collapsed}
+					isPopUp={false}
+					{...commonReviewContentProps}
+				/>
+			</Conditional>
 		</>
 	);
 };

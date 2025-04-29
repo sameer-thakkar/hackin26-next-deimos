@@ -21,11 +21,19 @@ export const StyledContainer = styled.div<{
 	}
 `;
 
-export const StyledHeadingWrapper = styled.div`
+export const StyledHeadingWrapper = styled.div<{
+	$isOnSelectPage?: boolean;
+}>`
 	display: flex;
 	flex-direction: row;
 	justify-content: space-between;
 	width: 100%;
+
+	${({ $isOnSelectPage }) =>
+		$isOnSelectPage &&
+		`
+			align-items: center;
+		`}
 
 	@media only screen and (min-width: 768px), print {
 		.navigation-buttons-container {
@@ -80,7 +88,8 @@ export const StyledImage = styled.div<{
 	border-radius: ${({ $isOnSelectPage }) =>
 		$isOnSelectPage ? '12px' : '6px'};
 	width: auto;
-	height: ${({ $height }) => $height / 16}rem;
+	height: ${({ $height, $isOnSelectPage }) =>
+		!$isOnSelectPage ? `${$height / 16}rem` : 'auto'};
 	width: ${({ $width }) => $width / 16}rem;
 	cursor: pointer;
 	position: relative;

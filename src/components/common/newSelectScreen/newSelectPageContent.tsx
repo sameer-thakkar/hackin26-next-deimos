@@ -4,19 +4,20 @@ import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
 import Conditional from 'Components/common/conditional';
 import { HtmlContent } from 'Components/common/htmlContent';
+import DwebUserReviewCards from 'Components/desktop/newSelectScreen/userReviewCard';
+import { ContentSection } from 'Components/mobile/newSelectPage/details/components';
 import {
 	DetailsWrapper,
 	Section,
 	SectionHeader,
 } from 'Components/mobile/newSelectPage/details/style';
 
+import PlatformUtils from 'Utils/platformUtils';
 import { getCancellationPolicyContent } from 'Utils/productUtils';
 import { getProduct } from 'Utils/stateUtils';
 
 import { sectionList } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import { ContentSection } from './components';
 
 type TSelectPageDetailsSectionProps = {
 	tgid: number;
@@ -73,6 +74,9 @@ export const NewSelectPageDetailsSection: React.FC<
 
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
+			<Conditional if={PlatformUtils.isDesktop()}>
+				<DwebUserReviewCards tgid={tgid} />
+			</Conditional>
 			{sectionList.map(sectionName => {
 				return (
 					<Conditional

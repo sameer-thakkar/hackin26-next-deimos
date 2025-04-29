@@ -19,6 +19,8 @@ export type TProps = {
 	reviews?: TReducedReviewWithMedia[];
 	isOnSelectPage?: boolean;
 	isInModal?: boolean;
+	slidesToShow?: number;
+	slidesToScrollBy?: number;
 };
 
 export type TReviewMediaMappedToReview = TReviewMedia & {

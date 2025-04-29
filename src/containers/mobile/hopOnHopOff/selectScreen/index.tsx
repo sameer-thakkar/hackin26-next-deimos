@@ -26,11 +26,11 @@ import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
 import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
 import { HtmlContent } from 'Components/common/htmlContent';
 import LP from 'Components/common/localizedTags/localizedParagraph';
+import { NewSelectPageDetailsSection } from 'Components/common/newSelectScreen/newSelectPageContent';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 import HopOnHopMobileVariantSelector from 'Components/mobile/hopOnHopOff/variantSelector';
 import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
-import { NewSelectPageDetailsSection } from 'Components/mobile/newSelectPage/details/newSelectPageContent';
 import { ScrollButton } from 'Components/mobile/newSelectPage/scrollButton';
 
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';

@@ -52,11 +52,7 @@ export const ContentSection = ({
 	const [showOverlay, setShowOverlay] = useState(false);
 
 	useEffect(() => {
-		if (
-			ref.current &&
-			truncateSections.includes(sectionName) &&
-			!PlatformUtils.isDesktop()
-		) {
+		if (ref.current && truncateSections.includes(sectionName)) {
 			const height = ref.current.scrollHeight;
 			setContentHeight(height);
 
@@ -109,8 +105,7 @@ export const ContentSection = ({
 					onClick={() => {
 						if (
 							truncateSections.includes(sectionName) &&
-							!isExpanded &&
-							!PlatformUtils.isDesktop()
+							!isExpanded
 						) {
 							handleReadMore();
 						}
@@ -126,24 +121,20 @@ export const ContentSection = ({
 					<Conditional
 						if={
 							showOverlay &&
-							truncateSections.includes(sectionName) &&
-							!PlatformUtils.isDesktop()
+							truncateSections.includes(sectionName)
 						}
 					>
 						<Box className={overlay}></Box>
 					</Conditional>
 				</Section>
-				<Conditional
-					if={
-						truncateSections.includes(sectionName) &&
-						!PlatformUtils.isDesktop()
-					}
-				>
+				<Conditional if={truncateSections.includes(sectionName)}>
 					<Box className={readMoreButton}>
 						<Link
 							as='button'
 							className='read-more-button'
-							size={'regular'}
+							size={
+								PlatformUtils.isDesktop() ? 'medium' : 'regular'
+							}
 							onClick={handleReadMore}
 							text={
 								isExpanded

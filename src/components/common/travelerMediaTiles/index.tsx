@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 
 import { Text } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
+import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
@@ -107,6 +108,8 @@ const TravelerMedia = ({
 	lang = 'en',
 	isOnSelectPage = false,
 	isInModal = false,
+	slidesToShow = 4,
+	slidesToScrollBy = 4,
 }: TProps) => {
 	const [reviewMedias, setReviewMedias] = useState<
 		TReviewMediaMappedToReview[]
@@ -312,11 +315,23 @@ const TravelerMedia = ({
 
 	return (
 		<StyledContainer $isOnSelectPage={isOnSelectPage}>
-			<StyledHeadingWrapper>
-				<Conditional if={!isOnSelectPage}>
+			<StyledHeadingWrapper $isOnSelectPage={isOnSelectPage}>
+				<Conditional if={!isOnSelectPage || isDesktop}>
 					<Text
-						textStyle={'Semantics/Heading/Regular'}
-						className={heading}
+						textStyle={
+							isDesktop && isOnSelectPage
+								? 'Semantics/Subheading/Large'
+								: 'Semantics/Heading/Regular'
+						}
+						className={cx(
+							heading,
+							isDesktop && isOnSelectPage
+								? css({
+										marginBottom: '0 !important',
+										fontSize: '16px !important',
+								  })
+								: '',
+						)}
 					>
 						{strings.TRAVELER_MEDIA}
 					</Text>
@@ -338,8 +353,8 @@ const TravelerMedia = ({
 				positionalConditions={[Boolean(isDesktop), !isDesktop]}
 			>
 				<Swiper
-					slidesToScrollBy={4}
-					slidesToShow={4}
+					slidesToScrollBy={slidesToScrollBy}
+					slidesToShow={slidesToShow}
 					swiperRef={mediaCarouselRef}
 					onSlideChanged={(params: any) => {
 						onSlideChanged(params);

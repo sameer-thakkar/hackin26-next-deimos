@@ -21,6 +21,8 @@ export type TReviewSectionProps = {
 	fetchTravelerMedia?: TFetchReviewsCallback;
 	reviewCountries?: TReviewCountries;
 	showPopup?: boolean;
+	onlyShowPopup?: boolean;
+	handleModalClose?: () => void;
 };
 
 export type TUseReviewsProps = {
