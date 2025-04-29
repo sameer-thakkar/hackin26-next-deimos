@@ -117,10 +117,33 @@ export const useVariantOrdering = ({
 		return inventoryMap?.[closestAvailableDate]?.[tourId]?.[0];
 	};
 
-	const getClosestAvailableInfo = (tourId: any) => {
-		const { closestAvailableDate, isFutureDate } = getClosestDatesAvailable(
-			Number(tourId),
+	const getClosestAvailableInfo = ({
+		tourId,
+		commonPropertyTourIds,
+	}: {
+		tourId: any;
+		commonPropertyTourIds: any[];
+	}) => {
+		const closestDatesForAllTours = commonPropertyTourIds?.map(tourId =>
+			getClosestDatesAvailable(Number(tourId)),
 		);
+
+		const validDates = closestDatesForAllTours?.filter(
+			date => date.closestAvailableDate,
+		);
+
+		const { closestAvailableDate, isFutureDate } =
+			validDates?.length && filterAdditionalProperty
+				? validDates.reduce((earliest, current) => {
+						if (!earliest.closestAvailableDate) return current;
+						if (!current.closestAvailableDate) return earliest;
+
+						return new Date(current.closestAvailableDate) <
+							new Date(earliest.closestAvailableDate)
+							? current
+							: earliest;
+				  })
+				: getClosestDatesAvailable(Number(tourId));
 		if (closestAvailableDate) {
 			return {
 				closestAvailableDate: dayjs(
@@ -256,7 +279,15 @@ export const useVariantOrdering = ({
 			unavailableVariants = unavailableTourKeys.map(tourId => {
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
-				const closestInfo = getClosestAvailableInfo(tourId);
+				const tourProperties = priorityFilterType
+					? getAdditionalProperty(tour, priorityFilterType)
+					: [];
+				const commonPropertyTourIds =
+					propertyVsTourIdMapping[tourProperties[0]];
+				const closestInfo = getClosestAvailableInfo({
+					tourId,
+					commonPropertyTourIds,
+				});
 
 				return {
 					tourId,

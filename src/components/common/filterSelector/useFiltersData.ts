@@ -370,6 +370,7 @@ export const useFiltersData = ({
 							inventory?.startTime,
 					}),
 				);
+
 			if (
 				isSingleFilterVariant &&
 				!selectedTourId &&

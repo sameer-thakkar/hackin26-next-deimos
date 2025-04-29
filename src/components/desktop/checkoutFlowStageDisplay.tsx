@@ -1,5 +1,6 @@
 import React from 'react';
 import { connect } from 'react-redux';
+import Link from 'next/link';
 import { withRouter } from 'next/router';
 
 import Icon from '@headout/aer/src/atoms/Icon';
@@ -9,22 +10,20 @@ import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 
 import { trackEvent } from 'Utils/analytics';
 import {
-	getAnalyticsFlowType,
+	getBookingFlowRoutes,
 	getBookingFlowUrl,
-	isComboVariant,
 } from 'Utils/bookingFlowUtils';
-import {
-	getBooking,
-	getDomainConfig,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
+import { getBooking, getDomainConfig, getProduct } from 'Utils/stateUtils';
 import { truncateToWord } from 'Utils/stringUtils';
-import { getApiString, getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getApiString,
+	getLocationObjectFromRouter,
+	getQueryObjectFromUrl,
+} from 'Utils/urlUtils';
 
 import {
-	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -61,6 +60,8 @@ type CheckoutFlowStageDisplayProps = {
 	isCombo: any;
 	query: any;
 	booking: any;
+	flowType: string;
+	queryObject: any;
 };
 
 const CheckoutFlowStageDisplay = ({
@@ -73,7 +74,8 @@ const CheckoutFlowStageDisplay = ({
 	query,
 	booking,
 	host,
-	isSeatmap,
+	flowType,
+	queryObject,
 }: CheckoutFlowStageDisplayProps) => {
 	const { lang = 'en' } = query;
 
@@ -116,21 +118,39 @@ const CheckoutFlowStageDisplay = ({
 		typeof document !== 'undefined'
 			? document?.referrer || `https://${host?.replace('book.', 'www.')}`
 			: null;
+	const isSeatmap = flowType === BOOKING_FLOW_TYPE.SEATMAP;
 	const referrer = host?.includes('book.') ? documentReferrer : null;
 	let productLink = referrer || urlSlugs?.[getApiString(lang)];
 	let experienceName = truncateToWord(productName, 34);
 	let productLinkSearchParams = new URLSearchParams(
 		productLink?.split('?')[1],
 	);
+	let stage = BOOKING_FLOW_STAGE.SELECT;
+	if (isSeatmap) {
+		stage = BOOKING_FLOW_STAGE.SEATMAP_VARIANT;
+	} else if (flowType === BOOKING_FLOW_TYPE.SVG) {
+		stage = BOOKING_FLOW_STAGE.SVG_VARIANT;
+	} else if (flowType === BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP) {
+		stage = BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT;
+	}
+
 	if (isCombo)
 		productLinkSearchParams.set(QUERY_PARAM.VARIANT_ID, 'UNSELECTED');
+
+	const { calculatedRoute: calculatedComboRoute } = getBookingFlowRoutes({
+		id,
+		query: queryObject,
+		stage: BOOKING_FLOW_STAGE.SELECT,
+	} as any);
+
 	const selectPageUrl = getBookingFlowUrl({
 		id,
 		lang,
-		stage: BOOKING_FLOW_STAGE.SELECT,
+		stage,
 		date: booking?.selectedDate,
 		variantId: booking?.selectedVariantId,
 		tourId: booking?.selectedTourId,
+		time: booking?.selectedTime,
 	});
 
 	return (
@@ -173,8 +193,8 @@ const CheckoutFlowStageDisplay = ({
 			</ContainerItem>
 			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
 			<ContainerItem>
-				<a
-					href={selectPageUrl}
+				<Link
+					href={isCombo ? calculatedComboRoute : selectPageUrl}
 					onClick={() => sendAnalyticsEvent('Select Page')}
 				>
 					<Text
@@ -190,7 +210,7 @@ const CheckoutFlowStageDisplay = ({
 						2.{' '}
 						{isSeatmap ? strings.SEAT_SELECTION : strings.TICKETS}
 					</Text>
-				</a>
+				</Link>
 			</ContainerItem>
 			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
 			<ContainerItem>
@@ -217,12 +237,9 @@ const CheckoutFlowStageDisplay = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const pricing = getPricing(state, ownProps.id);
 	const product = getProduct(state, ownProps.id);
-	const { variantId: selectedVariantId } = query;
-	const isCombo = isComboVariant(pricing, selectedVariantId);
-	const isSeatmap =
-		getAnalyticsFlowType(product) === ANALYTICS_FLOW_TYPE.HIFI_SEATMAP;
+	const isCombo = product.flowType === BOOKING_FLOW_TYPE.COMBO;
+	const queryObject = getQueryObjectFromUrl(asPath);
 
 	return {
 		showCheckoutFlow: getDomainConfig(state)?.['showCheckoutFlow'],
@@ -230,7 +247,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		location,
 		isCombo,
 		booking: getBooking(state, ownProps.id),
-		isSeatmap,
+		flowType: product?.flowType,
+		queryObject,
 	};
 };
 

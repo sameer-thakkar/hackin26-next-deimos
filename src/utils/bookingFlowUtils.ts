@@ -1888,7 +1888,7 @@ export const hasReservedSessionExpired = ({ product, booking }: any) => {
 };
 
 export const isExternalSeatmapProduct = (product: any) =>
-	product?.flowType === 'SEATMAP_IFRAME';
+	product?.flowType === BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP;
 
 export async function fetchExternalSeatmap(
 	tourId: number,

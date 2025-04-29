@@ -49,7 +49,7 @@ describe('Desktop >> SelectScreen', () => {
 		expect(screen.getByText(/2. Tickets/)).toBeInTheDocument();
 		expect(ticketsLink).toHaveAttribute(
 			'href',
-			'/book/9379/select?date=2023-09-25&tourId=17000&variantId=17170',
+			'/book/9379/select?date=2023-09-25&time=09%3A30%3A00&tourId=17000&variantId=17170',
 		);
 		expect(screen.getByText(/Confirm & pay/)).toBeInTheDocument();
 
