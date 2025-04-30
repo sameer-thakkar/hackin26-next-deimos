@@ -3,6 +3,7 @@ import { useSelector } from 'react-redux';
 
 import { Button, Swipesheet, Text } from '@headout/eevee';
 
+import Conditional from 'Components/common/conditional';
 import ReviewElement from 'Components/common/reviewElement';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
@@ -89,20 +90,22 @@ const CollectionReviewsSwipesheet = ({
 						{reviewElements}
 					</div>
 				</Swipesheet.Content>
-				<div className={styles.footer}>
-					<div className={styles.footerBlock}>
-						<Button
-							as='button'
-							size='medium'
-							btnType='primary'
-							primaryText={strings.CPEX_VIEW_ALL}
-							onClick={() => {
-								setOpen(false);
-								onCtaClick();
-							}}
-						/>
+				<Conditional if={open}>
+					<div className={styles.footer}>
+						<div className={styles.footerBlock}>
+							<Button
+								as='button'
+								size='medium'
+								btnType='primary'
+								primaryText={strings.CPEX_VIEW_ALL}
+								onClick={() => {
+									setOpen(false);
+									onCtaClick();
+								}}
+							/>
+						</div>
 					</div>
-				</div>
+				</Conditional>
 			</Swipesheet.Portal>
 		</Swipesheet.Root>
 	);
