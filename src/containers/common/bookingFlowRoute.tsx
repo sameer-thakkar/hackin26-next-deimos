@@ -51,6 +51,7 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
+	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -328,6 +329,9 @@ const BookingFlowRouteScreen = ({
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 		host.includes('hop-on-hop-off') &&
+		!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
+			product?.city?.code,
+		) &&
 		showHoHoExperimentV2;
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';

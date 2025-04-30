@@ -3817,3 +3817,5 @@ export const MARKET_WISE_COUNTRIES: Record<string, string[]> = {
 	AMERICA: ['US', 'MX', 'CA', 'AR', 'PE', 'BR'],
 	OCEANIA: ['AU', 'NZ'],
 };
+
+export const EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE = ['BARCELONA'];

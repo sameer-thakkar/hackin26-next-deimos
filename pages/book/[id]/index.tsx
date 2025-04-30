@@ -135,6 +135,7 @@ import {
 	COMBO_SUBSTEP,
 	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
+	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	FLEXIBLE_START_TIME,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
@@ -851,7 +852,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					true,
 			  ) === VARIANTS.TREATMENT &&
 			  !isMobile &&
-			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType
+			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType &&
+			  !EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
+					product?.city?.code,
+			  )
 			: false;
 	const isWhiteLabelOrigin = isWhitelabel({ host });
 	const isLoadersExperimentValid =
