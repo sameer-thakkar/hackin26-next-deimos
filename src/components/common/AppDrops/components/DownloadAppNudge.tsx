@@ -13,9 +13,13 @@ export const DownloadAppNudge = () => {
 	const translations = strings.DROPS.DOWNLOAD_APP_NUDGE;
 
 	return (
-		<div className={dropBannerStyle.container}>
+		<div
+			data-testid='qaid-drops-banner-download-app-nudge'
+			className={dropBannerStyle.container}
+		>
 			<div className={dropBannerStyle.leftSectionAppNudge}>
 				<Text
+					data-testid='qaid-drops-banner-download-app-nudge-title'
 					as='h3'
 					className={dropBannerStyle.titleAppNudge}
 					textStyle={'Semantics/Tags/Booster'}
@@ -28,13 +32,17 @@ export const DownloadAppNudge = () => {
 			<div className={dropBannerStyle.divider} />
 			<div className={dropBannerStyle.qrCodeContainer}>
 				<Text
+					data-testid='qaid-drops-banner-download-app-nudge-text'
 					as='span'
 					textStyle={'Semantics/UI Label/Small (Heavy)'}
 					color={'semantic.text.grey.2'}
 				>
 					{translations.QR_SCAN_TEXT}
 				</Text>
-				<div className={dropBannerStyle.qrCode}>
+				<div
+					data-testid='qaid-drops-banner-download-app-nudge-qr-code'
+					className={dropBannerStyle.qrCode}
+				>
 					<Image
 						url={DROPS_BANNER_QR_CODE_URL}
 						alt='QR Code'

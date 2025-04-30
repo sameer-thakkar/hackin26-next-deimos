@@ -30,6 +30,7 @@ import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import { CalendarIcon, ClockIcon } from 'Assets/svg/bookingPage';
 import { RightArrowIconSvg } from 'Assets/svg/product';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	getFirstAvailableTimeInTourDate,
@@ -63,6 +64,7 @@ import { fetchPricingForRange } from 'Thunks/pricing';
 import { setBookingDate, setBookingTime } from 'Actions/booking';
 import { removeDateFromInventory } from 'Actions/calendar';
 
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -481,13 +483,22 @@ const ChooseAlternativePage = ({
 				sheetRef?.current.open();
 				return;
 			}
+			trackEvent({
+				eventName:
+					ANALYTICS_EVENTS.RESCHEDULE_PAGE.SUCCESS_RESCHEDULING,
+				bookingId,
+				email,
+				date,
+				time,
+				originalDate,
+				originalTime,
+			});
 
 			redirectToConfirmationPage();
 		};
 
 		const failureCallback = () => {
 			setIsLoading(false);
-
 			// First try to find next available time slot for the same date
 			const currentDateInventory =
 				inventoryMapByTourDate?.[tourId]?.[date] || [];
@@ -563,6 +574,15 @@ const ChooseAlternativePage = ({
 				'error',
 				4000,
 			);
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.RESCHEDULE_PAGE.ERROR_RESCHEDULING,
+				bookingId,
+				email,
+				date,
+				time,
+				originalDate,
+				originalTime,
+			});
 		};
 
 		toggleConfirmationState(true);

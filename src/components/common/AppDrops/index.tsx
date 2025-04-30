@@ -96,21 +96,29 @@ export const DropsBanner = () => {
 				dropBannerStyle.expandedContainer,
 			)}
 		>
-			<div className={dropBannerStyle.bannerContent}>
+			<div
+				data-testid='qaid-drops-banner'
+				className={dropBannerStyle.bannerContent}
+			>
 				<Conditional if={isMobile}>
-					<div className={dropBannerStyle.mobileSection}>
+					<div
+						data-testid='qaid-drops-banner-mobile-section'
+						className={dropBannerStyle.mobileSection}
+					>
 						<div className={dropBannerStyle.leftSectionAppNudge}>
 							<Text
 								as='h3'
 								className={dropBannerStyle.titleAppNudge}
 								textStyle={'Semantics/Tags/Booster'}
 								color={'core.candy.800'}
+								data-testid='qaid-drops-banner-mobile-title'
 							>
 								{translations.DOWNLOAD_APP_NUDGE.TITLE}
 							</Text>
 							<Steps />
 						</div>
 						<Button
+							data-testid='qaid-drops-banner-mobile-cta'
 							as={'button'}
 							className={dropBannerStyle.ctaButton}
 							btnType='black'
@@ -121,9 +129,13 @@ export const DropsBanner = () => {
 						/>
 					</div>
 				</Conditional>
-				<div className={dropBannerStyle.leftSection}>
+				<div
+					data-testid='qaid-drops-banner-left-section'
+					className={dropBannerStyle.leftSection}
+				>
 					<DiscountTag isMobile={isMobile} />
 					<Text
+						data-testid='qaid-drops-banner-title'
 						as='h1'
 						className={dropBannerStyle.title}
 						textStyle={
@@ -136,6 +148,7 @@ export const DropsBanner = () => {
 						{translations.TITLE}
 					</Text>
 					<Text
+						data-testid='qaid-drops-banner-subtitle'
 						as='p'
 						className={dropBannerStyle.subtitle}
 						textStyle={
@@ -152,6 +165,7 @@ export const DropsBanner = () => {
 					</Conditional>
 				</div>
 				<div
+					data-testid='qaid-drops-banner-right-section'
 					className={cx(
 						dropBannerStyle.rightSection,
 						!isMobile && dropBannerStyle.expandedRightSection,

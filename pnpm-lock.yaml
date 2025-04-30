@@ -27,8 +27,8 @@ importers:
         specifier: headout/aer#c68da2ac715c06ea082674458eed3131cfe9d5b3
         version: git+https://git@github.com:headout/aer.git#c68da2ac715c06ea082674458eed3131cfe9d5b3(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@18.3.1)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
-        specifier: 1.75.1
-        version: 1.75.1(ff7cbd3d2ed6e2d4b02cfb87a8ab8f21)
+        specifier: 1.75.5
+        version: 1.75.5(thw3fe4nmp6scod4taaqwvlqym)
       '@headout/brok':
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1662,8 +1662,8 @@ packages:
       prop-types: ^15.7.2
       react: ^17.0.2
 
-  '@headout/aqua@1.75.1':
-    resolution: {integrity: sha512-+dvH2unJtq69vUR96QiREDX5/DJliDDf5ozm0xNVD2OgKv5Yjl6Hvqrvw8LzinhlqzXnn1aM/Umu8S5qaiyBiQ==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.75.1/81573de0af322e7ecafcf6906fd7b1e65992f96b}
+  '@headout/aqua@1.75.5':
+    resolution: {integrity: sha512-HMcCwNvhKMBi6/b24N7kHYt5r8nlK5FpKZUrBZ91m0w+MQXJJ/zXbz7bV58VyQjB1Qh67Nvt0HYHbpZbJaG0hg==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.75.5/599939d61ac8fe7984017d06cc1383d14534cd8a}
     peerDependencies:
       '@headout/brok': '*'
       '@headout/fresh-aer': '*'
@@ -5709,6 +5709,7 @@ packages:
 
   hermes-engine@0.5.1:
     resolution: {integrity: sha512-hLwqh8dejHayjlpvZY40e1aDCDvyP98cWx/L5DhAjSJLH8g4z9Tp08D7y4+3vErDsncPOdf1bxm+zUWpx0/Fxg==, tarball: https://registry.npmjs.org/hermes-engine/-/hermes-engine-0.5.1.tgz}
+    deprecated: Package no longer supported. Contact Support at https://www.npmjs.com/support for more info.
 
   hermes-profile-transformer@0.0.6:
     resolution: {integrity: sha512-cnN7bQUm65UWOy6cbGcCcZ3rpwW8Q/j4OP5aWRhEry4Z2t2aR1cjrbp0BS+KiBN0smvP1caBgAuxutvyvJILzQ==, tarball: https://registry.npmjs.org/hermes-profile-transformer/-/hermes-profile-transformer-0.0.6.tgz}
@@ -12155,7 +12156,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.75.1(ff7cbd3d2ed6e2d4b02cfb87a8ab8f21)':
+  '@headout/aqua@1.75.5(thw3fe4nmp6scod4taaqwvlqym)':
     dependencies:
       '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -20328,7 +20329,7 @@ snapshots:
 
   postcss-merge-rules@7.0.0(postcss@8.4.38):
     dependencies:
-      browserslist: 4.24.2
+      browserslist: 4.24.4
       caniuse-api: 3.0.0
       cssnano-utils: 5.0.0(postcss@8.4.38)
       postcss: 8.4.38
@@ -21182,7 +21183,7 @@ snapshots:
     dependencies:
       debug: 4.3.7(supports-color@8.1.1)
       module-details-from-path: 1.0.3
-      resolve: 1.22.8
+      resolve: 1.22.10
     transitivePeerDependencies:
       - supports-color
 

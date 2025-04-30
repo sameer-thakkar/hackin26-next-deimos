@@ -464,6 +464,10 @@ export const ANALYTICS_EVENTS = {
 		SAVED_CARD_DELETED: 'Saved Card Deleted',
 		SAVE_CARD_CHECKBOX_CLICKED: 'Save Card Checkbox Clicked',
 	},
+	RESCHEDULE_PAGE: {
+		ERROR_RESCHEDULING: 'Reschedule Failed',
+		SUCCESS_RESCHEDULING: 'Reschedule Success',
+	},
 };
 
 export const SELECT_PAGE = {

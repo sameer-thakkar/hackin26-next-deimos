@@ -24,9 +24,15 @@ export const Steps = ({
 	const styles = stepsRecipe({ variant });
 
 	return (
-		<div className={styles.container}>
-			<div className={styles.stepItem}>
-				<div className={styles.iconContainer}>
+		<div data-testid='qaid-drops-banner-steps' className={styles.container}>
+			<div
+				data-testid='qaid-drops-banner-step-1'
+				className={styles.stepItem}
+			>
+				<div
+					data-testid='qaid-drops-banner-step-1-icon-container'
+					className={styles.iconContainer}
+				>
 					<Image
 						url={DROPS_SPARK_ICON_URL}
 						alt='download'
@@ -35,6 +41,7 @@ export const Steps = ({
 					/>
 				</div>
 				<Text
+					data-testid='qaid-drops-banner-step-1-text'
 					as='span'
 					textStyle={'Semantics/UI Label/Small'}
 					color={'core.candy.600'}
@@ -42,8 +49,14 @@ export const Steps = ({
 					{translations.STEP_1}
 				</Text>
 			</div>
-			<div className={styles.stepItem}>
-				<div className={styles.iconContainer}>
+			<div
+				data-testid='qaid-drops-banner-step-2'
+				className={styles.stepItem}
+			>
+				<div
+					data-testid='qaid-drops-banner-step-2-icon-container'
+					className={styles.iconContainer}
+				>
 					<Image
 						url={DROPS_SUPPLY_ICON_URL}
 						alt='clock'
@@ -52,16 +65,21 @@ export const Steps = ({
 					/>
 				</div>
 				<Text
+					data-testid='qaid-drops-banner-step-2-text'
 					as='span'
 					textStyle={'Semantics/UI Label/Small'}
 					color={'core.candy.600'}
 					className={styles.textWithTimeStyle}
 				>
 					{translations.STEP_2}
-					<span className={styles.highlightedText}>
+					<span
+						data-testid='qaid-drops-banner-step-2-highlighted-text'
+						className={styles.highlightedText}
+					>
 						{translations.STEP_2_HIGHLIGHT}
 						<Conditional if={showHighlightedTextLine}>
 							<img
+								data-testid='qaid-drops-banner-step-2-highlighted-text-line'
 								src={DROPS_HIGHLIGHTED_TEXT_LINE_URL}
 								alt='highlighted-text-line'
 								className={styles.textLineImage}
@@ -71,9 +89,16 @@ export const Steps = ({
 					{translations.STEP_2_PART_1}
 				</Text>
 			</div>
-			<div className={styles.stepItem}>
-				<div className={styles.iconContainer}>
+			<div
+				data-testid='qaid-drops-banner-step-3'
+				className={styles.stepItem}
+			>
+				<div
+					data-testid='qaid-drops-banner-step-3-icon-container'
+					className={styles.iconContainer}
+				>
 					<Image
+						data-testid='qaid-drops-banner-step-3-icon'
 						url={DROPS_BOLT_ICON_URL}
 						alt='lightning'
 						width={20}
@@ -81,6 +106,7 @@ export const Steps = ({
 					/>
 				</div>
 				<Text
+					data-testid='qaid-drops-banner-step-3-text'
 					as='span'
 					textStyle={'Semantics/UI Label/Small'}
 					color={'core.candy.600'}

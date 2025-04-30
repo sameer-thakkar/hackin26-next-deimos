@@ -38,7 +38,7 @@ VouchersPage.getInitialProps = async ({ query, store, asPath, req }) => {
 			title: getTitle(),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
 			currentUrl,
-			isNoIndex: false,
+			isNoIndex: true,
 		},
 	};
 };

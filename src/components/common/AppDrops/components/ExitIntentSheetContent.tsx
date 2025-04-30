@@ -50,14 +50,21 @@ const ExitIntentBottomSheetContent = ({
 	};
 
 	return (
-		<div className={dropBannerStyle.exitIntentBottomSheetContent}>
+		<div
+			data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content'
+			className={dropBannerStyle.exitIntentBottomSheetContent}
+		>
 			<DiscountTag isMobile={true} variant='exitIntent' />
 
-			<div className={dropBannerStyle.exitIntentAnimationContainer}>
+			<div
+				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-animation-container'
+				className={dropBannerStyle.exitIntentAnimationContainer}
+			>
 				{!isLoading && !isError && <RiveComponent />}
 			</div>
 
 			<Text
+				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-heading'
 				as='h1'
 				className={dropBannerStyle.exitIntentHeadingMargin}
 				textStyle={'Semantics/Heading/Small'}
@@ -68,6 +75,7 @@ const ExitIntentBottomSheetContent = ({
 
 			<Text
 				as='p'
+				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-description'
 				className={dropBannerStyle.exitIntentDescriptionMargin}
 				textStyle={'Semantics/Para/Small'}
 				color={'semantic.text.grey.2'}
@@ -76,8 +84,12 @@ const ExitIntentBottomSheetContent = ({
 			</Text>
 
 			{/* Steps Section */}
-			<div className={dropBannerStyle.exitIntentStepsMarginTop}>
+			<div
+				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-steps-section'
+				className={dropBannerStyle.exitIntentStepsMarginTop}
+			>
 				<Text
+					data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-steps-section-title'
 					as='h3'
 					className={dropBannerStyle.titleAppNudge}
 					textStyle={'Semantics/Tags/Booster'}
@@ -88,8 +100,12 @@ const ExitIntentBottomSheetContent = ({
 				<Steps showHighlightedTextLine={true} />
 			</div>
 
-			<div className={dropBannerStyle.exitIntentButtonContainer}>
+			<div
+				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-button-container'
+				className={dropBannerStyle.exitIntentButtonContainer}
+			>
 				<Button
+					data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-download-app-button'
 					as='button'
 					variant='primary'
 					size='small'
@@ -98,6 +114,7 @@ const ExitIntentBottomSheetContent = ({
 					onClick={handleDownloadApp}
 				/>
 				<Button
+					data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-not-now-button'
 					as='button'
 					variant='tertiary'
 					size='small'

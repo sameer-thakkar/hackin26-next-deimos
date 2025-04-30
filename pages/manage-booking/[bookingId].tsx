@@ -5,6 +5,8 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
 
+import HelmetUtilities from 'Utils/helmetUtils';
+
 import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
@@ -13,7 +15,9 @@ import { strings } from 'Constants/strings';
 import fonts from 'Static/typography/fonts';
 
 const ManageBookingScreen = dynamic(() =>
-	import('@headout/aqua').then(module => module.ManageBookingScreen),
+	import(/* webpackChunkName: "manage-booking" */ '@headout/aqua').then(
+		module => module.ManageBookingScreen,
+	),
 );
 
 const ManageBookingsWrapper = styled.div`
@@ -172,28 +176,36 @@ const ManageBookingsWrapper = styled.div`
 	}
 `;
 
-const ManageBookings = () => {
+const ManageBookings = (props: any) => {
 	const { query } = useRouter();
 	const { bookingId, emailId } = query;
 
 	return (
-		<ManageBookingsWrapper>
-			<Head>
-				<title>{strings.MANAGE_BOOKING_TITLE}</title>
-			</Head>
-			<GlobalProductHighlightMarkupStyle />
-			<ManageBookingScreen
-				bookingId={bookingId ? Number(bookingId) : undefined}
-				emailId={emailId ? (emailId as string) : undefined}
-			/>
-		</ManageBookingsWrapper>
+		<>
+			<HelmetUtilities {...props.helmetFunctions} />
+			<ManageBookingsWrapper>
+				<Head>
+					<title>{strings.MANAGE_BOOKING_TITLE}</title>
+				</Head>
+				<GlobalProductHighlightMarkupStyle />
+				<ManageBookingScreen
+					bookingId={bookingId ? Number(bookingId) : undefined}
+					emailId={emailId ? (emailId as string) : undefined}
+				/>
+			</ManageBookingsWrapper>
+		</>
 	);
 };
 
 ManageBookings.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.MANAGE_BOOKING));
 
-	return {};
+	return {
+		helmetFunctions: {
+			title: 'Manage Booking',
+			isNoIndex: true,
+		},
+	};
 };
 
 export default ManageBookings;

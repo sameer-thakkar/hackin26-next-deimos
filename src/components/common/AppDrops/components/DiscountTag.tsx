@@ -13,12 +13,22 @@ export const DiscountTag = ({ variant = 'default' }: TDiscountTagProps) => {
 	const styles = discountTagRecipe({ variant });
 
 	return (
-		<div className={styles.wrapper}>
+		<div
+			data-testid='qaid-drops-banner-discount-tag'
+			className={styles.wrapper}
+		>
 			<div className={styles.tag}>
-				<Text as='span' className={styles.text}>
+				<Text
+					data-testid='qaid-drops-banner-discount-tag-text'
+					as='span'
+					className={styles.text}
+				>
 					{strings.DROPS.DISCOUNT_TAG}
 				</Text>
-				<div className={styles.logo}>
+				<div
+					data-testid='qaid-drops-banner-discount-tag-logo'
+					className={styles.logo}
+				>
 					<Image url={DROPS_LOGO_URL} alt='drops-logo' />
 				</div>
 			</div>

@@ -36,6 +36,7 @@ const ExitIntentDialogContent = ({
 
 	return (
 		<div
+			data-testid='qaid-drops-banner-exit-intent-dialog-content'
 			className={cx(
 				dropBannerStyle.dialogPopupContainer,
 				isVisible
@@ -45,6 +46,7 @@ const ExitIntentDialogContent = ({
 			role='document'
 		>
 			<button
+				data-testid='qaid-drops-banner-exit-intent-dialog-content-close-button'
 				className={dropBannerStyle.dialogCloseButton}
 				onClick={handleClose}
 				aria-label='Close popup'
@@ -52,12 +54,22 @@ const ExitIntentDialogContent = ({
 				<CloseIcon width={16} height={16} strokeWidth={2} />
 			</button>
 
-			<div className={dropBannerStyle.dialogGradientTopSection}>
-				<div className={dropBannerStyle.dialogFlexDisplay}>
-					<div className={dropBannerStyle.dialogPopupContent}>
+			<div
+				data-testid='qaid-drops-banner-exit-intent-dialog-content-gradient-top-section'
+				className={dropBannerStyle.dialogGradientTopSection}
+			>
+				<div
+					data-testid='qaid-drops-banner-exit-intent-dialog-content-flex-display'
+					className={dropBannerStyle.dialogFlexDisplay}
+				>
+					<div
+						data-testid='qaid-drops-banner-exit-intent-dialog-content-popup-content'
+						className={dropBannerStyle.dialogPopupContent}
+					>
 						<DiscountTag isMobile={false} variant='dialog' />
 						<Text
 							as='h1'
+							data-testid='qaid-drops-banner-exit-intent-dialog-content-title'
 							className={dropBannerStyle.dialogTitle}
 							textStyle={'Semantics/Display/Small'}
 							color={'core.candy.800'}
@@ -66,6 +78,7 @@ const ExitIntentDialogContent = ({
 						</Text>
 						<Text
 							as='p'
+							data-testid='qaid-drops-banner-exit-intent-dialog-content-subheading'
 							className={dropBannerStyle.dialogSubHeading}
 							textStyle={'Semantics/Para/Regular'}
 							color={'semantic.text.grey.2'}
@@ -73,21 +86,36 @@ const ExitIntentDialogContent = ({
 							{strings.DROPS.EXIT_INTENT.DESCRIPTION}
 						</Text>
 					</div>
-					<div className={dropBannerStyle.dialogRiveContainer}>
+					<div
+						data-testid='qaid-drops-banner-exit-intent-dialog-content-rive-container'
+						className={dropBannerStyle.dialogRiveContainer}
+					>
 						<Conditional if={!isLoading && !isError}>
 							<RiveComponent />
 						</Conditional>
 					</div>
 				</div>
 
-				<div className={dropBannerStyle.dialogCurvedBottomSection}>
-					<div className={dropBannerStyle.dialogCurvedSvgContainer}>
+				<div
+					data-testid='qaid-drops-banner-exit-intent-dialog-content-curved-bottom-section'
+					className={dropBannerStyle.dialogCurvedBottomSection}
+				>
+					<div
+						data-testid='qaid-drops-banner-exit-intent-dialog-content-curved-svg-container'
+						className={dropBannerStyle.dialogCurvedSvgContainer}
+					>
 						<CurvedSeparator />
 					</div>
 				</div>
 			</div>
-			<div className={dropBannerStyle.dialogFlexContainer}>
-				<div>
+			<div
+				data-testid='qaid-drops-banner-exit-intent-dialog-content-flex-container'
+				className={dropBannerStyle.dialogFlexContainer}
+			>
+				<div
+					data-testid='qaid-drops-banner-exit-intent-dialog-content-steps-title'
+					className={dropBannerStyle.dialogStepsTitle}
+				>
 					<Text
 						as='h3'
 						className={dropBannerStyle.dialogStepsTitle}
@@ -98,16 +126,24 @@ const ExitIntentDialogContent = ({
 					</Text>
 					<Steps showHighlightedTextLine={true} />
 				</div>
-				<div className={dropBannerStyle.dialogQrCodeContainer}>
+				<div
+					data-testid='qaid-drops-banner-exit-intent-dialog-content-qr-code-container'
+					className={dropBannerStyle.dialogQrCodeContainer}
+				>
 					<Text
+						data-testid='qaid-drops-banner-exit-intent-dialog-content-qr-code-text'
 						as='span'
 						textStyle={'Semantics/UI Label/Small (Heavy)'}
 						color={'semantic.text.grey.2'}
 					>
 						{translations.QR_SCAN_TEXT}
 					</Text>
-					<div className={dropBannerStyle.dialogQrCode}>
+					<div
+						data-testid='qaid-drops-banner-exit-intent-dialog-content-qr-code'
+						className={dropBannerStyle.dialogQrCode}
+					>
 						<Image
+							data-testid='qaid-drops-banner-exit-intent-dialog-content-qr-code-image'
 							url={DROPS_EXIT_INTENT_QR_CODE_URL}
 							alt='QR Code'
 							width={90}
