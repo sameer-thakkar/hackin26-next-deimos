@@ -87,6 +87,7 @@ import {
 	BOOKING_FLOW_CHECKOUT_STAGES,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	FAIL_ITINERARY_API,
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
@@ -563,7 +564,10 @@ class BookingFlowData extends Component<
 			const isHopOnHopOff =
 				product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 				host?.includes('hop-on-hop-off') &&
-				showHoHoExperimentV2;
+				showHoHoExperimentV2 &&
+				!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
+					product?.city?.code,
+				);
 
 			if (!isHopOnHopOff) {
 				trackEvent({
@@ -667,6 +671,9 @@ class BookingFlowData extends Component<
 		const isHopOnHopOff =
 			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 			host?.includes('hop-on-hop-off') &&
+			!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
+				product?.city?.code,
+			) &&
 			showHoHoExperimentV2;
 
 		const showDateTime =
