@@ -338,7 +338,6 @@ type HeaderElementsProps = {
 	transparentBar?: boolean;
 	setActiveModal: (activeModal: string | null) => void;
 	className?: string;
-	isCityPageRevamped?: boolean;
 	isAtTop?: boolean;
 };
 
@@ -571,7 +570,6 @@ class HeaderElements extends React.Component<
 			router,
 			transparentBar,
 			className = '',
-			isCityPageRevamped,
 			location,
 			isAtTop,
 		} = this.props;

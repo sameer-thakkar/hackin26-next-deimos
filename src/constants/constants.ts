@@ -2797,7 +2797,9 @@ export const COLLECTION_CARD_RANK_FONTS = [
 ];
 
 export const TOFU_REVIEWS_SECTION_INDEX = 8;
-export const TOFU_M4_VALID_CITY_LANGUAGE_MAP: { [key: string]: string[] } = {
+export const NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP: {
+	[key: string]: string[];
+} = {
 	en: ['DUBAI', 'SINGAPORE', 'PARIS', 'ROME'],
 	fr: ['PARIS'],
 	it: ['ROME'],
@@ -3149,13 +3151,6 @@ export const TOFU_CITY_BOOKINGS_LAST_MONTH: Map<
 		],
 	],
 ]);
-
-export const TOFU_VERTICAL_COLLECTION_LAYOUT_CITIES: string[] = [
-	'DUBAI',
-	'SINGAPORE',
-	'ROME',
-	'PARIS',
-];
 
 export const DUBAI_FOOD_TOURS_COLLECTION = {
 	displayName: "Eat like no one's watching",

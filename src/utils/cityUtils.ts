@@ -16,13 +16,12 @@ import {
 	GLOBAL_CITY_CODE,
 	LANDING_PAGE_BANNER_TYPES,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
+	NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_CITIES_KEY,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SITEMAP_PAGE_LIMIT,
-	TOFU_M4_VALID_CITY_LANGUAGE_MAP,
 } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 
 export const getCity = (citiesMap: any, cityCode: any) => citiesMap?.[cityCode];
 
@@ -225,46 +224,23 @@ export const getSectionTabInfos = (sections: any[]): SectionTabInfo[] => {
 	});
 };
 
-export const shouldResolveTofuM4Experiment = ({
-	isUser,
+export const shouldShowRevampedCityPage = ({
 	pageType,
 	cityCode,
 	paramLang,
 }: {
-	isUser: boolean;
 	pageType: string;
 	cityCode: string;
 	paramLang: string;
 }) => {
 	const validCitiesByLanguage =
-		TOFU_M4_VALID_CITY_LANGUAGE_MAP[paramLang?.toLowerCase()];
+		NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP[paramLang?.toLowerCase()];
 	const isValidCity = validCitiesByLanguage?.includes(
 		cityCode?.toUpperCase(),
 	);
 
-	return isUser && pageType === PAGE_TYPE.CITY && isValidCity;
+	return pageType === PAGE_TYPE.CITY && isValidCity;
 };
-
-export const showRevampedCityPageVariant = ({
-	isUser,
-	pageType,
-	cityCode,
-	paramLang,
-	cityPageVariant,
-}: {
-	isUser: boolean;
-	pageType: string;
-	cityCode: string;
-	paramLang: string;
-	cityPageVariant: string | null;
-}) =>
-	cityPageVariant === VARIANTS.CITY_PAGE_REVAMPED &&
-	shouldResolveTofuM4Experiment({
-		isUser,
-		pageType,
-		cityCode,
-		paramLang,
-	});
 
 export const getCountryName = (countryCode: string | null) => {
 	if (!countryCode) return null;

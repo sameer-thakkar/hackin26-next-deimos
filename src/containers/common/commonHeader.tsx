@@ -4,15 +4,11 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
 
-import useABTesting from 'Hooks/useABTesting';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import {
-	shouldResolveTofuM4Experiment,
-	showRevampedCityPageVariant,
-} from 'Utils/cityUtils';
+import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode, isBot } from 'Utils/stateUtils';
+import { getCurrentCityCode } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -27,7 +23,6 @@ import {
 	EXPERIENCE_PAGE_CONTENT_START_ID,
 	HOME_PAGE_CONTENT_START_ID,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 const DesktopHeader = dynamic(() => import('Containers/desktop/header'));
 const StickyHeaderFooter = dynamic(
@@ -67,28 +62,15 @@ const CommonHeader = (props: any) => {
 	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
-	const isUser = useSelector(state => !isBot(state));
 
-	const cityPageM4Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM4Experiment({
-			isUser,
-			pageType: currentPage,
-			cityCode,
-			paramLang: lang,
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
-		noTrack: true,
-	});
-	const showRevampedCityPage = showRevampedCityPageVariant({
-		isUser,
+	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
 		pageType: currentPage,
 		cityCode,
 		paramLang: lang,
-		cityPageVariant: cityPageM4Variant,
 	});
 
 	const isCityPage = isCityPageUrl(location.pathname);
-	const isCityPageRevamped = isCityPage && showRevampedCityPage;
+	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
@@ -173,7 +155,6 @@ const CommonHeader = (props: any) => {
 				'header--transparent': transparentBar,
 				'revamped-header-container': isCityPageRevamped,
 			})}
-			isCityPageRevamped={isCityPageRevamped}
 			isAtTop={isAtTop}
 		/>
 	);

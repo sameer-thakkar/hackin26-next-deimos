@@ -54,12 +54,12 @@ import {
 	DEVICE_TYPE,
 	EXTENDED_REVIEWS_ELIGIBLE_CITIES,
 	LFC_SLICE_TYPES,
+	NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	SORT_TYPE,
-	TOFU_M4_VALID_CITY_LANGUAGE_MAP,
-	TOP_ATTRACTIONS_COUNT,
+	TOP_ATTRACTIONS_COUNT
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -219,10 +219,11 @@ CityPage.getInitialProps = async ({
 		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
 	];
 
-	const validTofuCities = TOFU_M4_VALID_CITY_LANGUAGE_MAP?.[lang];
-	const isValidTofuCity = validTofuCities?.includes(cityCode);
+	const validNewCityLayoutCities =
+		NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP?.[lang];
+	const isValidNewLayoutCity = validNewCityLayoutCities?.includes(cityCode);
 
-	if (isValidTofuCity) {
+	if (isValidNewLayoutCity) {
 		pagePromisesList.push(
 			store.dispatch(
 				fetchCollectionsByCityCode({

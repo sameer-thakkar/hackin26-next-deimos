@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -17,7 +17,6 @@ import {
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -52,7 +51,6 @@ import WhyHeadoutStrip, {
 	WhyHeadoutContainer,
 } from 'Components/mobile/whyHeadoutStrip';
 
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
@@ -64,8 +62,7 @@ import {
 	getCityImage,
 	getGlobalPageUrlAsPath,
 	getSectionTabInfos,
-	shouldResolveTofuM4Experiment,
-	showRevampedCityPageVariant,
+	shouldShowRevampedCityPage as shouldShowRevampedCityPageFn,
 } from 'Utils/cityUtils';
 import { isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
@@ -79,7 +76,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -108,7 +104,6 @@ import {
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -384,17 +379,6 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const isUser = useSelector(state => !isBot(state));
-	const cityPageM4Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM4Experiment({
-			isUser,
-			pageType,
-			cityCode,
-			paramLang,
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
-	});
-
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -445,23 +429,11 @@ const CitiesPageElements = ({
 	};
 
 	if (!citiesMap) return null;
-	if (
-		shouldResolveTofuM4Experiment({
-			isUser,
-			pageType,
-			cityCode,
-			paramLang,
-		}) &&
-		cityPageM4Variant === null
-	)
-		return <BrandLoader isLoading />;
 
-	const showRevampedCityPage = showRevampedCityPageVariant({
-		isUser,
+	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
 		pageType,
 		cityCode,
 		paramLang,
-		cityPageVariant: cityPageM4Variant,
 	});
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
@@ -474,13 +446,13 @@ const CitiesPageElements = ({
 
 	return (
 		<CityPageWrapper
-			className={showRevampedCityPage ? 'revamped-city-page' : ''}
+			className={shouldShowRevampedCityPage ? 'revamped-city-page' : ''}
 		>
 			<HelmetUtilities {...helmetFunctions} />
-			<Conditional if={!showRevampedCityPage}>
+			<Conditional if={!shouldShowRevampedCityPage}>
 				<BannerCarousel cityDisplayName={cityDisplayName} />
 			</Conditional>
-			<Conditional if={showRevampedCityPage}>
+			<Conditional if={shouldShowRevampedCityPage}>
 				<CityBanner
 					bannerUrl={getCityImage(citiesMap, cityCode)}
 					bannerSubtext={strings.CITY_BANNER_SUBTEXT[cityCode] || ''}
@@ -491,13 +463,16 @@ const CitiesPageElements = ({
 				<SearchBox
 					currentPage={PAGE_TYPE.CITY}
 					searchLocation={SEARCH_LOCATION.MID}
-					transparentSearchButton={showRevampedCityPage}
-					fullWidth={showRevampedCityPage}
+					transparentSearchButton={shouldShowRevampedCityPage}
+					fullWidth={shouldShowRevampedCityPage}
 				/>
 			</div>
-			<div className={showRevampedCityPage ? '-mt-10' : ''}>
+			<div className={shouldShowRevampedCityPage ? '-mt-10' : ''}>
 				<Conditional
-					if={!showRevampedCityPage && sectionTabInfos?.length >= 4}
+					if={
+						!shouldShowRevampedCityPage &&
+						sectionTabInfos?.length >= 4
+					}
 				>
 					<SectionsTabCarousel
 						sectionTabsInfo={sectionTabInfos}
@@ -514,10 +489,10 @@ const CitiesPageElements = ({
 						CITY_PAGE.RECENTLY_VIEWED,
 					)}
 					lang={paramLang}
-					showUpdatedProductCard={showRevampedCityPage}
-					showMiniProductCard={showRevampedCityPage}
+					showUpdatedProductCard={shouldShowRevampedCityPage}
+					showMiniProductCard={shouldShowRevampedCityPage}
 				/>
-				<Conditional if={showRevampedCityPage}>
+				<Conditional if={shouldShowRevampedCityPage}>
 					<TopAttractionSectionV2
 						lang={paramLang}
 						cityCode={cityCode}
@@ -528,17 +503,17 @@ const CitiesPageElements = ({
 						)}
 					/>
 				</Conditional>
-				<Conditional if={!showRevampedCityPage}>
+				<Conditional if={!shouldShowRevampedCityPage}>
 					<TopExperiencesSection
 						cityDisplayName={cityDisplayName}
 						toursHref={toursLink}
 						availableRecommendedProductIds={
 							availableRecommendedProductIds
 						}
-						showRevampedCityPage={showRevampedCityPage}
+						showRevampedCityPage={shouldShowRevampedCityPage}
 					/>
 				</Conditional>
-				<Conditional if={!showRevampedCityPage}>
+				<Conditional if={!shouldShowRevampedCityPage}>
 					<TopAttractionSection
 						lang={paramLang}
 						cityCode={cityCode}
@@ -548,11 +523,11 @@ const CitiesPageElements = ({
 							CITY_PAGE.TOP_THINGS_TO_DO,
 						)}
 						attractionsCountLimit={15}
-						showRevampedCityPage={showRevampedCityPage}
+						showRevampedCityPage={shouldShowRevampedCityPage}
 					/>
 				</Conditional>
 				<Conditional
-					if={!showRevampedCityPage && shouldShowPersonaSection}
+					if={!shouldShowRevampedCityPage && shouldShowPersonaSection}
 				>
 					<PersonaAffinityEntryBox
 						onScrollIntoView={trackSectionViews(
@@ -561,7 +536,7 @@ const CitiesPageElements = ({
 						)}
 					/>
 				</Conditional>
-				<Conditional if={showRevampedCityPage}>
+				<Conditional if={shouldShowRevampedCityPage}>
 					<ItinerariesBlogSection
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -625,7 +600,7 @@ const CitiesPageElements = ({
 						},
 					)}
 				</Conditional>
-				<Conditional if={!showRevampedCityPage}>
+				<Conditional if={!shouldShowRevampedCityPage}>
 					<SpaceBlock spaceHeight={2.4} />
 					{sections.map((section: any, sectionIndex: number) => (
 						<LazyComponent
@@ -648,7 +623,7 @@ const CitiesPageElements = ({
 						</LazyComponent>
 					))}
 				</Conditional>
-				<Conditional if={showRevampedCityPage}>
+				<Conditional if={shouldShowRevampedCityPage}>
 					<CityPageProductFeed
 						cityCode={cityCode}
 						cityDisplayName={cityDisplayName}
@@ -659,7 +634,9 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 			</div>
-			<Conditional if={showRevampedCityPage && cityCode === 'DUBAI'}>
+			<Conditional
+				if={shouldShowRevampedCityPage && cityCode === 'DUBAI'}
+			>
 				<div className='custom-widgets-after-product-feed'>
 					<ExperiencesSection
 						cityCode={cityCode}
@@ -669,7 +646,7 @@ const CitiesPageElements = ({
 					/>
 				</div>
 			</Conditional>
-			<Conditional if={!showRevampedCityPage}>
+			<Conditional if={!shouldShowRevampedCityPage}>
 				<MustDoThingsSection
 					cityName={cityDisplayName}
 					cityCode={cityCode}
@@ -684,7 +661,7 @@ const CitiesPageElements = ({
 
 			<Conditional
 				if={
-					!showRevampedCityPage &&
+					!shouldShowRevampedCityPage &&
 					blogPosts.length >= 3 &&
 					isBlogSupportedLang(paramLang)
 				}
@@ -697,7 +674,7 @@ const CitiesPageElements = ({
 					/>
 				</>
 			</Conditional>
-			<Conditional if={!showRevampedCityPage}>
+			<Conditional if={!shouldShowRevampedCityPage}>
 				<SectionContainer>
 					<ThingsToDoSection
 						cityDisplayName={cityDisplayName}
@@ -711,7 +688,7 @@ const CitiesPageElements = ({
 					/>
 				</SectionContainer>
 			</Conditional>
-			<Conditional if={!showRevampedCityPage}>
+			<Conditional if={!shouldShowRevampedCityPage}>
 				<ReviewSection city={cityCode} />
 			</Conditional>
 			<div
@@ -740,7 +717,7 @@ const CitiesPageElements = ({
 					isNearbyCities
 				/>
 			</div>
-			<Conditional if={showRevampedCityPage}>
+			<Conditional if={shouldShowRevampedCityPage}>
 				<ThingsToDoSection
 					cityDisplayName={cityDisplayName}
 					cityCode={cityCode}
@@ -750,7 +727,7 @@ const CitiesPageElements = ({
 						CITY_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile
-					showRevampedCityPage={showRevampedCityPage}
+					showRevampedCityPage={shouldShowRevampedCityPage}
 				/>
 			</Conditional>
 			<Conditional if={slices}>

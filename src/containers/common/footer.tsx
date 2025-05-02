@@ -23,12 +23,8 @@ import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
-import useABTesting from 'Hooks/useABTesting';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import {
-	shouldResolveTofuM4Experiment,
-	showRevampedCityPageVariant,
-} from 'Utils/cityUtils';
+import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -40,7 +36,6 @@ import {
 	getDomainLogoConfig,
 	getHost,
 	getUserLandingUrl,
-	isBot,
 } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
@@ -62,7 +57,6 @@ import {
 	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -383,32 +377,18 @@ const FooterElements = (props: FooterElementsProps) => {
 		location,
 	);
 	const hideFooterLists = !isAppTicketsPage;
-	const isUser = useSelector(state => !isBot(state));
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const cityPageM4Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM4Experiment({
-			isUser,
-			pageType: currentPage,
-			cityCode,
-			paramLang: languageCode || '',
-		}),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M4,
-		noTrack: true,
-	});
-
-	const showRevampedCityPage = showRevampedCityPageVariant({
-		isUser,
+	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
 		pageType: currentPage,
 		cityCode,
 		paramLang: languageCode || '',
-		cityPageVariant: cityPageM4Variant,
 	});
 
-	const isCityPageRevamped =
-		isCityPageUrl(location.pathname) && showRevampedCityPage;
+	const isCityPage = isCityPageUrl(location.pathname);
+	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
 
 	const getShowMoreText = () => {
 		return strings.formatString(
