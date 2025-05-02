@@ -450,7 +450,11 @@ const CitiesPageElements = ({
 					/>
 				</LazyComponent>
 				<LazyComponent>
-					<ReviewSection city={cityCode} isDesktop />
+					<ReviewSection
+						city={cityCode}
+						isDesktop
+						ratingPosition='right'
+					/>
 				</LazyComponent>
 				<SpaceBlock space={4} />
 				<div className='core-column-container'>

@@ -13,6 +13,7 @@ export type TProps = TReview & {
 	isPopupItem?: boolean;
 	disableImageClick?: boolean;
 	isPartner?: boolean;
+	ratingPosition?: 'right' | 'bottom';
 } & TExpandedProp;
 
 export type TExpandedProp = {

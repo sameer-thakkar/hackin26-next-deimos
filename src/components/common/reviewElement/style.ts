@@ -279,10 +279,23 @@ export const StyledLinkWrapper = styled.div`
 `;
 
 export const ReviewHeader = styled.div<
-	TExpandedProp & { $hasCountryDetails?: boolean }
+	TExpandedProp & {
+		$hasCountryDetails?: boolean;
+		$ratingPosition?: 'right' | 'bottom';
+	}
 >`
 	display: grid;
-	grid-template-areas: 'image name' 'image country-date' 'rating rating';
+	${({ $ratingPosition }) => {
+		switch ($ratingPosition) {
+			case 'right':
+				return `grid-template-areas: 'image name rating' 'image country-date rating';`;
+			case 'bottom':
+				return `grid-template-areas: 'image name' 'image country-date' 'rating rating';`;
+			default:
+				return `grid-template-areas: 'image name' 'image country-date' 'rating rating';`;
+		}
+	}}
+
 	grid-template-columns: min-content 1fr max-content;
 	margin-bottom: 0.75rem;
 	${({ $isExpanded }) =>

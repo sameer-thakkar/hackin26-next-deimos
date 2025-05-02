@@ -72,6 +72,7 @@ const ReviewSection = ({
 	isDayTripsCollection = false,
 	categoryId,
 	subCategoryId,
+	ratingPosition,
 }: TProps) => {
 	const [reviewIndex, setReviewIndex] = useState(0);
 	const [mediaIndex, setMediaIndex] = useState(0);
@@ -177,6 +178,7 @@ const ReviewSection = ({
 			}
 			isExpanded
 			onImageClick={index => onImageClick(index, review.id)}
+			ratingPosition={ratingPosition}
 		/>
 	));
 

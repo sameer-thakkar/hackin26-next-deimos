@@ -14,6 +14,7 @@ export type TProps = RequireExactlyOne<
 		isDayTripsCollection?: boolean;
 		categoryId?: number;
 		subCategoryId?: number;
+		ratingPosition?: 'right' | 'bottom';
 	},
 	'city' | 'collection'
 >;

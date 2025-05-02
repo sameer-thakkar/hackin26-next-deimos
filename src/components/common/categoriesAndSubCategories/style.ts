@@ -94,6 +94,13 @@ export const HorizontalTabSection = styled.div`
 	@media (max-width: 768px) {
 		margin-top: 1.5rem;
 	}
+
+	.custom-swiper-slides-wrapper {
+		@media (max-width: 768px) {
+			padding-left: 1rem;
+			scroll-padding-left: 1rem;
+		}
+	}
 `;
 
 export const TabSectionMobile = styled.ul`
@@ -156,7 +163,7 @@ export const SubCategoriesContainer = styled.div<{
 		margin-top: ${({ $isExperiencePage }) =>
 			$isExperiencePage ? '1.5' : '1'}rem;
 		width: 100%;
-		padding: 0;
+		padding: 0 1rem;
 		grid-template-columns: repeat(2, 1fr);
 		gap: 0.6rem 1.25rem;
 	}

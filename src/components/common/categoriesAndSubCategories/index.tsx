@@ -1,11 +1,9 @@
 import type { MouseEventHandler } from 'react';
 import React, { forwardRef, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
-import classNames from 'classnames';
 
 import { Box, Icon } from '@headout/eevee';
 import { getEntityIcon } from '@headout/onix/web/utils/index';
-import { css } from '@headout/pixie/css';
 
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
 import {
@@ -36,14 +34,7 @@ const CategoriesAndSubCategories = forwardRef<
 	ICategoriesAndSubCategoriesProps
 >(
 	(
-		{
-			categoriesAndSubcategories,
-			className,
-			city,
-			isMobile,
-			trackClick,
-			showRevampedCityPage,
-		},
+		{ categoriesAndSubcategories, className, city, isMobile, trackClick },
 		ref,
 	) => {
 		const initialCategory = useMemo(
@@ -94,12 +85,6 @@ const CategoriesAndSubCategories = forwardRef<
 							key={id}
 							$isLast={index === lastIndex}
 							$isFirst={index === 0}
-							className={classNames({
-								'first-cat-tab': index === 0,
-								[css({
-									marginLeft: '1.5rem',
-								})]: index === 0 && isMobile,
-							})}
 						>
 							<TabContentContainer>
 								<Box
@@ -132,11 +117,7 @@ const CategoriesAndSubCategories = forwardRef<
 
 		return (
 			<HorizontalTabSection className={className} ref={ref}>
-				<Box
-					marginInline={
-						isMobile && !showRevampedCityPage ? '-space.24' : '0'
-					}
-				>
+				<div className='category-tabs-container'>
 					<Swiper
 						slideWidth='variable'
 						showBlurNearEdges
@@ -147,7 +128,8 @@ const CategoriesAndSubCategories = forwardRef<
 					>
 						{getCategoryTabs()}
 					</Swiper>
-				</Box>
+					<div className='category-tabs-container-horizontal-line' />
+				</div>
 				{categoriesAndSubcategories.size &&
 					Array.from(categoriesAndSubcategories.values()).map(
 						({ subCategories, entityDetails }) => {

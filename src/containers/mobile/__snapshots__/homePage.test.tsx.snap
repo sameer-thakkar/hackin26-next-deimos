@@ -2229,10 +2229,20 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
+  .c81 .custom-swiper-slides-wrapper {
+    padding-left: 1rem;
+    -webkit-scroll-padding-left: 1rem;
+    -moz-scroll-padding-left: 1rem;
+    -ms-scroll-padding-left: 1rem;
+    scroll-padding-left: 1rem;
+  }
+}
+
+@media (max-width:768px) {
   .c87 {
     margin-top: 1rem;
     width: 100%;
-    padding: 0;
+    padding: 0 1rem;
     grid-template-columns: repeat(2,1fr);
     gap: 0.6rem 1.25rem;
   }
@@ -2242,7 +2252,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   .c89 {
     margin-top: 1rem;
     width: 100%;
-    padding: 0;
+    padding: 0 1rem;
     grid-template-columns: repeat(2,1fr);
     gap: 0.6rem 1.25rem;
   }
@@ -2315,6 +2325,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   .c84 {
     height: 0.0625rem;
     bottom: -0.0625rem;
+  }
+}
+
+@media (max-width:768px) {
+  .c80 .feed-section-header-title {
+    padding-left: 1rem;
   }
 }
 
@@ -14451,7 +14467,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
           class="c81 horizontalTabSection"
         >
           <div
-            class="mx_-space.24"
+            class="category-tabs-container"
           >
             <div
               class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -14475,7 +14491,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 >
                   <li
                     aria-selected="true"
-                    class="c82 first-cat-tab ml_1.5rem"
+                    class="c82"
                     role="tab"
                   >
                     <button
@@ -15575,6 +15591,9 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                 </div>
               </div>
             </div>
+            <div
+              class="category-tabs-container-horizontal-line"
+            />
           </div>
           <div
             class="c87"

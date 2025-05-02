@@ -24,6 +24,9 @@ export const ThingsToDoSectionWrapper = styled.div<{
 	.feed-section-header-title {
 		color: ${colors.GREY_DS.G2};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+		@media (max-width: 768px) {
+			padding-left: 1rem;
+		}
 	}
 
 	@media (max-width: 768px) {

@@ -1945,10 +1945,20 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
 }
 
 @media (max-width:768px) {
+  .c88 .custom-swiper-slides-wrapper {
+    padding-left: 1rem;
+    -webkit-scroll-padding-left: 1rem;
+    -moz-scroll-padding-left: 1rem;
+    -ms-scroll-padding-left: 1rem;
+    scroll-padding-left: 1rem;
+  }
+}
+
+@media (max-width:768px) {
   .c94 {
     margin-top: 1rem;
     width: 100%;
-    padding: 0;
+    padding: 0 1rem;
     grid-template-columns: repeat(2,1fr);
     gap: 0.6rem 1.25rem;
   }
@@ -1958,7 +1968,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   .c96 {
     margin-top: 1rem;
     width: 100%;
-    padding: 0;
+    padding: 0 1rem;
     grid-template-columns: repeat(2,1fr);
     gap: 0.6rem 1.25rem;
   }
@@ -2133,6 +2143,12 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   .c5 video {
     height: 640px;
     object-fit: cover;
+  }
+}
+
+@media (max-width:768px) {
+  .c87 .feed-section-header-title {
+    padding-left: 1rem;
   }
 }
 
@@ -13071,7 +13087,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
         class="c88 horizontalTabSection"
       >
         <div
-          class="mx_0"
+          class="category-tabs-container"
         >
           <div
             class="pos_relative h_100% overflow_hidden before:pos_absolute before:top_0 before:bottom_0 before:h_100% before:w_var(--blurWidth) before:content_'_' before:z_2 before:d_none before:pointer-events_none before:left_0 before:bg_linear-gradient(90deg,#ffffff_25%,_rgba(255,_255,_255,_0)_100%) after:pos_absolute after:top_0 after:bottom_0 after:h_100% after:w_var(--blurWidth) after:content_'_' after:z_2 after:d_none after:pointer-events_none after:right_0 after:bg_linear-gradient(270deg,#ffffff_25%,rgba(255,_255,_255,_0)_100%)"
@@ -13095,7 +13111,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               >
                 <li
                   aria-selected="true"
-                  class="c89 first-cat-tab"
+                  class="c89"
                   role="tab"
                 >
                   <button
@@ -14195,6 +14211,9 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               </div>
             </div>
           </div>
+          <div
+            class="category-tabs-container-horizontal-line"
+          />
         </div>
         <div
           class="c94"

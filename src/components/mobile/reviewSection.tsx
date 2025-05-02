@@ -38,9 +38,7 @@ import {
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-import {
-	DEFAULT_TOP_REVIEWS_COUNT,
-} from 'Constants/constants';
+import { DEFAULT_TOP_REVIEWS_COUNT } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

@@ -3183,7 +3183,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'Bookings last month',
+		BOOKINGS_LAST_MONTH: 'bookings last month',
 		SEE_MORE: 'See {0} more',
 	},
 	REVIEW_CARDS: {

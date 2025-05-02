@@ -79,6 +79,7 @@ export default function ReviewElement({
 	isPopupItem = false,
 	disableImageClick = false,
 	isPartner = false,
+	ratingPosition,
 }: TProps) {
 	const [showMoreBtn, setShowMoreBtn] = useState(false);
 	const [readMore, setReadMore] = useState(true);
@@ -271,6 +272,7 @@ export default function ReviewElement({
 						$hasCountryDetails={
 							!!nonCustomerCountryName && !hideCountryFlag
 						}
+						$ratingPosition={ratingPosition}
 					>
 						<ReviewerImage $isExpanded={isExpanded}>
 							<Image

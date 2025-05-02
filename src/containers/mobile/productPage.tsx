@@ -7,7 +7,10 @@ import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import type { EReviewRatingFilter , EReviewSortType } from '@headout/espeon/types';
+import type {
+	EReviewRatingFilter,
+	EReviewSortType,
+} from '@headout/espeon/types';
 
 import withCookies from 'HOC/withCookies';
 
