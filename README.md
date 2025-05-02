@@ -105,7 +105,7 @@ Deployments are handled via nimbus for all environments (Prod, test, ODEs).
 -   Clone
 -   Create a `<type>-` prefixed branch where `<type>` is a type from the below list
 -   Make a pull request
--   Squash and merge to `master` and appropriate release branches (`release-<tag>`)
+-   Squash and merge to `main` and appropriate release branches (`release-<tag>`)
 
 We follow the conventional commit message spec. It's recommended that you read more about it below or on [conventionalcommits.org](https://www.conventionalcommits.org/).
 

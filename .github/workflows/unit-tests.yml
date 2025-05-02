@@ -6,7 +6,7 @@ name: Unit Tests CI
 on:
     push:
         branches:
-            - master
+            - main
     pull_request:
         types: [opened, synchronize, reopened]
 
