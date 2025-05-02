@@ -25,7 +25,7 @@ import { StarSvg } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
@@ -181,7 +181,7 @@ const CollectionCard = ({
 							{ratings?.value?.toPrecision(2)}
 						</LSpan>
 						<LSpan className={'ratings-count'} aria-hidden='true'>
-							({truncateNumber(ratings?.count)})
+							({getLocalizedCount(ratings?.count, lang)})
 						</LSpan>
 					</StyledCollectionCardRating>
 				</Conditional>

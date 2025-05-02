@@ -31,13 +31,14 @@ import { StarSvg } from 'Assets/svg/feedPage';
 import { trackEvent } from 'Utils/analytics';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 import { isLttShow } from 'Utils/bookingUtils';
-import { truncateNumber } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getAddressAsString } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
+	getCurrentLanguageCode,
 	getHost,
 	getPricing,
 	getProduct,
@@ -72,6 +73,7 @@ const SeatMapSelectionPanel = ({
 	const inventoryData = useSelector(state =>
 		getCalendarInventories(state, id),
 	);
+	const lang = useSelector(state => getCurrentLanguageCode(state));
 
 	const { selectedDate, selectedTime } = booking;
 	const { inventoryMap } = inventoryData ?? {};
@@ -207,7 +209,7 @@ const SeatMapSelectionPanel = ({
 						</div>
 						<Conditional if={ratingsPresent}>
 							<Reviews className={'review-count'}>
-								({truncateNumber(reviewsCount)})
+								({getLocalizedCount(reviewsCount, lang)})
 							</Reviews>
 						</Conditional>
 					</div>

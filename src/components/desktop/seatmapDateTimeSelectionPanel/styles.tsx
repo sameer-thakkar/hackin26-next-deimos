@@ -74,7 +74,7 @@ export const TourDescriptorContent = styled.div`
 		}
 		.review-count {
 			margin-left: 0.25rem;
-			color: ${COLORS.GRAY.G3};
+			color: ${colors.CANDY_1};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
 		}
 	}

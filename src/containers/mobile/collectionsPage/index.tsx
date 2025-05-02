@@ -63,12 +63,9 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import {
-	createSanitisedIdentifer,
-	isBlogSupportedLang,
-	truncateNumber,
-} from 'Utils/gen';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
@@ -397,14 +394,16 @@ const HeadingSection = styled.div`
 		}
 
 		.average-rating {
-			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
+			color: ${colors.CANDY_1};
 			margin: 0 0.25rem 0 0.125rem;
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 		}
 
 		.ratings-count {
-			color: ${colors.GREY_DS.G3};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			color: ${colors.CANDY_1};
+			${getFontDetailsByLabel(
+				TYPE_LABELS.UI_LABEL_SMALL,
+			)}; //change token to Semantic/Text/candy
 		}
 	}
 
@@ -694,7 +693,7 @@ const CollectionsPage = ({
 					{averageRating.toPrecision(2)}
 				</LSpan>
 				<LSpan className={'ratings-count'} aria-hidden='true'>
-					({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
+					({getLocalizedCount(ratingsCount, lang)})
 				</LSpan>
 				<span className={'sr-only'}>
 					Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}

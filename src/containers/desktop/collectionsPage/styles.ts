@@ -2,7 +2,6 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
 import { sva } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
@@ -158,13 +157,15 @@ export const HeadingSection = styled.div`
 			}
 
 			.average-rating {
-				color: ${COLORS.TEXT.HEADOUT_CANDY_1};
+				color: ${colors.CANDY_1};
 				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 			}
 
 			.ratings-count {
-				color: ${colors.GREY_DS.G3};
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
+				color: ${colors.CANDY_1};
+				${getFontDetailsByLabel(
+					TYPE_LABELS.UI_LABEL_LARGE,
+				)}; //change token to Semantic/Text/candy
 			}
 		}
 

@@ -246,7 +246,7 @@ export const Reviews = styled.span<{
 	&.review-count {
 		margin-left: 0.125rem;
 		text-transform: uppercase;
-		color: ${colors.GREY['66']};
+		color: ${colors.CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;

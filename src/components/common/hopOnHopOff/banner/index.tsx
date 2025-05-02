@@ -17,10 +17,14 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
-import { truncateNumber } from 'Utils/gen';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHohoDescriptors } from 'Utils/productUtils';
-import { getItineraries, getProduct } from 'Utils/stateUtils';
+import {
+	getCurrentLanguageCode,
+	getItineraries,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -109,6 +113,7 @@ const HopOnHopOffBanner = ({
 			routesSectionTab?.click?.();
 		}
 	};
+	const lang = useSelector(state => getCurrentLanguageCode(state));
 
 	return (
 		<Banner $showHoHoExperimentV2={showHoHoExperimentV2} id='hoho-banner'>
@@ -147,13 +152,7 @@ const HopOnHopOffBanner = ({
 												: undefined,
 									})}`}
 								>
-									{isMobile
-										? truncateNumber(reviewsCount)
-										: strings.formatString(
-												strings.REVIEW_COUNT,
-												truncateNumber(reviewsCount) ??
-													0,
-										  )}
+									{getLocalizedCount(reviewsCount, lang)}
 								</LSpan>
 								{')'}
 							</div>

@@ -45,10 +45,10 @@ import {
 import {
 	createSanitisedIdentifer,
 	isBlogSupportedLang,
-	truncateNumber,
 	truncateWithEllipsis,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
@@ -438,6 +438,7 @@ const CollectionsPage = ({
 								<CollectionRating
 									showCollectionRating={showCollectionRating}
 									ratingsInfo={ratingsInfo}
+									lang={lang}
 								/>
 							</div>
 
@@ -902,7 +903,7 @@ const CarouselSectionList = ({ title, tourGroupIds }) => {
 	);
 };
 
-const CollectionRating = ({ showCollectionRating, ratingsInfo }) => {
+const CollectionRating = ({ showCollectionRating, ratingsInfo, lang }) => {
 	if (!showCollectionRating) return null;
 
 	const { averageRating, ratingsCount } = ratingsInfo;
@@ -913,7 +914,7 @@ const CollectionRating = ({ showCollectionRating, ratingsInfo }) => {
 				{averageRating.toPrecision(2)}
 			</LSpan>
 			<LSpan className={'ratings-count'} aria-hidden='true'>
-				({truncateNumber(ratingsCount)} {strings.RATINGS.plural})
+				({getLocalizedCount(ratingsCount, lang)})
 			</LSpan>
 			<span className={'sr-only'}>
 				Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}

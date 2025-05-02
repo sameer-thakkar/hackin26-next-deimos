@@ -99,7 +99,7 @@ export const StyledCollectionCardRating = styled.span`
 	}
 
 	.ratings-count {
-		color: ${colors.GREY_DS.G3};
+		color: ${colors.CANDY_1};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
 	}
 `;

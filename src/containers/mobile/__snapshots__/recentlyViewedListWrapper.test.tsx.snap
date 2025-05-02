@@ -358,7 +358,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
 .c9.review-count {
   margin-left: 0.125rem;
   text-transform: uppercase;
-  color: #666666;
+  color: #E5006E;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
   font-weight: 300;
