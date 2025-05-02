@@ -59,7 +59,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	SORT_TYPE,
-	TOP_ATTRACTIONS_COUNT
+	TOP_ATTRACTIONS_COUNT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

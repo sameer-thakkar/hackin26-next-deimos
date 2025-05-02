@@ -1,20 +1,21 @@
-import { css, sva } from '@headout/pixie/css';
+import { css, cva, sva } from '@headout/pixie/css';
 
 const dropBannerStyle = {
 	/* Banner Container Styles */
 	bannerContainer: css({
-		maxWidth: '1200px',
-		margin: '0 24px',
+		maxWidth: '75rem',
+		margin: '0 1.5rem',
 		borderRadius: '16px',
 		background: 'linear-gradient(to right, #FFDDE2, #FFF5EB)',
 		position: 'relative',
-		minHeight: '482px',
+		minHeight: '30.125rem',
+		marginBottom: '48px',
 
 		'@media (min-width: 768px)': {
 			width: '100%',
 			margin: '0 auto',
-			marginBottom: '48px',
 			minHeight: '220px',
+			marginBottom: '48px',
 		},
 	}),
 
@@ -25,7 +26,7 @@ const dropBannerStyle = {
 		width: '100%',
 		flexDirection: 'column',
 		alignItems: 'flex-start',
-		gap: '12px',
+		gap: '0.75rem',
 	}),
 
 	/* Banner Content Layout Styles */
@@ -34,8 +35,8 @@ const dropBannerStyle = {
 		flexDirection: 'column-reverse',
 		justifyContent: 'space-between',
 		alignItems: 'center',
-		gap: '8px',
-		padding: '12px',
+		gap: '0.5rem',
+		padding: '1rem',
 
 		'@media (min-width: 768px)': {
 			flexDirection: 'row',
@@ -47,9 +48,8 @@ const dropBannerStyle = {
 		flex: '1',
 		display: 'flex',
 		flexDirection: 'column',
-		maxWidth: '576px',
-		marginTop: '220px',
-		padding: '0 12px',
+		maxWidth: '36rem',
+		marginTop: '13.75rem',
 
 		'@media (min-width: 768px)': {
 			marginTop: '0',
@@ -59,12 +59,12 @@ const dropBannerStyle = {
 
 	rightSection: css({
 		position: 'absolute',
-		top: '44px',
+		top: '3.125rem',
 		display: 'flex',
 		justifyContent: 'flex-end',
 		alignItems: 'center',
-		height: '190px',
-		width: '326px',
+		height: '12.5rem',
+		width: '20.375rem',
 
 		'@media (min-width: 768px)': {
 			top: 'auto',
@@ -77,83 +77,47 @@ const dropBannerStyle = {
 		},
 	}),
 
-	/* Discount Tag Styles */
-	discountTag: css({
-		position: 'relative',
-		zIndex: '1',
-		display: 'flex',
-		height: '26px',
-		gap: '8px',
-		maxWidth: 'fit-content',
-		minWidth: '206px',
-		alignItems: 'center',
-		padding: '8px 16px',
-		borderRadius: '0 0 16px 16px',
-		background: 'linear-gradient(180deg, #CC0062 0%, #660031 100%)',
-		color: 'core.primary.white',
-
-		'@media (min-width: 768px)': {
-			height: '30px',
+	title: cva({
+		base: {
+			margin: '1rem 0 0.25rem 0 !important',
+			'@media (max-width: 767px)': {
+				boxShadow: '-0.0625rem -0.4375rem 1.25rem 0px #ffefc6e0',
+			},
+			color: 'core.candy.800',
+		},
+		variants: {
+			isMobile: {
+				true: {
+					textStyle: 'Semantics/Heading/Regular',
+				},
+				false: {
+					textStyle: 'Semantics/Display/XS',
+				},
+			},
+		},
+		defaultVariants: {
+			isMobile: false,
 		},
 	}),
 
-	discountTagWrapper: css({
-		position: 'absolute',
-		top: '-6px',
-		left: '50%',
-		transform: 'translateX(-50%)',
-		zIndex: '1',
-
-		'@media (min-width: 768px)': {
-			left: '32px',
-			transform: 'none',
+	subtitle: cva({
+		base: {
+			marginBottom: '1rem',
+			color: 'semantic.text.grey.2',
 		},
-
-		'&::before': {
-			content: '""',
-			position: 'absolute',
-			top: '0',
-			left: '-6px',
-			width: '0',
-			height: '0',
-			borderTop: '6px solid transparent',
-			borderRight: '6px solid #6B0134',
-			borderBottom: '0',
-			borderLeft: '0',
+		variants: {
+			isMobile: {
+				true: {
+					textStyle: 'Semantics/UI Label/Small',
+				},
+				false: {
+					textStyle: 'Semantics/Para/Medium',
+				},
+			},
 		},
-
-		'&::after': {
-			content: '""',
-			position: 'absolute',
-			top: '0',
-			right: '-6px',
-			width: '0',
-			height: '0',
-			borderTop: '6px solid transparent',
-			borderRight: '0',
-			borderBottom: '0',
-			borderLeft: '6px solid #6B0134',
+		defaultVariants: {
+			isMobile: false,
 		},
-	}),
-
-	/* Logo and Text Styles */
-	logo: css({
-		width: '80px',
-		height: '22px',
-		objectFit: 'contain',
-
-		'@media (min-width: 768px)': {
-			width: '100px',
-			height: '30px',
-		},
-	}),
-
-	title: css({
-		margin: '16px 0 4px 0 !important',
-	}),
-
-	subtitle: css({
-		marginBottom: '16px',
 	}),
 
 	ctaButton: css({
@@ -184,6 +148,8 @@ const dropBannerStyle = {
 
 	titleAppNudge: css({
 		fontWeight: 'bold',
+		textStyle: 'Semantics/Tags/Booster',
+		color: 'core.candy.800',
 	}),
 
 	stepsContainer: css({
@@ -285,6 +251,7 @@ const dropBannerStyle = {
 		display: 'flex',
 		flexDirection: 'column',
 		background: 'core.primary.white',
+		paddingTop: '48px',
 	}),
 
 	exitIntentDiscountTag: css({
@@ -368,13 +335,22 @@ const dropBannerStyle = {
 	}),
 
 	exitIntentAnimationContainer: css({
-		maxWidth: '337px',
+		display: 'flex',
+		justifyContent: 'center',
+		alignItems: 'center',
 		width: '100%',
-		height: '164px',
+		height: '10.25rem',
 		borderRadius: '18px',
-		margin: '30px auto 22px auto',
+		margin: '3rem auto 22px auto',
 		background:
 			'linear-gradient(103.58deg, #FFEEE4 29.82%, #FFE8F6 98.11%)',
+	}),
+
+	exitIntentRiveContainer: css({
+		scale: '1.15',
+		marginBottom: '24px',
+		height: '10.25rem',
+		width: '21.375rem',
 	}),
 
 	exitIntentButtonContainer: css({
@@ -388,12 +364,16 @@ const dropBannerStyle = {
 		paddingBottom: '4px',
 	}),
 
-	exitIntentHeadingMargin: css({
+	exitIntentHeading: css({
 		marginBottom: '4px',
+		textStyle: 'Semantics/Heading/Regular',
+		color: 'core.candy.800',
 	}),
 
-	exitIntentDescriptionMargin: css({
+	exitIntentDescription: css({
 		marginBottom: '16px',
+		textStyle: 'Semantics/Para/Small',
+		color: 'semantic.text.grey.2',
 	}),
 
 	exitIntentStepsMarginTop: css({
@@ -414,9 +394,24 @@ const dropBannerStyle = {
 		overflow: 'hidden',
 	}),
 
-	dialogSubHeading: css({ marginTop: '4px' }),
-	dialogTitle: css({ width: '100%', marginTop: 12 }),
-	dialogStepsTitle: css({ fontWeight: 'bold', marginBottom: '12px' }),
+	dialogSubHeading: css({
+		marginTop: '4px',
+		textStyle: 'Semantics/Para/Regular',
+		color: 'semantic.text.grey.2',
+	}),
+
+	dialogTitle: css({
+		width: '100%',
+		marginTop: 12,
+		textStyle: 'Semantics/Display/Small',
+		color: 'core.candy.800',
+	}),
+	dialogStepsTitle: css({
+		fontWeight: 'bold',
+		marginBottom: '12px',
+		textStyle: 'Semantics/Tags/Booster',
+		color: 'core.candy.800',
+	}),
 
 	dialogPopupVisible: css({
 		transform: 'translateY(0)',
@@ -577,6 +572,9 @@ export const stepsRecipe = sva({
 			display: 'flex',
 			flexDirection: 'column',
 			gap: '6px',
+			'@media (max-width: 768px)': {
+				gap: '16px',
+			},
 		},
 		stepItem: {
 			display: 'flex',
@@ -672,10 +670,9 @@ export const discountTagRecipe = sva({
 			position: 'relative',
 			zIndex: '1',
 			display: 'flex',
-			height: '26px',
 			gap: '8px',
 			maxWidth: 'fit-content',
-			minWidth: '206px',
+			minWidth: '12.875rem',
 			alignItems: 'center',
 			padding: '8px 16px',
 			borderRadius: '0 0 16px 16px',
@@ -683,26 +680,22 @@ export const discountTagRecipe = sva({
 			color: 'core.primary.white',
 
 			'@media (min-width: 768px)': {
-				height: '40px',
+				height: '2.5rem',
 			},
 		},
 		logo: {
-			width: '80px',
-			height: '22px',
+			width: '5rem',
+			height: '1.375rem',
 			objectFit: 'contain',
 
 			'@media (min-width: 768px)': {
-				width: '100px',
-				height: '30px',
+				width: '6.25rem',
+				height: '1.875rem',
 			},
 		},
 		text: {
-			textStyle: 'Semantics/UI Label/Large (Heavy)',
-
-			'@media (max-width: 768px)': {
-				textStyle: 'Semantics/Subheading/Regular',
-			},
 			paddingBottom: '4px',
+			whiteSpace: 'nowrap',
 		},
 	},
 	variants: {
@@ -710,62 +703,18 @@ export const discountTagRecipe = sva({
 			default: {},
 			exitIntent: {
 				wrapper: {
-					position: 'absolute',
-					top: '-6px',
-					left: '50%',
-					transform: 'translateX(-50%)',
+					top: '1.25rem',
+					paddingTop: '4px',
 					'&::before': {
-						content: '""',
-						position: 'absolute',
-						top: '0',
-						left: '-6px',
-						width: '0',
-						height: '0',
-						borderTop: '6px solid transparent',
-						borderRight: '6px solid #6B0134',
-						borderBottom: '0',
-						borderLeft: '0',
+						display: 'none',
 					},
 
 					'&::after': {
-						content: '""',
-						position: 'absolute',
-						top: '0',
-						right: '-6px',
-						width: '0',
-						height: '0',
-						borderTop: '6px solid transparent',
-						borderRight: '0',
-						borderBottom: '0',
-						borderLeft: '6px solid #6B0134',
+						display: 'none',
 					},
 				},
 				tag: {
-					position: 'relative',
-					zIndex: '1',
-					display: 'flex',
-					height: '26px',
-					gap: '8px',
-					maxWidth: 'fit-content',
-					minWidth: '206px',
-					alignItems: 'center',
-					padding: '8px 16px',
-					borderRadius: '0 0 16px 16px',
-					background:
-						'linear-gradient(180deg, #CC0062 0%, #660031 100%)',
-					color: 'core.primary.white',
-
-					'@media (min-width: 768px)': {
-						height: '30px',
-					},
-				},
-				logo: {
-					width: '80px',
-					height: '26px',
-					objectFit: 'contain',
-				},
-				text: {
-					paddingBottom: '4px',
+					borderRadius: '1rem',
 				},
 			},
 			dialog: {
@@ -784,31 +733,33 @@ export const discountTagRecipe = sva({
 					},
 				},
 				tag: {
-					display: 'flex',
-					height: '30px',
-					gap: '8px',
-					maxWidth: 'fit-content',
-					alignItems: 'center',
+					height: '1.875rem',
 					padding: '6px 8px',
 					borderRadius: '8px',
-					background:
-						'linear-gradient(180deg, #cc0062 0%, #660031 100%)',
-					color: 'core.primary.white',
 					minWidth: 'auto',
 				},
 				logo: {
-					width: '100px',
-					height: '30px',
-					objectFit: 'contain',
+					width: '6.25rem',
+					height: '1.875rem',
 				},
+			},
+		},
+		isMobile: {
+			true: {
 				text: {
-					paddingBottom: '4px',
+					textStyle: 'Semantics/Subheading/Regular',
+				},
+			},
+			false: {
+				text: {
+					textStyle: 'Semantics/UI Label/Large (Heavy)',
 				},
 			},
 		},
 	},
 	defaultVariants: {
 		variant: 'default',
+		isMobile: false,
 	},
 });
 

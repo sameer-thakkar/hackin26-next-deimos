@@ -8,6 +8,7 @@ export const VARIANTS = {
 	ENABLE_GOOGLE_PAY: 'Treatment',
 	HIDE_AUDIO_GUIDE: 'HIDE',
 	HIDE_COMBO_UPSELL_SCREEN: 'Control',
+	HIDE_DROPS_BANNER: 'Control',
 	HIDE_FULFILLED_BY_HEADOUT: 'Control',
 	HIDE_HOHO_DWEB_REVAMP: 'Control',
 	HIDE_HOHO_V2: 'Control',
@@ -23,6 +24,7 @@ export const VARIANTS = {
 	PROXIMITY_TREATMENT: 'TREATMENT',
 	SHOW_AUDIO_GUIDE: 'SHOW',
 	SHOW_COMBO_UPSELL_SCREEN: 'Treatment',
+	SHOW_DROPS_BANNER: 'Treatment',
 	SHOW_FULFILLED_BY_HEADOUT: 'Treatment',
 	SHOW_HOHO_DWEB_REVAMP: 'Treatment',
 	SHOW_HOHO_V2: 'Treatment',
@@ -61,6 +63,7 @@ const RESERVE_NOW_PAY_LATER_DWEB = 'RNPL Experiment Dweb';
 const RESERVE_NOW_PAY_LATER_MWEB = 'RNPL Experiment Mweb';
 const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
+const MWEB_DROPS_EXPERIMENT = 'Mweb Drops Experiment';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
@@ -88,6 +91,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_FLOW_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
+	MWEB_DROPS_EXPERIMENT,
 };
 
 export const EXPERIMENTS = {
@@ -205,6 +209,11 @@ export const EXPERIMENTS = {
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
+	),
+	[MWEB_DROPS_EXPERIMENT]: new Experiment(
+		EXPERIMENT_NAMES.MWEB_DROPS_EXPERIMENT,
+		[VARIANTS.HIDE_DROPS_BANNER, VARIANTS.SHOW_DROPS_BANNER],
+		[90, 10],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

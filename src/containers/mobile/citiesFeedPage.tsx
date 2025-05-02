@@ -16,6 +16,12 @@ import {
 	Heading as PersonaAffinityHeading,
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
+import DropsBanner from 'Components/common/AppDrops';
+import { DropsExitIntent } from 'Components/common/AppDrops/components/DropsExitIntent';
+import {
+	checkDropsBannerEligibility,
+	shouldShowDropsBanner,
+} from 'Components/common/AppDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
@@ -51,6 +57,7 @@ import WhyHeadoutStrip, {
 	WhyHeadoutContainer,
 } from 'Components/mobile/whyHeadoutStrip';
 
+import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
@@ -104,6 +111,7 @@ import {
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -396,6 +404,17 @@ const CitiesPageElements = ({
 		onCityChange({ cityCode });
 	}, [cityCode]);
 
+	const mWebDropsVariant = useABTesting({
+		shouldResolveVariant: checkDropsBannerEligibility(cityCode, paramLang),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.MWEB_DROPS_EXPERIMENT,
+	});
+
+	const showDropsBanner = shouldShowDropsBanner(
+		cityCode,
+		paramLang,
+		mWebDropsVariant,
+	);
+
 	const componentName = 'cities-page';
 
 	const linkTexts = [
@@ -502,6 +521,9 @@ const CitiesPageElements = ({
 							CITY_PAGE.TOP_10_TRENDING_THINGS_TO_DO,
 						)}
 					/>
+				</Conditional>
+				<Conditional if={showDropsBanner}>
+					<DropsBanner />
 				</Conditional>
 				<Conditional if={!shouldShowRevampedCityPage}>
 					<TopExperiencesSection
@@ -747,6 +769,9 @@ const CitiesPageElements = ({
 			</BreadCrumbContainer>
 			<DownloadSection />
 			<WhyHeadoutStrip />
+			<Conditional if={showDropsBanner}>
+				<DropsExitIntent cityCode={cityCode} paramLang={paramLang} />
+			</Conditional>
 		</CityPageWrapper>
 	);
 };

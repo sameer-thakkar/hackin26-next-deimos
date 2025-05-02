@@ -71,8 +71,6 @@ const ExitIntentDialogContent = ({
 							as='h1'
 							data-testid='qaid-drops-banner-exit-intent-dialog-content-title'
 							className={dropBannerStyle.dialogTitle}
-							textStyle={'Semantics/Display/Small'}
-							color={'core.candy.800'}
 						>
 							{strings.DROPS.EXIT_INTENT.TITLE}
 						</Text>
@@ -80,8 +78,6 @@ const ExitIntentDialogContent = ({
 							as='p'
 							data-testid='qaid-drops-banner-exit-intent-dialog-content-subheading'
 							className={dropBannerStyle.dialogSubHeading}
-							textStyle={'Semantics/Para/Regular'}
-							color={'semantic.text.grey.2'}
 						>
 							{strings.DROPS.EXIT_INTENT.DESCRIPTION}
 						</Text>
@@ -116,12 +112,7 @@ const ExitIntentDialogContent = ({
 					data-testid='qaid-drops-banner-exit-intent-dialog-content-steps-title'
 					className={dropBannerStyle.dialogStepsTitle}
 				>
-					<Text
-						as='h3'
-						className={dropBannerStyle.dialogStepsTitle}
-						textStyle={'Semantics/Tags/Booster'}
-						color={'core.candy.800'}
-					>
+					<Text as='h3' className={dropBannerStyle.dialogStepsTitle}>
 						{translations.TITLE}
 					</Text>
 					<Steps showHighlightedTextLine={true} />

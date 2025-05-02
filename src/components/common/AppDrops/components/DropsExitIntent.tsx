@@ -12,14 +12,21 @@ import { getCloudFrontCountryCode } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-export const DropsExitIntent = ({ cityCode }: TDropExitIntentProps) => {
+export const DropsExitIntent = ({
+	cityCode,
+	paramLang,
+}: TDropExitIntentProps) => {
 	const [showExitIntentPopup, setShowExitIntentPopup] = useState(false);
 
 	const { countryCode } = useSelector((state: any) => ({
 		countryCode: getCloudFrontCountryCode(state),
 	}));
 
-	const isEnabled = checkIsEligibleForExitIntent(cityCode, countryCode);
+	const isEnabled = checkIsEligibleForExitIntent(
+		cityCode,
+		countryCode,
+		paramLang,
+	);
 
 	const handleExitIntent = () => {
 		setShowExitIntentPopup(true);
@@ -46,6 +53,9 @@ export const DropsExitIntent = ({ cityCode }: TDropExitIntentProps) => {
 			mobileComponent={
 				<ExitIntentBottomSheetContent onClose={handleClose} />
 			}
+			bottomSheetProps={{
+				enableDrag: true,
+			}}
 			trackingEventName={ANALYTICS_EVENTS.DROPS_BANNER_SHOWN}
 			trackingProperties={{
 				[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Exit Modal',

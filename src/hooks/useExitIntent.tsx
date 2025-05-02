@@ -30,6 +30,7 @@ const useExitIntent = ({
 	const inactivityTimerRef = useRef<NodeJS.Timeout | null>(null);
 	const touchStartRef = useRef<{ x: number; y: number } | null>(null);
 	const lastScrollTopRef = useRef<number>(0);
+	const lastScrollDirection = useRef<'up' | 'down' | null>(null);
 	const scrollDirectionChangeCountRef = useRef<number>(0);
 
 	useEffect(() => {
@@ -175,7 +176,8 @@ const useExitIntent = ({
 			if (typeof window !== 'undefined') {
 				const currentScrollTop =
 					window.scrollY || document.documentElement.scrollTop;
-
+				const currentDirection =
+					currentScrollTop > lastScrollTopRef.current ? 'down' : 'up';
 				// Detect rapid scroll to top
 				if (
 					lastScrollTopRef.current > currentScrollTop &&
@@ -186,16 +188,20 @@ const useExitIntent = ({
 
 				// Detect erratic scrolling (up and down repeatedly)
 				if (
-					(lastScrollTopRef.current > currentScrollTop &&
+					((lastScrollTopRef.current > currentScrollTop &&
 						lastScrollTopRef.current - currentScrollTop > 50) ||
-					(currentScrollTop > lastScrollTopRef.current &&
-						currentScrollTop - lastScrollTopRef.current > 50)
+						(currentScrollTop > lastScrollTopRef.current &&
+							currentScrollTop - lastScrollTopRef.current >
+								50)) &&
+					currentDirection !== lastScrollDirection.current
 				) {
 					scrollDirectionChangeCountRef.current += 1;
+					lastScrollDirection.current = currentDirection;
 
 					if (scrollDirectionChangeCountRef.current > 5) {
 						triggerExitIntent();
 						scrollDirectionChangeCountRef.current = 0;
+						lastScrollDirection.current = null;
 					}
 				}
 

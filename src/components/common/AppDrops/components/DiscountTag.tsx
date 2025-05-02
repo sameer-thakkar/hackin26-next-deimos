@@ -9,8 +9,11 @@ import type { TDiscountTagProps } from 'Components/common/AppDrops/types';
 
 import { strings } from 'Constants/strings';
 
-export const DiscountTag = ({ variant = 'default' }: TDiscountTagProps) => {
-	const styles = discountTagRecipe({ variant });
+export const DiscountTag = ({
+	isMobile = false,
+	variant = 'default',
+}: TDiscountTagProps) => {
+	const styles = discountTagRecipe({ variant, isMobile });
 
 	return (
 		<div

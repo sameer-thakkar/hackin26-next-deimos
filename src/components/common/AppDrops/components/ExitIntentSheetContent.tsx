@@ -60,15 +60,15 @@ const ExitIntentBottomSheetContent = ({
 				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-animation-container'
 				className={dropBannerStyle.exitIntentAnimationContainer}
 			>
-				{!isLoading && !isError && <RiveComponent />}
+				<div className={dropBannerStyle.exitIntentRiveContainer}>
+					{!isLoading && !isError && <RiveComponent />}
+				</div>
 			</div>
 
 			<Text
 				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-heading'
 				as='h1'
-				className={dropBannerStyle.exitIntentHeadingMargin}
-				textStyle={'Semantics/Heading/Small'}
-				color={'core.candy.800'}
+				className={dropBannerStyle.exitIntentHeading}
 			>
 				{strings.DROPS.EXIT_INTENT.TITLE}
 			</Text>
@@ -76,9 +76,7 @@ const ExitIntentBottomSheetContent = ({
 			<Text
 				as='p'
 				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-description'
-				className={dropBannerStyle.exitIntentDescriptionMargin}
-				textStyle={'Semantics/Para/Small'}
-				color={'semantic.text.grey.2'}
+				className={dropBannerStyle.exitIntentDescription}
 			>
 				{strings.DROPS.EXIT_INTENT.DESCRIPTION}
 			</Text>
@@ -86,14 +84,12 @@ const ExitIntentBottomSheetContent = ({
 			{/* Steps Section */}
 			<div
 				data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-steps-section'
-				className={dropBannerStyle.exitIntentStepsMarginTop}
+				className={dropBannerStyle.exitIntentStepsContainer}
 			>
 				<Text
 					data-testid='qaid-drops-banner-exit-intent-bottom-sheet-content-steps-section-title'
 					as='h3'
 					className={dropBannerStyle.titleAppNudge}
-					textStyle={'Semantics/Tags/Booster'}
-					color={'core.candy.800'}
 				>
 					{translations.TITLE}
 				</Text>

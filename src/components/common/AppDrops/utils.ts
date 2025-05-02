@@ -2,6 +2,8 @@ import { parseCookies, setCookie } from 'nookies';
 
 import PlatformUtils from 'Utils/platformUtils';
 
+import { VARIANTS } from 'Constants/experiments';
+
 import { dropsExitIntentAvailabilityClickedKey } from './constants';
 
 /**
@@ -26,14 +28,28 @@ export const storeUserShownIntent = () => {
 	}
 };
 
+export const shouldShowDropsBanner = (
+	cityCode: string,
+	paramLang: string,
+	mWebDropsVariant: string | null,
+) => {
+	return (
+		checkDropsBannerEligibility(cityCode, paramLang) &&
+		mWebDropsVariant === VARIANTS.SHOW_DROPS_BANNER
+	);
+};
+
 /**
  * Checks if the current page is eligible for Drops banner based on its URL
  * @param cityCode - The unique identifier of the page
  * @returns boolean - Whether the page is eligible for Drops banner
  */
-export const checkDropsBannerEligibility = (cityCode: string): boolean => {
+export const checkDropsBannerEligibility = (
+	cityCode: string,
+	paramLang?: string,
+): boolean => {
 	if (!cityCode) return false;
-	return cityCode === 'DUBAI' && PlatformUtils.isDesktop();
+	return cityCode === 'DUBAI' && (!paramLang || paramLang === 'en');
 };
 
 /**
@@ -45,6 +61,7 @@ export const checkDropsBannerEligibility = (cityCode: string): boolean => {
 export const checkIsEligibleForExitIntent = (
 	cityCode: string,
 	countryCode: string,
+	paramLang?: string,
 ) => {
 	let hasShownIntent = false;
 
@@ -65,5 +82,5 @@ export const checkIsEligibleForExitIntent = (
 	}
 
 	// User must be on an eligible page
-	return checkDropsBannerEligibility(cityCode);
+	return checkDropsBannerEligibility(cityCode, paramLang);
 };

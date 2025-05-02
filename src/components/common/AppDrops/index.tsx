@@ -109,8 +109,6 @@ export const DropsBanner = () => {
 							<Text
 								as='h3'
 								className={dropBannerStyle.titleAppNudge}
-								textStyle={'Semantics/Tags/Booster'}
-								color={'core.candy.800'}
 								data-testid='qaid-drops-banner-mobile-title'
 							>
 								{translations.DOWNLOAD_APP_NUDGE.TITLE}
@@ -137,26 +135,14 @@ export const DropsBanner = () => {
 					<Text
 						data-testid='qaid-drops-banner-title'
 						as='h1'
-						className={dropBannerStyle.title}
-						textStyle={
-							isMobile
-								? 'Semantics/Heading/Small'
-								: 'Semantics/Display/XS'
-						}
-						color={'core.candy.800'}
+						className={dropBannerStyle.title({ isMobile })}
 					>
 						{translations.TITLE}
 					</Text>
 					<Text
 						data-testid='qaid-drops-banner-subtitle'
 						as='p'
-						className={dropBannerStyle.subtitle}
-						textStyle={
-							isMobile
-								? 'Semantics/UI Label/Small'
-								: 'Semantics/Para/Medium'
-						}
-						color={'semantic.text.grey.2'}
+						className={dropBannerStyle.subtitle({ isMobile })}
 					>
 						{translations.SUBTITLE}
 					</Text>

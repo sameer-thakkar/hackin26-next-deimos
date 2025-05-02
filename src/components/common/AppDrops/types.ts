@@ -19,4 +19,5 @@ export type TExitIntentDialogContentProps = {
 
 export type TDropExitIntentProps = {
 	cityCode: string;
+	paramLang?: string;
 };

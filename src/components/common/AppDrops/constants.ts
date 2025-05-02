@@ -1,8 +1,8 @@
 // App links
 export const DROPS_MOBILE_BANNER_LINK =
-	'https://headout.app.link/drops-ho-banner';
+	'https://headout.app.link/drops-ho-mweb-banner';
 export const DROPS_MOBILE_EXIT_INTENT_LINK =
-	'https://headout.app.link/drops-ho-intent';
+	'https://headout.app.link/drops-ho-mweb-intent';
 
 // Image and asset URLs
 export const DROPS_LOGO_URL =

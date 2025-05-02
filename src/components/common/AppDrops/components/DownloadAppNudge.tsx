@@ -22,8 +22,6 @@ export const DownloadAppNudge = () => {
 					data-testid='qaid-drops-banner-download-app-nudge-title'
 					as='h3'
 					className={dropBannerStyle.titleAppNudge}
-					textStyle={'Semantics/Tags/Booster'}
-					color={'core.candy.800'}
 				>
 					{translations.TITLE}
 				</Text>
