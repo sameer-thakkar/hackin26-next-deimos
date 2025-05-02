@@ -280,10 +280,12 @@ export const useVariantOrdering = ({
 				const tour = tourMap?.[String(tourId)]?.[0];
 				const variantId = tour?.variantId;
 				const tourProperties = priorityFilterType
-					? getAdditionalProperty(tour, priorityFilterType)
+					? getAdditionalProperty(tour, priorityFilterType) || []
 					: [];
 				const commonPropertyTourIds =
-					propertyVsTourIdMapping[tourProperties[0]];
+					tourProperties && tourProperties.length > 0
+						? propertyVsTourIdMapping[tourProperties[0]]
+						: [];
 				const closestInfo = getClosestAvailableInfo({
 					tourId,
 					commonPropertyTourIds,
