@@ -213,7 +213,7 @@ export const EXPERIMENTS = {
 	[MWEB_DROPS_EXPERIMENT]: new Experiment(
 		EXPERIMENT_NAMES.MWEB_DROPS_EXPERIMENT,
 		[VARIANTS.HIDE_DROPS_BANNER, VARIANTS.SHOW_DROPS_BANNER],
-		[90, 10],
+		[50, 50],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
