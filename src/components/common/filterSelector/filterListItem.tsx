@@ -124,7 +124,7 @@ export const FilterListItem = ({
 				}),
 			);
 		}
-	}, [showClosestAvailable, closestAvailable, inventory]);
+	}, [showClosestAvailable, inventory]);
 
 	if (showLoading)
 		return (
