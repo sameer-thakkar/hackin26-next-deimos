@@ -771,10 +771,10 @@ export const SEO_INDEXABLE_LANGUAGE_CODES = [
 ];
 
 export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
-	'ja',
-	'ko',
-	'zh-hans',
-	'zh-hant',
+	// 'ja',
+	// 'ko',
+	// 'zh-hans',
+	// 'zh-hant',
 	'ar',
 	'pl',
 	'id',
