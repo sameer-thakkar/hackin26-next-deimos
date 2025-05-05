@@ -520,6 +520,7 @@ export const CITY_PAGE = {
 	DO_MORE_SAVE_MORE: 'Do more, save more',
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
+	DROPS_BANNER: 'Drops Banner',
 };
 
 export const PRODUCT_PAGE = {

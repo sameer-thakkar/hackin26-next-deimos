@@ -14,11 +14,17 @@ import {
 import dropBannerStyle from 'Components/common/AppDrops/styles';
 
 import { useRive } from 'Hooks/useRive';
-import { trackEvent } from 'Utils/analytics';
+import { trackEvent, trackSectionViews } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
+
+import { TrackScrollIntoView } from '../trackInViewWrapper';
 
 export const DropsBanner = () => {
 	const translations = strings.DROPS;
@@ -90,79 +96,99 @@ export const DropsBanner = () => {
 	};
 
 	return (
-		<div
-			className={cx(
-				dropBannerStyle.bannerContainer,
-				dropBannerStyle.expandedContainer,
+		<TrackScrollIntoView
+			callback={trackSectionViews(
+				ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+				CITY_PAGE.DROPS_BANNER,
 			)}
 		>
-			<div
-				data-testid='qaid-drops-banner'
-				className={dropBannerStyle.bannerContent}
-			>
-				<Conditional if={isMobile}>
+			<div className='core-section-header-container'>
+				<div
+					className={`${cx(
+						dropBannerStyle.bannerContainer,
+						dropBannerStyle.expandedContainer,
+					)}`}
+				>
 					<div
-						data-testid='qaid-drops-banner-mobile-section'
-						className={dropBannerStyle.mobileSection}
+						data-testid='qaid-drops-banner'
+						className={dropBannerStyle.bannerContent}
 					>
-						<div className={dropBannerStyle.leftSectionAppNudge}>
-							<Text
-								as='h3'
-								className={dropBannerStyle.titleAppNudge}
-								data-testid='qaid-drops-banner-mobile-title'
+						<Conditional if={isMobile}>
+							<div
+								data-testid='qaid-drops-banner-mobile-section'
+								className={dropBannerStyle.mobileSection}
 							>
-								{translations.DOWNLOAD_APP_NUDGE.TITLE}
+								<div
+									className={
+										dropBannerStyle.leftSectionAppNudge
+									}
+								>
+									<Text
+										as='h3'
+										className={
+											dropBannerStyle.titleAppNudge
+										}
+										data-testid='qaid-drops-banner-mobile-title'
+									>
+										{translations.DOWNLOAD_APP_NUDGE.TITLE}
+									</Text>
+									<Steps />
+								</div>
+								<Button
+									data-testid='qaid-drops-banner-mobile-cta'
+									as={'button'}
+									className={dropBannerStyle.ctaButton}
+									btnType='black'
+									variant={'primary'}
+									size='medium'
+									primaryText={translations.CTA_BUTTON_MOBILE}
+									onClick={handleOpenMobileBanner}
+								/>
+							</div>
+						</Conditional>
+						<div
+							data-testid='qaid-drops-banner-left-section'
+							className={dropBannerStyle.leftSection}
+						>
+							<DiscountTag isMobile={isMobile} />
+							<Text
+								data-testid='qaid-drops-banner-title'
+								as='h1'
+								className={`${dropBannerStyle.title({
+									isMobile,
+								})}`}
+							>
+								{translations.TITLE}
 							</Text>
-							<Steps />
+							<Text
+								data-testid='qaid-drops-banner-subtitle'
+								as='p'
+								className={dropBannerStyle.subtitle({
+									isMobile,
+								})}
+							>
+								{translations.SUBTITLE}
+							</Text>
+							<Conditional if={!isMobile}>
+								<DownloadAppNudge />
+							</Conditional>
 						</div>
-						<Button
-							data-testid='qaid-drops-banner-mobile-cta'
-							as={'button'}
-							className={dropBannerStyle.ctaButton}
-							btnType='black'
-							variant={'primary'}
-							size='medium'
-							primaryText={translations.CTA_BUTTON_MOBILE}
-							onClick={handleOpenMobileBanner}
-						/>
+						<div
+							data-testid='qaid-drops-banner-right-section'
+							className={cx(
+								dropBannerStyle.rightSection,
+								!isMobile &&
+									dropBannerStyle.expandedRightSection,
+							)}
+						>
+							<Conditional if={!isLoading && !isError}>
+								<RiveComponent height='342px' width='596px' />
+							</Conditional>
+						</div>
 					</div>
-				</Conditional>
-				<div
-					data-testid='qaid-drops-banner-left-section'
-					className={dropBannerStyle.leftSection}
-				>
-					<DiscountTag isMobile={isMobile} />
-					<Text
-						data-testid='qaid-drops-banner-title'
-						as='h1'
-						className={dropBannerStyle.title({ isMobile })}
-					>
-						{translations.TITLE}
-					</Text>
-					<Text
-						data-testid='qaid-drops-banner-subtitle'
-						as='p'
-						className={dropBannerStyle.subtitle({ isMobile })}
-					>
-						{translations.SUBTITLE}
-					</Text>
-					<Conditional if={!isMobile}>
-						<DownloadAppNudge />
-					</Conditional>
-				</div>
-				<div
-					data-testid='qaid-drops-banner-right-section'
-					className={cx(
-						dropBannerStyle.rightSection,
-						!isMobile && dropBannerStyle.expandedRightSection,
-					)}
-				>
-					<Conditional if={!isLoading && !isError}>
-						<RiveComponent height='342px' width='596px' />
-					</Conditional>
 				</div>
 			</div>
-		</div>
+		</TrackScrollIntoView>
 	);
 };
 
