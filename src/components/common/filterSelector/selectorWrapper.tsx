@@ -7,13 +7,15 @@ import {
 } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { Dropdown } from '@headout/eevee';
+import { Dropdown, Text } from '@headout/eevee';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css, cx } from '@headout/pixie/css';
 
 import { FilterList } from 'Components/common/filterSelector/filterList';
 import type { commonProps } from 'Components/common/filterSelector/inteface';
 import {
 	dropdownTriggerStyles,
+	ErrorState,
 	SelectorWrapper,
 } from 'Components/common/filterSelector/styles';
 
@@ -33,6 +35,8 @@ import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { setBookingFilterValue } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
+
+import Conditional from '../conditional';
 
 import { useFiltersData } from './useFiltersData';
 
@@ -195,6 +199,14 @@ export const FilterSelectorWrapper = ({
 						dropdownTriggerStyles(isErrorState),
 					)}
 				>
+					<Conditional if={isErrorState}>
+						<ErrorState>
+							<InfoCircle width={16} />
+							<Text className='error-text'>
+								Please select an option from below
+							</Text>
+						</ErrorState>
+					</Conditional>
 					{filterSelected
 						? getPropertyValueLocalisation({
 								product,

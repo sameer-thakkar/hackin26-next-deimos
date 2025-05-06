@@ -5,6 +5,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
+import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -222,5 +223,21 @@ export const SingleFilter = styled.div`
 	.filter-name {
 		color: ${COLORS.TEXT.PEACHY_ORANGE_3};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
+	}
+`;
+
+export const ErrorState = styled.div`
+	position: absolute;
+	top: 0;
+	left: 0;
+	width: 100%;
+	transform: translateY(-100%);
+	padding-bottom: 0.5rem;
+	color: ${colors.WARNING_RED_1};
+	display: flex;
+	align-items: center;
+	gap: 0.25rem;
+	.error-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	}
 `;

@@ -33,7 +33,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	hasComboVariants,
 	hasMultipleAvailableVariants,
-	isFilterPropertiesFlow,
 } from 'Utils/productUtils';
 /* Utils, Actions, Hooks */
 import {
@@ -132,7 +131,6 @@ const Calendar = ({
 	showOriginalPriceAsPrimary = false,
 	showRawCalendar = false,
 	skipTimeSlotAnimation = false,
-	onFilterChange,
 }: any) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const OVERLAY_DISABLED_TIME = isDesktop ? 400 : 600;
@@ -277,9 +275,6 @@ const Calendar = ({
 						true,
 					);
 				}
-
-				if (isFilterPropertiesFlow(product) && !isDesktop)
-					onFilterChange?.({ id, filterValue: null });
 			}
 			if (!showTimeSlots) closeCalendar({ isDelayed: !isSeatmap });
 		}

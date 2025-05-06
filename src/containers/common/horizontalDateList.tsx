@@ -40,7 +40,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import {
 	hasMultipleAvailableVariants,
-	isFilterPropertiesFlow,
 	isLttCollectionId,
 } from 'Utils/productUtils';
 import {
@@ -578,8 +577,6 @@ class HorizontalDateList extends PureComponent<
 			!isAltFlow &&
 			!booking?.isExperimentalFlow
 		) {
-			if (isFilterPropertiesFlow(product) && !PlatformUtils.isDesktop())
-				onFilterChange?.({ id, filterValue: null });
 			onTourChange?.({ id, defaultSelection: true });
 			onVariantChange?.({ id, defaultSelection: true });
 		}
