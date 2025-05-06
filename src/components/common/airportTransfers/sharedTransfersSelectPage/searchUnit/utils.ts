@@ -10,6 +10,7 @@ import type { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 
 import {
 	DIRECTION_OPTIONS,
+	TOUR_PROPERTY_TYPE,
 	TRIP_TYPE_OPTIONS,
 } from 'Constants/sharedAirportTransfers';
 
@@ -35,7 +36,7 @@ export function generateOptions({
 	}
 
 	const options = allPropertyValues.map((value: any) => {
-		const isAvailable = availablePropertyValues.has(value);
+		const isAvailable = availablePropertyValues?.has(value);
 
 		const filteredTourIds = findMatchingToursBasedOnSelection(
 			availableTourIdPropertiesMap,
@@ -62,7 +63,7 @@ export function generateOptions({
 		return {
 			displayValue: parseDisplayValue ? parseDisplayValue(value) : value,
 			value,
-			isAvailable,
+			isAvailable: isAvailable && !!priceString,
 			priceString,
 		};
 	});
@@ -137,7 +138,32 @@ export function getFirstLocationFieldToOpen(
 		keyof TPropertiesSelectionState,
 		string[]
 	>,
+	isPointToPointTransfer: boolean,
 ) {
+	if (
+		isPointToPointTransfer &&
+		!selectionState.FROM_SOURCE &&
+		!selectionState.TO_DESTINATION
+	) {
+		return TOUR_PROPERTY_TYPE.TERMINAL;
+	}
+
+	if (
+		isPointToPointTransfer &&
+		selectionState.FROM_SOURCE &&
+		!selectionState.TO_DESTINATION
+	) {
+		return TOUR_PROPERTY_TYPE.DESTINATION;
+	}
+
+	if (
+		isPointToPointTransfer &&
+		selectionState.TO_DESTINATION &&
+		!selectionState.FROM_SOURCE
+	) {
+		return TOUR_PROPERTY_TYPE.TERMINAL;
+	}
+
 	// If both TERMINAL and DESTINATION are already selected, we don't need to open any of the fields
 	if (selectionState?.TERMINAL && selectionState.DESTINATION) return null;
 	// Terminal does not exist and destination is already selected
@@ -149,16 +175,34 @@ export function getFirstLocationFieldToOpen(
 		potentialPropertyValuesMap.DESTINATION.length > 1
 	) {
 		return selectionState.DIRECTION === DIRECTION_OPTIONS.FROM_AIRPORT
-			? 'TERMINAL'
-			: 'DESTINATION';
+			? TOUR_PROPERTY_TYPE.TERMINAL
+			: TOUR_PROPERTY_TYPE.DESTINATION;
 	}
 
 	if (potentialPropertyValuesMap.TERMINAL?.length > 1) {
-		return 'TERMINAL';
+		return TOUR_PROPERTY_TYPE.TERMINAL;
 	}
 
-	if (potentialPropertyValuesMap.DESTINATION.length > 1) {
-		return 'DESTINATION';
+	if (potentialPropertyValuesMap.DESTINATION?.length > 1) {
+		return TOUR_PROPERTY_TYPE.DESTINATION;
+	}
+
+	if (
+		potentialPropertyValuesMap.FROM_SOURCE?.length > 1 &&
+		potentialPropertyValuesMap.TO_DESTINATION?.length > 1
+	) {
+		return selectionState.DIRECTION ===
+			DIRECTION_OPTIONS.FROM_SOURCE_TO_DESTINATION
+			? TOUR_PROPERTY_TYPE.FROM_SOURCE
+			: TOUR_PROPERTY_TYPE.TO_DESTINATION;
+	}
+
+	if (potentialPropertyValuesMap.FROM_SOURCE?.length > 1) {
+		return TOUR_PROPERTY_TYPE.FROM_SOURCE;
+	}
+
+	if (potentialPropertyValuesMap.TO_DESTINATION?.length > 1) {
+		return TOUR_PROPERTY_TYPE.TO_DESTINATION;
 	}
 
 	return null;
@@ -179,14 +223,14 @@ function getSelectedTerminalsAirport(
 	const tourIdPropertiesMapWithSelectedTerminal = filterTourPropertiesMap(
 		availableTourIdProperitesMap,
 		{
-			type: 'TERMINAL',
+			type: TOUR_PROPERTY_TYPE.TERMINAL,
 			value: selectionState.TERMINAL,
 		},
 	);
 
 	const selectedTerminalsAirport =
 		Object.values(tourIdPropertiesMapWithSelectedTerminal)?.[0]?.find(
-			({ type }) => type === 'AIRPORT',
+			({ type }) => type === TOUR_PROPERTY_TYPE.AIRPORT,
 		)?.value ?? null;
 
 	return selectedTerminalsAirport;
@@ -207,6 +251,15 @@ export const getTerminalDisplayValue = (
 		return null;
 	}
 
+	if (
+		selectionState.DIRECTION ===
+			DIRECTION_OPTIONS.FROM_SOURCE_TO_DESTINATION ||
+		selectionState.DIRECTION ===
+			DIRECTION_OPTIONS.TO_SOURCE_FROM_DESTINATION
+	) {
+		return selectionState.FROM_SOURCE;
+	}
+
 	if (selectionState.TERMINAL) {
 		const selectedTerminalsAirport = getSelectedTerminalsAirport(
 			availableTourIdProperitesMap,
@@ -218,7 +271,7 @@ export const getTerminalDisplayValue = (
 		} ${getTerminalAbbreviation(selectionState.TERMINAL)}`;
 	}
 
-	return selectionState.AIRPORT ?? potentialPropertyValuesMap.AIRPORT[0];
+	return selectionState.AIRPORT ?? potentialPropertyValuesMap.AIRPORT?.[0];
 };
 
 export const shouldShowRoundTripValidityBanner = (

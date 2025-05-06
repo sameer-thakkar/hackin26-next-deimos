@@ -689,7 +689,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const hasPaxSelectionInfo = !!paxSelectionInfo;
 
 		const isSharedAirportTransferFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER ||
+			product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 		const trackCartPageExperiment = () => {
 			if (!crossSellEnabled && !addOnEnabled) return;

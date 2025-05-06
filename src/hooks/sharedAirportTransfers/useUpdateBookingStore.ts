@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
 
@@ -8,6 +8,7 @@ import {
 	generatePotentialPropertyValuesMap,
 	isSelectionComplete,
 } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { getBooking } from 'Utils/stateUtils';
 
 import {
 	setBookingSlot,
@@ -22,6 +23,7 @@ export const useUpdateBookingStore = ({
 	selectedDate,
 	selectionState,
 	disable = false,
+	isPointToPointTransfer = false,
 }: {
 	finalFilteredTourIds: string[];
 	pricing: any;
@@ -29,6 +31,7 @@ export const useUpdateBookingStore = ({
 	selectedDate: string;
 	selectionState: TPropertiesSelectionState;
 	disable?: boolean;
+	isPointToPointTransfer: boolean;
 }) => {
 	const dispatch = useDispatch();
 
@@ -41,11 +44,47 @@ export const useUpdateBookingStore = ({
 		potentialPropertyValuesMap,
 	);
 
+	const { selectedTime, selectedTourId, selectedVariantId } = useSelector(
+		state => getBooking(state, productId),
+	);
+
 	const doesOnlyOneTripTypeExist =
-		potentialPropertyValuesMap.TRIP_TYPE.length === 1;
+		potentialPropertyValuesMap.TRIP_TYPE?.length === 1;
 
 	useEffect(() => {
 		if (!areAllProperitesSelected || disable) {
+			return;
+		}
+
+		if (isPointToPointTransfer) {
+			dispatch(
+				setBookingTourId({
+					id: productId,
+					tourId: selectedTourId,
+				}),
+			);
+
+			dispatch(
+				setBookingVariantId({
+					id: productId,
+					variantId: selectedVariantId,
+				}),
+			);
+
+			dispatch(
+				setBookingSlot({
+					id: productId,
+					pricing,
+					time:
+						selectedTime ??
+						pricing?.inventoryMap?.[selectedDate]?.[
+							selectedTourId
+						]?.[0]?.startTime,
+					tourId: selectedTourId,
+					date: selectedDate,
+				}),
+			);
+
 			return;
 		}
 
@@ -96,6 +135,8 @@ export const useUpdateBookingStore = ({
 		finalFilteredTourIds[0],
 		productId,
 		selectedDate,
+		selectedTourId,
+		selectedVariantId,
 		areAllProperitesSelected,
 		disable,
 		doesOnlyOneTripTypeExist,

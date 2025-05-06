@@ -54,7 +54,9 @@ export const getAvailableTourIdPropertiesMap = (
 	const tourIdProperitesMap = generateTourIdPropertiesMap(tours);
 
 	availableToursIds.forEach(tourId => {
-		availableTourIdPropertiesMap[tourId] = tourIdProperitesMap[tourId];
+		if (tourIdProperitesMap[tourId]) {
+			availableTourIdPropertiesMap[tourId] = tourIdProperitesMap[tourId];
+		}
 	});
 
 	return availableTourIdPropertiesMap;
@@ -91,6 +93,7 @@ export const getInitialSelectionState = ({
 	selectedTourId,
 	potentialPropertyValuesMap,
 	query,
+	isPointToPointTransfer,
 }: {
 	allAvailableTourIdPropertiesMap: TTourIdPropertiesMap;
 	selectedTourId: number | null;
@@ -100,6 +103,7 @@ export const getInitialSelectionState = ({
 	>;
 
 	query?: ParsedUrlQuery;
+	isPointToPointTransfer: boolean;
 }) => {
 	// If a tour is selected, return the properties of the selected tour
 	if (selectedTourId) {
@@ -107,6 +111,11 @@ export const getInitialSelectionState = ({
 			(acc, property) => {
 				// @ts-expect-error TS(2532): I have no idea what the problem is will fix later
 				acc[property.type] = property.value;
+
+				if (isPointToPointTransfer) {
+					acc[TOUR_PROPERTY_TYPE.DIRECTION] =
+						'FROM_SOURCE_TO_DESTINATION';
+				}
 				return acc;
 			},
 			{} as TPropertiesSelectionState,
@@ -143,12 +152,22 @@ export const getInitialSelectionState = ({
 		TOUR_PROPERTY_TYPE.DIRECTION,
 	);
 
-	const direction = availableDirections.has(directionFromQuery as string)
-		? (directionFromQuery as string)
-		: availableDirections.has('FROM_AIRPORT') ||
-		  availableDirections.has('TO_FROM_AIRPORT')
-		? 'FROM_AIRPORT'
-		: 'TO_AIRPORT';
+	const getDirection = () => {
+		if (availableDirections.has(directionFromQuery as string)) {
+			return directionFromQuery as string;
+		}
+
+		if (isPointToPointTransfer) {
+			return 'FROM_SOURCE_TO_DESTINATION';
+		}
+
+		return availableDirections.has('FROM_AIRPORT') ||
+			availableDirections.has('TO_FROM_AIRPORT')
+			? 'FROM_AIRPORT'
+			: 'TO_AIRPORT';
+	};
+
+	const direction = getDirection();
 
 	const directionFilteredTourPropertiesMap = filterTourPropertiesMap(
 		tripTypeFilteredTourPropertiesMap,
@@ -167,6 +186,12 @@ export const getInitialSelectionState = ({
 
 	const potentialTerminals = potentialPropertyValuesMap?.TERMINAL;
 
+	const potentialFromSourcesForPointToPointTransfer =
+		potentialPropertyValuesMap?.FROM_SOURCE;
+
+	const potentialToDestinationsForPointToPointTransfer =
+		potentialPropertyValuesMap?.TO_DESTINATION;
+
 	const potentialDestinations = potentialPropertyValuesMap.DESTINATION;
 
 	const initialSelectionState = {
@@ -183,6 +208,44 @@ export const getInitialSelectionState = ({
 		return initialSelectionState;
 	}
 
+	if (
+		isPointToPointTransfer &&
+		potentialFromSourcesForPointToPointTransfer?.length > 1 &&
+		potentialToDestinationsForPointToPointTransfer?.length > 1
+	) {
+		return {
+			...initialSelectionState,
+			FROM_SOURCE: null,
+			TO_DESTINATION: null,
+		};
+	}
+
+	if (
+		isPointToPointTransfer &&
+		potentialFromSourcesForPointToPointTransfer?.length > 1
+	) {
+		return {
+			...initialSelectionState,
+			FROM_SOURCE: null,
+			TO_DESTINATION: Array.from(
+				potentialToDestinationsForPointToPointTransfer?.values() ?? {},
+			)?.[0],
+		};
+	}
+
+	if (
+		isPointToPointTransfer &&
+		potentialToDestinationsForPointToPointTransfer?.length > 1
+	) {
+		return {
+			...initialSelectionState,
+			FROM_SOURCE: Array.from(
+				potentialFromSourcesForPointToPointTransfer?.values() ?? {},
+			)?.[0],
+			TO_DESTINATION: null,
+		};
+	}
+
 	// Multiple terminals, single destination
 	if (potentialTerminals?.length > 1) {
 		return {
@@ -192,7 +255,7 @@ export const getInitialSelectionState = ({
 		};
 	}
 	// Single terminal, multiple destinations
-	if (potentialDestinations.length > 1) {
+	if (potentialDestinations?.length > 1) {
 		return {
 			...initialSelectionState,
 			AIRPORT: airportName,
@@ -210,7 +273,13 @@ export const getInitialSelectionState = ({
 	return {
 		...initialSelectionState,
 		AIRPORT: airportName,
-		DESTINATION: Array.from(potentialDestinations.values())?.[0],
+		DESTINATION: Array.from(potentialDestinations?.values() ?? {})?.[0],
+		FROM_SOURCE: Array.from(
+			potentialFromSourcesForPointToPointTransfer?.values() ?? {},
+		)?.[0],
+		TO_DESTINATION: Array.from(
+			potentialToDestinationsForPointToPointTransfer?.values() ?? {},
+		)?.[0],
 	};
 };
 
@@ -219,22 +288,46 @@ export function sequentiallyFilterProperties(
 	selectionState: TPropertiesSelectionState,
 ) {
 	// Define the filtering sequence based on direction
-	const filterSequence =
-		selectionState.DIRECTION === 'FROM_AIRPORT'
-			? ([
-					'TRIP_TYPE',
-					'DIRECTION',
-					'TERMINAL',
-					'DESTINATION',
-					'TIER',
-			  ] as const)
-			: ([
-					'TRIP_TYPE',
-					'DIRECTION',
-					'DESTINATION',
-					'TERMINAL',
-					'TIER',
-			  ] as const);
+	const getFilterSequence = () => {
+		if (selectionState.DIRECTION === 'FROM_AIRPORT') {
+			return [
+				'TRIP_TYPE',
+				'DIRECTION',
+				'TERMINAL',
+				'DESTINATION',
+				'TIER',
+			] as const;
+		}
+		if (selectionState.DIRECTION === 'FROM_SOURCE_TO_DESTINATION') {
+			return [
+				'TRIP_TYPE',
+				'DIRECTION',
+				'FROM_SOURCE',
+				'TO_DESTINATION',
+				'TIER',
+			] as const;
+		}
+
+		if (selectionState.DIRECTION === 'TO_SOURCE_FROM_DESTINATION') {
+			return [
+				'TRIP_TYPE',
+				'DIRECTION',
+				'TO_DESTINATION',
+				'FROM_SOURCE',
+				'TIER',
+			] as const;
+		}
+
+		return [
+			'TRIP_TYPE',
+			'DIRECTION',
+			'DESTINATION',
+			'TERMINAL',
+			'TIER',
+		] as const;
+	};
+
+	const filterSequence = getFilterSequence();
 
 	const availableProperties = {} as Record<
 		keyof TPropertiesSelectionState,
@@ -260,6 +353,7 @@ export function sequentiallyFilterProperties(
 					],
 					type: filterType,
 				},
+				selectionState,
 			);
 		}
 	});
@@ -312,7 +406,12 @@ export const isSelectionComplete = (
 		string[]
 	>,
 ) => {
-	const { DESTINATION, TERMINAL, TIER } = selectionState || {};
+	const { DESTINATION, TERMINAL, TIER, FROM_SOURCE, TO_DESTINATION } =
+		selectionState || {};
+
+	if (FROM_SOURCE && TO_DESTINATION) {
+		return true;
+	}
 
 	if (!DESTINATION) return false;
 

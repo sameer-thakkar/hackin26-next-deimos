@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
@@ -7,6 +8,9 @@ import {
 	getInitialSelectionState,
 	sequentiallyFilterProperties,
 } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { getProduct } from 'Utils/stateUtils';
+
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 export const useTourFiltering = ({
 	pricing,
@@ -23,11 +27,15 @@ export const useTourFiltering = ({
 		availableToursIdsForSelectedDate,
 	);
 
+	const router = useRouter();
+	const { id: productId } = router.query;
+	const product = useSelector(state => getProduct(state, productId));
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
+
 	const potentialPropertyValuesMap = generatePotentialPropertyValuesMap(
 		pricing?.tours,
 	);
-
-	const router = useRouter();
 
 	const [selectionState, setSelectionState] = useState(() =>
 		getInitialSelectionState({
@@ -35,6 +43,7 @@ export const useTourFiltering = ({
 			selectedTourId,
 			potentialPropertyValuesMap,
 			query: router.query,
+			isPointToPointTransfer,
 		}),
 	);
 

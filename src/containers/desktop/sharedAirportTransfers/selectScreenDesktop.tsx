@@ -36,7 +36,11 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
-import { getNearestDateWithFromAirportTour } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
+import {
+	generateTourIdPropertiesMap,
+	getNearestDateWithFromAirportTour,
+} from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -52,7 +56,11 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-import { BOOKING_FLOW_STAGE, FLEXIBLE_START_TIME } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
+	FLEXIBLE_START_TIME,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
@@ -91,6 +99,8 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);
 
 	const product = useSelector(state => getProduct(state, productId));
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 	const currencyCode = product.listingPrice?.currencyCode;
 
 	const currenciesMap = useSelector(getCurrenciesMap);
@@ -157,7 +167,19 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		selectedDate,
 		selectionState,
 		disable: !shouldAutoSelectTourId,
+		isPointToPointTransfer,
 	});
+
+	const tourIdPropertiesMap = generateTourIdPropertiesMap(pricing?.tours);
+
+	// this is different from finalFilteredTourIds
+	const finalDisplayedTourIds = findMatchingToursBasedOnSelection(
+		tourIdPropertiesMap,
+		{
+			...selectionState,
+			TIER: null,
+		},
+	);
 
 	const isSingleTime = hasSingleTimeSlot(
 		pricing?.inventoryMap,
@@ -189,6 +211,7 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		potentialPropertyValuesMap,
 		selectionState,
 		selectedDate,
+		isPointToPointTransfer,
 	);
 
 	const { isLoading, withSimulateLoading } = useSimulatedLoading(700);
@@ -292,17 +315,49 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		});
 	};
 
-	const hideTierSelection =
-		(potentialPropertyValuesMap.TERMINAL?.length > 1 &&
-			!selectionState.TERMINAL) ||
-		(potentialPropertyValuesMap.DESTINATION.length > 1 &&
-			!selectionState.DESTINATION) ||
-		finalFilteredTourIds.length === 0;
+	const hideTierSelection = (() => {
+		if (isPointToPointTransfer) {
+			return (
+				finalDisplayedTourIds.length === 0 ||
+				selectionState.FROM_SOURCE === selectionState.TO_DESTINATION ||
+				(selectionState.DIRECTION === 'TO_SOURCE_FROM_DESTINATION' &&
+					!selectionState.FROM_SOURCE) ||
+				(selectionState.DIRECTION === 'FROM_SOURCE_TO_DESTINATION' &&
+					!selectionState.TO_DESTINATION)
+			);
+		}
 
-	const showTimeListSection =
-		!!selectedVariantId && !isPriceFetchInProgress && !isLoading;
+		return (
+			(potentialPropertyValuesMap.TERMINAL?.length > 1 &&
+				!selectionState.TERMINAL) ||
+			(potentialPropertyValuesMap.DESTINATION?.length > 1 &&
+				!selectionState.DESTINATION) ||
+			finalFilteredTourIds.length === 0
+		);
+	})();
+
+	const showTimeListSection = (() => {
+		if (isPointToPointTransfer) {
+			return (
+				!!selectedVariantId &&
+				!isPriceFetchInProgress &&
+				!isLoading &&
+				finalDisplayedTourIds.length !== 0 &&
+				finalDisplayedTourIds.includes(String(selectedTourId)) &&
+				!!selectionState.FROM_SOURCE &&
+				!!selectionState.TO_DESTINATION &&
+				selectionState.FROM_SOURCE !== selectionState.TO_DESTINATION
+			);
+		}
+
+		return !!selectedVariantId && !isPriceFetchInProgress && !isLoading;
+	})();
 
 	const bookPageInstructions = getBookPageInstructions(product);
+
+	const showShouldShowOnlyOneTicketTypeAvailable = isPointToPointTransfer
+		? finalDisplayedTourIds.length === 1
+		: !potentialPropertyValuesMap.TIER;
 
 	if (isPriceFetchInProgress) return <BrandLoader isLoading />;
 
@@ -353,10 +408,14 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								availableTourIdProperitesMap
 							}
 							availableTerminals={
-								availableProperitesBasedOnSelection.TERMINAL
+								isPointToPointTransfer
+									? availableProperitesBasedOnSelection.FROM_SOURCE
+									: availableProperitesBasedOnSelection.TERMINAL
 							}
 							availableDestinations={
-								availableProperitesBasedOnSelection.DESTINATION
+								isPointToPointTransfer
+									? availableProperitesBasedOnSelection.TO_DESTINATION
+									: availableProperitesBasedOnSelection.DESTINATION
 							}
 							selectionState={selectionState}
 							setSelectionState={withSimulateLoading(
@@ -420,7 +479,9 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 								}
 							</TextBlock>
 
-							<Conditional if={!potentialPropertyValuesMap.TIER}>
+							<Conditional
+								if={showShouldShowOnlyOneTicketTypeAvailable}
+							>
 								<TextBlock
 									as='div'
 									color={COLORS.GRAY.G2}
@@ -436,7 +497,13 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 							</Conditional>
 						</FadeInAnimate>
 
-						<Conditional if={finalFilteredTourIds.length === 0}>
+						<Conditional
+							if={
+								isPointToPointTransfer
+									? finalDisplayedTourIds.length === 0
+									: finalFilteredTourIds.length === 0
+							}
+						>
 							<NoResultsErrorState
 								setSelectionState={setSelectionState}
 								availableTourIdPropertiesMap={
@@ -489,7 +556,25 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 						</Section>
 					</FadeInAnimate>
 
-					<FadeInAnimate in={!!selectedTourId && !isLoading}>
+					<FadeInAnimate
+						in={
+							!!selectedTourId &&
+							!isLoading &&
+							(isPointToPointTransfer
+								? finalDisplayedTourIds.length !== 0 &&
+								  finalDisplayedTourIds.includes(
+										String(selectedTourId),
+								  ) &&
+								  !!selectionState.FROM_SOURCE &&
+								  !!selectionState.TO_DESTINATION &&
+								  selectionState.FROM_SOURCE !==
+										selectionState.TO_DESTINATION
+								: finalFilteredTourIds.length !== 0 &&
+								  finalFilteredTourIds.includes(
+										String(selectedTourId),
+								  ))
+						}
+					>
 						<Section className='tour-selection-section'>
 							<TourSelectionBar
 								id={productId}

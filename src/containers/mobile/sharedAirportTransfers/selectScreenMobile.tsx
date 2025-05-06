@@ -39,7 +39,11 @@ import {
 	getBookPageInstructions,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
-import { getNearestDateWithFromAirportTour } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
+import {
+	generateTourIdPropertiesMap,
+	getNearestDateWithFromAirportTour,
+} from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -53,6 +57,7 @@ import {
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
+	BOOKING_FLOW_TYPE,
 	MWEB_DRAWER_TYPES,
 	PAGE_TYPE,
 	TOUR_FLOW_TYPE,
@@ -95,6 +100,9 @@ export const SharedAirportTransferSelectScreenMobile = ({
 	const isPriceFetchInProgress = useSelector(state =>
 		getPriceFetchingStatus(state, productId),
 	);
+
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 	const {
 		selectedDate: selectedDateFromBooking,
@@ -149,6 +157,16 @@ export const SharedAirportTransferSelectScreenMobile = ({
 
 	const prevDate = usePreviousProps(selectedDate);
 
+	const tourIdPropertiesMap = generateTourIdPropertiesMap(pricing?.tours);
+
+	const finalDisplayedTourIds = findMatchingToursBasedOnSelection(
+		tourIdPropertiesMap,
+		{
+			...selectionState,
+			TIER: null,
+		},
+	);
+
 	useEffect(() => {
 		if (prevDate !== selectedDate) withSimulateLoading()();
 	}, [selectedDate, prevDate]);
@@ -160,6 +178,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		selectedDate,
 		selectionState,
 		disable: !shouldAutoSelectTourId,
+		isPointToPointTransfer,
 	});
 
 	const {
@@ -172,6 +191,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 		potentialPropertyValuesMap,
 		selectionState,
 		selectedDate,
+		isPointToPointTransfer,
 	);
 
 	// Tracking
@@ -295,12 +315,30 @@ export const SharedAirportTransferSelectScreenMobile = ({
 
 	const currencyCode = product?.listingPrice?.currencyCode;
 
-	const hideTierSelection =
-		(potentialPropertyValuesMap.TERMINAL?.length > 1 &&
-			!selectionState.TERMINAL) ||
-		(potentialPropertyValuesMap.DESTINATION.length > 1 &&
-			!selectionState.DESTINATION) ||
-		finalFilteredTourIds.length === 0;
+	const hideTierSelection = (() => {
+		if (isPointToPointTransfer) {
+			return (
+				finalDisplayedTourIds.length === 0 ||
+				(selectionState.DIRECTION === 'TO_SOURCE_FROM_DESTINATION' &&
+					!selectionState.FROM_SOURCE) ||
+				(selectionState.DIRECTION === 'FROM_SOURCE_TO_DESTINATION' &&
+					!selectionState.TO_DESTINATION) ||
+				selectionState.FROM_SOURCE === selectionState.TO_DESTINATION
+			);
+		}
+
+		return (
+			(potentialPropertyValuesMap?.TERMINAL?.length > 1 &&
+				!selectionState.TERMINAL) ||
+			(potentialPropertyValuesMap?.DESTINATION?.length > 1 &&
+				!selectionState.DESTINATION) ||
+			finalFilteredTourIds.length === 0
+		);
+	})();
+
+	const showShouldShowOnlyOneTicketTypeAvailable = isPointToPointTransfer
+		? finalDisplayedTourIds.length === 1
+		: !potentialPropertyValuesMap.TIER && !hideTierSelection;
 
 	if (isPriceFetchInProgress) {
 		return <BrandLoader isLoading />;
@@ -328,10 +366,14 @@ export const SharedAirportTransferSelectScreenMobile = ({
 					potentialPropertyValuesMap={potentialPropertyValuesMap}
 					availableTourIdPropertiesMap={availableTourIdProperitesMap}
 					availableTerminals={
-						availableProperitesBasedOnSelection.TERMINAL
+						isPointToPointTransfer
+							? availableProperitesBasedOnSelection.FROM_SOURCE
+							: availableProperitesBasedOnSelection.TERMINAL
 					}
 					availableDestinations={
-						availableProperitesBasedOnSelection.DESTINATION
+						isPointToPointTransfer
+							? availableProperitesBasedOnSelection.TO_DESTINATION
+							: availableProperitesBasedOnSelection.DESTINATION
 					}
 					selectionState={selectionState}
 					setSelectionState={withSimulateLoading(setSelectionState)}
@@ -390,12 +432,7 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						</TextBlock>
 					</Conditional>
 
-					<Conditional
-						if={
-							!potentialPropertyValuesMap.TIER &&
-							!hideTierSelection
-						}
-					>
+					<Conditional if={showShouldShowOnlyOneTicketTypeAvailable}>
 						<TextBlock
 							as='div'
 							color={COLORS.GRAY.G2}
@@ -411,7 +448,13 @@ export const SharedAirportTransferSelectScreenMobile = ({
 					</Conditional>
 				</div>
 
-				<Conditional if={finalFilteredTourIds.length === 0}>
+				<Conditional
+					if={
+						isPointToPointTransfer
+							? finalDisplayedTourIds.length === 0
+							: finalFilteredTourIds.length === 0
+					}
+				>
 					<NoResultsErrorState
 						setSelectionState={setSelectionState}
 						availableTourIdPropertiesMap={
@@ -440,7 +483,23 @@ export const SharedAirportTransferSelectScreenMobile = ({
 						selectedTourId={selectedTourId}
 					/>
 				</FadeInAnimate>
-				<Conditional if={!!selectedTourId && isSingleTime}>
+				<Conditional
+					if={
+						!!selectedTourId &&
+						isSingleTime &&
+						(isPointToPointTransfer
+							? finalDisplayedTourIds.length !== 0 &&
+							  finalDisplayedTourIds.includes(
+									String(selectedTourId),
+							  ) &&
+							  selectionState.FROM_SOURCE !==
+									selectionState.TO_DESTINATION
+							: finalFilteredTourIds.length !== 0 &&
+							  finalFilteredTourIds.includes(
+									String(selectedTourId),
+							  ))
+					}
+				>
 					<SingleTourTimeList>
 						<TimeList
 							id={productId}
@@ -459,7 +518,20 @@ export const SharedAirportTransferSelectScreenMobile = ({
 					(subStage === '' ||
 						subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
 					selectedTourId &&
-					!isLoading
+					!isLoading &&
+					(isPointToPointTransfer
+						? finalDisplayedTourIds.length !== 0 &&
+						  finalDisplayedTourIds.includes(
+								String(selectedTourId),
+						  ) &&
+						  availableToursForSelectedDate?.includes(
+								selectedTourId,
+						  ) &&
+						  !!selectionState.TO_DESTINATION &&
+						  selectionState.FROM_SOURCE !==
+								selectionState.TO_DESTINATION
+						: finalFilteredTourIds.length !== 0 &&
+						  finalFilteredTourIds.includes(String(selectedTourId)))
 				}
 				animateDurationInMS={300}
 				additionalStyles={{

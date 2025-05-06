@@ -8,7 +8,7 @@ import { getVariantId } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
-import { getInventoryMap, getPricing } from 'Utils/stateUtils';
+import { getInventoryMap, getPricing, getProduct } from 'Utils/stateUtils';
 
 import {
 	setBookingSlot,
@@ -17,6 +17,7 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 
 import { ClassCard } from './card';
@@ -44,17 +45,20 @@ export const ClassCards = ({
 	const router = useRouter();
 	const productId = router.query.id as string;
 
-	const inventoryMap = useSelector(state =>
-		getInventoryMap(state, productId),
-	);
-
-	const pricing = useSelector(state => getPricing(state, productId));
+	const { inventoryMap, pricing, product } = useSelector(state => ({
+		inventoryMap: getInventoryMap(state, productId),
+		pricing: getPricing(state, productId),
+		product: getProduct(state, productId),
+	}));
 
 	const dispatch = useDispatch();
 
 	const inventoryForDate = inventoryMap[selectedDate];
 
 	const tourIdPropertiesMap = generateTourIdPropertiesMap(pricing?.tours);
+
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 	const allPreTierFilteredTourIds = findMatchingToursBasedOnSelection(
 		tourIdPropertiesMap,
@@ -102,10 +106,12 @@ export const ClassCards = ({
 
 	if (!inventoryForDate) return null;
 
-	const onSelect = (tier: string) => {
+	const onSelect = (tier: string, cardTourId?: number) => {
 		setSelectionState({ ...selectionState, TIER: tier });
 
-		const tourId = cardsData?.find(d => d.tier === tier)?.tourId;
+		const tourId = isPointToPointTransfer
+			? cardTourId
+			: cardsData?.find(d => d.tier === tier)?.tourId;
 
 		const variantId = getVariantId(pricing, tourId);
 
@@ -142,7 +148,9 @@ export const ClassCards = ({
 			}),
 		);
 
-		setShouldAutoSelectTourId?.(true);
+		if (!isPointToPointTransfer) {
+			setShouldAutoSelectTourId?.(true);
+		}
 
 		scrollIntoViewIfNeeded(containerRef);
 
@@ -192,14 +200,14 @@ export const ClassCards = ({
 							tier={tier as string}
 							isSelected={
 								!possibleTiers?.length
-									? tourId === selectedTourId
+									? tourId === selectedTourId && isAvailable
 									: selectionState.TIER === tier
 							}
 							isFullWidth={
 								possibleTiers?.length === 1 || !possibleTiers
 							}
 							onSelect={() => {
-								onSelect(tier as string);
+								onSelect(tier as string, tourId);
 							}}
 						/>
 					),

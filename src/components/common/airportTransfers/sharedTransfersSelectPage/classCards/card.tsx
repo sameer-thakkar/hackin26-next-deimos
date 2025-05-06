@@ -20,7 +20,10 @@ import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getListingPrice, getTour } from 'Utils/pricingUtils';
 import type { ITour } from 'Utils/sharedAirportTransfer/types';
 import { getPricing } from 'Utils/stateUtils';
-import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import {
+	capitalizeFirstLetterAndLowercaseRest,
+	capitalizeOnlyFirstLetter,
+} from 'Utils/stringUtils';
 
 import {
 	TRIP_TYPE_OPTIONS,
@@ -167,7 +170,9 @@ export const ClassCard = ({
 									className='block'
 									typeSetLabel={TYPE_LABELS.HEADING_XS}
 								>
-									{strings.CMN_SOLD_OUT?.toLowerCase()}
+									{capitalizeFirstLetterAndLowercaseRest(
+										strings.CMN_SOLD_OUT?.toLowerCase(),
+									)}
 								</TextBlock>
 							</div>
 						}

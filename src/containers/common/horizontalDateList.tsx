@@ -448,7 +448,8 @@ class HorizontalDateList extends PureComponent<
 		// Hack for opening calendar on Desktop for specific TGIDs
 
 		const isSharedAirportTransferFlow =
-			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER ||
+			product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 		if (
 			inventoryMap?.[firstDateToDisplay] &&
 			!selectedDate &&

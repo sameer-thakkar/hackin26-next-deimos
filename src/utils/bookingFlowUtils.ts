@@ -744,6 +744,8 @@ export const getAnalyticsFlowType = (product?: any) => {
 			return ANALYTICS_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFERS;
 		case BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER:
 			return ANALYTICS_FLOW_TYPE.SHARED_AIRPORT_TRANSFERS;
+		case BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT:
+			return ANALYTICS_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 		case BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF:
 			return ANALYTICS_FLOW_TYPE.HOP_ON_HOP_OFF;
 		case BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION:
@@ -801,6 +803,9 @@ export const getDesktopFlowStage = (
 	const isSharedAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	const isPointToPointTransfer =
+		flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
+
 	const isHopOnHopOff = flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 	let flowStage;
@@ -821,6 +826,7 @@ export const getDesktopFlowStage = (
 			!isOpenDatedProduct &&
 			!isPrivateAirportTransfer &&
 			!isSharedAirportTransfer &&
+			!isPointToPointTransfer &&
 			!isDVTBookingFlow(product) &&
 			flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 			flowType !== BOOKING_FLOW_TYPE.COMBO &&
@@ -856,6 +862,9 @@ export const getMobileFlowStage = (
 	const isSharedAirportTransfer =
 		flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	const isPointToPointTransfer =
+		flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
+
 	const isHopOnHopOff = flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 	let flowStage;
@@ -879,6 +888,7 @@ export const getMobileFlowStage = (
 		!isOpenDatedProduct &&
 		!isPrivateAirportTransfer &&
 		!isSharedAirportTransfer &&
+		!isPointToPointTransfer &&
 		!isHopOnHopOff
 	) {
 		flowStage = isExternalSeatmapProduct(product)

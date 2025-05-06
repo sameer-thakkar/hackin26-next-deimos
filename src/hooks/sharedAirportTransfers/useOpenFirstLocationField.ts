@@ -12,6 +12,7 @@ export function useOpenFirstLocationField(
 	potentialPropertyValuesMap: any,
 	selectionState: TPropertiesSelectionState,
 	selectedDate: any,
+	isPointToPointTransfer: boolean,
 ) {
 	const [isTerminalOptionsOpen, setIsTerminalOptionsOpen] = useState(false);
 	const [isDestinationOptionsOpen, setIsDestinationOptionsOpen] =
@@ -25,6 +26,7 @@ export function useOpenFirstLocationField(
 			const firstLocationFieldToOpen = getFirstLocationFieldToOpen(
 				selectionState,
 				potentialPropertyValuesMap,
+				isPointToPointTransfer,
 			);
 
 			if (firstLocationFieldToOpen === TOUR_PROPERTY_TYPE.TERMINAL) {
@@ -38,15 +40,39 @@ export function useOpenFirstLocationField(
 
 				return () => setIsDestinationOptionsOpen(false);
 			}
+
+			if (
+				firstLocationFieldToOpen === TOUR_PROPERTY_TYPE.TO_DESTINATION
+			) {
+				setTimeout(() => setIsDestinationOptionsOpen(true), 200);
+
+				return () => setIsDestinationOptionsOpen(false);
+			}
 		},
-		[setIsTerminalOptionsOpen, setIsDestinationOptionsOpen],
+		[
+			setIsTerminalOptionsOpen,
+			setIsDestinationOptionsOpen,
+			isPointToPointTransfer,
+		],
 	);
 
 	useEffect(() => {
 		if (!PlatformUtils.isDesktop()) return;
 
+		if (
+			isPointToPointTransfer &&
+			!!selectionState.FROM_SOURCE &&
+			!!selectionState.TO_DESTINATION
+		) {
+			return;
+		}
+
+		if (!!selectionState.TERMINAL && !!selectionState.DESTINATION) {
+			return;
+		}
+
 		openFirstLocationField(potentialPropertyValuesMap, selectionState);
-	}, [selectedDate, openFirstLocationField]);
+	}, [selectedDate, openFirstLocationField, selectionState]);
 
 	return {
 		isTerminalOptionsOpen,

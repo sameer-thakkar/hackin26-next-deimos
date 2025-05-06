@@ -34,6 +34,7 @@ export const filterTourPropertiesMap = (
 		value: string | null;
 		type: string;
 	},
+	selectionState?: TPropertiesSelectionState,
 ) => {
 	const filteredTourPropertiesMap = {} as TTourIdPropertiesMap;
 
@@ -52,6 +53,68 @@ export const filterTourPropertiesMap = (
 				)
 			) {
 				return true;
+			}
+
+			if (
+				selectedProperty.type === 'DIRECTION' &&
+				selectedProperty.value === 'FROM_SOURCE_TO_DESTINATION'
+			) {
+				if (tourProperty.type === 'TO_DESTINATION') {
+					return true;
+				}
+
+				if (tourProperty.type === 'FROM_SOURCE') {
+					return selectionState?.FROM_SOURCE
+						? tourProperty.value === selectionState?.FROM_SOURCE
+						: true;
+				}
+			}
+
+			if (
+				selectedProperty.type === 'DIRECTION' &&
+				selectedProperty.value === 'TO_SOURCE_FROM_DESTINATION'
+			) {
+				if (tourProperty.type === 'FROM_SOURCE') {
+					return selectionState?.TO_DESTINATION
+						? tourProperty.value === selectionState?.TO_DESTINATION
+						: true;
+				}
+
+				if (tourProperty.type === 'TO_DESTINATION') {
+					return true;
+				}
+			}
+
+			if (selectedProperty?.type === 'TO_DESTINATION') {
+				if (
+					selectionState?.DIRECTION === 'TO_SOURCE_FROM_DESTINATION'
+				) {
+					return tourProperty.value === selectionState?.FROM_SOURCE;
+				}
+
+				if (
+					selectionState?.DIRECTION === 'FROM_SOURCE_TO_DESTINATION'
+				) {
+					return (
+						tourProperty.value === selectionState?.TO_DESTINATION
+					);
+				}
+			}
+
+			if (selectedProperty?.type === 'FROM_SOURCE') {
+				if (
+					selectionState?.DIRECTION === 'TO_SOURCE_FROM_DESTINATION'
+				) {
+					return (
+						tourProperty.value === selectionState?.TO_DESTINATION
+					);
+				}
+
+				if (
+					selectionState?.DIRECTION === 'FROM_SOURCE_TO_DESTINATION'
+				) {
+					return tourProperty.value === selectionState?.FROM_SOURCE;
+				}
 			}
 
 			return (
@@ -94,6 +157,26 @@ export function findMatchingToursBasedOnSelection(
 				)
 			) {
 				return true;
+			}
+
+			if (selectionState.DIRECTION === 'FROM_SOURCE_TO_DESTINATION') {
+				if (type === 'TO_DESTINATION') {
+					return value === selectionState.TO_DESTINATION;
+				}
+
+				if (type === 'FROM_SOURCE') {
+					return value === selectionState.FROM_SOURCE;
+				}
+			}
+
+			if (selectionState.DIRECTION === 'TO_SOURCE_FROM_DESTINATION') {
+				if (type === 'TO_DESTINATION') {
+					return value === selectionState.FROM_SOURCE;
+				}
+
+				if (type === 'FROM_SOURCE') {
+					return value === selectionState.TO_DESTINATION;
+				}
 			}
 
 			return (

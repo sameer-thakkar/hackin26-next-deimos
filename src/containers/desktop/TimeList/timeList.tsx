@@ -583,7 +583,9 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 
 			const isSharedAirportTransferFlow =
 				this.props.product?.flowType ===
-				BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+					BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER ||
+				this.props.product?.flowType ===
+					BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 			if (isSharedAirportTransferFlow && selectedTime && !isSingleTime) {
 				// check if the selected time is available in the inventory for tour

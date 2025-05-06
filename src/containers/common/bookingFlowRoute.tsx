@@ -326,6 +326,9 @@ const BookingFlowRouteScreen = ({
 	const isSharedAirportTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
 
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
+
 	const isHopOnHopOff =
 		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
 		host.includes('hop-on-hop-off') &&
@@ -516,7 +519,7 @@ const BookingFlowRouteScreen = ({
 				return <ComboSelectScreenDesktop />;
 			case isBroadway:
 				return <BroadwaySelectScreen isDesktop={true} />;
-			case isSharedAirportTransfer:
+			case isSharedAirportTransfer || isPointToPointTransfer:
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
@@ -550,7 +553,7 @@ const BookingFlowRouteScreen = ({
 				);
 			case isBroadway:
 				return <BroadwaySelectScreen isDesktop={false} />;
-			case isSharedAirportTransfer:
+			case isSharedAirportTransfer || isPointToPointTransfer:
 				return (
 					<SharedAirportTransferSelectScreenMobile
 						subStage={subStageAsPerUrl}
@@ -592,7 +595,7 @@ const BookingFlowRouteScreen = ({
 			return <HOHOSelectScreenMobile />;
 		}
 
-		if (isSharedAirportTransfer)
+		if (isSharedAirportTransfer || isPointToPointTransfer)
 			return (
 				<SharedAirportTransferSelectScreenMobile
 					subStage={subStageAsPerUrl}
@@ -660,7 +663,7 @@ const BookingFlowRouteScreen = ({
 
 		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.TIME}`: {
 			if (isDesktop) return null;
-			if (isSharedAirportTransfer)
+			if (isSharedAirportTransfer || isPointToPointTransfer)
 				return (
 					<SharedAirportTransferSelectScreenMobile
 						subStage={subStageAsPerUrl}

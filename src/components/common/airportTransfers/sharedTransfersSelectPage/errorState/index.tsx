@@ -1,4 +1,6 @@
 import { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -11,6 +13,9 @@ import Image from 'Components/common/image';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getInitialSelectionState } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
+import { getProduct } from 'Utils/stateUtils';
+
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -24,6 +29,12 @@ export const NoResultsErrorState = ({
 	sectionRef,
 }: TNoResultsErrorStateProps) => {
 	const ref = useRef<HTMLParagraphElement>(null);
+
+	const router = useRouter();
+	const { id: productId } = router.query;
+	const product = useSelector(state => getProduct(state, productId));
+	const isPointToPointTransfer =
+		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 	useEffect(() => {
 		if (ref.current && PlatformUtils.isDesktop()) {
@@ -46,13 +57,16 @@ export const NoResultsErrorState = ({
 			allAvailableTourIdPropertiesMap: availableTourIdPropertiesMap,
 			selectedTourId: null,
 			potentialPropertyValuesMap,
+			isPointToPointTransfer,
 		});
 
 		setSelectionState(initialSelectionState);
 
 		if (
 			potentialPropertyValuesMap.TERMINAL?.length ||
-			potentialPropertyValuesMap.DESTINATION?.length > 1
+			potentialPropertyValuesMap.DESTINATION?.length > 1 ||
+			potentialPropertyValuesMap.FROM_SOURCE?.length ||
+			potentialPropertyValuesMap.TO_DESTINATION?.length
 		) {
 			openFirstLocationField(
 				potentialPropertyValuesMap,
@@ -60,10 +74,17 @@ export const NoResultsErrorState = ({
 			);
 		}
 
-		window.scrollTo({
-			top: sectionRef.current?.getBoundingClientRect().top,
-			behavior: 'smooth',
-		});
+		if (isPointToPointTransfer) {
+			window.scrollTo({
+				top: 0,
+				behavior: 'smooth',
+			});
+		} else {
+			window.scrollTo({
+				top: sectionRef.current?.getBoundingClientRect().top,
+				behavior: 'smooth',
+			});
+		}
 	};
 
 	return (

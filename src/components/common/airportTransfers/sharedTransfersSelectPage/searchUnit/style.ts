@@ -223,7 +223,8 @@ export const InputsWrapper = styled.div<{
 
 			.one-direction-icon {
 				transform: rotate(90deg);
-				left: -2.75rem;
+				right: 1rem;
+				left: unset;
 			}
 
 			${SwapButton} {

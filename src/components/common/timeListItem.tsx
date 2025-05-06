@@ -808,10 +808,17 @@ const TimeListItem = memo(
 			? strings.formatString(strings.VPVD_FIXED, duration)
 			: null;
 
-		const isSharedAirportTransferFlow =
-			useSelector(
-				state => getProduct(state, tour?.productId)?.flowType,
-			) === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER;
+		const isSharedAirportTransferFlow = useSelector(
+			state =>
+				getProduct(state, tour?.productId)?.flowType ===
+				BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER,
+		);
+
+		const isPointToPointTransferFlow = useSelector(
+			state =>
+				getProduct(state, tour?.productId)?.flowType ===
+				BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT,
+		);
 
 		if (
 			singleTimeSlotMode &&
@@ -839,7 +846,8 @@ const TimeListItem = memo(
 					>
 						<ClockMin className='min-clock' />
 						<div className='single-time-slot operating-hours'>
-							{isSharedAirportTransferFlow
+							{isSharedAirportTransferFlow ||
+							isPointToPointTransferFlow
 								? strings.SHARED_AIRPORT_TRANSFER
 										.TRAVEL_ANY_TIME
 								: strings.VPTLI_ENTER_INFO}

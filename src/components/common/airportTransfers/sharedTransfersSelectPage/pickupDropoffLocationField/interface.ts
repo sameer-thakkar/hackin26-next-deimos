@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+import type { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
+
 export type TOption = {
 	value: string;
 	displayValue: string;
@@ -33,5 +35,5 @@ export type TPickupDropoffLocationFieldProps = {
 		show: boolean;
 	}) => void;
 	animateChevron: boolean;
-	type: 'AIRPORT' | 'DESTINATION';
+	type: keyof Pick<typeof TOUR_PROPERTY_TYPE, 'AIRPORT' | 'DESTINATION'>;
 };
