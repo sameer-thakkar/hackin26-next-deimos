@@ -112,6 +112,7 @@ type TimeListProps = {
 	isPriceFetchInProgress?: boolean;
 	isTimeDropdownOpen?: boolean;
 	filterType?: string;
+	customLabel?: string;
 };
 
 type TimeListState = any;
@@ -621,6 +622,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			isMultiVariantSingleAvailability,
 			product,
 			isPriceFetchInProgress,
+			customLabel,
 		} = this.props;
 		const { inventoryMap } = pricing;
 		if (
@@ -660,7 +662,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 								data-qa-marker='pick-a-time'
 							>
-								{strings.SELECT_PREFERRED_TIME}
+								{customLabel ?? strings.SELECT_PREFERRED_TIME}
 							</TextBlock>
 						</TitleText>
 					</Conditional>

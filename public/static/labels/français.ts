@@ -1964,6 +1964,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		RESCHEDULE_IN_PROGRESS: 'Report en cours',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Notre équipe de réservation est sur le coup. Vous devriez recevoir une mise à jour dans l'heure qui suit. Voici les changements que vous avez demandés.`,
 		RESCHEDULE_SHEET_CTA: `D'accord`,
+		SELECT_REVISED_DATE: 'Sélectionnez une autre date',
+		SELECT_REVISED_TIME: 'Sélectionnez une autre heure',
+		CONFIRM_RESCHEDULE: 'Confirmer la modification',
+		CURRENT_DETAILS: 'Votre réservation en cours',
 	},
 	DISCOUNTED_SEATS_AVAILABLE: 'Dates avec offres spéciales',
 

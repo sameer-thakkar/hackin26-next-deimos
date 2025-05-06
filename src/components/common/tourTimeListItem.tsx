@@ -16,7 +16,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import LSpan from './localizedTags/localizedSpan';
 
 const TourTimeList = styled.div<{ isActive?: boolean }>`
 	display: grid;
@@ -251,9 +250,9 @@ const TourTimeListItem = ({
 					{strings.AVAILABLE_ONLY_ON_TIME}
 				</LP>
 			</Conditional>
-			<LSpan className={`time ${isActive ? 'active' : ''}`}>
-				{getHumanReadableTime(timeSlot)?.toUpperCase() || null}
-			</LSpan>
+			<Conditional if={getHumanReadableTime(timeSlot)}>
+				{getHumanReadableTime(timeSlot)}
+			</Conditional>
 		</div>
 		<div className='slot-info'>
 			<Conditional if={openCloseTime}>

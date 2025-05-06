@@ -1928,6 +1928,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Nossa equipe de reservas está trabalhando nisso. Você receberá uma atualização dentro de uma hora. Estas são as alterações solicitadas:',
 		RESCHEDULE_SHEET_CTA: 'Confirmar',
+		SELECT_REVISED_DATE: 'Escolha outra data',
+		SELECT_REVISED_TIME: 'Escolha outra hora',
+		CONFIRM_RESCHEDULE: 'Confirmar a alteração',
+		CURRENT_DETAILS: 'Sua reserva em andamento',
 	},
 
 	PLEASE_SELECT_DATE: 'Selecione uma data para continuar',

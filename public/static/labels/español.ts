@@ -1937,6 +1937,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Nuestro equipo de reservas está en ello. Espera una actualización en la próxima hora. Estos son los cambios solicitados:',
 		RESCHEDULE_SHEET_CTA: 'Vale',
+		SELECT_REVISED_DATE: 'Selecciona otra fecha',
+		SELECT_REVISED_TIME: 'Selecciona otro horario',
+		CONFIRM_RESCHEDULE: 'Confirmar modificación',
+		CURRENT_DETAILS: 'Tu reserva',
 	},
 
 	DISCOUNTED_SEATS_AVAILABLE: 'Fechas con ofertas especiales',

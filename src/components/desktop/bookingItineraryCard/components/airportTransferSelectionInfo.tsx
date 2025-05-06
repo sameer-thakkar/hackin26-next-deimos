@@ -261,7 +261,7 @@ export function formatData(data: {
 	} = data;
 
 	const formattedDate = dayjs(`${date} ${time}`).format(
-		`ddd, D MMM [${strings.AT}] h:mm A`,
+		`ddd, D MMM [${strings.AT}] h:mma`,
 	);
 
 	const airportName = airportData ? airportData.airportName : '';

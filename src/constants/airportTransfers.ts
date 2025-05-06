@@ -1,6 +1,6 @@
 export const DATE_FORMAT = 'DD/MM/YYYY';
 
-export const TIME_FORMAT_DISPLAY = 'h:mm A';
+export const TIME_FORMAT_DISPLAY = 'h:mma';
 
 export const TIME_FORMAT = 'HH:mm:ss';
 

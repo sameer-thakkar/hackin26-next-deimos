@@ -5,9 +5,9 @@ import styled from 'styled-components';
 
 import TabularDropdown from '@headout/aer/src/atoms/DropdownList';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
 
 import FlexiTourTimeDetails from 'Components/common/flexiTourTimeDetails';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import TourTimeListItem from 'Components/common/tourTimeListItem';
 
 import { Chevron } from 'Assets/commonSvgs';
@@ -133,7 +133,7 @@ const TourTimeDropdownWrapper = styled.div`
 	}
 
 	@media (max-width: 768px) {
-		margin: 1.25rem 0;
+		margin: 0.5rem 0;
 
 		.single-time-single-tour-wrapper {
 			width: unset;
@@ -155,7 +155,7 @@ const TimeListDropdown = styled.div<{ modalView?: boolean }>`
 		display: flex;
 		align-items: center;
 		box-sizing: border-box;
-		border-radius: 4px;
+		border-radius: 8px;
 		border: 1px solid ${colors.GREY.E2};
 		background-clip: padding-box;
 
@@ -388,27 +388,6 @@ const TimeListDropdown = styled.div<{ modalView?: boolean }>`
 	}
 `;
 
-const TitleText = styled.div`
-	margin: 1.25rem 0 1.5rem;
-
-	.select-text {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		color: ${colors.GREY['44']};
-
-		@media (max-width: 768px) {
-			${props =>
-				(props as any).modalView
-					? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
-					: getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		}
-	}
-
-	@media (max-width: 768px) {
-		margin: ${props =>
-			(props as any).modalView ? '0 0 1.5rem' : '1.25rem 0 1.5rem'};
-	}
-`;
-
 type TourTimeListProps = {
 	id: string;
 	tourId: string;
@@ -420,6 +399,7 @@ type TourTimeListProps = {
 	selectedTourTime?: string;
 	modalView?: boolean;
 	showOriginalPriceAsPrimary?: boolean;
+	customLabel?: string;
 };
 
 type TourTimeListState = any;
@@ -595,11 +575,17 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 			tourId,
 			selectedTourDate,
 			modalView,
+			customLabel,
 		} = this.props;
 		const { isDropdownOpen } = this.state;
 		const isDesktop = PlatformUtils.isDesktop();
 		const tour = getTour(pricing, tourId);
 		const hasFlexibleStartTime = isFlexiStart(tour);
+		const title = modalView
+			? strings.WHAT_TIME
+			: customLabel
+			? customLabel
+			: strings.SELECT_PREFERRED_TIME;
 
 		if (
 			selectedTourTime === FLEXIBLE_START_TIME ||
@@ -620,15 +606,23 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 				(x: any) => x.key === selectedTourTime,
 			);
 			return (
-				<>
-					{/* @ts-expect-error TS(2769): No overload matches this call. */}
-					<TitleText modalView={modalView}>
-						<LSpan className='select-text'>
-							{modalView
-								? strings.WHAT_TIME
-								: strings.SELECT_PREFERRED_TIME}
-						</LSpan>
-					</TitleText>
+				<Box
+					display='flex'
+					flexDirection={isDesktop ? 'row' : 'column'}
+					justifyContent='space-between'
+					alignItems={isDesktop ? 'flex-end' : 'stretch'}
+					maxWidth='49.5rem'
+				>
+					<Text
+						textStyle={
+							isDesktop || modalView
+								? 'Semantics/Heading/Regular'
+								: 'Semantics/Heading/Small'
+						}
+						mb='space.16'
+					>
+						{title}
+					</Text>
 					<TimeListDropdown
 						modalView={modalView}
 						data-qa-marker='time-dropdown'
@@ -648,7 +642,7 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 							timeSlotsList
 						)}
 					</TimeListDropdown>
-				</>
+				</Box>
 			);
 		} else if (timeSlotsList?.length === 1) {
 			return (

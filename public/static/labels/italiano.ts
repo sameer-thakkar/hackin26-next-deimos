@@ -1948,6 +1948,10 @@ export const IT = {
 		RESCHEDULE_IN_PROGRESS: 'Riprogrammazione in corso',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH: `Il nostro team di prenotazione se ne sta occupando. Riceverai un aggiornamento entro un'ora. Ecco un riepilogo delle modifiche richieste:`,
 		RESCHEDULE_SHEET_CTA: 'OK',
+		SELECT_REVISED_DATE: 'Seleziona nuova data',
+		SELECT_REVISED_TIME: 'Seleziona nuovo orario',
+		CONFIRM_RESCHEDULE: 'Conferma modifica',
+		CURRENT_DETAILS: 'La tua prenotazione',
 	},
 
 	DISCOUNTED_SEATS_AVAILABLE: 'Date con offerte speciali',

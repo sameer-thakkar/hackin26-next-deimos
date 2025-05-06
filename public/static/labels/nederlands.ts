@@ -1470,6 +1470,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Ons reserveringsteam is ermee bezig. Verwacht een update binnen een uur. Dit zijn je gevraagde wijzigingen:',
 		RESCHEDULE_SHEET_CTA: 'Oké',
+		SELECT_REVISED_DATE: 'Kies nieuwe datum',
+		SELECT_REVISED_TIME: 'Kies nieuwe tijdstip',
+		CONFIRM_RESCHEDULE: 'Bevestig wijziging',
+		CURRENT_DETAILS: 'Je huidige boeking',
 	},
 
 	DISCOUNTED_SEATS_AVAILABLE: 'Dagen met speciale aanbiedingen',

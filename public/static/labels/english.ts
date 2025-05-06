@@ -1615,6 +1615,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Our reservation team is on it. Expect an update within the next 1 hour. Here are your requested changes',
 		RESCHEDULE_SHEET_CTA: 'Okay',
+		SELECT_REVISED_DATE: 'Select revised date',
+		SELECT_REVISED_TIME: 'Select revised time',
+		CONFIRM_RESCHEDULE: 'Confirm reschedule',
+		CURRENT_DETAILS: 'Your current booking',
 	},
 
 	PLEASE_SELECT_DATE: 'Please select a date to continue',

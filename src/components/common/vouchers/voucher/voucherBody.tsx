@@ -324,14 +324,14 @@ const VoucherBody = ({
 					tourStartTime={
 						tourStartTime && !isDisneyVoucher
 							? dayjs(`${tourDate} ${tourStartTime}`).format(
-									'hh:mm A',
+									'hh:mma',
 							  )
 							: undefined
 					}
 					tourEndTime={
 						tourEndTime && !isDisneyVoucher
 							? dayjs(`${tourDate} ${tourEndTime}`).format(
-									'hh:mm A',
+									'hh:mma',
 							  )
 							: undefined
 					}

@@ -1856,6 +1856,10 @@ export const DE = {
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Unser Reservierungsteam bearbeitet Ihre Anfrage. Innerhalb von einer Stunde werden Sie ein Update erhalten. Hier sind Ihre gewünschten Änderungen:',
 		RESCHEDULE_SHEET_CTA: 'Okay',
+		SELECT_REVISED_DATE: 'Neues Datum auswählen',
+		SELECT_REVISED_TIME: 'Neue Uhrzeit auswählen',
+		CONFIRM_RESCHEDULE: 'Umbuchung bestätigen',
+		CURRENT_DETAILS: 'Ihre aktuelle Buchung',
 	},
 
 	DISCOUNTED_SEATS_AVAILABLE: 'Termine mit Sonderangeboten',

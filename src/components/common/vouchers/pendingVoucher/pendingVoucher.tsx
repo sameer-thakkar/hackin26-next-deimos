@@ -98,9 +98,7 @@ export default function PendingVoucher({
 				>
 					{tourDate ? dayjs(tourDate).format('MMM DD, YYYY') : ''},{' '}
 					{tourStartTime
-						? dayjs(`${tourDate} ${tourStartTime}`).format(
-								'hh:mm A',
-						  )
+						? dayjs(`${tourDate} ${tourStartTime}`).format('hh:mma')
 						: ''}
 				</Text>
 			</div>
