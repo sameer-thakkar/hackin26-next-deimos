@@ -94,7 +94,7 @@ export const FilterSelectorWrapper = ({
 	useFiltersData({
 		priorityFilterType,
 		isDesktop: true,
-		selectByDefault: true,
+		selectByDefault: isGuidedTourFlow(product),
 		id,
 		clearBookingObjectOnLangChange: true,
 		shouldAutoSelect: true,
