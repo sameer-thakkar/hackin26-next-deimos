@@ -158,6 +158,7 @@ type BookingFlowDataProps = {
 	host?: string;
 	user?: any;
 	onFetchSavedCards?: (args: TFetchavedCardsProps) => any;
+	router: any;
 };
 
 type BookingFlowDataState = {
@@ -192,6 +193,8 @@ class BookingFlowData extends Component<
 			hasCalendarData,
 			location,
 			userGeoLocation,
+			citiesMap,
+			router,
 		} = this.props;
 		if (!(window as any).google?.payments) {
 			embedScript({
@@ -228,6 +231,12 @@ class BookingFlowData extends Component<
 					this.hydrateBookingStore();
 				},
 			);
+		}
+
+		const isCheckoutPage = router.asPath.includes('checkout');
+
+		if (product && pricing && citiesMap && !isCheckoutPage) {
+			this.sendAnalyticsEvents(null);
 		}
 
 		const isPrivateAirportTransferFlow =
@@ -380,7 +389,7 @@ class BookingFlowData extends Component<
 			selectedTourId: prevTourId,
 			selectionMap: prevSelectionMap,
 			groupSize: prevGroupSize,
-		} = prevBooking;
+		} = prevBooking ?? {};
 		const { variants } = product;
 		const variant = variants.filter(
 			(variant: any) => String(variant.id) === String(variantId),
