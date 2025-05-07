@@ -3592,7 +3592,7 @@ export const DE = {
 
 	REVIEW_CARDS: {
 		LOVED_BY: 'Beliebt bei',
-		GUESTS_WORLDWIDE: 'mensen wereldwijd',
+		GUESTS_WORLDWIDE: 'Gästen auf der ganzen Welt',
 		READ_MORE: 'Alle Bewertungen anzeigen',
 		HEAR_FROM_OUR_GUESTS: 'Was sie zu sagen hatten',
 		GUEST_SNAPSHOTS: 'Fotos, die sie geteilt haben',
