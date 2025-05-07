@@ -2,24 +2,17 @@ import { Icon, Text } from '@headout/eevee';
 import CreditCardSvg from '@headout/onix/web/ui/stroke/CreditCard';
 import { css } from '@headout/pixie/css';
 
-import Conditional from 'Components/common/conditional';
 import { LabelWithTooltip } from 'Components/labelWithTooltip';
 
 import { strings } from 'Constants/strings';
 
-export const CvvTooltip = ({
-	isAmexSupported = true,
-}: {
-	isAmexSupported?: boolean;
-}) => {
+export const CvvTooltip = () => {
 	return (
 		<LabelWithTooltip
 			label={<CvvLabel />}
 			position='top'
 			tooltipHeader={<TooltipHeading />}
-			tooltipContent={
-				<TooltipContent isAmexSupported={isAmexSupported} />
-			}
+			tooltipContent={<TooltipContent />}
 		/>
 	);
 };
@@ -49,7 +42,11 @@ const styles = {
 	cardInfoRow: css({
 		display: 'flex',
 		gap: 'space.8',
-		alignItems: 'center',
+	}),
+
+	cardInfoIcon: css({
+		alignSelf: 'flex-start !important',
+		marginTop: 'space.2',
 	}),
 
 	topRow: css({
@@ -65,25 +62,18 @@ const styles = {
 	}),
 };
 
-const TooltipContent = ({
-	isAmexSupported = false,
-}: {
-	isAmexSupported?: boolean;
-}) => (
+const TooltipContent = () => (
 	<div className={styles.tooltipContainer}>
 		<div className={`${styles.cardInfoRow} ${styles.topRow}`}>
-			<Icon svg={CreditCardSvg} height={24} width={24} />
+			<Icon
+				svg={CreditCardSvg}
+				height={24}
+				width={24}
+				className={styles.cardInfoIcon}
+			/>
 			<Text className={styles.cardInfoText}>
-				{strings.SAVED_CARDS.CVV_TOOLTIP.CONTENT_LINE_1}
+				{strings.SAVED_CARDS.CVV_TOOLTIP.CONTENT}
 			</Text>
 		</div>
-		<Conditional if={isAmexSupported}>
-			<div className={`${styles.cardInfoRow} ${styles.bottomRow}`}>
-				<Icon svg={CreditCardSvg} height={24} width={24} />
-				<Text className={styles.cardInfoText}>
-					{strings.SAVED_CARDS.CVV_TOOLTIP.CONTENT_LINE_2}
-				</Text>
-			</div>
-		</Conditional>
 	</div>
 );

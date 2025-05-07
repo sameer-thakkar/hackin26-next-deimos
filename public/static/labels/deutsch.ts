@@ -3616,8 +3616,8 @@ export const DE = {
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Sicherheitscode der Karte',
-			CONTENT_LINE_1: 'Die meisten Karten: 3 Ziffern auf der Rückseite',
-			CONTENT_LINE_2: 'American Express: 4 Ziffern auf der Vorderseite',
+			CONTENT:
+				'3 Ziffern auf der Rückseite der meisten Karten (Amex: 4 Ziffern auf der Vorderseite)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Gespeicherte Karte entfernt',
@@ -3633,5 +3633,13 @@ export const DE = {
 			SUBTITLE:
 				'Beim Bezahlen können Sie Ihre Kartendaten für zukünftige Zahlungen sicher speichern.',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Melden Sie sich an, um Karten zu speichern',
+			SUBTITLE:
+				'Sichere und schnellere Zahlung mit gespeicherten Kartendaten.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Ihre Anmeldung war erfolgreich!',
+	SIGN_IN_FAILED: 'Anmeldung fehlgeschlagen. Versuchen Sie es erneut.',
 };

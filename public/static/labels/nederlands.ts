@@ -3065,10 +3065,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Beveiligingscode van kaart',
-			CONTENT_LINE_1:
-				'Meeste kaarten: de 3 cijfers op de achterkant van je kaart',
-			CONTENT_LINE_2:
-				'American Express: de 4 cijfers op de voorkant van je kaart',
+			CONTENT:
+				'3 cijfers op de achterkant van de meeste kaarten (Amex: 4 cijfers op de voorkant)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Bewaarde kaart verwijderd',
@@ -3085,5 +3083,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			SUBTITLE:
 				'Je kunt je kaartgegevens tijdens het afrekenen veilig opslaan voor toekomstige betalingen',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Log in om kaartgegevens op te slaan',
+			SUBTITLE: 'Voor veilig en sneller afrekenen.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Je bent aangemeld!',
+	SIGN_IN_FAILED: 'Aanmelden mislukt. Probeer het opnieuw!',
 };

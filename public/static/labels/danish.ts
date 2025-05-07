@@ -2052,8 +2052,8 @@ export const DA = {
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Kortets sikkerhedskode',
-			CONTENT_LINE_1: 'De fleste kort: de 3 tal på bagsiden af kortet',
-			CONTENT_LINE_2: 'American Express: de 4 tal på forsiden af kortet',
+			CONTENT:
+				'3-cifret kode på bagsiden af de fleste kort (kun Amex: 4 cifre på forsiden)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Gemt kort fjernet',
@@ -2070,6 +2070,13 @@ export const DA = {
 			SUBTITLE:
 				'Under betalingen kan du gemme dine kortoplysninger til fremtidige betalinger, sikkert og nemt',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Log på for at gemme kortoplysningerne',
+			SUBTITLE: 'Få en hurtigere og mere sikker betalingsoplevelse.',
+		},
 	},
 	UNKNOWN_ERROR: 'En ukendt fejl opstod',
+
+	SUCCESSFULLY_SIGNED_IN: 'Du er logget ind!',
+	SIGN_IN_FAILED: 'Log ind mislykkedes. Prøv igen.',
 };

@@ -2067,10 +2067,8 @@ export const RO = {
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Cod de securitate al cardului',
-			CONTENT_LINE_1:
-				'Pentru majoritatea cardurilor: cele 3 cifre de pe spatele cardului',
-			CONTENT_LINE_2:
-				'American Express: cele 4 cifre de pe fața cardului',
+			CONTENT:
+				'Cod de 3 cifre de pe spatele majorității cardurilor (doar Amex: 4 cifre pe fața cardului)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Card salvat eliminat',
@@ -2087,5 +2085,12 @@ export const RO = {
 			SUBTITLE:
 				'Puteți salva în siguranță detaliile cardului în timpul plății pentru achiziții viitoare.',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Conectați-vă pentru a salva detaliile',
+			SUBTITLE: 'Pentru o experiență de plată mai sigură și mai rapidă.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'V-ați conectat cu succes!',
+	SIGN_IN_FAILED: 'Conectarea a eșuat. Încercați din nou.',
 };

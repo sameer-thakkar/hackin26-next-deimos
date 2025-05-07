@@ -3721,9 +3721,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Code de sécurité de la carte',
-			CONTENT_LINE_1:
-				'Pour la plupart des cartes : les 3 chiffres au verso.',
-			CONTENT_LINE_2: 'American Express : les 4 chiffres au recto.',
+			CONTENT:
+				'Code à 3 chiffres au verso en général (Sauf Amex : 4 chiffres au recto)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Carte sauvegardée retirée',
@@ -3740,5 +3739,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			SUBTITLE:
 				'Vous pouvez enregistrer en toute sécurité les détails de votre carte au moment du paiement.',
 		},
+		LOGIN_MODAL: {
+			TITLE: "S'identifier pour sauvegarder la carte",
+			SUBTITLE: 'Pour un paiement sécurisé et plus rapide.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Vous vous êtes connecté·e avec succès !',
+	SIGN_IN_FAILED: 'La connexion a échoué. Veuillez réessayer.',
 };

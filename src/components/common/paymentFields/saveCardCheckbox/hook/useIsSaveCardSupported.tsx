@@ -65,23 +65,3 @@ export const useIsSaveCardSupportedForBrand = (brand: string = ''): boolean => {
 		return supportedNetworks.includes(brand.toLowerCase());
 	}, [brand, supportedPaymentMethods])();
 };
-
-/**
- * Hook that checks if a specific card brand is in the supported networks list
- * @param brand - The card brand to check (e.g., 'visa', 'mastercard')
- * @returns Boolean indicating if the brand is in the supported networks
- */
-export const useIsCardBrandInSupportedNetworks = (
-	brand: string = '',
-): boolean => {
-	const cardPaymentMethod = useCardPaymentMethod();
-
-	return useCallback(() => {
-		if (!cardPaymentMethod?.metadata?.saveCardSupportedNetworks || !brand)
-			return false;
-
-		const supportedNetworks =
-			cardPaymentMethod.metadata.saveCardSupportedNetworks;
-		return supportedNetworks.includes(brand.toLowerCase());
-	}, [brand, cardPaymentMethod])();
-};

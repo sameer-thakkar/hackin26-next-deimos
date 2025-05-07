@@ -60,6 +60,7 @@ import creditCVV from 'Static/svg/desktop/credit-cvv.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { CvvTooltip } from '../paymentMethods/cvvTooltip';
 import type { TGetBookingRequestReturn } from '../productMainCheckout';
 
 import { ChallengeModal } from './challengeModal';
@@ -638,7 +639,7 @@ const AdyenPaymentFields = ({
 							<FieldWrapper>
 								<FormElement
 									size='full'
-									title={strings.PMP_CARD_CVV.title}
+									title={<CvvTooltip />}
 									error={
 										adyenFieldErrors[ADYEN.FIELD_TYPE.CVV]
 									}

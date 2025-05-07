@@ -6,7 +6,6 @@ import FormElement from '@headout/aer/src/molecules/FormElement';
 import { css } from '@headout/pixie/css';
 
 import { FloatingPaymentField } from 'Components/common/paymentFields/floatingPaymentField';
-import { useIsCardBrandInSupportedNetworks } from 'Components/common/paymentFields/saveCardCheckbox/hook/useIsSaveCardSupported';
 
 import {
 	getRequiredCvvLength,
@@ -59,8 +58,6 @@ export const CvvInputBox = ({
 }: CvvInputBoxProps) => {
 	const [localError, setLocalError] = useState<string | null>(null);
 	const [isActive, setIsActive] = useState(false);
-	const isAmexSupported =
-		useIsCardBrandInSupportedNetworks('AMERICAN_EXPRESS');
 
 	const handleBlur = () => {
 		setIsActive(false);
@@ -109,11 +106,7 @@ export const CvvInputBox = ({
 		>
 			<FormElement
 				size='full'
-				title={
-					showTitle ? (
-						<CvvTooltip isAmexSupported={isAmexSupported} />
-					) : null
-				}
+				title={showTitle ? <CvvTooltip /> : null}
 				error={displayError}
 				forElement='cvv-input'
 				className={desktopStyles.cvvInputWrapper}

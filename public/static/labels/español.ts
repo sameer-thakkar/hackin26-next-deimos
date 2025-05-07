@@ -3667,10 +3667,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Código de seguridad',
-			CONTENT_LINE_1:
-				'Mayoría de tarjetas: los 3 dígitos en el reverso de tu tarjeta',
-			CONTENT_LINE_2:
-				'American Express: los 4 dígitos de la parte frontal de tu tarjeta',
+			CONTENT:
+				'Código de 3 dígitos en el reverso de la tarjeta (Amex: 4 dígitos en el frente)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Tarjeta eliminada',
@@ -3687,5 +3685,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			SUBTITLE:
 				'Puedes guardar de forma segura los datos de tu tarjeta durante el proceso de pago.',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Inicia sesión para guardar tu tarjeta',
+			SUBTITLE: 'Te permite pagar de forma segura y más rápida.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Has iniciado sesión correctamente.',
+	SIGN_IN_FAILED: 'Error al iniciar sesión. Inténtalo de nuevo.',
 };

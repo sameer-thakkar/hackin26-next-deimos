@@ -2046,10 +2046,8 @@ export const TR = {
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Kart güvenlik kodu',
-			CONTENT_LINE_1:
-				'Çoğu kartta: Kartınızın arkasındaki 3 haneli numara',
-			CONTENT_LINE_2:
-				'American Express: Kartınızın önündeki 4 haneli numara',
+			CONTENT:
+				'Çoğu kartın arkasındaki 3 haneli numara (Yalnızca Amex için: öndeki 4 haneli numara)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Kayıtlı kart kaldırıldı',
@@ -2066,5 +2064,12 @@ export const TR = {
 			SUBTITLE:
 				'Ödeme sırasında kart bilgilerinizi sonraki ödemelerde kullanmak üzere güvenle kaydedebilirsiniz',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Kart kaydetmek için giriş yapın',
+			SUBTITLE: 'Güvenli ve daha hızlı ödeme deneyimi.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Başarıyla giriş yaptınız!',
+	SIGN_IN_FAILED: 'Giriş yapılamadı. Lütfen tekrar deneyin.',
 };

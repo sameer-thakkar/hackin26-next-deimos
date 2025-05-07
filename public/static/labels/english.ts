@@ -3217,9 +3217,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Card security code',
-			CONTENT_LINE_1: 'Most cards: the 3 digits on the back of your card',
-			CONTENT_LINE_2:
-				'American Express: the 4 digits on the front of your card',
+			CONTENT:
+				'3-digit code on back of most cards (Amex only: 4 digits on front)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Saved card removed',

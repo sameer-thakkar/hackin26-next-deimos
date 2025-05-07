@@ -2041,10 +2041,8 @@ export const SV = {
 		},
 		CVV_TOOLTIP: {
 			HEADER: 'Kortets säkerhetskod',
-			CONTENT_LINE_1:
-				'De flesta kort: De tre siffrorna på baksidan av kortet',
-			CONTENT_LINE_2:
-				'American Express: De fyra siffrorna på framsidan av kortet',
+			CONTENT:
+				'Den tresiffriga koden på baksidan av de flesta kort. (Endast Amex: Fyra siffror på framsidan)',
 		},
 		DELETE_SAVED_CARD: {
 			SUCCESS_TOAST_MESSAGE: 'Sparat kort borttaget',
@@ -2061,5 +2059,12 @@ export const SV = {
 			SUBTITLE:
 				'Vid betalningen kan du spara dina kortuppgifter säkert för framtida betalningar',
 		},
+		LOGIN_MODAL: {
+			TITLE: 'Logga in och spara kortuppgifterna',
+			SUBTITLE: 'För en snabbare och säker betalningsupplevelse.',
+		},
 	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Du är inloggad!',
+	SIGN_IN_FAILED: 'Inloggningen misslyckades. Försök igen.',
 };

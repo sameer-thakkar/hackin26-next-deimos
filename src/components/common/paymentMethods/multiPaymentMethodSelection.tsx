@@ -693,6 +693,7 @@ const MultiPaymentMethodSelection = ({
 					userInputCvv={userInputCvv ?? ''}
 					onEnterCvv={onEnterCvv}
 				/>
+
 				<div className={otherPaymentMethodStyles.container}>
 					<Conditional if={isReserveNowPayLaterSelected}>
 						<Text
