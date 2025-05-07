@@ -103,6 +103,7 @@ import SingleDateBlock from '../common/singleDate';
 
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
 import BottomBar, { StyledBottomBar } from './bottomBar';
+import SelectionSwipesheets from './SelectionSwipesheets';
 
 const PromoBanner = dynamic(
 	() =>
@@ -271,6 +272,9 @@ type SelectScreenProps = {
 	setBookingTour: (...args: any[]) => any;
 	setBookingVariant: (...args: any[]) => any;
 	productFeatureFlags?: Record<string, boolean>;
+	showBrandLoader?: boolean;
+	showCartPage?: boolean;
+	showLiveInventoryPopup?: boolean;
 };
 
 type SelectScreenState = any;
@@ -518,6 +522,47 @@ class SelectScreen extends React.Component<
 			setBookingTour({ id, tourId, defaultSelection: true });
 		}
 	};
+	onOpenTicketSwipeSheet = () => {
+		const {
+			id,
+			selectedDate,
+			selectedTime,
+			selectedTourId,
+			selectedVariantId,
+			isOpenDated,
+			showBrandLoader,
+			router,
+			params: { lang, couponCode },
+		} = this.props;
+		const stage = isOpenDated
+			? BOOKING_FLOW_STAGE.CHECKOUT
+			: BOOKING_FLOW_STAGE.SELECT;
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		this.setState({ showTicketSwipeSheet: true });
+		router.push(nextRoute, nextUrl, {
+			shallow: showBrandLoader,
+		});
+	};
 
 	getMoreDatesHTML = () => {
 		const svg = <CalendarIconSvg />;
@@ -543,6 +588,7 @@ class SelectScreen extends React.Component<
 			booking: { filterValue },
 			priorityFilterType,
 			showFilters,
+			showBrandLoader,
 		} = this.props;
 		const { showTicketSwipeSheet } = this.state;
 		const { inventoryMapByTourDate } = pricing;
@@ -573,10 +619,12 @@ class SelectScreen extends React.Component<
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
+						hidePageLoader={showBrandLoader}
 						shouldAutoScroll={
 							isSingleTime &&
 							!showTicketSwipeSheet &&
-							subStage === ''
+							(subStage === '' ||
+								subStage === BOOKING_FLOW_SUBSTAGE.VARIANT)
 						}
 					/>
 				</SingleTourTimeList>
@@ -627,12 +675,13 @@ class SelectScreen extends React.Component<
 			subStage,
 			params: { lang, couponCode },
 			isOpenDated,
-			router,
 			pricing,
 			booking,
 			product,
 			priorityFilterType,
 			showFilters,
+			showBrandLoader,
+			showLiveInventoryPopup,
 		} = this.props;
 		const { inventoryMapByTourDate } = pricing;
 		const { filterValue } = booking;
@@ -640,7 +689,9 @@ class SelectScreen extends React.Component<
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
 		const nextStage =
-			subStage === '' && showTimeStep && !isOpenDated
+			(subStage === '' || subStage === BOOKING_FLOW_SUBSTAGE.VARIANT) &&
+			showTimeStep &&
+			!isOpenDated
 				? BOOKING_FLOW_SUBSTAGE.TIME
 				: BOOKING_FLOW_SUBSTAGE.PAX;
 
@@ -688,6 +739,8 @@ class SelectScreen extends React.Component<
 			couponCode,
 		});
 
+		if (showLiveInventoryPopup) return null;
+
 		if (isGuidedTour && !filterValue && subStage === '') return;
 
 		if (isGuidedTour && this.state.showTicketSwipeSheet)
@@ -702,6 +755,7 @@ class SelectScreen extends React.Component<
 					tourId={selectedTourId}
 					showDateOnly
 					deactivateNextButton={!selectedTourId}
+					shallowRoute={showBrandLoader}
 					defaultName={
 						selectedTourId && !selectedTourLanguage
 							? selectedTour.variantName ?? selectedTour.name
@@ -734,7 +788,13 @@ class SelectScreen extends React.Component<
 								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 								[ANALYTICS_PROPERTIES.LABEL]: 'Select ticket',
 							});
-							this.setState({ showTicketSwipeSheet: true });
+							if (showBrandLoader) {
+								this.onOpenTicketSwipeSheet();
+							} else {
+								this.setState({
+									showTicketSwipeSheet: true,
+								});
+							}
 						}}
 						text={strings.NEXT}
 					/>
@@ -753,7 +813,7 @@ class SelectScreen extends React.Component<
 								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 								[ANALYTICS_PROPERTIES.LABEL]: 'Select time',
 							});
-							router.push(nextRoute, nextUrl);
+							this.onOpenTicketSwipeSheet();
 						}}
 						text={capitalizeOnlyFirstLetter(
 							strings.SELECT_TIME.toLowerCase(),
@@ -778,6 +838,7 @@ class SelectScreen extends React.Component<
 				isRevampExp={isRevampExp}
 				tabState={tabState}
 				tourId={selectedTourId}
+				shallowRoute={showBrandLoader}
 			/>
 		);
 	};
@@ -795,6 +856,7 @@ class SelectScreen extends React.Component<
 			product,
 			priorityFilterType,
 			selectedTourId,
+			showBrandLoader,
 		} = this.props as any;
 		const { showTicketSwipeSheet } = this.state;
 
@@ -827,7 +889,10 @@ class SelectScreen extends React.Component<
 				<FilterList
 					id={id}
 					onClosestAvailableClick={this.onClickClosestAvailableDate}
-					clearBookingObjectOnLangChange={subStage === ''}
+					clearBookingObjectOnLangChange={
+						subStage === '' ||
+						subStage === BOOKING_FLOW_SUBSTAGE.VARIANT
+					}
 					selectByDefault={
 						(Boolean(filterValue) || numberOfFilters === 1) &&
 						!showTicketSwipeSheet
@@ -858,9 +923,13 @@ class SelectScreen extends React.Component<
 							langVariantList?.length > 1 &&
 							isGuidedTourFlow(product)
 						) {
-							this.setState({
-								showTicketSwipeSheet: true,
-							});
+							if (showBrandLoader) {
+								this.onOpenTicketSwipeSheet();
+							} else {
+								this.setState({
+									showTicketSwipeSheet: true,
+								});
+							}
 						}
 					}}
 				/>
@@ -907,6 +976,8 @@ class SelectScreen extends React.Component<
 
 	onCloseTicketSwipesheet = () => {
 		const { id } = this.props;
+		const { showTicketSwipeSheet } = this.state;
+		if (!showTicketSwipeSheet) return;
 		this.setState({ showTicketSwipeSheet: false });
 		this.props.onTimeListClose?.(id);
 		this.setState({
@@ -961,6 +1032,8 @@ class SelectScreen extends React.Component<
 			priorityFilterType,
 			booking: { filterValue },
 			hsid,
+			showBrandLoader,
+			showCartPage,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -1158,6 +1231,9 @@ class SelectScreen extends React.Component<
 										'RNPL Variant Descriptor',
 									)
 								}
+								shallowRouteToNextStepOnVariantClick={
+									showBrandLoader
+								}
 							/>
 						</Conditional>
 						<Conditional if={showTimeSelection}>
@@ -1173,8 +1249,8 @@ class SelectScreen extends React.Component<
 					</Section>
 				</Conditional>
 
-				{children}
-				<Conditional if={showTicketSwipeSheet}>
+				{!showBrandLoader && children}
+				<Conditional if={showTicketSwipeSheet && !showBrandLoader}>
 					<SlideUpPopup
 						visible={showTicketSwipeSheet}
 						heading={strings.VP_TITLE_SELECT_PREFERENCE}
@@ -1186,6 +1262,14 @@ class SelectScreen extends React.Component<
 						/>
 					</SlideUpPopup>
 				</Conditional>
+
+				<Conditional if={showBrandLoader}>
+					<SelectionSwipesheets
+						onSwipesheetsClose={this.onCloseTicketSwipesheet}
+						showCartPage={showCartPage}
+					/>
+				</Conditional>
+
 				<LivePriceBanner />
 				<KnowMoreSwipesheet
 					isOpen={isKnowMoreModalVisible}
@@ -1203,8 +1287,7 @@ class SelectScreen extends React.Component<
 
 				<Conditional
 					if={
-						(subStage === '' ||
-							subStage === BOOKING_FLOW_SUBSTAGE.TIME) &&
+						subStage !== BOOKING_FLOW_SUBSTAGE.PAX &&
 						(selectedTourId ||
 							(filterValue &&
 								showFilters &&
@@ -1265,16 +1348,16 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 const mapDispatchToProps = (dispatch: any) => ({
 	onTimeListClose(id: any) {
-		dispatch(
-			setBookingTourId({ id, tourId: null, defaultSelection: true }),
-		);
-		dispatch(
-			setBookingVariantId({
-				id,
-				variantId: null,
-				defaultSelection: true,
-			}),
-		);
+		// dispatch(
+		// 	setBookingTourId({ id, tourId: null, defaultSelection: true }),
+		// );
+		// dispatch(
+		// 	setBookingVariantId({
+		// 		id,
+		// 		variantId: null,
+		// 		defaultSelection: true,
+		// 	}),
+		// );
 		dispatch(setBookingTime({ id, time: null, defaultSelection: true }));
 	},
 	setBookingVariant({ id, variantId, defaultSelection }: any) {
@@ -1327,7 +1410,10 @@ const SelectPageWithLiveInventory = (props: SelectScreenProps) => {
 
 	return (
 		<>
-			<SelectScreen {...props} />
+			<SelectScreen
+				{...props}
+				showLiveInventoryPopup={showLiveInventoryPopup}
+			/>
 			<Conditional if={showLiveInventoryPopup}>
 				<LiveInventoryModal
 					isMobile

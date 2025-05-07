@@ -422,7 +422,8 @@ export const getCurrentBookingStage = (location: any) => {
 		doesStageHaveASecureLink(pathArray[pathArray.length - 1]) ||
 		pathArray.includes(BOOKING_FLOW_SUBSTAGE.PAX) ||
 		pathArray.includes(BOOKING_FLOW_SUBSTAGE.TIME) ||
-		pathArray.includes(BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS)
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.RESERVATION_DETAILS) ||
+		pathArray.includes(BOOKING_FLOW_SUBSTAGE.VARIANT)
 			? pathArray[pathArray.length - 3]
 			: pathArray[pathArray.length - 2];
 

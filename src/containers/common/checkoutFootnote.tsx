@@ -42,8 +42,6 @@ type CheckoutFootnoteProps = {
 	onCheckboxToggle?: (...args: any[]) => any;
 	productTags?: any[];
 	bookButtonText?: string;
-	isBookingCard?: any;
-	isDesktop?: boolean;
 };
 
 const CheckoutFootnote = ({
@@ -51,8 +49,6 @@ const CheckoutFootnote = ({
 	checkboxState,
 	onCheckboxToggle,
 	productTags,
-	isBookingCard = false,
-	isDesktop,
 }: CheckoutFootnoteProps) => {
 	const domainConfig = useSelector(getDomainConfig);
 	const userCountryCode = useSelector(getUserGeoLocation)?.userCountryCode;
@@ -74,12 +70,7 @@ const CheckoutFootnote = ({
 
 	return (
 		<div className={checkoutFootnoteContainerStyles}>
-			<Conditional
-				if={
-					!(isBookingCard && isDesktop) &&
-					showUserSubscriptionCheckbox
-				}
-			>
+			<Conditional if={showUserSubscriptionCheckbox}>
 				<Checkbox
 					customLabel={
 						<p className={checkboxTextContentStyles}>

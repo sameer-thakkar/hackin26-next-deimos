@@ -61,6 +61,7 @@ const TimeListWrapper = styled.div<{
 	$usingScarcityBoosters?: boolean;
 	$isLastItem?: boolean;
 	$showNewTimeSlot?: boolean;
+	$preventMarginTop?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -459,7 +460,8 @@ const TimeListWrapper = styled.div<{
 			&.single-time-slot-mode {
 				padding: 1rem;
 				padding-bottom: 0.5rem;
-				margin-top: 1rem !important;
+				margin-top: ${({ $preventMarginTop = false }) =>
+					$preventMarginTop ? '0' : '1rem !important'};
 
 
 				.time-availability {
@@ -677,6 +679,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	tourId?: any;
 	isLastItem?: boolean;
 	showNewTimeSlot?: boolean;
+	preventMarginTop?: boolean;
 };
 
 const TimeListItem = memo(
@@ -701,6 +704,7 @@ const TimeListItem = memo(
 		tourId,
 		isLastItem = false,
 		showNewTimeSlot = false,
+		preventMarginTop = false,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
 
@@ -953,6 +957,7 @@ const TimeListItem = memo(
 				$isLastItem={isLastItem}
 				onClick={onDropDownItemSelect ? handleClick : undefined}
 				$showNewTimeSlot={showNewTimeSlot}
+				$preventMarginTop={preventMarginTop}
 			>
 				<div className='time-availability'>
 					<Conditional if={singleTimeSlotMode}>

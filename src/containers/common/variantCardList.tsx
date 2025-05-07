@@ -83,7 +83,7 @@ const VariantCardList = ({
 	filterValue,
 	filterType,
 	openRnplKnowMoreModal,
-	isNewSelectPage = false,
+	shallowRouteToNextStepOnVariantClick = false,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
@@ -206,7 +206,9 @@ const VariantCardList = ({
 				variantId,
 				couponCode,
 				...(isSingleTimeSlot && { time: selectedTimeFromCard }),
-				shallow: isNewSelectPage ? true : !subStage && shallow,
+				shallow: shallowRouteToNextStepOnVariantClick
+					? true
+					: !subStage && shallow,
 			});
 		}
 	};

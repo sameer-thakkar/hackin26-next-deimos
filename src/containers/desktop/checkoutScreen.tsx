@@ -1376,7 +1376,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				productTags={productTags}
 				checkboxState={!this.state.userSubscribed}
 				bookButtonText={getBookButtonText()}
-				isDesktop
 			/>
 		);
 	};

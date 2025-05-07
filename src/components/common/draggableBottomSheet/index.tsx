@@ -1,4 +1,5 @@
 import React, { memo, useCallback, useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 
@@ -20,15 +21,23 @@ const BottomSheet = ({
 	const [overlayOpacity, setOverlayOpacity] = useState(0);
 	const [dragEnabled, setDragEnabled] = useState(false);
 	const lastTouchY = useRef(0);
+	const [mounted, setMounted] = useState(false);
 
 	useBodyScrollLock(true);
 
 	useEffect(() => {
-		setTimeout(() => {
-			setOverlayOpacity(1);
-			setTranslateY(0);
-		}, 0);
+		setMounted(true);
+		return () => setMounted(false);
 	}, []);
+
+	useEffect(() => {
+		if (mounted) {
+			setTimeout(() => {
+				setOverlayOpacity(1);
+				setTranslateY(0);
+			}, 0);
+		}
+	}, [mounted]);
 
 	useEffect(() => {
 		if (enableDrag) {
@@ -51,9 +60,9 @@ const BottomSheet = ({
 
 	const handleDragStart = useCallback(
 		(e: any) => {
-			if (!dragEnabled) return; // Prevent dragging if not enabled
+			if (!dragEnabled) return;
 			setIsDragging(true);
-			lastTouchY.current = e.clientY || e.touches[0].clientY;
+			lastTouchY.current = e.clientY || e.touches?.[0]?.clientY || 0;
 		},
 		[dragEnabled],
 	);
@@ -61,7 +70,7 @@ const BottomSheet = ({
 	const handleDragMove = useCallback(
 		(e: any) => {
 			if (!isDragging) return;
-			const currentY = e.clientY || e.touches[0].clientY;
+			const currentY = e.clientY || e.touches?.[0]?.clientY || 0;
 			setTranslateY(prevY =>
 				Math.max(0, prevY + (currentY - lastTouchY.current)),
 			);
@@ -89,7 +98,7 @@ const BottomSheet = ({
 		onMouseLeave: handleDragEnd,
 	};
 
-	return (
+	const bottomSheetContent = (
 		<Overlay $overlayOpacity={overlayOpacity} $isDragging={isDragging}>
 			<div
 				role='button'
@@ -121,6 +130,10 @@ const BottomSheet = ({
 			</Sheet>
 		</Overlay>
 	);
+
+	if (!mounted) return null;
+
+	return createPortal(bottomSheetContent, document.body);
 };
 
 export const DraggableBottomSheet = memo(BottomSheet);

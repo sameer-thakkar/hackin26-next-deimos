@@ -58,7 +58,7 @@ import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const BOTTOM_BAR_Z_INDEX = 1000;
+const BOTTOM_BAR_Z_INDEX = 1000002;
 
 const layout = css({
 	display: 'flex',
@@ -238,6 +238,7 @@ const BottomBarElements = ({
 	onProceedToCheckout,
 	showHoHoExperimentV2,
 	shouldRenderRnplBanner = false,
+	shallowRoute = false,
 }: any) => {
 	const {
 		isLiveInventoryCheckInProgress,
@@ -357,7 +358,7 @@ const BottomBarElements = ({
 				});
 
 				return Router.push(selectStageRoute, selectStageUrl, {
-					shallow: isNewSelectPage,
+					shallow: isNewSelectPage || shallowRoute,
 				});
 			}
 		}
@@ -392,7 +393,9 @@ const BottomBarElements = ({
 		if (error) {
 			notify.show(error, 'error', 3000);
 		} else if (nextUrl) {
-			Router.push(nextRoute, nextUrl, { shallow: isNewSelectPage });
+			Router.push(nextRoute, nextUrl, {
+				shallow: isNewSelectPage || shallowRoute,
+			});
 		} else {
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message

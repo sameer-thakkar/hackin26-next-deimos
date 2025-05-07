@@ -585,6 +585,7 @@ const BookingFlowRouteScreen = ({
 						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
+						showBrandLoader={showBrandLoader}
 					/>
 				);
 		}
@@ -626,6 +627,19 @@ const BookingFlowRouteScreen = ({
 				/>
 			);
 
+		if (showBrandLoader)
+			return (
+				<SelectScreenMobile
+					isOpenDated={isOpenDated}
+					subStage={subStageAsPerUrl}
+					showRevampExperiment={showRevampExperiment}
+					showFilters={showFilters}
+					priorityFilterType={priorityFilterType}
+					showBrandLoader
+					showCartPage={showCartPage}
+				/>
+			);
+
 		return (
 			<SelectScreenMobile
 				isOpenDated={isOpenDated}
@@ -655,6 +669,7 @@ const BookingFlowRouteScreen = ({
 			return <ExternalSeatmap isMobile={!isDesktop} />;
 
 		case BOOKING_FLOW_STAGE.SELECT:
+		case `${BOOKING_FLOW_STAGE.SELECT}${BOOKING_FLOW_SUBSTAGE.VARIANT}`:
 			if (isDesktop) return getDesktopSelectStage();
 			return getMobileSelectStage();
 
@@ -687,6 +702,17 @@ const BookingFlowRouteScreen = ({
 				);
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
+
+			if (showBrandLoader)
+				return (
+					<SelectScreenMobile
+						showRevampExperiment={showRevampExperiment}
+						subStage={subStageAsPerUrl}
+						showFilters={showFilters}
+						priorityFilterType={priorityFilterType}
+						showBrandLoader
+					/>
+				);
 
 			return (
 				<SelectScreenMobile

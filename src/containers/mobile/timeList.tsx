@@ -36,8 +36,10 @@ const TimeListWrapper = styled.div`
 
 const TimeListContainer = styled.div<{
 	$showTimeSwipesheetLevelBooster?: boolean;
+	$preventPaddingBottom?: boolean;
 }>`
-	padding-bottom: 3.875rem;
+	padding-bottom: ${({ $preventPaddingBottom = false }) =>
+		$preventPaddingBottom ? '0' : '3.875rem'};
 
 	${({ $showTimeSwipesheetLevelBooster }) =>
 		$showTimeSwipesheetLevelBooster &&
@@ -56,6 +58,9 @@ type VerticalTimeListProps = {
 	shouldAutoScroll?: boolean;
 	tourId?: any;
 	showNewTimeSlot?: boolean;
+	hidePageLoader?: boolean;
+	preventMarginTop?: boolean;
+	preventPaddingBottom?: boolean;
 };
 
 const TimeList: React.FC<VerticalTimeListProps> = ({
@@ -67,6 +72,9 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	isSeatmapFlow,
 	showTimeSwipesheetLevelBooster,
 	showNewTimeSlot,
+	hidePageLoader,
+	preventMarginTop,
+	preventPaddingBottom,
 }) => {
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -293,12 +301,13 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 					tour={tour}
 					showNewTimeSlot={showNewTimeSlot}
 					isExperimentalCard={isExperimentalFlow}
+					preventMarginTop={preventMarginTop}
 				/>
 			);
 		});
 	};
 
-	if (!selectedTourId) {
+	if (!selectedTourId && !hidePageLoader) {
 		return <BrandLoader isLoading />;
 	}
 
@@ -307,6 +316,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			ref={containerRef}
 			className='time-list'
 			$showTimeSwipesheetLevelBooster={showTimeSwipesheetLevelBooster}
+			$preventPaddingBottom={preventPaddingBottom}
 		>
 			<TimeListWrapper>{getTimeSlotHTML()}</TimeListWrapper>
 		</TimeListContainer>

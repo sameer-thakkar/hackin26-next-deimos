@@ -205,6 +205,7 @@ const SelectPaxScreenWrapper = styled.div<{
 	$hasBooster?: any;
 	$showPaxSelectionLevelBooster?: boolean;
 	$usingScarcityBoosters?: boolean;
+	$showInSwipesheet?: boolean;
 }>`
 	${StyledBanner} {
 		margin: 0;
@@ -242,12 +243,14 @@ const SelectPaxScreenWrapper = styled.div<{
 		}
 	}
 
-	${({ $showPaxSelectionLevelBooster, $usingScarcityBoosters }) =>
+	${({
+		$showPaxSelectionLevelBooster,
+		$usingScarcityBoosters,
+		$showInSwipesheet,
+	}) =>
 		$showPaxSelectionLevelBooster &&
 		$usingScarcityBoosters &&
-		`
-			padding-top: 2.625rem;
-	`}
+		`padding-top: ${$showInSwipesheet ? '2.625rem' : '1.125rem'};`}
 `;
 
 type selectPaxScreenProps = {
@@ -275,7 +278,7 @@ type selectPaxScreenProps = {
 	onFetchCheckoutMetadata: (...args: any[]) => any;
 	showInFullPage?: boolean;
 	disableBottomBar?: boolean;
-	isRouteToRecommendationsPage: boolean;
+	isRouteToRecommendationsPage?: boolean;
 	sandboxId: string;
 	selectedSharedAirportTransferTier: string;
 	currencyCode?: string;
@@ -283,6 +286,8 @@ type selectPaxScreenProps = {
 	checkoutMetadata?: any;
 	shouldShowRemainingAvailabilityText?: boolean;
 	productFeatureFlags?: Record<string, boolean>;
+	showInSwipesheet?: boolean;
+	shallowRoute?: boolean;
 };
 
 class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
@@ -437,6 +442,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			location,
 			isCombo,
 			shouldShowRemainingAvailabilityText = true,
+			showInSwipesheet,
 		} = this.props;
 
 		const { instantCheckout, selectedDate, selectedTime } = booking;
@@ -522,6 +528,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						(showPaxSelectionLevelBooster ||
 							showPaxSelectionLevelTicketsRemainingBooster)
 					}
+					$showInSwipesheet={showInSwipesheet}
 				>
 					<Conditional if={instantCheckout}>
 						<>
@@ -607,6 +614,39 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		);
 	};
 
+	renderScarcityContent = ({
+		usingScarcityBoosters,
+		showPaxSelectionLevelTicketsRemainingBooster,
+		showPaxSelectionLevelBooster,
+		remaining,
+	}: {
+		usingScarcityBoosters: boolean;
+		showPaxSelectionLevelTicketsRemainingBooster: boolean;
+		showPaxSelectionLevelBooster: boolean;
+		remaining: number;
+	}) => {
+		return (
+			<Conditional if={usingScarcityBoosters}>
+				<RenderOneOf
+					positionalConditions={[
+						showPaxSelectionLevelTicketsRemainingBooster,
+						showPaxSelectionLevelBooster,
+					]}
+					noDefault
+				>
+					<SwipesheetLevelBooster
+						boosterType='xTicketsLeft'
+						ticketCount={remaining}
+					/>
+					<SwipesheetLevelBooster
+						boosterType='likelyToSellOut'
+						ticketCount={undefined}
+					/>
+				</RenderOneOf>
+			</Conditional>
+		);
+	};
+
 	render() {
 		const {
 			id,
@@ -626,6 +666,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			isRouteToRecommendationsPage,
 			currencyCode,
 			productFeatureFlags,
+			showInSwipesheet = true,
+			shallowRoute = false,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
@@ -756,9 +798,14 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 					$isExperimentalCard={booking?.isExperimentalFlow}
 					$hasPaxSelectionInfo={hasPaxSelectionInfo}
 				>
-					{this.props.showInFullPage ? (
-						this.renderContents()
-					) : (
+					<RenderOneOf
+						positionalConditions={[
+							Boolean(this.props.showInFullPage),
+							Boolean(showInSwipesheet),
+							!showInSwipesheet,
+						]}
+					>
+						{this.renderContents()}
 						<SlideUpPopup
 							visible={true}
 							heading={strings.CP_SELECT_NUMBER_OF_TIX}
@@ -778,28 +825,24 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 									: undefined
 							}
 						>
-							<Conditional if={usingScarcityBoosters}>
-								<RenderOneOf
-									positionalConditions={[
-										showPaxSelectionLevelTicketsRemainingBooster,
-										showPaxSelectionLevelBooster,
-									]}
-									noDefault
-								>
-									<SwipesheetLevelBooster
-										boosterType='xTicketsLeft'
-										ticketCount={remaining}
-									/>
-									<SwipesheetLevelBooster
-										boosterType='likelyToSellOut'
-										ticketCount={undefined}
-									/>
-								</RenderOneOf>
-							</Conditional>
-
+							{this.renderScarcityContent({
+								usingScarcityBoosters,
+								showPaxSelectionLevelTicketsRemainingBooster,
+								showPaxSelectionLevelBooster,
+								remaining,
+							})}
 							{this.renderContents()}
 						</SlideUpPopup>
-					)}
+						<>
+							{this.renderScarcityContent({
+								usingScarcityBoosters,
+								showPaxSelectionLevelTicketsRemainingBooster,
+								showPaxSelectionLevelBooster,
+								remaining,
+							})}
+							{this.renderContents()}
+						</>
+					</RenderOneOf>
 					<Conditional if={!disableBottomBar}>
 						<BottomBar
 							id={id}
@@ -820,6 +863,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							isPaxStage
 							onTrackNextClicked={trackCartPageExperiment}
 							shouldRenderRnplBanner
+							shallowRoute={shallowRoute}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>

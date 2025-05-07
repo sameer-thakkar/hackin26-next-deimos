@@ -129,6 +129,7 @@ export const BOOKING_FLOW_TOP_LEVEL_ROUTES = ['book', ...POST_CHECKOUT_STAGES];
 export const BOOKING_FLOW_SUBSTAGE = {
 	TIME: 'time',
 	PAX: 'pax',
+	VARIANT: 'variant',
 	RESERVATION_DETAILS: 'reservation-details',
 };
 
