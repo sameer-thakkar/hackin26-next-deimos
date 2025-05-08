@@ -43,6 +43,7 @@ const PersonaImage = ({
 						height={height}
 						width={width}
 						alt={alt}
+						density={2.1}
 					/>
 				</>
 			)}

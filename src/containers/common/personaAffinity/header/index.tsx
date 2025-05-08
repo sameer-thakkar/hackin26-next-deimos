@@ -202,6 +202,7 @@ const Header = ({ currentPersonaId }: TProps) => {
 									height={24}
 									width={24}
 									className='country-flag'
+									density={2.1}
 								/>
 								<LSpan>
 									{currentCityName}, {country.displayName}
