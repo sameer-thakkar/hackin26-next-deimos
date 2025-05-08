@@ -1298,7 +1298,7 @@ class ProductPageElements extends ProductPageBase {
 		).length;
 		const showOpSchedule =
 			poiInfo?.length &&
-			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
+			poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
 		const cashbackAmount = getCashbackAmount(product, lang);
 		const shouldShowRatings =
 			!!ratingsCount && !!averageRating && showRatings;

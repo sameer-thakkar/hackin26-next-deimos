@@ -929,7 +929,7 @@ class ProductPageElements extends ProductPageBase {
 		).length;
 		const showOpSchedule =
 			poiInfo?.length &&
-			poiInfo.some((poiData: any) => poiData.operatingSchedules.length);
+			poiInfo.some((poiData: any) => poiData.operatingSchedules?.length);
 
 		const {
 			isButtonLoading,
