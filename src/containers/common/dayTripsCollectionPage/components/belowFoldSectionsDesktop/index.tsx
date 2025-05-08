@@ -48,7 +48,7 @@ const PlanYourVisitSection = dynamic(
 );
 
 const DownloadAppSection = dynamic(
-	() => import('Components/desktop/downloadAppSection'),
+	() => import('Components/common/downloadAppSection'),
 );
 const TopAttractionSection = dynamic(
 	() => import('Components/desktop/topAttractionSection'),
@@ -311,7 +311,7 @@ const BelowFoldSectionsDesktop = (props: TDayTripsCollectionPageProps) => {
 				</LazyComponent>
 			</Conditional>
 			<LazyComponent>
-				<DownloadAppSection isMid={true} />
+				<DownloadAppSection />
 			</LazyComponent>
 		</>
 	);

@@ -9,9 +9,9 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { mapStateToProps } from 'Containers/common/cityCollectionsPage';
 
 import BreadCrumb from 'Components/common/breadCrumb';
+import DownloadAppSection from 'Components/common/downloadAppSection';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import CollectionCard from 'Components/desktop/collectionCard';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
 
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from 'Utils/cityUtils';
 import { createSanitisedIdentifer } from 'Utils/gen';
@@ -122,7 +122,7 @@ const CityCollectionsPage = (props: Props) => {
 			<BreadCrumbContainer>
 				<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 			</BreadCrumbContainer>
-			<DownloadAppSection isMid languageCode={languageCode} />
+			<DownloadAppSection />
 		</CityCollectionWrapper>
 	);
 };

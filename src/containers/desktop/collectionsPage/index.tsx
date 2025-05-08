@@ -126,7 +126,7 @@ const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/desktop/downloadAppSection'),
+	() => import('Components/common/downloadAppSection'),
 );
 const NearByCitiesCarousel = dynamic(
 	() => import('Components/desktop/nearByCitiesCarousel'),
@@ -869,7 +869,7 @@ const CollectionsPage = ({
 				</Conditional>
 			</CollectionWrapper>
 			<LazyComponent>
-				<DownloadAppSection isMid={true} languageCode={lang} />
+				<DownloadAppSection />
 			</LazyComponent>
 		</>
 	);

@@ -30,6 +30,7 @@ const Image: React.FC<React.PropsWithChildren<CustomImageProps>> = ({
 	enhance,
 	cropFaces = true,
 	useEmptyPlaceholder = false,
+	placeholder,
 	...otherProps
 }) => {
 	const sanitizedUrl = sanitiseImageUrl({
@@ -106,7 +107,7 @@ const Image: React.FC<React.PropsWithChildren<CustomImageProps>> = ({
 			loader={imgixLoader}
 			src={finalUrl}
 			alt={altText || ''}
-			placeholder={getImagePlaceholderType()}
+			placeholder={placeholder ?? getImagePlaceholderType()}
 			blurDataURL={blurDataURL}
 			css={{
 				filter: 'unset !important',

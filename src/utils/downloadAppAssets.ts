@@ -8,7 +8,6 @@ interface DownloadAppAssets {
 	APP_STORE_IMAGE_URL: string;
 	PLAY_STORE_LINK: string;
 	APP_STORE_LINK: string;
-	IPHONE_MOCKUP_IMAGE_URL: string;
 }
 
 export const getDownloadAppAssets = (

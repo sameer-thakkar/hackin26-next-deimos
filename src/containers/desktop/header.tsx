@@ -15,9 +15,9 @@ import Logo from 'Containers/common/logo';
 import HeaderLoginBox from 'Containers/desktop/headerLoginBox';
 
 import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/common/downloadAppSection';
 import LinkCTA from 'Components/common/linkCTA';
 import Loader from 'Components/common/loader';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import HelpButton from 'Components/desktop/HelpButton';
 import HoverLink from 'Components/desktop/hoverLink';
 import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/languageCurrencyPicker';
@@ -482,16 +482,18 @@ export const DropdownContainer = styled.div`
 		display: flex;
 		flex: 1;
 		top: 7.5rem;
-		height: 0;
+		max-height: 0;
 		border: 0;
 		padding: 0;
-		transition: height 200ms ease-in-out !important;
+		transition: max-height 200ms ease-in-out !important;
 		box-shadow: none;
 		visibility: hidden;
 	}
 
 	&.show-app-section {
-		height: 24.125rem;
+		max-height: 21.125rem;
+		padding-top: 0.75rem;
+		padding-bottom: 0.75rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 		visibility: visible;
 		overflow: hidden;
@@ -1190,9 +1192,7 @@ class HeaderElements extends React.Component<
 													: ''
 											}`}
 										>
-											<DownloadAppSection
-												languageCode={languageCode}
-											/>
+											<DownloadAppSection />
 										</DropdownContainer>
 									</AppDownloadSection>
 								</Conditional>

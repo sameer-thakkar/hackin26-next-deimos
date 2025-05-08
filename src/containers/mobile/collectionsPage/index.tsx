@@ -134,8 +134,8 @@ const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
 const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
 );
-const DownloadSection = dynamic(() =>
-	import('Components/mobile/downloadSection').then(e => e.DownloadSection),
+const DownloadSection = dynamic(
+	() => import('Components/common/downloadAppSection'),
 );
 const TopAttractionSection = dynamic(
 	() => import('Components/mobile/topAttractionSection'),

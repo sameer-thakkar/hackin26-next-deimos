@@ -46,15 +46,10 @@ const LongFormContent = dynamic(
 			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
 		),
 );
-const MobDownloadSection = dynamic(() =>
-	import(
-		/* webpackChunkName: "MobDownloadSection" */ 'Components/mobile/downloadSection'
-	).then(e => e.DownloadSection),
-);
-const DeskDownloadSection = dynamic(
+const AppDownloadSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "DeskDownloadSection" */ 'Components/desktop/downloadAppSection'
+			/* webpackChunkName: "AppDownloadSection" */ 'Components/common/downloadAppSection'
 		),
 );
 const MobWhyHeadoutStrip = dynamic(
@@ -155,18 +150,11 @@ const CityCategoryAdditionalContentSections = ({
 					</div>
 				</LazyComponent>
 			</RenderOneOf>
-			<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-				<LazyComponent>
-					<div className='download-app-section-wrapper'>
-						<DeskDownloadSection isMid={isDesktop} />
-					</div>
-				</LazyComponent>
-				<LazyComponent>
-					<div className='download-app-section-wrapper'>
-						<MobDownloadSection />
-					</div>
-				</LazyComponent>
-			</RenderOneOf>
+			<LazyComponent>
+				<div className='download-app-section-wrapper'>
+					<AppDownloadSection />
+				</div>
+			</LazyComponent>
 			<Conditional if={!isDesktop}>
 				<LazyComponent>
 					<MobWhyHeadoutStrip />

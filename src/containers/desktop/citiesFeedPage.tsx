@@ -91,7 +91,7 @@ const MustDoThingsSection = dynamic(
 	() => import('Containers/common/mustDoThingsSection'),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/desktop/downloadAppSection'),
+	() => import('Components/common/downloadAppSection'),
 );
 const ExpandedCategoryView = dynamic(
 	() => import('Components/desktop/expandedCategoryView'),
@@ -477,7 +477,7 @@ const CitiesPageElements = ({
 					</LazyComponent>
 				</BreadCrumbContainer>
 				<LazyComponent>
-					<DownloadAppSection isMid={true} />
+					<DownloadAppSection />
 				</LazyComponent>
 			</div>
 			<Conditional if={isEligibleForDropsBanner}>

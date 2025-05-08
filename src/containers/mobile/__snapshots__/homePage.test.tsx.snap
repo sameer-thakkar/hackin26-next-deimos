@@ -599,73 +599,6 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   letter-spacing: 0.8px;
 }
 
-.c90 {
-  color: #444444;
-  margin: 0 1.5rem 3rem;
-  background-color: #F8F6FF;
-  border-radius: 0.75rem;
-  padding: 2rem 1rem 0;
-  min-height: 27.25rem;
-  overflow: hidden;
-}
-
-.c90 .download-app-title {
-  margin-bottom: 0.5rem;
-}
-
-.c90 .download-app-title h2 {
-  font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 21px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 28px;
-  -webkit-letter-spacing: 0.8px;
-  -moz-letter-spacing: 0.8px;
-  -ms-letter-spacing: 0.8px;
-  letter-spacing: 0.8px;
-}
-
-.c90 .download-app-subtitle {
-  margin-bottom: 1.5rem;
-}
-
-.c90 .download-app-subtitle span {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 12px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 20px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-}
-
-.c90 .download-links {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-}
-
-.c90 .download-links img {
-  height: 2.5rem;
-}
-
-.c90 .download-links .playstore-link {
-  margin-left: 1rem;
-}
-
-.c90 .download-section-iphone-wrapper {
-  margin-top: 1.25rem;
-}
-
-.c90 .on-visible picture > img {
-  background: none;
-}
-
 .c38 {
   display: inline-block;
   font-size: 10px;
@@ -1344,20 +1277,20 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   flex-direction: column;
 }
 
-.c92 {
+.c91 {
   margin: 3rem 1.5rem;
   margin-top: 3rem;
 }
 
-.c92.is-collections-page {
+.c91.is-collections-page {
   margin: 0 1rem 3rem 1rem;
 }
 
-.payment-section-wrapper + .c91 {
+.payment-section-wrapper + .c90 {
   margin: 0 1.5rem 3rem;
 }
 
-.c92 .title {
+.c91 .title {
   font-family: halyard-display,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 18px;
   font-weight: 500;
@@ -1371,7 +1304,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c92 .content {
+.c91 .content {
   display: -webkit-box;
   display: -webkit-flex;
   display: -ms-flexbox;
@@ -1386,12 +1319,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   justify-content: space-between;
 }
 
-.c92 .why-headout-block {
+.c91 .why-headout-block {
   width: calc(50vw - 2rem);
   margin-bottom: 1.75rem;
 }
 
-.c92 .why-headout-block .block-title {
+.c91 .why-headout-block .block-title {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 14px;
   font-weight: 500;
@@ -1407,7 +1340,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   color: #444444;
 }
 
-.c92 .why-headout-block .block-description {
+.c91 .why-headout-block .block-description {
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
   font-weight: 300;
@@ -1423,12 +1356,12 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
   line-height: 1.25rem;
 }
 
-.c92 .why-headout-block .block-svg {
+.c91 .why-headout-block .block-svg {
   margin-bottom: 0.75rem;
   height: 3.75rem;
 }
 
-.c92 .trustpilot-container {
+.c91 .trustpilot-container {
   width: calc(50vw - 2rem);
   display: -webkit-box;
   display: -webkit-flex;
@@ -23639,87 +23572,24 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="c90 download-section-container"
+      class="m_0_token(spacing.space.24)_token(spacing.space.48) d_grid rounded_18px overflow_hidden"
+      data-qa-marker="download-app-section"
     >
-      <div>
-        <div
-          class="download-app-title"
-        >
-          <h2
-            class="notranslate "
-            data-qa-marker="qaid-heading-2"
-          >
-            Get the Headout app, save up to 80%
-          </h2>
-        </div>
-        <div
-          class="download-app-subtitle"
-        >
-          <span
-            class="notranslate "
-          >
-            Enjoy exclusive deals, offline access to your tickets & live booking updates.
-          </span>
-        </div>
-        <div
-          class="download-links"
-        >
-          <a
-            href="https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="Download iPhone app"
-              css="[object Object]"
-              data-nimg="1"
-              decoding="async"
-              height="40"
-              loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/app-store/en.png?w=252&h=84&crop=faces&auto=compress%2Cformat&fit=min"
-              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-              width="120"
-            />
-          </a>
-          <a
-            class="playstore-link"
-            href="https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="Download Android app"
-              css="[object Object]"
-              data-nimg="1"
-              decoding="async"
-              height="40"
-              loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png?w=285.6&h=84&crop=faces&auto=compress%2Cformat&fit=min"
-              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-              width="136"
-            />
-          </a>
-        </div>
-        <div
-          class="download-section-iphone-wrapper"
-        >
-          <img
-            alt="iphone"
-            class="image"
-            css="[object Object]"
-            data-nimg="1"
-            decoding="async"
-            height="244"
-            loading="lazy"
-            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=600.6&h=512.4&crop=faces&auto=compress%2Cformat&fit=min"
-            style="color: transparent; width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-            width="286"
-          />
-        </div>
-      </div>
+      <img
+        alt="Download app section background"
+        class="grid-area_1_/_1 h_auto obj-fit_cover w_100% [@media_(min-width:_768px)_and_(max-width:_1024px)]:w_60%"
+        css="[object Object]"
+        data-nimg="1"
+        decoding="async"
+        height="327"
+        loading="lazy"
+        src="https://cdn-imgix.headout.com/assets/images/banner/app_download_bg_mobile.png?w=490.5&h=490.5&crop=faces&auto=enhance&fit=min"
+        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzI3IiBoZWlnaHQ9IjMyNyIgdmlld0JveD0iMCAwIDMyNyAzMjciIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CiAgICAgICAgPHJlY3Qgd2lkdGg9IjMyNyIgaGVpZ2h0PSIzMjciIHJ4PSIxNiIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgIDxwYXRoIGQ9Ik0zMDMgMTJDMzA5LjYyNyAxMiAzMTUgMTcuMzcyNiAzMTUgMjRWMzAzQzMxNSAzMDkuNjI3IDMwOS42MjcgMzE1IDMwMyAzMTVIMjRDMTcuMzcyNiAzMTUgMTIgMzA5LjYyNyAxMiAzMDNWMjRDMTIgMTcuMzcyNiAxNy4zNzI2IDEyIDI0IDEySDMwM1pNMTY2LjY3NSAxNzkuMzY0QzE2NC4yNTggMTc4Ljc5NiAxNjEuNzQyIDE3OC43OTggMTU5LjMyNiAxNzkuMzdMNDIuMzEyNSAyMDcuMDg0QzM1LjA5NjEgMjA4Ljc5MyAzMCAyMTUuMjM3IDMwIDIyMi42NTNWMjgxQzMwIDI4OS44MzcgMzcuMTYzNCAyOTcgNDYgMjk3SDI4MUMyODkuODM3IDI5NyAyOTcgMjg5LjgzNyAyOTcgMjgxVjIyMi42NzVDMjk3IDIxNS4yNDkgMjkxLjg5IDIwOC43OTkgMjg0LjY2MSAyMDcuMUwxNjYuNjc1IDE3OS4zNjRaIiBmaWxsPSIjRjBGMEYwIi8+CiAgICAgICAgPHJlY3QgeD0iMjgiIHk9IjI2LjE2MDIiIHdpZHRoPSIyNzEiIGhlaWdodD0iNDgiIHJ4PSI1IiBmaWxsPSIjRjhGOEY4Ii8+CiAgICAgICAgPHJlY3QgeD0iMjgiIHk9Ijc4LjE2MDIiIHdpZHRoPSIxOTUiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjRjhGOEY4Ii8+CiAgICAgICAgPHJlY3QgeD0iMjgiIHk9Ijk4LjE2MDIiIHdpZHRoPSIxNzEiIGhlaWdodD0iMTYiIHJ4PSI1IiBmaWxsPSIjRjhGOEY4Ii8+CiAgICAgICAgPHJlY3QgeD0iMjgiIHk9IjEzMC4xNiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMy44NzU2IiByeD0iNSIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgIDxyZWN0IHg9IjE0MS41NTEiIHk9IjEzMC4xNiIgd2lkdGg9IjEwMCIgaGVpZ2h0PSIzMy44NzU2IiByeD0iNSIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgIDxyZWN0IHg9IjAiIHk9Ii0xMDAiIHdpZHRoPSI1MCIgaGVpZ2h0PSI2MDAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMiPgogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieCIgZnJvbT0iLTQwMCIgdG89IjE0MDAiIGR1cj0iM3MiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiAvPgogICAgICAgIDwvcmVjdD4KICAgIDwvc3ZnPg==);"
+        width="327"
+      />
     </div>
     <div
-      class="c91 c92"
+      class="c90 c91"
     >
       <h2
         class="title"

@@ -22261,83 +22261,21 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       class="c97"
     />
     <div
-      class="d_flex justify_space-between items_center min-w_70rem max-w_75rem m_0_auto overflow_hidden h_21.625rem bg_core.purps.10 rounded_0.75rem"
+      class="m_0_auto d_grid rounded_18px overflow_hidden min-w_70rem max-w_75rem"
       data-qa-marker="download-app-section"
     >
-      <div
-        class="d_flex flex_column justify_center mt_0 p_4rem_4.875rem_5.25rem"
-      >
-        <h2
-          class="notranslate text_semantic.text.grey.2 cursor_default mt_0.9375rem textStyle_Semantics/Display/Small"
-          data-qa-marker="qaid-heading-2"
-        >
-          Get the Headout app, save up to 80%
-        </h2>
-        <span
-          class="notranslate mt_1rem text_semantic.text.grey.2 w_27rem cursor_default textStyle_Semantics/Para/Large"
-        >
-          Enjoy exclusive deals, offline access to your tickets & live booking updates.
-        </span>
-        <div
-          class="d_flex mt_3rem [&_a_img]:h_2.5rem"
-        >
-          <a
-            data-qa-marker="download-app-ios"
-            href="https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="Download iPhone app"
-              css="[object Object]"
-              data-nimg="1"
-              decoding="async"
-              height="40"
-              loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/app-store/en.png?w=180&h=60&crop=faces&auto=compress%2Cformat&fit=min"
-              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-              width="120"
-            />
-          </a>
-          <a
-            class="ml_1rem"
-            data-qa-marker="download-app-android"
-            href="https://play.google.com/store/apps/details?id=com.tourlandish.chronos&hl=en"
-            rel="noopener noreferrer"
-            target="_blank"
-          >
-            <img
-              alt="Download Android app"
-              css="[object Object]"
-              data-nimg="1"
-              decoding="async"
-              height="40"
-              loading="lazy"
-              src="https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png?w=204&h=60&crop=faces&auto=compress%2Cformat&fit=min"
-              style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-              width="136"
-            />
-          </a>
-        </div>
-      </div>
-      <div
-        class="[&_img]:obj-fit_cover [&_img]:bg_core.purps.10"
-      >
-        <div>
-          <img
-            alt="iphone"
-            class="image"
-            css="[object Object]"
-            data-nimg="1"
-            decoding="async"
-            height="400"
-            loading="lazy"
-            src="https://cdn-imgix.headout.com/assets/images/app/English.png?w=960&h=600&crop=faces&auto=compress%2Cformat&fit=min"
-            style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat;"
-            width="640"
-          />
-        </div>
-      </div>
+      <img
+        alt="Download app section background"
+        class="grid-area_1_/_1 h_auto obj-fit_contain w_100%"
+        css="[object Object]"
+        data-nimg="1"
+        decoding="async"
+        height="314"
+        loading="lazy"
+        src="https://cdn-imgix.headout.com/assets/images/banner/app_download_bg_desktop.png?w=1800&h=471&crop=faces&auto=enhance&fit=min"
+        style="color: transparent; max-width: 100%; height: auto; background-size: cover; background-position: 50% 50%; background-repeat: no-repeat; background-image: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTIwMCIgaGVpZ2h0PSIzMTQiIHZpZXdCb3g9IjAgMCAxMjAwIDMxNCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KICAgICAgICA8ZyBjbGlwLXBhdGg9InVybCgjY2xpcDBfNTMwMl8xMzI2NzUpIj4KICAgICAgICAgICAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzE0IiByeD0iMTgiIGZpbGw9IiNGOEY4RjgiLz4KICAgICAgICAgICAgPHBhdGggb3BhY2l0eT0iMC42IiBkYXRhLWZpZ21hLWJnLWJsdXItcmFkaXVzPSI1MCIgZmlsbC1ydWxlPSJldmVub2RkIiBjbGlwLXJ1bGU9ImV2ZW5vZGQiIGQ9Ik01NiAzNkM0Ny4xNjM0IDM2IDQwIDQxLjk3NzggNDAgNDkuMzUxN1YyNjQuNjQ4QzQwIDI3Mi4wMjIgNDcuMTYzNSAyNzggNTYgMjc4SDExNDVDMTE1My44NCAyNzggMTE2MSAyNzIuMDIyIDExNjEgMjY0LjY0OFY0OS4zNTE3QzExNjEgNDEuOTc3OCAxMTUzLjg0IDM2IDExNDUgMzZINTZaTTY0NSA2NC45NjI0QzYzMy4wMjMgNjQuOTYyNCA2MjIuNzMzIDcyLjA2MDggNjIwLjQ4MSA4MS44Nzc0TDU5NC45MTQgMTU0LjA5QzU5NC4zMiAxNTYuNjc4IDU5NC4zMiAxNTkuMzM2IDU5NC45MTQgMTYxLjkyNEw2MjAuNDgxIDIzNC4xMzdDNjIyLjczMyAyNDMuOTU0IDYzMy4wMjMgMjUxLjA1MiA2NDUgMjUxLjA1MkwxMDgxLjA4IDI1MS4wNTJDMTA5Mi44NCAyNTEuMDUyIDExMDMuMDEgMjQ0LjIwMSAxMTA1LjQ5IDIzNC42MDZMMTEzNi4xMyAxNjIuMzk0QzExMzYuODcgMTU5LjUwMyAxMTM2Ljg3IDE1Ni41MTIgMTEzNi4xMyAxNTMuNjIxTDExMDUuNDkgODEuNDA4M0MxMTAzLjAxIDcxLjgxMzQgMTA5Mi44NCA2NC45NjI0IDEwODEuMDggNjQuOTYyNEw2NDUgNjQuOTYyNFoiIGZpbGw9IndoaXRlIiBmaWxsLW9wYWNpdHk9IjAuMyIvPgogICAgICAgICAgICA8cGF0aCBmaWxsLXJ1bGU9ImV2ZW5vZGQiIGNsaXAtcnVsZT0iZXZlbm9kZCIgZD0iTTUyIDM2QzQzLjE2MzQgMzYgMzYgNDEuOTc3OCAzNiA0OS4zNTE3VjI2NC42NDhDMzYgMjcyLjAyMiA0My4xNjM1IDI3OCA1MiAyNzhIMTE0OEMxMTU2Ljg0IDI3OCAxMTY0IDI3Mi4wMjIgMTE2NCAyNjQuNjQ4VjQ5LjM1MTdDMTE2NCA0MS45Nzc4IDExNTYuODQgMzYgMTE0OCAzNkg1MlpNNjQ1IDY0Ljk2MjRDNjMzLjAyMyA2NC45NjI0IDYyMi43MzMgNzIuMDYwOCA2MjAuNDgxIDgxLjg3NzRMNTk0LjkxNCAxNTQuMDlDNTk0LjMyIDE1Ni42NzggNTk0LjMyIDE1OS4zMzYgNTk0LjkxNCAxNjEuOTI0TDYyMC40ODEgMjM0LjEzN0M2MjIuNzMzIDI0My45NTQgNjMzLjAyMyAyNTEuMDUyIDY0NSAyNTEuMDUyTDEwODQuMDggMjUxLjA1MkMxMDk1Ljg0IDI1MS4wNTIgMTEwNi4wMSAyNDQuMjAxIDExMDguNDkgMjM0LjYwNkwxMTM5LjEzIDE2Mi4zOTRDMTEzOS44NyAxNTkuNTAzIDExMzkuODcgMTU2LjUxMiAxMTM5LjEzIDE1My42MjFMMTEwOC40OSA4MS40MDgzQzExMDYuMDEgNzEuODEzNCAxMDk1Ljg0IDY0Ljk2MjQgMTA4NC4wOCA2NC45NjI0TDY0NSA2NC45NjI0WiIgZmlsbD0iI0YwRjBGMCIvPgogICAgICAgICAgICA8cmVjdCB4PSI3MiIgeT0iMTE0IiB3aWR0aD0iNDcwIiBoZWlnaHQ9IjM4IiByeD0iOCIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgICAgICA8cmVjdCB4PSI3MiIgeT0iMTU3IiB3aWR0aD0iMzM5IiBoZWlnaHQ9IjIwIiByeD0iOCIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgICAgICA8cmVjdCB4PSI3MiIgeT0iMTgxIiB3aWR0aD0iMjY4IiBoZWlnaHQ9IjIwIiByeD0iOCIgZmlsbD0iI0Y4RjhGOCIvPgogICAgICAgICAgICA8IS0tIFNsYW50ZWQgc2hpbW1lciBiYXIgLS0+CiAgICAgICAgICAgIDxyZWN0IHg9IjAiIHk9Ii0xMDAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI2MDAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjMiPgogICAgICAgICAgICAgICAgPGFuaW1hdGUgYXR0cmlidXRlTmFtZT0ieCIgZnJvbT0iLTQwMCIgdG89IjE0MDAiIGR1cj0iMnMiIHJlcGVhdENvdW50PSJpbmRlZmluaXRlIiAvPgogICAgICAgICAgICA8L3JlY3Q+CiAgICAgICAgPC9nPgogICAgICAgIDxkZWZzPgogICAgICAgICAgICA8Y2xpcFBhdGggaWQ9ImJnYmx1cl8xXzUzMDJfMTMyNjc1X2NsaXBfcGF0aCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTAgMTQpIj4KICAgICAgICAgICAgICAgIDxwYXRoIGZpbGwtcnVsZT0iZXZlbm9kZCIgY2xpcC1ydWxlPSJldmVub2RkIiBkPSJNNTYgMzZDNDcuMTYzNCAzNiA0MCA0MS45Nzc4IDQwIDQ5LjM1MTdWMjY0LjY0OEM0MCAyNzIuMDIyIDQ3LjE2MzUgMjc4IDU2IDI3OEgxMTQ1QzExNTMuODQgMjc4IDExNjEgMjcyLjAyMiAxMTYxIDI2NC42NDhWNDkuMzUxN0MxMTYxIDQxLjk3NzggMTE1My44NCAzNiAxMTQ1IDM2SDU2Wk02NDUgNjQuOTYyNEM2MzMuMDIzIDY0Ljk2MjQgNjIyLjczMyA3Mi4wNjA4IDYyMC40ODEgODEuODc3NEw1OTQuOTE0IDE1NC4wOUM1OTQuMzIgMTU2LjY3OCA1OTQuMzIgMTU5LjMzNiA1OTQuOTE0IDE2MS45MjRMNjIwLjQ4MSAyMzQuMTM3QzYyMi43MzMgMjQzLjk1NCA2MzMuMDIzIDI1MS4wNTIgNjQ1IDI1MS4wNTJMMTA4MS4wOCAyNTEuMDUyQzEwOTIuODQgMjUxLjA1MiAxMTAzLjAxIDI0NC4yMDEgMTEwNS40OSAyMzQuNjA2TDExMzYuMTMgMTYyLjM5NEMxMTM2Ljg3IDE1OS41MDMgMTEzNi44NyAxNTYuNTEyIDExMzYuMTMgMTUzLjYyMUwxMTA1LjQ5IDgxLjQwODNDMTEwMy4wMSA3MS44MTM0IDEwOTIuODQgNjQuOTYyNCAxMDgxLjA4IDY0Ljk2MjRMNjQ1IDY0Ljk2MjRaIi8+CiAgICAgICAgICAgIDwvY2xpcFBhdGg+CiAgICAgICAgICAgIDxjbGlwUGF0aCBpZD0iY2xpcDBfNTMwMl8xMzI2NzUiPgogICAgICAgICAgICAgICAgPHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iMzE0IiByeD0iMTgiIGZpbGw9IndoaXRlIi8+CiAgICAgICAgICAgIDwvY2xpcFBhdGg+CiAgICAgICAgPC9kZWZzPgogICAgPC9zdmc+);"
+        width="1200"
+      />
     </div>
   </div>
 </DocumentFragment>

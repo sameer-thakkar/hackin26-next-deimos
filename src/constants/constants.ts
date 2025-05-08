@@ -1192,8 +1192,6 @@ export const HEADOUT_FROM_HOME = {
 
 export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 	en: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/en.png',
 		APP_STORE_IMAGE_URL:
@@ -1204,8 +1202,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/en/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	es: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/Spanish.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/es.png',
 		APP_STORE_IMAGE_URL:
@@ -1216,8 +1212,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/es/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	fr: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/French.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/fr.png',
 		APP_STORE_IMAGE_URL:
@@ -1228,8 +1222,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/fr/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	it: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/Italian.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/it.png',
 		APP_STORE_IMAGE_URL:
@@ -1240,8 +1232,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/it/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	de: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/German.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/de.png',
 		APP_STORE_IMAGE_URL:
@@ -1252,8 +1242,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/de/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	pt: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/Portugal.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/pt.png',
 		APP_STORE_IMAGE_URL:
@@ -1264,8 +1252,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/pt/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	nl: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/Netherlands.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/nl.png',
 		APP_STORE_IMAGE_URL:
@@ -1276,9 +1262,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/nl/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	da: {
-		// Using English as fallback for Danish, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/da.png',
 		APP_STORE_IMAGE_URL:
@@ -1289,9 +1272,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/da/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	no: {
-		// Using English as fallback for Norwegian, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/no.png',
 		APP_STORE_IMAGE_URL:
@@ -1302,9 +1282,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/no/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	pl: {
-		// Using English as fallback for Polish, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/pl.png',
 		APP_STORE_IMAGE_URL:
@@ -1315,9 +1292,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/pl/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	ro: {
-		// Using English as fallback for Romanian, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/ro.png',
 		APP_STORE_IMAGE_URL:
@@ -1328,9 +1302,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/ro/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	ru: {
-		// Using English as fallback for Russian, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/ru.png',
 		APP_STORE_IMAGE_URL:
@@ -1341,9 +1312,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/ru/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	sv: {
-		// Using English as fallback for Swedish, since it's currently not available.
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/sv.png',
 		APP_STORE_IMAGE_URL:
@@ -1354,8 +1322,6 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 			'https://apps.apple.com/sv/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
 	tr: {
-		IPHONE_MOCKUP_IMAGE_URL:
-			'https://cdn-imgix.headout.com/assets/images/app/English.png',
 		PLAY_STORE_IMAGE_URL:
 			'https://cdn-imgix.headout.com/assets/images/badges/play-store/tr.png',
 		APP_STORE_IMAGE_URL:
@@ -1365,6 +1331,12 @@ export const DOWNLOAD_APP_SECTION_ASSETS_BY_LANG = {
 		APP_STORE_LINK:
 			'https://apps.apple.com/tr/app/headout-travel-experiences/id899327000?ls=1&mt=8',
 	},
+};
+
+export const DOWNLOAD_APP_SECTION_BACKGROUND_IMAGE = {
+	desktop:
+		'https://cdn-imgix.headout.com/assets/images/banner/app_download_bg_desktop.png',
+	mobile: 'https://cdn-imgix.headout.com/assets/images/banner/app_download_bg_mobile.png',
 };
 
 export const CONTACT_ICONS = {

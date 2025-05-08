@@ -26,6 +26,7 @@ import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/common/downloadAppSection';
 import Heading from 'Components/common/heading';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
@@ -41,7 +42,6 @@ import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import { StyledCollectionCardRating } from 'Components/mobile/collectionCard/styles';
-import { DownloadSection } from 'Components/mobile/downloadSection';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
@@ -761,7 +761,7 @@ const CitiesPageElements = ({
 					isMobile
 				/>
 			</BreadCrumbContainer>
-			<DownloadSection />
+			<DownloadAppSection />
 			<WhyHeadoutStrip />
 			<Conditional if={showDropsBanner}>
 				<DropsExitIntent cityCode={cityCode} paramLang={paramLang} />

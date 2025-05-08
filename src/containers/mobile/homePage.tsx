@@ -9,13 +9,13 @@ import { Box } from '@headout/eevee';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/common/downloadAppSection';
 import WhyHeadoutSection from 'Components/common/globalHeadoutPerksSection';
 import Heading from 'Components/common/heading';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import StaticBanner from 'Components/common/staticBanner';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import { DownloadSection } from 'Components/mobile/downloadSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import RevampedProductCardGrid from 'Components/mobile/revampedProductCardGrid';
 import TopAttractionSection from 'Components/mobile/topAttractionSection';
@@ -235,7 +235,7 @@ class HomePage extends React.Component<HomePageProps> {
 					/>
 				</Box>
 
-				<DownloadSection />
+				<DownloadAppSection />
 				<WhyHeadoutStrip />
 			</HomePageWrapper>
 		);

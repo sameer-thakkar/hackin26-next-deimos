@@ -18,10 +18,10 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
+import DownloadAppSection from 'Components/common/downloadAppSection';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import ProductPageContentSkeleton from 'Components/common/productPageContentSkeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
-import DownloadAppSection from 'Components/desktop/downloadAppSection';
 import ExperienceCategoryRating from 'Components/desktop/experienceCategoryRating';
 import NavigationButtons from 'Components/desktop/navigationButtons';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
@@ -1555,7 +1555,7 @@ class ProductPageElements extends ProductPageBase {
 						onClick={this.handleVariantBarClick}
 					/>
 				</Conditional>
-				<DownloadAppSection isMid={true} languageCode={languageCode} />
+				<DownloadAppSection />
 			</div>
 		);
 	}

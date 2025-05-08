@@ -82,7 +82,7 @@ const ThingsToDoSection = dynamic(
 	() => import('Components/common/thingsToDoSection'),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/desktop/downloadAppSection'),
+	() => import('Components/common/downloadAppSection'),
 );
 const NearByCitiesCarousel = dynamic(
 	() => import('Components/desktop/nearByCitiesCarousel'),
@@ -469,7 +469,7 @@ const GlobalCategoryPageElements = ({
 				{/* @ts-expect-error TS(2769): No overload matches this call. */}
 				<SpaceBlock space={3.8} />
 				<LazyComponent>
-					<DownloadAppSection isMid={true} />
+					<DownloadAppSection />
 				</LazyComponent>
 			</CategoryPageWrapper>
 		</>
