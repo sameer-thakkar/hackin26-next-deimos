@@ -37,11 +37,11 @@ const DownloadAppSection = () => {
 
 	const isMobile = !PlatformUtils.isDesktop();
 
+	const styles = downloadAppSectionStyles({ isMobile });
+
 	const dimensions = isMobile
 		? { width: 327, height: 327 }
 		: { width: 1200, height: 314 };
-
-	const styles = downloadAppSectionStyles({ isMobile });
 
 	return (
 		<div
