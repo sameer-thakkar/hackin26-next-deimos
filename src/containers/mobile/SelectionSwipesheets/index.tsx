@@ -121,26 +121,32 @@ const SelectionSwipesheets = ({
 	>(null);
 
 	useEffect(() => {
-		if (scrollContainerRef.current) {
-			const scrollContainer = scrollContainerRef.current;
+		let timeoutId: ReturnType<typeof setTimeout>;
+		timeoutId = setTimeout(() => {
+			if (scrollContainerRef.current) {
+				const scrollContainer = scrollContainerRef.current;
 
-			const handleScroll = () => {
-				if (scrollContainer.scrollTop > 100) {
-					toggleDrag(false);
-				} else {
-					toggleDrag(true);
-				}
-			};
+				const handleScroll = () => {
+					if (scrollContainer.scrollTop > 100) {
+						toggleDrag(false);
+					} else {
+						toggleDrag(true);
+					}
+				};
 
-			scrollContainer.addEventListener('scroll', handleScroll);
+				scrollContainer.addEventListener('scroll', handleScroll);
 
-			handleScroll();
+				handleScroll();
 
-			return () => {
-				scrollContainer.removeEventListener('scroll', handleScroll);
-			};
-		}
-	}, [scrollContainerRef]);
+				return () => {
+					scrollContainer.removeEventListener('scroll', handleScroll);
+				};
+			}
+		}, 350);
+		return () => {
+			clearTimeout(timeoutId);
+		};
+	}, [selectionStage]);
 
 	const decideStage = (path?: string) => {
 		switch (true) {
