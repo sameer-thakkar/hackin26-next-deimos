@@ -2019,6 +2019,23 @@ export const NO = {
 		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
 	UNKNOWN_ERROR: 'En ukjent feil oppsto',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'BESTILLINGS-ID {0}',
+		PAYMENT_FAILED: 'Betalingen mislyktes',
+		PAYMENT_FAILED_DESC:
+			'Betalingen mislyktes på grunn av et teknisk problem. Prøv igjen, eller velg en annen betalingsmåte for å fortsette.',
+		SECURED: 'Null stress, plassen din er reservert!',
+		SPOT_RESERVED: 'Null stress, plassen din er reservert i',
+		RETRY_PAYMENT_CTA: 'Forsøk å betale igjen',
+		CANCEL_BOOKING_CTA: 'Avbryt bestillingen',
+		KEEP_CTA: 'Behold bestillingen min',
+		BOOKING_DETAILS: 'Bestillingsinformasjon',
+		CANCEL_HEADING: 'Er du sikker på at du vil avbryte bestillingen?',
+		CANCEL_DESC:
+			'Dette frigjør plassen du har nå, og gjør den tilgjengelig for andre. Du må bestille plassen på nytt, og vi kan  ikke garantere fremtidig tilgjengelighet.',
+		RETRY_PAYEMENT_WITH: 'Forsøk å betale igjen med',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Lagrede kort',
 		CHECKBOX: {

@@ -1,3 +1,4 @@
+import Cookies from 'js-cookie';
 import find from 'lodash/find';
 import type {
 	customUserFieldModelType,
@@ -66,6 +67,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
+	COOKIE,
 	DAY_MONTH_DATE_YEAR_FORMAT,
 	DE_TIME_SUFFIX,
 	FIELD_ERROR,
@@ -74,6 +76,7 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_TYPE,
 	PAGE_TYPE,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	QUERY_PARAM,
@@ -121,7 +124,7 @@ export const getGuestList = ({ priceProfile, selectionMap, groupSize }: any) =>
 						{ length: selectionMap[paxType] },
 						(_x, i) =>
 							`${
-								strings.CP_PERSON_TYPES[paxType]?.singular ||
+								strings.CP_PERSON_TYPES?.[paxType]?.singular ||
 								capitalizeFirstLetter(paxType)
 							} ${i + 1}`,
 					),
@@ -1369,6 +1372,8 @@ export const getBookingData = ({
 	subscriptions,
 	product,
 	securityParam,
+	shouldAllowPaymentRetryRedirect,
+	paymentGatewayType,
 }: any) => {
 	const booking = bookings[product?.id];
 	const pricing = pricingMap[product?.id];
@@ -1390,7 +1395,30 @@ export const getBookingData = ({
 		paymentMethod === PAYMENT_METHOD.CARD
 			? THREE_DS_REDIRECT_TYPE.FAILURE
 			: paymentMethod;
-	const redirectUrl = new URL(window?.location.href);
+	const isRetryPaymentPage = window?.location.href.includes('/retry-payment');
+	const redirectUrlFromCookie = isRetryPaymentPage
+		? Cookies.get(COOKIE.RETRY_PAYMENT_FAILURE_URL)
+		: null;
+
+	let redirectDirectlyToPaymentRetry = false;
+
+	if (
+		shouldAllowPaymentRetryRedirect &&
+		paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT &&
+		(paymentMethod === PAYMENT_METHOD.IDEAL ||
+			paymentMethod === PAYMENT_METHOD.CARD)
+	) {
+		redirectDirectlyToPaymentRetry = true;
+
+		if (!isRetryPaymentPage) {
+			Cookies.set(
+				COOKIE.RETRY_PAYMENT_FAILURE_URL,
+				window?.location.href,
+			);
+		}
+	}
+
+	const redirectUrl = new URL(redirectUrlFromCookie ?? window?.location.href);
 	redirectUrl.searchParams.delete('bi');
 	if (redirectUrl.toString().length > 1024) {
 		sendCoralogixLog({
@@ -1413,7 +1441,9 @@ export const getBookingData = ({
 		usingHeadoutWalletPay: true,
 		couponCode,
 		externalPaymentSourceInfo,
-		threeDSFailureRedirectUrl: redirectUrl.toString(),
+		threeDSFailureRedirectUrl: redirectDirectlyToPaymentRetry
+			? `${window.location.origin}/retry-payment/{secureId}/?${QUERY_PARAM.REDIRECT}=${redirectType}`
+			: redirectUrl.toString(),
 		browserInfo: browserInfo ?? null,
 		...(billableCurrencyCode !== userBillableCurrencyCode &&
 			userBillableCurrencyCode &&

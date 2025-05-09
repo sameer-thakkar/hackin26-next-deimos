@@ -139,7 +139,7 @@ export const BookingItineraryCard = ({
 	isReserveNowPayLaterSelected,
 	isReserveNowPayLaterDisabled,
 }: BookingItineraryCardPropsType) => {
-	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString, booking } =
+	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString } =
 		useBookingCardCheckoutContext({ seatNumbers, id });
 	const { priceAsString } = useBreakupContext({ id });
 	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');

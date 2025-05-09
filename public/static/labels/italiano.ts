@@ -3645,6 +3645,23 @@ export const IT = {
 		VERIFIED_BOOKING: 'Prenotazione verificata',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'ID PRENOTAZIONE {0}',
+		PAYMENT_FAILED: 'Pagamento fallito',
+		PAYMENT_FAILED_DESC:
+			'Il pagamento non è riuscito a causa di un problema tecnico. Riprova o scegli un altro metodo.',
+		SECURED: 'Ma il tuo posto è prenotato!',
+		SPOT_RESERVED: 'Niente paura: hai un posto prenotato per',
+		RETRY_PAYMENT_CTA: 'Prova a pagare',
+		CANCEL_BOOKING_CTA: 'Annulla',
+		KEEP_CTA: 'Mantieni',
+		BOOKING_DETAILS: 'Dettagli prenotazione',
+		CANCEL_HEADING: 'Vuoi davvero annullare la prenotazione?',
+		CANCEL_DESC:
+			'I posti non saranno più riservati per te. Dovrai prenotarli di nuovo, ma non possiamo garantire che saranno disponibili.',
+		RETRY_PAYEMENT_WITH: 'Riprova il pagamento con',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Carte salvate',
 		CHECKBOX: {

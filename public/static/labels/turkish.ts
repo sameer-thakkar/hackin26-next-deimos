@@ -2029,6 +2029,24 @@ export const TR = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
 	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'REZERVASYON NO.: {0}',
+		PAYMENT_FAILED: 'Ödeme işlemi başarısız',
+		PAYMENT_FAILED_DESC:
+			'Teknik bir sorun nedeniyle ödeme işlemi başarısız oldu. Lütfen tekrar deneyin ya da devam etmek için farklı bir ödeme yöntemi seçin.',
+		SECURED: 'Endişelenmeyin, yeriniz rezerve edildi!',
+		SPOT_RESERVED: 'Endişelenmeyin, yeriniz için kalan rezerve süresi',
+		RETRY_PAYMENT_CTA: 'Ödemeyi tekrar dene',
+		CANCEL_BOOKING_CTA: 'Rezervasyonu iptal et',
+		KEEP_CTA: 'Rezervasyonumu iptal etme',
+		BOOKING_DETAILS: 'Rezervasyon detayları',
+		CANCEL_HEADING:
+			'Rezervasyonunuzu iptal etmek istediğinize emin misiniz?',
+		CANCEL_DESC:
+			'Bu işlem, mevcut rezervasyonunuzu iptal eder. Yeriniz diğer ziyaretçiler için açılacak ve yeniden rezervasyon yapmanız gerekecektir. Kontenjan garantisi yoktur.',
+		RETRY_PAYEMENT_WITH: 'Ödemeyi farklı bir yöntemle tamamlayın',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Kayıtlı Kartlar',
 		CHECKBOX: {

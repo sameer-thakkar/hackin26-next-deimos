@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
+import { useRouter } from 'next/router';
 import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -162,6 +163,8 @@ const MobileMultiPaymentMethodSelection = ({
 	showLabelForOtherPaymentMethod: boolean;
 	labelToShowForOtherPaymentMethod: string;
 }) => {
+	const { asPath } = useRouter();
+	const isRetryPaymentPage = asPath?.includes('/retry-payment/');
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const [cardKey, setCardKey] = useState<number>(Date.now());
@@ -207,6 +210,8 @@ const MobileMultiPaymentMethodSelection = ({
 				<h3 data-qa-marker='card-deatils-header'>
 					{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected
 						? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
+						: isRetryPaymentPage
+						? strings.RETRY_PAYMENT.RETRY_PAYEMENT_WITH
 						: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
 				</h3>
 				<Conditional if={isReserveNowPayLaterSelected}>

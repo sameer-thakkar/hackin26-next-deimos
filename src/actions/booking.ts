@@ -641,3 +641,16 @@ export const setBookingFlexiCancellationOptIn = ({
 	optIn,
 	type: ActionTypes.SET_BOOKING_FLEXI_CANCELLATION_OPT_IN,
 });
+
+export const setAllBookingUserFields = (
+	id: string,
+	bookingUserFields: any,
+	tourId?: string,
+) => {
+	return {
+		type: ActionTypes.SET_ALL_USER_FIELD_VALUES,
+		bookingUserFields,
+		id,
+		tourId,
+	};
+};

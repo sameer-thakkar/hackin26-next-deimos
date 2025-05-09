@@ -161,25 +161,28 @@ export const getBookingFlowRoute = ({
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
-	const isRouteDynamic = !isPostCheckoutStage && !isRecommendationsStage;
+	const isPaymentRetryStage = stage === BOOKING_FLOW_STAGE.RETRY_PAYMENT;
+	const isRouteDynamic =
+		!isPostCheckoutStage && !isRecommendationsStage && !isPaymentRetryStage;
 	const includeStageInRoute = isPostCheckoutStage || isRecommendationsStage;
 	const routeWithId = isRouteDynamic ? `/book/[id]` : '';
 	const flowStage = includeStageInRoute ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 
-	const selectionStateQuery = !isRecommendationsStage
-		? getSelectionStateQuery({
-				date,
-				time,
-				tourId,
-				variantId,
-				pax,
-				instantCheckout,
-				couponCode,
-				whitelistedQueryparams,
-				airportTransferQuoteId,
-		  })
-		: {};
+	const selectionStateQuery =
+		!isRecommendationsStage && !isPaymentRetryStage
+			? getSelectionStateQuery({
+					date,
+					time,
+					tourId,
+					variantId,
+					pax,
+					instantCheckout,
+					couponCode,
+					whitelistedQueryparams,
+					airportTransferQuoteId,
+			  })
+			: {};
 	const confirmationStageQuery = isConfirmationStage
 		? {
 				...(trackConversion && { trackConversion }),
@@ -230,27 +233,31 @@ export const getBookingFlowUrl = ({
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
+	const isPaymentRetryStage = stage === BOOKING_FLOW_STAGE.RETRY_PAYMENT;
 	const isRouteDynamic =
-		!POST_CHECKOUT_STAGES.includes(stage) && !isRecommendationsStage;
+		!POST_CHECKOUT_STAGES.includes(stage) &&
+		!isRecommendationsStage &&
+		!isPaymentRetryStage;
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = isRouteDynamic ? `/book/${id}` : '';
 	const flowSubStage = subStage ? `/${subStage}` : '';
 	const flowStage = stage ? `/${stage}${flowSubStage}` : '';
 	const keySuffix = key ? `/${key}` : '';
 
-	const selectionStateQuery = !isRecommendationsStage
-		? getSelectionStateQuery({
-				date,
-				time,
-				tourId,
-				variantId,
-				pax,
-				instantCheckout,
-				couponCode,
-				whitelistedQueryparams,
-				...(airportTransferQuoteId && { airportTransferQuoteId }),
-		  })
-		: {};
+	const selectionStateQuery =
+		!isRecommendationsStage && !isPaymentRetryStage
+			? getSelectionStateQuery({
+					date,
+					time,
+					tourId,
+					variantId,
+					pax,
+					instantCheckout,
+					couponCode,
+					whitelistedQueryparams,
+					...(airportTransferQuoteId && { airportTransferQuoteId }),
+			  })
+			: {};
 	const confirmationStageQuery = isConfirmationStage
 		? {
 				...(trackConversion && { trackConversion }),

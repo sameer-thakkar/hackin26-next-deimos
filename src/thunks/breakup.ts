@@ -74,7 +74,7 @@ export const fetchBreakup =
 		shouldShowErrorToast = true,
 		fetchBreakupForAllBookings = false,
 	}: {
-		id: number;
+		id: number | string;
 		booking: any;
 		pricing: any;
 		applyingPromo?: boolean;
@@ -107,7 +107,7 @@ export const fetchBreakup =
 					breakup,
 			  })
 			: getBreakupRequest({
-					id,
+					id: Number(id),
 					bookings: state.bookings,
 					productIdPricingMap: state.pricingStore.byProductId,
 					applyingPromo,

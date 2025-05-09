@@ -3667,6 +3667,23 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		VERIFIED_BOOKING: 'Reserva verificada',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'Nº DA RESERVA: {0}',
+		PAYMENT_FAILED: 'Falha no pagamento',
+		PAYMENT_FAILED_DESC:
+			'Problema técnico ao processar o pagamento. Tente novamente ou escolha outro método de pagamento para continuar.',
+		SECURED: 'Fique tranquilo, seu lugar está reservado!',
+		SPOT_RESERVED: 'Seu lugar está garantido por',
+		RETRY_PAYMENT_CTA: 'Repetir pagamento',
+		CANCEL_BOOKING_CTA: 'Cancelar a reserva',
+		KEEP_CTA: 'Manter a reserva',
+		BOOKING_DETAILS: 'Informações da reserva',
+		CANCEL_HEADING: 'Tem certeza que deseja cancelar sua reserva?',
+		CANCEL_DESC:
+			'Seu lugar será liberado e ficará disponível para outras pessoas. Você precisará fazer uma nova reserva e escolher seu assento desejado, mas não podemos garantir sua disponibilidade no futuro.',
+		RETRY_PAYEMENT_WITH: 'Tente pagar novamente com',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Cartões salvos',
 		CHECKBOX: {

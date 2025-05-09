@@ -103,5 +103,6 @@ export const useBreakupContext = ({
 		userBillablePrice,
 		userBillablePriceAsString,
 		userBillableCurrencyCode,
+		billablePrice,
 	};
 };

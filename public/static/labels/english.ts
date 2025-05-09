@@ -3198,6 +3198,22 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		GUEST_SNAPSHOTS: 'Snapshots that they shared',
 		VERIFIED_BOOKING: 'Verified booking',
 	},
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'BOOKING ID: {0}',
+		PAYMENT_FAILED: 'Payment failed',
+		PAYMENT_FAILED_DESC:
+			'Payment failed due to a technical issue. Please retry or select a different payment method to continue.',
+		SECURED: "No stress, your spot's reserved!",
+		SPOT_RESERVED: "No stress, your spot's reserved for",
+		RETRY_PAYMENT_CTA: 'Retry payment',
+		CANCEL_BOOKING_CTA: 'Cancel booking',
+		KEEP_CTA: 'Keep my booking',
+		BOOKING_DETAILS: 'Booking details',
+		CANCEL_HEADING: 'Are you sure you want to cancel your booking?',
+		CANCEL_DESC:
+			"This will release your current spot, making it available to others. You'll need to re-book your desired slot, and future availability isn't guaranteed.",
+		RETRY_PAYEMENT_WITH: 'Retry your payment with',
+	},
 	UNKNOWN_ERROR: 'An unknown error occurred',
 
 	SAVED_CARDS: {

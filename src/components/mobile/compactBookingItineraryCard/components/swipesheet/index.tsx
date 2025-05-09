@@ -60,6 +60,7 @@ export const ItinerarySwipeSheet = ({
 	id,
 	isReserveNowPayLaterDisabled,
 	isReserveNowPayLaterSelected,
+	isRetryPage,
 }: {
 	isOpen: boolean;
 	isCombo: boolean;
@@ -70,6 +71,7 @@ export const ItinerarySwipeSheet = ({
 	closeSwipeSheet: (position: string) => void;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
+	isRetryPage?: boolean;
 }) => {
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
@@ -146,7 +148,9 @@ export const ItinerarySwipeSheet = ({
 			>
 				<Header>
 					<Heading>
-						{strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
+						{isRetryPage
+							? strings.RETRY_PAYMENT.BOOKING_DETAILS
+							: strings.MWEB_CHECKOUT_PAGE.ORDER_DETAILS}
 					</Heading>
 					<button
 						onClick={() => closeSwipeSheet('Close Button')}

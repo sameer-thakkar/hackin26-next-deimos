@@ -1,4 +1,5 @@
 import type { Dispatch } from 'react';
+import type { RootStateOrAny } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 import cardValidator from 'card-validator';
 import { setCookie } from 'nookies';
@@ -12,7 +13,7 @@ import {
 	isServer,
 } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { shouldEnableApplePay } from 'Utils/stateUtils';
+import { getSandboxID, shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { handleBookingError } from 'Thunks/booking';
@@ -32,10 +33,13 @@ import {
 	PAYMENT_METHOD,
 	PAYPAL_SDK,
 	QUERY_PARAM,
+	RETRY_EXPERIMENT_TGIDS,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
+import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
 import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
@@ -606,4 +610,26 @@ export const getGooglePayMerchantInfo = ({
 	}
 
 	return null;
+};
+
+export const isPartOfPaymentRetryExperiment = (id?: string | number) =>
+	RETRY_EXPERIMENT_TGIDS.includes(Number(id));
+
+export const shouldAllowPaymentRetry = (
+	state: RootStateOrAny,
+	id: string | number,
+) => {
+	const isMobile = !PlatformUtils.isDesktop();
+	const hsid = getSandboxID(state);
+	const isPartOfTheExperiment = isPartOfPaymentRetryExperiment(id);
+
+	return (
+		isMobile &&
+		isPartOfTheExperiment &&
+		getABTestingVariantBySandboxId(
+			EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+			hsid,
+			true,
+		) === VARIANTS.TREATMENT
+	);
 };

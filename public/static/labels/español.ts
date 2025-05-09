@@ -3650,6 +3650,23 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		VERIFIED_BOOKING: 'Reserva verificada',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'NÚMERO DE RESERVA: {0}',
+		PAYMENT_FAILED: 'Pago fallido',
+		PAYMENT_FAILED_DESC:
+			'Se ha rechazado el pago debido a un problema técnico. Vuelve a intentarlo o selecciona otro método de pago.',
+		SECURED: 'No te preocupes, tu plaza está reservada.',
+		SPOT_RESERVED: 'Tu plaza está reservada para las',
+		RETRY_PAYMENT_CTA: 'Volver a pagar',
+		CANCEL_BOOKING_CTA: 'Cancelar reserva',
+		KEEP_CTA: 'Mantener reserva',
+		BOOKING_DETAILS: 'Detalles de la reserva',
+		CANCEL_HEADING: '¿Quieres cancelar tu reserva?',
+		CANCEL_DESC:
+			'Esto hará que tu plaza actual quede libre y esté disponible para otras personas. Tendrás que volver a reservar la plaza y no te garantizamos que haya disponibilidad en el futuro.',
+		RETRY_PAYEMENT_WITH: 'Vuelve a intentar el pago con',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Tarjetas guardadas',
 		CHECKBOX: {

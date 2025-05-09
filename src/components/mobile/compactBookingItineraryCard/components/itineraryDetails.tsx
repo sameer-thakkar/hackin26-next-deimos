@@ -46,7 +46,10 @@ export const ClickableArea = styled.div`
 	}
 `;
 
-export const Layout = styled.div<{ $isCrossSell?: boolean }>`
+export const Layout = styled.div<{
+	$isCrossSell?: boolean;
+	$isRetryPage?: boolean;
+}>`
 	background-color: ${colors.WHITE};
 	border: ${({ $isCrossSell }) =>
 		$isCrossSell ? `1px solid ${COLORS.GRAY.G6}` : 'none'};
@@ -57,6 +60,11 @@ export const Layout = styled.div<{ $isCrossSell?: boolean }>`
 	flex-direction: column;
 	position: relative;
 	z-index: 2;
+
+	${({ $isRetryPage }) =>
+		$isRetryPage &&
+		`box-shadow: 0px 1px 6px 1px rgba(17, 17, 17, 0.04), 0px 1px 4px 0px rgba(17, 17, 17, 0.02);
+	     border: 1px solid rgba(240, 240, 240, 1);`}
 `;
 
 export const Section = styled.section`
@@ -344,6 +352,7 @@ interface IItineraryDetails {
 	discountAmountAsString?: string;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
+	isRetryPage?: boolean;
 }
 
 export const ItineraryDetails = (props: IItineraryDetails) => {
@@ -368,6 +377,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		discountAmountAsString,
 		isReserveNowPayLaterDisabled,
 		isReserveNowPayLaterSelected,
+		isRetryPage,
 	} = props;
 
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
@@ -391,7 +401,10 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 			onClick={() => openDetailsSwipeSheet('Top Card')}
 			role='button'
 		>
-			<Layout $isCrossSell={isChildExperience && !isAddOnFlow}>
+			<Layout
+				$isCrossSell={isChildExperience && !isAddOnFlow}
+				$isRetryPage={isRetryPage}
+			>
 				<RenderOneOf
 					positionalConditions={[
 						isCombo,
@@ -482,6 +495,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 			<Conditional if={!!priceSavedAsString && showDiscountStrip}>
 				<DiscountBlockWithShimmer
 					priceSavedAsString={priceSavedAsString}
+					isRetryPage={isRetryPage}
 				/>
 			</Conditional>
 

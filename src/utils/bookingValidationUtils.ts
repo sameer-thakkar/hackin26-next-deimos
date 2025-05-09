@@ -330,7 +330,7 @@ const validateCombosBookingDataOnSelectPage = (booking: any) => {
 	return { isValid, error };
 };
 
-const validateBookingDataOnCheckoutPage = ({
+export const validateBookingDataOnCheckoutPage = ({
 	booking,
 	paymentCard,
 	finalPrice,
@@ -388,7 +388,7 @@ const validateBookingDataOnCheckoutPage = ({
 	const paymentDetailsError = () => {
 		// Check if user is using a previously saved card for payment
 		const isUsingSavedCard =
-			!!savedCardDetails.savedCardId &&
+			!!savedCardDetails?.savedCardId &&
 			paymentMethod === PAYMENT_METHOD.CARD;
 
 		// Skip validation for non-card payments or zero-value transactions

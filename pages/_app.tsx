@@ -804,6 +804,10 @@ class AppElements extends App<Props> {
 			'/recommendations',
 			location,
 		);
+		const isPaymentRetryPage = doesCurrentRouteIncludeString(
+			'/retry-payment',
+			location,
+		);
 
 		const isFeedbackPage = doesCurrentRouteIncludeString(
 			'/feedback',
@@ -816,7 +820,8 @@ class AppElements extends App<Props> {
 			isSeatmapSelectPage ||
 			isExternalSeatmap ||
 			isCheckoutPage ||
-			isRecommendationsPage;
+			isRecommendationsPage ||
+			isPaymentRetryPage;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
 
@@ -825,7 +830,8 @@ class AppElements extends App<Props> {
 			isVoucherPage ||
 			isRecommendationsPage ||
 			isCheckoutPage ||
-			isFeedbackPage;
+			isFeedbackPage ||
+			isPaymentRetryPage;
 
 		const isDev = isDevelopmentEnvironment();
 
@@ -857,7 +863,9 @@ class AppElements extends App<Props> {
 				<QueryClientProvider client={queryClient}>
 					<Provider store={store}>
 						{this.getLanguageBasedGlobalStyling(lang)}
-						{isCheckoutPage && <ReactSelectStyles />}
+						{(isCheckoutPage || isPaymentRetryPage) && (
+							<ReactSelectStyles />
+						)}
 						<AccessibilityGlobalStyle />
 						<GlobalFocusStyle />
 						<AquaGlobalStyleObject />
@@ -867,7 +875,11 @@ class AppElements extends App<Props> {
 								<SiftAnalytics cookies={cookies} />
 							</Conditional>
 							<Conditional
-								if={!isSignedIn(cookies) && !isBookingPage}
+								if={
+									!isSignedIn(cookies) &&
+									!isBookingPage &&
+									!isPaymentRetryPage
+								}
 							>
 								<GoogleOneTapSignin />
 							</Conditional>

@@ -42,7 +42,7 @@ import {
 import { fetchProduct } from './product';
 
 const hydrateNonComboApplicationState =
-	({ json, lang, piid, callback, bookingId }: any) =>
+	({ json, lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
 	(dispatch: any, getState: any) => {
 		const {
 			bookings,
@@ -96,7 +96,7 @@ const hydrateNonComboApplicationState =
 			paxSelections = groupSize ? { GROUP: groupSize } : selectionMap;
 		}
 
-		let seatMapInfo: any[] = [];
+		let seatMapInfo: any[] | null = isPaymentRetryPage ? null : [];
 		if (isSeatmap) {
 			seatMapInfo = seatmapDetails.map(
 				({ price, row, seatCode, seatNumber, section }: any) => ({
@@ -174,7 +174,9 @@ const hydrateNonComboApplicationState =
 						cityCode: getProduct(getState(), id)?.city?.code,
 					}),
 				);
-				dispatch(changePage(PAGE_TYPE.BOOKING));
+				if (!isPaymentRetryPage) {
+					dispatch(changePage(PAGE_TYPE.BOOKING));
+				}
 				dispatch(setBookingLang({ id, lang }));
 				dispatch(
 					setBookingDate({ id, date, defaultSelection: true }, false),
@@ -216,7 +218,7 @@ const hydrateNonComboApplicationState =
 				dispatch(setUserFieldValues({ id, userFieldValues }));
 				dispatch(setBookingSeatMap({ id, seatMapInfo }));
 				if (callback) {
-					callback();
+					callback(json);
 				}
 			})
 			.then(() => Promise.resolve())
@@ -226,7 +228,7 @@ const hydrateNonComboApplicationState =
 	};
 
 const hydrateComboApplicationState =
-	({ json, lang, piid, callback, bookingId }: any) =>
+	({ json, lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
 	(dispatch: any, getState: any) => {
 		const {
 			bookings,
@@ -304,7 +306,9 @@ const hydrateComboApplicationState =
 						cityCode: getProduct(getState(), id)?.city?.code,
 					}),
 				);
-				dispatch(changePage(PAGE_TYPE.BOOKING));
+				if (!isPaymentRetryPage) {
+					dispatch(changePage(PAGE_TYPE.BOOKING));
+				}
 				dispatch(setBookingLang({ id, lang }));
 				dispatch(
 					setBookingVariantId({
@@ -401,7 +405,7 @@ const hydrateComboApplicationState =
 				});
 				dispatch(setBookingId({ id, json }));
 				if (callback) {
-					callback();
+					callback(json);
 				}
 			})
 			.then(() => Promise.resolve())
@@ -427,7 +431,7 @@ const handleDataFetchError = (err: any) => (dispatch: any) => {
  * @param bookingId - Calls pricing API with the variantId filter corresponding to the bookingId passed (Optional)
  */
 export const fetchItineraryDetails =
-	({ lang, piid, callback, bookingId }: any) =>
+	({ lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
 	(dispatch: any) => {
 		dispatch(incrementAPICount());
 		return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
@@ -445,6 +449,7 @@ export const fetchItineraryDetails =
 						piid,
 						callback,
 						bookingId,
+						isPaymentRetryPage,
 					}),
 				);
 			})

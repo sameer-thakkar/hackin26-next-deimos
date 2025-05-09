@@ -83,7 +83,8 @@ const BiLinkPopup = ({
 			checkRouteMatch('/search', router) ||
 			checkRouteMatch('/apps', router) ||
 			checkRouteMatch('/choose-alternative', router) ||
-			checkRouteMatch('/recommendations', router)
+			checkRouteMatch('/recommendations', router) ||
+			checkRouteMatch('/retry-payment', router)
 		) && shouldShowBiLinkSuccessPopup({ router });
 
 	useEffect(() => {

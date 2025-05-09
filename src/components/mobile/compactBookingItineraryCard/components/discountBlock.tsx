@@ -26,7 +26,7 @@ const shimmer = keyframes`
 	}
 `;
 
-const SavedAsBlock = styled.div<{ $isLight?: boolean }>`
+const SavedAsBlock = styled.div<{ $isLight?: boolean; $isRetryPage: boolean }>`
 	background-color: ${({ $isLight }) =>
 		!$isLight ? colors.OKAY_GREEN : colors.BACKGROUND_GREEN};
 	padding: 1.75rem 0 0.5rem;
@@ -38,6 +38,11 @@ const SavedAsBlock = styled.div<{ $isLight?: boolean }>`
 	position: relative;
 	overflow: hidden;
 	z-index: 1;
+
+	${({ $isRetryPage }) =>
+		$isRetryPage &&
+		`box-shadow: 0px 1px 6px 1px rgba(17, 17, 17, 0.04), 0px 1px 4px 0px rgba(17, 17, 17, 0.02);
+	     border: 1px solid rgba(240, 240, 240, 1);`}
 
 	${({ $isLight }) =>
 		$isLight &&
@@ -98,13 +103,15 @@ export const DiscountBlockWithShimmer = ({
 	priceSavedAsString,
 	contentOverride,
 	isLight = false,
+	isRetryPage,
 }: {
 	priceSavedAsString: string | null;
 	contentOverride?: string;
 	isLight?: boolean;
+	isRetryPage?: boolean;
 }) => {
 	return (
-		<SavedAsBlock $isLight={isLight}>
+		<SavedAsBlock $isLight={isLight} $isRetryPage={!!isRetryPage}>
 			{isLight ? <DiscountCouponDark /> : <DiscountCoupon />}
 			<SavedAsLabel $isLight={isLight}>
 				<Conditional if={contentOverride}>

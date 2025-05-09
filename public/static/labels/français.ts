@@ -3704,6 +3704,24 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VERIFIED_BOOKING: 'Réservation vérifiée',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'NUMÉRO DE RÉSERVATION : {0}',
+		PAYMENT_FAILED: 'Échec du paiement',
+		PAYMENT_FAILED_DESC:
+			"Le paiement a échoué à caus d'un problème technique. Veuillez réessayer ou sélectionner un autre mode de paiement.",
+		SECURED: 'Pas problème, votre place est réservée !',
+		SPOT_RESERVED: 'Votre place est réservée pendant',
+		RETRY_PAYMENT_CTA: 'Réessayer',
+		CANCEL_BOOKING_CTA: 'Annuler',
+		KEEP_CTA: 'Conserver',
+		BOOKING_DETAILS: 'Détails de la réservation',
+		CANCEL_HEADING:
+			'"Êtes-vous sûr·e de vouloir annuler votre réservation ?',
+		CANCEL_DESC:
+			"Cette opération libérera votre place actuelle et la rendra disponible pour d'autres. Vous devrez réserver à nouveau le créneau souhaité, et nous ne pouvons pas garantir la disponibilité.",
+		RETRY_PAYEMENT_WITH: 'Réessayez votre paiement avec',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Cartes sauvegardées',
 		CHECKBOX: {

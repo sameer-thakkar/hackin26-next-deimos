@@ -2050,6 +2050,23 @@ export const RO = {
 	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
 	UNKNOWN_ERROR: 'A apărut o eroare necunoscută',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'ID REZERVARE {0}',
+		PAYMENT_FAILED: 'Plată eșuată',
+		PAYMENT_FAILED_DESC:
+			'Plata a eșuat din cauza unei probleme tehnice. Încercați din nou sau selectați o altă metodă de plată pentru a continua.',
+		SECURED: 'Nu vă faceți griji, v-am rezervat locul!',
+		SPOT_RESERVED: 'Nu vă faceți griji, v-am rezervat locul timp de',
+		RETRY_PAYMENT_CTA: 'Reîncercați să efectuați plata',
+		CANCEL_BOOKING_CTA: 'Anulare rezervare',
+		KEEP_CTA: 'Păstrează-mi rezervarea',
+		BOOKING_DETAILS: 'Detalii rezervare',
+		CANCEL_HEADING: 'Sunteți sigur că doriți să anulați rezervarea?',
+		CANCEL_DESC:
+			'Aceasta acțiune va elibera locul, făcându-l disponibil pentru alte persoane. Va fi nevoie să rezervați din nou locul dorit, iar disponibilitatea pe viitor nu este garantată.',
+		RETRY_PAYEMENT_WITH: 'Reîncercați să efectuați plata cu',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Carduri salvate',
 		CHECKBOX: {

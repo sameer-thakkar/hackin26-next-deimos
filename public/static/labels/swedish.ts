@@ -2024,6 +2024,23 @@ export const SV = {
 	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
 	UNKNOWN_ERROR: 'Ett okänt fel uppstod',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'BOKNINGS-ID {0}',
+		PAYMENT_FAILED: 'Betalningen misslyckades',
+		PAYMENT_FAILED_DESC:
+			'Betalningen misslyckades på grund av ett tekniskt problem. Försök igen eller välj en annan betalningsmetod för att fortsätta.',
+		SECURED: 'Ingen stress, din plats är reserverad!',
+		SPOT_RESERVED: 'Ingen stress, din plats är reserverad i',
+		RETRY_PAYMENT_CTA: 'Försök att betala igen',
+		CANCEL_BOOKING_CTA: 'Avbryt bokning',
+		KEEP_CTA: 'Behåll min bokning',
+		BOOKING_DETAILS: 'Bokningsinformation',
+		CANCEL_HEADING: 'Är du säker på att du vill avbryta bokningen?',
+		CANCEL_DESC:
+			'Detta frigör din nuvarande plats och gör den tillgänglig för andra. Du måste då boka om den önskade platsen och framtida tillgänglighet kan inte garanteras.',
+		RETRY_PAYEMENT_WITH: 'Försök att betala igen med',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Sparade kort',
 		CHECKBOX: {

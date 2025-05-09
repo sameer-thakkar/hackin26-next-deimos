@@ -23,7 +23,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const HeaderTitle = styled.h1<{
+export const HeaderTitle = styled.h1<{
 	$isTransparent: boolean;
 	$isCheckoutExperiment: boolean;
 }>`

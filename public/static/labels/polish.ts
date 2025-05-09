@@ -2045,6 +2045,23 @@ export const PL = {
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
 	UNKNOWN_ERROR: 'Wystąpił nieznany błąd',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'ID REZERWACJI: {0}',
+		PAYMENT_FAILED: 'Płatność się nie powiodła',
+		PAYMENT_FAILED_DESC:
+			'Płatność nie powiodła się z powodu problemu technicznego. Spróbuj ponownie lub wybierz inną metodę płatności, aby kontynuować.',
+		SECURED: 'Bez obaw, Twoje miejsce pozostanie zarezerwowane!',
+		SPOT_RESERVED: 'Bez obaw, Twoje miejsce pozostanie zarezerwowane przez',
+		RETRY_PAYMENT_CTA: 'Ponów płatność',
+		CANCEL_BOOKING_CTA: 'Anuluj rezerwację',
+		KEEP_CTA: 'Zachowaj rezerwację',
+		BOOKING_DETAILS: 'Szczegóły rezerwacji',
+		CANCEL_HEADING: 'Czy na pewno chcesz anulować rezerwację?',
+		CANCEL_DESC:
+			'Spowoduje to zwolnienie Twojego obecnego miejsca i udostępnienie go innym. Konieczna będzie ponowna rezerwacja preferowanego miejsca, jednak w przyszłości może być ono niedostępne.',
+		RETRY_PAYEMENT_WITH: 'Ponów płatność z',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Zapisane karty',
 		CHECKBOX: {

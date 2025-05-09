@@ -80,6 +80,7 @@ const CheckoutPaymentFields = ({
 	isReserveNowPayLaterSelected,
 	onFieldFocusCb,
 	resetCardDetails,
+	disableSaveCardsCheckbox = false,
 }: CheckoutProps) => {
 	const [activeField, switchActiveField] = useState(null);
 	const activeFieldRef = useRef(null);
@@ -410,7 +411,9 @@ const CheckoutPaymentFields = ({
 					isChecked={saveCardCheckboxState}
 					isMobile={isMobile}
 					isCardNumberValid={
-						isCardNumberValid && isSaveCardSupportedForBrand
+						isCardNumberValid &&
+						isSaveCardSupportedForBrand &&
+						!disableSaveCardsCheckbox
 					}
 				/>
 
@@ -566,7 +569,9 @@ const CheckoutPaymentFields = ({
 				<SaveCardCheckbox
 					isChecked={saveCardCheckboxState}
 					isCardNumberValid={
-						isCardNumberValid && isSaveCardSupportedForBrand
+						isCardNumberValid &&
+						isSaveCardSupportedForBrand &&
+						!disableSaveCardsCheckbox
 					}
 				/>
 			</FormWrapper>

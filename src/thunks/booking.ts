@@ -1,4 +1,5 @@
 import type React from 'react';
+import Cookies from 'js-cookie';
 import { destroyCookie, parseCookies } from 'nookies';
 
 import { notify } from 'Components/common/notify';
@@ -9,9 +10,11 @@ import {
 	trackEvent,
 	trackOrderFailure,
 } from 'Utils/analytics';
+import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
@@ -19,9 +22,18 @@ import { error as logError } from 'Utils/logUtils';
 import {
 	enableCheckoutTokenization,
 	fetchPaymentToken,
+	getPaymentMethodInfo,
 	handleChargeAction,
+	isPartOfPaymentRetryExperiment,
+	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
-import { getBreakup } from 'Utils/stateUtils';
+import PlatformUtils from 'Utils/platformUtils';
+import {
+	getBreakup,
+	getCurrentLanguageCode,
+	getSandboxID,
+	getSupportedPaymentMethods,
+} from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -42,6 +54,7 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	BOOKING_API_FLOW_EVENTS,
+	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	COOKIE,
 	CUSTOM_HEADER,
@@ -54,6 +67,7 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 export interface TExternalPaymentSourceInfo {
@@ -162,6 +176,44 @@ export const handleBookingError =
 		trackOrderFailure(bookingRequest, getBreakup(state), err);
 		if (err) {
 			logError(err);
+			const { metadata } = err;
+			const { redirectFlowType, publicItineraryId } = metadata ?? {};
+			const isRedirectFlowType =
+				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
+
+			// track event
+			if (
+				!PlatformUtils.isDesktop() &&
+				isRedirectFlowType &&
+				isPartOfPaymentRetryExperiment(id)
+			) {
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+					getSandboxID(state),
+				);
+			}
+
+			if (isRedirectFlowType && shouldAllowPaymentRetry(getState(), id)) {
+				Cookies.remove(COOKIE.RETRY_PAYMENT);
+				Cookies.set(COOKIE.RETRY_PAYMENT, publicItineraryId);
+				if (err.localisedMessage || err.message) {
+					Cookies.set(
+						COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
+						err.localisedMessage || err.message,
+					);
+				}
+				if (!window?.location.href.includes('/retry-payment')) {
+					Cookies.set(
+						COOKIE.RETRY_PAYMENT_FAILURE_URL,
+						window?.location.href,
+					);
+				}
+				return bookingFlowReplace({
+					lang: getCurrentLanguageCode(getState()),
+					stage: BOOKING_FLOW_STAGE.RETRY_PAYMENT,
+					key: publicItineraryId,
+				});
+			}
 
 			if (paymentMethod !== PAYMENT_METHOD.APPLE_PAY) {
 				dispatch(
@@ -309,6 +361,15 @@ const createBooking =
 		} = getAffiliateData();
 
 		const state = getState();
+		const shouldAllowPaymentRetryRedirect = shouldAllowPaymentRetry(
+			state,
+			tgid,
+		);
+		const supportedPaymentMethods = getSupportedPaymentMethods(state);
+		const paymentMethodInfo = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod,
+		});
 
 		const bookingData = getBookingData({
 			product,
@@ -323,6 +384,8 @@ const createBooking =
 			externalPaymentSourceInfo,
 			subscriptions,
 			securityParam,
+			shouldAllowPaymentRetryRedirect,
+			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
 			...(savedCardId && { savedCardId }),
 		});
 

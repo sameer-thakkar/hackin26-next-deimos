@@ -29,7 +29,8 @@ const BiLinkBanner = ({
 		checkRouteMatch('/search', location) ||
 		checkRouteMatch('/apps', location) ||
 		checkRouteMatch('/recommendations', location) ||
-		checkRouteMatch('/choose-alternative', location)
+		checkRouteMatch('/choose-alternative', location) ||
+		checkRouteMatch('/retry-payment', location)
 	);
 
 	if (!canCurrentPageShowSticky) {

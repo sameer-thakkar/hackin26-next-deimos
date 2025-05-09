@@ -143,6 +143,7 @@ const PayPalButton = ({
 		const bookingResponse = bookingRequest?.booking?.bookingResponse;
 		const hasErrorBeenHandled =
 			bookingResponse?.status === BOOKING_STATUS.ERROR;
+		const secureId = bookingResponse?.secureId;
 
 		if (!hasErrorBeenHandled && shouldInvokeErrorFlow.current) {
 			handleBookingErrorState({
@@ -150,7 +151,13 @@ const PayPalButton = ({
 				bookingRequest,
 				hostName,
 				dispatch,
-				err,
+				err: {
+					...(err ?? {}),
+					metadata: {
+						redirectFlowType: BOOKING_STATUS.RETRY,
+						publicItineraryId: secureId,
+					},
+				},
 			});
 		}
 

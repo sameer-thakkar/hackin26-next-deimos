@@ -668,6 +668,70 @@ export const bookings = (state: any = {}, action: any) => {
 				[id]: booking,
 			};
 		}
+		case ActionTypes.SET_ALL_USER_FIELD_VALUES: {
+			const { id, bookingUserFields, tourId } = action;
+			let booking = state?.[id];
+			const getUserField = () => {
+				if (tourId) {
+					return getTourSelectionState(booking, tourId)
+						.tourUserFields;
+				}
+
+				return booking.userFields;
+			};
+
+			if (booking) {
+				const userFields = getUserField();
+				let updatedUserFields = cloneDeep(userFields);
+				bookingUserFields?.forEach(
+					(bookingUserField: any, bookingUserFieldIndex: number) => {
+						bookingUserField?.forEach(
+							(paxUserField: any, paxUserFieldIndex: number) => {
+								const tourUserFieldId = Number(
+									paxUserField?.tourUserFieldId,
+								);
+								if (
+									Number(
+										updatedUserFields?.[
+											bookingUserFieldIndex
+										]?.[paxUserFieldIndex]?.id,
+									) === tourUserFieldId
+								) {
+									updatedUserFields[bookingUserFieldIndex][
+										paxUserFieldIndex
+									].value = paxUserField?.value;
+								}
+							},
+						);
+					},
+				);
+
+				if (tourId) {
+					const comboSelections = {
+						[tourId]: {
+							tourUserFields: updatedUserFields,
+						},
+					};
+					booking = customMergeDeep(booking, { comboSelections });
+					booking = {
+						...booking,
+						userFields: updatedUserFields,
+					};
+				} else {
+					booking = {
+						...booking,
+						userFields: updatedUserFields,
+					};
+				}
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.SET_TOUR_USER_FIELD_VALUES: {
 			const { id, tourId, userFieldValues } = action;
 			const { name, email, phone } = userFieldValues;

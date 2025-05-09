@@ -3048,6 +3048,23 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		VERIFIED_BOOKING: 'Bevestigde boeking',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'Boekingsnummer {0}',
+		PAYMENT_FAILED: 'Betaling mislukt',
+		PAYMENT_FAILED_DESC:
+			'Betaling mislukt door technische fout. Probeer het opnieuw of kies een andere betaalmethode.',
+		SECURED: 'Geen zorgen, je plek is gereserveerd!',
+		SPOT_RESERVED: 'Geen zorgen, je plek is gereserveerd voor',
+		RETRY_PAYMENT_CTA: 'Opnieuw proberen',
+		CANCEL_BOOKING_CTA: 'Boeking annuleren',
+		KEEP_CTA: 'Boeking behouden',
+		BOOKING_DETAILS: 'Boekingsdetails',
+		CANCEL_HEADING: 'Weet je zeker dat je je boeking wilt annuleren?',
+		CANCEL_DESC:
+			'Je huidige plek wordt nu vrijgegeven en is beschikbaar voor anderen. Het gewenste tijdstip moet opnieuw worden geboekt en beschikbaarheid is niet gegarandeerd.',
+		RETRY_PAYEMENT_WITH: 'Probeer opnieuw met',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Bewaarde kaarten',
 		CHECKBOX: {

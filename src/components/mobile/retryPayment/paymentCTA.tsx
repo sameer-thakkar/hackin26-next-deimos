@@ -1,0 +1,279 @@
+import { memo, useState } from 'react';
+import { useRouter } from 'next/router';
+import Cookies from 'js-cookie';
+
+import { Button, Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
+
+import { notify } from 'Components/common/notify';
+import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+
+import { CancelIcon } from 'Assets/svg/paymentRetry';
+
+import { useKeyboardOpen } from 'Hooks/useKeyboardOpen';
+import { trackEvent } from 'Utils/analytics';
+import {
+	bookingFlowReplace,
+	getAnalyticsFlowType,
+} from 'Utils/bookingFlowUtils';
+import { getPaymentMethodInfo } from 'Utils/paymentUtils';
+import { scrollToFirstInputError } from 'Utils/scrollUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import type { TPaymentMethod } from 'Constants/constants';
+import {
+	BOOKING_FLOW_STAGE,
+	COOKIE,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import PopUpSlide from '../popUpSlide';
+
+import { useInvokeBookingRequest } from './hooks/useInvokeBookingRequest';
+
+const wrapper = (isKeyboardOpen: boolean) =>
+	css({
+		position: isKeyboardOpen ? 'static' : 'fixed',
+		bottom: 0,
+		zIndex: 100,
+		width: '100%',
+		paddingTop: 'space.12',
+		paddingBottom: 'space.12',
+		paddingLeft: 'space.16',
+		paddingRight: 'space.16',
+		boxShadow: '0px -4px 12px 0px rgba(0, 0, 0, 0.08)',
+		backgroundColor: 'semantic.cta.white',
+	});
+
+const swipeheetWrapper = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.24',
+	paddingTop: '28px',
+	paddingBottom: 'space.16',
+	paddingLeft: 'space.16',
+	paddingRight: 'space.16',
+});
+
+const swipeheetLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.8',
+});
+
+const infoLayout = css({
+	display: 'flex',
+	flexDirection: 'column',
+	gap: 'space.6',
+});
+
+const ctaLayout = css({
+	display: 'flex',
+	flexDirection: 'row',
+	gap: 'space.8',
+});
+
+const CancelBookingSwipeheet = ({
+	isOpen,
+	onClose,
+}: {
+	isOpen: boolean;
+	onClose: () => void;
+}) => {
+	const { id, lang, selectedDate } = useBookingState();
+
+	const moveToBookingFlow = () => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Cancel Booking',
+			'CTA Type': 'Yes, cancel',
+		});
+		Cookies.remove(COOKIE.RETRY_PAYMENT);
+		Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_URL);
+		Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
+		return bookingFlowReplace({
+			id,
+			lang,
+			stage: BOOKING_FLOW_STAGE.SELECT,
+			date: selectedDate,
+		});
+	};
+
+	return (
+		<PopUpSlide
+			visible={isOpen}
+			isSelectorModal
+			fullHeight={false}
+			allowTouchEvents
+			onClose={onClose}
+		>
+			<div className={swipeheetWrapper}>
+				<div className={swipeheetLayout}>
+					<div>
+						<CancelIcon />
+					</div>
+					<div className={infoLayout}>
+						<Text textStyle='Semantics/Heading/Medium'>
+							{strings.RETRY_PAYMENT.CANCEL_HEADING}
+						</Text>
+						<Text textStyle='Semantics/Para/Regular'>
+							{strings.RETRY_PAYMENT.CANCEL_DESC}
+						</Text>
+					</div>
+				</div>
+				<div className={ctaLayout}>
+					<Button
+						as='button'
+						size='medium'
+						primaryText={strings.RETRY_PAYMENT.KEEP_CTA}
+						variant='tertiary'
+						btnType='black'
+						onClick={onClose}
+					/>
+					<Button
+						as='button'
+						size='medium'
+						primaryText={strings.RETRY_PAYMENT.CANCEL_BOOKING_CTA}
+						btnType='black'
+						state='default'
+						onClick={moveToBookingFlow}
+					/>
+				</div>
+			</div>
+		</PopUpSlide>
+	);
+};
+
+export const PaymentCTA = memo(
+	({
+		paymentMethod,
+		setForceValidate,
+	}: {
+		paymentMethod: TPaymentMethod | undefined;
+		setForceValidate: (arg: boolean) => void;
+	}) => {
+		const [isOpen, setIsOpen] = useState(false);
+		const { query } = useRouter();
+
+		const isKeyboardOpen = useKeyboardOpen();
+		const { lang, id, product } = useBookingState();
+		const flowType = getAnalyticsFlowType(product);
+		const {
+			validateBookingRequest,
+			initiateBookingRequest,
+			onStageChange,
+			getBookingRequest,
+			supportedPaymentMethods,
+		} = useInvokeBookingRequest({
+			paymentMethod,
+		});
+
+		const cancelBooking = (ctaType: string) => {
+			trackEvent({
+				eventName: 'Checkout Page CTA Clicked',
+				'CTA Type': ctaType,
+			});
+
+			setIsOpen(true);
+		};
+
+		const onRetryPayment = () => {
+			if (paymentMethod === undefined) {
+				return notify.show(
+					strings.SELECT_PAYMENT_METHOD,
+					'error',
+					3000,
+				);
+			}
+
+			const secureIdFromCookies = Cookies.get(COOKIE.RETRY_PAYMENT);
+			if (secureIdFromCookies !== query?.secureId) {
+				return window?.location?.reload();
+			}
+
+			const paymentMethodInfo = getPaymentMethodInfo({
+				supportedPaymentMethods,
+				paymentMethod,
+			});
+
+			setForceValidate(true);
+			const { isValid } = validateBookingRequest();
+
+			trackEvent({
+				eventName: 'Confirm & Pay Clicked',
+				'Payment Attempt': 'Retry',
+				'Tour Group ID': id,
+				'Flow Type': flowType,
+				'Details Valid': isValid,
+				'Payment Method': paymentMethod,
+				[ANALYTICS_PROPERTIES.POSITION]: 'Checkout Form',
+				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+					paymentMethodInfo?.paymentGatewayType,
+				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
+					paymentMethodInfo?.paymentGateway,
+			});
+
+			if (!isValid) {
+				return setTimeout(
+					() => scrollToFirstInputError({ isMobile: true }),
+					100,
+				);
+			}
+
+			return initiateBookingRequest();
+		};
+
+		return (
+			<>
+				<div className={wrapper(isKeyboardOpen)}>
+					<PaymentMethodButton
+						lang={lang}
+						onClick={onRetryPayment}
+						paypalSDKOnClick={onRetryPayment as any}
+						getBookingRequest={getBookingRequest}
+						onPaymentCapture={onStageChange}
+						validateRequest={() => {
+							setForceValidate(true);
+							return validateBookingRequest();
+						}}
+						callToAction={strings.RETRY_PAYMENT.RETRY_PAYMENT_CTA}
+						isApplePaySelected={
+							paymentMethod === PAYMENT_METHOD.APPLE_PAY
+						}
+						isPayPalSelected={
+							paymentMethod === PAYMENT_METHOD.PAYPAL
+						}
+						isGooglePaySelected={
+							paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
+						}
+					/>
+					<Button
+						as='button'
+						size='medium'
+						primaryText={strings.RETRY_PAYMENT.CANCEL_BOOKING_CTA}
+						btnType='transparent'
+						state='default'
+						onClick={() => cancelBooking('Cancel Booking')}
+					/>
+				</div>
+				<CancelBookingSwipeheet
+					isOpen={isOpen}
+					onClose={() => {
+						trackEvent({
+							eventName:
+								ANALYTICS_EVENTS.CHECKOUT_PAGE
+									.POPUP_CTA_CLICKED,
+							[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Cancel Booking',
+							'CTA Type': "No, don't cancel",
+						});
+						setIsOpen(false);
+					}}
+				/>
+			</>
+		);
+	},
+);
+
+PaymentCTA.displayName = 'PaymentCTA';

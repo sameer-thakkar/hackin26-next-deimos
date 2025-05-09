@@ -2035,6 +2035,23 @@ export const DA = {
 		'Ægte anmeldelser, som opdagelsesrejsende overalt har tillid til.',
 	COMBO_DISCOUNT_BANNER: 'Kombi-tilbuddet på {0}% låses op, når alt er valgt',
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'BOOKING-ID: {0}',
+		PAYMENT_FAILED: 'Betaling mislykkedes',
+		PAYMENT_FAILED_DESC:
+			'Betaling mislykkedes på grund af et teknisk problem. Prøv igen, eller vælg en anden betalingsmetode for at fortsætte.',
+		SECURED: 'Ingen stress, din plads er reserveret!',
+		SPOT_RESERVED: 'Ingen stress, din plads er reserveret i',
+		RETRY_PAYMENT_CTA: 'Forsøg betaling igen',
+		CANCEL_BOOKING_CTA: 'Annuller booking',
+		KEEP_CTA: 'Behold min booking',
+		BOOKING_DETAILS: 'Bookingoplysninger',
+		CANCEL_HEADING: 'Er du sikker på du vil annullere din booking?',
+		CANCEL_DESC:
+			'Det frigiver din nuværende plads og gør den tilgængelig for andre. Du skal genbooke din ønskede plads. Fremtidig tilgængelighed kan ikke garanteres.',
+		RETRY_PAYEMENT_WITH: 'Forsøg at betale igen med',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Gemte kort',
 		CHECKBOX: {

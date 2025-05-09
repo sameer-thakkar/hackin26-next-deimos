@@ -1,3 +1,4 @@
+import type { RootStateOrAny} from 'react-redux';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -72,12 +73,19 @@ const mappedProps = ({
 	};
 };
 
+const getTourGroupIdFromState = (state: RootStateOrAny) =>
+	Object.keys(state.bookings)?.[0];
+
 export const useBookingState = ({ id }: { id?: string } = {}) => {
 	const {
 		query: { id: idFromQuery, lang = 'en' },
 	} = useRouter() as unknown as { query: { id: string; lang?: string } };
 
 	return useSelector(state =>
-		mappedProps({ state, id: id ?? idFromQuery, lang }),
+		mappedProps({
+			state,
+			id: id ?? idFromQuery ?? getTourGroupIdFromState(state),
+			lang,
+		}),
 	);
 };

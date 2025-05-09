@@ -1,0 +1,91 @@
+import { useState } from 'react';
+import { useDispatch } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import { css } from '@headout/pixie/css';
+
+import Conditional from 'Components/common/conditional';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { setPaymentError } from 'Actions/booking';
+
+import { PAYMENT_METHOD, type TPaymentMethod } from 'Constants/constants';
+
+import { useTimer } from './hooks/useTimer';
+import { Banner } from './banner';
+import { ItineraryDetailWithTimer } from './ItineraryDetailWithTimer';
+import { Navbar } from './navbar';
+import { PaymentCTA } from './paymentCTA';
+import { PaymentMethods } from './paymentMethods';
+import { Transition } from './transition';
+
+const contentWrapper = css({
+	display: 'flex',
+	flexDirection: 'column',
+});
+
+export const RetryPayment = ({
+	bookingId,
+	errorMessage,
+}: {
+	bookingId: string;
+	errorMessage?: string;
+}) => {
+	const [hasTransitioned, setHasTransitioned] = useState(false);
+	const { query, asPath, pathname } = useRouter();
+	const dispatch = useDispatch();
+	const { booking } = useBookingState();
+	const { itineraryTimer, stickyTimer } = useTimer();
+	const [paymentMethod, setPaymentMethod] = useState<
+		TPaymentMethod | undefined
+	>(undefined);
+	const [forceValidate, setForceValidate] = useState(false);
+
+	return (
+		<>
+			<Navbar bookingId={bookingId} />
+			{stickyTimer}
+			<Conditional if={hasTransitioned}>
+				<>
+					<div className={contentWrapper}>
+						<Banner errorMessage={errorMessage} />
+						<ItineraryDetailWithTimer timer={itineraryTimer} />
+						<PaymentMethods
+							paymentMethod={paymentMethod}
+							setPaymentMethod={setPaymentMethod}
+							forceValidate={forceValidate}
+						/>
+					</div>
+					<PaymentCTA
+						paymentMethod={paymentMethod}
+						setForceValidate={setForceValidate}
+					/>
+				</>
+			</Conditional>
+
+			<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
+				<PaymentFailureModal
+					booking={booking}
+					bookingStatus={booking?.bookingResponse?.status}
+					setPaymentError={({ id, error }: any) => {
+						dispatch(setPaymentError({ id, error }));
+					}}
+					location={getLocationObjectFromRouter(
+						query,
+						pathname,
+						asPath,
+					)}
+					paymentMethod={paymentMethod}
+					isMobile
+				/>
+			</Conditional>
+
+			{!hasTransitioned && (
+				<Transition onTransitionEnd={() => setHasTransitioned(true)} />
+			)}
+		</>
+	);
+};

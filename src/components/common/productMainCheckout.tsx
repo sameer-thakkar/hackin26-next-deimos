@@ -473,6 +473,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			'Payment Method': savedCardDetails?.savedCardId
 				? 'SAVED_CARD'
 				: paymentMethod,
+			'Payment Attempt': 'Original',
 			Is_RNPL_Variant: isCancellableTourId,
 			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:

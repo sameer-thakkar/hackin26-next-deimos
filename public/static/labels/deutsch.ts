@@ -3599,6 +3599,23 @@ export const DE = {
 		VERIFIED_BOOKING: 'Verifizierte Buchungg',
 	},
 
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'BUCHUNGSNUMMER: {0}',
+		PAYMENT_FAILED: 'Zahlung fehlgeschlagen',
+		PAYMENT_FAILED_DESC:
+			'Zahlung wegen technischen Fehlers fehlgeschlagen. Bitte erneut versuchen oder eine andere Zahlungsmethode wählen.',
+		SECURED: 'Keine Sorge, Ihr Platz ist reserviert!',
+		SPOT_RESERVED: 'Keine Sorge, Ihr Platz ist reserviert für',
+		RETRY_PAYMENT_CTA: 'Erneut versuchen',
+		CANCEL_BOOKING_CTA: 'Buchung stornieren',
+		KEEP_CTA: 'Buchung behalten',
+		BOOKING_DETAILS: 'Details zur Buchung',
+		CANCEL_HEADING: 'Möchten Sie die Buchung wirklich stornieren?',
+		CANCEL_DESC:
+			'Dadurch wird Ihr aktueller Platz frei und für andere verfügbar. Sie müssten Ihren gewünschten Platz neu buchen. Die Verfügbarkeit kann für zukünftige Buchungen nicht garantiert werden.',
+		RETRY_PAYEMENT_WITH: 'Erneuter Zahlungsversuch mit',
+	},
+
 	SAVED_CARDS: {
 		TITLE: 'Gespeicherte karten',
 		CHECKBOX: {

@@ -2,6 +2,7 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
+import Cookies from 'js-cookie';
 
 import withCookies from 'HOC/withCookies';
 
@@ -34,6 +35,7 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
@@ -41,7 +43,9 @@ import { pollPaymentStatusService } from 'Utils/paymentServices';
 import {
 	confirmPayment,
 	getGooglePayMerchantInfo,
+	isPartOfPaymentRetryExperiment,
 	isPaymentGatewaySupported,
+	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -87,6 +91,7 @@ import {
 	BOOKING_FLOW_CHECKOUT_STAGES,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
+	COOKIE,
 	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	FAIL_ITINERARY_API,
 	FLEXIBLE_START_TIME,
@@ -102,6 +107,7 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 	VERIFICATION_PAYMENT_API_FAILURE,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
@@ -156,6 +162,8 @@ type BookingFlowDataProps = {
 	isNewSelectPage?: boolean;
 	paymentGatewayCredentials?: any;
 	host?: string;
+	shouldInvokePaymentRetry?: boolean;
+	hsid?: string;
 	user?: any;
 	onFetchSavedCards?: (args: TFetchavedCardsProps) => any;
 	router: any;
@@ -780,6 +788,45 @@ class BookingFlowData extends Component<
 		);
 	};
 
+	redirectToPaymentRetry = ({
+		secureId,
+		localizedErrorMessage,
+	}: {
+		secureId: any;
+		localizedErrorMessage: any;
+	}) => {
+		const { lang, shouldInvokePaymentRetry, id } = this.props;
+		const isMobile = !PlatformUtils.isDesktop();
+		// track experiment
+		if (isMobile && isPartOfPaymentRetryExperiment(id)) {
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+				this.props?.hsid,
+			);
+		}
+
+		if (shouldInvokePaymentRetry) {
+			this.removeRedirectQueryParams();
+			Cookies.set(COOKIE.RETRY_PAYMENT, secureId);
+			Cookies.set(
+				COOKIE.RETRY_PAYMENT_FAILURE_URL,
+				window?.location.href,
+			);
+			if (localizedErrorMessage) {
+				Cookies.set(
+					COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
+					localizedErrorMessage,
+				);
+			}
+
+			return bookingFlowReplace({
+				lang,
+				stage: BOOKING_FLOW_STAGE.RETRY_PAYMENT,
+				key: secureId,
+			});
+		}
+	};
+
 	handlePostRedirectionParams = async (location: any) => {
 		const { id, lang, onPaymentError } = this.props;
 		const secureId = getSecureIdFromUrl(location);
@@ -800,6 +847,8 @@ class BookingFlowData extends Component<
 			location,
 			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
 		);
+
+		let skipRedirectToPaymentFailure = false;
 
 		const verificationHandler = async () => {
 			const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`;
@@ -901,13 +950,14 @@ class BookingFlowData extends Component<
 			} else if (redirectType === PAYMENT_METHOD.AFFIRM) {
 				await pollPaymentVerificationAffirm();
 			} else {
-				await verificationHandler();
+				skipRedirectToPaymentFailure = await verificationHandler();
 			}
 		}
 
 		if (
 			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
-			redirectType === PAYMENT_METHOD.IDEAL
+			redirectType === PAYMENT_METHOD.IDEAL ||
+			redirectType === PAYMENT_METHOD.GOOGLE_PAY
 		) {
 			if (secureId && ckoSessionId) {
 				const status = 'fail';
@@ -919,18 +969,11 @@ class BookingFlowData extends Component<
 			}
 
 			const showLocalizedMessage =
-				redirectType === THREE_DS_REDIRECT_TYPE.FAILURE &&
+				(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
+					redirectType === PAYMENT_METHOD.GOOGLE_PAY) &&
 				localizedErrorMessage
 					? localizedErrorMessage
 					: undefined;
-
-			onPaymentError({
-				id,
-				error: {
-					message: showLocalizedMessage ?? strings.THREE_DS_FAILURE,
-					code: 8000,
-				},
-			});
 
 			sendCoralogixLog({
 				title: IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE,
@@ -939,8 +982,24 @@ class BookingFlowData extends Component<
 				metaData: {
 					message: strings.THREE_DS_FAILURE,
 					code: 8000,
+					redirectType,
 				},
 				methodName: 'handlePostRedirectionParams',
+			});
+
+			if (!skipRedirectToPaymentFailure) {
+				this.redirectToPaymentRetry({
+					secureId,
+					localizedErrorMessage,
+				});
+			}
+
+			onPaymentError({
+				id,
+				error: {
+					message: showLocalizedMessage ?? strings.THREE_DS_FAILURE,
+					code: 8000,
+				},
 			});
 		}
 
@@ -951,6 +1010,7 @@ class BookingFlowData extends Component<
 			redirectType !== PAYMENT_METHOD.FPX_ONLINE_BANKING &&
 			redirectType !== PAYMENT_METHOD.AFFIRM &&
 			(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
+				redirectType === PAYMENT_METHOD.GOOGLE_PAY ||
 				ckoSessionId ||
 				redirectResult)
 		) {
@@ -964,6 +1024,15 @@ class BookingFlowData extends Component<
 		try {
 			const requestData = getPostRequest();
 			await fetch(url, requestData).finally(() => {
+				const localizedErrorMessage = getQueryFromURLByName(
+					location,
+					QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
+				);
+
+				this.redirectToPaymentRetry({
+					secureId,
+					localizedErrorMessage,
+				});
 				onPaymentError({
 					id,
 					error: {
@@ -1066,6 +1135,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getCalendarInventories(state, id, tourId);
 
 	const hsid = getSandboxID(state);
+	const shouldInvokePaymentRetry = shouldAllowPaymentRetry(state, id);
 
 	return {
 		id,
@@ -1086,6 +1156,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getInventoryData,
 		host,
 		paymentGatewayCredentials,
+		shouldInvokePaymentRetry,
 		user,
 	};
 };
