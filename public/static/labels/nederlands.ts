@@ -2355,6 +2355,29 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Reserveer je plek, betaal vandaag niets en annuleer gratis op elk moment vóór de start van de ervaring.',
 		BEFORE_THE_EXPERIENCE: 'Op elk moment vóór de start van de ervaring.',
 	},
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Bedrijfsgegevens',
+		LEGAL_INFO: {
+			title: 'Juridische informatie',
+			ENTITY_NAME: 'Juridische entiteitsnaam',
+			ADDRESS: 'Correspondentieadres',
+			AUTH_REP: 'Bevoegde vertegenwoordigers',
+			REG_NO: 'Registratienummer',
+			TIN: 'Fiscaal identificatienummer (TIN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Juridische kennisgeving',
+			content:
+				'Alle juridische documenten moeten aan onze juridische afdeling worden bezorgd per e-mail of post:',
+			EMAIL_ADD: 'E-mailadres',
+			POSTAL_ADD: 'Adres',
+		},
+		ODR: {
+			title: 'Onlinegeschillenbeslechting (ODR)',
+			content:
+				'Headout is niet bereid of verplicht om deel te nemen aan geschillenbeslechtingsprocedures voor een consumenten-arbitragecommissie. In overeenstemming met de EU-regelgeving kunt u echter via de volgende link toegang krijgen tot het ODR-platform (Onlinegeschillenbeslechting) van de Europese Commissie:',
+		},
+	},
 	TERMS_OF_USE_CONTENT: {
 		title: 'Headout - Gebruiksvoorwaarden',
 		lastUpdated: '2 april 2025',

@@ -2908,6 +2908,29 @@ export const DE = {
 			'Sichere dir deinen Platz, zahle heute nichts und storniere kostenlos jederzeit vor Beginn der Erfahrung.',
 		BEFORE_THE_EXPERIENCE: 'Jederzeit vor Beginn der Erfahrung.',
 	},
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Unternehmensdaten',
+		LEGAL_INFO: {
+			title: 'Impressum',
+			ENTITY_NAME: 'Rechtsträger',
+			ADDRESS: 'Korrespondenzanschrift',
+			AUTH_REP: 'Vertretungsberechtigte Personen',
+			REG_NO: 'Registernummer',
+			TIN: 'Steueridentifikationsnummer (TIN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Rechtliche Hinweise',
+			content:
+				'Alle rechtlichen Schreiben sind per E-Mail oder Post an unsere Rechtsabteilung zu richten:',
+			EMAIL_ADD: 'E-Mail-Adresse',
+			POSTAL_ADD: 'Postanschrift',
+		},
+		ODR: {
+			title: 'Online-Streitbeilegung (ODR)',
+			content:
+				'Headout ist weder bereit noch verpflichtet, an einem Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen. Gemäß den EU-Vorschriften können Sie jedoch über den folgenden Link auf die Plattform der Europäischen Kommission zur Online-Streitbeilegung (ODR) zugreifen:',
+		},
+	},
 	TERMS_OF_USE_CONTENT: {
 		title: 'Headout - Nutzungsbedingungen',
 		lastUpdated: '2. April 2025',

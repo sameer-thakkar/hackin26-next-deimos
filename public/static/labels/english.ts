@@ -871,7 +871,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	RP_SHOW_ALL_REVIEWS: 'Show all reviews',
 	HD_BEST_SELLERS: 'Bestsellers',
 	FT_PRIVACY_POLICY: 'Privacy policy',
-	FT_TERMS_USE: 'Terms of Usage',
+	FT_TERMS_USE: 'Terms of usage',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
 
 	/* Section-1 */
@@ -2492,6 +2492,30 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CANCEL_ANYTIME:
 			'Lock in your spot, pay nothing today, and cancel for free anytime before the experience starts',
 		BEFORE_THE_EXPERIENCE: 'Anytime before the experience starts',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Company details',
+		LEGAL_INFO: {
+			title: 'Legal information',
+			ENTITY_NAME: 'Legal entity name',
+			ADDRESS: 'Correspondence address',
+			AUTH_REP: 'Authorised representatives',
+			REG_NO: 'Company registration number',
+			TIN: 'Tax identification number(TIN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Legal notice',
+			content:
+				'All legal correspondence must be directed to our Legal Department via email or post:',
+			EMAIL_ADD: 'Email address',
+			POSTAL_ADD: 'Postal address',
+		},
+		ODR: {
+			title: 'Online Dispute Resolution (ODR)',
+			content:
+				'Headout is neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board. However, in accordance with EU regulations, you may access the European Commission’s Online Dispute Resolution (ODR) platform via the following link:',
+		},
 	},
 
 	TERMS_OF_USE_CONTENT: {

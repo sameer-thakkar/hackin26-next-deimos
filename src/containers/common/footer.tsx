@@ -6,7 +6,7 @@ import styled, { createGlobalStyle } from 'styled-components';
 // eslint-disable-next-line import/no-unresolved
 import tokens from '@headout/aer/src/tokens/index';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Icon } from '@headout/eevee';
+import { Box, Icon } from '@headout/eevee';
 import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Help from '@headout/onix/web/ui/stroke/Help';
 import Mail from '@headout/onix/web/ui/stroke/Mail';
@@ -62,7 +62,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const breakpoint = 750;
+const breakpoint = 768;
 
 const FooterHeading = styled(LH2)`
 	position: relative;
@@ -141,6 +141,10 @@ const FooterBottomLinks = styled.div<{
 		}
 	}
 
+	.dot {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
+	}
+
 	@media (min-width: ${breakpoint}px) {
 		display: flex;
 		grid-auto-flow: row;
@@ -156,13 +160,7 @@ const FooterBottomLinks = styled.div<{
 		display: flex;
 		flex-wrap: wrap;
 
-		.dot-1 {
-			display: none;
-		}
-
-		a,
-		span {
-			margin-right: 0.625rem;
+		a {
 			margin-bottom: 0.625rem;
 		}
 	}
@@ -312,6 +310,17 @@ const footerSocialMediaContainerStylesOverride = css.raw({
 
 const footerMailIconStylesOverride = css({
 	marginTop: 'space.2',
+});
+
+const footerBottomLinksStyles = css({
+	display: 'flex',
+	justifyContent: 'space-between',
+	gap: '1rem',
+
+	'@media (max-width: 768px)': {
+		width: 'min(100%, 21rem)',
+		gap: 0,
+	},
 });
 
 type FooterElementsProps = {
@@ -728,36 +737,49 @@ const FooterElements = (props: FooterElementsProps) => {
 					isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 					className='FooterBottomLinks'
 				>
-					<StyledFooterLinkCTA>
-						<LinkCTA
-							as='anchor'
-							href={'/terms-of-use'}
-							prefetch={false}
-							text={strings.FT_TERMS_USE}
-							rel='noreferrer noopener'
-							target='_blank'
-							underline={false}
-							size='small'
-						/>
-					</StyledFooterLinkCTA>
-
-					<span className='dot-2' aria-hidden='true'>
-						•
-					</span>
-					<StyledFooterLinkCTA>
-						<LinkCTA
-							as='anchor'
-							href={'/privacy-policy'}
-							text={strings.FT_PRIVACY_POLICY}
-							rel='noreferrer noopener'
-							target='_blank'
-							underline={false}
-							size='small'
-						/>
-					</StyledFooterLinkCTA>
-					<span className='dot-1' aria-hidden='true'>
-						•
-					</span>
+					<Box className={footerBottomLinksStyles}>
+						<StyledFooterLinkCTA>
+							<LinkCTA
+								as='anchor'
+								href={'/terms-of-use'}
+								prefetch={false}
+								text={strings.FT_TERMS_USE}
+								rel='noreferrer noopener'
+								target='_blank'
+								underline={false}
+								size='small'
+							/>
+						</StyledFooterLinkCTA>
+						<span className='dot' aria-hidden='true'>
+							•
+						</span>
+						<StyledFooterLinkCTA>
+							<LinkCTA
+								as='anchor'
+								href={'/privacy-policy'}
+								text={strings.FT_PRIVACY_POLICY}
+								rel='noreferrer noopener'
+								target='_blank'
+								underline={false}
+								size='small'
+							/>
+						</StyledFooterLinkCTA>
+						<span className='dot' aria-hidden='true'>
+							•
+						</span>
+						<StyledFooterLinkCTA>
+							<LinkCTA
+								as='anchor'
+								href={'/company-details'}
+								prefetch={false}
+								text={strings.COMPANY_DETAILS_CONTENT.title}
+								rel='noreferrer noopener'
+								target='_blank'
+								underline={false}
+								size='small'
+							/>
+						</StyledFooterLinkCTA>
+					</Box>
 					<span>
 						© 2014-{new Date().getFullYear()} Headout Inc, 82 Nassau
 						St #60351 New York, NY 10038
