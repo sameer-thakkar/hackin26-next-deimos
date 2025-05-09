@@ -39,6 +39,9 @@ export const DropsExitIntent = ({
 	useExitIntent({
 		enabled: isEnabled,
 		onExitIntent: handleExitIntent,
+		minScrollDepthRatioForExitIntent: 0.7,
+		maxErraticScrollsBeforeExitIntent: 10,
+		inactivityTimeout: 30000,
 	});
 
 	if (!isEnabled) {

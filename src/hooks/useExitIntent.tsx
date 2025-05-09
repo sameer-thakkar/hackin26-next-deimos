@@ -12,6 +12,8 @@ type UseExitIntentOptions = {
 	onExitIntent?: () => void;
 	inactivityTimeout?: number; // time in ms before inactivity triggers exit intent
 	swipeThreshold?: number; // distance in pixels for swipe detection
+	maxErraticScrollsBeforeExitIntent?: number; // max erratic scrolls (frequent direction change) before triggering exit intent
+	minScrollDepthRatioForExitIntent?: number; // Minimum scroll depth ratio before exit intent triggers on rapid scroll to top
 };
 
 const useExitIntent = ({
@@ -24,6 +26,8 @@ const useExitIntent = ({
 	inactivityTimeout = 20000,
 	swipeThreshold = 200,
 	onExitIntent,
+	maxErraticScrollsBeforeExitIntent = 5,
+	minScrollDepthRatioForExitIntent = 0,
 }: UseExitIntentOptions = {}) => {
 	const [isExitIntentDetected, setIsExitIntentDetected] = useState(false);
 	const isMobile = !PlatformUtils.isDesktop();
@@ -32,6 +36,7 @@ const useExitIntent = ({
 	const lastScrollTopRef = useRef<number>(0);
 	const lastScrollDirection = useRef<'up' | 'down' | null>(null);
 	const scrollDirectionChangeCountRef = useRef<number>(0);
+	const maxScrollPosition = useRef<number>(0); // Track the maximum scroll position
 
 	useEffect(() => {
 		// If exit intent is disabled, don't set up any listeners
@@ -178,10 +183,17 @@ const useExitIntent = ({
 					window.scrollY || document.documentElement.scrollTop;
 				const currentDirection =
 					currentScrollTop > lastScrollTopRef.current ? 'down' : 'up';
+				maxScrollPosition.current = Math.max(
+					maxScrollPosition.current,
+					currentScrollTop,
+				);
 				// Detect rapid scroll to top
 				if (
 					lastScrollTopRef.current > currentScrollTop &&
-					currentScrollTop < 100
+					currentScrollTop < 100 &&
+					maxScrollPosition.current /
+						document.documentElement.scrollHeight >=
+						minScrollDepthRatioForExitIntent
 				) {
 					triggerExitIntent();
 				}
@@ -197,8 +209,10 @@ const useExitIntent = ({
 				) {
 					scrollDirectionChangeCountRef.current += 1;
 					lastScrollDirection.current = currentDirection;
-
-					if (scrollDirectionChangeCountRef.current > 5) {
+					if (
+						scrollDirectionChangeCountRef.current >
+						maxErraticScrollsBeforeExitIntent
+					) {
 						triggerExitIntent();
 						scrollDirectionChangeCountRef.current = 0;
 						lastScrollDirection.current = null;
@@ -331,6 +345,8 @@ const useExitIntent = ({
 		onExitIntent,
 		inactivityTimeout,
 		swipeThreshold,
+		minScrollDepthRatioForExitIntent,
+		maxErraticScrollsBeforeExitIntent,
 	]);
 
 	return { isExitIntentDetected, setIsExitIntentDetected };
