@@ -44,7 +44,10 @@ const TopAttractionSectionV2 = ({
 	});
 
 	return (
-		<div className={styles.container}>
+		<div
+			data-qa-marker='qaid-top-attraction-section-v2'
+			className={styles.container}
+		>
 			<TrackScrollIntoView callback={onScrollIntoView}>
 				<FeedSectionHeader className='core-section-header-container'>
 					<LH2 className={'heading-text'}>{sectionHeading}</LH2>

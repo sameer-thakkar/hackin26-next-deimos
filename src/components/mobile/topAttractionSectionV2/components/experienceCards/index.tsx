@@ -54,10 +54,20 @@ const ExperienceCards = ({
 	}, [throttledScroll]);
 
 	return (
-		<div className={styles.experienceCardsWrapper}>
+		<div
+			className={styles.experienceCardsWrapper}
+			data-qa-marker='qaid-experience-cards-wrapper'
+		>
 			<div className={styles.innerWrapper}>
-				<div className={styles.arrow} aria-hidden='true' />
-				<Text className={styles.title}>
+				<div
+					className={styles.arrow}
+					aria-hidden='true'
+					data-qa-marker='qaid-experience-cards-arrow'
+				/>
+				<Text
+					className={styles.title}
+					data-qa-marker='qaid-experience-cards-title'
+				>
 					{
 						strings.TOFU_VERTICAL_COLLECTION_LAYOUT
 							.EXPERIENCES_CARD_TITLE
@@ -66,6 +76,7 @@ const ExperienceCards = ({
 				<div
 					className={styles.container}
 					ref={experienceCardsContainerRef}
+					data-qa-marker='qaid-experience-cards-container'
 				>
 					{totalExperiences > 0
 						? productCards.map(
@@ -105,6 +116,7 @@ const ExperienceCards = ({
 							<div
 								className={styles.viewAllCta}
 								onClick={handleSeeAllCtaClick}
+								data-qa-marker='qaid-experience-cards-see-all-cta'
 							>
 								<Text
 									as='span'

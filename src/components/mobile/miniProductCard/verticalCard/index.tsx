@@ -117,8 +117,15 @@ const MiniVerticalCard = (props: TProps) => {
 		router.push(productUrl);
 	};
 	return (
-		<div onClick={onCardClick} className={classes.container}>
-			<div className={classes.mediaContainer}>
+		<div
+			data-qa-marker='qaid-mini-vertical-card-container'
+			onClick={onCardClick}
+			className={classes.container}
+		>
+			<div
+				className={classes.mediaContainer}
+				data-qa-marker='qaid-mini-vertical-card-product-image'
+			>
 				<Image
 					src={imageUrl}
 					alt={altText || ''}
@@ -140,7 +147,10 @@ const MiniVerticalCard = (props: TProps) => {
 				/>
 			</div>
 			<div className={classes.contentContainer}>
-				<div className={classes.ratingContainer}>
+				<div
+					className={classes.ratingContainer}
+					data-qa-marker='qaid-mini-vertical-card-ratings'
+				>
 					<Ratings
 						ratings={{
 							count: getLocalizedCount(
@@ -156,6 +166,7 @@ const MiniVerticalCard = (props: TProps) => {
 					href={productUrl}
 					passHref
 					legacyBehavior
+					data-qa-marker='qaid-mini-vertical-card-product-link'
 				>
 					<Text
 						className={classes.title}
@@ -165,7 +176,10 @@ const MiniVerticalCard = (props: TProps) => {
 						{displayName}
 					</Text>
 				</Link>
-				<div className={classes.priceContainer}>
+				<div
+					className={classes.priceContainer}
+					data-qa-marker='qaid-mini-vertical-card-price-block'
+				>
 					<PriceBlock
 						listingPrice={listingPrice}
 						newDiscountTag={true}

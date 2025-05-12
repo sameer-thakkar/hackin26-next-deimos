@@ -1,4 +1,4 @@
-import React, {useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 // eslint-disable-next-line import/no-named-as-default
 import Router, { withRouter } from 'next/router';

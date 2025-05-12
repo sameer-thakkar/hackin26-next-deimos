@@ -105,11 +105,23 @@ const VerticalCollectionCard = ({
 		<div
 			id={`vertical-collection-card-${index}`}
 			onClick={handleCollectionCardClick}
+			data-qa-marker='qaid-vertical-collection-card-wrapper'
 		>
-			<div ref={cardRef} className={styles.card}>
-				<div className={styles.imageContainer}>
+			<div
+				ref={cardRef}
+				className={styles.card}
+				data-qa-marker='qaid-vertical-collection-card-container'
+			>
+				<div
+					className={styles.imageContainer}
+					data-qa-marker='qaid-vertical-collection-card-image-container'
+				>
 					{index + 1 && (
-						<Text as='span' className={styles.rankContainer}>
+						<Text
+							as='span'
+							className={styles.rankContainer}
+							data-qa-marker='qaid-vertical-collection-card-rank'
+						>
 							<Image
 								className={styles.imageStyles}
 								src={COLLECTION_CARD_RANK_FONTS[index]}
@@ -130,11 +142,18 @@ const VerticalCollectionCard = ({
 					/>
 				</div>
 
-				<div className={styles.details}>
+				<div
+					className={styles.details}
+					data-qa-marker='qaid-vertical-collection-card-details'
+				>
 					<div className={styles.detailsTop}>
 						<div className={styles.descriptor}>
 							{ratings?.ratingsCount && (
-								<Text as='span' className={styles.rating}>
+								<Text
+									as='span'
+									className={styles.rating}
+									data-qa-marker='qaid-vertical-collection-card-rating'
+								>
 									<StarSvg
 										className={styles.ratingStar}
 										role='img'
@@ -144,6 +163,7 @@ const VerticalCollectionCard = ({
 										as='span'
 										className={styles.averageRating}
 										aria-hidden='true'
+										data-qa-marker='qaid-vertical-collection-card-avg-rating'
 									>
 										{ratings?.averageRating?.toPrecision(2)}
 									</Text>
@@ -151,6 +171,7 @@ const VerticalCollectionCard = ({
 										as='span'
 										className={styles.ratingsCount}
 										aria-hidden='true'
+										data-qa-marker='qaid-vertical-collection-card-rating-count'
 									>
 										(
 										{getLocalizedCount(
@@ -164,12 +185,16 @@ const VerticalCollectionCard = ({
 							<Text
 								as='h3'
 								className={`${styles.header} ${styles.collectionName}`}
+								data-qa-marker='qaid-vertical-collection-card-title'
 							>
 								{displayName}
 							</Text>
 						</div>
 
-						<div className={styles.bookings}>
+						<div
+							className={styles.bookings}
+							data-qa-marker='qaid-vertical-collection-card-bookings'
+						>
 							<div className={styles.bookingsImageContainer}>
 								<div className={styles.bookingsProfileImg}>
 									<Image
@@ -192,20 +217,32 @@ const VerticalCollectionCard = ({
 									/>
 								</div>
 							</div>
-							<Text as='label' className={styles.bookingsLabel}>
+							<Text
+								as='label'
+								className={styles.bookingsLabel}
+								data-qa-marker='qaid-vertical-collection-card-bookings-count'
+							>
 								{lastMonthBookingCount?.visibleBookingsCount ??
 									'10K'}
 								+ {bookingsLabel}
 							</Text>
 						</div>
 
-						<Text as='span' className={styles.collectionSubtext}>
+						<Text
+							as='span'
+							className={styles.collectionSubtext}
+							data-qa-marker='qaid-vertical-collection-card-subtext'
+						>
 							{subtext}
 						</Text>
 					</div>
 
 					{priceLabel && (
-						<Text as='span' className={styles.priceLink}>
+						<Text
+							as='span'
+							className={styles.priceLink}
+							data-qa-marker='qaid-vertical-collection-card-price'
+						>
 							<Text as='span'>{priceLabel}</Text>
 							<div
 								className={
@@ -213,6 +250,7 @@ const VerticalCollectionCard = ({
 										? styles.upArrow
 										: 'down-arrow'
 								}
+								data-qa-marker='qaid-vertical-collection-card-arrow'
 							>
 								<DownNoTailArrowSvg
 									className={styles.priceLinkSvg}

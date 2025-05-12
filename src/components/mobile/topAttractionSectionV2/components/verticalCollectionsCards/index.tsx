@@ -73,11 +73,18 @@ const VerticalCollectionCards = ({
 		useFetchCollectionProducts(filteredCollections);
 
 	return (
-		<div ref={collectionsWrapperRef} className={styles.verticalCarousel}>
+		<div
+			ref={collectionsWrapperRef}
+			className={styles.verticalCarousel}
+			data-qa-marker='qaid-vertical-collections-carousel-wrapper'
+		>
 			<RenderOneOf
 				positionalConditions={[isFetchingProducts, !isFetchingProducts]}
 			>
-				<div className={styles.skeletonContainer}>
+				<div
+					className={styles.skeletonContainer}
+					data-qa-marker='qaid-vertical-collections-carousel-skeleton-container'
+				>
 					{Array(4)
 						.fill(null)
 						.map((_, index) => (
@@ -90,7 +97,10 @@ const VerticalCollectionCards = ({
 				{filteredCollections
 					?.slice(0, visibleCollectionsCnt)
 					?.map((collection: any, index: number) => (
-						<div key={collection.id}>
+						<div
+							key={collection.id}
+							data-qa-marker='qaid-vertical-collections-carousel-card-wrapper'
+						>
 							<VerticalCollectionCard
 								index={index}
 								lang={lang}
@@ -127,6 +137,7 @@ const VerticalCollectionCards = ({
 						ref={showMoreCtaRef}
 						onClick={handleShowMoreClick}
 						className={styles.seeAllCta}
+						data-qa-marker='qaid-vertical-collections-carousel-see-all-button'
 					>
 						{ctaLabel}
 					</button>

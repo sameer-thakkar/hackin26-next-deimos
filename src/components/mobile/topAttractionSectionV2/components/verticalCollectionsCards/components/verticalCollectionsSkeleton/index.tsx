@@ -8,21 +8,42 @@ const VerticalCollectionCardSkeleton = ({ rank }: { rank: number }) => {
 		<div>
 			<div
 				className={styles.card}
-				data-qa-marker='collection-card-skeleton'
+				data-qa-marker='qaid-vertical-collection-card-skeleton'
 			>
-				<div className={styles.imageContainer} />
+				<div
+					className={styles.imageContainer}
+					data-qa-marker='qaid-vertical-collection-card-image'
+				/>
 
-				<div className={styles.details}>
+				<div
+					className={styles.details}
+					data-qa-marker='qaid-vertical-collection-card-details'
+				>
 					<div className={styles.detailsTop}>
-						<div className={styles.rating} />
-						<div className={styles.header} />
+						<div
+							className={styles.rating}
+							data-qa-marker='qaid-vertical-collection-card-rating'
+						/>
+						<div
+							className={styles.header}
+							data-qa-marker='qaid-vertical-collection-card-header'
+						/>
 
-						<div className={styles.bookings} />
+						<div
+							className={styles.bookings}
+							data-qa-marker='qaid-vertical-collection-card-bookings'
+						/>
 
-						<div className={styles.collectionSubtext} />
+						<div
+							className={styles.collectionSubtext}
+							data-qa-marker='qaid-vertical-collection-card-subtext'
+						/>
 					</div>
 
-					<div className={styles.priceLink} />
+					<div
+						className={styles.priceLink}
+						data-qa-marker='qaid-vertical-collection-card-price'
+					/>
 				</div>
 			</div>
 
