@@ -15,7 +15,7 @@ const DrawerWrapper = styled.div<{ $isSelectScreenExperiment?: boolean }>`
 	position: fixed;
 	bottom: 0;
 	left: 0;
-	z-index: 1001;
+	z-index: 100001;
 	background: ${colors.WHITE};
 	border-radius: 1.25rem 1.25rem 0px 0px;
 	padding: 1.5rem 1.5rem 2rem;
@@ -26,6 +26,9 @@ const DrawerWrapper = styled.div<{ $isSelectScreenExperiment?: boolean }>`
 	${({ $isSelectScreenExperiment }) =>
 		$isSelectScreenExperiment &&
 		`width: 100vw; right: 0; left: auto; bottom: 0; margin-bottom: -2.5rem;`}
+	height: 100%;
+	display: flex;
+	flex-direction: column;
 `;
 
 const DrawerContainer = styled.div<{ $drawerStyles: any }>`
@@ -46,6 +49,7 @@ const CoreDrawerText = styled.div`
 		display: grid;
 		grid-row-gap: 1.5rem;
 	}
+	flex: 1;
 	span,
 	p {
 		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};

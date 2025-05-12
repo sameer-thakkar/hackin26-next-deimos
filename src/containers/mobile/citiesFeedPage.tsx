@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -23,6 +23,7 @@ import {
 	shouldShowDropsBanner,
 } from 'Components/common/AppDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -46,6 +47,7 @@ import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ItinerariesBlogSection from 'Components/mobile/itinerariesBlogSection';
+import ReelsSection from 'Components/mobile/reelsSection';
 import TopAttractionSection, {
 	FeedSectionHeader,
 } from 'Components/mobile/topAttractionSection';
@@ -83,6 +85,7 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
+	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -111,7 +114,7 @@ import {
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -387,6 +390,22 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
+	const isUser = useSelector(state => !isBot(state));
+	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
+		pageType,
+		cityCode,
+		paramLang,
+	});
+	const shouldResolveTofuM5Experiment =
+		isUser &&
+		shouldShowRevampedCityPage &&
+		paramLang === 'en' &&
+		cityCode === 'PARIS';
+	const cityPageM5Variant = useABTesting({
+		shouldResolveVariant: shouldResolveTofuM5Experiment,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
+	});
+
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -448,12 +467,10 @@ const CitiesPageElements = ({
 	};
 
 	if (!citiesMap) return null;
+	if (shouldResolveTofuM5Experiment && cityPageM5Variant === null)
+		return <BrandLoader isLoading />;
 
-	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
-		pageType,
-		cityCode,
-		paramLang,
-	});
+	const shouldShowTofuM5 = cityPageM5Variant === VARIANTS.CITY_PAGE_REVAMPED;
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
@@ -568,7 +585,12 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
-					<Conditional if={shouldShowPersonaSection}>
+					<Conditional if={shouldShowTofuM5}>
+						<ReelsSection showBackgroundGradient />
+					</Conditional>
+					<Conditional
+						if={!shouldShowTofuM5 && shouldShowPersonaSection}
+					>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(
 								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -641,7 +663,18 @@ const CitiesPageElements = ({
 						</LazyComponent>
 					))}
 				</Conditional>
+
 				<Conditional if={shouldShowRevampedCityPage}>
+					<Conditional
+						if={shouldShowTofuM5 && shouldShowPersonaSection}
+					>
+						<PersonaAffinityEntryBox
+							onScrollIntoView={trackSectionViews(
+								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
+								CITY_PAGE.PERSONA_AFFINITY,
+							)}
+						/>
+					</Conditional>
 					<CityPageProductFeed
 						cityCode={cityCode}
 						cityDisplayName={cityDisplayName}

@@ -1,6 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
-import Stories from 'react-insta-stories';
-import type { Story } from 'react-insta-stories/dist/interfaces';
+import { useEffect, useRef, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -16,16 +14,15 @@ import { getCurrentCity, getCurrentCityCode } from 'Utils/stateUtils';
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import MobileCarousel from '../mobileCarousel';
-
+import InstaStory from './components/instaStory';
+import ReelWidget from './components/reelsWidget';
 import { CITY_STORIES } from './constants';
-import { ReelInfoBottomBar } from './infoBar';
-import ReelTile from './reelTile';
-import { StoryHeader } from './storyHeader';
-import { sectionStyles } from './styles';
+import StoryHeader from './storyHeader';
+import { reelsContainerStyles } from './styles';
 
 const SHOW_REEL_POPUP_HASH = 'showReelPopup';
 let hasFiredOnce = false;
+
 const ReelsSection = ({
 	isContentDrawer,
 
@@ -50,7 +47,7 @@ const ReelsSection = ({
 		state => getCurrentCity(state)?.displayName,
 	);
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
-	const styles = sectionStyles();
+	const styles = reelsContainerStyles();
 	useEffect(() => {
 		if (isOnScreen && !hasFiredOnce) {
 			hasFiredOnce = true;
@@ -101,7 +98,7 @@ const ReelsSection = ({
 		}
 
 		const targetCard = cards[cardIndex];
-		const cardOffsetLeft = targetCard.offsetLeft - 16; // Position of the card relative to the container
+		const cardOffsetLeft = targetCard.offsetLeft - 16;
 
 		carouselContainer.scrollTo({
 			left: cardOffsetLeft,
@@ -109,21 +106,13 @@ const ReelsSection = ({
 		});
 
 		router.back();
+		setReelPopupOpen(false);
 	};
 
-	const onNextReel = () => {
-		if (reelIndex < stories.length - 1)
-			setReelIndex(index =>
-				index < stories.length - 1 ? index + 1 : index,
-			);
-		else closeReelPopup();
-	};
-	const onPreviousReel = () => {
-		setReelIndex(index => (index > 0 ? index - 1 : index));
-	};
 	const containerClassname = showBackgroundGradient ? 'gradient' : '';
 	const stories = CITY_STORIES?.[currentCityCode] ?? [];
 	if (stories.length === 0) return null;
+
 	return (
 		<div
 			className={cx(styles.sectionContainer, containerClassname)}
@@ -138,21 +127,16 @@ const ReelsSection = ({
 			>
 				{strings.STEAL_RECOMMENDATIONS_FROM_EXPERTS}
 			</Text>
-			<MobileCarousel ref={carouselRef} gridSpace='small'>
-				{stories.map((story, index) => (
-					<ReelTile
-						key={index}
-						poster={story[0].poster}
-						openReelPopup={() => openReelPopup(index)}
-						creatorId={story[0].creatorInfo.instaId}
-					/>
-				))}
-			</MobileCarousel>
+			<ReelWidget
+				carouselRef={carouselRef}
+				stories={stories}
+				openReelPopup={openReelPopup}
+			/>
 			<Drawer
 				position={'right'}
 				customTransition='rtl'
 				isOpen={reelPopupOpen}
-				customZIndex={100002}
+				customZIndex={1000002}
 				fullWidth={true}
 				focusTrap={false}
 				backdrop={true}
@@ -162,31 +146,10 @@ const ReelsSection = ({
 			>
 				<div className={styles.reelContainer}>
 					<StoryHeader closeReelPopup={closeReelPopup} />
-					<Stories
-						stories={stories[reelIndex] as Story[]}
-						defaultInterval={1500}
-						width={'100%'}
-						height={'100%'}
-						onNext={onNextReel}
-						onPrevious={onPreviousReel}
-						progressContainerStyles={{
-							marginTop: '45px',
-							width: '100%',
-							padding: '0 1rem',
-						}}
-						progressWrapperStyles={{
-							borderRadius: '12px',
-							backgroundColor: 'rgba(255, 255, 255, 0.3)',
-							height: '4px',
-							overflow: 'hidden',
-						}}
-					/>
-					<ReelInfoBottomBar
-						profileImageUrl={
-							stories[reelIndex][0].creatorInfo.profileImage
-						}
-						name={stories[reelIndex][0].creatorInfo.name}
-						instaId={stories[reelIndex][0].creatorInfo.instaId}
+					<InstaStory
+						stories={stories}
+						reelIndex={reelIndex}
+						closeHandler={closeReelPopup}
 					/>
 				</div>
 			</Drawer>

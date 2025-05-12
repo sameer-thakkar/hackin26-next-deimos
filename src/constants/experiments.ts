@@ -65,6 +65,7 @@ const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
 const PAYMENT_RETRY_EXPERIMENT_MWEB = 'Payment Retry Experiment Mweb';
 const MWEB_DROPS_EXPERIMENT = 'Mweb Drops Experiment';
+const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
@@ -94,6 +95,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
 	MWEB_DROPS_EXPERIMENT,
+	TOFU_CITY_PAGE_M5,
 };
 
 export const EXPERIMENTS = {
@@ -229,5 +231,10 @@ export const EXPERIMENTS = {
 			VARIANTS.LOAD_USER_RECORDING_SCRIPT,
 		],
 		[98, 2],
+	),
+	[TOFU_CITY_PAGE_M5]: new Experiment(
+		TOFU_CITY_PAGE_M5,
+		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
+		[100, 0],
 	),
 };

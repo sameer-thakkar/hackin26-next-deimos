@@ -118,6 +118,11 @@ const StyledDrawer = styled.div<{
 }>`
 	${({ position }) => ({ ...position })};
 	z-index: ${props => props.zIndex};
+	height: 100%;
+	width: 100%;
+	position: fixed;
+	top: 0;
+	left: 0;
 `;
 
 //hook to maintain the CSS transitioning state of the drawer
@@ -224,7 +229,6 @@ const Drawer = forwardRef<HTMLDivElement, TDrawerPropsCommon>(
 			if (!bodyRef.current || !portalRootRef.current) return;
 
 			bodyRef.current.appendChild(portalRootRef.current);
-			const portal = portalRootRef.current;
 			const bodyEl = bodyRef.current;
 
 			return () => {

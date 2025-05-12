@@ -1,6 +1,9 @@
 import { useSelector } from 'react-redux';
 
+import { Text } from '@headout/eevee';
+
 import Image from 'Components/common/image';
+import VideoCollectionCardsCarousel from 'Components/mobile/reelsSection/videoCollectionCardsCarousel';
 
 import {
 	getCollectionCardById,
@@ -10,11 +13,9 @@ import {
 
 import type { TCollection } from 'ReduxTypes/collection';
 
-import { VideoCollectionCardsCarousel } from '../mustDoThingsVideo/components/slideInOverlay';
+import { storyInfoBarStyles } from './styles';
 
-import { reelInfoBarStyles } from './styles';
-
-export const ReelInfoBottomBar = ({
+const StoryInfoBar = ({
 	profileImageUrl,
 	name,
 	instaId,
@@ -46,7 +47,7 @@ export const ReelInfoBottomBar = ({
 		image: collection.cardImageUrl,
 	}));
 
-	const styles = reelInfoBarStyles();
+	const styles = storyInfoBarStyles();
 
 	return (
 		<div className={styles.infoBarContainer}>
@@ -59,8 +60,8 @@ export const ReelInfoBottomBar = ({
 					height={36}
 				/>
 				<div className={styles.nameIdContainer}>
-					<p className={styles.creatorName}>{name}</p>
-					<p className={styles.creatorId}>{instaId}</p>
+					<Text className={styles.creatorName}>{name}</Text>
+					<Text className={styles.creatorId}>{instaId}</Text>
 				</div>
 			</div>
 			<VideoCollectionCardsCarousel
@@ -69,3 +70,5 @@ export const ReelInfoBottomBar = ({
 		</div>
 	);
 };
+
+export default StoryInfoBar;
