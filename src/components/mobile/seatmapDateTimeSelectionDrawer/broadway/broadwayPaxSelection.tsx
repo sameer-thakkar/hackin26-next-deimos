@@ -130,20 +130,31 @@ export const BroadwayPaxSelection = ({
 					<BottomsheetBack />
 				</div>
 				<div className='content'>
-					<div className='heading'>{product?.name}</div>
+					<div className='heading' data-qa-marker='tour-heading'>
+						{product?.name}
+					</div>
 					<div className={subheadingWrapperStyles}>
-						<div className='subHeading'>
+						<div
+							className='subHeading'
+							data-qa-marker='date-header'
+						>
 							{getHumanReadableDate(selectedDate)}
 						</div>
 						<div className={delimiterStyles} />
-						<div className='subHeading'>
+						<div
+							className='subHeading'
+							data-qa-marker='time-header'
+						>
 							{getHumanReadableTime(selectedTime)}
 						</div>
 					</div>
 				</div>
 			</div>
 			<div className={paxContentWrapperStyles}>
-				<div className='contentHeading'>
+				<div
+					className='contentHeading'
+					data-qa-marker='calendar-pax-selector-header'
+				>
 					{strings.CP_SELECT_NUMBER_OF_TIX}
 				</div>
 				<Conditional if={pricing}>

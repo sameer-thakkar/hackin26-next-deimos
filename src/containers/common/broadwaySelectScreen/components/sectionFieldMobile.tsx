@@ -101,7 +101,11 @@ export const SelectionFieldMobile = ({
 					))}
 				</div>
 				<div
-					data-qa-marker='broadway-selection-edit-icon'
+					data-qa-marker={
+						isDate
+							? 'broadway-selection-edit-date-icon'
+							: 'broadway-selection-edit-time-icon'
+					}
 					className='edit-icon'
 				>
 					<EditSmall />
