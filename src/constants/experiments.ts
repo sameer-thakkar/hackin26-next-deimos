@@ -235,6 +235,6 @@ export const EXPERIMENTS = {
 	[TOFU_CITY_PAGE_M5]: new Experiment(
 		TOFU_CITY_PAGE_M5,
 		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
-		[100, 0],
+		[90, 10],
 	),
 };
