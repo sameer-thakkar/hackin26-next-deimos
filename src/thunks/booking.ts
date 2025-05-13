@@ -201,6 +201,8 @@ export const handleBookingError =
 						COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
 						err.localisedMessage || err.message,
 					);
+				} else {
+					Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
 				}
 				if (!window?.location.href.includes('/retry-payment')) {
 					Cookies.set(

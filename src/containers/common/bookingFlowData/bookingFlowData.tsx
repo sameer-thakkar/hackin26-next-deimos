@@ -817,6 +817,8 @@ class BookingFlowData extends Component<
 					COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
 					localizedErrorMessage,
 				);
+			} else {
+				Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
 			}
 
 			return bookingFlowReplace({
