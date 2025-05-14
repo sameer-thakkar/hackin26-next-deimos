@@ -3750,4 +3750,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	SUCCESSFULLY_SIGNED_IN: 'Pronto! Você está conectado.',
 	SIGN_IN_FAILED: 'Erro ao acessar a conta. Tente novamente!',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Escolha uma das opções abaixo',
 };

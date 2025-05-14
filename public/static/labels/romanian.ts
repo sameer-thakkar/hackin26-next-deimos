@@ -2110,4 +2110,6 @@ export const RO = {
 
 	SUCCESSFULLY_SIGNED_IN: 'V-ați conectat cu succes!',
 	SIGN_IN_FAILED: 'Conectarea a eșuat. Încercați din nou.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Selectați una dintre opțiunile de mai jos',
 };

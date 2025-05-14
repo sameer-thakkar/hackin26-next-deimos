@@ -1,3 +1,4 @@
+import Router from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
 import groupBy from 'lodash.groupby';
 
@@ -1267,6 +1268,8 @@ export const getCancellationPolicyString = ({
 	bookingId?: string | null;
 	returnValuesInsteadOfString?: boolean;
 }) => {
+	const lang =
+		typeof window !== 'undefined' ? Router?.query?.lang ?? 'en' : 'en';
 	const { cancellable, cancellableUpTo: cancellableUptoMinutes } =
 		cancellationPolicy;
 	const { reschedulable, reschedulableUpTo: reschedulableUptoMinutes } =
@@ -1311,10 +1314,11 @@ export const getCancellationPolicyString = ({
 				: reschedulableUptoHours,
 		});
 		amendableTime = time;
+		const dateFormat = lang === 'de' ? 'DD. MMM YYYY' : 'MMM DD, YYYY';
 		amendableDate = dayjs(
 			`${date} ${month}, ${year}`,
 			'D MMMM, YYYY',
-		).format('MMM DD, YYYY');
+		).format(dateFormat);
 	}
 
 	if (!cancellable && !reschedulable) {

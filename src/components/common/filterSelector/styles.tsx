@@ -140,16 +140,15 @@ export const FilterSelectorListItem = styled.div<{
 		}
 		.closest-availability {
 			cursor: pointer;
-			display: flex;
-			align-items: center;
-			gap: 0.25rem;
-			.right-arrow-chevron {
-				margin-top: 2px;
-			}
-			span {
-				${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
-				text-decoration: underline;
-				color: ${COLORS.TEXT.PEACHY_ORANGE_3};
+			div {
+				display: flex;
+				align-items: center;
+				div {
+					margin: 0;
+				}
+				svg {
+					margin-top: 0.1875rem;
+				}
 			}
 		}
 	}

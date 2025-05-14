@@ -35,6 +35,7 @@ import { ChevronDown } from 'Assets/svg/tourListPage';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { trackEvent } from 'Utils/analytics';
+import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -258,6 +259,7 @@ export const VariantCards = ({
 					name,
 					listingPrice: productListingPrice,
 				} = variant;
+				const finalVariantInfo = cleanupVariantInfo(variantInfo);
 
 				const description =
 					variantInfo?.split?.('\n')?.[0]?.slice(2)?.trim?.() ?? '';
@@ -454,10 +456,10 @@ export const VariantCards = ({
 								showHopOnHopOffRevampExperiment
 							}
 						>
-							<Conditional if={variantInfo}>
+							<Conditional if={finalVariantInfo}>
 								<div className='variant-card-description description'>
 									<ReactMarkdownRenderer
-										markdown={variantInfo}
+										markdown={finalVariantInfo}
 									/>
 								</div>
 							</Conditional>
@@ -658,7 +660,7 @@ export const VariantCards = ({
 			$showSelectPageDwebExp={showSelectPageDwebExperiment}
 		>
 			<Conditional if={sortedVariantList.length > 1}>
-				<LP className={headingStyles}>
+				<LP className={headingStyles(showHoHoExperimentV2)}>
 					{strings.VP_TITLE_SELECT_PREFERENCE}
 				</LP>
 			</Conditional>
@@ -697,7 +699,10 @@ export const VariantCards = ({
 	);
 };
 
-const headingStyles = css({
-	textStyle: 'Semantics/Heading/Medium',
-	margin: '0 0 1rem 1rem',
-});
+const headingStyles = (showHohoExperimentV2: boolean) =>
+	css({
+		textStyle: showHohoExperimentV2
+			? 'Semantics/Heading/Small'
+			: 'Semantics/Heading/Medium',
+		margin: '0 0 1rem 1rem',
+	});

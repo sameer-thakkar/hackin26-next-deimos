@@ -2104,4 +2104,6 @@ export const RU = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Вы успешно вошли!',
 	SIGN_IN_FAILED: 'Не удалось войти. Пожалуйста, попробуйте снова.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Пожалуйста выберите один из вариантов внизу',
 };

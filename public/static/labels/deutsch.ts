@@ -1817,7 +1817,7 @@ export const DE = {
 			'Diese Tickets können nicht storniert werden. Sie können jedoch bis zum {0} um {1} Ortszeit verschoben werden.',
 
 		CANCELLABLE_UNTIL_TIME:
-			'Diese Tickets können bis um {0} Uhr (Ortszeit) am {1} kostenlos storniert werden.',
+			'Diese Tickets können bis um {0} Uhr (Ortszeit)  am {1} kostenlos storniert werden.',
 	},
 
 	VALIDITY: {
@@ -3682,4 +3682,5 @@ export const DE = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Ihre Anmeldung war erfolgreich!',
 	SIGN_IN_FAILED: 'Anmeldung fehlgeschlagen. Versuchen Sie es erneut.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Bitte wählen Sie eine Option aus.',
 };

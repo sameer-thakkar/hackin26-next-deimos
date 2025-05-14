@@ -3283,4 +3283,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
 	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',
 };

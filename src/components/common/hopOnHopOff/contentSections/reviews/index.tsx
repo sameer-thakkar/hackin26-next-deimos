@@ -60,8 +60,13 @@ const HopOnHopOffReviewsSection = ({
 	const product = useSelector(state => getProduct(state, tgid));
 
 	const { reviewsDetails, topReviews } = product;
-	const { averageRating, reviewsCount, showRatings, reviewCountries } =
-		reviewsDetails;
+	const {
+		averageRating,
+		reviewsCount,
+		showRatings,
+		reviewCountries,
+		ratingsSplit,
+	} = reviewsDetails;
 
 	const isMobile = !PlatformUtils.isDesktop();
 
@@ -85,10 +90,11 @@ const HopOnHopOffReviewsSection = ({
 					reviewCountries={reviewCountries}
 					averageRating={averageRating}
 					showCount={5}
-					collapsed
+					collapsed={!isMobile}
 					compactHeader
 					totalReviews={reviewsCount}
 					showSortOption={true}
+					ratingsSplit={ratingsSplit}
 				/>
 			</ReviewSectionWrapper>
 		</>

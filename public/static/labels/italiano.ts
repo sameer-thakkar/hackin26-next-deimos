@@ -3728,4 +3728,5 @@ export const IT = {
 
 	SUCCESSFULLY_SIGNED_IN: "Hai effettuato l'accesso!",
 	SIGN_IN_FAILED: 'Accesso non riuscito. Riprova.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Seleziona una delle seguenti opzioni',
 };

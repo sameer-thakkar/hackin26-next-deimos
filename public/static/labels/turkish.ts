@@ -2090,4 +2090,6 @@ export const TR = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Başarıyla giriş yaptınız!',
 	SIGN_IN_FAILED: 'Giriş yapılamadı. Lütfen tekrar deneyin.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Lütfen aşağıdaki seçenekler arasından seçim yapın',
 };

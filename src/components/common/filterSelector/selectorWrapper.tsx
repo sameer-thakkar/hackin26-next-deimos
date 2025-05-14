@@ -203,7 +203,7 @@ export const FilterSelectorWrapper = ({
 						<ErrorState>
 							<InfoCircle width={16} />
 							<Text className='error-text'>
-								Please select an option from below
+								{strings.DROPDOWN_EMPTY_STATE_ERROR_MESSAGE}
 							</Text>
 						</ErrorState>
 					</Conditional>

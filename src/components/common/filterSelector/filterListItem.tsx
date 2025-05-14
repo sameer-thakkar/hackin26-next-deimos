@@ -3,8 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import dayjs from 'dayjs';
 
 import { Dropdown, Link } from '@headout/eevee';
-import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
-import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 
 import Conditional from 'Components/common/conditional';
 import type { FilterListItemProps } from 'Components/common/filterSelector/inteface';
@@ -149,10 +148,15 @@ export const FilterListItem = ({
 				</div>
 				<Conditional if={!isSoldOut && showClosestAvailable}>
 					<Link
+						className='closest-availability'
 						heavy={false}
 						as='button'
-						leadingIcon={<Calendar height={12} width={12} />}
-						trailingIcon={<ChevronRight height={12} width={12} />}
+						leadingIcon={
+							<InfoCircle
+								height={isDesktop ? '1rem' : '0.75rem'}
+								width={isDesktop ? '1rem' : '0.75rem'}
+							/>
+						}
 						linkType='oceanblue'
 						data-qa-marker='language-closest-availability-cta'
 						size='small'

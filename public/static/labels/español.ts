@@ -3733,4 +3733,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	SUCCESSFULLY_SIGNED_IN: 'Has iniciado sesión correctamente.',
 	SIGN_IN_FAILED: 'Error al iniciar sesión. Inténtalo de nuevo.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Selecciona una de las siguientes opciones',
 };

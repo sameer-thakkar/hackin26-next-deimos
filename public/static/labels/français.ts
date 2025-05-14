@@ -3788,4 +3788,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SUCCESSFULLY_SIGNED_IN: 'Vous vous êtes connecté·e avec succès !',
 	SIGN_IN_FAILED: 'La connexion a échoué. Veuillez réessayer.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Veuillez choisir une option ci-dessous',
 };

@@ -2096,4 +2096,5 @@ export const DA = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Du er logget ind!',
 	SIGN_IN_FAILED: 'Log ind mislykkedes. Prøv igen.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Vælg en mulighed nedenfor',
 };

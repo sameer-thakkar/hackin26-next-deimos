@@ -2084,4 +2084,5 @@ export const SV = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Du är inloggad!',
 	SIGN_IN_FAILED: 'Inloggningen misslyckades. Försök igen.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Välj ett av alternativen nedan',
 };

@@ -2105,4 +2105,5 @@ export const PL = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Logowanie zakończone pomyślnie!',
 	SIGN_IN_FAILED: 'Logowanie nie powiodło się. Spróbuj ponownie.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Wybierz jedną z poniższych opcji',
 };

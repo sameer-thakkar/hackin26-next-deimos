@@ -3131,4 +3131,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	SUCCESSFULLY_SIGNED_IN: 'Je bent aangemeld!',
 	SIGN_IN_FAILED: 'Aanmelden mislukt. Probeer het opnieuw!',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Kies een optie hieronder',
 };
