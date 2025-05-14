@@ -309,7 +309,7 @@ export const CITY_STORIES: {
 				'https://headout-videos-hls.imgix.video/3 French Pastries - Preview.mp4?fm=hls',
 			type: 'video',
 			poster: {
-				url: 'https://cdn-imgix-open.headout.com/tofu/paris-pastries.png',
+				url: 'https://cdn-imgix-open.headout.com/tofu/best-pastries-paris.png',
 				alt: 'Marcus & Chelsey in Paris',
 			},
 			viewsCount: '284K',
@@ -333,7 +333,7 @@ export const CITY_STORIES: {
 			type: 'video',
 			viewsCount: '43K',
 			poster: {
-				url: 'https://cdn-imgix-open.headout.com/tofu/what-not-to-do-paris.png',
+				url: 'https://cdn-imgix-open.headout.com/tofu/what-not-to-do-in-paris.png',
 				alt: 'What NOT to do!',
 			},
 			header: {
