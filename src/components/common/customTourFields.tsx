@@ -22,6 +22,10 @@ import Conditional from 'Components/common/conditional';
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
 import {
+	getUserFieldQaMarker,
+	UserFieldQAMarkerType,
+} from 'Utils/bookingFlowUtils';
+import {
 	getGuestList,
 	getTourPriceProfile,
 	getTourSelectionState,
@@ -216,6 +220,12 @@ const CustomTourFields = ({
 									}
 									chevronStroke={chevronStroke}
 									unStyled
+									wrapperProps={{
+										'data-qa-marker': getUserFieldQaMarker(
+											displayNameLabel,
+											UserFieldQAMarkerType.DROP_DOWN,
+										),
+									}}
 								/>
 							)}
 						</FloatingDropdown>
@@ -249,6 +259,12 @@ const CustomTourFields = ({
 											: ''
 									}
 									options={formattedValues}
+									wrapperProps={{
+										'data-qa-marker': getUserFieldQaMarker(
+											displayNameLabel,
+											UserFieldQAMarkerType.DROP_DOWN,
+										),
+									}}
 								/>
 							</FormElement>
 						</FieldWrapper>
@@ -278,6 +294,10 @@ const CustomTourFields = ({
 							id={customID}
 							required
 							unStyled
+							data-qa-marker={getUserFieldQaMarker(
+								displayNameLabel,
+								UserFieldQAMarkerType.INPUT_BOX,
+							)}
 						/>
 					</FloatingTextField>
 				) : (
@@ -305,6 +325,10 @@ const CustomTourFields = ({
 								className={`${
 									showErrorMessage ? 'input-error' : ''
 								}`}
+								data-qa-marker={getUserFieldQaMarker(
+									displayNameLabel,
+									UserFieldQAMarkerType.INPUT_BOX,
+								)}
 							/>
 						</FormElement>
 					</FieldWrapper>

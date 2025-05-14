@@ -30,7 +30,12 @@ import {
 	trackCheckoutFieldAdded,
 	trackEvent,
 } from 'Utils/analytics';
-import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	getUserFieldQaMarker,
+	getUserFieldQAMarkers,
+	isComboVariant,
+	UserFieldQAMarkerType,
+} from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
 	getGuestList,
@@ -781,6 +786,12 @@ class CustomFields extends React.Component<any, any> {
 							}
 							chevronStroke={chevronStroke}
 							unStyled
+							wrapperProps={{
+								'data-qa-marker': getUserFieldQaMarker(
+									displayNameLabel,
+									UserFieldQAMarkerType.DROP_DOWN,
+								),
+							}}
 						/>
 					)}
 				</FloatingDropdown>
@@ -814,6 +825,10 @@ class CustomFields extends React.Component<any, any> {
 					ariaDescribedBy={`${customID}-error`}
 					required
 					unStyled
+					data-qa-marker={getUserFieldQaMarker(
+						displayNameLabel,
+						UserFieldQAMarkerType.INPUT_BOX,
+					)}
 				/>
 			</FloatingTextField>
 		);

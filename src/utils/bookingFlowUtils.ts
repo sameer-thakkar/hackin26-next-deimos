@@ -2076,7 +2076,30 @@ export const getUserFieldQAMarkers = (identifier: string) => ({
 	error: `${identifier}-error`,
 	inputBox: `${identifier}-input-box`,
 	label: `${identifier}-label`,
+	dropdown: `${identifier}-dropdown`,
 });
+
+export enum UserFieldQAMarkerType {
+	TITLE = 'title',
+	SUBTEXT = 'subtext',
+	ERROR = 'error',
+	INPUT_BOX = 'inputBox',
+	LABEL = 'label',
+	DROP_DOWN = 'dropdown',
+}
+
+export const getUserFieldQAMarkerNamePrefix = (fieldName: string) => {
+	return fieldName.toLowerCase().split(' ').join('-');
+};
+
+export const getUserFieldQaMarker = (
+	identifier: string,
+	type: UserFieldQAMarkerType,
+) => {
+	return getUserFieldQAMarkers(getUserFieldQAMarkerNamePrefix(identifier))[
+		type
+	];
+};
 
 export const saveBroadwaySoldOutSectionSession = ({
 	tgid,

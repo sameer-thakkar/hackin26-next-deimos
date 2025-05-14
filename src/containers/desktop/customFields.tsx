@@ -28,7 +28,12 @@ import {
 	trackCheckoutDropdownClicked,
 	trackCheckoutFieldAdded,
 } from 'Utils/analytics';
-import { getUserFieldQAMarkers, isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	getUserFieldQaMarker,
+	getUserFieldQAMarkers,
+	isComboVariant,
+	UserFieldQAMarkerType,
+} from 'Utils/bookingFlowUtils';
 import {
 	getCommonTourUserFields,
 	getGuestList,
@@ -678,12 +683,10 @@ class CustomFields extends React.Component<any, any> {
 							data-clarity-mask='True'
 							autoComplete={RANDOM_STR}
 							ariaDescribedBy='full-name-error'
-							data-qa-marker={
-								getUserFieldQAMarkers(
-									QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS
-										.FULL_NAME,
-								).inputBox
-							}
+							data-qa-marker={getUserFieldQaMarker(
+								displayNameLabel,
+								UserFieldQAMarkerType.INPUT_BOX,
+							)}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -821,6 +824,12 @@ class CustomFields extends React.Component<any, any> {
 							tailwind={showErrorMessage ? 'border-rhapsody' : ''}
 							options={formattedValues}
 							onFocus={trackDropdownClick}
+							wrapperProps={{
+								'data-qa-marker': getUserFieldQaMarker(
+									displayNameLabel,
+									UserFieldQAMarkerType.DROP_DOWN,
+								),
+							}}
 						/>
 					</FormElement>
 				</ContainerItem>
@@ -868,6 +877,10 @@ class CustomFields extends React.Component<any, any> {
 						id={customID}
 						autoComplete={RANDOM_STR}
 						ariaDescribedBy={`${customID}-error`}
+						data-qa-marker={getUserFieldQaMarker(
+							displayNameLabel,
+							UserFieldQAMarkerType.INPUT_BOX,
+						)}
 					/>
 				</FormElement>
 			</ContainerItem>
