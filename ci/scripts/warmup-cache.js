@@ -45,7 +45,11 @@ const warmupCache = async () => {
 				const url = `https://assets.${
 					process.env.APP_ENV === 'test' ? 'test-' : ''
 				}headout.com/${assetPath}`;
-				return fetch(url).then(res => {
+				return fetch(url, {
+					headers: {
+						'Accept-Encoding': 'br',
+					},
+				}).then(res => {
 					if (!res.headers.get('age')) {
 						// eslint-disable-next-line no-console
 						console.log(`Warmed up ${url} [${res.status}]`);
