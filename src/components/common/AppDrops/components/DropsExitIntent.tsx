@@ -39,9 +39,10 @@ export const DropsExitIntent = ({
 	useExitIntent({
 		enabled: isEnabled,
 		onExitIntent: handleExitIntent,
-		minScrollDepthRatioForExitIntent: 0.7,
-		maxErraticScrollsBeforeExitIntent: 10,
+		minScrollDepthRatioForExitIntent: 0.9,
+		maxErraticScrollsBeforeExitIntent: 15,
 		inactivityTimeout: 30000,
+		disableSwipeUpTrigger: true,
 	});
 
 	if (!isEnabled) {
@@ -58,6 +59,7 @@ export const DropsExitIntent = ({
 			}
 			bottomSheetProps={{
 				enableDrag: true,
+				sheetHeight: 'auto',
 			}}
 			trackingEventName={ANALYTICS_EVENTS.DROPS_BANNER_SHOWN}
 			trackingProperties={{

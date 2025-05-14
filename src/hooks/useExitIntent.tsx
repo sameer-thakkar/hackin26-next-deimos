@@ -14,6 +14,7 @@ type UseExitIntentOptions = {
 	swipeThreshold?: number; // distance in pixels for swipe detection
 	maxErraticScrollsBeforeExitIntent?: number; // max erratic scrolls (frequent direction change) before triggering exit intent
 	minScrollDepthRatioForExitIntent?: number; // Minimum scroll depth ratio before exit intent triggers on rapid scroll to top
+	disableSwipeUpTrigger?: boolean; // if true, disables the swipe up trigger
 };
 
 const useExitIntent = ({
@@ -28,6 +29,7 @@ const useExitIntent = ({
 	onExitIntent,
 	maxErraticScrollsBeforeExitIntent = 5,
 	minScrollDepthRatioForExitIntent = 0,
+	disableSwipeUpTrigger = false,
 }: UseExitIntentOptions = {}) => {
 	const [isExitIntentDetected, setIsExitIntentDetected] = useState(false);
 	const isMobile = !PlatformUtils.isDesktop();
@@ -166,7 +168,8 @@ const useExitIntent = ({
 			// Detect rapid upward swipe from bottom (common for closing tabs)
 			if (
 				deltaY < -swipeThreshold &&
-				touchStartRef.current.y > window.innerHeight - 100
+				touchStartRef.current.y > window.innerHeight - 100 &&
+				!disableSwipeUpTrigger
 			) {
 				triggerExitIntent();
 			}
