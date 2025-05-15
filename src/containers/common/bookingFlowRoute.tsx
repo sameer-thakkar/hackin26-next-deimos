@@ -277,7 +277,7 @@ type BookingFlowRouteScreenProps = {
 	showHoHoExperimentV2: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
-	showBrandLoader: boolean;
+	showSeamlessSwipesheets: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -299,7 +299,7 @@ const BookingFlowRouteScreen = ({
 	hsid,
 	tourMinInventoryData,
 	isEligibleforSelectPageExperiment,
-	showBrandLoader,
+	showSeamlessSwipesheets,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
@@ -377,7 +377,7 @@ const BookingFlowRouteScreen = ({
 
 	const checkRoute =
 		!showSelectPageMwebExperiment &&
-		!(showBrandLoader && isDVTBookingFlow(product))
+		!(showSeamlessSwipesheets && isDVTBookingFlow(product))
 			? true
 			: !href.includes('select');
 
@@ -585,7 +585,7 @@ const BookingFlowRouteScreen = ({
 						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showBrandLoader={showBrandLoader}
+						showSeamlessSwipesheets={showSeamlessSwipesheets}
 					/>
 				);
 		}
@@ -627,7 +627,7 @@ const BookingFlowRouteScreen = ({
 				/>
 			);
 
-		if (showBrandLoader)
+		if (showSeamlessSwipesheets)
 			return (
 				<SelectScreenMobile
 					isOpenDated={isOpenDated}
@@ -635,7 +635,7 @@ const BookingFlowRouteScreen = ({
 					showRevampExperiment={showRevampExperiment}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
-					showBrandLoader
+					showSeamlessSwipesheets
 					showCartPage={showCartPage}
 				/>
 			);
@@ -703,14 +703,14 @@ const BookingFlowRouteScreen = ({
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
 
-			if (showBrandLoader)
+			if (showSeamlessSwipesheets)
 				return (
 					<SelectScreenMobile
 						showRevampExperiment={showRevampExperiment}
 						subStage={subStageAsPerUrl}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showBrandLoader
+						showSeamlessSwipesheets
 					/>
 				);
 

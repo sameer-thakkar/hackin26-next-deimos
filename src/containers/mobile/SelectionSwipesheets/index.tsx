@@ -12,10 +12,21 @@ import Conditional from 'Components/common/conditional';
 import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
-import { isComboVariant } from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
+import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
+import {
+	getBooking,
+	getDomainConfig,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+} from 'Constants/constants';
 
 const ROUTES_STACK_KEY = 'selectionRoutesStack';
 
@@ -103,9 +114,13 @@ const SelectionSwipesheets = ({
 	const {
 		booking: { filterValue, selectedTourId, selectedVariantId },
 		pricing,
+		product,
+		mbName,
 	} = useSelector(state => ({
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		mbName: getDomainConfig(state)?.name,
 	}));
 
 	const isCombo = isComboVariant(pricing, selectedVariantId);
@@ -153,6 +168,13 @@ const SelectionSwipesheets = ({
 			case path?.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`):
 				updateRoutesStack(path, BOOKING_FLOW_SUBSTAGE.TIME);
 				setOpen(true);
+				trackMwebDrawer({
+					isOpen: false,
+					flowType: getAnalyticsFlowType(product),
+					tgid: Number(id),
+					type: MWEB_DRAWER_TYPES.TIME_DRAWER,
+					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				});
 				setSelectionStage('time');
 				break;
 			case path?.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`):

@@ -49,7 +49,6 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -176,7 +175,7 @@ const BookingFlow = (props: any) => {
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
-		showBrandLoader,
+		showSeamlessSwipesheets,
 		isEligibleforSelectPageExperiment,
 	} = props;
 
@@ -361,7 +360,7 @@ const BookingFlow = (props: any) => {
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
-					showBrandLoader={showBrandLoader}
+					showSeamlessSwipesheets={showSeamlessSwipesheets}
 					isEligibleforSelectPageExperiment={
 						isEligibleforSelectPageExperiment
 					}
@@ -857,33 +856,20 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					product?.city?.code,
 			  )
 			: false;
-	const isWhiteLabelOrigin = isWhitelabel({ host });
-	const isLoadersExperimentValid =
-		BOOKING_FLOW_TYPE.SEATMAP !== product?.flowType &&
-		BOOKING_FLOW_TYPE.RESERVATION !== product?.flowType &&
-		BOOKING_FLOW_TYPE.SVG !== product?.flowType;
 
-	const showBrandLoader =
-		query?.experimentOverride ||
-		(isWhiteLabelOrigin &&
-		hsid &&
-		hsid !== HSID_DEFAULT_VALUE &&
-		product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
-		product?.flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
-		product?.flowType !== BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER &&
-		product?.flowType !== BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER &&
-		isLoadersExperimentValid
+	const showSeamlessSwipesheets =
+		query?.experimentOverride || (hsid && hsid !== HSID_DEFAULT_VALUE)
 			? getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.BRAND_LOADER_EXP,
 					hsid,
 					true,
 			  ) === VARIANTS.TREATMENT
-			: false);
+			: false;
 
 	const experimentVariants = {
 		showHopOnHopOffRevampExperiment,
 		showCartPage,
-		showBrandLoader,
+		showSeamlessSwipesheets,
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
 		isEligibleforSelectPageExperiment,

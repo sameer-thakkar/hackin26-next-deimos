@@ -272,7 +272,7 @@ type SelectScreenProps = {
 	setBookingTour: (...args: any[]) => any;
 	setBookingVariant: (...args: any[]) => any;
 	productFeatureFlags?: Record<string, boolean>;
-	showBrandLoader?: boolean;
+	showSeamlessSwipesheets?: boolean;
 	showCartPage?: boolean;
 	showLiveInventoryPopup?: boolean;
 };
@@ -530,7 +530,7 @@ class SelectScreen extends React.Component<
 			selectedTourId,
 			selectedVariantId,
 			isOpenDated,
-			showBrandLoader,
+			showSeamlessSwipesheets,
 			router,
 			params: { lang, couponCode },
 		} = this.props;
@@ -560,7 +560,7 @@ class SelectScreen extends React.Component<
 		});
 		this.setState({ showTicketSwipeSheet: true });
 		router.push(nextRoute, nextUrl, {
-			shallow: showBrandLoader,
+			shallow: showSeamlessSwipesheets,
 		});
 	};
 
@@ -588,7 +588,7 @@ class SelectScreen extends React.Component<
 			booking: { filterValue },
 			priorityFilterType,
 			showFilters,
-			showBrandLoader,
+			showSeamlessSwipesheets,
 		} = this.props;
 		const { showTicketSwipeSheet } = this.state;
 		const { inventoryMapByTourDate } = pricing;
@@ -619,7 +619,7 @@ class SelectScreen extends React.Component<
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
-						hidePageLoader={showBrandLoader}
+						hidePageLoader={showSeamlessSwipesheets}
 						shouldAutoScroll={
 							isSingleTime &&
 							!showTicketSwipeSheet &&
@@ -680,7 +680,7 @@ class SelectScreen extends React.Component<
 			product,
 			priorityFilterType,
 			showFilters,
-			showBrandLoader,
+			showSeamlessSwipesheets,
 			showLiveInventoryPopup,
 		} = this.props;
 		const { inventoryMapByTourDate } = pricing;
@@ -755,7 +755,7 @@ class SelectScreen extends React.Component<
 					tourId={selectedTourId}
 					showDateOnly
 					deactivateNextButton={!selectedTourId}
-					shallowRoute={showBrandLoader}
+					shallowRoute={showSeamlessSwipesheets}
 					defaultName={
 						selectedTourId && !selectedTourLanguage
 							? selectedTour.variantName ?? selectedTour.name
@@ -788,7 +788,7 @@ class SelectScreen extends React.Component<
 								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 								[ANALYTICS_PROPERTIES.LABEL]: 'Select ticket',
 							});
-							if (showBrandLoader) {
+							if (showSeamlessSwipesheets) {
 								this.onOpenTicketSwipeSheet();
 							} else {
 								this.setState({
@@ -838,7 +838,7 @@ class SelectScreen extends React.Component<
 				isRevampExp={isRevampExp}
 				tabState={tabState}
 				tourId={selectedTourId}
-				shallowRoute={showBrandLoader}
+				shallowRoute={showSeamlessSwipesheets}
 			/>
 		);
 	};
@@ -856,7 +856,7 @@ class SelectScreen extends React.Component<
 			product,
 			priorityFilterType,
 			selectedTourId,
-			showBrandLoader,
+			showSeamlessSwipesheets,
 		} = this.props as any;
 		const { showTicketSwipeSheet } = this.state;
 
@@ -923,7 +923,7 @@ class SelectScreen extends React.Component<
 							langVariantList?.length > 1 &&
 							isGuidedTourFlow(product)
 						) {
-							if (showBrandLoader) {
+							if (showSeamlessSwipesheets) {
 								this.onOpenTicketSwipeSheet();
 							} else {
 								this.setState({
@@ -1032,7 +1032,7 @@ class SelectScreen extends React.Component<
 			priorityFilterType,
 			booking: { filterValue },
 			hsid,
-			showBrandLoader,
+			showSeamlessSwipesheets,
 			showCartPage,
 		} = this.props;
 
@@ -1232,7 +1232,7 @@ class SelectScreen extends React.Component<
 									)
 								}
 								shallowRouteToNextStepOnVariantClick={
-									showBrandLoader
+									showSeamlessSwipesheets
 								}
 							/>
 						</Conditional>
@@ -1249,8 +1249,10 @@ class SelectScreen extends React.Component<
 					</Section>
 				</Conditional>
 
-				{!showBrandLoader && children}
-				<Conditional if={showTicketSwipeSheet && !showBrandLoader}>
+				{!showSeamlessSwipesheets && children}
+				<Conditional
+					if={showTicketSwipeSheet && !showSeamlessSwipesheets}
+				>
 					<SlideUpPopup
 						visible={showTicketSwipeSheet}
 						heading={strings.VP_TITLE_SELECT_PREFERENCE}
@@ -1263,7 +1265,7 @@ class SelectScreen extends React.Component<
 					</SlideUpPopup>
 				</Conditional>
 
-				<Conditional if={showBrandLoader}>
+				<Conditional if={showSeamlessSwipesheets}>
 					<SelectionSwipesheets
 						onSwipesheetsClose={this.onCloseTicketSwipesheet}
 						showCartPage={showCartPage}
