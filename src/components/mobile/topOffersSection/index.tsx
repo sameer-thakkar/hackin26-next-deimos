@@ -43,9 +43,10 @@ const TopOffers = ({
 	];
 	const styles = sectionStyles();
 	const cityCode = useSelector(state => getCurrentCityCode(state));
-	const paramKey = getProductFeedSortKey(SORT_TYPE.POPULARITY, [
-		CITY_FILTER_TYPE.CITY_TOP_OFFERS,
-	]);
+	const paramKey = getProductFeedSortKey({
+		sortType: SORT_TYPE.POPULARITY,
+		ids: [CITY_FILTER_TYPE.CITY_TOP_OFFERS],
+	});
 	const productCardsData: TProductCardDataV2[] = useSelector(
 		state =>
 			getProductIdListByCityCode(state, cityCode, paramKey)?.map(

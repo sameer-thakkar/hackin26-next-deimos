@@ -5,6 +5,11 @@ import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types
 import { combineUnique, customMergeDeep } from 'Utils/gen';
 
 import { ActionTypes } from 'Actions/actions';
+import {
+	MediaType,
+	type TExtendedMediaResponseItem,
+	type TMedia,
+} from 'ReduxTypes/generics';
 
 export interface State extends DefaultRootState {
 	byId: object;
@@ -109,7 +114,8 @@ export const modifyProductJson = (productJson: any) => {
 export const productStore = (state = initialState, action: any) => {
 	switch (action.type) {
 		case ActionTypes.REQUEST_PRODUCTS:
-		case ActionTypes.REQUEST_TRANSLATED_PRODUCT_CONTENT: {
+		case ActionTypes.REQUEST_TRANSLATED_PRODUCT_CONTENT:
+		case ActionTypes.REQUEST_BULK_PRODUCTS_EXTENDED_MEDIA: {
 			return {
 				...state,
 				status: {
@@ -122,6 +128,7 @@ export const productStore = (state = initialState, action: any) => {
 				},
 			};
 		}
+
 		case ActionTypes.RECEIVE_PRODUCTS: {
 			const { productCards } = action;
 			return addProductCardsToState(state, productCards);
@@ -135,6 +142,10 @@ export const productStore = (state = initialState, action: any) => {
 			return addProductCardsToStateV2(state, productCards);
 		}
 		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID: {
+			const { productCards } = action;
+			return addProductCardsToState(state, productCards);
+		}
+		case ActionTypes.RECEIVE_PRODUCT_CARDS_BY_COLLECTION_ID: {
 			const { productCards } = action;
 			return addProductCardsToStateV2(state, productCards);
 		}
@@ -235,6 +246,58 @@ export const productStore = (state = initialState, action: any) => {
 					...state['byId'],
 					[String(id)]: product,
 				},
+			};
+		}
+
+		case ActionTypes.RECEIVE_BULK_PRODUCTS_EXTENDED_MEDIA: {
+			const { productIds, media } = action.payload;
+			const verticalImageById = media.reduce(
+				(acc: any, item: TExtendedMediaResponseItem) => {
+					const { resourceEntityId, medias } = item;
+					return {
+						...acc,
+						[resourceEntityId]: medias.filter(
+							(m: TMedia) => m.type === MediaType.IMAGE,
+						)?.[0]?.url,
+					};
+				},
+				{},
+			);
+
+			const productState = productIds.reduce(
+				(acc: any, productId: number) => {
+					const product = (state.byCardId as Record<number, any>)[
+						productId
+					];
+					return {
+						...acc,
+						[productId]: {
+							...product,
+							verticalImageUrl: verticalImageById[productId],
+						},
+					};
+				},
+				{},
+			);
+			const productStateV2 = productIds.reduce(
+				(acc: any, productId: number) => {
+					const product = (state.byCardIdV2 as Record<number, any>)[
+						productId
+					];
+					return {
+						...acc,
+						[productId]: {
+							...product,
+							verticalImageUrl: verticalImageById[productId],
+						},
+					};
+				},
+				{},
+			);
+			return {
+				...state,
+				byCardId: { ...state.byCardId, ...productState },
+				byCardIdV2: { ...state.byCardIdV2, ...productStateV2 },
 			};
 		}
 		default:

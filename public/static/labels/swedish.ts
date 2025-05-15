@@ -2022,6 +2022,17 @@ export const SV = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
 	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Öppnar den',
+		TOP_SHOWS: 'Toppshower',
+		NEW: 'Nytt',
+		MUSICALS: 'Musikal',
+		PLAYS: 'Teater',
+		KIDS: 'Barn',
+		IMMERSIVE_THEATRE: 'Immersivt',
+		MORE_SHOWS: 'Fler shower',
+		SEE_MORE_CTA_LABEL: 'Visa {0} shower till',
+	},
 	UNKNOWN_ERROR: 'Ett okänt fel uppstod',
 
 	RETRY_PAYMENT: {

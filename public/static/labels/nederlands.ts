@@ -3060,6 +3060,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	LAST_UPDATED: 'Laatst bijgewerkt',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Première op',
+		TOP_SHOWS: 'Topshows',
+		NEW: 'Nieuw',
+		MUSICALS: 'Musicals',
+		PLAYS: 'Toneelstuk',
+		KIDS: 'Kids',
+		IMMERSIVE_THEATRE: 'Meeslepend',
+		MORE_SHOWS: 'Meer shows',
+		SEE_MORE_CTA_LABEL: 'Zie {0} meer shows',
+	},
 	UNKNOWN_ERROR: 'Er is een onbekende fout opgetreden',
 
 	REVIEW_CARDS: {

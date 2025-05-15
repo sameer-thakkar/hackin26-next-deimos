@@ -53,6 +53,27 @@ export type TCollection = {
 		statusCode: number;
 	};
 };
+
+export type TCollectionSectionKeys =
+	| 'PINNED_CARDS'
+	| 'GENERIC'
+	| 'HEADOUT_PICKS'
+	| 'CAROUSEL';
+
+export type TCollectionSection = {
+	type: TCollectionSectionKeys;
+	tourGroupIds: number[];
+	title: string;
+};
+
+export type TCollectionWithSections = TCollection & {
+	collectionSectionProductMap: {
+		[key in TCollectionSectionKeys]:
+			| TCollectionSection
+			| TCollectionSection[];
+	};
+};
+
 export type TCollectionCardV2 = {
 	id: number;
 	displayName: string;
@@ -105,3 +126,9 @@ export enum ECollectionType {
 	POI = 'POI',
 	DAY_TRIP = 'DAY_TRIP',
 }
+
+export type TPrimaryCollection = {
+	id: number;
+	name: string;
+	displayName: string;
+};

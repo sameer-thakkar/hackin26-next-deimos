@@ -42,6 +42,10 @@ import {
 
 import { setLazyOverride } from 'Thunks/app';
 import { fetchCollectionsInfoById } from 'Thunks/collections';
+import {
+	type TCollectionSectionKeys,
+	type TCollectionWithSections,
+} from 'ReduxTypes/collection';
 import type { TPOIObj } from 'ReduxTypes/generics';
 
 import {
@@ -914,4 +918,22 @@ export const sortPersonaTags = (personaTags: TPersonaTag[]) => {
 export const getCollectionListSortKey = (sortType: string) => {
 	if (!sortType) return '';
 	return `sort-type=${sortType}`;
+};
+
+export const getCollectionSectionProductMap = (
+	collection: TCollectionWithSections,
+) => {
+	return collection.collectionSectionProductMap;
+};
+
+export const getCollectionSectionTGIDs = (
+	collection: TCollectionWithSections,
+	sectionType: TCollectionSectionKeys,
+) => {
+	if (Array.isArray(collection.collectionSectionProductMap[sectionType])) {
+		return collection.collectionSectionProductMap[sectionType]
+			.map(section => section.tourGroupIds)
+			.flat();
+	}
+	return collection.collectionSectionProductMap[sectionType].tourGroupIds;
 };

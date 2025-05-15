@@ -210,6 +210,7 @@ export const PAGE_TYPE = {
 export const COLLECTION_TYPE = {
 	POI: 'POI',
 	DAY_TRIPS: 'Day Trips',
+	ENTERTAINMENT: 'Entertainment',
 };
 
 export const CATEGORY_TYPE = {
@@ -3856,3 +3857,5 @@ export const LEGAL_NOTICE_FIELDS: {
 	{ key: 'EMAIL_ADD', isLink: true },
 	{ key: 'POSTAL_ADD', isArray: true },
 ];
+
+export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];

@@ -2048,6 +2048,17 @@ export const RO = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Recenzii reale, apreciate de exploratori.',
 	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Deschidere pe',
+		TOP_SHOWS: 'Principalele spectacole',
+		NEW: 'Spectacole noi',
+		MUSICALS: 'Musicale',
+		PLAYS: 'Piese de teatru',
+		KIDS: 'Pentru copii',
+		IMMERSIVE_THEATRE: 'Spectacole immersive',
+		MORE_SHOWS: 'Mai multe spectacole',
+		SEE_MORE_CTA_LABEL: 'Vedeți încă {0} spectacole',
+	},
 	UNKNOWN_ERROR: 'A apărut o eroare necunoscută',
 
 	RETRY_PAYMENT: {

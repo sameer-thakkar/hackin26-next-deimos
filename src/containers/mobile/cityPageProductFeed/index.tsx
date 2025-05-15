@@ -90,10 +90,10 @@ const CityPageProductFeed = ({
 		[subCats, selectedSubCategories],
 	);
 
-	const paramKey = getProductFeedSortKey(
-		SORT_TYPE.POPULARITY,
-		selectedSubcatList,
-	);
+	const paramKey = getProductFeedSortKey({
+		sortType: SORT_TYPE.POPULARITY,
+		ids: selectedSubcatList,
+	});
 
 	const productCardsData: TProductCardDataV2[] = useSelector(
 		state =>

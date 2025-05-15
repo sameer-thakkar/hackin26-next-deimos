@@ -37,6 +37,11 @@ export type TMedia<T = null> = {
 	};
 };
 
+export type TExtendedMediaResponseItem = {
+	resourceEntityId: number;
+	medias: TMedia[];
+};
+
 export type TPaginationParams<T = any> = {
 	items: Array<T>;
 	nextUrl?: string | null;

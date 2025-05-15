@@ -3,6 +3,8 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { EntityIconActiveStyles } from 'Components/common/categoriesAndSubCategories/style';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -10,6 +12,7 @@ export const SectionsTabCarouselContainer = styled.div<{
 	isOnCollectionsPage?: boolean;
 	$carouselTop?: number | string;
 	$hasBoxShadow?: boolean;
+	$hide?: boolean;
 }>`
 	display: flex;
 	overflow-x: scroll;
@@ -26,6 +29,15 @@ export const SectionsTabCarouselContainer = styled.div<{
 		css`
 			box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
 				rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
+		`};
+
+	${({ $hide }) =>
+		$hide &&
+		css`
+			opacity: 0;
+			transform: translateY(-100%);
+			transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+			pointer-events: none;
 		`};
 
 	&.shadowed-box {
@@ -73,7 +85,9 @@ export const SectionsTabCarouselContainer = styled.div<{
 	}
 `;
 
-export const SubCategoryCardContainer = styled.button`
+export const SubCategoryCardContainer = styled.button<{
+	$hasSectionIcon?: boolean;
+}>`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
 	justify-content: center;
@@ -83,6 +97,7 @@ export const SubCategoryCardContainer = styled.button`
 	background: ${colors.WHITE};
 	margin: 0 0.25rem;
 	cursor: pointer;
+	gap: ${({ $hasSectionIcon }) => ($hasSectionIcon ? '0.5rem' : '0')};
 
 	.sub-category-name {
 		color: ${colors.GREY_DS.G2};
@@ -97,5 +112,13 @@ export const SubCategoryCardContainer = styled.button`
 		.sub-category-name {
 			color: ${colors.PURPS};
 		}
+
+		${({ $hasSectionIcon }) =>
+			$hasSectionIcon &&
+			css`
+				svg {
+					${EntityIconActiveStyles};
+				}
+			`}
 	}
 `;

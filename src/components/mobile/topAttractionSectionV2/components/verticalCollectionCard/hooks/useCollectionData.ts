@@ -15,7 +15,10 @@ export const useCollectionData = (
 	urlSlugs: Record<string, string>,
 	lang: string,
 ) => {
-	const paramKey = getProductFeedSortKey(SORT_MODE_KEY.POPULARITY);
+	const paramKey = getProductFeedSortKey({
+		sortType: SORT_MODE_KEY.POPULARITY,
+		ids: [],
+	});
 
 	const products = useSelector(
 		state => getProductsByCollectionId(state, collectionId, paramKey) || {},

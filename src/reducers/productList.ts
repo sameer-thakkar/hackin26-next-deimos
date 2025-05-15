@@ -72,7 +72,9 @@ export const productList = (
 				},
 			};
 		}
-		case ActionTypes.REQUEST_PRODUCT_LIST_BY_COLLECTION_ID: {
+
+		case ActionTypes.REQUEST_PRODUCT_LIST_BY_COLLECTION_ID:
+		case ActionTypes.REQUEST_PRODUCT_CARDS_BY_COLLECTION_ID: {
 			const { collectionId, params } = action;
 			const map = { isFetching: true };
 			return {
@@ -114,7 +116,9 @@ export const productList = (
 				},
 			};
 		}
-		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID: {
+
+		case ActionTypes.RECEIVE_PRODUCT_LIST_BY_COLLECTION_ID:
+		case ActionTypes.RECEIVE_PRODUCT_CARDS_BY_COLLECTION_ID: {
 			const {
 				collectionId,
 				params,
@@ -143,6 +147,7 @@ export const productList = (
 				},
 			};
 		}
+
 		case ActionTypes.RECEIVE_RECENT_PRODUCT_LIST: {
 			const { cityCode, params, productIdList, receivedAt } = action;
 

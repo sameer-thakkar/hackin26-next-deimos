@@ -12,14 +12,20 @@ import {
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getCurrentCurrency } from 'Utils/stateUtils';
-import { getApiCDNBaseUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
+import {
+	addQueryParamToString,
+	getApiCDNBaseUrl,
+	getApiCDNBaseUrlV2,
+} from 'Utils/urlUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
+	receiveBulkProductExtendedMedia,
 	receiveProduct,
 	receiveProductFeatureFlags,
 	receiveProducts,
 	receiveTranslatedProductContent,
+	requestBulkProductExtendedMedia,
 	requestProduct,
 	requestProducts,
 	requestTranslatedProductContent,
@@ -167,5 +173,46 @@ export const fetchProductFeatureFlags =
 					category: LOG_CATEGORIES.API_ERROR,
 				});
 				return Promise.resolve();
+			});
+	};
+
+export const bulkFetchProductExtendedMedia =
+	({
+		productIds,
+		resourceType = 'MB_EXPERIENCE',
+	}: {
+		productIds: number[];
+		resourceType?: 'MB_EXPERIENCE';
+	}) =>
+	(dispatch: Dispatch, getState: any) => {
+		const uniqueProductIds = Array.from(new Set(productIds));
+		const queryParams = addQueryParamToString('', {
+			'resource-type': resourceType,
+			'resource-entity-ids': uniqueProductIds.join(','),
+		});
+
+		const url = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v1/media/?${queryParams}`;
+
+		const options = getBaseRequestOptions(getState());
+
+		dispatch(
+			requestBulkProductExtendedMedia({ productIds: uniqueProductIds }),
+		);
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveBulkProductExtendedMedia({
+						productIds: uniqueProductIds,
+						media: json.resourceEntityMedias,
+					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
 			});
 	};

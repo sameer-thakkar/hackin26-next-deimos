@@ -24,10 +24,12 @@ import { isNumber } from 'Utils/validationUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
+	receiveProductCardsByCollectionId,
 	receiveProductList,
 	receiveProductListByCity,
 	receiveProductListByCollectionId,
 	receiveRecentProductIdList,
+	requestProductCardsByCollectionId,
 	requestProductList,
 	requestProductListByCity,
 	requestProductListByCollectionId,
@@ -37,6 +39,7 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type {
 	TCityProductListThunkParam,
 	TCollectionProductCardsThunkParam,
+	TCollectionProductListThunkParam,
 	TPersonaProductListThunkParam,
 } from 'ReduxTypes/persona';
 
@@ -445,6 +448,74 @@ export const fetchProductListByPersonaId =
 			});
 	};
 
+export const fetchProductListByCollectionId =
+	({
+		collectionId = '',
+		limit,
+		offset = 0,
+		sortType = SORT_MODE_KEY.POPULARITY,
+		productFeedKeyIdentifier = '',
+		useSeatMapPrices = true,
+		includeHidden = false,
+		includeUnavailable = false,
+		nextPage = false,
+	}: TCollectionProductListThunkParam) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const lang = getCurrentLanguageCode(state).toUpperCase();
+		const currencyCode = getCurrentCurrency(state);
+		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
+		const urlBase = `${getApiCDNBaseUrlV2({
+			state: getState(),
+		})}/api/v6/tour-groups/list-by/collection/${collectionId}`;
+
+		const url = `${addQueryParamsToUrl(urlBase, {
+			language: lang,
+			offset: isNumber(String(offset))
+				? offset
+				: PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+			limit: isNumber(String(limit))
+				? limit
+				: NEXT_NEW_PRODUCTS_PAGINATION,
+			'use-seatmap-prices': useSeatMapPrices ? 1 : 0,
+			'include-hidden': includeHidden,
+			'include-unavailable': includeUnavailable,
+		})!}${currencyParam}`;
+
+		const params = getProductFeedSortKey({
+			sortType,
+			ids: [productFeedKeyIdentifier],
+		});
+
+		dispatch(
+			requestProductListByCollectionId({
+				collectionId,
+				params,
+			}),
+		);
+
+		const options = getBaseRequestOptions(getState());
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receiveProductListByCollectionId({
+						collectionId,
+						params,
+						response: json,
+						nextPage,
+						url,
+					}),
+				);
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
+
 export const fetchProductCardsByCityCode =
 	({
 		cityCode = '',
@@ -474,7 +545,10 @@ export const fetchProductCardsByCityCode =
 			...(filterType && { 'filter-type': filterType }),
 		})!}${currencyParam}`;
 		if (filterType) subCategories?.push(filterType);
-		const params = getProductFeedSortKey(sortType, subCategories);
+		const params = getProductFeedSortKey({
+			sortType,
+			ids: subCategories,
+		});
 
 		dispatch(
 			requestProductListByCity({
@@ -522,6 +596,7 @@ export const fetchProductCardsByCollectionId =
 		offset = 0,
 		sortType = SORT_MODE_KEY.POPULARITY,
 		productFeedKeyIdentifier = '',
+		nextPage = false,
 	}: TCollectionProductCardsThunkParam) =>
 	(dispatch: any, getState: any) => {
 		const state = getState();
@@ -539,12 +614,13 @@ export const fetchProductCardsByCollectionId =
 			limit,
 			'sort-type': sortType,
 		})!}${currencyParam}`;
-		const params = getProductFeedSortKey(sortType, [
-			productFeedKeyIdentifier,
-		]);
+		const params = getProductFeedSortKey({
+			sortType,
+			ids: [productFeedKeyIdentifier],
+		});
 
 		dispatch(
-			requestProductListByCollectionId({
+			requestProductCardsByCollectionId({
 				collectionId,
 				params,
 			}),
@@ -554,11 +630,11 @@ export const fetchProductCardsByCollectionId =
 			.then(response => response.json())
 			.then(json => {
 				dispatch(
-					receiveProductListByCollectionId({
+					receiveProductCardsByCollectionId({
 						collectionId,
 						params,
 						response: json,
-						nextPage: true,
+						nextPage,
 						url,
 					}),
 				);

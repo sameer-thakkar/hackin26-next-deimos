@@ -2034,6 +2034,17 @@ export const DA = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Ægte anmeldelser, som opdagelsesrejsende overalt har tillid til.',
 	COMBO_DISCOUNT_BANNER: 'Kombi-tilbuddet på {0}% låses op, når alt er valgt',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Åbner den',
+		TOP_SHOWS: 'Bedste shows',
+		NEW: 'Nye',
+		MUSICALS: 'Musicals',
+		PLAYS: 'Teater',
+		KIDS: 'Børn',
+		IMMERSIVE_THEATRE: 'Immersivt',
+		MORE_SHOWS: 'Flere shows',
+		SEE_MORE_CTA_LABEL: 'Se {0} flere shows',
+	},
 
 	RETRY_PAYMENT: {
 		HEADER_TITLE: 'BOOKING-ID: {0}',

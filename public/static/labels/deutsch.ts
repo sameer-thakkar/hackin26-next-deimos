@@ -3611,6 +3611,17 @@ export const DE = {
 	},
 
 	LAST_UPDATED: 'Letzte Aktualisierung',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Eröffnung am',
+		TOP_SHOWS: 'Top-Shows',
+		NEW: 'Neue Shows',
+		MUSICALS: 'Musicals',
+		PLAYS: 'Theaterstücke',
+		KIDS: 'Kinder',
+		IMMERSIVE_THEATRE: 'Immersive Shows',
+		MORE_SHOWS: 'Mehr Shows',
+		SEE_MORE_CTA_LABEL: '{0} weitere Shows anzeigen',
+	},
 	UNKNOWN_ERROR: 'Ein unbekannter Fehler ist aufgetreten',
 
 	REVIEW_CARDS: {

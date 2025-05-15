@@ -43,6 +43,10 @@ const TopAttractionCarouselWrapper = styled.div`
 		display: none;
 		height: 0;
 	}
+
+	.collection-card:first-of-type {
+		margin-left: 0;
+	}
 `;
 
 const TopAttractionCarouselElement = ({

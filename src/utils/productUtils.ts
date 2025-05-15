@@ -1991,11 +1991,14 @@ export const isHopOnHopOffRevampEligible = (product: any) =>
 	getPrimarySubCategoryId(product) === 1011 ||
 	getPrimarySubCategoryId(product) === 1009;
 
-export const getProductFeedSortKey = (
-	sortType: string,
-	ids: (string | number)[] = [],
-) => {
-	return `pf-${sortType}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
+export const getProductFeedSortKey = (options: {
+	sortType: string;
+	ids: (string | number)[];
+}) => {
+	const { sortType, ids = [] } = options;
+	let baseKey = `pf-${sortType}`;
+
+	return `${baseKey}-${generateFilterKey(...[...ids].sort()) || 'ALL'}`;
 };
 
 export const fetchBulkProducts = async ({

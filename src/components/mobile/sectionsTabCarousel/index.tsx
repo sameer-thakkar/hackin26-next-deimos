@@ -18,12 +18,15 @@ import {
 import { type TSectionTabsCarouselProps } from './types';
 
 const SectionsTabCarousel = ({
-	isOnCollectionsPage = false,
+	showIcons = true,
 	onOverrideLazyload,
 	onSectionTabClick: onSectionTabClickFromProps,
 	sectionTabsInfo = [],
 	topOffset = 0,
 	resetAtTop = false,
+	intersectionObserverOptions = {},
+	wrapperClassName = '',
+	hide = false,
 }: TSectionTabsCarouselProps) => {
 	const selfRef = useRef<HTMLDivElement | null>(null);
 	const sectionObserver = useRef<IntersectionObserver | null>(null);
@@ -86,6 +89,7 @@ const SectionsTabCarousel = ({
 				root: null,
 				rootMargin: `-${topOffset}px 0px -65% 0px`,
 				threshold: 0.3,
+				...intersectionObserverOptions,
 			},
 		);
 
@@ -169,13 +173,32 @@ const SectionsTabCarousel = ({
 	};
 
 	const sectionTabCards = sectionTabsInfo.map((sectionTab, index) => {
-		const { title, type, entityId, isCategory, lazyContainerId } =
-			sectionTab;
+		const {
+			title,
+			type,
+			entityId,
+			isCategory,
+			lazyContainerId,
+			icon: sectionIcon,
+		} = sectionTab;
 		const id = getSectionContainerId({ type, title, suffix: '_tabs' });
 		const isSelected = activeSectionId === lazyContainerId;
 		const subCategoryCardClass = classNames({
 			selected: isSelected,
 		});
+		const Icon = sectionIcon ? (
+			sectionIcon
+		) : (
+			<CategorySubCategoryIcon
+				isActive={isSelected}
+				name={title}
+				className={'sub-category-icon'}
+				svg={getEntityIcon({
+					entityId: entityId!,
+					isCategory,
+				})}
+			/>
+		);
 
 		return (
 			<SubCategoryCardContainer
@@ -183,17 +206,9 @@ const SectionsTabCarousel = ({
 				key={id}
 				id={id}
 				onClick={() => onSectionTabClick(sectionTab, index)}
+				$hasSectionIcon={!!sectionIcon}
 			>
-				<Conditional if={!isOnCollectionsPage}>
-					<CategorySubCategoryIcon
-						isActive={isSelected}
-						svg={getEntityIcon({
-							entityId,
-							isCategory,
-						})}
-						name={title}
-					/>
-				</Conditional>
+				<Conditional if={showIcons}>{Icon}</Conditional>
 				<LSpan className={'sub-category-name'}>{title}</LSpan>
 			</SubCategoryCardContainer>
 		);
@@ -201,8 +216,10 @@ const SectionsTabCarousel = ({
 
 	return (
 		<SectionsTabCarouselContainer
+			className={wrapperClassName}
 			ref={selfRef}
 			$hasBoxShadow={hasBoxShadow}
+			$hide={hide}
 		>
 			{sectionTabCards}
 		</SectionsTabCarouselContainer>

@@ -404,9 +404,18 @@ export const getProductIdListByCollectionId = (
 	state: any,
 	collectionId: string,
 	sortingParam: string,
-) => {
+): number[] => {
 	return state?.productList?.[collectionId]?.[sortingParam]?.productIdList;
 };
+
+export const getProductListFetchingStatusByCollectionId = (
+	state: any,
+	collectionId: string,
+	sortingParam: string,
+) => {
+	return state?.productList?.[collectionId]?.[sortingParam]?.isFetching;
+};
+
 export const getProductsByCollectionId = (
 	state: any,
 	collectionId: string,

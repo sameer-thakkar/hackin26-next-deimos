@@ -2,6 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import classNames from 'classnames';
 
 import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { cx } from '@headout/pixie/css';
 
 import CategorySubCategoryIcon from 'Components/common/categoriesAndSubCategories/categorySubCategoryIcon';
 import Conditional from 'Components/common/conditional';
@@ -33,6 +34,9 @@ const SectionsTabCarousel: React.FC<
 	resetAtTop,
 	bgColor,
 	onSectionTabClick: onSectionTabClickFromProps,
+	showIcons = true,
+	wrapperClassName = '',
+	hide = false,
 }) => {
 	const sectionObserver = useRef<IntersectionObserver | null>(null);
 	const scrollEventRef = useRef<NodeJS.Timeout | null>(null);
@@ -167,13 +171,33 @@ const SectionsTabCarousel: React.FC<
 	const isCardsArrowsRequired = innerWrapperWidth > 1200;
 
 	const sectionTabCards = sectionTabInfos.map((sectionTab, index) => {
-		const { title, type, entityId, isCategory, lazyContainerId } =
-			sectionTab;
+		const {
+			title,
+			type,
+			entityId,
+			isCategory,
+			lazyContainerId,
+			icon: sectionIcon,
+		} = sectionTab;
 		const id = getSectionContainerId({ type, title, suffix: '_tabs' });
 		const isSelected = activeSectionId === lazyContainerId;
 		const subCategoryCardClass = classNames({
 			selected: isSelected,
 		});
+
+		const Icon = sectionIcon ? (
+			sectionIcon
+		) : (
+			<CategorySubCategoryIcon
+				isActive={isSelected}
+				name={title}
+				className={'sub-category-icon'}
+				svg={getEntityIcon({
+					entityId: entityId!,
+					isCategory,
+				})}
+			/>
+		);
 
 		return (
 			<SectionsListItem key={id}>
@@ -183,18 +207,9 @@ const SectionsTabCarousel: React.FC<
 					id={id}
 					onClick={() => onSectionTabClick(sectionTab, index)}
 					categoryName={title}
+					$hasSectionIcon={!!sectionIcon}
 				>
-					<Conditional if={!isOnCollectionsPage}>
-						<CategorySubCategoryIcon
-							isActive={isSelected}
-							name={title}
-							className={'sub-category-icon'}
-							svg={getEntityIcon({
-								entityId,
-								isCategory,
-							})}
-						/>
-					</Conditional>
+					<Conditional if={showIcons}>{Icon}</Conditional>
 					<LSpan className={'sub-category-name'}>{title}</LSpan>
 				</SectionsCardCarousel>
 			</SectionsListItem>
@@ -208,12 +223,14 @@ const SectionsTabCarousel: React.FC<
 		isCardsArrowsRequired: isCardsArrowsRequired,
 	};
 
-	const containerClass = classNames({
-		'horizontal-scroll-wrapper': true,
-		'no-arrow-button-city-search': !isCardsArrowsRequired,
-		'sections-tab-container': true,
-		'show-shadow': isTabCarouselSticking,
-	});
+	const containerClass = cx(
+		'horizontal-scroll-wrapper',
+		!isCardsArrowsRequired && 'no-arrow-button-city-search',
+		'sections-tab-container',
+		isTabCarouselSticking && 'show-shadow',
+		wrapperClassName,
+		hide && 'hide-section-tabs',
+	);
 
 	return (
 		<SectionsTabCarouselContainer

@@ -1,5 +1,5 @@
 // @ts-nocheck
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import dayjs from 'dayjs';
@@ -18,11 +18,8 @@ import {
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
-import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LH3 from 'Components/common/localizedTags/localizedHeading3';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -90,6 +87,19 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { collectionsPageRecipe } from './styles';
+
+const CuratedCollectionHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
+		),
+);
+const OldCollectionHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'OldCollectionHeader' */ 'Components/mobile/oldCollectionHeader'
+		),
+);
 
 const CollectionReviewsSwipesheet = dynamic(
 	() => import('Components/mobile/collectionReviewsSwipesheet'),
@@ -373,92 +383,6 @@ const PinnedSection = styled.div<{
 				height: 0;
 			}
 		`};
-`;
-
-const HeadingSection = styled.div`
-	margin-top: 2rem;
-	padding: 0 1rem;
-
-	.collection-name {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
-
-	.collection-ratings {
-		display: flex;
-		align-items: center;
-		margin-bottom: 0.375rem;
-
-		.rating-star {
-			margin-top: 0.0625rem;
-		}
-
-		.average-rating {
-			color: ${colors.CANDY_1};
-			margin: 0 0.25rem 0 0.125rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		}
-
-		.ratings-count {
-			color: ${colors.CANDY_1};
-			${getFontDetailsByLabel(
-				TYPE_LABELS.UI_LABEL_SMALL,
-			)}; //change token to Semantic/Text/candy
-		}
-	}
-
-	.collection-desc-container {
-		position: relative;
-		z-index: 10;
-	}
-
-	.collection-desc {
-		color: ${colors.GREY_DS.G3};
-		${getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
-	}
-
-	.core-read-more-container {
-		padding-bottom: 0;
-		margin-top: 0.75rem;
-		overflow: hidden;
-		position: relative;
-
-		.core-read-more-box {
-			overflow: hidden;
-		}
-
-		.core-read-more-text:before {
-			background: hsla(0, 0%, 100%, 0);
-			background: linear-gradient(180deg, hsla(0, 0%, 100%, 0), #fff);
-			content: '';
-			height: 60px;
-			pointer-events: none;
-			position: absolute;
-			transform: translateY(-100%);
-			width: 100%;
-			z-index: -1;
-			left: 0;
-		}
-	}
-
-	.core-read-more-text {
-		transform: translateY(0) !important;
-		text-align: start !important;
-		background: ${colors.WHITE};
-		cursor: pointer;
-		height: 20px;
-		line-height: 20px;
-		position: absolute;
-		width: 100%;
-	}
-
-	.expanded-read-more-text-content {
-		color: ${colors.GREY_DS.G2};
-	}
-
-	.operating-hour-tag-wrapper {
-		margin-top: 1.25rem;
-	}
 `;
 
 const CarouselSectionContainer = styled.div`
@@ -947,29 +871,15 @@ const CollectionsPage = ({
 					/>
 				</BreadCrumbContainer>
 
-				<HeadingSection>
-					{getCollectionRating()}
-					<LH1 className={'collection-name'}>
-						{collectionDisplayName}
-					</LH1>
-					<Conditional if={subtext}>
-						<ReadMoreBox height={68} readMoreHeight={48}>
-							<LH2 className={'collection-desc'}>{subtext}</LH2>
-						</ReadMoreBox>
-					</Conditional>
-					<Conditional
-						if={operatingSchedules?.length || recommendedDuration}
-					>
-						<div className='operating-hour-tag-wrapper'>
-							<OperatingHourTag
-								operatingSchedules={operatingSchedules}
-								poiName={poiName}
-								lang={lang}
-								recommendedDuration={recommendedDuration}
-							/>
-						</div>
-					</Conditional>
-				</HeadingSection>
+				<OldCollectionHeader
+					collectionDisplayName={collectionDisplayName}
+					subtext={subtext}
+					ratingsInfo={ratingsInfo}
+					operatingSchedules={operatingSchedules}
+					recommendedDuration={recommendedDuration}
+					poiName={poiName}
+					lang={lang}
+				/>
 			</Conditional>
 
 			<Conditional if={pinnedCardId && useOldDesign}>
@@ -1163,7 +1073,7 @@ const CollectionsPage = ({
 				<CarouselSectionContainer>
 					<Conditional if={carouselSections?.length >= 4}>
 						<SectionsTabCarousel
-							isOnCollectionsPage
+							showIcons={false}
 							sectionTabsInfo={carouselSections}
 							topOffset={136}
 							onOverrideLazyload={onOverrideLazyload}

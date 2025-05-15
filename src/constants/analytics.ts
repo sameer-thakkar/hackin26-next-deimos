@@ -225,6 +225,8 @@ export const ANALYTICS_PROPERTIES = {
 		IS_SAVED_CARD: 'Is Saved Card',
 		SAVE_CARD_ATTEMPTED: 'Save Card Attempted',
 	},
+	HEADOUT_PICKS: 'Headout Picks',
+	EXPERIENCES_SHOWN: 'Experiences Shown',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -566,6 +568,7 @@ export const COLLECTION_PAGE = {
 	OTHER_DESTINATIONS: 'Other Destinations',
 	REVIEWS: 'Reviews',
 	FLOATING_ACTION_BUTTON: 'Sticky Action Button',
+	TOP_SHOWS: 'Top Shows',
 };
 
 export const TRIGGERED_BY = {

@@ -3214,6 +3214,17 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		BOOKINGS_LAST_MONTH: 'bookings last month',
 		SEE_MORE: 'See {0} more',
 	},
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Opening on',
+		TOP_SHOWS: 'Top shows',
+		NEW: 'New',
+		MUSICALS: 'Musicals',
+		PLAYS: 'Plays',
+		KIDS: 'Kids',
+		IMMERSIVE_THEATRE: 'Immersive',
+		MORE_SHOWS: 'More shows',
+		SEE_MORE_CTA_LABEL: 'See {0} more shows',
+	},
 	REVIEW_CARDS: {
 		LOVED_BY: 'Loved by',
 		GUESTS_WORLDWIDE: 'guests worldwide',

@@ -1,7 +1,7 @@
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 export type TSectionTabsCarouselProps = {
-	isOnCollectionsPage?: boolean;
+	showIcons?: boolean;
 	onOverrideLazyload: () => void;
 	onSectionTabClick?: (args: {
 		sectionTabInfo: SectionTabInfo;
@@ -10,4 +10,7 @@ export type TSectionTabsCarouselProps = {
 	sectionTabsInfo: SectionTabInfo[];
 	topOffset?: number;
 	resetAtTop?: boolean;
+	intersectionObserverOptions?: IntersectionObserverInit;
+	wrapperClassName?: string;
+	hide?: boolean;
 };

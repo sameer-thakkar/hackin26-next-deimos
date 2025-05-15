@@ -202,6 +202,20 @@ export const smoothScrollToWithLinearEasing = (
 	requestAnimationFrame(animate);
 };
 
+export const smoothScrollToElement = (
+	element: HTMLElement,
+	topOffset: number = 0,
+) => {
+	const elementPosition =
+		element.getBoundingClientRect().top + window.scrollY;
+	const targetPosition = elementPosition - topOffset;
+
+	window.scrollTo({
+		top: targetPosition,
+		behavior: 'smooth',
+	});
+};
+
 export const moveContainer = (
 	parentContainer: HTMLElement | typeof window,
 	childElement: HTMLElement,

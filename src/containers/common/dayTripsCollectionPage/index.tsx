@@ -88,14 +88,14 @@ const ReviewSection = dynamic(
 const BelowFoldSectionsDesktop = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "BelowFoldSectionsDesktop" */ './components/belowFoldSectionsDesktop'
+			/* webpackChunkName: "BelowFoldSectionsDesktop" */ '../../../components/desktop/collectionBelowFoldSectionsDesktop'
 		),
 );
 
 const BelowFoldSectionsMobile = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "BelowFoldSectionsMobile" */ './components/belowFoldSectionsMobile'
+			/* webpackChunkName: "BelowFoldSectionsMobile" */ '../../../components/mobile/collectionBelowFoldSectionsMobile'
 		),
 );
 
@@ -113,6 +113,7 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 		query,
 		helmetFunctions,
 		lang,
+		prismicLongFormContent,
 	} = props;
 
 	const { id: collectionId } = collectionsInfo;
@@ -305,11 +306,19 @@ const DayTripsCollectionPage = (props: TDayTripsCollectionPageProps) => {
 			>
 				<LazyComponent>
 					<Conditional if={isDesktop}>
-						<BelowFoldSectionsDesktop {...props} />
+						<BelowFoldSectionsDesktop
+							collectionId={collectionId}
+							lang={lang}
+							prismicLongFormContent={prismicLongFormContent}
+						/>
 					</Conditional>
 
 					<Conditional if={!isDesktop}>
-						<BelowFoldSectionsMobile {...props} />
+						<BelowFoldSectionsMobile
+							collectionId={collectionId}
+							lang={lang}
+							prismicLongFormContent={prismicLongFormContent}
+						/>
 					</Conditional>
 				</LazyComponent>
 			</div>

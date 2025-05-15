@@ -4,6 +4,11 @@ import dynamic from 'next/dynamic';
 
 import { renderError } from 'Server/errors';
 
+import {
+	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_LIMIT,
+	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET,
+	ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_LIST_IDENTIFIER,
+} from 'Containers/common/entertainmentCollectionPage/constants';
 import { UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES } from 'Containers/desktop/collectionsPage/constants';
 
 import { BrandLoader } from 'Components/common/brandLoader';
@@ -13,6 +18,7 @@ import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
 	doesCollectionHavePinnedCards,
 	getCollectionCanonicalUrl,
+	getCollectionSectionTGIDs,
 	getLangAlternateTags,
 	getPaginationParams,
 	getQueryParamsFromPath,
@@ -33,6 +39,7 @@ import {
 	getVideoScriptMeta,
 } from 'Utils/metaTagUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import { getProductFeedSortKey } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCollectionById,
@@ -41,6 +48,7 @@ import {
 	getCurrentCity,
 	getDeviceType,
 	getPoiInfo,
+	getProductIdListByCollectionId,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -66,7 +74,11 @@ import {
 	fetchSimilarCollections,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
-import { fetchProductCards } from 'Thunks/product';
+import {
+	bulkFetchProductExtendedMedia,
+	fetchProductCards,
+} from 'Thunks/product';
+import { fetchProductCardsByCollectionId } from 'Thunks/productList';
 import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -74,6 +86,7 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
 	ECollectionType,
 	type TCollectionBasics,
+	type TCollectionWithSections,
 	type Video,
 } from 'ReduxTypes/collection';
 
@@ -83,6 +96,7 @@ import {
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
 	DEVICE_TYPE,
+	ENTERTAINMENT_COLLECTION_IDS,
 	EXTENDED_REVIEWS_ELIGIBLE_COLLECTIONS_IDS,
 	LFC_SLICE_TYPES,
 	NEXT_NEW_PRODUCTS_PAGINATION,
@@ -90,6 +104,7 @@ import {
 	PRODUCTS_GRID_DEFAULT_COUNT,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
+	SORT_MODE_KEY,
 } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -154,6 +169,18 @@ const DayTripsCollectionPage = dynamic(
 	},
 );
 
+const EntertainmentCollectionPage = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "entertainment-collection-page" */ 'Containers/common/entertainmentCollectionPage'
+		),
+	{
+		loading: () => <BrandLoader isLoading />,
+	},
+);
+
+const CAROUSEL_SECTION_IDENTIFIER = 'CAROUSEL';
+
 const CollectionsPage = (props: any) => {
 	const {
 		id,
@@ -165,7 +192,7 @@ const CollectionsPage = (props: any) => {
 		countryCode,
 	} = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
-	const { lang = 'en', experimentOverride = VARIANTS.CONTROL } = query;
+	const { lang = 'en' } = query;
 
 	const { isDesktop, collectionInfo, currentCity, collectionRank } =
 		useSelector(state => {
@@ -260,12 +287,14 @@ const CollectionsPage = (props: any) => {
 					collectionSectionProductMap[
 						COLLECTION_PAGE_SECTIONS.HEADOUT_PICKS
 					];
-				const { tourGroupIds: picksInfoIds } = comparisonTableInfo;
+				const { tourGroupIds: picksInfoIds } =
+					comparisonTableInfo ?? {};
 				const sectionsInfo =
 					collectionSectionProductMap[
 						COLLECTION_PAGE_SECTIONS.COLLECTION
 					];
-				const { tourGroupIds: sectionTourGroupIds } = sectionsInfo;
+				const { tourGroupIds: sectionTourGroupIds } =
+					sectionsInfo ?? {};
 				const carouselSections =
 					collectionSectionProductMap[
 						COLLECTION_PAGE_SECTIONS.CAROUSEL
@@ -289,11 +318,13 @@ const CollectionsPage = (props: any) => {
 				});
 				pageViewedDataPayload = {
 					...pageViewedDataPayload,
-					...(picksInfoIds.length > 0 && {
-						'Headout Picks': picksInfoIds.length,
+					...(picksInfoIds?.length > 0 && {
+						[ANALYTICS_PROPERTIES.HEADOUT_PICKS]:
+							picksInfoIds.length,
 					}),
-					...(sectionTourGroupIds.length > 0 && {
-						'Experiences Shown': sectionTourGroupIds.length,
+					...(sectionTourGroupIds?.length > 0 && {
+						[ANALYTICS_PROPERTIES.EXPERIENCES_SHOWN]:
+							sectionTourGroupIds.length,
 					}),
 				};
 			}
@@ -309,6 +340,10 @@ const CollectionsPage = (props: any) => {
 
 	if (collectionType === ECollectionType.DAY_TRIP) {
 		return <DayTripsCollectionPage {...componentProps} />;
+	}
+
+	if (ENTERTAINMENT_COLLECTION_IDS.includes(Number(id))) {
+		return <EntertainmentCollectionPage {...componentProps} />;
 	}
 
 	return isDesktop ? (
@@ -432,6 +467,9 @@ CollectionsPage.getInitialProps = async ({
 
 	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 	const isPoiCollection = collectionType === ECollectionType.POI;
+	const isEntertainmentCollection = ENTERTAINMENT_COLLECTION_IDS.includes(
+		Number(id),
+	);
 
 	const earlyCollectionSectionsFetchPromise = () =>
 		store.dispatch(
@@ -634,10 +672,59 @@ CollectionsPage.getInitialProps = async ({
 		);
 	}
 
+	if (isEntertainmentCollection) {
+		const limit =
+			ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_LIMIT[
+				deviceType === DEVICE_TYPE.MOBILE ? 'mweb' : 'dweb'
+			];
+		const offset =
+			ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_DEFAULT_OFFSET[
+				deviceType === DEVICE_TYPE.MOBILE ? 'mweb' : 'dweb'
+			];
+		pagePromisesList.push(
+			store.dispatch(
+				fetchProductCardsByCollectionId({
+					collectionId: id,
+					limit,
+					offset,
+					productFeedKeyIdentifier:
+						ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_LIST_IDENTIFIER,
+				}),
+			),
+		);
+	}
+
 	let prismicLongFormUID = `c-${id}`;
 
 	await Promise.all(pagePromisesList);
 
+	if (isEntertainmentCollection) {
+		const collectionInfo = getCollectionById(store.getState(), id);
+		const collectionSectionTGIDs = getCollectionSectionTGIDs(
+			collectionInfo as TCollectionWithSections,
+			CAROUSEL_SECTION_IDENTIFIER,
+		);
+
+		const topProductIds = getProductIdListByCollectionId(
+			store.getState(),
+			id,
+			getProductFeedSortKey({
+				sortType: SORT_MODE_KEY.POPULARITY,
+				ids: [
+					ENTERTAINMENT_COLLECTION_PAGE_TOP_SHOWS_PRODUCT_LIST_IDENTIFIER,
+				],
+			}),
+		);
+		const productIds = Array.from(
+			new Set([...collectionSectionTGIDs, ...topProductIds]),
+		);
+
+		await store.dispatch(
+			bulkFetchProductExtendedMedia({
+				productIds,
+			}),
+		);
+	}
 	const poiInfo = getPoiInfo(store.getState(), {
 		collectionID: Number(id),
 	})?.[0];

@@ -28,6 +28,7 @@ const ThingsToDoSection = ({
 	onScrollIntoView,
 	isMobile,
 	showStarredCategories: showStarredCategoriesProp = false,
+	wrapperClassName = '',
 	showRevampedCityPage = false,
 }: IThingsToDoSectionProps) => {
 	const ref = useRef<HTMLDivElement>(null);
@@ -135,6 +136,7 @@ const ThingsToDoSection = ({
 	return (
 		<ThingsToDoSectionWrapper
 			$showStarredCategories={showStarredCategories}
+			className={wrapperClassName}
 		>
 			<FeedSectionHeader
 				title={strings.THINGS_TO_DO.CITY}

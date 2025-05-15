@@ -13,17 +13,12 @@ import withCookies from 'HOC/withCookies';
 import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
-import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
-import Image from 'Components/common/image';
 import LazyComponent from 'Components/common/lazyComponent';
-import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
 import CollectionOverview from 'Components/desktop/collectionOverview';
 
 import { Chevron } from 'Assets/commonSvgs';
-import { StarSvg } from 'Assets/svg/feedPage';
 
 import { useFloatingActionButton } from 'Hooks/useFloatingActionButton';
 import { usePopupTracking } from 'Hooks/usePopupTracking';
@@ -42,13 +37,8 @@ import {
 	mapStateToProps,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
-import {
-	createSanitisedIdentifer,
-	isBlogSupportedLang,
-	truncateWithEllipsis,
-} from 'Utils/gen';
+import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
@@ -79,12 +69,22 @@ import {
 	BreadCrumbContainer,
 	collectionsPageRecipe,
 	CollectionWrapper,
-	HeadingSection,
-	ImageWrapper,
 	SectionContainer,
 	SpaceBlock,
 } from './styles';
 
+const CuratedCollectionHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CuratedCollectionHeader' */ 'Components/common/curatedCollectionHeader'
+		),
+);
+const OldCollectionHeader = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'OldCollectionHeader' */ 'Components/desktop/oldCollectionHeader'
+		),
+);
 const CollectionReviewsModal = dynamic(
 	() =>
 		import(
@@ -432,79 +432,17 @@ const CollectionsPage = ({
 						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 					</BreadCrumbContainer>
 
-					<HeadingSection>
-						<div className='content-container'>
-							<div className={ratingsOHClassNames}>
-								<CollectionRating
-									showCollectionRating={showCollectionRating}
-									ratingsInfo={ratingsInfo}
-									lang={lang}
-								/>
-							</div>
-
-							<LH1 className={'collection-name'}>
-								{collectionDisplayName}
-							</LH1>
-
-							<Conditional if={subtext}>
-								<LSpan className={'collection-desc'}>
-									{truncateWithEllipsis({
-										text: subtext,
-										limit: 500,
-									})}
-								</LSpan>
-
-								<Conditional
-									if={
-										operatingSchedules?.length ||
-										recommendedDuration
-									}
-								>
-									<hr className='operating-hour-tag-content-separator' />
-									<OperatingHourTag
-										operatingSchedules={operatingSchedules}
-										recommendedDuration={
-											recommendedDuration
-										}
-										poiName={poiName}
-										lang={lang}
-									/>
-								</Conditional>
-							</Conditional>
-						</div>
-
-						<ImageWrapper>
-							{videos?.length ? (
-								<Video
-									url={videos[0].url}
-									fallbackImage={{
-										url: heroImageUrl,
-										altText: collectionDisplayName,
-									}}
-									width={588}
-									height={300}
-									shouldVideoPlay={true}
-									isBanner={true}
-									eventTracking={true}
-									responsive={true}
-									aria={{
-										label: collectionDisplayName,
-									}}
-									imageDensity={2.1}
-								/>
-							) : (
-								<Image
-									alt={collectionDisplayName}
-									src={heroImageUrl}
-									layout={'responsive'}
-									width={588}
-									height={300}
-									density={2.1}
-									priority
-								/>
-							)}
-						</ImageWrapper>
-					</HeadingSection>
+					<OldCollectionHeader
+						collectionDisplayName={collectionDisplayName}
+						subtext={subtext}
+						heroImageUrl={heroImageUrl}
+						videos={videos}
+						ratingsInfo={ratingsInfo}
+						operatingSchedules={operatingSchedules}
+						recommendedDuration={recommendedDuration}
+						poiName={poiName}
+						lang={lang}
+					/>
 				</Conditional>
 
 				<Conditional if={isPoiCollection}>
@@ -616,6 +554,7 @@ const CollectionsPage = ({
 							<SectionsTabCarousel
 								isOnCollectionsPage
 								sectionTabInfos={carouselSections}
+								showIcons={false}
 								onOverrideLazyload={onOverrideLazyload}
 								topOffset={206}
 								resetAtTop
@@ -900,27 +839,6 @@ const CarouselSectionList = ({ title, tourGroupIds }) => {
 				parentIdentifier={createSanitisedIdentifer(title)}
 			/>
 		</>
-	);
-};
-
-const CollectionRating = ({ showCollectionRating, ratingsInfo, lang }) => {
-	if (!showCollectionRating) return null;
-
-	const { averageRating, ratingsCount } = ratingsInfo;
-	return (
-		<p className={'collection-ratings'}>
-			<StarSvg width={16} height={16} role='img' aria-hidden='true' />
-			<LSpan className={'average-rating'} aria-hidden='true'>
-				{averageRating.toPrecision(2)}
-			</LSpan>
-			<LSpan className={'ratings-count'} aria-hidden='true'>
-				({getLocalizedCount(ratingsCount, lang)})
-			</LSpan>
-			<span className={'sr-only'}>
-				Rated {averageRating.toPrecision(2)} out of 5.0 from{' '}
-				{ratingsCount} {strings.RATINGS.plural}.
-			</span>
-		</p>
 	);
 };
 

@@ -1,4 +1,5 @@
 import { ActionTypes } from 'Actions/actions';
+import type { TExtendedMediaResponseItem } from 'ReduxTypes/generics';
 
 import { DATA_SOURCE_TYPE } from 'Constants/constants';
 
@@ -92,6 +93,19 @@ export const requestProductListByCollectionId = ({
 	params,
 	type: ActionTypes.REQUEST_PRODUCT_LIST_BY_COLLECTION_ID,
 });
+
+export const requestProductCardsByCollectionId = ({
+	collectionId,
+	params,
+}: {
+	collectionId: string;
+	params: string;
+}) => ({
+	collectionId,
+	params,
+	type: ActionTypes.REQUEST_PRODUCT_CARDS_BY_COLLECTION_ID,
+});
+
 export const receiveProductListByCity = ({
 	cityCode,
 	params,
@@ -124,7 +138,7 @@ export const receiveProductListByCity = ({
 	};
 };
 
-export const receiveProductListByCollectionId = ({
+export const receiveProductCardsByCollectionId = ({
 	collectionId,
 	params,
 	response,
@@ -140,6 +154,38 @@ export const receiveProductListByCollectionId = ({
 	const { result } = response;
 	const { productCards } = result;
 	const { items, ...rest } = productCards;
+	const productIdList = items.map((item: any) => item.id);
+
+	return {
+		collectionId,
+		params,
+		productCards: items,
+		nextPage,
+		productIdList,
+		type: ActionTypes.RECEIVE_PRODUCT_CARDS_BY_COLLECTION_ID,
+		receivedAt: Date.now(),
+		isFetching: false,
+		url,
+		...rest,
+	};
+};
+
+export const receiveProductListByCollectionId = ({
+	collectionId,
+	params,
+	response,
+	nextPage = false,
+	url,
+}: {
+	collectionId: string;
+	params: string;
+	response: any;
+	nextPage: boolean;
+	url: string;
+}) => {
+	const { pageData } = response;
+	const { items, ...rest } = pageData;
+
 	const productIdList = items.map((item: any) => item.id);
 
 	return {
@@ -234,4 +280,27 @@ export const receiveProductFeatureFlags = ({
 	id: String(id),
 	featureFlags,
 	type: ActionTypes.SET_PRODUCT_FEATURE_FLAGS,
+});
+
+export const requestBulkProductExtendedMedia = ({
+	productIds,
+}: {
+	productIds: number[];
+}) => ({
+	productIds,
+	type: ActionTypes.REQUEST_BULK_PRODUCTS_EXTENDED_MEDIA,
+});
+
+export const receiveBulkProductExtendedMedia = ({
+	productIds,
+	media,
+}: {
+	productIds: number[];
+	media: TExtendedMediaResponseItem[];
+}) => ({
+	payload: {
+		productIds,
+		media,
+	},
+	type: ActionTypes.RECEIVE_BULK_PRODUCTS_EXTENDED_MEDIA,
 });

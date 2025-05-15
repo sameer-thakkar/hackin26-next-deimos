@@ -1,5 +1,5 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -19,6 +19,8 @@ export const SectionsTabCarouselContainer = styled.div<{
 	top: 8rem;
 	background: ${({ $bgColor }) => $bgColor ?? colors.WHITE};
 	z-index: 6;
+	will-change: transform;
+
 	${({ isOnCollectionsPage }) =>
 		isOnCollectionsPage &&
 		`
@@ -30,6 +32,13 @@ export const SectionsTabCarouselContainer = styled.div<{
 		box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
 			rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
 		background: ${colors.WHITE};
+	}
+
+	&.hide-section-tabs {
+		opacity: 0;
+		transform: translateY(-100%);
+		transition: opacity 0.3s ease-out, transform 0.3s ease-out;
+		pointer-events: none;
 	}
 
 	.cities-card-list {
@@ -83,6 +92,7 @@ export const SectionsListItem = styled.li`
 
 export const SectionsCardCarousel = styled.button<{
 	categoryName?: string;
+	$hasSectionIcon?: boolean;
 }>`
 	display: flex;
 	border: 1px solid ${colors.GREY['E2']};
@@ -91,6 +101,7 @@ export const SectionsCardCarousel = styled.button<{
 	padding: 0.6875rem 0.9375rem;
 	border-radius: 0.25rem;
 	background: ${colors.WHITE};
+	gap: ${({ $hasSectionIcon }) => ($hasSectionIcon ? '0.5rem' : '0')};
 
 	.sub-category-name {
 		color: ${colors.GREY_DS.G2};
@@ -114,5 +125,13 @@ export const SectionsCardCarousel = styled.button<{
 		.sub-category-icon {
 			${EntityIconActiveStyles}
 		}
+
+		${({ $hasSectionIcon }) =>
+			$hasSectionIcon &&
+			css`
+				svg {
+					${EntityIconActiveStyles}
+				}
+			`};
 	}
 `;

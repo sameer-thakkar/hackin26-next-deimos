@@ -3662,6 +3662,17 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	LAST_UPDATED: 'Última actualización',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Se estrena el',
+		TOP_SHOWS: 'Mejores espectáculos',
+		NEW: 'Novedades',
+		MUSICALS: 'Musicales',
+		PLAYS: 'Obras de teatro',
+		KIDS: 'Infantil',
+		IMMERSIVE_THEATRE: 'Teatro inmersivo',
+		MORE_SHOWS: 'Más espectáculos',
+		SEE_MORE_CTA_LABEL: 'Ver {0} espectáculos más',
+	},
 	UNKNOWN_ERROR: 'Ocurrió un error desconocido',
 
 	REVIEW_CARDS: {

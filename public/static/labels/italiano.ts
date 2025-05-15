@@ -3657,6 +3657,17 @@ export const IT = {
 	},
 
 	LAST_UPDATED: 'Ultimo aggiornamento',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Apertura',
+		TOP_SHOWS: 'Migliori show',
+		NEW: 'Novità',
+		MUSICALS: 'Musical',
+		PLAYS: 'Teatro',
+		KIDS: 'Bambini',
+		IMMERSIVE_THEATRE: 'Immersivi',
+		MORE_SHOWS: 'Altri show',
+		SEE_MORE_CTA_LABEL: 'Guarda altri {0} show',
+	},
 	UNKNOWN_ERROR: 'Si è verificato un errore sconosciuto',
 
 	REVIEW_CARDS: {

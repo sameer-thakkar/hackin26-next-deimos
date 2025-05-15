@@ -40,7 +40,10 @@ const ExperiencesSection = ({
 }: TProps) => {
 	const isSubTextLayout = isExpCardsSubtextLayout(collectionId, cityCode);
 	const newExperienceCardsData = getExperienceCardsData(collectionId);
-	const paramKey = getProductFeedSortKey(sortType, [filterType]);
+	const paramKey = getProductFeedSortKey({
+		sortType,
+		ids: [filterType],
+	});
 	const productCardIds = useSelector(state =>
 		collectionId
 			? getProductIdListByCollectionId(state, collectionId, paramKey) ||

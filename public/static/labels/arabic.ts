@@ -1408,4 +1408,7 @@ export const AR = {
 		WITH: 'with',
 		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
 	},
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'الافتتاح في',
+	},
 };

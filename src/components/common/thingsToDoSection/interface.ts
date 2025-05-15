@@ -20,6 +20,7 @@ export interface IThingsToDoSectionProps {
 	starredCategoriesInfo?: Array<TStarredCategoryOrSubCategory>;
 	onScrollIntoView?: (ref: any) => void;
 	showStarredCategories?: boolean;
+	wrapperClassName?: string;
 	showRevampedCityPage?: boolean;
 }
 

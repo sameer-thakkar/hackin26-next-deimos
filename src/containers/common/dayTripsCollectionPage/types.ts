@@ -8,6 +8,7 @@ export type TDayTripsCollectionPageProps = {
 	paginationParams: any;
 	helmetFunctions: any;
 	lang: string;
+	prismicLongFormContent: any;
 };
 
 export type TExperiencesSectionProps = {

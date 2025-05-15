@@ -2042,6 +2042,17 @@ export const RU = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Настоящие отзывы, которым доверяют путешественники.',
 	COMBO_DISCOUNT_BANNER: 'Ваша скидка {0}% разблокируется в конце',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Дата открытия',
+		TOP_SHOWS: 'Топ-шоу',
+		NEW: 'Новинки',
+		MUSICALS: 'Мюзиклы',
+		PLAYS: 'Спектакли',
+		KIDS: 'Детям',
+		IMMERSIVE_THEATRE: 'Иммерсивные шоу',
+		MORE_SHOWS: 'Больше шоу',
+		SEE_MORE_CTA_LABEL: 'Смотреть еще {0} шоу',
+	},
 	UNKNOWN_ERROR: 'Произошла неизвестная ошибка',
 
 	RETRY_PAYMENT: {

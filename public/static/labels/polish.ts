@@ -2043,6 +2043,17 @@ export const PL = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Premiera',
+		TOP_SHOWS: 'Popularne',
+		NEW: 'Nowe',
+		MUSICALS: 'Musicale',
+		PLAYS: 'Sztuki',
+		KIDS: 'Dzieci',
+		IMMERSIVE_THEATRE: 'Immersyjne',
+		MORE_SHOWS: 'Więcej',
+		SEE_MORE_CTA_LABEL: 'Zobacz {0} więcej',
+	},
 	UNKNOWN_ERROR: 'Wystąpił nieznany błąd',
 
 	RETRY_PAYMENT: {

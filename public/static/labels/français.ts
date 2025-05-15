@@ -3716,6 +3716,17 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		],
 	},
 	LAST_UPDATED: 'Dernière mise à jour',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Ouverture le',
+		TOP_SHOWS: 'Meilleurs spectacles',
+		NEW: 'Nouveautés',
+		MUSICALS: 'Comédies musicales',
+		PLAYS: 'Pièces de théâtre',
+		KIDS: 'Enfants',
+		IMMERSIVE_THEATRE: 'Théâtre immersif',
+		MORE_SHOWS: 'Autres spectacles',
+		SEE_MORE_CTA_LABEL: 'Voir {0} autres spectacles',
+	},
 	UNKNOWN_ERROR: 'Une erreur inconnue est survenue',
 
 	REVIEW_CARDS: {

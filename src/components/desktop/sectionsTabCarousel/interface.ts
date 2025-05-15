@@ -9,13 +9,17 @@ export type SectionTabsCarouselProps = {
 		sectionTabInfo: SectionTabInfo;
 		index: number;
 	}) => void;
+	showIcons?: boolean;
+	wrapperClassName?: string;
+	hide?: boolean;
 };
 
 export type SectionTabInfo = {
 	type: string;
 	tourGroups: Record<string, any>[];
 	title: string;
-	entityId: string;
-	isCategory: boolean;
+	entityId?: string;
+	isCategory?: boolean;
 	lazyContainerId: string;
+	icon?: React.ReactNode;
 };

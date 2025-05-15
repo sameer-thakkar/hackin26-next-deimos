@@ -2658,7 +2658,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 1 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="0"
               data-testid="slide-1"
               role="button"
@@ -2693,7 +2693,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -2816,7 +2816,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 2 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="1"
               data-testid="slide-2"
               role="button"
@@ -2851,7 +2851,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -2979,7 +2979,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 3 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="2"
               data-testid="slide-3"
               role="button"
@@ -3020,7 +3020,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -3149,7 +3149,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 4 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="3"
               data-testid="slide-4"
               role="button"
@@ -3190,7 +3190,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -3358,7 +3358,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 5 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="4"
               data-testid="slide-5"
               role="button"
@@ -3399,7 +3399,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -3528,7 +3528,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 6 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="5"
               data-testid="slide-6"
               role="button"
@@ -3569,7 +3569,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -3735,7 +3735,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 7 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="6"
               data-testid="slide-7"
               role="button"
@@ -3770,7 +3770,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -3928,7 +3928,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 8 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="7"
               data-testid="slide-8"
               role="button"
@@ -3963,7 +3963,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -4121,7 +4121,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 9 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="8"
               data-testid="slide-9"
               role="button"
@@ -4156,7 +4156,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -4314,7 +4314,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 10 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="9"
               data-testid="slide-10"
               role="button"
@@ -4349,7 +4349,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -4517,7 +4517,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 11 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="10"
               data-testid="slide-11"
               role="button"
@@ -4558,7 +4558,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -4716,7 +4716,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 12 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="11"
               data-testid="slide-12"
               role="button"
@@ -4757,7 +4757,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -4886,7 +4886,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 13 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="12"
               data-testid="slide-13"
               role="button"
@@ -4921,7 +4921,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -5079,7 +5079,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 14 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="13"
               data-testid="slide-14"
               role="button"
@@ -5114,7 +5114,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -5236,7 +5236,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 15 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="14"
               data-testid="slide-15"
               role="button"
@@ -5277,7 +5277,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -5445,7 +5445,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 16 of 16"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="15"
               data-testid="slide-16"
               role="button"
@@ -5486,7 +5486,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
                           <div
                             aria-label="Slide 1 of 1"
                             aria-roledescription="slide"
-                            class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                            class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                             data-index="0"
                             data-testid="slide-1"
                             role="button"
@@ -5756,7 +5756,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 1 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="0"
               data-testid="slide-1"
               role="button"
@@ -5822,7 +5822,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 2 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="1"
               data-testid="slide-2"
               role="button"
@@ -5888,7 +5888,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 3 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="2"
               data-testid="slide-3"
               role="button"
@@ -5954,7 +5954,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 4 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="3"
               data-testid="slide-4"
               role="button"
@@ -6020,7 +6020,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 5 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="4"
               data-testid="slide-5"
               role="button"
@@ -6086,7 +6086,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 6 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="5"
               data-testid="slide-6"
               role="button"
@@ -6152,7 +6152,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 7 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="6"
               data-testid="slide-7"
               role="button"
@@ -6218,7 +6218,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 8 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="7"
               data-testid="slide-8"
               role="button"
@@ -6284,7 +6284,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 9 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="8"
               data-testid="slide-9"
               role="button"
@@ -6350,7 +6350,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 10 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="9"
               data-testid="slide-10"
               role="button"
@@ -6416,7 +6416,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 11 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="10"
               data-testid="slide-11"
               role="button"
@@ -6482,7 +6482,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 12 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="11"
               data-testid="slide-12"
               role="button"
@@ -6548,7 +6548,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 13 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="12"
               data-testid="slide-13"
               role="button"
@@ -6614,7 +6614,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 14 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="13"
               data-testid="slide-14"
               role="button"
@@ -6680,7 +6680,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 15 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="14"
               data-testid="slide-15"
               role="button"
@@ -6746,7 +6746,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 16 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="15"
               data-testid="slide-16"
               role="button"
@@ -6812,7 +6812,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 17 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="16"
               data-testid="slide-17"
               role="button"
@@ -6878,7 +6878,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 18 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="17"
               data-testid="slide-18"
               role="button"
@@ -6944,7 +6944,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 19 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="18"
               data-testid="slide-19"
               role="button"
@@ -7010,7 +7010,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 20 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="19"
               data-testid="slide-20"
               role="button"
@@ -7076,7 +7076,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 21 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="20"
               data-testid="slide-21"
               role="button"
@@ -7142,7 +7142,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 22 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="21"
               data-testid="slide-22"
               role="button"
@@ -7208,7 +7208,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 23 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="22"
               data-testid="slide-23"
               role="button"
@@ -7274,7 +7274,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 24 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="23"
               data-testid="slide-24"
               role="button"
@@ -7340,7 +7340,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 25 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="24"
               data-testid="slide-25"
               role="button"
@@ -7406,7 +7406,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 26 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="25"
               data-testid="slide-26"
               role="button"
@@ -7472,7 +7472,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 27 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="26"
               data-testid="slide-27"
               role="button"
@@ -7538,7 +7538,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 28 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="27"
               data-testid="slide-28"
               role="button"
@@ -7604,7 +7604,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 29 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="28"
               data-testid="slide-29"
               role="button"
@@ -7670,7 +7670,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 30 of 30"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="29"
               data-testid="slide-30"
               role="button"
@@ -7825,7 +7825,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 1 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="0"
               data-testid="slide-1"
               role="button"
@@ -7835,7 +7835,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 2 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="1"
               data-testid="slide-2"
               role="button"
@@ -7845,7 +7845,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 3 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="2"
               data-testid="slide-3"
               role="button"
@@ -7855,7 +7855,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 4 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="3"
               data-testid="slide-4"
               role="button"
@@ -7865,7 +7865,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 5 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="4"
               data-testid="slide-5"
               role="button"
@@ -7875,7 +7875,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 6 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="5"
               data-testid="slide-6"
               role="button"
@@ -7885,7 +7885,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 7 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="6"
               data-testid="slide-7"
               role="button"
@@ -7895,7 +7895,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 8 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="7"
               data-testid="slide-8"
               role="button"
@@ -7905,7 +7905,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 9 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="8"
               data-testid="slide-9"
               role="button"
@@ -7915,7 +7915,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 10 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="9"
               data-testid="slide-10"
               role="button"
@@ -7925,7 +7925,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 11 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="10"
               data-testid="slide-11"
               role="button"
@@ -7935,7 +7935,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 12 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="11"
               data-testid="slide-12"
               role="button"
@@ -7945,7 +7945,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 13 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="12"
               data-testid="slide-13"
               role="button"
@@ -7955,7 +7955,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 14 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="13"
               data-testid="slide-14"
               role="button"
@@ -7965,7 +7965,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 15 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="14"
               data-testid="slide-15"
               role="button"
@@ -7975,7 +7975,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 16 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="15"
               data-testid="slide-16"
               role="button"
@@ -7985,7 +7985,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
             <div
               aria-label="Slide 17 of 17"
               aria-roledescription="slide"
-              class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+              class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
               data-index="16"
               data-testid="slide-17"
               role="button"
@@ -8110,7 +8110,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 1 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="0"
                 data-testid="slide-1"
                 role="button"
@@ -8169,7 +8169,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 2 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="1"
                 data-testid="slide-2"
                 role="button"
@@ -8228,7 +8228,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 3 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="2"
                 data-testid="slide-3"
                 role="button"
@@ -8287,7 +8287,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 4 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="3"
                 data-testid="slide-4"
                 role="button"
@@ -8346,7 +8346,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 5 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="4"
                 data-testid="slide-5"
                 role="button"
@@ -8405,7 +8405,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 6 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="5"
                 data-testid="slide-6"
                 role="button"
@@ -8464,7 +8464,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 7 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="6"
                 data-testid="slide-7"
                 role="button"
@@ -8523,7 +8523,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 8 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="7"
                 data-testid="slide-8"
                 role="button"
@@ -8582,7 +8582,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 9 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="8"
                 data-testid="slide-9"
                 role="button"
@@ -8641,7 +8641,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 10 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="9"
                 data-testid="slide-10"
                 role="button"
@@ -8700,7 +8700,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 11 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="10"
                 data-testid="slide-11"
                 role="button"
@@ -8759,7 +8759,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 12 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="11"
                 data-testid="slide-12"
                 role="button"
@@ -8818,7 +8818,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 13 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="12"
                 data-testid="slide-13"
                 role="button"
@@ -8877,7 +8877,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 14 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="13"
                 data-testid="slide-14"
                 role="button"
@@ -8936,7 +8936,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 15 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="14"
                 data-testid="slide-15"
                 role="button"
@@ -8995,7 +8995,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 16 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="15"
                 data-testid="slide-16"
                 role="button"
@@ -9054,7 +9054,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 17 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="16"
                 data-testid="slide-17"
                 role="button"
@@ -9113,7 +9113,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 18 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="17"
                 data-testid="slide-18"
                 role="button"
@@ -9172,7 +9172,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 19 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="18"
                 data-testid="slide-19"
                 role="button"
@@ -9231,7 +9231,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 20 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="19"
                 data-testid="slide-20"
                 role="button"
@@ -9290,7 +9290,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 21 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="20"
                 data-testid="slide-21"
                 role="button"
@@ -9349,7 +9349,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 22 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="21"
                 data-testid="slide-22"
                 role="button"
@@ -9408,7 +9408,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 23 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="22"
                 data-testid="slide-23"
                 role="button"
@@ -9467,7 +9467,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 24 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="23"
                 data-testid="slide-24"
                 role="button"
@@ -9526,7 +9526,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 25 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="24"
                 data-testid="slide-25"
                 role="button"
@@ -9585,7 +9585,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 26 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="25"
                 data-testid="slide-26"
                 role="button"
@@ -9644,7 +9644,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 27 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="26"
                 data-testid="slide-27"
                 role="button"
@@ -9703,7 +9703,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 28 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="27"
                 data-testid="slide-28"
                 role="button"
@@ -9762,7 +9762,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 29 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="28"
                 data-testid="slide-29"
                 role="button"
@@ -9821,7 +9821,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 30 of 30"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="29"
                 data-testid="slide-30"
                 role="button"
@@ -9962,7 +9962,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 1 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="0"
                 data-testid="slide-1"
                 role="button"
@@ -10182,7 +10182,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 2 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="1"
                 data-testid="slide-2"
                 role="button"
@@ -10402,7 +10402,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 3 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="2"
                 data-testid="slide-3"
                 role="button"
@@ -10622,7 +10622,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 4 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="3"
                 data-testid="slide-4"
                 role="button"
@@ -10842,7 +10842,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 5 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="4"
                 data-testid="slide-5"
                 role="button"
@@ -11066,7 +11066,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 6 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="5"
                 data-testid="slide-6"
                 role="button"
@@ -11281,7 +11281,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 7 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="6"
                 data-testid="slide-7"
                 role="button"
@@ -11499,7 +11499,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 8 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="7"
                 data-testid="slide-8"
                 role="button"
@@ -11719,7 +11719,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 9 of 9"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% snap-align_start snap-stop_always custom-swiper-slide"
                 data-index="8"
                 data-testid="slide-9"
                 role="button"
@@ -13102,7 +13102,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 1 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="0"
                 data-testid="slide-1"
                 role="button"
@@ -13158,7 +13158,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 2 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="1"
                 data-testid="slide-2"
                 role="button"
@@ -13213,7 +13213,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 3 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="2"
                 data-testid="slide-3"
                 role="button"
@@ -13315,7 +13315,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 4 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="3"
                 data-testid="slide-4"
                 role="button"
@@ -13379,7 +13379,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 5 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="4"
                 data-testid="slide-5"
                 role="button"
@@ -13469,7 +13469,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 6 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="5"
                 data-testid="slide-6"
                 role="button"
@@ -13535,7 +13535,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 7 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="6"
                 data-testid="slide-7"
                 role="button"
@@ -13596,7 +13596,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 8 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="7"
                 data-testid="slide-8"
                 role="button"
@@ -13673,7 +13673,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 9 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="8"
                 data-testid="slide-9"
                 role="button"
@@ -13736,7 +13736,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 10 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="9"
                 data-testid="slide-10"
                 role="button"
@@ -13802,7 +13802,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 11 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="10"
                 data-testid="slide-11"
                 role="button"
@@ -13893,7 +13893,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 12 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="11"
                 data-testid="slide-12"
                 role="button"
@@ -13958,7 +13958,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 13 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="12"
                 data-testid="slide-13"
                 role="button"
@@ -14025,7 +14025,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 14 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="13"
                 data-testid="slide-14"
                 role="button"
@@ -14080,7 +14080,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 15 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% custom-swiper-slide"
                 data-index="14"
                 data-testid="slide-15"
                 role="button"
@@ -14150,7 +14150,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
               <div
                 aria-label="Slide 16 of 16"
                 aria-roledescription="slide"
-                class="d_flex w_auto [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% mr_space.2 custom-swiper-slide"
+                class="d_flex w_auto cursor_default [.last_+_&]:mr_space.16 [&_>_:first-child]:w_100% [&_img]:w_100% mr_space.2 custom-swiper-slide"
                 data-index="15"
                 data-testid="slide-16"
                 role="button"

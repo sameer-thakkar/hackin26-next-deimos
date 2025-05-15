@@ -99,6 +99,19 @@ export type TCityProductListThunkParam = {
 	subCategories?: (number | string)[];
 	pageNumber?: number;
 	collectionId?: string;
+	productFeedKeyIdentifier?: string;
+};
+
+export type TCollectionProductListThunkParam = {
+	sortType?: string;
+	limit?: string | number;
+	offset?: string | number;
+	collectionId?: string;
+	productFeedKeyIdentifier?: string;
+	useSeatMapPrices?: boolean;
+	includeHidden?: boolean;
+	includeUnavailable?: boolean;
+	nextPage?: boolean;
 };
 
 export type TCollectionProductCardsThunkParam = {
@@ -107,4 +120,5 @@ export type TCollectionProductCardsThunkParam = {
 	offset?: string | number;
 	collectionId?: string;
 	productFeedKeyIdentifier?: string;
+	nextPage?: boolean;
 };

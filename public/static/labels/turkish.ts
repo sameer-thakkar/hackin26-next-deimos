@@ -2028,6 +2028,17 @@ export const TR = {
 		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
 	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Açılış Günü',
+		TOP_SHOWS: 'Gösteriler',
+		NEW: 'Yeni',
+		MUSICALS: 'Müzikaller',
+		PLAYS: 'Oyunlar',
+		KIDS: 'Çocuklar',
+		IMMERSIVE_THEATRE: 'Sürükleyici',
+		MORE_SHOWS: 'Daha fazla',
+		SEE_MORE_CTA_LABEL: 'Diğer {0} gösteri',
+	},
 
 	RETRY_PAYMENT: {
 		HEADER_TITLE: 'REZERVASYON NO.: {0}',

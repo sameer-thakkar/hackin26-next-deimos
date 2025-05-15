@@ -2017,6 +2017,17 @@ export const NO = {
 		'Ekte anmeldelser fra eventyrere over hele verden.',
 	COMBO_DISCOUNT_BANNER:
 		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Åpner',
+		TOP_SHOWS: 'Toppshow',
+		NEW: 'Nye',
+		MUSICALS: 'Musikaler',
+		PLAYS: 'Teater',
+		KIDS: 'Barn',
+		IMMERSIVE_THEATRE: 'Deltakelse',
+		MORE_SHOWS: 'Flere show',
+		SEE_MORE_CTA_LABEL: 'Se {0} show til',
+	},
 	UNKNOWN_ERROR: 'En ukjent feil oppsto',
 
 	RETRY_PAYMENT: {

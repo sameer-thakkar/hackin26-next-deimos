@@ -1,0 +1,387 @@
+import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
+
+import BreadCrumb from 'Components/common/breadCrumb';
+import Conditional from 'Components/common/conditional';
+import FeedSectionHeader from 'Components/common/feedSectionHeader';
+import LazyComponent from 'Components/common/lazyComponent';
+import {
+	collectionBelowFoldSectionsMobileStylesRecipe,
+	feedSectionContainerStylesRecipe,
+} from 'Components/mobile/collectionBelowFoldSectionsMobile/styles';
+import type { TCollectionBelowFoldSectionsMobileProps } from 'Components/mobile/collectionBelowFoldSectionsMobile/types';
+
+import {
+	getAboutSectionPoiInfo,
+	getBreadcrumbsForCollectionPage,
+} from 'Utils/collectionsUtils';
+import { isBlogSupportedLang } from 'Utils/gen';
+import {
+	getBlogsByCollectionId,
+	getCitiesMap,
+	getCollectionById,
+	getCurrentCity,
+	getCurrentPage,
+	getNearByCityCodes,
+	getPoiInfo,
+} from 'Utils/stateUtils';
+
+import type { TPOIObj } from 'ReduxTypes/generics';
+
+import { strings } from 'Constants/strings';
+
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "BlogsSection" */ 'Components/common/blogsSection'
+		),
+);
+const HorizontalCityCardList = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
+		),
+);
+const LongFormContent = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
+		),
+);
+const ThingsToDoSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ThingsToDoSection" */ 'Components/common/thingsToDoSection'
+		),
+);
+const DownloadSection = dynamic(
+	() => import('Components/common/downloadAppSection'),
+);
+const TopAttractionSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "TopAttractionSection" */ 'Components/mobile/topAttractionSection'
+		),
+);
+const WhyHeadoutStrip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "WhyHeadoutStrip" */ 'Components/mobile/whyHeadoutStrip'
+		),
+);
+const AboutPoiSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "AboutPoiSection" */ 'Containers/common/aboutPoiSection'
+		),
+);
+const CollectionHighlightSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "CollectionHighlightSection" */ 'Containers/common/lfcHighlightsSection'
+		),
+);
+const WhyVisitSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "WhyVisitSection" */ 'Containers/common/whyVisitSection'
+		),
+);
+const FunFactsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "FunFactsSection" */ 'Containers/common/funFactsSection'
+		),
+);
+const ProTipsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ProTipsSection" */ 'Components/common/proTipsSection'
+		),
+);
+const PlanYourVisitSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "PlanYourVisitSection" */ 'Containers/common/planYourVisitSection'
+		),
+);
+
+const CollectionBelowFoldSectionsMobile = (
+	props: TCollectionBelowFoldSectionsMobileProps,
+) => {
+	const { collectionId, lang, prismicLongFormContent, consumer } = props;
+	const collectionsInfo = useSelector(state =>
+		getCollectionById(state, collectionId),
+	);
+	const blogPosts = useSelector(state =>
+		getBlogsByCollectionId({ state, collectionId }),
+	);
+	const poiInfo = useSelector(
+		state => getPoiInfo(state, { collectionID: Number(collectionId) })?.[0],
+	) as TPOIObj | undefined;
+	const nearByCityCodes = useSelector(state => getNearByCityCodes(state));
+	const pageType = useSelector(state => getCurrentPage(state));
+	const citiesMap = useSelector(state => getCitiesMap(state));
+	const {
+		id,
+		displayName: collectionDisplayName,
+		personaAffinityTags,
+	} = collectionsInfo;
+
+	const {
+		quickInfo,
+		aboutPoiDescription,
+		funFacts,
+		transportationOptions,
+		amenities,
+		accessibility,
+		itemRestrictions,
+		clothingRestrictions,
+		guestRestrictions,
+		entrances,
+		timingNotes,
+		poiOpSchedules,
+		location: poiLocation,
+	} = getAboutSectionPoiInfo(poiInfo!);
+
+	const { name: poiName, content } = poiInfo ?? {};
+
+	const { attractionAndMustSeeFeatures, topReasonsToVisits, visitingTips } =
+		content?.data ?? {};
+
+	const city = useSelector(state => getCurrentCity(state));
+	const { displayName, cityCode: currentCityCode } = city;
+
+	const { slices, lfcSuffixOverride, wrapInFAQSchema } =
+		prismicLongFormContent || {};
+
+	const { linkTexts, linkUrls } =
+		consumer === 'entertainmentCollection'
+			? getBreadcrumbsForCollectionPage({
+					collection: collectionsInfo,
+					city,
+					lang,
+			  })
+			: { linkTexts: [], linkUrls: [] };
+
+	const shouldShowBlogsSection =
+		consumer === 'entertainmentCollection'
+			? blogPosts.length >= 3
+			: blogPosts.length >= 1;
+
+	const aboutPoiStyles = collectionBelowFoldSectionsMobileStylesRecipe({
+		type: 'aboutPoi',
+		consumer,
+	});
+	const whyVisitStyles = collectionBelowFoldSectionsMobileStylesRecipe({
+		type: 'whyVisit',
+		consumer,
+	});
+	const highlightsStyles = collectionBelowFoldSectionsMobileStylesRecipe({
+		type: 'highlights',
+		consumer,
+	});
+	const blogSectionStyles = collectionBelowFoldSectionsMobileStylesRecipe({
+		type: 'blogsSection',
+		consumer,
+	});
+	const longFormContentStyles = collectionBelowFoldSectionsMobileStylesRecipe(
+		{
+			type: 'longFormContent',
+			consumer,
+		},
+	);
+	const thingsToDoSectionContainerStyles =
+		collectionBelowFoldSectionsMobileStylesRecipe({
+			consumer,
+			type: 'thingsToDoSection',
+		});
+	const topAttractionSectionContainerStyles =
+		collectionBelowFoldSectionsMobileStylesRecipe({
+			consumer,
+			type: 'topAttractionSection',
+		});
+
+	const feedSectionContainerStyles = feedSectionContainerStylesRecipe();
+	const breadCrumbContainerStyles =
+		collectionBelowFoldSectionsMobileStylesRecipe({
+			consumer,
+			type: 'breadCrumbContainer',
+		});
+
+	return (
+		<>
+			<Conditional if={visitingTips?.length >= 1}>
+				<LazyComponent placeHolderHeight='394px'>
+					<ProTipsSection tipsList={visitingTips} />
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional if={aboutPoiDescription}>
+				<LazyComponent placeHolderHeight='616px'>
+					<div className={aboutPoiStyles}>
+						<FeedSectionHeader
+							title={
+								poiName &&
+								strings.formatString(
+									strings.ABOUT_POI_NAME,
+									poiName,
+								)
+							}
+							headingType={'h2'}
+						/>
+						<AboutPoiSection
+							description={aboutPoiDescription!}
+							personaTags={personaAffinityTags}
+							quickInfoPoints={quickInfo}
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional if={funFacts?.length}>
+				<LazyComponent placeHolderHeight='374px'>
+					<FunFactsSection funFacts={funFacts} />
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional if={poiName && topReasonsToVisits?.length >= 2}>
+				<LazyComponent placeHolderHeight='404px'>
+					<div className={whyVisitStyles}>
+						<WhyVisitSection
+							poiName={poiName!}
+							reasonsList={topReasonsToVisits}
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional
+				if={
+					attractionAndMustSeeFeatures &&
+					attractionAndMustSeeFeatures?.filter(
+						(highlightObj: any) => !!highlightObj.imageUrl,
+					)?.length >= 2
+				}
+			>
+				<LazyComponent placeHolderHeight='404px'>
+					<div className={highlightsStyles}>
+						<CollectionHighlightSection
+							highlights={attractionAndMustSeeFeatures}
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional if={poiName && transportationOptions?.length}>
+				<LazyComponent placeHolderHeight='274px'>
+					<div className={aboutPoiStyles}>
+						<FeedSectionHeader
+							title={strings.PLAN_YOUR_VISIT}
+							headingType={'h2'}
+						/>
+						<PlanYourVisitSection
+							poiName={poiName!}
+							location={poiLocation}
+							transportationOptions={transportationOptions}
+							amenities={amenities}
+							accessibility={accessibility}
+							itemRestrictions={itemRestrictions}
+							clothingRestrictions={clothingRestrictions}
+							guestRestrictions={guestRestrictions}
+							entrances={entrances}
+							timingNotes={timingNotes}
+							poiOpSchedules={poiOpSchedules}
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+
+			<Conditional
+				if={shouldShowBlogsSection && isBlogSupportedLang(lang)}
+			>
+				<LazyComponent placeHolderHeight='180px'>
+					<div className={blogSectionStyles}>
+						<BlogsSection
+							posts={blogPosts}
+							pageType={pageType}
+							collectionId={id}
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+
+			<LazyComponent>
+				<div className={topAttractionSectionContainerStyles}>
+					<TopAttractionSection
+						cityName={displayName}
+						lang={lang}
+						cityCode={currentCityCode}
+						currentCollectionId={id}
+						attractionsCountLimit={15}
+						useSimilarCollections={
+							consumer === 'entertainmentCollection'
+						}
+					/>
+				</div>
+			</LazyComponent>
+
+			<LazyComponent>
+				<div className={thingsToDoSectionContainerStyles}>
+					<ThingsToDoSection
+						cityDisplayName={displayName}
+						cityCode={currentCityCode}
+						lang={lang}
+						isOnCollectionPage
+						isMobile
+						showStarredCategories
+						wrapperClassName='collection-below-fold-sections-things-to-do-section'
+					/>
+				</div>
+			</LazyComponent>
+
+			<Conditional if={slices && !poiInfo}>
+				<div className={longFormContentStyles}>
+					<LongFormContent
+						slices={slices}
+						lfcSuffixOverride={lfcSuffixOverride}
+						entityDisplayName={collectionDisplayName}
+						wrapInFAQSchema={wrapInFAQSchema}
+					/>
+				</div>
+			</Conditional>
+
+			<Conditional if={nearByCityCodes?.length}>
+				<LazyComponent>
+					<div className={feedSectionContainerStyles}>
+						<FeedSectionHeader
+							headingType='h2'
+							title={strings.NEARBY_CITIES_TO_EXPLORE}
+						/>
+						<HorizontalCityCardList
+							paramLang={lang}
+							cityCodes={nearByCityCodes}
+							citiesMap={citiesMap}
+							isNearbyCities
+							showViewAll
+							showChevron
+						/>
+					</div>
+				</LazyComponent>
+			</Conditional>
+			<Conditional if={consumer === 'entertainmentCollection'}>
+				<div className={breadCrumbContainerStyles}>
+					<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
+				</div>
+			</Conditional>
+			<LazyComponent placeHolderHeight='490px'>
+				<DownloadSection />
+			</LazyComponent>
+			<LazyComponent placeHolderHeight='400px'>
+				<WhyHeadoutStrip />
+			</LazyComponent>
+		</>
+	);
+};
+
+export default CollectionBelowFoldSectionsMobile;
