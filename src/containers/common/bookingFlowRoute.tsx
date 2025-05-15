@@ -277,7 +277,7 @@ type BookingFlowRouteScreenProps = {
 	showHoHoExperimentV2: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
-	showSeamlessSwipesheets: boolean;
+	showBrandLoader: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -299,7 +299,7 @@ const BookingFlowRouteScreen = ({
 	hsid,
 	tourMinInventoryData,
 	isEligibleforSelectPageExperiment,
-	showSeamlessSwipesheets,
+	showBrandLoader,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
@@ -377,7 +377,7 @@ const BookingFlowRouteScreen = ({
 
 	const checkRoute =
 		!showSelectPageMwebExperiment &&
-		!(showSeamlessSwipesheets && isDVTBookingFlow(product))
+		!(showBrandLoader && isDVTBookingFlow(product))
 			? true
 			: !href.includes('select');
 
@@ -585,7 +585,7 @@ const BookingFlowRouteScreen = ({
 						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showSeamlessSwipesheets={showSeamlessSwipesheets}
+						showBrandLoader={showBrandLoader}
 					/>
 				);
 		}
@@ -627,7 +627,7 @@ const BookingFlowRouteScreen = ({
 				/>
 			);
 
-		if (showSeamlessSwipesheets)
+		if (showBrandLoader)
 			return (
 				<SelectScreenMobile
 					isOpenDated={isOpenDated}
@@ -635,7 +635,7 @@ const BookingFlowRouteScreen = ({
 					showRevampExperiment={showRevampExperiment}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
-					showSeamlessSwipesheets
+					showBrandLoader
 					showCartPage={showCartPage}
 				/>
 			);
@@ -703,14 +703,14 @@ const BookingFlowRouteScreen = ({
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
 
-			if (showSeamlessSwipesheets)
+			if (showBrandLoader)
 				return (
 					<SelectScreenMobile
 						showRevampExperiment={showRevampExperiment}
 						subStage={subStageAsPerUrl}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showSeamlessSwipesheets
+						showBrandLoader
 					/>
 				);
 
