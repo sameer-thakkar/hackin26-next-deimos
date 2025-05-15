@@ -49,6 +49,7 @@ const swipeSheetHeaderContentStyles = (showBackButton: boolean) =>
 const backButtonWrapperStyles = (showBackButton: boolean) =>
 	css({
 		willChange: 'transform, opacity',
+		transition: 'all 300ms cubic-bezier(0.4, 0, 0.2, 1)',
 		opacity: showBackButton ? 1 : 0,
 		height: '1.875rem',
 		margin: '0 0.5rem 0 0',
@@ -164,13 +165,7 @@ export const SwipesheetTitle = ({
 	return (
 		<div className={swipesheetHeaderWrapperStyles}>
 			<div className={swipeSheetHeaderContentStyles(showBackButton)}>
-				<div
-					className={backButtonWrapperStyles(
-						isGuidedTour
-							? selectionStage !== 'variant'
-							: showBackButton,
-					)}
-				>
+				<div className={backButtonWrapperStyles(showBackButton)}>
 					<Button
 						variant='tertiary'
 						btnType='black'

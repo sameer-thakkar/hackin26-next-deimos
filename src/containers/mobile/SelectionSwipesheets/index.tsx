@@ -12,10 +12,22 @@ import Conditional from 'Components/common/conditional';
 import { DraggableBottomSheet } from 'Components/common/draggableBottomSheet';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
-import { isComboVariant } from 'Utils/bookingFlowUtils';
-import { getBooking, getPricing } from 'Utils/stateUtils';
+import { checkIsMicroband, trackMwebDrawer } from 'Utils/analytics';
+import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
+import {
+	getBooking,
+	getDomainConfig,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
-import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
+	MWEB_DRAWER_TYPES,
+} from 'Constants/constants';
 
 const ROUTES_STACK_KEY = 'selectionRoutesStack';
 
@@ -80,7 +92,7 @@ const SelectionSwipesheets = ({
 	const { id } = router.query as Record<string, string>;
 	const pathname = router.asPath;
 
-	const [enableDrag, toggleDrag] = useState(true);
+	const [_enableDrag, toggleDrag] = useState(true);
 
 	const isTimeStage = pathname.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`);
 	const isPaxStage = pathname.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`);
@@ -103,9 +115,13 @@ const SelectionSwipesheets = ({
 	const {
 		booking: { filterValue, selectedTourId, selectedVariantId },
 		pricing,
+		product,
+		mbName,
 	} = useSelector(state => ({
 		booking: getBooking(state, id),
 		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		mbName: getDomainConfig(state)?.name,
 	}));
 
 	const isCombo = isComboVariant(pricing, selectedVariantId);
@@ -149,24 +165,46 @@ const SelectionSwipesheets = ({
 	}, [selectionStage]);
 
 	const decideStage = (path?: string) => {
+		const sendLog = (stageTriggered: string) =>
+			sendCoralogixLog({
+				title: 'decideStage',
+				severity: 'INFO',
+				category: 'selectionSwipesheets',
+				methodName: 'decideStage',
+				metaData: {
+					path,
+					stageTriggered,
+				},
+			});
 		switch (true) {
 			case path?.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`):
 				updateRoutesStack(path, BOOKING_FLOW_SUBSTAGE.TIME);
 				setOpen(true);
+				trackMwebDrawer({
+					isOpen: false,
+					flowType: getAnalyticsFlowType(product),
+					tgid: Number(id),
+					type: MWEB_DRAWER_TYPES.TIME_DRAWER,
+					[ANALYTICS_PROPERTIES.MB_NAME]: checkIsMicroband(mbName),
+				});
 				setSelectionStage('time');
+				sendLog('time');
 				break;
 			case path?.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`):
 				updateRoutesStack(path, BOOKING_FLOW_SUBSTAGE.PAX);
 				setOpen(true);
 				setSelectionStage('pax');
+				sendLog('pax');
 				break;
 			case path?.includes(`/${BOOKING_FLOW_SUBSTAGE.VARIANT}`):
 				updateRoutesStack(path, BOOKING_FLOW_SUBSTAGE.VARIANT);
 				setOpen(true);
 				setSelectionStage('variant');
+				sendLog('variant');
 				break;
 			default:
 				setOpen(false);
+				sendLog('default');
 				break;
 		}
 	};
@@ -219,7 +257,7 @@ const SelectionSwipesheets = ({
 			<DraggableBottomSheet
 				sheetHeight='75vh'
 				onCloseCompletion={onCloseSwipesheets}
-				enableDrag={enableDrag}
+				enableDrag={false}
 				dragLimit={50}
 			>
 				<SwipesheetTitle

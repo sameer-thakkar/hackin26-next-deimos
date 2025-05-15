@@ -9,6 +9,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
+import useABTesting from 'Hooks/useABTesting';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
@@ -277,7 +278,6 @@ type BookingFlowRouteScreenProps = {
 	showHoHoExperimentV2: boolean;
 	tourMinInventoryData?: any;
 	isEligibleforSelectPageExperiment: boolean;
-	showBrandLoader: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -299,7 +299,6 @@ const BookingFlowRouteScreen = ({
 	hsid,
 	tourMinInventoryData,
 	isEligibleforSelectPageExperiment,
-	showBrandLoader,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
@@ -375,9 +374,15 @@ const BookingFlowRouteScreen = ({
 
 	useSetUserCustomField({ id });
 
+	const showSeamlessSwipesheets =
+		useABTesting({
+			EXPERIMENT_TYPE: EXPERIMENT_NAMES.SEAMLESS_SWIPE_SHEETS,
+			shouldResolveVariant: !isDesktop,
+		}) === VARIANTS.TREATMENT;
+
 	const checkRoute =
 		!showSelectPageMwebExperiment &&
-		!(showBrandLoader && isDVTBookingFlow(product))
+		!(showSeamlessSwipesheets && isDVTBookingFlow(product))
 			? true
 			: !href.includes('select');
 
@@ -585,7 +590,7 @@ const BookingFlowRouteScreen = ({
 						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showBrandLoader={showBrandLoader}
+						showSeamlessSwipesheets={showSeamlessSwipesheets}
 					/>
 				);
 		}
@@ -627,7 +632,7 @@ const BookingFlowRouteScreen = ({
 				/>
 			);
 
-		if (showBrandLoader)
+		if (showSeamlessSwipesheets)
 			return (
 				<SelectScreenMobile
 					isOpenDated={isOpenDated}
@@ -635,7 +640,7 @@ const BookingFlowRouteScreen = ({
 					showRevampExperiment={showRevampExperiment}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
-					showBrandLoader
+					showSeamlessSwipesheets
 					showCartPage={showCartPage}
 				/>
 			);
@@ -703,14 +708,14 @@ const BookingFlowRouteScreen = ({
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
 
-			if (showBrandLoader)
+			if (showSeamlessSwipesheets)
 				return (
 					<SelectScreenMobile
 						showRevampExperiment={showRevampExperiment}
 						subStage={subStageAsPerUrl}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showBrandLoader
+						showSeamlessSwipesheets
 					/>
 				);
 
