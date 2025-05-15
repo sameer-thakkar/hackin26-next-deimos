@@ -460,6 +460,7 @@ export const VariantCards = ({
 								<div className='variant-card-description description'>
 									<ReactMarkdownRenderer
 										markdown={finalVariantInfo}
+										enableExternalLinksPopup
 									/>
 								</div>
 							</Conditional>
@@ -666,7 +667,7 @@ export const VariantCards = ({
 			</Conditional>
 			<Conditional if={showErrorWhenNoVariantSelected && !selectedTourId}>
 				<Text className='error-text'>
-					Select a preference to continue
+					{strings.SELECT_PREFERENCE_TO_CONTINUE}
 				</Text>
 			</Conditional>
 			<Conditional

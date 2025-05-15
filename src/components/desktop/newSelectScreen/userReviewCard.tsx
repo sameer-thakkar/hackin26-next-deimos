@@ -95,6 +95,8 @@ const DwebUserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 
 	const currentLanguage = useSelector(state => getCurrentLanguageCode(state));
 
+	if (!topReviews?.length) return null;
+
 	return (
 		<>
 			<Box

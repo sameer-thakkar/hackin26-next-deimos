@@ -1197,7 +1197,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 						if (comboStep === tourCount) {
 							stage = BOOKING_FLOW_STAGE.CHECKOUT;
 						}
-						if (comboStep === index + 1) {
+						if (comboStep === index + 1 && comboStep < tourCount) {
 							comboStep++;
 						}
 					}

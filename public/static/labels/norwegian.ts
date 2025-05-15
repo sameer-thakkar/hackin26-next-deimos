@@ -879,7 +879,7 @@ export const NO = {
 			WHATSAPP:
 				'Jeg ønsker ikke å motta personlig tilpassede tilbud via e-post eller viktige oppdateringer via WhatsApp.',
 		},
-		SELECT_PAYMENT_OPTION: 'Velg betalingsalternativ',
+		SELECT_PAYMENT_OPTION: 'Velg betalingsmåte',
 		BOOK_WITH: 'Bestill med ',
 		PAY_WITH_CARD: 'Betal med kort',
 		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',

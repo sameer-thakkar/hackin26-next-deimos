@@ -892,7 +892,7 @@ export const RO = {
 			WHATSAPP:
 				'Nu doresc să primesc oferte personalizate prin e-mail sau actualizări importante prin WhatsApp.',
 		},
-		SELECT_PAYMENT_OPTION: 'Selectați opțiunea de plată',
+		SELECT_PAYMENT_OPTION: 'Selectați metoda de plată',
 		BOOK_WITH: 'Rezervați prin ',
 		PAY_WITH_CARD: 'Plătiți cu cardul',
 		OTHER_PAYMENT_OPTIONS: 'Alte opțiuni de plată',
@@ -2112,4 +2112,5 @@ export const RO = {
 	SIGN_IN_FAILED: 'Conectarea a eșuat. Încercați din nou.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selectați una dintre opțiunile de mai jos',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Selectați o opțiune pentru a continua',
 };

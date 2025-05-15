@@ -883,7 +883,7 @@ export const DA = {
 			WHATSAPP:
 				'Jeg ønsker ikke at modtage personlige tilbud via e-mail eller vigtige opdateringer via WhatsApp.',
 		},
-		SELECT_PAYMENT_OPTION: 'Vælg din betalingsmetode',
+		SELECT_PAYMENT_OPTION: 'Vælg betalingsmåde',
 		BOOK_WITH: 'Book med ',
 		PAY_WITH_CARD: 'Betal med kort',
 		OTHER_PAYMENT_OPTIONS: 'Andre betalingsmetoder',
@@ -2097,4 +2097,5 @@ export const DA = {
 	SUCCESSFULLY_SIGNED_IN: 'Du er logget ind!',
 	SIGN_IN_FAILED: 'Log ind mislykkedes. Prøv igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Vælg en mulighed nedenfor',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Vælg en mulighed for at fortsætte',
 };

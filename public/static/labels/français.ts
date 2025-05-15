@@ -3790,4 +3790,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SIGN_IN_FAILED: 'La connexion a échoué. Veuillez réessayer.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Veuillez choisir une option ci-dessous',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Sélectionnez une option pour continuer',
 };

@@ -537,31 +537,37 @@ class SelectScreen extends React.Component<
 		const stage = isOpenDated
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage,
-			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage,
-			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-		this.setState({ showTicketSwipeSheet: true });
-		router.push(nextRoute, nextUrl, {
-			shallow: showBrandLoader,
-		});
+
+		if (showBrandLoader) {
+			const nextRoute = getBookingFlowRoute({
+				lang,
+				stage,
+				subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				couponCode,
+			});
+			const nextUrl = getBookingFlowUrl({
+				id,
+				lang,
+				stage,
+				subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+				date: selectedDate,
+				time: selectedTime,
+				tourId: selectedTourId,
+				variantId: selectedVariantId,
+				couponCode,
+			});
+			router.push(nextRoute, nextUrl, {
+				shallow: showBrandLoader,
+			});
+		} else {
+			this.setState({
+				showTicketSwipeSheet: true,
+			});
+		}
 	};
 
 	getMoreDatesHTML = () => {
@@ -682,6 +688,7 @@ class SelectScreen extends React.Component<
 			showFilters,
 			showBrandLoader,
 			showLiveInventoryPopup,
+			router,
 		} = this.props;
 		const { inventoryMapByTourDate } = pricing;
 		const { filterValue } = booking;
@@ -788,13 +795,7 @@ class SelectScreen extends React.Component<
 								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 								[ANALYTICS_PROPERTIES.LABEL]: 'Select ticket',
 							});
-							if (showBrandLoader) {
-								this.onOpenTicketSwipeSheet();
-							} else {
-								this.setState({
-									showTicketSwipeSheet: true,
-								});
-							}
+							this.onOpenTicketSwipeSheet();
 						}}
 						text={strings.NEXT}
 					/>
@@ -813,6 +814,7 @@ class SelectScreen extends React.Component<
 								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 								[ANALYTICS_PROPERTIES.LABEL]: 'Select time',
 							});
+							router.push(nextRoute, nextUrl);
 							this.onOpenTicketSwipeSheet();
 						}}
 						text={capitalizeOnlyFirstLetter(
@@ -856,7 +858,6 @@ class SelectScreen extends React.Component<
 			product,
 			priorityFilterType,
 			selectedTourId,
-			showBrandLoader,
 		} = this.props as any;
 		const { showTicketSwipeSheet } = this.state;
 
@@ -923,13 +924,7 @@ class SelectScreen extends React.Component<
 							langVariantList?.length > 1 &&
 							isGuidedTourFlow(product)
 						) {
-							if (showBrandLoader) {
-								this.onOpenTicketSwipeSheet();
-							} else {
-								this.setState({
-									showTicketSwipeSheet: true,
-								});
-							}
+							this.onOpenTicketSwipeSheet();
 						}
 					}}
 				/>

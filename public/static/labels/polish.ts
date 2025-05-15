@@ -894,7 +894,7 @@ export const PL = {
 			WHATSAPP:
 				'Nie chcę otrzymywać spersonalizowanych ofert na pocztę e-mail ani ważnych uaktualnień na WhatsAppa.',
 		},
-		SELECT_PAYMENT_OPTION: 'Wybierz opcję płatności',
+		SELECT_PAYMENT_OPTION: 'Wybierz metodę płatności',
 		BOOK_WITH: 'Zarezerwuj z ',
 		PAY_WITH_CARD: 'Zapłać kartą',
 		OTHER_PAYMENT_OPTIONS: 'Inne opcje płatności',
@@ -2106,4 +2106,5 @@ export const PL = {
 	SUCCESSFULLY_SIGNED_IN: 'Logowanie zakończone pomyślnie!',
 	SIGN_IN_FAILED: 'Logowanie nie powiodło się. Spróbuj ponownie.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Wybierz jedną z poniższych opcji',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Wybierz preferowaną opcję, aby kontynuować',
 };

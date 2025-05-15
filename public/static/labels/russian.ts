@@ -897,7 +897,7 @@ export const RU = {
 			WHATSAPP:
 				'Я не хочу получать персонализированные предложения по имейлу или важные обновления по Whatsapp',
 		},
-		SELECT_PAYMENT_OPTION: 'Выберите способ оплаты',
+		SELECT_PAYMENT_OPTION: 'Выберите ваш метод оплаты',
 		BOOK_WITH: 'Забронировать с помощью ',
 		PAY_WITH_CARD: 'Оплата картой',
 		OTHER_PAYMENT_OPTIONS: 'Другие способы оплаты',
@@ -2106,4 +2106,5 @@ export const RU = {
 	SIGN_IN_FAILED: 'Не удалось войти. Пожалуйста, попробуйте снова.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Пожалуйста выберите один из вариантов внизу',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Выберите вариант чтобы продолжить',
 };

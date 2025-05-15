@@ -83,7 +83,7 @@ describe('MultiPaymentMethodSelection', () => {
 		);
 
 		expect(
-			screen.getByText('Select your payment option'),
+			screen.getByText('Select your payment method'),
 		).toBeInTheDocument();
 
 		expect(screen.getByText('Google Pay')).toBeInTheDocument();

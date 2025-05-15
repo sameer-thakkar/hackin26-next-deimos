@@ -2092,4 +2092,5 @@ export const TR = {
 	SIGN_IN_FAILED: 'Giriş yapılamadı. Lütfen tekrar deneyin.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Lütfen aşağıdaki seçenekler arasından seçim yapın',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Seçim yapın',
 };

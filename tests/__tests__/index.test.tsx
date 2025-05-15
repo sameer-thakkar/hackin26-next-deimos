@@ -596,7 +596,7 @@ describe('booking page getInitialProps', () => {
 				calculatedRoute:
 					'/book/17798/checkout?variantId=34007&date.17000=2024-04-02&time.17000=10:30:00&pax.adult.17000=1&pax.child.17000=0&pax.infant.17000=0&date.19468=2024-04-05&time.19468=07:30:00&pax.adult.19468=2&pax.child.19468=0&pax.infant.19468=0',
 			},
-			comboStep: 3,
+			comboStep: 2,
 			comboSubstep: 'DATE_TIME',
 			errorMessageToShow: null,
 			helmetFunctions: {

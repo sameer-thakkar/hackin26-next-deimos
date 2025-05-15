@@ -1082,7 +1082,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			WHATSAPP:
 				'I do not wish to receive personalized offers via email or important updates via WhatsApp.',
 		},
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
+		SELECT_PAYMENT_OPTION: 'Select your payment method',
 		BOOK_WITH: 'Book with ',
 		PAY_WITH_CARD: 'Pay with card',
 		OTHER_PAYMENT_OPTIONS: 'Other payment options',
@@ -3284,4 +3284,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
 	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Select a preference to continue',
 };

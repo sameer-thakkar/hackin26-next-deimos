@@ -58,6 +58,7 @@ import {
 } from 'Actions/booking';
 import { cancelReservation } from 'Actions/reserve';
 
+import { SELECT_PAGE } from 'Constants/analytics';
 import { BROADWAY_SVG_INCLUDED_TGIDS } from 'Constants/broadwayInclusion';
 import {
 	BOOKING_FLOW_STAGE,
@@ -377,6 +378,12 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 	const showHifiSeatmap = BROADWAY_SEAT_SELECTION_VISUALIZATION.includes(
 		parseInt(id),
 	);
+
+	useEffect(() => {
+		trackEvent({
+			eventName: SELECT_PAGE.PAGE_VIEWED,
+		});
+	}, []);
 
 	useEffect(() => {
 		if (isPriceFetchInProgress) {

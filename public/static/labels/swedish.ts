@@ -884,7 +884,7 @@ export const SV = {
 			WHATSAPP:
 				'Jag vill inte få personliga erbjudanden via e-post eller viktiga uppdateringar via WhatsApp.',
 		},
-		SELECT_PAYMENT_OPTION: 'Välj ditt betalningsalternativ',
+		SELECT_PAYMENT_OPTION: 'Välj betalningsmetod',
 		BOOK_WITH: 'Boka med ',
 		PAY_WITH_CARD: 'Betala med kort',
 		OTHER_PAYMENT_OPTIONS: 'Andra betalningsalternativ',
@@ -2085,4 +2085,5 @@ export const SV = {
 	SUCCESSFULLY_SIGNED_IN: 'Du är inloggad!',
 	SIGN_IN_FAILED: 'Inloggningen misslyckades. Försök igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Välj ett av alternativen nedan',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Välj en preferens för att fortsätta',
 };

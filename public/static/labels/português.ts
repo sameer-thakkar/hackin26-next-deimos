@@ -1402,7 +1402,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	// Checkout Page
 	CHECKOUT_PAGE: {
-		SELECT_PAYMENT_OPTION: 'Selecione a opção de pagamento',
+		SELECT_PAYMENT_OPTION: 'Selecione o método de pagamento',
 		BOOK_WITH: 'Reservar com  ',
 		PAY_WITH_CARD: 'Pagar com cartão',
 		UNSUB_CHECKBOX_TEXT: {
@@ -3751,4 +3751,5 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	SUCCESSFULLY_SIGNED_IN: 'Pronto! Você está conectado.',
 	SIGN_IN_FAILED: 'Erro ao acessar a conta. Tente novamente!',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Escolha uma das opções abaixo',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Escolha uma opção para continuar',
 };

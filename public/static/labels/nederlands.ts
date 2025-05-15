@@ -1060,7 +1060,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Met kaart betalen',
-		SELECT_PAYMENT_OPTION: 'Selecteer uw betaaloptie',
+		SELECT_PAYMENT_OPTION: 'Kies je betaalmethode',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Ik wil geen updates en aanbiedingen meer ontvangen',
 			WHATSAPP:
@@ -3132,4 +3132,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	SUCCESSFULLY_SIGNED_IN: 'Je bent aangemeld!',
 	SIGN_IN_FAILED: 'Aanmelden mislukt. Probeer het opnieuw!',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Kies een optie hieronder',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Kies een optie om verder te gaan',
 };

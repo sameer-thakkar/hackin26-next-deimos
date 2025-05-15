@@ -1447,7 +1447,7 @@ export const IT = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		PAY_WITH_CARD: 'Pagamento con carta',
-		SELECT_PAYMENT_OPTION: 'Seleziona la tua opzione di pagamento',
+		SELECT_PAYMENT_OPTION: 'Scegli il tuo metodo di pagamento',
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT: 'Non voglio ricevere aggiornamenti e offerte',
 			WHATSAPP:
@@ -3729,4 +3729,5 @@ export const IT = {
 	SUCCESSFULLY_SIGNED_IN: "Hai effettuato l'accesso!",
 	SIGN_IN_FAILED: 'Accesso non riuscito. Riprova.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Seleziona una delle seguenti opzioni',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Seleziona una preferenza per continuare',
 };
