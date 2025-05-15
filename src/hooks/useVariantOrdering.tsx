@@ -124,26 +124,35 @@ export const useVariantOrdering = ({
 		tourId: any;
 		commonPropertyTourIds: any[];
 	}) => {
-		const closestDatesForAllTours = commonPropertyTourIds?.map(tourId =>
-			getClosestDatesAvailable(Number(tourId)),
-		);
+		const closestDatesForAllTours = commonPropertyTourIds?.map(tourId => ({
+			...getClosestDatesAvailable(Number(tourId)),
+			tourId: tourId,
+		}));
 
 		const validDates = closestDatesForAllTours?.filter(
-			date => date.closestAvailableDate,
+			closestAvailabilityObj =>
+				closestAvailabilityObj.closestAvailableDate,
 		);
 
-		const { closestAvailableDate, isFutureDate } =
-			validDates?.length && filterAdditionalProperty
-				? validDates.reduce((earliest, current) => {
-						if (!earliest.closestAvailableDate) return current;
-						if (!current.closestAvailableDate) return earliest;
+		const {
+			closestAvailableDate,
+			isFutureDate,
+			tourId: closestAvailableTourId,
+		} = validDates?.length && filterAdditionalProperty
+			? validDates.reduce((earliest, current) => {
+					if (!earliest.closestAvailableDate) return current;
+					if (!current.closestAvailableDate) return earliest;
 
-						return new Date(current.closestAvailableDate) <
-							new Date(earliest.closestAvailableDate)
-							? current
-							: earliest;
-				  })
-				: getClosestDatesAvailable(Number(tourId));
+					return new Date(current.closestAvailableDate) <
+						new Date(earliest.closestAvailableDate)
+						? current
+						: earliest;
+			  })
+			: {
+					...getClosestDatesAvailable(Number(tourId)),
+					tourId: tourId,
+			  };
+
 		if (closestAvailableDate) {
 			return {
 				closestAvailableDate: dayjs(
@@ -151,7 +160,7 @@ export const useVariantOrdering = ({
 				).format('Do MMMM'),
 				closestAvailableInventory: getClosestAvailableInventory(
 					closestAvailableDate,
-					tourId,
+					closestAvailableTourId,
 				),
 				closestAvailableStrDate: closestAvailableDate,
 				isFutureDate,

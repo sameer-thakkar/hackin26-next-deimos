@@ -1,16 +1,24 @@
 import { renderWithEnv } from 'Tests/helper';
 
-import { initialStateForGuidedTour } from 'Constants/mocks/tourFilterState';
+import {
+	initialStateForGuidedTour,
+	initialStateForPropertySelection,
+} from 'Constants/mocks/tourFilterState';
 
 import { FilterSelectorWrapper } from './selectorWrapper';
+import { FilterList } from './filterList';
+import { screen } from '@testing-library/react';
 
 describe('desktop >> guidedTourLanguageList', () => {
 	const productId = '9179';
 	const onClosestAvailableClick = jest.fn();
 
-	const setupTest = (overrides: any = {}) => {
+	const setupTest = (
+		overrides: any = {},
+		renderFilterList: boolean = false,
+	) => {
 		const defaultProps = {
-			id: productId,
+			id: overrides.id || productId,
 			onClosestAvailableClick,
 			filterSelected: 'EN',
 			showLoading: false,
@@ -29,6 +37,14 @@ describe('desktop >> guidedTourLanguageList', () => {
 			...defaultState,
 			...overrides.state,
 		};
+
+		if (renderFilterList) {
+			return {
+				...renderWithEnv(<FilterList {...props} />, {
+					initialState: state,
+				}),
+			};
+		}
 
 		return {
 			...renderWithEnv(<FilterSelectorWrapper {...props} />, {
@@ -63,6 +79,7 @@ describe('desktop >> guidedTourLanguageList', () => {
 		expect(selectedItem).toBeInTheDocument();
 		expect(selectedItem).toHaveTextContent('Choose language');
 	});
+
 	it('should open the filter list when default language is selected', () => {
 		const { container } = setupTest({
 			props: { filterSelected: null },
@@ -80,5 +97,24 @@ describe('desktop >> guidedTourLanguageList', () => {
 		const selectedItem = container.querySelector('.selected-item');
 		expect(selectedItem).toBeInTheDocument();
 		expect(selectedItem).toHaveTextContent('English');
+	});
+
+	it('should render the filter list with proper availaility visible', () => {
+		setupTest(
+			{
+				state: initialStateForPropertySelection,
+				id: '7148',
+				showLoading: false,
+			},
+			true,
+		);
+		expect(screen.getByText('Colosseum access')).toBeInTheDocument();
+		expect(screen.getByText('Colosseum Arena access')).toBeInTheDocument();
+		expect(
+			screen.getByText('Next available on May 24'),
+		).toBeInTheDocument();
+		expect(screen.getByText('from')).toBeInTheDocument();
+		expect(screen.getByText('€32')).toBeInTheDocument();
+		expect(screen.getByText('€49.90')).toBeInTheDocument();
 	});
 });

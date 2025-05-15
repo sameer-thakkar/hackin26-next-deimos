@@ -497,8 +497,8 @@ const VariantCard = ({
 			dispatch(
 				fetchPricingForRange({
 					productId: id,
-					variantId: variantId,
-					lang: lang,
+					variantId,
+					lang,
 					shouldSkipEarlyReturn: true,
 					fromDate: closestAvailable?.closestAvailableStrDate,
 					toDate: dayjs(closestAvailable?.closestAvailableStrDate)
