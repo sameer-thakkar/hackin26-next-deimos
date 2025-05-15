@@ -14,6 +14,8 @@ import { PaxSelectorMobile } from 'Components/mobile/airportTransfers/paxSelecto
 
 import { isSearchFormComplete } from 'Utils/airportTransfers/index';
 import { trackEvent } from 'Utils/analytics';
+import { isWhitelabel } from 'Utils/hostUtils';
+import { getHost } from 'Utils/stateUtils';
 
 import { setTransferType } from 'Actions/airportTransferSearch';
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
@@ -29,11 +31,16 @@ export function TransfersSearchForm({
 	onSearch: () => void;
 	setShowResultsScreen: (show: boolean, push?: boolean) => void;
 }) {
-	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
-		state => state.airportTransfersBookingDataStore,
-	);
+	const { ATState, host } = useSelector<
+		RootStateOrAny,
+		{ ATState: TAirportTransfersSearchFormState; host: string }
+	>(state => ({
+		ATState: state.airportTransfersBookingDataStore,
+		host: getHost(state),
+	}));
+	const pushToResultsScreen = !isWhitelabel({ host });
 
-	const selectedTab = state.transferType;
+	const selectedTab = ATState.transferType;
 
 	const dispatch = useDispatch();
 
@@ -41,19 +48,19 @@ export function TransfersSearchForm({
 		selectedTab: TAirportTransfersSearchFormState['transferType'],
 	) => dispatch(setTransferType(selectedTab));
 
-	const isSearchDisabled = !isSearchFormComplete(state);
+	const isSearchDisabled = !isSearchFormComplete(ATState);
 
 	const handleSearchClick = () => {
 		onSearch();
-		setShowResultsScreen(true, true);
+		setShowResultsScreen(true, pushToResultsScreen);
 
 		trackEvent({
 			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
 			Label: 'Search',
-			Date: state.pickupDate,
-			Time: state.pickupTime,
+			Date: ATState.pickupDate,
+			Time: ATState.pickupTime,
 			'Transfer Type':
-				state.transferType === 'AIRPORT_PICKUP'
+				ATState.transferType === 'AIRPORT_PICKUP'
 					? 'Airport Pickup'
 					: 'Airport Dropoff',
 		});

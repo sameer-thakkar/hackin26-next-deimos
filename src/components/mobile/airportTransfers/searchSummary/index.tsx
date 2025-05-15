@@ -61,7 +61,7 @@ export const SearchSummary = () => {
 		const { [MWEB_SHOW_SEARCH_RESULTS_QUERY_PARAM]: _, ...query } =
 			router.query;
 
-		router.push(
+		router.replace(
 			{
 				pathname: router.pathname,
 				query,
