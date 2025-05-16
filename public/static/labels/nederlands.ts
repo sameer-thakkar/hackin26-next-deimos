@@ -2292,8 +2292,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		GUIDELINES:
 			'Instructies: het programma wordt geannuleerd als de persoon een deel van het ticket gebruikt voor de annulering. In dit geval zijn de standaard annuleringsvoorwaarden van toepassing en wordt er geen verdere restitutie gegeven.',
 		FLEXI_CANCEL_AT: 'Flexibele annulering voor slechts {0}',
+		FLEXI_CANCEL_AT_DISABLED: 'Flexibel annuleren niet mogelijk',
 		INSTANT_REFUND:
 			'Onmiddellijk volledige terugbetaling als je {0} uur van tevoren annuleert. ',
+		INSTANT_REFUND_DISABLED: 'Niet van toepassing bij bedragen boven {0}. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexibele annuleringskosten',
 		TICKETS_CONFIRMED:
 			'Je tickets zijn bevestigd! Om een veilige boeking te garanderen, zijn de tickets 24 uur voor de start van de experience zichtbaar.',

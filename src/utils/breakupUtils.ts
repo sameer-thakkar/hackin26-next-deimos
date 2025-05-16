@@ -3,7 +3,7 @@ import type { BreakupResponse } from 'src/types/breakup';
 import { FEE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-enum pricePaybleDiscountTypes {
+export enum pricePaybleDiscountTypes {
 	WALLET = 'WALLET',
 	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
 	HEADOUT_DISCOUNT = 'HEADOUT_DISCOUNT',

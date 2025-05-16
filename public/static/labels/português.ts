@@ -2881,8 +2881,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		GUIDELINES:
 			'Diretrizes: o plano se torna inválido se o cliente validar ou utilizar qualquer parte do ingresso antes do cancelamento. Nesses casos, aplicam-se as políticas de cancelamento padrão e nenhum reembolso adicional será concedido.',
 		FLEXI_CANCEL_AT: 'Cancelamento flexível por apenas {0}',
+		FLEXI_CANCEL_AT_DISABLED: 'Cancelamento flexível indisponível',
 		INSTANT_REFUND:
 			'Reembolso total em instantes se você cancelar até {0} horas antes do início da experiência. ',
+		INSTANT_REFUND_DISABLED:
+			'Esta opção não se aplica, pois o valor total pago excede {0}. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Taxa de cancelamento flexível',
 		TICKETS_CONFIRMED:
 			'Seus ingressos estão confirmados! Para segurança da sua reserva, os ingressos estarão visíveis 24 horas antes do início da experiência.',

@@ -2427,8 +2427,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		GUIDELINES:
 			'Guidelines: This plan becomes void if the guest redeems or uses any part of the ticket before cancellation. In such cases, standard cancellation policies apply, and no additional refund will be given.',
 		FLEXI_CANCEL_AT: 'Flexible cancellation at {0} only',
+		FLEXI_CANCEL_AT_DISABLED: 'Flexible cancellation unavailable',
 		INSTANT_REFUND:
 			'Instant full refund if you cancel {0} hours before the experience start time. ',
+		INSTANT_REFUND_DISABLED:
+			'This option isn’t applicable as your total payable exceeds {0}. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible cancellation fee',
 		TICKETS_CONFIRMED:
 			'Your tickets are confirmed! To keep your booking safe, the tickets will be visible 24 hours before the experience start time.',

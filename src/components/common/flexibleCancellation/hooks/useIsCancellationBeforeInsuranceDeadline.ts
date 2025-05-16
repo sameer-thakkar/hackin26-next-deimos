@@ -8,12 +8,12 @@ import { getProduct } from 'Utils/stateUtils';
 
 export const useIsCancellationBeforeInsuranceDeadline = ({
 	productId,
-	cancellationDeadlineMinutes,
+	deadlineMinutes,
 	pricing,
 	booking,
 }: {
 	productId: string;
-	cancellationDeadlineMinutes: number;
+	deadlineMinutes: number;
 	pricing: Pricing;
 	booking: Booking;
 }) => {
@@ -30,10 +30,7 @@ export const useIsCancellationBeforeInsuranceDeadline = ({
 	const experienceTime = dayjs(selectedDate + timeToCheck);
 
 	// Get deadline time in product timezone
-	const deadlineTime = experienceTime.subtract(
-		cancellationDeadlineMinutes,
-		'minutes',
-	);
+	const deadlineTime = experienceTime.subtract(deadlineMinutes, 'minutes');
 
 	// Check if current time (product) is before deadline time
 	const currentTime = dayjs().tz(productTimezone);

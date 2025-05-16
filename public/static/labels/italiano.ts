@@ -2893,8 +2893,11 @@ export const IT = {
 		GUIDELINES:
 			"Linee guida: il piano si annulla se l'ospite riscatta o utilizza una parte del biglietto prima della cancellazione. In questi casi si applicano le politiche di cancellazione standard e non è previsto alcun rimborso aggiuntivo.",
 		FLEXI_CANCEL_AT: 'Cancellazione flessibile a soli {0}',
+		FLEXI_CANCEL_AT_DISABLED: 'Cancellazione flessibile non disponibile',
 		INSTANT_REFUND:
 			"Rimborso completo immediato se cancelli {0} ore prima dell'inizio dell'esperienza. ",
+		INSTANT_REFUND_DISABLED:
+			'Questa opzione non è disponibile perché il totale supera {0}. ',
 		FLEXIBLE_CANCELLATION_FEE:
 			'Commissione per la cancellazione flessibile',
 		TICKETS_CONFIRMED:

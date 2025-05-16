@@ -3,6 +3,7 @@ import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';
 
 import { getBreakupRequest } from 'Utils/bookingUtils';
+import { pricePaybleDiscountTypes } from 'Utils/breakupUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -148,4 +149,43 @@ export const extractCancellationInsurancePremiumFromSeatmapBreakup = (
 	);
 
 	return cancellationCharge ? cancellationCharge.value : null;
+};
+
+export const getInsurableAmountFromSeatmapBreakup = (
+	breakupResponse: BreakupResponse,
+) => {
+	const pricePayableBreakup =
+		breakupResponse?.priceBreakup?.pricePayableBreakup;
+	const originalPrice = breakupResponse?.priceBreakup?.originalPrice;
+	if (!originalPrice) return null;
+
+	const headoutDiscount = pricePayableBreakup?.find(
+		item => item.type === pricePaybleDiscountTypes.HEADOUT_DISCOUNT,
+	);
+
+	if (!headoutDiscount) return null;
+
+	const headoutDiscountValue = headoutDiscount.value;
+
+	return originalPrice + headoutDiscountValue;
+};
+
+export const getInsurableAmount = (breakupResponse: BreakupResponse) => {
+	const variantBookingPriceBreakupList =
+		breakupResponse?.priceBreakup?.variantBookingPriceBreakupList;
+	const originalPrice =
+		variantBookingPriceBreakupList?.[0]?.bookingPriceBreakupList?.[0]
+			?.originalPrice;
+	if (!originalPrice) return null;
+
+	const headoutDiscount =
+		variantBookingPriceBreakupList?.[0]?.bookingPriceBreakupList?.[0]?.pricePayableBreakup?.find(
+			item => item.type === pricePaybleDiscountTypes.HEADOUT_DISCOUNT,
+		);
+
+	if (!headoutDiscount) return null;
+
+	const headoutDiscountValue = headoutDiscount.value;
+
+	return originalPrice + headoutDiscountValue;
 };

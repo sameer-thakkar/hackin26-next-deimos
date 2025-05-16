@@ -1,5 +1,5 @@
 /* eslint-disable react/display-name */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useSearchParams } from 'next/navigation';
 import { useRouter } from 'next/router';
@@ -8,6 +8,18 @@ import { strings } from '@headout/aqua';
 import { Checkbox, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import {
+	FLEXI_CANCELLATION_SHIELD_SVG_URL,
+	FLEXI_CANCELLATION_SHIELD_SVG_URL_DISABLED,
+} from 'Components/common/flexibleCancellation/constants';
+import { FlexibleCancellationInfo } from 'Components/common/flexibleCancellation/flexibleCancellationInfo';
+import { useInsurancePremium } from 'Components/common/flexibleCancellation/hooks/useInsurancePremium';
+import { useIsCancellationBeforeInsuranceDeadline } from 'Components/common/flexibleCancellation/hooks/useIsCancellationBeforeInsuranceDeadline';
+import type { TInsuranceConfig } from 'Components/common/flexibleCancellation/types';
+import {
+	getInsurableAmount,
+	getInsurableAmountFromSeatmapBreakup,
+} from 'Components/common/flexibleCancellation/utils';
 import Image from 'Components/common/image';
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -30,6 +42,7 @@ import {
 	getBooking,
 	getBreakup,
 	getCheckoutMetadataById,
+	getCurrenciesMap,
 	getHost,
 	getPricing,
 	getProduct,
@@ -40,12 +53,6 @@ import { setBookingFlexiCancellationOptIn } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
-
-import { FLEXI_CANCELLATION_SHIELD_SVG_URL } from '../constants';
-import { FlexibleCancellationInfo } from '../flexibleCancellationInfo';
-import { useInsurancePremium } from '../hooks/useInsurancePremium';
-import { useIsCancellationBeforeInsuranceDeadline } from '../hooks/useIsCancellationBeforeInsuranceDeadline';
-import type { TInsuranceConfig } from '../types';
 
 import {
 	infoButtonStyles,
@@ -62,10 +69,6 @@ export const FlexibleCancellationToggle = ({
 	const containerRef = useRef<HTMLDivElement | null>(null);
 
 	const [isTracked, toggleTracked] = useState(false);
-
-	const [isChecked, setChecked] = useState(
-		() => searchParams?.get('flexibleCancellation') === 'true' || false,
-	);
 
 	const [showFlexibleCancellationInfo, setShowFlexibleCancellationInfo] =
 		useState(false);
@@ -141,6 +144,40 @@ export const FlexibleCancellationToggle = ({
 	const experimentVariant =
 		experimentVariantFromMB || experimentVariantFromHSID;
 
+	const isCurrentTimeBeforeDeadline =
+		useIsCancellationBeforeInsuranceDeadline({
+			productId,
+			deadlineMinutes:
+				selectedTIDVIDInsuranceConfig?.cancellationDeadlineMinutes ?? 0,
+			pricing,
+			booking,
+		});
+
+	const isSeatmapProduct = isSeatmap(pricing);
+
+	const maxInsurableThresholdAmount =
+		selectedTIDVIDInsuranceConfig?.maxInsurableThresholdAmount?.value ?? 0;
+	const maxInsurableThresholdAmountCurrency =
+		selectedTIDVIDInsuranceConfig?.maxInsurableThresholdAmount?.currency ??
+		'';
+
+	const insurableAmount = isSeatmapProduct
+		? getInsurableAmountFromSeatmapBreakup(breakup)
+		: getInsurableAmount(breakup);
+
+	const canAvailFlexibleCancellation = useMemo(
+		() =>
+			!insurableAmount || maxInsurableThresholdAmount >= insurableAmount,
+		[maxInsurableThresholdAmount, breakup],
+	);
+
+	const [isChecked, setChecked] = useState(
+		() =>
+			(searchParams?.get('flexibleCancellation') === 'true' &&
+				canAvailFlexibleCancellation) ||
+			false,
+	);
+
 	const { insurancePremium } = useInsurancePremium({
 		isChecked,
 		selectedTIDVIDInsuranceConfig,
@@ -152,22 +189,30 @@ export const FlexibleCancellationToggle = ({
 		disableFetch: experimentVariant !== VARIANTS.TREATMENT,
 	});
 
-	const isCurrentTimeBeforeDeadline =
+	const flexiCancellationReleasePeriod =
+		selectedTIDVIDInsuranceConfig?.releasePeriod;
+
+	const isCurrentTimeBeforeReleasePeriod =
 		useIsCancellationBeforeInsuranceDeadline({
 			productId,
-			cancellationDeadlineMinutes:
-				selectedTIDVIDInsuranceConfig?.cancellationDeadlineMinutes ?? 0,
+			deadlineMinutes: flexiCancellationReleasePeriod ?? 0,
 			pricing,
 			booking,
 		});
 
-	const isSeatmapProduct = isSeatmap(pricing);
+	const {
+		[maxInsurableThresholdAmountCurrency]: currencyInsuranceThreshold,
+	} = useSelector(state => getCurrenciesMap(state));
 
-	const showToggle =
+	const hideToggle =
 		experimentVariant !== VARIANTS.TREATMENT ||
 		!selectedTIDVIDInsuranceConfig ||
 		!insurancePremium ||
 		!isCurrentTimeBeforeDeadline ||
+		!insurableAmount ||
+		!isCurrentTimeBeforeReleasePeriod ||
+		maxInsurableThresholdAmount <= 0 ||
+		!flexiCancellationReleasePeriod ||
 		hasFreeCancellation;
 
 	useEffect(() => {
@@ -193,8 +238,47 @@ export const FlexibleCancellationToggle = ({
 		}
 	}, []);
 
+	useEffect(() => {
+		if (!canAvailFlexibleCancellation && isChecked) {
+			setChecked(false);
+			dispatch(
+				setBookingFlexiCancellationOptIn({
+					id: productId,
+					optIn: false,
+				}),
+			);
+
+			const fetchBreakupThunk = isSeatmapProduct
+				? fetchSeatmapBreakup
+				: fetchBreakup;
+
+			dispatch(
+				fetchBreakupThunk({
+					id: Number(productId),
+					booking,
+					pricing,
+					fetchBreakupWithInsurance: false,
+				}),
+			);
+
+			router.push(
+				{
+					pathname: router.pathname,
+					query: {
+						...router.query,
+						flexibleCancellation: false,
+					},
+				},
+				undefined,
+				{
+					shallow: true,
+				},
+			);
+		}
+	}, [canAvailFlexibleCancellation]);
+
 	const isOnScreen = useOnScreen({
-		ref: showToggle ? { current: null } : containerRef,
+		ref: hideToggle ? { current: null } : containerRef,
 		disconnectAfterOneIntersection: true,
 	});
 
@@ -209,9 +293,10 @@ export const FlexibleCancellationToggle = ({
 		trackEvent({ eventName: 'Flexible Cancellation Applicable' });
 	}, [isOnScreen]);
 
-	if (showToggle) return null;
+	if (hideToggle) return null;
 
-	const { cancellationDeadlineMinutes } = selectedTIDVIDInsuranceConfig;
+	const { cancellationDeadlineMinutes = 0 } =
+		selectedTIDVIDInsuranceConfig ?? {};
 
 	const deadlineHours = getDurationInHours(cancellationDeadlineMinutes);
 
@@ -268,6 +353,7 @@ export const FlexibleCancellationToggle = ({
 				variant='unstyled'
 				hasCheckAnimation={false}
 				defaultChecked={isChecked ? 'yes' : 'no'}
+				state={canAvailFlexibleCancellation ? 'default' : 'disabled'}
 			/>
 
 			<div
@@ -276,20 +362,32 @@ export const FlexibleCancellationToggle = ({
 				})}
 			>
 				<Text textStyle={'Semantics/Subheading/Large'}>
-					{strings.formatString(
-						strings.FLEXIBLE_CANCELLATION.FLEXI_CANCEL_AT,
-						formatPrice(insurancePremium, currency),
-					)}
+					{canAvailFlexibleCancellation
+						? strings.formatString(
+								strings.FLEXIBLE_CANCELLATION.FLEXI_CANCEL_AT,
+								formatPrice(insurancePremium, currency),
+						  )
+						: strings.FLEXIBLE_CANCELLATION
+								.FLEXI_CANCEL_AT_DISABLED}
 				</Text>
 
 				<Text
 					textStyle={'Semantics/Para/Regular'}
 					className='description'
 				>
-					{strings.formatString(
-						strings.FLEXIBLE_CANCELLATION.INSTANT_REFUND,
-						deadlineHours,
-					)}
+					{canAvailFlexibleCancellation
+						? strings.formatString(
+								strings.FLEXIBLE_CANCELLATION.INSTANT_REFUND,
+								deadlineHours,
+						  )
+						: strings.formatString(
+								strings.FLEXIBLE_CANCELLATION
+									.INSTANT_REFUND_DISABLED,
+								formatPrice(
+									maxInsurableThresholdAmount,
+									currencyInsuranceThreshold,
+								),
+						  )}
 				</Text>
 
 				<button
@@ -310,7 +408,11 @@ export const FlexibleCancellationToggle = ({
 			</div>
 
 			<Image
-				src={FLEXI_CANCELLATION_SHIELD_SVG_URL}
+				src={
+					canAvailFlexibleCancellation
+						? FLEXI_CANCELLATION_SHIELD_SVG_URL
+						: FLEXI_CANCELLATION_SHIELD_SVG_URL_DISABLED
+				}
 				alt='flexi-cancellation-shield'
 				width={51}
 				height={47.79}

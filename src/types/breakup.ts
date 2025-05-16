@@ -42,6 +42,7 @@ export type PriceBreakup = {
 	pricePayableBreakup: AdditionalInfo[];
 	pricePayable: number;
 	additionalInfo: AdditionalInfo[];
+	originalPrice: number;
 };
 
 export type AdditionalInfo = {
