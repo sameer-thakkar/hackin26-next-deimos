@@ -49,6 +49,7 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
+import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -134,7 +135,6 @@ import {
 	COMBO_SUBSTEP,
 	COOKIE,
 	DOMAINS_WITH_INDEXED_BOOKING_FLOWS,
-	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	FLEXIBLE_START_TIME,
 	HSID_DEFAULT_VALUE,
 	INSTANT_CHECKOUT_TOUR_IDS,
@@ -839,20 +839,16 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		});
 
 	const host = getHost(store.getState());
-	const isHopOnHopOffMB = host?.includes('hop-on-hop-off');
 
 	const showHopOnHopOffRevampExperiment =
-		isHopOnHopOffMB && hsid && hsid !== HSID_DEFAULT_VALUE
+		hsid && hsid !== HSID_DEFAULT_VALUE
 			? getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
 					hsid,
 					true,
 			  ) === VARIANTS.TREATMENT &&
 			  !isMobile &&
-			  BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF === product?.flowType &&
-			  !EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
-					product?.city?.code,
-			  )
+			  isHopOnHopOffExperimentEligible(product, host)
 			: false;
 
 	const experimentVariants = {

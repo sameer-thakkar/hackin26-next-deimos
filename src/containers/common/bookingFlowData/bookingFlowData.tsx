@@ -37,6 +37,7 @@ import {
 } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
@@ -686,11 +687,7 @@ class BookingFlowData extends Component<
 		const stage = getCurrentBookingStage(location);
 
 		const isHopOnHopOff =
-			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-			host?.includes('hop-on-hop-off') &&
-			!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
-				product?.city?.code,
-			) &&
+			isHopOnHopOffExperimentEligible(product, host) &&
 			showHoHoExperimentV2;
 
 		const showDateTime =

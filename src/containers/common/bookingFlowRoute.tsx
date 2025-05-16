@@ -21,6 +21,7 @@ import {
 	validateMobileBookingFlow,
 } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { checkSelectPageExperimentEligibility } from 'Utils/select';
@@ -52,7 +53,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
-	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -329,12 +329,7 @@ const BookingFlowRouteScreen = ({
 		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
 	const isHopOnHopOff =
-		product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-		host.includes('hop-on-hop-off') &&
-		!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
-			product?.city?.code,
-		) &&
-		showHoHoExperimentV2;
+		isHopOnHopOffExperimentEligible(product, host) && showHoHoExperimentV2;
 
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
