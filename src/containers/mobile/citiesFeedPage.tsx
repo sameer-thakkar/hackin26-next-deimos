@@ -107,6 +107,7 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
+	TOFU_EXPERIMENT_CITIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -391,18 +392,14 @@ const CitiesPageElements = ({
 		paramLang,
 	});
 	const shouldResolveTofuM5Experiment =
-		isUser && shouldShowRevampedCityPage && paramLang === 'en';
+		isUser &&
+		shouldShowRevampedCityPage &&
+		paramLang === 'en' &&
+		TOFU_EXPERIMENT_CITIES.includes(cityCode);
 
 	const cityPageM5Variant = useABTesting({
-		shouldResolveVariant:
-			shouldResolveTofuM5Experiment && cityCode === 'PARIS',
+		shouldResolveVariant: shouldResolveTofuM5Experiment,
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
-	});
-
-	const reelsInDubaiVariant = useABTesting({
-		shouldResolveVariant:
-			shouldResolveTofuM5Experiment && cityCode === 'DUBAI',
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_REELS_IN_DUBAI,
 	});
 
 	useEffect(() => {
@@ -459,9 +456,6 @@ const CitiesPageElements = ({
 		return <BrandLoader isLoading />;
 
 	const shouldShowTofuM5 = cityPageM5Variant === VARIANTS.CITY_PAGE_REVAMPED;
-	const shouldShowReelsInDubai =
-		reelsInDubaiVariant === VARIANTS.CITY_PAGE_REVAMPED;
-	const shouldShowReels = shouldShowTofuM5 || shouldShowReelsInDubai;
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
@@ -573,11 +567,11 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
-					<Conditional if={shouldShowReels}>
+					<Conditional if={shouldShowTofuM5}>
 						<ReelsSection showBackgroundGradient />
 					</Conditional>
 					<Conditional
-						if={!shouldShowReels && shouldShowPersonaSection}
+						if={!shouldShowTofuM5 && shouldShowPersonaSection}
 					>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(
@@ -654,7 +648,7 @@ const CitiesPageElements = ({
 
 				<Conditional if={shouldShowRevampedCityPage}>
 					<Conditional
-						if={shouldShowReels && shouldShowPersonaSection}
+						if={shouldShowTofuM5 && shouldShowPersonaSection}
 					>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(

@@ -2755,6 +2755,7 @@ export const COLLECTION_CARD_RANK_FONTS = [
 	'https://cdn-imgix.headout.com/assets/svg/rank-bold-purps/10.svg',
 ];
 
+export const TOFU_EXPERIMENT_CITIES = ['DUBAI', 'PARIS'];
 export const TOFU_REVIEWS_SECTION_INDEX = 8;
 export const NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP: {
 	[key: string]: string[];
