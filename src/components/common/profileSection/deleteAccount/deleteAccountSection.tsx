@@ -65,6 +65,7 @@ export const DeleteAccountSection = () => {
 				showCloseIcon={
 					viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION
 				}
+				onClose={handleCloseModal}
 			>
 				<div className={modalContentContainer}>
 					{viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION && (
