@@ -3,16 +3,15 @@ import React from 'react';
 import { Text } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
 
+import { APP_PUSH_PAGE, DROPS_PROMOTION_PAGE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
 import {
 	DROPS_BOLT_ICON_URL,
 	DROPS_HIGHLIGHTED_TEXT_LINE_URL,
 	DROPS_SPARK_ICON_URL,
 	DROPS_SUPPLY_ICON_URL,
-} from 'Components/common/AppDrops/constants';
-
-import { APP_PUSH_PAGE, DROPS_PROMOTION_PAGE } from 'Constants/constants';
-import { strings } from 'Constants/strings';
-
+} from './constants';
 import {
 	downloadContainer,
 	downloadTextContainer,

@@ -9,12 +9,6 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
-import { DropsBanner } from 'Components/common/AppDrops';
-import { DropsExitIntent } from 'Components/common/AppDrops/components/DropsExitIntent';
-import {
-	checkDropsBannerEligibility,
-	storeUserShownIntent,
-} from 'Components/common/AppDrops/utils';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -258,10 +252,6 @@ const CitiesPageElements = ({
 		});
 	};
 
-	const handleProductCardClick = () => {
-		storeUserShownIntent();
-	};
-
 	const trackCategoryTabClick = ({
 		sectionTabInfo,
 		index,
@@ -275,10 +265,7 @@ const CitiesPageElements = ({
 			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: title,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 		});
-		storeUserShownIntent();
 	};
-
-	const isEligibleForDropsBanner = checkDropsBannerEligibility(cityCode);
 
 	return (
 		<CityPageContainer className='feed-wrapper'>
@@ -359,13 +346,9 @@ const CitiesPageElements = ({
 								parentIdentifier={createSanitisedIdentifer(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								)}
-								customHandleClick={handleProductCardClick}
 							/>
 						</div>
 					) : null}
-					<Conditional if={isEligibleForDropsBanner}>
-						<DropsBanner />
-					</Conditional>
 					<LazyComponent>
 						<TopAttractionSection
 							lang={lang}
@@ -480,9 +463,6 @@ const CitiesPageElements = ({
 					<DownloadAppSection />
 				</LazyComponent>
 			</div>
-			<Conditional if={isEligibleForDropsBanner}>
-				<DropsExitIntent cityCode={cityCode} />
-			</Conditional>
 		</CityPageContainer>
 	);
 };
