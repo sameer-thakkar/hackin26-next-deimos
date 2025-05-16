@@ -54,7 +54,7 @@ export const CITY_STORIES: {
 				'https://headout-videos-hls.imgix.video/Aakanksha Preview.mp4?fm=hls',
 			type: 'video',
 			poster: {
-				url: 'https://cdn-imgix-open.headout.com/tofu/dubai-surprises.png',
+				url: 'https://cdn-imgix-open.headout.com/tofu/dubai-surprise.png',
 				alt: 'Aakanksha in Dubai',
 			},
 			viewsCount: '876K',
@@ -216,7 +216,7 @@ export const CITY_STORIES: {
 			type: 'video',
 			viewsCount: '40K',
 			poster: {
-				url: 'https://cdn-imgix-open.headout.com/tofu/must-visit-spots.png',
+				url: 'https://cdn-imgix-open.headout.com/tofu/dubai-must-visit.png',
 				alt: 'Sneha and Ranjan in Dubai',
 			},
 			header: {

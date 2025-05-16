@@ -391,13 +391,18 @@ const CitiesPageElements = ({
 		paramLang,
 	});
 	const shouldResolveTofuM5Experiment =
-		isUser &&
-		shouldShowRevampedCityPage &&
-		paramLang === 'en' &&
-		cityCode === 'PARIS';
+		isUser && shouldShowRevampedCityPage && paramLang === 'en';
+
 	const cityPageM5Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM5Experiment,
+		shouldResolveVariant:
+			shouldResolveTofuM5Experiment && cityCode === 'PARIS',
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
+	});
+
+	const reelsInDubaiVariant = useABTesting({
+		shouldResolveVariant:
+			shouldResolveTofuM5Experiment && cityCode === 'DUBAI',
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_REELS_IN_DUBAI,
 	});
 
 	useEffect(() => {
@@ -454,6 +459,9 @@ const CitiesPageElements = ({
 		return <BrandLoader isLoading />;
 
 	const shouldShowTofuM5 = cityPageM5Variant === VARIANTS.CITY_PAGE_REVAMPED;
+	const shouldShowReelsInDubai =
+		reelsInDubaiVariant === VARIANTS.CITY_PAGE_REVAMPED;
+	const shouldShowReels = shouldShowTofuM5 || shouldShowReelsInDubai;
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
@@ -565,11 +573,11 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
-					<Conditional if={shouldShowTofuM5}>
+					<Conditional if={shouldShowReels}>
 						<ReelsSection showBackgroundGradient />
 					</Conditional>
 					<Conditional
-						if={!shouldShowTofuM5 && shouldShowPersonaSection}
+						if={!shouldShowReels && shouldShowPersonaSection}
 					>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(
@@ -646,7 +654,7 @@ const CitiesPageElements = ({
 
 				<Conditional if={shouldShowRevampedCityPage}>
 					<Conditional
-						if={shouldShowTofuM5 && shouldShowPersonaSection}
+						if={shouldShowReels && shouldShowPersonaSection}
 					>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(
