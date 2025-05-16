@@ -1,15 +1,27 @@
+import { useCallback } from 'react';
+import { useDispatch } from 'react-redux';
+
 import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
+
+import { signOut } from 'Thunks/user';
 
 import { strings } from 'Constants/strings';
 
 interface IDeleteSuccessContainerProps {
-	onClose: (isDeletionCompleted: boolean) => void;
+	onClose: () => void;
 }
 
 export const DeleteSuccessContainer = ({
 	onClose,
 }: IDeleteSuccessContainerProps) => {
+	const dispatch = useDispatch();
+
+	const handleCloseModal = useCallback(() => {
+		dispatch(signOut());
+		onClose?.();
+	}, [dispatch, onClose]);
+
 	return (
 		<div className={container}>
 			<div className={successfulHeadingText}>
@@ -25,7 +37,7 @@ export const DeleteSuccessContainer = ({
 				state={'default'}
 				primaryText={strings.GOT_IT}
 				btnType='black'
-				onClick={() => onClose(true)}
+				onClick={handleCloseModal}
 			/>
 		</div>
 	);

@@ -1,12 +1,9 @@
 import { useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
 
 import { Modal, type TModalRef } from '@headout/espeon/components/common/Modal';
 import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
-
-import { signOut } from 'Thunks/user';
 
 import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -31,8 +28,6 @@ export const DeleteAccountSection = () => {
 		DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION,
 	);
 	const [isAnimating, setIsAnimating] = useState(false);
-	const dispatch = useDispatch();
-
 	const onDeleteAccount = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.USER_PROFILE.DELETE_ACCOUNT,
@@ -40,12 +35,9 @@ export const DeleteAccountSection = () => {
 		modalRef.current?.open();
 	};
 
-	const handleCloseModal = (isDeletionCompleted: boolean = false) => {
+	const handleCloseModal = () => {
 		modalRef.current?.close();
 		setViewState(DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION);
-		if (isDeletionCompleted) {
-			dispatch(signOut());
-		}
 	};
 
 	const handleStateChange = (newState: DELETE_ACCOUNT_MODAL_TYPE) => {
