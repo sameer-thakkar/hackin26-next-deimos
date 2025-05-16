@@ -80,7 +80,7 @@ import {
 } from 'Thunks/product';
 import { fetchProductCardsByCollectionId } from 'Thunks/productList';
 import { fetchReviewsByCollection } from 'Thunks/review';
-import { changeCity } from 'Actions/city';
+import { changeCity, receivePrimaryCityCode } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
@@ -464,6 +464,10 @@ CollectionsPage.getInitialProps = async ({
 		useOldDesign,
 		type: collectionType,
 	} = collectionBasicInfo;
+
+	if (collectionPrimaryCityCode) {
+		store.dispatch(receivePrimaryCityCode(collectionPrimaryCityCode));
+	}
 
 	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 	const isPoiCollection = collectionType === ECollectionType.POI;

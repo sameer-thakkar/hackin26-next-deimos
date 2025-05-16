@@ -88,3 +88,8 @@ export const trimCities = ({
 	type: cityActions.TRIM_CITIES,
 	retainCityCount,
 });
+
+export const receivePrimaryCityCode = (primaryCityCode: any) => ({
+	type: ActionTypes.RECEIVE_PRIMARY_CITY_CODE,
+	primaryCityCode,
+});

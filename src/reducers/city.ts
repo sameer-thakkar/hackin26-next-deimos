@@ -14,6 +14,7 @@ type InitialState = {
 	discoverableCityCodes: string[];
 	totalCitiesCount: number;
 	discoverableCitiesCount: number;
+	primaryCityCode: string | null;
 };
 
 const initialState: InitialState = {
@@ -27,6 +28,7 @@ const initialState: InitialState = {
 	discoverableCityCodes: [],
 	totalCitiesCount: 0,
 	discoverableCitiesCount: 0,
+	primaryCityCode: null,
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -94,6 +96,7 @@ export const city = (state = initialState, action) => {
 				cityCodes,
 				nearByCityCodes,
 				discoverableCityCodes,
+				primaryCityCode,
 			} = state;
 			const { retainCityCount } = action;
 			let trimmedCitiesMap: (typeof initialState)['citiesMap'] =
@@ -122,6 +125,10 @@ export const city = (state = initialState, action) => {
 				}
 			});
 
+			if (primaryCityCode && citiesMap[primaryCityCode]) {
+				trimmedCitiesMap[primaryCityCode] = citiesMap[primaryCityCode];
+			}
+
 			return {
 				...state,
 				citiesMap: trimmedCitiesMap,
@@ -131,6 +138,14 @@ export const city = (state = initialState, action) => {
 				discoverableCityCodes: discoverableCityCodes.filter(c =>
 					Object.keys(trimmedCitiesMap).includes(c),
 				),
+			};
+		}
+
+		case ActionTypes.RECEIVE_PRIMARY_CITY_CODE: {
+			const { primaryCityCode } = action;
+			return {
+				...state,
+				primaryCityCode,
 			};
 		}
 
