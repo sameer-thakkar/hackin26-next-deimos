@@ -79,7 +79,11 @@ const ChildCollectionSection = ({
 	};
 
 	const handleProductCardClick = ({ id }: TProduct) => {
-		router.push(`/tour/${id}`);
+		if (!isMobile) {
+			window.open(`/tour/${id}`, '_blank');
+		} else {
+			router.push(`/tour/${id}`);
+		}
 	};
 
 	useEffect(() => {
