@@ -387,6 +387,8 @@ class ProductPageElements extends ProductPageBase {
 		navigatorSections: [],
 		isStickySectionNavigationObservableInitialized: false,
 		hasScrolled: false,
+		showReviewModal: false,
+		showInitialReviewProps: true,
 	};
 
 	constructor(props: any) {
@@ -404,6 +406,8 @@ class ProductPageElements extends ProductPageBase {
 			navigatorSections: [],
 			isStickySectionNavigationObservableInitialized: false,
 			hasScrolled: false,
+			showReviewModal: false,
+			showInitialReviewProps: true,
 		};
 	}
 	cancellationInsuranceABTestingVariant: string | null = null;
@@ -831,6 +835,19 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	showReviewModal = () => {
+		this.setState({ showReviewModal: true, showInitialReviewProps: false });
+	};
+
+	hideReviewModal = () => {
+		this.setState({ showReviewModal: false, showInitialReviewProps: true });
+	};
+
+	handleShowAllReviews = () => {
+		this.setState({ showReviewModal: true });
+		this.trackShowAllReviews();
+	};
+
 	render() {
 		const {
 			product,
@@ -1004,6 +1021,7 @@ class ProductPageElements extends ProductPageBase {
 									trackWidgetClick={
 										this.trackRatingsWidgetClicks
 									}
+									onRatingsClick={this.showReviewModal}
 								/>
 
 								<ProductName data-qa-marker='product-name'>
@@ -1333,7 +1351,17 @@ class ProductPageElements extends ProductPageBase {
 												compactHeader
 												totalReviews={reviewsCount}
 												onShowAllClick={
-													this.trackShowAllReviews
+													this.handleShowAllReviews
+												}
+												showPopup={
+													this.state.showReviewModal
+												}
+												handleModalClose={
+													this.hideReviewModal
+												}
+												showInitialReviewProps={
+													this.state
+														.showInitialReviewProps
 												}
 											/>
 										</AccordionContentSection>

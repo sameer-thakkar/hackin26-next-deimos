@@ -4,10 +4,8 @@ import { connect } from 'react-redux';
 import { Text } from '@headout/eevee';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { Modal } from '@headout/espeon/components/common/Modal';
-import type {
-	EReviewRatingFilter,
-	EReviewSortType,
-} from '@headout/espeon/types';
+import type { EReviewRatingFilter } from '@headout/espeon/types';
+import { EReviewSortType } from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -39,6 +37,7 @@ const ReviewSection = ({
 	showPopup = true,
 	onlyShowPopup = false,
 	handleModalClose,
+	showInitialReviewProps = true,
 }: TReviewSectionProps) => {
 	const { id } = product;
 	const modalRef = useRef<TModalRef>(null);
@@ -48,17 +47,17 @@ const ReviewSection = ({
 	const [pageReviewFilter, setPageReviewFilter] =
 		useState<EReviewRatingFilter | null>(null);
 	const [pageReviewSort, setPageReviewSort] =
-		useState<EReviewSortType | null>(null);
+		useState<EReviewSortType | null>(EReviewSortType.MostRelevant);
 	const [pageMediaFilter, setPageMediaFilter] = useState<boolean>(false);
 
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
 
 	useEffect(() => {
-		if (onlyShowPopup) {
+		if (showPopup) {
 			modalRef.current?.open();
 		}
-	}, [onlyShowPopup]);
+	}, [showPopup]);
 
 	const ratingBarComps = [];
 
@@ -126,6 +125,17 @@ const ReviewSection = ({
 		setPageMediaFilter(hasMedia);
 	};
 
+	const initialFilters: {
+		initialReviewRatingFilter?: EReviewRatingFilter | null;
+		initialMediaFilter?: boolean;
+		initialReviewSortType?: EReviewSortType | null;
+	} = {};
+	if (showInitialReviewProps) {
+		initialFilters.initialReviewRatingFilter = pageReviewFilter;
+		initialFilters.initialMediaFilter = pageMediaFilter;
+		initialFilters.initialReviewSortType = pageReviewSort;
+	}
+
 	return (
 		<>
 			<Conditional if={showPopup}>
@@ -144,9 +154,7 @@ const ReviewSection = ({
 						collapsed={false}
 						isPopUp={true}
 						{...commonReviewContentProps}
-						initialMediaFilter={pageMediaFilter}
-						initialReviewSortType={pageReviewSort}
-						initialReviewRatingFilter={pageReviewFilter}
+						{...initialFilters}
 						userReviews={filteredReviews}
 					/>
 				</Modal>
@@ -161,6 +169,7 @@ const ReviewSection = ({
 					onReviewSortChange={handleReviewSortChange}
 					onMediaFilterChange={handleMediaFilterChange}
 					onReviewsDataChange={setFilteredReviews}
+					{...initialFilters}
 				/>
 			</Conditional>
 		</>

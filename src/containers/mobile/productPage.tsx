@@ -641,6 +641,7 @@ class ProductPageElements extends ProductPageBase {
 		reviewRatingFilter: null,
 		reviewSortType: null,
 		mediaFilter: false,
+		showInitialReviewProps: true,
 	};
 
 	componentDidMount() {
@@ -680,6 +681,7 @@ class ProductPageElements extends ProductPageBase {
 				removeBodyScroll(false);
 				this.setState({
 					overlayVisible: false,
+					showInitialReviewProps: true,
 				});
 			}
 		}
@@ -907,9 +909,21 @@ class ProductPageElements extends ProductPageBase {
 			<ReviewOverlayWrapper>
 				<ReviewSection
 					userReviews={this.state.userReviews}
-					initialReviewRatingFilter={this.state.reviewRatingFilter}
-					initialReviewSortType={this.state.reviewSortType}
-					initialMediaFilter={this.state.mediaFilter}
+					initialReviewRatingFilter={
+						this.state.showInitialReviewProps
+							? this.state.reviewRatingFilter
+							: null
+					}
+					initialReviewSortType={
+						this.state.showInitialReviewProps
+							? this.state.reviewSortType
+							: null
+					}
+					initialMediaFilter={
+						this.state.showInitialReviewProps
+							? this.state.mediaFilter
+							: null
+					}
 					averageRating={averageRating}
 					collapsed={false}
 					compactHeader
@@ -1185,6 +1199,13 @@ class ProductPageElements extends ProductPageBase {
 		return isInWebviewMode;
 	};
 
+	showRatingReviewOverlay = () => {
+		this.setState({
+			showInitialReviewProps: false,
+		});
+		this.showOverlay('reviews');
+	};
+
 	render() {
 		const {
 			product,
@@ -1379,6 +1400,7 @@ class ProductPageElements extends ProductPageBase {
 							trackWidgetClick={
 								this.trackExperienceRatingsClicked
 							}
+							onShowMoreClick={this.showRatingReviewOverlay}
 						/>
 					</BannerContainer>
 				</Conditional>

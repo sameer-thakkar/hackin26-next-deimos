@@ -88,14 +88,14 @@ type Props = {
 		showRatings?: boolean;
 	};
 	trackWidgetClick?: () => void;
+	onRatingsClick?: () => void;
 };
-
-const ACCORDION_TITLE_HEIGHT = 140;
 
 const ExperienceCategoryRating = ({
 	primarySubCategory,
 	reviewsDetails,
 	trackWidgetClick,
+	onRatingsClick,
 }: Props) => {
 	const { reviewsCount, ratingsCount, averageRating, showRatings } =
 		reviewsDetails;
@@ -107,18 +107,8 @@ const ExperienceCategoryRating = ({
 	const onRatingClick = useCallback(() => {
 		if (!showRatings) return;
 		trackWidgetClick?.();
-		const ratingSection = document.querySelector('#reviews-section');
-		if (ratingSection) {
-			const elementPosition = ratingSection.getBoundingClientRect().top;
-			const offsetPosition =
-				elementPosition + window.scrollY - ACCORDION_TITLE_HEIGHT;
-
-			window.scrollTo({
-				top: offsetPosition,
-				behavior: 'smooth',
-			});
-		}
-	}, [trackWidgetClick]);
+		onRatingsClick?.();
+	}, [trackWidgetClick, onRatingsClick, showRatings]);
 
 	return (
 		<ExperienceCategoryWrapper>

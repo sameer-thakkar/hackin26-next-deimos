@@ -29,6 +29,7 @@ type Props = {
 	descriptors?: TProductDescriptor[];
 	trackWidgetClick: () => void;
 	lang?: string;
+	onShowMoreClick?: () => void;
 };
 
 const ProductBannerContent = ({
@@ -39,6 +40,7 @@ const ProductBannerContent = ({
 	descriptors,
 	trackWidgetClick,
 	lang,
+	onShowMoreClick,
 }: Props) => {
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
 	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
@@ -50,19 +52,8 @@ const ProductBannerContent = ({
 
 	const onRatingClick = useCallback(() => {
 		trackWidgetClick();
-
-		const ratingSection = document.querySelector('#reviews-section');
-
-		if (ratingSection) {
-			const elementPosition = ratingSection.getBoundingClientRect().top;
-			const offsetPosition = elementPosition + window.scrollY - 90;
-
-			window.scrollTo({
-				top: offsetPosition,
-				behavior: 'smooth',
-			});
-		}
-	}, [trackWidgetClick]);
+		onShowMoreClick?.();
+	}, [trackWidgetClick, onShowMoreClick]);
 
 	useEffect(() => {
 		const ratingSection = document.querySelector('#reviews-section');
