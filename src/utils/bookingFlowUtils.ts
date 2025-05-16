@@ -2095,10 +2095,14 @@ export const getUserFieldQAMarkerNamePrefix = (fieldName: string) => {
 export const getUserFieldQaMarker = (
 	identifier: string,
 	type: UserFieldQAMarkerType,
+	id?: number,
 ) => {
-	return getUserFieldQAMarkers(getUserFieldQAMarkerNamePrefix(identifier))[
-		type
-	];
+	const idString = id !== undefined && id !== null ? `-${id}` : '';
+	const marker = getUserFieldQAMarkers(
+		getUserFieldQAMarkerNamePrefix(identifier),
+	)[type];
+
+	return `${marker}${idString}`;
 };
 
 export const saveBroadwaySoldOutSectionSession = ({

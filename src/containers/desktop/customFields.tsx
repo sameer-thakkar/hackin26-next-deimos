@@ -828,6 +828,7 @@ class CustomFields extends React.Component<any, any> {
 								'data-qa-marker': getUserFieldQaMarker(
 									displayNameLabel,
 									UserFieldQAMarkerType.DROP_DOWN,
+									customerIndex,
 								),
 							}}
 						/>
@@ -880,6 +881,7 @@ class CustomFields extends React.Component<any, any> {
 						data-qa-marker={getUserFieldQaMarker(
 							displayNameLabel,
 							UserFieldQAMarkerType.INPUT_BOX,
+							customerIndex,
 						)}
 					/>
 				</FormElement>

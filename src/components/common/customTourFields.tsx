@@ -224,6 +224,7 @@ const CustomTourFields = ({
 										'data-qa-marker': getUserFieldQaMarker(
 											displayNameLabel,
 											UserFieldQAMarkerType.DROP_DOWN,
+											guestIndex,
 										),
 									}}
 								/>
@@ -263,6 +264,7 @@ const CustomTourFields = ({
 										'data-qa-marker': getUserFieldQaMarker(
 											displayNameLabel,
 											UserFieldQAMarkerType.DROP_DOWN,
+											guestIndex,
 										),
 									}}
 								/>
@@ -297,6 +299,7 @@ const CustomTourFields = ({
 							data-qa-marker={getUserFieldQaMarker(
 								displayNameLabel,
 								UserFieldQAMarkerType.INPUT_BOX,
+								guestIndex,
 							)}
 						/>
 					</FloatingTextField>
@@ -328,6 +331,7 @@ const CustomTourFields = ({
 								data-qa-marker={getUserFieldQaMarker(
 									displayNameLabel,
 									UserFieldQAMarkerType.INPUT_BOX,
+									guestIndex,
 								)}
 							/>
 						</FormElement>
