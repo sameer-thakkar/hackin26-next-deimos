@@ -1840,19 +1840,21 @@ export const SV = {
 	RE_SEE_GO_WE: 'Är du säker på att du vill lämna oss?',
 	SAD_TO_SEE: 'Vi är ledsna att se dig gå!',
 	ACCOUNT_DELETE_TEXT_1:
-		'• Genom att radera ditt konto förlorar du din bokningshistorik, sparade detaljer, Headout-krediter och alla andra fördelar. När de har raderats kan de inte återställas, men du kan alltid skapa ett nytt konto.',
+		'Genom att radera ditt konto förlorar du din bokningshistorik, sparade detaljer, Headout-krediter och alla andra fördelar. När de har raderats kan de inte återställas, men du kan alltid skapa ett nytt konto.',
 	ACCOUNT_DELETE_TEXT_2:
-		'- Eventuella pågående bokningar eller återbetalningar kommer inte längre att vara tillgängliga, och Headout kan försena raderingen om det finns olösta problem med bokningar eller avbokningar. Kommunikation för aktiva bokningar och öppna frågor kommer att fortsätta tills de löper ut. Om du har några frågor, skriv till oss på support@headout.com.',
+		'Eventuella pågående bokningar eller återbetalningar kommer inte längre att vara tillgängliga, och Headout kan försena raderingen om det finns olösta problem med bokningar eller avbokningar. Kommunikation för aktiva bokningar och öppna frågor kommer att fortsätta tills de löper ut. Om du har några frågor, skriv till oss på support@headout.com.',
 	ACCOUNT_DELETE_TEXT_3:
-		'- Headout kan behålla vissa uppgifter för säkerhet, förebyggande av bedrägerier, efterlevnad av lagar eller andra legitima skäl som krävs enligt lag.',
+		'Headout kan behålla vissa uppgifter för säkerhet, förebyggande av bedrägerier, efterlevnad av lagar eller andra legitima skäl som krävs enligt lag.',
 	PROCESSING_DELETION: 'Behandling av din begäran',
 	PLEASE_PAGE_DO_CLOSE: 'Stäng inte och uppdatera inte den här sidan.',
 	REQUEST_SUCCESSFUL: 'Begäran framgångsrik',
 	THANK_HEADING_YOU_FOR: 'Tack för att du följde med oss ut!',
-	ACCOUNT_BE_DAYS_DELETED: 'Ditt konto kommer att raderas inom 30 dagar.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Ditt konto kommer att raderas inom 30 dagar. Om du loggar in igen med samma e-post kommer ett nytt konto att skapas för dig.',
 	PLEASE_NOTE_USING_SIGN:
 		'Observera att om du loggar in med samma e-post kommer ett nytt konto att skapas för dig.',
 	OKAY: 'Okej',
+	GOT_IT: 'Anlad',
 	REQUEST_FAILED: 'Begäran misslyckades',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Vi kunde inte initiera din begäran om radering på grund av ett fel. Vänligen skriv till oss på privacy@headout.com för att initiera raderingen manuellt',

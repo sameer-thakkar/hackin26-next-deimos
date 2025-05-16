@@ -1855,19 +1855,21 @@ export const PL = {
 	RE_SEE_GO_WE: 'Na pewno chcesz nas opuścić?',
 	SAD_TO_SEE: 'Przykro nam, że odchodzisz!',
 	ACCOUNT_DELETE_TEXT_1:
-		'• Po usunięciu konta stracisz swoją historię rezerwacji, zapisane dane, punkty Headout i inne korzyści. Ich odzyskanie po usunięciu nie będzie możliwe, ale zawsze możesz utworzyć nowe konto.',
+		'Po usunięciu konta stracisz swoją historię rezerwacji, zapisane dane, punkty Headout i inne korzyści. Ich odzyskanie po usunięciu nie będzie możliwe, ale zawsze możesz utworzyć nowe konto.',
 	ACCOUNT_DELETE_TEXT_2:
-		'• Wszelkie oczekujące rezerwacje i zwroty nie będą już dostępne, a Headout może opóźnić usunięcie konta, jeśli istnieć będą nierozwiązane problemy z rezerwacjami lub anulowaniami. Komunikacja dotycząca aktywnych rezerwacji i nierozwiązanych problemów będzie kontynuowana, dopóki nie wygasną. W razie jakichkolwiek pytań wyślij nam wiadomość e-mail na support@headout.com.',
+		'Wszelkie oczekujące rezerwacje i zwroty nie będą już dostępne, a Headout może opóźnić usunięcie konta, jeśli istnieć będą nierozwiązane problemy z rezerwacjami lub anulowaniami. Komunikacja dotycząca aktywnych rezerwacji i nierozwiązanych problemów będzie kontynuowana, dopóki nie wygasną. W razie jakichkolwiek pytań wyślij nam wiadomość e-mail na support@headout.com.',
 	ACCOUNT_DELETE_TEXT_3:
-		'• Headout może przechowywać pewne dane w celu zapewnienia bezpieczeństwa, zapobiegania oszustwom, zgodności z prawem lub z innych uzasadnionych powodów wymaganych przez prawo.',
+		'Headout może przechowywać pewne dane w celu zapewnienia bezpieczeństwa, zapobiegania oszustwom, zgodności z prawem lub z innych uzasadnionych powodów wymaganych przez prawo.',
 	PROCESSING_DELETION: 'Przetwarzanie Twojego żądania',
 	PLEASE_PAGE_DO_CLOSE: 'Nie zamykaj ani nie odświeżaj tej strony.',
 	REQUEST_SUCCESSFUL: 'Żądanie zakończone powodzeniem',
 	THANK_HEADING_YOU_FOR: 'Dziękujemy za podróżowanie z Headout!',
-	ACCOUNT_BE_DAYS_DELETED: 'Twoje konto zostanie usunięte w ciągu 30 dni.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Twoje konto zostanie usunięte w ciągu 30 dni. Jeśli zalogujesz się ponownie przy użyciu tego samego adresu e-mail, zostanie założone dla Ciebie nowe konto.',
 	PLEASE_NOTE_USING_SIGN:
 		'Jeśli zalogujesz się przy użyciu tego samego adresu e-mail, zostanie założone dla Ciebie nowe konto.',
 	OKAY: 'Okej',
+	GOT_IT: 'Zrozumiałem',
 	REQUEST_FAILED: 'Żądanie nie powiodło się',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Nie udało nam się zainicjować żądania usunięcia konta z powodu błędu. Wyślij nam wiadomość e-mail na privacy@headout.com, aby zainicjować ręczne usunięcie konta',

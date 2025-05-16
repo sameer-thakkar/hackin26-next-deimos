@@ -1836,19 +1836,21 @@ export const NO = {
 	RE_SEE_GO_WE: 'Er du sikker på at du vil forlate oss?',
 	SAD_TO_SEE: 'Så trist at du forlater oss!',
 	ACCOUNT_DELETE_TEXT_1:
-		'• Når du sletter kontoen din, mister du bestillingshistorikk, lagrede detaljer, Headout-kreditter og alle andre fordeler. Når de er slettet, kan de ikke gjenopprettes, men du kan alltids opprette en ny konto.',
+		'Når du sletter kontoen din, mister du bestillingshistorikk, lagrede detaljer, Headout-kreditter og alle andre fordeler. Når de er slettet, kan de ikke gjenopprettes, men du kan alltids opprette en ny konto.',
 	ACCOUNT_DELETE_TEXT_2:
-		'• Eventuelle kommende bestillinger eller refusjoner vil ikke lenger være tilgjengelige, og Headout kan utsette slettingen hvis det er uløste problemer med bestillinger eller avbestillinger. Kommunikasjon for aktive bestillinger og åpne saker vil fortsette til de utløper. Hvis du har spørsmål, kan du skrive til oss på support@headout.com.',
+		'Eventuelle kommende bestillinger eller refusjoner vil ikke lenger være tilgjengelige, og Headout kan utsette slettingen hvis det er uløste problemer med bestillinger eller avbestillinger. Kommunikasjon for aktive bestillinger og åpne saker vil fortsette til de utløper. Hvis du har spørsmål, kan du skrive til oss på support@headout.com.',
 	ACCOUNT_DELETE_TEXT_3:
-		'• Headout kan beholde visse opplysninger av sikkerhetsgrunner, for forebygging av svindel, overholdelse av lover og regler eller andre legitime grunner som kreves av loven.',
+		'Headout kan beholde visse opplysninger av sikkerhetsgrunner, for forebygging av svindel, overholdelse av lover og regler eller andre legitime grunner som kreves av loven.',
 	PROCESSING_DELETION: 'Behandler forespørselen din',
 	PLEASE_PAGE_DO_CLOSE: 'Ikke lukk eller oppdater denne siden.',
 	REQUEST_SUCCESSFUL: 'Forespørselen er behandlet',
 	THANK_HEADING_YOU_FOR: 'Takk for at du reiste med oss!',
-	ACCOUNT_BE_DAYS_DELETED: 'Kontoen din vil bli slettet innen 30 dager.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Kontoen din vil bli slettet innen 30 dager. Hvis du logger på igjen med samme e-post, vil det bli opprettet en ny konto for deg.',
 	PLEASE_NOTE_USING_SIGN:
 		'Vær oppmerksom på at hvis du logger på med samme e-post, vil det bli opprettet en ny konto for deg.',
 	OKAY: 'OK',
+	GOT_IT: 'Jeg forstår',
 	REQUEST_FAILED: 'Forespørselen mislyktes',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Vi kunne ikke iverksette slettingsforespørselen din på grunn av en feil. Vennligst skriv til oss på privacy@headout.com for å starte slettingen manuelt',

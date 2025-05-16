@@ -2624,23 +2624,26 @@ export const DE = {
 			'Geben Sie die Namen aller Gäste an, um einen reibungslosen Zugang zu gewährleisten.',
 	},
 	DELETE_ACCOUNT: 'Konto löschen',
-	REQUEST_SUCCESSFUL: 'Anfrage erfolgreich',
+	REQUEST_SUCCESSFUL: 'Ihre Anfrage ist erfolgreich',
 	PROCESSING_DELETION: 'Ihre Anfrage wird bearbeitet',
 	PLEASE_PAGE_DO_CLOSE:
 		'Diese Seite bitte nicht schließen oder aktualisieren.',
 	THANK_HEADING_YOU_FOR:
 		'Vielen Dank, dass Sie die Welt mit Headout erkundet haben!',
 	ACCOUNT_BE_DAYS_DELETED:
-		'Ihr Konto wird innerhalb von 30 Tagen gelöscht werden.',
+		'Konto wird in 30 Tagen gelöscht. Wenn Sie sich erneut mit derselben E-Mail-Adresse anmelden, wird eine neue Konto erstellt.',
 	OKAY: 'Okay',
+	GOT_IT: 'Verstanden',
 	REQUEST_FAILED: 'Anfrage fehlgeschlagen',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Aufgrund eines Fehlers konnten wir Ihren Antrag zur Löschung nicht bearbeiten. Bitte schreiben Sie uns an privacy@headout.com, um die Löschung manuell einzuleiten.',
-	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Wenn Sie Ihr Konto löschen, verlieren Sie Ihre Buchungshistorie, gespeicherte Daten, Headout Credits und alle anderen Vorteile. Einmal gelöscht, können diese nicht wiederhergestellt werden. Sie können aber jederzeit ein neues Konto erstellen.`,
-	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Auf ausstehende Buchungen oder Rückerstattungen kann nicht mehr zugegriffen werden. Bei ungelösten Problemen mit Buchungen oder Stornierungen kann die Löschung von Headout verzögert werden. Die Kommunikation zu aktiven Buchungen und offenen Fragen bleibt bis zum Abschluss des gebuchten Erlebnisses bestehen. Bei Fragen schreiben Sie uns an support@headout.com.`,
-	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout kann bestimmte Daten aus Sicherheitsgründen, zur Betrugsprävention oder aus gesetzlichen Gründen speichern.`,
+	ACCOUNT_DELETE_TEXT_1: `Wenn Sie Ihr Konto löschen, verlieren Sie Ihre Buchungshistorie, gespeicherte Daten, Headout Credits und alle anderen Vorteile. Einmal gelöscht, können diese nicht wiederhergestellt werden. Sie können aber jederzeit ein neues Konto erstellen.`,
+	ACCOUNT_DELETE_TEXT_2: `Auf ausstehende Buchungen oder Rückerstattungen kann nicht mehr zugegriffen werden. Bei ungelösten Problemen mit Buchungen oder Stornierungen kann die Löschung von Headout verzögert werden. Die Kommunikation zu aktiven Buchungen und offenen Fragen bleibt bis zum Abschluss des gebuchten Erlebnisses bestehen. Bei Fragen schreiben Sie uns an support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `Headout kann bestimmte Daten aus Sicherheitsgründen, zur Betrugsprävention oder aus gesetzlichen Gründen speichern.`,
 	RE_SEE_GO_WE: 'Möchten Sie uns wirklich verlassen?',
-
+	DELETE: 'Löschen',
+	CANCEL: 'Abbrechen',
+	SETTINGS: 'Einstellungen',
 	DAY_TRIPS: {
 		BANNER: {
 			SUBTEXT: `Planungsstress gehört der Vergangenheit an! Wir kümmern uns um jedes Detail – eine maßgeschneiderte Reiseroute, bequeme Transfers und fachkundige Reiseleiter.`,

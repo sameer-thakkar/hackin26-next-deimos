@@ -29,6 +29,7 @@ import colors from 'Static/typography/colors';
 
 import LinkCTA from '../linkCTA';
 
+import { DeleteAccountSection } from './deleteAccount/deleteAccountSection';
 import { DESKTOP_DELETE_SAVED_CARD_MODAL_ID } from './savedCardSection/deleteSavedCard/desktopDeleteModal';
 
 const HeaderUserBoxWrapper = styled.div`
@@ -423,6 +424,10 @@ class HeaderUserBox extends React.Component<
 
 								<div className='label'>
 									<ViewSavedCard />
+								</div>
+
+								<div className='label'>
+									<DeleteAccountSection />
 								</div>
 
 								<LinkCTA

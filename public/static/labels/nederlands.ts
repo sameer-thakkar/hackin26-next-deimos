@@ -2156,16 +2156,20 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PROCESSING_DELETION: 'Je verzoek wordt verwerkt',
 	PLEASE_PAGE_DO_CLOSE: 'Sluit of ververs deze pagina a.u.b. niet.',
 	THANK_HEADING_YOU_FOR: 'Bedankt dat je met ons meeging!',
-	ACCOUNT_BE_DAYS_DELETED: 'Je account wordt binnen 30 dagen verwijderd.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Je account wordt binnen 30 dagen verwijderd. Als je zich opnieuw aanmeldt met dezelfde e-mailadres, wordt er een nieuw account voor je gemaakt.',
 	OKAY: 'Oké',
+	GOT_IT: 'Begrepen',
 	REQUEST_FAILED: 'Verzoek mislukt',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Door een fout hebben we je annuleringsverzoek niet kunnen verwerken. Schrijf ons op privacy@headout.com om de verwijdering handmatig uit te voeren.',
-	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Als je je account verwijdert, verlies je je boekingsgeschiedenis, opgeslagen gegevens, Headout-credits en alle andere voordelen. Eenmaal verwijderd kunnen deze niet meer hersteld worden. Je kunt echter op elk moment een nieuwe account aanmaken.`,
-	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Lopende boekingen of terugbetalingen zijn niet langer toegankelijk. Als er onopgeloste problemen zijn met boekingen of annuleringen, kan het verwijderen van Headout worden vertraagd. Communicatie over actieve boekingen en openstaande kwesties blijft bestaan totdat de geboekte ervaring is afgerond. Als je vragen hebt, neem dan contact met ons op via support@headout.com.`,
-	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout kan bepaalde gegevens opslaan voor beveiliging, fraudepreventie of juridische redenen,`,
+	ACCOUNT_DELETE_TEXT_1: `Als je je account verwijdert, verlies je je boekingsgeschiedenis, opgeslagen gegevens, Headout-credits en alle andere voordelen. Eenmaal verwijderd kunnen deze niet meer hersteld worden. Je kunt echter op elk moment een nieuwe account aanmaken.`,
+	ACCOUNT_DELETE_TEXT_2: `Lopende boekingen of terugbetalingen zijn niet langer toegankelijk. Als er onopgeloste problemen zijn met boekingen of annuleringen, kan het verwijderen van Headout worden vertraagd. Communicatie over actieve boekingen en openstaande kwesties blijft bestaan totdat de geboekte ervaring is afgerond. Als je vragen hebt, neem dan contact met ons op via support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `Headout kan bepaalde gegevens opslaan voor beveiliging, fraudepreventie of juridische redenen,`,
 	RE_SEE_GO_WE: 'Weet je zeker dat je ons wilt verlaten?',
-
+	DELETE: 'Verwijderen',
+	CANCEL: 'Annuleren',
+	SETTINGS: 'Instellingen',
 	DAY_TRIPS: {
 		BANNER: {
 			SUBTEXT: `Vergeet de stress van het reizen. Wij zorgen voor alle details: routebeschrijving, comfortabel vervoer en gidsen. Het is de beste manier om een bezoek te brengen zonder gedoe.`,

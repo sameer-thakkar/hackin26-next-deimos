@@ -2794,17 +2794,21 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PROCESSING_DELETION: 'Traitement de votre demande en cours',
 	PLEASE_PAGE_DO_CLOSE: 'Veuillez ne pas fermer ou rafraîchir cette page.',
 	THANK_HEADING_YOU_FOR: 'Merci de partir avec nous !',
-	ACCOUNT_BE_DAYS_DELETED: 'Votre compte sera supprimé dans les 30 jours.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Votre compte sera supprimé dans les 30 jours. Si vous vous reconnectez avec la même adresse e-mail, un nouveau compte sera créé pour vous.',
 	OKAY: "D'accord",
+	GOT_IT: 'Compris',
 	REQUEST_FAILED: 'Échec de la demande',
 	WERE_DELETION_INITIATE_REQUEST:
 		"Nous n'avons pas pu traiter votre demande de suppression en raison d'une erreur. Veuillez nous écrire à l'adresse privacy@headout.com pour procéder à la suppression manuellement.",
-	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Ensupprimant votre compte, vous perdrez l'historique de vos réservations, les informations sauvegardées, les crédits Headout et tout autre avantage. Une fois supprimés, ces éléments ne peuvent être récupérés, mais vous pouvez toujours créer un nouveau compte.`,
-	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Les réservations ou remboursements en cours ne seront plus accessibles, et Headout peut retarder la suppression en cas de problèmes non résolus concernant les réservations ou les annulations. Les communications relatives aux réservations actives et aux questions en suspens se poursuivront jusqu'à ce qu'elles soient résolues. Pour toute question, écrivez-nous à support@headout.com.`,
-	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout peut conserver certaines données pour des raisons de sécurité, de prévention de la fraude, de respect de la loi ou pour d'autres raisons légitimes exigées par la loi.`,
+	ACCOUNT_DELETE_TEXT_1: `Ensupprimant votre compte, vous perdrez l'historique de vos réservations, les informations sauvegardées, les crédits Headout et tout autre avantage. Une fois supprimés, ces éléments ne peuvent être récupérés, mais vous pouvez toujours créer un nouveau compte.`,
+	ACCOUNT_DELETE_TEXT_2: `Les réservations ou remboursements en cours ne seront plus accessibles, et Headout peut retarder la suppression en cas de problèmes non résolus concernant les réservations ou les annulations. Les communications relatives aux réservations actives et aux questions en suspens se poursuivront jusqu'à ce qu'elles soient résolues. Pour toute question, écrivez-nous à support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `Headout peut conserver certaines données pour des raisons de sécurité, de prévention de la fraude, de respect de la loi ou pour d'autres raisons légitimes exigées par la loi.`,
 	RE_SEE_GO_WE: `Êtes-vous sûr·e de vouloir nous quitter ?`,
 	SAD_TO_SEE: 'Ça nous fait de la peine de vous voir partir !',
-
+	DELETE: 'Supprimer',
+	CANCEL: 'Annuler',
+	SETTINGS: 'Paramètres',
 	DAY_TRIPS: {
 		BANNER: {
 			SUBTEXT: `Oubliez le stress du voyage. Nous nous occupons de tous les détails : itinéraire, navettes confortables et guides. Voilà le meilleur moyen de visiter sans se compliquer la vie.`,

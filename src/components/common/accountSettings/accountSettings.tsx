@@ -5,11 +5,11 @@ import { useRouter } from 'next/router';
 import styled, { keyframes } from 'styled-components';
 
 import { Button } from '@headout/eevee';
-import { css as pixiecss } from '@headout/pixie/css';
+import { Image } from '@headout/espeon/components/common/Image';
+import { css as pixiecss, cx } from '@headout/pixie/css';
 
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
-import { DeleteAppleIcon } from 'Assets/svg/DeleteAppleIcon';
 import { RightNoTailArrow } from 'Assets/svg/profilePage';
 
 import { ENDPOINTS } from 'Utils/apiEndpoints';
@@ -21,6 +21,8 @@ import { signOut } from 'Thunks/user';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
+
+import { DELETE_ACCOUNT_ICON_URL } from '../profileSection/deleteAccount/utils';
 
 const spinAnimation = keyframes`
 	0% { transform: rotate(0deg); }
@@ -93,18 +95,43 @@ const AccountSettings = () => {
 			>
 				<div className={deleteConfirmationModalContainer}>
 					<div>
-						<DeleteAppleIcon />
+						<Image
+							url={DELETE_ACCOUNT_ICON_URL}
+							alt='Delete Apple Icon'
+							width={120}
+							height={120}
+						/>
 						<div className={legalTextHeadingWithMargin}>
 							{strings.RE_SEE_GO_WE}
 						</div>
 						<div className={legalTextHeading}>
 							{strings.SAD_TO_SEE}
 						</div>
-						<div className={legalTextWithMargin}>
+						<div className={cx(legalText, legalTextMargin)}>
 							{strings.ACCOUNT_DELETE_TEXT_1}
 						</div>
 						<div className={legalText}>
-							{strings.ACCOUNT_DELETE_TEXT_2}
+							{strings.ACCOUNT_DELETE_TEXT_2.split(
+								strings.FT_SUPPORT_MAIL,
+							).map(
+								(
+									part: string,
+									index: number,
+									array: string[],
+								) => (
+									<>
+										{part}
+										{index < array.length - 1 && (
+											<a
+												className={linkText}
+												href={`mailto:${strings.FT_SUPPORT_MAIL}`}
+											>
+												{strings.FT_SUPPORT_MAIL}
+											</a>
+										)}
+									</>
+								),
+							)}
 						</div>
 						<div className={legalText}>
 							{strings.ACCOUNT_DELETE_TEXT_3}
@@ -204,12 +231,22 @@ const legalText = pixiecss({
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginBottom: '12px',
+	margin: '16px 0',
+	paddingLeft: '10px',
+	position: 'relative',
+	listStyle: 'none',
+	'&::before': {
+		content: '""',
+		position: 'absolute',
+		left: '0',
+		top: '8px',
+		width: '4px',
+		height: '4px',
+		backgroundColor: 'semantic.text.grey.2',
+		borderRadius: '50%',
+	},
 });
-const legalTextWithMargin = pixiecss({
-	textStyle: 'Semantics/Para/Regular',
-	color: 'Color/Semantic/Text/grey-2',
-	fontWeight: 'Font/Font Weight/300',
-	marginTop: '12px',
+const legalTextMargin = pixiecss({
 	marginBottom: '12px',
 });
 const legalTextHeading = pixiecss({
@@ -246,14 +283,20 @@ const deleteAccountCTAContainer = pixiecss({
 const deleteConfirmationModalContainer = pixiecss({
 	paddingLeft: '16px',
 	paddingRight: '16px',
-	justifyContent: 'space-between',
-	marginTop: '20px',
-	marginBottom: '20px',
+	display: 'flex',
+	flexDirection: 'column',
+	height: '100%',
+	maxHeight: '650px',
+	'& > div:first-child': {
+		flex: 1,
+		overflowY: 'auto',
+		paddingBottom: '40px',
+	},
 });
 const deleteButtonContainer = pixiecss({
 	display: 'flex',
 	flexDirection: 'row',
-	marginTop: '12px',
+	marginBottom: '24px',
 	gap: '12px',
 });
 const loadingModalContainer = pixiecss({
@@ -268,3 +311,7 @@ const loadingAnimation = pixiecss({
 	marginTop: '72px',
 });
 const okayCTA = pixiecss({ marginTop: '32px' });
+const linkText = pixiecss({
+	textStyle: 'Semantics/UI Label/Underline/Regular (Heavy)',
+	color: '#E5006E',
+});

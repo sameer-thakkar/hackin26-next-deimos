@@ -1863,21 +1863,22 @@ export const RO = {
 	RE_SEE_GO_WE: 'Sunteți sigur că doriți să ne părăsiți?',
 	SAD_TO_SEE: 'Ne pare rău că plecați!',
 	ACCOUNT_DELETE_TEXT_1:
-		'• Prin ștergerea contului, veți pierde istoricul rezervărilor, detaliile salvate, creditele Headout și orice alte beneficii. Odată șters, acestea nu pot fi recuperate, dar puteți crea întotdeauna un cont nou.',
+		'Prin ștergerea contului, veți pierde istoricul rezervărilor, detaliile salvate, creditele Headout și orice alte beneficii. Odată șters, acestea nu pot fi recuperate, dar puteți crea întotdeauna un cont nou.',
 	ACCOUNT_DELETE_TEXT_2:
-		'• Oricare rezervări sau rambursări în așteptare nu vor mai fi accesibile, iar Headout poate amâna ștergerea dacă există probleme nerezolvate cu rezervările sau anulările. Comunicările pentru rezervările active și problemele deschise vor continua până la expirare. Pentru orice întrebări, scrieți-ne la support@headout.com.',
+		'Oricare rezervări sau rambursări în așteptare nu vor mai fi accesibile, iar Headout poate amâna ștergerea dacă există probleme nerezolvate cu rezervările sau anulările. Comunicările pentru rezervările active și problemele deschise vor continua până la expirare. Pentru orice întrebări, scrieți-ne la support@headout.com.',
 	ACCOUNT_DELETE_TEXT_3:
-		'• Headout poate păstra anumite date pentru securitate, prevenirea fraudelor, conformitate legală sau alte motive legitime conform legii.',
+		'Headout poate păstra anumite date pentru securitate, prevenirea fraudelor, conformitate legală sau alte motive legitime conform legii.',
 	PROCESSING_DELETION: 'Procesarea cererii dumneavoastră',
 	PLEASE_PAGE_DO_CLOSE:
 		'Vă rugăm să nu închideți sau să reîmprospătați această pagină.',
 	REQUEST_SUCCESSFUL: 'Solicitare reușită',
 	THANK_HEADING_YOU_FOR: 'Mulțumim că ați călătorit alături de noi!',
 	ACCOUNT_BE_DAYS_DELETED:
-		'Contul dumneavoastră va fi șters în termen de 30 de zile.',
+		'Contul dumneavoastră va fi șters în termen de 30 de zile. Dacă vă conectați din nou cu aceeași adresă de email, se va crea automat un nou cont pentru dvs.',
 	PLEASE_NOTE_USING_SIGN:
 		'Vă rugăm să rețineți că dacă vă conectați folosind aceeași adresă de email, se va crea automat un nou cont pentru dvs.',
 	OKAY: 'Okay',
+	GOT_IT: 'Am înțeles',
 	REQUEST_FAILED: 'Solicitare eșuată',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Nu am putut iniția solicitarea de ștergere din cauza unei erori. Vă rugăm să ne scrieți la privacy@headout.com pentru a iniția ștergerea manual.',

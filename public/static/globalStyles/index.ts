@@ -7,6 +7,7 @@ import {
 	float,
 	floatReverse,
 } from 'Components/common/holidayTheming/particleAnimation/styles';
+import { spinAnimation } from 'Components/common/profileSection/deleteAccount/styles';
 import {
 	rotateSvgPageLoaderDashOffset,
 	rotateSvgPageLoaderGroup,
@@ -1023,5 +1024,6 @@ export const keyframeTokens = defineKeyframes({
 	timerFadeInUp,
 	rotateSvgPageLoaderGroup,
 	rotateSvgPageLoaderDashOffset,
+	spinAnimation,
 	...animations,
 });

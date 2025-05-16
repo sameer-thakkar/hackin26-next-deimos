@@ -378,6 +378,7 @@ export const ANALYTICS_EVENTS = {
 	},
 	USER_PROFILE: {
 		ICON_CLICKED: 'Account Icon Clicked',
+		DELETE_ACCOUNT: 'Delete Account Clicked',
 	},
 	EXPERIENCE_PAGE: {
 		TRANSLATE_CONTENT_LINK_CLICKED: 'Translate Content Link Clicked',
@@ -470,6 +471,8 @@ export const ANALYTICS_EVENTS = {
 		ERROR_RESCHEDULING: 'Reschedule Failed',
 		SUCCESS_RESCHEDULING: 'Reschedule Success',
 	},
+	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
+	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',
 };
 
 export const SELECT_PAGE = {

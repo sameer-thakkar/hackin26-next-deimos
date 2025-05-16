@@ -2754,18 +2754,22 @@ export const IT = {
 	PLEASE_PAGE_DO_CLOSE:
 		'Ti preghiamo di non chiudere o aggiornare questa pagina.',
 	THANK_HEADING_YOU_FOR: 'Grazie per averci scelti!',
-	ACCOUNT_BE_DAYS_DELETED: 'Il tuo account sarà eliminato entro 30 giorni.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Il tuo account sarà eliminato entro 30 giorni. Se accedi di nuovo con la stessa email, verrà creato un nuovo account.',
 	REQUEST_FAILED: 'Richiesta non riuscita',
 	WERE_DELETION_INITIATE_REQUEST:
 		"A causa di un errore non siamo stati in grado di avviare la tua richiesta di cancellazione. Ti preghiamo di scriverci all'indirizzo",
-	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Se cancelli il tuo account, perderai la cronologia delle prenotazioni, le informazioni salvate, i crediti Headout e altri vantaggi. Una volta cancellati, questi dati non possono essere recuperati, ma puoi creare un nuovo account in qualsiasi momento.`,
-	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Non sarà più possibile accedere alle prenotazioni o ai rimborsi in sospeso e Headout potrebbe posticipare la cancellazione se ci sono questioni irrisolte con le prenotazioni o le cancellazioni. Gli annunci relativi alle prenotazioni attive e ai problemi aperti saranno mantenuti fino alla loro risoluzione. Per ulteriori informazioni, scrivi a support@headout.com.`,
-	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} Headout può conservare alcuni dati per motivi di sicurezza, per prevenire le frodi, garantire la conformità legale o per altri motivi legittimi come richiesto dalla legge.`,
+	ACCOUNT_DELETE_TEXT_1: `Se cancelli il tuo account, perderai la cronologia delle prenotazioni, le informazioni salvate, i crediti Headout e altri vantaggi. Una volta cancellati, questi dati non possono essere recuperati, ma puoi creare un nuovo account in qualsiasi momento.`,
+	ACCOUNT_DELETE_TEXT_2: `Non sarà più possibile accedere alle prenotazioni o ai rimborsi in sospeso e Headout potrebbe posticipare la cancellazione se ci sono questioni irrisolte con le prenotazioni o le cancellazioni. Gli annunci relativi alle prenotazioni attive e ai problemi aperti saranno mantenuti fino alla loro risoluzione. Per ulteriori informazioni, scrivi a support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `Headout può conservare alcuni dati per motivi di sicurezza, per prevenire le frodi, garantire la conformità legale o per altri motivi legittimi come richiesto dalla legge.`,
 	RE_SEE_GO_WE: 'Vuoi davvero andare via?',
 	SAD_TO_SEE: 'Ci mancherai!',
 	OKAY: 'OK',
+	GOT_IT: 'Capito',
 	PROCESSING_DELETION: 'Stiamo elaborando la tua richiesta',
-
+	DELETE: 'Elimina',
+	CANCEL: 'Annulla',
+	SETTINGS: 'Impostazioni',
 	DAY_TRIPS: {
 		BANNER: {
 			SUBTEXT: `Evita lo stress di pianificare il viaggio: all'itinerario, alle guide e ai trasporti ci pensiamo noi. A te non resta altro che esplorare.`,

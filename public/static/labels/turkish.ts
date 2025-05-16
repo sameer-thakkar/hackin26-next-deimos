@@ -1846,20 +1846,22 @@ export const TR = {
 	RE_SEE_GO_WE: 'Ayrılmak istediğinize emin misiniz?',
 	SAD_TO_SEE: 'Gittiğinizi görmek bizi üzüyor!',
 	ACCOUNT_DELETE_TEXT_1:
-		'• Hesabınızın silinmesiyle rezervasyon geçmişinizi, kayıtlı bilgilerinizi, Headout kredilerinizi ve diğer tüm avantajlarınızı kaybedersiniz. Hesabınız silindikten sonra bu veriler kurtarılamaz, ancak her zaman yeni bir hesap oluşturabilirsiniz.',
+		'Hesabınızın silinmesiyle rezervasyon geçmişinizi, kayıtlı bilgilerinizi, Headout kredilerinizi ve diğer tüm avantajlarınızı kaybedersiniz. Hesabınız silindikten sonra bu veriler kurtarılamaz, ancak her zaman yeni bir hesap oluşturabilirsiniz.',
 	ACCOUNT_DELETE_TEXT_2:
-		'• Bekleyen rezervasyonlara veya geri ödemelere artık erişilemeyecektir; ayrıca rezervasyonlar veya iptallerle ilgili çözülmemiş sorunlar varsa Headout hesap silme işlemini erteleyebilecektir. Aktif rezervasyonlar ve aktif talepler için yapılacak bilgilendirmeler, süreleri dolana kadar devam edecektir. Sorularınız için bize support@headout.com adresinden ulaşabilirsiniz.',
+		'Bekleyen rezervasyonlara veya geri ödemelere artık erişilemeyecektir; ayrıca rezervasyonlar veya iptallerle ilgili çözülmemiş sorunlar varsa Headout hesap silme işlemini erteleyebilecektir. Aktif rezervasyonlar ve aktif talepler için yapılacak bilgilendirmeler, süreleri dolana kadar devam edecektir. Sorularınız için bize support@headout.com adresinden ulaşabilirsiniz.',
 	ACCOUNT_DELETE_TEXT_3:
-		'• Güvenlik, dolandırıcılığın önlenmesi, yasal mevzuata uyulması veya yasaların gerektirdiği diğer meşru nedenlerle Headout bazı verileri saklayabilir.',
+		'Güvenlik, dolandırıcılığın önlenmesi, yasal mevzuata uyulması veya yasaların gerektirdiği diğer meşru nedenlerle Headout bazı verileri saklayabilir.',
 	PROCESSING_DELETION: 'Talebiniz işleme alınıyor',
 	PLEASE_PAGE_DO_CLOSE: 'Lütfen bu sayfayı kapatmayın veya yenilemeyin.',
 	REQUEST_SUCCESSFUL: 'Talep Kabul Edildi',
 	THANK_HEADING_YOU_FOR:
 		'Bizimle seyahat etmeyi tercih ettiğiniz için teşekkür ederiz!',
-	ACCOUNT_BE_DAYS_DELETED: 'Hesabınız 30 gün içinde silinecektir.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Hesabınız 30 gün içinde silinecektir. Aynı e-posta adresini kullanarak üye girişi yaparsanız sizin için yeni bir hesap oluşturulacağını lütfen unutmayın.',
 	PLEASE_NOTE_USING_SIGN:
 		'Aynı e-posta adresini kullanarak üye girişi yaparsanız sizin için yeni bir hesap oluşturulacağını lütfen unutmayın.',
 	OKAY: 'Tamam',
+	GOT_IT: 'Anladım',
 	REQUEST_FAILED: 'Talep reddedildi',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Bir hata nedeniyle kayıt silme talebinizi başlatamadık. Silme işlemini manuel olarak başlatmak için lütfen privacy@headout.com adresinden bize ulaşın',

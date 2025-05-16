@@ -1,0 +1,57 @@
+import { css } from '@headout/pixie/css';
+
+import { strings } from 'Constants/strings';
+
+export const DeleteLoadingContainer = () => {
+	return (
+		<div className={container}>
+			<div className={loadingAnimation}>
+				<div className={loader} />
+			</div>
+			<div className={processingTextHeading}>
+				{strings.PROCESSING_DELETION}
+			</div>
+			<div className={doNotCloseText}>{strings.PLEASE_PAGE_DO_CLOSE}</div>
+		</div>
+	);
+};
+
+const container = css({
+	width: '420px',
+	maxHeight: '182px',
+	display: 'flex',
+	flexDirection: 'column',
+	alignItems: 'flex-start',
+	justifyContent: 'center',
+});
+
+const loader = css({
+	height: '2.5rem',
+	width: '2.5rem',
+	borderRadius: '50%',
+	border: `4px solid`,
+	borderColor: 'core.grey.400',
+	borderTopColor: 'core.primary.black',
+	animation: 'spinAnimation 1s infinite',
+});
+
+const processingTextHeading = css({
+	textStyle: 'Semantics/Heading/Medium',
+	color: 'Color/Semantic/Text/grey-1',
+	fontWeight: 'Font/Font Weight/600',
+	marginTop: '16px',
+	textAlign: 'center',
+});
+
+const doNotCloseText = css({
+	textStyle: 'Semantics/Para/Regular',
+	color: 'Color/Semantic/Text/grey-2',
+	fontWeight: 'Font/Font Weight/300',
+	marginTop: '8px',
+	textAlign: 'center',
+});
+
+const loadingAnimation = css({
+	alignContent: 'center',
+	display: 'flex',
+});

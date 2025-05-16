@@ -2743,17 +2743,21 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PROCESSING_DELETION: 'Estamos processando seu pedido',
 	PLEASE_PAGE_DO_CLOSE: 'Não feche ou atualize esta página.',
 	THANK_HEADING_YOU_FOR: 'Obrigado por explorar o mundo com a gente!',
-	ACCOUNT_BE_DAYS_DELETED: 'A sua conta será excluída dentro de 30 dias.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'A sua conta será excluída dentro de 30 dias. Se você se conectar novamente com o mesmo endereço de e-mail, um novo conta será criada para você.',
 	OKAY: 'Entendi',
+	GOT_IT: 'Entendi',
 	REQUEST_FAILED: 'Falha na solicitação',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Não foi possível iniciar seu pedido de exclusão devido a um erro. Entre em contato pelo e-mail privacy@headout.com para iniciar a exclusão manualmente.',
-	ACCOUNT_DELETE_TEXT_1: `${'\u2022'} Ao excluir sua conta, você perderá o histórico de reservas, informações salvas, créditos da Headout e outros benefícios. Após a exclusão, esses dados não poderão ser recuperados, mas você poderá criar uma nova conta a qualquer momento.`,
-	ACCOUNT_DELETE_TEXT_2: `${'\u2022'} Não será mais possível acessar reservas ou reembolsos pendentes, e a Headout poderá adiar a exclusão se houver questões pendentes com reservas ou cancelamentos. Comunicados sobre reservas ativas e questões em aberto serão mantidos até serem finalizados. Para mais informações, escreva para support@headout.com.`,
-	ACCOUNT_DELETE_TEXT_3: `${'\u2022'} A Headout pode reter determinados dados para segurança, prevenção de fraudes, conformidade legal ou outros motivos legítimos, conforme exigido por lei.`,
+	ACCOUNT_DELETE_TEXT_1: `Ao excluir sua conta, você perderá o histórico de reservas, informações salvas, créditos da Headout e outros benefícios. Após a exclusão, esses dados não poderão ser recuperados, mas você poderá criar uma nova conta a qualquer momento.`,
+	ACCOUNT_DELETE_TEXT_2: `Não será mais possível acessar reservas ou reembolsos pendentes, e a Headout poderá adiar a exclusão se houver questões pendentes com reservas ou cancelamentos. Comunicados sobre reservas ativas e questões em aberto serão mantidos até serem finalizados. Para mais informações, escreva para support@headout.com.`,
+	ACCOUNT_DELETE_TEXT_3: `A Headout pode reter determinados dados para segurança, prevenção de fraudes, conformidade legal ou outros motivos legítimos, conforme exigido por lei.`,
 	RE_SEE_GO_WE: 'Tem certeza de que deseja nos deixar?',
 	SAD_TO_SEE: 'Vamos sentir sua falta!',
-
+	DELETE: 'Excluir',
+	CANCEL: 'Cancelar',
+	SETTINGS: 'Configurações',
 	DAY_TRIPS: {
 		BANNER: {
 			SUBTEXT: `Esqueça o estresse antes de viajar. Nós cuidamos de todos os detalhes: itinerário, traslados confortáveis e guias. É a melhor forma de fazer turismo sem complicar sua vida.`,

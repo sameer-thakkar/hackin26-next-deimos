@@ -1857,12 +1857,14 @@ export const DA = {
 	PROCESSING_DELETION: 'Behandling af din anmodning',
 	PLEASE_PAGE_DO_CLOSE:
 		'Bliv venligst på siden, og afhold dig fra at opdatere den.',
-	REQUEST_SUCCESSFUL: 'Anmodningen blev udført',
+	REQUEST_SUCCESSFUL: 'Din anmodning er blevet udført',
 	THANK_HEADING_YOU_FOR: 'Tak, fordi du tog ud i verden med os!',
-	ACCOUNT_BE_DAYS_DELETED: 'Din konto vil blive slettet inden for 30 dage.',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Din konto vil blive slettet inden for 30 dage. Hvis du logger ind igen med den samme e-mail, vil der blive oprettet en ny konto til dig.',
 	PLEASE_NOTE_USING_SIGN:
 		'Bemærk, at hvis du logger ind med den samme e-mail, vil der blive oprettet en ny konto til dig.',
 	OKAY: 'Okay',
+	GOT_IT: 'Forstået',
 	REQUEST_FAILED: 'Anmodningen mislykkedes',
 	WERE_DELETION_INITIATE_REQUEST:
 		'Vi kunne ikke gennemføre din anmodning om sletning på grund af en fejl. Skriv til os på privacy@headout.com for at påbegynde sletningen manuelt',

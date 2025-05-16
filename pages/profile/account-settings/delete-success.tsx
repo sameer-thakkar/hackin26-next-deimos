@@ -20,13 +20,12 @@ const DeleteSuccess = () => {
 			<div className={thankYouText}>
 				{strings.ACCOUNT_BE_DAYS_DELETED}
 			</div>
-			<div className={thankYouText}>{strings.PLEASE_NOTE_USING_SIGN}</div>
 			<Button
 				as={'button'}
 				size='medium'
 				variant='primary'
 				state={'default'}
-				primaryText={strings.OKAY}
+				primaryText={strings.GOT_IT}
 				btnType='black'
 				className={okayCTA}
 				onClick={onOkayCtaClicked}
