@@ -38,6 +38,7 @@ const ReviewSection = ({
 	onlyShowPopup = false,
 	handleModalClose,
 	showInitialReviewProps = true,
+	isPopupOpen,
 }: TReviewSectionProps) => {
 	const { id } = product;
 	const modalRef = useRef<TModalRef>(null);
@@ -54,10 +55,10 @@ const ReviewSection = ({
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
 
 	useEffect(() => {
-		if (showPopup) {
+		if (onlyShowPopup || isPopupOpen) {
 			modalRef.current?.open();
 		}
-	}, [showPopup]);
+	}, [onlyShowPopup, isPopupOpen]);
 
 	const ratingBarComps = [];
 

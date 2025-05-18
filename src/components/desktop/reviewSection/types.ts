@@ -29,6 +29,7 @@ export type TReviewSectionProps = {
 	onlyShowPopup?: boolean;
 	handleModalClose?: () => void;
 	showInitialReviewProps?: boolean;
+	isPopupOpen?: boolean;
 };
 
 export type TUseReviewsProps = {

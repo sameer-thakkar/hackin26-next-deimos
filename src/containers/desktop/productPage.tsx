@@ -1353,7 +1353,7 @@ class ProductPageElements extends ProductPageBase {
 												onShowAllClick={
 													this.handleShowAllReviews
 												}
-												showPopup={
+												isPopupOpen={
 													this.state.showReviewModal
 												}
 												handleModalClose={
