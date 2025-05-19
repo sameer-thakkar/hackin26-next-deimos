@@ -66,7 +66,7 @@ export const tooltipStyles = sva({
 
 		overlayHeading: {
 			backgroundColor: 'semantic.surface.light.grey.2',
-			padding: 'space.12',
+			padding: 'space.12 !important',
 
 			'@media (max-width: 768px)': {
 				padding: 'space.16',
@@ -77,12 +77,12 @@ export const tooltipStyles = sva({
 		},
 
 		overlayContents: {
-			paddingInline: 'space.12',
-			paddingBlock: 'space.8',
+			paddingInline: 'space.12 !important',
+			paddingBlock: 'space.8 !important',
 
 			'@media (max-width: 768px)': {
-				padding: 'space.16',
-				paddingBottom: 'space.32',
+				padding: 'space.16 !important',
+				paddingBottom: 'space.32 !important',
 				backgroundColor: 'colorPalette.surface.light.white',
 			},
 		},
