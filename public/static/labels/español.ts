@@ -3751,6 +3751,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	SUCCESSFULLY_SIGNED_IN: 'Has iniciado sesión correctamente.',
 	SIGN_IN_FAILED: 'Error al iniciar sesión. Inténtalo de nuevo.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Por favor, selecciona el mismo número de personas en ambas experiencias',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selecciona una de las siguientes opciones',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Selecciona una opción para continuar',

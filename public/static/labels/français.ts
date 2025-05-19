@@ -3806,6 +3806,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SUCCESSFULLY_SIGNED_IN: 'Vous vous êtes connecté·e avec succès !',
 	SIGN_IN_FAILED: 'La connexion a échoué. Veuillez réessayer.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Veuillez sélectionner le même nombre de personnes pour les deux expériences.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Veuillez choisir une option ci-dessous',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Sélectionnez une option pour continuer',

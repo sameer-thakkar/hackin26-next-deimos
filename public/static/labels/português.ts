@@ -3768,6 +3768,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	SUCCESSFULLY_SIGNED_IN: 'Pronto! Você está conectado.',
 	SIGN_IN_FAILED: 'Erro ao acessar a conta. Tente novamente!',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Por favor, selecione o mesmo número de pessoas em ambas as experiências.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Escolha uma das opções abaixo',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Escolha uma opção para continuar',
 };

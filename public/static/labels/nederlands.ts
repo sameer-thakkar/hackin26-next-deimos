@@ -3148,6 +3148,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	SUCCESSFULLY_SIGNED_IN: 'Je bent aangemeld!',
 	SIGN_IN_FAILED: 'Aanmelden mislukt. Probeer het opnieuw!',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Selecteer hetzelfde aantal personen voor beide ervaringen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Kies een optie hieronder',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Kies een optie om verder te gaan',
 };

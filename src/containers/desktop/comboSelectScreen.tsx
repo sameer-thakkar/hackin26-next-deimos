@@ -39,6 +39,7 @@ import {
 import {
 	getCurrency,
 	getPricePayable,
+	validateComboEqualSelection,
 	validateComboPaxRatio,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
@@ -321,6 +322,21 @@ const ComboSelectScreen = () => {
 				5000,
 			);
 			return;
+		}
+
+		if (Number(id) === 15698 || Number(id) === 34020) {
+			const hasBothToursEqualPaxSelction = validateComboEqualSelection(
+				booking,
+				pricing,
+			);
+
+			if (!hasBothToursEqualPaxSelction) {
+				return notify.show(
+					strings.COMBOS_EQUAL_PAX_ERROR,
+					NOTIFY_TOAST_TYPES.ERROR,
+					5000,
+				);
+			}
 		}
 
 		const validatedPaxRatio = validateComboPaxRatio(booking);

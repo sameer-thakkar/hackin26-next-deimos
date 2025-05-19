@@ -3302,6 +3302,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
 	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Please select the same number of guests in both the experiences',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Select a preference to continue',
 };

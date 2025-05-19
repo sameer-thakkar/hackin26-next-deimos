@@ -3699,6 +3699,8 @@ export const DE = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Ihre Anmeldung war erfolgreich!',
 	SIGN_IN_FAILED: 'Anmeldung fehlgeschlagen. Versuchen Sie es erneut.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Bitte wähle die gleiche Anzahl an Personen für beide Erlebnisse aus.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Bitte wählen Sie eine Option aus.',
 	SELECT_PREFERENCE_TO_CONTINUE:
 		'Wählen Sie eine Option aus, um fortzufahren',

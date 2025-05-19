@@ -27,7 +27,10 @@ import {
 	getBookingFlowUrl,
 	getToursForLiveInventoryCheck,
 } from 'Utils/bookingFlowUtils';
-import { validateComboPaxRatio } from 'Utils/breakupUtils';
+import {
+	validateComboEqualSelection,
+	validateComboPaxRatio,
+} from 'Utils/breakupUtils';
 import { formatTime } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { truncateWithEllipsis } from 'Utils/gen';
@@ -308,6 +311,20 @@ const TourDetailsSelection = ({
 					false,
 					false,
 				);
+
+				if (Number(id) === 15698 || Number(id) === 34020) {
+					const hasBothToursEqualPaxSelction =
+						validateComboEqualSelection(booking, pricing);
+
+					if (!hasBothToursEqualPaxSelction) {
+						return notify.show(
+							strings.COMBOS_EQUAL_PAX_ERROR,
+							NOTIFY_TOAST_TYPES.ERROR,
+							5000,
+						);
+					}
+				}
+
 				const validatedPaxRatio = validateComboPaxRatio(booking);
 				if (validatedPaxRatio) {
 					const { minPax, maxPax, delta, tourId } = validatedPaxRatio;

@@ -3746,6 +3746,8 @@ export const IT = {
 
 	SUCCESSFULLY_SIGNED_IN: "Hai effettuato l'accesso!",
 	SIGN_IN_FAILED: 'Accesso non riuscito. Riprova.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Seleziona lo stesso numero di persone per entrambe le esperienze.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Seleziona una delle seguenti opzioni',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Seleziona una preferenza per continuare',
 };

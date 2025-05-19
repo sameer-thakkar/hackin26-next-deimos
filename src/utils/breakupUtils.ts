@@ -3,6 +3,8 @@ import type { BreakupResponse } from 'src/types/breakup';
 import { FEE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { getTourSelectionState } from './bookingUtils';
+
 export enum pricePaybleDiscountTypes {
 	WALLET = 'WALLET',
 	COUPON_DISCOUNT = 'COUPON_DISCOUNT',
@@ -434,3 +436,30 @@ export const getUserBillablePrice = (breakup: any) =>
 
 export const getUserBillableCurrency = (breakup: any) =>
 	breakup?.userBillablePrice?.currency;
+
+// This util evaluates combos with only two tours have exact same selection state
+export const validateComboEqualSelection = (booking: any, pricing: any) => {
+	if (!booking.comboSelections || !pricing) return false;
+
+	const [firstTourId, secondTourId] = pricing?.tourIds ?? [];
+
+	const firstTourSelection: Record<string, any> =
+		getTourSelectionState(booking, firstTourId)?.tourSelectionMap ?? {};
+
+	const secondTourSelection: Record<string, any> =
+		getTourSelectionState(booking, secondTourId)?.tourSelectionMap ?? {};
+
+	if (
+		Object.keys(firstTourSelection).length !==
+		Object.keys(secondTourSelection).length
+	) {
+		return false;
+	}
+
+	return Object.keys(firstTourSelection).every(
+		paxType =>
+			typeof firstTourSelection[paxType] === 'number' &&
+			typeof secondTourSelection[paxType] === 'number' &&
+			firstTourSelection[paxType] === secondTourSelection[paxType],
+	);
+};
