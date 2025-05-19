@@ -176,7 +176,7 @@ export const handleBookingError =
 		trackOrderFailure(bookingRequest, getBreakup(state), err);
 		if (err) {
 			logError(err);
-			const { metadata } = err;
+			const { metadata, code, localisedMessage, message } = err;
 			const { redirectFlowType, publicItineraryId } = metadata ?? {};
 			const isRedirectFlowType =
 				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
@@ -190,6 +190,11 @@ export const handleBookingError =
 				getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
 					getSandboxID(state),
+					false,
+					{
+						'Payment Response Code': code,
+						'Payment Response Message': localisedMessage || message,
+					},
 				);
 			}
 
