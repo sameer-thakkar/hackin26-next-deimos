@@ -820,7 +820,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	shouldSkipPaxSelection = () => {
 		const {
 			product,
-			hsid,
 			// @ts-expect-error
 			shouldRunPaxExperiment = true,
 			pricing,
@@ -1510,7 +1509,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			paymentMethod,
 			isBroadwaySessionExpired,
 			showLivePricePopup,
-			showPriceChangeStrip,
 			showLoader,
 			livePriceCheckInProgress,
 			isReserveNowPayLaterSelected,
@@ -1675,7 +1673,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									id,
 									selectedVariantId,
 								)}
-								showPriceChangeStrip={showPriceChangeStrip}
 								validateBookingRequest={() => {
 									this.setState({ forceValidate: true });
 									return this.getBookingDataValidity();

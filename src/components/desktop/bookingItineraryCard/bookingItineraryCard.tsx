@@ -46,9 +46,8 @@ type BookingItineraryCardPropsType = {
 	bookingStatus: string;
 	bookButtonText: string;
 	paymentMethod?: TPaymentMethod;
-	minNumberofPax: number;
+	minNumberofPax?: number;
 	seatNumbers?: string[];
-	showPriceChangeStrip: boolean;
 	isOnSelectPage?: boolean;
 	scrollToTour?: (index: number) => void;
 	unchosenTourDateIndexes?: number[];
@@ -73,6 +72,16 @@ type BookingItineraryCardPropsType = {
 	showComboDiscountApplicationBanner?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 };
+
+type TBookingItineraryCard =
+	| (BookingItineraryCardPropsType & {
+			isRetryFlow: true;
+			onCancelBooking: () => void;
+	  })
+	| (BookingItineraryCardPropsType & {
+			isRetryFlow?: false;
+			onCancelBooking?: never;
+	  });
 
 export const BookingItineraryCardContainer = styled.div`
 	position: relative;
@@ -116,7 +125,9 @@ export const BookingItineraryCard = ({
 	shouldSkipFetchBreakup = false,
 	showComboDiscountApplicationBanner = false,
 	isReserveNowPayLaterSelected,
-}: BookingItineraryCardPropsType) => {
+	isRetryFlow,
+	onCancelBooking,
+}: TBookingItineraryCard) => {
 	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
 
 	const { flowType, livePricingSupported } = product;
@@ -182,6 +193,7 @@ export const BookingItineraryCard = ({
 						isOnSelectPage={isOnSelectPage}
 						scrollToTour={scrollToTour}
 						id={id}
+						isOnRetryPage={isRetryFlow}
 					/>
 					<>
 						<Selection
@@ -192,6 +204,7 @@ export const BookingItineraryCard = ({
 							}
 							onEditButtonClick={onEditButtonClick}
 							isEditButtonHyperLink={isEditButtonHyperLink}
+							isOnRetryPage={isRetryFlow}
 						/>
 						<Conditional
 							if={
@@ -228,7 +241,7 @@ export const BookingItineraryCard = ({
 					bookButtonText={bookButtonText}
 					paymentMethod={paymentMethod}
 					isCombo={isCombo}
-					minNumberofPax={minNumberofPax}
+					minNumberofPax={minNumberofPax as number}
 					productTags={productTags}
 					isOnSelectPage={isOnSelectPage}
 					livePricingSupported={livePricingSupported}
@@ -239,6 +252,8 @@ export const BookingItineraryCard = ({
 					onPaymentCapture={onPaymentCapture}
 					variant={summaryVariant}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					isRetryFlow={isRetryFlow}
+					onCancelBooking={onCancelBooking}
 				/>
 			</BookingItineraryCardContainer>
 			<Conditional if={!isOnSelectPage}>

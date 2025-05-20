@@ -235,6 +235,7 @@ const TourSelectionDetail = ({
 	onTourEdit,
 	isMobile,
 	isOnSelectPage,
+	isOnRetryPage,
 }: {
 	tourNumber: number;
 	tour: any;
@@ -242,6 +243,7 @@ const TourSelectionDetail = ({
 	onTourEdit: () => void;
 	isMobile?: boolean;
 	isOnSelectPage: boolean;
+	isOnRetryPage?: boolean;
 }) => {
 	const tourName = truncateWithEllipsis({
 		text: getPrefixedTourName(tour),
@@ -293,7 +295,7 @@ const TourSelectionDetail = ({
 								{tourSelectionDate}
 							</TourSelectionDate>
 						</TourDate>
-						<Conditional if={!isOnSelectPage}>
+						<Conditional if={!isOnSelectPage && !isOnRetryPage}>
 							<EditTour $isMobile={isMobile}>
 								{strings.CMN_EDIT}
 							</EditTour>
@@ -317,6 +319,7 @@ const TourSelectionAndPax = ({
 	isOnSelectPage,
 	scrollToTour,
 	id,
+	isOnRetryPage,
 }: {
 	tourId: string;
 	id: string;
@@ -329,6 +332,7 @@ const TourSelectionAndPax = ({
 	isLastTour: boolean;
 	isOnSelectPage: boolean;
 	scrollToTour?: (index: number) => void;
+	isOnRetryPage?: boolean;
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
@@ -376,6 +380,7 @@ const TourSelectionAndPax = ({
 				onTourEdit={onTourEdit}
 				isMobile={isMobile}
 				isOnSelectPage={isOnSelectPage}
+				isOnRetryPage={isOnRetryPage}
 			/>
 			<LayoutWithoutBackground>
 				<DescriptionLayout
@@ -413,11 +418,13 @@ const TourSelectionAndPax = ({
 export const ComboSelection = ({
 	isMobile = false,
 	isOnSelectPage = false,
+	isOnRetryPage = false,
 	scrollToTour,
 	id,
 }: {
 	isMobile?: boolean;
 	isOnSelectPage?: boolean;
+	isOnRetryPage?: boolean;
 	id: string;
 	scrollToTour?: (index: number) => void;
 }) => {
@@ -453,6 +460,7 @@ export const ComboSelection = ({
 							isLastTour={idx === tourIds.length - 1}
 							isOnSelectPage={isOnSelectPage}
 							scrollToTour={scrollToTour}
+							isOnRetryPage={isOnRetryPage}
 						/>
 					))}
 					<Conditional if={totalFees > 0}>

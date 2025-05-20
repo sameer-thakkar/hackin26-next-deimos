@@ -1,24 +1,26 @@
-import { memo, useState } from 'react';
+import { memo, useMemo, useState } from 'react';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 
-import { Button, Text } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
+import { Button, Icon, Text } from '@headout/eevee';
+import CrossIcon from '@headout/onix/web/ui/cross/Cross';
+import { css, cx } from '@headout/pixie/css';
 
-import { notify } from 'Components/common/notify';
+import Conditional from 'Components/common/conditional';
 import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { CancelIcon } from 'Assets/svg/paymentRetry';
 
+import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import { useKeyboardOpen } from 'Hooks/useKeyboardOpen';
 import { trackEvent } from 'Utils/analytics';
 import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
-import { getPaymentMethodInfo } from 'Utils/paymentUtils';
-import { scrollToFirstInputError } from 'Utils/scrollUtils';
+import { onRetryCTAClicked } from 'Utils/paymentUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
@@ -75,14 +77,34 @@ const ctaLayout = css({
 	gap: 'space.8',
 });
 
-const CancelBookingSwipeheet = ({
+const desktopWrapper = cx(
+	swipeheetWrapper,
+	css({
+		padding: 'space.24 !important',
+	}),
+);
+
+const iconContainer = css({
+	position: 'relative',
+});
+
+const closeModalIcon = css({
+	position: 'absolute',
+	top: '7px',
+	right: '0',
+});
+
+export const CancelBookingLayer = ({
 	isOpen,
 	onClose,
+	isDesktop,
 }: {
 	isOpen: boolean;
+	isDesktop?: boolean;
 	onClose: () => void;
 }) => {
 	const { id, lang, selectedDate } = useBookingState();
+	useBodyScrollLock(isDesktop);
 
 	const moveToBookingFlow = () => {
 		trackEvent({
@@ -101,24 +123,52 @@ const CancelBookingSwipeheet = ({
 		});
 	};
 
+	const Modal = useMemo(
+		() => (isDesktop ? SlimModal : PopUpSlide),
+		[isDesktop],
+	);
+
+	const mobileProps = {
+		visible: isOpen,
+		onClose,
+		isSelectorModal: true,
+		fullHeight: false,
+		allowTouchEvents: true,
+	};
+
+	const desktopProps = {
+		onClose,
+		width: '28rem',
+	};
+
 	return (
-		<PopUpSlide
-			visible={isOpen}
-			isSelectorModal
-			fullHeight={false}
-			allowTouchEvents
-			onClose={onClose}
-		>
-			<div className={swipeheetWrapper}>
+		<Modal {...(isDesktop ? desktopProps : mobileProps)}>
+			<div className={isDesktop ? desktopWrapper : swipeheetWrapper}>
 				<div className={swipeheetLayout}>
-					<div>
-						<CancelIcon />
+					<div className={iconContainer}>
+						<div>
+							<CancelIcon />
+						</div>
+						<Conditional if={isDesktop}>
+							<button
+								onClick={onClose}
+								className={closeModalIcon}
+							>
+								<Icon svg={CrossIcon} width={20} />
+							</button>
+						</Conditional>
 					</div>
 					<div className={infoLayout}>
 						<Text textStyle='Semantics/Heading/Medium'>
 							{strings.RETRY_PAYMENT.CANCEL_HEADING}
 						</Text>
-						<Text textStyle='Semantics/Para/Regular'>
+						<Text
+							textStyle={
+								isDesktop
+									? 'Semantics/Para/Medium'
+									: 'Semantics/Para/Regular'
+							}
+						>
 							{strings.RETRY_PAYMENT.CANCEL_DESC}
 						</Text>
 					</div>
@@ -142,7 +192,7 @@ const CancelBookingSwipeheet = ({
 					/>
 				</div>
 			</div>
-		</PopUpSlide>
+		</Modal>
 	);
 };
 
@@ -179,51 +229,17 @@ export const PaymentCTA = memo(
 			setIsOpen(true);
 		};
 
-		const onRetryPayment = () => {
-			if (paymentMethod === undefined) {
-				return notify.show(
-					strings.SELECT_PAYMENT_METHOD,
-					'error',
-					3000,
-				);
-			}
-
-			const secureIdFromCookies = Cookies.get(COOKIE.RETRY_PAYMENT);
-			if (secureIdFromCookies !== query?.secureId) {
-				return window?.location?.reload();
-			}
-
-			const paymentMethodInfo = getPaymentMethodInfo({
-				supportedPaymentMethods,
+		const onRetryPayment = () =>
+			onRetryCTAClicked({
+				id,
+				flowType,
 				paymentMethod,
+				query,
+				supportedPaymentMethods,
+				setForceValidate,
+				validateBookingRequest,
+				initiateBookingRequest,
 			});
-
-			setForceValidate(true);
-			const { isValid } = validateBookingRequest();
-
-			trackEvent({
-				eventName: 'Confirm & Pay Clicked',
-				'Payment Attempt': 'Retry',
-				'Tour Group ID': id,
-				'Flow Type': flowType,
-				'Details Valid': isValid,
-				'Payment Method': paymentMethod,
-				[ANALYTICS_PROPERTIES.POSITION]: 'Checkout Form',
-				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
-					paymentMethodInfo?.paymentGatewayType,
-				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
-					paymentMethodInfo?.paymentGateway,
-			});
-
-			if (!isValid) {
-				return setTimeout(
-					() => scrollToFirstInputError({ isMobile: true }),
-					100,
-				);
-			}
-
-			return initiateBookingRequest();
-		};
 
 		return (
 			<>
@@ -258,7 +274,7 @@ export const PaymentCTA = memo(
 						onClick={() => cancelBooking('Cancel Booking')}
 					/>
 				</div>
-				<CancelBookingSwipeheet
+				<CancelBookingLayer
 					isOpen={isOpen}
 					onClose={() => {
 						trackEvent({

@@ -182,13 +182,11 @@ export const handleBookingError =
 				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
 
 			// track event
-			if (
-				!PlatformUtils.isDesktop() &&
-				isRedirectFlowType &&
-				isPartOfPaymentRetryExperiment(id)
-			) {
+			if (isRedirectFlowType && isPartOfPaymentRetryExperiment(id)) {
 				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+					PlatformUtils.isDesktop()
+						? EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB
+						: EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
 					getSandboxID(state),
 					false,
 					{

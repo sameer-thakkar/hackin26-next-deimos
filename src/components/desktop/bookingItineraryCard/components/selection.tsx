@@ -344,6 +344,7 @@ export const Selection = ({
 	showDefaultVariantWhenNoSelection = false,
 	isEditButtonHyperLink = true,
 	onEditButtonClick,
+	isOnRetryPage = false,
 }: {
 	seatNumbers?: string[];
 	isMobileStrip?: boolean;
@@ -352,6 +353,7 @@ export const Selection = ({
 	showDefaultVariantWhenNoSelection?: boolean;
 	isEditButtonHyperLink?: boolean;
 	onEditButtonClick?: (index: number) => void;
+	isOnRetryPage?: boolean;
 }) => {
 	const {
 		booking,
@@ -474,7 +476,9 @@ export const Selection = ({
 					getTicketValidityForOpenDated={
 						getTicketValidityForOpenDated
 					}
-					shouldShowEditLink={!checkIfGrandPrixProduct(product?.id)}
+					shouldShowEditLink={
+						!checkIfGrandPrixProduct(product?.id) && !isOnRetryPage
+					}
 					onClick={() => {
 						if (!isEditButtonHyperLink) {
 							onEditButtonClick?.(0);
@@ -512,7 +516,9 @@ export const Selection = ({
 					isMobileStrip={isMobileStrip}
 					description={getTourLanguageList()}
 					editUrl={lastStageUrl}
-					shouldShowEditLink={!booking.instantCheckout}
+					shouldShowEditLink={
+						!booking.instantCheckout && !isOnRetryPage
+					}
 					shouldTruncateDescription={shouldTruncateDescription}
 					qaMarker='itinerary-card-language'
 					onClick={() =>
@@ -562,7 +568,9 @@ export const Selection = ({
 					isMobile={isMobile}
 					description={ticketDescriptionWithDefault}
 					editUrl={lastStageUrl}
-					shouldShowEditLink={!booking.instantCheckout}
+					shouldShowEditLink={
+						!booking.instantCheckout && !isOnRetryPage
+					}
 					shouldTruncateDescription={shouldTruncateDescription}
 					qaMarker={
 						QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.VARIANT_NAME

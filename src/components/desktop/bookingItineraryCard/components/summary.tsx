@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Button } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import TermsSection from 'Containers/common/termsSection';
@@ -168,6 +169,8 @@ export const Summary = ({
 	id,
 	variant,
 	isReserveNowPayLaterSelected,
+	isRetryFlow,
+	onCancelBooking,
 }: {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -193,6 +196,8 @@ export const Summary = ({
 	id: string;
 	variant?: SummaryVariant;
 	isReserveNowPayLaterSelected?: boolean;
+	isRetryFlow?: boolean;
+	onCancelBooking?: () => void;
 }) => {
 	const { lang, isDeactivated, hasValidSelections, pricing, booking } =
 		useSummaryCheckoutContext({
@@ -457,26 +462,41 @@ export const Summary = ({
 						/>
 					</Conditional>
 				</div>
-				<CheckoutBookButton
-					lang={lang}
-					onBookNowClick={onBookNowClick}
-					bookButtonText={
-						isReserveNowPayLaterSelected
-							? strings.formatString(
-									strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_AT,
-									rnplPricePayableToday,
-							  )
-							: bookButtonText
-					}
-					showLock={!isOnSelectPage}
-					paymentMethod={paymentMethod}
-					deactivated={isDeactivated() || !hasValidSelections()}
-					clickToActionLoadingState={clickToActionLoadingState}
-					validateBookingRequest={validateBookingRequest}
-					getBookingRequest={getBookingRequest}
-					paypalOnClick={paypalOnClick}
-					onPaymentCapture={onPaymentCapture}
-				/>
+				<div>
+					<CheckoutBookButton
+						lang={lang}
+						onBookNowClick={onBookNowClick}
+						bookButtonText={
+							isReserveNowPayLaterSelected
+								? strings.formatString(
+										strings.RESERVE_NOW_PAY_LATER
+											.BOOK_NOW_AT,
+										rnplPricePayableToday,
+								  )
+								: bookButtonText
+						}
+						showLock={!isOnSelectPage && !isRetryFlow}
+						paymentMethod={paymentMethod}
+						deactivated={isDeactivated() || !hasValidSelections()}
+						clickToActionLoadingState={clickToActionLoadingState}
+						validateBookingRequest={validateBookingRequest}
+						getBookingRequest={getBookingRequest}
+						paypalOnClick={paypalOnClick}
+						onPaymentCapture={onPaymentCapture}
+					/>
+					<Conditional if={isRetryFlow}>
+						<Button
+							as='button'
+							size='medium'
+							primaryText={
+								strings.RETRY_PAYMENT.CANCEL_BOOKING_CTA
+							}
+							btnType='transparent'
+							state='default'
+							onClick={onCancelBooking}
+						/>
+					</Conditional>
+				</div>
 			</ColumnLayoutWithGap>
 		</Layout>
 	);

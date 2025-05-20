@@ -2,16 +2,20 @@ import { css } from '@headout/pixie/css';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
 
-const timerContainer = css({
-	boxShadow: '0px -1px 8px 0px rgba(151, 151, 151, 0.08)',
-	backgroundColor: 'rgba(255, 255, 255, 0.15)',
-	borderRadius: '4px',
-	width: '27px',
-	height: '24px',
-	overflow: 'hidden',
-	position: 'relative',
-	zIndex: 1,
-});
+const timerContainer = (isDesktop: boolean) =>
+	css({
+		boxShadow: isDesktop
+			? 'none'
+			: '0px -1px 8px 0px rgba(151, 151, 151, 0.08)',
+		backgroundColor: isDesktop ? '#9F6B00' : 'rgba(255, 255, 255, 0.15)',
+		border: isDesktop ? '1px solid #CC9600' : '',
+		borderRadius: '4px',
+		width: '27px',
+		height: '24px',
+		overflow: 'hidden',
+		position: 'relative',
+		zIndex: 1,
+	});
 
 const timerText = css({
 	color: 'semantic.cta.white',
@@ -40,12 +44,18 @@ const moveInFrame = css({
 	animation: 'timerFadeInUp 1s forwards',
 });
 
-export const TimerNumber = ({ time }: { time: string | number }) => {
+export const TimerNumber = ({
+	time,
+	isDesktop,
+}: {
+	time: string | number;
+	isDesktop?: boolean;
+}) => {
 	const prevTime: string | number = usePreviousProps(time);
 	const animate = prevTime !== null && prevTime !== time;
 
 	return (
-		<div className={timerContainer}>
+		<div className={timerContainer(!!isDesktop)}>
 			{animate && (
 				<span key={prevTime} className={`${timerText} ${moveOutFrame}`}>
 					{prevTime}

@@ -1,6 +1,5 @@
 import type { ReactElement } from 'react';
 import React, { useEffect, useRef, useState } from 'react';
-import { useRouter } from 'next/router';
 import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -29,7 +28,10 @@ import { RadioButton } from 'Components/common/radioButton';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
-import { getPaymentMethodDisplayName } from 'Utils/paymentUtils';
+import {
+	getPaymentMethodDisplayName,
+	getPaymentSectionHeading,
+} from 'Utils/paymentUtils';
 
 import {
 	PAYMENT_METHOD,
@@ -145,6 +147,7 @@ const MobileMultiPaymentMethodSelection = ({
 	isReserveNowPayLaterSelected,
 	labelToShowForOtherPaymentMethod,
 	showLabelForOtherPaymentMethod,
+	isRetryFlow,
 }: {
 	availablePaymentMethods?: TAvailablePaymentMethod[];
 	supportedPaymentMethods?: Array<any>;
@@ -162,9 +165,8 @@ const MobileMultiPaymentMethodSelection = ({
 	isReserveNowPayLaterSelected?: boolean;
 	showLabelForOtherPaymentMethod: boolean;
 	labelToShowForOtherPaymentMethod: string;
+	isRetryFlow?: boolean;
 }) => {
-	const { asPath } = useRouter();
-	const isRetryPaymentPage = asPath?.includes('/retry-payment/');
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const containerRef = useRef<HTMLDivElement | null>(null);
 	const [cardKey, setCardKey] = useState<number>(Date.now());
@@ -208,11 +210,11 @@ const MobileMultiPaymentMethodSelection = ({
 		>
 			<Heading>
 				<h3 data-qa-marker='card-deatils-header'>
-					{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected
-						? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
-						: isRetryPaymentPage
-						? strings.RETRY_PAYMENT.RETRY_PAYEMENT_WITH
-						: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
+					{getPaymentSectionHeading({
+						hasOnlySinglePaymentMethod,
+						isReserveNowPayLaterSelected,
+						isRetryFlow,
+					})}
 				</h3>
 				<Conditional if={isReserveNowPayLaterSelected}>
 					<div className='total-payment-available'>

@@ -340,7 +340,6 @@ const HopOnHopOffSelectScreen = ({
 						isOnSelectPage
 						bookingStatus={''}
 						minNumberofPax={0}
-						showPriceChangeStrip={false}
 						scrollToTour={scrollToTour}
 						unchosenTourDateIndexes={unchosenTourDateIndexes}
 						clickToActionLoadingState={false}

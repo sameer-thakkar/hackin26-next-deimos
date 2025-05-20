@@ -122,5 +122,7 @@ export const useTimer = () => {
 				)}
 			</>
 		),
+		minutes,
+		seconds,
 	};
 };

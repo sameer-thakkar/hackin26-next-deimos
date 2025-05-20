@@ -7,6 +7,7 @@ import styled from 'styled-components';
 import Logo from 'Containers/common/logo';
 
 import Conditional from 'Components/common/conditional';
+import { getTourGroupIdFromState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
 import HelpButton from 'Components/desktop/HelpButton';
 
@@ -165,7 +166,8 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 
 const mapStateToProps = (state: any, ownProps: any) => {
 	const { query, pathname, asPath } = ownProps.router;
-	const { id, lang = 'en' } = query;
+	const { id: idFromQuery, lang = 'en' } = query;
+	const id = idFromQuery ?? getTourGroupIdFromState(state);
 
 	return {
 		location: getLocationObjectFromRouter(query, pathname, asPath),

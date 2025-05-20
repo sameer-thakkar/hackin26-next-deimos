@@ -2,9 +2,12 @@ import type { Dispatch } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 import cardValidator from 'card-validator';
+import Cookies from 'js-cookie';
 import { setCookie } from 'nookies';
+import type { ParsedUrlQuery } from 'querystring';
 
 import embedScript from 'Components/common/embedScript';
+import { notify } from 'Components/common/notify';
 
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
@@ -24,6 +27,7 @@ import type { TPaymentMethod } from 'Constants/constants';
 import {
 	ADYEN,
 	APPLE_PAY,
+	COOKIE,
 	customEvents,
 	ERROR_LOG_TAGS,
 	GOOGLE_PAY,
@@ -45,6 +49,7 @@ import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
 import { error } from './logUtils';
 import type { mappedStateTypes, TSupportedPaymentMethods } from './mappedProps';
+import { scrollToFirstInputError } from './scrollUtils';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,
@@ -622,14 +627,97 @@ export const shouldAllowPaymentRetry = (
 	const isMobile = !PlatformUtils.isDesktop();
 	const hsid = getSandboxID(state);
 	const isPartOfTheExperiment = isPartOfPaymentRetryExperiment(id);
+	const variant = isMobile
+		? getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+				hsid,
+				true,
+		  )
+		: getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB,
+				hsid,
+				true,
+		  );
 
-	return (
-		isMobile &&
-		isPartOfTheExperiment &&
-		getABTestingVariantBySandboxId(
-			EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
-			hsid,
-			true,
-		) === VARIANTS.TREATMENT
-	);
+	return isPartOfTheExperiment && variant === VARIANTS.TREATMENT;
+};
+
+export const onRetryCTAClicked = ({
+	id,
+	flowType,
+	paymentMethod,
+	query,
+	supportedPaymentMethods,
+	setForceValidate,
+	validateBookingRequest,
+	initiateBookingRequest,
+}: {
+	id: string;
+	flowType: string;
+	paymentMethod?: TPaymentMethod | null;
+	query: ParsedUrlQuery;
+	supportedPaymentMethods: any;
+	setForceValidate: (arg: boolean) => void;
+	validateBookingRequest: () => { isValid: boolean; error: any };
+	initiateBookingRequest: () => Promise<unknown> | undefined;
+}) => {
+	if (paymentMethod === undefined) {
+		return notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+	}
+
+	const secureIdFromCookies = Cookies.get(COOKIE.RETRY_PAYMENT);
+	if (secureIdFromCookies !== query?.secureId) {
+		return window?.location?.reload();
+	}
+
+	const paymentMethodInfo = getPaymentMethodInfo({
+		supportedPaymentMethods,
+		paymentMethod,
+	});
+
+	setForceValidate(true);
+	const { isValid } = validateBookingRequest();
+
+	trackEvent({
+		eventName: 'Confirm & Pay Clicked',
+		'Payment Attempt': 'Retry',
+		'Tour Group ID': id,
+		'Flow Type': flowType,
+		'Details Valid': isValid,
+		'Payment Method': paymentMethod,
+		[ANALYTICS_PROPERTIES.POSITION]: 'Retry',
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+			paymentMethodInfo?.paymentGatewayType,
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
+			paymentMethodInfo?.paymentGateway,
+	});
+
+	if (!isValid) {
+		return setTimeout(
+			() => scrollToFirstInputError({ isMobile: true }),
+			100,
+		);
+	}
+
+	return initiateBookingRequest();
+};
+
+export const getPaymentSectionHeading = ({
+	hasOnlySinglePaymentMethod,
+	isReserveNowPayLaterSelected,
+	isRetryFlow,
+}: {
+	hasOnlySinglePaymentMethod?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
+	isRetryFlow?: boolean;
+}): string => {
+	switch (true) {
+		case hasOnlySinglePaymentMethod:
+		case isReserveNowPayLaterSelected:
+			return strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE;
+		case isRetryFlow:
+			return strings.RETRY_PAYMENT.RETRY_PAYEMENT_WITH;
+		default:
+			return strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION;
+	}
 };

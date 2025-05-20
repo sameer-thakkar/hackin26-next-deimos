@@ -73,7 +73,7 @@ const mappedProps = ({
 	};
 };
 
-const getTourGroupIdFromState = (state: RootStateOrAny) =>
+export const getTourGroupIdFromState = (state: RootStateOrAny) =>
 	Object.keys(state.bookings)?.[0];
 
 export const useBookingState = ({ id }: { id?: string } = {}) => {

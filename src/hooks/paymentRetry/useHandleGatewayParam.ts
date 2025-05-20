@@ -8,6 +8,7 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { confirmPayment } from 'Utils/paymentUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getSandboxID } from 'Utils/stateUtils';
 import { isQueryValid, removeMultiplePageQueries } from 'Utils/urlUtils';
 
@@ -26,6 +27,7 @@ import { strings } from 'Constants/strings';
 
 // This handles failures for Checkout cards and iDeal
 export const useHandleGatewayParams = (secureId: string) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const errorMessageFromCookies = Cookies.get(
 		COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
 	);
@@ -70,10 +72,15 @@ export const useHandleGatewayParams = (secureId: string) => {
 					localizedErrorMessage as string,
 				);
 				setErrorMessage(localizedErrorMessage as string);
+			} else {
+				Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
+				setErrorMessage(strings.RETRY_PAYMENT.PAYMENT_FAILED_DESC);
 			}
 
 			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+				isDesktop
+					? EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB
+					: EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
 				hsid,
 			);
 

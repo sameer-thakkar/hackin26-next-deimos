@@ -795,11 +795,18 @@ class BookingFlowData extends Component<
 		const { lang, shouldInvokePaymentRetry, id } = this.props;
 		const isMobile = !PlatformUtils.isDesktop();
 		// track experiment
-		if (isMobile && isPartOfPaymentRetryExperiment(id)) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
-				this.props?.hsid,
-			);
+		if (isPartOfPaymentRetryExperiment(id)) {
+			if (isMobile) {
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
+					this.props?.hsid,
+				);
+			} else {
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB,
+					this.props?.hsid,
+				);
+			}
 		}
 
 		if (shouldInvokePaymentRetry) {

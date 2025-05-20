@@ -310,6 +310,7 @@ export const useInvokeBookingRequest = ({
 	//this is done to pass paypal SDK with updated state
 	useEffect(() => {
 		bookingRequestRef.current = getBookingRequest();
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [
 		booking,
 		paymentMethod,

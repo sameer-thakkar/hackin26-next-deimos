@@ -31,10 +31,12 @@ export const PaymentMethods = memo(
 		paymentMethod,
 		setPaymentMethod,
 		forceValidate,
+		isDesktop,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setPaymentMethod: (paymentMethod: TPaymentMethod) => void;
 		forceValidate: boolean;
+		isDesktop?: boolean;
 	}) => {
 		const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 		const customPaymentFieldValues = useSelector(
@@ -121,7 +123,12 @@ export const PaymentMethods = memo(
 		};
 
 		return (
-			<div className={css({ marginBottom: '125px' })}>
+			<div
+				className={css({
+					marginBottom: isDesktop ? 'space.16' : '125px',
+					marginTop: isDesktop ? 'space.32' : '',
+				})}
+			>
 				<MultiPaymentMethodSelection
 					selectedPaymentMethod={paymentMethod}
 					onChange={({
@@ -138,15 +145,19 @@ export const PaymentMethods = memo(
 					supportedPaymentMethods={supportedPaymentMethods}
 					setFieldValue={onSettingCustomPaymentFieldValue}
 					customFieldValues={customPaymentFieldValues}
-					trackPaymentDetailsAdded={() => {}}
+					trackPaymentDetailsAdded={debouncedTrackPaymentDetailsAdded}
 					renderCardDetails={() => (
-						<PaymentCardSection forceValidate={forceValidate} />
+						<PaymentCardSection
+							forceValidate={forceValidate}
+							isMobile={!isDesktop}
+						/>
 					)}
 					renderAffirmPromotionalMessage={() => <></>}
 					checkoutAmount={billablePrice}
-					isMobile
+					isMobile={!isDesktop}
 					//TODO: Disable Saved cards in retry-payment for experiment
 					savedCards={[]}
+					isRetryFlow
 				/>
 			</div>
 		);

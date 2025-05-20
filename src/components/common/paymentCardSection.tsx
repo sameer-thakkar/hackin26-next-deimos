@@ -29,8 +29,10 @@ import CheckoutPaymentFields from './paymentFields/checkoutPaymentFields';
 
 export const PaymentCardSection = ({
 	forceValidate,
+	isMobile,
 }: {
 	forceValidate?: boolean;
+	isMobile?: boolean;
 }) => {
 	const dispatch = useDispatch();
 	const { lang } = useBookingState();
@@ -95,9 +97,10 @@ export const PaymentCardSection = ({
 				onCardLast4Change={onCardLast4Change}
 				forceValidate={!!forceValidate}
 				clientKey={publicKey}
+				//the below props are used for native 3ds
 				getBookingRequest={() => ({} as any)}
 				onPaymentCapture={() => null}
-				isMobile
+				isMobile={isMobile}
 			/>
 		);
 	}
@@ -116,7 +119,7 @@ export const PaymentCardSection = ({
 				forceValidate={!!forceValidate}
 				publicKey={publicKey}
 				paymentGateway={paymentMethodInfo?.paymentGateway}
-				isMobile
+				isMobile={isMobile}
 				disableSaveCardsCheckbox
 			/>
 		);

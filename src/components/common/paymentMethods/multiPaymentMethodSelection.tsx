@@ -43,6 +43,7 @@ import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
 	getPaymentMethodInfo,
+	getPaymentSectionHeading,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getUser } from 'Utils/stateUtils';
@@ -89,7 +90,7 @@ const StyledPaymentMethodCard = styled.div<{
 	flex-direction: column;
 	gap: 1.5rem;
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
-	
+
 	${({ $hasOnlySinglePaymentMethod, $isReserveNowPayLaterSelected }) =>
 		($hasOnlySinglePaymentMethod || $isReserveNowPayLaterSelected) &&
 		'padding:0; '};
@@ -161,17 +162,18 @@ const StyledPaymentMethodCard = styled.div<{
 			${({ $hasOnlySinglePaymentMethod }) =>
 				$hasOnlySinglePaymentMethod ? '' : 'margin-left: 2.5rem;'};
 			.custom-field-wrapper {
-			.custom-field-wrapper {
-				width: 100%;
-			}
-			.card-fields {
-				margin-top: -0.5rem;
+				.custom-field-wrapper {
+					width: 100%;
+				}
+				.card-fields {
+					margin-top: -0.5rem;
+				}
 			}
 		}
 	}
 `;
 
-const StyledPaymentMethodsWrapper = styled.div`
+const StyledPaymentMethodsWrapper = styled.div<{ $isRetryFlow?: boolean }>`
 	margin-top: 6.25rem;
 	display: flex;
 	flex-direction: column;
@@ -180,6 +182,8 @@ const StyledPaymentMethodsWrapper = styled.div`
 	@media (max-width: 768px) {
 		margin-top: 2rem;
 	}
+
+	${({ $isRetryFlow }) => $isRetryFlow && `margin-top: 0;`}
 `;
 
 const otherPaymentMethodStyles = {
@@ -237,6 +241,7 @@ type Props = {
 	selectedSavedCardId?: string;
 	userInputCvv?: string;
 	isReserveNowPayLaterSelected?: boolean;
+	isRetryFlow?: boolean;
 };
 
 const PAYMENT_METHOD_ICONS = {
@@ -293,6 +298,7 @@ const MultiPaymentMethodSelection = ({
 	savedCards,
 	selectedSavedCardId,
 	userInputCvv,
+	isRetryFlow,
 }: Props) => {
 	const [cardKey, setCardKey] = useState<number>(Date.now());
 	const user = useSelector((state: any) => getUser(state));
@@ -662,21 +668,27 @@ const MultiPaymentMethodSelection = ({
 				labelToShowForOtherPaymentMethod={
 					labelToShowForOtherPaymentMethod
 				}
+				isRetryFlow={isRetryFlow}
 			/>
 		);
 	}
 
 	return (
-		<StyledPaymentMethodsWrapper id={PAYMENT_METHODS_CONTAINER_ID}>
+		<StyledPaymentMethodsWrapper
+			id={PAYMENT_METHODS_CONTAINER_ID}
+			$isRetryFlow={isRetryFlow}
+		>
 			<Text
 				as='h2'
 				color={colors.GREY_DS.G2}
 				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
 				className='block'
 			>
-				{hasOnlySinglePaymentMethod || isReserveNowPayLaterSelected
-					? strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE
-					: strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION}
+				{getPaymentSectionHeading({
+					hasOnlySinglePaymentMethod,
+					isReserveNowPayLaterSelected,
+					isRetryFlow,
+				})}
 			</Text>
 
 			<div

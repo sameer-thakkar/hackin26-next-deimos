@@ -4,7 +4,9 @@ import cookie from 'nookies';
 
 import { renderError } from 'Server/errors';
 
+import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { RetryPayment as DesktopRetryPayment } from 'Components/desktop/retryPayment';
 import { RetryPayment } from 'Components/mobile/retryPayment';
 
 import { useHandleGatewayParams } from 'Hooks/paymentRetry/useHandleGatewayParam';
@@ -51,16 +53,21 @@ const PaymentRetry = (props: TPaymentRetryProps) => {
 		});
 	}, []);
 
-	if (isDesktop) {
-		return null;
-	}
-
 	return (
 		<>
 			<Head>
 				<title>{title}</title>
 			</Head>
-			<RetryPayment bookingId={bookingId} errorMessage={errorMessage} />
+			<RenderOneOf positionalConditions={[isDesktop]}>
+				<DesktopRetryPayment
+					bookingId={bookingId}
+					errorMessage={errorMessage}
+				/>
+				<RetryPayment
+					bookingId={bookingId}
+					errorMessage={errorMessage}
+				/>
+			</RenderOneOf>
 		</>
 	);
 };
