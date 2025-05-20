@@ -50,7 +50,6 @@ import { changePage } from 'Actions/page';
 
 import {
 	DEVICE_TYPE,
-	EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY,
 	FILTER_VIEW_PAGE_TYPE,
 	GLOBAL_CITY_CODE,
 	LFC_SLICE_TYPES,
@@ -177,13 +176,6 @@ SubCategoryPage.getInitialProps = async ({
 			productListLimit = deviceType === DEVICE_TYPE.DESKTOP ? 8 : 4;
 		}
 
-		const hasExtendedReviewsCount =
-			EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY[
-				Number(
-					cityId,
-				) as keyof typeof EXTENDED_REVIEWS_ELIGIBLE_SUBCATEGORY_IDS_BY_CITY
-			]?.[Number(id)] || false;
-
 		pagePromisesList.push(
 			store.dispatch(changeCity({ cityCode })),
 			store.dispatch(
@@ -198,7 +190,7 @@ SubCategoryPage.getInitialProps = async ({
 				fetchReviewsByCityAndSubCategory({
 					city: cityCode,
 					subCategoryId: id,
-					limit: hasExtendedReviewsCount ? 40 : 8,
+					limit: 8,
 				}),
 			),
 		);

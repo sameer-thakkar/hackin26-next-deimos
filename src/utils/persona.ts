@@ -39,7 +39,6 @@ import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
 	DEVICE_TYPE,
-	EXTENDED_REVIEWS_ELIGIBLE_CITIES,
 	FILTER_VIEW_PAGE_TYPE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
@@ -192,11 +191,7 @@ export const getInitialProps = async ({
 			fetchReviewsByPersona({
 				city: currentCityCode,
 				personaAffinityId: Number(personaId),
-				limit: EXTENDED_REVIEWS_ELIGIBLE_CITIES.includes(
-					currentCityCode,
-				)
-					? 40
-					: 8,
+				limit: 8,
 			}),
 		),
 	]);

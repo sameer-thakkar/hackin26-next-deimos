@@ -52,7 +52,6 @@ import {
 	BANNERS_PLATFORM,
 	CITY_PAGE_APIS_INITIAL_OFFSET,
 	DEVICE_TYPE,
-	EXTENDED_REVIEWS_ELIGIBLE_CITIES,
 	LFC_SLICE_TYPES,
 	NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP,
 	PAGE_TYPE,
@@ -209,11 +208,7 @@ CityPage.getInitialProps = async ({
 		store.dispatch(
 			fetchReviewsByCity({
 				city: currentCityCode,
-				limit: EXTENDED_REVIEWS_ELIGIBLE_CITIES.includes(
-					currentCityCode,
-				)
-					? 40
-					: 8,
+				limit: 8,
 			}),
 		),
 		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
