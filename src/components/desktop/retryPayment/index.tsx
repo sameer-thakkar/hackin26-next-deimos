@@ -228,7 +228,7 @@ export const RetryPayment = ({
 							onPaymentCapture={onStageChange}
 							isRetryFlow
 							onCancelBooking={() =>
-								cancelBooking('Itinerary Card')
+								cancelBooking('Cancel Booking')
 							}
 						/>
 					</div>
