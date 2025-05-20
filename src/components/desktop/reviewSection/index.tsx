@@ -4,8 +4,11 @@ import { connect } from 'react-redux';
 import { Text } from '@headout/eevee';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { Modal } from '@headout/espeon/components/common/Modal';
-import type { EReviewRatingFilter } from '@headout/espeon/types';
-import { EReviewSortType } from '@headout/espeon/types';
+import type {
+	EReviewRatingFilter,
+	EReviewSortType,
+} from '@headout/espeon/types';
+import { EReviewSortType as EReviewSortTypeEnum } from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -48,7 +51,7 @@ const ReviewSection = ({
 	const [pageReviewFilter, setPageReviewFilter] =
 		useState<EReviewRatingFilter | null>(null);
 	const [pageReviewSort, setPageReviewSort] =
-		useState<EReviewSortType | null>(EReviewSortType.MostRelevant);
+		useState<EReviewSortType | null>(EReviewSortTypeEnum.MostRelevant);
 	const [pageMediaFilter, setPageMediaFilter] = useState<boolean>(false);
 
 	const { reviewsDetails } = product;

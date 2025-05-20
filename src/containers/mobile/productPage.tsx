@@ -645,7 +645,7 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	componentDidMount() {
-		const { location, product } = this.props;
+		const { location, product, router } = this.props;
 		if (getVariantFromUrl(location) === 'UNSELECTED') {
 			if (checkIfMultiVariantComboProduct(product)) {
 				this.scrollToVariantSection();
@@ -655,8 +655,11 @@ class ProductPageElements extends ProductPageBase {
 
 		const userReviews = getReviewsWithImageUrls(this.props.reviews);
 
-		this.setState({
-			userReviews,
+		this.setState({ userReviews }, () => {
+			if (router.asPath.includes(REVIEW_SECTION_HASH)) {
+				// render reviews drawer if reviews hash is present in the url
+				this.renderOverlay('reviews');
+			}
 		});
 
 		this.setMachineTranslateCalloutBannerVisibility();

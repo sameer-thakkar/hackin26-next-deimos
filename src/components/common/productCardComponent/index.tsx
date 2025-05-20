@@ -250,7 +250,7 @@ const ProductCardComponent = ({
 		e.stopPropagation();
 		e.preventDefault();
 
-		const { productURL, clickEvent } = productCard;
+		const { productURL, clickEvent, id: tourId } = productCard;
 
 		clickEvent?.();
 		sendAnalyticsEvent();
@@ -267,6 +267,12 @@ const ProductCardComponent = ({
 						: null,
 			});
 		customHandleClick?.();
+
+		if (!isDesktop && tourId) {
+			router.push(`/tour/${tourId}`);
+			return;
+		}
+
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
 	};
 
