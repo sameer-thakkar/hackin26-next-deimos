@@ -10,6 +10,7 @@ import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import { strings } from 'Constants/strings';
 
+import { getBillableCurrencyMessageAndDescription } from '../bookingItineraryCard/components/billableCurrencyUtil';
 import { billableCurrencyStyles } from '../bookingItineraryCard/components/summary';
 import { useBreakupContext } from '../bookingItineraryCard/hooks/useBreakupContext';
 
@@ -22,11 +23,19 @@ const layout = css({
 });
 
 export const TotalPayable = () => {
-	const { priceAsString, billableCurrency, currency, billablePriceAsString } =
-		useBreakupContext();
+	const {
+		priceAsString,
+		billableCurrency,
+		currency,
+		billablePriceAsString,
+		userBillableCurrencyCode,
+		userBillablePriceAsString,
+		userBillableCurrency,
+	} = useBreakupContext();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
+	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
 
 	const getMessageWithTooltip = useCallback(
 		(message: string | null, desc: string) => (
@@ -46,23 +55,27 @@ export const TotalPayable = () => {
 		[],
 	);
 
+	const { toolTipMessage, toolTipDescription } =
+		getBillableCurrencyMessageAndDescription({
+			showUserBillableCurrency,
+			userBillableCurrency,
+			userBillableCurrencyCode,
+			userBillablePriceAsString,
+			billableCurrency,
+			billableCurrencyCode,
+			billableCurrencyName,
+			billablePriceAsString,
+		});
+
 	return (
 		<div className={layout}>
 			<Text textStyle='Semantics/Heading/Regular' color='#545454'>
 				{`${strings.CP_TOTAL_PAYABLE}: ${priceAsString}`}
 			</Text>
-			{billableCurrencyCode !== currencyCode &&
-				getMessageWithTooltip(
-					strings.formatString(
-						strings.CP_BILLABLE.CURRENCY,
-						billableCurrencyCode,
-					),
-					strings.formatString(
-						strings.CP_BILLABLE.DESCRIPTION,
-						<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-						<b>{billablePriceAsString}</b>,
-					),
-				)}
+
+			{(billableCurrencyCode !== currencyCode ||
+				showUserBillableCurrency) &&
+				getMessageWithTooltip(toolTipMessage, toolTipDescription)}
 		</div>
 	);
 };

@@ -45,6 +45,7 @@ import { useSummaryCheckoutContext } from '../hooks/useSummaryCheckoutContext';
 import { useTermsAndConditionContext } from '../hooks/useTermsAndConditionContext';
 import type { SummaryVariant } from '../types';
 
+import { getBillableCurrencyMessageAndDescription } from './billableCurrencyUtil';
 import { OnlyPriceSummary } from './OnlyPriceSummary';
 
 const Layout = styled.div<{ $showBorder?: boolean }>`
@@ -332,29 +333,18 @@ export const Summary = ({
 		);
 	}
 
-	let toolTipMessage = null,
-		toolTipDescription = null;
-	if (showUserBillableCurrency && userBillableCurrency) {
-		toolTipMessage = strings.formatString(
-			strings.CP_BILLABLE.CURRENCY,
+	const { toolTipMessage, toolTipDescription } =
+		getBillableCurrencyMessageAndDescription({
+			showUserBillableCurrency,
+			userBillableCurrency,
 			userBillableCurrencyCode,
-		);
-		toolTipDescription = strings.formatString(
-			strings.CP_BILLABLE.DESCRIPTION,
-			<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
-			<b>{userBillablePriceAsString}</b>,
-		);
-	} else if (billableCurrency) {
-		toolTipMessage = strings.formatString(
-			strings.CP_BILLABLE.CURRENCY,
+			userBillablePriceAsString,
+			billableCurrency,
 			billableCurrencyCode,
-		);
-		toolTipDescription = strings.formatString(
-			strings.CP_BILLABLE.DESCRIPTION,
-			<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-			<b>{billablePriceAsString}</b>,
-		);
-	}
+			billableCurrencyName,
+			billablePriceAsString,
+		});
+
 	return (
 		<Layout $showBorder={!hasFeeDiscountSection}>
 			<Conditional if={!hidePricingBlock}>
