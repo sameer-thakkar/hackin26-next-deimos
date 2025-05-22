@@ -32,8 +32,6 @@ import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import {
 	getSelectedInventory,
-	isBroadwayMB,
-	isLttShow,
 } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getDurationInHours } from 'Utils/dateUtils';
@@ -43,7 +41,6 @@ import {
 	getBreakup,
 	getCheckoutMetadataById,
 	getCurrenciesMap,
-	getHost,
 	getPricing,
 	getProduct,
 } from 'Utils/stateUtils';
@@ -129,16 +126,10 @@ export const FlexibleCancellationToggle = ({
 		return selectedTourCancellationPolicy?.cancellable;
 	});
 
-	const { host } = useSelector(state => {
-		return {
-			host: getHost(state),
-		};
-	});
-
 	const experimentVariantFromHSID = useABTesting({
 		shouldResolveVariant: !hasFreeCancellation,
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-		noTrack: !(isLttShow(host) || isBroadwayMB(host)),
+		noTrack: true,
 	});
 
 	const experimentVariant =

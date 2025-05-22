@@ -500,6 +500,7 @@ class ProductPageElements extends ProductPageBase {
 				getABTestingVariantBySandboxId(
 					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
 					this.props.hsid,
+					true,
 				);
 		}
 	}
