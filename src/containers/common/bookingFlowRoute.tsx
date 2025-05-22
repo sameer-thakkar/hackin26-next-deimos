@@ -9,7 +9,6 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 import PageLoader from 'Components/common/pageLoader';
 
-import useABTesting from 'Hooks/useABTesting';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
@@ -369,11 +368,7 @@ const BookingFlowRouteScreen = ({
 
 	useSetUserCustomField({ id });
 
-	const showSeamlessSwipesheets =
-		useABTesting({
-			EXPERIMENT_TYPE: EXPERIMENT_NAMES.SEAMLESS_SWIPE_SHEETS,
-			shouldResolveVariant: !isDesktop,
-		}) === VARIANTS.TREATMENT;
+	const showSeamlessSwipesheets = true;
 
 	const checkRoute =
 		!showSelectPageMwebExperiment &&
