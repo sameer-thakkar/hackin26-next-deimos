@@ -18,7 +18,7 @@ jobs:
             APP_ENV: ${{ matrix.env }}
             AWS_EB_S3_BUCKET: ${{ secrets.AWS_EB_S3_BUCKET }}
         outputs:
-          dockerImageTag: ${{ steps.docker_meta.outputs.version }}
+            dockerImageTag: ${{ steps.docker_meta.outputs.version }}
         steps:
             - name: Checkout branch
               uses: actions/checkout@v4
@@ -147,15 +147,6 @@ jobs:
                       type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
                       type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
 
-            - name: Upload Source Maps To Coralogix
-              run: |
-                  pnpm run coralogix-rum upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
-                     -a "headout-next-deimos" \
-                     -e "EU1" \
-                     -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
-                     -f "./.next/static/chunks"
-              if: matrix.env == 'production'
-
             - name: Prepare Node Modules required during Runtime
               run: |
                   mv ./node_modules ./node_modules_all
@@ -178,6 +169,15 @@ jobs:
                   cache-from: type=gha,scope=${{ github.workflow }}
                   cache-to: type=gha,mode=max,scope=${{ github.workflow }}
                   labels: ${{ steps.docker_meta.outputs.labels }}
+
+            - name: Upload Source Maps To Coralogix
+              run: |
+                  pnpm run coralogix-rum upload-source-maps -k ${{ secrets.CORALOGIX_API_KEY }} \
+                     -a "headout-next-deimos" \
+                     -e "EU1" \
+                     -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
+                     -f "./.next/static/chunks"
+              if: matrix.env == 'production'
 
             - name: Delete existing cache for Production
               if: matrix.env == 'production' && steps.next-cache-prod.outputs.cache-hit == 'true'
@@ -208,22 +208,21 @@ jobs:
                   path: |
                       ./.next/cache
                   key: ${{ runner.os }}-nextjs-${{ matrix.env }}-${{ hashFiles('pnpm-lock.yaml') }}-${{ steps.extract_branch.outputs.branch }}
-    
+
     qa-automation:
-      needs: build
-      runs-on: ubuntu-latest
-      steps:
-        - name: Print Docker Image Tag
-          run: |
-            echo "Docker Image Tag: ${{ needs.build.outputs.dockerImageTag }}"
-        - name: Run Sanity
-          run: |
-            curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.QaAutomationService/RunTestSuite" \
-            --header 'Content-Type: application/json' \
-            --header 'Accept: application/json' \
-            --data '{
-              "commit_id": "${{ github.sha }}",
-              "tag": "${{ needs.build.outputs.dockerImageTag }}",
-              "test_suite": "SANITY"
-            }'
-             
+        needs: build
+        runs-on: ubuntu-latest
+        steps:
+            - name: Print Docker Image Tag
+              run: |
+                  echo "Docker Image Tag: ${{ needs.build.outputs.dockerImageTag }}"
+            - name: Run Sanity
+              run: |
+                  curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.QaAutomationService/RunTestSuite" \
+                  --header 'Content-Type: application/json' \
+                  --header 'Accept: application/json' \
+                  --data '{
+                    "commit_id": "${{ github.sha }}",
+                    "tag": "${{ needs.build.outputs.dockerImageTag }}",
+                    "test_suite": "SANITY"
+                  }'
