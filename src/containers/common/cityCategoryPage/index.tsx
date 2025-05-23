@@ -52,7 +52,10 @@ import {
 } from 'Constants/constants';
 
 const CitySubCategorySections = dynamic(
-	() => import('Containers/common/cityCategoryPage/citySubCategorySections'),
+	() =>
+		import(
+			/* webpackChunkName: 'CitySubCategorySections' */ 'Containers/common/cityCategoryPage/citySubCategorySections'
+		),
 );
 const PopularCollectionsSection = dynamic(
 	() =>

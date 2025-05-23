@@ -116,7 +116,6 @@ const CitySubCategoryPage = ({
 	let {
 		urlSlugs: categoryUrlSlugs,
 		displayName: categoryDisplayName,
-		heading: categoryHeading,
 		name: categoryName,
 	} = categoryDetails ?? {};
 	let {

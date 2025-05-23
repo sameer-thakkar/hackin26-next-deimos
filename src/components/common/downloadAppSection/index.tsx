@@ -65,6 +65,7 @@ const DownloadAppSection = () => {
 				)}`}
 				enhance
 				onLoad={handleBackgroundLoad}
+				density={2.1}
 			/>
 			<Conditional if={backgroundLoaded}>
 				<div className={styles.appDetails}>
