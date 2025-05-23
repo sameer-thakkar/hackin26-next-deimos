@@ -726,7 +726,9 @@ export const NO = {
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Laget med ❤️  over hele 🌎',
 	FT_HELP_CENTER: 'Hjelpesenter',
 	FT_CHAT: 'Chat med oss',
-	FT_CALL: 'Ring +13478970100',
+	FT_CALL: 'Ring oss',
+	FT_CALL_DISCLAIMER:
+		'Support over telefonen er kun tilgjengelig på engelsk. Ta kontakt via chat for å få hjelp på andre språk.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vår historie',
 	FT_CAREERS: 'Karriere',

@@ -3831,3 +3831,50 @@ export const LEGAL_NOTICE_FIELDS: {
 ];
 
 export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];
+
+export const SUPPORT_PHONE_NUMBERS = [
+	{
+		countryName: '🇺🇸  United States of America',
+		phoneNumber: '+1 347 897 0100',
+	},
+	{
+		countryName: '🇫🇷  France',
+		phoneNumber: '+33755537735',
+	},
+	{
+		countryName: '🇬🇧  United Kingdom',
+		phoneNumber: '+44 117 325 5305',
+	},
+	{
+		countryName: '🇪🇸  Spain',
+		phoneNumber: '+34 930 34 94 65',
+	},
+	{
+		countryName: '🇦🇺  Australia',
+		phoneNumber: '+61 489 072 695',
+	},
+	{
+		countryName: '🇦🇪  United Arab Emirates',
+		phoneNumber: '+971 8 000 321171',
+	},
+	{
+		countryName: '🇸🇬  Singapore',
+		phoneNumber: '+65 3135 1295',
+	},
+	{
+		countryName: '🇲🇾  Malaysia',
+		phoneNumber: '+601548770486',
+	},
+	{
+		countryName: '🇵🇱  Poland',
+		phoneNumber: '+48729087896',
+	},
+	{
+		countryName: '🇮🇹  Italy',
+		phoneNumber: '+39 02 4013 6894',
+	},
+	{
+		countryName: '🇵🇹  Portugal',
+		phoneNumber: '+351300057144',
+	},
+];

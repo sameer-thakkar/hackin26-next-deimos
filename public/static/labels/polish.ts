@@ -740,7 +740,9 @@ export const PL = {
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Stworzone z ❤️ na całym 🌎',
 	FT_HELP_CENTER: 'Centrum pomocy',
 	FT_CHAT: 'Czatuj z nami',
-	FT_CALL: 'Zadzwoń +13478970100',
+	FT_CALL: 'Zadzwoń do nas',
+	FT_CALL_DISCLAIMER:
+		'Telefoniczna obsługa klienta jest dostępna jedynie w języku angielskim. Aby uzyskać pomoc w innym języku, użyj czatu.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Nasza historia',
 	FT_CAREERS: 'Kariera',

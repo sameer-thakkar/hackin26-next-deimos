@@ -1157,7 +1157,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	FT_HELP_CENTER: 'Centro de atención al cliente',
 
 	FT_CHAT: 'Chatea con nosotros',
-	FT_CALL: 'Llama al +13478970100',
+	FT_CALL: 'Llámanos',
+	FT_CALL_DISCLAIMER:
+		'La asistencia telefónica solo está disponible en inglés. Si necesitas ayuda en otros idiomas, ponte en contacto con nosotros a través del chat.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Sobre nosotros',
 

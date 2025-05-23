@@ -1135,7 +1135,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	/* Section-1 */
 
 	FT_CHAT: 'Fale conosco',
-	FT_CALL: 'Ligue para +13478970100',
+	FT_CALL: 'Fale conosco',
+	FT_CALL_DISCLAIMER:
+		'O atendimento por telefone está disponível apenas em inglês. Para assistência em outros idiomas, entre em contato pelo chat.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Sobre nós',
 

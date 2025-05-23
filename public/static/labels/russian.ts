@@ -743,7 +743,9 @@ export const RU = {
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Сделано с ❤️ по всему 🌎',
 	FT_HELP_CENTER: 'Центр помощи',
 	FT_CHAT: 'Свяжитесь с нами в чате',
-	FT_CALL: 'Звоните по номеру +13478970100',
+	FT_CALL: 'Позвоните нам',
+	FT_CALL_DISCLAIMER:
+		'Поддержка по телефону доступна только на английском. Для поддержки на других языках пожалуйста пишите в чат.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Наша история',
 	FT_CAREERS: 'Карьера',

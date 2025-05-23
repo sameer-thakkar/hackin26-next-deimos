@@ -737,7 +737,9 @@ export const RO = {
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Realizat cu ❤️ pe tot 🌎',
 	FT_HELP_CENTER: 'Centru de asistență',
 	FT_CHAT: 'Intrați pe chat cu noi',
-	FT_CALL: 'Sunați la +13478970100',
+	FT_CALL: 'Sunați-ne',
+	FT_CALL_DISCLAIMER:
+		'Asistența telefonică este disponibilă doar în limba engleză. Pentru ajutor în alte limbi, vă rugăm să ne contactați prin chat.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Povestea noastră',
 	FT_CAREERS: 'Cariere',

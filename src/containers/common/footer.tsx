@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -16,6 +17,7 @@ import { css } from '@headout/pixie/css';
 import AcceptedMethods from 'Containers/common/acceptedPayments';
 import Logo from 'Containers/common/logo';
 
+import CallUs from 'Components/common/callUs';
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LinkCTA from 'Components/common/linkCTA';
@@ -52,7 +54,6 @@ import {
 	DOWNLOAD_APP_QR,
 	DOWNLOAD_APP_QR_DIM,
 	HEADOUT_STUDIO_LINK,
-	HEADOUT_SUPPORT_LINE,
 	INFLUENCER_PROGRAM_LINK,
 	JOIN_HEADOUT_LINK,
 	TOP_PERFORMING_CITIES,
@@ -87,6 +88,13 @@ const FooterListItem = styled.li`
 	display: flex;
 	margin-bottom: 0.75rem;
 	color: ${tokens.colors.GRAY.G3};
+	@media (max-width: ${breakpoint}px) {
+		button {
+			&:hover {
+				color: ${tokens.colors.GRAY.G3};
+		},
+	}
+}
 `;
 
 const FooterBottom = styled.div<{
@@ -376,6 +384,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		showCitiesList,
 		discoverableCitiesCount,
 	} = props;
+	const [showCallUsOverlay, setShowCallUsOverlay] = useState(false);
 	const { query, pathname, asPath } = useRouter();
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
@@ -398,6 +407,15 @@ const FooterElements = (props: FooterElementsProps) => {
 
 	const isCityPage = isCityPageUrl(location.pathname);
 	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
+
+	const openCallUsOverlay = (event: React.MouseEvent<HTMLAnchorElement>) => {
+		setShowCallUsOverlay(true);
+		event.currentTarget.blur();
+	};
+
+	const closeCallUsOverlay = () => {
+		setShowCallUsOverlay(false);
+	};
 
 	const getShowMoreText = () => {
 		return strings.formatString(
@@ -475,9 +493,10 @@ const FooterElements = (props: FooterElementsProps) => {
 		},
 		{
 			label: strings.FT_CALL,
-			href: `tel:${HEADOUT_SUPPORT_LINE}`,
+			href: '',
 			rel: 'noreferrer noopener',
 			icon: <Icon svg={Phone} height={12} width={12} />,
+			onClick: openCallUsOverlay,
 		},
 		{
 			label: strings.FT_SUPPORT_MAIL,
@@ -793,6 +812,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					}
 				/>
 			</FooterBottom>
+			<CallUs isOpen={showCallUsOverlay} onClose={closeCallUsOverlay} />
 		</FooterWrapper>
 	);
 };

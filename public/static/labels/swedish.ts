@@ -729,7 +729,9 @@ export const SV = {
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Skapad med ❤️  över hela världen 🌎',
 	FT_HELP_CENTER: 'Kundtjänst',
 	FT_CHAT: 'Chatta med oss',
-	FT_CALL: 'Ring +134 789 701 00',
+	FT_CALL: 'Ring oss',
+	FT_CALL_DISCLAIMER:
+		'Support via telefon är endast tillgänglig på engelska. Kontakta oss via chatt för hjälp på andra språk.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vår berättelse',
 	FT_CAREERS: 'Karriär',

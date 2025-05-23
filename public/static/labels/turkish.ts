@@ -732,7 +732,9 @@ export const TR = {
 		'Sevgiyle ❤️ dünyanın dört bir yanında hazırlandı 🌎',
 	FT_HELP_CENTER: 'Destek merkezi',
 	FT_CHAT: 'Canlı destek alın',
-	FT_CALL: 'Bizi arayın +13478970100',
+	FT_CALL: 'Bizi arayın',
+	FT_CALL_DISCLAIMER:
+		'Telefon desteği yalnızca İngilizce dilinde mevcuttur. Diğer dillerde yardım için lütfen sohbet üzerinden iletişime geçin.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Hikayemiz',
 	FT_CAREERS: 'Kariyer',

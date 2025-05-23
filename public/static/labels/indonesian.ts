@@ -650,7 +650,7 @@ export const ID = {
 
 	RP_SHOW_ALL_REVIEWS: 'Tampilkan semua ulasan',
 	HD_BEST_SELLERS: 'Terlaris',
-	FT_CAREERS: 'Karier',
+	FT_CAREERS: 'Hubungi kami',
 	FT_PRIVACY_POLICY: 'Kebijakan Privasi',
 	FT_TERMS_USE: 'Ketentuan Penggunaan',
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Dibuat dengan ❤️ di seluruh 🌎',
