@@ -15,7 +15,11 @@ function CallUs({ isOpen, onClose }: TCallUsProps) {
 		phoneNumber: string;
 		countryName: string;
 	}) => {
-		window.open(`tel:${phoneNumber}`, '_blank', 'noopener,noreferrer');
+		window.open(
+			`tel:${phoneNumber.phoneNumber}`,
+			'_blank',
+			'noopener,noreferrer',
+		);
 	};
 	return (
 		<CallUsOverlay
