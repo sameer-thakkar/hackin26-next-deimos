@@ -1,5 +1,4 @@
-import type { ReactNode } from 'react';
-import { useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import dayjs from 'dayjs';
@@ -21,7 +20,6 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
 import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
-import { NewLH1 } from 'Components/common/localizedTags/localizedHeading1';
 import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import { NewLH3 } from 'Components/common/localizedTags/localizedHeading3';
 import { NewLP } from 'Components/common/localizedTags/localizedParagraph';
@@ -58,7 +56,6 @@ import {
 	VendorImage,
 	VoucherCancellationPolicy,
 	VoucherContainer,
-	VoucherFooterSection,
 	VoucherHeaderContainer,
 	VoucherHelpSection,
 	VoucherLogoContainer,
@@ -66,6 +63,7 @@ import {
 	VoucherPaxDetails,
 	VoucherTicketContainer,
 } from './styles';
+import VoucherSection from './voucherSection';
 
 const CalloutBanner = dynamic(
 	import(
@@ -658,67 +656,6 @@ const VoucherBody = ({
 				/>
 			</Conditional>
 		</VoucherContainer>
-	);
-};
-
-const VoucherSection = ({
-	children,
-	title,
-	headingTestId,
-	contentTestId,
-}: {
-	children: ReactNode;
-	title: string;
-	headingTestId: string;
-	contentTestId: string;
-}) => {
-	const [isOpen, setIsOpen] = useState(false);
-
-	return (
-		<div>
-			<hr className='my-24' />
-			<VoucherFooterSection
-				onClick={() => setIsOpen(prev => !prev)}
-				open
-				data-testid='qaid-voucher-footer-section'
-			>
-				<summary className='flex-row mb-20' data-testid='qaid-summary'>
-					<div>
-						<NewLH1
-							data-testid={headingTestId}
-							textStyle='Semantics/Heading/Medium'
-							color='semantic.text.grey.1'
-						>
-							{title}
-						</NewLH1>
-					</div>
-					<div
-						className={`arrow-icon ${isOpen ? 'rotate' : ''}`}
-						data-testid='qaid-arrow-icon'
-					>
-						<svg
-							width='16'
-							height='11'
-							viewBox='0 0 20 11'
-							fill='none'
-							xmlns='http://www.w3.org/2000/svg'
-						>
-							<path
-								d='M1 1L10.3333 9L19 1'
-								stroke='#444'
-								strokeWidth='2'
-							></path>
-						</svg>
-					</div>
-				</summary>
-				<div
-					className='redemption-instruction'
-					data-testid={contentTestId}
-				>
-					{children}
-				</div>
-			</VoucherFooterSection>
-		</div>
 	);
 };
 

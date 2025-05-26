@@ -12,6 +12,7 @@ import { css } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
 
+import Conditional from 'Components/common/conditional';
 import HelpSection from 'Components/common/helpSection/helpSection';
 import { NewLH1 } from 'Components/common/localizedTags/localizedHeading1';
 import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
@@ -23,8 +24,10 @@ import { InfoIcon } from 'Assets/svg/infoIcon';
 
 import { strings } from 'Constants/strings';
 
+import { AdditionalInformation } from '../voucher/AdditionalInformation';
 import { ImageViewer } from '../voucher/imageViewer';
 import type { TVoucherData } from '../voucher/interface';
+import VoucherSection from '../voucher/voucherSection';
 
 import { PendingVoucherContainer } from './styles';
 
@@ -46,6 +49,7 @@ export default function PendingVoucher({
 		vendor,
 		redemptionInstructionV2,
 		deliveryType,
+		additionalInfo,
 	} = bookingDetails;
 
 	const displayTourName = comboProduct
@@ -176,6 +180,19 @@ export default function PendingVoucher({
 							ImageViewer={ImageViewer}
 							ticketDeliveryType={deliveryType}
 						/>
+						<Conditional if={!!additionalInfo}>
+							<VoucherSection
+								title={strings.MTICKETS.ADDITIONAL_INFORMATION}
+								headingTestId={
+									'qaid-additiona-information-heading'
+								}
+								contentTestId={'qaid-additional-information'}
+							>
+								<AdditionalInformation
+									additionalInformation={additionalInfo}
+								/>
+							</VoucherSection>
+						</Conditional>
 					</Box>
 				</>
 			) : null}
