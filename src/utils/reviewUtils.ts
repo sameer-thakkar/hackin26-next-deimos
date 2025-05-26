@@ -130,11 +130,11 @@ export const getRatingFilterLabel = (index: number, isLocalized = false) => {
 	if (isLocalized)
 		switch (sortType) {
 			case EReviewRatingFilter.EqualTo3:
-				return strings.REVIEW_SECTION.FILTERING.EQUAL_TO_3;
+				return strings.REVIEWS_SECTION.FILTERING.EQUAL_TO_3;
 			case EReviewRatingFilter.GreaterThan4:
-				return strings.REVIEW_SECTION.FILTERING.GREATER_THAN_4;
+				return strings.REVIEWS_SECTION.FILTERING.GREATER_THAN_4;
 			default:
-				return strings.REVIEW_SECTION.FILTERING.LESS_THAN_3;
+				return strings.REVIEWS_SECTION.FILTERING.LESS_THAN_3;
 		}
 	switch (sortType) {
 		case EReviewRatingFilter.EqualTo3:
@@ -150,9 +150,9 @@ export const getSortTypeLabel = (index: number) => {
 	const sortType = Object.values(EReviewSortType)[index];
 	switch (sortType) {
 		case EReviewSortType.MostRecent:
-			return strings.REVIEW_SECTION.SORTING.MOST_RECENT;
+			return strings.REVIEWS_SECTION.SORTING.MOST_RECENT;
 		case EReviewSortType.MostRelevant:
-			return strings.REVIEW_SECTION.SORTING.MOST_RELEVANT;
+			return strings.REVIEWS_SECTION.SORTING.MOST_RELEVANT;
 		default:
 			return '';
 	}
@@ -220,4 +220,8 @@ export const getTopReviews = (allReviews: TReview[], limit = 5) => {
 	});
 
 	return sortedReviews.slice(0, limit);
+};
+
+export const getPinnedReviewsConfig = (state: any, id: string) => {
+	return state?.reviewStore?.pinnedReviewsConfig?.[id];
 };

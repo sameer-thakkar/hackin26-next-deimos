@@ -1512,8 +1512,8 @@ export const NO = {
 			PLURAL: '{0} seter er valgt',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Millioner av mennesker elsker å reise med oss',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Millioner av mennesker elsker å reise med oss',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Nyest',
@@ -1533,6 +1533,10 @@ export const NO = {
 		VERIFIED_REVIEW: 'Verifisert partneranmeldelse',
 		REVIEW_SECTION_HEADER: 'Dette sier gjestene våre',
 		TRUST_VB_TAG: 'Verifisert bestilling',
+		HEADING: 'Fra fornøyde kunder',
+		HEADING_BOOSTER_TEXT: 'Elsket av over 35 millioner',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, på din måte',

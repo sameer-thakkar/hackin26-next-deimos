@@ -1745,8 +1745,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 	},
 
-	REVIEW_SECTION: {
-		HEADING: 'Miljoenen zijn dol op Headout',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Miljoenen zijn dol op Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Meest relevant',
 			MOST_RECENT: 'Meest recent',
@@ -1766,6 +1766,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		VERIFIED_REVIEW: 'Geverifieerde partnerbeoordeling',
 		REVIEW_SECTION_HEADER: 'Wat onze gasten zeggen',
 		TRUST_VB_TAG: 'Geverifieerde boeking',
+		HEADING: 'Van tevreden gasten',
+		HEADING_BOOSTER_TEXT: 'Meer dan 35 miljoen gasten',
+		SEE_MORE_BUTTON_TEXT: 'Toon alle {0} beoordelingen',
+		REVIEW_CARD_MODAL_TITLE: 'Beoordeling',
 	},
 
 	PERSONA_AFFINITY: {

@@ -24,7 +24,6 @@ export const useReviews = ({
 	onReviewFilterChange,
 	onReviewSortChange,
 	onMediaFilterChange,
-	onReviewsDataChange,
 	initialMediaFilter = false,
 	initialReviewSortType = EReviewSortType.MostRelevant,
 	initialReviewRatingFilter = null,
@@ -91,7 +90,6 @@ export const useReviews = ({
 
 				setShowCount(updatedReviews.length);
 				setReviews(updatedReviews);
-				onReviewsDataChange?.(updatedReviews);
 				setOffset(nextOffset);
 			} catch (error) {
 				setIsFetching(false);

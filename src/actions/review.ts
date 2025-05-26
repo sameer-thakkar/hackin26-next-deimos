@@ -1,5 +1,6 @@
 import { ActionTypes } from 'Actions/actions';
 import type {
+	TPinnedReviewActionTGIDParam,
 	TReviewActionCityParam,
 	TReviewActionCollectionParam,
 	TReviewActionPersonaParam,
@@ -125,4 +126,16 @@ export const receiveReviewsByCityAndSubCategory = (
 ) => ({
 	payload: params,
 	type: ActionTypes.RECEIVE_REVIEWS_BY_CITY_AND_SUBCATEGORY,
+});
+
+export const requestPinnedReviewsByTgid = (params: TReviewActionTGIDParam) => ({
+	payload: params,
+	type: ActionTypes.REQUEST_PINNED_REVIEWS_BY_TGID,
+});
+
+export const receivePinnedReviewsByTgid = (
+	params: TPinnedReviewActionTGIDParam,
+) => ({
+	payload: params,
+	type: ActionTypes.RECEIVE_PINNED_REVIEWS_BY_TGID,
 });

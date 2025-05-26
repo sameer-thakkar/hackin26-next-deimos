@@ -1537,8 +1537,8 @@ export const RO = {
 			PLURAL: '{0} Locuri selectate',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Milioane de oameni iubesc să ne aleaga',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Milioane de oameni iubesc să ne aleaga',
 		SORTING: {
 			MOST_RELEVANT: 'Cel mai relevant',
 			MOST_RECENT: 'Cel mai recent',
@@ -1557,6 +1557,10 @@ export const RO = {
 		VERIFIED_REVIEW: 'Recenzie verificată a partenerului',
 		REVIEW_SECTION_HEADER: 'Ce spun oaspeții noștri',
 		TRUST_VB_TAG: 'Rezervare verificată',
+		HEADING: 'De la clienți fericiți',
+		HEADING_BOOSTER_TEXT: 'Iubit de peste 35 de milioane',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, cum vă doriți',

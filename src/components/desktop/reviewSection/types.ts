@@ -1,3 +1,6 @@
+import type { MutableRefObject } from 'react';
+
+import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import type {
 	EReviewRatingFilter,
 	EReviewSortType,
@@ -28,6 +31,7 @@ export type TReviewSectionProps = {
 	showPopup?: boolean;
 	onlyShowPopup?: boolean;
 	handleModalClose?: () => void;
+	modalController?: MutableRefObject<TModalRef>;
 	showInitialReviewProps?: boolean;
 	isPopupOpen?: boolean;
 };
@@ -41,7 +45,6 @@ export type TUseReviewsProps = {
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
-	onReviewsDataChange?: (reviews: TReviewMediasResponse['items']) => void;
 	initialMediaFilter?: boolean;
 	initialReviewSortType?: EReviewSortType | null;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;

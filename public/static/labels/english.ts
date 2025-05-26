@@ -1873,9 +1873,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			PLURAL: '{0} seats selected',
 		},
 	},
-
-	REVIEW_SECTION: {
-		HEADING: 'Millions love heading out with us',
+	REVIEWS_SECTION: {
+		HEADING: 'From the happy customers',
+		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
+		SECTION_HEADING: 'Millions love heading out with us',
 		SORTING: {
 			MOST_RELEVANT: 'Most relevant',
 			MOST_RECENT: 'Most recent',
@@ -1895,8 +1896,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		VERIFIED_REVIEW: 'Verified Partner Review',
 		TRUST_VB_TAG: 'Verified booking',
 		REVIEW_SECTION_HEADER: 'What our guests say',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
-
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, your way',
 	},
@@ -2148,6 +2150,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SELECT_TIMESLOT: 'Select a time slot',
 		SELECT_TIMESLOT_TO_CONTINUE: 'Select a time slot to continue',
 		SHOW_ALL_PHOTOS: 'Show all photos',
+		ALL_PHOTOS: 'All photos',
 		NEXT_ON: 'Next on',
 		OFF_PERCENT: '{0}% off',
 

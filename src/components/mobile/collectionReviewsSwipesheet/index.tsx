@@ -72,7 +72,7 @@ const CollectionReviewsSwipesheet = ({
 							textStyle='Semantics/Heading/Small'
 							color='semantic.text.grey.1'
 						>
-							{strings.REVIEW_SECTION.HEADING}
+							{strings.REVIEWS_SECTION.SECTION_HEADING}
 						</Text>
 
 						<Button

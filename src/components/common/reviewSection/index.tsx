@@ -216,7 +216,7 @@ const ReviewSection = ({
 			<Container className='review-section-container' ref={containerRef}>
 				<HeadingWrapper className='review-section-heading-wrapper'>
 					<Heading className='review-section-heading'>
-						{heading ?? strings.REVIEW_SECTION.HEADING}{' '}
+						{heading ?? strings.REVIEWS_SECTION.SECTION_HEADING}{' '}
 						{customIllustration ?? (
 							<LottieContainer
 								ref={lottieContainerRef}

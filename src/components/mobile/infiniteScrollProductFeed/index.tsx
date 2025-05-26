@@ -93,7 +93,7 @@ const InfiniteScrollProductFeed = ({
 								<HeartEnvelope className={illustrationStyle} />
 							}
 							variant='dark'
-							heading={strings.REVIEW_SECTION.HEADING}
+							heading={strings.REVIEWS_SECTION.SECTION_HEADING}
 							index={index}
 						/>
 					</Conditional>

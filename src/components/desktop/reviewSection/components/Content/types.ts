@@ -1,3 +1,5 @@
+import type { MutableRefObject } from 'react';
+
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import type {
 	EReviewRatingFilter,
@@ -26,12 +28,11 @@ export type TReviewContentProps = {
 	compactHeader?: boolean;
 	showPopup: boolean;
 	totalReviews: number;
-	modalRef: React.RefObject<TModalRef>;
+	modalRef?: MutableRefObject<TModalRef>;
 	onShowAllClick?: () => void;
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
-	onReviewsDataChange?: (reviews: TReviewMediasResponse['items']) => void;
 	initialMediaFilter?: boolean;
 	initialReviewSortType?: EReviewSortType | null;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;

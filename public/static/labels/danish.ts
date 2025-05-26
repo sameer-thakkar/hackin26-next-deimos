@@ -1522,8 +1522,8 @@ export const DA = {
 			PLURAL: '{0} pladser valgt',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING:
+	REVIEWS_SECTION: {
+		SECTION_HEADING:
 			'Millioner af mennesker benytter Headout, når de skal ud og opleve verden',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
@@ -1544,6 +1544,10 @@ export const DA = {
 		VERIFIED_REVIEW: 'Verificeret partneranmeldelse',
 		TRUST_VB_TAG: 'Bekræftet booking',
 		REVIEW_SECTION_HEADER: 'Hvad vores gæster siger',
+		HEADING: 'Fra glade kunder',
+		HEADING_BOOSTER_TEXT: 'Elsket af over 35 millioner',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} på din måde',

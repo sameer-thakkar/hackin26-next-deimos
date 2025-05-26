@@ -2267,8 +2267,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 
-	REVIEW_SECTION: {
-		HEADING: 'Milhões de pessoas adoram viajar com a gente',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Milhões de pessoas adoram viajar com a gente',
 		SORTING: {
 			MOST_RELEVANT: 'Mais relevante',
 			MOST_RECENT: 'Mais recente',
@@ -2288,6 +2288,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		VERIFIED_REVIEW: 'Avaliação de parceiro verificada',
 		REVIEW_SECTION_HEADER: 'Avaliações de participantes',
 		TRUST_VB_TAG: 'Reserva verificada',
+		HEADING: 'Opinião dos nossos visitantes',
+		HEADING_BOOSTER_TEXT: 'Mais de 35 milhões aprovam',
+		SEE_MORE_BUTTON_TEXT: 'Ver todas as {0} avaliações',
+		REVIEW_CARD_MODAL_TITLE: 'Avaliação',
 	},
 
 	PERSONA_AFFINITY: {

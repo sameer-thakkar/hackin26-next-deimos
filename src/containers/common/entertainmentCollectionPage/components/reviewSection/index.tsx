@@ -72,16 +72,16 @@ const ReviewSection = ({
 							}
 							color='semantic.text.grey.2'
 						>
-							{strings.REVIEW_SECTION.HEADING}
+							{strings.REVIEWS_SECTION.SECTION_HEADING}
 						</Text>
 						<HeartBlimp />
 					</div>
 				}
 				lang={lang}
 				strings={{
-					REVIEWS_SECTION: strings.REVIEW_SECTION,
+					REVIEWS_SECTION: strings.REVIEWS_SECTION,
 					REVIEW_LOC: strings.REVIEW_LOC,
-					ALL_PHOTOS: strings.REVIEW_SECTION.ALL_PHOTOS,
+					ALL_PHOTOS: strings.REVIEWS_SECTION.ALL_PHOTOS,
 					formatString: strings.formatString,
 					X_MORE: strings.ITINERARY.MORE,
 				}}

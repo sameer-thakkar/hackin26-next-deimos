@@ -1531,8 +1531,8 @@ export const PL = {
 			PLURAL: 'Wybrane miejsca: {0}',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Miliony ludzi uwielbiają podróże z nami',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Miliony ludzi uwielbiają podróże z nami',
 		SORTING: {
 			MOST_RELEVANT: 'Najistotniejsze',
 			MOST_RECENT: 'Ostatnie',
@@ -1552,6 +1552,10 @@ export const PL = {
 		VERIFIED_REVIEW: 'Zweryfikowana opinia partnera',
 		REVIEW_SECTION_HEADER: 'Co mówią nasi podróżnicy',
 		TRUST_VB_TAG: 'Zweryfikowana rezerwacja',
+		HEADING: 'From the happy customers',
+		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, po Twojemu',

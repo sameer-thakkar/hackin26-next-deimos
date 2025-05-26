@@ -9,12 +9,14 @@ import { decrementAPICount } from 'Actions/apiCount';
 import {
 	appendReviewsByCity,
 	appendReviewsByCollection,
+	receivePinnedReviewsByTgid,
 	receiveReviewsByCity,
 	receiveReviewsByCityAndCategory,
 	receiveReviewsByCityAndSubCategory,
 	receiveReviewsByCollection,
 	receiveReviewsByPersona,
 	receiveReviewsByTgid,
+	requestPinnedReviewsByTgid,
 	requestReviewsByCity,
 	requestReviewsByCityAndCategory,
 	requestReviewsByCityAndSubCategory,
@@ -261,6 +263,36 @@ export const fetchReviewsByCityAndSubCategory =
 						city,
 						subCategoryId,
 						reviewsData: json,
+					}),
+				);
+			})
+			.catch(err => {
+				error(err);
+				notify.showNetworkError(err);
+			});
+	};
+
+export const fetchPinnedReviewsByTgid =
+	({ tgId, lang = 'en' }: Omit<TReviewThunkTGIDParam, 'filterType'>) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const apiCDNBaseUrl = getApiCDNBaseUrlV2({
+			state,
+		});
+		const urlBase = `${apiCDNBaseUrl}/api/v6/tour-groups/${tgId}/pinned-reviews/`;
+		const url = addQueryParamsToUrl(urlBase, {
+			language: lang.toUpperCase(),
+		})!;
+
+		dispatch(requestPinnedReviewsByTgid({ tgId, lang }));
+
+		return fetch(url)
+			.then(response => response.json())
+			.then(json => {
+				dispatch(
+					receivePinnedReviewsByTgid({
+						tgId,
+						result: json.result,
 					}),
 				);
 			})

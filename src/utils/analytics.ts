@@ -37,6 +37,9 @@ import {
 
 import { sendException } from './coralogix/log';
 
+export type TDlValue = string | number | boolean | null | undefined;
+type TDlProperty = Record<string, TDlValue>;
+
 // This function is the single source of truth to send events to DataLayer
 
 export const trackEvent = ({ eventName, ...labelProps }: any) => {
@@ -817,4 +820,54 @@ export const trackSectionViewedEvent = (
 			observer.observe(element);
 		}
 	});
+};
+
+export const createTrackingHandler =
+	(eventName: string, additionalProps?: TDlProperty) =>
+	(properties?: TDlProperty) =>
+		trackEvent({
+			eventName,
+			...additionalProps,
+			...properties,
+		});
+
+export const getPinnedReviewsTrackingContext = (
+	product: Record<string, any>,
+) => {
+	return {
+		onReviewSectionView: createTrackingHandler(
+			ANALYTICS_EVENTS.EXPERIENCE_PAGE_SECTION_VIEWED,
+			{
+				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
+				...getExperiencePageEventCommonProperties(product),
+			},
+		),
+		onSlideChange: createTrackingHandler(
+			ANALYTICS_EVENTS.REVIEWS_CAROUSEL_SCROLLED,
+		),
+		onToggleReviewContent: createTrackingHandler(
+			ANALYTICS_EVENTS.REVIEW_LOC,
+		),
+		onCardClick: createTrackingHandler(
+			ANALYTICS_EVENTS.REVIEW_CARD_CLICKED,
+		),
+		onSeeAllClick: createTrackingHandler(
+			ANALYTICS_EVENTS.SHOW_ALL_REVIEWS_CTA_CLICKED,
+			{
+				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
+			},
+		),
+		onModalOpen: createTrackingHandler(
+			ANALYTICS_EVENTS.PINNED_REVIEWS_MODAL_OPENED,
+		),
+		onModalClose: createTrackingHandler(
+			ANALYTICS_EVENTS.PINNED_REVIEWS_MODAL_CLOSED,
+		),
+		onSwipeSheetOpen: createTrackingHandler(
+			ANALYTICS_EVENTS.PINNED_REVIEWS_SWIPESHEET_OPENED,
+		),
+		onSwipeSheetClose: createTrackingHandler(
+			ANALYTICS_EVENTS.PINNED_REVIEWS_SWIPESHEET_CLOSED,
+		),
+	};
 };

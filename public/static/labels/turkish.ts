@@ -1523,8 +1523,8 @@ export const TR = {
 			PLURAL: '{0} koltuk seçildi',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
 		SORTING: {
 			MOST_RELEVANT: 'En alakalı',
 			MOST_RECENT: 'En güncel',
@@ -1543,6 +1543,10 @@ export const TR = {
 		VERIFIED_REVIEW: 'Doğrulanmış ortak incelemesi',
 		REVIEW_SECTION_HEADER: 'Konuklarımızın görüşleri',
 		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
+		HEADING: 'Mutlu müşterilerden',
+		HEADING_BOOSTER_TEXT: '35 milyondan fazla kişi tarafından sevildi',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, sizin yolunuz',

@@ -1518,8 +1518,8 @@ export const SV = {
 			PLURAL: '{0} platser valda',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Miljontals älskar att resa med oss',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Miljontals älskar att resa med oss',
 		SORTING: {
 			MOST_RELEVANT: 'Mest relevant',
 			MOST_RECENT: 'Senaste',
@@ -1539,6 +1539,10 @@ export const SV = {
 		VERIFIED_REVIEW: 'Verifierad partnerrecension',
 		REVIEW_SECTION_HEADER: 'Så här säger våra gäster',
 		TRUST_VB_TAG: 'Verifierad bokning',
+		HEADING: 'Från nöjda kunder',
+		HEADING_BOOSTER_TEXT: 'Älskad av 35 miljoner+',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0}, på ditt sätt',

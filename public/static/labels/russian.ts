@@ -1529,8 +1529,8 @@ export const RU = {
 			PLURAL: 'Выбрано мест: {0}',
 		},
 	},
-	REVIEW_SECTION: {
-		HEADING: 'Миллионы людей путешествуют с нами',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Миллионы людей путешествуют с нами',
 		SORTING: {
 			MOST_RELEVANT: 'Самые актуальные',
 			MOST_RECENT: 'Самые новые',
@@ -1549,6 +1549,10 @@ export const RU = {
 		VERIFIED_REVIEW: 'Проверенный отзыв партнера',
 		REVIEW_SECTION_HEADER: 'Что говорят наши гости',
 		TRUST_VB_TAG: 'Проверенное бронирование',
+		HEADING: 'От довольных клиентов',
+		HEADING_BOOSTER_TEXT: 'Любим более чем 35 миллионами',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {
 		SECTION_HEADING: '{0} — на ваш лад',

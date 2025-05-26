@@ -2242,8 +2242,8 @@ export const IT = {
 		},
 	},
 
-	REVIEW_SECTION: {
-		HEADING: 'I nostri ospiti amano Headout',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'I nostri ospiti amano Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Più rilevanti',
 			MOST_RECENT: 'Più recenti',
@@ -2263,6 +2263,10 @@ export const IT = {
 		VERIFIED_REVIEW: 'Recensione verificata del partner',
 		REVIEW_SECTION_HEADER: 'Cosa dicono i nostri clienti',
 		TRUST_VB_TAG: 'Prenotazione verificata',
+		HEADING: 'Cosa dicono i nostri ospiti',
+		HEADING_BOOSTER_TEXT: 'Oltre 35 milioni di ospiti',
+		SEE_MORE_BUTTON_TEXT: 'Mostra tutte le {0} recensioni',
+		REVIEW_CARD_MODAL_TITLE: 'Recensione',
 	},
 
 	PERSONA_AFFINITY: {

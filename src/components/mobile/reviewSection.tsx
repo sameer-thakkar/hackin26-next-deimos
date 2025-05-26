@@ -108,7 +108,6 @@ type Props = {
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
-	onReviewsDataChange?: (reviews: TReviewMediasResponse['items']) => void;
 };
 
 type State = {
@@ -188,7 +187,6 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				offset: nextOffset,
 				showCount: updatedReviews.length,
 			});
-			this.props.onReviewsDataChange?.(updatedReviews);
 		} catch (error) {
 			this.setState({ isFetching: false });
 			return;
@@ -502,7 +500,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						textStyle={'Semantics/Heading/Regular'}
 						className={reviewsHeading}
 					>
-						{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+						{strings.REVIEWS_SECTION.REVIEWS_SECTION_HEADER}
 					</Text>
 
 					<Conditional if={exposeSorting || exposeFiltering}>
@@ -515,7 +513,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 								isDesktop={false}
 								onSortTypeChange={this.handleSortTypeChange}
 								onFilterChange={this.handleFilterChange}
-								labels={strings.REVIEW_SECTION}
+								labels={strings.REVIEWS_SECTION}
 								getRatingFilterLabel={getRatingFilterLabel}
 								getSortTypeLabel={getSortTypeLabel}
 							/>
@@ -588,7 +586,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 						}
 					>
 						<ReviewEmptyState
-							labels={strings.REVIEW_SECTION}
+							labels={strings.REVIEWS_SECTION}
 							onClick={() => {
 								this.setState(
 									{

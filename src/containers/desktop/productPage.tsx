@@ -6,6 +6,7 @@ import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
+import type { TModalRef } from '@headout/espeon/components/common/Modal';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
@@ -31,6 +32,7 @@ import TopAttractionSection from 'Components/desktop/topAttractionSection';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	getExperiencePageEventCommonProperties,
+	getPinnedReviewsTrackingContext,
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
@@ -47,6 +49,7 @@ import {
 	isCruisesItinerary as checkIfCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
 } from 'Utils/itineraryUtils';
+import { pickByKeys } from 'Utils/object';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -83,7 +86,7 @@ import {
 	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -190,6 +193,12 @@ const Itinerary = dynamic(
 	{
 		ssr: false,
 	},
+);
+
+const PinnedReviewsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'PinnedReviewsSection' */ '@headout/espeon/components/ReviewsSection'
+	).then(m => m.PinnedReviewsSection),
 );
 
 const ProductPageWrapper = styled.div<{
@@ -372,6 +381,10 @@ export const ProductName = styled.h1`
 	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
 `;
 
+const PinnedReviewsSectionWrapper = styled.div`
+	margin-top: 2rem;
+`;
+
 class ProductPageElements extends ProductPageBase {
 	stickySectionNavigationObserver: IntersectionObserver | null = null;
 	state = {
@@ -411,6 +424,7 @@ class ProductPageElements extends ProductPageBase {
 		};
 	}
 	cancellationInsuranceABTestingVariant: string | null = null;
+	pinnedReviewsExperimentVariant: string | null = null;
 
 	componentDidMount() {
 		const { location, product } = this.props;
@@ -443,7 +457,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData } = this.props;
+		const { product, inventoryData, pinnedReviewsConfig } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
 		const { isSwitchedToOriginalLang } = prevState;
 		if (
@@ -501,6 +515,18 @@ class ProductPageElements extends ProductPageBase {
 					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
 					this.props.hsid,
 					true,
+				);
+		}
+
+		if (
+			pinnedReviewsConfig?.exposePinnedReviews &&
+			!this.pinnedReviewsExperimentVariant &&
+			this.props.hsid !== HSID_DEFAULT_VALUE
+		) {
+			this.pinnedReviewsExperimentVariant =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PINNED_REVIEWS_EXPERIMENT,
+					this.props.hsid,
 				);
 		}
 	}
@@ -601,6 +627,7 @@ class ProductPageElements extends ProductPageBase {
 		});
 	};
 
+	modalController = createRef<TModalRef>();
 	variantSection = createRef<HTMLDivElement>();
 	resetSectionNavigatorElementRef = createRef<HTMLDivElement>();
 
@@ -769,7 +796,7 @@ class ProductPageElements extends ProductPageBase {
 		if (index === -1) return;
 
 		trackEvent({
-			eventName: 'Experience Page Section Viewed',
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_PAGE_SECTION_VIEWED,
 			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
 			[ANALYTICS_PROPERTIES.EXPANDED]: expanded,
 			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
@@ -870,6 +897,8 @@ class ProductPageElements extends ProductPageBase {
 			isBot,
 			citiesMap,
 			languageCode,
+			pinnedReviews,
+			pinnedReviewsConfig,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -978,6 +1007,14 @@ class ProductPageElements extends ProductPageBase {
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
+
+		const { exposeLoadMore = false, exposePinnedReviews = false } =
+			pinnedReviewsConfig ?? {};
+
+		const showPinnedReviews =
+			pinnedReviews &&
+			exposePinnedReviews &&
+			this.pinnedReviewsExperimentVariant === VARIANTS.TREATMENT;
 
 		return (
 			<div>
@@ -1147,6 +1184,44 @@ class ProductPageElements extends ProductPageBase {
 												.handleMachineTranslatedCalloutPrimaryCTAClick
 										}
 									/>
+								</Conditional>
+								<Conditional if={showPinnedReviews}>
+									<PinnedReviewsSectionWrapper>
+										<PinnedReviewsSection
+											reviews={pinnedReviews || []}
+											isMobile={false}
+											strings={{
+												...pickByKeys(strings, [
+													'REVIEWS_SECTION',
+													'REVIEW_LOC',
+													'ALL_PHOTOS',
+												]),
+												...{
+													X_MORE: strings.ITINERARY
+														.MORE,
+													READ_MORE:
+														strings.READ_MORE,
+												},
+												formatString:
+													strings.formatString,
+											}}
+											shouldFocusProductCardOnCTAClick={
+												true
+											}
+											lang={lang}
+											onCTAClick={() => {}}
+											trackingContext={getPinnedReviewsTrackingContext(
+												product,
+											)}
+											rating={averageRating}
+											ratingsCount={reviewsCount}
+											{...(exposeLoadMore && {
+												onSeeMoreClick: () => {
+													this.showReviewModal();
+												},
+											})}
+										/>
+									</PinnedReviewsSectionWrapper>
 								</Conditional>
 								<Conditional if={highlights}>
 									<AccordionContentSection
@@ -1363,6 +1438,9 @@ class ProductPageElements extends ProductPageBase {
 												showInitialReviewProps={
 													this.state
 														.showInitialReviewProps
+												}
+												modalController={
+													this.modalController
 												}
 											/>
 										</AccordionContentSection>

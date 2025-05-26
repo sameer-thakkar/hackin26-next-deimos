@@ -251,9 +251,9 @@ export default function ReviewElement({
 									{getReviewTime}
 									<span className={verifiedReviewContainer}>
 										{isPartner
-											? strings.REVIEW_SECTION
+											? strings.REVIEWS_SECTION
 													.VERIFIED_REVIEW
-											: strings.REVIEW_SECTION
+											: strings.REVIEWS_SECTION
 													.TRUST_VB_TAG}
 									</span>
 								</Text>
@@ -340,9 +340,9 @@ export default function ReviewElement({
 											className={verifiedReviewContainer}
 										>
 											{isPartner
-												? strings.REVIEW_SECTION
+												? strings.REVIEWS_SECTION
 														.VERIFIED_REVIEW
-												: strings.REVIEW_SECTION
+												: strings.REVIEWS_SECTION
 														.TRUST_VB_TAG}
 										</span>
 									</Text>

@@ -42,6 +42,7 @@ import { ChevronRight } from 'Assets/svg/productCard';
 
 import {
 	getExperiencePageEventCommonProperties,
+	getPinnedReviewsTrackingContext,
 	sendVariableToDataLayer,
 	trackEvent,
 } from 'Utils/analytics';
@@ -60,6 +61,7 @@ import {
 	isHOHOItinerary as checkIfHOHOItinerary,
 } from 'Utils/itineraryUtils';
 import { getLocalizedCount } from 'Utils/localizationUtils';
+import { pickByKeys } from 'Utils/object';
 import {
 	checkIfMultiVariantComboProduct,
 	getAddressAsString,
@@ -103,7 +105,7 @@ import {
 	QUERY_PARAM,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -219,6 +221,12 @@ const Itinerary = dynamic(
 	{
 		ssr: false,
 	},
+);
+
+const PinnedReviewsSection = dynamic(() =>
+	import(
+		/* webpackChunkName: 'PinnedReviewsSection' */ '@headout/espeon/components/ReviewsSection'
+	).then(m => m.PinnedReviewsSection),
 );
 
 const ProductPageWrapper = styled.div<{
@@ -599,6 +607,10 @@ const VariantListHeading = styled.div`
 	scroll-margin-top: 5rem;
 `;
 
+const PinnedReviewsSectionWrapper = styled.div`
+	margin-top: 1.5rem;
+`;
+
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
@@ -616,6 +628,7 @@ class ProductPageElements extends ProductPageBase {
 	isScrollingDown = true;
 	floatingSectionNavigatorObserver: IntersectionObserver | null = null;
 	cancellationInsuranceABTestingVariant: string | null = null;
+	pinnedReviewsExperimentVariant: string | null = null;
 
 	state = {
 		overlayVisible: false,
@@ -667,7 +680,7 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, router } = this.props;
+		const { product, router, pinnedReviewsConfig } = this.props;
 		const { product: prevProduct, router: prevRouter } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
@@ -705,6 +718,18 @@ class ProductPageElements extends ProductPageBase {
 					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
 					this.props.hsid,
 					true,
+				);
+		}
+
+		if (
+			pinnedReviewsConfig?.exposePinnedReviews &&
+			!this.pinnedReviewsExperimentVariant &&
+			this.props.hsid !== HSID_DEFAULT_VALUE
+		) {
+			this.pinnedReviewsExperimentVariant =
+				getABTestingVariantBySandboxId(
+					EXPERIMENT_NAMES.PINNED_REVIEWS_EXPERIMENT,
+					this.props.hsid,
 				);
 		}
 	}
@@ -897,6 +922,7 @@ class ProductPageElements extends ProductPageBase {
 			ratingsCount,
 			averageRating,
 			ratingsSplit,
+			showRatings,
 			reviewCountries,
 		} = reviewsDetails;
 		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
@@ -1240,6 +1266,8 @@ class ProductPageElements extends ProductPageBase {
 			poiInfo,
 			itineraryData,
 			isBot,
+			pinnedReviews,
+			pinnedReviewsConfig,
 		} = this.props;
 		const {
 			overlayVisible,
@@ -1356,6 +1384,13 @@ class ProductPageElements extends ProductPageBase {
 							variant?.id === booking?.selectedVariantId,
 				  )?.listingPrice
 				: null;
+		const { exposeLoadMore = false, exposePinnedReviews = false } =
+			pinnedReviewsConfig ?? {};
+
+		const shouldShowPinnedReviews =
+			pinnedReviews &&
+			exposePinnedReviews &&
+			this.pinnedReviewsExperimentVariant === VARIANTS.TREATMENT;
 
 		return (
 			<ProductPageWrapper
@@ -1496,6 +1531,39 @@ class ProductPageElements extends ProductPageBase {
 										.handleMachineTranslatedCalloutPrimaryCTAClick
 								}
 							/>
+						</Conditional>
+						<Conditional if={shouldShowPinnedReviews}>
+							<PinnedReviewsSectionWrapper>
+								<PinnedReviewsSection
+									reviews={pinnedReviews || []}
+									isMobile={true}
+									strings={{
+										...pickByKeys(strings, [
+											'REVIEWS_SECTION',
+											'REVIEW_LOC',
+											'ALL_PHOTOS',
+										]),
+										...{
+											X_MORE: strings.ITINERARY.MORE,
+											READ_MORE: strings.READ_MORE,
+										},
+										formatString: strings.formatString,
+									}}
+									shouldFocusProductCardOnCTAClick={true}
+									lang={lang}
+									onCTAClick={() => {}}
+									trackingContext={getPinnedReviewsTrackingContext(
+										product,
+									)}
+									rating={averageRating}
+									ratingsCount={reviewsCount}
+									{...(exposeLoadMore && {
+										onSeeMoreClick: () => {
+											this.showRatingReviewOverlay();
+										},
+									})}
+								/>
+							</PinnedReviewsSectionWrapper>
 						</Conditional>
 						<Conditional if={highlights}>
 							<AccordionContentSection
@@ -1669,9 +1737,6 @@ class ProductPageElements extends ProductPageBase {
 										}
 										onMediaFilterChange={
 											this.handleMediaFilterChange
-										}
-										onReviewsDataChange={
-											this.handleReviewsDataChange
 										}
 									/>
 								</AccordionContentSection>

@@ -180,6 +180,19 @@ export type TReviewStateReviews = Pick<TResponse, 'nextOffset' | 'total'> & {
 	reviews: TResponse['items'];
 };
 
+type TPinnedReviewDisplayConfig = {
+	exposeLoadMore: boolean;
+	exposePinnedReviews: boolean;
+};
+
+export type TPinnedReviewActionTGIDParam = TReviewThunkBaseParam &
+	TtgId & {
+		result: {
+			items: TReview[];
+			displayConfig: TPinnedReviewDisplayConfig;
+		};
+	};
+
 export type TReviewState = {
 	byTgIdAndFilter: Record<string, TReviewStateReviews>;
 	byCollectionId: Record<string, TReviewStateReviews>;
@@ -187,6 +200,7 @@ export type TReviewState = {
 	byPersonaAndCity: Record<string, TReviewStateReviews>;
 	byCityAndCategory: Record<string, TReviewStateReviews>;
 	byCityAndSubCategory: Record<string, TReviewStateReviews>;
+	pinnedReviewsConfig: Record<string, TPinnedReviewDisplayConfig>;
 	status: {
 		isFetching: {
 			byTgIdAndFilter: Record<string, boolean>;

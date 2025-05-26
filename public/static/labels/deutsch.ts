@@ -2158,8 +2158,8 @@ export const DE = {
 		},
 	},
 
-	REVIEW_SECTION: {
-		HEADING: 'Unsere Gäste lieben Headout',
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Unsere Gäste lieben Headout',
 		SORTING: {
 			MOST_RELEVANT: 'Relevanteste',
 			MOST_RECENT: 'Neueste',
@@ -2179,6 +2179,10 @@ export const DE = {
 		VERIFIED_REVIEW: 'Verifizierte Partnerrezension',
 		REVIEW_SECTION_HEADER: 'Was unsere Gäste sagen',
 		TRUST_VB_TAG: 'Bestätigte Buchung',
+		HEADING: 'Von glücklichen Gästen',
+		HEADING_BOOSTER_TEXT: 'Über 35 Millionen Gäste',
+		SEE_MORE_BUTTON_TEXT: 'Alle {0} Bewertungen anzeigen',
+		REVIEW_CARD_MODAL_TITLE: 'Bewertung',
 	},
 
 	PERSONA_AFFINITY: {

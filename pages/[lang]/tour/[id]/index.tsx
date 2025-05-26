@@ -54,7 +54,7 @@ import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
 import { fetchProduct } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
+import { fetchPinnedReviewsByTgid, fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { fetchSimilarProducts } from 'Thunks/similarProducts';
 import { fetchSlots } from 'Thunks/slots';
@@ -368,6 +368,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				bypassCache: bypassCache === 'true' && !!itineraryPreviewId,
 			}),
 		),
+		store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
 	]);
 	const product = getProduct(store.getState(), id);
 	const country = getCountryFromCurrentCity(store.getState());

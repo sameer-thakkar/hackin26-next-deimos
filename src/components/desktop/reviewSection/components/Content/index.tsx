@@ -58,7 +58,6 @@ const ReviewContent = ({
 	onReviewFilterChange,
 	onReviewSortChange,
 	onMediaFilterChange,
-	onReviewsDataChange,
 	initialMediaFilter,
 	initialReviewSortType,
 	initialReviewRatingFilter,
@@ -92,7 +91,6 @@ const ReviewContent = ({
 		onReviewFilterChange,
 		onReviewSortChange,
 		onMediaFilterChange,
-		onReviewsDataChange,
 		initialMediaFilter,
 		initialReviewSortType,
 		initialReviewRatingFilter,
@@ -136,7 +134,7 @@ const ReviewContent = ({
 	const handleShowAllClick = (e: any) => {
 		e.stopPropagation();
 		onShowAllClick?.();
-		modalRef.current?.open();
+		modalRef?.current?.open();
 	};
 
 	const showReviews = userReviews && userReviews.length > 0;
@@ -188,7 +186,7 @@ const ReviewContent = ({
 					textStyle={'Semantics/Heading/Regular'}
 					className={reviewsHeading}
 				>
-					{strings.REVIEW_SECTION.REVIEW_SECTION_HEADER}
+					{strings.REVIEWS_SECTION.REVIEWS_SECTION_HEADER}
 				</Text>
 
 				<Conditional if={exposeSorting || exposeFiltering}>
@@ -260,7 +258,7 @@ const ReviewContent = ({
 
 								handleFilterChange({ rating, withImages });
 							}}
-							labels={strings.REVIEW_SECTION}
+							labels={strings.REVIEWS_SECTION}
 							getRatingFilterLabel={getRatingFilterLabel}
 							getSortTypeLabel={getSortTypeLabel}
 						/>
@@ -325,7 +323,7 @@ const ReviewContent = ({
 					}
 				>
 					<ReviewEmptyState
-						labels={strings.REVIEW_SECTION}
+						labels={strings.REVIEWS_SECTION}
 						onClick={resetFilters}
 					/>
 				</Conditional>

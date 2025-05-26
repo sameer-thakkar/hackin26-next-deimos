@@ -3,6 +3,8 @@ import type { ConnectedProps } from 'react-redux';
 import { connect } from 'react-redux';
 import type { NextRouter } from 'next/router';
 
+import type { TPinnedReviewsConfig, TReview } from '@headout/espeon/types';
+
 import type { Itinerary } from 'Containers/common/Itinerary/interface';
 
 import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/interface';
@@ -16,7 +18,7 @@ import {
 } from 'Utils/itineraryUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getPrimaryCategoryId, getProductPageTitle } from 'Utils/productUtils';
-import { getReviewsFromStore } from 'Utils/reviewUtils';
+import { getPinnedReviewsConfig, getReviewsFromStore } from 'Utils/reviewUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -93,6 +95,8 @@ type ProductPageElementsProps = {
 	languageCode: string;
 	router: NextRouter;
 	booking?: any;
+	pinnedReviews?: TReview[];
+	pinnedReviewsConfig?: TPinnedReviewsConfig;
 };
 
 class ProductPageElements extends React.Component<ProductPageElementsProps> {
@@ -394,6 +398,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		itineraryData: getItineraries(state, id)?.itineraries,
 		languageCode: getCurrentLanguageCode(state),
 		pricing: getPricing(state, id),
+		pinnedReviews: getReviewsFromStore(state?.reviewStore, id, 'pinned'),
+		pinnedReviewsConfig: getPinnedReviewsConfig(state, id),
 	};
 };
 
