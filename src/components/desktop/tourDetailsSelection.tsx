@@ -5,13 +5,15 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner, Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
 import TourPeopleSection from 'Containers/common/tourPeopleSection';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
 import { getTourSelectionState } from 'Utils/bookingUtils';
@@ -259,10 +261,33 @@ const TourDetailsSelection = ({
 						</TitleLayout>
 					</Conditional>
 					{!!paxSelectionInfo && (
-						<BookPageBanner
-							markdown={paxSelectionInfo}
-							showHeading={false}
-						/>
+						<Box
+							className={css({
+								marginTop: 'space.24',
+							})}
+						>
+							<Banner
+								variant='default'
+								icon={false}
+								content={
+									<ReactMarkdownRenderer
+										markdown={paxSelectionInfo}
+										addOnlyListStyles
+										listOverideStyles={css({
+											'& ul': {
+												ml: 'space.16',
+											},
+											'& li': {
+												'&:first-child': {
+													marginTop: 'space.4',
+												},
+											},
+										})}
+									/>
+								}
+								size='large'
+							/>
+						</Box>
 					)}
 					<TourPeopleSection
 						id={id}

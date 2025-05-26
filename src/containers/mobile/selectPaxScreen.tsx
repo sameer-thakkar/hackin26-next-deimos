@@ -7,6 +7,8 @@ import styled from 'styled-components';
 
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -17,7 +19,7 @@ import PersonSelection, {
 	TourPersonSelectionWrapper,
 } from 'Containers/mobile/personSelection';
 
-import BookPageBanner, { StyledBanner } from 'Components/common/bookPageBanner';
+import { StyledBanner } from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
 import {
 	LivePriceStripContainer,
@@ -25,6 +27,7 @@ import {
 } from 'Components/common/iconTextStrip';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import NewBookPageBanner from 'Components/common/newBookPageBanner';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SwipesheetLevelBooster } from 'Components/common/scarcityBoosters/SwipesheetLevelBooster';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
@@ -562,15 +565,27 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 								: strings.CP_SELECT_NUMBER_OF_TIX}
 						</PaxSelectionHeading>
 					</Conditional>
-					<Conditional
-						if={!!paxSelectionInfo && !booking?.isExperimentalFlow}
-					>
-						<BookPageBanner
-							markdown={paxSelectionInfo}
-							showHeading={false}
-							isExperimentalSelectPage={
-								booking?.isExperimentalFlow
+					<Conditional if={!!paxSelectionInfo}>
+						<Banner
+							variant='default'
+							icon={false}
+							content={
+								<ReactMarkdownRenderer
+									markdown={paxSelectionInfo}
+									addOnlyListStyles
+									listOverideStyles={css({
+										'& ul': {
+											ml: 'space.16',
+										},
+										'& li': {
+											'&:first-child': {
+												marginTop: 'space.4',
+											},
+										},
+									})}
+								/>
 							}
+							size='small'
 						/>
 					</Conditional>
 					<Conditional

@@ -8,9 +8,10 @@ import styled, { keyframes } from 'styled-components';
 import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Icon } from '@headout/eevee';
+import { Banner, Box, Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
+import { css } from '@headout/pixie/css';
 
 import VariantCardList from 'Containers/common/variantCardList';
 
@@ -20,6 +21,7 @@ import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
@@ -117,13 +119,6 @@ const DateList = dynamic(
 		import(
 			/* webpackChunkName: 'DateList' */
 			'Containers/common/horizontalDateList'
-		),
-);
-const BookPageBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'BookPageBanner' */
-			'Components/common/bookPageBanner'
 		),
 );
 const FilterList = dynamic(() =>
@@ -1094,10 +1089,24 @@ class SelectScreen extends React.Component<
 				</Conditional>
 
 				{hasBookPageInstructions && (
-					<BookPageBanner
-						markdown={bookPageInstructions}
-						showGreyBannerBackground
-					/>
+					<Box
+						className={css({
+							paddingX: 'space.16',
+						})}
+					>
+						<Banner
+							variant='default'
+							icon={true}
+							content={
+								<ReactMarkdownRenderer
+									markdown={bookPageInstructions}
+									addOnlyListStyles
+								/>
+							}
+							size='small'
+							title={strings.IMPORTANT_INFORMATION}
+						/>
+					</Box>
 				)}
 
 				<Conditional if={!isOpenDated}>

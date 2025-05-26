@@ -6,15 +6,16 @@ import Router, { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
+import { Banner, Box, Button } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import { notify } from 'Components/common/notify';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import TourDetailsSelection from 'Components/desktop/tourDetailsSelection';
 
@@ -482,7 +483,24 @@ const ComboSelectScreen = () => {
 				<PageWrapper>
 					<div>
 						{hasBookPageInstructions && (
-							<BookPageBanner markdown={bookPageInstructions} />
+							<Box
+								className={css({
+									paddingX: 'space.16',
+								})}
+							>
+								<Banner
+									variant='default'
+									icon={true}
+									content={
+										<ReactMarkdownRenderer
+											markdown={bookPageInstructions}
+											addOnlyListStyles
+										/>
+									}
+									size='large'
+									title={strings.IMPORTANT_INFORMATION}
+								/>
+							</Box>
 						)}
 
 						<TourSelections

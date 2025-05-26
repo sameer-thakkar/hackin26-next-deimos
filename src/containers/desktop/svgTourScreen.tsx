@@ -6,13 +6,15 @@ import { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner, Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import RenderOneOf from 'Components/common/renderOneOf';
 import TitleSelectScreen from 'Components/desktop/titleSelectScreen';
 
@@ -331,10 +333,25 @@ class SvgTourScreen extends React.Component<
 							</BannerWrapper>
 
 							<Conditional if={hasBookPageInstructions}>
-								<BookPageBanner
-									id={id}
-									markdown={bookPageInstructions}
-								/>
+								<Box
+									className={css({
+										maxWidth: '75rem',
+										margin: '0 auto',
+									})}
+								>
+									<Banner
+										variant='default'
+										icon={true}
+										content={
+											<ReactMarkdownRenderer
+												markdown={bookPageInstructions}
+												addOnlyListStyles
+											/>
+										}
+										size='large'
+										title={strings.IMPORTANT_INFORMATION}
+									/>
+								</Box>
 							</Conditional>
 							<DateTimeWrapper
 								// @ts-expect-error TS(2769): No overload matches this call.

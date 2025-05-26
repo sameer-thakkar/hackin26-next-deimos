@@ -9,13 +9,13 @@ import styled, { keyframes } from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import { PaxSelectionSection } from 'Containers/common/paxSelectionSection';
 import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
@@ -23,6 +23,7 @@ import { FilterSelectorWrapper } from 'Components/common/filterSelector/selector
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import { notify } from 'Components/common/notify';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
@@ -1041,11 +1042,24 @@ const SelectScreen = ({
 				</Conditional>
 				<Section ref={datePickerRef}>
 					{hasBookPageInstructions && (
-						<BookPageBanner
-							markdown={bookPageInstructions}
-							showPromoBanner={showPromoBanner}
-							showGreyBannerBackground
-						/>
+						<Box
+							className={css({
+								marginTop: 'space.32',
+							})}
+						>
+							<Banner
+								variant='default'
+								icon={true}
+								content={
+									<ReactMarkdownRenderer
+										markdown={bookPageInstructions}
+										addOnlyListStyles
+									/>
+								}
+								size='large'
+								title={strings.IMPORTANT_INFORMATION}
+							/>
+						</Box>
 					)}
 
 					<Conditional if={!isOpenDated}>

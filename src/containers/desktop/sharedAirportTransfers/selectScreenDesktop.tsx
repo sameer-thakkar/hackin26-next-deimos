@@ -5,17 +5,18 @@ import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import { Banner, Box } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 
 import { ClassCards } from 'Components/common/airportTransfers/sharedTransfersSelectPage/classCards';
 import { NoResultsErrorState } from 'Components/common/airportTransfers/sharedTransfersSelectPage/errorState';
 import { SearchUnit } from 'Components/common/airportTransfers/sharedTransfersSelectPage/searchUnit';
-import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import DateListWrapper from 'Components/common/dateListWrapper';
 import { FadeInAnimate } from 'Components/common/fadeInAnimate';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { LightningSvg } from 'Assets/svg/desktop/lightning';
@@ -375,7 +376,20 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 					</Conditional>
 
 					{!!bookPageInstructions && (
-						<BookPageBanner markdown={bookPageInstructions} />
+						<Box>
+							<Banner
+								variant='default'
+								icon={true}
+								content={
+									<ReactMarkdownRenderer
+										markdown={bookPageInstructions}
+										addOnlyListStyles
+									/>
+								}
+								size='large'
+								title={strings.IMPORTANT_INFORMATION}
+							/>
+						</Box>
 					)}
 
 					<Conditional

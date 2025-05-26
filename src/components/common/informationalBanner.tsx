@@ -1,37 +1,16 @@
 import React from 'react';
 import { withRouter } from 'next/router';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner, Box } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { formatTimeSuffix } from 'Utils/dateUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import { getCancellationPolicyString } from 'Utils/productUtils';
 
 import { INFORMATION_BANNER_TYPE } from 'Constants/constants';
-
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-const InfoBanner = styled.div`
-	display: grid;
-	grid-template-columns: auto 1fr;
-	grid-column-gap: 0.25rem;
-	align-items: center;
-	background-color: ${colors.GREY_DS.G8};
-	color: ${colors.GREY_DS.G3};
-	padding: 0.75rem;
-	padding-right: 0.875rem;
-	border-radius: 0.25rem;
-	margin-bottom: 2rem;
-
-	span {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-	}
-`;
 
 type Props = {
 	cancellationPolicy?: any;
@@ -57,13 +36,20 @@ const InformationalBanner = ({
 	if (!cancellable) return null;
 	return (
 		<Conditional if={type === INFORMATION_BANNER_TYPE.CANCELLATION_INFO}>
-			<InfoBanner>
-				<div className={'content'}>
-					<LSpan className='block'>
-						{formatTimeSuffix(bannerContent)}
-					</LSpan>
-				</div>
-			</InfoBanner>
+			<Box marginBottom={'space.32'}>
+				<Banner
+					variant='default'
+					icon={false}
+					content={
+						<div className={'content'}>
+							<LSpan className='block'>
+								{formatTimeSuffix(bannerContent)}
+							</LSpan>
+						</div>
+					}
+					size={PlatformUtils.isDesktop() ? 'large' : 'small'}
+				/>
+			</Box>
 		</Conditional>
 	);
 };

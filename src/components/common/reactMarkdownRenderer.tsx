@@ -6,6 +6,8 @@ import rehypeRaw from 'rehype-raw';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
+import { css, cx } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -76,6 +78,8 @@ export const ReactMarkdownRenderer = ({
 	metadata,
 	enableExternalLinksPopup = false,
 	disableStyles,
+	addOnlyListStyles = false,
+	listOverideStyles,
 }: {
 	markdown: string;
 	hasTopBorder?: boolean;
@@ -84,6 +88,8 @@ export const ReactMarkdownRenderer = ({
 	metadata?: Record<string, any>;
 	enableExternalLinksPopup?: boolean;
 	disableStyles?: boolean;
+	addOnlyListStyles?: boolean;
+	listOverideStyles?: string;
 }) => {
 	const markdownComponents = useMemo(
 		() =>
@@ -106,6 +112,43 @@ export const ReactMarkdownRenderer = ({
 				: {},
 		[externalLinkPopupHeader],
 	);
+
+	if (addOnlyListStyles) {
+		return (
+			<Box
+				className={cx(
+					css({
+						'& ul': {
+							listStyle: 'inherit',
+							ml: '-space.6',
+						},
+						'& li': {
+							marginBottom: 'space.8',
+							'&:first-child': {
+								marginTop: 'space.4',
+							},
+							'&:last-child': {
+								marginBottom: '0',
+							},
+
+							'&::marker': {
+								color: 'core.grey.800',
+								fontSize: '0.875rem',
+							},
+						},
+					}),
+					listOverideStyles ?? '',
+				)}
+			>
+				<ReactMarkdown
+					components={markdownComponents}
+					rehypePlugins={[rehypeRaw]}
+				>
+					{markdown}
+				</ReactMarkdown>
+			</Box>
+		);
+	}
 
 	if (disableStyles) {
 		return (

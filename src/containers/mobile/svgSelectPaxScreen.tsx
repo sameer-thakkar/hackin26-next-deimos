@@ -5,9 +5,11 @@ import Router, { withRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
-import BookPageBanner from 'Components/common/bookPageBanner';
 import Conditional from 'Components/common/conditional';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import BookingFlowHeader from 'Components/mobile/bookingFlowHeader';
 import CustomHeader from 'Components/mobile/customHeader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
@@ -304,9 +306,26 @@ class SvgSelectPaxScreen extends React.Component<SvgSelectPaxScreenProps> {
 					</Conditional>
 
 					<Conditional if={hasPaxSelectionInfo}>
-						<BookPageBanner
-							markdown={paxSelectionInfo}
-							showHeading={false}
+						<Banner
+							variant='default'
+							icon={false}
+							content={
+								<ReactMarkdownRenderer
+									markdown={paxSelectionInfo}
+									addOnlyListStyles
+									listOverideStyles={css({
+										'& ul': {
+											ml: 'space.16',
+										},
+										'& li': {
+											'&:first-child': {
+												marginTop: '-space.2',
+											},
+										},
+									})}
+								/>
+							}
+							size='small'
 						/>
 					</Conditional>
 					{profileType === PROFILE_TYPE.PER_PERSON ? (

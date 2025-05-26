@@ -10,6 +10,7 @@ import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Banner, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
@@ -20,7 +21,6 @@ import CustomFieldsContainer from 'Containers/desktop/customFields';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import BookingEditSection from 'Components/common/bookingEditSection';
-import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
@@ -36,6 +36,7 @@ import MultiPaymentMethodSelection from 'Components/common/paymentMethods/multiP
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
 import PromoCode from 'Components/common/promoCode';
+import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
@@ -1021,10 +1022,33 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				</Conditional>
 
 				<Conditional if={!!paxSelectionInfo}>
-					<BookPageBanner
-						showHeading={false}
-						markdown={paxSelectionInfo}
-					/>
+					<Box
+						className={css({
+							marginTop: 'space.24',
+						})}
+					>
+						<Banner
+							variant='default'
+							icon={false}
+							content={
+								<ReactMarkdownRenderer
+									markdown={paxSelectionInfo}
+									addOnlyListStyles
+									listOverideStyles={css({
+										'& ul': {
+											ml: 'space.16',
+										},
+										'& li': {
+											'&:first-child': {
+												marginTop: 'space.4',
+											},
+										},
+									})}
+								/>
+							}
+							size='large'
+						/>
+					</Box>
 				</Conditional>
 				{this.getPeopleSectionSection(childrenProps)}
 			</>
