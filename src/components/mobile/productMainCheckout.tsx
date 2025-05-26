@@ -30,7 +30,6 @@ import {
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
-	getBookButtonText,
 	getCheckoutMetadataRequestObject,
 	getSeatNumbers,
 	hasReservedSessionExpired,
@@ -662,13 +661,12 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 	};
 
-	getButtonText = () => getBookButtonText() || strings.CPCB_CONFIRM_N_PAY;
+	getButtonText = () =>
+		strings.CPCB_CONFIRM_N_PAY || strings.CPCB_CONFIRM_N_PAY;
 
 	getButtonAction = () => {
 		return {
-			callToAction: this.state.isBookingDetailsError
-				? strings.CPCB_CONFIRM_N_PAY
-				: this.getButtonText(),
+			callToAction: strings.CPCB_CONFIRM_N_PAY,
 			onClickCallback: this.onClickBook,
 		};
 	};

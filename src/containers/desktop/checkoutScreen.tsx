@@ -60,7 +60,6 @@ import {
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
-	getBookButtonText,
 	getDefaultPaxType,
 	getSeatNumbers,
 	hasReservedSessionExpired,
@@ -1374,7 +1373,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				host={host}
 				productTags={productTags}
 				checkboxState={!this.state.userSubscribed}
-				bookButtonText={getBookButtonText()}
+				bookButtonText={strings.CPCB_CONFIRM_N_PAY}
 			/>
 		);
 	};
@@ -1412,7 +1411,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 											.BOOK_NOW_AT,
 										noPricePayable,
 								  )
-								: getBookButtonText()
+								: strings.CPCB_CONFIRM_N_PAY
 						}
 						showLock
 						deactivated={deactivated}
@@ -1524,7 +1523,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			tourId: selectedTourId,
 		});
 		const childrenProps = this.getChildrenProps();
-		const bookButtonText = getBookButtonText();
+		const bookButtonText = strings.CPCB_CONFIRM_N_PAY;
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 		const dismissTimeoutModal = () => {

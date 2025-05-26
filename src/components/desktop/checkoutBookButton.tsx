@@ -89,7 +89,7 @@ const CheckoutBookButton = ({
 					icon={showLock && <Icon src={lock} height={2} />}
 					primaryText={bookingButtonText}
 					onClick={onBookNowClick}
-					data-qa-marker={bookingButtonText}
+					data-qa-marker='Confirm & pay'
 					state={
 						isButtonLoading || clickToActionLoadingState
 							? 'loading'

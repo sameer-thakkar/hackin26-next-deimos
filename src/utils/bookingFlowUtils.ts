@@ -1400,8 +1400,6 @@ export const getDefaultPaxType = (pricing: any) => {
 	return null;
 };
 
-export const getBookButtonText = () => strings.CPCB_CONFIRM_N_PAY;
-
 export const isMultiTourVariant = (pricing: any, variantId: any) =>
 	pricing?.variants?.find((variant: any) => variant?.id === Number(variantId))
 		?.tours?.length > 1;
