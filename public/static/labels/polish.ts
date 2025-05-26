@@ -705,8 +705,6 @@ export const PL = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Punkty Headout',
-				MESSAGE:
-					'Zarezerwuj kolejną aktywność, żeby zacząć zdobywać punkty.',
 			},
 			INFO: {
 				TITLE: 'Jak działają punkty Headout?',

@@ -141,6 +141,7 @@ export const feedSectionContainerStylesRecipe = cva({
 
 		'& .feed-section-header-title': {
 			textStyle: 'Semantics/Heading/Regular !important',
+			maxWidth: 'calc(100dvw - 130px)',
 		},
 
 		'& .core-section-header': {

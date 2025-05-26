@@ -135,8 +135,8 @@ const VerticalCollectionCard = ({
 					<Image
 						className={styles.imageStyles}
 						src={cardImageUrl}
-						width={343}
-						height={218}
+						width={126}
+						height={168}
 						density={2.1}
 						alt={displayName}
 					/>

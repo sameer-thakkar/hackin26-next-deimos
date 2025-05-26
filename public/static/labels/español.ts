@@ -1050,9 +1050,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			EMPTY_CREDITS: {
 				TITLE: 'Créditos de Headout',
 				NOTE: 'Tienes cero créditos. Reserva experiencias en Headout y consigue créditos. Así de simple.',
-
-				MESSAGE:
-					'Reserva tu próxima experiencia y empieza a ganar créditos.',
 			},
 			INFO: {
 				TITLE: '¿Cómo funcionan los créditos de Headout?',

@@ -267,21 +267,12 @@ class CreditsSectionElements extends React.Component<
 								<CoinSVG />
 							</CreditText>
 						</div>
-						{walletCredits > 0 ? (
+						{walletCredits > 0 && (
 							<div className='total-credits-note'>
 								<LSpan style={{ color: '#444444' }}>
 									{
 										strings.PROFILE_PAGE.CREDITS_SECTION
 											.INFO.MESSAGE
-									}
-								</LSpan>
-							</div>
-						) : (
-							<div className='empty-credits-note'>
-								<LSpan style={{ color: '#6600CC' }}>
-									{
-										strings.PROFILE_PAGE.CREDITS_SECTION
-											.EMPTY_CREDITS.MESSAGE
 									}
 								</LSpan>
 							</div>

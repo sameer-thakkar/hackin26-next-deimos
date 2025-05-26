@@ -192,6 +192,7 @@ const CollectionWrapper = styled.div`
 	.feed-section-header-title {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
+		max-width: calc(100dvw - 130px);
 	}
 
 	.blogs-carousel-container {

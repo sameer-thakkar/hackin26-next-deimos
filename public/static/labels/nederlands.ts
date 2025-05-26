@@ -813,9 +813,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
-
-				MESSAGE:
-					'Boek je volgende ervaring om te beginnen met het verdienen van credits.',
 			},
 			INFO: {
 				TITLE: 'Hoe werken Headout-credits?',

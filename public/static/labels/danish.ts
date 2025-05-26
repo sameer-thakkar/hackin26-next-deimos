@@ -694,8 +694,6 @@ export const DA = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout-points',
-				MESSAGE:
-					'Book din næste oplevelse, og begynd at optjene points.',
 			},
 			INFO: {
 				TITLE: 'Hvordan fungerer Headout-points?',

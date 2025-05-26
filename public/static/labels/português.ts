@@ -1033,9 +1033,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			EMPTY_CREDITS: {
 				TITLE: 'Créditos da Headout',
 				NOTE: 'Você ainda não tem créditos. Reserve experiências com a Headout e ganhe créditos. Simples assim.',
-
-				MESSAGE:
-					'Reserve a sua próxima experiência para começar a ganhar créditos.',
 			},
 			INFO: {
 				TITLE: 'Como funcionam os Créditos da Headout?',

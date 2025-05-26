@@ -695,7 +695,6 @@ export const SV = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout-krediter',
-				MESSAGE: 'Boka nästa upplevelse och börja tjäna krediter.',
 			},
 			INFO: {
 				TITLE: 'Hur fungerar Headout-krediter?',

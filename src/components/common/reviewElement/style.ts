@@ -413,6 +413,6 @@ export const verifiedReviewContainer = pixieCss({
 		height: '[4px]',
 		width: '[4px]',
 		borderRadius: '[radius.50p]',
-		background: 'core.grey.200',
+		background: 'core.grey.700',
 	},
 });

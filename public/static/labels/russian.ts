@@ -708,8 +708,6 @@ export const RU = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Кредиты Headout',
-				MESSAGE:
-					'Забронируйте ваше следующее мероприятия, чтобы начать зарабатывать кредиты.',
 			},
 			INFO: {
 				TITLE: 'Как работают кредиты Headout?',

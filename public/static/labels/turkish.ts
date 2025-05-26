@@ -696,8 +696,6 @@ export const TR = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Kredileri',
-				MESSAGE:
-					'Kredi kazanmaya başlamak için sonraki deneyiminizin rezervasyonunu yapın.',
 			},
 			INFO: {
 				TITLE: 'Headout Kredileri nasıl çalışır?',

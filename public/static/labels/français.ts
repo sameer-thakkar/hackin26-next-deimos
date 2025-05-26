@@ -1078,9 +1078,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			EMPTY_CREDITS: {
 				TITLE: 'Crédits Headout',
 				NOTE: "Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
-
-				MESSAGE:
-					'Réservez votre prochaine expérience pour commencer à gagner des crédits.',
 			},
 			INFO: {
 				TITLE: 'Comment utiliser vos crédits Headout ?',

@@ -829,7 +829,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout Credits',
-				MESSAGE: 'Book your next experience to start earning credits.',
 			},
 			INFO: {
 				TITLE: 'How do Headout Credits work?',

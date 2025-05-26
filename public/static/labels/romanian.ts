@@ -702,8 +702,6 @@ export const RO = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Credite Headout',
-				MESSAGE:
-					'Rezervați-vă următoarea experiență pentru a începe să câștigați credite.',
 			},
 			INFO: {
 				TITLE: 'Cum funcționează creditele Headout?',

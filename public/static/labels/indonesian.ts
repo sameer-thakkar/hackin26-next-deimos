@@ -615,9 +615,6 @@ export const ID = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Kredit Headout',
-
-				MESSAGE:
-					'Pesan pengalaman Anda berikutnya agar mulai mendapatkan kredit.',
 			},
 			INFO: {
 				TITLE: 'Bagaimana cara kerja Kredit Headout?',

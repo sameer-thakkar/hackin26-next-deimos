@@ -691,8 +691,6 @@ export const NO = {
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Headout-kreditter',
-				MESSAGE:
-					'Bestill din neste opplevelse for å begynne å tjene kreditter.',
 			},
 			INFO: {
 				TITLE: 'Hvordan fungerer Headout-kreditter?',
