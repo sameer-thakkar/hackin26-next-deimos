@@ -1,4 +1,3 @@
-import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -9,7 +8,7 @@ import {
 	BackgroundElipse,
 	Banner,
 	BannerContentWrapper,
-	ExperienceTitle,
+	experienceTitleWrapperCss,
 	ReviewSection,
 } from 'Components/common/hopOnHopOff/banner/styles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -19,12 +18,7 @@ import { StarFullSvg } from 'Assets/svg/star';
 import { trackEvent } from 'Utils/analytics';
 import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getHohoDescriptors } from 'Utils/productUtils';
-import {
-	getCurrentLanguageCode,
-	getItineraries,
-	getProduct,
-} from 'Utils/stateUtils';
+import { getCurrentLanguageCode, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -43,26 +37,10 @@ const HopOnHopOffBanner = ({
 	const { query } = useRouter();
 
 	const product = useSelector(state => getProduct(state, query.id));
-	const { itineraries } = useSelector(
-		state => getItineraries(state, query.id) ?? {},
-	);
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const { reviewsDetails, name, summary, microBrandsHighlight } = product;
+	const { reviewsDetails, name } = product;
 	const { averageRating, reviewsCount, showRatings } = reviewsDetails;
-	const { frequency, operatingHours, startStop } =
-		getHohoDescriptors(microBrandsHighlight);
-
-	const routeNames = useMemo(() => {
-		return (
-			itineraries?.map?.(
-				(itinerary: any) =>
-					itinerary?.details?.routeName
-						?.replace?.('Route', '')
-						?.trim?.() ?? '',
-			) ?? []
-		);
-	}, [itineraries]);
 
 	const scrollToReviewSection = () => {
 		const reviewSection = document.getElementById('Ratings & Reviews');
@@ -90,38 +68,11 @@ const HopOnHopOffBanner = ({
 		}
 	};
 
-	const scrollToRoutesSection = () => {
-		const routesSectionTab = document.getElementById(
-			`${strings.HOHO.CONTENT_TABS.Routes}-tab-name`,
-		);
-		const routesSection = document.getElementById('Routes & Schedules');
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.MICROSITE_PAGE_CTA_CLICKED,
-			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'View Label',
-			[ANALYTICS_PROPERTIES.SECTION]: 'Header',
-		});
-		if (isMobile) {
-			if (routesSection) {
-				window.scroll({
-					top:
-						routesSection.getBoundingClientRect().top +
-						(isMobile ? -80 : -157),
-					behavior: 'smooth',
-				});
-			}
-		} else {
-			routesSectionTab?.click?.();
-		}
-	};
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 
 	return (
 		<Banner $showHoHoExperimentV2={showHoHoExperimentV2} id='hoho-banner'>
 			<BannerContentWrapper>
-				<Conditional if={!isMobile}>
-					<BackgroundElipse $position='left' />
-				</Conditional>
-
 				<Conditional if={averageRating && averageRating > 0}>
 					<ReviewSection
 						$showHoHoExperimentV2={showHoHoExperimentV2}
@@ -160,11 +111,17 @@ const HopOnHopOffBanner = ({
 					</ReviewSection>
 				</Conditional>
 
-				<ExperienceTitle $showHoHoExperimentV2={showHoHoExperimentV2}>
+				<h1
+					className={experienceTitleWrapperCss({
+						showHoHoExperimentV2: showHoHoExperimentV2,
+					})}
+				>
 					{name}
-				</ExperienceTitle>
+				</h1>
 
-				<BackgroundElipse $position='right' />
+				<Conditional if={isMobile}>
+					<BackgroundElipse $position='right' />
+				</Conditional>
 			</BannerContentWrapper>
 		</Banner>
 	);

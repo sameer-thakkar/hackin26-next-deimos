@@ -9,12 +9,12 @@ import { COLORS } from '@headout/fresh-aer/src/constants/colors';
 import { css } from '@headout/pixie/css';
 
 import Calendar from 'Containers/common/calendar';
+import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import HopOnHopOffContentSection from 'Containers/desktop/hopOnHopOff/contentSection';
 
 import Conditional from 'Components/common/conditional';
 import { useDvtPicker } from 'Components/common/DvtPicker';
 import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
-import HopOnHopOffHeader from 'Components/common/hopOnHopOff/header';
 import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import {
@@ -290,12 +290,7 @@ const HopOnHopOffSelectScreen = ({
 				overflowX: 'clip',
 			})}
 		>
-			<HopOnHopOffHeader
-				showHoHoExperimentV2
-				showHopOnHopOffRevampExperiment={
-					showHopOnHopOffRevampExperiment
-				}
-			/>
+			<BookingFlowHeader isStickyHeader={false} />
 			<HopOnHopOffBanner
 				showHoHoExperimentV2={false}
 				showHopOnHopOffRevampExperiment

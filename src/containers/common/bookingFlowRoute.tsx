@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter, withRouter } from 'next/router';
@@ -407,7 +407,7 @@ const BookingFlowRouteScreen = ({
 
 	const dispatch = useDispatch();
 
-	useEffect(() => {
+	useLayoutEffect(() => {
 		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
 			if (
 				checkSelectPageExperimentEligibility({

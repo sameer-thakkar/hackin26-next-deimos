@@ -3,6 +3,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -10,14 +11,13 @@ export const Banner = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-	padding: 1rem;
-	padding-top: 0.625rem;
-	background-color: #150029;
+	padding: 24px 1rem 8px;
 	z-index: 1;
 	position: relative;
 	overflow: hidden;
 
 	@media (max-width: 768px) {
+		background-color: #150029;
 		margin-top: -1px;
 		padding: 1.25rem 1rem 1.25rem;
 		${({ $showHoHoExperimentV2 }) =>
@@ -89,19 +89,23 @@ export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	}
 `;
 
-export const ExperienceTitle = styled.h1<{ $showHoHoExperimentV2: boolean }>`
-	max-width: 43.125rem;
-	${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)}
-	color: ${COLORS.BRAND_COLORS.WHITE};
-
-	@media (max-width: 768px) {
-		max-width: 100%;
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2
-				? getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)
-				: getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
-	}
-`;
+export const experienceTitleWrapperCss = ({
+	showHoHoExperimentV2,
+}: {
+	showHoHoExperimentV2: boolean;
+}) =>
+	css({
+		maxWidth: '50rem',
+		textStyle: 'Semantics/Heading/Large',
+		color: 'semantic.text.grey.1',
+		'@media (max-width: 768px)': {
+			textStyle: showHoHoExperimentV2
+				? 'Semantics/Heading/Small'
+				: 'Semantics/Heading/Regular',
+			color: 'semantic.text.white',
+			maxWidth: '100%',
+		},
+	});
 
 export const DescriptorSection = styled.div`
 	display: flex;

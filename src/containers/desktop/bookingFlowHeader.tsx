@@ -27,7 +27,7 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import HeaderLoginBox from './headerLoginBox';
 
-const CheckoutHeader = styled.div`
+export const CheckoutHeader = styled.div`
 	top: 0;
 	z-index: 999;
 	.core-loading-dots {
@@ -70,6 +70,7 @@ type BookingFlowHeaderElementProps = {
 	isConfirmationStage?: boolean;
 	isSeatmap?: boolean;
 	lang: string;
+	isStickyHeader?: boolean;
 };
 
 const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
@@ -122,6 +123,7 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 		booking: { instantCheckout },
 		// @ts-expect-error TS(2339): Property 'headerRef' does not exist on type 'Reado... Remove this comment to see the full error message
 		headerRef,
+		isStickyHeader = true,
 	} = props;
 
 	const { showWrapper } = loginConfig ?? {};
@@ -129,7 +131,9 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 	return (
 		<CheckoutHeader
 			id='checkout-header'
-			className={`border-b border-b-default border-chalk sticky z-full w-full bg-white min-width-1248 `}
+			className={`border-b border-b-default border-chalk z-full w-full bg-white min-width-1248 ${
+				isStickyHeader ? 'sticky' : ''
+			}`}
 			ref={headerRef}
 		>
 			<HeaderContainer>
