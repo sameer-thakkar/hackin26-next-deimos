@@ -200,6 +200,7 @@ export const SwipesheetTitle = ({
 				height={20}
 				onClick={handleCloseButtonClick}
 				className={closeButtonStyles}
+				data-qa-marker='mobile-popup-close-button'
 			/>
 		</div>
 	);
