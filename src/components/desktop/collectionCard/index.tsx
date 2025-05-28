@@ -82,7 +82,6 @@ const CollectionCard = ({
 		});
 		onCardClick?.();
 	};
-
 	return (
 		<CollectionContainerWrapper
 			onClick={onClick}
@@ -111,6 +110,7 @@ const CollectionCard = ({
 						href={collectionUrlAsPath}
 						aria-label={displayName}
 						target='_blank'
+						onClick={e => e.preventDefault()}
 					>
 						<LSpan
 							className='collection-name'

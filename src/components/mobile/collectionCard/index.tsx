@@ -25,6 +25,7 @@ import { StarSvg } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+import { getCollectionPageUrl } from 'Utils/collectionsUtils';
 import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCardById,
@@ -88,7 +89,7 @@ const CollectionCard = ({
 	}, [isOnScreen]);
 
 	const onClick = () => {
-		router.push(collectionUrlAsPath);
+		router.push(getCollectionPageUrl(id));
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,

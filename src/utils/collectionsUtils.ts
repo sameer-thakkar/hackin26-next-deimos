@@ -937,3 +937,7 @@ export const getCollectionSectionTGIDs = (
 	}
 	return collection.collectionSectionProductMap[sectionType].tourGroupIds;
 };
+
+export const getCollectionPageUrl = (collectionId: string) => {
+	return `/collection/${collectionId}`;
+};
