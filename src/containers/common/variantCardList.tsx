@@ -192,6 +192,7 @@ const VariantCardList = ({
 		if (
 			!isDesktop &&
 			(routeToNextStepOnVariantClick || !isSingleTimeSlot) &&
+			tourId &&
 			!isNextAvailableDateClicked
 		) {
 			const stage = BOOKING_FLOW_STAGE.SELECT;
