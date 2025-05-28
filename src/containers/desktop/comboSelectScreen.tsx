@@ -485,7 +485,7 @@ const ComboSelectScreen = () => {
 						{hasBookPageInstructions && (
 							<Box
 								className={css({
-									paddingX: 'space.16',
+									marginTop: 'space.32',
 								})}
 							>
 								<Banner
