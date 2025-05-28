@@ -423,6 +423,13 @@ const handleDataFetchError = (err: any) => (dispatch: any) => {
 	return Promise.reject(err);
 };
 
+export const triggerItineraryRequest = async (piid: string) => {
+	const response = await fetch(
+		`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`,
+	);
+	return response.json();
+};
+
 /**
  * Creates fetchItineraryDetails function that fetches Booking info for a particular Public Itinerary Id
  * @param lang - Client Language
@@ -434,8 +441,7 @@ export const fetchItineraryDetails =
 	({ lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
 	(dispatch: any) => {
 		dispatch(incrementAPICount());
-		return fetch(`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`)
-			.then(response => response.json())
+		return triggerItineraryRequest(piid)
 			.then(json => {
 				const { bookings } = json;
 				const isCombo = bookings.length > 1;

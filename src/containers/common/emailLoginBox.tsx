@@ -69,6 +69,7 @@ type EmailLoginBoxSectionProps = {
 	sendLoginEmail?: (...args: any[]) => any;
 	host?: string;
 	router?: any;
+	autoFocus?: boolean;
 };
 
 type EmailLoginBoxSectionState = any;
@@ -134,6 +135,7 @@ class EmailLoginBoxSection extends React.Component<
 
 	render() {
 		const { isSending, email } = this.state;
+		const { autoFocus } = this.props;
 		return (
 			<EmailLoginBoxWrapper className='email-login-box-wrapper'>
 				<LH3>{strings.CNF_CONTINUE.TITLE.EMAIL}</LH3>
@@ -146,7 +148,7 @@ class EmailLoginBoxSection extends React.Component<
 					name='email-login'
 					value={email}
 					onChange={value => this.setEmail(value)}
-					autoFocus={true}
+					autoFocus={autoFocus ?? true}
 					errorText={strings.EMAIL_LOGIN.INVALID}
 					forceValidate={false}
 					validationFunc={checkEmail}
@@ -185,6 +187,7 @@ const EmailLoginBox = withRouter(
 	ConnectedEmailLoginBox,
 ) as React.ComponentType<{
 	onSend?: (email: string) => void;
+	autoFocus?: boolean;
 }>;
 
 export default EmailLoginBox;

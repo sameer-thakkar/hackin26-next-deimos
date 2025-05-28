@@ -1,23 +1,32 @@
 import React from 'react';
 import { connect } from 'react-redux';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import {
+	highlightStyles,
+	LoginModalWrapper,
+	subtitleStyles,
+	titleStyles,
+} from 'Containers/common/loginModal/styles';
+import {
+	getAppleParams,
+	getGoogleParams,
+} from 'Containers/common/loginModal/utils';
+
 import Conditional from 'Components/common/conditional';
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginEmailSent from 'Components/common/loginEmailSent';
 import LoginWrapper from 'Components/common/loginWrapper';
 import Modal from 'Components/common/modal';
 
 import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
+import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import {
+	getCampaignDetails,
+	getLoginModalFlowType,
 	getUser,
 	isLoginModalOpen,
 	isSaveCardFlowEnabled,
@@ -29,179 +38,15 @@ import {
 import {
 	closeLoginModal,
 	isSaveCardFlowEnabled as resetIsSaveCardFlowEnabled,
+	setLoginModalFlowType,
 	shouldHideEmailLogin as resetShouldHideEmailLogin,
 } from 'Actions/user';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { LOGIN_MODAL_FLOW_TYPE, LOGIN_OPTION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
-import EmailLoginBox from './emailLoginBox';
-
-const LoginModalWrapper = styled.div`
-	.core-modal-container {
-		background: rgba(0, 0, 0, 0.4);
-		cursor: pointer;
-
-		.core-modal-content {
-			min-width: auto;
-			min-height: auto;
-			padding: 1.5rem;
-			border-radius: 0.5rem;
-			cursor: initial;
-
-			.login-modal {
-				width: 25.5rem;
-				display: grid;
-				grid-template: 'title close' 'subtitle close' 'oauth-login oauth-login' 'divider divider' 'email-login email-login' / auto min-content;
-
-				.login-modal-exit {
-					grid-area: close;
-					cursor: pointer;
-
-					svg {
-						height: 1rem;
-						width: 1rem;
-					}
-				}
-
-				.email-sent-svg {
-					height: 2.5rem;
-					width: 2.5rem;
-					margin-bottom: 0.625rem;
-				}
-
-				.login-wrapper {
-					grid-area: oauth-login;
-					margin-top: 1.5rem;
-					display: grid;
-				}
-
-				.fb-login-button,
-				.google-login-button {
-					height: 3rem;
-				}
-
-				.login-modal-divider {
-					grid-area: divider;
-					margin: 2rem 0;
-					color: ${colors.GREY_DS.G3};
-					display: flex;
-					align-items: center;
-					text-transform: uppercase;
-					${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_XS)};
-
-					&::before,
-					&::after {
-						content: '';
-						flex-grow: 1;
-						background: ${colors.GREY_DS.G6};
-						height: 1px;
-					}
-
-					&::before {
-						margin: 0.125rem 0.3125rem 0 0;
-					}
-
-					&::after {
-						margin: 0.125rem 0 0 0.3125rem;
-					}
-				}
-
-				.email-login-box-wrapper {
-					grid-area: email-login;
-				}
-			}
-		}
-	}
-
-	&.expanded-modal {
-		.core-modal-content {
-			width: 100%;
-			bottom: 0;
-			position: fixed;
-			border-radius: 0.5rem 0.5rem 0 0;
-			padding: 1rem 1rem 2rem 1rem;
-
-			.login-modal {
-				width: 100%;
-				height: 100%;
-				display: block;
-				overflow-y: hidden;
-				position: relative;
-
-				.login-modal-exit {
-					position: absolute;
-					right: 0;
-					top: 4px;
-					cursor: pointer;
-				}
-
-				.email-login-box-wrapper {
-					display: grid;
-					grid-template-areas: 'title' 'subtitle' 'field' 'cta';
-					grid-template-rows: repeat(4, min-content);
-					height: 100%;
-					padding: 0 0 1.25rem;
-
-					h3 {
-						grid-area: title;
-					}
-
-					.input-field-validated-wrapper {
-						grid-area: field;
-
-						input {
-							padding: 0.625rem 0.3125rem;
-						}
-					}
-
-					p {
-						grid-area: subtitle;
-						font-size: 0.75rem;
-					}
-
-					.send-email-button {
-						grid-area: cta;
-						height: fit-content;
-						align-self: end;
-						border: none;
-						padding: 0.625rem 0;
-
-						span {
-							font-size: 0.875rem;
-							font-weight: normal;
-						}
-
-						&:focus {
-							outline: 0;
-						}
-					}
-				}
-
-				.email-sent-wrapper {
-					margin-top: 6.25rem;
-				}
-
-				.continue-browsing {
-					padding: 0.625rem;
-					margin-top: 1.875rem;
-					border: 1px solid ${colors.PURPS};
-					border-radius: 2px;
-					background: none;
-
-					span {
-						color: ${colors.PURPS};
-						font-size: 0.875rem;
-						line-height: 0.875rem;
-						font-weight: bold;
-					}
-				}
-			}
-		}
-	}
-`;
+import EmailLoginBox from '../emailLoginBox';
 
 type LoginModalProps = {
 	onClose: (...args: any[]) => any;
@@ -212,33 +57,30 @@ type LoginModalProps = {
 	showAppleLogin?: boolean;
 	shouldHideEmailLogin?: boolean;
 	isSaveCardFlowEnabled?: boolean;
+	flowType?: string;
+	campaignDetails?: any;
 	resetShouldHideEmailLogin: (...args: any[]) => any;
 	resetIsSaveCardFlowEnabled: (...args: any[]) => any;
+	resetLoginModalFlowType: (...args: any[]) => any;
 };
 
 type LoginModalState = any;
-
-const titleStyles = css({
-	textStyle: 'Semantics/Heading/Medium',
-	paddingBottom: '0.75rem',
-	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/Heading/Regular',
-	},
-});
-
-const subtitleStyles = css({
-	textStyle: 'Semantics/UI Label/Medium',
-	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/UI Label/Small',
-		paddingTop: '0.75rem',
-	},
-});
 
 class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	state = {
 		email: '',
 		isMobile: !PlatformUtils.isDesktop(),
 	};
+
+	componentDidMount() {
+		if (this.props.flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
+			trackEvent({
+				eventName:
+					ANALYTICS_EVENTS.TOFU_COUPON_CODE
+						.TOFU_SIGN_IN_SWIPESHEET_VIEWED,
+			});
+		}
+	}
 
 	componentDidUpdate(prevProps: LoginModalProps) {
 		const { isOpen, location } = this.props;
@@ -257,35 +99,88 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 		this.triggerClose();
 	}
 
-	onSend = (email: any) => this.setState({ email });
+	onSend = (email: any) => {
+		this.setState({ email });
+		if (this.props.flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
+			trackEvent({
+				eventName:
+					ANALYTICS_EVENTS.TOFU_COUPON_CODE
+						.TOFU_SIGN_IN_SWIPESHEET_CTA_CLICKED,
+				[ANALYTICS_PROPERTIES.CTA_TYPE]: LOGIN_OPTION.EMAIL,
+			});
+		}
+	};
 
 	getLoginModalContent = (user: any) => {
 		const { isSaveCardFlowEnabled } = this.props;
-		const title = isSaveCardFlowEnabled
-			? strings.SAVED_CARDS.LOGIN_MODAL.TITLE
-			: strings.LOGIN_MODAL.TITLE;
 		const subtitle = isSaveCardFlowEnabled
 			? strings.SAVED_CARDS.LOGIN_MODAL.SUBTITLE
 			: strings.LOGIN_MODAL.SUBTITLE;
 
 		return (
 			<>
-				<LH2 className={titleStyles}>{title}</LH2>
-
-				<LP className={subtitleStyles}>{subtitle}</LP>
+				<Text
+					as='h2'
+					className={titleStyles({
+						flowType: this.props.flowType,
+					})}
+				>
+					{this.getTitle()}
+				</Text>
+				<Conditional
+					if={this.props.flowType !== LOGIN_MODAL_FLOW_TYPE.CAMPAIGN}
+				>
+					<Text as='p' className={subtitleStyles}>
+						{subtitle}
+					</Text>
+				</Conditional>
 				<LoginWrapper
 					user={user}
 					showGoogleLogin={this.props.showGoogleLogin}
 					showAppleLogin={this.props.showAppleLogin}
 					hideEmailButton
 					addDivider={!this.props.shouldHideEmailLogin}
+					googleProps={getGoogleParams(this.props.flowType)}
+					appleProps={getAppleParams(this.props.flowType)}
 				/>
 
 				<Conditional if={!this.props.shouldHideEmailLogin}>
-					<EmailLoginBox onSend={this.onSend} />
+					<EmailLoginBox
+						onSend={this.onSend}
+						autoFocus={
+							this.props.flowType !==
+							LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
+						}
+					/>
 				</Conditional>
 			</>
 		);
+	};
+
+	getTitle = (): React.ReactNode => {
+		const { isSaveCardFlowEnabled, flowType } = this.props;
+		const { discountInfo } = this.props.campaignDetails;
+
+		if (isSaveCardFlowEnabled) {
+			return strings.SAVED_CARDS.LOGIN_MODAL.TITLE;
+		}
+
+		switch (flowType) {
+			case LOGIN_MODAL_FLOW_TYPE.CAMPAIGN:
+				return (
+					<>
+						{strings.CAMPAIGN.SIGN_IN_TO_CLAIM}{' '}
+						<Text as='span' className={highlightStyles}>
+							{strings.formatString(
+								strings.CAMPAIGN.OFF_PERCENT,
+								discountInfo.discountValue,
+							)}
+						</Text>
+					</>
+				);
+			default:
+				return strings.LOGIN_MODAL.TITLE;
+		}
 	};
 
 	triggerClose = () => {
@@ -293,6 +188,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 			this.props.onClose();
 			this.props.resetShouldHideEmailLogin(false);
 			this.props.resetIsSaveCardFlowEnabled(false);
+			this.props.resetLoginModalFlowType();
 		});
 	};
 
@@ -326,12 +222,12 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 										className='continue-browsing'
 										onClick={this.triggerClose}
 									>
-										<LSpan>
+										<Text as='span'>
 											{
 												strings.LOGIN_MODAL
 													.CONTINUE_BROWSING
 											}
-										</LSpan>
+										</Text>
 									</button>
 								</Conditional>
 							</>
@@ -340,7 +236,14 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 							this.getLoginModalContent()
 						)}
 					</div>
-					<Conditional if={isMobile && !email}>
+					<Conditional
+						if={
+							isMobile &&
+							!email &&
+							this.props.flowType !==
+								LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
+						}
+					>
 						<MobileHorizontalDivider />
 					</Conditional>
 				</Modal>
@@ -356,12 +259,15 @@ const mapStateToProps = (state: any) => ({
 	showAppleLogin: showAppleLoginButton(state),
 	shouldHideEmailLogin: shouldHideEmailLogin(state),
 	isSaveCardFlowEnabled: isSaveCardFlowEnabled(state),
+	flowType: getLoginModalFlowType(state),
+	campaignDetails: getCampaignDetails(state),
 });
 
 const mapDispatchToProps = {
 	onClose: closeLoginModal,
 	resetShouldHideEmailLogin: resetShouldHideEmailLogin,
 	resetIsSaveCardFlowEnabled: resetIsSaveCardFlowEnabled,
+	resetLoginModalFlowType: () => setLoginModalFlowType(''),
 };
 
 export default connect(mapStateToProps, mapDispatchToProps)(LoginModal);

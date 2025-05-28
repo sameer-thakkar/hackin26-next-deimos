@@ -1,6 +1,6 @@
 /* eslint-disable no-console */
 import React, { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import cookies from 'nookies';
@@ -16,6 +16,7 @@ import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode, getProductFeatureFlags } from 'Utils/stateUtils';
 
+import { markCampaignClaimed } from 'Thunks/campaign';
 import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
 
@@ -133,6 +134,7 @@ const isMobile = !PlatformUtils.isDesktop();
 
 const ConfirmationPage = () => {
 	const router = useRouter();
+	const dispatch = useDispatch();
 	const { piid, showPaymentDetails, trackConversion, id } = router.query;
 	const [multiCityVariant, setMultiCityVariant] = useState('');
 	const cartExperimentParamValues = useCartExperimentParamValues({
@@ -146,6 +148,12 @@ const ConfirmationPage = () => {
 			return false;
 		});
 	}, []);
+
+	useEffect(() => {
+		if (piid && typeof piid === 'string') {
+			dispatch(markCampaignClaimed(piid));
+		}
+	}, [piid]);
 
 	useEffect(() => {
 		if (isMobile) return;

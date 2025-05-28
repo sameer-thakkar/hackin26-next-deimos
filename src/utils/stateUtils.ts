@@ -1330,3 +1330,11 @@ export const getCloudFrontCountryCode = (state: any) => {
 export const getPageLoaderCount = (state: any) => {
 	return state?.page?.pageLoaderCount || 0;
 };
+
+export const getCampaignDetails = (state: any) => {
+	return state?.campaignStore;
+};
+
+export const getLoginModalFlowType = (state: any) => {
+	return state?.user?.loginModalFlowType;
+};

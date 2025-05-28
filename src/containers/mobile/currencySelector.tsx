@@ -79,6 +79,8 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 					currencyCode,
 				),
 				3000,
+				undefined,
+				99999,
 			);
 			if (isHeader) {
 				setCurrencyCookie(currencyCode);

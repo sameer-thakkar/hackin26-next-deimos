@@ -68,3 +68,8 @@ export const setSandboxID = ({ hsid }) => ({
 	type: ActionTypes.SET_SANDBOX_ID,
 	hsid,
 });
+
+export const setLoginModalFlowType = (flowType: string) => ({
+	type: ActionTypes.SET_LOGIN_MODAL_FLOW_TYPE,
+	flowType,
+});

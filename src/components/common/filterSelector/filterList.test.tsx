@@ -1,3 +1,4 @@
+import { screen } from '@testing-library/react';
 import { renderWithEnv } from 'Tests/helper';
 
 import {
@@ -5,9 +6,8 @@ import {
 	initialStateForPropertySelection,
 } from 'Constants/mocks/tourFilterState';
 
-import { FilterSelectorWrapper } from './selectorWrapper';
 import { FilterList } from './filterList';
-import { screen } from '@testing-library/react';
+import { FilterSelectorWrapper } from './selectorWrapper';
 
 describe('desktop >> guidedTourLanguageList', () => {
 	const productId = '9179';

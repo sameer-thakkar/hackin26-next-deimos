@@ -37,6 +37,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			location: PropTypes.object,
 			onUrgencyBannerRemove: PropTypes.func,
 			onUrgencyBannerCouponApplied: PropTypes.func,
+			campaignDetails: PropTypes.object,
 		};
 		state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
@@ -127,6 +128,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 					onUrgencyBannerRemove(true);
 					onUrgencyBannerCouponApplied(false);
 				}
+
 				this.disableRouteChangeConfirmation();
 
 				bookingFlowPush({
@@ -157,23 +159,44 @@ function propsGetterWrapper(WrappedComponent: any) {
 				});
 			}
 
+			const { campaignDetails, user } = this.props as any;
 			const { type: urgencyBannerType, c: urgencyBannerCoupon } =
 				urgencyBannerInfoFromStore ?? {};
+			const { autoApplied, isHOCOSuccessPopupShown } = this.state;
+
 			if (
 				urgencyBannerCoupon &&
 				urgencyBannerType === 'PROMO_AUTO' &&
 				!location?.pathname.includes('/checkout/pax') &&
 				breakup
 			) {
-				if (!this.state.autoApplied && !isApplied) {
+				if (!autoApplied && !isApplied) {
 					this.setState({ autoApplied: true }, () => {
 						onSetPromoCode(urgencyBannerInfoFromStore.c);
 						onPromoCodeApply({ id, booking });
 					});
-				} else if (!this.state.isHOCOSuccessPopupShown && isApplied) {
+				} else if (!isHOCOSuccessPopupShown && isApplied) {
 					this.setState({ isHOCOSuccessPopupShown: true }, () => {
 						onUrgencyBannerCouponApplied(true);
 					});
+				}
+			} else if (
+				!urgencyBannerCoupon &&
+				campaignDetails?.discountInfo &&
+				campaignDetails?.autoApplied &&
+				!!user &&
+				!location?.pathname.includes('/checkout/pax') &&
+				breakup
+			) {
+				if (!autoApplied && !isApplied) {
+					this.setState({ autoApplied: true }, () => {
+						onSetPromoCode(
+							campaignDetails.discountInfo.discountCode,
+						);
+						onPromoCodeApply({ id, booking });
+					});
+				} else if (!isHOCOSuccessPopupShown && isApplied) {
+					this.setState({ isHOCOSuccessPopupShown: true });
 				}
 			}
 		}

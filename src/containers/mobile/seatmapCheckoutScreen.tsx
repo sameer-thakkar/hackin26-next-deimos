@@ -7,7 +7,9 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
 
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { read } from 'Utils/localStorageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
+import { getIsApplied } from 'Utils/promoUtils';
 
 import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
 
@@ -32,12 +34,41 @@ function propsGetterWrapper(WrappedComponent: any) {
 			paymentCard: PropTypes.object,
 		};
 
+		state = { autoApplied: false };
+
 		componentDidMount() {
 			this.triggerStageChange();
 		}
 
 		componentDidUpdate() {
 			this.triggerStageChange();
+			const urgencyBannerInfoFromStore = read('@UrgencyBanner');
+			const { c: urgencyBannerCoupon } = urgencyBannerInfoFromStore ?? {};
+			const { autoApplied } = this.state;
+			const {
+				campaignDetails,
+				user,
+				breakup,
+				booking,
+				onSetPromoCode,
+				onPromoCodeApply,
+			} = this.props as any;
+			const isApplied = getIsApplied(booking);
+			const { id } = booking;
+			if (
+				!urgencyBannerCoupon &&
+				campaignDetails?.discountInfo &&
+				campaignDetails?.autoApplied &&
+				!!user &&
+				breakup &&
+				!autoApplied &&
+				!isApplied
+			) {
+				this.setState({ autoApplied: true }, () => {
+					onSetPromoCode(campaignDetails.discountInfo.discountCode);
+					onPromoCodeApply({ id, booking });
+				});
+			}
 		}
 
 		onDateChange = (date: any) => {

@@ -66,6 +66,7 @@ const PAYMENT_RETRY_EXPERIMENT_DWEB = 'Payment Retry Experiment Dweb';
 const PAYMENT_RETRY_EXPERIMENT_MWEB = 'Payment Retry Experiment Mweb';
 const PINNED_REVIEWS_EXPERIMENT = 'Pinned Reviews Experiment';
 const MWEB_DROPS_EXPERIMENT = 'Mweb Drops Experiment';
+const TOFU_COUPON_CODE_EXPERIMENT = 'Tofu Coupon Code Experiment';
 const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
 
 export const EXPERIMENT_NAMES = {
@@ -99,6 +100,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
 	TOFU_CITY_PAGE_M5,
+	TOFU_COUPON_CODE_EXPERIMENT,
 };
 
 export const EXPERIMENTS = {
@@ -236,6 +238,11 @@ export const EXPERIMENTS = {
 		TOFU_CITY_PAGE_M5,
 		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
 		[50, 50],
+	),
+	[TOFU_COUPON_CODE_EXPERIMENT]: new Experiment(
+		TOFU_COUPON_CODE_EXPERIMENT,
+		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

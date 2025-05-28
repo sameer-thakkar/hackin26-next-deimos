@@ -271,6 +271,7 @@ export const TIME = {
 	SECONDS_IN_HOUR: 60 * 60,
 	SECONDS_IN_MINUTE: 60,
 	IN_YEARS: 365 * 24 * 60 * 60 * 1000,
+	IN_WEEK: 7 * 24 * 60 * 60 * 1000,
 	IN_DAYS: 24 * 60 * 60 * 1000,
 	IN_HOURS: 60 * 60 * 1000,
 	IN_MINUTES: 60 * 1000,
@@ -422,6 +423,9 @@ export const COOKIE = {
 	RETRY_PAYMENT_FAILURE_URL: 'retry-payment-failure-url',
 	RETRY_PAYMENT_FAILURE_MESSAGE: 'retry-payment-failure-message',
 	MIXPANEL_REPLAY: 'mixpanel-replay',
+	DISCOUNT_CAMPAIGN: 'discount-campaign',
+	EXPIRED_OR_HAS_CLAIMED_CAMPAIGN: 'expired-or-has-claimed-campaign',
+	CAMPAIGN_EXPIRY: 'campaign-expiry',
 };
 
 export const PROMOTION_TYPES = {
@@ -2564,6 +2568,7 @@ export const CHECKOUT_DATE_TIME_DELIMITER = '•';
 export const COUPON_ERROR = {
 	TITLE: 'Coupon Error',
 	LOGIN_ERROR_CODE: 'CAL-0408',
+	LIMIT_REACHED_ERROR_CODE: 'CAL-0415',
 };
 
 export const DISABLE_SELECT_PAGE_COLLECTIONS = [1011, 1019, 1143];
@@ -3830,6 +3835,9 @@ export const LEGAL_NOTICE_FIELDS: {
 	{ key: 'POSTAL_ADD', isArray: true },
 ];
 
+export const LOGIN_MODAL_FLOW_TYPE = {
+	CAMPAIGN: 'campaign',
+};
 export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];
 
 export const SUPPORT_PHONE_NUMBERS = [

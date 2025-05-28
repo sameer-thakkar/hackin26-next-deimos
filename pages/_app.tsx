@@ -25,6 +25,7 @@ import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import ServiceWorker from 'Components/common/serviceWorker';
+import { checkAndApplyExistingCampaign } from 'Components/mobile/campaign/utils';
 
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
@@ -206,6 +207,22 @@ const PerformanceMonitor = dynamic(
 		import('Components/common/performanceMonitor').then(
 			m => m.PerformanceMonitor,
 		),
+	{ ssr: false },
+);
+
+const CampaignStickyBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CampaignStickyBanner' */ 'Components/mobile/campaign'
+		).then(m => m.CampaignStickyBanner),
+	{ ssr: false },
+);
+
+const CampaignAppliedBottomSheet = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CampaignAppliedBottomSheet' */ 'Components/mobile/campaign'
+		).then(mod => mod.CampaignAppliedBottomSheet),
 	{ ssr: false },
 );
 
@@ -891,7 +908,9 @@ class AppElements extends App<Props> {
 								isDesktop={PlatformUtils.isDesktop()}
 							/>
 							<NotificationToast />
-
+							<Conditional if={pageLoaded}>
+								<CampaignStickyBanner />
+							</Conditional>
 							<ConditionalBiLinkBanner
 								showBiLinkBanner={
 									!isBiLinkGeneratorPage && pageLoaded
@@ -972,6 +991,7 @@ class AppElements extends App<Props> {
 						<Conditional if={!isSeatmapSelectPage}>
 							<PerformanceMonitor />
 						</Conditional>
+						<CampaignAppliedBottomSheet />
 					</Provider>
 				</QueryClientProvider>
 			</StyleSheetManager>
@@ -1193,6 +1213,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);
+
+		checkAndApplyExistingCampaign(ctx, deviceType);
 
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),

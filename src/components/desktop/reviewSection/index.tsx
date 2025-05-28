@@ -3,7 +3,8 @@ import { connect } from 'react-redux';
 
 import { Text } from '@headout/eevee';
 import { Modal } from '@headout/espeon/components/common/Modal';
-import { EReviewSortType, EReviewRatingFilter } from '@headout/espeon/types';
+import type { EReviewRatingFilter} from '@headout/espeon/types';
+import {EReviewSortType } from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -14,7 +15,6 @@ import type { TReviewContentProps } from 'Components/desktop/reviewSection/compo
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
-import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
 import { strings } from 'Constants/strings';
 

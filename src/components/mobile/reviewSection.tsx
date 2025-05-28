@@ -31,7 +31,6 @@ import {
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
-import type { TReviewMediasResponse } from 'ReduxTypes/review';
 
 import {
 	ANALYTICS_EVENTS,

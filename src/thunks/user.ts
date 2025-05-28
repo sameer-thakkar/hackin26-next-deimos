@@ -253,11 +253,10 @@ export const signOut = () => (dispatch: any, getState: any) => {
 			if (json.success !== true) {
 				throw new Error('Logout failed');
 			}
-
-			Cookies.destroy(null, COOKIE.USER_PROFILE_TYPE);
-			Cookies.destroy(null, COOKIE.IS_SIGNED_IN);
-			Cookies.destroy(null, COOKIE.HEADOUT_ACCESS_TOKEN);
-			Cookies.destroy(null, COOKIE.LOGIN_SUCCESS_TRACKER);
+			Cookies.destroy(null, COOKIE.USER_PROFILE_TYPE, { path: '/' });
+			Cookies.destroy(null, COOKIE.IS_SIGNED_IN, { path: '/' });
+			Cookies.destroy(null, COOKIE.HEADOUT_ACCESS_TOKEN, { path: '/' });
+			Cookies.destroy(null, COOKIE.LOGIN_SUCCESS_TRACKER, { path: '/' });
 
 			dispatch(deleteUserDetails());
 		})

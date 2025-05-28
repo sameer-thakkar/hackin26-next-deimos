@@ -3306,6 +3306,20 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
 	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
+
+	CAMPAIGN: {
+		COUNTDOWN_LABEL: 'Offer expires in',
+		ENJOY: 'Enjoy',
+		OFF_PERCENT: '{0}% off',
+		AUTO_APPLIED: 'auto-applied at checkout',
+		GET_UP_TO: 'Get up to ${0} off.',
+		SIGN_IN_TO_CLAIM: 'Sign in to claim',
+		GOT_IT: 'Got it',
+		YOU_ARE_IN: "You're in!",
+		ON_EXPERIENCES_ABOVE: 'On experiences above ${0}',
+		ON_EXPERIENCES_ABOVE_LOWER_CASE: 'on experiences above ${0}',
+		UP_TO: 'Up to ${0} off.',
+	},
 	COMBOS_EQUAL_PAX_ERROR:
 		'Please select the same number of guests in both the experiences',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',

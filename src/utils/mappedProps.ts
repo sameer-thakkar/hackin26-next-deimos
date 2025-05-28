@@ -6,6 +6,7 @@ import {
 	getBooking,
 	getBookingTgids,
 	getBreakup,
+	getCampaignDetails,
 	getCheckoutMetadataById,
 	getCitiesMap,
 	getCurrentCity,
@@ -380,6 +381,7 @@ export type mappedStateTypes = {
 	savedCards?: TSavedCard[];
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
+	campaignDetails?: any;
 };
 
 export const mapStateToProps = (
@@ -440,6 +442,7 @@ export const mapStateToProps = (
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const isFetchingBreakup = state.breakupStore.fetchingBreakup;
 	const numberOfBookingTGIDs = (getBookingTgids(state) ?? []).length;
+	const campaignDetails = getCampaignDetails(state);
 
 	return {
 		id,
@@ -478,5 +481,6 @@ export const mapStateToProps = (
 		breakup,
 		isFetchingBreakup,
 		numberOfBookingTGIDs,
+		campaignDetails,
 	};
 };

@@ -588,6 +588,7 @@ export const trackSectionViews = (
 	eventName: string,
 	sectionName: string,
 	index?: any,
+	otherProps?: any,
 ) => {
 	let hasFiredOnce = false;
 	return (ref: any) => {
@@ -598,6 +599,7 @@ export const trackSectionViews = (
 			eventName: eventName,
 			Ranking: index,
 			Section: sectionName,
+			...otherProps,
 		});
 	};
 };

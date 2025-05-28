@@ -13,10 +13,7 @@ import {
 } from 'Containers/common/entertainmentCollectionPage/constants';
 
 import { getProductFeedSortKey } from 'Utils/productUtils';
-import {
-	getProductCardV2,
-	getProductsByCollectionId,
-} from 'Utils/stateUtils';
+import { getProductCardV2, getProductsByCollectionId } from 'Utils/stateUtils';
 
 import { bulkFetchProductExtendedMedia } from 'Thunks/product';
 import { fetchProductCardsByCollectionId } from 'Thunks/productList';

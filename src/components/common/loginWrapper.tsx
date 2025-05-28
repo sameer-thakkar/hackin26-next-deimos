@@ -37,6 +37,17 @@ type Props = {
 	className?: string;
 	addDivider?: boolean;
 	addDividerBeforeEmailLoginBtn?: boolean;
+	googleProps?: {
+		onSuccess?: (...args: any[]) => any;
+		flowType?: string;
+	};
+	appleProps?: {
+		onSuccess?: (...args: any[]) => any;
+		flowType?: string;
+	};
+	emailProps?: {
+		onClickCallback?: (...args: any[]) => any;
+	};
 };
 
 const LoginWrapper = ({
@@ -47,17 +58,20 @@ const LoginWrapper = ({
 	showAppleLogin,
 	addDivider,
 	addDividerBeforeEmailLoginBtn = false,
-	...otherProps
+	googleProps = {},
+	appleProps = {},
+	emailProps = {},
+	...commonProps
 }: Props) => (
 	<Conditional if={!user}>
 		<LoginButtonContainer className={`login-wrapper ${className || ''}`}>
-			<GoogleLoginButton {...otherProps} />
-			<AppleLoginButton {...otherProps} />
+			<GoogleLoginButton {...commonProps} {...googleProps} />
+			<AppleLoginButton {...commonProps} {...appleProps} />
 			<Conditional if={addDividerBeforeEmailLoginBtn}>
 				<LP className='login-modal-divider'>{strings.OR}</LP>
 			</Conditional>
 			<Conditional if={!hideEmailButton}>
-				<EmailLoginButton />
+				<EmailLoginButton {...emailProps} />
 			</Conditional>
 		</LoginButtonContainer>
 		<Conditional

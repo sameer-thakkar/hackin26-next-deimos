@@ -25,13 +25,15 @@ const toastNotification = css({
 	position: 'fixed',
 	top: '-50px',
 	left: '50%',
-	zIndex: 99999,
 	pointerEvents: 'none',
 	transition: 'all 300ms ease',
 	transform: 'translate(-50%, 0)',
 	borderRadius: '0.75rem',
 	background: 'semantic.surface.light.white',
 	padding: '1rem',
+	// This is to ensure that the toast text doesn't overlap with the close icon (Icon size is 16px, plus it's rendered 1.5rem from the right)
+	paddingLeft: '2.5rem',
+	paddingRight: '2.5rem',
 	textAlign: 'center',
 
 	'&.confirmation': {
@@ -163,6 +165,8 @@ class Toast extends React.Component<ToastProps, ToastState> {
 		type: '',
 		showErrorIcon: false,
 		topPosition: null,
+		// Default value is to ensure that the toast is above the bottom sheet
+		zIndex: 100003,
 	};
 
 	displayToast = (
@@ -171,8 +175,9 @@ class Toast extends React.Component<ToastProps, ToastState> {
 		timeout = defaultTimeout,
 		showErrorIcon = false,
 		topPosition: string | null,
+		zIndex: number,
 	) => {
-		this.setState({ text, type, showErrorIcon, topPosition });
+		this.setState({ text, type, showErrorIcon, topPosition, zIndex });
 		setTimeout(this.show, 100); // wait 100ms after the component is called to animate toast.
 		setTimeout(this.hide, timeout);
 	};
@@ -187,7 +192,7 @@ class Toast extends React.Component<ToastProps, ToastState> {
 
 	render() {
 		const { isDesktop } = this.props;
-		const { text, type, className, showErrorIcon, topPosition } =
+		const { text, type, className, showErrorIcon, topPosition, zIndex } =
 			this.state;
 		return (
 			<div
@@ -204,6 +209,7 @@ class Toast extends React.Component<ToastProps, ToastState> {
 								transform: `translate(-50%, ${
 									topPosition ?? '110px'
 								})`,
+								zIndex: zIndex,
 						  }
 						: {}
 				}
@@ -242,6 +248,8 @@ const show = (
 	trackProps = {},
 	showErrorIcon = false,
 	topPosition: string | null = null,
+	// Default value is to ensure that the toast is above the bottom sheet
+	zIndex: number = 100003,
 ) => {
 	if (isServer()) return;
 	// Render Component with Props.
@@ -259,7 +267,14 @@ const show = (
 				...trackProps,
 			});
 		}
-		toast.displayToast(text, type, timeout, showErrorIcon, topPosition);
+		toast.displayToast(
+			text,
+			type,
+			timeout,
+			showErrorIcon,
+			topPosition,
+			zIndex,
+		);
 	}
 };
 
@@ -277,9 +292,10 @@ const showConfirmation = (
 	msg: any,
 	timeout: any = defaultTimeout,
 	topPosition?: string,
+	zIndex?: number,
 ) => {
 	if (isServer() || !msg) return;
-	show(msg, 'confirmation', timeout, {}, false, topPosition);
+	show(msg, 'confirmation', timeout, {}, false, topPosition, zIndex);
 };
 
 /* Export notification container */

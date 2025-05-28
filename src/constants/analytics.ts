@@ -225,6 +225,7 @@ export const ANALYTICS_PROPERTIES = {
 		IS_SAVED_CARD: 'Is Saved Card',
 		SAVE_CARD_ATTEMPTED: 'Save Card Attempted',
 	},
+	DISPLAY_TYPE: 'Display Type',
 	HEADOUT_PICKS: 'Headout Picks',
 	EXPERIENCES_SHOWN: 'Experiences Shown',
 };
@@ -481,6 +482,12 @@ export const ANALYTICS_EVENTS = {
 		ERROR_RESCHEDULING: 'Reschedule Failed',
 		SUCCESS_RESCHEDULING: 'Reschedule Success',
 	},
+	TOFU_COUPON_CODE: {
+		TOFU_SIGN_IN_SWIPESHEET_VIEWED: 'TOFU Sign In Swipesheet Viewed',
+		TOFU_SIGN_IN_SWIPESHEET_CTA_CLICKED:
+			'TOFU Sign In Swipesheet CTA Clicked',
+	},
+	SIGN_IN_BUTTON_CLICKED: 'Sign In Button Clicked',
 	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
 	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',
 };
@@ -536,6 +543,7 @@ export const CITY_PAGE = {
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DROPS_BANNER: 'Drops Banner',
+	TOFU_COUPON: 'TOFU Coupon',
 };
 
 export const PRODUCT_PAGE = {

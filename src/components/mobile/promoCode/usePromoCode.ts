@@ -19,7 +19,7 @@ import {
 	getIsApplied,
 	getPromoCode,
 } from 'Utils/promoUtils';
-import { getBreakup } from 'Utils/stateUtils';
+import { getBreakup, getCampaignDetails } from 'Utils/stateUtils';
 
 import {
 	setShouldRemoveUrgencyBanner,
@@ -46,6 +46,7 @@ export const usePromoCode = ({
 	const breakup = useSelector(getBreakup);
 	const previousBreakup = usePreviousProps(breakup);
 	const urgencyBannerInfoFromStore = read('@UrgencyBanner') ?? {};
+	const { discountInfo, autoApplied } = useSelector(getCampaignDetails);
 	const dispatch = useDispatch();
 
 	const promoCode = getPromoCode(booking);
@@ -129,8 +130,11 @@ export const usePromoCode = ({
 		isCombo,
 		id,
 		shouldShowErrorToast:
-			urgencyBannerInfoFromStore?.type === 'PROMO_AUTO' &&
-			appliedPromoCode === urgencyBannerInfoFromStore?.c,
+			(urgencyBannerInfoFromStore?.type === 'PROMO_AUTO' &&
+				appliedPromoCode === urgencyBannerInfoFromStore?.c) ||
+			(discountInfo &&
+				autoApplied &&
+				appliedPromoCode === discountInfo.discountCode),
 	});
 
 	useEffect(() => {
