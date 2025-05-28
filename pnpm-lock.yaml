@@ -33,11 +33,11 @@ importers:
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/eevee':
-        specifier: 3.0.0
-        version: 3.0.0(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+        specifier: 3.0.2
+        version: 3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.13.0
-        version: 2.13.0(@headout/eevee@3.0.0(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)
+        specifier: 2.13.1
+        version: 2.13.1(@headout/eevee@3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.0.0)(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -45,8 +45,8 @@ importers:
         specifier: ^3.1.0
         version: 3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie':
-        specifier: 1.5.3
-        version: 1.5.3
+        specifier: 2.0.0
+        version: 2.0.0
       '@newrelic/next':
         specifier: ^0.4.0
         version: 0.4.0(newrelic@11.23.2(supports-color@8.1.1))
@@ -292,8 +292,8 @@ importers:
         specifier: ^1.1.30
         version: 1.1.30
       '@pandacss/dev':
-        specifier: 0.39.2
-        version: 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+        specifier: 0.41.0
+        version: 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
       '@size-limit/file':
         specifier: ^11.1.4
         version: 11.1.5(size-limit@11.1.5)
@@ -1787,15 +1787,15 @@ packages:
       react-native-mmkv:
         optional: true
 
-  '@headout/eevee@3.0.0':
-    resolution: {integrity: sha512-dQ3CHRcNA90OCRAHYYy+vJom5Yh60kcRVwiQhXin4+CMVi3rDRYugU5yCECEGwUyhTPOmob4+2J4NYq1d90AYQ==, tarball: https://npm.pkg.github.com/download/@headout/eevee/3.0.0/3677ffb20f09306b3fb90b4bb3e60af464c8e8dc}
+  '@headout/eevee@3.0.2':
+    resolution: {integrity: sha512-xi55WKWMlzameYhLNh2HtNCXCVePljtJ/77F03lGDniA6T7N/ymeV9AZvN8607MEYThpJ2vpzo5bTYpof3WTSg==, tarball: https://npm.pkg.github.com/download/@headout/eevee/3.0.2/428fa6df594a65d754bee3e9f0ca57d5a37b6d09}
     peerDependencies:
-      '@headout/pixie': 1.6.0
+      '@headout/pixie': 2.0.0
       react: ^18.3.1
       react-dom: ^18.3.1
 
-  '@headout/espeon@2.13.0':
-    resolution: {integrity: sha512-9JoBDSslUd5VLKzKuNVynkgcgYz+TKtZ735leli+H62Efr4LCvmPsyfEJP1HhTLJSP/ygVb5c+JL5Y9eNg/jxw==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.13.0/b492daecf22134d61b42a396a486400dd4a997eb}
+  '@headout/espeon@2.13.1':
+    resolution: {integrity: sha512-pZ+d9Y4eFCeSFxav7lcl1mdVXauK5RtRx6Yo8DU1xlAy7nJAPT44Vjj17VwZBEDSiNLQT3+LxWNNzjS/br8GaA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.13.1/b20c057b65de148da21ae3d6ec026a7ccf13152f}
     peerDependencies:
       '@headout/eevee': ^2.14.1
       '@headout/onix': ^2.1.0
@@ -1844,8 +1844,8 @@ packages:
       react-native-svg:
         optional: true
 
-  '@headout/pixie@1.5.3':
-    resolution: {integrity: sha512-wwTEU+jYx8sQqLxyz//QK0NsX6n5Jt+6J21ITCIEEVG9xFoA0QhFQOOdjysrOoCbsMDyxAQOuTip1WJT6utZkw==, tarball: https://npm.pkg.github.com/download/@headout/pixie/1.5.3/c1f4327deb8acd63649c10f4f1f9068e3a960f9b}
+  '@headout/pixie@2.0.0':
+    resolution: {integrity: sha512-+H9j4PX/Of1k4Oez4z2olMV6PZePOgXWv075GcGmnolDviU4ZRD0uSakRNEbMa/zPywZH+lArO8rlQh18T7bvw==, tarball: https://npm.pkg.github.com/download/@headout/pixie/2.0.0/3d3e8ca640b1eb2e88e015dd90d4362cd3099a36}
 
   '@humanwhocodes/config-array@0.11.14':
     resolution: {integrity: sha512-3T8LkOmg45BV5FICb15QQMsyUSWrQ8AygVfC7ZG32zOalnqrilm018ZVCw0eapXux8FtA33q8PSRSstjee3jSg==, tarball: https://registry.npmjs.org/@humanwhocodes/config-array/-/config-array-0.11.14.tgz}
@@ -2273,51 +2273,51 @@ packages:
     resolution: {integrity: sha512-ZDjMJJQRlyk8A1KZFCc+bCbsyrn1wTwdNt56F7twdfUfnHUZUq77/WfONCj8p72NZOyP7pNTdUWSTYC3GTbuuQ==, tarball: https://registry.npmjs.org/@opentelemetry/semantic-conventions/-/semantic-conventions-1.25.1.tgz}
     engines: {node: '>=14'}
 
-  '@pandacss/config@0.39.2':
-    resolution: {integrity: sha512-teWEW4+EtfGSVhD4MemKdcbJ6Yq8hk9HtTnAslC+qLsKJ/FtN7zMN/TeL9hQnJnxEH2WSS6RMZqYriWNHv13vg==, tarball: https://registry.npmjs.org/@pandacss/config/-/config-0.39.2.tgz}
+  '@pandacss/config@0.41.0':
+    resolution: {integrity: sha512-YocA9BQzH+fvgp4sGBt7H/sgUWEvU5mlSgyMwcu7w8DSbLaHr/14X1fXjEIty28QUL0Y0MKOY3V4nBD65Ejp1w==, tarball: https://registry.npmjs.org/@pandacss/config/-/config-0.41.0.tgz}
 
-  '@pandacss/core@0.39.2':
-    resolution: {integrity: sha512-R8wtlCzaHuwD6k0N6CoYM4pG0/EMXvGRgEX3X5rRHHWs4SpTUnWkcbzgswfNAkWa5NyJPeKHB8EpJaK8fxmd2g==, tarball: https://registry.npmjs.org/@pandacss/core/-/core-0.39.2.tgz}
+  '@pandacss/core@0.41.0':
+    resolution: {integrity: sha512-l6GA+AmB5Fq6qGEoAflSEl01xlB0orMmiXXu1fEwhC/yDMLRt7farFLgjsi0FHeudu6YDQrjQACwIs/mCdotSw==, tarball: https://registry.npmjs.org/@pandacss/core/-/core-0.41.0.tgz}
 
-  '@pandacss/dev@0.39.2':
-    resolution: {integrity: sha512-EgSDoF6qYGaDBdPnUOyy0NXdc0oH9VzPNdLOmso2w4XyzqaDvyH0OSLY5ESslEZFYanJkp8qcnhxzq4arTJ4lw==, tarball: https://registry.npmjs.org/@pandacss/dev/-/dev-0.39.2.tgz}
+  '@pandacss/dev@0.41.0':
+    resolution: {integrity: sha512-HuXz56SQJufuvq2HFHyymUA9Pr2c2T56VnC1khG14phgZGJ0Po7iUU8SUkbusWfZxpEOzrVYEkP8LcUbho+x6g==, tarball: https://registry.npmjs.org/@pandacss/dev/-/dev-0.41.0.tgz}
     hasBin: true
 
-  '@pandacss/extractor@0.39.2':
-    resolution: {integrity: sha512-9B7zKQ8qW00jlVtUJ6zf1D6vqrcik9qovlq0fDYvXet/V24dlD1mtjUU3T4eh4/h03vt4wy7XWTOT040ixTUiA==, tarball: https://registry.npmjs.org/@pandacss/extractor/-/extractor-0.39.2.tgz}
+  '@pandacss/extractor@0.41.0':
+    resolution: {integrity: sha512-5CGJq75lcRTTdU0B1g5JPsyrl3FAyrv9d2jvNERqaKRUwf4O212Mf4xYgiohXlHF1/AYY3ZrMS9oN7Kv4BQCzg==, tarball: https://registry.npmjs.org/@pandacss/extractor/-/extractor-0.41.0.tgz}
 
-  '@pandacss/generator@0.39.2':
-    resolution: {integrity: sha512-ygnz0LO/dIWCnyeyuWByLv/2XEr6FLnanWbIlDS7pOKFTxjYvSKntTudEgYn2UQAwbE8kewWy7dWMD8L24OM6Q==, tarball: https://registry.npmjs.org/@pandacss/generator/-/generator-0.39.2.tgz}
+  '@pandacss/generator@0.41.0':
+    resolution: {integrity: sha512-xB5W8vNAxCOmaGNBQFDx9gcq2pnYJfXNRJ+nxu9zEEOu+LKad3VeBgJH3u5Ff52x6ashJpulCPF41X5OLEYzUA==, tarball: https://registry.npmjs.org/@pandacss/generator/-/generator-0.41.0.tgz}
 
-  '@pandacss/is-valid-prop@0.39.2':
-    resolution: {integrity: sha512-9Fl1FHVfFYcQmS51dFm8rtPr9LsO24UPaxqQ7B/sG4wiHVk/0/N8o2MvHUS1wb0U6I91es7OusRdVFC71M9z9g==, tarball: https://registry.npmjs.org/@pandacss/is-valid-prop/-/is-valid-prop-0.39.2.tgz}
+  '@pandacss/is-valid-prop@0.41.0':
+    resolution: {integrity: sha512-BE6h6CsJk14ugIRrsazJtN3fcg+KDFRat1Bs93YFKH6jd4DOb1yUyVvC70jKqPVvg70zEcV8acZ7VdcU5TLu+w==, tarball: https://registry.npmjs.org/@pandacss/is-valid-prop/-/is-valid-prop-0.41.0.tgz}
 
-  '@pandacss/logger@0.39.2':
-    resolution: {integrity: sha512-57ICYm487LfkC+/dGHJKHK1OB4Hen1mTOKceQvw6BYd6md3QH+4Vslj8jcFJHZTrSN8VctByfhR80BPeh4wfxw==, tarball: https://registry.npmjs.org/@pandacss/logger/-/logger-0.39.2.tgz}
+  '@pandacss/logger@0.41.0':
+    resolution: {integrity: sha512-68FX0ZSWZY52WGtUm9MrFSgm9DmBlKgoqx1aCNsGWF7DFP1Uo048jcT2ihwgpGonhtHCU/9wIzP6k9gBpcmYOQ==, tarball: https://registry.npmjs.org/@pandacss/logger/-/logger-0.41.0.tgz}
 
-  '@pandacss/node@0.39.2':
-    resolution: {integrity: sha512-/4Cq6Q31Lqssl0BPSciF1ai8OCIVM5ud+DWwQfaDkB98KObcNZ4xYOJ4uk5nwTycb/5wK1fNlOi8Mq9o5qkzUQ==, tarball: https://registry.npmjs.org/@pandacss/node/-/node-0.39.2.tgz}
+  '@pandacss/node@0.41.0':
+    resolution: {integrity: sha512-ib4JdWELTX4KbxUG3BCc9j3zHI9AZ9q+qlWL5mjg5tRw0cReWnXSA2Xv7n+0oW14ib9ekgB7+wi3no4uVgmPCg==, tarball: https://registry.npmjs.org/@pandacss/node/-/node-0.41.0.tgz}
 
-  '@pandacss/parser@0.39.2':
-    resolution: {integrity: sha512-jE1hwVv3RtPAaNkAfH30Fvb4y5fKlqr736zfDlRqb0+6qvMZy6G+f2jviYmoF9LNUXoAF1TGIwBmMAKq5p5EXw==, tarball: https://registry.npmjs.org/@pandacss/parser/-/parser-0.39.2.tgz}
+  '@pandacss/parser@0.41.0':
+    resolution: {integrity: sha512-Q6ntciVgxv9y2yaYpbfTFcQ62yjUDkSEONTHp2wweG75omRPWvmng0lfpXcdz+Yd75Ug/BOaycBB8fZ4HZdFdw==, tarball: https://registry.npmjs.org/@pandacss/parser/-/parser-0.41.0.tgz}
 
-  '@pandacss/postcss@0.39.2':
-    resolution: {integrity: sha512-68XjYTLtST+1OQfnLjgJrB1/vLd28jEGQ1aKn1zmyJbRL5MnIBIe1sgjJlch/m80I5b8YZ6UbMqKGjxOhSh6mA==, tarball: https://registry.npmjs.org/@pandacss/postcss/-/postcss-0.39.2.tgz}
+  '@pandacss/postcss@0.41.0':
+    resolution: {integrity: sha512-9YFqhwrnK6Rsc7KL8B2cWaCOGx7Sq6unXBNUPbgTr6stdf5NASzp89To7CccvLAfmpTgQZPedNU22mK64fAhLg==, tarball: https://registry.npmjs.org/@pandacss/postcss/-/postcss-0.41.0.tgz}
 
-  '@pandacss/preset-base@0.39.2':
-    resolution: {integrity: sha512-Lvn9OEsZsbtn/ybA+SSm0acJ9Q2Tqkg2yj2DKFOCxzzcls2HOuDwRwAkSPT72GjYmVNTPDoZpRGHgAZl3rwpyA==, tarball: https://registry.npmjs.org/@pandacss/preset-base/-/preset-base-0.39.2.tgz}
+  '@pandacss/preset-base@0.41.0':
+    resolution: {integrity: sha512-hvrC3pk8pK+bOMmBbTCUbYLPTjHshggke48YYqGCXF2UAoWm0DAZff5pO2IlZDjV3ljlPrNMIJaS7hGhuTQfDw==, tarball: https://registry.npmjs.org/@pandacss/preset-base/-/preset-base-0.41.0.tgz}
 
-  '@pandacss/preset-panda@0.39.2':
-    resolution: {integrity: sha512-TJPjxfojKSnt8TCm3elugw/SPoa2HLWSkyuYp+/EphV46O7buyYjwuqIDcOdqqdv4Rxa/7zwsVVhzwgdtpn4MQ==, tarball: https://registry.npmjs.org/@pandacss/preset-panda/-/preset-panda-0.39.2.tgz}
+  '@pandacss/preset-panda@0.41.0':
+    resolution: {integrity: sha512-lzYqZfcii6u6zq97OJ1HVF/ioP5L+nfedCeuBohrjiNqFtok2GXhIE0cKaaIlRin3G/RBI/ywsQOXzB62FUcaA==, tarball: https://registry.npmjs.org/@pandacss/preset-panda/-/preset-panda-0.41.0.tgz}
 
-  '@pandacss/shared@0.39.2':
-    resolution: {integrity: sha512-tlo4xs6uHkpk4JUCw05LrclkS7yIJU8W/nXxhQMniSiDVZ1h6yiOShsnhzFYaS1mpyhKso8QKzcL+CyAD1hu9Q==, tarball: https://registry.npmjs.org/@pandacss/shared/-/shared-0.39.2.tgz}
+  '@pandacss/shared@0.41.0':
+    resolution: {integrity: sha512-A7mDifxawWfDjKAm1XHDmgRxneYsok11AMX5ggsXrcac8BU7sZN6pQRF0TdNOcVY9rxRcNmDdKbkM0VOZfaIpA==, tarball: https://registry.npmjs.org/@pandacss/shared/-/shared-0.41.0.tgz}
 
-  '@pandacss/token-dictionary@0.39.2':
-    resolution: {integrity: sha512-CVl1hA5KCHn8s5u74IQcQWjIAsGOxPouuwK5Kl7FkGE0jKEmpgqGLUWRrcy45nQ0vGgY36IHJESDF7HKzh7hmw==, tarball: https://registry.npmjs.org/@pandacss/token-dictionary/-/token-dictionary-0.39.2.tgz}
+  '@pandacss/token-dictionary@0.41.0':
+    resolution: {integrity: sha512-fO+1R55tzIs1HYiqLnQDqTNQ7RJTpxQGF54XASQVsUCNnX4yoD68OuxeLORzo6wWnlzVQzWnjMO1hMVPPYlazw==, tarball: https://registry.npmjs.org/@pandacss/token-dictionary/-/token-dictionary-0.41.0.tgz}
 
-  '@pandacss/types@0.39.2':
-    resolution: {integrity: sha512-A+urImQjBGVTu2sAajgDToHnk+QPtsvxgqHIdtQjwIs59u4RI35JB4OXoy1Vb2ctUOJhuYmJSo/tWW4yR4S5ww==, tarball: https://registry.npmjs.org/@pandacss/types/-/types-0.39.2.tgz}
+  '@pandacss/types@0.41.0':
+    resolution: {integrity: sha512-WGFxRozTK+6lQOk1nPfJ1H/5wJyT0mm68rIMNX8dtDAbessPdKZAz0orgIJ9INijbdPRtFUWlDTrJ4F0MgD2dA==, tarball: https://registry.npmjs.org/@pandacss/types/-/types-0.41.0.tgz}
 
   '@pkgjs/parseargs@0.11.0':
     resolution: {integrity: sha512-+1VkjdD0QBLPodGrJUeqarH8VAIvQODIbwh9XpP5Syisf7YoQgsJKPNFoqqLQlu+VQ/tVSshMR6loPMn8U+dPg==, tarball: https://registry.npmjs.org/@pkgjs/parseargs/-/parseargs-0.11.0.tgz}
@@ -10829,7 +10829,7 @@ snapshots:
     dependencies:
       '@babel/helper-validator-identifier': 7.25.9
       js-tokens: 4.0.0
-      picocolors: 1.1.0
+      picocolors: 1.1.1
 
   '@babel/compat-data@7.26.5': {}
 
@@ -11731,13 +11731,13 @@ snapshots:
 
   '@clack/core@0.3.4':
     dependencies:
-      picocolors: 1.1.0
+      picocolors: 1.1.1
       sisteransi: 1.0.5
 
   '@clack/prompts@0.7.0':
     dependencies:
       '@clack/core': 0.3.4
-      picocolors: 1.1.0
+      picocolors: 1.1.1
       sisteransi: 1.0.5
 
   '@cnakazawa/watch@1.0.4':
@@ -12317,10 +12317,10 @@ snapshots:
     transitivePeerDependencies:
       - debug
 
-  '@headout/eevee@3.0.0(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
+  '@headout/eevee@3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       '@headout/onix': 3.2.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      '@headout/pixie': 1.5.3
+      '@headout/pixie': 2.0.0
       '@radix-ui/react-dropdown-menu': 2.1.2(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       react: 18.3.1
       react-dom: 18.3.1(react@18.3.1)
@@ -12330,13 +12330,13 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.13.0(@headout/eevee@3.0.0(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@1.5.3)(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)':
+  '@headout/espeon@2.13.1(@headout/eevee@3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.0.0)(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28
-      '@headout/eevee': 3.0.0(@headout/pixie@1.5.3)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/eevee': 3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/onix': 3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      '@headout/pixie': 1.5.3
+      '@headout/pixie': 2.0.0
       '@types/react-pdf': 7.0.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0)
       babel-plugin-dynamic-import-node: 2.3.3
       dayjs: 1.11.13
@@ -12381,7 +12381,7 @@ snapshots:
     optionalDependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
-  '@headout/pixie@1.5.3': {}
+  '@headout/pixie@2.0.0': {}
 
   '@humanwhocodes/config-array@0.11.14(supports-color@8.1.1)':
     dependencies:
@@ -13007,27 +13007,27 @@ snapshots:
 
   '@opentelemetry/semantic-conventions@1.25.1': {}
 
-  '@pandacss/config@0.39.2':
+  '@pandacss/config@0.41.0':
     dependencies:
-      '@pandacss/logger': 0.39.2
-      '@pandacss/preset-base': 0.39.2
-      '@pandacss/preset-panda': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/logger': 0.41.0
+      '@pandacss/preset-base': 0.41.0
+      '@pandacss/preset-panda': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/types': 0.41.0
       bundle-n-require: 1.1.1
       escalade: 3.1.2
       merge-anything: 5.1.7
       microdiff: 1.3.2
       typescript: 5.3.3
 
-  '@pandacss/core@0.39.2':
+  '@pandacss/core@0.41.0':
     dependencies:
       '@csstools/postcss-cascade-layers': 4.0.6(postcss@8.4.38)
-      '@pandacss/is-valid-prop': 0.39.2
-      '@pandacss/logger': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/token-dictionary': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/is-valid-prop': 0.41.0
+      '@pandacss/logger': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/token-dictionary': 0.41.0
+      '@pandacss/types': 0.41.0
       browserslist: 4.23.0
       hookable: 5.5.3
       lightningcss: 1.23.0
@@ -13043,63 +13043,63 @@ snapshots:
       postcss-selector-parser: 6.0.16
       ts-pattern: 5.0.8
 
-  '@pandacss/dev@0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
+  '@pandacss/dev@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
     dependencies:
       '@clack/prompts': 0.7.0
-      '@pandacss/config': 0.39.2
-      '@pandacss/logger': 0.39.2
-      '@pandacss/node': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
-      '@pandacss/postcss': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
-      '@pandacss/preset-panda': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/token-dictionary': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/config': 0.41.0
+      '@pandacss/logger': 0.41.0
+      '@pandacss/node': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/postcss': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/preset-panda': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/token-dictionary': 0.41.0
+      '@pandacss/types': 0.41.0
       cac: 6.7.14
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/extractor@0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
+  '@pandacss/extractor@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
     dependencies:
-      '@pandacss/shared': 0.39.2
+      '@pandacss/shared': 0.41.0
       ts-evaluator: 1.2.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
       ts-morph: 21.0.1
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/generator@0.39.2':
+  '@pandacss/generator@0.41.0':
     dependencies:
-      '@pandacss/core': 0.39.2
-      '@pandacss/is-valid-prop': 0.39.2
-      '@pandacss/logger': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/token-dictionary': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/core': 0.41.0
+      '@pandacss/is-valid-prop': 0.41.0
+      '@pandacss/logger': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/token-dictionary': 0.41.0
+      '@pandacss/types': 0.41.0
       javascript-stringify: 2.1.0
       outdent: 0.8.0
       pluralize: 8.0.0
       postcss: 8.4.38
       ts-pattern: 5.0.8
 
-  '@pandacss/is-valid-prop@0.39.2': {}
+  '@pandacss/is-valid-prop@0.41.0': {}
 
-  '@pandacss/logger@0.39.2':
+  '@pandacss/logger@0.41.0':
     dependencies:
-      '@pandacss/types': 0.39.2
+      '@pandacss/types': 0.41.0
       kleur: 4.1.5
 
-  '@pandacss/node@0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
+  '@pandacss/node@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
     dependencies:
-      '@pandacss/config': 0.39.2
-      '@pandacss/core': 0.39.2
-      '@pandacss/extractor': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
-      '@pandacss/generator': 0.39.2
-      '@pandacss/logger': 0.39.2
-      '@pandacss/parser': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
-      '@pandacss/shared': 0.39.2
-      '@pandacss/token-dictionary': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/config': 0.41.0
+      '@pandacss/core': 0.41.0
+      '@pandacss/extractor': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/generator': 0.41.0
+      '@pandacss/logger': 0.41.0
+      '@pandacss/parser': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/shared': 0.41.0
+      '@pandacss/token-dictionary': 0.41.0
+      '@pandacss/types': 0.41.0
       browserslist: 4.23.0
       chokidar: 3.6.0
       fast-glob: 3.3.2
@@ -13124,14 +13124,14 @@ snapshots:
       - jsdom
       - typescript
 
-  '@pandacss/parser@0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
+  '@pandacss/parser@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
     dependencies:
-      '@pandacss/config': 0.39.2
-      '@pandacss/core': 0.39.2
-      '@pandacss/extractor': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
-      '@pandacss/logger': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/config': 0.41.0
+      '@pandacss/core': 0.41.0
+      '@pandacss/extractor': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/logger': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/types': 0.41.0
       '@vue/compiler-sfc': 3.4.19
       magic-string: 0.30.10
       ts-morph: 21.0.1
@@ -13140,32 +13140,32 @@ snapshots:
       - jsdom
       - typescript
 
-  '@pandacss/postcss@0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
+  '@pandacss/postcss@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)':
     dependencies:
-      '@pandacss/node': 0.39.2(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@pandacss/node': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
       postcss: 8.4.38
     transitivePeerDependencies:
       - jsdom
       - typescript
 
-  '@pandacss/preset-base@0.39.2':
+  '@pandacss/preset-base@0.41.0':
     dependencies:
-      '@pandacss/types': 0.39.2
+      '@pandacss/types': 0.41.0
 
-  '@pandacss/preset-panda@0.39.2':
+  '@pandacss/preset-panda@0.41.0':
     dependencies:
-      '@pandacss/types': 0.39.2
+      '@pandacss/types': 0.41.0
 
-  '@pandacss/shared@0.39.2': {}
+  '@pandacss/shared@0.41.0': {}
 
-  '@pandacss/token-dictionary@0.39.2':
+  '@pandacss/token-dictionary@0.41.0':
     dependencies:
-      '@pandacss/logger': 0.39.2
-      '@pandacss/shared': 0.39.2
-      '@pandacss/types': 0.39.2
+      '@pandacss/logger': 0.41.0
+      '@pandacss/shared': 0.41.0
+      '@pandacss/types': 0.41.0
       ts-pattern: 5.0.8
 
-  '@pandacss/types@0.39.2': {}
+  '@pandacss/types@0.41.0': {}
 
   '@pkgjs/parseargs@0.11.0':
     optional: true
@@ -15181,10 +15181,10 @@ snapshots:
 
   browserslist@4.23.0:
     dependencies:
-      caniuse-lite: 1.0.30001677
-      electron-to-chromium: 1.5.52
-      node-releases: 2.0.18
-      update-browserslist-db: 1.1.1(browserslist@4.23.0)
+      caniuse-lite: 1.0.30001702
+      electron-to-chromium: 1.5.112
+      node-releases: 2.0.19
+      update-browserslist-db: 1.1.3(browserslist@4.23.0)
 
   browserslist@4.24.2:
     dependencies:
@@ -20553,7 +20553,7 @@ snapshots:
   postcss@8.4.38:
     dependencies:
       nanoid: 3.3.8
-      picocolors: 1.1.0
+      picocolors: 1.1.1
       source-map-js: 1.2.1
 
   postcss@8.5.3:
@@ -22729,17 +22729,17 @@ snapshots:
 
   upath@1.2.0: {}
 
-  update-browserslist-db@1.1.1(browserslist@4.23.0):
-    dependencies:
-      browserslist: 4.23.0
-      escalade: 3.2.0
-      picocolors: 1.1.0
-
   update-browserslist-db@1.1.1(browserslist@4.24.2):
     dependencies:
       browserslist: 4.24.2
       escalade: 3.2.0
-      picocolors: 1.1.0
+      picocolors: 1.1.1
+
+  update-browserslist-db@1.1.3(browserslist@4.23.0):
+    dependencies:
+      browserslist: 4.23.0
+      escalade: 3.2.0
+      picocolors: 1.1.1
 
   update-browserslist-db@1.1.3(browserslist@4.24.4):
     dependencies:
