@@ -2,7 +2,7 @@ import type { RichTextBlock } from 'prismic-reactjs';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Accordion, AccordionItem } from '@headout/eevee';
+import { Accordion } from '@headout/eevee';
 
 import PlatformUtils from 'Utils/platformUtils';
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
@@ -42,8 +42,8 @@ const AccordionSection = ({
 }: Props) => {
 	return (
 		<Wrapper>
-			<Accordion>
-				<AccordionItem
+			<Accordion.Root>
+				<Accordion.Item
 					flushAlignment
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					title={extractInnerTextFromHTMLString(
@@ -55,8 +55,8 @@ const AccordionSection = ({
 					collapsed={!isAccordionPanelOpen}
 				>
 					<RichTextBox items={body} />
-				</AccordionItem>
-			</Accordion>
+				</Accordion.Item>
+			</Accordion.Root>
 		</Wrapper>
 	);
 };

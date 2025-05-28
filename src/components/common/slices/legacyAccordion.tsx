@@ -2,7 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { Accordion, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -103,16 +103,16 @@ const LegacyAccordion = ({
 					},
 				})}
 			>
-				<Accordion>
-					<AccordionItem
+				<Accordion.Root>
+					<Accordion.Item
 						title={extractInnerTextFromHTMLString(heading ?? '')}
 						size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 						flushAlignment
 						useSchema={useSchema}
 					>
 						{contentComponent}
-					</AccordionItem>
-				</Accordion>
+					</Accordion.Item>
+				</Accordion.Root>
 			</Box>
 		);
 	}

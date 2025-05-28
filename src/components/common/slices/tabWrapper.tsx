@@ -4,7 +4,7 @@ import { RichText } from 'prismic-reactjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { Accordion, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import { onEnterKeyPress } from 'Utils/gen';
@@ -180,16 +180,16 @@ const TabWrapper = (props: Props) => {
 				},
 			})}
 		>
-			<Accordion>
-				<AccordionItem
+			<Accordion.Root>
+				<Accordion.Item
 					title={extractInnerTextFromHTMLString(heading ?? '')}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
 					useSchema
 				>
 					{contentComponent}
-				</AccordionItem>
-			</Accordion>
+				</Accordion.Item>
+			</Accordion.Root>
 		</Box>
 	);
 };

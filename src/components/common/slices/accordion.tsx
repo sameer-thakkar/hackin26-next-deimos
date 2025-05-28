@@ -2,11 +2,7 @@ import type { MouseEvent } from 'react';
 import React, { forwardRef, useRef } from 'react';
 
 import type { TAccordionItem } from '@headout/eevee';
-import {
-	Accordion as EeveeAccordion,
-	AccordionItem,
-	Box,
-} from '@headout/eevee';
+import { Accordion as EeveeAccordion, Box } from '@headout/eevee';
 
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
 
@@ -50,8 +46,8 @@ const Accordion = (
 	};
 
 	return (
-		<EeveeAccordion ref={accordionRef}>
-			<AccordionItem
+		<EeveeAccordion.Root ref={accordionRef}>
+			<EeveeAccordion.Item
 				size={size ?? 'medium'}
 				flushAlignment
 				title={extractInnerTextFromHTMLString(title ?? '')}
@@ -67,8 +63,8 @@ const Accordion = (
 				>
 					{content}
 				</Box>
-			</AccordionItem>
-		</EeveeAccordion>
+			</EeveeAccordion.Item>
+		</EeveeAccordion.Root>
 	);
 };
 

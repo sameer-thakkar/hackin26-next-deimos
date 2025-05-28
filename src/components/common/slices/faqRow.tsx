@@ -3,7 +3,7 @@ import type { RichTextBlock } from 'prismic-reactjs';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { Accordion, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -47,8 +47,8 @@ const FaqRow = ({ items, heading }: Props) => {
 				},
 			})}
 		>
-			<Accordion>
-				<AccordionItem
+			<Accordion.Root>
+				<Accordion.Item
 					title={extractInnerTextFromHTMLString(headingText)}
 					size={PlatformUtils.isDesktop() ? 'large' : 'medium'}
 					flushAlignment
@@ -65,8 +65,8 @@ const FaqRow = ({ items, heading }: Props) => {
 							);
 						})}
 					</Wrapper>
-				</AccordionItem>
-			</Accordion>
+				</Accordion.Item>
+			</Accordion.Root>
 		</Box>
 	);
 };

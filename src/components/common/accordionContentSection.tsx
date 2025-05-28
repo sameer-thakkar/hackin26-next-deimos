@@ -3,7 +3,7 @@ import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Accordion, AccordionItem, Box } from '@headout/eevee';
+import { Accordion, Box } from '@headout/eevee';
 
 import { debounce } from 'Utils/gen';
 import { extractInnerTextFromHTMLString } from 'Utils/stringUtils';
@@ -114,8 +114,8 @@ const AccordionContentSection = ({
 			className={classNames('accordion-content', containerClass)}
 			data-qa-marker={containerDataQAMarker}
 		>
-			<Accordion ref={accordionRef}>
-				<AccordionItem
+			<Accordion.Root ref={accordionRef}>
+				<Accordion.Item
 					size='medium'
 					flushAlignment
 					title={extractInnerTextFromHTMLString(
@@ -136,8 +136,8 @@ const AccordionContentSection = ({
 							children
 						)}
 					</Box>
-				</AccordionItem>
-			</Accordion>
+				</Accordion.Item>
+			</Accordion.Root>
 		</Container>
 	);
 };
