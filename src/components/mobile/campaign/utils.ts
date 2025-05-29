@@ -1,5 +1,5 @@
 import type { BaseRouter } from 'next/dist/shared/lib/router/router';
-import cookie, { destroyCookie, parseCookies, setCookie } from 'nookies';
+import { destroyCookie, parseCookies, setCookie } from 'nookies';
 import type { Dispatch } from 'redux';
 
 import { strings } from '@headout/aqua';
@@ -27,21 +27,24 @@ import {
 } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 
-export const checkAndApplyExistingCampaign = (ctx: any, deviceType: string) => {
+export const checkAndApplyExistingCampaign = (
+	cookies: any,
+	store: any,
+	deviceType: string,
+) => {
 	try {
 		// Enable Tofu campaign only on mWeb
-		if (deviceType === DEVICE_TYPE.DESKTOP) return;
-		const { req, store, query } = ctx;
-		const cookies = req ? cookie.get(ctx) : cookie.get();
+		if (deviceType === DEVICE_TYPE.DESKTOP || typeof window === 'undefined')
+			return;
 		const campaign = cookies?.[COOKIE.DISCOUNT_CAMPAIGN];
 		const isCampaignUser = !!campaign;
 		const campaignExpiry = cookies?.[COOKIE.CAMPAIGN_EXPIRY];
-		const { host } = req ? req.headers : window.location;
+		const { host } = window.location;
 		const config = getCampaignConfig(campaign);
 
 		// If campaign has expired, set cookie to invalidate campaign
 		if (campaignExpiry && Number(campaignExpiry) < Date.now()) {
-			markCampaignAsClaimedOrExpired({ ctx, campaignName: campaign });
+			markCampaignAsClaimedOrExpired({ ctx: {}, campaignName: campaign });
 			return;
 		}
 		// Handle existing campaign user
@@ -51,7 +54,7 @@ export const checkAndApplyExistingCampaign = (ctx: any, deviceType: string) => {
 			// Set expiry if not present
 			if (!campaignExpiry) {
 				setCookie(
-					ctx,
+					{},
 					COOKIE.CAMPAIGN_EXPIRY,
 					campaignExpiryTime.toString(),
 					{
@@ -78,8 +81,6 @@ export const checkAndApplyExistingCampaign = (ctx: any, deviceType: string) => {
 					autoApplied: config.autoApply,
 				}),
 			);
-		} else {
-			storeCampaignId(query, store);
 		}
 	} catch (e) {
 		sendCoralogixLog({

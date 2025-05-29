@@ -25,7 +25,10 @@ import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import ServiceWorker from 'Components/common/serviceWorker';
-import { checkAndApplyExistingCampaign } from 'Components/mobile/campaign/utils';
+import {
+	checkAndApplyExistingCampaign,
+	storeCampaignId,
+} from 'Components/mobile/campaign/utils';
 
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
@@ -529,6 +532,11 @@ class AppElements extends App<Props> {
 				this.setState({ pageLoaded: true });
 			}
 		});
+		checkAndApplyExistingCampaign(
+			cookies,
+			store,
+			PlatformUtils.detectDevice(),
+		);
 	}
 
 	componentDidUpdate() {
@@ -1214,7 +1222,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
 		const deviceType = PlatformUtils.cdnDetectDevice(req);
 
-		checkAndApplyExistingCampaign(ctx, deviceType);
+		storeCampaignId(query, store);
 
 		await Promise.all([
 			store.dispatch(getDomainConfig(`https://${host}`)),
