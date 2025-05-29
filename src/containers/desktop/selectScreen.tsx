@@ -1,4 +1,11 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -373,6 +380,18 @@ const SelectScreen = ({
 		getCanellationText,
 		cancellableUpto,
 	} = useRnpl();
+
+	useLayoutEffect(() => {
+		document
+			.querySelector('.content-main')
+			?.classList.add('remove-min-height');
+
+		return () => {
+			document
+				.querySelector('.content-main')
+				?.classList.remove('remove-min-height');
+		};
+	}, [product]);
 
 	useEffect(() => {
 		if (shouldTrackReserveNowPayLater) {

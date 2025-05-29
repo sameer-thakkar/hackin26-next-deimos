@@ -76,6 +76,9 @@ export const globalStyles = defineGlobalStyles({
 	'.content-main': {
 		minHeight: '100svh',
 	},
+	'.remove-min-height': {
+		minHeight: 'unset',
+	},
 	'table td,\n  table th': { padding: '0', verticalAlign: 'top' },
 	'.clearfix:after': {
 		clear: 'both',
