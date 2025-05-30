@@ -1020,7 +1020,7 @@ class SelectScreen extends React.Component<
 			selectedVariantId,
 			showFilters,
 			priorityFilterType,
-			booking: { filterValue },
+			booking: { filterValue = null },
 			hsid,
 			showSeamlessSwipesheets,
 			showCartPage,

@@ -311,7 +311,7 @@ const SelectScreen = ({
 		selectedTourId,
 		selectedVariantId,
 		fetchingBreakup,
-		filterValue,
+		filterValue = null,
 	} = booking;
 	const { couponCode } = router.query;
 	const [showPromoBanner, setShowPromoBanner] = useState(!!couponCode);

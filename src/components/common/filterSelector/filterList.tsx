@@ -141,6 +141,65 @@ export const FilterList = ({
 		});
 	}, [isDropdownOpen, showLoading, filterValue]);
 
+	// Create a unique filters list
+	const uniqueFilterItems = useMemo(() => {
+		// Create a map to store unique filters and their associated variant data
+		const uniqueFiltersMap = new Map<
+			string,
+			{ variant: any; idx: number }
+		>();
+
+		// Process all variants and their filters
+		sortedFiltersList.forEach((variant, idx) => {
+			const filters =
+				getAdditionalProperty(variant.tour, priorityFilterType) || [];
+
+			filters.forEach((filter: string) => {
+				// Only store the first variant that contains this filter
+				if (!uniqueFiltersMap.has(filter)) {
+					uniqueFiltersMap.set(filter, { variant, idx });
+				}
+			});
+		});
+
+		return Array.from(uniqueFiltersMap.entries()).map(
+			([filter, { variant, idx }]) => (
+				<FilterListItem
+					isOpenDated={isTourGroupOpenDated(product)}
+					currency={currency}
+					tourObj={variant}
+					showLoading={showLoading}
+					filterValue={filter}
+					isDesktop={isDesktop}
+					showBorder={
+						idx < sortedVariantList.length &&
+						idx > 0 &&
+						filter !== filterValue &&
+						idx != currentIndex + 1
+					}
+					handleNonAvailableTour={handleNonAvailableTour}
+					key={`filter-${filter}`}
+					onTourSelect={onTourSelect}
+					id={id}
+					isSelected={filter === filterValue}
+				/>
+			),
+		);
+	}, [
+		sortedFiltersList,
+		priorityFilterType,
+		product,
+		currency,
+		showLoading,
+		isDesktop,
+		sortedVariantList.length,
+		filterValue,
+		currentIndex,
+		handleNonAvailableTour,
+		onTourSelect,
+		id,
+	]);
+
 	if (Object.keys(filterVsTourIdMapping)?.length === 1)
 		return (
 			<SingleFilter data-qa-marker='single-language-banner'>
@@ -166,33 +225,7 @@ export const FilterList = ({
 
 	return (
 		<FilterSelectorList data-qa-marker='guided-tour-language-selection-list'>
-			{sortedFiltersList.map((variant: any, idx: number) => {
-				const filter = getAdditionalProperty(
-					variant.tour,
-					priorityFilterType,
-				)?.[0];
-				return (
-					<FilterListItem
-						isOpenDated={isTourGroupOpenDated(product)}
-						currency={currency}
-						tourObj={variant}
-						showLoading={showLoading}
-						filterValue={filter}
-						isDesktop={isDesktop}
-						showBorder={
-							idx < sortedVariantList.length &&
-							idx > 0 &&
-							filter !== filterValue &&
-							idx != currentIndex + 1
-						}
-						handleNonAvailableTour={handleNonAvailableTour}
-						key={`${variant?.tour?.variantName}-${variant?.variantId}-${variant?.tourId}-${idx}`}
-						onTourSelect={onTourSelect}
-						id={id}
-						isSelected={filter === filterValue}
-					/>
-				);
-			})}
+			{uniqueFilterItems}
 		</FilterSelectorList>
 	);
 };
