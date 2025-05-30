@@ -6,11 +6,43 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
+export const ChevronContainer = styled.div<{
+	$showHoHoExperimentV2?: boolean;
+	$disableStickyHeader?: boolean;
+}>`
+	${({ $disableStickyHeader }) =>
+		!$disableStickyHeader &&
+		`
+		height: 2rem;
+		width: 2rem;
+		background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
+	`}
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	border-radius: 50%;
+
+	svg {
+		height: ${({ $disableStickyHeader }) =>
+			$disableStickyHeader ? '1.25rem' : '1rem'};
+		width: ${({ $disableStickyHeader }) =>
+			$disableStickyHeader ? '1.25rem' : '1rem'};
+		${({ $showHoHoExperimentV2, $disableStickyHeader }) =>
+			($showHoHoExperimentV2 || $disableStickyHeader) &&
+			`
+				transform: rotate(180deg);
+			`}
+		path {
+			stroke: ${COLORS.BRAND_COLORS.WHITE};
+		}
+	}
+`;
+
 export const HeaderWrapper = styled.div<{
-	$isDarkHeader?: boolean;
 	$showHoHoExperimentV2?: boolean;
 	$showHopOnHopOffRevampExperiment?: boolean;
 	$disableStickyHeader?: boolean;
+	$hasScrolled?: boolean;
 }>`
 	position: ${({ $showHopOnHopOffRevampExperiment, $disableStickyHeader }) =>
 		$showHopOnHopOffRevampExperiment || $disableStickyHeader
@@ -22,10 +54,9 @@ export const HeaderWrapper = styled.div<{
 	justify-content: space-between;
 	height: 4.25rem;
 	padding: 1.125rem 0;
-	background-color: ${({ $isDarkHeader }) =>
-		$isDarkHeader ? `#150029` : COLORS.BRAND_COLORS.WHITE};
-	box-shadow: ${({ $isDarkHeader }) =>
-		$isDarkHeader ? `` : '0px 2px 8px 0px rgba(0, 0, 0, 0.1)'};
+	background-color: ${COLORS.BRAND_COLORS.WHITE};
+	box-shadow: ${({ $hasScrolled }) =>
+		$hasScrolled ? '0px 2px 8px 0px rgba(0, 0, 0, 0.1)' : 'none'};
 	z-index: 2;
 	min-height: ${({ $disableStickyHeader }) =>
 		$disableStickyHeader ? 'auto' : '3.5rem'};
@@ -33,8 +64,6 @@ export const HeaderWrapper = styled.div<{
 	@media (max-width: 768px) {
 		height: ${({ $disableStickyHeader }) =>
 			$disableStickyHeader ? '2.375rem' : 'auto'};
-
-		padding: 1.5rem 1rem 0;
 		align-items: center;
 		justify-content: start;
 
@@ -48,28 +77,24 @@ export const HeaderWrapper = styled.div<{
 			vertical-align: middle;
 		}
 
-		${({ $isDarkHeader, $showHoHoExperimentV2 }) =>
-			!$isDarkHeader &&
-			`
-            padding: 0.75rem 1rem;
-            ${ChevronContainer} {
-                margin-right: 1.2813rem;
-				height: 1rem;
-				width: 1rem;
-                svg {
-                    path {
-                        stroke: ${COLORS.GRAY.G2};
-					}
+		padding: ${({ $hasScrolled }) =>
+			!$hasScrolled ? '0.875rem 1rem 0.625rem' : '0.75rem 0.625rem'};
+		${ChevronContainer} {
+			margin-right: 1.2813rem;
+			height: 1rem;
+			width: 1rem;
+			svg {
+				path {
+					stroke: ${COLORS.GRAY.G2};
 				}
 			}
-			${
-				$showHoHoExperimentV2 &&
-				`
-					border-bottom: 1px solid ${COLORS.GRAY.G6};
-			`
-			}
+		}
 
-		`}
+		${({ $showHoHoExperimentV2 }) =>
+			$showHoHoExperimentV2 &&
+			`
+				border-bottom: 1px solid ${COLORS.GRAY.G6};
+			`}
 	}
 `;
 
@@ -117,39 +142,6 @@ export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
 			left: auto;
 			transform: none;
 			cursor: pointer;
-		}
-	}
-`;
-
-export const ChevronContainer = styled.div<{
-	$showHoHoExperimentV2?: boolean;
-	$disableStickyHeader?: boolean;
-}>`
-	${({ $disableStickyHeader }) =>
-		!$disableStickyHeader &&
-		`
-		height: 2rem;
-		width: 2rem;
-		background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
-	`}
-	display: flex;
-	justify-content: center;
-	align-items: center;
-	border-radius: 50%;
-
-	svg {
-		height: ${({ $disableStickyHeader }) =>
-			$disableStickyHeader ? '1.25rem' : '1rem'};
-		width: ${({ $disableStickyHeader }) =>
-			$disableStickyHeader ? '1.25rem' : '1rem'};
-		${({ $showHoHoExperimentV2, $disableStickyHeader }) =>
-			$showHoHoExperimentV2 || $disableStickyHeader
-				? `
-			transform: rotate(180deg);
-		`
-				: ''}
-		path {
-			stroke: ${COLORS.BRAND_COLORS.WHITE};
 		}
 	}
 `;

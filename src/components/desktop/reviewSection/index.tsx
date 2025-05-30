@@ -1,10 +1,11 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
 import { Text } from '@headout/eevee';
+import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { Modal } from '@headout/espeon/components/common/Modal';
-import type { EReviewRatingFilter} from '@headout/espeon/types';
-import {EReviewSortType } from '@headout/espeon/types';
+import type { EReviewRatingFilter } from '@headout/espeon/types';
+import { EReviewSortType } from '@headout/espeon/types';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
@@ -49,9 +50,11 @@ const ReviewSection = ({
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
 
+	const controllerRef = useRef<TModalRef>(null);
+
 	useEffect(() => {
 		if (onlyShowPopup || isPopupOpen) {
-			modalController?.current?.open();
+			(modalController || controllerRef)?.current?.open();
 		}
 	}, [onlyShowPopup, isPopupOpen]);
 
@@ -104,7 +107,7 @@ const ReviewSection = ({
 		compactHeader,
 		showPopup,
 		totalReviews,
-		modalRef: modalController,
+		modalRef: modalController || controllerRef,
 		onShowAllClick,
 		travelerMediaData,
 	};
@@ -138,7 +141,7 @@ const ReviewSection = ({
 		<>
 			<Conditional if={showPopup}>
 				<Modal
-					ref={modalController}
+					ref={modalController || controllerRef}
 					headerScrollBehavior={false}
 					showCloseIcon
 					onClose={handleModalClose}

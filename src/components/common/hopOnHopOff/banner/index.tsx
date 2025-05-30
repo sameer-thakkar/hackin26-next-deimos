@@ -5,7 +5,6 @@ import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import {
-	BackgroundElipse,
 	Banner,
 	BannerContentWrapper,
 	experienceTitleWrapperCss,
@@ -13,6 +12,8 @@ import {
 } from 'Components/common/hopOnHopOff/banner/styles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { ChevronBack } from 'Assets/commonSvgs';
+import { Arrow } from 'Assets/svg/homePage';
 import { StarFullSvg } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
@@ -25,6 +26,8 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
+import { ChevronContainer } from '../header/styles';
+
 const HopOnHopOffBanner = ({
 	showHoHoExperimentV2,
 	showHopOnHopOffRevampExperiment,
@@ -34,7 +37,7 @@ const HopOnHopOffBanner = ({
 	showHopOnHopOffRevampExperiment?: boolean;
 	isNewDwebSelectPage?: boolean;
 }) => {
-	const { query } = useRouter();
+	const { query, back } = useRouter();
 
 	const product = useSelector(state => getProduct(state, query.id));
 	const isMobile = !PlatformUtils.isDesktop();
@@ -73,6 +76,15 @@ const HopOnHopOffBanner = ({
 	return (
 		<Banner $showHoHoExperimentV2={showHoHoExperimentV2} id='hoho-banner'>
 			<BannerContentWrapper>
+				<Conditional if={isMobile}>
+					<ChevronContainer
+						onClick={back}
+						$showHoHoExperimentV2={showHoHoExperimentV2}
+						$disableStickyHeader
+					>
+							<Arrow />
+					</ChevronContainer>
+				</Conditional>
 				<Conditional if={averageRating && averageRating > 0}>
 					<ReviewSection
 						$showHoHoExperimentV2={showHoHoExperimentV2}
@@ -118,10 +130,6 @@ const HopOnHopOffBanner = ({
 				>
 					{name}
 				</h1>
-
-				<Conditional if={isMobile}>
-					<BackgroundElipse $position='right' />
-				</Conditional>
 			</BannerContentWrapper>
 		</Banner>
 	);

@@ -28,7 +28,7 @@ export type TReviewContentProps = {
 	compactHeader?: boolean;
 	showPopup: boolean;
 	totalReviews: number;
-	modalRef?: MutableRefObject<TModalRef>;
+	modalRef?: MutableRefObject<TModalRef | null>;
 	onShowAllClick?: () => void;
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;

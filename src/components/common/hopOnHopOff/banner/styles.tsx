@@ -7,6 +7,8 @@ import { css } from '@headout/pixie/css';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { ChevronContainer } from '../header/styles';
+
 export const Banner = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	flex-direction: column;
@@ -17,7 +19,12 @@ export const Banner = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	overflow: hidden;
 
 	@media (max-width: 768px) {
-		background-color: #150029;
+		background: linear-gradient(
+			0deg,
+			#fafafa 0%,
+			${COLORS.BRAND_COLORS.WHITE} 100%
+		);
+		box-shadow: 0px -1px 0px 0px ${COLORS.GRAY.G7} inset;
 		margin-top: -1px;
 		padding: 1.25rem 1rem 1.25rem;
 		${({ $showHoHoExperimentV2 }) =>
@@ -36,13 +43,23 @@ export const BannerContentWrapper = styled.div`
 	@media (max-width: 768px) {
 		width: 100%;
 		margin: 0;
+		${ChevronContainer} {
+			height: 1rem;
+			width: 1rem;
+			margin-bottom: 0.625rem;
+			svg {
+				path {
+					stroke: ${COLORS.GRAY.G2};
+				}
+			}
+		}
 	}
 `;
 
 export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	display: flex;
 	align-items: center;
-	color: ${COLORS.BRAND_COLORS.HEADOUT_CANDY};
+	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
 	cursor: pointer;
 	margin-bottom: 0.5rem;
 
@@ -76,12 +93,12 @@ export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 		}
 		.rating-count {
 			margin: 0 0.125rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
 			text-decoration: underline;
 			text-underline-offset: 2px;
 		}
 		.review-count {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 			.underline {
 				text-decoration: none;
 			}
@@ -102,7 +119,7 @@ export const experienceTitleWrapperCss = ({
 			textStyle: showHoHoExperimentV2
 				? 'Semantics/Heading/Small'
 				: 'Semantics/Heading/Regular',
-			color: 'semantic.text.white',
+			color: 'semantic.text.grey.1',
 			maxWidth: '100%',
 		},
 	});

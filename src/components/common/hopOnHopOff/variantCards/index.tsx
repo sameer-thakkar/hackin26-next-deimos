@@ -705,5 +705,5 @@ const headingStyles = (showHohoExperimentV2: boolean) =>
 		textStyle: showHohoExperimentV2
 			? 'Semantics/Heading/Small'
 			: 'Semantics/Heading/Medium',
-		margin: '0 0 1rem 1rem',
+		marginBottom: '1rem',
 	});

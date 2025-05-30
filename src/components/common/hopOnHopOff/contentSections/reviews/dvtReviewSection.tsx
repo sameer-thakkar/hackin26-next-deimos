@@ -141,27 +141,25 @@ export const DvtReviewsSection = ({
 	};
 
 	return (
-		<>
-			<ReviewSectionWrapper
-				id='Ratings & Reviews'
-				data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
-				className='tab-detail-section'
-				$showHoHoExperimentV2={showHoHoExperimentV2}
+		<ReviewSectionWrapper
+			id='Ratings & Reviews'
+			data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
+			className='tab-detail-section'
+			$showHoHoExperimentV2={showHoHoExperimentV2}
+		>
+			<AllReviewsModal
+				product={product}
+				allReviews={allReviews}
+				open={shouldShowAllReviewsOverlay}
+				setOpen={closeAllReviewsOverlay}
+				primaryReviews={topReviews}
+			/>
+			<div className='title'>{strings.PPRS_RATINGS_AND_REVIEWS}</div>
+			<Conditional
+				if={showRatings && topReviews && topReviews.length > 0}
 			>
-				<AllReviewsModal
-					product={product}
-					allReviews={allReviews}
-					open={shouldShowAllReviewsOverlay}
-					setOpen={closeAllReviewsOverlay}
-					primaryReviews={topReviews}
-				/>
-				<div className='title'>{strings.PPRS_RATINGS_AND_REVIEWS}</div>
-				<Conditional
-					if={showRatings && topReviews && topReviews.length > 0}
-				>
-					{renderReviewSection()}
-				</Conditional>
-			</ReviewSectionWrapper>
-		</>
+				{renderReviewSection()}
+			</Conditional>
+		</ReviewSectionWrapper>
 	);
 };

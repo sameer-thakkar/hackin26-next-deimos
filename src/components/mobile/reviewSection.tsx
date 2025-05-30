@@ -526,7 +526,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 									!hasMediaFilter &&
 									!reviewRatingFilter &&
 									reviewSortType ===
-										EReviewSortType.MostRecent
+										EReviewSortType.MostRelevant
 								}
 							>
 								{topReviewSectionComps}

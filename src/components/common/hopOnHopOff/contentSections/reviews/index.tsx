@@ -95,6 +95,7 @@ const HopOnHopOffReviewsSection = ({
 					totalReviews={reviewsCount}
 					showSortOption={true}
 					ratingsSplit={ratingsSplit}
+					topReviews={topReviews}
 				/>
 			</ReviewSectionWrapper>
 		</>

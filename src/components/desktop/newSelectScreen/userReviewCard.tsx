@@ -178,9 +178,7 @@ const DwebUserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 					<ReviewSection
 						product={product}
 						params={query}
-						userReviews={getReviewsWithImageUrls(
-							product?.topReviews,
-						)}
+						userReviews={getReviewsWithImageUrls(topReviews)}
 						reviewCountries={reviewCountries}
 						averageRating={averageRating}
 						showCount={5}

@@ -2,12 +2,9 @@ import { useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import Logo from 'Containers/common/logo';
-
 import Conditional from 'Components/common/conditional';
 import {
 	ChevronContainer,
-	HeaderContent,
 	HeaderWrapper,
 } from 'Components/common/hopOnHopOff/header/styles';
 import LP from 'Components/common/localizedTags/localizedParagraph';
@@ -15,7 +12,6 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import { ChevronBack } from 'Assets/commonSvgs';
 import { Arrow } from 'Assets/svg/homePage';
 
-import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCitiesMap,
 	getCurrentCityCode,
@@ -38,8 +34,6 @@ const HopOnHopOffHeader = ({
 	const { id } = query;
 
 	const [hasScrolled, setHasScrolled] = useState(false);
-
-	const isMobile = !PlatformUtils.isDesktop();
 
 	const { product } = useSelector(state => {
 		return {
@@ -69,45 +63,30 @@ const HopOnHopOffHeader = ({
 		};
 	}, []);
 
+	if (!hasScrolled) {
+		return null;
+	}
+
 	return (
 		<HeaderWrapper
-			$isDarkHeader={!hasScrolled || showHopOnHopOffRevampExperiment}
 			$showHoHoExperimentV2={showHoHoExperimentV2}
 			$disableStickyHeader={disableStickyHeader}
 			$showHopOnHopOffRevampExperiment={showHopOnHopOffRevampExperiment}
+			$hasScrolled={hasScrolled}
 		>
-			<Conditional if={!isMobile}>
-				<HeaderContent
-					$isDarkHeader={
-						!hasScrolled || showHopOnHopOffRevampExperiment
-					}
-				>
-					<div className='header-left'>
-						{/* @ts-expect-error TS(2739): Type '{ forceFullyWhitewash: any; clickUrl: string... Remove this comment to see the full error message */}
-						<Logo
-							clickUrl='/'
-							forceFullyWhitewash={
-								!hasScrolled || showHopOnHopOffRevampExperiment
-							}
-						/>
-					</div>
-				</HeaderContent>
-			</Conditional>
-			<Conditional if={isMobile}>
-				<ChevronContainer
-					onClick={back}
-					$showHoHoExperimentV2={showHoHoExperimentV2}
-					$disableStickyHeader={disableStickyHeader}
-				>
-					{showHoHoExperimentV2 || disableStickyHeader ? (
-						<Arrow />
-					) : (
-						<ChevronBack />
-					)}
-				</ChevronContainer>
-				<Conditional if={hasScrolled}>
-					<LP className='experience-name'>{name}</LP>
-				</Conditional>
+			<ChevronContainer
+				onClick={back}
+				$showHoHoExperimentV2={showHoHoExperimentV2}
+				$disableStickyHeader={disableStickyHeader}
+			>
+				{showHoHoExperimentV2 || disableStickyHeader ? (
+					<Arrow />
+				) : (
+					<ChevronBack />
+				)}
+			</ChevronContainer>
+			<Conditional if={hasScrolled}>
+				<LP className='experience-name'>{name}</LP>
 			</Conditional>
 		</HeaderWrapper>
 	);

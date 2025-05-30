@@ -287,11 +287,7 @@ const DateListWrapper = styled.div<{
 		overflow-y: hidden;
 
 		.date-list-container {
-			grid-column-gap: ${({ isSelectPageExperimentFlow }) =>
-				isSelectPageExperimentFlow?.desktop ||
-				isSelectPageExperimentFlow?.mweb
-					? '2px'
-					: '0'};
+			justify-content: space-between;
 
 			padding: 0 1rem;
 			-ms-overflow-style: none;
@@ -522,7 +518,6 @@ class HorizontalDateList extends PureComponent<
 			trackDateChangeFunc,
 			closeDateChangedBanner,
 			onDateClick,
-			onFilterChange,
 		} = this.props;
 
 		const { inventoryMap } = inventoryData;

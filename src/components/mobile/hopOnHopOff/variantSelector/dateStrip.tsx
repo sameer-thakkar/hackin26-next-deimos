@@ -95,7 +95,7 @@ const dateStripContainer = css({
 			borderWidth: '1px 1px 2px 1px !important',
 			borderStyle: 'solid !important',
 			borderColor: '#E2E2E2 !important',
-			height: '92px !important',
+			height: '94px !important',
 			width: '72px !important',
 		},
 	},
