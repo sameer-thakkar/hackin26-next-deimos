@@ -55,18 +55,25 @@ export const DeleteConfirmationContent = ({
 			});
 	};
 	return (
-		<div className={deleteConfirmationModalContainer}>
+		<div
+			className={deleteConfirmationModalContainer}
+			data-qa-marker='delete-account-confirmation-content'
+		>
 			<div>
 				<Image
 					url={DELETE_ACCOUNT_ICON_URL}
 					alt='Delete Apple Icon'
 					width={140}
 					height={140}
+					data-qa-marker='delete-account-icon'
 				/>
-				<h2 className={legalTextHeadingWithMargin}>
+				<h2
+					className={legalTextHeadingWithMargin}
+					data-qa-marker='delete-account-title'
+				>
 					{strings.THINK_TWICE}
 				</h2>
-				<ul>
+				<ul data-qa-marker='delete-account-info-list'>
 					<li className={legalText}>
 						{strings.ACCOUNT_DELETE_TEXT_1}
 					</li>
@@ -81,6 +88,7 @@ export const DeleteConfirmationContent = ({
 										<Link
 											className={linkText}
 											href={`mailto:${strings.FT_SUPPORT_MAIL}`}
+											data-qa-marker='delete-account-support-email'
 										>
 											{strings.FT_SUPPORT_MAIL}
 										</Link>
@@ -103,6 +111,7 @@ export const DeleteConfirmationContent = ({
 					btnType='black'
 					primaryText={strings.I_WILL_STAY}
 					onClick={onClose}
+					data-qa-marker='delete-account-cancel-button'
 				/>
 				<Button
 					as={'button'}
@@ -112,6 +121,7 @@ export const DeleteConfirmationContent = ({
 					state={'default'}
 					primaryText={strings.DELETE_ACCOUNT}
 					onClick={handleDeleteAccount}
+					data-qa-marker='delete-account-confirm-button'
 				/>
 			</div>
 		</div>
@@ -122,7 +132,6 @@ const deleteConfirmationModalContainer = css({
 	width: '420px',
 	maxHeight: '580px',
 	justifyContent: 'space-between',
-	marginBottom: '20px',
 });
 
 const deleteButtonContainer = css({

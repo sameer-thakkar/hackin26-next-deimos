@@ -207,6 +207,7 @@ const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
 						: '',
 					isRemovingAnimation ? cardItemStyles.cardItemRemoving : '',
 				)}
+				data-qa-marker={`saved-card-item-${card.id}`}
 			>
 				{/* Notification */}
 				<div
@@ -216,6 +217,7 @@ const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
 							? notificationStyles.notificationVisible
 							: '',
 					)}
+					data-qa-marker='saved-card-delete-notification'
 				>
 					{
 						strings.SAVED_CARDS.DELETE_SAVED_CARD
@@ -234,6 +236,7 @@ const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
 					<div className={cardInfoWrapperStyles.cardInfoWrapper}>
 						<div
 							className={cardInfoWrapperStyles.cardIconContainer}
+							data-qa-marker='saved-card-icon'
 						>
 							<IconAer
 								height={16}
@@ -251,7 +254,10 @@ const CreditCardItem = ({ card, onDelete }: TCreditCardITem) => {
 							area={'profile'}
 						/>
 					</div>
-					<div className={deleteButtonStyles.deleteButtonContainer}>
+					<div
+						className={deleteButtonStyles.deleteButtonContainer}
+						data-qa-marker='saved-card-delete-button'
+					>
 						<Icon
 							width={16}
 							height={16}

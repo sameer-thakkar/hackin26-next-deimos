@@ -5,7 +5,7 @@ import { SavedCardHeader } from 'Components/mobile/savedCards/savedCardHeader';
 
 const SavedCardsOnProfile = () => {
 	return (
-		<>
+		<div data-qa-marker='saved-cards-page'>
 			<SavedCardHeader />
 			<div
 				className={css({
@@ -14,7 +14,7 @@ const SavedCardsOnProfile = () => {
 			>
 				<SavedCardsContainer isMobile />
 			</div>
-		</>
+		</div>
 	);
 };
 

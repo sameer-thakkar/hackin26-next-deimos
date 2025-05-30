@@ -49,16 +49,18 @@ const HeaderWrapper = styled.div`
 	}
 `;
 
+interface MobileViewHeaderProps {
+	showHelpLink?: boolean;
+	children: React.ReactNode;
+}
+
 export const MobileViewHeader = ({
 	showHelpLink = false,
 	children,
-}: {
-	showHelpLink?: boolean;
-	children: React.ReactNode;
-}) => {
+}: MobileViewHeaderProps) => {
 	return (
 		<CustomHeader onSVGClick={() => Router.back()}>
-			<HeaderWrapper>
+			<HeaderWrapper data-qa-marker='saved-cards-header'>
 				{children}
 				<Conditional if={showHelpLink}>
 					<Link

@@ -69,7 +69,7 @@ const textStyles = {
 
 export const NoSavedCard = ({ isMobile }: NoSavedCardProps) => {
 	return (
-		<div className={styles.container}>
+		<div className={styles.container} data-qa-marker='no-saved-cards'>
 			<Image
 				src={'/static/svg/desktop/cardImg.svg'}
 				alt='card'

@@ -56,6 +56,7 @@ export const DeleteSavedCardModal = ({
 			isSelectorModal={true}
 			fullHeight={false}
 			onClose={!isDeleting ? closeModal : undefined}
+			data-qa-marker='saved-card-delete-modal-mobile'
 		>
 			<MobileDeleteCardModal
 				closeModal={closeModal}
@@ -68,7 +69,10 @@ export const DeleteSavedCardModal = ({
 
 	// For desktop content
 	const desktopContent = (
-		<div className={infoPopupStyles}>
+		<div
+			className={infoPopupStyles}
+			data-qa-marker='saved-card-delete-modal-desktop'
+		>
 			<Modal
 				open={showModal}
 				showCloseButton={!isDeleting}

@@ -4,14 +4,28 @@ import { strings } from 'Constants/strings';
 
 export const DeleteLoadingContainer = () => {
 	return (
-		<div className={container}>
-			<div className={loadingAnimation}>
+		<div
+			className={container}
+			data-qa-marker='delete-account-loading-content'
+		>
+			<div
+				className={loadingAnimation}
+				data-qa-marker='delete-account-loading-animation'
+			>
 				<div className={loader} />
 			</div>
-			<div className={processingTextHeading}>
-				{strings.PROCESSING_DELETION}
+			<div
+				className={processingTextHeading}
+				data-qa-marker='delete-account-loading-title'
+			>
+				{strings.PROCESSING}
 			</div>
-			<div className={doNotCloseText}>{strings.PLEASE_PAGE_DO_CLOSE}</div>
+			<div
+				className={doNotCloseText}
+				data-qa-marker='delete-account-loading-message'
+			>
+				{strings.DO_NOT_CLOSE}
+			</div>
 		</div>
 	);
 };

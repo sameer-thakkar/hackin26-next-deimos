@@ -23,11 +23,20 @@ export const DeleteSuccessContainer = ({
 	}, [dispatch, onClose]);
 
 	return (
-		<div className={container}>
-			<div className={successfulHeadingText}>
+		<div
+			className={container}
+			data-qa-marker='delete-account-success-content'
+		>
+			<div
+				className={successfulHeadingText}
+				data-qa-marker='delete-account-success-title'
+			>
 				{strings.REQUEST_SUCCESSFUL}
 			</div>
-			<div className={thankYouText}>
+			<div
+				className={thankYouText}
+				data-qa-marker='delete-account-success-message'
+			>
 				{strings.ACCOUNT_BE_DAYS_DELETED}
 			</div>
 			<Button
@@ -38,6 +47,7 @@ export const DeleteSuccessContainer = ({
 				primaryText={strings.GOT_IT}
 				btnType='black'
 				onClick={handleCloseModal}
+				data-qa-marker='delete-account-success-button'
 			/>
 		</div>
 	);

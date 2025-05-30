@@ -65,7 +65,10 @@ const MobileDeleteCardModal = ({
 	lastFourDigits?: number;
 }) => {
 	return (
-		<div className={layoutStyles.container}>
+		<div
+			className={layoutStyles.container}
+			data-qa-marker='mobile-delete-card-modal'
+		>
 			<div className={layoutStyles.contentWrapper}>
 				<div className={layoutStyles.iconTitleWrapper}>
 					<Image
@@ -94,6 +97,7 @@ const MobileDeleteCardModal = ({
 					className={buttonStyles.cancel}
 					state={isDeleting ? 'disabled' : 'default'}
 					onClick={closeModal}
+					data-qa-marker='delete-card-cancel-button'
 				/>
 
 				<Button
@@ -103,6 +107,7 @@ const MobileDeleteCardModal = ({
 					className={buttonStyles.remove}
 					onClick={onDeleteCard}
 					state={isDeleting ? 'loading' : 'default'}
+					data-qa-marker='delete-card-remove-button'
 				/>
 			</div>
 		</div>

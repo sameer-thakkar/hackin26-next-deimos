@@ -70,7 +70,11 @@ export const SavedCardsListLoading = ({
 			data-qa-marker='saved-card-list-loading-indicator'
 		>
 			{Array.from({ length }, (_, index) => (
-				<div key={index} className={savedCardsListStyles.cardItem}>
+				<div
+					key={index}
+					className={savedCardsListStyles.cardItem}
+					data-qa-marker={`saved-card-loading-item-${index}`}
+				>
 					<div className={savedCardsListStyles.cardInfoWrapper}>
 						<div className={skeletonCardItemStyles} />
 						<div

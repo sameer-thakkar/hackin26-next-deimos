@@ -13,9 +13,20 @@ export const DeleteErrorContainer = ({
 	onClose,
 }: DeleteErrorContainerProps) => {
 	return (
-		<div className={container}>
-			<div className={failedHeadingText}>{strings.REQUEST_FAILED}</div>
-			<div className={failedSubText}>
+		<div
+			className={container}
+			data-qa-marker='delete-account-error-content'
+		>
+			<div
+				className={failedHeadingText}
+				data-qa-marker='delete-account-error-title'
+			>
+				{strings.REQUEST_FAILED}
+			</div>
+			<div
+				className={failedSubText}
+				data-qa-marker='delete-account-error-message'
+			>
 				{strings.WERE_DELETION_INITIATE_REQUEST.split(
 					strings.FT_PRIVACY_MAIL,
 				).map((part: string, index: number, array: string[]) => (
@@ -25,6 +36,7 @@ export const DeleteErrorContainer = ({
 							<Link
 								className={linkText}
 								href={`mailto:${strings.FT_PRIVACY_MAIL}`}
+								data-qa-marker='delete-account-privacy-email'
 							>
 								{strings.FT_PRIVACY_MAIL}
 							</Link>
@@ -41,6 +53,7 @@ export const DeleteErrorContainer = ({
 				btnType='black'
 				onClick={onClose}
 				className={okayCTA}
+				data-qa-marker='delete-account-error-button'
 			/>
 		</div>
 	);

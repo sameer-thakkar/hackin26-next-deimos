@@ -75,6 +75,7 @@ export const DesktopDeleteModal = ({
 		<div
 			className={layoutStyles.container}
 			id={DESKTOP_DELETE_SAVED_CARD_MODAL_ID}
+			data-qa-marker='desktop-delete-card-modal'
 		>
 			<div className={layoutStyles.contentWrapper}>
 				<Image
@@ -105,6 +106,7 @@ export const DesktopDeleteModal = ({
 					className={buttonStyles.cancel}
 					state={isDeleting ? 'disabled' : 'default'}
 					onClick={closeModal}
+					data-qa-marker='delete-card-cancel-button'
 				/>
 
 				<Button
@@ -114,6 +116,7 @@ export const DesktopDeleteModal = ({
 					className={buttonStyles.remove}
 					onClick={onDeleteCard}
 					state={isDeleting ? 'loading' : 'default'}
+					data-qa-marker='delete-card-remove-button'
 				/>
 			</div>
 		</div>

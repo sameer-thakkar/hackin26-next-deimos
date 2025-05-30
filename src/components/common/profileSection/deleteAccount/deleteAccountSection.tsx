@@ -16,6 +16,7 @@ import { DeleteLoadingContainer } from './components/deleteLoader';
 import { DeleteSuccessContainer } from './components/deleteSuccess';
 
 export enum DELETE_ACCOUNT_MODAL_TYPE {
+	INITIAL = 'INITIAL',
 	CONFIRMATION = 'CONFIRMATION',
 	LOADING = 'LOADING',
 	SUCCESS = 'SUCCESS',
@@ -25,19 +26,25 @@ export enum DELETE_ACCOUNT_MODAL_TYPE {
 export const DeleteAccountSection = () => {
 	const modalRef = useRef<TModalRef>(null);
 	const [viewState, setViewState] = useState<DELETE_ACCOUNT_MODAL_TYPE>(
-		DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION,
+		DELETE_ACCOUNT_MODAL_TYPE.INITIAL,
 	);
 	const [isAnimating, setIsAnimating] = useState(false);
+
 	const onDeleteAccount = () => {
+		setViewState(DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION);
+		modalRef.current?.open();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.USER_PROFILE.DELETE_ACCOUNT,
 		});
-		modalRef.current?.open();
+	};
+
+	const onCloseModal = () => {
+		setViewState(DELETE_ACCOUNT_MODAL_TYPE.INITIAL);
 	};
 
 	const handleCloseModal = () => {
 		modalRef.current?.close();
-		setViewState(DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION);
+		onCloseModal();
 	};
 
 	const handleStateChange = (newState: DELETE_ACCOUNT_MODAL_TYPE) => {
@@ -58,6 +65,7 @@ export const DeleteAccountSection = () => {
 				aria-label='Delete Account'
 				className='item-link account-item'
 				underline={false}
+				data-qa-marker='delete-account-button'
 			/>
 			<Modal
 				ref={modalRef}
@@ -65,7 +73,8 @@ export const DeleteAccountSection = () => {
 				showCloseIcon={
 					viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION
 				}
-				onClose={handleCloseModal}
+				onClose={onCloseModal}
+				data-qa-marker='delete-account-modal'
 			>
 				<div className={modalContentContainer}>
 					{viewState === DELETE_ACCOUNT_MODAL_TYPE.CONFIRMATION && (
@@ -73,6 +82,7 @@ export const DeleteAccountSection = () => {
 							className={`${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
+							data-qa-marker='delete-account-confirmation'
 						>
 							<DeleteConfirmationContent
 								onClose={handleCloseModal}
@@ -85,6 +95,7 @@ export const DeleteAccountSection = () => {
 							className={`${container} ${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
+							data-qa-marker='delete-account-loading'
 						>
 							<DeleteLoadingContainer />
 						</div>
@@ -94,6 +105,7 @@ export const DeleteAccountSection = () => {
 							className={`${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
+							data-qa-marker='delete-account-success'
 						>
 							<DeleteSuccessContainer
 								onClose={handleCloseModal}
@@ -105,6 +117,7 @@ export const DeleteAccountSection = () => {
 							className={`${container} ${
 								isAnimating ? 'animate-out' : 'animate-in'
 							}`}
+							data-qa-marker='delete-account-error'
 						>
 							<DeleteErrorContainer onClose={handleCloseModal} />
 						</div>

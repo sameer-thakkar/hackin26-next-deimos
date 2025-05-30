@@ -265,7 +265,10 @@ export const CardDetails = ({
 	isMobile = false,
 	area = 'checkout',
 }: CardDetailsProps) => (
-	<div className={savedCardStyles.cardDetailsContainer}>
+	<div
+		className={savedCardStyles.cardDetailsContainer}
+		data-qa-marker='saved-card-details'
+	>
 		<div className={savedCardStyles.cardNameContainer}>
 			<Text
 				className={
@@ -273,16 +276,23 @@ export const CardDetails = ({
 						? cardTextStyles.cardNameSmall
 						: cardTextStyles.cardNameRegular
 				}
+				data-qa-marker='saved-card-name'
 			>
 				{displayName}
 			</Text>
 			{!isMobile && cardScheme && (
-				<div className={cardTextStyles.iconContainer}>
+				<div
+					className={cardTextStyles.iconContainer}
+					data-qa-marker='saved-card-scheme-icon'
+				>
 					<Icon height={2} src={getBrandIcon(cardScheme)} />
 				</div>
 			)}
 		</div>
-		<Text className={cardTextStyles.cardDetails}>
+		<Text
+			className={cardTextStyles.cardDetails}
+			data-qa-marker='saved-card-number-expiry'
+		>
 			XX {lastFourDigits} • {formatExpiryDate(expiryMonth, expiryYear)}
 		</Text>
 	</div>
