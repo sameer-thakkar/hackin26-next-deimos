@@ -297,9 +297,9 @@ const SeatmapDateTimeSelectionDrawer = ({
 					isBroadway={isBroadway}
 					onOverlayClick={() => {
 						if (isBroadway) return;
-						if (drawerRef && drawerRef.current) {
-							drawerRef.current.style.visibility = 'hidden';
-						}
+						setTimeout(() => {
+							handleToggle();
+						}, SEATMAP_DATE_TIME_DRAWER_ANIMATION_TIME);
 					}}
 					onClose={
 						isCalendarOpen

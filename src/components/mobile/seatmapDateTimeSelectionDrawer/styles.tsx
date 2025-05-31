@@ -93,6 +93,8 @@ export const SeatmapDateTimeSelectionWrapper = styled.div<{
 	flex-direction: column;
 	border-top-left-radius: 1.25rem;
 	border-top-right-radius: 1.25rem;
+	max-height: 75vh !important;
+	overflow-y: auto;
 `;
 
 export const LoaderContainer = styled.div`
