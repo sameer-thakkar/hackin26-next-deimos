@@ -5,10 +5,10 @@ import { useRouter } from 'next/router';
 import styled, { keyframes } from 'styled-components';
 
 import { Button } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
+import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
 import { Image } from '@headout/espeon/components/common/Image';
 import { css as pixiecss, cx } from '@headout/pixie/css';
-
-import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { RightNoTailArrow } from 'Assets/svg/profilePage';
 
@@ -69,6 +69,116 @@ const AccountSettings = () => {
 			});
 	};
 
+	const renderBottomSheetContent = () => {
+		switch (modalVisibleName) {
+			case 'DELETE-MODAL':
+				return (
+					<div className={deleteConfirmationModalContainer}>
+						<div className={scrollableContent}>
+							<Image
+								url={DELETE_ACCOUNT_ICON_URL}
+								alt='Delete Apple Icon'
+								width={120}
+								height={120}
+							/>
+							<div className={legalTextHeadingWithMargin}>
+								{strings.RE_SEE_GO_WE}
+							</div>
+							<div className={legalTextHeading}>
+								{strings.SAD_TO_SEE}
+							</div>
+							<div className={cx(legalText, legalTextMargin)}>
+								{strings.ACCOUNT_DELETE_TEXT_1}
+							</div>
+							<div className={legalText}>
+								{strings.ACCOUNT_DELETE_TEXT_2.split(
+									strings.FT_SUPPORT_MAIL,
+								).map(
+									(
+										part: string,
+										index: number,
+										array: string[],
+									) => (
+										<>
+											{part}
+											{index < array.length - 1 && (
+												<a
+													className={linkText}
+													href={`mailto:${strings.FT_SUPPORT_MAIL}`}
+												>
+													{strings.FT_SUPPORT_MAIL}
+												</a>
+											)}
+										</>
+									),
+								)}
+							</div>
+							<div className={legalText}>
+								{strings.ACCOUNT_DELETE_TEXT_3}
+							</div>
+						</div>
+						<div className={deleteButtonContainer}>
+							<Button
+								as={'button'}
+								size='medium'
+								variant='tertiary'
+								state={'default'}
+								btnType='black'
+								primaryText={strings.CANCEL}
+								onClick={() => setModalVisibleName(null)}
+							/>
+							<Button
+								as={'button'}
+								btnType='black'
+								size='medium'
+								variant='primary'
+								state={'default'}
+								primaryText={strings.DELETE}
+								onClick={postDeleteAccount}
+							/>
+						</div>
+					</div>
+				);
+			case 'LOADING-MODAL':
+				return (
+					<div className={loadingModalContainer}>
+						<div className={loadingAnimation}>
+							<Loader />
+						</div>
+						<div className={processingTextHeading}>
+							{strings.PROCESSING_DELETION}
+						</div>
+						<div className={doNotCloseText}>
+							{strings.PLEASE_PAGE_DO_CLOSE}
+						</div>
+					</div>
+				);
+			case 'ERROR-MODAL':
+				return (
+					<div className={errorModalContainer}>
+						<div className={failedHeadingText}>
+							{strings.REQUEST_FAILED}
+						</div>
+						<div className={failedSubText}>
+							{strings.WERE_DELETION_INITIATE_REQUEST}
+						</div>
+						<Button
+							as={'button'}
+							size='large'
+							variant='primary'
+							state={'default'}
+							primaryText={strings.OKAY}
+							btnType='black'
+							onClick={() => setModalVisibleName(null)}
+							className={okayCTA}
+						/>
+					</div>
+				);
+			default:
+				return null;
+		}
+	};
+
 	return (
 		<div className={container}>
 			<div
@@ -85,126 +195,15 @@ const AccountSettings = () => {
 				<span>{strings.DELETE_ACCOUNT}</span>
 				<RightNoTailArrow className='down-arrow' />
 			</div>
-			<PopUpSlide
-				visible={modalVisibleName === 'DELETE-MODAL'}
-				onClose={() => setModalVisibleName(null)}
-				zIndex={1000000}
-				isSelectorModal
-				fullHeight={false}
-				allowTouchEvents
-			>
-				<div className={deleteConfirmationModalContainer}>
-					<div>
-						<Image
-							url={DELETE_ACCOUNT_ICON_URL}
-							alt='Delete Apple Icon'
-							width={120}
-							height={120}
-						/>
-						<div className={legalTextHeadingWithMargin}>
-							{strings.RE_SEE_GO_WE}
-						</div>
-						<div className={legalTextHeading}>
-							{strings.SAD_TO_SEE}
-						</div>
-						<div className={cx(legalText, legalTextMargin)}>
-							{strings.ACCOUNT_DELETE_TEXT_1}
-						</div>
-						<div className={legalText}>
-							{strings.ACCOUNT_DELETE_TEXT_2.split(
-								strings.FT_SUPPORT_MAIL,
-							).map(
-								(
-									part: string,
-									index: number,
-									array: string[],
-								) => (
-									<>
-										{part}
-										{index < array.length - 1 && (
-											<a
-												className={linkText}
-												href={`mailto:${strings.FT_SUPPORT_MAIL}`}
-											>
-												{strings.FT_SUPPORT_MAIL}
-											</a>
-										)}
-									</>
-								),
-							)}
-						</div>
-						<div className={legalText}>
-							{strings.ACCOUNT_DELETE_TEXT_3}
-						</div>
-					</div>
-					<div className={deleteButtonContainer}>
-						<Button
-							as={'button'}
-							size='medium'
-							variant='tertiary'
-							state={'default'}
-							btnType='black'
-							primaryText={strings.CANCEL}
-							onClick={() => setModalVisibleName(null)}
-						/>
-						<Button
-							as={'button'}
-							btnType='black'
-							size='medium'
-							variant='primary'
-							state={'default'}
-							primaryText={strings.DELETE}
-							onClick={postDeleteAccount}
-						/>
-					</div>
-				</div>
-			</PopUpSlide>
-			<PopUpSlide
-				visible={modalVisibleName === 'LOADING-MODAL'}
-				zIndex={1000000}
-				isSelectorModal
-				fullHeight={false}
-				allowTouchEvents
-			>
-				<div className={loadingModalContainer}>
-					<div className={loadingAnimation}>
-						<Loader />
-					</div>
-					<div className={processingTextHeading}>
-						{strings.PROCESSING_DELETION}
-					</div>
-					<div className={doNotCloseText}>
-						{strings.PLEASE_PAGE_DO_CLOSE}
-					</div>
-				</div>
-			</PopUpSlide>
-			<PopUpSlide
-				visible={modalVisibleName === 'ERROR-MODAL'}
-				zIndex={1000000}
-				isSelectorModal
-				fullHeight={false}
-				allowTouchEvents
-				onClose={() => setModalVisibleName(null)}
-			>
-				<div className={container}>
-					<div className={failedHeadingText}>
-						{strings.REQUEST_FAILED}
-					</div>
-					<div className={failedSubText}>
-						{strings.WERE_DELETION_INITIATE_REQUEST}
-					</div>
-					<Button
-						as={'button'}
-						size='large'
-						variant='primary'
-						state={'default'}
-						primaryText={strings.OKAY}
-						btnType='black'
-						onClick={() => setModalVisibleName(null)}
-						className={okayCTA}
-					/>
-				</div>
-			</PopUpSlide>
+			<Conditional if={modalVisibleName !== null}>
+				<DraggableBottomSheet
+					onCloseCompletion={() => setModalVisibleName(null)}
+					sheetHeight='auto'
+					enableDrag={modalVisibleName !== 'LOADING-MODAL'}
+				>
+					{renderBottomSheetContent()}
+				</DraggableBottomSheet>
+			</Conditional>
 		</div>
 	);
 };
@@ -281,29 +280,24 @@ const deleteAccountCTAContainer = pixiecss({
 	justifyContent: 'space-between',
 });
 const deleteConfirmationModalContainer = pixiecss({
-	paddingLeft: '16px',
-	paddingRight: '16px',
 	display: 'flex',
 	flexDirection: 'column',
 	height: '100%',
-	maxHeight: '650px',
-	'& > div:first-child': {
-		flex: 1,
-		overflowY: 'auto',
-		paddingBottom: '40px',
-	},
+	padding: '1rem 1.5rem',
 });
 const deleteButtonContainer = pixiecss({
 	display: 'flex',
 	flexDirection: 'row',
-	marginBottom: '24px',
+	marginTop: 'auto',
+	paddingTop: '1rem',
 	gap: '12px',
 });
 const loadingModalContainer = pixiecss({
+	padding: '2rem 1.5rem',
 	display: 'flex',
 	flexDirection: 'column',
 	alignItems: 'center',
-	justifyContent: 'center',
+	textAlign: 'center',
 });
 const loadingAnimation = pixiecss({
 	alignContent: 'center',
@@ -314,4 +308,18 @@ const okayCTA = pixiecss({ marginTop: '32px' });
 const linkText = pixiecss({
 	textStyle: 'Semantics/UI Label/Underline/Regular (Heavy)',
 	color: '#E5006E',
+});
+
+const scrollableContent = pixiecss({
+	maxHeight: 'calc(85vh - 80px)', // Account for button container height
+	overflowY: 'auto',
+	paddingBottom: '1rem',
+});
+
+const errorModalContainer = pixiecss({
+	padding: '1.5rem',
+	display: 'flex',
+	flexDirection: 'column',
+	alignItems: 'center',
+	textAlign: 'center',
 });
