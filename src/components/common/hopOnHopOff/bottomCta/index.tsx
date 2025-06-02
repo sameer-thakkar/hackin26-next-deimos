@@ -203,6 +203,14 @@ const BottomCta = ({
 						className={`proceed-button ${
 							selectedVariantId ? 'proceed' : 'select'
 						}`}
+						onTouchEnd={(
+							event: React.TouchEvent<HTMLButtonElement>,
+						) => {
+							event.preventDefault();
+							selectedVariantId
+								? onProceedToCheckoutClicked
+								: onSelectTourClicked;
+						}}
 						icon={icon}
 						onClick={
 							selectedVariantId

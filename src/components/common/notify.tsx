@@ -139,6 +139,7 @@ const toastNotification = css({
 
 	'@media (max-width: 768px)': {
 		width: 'calc(100% - 3rem)',
+		textAlign: 'left',
 	},
 });
 
@@ -152,7 +153,7 @@ type ToastState = any;
 const toastTextStyles = css({
 	marginRight: '2.25rem',
 	'@media (max-width: 768px)': {
-		marginRight: '0',
+		marginRight: '1.25rem',
 	},
 });
 

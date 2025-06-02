@@ -239,16 +239,20 @@ export const useDvtPicker = () => {
 		fallbackToBookingTime?: boolean;
 		tourId?: number;
 	}) => {
-		dispatch(
-			setBookingSlot({
-				id: tgid,
-				pricing,
-				time: startTime,
-				fallbackToBookingTime,
-				tourId:
-					tourId ?? selectedTourId ? Number(selectedTourId) : null,
-			}),
-		);
+		if (!booking?.isSelectPageExperimentalFlow?.mweb) {
+			dispatch(
+				setBookingSlot({
+					id: tgid,
+					pricing,
+					time: startTime,
+					fallbackToBookingTime,
+					tourId:
+						tourId ?? selectedTourId
+							? Number(selectedTourId)
+							: null,
+				}),
+			);
+		}
 
 		if (!startTime || booking?.isSelectPageExperimentalFlow?.desktop)
 			return;

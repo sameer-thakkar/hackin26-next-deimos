@@ -123,7 +123,7 @@ export const HorizontalVariantListMobile = ({
 				' ' +
 				getHumanReadableDate(date, lang as any, 'MMMM DD'),
 			'warning',
-			3000,
+			30000,
 		);
 
 		dispatch(setBookingDate({ id, date }, false));
@@ -182,6 +182,7 @@ export const HorizontalVariantListMobile = ({
 const headingStyles = css({
 	textStyle: 'Semantics/Heading/Small',
 	padding: '1.5rem 1rem 0.75rem 1rem',
+	marginBottom: 'space.16',
 });
 
 const timeListContainerStyles = css({
