@@ -1914,6 +1914,7 @@ class ProductPageElements extends ProductPageBase {
 									primaryCategory={primaryCategoryId}
 									showStarredCategories
 									isMobile
+									mwebPagePadding='24px'
 								/>
 							</Conditional>
 						</Conditional>

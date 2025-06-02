@@ -34,7 +34,14 @@ const CategoriesAndSubCategories = forwardRef<
 	ICategoriesAndSubCategoriesProps
 >(
 	(
-		{ categoriesAndSubcategories, className, city, isMobile, trackClick },
+		{
+			categoriesAndSubcategories,
+			className,
+			city,
+			isMobile,
+			trackClick,
+			subcategoryContainerClassName,
+		},
 		ref,
 	) => {
 		const initialCategory = useMemo(
@@ -155,6 +162,7 @@ const CategoriesAndSubCategories = forwardRef<
 
 							return (
 								<SubCategoriesContainer
+									className={subcategoryContainerClassName}
 									$isActive={activeCategory === categoryId}
 									key={`sub_cat_${categoryId}`}
 								>

@@ -206,7 +206,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		if (visible) {
 			window.document.documentElement.style.overflow = 'hidden';
 			window.document.body.style.position = 'relative';
-			window.document.body.style.height = '100vh';
+			window.document.body.style.height = '100dvh';
 		} else {
 			window.document.documentElement.style.overflow = '';
 			window.document.body.style.overflow = '';

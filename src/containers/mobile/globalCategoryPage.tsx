@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import classNames from 'classnames';
@@ -6,7 +6,6 @@ import classNames from 'classnames';
 import styled, { createGlobalStyle } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box } from '@headout/eevee';
 
 import withCookies from 'HOC/withCookies';
 
@@ -87,33 +86,70 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const ProductCardGrid = dynamic(
-	() => import('Components/common/productCardGrid'),
+	() =>
+		import(
+			/* webpackChunkName: "product-card-grid" */ 'Components/common/productCardGrid'
+		),
 );
 const TopAttractionCarousel = dynamic(
-	() => import('Components/mobile/topAttractionCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "top-attraction-carousel" */ 'Components/mobile/topAttractionCarousel'
+		),
 );
 const FloatingButton = dynamic(
-	() => import('Components/common/floatingButton'),
+	() =>
+		import(
+			/* webpackChunkName: "floating-button" */ 'Components/common/floatingButton'
+		),
 );
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "blogs-section" */ 'Components/common/blogsSection'
+		),
+);
 const HorizontalCityCardList = dynamic(
-	() => import('Components/mobile/horizontalCityCardList'),
+	() =>
+		import(
+			/* webpackChunkName: "horizontal-city-card-list" */ 'Components/mobile/horizontalCityCardList'
+		),
 );
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: "long-form-content" */ 'Components/common/longFormContent'
+		),
 );
-const PopUpSlide = dynamic(() => import('Components/mobile/popUpSlide'));
+const PopUpSlide = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "popup-slide" */ 'Components/mobile/popUpSlide'
+		),
+);
 const ThingsToDoSection = dynamic(
-	() => import('Components/common/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: "things-to-do-section" */ 'Components/common/thingsToDoSection'
+		),
 );
 const DownloadSection = dynamic(
-	() => import('Components/common/downloadAppSection'),
+	() =>
+		import(
+			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
+		),
 );
 const SubCategoryCarousel = dynamic(
-	() => import('Components/common/subCategoryCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "sub-category-carousel" */ 'Components/common/subCategoryCarousel'
+		),
 );
 const WhyHeadoutStrip = dynamic(
-	() => import('Components/mobile/whyHeadoutStrip'),
+	() =>
+		import(
+			/* webpackChunkName: "why-headout-strip" */ 'Components/mobile/whyHeadoutStrip'
+		),
 );
 
 /* Styled Components */
@@ -737,15 +773,14 @@ const GlobalCategoryPageElements = ({
 					</LazyComponent>
 				</Conditional>
 				<LazyComponent>
-					<Box paddingLeft={'space.24'}>
-						<ThingsToDoSection
-							cityDisplayName={cityDisplayName}
-							cityCode={cityCode}
-							lang={lang}
-							categoryId={Number(categoryId)}
-							isMobile
-						/>
-					</Box>
+					<ThingsToDoSection
+						cityDisplayName={cityDisplayName}
+						cityCode={cityCode}
+						lang={lang}
+						categoryId={Number(categoryId)}
+						isMobile
+						mwebPagePadding='24px'
+					/>
 				</LazyComponent>
 
 				<Conditional if={slices}>

@@ -1,8 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 
+import { Text } from '@headout/eevee';
+import { applyStylesOverride } from '@headout/espeon/utils/css';
+
 import CategoriesAndSubCategories from 'Components/common/categoriesAndSubCategories';
-import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import StarredCategories from 'Components/common/starredCategories';
 
@@ -18,7 +20,10 @@ import type {
 	TCategoriesAndSubCategoriesMap,
 	TStarredCategoriesAndSubCategoriesList,
 } from './interface';
-import { ThingsToDoSectionWrapper } from './style';
+import {
+	starredCategoriesWrapperOverrideStyles,
+	thingsToDoSectionStylesRecipe,
+} from './style';
 
 const ThingsToDoSection = ({
 	cityDisplayName,
@@ -28,24 +33,34 @@ const ThingsToDoSection = ({
 	onScrollIntoView,
 	isMobile,
 	showStarredCategories: showStarredCategoriesProp = false,
-	wrapperClassName = '',
 	showRevampedCityPage = false,
+	mwebPagePadding = '16px',
+	overrideStyles = {},
 }: IThingsToDoSectionProps) => {
 	const ref = useRef<HTMLDivElement>(null);
+	const wrapperRef = useRef<HTMLHeadingElement>(null);
 	const isOnScreen = useOnScreen({ ref });
+	const isWrapperOnScreen = useOnScreen({
+		ref: wrapperRef,
+		disconnectAfterOneIntersection: true,
+	});
 	const [isViewedEventTracked, setIsViewedEventTracked] = useState(false);
 	const showStarredCategories = Boolean(
 		showStarredCategoriesProp && starredCategoriesInfo?.length,
 	);
 
 	// Transform the data immediately instead of in useEffect
-	const filteredEntities = categoryId
-		? categoriesAndSubCategoriesInfo.filter(entity =>
-				entity.isCategory
-					? entity.id !== categoryId
-					: entity.categoryId !== categoryId,
-		  )
-		: categoriesAndSubCategoriesInfo;
+	const filteredEntities = useMemo(
+		() =>
+			categoryId
+				? categoriesAndSubCategoriesInfo.filter(entity =>
+						entity.isCategory
+							? entity.id !== categoryId
+							: entity.categoryId !== categoryId,
+				  )
+				: categoriesAndSubCategoriesInfo,
+		[categoryId, categoriesAndSubCategoriesInfo],
+	);
 
 	const categoriesAndSubCategoriesMap = useMemo(() => {
 		if (!filteredEntities.length) return new Map();
@@ -114,6 +129,12 @@ const ThingsToDoSection = ({
 		isViewedEventTracked,
 	]);
 
+	useEffect(() => {
+		if (isWrapperOnScreen) {
+			onScrollIntoView?.(wrapperRef);
+		}
+	}, [isWrapperOnScreen, onScrollIntoView]);
+
 	const trackThemeSelected = ({
 		name,
 		rank,
@@ -130,20 +151,31 @@ const ThingsToDoSection = ({
 		});
 	};
 
+	const thingsToDoSectionStyles = thingsToDoSectionStylesRecipe({
+		showStarredCategories,
+		mwebPagePadding,
+	});
+
 	if (!(showStarredCategories || categoriesAndSubCategoriesInfo.length))
 		return null;
 
 	return (
-		<ThingsToDoSectionWrapper
-			$showStarredCategories={showStarredCategories}
-			className={wrapperClassName}
+		<div
+			className={applyStylesOverride(
+				thingsToDoSectionStyles.root,
+				overrideStyles.root,
+			)}
+			ref={wrapperRef}
 		>
-			<FeedSectionHeader
-				title={strings.THINGS_TO_DO.CITY}
-				headingType={'h2'}
-				newDesignSystem
-				onScrollIntoView={onScrollIntoView}
-			/>
+			<Text
+				as='h2'
+				className={applyStylesOverride(
+					thingsToDoSectionStyles.heading,
+					overrideStyles.heading,
+				)}
+			>
+				{strings.THINGS_TO_DO.CITY}
+			</Text>
 			<RenderOneOf
 				positionalConditions={[
 					showStarredCategories,
@@ -155,13 +187,21 @@ const ThingsToDoSection = ({
 					starredCategoriesAndSubcategories={
 						starredCategoriesAndSubCategoriesList
 					}
-					city={cityDisplayName}
-					trackClick={trackThemeSelected}
-					isMobile={isMobile}
-					ref={ref}
+					overrideStyles={{
+						wrapper: starredCategoriesWrapperOverrideStyles.raw({
+							mwebPagePadding,
+						}),
+					}}
 				/>
 				<CategoriesAndSubCategories
-					className='horizontalTabSection'
+					className={applyStylesOverride(
+						thingsToDoSectionStyles.horizontalTabSection!,
+						overrideStyles.horizontalTabSection,
+					)}
+					subcategoryContainerClassName={applyStylesOverride(
+						thingsToDoSectionStyles.subcategoryContainer!,
+						overrideStyles.subcategoryContainer,
+					)}
 					categoriesAndSubcategories={categoriesAndSubCategoriesMap}
 					city={cityDisplayName}
 					ref={ref}
@@ -170,7 +210,7 @@ const ThingsToDoSection = ({
 					showRevampedCityPage={showRevampedCityPage}
 				/>
 			</RenderOneOf>
-		</ThingsToDoSectionWrapper>
+		</div>
 	);
 };
 

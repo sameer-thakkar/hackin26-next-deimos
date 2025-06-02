@@ -5,7 +5,6 @@ import dynamic from 'next/dynamic';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Box } from '@headout/eevee';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
@@ -45,11 +44,17 @@ import TYPE_LABELS from 'Static/typography/labels';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
 const ReviewsSection = dynamic(
-	() => import('Components/mobile/globalReviewSection'),
+	() =>
+		import(
+			/* webpackChunkName: "reviews-section" */ 'Components/mobile/globalReviewSection'
+		),
 );
 
 const PartnersSection = dynamic(
-	() => import('Components/common/partnersSection'),
+	() =>
+		import(
+			/* webpackChunkName: "partners-section" */ 'Components/common/partnersSection'
+		),
 	{
 		ssr: false,
 	},
@@ -221,19 +226,18 @@ class HomePage extends React.Component<HomePageProps> {
 					)}
 					isMobile={true}
 				/>
-				<Box paddingLeft={'space.24'}>
-					<ThingsToDoSection
-						// @ts-expect-error TS(2322): Type '{ isGlobalHomePage: true; cityCode: string; ... Remove this comment to see the full error message
-						isGlobalHomePage
-						cityCode={GLOBAL_CITY_CODE}
-						lang={paramLang}
-						onScrollIntoView={trackSectionViews(
-							ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
-							HOME_PAGE.BROWSE_BY_THEMES,
-						)}
-						isMobile
-					/>
-				</Box>
+				<ThingsToDoSection
+					// @ts-expect-error TS(2322): Type '{ isGlobalHomePage: true; cityCode: string; ... Remove this comment to see the full error message
+					isGlobalHomePage
+					cityCode={GLOBAL_CITY_CODE}
+					lang={paramLang}
+					onScrollIntoView={trackSectionViews(
+						ANALYTICS_EVENTS.HOME_PAGE.SECTION_VIEWED,
+						HOME_PAGE.BROWSE_BY_THEMES,
+					)}
+					isMobile
+					mwebPagePadding='24px'
+				/>
 
 				<DownloadAppSection />
 				<WhyHeadoutStrip />

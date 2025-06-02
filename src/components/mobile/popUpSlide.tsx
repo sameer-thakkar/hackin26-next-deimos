@@ -1,6 +1,6 @@
 'use client';
 
-import type { MutableRefObject } from 'react';
+import type { CSSProperties, MutableRefObject } from 'react';
 import React, { useRef, useState } from 'react';
 
 import { css, cva, cx } from '@headout/pixie/css';
@@ -17,7 +17,7 @@ const corePopupSlide = cva({
 		top: 0,
 		left: 0,
 		right: 0,
-		bottom: 0,
+		bottom: 'var(--bottom, 0)',
 		zIndex: 999,
 		visibility: 'hidden',
 		transition: 'visibility 0.2s',
@@ -275,7 +275,11 @@ const PopUpSlide = ({
 				ContainerClassName,
 				visible && 'core-popup-show',
 			)}
-			style={{ zIndex: zIndex ?? 999 }}
+			style={
+				{
+					zIndex: zIndex ?? 999,
+				} as CSSProperties
+			}
 		>
 			<div
 				className={cx(corePopupBackground, 'core-popup-background')}

@@ -1,3 +1,7 @@
+import type { SystemStyleObject } from '@headout/pixie/types';
+
+import type { thingsToDoSectionStylesRecipe } from 'Components/common/thingsToDoSection/style';
+
 import type { TStarredCategoryOrSubCategory } from 'ReduxTypes/categories';
 
 interface IEntity {
@@ -20,8 +24,13 @@ export interface IThingsToDoSectionProps {
 	starredCategoriesInfo?: Array<TStarredCategoryOrSubCategory>;
 	onScrollIntoView?: (ref: any) => void;
 	showStarredCategories?: boolean;
-	wrapperClassName?: string;
 	showRevampedCityPage?: boolean;
+	mwebPagePadding?: '16px' | '24px';
+	overrideStyles?: {
+		[key in keyof ReturnType<
+			typeof thingsToDoSectionStylesRecipe
+		>]: SystemStyleObject;
+	};
 }
 
 export interface ICategoriesAndSubCategories {

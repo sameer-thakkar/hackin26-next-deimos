@@ -2,10 +2,10 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { sva } from '@headout/pixie/css';
 
 import { BlogsContainer } from 'Components/common/blogsSection/styles';
 import { LongformWrapper } from 'Components/common/longFormContent';
-import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -15,19 +15,6 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	display: flex;
 	flex-direction: column;
 	width: 100%;
-
-	${ThingsToDoSectionWrapper} {
-		margin: ${({ $noBlogs }) => ($noBlogs ? '2.5rem 0 0' : '3rem 0 0')};
-
-		.core-text-header {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		}
-
-		@media (max-width: 768px) {
-			padding-left: 1.5rem;
-			padding-right: 1.5rem;
-		}
-	}
 
 	${LongformWrapper} {
 		padding: 3rem 1.5rem 0;
@@ -53,14 +40,6 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 	}
 
 	@media only screen and (min-width: 768px), print {
-		${ThingsToDoSectionWrapper} {
-			margin-top: 3.875rem;
-
-			.core-text-header {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-			}
-		}
-
 		${BlogsContainer} {
 			margin: 3.875rem 0 0 0;
 		}
@@ -84,3 +63,25 @@ export const StyledCityCategoryAdditionalContentSectionsWrapper = styled.div<{
 		}
 	}
 `;
+
+export const thingsToDoSectionOverrideStylesRecipe = sva({
+	slots: ['root'],
+	base: {
+		root: {
+			margin: '[token(spacing.space.48) 0 0]',
+
+			'@media only screen and (min-width: 768px), print': {
+				marginTop: '[62px]',
+			},
+		},
+	},
+	variants: {
+		noBlogs: {
+			true: {
+				root: {
+					margin: '[token(spacing.space.40) 0 0]',
+				},
+			},
+		},
+	},
+});

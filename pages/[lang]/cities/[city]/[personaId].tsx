@@ -17,7 +17,6 @@ import Heading from 'Components/common/heading';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { SpaceBlock } from 'Components/common/spaceBlock';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import NearByCitiesCarousel from 'Components/desktop/nearByCitiesCarousel';
 
@@ -41,20 +40,23 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "ReviewSection" */ 'Components/common/reviewSection'
+		),
+);
 const HorizontalCityCardList = dynamic(
-	() => import('Components/mobile/horizontalCityCardList'),
+	() =>
+		import(
+			/* webpackChunkName: "HorizontalCityCardList" */ 'Components/mobile/horizontalCityCardList'
+		),
 );
 
 const PersonaPageWrapper = styled.div`
 	@media (max-width: 768px) {
 		.feed-section-header-title {
 			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		}
-
-		${ThingsToDoSectionWrapper} {
-			padding-left: 1.5rem;
-			padding-right: 1.5rem;
 		}
 	}
 `;
@@ -197,6 +199,7 @@ const PersonaPage = ({
 				)}
 				showStarredCategories
 				isMobile={!isDesktop}
+				mwebPagePadding='24px'
 			/>
 			<PersonaPageComponentsWrapper>
 				<RenderOneOf

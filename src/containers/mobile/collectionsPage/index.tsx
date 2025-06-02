@@ -33,7 +33,6 @@ import {
 	MobileCarousel,
 } from 'Components/common/reviewSection/style';
 import SkeletonLoader from 'Components/common/skeletonLoader';
-import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import CollectionDescriptionSwipesheet from 'Components/mobile/collectionDescriptionSwipesheet';
 import CollectionOverview from 'Components/mobile/collectionOverview';
 import { TopAttractionSectionWrapper } from 'Components/mobile/topAttractionSection';
@@ -102,12 +101,17 @@ const OldCollectionHeader = dynamic(
 );
 
 const CollectionReviewsSwipesheet = dynamic(
-	() => import('Components/mobile/collectionReviewsSwipesheet'),
+	() =>
+		import(
+			/* webpackChunkName: "collection-reviews-swipesheet" */ 'Components/mobile/collectionReviewsSwipesheet'
+		),
 	{ ssr: false },
 );
-const ReadMoreBox = dynamic(() => import('Components/common/readMoreBox'));
 const ProductCard = dynamic(
-	() => import('Components/common/productCardComponent'),
+	() =>
+		import(
+			/* webpackChunkName: "product-card" */ 'Components/common/productCardComponent'
+		),
 );
 const CollectionProductCard = dynamic(
 	() =>
@@ -122,54 +126,112 @@ const CollectionSwipeSheet = dynamic(
 		),
 );
 const SectionsTabCarousel = dynamic(
-	() => import('Components/mobile/sectionsTabCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "sections-tab-carousel" */ 'Components/mobile/sectionsTabCarousel'
+		),
 );
 const RevampedProductCardGrid = dynamic(
-	() => import('Components/mobile/revampedProductCardGrid'),
+	() =>
+		import(
+			/* webpackChunkName: "revamped-product-card-grid" */ 'Components/mobile/revampedProductCardGrid'
+		),
 );
 const ProductCardGrid = dynamic(
-	() => import('Components/common/productCardGrid'),
+	() =>
+		import(
+			/* webpackChunkName: "product-card-grid" */ 'Components/common/productCardGrid'
+		),
 );
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "blogs-section" */ 'Components/common/blogsSection'
+		),
+);
 const HorizontalCityCardList = dynamic(
-	() => import('Components/mobile/horizontalCityCardList'),
+	() =>
+		import(
+			/* webpackChunkName: "horizontal-city-card-list" */ 'Components/mobile/horizontalCityCardList'
+		),
 );
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: "long-form-content" */ 'Components/common/longFormContent'
+		),
 );
 const OperatingHourTag = dynamic(
-	() => import('Components/common/operatingHourTag'),
+	() =>
+		import(
+			/* webpackChunkName: "operating-hour-tag" */ 'Components/common/operatingHourTag'
+		),
 );
-const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "review-section" */ 'Components/common/reviewSection'
+		),
+);
 const ThingsToDoSection = dynamic(
-	() => import('Components/common/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: "things-to-do-section" */ 'Components/common/thingsToDoSection'
+		),
 );
 const DownloadSection = dynamic(
-	() => import('Components/common/downloadAppSection'),
+	() =>
+		import(
+			/* webpackChunkName: "download-section" */ 'Components/common/downloadAppSection'
+		),
 );
 const TopAttractionSection = dynamic(
-	() => import('Components/mobile/topAttractionSection'),
+	() =>
+		import(
+			/* webpackChunkName: "top-attraction-section" */ 'Components/mobile/topAttractionSection'
+		),
 );
 const WhyHeadoutStrip = dynamic(
-	() => import('Components/mobile/whyHeadoutStrip'),
+	() =>
+		import(
+			/* webpackChunkName: "why-headout-strip" */ 'Components/mobile/whyHeadoutStrip'
+		),
 );
 const AboutPoiSection = dynamic(
-	() => import('Containers/common/aboutPoiSection'),
+	() =>
+		import(
+			/* webpackChunkName: "about-poi-section" */ 'Containers/common/aboutPoiSection'
+		),
 );
 const CollectionHighlightSection = dynamic(
-	() => import('Containers/common/lfcHighlightsSection'),
+	() =>
+		import(
+			/* webpackChunkName: "collection-highlight-section" */ 'Containers/common/lfcHighlightsSection'
+		),
 );
 const WhyVisitSection = dynamic(
-	() => import('Containers/common/whyVisitSection'),
+	() =>
+		import(
+			/* webpackChunkName: "why-visit-section" */ 'Containers/common/whyVisitSection'
+		),
 );
 const FunFactsSection = dynamic(
-	() => import('Containers/common/funFactsSection'),
+	() =>
+		import(
+			/* webpackChunkName: "fun-facts-section" */ 'Containers/common/funFactsSection'
+		),
 );
 const ProTipsSection = dynamic(
-	() => import('Components/common/proTipsSection'),
+	() =>
+		import(
+			/* webpackChunkName: "pro-tips-section" */ 'Components/common/proTipsSection'
+		),
 );
 const PlanYourVisitSection = dynamic(
-	() => import('Containers/common/planYourVisitSection'),
+	() =>
+		import(
+			/* webpackChunkName: "plan-your-visit-section" */ 'Containers/common/planYourVisitSection'
+		),
 );
 
 /* Styled Components */
@@ -221,12 +283,6 @@ const CollectionWrapper = styled.div`
 
 	${MobileBlogsContainer} {
 		padding: 0 1rem;
-	}
-
-	${ThingsToDoSectionWrapper} {
-		.feed-section-header-title {
-			margin: 0 1rem;
-		}
 	}
 
 	.first-cat-tab {

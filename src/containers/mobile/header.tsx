@@ -549,7 +549,7 @@ class HeaderElements extends React.Component<
 
 		setActiveModal(PROFILE_PAGE_MODAL.SEARCH);
 		window.document.body.style.overflow = 'hidden';
-		searchInputFocusHandler({ searchInput, timeout: 220 });
+		searchInputFocusHandler({ searchInput, timeout: 320 });
 	};
 
 	render() {

@@ -335,7 +335,6 @@ const CollectionBelowFoldSectionsMobile = (
 						isOnCollectionPage
 						isMobile
 						showStarredCategories
-						wrapperClassName='collection-below-fold-sections-things-to-do-section'
 					/>
 				</div>
 			</LazyComponent>

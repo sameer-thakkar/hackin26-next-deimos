@@ -7,6 +7,7 @@ import LazyComponent from 'Components/common/lazyComponent';
 import {
 	collectionBelowFoldSectionsDesktopStylesRecipe,
 	spaceBlockStylesRecipe,
+	thingsToDoSectionRootOverrideStyles,
 } from 'Components/desktop/collectionBelowFoldSectionsDesktop/styles';
 import type { TCollectionBelowFoldSectionsDesktopProps } from 'Components/desktop/collectionBelowFoldSectionsDesktop/types';
 
@@ -340,7 +341,9 @@ const CollectionBelowFoldSectionsDesktop = (
 						cityCode={currentCityCode}
 						lang={lang}
 						showStarredCategories
-						wrapperClassName='collection-below-fold-sections-things-to-do-section'
+						overrideStyles={{
+							root: thingsToDoSectionRootOverrideStyles,
+						}}
 					/>
 				</div>
 			</LazyComponent>

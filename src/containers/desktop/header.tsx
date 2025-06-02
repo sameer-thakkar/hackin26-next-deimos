@@ -28,7 +28,7 @@ import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 import { showCategories } from 'Utils/categoryUtils';
 import {
 	getCollectionLimit,
-	getCollectionUrlAsPath,
+	getCollectionPageUrl,
 	getTopCollectionCardInfoByCityCode,
 } from 'Utils/collectionsUtils';
 import { isServer } from 'Utils/envUtils';
@@ -789,30 +789,30 @@ class HeaderElements extends React.Component<
 			topCollectionsInfoByCityCode,
 			paramLang: lang,
 			currentCityCode,
+			isBot,
 		} = this.props;
 		return (
 			topCollectionsInfoByCityCode &&
 			topCollectionsInfoByCityCode.map((collectionCardInfo: any) => {
 				const { id, displayName, urlSlugs, cityCode } =
 					collectionCardInfo;
-				const collectionUrlAsPath = getCollectionUrlAsPath({
-					urlSlugs,
-					lang,
-					city:
-						currentCityCode !== cityCode &&
-						currentCityCode !== GLOBAL_CITY_CODE
-							? currentCityCode
-							: '',
-				});
+
+				const url = getCollectionPageUrl(id);
 				return (
 					<LinkCTA
-						href={collectionUrlAsPath}
-						as='anchor'
+						as={isBot ? 'anchor' : 'button'}
 						key={id}
 						underline={false}
 						size='medium'
 						className={'header-element-wrapper'}
 						text={displayName}
+						{...(isBot
+							? { href: url }
+							: {
+									onClick: () => {
+										Router.push(url);
+									},
+							  })}
 					/>
 				);
 			})

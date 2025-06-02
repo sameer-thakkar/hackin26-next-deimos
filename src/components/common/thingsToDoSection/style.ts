@@ -1,87 +1,156 @@
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import { cva, sva } from '@headout/pixie/css';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+export const thingsToDoSectionStylesRecipe = sva({
+	className: 'thingsToDoSection',
+	slots: ['root', 'heading', 'horizontalTabSection', 'subcategoryContainer'],
+	base: {
+		root: {
+			maxWidth: '[75rem]',
+			minWidth: '[62.5rem]',
+			margin: '[4.5rem auto 0 auto]',
+			display: 'flex',
+			flexDirection: 'column',
+			width: '100%',
 
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
+			'& details': {
+				borderTop: 'none',
+				borderBottom: '[1px solid token(core.grey.300)]',
+				paddingBottom: 'space.24',
+				paddingTop: 0,
+				marginBottom: 'space.16',
 
-export const ThingsToDoSectionWrapper = styled.div<{
-	$showStarredCategories?: boolean;
-	ref?: React.MutableRefObject<any>;
-}>`
-	max-width: 75rem;
-	min-width: 62.5rem;
-	margin: 4.5rem auto 0 auto;
-	display: flex;
-	flex-direction: column;
-	width: 100%;
+				'& summary': {
+					paddingTop: 0,
 
-	.horizontalTabSection {
-		margin-top: 2rem;
-	}
+					_focusVisible: {
+						outline: '[0.125rem solid]',
+						outlineOffset: '[0.125rem]',
+						borderRadius: '[0.25rem]',
+					},
+				},
 
-	.feed-section-header-title {
-		color: ${colors.GREY_DS.G2};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-		@media (max-width: 768px) {
-			padding-left: 1rem;
-		}
-	}
+				'&[open]': {
+					'& .heading': {
+						marginBottom: 'space.16',
+					},
 
-	@media (max-width: 768px) {
-		max-width: unset;
-		min-width: unset;
-		width: 100%;
-		margin: 3rem 0;
+					'& .thingsToDoSection__horizontalTabSection': {
+						marginTop: 'space.8',
+					},
+				},
+			},
 
-		.horizontalTabSection {
-			margin-top: 1.5rem;
-		}
+			'@media (max-width: 768px)': {
+				position: 'relative',
+				minWidth: 'unset',
+				width: '100dvw',
+				maxWidth: '100dvw',
+				margin: '[token(spacing.space.48) -50dvw]',
+				left: '50%',
+				right: '50%',
+			},
+		},
+		heading: {
+			textStyle: 'Semantics/Heading/Large',
+			color: 'core.grey.800',
 
-		.feed-section-header-title {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-			margin: 0;
-		}
+			'@media (max-width: 768px)': {
+				textStyle: 'Semantics/Heading/Regular',
+				margin: 0,
+			},
+		},
+		horizontalTabSection: {
+			marginTop: '[2rem]',
 
-		${({ $showStarredCategories }) =>
-			$showStarredCategories &&
-			`.feed-section-header-title {
-			margin: 0;
-		}
-			.core-section-header {
-				${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-            }
+			'@media (max-width: 768px)': {
+				marginTop: '[1.5rem]',
+			},
+		},
+	},
+	variants: {
+		showStarredCategories: {
+			true: {
+				root: {},
+				heading: {
+					margin: 0,
+				},
+				horizontalTabSection: {
+					marginLeft:
+						'[-var(--pagePadding, token(spacing.space.16)) !important]',
+				},
+			},
+		},
+		// Done this way because passing css variables to styled-components is tedious, would require extensive prop drilling
+		mwebPagePadding: {
+			'16px': {
+				root: {
+					'@media (max-width: 768px)': {
+						'& .custom-swiper-slides-wrapper': {
+							paddingLeft: 'space.16 !important',
+						},
+					},
+				},
+				heading: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.16',
+					},
+				},
+				subcategoryContainer: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.16 !important',
+						paddingRight: 'space.16 !important',
+					},
+				},
+			},
+			'24px': {
+				root: {
+					'@media (max-width: 768px)': {
+						'& .custom-swiper-slides-wrapper': {
+							paddingLeft: 'space.24 !important',
+						},
+					},
+				},
+				heading: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.24',
+					},
+				},
+				subcategoryContainer: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.24 !important',
+						paddingRight: 'space.24 !important',
+					},
+				},
+			},
+		},
+	},
+});
 
-            .horizontalTabSection {
-                margin-left: -1.5rem;
-            }
-        `}
-
-		details {
-			border-top: none;
-			border-bottom: 1px solid ${colors.GREY_DS.G6};
-			padding-bottom: 1.5rem;
-
-			summary {
-				padding-top: 0;
-
-				&:focus-visible {
-					outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS};
-					outline-offset: 0.125rem;
-					border-radius: 0.25rem;
-				}
-			}
-
-			&[open] {
-				.heading {
-					margin-bottom: 1rem;
-				}
-
-				.horizontalTabSection {
-					margin-top: 0.5rem;
-				}
-			}
-		}
-	}
-`;
+export const starredCategoriesWrapperOverrideStyles = cva({
+	base: {
+		'@media (max-width: 768px)': {
+			paddingLeft: 'space.16 !important',
+			paddingRight: 'space.16 !important',
+		},
+	},
+	variants: {
+		mwebPagePadding: {
+			'16px': {
+				base: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.16 !important',
+						paddingRight: 'space.16 !important',
+					},
+				},
+			},
+			'24px': {
+				base: {
+					'@media (max-width: 768px)': {
+						paddingLeft: 'space.24 !important',
+						paddingRight: 'space.24 !important',
+					},
+				},
+			},
+		},
+	},
+});

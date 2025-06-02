@@ -2,6 +2,7 @@ import { forwardRef } from 'react';
 
 import { Icon } from '@headout/eevee';
 import { getEntityIcon } from '@headout/onix/web/utils/index';
+import { css } from '@headout/pixie/css';
 
 import {
 	catTextStyles,
@@ -12,11 +13,24 @@ import LinkCTA from 'Components/common/linkCTA';
 import type { IStarredCategoriesProps } from 'Components/common/starredCategories/interface';
 
 const StarredCategories = forwardRef<HTMLDivElement, IStarredCategoriesProps>(
-	({ starredCategoriesAndSubcategories, trackClick, isMobile }, ref) => {
+	(
+		{
+			starredCategoriesAndSubcategories,
+			trackClick,
+			isMobile,
+			overrideStyles = {},
+		},
+		ref,
+	) => {
 		if (!starredCategoriesAndSubcategories.length) return null;
 
 		return (
-			<SubCategoriesContainer $isActive $isExperiencePage ref={ref}>
+			<SubCategoriesContainer
+				$isActive
+				$isExperiencePage
+				ref={ref}
+				className={css(overrideStyles.wrapper ?? {})}
+			>
 				{starredCategoriesAndSubcategories?.map(
 					({
 						entityDetails: {

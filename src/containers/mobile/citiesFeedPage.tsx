@@ -31,7 +31,6 @@ import {
 } from 'Components/common/reviewSection/style';
 import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
-import { ThingsToDoSectionWrapper } from 'Components/common/thingsToDoSection/style';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
@@ -113,9 +112,17 @@ import TYPE_LABELS from 'Static/typography/labels';
 import CityBanner from './cityBanner';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
 
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BlogsSection' */ 'Components/common/blogsSection'
+		),
+);
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: 'LongFormContent' */ 'Components/common/longFormContent'
+		),
 );
 
 const PersonaAffinityEntryBox = dynamic(
@@ -266,11 +273,7 @@ const CityPageWrapper = styled.div`
 		${MobileBlogsContainer} {
 			padding: 0 1rem;
 		}
-		${ThingsToDoSectionWrapper} {
-			.feed-section-header-title {
-				margin: 0 1rem;
-			}
-		}
+
 		.first-cat-tab {
 			margin-left: 1rem !important;
 		}
@@ -695,6 +698,7 @@ const CitiesPageElements = ({
 						CITY_PAGE.BROWSE_BY_THEMES,
 					)}
 					isMobile
+					mwebPagePadding='24px'
 				/>
 			</Conditional>
 			<Conditional if={!shouldShowRevampedCityPage}>
@@ -737,6 +741,7 @@ const CitiesPageElements = ({
 					)}
 					isMobile
 					showRevampedCityPage={shouldShowRevampedCityPage}
+					mwebPagePadding='24px'
 				/>
 			</Conditional>
 			<Conditional if={slices}>

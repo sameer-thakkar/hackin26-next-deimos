@@ -70,3 +70,7 @@ export const spaceBlockStylesRecipe = css({
 	width: '100%',
 	height: 'var(--size, 1.6rem)',
 });
+
+export const thingsToDoSectionRootOverrideStyles = css.raw({
+	marginTop: 'space.40',
+});

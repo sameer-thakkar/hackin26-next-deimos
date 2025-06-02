@@ -2,7 +2,10 @@ import React from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
-import { StyledCityCategoryAdditionalContentSectionsWrapper } from 'Containers/common/cityCategoryPage/cityCategoryAdditionalContentSections/styles';
+import {
+	StyledCityCategoryAdditionalContentSectionsWrapper,
+	thingsToDoSectionOverrideStylesRecipe,
+} from 'Containers/common/cityCategoryPage/cityCategoryAdditionalContentSections/styles';
 import type { TCityCategoryAdditionalSectionProps } from 'Containers/common/cityCategoryPage/interface';
 
 import Conditional from 'Components/common/conditional';
@@ -94,6 +97,10 @@ const CityCategoryAdditionalContentSections = ({
 
 	const showNearbyCities = nearByCityCodes?.length > 0;
 	const { displayName: cityDisplayName } = city;
+	const thingsToDoSectionOverrideStyles =
+		thingsToDoSectionOverrideStylesRecipe.raw({
+			noBlogs: !blogPosts?.length,
+		});
 
 	return (
 		<StyledCityCategoryAdditionalContentSectionsWrapper
@@ -112,6 +119,10 @@ const CityCategoryAdditionalContentSections = ({
 					lang={lang}
 					isMobile={!isDesktop}
 					showStarredCategories
+					mwebPagePadding='24px'
+					overrideStyles={{
+						root: thingsToDoSectionOverrideStyles.root,
+					}}
 				/>
 			</LazyComponent>
 			<Conditional if={slices}>
