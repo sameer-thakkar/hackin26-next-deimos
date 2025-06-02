@@ -136,6 +136,10 @@ export const ReactMarkdownRenderer = ({
 								fontSize: '0.875rem',
 							},
 						},
+
+						'& a': {
+							textDecoration: 'underline',
+						},
 					}),
 					listOverideStyles ?? '',
 				)}

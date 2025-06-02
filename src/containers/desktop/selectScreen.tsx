@@ -1073,6 +1073,7 @@ const SelectScreen = ({
 									<ReactMarkdownRenderer
 										markdown={bookPageInstructions}
 										addOnlyListStyles
+										enableExternalLinksPopup
 									/>
 								}
 								size='large'

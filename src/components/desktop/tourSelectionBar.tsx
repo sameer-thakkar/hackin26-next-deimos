@@ -258,9 +258,9 @@ const TourSelectionBarElements = ({
 	const combinedTimeString =
 		dayJSTime.isValid() &&
 		!isFlexi &&
-		`${formatTimeSuffix(dayJSTime.format(', hh:mma'))}${
+		`${formatTimeSuffix(dayJSTime.format(', h:mma'))}${
 			tgid === HARRY_POTTER_CURSED_CHILD_TGID
-				? formatTimeSuffix(partTwodayJSTime.format(' & hh:mma'))
+				? formatTimeSuffix(partTwodayJSTime.format(' & h:mma'))
 				: ''
 		}`;
 

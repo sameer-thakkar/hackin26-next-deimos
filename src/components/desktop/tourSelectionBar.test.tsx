@@ -31,7 +31,7 @@ describe('TourSelectionBar', () => {
 		);
 		const next = screen.getByText('Next');
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
-		expect(screen.getByText(/Mon, Sep 25, 09:30am/)).toBeInTheDocument();
+		expect(screen.getByText(/Mon, Sep 25, 9:30am/)).toBeInTheDocument();
 		expect(next).toBeInTheDocument();
 
 		await userEvent.click(next);

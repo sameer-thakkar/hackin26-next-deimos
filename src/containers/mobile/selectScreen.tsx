@@ -1101,6 +1101,7 @@ class SelectScreen extends React.Component<
 								<ReactMarkdownRenderer
 									markdown={bookPageInstructions}
 									addOnlyListStyles
+									enableExternalLinksPopup
 								/>
 							}
 							size='small'
