@@ -72,20 +72,22 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 		isMobile: !PlatformUtils.isDesktop(),
 	};
 
-	componentDidMount() {
-		if (this.props.flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
+	componentDidUpdate(prevProps: LoginModalProps) {
+		const { isOpen, location, flowType } = this.props;
+		if (isOpen && location.pathname !== prevProps.location.pathname) {
+			this.triggerClose();
+		}
+
+		if (
+			isOpen &&
+			!prevProps.isOpen &&
+			flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
+		) {
 			trackEvent({
 				eventName:
 					ANALYTICS_EVENTS.TOFU_COUPON_CODE
 						.TOFU_SIGN_IN_SWIPESHEET_VIEWED,
 			});
-		}
-	}
-
-	componentDidUpdate(prevProps: LoginModalProps) {
-		const { isOpen, location } = this.props;
-		if (isOpen && location.pathname !== prevProps.location.pathname) {
-			this.triggerClose();
 		}
 	}
 

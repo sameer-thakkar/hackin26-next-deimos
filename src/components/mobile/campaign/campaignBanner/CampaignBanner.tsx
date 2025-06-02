@@ -60,7 +60,7 @@ export const CampaignBanner: React.FC = () => {
 				langCode: languageCode,
 			}) &&
 			isUser,
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_COUPON_CODE_EXPERIMENT,
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
 	});
 
 	const styles = campaignBannerStyles();

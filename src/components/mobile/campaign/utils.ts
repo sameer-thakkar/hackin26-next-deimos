@@ -112,7 +112,7 @@ export const checkAndApplyNewCampaign = ({
 	campaignId?: string;
 }): void => {
 	try {
-		if (variant !== VARIANTS.TREATMENT) return;
+		if (variant !== VARIANTS.CITY_PAGE_REVAMPED) return;
 		let campaignConfig = null;
 
 		switch (true) {
