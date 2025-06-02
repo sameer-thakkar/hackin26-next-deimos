@@ -212,30 +212,6 @@ export const SeatIcon = () => (
 	</svg>
 );
 
-export const RightArrowChevron = ({
-	color = '#FF007A',
-	width = '12',
-	height = '12',
-	...props
-}) => (
-	<svg
-		xmlns='http://www.w3.org/2000/svg'
-		width={width}
-		height={height}
-		viewBox='0 0 12 12'
-		fill='none'
-		{...props}
-	>
-		<path
-			d='M3.50049 10.9995L8.50049 5.99951L3.50049 0.999512'
-			stroke={color}
-			strokeWidth='1.84615'
-			strokeLinecap='round'
-			strokeLinejoin='round'
-		/>
-	</svg>
-);
-
 export const ZoomIn = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'

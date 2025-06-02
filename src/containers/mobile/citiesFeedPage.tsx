@@ -17,7 +17,6 @@ import {
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -41,7 +40,6 @@ import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
 import ExperiencesSection from 'Components/mobile/experiencesSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ItinerariesBlogSection from 'Components/mobile/itinerariesBlogSection';
-import ReelsSection from 'Components/mobile/reelsSection';
 import TopAttractionSection, {
 	FeedSectionHeader,
 } from 'Components/mobile/topAttractionSection';
@@ -53,7 +51,6 @@ import WhyHeadoutStrip, {
 	WhyHeadoutContainer,
 } from 'Components/mobile/whyHeadoutStrip';
 
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
@@ -107,9 +104,7 @@ import {
 	SEARCH_LOCATION,
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
-	TOFU_EXPERIMENT_CITIES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -399,16 +394,6 @@ const CitiesPageElements = ({
 		cityCode,
 		paramLang,
 	});
-	const shouldResolveTofuM5Experiment =
-		isUser &&
-		shouldShowRevampedCityPage &&
-		paramLang === 'en' &&
-		TOFU_EXPERIMENT_CITIES.includes(cityCode);
-
-	const cityPageM5Variant = useABTesting({
-		shouldResolveVariant: shouldResolveTofuM5Experiment,
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
-	});
 
 	useEffect(() => {
 		onMountDispatch({ cityCode });
@@ -460,10 +445,6 @@ const CitiesPageElements = ({
 	};
 
 	if (!citiesMap) return null;
-	if (shouldResolveTofuM5Experiment && cityPageM5Variant === null)
-		return <BrandLoader isLoading />;
-
-	const shouldShowTofuM5 = cityPageM5Variant === VARIANTS.CITY_PAGE_REVAMPED;
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
@@ -578,12 +559,8 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
-					<Conditional if={shouldShowTofuM5}>
-						<ReelsSection showBackgroundGradient />
-					</Conditional>
-					<Conditional
-						if={!shouldShowTofuM5 && shouldShowPersonaSection}
-					>
+
+					<Conditional if={shouldShowPersonaSection}>
 						<PersonaAffinityEntryBox
 							onScrollIntoView={trackSectionViews(
 								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
@@ -658,16 +635,6 @@ const CitiesPageElements = ({
 				</Conditional>
 
 				<Conditional if={shouldShowRevampedCityPage}>
-					<Conditional
-						if={shouldShowTofuM5 && shouldShowPersonaSection}
-					>
-						<PersonaAffinityEntryBox
-							onScrollIntoView={trackSectionViews(
-								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-								CITY_PAGE.PERSONA_AFFINITY,
-							)}
-						/>
-					</Conditional>
 					<CityPageProductFeed
 						cityCode={cityCode}
 						cityDisplayName={cityDisplayName}
