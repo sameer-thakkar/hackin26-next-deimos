@@ -123,6 +123,7 @@
 		"@commitlint/cli": "^16.2.3",
 		"@commitlint/config-conventional": "^16.2.1",
 		"@coralogix/rum-cli": "^1.1.30",
+		"@headout/eevee-scripts": "^1.0.1",
 		"@pandacss/dev": "0.41.0",
 		"@size-limit/file": "^11.1.4",
 		"@size-limit/webpack": "^11.1.4",

@@ -28,7 +28,7 @@ importers:
         version: git+https://git@github.com:headout/aer.git#8cad1365e45d0ea499ccc43079ef28e3ddc5fd3c(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@18.3.1)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
         specifier: 1.77.1
-        version: 1.77.1(ttbb5fbic53doubbpcq52oop6a)
+        version: 1.77.1(882d6dcc248e251c8fef9be76b2d9f0a)
       '@headout/brok':
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -291,6 +291,9 @@ importers:
       '@coralogix/rum-cli':
         specifier: ^1.1.30
         version: 1.1.30
+      '@headout/eevee-scripts':
+        specifier: ^1.0.1
+        version: 1.0.1(supports-color@8.1.1)
       '@pandacss/dev':
         specifier: 0.41.0
         version: 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
@@ -1696,6 +1699,7 @@ packages:
       react-native-in-app-review: ^4.3.3
       react-native-inappbrowser-reborn: '*'
       react-native-linear-gradient: '*'
+      react-native-localize: '*'
       react-native-maps: 0.27.1
       react-native-mmkv: ^2.12.1
       react-native-pager-view: ^6.5.1
@@ -1703,6 +1707,65 @@ packages:
       react-native-render-html: '*'
       react-native-svg: '*'
       react-native-webengage: ^1.2.12
+    peerDependenciesMeta:
+      '@react-native-community/netinfo':
+        optional: true
+      '@react-native-firebase/analytics':
+        optional: true
+      '@react-native-firebase/app':
+        optional: true
+      '@react-navigation/native':
+        optional: true
+      '@sentry/react-native':
+        optional: true
+      '@tanstack/query-core':
+        optional: true
+      jotai-redux:
+        optional: true
+      jotai-tanstack-query:
+        optional: true
+      lottie-ios:
+        optional: true
+      lottie-react:
+        optional: true
+      lottie-react-native:
+        optional: true
+      mixpanel-react-native:
+        optional: true
+      next:
+        optional: true
+      qrcode.react:
+        optional: true
+      react-gmaps:
+        optional: true
+      react-native-blob-util:
+        optional: true
+      react-native-branch:
+        optional: true
+      react-native-color-matrix-image-filters:
+        optional: true
+      react-native-config:
+        optional: true
+      react-native-device-info:
+        optional: true
+      react-native-in-app-review:
+        optional: true
+      react-native-inappbrowser-reborn:
+        optional: true
+      react-native-localize:
+        optional: true
+      react-native-maps:
+        optional: true
+      react-native-mmkv:
+        optional: true
+      react-native-pager-view:
+        optional: true
+      react-native-passkit-wallet:
+        optional: true
+      react-native-render-html:
+        optional: true
+      react-native-webengage:
+        optional: true
 
   '@headout/brok@1.2.1':
     resolution: {integrity: sha512-/g+N6zHiZyJGIRyDAe45W7bIhiOBHo+iaUtNUHUG0cN+mv0HulRo1kpqAs+yyJAxy3O2+avFM66pJ23zNTMOKg==, tarball: https://npm.pkg.github.com/download/@headout/brok/1.2.1/ddab92f4c83a833b4584f0d9cbbd88097f0cd294}
@@ -1715,6 +1778,20 @@ packages:
       react-native-fs: ^2.20.0
       react-native-logs: ^5.0.1
       react-native-mmkv: ^2.12.1
+    peerDependenciesMeta:
+      '@sentry/react-native':
+        optional: true
+      react-native-config:
+        optional: true
+      react-native-fs:
+        optional: true
+      react-native-logs:
+        optional: true
+      react-native-mmkv:
+        optional: true
+
+  '@headout/eevee-scripts@1.0.1':
+    resolution: {integrity: sha512-MnYIOYcAa8mmNJ67Tr+uTJZzCKj0zKgt7BDw+ebbEU/c0VMuBctI8BUrHaCKF5mE/UDlSLuIrlESCU/7a6tj7A==, tarball: https://npm.pkg.github.com/download/@headout/eevee-scripts/1.0.1/8250201ed95d1ef4d5e5a2dab086ad01f42af44b}
 
   '@headout/eevee@3.0.2':
     resolution: {integrity: sha512-xi55WKWMlzameYhLNh2HtNCXCVePljtJ/77F03lGDniA6T7N/ymeV9AZvN8607MEYThpJ2vpzo5bTYpof3WTSg==, tarball: https://npm.pkg.github.com/download/@headout/eevee/3.0.2/428fa6df594a65d754bee3e9f0ca57d5a37b6d09}
@@ -1745,6 +1822,9 @@ packages:
       react-native: '*'
       react-native-haptic-feedback: 2.2.0
       react-native-svg: '*'
+    peerDependenciesMeta:
+      react-native-haptic-feedback:
+        optional: true
 
   '@headout/onix@3.1.0':
     resolution: {integrity: sha512-AhEWBAy7Xj2ClhXXC/uRnUSeomy1r9hCtTeTpMjBsg76pHUZFsyfPV9+Vnj+VdK9sNbFhasTi7gQXqyA2RVAbw==, tarball: https://npm.pkg.github.com/download/@headout/onix/3.1.0/cee185a0884035e8b05778b6b959cbc5dcbb84d9}
@@ -1752,6 +1832,11 @@ packages:
       react: ^18.3.1
       react-native: '*'
       react-native-svg: ^15.8.0
+    peerDependenciesMeta:
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
 
   '@headout/onix@3.2.2':
     resolution: {integrity: sha512-IOHnzR611kOtZMiQwoEULRqcmxy9UhlWi/P4nRfDAZ8/GpfPIAhIKfPfutz5Iyu4lxpVSLgmVJaTs/4TNoBBNg==, tarball: https://npm.pkg.github.com/download/@headout/onix/3.2.2/6c73989c497d5c2428d3a12c7065b7d88c5e5b43}
@@ -1759,6 +1844,11 @@ packages:
       react: ^18.3.1
       react-native: '*'
       react-native-svg: ^15.8.0
+    peerDependenciesMeta:
+      react-native:
+        optional: true
+      react-native-svg:
+        optional: true
 
   '@headout/pixie@2.0.0':
     resolution: {integrity: sha512-+H9j4PX/Of1k4Oez4z2olMV6PZePOgXWv075GcGmnolDviU4ZRD0uSakRNEbMa/zPywZH+lArO8rlQh18T7bvw==, tarball: https://npm.pkg.github.com/download/@headout/pixie/2.0.0/3d3e8ca640b1eb2e88e015dd90d4362cd3099a36}
@@ -2956,6 +3046,9 @@ packages:
   '@types/estree@0.0.39':
     resolution: {integrity: sha512-EYNwp3bU+98cpU4lAWYYL7Zz+2gryWH1qbdDTidVd6hkiR6weksdbMadyXKXNPEkQFhXM+hVO9ZygomHXp+AIw==, tarball: https://registry.npmjs.org/@types/estree/-/estree-0.0.39.tgz}
 
+  '@types/estree@0.0.45':
+    resolution: {integrity: sha512-jnqIUKDUqJbDIUxm0Uj7bnlMnRm1T/eZ9N+AVMqhPgzrba2GhGG5o/jCTwmdPK709nEZsGoMzXEDUjcXHa3W0g==, tarball: https://registry.npmjs.org/@types/estree/-/estree-0.0.45.tgz}
+
   '@types/estree@1.0.5':
     resolution: {integrity: sha512-/kYRxGDLWzHOB7q+wtSUQlFrtcdUccpfy+X+9iMBpHK8QLLhx2wIPYuS5DYtR9Wa/YlZAbIovy7qVdB1Aq6Lyw==, tarball: https://registry.npmjs.org/@types/estree/-/estree-1.0.5.tgz}
 
@@ -3224,6 +3317,10 @@ packages:
     resolution: {integrity: sha512-XFtUHPI/abFhm4cbCDc5Ykc8npOKBSJePY3a3s+lwumt7XWJuzP5cZcfZ610MIPHjQjNsOLlYK8ASPaNG8UiyA==, tarball: https://registry.npmjs.org/@typescript-eslint/types/-/types-7.2.0.tgz}
     engines: {node: ^16.0.0 || >=18.0.0}
 
+  '@typescript-eslint/types@8.8.0':
+    resolution: {integrity: sha512-QJwc50hRCgBd/k12sTykOJbESe1RrzmX6COk8Y525C9l7oweZ+1lw9JiU56im7Amm8swlz00DRIlxMYLizr2Vw==, tarball: https://registry.npmjs.org/@typescript-eslint/types/-/types-8.8.0.tgz}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
+
   '@typescript-eslint/typescript-estree@5.62.0':
     resolution: {integrity: sha512-CmcQ6uY7b9y694lKdRB8FEel7JbU/40iSAPomu++SjLMntB+2Leay2LO6i8VnJk58MtE9/nQSFIH6jpyRWyYzA==, tarball: https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-5.62.0.tgz}
     engines: {node: ^12.22.0 || ^14.17.0 || >=16.0.0}
@@ -3236,6 +3333,15 @@ packages:
   '@typescript-eslint/typescript-estree@7.2.0':
     resolution: {integrity: sha512-cyxS5WQQCoBwSakpMrvMXuMDEbhOo9bNHHrNcEWis6XHx6KF518tkF1wBvKIn/tpq5ZpUYK7Bdklu8qY0MsFIA==, tarball: https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-7.2.0.tgz}
     engines: {node: ^16.0.0 || >=18.0.0}
+    peerDependencies:
+      typescript: '*'
+    peerDependenciesMeta:
+      typescript:
+        optional: true
+
+  '@typescript-eslint/typescript-estree@8.8.0':
+    resolution: {integrity: sha512-ZaMJwc/0ckLz5DaAZ+pNLmHv8AMVGtfWxZe/x2JVEkD5LnmhWiQMMcYT7IY7gkdJuzJ9P14fRy28lUrlDSWYdw==, tarball: https://registry.npmjs.org/@typescript-eslint/typescript-estree/-/typescript-estree-8.8.0.tgz}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
     peerDependencies:
       typescript: '*'
     peerDependenciesMeta:
@@ -3261,6 +3367,10 @@ packages:
   '@typescript-eslint/visitor-keys@7.2.0':
     resolution: {integrity: sha512-c6EIQRHhcpl6+tO8EMR+kjkkV+ugUNXOmeASA1rlzkd8EPIriavpWoiEz1HR/VLhbVIdhqnV6E7JZm00cBDx2A==, tarball: https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-7.2.0.tgz}
     engines: {node: ^16.0.0 || >=18.0.0}
+
+  '@typescript-eslint/visitor-keys@8.8.0':
+    resolution: {integrity: sha512-8mq51Lx6Hpmd7HnA2fcHQo3YgfX1qbccxQOgZcb4tvasu//zXRaA1j5ZRFeCw/VRAdFi4mRM9DnZw0Nu0Q2d1g==, tarball: https://registry.npmjs.org/@typescript-eslint/visitor-keys/-/visitor-keys-8.8.0.tgz}
+    engines: {node: ^18.18.0 || ^20.9.0 || >=21.1.0}
 
   '@tyriar/fibonacci-heap@2.0.9':
     resolution: {integrity: sha512-bYuSNomfn4hu2tPiDN+JZtnzCpSpbJ/PNeulmocDy3xN2X5OkJL65zo6rPZp65cPPhLF9vfT/dgE+RtFRCSxOA==, tarball: https://registry.npmjs.org/@tyriar/fibonacci-heap/-/fibonacci-heap-2.0.9.tgz}
@@ -3650,6 +3760,10 @@ packages:
 
   astral-regex@2.0.0:
     resolution: {integrity: sha512-Z7tMw1ytTXt5jqMcOP+OQteU1VuNK9Y02uuJtKQ1Sv69jXQKKg5cibLwGJow8yzZP+eAc18EmLGPal0bp36rvQ==, tarball: https://registry.npmjs.org/astral-regex/-/astral-regex-2.0.0.tgz}
+    engines: {node: '>=8'}
+
+  astray@1.1.1:
+    resolution: {integrity: sha512-LizvbENqdc8tdvrms/YyYoTtlr43INJni4YZSFr8nNdfOgafi82Hcrfhjm0MdwLhRFBrDhRwtH/0fnntlESxsQ==, tarball: https://registry.npmjs.org/astray/-/astray-1.1.1.tgz}
     engines: {node: '>=8'}
 
   async@2.6.4:
@@ -4477,6 +4591,10 @@ packages:
     resolution: {integrity: sha512-2iy1EkLdlBzQGvbweYRFxmFath8+K7+AKB0TlhHWkNuH+TmovaMH/Wp7V7R4u7f4SnX3OgLsU9t1NI9ioDnUpg==, tarball: https://registry.npmjs.org/dargs/-/dargs-7.0.0.tgz}
     engines: {node: '>=8'}
 
+  data-uri-to-buffer@4.0.1:
+    resolution: {integrity: sha512-0R9ikRb668HB7QDxT1vkpuUBtqc53YyAwMwGeUFKRojY/NWKvdZ+9UYtRfGmhqNbRkTSVpMbmyhXipFFv2cb/A==, tarball: https://registry.npmjs.org/data-uri-to-buffer/-/data-uri-to-buffer-4.0.1.tgz}
+    engines: {node: '>= 12'}
+
   data-urls@3.0.2:
     resolution: {integrity: sha512-Jy/tj3ldjZJo63sVAvg6LHt2mHvl4V6AgRAmNDtLdm7faqtsx+aJG42rsyCo9JCoRVKwPFzKlIPx3DIibwSIaQ==, tarball: https://registry.npmjs.org/data-urls/-/data-urls-3.0.2.tgz}
     engines: {node: '>=12'}
@@ -4750,6 +4868,10 @@ packages:
   dot-prop@5.3.0:
     resolution: {integrity: sha512-QM8q3zDe58hqUqjraQOmzZ1LIH9SWQJTlEKCH4kJ2oQvLZk7RbQXvtDM2XEq3fwkV9CCvvH4LA0AV+ogFsBM2Q==, tarball: https://registry.npmjs.org/dot-prop/-/dot-prop-5.3.0.tgz}
     engines: {node: '>=8'}
+
+  dset@3.1.4:
+    resolution: {integrity: sha512-2QF/g9/zTaPDc3BjNcVTGoBbXBgYfMTTceLaYcFJ/W9kggFUkhxD/hMEeuLKbugyef9SqAx8cpgwlIP/jinUTA==, tarball: https://registry.npmjs.org/dset/-/dset-3.1.4.tgz}
+    engines: {node: '>=4'}
 
   dtrace-provider@0.8.8:
     resolution: {integrity: sha512-b7Z7cNtHPhH9EJhNNbbeqTcXB8LGFFZhq1PGgEvpeHlzd36bhbdTWoE/Ba/YguqpBSlAPKnARWhVlhunCMwfxg==, tarball: https://registry.npmjs.org/dtrace-provider/-/dtrace-provider-0.8.8.tgz}
@@ -5233,6 +5355,14 @@ packages:
   fbjs@3.0.5:
     resolution: {integrity: sha512-ztsSx77JBtkuMrEypfhgc3cI0+0h+svqeie7xHbh1k/IKdcydnvadp/mUaGgjAOXQmQSxsqgaRhS3q9fy+1kxg==, tarball: https://registry.npmjs.org/fbjs/-/fbjs-3.0.5.tgz}
 
+  fdir@5.2.0:
+    resolution: {integrity: sha512-skyI2Laxtj9GYzmktPgY6DT8uswXq+VoxH26SskykvEhTSbi7tRM/787uZt/p8maxrQCJdzC90zX1btbxiJ6lw==, tarball: https://registry.npmjs.org/fdir/-/fdir-5.2.0.tgz}
+    peerDependencies:
+      picomatch: 2.x
+    peerDependenciesMeta:
+      picomatch:
+        optional: true
+
   fdir@6.3.0:
     resolution: {integrity: sha512-QOnuT+BOtivR77wYvCWHfGt9s4Pz1VIMbD463vegT5MLqNXy8rYFT/lPVEqf/bhYeT6qmqrNHhsX+rWwe3rOCQ==, tarball: https://registry.npmjs.org/fdir/-/fdir-6.3.0.tgz}
     peerDependencies:
@@ -5243,6 +5373,10 @@ packages:
 
   fecha@4.2.3:
     resolution: {integrity: sha512-OP2IUU6HeYKJi3i0z4A19kHMQoLVs4Hc+DPqqxI2h/DPZHTm/vjsfC6P0b4jCMy14XizLBqvndQ+UilD7707Jw==, tarball: https://registry.npmjs.org/fecha/-/fecha-4.2.3.tgz}
+
+  fetch-blob@3.2.0:
+    resolution: {integrity: sha512-7yAQpD2UMJzLi1Dqv7qFYnPbaPx7ZfFK6PiIxQ4PfkGPyNyl2Ugx+a/umUonmKqjhM4DnfbMvdX6otXq83soQQ==, tarball: https://registry.npmjs.org/fetch-blob/-/fetch-blob-3.2.0.tgz}
+    engines: {node: ^12.20 || >= 14.13}
 
   figures@2.0.0:
     resolution: {integrity: sha512-Oa2M9atig69ZkfwiApY8F2Yy+tzMbazyvqv21R0NsSC8floSOC09BbT1ITWAdoMGQvJ/aZnR1KMwdx9tvHnTNA==, tarball: https://registry.npmjs.org/figures/-/figures-2.0.0.tgz}
@@ -5391,6 +5525,10 @@ packages:
   form-data@4.0.0:
     resolution: {integrity: sha512-ETEklSGi5t0QMZuiXoA/Q6vcnxcLQP5vdugSpuAyi6SVGi2clPPp+xgEhuMaHC+zGgn31Kd235W35f7Hykkaww==, tarball: https://registry.npmjs.org/form-data/-/form-data-4.0.0.tgz}
     engines: {node: '>= 6'}
+
+  formdata-polyfill@4.0.10:
+    resolution: {integrity: sha512-buewHzMvYL29jdeQTVILecSaZKnt/RJWjoZCF5OW60Z67/GmSLBkOFM7qh1PI3zFNtJbaZL5eQu1vLfazOwj4g==, tarball: https://registry.npmjs.org/formdata-polyfill/-/formdata-polyfill-4.0.10.tgz}
+    engines: {node: '>=12.20.0'}
 
   forwarded@0.2.0:
     resolution: {integrity: sha512-buRG0fpBtRHSTCOASe6hD258tEubFoRLb4ZNA6NxMVHNw2gOcwHo9wyablzMzOA5z9xA9L1KNjk/Nt6MT9aYow==, tarball: https://registry.npmjs.org/forwarded/-/forwarded-0.2.0.tgz}
@@ -7585,6 +7723,11 @@ packages:
     resolution: {integrity: sha512-tmPX422rYgofd4epzrNoOXiE8XFZYOcCq1vD7MAXCDO+O+zndlA2ztdKKMa+EeuBG5tHETpr4ml4RGgpqDCCAg==, tarball: https://registry.npmjs.org/node-dir/-/node-dir-0.1.17.tgz}
     engines: {node: '>= 0.10.5'}
 
+  node-domexception@1.0.0:
+    resolution: {integrity: sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ==, tarball: https://registry.npmjs.org/node-domexception/-/node-domexception-1.0.0.tgz}
+    engines: {node: '>=10.5.0'}
+    deprecated: Use your platform's native DOMException instead
+
   node-emoji@1.11.0:
     resolution: {integrity: sha512-wo2DpQkQp7Sjm2A0cq+sN7EHKO6Sl0ctXeBdFZrL9T9+UywORbufTcTZxom8YqpLQt/FqNMUkOpkZrJVYSKD3A==, tarball: https://registry.npmjs.org/node-emoji/-/node-emoji-1.11.0.tgz}
 
@@ -7603,6 +7746,10 @@ packages:
     peerDependenciesMeta:
       encoding:
         optional: true
+
+  node-fetch@3.3.2:
+    resolution: {integrity: sha512-dRB78srN/l6gqWulah9SrxeYnxeddIG30+GOqK/9OlLVyLg3HPnr6SqOWTWOXKRwC2eGYCkZ59NNuSgvSrpgOA==, tarball: https://registry.npmjs.org/node-fetch/-/node-fetch-3.3.2.tgz}
+    engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
 
   node-gyp-build@4.8.2:
     resolution: {integrity: sha512-IRUxE4BVsHWXkV/SFOut4qTlagw2aM8T5/vnTsmrHJvVoKueJHRc/JaFND7QDDc61kLYUJ6qlZM3sqTSyx2dTw==, tarball: https://registry.npmjs.org/node-gyp-build/-/node-gyp-build-4.8.2.tgz}
@@ -8425,7 +8572,6 @@ packages:
     engines: {node: '>=0.6.0', teleport: '>=0.2.0'}
     deprecated: |-
       You or someone you depend on is using Q, the JavaScript Promise library that gave JavaScript developers strong feelings about promises. They can almost certainly migrate to the native JavaScript promise now. Thank you literally everyone for joining me in this bet against the odds. Be excellent to each other.
-
       (For a CapTP with native promises, see @endo/eventual-send and @endo/captp)
 
   qrcode.react@4.1.0:
@@ -8736,6 +8882,11 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  react-scanner@1.2.0:
+    resolution: {integrity: sha512-gxdliEPTHpT5pQi23Efx+cvCEAzrRx9LeZXuptNRojBpQhOsPk+nQ3o/U8pfqFFc/BWwGipV1TqbG1I7zBgVZQ==, tarball: https://registry.npmjs.org/react-scanner/-/react-scanner-1.2.0.tgz}
+    engines: {node: '>=14.x'}
+    hasBin: true
 
   react-scroll@1.9.0:
     resolution: {integrity: sha512-mamNcaX9Ng+JeSbBu97nWwRhYvL2oba+xR2GxvyXsbDeGP+gkYIKZ+aDMMj/n20TbV9SCWm/H7nyuNTSiXA6yA==, tarball: https://registry.npmjs.org/react-scroll/-/react-scroll-1.9.0.tgz}
@@ -10048,6 +10199,11 @@ packages:
     engines: {node: '>=14.17'}
     hasBin: true
 
+  typescript@5.6.2:
+    resolution: {integrity: sha512-NW8ByodCSNCwZeghjN3o+JX5OFH0Ojg6sadjEKY4huZ52TqbJTJnDo5+Tw98lSy63NZvi4n+ez5m2u5d4PkZyw==, tarball: https://registry.npmjs.org/typescript/-/typescript-5.6.2.tgz}
+    engines: {node: '>=14.17'}
+    hasBin: true
+
   typescript@5.7.3:
     resolution: {integrity: sha512-84MVSjMEHP+FQRPy3pX9sTVV/INIex71s9TL2Gm5FG/WG1SqXeKyZ0k7/blY/4FdOzI12CBy1vGc4og/eus0fw==, tarball: https://registry.npmjs.org/typescript/-/typescript-5.7.3.tgz}
     engines: {node: '>=14.17'}
@@ -10739,6 +10895,7 @@ snapshots:
   '@babel/code-frame@7.10.4':
     dependencies:
       '@babel/highlight': 7.25.9
+    optional: true
 
   '@babel/code-frame@7.26.2':
     dependencies:
@@ -10905,6 +11062,7 @@ snapshots:
       chalk: 2.4.2
       js-tokens: 4.0.0
       picocolors: 1.1.1
+    optional: true
 
   '@babel/parser@7.26.2':
     dependencies:
@@ -12066,22 +12224,27 @@ snapshots:
       xml2js: 0.4.23
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
-  '@expo/config-types@47.0.0': {}
+  '@expo/config-types@47.0.0':
+    optional: true
 
   '@expo/json-file@8.2.36':
     dependencies:
       '@babel/code-frame': 7.10.4
       json5: 1.0.2
       write-file-atomic: 2.4.3
+    optional: true
 
   '@expo/plist@0.0.18':
     dependencies:
       '@xmldom/xmldom': 0.7.13
       base64-js: 1.5.1
       xmlbuilder: 14.0.0
+    optional: true
 
-  '@expo/sdk-runtime-versions@1.0.0': {}
+  '@expo/sdk-runtime-versions@1.0.0':
+    optional: true
 
   '@fingerprintjs/fingerprintjs-pro@3.11.1':
     dependencies:
@@ -12166,48 +12329,49 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.77.1(ttbb5fbic53doubbpcq52oop6a)':
+  '@headout/aqua@1.77.1(882d6dcc248e251c8fef9be76b2d9f0a)':
     dependencies:
       '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
-      '@react-native-community/netinfo': 9.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
-      '@react-native-firebase/analytics': 15.4.0(@react-native-firebase/app@15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1))
-      '@react-native-firebase/app': 15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
-      '@react-navigation/native': 7.0.14(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      '@tanstack/query-core': 4.36.1
       '@tanstack/react-query': 4.28.0(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       axios: 0.26.1
       dayjs: 1.11.13
       fuse.js: 6.6.2
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
+      lodash.isequal: 4.5.0
+      lz-string: 1.5.0
+      react: 18.3.1
+      react-localization: 1.0.19(react@18.3.1)
+      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+      react-native-linear-gradient: 2.8.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      react-native-shadow-2: 6.0.6(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
+    optionalDependencies:
+      '@react-native-community/netinfo': 9.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
+      '@react-native-firebase/analytics': 15.4.0(@react-native-firebase/app@15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1))
+      '@react-native-firebase/app': 15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
+      '@react-navigation/native': 7.0.14(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@tanstack/query-core': 4.36.1
       jotai-redux: 0.2.1(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
       jotai-tanstack-query: 0.9.0(@tanstack/query-core@4.36.1)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
-      lodash.isequal: 4.5.0
       lottie-ios: 3.1.8
       lottie-react: 2.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       lottie-react-native: 3.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      lz-string: 1.5.0
       mixpanel-react-native: 2.2.5
       next: 14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       qrcode.react: 4.1.0(react@18.3.1)
-      react: 18.3.1
       react-gmaps: 1.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      react-localization: 1.0.19(react@18.3.1)
-      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       react-native-blob-util: 0.16.4(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-branch: 5.8.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-color-matrix-image-filters: 7.0.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-device-info: 11.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-in-app-review: 4.3.3
       react-native-inappbrowser-reborn: 3.7.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
-      react-native-linear-gradient: 2.8.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-maps: 0.27.1(prop-types@15.8.1)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-mmkv: 2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-pager-view: 6.7.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-passkit-wallet: 0.1.6
       react-native-render-html: 6.3.4(@types/react-native@0.71.13)(@types/react@18.3.5)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      react-native-shadow-2: 6.0.6(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-webengage: 1.5.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
     transitivePeerDependencies:
       - debug
@@ -12218,11 +12382,19 @@ snapshots:
       axios: 1.7.7
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optionalDependencies:
       react-native-fs: 2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-logs: 5.3.0
       react-native-mmkv: 2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
     transitivePeerDependencies:
       - debug
+
+  '@headout/eevee-scripts@1.0.1(supports-color@8.1.1)':
+    dependencies:
+      node-fetch: 3.3.2
+      react-scanner: 1.2.0(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - supports-color
 
   '@headout/eevee@3.0.2(@headout/pixie@2.0.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
@@ -12271,18 +12443,21 @@ snapshots:
       normalize-css-color: 1.0.2
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-      react-native-haptic-feedback: 2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-mask-input: 1.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       to-style: 1.3.3
+    optionalDependencies:
+      react-native-haptic-feedback: 2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
 
   '@headout/onix@3.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
+    optionalDependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
   '@headout/onix@3.2.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
+    optionalDependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
   '@headout/pixie@2.0.0': {}
@@ -12548,13 +12723,15 @@ snapshots:
 
   '@js-sdsl/ordered-map@4.4.2': {}
 
-  '@jsamr/counter-style@2.0.2': {}
+  '@jsamr/counter-style@2.0.2':
+    optional: true
 
   '@jsamr/react-native-li@2.3.1(@jsamr/counter-style@2.0.2)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       '@jsamr/counter-style': 2.0.2
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   '@mswjs/cookies@0.2.2':
     dependencies:
@@ -12580,6 +12757,7 @@ snapshots:
       '@types/react-native': 0.71.13
       css-to-react-native: 3.2.0
       csstype: 3.1.3
+    optional: true
 
   '@native-html/transient-render-engine@11.2.3(@types/react-native@0.71.13)(@types/react@18.3.5)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))':
     dependencies:
@@ -12595,6 +12773,7 @@ snapshots:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
     transitivePeerDependencies:
       - '@types/react'
+    optional: true
 
   '@newrelic/native-metrics@10.2.0(supports-color@8.1.1)':
     dependencies:
@@ -13486,10 +13665,12 @@ snapshots:
   '@react-native-community/netinfo@9.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))':
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   '@react-native-firebase/analytics@15.4.0(@react-native-firebase/app@15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1))':
     dependencies:
       '@react-native-firebase/app': 15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   '@react-native-firebase/app@15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)':
     dependencies:
@@ -13500,8 +13681,10 @@ snapshots:
       superstruct: 0.6.2
     transitivePeerDependencies:
       - supports-color
+    optional: true
 
-  '@react-native/normalize-color@2.1.0': {}
+  '@react-native/normalize-color@2.1.0':
+    optional: true
 
   '@react-navigation/core@7.4.0(react@18.3.1)':
     dependencies:
@@ -13513,6 +13696,7 @@ snapshots:
       react-is: 18.3.1
       use-latest-callback: 0.2.3(react@18.3.1)
       use-sync-external-store: 1.4.0(react@18.3.1)
+    optional: true
 
   '@react-navigation/native@7.0.14(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
@@ -13523,10 +13707,12 @@ snapshots:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       use-latest-callback: 0.2.3(react@18.3.1)
+    optional: true
 
   '@react-navigation/routers@7.2.0':
     dependencies:
       nanoid: 3.3.8
+    optional: true
 
   '@rive-app/canvas@2.20.1': {}
 
@@ -13825,7 +14011,8 @@ snapshots:
 
   '@tanstack/query-core@4.27.0': {}
 
-  '@tanstack/query-core@4.36.1': {}
+  '@tanstack/query-core@4.36.1':
+    optional: true
 
   '@tanstack/react-query@4.28.0(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
@@ -13950,6 +14137,9 @@ snapshots:
 
   '@types/estree@0.0.39': {}
 
+  '@types/estree@0.0.45':
+    optional: true
+
   '@types/estree@1.0.5': {}
 
   '@types/form-data@0.0.33':
@@ -14056,6 +14246,7 @@ snapshots:
   '@types/ramda@0.27.66':
     dependencies:
       ts-toolbelt: 6.15.5
+    optional: true
 
   '@types/react-dom@18.3.0':
     dependencies:
@@ -14135,7 +14326,8 @@ snapshots:
 
   '@types/unist@2.0.11': {}
 
-  '@types/urijs@1.19.25': {}
+  '@types/urijs@1.19.25':
+    optional: true
 
   '@types/uuid@10.0.0': {}
 
@@ -14255,6 +14447,8 @@ snapshots:
 
   '@typescript-eslint/types@7.2.0': {}
 
+  '@typescript-eslint/types@8.8.0': {}
+
   '@typescript-eslint/typescript-estree@5.62.0(supports-color@8.1.1)(typescript@5.7.3)':
     dependencies:
       '@typescript-eslint/types': 5.62.0
@@ -14281,6 +14475,21 @@ snapshots:
       ts-api-utils: 1.3.0(typescript@5.7.3)
     optionalDependencies:
       typescript: 5.7.3
+    transitivePeerDependencies:
+      - supports-color
+
+  '@typescript-eslint/typescript-estree@8.8.0(supports-color@8.1.1)(typescript@5.6.2)':
+    dependencies:
+      '@typescript-eslint/types': 8.8.0
+      '@typescript-eslint/visitor-keys': 8.8.0
+      debug: 4.4.0(supports-color@8.1.1)
+      fast-glob: 3.3.3
+      is-glob: 4.0.3
+      minimatch: 9.0.5
+      semver: 7.7.1
+      ts-api-utils: 1.3.0(typescript@5.6.2)
+    optionalDependencies:
+      typescript: 5.6.2
     transitivePeerDependencies:
       - supports-color
 
@@ -14321,6 +14530,11 @@ snapshots:
   '@typescript-eslint/visitor-keys@7.2.0':
     dependencies:
       '@typescript-eslint/types': 7.2.0
+      eslint-visitor-keys: 3.4.3
+
+  '@typescript-eslint/visitor-keys@8.8.0':
+    dependencies:
+      '@typescript-eslint/types': 8.8.0
       eslint-visitor-keys: 3.4.3
 
   '@tyriar/fibonacci-heap@2.0.9': {}
@@ -14435,7 +14649,8 @@ snapshots:
       '@webassemblyjs/ast': 1.12.1
       '@xtuc/long': 4.2.2
 
-  '@xmldom/xmldom@0.7.13': {}
+  '@xmldom/xmldom@0.7.13':
+    optional: true
 
   '@xmldom/xmldom@0.8.10': {}
 
@@ -14747,6 +14962,10 @@ snapshots:
 
   astral-regex@2.0.0: {}
 
+  astray@1.1.1:
+    optionalDependencies:
+      '@types/estree': 0.0.45
+
   async@2.6.4:
     dependencies:
       lodash: 4.17.21
@@ -14954,7 +15173,8 @@ snapshots:
 
   balanced-match@1.0.2: {}
 
-  base-64@0.1.0: {}
+  base-64@0.1.0:
+    optional: true
 
   base64-arraybuffer@1.0.2: {}
 
@@ -15249,9 +15469,11 @@ snapshots:
 
   char-regex@1.0.2: {}
 
-  character-entities-html4@1.1.4: {}
+  character-entities-html4@1.1.4:
+    optional: true
 
-  character-entities-legacy@1.1.4: {}
+  character-entities-legacy@1.1.4:
+    optional: true
 
   character-entities@2.0.2: {}
 
@@ -15286,7 +15508,8 @@ snapshots:
 
   cjs-module-lexer@1.4.1: {}
 
-  clamp@1.0.1: {}
+  clamp@1.0.1:
+    optional: true
 
   class-utils@0.3.6:
     dependencies:
@@ -15363,6 +15586,7 @@ snapshots:
       is-plain-object: 2.0.4
       kind-of: 6.0.3
       shallow-clone: 1.0.0
+    optional: true
 
   clone-deep@4.0.1:
     dependencies:
@@ -15485,6 +15709,7 @@ snapshots:
   concat-color-matrices@1.0.0:
     dependencies:
       invariant: 2.2.4
+    optional: true
 
   concat-map@0.0.1: {}
 
@@ -15784,6 +16009,8 @@ snapshots:
 
   dargs@7.0.0: {}
 
+  data-uri-to-buffer@4.0.1: {}
+
   data-urls@3.0.2:
     dependencies:
       abab: 2.0.6
@@ -15871,7 +16098,8 @@ snapshots:
     dependencies:
       mimic-response: 1.0.1
 
-  dedent@0.6.0: {}
+  dedent@0.6.0:
+    optional: true
 
   dedent@0.7.0: {}
 
@@ -16047,6 +16275,8 @@ snapshots:
     dependencies:
       is-obj: 2.0.0
 
+  dset@3.1.4: {}
+
   dtrace-provider@0.8.8:
     dependencies:
       nan: 2.20.0
@@ -16101,7 +16331,8 @@ snapshots:
 
   entities@2.2.0: {}
 
-  entities@3.0.1: {}
+  entities@3.0.1:
+    optional: true
 
   entities@4.5.0: {}
 
@@ -16824,11 +17055,20 @@ snapshots:
     transitivePeerDependencies:
       - encoding
 
+  fdir@5.2.0(picomatch@2.3.1):
+    optionalDependencies:
+      picomatch: 2.3.1
+
   fdir@6.3.0(picomatch@4.0.2):
     optionalDependencies:
       picomatch: 4.0.2
 
   fecha@4.2.3: {}
+
+  fetch-blob@3.2.0:
+    dependencies:
+      node-domexception: 1.0.0
+      web-streams-polyfill: 3.3.3
 
   figures@2.0.0:
     dependencies:
@@ -16973,13 +17213,15 @@ snapshots:
     dependencies:
       is-callable: 1.2.7
 
-  for-in@0.1.8: {}
+  for-in@0.1.8:
+    optional: true
 
   for-in@1.0.2: {}
 
   for-own@1.0.0:
     dependencies:
       for-in: 1.0.2
+    optional: true
 
   foreground-child@3.3.0:
     dependencies:
@@ -16997,6 +17239,10 @@ snapshots:
       asynckit: 0.4.0
       combined-stream: 1.0.8
       mime-types: 2.1.35
+
+  formdata-polyfill@4.0.10:
+    dependencies:
+      fetch-blob: 3.2.0
 
   forwarded@0.2.0: {}
 
@@ -17124,7 +17370,8 @@ snapshots:
 
   get-value@2.0.6: {}
 
-  getenv@1.0.0: {}
+  getenv@1.0.0:
+    optional: true
 
   git-log-parser@1.2.1:
     dependencies:
@@ -17188,6 +17435,7 @@ snapshots:
       minimatch: 3.1.2
       once: 1.4.0
       path-is-absolute: 1.0.1
+    optional: true
 
   glob@7.2.3:
     dependencies:
@@ -17451,6 +17699,7 @@ snapshots:
       domhandler: 4.3.1
       domutils: 2.8.0
       entities: 3.0.1
+    optional: true
 
   htmr@1.0.2(react@18.3.1):
     dependencies:
@@ -18496,11 +18745,13 @@ snapshots:
   jotai-redux@0.2.1(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1)):
     dependencies:
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
+    optional: true
 
   jotai-tanstack-query@0.9.0(@tanstack/query-core@4.36.1)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1)):
     dependencies:
       '@tanstack/query-core': 4.36.1
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
+    optional: true
 
   jotai@2.10.3(@types/react@18.3.5)(react@18.3.1):
     optionalDependencies:
@@ -18671,7 +18922,8 @@ snapshots:
     dependencies:
       is-buffer: 1.1.6
 
-  kind-of@5.1.0: {}
+  kind-of@5.1.0:
+    optional: true
 
   kind-of@6.0.3: {}
 
@@ -18929,7 +19181,8 @@ snapshots:
     dependencies:
       js-tokens: 4.0.0
 
-  lottie-ios@3.1.8: {}
+  lottie-ios@3.1.8:
+    optional: true
 
   lottie-react-native@3.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -18939,6 +19192,7 @@ snapshots:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       react-native-safe-modules: 1.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
+    optional: true
 
   lottie-react@2.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
@@ -19611,8 +19865,10 @@ snapshots:
     dependencies:
       for-in: 0.1.8
       is-extendable: 0.1.1
+    optional: true
 
-  mixpanel-react-native@2.2.5: {}
+  mixpanel-react-native@2.2.5:
+    optional: true
 
   mkdirp-classic@0.5.3:
     optional: true
@@ -19836,6 +20092,8 @@ snapshots:
     dependencies:
       minimatch: 3.1.2
 
+  node-domexception@1.0.0: {}
+
   node-emoji@1.11.0:
     dependencies:
       lodash: 4.17.21
@@ -19854,6 +20112,12 @@ snapshots:
       whatwg-url: 5.0.0
     optionalDependencies:
       encoding: 0.1.13
+
+  node-fetch@3.3.2:
+    dependencies:
+      data-uri-to-buffer: 4.0.1
+      fetch-blob: 3.2.0
+      formdata-polyfill: 4.0.10
 
   node-gyp-build@4.8.2:
     optional: true
@@ -20057,7 +20321,8 @@ snapshots:
       is-docker: 2.2.1
       is-wsl: 2.2.0
 
-  opencollective-postinstall@2.0.3: {}
+  opencollective-postinstall@2.0.3:
+    optional: true
 
   opener@1.5.2: {}
 
@@ -20626,7 +20891,8 @@ snapshots:
 
   ramda@0.26.1: {}
 
-  ramda@0.27.2: {}
+  ramda@0.27.2:
+    optional: true
 
   randombytes@2.1.0:
     dependencies:
@@ -20774,10 +21040,12 @@ snapshots:
       glob: 7.2.3
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-branch@5.8.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-color-matrix-image-filters@7.0.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -20786,41 +21054,49 @@ snapshots:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       rn-color-matrices: 4.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       ts-tiny-invariant: 2.0.5
+    optional: true
 
   react-native-device-info@11.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       base-64: 0.1.0
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
       utf8: 3.0.0
+    optional: true
 
   react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
-  react-native-in-app-review@4.3.3: {}
+  react-native-in-app-review@4.3.3:
+    optional: true
 
   react-native-inappbrowser-reborn@3.7.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       invariant: 2.2.4
       opencollective-postinstall: 2.0.3
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-linear-gradient@2.8.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
 
-  react-native-logs@5.3.0: {}
+  react-native-logs@5.3.0:
+    optional: true
 
   react-native-maps@0.27.1(prop-types@15.8.1)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
       prop-types: 15.8.1
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-mask-input@1.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -20831,13 +21107,16 @@ snapshots:
     dependencies:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-pager-view@6.7.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
-  react-native-passkit-wallet@0.1.6: {}
+  react-native-passkit-wallet@0.1.6:
+    optional: true
 
   react-native-render-html@6.3.4(@types/react-native@0.71.13)(@types/react@18.3.5)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -20855,11 +21134,13 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
       - '@types/react-native'
+    optional: true
 
   react-native-safe-modules@1.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       dedent: 0.6.0
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native-shadow-2@6.0.6(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
@@ -20887,6 +21168,7 @@ snapshots:
   react-native-webengage@1.5.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1):
     dependencies:
@@ -20974,6 +21256,20 @@ snapshots:
       use-sidecar: 1.1.2(@types/react@18.3.5)(react@18.3.1)
     optionalDependencies:
       '@types/react': 18.3.5
+
+  react-scanner@1.2.0(supports-color@8.1.1):
+    dependencies:
+      '@typescript-eslint/typescript-estree': 8.8.0(supports-color@8.1.1)(typescript@5.6.2)
+      astray: 1.1.1
+      dlv: 1.1.3
+      dset: 3.1.4
+      fdir: 5.2.0(picomatch@2.3.1)
+      is-plain-object: 5.0.0
+      picomatch: 2.3.1
+      sade: 1.8.1
+      typescript: 5.6.2
+    transitivePeerDependencies:
+      - supports-color
 
   react-scroll@1.9.0(react-dom@18.3.1(react@18.3.1))(react@18.3.1):
     dependencies:
@@ -21316,6 +21612,7 @@ snapshots:
     dependencies:
       clamp: 1.0.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    optional: true
 
   rollup@2.79.2:
     optionalDependencies:
@@ -21556,6 +21853,7 @@ snapshots:
       is-extendable: 0.1.1
       kind-of: 5.1.0
       mixin-object: 2.0.1
+    optional: true
 
   shallow-clone@3.0.1:
     dependencies:
@@ -21941,6 +22239,7 @@ snapshots:
       character-entities-html4: 1.1.4
       character-entities-legacy: 1.1.4
       xtend: 4.0.2
+    optional: true
 
   stringify-object@3.3.0:
     dependencies:
@@ -22045,6 +22344,7 @@ snapshots:
     dependencies:
       clone-deep: 2.0.2
       kind-of: 6.0.3
+    optional: true
 
   supports-color@5.5.0:
     dependencies:
@@ -22280,6 +22580,10 @@ snapshots:
 
   trough@2.2.0: {}
 
+  ts-api-utils@1.3.0(typescript@5.6.2):
+    dependencies:
+      typescript: 5.6.2
+
   ts-api-utils@1.3.0(typescript@5.7.3):
     dependencies:
       typescript: 5.7.3
@@ -22358,9 +22662,11 @@ snapshots:
 
   ts-pattern@5.0.8: {}
 
-  ts-tiny-invariant@2.0.5: {}
+  ts-tiny-invariant@2.0.5:
+    optional: true
 
-  ts-toolbelt@6.15.5: {}
+  ts-toolbelt@6.15.5:
+    optional: true
 
   tsconfck@3.0.2(typescript@5.7.3):
     optionalDependencies:
@@ -22454,6 +22760,8 @@ snapshots:
   typescript@4.9.5: {}
 
   typescript@5.3.3: {}
+
+  typescript@5.6.2: {}
 
   typescript@5.7.3: {}
 
@@ -22613,7 +22921,8 @@ snapshots:
     dependencies:
       punycode: 2.3.1
 
-  urijs@1.19.11: {}
+  urijs@1.19.11:
+    optional: true
 
   urix@0.1.0: {}
 
@@ -22649,6 +22958,7 @@ snapshots:
   use-latest-callback@0.2.3(react@18.3.1):
     dependencies:
       react: 18.3.1
+    optional: true
 
   use-places-autocomplete@4.0.1(react@18.3.1):
     dependencies:
@@ -22674,10 +22984,12 @@ snapshots:
   use-sync-external-store@1.4.0(react@18.3.1):
     dependencies:
       react: 18.3.1
+    optional: true
 
   use@3.1.1: {}
 
-  utf8@3.0.0: {}
+  utf8@3.0.0:
+    optional: true
 
   util-deprecate@1.0.2: {}
 
@@ -22695,7 +23007,8 @@ snapshots:
 
   uuid@3.4.0: {}
 
-  uuid@7.0.3: {}
+  uuid@7.0.3:
+    optional: true
 
   uuid@9.0.1: {}
 
@@ -23167,6 +23480,7 @@ snapshots:
     dependencies:
       simple-plist: 1.3.1
       uuid: 7.0.3
+    optional: true
 
   xdg-basedir@4.0.0: {}
 
@@ -23176,10 +23490,13 @@ snapshots:
     dependencies:
       sax: 1.4.1
       xmlbuilder: 11.0.1
+    optional: true
 
-  xmlbuilder@11.0.1: {}
+  xmlbuilder@11.0.1:
+    optional: true
 
-  xmlbuilder@14.0.0: {}
+  xmlbuilder@14.0.0:
+    optional: true
 
   xmlbuilder@15.1.1: {}
 
