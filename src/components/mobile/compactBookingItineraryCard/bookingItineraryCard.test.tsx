@@ -50,7 +50,11 @@ describe('bookingItineraryCard', () => {
 		expect(promoInputNull).toBeNull();
 
 		expect(screen.getByText('Payment Methods')).toBeInTheDocument();
-		expect(screen.getAllByText('Fri, Sep 22, 2023')).toHaveLength(2);
+		expect(screen.getByText('Fri, Sep 22, 2023')).toBeInTheDocument();
+		expect(screen.getByText('Sep')).toBeInTheDocument();
+		expect(screen.getByText('22')).toBeInTheDocument();
+		expect(screen.getByText('Fri')).toBeInTheDocument();
+		expect(screen.getAllByText('7:00pm')).toHaveLength(2);
 	});
 
 	it('should render the itinerary card for combos', () => {
@@ -82,9 +86,11 @@ describe('bookingItineraryCard', () => {
 			),
 		).toHaveLength(2);
 		expect(screen.getAllByText(/Yay, you saved MYR 7.3!/)).toHaveLength(2);
-		expect(screen.getAllByText('1')).toHaveLength(2);
 		expect(screen.getByText('Mon, 16 October, 2023')).toBeInTheDocument();
-		expect(screen.getByText('11:30 AM')).toBeInTheDocument();
+		expect(screen.getByText('Oct')).toBeInTheDocument();
+		expect(screen.getByText('16')).toBeInTheDocument();
+		expect(screen.getByText('Mon')).toBeInTheDocument();
+		expect(screen.getByText('11:30am')).toBeInTheDocument();
 
 		expect(screen.getByText('Booking fee')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();

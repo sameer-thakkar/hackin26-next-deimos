@@ -57,10 +57,11 @@ describe('select screen >> Combos', () => {
 				'Combo (Save 10%): Alcázar of Seville + Seville Cathedral and Giralda Skip-the-Line Tickets',
 			),
 		).toBeInTheDocument();
-		expect(
-			screen.getByText('Mon, 16 October, 2023 at 11:30 AM'),
-		).toBeInTheDocument();
-		expect(screen.getByText('Select a date')).toBeInTheDocument();
+
+		expect(screen.getByText('Oct')).toBeInTheDocument();
+		expect(screen.getByText('16')).toBeInTheDocument();
+		expect(screen.getAllByText('Mon')).toHaveLength(3);
+		expect(screen.getAllByText('11:30am')).toHaveLength(2);
 
 		const dateSelect = screen.getAllByText('Oct 16').pop();
 

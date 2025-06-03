@@ -16,6 +16,16 @@ export const overflowDisableWithEllipses = css`
 	padding-bottom: 2px;
 `;
 
+export const overflowWithLineClamp = css`
+	white-space: normal;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	padding-bottom: 2px;
+	display: -webkit-box !important;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+`;
+
 export const Heading = styled.header<{ $allowOverflow?: boolean }>`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 	${({ $allowOverflow }) => !$allowOverflow && overflowDisableWithEllipses}
@@ -23,9 +33,19 @@ export const Heading = styled.header<{ $allowOverflow?: boolean }>`
 `;
 
 // p adds some default styles
-export const Text = styled.div<{ $allowOverflow?: boolean }>`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
-	${({ $allowOverflow }) => !$allowOverflow && overflowDisableWithEllipses}
+export const Text = styled.div<{
+	$allowOverflow?: boolean;
+	$removeBottomPadding?: boolean;
+}>`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
+
+	${({ $removeBottomPadding, $allowOverflow }) =>
+		$removeBottomPadding && $allowOverflow
+			? 'padding-bottom: 0px'
+			: 'padding-bottom: 2px'};
+
+	${({ $allowOverflow }) => !$allowOverflow && overflowDisableWithEllipses};
+
 	color: ${colors.GREY_DS.G2};
 	line-height: 1.4;
 `;
@@ -34,7 +54,9 @@ export const TextSmall = styled(Text)`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 `;
 
-export const TextWithSeat = styled.span<{ $seatNumber?: boolean }>`
+export const TextWithSeat = styled.span<{
+	$seatNumber?: boolean;
+}>`
 	${({ $seatNumber }) =>
 		$seatNumber
 			? `
@@ -59,8 +81,6 @@ export const RowLayout = styled.div`
 `;
 
 export const SeatLayout = styled.span<{ $stacked?: boolean }>`
-	margin-top: -3px;
-
 	${({ $stacked }) =>
 		$stacked && 'display:flex; flex-direction: column; gap: 2px'}
 `;

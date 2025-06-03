@@ -25,7 +25,7 @@ export const BannerContainer = styled.div`
 	width: 100%;
 	border-top-left-radius: 12px;
 	border-top-right-radius: 12px;
-	margin-bottom: 1.25rem;
+	margin-bottom: 1rem;
 `;
 
 const GradientOverlay = styled.div`

@@ -2,13 +2,13 @@ import { useCallback } from 'react';
 
 import { Icon } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Grid from '@headout/onix/web/ui/stroke/Grid';
-import Language from '@headout/onix/web/ui/stroke/miscellaneous/AlsoKnownAs';
 import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import TicketTime from '@headout/onix/web/ui/stroke/TicketTime';
 import Users from '@headout/onix/web/ui/stroke/Users';
-import { css } from '@headout/pixie/css';
+import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
@@ -44,7 +44,12 @@ import {
 	TextWithSeat,
 } from './style';
 
-const ITINERARY_ICON_DIM = 15;
+const iconAlignment = css({
+	alignSelf: 'flex-start !important',
+	marginTop: '3px',
+});
+
+const ITINERARY_ICON_DIM = 16;
 
 export const ItinerarySelectionDetails = ({
 	id,
@@ -52,12 +57,14 @@ export const ItinerarySelectionDetails = ({
 	showTimeSection = true,
 	stackedSeatsLayout,
 	viewOnSwipesheet = false,
+	showDateSection = true,
 }: {
 	id: string;
 	seatNumbers?: string[];
 	showTimeSection?: boolean;
 	stackedSeatsLayout?: boolean;
 	viewOnSwipesheet?: boolean;
+	showDateSection?: boolean;
 }) => {
 	const {
 		booking,
@@ -81,19 +88,7 @@ export const ItinerarySelectionDetails = ({
 	const isMultiPartShow =
 		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
 
-	const showSlotDescriptionTime =
-		time && !isMultiPartShow && !viewOnSwipesheet && showTimeSection;
-	const showExpandedTime =
-		((viewOnSwipesheet && time) || isMultiPartShow) && showTimeSection;
-
-	const slotDescription = (
-		<>
-			<span data-qa-marker='it-tour-date'>{date}</span>
-			<Conditional if={showSlotDescriptionTime}>
-				<span data-qa-marker='it-tour-time'>{` ${CHECKOUT_DATE_TIME_DELIMITER} ${time}`}</span>
-			</Conditional>
-		</>
-	);
+	const showExpandedTime = (time || isMultiPartShow) && showTimeSection;
 
 	const guestCount = getTotalGuestCount(booking);
 	const paxDescription = getPeopleDisplayDescription(booking, pricing);
@@ -104,14 +99,18 @@ export const ItinerarySelectionDetails = ({
 		tourId: booking?.selectedTourId,
 	});
 	const { ticketValidityType: validityType } = ticketValidity;
-	const getTicketValidityDescription = () =>
-		strings.formatString(
-			strings.VALIDITY.VALID_UNTIL,
-			getFormattedValidUntilDate({
-				ticketValidity,
-				creationDateTime: getCurrentDateInTimezone(experienceTimeZone),
-			}),
-		);
+	const getTicketValidityDescription = useCallback(
+		() =>
+			strings.formatString(
+				strings.VALIDITY.VALID_UNTIL,
+				getFormattedValidUntilDate({
+					ticketValidity,
+					creationDateTime:
+						getCurrentDateInTimezone(experienceTimeZone),
+				}),
+			),
+		[ticketValidity, experienceTimeZone],
+	);
 
 	const getFiltersDisplayLabel = useCallback(
 		() =>
@@ -126,28 +125,42 @@ export const ItinerarySelectionDetails = ({
 		[product, tourFilters],
 	);
 
-	return (
-		<>
+	const dateAndTimeSection = useCallback(
+		() => (
 			<Conditional if={!booking.instantCheckout}>
-				<RowLayout>
-					<Icon
-						svg={Calendar}
-						width={ITINERARY_ICON_DIM}
-						aria-label='date and time'
-					/>
-					<Text>
-						{isOpenDated && !isAddOnFlow
-							? `${
+				<Conditional if={showDateSection}>
+					<RowLayout>
+						<Icon
+							svg={Calendar}
+							width={ITINERARY_ICON_DIM}
+							aria-label='date and time'
+							className={iconAlignment}
+						/>
+						<Text>
+							{isOpenDated && !isAddOnFlow ? (
+								`${
 									strings.BOOK_NOW_GO_LATER_BANNER.DESCRIPTION
 										.TRAVEL_BEFORE
-							  } ${getTicketValidityForOpenDated()}`
-							: slotDescription}
-					</Text>
-				</RowLayout>
+								} ${getTicketValidityForOpenDated()}`
+							) : (
+								<span data-qa-marker='it-tour-date'>
+									{date}
+								</span>
+							)}
+						</Text>
+					</RowLayout>
+				</Conditional>
 				<Conditional if={showExpandedTime}>
 					<RowLayout>
-						<Icon svg={Clock} width={ITINERARY_ICON_DIM} />
-						<Text data-qa-marker='ot-tour-date'>
+						<Icon
+							svg={Clock}
+							width={ITINERARY_ICON_DIM}
+							className={iconAlignment}
+						/>
+						<Text
+							$allowOverflow={viewOnSwipesheet}
+							data-qa-marker='ot-tour-date'
+						>
 							{isMultiPartShow
 								? getShowPartTimeString(booking?.selectedTime)
 								: time}
@@ -155,14 +168,32 @@ export const ItinerarySelectionDetails = ({
 					</RowLayout>
 				</Conditional>
 			</Conditional>
+		),
+		[
+			booking?.instantCheckout,
+			booking?.selectedTime,
+			showDateSection,
+			isOpenDated,
+			isAddOnFlow,
+			getTicketValidityForOpenDated,
+			date,
+			showExpandedTime,
+			isMultiPartShow,
+			time,
+		],
+	)();
+
+	const paxSection = useCallback(
+		() => (
 			<Conditional if={!viewOnSwipesheet}>
 				<RowLayout>
 					<Icon
 						svg={Users}
 						width={ITINERARY_ICON_DIM}
 						aria-label='user selection'
+						className={iconAlignment}
 					/>
-					<Text data-qa-marker='it-tour-guest'>
+					<Text data-qa-marker='it-tour-guest' $allowOverflow>
 						<RenderOneOf
 							positionalConditions={[booking?.groupSize, true]}
 						>
@@ -177,6 +208,12 @@ export const ItinerarySelectionDetails = ({
 					</Text>
 				</RowLayout>
 			</Conditional>
+		),
+		[booking.groupSize, paxDescription, guestCount, viewOnSwipesheet],
+	)();
+
+	const tourFiltersOrGuidedTourSection = useCallback(
+		() => (
 			<Conditional
 				if={
 					tourFilters &&
@@ -192,17 +229,29 @@ export const ItinerarySelectionDetails = ({
 							isFilterPropertiesFlow(product),
 						]}
 					>
-						<Icon svg={Language} width={ITINERARY_ICON_DIM} />
+						<Icon
+							svg={Chatbox}
+							width={ITINERARY_ICON_DIM}
+							className={iconAlignment}
+						/>
 						<Icon
 							svg={Grid}
 							width={ITINERARY_ICON_DIM}
 							aria-label='property preference'
+							className={iconAlignment}
 						/>
 					</RenderOneOf>
-					<Text $allowOverflow>{getFiltersDisplayLabel()}</Text>
+					<Text $allowOverflow={viewOnSwipesheet}>
+						{getFiltersDisplayLabel()}
+					</Text>
 				</RowLayout>
 			</Conditional>
+		),
+		[tourFilters, product, getFiltersDisplayLabel],
+	)();
 
+	const selectionDetailsSection = useCallback(
+		() => (
 			<Conditional
 				if={
 					isSeatNameAndNumber
@@ -215,6 +264,7 @@ export const ItinerarySelectionDetails = ({
 						svg={Ticket}
 						width={ITINERARY_ICON_DIM}
 						aria-label='tour preference'
+						className={iconAlignment}
 					/>
 					{isSeatNameAndNumber ? (
 						<SeatLayout $stacked={stackedSeatsLayout}>
@@ -255,12 +305,26 @@ export const ItinerarySelectionDetails = ({
 							)}
 						</SeatLayout>
 					) : (
-						<Text $allowOverflow data-qa-marker='it-tour-name'>
+						<Text
+							$allowOverflow={viewOnSwipesheet}
+							data-qa-marker='it-tour-name'
+						>
 							{ticketDescription}
 						</Text>
 					)}
 				</RowLayout>
 			</Conditional>
+		),
+		[
+			isSeatNameAndNumber,
+			ticketDescription,
+			viewOnSwipesheet,
+			stackedSeatsLayout,
+		],
+	)();
+
+	const ticketValiditySection = useCallback(
+		() => (
 			<Conditional
 				if={
 					!isOpenDated &&
@@ -273,13 +337,41 @@ export const ItinerarySelectionDetails = ({
 					<Icon
 						width={ITINERARY_ICON_DIM}
 						svg={TicketTime}
-						className={css({
-							color: 'semantic.text.grey.3',
-						})}
+						className={cx(
+							css({
+								color: 'semantic.text.grey.3',
+							}),
+							iconAlignment,
+						)}
 					/>
-					<Text $allowOverflow>{getTicketValidityDescription()}</Text>
+					<Text $allowOverflow={viewOnSwipesheet}>
+						{getTicketValidityDescription()}
+					</Text>
 				</RowLayout>
 			</Conditional>
+		),
+		[getTicketValidityDescription, isOpenDated, validityType],
+	)();
+
+	if (!showDateSection) {
+		return (
+			<>
+				{tourFiltersOrGuidedTourSection}
+				{selectionDetailsSection}
+				{dateAndTimeSection}
+				{paxSection}
+				{ticketValiditySection}
+			</>
+		);
+	}
+
+	return (
+		<>
+			{dateAndTimeSection}
+			{paxSection}
+			{tourFiltersOrGuidedTourSection}
+			{selectionDetailsSection}
+			{ticketValiditySection}
 		</>
 	);
 };

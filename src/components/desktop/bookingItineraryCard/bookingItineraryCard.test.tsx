@@ -39,7 +39,6 @@ describe('bookingItineraryCard', () => {
 				bookButtonText={''}
 				paymentMethod='PAYPAL_CHECKOUT'
 				minNumberofPax={1}
-				showPriceChangeStrip={false}
 			/>,
 			{
 				initialState: initialState,
@@ -56,9 +55,12 @@ describe('bookingItineraryCard', () => {
 		expect(
 			screen.getByText('Guided Tour of Vatican Museums & Sistine Chapel'),
 		).toBeInTheDocument();
-		expect(
-			screen.getByText('Fri, Sep 22, 2023 at 7:00pm'),
-		).toBeInTheDocument();
+
+		expect(screen.getByText('Sep')).toBeInTheDocument();
+		expect(screen.getByText('22')).toBeInTheDocument();
+		expect(screen.getByText('Fri')).toBeInTheDocument();
+		expect(screen.getByText('7:00pm')).toBeInTheDocument();
+
 		expect(screen.getByText('English Guided Tour')).toBeInTheDocument();
 		expect(screen.getByText('1 Adult')).toBeInTheDocument();
 		const paypalBookButton = screen.getByLabelText('paypal');
@@ -91,7 +93,6 @@ describe('bookingItineraryCard', () => {
 				bookButtonText={''}
 				paymentMethod='PAYPAL_CHECKOUT'
 				minNumberofPax={1}
-				showPriceChangeStrip={false}
 			/>,
 			{
 				initialState: comboBookingStore,
@@ -111,17 +112,17 @@ describe('bookingItineraryCard', () => {
 			),
 		).toBeInTheDocument();
 		expect(screen.getByText(/MYR 7.3 saved/)).toBeInTheDocument();
-		expect(screen.getByText('1')).toBeInTheDocument();
 		expect(
 			screen.getByText('Skip-the-Line Tickets to Alcázar of Sevi...'),
 		).toBeInTheDocument();
-		expect(
-			screen.getByText('Mon, 16 October, 2023 at 11:30 AM'),
-		).toBeInTheDocument();
+
+		expect(screen.getByText('Oct')).toBeInTheDocument();
+		expect(screen.getByText('16')).toBeInTheDocument();
+		expect(screen.getByText('Mon')).toBeInTheDocument();
+		expect(screen.getByText('11:30am')).toBeInTheDocument();
 		expect(
 			screen.getByText('Skip-the-Line Tickets to Seville Cathedr...'),
 		).toBeInTheDocument();
-		expect(screen.getByText('Select a date')).toBeInTheDocument();
 		expect(screen.getByText('Booking fee')).toBeInTheDocument();
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
 		expect(screen.getByText('Headout discount')).toBeInTheDocument();
@@ -164,7 +165,6 @@ describe('bookingItineraryCard', () => {
 				bookButtonText={''}
 				paymentMethod='PAYPAL_CHECKOUT'
 				minNumberofPax={1}
-				showPriceChangeStrip={false}
 			/>,
 			{
 				initialState: seatmapBookingInitialState,
@@ -195,7 +195,6 @@ describe('bookingItineraryCard', () => {
 				bookButtonText={''}
 				paymentMethod='PAYPAL_CHECKOUT'
 				minNumberofPax={1}
-				showPriceChangeStrip={false}
 			/>,
 			{
 				initialState: airportTransferState,

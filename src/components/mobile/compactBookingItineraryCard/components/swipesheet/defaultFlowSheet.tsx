@@ -89,7 +89,7 @@ export const DefaultFlowSheet = ({
 					<RenderOneOf
 						positionalConditions={[isAirportTransfersFlow, true]}
 					>
-						<AirportTransferItinerary />
+						<AirportTransferItinerary viewOnSwipesheet />
 						<ItinerarySelectionDetails
 							id={id}
 							seatNumbers={seatNumbers}

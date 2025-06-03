@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -5,27 +6,33 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Icon } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Edit from '@headout/onix/web/ui/stroke/Edit';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import { DateCard, PlaceholderDateCard } from 'Components/common/dateCard';
 import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
+import { getPricePayableBreakup } from 'Utils/bookingFlowUtils';
 import {
-	getBookingFlowRoutes,
-	getPricePayableBreakup,
-	getTourSlotDetails,
-} from 'Utils/bookingFlowUtils';
-import { getTourSelectionState } from 'Utils/bookingUtils';
+	getTourSelectionState,
+	shouldTriggerDateAnimation,
+} from 'Utils/bookingUtils';
 import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
+import {
+	formatTime,
+	formatTimeSuffix,
+	getDateDayAndMonth,
+} from 'Utils/dateUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
-import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
-import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -44,59 +51,47 @@ const trackAnalytics = ({ type, id }: { type: string; id: string }) => {
 	});
 };
 
-const Layout = styled.div<{ $isMobile: boolean }>`
+const Layout = styled.div`
 	background: linear-gradient(90deg, #f8f8f8 0%, rgba(248, 248, 248, 0) 100%);
-	${({ $isMobile }) =>
-		$isMobile
-			? getRemValuesForStyling({
-					'margin-top': -16,
-					'margin-bottom': 16,
-			  })
-			: getRemValuesForStyling({
-					'margin-top': -20,
-					'margin-bottom': 12,
-			  })}
-	border-top-left-radius: ${({ $isMobile }) => $isMobile && '12px'};
-	border-top-right-radius: ${({ $isMobile }) => $isMobile && '12px'};
+	${getRemValuesForStyling({
+		'margin-top': -20,
+		'margin-bottom': 12,
+	})};
+
+	&:has([data-qa-marker*='select-it-date']) {
+		margin-bottom: 0;
+	}
 `;
 
 const LayoutWithoutBackground = styled.div`
 	background-color: ${colors.WHITE};
 `;
 
-const MarginedLayout = styled.div<{ $isMobile: boolean }>`
-	${({ $isMobile }) =>
+const MarginedLayout = styled.div<{ $shouldAddMarginTop?: boolean }>`
+	${({ $shouldAddMarginTop }) =>
 		getRemValuesForStyling({
-			'margin-top': $isMobile ? 0 : 12,
+			'margin-top': $shouldAddMarginTop ? 12 : 0,
 		})}
 `;
 
 const DescriptionLayout = styled.div<{
 	$removeBottomPadding?: boolean;
-	$isMobile?: boolean;
 	$selectionDetail?: boolean;
 	$isOnSelectPage?: boolean;
+	$useSubsequentPadding?: boolean;
 }>`
-	${({ $isMobile }) =>
+	${({ $useSubsequentPadding }) =>
 		getRemValuesForStyling({
-			'padding-top': $isMobile ? 16 : 12,
-			'padding-left': $isMobile ? 12 : 16,
-			'padding-right': $isMobile ? 12 : 16,
+			'padding-top': $useSubsequentPadding ? 8 : 12,
+			'padding-left': 16,
+			'padding-right': 16,
 			'padding-bottom': 16,
-		})}
-
-	${({ $selectionDetail, $isMobile }) =>
-		$selectionDetail &&
-		$isMobile &&
-		getRemValuesForStyling({
-			'padding-bottom': 8,
 		})};
 
-	${({ $selectionDetail, $isMobile }) =>
+	${({ $selectionDetail }) =>
 		$selectionDetail &&
-		!$isMobile &&
 		getRemValuesForStyling({
-			'padding-bottom': 12,
+			'padding-bottom': 8,
 		})};
 
 	${({ $removeBottomPadding }) =>
@@ -104,7 +99,8 @@ const DescriptionLayout = styled.div<{
 
 	display: flex;
 	cursor: ${({ $isOnSelectPage }) => !$isOnSelectPage && 'pointer'};
-	gap: 0.5rem;
+	align-items: stretch;
+	gap: 0.75rem;
 `;
 
 const DescriptionColumnLayout = styled(DescriptionLayout)`
@@ -139,30 +135,24 @@ export const TourNumber = styled.div`
 		margin-bottom: 2px;
 	}
 `;
-const TourDescription = styled.div<{ $isMobile?: boolean }>`
+const TourDescription = styled.div`
 	display: flex;
 	flex-direction: column;
 	flex: 1;
-	gap: ${({ $isMobile }) => ($isMobile ? '5px' : '6px')};
+	gap: 12px;
+	margin-top: auto;
+	margin-bottom: auto;
+	overflow-y: hidden;
 `;
 
-const TourText = styled.div<{ $isMobile?: boolean }>`
-	${({ $isMobile }) =>
-		$isMobile
-			? getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
+const TourText = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
 
 	color: ${colors.GREY['44']};
 	white-space: nowrap;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	width: 100%;
-`;
-
-const SelectDateLabel = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	text-decoration: underline;
-	color: ${colors.TEXT_BEACH};
 `;
 
 const TourSelection = styled.div`
@@ -178,28 +168,31 @@ const TourDate = styled.div`
 	align-items: flex-start;
 `;
 
-const TourSelectionDate = styled.div<{ $isMobile?: boolean }>`
-	${({ $isMobile }) =>
-		$isMobile
-			? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)
-			: getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
-	line-height: ${({ $isMobile }) => ($isMobile ? '16px' : '20px')};
+const selectDate = css({
+	display: 'flex',
+	gap: '0.375rem',
+	alignItems: 'flex-start',
+
+	'&:hover > *': {
+		color: 'core.oceanblue.900',
+	},
+});
+
+const TourSelectionDate = styled.div`
+	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
+	line-height: 20px;
 	color: ${colors.GREY['66']};
 	flex: 1;
 `;
 
-const EditTour = styled.button<{ $isMobile?: boolean }>`
-	${({ $isMobile }) =>
-		$isMobile
-			? getFontDetailsByLabel(TYPE_LABELS.MISC_BOOSTER)
-			: getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
+const editTour = css({
+	padding: '0.125rem',
 
-	margin-top: ${({ $isMobile }) => ($isMobile ? '3px' : '2px')};
-	letter-spacing: 0.6px;
-	text-transform: uppercase;
-	color: ${colors.BEACH};
-	margin-top: 3px;
-`;
+	'&:hover': {
+		borderRadius: '2px',
+		backgroundColor: 'core.grey.200',
+	},
+});
 
 const Seperator = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G7};
@@ -210,19 +203,15 @@ const TourFeeSection = ({
 	tourFeesList,
 	pricing,
 	currency,
-	isMobile,
 }: any) => (
 	<LayoutWithoutBackground>
-		<DescriptionColumnLayout $isMobile={isMobile}>
-			<Conditional if={!isMobile}>
-				<Seperator />
-			</Conditional>
+		<DescriptionColumnLayout>
+			<Seperator />
 			<ComboAdditionalFees
 				totalFees={totalFees}
 				tourFeesList={tourFeesList}
 				currency={currency}
 				pricing={pricing}
-				isMobile={isMobile}
 			/>
 		</DescriptionColumnLayout>
 	</LayoutWithoutBackground>
@@ -233,74 +222,97 @@ const TourSelectionDetail = ({
 	tour,
 	selectionState,
 	onTourEdit,
-	isMobile,
 	isOnSelectPage,
 	isOnRetryPage,
+	pricing,
+	scrollToTour,
+	shouldTriggerDateAnimation,
 }: {
 	tourNumber: number;
 	tour: any;
 	selectionState: any;
 	onTourEdit: () => void;
-	isMobile?: boolean;
 	isOnSelectPage: boolean;
 	isOnRetryPage?: boolean;
+	pricing?: any;
+	scrollToTour?: (index: number) => void;
+	shouldTriggerDateAnimation: boolean;
 }) => {
 	const tourName = truncateWithEllipsis({
 		text: getPrefixedTourName(tour),
-		limit: isMobile ? 50 : 44,
+		limit: 44,
 	});
 
-	const tourSelectionDate = getTourSlotDetails(selectionState);
+	const { selectedTourDate, selectedTourTime } = selectionState ?? {};
+	const isFirstAvailableDateSelected =
+		tour?.id &&
+		pricing?.sortedInventoryDatesByTour?.[tour.id]?.[0] ===
+			selectedTourDate;
+	const { date, month, day } = getDateDayAndMonth(selectedTourDate ?? '');
+	const time =
+		selectedTourTime === FLEXIBLE_START_TIME
+			? null
+			: formatTimeSuffix(formatTime(selectedTourTime));
 
 	return (
 		<DescriptionLayout
-			$isMobile={isMobile}
 			$selectionDetail
 			$isOnSelectPage={isOnSelectPage}
 			onClick={() => !isOnSelectPage && onTourEdit()}
+			$useSubsequentPadding={tourNumber > 1}
 		>
-			<TourNumber data-qa-marker={`variant-it-number-${tourNumber}`}>
-				<div>{tourNumber}</div>
-			</TourNumber>
-			<TourDescription $isMobile={isMobile}>
-				<TourText
-					$isMobile={isMobile}
-					data-qa-marker={`variant-it-title-${tourNumber}`}
-				>
+			<RenderOneOf
+				positionalConditions={[
+					selectionState,
+					!selectionState && isOnSelectPage,
+				]}
+			>
+				<DateCard
+					date={date}
+					month={month}
+					day={day}
+					triggerAnimation={
+						isFirstAvailableDateSelected ||
+						shouldTriggerDateAnimation
+					}
+				/>
+				<PlaceholderDateCard />
+			</RenderOneOf>
+			<TourDescription>
+				<TourText data-qa-marker={`variant-it-title-${tourNumber}`}>
 					{tourName}
 				</TourText>
-				<Conditional if={tourSelectionDate}>
+				<Conditional if={selectionState && time}>
 					<TourSelection>
 						<TourDate>
-							{isMobile ? (
-								<Icon
-									svg={Calendar}
-									height={15}
-									width={15}
-									className={css({
-										color: 'semantic.icon.grey.2',
-									})}
-								/>
-							) : (
-								<Icon
-									svg={Calendar}
-									height={18}
-									width={18}
-									className={css({
-										color: 'semantic.icon.grey.2',
-									})}
-								/>
-							)}
-							<TourSelectionDate $isMobile={isMobile}>
-								{tourSelectionDate}
-							</TourSelectionDate>
+							<Icon svg={Clock} width={16} />
+							<TourSelectionDate>{time}</TourSelectionDate>
 						</TourDate>
 						<Conditional if={!isOnSelectPage && !isOnRetryPage}>
-							<EditTour $isMobile={isMobile}>
-								{strings.CMN_EDIT}
-							</EditTour>
+							<button
+								className={editTour}
+								data-qa-marker={`edit-tour-${tourNumber}`}
+							>
+								<Icon svg={Edit} width={16} />
+							</button>
 						</Conditional>
 					</TourSelection>
+				</Conditional>
+				<Conditional if={!selectionState && isOnSelectPage}>
+					<div className={selectDate}>
+						<Icon
+							svg={Calendar}
+							width={16}
+							className={css({ color: 'core.oceanblue.800' })}
+						/>
+						<LinkCTA
+							as='button'
+							text={strings.SELECT_DATE}
+							onClick={() => scrollToTour?.(tourNumber - 1)}
+							linkType='oceanblue'
+							data-qa-marker={`select-it-date-${tourNumber}`}
+						/>
+					</div>
 				</Conditional>
 			</TourDescription>
 		</DescriptionLayout>
@@ -313,13 +325,13 @@ const TourSelectionAndPax = ({
 	pricing,
 	booking,
 	productId,
-	isMobile,
 	totalFees,
 	isLastTour,
 	isOnSelectPage,
 	scrollToTour,
 	id,
 	isOnRetryPage,
+	shouldTriggerDateAnimation,
 }: {
 	tourId: string;
 	id: string;
@@ -327,46 +339,25 @@ const TourSelectionAndPax = ({
 	pricing: any;
 	booking: any;
 	productId: string;
-	isMobile?: boolean;
 	totalFees: number;
 	isLastTour: boolean;
 	isOnSelectPage: boolean;
 	scrollToTour?: (index: number) => void;
 	isOnRetryPage?: boolean;
+	shouldTriggerDateAnimation: boolean;
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
-	const { push, asPath, back } = useRouter();
+	const { back } = useRouter();
 	const removeBottomPadding = totalFees <= 0 && isLastTour;
 
 	const onTourEdit = () => {
-		if (!isMobile) {
-			back();
-			trackAnalytics({
-				type: 'Combo Product',
-				id: productId,
-			});
-			return;
-		}
-
-		const query = getQueryObjectFromUrl(window?.location.href || asPath);
-		const modifiedQuery = {
-			...query,
-			[QUERY_PARAM.EDIT_VARIANT_ID]: tourId,
-			navigateToStep: isMobile ? tourNumber : tourNumber - 1,
-		};
-
-		const { calculatedRoute, calculatedPagesRoute } = getBookingFlowRoutes({
-			id: productId,
-			query: modifiedQuery,
-			stage: BOOKING_FLOW_STAGE.SELECT,
-		} as any);
-
-		push(calculatedPagesRoute, calculatedRoute);
+		back();
 		trackAnalytics({
 			type: 'Combo Product',
 			id: productId,
 		});
+		return;
 	};
 
 	if (!tour) return null;
@@ -378,55 +369,43 @@ const TourSelectionAndPax = ({
 				tour={tour}
 				selectionState={selectionState}
 				onTourEdit={onTourEdit}
-				isMobile={isMobile}
 				isOnSelectPage={isOnSelectPage}
 				isOnRetryPage={isOnRetryPage}
+				pricing={pricing}
+				scrollToTour={scrollToTour}
+				shouldTriggerDateAnimation={shouldTriggerDateAnimation}
 			/>
-			<LayoutWithoutBackground>
-				<DescriptionLayout
-					$removeBottomPadding={removeBottomPadding}
-					$isMobile={isMobile}
-				>
-					<RenderOneOf
-						positionalConditions={[
-							selectionState,
-							!selectionState && isOnSelectPage,
-						]}
+			<Conditional if={selectionState}>
+				<LayoutWithoutBackground>
+					<DescriptionLayout
+						$removeBottomPadding={removeBottomPadding}
 					>
 						<PaxLayout>
 							<ComboPaxDetails
 								id={id}
 								selectionState={selectionState}
 								tourId={tourId}
-								isMobile={isMobile}
 							/>
 						</PaxLayout>
-						<LinkCTA
-							as='button'
-							text={strings.SELECT_DATE}
-							onClick={() => scrollToTour?.(tourNumber - 1)}
-							linkType='oceanblue'
-							data-qa-marker={`select-it-date-${tourNumber}`}
-						/>
-					</RenderOneOf>
-				</DescriptionLayout>
-			</LayoutWithoutBackground>
+					</DescriptionLayout>
+				</LayoutWithoutBackground>
+			</Conditional>
 		</>
 	);
 };
 
 export const ComboSelection = ({
-	isMobile = false,
 	isOnSelectPage = false,
 	isOnRetryPage = false,
 	scrollToTour,
 	id,
+	hasDiscountSection,
 }: {
-	isMobile?: boolean;
 	isOnSelectPage?: boolean;
 	isOnRetryPage?: boolean;
 	id: string;
 	scrollToTour?: (index: number) => void;
+	hasDiscountSection: boolean;
 }) => {
 	const { pricing, booking, product, breakup } =
 		useBookingCardCheckoutContext({ id });
@@ -442,9 +421,14 @@ export const ComboSelection = ({
 
 	const { tourIds } = pricing;
 
+	const triggerDateAnimation = useMemo(
+		() => shouldTriggerDateAnimation(pricing, booking, tourIds),
+		[pricing, booking, tourIds],
+	);
+
 	return (
-		<Layout $isMobile={isMobile}>
-			<MarginedLayout $isMobile={isMobile}>
+		<Layout>
+			<MarginedLayout $shouldAddMarginTop={hasDiscountSection}>
 				<>
 					{tourIds?.map((tourId: string, idx: number) => (
 						<TourSelectionAndPax
@@ -455,12 +439,12 @@ export const ComboSelection = ({
 							pricing={pricing}
 							booking={booking}
 							productId={product?.id}
-							isMobile={isMobile}
 							totalFees={totalFees}
 							isLastTour={idx === tourIds.length - 1}
 							isOnSelectPage={isOnSelectPage}
 							scrollToTour={scrollToTour}
 							isOnRetryPage={isOnRetryPage}
+							shouldTriggerDateAnimation={triggerDateAnimation}
 						/>
 					))}
 					<Conditional if={totalFees > 0}>
@@ -469,7 +453,6 @@ export const ComboSelection = ({
 							currency={product?.currency}
 							totalFees={totalFees}
 							tourFeesList={tourFeesList}
-							isMobile={isMobile}
 						/>
 					</Conditional>
 				</>

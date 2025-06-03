@@ -22,7 +22,10 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { getBookingTgids, getProduct } from 'Utils/stateUtils';
 import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	HARRY_POTTER_CURSED_CHILD_TGID,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -32,7 +35,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { AirportTransferItinerary } from './airportTransferItinerary';
 import { ComboItinerary } from './comboItinerary';
 import { DiscountBlockWithShimmer } from './discountBlock';
-import { ItinerarySelectionDetails } from './itinerarySelectionDetails';
+import { ItinerarySelectionDetailsWithCard } from './itinerarySelectionDetailsWithCard';
 import { Heading } from './style';
 
 export const ClickableArea = styled.div`
@@ -67,11 +70,11 @@ export const Layout = styled.div<{
 	     border: 1px solid rgba(240, 240, 240, 1);`}
 `;
 
-export const Section = styled.section`
+export const Section = styled.section<{ $showOldDateLayout?: boolean }>`
 	display: flex;
 	flex-direction: column;
-	gap: 6px;
-	padding-bottom: 0.5rem;
+	gap: ${({ $showOldDateLayout }) => ($showOldDateLayout ? '6px' : '8px')};
+	padding-bottom: 0.75rem;
 `;
 
 const MultipleTGIDItinerarySection = styled.section`
@@ -159,8 +162,10 @@ export const PricePayable = styled.div<{
 }>`
 	display: flex;
 	justify-content: space-between;
-	padding-top: 0.5rem;
-	border-top: 1px dashed ${colors.GREY_DS.G6};
+	border-top: 1px solid ${colors.GREY_DS.G6};
+	margin: 0 -0.75rem;
+	padding: 0.75rem 0.75rem 0;
+
 	${({ $addBottomSpacing }) => $addBottomSpacing && 'padding-bottom: 0.5rem'};
 `;
 
@@ -180,12 +185,6 @@ const ScratchPrice = styled.span`
 	text-decoration: line-through;
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)}
 	color: ${colors.GREY_DS.G3};
-`;
-
-const BillableCurrency = styled.div`
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_SMALL)}
-	color: ${colors.GREY['88']};
-	text-decoration: underline;
 `;
 
 const rnplTextColor = css({
@@ -218,14 +217,23 @@ const Itinerary = (props: IItinerary) => {
 	} = props;
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
+	const { isOpenDated } = useBookingCardCheckoutContext({
+		seatNumbers,
+		id,
+	});
 
 	const onDeleteClickHandler: MouseEventHandler<HTMLButtonElement> = e => {
 		e.stopPropagation();
 		onDeleteClick?.();
 	};
 
+	const showOldDateLayout =
+		isOpenDated ||
+		(product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
+			product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID));
+
 	return (
-		<Section>
+		<Section $showOldDateLayout={showOldDateLayout}>
 			<HeadingContainer>
 				<RenderOneOf
 					positionalConditions={[Boolean(imageUrl), !imageUrl]}
@@ -250,10 +258,11 @@ const Itinerary = (props: IItinerary) => {
 			</HeadingContainer>
 			<RenderOneOf positionalConditions={[isAirportTransfersFlow, true]}>
 				<AirportTransferItinerary />
-				<ItinerarySelectionDetails
+				<ItinerarySelectionDetailsWithCard
 					seatNumbers={seatNumbers}
 					id={id}
 					showTimeSection={showTimeSection}
+					showOldDateLayout={showOldDateLayout}
 				/>
 			</RenderOneOf>
 		</Section>

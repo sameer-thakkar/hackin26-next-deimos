@@ -110,6 +110,7 @@ export const BillableCurrencyBanner = ({
 					<Info />
 					<TextG3
 						$allowOverflow
+						$removeBottomPadding
 						data-qa-marker='ot-currency-charged-banner'
 					>
 						{message}

@@ -14,19 +14,14 @@ export const CircleSVGGrey = () => (
 	<svg
 		xmlns='http://www.w3.org/2000/svg'
 		width='16'
-		height='24'
-		viewBox='0 0 16 24'
+		height='16'
+		viewBox='0 0 16 16'
 		fill='none'
 	>
-		<line
-			x1='7.66667'
-			y1='12'
-			x2='7.66667'
-			y2='24'
-			stroke='#888888'
-			strokeWidth='1.33333'
-			strokeDasharray='2 2'
+		<path
+			d='M8.00004 14.6667C11.6819 14.6667 14.6667 11.6819 14.6667 8.00004C14.6667 4.31814 11.6819 1.33337 8.00004 1.33337C4.31814 1.33337 1.33337 4.31814 1.33337 8.00004C1.33337 11.6819 4.31814 14.6667 8.00004 14.6667Z'
+			stroke='currentColor'
+			strokeLinejoin='round'
 		/>
-		<circle cx='8' cy='8.00009' r='4.5' stroke='#666666' />
 	</svg>
 );

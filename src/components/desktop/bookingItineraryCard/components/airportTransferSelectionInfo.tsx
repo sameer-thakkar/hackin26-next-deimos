@@ -1,4 +1,3 @@
-import { useEffect, useState } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
@@ -9,18 +8,24 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Icon } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
-import Calendar from '@headout/onix/web/ui/stroke/Calendar';
+import Transportation from '@headout/onix/web/category/transportation/Transportation';
+import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Edit from '@headout/onix/web/ui/stroke/Edit';
+import Location from '@headout/onix/web/ui/stroke/Location';
+import Users from '@headout/onix/web/ui/stroke/Users';
 
-import { notify } from 'Components/common/notify';
+import Conditional from 'Components/common/conditional';
+import { DateCard } from 'Components/common/dateCard';
 
 import { CircleSVG } from 'Assets/svg/airportTransfers/checkoutPage';
-import { LocationIcon } from 'Assets/svg/airportTransfers/search';
-import { UserIcon } from 'Assets/svg/bookingPage';
 
 import { useSyncStateToRoute } from 'Hooks/privateAirportTransfers/useSyncStateToRoute';
-import { capitalizeFirstLetter } from 'Utils/stringUtils';
-import { getApiBaseUrl } from 'Utils/urlUtils';
+import { useVehicleCategory } from 'Hooks/privateAirportTransfers/useVechileCategory';
+import {
+	formatUsingDayJS,
+	getDateDayAndMonth,
+	localDateTimetoJSDate,
+} from 'Utils/dateUtils';
 
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
@@ -29,10 +34,13 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { useBookingState } from '../hooks/useBookingState';
+
 export const AirportTransferSelectionInfo = () => {
 	const state = useSelector<RootStateOrAny, TAirportTransfersSearchFormState>(
 		state => state.airportTransfersBookingDataStore,
 	);
+	const { pricing } = useBookingState();
 
 	const {
 		pickupDate,
@@ -43,7 +51,7 @@ export const AirportTransferSelectionInfo = () => {
 		transferType,
 	} = state;
 
-	const { dateTimeString, from, to, paxSelectionText } = formatData({
+	const { from, to, paxSelectionText } = formatData({
 		date: pickupDate,
 		time: pickupTime,
 		airportData,
@@ -51,99 +59,89 @@ export const AirportTransferSelectionInfo = () => {
 		paxAndLuggage,
 		transferType,
 	});
+	const dateTime = localDateTimetoJSDate(pickupDate, pickupTime);
+	const { date: dateNumber, month, day } = getDateDayAndMonth(pickupDate);
+	const time = formatUsingDayJS(dateTime, 'LT');
+	const isFirstAvailableDateSelected =
+		pricing?.sortedInventoryDates?.[0] === pickupDate;
 
 	const router = useRouter();
-
-	const productId = router.query.id as string;
-	const lang = (router.query.lang as string) ?? 'en';
-
-	const quoteId = router.query.airportTransferQuoteId;
 
 	const handleEdit = () => {
 		router.back();
 		return;
 	};
 
-	const [vehicleCategory, setVehicleCategory] = useState('');
-
-	useEffect(() => {
-		if (!quoteId || vehicleCategory) {
-			return;
-		}
-
-		const url = `${getApiBaseUrl()}/api/v1/airport-transfers/quote/${quoteId}`;
-
-		fetch(url)
-			.then(r => r.json())
-			.then(data => {
-				if (data.error) {
-					notify.show(
-						data.error.localisedMessage || data.error.message,
-						'error',
-					);
-
-					handleEdit();
-
-					return;
-				}
-				setVehicleCategory(data.quotes[0]?.vehicle?.vehicleCategory);
-			})
-			.catch((error: { localisedMessage: string; message: string }) => {
-				notify.show(error.localisedMessage || error.message, 'error');
-
-				handleEdit();
-			});
-	}, [quoteId, vehicleCategory]);
+	const vehicleName = useVehicleCategory(handleEdit);
 
 	useSyncStateToRoute(state);
 
-	const vehicleName = capitalizeFirstLetter(
-		vehicleCategory?.split('_').join(' '),
-	);
-
 	return (
 		<StyledContainer>
-			<StyledVehicleName> {vehicleName}</StyledVehicleName>
+			<DateCard
+				date={dateNumber}
+				month={month}
+				day={day}
+				triggerAnimation={isFirstAvailableDateSelected}
+			/>
+			<div>
+				<Conditional if={!!vehicleName}>
+					<InfoRow
+						icon={
+							<Icon
+								svg={Transportation}
+								width={16}
+								aria-label='vehicle name'
+							/>
+						}
+						text={vehicleName}
+						onEditClick={handleEdit}
+						type='vehicle name'
+					/>
+				</Conditional>
 
-			<InfoRow
-				icon={<CircleSVG />}
-				text={from}
-				onEditClick={handleEdit}
-				type='from location'
-			/>
-			<DashedLine />
-			<InfoRow
-				icon={<LocationIcon className='location-icon' />}
-				text={to}
-				onEditClick={handleEdit}
-				type='to location'
-			/>
+				<InfoRow
+					icon={<CircleSVG />}
+					text={from}
+					onEditClick={handleEdit}
+					type='from location'
+				/>
+				<DashedLine />
+				<InfoRow
+					icon={
+						<Icon
+							svg={Location}
+							width={16}
+							aria-label='to location'
+						/>
+					}
+					text={to}
+					onEditClick={handleEdit}
+					type='to location'
+				/>
 
-			<InfoRow
-				icon={<Icon svg={Calendar} aria-label='date and time' />}
-				text={dateTimeString}
-				onEditClick={handleEdit}
-				type='date and time'
-			/>
-			<InfoRow
-				icon={<UserIcon />}
-				text={paxSelectionText}
-				onEditClick={handleEdit}
-				type='pax and luggage'
-			/>
+				<InfoRow
+					icon={<Icon svg={Clock} width={16} aria-label='time' />}
+					text={time}
+					onEditClick={handleEdit}
+					type='date and time'
+				/>
+				<InfoRow
+					icon={
+						<Icon
+							svg={Users}
+							width={16}
+							aria-label='pax and luggage'
+						/>
+					}
+					text={paxSelectionText}
+					onEditClick={handleEdit}
+					type='pax and luggage'
+				/>
+			</div>
 		</StyledContainer>
 	);
 };
-
-const StyledVehicleName = styled.h3`
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-
-	@media (max-width: 768px) {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	}
-
-	margin-bottom: 0.25rem;
-`;
 
 const InfoRow = ({
 	icon,
@@ -173,28 +171,30 @@ const InfoRow = ({
 
 const DashedLine = styled.div`
 	position: absolute;
-
-	height: 1.125rem;
-	border: 1px dashed ${COLORS.GRAY.G4};
-
-	top: 36%;
-	left: 1.5rem;
-
-	@media (max-width: 768px) {
-		height: 1.0625rem;
-		top: 55%;
-	}
+	height: 0.9rem;
+	border-left: 1px dashed ${colors.GREY['88']};
+	top: 34%;
+	left: 8.5px;
 `;
 
 const StyledContainer = styled.div`
 	display: flex;
-	flex-direction: column;
 	gap: 0.75rem;
 
 	padding: 0 1rem;
 	margin-bottom: 1rem;
 
 	position: relative;
+
+	& > div:last-child {
+		position: relative;
+		margin-top: auto;
+		margin-bottom: auto;
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		flex-grow: 1;
+	}
 
 	@media (max-width: 768px) {
 		margin-top: 1rem;

@@ -81,13 +81,17 @@ export const TourItinerary = ({
 				<Conditional if={tourSelectionDate}>
 					<RowLayout>
 						<CalendarSmall />
-						<Text $allowOverflow>{tourSelectionDate}</Text>
+						<Text $allowOverflow $removeBottomPadding>
+							{tourSelectionDate}
+						</Text>
 					</RowLayout>
 				</Conditional>
 				<Conditional if={tourSelectionTime}>
 					<RowLayout>
 						<Clock />
-						<Text $allowOverflow>{tourSelectionTime}</Text>
+						<Text $allowOverflow $removeBottomPadding>
+							{tourSelectionTime}
+						</Text>
 					</RowLayout>
 				</Conditional>
 			</SelectionLayout>

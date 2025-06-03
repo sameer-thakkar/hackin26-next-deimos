@@ -336,12 +336,21 @@ export const getTicketDescription = (booking: any, pricing: any) => {
 	return tourCount > 1 ? variantName : '';
 };
 
-export const getPeopleDisplayDescription = (booking: any, pricing: any) => {
+export const getPeopleDisplayDescription = (
+	booking: any,
+	pricing: any,
+	tourId?: string,
+) => {
 	if (!booking) return '';
-	const { selectionMap, groupSize } = booking;
-	const selections = getPeopleSelections(booking, pricing);
+	const { selectionMap, groupSize, comboSelections } = booking;
+	const selections = getPeopleSelections(booking, pricing, tourId);
 
-	if (selectionMap && Object.entries(selectionMap).length > 0) {
+	if (
+		(selectionMap && Object.entries(selectionMap).length > 0) ||
+		(comboSelections &&
+			Object.keys(comboSelections)?.length > 0 &&
+			selections?.length > 0)
+	) {
 		return selections
 			.map(selection => {
 				let personDisplayName = capitalizeFirstLetter(selection.type);
@@ -388,9 +397,14 @@ export const getPeopleDescription = (booking: any, pricing: any) => {
 /**
  * @param booking
  * @param pricing
+ * @param selectedTourId
  * returns {Object} {nos: [2, 1], types: ['ADULT', 'CHILD']} or {nos: [3], types: ['Tickets']}
  */
-export const getPeopleSelections = (booking: any, pricing: any) => {
+export const getPeopleSelections = (
+	booking: any,
+	pricing: any,
+	selectedTourId?: string,
+) => {
 	const { selectionMap, groupSize, comboSelections } = booking;
 	const selections = [];
 	if (
@@ -415,10 +429,14 @@ export const getPeopleSelections = (booking: any, pricing: any) => {
 				);
 				// @ts-expect-error TS(2339): Property 'tourSelectionMap' does not exist on type... Remove this comment to see the full error message
 				const { tourSelectionMap, tourGroupSize } = comboSelectionMap;
-				if (tourSelectionMap?.length > 0) {
+				if (Object.keys(tourSelectionMap ?? {})?.length > 0) {
 					tourPriceProfile?.persons?.forEach(({ type }: any) => {
 						const number = tourSelectionMap[type];
-						if ((number as any) > 0) {
+						if (
+							(number as any) > 0 &&
+							(!selectedTourId ||
+								String(selectedTourId) === String(tourId))
+						) {
 							selections.push({ number, type });
 						}
 					});
@@ -2291,3 +2309,18 @@ export const validateMobileBookingFlow = ({
 		allSelectionsValid: true,
 	};
 };
+
+export const shouldTriggerDateAnimation = (
+	pricing: any,
+	booking: any,
+	tourIds: string[],
+) =>
+	tourIds?.some((tourId: string) => {
+		const { selectedTourDate } =
+			getTourSelectionState(booking, tourId) ?? {};
+
+		return (
+			pricing?.sortedInventoryDatesByTour?.[tourId]?.[0] ===
+			selectedTourDate
+		);
+	});

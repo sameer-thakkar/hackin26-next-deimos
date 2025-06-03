@@ -128,7 +128,8 @@ export const BookingItineraryCard = ({
 	isRetryFlow,
 	onCancelBooking,
 }: TBookingItineraryCard) => {
-	const { booking, pricing, product } = useBookingCardCheckoutContext({ id });
+	const { booking, pricing, product, priceSavedAsString } =
+		useBookingCardCheckoutContext({ id });
 
 	const { flowType, livePricingSupported } = product;
 
@@ -194,6 +195,9 @@ export const BookingItineraryCard = ({
 						scrollToTour={scrollToTour}
 						id={id}
 						isOnRetryPage={isRetryFlow}
+						hasDiscountSection={
+							!!(priceSavedAsString && !hidePricingBlock)
+						}
 					/>
 					<>
 						<Selection
@@ -205,6 +209,7 @@ export const BookingItineraryCard = ({
 							onEditButtonClick={onEditButtonClick}
 							isEditButtonHyperLink={isEditButtonHyperLink}
 							isOnRetryPage={isRetryFlow}
+							isOnSelectPage={isOnSelectPage}
 						/>
 						<Conditional
 							if={

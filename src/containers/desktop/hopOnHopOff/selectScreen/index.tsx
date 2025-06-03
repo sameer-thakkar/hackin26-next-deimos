@@ -68,6 +68,7 @@ const DvtPickerContainer = styled.div<{
 		margin-bottom: 1.25rem;
 		padding-left: 1.25rem;
 		padding-right: 1.25rem;
+		flex-direction: column;
 	}
 
 	${BookingItineraryCardContainer} {

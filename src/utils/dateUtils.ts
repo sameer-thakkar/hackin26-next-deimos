@@ -657,3 +657,12 @@ export const formatExpiryDate = (month: number, year: number): string => {
 	const formattedYear = String(year).slice(-2);
 	return `${formattedMonth}/${formattedYear}`;
 };
+
+export const getDateDayAndMonth = (date: string) => {
+	const dayjsDateObj = localDateTimeToDayJSDate(date);
+	return {
+		date: dayjsDateObj.format('D'),
+		month: dayjsDateObj.format('MMM'),
+		day: dayjsDateObj.format('ddd'),
+	};
+};
