@@ -28,6 +28,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	DEVICE_TYPE,
 	F1_EXPERIENCE_DATE_MAP,
+	GIF_LOADER_WHITE_BG_URL,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -41,6 +42,7 @@ type ContentBookButtonElementsProps = {
 	handleNextStepModalClick?: (...args: any[]) => any;
 	scrollToVariantSection?: (...args: any[]) => any;
 	inventoryData?: any;
+	preload?: (url: string) => Promise<void>;
 };
 
 const ContentBookButtonElements = ({
@@ -52,6 +54,7 @@ const ContentBookButtonElements = ({
 	params,
 	setLoaderView,
 	inventoryData,
+	preload,
 }: ContentBookButtonElementsProps) => {
 	const dispatch = useDispatch();
 	const [isLoading, setLoading] = useState(false);
@@ -155,6 +158,12 @@ const ContentBookButtonElements = ({
 	};
 
 	useEffect(() => {
+		// preload the gif loader to avoid start loading it when the user clicks the button, sometimes it gif might appear static as it couldn't load and render fast enough
+		preload?.(GIF_LOADER_WHITE_BG_URL);
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, []);
+
+	useEffect(() => {
 		if (isLoading && inventoryData) {
 			setLoading(false);
 			handleCTAClick();
@@ -208,6 +217,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		params: ownProps.router.query,
 		selectedVariantId: getSelectedVariantId(state, String(id)),
 		inventoryData: getCalendarInventories(state, id),
+		preload: ownProps.router?.preload,
 	};
 };
 

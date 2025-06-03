@@ -145,7 +145,7 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 							});
 							handleOpenModal();
 						}}
-						primaryText={strings.REVIEW_CARDS.READ_MORE}
+						primaryText={strings.RP_SHOW_ALL_REVIEWS}
 						width='100%'
 						size='medium'
 						variant='tertiary'

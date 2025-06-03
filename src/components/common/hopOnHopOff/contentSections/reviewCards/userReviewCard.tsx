@@ -147,7 +147,7 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 						<Text className='review-date'>{formattedDate}</Text>
 						<Box className='delimiter' />
 						<Text className='verified-booking'>
-							{strings.REVIEW_CARDS.VERIFIED_BOOKING}
+							{strings.REVIEW_SECTION.TRUST_VB_TAG}
 						</Text>
 					</Box>
 				</Box>
@@ -167,7 +167,7 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 				<Link
 					as='button'
 					size='regular'
-					text='Read More'
+					text={strings.READ_MORE}
 					linkType='grey1'
 					heavy={true}
 					underline={false}
