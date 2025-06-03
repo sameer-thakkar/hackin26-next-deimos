@@ -75,7 +75,6 @@ import {
 	FIELD_NAME,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	INVENTORY_TYPE,
-	NL_TIME_SUFFIX,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -270,19 +269,11 @@ export const getSelectSlotDateTime = (
 		isFixedStart = true;
 	}
 
-	const getTrailingText = () => {
-		if (lang === 'de') {
-			return ` ${DE_TIME_SUFFIX} `;
-		}
-		if (lang === 'nl') {
-			return ` ${NL_TIME_SUFFIX} `;
-		}
-		return '';
-	};
+	const trailingTextForDE = lang === 'de' ? DE_TIME_SUFFIX : '';
 
 	return {
 		time: formatTimeSuffix(
-			isFixedStart ? `${time}${getTrailingText()}` : null,
+			isFixedStart ? `${time}${trailingTextForDE}` : null,
 		),
 		date: date,
 		showTime: isFixedStart,

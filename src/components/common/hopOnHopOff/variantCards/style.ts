@@ -34,10 +34,10 @@ export const VariantDetailsCard = styled.div<{
 
 	border-radius: 0.75rem;
 
-	display: grid;
-	grid-template-rows: subgrid;
-	grid-row-start: span 2;
-	align-content: start;
+	display: flex;
+	flex-direction: column;
+	justify-content: space-between;
+	align-items: start;
 
 	padding: 0.75rem;
 	border-radius: 0.75rem;
@@ -325,8 +325,7 @@ export const VariantSelectorWrapper = styled.div<{
 
 	.variants {
 		display: ${({ $showHopOnHopOffRevampExperiment }) =>
-			$showHopOnHopOffRevampExperiment ? `block` : `grid`};
-		grid-auto-flow: column;
+			$showHopOnHopOffRevampExperiment ? `block` : `flex`};
 		margin-bottom: 0.25rem;
 		gap: 0.75rem;
 		width: 100%;

@@ -12,6 +12,7 @@ import {
 } from 'Components/common/hopOnHopOff/banner/styles';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { ChevronBack } from 'Assets/commonSvgs';
 import { Arrow } from 'Assets/svg/homePage';
 import { StarFullSvg } from 'Assets/svg/star';
 
@@ -81,7 +82,7 @@ const HopOnHopOffBanner = ({
 						$showHoHoExperimentV2={showHoHoExperimentV2}
 						$disableStickyHeader
 					>
-						<Arrow />
+							<Arrow />
 					</ChevronContainer>
 				</Conditional>
 				<Conditional if={averageRating && averageRating > 0}>
@@ -122,7 +123,13 @@ const HopOnHopOffBanner = ({
 					</ReviewSection>
 				</Conditional>
 
-				<h1 className={experienceTitleWrapperCss}>{name}</h1>
+				<h1
+					className={experienceTitleWrapperCss({
+						showHoHoExperimentV2: showHoHoExperimentV2,
+					})}
+				>
+					{name}
+				</h1>
 			</BannerContentWrapper>
 		</Banner>
 	);

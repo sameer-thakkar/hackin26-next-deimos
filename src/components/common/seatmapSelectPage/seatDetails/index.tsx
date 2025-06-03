@@ -66,7 +66,8 @@ const SeatmapSeatDetails = ({
 							<div className='seat-description'>
 								<div className='seat-color' />
 								<div className='seat-name'>
-									{row}-{seat}
+									{row}
+									{seat}
 								</div>
 							</div>
 							<div className='seat-section'>{section}</div>

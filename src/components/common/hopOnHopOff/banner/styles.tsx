@@ -106,16 +106,23 @@ export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
 	}
 `;
 
-export const experienceTitleWrapperCss = css({
-	maxWidth: '50rem',
-	textStyle: 'Semantics/Heading/Large',
-	color: 'semantic.text.grey.1',
-	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/Heading/Regular',
+export const experienceTitleWrapperCss = ({
+	showHoHoExperimentV2,
+}: {
+	showHoHoExperimentV2: boolean;
+}) =>
+	css({
+		maxWidth: '50rem',
+		textStyle: 'Semantics/Heading/Large',
 		color: 'semantic.text.grey.1',
-		maxWidth: '100%',
-	},
-});
+		'@media (max-width: 768px)': {
+			textStyle: showHoHoExperimentV2
+				? 'Semantics/Heading/Small'
+				: 'Semantics/Heading/Regular',
+			color: 'semantic.text.grey.1',
+			maxWidth: '100%',
+		},
+	});
 
 export const DescriptorSection = styled.div`
 	display: flex;

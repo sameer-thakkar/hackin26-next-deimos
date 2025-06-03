@@ -32,7 +32,7 @@ export const getAMPeopleProfile = ({ groupSize, seatMapInfo }: any) => {
 	const personProfiles = [
 		{
 			type: 'ADULT',
-			people: seatMapInfo?.length,
+			people: seatMapInfo.length,
 			priceProfile: seatMapInfo
 				? seatMapInfo.map((x: any) => x.price)
 				: null,
