@@ -261,7 +261,7 @@ const DateListWrapper = styled.div<{
 				: isSelectPageExperimentFlow?.desktop ||
 				  isSelectPageExperimentFlow?.mweb
 				? '8px'
-				: '0.625rem'};
+				: '0px'};
 		grid-auto-columns: max-content;
 
 		.comparison-table {

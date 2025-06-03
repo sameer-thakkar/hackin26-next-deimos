@@ -106,10 +106,10 @@ export const LoaderContainer = styled.div`
 `;
 
 export const DatesContainer = styled.div`
-	height: 7.5rem;
+	height: 6.5rem;
 	border-top-left-radius: 1.25rem;
 	border-top-right-radius: 1.25rem;
-	padding: 1.5rem;
+	padding: 1rem;
 	background: linear-gradient(180deg, ${colors.WHITE} 0%, #f5f5f5 100%);
 	.date-list-container {
 		height: 4rem;
