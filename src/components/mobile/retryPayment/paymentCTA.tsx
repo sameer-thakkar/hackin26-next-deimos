@@ -1,4 +1,4 @@
-import { memo, useMemo, useState } from 'react';
+import { memo, useMemo } from 'react';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 
@@ -42,7 +42,7 @@ const wrapper = (isKeyboardOpen: boolean) =>
 		zIndex: 100,
 		width: '100%',
 		paddingTop: 'space.12',
-		paddingBottom: 'space.12',
+		paddingBottom: 'space.16',
 		paddingLeft: 'space.16',
 		paddingRight: 'space.16',
 		boxShadow: '0px -4px 12px 0px rgba(0, 0, 0, 0.08)',
@@ -200,11 +200,14 @@ export const PaymentCTA = memo(
 	({
 		paymentMethod,
 		setForceValidate,
+		setIsCancelBookingOpen,
+		isCancelBookingOpen,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setForceValidate: (arg: boolean) => void;
+		setIsCancelBookingOpen: (arg: boolean) => void;
+		isCancelBookingOpen: boolean;
 	}) => {
-		const [isOpen, setIsOpen] = useState(false);
 		const { query } = useRouter();
 
 		const isKeyboardOpen = useKeyboardOpen();
@@ -219,15 +222,6 @@ export const PaymentCTA = memo(
 		} = useInvokeBookingRequest({
 			paymentMethod,
 		});
-
-		const cancelBooking = (ctaType: string) => {
-			trackEvent({
-				eventName: 'Checkout Page CTA Clicked',
-				'CTA Type': ctaType,
-			});
-
-			setIsOpen(true);
-		};
 
 		const onRetryPayment = () =>
 			onRetryCTAClicked({
@@ -265,17 +259,9 @@ export const PaymentCTA = memo(
 							paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
 						}
 					/>
-					<Button
-						as='button'
-						size='medium'
-						primaryText={strings.RETRY_PAYMENT.CANCEL_BOOKING_CTA}
-						btnType='transparent'
-						state='default'
-						onClick={() => cancelBooking('Cancel Booking')}
-					/>
 				</div>
 				<CancelBookingLayer
-					isOpen={isOpen}
+					isOpen={isCancelBookingOpen}
 					onClose={() => {
 						trackEvent({
 							eventName:
@@ -284,7 +270,7 @@ export const PaymentCTA = memo(
 							[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Cancel Booking',
 							'CTA Type': "No, don't cancel",
 						});
-						setIsOpen(false);
+						setIsCancelBookingOpen(false);
 					}}
 				/>
 			</>

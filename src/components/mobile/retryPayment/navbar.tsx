@@ -18,11 +18,17 @@ const Wrapper = styled.div`
 	}
 `;
 
-export const Navbar = ({ bookingId }: { bookingId: string }) => {
+export const Navbar = ({
+	bookingId,
+	cancelBooking,
+}: {
+	bookingId: string;
+	cancelBooking: () => void;
+}) => {
 	const { booking, product } = useBookingState();
 
 	return (
-		<CustomHeader instantCheckout isCheckoutPageExperiment>
+		<CustomHeader isCheckoutPageExperiment onSVGClick={cancelBooking}>
 			<Wrapper>
 				<BookingFlowHeader
 					title={strings.formatString(

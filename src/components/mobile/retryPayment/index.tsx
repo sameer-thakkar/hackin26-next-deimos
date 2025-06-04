@@ -8,6 +8,7 @@ import Conditional from 'Components/common/conditional';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { trackEvent } from 'Utils/analytics';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setPaymentError } from 'Actions/booking';
@@ -35,6 +36,7 @@ export const RetryPayment = ({
 	errorMessage?: string;
 }) => {
 	const [hasTransitioned, setHasTransitioned] = useState(false);
+	const [isCancelBookingOpen, setIsCancelBookingOpen] = useState(false);
 	const { query, asPath, pathname } = useRouter();
 	const dispatch = useDispatch();
 	const { booking } = useBookingState();
@@ -44,9 +46,18 @@ export const RetryPayment = ({
 	>(undefined);
 	const [forceValidate, setForceValidate] = useState(false);
 
+	const cancelBooking = () => {
+		trackEvent({
+			eventName: 'Checkout Page CTA Clicked',
+			'CTA Type': 'Cancel Booking - Back Button',
+		});
+
+		setIsCancelBookingOpen(true);
+	};
+
 	return (
 		<>
-			<Navbar bookingId={bookingId} />
+			<Navbar bookingId={bookingId} cancelBooking={cancelBooking} />
 			{stickyTimer}
 			<Conditional if={hasTransitioned}>
 				<>
@@ -62,6 +73,8 @@ export const RetryPayment = ({
 					<PaymentCTA
 						paymentMethod={paymentMethod}
 						setForceValidate={setForceValidate}
+						setIsCancelBookingOpen={setIsCancelBookingOpen}
+						isCancelBookingOpen={isCancelBookingOpen}
 					/>
 				</>
 			</Conditional>
