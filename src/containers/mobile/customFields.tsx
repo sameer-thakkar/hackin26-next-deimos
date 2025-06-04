@@ -764,6 +764,8 @@ class CustomFields extends React.Component<any, any> {
 			const selectedValue =
 				selectedIndex >= 0 ? formattedValues[selectedIndex] : null;
 
+			const isSearchable = formattedValues?.length > 4;
+
 			return (
 				<FloatingDropdown
 					title={displayNameLabel}
@@ -771,13 +773,14 @@ class CustomFields extends React.Component<any, any> {
 					error={showErrorMessage}
 					onFocusCallback={trackDropdownClick}
 					optionSelected={!!selectedValue}
+					isSearchable={isSearchable}
 				>
 					{({ onBlur, onFocus, chevronStroke }) => (
 						<Dropdown
 							key={index}
 							handleChange={dropDownChangeHandler}
 							value={selectedValue}
-							isSearchable
+							isSearchable={isSearchable}
 							options={formattedValues}
 							onFocus={onFocus}
 							onBlur={onBlur}

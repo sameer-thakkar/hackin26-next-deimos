@@ -58,6 +58,10 @@ const Container = styled.div<{
 		color: ${colors.GREY_DS.G2} !important;
 	}
 
+	.react-select__indicator-separator {
+		display: none;
+	}
+
 	.react-select__value-container {
 		padding-right: 0.3125rem !important;
 		padding-left: 0.75rem !important;
@@ -91,6 +95,7 @@ const Container = styled.div<{
 		white-space: nowrap !important;
 		overflow-x: auto !important;
 		scrollbar-width: none;
+		margin-top: 6px;
 
 		&::-webkit-scrollbar {
 			display: none;
@@ -191,6 +196,7 @@ export const FloatingDropdown = ({
 	optionSelected,
 	shouldFocusAtCenter = true,
 	hasSmallerDropdownMenu = false,
+	isSearchable = false,
 }: {
 	children: (arg: {
 		onFocus: () => void;
@@ -204,6 +210,7 @@ export const FloatingDropdown = ({
 	subtitle?: string;
 	shouldFocusAtCenter?: boolean;
 	hasSmallerDropdownMenu?: boolean;
+	isSearchable?: boolean;
 }) => {
 	const subLabel = subtitle ? `(${subtitle})` : '';
 	const label = `${title} ${subLabel}`.trim();
@@ -223,6 +230,27 @@ export const FloatingDropdown = ({
 		onFocusCallback?.();
 		if (timeoutRef.current) {
 			clearTimeout(timeoutRef.current);
+		}
+
+		if (isSearchable) {
+			timeoutRef.current = setTimeout(() => {
+				if (wrapperRef.current) {
+					const rect = wrapperRef.current.getBoundingClientRect();
+					const currentScrollY =
+						window.pageYOffset ||
+						document.documentElement.scrollTop;
+
+					const stickyOffset = 72;
+					const targetScrollY =
+						currentScrollY + rect.top - stickyOffset;
+
+					window.scrollTo({
+						top: Math.max(0, targetScrollY),
+						behavior: 'smooth',
+					});
+				}
+			}, 0);
+			return;
 		}
 
 		if (shouldFocusAtCenter && wrapperRef.current) {
