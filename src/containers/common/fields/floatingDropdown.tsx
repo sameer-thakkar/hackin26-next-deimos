@@ -56,6 +56,8 @@ const Container = styled.div<{
 		border-radius: 8px !important;
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
 		color: ${colors.GREY_DS.G2} !important;
+
+		box-shadow: none !important;
 	}
 
 	.react-select__indicator-separator {
@@ -87,6 +89,10 @@ const Container = styled.div<{
 
 	//in DWEB this should not apply - need to handle during integration
 	.react-select__option--is-focused {
+		background: transparent !important;
+	}
+
+	.react-select__option {
 		background: transparent !important;
 	}
 

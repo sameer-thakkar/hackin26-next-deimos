@@ -1,3 +1,4 @@
+/* eslint-disable no-restricted-imports */
 import { createGlobalStyle } from 'styled-components';
 
 export const ReactSelectStyles = createGlobalStyle`
