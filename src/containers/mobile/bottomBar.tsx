@@ -1,6 +1,6 @@
 import React from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
-import Router from 'next/router';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -68,7 +68,10 @@ const layout = css({
 	gap: '1rem',
 });
 
-export const StyledBottomBar = styled.div<{ $isNewSelectPage?: boolean }>`
+export const StyledBottomBar = styled.div<{
+	$isNewSelectPage?: boolean;
+	$showOnlyCta?: boolean;
+}>`
 	width: 100%;
 	border-radius: 1px;
 	background-color: ${colors.WHITE};
@@ -87,12 +90,15 @@ export const StyledBottomBar = styled.div<{ $isNewSelectPage?: boolean }>`
 		flex-direction: column;
 		row-gap: 0.25rem;
 
+		max-width: ${({ $showOnlyCta }) => ($showOnlyCta ? '0' : '600px')};
+		transition: max-width 0.2s ease-in-out;
+
 		${({ $isNewSelectPage }) =>
 			$isNewSelectPage
 				? `
-    flex-shrink: 0;
-    max-width: 140px;
-  `
+					flex-shrink: 0;
+					max-width: 140px;
+				`
 				: 'flex: 1;'}
 	}
 
@@ -111,6 +117,9 @@ export const StyledBottomBar = styled.div<{ $isNewSelectPage?: boolean }>`
 	.date-time {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 		color: ${colors.GREY_DS.G3};
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
 	}
 
 	&:has(.rnpl-banner) {
@@ -146,6 +155,12 @@ const ButtonWrapper = styled.div<{
 }>`
 	width: ${({ $isFullWidth }) => ($isFullWidth ? '100%' : '10.1875rem')};
 	height: 2.75rem;
+	transition: all 0.2s ease-in-out;
+	margin-left: auto;
+	button {
+		transition: all 0.2s ease-in-out;
+		margin-left: auto;
+	}
 
 	span:not(.arrow-wrapper, .arrow) {
 		svg {
@@ -226,8 +241,6 @@ const BottomBarElements = ({
 	checkoutMetadata,
 	experienceTimeZone,
 	tourId,
-	tabState,
-	isRevampExp = false,
 	isPaxStage = false,
 	onNextClickHandler = () => {},
 	onTrackNextClicked = () => {},
@@ -239,7 +252,10 @@ const BottomBarElements = ({
 	showHoHoExperimentV2,
 	shouldRenderRnplBanner = false,
 	shallowRoute = false,
+	ctaText = null,
+	showOnlyCta = false,
 }: any) => {
+	const router = useRouter();
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -344,7 +360,7 @@ const BottomBarElements = ({
 
 				const selectStageRoute = getBookingFlowRoute({
 					stage: BOOKING_FLOW_STAGE.SELECT,
-					lang: Router.query.lang,
+					lang: router.query.lang,
 					date: selectedDate,
 					whitelistedQueryparams: { showInventoryPopup: true },
 				});
@@ -352,12 +368,12 @@ const BottomBarElements = ({
 				const selectStageUrl = getBookingFlowUrl({
 					id,
 					stage: BOOKING_FLOW_STAGE.SELECT,
-					lang: Router.query.lang,
+					lang: router.query.lang,
 					date: selectedDate,
 					whitelistedQueryparams: { showInventoryPopup: true },
 				});
 
-				return Router.push(selectStageRoute, selectStageUrl, {
+				return router.push(selectStageRoute, selectStageUrl, {
 					shallow: isNewSelectPage || shallowRoute,
 				});
 			}
@@ -368,23 +384,13 @@ const BottomBarElements = ({
 			return;
 		}
 
-		isRevampExp
-			? trackBookingFlowCTAClick({
-					Label: EN.NEXT,
-					tgid: id,
-					flowType,
-					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-					drawerType,
-					'Tour ID': tourId,
-					'Tab State': tabState,
-			  })
-			: trackBookingFlowCTAClick({
-					Label: EN.NEXT,
-					tgid: id,
-					flowType,
-					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-					drawerType,
-			  });
+		trackBookingFlowCTAClick({
+			Label: EN.NEXT,
+			tgid: id,
+			flowType,
+			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+			drawerType,
+		});
 
 		if (isPaxStage && onTrackNextClicked) {
 			onTrackNextClicked();
@@ -393,13 +399,13 @@ const BottomBarElements = ({
 		if (error) {
 			notify.show(error, 'error', 3000);
 		} else if (nextUrl) {
-			Router.push(nextRoute, nextUrl, {
+			router.push(nextRoute, nextUrl, {
 				shallow: isNewSelectPage || shallowRoute,
 			});
 		} else {
 			const stage = BOOKING_FLOW_STAGE.CHECKOUT;
 			// @ts-expect-error TS(2345): Argument of type '{ id: any; stage: string; }' is ... Remove this comment to see the full error message
-			Router.push({ id, stage });
+			router.push({ id, stage });
 		}
 	};
 
@@ -477,6 +483,10 @@ const BottomBarElements = ({
 		return getTourFromTourId(selectedTourId)?.variantName;
 	};
 
+	const isButtonLoading =
+		isLiveInventoryCheckInProgress ||
+		router.asPath.includes(BOOKING_FLOW_STAGE.CHECKOUT);
+
 	return (
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
 		<StyledBottomBar
@@ -484,6 +494,7 @@ const BottomBarElements = ({
 				show ? 'bottom-bar-show' : ''
 			} ${containerClassName}`}
 			$isNewSelectPage={isNewSelectPage}
+			$showOnlyCta={showOnlyCta}
 		>
 			<Conditional
 				if={isReserveNowPayLaterFlowEnabled && shouldRenderRnplBanner}
@@ -498,7 +509,12 @@ const BottomBarElements = ({
 				</div>
 			</Conditional>
 			<div className={layout}>
-				<Conditional if={booking?.selectedTourId || !isNewSelectPage}>
+				<Conditional
+					if={
+						(booking?.selectedTourId || !isNewSelectPage) &&
+						!showOnlyCta
+					}
+				>
 					<div className='info'>
 						<Conditional if={!isOpenDated}>
 							<LSpan className='tour'>{getTitleText()}</LSpan>
@@ -513,19 +529,20 @@ const BottomBarElements = ({
 				</Conditional>
 
 				<ButtonWrapper
-					$isFullWidth={isNewSelectPage}
+					$isFullWidth={isNewSelectPage || showOnlyCta}
 					$startAnimation={true}
 				>
 					<Button
-						as={'button'}
+						as='button'
 						onClick={onClick}
 						primaryText={
-							isNewSelectPage && !booking?.selectedTourId
+							ctaText ||
+							(isNewSelectPage && !booking?.selectedTourId
 								? strings.CBB_CHECK_AVAIL
-								: strings.NEXT
+								: strings.NEXT)
 						}
 						state={
-							isLiveInventoryCheckInProgress
+							isButtonLoading
 								? 'loading'
 								: deactivateNextButton
 								? 'disabled'

@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -81,18 +81,14 @@ const commonTrayStyles = (isVisible: boolean) =>
 	});
 
 const SelectionSwipesheets = ({
-	showCartPage,
 	onSwipesheetsClose,
 }: {
-	showCartPage?: boolean;
 	onSwipesheetsClose?: (resetSelections?: boolean) => void;
 }) => {
 	const router = useRouter();
 
 	const { id } = router.query as Record<string, string>;
 	const pathname = router.asPath;
-
-	const [_enableDrag, toggleDrag] = useState(true);
 
 	const isTimeStage = pathname.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`);
 	const isPaxStage = pathname.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`);
@@ -126,43 +122,13 @@ const SelectionSwipesheets = ({
 
 	const isCombo = isComboVariant(pricing, selectedVariantId);
 
-	const scrollContainerRef = useRef<HTMLDivElement>(null);
-
 	const [isOpen, setOpen] = useState(
 		isVariantStage || isTimeStage || isPaxStage,
 	);
 
 	const [selectionStage, setSelectionStage] = useState<
-		'variant' | 'time' | 'pax' | null
+		'variant' | 'time' | 'pax' | 'loadingCheckout' | null
 	>(null);
-
-	useEffect(() => {
-		let timeoutId: ReturnType<typeof setTimeout>;
-		timeoutId = setTimeout(() => {
-			if (scrollContainerRef.current) {
-				const scrollContainer = scrollContainerRef.current;
-
-				const handleScroll = () => {
-					if (scrollContainer.scrollTop > 100) {
-						toggleDrag(false);
-					} else {
-						toggleDrag(true);
-					}
-				};
-
-				scrollContainer.addEventListener('scroll', handleScroll);
-
-				handleScroll();
-
-				return () => {
-					scrollContainer.removeEventListener('scroll', handleScroll);
-				};
-			}
-		}, 350);
-		return () => {
-			clearTimeout(timeoutId);
-		};
-	}, [selectionStage]);
 
 	const decideStage = (path?: string) => {
 		const sendLog = (stageTriggered: string) =>
@@ -202,6 +168,10 @@ const SelectionSwipesheets = ({
 				setSelectionStage('variant');
 				sendLog('variant');
 				break;
+			case path?.includes(`/${BOOKING_FLOW_STAGE.CHECKOUT}`):
+				sendLog('checkout');
+				setSelectionStage('loadingCheckout');
+				break;
 			default:
 				setOpen(false);
 				sendLog('default');
@@ -211,7 +181,6 @@ const SelectionSwipesheets = ({
 
 	const onCloseSwipesheets = useCallback(() => {
 		setSelectionStage(null);
-		toggleDrag(true);
 		const stack = getRoutesStack();
 		if (stack.length > 0) {
 			history.go(-stack.length);
@@ -250,7 +219,8 @@ const SelectionSwipesheets = ({
 
 	const isVariantStageState = selectionStage === 'variant';
 	const isTimeStageState = selectionStage === 'time';
-	const isPaxStageState = selectionStage === 'pax';
+	const isPaxStageState =
+		selectionStage === 'pax' || selectionStage === 'loadingCheckout';
 
 	return (
 		<Conditional if={isOpen}>
@@ -262,7 +232,9 @@ const SelectionSwipesheets = ({
 			>
 				<SwipesheetTitle
 					id={id}
-					selectionStage={selectionStage}
+					selectionStage={
+						selectionStage as 'variant' | 'time' | 'pax'
+					}
 					handleBackButtonClick={handleBackButtonClick}
 					handleCloseButtonClick={() => {
 						document.getElementById('bottomsheet-overlay')?.click();
@@ -275,10 +247,7 @@ const SelectionSwipesheets = ({
 						height: '100%',
 					})}
 				>
-					<div
-						className={commonTrayStyles(isVariantStageState)}
-						ref={isVariantStageState ? scrollContainerRef : null}
-					>
+					<div className={commonTrayStyles(isVariantStageState)}>
 						{isVariantStageState && (
 							<LanguageVariantSwipeSheet
 								langSelected={filterValue}
@@ -287,10 +256,7 @@ const SelectionSwipesheets = ({
 						)}
 					</div>
 
-					<div
-						className={commonTrayStyles(isTimeStageState)}
-						ref={isTimeStageState ? scrollContainerRef : null}
-					>
+					<div className={commonTrayStyles(isTimeStageState)}>
 						{isTimeStageState && (
 							<TimeList
 								id={id}
@@ -302,18 +268,15 @@ const SelectionSwipesheets = ({
 						)}
 					</div>
 
-					<div
-						className={commonTrayStyles(isPaxStageState)}
-						ref={isPaxStageState ? scrollContainerRef : null}
-					>
+					<div className={commonTrayStyles(isPaxStageState)}>
 						{isPaxStageState && (
 							<SelectPaxScreenMobile
 								// @ts-expect-error
-								isRouteToRecommendationsPage={showCartPage}
 								isCombo={isCombo}
 								showInSwipesheet={false}
 								addNegativeMargin
 								shallowRoute
+								disableBottomBar
 							/>
 						)}
 					</div>

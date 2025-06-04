@@ -368,11 +368,8 @@ const BookingFlowRouteScreen = ({
 
 	useSetUserCustomField({ id });
 
-	const showSeamlessSwipesheets = true;
-
 	const checkRoute =
-		!showSelectPageMwebExperiment &&
-		!(showSeamlessSwipesheets && isDVTBookingFlow(product))
+		!showSelectPageMwebExperiment && !isDVTBookingFlow(product)
 			? true
 			: !href.includes('select');
 
@@ -580,7 +577,6 @@ const BookingFlowRouteScreen = ({
 						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
-						showSeamlessSwipesheets={showSeamlessSwipesheets}
 					/>
 				);
 		}
@@ -622,19 +618,6 @@ const BookingFlowRouteScreen = ({
 				/>
 			);
 
-		if (showSeamlessSwipesheets)
-			return (
-				<SelectScreenMobile
-					isOpenDated={isOpenDated}
-					subStage={subStageAsPerUrl}
-					showRevampExperiment={showRevampExperiment}
-					showFilters={showFilters}
-					priorityFilterType={priorityFilterType}
-					showSeamlessSwipesheets
-					showCartPage={showCartPage}
-				/>
-			);
-
 		return (
 			<SelectScreenMobile
 				isOpenDated={isOpenDated}
@@ -642,13 +625,8 @@ const BookingFlowRouteScreen = ({
 				showRevampExperiment={showRevampExperiment}
 				showFilters={showFilters}
 				priorityFilterType={priorityFilterType}
-			>
-				<SelectPaxScreenMobile
-					// @ts-expect-error
-					isRouteToRecommendationsPage={showCartPage}
-					isCombo={isCombo}
-				/>
-			</SelectScreenMobile>
+				showCartPage={showCartPage}
+			/>
 		);
 	};
 
@@ -698,26 +676,13 @@ const BookingFlowRouteScreen = ({
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
 
-			if (showSeamlessSwipesheets)
-				return (
-					<SelectScreenMobile
-						showRevampExperiment={showRevampExperiment}
-						subStage={subStageAsPerUrl}
-						showFilters={showFilters}
-						priorityFilterType={priorityFilterType}
-						showSeamlessSwipesheets
-					/>
-				);
-
 			return (
 				<SelectScreenMobile
 					showRevampExperiment={showRevampExperiment}
 					subStage={subStageAsPerUrl}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
-				>
-					<SelectTimeScreenMobile />
-				</SelectScreenMobile>
+				/>
 			);
 		}
 

@@ -44,17 +44,12 @@ export const rotateSvgPageLoaderDashOffset = {
 export const SvgLoader = ({
 	isClosing,
 	onClose,
-	localisedContent,
 }: {
 	isClosing?: boolean;
 	onClose?: () => void;
-	localisedContent?: string;
 }) => (
 	<div className={loaderWrapperStyles(isClosing)} onTransitionEnd={onClose}>
-		<LoaderFallback
-			isClosing={isClosing}
-			localisedString={localisedContent || 'powered by'}
-		/>
+		<LoaderFallback />
 		<SvgAnimatedLoader />
 	</div>
 );

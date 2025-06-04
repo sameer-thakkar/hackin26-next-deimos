@@ -1,11 +1,10 @@
-import React from 'react';
+import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
-import Button from '@headout/aer/src/atoms/Button';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Banner, Box, Icon } from '@headout/eevee';
@@ -23,7 +22,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
-import { LanguageVariantSwipeSheet } from 'Components/mobile/languageVariantCardsSwipesheet';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
@@ -47,6 +45,7 @@ import {
 	isUnavailableProduct,
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
+import { getCurrency } from 'Utils/breakupUtils';
 import { getCartExperimentVariant } from 'Utils/crossSell/baseUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
@@ -62,6 +61,7 @@ import {
 } from 'Utils/productUtils';
 import {
 	getBooking,
+	getBreakup,
 	getCalendarInventories,
 	getCurrenciesMap,
 	getDomainConfig,
@@ -72,7 +72,11 @@ import {
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+import {
+	getLocationObjectFromRouter,
+	getSanitizedPaxQuery,
+} from 'Utils/urlUtils';
+import { getCustomerCount } from 'Utils/validationUtils';
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
@@ -85,7 +89,7 @@ import {
 	setBookingVariantId,
 } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -104,7 +108,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import SingleDateBlock from '../common/singleDate';
 
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
-import BottomBar, { StyledBottomBar } from './bottomBar';
+import BottomBar from './bottomBar';
 import SelectionSwipesheets from './SelectionSwipesheets';
 
 const PromoBanner = dynamic(
@@ -126,13 +130,6 @@ const FilterList = dynamic(() =>
 		/* webpackChunkName: 'FilterList' */
 		'Components/common/filterSelector/filterList'
 	).then(module => module.FilterList),
-);
-const SlideUpPopup = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'SlideUpPopup' */
-			'Components/mobile/slideUpPopup'
-		),
 );
 const TimeList = dynamic(
 	() =>
@@ -267,17 +264,14 @@ type SelectScreenProps = {
 	setBookingTour: (...args: any[]) => any;
 	setBookingVariant: (...args: any[]) => any;
 	productFeatureFlags?: Record<string, boolean>;
-	showSeamlessSwipesheets?: boolean;
 	showCartPage?: boolean;
 	showLiveInventoryPopup?: boolean;
+	currencyCode?: string;
 };
 
 type SelectScreenState = any;
 
-class SelectScreen extends React.Component<
-	SelectScreenProps,
-	SelectScreenState
-> {
+class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 	state = {
 		isCalendarOpen: false,
 		calendarComp: null,
@@ -285,7 +279,6 @@ class SelectScreen extends React.Component<
 		isNextAvailableDateClick: false,
 		showPromoBanner: false,
 		overlayed: false,
-		showTicketSwipeSheet: false,
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
 		scarcityBoostersProperties: {},
@@ -388,13 +381,14 @@ class SelectScreen extends React.Component<
 			productFeatureFlags,
 			selectedDate,
 			selectedTourId,
+			subStage,
 		} = this.props;
 
 		const {
 			selectedDate: prevSelectedDate,
 			selectedTourId: prevSelectedTourId,
 		} = prevProps;
-		const { showDateChangeBanner, showTicketSwipeSheet } = this.state;
+		const { showDateChangeBanner } = this.state;
 
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
 
@@ -446,7 +440,7 @@ class SelectScreen extends React.Component<
 			);
 		if (
 			showDateChangeBanner &&
-			!showTicketSwipeSheet &&
+			subStage !== BOOKING_FLOW_SUBSTAGE.VARIANT &&
 			selectedDate !== prevSelectedDate
 		) {
 			setTimeout(
@@ -517,6 +511,7 @@ class SelectScreen extends React.Component<
 			setBookingTour({ id, tourId, defaultSelection: true });
 		}
 	};
+
 	onOpenTicketSwipeSheet = () => {
 		const {
 			id,
@@ -525,7 +520,6 @@ class SelectScreen extends React.Component<
 			selectedTourId,
 			selectedVariantId,
 			isOpenDated,
-			showSeamlessSwipesheets,
 			router,
 			params: { lang, couponCode },
 		} = this.props;
@@ -533,34 +527,29 @@ class SelectScreen extends React.Component<
 			? BOOKING_FLOW_STAGE.CHECKOUT
 			: BOOKING_FLOW_STAGE.SELECT;
 
-		if (showSeamlessSwipesheets) {
-			const nextRoute = getBookingFlowRoute({
-				lang,
-				stage,
-				subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
-				date: selectedDate,
-				time: selectedTime,
-				tourId: selectedTourId,
-				variantId: selectedVariantId,
-				couponCode,
-			});
-			const nextUrl = getBookingFlowUrl({
-				id,
-				lang,
-				stage,
-				subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
-				date: selectedDate,
-				time: selectedTime,
-				tourId: selectedTourId,
-				variantId: selectedVariantId,
-				couponCode,
-			});
-			router.push(nextRoute, nextUrl, {
-				shallow: true,
-			});
-		}
-		this.setState({
-			showTicketSwipeSheet: true,
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage,
+			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage,
+			subStage: BOOKING_FLOW_SUBSTAGE.VARIANT,
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+		});
+		router.push(nextRoute, nextUrl, {
+			shallow: true,
 		});
 	};
 
@@ -588,9 +577,7 @@ class SelectScreen extends React.Component<
 			booking: { filterValue },
 			priorityFilterType,
 			showFilters,
-			showSeamlessSwipesheets,
 		} = this.props;
-		const { showTicketSwipeSheet } = this.state;
 		const { inventoryMapByTourDate } = pricing;
 		const inventoryTimeSlots =
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
@@ -619,13 +606,8 @@ class SelectScreen extends React.Component<
 					<TimeList
 						id={id}
 						tourId={selectedTourId}
-						hidePageLoader={showSeamlessSwipesheets}
-						shouldAutoScroll={
-							isSingleTime &&
-							!showTicketSwipeSheet &&
-							(subStage === '' ||
-								subStage === BOOKING_FLOW_SUBSTAGE.VARIANT)
-						}
+						hidePageLoader
+						shouldAutoScroll={isSingleTime && subStage === ''}
 					/>
 				</SingleTourTimeList>
 			</Conditional>
@@ -661,11 +643,7 @@ class SelectScreen extends React.Component<
 		return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
 	};
 
-	showBottomBar = (
-		showTimeStep: any,
-		isRevampExp: boolean = false,
-		tabState?: string,
-	) => {
+	showBottomBar = (showTimeStep: any) => {
 		const {
 			id,
 			selectedDate,
@@ -680,33 +658,42 @@ class SelectScreen extends React.Component<
 			product,
 			priorityFilterType,
 			showFilters,
-			showSeamlessSwipesheets,
 			showLiveInventoryPopup,
-			router,
+			showCartPage,
+			currencyCode,
+			productFeatureFlags,
 		} = this.props;
+
+		if (showLiveInventoryPopup) {
+			return null;
+		}
+
 		const { inventoryMapByTourDate } = pricing;
-		const { filterValue } = booking;
-		const stage = isOpenDated
-			? BOOKING_FLOW_STAGE.CHECKOUT
-			: BOOKING_FLOW_STAGE.SELECT;
-		const nextStage =
-			(subStage === '' || subStage === BOOKING_FLOW_SUBSTAGE.VARIANT) &&
-			showTimeStep &&
-			!isOpenDated
-				? BOOKING_FLOW_SUBSTAGE.TIME
-				: BOOKING_FLOW_SUBSTAGE.PAX;
+		const { filterValue, instantCheckout, selectionMap, groupSize } =
+			booking;
+		const { addOnEnabled } = productFeatureFlags ?? {};
 
 		const inventoryTimeSlots =
 			inventoryMapByTourDate?.[selectedTourId ?? '']?.[
 				selectedDate ?? ''
 			];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
-		let tourOrTimeError = '';
-		if (!selectedVariantId) {
-			tourOrTimeError = strings.SELECT_TICKET_TYPE;
-		} else if (!selectedTime && subStage === BOOKING_FLOW_SUBSTAGE.TIME) {
-			tourOrTimeError = strings.SELECT_PREFERRED_TIME;
+		const paxNotSelected =
+			getCustomerCount({ selectionMap, groupSize }) < 1;
+
+		const isPaxStage = subStage === BOOKING_FLOW_SUBSTAGE.PAX;
+		const isTimeStage = subStage === BOOKING_FLOW_SUBSTAGE.TIME;
+		const isVariantStage = subStage === BOOKING_FLOW_SUBSTAGE.VARIANT;
+
+		let error = '';
+		if (!selectedVariantId && isVariantStage) {
+			error = strings.SELECT_TICKET_TYPE;
+		} else if (!selectedTime && isTimeStage) {
+			error = strings.SELECT_PREFERRED_TIME;
+		} else if (paxNotSelected && isPaxStage) {
+			error = strings.CP_VALIDATION_TEXT.SINGULAR;
 		}
+
 		const filterVsTourIdMapping = getFilterVsTourIdMapping({
 			pricing,
 			filterType: priorityFilterType ?? '',
@@ -715,60 +702,14 @@ class SelectScreen extends React.Component<
 		const selectedTour = pricing.tourMap[selectedTourId ?? '']?.[0];
 		const selectedTourLanguage = booking?.filterValue;
 		const isGuidedTour = showFilters && isGuidedTourFlow(product);
-
-		if (!filterValue && !selectedTourId) return <></>;
-
-		const nextRoute = getBookingFlowRoute({
-			lang,
-			stage,
-			subStage: nextStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-		const nextUrl = getBookingFlowUrl({
-			id,
-			lang,
-			stage,
-			subStage: nextStage,
-			date: selectedDate,
-			time: selectedTime,
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-			couponCode,
-		});
-
-		if (showLiveInventoryPopup) return null;
-
-		if (isGuidedTour && !filterValue && subStage === '') return;
-
-		if (isGuidedTour && this.state.showTicketSwipeSheet)
-			return (
-				<BottomBar
-					id={id}
-					show
-					nextRoute={nextRoute}
-					nextUrl={nextUrl}
-					drawerType={MWEB_DRAWER_TYPES.VARIANTS_DRAWER}
-					isOpenDated={isOpenDated}
-					tourId={selectedTourId}
-					showDateOnly
-					deactivateNextButton={!selectedTourId}
-					shallowRoute={showSeamlessSwipesheets}
-					defaultName={
-						selectedTourId && !selectedTourLanguage
-							? selectedTour.variantName ?? selectedTour.name
-							: getPropertyValueLocalisation({
-									product,
-									propertyValueLabel: filterValue ?? '',
-							  })
-					}
-				/>
-			);
-
-		if (
+		const defaultName =
+			selectedTourId && !selectedTourLanguage
+				? selectedTour.variantName ?? selectedTour.name
+				: getPropertyValueLocalisation({
+						product,
+						propertyValueLabel: filterValue ?? '',
+				  });
+		const isSelectGuidedTourTicketCta =
 			isGuidedTour &&
 			filterValue &&
 			subStage === '' &&
@@ -776,66 +717,133 @@ class SelectScreen extends React.Component<
 				pricing,
 				filterType: priorityFilterType ?? '',
 			}) ||
-				filterVsTourIdMapping[filterValue].length !== 1)
-		)
-			return (
-				<StyledBottomBar>
-					<Button
-						size='medium'
-						color='purps'
-						variant='primary'
-						onClick={() => {
-							trackEvent({
-								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-								[ANALYTICS_PROPERTIES.LABEL]: 'Select ticket',
-							});
-							this.onOpenTicketSwipeSheet();
-						}}
-						text={strings.NEXT}
-					/>
-				</StyledBottomBar>
-			);
+				filterVsTourIdMapping[filterValue].length !== 1);
 
-		if (isGuidedTour && subStage === '' && !isSingleTime)
-			return (
-				<StyledBottomBar>
-					<Button
-						size='medium'
-						color='purps'
-						variant='primary'
-						onClick={() => {
-							trackEvent({
-								eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-								[ANALYTICS_PROPERTIES.LABEL]: 'Select time',
-							});
-							router.push(nextRoute, nextUrl, {
-								shallow: showSeamlessSwipesheets,
-							});
-						}}
-						text={capitalizeOnlyFirstLetter(
-							strings.SELECT_TIME.toLowerCase(),
-						)}
-					/>
-				</StyledBottomBar>
-			);
+		const isSelectTimeCta =
+			isGuidedTour && subStage === '' && !isSingleTime;
+
+		const hideBottomBar =
+			(!selectedTourId && !isVariantStage) ||
+			(!filterValue && isGuidedTour && subStage === '');
+
+		const getNextStage = () => {
+			if (isPaxStage) {
+				if (showCartPage) {
+					return BOOKING_FLOW_STAGE.RECOMMENDATIONS;
+				}
+
+				return BOOKING_FLOW_STAGE.CHECKOUT;
+			}
+
+			return BOOKING_FLOW_STAGE.SELECT;
+		};
+
+		const getNextSubStage = () => {
+			if (isSelectGuidedTourTicketCta) {
+				return BOOKING_FLOW_SUBSTAGE.VARIANT;
+			}
+
+			if (isSelectTimeCta) {
+				return BOOKING_FLOW_SUBSTAGE.TIME;
+			}
+
+			if (isPaxStage) {
+				return '';
+			}
+
+			if (isTimeStage) {
+				return BOOKING_FLOW_SUBSTAGE.PAX;
+			}
+
+			return showTimeStep && !isOpenDated
+				? BOOKING_FLOW_SUBSTAGE.TIME
+				: BOOKING_FLOW_SUBSTAGE.PAX;
+		};
+
+		const deactivateNextButton =
+			(!selectedTourId && isVariantStage) ||
+			(paxNotSelected && isPaxStage);
+
+		const nextRoute = getBookingFlowRoute({
+			lang,
+			stage: getNextStage(),
+			subStage: getNextSubStage(),
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+			...(isPaxStage && {
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				...(showCartPage ? { id, currencyCode } : {}),
+				...(showCartPage && addOnEnabled ? { isAddOnFlow: true } : {}),
+			}),
+		});
+
+		const nextUrl = getBookingFlowUrl({
+			id,
+			lang,
+			stage: getNextStage(),
+			subStage: getNextSubStage(),
+			date: selectedDate,
+			time: selectedTime,
+			tourId: selectedTourId,
+			variantId: selectedVariantId,
+			couponCode,
+			...(isPaxStage && {
+				pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
+				currencyCode,
+				...(showCartPage && addOnEnabled ? { isAddOnFlow: true } : {}),
+			}),
+		});
+
+		const getDrawerType = () => {
+			if (subStage === BOOKING_FLOW_SUBSTAGE.PAX)
+				return MWEB_DRAWER_TYPES.PAX_DRAWER;
+			if (subStage === BOOKING_FLOW_SUBSTAGE.TIME)
+				return MWEB_DRAWER_TYPES.TIME_DRAWER;
+			if (subStage === BOOKING_FLOW_SUBSTAGE.VARIANT)
+				return MWEB_DRAWER_TYPES.VARIANTS_DRAWER;
+			return MWEB_DRAWER_TYPES.MAIN_DRAWER;
+		};
+
+		const getCtaText = () => {
+			if (isSelectGuidedTourTicketCta) {
+				return strings.NEXT;
+			}
+
+			if (isSelectTimeCta) {
+				return capitalizeOnlyFirstLetter(
+					strings.SELECT_TIME.toLowerCase(),
+				);
+			}
+		};
 
 		return (
 			<BottomBar
 				id={id}
-				show={!!selectedTourId}
+				show={!hideBottomBar}
 				nextRoute={nextRoute}
 				nextUrl={nextUrl}
-				drawerType={
-					subStage === ''
-						? MWEB_DRAWER_TYPES.MAIN_DRAWER
-						: MWEB_DRAWER_TYPES.TIME_DRAWER
-				}
-				error={tourOrTimeError}
+				drawerType={getDrawerType()}
+				error={error}
 				isOpenDated={isOpenDated}
-				isRevampExp={isRevampExp}
-				tabState={tabState}
 				tourId={selectedTourId}
-				shallowRoute={showSeamlessSwipesheets}
+				instantCheckout={instantCheckout}
+				shallowRoute
+				showDateOnly={
+					isGuidedTour && subStage === BOOKING_FLOW_SUBSTAGE.VARIANT
+				}
+				deactivateNextButton={deactivateNextButton}
+				defaultName={
+					isGuidedTour && subStage === BOOKING_FLOW_SUBSTAGE.VARIANT
+						? defaultName
+						: null
+				}
+				ctaText={getCtaText()}
+				showOnlyCta={isSelectGuidedTourTicketCta || isSelectTimeCta}
+				isPaxStage={subStage === BOOKING_FLOW_SUBSTAGE.PAX}
+				shouldRenderPaxInput={subStage === BOOKING_FLOW_SUBSTAGE.PAX}
 			/>
 		);
 	};
@@ -854,7 +862,6 @@ class SelectScreen extends React.Component<
 			priorityFilterType,
 			selectedTourId,
 		} = this.props as any;
-		const { showTicketSwipeSheet } = this.state;
 
 		const langVariantList = getFilteredVariantList({
 			pricing,
@@ -891,7 +898,7 @@ class SelectScreen extends React.Component<
 					}
 					selectByDefault={
 						(Boolean(filterValue) || numberOfFilters === 1) &&
-						!showTicketSwipeSheet
+						subStage !== BOOKING_FLOW_SUBSTAGE.VARIANT
 					}
 					showLoading={isPriceFetchInProgress}
 					onTourClick={async (
@@ -965,10 +972,8 @@ class SelectScreen extends React.Component<
 	};
 
 	onCloseTicketSwipesheet = () => {
-		const { id } = this.props;
-		const { showTicketSwipeSheet } = this.state;
-		if (!showTicketSwipeSheet) return;
-		this.setState({ showTicketSwipeSheet: false });
+		const { id, subStage } = this.props;
+		if (subStage !== BOOKING_FLOW_SUBSTAGE.VARIANT) return;
 		this.props.onTimeListClose?.(id);
 		this.setState({
 			showDateChangeBanner: false,
@@ -997,13 +1002,11 @@ class SelectScreen extends React.Component<
 			isCalendarOpen,
 			showLoader,
 			isNextAvailableDateClick,
-			showTicketSwipeSheet,
 			isKnowMoreModalVisible,
 		} = this.state;
 
 		const {
 			id,
-			children,
 			pricing,
 			product,
 			isPriceFetchInProgress,
@@ -1022,7 +1025,6 @@ class SelectScreen extends React.Component<
 			priorityFilterType,
 			booking: { filterValue = null },
 			hsid,
-			showSeamlessSwipesheets,
 			showCartPage,
 		} = this.props;
 
@@ -1236,9 +1238,7 @@ class SelectScreen extends React.Component<
 										'RNPL Variant Descriptor',
 									)
 								}
-								shallowRouteToNextStepOnVariantClick={
-									showSeamlessSwipesheets
-								}
+								shallowRouteToNextStepOnVariantClick
 							/>
 						</Conditional>
 						<Conditional if={showTimeSelection}>
@@ -1254,28 +1254,9 @@ class SelectScreen extends React.Component<
 					</Section>
 				</Conditional>
 
-				{!showSeamlessSwipesheets && children}
-				<Conditional
-					if={showTicketSwipeSheet && !showSeamlessSwipesheets}
-				>
-					<SlideUpPopup
-						visible={showTicketSwipeSheet}
-						heading={strings.VP_TITLE_SELECT_PREFERENCE}
-						onClose={this.onCloseTicketSwipesheet}
-					>
-						<LanguageVariantSwipeSheet
-							langSelected={filterValue}
-							id={id ?? ''}
-						/>
-					</SlideUpPopup>
-				</Conditional>
-
-				<Conditional if={showSeamlessSwipesheets}>
-					<SelectionSwipesheets
-						onSwipesheetsClose={this.onCloseTicketSwipesheet}
-						showCartPage={showCartPage}
-					/>
-				</Conditional>
+				<SelectionSwipesheets
+					onSwipesheetsClose={this.onCloseTicketSwipesheet}
+				/>
 
 				<LivePriceBanner />
 				<KnowMoreSwipesheet
@@ -1294,16 +1275,15 @@ class SelectScreen extends React.Component<
 
 				<Conditional
 					if={
-						subStage !== BOOKING_FLOW_SUBSTAGE.PAX &&
-						(selectedTourId ||
-							(filterValue &&
-								showFilters &&
-								isGuidedTourFlow(product)))
+						selectedTourId ||
+						(filterValue &&
+							showFilters &&
+							isGuidedTourFlow(product))
 					}
 				>
 					{this.showBottomBar(
 						!((hasSingleVariant && !showFilters) || isSingleTime) ||
-							showTicketSwipeSheet ||
+							subStage === BOOKING_FLOW_SUBSTAGE.VARIANT ||
 							(!isScarcityBoosterWithSingleTimeSlotMode &&
 								!showTimeSelection),
 					)}
@@ -1321,6 +1301,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const pricing = getPricing(state, id);
 	const product = getProduct(state, id);
 	const booking = getBooking(state, id);
+	const breakup = getBreakup(state);
 	const hsid = getSandboxID(state);
 	const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
@@ -1328,6 +1309,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const inventoryData = getCalendarInventories(state, id);
 	const currenciesMap = getCurrenciesMap(state);
 	const productFeatureFlags = getProductFeatureFlags(state, String(id));
+	const currencyCode = getCurrency(breakup)?.code;
 
 	return {
 		booking,
@@ -1350,6 +1332,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		selectedTime,
 		selectedTourId,
 		selectedVariantId,
+		currencyCode,
 	};
 };
 

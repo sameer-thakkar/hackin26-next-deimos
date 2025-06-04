@@ -19,7 +19,7 @@ import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 
 import Analytics from 'Components/common/analytics';
-import { BrandLoader, PageLoaderModal } from 'Components/common/brandLoader';
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
@@ -986,12 +986,6 @@ class AppElements extends App<Props> {
 							<HeadoutSessionIdSetterComponent />
 						</Conditional>
 						<div id='modal-root' />
-						<PageLoaderModal
-							localisedContent={
-								localizedStrings?.RECOMMENDATIONS_PAGE
-									?.POWERED_BY
-							}
-						/>
 						<Clarity />
 						<Conditional if={!isDev}>
 							<ConsentBanner isPageLoaded={pageLoaded} />
