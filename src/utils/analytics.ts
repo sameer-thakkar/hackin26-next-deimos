@@ -846,17 +846,26 @@ export const getPinnedReviewsTrackingContext = (
 		),
 		onSlideChange: createTrackingHandler(
 			ANALYTICS_EVENTS.REVIEWS_CAROUSEL_SCROLLED,
+			{
+				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
+				...getExperiencePageEventCommonProperties(product),
+			},
 		),
 		onToggleReviewContent: createTrackingHandler(
 			ANALYTICS_EVENTS.REVIEW_LOC,
 		),
 		onCardClick: createTrackingHandler(
 			ANALYTICS_EVENTS.REVIEW_CARD_CLICKED,
+			{
+				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
+				...getExperiencePageEventCommonProperties(product),
+			},
 		),
 		onSeeAllClick: createTrackingHandler(
 			ANALYTICS_EVENTS.SHOW_ALL_REVIEWS_CTA_CLICKED,
 			{
 				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
+				...getExperiencePageEventCommonProperties(product),
 			},
 		),
 		onModalOpen: createTrackingHandler(
