@@ -125,6 +125,7 @@ export const DatesContainer = styled.div`
 
 export const TimeContainer = styled.div`
 	min-height: 14.0625rem;
+	max-height: 70vh;
 	padding: 1.5rem 1rem;
 	display: flex;
 	flex-direction: column;

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 
 import { trackEvent } from 'Utils/analytics';
 import { getTotalGuestCount } from 'Utils/bookingUtils';
@@ -30,6 +30,12 @@ export const useCalendarState = (booking: {
 	const toggleCalendar = useCallback((value: boolean) => {
 		setIsCalendarOpen(value);
 	}, []);
+
+	useEffect(() => {
+		if (!booking.selectedDate) {
+			setIsCalendarOpen(true);
+		}
+	}, [booking.selectedDate]);
 
 	return { isCalendarOpen, toggleCalendar, closeCalendar };
 };

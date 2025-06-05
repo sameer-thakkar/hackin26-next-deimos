@@ -11,6 +11,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 export const TimeSlotContainer = styled.div<{
 	isInCalendar?: boolean;
 	isBroadwayTimeSlot?: boolean;
+	isDesktop?: boolean;
 }>`
 	width: 100%;
 	display: flex;
@@ -19,7 +20,10 @@ export const TimeSlotContainer = styled.div<{
 	gap: ${({ isInCalendar }) => (isInCalendar ? '1rem' : '0.75rem')};
 	height: ${({ isBroadwayTimeSlot }) =>
 		isBroadwayTimeSlot ? 'auto' : '100%'};
-	overflow: scroll;
+
+	${({ isBroadwayTimeSlot, isDesktop }) =>
+		!isBroadwayTimeSlot || !isDesktop ? 'overflow: scroll;' : ''}
+
 	&::-webkit-scrollbar {
 		width: 0;
 		display: none;

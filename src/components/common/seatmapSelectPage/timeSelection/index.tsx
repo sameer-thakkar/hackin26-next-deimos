@@ -48,6 +48,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { TimeDropdown } from './broadwayTimeDropdown';
+
 class FilterTimeComponent extends Component<FilterTimeProps> {
 	state = {
 		isHovered: false,
@@ -377,6 +379,21 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 				</>
 			);
 
+		if (
+			isBroadwayTimeSlot &&
+			PlatformUtils.isDesktop() &&
+			timeSlots.length > 3
+		) {
+			return (
+				<TimeDropdown
+					timeSlots={timeSlots}
+					onTimeChange={this.onFilterTimeClick}
+					id={id}
+					onConfirm={this.onConfirm}
+				/>
+			);
+		}
+
 		return timeSlots.map((timeSlot: any, index: any) => {
 			const {
 				retailPrice = 0,
@@ -516,6 +533,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			<TimeSlotContainer
 				isBroadwayTimeSlot={this.props.isBroadwayTimeSlot}
 				isInCalendar={isInCalendar}
+				isDesktop={PlatformUtils.isDesktop()}
 			>
 				{allTimes?.length > 0 && this.getFilterTimes(allTimes)}
 			</TimeSlotContainer>
