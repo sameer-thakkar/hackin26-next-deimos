@@ -4,6 +4,8 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
 
@@ -369,17 +371,40 @@ const Calendar = ({
 					{showDiscountsLegend && (
 						<span className='promo-legend'>
 							<PromoIcon />
-							{strings.DISCOUNTED_SEATS_AVAILABLE}
+							<Text
+								textStyle='Semantics/UI Label/Small (Heavy)'
+								color='transparent'
+								className={css({
+									background:
+										'radial-gradient(50% 50% at 50% 50%, #C15CF8 0%, #7F33A8 100%)',
+									backgroundClip: 'text' as any,
+								})}
+							>
+								london calling
+							</Text>
+							<Text
+								textStyle='Semantics/UI Label/Small'
+								color='semantic.text.grey.3'
+								className={css({
+									marginLeft: '3px',
+									fontWeight: '400',
+								})}
+							>
+								| {strings.SPECIAL_OFFER}
+							</Text>
 						</span>
 					)}
 
-					<span>
+					<Text
+						textStyle='Semantics/UI Label/Small'
+						color='semantic.text.grey.3'
+					>
 						<InfoIcon />
 						{strings.formatString(
 							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
 							`${currencyName} (${symbol})`,
 						)}
-					</span>
+					</Text>
 				</span>
 			</StyledFootNote>
 		);

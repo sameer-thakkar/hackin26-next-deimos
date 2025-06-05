@@ -4,8 +4,9 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
+import { Button, Text } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
 
@@ -211,7 +212,7 @@ const MonthTitle = styled.div`
 
 const StyledFootNote = styled.div`
 	border-top: 1px dashed ${colors.GREY_DS.G6};
-	padding: 0.75rem 0 0 1rem;
+	padding: 0.75rem 0 0;
 	margin: 0 2.75rem 1rem;
 	svg {
 		g {
@@ -220,12 +221,11 @@ const StyledFootNote = styled.div`
 	}
 
 	.calendar-footnote {
-		${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_XS)};
 		color: ${colors.GREY_DS.G3};
 		display: flex;
 		flex-direction: row;
 		span {
-			margin-right: 24px;
+			margin-right: 12px;
 			display: flex;
 			align-items: center;
 			svg {
@@ -536,10 +536,34 @@ const RegularCalendar = ({
 					{showDiscountsLegend && (
 						<span>
 							<PromoIcon />
-							{strings.DISCOUNTED_SEATS_AVAILABLE}
+							<Text
+								textStyle='Semantics/Subheading/Small'
+								color='transparent'
+								className={css({
+									background:
+										'radial-gradient(50% 50% at 50% 50%, #C15CF8 0%, #7F33A8 100%)',
+									backgroundClip: 'text' as any,
+								})}
+							>
+								london calling
+							</Text>
+							<Text
+								textStyle='Semantics/Subheading/Small'
+								color='semantic.text.grey.3'
+								className={css({
+									marginLeft: '3px',
+									fontWeight: '400',
+								})}
+							>
+								&#124; {strings.SPECIAL_OFFER}
+							</Text>
 						</span>
 					)}
-					<span>
+					<span
+						className={css({
+							textStyle: 'Semantics/Subheading/Small',
+						})}
+					>
 						<InfoIcon />
 						{strings.formatString(
 							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,

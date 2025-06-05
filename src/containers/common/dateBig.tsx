@@ -50,8 +50,8 @@ export const DateBigWrapper = styled.div`
 		justify-content: center;
 		svg {
 			margin-left: 1px;
-			height: 10px;
-			width: 10px;
+			height: 8x;
+			width: 9px;
 		}
 	}
 
