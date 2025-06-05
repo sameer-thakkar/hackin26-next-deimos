@@ -39,7 +39,7 @@ export const SignInBanner = () => {
 						{user ? (
 							<>
 								<Link
-									href='/profile/bookings'
+									href='/profile/booking'
 									className='banner-link'
 								>
 									{strings.SIGN_IN_BANNER.CLICK_HERE}{' '}
