@@ -107,6 +107,7 @@ type Props = {
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
+	reduxState?: any;
 };
 
 type State = {
@@ -165,6 +166,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 				reviewRatingFilter,
 				reviewSortType,
 				hasMediaFilter,
+				state: this.props.reduxState,
 			});
 
 			this.setState({ isFetching: false });
@@ -624,6 +626,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 
 	return {
 		travelerMediaData,
+		reduxState: state,
 	};
 };
 

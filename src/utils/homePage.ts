@@ -58,11 +58,11 @@ export const sendHomePageViewEvent = () => {
 	});
 };
 
-export const getTitle = ({ lang }: any) =>
-	getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE');
+export const getTitle = ({ lang, host }: any) =>
+	getLocalizedMetaTags(lang, 'HOMEPAGE.TITLE', host);
 
-export const getMetaDescription = ({ lang }: any) =>
-	getLocalizedMetaTags(lang, 'HOMEPAGE.DESCRIPTION');
+export const getMetaDescription = ({ lang, host }: any) =>
+	getLocalizedMetaTags(lang, 'HOMEPAGE.DESCRIPTION', host);
 
 export const mapStateToProps = (state: any, ownProps: any) => ({
 	cityCodes: getDiscoverableCityCodes(state),

@@ -2,6 +2,8 @@ import Router from 'next/router';
 import type { Dayjs } from 'dayjs';
 import dayjs from 'dayjs';
 
+import fetch from 'Utils/fetchWrapper';
+
 import type { TAirportTransfersSearchFormState } from 'Reducers/airportTransfersBookingDataStore';
 
 import { getPostRequest } from '../fetchUtils';

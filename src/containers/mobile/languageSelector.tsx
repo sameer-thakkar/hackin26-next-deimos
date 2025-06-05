@@ -17,6 +17,7 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { filterPredicateFactory } from 'Utils/gen';
+import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getHost } from 'Utils/stateUtils';
 import {
@@ -120,15 +121,19 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 			deactivateModal,
 			// @ts-expect-error TS(2339): Property 'onLanguageChange' does not exist on type... Remove this comment to see the full error message
 			onLanguageChange,
+			host,
 		} = this.props;
 		if (paramLang !== languageCode) {
 			const languageName = languageMap?.find(
 				({ code }) => code === languageCode,
 			)?.displayName;
+			const isWhitelabelledHost = checkIfWhitelabelledHost(host!);
 			// download the new language file
 			// set the strings
 			const localizedStrings = await getLocalizationLabels({
 				lang: languageCode,
+				whitelabelled: isWhitelabelledHost,
+				host: host!,
 			});
 
 			strings.setContent({

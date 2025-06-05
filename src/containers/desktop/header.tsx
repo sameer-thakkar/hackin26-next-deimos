@@ -38,6 +38,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
+import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -589,6 +590,7 @@ type HeaderElementsProps = {
 	transparentBar?: boolean;
 	isAtTop?: boolean;
 	isBot?: boolean;
+	isExperimentWhitelabelledHost?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -936,12 +938,12 @@ class HeaderElements extends React.Component<
 	};
 
 	hideSignUpBox = () => {
-		const { location } = this.props;
+		const { location, isExperimentWhitelabelledHost } = this.props;
 		const isAppTicketPage = doesCurrentRouteIncludeString(
 			'/apps',
 			location,
 		);
-		return isAppTicketPage;
+		return isAppTicketPage || isExperimentWhitelabelledHost;
 	};
 
 	handleHeaderLeftScroll = () => {
@@ -992,6 +994,7 @@ class HeaderElements extends React.Component<
 			transparentBar,
 			isAtTop,
 		} = this.props;
+
 		const currency =
 			currencyCode ||
 			// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
@@ -1212,6 +1215,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const { lang: paramLang } = query;
 	const user = getUser(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
+	const host = getHost(state);
+	const isExperimentWhitelabelledHost = checkIfWhitelabelledHost(host!);
 
 	return {
 		currentCityCode,
@@ -1242,8 +1247,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		),
 		isBot: isBot(state),
 		showDownloadHeadoutApp:
+			!isExperimentWhitelabelledHost &&
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
+		isExperimentWhitelabelledHost,
 	};
 };
 

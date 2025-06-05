@@ -1,3 +1,5 @@
+import fetch from 'Utils/fetchWrapper';
+
 import { PAYMENT_POLLING_STATE } from 'Constants/constants';
 
 import { getApiBaseUrl } from './urlUtils';

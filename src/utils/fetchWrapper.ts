@@ -2,8 +2,13 @@
 
 /*Utils */
 import { isProductionEnvironment } from 'Utils/envUtils';
+import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 
-import { LOG_CATEGORIES, LOG_LEVELS } from 'Constants/constants';
+import {
+	LOG_CATEGORIES,
+	LOG_LEVELS,
+	whitelabelDomains,
+} from 'Constants/constants';
 
 import { sendCoralogixLog } from './coralogix/log';
 import { trackEvent } from './analytics';
@@ -21,10 +26,19 @@ const TRAILING_SLASH_SOURCES = [
 	'api.test-headout.com',
 	'headout.com/api',
 	'test-headout.com/api',
+	process.env.NEXT_PUBLIC_API_BASE_URL_INTERNAL,
+	...Object.values(whitelabelDomains),
 ];
 
 const addTrailingSlash = (url?: string) => {
-	if (url && TRAILING_SLASH_SOURCES.some(domain => url.includes(domain))) {
+	const host = typeof window !== 'undefined' ? window.location.host : '';
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+
+	if (
+		url &&
+		(TRAILING_SLASH_SOURCES.some(domain => url.includes(domain!)) ||
+			isWhitelabelledHost)
+	) {
 		const [path, query] = url.split('?');
 		let finalUrl = path.endsWith('/') ? path : `${path}/`;
 		if (query) finalUrl += `?${query}`;

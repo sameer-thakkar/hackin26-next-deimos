@@ -1,0 +1,2127 @@
+import { TR as TR_AQUA } from '@headout/aqua/src/constants/labels/turkish';
+
+import { getWhitelabeledHostBasicInfo } from 'Utils/hostUtils';
+import { getValueFormattedLabels } from 'Utils/localizationUtils';
+
+export const TR = (host: string) => {
+	const { brandName } = getWhitelabeledHostBasicInfo(host);
+	const replacementsMap = {
+		domainCapitalised: brandName,
+		domainUppercase: brandName.toUpperCase(),
+		domainLowercase: brandName.toLowerCase(),
+	};
+	return getValueFormattedLabels(TR_STRINGS_MAP, replacementsMap);
+};
+
+const TR_STRINGS_MAP = {
+	...TR_AQUA,
+	OR: 'or',
+	AT: 'at',
+	CTP_CFP_TOP_EXP_IN_CITY: {
+		title: '{0} şehrindeki en popüler deneyimler',
+	},
+	CITY_PAGE_TOP_EXP: 'En popüler deneyimler',
+	CITY_PAGE_TOP_ATTR: 'En popüler yerler',
+	TOP_10_TRENDING_THINGS_TO_DO: 'En popüler 10 etkinlik',
+	ONE_EXP_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
+	TOTAL_EXPS_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
+		'{1} şehrine hayran kalmanın {0} büyüleyici yolu',
+	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY:
+		'{1} şehrine hayran kalmanın {0} büyüleyici yolu',
+	CTP_CFP_RECENTLY_CHECKED: 'Daha önce inceledikleriniz',
+	CTP_CFP_HEADOUT_PICKS: {
+		title: '#{domainCapitalised} önerileri',
+	},
+	CP_SORT_POPULARITY: 'En popüler',
+	CP_PICKED_FOR_YOU: 'Sizin için seçtiklerimiz',
+	CP_PRICE_LOW_HIGH: 'Fiyat (düşükten yükseğe)',
+	CP_PRICE_HIGH_LOW: 'Fiyat (yüksekten düşüğe)',
+	CPEX_VIEW_ALL: 'Tüm Deneyimleri Görüntüle',
+	CPF_TITLE: 'Filtreler',
+	CPF_SORT_BY: 'Sırala',
+	CPF_PRICE_RANGE: 'Fiyat Aralığı',
+	CPF_EVENT_TIME: 'Etkinlik Saati',
+	CPF_EVENT_DATE: 'Etkinlik Tarihi',
+	CPF_RESET: 'Filtreleri Sıfırla',
+	CPTF_MORNING: 'Sabah',
+	CPTF_NOON: 'Öğleden sonra',
+	CPTF_EVE: 'Akşam',
+	CPTF_NIGHT: 'Gece',
+	TIME_ONWARDS: '{0} saatinden itibaren',
+	FROM_TO_TIME: '{0} ila {1}',
+	STICKY_FOOTER: {
+		HEADING: {
+			CITIES: 'Şehirler',
+			EXPLORE: 'Keşfet',
+			SEARCH: 'Ara',
+			ACCOUNT: 'Hesap',
+			CATEGORIES: 'Kategoriler',
+			GETHELP: '7/24 Yardım Alın',
+			ACCEPTED_PAYMENTS: 'Ödeme Yöntemleri',
+		},
+	},
+	CT_HEADER: 'En Gözde Şehirler',
+	BBC_SAVE_DISCOUNT: '%{0} tasarruf edin',
+	BBC_CTA_SELECT_DATE: 'Bir tarih seçin',
+	BBC_CTA_PICK_DATE: 'Bir tarih seçin',
+	BBC_BEST_PRICE: 'En iyi fiyat garantisi',
+	BBC_CASHBACK_INFO:
+		'Bu deneyim için rezervasyon yaptığınızda {0} para iadesi alacaksınız. Para iadeniz otomatik olarak #{domainCapitalised} hesabınıza yatırılır ve #{domainCapitalised} ile gelecekte yapacağınız rezervasyonlarda kullanılabilir.',
+	BBC_LOGIN_INFO:
+		'#{domainCapitalised} Kredileri kapsamında {0} para iadesi almak için kaydolun. Bir sonraki deneyiminizde tasarruf etmek için bu kredileri kullanın. Sonsuza kadar geçerlidir.',
+	LAST_ENTRY: 'son giriş',
+	CLOSED: 'Kapalı',
+	OPERATING_HOURS: 'Çalışma saatleri',
+	SELECT_SCHEDULE: 'Program Seçin',
+	PRODUCT_CARD: {
+		CASHBACK: '{0} Para iadesi',
+		SAVE: '%{0} Tasarruf Edin',
+		YOUR_PICK: 'Seçiminiz',
+	},
+	CBB_CHECK_AVAIL: 'Rezervasyon ara',
+	CBB_BOOK_NOW: 'Hemen rezervasyon yapın',
+	PPSC_CONTACT_TITLE: 'Bir sorunuz mu var?',
+	PPSC_CONTACT_DESC:
+		'Lütfen 7/24 hizmet veren destek ekibimizle iletişime geçmekten çekinmeyin',
+	PPHP_PITCH_1:
+		'Her ay 100 binden fazla kişi tarafından kullanılan güvenilir platform',
+	PPHP_PITCH_2: 'En düşük fiyatlar ve son dakika rezervasyon avantajları',
+	PPHP_PITCH_3: "10.000'den fazla deneyimi keşfedin",
+	PPHP_PITCH_4: 'Doğrulanmış yorumlara ve profesyonel fotoğraflara göz atın',
+	RATINGS: {
+		singular: 'rating',
+		plural: 'ratings',
+	},
+	PPD_MOBILE_TICKET: 'Mobil bilet',
+	PPD_HOTEL_PICKUP: 'Otelden araç servisi',
+	PPD_INSTANT_CONFIRMATION: 'Anında onay',
+	PPD_SKIP_LINE: 'Sırayı atla',
+	FLEXIBLE_DURATION: 'Esnek süre',
+	PPD_FLEXIBLE_DURATION: 'Dilediğiniz hızda keşfedin',
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		'Giriş saatinizi seçin, istediğiniz kadar kalın',
+	PPD_FREE_CANCEL: 'Ücretsiz iptal',
+	PPD_AUDIO_GUIDE: 'Sesli rehber',
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		'Çok dilli sesli rehber ile deneyiminizi bir üst seviyeye çıkarın',
+	PPD_GUIDED_TOUR: 'Rehberli tur',
+	PPD_RETURN_TRANSFERS: 'Transferler dahildir',
+	PPD_MEALS_INCLUDED: 'Yemekler dahildir',
+	PPD_MEALS_INCLUDED_SUBTEXT: 'Deneyiminizi leziz bir yemekle taçlandırın',
+	PPD_VALIDITY: 'Uzatılmış geçerlilik süresi',
+	PPD_GROUP_SIZE: 'Grup büyüklüğü {0}',
+	PPD_VIEW_TIMINGS: 'Saatleri görüntüle',
+	PPD_OPEN_TODAY: 'Bugün açık',
+	PPD_OPENS_TOMORROW: 'Yarın açılıyor',
+	PPD_OPENS_ON: 'Açılış {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Kesin bir tarih belirleme kaygısı olmadan, {0} tarihine kadar istediğiniz zaman ziyaret edin',
+	GET_CASHBACK: '{0} para iadesi alın',
+	GET_CASHBACK_LONG:
+		'Bu deneyim için rezervasyon yaparken {0} para iadesi alın',
+	GET_CASHBACK_HEADER:
+		'#{domainCapitalised} Kredileri kapsamında {0} para iadesi alın',
+	GET_CASHBACK_INFO:
+		'Bir sonraki rezervasyonunuzda daha fazla tasarruf etmek için bunları kullanın',
+	PP_HEADING_HIGHLIGHTS: 'Öne Çıkanlar',
+	PP_HEADING_INCLUSIONS: 'Hizmet Kapsamındakiler',
+	PP_HEADING_EXCLUSIONS: 'Kapsam Dışındakiler',
+	PP_HEADING_ADD_INFO: 'Ek Bilgi',
+	PP_HEADING_MY_TICKETS: 'Biletlerim',
+	PP_HEADING_WHERE: 'Nerede?',
+	PP_LABEL_VIEW_GMAP: "Google Haritalar'da görüntüle",
+	PP_TRENDING: 'Gündemdekiler',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Bu sayfanın bazı bölümleri otomatik olarak çevrilmiştir.',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'Bu sayfadaki içerik orijinal dilindedir.',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Orijinal içeriği İngilizce olarak görüntüle',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'{0} diline çevrilmiş içeriği görüntüle',
+	PP_SCROLL_TO_TOP: 'En üste kaydır',
+	PPRM_READ_MORE: '+ Devamını oku',
+	PPRS_RATINGS_AND_REVIEWS: 'Değerlendirmeler ve Yorumlar',
+	PPPR_SHOW_MORE_CTA: 'Daha fazla yorum görüntüle',
+	PPRS_AGGREGATED_COUNTRIES:
+		'<strong>{0}</strong> ve <strong>dahil olmak üzere {1} ülkeden</strong> gelen konuklar bu deneyimi çok sevdi',
+	RATING_LEVEL: {
+		'1': 'Korkunç',
+		'2': 'Kötü',
+		'3': 'Ortalama',
+		'4': 'Çok iyi',
+		'5': 'Mükemmel',
+	},
+	REVIEW_COUNT: '{0} yorum',
+	SORT_BY: 'Sırala',
+	MOST_RELEVANT: 'En alakalı',
+	RATING_HIGH_TO_LOW: 'Değerlendirme: yüksekten düşüğe',
+	RATING_LOW_TO_HIGH: 'Değerlendirme: düşükten yükseğe',
+	APPLY: 'Uygula',
+	RESET: 'Sıfırla',
+	SEE_MORE: 'Daha fazla görüntüle',
+	SEE_LESS: 'Daha az görüntüle',
+	VIEW_ALL_IMAGES: 'Tüm fotoğrafları görüntüle',
+	PBTI_TITLE_1: '%100 GÜVENLİ ÖDEME',
+	PBTI_TITLE_2: 'TRUSTPAY',
+	PBTI_TITLE_3: 'BİR SORUNUZ MU VAR?',
+	PBTI_TITLE_4: 'HAREKET HALİNDEYKEN REZERVASYON YAPIN',
+	PBTI_DESC_1: 'Tüm yaygın kredi ve banka kartları geçerlidir',
+	PBTI_DESC_2: '%100 Ödeme Koruması ve En İyi Fiyat Garantisi',
+	PBTI_DESC_3:
+		'Yerel uzmanlarımızla 7/24 canlı sohbet edin veya SSS bölümünü inceleyin',
+	PBTI_DESC_4:
+		'Uygulamayı indirin ve uygulamaya özel tekliflerden kolayca yararlanın',
+	YES: 'Evet',
+	NO: 'Hayır',
+	PPMI_MISSING_ANY_INFO: 'Bilgiler eksik mi?',
+	PPMO_LET_US_KNOW: 'Lütfen neyin eksik olduğunu bize bildirin',
+	PPMI_CHAT: 'Canlı destek',
+	PPMI_THANKS: 'Geri bildiriminiz için teşekkür ederiz.',
+	VP_TITLE_DATE: 'Etkinlik tarihi',
+	VP_TITLE_SELECT_DATE: 'Bir tarih seçin',
+	VP_TITLE_TIME: 'Başlangıç saatiniz',
+	VP_TITLE_SHOWTIME: 'Gösteri Saati Seçin',
+	VP_TITLE_SELECT_TIME_SLOT: 'Bir zaman aralığı seçin',
+	VP_TITLE_SELECT_PREFERENCE: 'Hangisini tercih edersiniz?',
+	VP_DATE_CHANGED: 'Seçilen tarih şu şekilde değiştirilmiştir',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' saat',
+		HOURS: ' saat',
+		MINUTE: ' dk.',
+		MINUTES: ' dk.',
+	},
+	SOLD_OUT: 'Tükendi',
+	REMOVE: 'Kaldır',
+	VPDB_TODAY: 'Bugün',
+	VPDB_TOM: 'Yarın',
+	VPSM_YOUR_SEATS: 'Koltuk seçin',
+	VPSM_SEATS_SELECTED: {
+		SINGLE: '{0} Koltuk Seçildi',
+		PLURAL: '{0} Koltuk Seçildi',
+	},
+	VPSM_SEAT_REMOVED: 'Koltuk Çıkarıldı',
+	VPSM_ISI:
+		'Akıllı sistemimiz, seçtiğiniz bölümde mevcut olan en iyi koltukları otomatik olarak seçecektir.',
+	HORIZONTAL_DATE_LIST: {
+		MORE_DATES: 'Daha fazla tarih görüntüle',
+		FOOTNOTE: 'Tüm fiyatlar {0} cinsindendir',
+		WHICH_DAY: 'Hangi gün?',
+	},
+	VPTLI_ENTER_INFO: 'Çalışma saatleri içinde istediğiniz zaman giriş yapın',
+	VPPI_DISCOUNT: '%{0} İNDİRİM',
+	VPVI_TICKETS_LEFT: 'Sadece {0} bilet kaldı',
+	VPVI_TICKET_LEFT: 'Sadece 1 bilet kaldı',
+	VPVI_SELLING_FAST: 'Acele edin, hızla tükeniyor!',
+	VPVI_NEXT_AVAIL: 'en yakın rezervasyon seçeneği',
+	VPVI_FLEX_ENTRY: 'Esnek giriş',
+	VPVD_FIXED: 'Süre: {0}',
+	VPVD_FIX_FLEXI: 'Süre: Esnek saatler',
+	VPVD_FLEXI_FLEXI: 'Süre: Dilediğiniz kadar',
+	STARTS_AT: 'Başlangıç saati: {0}',
+	OPENS_AT: 'Açılış saati: {0}',
+	VPVS_CLOSES_AT: 'Kapanış saati: {0}',
+	VPVS_OPERATING_HOURS: 'Çalışma saatleri\n{0} - {1}',
+	SAVE_PERCENT: '%{0} Tasarruf Edin',
+	NEXT: 'Sonraki',
+	PREVIOUS: 'Önceki',
+	ITINERARY: {
+		TAB: 'Seyahat Programı',
+		HEADING: 'Deneyim programı',
+		VIEW_ITINERARY: 'Programı Görüntüle',
+		VIEW_DETAILS: 'Detayları görüntüle',
+		PASSES_BY_SECTION_HEADING: 'Geçiş Rotaları',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'Öne Çıkanlar',
+			NEARBY_THINGS_TO_DO: 'Yakınlarda yapılacak aktiviteler',
+			THINGS_TO_DO: 'Yapılacak aktiviteler',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'BAŞLANGIÇ NOKTASI',
+				END: 'VARIŞ NOKTASI',
+				STARTING_POINT: 'BAŞLANGIÇ NOKTASI',
+				STOP: 'DURUŞ NOKTASI',
+				ENDING_POINT: 'VARIŞ NOKTASI',
+				PASSING_BY: 'GEÇİŞ ROTALARI',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} başlangıç noktası mevcut',
+				END: '{0} varış noktası mevcut',
+			},
+		},
+		GET_DIRECTION: 'Yol tarifi al',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} saat {1} dakika',
+				WITHOUT_HOURS: '{0} dakika',
+				WITHOUT_MINS: '{0} saat',
+			},
+			ATTRACTIONS_COUNT: '{0} cazibe merkezi',
+			ACTIVITIES_COUNT: '{0} aktivite',
+			TOTAL_DURATION: 'TOPLAM SÜRE',
+			FREQUENCY: 'SIKLIK',
+			FIRST_DEPARTURE: 'İLK KALKIŞ',
+			LAST_DEPARTURE: 'SON KALKIŞ',
+			FIRST_DEPARTURE_TIME: 'İLK KALKIŞ SAATİ',
+			LAST_DEPARTURE_TIME: 'SON KALKIŞ SAATİ',
+			MODE_OF_TRANSPORT: 'TRANSFER YÖNTEMİ',
+			FOOD_AND_DRINKS: 'YİYECEK VE İÇECEKLER',
+		},
+		WALK_DURATION: '{0} yürüyüş',
+		MORE: '{0} daha fazla',
+		TIMELINE_VIEW: 'Zaman çizelgesi',
+		MAP_VIEW: 'Harita',
+		MAP_OVERLAY:
+			'Haritada gezinmek için CTRL/⌘ + kaydırma tuşlarını kullanın',
+		VIEW_EXPERIENCE_MAPPED_OUT:
+			'Deneyiminizi harita üzerinde görüntüleyin.',
+		OPEN_MAP_VIEW: 'Haritayı aç',
+		START_POINT_SAME_AS_END_POINT:
+			'Bitiş noktanız başlangıç noktanızla aynıdır',
+		ROUTES: 'Rotalar',
+		SIGHTS_COVERED: 'Gezilecek yerler',
+		BOARDING_POINT: 'Kalkış noktası',
+		BOARDING_POINTS: 'Kalkış noktaları',
+		LANDMARKS: 'Simgesel Yapılar',
+		VIEW_IN_MAPS: 'Haritada görüntüle',
+	},
+	COOKIE_CONSENT: {
+		BASIC_DESCRIPTION:
+			'Çerezleri ve benzer teknolojileri, sitemizdeki deneyiminizi iyileştirmek ve reklamlar da dahil olmak üzere birçok amaçla kullanıyoruz.',
+		MANAGE_PREFERENCES: 'Yönet',
+		COOKIES: 'Çerezler:',
+		ACCEPT: 'Tamam',
+		PREFERNCES_SAVED: 'Tercihleriniz kaydedildi',
+		ALLOW_ALL: 'Tümüne izin ver',
+		DENY_ALL: 'Tümünü reddet',
+		HEADING: 'Gizliliğinize her zaman değer veriyoruz',
+		DESCRIPTION:
+			'*   Çerezler, Web Sitesi/Platform tarafından bilgisayarınıza, mobil cihazınıza veya başka bir cihaza depolanan ve birçok kullanımının yanı sıra tarama geçmişinizin ayrıntılarını içeren küçük dosyalardır.\n*   Platformumuzu kullanım biçiminizi izlemek ve size daha kişiselleştirilmiş hizmetler sunmamıza yardımcı olan belirli bilgileri saklamak için farklı çerez türleri kullanmaktayız. Platformumuzda bulunan herhangi bir hizmeti kullanmanız nedeniyle Cihazınıza belirli çerezler yerleştirilebilir.\n*   Genel olarak, bu başlık altında iki farklı teknoloji kullanıyoruz:\n    *   **Çerezler veya Tarayıcı Çerezleri.** Platformumuza eriştiğinizde Cihazınıza otomatik olarak yerleştirilen küçük bir dosyadır. Tarayıcınıza tüm Çerezleri reddetme talimatı verebilirsiniz. Çerezlerimizi kabul etmemeniz durumunda, Platformumuzun bazı bölümlerini kullanamayabilirsiniz.\n    *   **Web İşaretçileri.** Platformumuzun ve e-postalarımızın çeşitli bölümlerine eklenen ve Kullanıcıların faaliyetlerini izlememize ve anlamamıza olanak tanıyan net gifler, piksel etiketleri ve tek pikselli gifler olarak da adlandırılır.\n*   Cihazınızda depolanan bu Çerezler "Kalıcı" veya "Oturum" Çerezleri olabilir. Kalıcı Çerezler, çevrimdışı olduğunuzda bile Cihazınızda kalan çerezlerdir, oysa Oturum Çerezleri, web tarayıcınızı kapattığınız anda otomatik olarak silinir.\n*   Aşağıda belirtilen amaçlar doğrultusunda hem Oturum Çerezlerini hem de Kalıcı Çerezleri kullanmaktayız:\n    *   Gerekli / Temel Çerezler\n        *   _Tür:_ Oturum Çerezleri\n        *   _Amaç:_ Bu Çerezler, Platformun farklı bölümlerine erişebilmeniz için gereklidir ve bunlara izin verilmezse Platformda bulunan hizmetlere erişemeyebilirsiniz. Bu çerezler ayrıca Kullanıcıların kimliğini doğrulamamıza ve Platform üzerinde her türlü hileli faaliyeti önlememize yardımcı olmaktadır.\n    *   Çerez Politikası / Bildirim Kabul Çerezleri\n        *   _Tür:_ Kalıcı Çerezler\n        *   _Amaç:_ Bu Çerezler, Kullanıcıların Çerez kullanımını kabul edip etmediğini belirler.\n    *   İşlevsellik Çerezleri\n        *   _Tür:_ Kalıcı Çerezler\n        *   _Amaç:_ Bu Çerezler, Platformu kullanırken yaptığınız giriş bilgilerinizi veya dil tercihinizi hatırlamak gibi seçimleri hatırlamamızı sağlar. Bu Çerezlerin daha büyük amacı, Platformu her kullandığınızda Size daha kişiselleştirilmiş bir deneyim sunmaktır.\n\nYukarıda büyük harf ile yazılmış tüm terimler Gizlilik Politikasında tanımlanmıştır. Ayrıntılı bilgi için lütfen [Gizlilik Politikası](/privacy-policy/) bölümünü inceleyin',
+	},
+	CP_PERSON_TYPES: {
+		ADULT: {
+			singular: 'Yetişkin',
+			plural: 'Yetişkin',
+		},
+		CHILD: {
+			singular: 'Çocuk',
+			plural: 'Çocuk',
+		},
+		YOUTH: {
+			singular: 'Genç',
+			plural: 'Genç',
+		},
+		INFANT: {
+			singular: 'Bebek',
+			plural: 'Bebek',
+		},
+		SENIOR: {
+			singular: 'Yaşlı',
+			plural: 'Yaşlı',
+		},
+		STUDENT: {
+			singular: 'Öğrenci',
+			plural: 'Öğrenci',
+		},
+		MILITARY: {
+			singular: 'Asker',
+			plural: 'Asker',
+		},
+		MALE: {
+			singular: 'Erkek',
+			plural: 'Erkek',
+		},
+		FEMALE: {
+			singular: 'Kadın',
+			plural: 'Kadın',
+		},
+		COUPLE: {
+			singular: 'Çift',
+			plural: 'Çift',
+		},
+		GENERAL: {
+			singular: 'Ziyaretçi',
+			plural: 'Konuklar',
+		},
+		EUR_STUDENT: {
+			singular: 'AB-Öğrenci',
+			plural: 'AB-Öğrenci',
+		},
+		NON_EUR_STUDENT: {
+			singular: 'AB Üyesi Olmayan Öğrenci',
+			plural: 'AB Üyesi Olmayan Öğrenci',
+		},
+		EUR_CHILD: {
+			singular: 'AB-Çocuk',
+			plural: 'AB-Çocuk',
+		},
+		EUR_ADULT: {
+			singular: 'AB-Yetişkin',
+			plural: 'AB-Yetişkin',
+		},
+		NON_EUR_CHILD: {
+			singular: 'AB Üyesi Olmayan Çocuk',
+			plural: 'AB Üyesi Olmayan Çocuk',
+		},
+		NON_EUR_ADULT: {
+			singular: 'AB Üyesi Olmayan Yetişkin',
+			plural: 'AB Üyesi Olmayan Yetişkin',
+		},
+		FAMILY: {
+			singular: 'Aile',
+			plural: 'Aileler',
+		},
+		RESIDENT_IN_CATALONIA: {
+			singular: "Katalonya'da İkamet Eden",
+			plural: "Katalonya'da İkamet Eden",
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Yetişkin İadeli',
+			plural: 'Yetişkin İadeli',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Çocuk İadeli',
+			plural: 'Çocuk İadeli',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'Genel İadeli',
+			plural: 'Kişi İadeli',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Yaşlı İadeli',
+			plural: 'Yaşlı İadeli',
+		},
+		RESIDENT: {
+			singular: 'Bölge Sakini',
+			plural: 'Bölge Sakini',
+		},
+		TOURIST: {
+			singular: 'Turist',
+			plural: 'Turist',
+		},
+		DISCOUNTED_TICKETS: {
+			singular: 'İndirimli Bilet',
+			plural: 'İndirimli Biletler',
+		},
+		GROUP: {
+			singular: 'Grup',
+			plural: 'Grup',
+		},
+		PRIVATE_GROUP: {
+			singular: 'Özel Grup',
+			plural: 'Özel Grup',
+		},
+		SMALL_GROUP: {
+			singular: 'Küçük Grup',
+			plural: 'Küçük Grup',
+		},
+		UNEMPLOYED: {
+			singular: 'İşsiz',
+			plural: 'İşsiz',
+		},
+		REDUCED_PRICE: {
+			singular: 'İndirimli Fiyat',
+			plural: 'İndirimli Fiyat',
+		},
+		DISABLED_PERSON: {
+			singular: 'Engelli birey',
+			plural: 'Engelli birey',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Aile (2 yetişkin + 1 çocuk)',
+			plural: 'Aile (2 yetişkin + 1 çocuk)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Aile (2 yetişkin + 2 çocuk)',
+			plural: 'Aile (2 yetişkin + 2 çocuk)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Aile (2 yetişkin + 3 çocuk)',
+			plural: 'Aile (2 yetişkin + 3 çocuk)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Aile (2 yetişkin + 4 çocuk)',
+			plural: 'Aile (2 yetişkin + 4 çocuk)',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'İsviçre Seyehat Kartı (Swiss Travel Pass)',
+			plural: 'İsviçre Seyehat Kartı (Swiss Travel Pass)',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Yarı Fiyatlı İsviçre Ulaşım Kartı veya SBB G.A.',
+			plural: 'Yarı Fiyatlı İsviçre Ulaşım Kartı veya SBB G.A.',
+		},
+		PRIMARY_STUDENT: {
+			singular: 'İlköğretim Öğrencisi',
+			plural: 'İlköğretim Öğrenci',
+		},
+		SECONDARY_STUDENT: {
+			singular: 'Ortaöğretim Öğrencisi',
+			plural: 'Ortaöğretim Öğrenci',
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: 'Eurail Pass Sahibi',
+			plural: 'Eurail Pass Sahibi',
+		},
+		MALAYSIAN_ADULT: {
+			singular: 'Malezyalı Yetişkin',
+			plural: 'Malezyalı Yetişkin',
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: 'Malezyalı Olmayan Yetişkin',
+			plural: 'Malezyalı Olmayan Yetişkin',
+		},
+		MALAYSIAN_CHILD: {
+			singular: 'Malezyalı Çocuk',
+			plural: 'Malezyalı Çocuk',
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: 'Malezyalı Olmayan Çocuk',
+			plural: 'Malezyalı Olmayan Çocuk',
+		},
+	},
+	CP_ABOVE_X_YEAR: '{0} yaş ve üzeri',
+	CP_X_TO_Y_YEAR: '{0} ila {1} yaşında',
+	CP_UNDER_X_YEAR: '{0} yaşına kadar',
+	CP_BREAKUP_SECTION_TYPES: {
+		CASHBACK: {
+			GUEST: '{0} para iadesi kazanmak için kaydolun!',
+			LOGGED_IN: '{0} para iadesi alacaksınız!',
+		},
+		CASHBACK_UNDERLINED: {
+			LOGGED_IN: '<u>{0} para iadesi</u> alacaksınız!',
+		},
+		CASHBACK_BLOCK_SUBHEADING:
+			"Dünya çapında 80'den fazla şehirde deneyim rezervasyonu yapmak için para iadenizi kullanın!",
+		DISCOUNT: 'İndirim',
+		FEES_FOR: '{0} için ücretler',
+	},
+	CP_SELECT_NUMBER_OF_TIX: 'Bilet sayısını seçin',
+	MIN_PAX_MESSAGE: 'Lütfen en az {0} bilet seçin',
+	CP_ANY_AGE: 'Tüm yaşlar',
+	CP_PAX_RATIO_VALIDATION_TEXT: 'Burada en az {0} ziyaretçi olması gerekir.',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Devam etmek için lütfen en az bir bilet seçin',
+		PLURAL: 'Devam etmek için lütfen en az {0} bilet seçin',
+	},
+	CP_YOU_PAY: '{0} ödeyeceksiniz',
+	CP_RECEIVE_CASHBACK: '{0} para iadesi alacaksınız',
+	CP_BILLABLE: {
+		CURRENCY: 'Kartınızdan {0} cinsinden tahsil edilecektir',
+		DESCRIPTION:
+			'{0} cinsinden ödeme yapıyorsunuz ve toplam tutar {1}. Ödeyeceğiniz toplam tutar, bankanızın döviz kurlarına bağlı olarak biraz farklılık gösterebilir.',
+	},
+	CP_TOTAL_PAYABLE: 'Ödenecek toplam tutar',
+	CPTI_SUPPORT: '7/24 Destek',
+	CPCD_PROMO_CODE_APPLIED: 'Promosyon Kodu Uygulandı',
+	CPPT_ENTRIES: [
+		{
+			title: 'Apple',
+			description:
+				'"2016\'nın En İyi Seyahat Uygulamalarından Biri Olarak Öne Çıktı"',
+		},
+		{
+			title: 'CNN Money',
+			description: '"Son dakika aktiviteleri için en iyi uygulama."',
+		},
+		{
+			title: 'TechCrunch',
+			description:
+				'"Cebinize Bir Konsiyerj Yerleştiren Seyahat Uygulaması."',
+		},
+	],
+	CPPC_HAVE_COUPON: 'Promosyon kodunuz mu var?',
+	CPPC_ENTER_PROMO: 'Promosyon kodunu girin',
+	CPPC_COPY_CODE: 'KODU KOPYALA',
+	COPY: 'Kopyala',
+	COPIED: 'Kopyalandı',
+	CPPC_USE_CODE: {
+		withoutTitle: 'Ödeme sırasında <strong>{0}</strong> kodunu kullanın',
+	},
+	CPPC_USE_CODE_CHECKOUT: {
+		WITHOUT_TITLE: 'Ödeme sırasında <strong>{0}</strong> kodunu kullanın',
+	},
+	CPPC_USE_CODE_DISCOUNT: {
+		WITHOUT_TITLE: 'İndirim için <strong>{0}</strong> kodunu kullanın',
+	},
+	CPPC_APPLY: 'UYGULA',
+	CPPC_APPLIED: 'Uygulandı',
+	CPPC_HURRY_LIMITED_TIME: 'Acele edin, sadece sınırlı süreli teklif.',
+	CPPC_DISCOUNT_CASHBACK_APPLIED:
+		'{0} uygulandı. {1} tasarruf ettiniz ve {2} ek para iadesi alacaksınız',
+	CPPC_DISCOUNT_APPLIED: '{0} uygulandı. Harika, {1} tasarruf ettiniz! 🥳',
+	CPPC_CASHBACK_APPLIED: '{0} uygulandı. {1} ek para iadesi alacaksınız',
+	CPUD_ENTER_DETAILS: 'Konuk bilgileri',
+	LEAD_GUEST_DETAILS: 'Ana konuk bilgileri',
+	CPUD_YOUR_TICKETS_SENT_HERE: 'Sipariş detaylarınız buraya gönderilecektir',
+	CPUD_MENTION_COUNTRY: 'Lütfen ülke kodunu belirtin',
+	CPUD_ERROR_NAME: 'Lütfen geçerli tam adınızı girin',
+	CPUD_ERROR_EMAIL: 'Geçerli bir e-posta kimliği ekleyin',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'E-posta geçersiz karakter içeriyor',
+	CPUD_DROPDOWN_HELP: 'Arayın veya tercihinizi seçin',
+	CPUD_NAME_HELPER_TEXT: 'Kimlikteki ile aynı olmak zorundadır',
+	USER_FIELDS_UNQIUE_NAME: 'Aynı konuk adı birden fazla kez kullanılamaz.',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Lütfen adınızı ve soyadınızı girin',
+	CPUD_ERROR_WEIGHT: 'Lütfen geçerli bir kilo bilgisi girin',
+	CPUD_ERROR_MAX_PAX: 'Bu tura maksimum {0} kişi katılabilir',
+	CARD_HOLDER_NAME_ERROR: 'Kart üzerinde yazan ismi ekleyin',
+	CPUD_ENTER_VALID_CARD: 'Geçerli bir kart numarası girin',
+	CPUD_MIN_CVV_ERROR: 'En az 3 karakter gereklidir',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'En az 4 karakter gereklidir',
+	CPUD_EXPIRED_CARD_ERROR: 'Geçersiz son kullanma tarihi',
+	CPUD_ERROR_VALUE: 'Lütfen tüm alanların doğru doldurulduğundan emin olun',
+	ERROR_IS_REQUIRED: 'Bu alan zorunludur',
+	SIGN_IN_TO_APPLY: {
+		message: 'Bu kuponu uygulamak için gerekli olan adım: {0}.',
+		sign_in: 'oturum aç',
+	},
+	CPUD_CARD_ERROR_NAME: 'Lütfen geçerli bir kart sahibi adı girin',
+	CPUD_CARD_ERROR_NUMBER: 'Lütfen geçerli bir kart numarası girin',
+	CPUD_CARD_ERROR_MONTH: 'Geçersiz ay',
+	CPUD_CARD_ERROR_YEAR: 'Geçersiz yıl',
+	CPUD_CARD_ERROR_CVV: 'Geçersiz CVV',
+	PHONE_INPUT_FIELD: {
+		displayname: 'Telefon numarası',
+		COUNTRY_CODE_PLACEHOLDER: 'Ülke adını veya ülke kodunu yazın',
+		SEARCH_COUNTRY_CODE: 'Ülke kodunu ara',
+	},
+	CPPM_CONTEXT_ERROR_BOARD: {
+		title: 'Hay aksi, bu rezervasyon/fiyat artık temin edilemiyor',
+		description:
+			'Görünüşe göre bu deneyime çok talep var. Tekrar rezervasyon yapmayı deneyebilir misiniz?',
+		ctxtext: 'TEKRAR REZERVASYON YAP',
+	},
+	PMPCMN_RATING: '{1} müşteri tarafından {0} yıldız değerlendirmesi',
+	GUESTS: 'Konuklar',
+	PMPCMN_NO_TICKETS_ERROR: 'Devam etmek için lütfen en az bir bilet seçin.',
+	PMPCMN_NO_TICKETS_MESSAGE: 'Bilet seçilmedi',
+	PMPCMN_CONFIRM_EMAIL: 'E-posta adresini onaylayın',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Hay aksi! E-posta adresleri eşleşmiyor',
+	PMPCMN_PHONE_NO_ERROR: 'Lütfen geçerli bir cep telefonu numarası girin',
+	PMPCMN_NUMBER_ERROR: 'Geçerli bir rakam ekleyin',
+	PMPCMN_FULL_NAME: 'Ad Soyad',
+	PMPCMN_CARD_SECURE_TEXT:
+		'Kart bilgileriniz 2048-bit SSL şifreleme kullanılarak güvence altına alınmaktadır.',
+	CPUD_EMAIL_HELPER_TEXT: 'Biletlerinizi buraya göndereceğiz',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT:
+		'Amacımız bilgileri doğru aldığımızdan emin olmak',
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'Güncellemeler için buradan ulaşabiliriz',
+		WHATSAPP:
+			'Rezervasyon güncellemeleri için buradan SMS/WhatsApp ile ulaşabiliriz',
+	},
+	CPUD_ERROR: 'Hata : ',
+	CPUD_ERROR_PHONE: 'Lütfen geçerli bir cep telefonu numarası girin',
+	CP_CONFIRM_NAVIGATION:
+		'Rezervasyonunuz devam etmektedir ve bu sayfadan çıkarsanız etkilenecektir.',
+	TERMS_AND_CONDITION: 'Devam ederek {0}, {1} ve {2} kabul etmiş olursunuz.',
+	PMPCMN_TERMS_2: 'genel şartlarımızı',
+	PMPCMN_TERMS_4: 'gizlilik politikamızı kabul edersiniz',
+	PMP_CARD_NUMBER: {
+		title: 'Kart numarası',
+	},
+	PMP_CARD_EXPIRY: {
+		title: 'Son kullanma tarihi',
+		hint: 'AA/YY',
+	},
+	PMP_CARD_CVV: {
+		title: 'CVV',
+	},
+	PMP_HOLDER_NAME: {
+		title: 'Kart üzerindeki ad',
+	},
+	CONFIRMATION_PAGE_TITLE: '#{domainCapitalised}: Onay Sayfası',
+	CNF_ADD_TO_CALENDER: 'Takvime Ekle',
+	CNF_CONTINUE: {
+		TITLE: {
+			GOOGLE: 'Google ile devam edin',
+			APPLE: 'Apple ile devam edin',
+			EMAIL: 'E-posta ile devam edin',
+		},
+		DESCRIPTION: 'Sipariş durumuna ve daha birçok ek para iadesine erişin',
+	},
+	UPCOMING_MONTHS_STRIP: 'Tarihler {0} içinde mevcut değil',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Tarihler {0} içinde mevcut değil',
+	LIMITED_DATES_AVAILABLE: 'Sınırlı tarihler mevcut',
+	CNFSM_YOU_GOT_CASHBACK: 'Harika! {0} para iadesi aldınız.',
+	JUST_MISSED_CASHBACK: 'Az önce {0} değerinde bir para iadesini kaçırdınız!',
+	CLAIM_CASHBACK: 'Para İadesi Alın',
+	CASHBACK_SIGN_IN: 'Sadece bir tıkla oturum açarak geri alın.',
+	CNF_CASHBACK_CONGRATS: 'Tebrikler {0}!',
+	CNF_CASHBACK_ELIGIBLE: '{0} para iadesi almaya hak kazandınız',
+	GMHS_WHY_HEADOUT: 'Neden #{domainCapitalised}?',
+	GWHS_TITLE_DESKTOP:
+		'{0} milyondan fazla ziyaretçiye hizmet verdik ve sizin için de buradayız',
+	GWHS_ITEMS_DESKTOP: [
+		{
+			title: '{0} milyondan fazla',
+			description: "10.000'den fazla deneyime katılmış mutlu müşteriler",
+		},
+		{
+			title: '',
+			description:
+				"%90 oranında yüksek puan elde ettiğimiz 28.000'den fazla doğrulanmış yorum",
+		},
+		{
+			title: 'Medyada biz',
+			description: 'En iyi markalarca tercih ve tavsiye ediliyoruz',
+		},
+		{
+			title: '7/24 destek merkezi',
+			description:
+				'Bir sorunuz mu var? Yerel uzmanlarla her yerde, her zaman canlı destek üzerinden iletişime geçin',
+		},
+	],
+	GWHS_ITEMS_MOBILE: [
+		{
+			title: '{0} milyondan fazla',
+			description: "10.000'den fazla deneyime katılmış mutlu müşteriler",
+		},
+		{
+			title: '',
+			description:
+				"%90 oranında yüksek puan elde ettiğimiz 28.000'den fazla doğrulanmış yorum",
+		},
+		{
+			title: 'Medyada biz',
+			description: 'En iyi markalarca tercih ve tavsiye ediliyoruz',
+		},
+	],
+	DPCP_PRODUCT_NOT_FOUND: {
+		withFilter: 'Bu filtrelere sahip ürün bulunmamaktadır.',
+		withoutFilter: 'Ürün bulunamadı.',
+	},
+	DPCP_SIDE_BAR_ALL_EXP: 'Tüm Deneyimler',
+	DPCP_SIDE_BAR_BEST_SELLING: 'En Çok Satan Deneyimler',
+	DPCP_SIDE_BAR_TRENDING_NOW: 'Gündemdekiler',
+	PROFILE_PAGE: {
+		MARKUP_SECTION: {
+			TITLE: 'Markup Türü',
+			UPDATE_DESC: 'Markup Değerini/Türünü Güncelle',
+			PERCENTAGE: 'Markup Yüzdesi',
+			AMOUNT: 'Markup Tutarı',
+			TYPES: {
+				ABSOLUT: 'Mutlak',
+				PERCENTAGE: 'Yüzde',
+			},
+		},
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: '#{domainCapitalised} Kredileri',
+				MESSAGE:
+					'Kredi kazanmaya başlamak için sonraki deneyiminizin rezervasyonunu yapın.',
+			},
+			INFO: {
+				TITLE: '#{domainCapitalised} Kredileri nasıl çalışır?',
+				DESC: '#{domainCapitalised} ile dünyanın dört bir yanındaki herhangi bir deneyimi satın almak için bu kredileri kullanabilir ve tasarruf edebilirsiniz. Ödeme sırasında otomatik olarak uygulanacaktır. Öyleyse ne bekliyorsunuz?',
+				MESSAGE:
+					'Kredileriniz, veriliş tarihinden itibaren 1 yıl süreyle geçerlidir.',
+			},
+			EXPLORE: 'En Gözde Şehirleri Keşfedin',
+			BROWSE: '#{domainCapitalised} Seçimlerini İnceleyin',
+		},
+		CITY: 'Şehir',
+	},
+	DBPOC_OPEN_UNTIL: 'Açık kalma süresi: {0}',
+	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Aşağıdaki seçeneklerden birini seçin',
+	CPCB_CONFIRM_N_PAY: 'Onaylayın ve ödeme yapın',
+	CPCOR_LIMITED_AVAILABILITY: {
+		header: 'Bu tarih için biletler tükenmek üzere',
+		content: {
+			line1: 'Bu etkinliğe olan yüksek talep nedeniyle lütfen aşağıdaki seçenekleri kullanarak iletişim merkezimizle irtibata geçiniz ',
+			line2: 'Yardımsever ekibimiz hangi biletlerin hala satışta olduğunu teyit edecek ve sizin için rezervasyon oluşturacaktır',
+			line3: 'Aramalarda bekleme süresi yoktur',
+		},
+	},
+	CPCF_EMAIL: {
+		displayname: 'E-posta adresi',
+	},
+	RP_SHOW_ALL_REVIEWS: 'Tüm yorumları görüntüle',
+	HD_BEST_SELLERS: 'En Çok Satanlar',
+	FT_PRIVACY_POLICY: 'Gizlilik politikası',
+	FT_TERMS_USE: 'Kullanım Koşulları',
+	FT_MADE_WITH_LOVE_IN_HEADOUT:
+		'Sevgiyle ❤️ dünyanın dört bir yanında hazırlandı 🌎',
+	FT_HELP_CENTER: 'Destek merkezi',
+	FT_CHAT: 'Canlı destek alın',
+	FT_CALL: 'Bizi arayın +13478970100',
+	FT_SUPPORT_MAIL: 'support@#{domainLowercase}.com',
+	FT_OUR_STORY: 'Hikayemiz',
+	FT_CAREERS: 'Kariyer',
+	FT_NEWSROOM: 'Haber Merkezi',
+	FT_COMPANY_BLOG: 'Şirket blogu',
+	FT_TRAVEL_BLOG: 'Seyahat blogu',
+	FT_EXP_PROVIDERS: 'Deneyim tedarikçileri',
+	FT_AFFILIATES_PORTAL: 'Bağlı Kuruluşlar',
+	CREATORS_AND_INFLUENCERS: 'İçerik üreticileri ve influencerlar',
+	CMN_GO_HOME: 'Ana Sayfaya Git',
+	CMN_HEADOUT: '#{domainCapitalised}',
+	CMN_ABOUT_US: 'Hakkımızda',
+	CMN_SIGN_IN: 'Oturum aç',
+	CMN_DOWNLOAD_APP: 'Uygulamayı indirin',
+	CMN_BACK: 'GERİ',
+	CMN_AWESOME: 'Harika!',
+	CMN_NOTIFY_YOU: 'Sizi bilgilendireceğiz.',
+	CMN_SEE_ALL: 'Tümünü gör',
+	CMN_EDIT: 'DÜZENLE',
+	CMN_PROMO_CODE: 'Promosyon kodu',
+	CMN_HEADOUT_DISCOUNT: '#{domainCapitalised} indirimi',
+	CMN_HEADOUT_WALLET: '#{domainCapitalised} cüzdan',
+	CMN_LIVE_CHAT:
+		'Bir sorunuz mu var? Uzmanlarımızla 7/24 canlı destek üzerinden iletişime geçin',
+	CMN_NEW: 'Yeni',
+	CMN_UNAVAILABLE: 'Bulunamadı',
+	FROM: 'from',
+	CMN_SAVE_UPTO_PERCENT: '%{0} oranına varan tasarruf imkanı',
+	CMN_NOTE: 'NOT:',
+	CMN_NEXT: 'SONRAKİ',
+	CMN_SELECT: 'SEÇ',
+	CMN_SOLD_OUT: 'TÜKENDİ',
+	CMN_DETAILS: {
+		view: 'Detayları görüntüle',
+	},
+	CMN_PARTNERS: 'Ortaklar',
+	CMN_DOWNLOAD_HEADOUT: '#{domainCapitalised} uygulamasını indirin',
+	CMN_CONTACT: {
+		help: 'Yardım',
+		chat: 'Canlı destek',
+		liveChat: 'Canlı Destek',
+		call: 'Arayın {0}',
+		email: 'E-posta',
+		emailUs: 'Bize e-posta gönderin',
+		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
+	},
+	HELP: 'Yardım',
+	PRODUCT_META_DESCRIPTION:
+		'{0} {1} biletlerinizi hemen alın! {0} için en iyi fiyatlar ve fırsatlar. Daha fazla bilgiye, etkinlik saatlerine, yorumlara ve fotoğraflara buradan ulaşabilirsiniz.',
+	COLLECTIONS_SITEMAP_META_TITLE_BASE:
+		'#{domainCapitalised} ile Yapılacak En Popüler Aktiviteler',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'#{domainCapitalised} ile Yapılacak En Popüler Aktiviteler | {0} | p{1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		"#{domainCapitalised}'ta dünya çapında yapılacak en iyi aktiviteleri keşfedin ve rezervasyon yapın. Efsanevi turistik mekanlardan sıra dışı deneyimlere, yapılacaklar listenizdeki aktivitelerden şehirdeki en yeni gösterilere kadar aradığınız her şeyi bulabilirsiniz.",
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Dünya Çapında En Gözde Şehirler - #{domainCapitalised}',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'{0} Noktasındaki En Gözde Şehirler - #{domainCapitalised} - p{1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Ziyaret edilecek harika şehirler listemize göz atın - simgeleşmiş yapılar ve unutulmaz deneyimler içeren bu rotalar bir sonraki maceranız için mükemmel seçimlerdir.',
+	TICKETS: 'Biletler',
+	SEAT_SELECTION: 'Koltuk seçin',
+	TOURS: 'Turlar',
+	CATEGORIES: 'Kategoriler',
+	DEALS: 'Fırsatlar',
+	REVIEWS: {
+		plural: 'Yorumlar',
+	},
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Maalesef, bir sorunla karşı karşıyayız',
+		MESSAGE:
+			'Üzgünüz! Bu tarih için tüm deneyimler ya tükenmiştir ya da\n\t\terişime kapatılmıştır. Fakat diğer tarihler için birçok seçeneğimiz mevcuttur.  Tümü\n\t\tyapmanız gereken esnek olmak.',
+		CTA: 'Tüm tarihleri görüntüle',
+	},
+	INVENTORY_ALERT: {
+		ALERT_HEADER: 'Bu deneyim satışta değil',
+		ALERT_CONTENT:
+			'Bu biletler tekrar satışta olduğunda ilk siz haberdar olacaksınız.',
+		BUTTON_TEXT: 'Bana Bildir',
+		INPUT_PLACEHOLDER: 'E-posta adresiniz',
+	},
+	LANGUAGE: 'Diller',
+	CURRENCY: 'Para Birimi',
+	POPULAR_CURRENCIES: 'Popüler para birimleri',
+	MORE_CURRENCIES: 'Daha fazla para birimi görüntüle',
+	SELECT_LANGUAGE: 'Dil Seçin',
+	SELECT_CURRENCY: 'Para Birimi Seçin',
+	SEARCH_BAR: {
+		SELECT: 'Şehir Seç',
+	},
+	UPP_TABS: {
+		RESERVATIONS: 'Rezervasyonlar',
+		CREDITS: 'Krediler',
+		SIGN_OUT: 'Çıkış yap',
+		SETTINGS: 'Ayarlar',
+		LEGAL: 'Yasal',
+		FAQ_SHORT: 'SSS',
+		MY_ACCOUNT: 'Hesabım',
+		PRICE_MARKUP: 'Fiyat Farkı',
+	},
+	CVRB: {
+		SELL_OUT_SOON: 'Kısa sürede tükenebilir',
+		NO_ADDITIONAL_FEE: 'Ek ücret yok',
+	},
+	RESET_PASSWORD: {
+		OLD_PASSWORD: 'ESKİ ŞİFRE',
+		NEW_PASSWORD: 'YENİ ŞİFRE',
+		CONFIRM_NEW_PASSWORD: 'YENİ ŞİFREYİ ONAYLA',
+		ERROR_TEXT: 'EŞLEŞMİYOR',
+	},
+	FREE_TOUR_CONTENT: {
+		POPUP_COPY: 'Kodu Kopyala',
+		MOBILE_BANNER_TITLE: 'Ücretsiz Turunuzu Alın',
+	},
+	SEARCH_LIST_PAGE: {
+		WORLD_COLLECTION: 'Dünya Çapındaki Koleksiyonlar',
+		WORLD_EXPERIENCES: 'Dünya Çapındaki Deneyimler',
+		SHOWING_RESULTS: 'Arama sonuçları',
+		NO_RESULT_FOUND: 'Maalesef bir sonuç bulunamadı.',
+		NO_RESULT_SUBTEXT: 'Sonuç bulamadık. Farklı bir arama yapalım mı?',
+		GO_HOME: 'Ana Sayfaya Git',
+	},
+	NOT_SUPPORTED_POPUP: {
+		TITLE: 'Maalesef bu tarayıcı desteklenmiyor.',
+		DESC: "Maalesef bu tarayıcıyı desteklemiyoruz.\nEn iyi deneyimi elde etmek için lütfen Google Chrome, Safari, Firefox veya Microsoft Edge'in en son sürümünü indirin.",
+	},
+	YOU_SAVED: 'Tasarruf miktarı:',
+	SELECT_DATE_AND_TIME: 'Tarih ve saati seçin',
+	NOT_AVAILABLE: 'Mevcut değil',
+	SCREEN_TITLE: {
+		DATE: 'TARİH',
+		SHOWTIME: 'GÖSTERİ SAATİ',
+		PREFERENCE: 'TERCİH',
+		START_TIME: 'BAŞLANGIÇ SAATİ',
+	},
+	CARD_BOOKING_TITLE: {
+		BOOKING_DETAILS: 'Rezervasyon Detayları',
+		DATE: 'Tarih',
+		TIME: 'Saat',
+		SEATS: 'Koltuklar',
+	},
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Promosyon kodları ödeme sırasında uygulanabilir',
+	SELECTOR_MODAL: {
+		CURRENCY_CHANGE: 'Para birimi {0} olarak değiştirildi',
+		LANGUAGE_CHANGE: 'Dil {0} olarak değiştirildi',
+	},
+	CHECKOUT_PAGE: {
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: 'Güncellemeleri ve teklifleri almak istemiyorum',
+			WHATSAPP:
+				'E-posta yoluyla kişiselleştirilmiş teklifleri veya WhatsApp üzerinden önemli güncellemeleri almak istemiyorum.',
+		},
+		SELECT_PAYMENT_OPTION: 'Ödeme yönteminizi seçin',
+		BOOK_WITH: 'Rezervasyon yöntemi ',
+		PAY_WITH_CARD: 'Kart ile ödeme',
+		OTHER_PAYMENT_OPTIONS: 'Diğer ödeme seçenekleri',
+	},
+	SEATMAP_SEATS_SELECTION: {
+		UNAVAILABLE: 'Bu koltuk artık temin edilememektedir.',
+		SIDE_SEAT_LEFT_NOT_SELECTED:
+			'Yaptığınız seçim sonucunda yanınızda boş bir tek koltuk kalıyor. Lütfen başka bir koltuk seçin.',
+		SIDE_SEAT_RIGHT_NOT_SELECTED:
+			'Yaptığınız seçim sonucunda yanınızda boş bir tek koltuk kalıyor. Lütfen başka bir koltuk seçin.',
+		ALL_SEATS_AT_TABLE_NOT_SELECTED:
+			'Masadaki tüm koltukları satın almanız gerektiğini lütfen unutmayın.',
+		NON_CONTINUOUS_SELECTED:
+			'Rezervasyona devam etmek için lütfen bitişik koltukları seçin.',
+		INVALID_QUANTITY_SELECTED:
+			'Seçilen koltuklar için şu anda rezervasyon yapılamamaktadır. Lütfen koltukları yeniden seçin.',
+		ERROR_MESSAGE:
+			'Bu seçim kullanılamamaktadır. Lütfen başka bir seçim yapın.',
+	},
+	PRICE_MARKUP: {
+		BUTTON_STATE: {
+			APPLYING: 'Uygulanıyor',
+			APPLY: 'Uygula',
+		},
+		SUCCESS_MESSAGE: 'Fiyat Artırımı başarıyla uygulandı',
+		ERROR_MESSAGE: "Fiyat Artırımı 0'dan düşük olamaz",
+	},
+	EXTRA_CHARGES: {
+		SERVICE_FEE: {
+			TEXT: 'Hizmet Bedeli',
+			TOOLTIP_TEXT:
+				'Rezervasyon ücreti, ödeme işlem ücretlerini ve tedarikle ilgili maliyetleri içerir. Bu sayede 7/24 danışmanlık desteği sağlayarak güvenli ve küresel bir platformu hayata geçirebiliyoruz.',
+		},
+	},
+	SANITARY_ALERT: {
+		TITLE: 'Güvenliğiniz bizim önceliğimiz',
+		DESCRIPTION:
+			'Dezenfektanlar ile kapsamlı ve sık yüzey temizliği yaparak hijyeni artırmak için önemli adımlar attık. Kalabalık oluşmaması için tedbirler de alınmaktadır.',
+		READ_MORE: 'Devamını Oku',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Deneyiminiz başlamadan {0} saat öncesine kadar ÜCRETSİZ iptal imkanı',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Deneyiminiz başlamadan {0} öncesine kadar ücretsiz iptal imkanı',
+		CANCELLATION_ANYTIME:
+			'Deneyiminiz başlamadan önce dilediğiniz zaman ücretsiz iptal etme fırsatı',
+	},
+	LOGIN_MODAL: {
+		TITLE: "#{domainCapitalised}'a Hoşgeldiniz",
+		SUBTITLE:
+			'Üye olun veya giriş yapın; size özel fırsatlar ve öneriler sizi bekliyor!',
+		CONTINUE_BROWSING: 'İncelemeye devam edin',
+	},
+	EMAIL_LOGIN: {
+		PLACEHOLDER: 'E-posta adresi',
+		INPUT_ERROR: 'Lütfen geçerli bir e-posta adresi girin',
+		INVALID: 'Geçersiz e-posta adresi',
+		FIELD_DESC:
+			'E-postanıza anında oturum açmanızı sağlayacak bir bağlantı göndereceğiz',
+		SEND_LINK: 'Bağlantı gönder',
+		CHECK: 'E-posta adresinizi kontrol edin!',
+		EMAIL_SENT: 'E-posta Gönderildi',
+		INSTRUCTIONS:
+			'Oturum açmak için {0} adresine gönderdiğimiz e-postadaki düğmeye dokunun',
+	},
+	ATTRACTION_TRACKER_PAGE: {
+		CONTENT: {
+			TOP: 'Dünyanın tüm önemli turistik ve kültürel noktalarının ve bunların güncel durumlarının listesi. Japonya, Avustralya, İtalya ve daha birçok ülkedeki tema parkları, müzeler ve turistik yerler yeni bilet ve güvenlik kuralları uygulayarak açılmaya başladı.',
+			MIDDLE: "Bazı ziyaret noktaları hâlâ kapalı olsa da, bu tesislerin açılmalarını heyecanla bekliyoruz. Bu gerçekleştiğinde de #{domainCapitalised}'un size en iyi deneyimi yaşatmak için hazır olacağından emin olabilirsiniz.",
+			END: 'O zamana kadar güvende ve sağlıklı kalın.',
+		},
+		OPEN_IN_NEW_TAB: 'Yeni sekmede aç',
+		LIVE: 'Canlı Durum Güncellemeleri',
+	},
+	CITY_SEARCH_PAGE: {
+		HEADING: 'Tüm deneyimleri ve destinasyonları ara',
+		HEADING_MOBILE: 'Deneyim ara',
+		CLOSE_CITIES: 'Yakınınızdaki En İyi Destinasyonlar',
+		RECENT_SEARCHES: 'Yakın zamanda arandı',
+	},
+	HOME_PAGE: {
+		CITIES_HEADING: 'Dünyanın en iyi destinasyonlarını keşfedin',
+	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: 'Ortak Girişi',
+			BLOG: 'Blog',
+			PARTNER: 'Ortak',
+			ABOUT_US: 'Hakkımızda',
+			DOWNLOAD_APP: 'Uygulamayı İndirin',
+		},
+	},
+	SELECT_OPTION: 'Bir seçenek belirleyin',
+	PLEASE_SELECT: 'Lütfen bir seçim yapın',
+	TOP_COLLECTIONS: 'En İyi Koleksiyonlar',
+	COLLECTIONS_IN: '{0} Konumundaki Koleksiyonlar',
+	EXPERIENCES_IN: '{1} Konumundaki {0} Deneyimler',
+	DOWNLOAD_APPS: {
+		TITLE: "#{domainCapitalised} uygulamasıyla %80'e varan tasarruf",
+		SUB_HEADING:
+			'Özel tekliflerden yararlanın, biletlerinize çevrim dışı erişin ve canlı rezervasyon güncellemeleri alın.',
+	},
+	ALL_CATEGORIES: 'Tüm Kategoriler',
+	COLLECTIONS_PAGE: {
+		TOP_EXPERIENCES: 'En popüler deneyimler',
+		COMPARISON_TABLE: {
+			SELECT_DATE: 'Bir Tarih Seçin',
+			DURATION: 'Süre',
+			FLEXIBLE_DURATION: 'Esnek',
+			INCLUSIONS: 'Hizmet Kapsamındakiler',
+			MORE_DETAILS: 'Daha detaylı bilgi',
+			MORE_INCLUSIONS: 'Daha Fazla Hizmet Kapsamındakiler',
+			LESS_INCLUSIONS: 'Daha Az Hizmet Kapsamındakiler',
+			NEXT_AVAILABLE: 'En Yakın Rezervasyon',
+		},
+	},
+	TOP_ATTRACTION: {
+		GLOBAL: 'Dünya çapında yapılacak en iyi aktiviteler',
+		CITY: '{0} şehrinde yapılacak en iyi aktiviteler',
+		SIMILAR_COLLECTION: 'Benzer {0} deneyimleri',
+		NO_CITY: 'Yapılacak en iyi aktiviteler',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: '{0} konumunda gezilecek yerler',
+	},
+	THINGS_TO_DO: {
+		CITY: 'Temalara göre ara',
+	},
+	CATEGORY_PAGE: {
+		RESET: 'SIFIRLA',
+		ALL: 'Tümü',
+		APPLY: 'Uygula',
+		CATEGORIES_CITY: '{0} kategorileri',
+		CATEGORIES_GLOBAL: 'Kategoriler Dünya Geneli',
+		WORLDWIDE: 'Dünya Geneli',
+		NUMBERS_OF_EXPERIENCES: '{0} deneyim',
+		NUMBERS_OF_EXPERIENCE: '{0} deneyim',
+		NO_RESULTS_FOUND: 'Ürün bulunamadı, arama aralığınızı genişletin',
+		ALL_CATEGORIES: 'Tüm Deneyimler',
+		MIN_PRICE: 'Min. Fiyat',
+		MAX_PRICE: 'Maks. Fiyat',
+	},
+	SHOW_MORE: 'Daha fazla görüntüle',
+	COLLAPSE_ALL: 'Tümünü Daralt',
+	BREADCRUMB_HOME: 'Ana Sayfa',
+	PAYMENT_METHOD: {
+		CARD: 'Kredi kartı veya banka kartı',
+	},
+	WISHLIST_BTN_SAVED: 'saved',
+	LOADING: 'Yükleniyor...',
+	PLUS_MORE: '+{0} şehir',
+	MORE: 'daha fazla',
+	ALL_DATES: 'Tüm tarihler',
+	TODAY: 'Bugün',
+	TOMORROW: 'Yarın',
+	SELECT_PREFERRED_DATE: 'Tercih ettiğiniz tarihi seçin',
+	SELECT_PREFERRED_TIME: 'Saat seçin',
+	SELECT_PREFERRED_LANGUAGE: 'Dil seçin',
+	CHOOSE_LANGUAGE: 'Dil seçin',
+	CHOOSE_OPTION: 'Bir seçenek seçin',
+	SINGLE_TIME: 'Saat',
+	SELECT_TIME: 'Saat seçin',
+	SELECT_TICKET_TYPE: 'Bilet türünüzü seçin',
+	PROCEED_TO_PAYMENT: 'Ödeme İşlemine Geçin',
+	HERE: 'Buradan',
+	ITINERARY_ID: 'Seyahat Programı Numarası',
+	AVAILABLE_ONLY_ON_DATE: 'Bu deneyim sadece bu tarihte mevcuttur',
+	AVAILABLE_ONLY_ON_TIME: 'Bu deneyim sadece bu saatte mevcuttur',
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Bu rehberli turdaki dil seçenekleri:',
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Bu deneyim sadece bu tarih ve saatte mevcuttur',
+	SHOW_TIMINGS: 'GÖSTERİ SAATLERİ',
+	PART_ONE: 'Bölüm 1',
+	PART_TWO: 'Bölüm 2',
+	DURATION: 'Süre',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION:
+			'Seçilen koltuklar gösterinin her iki bölümü için geçerlidir',
+	},
+	UNAVAILABLE_ON_DATE: 'Bu tarihte kullanıma açık değildir',
+	GROUP_PRICE_DISPLAYED:
+		'Belirtilen fiyat, tüm grup için toplu olarak ödenecek toplam ücrettir',
+	GROUP_OF: '{0} kişilik grup',
+	PRIMARY_GUEST: 'Ana konuk',
+	LEAD_GUEST: 'Birincil konuk',
+	GUEST_NUMBER: 'Konuk {0}',
+	SELECTED: 'Seçildi',
+	NEXT_AVAILABLE: 'Sonraki rezervasyon tarihi',
+	PREV_AVAILABLE: 'En yakın rezervasyon tarihi',
+	LFC_FALLBACK_SUFFIX: '{0} Rehber',
+	BOOSTERS: {
+		COMBO: 'Kombine',
+		SELLING_OUT_FAST: 'Hızla tükeniyor',
+	},
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'İşlem zaman aşımına uğradı. Birazdan tekrar deneyin.',
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'Bu bağlantı geçersiz.\nLütfen başlangıçtaki e-posta iletimize sizin için uygun olan rezervasyonları belirterek yanıt verin.',
+		PLEASE_SELECT_VALID_SLOT: 'Lütfen geçerli bir rezervasyon seçin',
+		DATE_NOT_AVAILABLE: 'Seçilen tarih mevcut değildir',
+		TIME_NOT_AVAILABLE: 'Seçilen saat mevcut değildir',
+		SLOT_UPDATED_SUCCESS:
+			'Rezervasyon başarıyla güncellendi. Biletleriniz kısa süre içinde tarafınıza iletilecektir.',
+	},
+	PAGE_NO_META: ' (Sayfa {0})',
+	BANNER: {
+		HEADING: 'Dünyanın en iyi deneyimleri sizi bekliyor.',
+		SUBHEADING:
+			'Uzmanlar tarafından hazırlanan muhteşem gerçek yaşam deneyimlerini keşfedin. Son dakika indirimleri, para iadesi ile tasarruf imkanı ve çok daha fazlası.',
+	},
+	BANNER_CITY: {
+		HEADING: '{0} gezisinde yapılacak en iyi aktiviteler',
+		VIDEO_HEADING: '{0} gezisinde yapılacak en iyi aktiviteleri keşfedin',
+		SUB_HEADING:
+			'Uzmanlar tarafından hazırlanan {0} önerileri ile en iyi deneyimi yaşayın. Son dakika indirimleri, anında biletler, para iadesi ve çok daha fazlası.',
+	},
+	WHO_ALL: 'Kimler geliyor?',
+	WHAT_TIME: 'Hangi saati tercih edersiniz?',
+	SELECT_DATE_TO_PROCEED: 'Devam etmek için lütfen bir tarih seçin',
+	SELECT_DATE: 'Bir tarih seçin',
+	CANCELLATION_CONFIRMATION_TEXT:
+		'İptal etmek ve para iadesi almak istiyorsanız lütfen onaylayın.',
+	CANCELLATION_BUTTON_TEXT: 'Rezervasyonu İptal Et',
+	CANCELLATION_CONFIRMED_TEXT:
+		'Rezervasyonunuz iptal edildi. Önümüzdeki 30 dakika içinde para iadesini onaylayan bir e-posta alacaksınız.',
+	EARLIER_DATE_UNAVAILABLE: 'Daha önce seçtiğiniz tarih mevcut değil',
+	THINGS_TO_DO_IN_CITY: '{0} şehrinde yapılacaklar',
+	TOP_EXPERIENCES_IN_CITY: '{0} şehrindeki en popüler deneyimler',
+	IMPORTANT_INFORMATION: 'Önemli Bilgiler',
+	POPULAR_THINGS_TO_DO: 'Popüler aktiviteler',
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'Ödeme ağ geçidinde nedeni bilinmeyen bir hata oluştu',
+		'PAY-0701': 'Kart bulunamadı, lütfen farklı bir kart deneyin',
+		'PAY-0740':
+			'Bankanız bu işlemi reddetti. Seyahat ettiğinizde veya normalden daha yüksek miktarlarda harcama yaptığınızda meydana gelebilir. Lütfen işlemi beyaz listeye almak için bankanızı arayın veya farklı bir kart kullanın.',
+		'PAY-0741':
+			'Kartınız bu işlem için yapılandırılmamış. Lütfen işlemi beyaz listeye almak için bankanızı arayın veya farklı bir kart kullanın.',
+		'PAY-0742':
+			'Kartınızda yeterli bakiye yok. Lütfen farklı bir kart kullanın.',
+		'PAY-0743':
+			'CVV numaranız yanlış. Lütfen doğru numara ile tekrar deneyin.',
+		'PAY-0744':
+			'Kart bilgileriniz geçersiz. Lütfen tekrar deneyin veya farklı bir kart kullanın.',
+		'PAY-0745':
+			'Bankanıza göre bu kart için para çekme limitini aştınız. Lütfen farklı bir kartla deneyin.',
+		'PAY-0746':
+			'Bankanız bu işlemi reddetti. Seyahat ettiğinizde veya normalden daha yüksek miktarlarda harcama yaptığınızda meydana gelebilir. Lütfen işlemi beyaz listeye almak için bankanızı arayın veya farklı bir kart kullanın.',
+		'PAY-0748': 'Ödeme İşlemi Başarısız',
+		'PAY-0749': 'Ödeme İadesi Başarısız',
+		'PAY-0750': 'Ödeme İptal İşlemi Reddedildi',
+		'PAY-0751': 'Ödeme İptal İşlemi Başarısız',
+		'PAY-0752':
+			'Uygulamanın eski bir sürümünü kullanıyorsunuz. Lütfen uygulamayı güncelleyin veya biletlerinizi ayırtmak için www.#{domainLowercase}.com adresini ziyaret edin.',
+		'PAY-0753':
+			'Ödeme Başarısız: Bu rezervasyon için kullanılan e-posta adresi ödeme ağ geçidimiz tarafından kara listeye alınmış olabilir. Lütfen farklı bir e-posta adresi ile tekrar deneyin.',
+		'PAY-0301': 'Ödeme İşlemi riskli olarak işaretlenmemiştir.',
+		'PAY-0302': 'Ödeme İşlemi süre aşımına uğradı.',
+		'PAY-0300': 'Para birimi desteklenmiyor.',
+	},
+	INVALID_CARD_DETAILS: 'Geçersiz kart bilgileri',
+	TRANSACTION_PROCESSING: 'İşleminizi gerçekleştiriyoruz!',
+	DO_NOT_REFRESH: 'Lütfen bu sayfayı kapatmayın veya yenilemeyin.',
+	TRANSACTION_FAILED: 'İşlem başarısız oldu',
+	RETRY: 'Yeniden Dene',
+	FAILED_PAYMENT_RETRY:
+		'Rezervasyonunuzu tamamlamak için lütfen tekrar deneyin veya farklı bir ödeme yöntemi seçin',
+	PAYMENT_FAILED_RETRY:
+		'Ödeme başarısız oldu, lütfen tekrar deneyin veya başka bir ödeme yöntemi kullanın.',
+	THREE_DS_FAILURE:
+		'Rezervasyonunuzu tamamlamak için lütfen tekrar deneyin veya farklı bir ödeme yöntemi seçin',
+	MUST_DO_THINGS_IN_CITY: '{0} şehrinde mutlaka yapılması gerekenler',
+	SEE_TICKETS: 'Biletleri görüntüle',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Ne zaman gitmek istersiniz?',
+			TIME_SELECTION_HEADER: 'Hangi saati tercih edersiniz?',
+			PAX_SELECTION_HEADER: 'Kaç adet bilet istersiniz?',
+			SEAT_SELECTION_HEADER: 'Nereye oturmak istersiniz?',
+		},
+		BUTTON_CONFIRM: 'Onayla',
+		BUTTON_PROCEED_TO_PAYMENT: 'Ödemeye geç',
+		BUTTON_GET_SEATS: 'Koltukları al',
+		BUTTON_CANCEL: 'İptal',
+		BEST_AVAILABLE: 'En İyi Seçenekler',
+		SLOT_UNAVAILABLE: 'Bulunamadı',
+		BEST_SEAT_DISCLAIMER:
+			'Bu adımda seçilen bölüm ve fiyat için mevcut olanen iyi koltukları alacaksınız. Birlikte alınan biletler, oturma düzeninde yan yana yer alır.',
+		COUNTDOWN_TIMER_TEXT: 'Koltuklarınızı bekletme süresi',
+		YOUR_SEATS: 'Koltuklarınız',
+		RELEASE_SEATS_CONFIRMATION_HEADING: 'Koltuklardan Vazgeçilsin mi?',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Siparişinizi değiştirdiğinizde şu anda sahip olduğunuz koltuklar kullanıma açılacaktır. Bu koltuklar diğer müşterilerimizin kullanımına sunulacaktır.',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Bırak',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Tut',
+		TIMEOUT_HEADING: 'Üzgünüz, süre doldu!',
+		TIMEOUT_TEXT:
+			'Koltuklarınızı daha uzun süre tutamazdık. Tercih ettiğiniz koltuklar tükenmeden önce tekrar boş bir yer seçin.',
+		TIMEOUT_CTA_TEXT: 'Rezerve et',
+		SOLDOUT_HEADING: 'Tükendi',
+		SOLDOUT_TEXT:
+			'Seçtiğiniz bölüm tükenmiştir; lütfen farklı bir tarih veya bölüm seçerek devam edin. ',
+		SOLDOUT_CTA_TEXT: 'Tamam',
+		LOADER_HEADING:
+			'Sizin için salondaki en iyi koltukları buluyoruz, lütfen bekleyin!',
+		LOADER_TEXT: 'Lütfen bu sayfayı kapatmayın veya yenilemeyin.',
+	},
+	PARTNERS_SECTION_HEADING: 'En iyi ortaklara sahibiz',
+	CANCELLATION_POLICY_HEADING: 'İptal politikası',
+	CANCELLATION_POLICY: {
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Bu biletler iptal edilemez veya yeniden planlanamaz.',
+		VALID_UNTIL_DATE:
+			'Bu biletler iptal edilemez. Ancak, bu biletleri {0} tarihine kadar istediğiniz zaman kullanabilirsiniz.',
+		VALID_WITHIN_NEXT_DAYS:
+			'Bu biletler iptal edilemez. Ancak, bu biletleri önümüzdeki {0} gün içinde istediğiniz zaman kullanabilirsiniz.',
+		VALID_WITHIN_NEXT_MONTHS:
+			'Bu biletler iptal edilemez. Ancak, bu biletleri önümüzdeki {0} ay içinde istediğiniz zaman kullanabilirsiniz.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Bu biletler iptal edilemez. Ancak, biletler uzun süre geçerlidir.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Bu biletler iptal edilemez. Ancak, deneyim başlamadan {0} saat öncesine kadar biletler yeniden planlanabilir.',
+		CANCELLABLE_HOURS:
+			'Bu biletleri deneyim başlamadan {0} saat öncesine kadar iptal edebilir ve paranızın tamamını geri alabilirsiniz.',
+		CANCELLABLE_DAYS:
+			'Bu biletleri deneyim başlamadan {0} gün öncesine kadar iptal edebilir ve paranızın tamamını geri alabilirsiniz.',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Bu biletler iptal edilemez. Ancak, {1} tarihinde {0} yerel saatinden önce biletler yeniden planlanabilir.',
+		CANCELLABLE_UNTIL_TIME:
+			'{1} tarihinde yerel saatle {0} saatine kadar ücretsiz olarak iptal edebilirsiniz.',
+	},
+	VALIDITY: {
+		HEADING: 'Bilet geçerliliği',
+		UNTIL_DATE: 'Bu biletler, {0} tarihine kadar geçerlidir.',
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Bu biletler, satın alma tarihinden itibaren {0} gün boyunca geçerlidir.',
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Bu biletler, satın alma tarihinden itibaren {0} ay boyunca geçerlidir.',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Bu biletler, uzun bir süre için geçerlidir. Ayrıntılı bilgiler bilette belirtilecektir.',
+		VALID_UNTIL: 'Geçerlilik tarihi: {0}',
+	},
+	READ_MORE: 'Devamını oku',
+	GET_INSPIRED: 'İlham Alın',
+	CONTINUE: 'Devam et',
+	PICK_ANOTHER_DATE: 'Başka bir tarih seçin',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: 'Tebrikler, ekstra {0} tasarruf ettiniz! 🎉',
+			SUB_TEXT:
+				'Bu deneyimin fiyatı düştü. Tasarrufunuzun keyfini çıkarın! Bizi tercih ettiğiniz için teşekkür ederiz.',
+		},
+		PRICE_INCREASE: {
+			TITLE: 'Dikkat! Deneyim fiyatı güncellenmiştir.',
+			SUB_TEXT:
+				'Fiyat {0} kadar arttı. Bu durum bazen yerel ortağın son dakikada yaptığı fiyat değişikliklerinden kaynaklanmaktadır. Seçtiğiniz rezervasyon için en düşük fiyatın bu olduğundan emin olabilirsiniz.',
+		},
+		DISCLAIMER: {
+			DESCRIPTION:
+				'Bu deneyim için belirlenen fiyatlar, talep ve sezon yoğunluğuna bağlı olarak rezervasyon sırasında değişiklik gösterebilir.',
+		},
+	},
+	BLOG: {
+		SECTION_HEADING: 'Seyahat rehberleri ve ipuçları',
+		CITY_SECTION_HEADING: '{0} ziyaretiniz için ilham alın',
+		CITY_EXPLORE_LOCAL_HEADING: '{0} şehrini yerel gibi keşfedin',
+		BROADWAY_SECTION_HEADING:
+			'Broadway Gösterileri Hakkında Daha Fazla Bilgi',
+		LTD_SECTION_HEADING: 'West End Gösterileri Hakkında Daha Fazla Bilgi',
+		CITY_HEADING: '{0} Seyahat Rehberi',
+		BROADWAY_HEADING: 'Broadway Tiyatro Rehberi',
+		LTD_HEADING: 'Londra Tiyatro Rehberi',
+		CITY_DESCRIPTION:
+			'Yapılacak en iyi aktiviteler, bütçeniz için tavsiyeler, toplu taşıma, en iyi restoranlar ve oteller, kültür tüyoları ve daha fazlası burada!',
+		BROADWAY_DESCRIPTION: "Broadway'e ilk kez gidecekler için bir rehber.",
+		LTD_DESCRIPTION: "West End'e ilk kez gidecekler için bir rehber.",
+		CITY_BLOG_HEADINGS: {
+			ITINERARIES: 'Detaylı {0} Programları',
+			BEST_TIME_TO_VISIT: 'Ziyaret Etmek İçin En İyi Zaman {0}',
+			DAY_TRIPS: '{0} Noktasından Günübirlik Geziler',
+			TIPS: '{0} Seyahat İpuçları',
+		},
+		BROADWAY_BLOG_HEADINGS: {
+			SHOWS: "50'den Fazla Popüler Broadway Gösterisi",
+			CHEAP_TICKET: 'Ucuz Broadway biletleri alma rehberi',
+			SEATING: 'Broadway Tiyatrosu oturma planları',
+			RESTAURANTS: 'Broadway çevresindeki en iyi 30 restoran',
+		},
+		LTD_BLOG_HEADINGS: {
+			SHOWS: "50'den fazla popüler West End gösterisi",
+			CHEAP_TICKET: 'Ucuz West End biletleri nasıl alınır?',
+			SEATING: 'Londra Tiyatrosu oturma planları',
+			RESTAURANTS: 'West End çevresindeki en iyi 30 restoran',
+		},
+	},
+	NEARBY_CITIES_TO_EXPLORE: 'Keşfedilecek yakın şehirler',
+	PAYMENT_PROOF_LEAD_GUEST: 'Ana Konuk',
+	PAYMENT_PROOF_DATE: 'Tarih',
+	PAYMENT_PROOF_BOOKING_ID: 'Rezervasyon Numarası',
+	PAYMENT_PROOF_ITINERARY_ID: 'Seyahat Programı Numarası',
+	PAYMENT_PROOF_HEADING: 'Ödeme Makbuzu',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Ödenen Toplam Tutar',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'Ödemeyi aldık',
+	PAYMENT_PROOF_FOOTER_ONE:
+		'Yerel hizmet sağlayıcısının veya tur operatörünün adı giriş biletinde belirtilecektir. Tur operatörü, seyahat sözleşmesi kapsamındaki hak ve görevleri üçüncü taraf şirketlere devretme hakkını saklı tutar. #{domainCapitalised} Inc, bu konuda hiçbir yetkiye sahip değildir.',
+	PAYMENT_PROOF_PLEASE_NOTE: 'Lütfen Unutmayın:',
+	PAYMENT_PROOF_FOOTER_TWO:
+		'Bu, KDV kapsamında bir fatura değildir. Bu belgenin yalnızca ödeme kanıtı olduğunu, biletiniz olmadığını ve rezerve edilen deneyim için bilet olarak kullanılamayacağını lütfen unutmayın.',
+	PAYMENT_PROOF_HEADOUT: '#{domainCapitalised} Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Telefon No.: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@#{domainLowercase}.com',
+	PAYMENT_PROOF_WEBSITE: 'www.#{domainLowercase}.com',
+	PAYPAL: {
+		PAY_WITH: 'Ödeme yöntemi',
+	},
+	SELECT_PAYMENT_METHOD: 'Devam etmek için lütfen bir ödeme yöntemi seçin.',
+	SIMILAR_EXPERIENCES: 'Memnun kalacağınız benzer deneyimler',
+	NUMBER_OF_PAYMENT_METHODS: '{0} seçenek mevcut',
+	EACH: 'each',
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Yeniden planlama devam ediyor',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Rezervasyon ekibimiz ilgileniyor. Önümüzdeki 1 saat içinde sizi bilgilendireceğiz. Talep ettiğiniz değişiklikler',
+		RESCHEDULE_SHEET_CTA: 'Tamam',
+	},
+	PLEASE_SELECT_DATE: 'Devam etmek için lütfen bir tarih seçin',
+	DISCOUNTED_SEATS_AVAILABLE: 'Özel teklifli tarihler',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'Bu bilet yalnızca dahili test amaçlıdır. Kullanım amaçlı değildir.',
+		BOOKING_ID: 'REZERVASYON NUMARASI',
+		DOWNLOAD_AND_SHOW: 'Bileti indir ve görüntüle',
+		YOUR_TICKET: 'Biletiniz',
+		CONFIRMATION_NUMBER: 'Onay numarasını görüntüle',
+		SCAN_TICKETS: 'Biletleri tarayın',
+		CLAIM_TICKETS: 'Biletleri Alın',
+		DOWNLOAD_TICKETS: 'Bileti indir',
+		ACCESS_TRACKING_LINK: 'Takip Bağlantısına Erişim',
+		TRACKING_LINK: 'Takip Bağlantısı',
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Sürücü detaylarına ve buluşma noktası bilgilerine buradan erişebilirsiniz.',
+		DOWNLOAD_AND_SHOW_PARAGRAPH:
+			'Bu biletleri indirin ve tesiste gösterin.',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: 'Önemli',
+			PARAGRAPH:
+				'Alana ulaştığınızda buluşma noktanıza gidin; tesise değil. Sonrasında yerel görevliniz size yardımcı olacaktır! Buluşma noktası ayrıntıları için sayfayı aşağı kaydırın.',
+		},
+		EXCHANGE_TICKET_NOTE:
+			'Fiziki bilet almak için bu rezervasyon belgesini mekanda teslim edin.',
+		BOOKING_DETAILS: 'Rezervasyon detayları',
+		IMPORTANT_INSTRUCTIONS: 'Önemli talimatlar',
+		CANCELLATION_POLICY: 'İptal politikası',
+		NEED_HELP: 'Yardıma mı ihtiyacınız var?',
+		VISIT_HELP_PAGE: 'Yardım sayfamızı ziyaret edin',
+		URGENT_CALLS: 'Acil bir sorunla mı karşılaştınız? Bizi 7/24 Arayın',
+		SCAN_CODES: 'Kodları tarayın',
+		GRID: {
+			PURCHASED_BY: 'Satın alan',
+			GUEST: 'Ziyaretçi',
+			SEATS: 'Koltuklar',
+			EXPERIENCE_DATE: 'Deneyim tarihi',
+			DURATION: 'Süre',
+			TIME: 'Saat',
+			START_TIME: 'Başlangıç saati',
+			CLOSING_TIME: 'Kapanış saati',
+			OPENING_TIME: 'Açılış saati',
+			VALID_UNTIL: 'Geçerlilik tarihi',
+			LOCATION_REACH_HERE: 'Konum (Buraya ulaşın)',
+			PICKUP_LOCATION: 'Araç Servisi Konumu',
+			DIRECTIONS: 'Yol Tarifi',
+			LOCAL_PARTNER_DETAILS: 'Yerel ortak bilgileri',
+			PARTNER_REF_NUMBER: 'Ortak referans numarası',
+		},
+		COMMON_HELP_NOTE:
+			'Not: Bu etkinlikle veya rezervasyonunuzla ilgili herhangi bir sorunuz varsa, lütfen',
+		COMMON_HELP_CENTER: 'Yardım merkezimizi ziyaret edin.',
+		PENDING: {
+			EVENT_DETAILS: 'Etkinlik detayları',
+			STATUS_PENDING: 'Durum: Beklemede',
+			RESERVATION_UNDER_PROGRESS:
+				'Rezervasyon işlemi devam ediyor. Biletleriniz kısa süre içinde e-posta yoluyla size gönderilecektir.',
+			KINDLY_REFRESH:
+				'Biletlerinizi görüntülemek için lütfen bu sayfayı yenileyin.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Tercih ettiğiniz yeri ayırtmak',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'için ziyaretinizden en az',
+				HOURS_BEFORE: 'saat önce',
+				SECOND_HALF: 'rezervasyon yapın.',
+			},
+			CHECK_SLOT_MESSAGE: 've uygun rezervasyonları görün.',
+			CLICK_HERE: 'Buraya tıklayın',
+		},
+		CANCEL_RESERVATION_PENDING: 'Rezervasyonunuz İptal Edildi',
+		TICKET_PAX_COUNT: '{0} {1} bileti',
+		PURCHASE_DATE: 'Satın alma tarihi',
+		DISCLAIMER_HEADING: 'Sorumluluk Reddi',
+		PRICE: 'Fiyat',
+		DISCLAIMER_PARAGRAPH:
+			'Bu biletle bir kişi yukarıda belirtilen park(lar)a veya etkinliğe giriş yapabilir.  Yalnızca belirtilen tarih(ler) için geçerlidir.\n\t\tTarihsiz bir bilet, parkın o gün kalabalık olması durumunda park(lar)a erişimi garanti etmez.\n\t\tKişi, her alanın girşinde asılı olan Prosedür Kurallarına uyma sorumluluğunu üstlenir.\n\t\tİzin verilmediği sürece biletin yeniden satılması yasaktır.\n\t\tAyrıca, aksi kararlaştırılmadıkça, biletler herhangi bir reklam veya promosyon amacıyla, örneğin piyango kullanımı için teklif edilemez veya kullanılamaz.\n\t\tDisneyland® Paris seri numarasına sahip olmayan biletler geçersiz olacaktır.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2,923,978,999.50 - Lisanslar L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 ve 4484, L-D-2022-3405, 3420, 3421, 3422 ve 3454.',
+	},
+	BROWSE_BY_THEMES: {
+		VIEW_ALL_CATEGORY: 'Tümünü görüntüle {0}',
+	},
+	HOW_TO_ACCESS_AUDIO_GUIDE: 'Sesli rehbere nasıl erişilir?',
+	FOLLOW_INSTRUCTIONS:
+		'Sesli rehberlere erişmek için aşağıdaki talimatları takip edin',
+	STEP: 'Adım',
+	INSTALL_OUR_APP: 'Uygulamamızı indirin',
+	INSTALL_OUR_APP_DESC:
+		'#{domainCapitalised} uygulamasını akıllı telefonunuza indirin ve yükleyin.',
+	GO_TO_ACCOUNT_PAGE: 'Hesap bölümüne girin',
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Uygulamanın gezinme çubuğunda bulunan hesap simgesine tıklayın.',
+	LOGIN_TO_ACCOUNT: 'Hesabınıza giriş yapın',
+	LOGIN_TO_ACCOUNT_DESC:
+		'Giriş yapmak için rezervasyonunuzun yapıldığı e-posta adresini kullanın.',
+	GO_TO_AUDIO_GUIDE: 'Sesli rehberler bölümüne gidin',
+	GO_TO_AUDIO_GUIDE_DESC:
+		"Hesap ekranında, menüden ''Sesli Rehberler'' sekmesini seçin.",
+	START_THE_GUIDE: 'Rehberi oynatın',
+	START_THE_GUIDE_DESC:
+		"Rezervasyon yaptığınız deneyimi bulun ve 'sesli rehberi oynat' butonuna dokunun.",
+	HAPPY_HEADOUTING: '#{domainCapitalised} ile Keyifli Seyahatler💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		'Umarız bizimle geçirdiğiniz deneyimden keyif alırsınız. Sizi tekrar görmek için sabırsızlanıyoruz!',
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'Esneklikten yanayız',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'Tarih seçmek zorunda kalmadan rezervasyon yapma özgürlüğünün tadını çıkarın',
+			WITH_VALIDITY:
+				'Dilediğiniz zaman seyahat etme özgürlüğünün tadını çıkarın',
+			TRAVEL_BEFORE: 'Daha erken seyahat edin',
+		},
+	},
+	B1G1: '1 Alana 1 Bedava',
+	LESS_IS_MORE_TITLE: 'Sadece en iyisi',
+	LESS_IS_MORE_TEXT:
+		"#{domainCapitalised}'ta sadece en iyisini bulursunuz. Siz yapmak zorunda kalmayın diye tüm zorlu işleri biz üstleniyoruz.",
+	GREED_IS_GOOD_TITLE: 'Hırs iyidir',
+	GREED_IS_GOOD_TEXT:
+		'Kaliteli hizmetin yanı sıra en düşük fiyatlar, son dakika kontenjanı ve 7/24 destek gibi avantajlardan da faydalanırsınız.',
+	WE_DONT_JUDGE_TITLE: 'Tüm deneyimleri keşfedin',
+	WE_DONT_JUDGE_TEXT:
+		'Sıra dışı veya ana akım, tur veya gösteri, oyun veya müze - tüm seçenekleri sizlere sunuyoruz.',
+	NO_PAIN_ONLY_GAIN_TITLE: 'Cefa yok, sefa var',
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'Memnun kalmazsanız ne mi olur? Paranızı iade alabilirsiniz. Ukala değiliz, sadece kendimizden eminiz.',
+	HOME_PAGE_BANNER_HEADING:
+		'Sizin için özenle seçilmiş dünyanın en iyi deneyimleri',
+	SEARCH_RESULTS: 'Arama sonuçları',
+	SEE_MORE_RESULTS_FOR: 'Aramanız için daha fazla sonuç',
+	COUNT_EXPERIENCES: '{0} deneyim',
+	SPECIAL_OFFER: 'Özel Teklif',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'Orijinal yorumu {0} dilinde görüntüle',
+		VIEW_ORIGINAL_NO_LANG:
+			'Bu yorum çevrilmiştir. Orijinal yorumu görüntüle.',
+		TRANSLATE: 'Yorumu {0} diline çevir',
+		LANGUAGES: {
+			EN: 'İngilizce',
+			ES: 'İspanyolca',
+			FR: 'Fransızca',
+			IT: 'İtalyanca',
+			DE: 'Almanca',
+			PT: 'Portekizce',
+			NL: 'Flemenkçe',
+		},
+	},
+	COMBO_UPSELL: {
+		SCREEN_TITLE: 'Birlikte rezervasyon yapın ve',
+		SCREEN_TITLE_OFF_PERCENT: '%{0} indirim',
+		SCREEN_SUBTEXT:
+			'{0} Rotasına Yolculuk Heyecan verici indirimlerin kilidini açarken daha fazla anı biriktirmek için aşağıdaki seçeneklerden tercihinizi yapın.',
+		PRODUCT_MORE_DETAILS: 'Daha detaylı bilgi',
+		SELECT_A_DATE: 'Bir tarih seçin',
+		SELECT_A_TIME: 'Bir zaman aralığı seçin',
+		OFF_WITH_PERCENT: '%{0} İNDİRİM KAZANIN',
+		RATINGS_TEXT: '{0} değerlendirme',
+		CTA: {
+			PROCEED_TO_CHECKOUT: 'Ödemeye geç',
+			SKIP: 'Atla',
+			SELECT_PRODUCT: 'Ürünü seç',
+		},
+		MORE_DETAILS: 'Daha detaylı bilgi',
+		PROCEED_TO_CHECKOUT: 'Ödemeye geç',
+		FAILED_TO_LOAD: 'Sayfa yüklenemedi',
+		TRY_AGAIN:
+			'Lütfen tekrar deneyin veya destek ekibimizle iletişime geçin.',
+		UH_OH: 'Hay aksi!',
+		INTERNET_DISCONNECTED: 'İnternet bağlantınız yok.',
+		TRY_AGAIN_CTA: 'Tekrar deneyin',
+		CONFIRM_SELECTION: 'Seçimi Onayla',
+		TOTAL: 'Toplam',
+		ERROR_MSGS: {
+			ALL_MISSING:
+				'Devam etmek için lütfen tarih, saat ve konuk sayısını seçin',
+			DATE_AND_PAX_MISSING:
+				'Devam etmek için lütfen tarih ve konuk sayısını seçin',
+			TIME_AND_PAX_MISSING:
+				'Devam etmek için lütfen saat ve konuk sayısını seçin',
+			PAX_MISSING: 'Devam etmek için lütfen konuk sayısını seçin',
+		},
+		SELECT_PRODUCT: 'Deneyim seçin',
+		OKAY: 'Anladım',
+		WHO_COMING: 'Konuk sayısını seçin',
+		PRICE_BREAKUP: 'Fiyat dökümü',
+	},
+	TRAVELER_MEDIA: 'Konuklarımızdan gelen fotoğraflar',
+	LTT: {
+		SELECT_TIME: 'Saat seçin',
+		AVAILABLE_TIME: 'Uygun saat aralığı',
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'Bu deneyim sadece aşağıdaki saatlerde mevcuttur',
+		TWO_PART_SHOW: 'İki bölümlük gösteri',
+		INTERVAL: 'Ara',
+		EDIT: 'Düzenle',
+		CLEAR_ALL: 'Tümünü temizle',
+		SELECTION_CLEARED: 'Seçim temizlendi',
+		UNDO: 'Geri al',
+		TOTAL: 'Toplam',
+		VIEW_SELECTED_SEATS: 'Seçili koltukları görüntüle',
+		BACK_TO_SEATMAP: 'Koltuk haritasına geri dön',
+		SEATS_SELECTED: {
+			SINGLE: '{0} koltuk seçildi',
+			PLURAL: '{0} koltuk seçildi',
+		},
+	},
+	REVIEWS_SECTION: {
+		SECTION_HEADING: 'Milyonlarca kişi bizimle yola çıkmayı seviyor',
+		SORTING: {
+			MOST_RELEVANT: 'En alakalı',
+			MOST_RECENT: 'En güncel',
+			SORT_BY: 'Sırala',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ yıldız',
+			EQUAL_TO_3: '3 yıldız',
+			LESS_THAN_3: '< 3 yıldız',
+			WITH_IMAGES: 'Fotoğraflı',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING: 'Seçtiğiniz filtrelere uygun yorum bulamadık.',
+			CTA: 'Tüm yorumları gör',
+		},
+		VERIFIED_REVIEW: 'Doğrulanmış ortak incelemesi',
+		REVIEW_SECTION_HEADER: 'Konuklarımızın görüşleri',
+		TRUST_VB_TAG: 'Doğrulanmış rezervasyon',
+		HEADING: 'Mutlu müşterilerden',
+		HEADING_BOOSTER_TEXT: '35 milyondan fazla kişi tarafından sevildi',
+		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		REVIEW_CARD_MODAL_TITLE: 'Review',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: '{0}, sizin yolunuz',
+	},
+	USE_COUPON_CODE: 'Kupon Kodunu Kullan',
+	MINIMUM_10_OFF:
+		'#{domainCapitalised} Uygulaması üzerinden yapılan rezervasyonlarda minimum %10 indirim fırsatı',
+	SCAN_ME: 'Beni Tara',
+	BOOK_IN_APP: 'Rezervasyonunuzu uygulamada yapın',
+	APP_PAGE: {
+		CITY_LINE: '{0} deneyim biletleriniz sizi bekliyor',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS:
+			'Biletlerinize hemen erişmek için uygulamayı indirin!',
+		ACCESS_TICKET_OFFLINE: 'Biletinize çevrim dışı olarak erişin',
+		SCAN_TO_DOWNLOAD: 'İndirmek için tarayın',
+		GET_REAL_TIME_INFO:
+			'Hareket halindeyken gerçek zamanlı güncellemeler alın',
+		GET_APP_ONLY_DEALS: 'Yalnızca uygulamaya özel fırsatlardan yararlanın',
+		AVAILABLE_ON: 'Uygun rezervasyon',
+	},
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Seç',
+		PHOTO_GALLERY: 'Fotoğraf Galerisi',
+		HEADOUT_GALLERY: '#{domainCapitalised} Galerisi',
+		GUEST_SNAPSHOTS: 'Konuk Fotoğrafları',
+	},
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Bu rezervasyon artık mevcut değildir.',
+		DIFFERENT_SLOT: 'Lütfen farklı bir rezervasyon seçin.',
+		CTA: 'Başka bir rezervasyon seçin',
+	},
+	COOKIE_BANNER: {
+		DESKTOP:
+			'#{domainCapitalised}, web sitesi yolculuğunuzu geliştirmek için çerezleri kullanır.',
+		MOBILE: 'Çerezler çalışıyor.',
+		LEARN_MORE: 'Daha fazla bilgi edinin',
+	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Ara',
+		EXPERIENCES_AND_CITIES: 'deneyimler ve şehirler',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubai',
+		VATICAN_MUSEUMS: 'Vatikan Müzeleri',
+		ROME: 'Roma',
+		EIFFEl_TOWER: 'Eyfel Kulesi',
+		PARIS: 'Paris',
+	},
+	TOP_100: 'İlk 100',
+	ASIA: 'Asya',
+	AFRICA: 'Afrika',
+	EUROPE: 'Avrupa',
+	NORTH_AMERICA: 'Kuzey Amerika',
+	SOUTH_AMERICA: 'Güney Amerika',
+	OCEANIA: 'Okyanusya',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Dünya çapındaki tüm şehirleri keşfedin',
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Dünya çapında yapılacak en iyi aktiviteler keşfedin',
+	SECTION: 'Bölüm',
+	SELECTION_LABEL: 'Bu bölümdeki en iyi koltuklar',
+	SELECTION_LABEL_SINGULAR: 'Bu bölümdeki en iyi koltuk',
+	CLICK_ON_SEATMAP: 'Koltuklarınızı görüntülemek için aşağıya dokunun',
+	TICKET: 'Bilet',
+	SELECT_GUESTS: 'Konuk Seçin',
+	ROW: 'Sıra',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Seçtiğiniz koltuklar artık mevcut değil. Lütfen farklı koltuklar seçin.',
+		FETCH_FAILED:
+			'Koltuklar seçilemedi. Lütfen tercih ettiğiniz gösteri saatini tekrar seçin.',
+		LOADING_TEXT: 'Koltuklarınızı Onaylayın',
+	},
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Tek yön',
+		ROUND_TRIP: 'Gidiş-dönüş',
+		FROM: 'başlangıç fiyatı',
+		TO: 'Varış noktası',
+		STANDARD_TICKET: 'Standart bilet',
+		FIRST_CLASS: 'First class',
+		SECOND_CLASS: 'İkinci sınıf',
+		BUSINESS_FIRST_CLASS_TICKET: 'Business first class bilet',
+		DAY_TRANSFER: 'Sabah transferi',
+		NIGHT_TRANSFER: 'Gece transferi',
+		TRAVEL_ANY_TIME:
+			'Çalışma saatleri içinde istediğiniz zaman seyahat edin',
+		ONE_WAY_TRANSFER: 'Tek yön transfer',
+		ROUND_TRIP_TRANSFER: 'Gidiş-dönüş transfer',
+		WHERE_FROM: 'Nereden?',
+		WHERE_TO: 'Nereye?',
+		TICKET_TYPE_UNAVAILABLE: 'Bulunamadı',
+		NO_TRIPS_FOUND: 'Gezi bulunamadı',
+		TRY_RESETTING_FILTERS:
+			'Sonuçları görmek için filtreleri sıfırlamayı deneyin',
+		RESET_FILTERS: 'Filtreleri sıfırla',
+		READ_LESS: 'Daha az görüntüle',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE: 'Sadece bir bilet türü mevcuttur',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Yalnızca bir hedef mevcuttur',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Sadece bir havaalanı mevcuttur',
+		SELECT_YOUR_TICKET: 'Biletinizi seçin',
+	},
+	PRIVATE_AIRPORT_TRANSFER: {
+		SEARCH: 'Ara',
+		SELECT_PICKUP: 'Servis kalkış noktası seçin',
+		FROM: 'Nereden?',
+		TO: 'Nereye?',
+		SELECT_DROPOFF: 'Servis varış noktası seçin',
+		ENTER_DESTINATION: 'Varış noktanızı girin',
+		PICKUP_DATE: 'Araç servis tarihi',
+		ONWARD_JOURNEY: 'Devam eden seyahat',
+		SELECT_DATE: 'Tarih seçin',
+		PICKUP_TIME: 'Servis kalkış saati',
+		SELECT_TIME: 'Saat seçin',
+		GUEST: 'Konuk',
+		GUESTS: 'Konuklar',
+		ADD_GUESTS: 'Ziyaretçi ekle',
+		SHOWING_TRANSFERS_FOR: 'Transferler görüntüleniyor:',
+		ALL_TRANSFERS_INCLUDE: 'Tüm transferlerimize şunlar dahildir:',
+		AIRCON_VEHICLES: 'Klimalı araçlar',
+		FREE_HOUR_WAITING: 'Ücretsiz 1 saatlik bekleme süresi',
+		ENG_SPEAKING_DRIVER: 'İngilizce konuşan sürücüler',
+		HOW_THIS_WORKS: 'Peki bu nasıl yapılır?',
+		BOOK_ONLINE: 'Online rezervasyon yapın',
+		RECIEVE_CONFIRMATION: 'Onay ve sürücü bilgilerini edinin',
+		MEET_DRIVER: 'Sürücünüzle buluşun',
+		ENJOY_RIDE: 'Yolculuğunuzun tadını çıkarın',
+	},
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: '#{domainCapitalised} cüzdan ile kredilerinize erişin',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Kredileriniz #{domainCapitalised} cüzdanınızda güvenli bir şekilde saklanır. Bakiyenizi görmek için giriş yapın: ',
+		CREDITS_SECURE:
+			'Kredileriniz #{domainCapitalised} cüzdanınızda güvenli bir şekilde saklanır. Cüzdan bakiyenizi görüntülemek için giriş yapın.',
+	},
+	PAYABLE_PER_PERSON: 'Kişi başı ücret',
+	UPCOMING_DESTINATIONS: 'Gelecek rotalar',
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: 'Seçenekleriniz',
+		READ_MORE: 'Devamını oku',
+		READ_LESS: 'Daha az görüntüle',
+		STAY_INFORMED: 'Bilmeniz gerekenler',
+		SINGLE_TIME: 'Uygun saat aralığı',
+		VISIT_ANYTIME: 'İstediğiniz zaman giriş yapın',
+		SELECT_PAX: 'Konuk seçin',
+		GUEST: 'guest',
+		GUESTS: 'guests',
+		HIDE_INCLUSIONS: 'Hizmet kapsamındakileri gizle',
+		VIEW_INCLUSIONS: 'Hizmet kapsamındakileri görüntüle',
+	},
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'İncele ve ödeme yap',
+		AMOUNT_SAVED: 'Harika, {0} tasarruf ettiniz!',
+		ORDER_DETAILS: 'Sipariş detayları',
+		BILLABLE_CURRENCY_WARNING:
+			'{0} cinsinden ödeme yapıyorsunuz ve toplam tutar {1}. Ödeyeceğiniz toplam tutar, bankanızın döviz kurlarına bağlı olarak biraz farklılık gösterebilir.',
+		VIEW_MORE: 'Daha fazla görüntüle',
+		VIEW_LESS: 'Daha az görüntüle',
+		EMAIL_DESTINATION: 'Biletleriniz {0} adresine gönderilecektir',
+		UNAVAILABLE_OPTION: 'Başka seçenek bulunmamaktadır',
+		COUPON_APPLIED_SUCCESS: '{0} başarıyla uygulandı',
+		YAY: 'Harika!',
+		WITH: 'with',
+		PAY_WITH_CARD_TYPE: 'Kredi kartı veya banka kartı ile öde',
+		ENTER_PROMO_CODE: 'Promosyon kodunu girin',
+		PROMO_CODE: 'Promosyon kodu',
+		OTHER_PAYMENT_OPTIONS: 'Diğer ödeme seçenekleri',
+	},
+	RECOMMENDED_DURATION: 'Önerilen Süre',
+	ADDRESS: 'Adres',
+	ALSO_KNOWN_AS: 'Bilinen diğer ismi',
+	YEAR_OPENED: 'Açılış yılı',
+	FOUNDED_BY: 'Kurucusu',
+	VISITORS_PER_YEAR: 'Yıllık ziyaretçi sayısı',
+	EXPECTED_WAIT_TIME_STANDARD: 'Tahmini bekleme süresi - Standart',
+	UNESCO_STATUS: 'Unesco statüsü',
+	ARCHITECTURE_STYLE: 'Mimari tarz',
+	PEAK_OFF_PEAK_WAIT_TIME: '{0} (Yoğun), {1} (Yoğunluk Dışı)',
+	GREAT_FOR: 'Bunlar için mükemmel',
+	DID_YOU_KNOW: 'Biliyor muydunuz?',
+	ABOUT_POI_NAME: '{0} Hakkında',
+	WHY_VISIT_POI_NAME: '{0} neden ziyaret edilmeli?',
+	HIGHLIGHTS: 'Öne Çıkanlar',
+	PRO_TIPS_TO_PICK: 'Seçim yapmanıza yardımcı olacak profesyonel ipuçları',
+	PLAN_YOUR_VISIT: 'Seyahatinizi planlayın',
+	GETTING_THERE: 'Ulaşım',
+	ENTRANCES: 'Girişler',
+	TIMINGS: 'Saatler',
+	AMENITIES: 'Hizmetler',
+	ACCESSIBILITY: 'Erişilebilirlik',
+	RESCTRICTED_ITEMS: 'Yasaklı Eşyalar',
+	DRESS_CODE: 'Kıyafet kuralları',
+	NEAREST_BUS_STOP: 'En yakın Otobüs durağı',
+	NEAREST_METRO_STATION: 'En yakın Metro istasyonu',
+	NEAREST_TRAIN_STATION: 'En yakın Tren istasyonu',
+	NEAREST_PARKING: 'En yakın Park yeri',
+	NEAREST_TRAM_STATION: 'En yakın Tramvay istasyonu',
+	NOT_ALLOWED: 'İzin verilmeyenler',
+	GUEST_GUIDELINES: 'Ziyaretçi kuralları',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Duraklar ve yakınlardaki gezilecek yerler',
+		HOP_ON_OFF_AT: '{0} durak arasında istediğiniz gibi inin ve binin',
+		TIMINGS_FREQUENCY: 'Sefer saatleri ve sıklığı',
+		TOUR_DURATION: 'Tur süresi',
+		EVERY_X_MINS: 'Her {0}',
+		VIEW_LOCATION: 'Konumu Görüntüle',
+		TOP_ATTRACTIONS: 'Gezilecek gözde turistik yerler',
+		ROUTES_SCHEDULES: 'Rotalar ve Program',
+		NEED_TO_KNOW: 'Bilmeniz gerekenler',
+		GALLERY: 'Galeri',
+		SELECT_PREFFERED_TOUR: 'Tercih ettiğiniz turu seçin',
+		SELECT_A_TOUR: 'Tur seç',
+		SELECT_TOUR_TO_CONTINUE: 'Devam etmek için bir tur seçin',
+		HOP_ON_OFF_ANYTIME: 'İstediğiniz zaman inip binin',
+		SELECT_PREFFERED_TIME: 'Saat seçin',
+		SELECT_TIMESLOT: 'Bir zaman aralığı seçin',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Devam etmek için bir zaman aralığı seçin',
+		SHOW_ALL_PHOTOS: 'Tüm fotoğrafları görüntüle',
+		NEXT_ON: 'Sonraki',
+		OFF_PERCENT: '%{0} indirim',
+		CONTENT_TABS: {
+			Inclusions: 'Hizmet Kapsamındakiler',
+			Routes: 'Rotalar',
+			Details: 'Detaylar',
+			Reviews: 'Yorumlar',
+		},
+		TIMMINGS: 'Saatler',
+		BOARDING_POINTS: '{0} kalkış noktası',
+	},
+	BROADWAY_FEE: 'Fiyata {0} hizmet bedeli dahildir',
+	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Sesli rehber ücreti',
+		CANCELLATION_INSURANCE_FEE: 'İptal sigortası ücreti',
+		CONVENIENCE_FEE: 'Hizmet kolaylık ücreti',
+		HELIPORT_FEE: 'Heliport ücreti',
+		PRIORITY_BOARDING: 'Öncelikli biniş',
+		SERVICE_CHARGE: 'Hizmet bedeli',
+		SERVICE_TAX: 'Hizmet vergisi',
+		TAX: 'Vergi',
+		VAT: 'KDV',
+		VENDOR_SERVICE_FEE: 'Bayi hizmet bedeli',
+		INTREPID_MEUSEUM: 'Intrepid Müzesi',
+		SEAT_RESERVATION_FEE: 'Koltuk rezervasyon ücreti',
+		FEE: 'Rezervasyon Ücreti',
+	},
+	COMMON_PAX_AVAILABILITY:
+		'Üzgünüz, bu deneyim için yalnızca {0} bilete kadar rezervasyon yapabilirsiniz.',
+	PAX_AVAILABILITY:
+		'Üzgünüz, bu deneyim için yalnızca {0} {1} bilete kadar rezervasyon yapabilirsiniz.',
+	RECOMMENDATIONS_PAGE: {
+		DISCOUNT_REMOVAL_WARNING:
+			'Emin misiniz? Ekstra %{0} indirim fırsatını kaçıracaksınız.',
+		VIEW_DETAILS: 'Detayları görüntüle',
+		HIDE_DETAILS: 'Detayları gizle',
+		DISCOUNT_UNLOCKED_SUCCESSFULLY: 'Harika! Ekstra %{0} tasarruf ettiniz',
+		POWERED_BY: 'powered by',
+		ADD_MORE_EXPERIENCES: 'Daha fazla deneyim ekle',
+		SELECT_PREFERENCE: 'Tercih seçin',
+		EXPERIENCE_ADDED: 'Deneyim eklendi',
+		ADD: 'Ekle',
+		SELECT: 'Seç',
+		ADD_GUESTS: 'Ziyaretçi ekle',
+		COULD_NOT_ADD_EXP: 'Deneyim eklenemedi. Tekrar dene.',
+		REMOVE_EXPERIENCE: 'Deneyimi kaldır',
+		EXPERIENCE_REMOVED: 'Deneyim kaldırıldı',
+		REVIEW_PAY: 'Tek bir adım kaldı! İncele ve ödeme yap.',
+		YOU_ARE_SAVING_X: '#{domainCapitalised} ile {0} tasarruf ediyorsunuz',
+		ALL_DONE: 'Her şey hazır! {0} sizi bekliyor.',
+		ADD_ON_PRODUCT_REMOVED: 'Ek hizmet kaldırıldı',
+		REMOVE_ADD_ON: 'Ek hizmet kaldırılsın mı?',
+		NO_LONGER_A_PART: 'Ek hizmet artık siparişinize dahil değildir',
+		ELEVATE_YOUR_EXP_WITH: 'Deneyiminizi bir üst seviyeye çıkarın:',
+		ADD_ONS: 'ek hizmetler',
+		ADD_ONS_HEADING: 'Ek hizmetler',
+		ORDER_SUMMARY: 'SİPARİŞ ÖZETİ',
+		ADD_NOW_SAVE_BIG:
+			'{0} gezinizde daha fazlasını keşfetmeli ve deneyimlemelisiniz. Şimdi ekleyin ve büyük oranda tasarruf edin.',
+		LIMITED_OFFER: 'Yalnızca bugün için geçerli sınırlı süreli teklif',
+		OFFER_DISCOUNT: 'İndirim fırsatı',
+	},
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: '{0} bilet için toplam tutar',
+		PLURAL: '{0} bilet için toplam tutar',
+	},
+	CHALLENGE_MODAL_HEADER: 'Ödeme doğrulaması',
+	DISCOUNT: {
+		CREDITS: '#{domainCapitalised} kredileri',
+		PROMO: 'Promosyon kodu indirimi',
+	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Oturum açma işlemi iptal edildi. Oturum açma penceresi kapatıldı. Lütfen tekrar deneyin.',
+		ACCOUNT_DISABLED:
+			'Google hesabınız devre dışı bırakılmış veya kısıtlanmış. Lütfen hesap durumunuzu kontrol edin veya başka bir hesapla giriş yapmayı deneyin.',
+		PERMISSION_DENIED:
+			'Talep edilen izinleri reddettiniz. Devam etmek için lütfen oturum açma sırasında izinleri onaylayın.',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'Bir arkadaşınız için mi rezervasyon yapıyorsunuz? Bilgilerini girin.',
+		SUB_HEADING_REMAINING:
+			'Sorunsuz erişim için her ziyaretçinin adını ekleyiniz.',
+	},
+	RE_SEE_GO_WE: 'Ayrılmak istediğinize emin misiniz?',
+	SAD_TO_SEE: 'Gittiğinizi görmek bizi üzüyor!',
+	ACCOUNT_DELETE_TEXT_1:
+		'Hesabınızın silinmesiyle rezervasyon geçmişinizi, kayıtlı bilgilerinizi, #{domainCapitalised} kredilerinizi ve diğer tüm avantajlarınızı kaybedersiniz. Hesabınız silindikten sonra bu veriler kurtarılamaz, ancak her zaman yeni bir hesap oluşturabilirsiniz.',
+	ACCOUNT_DELETE_TEXT_2:
+		'Bekleyen rezervasyonlara veya geri ödemelere artık erişilemeyecektir; ayrıca rezervasyonlar veya iptallerle ilgili çözülmemiş sorunlar varsa #{domainCapitalised} hesap silme işlemini erteleyebilecektir. Aktif rezervasyonlar ve aktif talepler için yapılacak bilgilendirmeler, süreleri dolana kadar devam edecektir. Sorularınız için bize support@#{domainLowercase}.com adresinden ulaşabilirsiniz.',
+	ACCOUNT_DELETE_TEXT_3:
+		'Güvenlik, dolandırıcılığın önlenmesi, yasal mevzuata uyulması veya yasaların gerektirdiği diğer meşru nedenlerle #{domainCapitalised} bazı verileri saklayabilir.',
+	PROCESSING_DELETION: 'Talebiniz işleme alınıyor',
+	PLEASE_PAGE_DO_CLOSE: 'Lütfen bu sayfayı kapatmayın veya yenilemeyin.',
+	REQUEST_SUCCESSFUL: 'Talep Kabul Edildi',
+	THANK_HEADING_YOU_FOR:
+		'Bizimle seyahat etmeyi tercih ettiğiniz için teşekkür ederiz!',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Hesabınız 30 gün içinde silinecektir. Aynı e-posta adresini kullanarak üye girişi yaparsanız sizin için yeni bir hesap oluşturulacağını lütfen unutmayın.',
+	PLEASE_NOTE_USING_SIGN:
+		'Aynı e-posta adresini kullanarak üye girişi yaparsanız sizin için yeni bir hesap oluşturulacağını lütfen unutmayın.',
+	OKAY: 'Tamam',
+	GOT_IT: 'Anladım',
+	REQUEST_FAILED: 'Talep reddedildi',
+	WERE_DELETION_INITIATE_REQUEST:
+		'Bir hata nedeniyle kayıt silme talebinizi başlatamadık. Silme işlemini manuel olarak başlatmak için lütfen privacy@#{domainLowercase}.com adresinden bize ulaşın',
+	DELETE_ACCOUNT: 'Hesabı Sil',
+	DELETE: 'Sil',
+	CANCEL: 'İptal',
+	SETTINGS: 'Ayarlar',
+	DAY_TRIPS: {
+		BANNER: {
+			SUBTEXT:
+				'Planlama stresinden kurtulun. Sizin için her detayı düşündük - özel seyahat programı, konforlu transferler ve uzman rehberler. Güçlük çekmeden gezip görmenin en iyi yolu.',
+		},
+		WHY_WITH_HO: {
+			TITLE: '#{domainCapitalised} ile stressiz rezervasyon yapın',
+			CURATED_EXPERIENCES: {
+				TITLE: 'Özenle seçilmiş deneyimlerle kolayca karar verebilirsiniz. ',
+				DESCRIPTION:
+					'Unutulmaz bir seyahat geçirmeniz için transferlerden yemeklere kadar her ayrıntıyı düşünüyoruz.',
+			},
+			EXPERT_GUIDES: {
+				TITLE: 'Gezinizi yerel bir uzman eşliğinde deneyimleyin.',
+				DESCRIPTION:
+					'Rehberlerimiz her geziyi birbirinden değerli bilgiler ve ilginç hikayelerle zenginleştirmektedir.',
+			},
+			FLEXI_CANCELLATION: {
+				TITLE: 'Maksimum esneklikle huzur dolu bir deneyimin keyfini çıkarın ',
+				DESCRIPTION:
+					'Hayatta her şey olabilir, ancak ücretsiz iptal veya kolay yeniden planlama olanaklarıyla sizlere güvence sunuyoruz.',
+			},
+			GUEST_SUPPORT: {
+				TITLE: '7/24 kesintisiz destek ile hizmetinizdeyiz',
+				DESCRIPTION:
+					'Ekibimizin size bir telefon ya da mesaj kadar yakın olduğunu bilerek gönül rahatlığıyla seyahat edin.',
+			},
+		},
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: '{0} milyondan fazla gezgin bizi tercih ediyor',
+				SUBTITLE_WITH_REVIEWS:
+					'Gerçek gezginlerin gerçek yorumlarını okuyun',
+				SUBTITLE_WITHOUT_REVIEWS: 'Birinci sınıf deneyimler sunuyoruz',
+			},
+			HEADOUT_VERIFIED: {
+				TITLE: 'Rezervasyon için neden mi bizi seçmelisiniz?',
+				SUBTITLE: 'Zahmetsiz seyahatler. Nasıl olduğunu öğrenin.',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE:
+			'{0} noktasında daha fazla destinasyon keşfedin',
+	},
+	MANAGE_BOOKING_TITLE: '#{domainCapitalised}: Rezervasyon Yönetim Sayfası',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} tasarruf',
+		SUFFIX: '%{0} indirim uygulandı!',
+	},
+	USER_CURRENCY_PAYABLE: 'Ödenecek tutar {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: "Etkileyici sokaklarda dolaşın, Seine Nehri kıyısında makaronların tadına bakın ve ışıltılı Eyfel Kulesi'ni hayranlıkla izleyin.",
+		DUBAI: "Burj Khalifa'ya çıkın, altın sarısı çöllerde gezinin, çarşılarda alışveriş yapın ve Jumeirah plajlarında dinlenin.",
+		ROME: "Trevi Çeşmesi'nde bozuk para atın, Kolezyum'u keşfedin ve İspanyol Merdivenleri'nde gelato yiyin.",
+		SINGAPORE:
+			"Marina Körfezi'nde gezin, seyyar satıcı merkezlerinde sokak yemeklerinin tadına bakın ve fütüristik bahçelere hayran kalın.",
+		BARCELONA:
+			"Las Ramblas bölgesinde gezintiye çıkın, Sagrada Familia'ya hayran kalın, tapas yiyin ve Akdeniz güneşinin tadını çıkarın.",
+	},
+	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Uzmanlardan tavsiyeler alın',
+	PLAN_YOUR_TRIP: 'Seyahatinizi planlayın',
+	YOUR_TRAVEL_GUIDE_FOR_CITY: '{0} için seyahat rehberiniz',
+	TYPE_SOMETHING: 'Metin girin...',
+	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: 'E-posta başarıyla gönderildi',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' bültene abone olun: ',
+	ENTER_A_VALID_EMAIL_ID: 'Geçerli bir e-posta adresi girin',
+	SIGN_UP_FOR_THE_LATEST: 'En güncel {0} seyahat rehberleri için kaydolun',
+	GET_A_FREE_CITY_GUIDE:
+		'11 binden fazla makaleden oluşan ÜCRETSİZ şehir rehberi edinin',
+	TRAVEL_TIPS_TO_YOUR_INBOX:
+		'{0} seyahat ipuçları, bloglar ve programlar doğrudan gelen kutunuza gönderilir.',
+	HANDPICKED_ITINERARIES: 'Özenle seçilmiş seyahat programları',
+	MOST_LOVED_ITINERARIES: 'Misafirlerimizin en sevdiği seyahat rotaları',
+	DAY_PLAN: 'GÜNLÜK PLAN',
+	CITY_IN_FOCUS: '{0} şehrini keşfedin',
+	SAVE_AT_LEAST_10: 'En az %10 tasarruf edin',
+	TOP_OFFERS: 'En popüler teklifler',
+	GUARANTEED_SAVINGS: 'Tasarruf garantisi',
+	TOP_OFFERS_TODAY: 'Bugünkü en popüler teklifler',
+	DEAL_OR_NO_DEAL: 'Var mısınız, yok musunuz?',
+	EXPLORE_CITY_LIKE_LOCAL: '{0} şehrini yerel gibi keşfedin',
+	TIPS_TRICKS_AND_MORE: 'Tavsiyeler, özel bilgiler ve daha fazlası',
+	BEST_SEATS: 'Bu bölümdeki en iyi bitişik koltuklar',
+	DETAILED_DUBAI_ITINERARY: 'Detaylı {0} Programı',
+	FEEDBACK: {
+		OR: 'VEYA',
+		PLEASE_ENTER_NAME: 'Lütfen tam adınızı girin',
+		FILE_SIZE_UPLOAD: 'En fazla 3 görsel/video yükleyebilirsiniz.',
+		MIN_CHARS: '*minimum 30 karakter',
+		DRAG_AND_DROP_MESSAGE:
+			'Dosyanızı sürükleyip bırakın veya yüklemek için buraya tıklayın',
+		FEEDBACK_TITLE: 'Geri bildirim',
+		FEEDBACK_PLACEHOLDER:
+			'Tüm düşüncelerinizi ve önerilerinizi detaylı olarak bizimle paylaşın',
+		PHOTOS: 'Fotoğraflar',
+		MAX_SIZE: '*maksimum boyut 10MB',
+		SUBMIT: 'Gönder',
+		ENTER_EMAIL: 'E-posta adresinizi girin',
+		ENTER_NAME: 'Tam adınızı girin',
+		ENTER_BOOKING_ID: 'Rezervasyon numaranızı girin',
+		THANKS_FEEDBACK:
+			'Geri bildiriminiz için teşekkür ederiz. Bu sayede daha iyi deneyimler oluşturabiliyoruz.',
+		YOUR_FEEDBACK: 'Geri bildiriminiz gelişmemize yardımcı oluyor!',
+		EMAIL_BOOKING_ERROR:
+			'Lütfen e-posta adresinizi veya rezervasyon numaranızı girin',
+		PLEASE_ENTER_FEEDBACK:
+			'Lütfen geri bildiriminizi en az 30 karakter olacak şekilde yazın.',
+	},
+	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} keşfi: Seyahat rehberi',
+
+	// POI Additional Info Banner
+	CLOSED_ON: 'Kapalı olan günler',
+	FREE_ENTRY_ON: 'Girişin ücretsiz olduğu günler',
+	AND: 'and',
+	TIMEZONE_INFO:
+		'Belirtilen saatler, tesisin yerel saat dilimine göre ayarlanmıştır.',
+
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Bu tarihler tükenmek üzere - hemen rezervasyon yapın!',
+			SELLING_OUT_FAST: 'Hızla tükeniyor',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST: 'Bu biletler hızla tükeniyor!',
+			CONFIRM_YOUR_TICKETS: 'Tükenmeden biletlerinizi onaylayın',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Sadece {0} bilet kaldı - tükenmeden rezervasyon yapın!',
+			X_TICKETS_LEFT_SINGULAR: '{0} bilet kaldı',
+			X_TICKETS_LEFT: '{0} bilet kaldı',
+		},
+	},
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Esnek iptal',
+		DESCRIPTOR_SUBTEXT:
+			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz, ufak bir ücret karşılığında tam iade alırsınız.',
+		KNOW_MORE: 'Daha fazla bilgi edinin',
+		FULL_REFUND: 'Tam iade',
+		INSTANT: 'Anında',
+		NO_QUESTIONS: 'Hiçbir soru sorulmaz',
+		TNC: 'Şartlar ve koşullar',
+		ELIGIBILITY:
+			'Uygunluk: Esnek iptal planı, rezervasyon sırasında seçilmeli ve satın alınmalıdır.',
+		CANCELLATION_DEADLINE:
+			'Son iptal tarihi: Rezervasyon, deneyimin başlangıç saatinden 24 saat öncesine kadar iptal edilebilir.',
+		REFUND_AMOUNT:
+			'İade tutarı: Ödediğiniz orijinal rezervasyon tutarından iptal koruma ücreti çıkarılarak iade alırsınız. ',
+		NON_TRANSFERABLE:
+			'Devredilemez: Sadece bu rezervasyon için geçerlidir.',
+		GUIDELINES:
+			'Kurallar: Konuğun iptalden önce biletin herhangi bir kısmını kullanması durumunda bu plan geçersiz hale gelir. Bu tür durumlarda, standart iptal politikaları geçerlidir ve ek bir iade yapılmaz.',
+		FLEXI_CANCEL_AT: 'Sadece şu saate kadar esnek iptal: {0}',
+		INSTANT_REFUND:
+			'Deneyimin başlangıç saatinden {0} saat önce iptal ederseniz anında tam iade yapılır. ',
+		FLEXIBLE_CANCELLATION_FEE: 'Esnek iptal ücreti',
+		TICKETS_CONFIRMED:
+			'Biletleriniz onaylanmıştır! Rezervasyonunuzu güvende tutmak için, biletler deneyim başlangıç saatinden 24 saat önce görünür olur.',
+		PROTECTED_UNTIL: '{0} tarihine kadar korunur',
+	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
+	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Açılış Günü',
+		TOP_SHOWS: 'Gösteriler',
+		NEW: 'Yeni',
+		MUSICALS: 'Müzikaller',
+		PLAYS: 'Oyunlar',
+		KIDS: 'Çocuklar',
+		IMMERSIVE_THEATRE: 'Sürükleyici',
+		MORE_SHOWS: 'Daha fazla',
+		SEE_MORE_CTA_LABEL: 'Diğer {0} gösteri',
+	},
+
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'REZERVASYON NO.: {0}',
+		PAYMENT_FAILED: 'Ödeme işlemi başarısız',
+		PAYMENT_FAILED_DESC:
+			'Teknik bir sorun nedeniyle ödeme işlemi başarısız oldu. Lütfen tekrar deneyin ya da devam etmek için farklı bir ödeme yöntemi seçin.',
+		SECURED: 'Endişelenmeyin, yeriniz rezerve edildi!',
+		SPOT_RESERVED: 'Endişelenmeyin, yeriniz için kalan rezerve süresi',
+		RETRY_PAYMENT_CTA: 'Ödemeyi tekrar dene',
+		CANCEL_BOOKING_CTA: 'Rezervasyonu iptal et',
+		KEEP_CTA: 'Rezervasyonumu iptal etme',
+		BOOKING_DETAILS: 'Rezervasyon detayları',
+		CANCEL_HEADING:
+			'Rezervasyonunuzu iptal etmek istediğinize emin misiniz?',
+		CANCEL_DESC:
+			'Bu işlem, mevcut rezervasyonunuzu iptal eder. Yeriniz diğer ziyaretçiler için açılacak ve yeniden rezervasyon yapmanız gerekecektir. Kontenjan garantisi yoktur.',
+		RETRY_PAYEMENT_WITH: 'Ödemeyi farklı bir yöntemle tamamlayın',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Kayıtlı Kartlar',
+		CHECKBOX: {
+			LABEL: 'Sonraki ödemeleriniz için kart bilgilerinizi güvenle kaydedin.',
+			KNOW_MORE: 'Daha fazla bilgi',
+		},
+		INFO: {
+			TEXT: 'Kart bilgilerinizi güvenle kaydedin',
+			SUBTEXT1:
+				'Kart bilgileriniz sektör standardında koruma ile şifrelenir ve güvenli bir şekilde saklanır.',
+			SUBTEXT2:
+				"Kayıtlı kartları dilediğiniz zaman #{domainCapitalised} üzerindeki 'Hesap' ayarlarınızdan kolayca kaldırabilirsiniz.",
+			SAFE_AND_TRUSTED: 'Güvenli işlem',
+			FASTER_CHECKOUT: 'Daha hızlı ödeme',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Kart güvenlik kodu',
+			CONTENT:
+				'Çoğu kartın arkasındaki 3 haneli numara (Yalnızca Amex için: öndeki 4 haneli numara)',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Kayıtlı kart kaldırıldı',
+			FAILED_TOAST_MESSAGE:
+				'Seçtiğiniz kart kaldıralamadı. Tekrar deneyin',
+			MODAL_TITLE: 'Bu kartı kaldırmak istediğinizden emin misiniz?',
+			MODAL_SUBTITLE:
+				'Bu işlem, kartınızı ({0} ile biten) kayıtlı ödeme yöntemlerinden kaldıracaktır. Sonraki ödemeler için kart bilgilerinizi yeniden girmeniz gerekecektir.',
+			REMOVE: 'Kaldır',
+			CANCEL: 'İptal',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Kayıtlı kartlarınız burada görüntülenecek',
+			SUBTITLE:
+				'Ödeme sırasında kart bilgilerinizi sonraki ödemelerde kullanmak üzere güvenle kaydedebilirsiniz',
+		},
+		LOGIN_MODAL: {
+			TITLE: 'Kart kaydetmek için giriş yapın',
+			SUBTITLE: 'Güvenli ve daha hızlı ödeme deneyimi.',
+		},
+	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Başarıyla giriş yaptınız!',
+	SIGN_IN_FAILED: 'Giriş yapılamadı. Lütfen tekrar deneyin.',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Lütfen aşağıdaki seçenekler arasından seçim yapın',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Seçim yapın',
+};

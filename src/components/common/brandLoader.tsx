@@ -5,7 +5,7 @@ import PageLoader from 'Components/common/pageLoader';
 import { SvgLoader } from 'Components/common/svgPageLoader';
 
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { isWhitelabel } from 'Utils/hostUtils';
+import { checkIfWhitelabelledHost, isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHost, getSandboxID } from 'Utils/stateUtils';
 
@@ -20,10 +20,12 @@ export const BrandLoader = ({
 	showClosing?: boolean;
 	children?: React.ReactNode;
 }) => {
+	const host = useSelector(state => getHost(state));
 	const { hsid, isWhiteLableHost } = useSelector(state => ({
 		hsid: getSandboxID(state),
-		isWhiteLableHost: isWhitelabel({ host: getHost(state) }),
+		isWhiteLableHost: isWhitelabel({ host }),
 	}));
+	const isExperimentWhitelabelledHost = checkIfWhitelabelledHost(host);
 
 	const showHOInLoader = useMemo(() => {
 		const isDesktop = PlatformUtils.isDesktop();
@@ -34,6 +36,11 @@ export const BrandLoader = ({
 			!isWhiteLableHost
 		)
 			return false;
+
+		if (isExperimentWhitelabelledHost) {
+			return false;
+		}
+
 		const isTracked =
 			typeof window !== 'undefined'
 				? (window as any)['__is_loader_experiment_tracked']

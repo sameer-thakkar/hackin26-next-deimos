@@ -748,9 +748,10 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	})}/`;
 
 	const canonicalUrl = !isNoIndex ? bookingFlowUrl : experiencePageUrl;
+	const host = getHost(store.getState());
 
 	const helmetFunctions = {
-		title: getProductPageTitle(getProduct(store.getState(), id)),
+		title: getProductPageTitle(getProduct(store.getState(), id), host),
 		canonicalUrl,
 		metaDescription: getProductMetaDescription(
 			getProduct(store.getState(), id),
@@ -837,8 +838,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			product,
 			currentUrl,
 		});
-
-	const host = getHost(store.getState());
 
 	const showHopOnHopOffRevampExperiment =
 		hsid && hsid !== HSID_DEFAULT_VALUE

@@ -1,6 +1,7 @@
 import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
 
 import dayjs from 'Utils/dayjsUtil';
+import fetch from 'Utils/fetchWrapper';
 import { sanitiseURLProtocol } from 'Utils/imageUtils';
 import { hashCode } from 'Utils/integerUtils';
 import {
@@ -12,7 +13,7 @@ import type { TReview } from 'ReduxTypes/review';
 
 import { strings } from 'Constants/strings';
 
-import { addQueryParamsToUrl } from './urlUtils';
+import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from './urlUtils';
 
 /** ORIGINAL AUTHOR: Debanwita Mahato
  *
@@ -165,6 +166,7 @@ export const fetchFilteredReviews = async ({
 	reviewRatingFilter = null,
 	reviewSortType = EReviewSortType.MostRelevant,
 	hasMediaFilter = false,
+	state,
 }: {
 	id: string;
 	language: string;
@@ -172,6 +174,7 @@ export const fetchFilteredReviews = async ({
 	reviewRatingFilter?: EReviewRatingFilter | null;
 	reviewSortType?: EReviewSortType | null;
 	hasMediaFilter?: boolean | null;
+	state: any;
 }) => {
 	const params = {
 		language,
@@ -190,12 +193,14 @@ export const fetchFilteredReviews = async ({
 		}),
 	};
 
+	const baseURL = getApiCDNBaseUrlV2({ state });
+
 	const url = addQueryParamsToUrl(
-		`${process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS}/api/v6/tour-groups/${id}/reviews/`,
+		`${baseURL}/api/v6/tour-groups/${id}/reviews/`,
 		params,
 	);
 
-	const reviewsResponse = await fetch(new URL(url));
+	const reviewsResponse = await fetch(url);
 
 	return await reviewsResponse.json();
 };

@@ -12,6 +12,7 @@ import type { SectionNavigatorItem } from 'Components/desktop/sectionNavigator/i
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import { getCategoriesAndSubCategoriesInfo } from 'Utils/collectionsUtils';
 import { formatPrice } from 'Utils/gen';
+import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import {
 	isHOHOItinerary as checkIfHOHOItinerary,
 	isItineraryValid,
@@ -95,6 +96,7 @@ type ProductPageElementsProps = {
 	languageCode: string;
 	router: NextRouter;
 	booking?: any;
+	isWhitelabelledHost?: boolean;
 	pinnedReviews?: TReview[];
 	pinnedReviewsConfig?: TPinnedReviewsConfig;
 };
@@ -168,8 +170,8 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 	};
 
 	updateDocumentTitle = () => {
-		const { product } = this.props;
-		document.title = getProductPageTitle(product) || document.title;
+		const { product, host } = this.props;
+		document.title = getProductPageTitle(product, host!) || document.title;
 	};
 
 	setMachineTranslateCalloutBannerVisibility = () => {
@@ -189,6 +191,8 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			product,
 			currentCityCode,
 			changeLocalizedContentLanguage,
+			host,
+			isWhitelabelledHost,
 		} = this.props;
 		const productPrimaryCityCode = product.city.code;
 
@@ -202,7 +206,11 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			isContentTranslating: true,
 		}));
 		const [localizedStrings] = await Promise.all([
-			getLocalizationLabels({ lang }),
+			getLocalizationLabels({
+				lang,
+				whitelabelled: isWhitelabelledHost,
+				host: host!,
+			}),
 			fetchProduct({
 				id,
 				lang,
@@ -370,6 +378,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		state?.productStore?.[productStoreKey]?.[String(id)] || product;
 
 	const poiInfo = getPoiInfo(state, { tgid: id });
+	const host = getHost(state);
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host!);
 
 	return {
 		id,
@@ -398,6 +408,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		itineraryData: getItineraries(state, id)?.itineraries,
 		languageCode: getCurrentLanguageCode(state),
 		pricing: getPricing(state, id),
+		isWhitelabelledHost,
 		pinnedReviews: getReviewsFromStore(state?.reviewStore, id, 'pinned'),
 		pinnedReviewsConfig: getPinnedReviewsConfig(state, id),
 	};

@@ -18,6 +18,10 @@ import {
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/collectionsUtils';
 import {
+	checkIfWhitelabelledHost,
+	getWhitelabeledHostBasicInfo,
+} from 'Utils/hostUtils';
+import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
@@ -31,6 +35,7 @@ import {
 	getCollectionCardById,
 	getCollectionCardIdsByCategoryId,
 	getDeviceType,
+	getHost,
 	getSubCategoryFiltersDataByCategoryId,
 	isBot,
 } from 'Utils/stateUtils';
@@ -347,6 +352,15 @@ CategoryPage.getInitialProps = async ({
 			  })
 			: false;
 
+	const host = getHost(store.getState());
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+	const { brandName } = getWhitelabeledHostBasicInfo(host);
+	let domain = 'Headout';
+
+	if (isWhitelabelledHost) {
+		domain = brandName;
+	}
+
 	return {
 		categoryId: id,
 		location,
@@ -360,7 +374,7 @@ CategoryPage.getInitialProps = async ({
 		serverPrismicLongFormContent,
 		productListLimit,
 		helmetFunctions: {
-			title: metaTitle || `${heading} | Headout`,
+			title: metaTitle || `${heading} | ${domain}`,
 			metaDescription,
 			canonicalUrl: `${getCategoryCanonicalUrl({
 				urlSlugs,

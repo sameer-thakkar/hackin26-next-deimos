@@ -28,6 +28,7 @@ export const useReviews = ({
 	initialReviewSortType = EReviewSortType.MostRelevant,
 	initialReviewRatingFilter = null,
 }: TUseReviewsProps) => {
+	const reduxState = useSelector(state => state);
 	const [showCount, setShowCount] = useState(initialShowCount);
 	const [numberOfTimesShowMoreClicked, setNumberOfTimesShowMoreClicked] =
 		useState(0);
@@ -74,6 +75,7 @@ export const useReviews = ({
 					reviewRatingFilter,
 					reviewSortType,
 					hasMediaFilter,
+					state: reduxState,
 				});
 
 				setIsFetching(false);

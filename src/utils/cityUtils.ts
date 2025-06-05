@@ -1,6 +1,7 @@
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
 
 import { isServer } from 'Utils/envUtils';
+import fetch from 'Utils/fetchWrapper';
 import { read, write } from 'Utils/localStorageUtils';
 import { replaceNotAlphaNumbericWithHyphen } from 'Utils/stringUtils';
 import { getApiCDNBaseUrlV2, getApiString } from 'Utils/urlUtils';

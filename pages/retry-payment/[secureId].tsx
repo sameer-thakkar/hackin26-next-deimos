@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import Head from 'next/head';
 import cookie from 'nookies';
 
@@ -17,6 +18,7 @@ import { useFetchAndSetFingerprint } from 'Hooks/useFetchAndSetFingerprint';
 import { trackPageView } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getProductPageTitle } from 'Utils/productUtils';
+import { getHost } from 'Utils/stateUtils';
 
 import { fetchItineraryDetails } from 'Thunks/itinerary';
 import { changePage } from 'Actions/page';
@@ -39,7 +41,8 @@ const PaymentRetry = (props: TPaymentRetryProps) => {
 	const { coupon, bookings } = itineraryDetails ?? {};
 	const bookingId = bookings?.[0]?.id;
 	const { product } = useBookingState();
-	const title = getProductPageTitle(product);
+	const host = useSelector(state => getHost(state));
+	const title = getProductPageTitle(product, host);
 
 	useFetchAndSetFingerprint();
 	usePaymentGateway();

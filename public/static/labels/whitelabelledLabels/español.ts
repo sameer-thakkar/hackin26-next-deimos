@@ -1,0 +1,3782 @@
+import { ES as ES_AQUA } from '@headout/aqua/src/constants/labels/español';
+
+import { getWhitelabeledHostBasicInfo } from 'Utils/hostUtils';
+import { getValueFormattedLabels } from 'Utils/localizationUtils';
+
+export const ES = (host: string) => {
+	const { brandName } = getWhitelabeledHostBasicInfo(host);
+	const replacementsMap = {
+		domainCapitalised: brandName,
+		domainUppercase: brandName.toUpperCase(),
+		domainLowercase: brandName.toLowerCase(),
+	};
+	return getValueFormattedLabels(ES_STRINGS_MAP, replacementsMap);
+};
+
+const ES_STRINGS_MAP = {
+	...ES_AQUA,
+	OR: 'o',
+	AT: 'a las',
+
+	CTP_CFP_NOT_IN_YOUR_CITY: '¿No es la ciudad que estás buscando?',
+	CTP_CFP_FRET_NOT: 'No te preocupes, tenemos otras opciones para ti',
+	CTP_CFP_BESTSELLERS: {
+		title: 'Lo más vendido',
+		description: 'Echa un vistazo a nuestras experiencias más populares',
+	},
+	CTP_CFP_COLLECTIONS: {
+		title: 'Colecciones',
+		description: 'Descubre experiencias únicas en los mejores destinos',
+	},
+	BROWSE_BY_CATEGORIES: 'Busca por categoría',
+	CTP_CFP_TOP_TEN_EXP: 'Las mejores experiencias',
+
+	CTP_CFP_TOP_EXP_IN_CITY: {
+		title: 'Las mejores experiencias en {0}',
+		description: 'Actividades elegidas especialmente para ti',
+	},
+	CTP_CFP_THIS_WEEK_ONLY: 'Solo esta semana',
+	CTP_CFP_RECENTLY_CHECKED: 'Visto recientemente',
+	CONTINUE_BOOKING: 'Continuar con la reserva',
+
+	CITY_PAGE_TOP_EXP: 'Las mejores experiencias',
+	CITY_PAGE_TOP_ATTR: 'Las mejores atracciones',
+	ONE_EXP_TO_EXPLORE: '{0} experiencia por explorar',
+	TOTAL_EXPS_TO_EXPLORE: '{0} experiencias por explorar',
+
+	CTP_CFP_HEADOUT_PICKS: {
+		title: 'Principales recomendaciones de #{domainCapitalised}',
+		description: 'Actividades elegidas especialmente para ti',
+	},
+	CTP_STAY_AT_HOME_GIFT: {
+		title: 'El regalo perfecto para quedarse en casa',
+		description:
+			'¿Buscas el regalo perfecto para tus seres queridos que sea impresionante, fácil de comprar y seguro? Tenemos justo lo que estás buscando.',
+		CTA: 'Continuar',
+	},
+	/* ************* Tourlist Page *************** */
+	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
+	CP_SORT_POPULARITY: 'Más populares',
+
+	CP_PICKED_FOR_YOU: 'Seleccionados para ti',
+	CP_PRICE_LOW_HIGH: 'Precio (de menor a mayor)',
+	CP_PRICE_HIGH_LOW: 'Precio (de mayor a menor)',
+	WHAT_CUSTOMERS_LOVE: 'Las mejores reseñas de {0} en {1}',
+	CPEX_TITLE: '¿Aún no te decides? Elige de nuestra lista',
+	CPEX_VIEW_ALL: 'Ver todas las experiencias',
+
+	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
+	CPF_TITLE: 'Filtros',
+
+	CPF_SORT_BY: 'Ordenar por',
+	CPF_PRICE_RANGE: 'Rango de precios',
+	CPF_EVENT_DATE: 'Fecha',
+	CPF_EVENT_TIME: 'Horario',
+	CPF_CTA: 'Aplicar ahora',
+	CPF_RESET: 'Quitar filtros',
+
+	// timeFilters.jsx, image - https://imgur.com/eMd94jf.jpg
+	CPTF_MORNING: 'Mañana',
+
+	CPTF_NOON: 'Mediodía',
+	CPTF_EVE: 'Tarde',
+	CPTF_NIGHT: 'Noche',
+	CFP_OUR_COLLECTIONS: 'Nuestras colecciones',
+	CT_HEADER: 'Mejores ciudades',
+	TIME_ONWARDS: 'A partir de las {0}',
+	FROM_TO_TIME: 'De {0} a {1}',
+
+	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
+	STICKY_FOOTER: {
+		HEADING: {
+			PROFILE: 'Perfil',
+			COLLECTIONS: 'Colecciones',
+			HELP: 'Ayuda',
+			MORE: 'Más',
+			COMPANY: 'Empresa',
+			CITIES: 'Ciudades',
+			EXPLORE: 'Explorar',
+			SEARCH: 'Buscar',
+			ACCOUNT: 'Cuenta',
+			CATEGORIES: 'Categorías',
+			GETHELP: 'Atención 24/7',
+			ACCEPTED_PAYMENTS: 'Métodos de pago',
+		},
+	},
+	BBC_FROM: 'desde',
+	BBC_BEST_DISCOUNT: 'Hasta {0}% de descuento',
+	BBC_CTA_PICK_DATE: 'Selecciona una fecha',
+
+	BBC_CTA_SELECT_DATE: 'Selecciona una fecha',
+	BBC_BEST_PRICE: 'El mejor precio garantizado',
+	BBC_CASHBACK_INFO:
+		'Recibirás un {0} en cashback al reservar esta experencia. Los créditos se agregarán automáticamente a tu cuenta de #{domainCapitalised} y los podrás usar para futuras reservas con nosotros.',
+
+	BBC_LOGIN_INFO:
+		'Regístrate y obtén {0} en Cashback como créditos #{domainCapitalised}. ' +
+		'Los puedes utilizar para reservar tu próxima experiencia. Validez ilimitada. ',
+
+	ONLINE: 'En línea',
+	BBC_SAVE_DISCOUNT: 'Has ahorrado un {0} %',
+
+	LAST_ENTRY: 'Última admisión',
+	CLOSED: 'Cerrado',
+	OPERATING_HOURS: 'Horarios',
+	SELECT_SCHEDULE: 'Selecciona la opción deseada',
+	OPEN_TODAY: 'Abierto hoy: {0} - {1}',
+	OPENS_ON: 'Abre el {0} a las {1}',
+
+	//productCard.jsx
+	//Newly Arrived
+	PRODUCT_CARD: {
+		CASHBACK: '{0} en Cashback',
+		SAVE: 'Ahorra {0} %',
+
+		YOUR_PICK: 'Tu elección',
+	},
+
+	// contentBookButton.jsx
+	CBB_CHECK_AVAIL: 'Ver disponibilidad',
+	CBB_CTA: 'Comprar',
+
+	// suppoertcard.jsx, PPSC , pp-> Product page
+	PPSC_CONTACT_TITLE: '¿Tienes alguna pregunta?',
+	PPSC_CONTACT_DESC:
+		'No dudes en contactar a nuestro equipo de atención al cliente, disponible 24/7',
+	PPHP_PITCH_1:
+		'Página de confianza utilizada por más de 100 000 personas al mes',
+	PPHP_PITCH_2:
+		'Obtén los mejores precios y la mejor disponibilidad en todo momento',
+	PPHP_PITCH_3: 'Descubre más de 10 000 nuevas experiencias',
+
+	PPHP_PITCH_4:
+		'Revisa las reseñas de nuestros destinos y enamórate de las fotografías',
+
+	PPPR_SEE_TOP: 'Ver las mejores reseñas',
+
+	RATINGS: { singular: 'reseña', plural: 'reseñas' },
+
+	// productPageDescriptors.jsx, PPD
+	PPD_MOBILE_TICKET: 'Entrada electrónica',
+	PPD_FLEXI_DATE: 'Fechas flexibles',
+	PPD_OPENS_TODAY: 'Abre hoy: {0} - {1}',
+	PPD_CLOSES_AT: 'Cierra a las {0}',
+	PPD_EXTENDED_VALIDITY:
+		'Puedes acudir en cualquier momento hasta el {0} sin tener que preocuparte de fijar una fecha concreta.',
+	PP_HEADING_ADD_INFO: 'Información adicional',
+	PP_HEADING_SIMILAR_PROD: 'Experiencias similares a {0}',
+	PP_HEADING_MY_TICKETS: 'Mis entradas',
+
+	PPD_HOTEL_PICKUP: 'Traslados de hotel',
+	PPD_INSTANT_CONFIRMATION: 'Confirmación instantánea',
+	PPD_SKIP_LINE: 'Acceso sin colas',
+	FLEXIBLE_DURATION: 'Duración flexible',
+	PPD_FLEXIBLE_DURATION: 'Explora a tu ritmo',
+
+	PPD_FLEXIBLE_DURATION_SUBTEXT:
+		'Elige la hora de entrada y quédate el tiempo que quieras',
+
+	PPD_FREE_CANCEL: 'Cancelación gratuita',
+	PPD_AUDIO_GUIDE: 'Audioguía',
+
+	PPD_AUDIO_GUIDE_SUBTEXT:
+		'Mejora tu experiencia con una audioguía multilingüe',
+
+	PPD_GUIDED_TOUR: 'Visita guiada',
+	PPD_RETURN_TRANSFERS: 'Traslados incluidos',
+	PPD_MEALS_INCLUDED: 'Comidas incluidas',
+	PPD_MEALS_INCLUDED_SUBTEXT: 'Esta experiencia incluye una deliciosa comida',
+	PPD_VALIDITY: 'Validez ampliada',
+	PPD_GROUP_SIZE: 'Tamaño del grupo {0}',
+	PPD_VIEW_TIMINGS: 'Ver horarios',
+	PPD_OPEN_TODAY: 'Abre hoy',
+	PPD_OPENS_TOMORROW: 'Abre mañana',
+	PPD_OPENS_ON: 'Abre {0}',
+	PPRS_REVIEWS_WITH_COUNT: 'Valoraciones y reseñas ({0})',
+	PPPR_REVIEWS: 'Reseñas',
+	PPPR_OUT_OF_5: 'De 5',
+
+	GET_CASHBACK: 'Consigue {0} en cashback',
+	GET_CASHBACK_LONG: 'Consigue {0} en cashback al reservar esta experiencia',
+	GET_CASHBACK_HEADER:
+		'Consigue {0} de cashback en créditos de #{domainCapitalised}',
+	GET_CASHBACK_INFO: 'Utilízalos para ahorrar en tu próxima reserva',
+
+	// productPage.jsx, PP
+	PP_HEADING_HIGHLIGHTS: 'Lo más destacado',
+
+	PP_HEADING_INCLUSIONS: 'Incluye',
+	PP_HEADING_EXCLUSIONS: 'No incluye',
+	PP_HEADING_WHERE: '¿Dónde?',
+	PP_LABEL_VIEW_GMAP: 'Ver en Google Maps',
+	PP_TRENDING: 'Tendencias',
+
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'Algunas secciones de esta página se han traducido automáticamente.',
+
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL:
+		'El contenido de esta página está en el idioma original.',
+
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL:
+		'Ver el contenido original en inglés',
+
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED:
+		'Ver el contenido traducido en {0}',
+
+	PP_SCROLL_TO_TOP: 'Desplazarse hacia arriba',
+
+	// readMoreBox.jsx, PPRM
+	PPRM_READ_MORE: 'Leer más',
+
+	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
+	PPRS_RATINGS_AND_REVIEWS: 'Valoraciones y reseñas',
+
+	PPRS_AGGREGATED_COUNTRIES:
+		'Esta experiencia le ha encantado a visitantes procedentes de <strong>{0}</strong> y <strong>de {1} países</strong> más',
+
+	PPPR_SHOW_MORE_CTA: 'Mostrar más Reseñas',
+
+	RATING_LEVEL: {
+		'1': 'Pésimo',
+		'2': 'Malo',
+		'3': 'Regular',
+		'4': 'Muy bueno',
+		'5': 'Excelente',
+	},
+	PPPR_LOAD_MORE: 'Cargar {0} reseñas más',
+	CUSTOMER_REVIEWS: '{0} reseñas de clientes',
+
+	REVIEW_COUNT: '{0} reseñas',
+	FILTER: 'Filtrar',
+
+	SORT_BY: 'Ordenar por',
+	MOST_RELEVANT: 'Más relevante',
+	RATING_HIGH_TO_LOW: 'Valoraciones: de mejor a peor',
+	RATING_LOW_TO_HIGH: 'Valoraciones: de peor a mejor',
+	TOP_REVIEWS: 'Mejores reseñas',
+	APPLY: 'Aplicar',
+	RESET: 'Restablecer',
+	SEE_MORE: 'Ver más',
+	SEE_LESS: 'Ver menos',
+	READ_MORE: 'Leer más',
+	MORE_PHOTO: 'más',
+	MORE_PHOTOS: 'más',
+	VIEW_ALL_IMAGES: 'Ver todas las imágenes',
+
+	COOKIE_CONSENT: {
+		COOKIES: 'COOKIES:',
+		HEADING: 'Siempre valoramos tu privacidad',
+		BASIC_DESCRIPTION:
+			'Utilizamos cookies y tecnologías similares para muchos propósitos, entre ellos mejorar tu experiencia en nuestra página web y personalizar nuestros anuncios.',
+		MANAGE_PREFERENCES: 'Ajustes',
+		PREFERNCES_SAVED: 'Se han guardado tus preferencias',
+		ACCEPT: 'Aceptar',
+		ALLOW_ALL: 'Permitir todo',
+		DENY_ALL: 'Denegar todo',
+		DESCRIPTION: `*   Las cookies son pequeños archivos colocados en su ordenador, dispositivo móvil o cualquier otro dispositivo por el sitio web/plataforma, que contienen los detalles de su historial de navegación entre sus muchos usos.
+*   Utilizamos diferentes tipos de cookies para hacer un seguimiento de su uso de nuestra plataforma y almacenar cierta información que nos ayuda a ofrecerle servicios más personalizados. Algunas cookies pueden instalarse en su dispositivo debido a su uso de los servicios disponibles en nuestra plataforma.
+*   A grandes rasgos, utilizamos dos conjuntos diferentes de tecnologías bajo este epígrafe:
+    *   **Cookies o Cookies de Navegador.** Es un pequeño archivo que se coloca automáticamente en Su Dispositivo cuando Usted accede a Nuestra Plataforma. Puede indicar a su navegador que rechace todas las Cookies. En caso de que no acepte nuestras cookies, es posible que no pueda utilizar algunas partes de nuestra plataforma.
+    *   **Balizas web.** También denominados gifs transparentes, etiquetas de píxel y gifs de píxel único que se adjuntan en varias secciones de nuestra plataforma y nuestros correos electrónicos y que nos permiten supervisar y comprender la actividad de los usuarios.
+*   Estas Cookies almacenadas en su dispositivo pueden ser "persistentes" o "de sesión". Las Cookies persistentes son las que permanecen en su dispositivo incluso cuando se desconecta, mientras que las Cookies de sesión se eliminan automáticamente en cuanto cierra su navegador web.
+*   Utilizamos tanto cookies de sesión como cookies persistentes para los fines que se indican a continuación:
+    *   Cookies necesarias / esenciales
+        *   _Tipo:_ Cookies de sesión
+        *   _Finalidad:_ Estas Cookies son esenciales para que Usted pueda acceder a diferentes secciones de la Plataforma y, si no se permiten, es posible que no pueda acceder a los servicios disponibles en la Plataforma. Además, estas cookies nos ayudan a autenticar a los Usuarios y a evitar cualquier tipo de actividad fraudulenta en la Plataforma.
+    *   Política de Cookies / Aviso Aceptación Cookies
+        *   _Tipo:_ Cookies persistentes
+        *   _Finalidad:_ Estas Cookies identifican si los Usuarios han aceptado el uso de Cookies.
+    *   Cookies de funcionalidad
+        *   _Tipo:_ Cookies persistentes
+        *   _Finalidad:_ Estas Cookies nos permiten recordar las elecciones que realiza cuando utiliza la Plataforma, como recordar sus datos de inicio de sesión o su preferencia de idioma. El objetivo principal de estas Cookies es proporcionarle una experiencia más personalizada cada vez que utilice la Plataforma.
+
+_Todos los términos utilizados en mayúsculas se definen en la Política de privacidad. Para más información, consulte_ [_la Política de privacidad_](https://www.#{domainLowercase}.com/privacy-policy/)`,
+	},
+
+	// productBottomTrustInfo.jsx PBTI
+	PBTI_TITLE_1: 'PAGO 100 % SEGURO',
+	PBTI_TITLE_2: 'PAGO SEGURO',
+
+	PBTI_TITLE_3: '¿TIENES ALGUNA PREGUNTA?',
+	PBTI_TITLE_4: 'RESERVA MIENTRAS VIAJAS',
+
+	PBTI_DESC_1:
+		'Se aceptan todas las principales tarjetas de crédito y débito',
+
+	PBTI_DESC_2:
+		'El mejor precio garantizado en una plataforma de pago 100 % segura',
+
+	PBTI_DESC_3:
+		'Chatea en vivo con nuestro equipo de atención al cliente 24/7 o consulta nuestra sección de Preguntas Frecuentes',
+	PBTI_DESC_4:
+		'Descarga la app y consigue ofertas exclusivas al alcance de tus manos',
+
+	// missingAnyInfo.jsx
+	YES: 'Sí',
+
+	NO: 'No',
+	PPMI_MISSING_ANY_INFO: '¿Falta alguna información?',
+	PPMO_LET_US_KNOW: 'Ponte en contacto con nosotros a través del',
+
+	PPMI_CHAT: 'chat',
+	PPMI_THANKS: 'Gracias por tus comentarios.',
+
+	VP_SEAT: {
+		singular: 'Asiento',
+		plural: 'Asientos',
+	},
+	VP_UNDO: 'DESHACER',
+	VP_SEAT_REMOVED: 'El asiento ha sido eliminado',
+
+	// image - https://imgur.com/AFMdJpF.jpg
+	// selectScreen.jsx
+	VP_TITLE_DATE: 'Fecha del evento',
+	VP_TITLE_SELECT_TIME: 'Selecciona una hora de inicio',
+	VP_TITLE_SELECT_TIME_SLOT: 'Selecciona una franja horaria',
+
+	VP_TITLE_SELECT_DATE: 'Selecciona una fecha',
+	VP_TITLE_TIME: 'Hora de inicio',
+	VP_TITLE_SHOWTIME: 'Selecciona una función',
+	VP_TITLE_SELECT_PREFERENCE: 'Selecciona una opción',
+
+	BOOKING_PAGE_TIME: {
+		HOUR: 'h',
+		HOURS: 'h',
+		MINUTE: 'min',
+		MINUTES: 'min',
+	},
+
+	SOLD_OUT: 'Agotado',
+	REMOVE: 'Eliminar',
+	VP_TICKET_UNAVAILABLE: {
+		normal: 'No hay disponibilidad',
+		withDate: 'No hay disponibilidad para el {0}',
+	},
+
+	// dateButton.jsx
+	VPDB_TODAY: 'Hoy',
+
+	VPDB_TOM: 'Mañana',
+	VPTS_SHOW_TIME: 'Hora de la función:',
+	VPSM_SEATS: 'Asientos',
+	VPSM_YOUR_SEATS: 'Selecciona tu(s) asiento(s)',
+
+	VPSM_SEATS_SELECTED: {
+		SINGLE: '{0} asiento seleccionado',
+		PLURAL: '{0} asientos seleccionados',
+	},
+
+	VPSM_LOADING_SEATS: 'Cargando mapa de asientos...',
+	VPSM_SELECT_SEATS:
+		'Elige tus asientos en el mapa de asientos para continuar',
+	VPSM_SEAT_ADDED: 'El asiento ha sido añadido',
+	VPSM_SEAT_REMOVED: 'El asiento ha sido eliminado',
+	VPSM_SEAT_SOLD_OUT:
+		'No hay asientos disponibles. Por favor elige otra fecha/hora',
+
+	VPSM_ISI:
+		'Nuestro sistema seleccionará automáticamente los mejores asientos disponibles en la sección que hayas elegido.',
+
+	// horizontalDateList.jsx
+	HORIZONTAL_DATE_LIST: {
+		MORE_DATES: 'Más fechas',
+		FOOTNOTE: 'Todos los precios están en {0}',
+		WHICH_DAY: '¿Qué fecha deseas elegir?',
+	},
+
+	// timeListItem.jsx
+	TIMELIST_TIMEZONE_DISCLAIMER:
+		'*La hora de inicio es en tu zona horaria {0}',
+	VPTLI_ENTER_INFO: 'Puedes entrar en cualquier momento dentro del horario',
+	VPPI_DISCOUNT: '{0} % de descuento',
+
+	// tourItem.jsx
+	VPVI_TICKETS_LEFT: 'Solo quedan {0} entradas',
+
+	VPVI_TICKET_LEFT: 'Solo queda 1 entrada',
+	VPVI_SELLING_FAST: '¡Date prisa, las entradas se están agotando!',
+	VPVI_NEXT_AVAIL: 'Disponible para',
+	VPVI_FLEX_ENTRY: 'Entrada flexible',
+	VPVI_FREE_AUDIOGUIDE: 'Audioguía gratuita',
+
+	VP_DATE_CHANGED: 'La fecha seleccionada se ha cambiado a',
+
+	// tourUtils.js
+	VPVD_FIXED: 'Duración: {0}',
+
+	VPVD_FIX_FLEXI: 'Duración: horario flexible',
+	VPVD_FLEXI_FLEXI: 'Duración: todo el tiempo que desees',
+	VPVS_STARTS: 'Hora de apertura: {0}',
+	STARTS_AT: 'Hora de inicio: {0}',
+	OPENS_AT: 'Abre a las {0}',
+	VPVS_CLOSES: 'Hora de cierre: {0}',
+	VPVS_CLOSES_AT: 'Cierra a las {0}',
+	VPVS_OPERATING_HOURS: 'Horario:\n{0} - {1}',
+
+	// FromPrice.jsx
+	SAVE_PERCENT: 'Ahorra {0}%',
+	SAVE_UPTO_PERCENT: 'Ahorra hasta un {0}%',
+	OFF_PERCENT: '{0} % de descuento',
+
+	// bottomBar.jsx
+	NEXT: 'Continuar',
+
+	PREVIOUS: 'Anterior',
+	BPOC_STATUS: {
+		PENDING: {
+			bookingProcessStatus: 'Tu reserva está en proceso...',
+			statusText:
+				'¡Te hemos enviado las entradas a tu correo electrónico!',
+		},
+		COMPLETED: {
+			bookingProcessStatus: 'Tu reserva ha sido procesada',
+			statusText:
+				'Te hemos enviado las entradas a tu correo electrónico.',
+		},
+		CANCELLED: {
+			bookingProcessStatus: 'Tu reserva ha sido reembolsada',
+			statusText: 'Tu reserva ha sido cancelada',
+		},
+	},
+	BPOC_VIEW_RESERVATION: 'Ver reserva',
+	BPOS_PAYMENT_CONFIRMED: 'El pago ha sido confirmado',
+	BPOS_PAYMENT_UNCAPTURED: {
+		STATUS: 'Confirmación de pago pendiente',
+		DESCRIPTION: 'Tu pago aún no ha sido confirmado',
+	},
+	ORDER_DETAILS_HEADERS: {
+		DATE: 'FECHA DE RESERVA',
+		CONTACT: 'DATOS DE CONTACTO',
+		SENT: 'ENTRADAS ENVIADAS A',
+		WILL_BE_SENT: 'LAS ENTRADAS SE ENVIARÁN A',
+		LOCATION: 'LUGAR DE LA EXPERIENCIA',
+		PAYMENT: 'MÉTODO DE PAGO',
+	},
+
+	ITINERARY: {
+		TAB: 'Itinerario',
+		HEADING: 'Itinerario de la experiencia',
+		VIEW_ITINERARY: 'Ver itinerario',
+		VIEW_DETAILS: 'Ver detalles',
+		PASSES_BY_SECTION_HEADING: 'Pasa por',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: 'Lo más destacado',
+			NEARBY_THINGS_TO_DO: 'Cosas que hacer en los alrededores',
+			THINGS_TO_DO: 'Cosas que hacer',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: 'LUGAR DE SALIDA',
+				END: 'LUGAR DE LLEGADA',
+				STARTING_POINT: 'PUNTO DE PARTIDA',
+				STOP: 'PARADA',
+				ENDING_POINT: 'PUNTO DE LLEGADA',
+				PASSING_BY: 'PASA POR',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} puntos de partida disponibles',
+				END: '{0} puntos de llegada disponibles',
+			},
+		},
+		GET_DIRECTION: 'Cómo llegar',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} h {1} min',
+				WITHOUT_HOURS: '{0} min',
+				WITHOUT_MINS: '{0} h',
+			},
+			ATTRACTIONS_COUNT: '{0} atracciones',
+			ACTIVITIES_COUNT: '{0} actividades',
+			TOTAL_DURATION: 'Duración',
+			FREQUENCY: 'Frecuencia',
+			FIRST_DEPARTURE: 'Primera salida',
+			LAST_DEPARTURE: 'Última salida',
+			FIRST_DEPARTURE_TIME: 'Primera hora de salida',
+			LAST_DEPARTURE_TIME: 'Última hora de salida',
+			MODE_OF_TRANSPORT: 'Medio de transporte',
+			FOOD_AND_DRINKS: 'Comida y bebida',
+		},
+		WALK_DURATION: '{0} a pie',
+		MORE: '{0} más',
+		TIMELINE_VIEW: 'Itinerario',
+		MAP_VIEW: 'Mapa',
+		MAP_OVERLAY: 'Usa CTRL/⌘ + el ratón para desplazarte por el mapa',
+		VIEW_EXPERIENCE_MAPPED_OUT: 'Mira tu experiencia en el mapa.',
+		OPEN_MAP_VIEW: 'Abrir el mapa',
+		START_POINT_SAME_AS_END_POINT:
+			'El punto de llegada será el mismo que el de salida',
+		ROUTES: 'Rutas',
+		SIGHTS_COVERED: 'Lugares de interés',
+		BOARDING_POINT: 'Punto de embarque',
+		BOARDING_POINTS: 'Puntos de embarque',
+		LANDMARKS: 'Sitios de interés',
+		VIEW_IN_MAPS: 'Ver en el mapa',
+	},
+
+	/* ************** Checkout Page ******************* */
+	CP_PERSON_TYPES: {
+		ADULT: { singular: 'Adulto', plural: 'Adultos' },
+		CHILD: { singular: 'Niño', plural: 'Niños' },
+		YOUTH: { singular: 'Joven', plural: 'Jóvenes' },
+		INFANT: { singular: 'Bebé', plural: 'Bebés' },
+		SENIOR: { singular: 'Adulto mayor', plural: 'Adultos mayores' },
+		STUDENT: { singular: 'Estudiante', plural: 'Estudiantes' },
+		MILITARY: { singular: 'Militar', plural: 'Militares' },
+		MALE: { singular: 'Hombre', plural: 'Hombres' },
+		FEMALE: { singular: 'Mujer', plural: 'Mujeres' },
+		COUPLE: { singular: 'Pareja', plural: 'Parejas' },
+		GENERAL: { singular: 'Participante', plural: 'Participantes' },
+		EUR_STUDENT: { singular: 'Estudiante-UE', plural: 'Estudiantes-UE' },
+		NON_EUR_STUDENT: {
+			singular: 'Estudiante No-UE',
+			plural: 'Estudiantes No-UE',
+		},
+		EUR_CHILD: { singular: 'Niño-UE', plural: 'Niños-UE' },
+		EUR_ADULT: { singular: 'Adulto-UE', plural: 'Adultos-UE' },
+		NON_EUR_CHILD: { singular: 'Niño No-UE', plural: 'No UE-Niños' },
+		NON_EUR_ADULT: { singular: 'Adulto No-UE', plural: 'Adultos No-UE' },
+		FAMILY: { singular: 'Familia', plural: 'Familias' },
+		RESIDENT_IN_CATALONIA: {
+			singular: 'Residente en Cataluña',
+			plural: 'Residentes en Cataluña',
+		},
+		ADULT_REFUNDABLE: {
+			singular: 'Entrada reembolsable adulto',
+			plural: 'Entrada reembolsable adultos',
+		},
+		CHILD_REFUNDABLE: {
+			singular: 'Entrada reembolsable niño',
+			plural: 'Entrada reembolsable niños',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: 'Entrada general reembolsable',
+			plural: 'Entradas generales reembolsables',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: 'Entrada reembolsable adulto mayor',
+			plural: 'Entrada reembolsable adultos mayores',
+		},
+		RESIDENT: { singular: 'Residente', plural: 'Residentes' },
+		TOURIST: { singular: 'Visitante', plural: 'Visitantes' },
+		DISCOUNTED_TICKETS: {
+			singular: 'Entrada con descuento',
+			plural: 'Entradas con descuento',
+		},
+		GROUP: { singular: 'Grupo', plural: 'Grupos' },
+		PRIVATE_GROUP: { singular: 'Grupo privado', plural: 'Grupos privados' },
+		SMALL_GROUP: { singular: 'Grupo reducido', plural: 'Grupos reducidos' },
+		UNEMPLOYED: { singular: 'Desempleado', plural: 'Desempleados' },
+		REDUCED_PRICE: {
+			singular: 'Precio reducido',
+			plural: 'Precios reducidos',
+		},
+		DISABLED_PERSON: {
+			singular: 'Persona con discapacidad',
+			plural: 'Personas con discapacidad',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: 'Familia (2 adultos + 1 niño)',
+			plural: 'Familias (2 adultos + 1 niño)',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: 'Familia (2 adultos + 2 niños)',
+			plural: 'Familias (2 adultos + 2 niños)',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: 'Familia (2 adultos + 3 niños)',
+			plural: 'Familias (2 adultos + 3 niños)',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: 'Familia (2 adultos + 4 niños)',
+			plural: 'Familias (2 adultos + 4 niños)',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: 'Swiss Travel Pass',
+			plural: 'Swiss Travel Pass',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: 'Swiss Half Fare Card o SBB G.A.',
+			plural: 'Swiss Half Fare Card o SBB G.A.',
+		},
+		PRIMARY_STUDENT: {
+			singular: 'Estudiante de educación primaria',
+			plural: 'Estudiantes de educación primaria',
+		},
+		SECONDARY_STUDENT: {
+			singular: 'Estudiante de educación secundaria',
+			plural: 'Estudiantes de educación secundaria',
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: 'Titular de un pase Eurail',
+			plural: 'Titulares de un pase Eurail',
+		},
+		MALAYSIAN_ADULT: {
+			singular: 'Adulto de nacionalidad malasia',
+			plural: 'Adultos de nacionalidad malasia',
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: 'Adulto de nacionalidad distinta a la malasia',
+			plural: 'Adultos de nacionalidad distinta a la malasia',
+		},
+		MALAYSIAN_CHILD: {
+			singular: 'Niño de nacionalidad malasia',
+			plural: 'Niños de nacionalidad malasia',
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: 'Niño de nacionalidad distinta a la malasia',
+			plural: 'Niños de nacionalidad distinta a la malasia',
+		},
+	},
+
+	CP_ABOVE_X_YEAR: 'A partir de {0} años',
+	CP_X_TO_Y_YEAR: 'De {0} a {1} años',
+	CP_UNDER_X_YEAR: 'Hasta {0} años ',
+
+	CP_BREAKUP_SECTION_TYPES: {
+		DISCOUNT: 'Descuento',
+		COUPON_DISCOUNT: 'Cupón de descuento',
+		WALLET: 'Créditos en tu monedero de #{domainCapitalised}',
+		EXTRA_CHARGES: 'Cargos',
+		CASHBACK: {
+			GUEST: 'Regístrate para obtener {0} en cashback',
+			LOGGED_IN: '¡Recibirás {0} en cashback!',
+		},
+
+		CASHBACK_UNDERLINED: {
+			GUEST: '<u>Regístrate</u> para recibir {0} de cashback',
+
+			LOGGED_IN: 'Recibirás <u>{0} de cashback</u>',
+		},
+		CASHBACK_BLOCK_HEADING:
+			'Recibirás {0} en créditos #{domainCapitalised}',
+		FEES_FOR: 'Tasas de {0}',
+
+		HEADOUT_PRO_DISCOUNT: 'Descuento #{domainCapitalised} Pro',
+		CASHBACK_BLOCK_SUBHEADING:
+			'Utiliza tu cashback para reservar experiencias en más de 80 ciudades alrededor del mundo.',
+	},
+	CP_CONFIRM_BOOKING: 'CONFIRMAR MI RESERVA',
+	CP_EXTRA_CHARGE_TYPES: {
+		CONVENIENCE_FEE: 'Cargos adicionales',
+		HELIPORT_FEE: 'Cargo del Helipuerto',
+		INTREPID: 'Intrépido',
+		SERVICE_CHARGE: 'Cargo por servicios',
+		SERVICE_TAX: 'Impuesto por servicios',
+		TAX: 'Impuestos',
+		VAT: 'Impuesto al Valor Agregado (IVA)',
+		VENDOR_SERVICE_FEE: 'Tarifa de Servicio del Proveedor',
+	},
+	CP_FEES_DESC: 'Some Dummy Text Here',
+
+	CP_SELECT_NUMBER_OF_TIX: 'Selecciona el número de entradas',
+
+	SELECT_SCREEN_PROMOCODE_NOTE:
+		'Puedes aplicar un código de promoción en la página de pago',
+
+	MIN_PAX_MESSAGE: 'Selecciona un mínimo de {0} entradas',
+	CP_ANY_AGE: 'Todas las edades',
+
+	CP_VALIDATION_TEXT: {
+		SINGULAR: 'Selecciona al menos una entrada para continuar',
+		PLURAL: 'Selecciona un mínimo de {0} {1} entradas para continuar',
+	},
+	CP_USER_DETAILS_FORM: 'Datos de contacto',
+	CP_SUBTEXT_DETAILS_FORM:
+		'Si estás reservando para otra persona, escribe sus datos.',
+	CP_CTA: 'PAGAR',
+
+	CP_PAX_RATIO_VALIDATION_TEXT:
+		'Debes seleccionar un mínimo de {0} participantes para esta experiencia.',
+
+	CP_YOU_PAY: 'Importe a pagar {0}',
+	CP_CASHBACK_DESCRIPTION: {
+		line1: 'Al reservar esta experiencia, se te abonarán créditos a tu cuenta #{domainCapitalised} con valor de',
+		line2: 'Los créditos se agregarán automáticamente a tu cuenta de #{domainCapitalised} y los podrás usar para futuras reservas con nosotros.',
+		line3: 'Debes iniciar sesión para hacer válida esta oferta.',
+	},
+	// trustIcons.jsx, image- https://imgur.com/K0tyAht.jpg
+
+	// bookingSummaryCard.jsx
+	CP_RECEIVE_CASHBACK: 'Recibirás {0} en cashback',
+
+	CP_BILLABLE: {
+		CURRENCY: 'El cargo a tu tarjeta se realizará en {0}',
+		DESCRIPTION:
+			'El precio que se muestra aquí está en {0} conforme al tipo de cambio vigente. El cargo a tu tarjeta se realizará en {1}.',
+	},
+
+	CP_TOTAL_PAYABLE: 'Total a pagar',
+	CPTI_ENCRYPTION: 'Encriptación de 256 bits',
+	CPTI_BEST_PRICE: 'Mejor precio garantizado',
+	CPTI_SUPPORT: 'Atención 24/7',
+	CPTI_GENUINE: 'Experiencias únicas',
+
+	//checkoutDetailsComponent.jx
+	CPCD_PROMO_CODE_APPLIED: 'Código de descuento aplicado',
+
+	// press.jsx , image- https://imgur.com/K0tyAht.jpg
+	CPPT_ENTRIES: [
+		{
+			title: 'Apple',
+			description: '"Una de las mejores aplicaciones de viaje en 2016"',
+		},
+		{
+			title: 'CNN Money',
+			description:
+				'"La mejor aplicación para actividades de último minuto."',
+		},
+		{
+			title: 'TechCrunch',
+			description:
+				'"La aplicación de viajes que tiene un servicio al alcance de tus manos."',
+		},
+	],
+	CPPC_COUPON_CODE_COPIES: '¡Se ha copiado el código!',
+
+	// promoCode.jsx
+	CPPC_HAVE_COUPON: '¿Tienes un código de descuento?',
+	CPPC_ENTER_PROMO: 'Introduce el código de descuento',
+
+	CPPC_COPY_CODE: 'COPIAR CÓDIGO',
+	COPY: 'COPIAR',
+	COPIED: 'COPIADO',
+	CPPC_COPY_DISCOUNT_CODE: 'COPIAR CÓDIGO DE DESCUENTO',
+	CPPC_TAP_TO_CODE: 'HAZ CLIC PARA COPIAR',
+	CPPC_USE_CODE: {
+		withTitle: '{0} Utiliza el código {1} al finalizar tu reserva',
+		withoutTitle: 'Utiliza el código {0} al finalizar tu reserva',
+	},
+
+	CPPC_USE_CODE_DISCOUNT: {
+		WITH_TITLE: '{0} Utiliza el código {1} para aplicar el descuento',
+
+		WITHOUT_TITLE:
+			'Utiliza el código <strong>{0}</strong> para aplicar el descuento',
+	},
+
+	CPPC_USE_CODE_CHECKOUT: {
+		WITH_TITLE: '{0} Utiliza el código {1} durante el proceso de pago',
+
+		WITHOUT_TITLE:
+			'Utiliza el código <strong>{0}</strong> durante el proceso de pago',
+	},
+
+	CPPC_APPLY: 'Aplicar',
+	CPPC_HURRY_OFFER_ENDS_IN: 'Date prisa, la oferta termina en',
+	CPPC_LOGIN_BUTTON: 'Inicia sesión con Facebook para aplicar el descuento',
+	CPPC_DISCOUNT_CASHBACK_APPLIED:
+		'Se ha aplicado {0}. Has ahorrado {1} y recibirás {2} en cashback',
+	CPPC_CASHBACK_APPLIED: 'Se ha aplicado {0}. Recibirás {1} en cashback',
+	CPUD_YOUR_DETAILS: 'Introduce los datos del participante',
+	CPUD_ENTER_DETAILS: 'Introduce tus datos de contacto',
+	CPUD_EMAIL: {
+		description: 'Los detalles de tu reserva serán enviados aquí',
+		confirmationLabel: 'Confirmar correo electrónico',
+		confirmationError: 'Las direcciones de correo electrónico no coinciden',
+	},
+
+	CPPC_HURRY_LIMITED_TIME:
+		'Date prisa, ¡esta es una oferta por tiempo limitado!',
+
+	CPPC_DISCOUNT_APPLIED: 'Se ha aplicado {0}. Has ahorrado {1}',
+	LEAD_GUEST_DETAILS: 'Datos del visitante principal',
+
+	CPUD_YOUR_TICKETS_SENT_HERE:
+		'Los detalles de tu reserva serán enviados aquí',
+	CPUD_MENTION_COUNTRY: 'Introduce el código de tu país',
+	CPUD_ERROR_NAME: 'Introduce un nombre válido',
+	CPUD_ERROR_EMAIL: 'Introduce un correo electrónico válido',
+
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'El correo electrónico contiene caracteres no válidos',
+
+	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
+	CPUD_NAME_HELPER_TEXT: 'tal como figura en el DNI',
+	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
+
+	USER_FIELDS_UNQIUE_NAME:
+		'Los nombres de los participantes no pueden ser idénticos.',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Introduce tu nombre y apellidos',
+	CPUD_ERROR_WEIGHT: 'Introduce un peso válido',
+
+	CPUD_ERROR_MAX_PAX:
+		'Solo se permite hasta un máximo de {0} personas en este tour',
+
+	CARD_HOLDER_NAME_ERROR:
+		'Introduce el nombre tal y como aparece en la tarjeta',
+	CPUD_ENTER_VALID_CARD: 'Introduce un número de tarjeta válido',
+
+	CPUD_MIN_CVV_ERROR: 'Mínimo 3 caracteres',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mínimo 4 caracteres',
+
+	CPUD_EXPIRED_CARD_ERROR:
+		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
+
+	PHONE_INPUT_FIELD: {
+		displayname: 'Número de teléfono',
+		prompt: 'Introduce el código de tu país',
+		COUNTRY_CODE_PLACEHOLDER: 'Introduce el nombre o el código de país',
+		SEARCH_COUNTRY_CODE: `Buscar código de país`,
+	},
+	CPCF_FIRST_NAME: {
+		displayname: 'Nombre(s)',
+		prompt: '',
+	},
+	CPCF_LAST_NAME: {
+		displayname: 'Apellido(s)',
+		prompt: '',
+	},
+
+	// text input
+	CPUD_ERROR_VALUE: 'Introduce un valor válido',
+	CPUD_CARD_ERROR_NAME: 'Introduce un nombre válido del titular',
+	CPUD_CARD_ERROR_NUMBER: 'Introduce un número de tarjeta válido',
+	CPUD_CARD_ERROR_MONTH: 'Mes no válido',
+	CPUD_CARD_ERROR_YEAR: 'Año no válido',
+	CPUD_CARD_ERROR_CVV: 'CVC no válido',
+	ERROR_IS_REQUIRED: 'Este campo es obligatorio',
+
+	SIGN_IN_TO_APPLY: {
+		message: '{0} para aplicar el código de descuento.',
+		sign_in: 'Inicia sesión',
+	},
+
+	//checkoutScreen.jsx
+	CPPM_CONTEXT_ERROR_BOARD: {
+		title: 'Lo sentimos, este horario/precio ya no está disponible',
+		description:
+			'Parece que esta experiencia tiene mucha demanda. ¿Quieres intentarlo de nuevo?',
+		ctxtext: 'RESERVAR DE NUEVO',
+	},
+
+	/* ***************** Checkout Page ************** */
+	PMPCMN_RATING: 'Valorado en {0} por {1} clientes',
+	PMPCMN_FREE_CANCELLATION:
+		'Cancelación gratuita hasta 24 horas antes del inicio de tu experiencia',
+	PMPCMN_ENTER_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
+	PMPCMN_BOOK_TEXT: '¿La reserva es para alguien más? Introduce sus datos',
+
+	GUESTS: 'Participantes',
+	PMPCMN_WALLET_USED: 'Créditos #{domainCapitalised} utilizados',
+	PMPCMN_ENTER_DETAILS: 'Introduce tus datos',
+	PMPCMN_NO_TICKETS_ERROR:
+		'Selecciona al menos un tipo de entrada para continuar.',
+	PMPCMN_VERIFY_EMAIL_ERROR:
+		'Las direcciones de correo electrónico deben coincidir',
+	PMPCMN_FULL_NAME: 'Nombre',
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'para asegurarnos de que es correcto',
+
+	PMPCMN_NO_TICKETS_MESSAGE: 'No has seleccionado ninguna entrada',
+	PMPCMN_CONFIRM_EMAIL: 'Confirmar correo electrónico',
+
+	PMPCMN_PHONE_NO_ERROR: 'Introduce un número de teléfono válido',
+	PMPCMN_NUMBER_ERROR: 'Introduce un valor numérico válido',
+
+	PMPCMN_CARD_SECURE_TEXT:
+		'Los datos de tu tarjeta están protegidos con cifrado SSL de 2048 bits.',
+
+	CPUD_EMAIL_HELPER_TEXT: 'Enviaremos tus entradas a este correo',
+
+	PHONE_HELPER_TEXT: {
+		DEFAULT: 'Es posible que te enviemos actualizaciones por este medio',
+		WHATSAPP: 'Podríamos enviarte actualizaciones por SMS/Whatsapp',
+	},
+	CPUD_ERROR: 'Error: ',
+	CPUD_ERROR_PHONE: 'introduce un número de teléfono válido',
+
+	CP_CONFIRM_NAVIGATION:
+		'Tu reserva está en proceso y será interrumpida si te sales de esta página.',
+	PMPCMN_PAYMENT_DETAILS: 'Introduce los datos de tu tarjeta',
+	PMPCMN_LIKELY_TO_SELL_OUT:
+		'Es probable que las entradas se agoten rápidamente',
+	TERMS_AND_CONDITION: 'Al continuar, aceptas los {0}, {1} y la {2}.',
+	PMPCMN_TERMS_1: "Al hacer clic en '{0}' aceptas nuestros ",
+
+	PMPCMN_TERMS_2: 'términos generales',
+	PMPCMN_TERMS_3: 'y',
+
+	PMPCMN_TERMS_4: 'política de privacidad',
+	PMPCMN_PAY_PRICE: 'Pagar {0}',
+	PMP_TRUST_ENCRYPTION:
+		'Los detalles de tu tarjeta están encriptados con Cifrado SSL antes de ser transferidos a nuestro proveedor de servicios de pago.',
+	PMP_HEADOUT_PROMISE: {
+		title: 'Garantía de #{domainCapitalised}',
+		description:
+			'En #{domainCapitalised}, garantizamos experiencias de alta calidad a los mejores precios y con una excelente atención al cliente.',
+	},
+	PMP_CTA_CONFIRM: '{0} | Confirmar',
+
+	// paymentCardComponent.jsx
+	PMP_CARD_NUMBER: {
+		title: 'Número de tarjeta',
+		hint: 'Introduce el número de tarjeta',
+	},
+
+	PMP_CARD_EXPIRY: { title: 'Fecha de caducidad', hint: 'MM/AA' },
+
+	PMP_CARD_CVV: {
+		title: 'Código de seguridad',
+		hint: '',
+	},
+
+	PMP_HOLDER_NAME: {
+		title: 'Nombre del titular de la tarjeta',
+		hint: 'Introduce el nombre del titular de la tarjeta',
+	},
+	PAYMENT_CARD: {
+		ERROR: {
+			INCOMPLETE: 'Información incompleta',
+			EXPIRED: 'La tarjeta está caducada',
+		},
+	},
+
+	/* ********** Confirmation Page ******************* */
+	CONFIRMATION_PAGE_TITLE: '#{domainCapitalised}: página de confirmación',
+	BOOKING_ID: 'NÚMERO DE RESERVA',
+	CNFCM_THIS_IS_NOT_FINAL_TICKET:
+		'Esta no es tu entrada. Recibirás una confirmación por correo electrónico a',
+	CNFCM_SHARE_EXPERIENCE: 'Compartir esta experiencia',
+	CNFCM_SHARE: {
+		FB: 'Compartir en Facebook',
+		TWITTER: 'Compartir en Twitter',
+		EMAIL: 'Compartir por correo electrónico',
+	},
+	CNF_ADD_TO_GOOGLE_CALENDER: 'Agregar al calendario de Google',
+	CNF_ADD_TO_I_CALENDER: 'Agregar a iCalendar',
+	// addTocalender.jsx
+	CNF_ADD_TO_CALENDER: 'Agregar al calendario',
+
+	CNF_CONTINUE: {
+		TITLE: {
+			FACEBOOK: 'Continuar con Facebook',
+			GOOGLE: 'Continuar con Google',
+			APPLE: 'Continuar con Apple',
+			EMAIL: 'Acceder con correo electrónico',
+		},
+		DESCRIPTION:
+			'Accede a tu cuenta para ver el estado de tu reserva, tu lista de favoritos y tus Créditos #{domainCapitalised}',
+	},
+
+	UPCOMING_MONTHS_STRIP: 'Fechas no disponibles en {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Fechas no disponibles en {0}',
+	LIMITED_DATES_AVAILABLE: 'Fechas limitadas disponibles',
+	NO_EARLY_DATES: 'Fechas anteriores no disponibles',
+	HEADER_LOGIN_BOX: {
+		WHY_JOIN_HEADOUT: '¿Por qué registrarse en #{domainCapitalised}?',
+		LOGIN_PITCH_1:
+			'Obtén ofertas y descuentos exclusivos disponibles solo para nuestros usuarios',
+		LOGIN_PITCH_2:
+			'Crea tus propias alertas y lista de favoritos para que nunca te pierdas una sola experiencia',
+		LOGIN_PITCH_3: 'Obtén recomendaciones personalizadas y paga más rápido',
+	},
+
+	// seatmapConfirmation.jsx
+	CNFSM_YOU_GOT_CASHBACK: '¡Muy bien! Has recibido {0} en créditos.',
+	JUST_MISSED_CASHBACK: 'Has olvidado reclamar {0} en cashback',
+	CLAIM_CASHBACK: 'Reclamar cashback',
+	CNF_CASHBACK_CONGRATS: '¡Enhorabuena {0}!',
+	CNF_CASHBACK_ELIGIBLE:
+		'Tienes derecho a obtener créditos por un valor de {0}',
+	GWHS_TITLE_MOBILE: '¿Por qué confiar en #{domainCapitalised}?',
+	GWHS_TITLE_DESKTOP:
+		'Hemos atendido a más de {0} millones de usuarios y ahora queremos estar ahí para ti',
+
+	CASHBACK_SIGN_IN: 'Recupéralo fácilmente, inicia sesión con un solo clic.',
+
+	/* ********** Generic ******************* */
+	// whyHeadoutStrip.jsx
+	GMHS_WHY_HEADOUT: '¿Por qué #{domainCapitalised}?',
+
+	GWHS_ITEMS_DESKTOP: [
+		{
+			title: 'Más de {0} millones',
+			description:
+				'de clientes satisfechos que han disfrutado de más de 10 000 experiencias',
+		},
+		{
+			title: '',
+			description:
+				'Más de 28 000 reseñas con una puntuación excelente del 90% de nuestros usuarios',
+		},
+		{
+			title: 'Opinión en los medios',
+			description: 'Recomendado por las mejores marcas del mercado.',
+		},
+		{
+			title: 'Centro de atención al cliente 24/7',
+			description:
+				'¿Tienes alguna pregunta? Chatea con expertos locales donde sea y cuando sea',
+		},
+	],
+
+	GWHS_ITEMS_MOBILE: [
+		{
+			title: 'Más de {0} millones',
+			description:
+				'de clientes satisfechos, que han disfrutado más de 10,000 experiencias únicas',
+		},
+		{
+			title: '',
+			description:
+				'Más de 28 000 reseñas con una puntuación excelente del 90% de nuestros usuarios',
+		},
+		{
+			title: 'En los medios',
+			description: 'Recomendado por las mejores marcas del mercado',
+		},
+	],
+
+	//* ---------Desktop--------- *//
+	/* ********** Category Page ******************* */
+	// ProductNotFound.jsx
+	DPCP_PRODUCT_NOT_FOUND: {
+		withFilter: 'No hemos encontrado productos con estos filtros.',
+		withoutFilter: 'No existen productos disponibles',
+	},
+
+	DPCP_SIDE_BAR_ALL_EXP: 'Todas las experiencias',
+	DPCP_SIDE_BAR_BEST_SELLING: 'Experiencias más vendidas',
+	DPCP_SIDE_BAR_TRENDING_NOW: 'Tendencias',
+
+	/* ********** Profile Page ******************* */
+	PROFILE_PAGE: {
+		MARKUP_SECTION: {
+			TITLE: 'Tipo de margen de beneficio',
+			UPDATE_DESC: 'Actualizar valor/tipo de margen de beneficio',
+			PERCENTAGE: 'Porcentaje del margen',
+			AMOUNT: 'Monto del margen',
+			TYPES: {
+				ABSOLUT: 'Absoluto',
+				PERCENTAGE: 'Porcentaje',
+			},
+		},
+
+		INVITE_SECTION: {
+			TITLE: '¡Comparte e invita a tus amigos!',
+			TEXT: 'Al invitar a un amigo le regalas 10 $ de descuento en #{domainCapitalised} y tú obtienes 10 $ de descuento cuando reserves con nosotros.',
+			INVITE_FRIENDS: 'Invitar amigos',
+		},
+		HELP_SECTION: {
+			DESC: 'Solo haz clic aquí y te ayudaremos en seguida. También puedes buscar la respuesta a tu pregunta en nuestra sección de ayuda.',
+			LINK: 'Obtener ayuda',
+		},
+
+		CREDITS_SECTION: {
+			EMPTY_CREDITS: {
+				TITLE: 'Créditos de #{domainCapitalised}',
+				NOTE: 'Tienes cero créditos. Reserva experiencias en #{domainCapitalised} y consigue créditos. Así de simple.',
+
+				MESSAGE:
+					'Reserva tu próxima experiencia y empieza a ganar créditos.',
+			},
+			INFO: {
+				TITLE: '¿Cómo funcionan los créditos de #{domainCapitalised}?',
+				DESC: 'Puedes usar tus créditos de #{domainCapitalised} para reservar cualquier experiencia con nosotros en cualquier parte del mundo y ahorrar dinero. Se aplicarán automáticamente en el último paso de tu reserva. Así de simple, ¿a qué estás esperando?',
+
+				MESSAGE:
+					'Estos créditos son válidos durante 1 año a partir de la fecha de emisión.',
+			},
+			EXPLORE: 'Explora los mejores destinos',
+			BROWSE: 'Consulta la mejor selección de #{domainCapitalised}',
+		},
+		NO_RESERVATIONS: 'Todavía no has hecho ninguna reserva',
+		EXPLORE_NEW: 'Explora nuevas experiencias',
+		CITY: 'Ciudad',
+	},
+	DPWL_DESCRIPTION: 'Esta experiencia ha sido añadida a tu lista de deseos.',
+	DPWL_LOVE_THIS:
+		'¿Te gusta esta experiencia?  Todo lo que tienes que hacer ahora es iniciar sesión con Facebook y tendremos tu lista de favoritos preparada en unos momentos.',
+	DPWL_PERSONALISE:
+		'Puedes crear una lista personalizada de tus experiencias favoritas aquí.',
+	DPBPOC_STATUS: {
+		PENDING: {
+			subStatusText: 'Te hemos enviado una confirmación a {0}',
+			statusText: '¡Reserva confirmada!',
+		},
+		COMPLETED: {
+			subStatusText: 'Te hemos enviado una confirmación a {0}',
+			statusText: '¡Reserva confirmada!',
+		},
+		CANCELLED: {
+			subStatusText: 'Reserva cancelada',
+			statusText: 'Reserva cancelada',
+		},
+	},
+	DPBPOC_TEXT: {
+		PENDING:
+			'Los detalles de tu reserva serán enviados por correo electrónico una vez efectuada la compra.',
+		CANCELLED:
+			'La cantidad será recibida dentro de 2 a 7 días dependiendo de tu banco.',
+	},
+
+	DBPOC_OPEN_UNTIL: 'Abierto hasta las {0}',
+
+	DPCP_ALL_SET: '{0}, ¡todo listo!',
+	DPCP_HOW_IT_WORKS: 'Así es como funciona',
+	DPCP_HANDPICK_ACTIVIY: {
+		title: 'Otras experiencias seleccionadas especialmente para ti',
+		description: 'Porque una sóla experiencia nunca es suficiente.',
+	},
+
+	// timesHeader.jsx
+	VPTP_CHOOSE_ONE_OF_THE_BELOW: 'Elige alguna de las siguientes opciones',
+	CPCB_ON_REQUEST: 'POR PEDIDO',
+	CPCB_PENDING: 'RESERVA PENDIENTE',
+
+	CPCB_CONFIRM_N_PAY: 'Confirmar y pagar',
+	CPCB_COMPLETE_MY_BOOKING: 'COMPLETAR MI RESERVA',
+
+	// conceirgeOnRequest.jsx
+	CPCOR_LIMITED_AVAILABILITY: {
+		header: 'Las entradas para esta fecha están a punto de agotarse.',
+		content: {
+			line1: 'Debido a la alta demanda del evento, te ofrecemos ponerte en contacto con nuestro centro de reservas exclusivo utilizando las siguientes opciones',
+			line2: 'Nuestro equipo podrá confirmarte qué entradas se encuentran disponibles todavía y reservarlas para ti',
+			line3: 'No hay tiempo de espera si nos contactas por teléfono',
+		},
+	},
+
+	// customFields.jsx
+	CPCF_EMAIL: {
+		displayname: 'Correo electrónico',
+		prompt: 'Te enviaremos por correo los detalles de tu reserva',
+		confirmationPrompt: 'Confirma tu correo electrónico',
+		confirmationLabel: 'Confirmar correo electrónico',
+		confirmationError: 'EL CORREO NO COINCIDE',
+	},
+	RP_REVIEWED_IN: 'Reseñas del {0}',
+
+	RP_SHOW_ALL_REVIEWS: 'Mostrar todas las reseñas',
+	RP_REVIEWS_FOR: 'Reseñas para',
+	BROWSE_PRODUCT: 'Mostrar producto',
+	RP_OUT_OF_FIVE: 'De 5',
+	CPGNP_TICKETS: 'Entradas',
+	HD_CHANGE_PLANS: '¿Cambio de planes? No hay problema.',
+	HD_FREE_CANCELLATION:
+		'Podrás cancelar GRATUITAMENTE hasta {0} antes del inicio de tu experiencia',
+	HD_BEST_SELLERS: 'Los más vendidos',
+	HD_BROWSE_BY: 'Ordenar por',
+	HD_HEADOUT_PICKS: 'Seleccionados por #{domainCapitalised}',
+	FT_HEADOUT_EXPERIENCE:
+		'#{domainCapitalised} está construyendo una nueva forma de descubrir las ciudades.',
+	FT_CONTACT_EMAIL: 'No dudes en ponerte en contacto vía correo electrónico',
+	FT_PRIVACY_POLICY: 'Política de privacidad',
+	FT_TERMS_USE: 'Términos de uso',
+	FT_HUB: 'Plataforma para nuestros socios proveedores',
+	FT_JOIN_HEADOUT: 'Regístrate en #{domainCapitalised}',
+	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Hecho con ❤️\u00A0desde todo el 🌎',
+	FT_BLOG: 'Blog de viajes',
+	FT_SP_SUPPORT: 'Soporte a colaboradores',
+	FT_STUDENT_GRADUATE_DISCOUNT: 'Descuento para estudiantes',
+	/* Section-1 */
+	FT_HELP_CENTER: 'Centro de atención al cliente',
+
+	FT_CHAT: 'Chatea con nosotros',
+	FT_CALL: 'Llama al +13478970100',
+	FT_SUPPORT_MAIL: 'support@#{domainLowercase}.com',
+	FT_ABOUT_US: 'Sobre nosotros',
+
+	FT_OUR_STORY: 'Sobre nosotros',
+	FT_CAREERS: 'Empleos',
+	FT_PRESS_MEDIA: 'Prensa y medios',
+
+	FT_NEWSROOM: 'Noticias',
+	FT_COMPANY_BLOG: 'Nuestro blog',
+	FT_TRAVEL_BLOG: 'Blog de viajes',
+	FT_HUB_SUPPLY: 'Plataforma para nuestros socios proveedores',
+	FT_EXP_PARTNERS: 'Nuestros socios',
+	FT_AFFILIATES_PORTAL: 'Afiliados',
+	CREATOR_PARTNERSHIPS: 'Colaboraciones con influencers',
+	CMN_GO_HOME: 'Ir a la página de inicio',
+	FT_EXP_PROVIDERS: 'Proveedores de experiencias',
+	CREATORS_AND_INFLUENCERS: 'Creadores de contenido e influencers',
+
+	//* ---------Common--------- *//
+	CMN_HEADOUT: '#{domainCapitalised}',
+	CMN_ABOUT_US: 'Empresa',
+	CMN_SIGN_IN: 'Regístrate',
+	CMN_DOWNLOAD_APP: 'Descarga la app',
+	CMN_BACK: 'ATRÁS',
+	CMN_AWESOME: '¡Genial!',
+
+	CMN_NOTIFY_YOU:
+		'Te notificaremos cuando la experiencia esté disponible de nuevo.',
+
+	CMN_SEE_ALL: 'Ver todo',
+	CMN_EDIT: 'EDITAR',
+	CMN_MODIFY: 'Modificar',
+	CMN_PROMO_CODE: 'Código de descuento',
+	CMN_HEADOUT_CREDITS: 'Créditos #{domainCapitalised}',
+	CMN_HEADOUT_WALLET: 'Monedero de #{domainCapitalised}',
+	CMN_FB_SIGN_IN: 'Inicia sesión para reservar más rápido',
+	CMN_LIVE_CHAT:
+		'¿Tienes alguna pregunta? Chatea en vivo con nuestro equipo de atención al cliente 24/7',
+	CMN_NEED_HELP: '¿NECESITAS AYUDA?',
+	CMN_NEWLY_ARRIVED: 'Novedades',
+	CMN_NEW: 'Nuevo',
+	CMN_LOADING: 'Cargando ... ',
+	CMN_HEADOUT_DISCOUNT: 'Descuento de #{domainCapitalised}',
+
+	CMN_UNAVAILABLE: 'No disponible',
+	FROM: 'Desde',
+	CMN_SAVE_UPTO_PERCENT: 'Ahorra hasta un {0} %',
+	CMN_MORE: 'Más',
+	CMN_NOW: 'Ahora',
+	CMN_NOTE: 'TEN EN CUENTA:',
+	CMN_PROCESSING: 'Tu reserva está en proceso...',
+
+	CMN_NEXT: 'CONTINUAR',
+	CMN_SELECT: 'SELECCIONAR',
+	CMN_SOLD_OUT: 'AGOTADO',
+	CMN_BOOK: 'RESERVAR AHORA',
+
+	CMN_DETAILS: {
+		view: 'Ver detalles',
+		hide: 'Ocultar detalles',
+	},
+	CMN_COPY_LINK: 'Copia este enlace',
+
+	CMN_PARTNERS: 'Socios',
+	CMN_DOWNLOAD_HEADOUT: 'Descarga la aplicación #{domainCapitalised}',
+
+	CMN_CONTACT: {
+		text: 'Contacto',
+		chat: 'Chat',
+		chatWithUs: 'Chatea con nosotros',
+		liveChat: 'Chat en directo',
+		call: 'Llama al {0}',
+		callUs: 'Llámanos',
+		callUsAt: 'Llámanos al {0}',
+		callOurHelpline: 'Llámanos a nuestro teléfono disponible 24/7',
+		email: 'Correo electrónico',
+		help: 'Ayuda',
+		emailUs: 'Escríbenos a',
+		facebookMessenger: 'Facebook Messenger',
+		whatsapp: 'WhatsApp',
+	},
+
+	HELP: 'Ayuda',
+	CMN_CLOSE: 'Cerrar',
+	PRODUCT_META_DESCRIPTION:
+		'Reserva tus entradas para {0} en {1} ahora. Los mejores precios y ofertas para {0}. Encuentra más información, horarios, reseñas y fotos aquí.',
+
+	COLLECTIONS_SITEMAP_META_TITLE_BASE:
+		'Las mejores experiencias en #{domainCapitalised}',
+
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Las mejores experiencias en #{domainCapitalised} | {0} | pág. {1}',
+
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'Descubre y reserva las mejores experiencias en #{domainCapitalised}: desde atracciones populares y actividades únicas hasta las últimas novedades en espectáculos.',
+
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE:
+		'Las mejores ciudades del mundo para visitar - #{domainCapitalised}',
+
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'Principales ciudades que visitar en {0} - #{domainCapitalised} - pág. {1}',
+
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'Echa un vistazo a nuestra lista de ciudades para visitar: desde lugares emblemáticos hasta experiencias inolvidables, estos destinos son ideales para tu próxima aventura.',
+
+	TICKETS: 'Entradas',
+	TOURS: 'Tours',
+	CATEGORIES: 'Categorías',
+	DEALS: 'Ofertas',
+
+	REVIEWS: {
+		singular: 'Reseña',
+		plural: 'Reseñas',
+	},
+	SIGHTSEEING: 'Atracciones',
+	BEST_PRICE: 'Mejores precios',
+	CPGNP_GROUP_SIZE: 'Tamaño del grupo',
+
+	INVENTORY_UNAVAILABLE: {
+		HEADING: 'Vaya, parece que tenemos un problema',
+		MESSAGE: `Todas las experiencias están agotadas o no están disponibles en esta fecha. Pero si tus planes son flexibles, tenemos muchas otras fechas entre las que puedes elegir.`,
+		CTA: 'Ver todas las fechas',
+	},
+
+	INVENTORY_ALERT: {
+		ALERT_HEADER: 'Esta experiencia no está disponible',
+		ALERT_CONTENT:
+			'Te avisaremos tan pronto como estas entradas vuelvan a estar en línea.',
+		BUTTON_TEXT: 'Enviar notificación',
+		INPUT_PLACEHOLDER: 'Introduce tu correo electrónico',
+	},
+	DOWNLOAD_SECTION: {
+		DS_TITLE: '#{domainCapitalised} está siempre contigo',
+		DS_SUBTITLE:
+			'Descarga nuestra aplicación móvil para una compra más fácil y rápida.\n¡Podemos enviarte el enlace de descarga para empezar de inmediato!',
+		TITLE: '#{domainCapitalised} en tu móvil',
+		SUBTITLE:
+			'Descárgate nuestra aplicación móvil para que tu compra sea más fácil y rápida.N¡Podemos enviarte el enlace de descarga para que empieces de inmediato!',
+	},
+	LANGUAGE: 'Idioma',
+	CURRENCY: 'Moneda',
+	POPULAR_CURRENCIES: 'Monedas más frecuentes',
+
+	MORE_CURRENCIES: 'Otras monedas',
+	SELECT_LANGUAGE: 'Selecciona el idioma',
+	SELECT_CURRENCY: 'Selecciona la moneda',
+
+	// Search Bar
+	SEARCH_BAR: {
+		CTA: 'Buscar',
+		PLACEHOLDER: 'Encuentra tu experiencia',
+		SELECT: 'Selecciona una ciudad',
+	},
+	WHERE_HEADING: '¿Cuál es tu próximo destino?',
+
+	// User Profile Page
+	UPP_TABS: {
+		CREDITS: 'Créditos de #{domainCapitalised}',
+		LOGOUT: 'Cerrar sesión',
+		UPCOMING_RESERVATIONS: 'Próximas reservas',
+		PREV_RESERVATIONS: 'Reservas anteriores',
+		UPCOMING: 'Próximas',
+		PREV: 'Anteriores',
+		MANAGE: 'Gestiona los detalles de todas tus reservas',
+		SETTINGS: 'Ajustes',
+		SIGN_OUT: 'Cerrar sesión',
+		RESERVATIONS: 'Reservas',
+		LEGAL: 'Información legal',
+		FAQ_SHORT: 'Preguntas frecuentes',
+		MY_ACCOUNT: 'Mi cuenta',
+	},
+
+	//CVR Boosters
+	CVRB: {
+		TRUST_ELEMENT:
+			'¡Realiza tu pedido de forma segura y reserva al mejor precio ahora!',
+		ONLY: 'Solo',
+		SEATS_LEFT: '¡Asiento disponible!',
+		SEAT_LEFT: '¡Asientos disponibles!',
+		SELL_OUT_SOON: 'Es probable que las entradas se agoten rápidamente',
+		NO_ADDITIONAL_FEE: 'Sin cargos adicionales',
+		FREE_CANCELLATION: 'Cancelación gratuita hasta el {0}',
+		PAPER_LESS:
+			'¡Sin necesidad de imprimir! Recibe tu entrada electrónica directamente en tu móvil',
+		PEOPLE_WATCHING:
+			'En este momento, otras personas están mirando este producto',
+		GET_TICKETS: 'COMPRAR ENTRADAS',
+	},
+
+	RESET_PASSWORD: {
+		OLD_PASSWORD: 'CONTRASEÑA ANTERIOR',
+		NEW_PASSWORD: 'NUEVA CONTRASEÑA',
+		CONFIRM_NEW_PASSWORD: 'CONFIRMAR CONTRASEÑA',
+		ERROR_TEXT: 'LAS CONTRASEÑAS NO COINCIDEN',
+	},
+	VIEW_TICKETS: 'VER ENTRADAS',
+	SEATMAP_SELECT_PAGE: {
+		CONFIRM_PAY: 'CONFIRMAR Y PAGAR',
+		SEATS: 'ASIENTOS',
+		SELECT_DATE: 'SELECCIONA UNA FECHA',
+		SELECT_SEATS: 'SELECCIONA TUS ASIENTOS',
+		TIME: 'Horario',
+		DATE: 'Fecha',
+	},
+
+	// Free Tours
+	FREE_TOUR_CONTENT: {
+		CTA: 'RESERVA AHORA',
+		HEADING:
+			'¡OBTÉN GRATIS UNA VISITA GUIADA A PIE! NORMALMENTE, ESTA VISITA COSTARÍA {0}.',
+		INFORMATION:
+			'Explora {0} con una visita guiada a pie GRATIS que normalmente costaría {1}.Solo elige la fecha y prepárate para descubrir los secretos de algunas de las atracciones más populares en {2}.',
+		CNF_CTA: 'OBTENER AHORA',
+		POPUP_COPY: 'COPIAR CÓDIGO',
+		MOBILE_BANNER_TITLE: 'Obtén el tour gratis',
+	},
+	FREE_SIM_CONTENT: {
+		HEADING: 'OBTÉN UNA TARJETA SIM GRATIS POR VALOR DE 5 AED',
+		INFORMATION:
+			'Reclama tu tarjeta SIM gratis por valor de 5 AED mientras aterrizas en Dubái en la Terminal 1 y 3.',
+		CTA: 'OBTENER AHORA',
+	},
+	FI_WAIT: 'Espera mientras procesamos la información.',
+	FI_TRY: '¿Existe algún problema? Inténtalo de nuevo.',
+
+	// World Wide Search
+	SEARCH_LIST_PAGE: {
+		SHOW_MORE: 'Mostrar más',
+		NOTHING_FOUND: 'No se encontró nada para {0}',
+
+		WORLD_COLLECTION: 'Colecciones alrededor del mundo',
+		WORLD_EXPERIENCES: 'Experiencias alrededor del mundo',
+		SHOWING_RESULTS: 'Resultados para',
+		NO_RESULT_FOUND: 'No se ha encontrado ningún resultado',
+
+		NO_RESULT_SUBTEXT:
+			'No hemos podido encontrar ninguna experiencia que coincida con tu búsqueda.',
+
+		GO_HOME: 'Volver a la página de inicio',
+	},
+
+	// Browser not supported popup
+	NOT_SUPPORTED_POPUP: {
+		DESC: 'Desafortunadamente, este navegador no es compatible con nuestro sitio.\nPara obtener la mejor experiencia, descarga la última versión de Google Chrome, Safari, Firefox o Microsoft Edge.',
+		TITLE: 'Lo sentimos, este navegador no es compatible',
+	},
+	SVG_FLOW_VIEW_DESC:
+		'Tus asientos fueron seleccionados juntos con vista total del escenario',
+
+	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
+	YOU_SAVED: 'Has ahorrado',
+
+	//variantCardList.jsx
+	SELECT_DATE_AND_TIME: 'Selecciona una fecha y un horario',
+
+	//singleDate.jsx
+	NOT_AVAILABLE: 'No está disponible',
+
+	//svgTourScreen.jsx
+	SCREEN_TITLE: {
+		DATE: 'FECHA',
+		SHOWTIME: 'FUNCIÓN',
+		PREFERENCE: 'TU PREFERENCIA',
+		START_TIME: 'Hora de inicio',
+	},
+
+	//bookingCardBooking.jsx
+	CARD_BOOKING_TITLE: {
+		BOOKING_DETAILS: 'Detalles de la reserva',
+		DATE: 'Fecha',
+		TIME: 'Horario',
+		SEATS: 'Asientos',
+	},
+
+	// Selector Modal
+	SELECTOR_MODAL: {
+		CURRENCY_CHANGE: 'Se ha cambiado la moneda a {0}',
+		LANGUAGE_CHANGE: 'Se ha cambiado el idioma a {0}',
+	},
+
+	// Checkout Page
+	CHECKOUT_PAGE: {
+		SELECT_PAYMENT_OPTION: 'Selecciona el método de pago',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: 'No deseo recibir actualizaciones ni ofertas',
+			WHATSAPP:
+				'No deseo recibir ofertas personalizadas por correo electrónico ni actualizaciones importantes a través de WhatsApp.',
+		},
+		BOOK_WITH: 'Reserva con',
+		PAY_WITH_CARD: 'Pagar con tarjeta',
+		OTHER_PAYMENT_OPTIONS: 'Otros métodos de pago',
+	},
+
+	// Don't change the keyNames as API provides that
+	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'No se puede dejar un asiento vacío junto a los asientos elegidos. Selecciona otro asiento.',
+		SIDE_SEAT_LEFT_NOT_SELECTED:
+			'Los asientos que has elegido dejan un asiento vacío del lado izquierdo. Elige otros asientos.',
+		SIDE_SEAT_RIGHT_NOT_SELECTED:
+			'Los asientos que has elegido dejan un asiento vacío del lado derecho. Elige otros asientos.',
+		ERROR_MESSAGE:
+			'Estos asientos no están disponibles. Elige otros asientos.',
+		UNAVAILABLE: 'Estos asientos ya no está disponibles.',
+		INVALID_QUANTITY_SELECTED:
+			'Solo puedes seleccionar un mínimo de {0} y un máximo de {1} asientos para este espectáculo.',
+		NON_CONTINUOUS_SELECTED:
+			'Selecciona asientos contiguos para proceder con la reserva.',
+	},
+
+	PRICE_MARKUP: {
+		BUTTON_STATE: {
+			APPLYING: 'Aplicar',
+			APPLY: 'Aplicar',
+		},
+		SUCCESS_MESSAGE: 'Se aplicó el descuento',
+
+		ERROR_MESSAGE: 'El aumento de precio no puede ser inferior a 0',
+	},
+
+	EXTRA_CHARGES: {
+		SERVICE_FEE: {
+			TEXT: 'Cargo por servicio',
+			INCL: 'incl. {0} de tasas de servicio',
+			TOOLTIP_TEXT:
+				'Esta tasa cubre los gastos de los pagos en línea, el servicio de asistencia 24/7 y nos ayuda a ofrecer un mercado global de confianza.',
+		},
+	},
+
+	// COVID-19 SANITARY ALERT
+	SANITARY_ALERT: {
+		READ_MORE: 'Leer más',
+		TITLE: 'Tu seguridad es nuestra prioridad',
+		DESCRIPTION:
+			'Hemos tomado las medidas necesarias para aumentar el nivel de limpieza, utilizando frecuentemente productos desinfectantes para una limpieza exhaustiva de las superficies. Asimismo, se están controlando las multitudes para prevenir aglomeraciones.',
+	},
+	EMERGENCY_BANNER: {
+		MAIN_HEADING: 'Información actualizada sobre COVID-19',
+		SUB_HEADING:
+			'Tú eres nuestra prioridad. Consulta nuestra página de ayuda para conocer las últimas actualizaciones en nuestras políticas de cancelación.',
+		READ_MORE: 'Leer más',
+	},
+	FREE_CANCELLATION_BANNER: {
+		CANCELLATION_BEFORE_X_HOURS:
+			'Cancelación gratuita hasta {0} horas antes del comienzo de tu experiencia',
+		CANCELLATION_BEFORE_X_DAYS:
+			'Cancelación gratuita hasta {0} días antes del inicio de la experiencia.',
+		CANCELLATION_ANYTIME:
+			'Cancelación gratuita en cualquier momento antes del comienzo de tu experiencia',
+	},
+
+	LOGIN_MODAL: {
+		TITLE: 'Bienvenido/a',
+		SUBTITLE:
+			'Inicia sesión para obtener cashback en forma de créditos, ofertas exclusivas y descuentos únicos',
+		CONTINUE_BROWSING: 'Continuar navegando',
+	},
+
+	EMAIL_LOGIN: {
+		PLACEHOLDER: 'Correo electrónico',
+		INPUT_ERROR: 'Introduce un correo electrónico válido',
+		INVALID: 'Correo electrónico inválido',
+		FIELD_DESC:
+			'Te enviaremos un enlace a tu correo electrónico para que te conectes al instante',
+		SEND_LINK: 'Enviar enlace',
+		EMAIL_SENT: 'Correo electrónico enviado',
+		CHECK: 'Revisa tu correo',
+		INSTRUCTIONS:
+			'Para iniciar sesión, haz clic en el enlace enviado por correo electrónico a {0}',
+	},
+
+	ATTRACTION_TRACKER_PAGE: {
+		HEADING: 'Actualización: atracciones más populares alrededor del mundo',
+		TRACK_ATTRACTION: 'Verifica el estatus de las atracciones',
+		CONTENT: {
+			TOP: 'Hemos creado una lista de todos los destinos más populares alrededor del mundo y su situación actual.',
+			MIDDLE: 'La mayoría de estas atracciones están actualmente CERRADAS, pero esperamos con ansias el día en que vuelvan a ABRIR sus puertas. Y cuando esto suceda, ¡Headout estará aquí para ayudarte a descubrir cada rincón mágico en el mundo!',
+			END: 'Por ahora, quédate en casa.',
+		},
+
+		OPEN_IN_NEW_TAB: 'Abrir en una nueva pestaña',
+		LIVE: 'Actualización del estatus actual',
+	},
+	NON_EXPERIENCE: {
+		CONFIRMATION_PAGE: {
+			HEADING: 'Pago confirmado',
+			SUB_HEADING: 'Has comprado la experiencia',
+		},
+	},
+	TOTAL_PAID: 'Total pagado',
+	FAQ: 'Preguntas frecuentes',
+
+	CBB_BOOK_NOW: 'Reserva ahora',
+
+	CITY_DROPDOWN: {
+		DEFAULT_TEXT: '¿A dónde quieres ir?',
+		SEARCH_BAR: 'Buscar experiencias',
+		CAROUSEL_HEADING: 'Los mejores destinos',
+	},
+
+	CITY_SEARCH_PAGE: {
+		SEARCH_INPUT_PLACEHOLDER: 'Encuentra tu próxima aventura aquí',
+		CLOSE_CITIES: 'Los mejores destinos cerca de ti',
+		ALL_LOCATION: 'Descubre todas las ciudades en el mundo',
+		RECENT_SEARCHES: 'Buscado recientemente',
+		USE_MY_LOCATION: 'Utilizar mi ubicación',
+		TOP_LOCATION: 'Los mejores destinos',
+		EXPLORE_LOCATIONS: 'Explora todos nuestros destinos',
+		SEARCHING: 'Buscando...',
+		HEADING: '¿Cuál es tu próximo destino?',
+		HEADING_MOBILE: 'Buscar experiencias',
+	},
+
+	HOME_PAGE: {
+		CITIES_HEADING: 'Ciudades más populares',
+	},
+
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			ABOUT_US: 'Sobre nosotros',
+			DOWNLOAD_APP: 'Descarga la app',
+			AFFILIATE_LOGIN: 'Inicio de sesión para afiliados',
+			BLOG: 'Blog',
+			PARTNER: 'Socios',
+		},
+	},
+
+	SELECT_OPTION: 'Selecciona una opción',
+	PLEASE_SELECT: 'Selecciona una opción',
+	TOP_COLLECTIONS_IN: 'Las mejores colecciones en {0}',
+	COLLECTIONS_IN: 'Colecciones en {0}',
+	EXPERIENCES_IN: '{0} Experencias en {1}',
+	TOP_COLLECTIONS: 'Experiencias más populares',
+
+	DOWNLOAD_APPS: {
+		TITLE: 'Descarga la app #{domainCapitalised} y ahorra un 80 %',
+		SUB_HEADING:
+			'Ofertas exclusivas, acceso sin conexión y actualizaciones en tiempo real.',
+	},
+
+	ALL_CATEGORIES: 'Todas las categorías',
+	VIEW_ALL: 'Ver todo',
+
+	COLLECTIONS_PAGE: {
+		TOP_EXPERIENCES: 'Las mejores experiencias',
+
+		COMPARISON_TABLE: {
+			SELECT_DATE: 'Selecciona una fecha',
+			DURATION: 'Duración',
+			FLEXIBLE_DURATION: 'Flexible',
+			INCLUSIONS: 'Incluye',
+			MORE_DETAILS: 'Más detalles',
+			MORE_INCLUSIONS: 'Mostrar más',
+			LESS_INCLUSIONS: 'Mostrar menos',
+			NEXT_AVAILABLE: 'Disponible para',
+			FREE_CANCELLATION: {
+				HEADING: 'Cancelación gratuita',
+				NO_CANCELLATION:
+					'Estas entradas no pueden ser canceladas, pero pueden ser reprogramadas si se solicita',
+				PARTIAL_CANCELLATION:
+					'Puedes cancelar hasta {0} horas de antelación para obtener un reembolso total.',
+				FULL_CANCELLATION:
+					'Cancela en cualquier momento antes de que comience tu experiencia.',
+			},
+		},
+
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '{0}: descubre solo lo mejor',
+			OUT_OF: 'N.º {0} de {1} en {2}',
+			DESCRIPTION:
+				'Te hemos seleccionado las {0} mejores experiencias de entre cientos para ayudarte a tomar una decisión.',
+			RATINGS_LABEL: 'A más de {0} personas les encanta',
+			RATINGS_DESCRIPTION: 'Lee sus opiniones',
+			OVERVIEW_LABEL: 'Información general',
+			OVERVIEW_DESCRIPTION: '{0}: todo lo que tienes que saber',
+		},
+
+		PINNED_CARD_READ_MORE: 'Ver más sobre esta experiencia',
+	},
+
+	TOP_ATTRACTION: {
+		GLOBAL: 'Las mejores cosas que hacer alrededor del mundo',
+		CITY: 'Las mejores cosas que hacer en {0}',
+		SIMILAR_COLLECTION: 'Experiencias similares en {0}',
+		NO_CITY: 'Las mejores cosas que hacer',
+	},
+
+	PLACES_TO_VISIT: {
+		NAME: 'Lugares para visitar',
+		SLUG: 'lugares-para-visitar',
+		TITLE: 'Lugares para visitar en {0}',
+	},
+
+	THINGS_TO_DO: {
+		CITY: 'Buscar por categorías',
+	},
+
+	CATEGORY_PAGE: {
+		FILTER: 'Filtros',
+		RESET: 'Restablecer',
+		ALL: 'Todo',
+		APPLY: 'Aplicar',
+		CATEGORIES_CITY: 'Categorías en {0}',
+		CATEGORIES_GLOBAL: 'Categorías alrededor del mund',
+		WORLDWIDE: 'alrededor del mundo',
+		NUMBERS_OF_EXPERIENCES: '{0} experiencias',
+		NUMBERS_OF_EXPERIENCE: '{0} experiencia',
+
+		NO_RESULTS_FOUND:
+			'No hay productos disponibles. Intenta ampliar tu rango de búsqueda.',
+
+		ALL_CATEGORIES: 'Todas las experiencias',
+		MIN_PRICE: 'Precio mínimo',
+		MAX_PRICE: 'Precio máximo',
+	},
+
+	SHOW_MORE: 'Mostrar más',
+	COLLAPSE_ALL: 'Ocultar todo',
+	BREADCRUMB_HOME: 'Inicio',
+	WORLDWIDE: 'En el mundo',
+	NEARBY_DESTINATION: 'Destinos cercanos',
+	IN: 'en',
+	PAYMENT_METHOD: {
+		CARD: 'Tarjeta de crédito o débito',
+	},
+	MY_WISHLIST_SINGULAR: 'Mi lista de deseos',
+	MY_WISHLIST_PLURAL: 'Mis listas de deseos',
+	LISTING_SINGULAR: '{0} experiencia',
+	LISTING_PLURAL: '{0} experiencias',
+	WISHLIST_CREATE_NEW: 'Crear una nueva lista de deseos',
+	WISHLIST_CREATE_BUTTON: 'Crear',
+	EXPLORE_MORE: 'EXPLORAR MÁS',
+	WISHLIST_EMPTY_WISHLIST:
+		'¡Uy! Parece que has olvidado llenar tu lista de deseos.',
+	WISHLIST_TOAST_NEW_LIST: 'Has creado una nueva lista de deseos',
+	WISHLIST_TOAST_ADDED_TO_LIST: 'Añadido a la lista de deseos',
+	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Eliminado de la lista de deseos',
+	ADD_TO_WISHLIST: 'Agregar a la lista de deseos',
+	// product page
+	WISHLIST_BTN_SAVED: 'de ahorro',
+	WISHLIST_BTN_SAVE: 'Guardar',
+
+	// Loading spinner
+	LOADING: 'Cargando...',
+	WELCOME_TOAST: 'Bienvenido/a {0}',
+	PLUS_MORE: 'Ver {0} más',
+
+	MORE: 'más',
+	ALL_DATES: 'Todas las fechas',
+	TODAY: 'Hoy',
+	TOMORROW: 'Mañana',
+
+	AVAILABLE_ONLY_ON_DATE:
+		'Esta experiencia solo está disponible en esta fecha',
+
+	AVAILABLE_ONLY_ON_TIME:
+		'Esta experiencia solo está disponible en este horario',
+
+	AVAILABLE_ONLY_IN_LANGUAGE: 'Esta visita guiada solo está disponible en',
+
+	AVAILABLE_ONLY_ON_DATE_TIME:
+		'Esta experiencia solo está disponible en esta fecha y este horario',
+
+	SHOW_TIMINGS: 'HORARIOS DE LOS ESPECTÁCULOS',
+	PART_ONE: 'Parte 1',
+	PART_TWO: 'Parte 2',
+	DURATION: 'Duración',
+
+	TWO_PART_SHOW: {
+		PLAY_INFO: 'La obra es un espectáculo en dos partes',
+		SELECTED_SEATS_DESCRIPTION:
+			'Los asientos seleccionados son para las dos partes del espectáculo',
+	},
+
+	UNAVAILABLE_ON_DATE: 'No disponible en esta fecha',
+	SELECT_TICKET: 'Selecciona tu entrada',
+	PROCEED_TO_PAYMENT: 'Pagar',
+	HERE: 'Aquí',
+	SELECT_TICKET_TYPE: 'Selecciona el tipo de entrada',
+	ITINERARY_ID: 'Número de itinerario',
+	SELECT_PREFERRED_DATE: 'Selecciona una fecha',
+	SELECT_PREFERRED_TIME: 'Selecciona una hora',
+	SELECT_PREFERRED_LANGUAGE: 'Selecciona el idioma',
+	CHOOSE_LANGUAGE: 'Elegir idioma',
+	SELECT_TIME: 'Selecciona una hora de inicio',
+	GROUP_PRICE_DISPLAYED: 'El precio que se muestra es el total del grupo',
+
+	GROUP_OF: 'Grupo de {0}',
+	ENTER_DETAILS: 'Introduce los datos',
+	PRIMARY_GUEST: 'Visitante principal',
+	LEAD_GUEST: 'Participante principal',
+	GUEST_NUMBER: 'Visitante {0}',
+	NUMBER_OF_HOURS: '{0} horas',
+	SHOW_ALL: 'Ver todo',
+	SELECTED: 'Seleccionada',
+	NEXT_AVAILABLE: 'Próxima disponible:',
+	PREV_AVAILABLE: 'Próxima fecha disponible:',
+
+	// Long Form Content
+	LFC_FALLBACK_SUFFIX: 'Guía {0}',
+
+	BOOSTERS: {
+		COMBO: 'Combo',
+		SELLING_OUT_FAST: 'Se agota rápido',
+	},
+	CHECKOUT_INACTIVITY_DESCRIPTION:
+		'Tus entradas están reservadas durante {0} minutos.',
+
+	REQUEST_TIMEOUT_TRY_AGAIN:
+		'La solicitud ha tardado demasiado. Vuelve a intentarlo en un momento.',
+
+	// Choose Alternative Slots
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK:
+			'Este enlace no es válido.\nResponde al correo electrónico original e indica las franjas horarias que más te convengan.',
+		DATE_NOT_AVAILABLE: 'La fecha seleccionada no está disponible',
+		TIME_NOT_AVAILABLE: 'El horario seleccionado no está disponible',
+		PLEASE_SELECT_VALID_SLOT: 'Selecciona una franja horaria válida',
+		SLOT_UPDATED_SUCCESS:
+			'La franja horaria se ha actualizado con éxito. En breve recibirás tus entradas.',
+	},
+	PAGE_NO_UI: ' — Página {0}',
+	PAGE_NO_META: ' (Página {0})',
+
+	BANNER: {
+		HEADING: 'Las mejores experiencias del mundo esperan por ti.',
+		SUBHEADING:
+			'Descubre experiencias únicas seleccionadas por expertos. No dejes escapar descuentos de última hora, grandes ahorros con cashback y mucho más.',
+	},
+
+	BANNER_CITY: {
+		HEADING: 'Las mejores cosas que hacer en {0}',
+		VIDEO_HEADING: 'Descubre las mejores cosas que hacer en {0}',
+		SUB_HEADING:
+			'Descubre las mejores atracciones de {0}, seleccionadas por expertos. Consigue descuentos de última hora, entradas al instante, cashback y mucho más.',
+	},
+	COMBO_OF: 'Combo de {0} experiencias',
+	PLAN_YOUR_COMBO: 'Planifica tu combo',
+
+	WHO_ALL: '¿Cuántas personas vienen?',
+	WHAT_TIME: '¿Qué horario prefieres?',
+	COMBO_SUMMARY: 'Resumen de tu combo',
+	PAYMENT_VERIFICATION_FAILED: 'La verificación del pago ha fallado.',
+	SELECT_DATE_TO_PROCEED: 'Selecciona una fecha para continuar',
+	SELECT_DATE: 'Selecciona una fecha',
+
+	// Cancellation page
+	CANCELLATION_CONFIRMATION_TEXT:
+		'Confirma si deseas cancelar y recibir un reembolso.',
+
+	CANCELLATION_BUTTON_TEXT: 'Cancelar la reserva',
+
+	CANCELLATION_CONFIRMED_TEXT:
+		'Tu reserva ha sido cancelada. Recibirás un correo electrónico confirmando el reembolso en los próximos 30 minutos.',
+
+	EARLIER_DATE_UNAVAILABLE: 'La fecha seleccionada no está disponible',
+	THINGS_TO_DO_IN_CITY: 'Cosas que hacer en {0}',
+	CITY_TOURIST_ATTRACTIONS: 'Principales atracciones en {0}',
+
+	TOP_EXPERIENCES_IN_CITY: 'Las mejores experiencias en {0}',
+	TOURIST_ATTRACTIONS: 'Principales atracciones',
+
+	IMPORTANT_INFORMATION: 'Información importante',
+	POPULAR_THINGS_TO_DO: 'Experiencias más populares',
+
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': 'Se ha producido un error desconocido en el pago',
+		'PAY-0701': 'No se ha encontrado la tarjeta, prueba con otra',
+		'PAY-0742':
+			'Tu tarjeta no tiene fondos suficientes. Utiliza otra tarjeta.',
+		'PAY-0745':
+			'De acuerdo a tu banco, has superado el límite de retiro de fondos de esta tarjeta. Inténtalo con otra tarjeta.',
+
+		'PAY-0740':
+			'Tu banco ha rechazado esta transacción. Esto puede ocurrir cuando viajas o gastas cantidades superiores a las habituales. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+		'PAY-0741':
+			'Tu tarjeta no está configurada para esta transacción. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+
+		'PAY-0743':
+			'El número CVV es incorrecto. Inténtalo de nuevo con el número correcto.',
+		'PAY-0744':
+			'Los datos de tu tarjeta no son válidos. Vuelve a intentarlo o utiliza otra tarjeta.',
+
+		'PAY-0746':
+			'Tu banco ha rechazado esta transacción. Esto puede ocurrir cuando viajas o gastas cantidades superiores a las habituales. Contacta con tu banco para autorizar la transacción, o utiliza otra tarjeta.',
+		'PAY-0752':
+			'Estás utilizando una versión antigua de la aplicación. Actualiza la aplicación o visita www.#{domainLowercase}.com/es/ para reservar tus entradas.',
+		'PAY-0753':
+			'El pago no ha sido aceptado: la dirección de correo electrónico utilizada para esta reserva puede estar en la lista negra de nuestra pasarela de pago. Inténtalo de nuevo con otro correo electrónico.',
+		'PAY-0300': '',
+	},
+
+	INVALID_CARD_DETAILS: 'Los datos de la tarjeta no son válidos',
+	TRANSACTION_PROCESSING: 'Estamos procesando tu transacción',
+	TRANSACTION_FAILED: 'La transacción ha fallado',
+	RETRY: 'Reintentar',
+	DO_NOT_REFRESH: 'No cierres ni actualices esta página.',
+	PAYMENT_FAILED_RETRY: 'Pago fallido, reinténtalo o utiliza otro método.',
+
+	FAILED_PAYMENT_RETRY:
+		'Inténtalo de nuevo o elige un método de pago diferente para completar tu reserva',
+
+	THREE_DS_FAILURE:
+		'Inténtalo de nuevo o elige un método de pago diferente para completar tu reserva',
+
+	MUST_DO_THINGS_IN_CITY: 'Experiencias que no te puedes perder en {0}',
+	SEE_TICKETS: 'Ver entradas',
+	PARTNERS_SECTION_HEADING: 'Colaboramos con los mejores',
+	CANCELLATION_POLICY_HEADING: 'Política de cancelación',
+
+	CANCELLATION_POLICY: {
+		HEADING: 'Política de modificaciones',
+
+		NON_CANCELLABLE_NON_RESCHEDULABLE:
+			'Estas entradas no se pueden cancelar ni reprogramar.',
+
+		VALID_UNTIL_DATE:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento hasta el {0}.',
+
+		VALID_WITHIN_NEXT_DAYS:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento dentro de los siguientes {0} días.',
+
+		VALID_WITHIN_NEXT_MONTHS:
+			'Estas entradas no se pueden cancelar. Sin embargo, puedes utilizarlas en cualquier momento dentro de los próximos {0} meses.',
+
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estas entradas no se pueden cancelar. Sin embargo, son válidas durante un periodo de tiempo prolongado.',
+
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar hasta {0} horas antes del comienzo de la experiencia.',
+
+		CANCELLABLE_HOURS:
+			'Puedes cancelar estas entradas hasta {0} horas antes del comienzo de la experiencia y recibir un reembolso completo.',
+
+		CANCELLABLE_DAYS:
+			'Puedes cancelar estas entradas hasta {0} días antes del comienzo de la experiencia y recibir un reembolso completo.',
+		CANCELLABLE_UNTIL_DATE: 'Puedes cancelar gratis hasta las {0} del {1}.',
+		NON_REFUNDABLE_TICKETS: 'cancelación estricta',
+
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar antes de las {0} local del {1}.',
+
+		CANCELLABLE_UNTIL_TIME:
+			'Puedes cancelar gratis hasta las {0} local del {1}.',
+	},
+
+	VALIDITY: {
+		HEADING: 'Validez de la entrada',
+		UNTIL_DATE: 'Estas entradas son válidas hasta el {0}.',
+		NO_EXTENDED_VALIDITY:
+			'Estas entradas son válidas solo para la fecha y hora seleccionadas.',
+		VALID_UNTIL: 'Válido hasta: {0}',
+		VALID_FOR_MONTHS: 'Válido por: {0} meses',
+		VALID_FOR_DAYS: 'Válido por: {0} días',
+
+		UNTIL_DAYS_FROM_PURCHASE:
+			'Estas entradas son válidas durante {0} días a partir de la fecha de compra.',
+
+		UNTIL_MONTHS_FROM_PURCHASE:
+			'Estas entradas son válidas durante {0} meses a partir de la fecha de compra.',
+
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'Estas entradas son válidas durante un periodo de tiempo prolongado. Los detalles exactos se mencionarán en la entrada.',
+	},
+
+	NEARBY_CITIES_TO_EXPLORE: 'Ciudades cercanas para explorar',
+
+	PAYPAL: {
+		PAY_WITH: 'Pagar con',
+	},
+	SELECT_PAYMENT_METHOD: 'Selecciona un método de pago.',
+
+	SIMILAR_EXPERIENCES: 'Experiencias similares que te encantarán',
+	NUMBER_OF_PAYMENT_METHODS: '{0} opciones disponibles',
+
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: 'Los cambios están en curso',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'Nuestro equipo de reservas está en ello. Espera una actualización en la próxima hora. Estos son los cambios solicitados:',
+		RESCHEDULE_SHEET_CTA: 'Vale',
+		SELECT_REVISED_DATE: 'Selecciona otra fecha',
+		SELECT_REVISED_TIME: 'Selecciona otro horario',
+		CONFIRM_RESCHEDULE: 'Confirmar modificación',
+		CURRENT_DETAILS: 'Tu reserva',
+	},
+
+	DISCOUNTED_SEATS_AVAILABLE: 'Fechas con ofertas especiales',
+
+	// ****************** Voucher Page ************************
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY:
+			'Esta entrada se ha generado para pruebas internas. No es válida para su uso.',
+		SCAN_TICKETS: 'Escanear entradas',
+
+		BOOKING_ID: 'No. de reserva',
+		DOWNLOAD_AND_SHOW: 'descargar y presentar la entrada',
+		YOUR_TICKET: 'Tu entrada',
+		CLAIM_TICKETS: 'Obtén tus entradas',
+		CONFIRMATION_NUMBER: 'Ver número de confirmación',
+		TRACKING_LINK: 'Enlace de seguimiento',
+
+		DOWNLOAD_TICKETS: 'Descargar la entrada',
+		ACCESS_TRACKING_LINK: 'Acceder al enlace de seguimiento',
+
+		ACCESS_DRIVER_AND_RIDE_DETAILS:
+			'Accede a los detalles del conductor y la información del punto de encuentro aquí.',
+
+		DOWNLOAD_AND_SHOW_PARAGRAPH:
+			'Descarga y presenta estas entradas en el recinto.',
+
+		ESCORTED_ENTRY_CALLOUT: {
+			PARAGRAPH:
+				'Dirígete al punto de encuentro y no a la atracción. A partir de ahí, el asistente se encargará del resto. Desplázate hacia abajo para ver los detalles del punto de encuentro.',
+			TITLE: 'Información importante',
+		},
+		EXCHANGE_TICKET_NOTE:
+			'Canjea este cupón en el recinto para recoger las entradas físicas.',
+		BOOKING_DETAILS: 'Detalles de la reserva',
+		IMPORTANT_INSTRUCTIONS: 'Instrucciones importantes',
+		CANCELLATION_POLICY: 'Política de cancelación',
+		NEED_HELP: '¿Necesitas ayuda?',
+		VISIT_HELP_PAGE: 'Visita nuestra Página de ayuda',
+		URGENT_CALLS: '¿Algún problema urgente? Contáctanos 24/7',
+		SCAN_CODES: 'Escanear el código',
+
+		GRID: {
+			PURCHASED_BY: 'Compra realizada por',
+			GUEST: 'Participantes',
+			SEATS: 'Asientos',
+			TIME: 'Hora',
+			END_TIME: 'Fin',
+			EXPERIENCE_DATE: 'Fecha de la experiencia',
+			DURATION: 'Indicaciones para llegar',
+			START_TIME: 'Inicio',
+			CLOSING_TIME: 'Hora de cierre',
+			OPENING_TIME: 'Hora de apertura',
+			VALID_UNTIL: 'Válido hasta',
+			LOCATION_REACH_HERE: 'Preséntate en',
+			PICKUP_LOCATION: 'Punto de encuentro',
+			DIRECTIONS: 'Directions',
+			LOCAL_PARTNER_DETAILS: 'Socio local - Nombre y contacto',
+			PARTNER_REF_NUMBER: 'Socio local - Núm. de referencia',
+		},
+		COMMON_HELP_NOTE:
+			'Nota: si tienes alguna pregunta sobre esta experiencia o alguna duda sobre tu reserva, ponte en contacto con nuestro',
+
+		COMMON_HELP_CENTER: 'centro de atención al cliente',
+		PENDING: {
+			EVENT_DETAILS: 'Detalles de tu reserva',
+			STATUS_PENDING: 'Estatus: pendiente',
+			RESERVATION_UNDER_PROGRESS:
+				'Tu reserva está siendo procesada. Te enviaremos tus entradas por correo electrónico en breve.',
+			KINDLY_REFRESH: 'Actualiza esta página para ver tus entradas.',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: 'Reserva un horario para tu visita',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: 'para reservar tu horario preferido al menos',
+				HOURS_BEFORE: 'horas antes de',
+				SECOND_HALF: 'que planeas visitar.',
+			},
+			CHECK_SLOT_MESSAGE: 'para verificar los horarios disponibles.',
+			CLICK_HERE: 'Haz clic aquí',
+		},
+
+		CANCEL_RESERVATION_PENDING: 'Tu reserva ha sido cancelada',
+		TICKET_PAX_COUNT: 'Entrada {0} de {1}',
+		PURCHASE_DATE: 'Fecha de compra',
+		DISCLAIMER_HEADING: 'Aviso legal',
+		PRICE: 'Precio',
+
+		DISCLAIMER_PARAGRAPH: `Esta entrada da acceso a una persona al parque o parques, o al evento indicado anteriormente.  Solo es válida para la(s) fecha(s) indicada(s).
+		Una entrada sin fecha no garantiza el acceso al/los parque(s) en caso de que el parque esté lleno ese día.
+		Los visitantes se responsabilizan de cumplir el Reglamento de cada zona, el cual se encuentra ubicado en el punto de entrada.
+		Está prohibida la reventa de la entrada, salvo autorización expresa.
+		Además, a menos que se especifique lo contrario, las entradas no deben ofrecerse ni utilizarse con fines publicitarios o promocionales; por ejemplo, en loterías.
+		Una entrada que no tenga un número de serie de Disneyland® Paris no será válida.
+		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €2.923.978.999,50 - Licencias L-D-2019-335, L-R-2022-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 y 4484, L-D-2022-3405, 3420, 3421, 3422 y 3454.`,
+	},
+
+	BROWSE_BY_THEMES: {
+		CATEGORY_SUB_IN_CITY: '{0} en {1}',
+
+		VIEW_ALL_CATEGORY: 'Ver todas las experiencias',
+		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Ver {0} en {1}',
+	},
+
+	// ****************** Vox Audio Guide Help Page ************************
+	HOW_TO_ACCESS_AUDIO_GUIDE: '¿Cómo acceder a la audioguía?',
+	WE_HAVE_LISTED_DOWN_STEP_BY_STEP: 'Te lo explicamos paso a paso',
+
+	FOLLOW_INSTRUCTIONS:
+		'Sigue estas instrucciones para acceder a las audioguías',
+
+	STEP: 'Paso',
+	NUMERIC_ONE: '1',
+	DOWNLOAD_HEADOUT_APP: 'Descarga la app de #{domainCapitalised} en tu móvil',
+	DOWNLOAD_HEADOUT: 'Descarga la aplicación de #{domainCapitalised}',
+	NUMERIC_TWO: '2',
+	TAP_ON_ACCOUNT_ICON: 'Toca el icono de la cuenta en la barra de navegación',
+	NUMERIC_THREE: '3',
+	SING_IN_WITH_EMAIL:
+		'Inicia sesión con la dirección de correo electrónico que utilizaste en tu reserva',
+	NUMERIC_FOUR: '4',
+	FROM_THE_LIST_TAP_MY_BOOKING: 'En la lista, pulsa sobre Mis reservas',
+	NUMERIC_FIVE: '5',
+	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
+		'Busca tu experiencia y pulsa en reproducir audioguía',
+	INSTALL_OUR_APP: 'Instala nuestra app',
+	B1G1: 'Compra 1 y obtén 1 gratis',
+
+	INSTALL_OUR_APP_DESC:
+		'Descarga e instala la aplicación de #{domainCapitalised} en tu smartphone.',
+
+	GO_TO_ACCOUNT_PAGE: 'Pulsa el icono de «Cuenta»',
+
+	GO_TO_ACCOUNT_PAGE_DESC:
+		'Pulsa el icono de «Cuenta» situado en la barra de navegación de la app.',
+
+	LOGIN_TO_ACCOUNT: 'Inicia sesión',
+
+	LOGIN_TO_ACCOUNT_DESC:
+		'Utiliza la dirección de correo electrónico asociada a tu reserva para iniciar sesión.',
+
+	GO_TO_AUDIO_GUIDE: 'Selecciona «Audioguías»',
+	GO_TO_AUDIO_GUIDE_DESC: `Pulsa el icono de «Cuenta» y selecciona «Audioguías» en el menú.`,
+	START_THE_GUIDE: 'Reproduce la audioguía',
+
+	START_THE_GUIDE_DESC:
+		'Encuentra la experiencia reservada y selecciona «reproducir audioguía».',
+
+	HAPPY_HEADOUTING: '¡Disfruta de tu experiencia con #{domainCapitalised}!💜',
+
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		'Gracias por elegirnos. ¡Esperamos que lo pases muy bien y verte pronto!',
+
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: 'Más flexible que nunca',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY:
+				'No es necesario fijar una fecha para esta reserva',
+			WITH_VALIDITY:
+				'La experiencia puede realizarse en cualquier momento en esta fecha o antes',
+			TRAVEL_BEFORE: 'Válido hasta:',
+		},
+	},
+
+	LESS_IS_MORE_TITLE: 'Lo mejor',
+
+	LESS_IS_MORE_TEXT:
+		'En #{domainCapitalised}, solo encontrarás lo mejor. Nosotros nos encargamos de todo.',
+
+	GREED_IS_GOOD_TITLE: 'Pensamos en ti',
+
+	GREED_IS_GOOD_TEXT:
+		'Productos de alta calidad al mejor precio, disponibilidad de última hora y asistencia 24/7.',
+
+	WE_DONT_JUDGE_TITLE: 'Tenemos de todo',
+
+	WE_DONT_JUDGE_TEXT:
+		'Desde excursiones y espectáculos hasta juegos y museos.',
+
+	NO_PAIN_ONLY_GAIN_TITLE: 'Solo ganancias',
+
+	NO_PAIN_ONLY_GAIN_TEXT:
+		'¿No te ha gustado? Te devolvemos el dinero. No es chulería, solo confianza.',
+
+	HOME_PAGE_BANNER_HEADING:
+		'Las mejores experiencias del mundo seleccionadas solo para ti',
+
+	SEARCH_RESULTS: 'Resultados',
+	SEE_MORE_RESULTS_FOR: 'Ver más resultados para',
+	SPECIAL_OFFER: 'Oferta especial',
+
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: 'Ver la reseña original en {0}',
+		VIEW_ORIGINAL_NO_LANG:
+			'Esta reseña ha sido traducida. Ver la reseña original.',
+		TRANSLATE: 'Traducir la reseña en {0}',
+		LANGUAGES: {
+			EN: 'inglés',
+			ES: 'español',
+			FR: 'francés',
+			IT: 'italiano',
+			DE: 'alemán',
+			PT: 'portugués',
+			NL: 'neerlandés',
+		},
+	},
+
+	CONTINUE: 'Continuar',
+	PICK_ANOTHER_DATE: 'Elegir otra fecha',
+
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: '¡Enhorabuena! ¡Acabas de ahorrar {0} más!  🎉',
+			SUB_TEXT:
+				'El precio de esta experiencia ha bajado. Disfruta del ahorro y gracias por elegirnos.',
+		},
+		PRICE_INCREASE: {
+			TITLE: '¡Importante! El precio de la experiencia ha cambiado.',
+			SUB_TEXT:
+				'El precio ha subido {0}. Esto ocurre a veces debido a cambios de precio de última hora por parte del proveedor local. Sin embargo, ten la seguridad de que este es el precio más bajo para el horario que has seleccionado.',
+		},
+		DISCLAIMER: {
+			TITLE: 'Precio dinámico',
+			DESCRIPTION:
+				'Los precios de esta experiencia pueden cambiar durante el proceso de reserva debido a cambios de última hora por parte del proveedor local.',
+		},
+	},
+
+	COMBO_UPSELL: {
+		SCREEN_TITLE: 'Reserva juntos con hasta -',
+		SCREEN_TITLE_OFF_PERCENT: '{0}%',
+
+		SCREEN_SUBTEXT:
+			'¿Viajas a {0}? Elige una de estas opciones para crear más recuerdos y conseguir increíbles descuentos.',
+		SELECT_PAX: 'Seleccionar número de personas',
+		UPGRADE: 'Complementa tu experiencia',
+
+		PRODUCT_MORE_DETAILS: 'Más detalles',
+		SELECT_A_DATE: 'Seleccionar fecha',
+		SELECT_A_TIME: 'Seleccionar horario',
+		OFF_WITH_PERCENT: '{0} % de descuento',
+		RATINGS_TEXT: '{0} reseñas',
+
+		CTA: {
+			PROCEED_TO_CHECKOUT: 'Continuar al pago',
+			SKIP: 'Saltar',
+			SELECT_PRODUCT: 'Seleccionar experiencia',
+			OKAY: 'Confirmar',
+			CONFIRM_TIME: 'Confirmar horario',
+			CONFIRM_PAX: 'Confirmar número de personas',
+		},
+		FARE_BREAKUP: 'Detalles de la tarifa',
+		MORE_DETAILS: 'Más detalles',
+		PROCEED_TO_CHECKOUT: 'Confirmar y pagar',
+		FAILED_TO_LOAD: 'Error al cargar la página',
+		TRY_AGAIN: 'Intenta de nuevo o contacta con el equipo de asistencia.',
+		UH_OH: '¡Vaya!',
+		INTERNET_DISCONNECTED: 'Parece que no estás conectado a Internet.',
+		TRY_AGAIN_CTA: 'Intentar de nuevo',
+		CONFIRM_SELECTION: 'Confirmar selección',
+		TOTAL: 'Total',
+
+		ERROR_MSGS: {
+			ALL_MISSING:
+				'Selecciona la fecha, el horario y el número de personas para continuar',
+			DATE_AND_PAX_MISSING:
+				'Selecciona la fecha y el número de personas para continuar',
+			TIME_AND_PAX_MISSING:
+				'Selecciona el horario y el número de personas para continuar',
+			PAX_MISSING: 'Selecciona el número de personas para continuar',
+		},
+
+		SELECT_PRODUCT: 'Seleccionar experiencia',
+		OKAY: 'Vale',
+		WHO_COMING: 'Selecciona el número de personas',
+		PRICE_BREAKUP: 'Desglose del precio',
+	},
+
+	SEAT_SELECTION: 'Seleccionar asientos',
+	TRAVELER_MEDIA: 'Fotos de nuestros viajeros',
+
+	LTT: {
+		SELECT_TIME: 'Selecciona un horario',
+		AVAILABLE_TIME: 'Horario disponible',
+
+		EXPERIENCE_AVAILABLE_ONLY_AT:
+			'Esta experiencia solo está disponible en el siguiente horario',
+
+		TWO_PART_SHOW: 'Espectáculo de dos partes',
+		INTERVAL: 'Intermedio',
+		EDIT: 'Modificar',
+		CLEAR_ALL: 'Eliminar todo',
+		SELECTION_CLEARED: 'Selección cancelada',
+		UNDO: 'Deshacer',
+		TOTAL: 'Total',
+		VIEW_SELECTED_SEATS: 'Ver asientos seleccionados',
+		BACK_TO_SEATMAP: 'Volver al mapa de asientos',
+
+		SEATS_SELECTED: {
+			SINGLE: '{0} asiento seleccionado',
+			PLURAL: '{0} asientos seleccionados',
+		},
+		SESSION_EXPIRED: {
+			HEADING: '¡Vaya! La sesión ha caducado.',
+			SUBTEXT:
+				'Parece que necesitas más tiempo para confirmar tu selección. Selecciona de nuevo los asientos para continuar con la reserva.',
+			CTA: 'Seleccionar asientos',
+		},
+	},
+
+	REVIEWS_SECTION: {
+		SECTION_HEADING:
+			'A millones de personas les encanta viajar con nosotros',
+		SORTING: {
+			MOST_RELEVANT: 'Más relevante',
+			MOST_RECENT: 'Más reciente',
+			SORT_BY: 'Ordenar por',
+		},
+		FILTERING: {
+			GREATER_THAN_4: 'Más de 4 estrellas',
+			EQUAL_TO_3: '3 estrellas',
+			LESS_THAN_3: 'Menos de 3 estrellas',
+			WITH_IMAGES: 'Con fotos',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING:
+				'No hay reseñas que coincidan con los filtros seleccionados',
+			CTA: 'Ver las reseñas',
+		},
+		VERIFIED_REVIEW: 'Reseña de socio verificada',
+		REVIEW_SECTION_HEADER: 'Reseñas de viajeros/as',
+		TRUST_VB_TAG: 'Reserva verificada',
+		HEADING: 'Opiniones de nuestros visitantes',
+		HEADING_BOOSTER_TEXT: 'Más de 35 M de visitantes',
+		SEE_MORE_BUTTON_TEXT: 'Mostrar las {0} reseñas',
+		REVIEW_CARD_MODAL_TITLE: 'Reseña',
+	},
+
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: '{0}, a tu manera',
+	},
+
+	USE_COUPON_CODE: 'UTILIZA EL CÓDIGO DEL CUPÓN',
+	MINIMUM_10_OFF:
+		'Desde 10 % de descuento al reservar en la app de #{domainCapitalised}',
+	SCAN_ME: 'Escanear',
+	BOOK_IN_APP: 'Reserva en la app',
+
+	APP_PAGE: {
+		CITY_LINE: 'Tus entradas para la experiencia en {0} te esperan',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS:
+			'¡Descarga ahora la app para acceder a tus entradas!',
+		ACCESS_TICKET_OFFLINE: 'Accede a tus entradas sin conexión',
+		SCAN_TO_DOWNLOAD: 'Escanear para descargar',
+		GET_REAL_TIME_INFO: 'Actualizaciones en tiempo real sobre la marcha',
+		GET_APP_ONLY_DEALS: 'Ofertas exclusivas solo en la app',
+		AVAILABLE_ON: 'Disponible en',
+	},
+
+	// select page revamp
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: 'Seleccionar',
+		MORE_DETAILS: 'Más detalles',
+		PHOTO_GALLERY: 'Galería de fotos',
+		GOT_IT: 'Vale',
+		HEADOUT_GALLERY: 'Galería de #{domainCapitalised}',
+		GUEST_SNAPSHOTS: 'Fotos de viajeros',
+	},
+
+	LIVE_INVENTORY: {
+		SLOT_UNAVAILABLE: 'Este horario ya no está disponible.',
+		DIFFERENT_SLOT: 'Selecciona otra franja horaria.',
+		CTA: 'Reservar otra franja horaria',
+	},
+
+	GUIDED_TOUR_POPUP: {
+		LEVEL_UP_ALT:
+			'Ahórrate {0} y llévate un guíaAhórrate {0} y llévate un guía',
+		LEVEL_UP: 'Cambia a un tour guiado por {0} $ más',
+		DETAIL: '¡Te espera una experiencia única en la vida! Hazla aún más memorable, envolvente y cómoda con nuestros experimentados guías locales. Consejos de expertos, fácil acceso y mucho más.',
+		CTA: {
+			SKIP: 'Saltar',
+			INCLUSIONS_CTA: 'Ver lo que incluye',
+			PROCEED: 'Continuar',
+		},
+		ERROR: {
+			VARIANT_NOT_SELECTED: 'Elige un idioma para continuar.',
+			TIME_NOT_SELECTED: 'Elige una hora de inicio para continuar.',
+			DATE_CHANGED_AUTOMATICALLY: 'La fecha se ha actualizado a {0}',
+		},
+		HEAR_FROM_OUR_GUESTS: 'Qué dicen los visitantes',
+		GUIDED_TOUR_REVIEWS: [
+			'Nuestra guía, Angela, era estupenda y conocía perfectamente el lugar',
+			'El guía estuvo encantado de responder a las preguntas sobre la visita',
+			'Nuestra guía fue estupenda e incluso nos recomendó un buen almuerzo',
+			'La organización y nuestro guía hicieron que la experiencia fuera muy agradable',
+			'Mucho contenido educativo, seguro que repetiré con mis hijos',
+			'La excursión estuvo bien organizada y además duró el tiempo justo',
+			'Nuestro guía sabía muy bien lo que hacía y su pasión por la historia era evidente',
+			'¡Buen guía y buena organización! ¡¡¡Lo recomendaré!!!',
+			'La visita transcurrió a buen ritmo y sin prisas',
+			'Jeff nos mostró aspectos del lugar que nos habríamos perdido de otra manera',
+			'La experiencia del tour fue muy buena, todo estuvo bien gestionado',
+			'',
+			'',
+			'',
+		],
+	},
+
+	COOKIE_BANNER: {
+		DESKTOP:
+			'#{domainCapitalised} utiliza cookies para mejorar tu experiencia en el sitio web.',
+		MOBILE: 'Utilizamos cookies.',
+		LEARN_MORE: 'Más información',
+	},
+
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: 'Buscar',
+		EXPERIENCES_AND_CITIES: 'experiencias y ciudades',
+		BURJ_KHALIFA: 'Burj Khalifa',
+		DUBAI: 'Dubái',
+		VATICAN_MUSEUMS: 'Museos del Vaticano',
+		ROME: 'Roma',
+		EIFFEl_TOWER: 'Torre Eiffel',
+		PARIS: 'París',
+	},
+
+	TOP_100: 'Top 100',
+	ASIA: 'Asia',
+	AFRICA: 'África',
+	EUROPE: 'Europa',
+	NORTH_AMERICA: 'América del Norte',
+	SOUTH_AMERICA: 'América del Sur',
+	OCEANIA: 'Oceanía',
+	DISCOVER_ALL_CITIES_WORLDWIDE: 'Descubre todas las ciudades del mundo',
+
+	DISCOVER_TOP_THINGS_WORLDWIDE:
+		'Descubre las mejores cosas que hacer en el mundo',
+
+	MEMBERSHIP_FAILURE_NUDGE: {
+		OOPS_TRY_AGAIN:
+			'¡Uy! Hubo un error al inscribirte en nuestro programa de recompensas. Inténtalo de nuevo.',
+		SIGN_IN_UNSUCCESSFUL: 'Inicio de sesión sin éxito',
+		REGISTRATION_FAILED: 'Registro fallido',
+		ERROR_IN_ENROLLING:
+			'¡Uy! Hubo un error al inscribirte en nuestro programa de recompensas. Inténtalo de nuevo.',
+	},
+
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: 'Seleccionar fecha',
+			TIME_SELECTION_HEADER: 'Seleccionar hora',
+			PAX_SELECTION_HEADER: `Número de entradas`,
+			SEAT_SELECTION_HEADER: 'Seleccionar asiento',
+			YOUR_PREFERENCES: 'Tu elección',
+		},
+		PROCEED_WITH_SELECTION: '¿Deseas continuar con tu elección?',
+
+		BUTTON_CONFIRM: 'Confirmar',
+		BUTTON_PROCEED_TO_PAYMENT: 'Continuar para pagar',
+		BUTTON_GET_SEATS: 'Escoger asientos',
+		BUTTON_CANCEL: 'Cancelar',
+		BEST_AVAILABLE: 'Mejores asientos disponibles',
+		SLOT_UNAVAILABLE: 'No disponible',
+
+		BEST_SEAT_DISCLAIMER:
+			'Recibirás los mejores asientos disponibles para la sección y el precio seleccionados en este paso. Si reservas varias entradas, se te asignarán asientos cercanos.',
+
+		COUNTDOWN_TIMER_TEXT: 'Te estamos guardando los asientos durante',
+		YOUR_SEATS: 'Tus asientos',
+		RELEASE_SEATS_CONFIRMATION_HEADING: '¿Liberar asientos?',
+
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'Si modificas tu pedido, se liberarán los asientos que hayas reservado y se pondrán a disposición de otros clientes.',
+
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: 'Aceptar',
+		RELEASE_SEATS_DENY_CTA_TEXT: 'Mantener asientos',
+		TIMEOUT_HEADING: '¡El plazo de reserva ha expirado!',
+
+		TIMEOUT_TEXT:
+			'Ya no podemos mantener tus asientos. Vuelve a seleccionar tus entradas antes de que se agoten los asientos deseados.',
+
+		TIMEOUT_CTA_TEXT: 'Seleccionar entradas',
+		SOLDOUT_HEADING: 'Agotado',
+
+		SOLDOUT_TEXT:
+			'No quedan asientos disponibles en esta sección. Vuelve a seleccionar una fecha y una sección para continuar con la compra.',
+
+		SOLDOUT_CTA_TEXT: 'Vale',
+		LOADER_HEADING: `Estamos buscando los mejores asientos para ti, ¡enseguida volvemos!`,
+		LOADER_TEXT: 'No cierres ni actualices esta página.',
+	},
+
+	SELECT_GUESTS: 'Seleccionar participantes',
+	ROW: 'Fila',
+	SECTION: 'Sección',
+	SELECTION_LABEL: 'Los mejores asientos juntos en esta sección',
+	SELECTION_LABEL_SINGULAR: 'El mejor asiento disponible en esta sección',
+	TICKET: 'Entrada',
+	CLICK_ON_SEATMAP: 'Toca para ver tus asientos',
+
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED:
+			'Los asientos que has seleccionado ya no están disponibles. Selecciona otros asientos.',
+		FETCH_FAILED:
+			'No se han podido seleccionar los asientos. Vuelve a seleccionar la hora de espectáculo deseada.',
+		LOADING_TEXT: 'Confirmando tus asientos',
+	},
+
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: 'Ida',
+		ROUND_TRIP: 'Ida y vuelta',
+		FROM: 'Desde',
+		TO: 'Hacia',
+		STANDARD_TICKET: 'Billete estándar',
+		PRIVATE_TRANSFER: 'Traslado privado',
+		FIRST_CLASS: 'Primera clase',
+		SECOND_CLASS: 'Segunda clase',
+		BUSINESS_FIRST_CLASS_TICKET: 'Billete de 1.ª clase',
+		DAY_TRANSFER: 'Traslado diurno',
+		NIGHT_TRANSFER: 'Traslado nocturno',
+		TRAVEL_ANY_TIME:
+			'Viaja en cualquier momento dentro del horario de funcionamiento',
+		ONE_WAY_TRANSFER: 'Traslado de ida',
+		ROUND_TRIP_TRANSFER: 'Traslado de ida y vuelta',
+		WHERE_FROM: 'Desde',
+		WHERE_TO: 'Hacia',
+		TICKET_TYPE_UNAVAILABLE: 'No disponible',
+		NO_TRIPS_FOUND: 'No se han encontrado traslados',
+		TRY_RESETTING_FILTERS:
+			'Prueba a restablecer los filtros para ver los resultados',
+		RESET_FILTERS: 'Restablecer filtros',
+		READ_LESS: 'Leer menos',
+		SELECT_YOUR_TICKET: 'Selecciona el tipo de billete',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE:
+			'Solo hay una opción de billete disponible',
+		ONLY_ONE_DESTINATION_AVAILABLE: 'Solo hay un destino disponible',
+		ONLY_ONE_AIRPORT_AVAILABLE: 'Solo hay un aeropuerto disponible',
+	},
+
+	PRIVATE_AIRPORT_TRANSFER: {
+		SEARCH: 'Buscar',
+		SELECT_PICKUP: 'Seleccionar lugar de recogida',
+		SELECT_DROPOFF: 'Seleccionar destino',
+		ENTER_DESTINATION: 'Introduce tu destino',
+		PICKUP_DATE: 'Fecha de recogida',
+		SELECT_DATE: 'Elegir fecha',
+		PICKUP_TIME: 'Hora de recogida',
+		SELECT_TIME: 'Elegir hora',
+		GUESTS: 'Invitado',
+		GUEST: 'Invitados',
+		ADD_GUESTS: 'Añade los pasajeros',
+		SHOWING_TRANSFERS_FOR: 'Mostrando traslados para',
+		ALL_TRANSFERS_INCLUDE: 'Todos nuestros traslados incluyen',
+		AIRCON_VEHICLES: 'Vehículos climatizados',
+		FREE_HOUR_WAITING: '1 hora de espera gratis',
+		ENG_SPEAKING_DRIVER: 'Conductores de habla inglesa',
+		HOW_THIS_WORKS: 'Cómo funciona',
+		BOOK_ONLINE: 'Reserva en línea',
+
+		RECIEVE_CONFIRMATION:
+			'Recibe la confirmación y los datos del conductor',
+
+		MEET_DRIVER: 'Reúnete con el conductor',
+		ENJOY_RIDE: 'Disfruta del viaje',
+		NO_OPTIONS_SEARCH: 'Ninguna opción coincide con tu búsqueda',
+		EDIT_SEARCH_NUDGE:
+			'Prueba a modificar la hora o el lugar seleccionados para ver las opciones disponibles',
+		EDIT_SELECTION: 'Modificar mi selección',
+	},
+
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS:
+			'Consulta tus créditos en tu monedero digital de #{domainCapitalised}',
+		CREDITS_SECURE_WITH_EMAIL:
+			'Tus créditos están guardados de forma segura en tu billetera de #{domainCapitalised}. Para verificar tu saldo, inicia sesión con: ',
+		CREDITS_SECURE:
+			'Tus créditos están almacenados de forma segura en tu monedero digital de #{domainCapitalised}. Inicia sesión para ver el saldo de tu monedero.',
+	},
+
+	PAYABLE_PER_PERSON: 'Precio por persona',
+
+	// City SiteMap
+	UPCOMING_DESTINATIONS: 'Próximos destinos',
+	NEXT_ON_THE_MAP: 'Siguiente en el mapa',
+
+	// SELECT_PAGE_EXPERIMENT
+	NEW_SELECT_PAGE: {
+		UNAVAILABLE_DATE: 'Fecha no disponible',
+		SELECT_PAX: 'Seleccionar participantes',
+		GUEST: 'participante',
+		GUESTS: 'participantes',
+		HIDE_INCLUSIONS: 'Ocultar lo que incluye',
+		VIEW_INCLUSIONS: 'Ver lo que incluye',
+		SELECT_OPTIONS: 'Opciones',
+		READ_MORE: 'Ver más',
+		READ_LESS: 'Ver menos',
+		STAY_INFORMED: 'Ten en cuenta',
+		SINGLE_TIME: 'Horario disponible',
+		VISIT_ANYTIME: 'Se puede entrar en cualquier momento',
+	},
+
+	MWEB_CHECKOUT_PAGE: {
+		REVIEW_AND_PAY: 'Revisar y pagar',
+		AMOUNT_SAVED: '¡Has ahorrado {0}!',
+		ORDER_DETAILS: 'Información de la experiencia',
+		GOT_A_PROMO_CODE: '¿Tienes un código de descuento?',
+
+		BILLABLE_CURRENCY_WARNING:
+			'El valor del pago es en {0} y el total es de {1}. El importe total podría variar ligeramente en función de los tipos de cambio de tu banco.',
+
+		VIEW_MORE: 'Ver más',
+		VIEW_LESS: 'Ver menos',
+		EMAIL_DESTINATION: 'Se te enviarán las entradas a {0}',
+		UNAVAILABLE_OPTION: 'No hay ninguna opción disponible',
+		COUPON_APPLIED_SUCCESS: '{0} aplicado correctamente',
+		YAY: '¡Vamos!',
+		WITH: 'con',
+		PAY_WITH_CARD_TYPE: 'Paga con tarjeta de crédito o débito',
+		ENTER_PROMO_CODE: 'Introduce el código promocional',
+		PROMO_CODE: 'Código promocional',
+		OTHER_PAYMENT_OPTIONS: 'Otros métodos de pago',
+	},
+
+	RECOMMENDED_DURATION: 'Duración recomendada',
+	ADDRESS: 'Dirección',
+	ALSO_KNOWN_AS: 'También se conoce como',
+	YEAR_OPENED: 'Año de inauguración',
+	FOUNDED_BY: 'Fundado por',
+	VISITORS_PER_YEAR: 'Visitantes por año',
+	EXPECTED_WAIT_TIME_STANDARD: 'Tiempo de espera previsto - Estándar ',
+	UNESCO_STATUS: 'Clasificación de la Unesco',
+	ARCHITECTURE_STYLE: 'Estilo arquitectónico',
+	PEAK_OFF_PEAK_WAIT_TIME: '{0} (temporada alta), {1} (temporada baja)',
+	GREAT_FOR: 'Ideal para',
+	ABOUT_POI_NAME: 'Información sobre: {0}',
+	WHY_VISIT_POI_NAME: '{0}: ¿por qué es una visita obligatoria?',
+	HIGHLIGHTS: 'Lo más destacado',
+	SEE_MORE_DESCRIPTION: 'Ver más',
+	FUN_FACTS_ABOUT_POI: '{0}: curiosidades',
+	LOCATION: 'Ubicación',
+	GUEST_RESTRICTIONS: 'Restricciones para visitantes',
+	NEAREST_MODE: '{0} más cercano',
+	NEAREST_AIRPORT: 'Aeropuerto más cercano',
+	DID_YOU_KNOW: '¿Sabías que...?',
+
+	PRO_TIPS_TO_PICK: 'Consejos para ayudarte a elegir',
+	PLAN_YOUR_VISIT: 'Planifica tu visita',
+	GETTING_THERE: 'Cómo llegar',
+	ENTRANCES: 'Acceso',
+	TIMINGS: 'Horarios',
+	AMENITIES: 'Instalaciones',
+	ACCESSIBILITY: 'Accesibilidad',
+	RESCTRICTED_ITEMS: 'Restricciones',
+	DRESS_CODE: 'Código de vestimenta',
+	NEAREST_BUS_STOP: 'Parada de autobús más cercana',
+	NEAREST_METRO_STATION: 'Estación de metro más cercana',
+	NEAREST_TRAIN_STATION: 'Estación de tren más cercana',
+	NEAREST_PARKING: 'Aparcamiento más cercano',
+	NOT_ALLOWED: 'No está permitido',
+	GUEST_GUIDELINES: 'Información para visitantes',
+	NEAREST_TRAM_STATION: 'Parada de tranvía más cercana',
+
+	DAY: 'Día',
+	DAYS: 'Días',
+
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: 'Paradas y atracciones cercanas',
+		HOP_ON_OFF_AT: 'Sube y baja en cualquiera de estas paradas {0}',
+		TIMINGS_FREQUENCY: 'Horarios y frecuencia',
+		TOUR_DURATION: 'Duración del recorrido',
+		EVERY_X_MINS: 'Cada {0}',
+		VIEW_LOCATION: 'Ver ubicación',
+		TOP_ATTRACTIONS: 'Principales atracciones',
+		ROUTES_SCHEDULES: 'Rutas y horarios',
+		NEED_TO_KNOW: 'Información importante',
+		GALLERY: 'Galería',
+		SHOW_ALL_PHOTOS: 'Ver todas las fotos',
+		NEXT_ON: 'Próximo disponible:',
+
+		SELECT_PREFFERED_TOUR: 'Elige tu recorrido preferido',
+		SELECT_A_TOUR: 'Elige uno de los recorridos',
+		SELECT_TOUR_TO_CONTINUE: 'Selecciona un recorrido para continuar',
+		HOP_ON_OFF_ANYTIME: 'Sube y baja en cualquier momento',
+		SELECT_PREFFERED_TIME: 'Selecciona una hora',
+		SELECT_TIMESLOT: 'Elige una franja horaria',
+		SELECT_TIMESLOT_TO_CONTINUE: 'Elige una franja horaria para continuar',
+		OFF_PERCENT: '{0} % de descuento',
+
+		CONTENT_TABS: {
+			Selections: 'Opciones',
+			Inclusions: 'Incluye',
+			Routes: 'Rutas',
+			Details: 'Detalles',
+			Reviews: 'Reseñas',
+		},
+	},
+	EXPERIENCE_ITINERARY: {
+		LABEL: {
+			ADMISSION_TICKET_INCLUDED: 'Entradas incluidas',
+			TICKET_INCLUDED_BASED_ON_SELECTION:
+				'Entradas incluidas (según la opción elegida)',
+			FREE_ADMISSION: 'Entrada gratuita',
+			ADMISSION_TICKET_NOT_INCLUDED: 'Entradas no incluidas',
+			INCLUDED_IN_COST: 'Se incluye en el precio',
+			INCLUDED_DEPENDING_ON_OPTION:
+				'Se incluye en el precio (según la opción elegida)',
+			AVAILABLE_AT_ADDITIONAL_PRICE:
+				'Coste adicional (a pagar en el lugar)',
+			BREAKFAST: 'Desayuno',
+			LUNCH: 'Almuerzo',
+			SNACKS: 'Aperitivos',
+			DINNER: 'Cena',
+			DRINKS: 'Bebidas',
+			OTHERS: 'Comida y bebida',
+			EXPERIENCE_INVOLVES_PICKUP:
+				'Esta experiencia incluye varios puntos de partida. Escoge el lugar de partida que prefieras en el siguiente paso.',
+			STARTING_POINT_VARIES:
+				'La información sobre el punto de partida se compartirá con tus entradas.',
+			STOP_DESCRIPTION_SIGHTSEEING: 'Turismo y fotografía',
+			STOP_DESCRIPTION_GUIDE:
+				'El guía hablará sobre la importancia histórica y anécdotas relacionadas.',
+			CAR: 'Coche',
+			SUV: 'SUV',
+			MINIVAN: 'Monovolumen',
+			BUS_COACH: 'Autobús',
+			MINIBUS: 'Minibús',
+			FERRY: 'Ferri',
+			BOAT: 'Barco',
+			SPEEDBOAT: 'Lancha',
+			YACHT: 'Yate',
+			SHIP: 'Navío',
+			TRAIN: 'Tren',
+			WALK: 'A pie',
+		},
+	},
+	HEADOUT_DYNAMIC_LINK_TITLE: 'Descubre tu ciudad con #{domainCapitalised}',
+	DYNAMIC_DISPLAY_NAME_WITH_DISCOUNT: 'Ahorra un $discount%',
+	TOP_RECOMMENDATIONS: 'Principales recomendaciones de #{domainCapitalised}',
+	COLLECTION_SECTION_BESTSELLER: 'Más vendido',
+	COLLECTION_SECTION_TOP_EXPERIENCES: 'Las mejores experiencias',
+
+	BROADWAY_FEE: 'El precio incluye una tasa de servicio de {0}',
+
+	FEE_TYPES: {
+		AUDIO_GUIDE_FEE: 'Tasa de audioguía',
+		CANCELLATION_INSURANCE_FEE: 'Tasa de seguro de cancelación',
+		CONVENIENCE_FEE: 'Tasa de administración',
+		HELIPORT_FEE: 'Tasa de helipuerto',
+		PRIORITY_BOARDING: 'Embarque prioritario',
+		SERVICE_CHARGE: 'Gastos de servicio',
+		SERVICE_TAX: 'Impuesto sobre servicios',
+		TAX: 'Impuesto',
+		VAT: 'IVA',
+		VENDOR_SERVICE_FEE: 'Tasa de servicio del proveedor',
+		INTREPID_MEUSEUM: 'Museo Intrepid',
+		SEAT_RESERVATION_FEE: 'Tasa de reserva de asiento',
+		FEE: 'Tasa de reserva',
+	},
+
+	COMMON_PAX_AVAILABILITY:
+		'Solo puedes reservar hasta {0} entradas para esta experiencia.',
+
+	PAX_AVAILABILITY:
+		'Solo puedes reservar hasta {0} entradas de {1} para esta experiencia.',
+
+	RECOMMENDATIONS_PAGE: {
+		DISCOUNT_REMOVAL_WARNING:
+			'¿Estás seguro? Perderás un descuento del 10 %.',
+
+		DISCOUNT_UNLOCKED_SUCCESSFULLY: '¡Has ahorrado un {0} % extra!',
+		POWERED_BY: 'patrocinado por',
+		ADD_MORE_EXPERIENCES: 'Añade más experiencias',
+		SELECT_PREFERENCE: 'Seleccionar experiencia',
+		EXPERIENCE_ADDED: 'Experiencia añadida',
+		ADD: 'Añadir',
+		ADD_GUESTS: 'Seleccionar participantes',
+		COULD_NOT_ADD_EXP: 'Algo ha ido mal. Vuelve a intentarlo.',
+		REMOVE_EXPERIENCE: 'Eliminar experiencia',
+		EXPERIENCE_REMOVED: 'Experiencia eliminada',
+		REVIEW_PAY: 'Revisa tu compra y paga.',
+		YOU_ARE_SAVING_X: 'Ahorrarás {0} $ con #{domainCapitalised}',
+		ALL_DONE: 'Todo listo para poner rumbo a {0}.',
+		VIEW_DETAILS: 'Ver detalles',
+		HIDE_DETAILS: 'Ocultar detalles',
+		SELECT: 'Seleccionar',
+		REMOVE_ADD_ON: '¿Quieres eliminar el complemento?',
+		NO_LONGER_A_PART: 'Se eliminará el complemento de tu pedido.',
+		ELEVATE_YOUR_EXP_WITH: 'Mejora tu experiencia añadiendo',
+		ADD_ONS: 'un complemento',
+		ADD_ONS_HEADING: 'Un complemento',
+		ORDER_SUMMARY: 'RESUMEN DEL PEDIDO',
+
+		ADD_NOW_SAVE_BIG:
+			'Reserva ya si quieres hacer más cosas en {0} y ahorrar a lo grande.',
+
+		LIMITED_OFFER: 'Esta oferta es solo válida para hoy',
+		OFFER_DISCOUNT: 'Descuento',
+	},
+
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: 'Total por {0} entrada',
+		PLURAL: 'Total por {0} entradas',
+	},
+
+	CHALLENGE_MODAL_HEADER: 'Verificación del pago',
+
+	DISCOUNT: {
+		CREDITS: 'Créditos de #{domainCapitalised}',
+		PROMO: 'Código de descuento',
+	},
+
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED:
+			'Error al iniciar sesión. La pestaña de inicio de sesión se ha cerrado. Inténtalo de nuevo.',
+		ACCOUNT_DISABLED:
+			'Tu cuenta de Google está desactivada o bloqueada. Comprueba el estado de tu cuenta o intenta acceder con otra cuenta.',
+		PERMISSION_DENIED:
+			'Has denegado los permisos necesarios. Debes conceder los permisos al iniciar sesión para poder continuar.',
+	},
+
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY:
+			'¿Vas a reservar en nombre de otra persona? Introduce sus datos',
+		SUB_HEADING_REMAINING:
+			'Es necesario añadir los nombres de cada uno de los participantes para garantizar un acceso fluido.',
+	},
+	DELETE_ACCOUNT: 'Eliminar cuenta',
+	REQUEST_SUCCESSFUL: 'Solicitud aceptada',
+	PROCESSING_DELETION: 'Procesando tu solicitud',
+	PLEASE_PAGE_DO_CLOSE: 'Por favor, no cierres ni actualices esta página.',
+	THANK_HEADING_YOU_FOR:
+		'¡Gracias por explorar el mundo con #{domainCapitalised}!',
+	ACCOUNT_BE_DAYS_DELETED:
+		'Tu cuenta se eliminará en 30 días. Si vuelves a iniciar sesión con la misma dirección de correo electrónico, se creará una nueva cuenta.',
+	OKAY: 'Vale',
+	GOT_IT: 'Entendido',
+	REQUEST_FAILED: 'La solicitud ha fallado',
+	WERE_DELETION_INITIATE_REQUEST:
+		'No hemos podido procesar tu solicitud para eliminar tu cuenta debido a un error. Escríbenos a privacy@#{domainLowercase}.com para que podamos llevarlo a cabo manualmente.',
+	ACCOUNT_DELETE_TEXT_1: `Si eliminas tu cuenta, perderás el historial de reservas, los datos guardados, los créditos de #{domainCapitalised} y todas las demás ventajas. Una vez eliminados, estos datos no se podrán recuperar, pero puedes crear una cuenta nueva en cualquier momento.`,
+	ACCOUNT_DELETE_TEXT_2: `No se podrá acceder a las reservas ni a los reembolsos pendientes. En caso de problemas no resueltos con reservas o cancelaciones, se podría retrasar la eliminación de tu cuenta. Se seguirán enviando notificaciones sobre las reservas activas y los problemas pendientes hasta que finalice la experiencia reservada. Si tienes alguna pregunta, ponte en contacto con nosotros en support@#{domainLowercase}.com.`,
+	ACCOUNT_DELETE_TEXT_3: `#{domainCapitalised} podrá conservar determinados datos por motivos de seguridad, para prevenir el fraude, garantizar el cumplimiento de la legislación o por otros motivos legítimos exigidos por la ley.`,
+	RE_SEE_GO_WE: '¿De verdad quieres eliminar tu cuenta?',
+	DELETE: 'Eliminar',
+	CANCEL: 'Cancelar',
+	SETTINGS: 'Configuración',
+	DAY_TRIPS: {
+		BANNER: {
+			SUBTEXT: `Olvídate del estrés antes de viajar. Nosotros nos ocupamos de todos los detalles (itinerario, traslados y guías) para que visites tranquilamente los principales puntos de interés.`,
+		},
+		WHY_WITH_HO: {
+			TITLE: 'Reserva sin agobios con #{domainCapitalised}',
+			CURATED_EXPERIENCES: {
+				TITLE: 'Es más fácil elegir una experiencia si ya está organizada.',
+				DESCRIPTION:
+					'Nos ocupamos de los traslados y las comidas para que tengas un viaje memorable.',
+			},
+			EXPERT_GUIDES: {
+				TITLE: 'Disfruta de tu viaje gracias a nuestros guías expertos.',
+				DESCRIPTION:
+					'Nuestros guías te contarán anécdotas e historias memorables sobre tu viaje.',
+			},
+			FLEXI_CANCELLATION: {
+				TITLE: 'Disfruta de la máxima flexibilidad en tu viaje',
+				DESCRIPTION:
+					'No te preocupes, podrás cancelar o reprogramar tu experiencia de forma gratuita.',
+			},
+			GUEST_SUPPORT: {
+				TITLE: 'Disfruta de atención al cliente 24/7',
+				DESCRIPTION:
+					'Podrás ponerte en contacto con nuestro equipo por teléfono o correo electrónico.',
+			},
+		},
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: 'Más de {0} millones de personas satisfechas',
+				SUBTITLE_WITH_REVIEWS:
+					'Descubre lo que opinan nuestros viajeros',
+				SUBTITLE_WITHOUT_REVIEWS:
+					'Ofrecemos las mejores experiencias posibles',
+			},
+			HEADOUT_VERIFIED: {
+				TITLE: '¿Por qué reservar con nosotros?',
+				SUBTITLE: 'Viaja sin complicaciones. Descubre cómo.',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE: 'Otros destinos para visitar desde {0}',
+		FROM_DESTINATION: 'Excursiones desde {0}',
+	},
+
+	MANAGE_BOOKING_TITLE: '#{domainCapitalised}: mis reservas',
+
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: 'Has ahorrado {0}',
+		SUFFIX: 'con el {0}% de descuento',
+	},
+
+	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
+	CITY_BANNER_SUBTEXT: {
+		PARIS: 'Pasea por sus calles, prueba macarons junto al Sena y visita la Torre Eiffel.',
+		DUBAI: 'Sube al Burj Khalifa, atraviesa el desierto, compra en los zocos y relájate en las playas.',
+		ROME: 'Tira una moneda en la Fontana di Trevi, visita el Coliseo y toma un helado en Plaza de España.',
+		SINGAPORE:
+			'Visita Marina Bay, prueba comida en los hawker centers y pasea por los jardines futuristas.',
+		BARCELONA:
+			'Conoce Las Ramblas, la Sagrada Familia y las tapas; bajo el sol del mediterráneo.',
+	},
+	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
+
+	// POI Additional Info Banner
+	CLOSED_ON: 'Cierra el',
+	FREE_ENTRY_ON: 'Entrada gratuita el',
+	AND: 'y el',
+	TIMEZONE_INFO:
+		'Los horarios se muestran en la zona horaria local de la atracción.',
+
+	FEEDBACK: {
+		MIN_CHARS: 'mínimo 30 caracteres',
+		DRAG_AND_DROP_MESSAGE:
+			'Arrastra y suelta tu archivo o haz clic para cargarlo (tamaño máximo 10 MB)',
+		THANKS_FEEDBACK:
+			'Gracias por tu opinión. Nos ayuda a crear mejores experiencias.',
+		YOUR_FEEDBACK: 'Tu opinión nos ayuda a crecer.',
+		EMAIL_BOOKING_ERROR:
+			'Introduce tu dirección de correo electrónico o tu número de reserva.',
+		PLEASE_ENTER_FEEDBACK:
+			'Escribe un comentario con un mínimo de 30 caracteres.',
+		MAX_SIZE: '*tamaño máximo de 10 MB',
+		SUBMIT: 'Enviar',
+		ENTER_NAME: 'Introduce tu nombre completo',
+		ENTER_BOOKING_ID: 'Introduce el número de reserva.',
+		EMAIL_ID: 'Correo electrónico',
+		BOOKING_ID: 'Número de reserva de #{domainCapitalised}',
+		PHOTOS_SUBTITLES:
+			'Comparte fotos para que tu reseña tenga más impacto y ayude a mejorar futuras experiencias.',
+		FEEDBACK_TITLE: 'Cuéntanos cómo fue tu experiencia',
+		FEEDBACK_PLACEHOLDER:
+			'Cuéntanos qué te ha gustado o qué podría mejorar de tu experiencia (mín. 30 caracteres)',
+		PHOTOS: 'Añade fotos',
+		ENTER_EMAIL:
+			'Introduce el correo electrónico utilizado para la reserva.',
+	},
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: 'Estas fechas están casi agotadas, reserva ya.',
+			SELLING_OUT_FAST: 'Se agota rápido',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST:
+				'Estas entradas se agotan rápido',
+			CONFIRM_YOUR_TICKETS:
+				'Confirma tus entradas antes de que se agoten',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS:
+				'Solo quedan {0} entradas, reserva antes de que se agoten.',
+			X_TICKETS_LEFT: 'Quedan {0} entradas',
+			X_TICKETS_LEFT_SINGULAR: 'Queda {0} entrada',
+		},
+	},
+
+	FLEXIBLE_CANCELLATION: {
+		TITLE: 'Cancelación flexible',
+		DESCRIPTOR_SUBTEXT:
+			'Si cancelas tu experiencia con {0} horas de antelación, recibirás el reembolso íntegro a cambio de un pequeño recargo.',
+		KNOW_MORE: 'Más información',
+		FULL_REFUND: 'Reembolso completo',
+		INSTANT: 'Instantáneo',
+		NO_QUESTIONS: 'Sin condiciones',
+		TNC: 'Términos y condiciones',
+		ELIGIBILITY:
+			'Requisitos: el plan de cancelación flexible debe seleccionarse en el momento de la reserva.',
+		CANCELLATION_DEADLINE:
+			'Plazo de cancelación: la reserva se puede cancelar hasta 24 horas antes de la hora de inicio de la experiencia.',
+		REFUND_AMOUNT:
+			'Importe del reembolso: recibirás el reembolso del importe original de la reserva (menos los gastos de protección por cancelación).',
+		NON_TRANSFERABLE: 'Intransferible: válido solo para esta reserva.',
+		GUIDELINES:
+			'Normativa: el plan queda anulado si el participante canjea o utiliza cualquier parte de la entrada antes de la cancelación. En este caso, se aplicarán las políticas de cancelación habituales y no se efectuará ningún reembolso adicional.',
+		FLEXI_CANCEL_AT: 'Cancelación flexible por solo {0}',
+		FLEXI_CANCEL_AT_DISABLED: 'Anulación flexible no disponible',
+		INSTANT_REFUND:
+			'Si cancelas 24 horas antes de la hora de inicio de la experiencia, obtendrás el reembolso completo al instante. ',
+		INSTANT_REFUND_DISABLED:
+			'Esta opción no es aplicable ya que el total a pagar supera los {0}. ',
+		FLEXIBLE_CANCELLATION_FEE: 'Tasa de cancelación flexible',
+		TICKETS_CONFIRMED:
+			'¡Tus entradas están confirmadas! Para garantizar la seguridad de tu reserva, las entradas serán visibles 24 horas antes de la hora de inicio de la experiencia.',
+		PROTECTED_UNTIL: 'Protegido hasta el {0}',
+	},
+	CHOOSE_OPTION: 'Elige una opción',
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'Opiniones sinceras y fiables de visitantes de todo el mundo.',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
+		'Opiniones sinceras de visitantes de todo el mundo.',
+	COLLECTION_SECTION_MORE_EXPERIENCES: 'Ver más experiencias',
+	TRUST_TOOLTIP_HEADER: '¿De quién recibimos las reseñas?',
+	TRUST_TOOLTIP_CONTENT:
+		'Se trata de reseñas verificadas de personas que han disfrutado de la experiencia de #{domainCapitalised} y de nuestros socios de confianza que ofrecen esta experiencia in situ. Todas las reseñas proceden de personas reales que han participado en la experiencia.',
+	COMBO_DISCOUNT_BANNER: 'La oferta {0} % se activa al realizar tu selección',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Experiencia gestionada por',
+		REGISTERED_ADDRESS: 'Dirección registrada',
+		COMPANY_NUMBER: 'Número de registro de empresa',
+		VAT_NUMBER: 'Número de IVA',
+		EIN_NUMBER: 'Número EIN',
+		EMAIL_ADDRESS: 'Correo electrónico',
+		PHONE_NUMBER: 'Número de teléfono',
+		X_MORE: '{0} más',
+		DELI: 'y',
+	},
+	SCROLL_TO_DETAILS: 'Ver más detalles',
+	SELECT_OPTIONS: 'Elige una opción',
+	OPTIONS: 'Opciones',
+	MEETING_POINT: 'Punto de encuentro',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Reserva ahora y paga más tarde',
+		BOOK_NOW_AT: 'Reserva ahora por {0}',
+		LAST_DATE:
+			'Reserva ahora sin pagar nada y cancela gratis hasta {0} horas antes de la experiencia.',
+		KNOW_MORE: 'Más información',
+		PAY_NOTHING_TODAY: 'Reserva sin pagar nada',
+		PAY_NOTHING_TODAY_DESC:
+			'Reserva tus entradas de forma gratuita antes de que se agoten.',
+		CANCEL_FREE: 'Cancela gratuitamente',
+		CANCEL_FREE_DETAIL:
+			'Puedes cancelar la experiencia hasta {0} horas antes.',
+		PAY_LATER: 'Paga cuando quieras',
+		PAY_LATER_DETAIL:
+			'O bien podemos cargar el importe automáticamente desde tu tarjeta cuando finalice el plazo de cancelación.',
+		NOTE: 'Nota',
+		NOTE_DETAIL:
+			'Selecciona <strong>"Reserva ahora y paga más tarde"</strong> durante el proceso de pago.',
+		WHEN_TO_PAY: '¿Cuándo quieres pagar?',
+		PAY_NOW: 'Pagar ahora',
+		RESERVE_NOW_DESC:
+			'Te cobraremos automáticamente {0} después de las {1} hora local del {2}. Puedes cancelar de forma gratuita antes de esa fecha.',
+		PAYABLE_TODAY: 'Pagas hoy',
+		PAYMENT_TRUST:
+			'Introduce los datos de tu tarjeta para garantizar tu reserva. No se te cobrará hoy.',
+		UNAVAILABLE:
+			'La opción "Reserva ahora y paga más tarde" no está disponible',
+		UNAVAILABLE_DESC:
+			'Esta opción no está disponible para tu selección. Elige la opción <strong>Pagar ahora</strong> para completar tu reserva.',
+		GOT_IT: 'Entendido',
+		CANCEL_ANYTIME:
+			'Asegura tu plaza, no pagues nada hoy y cancela gratis en cualquier momento antes de que comience la experiencia.',
+		BEFORE_THE_EXPERIENCE:
+			'En cualquier momento antes de que comience la experiencia.',
+	},
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Datos de la empresa',
+		LEGAL_INFO: {
+			title: 'Información legal',
+			ENTITY_NAME: 'Nombre de la entidad jurídica',
+			ADDRESS: 'Dirección de correspondencia',
+			AUTH_REP: 'Representante autorizados',
+			REG_NO: 'N.º de registro de la empresa',
+			TIN: 'N.º de identificación fiscal',
+		},
+		LEGAL_NOTICE: {
+			title: 'Aviso legal',
+			content:
+				'La correspondencia jurídica debe dirigirse al departamento jurídico por correo electrónico o postal:',
+			EMAIL_ADD: 'Correo electrónico',
+			POSTAL_ADD: 'Dirección postal',
+		},
+		ODR: {
+			title: 'Resolución de litigios en línea',
+			content:
+				'#{domainCapitalised} no está dispuesta ni obligada a participar en procedimientos de resolución de litigios ante una junta arbitral de consumo. No obstante, de acuerdo con la normativa de la UE, puede acceder a la plataforma de resolución de litigios en línea de la Comisión Europea a través del siguiente enlace:',
+		},
+	},
+	TERMS_OF_USE_CONTENT: {
+		title: 'Headout - Términos y condiciones',
+		lastUpdated: '2 de abril de 2025',
+		introduction:
+			'Los presentes Términos y condiciones entrarán en vigor a partir de la fecha de Última Actualización mencionada anteriormente ("Términos y condiciones").',
+		sections: [
+			{
+				title: 'Definiciones',
+				items: [
+					'Información adicional: Headout podrá solicitar cierta información sobre el Usuario y todas las demás personas que deban formar parte de la Reserva, con el fin de evaluar la elegibilidad para completar la Reserva y/u obtener los Servicios pertinentes.',
+					'Reserva/ Reservar: significa reservar un Servicio por parte del Usuario en la Plataforma/ Sitio Web de Headout.',
+					'Confirmación de reserva: incluye un bono/billete de confirmación de reserva junto con un correo electrónico de confirmación emitido por Headout una vez que el Usuario completa el pago de una Reserva.',
+					'Experiencias/Servicios: incluye visitas turísticas, actividades de ocio, entradas para atracciones y otros servicios turísticos y de entretenimiento.',
+					'Headout/ Nosotros: Headout Inc. es una corporación de Delaware, con domicilio en 82 Nassau St #60351 New York, NY 10038 e incluye a sus afiliados, grupo/empresas relacionadas, sus sucesores y cesionarios.',
+					'Cuenta de Headout: la cuenta creada por cualquier Usuario al registrarse en la Plataforma/Sitio Web de Headout.',
+					'Credenciales de la cuenta de Headout: significa el ID de inicio de sesión y la contraseña establecidos por cualquier Usuario al crear una Cuenta de Headout.',
+					'Créditos Headout: son créditos de reservaválidos para futuras reservas realizadas en la Plataforma. Estos pueden ser adquiridos por el/los Usuario(s) como reembolso de una reserva o servicio cancelado, a través de campañas de marketing dirigidas u otros mecanismos que Headout determine a su discreción. Los Créditos de Headout solo están disponibles para los Usuarios que tengan una Cuenta de Headout válida.',
+					'Foros interactivos: se refiere a foros de debate, tablones de anuncios, servicios de revisión u otros foros en los que Usted y otros usuarios del Sitio Web pueden publicar Contenido de Usuario.',
+					'Listado: cada Experiencia o Servicio listado en la Plataforma.',
+					'Plataforma/sitio web: la plataforma de reservas por Internet de Headout accesible a través de www.headout.com. También incluye sitios web relacionados, sitios web afiliados y asociados, aplicaciones móviles, herramientas, plataformas, cuentas de redes sociales vinculadas u otras instalaciones.',
+					'Política de privacidad: documento legal que regula las condiciones de privacidad de Headout.',
+					'Importe del reembolso: se refiere al importe procesado/reembolsado por un Proveedor en caso de cancelación de la Reserva.',
+					'Canal de ventas: incluye los sitios web de Headout, las aplicaciones móviles, los vendedores, los centros de llamadas, las sucursales, los agentes, etc.',
+					'Proveedores: incluye al proveedor final del servicio, es decir, operadores turísticos, organizadores de actividades, atracciones, agencias de viajes y proveedores de billetes.',
+					'Condiciones del Proveedor: los términos y condiciones especificados por el Proveedor que regirán la prestación de los Servicios proporcionados por el Proveedor y la utilización de los Servicios.',
+					'Condiciones de uso: documento legal que regula el uso de cualquier Canal de Ventas por parte del Usuario.',
+					'Sitios web de terceros: se refiere a sitios web operados por terceros distintos de Headout.',
+					'Usuario/ Usted/ Su: cualquier persona que visite/ muestre interés/ utilice cualquier Servicio disponible en la Plataforma de Headout o a través de cualquiera de sus Canales de Venta.',
+					'Contenido del usuario: se refiere a cualquier contenido publicado por un usuario en la Plataforma de varias maneras diferentes, incluyendo pero no limitado a escribir reseñas, hacer publicaciones, cargar y publicar fotos o videos, hacer comentarios o sugerencias, enviar ideas, calificar las contribuciones de otros usuarios y hacer otras contribuciones o envíos similares al sitio web y/o de otra manera a Headout. El Contenido del Usuario es visible para todos los Usuarios de la Plataforma.',
+					'Contenido del Sitio Web: significa el contenido y la información disponible en el Sitio Web, incluidos, entre otros, mensajes, datos, información, texto, música, sonido, fotos, gráficos, vídeo, mapas, iconos, software, código u otro material.',
+				],
+			},
+			{
+				title: 'INTRODUCCIÓN',
+				items: [
+					'Las presentes Condiciones de Uso junto con la [Política de Privacidad], constituyen un contrato vinculante entre el Usuario y Headout. Estas Condiciones de Uso rigen, entre otras cosas, el uso de cualquier Canal de Ventas por parte del Usuario, incluyendo, entre otros, la Plataforma/Sitio Web. Headout opera la Plataforma/Sitio Web que permite, entre otras cosas, (a) que los Proveedores ofrezcan Experiencias/Servicios listados en la Plataforma al/los Usuario(s); y (b) la celebración de contratos directamente entre el/los Usuario(s) y los Proveedores de dichos Servicios.',
+					'Headout no es una agencia de viajes o turismo y no proporciona dichas Experiencias o Servicios por su cuenta. Cuando un Usuario reserva una Experiencia o un Servicio en la Plataforma, compra los mismos directamente al Proveedor. Headout a través de su Plataforma sólo facilita la compra de entradas a las Experiencias. Headout tampoco actúa como agente del Usuario, en ninguna capacidad, excepto en la medida de facilitar los pagos del Usuario a los Proveedores.',
+				],
+			},
+			{
+				title: 'ACCESO Y USO DE LA PLATAFORMA',
+				items: [
+					'Al acceder, registrarse y/o realizar una Reserva en la Plataforma, el Usuario acepta cada uno de los términos mencionados en las Condiciones de Uso, sin modificación alguna. El Usuario declara que ha leído y comprendido las Condiciones de Uso. En todas las Reservas, se considerará que la persona que realiza la Reserva ha aceptado estas Condiciones de Uso en nombre de todas las personas nombradas en la Reserva.',
+					'Headout puede revisar estas Condiciones de uso de vez en cuando. La versión revisada entrará en vigor a partir de la fecha en que se publique, a menos que se especifique lo contrario. Si los cambios/revisiones de estas Condiciones de uso reducen sus derechos o aumentan sus responsabilidades, Headout publicará un aviso de los mismos en el sitio web de Headout o informará a sus Usuarios por correo electrónico. Al continuar utilizando la Plataforma después de que Headout lleve a cabo cambios en estas Condiciones de uso, Usted acepta acatar y quedar vinculado por dichos cambios. Si no está de acuerdo con alguno de los términos mencionados en este documento, no debe utilizar ni acceder a la Plataforma de Headout.',
+					'Como condición para el uso de la Plataforma, Usted declara y garantiza que: (i) toda la información suministrada por Usted en el curso del uso de la Plataforma y/o de una Reserva completada es verdadera, precisa, actual y completa, y (ii) Usted tiene 18 años o más.',
+					'Si Usted, como menor de edad, desea realizar alguna Reserva en la Plataforma, está obligado a asegurarse de que dicha Reserva sólo será realizada por una persona que haya alcanzado la mayoría de edad (padres, hermanos o tutor legal).',
+					'Su uso del Sitio Web y la realización de Reservas solo están permitidos para uso personal, no comercial y/o para realizar solicitudes legítimas para realizar una Reserva de las Experiencias ofrecidas en el Sitio Web. Usted se compromete a no utilizar el Sitio Web para realizar solicitudes de Reserva especulativas, falsas o fraudulentas. En caso de que Headout tenga conocimiento de tal circunstancia, Headout tendrá derecho a cancelar dichas reservas y el Usuario no tendrá derecho a reclamar a Headout ningún tipo de indemnización por daños y perjuicios.',
+					'Además, usted declara y garantiza que (a) su cuenta de Headout no está actualmente suspendida y que Headout no le ha restringido previamente el uso del sitio web; (b) usted no actúa en nombre de un competidor de Headout; (c) usted no creará más de una cuenta de Headout; y (d) usted tiene pleno poder y autoridad para celebrar este acuerdo legalmente vinculante con Headout y, al hacerlo, no violará ningún otro acuerdo del que usted sea parte.',
+					'Nos reservamos el derecho, a nuestra entera discreción, de denegar el acceso al Sitio Web a cualquier persona en cualquier momento y por cualquier motivo, incluyendo, entre otros, la violación de estas Condiciones de Uso.',
+					'Al acceder y utilizar el Sitio Web, usted acepta y reconoce que Headout no respalda ninguno de los Listados o contenidos del Sitio Web y que Headout no puede responder de su exactitud. También acepta que Headout simplemente proporciona una plataforma de mercado y no es un proveedor real de ninguna Experiencia. Por lo tanto, usted accede y utiliza el Sitio Web por su cuenta y riesgo.',
+					'Es posible que tenga que crear una Cuenta de Headout y proporcionar información sobre Usted para utilizar algunas de las funciones del Sitio Web, incluso cuando realice una Reserva. Usted es responsable de mantener la confidencialidad de las credenciales de su cuenta de Headout. Usted también es el único responsable de todas las actividades (incluidas las Reservas) que se produzcan en relación con su Cuenta de Headout. Usted se compromete a notificarnos inmediatamente cualquier uso no autorizado de su cuenta de Headout enviando un correo electrónico a support@headout.com. También acepta que en caso de cualquier uso no autorizado de su Cuenta de Headout, no presentará ninguna reclamación contra Headout. Como usuario del sitio web, usted entiende y acepta que ni Headout ni sus afiliados tendrán ninguna responsabilidad ante usted u otros por cualquier reserva no autorizada realizada utilizando su cuenta de Headout y/o las credenciales de su cuenta de Headout. En caso de que advierta cualquier uso no autorizado de su Cuenta de Headout, deberá (1) cambiar inmediatamente las Credenciales de la Cuenta de Headout e (2) informar a Headout sobre dicho uso no autorizado.',
+					'Podremos cancelar o suspender el acceso a su Cuenta de Headout o su capacidad para utilizar el Sitio web, total o parcialmente, a nuestra entera discreción, por cualquier motivo o sin él, y sin previo aviso ni responsabilidad de ningún tipo. Por ejemplo, podemos cancelar o suspender su cuenta de Headout o su capacidad para utilizar el sitio web si hace un uso indebido del mismo. Dicha rescisión o suspensión podría impedirle el acceso a su Cuenta de Headout, al Sitio Web, al Contenido del Usuario, al Contenido del Sitio Web y/o a cualquier otra información relacionada, incluyendo, entre otros, sus Reservas activas.',
+					'Usted podrá suspender su Cuenta de Headout en cualquier momento poniéndose en contacto con nosotros para solicitarnos que desactivemos su Cuenta de Headout, y dejando de utilizar todas y cada una de las partes del Sitio web. Si suspende su Cuenta de Headout, podremos seguir mostrando su Contenido de usuario publicado anteriormente y no tendremos ninguna obligación de eliminar dicho Contenido de usuario.',
+				],
+			},
+			{
+				title: 'BUSCAR Y RESERVAR EN HEADOUT',
+				items: [
+					'Puede buscar Experiencias utilizando las distintas opciones puestas a su disposición en el sitio web o utilizando criterios como el tipo de Experiencia, el destino del viaje, etc. Los resultados de la búsqueda se basan en su relevancia con respecto a su búsqueda y otros criterios.',
+					'Cuando usted reserva un anuncio, se compromete a pagar el precio mencionado en el anuncio, los impuestos aplicables y otras tasas aplicables como la tasa de servicio de Headout y cualquier otra tasa/cargo identificado durante la salida. El precio de cada Lista se cotizará por persona a menos que se especifique lo contrario. Los precios se basan en la tarifa especificada por el Proveedor que ha puesto a disposición el Listado en cuestión en la Plataforma. Headout no determina el precio de los Listados. Los precios se indicarán en la moneda elegida por Usted al utilizar el Sitio Web. Cualquier conversión de divisas necesaria para efectuar el pago de la Reserva se realizará al tipo de cambio determinado por Headout. Los precios indicados en un anuncio están sujetos a cambios sin previo aviso hasta que se haya efectuado la reserva.',
+					'Los servicios incluidos en una Reserva son determinados por el Proveedor. Los precios indicados en un listado solo incluyen los servicios que se muestran específicamente en la página del listado.',
+					'Mientras que estas Condiciones de Uso rigen su uso del Sitio Web, incluida su solicitud de Reserva, la prestación de los Servicios por parte del Proveedor y su utilización de los Servicios se regirán por las Condiciones del Proveedor. Estas Condiciones del Proveedor pueden estar especificadas en el Listado, comunicadas a Usted tras la realización de la Reserva, o estar disponibles en la página web del Proveedor o de la Experiencia en cuestión. Usted acepta leer y comprender las Condiciones del Proveedor y quedar vinculado por ellas antes de hacer uso de los Servicios en virtud de una Reserva. No obstante lo anterior, en la medida en que las Condiciones del Proveedor entren en conflicto con las presentes Condiciones de Uso en lo que respecta a su relación jurídica con Headout, prevalecerán las presentes Condiciones de Uso. Sus interacciones con los Proveedores corren por su cuenta y riesgo.',
+					'Asimismo, usted acepta y reconoce que Headout no será responsable ante usted ni ante ninguna otra persona por las pérdidas, gastos, daños (incluidos los daños materiales) o lesiones que se le causen a causa de (i) que no se le hayan comunicado las Condiciones del Proveedor; (ii) que usted no haya leído y comprendido las Condiciones del Proveedor; (iii) el incumplimiento de las Condiciones del Proveedor por parte del Proveedor; (iv) cualquier error, defecto o inexactitud en las Condiciones del Proveedor; o (v) cualquier otro acto, omisión, error, declaración, garantía, incumplimiento o negligencia de un Proveedor.',
+					'La Reserva de ciertos Listados requiere que Usted cumpla ciertos requisitos previos o criterios para establecer su elegibilidad para Reservar el Listado y hacer uso de los Servicios pertinentes. Debe leer y comprender los requisitos previos o criterios que forman parte de las Condiciones del proveedor. Podemos incluso solicitar cierta Información Adicional, para evaluar la elegibilidad del Usuario para completar la Reserva y/u obtener los Servicios pertinentes. Usted se compromete a proporcionar la Información Adicional con exactitud. Si una Reserva se completa basándose en Información Adicional inexacta y el Proveedor considera que Usted no es elegible para obtener los Servicios, entonces Headout no será responsable de ninguna pérdida, daño o coste incurrido por Usted en relación con dicha Reserva. Headout tampoco tendrá la obligación de reembolsar el precio de la Reserva si Usted no puede obtener los Servicios del Proveedor porque éste le haya considerado no apto para los mismos.',
+					'Cuando complete el pago de una Reserva, Headout emitirá una Confirmación de Reserva. Al completar el pago contra una Reserva, se forma un contrato bipartito para el suministro y la compra de los Servicios directamente entre Usted y el Proveedor.',
+					'Además de las presentes Condiciones de Uso, el Usuario también deberá leer las preguntas frecuentes disponibles en la sección "Ayuda" del sitio web de Headout para conocer en detalle los servicios prestados por Headout. El usuario acepta que quedará vinculado por el contenido de dichas FAQ, además de por las presentes Condiciones de uso.',
+				],
+			},
+			{
+				title: 'PAGOS',
+				items: [
+					'Cuando Usted realiza una Reserva, Headout recopila su información de pago y procesa el pago para garantizar que el precio pagado por Usted por la Reserva se transfiere y deposita en la cuenta del Proveedor, tras la deducción de los cargos de Headout, si los hubiera. Al hacerlo, Headout tiene la responsabilidad limitada de cobrar el pago del Usuario y transferirlo al Proveedor. Se requiere el pago completo para realizar o confirmar una Reserva a menos que se especifique lo contrario.',
+					'El valor de la Reserva puede estar sujeto a aranceles, tasa por transacciones extranjeras, cambio de moneda u otras tasas aplicables en su país de residencia. Su banco o la compañía de la tarjeta de pago pueden convertir el pago a la moneda local (de su país de residencia) y pueden cobrar comisiones, dando lugar a diferencias entre la cantidad mostrada en el Listado, y la cantidad final que se le cobre a Usted. Headout le recomienda que se ponga en contacto con su banco o con la entidad emisora de su tarjeta si tiene alguna duda sobre la conversión de divisas o las comisiones aplicables.',
+					'Los créditos de Headout pueden ser utilizados por los usuarios registrados de Headout para futuras reservas. Los Créditos Headout son intransferibles y no pueden reembolsarse ni canjearse por dinero en efectivo. Headout se reserva el derecho a realizar cambios en las condiciones de uso de los Créditos Headout, incluyendo pero no limitándose a su valor, uso y validez sin previo aviso o intimación. En caso de que Headout descubra que usted está haciendo un uso indebido de los Créditos de Headout con la intención de causar una pérdida ilegítima a Headout y una ganancia para usted, Headout tendrá todos los derechos para tomar las medidas apropiadas, incluyendo pero no limitado a la reversión de los Créditos de Headout y la desactivación de la Cuenta de Headout.',
+					'Headout al ser un mercado en línea no puede emitir una factura fiscal por la Reserva realizada por un Usuario. No obstante, previa solicitud por escrito del Usuario, Headout podrá emitir un recibo de pago por una reserva completada. Dicho recibo incluirá detalles como, entre otros, el importe abonado, los créditos Headout aplicados, el nombre del huésped y los detalles pertinentes del viaje. El Usuario podrá solicitar un acuse de recibo poniéndose en contacto con support@headout.com, y Headout procurará emitirlo en un plazo de veinticuatro (24) horas desde la recepción de la solicitud. Headout se reserva el derecho a determinar el formato y el contenido del recibo a su entera discreción.',
+				],
+			},
+			{
+				title: 'ANULACIONES Y MODIFICACIONES DE LA RESERVA',
+				items: [
+					'Una vez completada una Reserva, no podrá ser modificada por Usted ni cancelada con reembolso, a menos que se indique lo contrario en el Listado o en las Condiciones del Proveedor aplicables a dicho Listado.',
+					'Todas las cuestiones relativas a la cancelación y modificación de Reservas son decididas y/o determinadas por el Proveedor. Dado que la compra de la Experiencia es un contrato entre Usted y el Proveedor, Headout no enmarca los términos de cancelación/modificación de las Reservas ni toma ninguna decisión relativa a la cancelación/modificación de las Reservas, a menos que se acuerde lo contrario entre Headout y el Proveedor en cuestión.',
+					'Sujeto a las condiciones de cancelación/modificación establecidas en el Listado o en las Condiciones del Proveedor, Usted podrá: (i) optar por cancelar o modificar una Reserva; o (ii) ponerse en contacto con Headout a través de los datos de contacto especificados en la Confirmación de Reserva para informarse sobre las opciones disponibles para la cancelación/modificación de una Reserva. Headout podrá, al recibir dicha solicitud, si es necesario, ponerse en contacto con el Proveedor en cuestión y obtener información o solicitar confirmación antes de la cancelación/modificación de una Reserva.',
+					'Si una Reserva ha sido cancelada/modificada por Usted según los términos aquí mencionados y según los términos de cancelación del Proveedor, Headout, sujeto a la recepción del Importe de Reembolso del Proveedor, le reembolsará el importe aplicable. Headout aclara que en ningún caso Headout le abonará el Importe del Reembolso hasta que Headout lo reciba del Proveedor. Una vez que Headout reciba el importe del reembolso por parte del Proveedor, Headout se esforzará por iniciar el reembolso dentro de los siete (7) días siguientes a la recepción del mismo por parte del Proveedor. Como práctica predeterminada, Headout procesael importe del reembolso a la fuente original de pago. Sin embargo, en caso de que la fuente original de pago no esté disponible, puede optar por recibir el reembolso en forma de créditos de Headout en la cuenta de Headout del usuario. Estos créditos de Headout no son transferibles ni pueden reembolsarse o canjearse en forma de dinero en efectivo. Como se ha mencionado anteriormente, actualmente, los créditos Headout no pueden utilizarse parcialmente para una reserva. Headout se reserva el derecho a realizar cambios en las condiciones de uso de los Créditos Headout, incluyendo, entre otros, el valor, el uso y la validez sin previo aviso o intimación.',
+					'Si realiza una Reserva utilizando un código promocional, o si acepta un descuento o precio de oferta especial durante el proceso de pago, podrá invalidar su descuento o precio de oferta especial cancelando/modificando su Reserva. Headout procesará cualquier reembolso a Usted después de ajustar dicho descuento u oferta especial aprovechada por Usted en el momento de la Reserva.',
+					'No se efectuarán reembolsos una vez iniciada la Experiencia, ni con respecto al paquete de la Experiencia, el alojamiento, las comidas o cualquier otro Servicio que haya comenzado a utilizar.',
+					'Un Proveedor puede realizar un cambio en una Reserva después de Su compra, cambios que incluyen pero no se limitan a la fecha, precio, inclusiones, cobertura, requisitos de edad, y/o cualquier otra característica y/o requisitos de la Experiencia. Headout se esforzará por comunicarle dichos cambios a la mayor brevedad posible, tan pronto como Headout tenga conocimiento de los mismos. Sus derechos, en relación con dichos cambios, frente al Proveedor, se regirán por las Condiciones del Proveedor. Headout no será responsable ante Usted ni ante ninguna otra persona por las pérdidas, gastos, costes, daños o perjuicios que se produzcan a causa o con motivo de dichos cambios realizados en la reserva.',
+					'En virtud de dicho(s) cambio(s), si el Proveedor cancela la Reserva o le permite a Usted cancelarla, Headout se esforzará por procesar el Importe del Reembolso recibido del Proveedor en un plazo de siete (7) días a partir de la recepción del mismo por parte del Proveedor. Si el Proveedor le permite modificar la Reserva de acuerdo con los cambios, cualquier información que recibamos al respecto le será comunicada tan pronto como tengamos conocimiento de ello. Headout no será responsable ante Usted ni ante ninguna otra persona por las pérdidas, gastos, costes o daños derivados o relacionados con (i) su incapacidad para modificar la Reserva, (ii) la falta de comunicación del Proveedor con respecto a la modificación de la Reserva, ya sea con nosotros o con Usted, o (iii) los Servicios utilizados en virtud de la modificación de la Reserva.',
+					'Podemos decidir, a nuestra entera discreción, que es necesario o conveniente para la protección de nuestros intereses, los intereses del Proveedor y/o sus intereses, retirar nuestros servicios dando lugar a una anulación de la política de cancelación del Proveedor. También podremos determinar, a nuestra entera discreción, que se le reembolse una parte o la totalidad de los importes que se le hayan cobrado. Usted acepta que Nosotros no tendremos ninguna responsabilidad por dichas cancelaciones o reembolsos.',
+					'En cualquier escenario de cancelación de cualquier Reserva, Usted acepta y entiende que Headout sólo será responsable de procesar el reembolso del importe de la Reserva tras recibir el mismo del Proveedor. También acepta que todas las responsabilidades contra cualquier Reserva son atribuibles al Proveedor. Headout no asumirá ninguna otra responsabilidad de ningún tipo, incluidas, entre otras, las pérdidas fortuitas en las que incurra Usted.',
+				],
+			},
+			{
+				title: 'SU RESPONSABILIDAD Y ASUNCIÓN DE RIESGOS',
+				items: [
+					'Usted es responsable de Sus actos y omisiones y también es responsable de los actos y omisiones de cualquier persona que participe en la Experiencia. Por ejemplo, esto significa: (i) Usted es responsable de dejar el lugar de celebración de una Experiencia en las mismas condiciones o sustancialmente en las mismas condiciones en las que se encontraba cuando llegó; (ii) Debe actuar con integridad, tratar a los demás en el lugar de celebración de la Experiencia con respeto, cumplir siempre con todas las leyes aplicables y con cualquier término o norma que pueda establecer el Proveedor. Su incumplimiento de las leyes locales aplicables o de los términos establecidos por el Proveedor puede dar lugar a que el Proveedor le pida que abandone/salga de la Experiencia o atracción o a cualquier otra acción conforme a la ley.',
+					'Usted reconoce que las actividades posteriores a la Reserva conllevan riesgos inherentes y, en consecuencia, acepta que, en la medida máxima permitida por la legislación aplicable, asume todo el riesgo derivado de su acceso y uso de la Plataforma, la participación en cualquier Experiencia, cualquier otra interacción que tenga con otras personas en el lugar de la Experiencia o en línea. Esto significa que Usted es responsable de analizar y comprender que la Experiencia elegida por Usted para la Reserva es adecuada para Usted por todos los medios y maneras. Por ejemplo, las Experiencias pueden conllevar el riesgo de enfermedad, lesiones corporales, discapacidad o muerte, y Usted asume libre y voluntariamente esos riesgos al elegir participar en dichas Experiencias.',
+				],
+			},
+			{
+				title: 'ACTIVIDADES PROHIBIDAS EN EL SITIO WEB',
+				items: [
+					'El Contenido del Sitio Web, así como la infraestructura utilizada para proporcionar dicho Contenido del Sitio Web, son de nuestra propiedad o nos han sido concedidos bajo una licencia válida. Usted se compromete a no modificar, copiar, distribuir, transmitir, mostrar, ejecutar, reproducir, publicar, conceder licencias, crear trabajos derivados, transferir, o vender o revender cualquier Contenido del Sitio Web, o cualquier producto o servicio obtenido de o a través del Sitio Web. Cualquier otro uso del Contenido del sitio web, productos y/o servicios requiere el permiso previo por escrito de Headout.',
+					{
+						text: 'Además, Usted acepta que no ayudará ni permitirá que otros lo hagan:',
+						subItems: [
+							'utilizar el Sitio Web o el Contenido del Sitio Web con fines comerciales o ilícitos;',
+							'acceder, supervisar o copiar cualquier Contenido del Sitio Web utilizando cualquier robot; araña, raspador u otros medios automatizados o cualquier proceso manual para acceder, raspar, indexar, recuperar o utilizar de cualquier otro modo el Sitio Web o cualquier Contenido del Sitio Web para cualquier fin sin nuestro permiso expreso por escrito;',
+							'violar las restricciones del Sitio Web o eludir o sortear otras medidas empleadas para impedir o limitar el acceso al Sitio Web;',
+							'realizar cualquier acción que imponga o pueda imponer, a nuestra discreción, una carga irrazonable o desproporcionadamente grande sobre nuestra infraestructura o que suponga una demanda excesiva de tráfico en el Sitio Web;',
+							'"enmarcar", "reflejar" o incorporar de cualquier otro modo cualquier parte del Sitio Web en cualquier otro sitio web sin nuestra autorización previa por escrito;',
+							'intentar modificar, traducir, adaptar, editar, descompilar, desensamblar o aplicar ingeniería inversa a cualquier software asociado con el Sitio Web;',
+							'utilizar el Sitio Web para amenazar, acechar, defraudar, incitar, acosar o propugnar el acoso de otra persona, o interferir de cualquier otro modo en el uso del Sitio Web por parte de otro usuario;',
+							'utilizar el sitio web para promover el fanatismo o la discriminación contra clases protegidas;',
+							'utilizar el Sitio Web para violar cualquier derecho de terceros, incluido cualquier abuso de confianza, derecho de autor, marca registrada, patente, secreto comercial, derecho moral, derecho a la intimidad, derecho de publicidad o cualquier otro derecho de propiedad intelectual o de propiedad;',
+							'utilizar el Sitio Web para enviar o transmitir pornografía o contenidos ilegales;',
+							'utilizar el Sitio Web para solicitar información personal de menores, o para dañar o amenazar con causar daño a cualquier persona, incluidos los menores;',
+							'intentar acceder sin autorización al Sitio Web, a las cuentas de usuario, a los sistemas informáticos o a las redes conectadas al Sitio Web mediante piratería informática, extracción de contraseñas o cualquier otro medio;',
+							'utilizar el Sitio Web para transmitir virus informáticos, gusanos, defectos, troyanos u otros elementos de naturaleza destructiva;',
+							'utilizar cualquier dispositivo, software o rutina que interfiera en el correcto funcionamiento del Sitio Web, o que intente interferir de cualquier otro modo en el correcto funcionamiento del Sitio Web;',
+							'utilizar el Sitio Web para violar la seguridad de cualquier red informática, descifrar contraseñas o códigos de encriptación de seguridad',
+							'perturbar o interferir en la seguridad del Sitio Web, o causar cualquier otro perjuicio al mismo',
+							'eliminar, eludir, desactivar, dañar o interferir de cualquier otro modo con cualquier función relacionada con la seguridad del Sitio Web, funciones que impidan o restrinjan el uso o la copia del Contenido del Sitio Web, o funciones que impongan limitaciones en el uso del Sitio Web',
+							'publicar cualquier contenido en el sitio web que viole o esté específicamente prohibido por las leyes de los Estados Unidos de América o las leyes locales del país desde el que se accede al sitio web.',
+						],
+					},
+				],
+			},
+			{
+				title: 'ACTIVIDADES FRAUDULENTAS',
+				items: [
+					'Mantenemos una política de tolerancia cero ante cualquier actividad fraudulenta. En determinadas ocasiones, cuando sospechemos que se ha producido una transacción fraudulenta, podremos ponernos en contacto con usted para solicitarle información adicional con el fin de verificar la legitimidad de su reserva y asegurarnos de que no está asociada a ninguna actividad fraudulenta. Si decide no proporcionar esta información solicitada, nos reservamos el derecho a cancelar su reserva. Tenga en cuenta que estas acciones son estrictamente en interés de todos los Usuarios así como de los Proveedores y Headout no será responsable de dichas cancelaciones.',
+					'Los estafadores pueden emplear diferentes técnicas de phishing para obtener información personal y confidencial, incluidos los datos de pago de las personas, con la mala intención de estafarlas. Estas técnicas de phishing pueden implicar la creación de sitios web falsos, mensajes, correos electrónicos y mucho más. Le recomendamos encarecidamente que se mantenga alerta e informado sobre estos métodos de phishing. Si encuentra o es víctima de algún intento de suplantación de identidad en nombre de Headout, le rogamos que informe inmediatamente de dichas actividades a orm@headout.com. También le instamos a que informe inmediatamente de dichas transacciones a su banco o a cualquier otra autoridad que pueda ser requerida por ley.',
+				],
+			},
+			{
+				title: 'COMUNICACIONES ELECTRÓNICAS',
+				items: [
+					'Cuando utiliza el sitio web de Headout o nos envía correos electrónicos, mensajes de texto y otras comunicaciones desde su ordenador o dispositivo móvil, se está comunicando con nosotros electrónicamente y acepta que podemos comunicarnos con usted de diversas formas, como por correo electrónico, notificaciones push dentro de la aplicación o mediante la publicación de avisos y mensajes en el sitio web.',
+					'Puede darse de baja de los correos electrónicos relacionados con el marketing planteando una solicitud en support@headout.com. Cualquier solicitud de este tipo será atendida en un plazo de siete (7) días laborables a partir de la recepción de la solicitud. No obstante, Headout podrá seguir enviándole mensajes que no sean de marketing, como mensajes relacionados con las próximas Reservas.',
+					'Usted mantendrá a Headout indemne frente a cualquier/todo tipo de pérdidas, gastos, costes, daños o perjuicios derivados de o relativos a cualquier acción emprendida por cualquier autoridad reguladora local relacionada con las telecomunicaciones o cualquier otra autoridad debido a cualquier queja errónea planteada por el Usuario con respecto a las comunicaciones mencionadas anteriormente o debido a una información de contacto errónea proporcionada por el Usuario por cualquier motivo.',
+				],
+			},
+			{
+				title: 'CONTENIDO',
+				items: [
+					'Usted y otros usuarios del Sitio Web pueden publicar o enviar algún Contenido de Usuario a Headout o en su Sitio Web. Podemos utilizar dicho Contenido de Usuario de varias maneras diferentes, incluyendo, pero no limitándose a, mostrarlo en el Sitio Web, reformatearlo, traducirlo a otros idiomas, editarlo para mayor claridad y gramática, incorporarlo en anuncios y otros trabajos, crear trabajos derivados del mismo, promocionarlo y distribuirlo. También acepta que Headout pueda ponerse en contacto con usted para publicar reseñas y/o grabar vídeos o imágenes de las experiencias reservadas por usted, lo cual es totalmente opcional. En caso de que Usted acepte compartir dicho Contenido de Usuario con Headout, Headout tendrá el derecho ilimitado de utilizar, reutilizar o reproducir dicho Contenido de Usuario en su Plataforma. Headout no abonará contraprestación alguna al Usuario por dicho Contenido de Usuario.',
+					'Al enviar Contenido del usuario, usted otorga a Headout y a sus subsidiarias y/o filiales un derecho mundial, no exclusivo, libre de regalías, totalmente desembolsado, perpetuo, transferible, irrevocable y totalmente sublicenciable para (a) utilizar, reproducir, modificar, adaptar, traducir, distribuir, publicar, crear trabajos derivados y mostrar y ejecutar públicamente dicho Contenido del usuario en todo el mundo en cualquier medio, conocido actualmente o que se conciba en el futuro, para cualquier fin; y (b) utilizar el nombre que usted envíe en relación con dicho Contenido del usuario. Usted reconoce que Headout puede optar por proporcionar la atribución de su Contenido de usuario a nuestra discreción. Usted reconoce y acepta que el Contenido del Usuario no es confidencial ni tiene propietario. Si se determina que Usted conserva los derechos morales (incluidos los derechos de atribución o integridad) sobre el Contenido del usuario, Usted declara por la presente que (a) Usted no exige que se utilice ninguna información de identificación personal en relación con el Contenido del usuario, ni con ninguna obra derivada del mismo, ni con sus mejoras o actualizaciones; (b) Usted no tiene ninguna objeción a la publicación, uso, modificación, eliminación y explotación del Contenido del usuario por parte de Headout o de sus licenciatarios, sucesores y cesionarios; (c) Usted renuncia para siempre y acepta no reclamar ni hacer valer ningún derecho a todos y cada uno de los derechos morales de un autor sobre cualquiera de los Contenidos del usuario; y (d) Usted libera para siempre a Headout, y a sus licenciatarios, sucesores y cesionarios, de cualquier reclamación que de otro modo pudiera hacer valer contra Headout en virtud de cualquiera de dichos derechos morales.',
+					{
+						text: 'El Sitio Web también contiene algunos Foros Interactivos y Usted es el único responsable del uso que haga de dichos Foros Interactivos. Usted acepta que utilizará dichos Foros Interactivos por su cuenta y riesgo. Al utilizar cualquiera de dichos Foros Interactivos, Usted acepta expresamente no enviar, cargar, transmitir, distribuir, almacenar, crear o publicar de cualquier otro modo a través del Sitio Web ningún Contenido de Usuario que comprenda o incluya:',
+						subItems: [
+							'contenidos ilícitos, calumniosos, difamatorios, obscenos, pornográficos, indecentes, lascivos, sugerentes, acosadores, amenazadores, que invadan la intimidad o los derechos de publicidad, abusivos, incendiarios, fraudulentos o censurables por cualquier otro motivo;',
+							'contenido que constituya, fomente o proporcione instrucciones para cometer un delito, viole los derechos de cualquier parte o genere de otro modo responsabilidad o viole cualquier ley aplicable;',
+							'contenidos que puedan infringir cualquier patente, marca registrada, secreto comercial, derechos de autor u otros derechos intelectuales o de propiedad de cualquier parte;',
+							'contenido que suplante la identidad de cualquier persona o entidad o que tergiverse de cualquier otro modo su afiliación con una persona o entidad, incluida Headout;',
+							'información privada de terceros, incluyendo, sin limitación, nombre, dirección, número de teléfono, dirección de correo electrónico y número de tarjeta de crédito;',
+							'Virus, datos corruptos u otros archivos dañinos, perturbadores o destructivos;',
+							'contenido que no esté relacionado con el tema de la(s) Zona(s) Interactiva(s) en la(s) que se publique dicho Contenido de Usuario; o',
+							'contenidos o enlaces a contenidos que, a juicio exclusivo de Headout (i) infrinjan los subapartados anteriores del presente documento, (ii) sean objetables, (iii) restrinjan o inhiban a cualquier otra persona del uso o disfrute de las Áreas Interactivas o del Sitio Web, y/o (iv) puedan exponer a Headout o a sus afiliados o usuarios del Sitio Web a cualquier daño o responsabilidad de cualquier tipo.',
+						],
+					},
+					'Usted es el único responsable del Contenido de Usuario que envíe. Usted asume todos los riesgos asociados con dicho Contenido de Usuario, incluyendo la confianza de cualquier persona en su exactitud, integridad o utilidad, o cualquier divulgación por su parte de información en dicho Contenido de Usuario que le haga personalmente identificable. Usted declara que es el propietario o que dispone de los permisos necesarios para utilizar y autorizar el uso de dicho Contenido de Usuario tal y como se describe en el presente documento. Usted no podrá dar a entender que dicho Contenido de Usuario está de algún modo patrocinado o respaldado por Headout.',
+					'El Usuario será el único responsable de cualquier Contenido de Usuario publicado, almacenado o cargado en la Plataforma, o de cualquier pérdida o daño al mismo. El usuario se compromete a no publicar ningún Contenido de Usuario que pueda constituir difamación, calumnia, injuria, omisión, falsedad, obscenidad, pornografía, blasfemia o que infrinja la ley de cualquier manera. En caso de que Headout sea considerada responsable por un tribunal de justicia o cualquier autoridad gubernamental por cualquier Contenido de Usuario publicado por Usted en el Sitio Web, Usted acepta mantener indemne a Headout frente a cualquier pérdida y/o daño sufrido por Headout.',
+					'Headout podrá examinar, editar o supervisar el Contenido del usuario. Headout se reserva el derecho, y tiene absoluta discreción, de eliminar, filtrar, traducir o editar sin previo aviso cualquier Contenido del usuario en cualquier momento y por cualquier motivo, y/o de hacer que terceros realicen dichas acciones en su nombre, y usted es el único responsable de crear copias de seguridad y reemplazos de su Contenido del usuario a su exclusivo costo y gasto. Headout no tiene ninguna obligación de conservar o proporcionarle copias de su Contenido de usuario.',
+					'Si algún Usuario identifica Contenido en la plataforma Headout que sea ilegal o que contravenga de otro modo la legislación aplicable, podrá presentar una queja por escrito a legal@headout.com. Tras la recepción de dicha queja, Headout hará todo lo posible para revisar y resolver el problema en un plazo de 3 días hábiles. Headout notificará al denunciante su decisión, dentro del mismo plazo. Headout se reserva el derecho a tomar las medidas que considere oportunas, incluyendo, entre otras, la eliminación o modificación de los contenidos denunciados.',
+					'Si un Usuario se ve perjudicado por una acción de moderación de contenidos llevada a cabo por Headout, podrá plantear una disputa enviando una solicitud por escrito a legal@headout.com en un plazo de seis (6) meses a partir de la fecha de dicha acción. Headout revisará la solicitud y comunicará su decisión al Usuario. Si el Usuario no está satisfecho con la determinación de Headout, podrá recurrir a mecanismos extrajudiciales de resolución de conflictos, según disponga la legislación aplicable.',
+					'Cualquier uso por su parte de los Foros interactivos u otras partes del Sitio web que infrinja lo anterior infringe estas Condiciones de uso y puede dar lugar, entre otras cosas, a la rescisión o suspensión de sus derechos de uso de los Foros interactivos, del Sitio web y/o al cierre de su cuenta de Headout.',
+				],
+			},
+			{
+				title: 'ENLACES A SITIOS WEB DE TERCEROS',
+				items: [
+					'El Sitio Web puede contener hipervínculos a Sitios Web de Terceros. Dichos hipervínculos se proporcionan únicamente para su referencia. Su presencia en el Sitio Web no significa que Headout apruebe el material de dichos Sitios Web de Terceros ni que esté asociado con sus operadores. No controlamos los sitios web de terceros y no somos responsables de sus contenidos, ni de la privacidad u otras prácticas de quienes los poseen y gestionan. Usted es el único responsable de asegurarse de que los hipervínculos que seleccione y/o el software que descargue de dichos sitios web de terceros estén libres de virus.',
+					'En algunos casos, es posible que en un sitio web de terceros se le pregunte si desea vincular su perfil con la Plataforma Headout. La elección de hacerlo es completamente opcional. Si decide vincular sus perfiles y posteriormente desea desactivar dichos vínculos, deberá ponerse en contacto con el sitio web de terceros correspondiente.',
+					'Es posible que observe algunos enlaces a sitios web de terceros disponibles en el sitio web de Headout. Si el Usuario accede a dichos enlaces lo hará por su cuenta y riesgo y Headout no será responsable en caso de pérdida o daño sufrido por acceder a dichos enlaces y compartir información personal en los mismos de forma voluntaria. Los usuarios estarán sujetos a las condiciones de uso y a la política de privacidad de dichos sitios web de terceros y se les aconseja que revisen dichas condiciones.',
+				],
+			},
+			{
+				title: 'CUMPLIMIENTO DE LA LEY DE DERECHOS DE AUTOR DEL MILENIO DIGITAL',
+				items: [
+					{
+						text: 'Si cree que su trabajo ha sido copiado en nuestro sitio web o en cualquiera de nuestros otros sistemas o redes de forma que constituya una infracción de los derechos de autor, escríbanos a IP@headout.com. Al enviar cualquier notificación en virtud de este epígrafe sobre cualquier presunta infracción, facilite la siguiente información a Headout:',
+						subItems: [
+							'Una firma electrónica o física de la persona autorizada a actuar en nombre del propietario del interés de los derechos de autor;',
+							'Una descripción de la obra protegida por derechos de autor que Usted afirma que ha sido infringida;',
+							'Una descripción de dónde se encuentra en el Sitio Web el material que Usted alega que se está infringiendo;',
+							'Su dirección, número de teléfono y dirección de correo electrónico;',
+							'Una declaración de Usted de que tiene buena fe y cree que el supuesto uso no está autorizado por el propietario de los derechos de autor, su agente o la ley;',
+							'Una declaración suya, hecha bajo pena de perjurio, de que la información anterior en su notificación es exacta y de que usted es el propietario de los derechos de autor o está autorizado para actuar en nombre del propietario de los derechos de autor.',
+						],
+					},
+					'Headout solo responderá a aquellas notificaciones que cumplan sustancialmente los requisitos anteriores. Investigaremos su reclamación y se lo notificaremos por el método de contacto que utilizó para presentarnos su notificación.',
+					'Para asegurarse de que Su notificación cumple con el requisito de la Ley de Derechos de Autor del Milenio Digital, consulte 17 U.S.C. § 512(c)(3).',
+				],
+			},
+			{
+				title: 'EXCLUSIÓN DE GARANTÍAS Y LIMITACIÓN DE RESPONSABILIDAD',
+				items: [
+					'PROPORCIONAMOS LA PLATAFORMA Y TODO EL CONTENIDO DEL SITIO WEB "TAL CUAL", SIN GARANTÍAS DE NINGÚN TIPO Y RENUNCIAMOS A CUALQUIER GARANTÍA, YA SEA EXPRESA O IMPLÍCITA. POR EJEMPLO: (I) NO AVALAMOS NI GARANTIZAMOS LA EXISTENCIA, CONDUCTA, RENDIMIENTO, SEGURIDAD, CALIDAD, LEGALIDAD O IDONEIDAD DE NINGÚN PROVEEDOR, LISTADO O EXPERIENCIA; (II) NO GARANTIZAMOS EL RENDIMIENTO O LA NO INTERRUPCIÓN DE LA PÁGINA WEB; Y (III) NO GARANTIZAMOS QUE LA VERIFICACIÓN, IDENTIDAD O COMPROBACIÓN DE ANTECEDENTES REALIZADA SOBRE LOS LISTADOS O PROVEEDORES (SI LOS HUBIERA) IDENTIFIQUE CONDUCTAS INDEBIDAS PASADAS O EVITE CONDUCTAS INDEBIDAS FUTURAS. LAS CLÁUSULAS DE EXENCIÓN DE RESPONSABILIDAD DE ESTAS CONDICIONES DE USO SE APLICAN EN LA MÁXIMA MEDIDA PERMITIDA POR LA LEY. SI TIENE DERECHOS O GARANTÍAS LEGALES A LOS QUE NO PODEMOS RENUNCIAR, LA DURACIÓN DE DICHOS DERECHOS O GARANTÍAS LEGALES SE LIMITARÁ AL MÁXIMO PERMITIDO POR LA LEY.',
+					'A PESAR DE CUALQUIER DISPOSICIÓN CONTENIDA EN EL PRESENTE DOCUMENTO, EN NINGÚN CASO HEADOUT SERÁ RESPONSABLE ANTE USTED NI ANTE NINGUNA OTRA PARTE POR NINGÚN DAÑO CONSECUENTE, INDIRECTO, EJEMPLAR, ESPECIAL O PUNITIVO, YA SEA QUE SURJA DEL INCUMPLIMIENTO DE UN CONTRATO, AGRAVIO (INCLUIDA LA NEGLIGENCIA) U OTRO, INDEPENDIENTEMENTE DE SI DICHO DAÑO ERA PREVISIBLE Y DE SI HEADOUT HA SIDO ADVERTIDA O NO DE LA POSIBILIDAD DE DICHOS DAÑOS.',
+					'LA RESPONSABILIDAD TOTAL DE HEADOUT EN VIRTUD DE LAS PRESENTES CONDICIONES DE USO NO SUPERARÁ EL IMPORTE ABONADO POR EL USUARIO A HEADOUT EN RELACIÓN CON LA RESERVA OBJETO DE LA PRESENTE RECLAMACIÓN. LAS RENUNCIAS Y LIMITACIONES DE ESTA CLÁUSULA SE APLICARÁN A PESAR DE CUALQUIER FALLO DEL PROPÓSITO ESENCIAL DE CUALQUIER RECURSO LIMITADO Y EN LA MEDIDA MÁXIMA PERMITIDA POR LA LEY APLICABLE.',
+				],
+			},
+			{
+				title: 'FUERZA MAYOR',
+				items: [
+					'El Usuario acepta que puede haber ciertas circunstancias excepcionales en las que Headout y/o el Proveedor pueden encontrarse en un escenario en el que no estén en condiciones de cumplir con las reservas confirmadas debido a diversas razones como un caso fortuito, una pandemia, una epidemia, exigencias comerciales, disturbios laborales, insolvencia, decisiones gubernamentales, actividad terrorista, cualquier problema operativo y técnico, o cualquier otra razón fuera del control de Headout y/o del Proveedor.',
+					'El Usuario entiende y acepta que Headout, al ser un mero mercado en el que se han realizado Reservas, no puede ser considerado responsable de ninguna circunstancia de Fuerza Mayor que lleve a la cancelación de una Reserva. Sin embargo, en caso de que Headout tenga conocimiento por adelantado de cualquier escenario de este tipo que pueda conducir a la cancelación o deshonra de las reservas, tendrá una responsabilidad limitada para reembolsar el importe de la reserva después de deducir los cargos requeridos y aplicables si son reembolsados por el Proveedor en cuestión.',
+					'El Usuario acepta además que en caso de que la Reserva no se confirme debido a algunas razones técnicas (como el tiempo de inactividad de la red, el problema con un servidor de terceros, el problema con la pasarela de pago/bancos, etc.) o cualquier otro problema similar, Headout tendrá la responsabilidad limitada de reembolsar el importe de la reserva, en su caso, recibido del Usuario. El usuario también acepta que una vez procesado dicho reembolso, Headout quedará liberada de toda responsabilidad.',
+					'En caso de que se produzcan daños indirectos, punitivos, incidentales, especiales o consecuentes, Headout no será responsable de los mismos y el Usuario no acudirá a Headout para la recuperación de dichas pérdidas.',
+				],
+			},
+			{
+				title: 'INDEMNIZACIÓN',
+				items: [
+					'Usted indemnizará, defenderá y mantendrá indemne a Headout y a sus empleados, directores, agentes y Proveedores frente a cualquier acción, reclamación, pleito, procedimiento, demanda, investigación o acusación que alegue costes, pérdidas, responsabilidades, daños, multas, sentencias, honorarios o gastos (incluidos honorarios razonables de abogados y costas judiciales) derivados de (i) Su incumplimiento de estas Condiciones de uso o de las Condiciones del proveedor (ii) Su incumplimiento de la legislación aplicable en relación con el uso del Sitio web o en la obtención de los Servicios; o (iii) cualquier lesión personal, daño a la propiedad o fallecimiento resultante de Su acto u omisión en relación con el uso del Sitio Web, la participación en las Experiencias o la obtención de cualquiera de los Servicios.',
+				],
+			},
+			{
+				title: 'DISPOSICIONES GENERALES',
+				items: [
+					'Ley aplicable y jurisdicción: el presente acuerdo se regirá e interpretará de conformidad con las leyes del Estado de Nueva York, sin referencia a los principios de conflicto de leyes. Por la presente, cada una de las Partes se somete irrevocablemente a la jurisdicción exclusiva de los tribunales estatales y federales del Estado de Nueva York con respecto a cualquier disputa que surja o esté relacionada con el presente acuerdo.',
+					'Medidas cautelares: Usted reconoce y acepta que el incumplimiento de algunas de sus obligaciones en el presente documento puede causar un daño sustancial a Headout, que no podría remediarse únicamente mediante el pago de daños y perjuicios. En consecuencia, Usted acepta que Headout tendrá derecho a solicitar medidas cautelares preliminares y permanentes, sin necesidad de depositar una fianza, en cualquier jurisdicción en la que puedan producirse daños, además de todos los demás recursos a su disposición por cualquier incumplimiento de este tipo.',
+					'Cesión; efecto vinculante: usted no cederá ni delegará estas Condiciones de uso ni ninguno de sus derechos, ni obligaciones en virtud de estas Condiciones de uso sin el consentimiento previo por escrito de Headout, y cualquier pretendida cesión será nula y sin fuerza ni efecto. Headout podrá ceder o delegar libremente el presente contrato o cualquiera de sus licencias, derechos u obligaciones en virtud del mismo a su entera discreción. Estas Condiciones de uso serán vinculantes y redundarán en beneficio de Headout, sus sucesores y cesionarios autorizados.',
+					'Invalidez Parcial: si alguna disposición de estas Condiciones de Uso es declarada inválida o inaplicable por un tribunal de jurisdicción competente, las disposiciones restantes permanecerán, no obstante, en pleno vigor y efecto, y dicha disposición será reformada de manera que se efectúe la intención original de la disposición en la forma en que fue incorporada a estas Condiciones de Uso. Si dicha reforma no es posible de una manera que sea ejecutable, entonces dicho término será separado de los términos restantes, y los términos restantes permanecerán en vigor.',
+					'Sin renuncia: ninguna renuncia a cualquier término o condición de estas Condiciones de Uso será válida o vinculante para Headout a menos que la misma haya sido consentida por escrito por un funcionario de Headout. El hecho de que Headout no exija en cualquier momento el cumplimiento de cualquiera de las disposiciones de las presentes Condiciones de Uso, o el hecho de que no exija en cualquier momento el cumplimiento por su parte de cualquiera de las disposiciones de las presentes Condiciones de Uso, no se interpretará en ningún caso como una renuncia presente o futura a dichas disposiciones, ni afectará en modo alguno a la capacidad de Headout para exigir el cumplimiento de todas y cada una de dichas disposiciones con posterioridad.',
+					'Acuerdo completo: entre Usted y Headout, estas Condiciones de uso establecen la totalidad del acuerdo y entendimiento en relación con el objeto del presente documento y sustituyen a todas las comunicaciones, manifestaciones, discusiones y acuerdos anteriores y contemporáneos relativos a dicho objeto.',
+					'En caso de incoherencia o conflicto entre la versión inglesa de estas Condiciones de Uso y cualquier traducción, la versión inglesa prevalecerá y será el documento rector a todos los efectos.',
+				],
+			},
+		],
+	},
+	PRIVACY_POLICY_CONTENT: {
+		title: 'Headout: Política de privacidad',
+		lastUpdated: '2 de abril de 2025',
+		sections: [
+			{
+				title: '¿Por qué una Política de privacidad?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Headout está pendiente y comprometido con la protección y gestión de sus Datos Personales. Por lo tanto, Headout ha implementado esta Política de Privacidad que tiene como objetivo salvaguardar su información personal.',
+							},
+							{
+								text: 'La presente Política describe, entre otras cosas, los procedimientos de Headout para la recopilación, el tratamiento, la divulgación y la protección de sus datos personales cuando usted i.) como usuario accede a nuestro sitio web www.headout.com o a su aplicación móvil ("Plataforma"), o ii.) como socio proveedor accede a https://hub.headout.com/ ("Headout Hub") o iii.) como socio afiliado accede a https://partner.headout.com/affiliate/ ("Plataforma de socios de Headout") o iv.) como socio creador accede a nuestro sitio de creadores ("Plataforma de creadores")[Plataforma, Plataforma de socios proveedores, Plataforma de socios afiliados y Plataforma de creadores se denominarán conjuntamente "Plataforma de Headout"]. Esta Política también pretende orientarle sobre sus derechos de privacidad. En esta Política, también hemos sugerido cómo puede ponerse en contacto con nosotros en caso de que tenga algún problema/duda.',
+							},
+							{
+								text: 'Tenga en cuenta que utilizamos la Información personal del usuario para, inter alia, proporcionarle el/los servicio/s disponible/s en la plataforma de la mejor manera posible, improvisar el uso general de la plataforma y llevar a cabo otras actividades de procesamiento descritas en esta política.',
+							},
+							{
+								text: 'La presente Política de privacidad no será aplicable a los sitios web/aplicaciones de terceros que puedan estar vinculados a nuestra plataforma. Se solicita a los usuarios que consulten las políticas de privacidad de los respectivos sitios web/apps de terceros para comprender cómo se recopilarán y procesarán sus datos personales en dichos sitios web/apps.',
+							},
+							{
+								text: 'La presente Política de Privacidad deberá leerse junto con las Condiciones de Uso, el Acuerdo de Socio Proveedor, las Condiciones de Socio Afiliado y las Condiciones del Creador, y todos los términos en mayúsculas utilizados, pero no definidos en el presente documento, tendrán los significados respectivos que se les atribuyen en los diferentes términos mencionados. En caso de cualquier superposición o no alineación en los términos de interpretación, la decisión final siempre será tomada por Headout y Usted no deberá interpretar los términos según su propia conveniencia.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Cómo queda vinculado un usuario por los términos de esta Política de privacidad?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Al utilizar o acceder a la plataforma Headout, Usted acepta la recopilación y el uso/tratamiento de Datos Personales de conformidad con la presente Política de Privacidad. Esta recopilación de información es necesaria para prestar los servicios de la Plataforma Headout. En caso de duda, puede ponerse en contacto con nosotros en privacy@headout.com.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Términos mencionados en la Política de privacidad',
+				content: [
+					{
+						type: 'paragraph',
+						items: [
+							{
+								text: 'A efectos de la presente Política de privacidad:',
+							},
+						],
+					},
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Cuenta significa una cuenta única creada para Usted en la plataforma Headout para acceder a nuestro servicio o a partes de nuestro servicio.',
+							},
+							{
+								text: 'Empresa (denominada "Headout", "la Empresa", "Nosotros", "Nos" o "Nuestro" en el presente Contrato) se refiere a Headout. Inc., sus filiales, subsidiarias y/o cualquier otro organismo corporativo relacionado con Headout.',
+							},
+							{
+								text: 'Las Cookies son pequeños archivos que el sitio web/plataforma coloca en su ordenador, dispositivo móvil o cualquier otro dispositivo y que contienen, entre otras cosas, los datos de su historial de navegación.',
+							},
+							{
+								text: 'Por dispositivo se entiende cualquier aparato que pueda utilizarse para acceder a la plataforma, como un ordenador, un teléfono móvil o una tableta digital.',
+							},
+							{
+								text: 'La Información Personal es cualquier información que se refiera a Usted y ayude a su identificación. La Información Personal es compartida por Usted mientras hace uso de los servicios disponibles en la Plataforma Headout. Headout recaba esta información de Usted para proporcionarle los servicios disponibles en la Plataforma Headout y para cumplir con sus diferentes obligaciones legales. Consulta el punto 5 (¿Qué tipo de información personal recopila Headout?) para obtener información detallada.',
+							},
+							{
+								text: 'Política de privacidad significa e incluye este documento y las enmiendas que puedan hacerse a este documento en el futuro. Esto incluirá también cualquier otro documento que Headout pueda elaborar en el futuro en torno a esta política.',
+							},
+							{
+								text: 'Las plataformas de medios sociales se refieren a plataformas como Facebook, Instagram, etc. que se utilizan para comunicarse con la empresa en diferentes escenarios y/o para crear una cuenta de acceso en la plataforma.',
+							},
+							{
+								text: 'Proveedores de servicios se refiere a los vendedores que figuran en la plataforma de Headout, incluidos los afiliados y otros socios comerciales.',
+							},
+							{
+								text: 'Los proveedores se refieren a terceras empresas o personas que pueden ser contratadas por la empresa para el funcionamiento fluido y sin errores de la plataforma. Estos terceros también pueden ser contratados por la Empresa para una mejor facilitación de los servicios disponibles en la Plataforma, lo que incluye el análisis de su uso de la Plataforma.',
+							},
+							{
+								text: 'Usuario se refiere a cualquier persona que visite/muestre interés/utilice cualquier Servicio disponible en la Plataforma',
+							},
+							{
+								text: 'El sitio web remite a www.headout.com',
+							},
+							{
+								text: 'Usted/Su referirá al Usuario, el Proveedor de Servicios y el Socio Creador',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Por qué recopila Headout tu información personal?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'La información personal y otra información relacionada es recopilada por nosotros para, entre otras cosas, ayudarnos a proporcionarle los servicios disponibles en la plataforma Headout y también para llevar a cabo otras actividades de procesamiento descritas en esta Política.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Qué tipo de información recoge Headout?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Información personal:',
+								subItems: [
+									{
+										text: 'La información personal que recopilamos sobre usted depende de diversas variables, entre las que se incluyen el contexto de tus interacciones con nosotros, los productos, servicios y funciones que utiliza, su ubicación y las leyes aplicables. La información personal que recopilamos puede dividirse en dos categorías: información personal no identificable e información personal identificable.',
+									},
+									{
+										text: '"Información personal no identificable" es información que no puede utilizarse para identificarle a usted o a una persona en concreto. Estos datos también podrían ser de naturaleza anónima. Estos datos incluyen, entre otros, datos agregados sobre el uso de los servicios disponibles en la plataforma, direcciones IP enmascaradas, etc.\n"Información de identificación personal" es información que le identifica personalmente y que puede utilizarse para distinguir o rastrear su identidad. También recopilamos esta información para proporcionarle acceso a determinadas funciones de la plataforma Headout. Esta información incluye, entre otros, datos como el nombre, el número de la seguridad social, la fecha y el lugar de nacimiento, el número de teléfono, la dirección, el correo electrónico, los datos de pago/tarjeta, etc.',
+									},
+								],
+							},
+							{
+								text: 'Información automatizada:',
+								subItems: [
+									{
+										text: 'Cuando usted accede a la plataforma Headout, parte de su información se captura automáticamente. Esta información automatizada que guardamos entra dentro de la categoría de Información personal no identificable. A continuación se indican los grandes tipos de información que se guardan automáticamente:',
+										bulletPoints: [
+											'Información sobre el dispositivo, como el navegador utilizado para acceder a la Plataforma Headout, el dispositivo utilizado para acceder a la Plataforma Headout, el sistema operativo, el número de versión de la aplicación, etc.',
+											'La información de IP también se captura cuando Usted accede a la plataforma Headout.',
+											'Información sobre su comportamiento, es decir, cómo accede a la plataforma Headout, a qué secciones de la plataforma Headout accede, la duración de su acceso, etc.',
+											'Fecha y hora de acceso a la plataforma Headout.',
+										],
+									},
+									{
+										text: 'Toda la información antes mencionada y guardada automáticamente se utiliza para los siguientes fines:',
+										bulletPoints: [
+											'Para garantizar la seguridad de nuestros sistemas informáticos, por ejemplo, para defendernos de ataques específicos a nuestros sistemas y reconocer patrones de ataque;',
+											'Para equilibrar la carga, es decir, para distribuir el acceso a la plataforma Headout entre varios dispositivos y poder ofrecerle los tiempos de carga más rápidos;',
+											'Conocer sus datos demográficos, intereses y comportamiento para poder ofrecerle los mejores servicios;',
+											'En caso de indicios concretos de delitos penales, para permitir la persecución penal, la evitación de daños o el castigo legal;',
+										],
+									},
+								],
+							},
+							{
+								text: 'Cookies:',
+								subItems: [
+									{
+										text: 'Además, también utilizamos diferentes tipos de cookies para realizar un seguimiento de su uso de la plataforma Headout y almacenar cierta información que nos ayuda a ofrecerle servicios más personalizados. Hay ciertas cookies que pueden colocarse en su dispositivo debido a su uso de cualquiera de los servicios disponibles en la plataforma Headout.',
+									},
+									{
+										text: 'A grandes rasgos, utilizamos dos conjuntos diferentes de tecnologías bajo este epígrafe:',
+										bulletPoints: [
+											'Cookies o Cookies del Navegador. Es un pequeño archivo que se coloca automáticamente en su dispositivo cuando accede a la plataforma Headout. Puede indicarle a su navegador que rechace todas las cookies o que indique cuándo debe guardarse una cookie. En caso de que no acepte nuestras cookies, es posible que no pueda utilizar algunas partes de la plataforma Headout.',
+											'Balizas web. También denominados clear gifs, pixel tags y single-pixel gifs que se adjuntan en diversas secciones de la plataforma Headout y de Nuestros correos electrónicos que nos permiten monitorizar y comprender la actividad de los Usuarios.',
+										],
+									},
+									{
+										text: 'Estas cookies almacenadas en tu dispositivo pueden ser cookies "persistentes" o de "sesión". Las cookies persistentes son las que permanecen en su dispositivo incluso cuando se desconecta, mientras que las cookies de sesión se eliminan automáticamente en cuanto cierra su navegador web.',
+									},
+									{
+										text: 'Utilizamos tanto cookies de sesión como cookies persistentes para los fines que se indican a continuación:',
+										bulletPoints: [
+											'Cookies necesarias / esenciales\nTipo: cookies de sesión\nFinalidad: estas cookies son esenciales para que Usted pueda acceder a diferentes secciones de la plataforma Headout y, si no se permiten, es posible que no pueda acceder a los servicios disponibles en la plataforma Headout. Estas cookies nos ayudan además a autenticar su identidad y a evitar cualquier tipo de actividad fraudulenta en la plataforma de Headout.',
+											'Política de cookies / Aviso aceptación cookies\nTipo: cookies persistentes\nPropósito: estas cookies identifican si los usuarios han aceptado el uso de cookies.',
+											'Cookies de funcionalidad\nTipo: cookies persistentes\nFinalidad: estas cookies nos permiten recordar las elecciones que Usted realiza cuando utiliza la plataforma Headout, como recordar sus datos de inicio de sesión o su preferencia de idioma. La finalidad más amplia de estas cookies es proporcionarte una experiencia más personalizada cada vez que utilice la plataforma.',
+										],
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Para qué utilizamos sus datos personales y con quién los compartimos?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Los Datos Personales recogidos durante su acceso a la plataforma Headout se utilizan únicamente con fines lícitos y con el objetivo de prestarle los servicios. No vendemos ni alquilamos esta información a nadie ni compartimos su información con terceros, a menos que se disponga lo contrario en virtud de la legislación aplicable y se especifique en esta Política de privacidad y/o salvo que sea necesario para satisfacer su solicitud. En caso de que comparta su información con terceros de conformidad con esta Política de Privacidad y si éstos procesan dicha información, lo harán de acuerdo con sus respectivas políticas de privacidad. Le recomendamos que consulte las políticas de privacidad de dichos terceros de forma proactiva.',
+							},
+							{
+								text: 'La Información personal que se recopila de usted se utiliza de la siguiente manera:',
+								subItems: [
+									{
+										text: 'Con fines de reserva: utilizamos su Información personal, que puede incluir su nombre y el de sus compañeros de viaje, ID de correo electrónico, datos de pago, etc., para garantizar que todas las reservas realizadas en la plataforma Headout se concluyan y disfruten de forma satisfactoria.',
+									},
+									{
+										text: 'Con fines de marketing: llevamos a cabo campañas de marketing y promoción junto con los Proveedores de Servicios y/o cualquier otro tercero, y podemos utilizar Datos Personales, que pueden incluir nombre, ID de correo electrónico, datos de contacto, etc., para garantizar que se transmiten los beneficios necesarios a los Usuarios en el marco de dichas campañas de marketing y promoción. Además, los usuarios también pueden recibir correos electrónicos/notificaciones sobre campañas de marketing, boletines informativos, programas de recompensas y promociones exclusivas con ofertas especiales. En virtud de esta sección, también utilizaremos los contenidos enviados por el Creador de contenidos para llevar a cabo actividades promocionales para Headout.',
+									},
+									{
+										text: 'Servicio de atención al cliente: Headout también utiliza la información facilitada por los proveedores de servicios (que puede incluir datos personales) para prestar todo tipo de servicios de asistencia. Esto puede incluir, pero no está limitado a, responder a las solicitudes, preguntas o preocupaciones de los Proveedores de Servicios o Usuarios.',
+									},
+									{
+										text: 'Registro y fines administrativos: Headout también utiliza los datos de contacto, y los datos financieros para gestionar eficazmente el acuerdo comercial con el Proveedor de Servicios. Cualquier información, incluidos el nombre y la dirección del Proveedor de Servicios, se utilizará de conformidad con esta Política y el acuerdo suscrito con el Proveedor de Servicios.',
+									},
+									{
+										text: 'Por otros motivos: también podemos utilizar tu información personal por varias otras razones que incluyen pero no se limitan a –',
+										bulletPoints: [
+											'Proporcionar, mantener e improvisar nuestros servicios;',
+											'Comunicarnos con Usted para diferentes fines, incluyendo, entre otros, mantenerle informado sobre cualquier actualización relativa a los servicios disponibles en la plataforma Headout;',
+											'Cualquier cambio realizado en la plataforma Headout;',
+											'A efectos de atención al cliente;',
+											'Para buscar revisiones de los servicios;',
+											'A efectos de encuesta;',
+											'A efectos bancarios;',
+											'Para cualquier otro fin de proporcionarle el mejor de los servicios.',
+										],
+									},
+								],
+							},
+							{
+								text: 'Compartimos su información con varios terceros, incluidos terceros en otros países fuera de los Estados Unidos de América, para los fines que se mencionan a continuación:',
+								subItems: [
+									{
+										text: 'Con proveedores de servicios: podemos compartir la Información Personal de los Usuarios con Proveedores de Servicios para ofrecer a los Usuarios determinados productos, servicios o promociones.',
+									},
+									{
+										text: 'Con Terceros Proveedores: podremos compartir sus Datos Personales con Terceros Proveedores para supervisar y analizar el uso de Nuestro Servicio, ponernos en contacto con Usted o iniciar las acciones necesarias para prestarle Nuestros servicios.',
+									},
+									{
+										text: 'Con filiales: podemos compartir sus datos personales con nuestras filiales, en cuyo caso exigiremos a dichas filiales que respeten la presente Política de privacidad. Las filiales incluyen nuestra empresa matriz y cualquier otra filial, socio de empresa conjunta u otras empresas que controlemos o que estén bajo control común con nosotros. Como referencia, la lista de nuestras filiales con las que podemos compartir su información personal como parte de las operaciones son:',
+										bulletPoints: [
+											'Tourlandish Online Ventures Private Limited',
+											'Headout Europe GmbH',
+											'Headout Events Tickets LLC',
+											'Headout UK Limited',
+										],
+									},
+									{
+										text: 'Con socios de pago: para concluir los servicios prestados a través de la Plataforma Headout se le pedirá que realice un pago o que comparta sus datos financieros con nosotros, como los datos de su cuenta bancaria/tarjeta. Trataremos los Datos Personales pertinentes que se requieran en cada caso en función de los servicios contratados en la plataforma Headout. Del mismo modo, parte de su información personal será procesada por las partes que asisten en el procesamiento del pago, incluyendo pero no limitado a pasarelas de pago, socios bancarios o cualquier otro tercero que pueda participar en dicho proceso.',
+									},
+									{
+										text: 'Con una corporación: podemos compartir o trasladar su información personal con una corporación en relación con, o durante las negociaciones de, cualquier fusión, venta de activos de la empresa, financiación o adquisición de todo o parte de nuestro negocio a otra empresa.',
+									},
+									{
+										text: 'Con otros usuarios: cuando el Usuario comparte Información Personal o interactúa de otro modo en público con otros Usuarios en la Plataforma o en cualquier otra plataforma de terceros/medios sociales, dicha información puede ser vista por todos los usuarios y puede ser distribuida públicamente fuera. Si el Usuario interactúa con otros Usuarios o se registra a través de plataformas de terceros/medios sociales, los contactos del Usuario en las plataformas de terceros/medios sociales podrán ver el nombre del Usuario, su perfil, sus fotos y la descripción de su actividad.',
+									},
+									{
+										text: 'Aparte de los supuestos enumerados anteriormente, sus Datos Personales podrán ser divulgados, en caso necesario:',
+										bulletPoints: [
+											'Por ley, por orden judicial, por cualquier autoridad encargada de hacer cumplir la ley o en referencia a cualquier propósito legal;',
+											'Para fines de auditoría y cumplimiento;',
+											'Para cualquier otro fin que redunde en el interés superior de ti como usuario.',
+										],
+									},
+								],
+							},
+							{
+								text: 'Algunos de los terceros/proveedores pueden optar por conservar algunos de sus Datos Personales. No obstante, ello será con fines limitados para prestarle servicios en cumplimiento de la presente Política o de cualesquiera otros términos que puedan serle aplicables mediante acuerdos separados alcanzados con Usted por Headout. Nota: tenga en cuenta que estos terceros/proveedores nos han informado de que cumplen con las respectivas leyes de privacidad y disponen de una política de privacidad detallada. Si desea saber más sobre estos terceros/proveedores puede enviar una solicitud por escrito en privacy@headout.com e intentaremos atender dichas solicitudes de la mejor manera posible.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Contenidos generados por los usuarios y plataformas de medios sociales:',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Cualquier contenido que sea cargado, enviado y/o publicado por los usuarios, incluyendo pero no limitado a reseñas, valoraciones, chats o discusiones en la plataforma o en cualquier plataforma de medios sociales, se denomina colectivamente, "contenido del usuario". El usuario será el único responsable de la autenticidad y corrección de todo el contenido del usuario.',
+							},
+							{
+								text: 'El contenido de usuario publicado por cualquier Usuario es visible para los demás Usuarios que accedan a la plataforma o a la plataforma de medios sociales en la que se haya publicado dicho contenido de usuario. El usuario acepta no tener ninguna objeción al respecto.',
+							},
+							{
+								text: 'Podemos permitir a los Usuarios crear una cuenta en la plataforma utilizando sus cuentas personales de redes sociales como Facebook, Google, etc. En tal caso, es posible que recopilemos parte de su información personal de su cuenta de redes sociales, como su nombre, apellidos, dirección de correo electrónico, número de teléfono, etc.',
+							},
+							{
+								text: 'Además, cuando tú interactúas con nosotros en las redes sociales o a través de nuestras publicaciones, podemos recopilar y procesar la información que nos proporciones durante dichas interacciones. Esto puede ocurrir cuando tu haces "Me gusta", "Compartir" o "Retweet" en una publicación, dejas un comentario o envías otro contenido en nuestra plataforma de medios sociales. El tratamiento de los datos a este respecto se realiza en cumplimiento de las leyes de privacidad pertinentes y para ofrecerte el mejor de los servicios. Nota: ten en cuenta también que al utilizar dichas plataformas de medios sociales, también se aplicarán las políticas de privacidad de dichas plataformas de medios sociales y los ajustes de privacidad que hayas realizado con dichas plataformas de medios sociales.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Recogida de datos de los niños',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'De acuerdo con nuestras condiciones de uso, sugerimos que solo una persona mayor de edad realice la reserva en la plataforma. No obstante, podría darse el caso de que una reserva para niños fuera realizada por una persona mayor de edad. En estos casos, nos gustaría señalar que en Headout valoramos la privacidad de todos, incluidos los niños. Si recibimos la información personal de un niño/menor, nos aseguramos de que dicha información se procese de forma legal y en la medida en que se reciba el consentimiento para procesar dicha información de una persona mayor de edad. En el caso de que Headout tenga conocimiento de que el usuario es menor de edad o no tiene la edad legal para consentir en la jurisdicción correspondiente, Headout se reserva el derecho de cancelar todos los servicios a dicho usuario/cuenta sin previo aviso.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Durante cuánto tiempo conservamos tu información personal?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Su información personal se conserva en nuestros servidores durante el tiempo que sea necesario para cumplir el propósito para el que se recopiló dicha información. No obstante, podemos conservar sus datos personales durante un período más largo, si en caso lo exige la ley. A continuación encontrará un calendario de conservación de datos que explica con más detalle el período de conservación para cada categoría de información recopilada de Usted:',
+								tableData: {
+									headers: [
+										'Información',
+										'Período de conservación',
+									],
+									rows: [
+										[
+											'Datos de reserva, datos de facturación, datos de solicitudes especiales',
+											'Mientras el Usuario siga siendo cliente',
+										],
+										[
+											'Información de contacto del usuario',
+											'Mientras el Usuario siga siendo cliente',
+										],
+										[
+											'Información sobre el pago',
+											'Durante el tiempo que sea necesario para procesar la transacción/reserva, incluidas las dudas que puedan surgir.',
+										],
+										[
+											'Registros del sistema',
+											'10 años o el periodo más largo que sea necesario',
+										],
+										[
+											'Información relativa a los socios proveedores o a cualquier otro tercero que haya tratado comercialmente con nosotros',
+											'Expiración del contrato o durante un periodo de 7 años, lo que ocurra más tarde.',
+										],
+									],
+								},
+							},
+							{
+								text: 'El Periodo de Retención puede variar, en caso de que Usted ejerza sus derechos previstos en la cláusula 12 siguiente.',
+							},
+							{
+								text: 'En caso de que tenga alguna duda o si considera que hay una categoría de información no contemplada en el calendario de conservación anterior, no dude en escribir a nuestro DPO en dpo@headout.com.',
+							},
+							{
+								text: 'Cuando sus datos personales ya no sean necesarios, nos aseguraremos de que se eliminen de forma segura o se almacenen de forma que la empresa ya no pueda utilizarlos.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Cómo protegemos su información personal?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Hemos puesto en marcha medidas de seguridad razonables para mantener su información personal protegida contra cualquier forma de acceso no autorizado. En el marco de este proceso de custodia de tus datos personales, hemos desplegado protocolos de seguridad, así como limitaciones técnicas y físicas de acceso. Ten la seguridad de que solo puede acceder a tu información personal el personal autorizado que tiene permiso para acceder a la información personal en el curso de su trabajo.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '¿Dónde almacenamos tu información personal?',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Tu información personal se almacena en archivos de personal o dentro de los registros electrónicos (en servidores de EE.UU. u otros países) de Headout.',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Sus derechos con respecto a su información personal',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Si tiene alguna solicitud sobre privacidad de datos, como acceder a sus datos o eliminarlos, póngase en contacto con nosotros en privacy@headout.com. Atenderemos su solicitud y le responderemos dentro del plazo legal aplicable. También puede solicitar una copia de la información que tenemos sobre usted enviando un correo electrónico a la misma dirección. Para cualquier reclamación relativa al tratamiento de sus datos personales, no dude en ponerse en contacto con nosotros en la misma dirección de correo electrónico. Si tiene alguna pregunta o duda que requiera la atención de nuestro responsable de protección de datos, dirige su solicitud a dpo@headout.com, y nuestro departamento le ayudará. Al tramitar cualquiera de estas solicitudes descritas anteriormente, tenemos derecho a comprobar la identidad del solicitante para asegurarnos de que es la persona con derecho a realizar la solicitud. En caso de cualquier queja/disputa, tiene derecho a ponerse en contacto con la autoridad supervisora de su elección.',
+							},
+							{
+								text: 'Además, de acuerdo con la ley, Usted dispone de los siguientes derechos. Para ejercer estos derechos, puede presentar una solicitud escribiéndonos a privacy@headout.com:',
+								subItems: [
+									{
+										text: 'Derecho a acceder a la información\nUsted tiene derecho a solicitar, en cualquier momento, un resumen completo de la información personal que tenemos sobre usted.',
+									},
+									{
+										text: 'Derecho a corregir datos inexactos\nSi cree que algún dato personal que conservamos sobre usted es incorrecto o está incompleto, puede solicitar su pronta corrección.',
+									},
+									{
+										text: 'Derecho de supresión\nUsted tiene derecho a solicitarnos que suprimamos sus datos personales cuando ya no sean necesarios para su finalidad original, hayan sido tratados ilícitamente o cuando exista un requisito legal aplicable para su supresión.',
+									},
+									{
+										text: 'Derecho a restringir el tratamiento\nPuede solicitar que limitemos el tratamiento de sus datos personales en las condiciones especificadas en la legislación pertinente. Este derecho puede invocarse, por ejemplo, si usted impugna la exactitud de sus datos o si necesita que se conserven con el único fin de establecer, ejercer o defender reclamaciones legales.',
+									},
+									{
+										text: 'Derecho a la portabilidad de datos\nUsted tiene derecho a recibir la información personal que nos ha proporcionado en un formato estructurado, de uso común y legible por máquina, que le permita transferir estos datos a otro proveedor de servicios.',
+									},
+									{
+										text: 'Derecho de oposición\nUsted puede oponerse, en cualquier momento y por motivos específicos de su situación, al tratamiento de sus datos personales. En tales casos, detendremos el tratamiento de sus datos a menos que podamos demostrar motivos legítimos imperiosos para seguir utilizándolos o que sea necesario para el ejercicio o la defensa de reclamaciones legales.',
+									},
+									{
+										text: 'Derecho a revocar el consentimiento\nUsted tiene derecho a revocar en cualquier momento cualquier consentimiento que haya dado previamente para el tratamiento de sus Datos Personales.',
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Interpretación de la política de privacidad y cambios en la misma',
+				content: [
+					{
+						type: 'list',
+						items: [
+							{
+								text: 'Dado que esta Política de Privacidad es de aplicación común a todos nuestros Usuarios, Socios Proveedores, Socios Afiliados, Socios Creadores, etc., deberá interpretarse siempre junto con las [Condiciones de Uso], el [Acuerdo de Socio Proveedor], las [Condiciones de Socio Afiliado] y las [Condiciones de Socio Creador] para una mejor comprensión e interpretación. En caso de discrepancia, incoherencia o conflicto entre la versión inglesa de esta Política y cualquier traducción, la versión inglesa prevalecerá y regirá la interpretación y aplicación.',
+							},
+							{
+								text: 'Podemos actualizar nuestra Política de privacidad de vez en cuando. Le notificaremos cualquier cambio publicando la nueva Política de privacidad en esta página. También pondremos una etiqueta con la fecha de "Última actualización" en la parte superior de esta Política, cada vez que se actualice. Le aconsejamos que revise periódicamente esta Política de privacidad para comprobar si se ha producido algún cambio. Los cambios en esta Política de privacidad entrarán en vigor cuando se publiquen en esta página.',
+							},
+						],
+					},
+				],
+			},
+		],
+	},
+
+	LAST_UPDATED: 'Última actualización',
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: 'Se estrena el',
+		TOP_SHOWS: 'Mejores espectáculos',
+		NEW: 'Novedades',
+		MUSICALS: 'Musicales',
+		PLAYS: 'Obras de teatro',
+		KIDS: 'Infantil',
+		IMMERSIVE_THEATRE: 'Teatro inmersivo',
+		MORE_SHOWS: 'Más espectáculos',
+		SEE_MORE_CTA_LABEL: 'Ver {0} espectáculos más',
+	},
+	UNKNOWN_ERROR: 'Ocurrió un error desconocido',
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Querido por',
+		GUESTS_WORLDWIDE: 'personas en todo el mundo',
+		READ_MORE: 'Ver todas las reseñas',
+		HEAR_FROM_OUR_GUESTS: 'Lo que dijeron',
+		GUEST_SNAPSHOTS: 'Fotos que compartieron',
+		VERIFIED_BOOKING: 'Reserva verificada',
+	},
+
+	RETRY_PAYMENT: {
+		HEADER_TITLE: 'NÚMERO DE RESERVA: {0}',
+		PAYMENT_FAILED: 'Pago fallido',
+		PAYMENT_FAILED_DESC:
+			'Se ha rechazado el pago debido a un problema técnico. Vuelve a intentarlo o selecciona otro método de pago.',
+		SECURED: 'No te preocupes, tu plaza está reservada.',
+		SPOT_RESERVED: 'Tu plaza está reservada para las',
+		RETRY_PAYMENT_CTA: 'Volver a pagar',
+		CANCEL_BOOKING_CTA: 'Cancelar reserva',
+		KEEP_CTA: 'Mantener reserva',
+		BOOKING_DETAILS: 'Detalles de la reserva',
+		CANCEL_HEADING: '¿Quieres cancelar tu reserva?',
+		CANCEL_DESC:
+			'Esto hará que tu plaza actual quede libre y esté disponible para otras personas. Tendrás que volver a reservar la plaza y no te garantizamos que haya disponibilidad en el futuro.',
+		RETRY_PAYEMENT_WITH: 'Vuelve a intentar el pago con',
+	},
+
+	SAVED_CARDS: {
+		TITLE: 'Tarjetas guardadas',
+		CHECKBOX: {
+			LABEL: 'Guarda de forma segura los datos de tu tarjeta para futuros pagos.',
+			KNOW_MORE: 'Más información',
+		},
+		INFO: {
+			TEXT: 'Guarda los datos de tu tarjeta',
+			SUBTEXT1:
+				'La información de tu tarjeta se cifra y se almacena de forma segura gracias a la protección estándar de datos.',
+			SUBTEXT2:
+				'Puedes eliminar las tarjetas guardadas en cualquier momento en la configuración de tu «Cuenta» en #{domainCapitalised}.',
+			SAFE_AND_TRUSTED: 'Seguro y fiable',
+			FASTER_CHECKOUT: 'Pago más rápido',
+		},
+		CVV_TOOLTIP: {
+			HEADER: 'Código de seguridad',
+			CONTENT:
+				'Código de 3 dígitos en el reverso de la tarjeta (Amex: 4 dígitos en el frente)',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: 'Tarjeta eliminada',
+			FAILED_TOAST_MESSAGE:
+				'No se ha podido eliminar la tarjeta seleccionada. Prueba de nuevo.',
+			MODAL_TITLE: '¿Quieres eliminar la tarjeta guardada?',
+			MODAL_SUBTITLE:
+				'De este modo, tu tarjeta (que termina en {0}) se eliminará de los métodos de pago guardados. Tendrás que volver a introducir los datos de tu tarjeta para futuros pagos.',
+			REMOVE: 'Eliminar',
+			CANCEL: 'Cancelar',
+		},
+		NO_SAVED_CARD: {
+			TITLE: 'Tus tarjetas guardadas aparecerán aquí',
+			SUBTITLE:
+				'Puedes guardar de forma segura los datos de tu tarjeta durante el proceso de pago.',
+		},
+		LOGIN_MODAL: {
+			TITLE: 'Inicia sesión para guardar tu tarjeta',
+			SUBTITLE: 'Te permite pagar de forma segura y más rápida.',
+		},
+	},
+
+	SUCCESSFULLY_SIGNED_IN: 'Has iniciado sesión correctamente.',
+	SIGN_IN_FAILED: 'Error al iniciar sesión. Inténtalo de nuevo.',
+	COMBOS_EQUAL_PAX_ERROR:
+		'Por favor, selecciona el mismo número de personas en ambas experiencias',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
+		'Selecciona una de las siguientes opciones',
+	SELECT_PREFERENCE_TO_CONTINUE: 'Selecciona una opción para continuar',
+};

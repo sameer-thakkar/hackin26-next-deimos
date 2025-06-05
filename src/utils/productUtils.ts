@@ -11,6 +11,11 @@ import {
 	getApiCurrencyParameter,
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
+import fetch from 'Utils/fetchWrapper';
+import {
+	checkIfWhitelabelledHost,
+	getWhitelabeledHostBasicInfo,
+} from 'Utils/hostUtils';
 import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -365,18 +370,27 @@ const getOffersSchema = ({
 	};
 };
 
-export const getProductPageTitle = (product: any) => {
+export const getProductPageTitle = (product: any, host: string) => {
 	if (!product) return null;
 	const { metaTitle, name, city } = product;
 	if (metaTitle) {
 		return metaTitle;
 	}
+
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+	let brand = 'Headout';
+
+	if (isWhitelabelledHost) {
+		const { brandName } = getWhitelabeledHostBasicInfo(host);
+		brand = brandName;
+	}
+
 	const titles = [
-		`${name} ${city?.displayName} | ${strings.TICKETS}, ${strings.TOURS} & ${strings.DEALS} | Headout`,
-		`${name} ${city?.displayName} | ${strings.TICKETS} & ${strings.TOURS} | Headout`,
-		`${name} ${city?.displayName} ${strings.TICKETS} | Headout`,
-		`${name} ${city?.displayName} | Headout`,
-		`${name} | Headout`,
+		`${name} ${city?.displayName} | ${strings.TICKETS}, ${strings.TOURS} & ${strings.DEALS} | ${brand}`,
+		`${name} ${city?.displayName} | ${strings.TICKETS} & ${strings.TOURS} | ${brand}`,
+		`${name} ${city?.displayName} ${strings.TICKETS} | ${brand}`,
+		`${name} ${city?.displayName} | ${brand}`,
+		`${name} | ${brand}`,
 	];
 	return titles.find(x => x.length < 70) || titles[titles.length - 1];
 };
@@ -396,7 +410,7 @@ export const getProductMetaDescription = (product: any) => {
 
 export const htmlEscapeQuotes = (str: any) => str.replace(/\"/g, '&quot;');
 
-export const getProductMetaTags = ({ product, paramLang }: any) => {
+export const getProductMetaTags = ({ product, paramLang, host }: any) => {
 	if (!product) return null;
 	const { listingPrice, name, displayTags, supportedLanguages } = product;
 	let tags = [
@@ -412,10 +426,10 @@ export const getProductMetaTags = ({ product, paramLang }: any) => {
 			getProductMetaDescription(product),
 		)}" />`,
 		`<meta property="og:title" content="${htmlEscapeQuotes(
-			getProductPageTitle(product),
+			getProductPageTitle(product, host),
 		)}" />`,
 		`<meta property="twitter:title" content="${htmlEscapeQuotes(
-			getProductPageTitle(product),
+			getProductPageTitle(product, host),
 		)}" />`,
 		'<meta name="twitter:card" content="summary_large_image" />',
 		'<meta name="twitter:site" content="@headout" />',
@@ -1138,6 +1152,7 @@ export const getBreadcrumbsForProductPage = ({
 	showCategory,
 	showSubCategory,
 	serverStrings,
+	host = '',
 }: {
 	product: any;
 	city: any;
@@ -1145,6 +1160,7 @@ export const getBreadcrumbsForProductPage = ({
 	showCategory: boolean;
 	showSubCategory: boolean;
 	serverStrings?: TStaticStringLabels;
+	host?: string;
 }) => {
 	if (serverStrings)
 		strings.setContent({
@@ -1159,7 +1175,7 @@ export const getBreadcrumbsForProductPage = ({
 	const { primaryCategory, primarySubCategory, collectionsFromRoot } =
 		product;
 	const linkUrl = (collection: any) =>
-		`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
+		`${getBaseUrl(host)}${collection?.urlSlugs?.[apiLang]}`;
 
 	let linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName],
 		linkTitles = [

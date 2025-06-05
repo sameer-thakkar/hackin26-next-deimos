@@ -36,6 +36,7 @@ import {
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCountryFromCurrentCity,
+	getHost,
 	getProduct,
 	getSlots,
 } from 'Utils/stateUtils';
@@ -382,8 +383,12 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	if (currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 	}
-	const getTitle = ({ store, params }: any) =>
-		getProductPageTitle(getProduct(store.getState(), params.id));
+	const getTitle = ({ store, params, host }: any) => {
+		return getProductPageTitle(
+			getProduct(store.getState(), params.id),
+			host,
+		);
+	};
 	const getExperienceUrl = ({ store, params }: any) => {
 		const product = getProduct(store.getState(), params.id);
 		return `${getBaseUrl()}${product?.urlSlugs?.[apiLang || 'EN']}`;
@@ -424,6 +429,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		isCityNoIndex,
 	});
 	const scripts = [getMetaScript({ store, params: query, localizedStrings })];
+	const host = getHost(store.getState());
 
 	// Slots are only used for generating Meta.
 	if (isServer()) {
@@ -437,7 +443,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		location,
 		cookies: allCookies,
 		helmetFunctions: {
-			title: getTitle({ store, params: query }),
+			title: getTitle({ store, params: query, host }),
 			canonicalUrl: canonicalUrl
 				? canonicalUrl
 				: getExperienceUrl({ store, params: query }),

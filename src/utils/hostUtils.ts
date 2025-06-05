@@ -1,6 +1,6 @@
 import { isAffiliate } from 'Utils/conciergeUtils';
 
-import { LTD_COLLECTION_ID } from 'Constants/constants';
+import { LTD_COLLECTION_ID, whitelabelDomains } from 'Constants/constants';
 
 import { isDevelopmentEnvironment } from './envUtils';
 import { getBaseUrl } from './urlUtils';
@@ -64,3 +64,56 @@ export const showCashbackInfoSection = (
 
 export const getHostPrimaryDomainName = (host?: string) =>
 	host?.replace(/www.|book./g, '')?.toUpperCase();
+
+export const getWhitelabeledHostBasicInfo = (actualHost: string) => {
+	const queryParams = new URLSearchParams(
+		typeof window !== 'undefined' ? window.location.search : '',
+	);
+	const testHost = queryParams.get('testHost');
+	let host = testHost ?? actualHost;
+	const defaultInfo = {
+		brandName: 'Headout',
+	};
+
+	if (!host) return defaultInfo;
+
+	switch (true) {
+		case host.includes(whitelabelDomains.portoTickets):
+			return {
+				brandName: 'Porto Tickets',
+			};
+		case host.includes(whitelabelDomains.abudhabiTickets):
+			return {
+				brandName: 'Abu Dhabi Tickets',
+			};
+
+		case host.includes(whitelabelDomains.londonTickets):
+			return {
+				brandName: 'London Tickets',
+			};
+		case host.includes(whitelabelDomains.osakaTickets):
+			return {
+				brandName: 'Osaka Tickets',
+			};
+		default:
+			return defaultInfo;
+	}
+};
+
+export const checkIfWhitelabelledHost = (host?: string) => {
+	if (!host) return false;
+
+	switch (true) {
+		case host.includes(whitelabelDomains.londonTickets):
+		case host.includes(whitelabelDomains.osakaTickets):
+		case host.includes(whitelabelDomains.abudhabiTickets):
+		case host.includes(whitelabelDomains.portoTickets):
+			return true;
+		default:
+			return false;
+	}
+};
+
+export const replaceUrlWithWhitelabelHost = (url: string, host: string) => {
+	return url.replace(process.env.NEXT_PUBLIC_BASE_URL!, host);
+};

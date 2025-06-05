@@ -4,6 +4,7 @@ import { setCookie } from 'nookies';
 import queryParser from 'query-string';
 
 import { getCookie } from 'Utils/cookieUtils';
+import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { read } from 'Utils/localStorageUtils';
 
 import {
@@ -24,7 +25,7 @@ import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
 import { fromEntries } from './gen';
-import { getUserProfileType } from './stateUtils';
+import { getHost, getUserProfileType } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
@@ -57,15 +58,27 @@ export const getApiBaseUrl = () => {
 };
 
 export const getApiCDNBaseUrl = ({ state = {} }) => {
-	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
+	const host = getHost(state);
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+
+	if (
+		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
+		isWhitelabelledHost
+	) {
 		return getApiBaseUrl();
 	}
 
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
-export const getApiCDNBaseUrlV2 = ({ state = {} }) => {
-	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
+export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
+	const host = getHost(state);
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+
+	if (
+		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
+		isWhitelabelledHost
+	) {
 		return getApiBaseUrl();
 	}
 
@@ -73,7 +86,13 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }) => {
 };
 
 export const getApiCDNSearchUrl = ({ state = {} }) => {
-	if (getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER) {
+	const host = getHost(state);
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+
+	if (
+		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
+		isWhitelabelledHost
+	) {
 		return getApiBaseUrl();
 	}
 
@@ -84,7 +103,16 @@ export const getApiCDNSearchUrl = ({ state = {} }) => {
  *
  * @returns string - The base URL of the server
  */
-export const getBaseUrl = () => process.env.NEXT_PUBLIC_BASE_URL;
+export const getBaseUrl = (hostFromParam = '') => {
+	const windowHost =
+		typeof window !== 'undefined' ? window.location.host : '';
+	const host = hostFromParam || windowHost;
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+
+	return isWhitelabelledHost
+		? `https://${host}`
+		: process.env.NEXT_PUBLIC_BASE_URL;
+};
 
 export const getBaseHost = () => process.env.NEXT_PUBLIC_BASE_HOST;
 

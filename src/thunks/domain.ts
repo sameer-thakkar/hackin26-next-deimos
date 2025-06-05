@@ -51,7 +51,9 @@ export const getDomainConfig =
 
 export const fetchGuestCount = () => (dispatch: any, getState: any) => {
 	dispatch(requestGuestCount());
-	const url = `${getApiCDNBaseUrlV2(getState())}/api/v1/guest-count/`;
+	const url = `${getApiCDNBaseUrlV2({
+		state: getState(),
+	})}/api/v1/guest-count/`;
 	return fetch(url)
 		.then(response => response.json())
 		.then(data => {

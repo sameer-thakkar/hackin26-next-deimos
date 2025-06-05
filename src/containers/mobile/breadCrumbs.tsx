@@ -10,7 +10,7 @@ import {
 	trackEvent,
 } from 'Utils/analytics';
 import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
-import { getCitiesMap, getProduct } from 'Utils/stateUtils';
+import { getCitiesMap, getHost, getProduct } from 'Utils/stateUtils';
 
 const BreadCrumbWrapper = styled.div`
 	margin: 0.5rem 0;
@@ -27,6 +27,7 @@ type BreadCrumbsProps = {
 	citiesMap?: any;
 	currentCityCode: string;
 	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
+	host: string;
 };
 
 const BreadCrumbs = ({
@@ -35,6 +36,7 @@ const BreadCrumbs = ({
 	currentCityCode,
 	citiesMap,
 	shouldShowEntities,
+	host,
 }: BreadCrumbsProps) => {
 	if (!product) return null;
 	const {
@@ -49,6 +51,7 @@ const BreadCrumbs = ({
 			city: currentCity,
 			lang,
 			...shouldShowEntities,
+			host,
 		});
 
 	const trackNavigationBreadcrumbsClick = (type: any) => {
@@ -79,6 +82,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 	product: getProduct(state, ownProps.params.id),
 	citiesMap: getCitiesMap(state),
 	currentCityCode: state?.city?.currentCityCode,
+	host: getHost(state),
 });
 
 const createBreadCrumbsPage = (comp: any) => connect(mapStateToProps)(comp);

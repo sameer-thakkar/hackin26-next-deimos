@@ -37,7 +37,6 @@ const LogoSection: React.FC<
 	forceFullyWhitewash = false,
 }) => {
 	const isWhitelabelHost = isWhitelabel({ host });
-
 	const {
 		logoUrl,
 		showLogo = true,

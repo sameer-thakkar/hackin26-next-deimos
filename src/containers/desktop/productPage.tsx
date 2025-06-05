@@ -899,6 +899,7 @@ class ProductPageElements extends ProductPageBase {
 			languageCode,
 			pinnedReviews,
 			pinnedReviewsConfig,
+			host,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -957,6 +958,7 @@ class ProductPageElements extends ProductPageBase {
 					product,
 					categoriesAndSubCategoriesInfo,
 				}),
+				host,
 			});
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,

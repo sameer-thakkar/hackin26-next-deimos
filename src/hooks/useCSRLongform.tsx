@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
@@ -9,6 +10,7 @@ type PrismicResponse = Awaited<
 
 const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	const { query } = useRouter();
+	const store = useSelector(state => state);
 	const [lfcContent, setLfcContent] = useState<PrismicResponse>(serverLFC);
 	const { lang, bypassCache = '' } = query;
 
@@ -20,6 +22,7 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 			lang: lang as string,
 			bypassCache: bypassCache as string,
 			currentUrl: window?.location?.href,
+			state: store,
 		}).then(setLfcContent);
 	}, []);
 

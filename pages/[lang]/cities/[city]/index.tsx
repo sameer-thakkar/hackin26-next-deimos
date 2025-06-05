@@ -26,6 +26,7 @@ import {
 	getCurrentCity,
 	getCurrentLanguageCode,
 	getDeviceType,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -149,6 +150,7 @@ CityPage.getInitialProps = async ({
 	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
+	const host = getHost(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
@@ -261,13 +263,14 @@ CityPage.getInitialProps = async ({
 		serverPrismicLongFormContent,
 		prismicLongFormUID,
 		helmetFunctions: {
-			title: getTitle({ store, lang }),
+			title: getTitle({ store, lang, host }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang }),
+			metaDescription: getMetaDescription({ store, lang, host }),
 			openGraphImageParamters: getOGImageParams({
 				store,
 				lang,
 				url: currentUrl,
+				host,
 			}),
 			metaTags: getMetaTags({ store }),
 			currentUrl,

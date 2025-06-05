@@ -15,16 +15,18 @@ const getCityDisplayName = ({ store }: any) => {
 	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
-const getTitle = ({ store, lang }: any) =>
-	getLocalizedMetaTags(lang, 'CITIES_FEED.TITLE')(
-		getCityDisplayName({ store }),
-		new Date().getFullYear(),
-	);
+const getTitle = ({ store, lang, host }: any) =>
+	getLocalizedMetaTags(
+		lang,
+		'CITIES_FEED.TITLE',
+		host,
+	)(getCityDisplayName({ store }), new Date().getFullYear());
 
-const getMetaDescription = ({ store, lang }: any) =>
+const getMetaDescription = ({ store, lang, host }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'CITIES_FEED.DESCRIPTION',
+		host,
 	)(getCityDisplayName({ store }));
 
 const getCanonicalUrl = ({ store, lang }: any) => {
@@ -85,11 +87,12 @@ const getOGimage = ({ store }: any) => {
 	});
 };
 
-const getOGImageParams = ({ store, lang, url }: any) => {
+const getOGImageParams = ({ store, lang, url, host }: any) => {
 	const imageData = getOGimage({ store });
 	const title = getTitle({
 		store,
 		lang,
+		host,
 	});
 	let params = {
 		title,

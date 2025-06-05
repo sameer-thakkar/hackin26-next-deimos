@@ -30,9 +30,7 @@ import { useCookies } from 'Hooks/useCookies';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
-import {
-	getSelectedInventory,
-} from 'Utils/bookingUtils';
+import { getSelectedInventory } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getDurationInHours } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';

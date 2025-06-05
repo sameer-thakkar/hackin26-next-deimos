@@ -604,9 +604,9 @@ export const fetchProductCardsByCollectionId =
 		const currencyCode = getCurrentCurrency(state);
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 
-		const urlBase = `${getApiCDNBaseUrlV2(
+		const urlBase = `${getApiCDNBaseUrlV2({
 			state,
-		)}/api/v2/collections/${collectionId}/product-cards/`;
+		})}/api/v2/collections/${collectionId}/product-cards/`;
 
 		const url = `${addQueryParamsToUrl(urlBase, {
 			language: lang,

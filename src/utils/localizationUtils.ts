@@ -1,6 +1,10 @@
 import defaultsDeep from 'lodash/defaultsDeep';
 
 import dayjs from 'Utils/dayjsUtil';
+import {
+	checkIfWhitelabelledHost,
+	getWhitelabeledHostBasicInfo,
+} from 'Utils/hostUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import {
@@ -12,6 +16,7 @@ import {
 } from 'Constants/constants';
 
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
+import { getWhitelabelledLocalizedMetaDataLabels } from 'Static/json/whitelabelledLocalisedMetaLabels';
 import { EN } from 'Static/labels/english';
 
 import 'dayjs/locale/fr';
@@ -101,28 +106,88 @@ const langStrings = {
 	sv: () => import('Static/labels/swedish'),
 };
 
-export const getLocalizationLabels = async ({ lang }: { lang: string }) => {
-	if (lang === 'en' || !(lang in langStrings)) {
-		return EN;
+const whitelabelledLangStrings = {
+	en: () => import('Static/labels/whitelabelledLabels/english'),
+	ru: () => import('Static/labels/whitelabelledLabels/russian'),
+	sv: () => import('Static/labels/whitelabelledLabels/swedish'),
+	ro: () => import('Static/labels/whitelabelledLabels/romanian'),
+	pt: () => import('Static/labels/whitelabelledLabels/português'),
+	pl: () => import('Static/labels/whitelabelledLabels/polish'),
+	id: () => import('Static/labels/whitelabelledLabels/indonesian'),
+	no: () => import('Static/labels/whitelabelledLabels/norwegian'),
+	da: () => import('Static/labels/whitelabelledLabels/danish'),
+	es: () => import('Static/labels/whitelabelledLabels/español'),
+	fr: () => import('Static/labels/whitelabelledLabels/français'),
+	it: () => import('Static/labels/whitelabelledLabels/italiano'),
+	de: () => import('Static/labels/whitelabelledLabels/deutsch'),
+	nl: () => import('Static/labels/whitelabelledLabels/nederlands'),
+};
+
+export const getLocalizationLabels = async ({
+	lang,
+	whitelabelled = false,
+	host = '',
+}: {
+	lang: string;
+	whitelabelled?: boolean;
+	host: string;
+}) => {
+	let localeStrings;
+	if (whitelabelled) {
+		if (lang === 'en' || !(lang in whitelabelledLangStrings)) {
+			localeStrings = (await whitelabelledLangStrings['en']())['EN'](
+				host,
+			);
+		}
+
+		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+		localeStrings = (await whitelabelledLangStrings[lang]())[
+			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+			langExportNameMap[lang]
+		](host);
+	} else {
+		if (lang === 'en' || !(lang in langStrings)) {
+			localeStrings = EN;
+		} else {
+			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+			localeStrings = (await langStrings[lang]())[
+				// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
+				langExportNameMap[lang]
+			];
+		}
 	}
-	// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-	const localeStrings = (await langStrings[lang]())[langExportNameMap[lang]];
+
 	return defaultsDeep(localeStrings, EN);
 };
 
-export const getLocalizedMetaTags = (lang: string, labelKey: string) => {
+export const getLocalizedMetaTags = (
+	lang: string,
+	labelKey: string,
+	host: string,
+) => {
+	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
+	let whitelabelledMetaLabels: any;
+	if (isWhitelabelledHost) {
+		const whitelabelledBasicInfo = getWhitelabeledHostBasicInfo(host);
+		whitelabelledMetaLabels = getWhitelabelledLocalizedMetaDataLabels(
+			whitelabelledBasicInfo.brandName,
+		);
+	}
+
+	const metaDataLabels = isWhitelabelledHost
+		? { ...localizedMetaDataLabels, ...whitelabelledMetaLabels }
+		: localizedMetaDataLabels;
+
 	if (
 		!lang ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang) ||
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		!localizedMetaDataLabels[lang]
+		!metaDataLabels[lang]
 	)
 		lang = 'en';
-	return labelKey.split('.').reduce(
-		(prev, current) => prev && prev[current],
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		localizedMetaDataLabels[lang],
-	);
+
+	return labelKey
+		.split('.')
+		.reduce((prev, current) => prev && prev[current], metaDataLabels[lang]);
 };
 
 export const getLocalizedSelfCanonicalUrl = (lang: string, path: string) => {
@@ -164,4 +229,53 @@ export const getLocalizedCount = (count: number, lang = 'en') => {
 	});
 
 	return formatter.format(count);
+};
+
+/**
+ * Formats a nested object of labels by replacing placeholder patterns with values
+ * from a replacements object.
+ *
+ * @param labels - Object containing labels/strings that may have #{placeholder} patterns
+ * @param replacements - Object containing values to replace the placeholders
+ * @returns New object with all placeholder patterns replaced with actual values
+ *
+ * Example:
+ * labels = { greeting: "Hello #{name}!" }
+ * replacements = { name: "John" }
+ * Returns: { greeting: "Hello John!" }
+ *
+ * The function handles:
+ * - String values: Replaces #{pattern} with corresponding replacement value
+ * - Function values: Calls the function with replacements object
+ * - Arrays: Recursively formats each array item
+ * - Objects: Recursively formats each object property
+ * - Other values: Returns as-is
+ */
+export const getValueFormattedLabels = (
+	labels: Record<string, any>,
+	replacements: Record<string, any>,
+): Record<string, any> => {
+	const formatValue = (value: any): any => {
+		if (typeof value === 'string') {
+			// Replace #{pattern} with corresponding value from replacements
+			return value.replace(/#\{(\w+)\}/g, (match, pattern) =>
+				pattern in replacements ? replacements[pattern] : match,
+			);
+		} else if (typeof value === 'function') {
+			return value(replacements);
+		} else if (Array.isArray(value)) {
+			// Recursively format each item in array
+			return value.map(item => formatValue(item));
+		} else if (value && typeof value === 'object') {
+			// Recursively format each property in object
+			return getValueFormattedLabels(value, replacements);
+		} else {
+			return value;
+		}
+	};
+
+	return Object.keys(labels).reduce<Record<string, any>>((acc, key) => {
+		acc[key] = formatValue(labels[key]);
+		return acc;
+	}, {});
 };

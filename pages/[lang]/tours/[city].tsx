@@ -12,7 +12,7 @@ import {
 } from 'Utils/localizationUtils';
 import { getHrefLangTags, getListPageScriptMeta } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCitiesMap } from 'Utils/stateUtils';
+import { getCitiesMap, getHost } from 'Utils/stateUtils';
 import {
 	addFilterAndSortingKeys,
 	getApiString,
@@ -74,6 +74,8 @@ CategoryPage.getInitialProps = async ({
 	const cityCode = getApiString(city);
 	const citiesMap = getCitiesMap(store.getState());
 	const cityDisplayName = getCityDisplayName(citiesMap, cityCode);
+	const host = getHost(store.getState());
+
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -109,10 +111,12 @@ CategoryPage.getInitialProps = async ({
 			title: getLocalizedMetaTags(
 				lang,
 				'ALL_EXPERIENCES_PAGE.TITLE',
+				host,
 			)(cityDisplayName),
 			metaDescription: getLocalizedMetaTags(
 				lang,
 				'ALL_EXPERIENCES_PAGE.DESCRIPTION',
+				host,
 			)(cityDisplayName),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, href),
 			metaTags: getHrefLangTags(`/tours/${getWebPathString(city)}/`),
