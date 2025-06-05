@@ -3715,6 +3715,6 @@ export const DE = {
 		CHECK: 'Überprüfen',
 		MY_BOOKINGS_SUBTEXT:
 			'um Ihre Tickets anzusehen, Ihre Buchung zu ändern oder Hilfe von unserem Team zu erhalten.',
-		MY_BOOKINGS: 'Meine Buchungen',
+		CLICK_HERE: 'Klicken Sie hier',
 	},
 };
