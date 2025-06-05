@@ -142,7 +142,7 @@ const deleteButtonContainer = css({
 });
 
 const legalText = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	margin: '16px 0',
 	paddingLeft: '10px',
@@ -161,12 +161,12 @@ const legalText = css({
 });
 
 const legalTextHeadingWithMargin = css({
-	textStyle: 'Semantics/Heading/Medium',
+	textStyle: 'heading.medium',
 	color: 'Color/Semantic/Text/grey-1',
 	marginTop: '8px',
 });
 
 const linkText = css({
-	textStyle: 'Semantics/UI Label/Underline/Regular (Heavy)',
+	textStyle: 'ui.label.underline.regular.heavy',
 	color: '#E5006E',
 });

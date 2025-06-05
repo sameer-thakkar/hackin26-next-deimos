@@ -298,7 +298,7 @@ export const DatePickerHeader: React.FC<IDatePickerHeader> = (
 														backgroundColor:
 															'semantic.surface.light.success.2',
 														textStyle:
-															'Semantics/UI Label/Extra Small',
+															'ui.label.extraSmall',
 														color: 'semantic.text.grey.2',
 														borderRadius:
 															'radius.2',

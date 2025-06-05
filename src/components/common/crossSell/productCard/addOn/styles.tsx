@@ -75,7 +75,7 @@ export const productCardInnerSection = css({
 });
 
 export const productNameTitleText = css({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	lineClamp: 2,
 	boxOrient: 'vertical',
 	overflow: 'hidden',
@@ -91,7 +91,7 @@ export const productSummary = css({
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
 		'& > p': {
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'semantic.text.grey.3',
 		},
 	},
@@ -100,7 +100,7 @@ export const productSummary = css({
 export const productPrice = css({
 	marginTop: 'auto',
 	'& > .price-text': {
-		textStyle: 'Semantics/UI Label/Large (Heavy)',
+		textStyle: 'ui.label.large.heavy',
 		color: 'semantic.text.grey.1',
 	},
 });

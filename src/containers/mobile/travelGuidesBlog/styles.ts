@@ -62,11 +62,11 @@ export const blogItem = sva({
 			backgroundColor: '#2E1B40',
 		},
 		title: {
-			textStyle: 'Semantics/Subheading/Regular',
+			textStyle: 'subheading.regular',
 			color: 'core.primary.white',
 		},
 		subtext: {
-			textStyle: 'Semantics/Para/Small',
+			textStyle: 'para.small',
 			color: 'core.primary.white',
 			overflow: 'hidden',
 			textOverflow: 'ellipsis',

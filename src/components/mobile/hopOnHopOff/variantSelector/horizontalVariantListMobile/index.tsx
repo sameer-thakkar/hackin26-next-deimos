@@ -180,7 +180,7 @@ export const HorizontalVariantListMobile = ({
 };
 
 const headingStyles = css({
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 	padding: '1.5rem 1rem 0.75rem 1rem',
 	marginBottom: 'space.16',
 });

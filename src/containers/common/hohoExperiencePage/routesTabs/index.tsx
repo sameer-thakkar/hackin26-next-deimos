@@ -133,7 +133,7 @@ const RouteTabs = ({
 						<>
 							<div
 								className={css({
-									textStyle: 'Semantics/Heading/Regular',
+									textStyle: 'heading.regular',
 									color: 'semantic.text.grey.2',
 									marginLeft: 'space.16',
 									fontWeight: 'font.weight.500',

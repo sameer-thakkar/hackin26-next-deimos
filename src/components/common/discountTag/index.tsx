@@ -37,8 +37,7 @@ const DiscountTag = ({
 						height: '20px',
 						backgroundColor: '#088943 !important',
 						marginLeft: '-space.1',
-						textStyle:
-							'Semantics/UI Label/Small (Heavy) !important',
+						textStyle: 'ui.label.small.heavy !important',
 					},
 				})}
 			>

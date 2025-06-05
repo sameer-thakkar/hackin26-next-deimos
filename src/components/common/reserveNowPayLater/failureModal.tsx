@@ -107,7 +107,7 @@ export const ReserveNowPayLaterFailureModal = ({
 						>
 							<div
 								className={css({
-									textStyle: 'Semantics/Heading/Regular',
+									textStyle: 'heading.regular',
 									color: 'rgba(34, 34, 34, 1)',
 									textAlign: 'center',
 								})}
@@ -116,13 +116,12 @@ export const ReserveNowPayLaterFailureModal = ({
 							</div>
 							<div
 								className={css({
-									textStyle: 'Semantics/Para/Regular',
+									textStyle: 'para.regular',
 									color: 'rgba(68, 68, 68, 1)',
 									textAlign: 'center',
 
 									'& strong': {
-										textStyle:
-											'Semantics/Subheading/Regular',
+										textStyle: 'subheading.regular',
 									},
 								})}
 							>

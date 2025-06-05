@@ -27,7 +27,7 @@ const layoutMobile = css({
 });
 
 const knowMoreButton = css({
-	textStyle: 'Semantics/UI Label/Medium (Heavy)',
+	textStyle: 'ui.label.medium.heavy',
 	color: 'rgba(68, 68, 68, 1)',
 	display: 'flex',
 	gap: 'space.2',
@@ -41,7 +41,7 @@ const knowMoreButton = css({
 const knowMoreButtonMobile = cx(
 	knowMoreButton,
 	css({
-		textStyle: 'Semantics/UI Label/Small (Heavy) !important',
+		textStyle: 'ui.label.small.heavy !important',
 		gap: 'space.2 !important',
 	}),
 );
@@ -73,8 +73,8 @@ export const RnplBanner = ({
 				<div
 					className={css({
 						textStyle: isMobile
-							? 'Semantics/Heading/Small'
-							: 'Semantics/Heading/Regular',
+							? 'heading.small'
+							: 'heading.regular',
 						color: 'rgba(0, 68, 82, 1)',
 					})}
 				>
@@ -82,9 +82,7 @@ export const RnplBanner = ({
 				</div>
 				<div
 					className={css({
-						textStyle: isMobile
-							? 'Semantics/Para/Small'
-							: 'Semantics/Para/Medium',
+						textStyle: isMobile ? 'para.small' : 'para.medium',
 						color: 'rgba(68, 68, 68, 1)',
 					})}
 				>

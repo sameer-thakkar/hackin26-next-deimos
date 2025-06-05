@@ -62,11 +62,11 @@ export const downloadAppSectionStyles = sva({
 					},
 				},
 				sectionTitle: {
-					textStyle: 'Semantics/Heading/Regular',
+					textStyle: 'heading.regular',
 				},
 				sectionSubtitle: {
 					color: 'semantic.text.grey.1',
-					textStyle: 'Semantics/Para/Small',
+					textStyle: 'para.small',
 				},
 			},
 			false: {
@@ -87,11 +87,11 @@ export const downloadAppSectionStyles = sva({
 					gap: 'space.5',
 				},
 				sectionTitle: {
-					textStyle: 'Semantics/Display/Small',
+					textStyle: 'display.small',
 				},
 				sectionSubtitle: {
 					color: 'semantic.text.grey.2',
-					textStyle: 'Semantics/Para/Large',
+					textStyle: 'para.large',
 				},
 				downloadLinks: {
 					gap: 'space.14',

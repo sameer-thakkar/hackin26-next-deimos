@@ -9,12 +9,12 @@ export const inputFieldStyles = sva({
 			position: 'relative',
 		},
 		label: {
-			textStyle: 'Semantics/Para/Small',
+			textStyle: 'para.small',
 			color: 'semantic.text.white',
 			marginBottom: 'space.6',
 		},
 		input: {
-			textStyle: 'Semantics/UI Label/Medium',
+			textStyle: 'ui.label.medium',
 			color: 'semantic.text.grey.300',
 			paddingInline: 'space.12',
 			paddingBlock: 'space.16',
@@ -29,12 +29,12 @@ export const inputFieldStyles = sva({
 			},
 		},
 		error: {
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'core.warningred.300',
 			width: '100%',
 		},
 		success: {
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'semantic.text.white',
 			width: '100%',
 			display: 'flex',

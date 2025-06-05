@@ -21,7 +21,7 @@ export const collectionReviewsModalRecipe = sva({
 			justifyContent: 'space-between',
 			alignItems: 'center',
 			padding: 'token(spacing.space.12) token(spacing.space.24)',
-			textStyle: 'Semantics/Heading/Medium',
+			textStyle: 'heading.medium',
 			borderBottom: '1px solid token(colors.semantic.dividers.dark)',
 			backgroundColor: 'semantic.surface.light.white',
 		},

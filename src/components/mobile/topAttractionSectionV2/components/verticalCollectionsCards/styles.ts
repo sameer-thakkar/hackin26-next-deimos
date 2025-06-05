@@ -24,7 +24,7 @@ export const verticalCollectionsCardsStyles = sva({
 			border: '[1px solid #111]',
 			borderRadius: 'radius.12',
 			height: '[48px]',
-			textStyle: 'Semantics/CTA/Regular',
+			textStyle: 'cta.regular',
 			color: 'semantic.text.grey.2',
 			transition: 'background 0.3s bezier(0.7, 0, 0.3, 1)',
 

@@ -12,7 +12,7 @@ const wrapperStyles = css({
 	gap: 'space.8',
 	backgroundColor: 'core.candy.100',
 	borderRadius: 'radius.8',
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'semantic.text.grey.2',
 	'& svg': {
 		marginTop: 'space.2',
@@ -23,7 +23,7 @@ const wrapperStyles = css({
 		gap: 'space.6',
 		paddingX: 'space.8',
 		paddingY: 'space.6',
-		textStyle: 'Semantics/Para/Small',
+		textStyle: 'para.small',
 		marginX: 'space.16',
 		marginBottom: '-space.8',
 		marginTop: 'space.2',

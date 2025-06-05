@@ -8,13 +8,13 @@ export const pageWrapperMwebStyles = css({
 });
 
 export const sectionHeadingStyles = css({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'semantic.text.grey.2',
 });
 
 export const sectionHeadingMwebStyles = css({
 	paddingLeft: 'space.24',
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'semantic.text.grey.2',
 });
 
@@ -92,29 +92,29 @@ export const selectionFieldMwebStyles = css({
 });
 
 export const selectionValueStyles = css({
-	textStyle: 'Semantics/UI Label/Large',
+	textStyle: 'ui.label.large',
 	color: 'semantic.text.grey.2',
 });
 
 export const selectionValueMwebStyles = css({
-	textStyle: 'Semantics/UI Label/Regular/Heavy',
+	textStyle: 'ui.label.regular.heavy',
 	color: 'semantic.text.grey.2',
 });
 
 export const selectionFieldHeading = css({
-	textStyle: 'Semantics/UI Label/Small',
+	textStyle: 'ui.label.small',
 	color: 'semantic.text.grey.3',
 });
 
 export const subheadingStyles = css({
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	color: 'semantic.text.grey.3',
 	marginTop: 'space.6',
 	marginBottom: 'space.32',
 });
 
 export const subheadingMwebStyles = css({
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	color: 'semantic.text.grey.3',
 	marginTop: 'space.6',
 	marginBottom: 'space.32',
@@ -161,7 +161,7 @@ export const headingIconWrapperStyles = css({
 });
 
 export const mwebHeadingStyles = css({
-	textStyle: 'Semantics/Subheading/Small',
+	textStyle: 'subheading.small',
 	color: 'semantic.text.grey.3',
 	textTransform: 'uppercase',
 });

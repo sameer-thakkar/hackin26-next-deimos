@@ -93,7 +93,7 @@ const Header = ({ onClose }: { onClose: () => void }) => (
 		>
 			<div
 				className={css({
-					textStyle: 'Semantics/Heading/Medium',
+					textStyle: 'heading.medium',
 					color: 'rgba(0, 68, 82, 1)',
 				})}
 			>
@@ -124,7 +124,7 @@ const DetailsInfo = ({
 		<div className={headingLayout}>
 			<div
 				className={css({
-					textStyle: 'Semantics/Subheading/Large',
+					textStyle: 'subheading.large',
 					color: 'rgba(34, 34, 34, 1)',
 				})}
 			>
@@ -132,7 +132,7 @@ const DetailsInfo = ({
 			</div>
 			<div
 				className={css({
-					textStyle: 'Semantics/Para/Regular',
+					textStyle: 'para.regular',
 					color: 'rgba(68, 68, 68, 1)',
 				})}
 			>
@@ -221,18 +221,17 @@ export const KnowMoreModal = ({
 					<div className={noteLayout}>
 						<div
 							className={css({
-								textStyle: 'Semantics/UI Label/Medium (Heavy)',
+								textStyle: 'ui.label.medium.heavy',
 								color: 'rgba(34, 34, 34, 1)',
 							})}
 						>{`${strings.RESERVE_NOW_PAY_LATER.NOTE}:`}</div>
 						<div
 							className={css({
-								textStyle: 'Semantics/UI Label/Regular',
+								textStyle: 'ui.label.regular',
 								color: 'rgba(68, 68, 68, 1)',
 
 								'& strong': {
-									textStyle:
-										'Semantics/UI Label/Regular (Heavy)',
+									textStyle: 'ui.label.regular.heavy',
 								},
 							})}
 						>

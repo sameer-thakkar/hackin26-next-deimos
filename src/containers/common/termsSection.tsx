@@ -38,7 +38,7 @@ const LinkWrapper = styled.span<{
 
 const typographyStyles = ({ isDesktop }: { isDesktop?: boolean }) =>
 	css({
-		textStyle: 'Semantics/UI Label/Small',
+		textStyle: 'ui.label.small',
 		color: isDesktop ? 'rgba(102, 102, 102, 1)' : 'rgba(68, 68, 68, 1)',
 		display: 'block',
 	});

@@ -66,9 +66,7 @@ const ReviewSection = ({
 						<Text
 							as='h3'
 							textStyle={
-								isMobile
-									? 'Semantics/Heading/Regular'
-									: 'Semantics/Display/XS'
+								isMobile ? 'heading.regular' : 'display.xs'
 							}
 							color='semantic.text.grey.2'
 						>

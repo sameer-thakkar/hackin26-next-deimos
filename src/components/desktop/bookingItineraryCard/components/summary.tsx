@@ -91,7 +91,7 @@ const StyledText = styled.div<{ $useRnplColor?: boolean }>`
 `;
 
 export const billableCurrencyStyles = css({
-	textStyle: 'Semantics/UI Label/Small',
+	textStyle: 'ui.label.small',
 	color: 'semantic.text.grey.3',
 	display: 'flex',
 	gap: 'space.4',
@@ -132,7 +132,7 @@ const BottomSpacing = styled.div<{
 `;
 
 const partnerInfoLabel = css({
-	textStyle: 'Semantics/UI Label/Small',
+	textStyle: 'ui.label.small',
 	display: 'block',
 	color: 'semantic.text.grey.3',
 	cursor: 'revert',
@@ -274,7 +274,7 @@ export const Summary = ({
 				>
 					<div
 						className={css({
-							textStyle: 'Semantics/Para/Small',
+							textStyle: 'para.small',
 						})}
 					>
 						{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}

@@ -214,19 +214,19 @@ const container = pixiecss({
 	padding: '2rem 1.5rem',
 });
 const failedHeadingText = pixiecss({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 });
 const failedSubText = pixiecss({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '8px',
 });
 
 const legalText = pixiecss({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginBottom: '12px',
@@ -249,18 +249,18 @@ const legalTextMargin = pixiecss({
 	marginBottom: '12px',
 });
 const legalTextHeading = pixiecss({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 });
 const legalTextHeadingWithMargin = pixiecss({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '12px',
 });
 const processingTextHeading = pixiecss({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '16px',
@@ -268,7 +268,7 @@ const processingTextHeading = pixiecss({
 	textAlign: 'center',
 });
 const doNotCloseText = pixiecss({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '8px',
@@ -306,7 +306,7 @@ const loadingAnimation = pixiecss({
 });
 const okayCTA = pixiecss({ marginTop: '32px' });
 const linkText = pixiecss({
-	textStyle: 'Semantics/UI Label/Underline/Regular (Heavy)',
+	textStyle: 'ui.label.underline.regular.heavy',
 	color: '#E5006E',
 });
 

@@ -24,7 +24,7 @@ export const sectionStyles = sva({
 		},
 		description: {
 			width: '[224px]',
-			textStyle: 'Semantics/Para/Small',
+			textStyle: 'para.small',
 			color: 'semantic.text.white',
 			marginBottom: 'space.12',
 			//styleName: Paragraph/Small;

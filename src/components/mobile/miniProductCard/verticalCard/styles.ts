@@ -49,7 +49,7 @@ export const miniVerticalCardStyles = sva({
 		},
 		title: {
 			color: 'semantic.text.grey.2',
-			textStyle: 'Semantics/Subheading/Regular',
+			textStyle: 'subheading.regular',
 			whiteSpace: 'break-spaces',
 			WebkitLineClamp: '3',
 			overflow: 'hidden',
@@ -63,13 +63,13 @@ export const miniVerticalCardStyles = sva({
 				gridColumnGap: 'space.2 !important',
 			},
 			'& .tour-scratch-price': {
-				textStyle: 'Semantics/UI Label/Extra Small !important',
+				textStyle: 'ui.label.extraSmall !important',
 			},
 			'& .tour-scratch-price > span': {
-				textStyle: 'Semantics/UI Label/Strike/Extra Small !important',
+				textStyle: 'ui.label.strike.extraSmall !important',
 			},
 			'& .tour-price': {
-				textStyle: 'Semantics/UI Label/Regular (Heavy) !important',
+				textStyle: 'ui.label.regular.heavy !important',
 			},
 		},
 	},

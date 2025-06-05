@@ -96,13 +96,13 @@ export const elevateExperience = css({
 	'& > .elevate-text': {
 		'& > .regular-text': {
 			display: 'inline',
-			textStyle: 'Semantics/Display/XS',
+			textStyle: 'display.xs',
 			color: 'semantic.text.black.translucent',
 		},
 
 		'& > .pink-text': {
 			display: 'inline',
-			textStyle: 'Semantics/Display/XS',
+			textStyle: 'display.xs',
 			color: 'semantic.text.candy',
 		},
 	},

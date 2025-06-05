@@ -81,7 +81,7 @@ const CollectionOverview = ({
 					<div className={styles.header}>
 						<Text
 							as='h2'
-							textStyle='Semantics/Heading/Medium'
+							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
 							{poiName}
@@ -122,7 +122,7 @@ const CollectionOverview = ({
 							<LazyComponent placeHolderHeight='492px'>
 								<Text
 									as='h2'
-									textStyle={'Semantics/Heading/Regular'}
+									textStyle={'heading.regular'}
 									color='semantic.text.grey.2'
 								>
 									{strings.PLAN_YOUR_VISIT}

@@ -30,7 +30,7 @@ export const highlightCardRecipe = sva({
 			aspectRatio: '[0.684375]',
 		},
 		title: {
-			textStyle: 'Semantics/Heading/Regular',
+			textStyle: 'heading.regular',
 			color: 'semantic.text.white',
 			position: 'absolute',
 			width: '100%',

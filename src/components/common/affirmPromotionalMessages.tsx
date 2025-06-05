@@ -122,9 +122,7 @@ export const AffirmPromotionalMessages: React.FC<
 			className={cx(
 				'affirm-as-low-as',
 				pixieCSS({
-					textStyle: isMobile
-						? 'Semantics/UI Label/Small'
-						: 'Semantics/UI Label/Regular',
+					textStyle: isMobile ? 'ui.label.small' : 'ui.label.regular',
 					color: 'semantic.text.grey.2',
 				}),
 			)}
@@ -161,9 +159,7 @@ export const AffirmDisabledMessage: React.FC = ({
 }) => (
 	<p
 		className={pixieCSS({
-			textStyle: isMobile
-				? 'Semantics/UI Label/Small'
-				: 'Semantics/UI Label/Regular',
+			textStyle: isMobile ? 'ui.label.small' : 'ui.label.regular',
 			color: 'semantic.text.grey.2',
 		})}
 	>

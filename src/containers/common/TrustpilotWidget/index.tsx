@@ -60,16 +60,10 @@ const TrustpilotWidget = ({
 					></div>
 				</div>
 				<RenderOneOf positionalConditions={[isDesktop, !isDesktop]}>
-					<Text
-						textStyle='Semantics/Para/Medium'
-						color='semantic.text.grey.3'
-					>
+					<Text textStyle='para.medium' color='semantic.text.grey.3'>
 						{subText}
 					</Text>
-					<Text
-						textStyle='Semantics/Para/Small'
-						color='semantic.text.grey.3'
-					>
+					<Text textStyle='para.small' color='semantic.text.grey.3'>
 						{subText}
 					</Text>
 				</RenderOneOf>

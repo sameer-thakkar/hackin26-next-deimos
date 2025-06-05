@@ -55,7 +55,7 @@ const CollectionOverview = ({
 				<div className={styles.header}>
 					<Text
 						as='h2'
-						textStyle='Semantics/Heading/Small'
+						textStyle='heading.small'
 						color='semantic.text.grey.1'
 					>
 						{poiName}
@@ -88,7 +88,7 @@ const CollectionOverview = ({
 							<div className={styles.highlightsContainer}>
 								<Text
 									as='h2'
-									textStyle='Semantics/Heading/Regular'
+									textStyle='heading.regular'
 									className={styles.highlightLabel}
 								>
 									{strings.HIGHLIGHTS}
@@ -106,7 +106,7 @@ const CollectionOverview = ({
 						<div className={styles.planYourVisitContainer}>
 							<Text
 								as='h2'
-								textStyle='Semantics/Heading/Regular'
+								textStyle='heading.regular'
 								className={styles.planYourVisitLabel}
 							>
 								{strings.PLAN_YOUR_VISIT}

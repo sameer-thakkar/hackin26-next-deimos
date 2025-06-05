@@ -49,7 +49,7 @@ export const cancellationInfoListStyles = css({
 
 	'& li': {
 		listStyleType: 'square',
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 
 		_marker: {
 			fontSize: '0.75em',
@@ -63,7 +63,7 @@ export const cancellationInfoListStyles = css({
 		marginBottom: 'unset',
 
 		'& li': {
-			textStyle: 'Semantics/Para/Medium',
+			textStyle: 'para.medium',
 		},
 	},
 });

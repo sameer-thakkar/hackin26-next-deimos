@@ -18,7 +18,7 @@ const wrapperStyles = css({
 	paddingTop: 'space.6',
 	paddingBottom: 'space.16',
 	gap: 'space.6',
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 	color: 'core.candy.800',
 	background:
 		'linear-gradient(180deg, #FFF2F8 0%, rgba(255, 242, 248, 0) 100%)',

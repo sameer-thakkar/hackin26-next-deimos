@@ -71,19 +71,19 @@ const container = css({
 const okayCTA = css({ marginTop: '32px' });
 
 const failedHeadingText = css({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 });
 
 const failedSubText = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '8px',
 });
 
 const linkText = css({
-	textStyle: 'Semantics/UI Label/Underline/Regular (Heavy)',
+	textStyle: 'ui.label.underline.regular.heavy',
 	color: '#E5006E',
 });

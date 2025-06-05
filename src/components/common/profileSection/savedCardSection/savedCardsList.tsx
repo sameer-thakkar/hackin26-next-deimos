@@ -71,7 +71,7 @@ const notificationStyles = {
 		height: '3.75rem',
 		display: 'flex',
 		alignItems: 'center',
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 		zIndex: '1',
 		transform: 'translateX(100%)',
 		transition: 'transform 0.3s ease',

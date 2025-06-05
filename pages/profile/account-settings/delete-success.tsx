@@ -40,12 +40,12 @@ const container = css({
 	marginTop: '32px',
 });
 const successfulHeadingText = css({
-	textStyle: 'Semantics/Heading/Large',
+	textStyle: 'heading.large',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/500',
 });
 const thankYouText = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '16px',

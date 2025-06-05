@@ -37,14 +37,14 @@ export const imageContainer = pixiecss({
 	height: '100%',
 });
 export const textHeading = pixiecss({
-	textStyle: 'Semantics/UI Label/Medium (Heavy)',
+	textStyle: 'ui.label.medium.heavy',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/500',
 	lineHeight: 'Font/Line Height/LH 20',
 });
 export const required = pixiecss({
 	color: 'core.warningred.600',
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 });
 export const inputField = pixiecss({
 	height: '42px',
@@ -58,10 +58,10 @@ export const inputField = pixiecss({
 	paddingBottom: '8px',
 	paddingLeft: '12px',
 	paddingRight: '16px',
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	color: 'semantic.text.grey.1',
 	_placeholder: {
-		textStyle: 'Semantics/UI Label/Medium !important',
+		textStyle: 'ui.label.medium !important',
 		color: 'semantic.text.disabled !important',
 	},
 	'textarea&': {
@@ -73,13 +73,13 @@ export const inputField = pixiecss({
 	},
 });
 export const orText = pixiecss({
-	textStyle: 'Semantics/UI Label/Medium (Heavy)',
+	textStyle: 'ui.label.medium.heavy',
 	color: 'semantic.text.grey.3',
 	marginTop: 12,
 	width: 25,
 });
 export const orTextDesktop = pixiecss({
-	textStyle: 'Semantics/UI Label/Medium (Heavy)',
+	textStyle: 'ui.label.medium.heavy',
 	color: 'semantic.text.grey.3',
 	marginTop: 42,
 	width: 25,
@@ -108,11 +108,11 @@ export const innerContainerNoBorder = pixiecss({
 	border: '0px',
 });
 export const imageUploadText = pixiecss({
-	textStyle: 'Semantics/UI Label/Medium',
+	textStyle: 'ui.label.medium',
 	color: 'semantic.text.disabled',
 });
 export const imageSubtitles = pixiecss({
-	textStyle: 'Semantics/UI Label/Small',
+	textStyle: 'ui.label.small',
 	color: 'semantic.text.disabled',
 	marginTop: 4,
 });
@@ -126,13 +126,13 @@ export const submitEnabled = pixiecss({
 	width: '100%',
 });
 export const minimumText = pixiecss({
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 	color: 'semantic.text.disabled',
 	marginTop: 8,
 });
 
 export const yourFeedbackText = pixiecss({
-	textStyle: 'Semantics/Display/Large',
+	textStyle: 'display.large',
 	color: 'core.oceanblue.900',
 	width: 375,
 	fontSize: 60,
@@ -142,7 +142,7 @@ export const yourFeedbackText = pixiecss({
 });
 
 export const yourFeedbackTextMobile = pixiecss({
-	textStyle: 'Semantics/Display/XS',
+	textStyle: 'display.xs',
 	color: 'core.oceanblue.900',
 	width: 165,
 	fontSize: 24,
@@ -191,7 +191,7 @@ export const fullNameErroStyle = pixiecss({
 	flexDirection: 'row',
 });
 export const imageCountError = pixiecss({
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 	color: 'core.warningred.600',
 	marginTop: 'space.8',
 });

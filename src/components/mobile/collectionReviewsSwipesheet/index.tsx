@@ -69,7 +69,7 @@ const CollectionReviewsSwipesheet = ({
 					<div className={styles.header}>
 						<Text
 							as='h2'
-							textStyle='Semantics/Heading/Small'
+							textStyle='heading.small'
 							color='semantic.text.grey.1'
 						>
 							{strings.REVIEWS_SECTION.SECTION_HEADING}

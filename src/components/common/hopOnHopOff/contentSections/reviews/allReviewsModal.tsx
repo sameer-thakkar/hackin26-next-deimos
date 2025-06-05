@@ -74,7 +74,7 @@ const headerContainer = css({
 });
 
 const headingStyles = css({
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 });
 
 /**

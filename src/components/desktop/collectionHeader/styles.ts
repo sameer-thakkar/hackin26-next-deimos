@@ -29,11 +29,11 @@ export const collectionHeaderDesktopRecipe = sva({
 		},
 		header: {
 			display: 'block',
-			textStyle: 'Semantics/Display/Medium',
+			textStyle: 'display.medium',
 			color: 'semantic.text.grey.1',
 		},
 		subtext: {
-			textStyle: 'Semantics/Para/Medium',
+			textStyle: 'para.medium',
 			color: 'semantic.text.grey.3',
 			marginTop: 'space.4',
 		},

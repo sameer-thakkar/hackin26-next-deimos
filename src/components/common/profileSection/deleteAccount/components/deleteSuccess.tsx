@@ -62,12 +62,12 @@ const container = css({
 });
 
 const successfulHeadingText = css({
-	textStyle: 'Semantics/Heading/Medium',
+	textStyle: 'heading.medium',
 	color: 'Color/Semantic/Text/grey-1',
 });
 
 const thankYouText = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	marginTop: '4px',
 	marginBottom: '22px',

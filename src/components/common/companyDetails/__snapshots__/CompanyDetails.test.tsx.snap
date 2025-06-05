@@ -9,7 +9,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
     class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
   >
     <p
-      class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Display/Regular [@media_(max-width:_768px)]:textStyle_Semantics/Display/XS"
+      class="p_0 mx_0 my_0 text-align_initial textStyle_display.regular [@media_(max-width:_768px)]:textStyle_display.xs"
     >
       Company details
     </p>
@@ -17,7 +17,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal information
       </p>
@@ -28,12 +28,12 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Legal entity name
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             Headout Inc.
           </p>
@@ -42,7 +42,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Correspondence address
           </p>
@@ -50,17 +50,17 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
             class=""
           >
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               82 Nassau Street, #60351
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               New York, NY 10038
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               USA
             </p>
@@ -70,12 +70,12 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Authorised representatives
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             Uttam Garodia, Ekank Mehra
           </p>
@@ -84,12 +84,12 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Company registration number
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             5541011
           </p>
@@ -98,12 +98,12 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Tax identification number(TIN)
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             38-3933450
           </p>
@@ -114,7 +114,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal notice
       </p>
@@ -122,7 +122,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
         <p
-          class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Para/Large [@media_(max-width:_768px)]:textStyle_Semantics/Para/Medium"
+          class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
         >
           All legal correspondence must be directed to our Legal Department via email or post:
         </p>
@@ -130,7 +130,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Email address
           </p>
@@ -145,7 +145,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
               class="d_flex items_flex-start justify_center gap_space.4"
             >
               <span
-                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
               >
                 legal@headout.com
               </span>
@@ -156,7 +156,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Postal address
           </p>
@@ -164,27 +164,27 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
             class=""
           >
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               Legal Department
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               Headout Inc.
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               82 Nassau Street, #60351
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               New York, NY 10038
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               USA
             </p>
@@ -196,12 +196,12 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Online Dispute Resolution (ODR)
       </p>
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Para/Large [@media_(max-width:_768px)]:textStyle_Semantics/Para/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
       >
         Headout is neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board. However, in accordance with EU regulations, you may access the European Commission’s Online Dispute Resolution (ODR) platform via the following link:
       </p>
@@ -216,7 +216,7 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
           class="d_flex items_flex-start justify_center gap_space.4"
         >
           <span
-            class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium_(Heavy) underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+            class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.medium.heavy underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
           >
             https://ec.europa.eu/consumers/odr
           </span>
@@ -236,7 +236,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
     class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
   >
     <p
-      class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Display/Regular [@media_(max-width:_768px)]:textStyle_Semantics/Display/XS"
+      class="p_0 mx_0 my_0 text-align_initial textStyle_display.regular [@media_(max-width:_768px)]:textStyle_display.xs"
     >
       Company details
     </p>
@@ -244,7 +244,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal information
       </p>
@@ -255,12 +255,12 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Legal entity name
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             Headout Inc.
           </p>
@@ -269,7 +269,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Correspondence address
           </p>
@@ -277,17 +277,17 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
             class=""
           >
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               82 Nassau Street, #60351
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               New York, NY 10038
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               USA
             </p>
@@ -297,12 +297,12 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Authorised representatives
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             Uttam Garodia, Ekank Mehra
           </p>
@@ -311,12 +311,12 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Company registration number
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             5541011
           </p>
@@ -325,12 +325,12 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Tax identification number(TIN)
           </p>
           <p
-            class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             38-3933450
           </p>
@@ -341,7 +341,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal notice
       </p>
@@ -349,7 +349,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
         <p
-          class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Para/Large [@media_(max-width:_768px)]:textStyle_Semantics/Para/Medium"
+          class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
         >
           All legal correspondence must be directed to our Legal Department via email or post:
         </p>
@@ -357,7 +357,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Email address
           </p>
@@ -372,7 +372,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
               class="d_flex items_flex-start justify_center gap_space.4"
             >
               <span
-                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
               >
                 legal@headout.com
               </span>
@@ -383,7 +383,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
         >
           <p
-            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_Semantics/Subheading/Large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
           >
             Postal address
           </p>
@@ -391,27 +391,27 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
             class=""
           >
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               Legal Department
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               Headout Inc.
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               82 Nassau Street, #60351
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               New York, NY 10038
             </p>
             <p
-              class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/UI_Label/Large"
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               USA
             </p>
@@ -423,12 +423,12 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Heading/Large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_Semantics/Heading/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Online Dispute Resolution (ODR)
       </p>
       <p
-        class="p_0 mx_0 my_0 text-align_initial textStyle_Semantics/Para/Large [@media_(max-width:_768px)]:textStyle_Semantics/Para/Medium"
+        class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
       >
         Headout is neither willing nor obliged to participate in dispute resolution proceedings before a consumer arbitration board. However, in accordance with EU regulations, you may access the European Commission’s Online Dispute Resolution (ODR) platform via the following link:
       </p>
@@ -443,7 +443,7 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
           class="d_flex items_flex-start justify_center gap_space.4"
         >
           <span
-            class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_Semantics/UI_Label/Medium_(Heavy) underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+            class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.medium.heavy underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
           >
             https://ec.europa.eu/consumers/odr
           </span>

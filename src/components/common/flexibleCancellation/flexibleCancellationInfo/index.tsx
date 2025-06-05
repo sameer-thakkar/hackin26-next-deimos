@@ -31,7 +31,7 @@ export const FlexibleCancellationInfo = ({
 				height={65.55}
 			/>
 
-			<Text textStyle={'Semantics/Heading/Medium'}>
+			<Text textStyle={'heading.medium'}>
 				{strings.FLEXIBLE_CANCELLATION.TITLE}
 			</Text>
 
@@ -39,7 +39,7 @@ export const FlexibleCancellationInfo = ({
 				<span>
 					<SparkGreenSVG />
 					<Text
-						textStyle={'Semantics/Subheading/Small'}
+						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
 						{strings.FLEXIBLE_CANCELLATION.FULL_REFUND}
@@ -49,7 +49,7 @@ export const FlexibleCancellationInfo = ({
 				<span>
 					<SupplySVG />
 					<Text
-						textStyle={'Semantics/Subheading/Small'}
+						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
 						{strings.FLEXIBLE_CANCELLATION.INSTANT}
@@ -59,7 +59,7 @@ export const FlexibleCancellationInfo = ({
 				<span>
 					<ZeroQuestionsSVG />
 					<Text
-						textStyle={'Semantics/Subheading/Small'}
+						textStyle={'subheading.small'}
 						color={'semantic.surface.dark.success.2'}
 					>
 						{strings.FLEXIBLE_CANCELLATION.NO_QUESTIONS}
@@ -68,11 +68,7 @@ export const FlexibleCancellationInfo = ({
 			</div>
 
 			<Text
-				textStyle={
-					isMobile
-						? 'Semantics/Heading/Small'
-						: 'Semantics/UI Label/Large (Heavy)'
-				}
+				textStyle={isMobile ? 'heading.small' : 'ui.label.large.heavy'}
 				color={
 					isMobile ? 'semantic.text.grey.1' : 'semantic.text.grey.2'
 				}

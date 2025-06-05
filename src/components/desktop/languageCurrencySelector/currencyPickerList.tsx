@@ -96,7 +96,7 @@ const currencyHeadingStyles = css({
 	paddingRight: 'space.8',
 	backgroundColor: 'core.primary.white',
 	color: 'core.grey.800',
-	textStyle: 'Semantics/UI Label/Large (Heavy)',
+	textStyle: 'ui.label.large.heavy',
 });
 
 const CurrencyPickerList = (props: any) => {

@@ -69,7 +69,7 @@ export const TotalPayable = () => {
 
 	return (
 		<div className={layout}>
-			<Text textStyle='Semantics/Heading/Regular' color='#545454'>
+			<Text textStyle='heading.regular' color='#545454'>
 				{`${strings.CP_TOTAL_PAYABLE}: ${priceAsString}`}
 			</Text>
 

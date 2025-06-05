@@ -104,7 +104,7 @@ export const OnlyPriceSummary = ({
 					as='p'
 					className={`block ${css({
 						color: 'semantic.text.grey.3',
-						textStyle: 'Semantics/UI Label/Strike/Medium',
+						textStyle: 'ui.label.strike.medium',
 					})}`}
 				>
 					<Price
@@ -120,7 +120,7 @@ export const OnlyPriceSummary = ({
 					display: 'flex',
 					alignItems: 'center',
 					'& p.discount-text': {
-						textStyle: 'Semantics/UI Label/Small !important',
+						textStyle: 'ui.label.small !important',
 						fontWeight: 'font.weight.500 !important',
 						transform: 'translateY(-0.8px) !important',
 					},
@@ -129,7 +129,7 @@ export const OnlyPriceSummary = ({
 				<Box
 					as='p'
 					className={`block ${css({
-						textStyle: 'Semantics/Heading/Large',
+						textStyle: 'heading.large',
 						color: 'semantic.text.grey.2',
 					})}`}
 				>
@@ -155,8 +155,7 @@ export const OnlyPriceSummary = ({
 								alignItems: 'center',
 								height: '20px',
 								backgroundColor: '#088943 !important',
-								textStyle:
-									'Semantics/UI Label/Small (Heavy) !important',
+								textStyle: 'ui.label.small.heavy !important',
 							},
 						})}
 					>

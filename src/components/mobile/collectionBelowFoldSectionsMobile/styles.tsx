@@ -37,7 +37,7 @@ export const collectionBelowFoldSectionsMobileStylesRecipe = cva({
 				marginBlockEnd: 'space.16',
 
 				'& .feed-section-header-title': {
-					textStyle: 'Semantics/Heading/Medium !important',
+					textStyle: 'heading.medium !important',
 				},
 			},
 			whyVisit: {
@@ -107,7 +107,7 @@ export const collectionBelowFoldSectionsMobileStylesRecipe = cva({
 				margin: '0',
 
 				'& .feed-section-header-title': {
-					textStyle: 'Semantics/Heading/Regular !important',
+					textStyle: 'heading.regular !important',
 				},
 			},
 		},
@@ -140,7 +140,7 @@ export const feedSectionContainerStylesRecipe = cva({
 		position: 'relative',
 
 		'& .feed-section-header-title': {
-			textStyle: 'Semantics/Heading/Regular !important',
+			textStyle: 'heading.regular !important',
 			maxWidth: 'calc(100dvw - 130px)',
 		},
 

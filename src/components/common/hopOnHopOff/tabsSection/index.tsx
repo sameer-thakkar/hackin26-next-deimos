@@ -251,7 +251,7 @@ const headingWrapper = css({
 	gap: 'space.4',
 
 	'& .heading': {
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 		overflow: 'hidden',
 		textOverflow: 'ellipsis',
 		whiteSpace: 'nowrap',
@@ -309,13 +309,13 @@ const tabListWrapper = css({
 const tabItem = css({
 	padding: 'space.10',
 	color: 'core.grey.700',
-	textStyle: 'Semantics/UI Label/Regular (Heavy)',
+	textStyle: 'ui.label.regular.heavy',
 	whiteSpace: 'nowrap',
 	cursor: 'pointer',
 	transition: 'color 0.2s ease-in-out',
 
 	'@media (min-width: 768px)': {
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 		paddingTop: 'space.16',
 		paddingBottom: 'space.16',
 	},

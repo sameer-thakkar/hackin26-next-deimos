@@ -25,7 +25,7 @@ const CollectionDescriptionSwipesheet = ({
 				<div className={styles.header}>
 					<Text
 						as='h2'
-						textStyle='Semantics/Heading/Small'
+						textStyle='heading.small'
 						color='semantic.text.grey.1'
 					>
 						{label}
@@ -46,7 +46,7 @@ const CollectionDescriptionSwipesheet = ({
 				<div className={styles.content}>
 					<Text
 						as='p'
-						textStyle='Semantics/Para/Medium'
+						textStyle='para.medium'
 						color='semantic.text.grey.2'
 					>
 						{description}

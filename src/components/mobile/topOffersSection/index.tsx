@@ -109,7 +109,7 @@ const TopOffers = ({
 								key={index}
 								as='span'
 								color='semantic.text.white'
-								textStyle={'Semantics/UI Label/Small (Heavy)'}
+								textStyle={'ui.label.small.heavy'}
 								className={styles.marqueeLabel}
 							>
 								{label}

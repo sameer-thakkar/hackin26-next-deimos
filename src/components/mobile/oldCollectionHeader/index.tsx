@@ -37,11 +37,7 @@ const OldCollectionHeader = ({
 				/>
 			)}
 
-			<Text
-				as='h1'
-				color='core.grey.800'
-				textStyle='Semantics/Display/XS'
-			>
+			<Text as='h1' color='core.grey.800' textStyle='display.xs'>
 				{collectionDisplayName}
 			</Text>
 
@@ -50,7 +46,7 @@ const OldCollectionHeader = ({
 					<Text
 						as='h2'
 						color='core.grey.700'
-						textStyle='Semantics/Para/Regular'
+						textStyle='para.regular'
 					>
 						{subtext}
 					</Text>

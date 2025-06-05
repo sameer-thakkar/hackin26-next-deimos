@@ -80,7 +80,7 @@ export const overlayStyles = sva({
 		},
 
 		overlayHeading: {
-			textStyle: 'Semantics/Subheading/Large',
+			textStyle: 'subheading.large',
 			color: 'semantic.text.grey.1',
 			backgroundColor: 'semantic.surface.light.grey.2',
 			padding: 'space.12',
@@ -95,7 +95,7 @@ export const overlayStyles = sva({
 
 		overlayContents: {
 			padding: 'space.12',
-			textStyle: 'Semantics/Para/Medium',
+			textStyle: 'para.medium',
 
 			'@media (max-width: 768px)': {
 				padding: 'space.16',

@@ -106,11 +106,7 @@ const ChildCollectionSection = ({
 			<div className={styles.titleContainer}>
 				<Text
 					as='h3'
-					textStyle={
-						isMobile
-							? 'Semantics/Heading/Regular'
-							: 'Semantics/Display/XS'
-					}
+					textStyle={isMobile ? 'heading.regular' : 'display.xs'}
 					color='semantic.text.grey.2'
 				>
 					{title}

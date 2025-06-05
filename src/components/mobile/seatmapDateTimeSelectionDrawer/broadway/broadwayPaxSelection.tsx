@@ -30,7 +30,7 @@ const paxContainerStyles = css({
 const paxContentWrapperStyles = css({
 	padding: '1rem 1rem 2rem',
 	'& .contentHeading': {
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 		marginBottom: '1rem',
 	},
 });
@@ -46,7 +46,7 @@ const paxSheetHeaderStyles = css({
 		gap: '4px',
 	},
 	'& .heading': {
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 		color: 'semantic.text.grey.2',
 	},
 });
@@ -56,7 +56,7 @@ const subheadingWrapperStyles = css({
 	alignItems: 'center',
 	gap: '6px',
 	'& .subHeading': {
-		textStyle: 'Semantics/UI/Label/Regular',
+		textStyle: 'ui.label.regular',
 		color: 'semantic.text.grey.3',
 	},
 });

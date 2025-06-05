@@ -537,7 +537,7 @@ const RegularCalendar = ({
 						<span>
 							<PromoIcon />
 							<Text
-								textStyle='Semantics/Subheading/Small'
+								textStyle='subheading.small'
 								color='transparent'
 								className={css({
 									background:
@@ -548,7 +548,7 @@ const RegularCalendar = ({
 								london calling
 							</Text>
 							<Text
-								textStyle='Semantics/Subheading/Small'
+								textStyle='subheading.small'
 								color='semantic.text.grey.3'
 								className={css({
 									marginLeft: '3px',
@@ -561,7 +561,7 @@ const RegularCalendar = ({
 					)}
 					<span
 						className={css({
-							textStyle: 'Semantics/Subheading/Small',
+							textStyle: 'subheading.small',
 						})}
 					>
 						<InfoIcon />

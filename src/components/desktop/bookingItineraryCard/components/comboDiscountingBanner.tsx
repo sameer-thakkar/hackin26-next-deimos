@@ -54,7 +54,7 @@ const ContentBlockStyles = css({
 });
 
 const TextMessageStyles = css({
-	textStyle: 'Semantics/UI Label/Regular (Heavy)',
+	textStyle: 'ui.label.regular.heavy',
 	color: 'semantic.text.positive',
 });
 

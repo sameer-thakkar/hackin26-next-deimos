@@ -7,7 +7,7 @@ import { listItemStyles } from './styles';
 const ListItem = ({ text }: { text: string }) => {
 	return (
 		<li className={listItemStyles}>
-			<Text textStyle='Semantics/Para/Small' color='semantic.text.grey.2'>
+			<Text textStyle='para.small' color='semantic.text.grey.2'>
 				{text}
 			</Text>
 		</li>

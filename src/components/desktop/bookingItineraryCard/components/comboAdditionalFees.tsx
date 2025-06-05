@@ -120,7 +120,7 @@ export const ComboAdditionalFees = ({
 				<StyledBox>
 					<Text
 						role='heading'
-						textStyle='Semantics/UI Label/Large (Heavy)'
+						textStyle='ui.label.large.heavy'
 						as='p'
 					>
 						{strings.FEE_TYPES.FEE}

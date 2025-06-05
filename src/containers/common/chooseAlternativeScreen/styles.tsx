@@ -129,11 +129,11 @@ export const buttonStyles = (lang: string) => {
 				},
 			},
 			primaryText: {
-				textStyle: 'Semantics/CTA/Regular',
+				textStyle: 'cta.regular',
 				lineHeight: '1rem',
 
 				'@media (max-width: 768px)': {
-					textStyle: 'Semantics/CTA/Small',
+					textStyle: 'cta.small',
 				},
 			},
 		};
@@ -147,10 +147,10 @@ export const buttonStyles = (lang: string) => {
 			},
 		},
 		primaryText: {
-			textStyle: 'Semantics/CTA/Regular',
+			textStyle: 'cta.regular',
 
 			'@media (max-width: 768px)': {
-				textStyle: 'Semantics/CTA/Small',
+				textStyle: 'cta.small',
 			},
 		},
 	};
@@ -171,10 +171,10 @@ export const styles = {
 		},
 	}),
 	currentBookingText: css({
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/Heading/Small',
+			textStyle: 'heading.small',
 		},
 	}),
 	container: css({
@@ -189,21 +189,21 @@ export const styles = {
 		},
 	}),
 	newBookingtourFullName: css({
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 		lineHeight: 1.4,
 		lineClamp: 1,
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/UI Label/Medium (Heavy)',
+			textStyle: 'ui.label.medium.heavy',
 		},
 	}),
 
 	newBookingDateAndTime: css({
-		textStyle: 'Semantics/UI Label/Medium',
+		textStyle: 'ui.label.medium',
 		color: 'semantic.text.grey.2',
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/UI Label/Regular',
+			textStyle: 'ui.label.regular',
 			color: 'semantic.text.grey.3',
 		},
 	}),
@@ -220,10 +220,10 @@ export const styles = {
 		},
 	}),
 	sectionHeading: css({
-		textStyle: 'Semantics/Heading/Regular',
+		textStyle: 'heading.regular',
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/Heading/Small',
+			textStyle: 'heading.small',
 		},
 	}),
 };

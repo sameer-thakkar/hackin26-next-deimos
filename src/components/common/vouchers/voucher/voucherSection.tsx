@@ -30,7 +30,7 @@ const VoucherSection = ({
 					<div>
 						<NewLH1
 							data-testid={headingTestId}
-							textStyle='Semantics/Heading/Medium'
+							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
 							{title}

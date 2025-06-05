@@ -24,7 +24,7 @@ export const oldCollectionHeaderRecipe = sva({
 		collectionDescription: {
 			margin: '[token(spacing.space.12) token(spacing.space.24) 0 0]',
 			maxWidth: '[510px]',
-			textStyle: 'Semantics/Para/Medium',
+			textStyle: 'para.medium',
 			color: 'core.grey.800',
 		},
 		separator: {

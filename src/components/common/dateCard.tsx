@@ -95,19 +95,16 @@ export const DateCard = ({
 			<div className={placeholder(!isVisible)} />
 			<div className={contentContainer(isVisible)}>
 				<Text
-					textStyle='Semantics/UI Label/Regular (Heavy)'
+					textStyle='ui.label.regular.heavy'
 					color='core.warningred.700'
 				>
 					{month}
 				</Text>
-				<Text
-					textStyle='Semantics/Heading/Medium'
-					color='semantic.text.grey.1'
-				>
+				<Text textStyle='heading.medium' color='semantic.text.grey.1'>
 					{date}
 				</Text>
 				<Text
-					textStyle='Semantics/UI Label/Small'
+					textStyle='ui.label.small'
 					color='semantic.text.grey.3'
 					className={dayClass}
 				>
@@ -121,7 +118,7 @@ export const DateCard = ({
 export const PlaceholderDateCard = () => {
 	return (
 		<div className={placeholderWithContent}>
-			<Text textStyle='Semantics/Heading/Medium' color='core.grey.600'>
+			<Text textStyle='heading.medium' color='core.grey.600'>
 				-
 			</Text>
 		</div>

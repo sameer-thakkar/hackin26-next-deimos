@@ -86,7 +86,7 @@ export const KnowMoreSwipeSheet = ({
 						<div className={headingLayout}>
 							<div
 								className={css({
-									textStyle: 'Semantics/Heading/Regular',
+									textStyle: 'heading.regular',
 									color: 'rgba(0, 68, 82, 1)',
 								})}
 							>
@@ -112,19 +112,17 @@ export const KnowMoreSwipeSheet = ({
 						<div className={noteLayout}>
 							<div
 								className={css({
-									textStyle:
-										'Semantics/UI Label/Regular (Heavy)',
+									textStyle: 'ui.label.regular.heavy',
 									color: 'rgba(0, 0, 0, 1)',
 								})}
 							>{`${strings.RESERVE_NOW_PAY_LATER.NOTE}:`}</div>
 							<div
 								className={css({
-									textStyle: 'Semantics/UI Label/Small',
+									textStyle: 'ui.label.small',
 									color: 'rgba(68, 68, 68, 1)',
 
 									'& strong': {
-										textStyle:
-											'Semantics/UI Label/Small (Heavy)',
+										textStyle: 'ui.label.small.heavy',
 									},
 								})}
 							>

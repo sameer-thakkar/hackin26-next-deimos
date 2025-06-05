@@ -86,14 +86,14 @@ export const Transition = ({
 				<div>
 					<ExclamationMark />
 				</div>
-				<Text textStyle='Semantics/Heading/Small'>
+				<Text textStyle='heading.small'>
 					{strings.RETRY_PAYMENT.PAYMENT_FAILED}
 				</Text>
 			</div>
 			<RenderOneOf positionalConditions={[beginSecondaryTextAnimation]}>
 				<Text
 					key='secondary-text'
-					textStyle='Semantics/Heading/Regular'
+					textStyle='heading.regular'
 					color='semantic.text.grey.2'
 					className={secondaryText}
 				>
@@ -107,7 +107,7 @@ export const Transition = ({
 					key='secondary-text-dummy'
 				>
 					<Text
-						textStyle='Semantics/Heading/Regular'
+						textStyle='heading.regular'
 						color='semantic.text.grey.2'
 					>
 						{strings.RETRY_PAYMENT.SECURED}

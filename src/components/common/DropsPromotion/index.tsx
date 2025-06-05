@@ -37,7 +37,7 @@ export const DropsPromotionPage = () => {
 			<div className={dropsDetailsContainer}>
 				<Text
 					className={headingText}
-					textStyle={'Semantics/UI Label/Large (Heavy)'}
+					textStyle={'ui.label.large.heavy'}
 				>
 					{translations.EPIC_EXPERIENCE}
 				</Text>
@@ -53,7 +53,7 @@ export const DropsPromotionPage = () => {
 						</div>
 						<Text
 							as='span'
-							textStyle={'Semantics/UI Label/Large'}
+							textStyle={'ui.label.large'}
 							color={'core.candy.700'}
 						>
 							{translations.DOWNLOAD_APP}
@@ -70,7 +70,7 @@ export const DropsPromotionPage = () => {
 						</div>
 						<Text
 							as='span'
-							textStyle={'Semantics/UI Label/Large'}
+							textStyle={'ui.label.large'}
 							color={'core.candy.700'}
 						>
 							{translations.JOIN_DAILY_AT}
@@ -97,7 +97,7 @@ export const DropsPromotionPage = () => {
 						</div>
 						<Text
 							as='span'
-							textStyle={'Semantics/UI Label/Large'}
+							textStyle={'ui.label.large'}
 							color={'core.candy.700'}
 						>
 							{translations.BOOK_NOW}
@@ -107,7 +107,7 @@ export const DropsPromotionPage = () => {
 				<div className={downloadContainer}>
 					<div className={downloadTextContainer}>
 						<Text
-							textStyle={'Semantics/UI Label/Large (Heavy)'}
+							textStyle={'ui.label.large.heavy'}
 							className={headingScanText}
 						>
 							{translations.SCAN_TO_DOWNLOAD}

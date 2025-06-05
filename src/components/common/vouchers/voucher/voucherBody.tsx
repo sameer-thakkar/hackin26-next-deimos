@@ -250,7 +250,7 @@ const VoucherBody = ({
 				<div>
 					<NewLH3
 						testId='qaid-disney-booking-id'
-						textStyle={'Semantics/Tags/Hairline-Regular'}
+						textStyle={'tags.hairlineRegular'}
 						className={css({ fontSize: '12px' })}
 					>
 						{isDisneyVoucher
@@ -259,7 +259,7 @@ const VoucherBody = ({
 					</NewLH3>
 					<NewLH2
 						data-testid='qaid-tour-group-heading'
-						textStyle='Semantics/Subheading/Large'
+						textStyle='subheading.large'
 						color='semantic.text.grey.1'
 						className={css({ fontSize: '16px' })}
 					>
@@ -267,7 +267,7 @@ const VoucherBody = ({
 					</NewLH2>
 					<Text
 						mt='space.4'
-						textStyle={'Semantics/Para/Regular'}
+						textStyle={'para.regular'}
 						color='semantic.text.grey.2'
 						data-testid='qaid-tour-name'
 						className={cx('tour-name', css({ fontSize: '14px' }))}
@@ -299,7 +299,7 @@ const VoucherBody = ({
 				</Conditional>
 				<NewLH2
 					testId='qaid-booking-details-heading'
-					textStyle='Semantics/Heading/Medium'
+					textStyle='heading.medium'
 					color='semantic.text.grey.1'
 				>
 					{strings.VOUCHER.BOOKING_DETAILS}
@@ -366,7 +366,7 @@ const VoucherBody = ({
 						<hr />
 						<NewLH2
 							testId='qaid-voucher-ticket-heading'
-							textStyle='Semantics/Heading/Medium'
+							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
 							{getVoucherTicketHeading()}
@@ -566,14 +566,14 @@ const VoucherBody = ({
 			>
 				<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
 					<NewLH3
-						textStyle='Semantics/Heading/Medium'
+						textStyle='heading.medium'
 						color='semantic.text.grey.1'
 					>
 						{strings.VOUCHER.CANCELLATION_POLICY}
 					</NewLH3>
 					<Text
 						className={cx('description', css({ fontSize: '14px' }))}
-						textStyle={'Semantics/Para/Regular'}
+						textStyle={'para.regular'}
 					>
 						{cancellationPolicy}
 					</Text>
@@ -585,7 +585,7 @@ const VoucherBody = ({
 					<hr className='my-24' />
 					<VoucherPartnerDetails data-testid='qaid-voucher-partners-details'>
 						<NewLH3
-							textStyle='Semantics/Heading/Medium'
+							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
 							{strings.MTICKETS.PARTNER_DETAILS}
@@ -601,10 +601,7 @@ const VoucherBody = ({
 
 			<VoucherHelpSection data-testid='qaid-voucher-help-section'>
 				<hr className='my-24' />
-				<NewLH3
-					textStyle='Semantics/Heading/Medium'
-					color='semantic.text.grey.1'
-				>
+				<NewLH3 textStyle='heading.medium' color='semantic.text.grey.1'>
 					{strings.VOUCHER.NEED_HELP}
 				</NewLH3>
 				<NewLP
@@ -612,7 +609,7 @@ const VoucherBody = ({
 						'help-section-paragraph',
 						css({ fontSize: '14px' }),
 					)}
-					textStyle={'Semantics/UI Label/Regular'}
+					textStyle={'ui.label.regular'}
 					color={'semantic.text.grey.3'}
 				>
 					{strings.VOUCHER.VISIT_HELP_PAGE}
@@ -632,7 +629,7 @@ const VoucherBody = ({
 						'help-section-paragraph',
 						css({ fontSize: '14px' }),
 					)}
-					textStyle={'Semantics/UI Label/Regular'}
+					textStyle={'ui.label.regular'}
 					color={'semantic.text.grey.3'}
 				>
 					{strings.VOUCHER.URGENT_CALLS}

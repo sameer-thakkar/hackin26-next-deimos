@@ -37,12 +37,12 @@ const headingTextLayout = css({
 });
 
 const bookingIdTypography = css({
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 	color: '#444444',
 	textAlign: 'center',
 
 	'& strong': {
-		textStyle: 'Semantics/UI Label/Small (Heavy)',
+		textStyle: 'ui.label.small.heavy',
 	},
 });
 
@@ -78,11 +78,11 @@ const Banner = ({
 					<div>
 						<ExclamationMarkSmall />
 					</div>
-					<Text textStyle='Semantics/Heading/Small' color='#9F6B00'>
+					<Text textStyle='heading.small' color='#9F6B00'>
 						{strings.RETRY_PAYMENT.PAYMENT_FAILED}
 					</Text>
 				</div>
-				<Text textStyle='Semantics/Para/Regular' color='#444444'>
+				<Text textStyle='para.regular' color='#444444'>
 					{errorMessage ?? strings.RETRY_PAYMENT.PAYMENT_FAILED_DESC}
 				</Text>
 			</div>
@@ -100,10 +100,7 @@ const Timer = () => {
 	const { minutes, seconds } = useTimer();
 	return (
 		<div className={timerLayout}>
-			<Text
-				textStyle='Semantics/UI Label/Regular (Heavy)'
-				color='#9F6B00'
-			>
+			<Text textStyle='ui.label.regular.heavy' color='#9F6B00'>
 				{strings.RETRY_PAYMENT.SPOT_RESERVED}
 			</Text>
 			<div className={timerClockLayout}>

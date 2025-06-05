@@ -25,13 +25,13 @@ exports[`Desktop > DownloadAppSection matches snapshot after background is loade
         class="d_flex flex_column gap_space.5"
       >
         <h2
-          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_Semantics/Display/Small"
+          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_display.small"
           data-qa-marker="qaid-heading-2"
         >
           Get the Headout app, save up to 80%
         </h2>
         <span
-          class="notranslate cursor_default text_semantic.text.grey.2 textStyle_Semantics/Para/Large"
+          class="notranslate cursor_default text_semantic.text.grey.2 textStyle_para.large"
         >
           Enjoy exclusive deals, offline access to your tickets & live booking updates.
         </span>
@@ -88,13 +88,13 @@ exports[`Mobile > DownloadAppSection matches snapshot after background is loaded
         class="d_flex flex_column"
       >
         <h2
-          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_Semantics/Heading/Regular"
+          class="p_0 mx_0 my_0 text-align_initial notranslate text_semantic.text.grey.1 cursor_default textStyle_heading.regular"
           data-qa-marker="qaid-heading-2"
         >
           Get the Headout app, save up to 80%
         </h2>
         <span
-          class="notranslate cursor_default text_semantic.text.grey.1 textStyle_Semantics/Para/Small"
+          class="notranslate cursor_default text_semantic.text.grey.1 textStyle_para.small"
         >
           Enjoy exclusive deals, offline access to your tickets & live booking updates.
         </span>

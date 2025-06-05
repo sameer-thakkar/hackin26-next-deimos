@@ -25,7 +25,7 @@ const desktopStyles = {
 		gap: 'space.8',
 	}),
 	cvvText: css({
-		textStyle: 'Semantics/UI Label/Large (Heavy)',
+		textStyle: 'ui.label.large.heavy',
 	}),
 	cvvIcon: css({
 		color: 'semantic.text.grey.2',

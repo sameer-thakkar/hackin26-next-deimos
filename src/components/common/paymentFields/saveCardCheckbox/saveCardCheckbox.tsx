@@ -30,7 +30,7 @@ interface SaveCardCheckboxProps {
 }
 
 const labelTextStyles = css({
-	textStyle: 'Semantics/UI Label/Regular (Heavy)',
+	textStyle: 'ui.label.regular.heavy',
 	userSelect: 'none',
 
 	'@media (max-width: 768px)': {
@@ -41,7 +41,7 @@ const labelTextStyles = css({
 });
 
 const linkStyles = css({
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	display: 'inline',
 });
 

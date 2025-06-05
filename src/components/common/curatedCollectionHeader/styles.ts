@@ -46,11 +46,11 @@ export const curatedCollectionHeaderRecipe = sva({
 			gap: 'space.16',
 		},
 		header: {
-			textStyle: 'Semantics/Display/Medium',
+			textStyle: 'display.medium',
 			color: 'semantic.text.grey.1',
 		},
 		subtext: {
-			textStyle: 'Semantics/Para/Medium',
+			textStyle: 'para.medium',
 			color: 'semantic.text.grey.3',
 
 			'@media (min-width: 768px)': {
@@ -73,7 +73,7 @@ export const curatedCollectionHeaderRecipe = sva({
 			width: 'max-content',
 		},
 		rankingText: {
-			textStyle: 'Semantics/Subheading/Regular',
+			textStyle: 'subheading.regular',
 			color: 'semantic.text.grey.2',
 			borderBottom:
 				'[1px dashed token(colors.semantic.surface.dark.primary.2)]',
@@ -90,7 +90,7 @@ export const curatedCollectionHeaderRecipe = sva({
 			gap: 'space.4',
 		},
 		starRatingText: {
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 			color: 'semantic.surface.dark.candy',
 		},
 		readMore: {
@@ -103,7 +103,7 @@ export const curatedCollectionHeaderRecipe = sva({
 		isRegularHeader: {
 			true: {
 				header: {
-					textStyle: 'Semantics/Display/Regular',
+					textStyle: 'display.regular',
 				},
 			},
 		},
@@ -127,16 +127,16 @@ export const curatedCollectionHeaderRecipe = sva({
 					padding: '[0 token(spacing.space.16)]',
 				},
 				header: {
-					textStyle: 'Semantics/Display/Small',
+					textStyle: 'display.small',
 				},
 				subtext: {
-					textStyle: 'Semantics/Para/Small',
+					textStyle: 'para.small',
 				},
 				ranking: {
 					gap: 'space.2',
 				},
 				rankingText: {
-					textStyle: 'Semantics/Subheading/Small',
+					textStyle: 'subheading.small',
 				},
 				buttonCards: {
 					overflowX: 'scroll',
@@ -168,7 +168,7 @@ export const curatedCollectionHeaderRecipe = sva({
 			isMobile: true,
 			css: {
 				header: {
-					textStyle: 'Semantics/Display/XS',
+					textStyle: 'display.xs',
 				},
 			},
 		},

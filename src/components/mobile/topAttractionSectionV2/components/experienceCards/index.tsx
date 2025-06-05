@@ -118,10 +118,7 @@ const ExperienceCards = ({
 								onClick={handleSeeAllCtaClick}
 								data-qa-marker='qaid-experience-cards-see-all-cta'
 							>
-								<Text
-									as='span'
-									textStyle='Semantics/CTA/Regular'
-								>
+								<Text as='span' textStyle='cta.regular'>
 									{strings.CMN_SEE_ALL}
 								</Text>
 								<RightArrowSvg />

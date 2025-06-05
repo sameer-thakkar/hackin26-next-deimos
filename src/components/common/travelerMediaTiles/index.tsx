@@ -320,8 +320,8 @@ const TravelerMedia = ({
 					<Text
 						textStyle={
 							isDesktop && isOnSelectPage
-								? 'Semantics/Subheading/Large'
-								: 'Semantics/Heading/Regular'
+								? 'subheading.large'
+								: 'heading.regular'
 						}
 						className={cx(
 							heading,

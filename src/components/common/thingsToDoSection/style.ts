@@ -51,11 +51,11 @@ export const thingsToDoSectionStylesRecipe = sva({
 			},
 		},
 		heading: {
-			textStyle: 'Semantics/Heading/Large',
+			textStyle: 'heading.large',
 			color: 'core.grey.800',
 
 			'@media (max-width: 768px)': {
-				textStyle: 'Semantics/Heading/Regular',
+				textStyle: 'heading.regular',
 				margin: 0,
 			},
 		},

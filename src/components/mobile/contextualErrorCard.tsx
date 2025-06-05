@@ -16,11 +16,11 @@ type Props = {
 };
 
 const descriptionWrapper = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 });
 
 const titleWrapper = css({
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 	marginBottom: 'space.6',
 });
 

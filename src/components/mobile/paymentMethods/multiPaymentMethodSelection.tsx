@@ -55,7 +55,7 @@ const otherPaymentMethodStyles = {
 		gap: 'space.12',
 	}),
 	titleText: css({
-		textStyle: 'Semantics/UI Label/Regular',
+		textStyle: 'ui.label.regular',
 	}),
 	paymentMethodsContainer: {
 		base: css({

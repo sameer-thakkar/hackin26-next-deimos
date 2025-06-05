@@ -69,7 +69,7 @@ const heading = css({
 	padding: '0 0 6px 8px',
 	width: '100%',
 	backgroundColor: 'semantic.surface.light.white',
-	textStyle: 'Semantics/UI Label/Large (Heavy)',
+	textStyle: 'ui.label.large.heavy',
 });
 
 const LanguageCurrencyPicker = ({

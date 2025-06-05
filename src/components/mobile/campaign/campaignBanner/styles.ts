@@ -37,7 +37,7 @@ export const campaignBannerStyles = sva({
 			gap: 'space.4',
 		},
 		countdownLabel: {
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 			color: 'semantic.text.white',
 		},
 		detailsContainer: {
@@ -57,16 +57,16 @@ export const campaignBannerStyles = sva({
 			start: 'space.16',
 		},
 		discountDetailsText: {
-			textStyle: 'Semantics/Heading/Regular',
+			textStyle: 'heading.regular',
 			color: 'semantic.text.grey.1',
 		},
 		discountSubText: {
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'semantic.text.grey.2',
 		},
 		discountHighlightText: {
 			color: 'semantic.text.positive',
-			textStyle: 'Semantics/Heading/Regular',
+			textStyle: 'heading.regular',
 		},
 		signInToClaimButton: {
 			position: 'absolute',

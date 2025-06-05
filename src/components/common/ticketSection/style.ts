@@ -220,7 +220,7 @@ export const protectedTicketTextOverlayStyle = css({
 	backgroundColor: 'semantic.surface.dark.black',
 	paddingY: 'space.12',
 	paddingX: 'space.24',
-	textStyle: 'Semantics/Subheading/Small',
+	textStyle: 'subheading.small',
 	borderRadius: 'radius.8',
 	color: 'white',
 	width: 'max-content',

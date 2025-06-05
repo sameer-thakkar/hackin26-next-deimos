@@ -55,7 +55,7 @@ export const experienceCardStyles = sva({
 		title: {
 			padding: '[0]',
 			paddingLeft: 'space.16',
-			textStyle: 'Semantics/Subheading/Large !important',
+			textStyle: 'subheading.large !important',
 			color: 'semantic.text.grey.2',
 		},
 		experienceCardsWrapper: {

@@ -48,22 +48,22 @@ export const styles = {
 		gap: '4px',
 		color: 'semantic.text.candy',
 		'& .heading': {
-			textStyle: 'Semantics/Heading/Large',
+			textStyle: 'heading.large',
 		},
 	}),
 
 	subtext: css({
-		textStyle: 'Semantics/UI Label/Medium',
+		textStyle: 'ui.label.medium',
 		marginTop: '4px',
 		marginBottom: '16px',
 
 		'& span': {
-			textStyle: 'Semantics/UI Label/Medium (Heavy)',
+			textStyle: 'ui.label.medium.heavy',
 		},
 	}),
 
 	subheading: css({
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 		fontSize: '16px !important',
 	}),
 

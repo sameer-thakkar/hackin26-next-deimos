@@ -286,7 +286,7 @@ const SectionNavigator = ({
 											<div className='new-tag'>
 												<Text
 													className='new-tag-text'
-													textStyle='Semantics/UI Label/Extra Small'
+													textStyle='ui.label.extraSmall'
 													color='core.primary.white'
 												>
 													{strings.CMN_NEW}

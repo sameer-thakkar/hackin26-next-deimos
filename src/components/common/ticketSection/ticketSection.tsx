@@ -59,7 +59,7 @@ export default function TicketSection({
 				>
 					<Text
 						className={css({
-							textStyle: 'Semantics/Para/Regular',
+							textStyle: 'para.regular',
 							marginBottom: 'space.16',
 
 							'@media (min-width: 768px)': {

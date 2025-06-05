@@ -18,14 +18,14 @@ export const CvvTooltip = () => {
 };
 
 const cvvLabelStyles = css({
-	textStyle: 'Semantics/UI Label/Large (Heavy)',
+	textStyle: 'ui.label.large.heavy',
 });
 const CvvLabel = () => (
 	<Text className={cvvLabelStyles}>{strings.PMP_CARD_CVV.title}</Text>
 );
 
 const tooltipHeadingStyles = css({
-	textStyle: 'Semantics/Subheading/Regular',
+	textStyle: 'subheading.regular',
 });
 const TooltipHeading = () => (
 	<Text className={tooltipHeadingStyles}>
@@ -49,7 +49,7 @@ const styles = {
 	}),
 
 	cardInfoText: css({
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 	}),
 };
 

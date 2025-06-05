@@ -11,7 +11,7 @@ import { strings } from 'Constants/strings';
 
 const layoutStyle = css({
 	color: 'semantic.text.grey.2',
-	textStyle: 'Semantics/UI Label/Small',
+	textStyle: 'ui.label.small',
 	textAlign: 'left',
 
 	'& div:hover': {

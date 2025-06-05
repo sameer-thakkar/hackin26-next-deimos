@@ -54,7 +54,7 @@ const corePopupSlide = cva({
 					borderColor: 'semantic.dividers.dark',
 
 					'& span': {
-						textStyle: 'Semantics/UI Label/Medium',
+						textStyle: 'ui.label.medium',
 					},
 
 					'& .selected-check': {
@@ -93,7 +93,7 @@ const corePopupSlide = cva({
 				'& input': {
 					background: 'semantic.surface.light.white',
 					color: 'semantic.text.grey.2',
-					textStyle: 'Semantics/UI Label/Medium',
+					textStyle: 'ui.label.medium',
 				},
 			},
 

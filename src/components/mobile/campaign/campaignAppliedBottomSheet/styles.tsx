@@ -25,7 +25,7 @@ export const campaignBottomSheetStyles = sva({
 			alignItems: 'start',
 		},
 		title: {
-			textStyle: 'Semantics/Heading/Medium',
+			textStyle: 'heading.medium',
 		},
 		closeButton: {
 			position: 'absolute',
@@ -43,7 +43,7 @@ export const campaignBottomSheetStyles = sva({
 		},
 		discountHighlightText: {
 			color: 'semantic.text.positive',
-			textStyle: 'Semantics/Heading/Medium',
+			textStyle: 'heading.medium',
 		},
 	},
 });

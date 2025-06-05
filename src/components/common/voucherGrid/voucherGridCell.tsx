@@ -14,7 +14,7 @@ export const VoucherGridCellLabel = ({
 }) => (
 	<NewLH4
 		color='semantics.text.grey.3'
-		textStyle={'Semantics/UI Label/Small'}
+		textStyle={'ui.label.small'}
 		className={css({ fontSize: '12px' })}
 		testId={testId}
 	>
@@ -30,7 +30,7 @@ export const VoucherGridCellValue = ({
 	'data-testid': string;
 }) => (
 	<Text
-		textStyle={'Semantics/Para/Regular'}
+		textStyle={'para.regular'}
 		color={'semantics.text.grey.2'}
 		className={css({ fontSize: '14px' })}
 		data-testid={dataTestId}

@@ -101,7 +101,7 @@ export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 
 const HelpNumbersParagraph = ({ children }: { children: React.ReactNode }) => (
 	<Text
-		textStyle={'Semantics/Para/Regular'}
+		textStyle={'para.regular'}
 		color={'semantic.text.grey.2'}
 		css={{
 			fontSize: '14px',

@@ -34,15 +34,11 @@ export const CurrentBookingStrip = memo(
 				<Box display='flex' flexDirection='column' gap={8}>
 					<Box display='flex' gap={6}>
 						<Icon svg={Calendar} width={16} />
-						<Text textStyle={'Semantics/UI Label/Regular'}>
-							{date}
-						</Text>
+						<Text textStyle={'ui.label.regular'}>{date}</Text>
 					</Box>
 					<Box display='flex' gap={6}>
 						<Icon svg={Clock} width={16} />
-						<Text textStyle={'Semantics/UI Label/Regular'}>
-							{time}
-						</Text>
+						<Text textStyle={'ui.label.regular'}>{time}</Text>
 					</Box>
 				</Box>
 			</Box>

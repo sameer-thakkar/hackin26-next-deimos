@@ -41,14 +41,14 @@ export const itinerariesBlogCardStyles = sva({
 			zIndex: '0',
 		},
 		cardTitle: {
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 			zIndex: '10',
 			paddingBlock: 'space.8',
 			paddingInline: 'space.12',
 			whiteSpace: 'nowrap',
 		},
 		cardTitleDaysCount: {
-			textStyle: 'Semantics/Display/Regular',
+			textStyle: 'display.regular',
 		},
 		cardPageCorner: {
 			width: '36px',

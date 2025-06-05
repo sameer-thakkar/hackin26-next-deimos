@@ -350,7 +350,7 @@ export const FlexibleCancellationToggle = ({
 					flex: 1,
 				})}
 			>
-				<Text textStyle={'Semantics/Subheading/Large'}>
+				<Text textStyle={'subheading.large'}>
 					{canAvailFlexibleCancellation
 						? strings.formatString(
 								strings.FLEXIBLE_CANCELLATION.FLEXI_CANCEL_AT,
@@ -360,10 +360,7 @@ export const FlexibleCancellationToggle = ({
 								.FLEXI_CANCEL_AT_DISABLED}
 				</Text>
 
-				<Text
-					textStyle={'Semantics/Para/Regular'}
-					className='description'
-				>
+				<Text textStyle={'para.regular'} className='description'>
 					{canAvailFlexibleCancellation
 						? strings.formatString(
 								strings.FLEXIBLE_CANCELLATION.INSTANT_REFUND,

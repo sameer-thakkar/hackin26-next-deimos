@@ -19,7 +19,7 @@ const timerContainer = (isDesktop: boolean) =>
 
 const timerText = css({
 	color: 'semantic.cta.white',
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 	position: 'absolute',
 	width: '100%',
 	height: '100%',

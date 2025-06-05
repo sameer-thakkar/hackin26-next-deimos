@@ -11,7 +11,7 @@ const wrapperStyles = css({
 	justifyContent: 'center',
 	width: 'max-content',
 	gap: 'space.6',
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	color: 'core.candy.800',
 	'& svg': {
 		marginTop: '1px',
@@ -25,10 +25,10 @@ const wrapperStyles = css({
 });
 
 const individualInventoryStyles = css({
-	textStyle: 'Semantics/UI Label/Small (Heavy)',
+	textStyle: 'ui.label.small.heavy',
 	fontWeight: 'font.weight.400',
 	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/UI Label/Small',
+		textStyle: 'ui.label.small',
 		marginTop: 'space.4',
 	},
 });

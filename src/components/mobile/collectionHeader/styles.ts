@@ -31,11 +31,11 @@ export const collectionHeaderMobileRecipe = sva({
 			transform: 'translate(-50%, -50%)',
 		},
 		header: {
-			textStyle: 'Semantics/Display/XS',
+			textStyle: 'display.xs',
 			color: 'semantic.text.grey.1',
 		},
 		subtext: {
-			textStyle: 'Semantics/Para/Small',
+			textStyle: 'para.small',
 			color: 'semantic.text.grey.3',
 			marginTop: 'space.4',
 		},

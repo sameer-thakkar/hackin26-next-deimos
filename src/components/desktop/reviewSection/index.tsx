@@ -146,7 +146,7 @@ const ReviewSection = ({
 					showCloseIcon
 					onClose={handleModalClose}
 					header={
-						<Text textStyle={'Semantics/Heading/Medium'}>
+						<Text textStyle={'heading.medium'}>
 							{strings.REVIEWS.plural}
 						</Text>
 					}

@@ -39,7 +39,7 @@ const OverviewHighlights = ({ label, highlights }: TOverviewHighlights) => {
 			>
 				<Text
 					as='h2'
-					textStyle='Semantics/Heading/Regular'
+					textStyle='heading.regular'
 					color='semantic.text.grey.2'
 				>
 					{label}

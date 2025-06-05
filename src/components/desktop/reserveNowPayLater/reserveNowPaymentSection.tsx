@@ -87,13 +87,13 @@ const descriptionContainer = css({
 });
 
 const descriptionStyle = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'rgba(68, 68, 68, 1)',
 	textAlign: 'left',
 });
 
 const descriptionStyleMobile = css({
-	textStyle: 'Semantics/Para/Small',
+	textStyle: 'para.small',
 	color: 'rgba(68, 68, 68, 1)',
 	textAlign: 'left',
 });

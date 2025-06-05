@@ -247,7 +247,7 @@ export default function ReviewElement({
 							</LP>
 
 							<ReviewDateTime>
-								<Text textStyle={'Semantics/UI Label/Regular'}>
+								<Text textStyle={'ui.label.regular'}>
 									{getReviewTime}
 									<span className={verifiedReviewContainer}>
 										{isPartner
@@ -308,9 +308,7 @@ export default function ReviewElement({
 						</ReviewerImage>
 
 						<LP className='reviewer-name block'>
-							<Text
-								textStyle={'Semantics/UI Label/Medium (Heavy)'}
-							>
+							<Text textStyle={'ui.label.medium.heavy'}>
 								{getCapitalizedFirstName()}
 							</Text>
 						</LP>
@@ -332,9 +330,7 @@ export default function ReviewElement({
 							</Conditional>
 							<Conditional if={!isExpanded}>
 								<LSpan className='review-time'>
-									<Text
-										textStyle={'Semantics/UI Label/Small'}
-									>
+									<Text textStyle={'ui.label.small'}>
 										{getReviewTime}
 										<span
 											className={verifiedReviewContainer}

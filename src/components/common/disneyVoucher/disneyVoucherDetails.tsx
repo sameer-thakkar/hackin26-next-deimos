@@ -17,7 +17,7 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 	<StyleWrapper>
 		<NewLH2
 			testId='qaid-disclaimer-heading'
-			textStyle='Semantics/Heading/Medium'
+			textStyle='heading.medium'
 			color='semantic.text.grey.1'
 		>
 			{strings.VOUCHER.DISCLAIMER_HEADING}
@@ -32,7 +32,7 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 		<Conditional if={bookingPurchaseDate}>
 			<NewLH4
 				color='semantics.text.grey.3'
-				textStyle={'Semantics/UI Label/Small'}
+				textStyle={'ui.label.small'}
 				className={css({ fontSize: '12px' })}
 				testId='qaid-purchase-date-heading'
 			>

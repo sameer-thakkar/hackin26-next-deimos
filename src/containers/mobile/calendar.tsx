@@ -372,7 +372,7 @@ const Calendar = ({
 						<span className='promo-legend'>
 							<PromoIcon />
 							<Text
-								textStyle='Semantics/UI Label/Small (Heavy)'
+								textStyle='ui.label.small.heavy'
 								color='transparent'
 								className={css({
 									background:
@@ -383,7 +383,7 @@ const Calendar = ({
 								london calling
 							</Text>
 							<Text
-								textStyle='Semantics/UI Label/Small'
+								textStyle='ui.label.small'
 								color='semantic.text.grey.3'
 								className={css({
 									marginLeft: '3px',
@@ -396,7 +396,7 @@ const Calendar = ({
 					)}
 
 					<Text
-						textStyle='Semantics/UI Label/Small'
+						textStyle='ui.label.small'
 						color='semantic.text.grey.3'
 					>
 						<InfoIcon />

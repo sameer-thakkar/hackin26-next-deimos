@@ -616,8 +616,8 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 					<Text
 						textStyle={
 							isDesktop || modalView
-								? 'Semantics/Heading/Regular'
-								: 'Semantics/Heading/Small'
+								? 'heading.regular'
+								: 'heading.small'
 						}
 						mb='space.16'
 					>

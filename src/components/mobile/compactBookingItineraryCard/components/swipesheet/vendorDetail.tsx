@@ -23,7 +23,7 @@ const layout = css({
 });
 
 const headingStyle = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: '#444',
 });
 

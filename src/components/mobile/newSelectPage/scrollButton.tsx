@@ -15,7 +15,7 @@ const scrollButtonStyles = css({
 	left: '50%',
 	transform: 'translateX(-50%)',
 	zIndex: 500,
-	textStyle: 'Semantics/CTA/Small',
+	textStyle: 'cta.small',
 	padding: '8px 12px',
 	borderRadius: '8px',
 	backgroundColor: 'core.grey.900',

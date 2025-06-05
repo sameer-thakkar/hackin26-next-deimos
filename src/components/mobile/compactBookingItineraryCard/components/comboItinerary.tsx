@@ -116,8 +116,7 @@ const TourDetails = ({
 				<TourHeadingRow>
 					<Text
 						className={css({
-							textStyle:
-								'Semantics/UI Label/Regular (Heavy) !important',
+							textStyle: 'ui.label.regular.heavy !important',
 						})}
 					>
 						{tourName}
@@ -127,7 +126,7 @@ const TourDetails = ({
 					<RowLayout>
 						<Icon svg={Clock} width={16} className={iconClass} />
 						<EeveeText
-							textStyle='Semantics/UI Label/Regular'
+							textStyle='ui.label.regular'
 							color='core.grey.800'
 						>
 							{time}
@@ -142,7 +141,7 @@ const TourDetails = ({
 						className={iconClass}
 					/>
 					<EeveeText
-						textStyle='Semantics/UI Label/Regular'
+						textStyle='ui.label.regular'
 						color='core.grey.800'
 					>
 						<RenderOneOf

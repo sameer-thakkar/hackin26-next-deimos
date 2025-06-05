@@ -37,11 +37,11 @@ export const verticalCardStyles = sva({
 		},
 		averageRating: {
 			color: 'semantic.text.candy',
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 		},
 		ratingsCount: {
 			color: 'semantic.text.candy',
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 		},
 		rankContainer: {
 			position: 'absolute',
@@ -88,14 +88,14 @@ export const verticalCardStyles = sva({
 		},
 		collectionName: {
 			lineClamp: '[2]',
-			textStyle: 'Semantics/Heading/Regular',
+			textStyle: 'heading.regular',
 			color: 'semantic.text.grey.2',
 		},
 		collectionSubtext: {
 			display: 'flex',
 			lineClamp: '[3]',
 			overflow: 'hidden',
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'semantic.text.grey.3',
 		},
 		detailsTop: {
@@ -133,7 +133,7 @@ export const verticalCardStyles = sva({
 			lineClamp: '[2]',
 			overflow: 'hidden',
 			textOverflow: 'ellipsis',
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 			color: 'semantic.text.grey.2',
 		},
 		bookingsProfileImg: {
@@ -149,7 +149,7 @@ export const verticalCardStyles = sva({
 			alignItems: 'center',
 			gap: 'space.4',
 			color: 'semantic.text.grey.2',
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 		},
 		upArrow: {
 			transform: 'rotate(180deg)',

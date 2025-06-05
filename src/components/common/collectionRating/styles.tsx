@@ -31,19 +31,19 @@ export const ratingsOhStylesRecipe = sva({
 
 		averageRating: {
 			color: 'core.candy.600',
-			textStyle: 'Semantics/UI Label/Medium (Heavy)',
+			textStyle: 'ui.label.medium.heavy',
 
 			'@media only screen and (min-width: 768px)': {
-				textStyle: 'Semantics/UI Label/Large (Heavy)',
+				textStyle: 'ui.label.large.heavy',
 			},
 		},
 
 		ratingsCount: {
 			color: 'core.grey.700',
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 
 			'@media only screen and (min-width: 768px)': {
-				textStyle: 'Semantics/UI Label/Large',
+				textStyle: 'ui.label.large',
 			},
 		},
 		ohTag: {

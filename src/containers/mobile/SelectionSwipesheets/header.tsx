@@ -30,7 +30,7 @@ const swipesheetHeaderWrapperStyles = css({
 	background: 'semantic.surface.light.white',
 	borderTopLeftRadius: '1.25rem',
 	borderTopRightRadius: '1.25rem',
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 	borderBottom: `1px solid`,
 	borderColor: 'core.grey.300',
 	willChange: 'transform',

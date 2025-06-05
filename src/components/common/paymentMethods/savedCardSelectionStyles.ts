@@ -16,9 +16,9 @@ export const savedCardStyles = {
 	}),
 
 	titleText: css({
-		textStyle: 'Semantics/UI Label/Medium',
+		textStyle: 'ui.label.medium',
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/UI Label/Regular',
+			textStyle: 'ui.label.regular',
 		},
 	}),
 
@@ -67,18 +67,18 @@ export const savedCardStyles = {
 
 export const cardTextStyles = {
 	cardNameSmall: css({
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 	}),
 
 	cardNameRegular: css({
-		textStyle: 'Semantics/Heading/Regular',
+		textStyle: 'heading.regular',
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/Heading/Small',
+			textStyle: 'heading.small',
 		},
 	}),
 
 	cardDetails: css({
-		textStyle: 'Semantics/UI Label/Small',
+		textStyle: 'ui.label.small',
 	}),
 
 	iconContainer: css({

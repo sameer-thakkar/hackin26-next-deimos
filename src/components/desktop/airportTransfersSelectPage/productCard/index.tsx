@@ -54,9 +54,7 @@ export const SelectPageProductCard = ({
 	const descriptorTextStyles = css({
 		marginLeft: 'space.2',
 		color: 'semantic.text.grey.2',
-		textStyle: isMobile
-			? 'Semantics/UI Label/Regular'
-			: 'Semantics/UI Label/Medium',
+		textStyle: isMobile ? 'ui.label.regular' : 'ui.label.medium',
 	});
 
 	return (
@@ -84,7 +82,7 @@ export const SelectPageProductCard = ({
 
 			<h2
 				className={css({
-					textStyle: 'Semantics/Heading/Regular',
+					textStyle: 'heading.regular',
 					marginBottom: 'space.4',
 					color: 'semantic.text.grey.1',
 				})}
@@ -105,8 +103,8 @@ export const SelectPageProductCard = ({
 							<span
 								className={css({
 									textStyle: isMobile
-										? 'Semantics/UI Label/Small'
-										: 'Semantics/UI Label/Regular',
+										? 'ui.label.small'
+										: 'ui.label.regular',
 									color: 'semantic.text.grey.3',
 									marginRight: 'space.6',
 								})}
@@ -122,8 +120,8 @@ export const SelectPageProductCard = ({
 										backgroundColor:
 											'semantic.icon.grey.disabled.2',
 										textStyle: isMobile
-											? 'Semantics/UI Label/Small'
-											: 'Semantics/UI Label/Regular',
+											? 'ui.label.small'
+											: 'ui.label.regular',
 										content: '""',
 										height: '4px',
 										width: '4px',
@@ -182,7 +180,7 @@ export const SelectPageProductCard = ({
 							display: 'flex',
 							flexDirection: 'row',
 							alignItems: 'center',
-							textStyle: 'Semantics/UI Label/Small',
+							textStyle: 'ui.label.small',
 							color: 'semantic.text.grey.3',
 							gap: 'space.4',
 						})}
@@ -191,8 +189,7 @@ export const SelectPageProductCard = ({
 							for{' '}
 							<Price
 								className={css({
-									textStyle:
-										'Semantics/UI Label/Strike/Small',
+									textStyle: 'ui.label.strike.small',
 									color: 'semantic.text.grey.3',
 								})}
 								currencyCode={priceCurrency}
@@ -210,7 +207,7 @@ export const SelectPageProductCard = ({
 					>
 						<Price
 							className={css({
-								textStyle: 'Semantics/UI Label/Large (Heavy)',
+								textStyle: 'ui.label.large.heavy',
 								color: 'semantic.text.grey.1',
 							})}
 							currencyCode={priceCurrency}
@@ -223,7 +220,7 @@ export const SelectPageProductCard = ({
 					<span
 						className={css({
 							color: 'semantic.text.grey.3',
-							textStyle: 'Semantics/UI Label/Small',
+							textStyle: 'ui.label.small',
 						})}
 					>
 						Final price
@@ -231,7 +228,7 @@ export const SelectPageProductCard = ({
 					<span
 						className={css({
 							color: 'semantic.text.grey.2',
-							textStyle: 'Semantics/Subheading/Regular',
+							textStyle: 'subheading.regular',
 						})}
 					>
 						No extra charges

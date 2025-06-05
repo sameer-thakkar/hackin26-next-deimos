@@ -13,7 +13,7 @@ const wrapperStyles = css({
 	width: '24rem',
 	backgroundColor: '#FFF2F880',
 	borderRadius: 'radius.12',
-	textStyle: 'Semantics/UI Label/Regular',
+	textStyle: 'ui.label.regular',
 	color: 'core.candy.800',
 	overflow: 'hidden',
 	marginTop: 'space.24',
@@ -24,7 +24,7 @@ const wrapperStyles = css({
 		opacity: '1',
 	},
 	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/UI Label/Regular (Heavy)',
+		textStyle: 'ui.label.regular.heavy',
 		borderRadius: 'radius.0',
 		width: '100vw',
 		background:
@@ -45,10 +45,10 @@ const wrapperStyles = css({
 });
 
 const headerStyles = css({
-	textStyle: 'Semantics/UI Label/Large (Heavy)',
+	textStyle: 'ui.label.large.heavy',
 	color: 'core.candy.800',
 	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/UI Label/Medium (Heavy)',
+		textStyle: 'ui.label.medium.heavy',
 	},
 });
 

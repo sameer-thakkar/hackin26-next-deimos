@@ -159,14 +159,12 @@ export const CancelBookingLayer = ({
 						</Conditional>
 					</div>
 					<div className={infoLayout}>
-						<Text textStyle='Semantics/Heading/Medium'>
+						<Text textStyle='heading.medium'>
 							{strings.RETRY_PAYMENT.CANCEL_HEADING}
 						</Text>
 						<Text
 							textStyle={
-								isDesktop
-									? 'Semantics/Para/Medium'
-									: 'Semantics/Para/Regular'
+								isDesktop ? 'para.medium' : 'para.regular'
 							}
 						>
 							{strings.RETRY_PAYMENT.CANCEL_DESC}

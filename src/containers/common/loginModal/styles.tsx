@@ -177,10 +177,10 @@ export const LoginModalWrapper = styled.div`
 
 export const titleStyles = cva({
 	base: {
-		textStyle: 'Semantics/Heading/Medium',
+		textStyle: 'heading.medium',
 		paddingBottom: '0.75rem',
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/Heading/Regular',
+			textStyle: 'heading.regular',
 		},
 	},
 	variants: {
@@ -189,7 +189,7 @@ export const titleStyles = cva({
 				paddingBottom: '0',
 				marginTop: 'space.16',
 				'@media (max-width: 768px)': {
-					textStyle: 'Semantics/Heading/Medium',
+					textStyle: 'heading.medium',
 				},
 			},
 		},
@@ -197,14 +197,14 @@ export const titleStyles = cva({
 });
 
 export const subtitleStyles = css({
-	textStyle: 'Semantics/UI Label/Medium',
+	textStyle: 'ui.label.medium',
 	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/UI Label/Small',
+		textStyle: 'ui.label.small',
 		paddingTop: '0.75rem',
 	},
 });
 
 export const highlightStyles = css({
-	textStyle: 'Semantics/Heading/Medium',
+	textStyle: 'heading.medium',
 	color: 'semantic.text.positive',
 });

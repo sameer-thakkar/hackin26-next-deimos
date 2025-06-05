@@ -112,7 +112,7 @@ const Overlay = ({ isDesktop = false }: TTrustOverlayProps) => {
 			>
 				<Text
 					variant='normal'
-					textStyle={'Semantics/UI Label/Regular'}
+					textStyle={'ui.label.regular'}
 					color={'semantic.text.grey.3'}
 				>
 					{strings.TRUST_TOOLTIP_HEADER}

@@ -702,8 +702,6 @@ export const VariantCards = ({
 
 const headingStyles = (showHohoExperimentV2: boolean) =>
 	css({
-		textStyle: showHohoExperimentV2
-			? 'Semantics/Heading/Small'
-			: 'Semantics/Heading/Medium',
+		textStyle: showHohoExperimentV2 ? 'heading.small' : 'heading.medium',
 		marginBottom: '1rem',
 	});

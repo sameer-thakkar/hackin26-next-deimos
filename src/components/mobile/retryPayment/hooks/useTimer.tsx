@@ -95,10 +95,7 @@ export const useTimer = () => {
 
 	const timerEl = (
 		<>
-			<Text
-				textStyle='Semantics/UI Label/Regular (Heavy)'
-				color='semantic.cta.white'
-			>
+			<Text textStyle='ui.label.regular.heavy' color='semantic.cta.white'>
 				{strings.RETRY_PAYMENT.SPOT_RESERVED}
 			</Text>
 			<div className={timerLayout}>

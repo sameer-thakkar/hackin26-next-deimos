@@ -193,7 +193,7 @@ const otherPaymentMethodStyles = {
 		gap: 'space.12',
 	}),
 	titleText: css({
-		textStyle: 'Semantics/UI Label/Regular',
+		textStyle: 'ui.label.regular',
 		fontSize: 'font.size.14',
 		fontWeight: 'font.weight.300',
 		lineHeight: 'lh.16',

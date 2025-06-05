@@ -35,7 +35,7 @@ export const SaveCardDetailsInfo = ({
 				height={65.55}
 			/>
 
-			<Text textStyle='Semantics/Heading/Medium'>
+			<Text textStyle='heading.medium'>
 				{strings.SAVED_CARDS.INFO.TEXT}
 			</Text>
 
@@ -43,7 +43,7 @@ export const SaveCardDetailsInfo = ({
 				<span>
 					<Icon svg={HourGlass} width={16} />
 					<Text
-						textStyle='Semantics/Subheading/Small'
+						textStyle='subheading.small'
 						color='semantic.surface.dark.success.2'
 					>
 						{strings.SAVED_CARDS.INFO.SAFE_AND_TRUSTED}
@@ -52,7 +52,7 @@ export const SaveCardDetailsInfo = ({
 				<span>
 					<Icon svg={SparkGreenFilled} width={16} />
 					<Text
-						textStyle='Semantics/Subheading/Small'
+						textStyle='subheading.small'
 						color='semantic.surface.dark.success.2'
 					>
 						{strings.SAVED_CARDS.INFO.FASTER_CHECKOUT}
@@ -62,7 +62,7 @@ export const SaveCardDetailsInfo = ({
 
 			<Conditional if={!isMobile}>
 				<Text
-					textStyle='Semantics/UI Label/Large (Heavy)'
+					textStyle='ui.label.large.heavy'
 					color='semantic.text.grey.2'
 					marginTop='space.16'
 				>

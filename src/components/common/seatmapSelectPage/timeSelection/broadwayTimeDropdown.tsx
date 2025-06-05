@@ -36,7 +36,7 @@ const dropdownStyles = {
 	trigger: css({
 		padding: 'space.20',
 		border: '1px solid rgba(226, 226, 226, 1)',
-		textStyle: 'Semantics/UI Label/Medium',
+		textStyle: 'ui.label.medium',
 		borderRadius: 'radius.12',
 		width: '100%',
 		display: 'flex',
@@ -62,7 +62,7 @@ const dropdownStyles = {
 	timeSlotBase: css({
 		paddingX: 'space.12',
 		paddingY: 'space.16',
-		textStyle: 'Semantics/Subheading/Large',
+		textStyle: 'subheading.large',
 		borderRadius: 'radius.8',
 		cursor: 'pointer',
 		'&:hover': {

@@ -14,7 +14,7 @@ const sectionFieldMobileStyles = css({
 		alignItems: 'center',
 
 		'& .title': {
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 			color: 'semantic.text.grey.3',
 		},
 	},
@@ -41,7 +41,7 @@ const sectionFieldMobileStyles = css({
 		},
 
 		'& .content-item': {
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 			color: 'semantic.text.grey.2',
 		},
 	},

@@ -43,7 +43,7 @@ const OldCollectionHeader = ({
 
 				<Text
 					as='h1'
-					textStyle={'Semantics/Display/Small'}
+					textStyle={'display.small'}
 					color={'core.grey.800'}
 				>
 					{collectionDisplayName}

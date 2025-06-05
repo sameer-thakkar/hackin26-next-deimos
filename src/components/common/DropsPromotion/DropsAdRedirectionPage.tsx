@@ -126,7 +126,7 @@ export const DropsAdRedirectionPage = ({
 					<div>
 						<Text
 							className={onText}
-							textStyle={'Semantics/UI Label/Large (Heavy)'}
+							textStyle={'ui.label.large.heavy'}
 							color='semantic.text.grey.1'
 						>
 							{translations.ON}
@@ -142,14 +142,11 @@ export const DropsAdRedirectionPage = ({
 					</div>
 				</div>
 				<div className={mainHeadingContainer}>
-					<Text
-						textStyle={'Semantics/Display/Large'}
-						color={'core.candy.700'}
-					>
+					<Text textStyle={'display.large'} color={'core.candy.700'}>
 						{strings.formatString(translations.HEADING, priceDrop)}
 					</Text>
 					<Text
-						textStyle={'Semantics/Subheading/Large'}
+						textStyle={'subheading.large'}
 						color='semantic.text.grey.2'
 					>
 						{strings.formatString(

@@ -225,7 +225,7 @@ const LongDescriptors = ({
 					</span>
 					<button
 						className={css({
-							textStyle: 'Semantics/UI Label/Small',
+							textStyle: 'ui.label.small',
 							color: 'semantic.surface.dark.candy',
 						})}
 						onClick={handleKnowMoreOpen}

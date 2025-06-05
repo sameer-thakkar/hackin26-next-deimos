@@ -50,18 +50,18 @@ const textStyles = {
 	}),
 
 	title: css({
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/Heading/Medium',
+			textStyle: 'heading.medium',
 			textAlign: 'center',
 		},
 	}),
 	description: css({
-		textStyle: 'Semantics/UI Label/Small',
+		textStyle: 'ui.label.small',
 
 		'@media (max-width: 768px)': {
-			textStyle: 'Semantics/UI Label/Medium',
+			textStyle: 'ui.label.medium',
 			textAlign: 'center',
 		},
 	}),

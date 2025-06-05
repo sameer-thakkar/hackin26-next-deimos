@@ -10,7 +10,7 @@ export const countdown = sva({
 			paddingBottom: '[2.5px]',
 			display: 'flex',
 			gap: 'space.2',
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 			textAlign: 'center',
 			alignItems: 'center',
 			borderRadius: 'radius.6',

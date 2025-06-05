@@ -55,7 +55,7 @@ const CollectionReviewsModal = ({
 					<div className={styles.header}>
 						<Text
 							as='h2'
-							textStyle='Semantics/Heading/Medium'
+							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
 							{strings.REVIEWS_SECTION.SECTION_HEADING}

@@ -28,7 +28,7 @@ const styles = {
 		},
 	}),
 	headerText: css({
-		textStyle: 'Semantics/UI Label/Regular',
+		textStyle: 'ui.label.regular',
 	}),
 	ctaContainer: css({
 		display: 'flex',

@@ -23,7 +23,7 @@ const wrapperStyles = css({
 	paddingBottom: '5px',
 	borderRadius: 'radius.4',
 	backgroundColor: 'core.candy.100',
-	textStyle: 'Semantics/UI Label/Small (Heavy)',
+	textStyle: 'ui.label.small.heavy',
 	color: 'core.candy.800',
 	shadow: '0px -1px 0px 0px #5700281A inset',
 	'@media (max-width: 768px)': {

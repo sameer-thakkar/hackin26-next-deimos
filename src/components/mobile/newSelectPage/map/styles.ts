@@ -10,7 +10,7 @@ export const MapOverlayWrapper = css({
 	left: 0,
 
 	'& .header-title': {
-		textStyle: 'Semantics/Heading/Regular',
+		textStyle: 'heading.regular',
 		textAlign: 'center',
 		width: '100%',
 	},

@@ -115,12 +115,12 @@ const toastNotification = css({
 	},
 
 	'& .info-text': {
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 		color: 'semantic.text.grey.2',
 	},
 
 	'&.info': {
-		textStyle: 'Semantics/Subheading/Small',
+		textStyle: 'subheading.small',
 		background: 'semantic.surface.light.white',
 		boxShadow:
 			'0px 4px 8px 0px rgba(0, 0, 0, 0.12), 0px -1px 2px 0px rgba(0, 0, 0, 0.08)',
@@ -131,7 +131,7 @@ const toastNotification = css({
 	},
 
 	'& .description': {
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 		marginTop: '0.5rem',
 		marginBottom: '0.75rem',
 		textAlign: 'left',

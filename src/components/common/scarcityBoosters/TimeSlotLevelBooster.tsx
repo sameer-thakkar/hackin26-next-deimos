@@ -14,7 +14,7 @@ const wrapperStyles = css({
 	paddingY: 'space.4',
 	paddingLeft: '12px',
 	backgroundColor: 'core.candy.100',
-	textStyle: 'Semantics/UI Label/Extra Small',
+	textStyle: 'ui.label.extraSmall',
 	color: 'core.candy.800',
 	position: 'relative',
 	height: '20px',

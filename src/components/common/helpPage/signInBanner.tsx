@@ -111,12 +111,12 @@ const signInBannerStyle = css({
 		justifyContent: 'center',
 	},
 	'& .banner-heading': {
-		textStyle: 'Semantics/Display/Small',
+		textStyle: 'display.small',
 		color: 'Color/Semantic/Surface dark/black',
 		marginBottom: '2px',
 	},
 	'& .banner-subtext': {
-		textStyle: 'Semantics/UI Label/Medium',
+		textStyle: 'ui.label.medium',
 		color: 'Color/Semantic/Text/grey-2',
 	},
 	'& .banner-signin-btn': {
@@ -149,10 +149,10 @@ const signInBannerStyle = css({
 		},
 		'& .banner-content': {
 			'& .banner-heading': {
-				textStyle: 'Semantics/Heading/Regular',
+				textStyle: 'heading.regular',
 			},
 			'& .banner-subtext': {
-				textStyle: 'Semantics/UI Label/Small',
+				textStyle: 'ui.label.small',
 				maxWidth: '210px',
 			},
 			'& .banner-image': {

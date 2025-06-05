@@ -46,10 +46,10 @@ export const Banner = ({ errorMessage }: { errorMessage?: string }) => {
 				<ExclamationMarkTilted />
 			</div>
 			<div className={bannerDetails}>
-				<Text textStyle='Semantics/Heading/Small' color='#9F6B00'>
+				<Text textStyle='heading.small' color='#9F6B00'>
 					{strings.RETRY_PAYMENT.PAYMENT_FAILED}
 				</Text>
-				<Text textStyle='Semantics/Para/Small' color='#222222'>
+				<Text textStyle='para.small' color='#222222'>
 					{errorMessage ?? strings.RETRY_PAYMENT.PAYMENT_FAILED_DESC}
 				</Text>
 			</div>

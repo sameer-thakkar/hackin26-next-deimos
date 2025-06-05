@@ -14,12 +14,12 @@ const layoutStyle = css({
 });
 
 const spName = css({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	color: '#222',
 });
 
 const spNameLarge = css({
-	textStyle: 'Semantics/Subheading/Large',
+	textStyle: 'subheading.large',
 	color: '#444',
 });
 
@@ -51,9 +51,7 @@ const Typography = ({
 				className={css({
 					display: 'inline',
 					textStyle: `${
-						isDeskop
-							? 'Semantics/Subheading/Small'
-							: 'Semantics/Subheading/Regular'
+						isDeskop ? 'subheading.small' : 'subheading.regular'
 					}`,
 				})}
 			>
@@ -62,11 +60,7 @@ const Typography = ({
 			<div
 				className={css({
 					display: 'inline',
-					textStyle: `${
-						isDeskop
-							? 'Semantics/Para/Small'
-							: 'Semantics/Para/Regular'
-					}`,
+					textStyle: `${isDeskop ? 'para.small' : 'para.regular'}`,
 				})}
 			>
 				{value}

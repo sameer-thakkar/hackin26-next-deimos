@@ -50,7 +50,7 @@ export const NonComboPageRescheduleSelection = memo(
 				<Box className={styles.container}>
 					<Section>
 						{isMobile ? (
-							<Text textStyle='Semantics/Heading/Small'>
+							<Text textStyle='heading.small'>
 								{isSingleTime && isSingleDate
 									? strings.VP_TITLE_DATE
 									: strings.RESCHEDULE_PAGE
@@ -80,7 +80,7 @@ export const NonComboPageRescheduleSelection = memo(
 					<Conditional if={!(isSingleDate && isSingleTime)}>
 						{isMobile ? (
 							<SingleTourTimeList>
-								<Text textStyle='Semantics/Heading/Small'>
+								<Text textStyle='heading.small'>
 									{!isSingleTime && !isSingleDate
 										? strings.RESCHEDULE_PAGE
 												.SELECT_REVISED_TIME

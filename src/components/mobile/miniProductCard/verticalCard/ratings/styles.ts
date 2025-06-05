@@ -9,7 +9,7 @@ export const ratingStyles = sva({
 			alignItems: 'center',
 		},
 		ratingValue: {
-			textStyle: 'Semantics/UI Label/Small (Heavy)',
+			textStyle: 'ui.label.small.heavy',
 			display: 'flex',
 			justifyContent: 'center',
 			alignItems: 'center',
@@ -21,7 +21,7 @@ export const ratingStyles = sva({
 			color: 'semantic.text.candy',
 			marginLeft: '0.125rem',
 			textTransform: 'uppercase',
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 		},
 	},
 });

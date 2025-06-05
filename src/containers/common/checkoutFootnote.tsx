@@ -32,7 +32,7 @@ const checkoutFootnoteContainerStyles = css({
 });
 
 const checkboxTextContentStyles = css({
-	textStyle: 'Semantics/UI Label/Small (Heavy)',
+	textStyle: 'ui.label.small.heavy',
 	color: 'semantic.text.grey.2',
 });
 

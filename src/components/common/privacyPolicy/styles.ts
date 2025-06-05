@@ -1,12 +1,12 @@
 import { css } from '@headout/pixie/css';
 
 export const pageHeading = css({
-	textStyle: 'Semantics/Heading/Large',
+	textStyle: 'heading.large',
 	marginBottom: 'space.16',
 });
 
 export const sectionHeading = css({
-	textStyle: 'Semantics/Heading/Regular',
+	textStyle: 'heading.regular',
 	paddingTop: '0.625rem',
 	marginBottom: '0.25rem',
 });
@@ -14,19 +14,19 @@ export const sectionHeading = css({
 export const policyItem = css({
 	lineHeight: 1.5,
 	marginBottom: '0.5625rem',
-	textStyle: 'Semantics/Para/Medium',
+	textStyle: 'para.medium',
 
 	_before: {
-		textStyle: 'Semantics/Para/Medium',
+		textStyle: 'para.medium',
 	},
 
 	'& b': { fontWeight: 'bold' },
 
 	'@media (max-width: 767px)': {
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 
 		_before: {
-			textStyle: 'Semantics/Para/Regular',
+			textStyle: 'para.regular',
 		},
 	},
 });
@@ -60,7 +60,7 @@ export const policySectionStyles = css({
 		content: "counters(item, '.') '. '",
 		display: 'table-cell',
 		paddingRight: '0.125rem',
-		textStyle: 'Semantics/Heading/Regular',
+		textStyle: 'heading.regular',
 
 		'@media (min-width: 768px)': { paddingRight: '0.5625rem' },
 	},
@@ -100,10 +100,10 @@ export const policySectionStyles = css({
 export const italicUnderlineStyles = css({
 	fontStyle: 'italic',
 	textDecoration: 'underline',
-	textStyle: 'Semantics/Para/Medium',
+	textStyle: 'para.medium',
 
 	'@media (max-width: 767px)': {
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 	},
 });
 
@@ -120,7 +120,7 @@ export const tableHeaderStyles = css({
 	textAlign: 'left',
 	fontWeight: 'bold',
 	borderBottom: '2px solid #ddd',
-	textStyle: 'Semantics/Para/Medium',
+	textStyle: 'para.medium',
 });
 
 export const tableRowStyles = css({
@@ -132,10 +132,10 @@ export const tableRowStyles = css({
 export const tableCellStyles = css({
 	padding: '0.75rem',
 	borderBottom: '1px solid #ddd',
-	textStyle: 'Semantics/Para/Medium',
+	textStyle: 'para.medium',
 
 	'@media (max-width: 768px)': {
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 		padding: '0.5rem',
 	},
 });

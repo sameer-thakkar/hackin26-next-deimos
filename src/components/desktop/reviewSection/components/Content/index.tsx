@@ -182,10 +182,7 @@ const ReviewContent = ({
 
 			<Conditional if={showReviews}>
 				<div className={divider} />
-				<Text
-					textStyle='Semantics/Heading/Regular'
-					className={reviewsHeading}
-				>
+				<Text textStyle='heading.regular' className={reviewsHeading}>
 					{strings.REVIEWS_SECTION.REVIEWS_SECTION_HEADER}
 				</Text>
 

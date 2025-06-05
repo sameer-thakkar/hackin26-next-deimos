@@ -34,10 +34,10 @@ const layoutStyles = {
 // Typography styles
 const textStyles = {
 	heading: css({
-		textStyle: 'Semantics/Heading/Medium',
+		textStyle: 'heading.medium',
 	}),
 	paragraph: css({
-		textStyle: 'Semantics/Para/Large',
+		textStyle: 'para.large',
 	}),
 };
 

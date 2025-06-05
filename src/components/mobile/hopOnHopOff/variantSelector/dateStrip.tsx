@@ -163,11 +163,11 @@ const dateStripContainer = css({
 });
 
 const dateStripText = css({
-	textStyle: 'Semantics/Heading/Small',
+	textStyle: 'heading.small',
 	color: 'core.grey.800',
 	padding: '12px 16px 8px 16px',
 	'@media (min-width: 768px)': {
-		textStyle: 'Semantics/Heading/Medium',
+		textStyle: 'heading.medium',
 		padding: '24px 0 16px',
 	},
 });

@@ -68,7 +68,7 @@ export default function PendingVoucher({
 				<div className='flex-container'>
 					<NewLH3
 						testId='qaid-booking-id'
-						textStyle={'Semantics/Tags/Hairline-Regular'}
+						textStyle={'tags.hairlineRegular'}
 						className={css({ fontSize: '12px' })}
 					>
 						{strings.VOUCHER.BOOKING_ID} {bookingID}
@@ -87,7 +87,7 @@ export default function PendingVoucher({
 				</div>
 				<NewLH2
 					data-testid='qaid-tour-group-heading'
-					textStyle='Semantics/Subheading/Large'
+					textStyle='subheading.large'
 					color='semantic.text.grey.1'
 					className={css({ fontSize: '16px', marginTop: '12px' })}
 				>
@@ -95,7 +95,7 @@ export default function PendingVoucher({
 				</NewLH2>
 				<Text
 					mt='space.4'
-					textStyle={'Semantics/Para/Regular'}
+					textStyle={'para.regular'}
 					color='semantic.text.grey.2'
 					data-testid='qaid-tour-name'
 					className={css({ fontSize: '14px' })}
@@ -132,7 +132,7 @@ export default function PendingVoucher({
 				<>
 					<NewLH1
 						testId='qaid-important-instructions'
-						textStyle='Semantics/Heading/Medium'
+						textStyle='heading.medium'
 						color='semantic.text.grey.1'
 						mb={'space.8'}
 					>
@@ -148,7 +148,7 @@ export default function PendingVoucher({
 				<>
 					<NewLH1
 						data-testid='qaid-general-instructions-heading'
-						textStyle='Semantics/Heading/Medium'
+						textStyle='heading.medium'
 						color='semantic.text.grey.1'
 					>
 						{strings.MTICKETS.GENERAL_INSTRUCTIONS}
@@ -166,7 +166,7 @@ export default function PendingVoucher({
 					<hr />
 					<NewLH1
 						testId='qaid-redemption-location-heading'
-						textStyle='Semantics/Heading/Medium'
+						textStyle='heading.medium'
 						color='semantic.text.grey.1'
 						mb={'space.8'}
 					>

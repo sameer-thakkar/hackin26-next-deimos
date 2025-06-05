@@ -47,11 +47,11 @@ const placeholderItem = cva({
 	variants: {
 		typeLabel: {
 			regular: {
-				textStyle: 'Semantics/UI Label/Regular',
+				textStyle: 'ui.label.regular',
 				lineHeight: '[16px]',
 			},
 			medium: {
-				textStyle: 'Semantics/UI Label/Medium',
+				textStyle: 'ui.label.medium',
 				lineHeight: '[20px]',
 			},
 		},

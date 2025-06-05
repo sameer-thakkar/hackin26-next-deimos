@@ -498,7 +498,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 					<Divider />
 
 					<Text
-						textStyle={'Semantics/Heading/Regular'}
+						textStyle={'heading.regular'}
 						className={reviewsHeading}
 					>
 						{strings.REVIEWS_SECTION.REVIEWS_SECTION_HEADER}

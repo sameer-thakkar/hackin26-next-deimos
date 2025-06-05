@@ -201,21 +201,21 @@ const styles = {
 		gap: 'space.4',
 		color: 'semantic.text.candy',
 		'& .heading': {
-			textStyle: 'Semantics/Heading/Medium',
+			textStyle: 'heading.medium',
 		},
 	}),
 
 	subtext: css({
-		textStyle: 'Semantics/UI Label/Regular',
+		textStyle: 'ui.label.regular',
 		marginTop: 'space.4',
 
 		'& span': {
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 		},
 	}),
 
 	subheading: css({
-		textStyle: 'Semantics/Heading/Small',
+		textStyle: 'heading.small',
 		paddingLeft: 'space.16',
 		marginTop: 'space.20',
 	}),

@@ -19,11 +19,11 @@ export const buttonCardRecipe = sva({
 			gap: 'space.4',
 		},
 		label: {
-			textStyle: 'Semantics/UI Label/Regular (Heavy)',
+			textStyle: 'ui.label.regular.heavy',
 			color: 'semantic.text.grey.1',
 		},
 		subtext: {
-			textStyle: 'Semantics/UI Label/Small',
+			textStyle: 'ui.label.small',
 			color: 'semantic.text.grey.3',
 			display: 'flex',
 			alignItems: 'center',

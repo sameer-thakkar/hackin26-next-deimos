@@ -113,12 +113,12 @@ export const experienceTitleWrapperCss = ({
 }) =>
 	css({
 		maxWidth: '50rem',
-		textStyle: 'Semantics/Heading/Large',
+		textStyle: 'heading.large',
 		color: 'semantic.text.grey.1',
 		'@media (max-width: 768px)': {
 			textStyle: showHoHoExperimentV2
-				? 'Semantics/Heading/Small'
-				: 'Semantics/Heading/Regular',
+				? 'heading.small'
+				: 'heading.regular',
 			color: 'semantic.text.grey.1',
 			maxWidth: '100%',
 		},

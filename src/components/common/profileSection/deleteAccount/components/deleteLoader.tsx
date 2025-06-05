@@ -50,7 +50,7 @@ const loader = css({
 });
 
 const processingTextHeading = css({
-	textStyle: 'Semantics/Heading/Medium',
+	textStyle: 'heading.medium',
 	color: 'Color/Semantic/Text/grey-1',
 	fontWeight: 'Font/Font Weight/600',
 	marginTop: '16px',
@@ -58,7 +58,7 @@ const processingTextHeading = css({
 });
 
 const doNotCloseText = css({
-	textStyle: 'Semantics/Para/Regular',
+	textStyle: 'para.regular',
 	color: 'Color/Semantic/Text/grey-2',
 	fontWeight: 'Font/Font Weight/300',
 	marginTop: '8px',

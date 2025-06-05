@@ -132,11 +132,7 @@ const TopShows = ({
 		<div className={styles.root} id={sectionId}>
 			<Text
 				as='h3'
-				textStyle={
-					isMobile
-						? 'Semantics/Heading/Regular'
-						: 'Semantics/Display/XS'
-				}
+				textStyle={isMobile ? 'heading.regular' : 'display.xs'}
 				color='semantic.text.grey.2'
 			>
 				{strings.ENTERTAINMENT_COLLECTIONS.TOP_SHOWS}

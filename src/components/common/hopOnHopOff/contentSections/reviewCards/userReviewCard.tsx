@@ -226,7 +226,7 @@ const styles = {
 		},
 
 		'& .reviewer-name': {
-			textStyle: 'Semantics/Heading/Small',
+			textStyle: 'heading.small',
 			whiteSpace: 'nowrap',
 			overflow: 'hidden',
 			textOverflow: 'ellipsis',
@@ -248,7 +248,7 @@ const styles = {
 			},
 
 			'& .verified-booking, & .review-date': {
-				textStyle: 'Semantics/UI Label/Small',
+				textStyle: 'ui.label.small',
 				color: 'semantic.text.grey.3',
 			},
 		},
@@ -264,7 +264,7 @@ const styles = {
 	}),
 
 	reviewContent: css({
-		textStyle: 'Semantics/Para/Regular',
+		textStyle: 'para.regular',
 		// @ts-expect-error
 		display: '-webkit-box',
 		WebkitLineClamp: 3,
