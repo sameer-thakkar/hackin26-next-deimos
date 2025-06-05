@@ -1447,6 +1447,7 @@ export const getBookingData = ({
 			},
 		});
 		redirectUrl.searchParams.delete('_gl');
+		redirectUrl.searchParams.delete(QUERY_PARAM.REDIRECT_RESULT);
 	}
 	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);
 	const paymentDetails = {
