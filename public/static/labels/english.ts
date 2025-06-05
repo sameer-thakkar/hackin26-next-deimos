@@ -1928,6 +1928,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SCAN_TO_DOWNLOAD: 'Scan to download',
 		AVAILABLE_ON: 'Available on',
 	},
+	DROPS_PAGE_3: {
+		ON: 'on',
+		HEADING: 'Prices drop to just {0}. Daily.',
+		SUBHEADING:
+			'{0} best is now yours at up to {1} off. New drops everyday, only on the Headout app',
+	},
 
 	// select page revamp
 	SELECT_PAGE_REVAMP: {
