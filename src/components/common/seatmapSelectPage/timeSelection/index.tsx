@@ -48,7 +48,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { TimeDropdown } from './broadwayTimeDropdown';
+import { BroadwayTimeDropdown } from './broadwayTimeDropdown';
 
 class FilterTimeComponent extends Component<FilterTimeProps> {
 	state = {
@@ -385,7 +385,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			timeSlots.length > 3
 		) {
 			return (
-				<TimeDropdown
+				<BroadwayTimeDropdown
 					timeSlots={timeSlots}
 					onTimeChange={this.onFilterTimeClick}
 					id={id}
