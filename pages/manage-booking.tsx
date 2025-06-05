@@ -1,4 +1,5 @@
-import React from 'react';
+import React, { useEffect } from 'react';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
@@ -6,6 +7,8 @@ import { useRouter } from 'next/router';
 import styled, { createGlobalStyle } from 'styled-components';
 
 import HelmetUtilities from 'Utils/helmetUtils';
+import { redirectTo } from 'Utils/redirectUtils';
+import { getUser, getUserFetchStatus } from 'Utils/stateUtils';
 
 import { changePage } from 'Actions/page';
 
@@ -178,7 +181,17 @@ const ManageBookingsWrapper = styled.div`
 
 const ManageBookings = (props: any) => {
 	const { query } = useRouter();
-	const { bookingId, emailId } = query;
+	const { bookingId, emailId, secureBookingId } = query;
+	const { user, isUserFetching } = useSelector((state: any) => ({
+		user: getUser(state),
+		isUserFetching: getUserFetchStatus(state),
+	}));
+
+	useEffect(() => {
+		if (!user && !(isUserFetching !== false)) {
+			redirectTo(null, '/help');
+		}
+	}, [user, isUserFetching]);
 
 	return (
 		<>
@@ -191,6 +204,11 @@ const ManageBookings = (props: any) => {
 				<ManageBookingScreen
 					bookingId={bookingId ? Number(bookingId) : undefined}
 					emailId={emailId ? (emailId as string) : undefined}
+					secureBookingId={
+						secureBookingId
+							? (secureBookingId as string)
+							: undefined
+					}
 				/>
 			</ManageBookingsWrapper>
 		</>

@@ -3707,4 +3707,14 @@ export const DE = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Bitte wählen Sie eine Option aus.',
 	SELECT_PREFERENCE_TO_CONTINUE:
 		'Wählen Sie eine Option aus, um fortzufahren',
+	SIGN_IN_BANNER: {
+		HEADING: 'Haben Sie bereits eine Buchung?',
+		SUBTEXT:
+			'Melden Sie sich an, um Ihr Ticket abzurufen, Ihre Buchung zu ändern oder Hilfe von unserem Team zu erhalten.',
+		BUTTON: 'Anmelden',
+		CHECK: 'Überprüfen',
+		MY_BOOKINGS_SUBTEXT:
+			'um Ihre Tickets anzusehen, Ihre Buchung zu ändern oder Hilfe von unserem Team zu erhalten.',
+		MY_BOOKINGS: 'Meine Buchungen',
+	},
 };

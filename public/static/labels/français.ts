@@ -3814,4 +3814,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Veuillez choisir une option ci-dessous',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Sélectionnez une option pour continuer',
+	SIGN_IN_BANNER: {
+		HEADING: 'Avez-vous une réservation existante ?',
+		SUBTEXT:
+			'Connectez-vous pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
+		BUTTON: 'Se connecter',
+		CHECK: 'Voir',
+		MY_BOOKINGS_SUBTEXT:
+			'pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
+		CLICK_HERE: 'Cliquez ici',
+	},
 };

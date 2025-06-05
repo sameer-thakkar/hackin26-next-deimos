@@ -1,10 +1,19 @@
 import React from 'react';
 import dynamic from 'next/dynamic';
 
+import { SignInBanner } from 'Components/common/helpPage/signInBanner';
+
 const HelpScreen = dynamic(() =>
 	import('@headout/aqua').then(module => module.HelpScreen),
 );
 
-const Help: React.FC = () => <HelpScreen />;
+const Help = () => {
+	return (
+		<>
+			<SignInBanner />
+			<HelpScreen />
+		</>
+	);
+};
 
 export default Help;

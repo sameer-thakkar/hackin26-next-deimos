@@ -3886,3 +3886,9 @@ export const SUPPORT_PHONE_NUMBERS = [
 		phoneNumber: '+351300057144',
 	},
 ];
+
+export const SIGN_IN_BANNER_IMAGE_URL = {
+	DESKTOP:
+		'https://cdn-imgix.headout.com/assets/images/help-page/dweb-banner.png',
+	MOBILE: 'https://cdn-imgix.headout.com/assets/images/help-page/mweb-banner.png',
+};

@@ -3760,4 +3760,14 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selecciona una de las siguientes opciones',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Selecciona una opción para continuar',
+	SIGN_IN_BANNER: {
+		HEADING: '¿Ya tienes una reserva?',
+		SUBTEXT:
+			'Entre na sua conta para ver o ingresso, modificar a reserva ou obter assistência da nossa equipe.',
+		BUTTON: 'Entrar',
+		CHECK: 'Ver',
+		MY_BOOKINGS_SUBTEXT:
+			'para ver tus entradas, modificar la reserva o recibir ayuda de nuestro equipo.',
+		CLICK_HERE: 'Haz clic aquí',
+	},
 };

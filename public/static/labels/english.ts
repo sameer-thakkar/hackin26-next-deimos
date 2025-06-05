@@ -3324,4 +3324,14 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Please select the same number of guests in both the experiences',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Select a preference to continue',
+	SIGN_IN_BANNER: {
+		HEADING: 'Have an existing booking?',
+		SUBTEXT:
+			'Sign in to view ticket, modify booking, or get help from our team.',
+		BUTTON: 'Sign in',
+		CHECK: 'Check',
+		MY_BOOKINGS_SUBTEXT:
+			'to view your tickets, modify booking, or get help from our team.',
+		CLICK_HERE: 'Click here',
+	},
 };

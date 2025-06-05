@@ -3155,4 +3155,14 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'Selecteer hetzelfde aantal personen voor beide ervaringen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Kies een optie hieronder',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Kies een optie om verder te gaan',
+	SIGN_IN_BANNER: {
+		HEADING: 'Heb je een bestaande boeking?',
+		SUBTEXT:
+			'Meld je aan om je tickets te bekijken, je boeking te wijzigen of hulp te krijgen van onze team.',
+		BUTTON: 'Meld je aan',
+		CHECK: 'Bekijk',
+		MY_BOOKINGS_SUBTEXT:
+			'om je tickets te bekijken, je boeking te wijzigen of hulp van ons team te krijgen.',
+		CLICK_HERE: 'Klik hier',
+	},
 };

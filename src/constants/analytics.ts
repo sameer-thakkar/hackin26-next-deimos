@@ -490,6 +490,9 @@ export const ANALYTICS_EVENTS = {
 	SIGN_IN_BUTTON_CLICKED: 'Sign In Button Clicked',
 	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
 	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',
+	SIGN_IN_SUCCESS: 'sign_in_success',
+	SIGN_IN_FAILURE: 'sign_in_failure',
+	SIGN_IN_INITIATED: 'Sign In Initiated',
 };
 
 export const SELECT_PAGE = {

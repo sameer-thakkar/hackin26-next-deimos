@@ -3753,4 +3753,14 @@ export const IT = {
 		'Seleziona lo stesso numero di persone per entrambe le esperienze.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Seleziona una delle seguenti opzioni',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Seleziona una preferenza per continuare',
+	SIGN_IN_BANNER: {
+		HEADING: 'Hai già una prenotazione?',
+		SUBTEXT:
+			'Accedi per vedere i tuoi biglietti, modificare la prenotazione o ottenere assistenza dal nostro team.',
+		BUTTON: 'Accedi',
+		CHECK: 'Controlla',
+		MY_BOOKINGS_SUBTEXT:
+			'per visualizzare i tuoi biglietti, modificare la prenotazione o ricevere assistenza dal nostro team.',
+		CLICK_HERE: 'Clicca qui',
+	},
 };

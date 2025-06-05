@@ -3775,4 +3775,14 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'Por favor, selecione o mesmo número de pessoas em ambas as experiências.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Escolha uma das opções abaixo',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Escolha uma opção para continuar',
+	SIGN_IN_BANNER: {
+		HEADING: 'Já tem uma reserva?',
+		SUBTEXT:
+			'Entre na sua conta para ver o ingresso, modificar a reserva ou obter assistência da nossa equipe.',
+		BUTTON: 'Entrar',
+		CHECK: 'Ver',
+		MY_BOOKINGS_SUBTEXT:
+			'para ver os seus bilhetes, modificar a reserva ou obter ajuda da nossa equipa.',
+		CLICK_HERE: 'Clique aqui',
+	},
 };
