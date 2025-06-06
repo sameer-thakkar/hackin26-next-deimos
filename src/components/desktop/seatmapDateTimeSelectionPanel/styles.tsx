@@ -111,6 +111,25 @@ export const DateSelection = styled.section<{
 	}
 	.date-list-container {
 		grid-column-gap: 0.5rem;
+
+		@media (min-width: 768px) and (max-width: 1280px) {
+			align-items: center;
+
+			.more-dates-button-wrapper {
+				height: 100%;
+				span {
+					scale: 0.8;
+				}
+			}
+			[data-qa-marker='tour-date-btn'] {
+				button {
+					height: auto;
+					span {
+						scale: 0.8;
+					}
+				}
+			}
+		}
 	}
 `;
 

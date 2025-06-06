@@ -17,6 +17,8 @@ import Conditional from 'Components/common/conditional';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { getBooking } from 'Utils/stateUtils';
 
+import { strings } from 'Constants/strings';
+
 interface TimeSlot {
 	startTime: string;
 }
@@ -135,7 +137,7 @@ export const BroadwayTimeDropdown: React.FC<BroadwayTimeDropdownProps> = ({
 	const displayText = useMemo(() => {
 		return selectedTime
 			? getHumanReadableTime(selectedTime, currentLang)
-			: 'Select time';
+			: strings.SELECT_TIME;
 	}, [selectedTime, currentLang]);
 
 	const handleClickOutside = useCallback((event: MouseEvent) => {
