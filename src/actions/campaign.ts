@@ -8,11 +8,13 @@ export const setCampaignData = ({
 	discountInfo,
 	autoApplied,
 	campaignId,
+	isMysteryCampaign,
 }: {
 	campaignExpiry?: number; // Unix timestamp in milliseconds
 	discountInfo?: TDiscountInfo;
 	autoApplied?: boolean;
 	campaignId?: string;
+	isMysteryCampaign?: boolean;
 }) => ({
 	type: ActionTypes.SET_CAMPAIGN_DATA,
 	payload: {
@@ -20,6 +22,7 @@ export const setCampaignData = ({
 		discountInfo,
 		autoApplied,
 		campaignId,
+		isMysteryCampaign,
 	},
 });
 

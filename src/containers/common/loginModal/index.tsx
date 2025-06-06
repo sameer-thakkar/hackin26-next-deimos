@@ -161,7 +161,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 	getTitle = (): React.ReactNode => {
 		const { isSaveCardFlowEnabled, flowType } = this.props;
-		const { discountInfo } = this.props.campaignDetails;
+		const { discountInfo, isMysteryCampaign } = this.props.campaignDetails;
 
 		if (isSaveCardFlowEnabled) {
 			return strings.SAVED_CARDS.LOGIN_MODAL.TITLE;
@@ -169,7 +169,14 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 		switch (flowType) {
 			case LOGIN_MODAL_FLOW_TYPE.CAMPAIGN:
-				return (
+				return isMysteryCampaign ? (
+					<>
+						{strings.CAMPAIGN.SIGN_IN_TO_CLAIM_YOUR}{' '}
+						<Text as='span' className={highlightStyles}>
+							{strings.CAMPAIGN.SECRET_DEAL}
+						</Text>
+					</>
+				) : (
 					<>
 						{strings.CAMPAIGN.SIGN_IN_TO_CLAIM}{' '}
 						<Text as='span' className={highlightStyles}>

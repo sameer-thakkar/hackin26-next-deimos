@@ -547,6 +547,7 @@ export const CITY_PAGE = {
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DROPS_BANNER: 'Drops Banner',
 	TOFU_COUPON: 'TOFU Coupon',
+	TOFU_MYSTERY_COUPON: 'TOFU Mystery Coupon',
 };
 
 export const PRODUCT_PAGE = {

@@ -3324,7 +3324,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		YOU_ARE_IN: "You're in!",
 		ON_EXPERIENCES_ABOVE: 'On experiences above ${0}',
 		ON_EXPERIENCES_ABOVE_LOWER_CASE: 'on experiences above ${0}',
-		UP_TO: 'Up to ${0} off.',
+		UP_TO: 'Up to ${0} off',
+		MYSTERY_LABEL: 'It’s deal time - Uncover your secret deal of the day!',
+		CLAIM_OFFER: 'Claim offer',
+		SIGN_IN_TO_CLAIM_YOUR: 'Sign in to claim your',
+		SECRET_DEAL: 'secret deal',
 	},
 	COMBOS_EQUAL_PAX_ERROR:
 		'Please select the same number of guests in both the experiences',

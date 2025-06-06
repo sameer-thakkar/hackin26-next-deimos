@@ -44,6 +44,8 @@ export const CAMPAIGN_CONFIG: TCampaignConfigMap = {
 	},
 };
 
+export const MYSTERY_CITIES = ['ROME', 'PARIS'];
+
 export const STICKY_BANNER_RESTRICTED_PAGES = [
 	'/confirmation',
 	'/help',

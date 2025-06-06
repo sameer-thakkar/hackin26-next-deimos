@@ -7,6 +7,7 @@ import { strings } from '@headout/aqua';
 import {
 	CAMPAIGN_CONFIG,
 	CAMPAIGN_NAME_TO_KEY,
+	MYSTERY_CITIES,
 	STICKY_BANNER_RESTRICTED_PAGES,
 } from 'Components/mobile/campaign/constants';
 
@@ -31,6 +32,7 @@ export const checkAndApplyExistingCampaign = (
 	cookies: any,
 	store: any,
 	deviceType: string,
+	cityCode?: string,
 ) => {
 	try {
 		// Enable Tofu campaign only on mWeb
@@ -79,6 +81,9 @@ export const checkAndApplyExistingCampaign = (
 						? Number(campaignExpiry)
 						: campaignExpiryTime,
 					autoApplied: config.autoApply,
+					isMysteryCampaign: cityCode
+						? isMysteryCampaign(cityCode)
+						: false,
 				}),
 			);
 		}
@@ -152,6 +157,7 @@ export const checkAndApplyNewCampaign = ({
 				},
 				campaignExpiry: campaignExpiryTime,
 				autoApplied: true,
+				isMysteryCampaign: isMysteryCampaign(cityCode),
 			}),
 		);
 	} catch (e) {
@@ -232,6 +238,10 @@ export const isValidCampaign = (
 	);
 };
 
+export const isMysteryCampaign = (cityCode: string): boolean => {
+	return MYSTERY_CITIES.includes(cityCode);
+};
+
 export const getCampaignId = (query: any) => {
 	const cm = query?.[QUERY_PARAM.ATRIBUTION_CHANNEL_META];
 	if (cm && typeof cm === 'string') {
@@ -263,7 +273,12 @@ export const markCampaignAsClaimedOrExpired = (params?: {
 				secure: true,
 			},
 		);
+		// Delete the campaign related cookies
 		destroyCookie(params?.ctx || {}, COOKIE.DISCOUNT_CAMPAIGN, {
+			path: '/',
+			secure: true,
+		});
+		destroyCookie(params?.ctx || {}, COOKIE.CAMPAIGN_EXPIRY, {
 			path: '/',
 			secure: true,
 		});

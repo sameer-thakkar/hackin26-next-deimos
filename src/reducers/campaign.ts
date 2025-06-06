@@ -4,6 +4,7 @@ import type { TCampaignState } from 'ReduxTypes/campaign';
 const initialState: TCampaignState = {
 	showCampaignAppliedModal: false,
 	autoApplied: false,
+	isMysteryCampaign: false,
 };
 
 export const campaignStore = (
@@ -21,6 +22,7 @@ export const campaignStore = (
 				campaignExpiry: action.payload?.campaignExpiry,
 				discountInfo: action.payload?.discountInfo,
 				autoApplied: action.payload?.autoApplied ?? false,
+				isMysteryCampaign: action.payload?.isMysteryCampaign ?? false,
 			};
 		case ActionTypes.SET_CAMPAIGN_CLAIMED:
 			return {
@@ -30,6 +32,7 @@ export const campaignStore = (
 				autoApplied: false,
 				discountInfo: undefined,
 				campaignId: undefined,
+				isMysteryCampaign: false,
 			};
 		case ActionTypes.SET_SHOW_CAMPAIGN_APPLIED_MODAL:
 			return {

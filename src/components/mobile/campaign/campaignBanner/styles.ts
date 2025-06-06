@@ -74,4 +74,16 @@ export const campaignBannerStyles = sva({
 			start: 'space.16',
 		},
 	},
+	variants: {
+		mystery: {
+			true: {
+				discountDetailsContainer: {
+					end: 'space.12',
+				},
+			},
+		},
+	},
+	defaultVariants: {
+		mystery: false,
+	},
 });

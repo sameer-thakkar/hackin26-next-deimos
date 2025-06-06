@@ -13,4 +13,5 @@ export type TCampaignState = {
 	discountInfo?: TDiscountInfo;
 	autoApplied: boolean;
 	campaignId?: string;
+	isMysteryCampaign?: boolean;
 };

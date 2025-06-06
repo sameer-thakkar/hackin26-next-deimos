@@ -47,8 +47,13 @@ export const CampaignBanner: React.FC = () => {
 	const languageCode = useSelector(getCurrentLanguageCode);
 	const cityCode = useSelector(getCurrentCityCode);
 	const isUser = !useSelector(isBot);
-	const { discountInfo, campaignExpiry, autoApplied, campaignId } =
-		useSelector(getCampaignDetails);
+	const {
+		discountInfo,
+		campaignExpiry,
+		autoApplied,
+		campaignId,
+		isMysteryCampaign: isMystery,
+	} = useSelector(getCampaignDetails);
 	const isSignedIn = !!useSelector(getUser);
 	const dispatch = useDispatch();
 	const couponCodeVariant = useABTesting({
@@ -62,8 +67,6 @@ export const CampaignBanner: React.FC = () => {
 			isUser,
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
 	});
-
-	const styles = campaignBannerStyles();
 
 	useEffect(() => {
 		if (couponCodeVariant && !discountInfo) {
@@ -105,11 +108,17 @@ export const CampaignBanner: React.FC = () => {
 		dispatch(setShowCampaignAppliedModal(true));
 	};
 
+	const styles = campaignBannerStyles({
+		mystery: isMystery,
+	});
+
 	return (
 		<TrackScrollIntoView
 			callback={trackSectionViews(
 				ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-				CITY_PAGE.TOFU_COUPON,
+				isMystery
+					? CITY_PAGE.TOFU_MYSTERY_COUPON
+					: CITY_PAGE.TOFU_COUPON,
 				null,
 				{
 					[ANALYTICS_PROPERTIES.DISPLAY_TYPE]: !isSignedIn
@@ -174,25 +183,43 @@ export const CampaignBanner: React.FC = () => {
 									as='p'
 									className={styles.discountDetailsText}
 								>
-									<Text
-										as='span'
-										className={styles.discountHighlightText}
+									<RenderOneOf
+										positionalConditions={[
+											isMystery,
+											!isMystery,
+										]}
 									>
-										{strings.formatString(
-											strings.CAMPAIGN.OFF_PERCENT,
-											discountInfo.discountValue,
-										)}
-									</Text>{' '}
-									{strings.formatString(
-										strings.CAMPAIGN
-											.ON_EXPERIENCES_ABOVE_LOWER_CASE,
-										discountInfo.minOrderValue,
-									)}
+										<>{strings.CAMPAIGN.MYSTERY_LABEL}</>
+										<>
+											<Text
+												as='span'
+												className={
+													styles.discountHighlightText
+												}
+											>
+												{strings.formatString(
+													strings.CAMPAIGN
+														.OFF_PERCENT,
+													discountInfo.discountValue,
+												)}
+											</Text>{' '}
+											{strings.formatString(
+												strings.CAMPAIGN
+													.ON_EXPERIENCES_ABOVE_LOWER_CASE,
+												discountInfo.minOrderValue,
+											)}
+										</>
+									</RenderOneOf>
 								</Text>
 							</RenderOneOf>
-							<Text as='p' className={styles.discountSubText}>
-								{getDiscountSubText(isSignedIn, discountInfo)}
-							</Text>
+							<Conditional if={!isMystery || isSignedIn}>
+								<Text as='p' className={styles.discountSubText}>
+									{getDiscountSubText(
+										isSignedIn,
+										discountInfo,
+									)}
+								</Text>
+							</Conditional>
 						</div>
 						<Conditional if={!isSignedIn}>
 							<Button
@@ -200,7 +227,11 @@ export const CampaignBanner: React.FC = () => {
 								variant='secondary'
 								size='small'
 								btnType='black'
-								primaryText={strings.CAMPAIGN.SIGN_IN_TO_CLAIM}
+								primaryText={
+									isMystery
+										? strings.CAMPAIGN.CLAIM_OFFER
+										: strings.CAMPAIGN.SIGN_IN_TO_CLAIM
+								}
 								className={styles.signInToClaimButton}
 								width='fit-content'
 								onClick={handleSignInClick}

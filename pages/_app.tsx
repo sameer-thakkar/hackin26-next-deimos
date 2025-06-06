@@ -536,6 +536,7 @@ class AppElements extends App<Props> {
 			cookies,
 			store,
 			PlatformUtils.detectDevice(),
+			state?.city?.currentCityCode,
 		);
 	}
 
