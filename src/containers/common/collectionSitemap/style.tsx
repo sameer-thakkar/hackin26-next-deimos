@@ -1,6 +1,12 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import {
+	CollectionContainerWrapper,
+	CollectionName,
+	ImageContainer,
+} from 'Components/mobile/collectionCard/styles';
+
 export const MainContainer = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -68,4 +74,24 @@ export const StyledResponsiveGrid = styled.div`
 		justify-content: initial;
 	}
 	margin-block-end: 0.625rem;
+
+	@media (max-width: 768px) {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 1rem;
+		padding: 0 1.5rem;
+
+		${CollectionContainerWrapper} {
+			margin: 0;
+		}
+
+		${CollectionName} {
+			width: auto;
+		}
+
+		${ImageContainer} {
+			height: auto;
+			width: auto;
+		}
+	}
 `;
