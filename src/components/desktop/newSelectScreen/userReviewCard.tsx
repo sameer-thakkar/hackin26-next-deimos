@@ -138,7 +138,7 @@ const DwebUserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 						<Link
 							as='button'
 							size='regular'
-							text={strings.REVIEW_CARDS.READ_MORE}
+							text={strings.RP_SHOW_ALL_REVIEWS}
 							linkType='grey1'
 							heavy={false}
 							underline={true}

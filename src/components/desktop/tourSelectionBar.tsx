@@ -20,7 +20,11 @@ import {
 	isFlexiStart,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
-import { getCustomerCount, getPriceProfile } from 'Utils/bookingUtils';
+import {
+	getCustomerCount,
+	getPriceProfile,
+	getSelectSlotDateTime,
+} from 'Utils/bookingUtils';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { formatTimeSuffix } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
@@ -151,6 +155,7 @@ type TourSelectionBarElementsProps = {
 	priceProfileType?: string;
 	disableAutomaticScroll?: boolean;
 	isNewSelectPage?: boolean;
+	pricing?: any;
 };
 
 const TourSelectionBarElements = ({
@@ -185,6 +190,7 @@ const TourSelectionBarElements = ({
 	booking,
 	priceProfileType,
 	isNewSelectPage,
+	pricing,
 }: TourSelectionBarElementsProps) => {
 	const containerRef = useRef<HTMLDivElement>(null);
 	const router = useRouter();
@@ -251,6 +257,12 @@ const TourSelectionBarElements = ({
 
 	const dayJSTime = dayjs(selectedTime, 'HH:mm:ss');
 
+	const { time: formattedTime } = getSelectSlotDateTime(
+		booking,
+		pricing,
+		lang,
+	);
+
 	// Harry Potter Cursed Child Harcoded Time
 	const partTwoTime = hpPartTwoTime(selectedTime);
 	const partTwodayJSTime = dayjs(partTwoTime, 'HH:mm:ss');
@@ -258,7 +270,7 @@ const TourSelectionBarElements = ({
 	const combinedTimeString =
 		dayJSTime.isValid() &&
 		!isFlexi &&
-		`${formatTimeSuffix(dayJSTime.format(', h:mma'))}${
+		`, ${formattedTime}${
 			tgid === HARRY_POTTER_CURSED_CHILD_TGID
 				? formatTimeSuffix(partTwodayJSTime.format(' & h:mma'))
 				: ''
@@ -387,6 +399,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		currency,
 		booking,
+		pricing,
 		priceProfileType,
 	};
 };

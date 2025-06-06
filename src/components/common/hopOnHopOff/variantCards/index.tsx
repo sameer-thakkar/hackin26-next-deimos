@@ -1,10 +1,4 @@
-import {
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useState,
-} from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
@@ -109,6 +103,7 @@ export const VariantCards = ({
 		selectedTourId,
 		selectedTime,
 	} = useDvtPicker();
+
 	const isPriceFetchInProgress = useSelector(state =>
 		getPriceFetchingStatus(state, productID),
 	);
@@ -207,22 +202,6 @@ export const VariantCards = ({
 		(isLoadingInventory && sortedVariantList.length > 1) ||
 		!sortedVariantList?.length ||
 		!selectedDate;
-
-	useLayoutEffect(() => {
-		const variantDescriptions = document.querySelectorAll(
-			'.variant-card-description',
-		);
-
-		const maxHeight = Math.max(
-			...Array.from(variantDescriptions).map(
-				description => description.getBoundingClientRect().height,
-			),
-		);
-
-		Array.from(variantDescriptions).forEach(description => {
-			(description as HTMLElement).style.height = `${maxHeight}px`;
-		});
-	}, [isLoading]);
 
 	const variantCards = useMemo(() => {
 		if (isLoading)

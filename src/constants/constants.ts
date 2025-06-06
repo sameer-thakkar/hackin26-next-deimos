@@ -1613,6 +1613,8 @@ export const LANGS_WITH_SPECIAL_PERCENTAGE_FORMATTING = ['de', 'fr'];
 
 export const DE_TIME_SUFFIX = 'Uhr';
 
+export const NL_TIME_SUFFIX = 'uur';
+
 export const DEFAULT_REVIEWER_DP =
 	'https://cdn-s3-open.headout.com/reviews/default.png';
 

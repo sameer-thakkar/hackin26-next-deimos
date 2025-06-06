@@ -214,6 +214,23 @@ export const fetchSeatmapBreakup =
 		const baseRequest = getPostRequest(bookingDetails);
 		const request = getBaseRequestOptions(state, baseRequest);
 
+		const seatInfo = bookingDetails?.seatInfos;
+
+		if (!seatInfo) {
+			const trace = getStackTrace();
+			sendCoralogixLog({
+				title: 'breakupRequest-param-missing',
+				severity: 'WARNING',
+				metaData: {
+					request: bookingDetails,
+					trace,
+				},
+			});
+
+			// DO NOT dispatch breakup API here
+			return;
+		}
+
 		dispatch(incrementAPICount());
 		const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;
 		return fetch(url, request)

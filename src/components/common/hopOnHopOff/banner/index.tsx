@@ -122,13 +122,7 @@ const HopOnHopOffBanner = ({
 					</ReviewSection>
 				</Conditional>
 
-				<h1
-					className={experienceTitleWrapperCss({
-						showHoHoExperimentV2: showHoHoExperimentV2,
-					})}
-				>
-					{name}
-				</h1>
+				<h1 className={experienceTitleWrapperCss}>{name}</h1>
 			</BannerContentWrapper>
 		</Banner>
 	);
