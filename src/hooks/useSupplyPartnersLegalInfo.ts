@@ -91,7 +91,7 @@ export const useSupplyPartnersLegalInfo = ({
 		data: supplyPartnersLegalInfo,
 		isLoading: isSupplyPartnersInfoLoading,
 	} = useQuery({
-		enabled: shouldFetchPartnerDetails,
+		enabled: shouldFetchPartnerDetails && !!vendorIdsAsString,
 		queryKey,
 		refetchOnWindowFocus: false,
 		staleTime: 1000 * 60 * 60 * 2,
