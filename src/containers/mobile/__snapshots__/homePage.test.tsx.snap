@@ -14290,6 +14290,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
     </div>
     <div
       class="max-w_[75rem] min-w_[62.5rem] m_[4.5rem_auto_0_auto] d_flex flex_column w_100% [&_details]:border-t_none [&_details]:border-b_[1px_solid_token(core.grey.300)] [&_details]:pb_space.24 [&_details]:pt_0 [&_details]:mb_space.16 [&_details]:[&_summary]:pt_0 [&_details]:[&_summary]:focusVisible:ring_[0.125rem_solid] [&_details]:[&_summary]:focusVisible:ring-offset_[0.125rem] [&_details]:[&_summary]:focusVisible:rounded_[0.25rem] [&_details]:[&[open]]:[&_.heading]:mb_space.16 [&_details]:[&[open]]:[&_.thingsToDoSection__horizontalTabSection]:mt_space.8 [@media_(max-width:_768px)]:pos_relative [@media_(max-width:_768px)]:min-w_unset [@media_(max-width:_768px)]:w_100dvw [@media_(max-width:_768px)]:max-w_100dvw [@media_(max-width:_768px)]:m_[token(spacing.space.48)_-50dvw] [@media_(max-width:_768px)]:left_50% [@media_(max-width:_768px)]:right_50% [@media_(max-width:_768px)]:[&_.custom-swiper-slides-wrapper]:pl_space.24! thingsToDoSection__root"
+      data-qa-marker="qaid-browse-by-themes"
     >
       <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_core.grey.800 [@media_(max-width:_768px)]:textStyle_heading.regular [@media_(max-width:_768px)]:m_0 [@media_(max-width:_768px)]:pl_space.24 thingsToDoSection__heading"

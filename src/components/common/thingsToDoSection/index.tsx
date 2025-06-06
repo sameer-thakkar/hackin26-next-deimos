@@ -166,6 +166,7 @@ const ThingsToDoSection = ({
 				overrideStyles.root,
 			)}
 			ref={wrapperRef}
+			data-qa-marker='qaid-browse-by-themes'
 		>
 			<Text
 				as='h2'
