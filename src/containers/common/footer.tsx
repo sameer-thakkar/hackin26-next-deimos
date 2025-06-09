@@ -29,7 +29,6 @@ import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
 import {
 	checkIfWhitelabelledHost,
-	getWhitelabeledHostBasicInfo,
 	replaceUrlWithWhitelabelHost,
 } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -415,13 +414,9 @@ const FooterElements = (props: FooterElementsProps) => {
 	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
 
 	const copyrightText = useMemo(() => {
-		const { brandName } = isExperimentWhitelabelledHost
-			? getWhitelabeledHostBasicInfo(host!)
-			: { brandName: 'Headout' };
-
-		return `© 2014-${new Date().getFullYear()} ${brandName}, 82 Nassau
+		return `© 2014-${new Date().getFullYear()} Headout, 82 Nassau
 						St #60351 New York, NY 10038`;
-	}, [isExperimentWhitelabelledHost, host]);
+	}, []);
 
 	const openCallUsOverlay = (event: React.MouseEvent<HTMLAnchorElement>) => {
 		setShowCallUsOverlay(true);
