@@ -55,6 +55,11 @@ export const fetchPaymentGateway =
 		const pricing = getPricing(state, ids[0]);
 		const baseUrl = `${getApiBaseUrl()}/api/v3/payment-gateway/`;
 
+		// Ensure ids is always an array of strings or numbers
+		const normalizedIds = (Array.isArray(ids) ? ids : [ids]).filter(
+			id => typeof id === 'string' || typeof id === 'number',
+		);
+
 		const langParam = getApiLanguageParameter(lang);
 		const applePaySupport = await getApplePaySupportType(state);
 		const googlePaySupport = await getGooglePaySupportType(
@@ -62,7 +67,7 @@ export const fetchPaymentGateway =
 			merchantInfo,
 		);
 		const query = {
-			tourGroupId: ids,
+			tourGroupId: normalizedIds,
 			tourCity,
 			...(pricing && { clientCurrency: getClientCurrency(pricing) }),
 			...(userCountryCode && { userCountry: userCountryCode }),
@@ -77,7 +82,7 @@ export const fetchPaymentGateway =
 		const customHeaders = new Headers();
 		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
 
-		if (ids.length === 0) {
+		if (normalizedIds.length === 0) {
 			sendException({
 				exception: 'payment gateway api - tgid not found',
 				hint: {
@@ -87,6 +92,7 @@ export const fetchPaymentGateway =
 				categoty: LOG_CATEGORIES.API_ERROR,
 				methodName: 'fetchPaymentGateway',
 			});
+			return;
 		}
 
 		return fetch(url, { headers: customHeaders })
