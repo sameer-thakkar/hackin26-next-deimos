@@ -202,3 +202,11 @@ export const receiveCollectionCitiesRanking = (payload: {
 	type: ActionTypes.RECEIVE_COLLECTION_CITIES_RANKING,
 	payload,
 });
+
+export const setCollectionProductCardsRatingsLabelVisibility = (payload: {
+	collectionId: number;
+	showLabel: boolean;
+}) => ({
+	type: ActionTypes.SET_COLLECTION_PRODUCT_CARDS_RATINGS_LABEL_VISIBILITY,
+	payload,
+});

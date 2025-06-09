@@ -1,5 +1,7 @@
 import type { RootStateOrAny } from 'react-redux';
 
+import type { TProduct } from '@headout/espeon/types';
+
 import { type TPersonaTag } from 'Containers/common/aboutPoiSection/types';
 
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
@@ -936,6 +938,10 @@ export const getCollectionSectionTGIDs = (
 			.flat();
 	}
 	return collection.collectionSectionProductMap[sectionType].tourGroupIds;
+};
+
+export const canShowRatingsLabelInProductsCard = (product: TProduct[]) => {
+	return product.some(p => p.ratingCount > 10);
 };
 
 export const getCollectionPageUrl = (collectionId: string) => {

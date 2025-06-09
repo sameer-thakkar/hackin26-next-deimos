@@ -5,6 +5,7 @@ import { withRouter } from 'next/router';
 
 import type { TLanguageCode } from '@headout/aqua';
 import { HorizontalProductCardDweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardDweb';
+import type { TProduct } from '@headout/espeon/types';
 
 import { trackEvent } from 'Utils/analytics';
 import { getProductCardClickUrl } from 'Utils/productUtils';
@@ -33,7 +34,7 @@ const DATA_SECTION_MAP = {
 };
 
 interface Props {
-	productCardInfo: any;
+	productCardInfo: TProduct;
 	cityInfo: {
 		cityCode: string;
 		country: {
@@ -54,6 +55,7 @@ interface Props {
 	lineClampDefault?: number;
 	pageType?: typeof PAGE_TYPE;
 	collectionsInfo?: any;
+	disableRatingsLabel?: boolean;
 }
 
 const FullWidthProductCardComponent = (props: Props) => {
@@ -73,6 +75,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 		lineClampDefault,
 		pageType = PAGE_TYPE.COLLECTION,
 		collectionsInfo,
+		disableRatingsLabel = false,
 	} = props;
 
 	const { id: productId, productURL } = productCardInfo;
@@ -237,6 +240,7 @@ const FullWidthProductCardComponent = (props: Props) => {
 			showMetaLabel={showMetaLabel}
 			overrideDescriptors={overrideDescriptors}
 			lineClampDefault={lineClampDefault}
+			disableRatingsLabel={disableRatingsLabel}
 		/>
 	);
 };

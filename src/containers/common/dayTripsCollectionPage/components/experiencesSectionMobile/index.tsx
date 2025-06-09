@@ -1,15 +1,15 @@
-import React, {
-	useCallback,
-	useEffect,
-	useMemo,
-	useRef,
-	useState,
-} from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { cx } from '@headout/pixie/css';
+
+import type { TExperiencesSectionProps } from 'Containers/common/dayTripsCollectionPage/types';
+import {
+	canShowFullWidthCards,
+	getFilteredProductIdsByTTD,
+} from 'Containers/common/dayTripsCollectionPage/utils';
 
 import WhyDayTripsWithHoSection from 'Components/common/WhyDayTripsWithHoSection';
 
@@ -25,9 +25,6 @@ import {
 	LAYOUT_STYLE,
 } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
-
-import type { TExperiencesSectionProps } from '../../types';
-import { canShowFullWidthCards, getFilteredProductIdsByTTD } from '../../utils';
 
 import { experiencesSectionStylesRecipe } from './styles';
 
@@ -50,7 +47,9 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 		setShowFloatingActionButton,
 		highlightTGID,
 		hasValidHighlightedTGID,
+		collectionsInfo,
 	} = props;
+	const { ratingsInfo } = collectionsInfo;
 	const [highlightTourId, setHighlightTourId] = useState<number | null>(null);
 
 	const firstContainerRef = useRef<HTMLDivElement | null>(null);
@@ -154,6 +153,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 								? handleProductCardInfoClick
 								: undefined
 						}
+						disableRatingsLabel={!ratingsInfo?.showLabel}
 					/>
 				))}
 			</div>
@@ -184,6 +184,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 									? handleProductCardInfoClick
 									: undefined
 							}
+							disableRatingsLabel={!ratingsInfo?.showLabel}
 						/>
 					))}
 				</div>

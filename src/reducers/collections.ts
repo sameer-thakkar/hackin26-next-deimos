@@ -262,6 +262,43 @@ export const collectionsStore = (state = initialState, action) => {
 				},
 			};
 		}
+		case ActionTypes.SET_COLLECTION_PRODUCT_CARDS_RATINGS_LABEL_VISIBILITY: {
+			const { collectionId, showLabel } = action.payload;
+			return {
+				...state,
+				byCardIdsV2: {
+					...state.byCardIdsV2,
+					[collectionId]: {
+						...state.byCardIdsV2[collectionId],
+						ratings: {
+							...(state.byCardIdsV2[collectionId]?.ratings ?? {}),
+							showLabel,
+						},
+					},
+				},
+				byCardIds: {
+					...state.byCardIds,
+					[collectionId]: {
+						...state.byCardIds[collectionId],
+						ratingsInfo: {
+							...(state.byCardIds[collectionId]?.ratingsInfo ??
+								{}),
+							showLabel,
+						},
+					},
+				},
+				byId: {
+					...state.byId,
+					[collectionId]: {
+						...state.byId[collectionId],
+						ratingsInfo: {
+							...(state.byId[collectionId]?.ratingsInfo ?? {}),
+							showLabel,
+						},
+					},
+				},
+			};
+		}
 		default:
 			return state;
 	}

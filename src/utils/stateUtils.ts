@@ -752,6 +752,17 @@ export const getProductListBySubCategoryId = (
 	);
 };
 
+export const getProductListByParams = (
+	state: any,
+	cityCode: string,
+	params: any,
+) => {
+	return getProductListDetails(
+		state?.productList?.[cityCode.toUpperCase()],
+		params,
+	);
+};
+
 export const getCategoryIdsByCityCode = (state: any, cityCode: any) => {
 	return state?.categoriesStore?.byCityCode?.[cityCode];
 };

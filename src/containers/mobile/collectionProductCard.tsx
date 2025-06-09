@@ -47,6 +47,7 @@ interface Props {
 	overrideDescriptors?: boolean;
 	pageType?: typeof PAGE_TYPE;
 	onInfoClick?: (productId: number) => void;
+	disableRatingsLabel?: boolean;
 }
 
 const DATA_SECTION_MAP = {
@@ -77,6 +78,7 @@ const CollectionProductCardComponent = (props: Props) => {
 		showMetaLabel = true,
 		overrideDescriptors = false,
 		pageType = PAGE_TYPE.COLLECTION,
+		disableRatingsLabel = false,
 	} = props;
 
 	let productCardInfo = productCardInfoProps;
@@ -247,6 +249,7 @@ const CollectionProductCardComponent = (props: Props) => {
 			showMetaLabel={showMetaLabel}
 			overrideDescriptors={overrideDescriptors}
 			onMoreInfoClick={onInfoClick ? handleMoreInfo : undefined}
+			disableRatingsLabel={disableRatingsLabel}
 		/>
 	);
 };

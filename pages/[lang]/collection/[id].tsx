@@ -16,6 +16,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import useCSRLongform from 'Hooks/useCSRLongform';
 import { sendVariableToDataLayer, trackPageView } from 'Utils/analytics';
 import {
+	canShowRatingsLabelInProductsCard,
 	doesCollectionHavePinnedCards,
 	getCollectionCanonicalUrl,
 	getCollectionSectionTGIDs,
@@ -48,7 +49,9 @@ import {
 	getCurrentCity,
 	getDeviceType,
 	getPoiInfo,
+	getProductCard,
 	getProductIdListByCollectionId,
+	getProductListByParams,
 } from 'Utils/stateUtils';
 import {
 	addQueryParamsToUrl,
@@ -81,6 +84,7 @@ import {
 import { fetchProductCardsByCollectionId } from 'Thunks/productList';
 import { fetchReviewsByCollection } from 'Thunks/review';
 import { changeCity, receivePrimaryCityCode } from 'Actions/city';
+import { setCollectionProductCardsRatingsLabelVisibility } from 'Actions/collections';
 import { changePage } from 'Actions/page';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import {
@@ -746,12 +750,31 @@ CollectionsPage.getInitialProps = async ({
 	}
 
 	const collectionInfo = store.getState()['collectionsStore']['byId'][id];
+	const productList = getProductListByParams(
+		store.getState(),
+		cityCode,
+		paginationParams,
+	);
+	const productCards = productList.productIds.map((productId: number) =>
+		getProductCard(store.getState(), productId),
+	);
+
 	if (collectionInfo && collectionInfo.apiError) {
 		const {
 			apiError: { statusCode },
 		} = collectionInfo;
 		return renderError(res, statusCode);
 	}
+
+	const showRatingsLabelsInCollectionProductCards =
+		canShowRatingsLabelInProductsCard(productCards);
+
+	store.dispatch(
+		setCollectionProductCardsRatingsLabelVisibility({
+			collectionId: id,
+			showLabel: showRatingsLabelsInCollectionProductCards,
+		}),
+	);
 
 	const {
 		title,

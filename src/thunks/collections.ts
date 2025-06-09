@@ -5,6 +5,7 @@ import type { ThunkAction } from 'redux-thunk';
 
 import { notify } from 'Components/common/notify';
 
+import { canShowRatingsLabelInProductsCard } from 'Utils/collectionsUtils';
 import mapNewToOldCollectionCard from 'Utils/converters/collectionCard';
 import mapNewToOldProductCard from 'Utils/converters/productCard';
 import {
@@ -416,6 +417,9 @@ export const fetchCollectionById =
 						url,
 					}),
 				);
+
+				const canShowRatingsLabel =
+					canShowRatingsLabelInProductsCard(tourGroups);
 
 				dispatch(receiveProducts({ productCards: tourGroups }));
 			})

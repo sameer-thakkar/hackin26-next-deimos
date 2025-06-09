@@ -1,3 +1,4 @@
+
 import { getProductListDetails } from 'Utils/categoryUtils';
 
 import { ANALYTICS_PROPERTIES, COLLECTION_PAGE } from 'Constants/analytics';

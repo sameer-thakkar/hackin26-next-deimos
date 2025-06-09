@@ -523,6 +523,7 @@ const CollectionsPage = ({
 									productId === highlightTGID
 								}
 								productCardPosition={index + 1}
+								disableRatingsLabel={!ratingsInfo.showLabel}
 							/>
 						))}
 					</SectionContainer>

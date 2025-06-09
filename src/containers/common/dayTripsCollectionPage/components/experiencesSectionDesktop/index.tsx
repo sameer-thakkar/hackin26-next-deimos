@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 
@@ -48,6 +48,8 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 		highlightTGID,
 		hasValidHighlightedTGID,
 	} = props;
+
+	const { ratingsInfo } = collectionsInfo;
 
 	const firstContainerRef = useRef<HTMLDivElement | null>(null);
 	const secondContainerRef = useRef<HTMLDivElement | null>(null);
@@ -163,6 +165,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 									hasValidHighlightedTGID &&
 									productId === highlightTGID
 								}
+								disableRatingsLabel={!ratingsInfo.showLabel}
 							/>
 						),
 					)}
@@ -193,6 +196,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 										hasValidHighlightedTGID &&
 										productId === highlightTGID
 									}
+									disableRatingsLabel={!ratingsInfo.showLabel}
 								/>
 							),
 						)}
@@ -218,6 +222,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 								showMetaLabel: false,
 								overrideDescriptors: true,
 								pageType: PAGE_TYPE.DAY_TRIPS_COLLECTION,
+								disableRatingsLabel: !ratingsInfo.showLabel,
 							}),
 						)}
 						columns={3}
@@ -245,6 +250,7 @@ const ExperiencesSection = (props: TExperiencesSectionProps) => {
 									showMetaLabel: false,
 									overrideDescriptors: true,
 									pageType: PAGE_TYPE.DAY_TRIPS_COLLECTION,
+									disableRatingsLabel: !ratingsInfo.showLabel,
 								}),
 							)}
 							columns={3}
