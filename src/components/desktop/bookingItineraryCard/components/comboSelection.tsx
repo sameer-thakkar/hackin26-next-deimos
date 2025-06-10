@@ -16,7 +16,7 @@ import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
-import { getPricePayableBreakup } from 'Utils/bookingFlowUtils';
+import { getPricePayableBreakup, isFlexiStart } from 'Utils/bookingFlowUtils';
 import {
 	getTourSelectionState,
 	shouldTriggerDateAnimation,
@@ -26,13 +26,13 @@ import {
 	formatTime,
 	formatTimeSuffix,
 	getDateDayAndMonth,
+	getHumanReadableTime,
 } from 'Utils/dateUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -249,10 +249,20 @@ const TourSelectionDetail = ({
 		pricing?.sortedInventoryDatesByTour?.[tour.id]?.[0] ===
 			selectedTourDate;
 	const { date, month, day } = getDateDayAndMonth(selectedTourDate ?? '');
-	const time =
-		selectedTourTime === FLEXIBLE_START_TIME
-			? null
-			: formatTimeSuffix(formatTime(selectedTourTime));
+	const isFlexiTimeTour = isFlexiStart(tour);
+
+	const { inventoryMapByTourDate } = pricing;
+	const inventoryTimeSlots =
+		inventoryMapByTourDate?.[tour.id]?.[selectedTourDate];
+
+	const { startTime, endTime } =
+		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
+	const formattedStartTime = getHumanReadableTime(startTime);
+	const formattedEndTime = getHumanReadableTime(endTime);
+
+	const time = isFlexiTimeTour
+		? `${formattedStartTime} - ${formattedEndTime}`
+		: formatTimeSuffix(formatTime(selectedTourTime));
 
 	return (
 		<DescriptionLayout

@@ -12,6 +12,7 @@ import { DateCard } from 'Components/common/dateCard';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
+import { isFlexiStart } from 'Utils/bookingFlowUtils';
 import {
 	getPeopleDisplayDescription,
 	getTotalGuestCount,
@@ -22,11 +23,11 @@ import {
 	formatTime,
 	formatTimeSuffix,
 	getDateDayAndMonth,
+	getHumanReadableTime,
 } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
-import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { Heading, RowLayout, Text } from './style';
@@ -84,10 +85,20 @@ const TourDetails = ({
 	const { selectedTourDate, selectedTourTime } = selectionState;
 
 	const { date, month, day } = getDateDayAndMonth(selectedTourDate);
-	const time =
-		selectedTourTime === FLEXIBLE_START_TIME
-			? null
-			: formatTimeSuffix(formatTime(selectedTourTime));
+	const isFlexiTimeTour = isFlexiStart(tour);
+
+	const { inventoryMapByTourDate } = pricing;
+	const inventoryTimeSlots =
+		inventoryMapByTourDate?.[tour.id]?.[selectedTourDate];
+
+	const { startTime, endTime } =
+		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
+	const formattedStartTime = getHumanReadableTime(startTime);
+	const formattedEndTime = getHumanReadableTime(endTime);
+
+	const time = isFlexiTimeTour
+		? `${formattedStartTime} - ${formattedEndTime}`
+		: formatTimeSuffix(formatTime(selectedTourTime));
 
 	const firstAvailableTourDate =
 		pricing?.sortedInventoryDatesByTour?.[tourId]?.[0];
