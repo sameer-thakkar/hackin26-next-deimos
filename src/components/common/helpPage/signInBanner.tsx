@@ -1,14 +1,16 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import Link from 'next/link';
+import { useRouter } from 'next/router';
 
 import { Button, Text } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
 import { css } from '@headout/pixie/css';
 
+import SkeletonLoader from 'Components/common/skeletonLoader';
+
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
-import { getUser } from 'Utils/stateUtils';
+import { getUser, getUserFetchStatus } from 'Utils/stateUtils';
 
 import { openLoginModal } from 'Actions/user';
 
@@ -18,15 +20,48 @@ import { strings } from 'Constants/strings';
 
 export const SignInBanner = () => {
 	const dispatch = useDispatch();
+	const router = useRouter();
 	const isMobile = !PlatformUtils.isDesktop();
 	const user = useSelector(getUser);
+	const isUserLoading = useSelector(getUserFetchStatus);
 
 	const handleCTAClick = () => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.SIGN_IN_INITIATED,
-		});
-		dispatch(openLoginModal());
+		if (user) {
+			router.push('/profile/booking');
+		} else {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SIGN_IN_INITIATED,
+			});
+			dispatch(openLoginModal());
+		}
 	};
+
+	if (isUserLoading) {
+		return (
+			<div className={signInBannerStyle}>
+				<div className='banner-content'>
+					<div className='banner-text'>
+						<SkeletonLoader
+							width={isMobile ? '200px' : '300px'}
+							height='24px'
+							margin='0 0 8px 0'
+						/>
+						<SkeletonLoader
+							width={isMobile ? '150px' : '250px'}
+							height='16px'
+							margin='0 0 16px 0'
+						/>
+						<SkeletonLoader width='120px' height='32px' />
+					</div>
+					<SkeletonLoader
+						width={isMobile ? '140px' : '280px'}
+						height={isMobile ? '140px' : '176px'}
+						margin='0'
+					/>
+				</div>
+			</div>
+		);
+	}
 
 	return (
 		<div className={signInBannerStyle}>
@@ -36,29 +71,21 @@ export const SignInBanner = () => {
 						{strings.SIGN_IN_BANNER.HEADING}
 					</Text>
 					<Text className='banner-subtext'>
-						{user ? (
-							<>
-								<Link
-									href='/profile/booking'
-									className='banner-link'
-								>
-									{strings.SIGN_IN_BANNER.CLICK_HERE}{' '}
-								</Link>
-								{strings.SIGN_IN_BANNER.MY_BOOKINGS_SUBTEXT}{' '}
-							</>
-						) : (
-							strings.SIGN_IN_BANNER.SUBTEXT
-						)}
+						{user
+							? strings.SIGN_IN_BANNER.MY_BOOKINGS_SUBTEXT
+							: strings.SIGN_IN_BANNER.SUBTEXT}
 					</Text>
-					{!user && (
-						<Button
-							as='button'
-							size='small'
-							primaryText={strings.SIGN_IN_BANNER.BUTTON}
-							className={`banner-signin-btn`}
-							onClick={handleCTAClick}
-						/>
-					)}
+					<Button
+						as='button'
+						size='small'
+						primaryText={
+							user
+								? strings.SIGN_IN_BANNER.MY_BOOKINGS
+								: strings.SIGN_IN_BANNER.BUTTON
+						}
+						className={`banner-signin-btn`}
+						onClick={handleCTAClick}
+					/>
 				</div>
 				<Image
 					url={SIGN_IN_BANNER_IMAGE_URL.DESKTOP}

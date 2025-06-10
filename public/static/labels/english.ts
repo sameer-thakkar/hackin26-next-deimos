@@ -3339,9 +3339,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SUBTEXT:
 			'Sign in to view ticket, modify booking, or get help from our team.',
 		BUTTON: 'Sign in',
-		CHECK: 'Check',
 		MY_BOOKINGS_SUBTEXT:
-			'to view your tickets, modify booking, or get help from our team.',
-		CLICK_HERE: 'Click here',
+			'Check My Bookings to view your tickets, modify booking, or get help from our team.',
+		MY_BOOKINGS: 'My Bookings',
 	},
 };

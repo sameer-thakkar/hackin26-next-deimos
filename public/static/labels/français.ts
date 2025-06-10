@@ -3821,7 +3821,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		BUTTON: 'Se connecter',
 		CHECK: 'Voir',
 		MY_BOOKINGS_SUBTEXT:
-			'pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
-		CLICK_HERE: 'Cliquez ici',
+			'Voir Mes billets pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
+		MY_BOOKINGS: 'Mes billets',
 	},
 };

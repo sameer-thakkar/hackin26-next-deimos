@@ -3782,7 +3782,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		BUTTON: 'Entrar',
 		CHECK: 'Ver',
 		MY_BOOKINGS_SUBTEXT:
-			'para ver os seus bilhetes, modificar a reserva ou obter ajuda da nossa equipa.',
-		CLICK_HERE: 'Clique aqui',
+			'Ver Meus bilhetes para ver os seus bilhetes, modificar a reserva ou obter ajuda da nossa equipa.',
+		MY_BOOKINGS: 'Meus bilhetes',
 	},
 };

@@ -3767,7 +3767,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		BUTTON: 'Entrar',
 		CHECK: 'Ver',
 		MY_BOOKINGS_SUBTEXT:
-			'para ver tus entradas, modificar la reserva o recibir ayuda de nuestro equipo.',
-		CLICK_HERE: 'Haz clic aquí',
+			'Consulta Mis entradas para ver tus tickets, modificar la reserva o recibir ayuda de nuestro equipo.',
+		MY_BOOKINGS: 'Mis entradas',
 	},
 };

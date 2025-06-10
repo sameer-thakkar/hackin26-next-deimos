@@ -3162,7 +3162,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		BUTTON: 'Meld je aan',
 		CHECK: 'Bekijk',
 		MY_BOOKINGS_SUBTEXT:
-			'om je tickets te bekijken, je boeking te wijzigen of hulp van ons team te krijgen.',
-		CLICK_HERE: 'Klik hier',
+			'Bekijk Mijn tickets om je tickets te bekijken, je boeking te wijzigen of hulp van ons team te krijgen.',
+		MY_BOOKINGS: 'Mijn tickets',
 	},
 };

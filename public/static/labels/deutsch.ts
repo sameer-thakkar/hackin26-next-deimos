@@ -3714,7 +3714,7 @@ export const DE = {
 		BUTTON: 'Anmelden',
 		CHECK: 'Überprüfen',
 		MY_BOOKINGS_SUBTEXT:
-			'um Ihre Tickets anzusehen, Ihre Buchung zu ändern oder Hilfe von unserem Team zu erhalten.',
-		CLICK_HERE: 'Klicken Sie hier',
+			'Überprüfen Sie Meine Buchungen, um Ihre Tickets anzuzeigen, Ihre Buchung zu ändern oder Hilfe von unserem Team zu erhalten.',
+		MY_BOOKINGS: 'Meine Buchungen',
 	},
 };

@@ -3760,7 +3760,7 @@ export const IT = {
 		BUTTON: 'Accedi',
 		CHECK: 'Controlla',
 		MY_BOOKINGS_SUBTEXT:
-			'per visualizzare i tuoi biglietti, modificare la prenotazione o ricevere assistenza dal nostro team.',
-		CLICK_HERE: 'Clicca qui',
+			'Visualizza I tuoi biglietti per visualizzare i tuoi biglietti, modificare la prenotazione o ricevere assistenza dal nostro team.',
+		MY_BOOKINGS: 'I tuoi biglietti',
 	},
 };
