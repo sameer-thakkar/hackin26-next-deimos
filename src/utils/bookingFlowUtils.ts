@@ -3,6 +3,8 @@ import Router from 'next/router';
 import groupBy from 'lodash.groupby';
 import Cookies from 'nookies';
 
+import type { TPropertiesSelectionState } from 'Containers/desktop/sharedAirportTransfers/interface';
+
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
@@ -103,6 +105,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { findMatchingToursBasedOnSelection } from './sharedAirportTransfer/filteringUtils';
+import type { TTourIdPropertiesMap } from './sharedAirportTransfer/types';
 import fetchWrapper from './fetchWrapper';
 
 export const getSelectionStateQuery = ({
@@ -2688,11 +2692,28 @@ export const getPropertyToursFiltered = ({
 	variantsList,
 	filterSelected,
 	filterType,
+	pointToPointTransferState,
 }: {
 	variantsList: any;
 	filterSelected?: string;
 	filterType: string;
+	pointToPointTransferState?: {
+		isPointToPointTransfer: boolean;
+		selectionState: TPropertiesSelectionState;
+		tourIdPropertiesMap: TTourIdPropertiesMap;
+	};
 }) => {
+	if (pointToPointTransferState?.isPointToPointTransfer) {
+		const matchingTourIds = findMatchingToursBasedOnSelection(
+			pointToPointTransferState.tourIdPropertiesMap,
+			pointToPointTransferState.selectionState,
+		);
+
+		return variantsList.filter((variant: any) => {
+			return matchingTourIds.includes(variant.tourId);
+		});
+	}
+
 	return variantsList.filter((variant: any) => {
 		const filterList = variant?.tour?.additionalPropertiesV2
 			?.filter((item: any) => item.type === filterType)

@@ -221,12 +221,6 @@ export const SharedAirportTransferSelectScreenDesktop = () => {
 		withSimulateLoading()();
 	}, [selectedDate]);
 
-	useEffect(() => {
-		if (!isSingleTime) {
-			setShouldScrollToTimeSelection(true);
-		}
-	}, [isSingleTime]);
-
 	// Tracking
 	useEffect(() => {
 		const { listingPrice } = product;

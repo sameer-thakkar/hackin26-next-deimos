@@ -8,7 +8,13 @@ import { getVariantId } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { findMatchingToursBasedOnSelection } from 'Utils/sharedAirportTransfer/filteringUtils';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
-import { getInventoryMap, getPricing, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getInventoryMap,
+	getPriceFetchingStatus,
+	getPricing,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import {
 	setBookingSlot,
@@ -24,6 +30,7 @@ import { ClassCard } from './card';
 import { CardSkeletonLoader } from './skeletonLoader';
 import { ClassCardsContainer } from './style';
 import { priceOf, sortTiers } from './utils';
+import { VariantCardsSlider } from './VariantCardsSlider';
 
 export const ClassCards = ({
 	possibleTiers,
@@ -49,6 +56,8 @@ export const ClassCards = ({
 		inventoryMap: getInventoryMap(state, productId),
 		pricing: getPricing(state, productId),
 		product: getProduct(state, productId),
+		isPriceFetchInProgress: getPriceFetchingStatus(state, productId),
+		filterValue: getBooking(state, productId)?.filterValue,
 	}));
 
 	const dispatch = useDispatch();
@@ -169,6 +178,17 @@ export const ClassCards = ({
 			});
 		}, 350); // ~300ms is the duration of the card load animation
 	};
+
+	if (cardsData?.length > 2) {
+		return (
+			<VariantCardsSlider
+				selectedDate={selectedDate}
+				selectedTourId={selectedTourId}
+				selectionState={selectionState}
+				tourIdPropertiesMap={tourIdPropertiesMap}
+			/>
+		);
+	}
 
 	return (
 		<ClassCardsContainer

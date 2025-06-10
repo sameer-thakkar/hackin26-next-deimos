@@ -84,6 +84,7 @@ const VariantCardList = ({
 	filterType,
 	openRnplKnowMoreModal,
 	shallowRouteToNextStepOnVariantClick = false,
+	pointToPointTransferState,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
@@ -252,6 +253,7 @@ const VariantCardList = ({
 			variantsList: sortedVariantList,
 			filterSelected,
 			filterType,
+			pointToPointTransferState,
 		});
 
 		if (isLoadingInventory || showLoading) {

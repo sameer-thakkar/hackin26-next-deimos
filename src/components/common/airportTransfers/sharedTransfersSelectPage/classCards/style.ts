@@ -276,3 +276,12 @@ export const VariantInfo = styled.div<{
 		}
 	}
 `;
+
+export const VariantCardListContainer = styled.div`
+	margin-bottom: 1.5rem;
+
+	#slides-wrapper .slides-wrapper {
+		padding-left: 0.125rem;
+		overflow: visible;
+	}
+`;

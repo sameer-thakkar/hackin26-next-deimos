@@ -45,12 +45,15 @@ import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import { fetchPricingForRange } from 'Thunks/pricing';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { getTicketLabel } from './airportTransfers/sharedTransfersSelectPage/classCards/utils';
 import { VariantLevelBooster } from './scarcityBoosters/VariantLevelBooster';
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
@@ -272,19 +275,23 @@ const VariantCard = ({
 		},
 	} = useScarcityBoosters();
 
-	const { selectedVariantId, pricing, product, hsid } = useSelector(state => {
-		const selectedVariantId = getSelectedVariantId(state, id);
-		const pricing = getPricing(state, id);
-		const product = getProduct(state, id);
-		const hsid = getSandboxID(state);
+	const { selectedVariantId, pricing, product, hsid, flowType } = useSelector(
+		state => {
+			const selectedVariantId = getSelectedVariantId(state, id);
+			const pricing = getPricing(state, id);
+			const product = getProduct(state, id);
+			const hsid = getSandboxID(state);
+			const flowType = product?.flowType;
 
-		return {
-			selectedVariantId,
-			pricing,
-			product,
-			hsid,
-		};
-	});
+			return {
+				selectedVariantId,
+				pricing,
+				product,
+				hsid,
+				flowType,
+			};
+		},
+	);
 
 	const usingScarcityBoosters =
 		getABTestingVariantBySandboxId(
@@ -514,6 +521,25 @@ const VariantCard = ({
 			toursWithTopLevelXTicketsLeft[tourId]) &&
 		isSingleTime;
 
+	const variantNameToShow = (() => {
+		if (
+			flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT ||
+			flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER
+		) {
+			return getTicketLabel({
+				isAvailable,
+				isFullWidth: false,
+				tier: tour?.additionalPropertiesV2?.find(
+					(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
+				)?.value,
+				variantName,
+				strings,
+			});
+		}
+
+		return variantName ? variantName : name;
+	})();
+
 	return (
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
@@ -568,7 +594,7 @@ const VariantCard = ({
 								: TYPE_LABELS.HEADING_SMALL
 						}
 					>
-						{variantName ? variantName : name}
+						{variantNameToShow}
 						<Conditional
 							if={hideVariantDetails && showClosestAvailable}
 						>
