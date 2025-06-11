@@ -1002,7 +1002,7 @@ const RO_STRINGS_MAP = {
 	},
 	SELECT_OPTION: 'Selectați o opțiune',
 	PLEASE_SELECT: 'Vă rugăm să faceți o selecție',
-	TOP_COLLECTIONS: 'Colecții de top',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Cele mai bune activități din întreaga lume',
 	COLLECTIONS_IN: 'Colecții în {0}',
 	EXPERIENCES_IN: '{0} Experiențe în {1}',
 	DOWNLOAD_APPS: {

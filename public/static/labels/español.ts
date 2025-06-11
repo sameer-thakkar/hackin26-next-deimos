@@ -1588,7 +1588,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	TOP_COLLECTIONS_IN: 'Las mejores colecciones en {0}',
 	COLLECTIONS_IN: 'Colecciones en {0}',
 	EXPERIENCES_IN: '{0} Experencias en {1}',
-	TOP_COLLECTIONS: 'Experiencias más populares',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Las mejores experiencias del mundo',
 
 	DOWNLOAD_APPS: {
 		TITLE: 'Descarga la app Headout y ahorra un 80 %',

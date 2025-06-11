@@ -74,8 +74,9 @@ export const overviewRecipe = sva({
 			boxShadow: '[0px -2px 12px 0px #0000001A]',
 		},
 		highlightLabel: {
-			padding:
-				'[0 token(spacing.space.24) token(spacing.space.6) token(spacing.space.24)]',
+			paddingLeft: 'space.24',
+			paddingRight: 'space.24',
+			paddingBottom: 'space.6',
 		},
 		highlightsContainer: {
 			marginX: '-space.24',
@@ -97,7 +98,8 @@ export const overviewRecipe = sva({
 			},
 		},
 		planYourVisitLabel: {
-			padding: '[0 token(spacing.space.16)]',
+			paddingLeft: 'space.16',
+			paddingRight: 'space.16',
 		},
 	},
 });

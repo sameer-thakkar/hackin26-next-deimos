@@ -992,7 +992,7 @@ export const RU = {
 	},
 	SELECT_OPTION: 'Выберите вариант',
 	PLEASE_SELECT: 'Пожалуйста, сделайте выбор',
-	TOP_COLLECTIONS: 'Лучшие коллекции',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Лучшие развлечения по всему миру',
 	COLLECTIONS_IN: 'Коллекции в {0}',
 	EXPERIENCES_IN: '{0} Experiences in {1}',
 	DOWNLOAD_APPS: {

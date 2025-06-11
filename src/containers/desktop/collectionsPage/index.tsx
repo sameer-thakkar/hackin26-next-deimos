@@ -773,6 +773,7 @@ const CollectionsPage = ({
 					<ReviewSection
 						collection={id}
 						isDesktop
+						ratingPosition='right'
 						city={
 							cityCode !== currentCityCode
 								? currentCityCode

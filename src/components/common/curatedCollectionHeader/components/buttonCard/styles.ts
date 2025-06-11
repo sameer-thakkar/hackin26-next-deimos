@@ -12,6 +12,8 @@ export const buttonCardRecipe = sva({
 			alignItems: 'center',
 			width: 'fit-content',
 			cursor: 'default',
+			boxShadow: '[0px 2px 12px 0px token(colors.core.grey.200)]',
+			marginY: 'space.12',
 		},
 		content: {
 			display: 'flex',
@@ -55,6 +57,7 @@ export const buttonCardRecipe = sva({
 				root: {
 					transform: '[scale(0.95)]',
 					transition: '[transform 0.1s ease-in-out]',
+					boxShadow: 'none',
 				},
 			},
 		},

@@ -336,7 +336,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 								handleResultsClick={handleResultsClick}
 							/>
 							<SearchResults
-								title={strings.TOP_COLLECTIONS}
+								title={strings.TOP_THINGS_TO_DO_WORLDWIDE}
 								results={detailedCollectionData}
 								numberOfResults={5}
 								isRecentSearches

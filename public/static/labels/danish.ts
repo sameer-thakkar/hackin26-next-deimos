@@ -979,7 +979,7 @@ export const DA = {
 	},
 	SELECT_OPTION: 'Vælg en valgmulighed',
 	PLEASE_SELECT: 'Foretag venligst et valg',
-	TOP_COLLECTIONS: 'De bedste samlinger',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'De bedste oplevelser i hele verden',
 	COLLECTIONS_IN: 'Samlinger i {0}',
 	EXPERIENCES_IN: '{0} oplevelser i {1}',
 	DOWNLOAD_APPS: {

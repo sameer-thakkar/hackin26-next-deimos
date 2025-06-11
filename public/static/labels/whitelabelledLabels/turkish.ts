@@ -998,7 +998,7 @@ const TR_STRINGS_MAP = {
 	},
 	SELECT_OPTION: 'Bir seçenek belirleyin',
 	PLEASE_SELECT: 'Lütfen bir seçim yapın',
-	TOP_COLLECTIONS: 'En İyi Koleksiyonlar',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Dünya çapında en popüler aktiviteler',
 	COLLECTIONS_IN: '{0} Konumundaki Koleksiyonlar',
 	EXPERIENCES_IN: '{1} Konumundaki {0} Deneyimler',
 	DOWNLOAD_APPS: {

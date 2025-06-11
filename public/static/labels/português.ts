@@ -1556,7 +1556,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	SELECT_OPTION: 'Selecionar uma opção',
 	PLEASE_SELECT: 'Selecione uma opção',
-	TOP_COLLECTIONS: 'Melhores coleções',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'As melhores experiências do mundo',
 	EXPERIENCES_IN: '{0} experiências em {1}',
 	TOP_COLLECTIONS_IN: 'Melhores coleções em {0}',
 

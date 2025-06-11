@@ -43,7 +43,7 @@ export const curatedCollectionHeaderRecipe = sva({
 		details: {
 			display: 'flex',
 			flexDirection: 'column',
-			gap: 'space.16',
+			gap: 'space.4',
 		},
 		header: {
 			textStyle: 'display.medium',
@@ -111,7 +111,8 @@ export const curatedCollectionHeaderRecipe = sva({
 		isMobile: {
 			true: {
 				root: {
-					padding: '[token(spacing.space.16) 0]',
+					paddingTop: 'space.16',
+					paddingBottom: 'space.4',
 				},
 				content: {
 					minWidth: 'auto',
@@ -121,7 +122,7 @@ export const curatedCollectionHeaderRecipe = sva({
 				},
 				details: {
 					overflow: 'hidden',
-					gap: 'space.16',
+					gap: 'space.4',
 				},
 				textContent: {
 					padding: '[0 token(spacing.space.16)]',

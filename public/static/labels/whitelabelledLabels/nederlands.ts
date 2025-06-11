@@ -1190,7 +1190,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
 	COLLECTIONS_IN: 'Collecties in {0}',
 	EXPERIENCES_IN: '{0} Ervaringen in {1}',
-	TOP_COLLECTIONS: 'Topcollecties',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Topervaringen wereldwijd',
 
 	DOWNLOAD_APPS: {
 		TITLE: 'Bespaar tot 80% met de #{domainCapitalised}-app',

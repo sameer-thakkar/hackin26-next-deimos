@@ -1622,7 +1622,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PLEASE_SELECT: 'Veuillez sélectionner',
 	COLLECTIONS_IN: 'Collections à {0}',
 	EXPERIENCES_IN: '{0} expériences en matière de {1}',
-	TOP_COLLECTIONS: 'Meilleures collections',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Principales activités dans le monde',
 	TOP_COLLECTIONS_IN: 'Meilleures collections à {0}',
 
 	DOWNLOAD_APPS: {

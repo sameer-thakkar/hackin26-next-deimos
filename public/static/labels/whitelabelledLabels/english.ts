@@ -1000,8 +1000,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CURRENCY: 'Currency',
 	POPULAR_CURRENCIES: 'Popular currencies',
 	MORE_CURRENCIES: 'More currencies',
-	SELECT_LANGUAGE: 'Select Language',
-	SELECT_CURRENCY: 'Select Currency',
+	SELECT_LANGUAGE: 'Select language',
+	SELECT_CURRENCY: 'Select currency',
 
 	// Search Bar
 	SEARCH_BAR: {
@@ -1192,7 +1192,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Search all experiences and destinations',
 		HEADING_MOBILE: 'Search experiences',
-		CLOSE_CITIES: 'Top Destinations Near You',
+		CLOSE_CITIES: 'Top destinations near you',
 		RECENT_SEARCHES: 'Recently searched',
 	},
 
@@ -1212,7 +1212,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SELECT_OPTION: 'Select an option',
 	PLEASE_SELECT: 'Please make a selection',
-	TOP_COLLECTIONS: 'Top Collections',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Top things to do worldwide',
 	COLLECTIONS_IN: 'Collections in {0}',
 	EXPERIENCES_IN: '{0} Experiences in {1}',
 

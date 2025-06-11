@@ -975,7 +975,7 @@ export const NO = {
 	},
 	SELECT_OPTION: 'Velg et alternativ',
 	PLEASE_SELECT: 'Vennligst velg et alternativ',
-	TOP_COLLECTIONS: 'Populære samlinger',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'De beste opplevelsene over hele verden',
 	COLLECTIONS_IN: 'Samlinger i {0}',
 	EXPERIENCES_IN: '{0} opplevelser i {1}',
 	DOWNLOAD_APPS: {

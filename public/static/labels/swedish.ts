@@ -980,7 +980,7 @@ export const SV = {
 	},
 	SELECT_OPTION: 'Välj ett alternativ',
 	PLEASE_SELECT: 'Gör ett val',
-	TOP_COLLECTIONS: 'De bästa samlingarna',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'De bästa upplevelserna över hela världen',
 	COLLECTIONS_IN: 'Samlingar i {0}',
 	EXPERIENCES_IN: '{0} Upplevelser i {1}',
 	DOWNLOAD_APPS: {

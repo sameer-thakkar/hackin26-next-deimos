@@ -1517,7 +1517,7 @@ const DE_STRINGS_MAP = {
 	EXPERIENCES_IN: '{0} Erlebnisse in {1}',
 	TOP_COLLECTIONS_IN: 'Top-Kategorien in {0}',
 
-	TOP_COLLECTIONS: 'Die besten Kategorien',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Top-Erlebnisse weltweit',
 
 	DOWNLOAD_APPS: {
 		TITLE: 'Sparen Sie bis zu 80 % mit der #{domainCapitalised} App',
@@ -3680,7 +3680,7 @@ const DE_STRINGS_MAP = {
 	},
 
 	SAVED_CARDS: {
-		TITLE: 'Gespeicherte karten',
+		TITLE: 'Gespeicherte Karten',
 		CHECKBOX: {
 			LABEL: 'Speichern Sie Ihre Kartendaten sicher für zukünftige Zahlungen.',
 			KNOW_MORE: 'Weitere Infos',

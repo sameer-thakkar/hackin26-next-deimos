@@ -1349,6 +1349,7 @@ const CollectionsPage = ({
 			<LazyComponent>
 				<ReviewSection
 					collection={id}
+					ratingPosition='right'
 					city={cityCode !== currentCityCode ? currentCityCode : null}
 				/>
 			</LazyComponent>

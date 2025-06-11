@@ -1004,7 +1004,7 @@ const PL_STRINGS_MAP = {
 	},
 	SELECT_OPTION: 'Wybierz opcję',
 	PLEASE_SELECT: 'Dokonaj wyboru',
-	TOP_COLLECTIONS: 'Popularne kolekcje',
+	TOP_THINGS_TO_DO_WORLDWIDE: 'Popularne atrakcje z całego świata',
 	COLLECTIONS_IN: 'Kolekcje w: {0}',
 	EXPERIENCES_IN: 'Aktywności w: {1} ({0})',
 	DOWNLOAD_APPS: {
