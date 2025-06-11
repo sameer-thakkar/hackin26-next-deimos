@@ -1671,6 +1671,10 @@ export const TR = {
 		RECIEVE_CONFIRMATION: 'Onay ve sürücü bilgilerini edinin',
 		MEET_DRIVER: 'Sürücünüzle buluşun',
 		ENJOY_RIDE: 'Yolculuğunuzun tadını çıkarın',
+		NO_OPTIONS_SEARCH: 'Aramanızla eşleşen sonuç bulunamadı.',
+		EDIT_SEARCH_NUDGE:
+			'Seçtiğiniz saati veya konumu düzenleyerek uygun seçenekleri görüntüleyin',
+		EDIT_SELECTION: 'Tercihlerimi değiştir',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Headout cüzdan ile kredilerinize erişin',
@@ -2062,6 +2066,30 @@ export const TR = {
 		CANCEL_DESC:
 			'Bu işlem, mevcut rezervasyonunuzu iptal eder. Yeriniz diğer ziyaretçiler için açılacak ve yeniden rezervasyon yapmanız gerekecektir. Kontenjan garantisi yoktur.',
 		RETRY_PAYEMENT_WITH: 'Ödemeyi farklı bir yöntemle tamamlayın',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Şirket bilgileri',
+		LEGAL_INFO: {
+			title: 'Yasal bilgilendirme',
+			ENTITY_NAME: 'Yasal ünvan',
+			ADDRESS: 'Tebligat adresi',
+			AUTH_REP: 'Yetkili temsilci',
+			REG_NO: 'Şirket sicil numarası',
+			TIN: 'Vergi Kimlik Numarası (VKN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Yasal uyarı',
+			content:
+				'Tüm yasal yazışmalar, e-posta veya posta yoluyla Hukuk Departmanımıza iletilmelidir:',
+			EMAIL_ADD: 'E-posta adresi',
+			POSTAL_ADD: 'Posta adresi',
+		},
+		ODR: {
+			title: 'Çevrimiçi Uyuşmazlık Çözümü (ODR)',
+			content:
+				"Headout, herhangi bir tüketici hakem heyeti önünde uyuşmazlık çözümüne katılma yükümlülüğü altında değildir ve bu yönde bir taahhütte bulunmamaktadır. Ancak, AB mevzuatı uyarınca, tüketiciler Avrupa Komisyonu'nun Çevrimiçi Uyuşmazlık Çözümü Platformu'na (ODR) bu bağlantı üzerinden erişim sağlayabilirler:",
+		},
 	},
 
 	SAVED_CARDS: {

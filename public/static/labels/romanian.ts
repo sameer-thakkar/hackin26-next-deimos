@@ -1685,6 +1685,10 @@ export const RO = {
 		RECIEVE_CONFIRMATION: 'Primiți confirmarea și detaliile despre șofer',
 		MEET_DRIVER: 'Întâlniți-vă șoferul',
 		ENJOY_RIDE: 'Bucurați-vă de drum',
+		NO_OPTIONS_SEARCH: 'Nicio opțiune nu se potrivește cu căutarea dvs.',
+		EDIT_SEARCH_NUDGE:
+			'Încercați să editați ora sau locația pentru a vedea opțiunile disponibile',
+		EDIT_SELECTION: 'editare selecție',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Accesați-vă creditele cu portofelul Headout',
@@ -2081,6 +2085,30 @@ export const RO = {
 		CANCEL_DESC:
 			'Aceasta acțiune va elibera locul, făcându-l disponibil pentru alte persoane. Va fi nevoie să rezervați din nou locul dorit, iar disponibilitatea pe viitor nu este garantată.',
 		RETRY_PAYEMENT_WITH: 'Reîncercați să efectuați plata cu',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Detalii companie',
+		LEGAL_INFO: {
+			title: 'Informații legale',
+			ENTITY_NAME: 'Denumirea entității juridice',
+			ADDRESS: 'Adresa de corespondență',
+			AUTH_REP: 'Reprezentant autorizat',
+			REG_NO: 'Număr de înregistrare a companiei',
+			TIN: 'Cod de identificare fiscală (CIF)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Notificare legală',
+			content:
+				'Toată corespondența juridică trebuie trimisă către Departamentul Juridic prin e-mail sau poștă:',
+			EMAIL_ADD: 'Adresa de e-mail',
+			POSTAL_ADD: 'Adresă poștală',
+		},
+		ODR: {
+			title: 'Soluționare online a litigiilor (ODR)',
+			content:
+				'Headout nu dorește și nu este obligată să participe la proceduri de soluționare a litigiilor în fața unei comisii de arbitraj pentru consumatori. Cu toate acestea, în conformitate cu reglementările UE, puteți accesa platforma Comisiei Europene pentru Soluționarea Online a Litigiilor (ODR) la următorul link:',
+		},
 	},
 
 	SAVED_CARDS: {

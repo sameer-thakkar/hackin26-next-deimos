@@ -1664,6 +1664,10 @@ export const SV = {
 		RECIEVE_CONFIRMATION: 'Få bokningsbekräftelse och förarinformation',
 		MEET_DRIVER: 'Möt upp din förare',
 		ENJOY_RIDE: 'Njut av turen',
+		NO_OPTIONS_SEARCH: 'Sökningen matchar inte några alternativ',
+		EDIT_SEARCH_NUDGE:
+			'Prova att redigera din valda tid eller plats för att se tillgängliga alternativ',
+		EDIT_SELECTION: 'redigera mitt val',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Få tillgång till dina krediter med Headout-plånboken',
@@ -2057,6 +2061,30 @@ export const SV = {
 		CANCEL_DESC:
 			'Detta frigör din nuvarande plats och gör den tillgänglig för andra. Du måste då boka om den önskade platsen och framtida tillgänglighet kan inte garanteras.',
 		RETRY_PAYEMENT_WITH: 'Försök att betala igen med',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Företagsuppgifter',
+		LEGAL_INFO: {
+			title: 'Juridisk information',
+			ENTITY_NAME: 'Namn på juridisk enhet',
+			ADDRESS: 'Korrespondensadress',
+			AUTH_REP: 'Auktoriserad representant',
+			REG_NO: 'Organisationsnummer',
+			TIN: 'Skatteregistreringsnummer (TIN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Juridisk information',
+			content:
+				'All juridisk korrespondens måste riktas till vår juridiska avdelning via e-post eller vanlig post:',
+			EMAIL_ADD: 'E-postadress',
+			POSTAL_ADD: 'Postadress',
+		},
+		ODR: {
+			title: 'Tvistlösning online (ODR)',
+			content:
+				'Headout är varken villig eller skyldig att delta i tvistlösningsförfaranden inför en konsumentskiljenämnd. I enlighet med EU-förordningar kan du dock få tillgång till Europeiska kommissionens plattform för tvistlösning online (ODR) via följande länk:',
+		},
 	},
 
 	SAVED_CARDS: {

@@ -1672,6 +1672,10 @@ export const DA = {
 			'Modtag en bekræftelse og oplysninger om chaufføren',
 		MEET_DRIVER: 'Mød din chauffør',
 		ENJOY_RIDE: 'Nyd turen',
+		NO_OPTIONS_SEARCH: 'Ingen muligheder matcher din søgning',
+		EDIT_SEARCH_NUDGE:
+			'Prøv at redigere dit valgte tidspunkt eller sted for at se tilgængelige muligheder',
+		EDIT_SELECTION: 'rediger mit valg',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Tilgå dine points via Headout-wallet',
@@ -2067,6 +2071,30 @@ export const DA = {
 		CANCEL_DESC:
 			'Det frigiver din nuværende plads og gør den tilgængelig for andre. Du skal genbooke din ønskede plads. Fremtidig tilgængelighed kan ikke garanteres.',
 		RETRY_PAYEMENT_WITH: 'Forsøg at betale igen med',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Virksomhedsoplysninger',
+		LEGAL_INFO: {
+			title: 'Juridiske oplysninger',
+			ENTITY_NAME: 'Navn på juridisk enhed',
+			ADDRESS: 'Adresse for korrespondance',
+			AUTH_REP: 'Autoriseret repræsentant',
+			REG_NO: 'Virksomhedsregistreringsnummer',
+			TIN: 'Momsnummer',
+		},
+		LEGAL_NOTICE: {
+			title: 'Juridisk meddelelse',
+			content:
+				'Al juridisk korrespondance skal sendes til vores juridiske afdeling via e-mail eller post:',
+			EMAIL_ADD: 'E-mailadresse',
+			POSTAL_ADD: 'Postadresse',
+		},
+		ODR: {
+			title: 'Online tvistbilæggelse (ODR)',
+			content:
+				'Headout er hverken villig eller forpligtet til at deltage i tvistbilæggelsesprocedurer for et forbrugervoldgiftsnævn. I overensstemmelse med EU-reglerne kan du dog få adgang til Europa-Kommissionens platform for onlinetvistbilæggelse (ODR) via følgende link:',
+		},
 	},
 
 	SAVED_CARDS: {

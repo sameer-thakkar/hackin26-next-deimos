@@ -1660,6 +1660,10 @@ export const NO = {
 		RECIEVE_CONFIRMATION: 'Motta bekreftelse og informasjon om sjåføren',
 		MEET_DRIVER: 'Møt sjåføren din',
 		ENJOY_RIDE: 'Nyt turen',
+		NO_OPTIONS_SEARCH: 'Søket matcher ingen alternativer',
+		EDIT_SEARCH_NUDGE:
+			'Prøv å redigere tidspunktet eller stedet for å se tilgjengelige alternativer',
+		EDIT_SELECTION: 'rediger valget mitt',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS: 'Få tilgang til kredittene dine med Headout-lommebok',
@@ -2051,6 +2055,30 @@ export const NO = {
 		CANCEL_DESC:
 			'Dette frigjør plassen du har nå, og gjør den tilgjengelig for andre. Du må bestille plassen på nytt, og vi kan  ikke garantere fremtidig tilgjengelighet.',
 		RETRY_PAYEMENT_WITH: 'Forsøk å betale igjen med',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Bedriftsinformasjon',
+		LEGAL_INFO: {
+			title: 'Juridisk informasjon',
+			ENTITY_NAME: 'Navn på juridisk enhet',
+			ADDRESS: 'Postadresse',
+			AUTH_REP: 'Autorisert representant',
+			REG_NO: 'Organisasjonsnummer',
+			TIN: 'Skatteidentifikasjonsnummer (TIN)',
+		},
+		LEGAL_NOTICE: {
+			title: 'Juridisk merknad',
+			content:
+				'All juridisk korrespondanse skal sendes til vår juridiske avdeling via e-post eller vanlig post:',
+			EMAIL_ADD: 'E-postadresse',
+			POSTAL_ADD: 'Postadresse',
+		},
+		ODR: {
+			title: 'Nettbasert klageportal (ODR)',
+			content:
+				'Headout er hverken villig eller forpliktet til å delta i tvisteløsningsprosedyrer ovenfor et forbrukerråd. I overenstemmelse med EU-reguleringer kan du imidlertid få adgang til Den europeiske plattformen for nettbasert tvisteløsning (ODR) via følgende link:',
+		},
 	},
 
 	SAVED_CARDS: {

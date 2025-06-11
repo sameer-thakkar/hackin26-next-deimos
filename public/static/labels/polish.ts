@@ -1677,6 +1677,10 @@ export const PL = {
 		RECIEVE_CONFIRMATION: 'Otrzymaj potwierdzenie i dane kierowcy',
 		MEET_DRIVER: 'Spotkaj się z kierowcą',
 		ENJOY_RIDE: 'Ciesz się podróżą',
+		NO_OPTIONS_SEARCH: 'Żadne opcje nie pasują do Twojego wyszukiwania',
+		EDIT_SEARCH_NUDGE:
+			'Spróbuj edybrany termin lub lokalizację, aby zobaczyć dostępne opcje',
+		EDIT_SELECTION: 'Edytuj mój wybór',
 	},
 	CREDITS_PAGE_LOGIN_SECTION: {
 		ACCESS_CREDITS:
@@ -2077,6 +2081,30 @@ export const PL = {
 		CANCEL_DESC:
 			'Spowoduje to zwolnienie Twojego obecnego miejsca i udostępnienie go innym. Konieczna będzie ponowna rezerwacja preferowanego miejsca, jednak w przyszłości może być ono niedostępne.',
 		RETRY_PAYEMENT_WITH: 'Ponów płatność z',
+	},
+
+	COMPANY_DETAILS_CONTENT: {
+		title: 'Dane firmy',
+		LEGAL_INFO: {
+			title: 'Informacje prawne',
+			ENTITY_NAME: 'Nazwa podmiotu prawnego',
+			ADDRESS: 'Correspondence address',
+			AUTH_REP: 'Autoryzowany przedstawiciel',
+			REG_NO: 'Numer rejestracyjny spółki',
+			TIN: 'Numer Identyfikacyjny Podatnika TIN',
+		},
+		LEGAL_NOTICE: {
+			title: 'Nota prawna',
+			content:
+				'Wszelka korespondencja prawna musi być kierowana do naszego działu prawnego za pośrednictwem poczty elektronicznej lub tradycyjnej:',
+			EMAIL_ADD: 'Adres e-mail',
+			POSTAL_ADD: 'Adres pocztowy',
+		},
+		ODR: {
+			title: 'Internetowe rozstrzyganie sporów (ODR)',
+			content:
+				'Firma Headout nie jest skłonna ani zobowiązana do udziału w postępowaniu w sprawie rozstrzygania sporów przed komisją arbitrażową ds. konsumentów. Jednakże, zgodnie z przepisami UE, użytkownik może uzyskać dostęp do platformy internetowego rozstrzygania sporów (ODR) Komisji Europejskiej za pośrednictwem poniższego łącza:',
+		},
 	},
 
 	SAVED_CARDS: {
