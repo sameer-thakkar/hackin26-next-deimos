@@ -33,6 +33,7 @@ import { getCombinedSearchResults, getSearchPageUrl } from 'Utils/searchUtils';
 import {
 	getActiveModal,
 	getAllCollectionIds,
+	getCitiesMap,
 	getCollectionsMap,
 	getCurrentCity,
 	getCurrentLanguageCode,
@@ -78,6 +79,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		collectionIds,
 		activeModal,
 		currentPage,
+		citiesMap,
 	}: TReduxStateProps = useSelector(state => ({
 		currentCity: getCurrentCity(state),
 		lang: getCurrentLanguageCode(state),
@@ -85,6 +87,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 		collectionIds: getAllCollectionIds(state) || [],
 		activeModal: getActiveModal(state),
 		currentPage: getCurrentPage(state),
+		citiesMap: getCitiesMap(state),
 	}));
 	const dispatch = useDispatch();
 
@@ -270,6 +273,7 @@ const UniversalSearch = ({ visible, onClose }: TProps) => {
 	const detailedCollectionData = getDetailedCollectionData(
 		collectionIds,
 		collectionsMap,
+		citiesMap,
 	);
 	const searchInputContainerClass = isUniversalSearchInputFocused
 		? 'focused-input'

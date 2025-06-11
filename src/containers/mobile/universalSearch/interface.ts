@@ -10,4 +10,5 @@ export type TReduxStateProps = {
 	collectionIds: Array<string>;
 	activeModal: string;
 	currentPage: string;
+	citiesMap?: Record<string, any>;
 };

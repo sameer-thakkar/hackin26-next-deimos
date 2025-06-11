@@ -90,6 +90,7 @@ export const showCategories = ({ host }: any) =>
 export const getDetailedCollectionData = (
 	collectionIds: any,
 	collectionsMap: any,
+	citiesMap: Record<string, any>,
 ) => {
 	if (!collectionsMap || !collectionIds) return;
 	return collectionIds
@@ -99,6 +100,8 @@ export const getDetailedCollectionData = (
 			collection.imageUrl =
 				collection.heroImageUrl || collection.cardImageUrl;
 			collection.searchType = 'collections';
+			collection.countryDisplayName =
+				citiesMap?.[collection?.cityCode]?.country?.displayName;
 			return collection;
 		});
 };
