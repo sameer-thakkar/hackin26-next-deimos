@@ -8,19 +8,19 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
   <div
     class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
   >
-    <p
+    <h1
       class="p_0 mx_0 my_0 text-align_initial textStyle_display.regular [@media_(max-width:_768px)]:textStyle_display.xs"
     >
       Company details
-    </p>
+    </h1>
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal information
-      </p>
+      </h2>
       <div
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
@@ -113,11 +113,11 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal notice
-      </p>
+      </h2>
       <div
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
@@ -195,11 +195,11 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Online Dispute Resolution (ODR)
-      </p>
+      </h2>
       <p
         class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
       >
@@ -235,19 +235,19 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
   <div
     class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
   >
-    <p
+    <h1
       class="p_0 mx_0 my_0 text-align_initial textStyle_display.regular [@media_(max-width:_768px)]:textStyle_display.xs"
     >
       Company details
-    </p>
+    </h1>
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal information
-      </p>
+      </h2>
       <div
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
@@ -340,11 +340,11 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Legal notice
-      </p>
+      </h2>
       <div
         class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
       >
@@ -422,11 +422,11 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
-      <p
+      <h2
         class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
       >
         Online Dispute Resolution (ODR)
-      </p>
+      </h2>
       <p
         class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
       >

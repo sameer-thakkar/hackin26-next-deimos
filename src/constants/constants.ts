@@ -3797,28 +3797,70 @@ export const RETRY_EXPERIMENT_TGIDS = [
 export const EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE = ['BARCELONA'];
 
 export const COMPANY_DETAILS = {
-	LEGAL_INFO: {
-		ENTITY_NAME: 'Headout Inc.',
-		ADDRESS: ['82 Nassau Street, #60351', 'New York, NY 10038', 'USA'],
-		AUTH_REP: 'Uttam Garodia, Ekank Mehra',
-		REG_NO: '5541011',
-		TIN: '38-3933450',
+	ROW: {
+		LEGAL_INFO: {
+			ENTITY_NAME: 'Headout Inc.',
+			ADDRESS: ['82 Nassau Street, #60351', 'New York, NY 10038', 'USA'],
+			AUTH_REP: 'Uttam Garodia, Ekank Mehra',
+			REG_NO: '5541011',
+			TIN: '38-3933450',
+		},
+		LEGAL_NOTICE: {
+			EMAIL_ADD: 'legal@headout.com',
+			POSTAL_ADD: [
+				'Legal Department',
+				'Headout Inc.',
+				'82 Nassau Street, #60351',
+				'New York, NY 10038',
+				'USA',
+			],
+		},
 	},
-	LEGAL_NOTICE: {
-		EMAIL_ADD: 'legal@headout.com',
-		POSTAL_ADD: [
-			'Legal Department',
-			'Headout Inc.',
-			'82 Nassau Street, #60351',
-			'New York, NY 10038',
-			'USA',
-		],
+	UK: {
+		LEGAL_INFO: {
+			ENTITY_NAME: 'Headout UK Ltd.',
+			ADDRESS: [
+				'c/o WeWork - The Monument 51 Eastcheap,',
+				'London EC3M 1DT',
+				'United Kingdom',
+			],
+			AUTH_REP: 'Uttam Garodia, Ekank Mehra',
+			REG_NO: '10497035',
+			TIN: '275539371',
+		},
+		LEGAL_NOTICE: {
+			EMAIL_ADD: 'legal@headout.com',
+			POSTAL_ADD: [
+				'Legal Department',
+				'c/o WeWork - The Monument 51 Eastcheap,',
+				'London EC3M 1DT',
+				'United Kingdom',
+			],
+		},
+	},
+	EU: {
+		LEGAL_INFO: {
+			ENTITY_NAME: 'Headout Europe Gmbh',
+			ADDRESS: ['WeWork, Kurfürstendamm 11', '10719 Berlin ', 'Germany'],
+			AUTH_REP: 'Uttam Garodia, Ekank Mehra',
+			REG_NO: 'HRB 203415 B',
+			TIN: '30/335/50278',
+		},
+		LEGAL_NOTICE: {
+			EMAIL_ADD: 'legal@headout.com',
+			POSTAL_ADD: [
+				'Legal Department',
+				'WeWork, Kurfürstendamm 11',
+				'10719 Berlin ',
+				'Germany',
+			],
+		},
 	},
 	ODR_LINK: 'https://ec.europa.eu/consumers/odr',
 };
 
 export const LEGAL_INFO_FIELDS: {
-	key: keyof typeof COMPANY_DETAILS.LEGAL_INFO;
+	key: keyof typeof COMPANY_DETAILS.ROW.LEGAL_INFO;
 	isArray?: boolean;
 }[] = [
 	{ key: 'ENTITY_NAME' },
@@ -3829,7 +3871,7 @@ export const LEGAL_INFO_FIELDS: {
 ];
 
 export const LEGAL_NOTICE_FIELDS: {
-	key: keyof typeof COMPANY_DETAILS.LEGAL_NOTICE;
+	key: keyof typeof COMPANY_DETAILS.ROW.LEGAL_NOTICE;
 	isArray?: boolean;
 	isLink?: boolean;
 }[] = [

@@ -103,7 +103,7 @@ export const globalStyles = defineGlobalStyles({
 		WebkitPaddingBefore: '0',
 		WebkitPaddingAfter: '0',
 	},
-	'h1,\n  h2,\n  h3,\n  h4,\n  h5': { color: '#545454' },
+	'h1,\n  h2,\n  h3,\n  h4,\n  h5': { color: 'currentColor' },
 	'.h1,\n  h1': { fontSize: '1.25rem' },
 	'.h2,\n  h2': { fontSize: '1.125rem' },
 	'.h3,\n  h3': { fontSize: '1rem' },

@@ -399,6 +399,10 @@ const FooterElements = (props: FooterElementsProps) => {
 		'/apps/drops',
 		location,
 	);
+	const isCompanyDetailsPage = doesCurrentRouteIncludeString(
+		'/company-details',
+		location,
+	);
 	const hideFooterLists = !isAppTicketsPage;
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
@@ -524,7 +528,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		},
 	];
 
-	const headoutLinks: FooterLink[] = [
+	let headoutLinks: FooterLink[] = [
 		{
 			label: strings.FT_OUR_STORY,
 			href: '/about-us/',
@@ -569,6 +573,15 @@ const FooterElements = (props: FooterElementsProps) => {
 			href: INFLUENCER_PROGRAM_LINK,
 		},
 	];
+
+	if (isCompanyDetailsPage) {
+		headoutLinks.push({
+			label: strings.FT_SUBSIDIARY_DETAILS,
+			href: '/company-details-uk',
+			prefetch: false,
+			rel: 'noreferrer noopener',
+		});
+	}
 
 	return (
 		<FooterWrapper

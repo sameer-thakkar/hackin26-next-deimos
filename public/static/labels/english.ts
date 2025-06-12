@@ -890,6 +890,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	FT_EXP_PROVIDERS: 'Experience providers',
 	FT_AFFILIATES_PORTAL: 'Affiliates',
 	CREATORS_AND_INFLUENCERS: 'Creators & influencers',
+	FT_SUBSIDIARY_DETAILS: 'Subsidiary details',
 
 	//* ---------Common (Header/footer/extras)--------- *//
 	CMN_GO_HOME: 'Go Home',
