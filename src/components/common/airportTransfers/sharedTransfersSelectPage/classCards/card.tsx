@@ -38,6 +38,7 @@ import { getTicketLabel } from './utils';
 
 export const ClassCard = ({
 	tier,
+	tierProperty,
 	inventory,
 	tourId,
 	isAvailable,
@@ -142,6 +143,7 @@ export const ClassCard = ({
 							tier,
 							variantName,
 							strings,
+							tierProperty,
 						})}
 					</span>
 

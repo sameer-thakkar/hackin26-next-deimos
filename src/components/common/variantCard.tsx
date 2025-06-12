@@ -534,6 +534,10 @@ const VariantCard = ({
 				)?.value,
 				variantName,
 				strings,
+				tierProperty:
+					tour?.additionalPropertiesV2?.find(
+						(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
+					) ?? {},
 			});
 		}
 

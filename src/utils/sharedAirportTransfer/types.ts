@@ -23,9 +23,13 @@ export interface ITour {
 	additionalPropertiesV2: AdditionalProperty[];
 }
 
-type AdditionalProperty = {
+export type AdditionalProperty = {
 	type: (typeof TOUR_PROPERTY_TYPE)[keyof typeof TOUR_PROPERTY_TYPE];
 	value: string;
+	localisedContent: {
+		type: string;
+		value: string;
+	};
 };
 
 export type TTourIdPropertiesMap = {

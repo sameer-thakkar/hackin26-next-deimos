@@ -1,7 +1,10 @@
+import type { AdditionalProperty } from 'Utils/sharedAirportTransfer/types';
+
 import type { ICurrency } from 'Constants/currency';
 
 export type TClassCardProps = {
 	tier: string;
+	tierProperty: AdditionalProperty | undefined;
 	tourId: number;
 	inventory: Record<string, any>;
 	hasOtherPrices: boolean;

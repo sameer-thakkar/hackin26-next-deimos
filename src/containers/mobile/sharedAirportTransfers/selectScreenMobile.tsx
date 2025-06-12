@@ -321,9 +321,8 @@ export const SharedAirportTransferSelectScreenMobile = ({
 				finalDisplayedTourIds.length === 0 ||
 				(selectionState.DIRECTION === 'TO_SOURCE_FROM_DESTINATION' &&
 					!selectionState.FROM_SOURCE) ||
-				(selectionState.DIRECTION === 'FROM_SOURCE_TO_DESTINATION' &&
-					!selectionState.TO_DESTINATION) ||
-				selectionState.FROM_SOURCE === selectionState.TO_DESTINATION
+				!selectionState.TO_DESTINATION ||
+				!selectionState.FROM_SOURCE
 			);
 		}
 

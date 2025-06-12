@@ -1,4 +1,5 @@
 import { getListingPriceFromPriceProfile } from 'Utils/pricingUtils';
+import type { AdditionalProperty } from 'Utils/sharedAirportTransfer/types';
 
 import type { TClassCardData } from './interface';
 
@@ -8,12 +9,14 @@ export function getTicketLabel({
 	variantName,
 	isAvailable,
 	strings,
+	tierProperty,
 }: {
 	tier: string;
 	isFullWidth: boolean;
 	variantName: string;
 	isAvailable: boolean;
 	strings: Record<string, any>;
+	tierProperty: AdditionalProperty | undefined;
 }): string {
 	if ((!tier || isFullWidth) && isAvailable && tier !== 'PRIVATE_TRANSFER')
 		return `${strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET} ${
@@ -33,6 +36,7 @@ export function getTicketLabel({
 
 	return (
 		TIER_LABEL_MAP[tier as keyof typeof TIER_LABEL_MAP] ||
+		tierProperty?.localisedContent?.value ||
 		strings.SHARED_AIRPORT_TRANSFER.STANDARD_TICKET
 	);
 }

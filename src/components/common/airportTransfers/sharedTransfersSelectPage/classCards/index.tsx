@@ -93,6 +93,9 @@ export const ClassCards = ({
 				tier: tourIdPropertiesMap[Number(tourId)]?.find(
 					v => v.type === TOUR_PROPERTY_TYPE.TIER,
 				)?.value,
+				tierProperty: tourIdPropertiesMap[Number(tourId)]?.find(
+					v => v.type === TOUR_PROPERTY_TYPE.TIER,
+				),
 				inventory: minPriceInv,
 				isAvailable: !!inventory,
 				hasOtherPrices,
@@ -197,7 +200,14 @@ export const ClassCards = ({
 		>
 			{cardsData?.map(
 				(
-					{ tier, inventory, isAvailable, hasOtherPrices, tourId },
+					{
+						tier,
+						tierProperty,
+						inventory,
+						isAvailable,
+						hasOtherPrices,
+						tourId,
+					},
 					index,
 				) =>
 					isLoading ? (
@@ -218,6 +228,7 @@ export const ClassCards = ({
 							isAvailable={isAvailable}
 							hasOtherPrices={hasOtherPrices}
 							tier={tier as string}
+							tierProperty={tierProperty}
 							isSelected={
 								!possibleTiers?.length
 									? tourId === selectedTourId && isAvailable
