@@ -989,6 +989,7 @@ export const routeToBookingFlow = (
 	selectionInfo: any,
 	reload: any,
 	product: any,
+	deviceType?: any,
 ) => {
 	const { lang } = selectionInfo;
 	const { route, pathname, query } = getRoutingInfo({
@@ -998,6 +999,7 @@ export const routeToBookingFlow = (
 			lang,
 		},
 		product,
+		deviceType: deviceType,
 	});
 
 	const sanitizedQuery = fromEntries(

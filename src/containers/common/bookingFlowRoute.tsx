@@ -697,7 +697,9 @@ const BookingFlowRouteScreen = ({
 			);
 
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
-			return (
+			return isDesktop ? (
+				<CheckoutScreenDesktop />
+			) : (
 				<CheckoutScreenMobile>
 					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isOpenDated={isOpenDated} />

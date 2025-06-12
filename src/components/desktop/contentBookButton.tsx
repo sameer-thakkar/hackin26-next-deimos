@@ -27,7 +27,11 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
-import { ANALYTICS_FLOW_TYPE, BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
+	DEVICE_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 const BookNowButtonContainer = styled.div`
@@ -170,6 +174,7 @@ const ContentBookButton = ({
 						},
 						true,
 						product,
+						DEVICE_TYPE.DESKTOP,
 					);
 				} else {
 					openDateCalendar();
