@@ -4039,4 +4039,22 @@ export const redirectionInfo = [
 		cityId: 15201,
 		targetId: 1011,
 	},
+	{
+		cityId: 15096,
+		id: 3567,
+		targetPage: 'Category',
+		targetId: 18,
+	},
+	{
+		cityId: 8325,
+		id: 1875,
+		targetPage: 'SubCategory',
+		targetId: 1061,
+	},
+	{
+		cityId: 389,
+		id: 1577,
+		targetPage: 'Category',
+		targetId: 18,
+	},
 ];
