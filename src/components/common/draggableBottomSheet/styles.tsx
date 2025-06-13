@@ -27,7 +27,11 @@ export const Overlay = styled.div<{
 	z-index: 105;
 `;
 
-export const Sheet = styled.div<{ $sheetHeight: string; $translateY: number }>`
+export const Sheet = styled.div<{
+	$sheetHeight: string;
+	$translateY: number;
+	$hidePill: boolean;
+}>`
 	position: fixed;
 	top: auto;
 	left: 0;
@@ -40,7 +44,8 @@ export const Sheet = styled.div<{ $sheetHeight: string; $translateY: number }>`
 	background-color: ${colors.WHITE};
 	box-shadow: 0 -0.125rem 0.625rem rgba(0, 0, 0, 0.1);
 	border-radius: 16px 16px 0 0;
-	overflow: hidden;
+	overflow: ${({ $hidePill }) =>
+		$hidePill ? 'initial !important' : 'hidden'};
 `;
 
 export const GrabBar = styled.div`

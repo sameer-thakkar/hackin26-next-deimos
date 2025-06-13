@@ -57,8 +57,8 @@ importers:
         specifier: ^2.1.2
         version: 2.1.2(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       '@rive-app/react-canvas':
-        specifier: ^4.5.2
-        version: 4.13.9(react@18.3.1)
+        specifier: ^4.21.3
+        version: 4.21.3(react@18.3.1)
       '@tanstack/react-query':
         specifier: 4.28.0
         version: 4.28.0(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -2632,13 +2632,13 @@ packages:
   '@react-navigation/routers@7.2.0':
     resolution: {integrity: sha512-lMyib39H4a//u+eiyt162U6TwCfI8zJbjl9ovjKtDddQ4/Vf7b8/OhyimnJH09N2CBfm4pv0gCV6Q0WnZcfaJg==, tarball: https://registry.npmjs.org/@react-navigation/routers/-/routers-7.2.0.tgz}
 
-  '@rive-app/canvas@2.20.1':
-    resolution: {integrity: sha512-JKPJ/tnsJVnpQgjto/UIZxz/cSHmmfzJJtKVPaUB+PL/E8Cey8Ij9nKSGKORwyhhAIoXBMau8EgmVrjE31Dzpw==, tarball: https://registry.npmjs.org/@rive-app/canvas/-/canvas-2.20.1.tgz}
+  '@rive-app/canvas@2.29.3':
+    resolution: {integrity: sha512-tZrKAEMdmjg5ipAAVoOe/CqW9Y+zW/gqZBvFTmWszJGaXbW6wt+hRPkTuHIlpNMLA6oFe57t/5xHsxLoXTq8mA==, tarball: https://registry.npmjs.org/@rive-app/canvas/-/canvas-2.29.3.tgz}
 
-  '@rive-app/react-canvas@4.13.9':
-    resolution: {integrity: sha512-Kl/9HQokOSCXskmsJchEi4LaeYqZyo73ZZAzQ8nmLfXZwz4TpZoqYIF8T1wC1Q0kOu4UakH4D4zU6s1zX8IAYg==, tarball: https://registry.npmjs.org/@rive-app/react-canvas/-/react-canvas-4.13.9.tgz}
+  '@rive-app/react-canvas@4.21.3':
+    resolution: {integrity: sha512-DUCVwOF4gX7ZeMmESEu3B2LDeHvkw925mPXqq89tA6aybhwsxZchUktHp0jM6WsI2TAFjNgPSylOgIsa9gSavA==, tarball: https://registry.npmjs.org/@rive-app/react-canvas/-/react-canvas-4.21.3.tgz}
     peerDependencies:
-      react: ^16.8.0 || ^17.0.0 || ^18.0.0
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0
 
   '@rollup/plugin-babel@5.3.1':
     resolution: {integrity: sha512-WFfdLWU/xVWKeRQnKmIAQULUI7Il0gZnBIH/ZFO069wYIfPu+8zrfp/KMW0atmELoRDq8FbiP3VCss9MhCut7Q==, tarball: https://registry.npmjs.org/@rollup/plugin-babel/-/plugin-babel-5.3.1.tgz}
@@ -13621,11 +13621,11 @@ snapshots:
     dependencies:
       nanoid: 3.3.8
 
-  '@rive-app/canvas@2.20.1': {}
+  '@rive-app/canvas@2.29.3': {}
 
-  '@rive-app/react-canvas@4.13.9(react@18.3.1)':
+  '@rive-app/react-canvas@4.21.3(react@18.3.1)':
     dependencies:
-      '@rive-app/canvas': 2.20.1
+      '@rive-app/canvas': 2.29.3
       react: 18.3.1
 
   '@rollup/plugin-babel@5.3.1(@babel/core@7.26.0(supports-color@8.1.1))(@types/babel__core@7.20.5)(rollup@2.79.2)(supports-color@8.1.1)':

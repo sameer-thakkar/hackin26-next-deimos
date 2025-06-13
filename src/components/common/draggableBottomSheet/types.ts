@@ -5,6 +5,7 @@ export type BottomSheetProps = {
 	onCloseCompletion?: () => void;
 	enableDrag?: boolean;
 	header?: React.ReactNode;
+	hidePill?: boolean;
 };
 
 export type BottomSheetHandle = {

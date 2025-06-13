@@ -3785,4 +3785,42 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Ver Meus bilhetes para ver os seus bilhetes, modificar a reserva ou obter ajuda da nossa equipa.',
 		MY_BOOKINGS: 'Meus bilhetes',
 	},
+	DROPS: {
+		TITLE: 'Os preços caem para apenas {0}. Diariamente.',
+		SUBTITLE:
+			'O melhor de {0} agora pertence a você com até 80% de desconto. Novos Drops todos os dias, somente no aplicativo da Headout',
+		NUDGE_CTA: 'Baixe o aplicativo',
+		CTA_BUTTON_MOBILE: 'Baixe o aplicativo',
+		ON: 'na',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Baixe o aplicativo',
+			NOT_NOW: `Vou aproveitar a próxima oferta`,
+		},
+		RIVE: {
+			ROME: {
+				MWEB_ExperienceName: [
+					'Coliseu',
+					'Aula de preparação de pizza',
+					'Basílica de São Pedro',
+				],
+				DWEB_ExperienceName: [
+					'Caminhe pelo passado do Coliseu',
+					'Prepare uma pizza como um autêntico romano',
+					'Maravilhe-se com a Basílica de São Pedro',
+				],
+			},
+			PARIS: {
+				MWEB_ExperienceName: [
+					'Torre Eiffel',
+					'Cruzeiro no Sena',
+					'Notre-Dame',
+				],
+				DWEB_ExperienceName: [
+					'Vistas de tirar o fôlego na Torre Eiffel',
+					'Navegue pelo rio Sena',
+					'Conheça a majestosa Notre-Dame',
+				],
+			},
+		},
+	},
 };

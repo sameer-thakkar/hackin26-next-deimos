@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -75,7 +75,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -391,7 +390,6 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const isUser = useSelector(state => !isBot(state));
 	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
 		pageType,
 		cityCode,

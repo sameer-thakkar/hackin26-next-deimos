@@ -15,6 +15,7 @@ const BottomSheet = ({
 	onCloseCompletion,
 	enableDrag,
 	header,
+	hidePill = false,
 }: BottomSheetProps) => {
 	const [isDragging, setIsDragging] = useState(false);
 	const [translateY, setTranslateY] = useState(1000);
@@ -110,11 +111,14 @@ const BottomSheet = ({
 			<Sheet
 				{...(dragEnabled ? eventHandlers : {})}
 				$sheetHeight={sheetHeight}
+				$hidePill={hidePill}
 				$translateY={translateY}
 			>
-				<GrabBar>
-					<GrabIndicator />
-				</GrabBar>
+				{!hidePill ? (
+					<GrabBar>
+						<GrabIndicator />
+					</GrabBar>
+				) : null}
 				<div className='sheet-content'>
 					<Conditional if={header}>
 						<div

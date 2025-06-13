@@ -9,6 +9,13 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
+import DropsBanner from 'Components/common/appDrops';
+import { DropsExitIntent } from 'Components/common/appDrops/components/DropsExitIntent';
+import {
+	checkDropsEligibility,
+	shouldShowDrops,
+	storeUserShownIntent,
+} from 'Components/common/appDrops/utils';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -20,6 +27,7 @@ import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/inte
 import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
+import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
@@ -66,6 +74,7 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
@@ -190,6 +199,13 @@ const CitiesPageElements = ({
 		language: getCurrentLanguageCode(state),
 		hsid: getSandboxID(state),
 	}));
+
+	const mWebDropsVariant = useABTesting({
+		shouldResolveVariant: checkDropsEligibility(cityCode),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.DROPS_EXPERIMENT,
+	});
+
+	const isEligibleForDrops = shouldShowDrops(cityCode, mWebDropsVariant);
 
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies, lang: language });
@@ -346,9 +362,13 @@ const CitiesPageElements = ({
 								parentIdentifier={createSanitisedIdentifer(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
 								)}
+								customHandleClick={storeUserShownIntent}
 							/>
 						</div>
 					) : null}
+					<Conditional if={isEligibleForDrops}>
+						<DropsBanner cityCode={cityCode} />
+					</Conditional>
 					<LazyComponent>
 						<TopAttractionSection
 							lang={lang}
@@ -463,6 +483,9 @@ const CitiesPageElements = ({
 					<DownloadAppSection />
 				</LazyComponent>
 			</div>
+			<Conditional if={isEligibleForDrops}>
+				<DropsExitIntent cityCode={cityCode} />
+			</Conditional>
 		</CityPageContainer>
 	);
 };

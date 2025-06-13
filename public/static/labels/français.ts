@@ -3824,4 +3824,42 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Voir Mes billets pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
 		MY_BOOKINGS: 'Mes billets',
 	},
+	DROPS: {
+		TITLE: 'Les prix passent à seulement {0}. Tous les jours.',
+		SUBTITLE:
+			"Le meilleur de {0} s'offre à vous jusqu'à 80% de réduction. De nouvelles offres chaque jour, uniquement sur l'appli Headout",
+		NUDGE_CTA: "Télécharger l'appli",
+		CTA_BUTTON_MOBILE: "Télécharger l'appli",
+		ON: 'sur',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: "Télécharger l'appli",
+			NOT_NOW: `Je profite de la prochaine offre`,
+		},
+		RIVE: {
+			ROME: {
+				MWEB_ExperienceName: [
+					'Colisée',
+					'Cours de préparation de pizzas',
+					'Basilique Saint-Pierre',
+				],
+				DWEB_ExperienceName: [
+					"Plongez dans l'histoire du Colisée",
+					'Préparez une pizza fraîche comme un·e local·e',
+					'Admirez la Basilique Saint-Pierre',
+				],
+			},
+			PARIS: {
+				MWEB_ExperienceName: [
+					'Tour Eiffel',
+					'Croisière sur la Seine',
+					'Notre-Dame',
+				],
+				DWEB_ExperienceName: [
+					'Vues imprenables depuis la Tour Eiffel',
+					'Croisière sur la Seine',
+					'Découvrez la majestueuse Notre-Dame',
+				],
+			},
+		},
+	},
 };

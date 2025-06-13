@@ -6,6 +6,8 @@ import {
 interface DownloadAppAssets {
 	PLAY_STORE_IMAGE_URL: string;
 	APP_STORE_IMAGE_URL: string;
+	PLAY_STORE_IMAGE_URL_LIGHT: string;
+	APP_STORE_IMAGE_URL_LIGHT: string;
 	PLAY_STORE_LINK: string;
 	APP_STORE_LINK: string;
 }
