@@ -3825,10 +3825,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		MY_BOOKINGS: 'Mes billets',
 	},
 	DROPS: {
-		TITLE: 'Les prix passent à seulement {0}. Tous les jours.',
+		TITLE: 'Prix à {0} seulement. Tous les jours.',
 		SUBTITLE:
 			"Le meilleur de {0} s'offre à vous jusqu'à 80% de réduction. De nouvelles offres chaque jour, uniquement sur l'appli Headout",
-		NUDGE_CTA: "Télécharger l'appli",
+		NUDGE_CTA: 'Télécharger',
 		CTA_BUTTON_MOBILE: "Télécharger l'appli",
 		ON: 'sur',
 		EXIT_INTENT: {

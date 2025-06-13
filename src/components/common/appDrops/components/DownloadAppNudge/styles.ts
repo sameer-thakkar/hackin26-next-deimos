@@ -80,5 +80,5 @@ export const qrCodeImageContainer = css({
 });
 
 export const exitIntentQRContainer = css({
-	width: '[380px]',
+	width: '[380px] !important',
 });
