@@ -88,7 +88,6 @@ export const fetchBreakup =
 		const isCombo = isComboVariant(pricing, selectedVariantId);
 
 		const timestamp = new Date().getTime();
-		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
 		const state = getState();
 
@@ -138,6 +137,8 @@ export const fetchBreakup =
 			// DO NOT dispatch breakup API here
 			return;
 		}
+
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
 		dispatch(incrementAPICount());
 
@@ -197,7 +198,6 @@ export const fetchSeatmapBreakup =
 		const promoCode = booking?.promoObject?.promoCode;
 		const timestamp = new Date().getTime();
 
-		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 		const { selectedVariantId } = booking;
 
 		const state = getState();
@@ -230,6 +230,8 @@ export const fetchSeatmapBreakup =
 			// DO NOT dispatch breakup API here
 			return;
 		}
+
+		dispatch(fetchingBreakup({ id, promoCode, timestamp }));
 
 		dispatch(incrementAPICount());
 		const url = `${getApiBaseUrl()}/api/v4/booking/breakup/`;

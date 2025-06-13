@@ -185,7 +185,7 @@ export const ItinerarySelectionDetails = ({
 
 	const paxSection = useCallback(
 		() => (
-			<Conditional if={!viewOnSwipesheet}>
+			<Conditional if={!viewOnSwipesheet && !isSeatNameAndNumber}>
 				<RowLayout>
 					<Icon
 						svg={Users}

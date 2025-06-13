@@ -70,10 +70,10 @@ const VendorDetailSwipeSheet = dynamic(() =>
 class SeatmapCheckout extends ProductMainCheckout {
 	state: any = {
 		isKeyBoardOpen: false,
-		initialWidth: window.innerWidth,
-		initialHeight: window.innerHeight,
-		windowWidth: window.innerWidth,
-		windowHeight: window.innerHeight,
+		initialWidth: 0,
+		initialHeight: 0,
+		windowWidth: 0,
+		windowHeight: 0,
 		checkoutStarted: false,
 		paymentMethod: null,
 		showLoader: false,
@@ -104,6 +104,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 			booking,
 			pricing,
 		});
+
+		if (typeof window !== 'undefined') {
+			this.setState({
+				initialWidth: window.innerWidth,
+				initialHeight: window.innerHeight,
+				windowWidth: window.innerWidth,
+				windowHeight: window.innerHeight,
+			});
+		}
 
 		onFetchSeatmapBreakup?.({ id, booking, pricing });
 		onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
