@@ -399,10 +399,9 @@ const FooterElements = (props: FooterElementsProps) => {
 		'/apps/drops',
 		location,
 	);
-	const isCompanyDetailsPage = doesCurrentRouteIncludeString(
-		'/company-details',
-		location,
-	);
+	const isCompanyDetailsPage =
+		doesCurrentRouteIncludeString('/company-details', location) ||
+		doesCurrentRouteIncludeString('/subsidiary-details', location);
 	const hideFooterLists = !isAppTicketsPage;
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
@@ -577,7 +576,7 @@ const FooterElements = (props: FooterElementsProps) => {
 	if (isCompanyDetailsPage) {
 		headoutLinks.push({
 			label: strings.FT_SUBSIDIARY_DETAILS,
-			href: '/company-details-uk',
+			href: '/subsidiary-details',
 			prefetch: false,
 			rel: 'noreferrer noopener',
 		});

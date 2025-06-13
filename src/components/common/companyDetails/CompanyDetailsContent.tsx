@@ -63,9 +63,14 @@ const LegalListValue: React.FC<TLegalListValueProps> = ({
 const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 	return (
 		<Box className={styles.pageWrapper}>
-			<Conditional if={region !== 'EU'}>
+			<Conditional if={region === 'ROW'}>
 				<Text as='h1' className={styles.pageTitle}>
 					{strings.COMPANY_DETAILS_CONTENT.title}
+				</Text>
+			</Conditional>
+			<Conditional if={region === 'UK'}>
+				<Text as='h1' className={styles.pageTitle}>
+					{strings.FT_SUBSIDIARY_DETAILS}
 				</Text>
 			</Conditional>
 

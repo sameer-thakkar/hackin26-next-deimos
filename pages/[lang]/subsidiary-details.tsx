@@ -9,11 +9,11 @@ import { changePage } from 'Actions/page';
 
 import { PAGE_TYPE } from 'Constants/constants';
 
-export const title = 'Company details EU and UK';
-export const canonicalUrl = `${getBaseUrl()}/company details/`;
+export const title = 'Subsidiary details';
+export const canonicalUrl = `${getBaseUrl()}/subsidiary-details/`;
 export const isIndexed = false;
 
-const CompanyDetailsUK = () => (
+const SubsidiaryDetails = () => (
 	<>
 		<HelmetUtilities
 			// @ts-expect-error TS(2322): Type '{ isNoIndex: boolean; title: string; canonic... Remove this comment to see the full error message
@@ -26,11 +26,11 @@ const CompanyDetailsUK = () => (
 	</>
 );
 
-CompanyDetailsUK.getInitialProps = async ({ store }: any) => {
+SubsidiaryDetails.getInitialProps = async ({ store }: any) => {
 	await store.dispatch(changePage(PAGE_TYPE.COMPANY_DETAILS));
 	return {
 		pageType: PAGE_TYPE.COMPANY_DETAILS,
 	};
 };
 
-export default CompanyDetailsUK;
+export default SubsidiaryDetails;
