@@ -319,9 +319,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const bookingDataValidityResponse =
 			this.validateBookingRequest(position);
 
-		if (!bookingDataValidityResponse) return;
+		if (!bookingDataValidityResponse?.isValid) return;
 
-		if (bookingDataValidityResponse.isValid) {
+		if (bookingDataValidityResponse?.isValid) {
 			if (this.state.isReserveNowPayLaterSelected) {
 				trackEvent({
 					eventName: 'Checkout Page Drawer Opened',
@@ -1101,6 +1101,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						tokenizedCvv: undefined,
 						isCvvRequired: false,
 						cardScheme: undefined,
+						cardBin: undefined,
 					},
 				});
 			}
@@ -1240,6 +1241,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							tokenizedCvv,
 							isCvvRequired,
 							cardScheme,
+							cardBin,
 						}: TOnSelectPaymentMethodProps) => {
 							// Check if payment method or saved card has changed before sending event
 							const currentPaymentMethod =
@@ -1259,6 +1261,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									tokenizedCvv,
 									isCvvRequired,
 									cardScheme,
+									cardBin,
 								},
 							});
 
@@ -1441,7 +1444,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						deactivated={deactivated}
 						validateBookingRequest={() => {
 							this.setState({ forceValidate: true });
-							return this.getBookingDataValidity();
+							return this.validateBookingRequest();
 						}}
 						getBookingRequest={this.getBookingRequest}
 						paypalOnClick={this.handleBookButtonClick as any}
@@ -1698,7 +1701,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								)}
 								validateBookingRequest={() => {
 									this.setState({ forceValidate: true });
-									return this.getBookingDataValidity();
+									return this.validateBookingRequest();
 								}}
 								getBookingRequest={this.getBookingRequest}
 								paypalOnClick={

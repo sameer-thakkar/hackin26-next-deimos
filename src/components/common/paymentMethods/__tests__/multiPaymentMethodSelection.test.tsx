@@ -329,6 +329,7 @@ describe('MultiPaymentMethodSelection with Saved Cards', () => {
 			paymentMethod: 'CARD',
 			savedCardId: '01H8X840Y1N72W8A1234567890',
 			tokenizedCvv: '',
+			cardBin: '424242',
 		});
 	});
 

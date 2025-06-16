@@ -24,10 +24,7 @@ interface OnlyPriceSummaryProps {
 	paymentMethod?: TPaymentMethod;
 	isOnSelectPage?: boolean;
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () => {
-		isValid: boolean;
-		error: any;
-	};
+	validateBookingRequest?: () => { isValid: boolean; error: any } | undefined;
 	getBookingRequest?: () => any;
 	paypalOnClick?: (
 		position: string,

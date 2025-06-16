@@ -299,3 +299,25 @@ export const getAdyenPaymentFieldErrors = (errorState: any) =>
 					]),
 		  )
 		: null;
+
+export const isCardBinAllowed = (
+	cardBin: string,
+	allowedBins: string[],
+): boolean => {
+	if (!cardBin) return false;
+
+	const length = cardBin.length;
+
+	if (length === 8) {
+		return (
+			allowedBins.includes(cardBin) ||
+			allowedBins.includes(cardBin.slice(0, 6))
+		);
+	}
+
+	if (length === 6) {
+		return allowedBins.includes(cardBin);
+	}
+
+	return false;
+};

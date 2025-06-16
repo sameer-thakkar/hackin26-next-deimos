@@ -21,10 +21,7 @@ type TCheckoutBookButton = {
 	paymentMethod?: TPaymentMethod;
 	deactivated?: boolean;
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () => {
-		isValid: boolean;
-		error: any;
-	};
+	validateBookingRequest?: () => { isValid: boolean; error: any } | undefined;
 	getBookingRequest?: () => void;
 	paypalOnClick?: (
 		position: string,

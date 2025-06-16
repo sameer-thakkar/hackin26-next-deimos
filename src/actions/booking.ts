@@ -366,6 +366,11 @@ export const setCardFirst6 = (cardFirst6: any) => ({
 	type: ActionTypes.SET_CARD_FIRST_6,
 });
 
+export const setCardBin = (cardBin: string) => ({
+	cardBin,
+	type: ActionTypes.SET_CARD_BIN,
+});
+
 export const setSaveCardCheckboxState = (isChecked: boolean) => ({
 	saveCardCheckboxState: isChecked,
 	type: ActionTypes.SET_SAVE_CARD_CHECKBOX_STATE,

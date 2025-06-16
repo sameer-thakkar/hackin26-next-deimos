@@ -230,6 +230,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			tokenizedCvv: '',
 			isCvvRequired: false,
 			cardScheme: '',
+			cardBin: '',
 		},
 		hasSentCheckoutStartedForSavedCards: false,
 	};
@@ -781,6 +782,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 						tokenizedCvv: undefined,
 						isCvvRequired: false,
 						cardScheme: undefined,
+						cardBin: undefined,
 					},
 				});
 			}
@@ -865,6 +867,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 						tokenizedCvv,
 						isCvvRequired,
 						cardScheme,
+						cardBin,
 					}: TOnSelectPaymentMethodProps) => {
 						// Check if payment method or saved card has changed before sending event
 						const currentPaymentMethod = this.state.paymentMethod;
@@ -883,6 +886,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 								tokenizedCvv,
 								isCvvRequired,
 								cardScheme,
+								cardBin,
 							},
 						});
 

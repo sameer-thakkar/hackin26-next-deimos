@@ -1,6 +1,7 @@
 import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
 
 import { getCommonTourUserFields } from 'Utils/bookingUtils';
+import { isCardBinAllowed } from 'Utils/cardUtils';
 import { checkIsCorrectNumType, isEmptyString } from 'Utils/gen';
 import {
 	checkEmail,
@@ -18,6 +19,7 @@ import {
 } from 'Utils/validationUtils';
 
 import {
+	CARD_DISCOUNT_CODE_BINS_MAPPING,
 	COMMON_FIELD_NAME,
 	FIELD_NAME,
 	MAX_LENGTH_FOR_PHONE_NUMBER,
@@ -26,6 +28,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { validatePaxSelections } from './pricingUtils';
+import { getPromoCode } from './promoUtils';
 
 const isNumberExcludedFromValidation = (
 	phoneNumber: any,
@@ -342,7 +345,7 @@ export const validateBookingDataOnCheckoutPage = ({
 	isCombo,
 	tour,
 	savedCardDetails,
-}: any) => {
+}: any): { isValid: boolean; error: string } => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
 	const numberOfTixError = () =>
@@ -430,6 +433,50 @@ export const validateBookingDataOnCheckoutPage = ({
 			: '';
 	};
 
+	const couponCodeDiscountError = () => {
+		const userEnteredPromoCode = getPromoCode(booking);
+
+		// Skip validation if no promo code entered
+		if (!userEnteredPromoCode) return '';
+
+		// Skip validation if promo code is not a card discount code
+		if (
+			!Object.prototype.hasOwnProperty.call(
+				CARD_DISCOUNT_CODE_BINS_MAPPING,
+				userEnteredPromoCode,
+			)
+		)
+			return '';
+
+		// Check if using valid card payment method
+		const isUsingSavedCard =
+			!!savedCardDetails?.savedCardId &&
+			paymentMethod === PAYMENT_METHOD.CARD;
+		const isValidPaymentMethodForDiscount =
+			paymentMethod === PAYMENT_METHOD.CARD || isUsingSavedCard;
+
+		if (paymentMethod && !isValidPaymentMethodForDiscount) {
+			return strings.COUPON_CODE_DISCOUNT_ERROR.INVALID_PAYMENT_METHOD;
+		}
+
+		// Get card BIN based on payment type
+		const cardBin = isUsingSavedCard
+			? savedCardDetails?.cardBin
+			: paymentCard?.cardBin;
+
+		// Validate card BIN against allowed BINs for this promo code
+		const allowedBins =
+			CARD_DISCOUNT_CODE_BINS_MAPPING[
+				userEnteredPromoCode as keyof typeof CARD_DISCOUNT_CODE_BINS_MAPPING
+			];
+
+		if (cardBin && !isCardBinAllowed(cardBin, allowedBins)) {
+			return strings.COUPON_CODE_DISCOUNT_ERROR.INVALID_CARD;
+		}
+
+		return '';
+	};
+
 	const error =
 		bookingError() ||
 		numberOfTixError() ||
@@ -437,7 +484,8 @@ export const validateBookingDataOnCheckoutPage = ({
 		userFieldsError() ||
 		promoCodeError() ||
 		paymentDetailsError() ||
-		customPaymentFieldError();
+		customPaymentFieldError() ||
+		couponCodeDiscountError();
 
 	const isValid = !error;
 
@@ -456,7 +504,7 @@ export const validateBookingData = ({
 	isCombo,
 	tour,
 	savedCardDetails,
-}: any) => {
+}: any): { isValid: boolean; error: any } => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
 			? validateCombosBookingDataOnSelectPage(booking)

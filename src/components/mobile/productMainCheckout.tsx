@@ -609,6 +609,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 
 		if (!bookingDataValidity.isValid) {
+			notify.show(bookingDataValidity.error, 'error', 3000);
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
 		}
@@ -624,7 +625,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		);
 		const bookingDataValidity = this.validateBookingRequest();
 
-		if (!bookingDataValidity) return;
+		if (!bookingDataValidity?.isValid) return;
 
 		if (bookingDataValidity.isValid) {
 			if (this.state.isReserveNowPayLaterSelected) {
@@ -793,7 +794,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						forceValidate: true,
 						isBookNowClicked: true,
 					});
-					return this.getBookingDataValidity();
+					return this.validateBookingRequest();
 				}}
 				callToAction={callToAction}
 				dataQaMarker={dataQaMarker}

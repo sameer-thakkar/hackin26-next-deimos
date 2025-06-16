@@ -128,6 +128,7 @@ export type TCvvInputParams = {
 	cvv: string;
 	isCvvRequired: boolean;
 	cardScheme: string;
+	cardBin: string;
 };
 
 const MobileMultiPaymentMethodSelection = ({

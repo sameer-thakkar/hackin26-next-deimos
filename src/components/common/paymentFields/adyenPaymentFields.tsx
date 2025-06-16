@@ -43,7 +43,7 @@ import { getImgixUrl } from 'Utils/imageUtils';
 import { getAdyenEnv } from 'Utils/paymentUtils';
 import { getBooking } from 'Utils/stateUtils';
 
-import { setBookingBrowserInfo } from 'Actions/booking';
+import { setBookingBrowserInfo, setCardBin } from 'Actions/booking';
 
 import { SELECTED_PAYMENT_TIME_OPTIONS } from 'Constants/analytics';
 import {
@@ -333,6 +333,7 @@ const AdyenPaymentFields = ({
 		if (binValue.length === CARD_BIN_LENGTH) {
 			onCardFirst6Change(binValue);
 		}
+		dispatch(setCardBin(binValue));
 	};
 
 	const storeFieldValue = ({

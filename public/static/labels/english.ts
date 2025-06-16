@@ -3357,4 +3357,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Check My Bookings to view your tickets, modify booking, or get help from our team.',
 		MY_BOOKINGS: 'My Bookings',
 	},
+	COUPON_CODE_DISCOUNT_ERROR: {
+		INVALID_PAYMENT_METHOD:
+			"This payment method isn't eligible for the offer. Please try a Visa card or remove the coupon to continue.",
+		INVALID_CARD:
+			'This card can’t be used with the offer. Please try an eligible Visa card or remove the coupon to continue.',
+	},
 };

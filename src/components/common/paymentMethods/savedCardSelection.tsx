@@ -52,10 +52,12 @@ export const SavedCardSelection = ({
 		cardScheme,
 		isCvvRequired,
 		savedCardId,
+		cardBin,
 	}: {
 		savedCardId: string;
 		isCvvRequired: boolean;
 		cardScheme: string;
+		cardBin: string;
 	}) => {
 		setCardForPayment({
 			paymentMethod: PAYMENT_METHOD.CARD,
@@ -63,6 +65,7 @@ export const SavedCardSelection = ({
 			tokenizedCvv: userInputCvv,
 			isCvvRequired,
 			cardScheme,
+			cardBin,
 		});
 	};
 
@@ -82,6 +85,7 @@ export const SavedCardSelection = ({
 								cardScheme: card.cardScheme,
 								savedCardId: card.id,
 								isCvvRequired: card.isCvvRequired,
+								cardBin: card.cardBin,
 							})
 						}
 						showDivider={index !== savedCards.length - 1}
@@ -91,6 +95,7 @@ export const SavedCardSelection = ({
 								isCvvRequired: card.isCvvRequired,
 								cvv: cvv,
 								cardScheme: card.cardScheme,
+								cardBin: card.cardBin,
 							})
 						}
 						isMobile={isMobile}

@@ -3999,3 +3999,12 @@ export const SIGN_IN_BANNER_IMAGE_URL = {
 		'https://cdn-imgix.headout.com/assets/images/help-page/dweb-banner.png',
 	MOBILE: 'https://cdn-imgix.headout.com/assets/images/help-page/mweb-banner.png',
 };
+
+/**
+ * This is a mapping of discount codes to their allowed BIN numbers for card-specific discounts.
+ * This is part of proj-visa-card-discounts project.
+ */
+export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
+	/** Visa Card Discount Code and the allowed bins */
+	HOVISA20: ['472643', '476641', '473731'],
+};

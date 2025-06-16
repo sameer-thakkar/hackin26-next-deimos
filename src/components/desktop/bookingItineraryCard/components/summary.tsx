@@ -184,10 +184,7 @@ export const Summary = ({
 	hidePricingBlock?: boolean;
 	livePricingSupported?: string;
 	clickToActionLoadingState?: boolean;
-	validateBookingRequest?: () => {
-		isValid: boolean;
-		error: any;
-	};
+	validateBookingRequest?: () => { isValid: boolean; error: any } | undefined;
 	getBookingRequest?: () => any;
 	paypalOnClick?: (
 		position: string,

@@ -93,10 +93,7 @@ type PaypalButtonPropsType = {
 	lang?: string;
 	onClick: (...arg: any) => any;
 	paypalSDKOnClick: (...arg: any) => Promise<any> | undefined;
-	validateRequest: () => {
-		isValid: boolean;
-		error: any;
-	};
+	validateRequest: () => { isValid: boolean; error: any } | undefined;
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
 };
@@ -254,7 +251,7 @@ const PayPalButton = ({
 					_,
 					actions: { resolve: () => void; reject: () => void },
 				) => {
-					const validatedData = validateRequest();
+					const validatedData = validateRequest?.();
 					shouldInvokeErrorFlow.current = true;
 
 					if (validatedData?.isValid) {

@@ -217,8 +217,10 @@ export const PaymentCTA = memo(
 			onStageChange,
 			getBookingRequest,
 			supportedPaymentMethods,
+			validateRequestWithToastMessage,
 		} = useInvokeBookingRequest({
 			paymentMethod,
+			setForceValidate,
 		});
 
 		const onRetryPayment = () =>
@@ -242,10 +244,7 @@ export const PaymentCTA = memo(
 						paypalSDKOnClick={onRetryPayment as any}
 						getBookingRequest={getBookingRequest}
 						onPaymentCapture={onStageChange}
-						validateRequest={() => {
-							setForceValidate(true);
-							return validateBookingRequest();
-						}}
+						validateRequest={validateRequestWithToastMessage}
 						callToAction={strings.RETRY_PAYMENT.RETRY_PAYMENT_CTA}
 						isApplePaySelected={
 							paymentMethod === PAYMENT_METHOD.APPLE_PAY

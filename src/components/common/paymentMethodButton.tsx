@@ -13,7 +13,7 @@ interface PaymentMethodButtonProps {
 	paypalSDKOnClick: (...arg: any) => Promise<any> | undefined;
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
-	validateRequest: () => any;
+	validateRequest: () => { isValid: boolean; error: any } | undefined;
 	callToAction: string;
 	dataQaMarker?: string;
 	isApplePaySelected: boolean;

@@ -19,6 +19,7 @@ export const paymentCard = (
 		encryptedCardDetails: {},
 		month: '',
 		year: '',
+		cardBin: '',
 	},
 	action: any,
 ) => {
@@ -61,6 +62,14 @@ export const paymentCard = (
 			return {
 				...state,
 				cardFirst6,
+			};
+		}
+
+		case ActionTypes.SET_CARD_BIN: {
+			const { cardBin } = action;
+			return {
+				...state,
+				cardBin,
 			};
 		}
 

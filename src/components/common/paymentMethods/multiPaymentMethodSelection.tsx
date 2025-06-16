@@ -27,6 +27,7 @@ import {
 	SavedCardSelection as DesktopSavedCardSelection,
 } from 'Components/common/paymentMethods/savedCardSelection';
 import SelectionDropdown from 'Components/common/selectionDropdown';
+import type { TCvvInputParams } from 'Components/mobile/paymentMethods/multiPaymentMethodSelection';
 import MobileMultiPaymentMethodSelection from 'Components/mobile/paymentMethods/multiPaymentMethodSelection';
 
 import { FPXSvg } from 'Assets/svg/payment/FPX';
@@ -219,6 +220,7 @@ export type TOnSelectPaymentMethodProps = {
 	tokenizedCvv?: string;
 	isCvvRequired?: boolean;
 	cardScheme?: string;
+	cardBin?: string;
 };
 
 type Props = {
@@ -345,6 +347,7 @@ const MultiPaymentMethodSelection = ({
 				savedCardId: savedCards[0].id,
 				cardScheme: savedCards[0].cardScheme,
 				isCvvRequired: savedCards[0].isCvvRequired,
+				cardBin: savedCards[0].cardBin,
 				triggeredBy: TRIGGERED_BY.AUTOMATIC,
 			});
 
@@ -532,6 +535,7 @@ const MultiPaymentMethodSelection = ({
 				savedCardId: undefined,
 				tokenizedCvv: undefined,
 				isCvvRequired: false,
+				cardBin: undefined,
 			});
 
 			// Handle collapsing of card fields when user selects a different payment method
@@ -562,17 +566,15 @@ const MultiPaymentMethodSelection = ({
 		cvv,
 		isCvvRequired,
 		cardScheme,
-	}: {
-		cvv: string;
-		isCvvRequired: boolean;
-		cardScheme: string;
-	}) => {
+		cardBin,
+	}: TCvvInputParams) => {
 		onChange({
 			paymentMethod: PAYMENT_METHOD.CARD,
 			savedCardId: selectedSavedCardId,
 			tokenizedCvv: cvv,
 			isCvvRequired,
 			cardScheme,
+			cardBin,
 		});
 
 		const { isValid } = validateRequiredCvvForSavedCard(cvv, cardScheme);

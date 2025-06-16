@@ -112,8 +112,10 @@ export const RetryPayment = ({
 		onStageChange,
 		getBookingRequest,
 		supportedPaymentMethods,
+		validateRequestWithToastMessage,
 	} = useInvokeBookingRequest({
 		paymentMethod,
+		setForceValidate,
 	});
 
 	const onRetryPaymentCTAClick = () =>
@@ -175,10 +177,9 @@ export const RetryPayment = ({
 									}
 									getBookingRequest={getBookingRequest}
 									onPaymentCapture={onStageChange}
-									validateRequest={() => {
-										setForceValidate(true);
-										return validateBookingRequest();
-									}}
+									validateRequest={
+										validateRequestWithToastMessage
+									}
 									callToAction={
 										strings.RETRY_PAYMENT.RETRY_PAYMENT_CTA
 									}

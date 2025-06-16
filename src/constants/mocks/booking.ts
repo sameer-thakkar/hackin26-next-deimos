@@ -86835,6 +86835,7 @@ export const mockSavedCardsResponse = {
 			expiryYear: 2028,
 			isCvvRequired: true,
 			paymentGatewayType: 'CHECKOUT',
+			cardBin: '424242',
 		},
 		{
 			id: '01H8X840Y1N72W8A1234567232',
@@ -86846,6 +86847,7 @@ export const mockSavedCardsResponse = {
 			expiryYear: 2029,
 			isCvvRequired: false,
 			paymentGatewayType: 'CHECKOUT',
+			cardBin: '424242',
 		},
 	],
 };

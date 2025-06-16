@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useDispatch } from 'react-redux';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -37,6 +38,8 @@ import {
 } from 'Utils/cardUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { error } from 'Utils/logUtils';
+
+import { setCardBin } from 'Actions/booking';
 
 import {
 	ANALYTICS_PROPERTIES,
@@ -102,6 +105,7 @@ const CheckoutPaymentFields = ({
 	const isCVVFieldActive = activeField === CheckoutFieldType.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
 	const isSaveCardSupportedForBrand = useIsSaveCardSupportedForBrand(brand);
+	const dispatch = useDispatch();
 
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 
@@ -275,6 +279,10 @@ const CheckoutPaymentFields = ({
 		}
 	};
 
+	const onBinChange = ({ bin }: any) => {
+		dispatch(setCardBin(bin));
+	};
+
 	useEffect(() => {
 		setCardValidity(isCardNumberValid && isExpiryValid && isCVVValid);
 		setCheckoutPaymentFieldValidities({
@@ -307,6 +315,7 @@ const CheckoutPaymentFields = ({
 					onBrandIdentification,
 				[window.Frames?.Events?.FRAME_VALIDATION_CHANGED]:
 					onFieldValidationChange,
+				[window.Frames?.Events?.CARD_BIN_CHANGED]: onBinChange,
 			};
 			window.Frames?.init(configuration);
 		} catch (e) {

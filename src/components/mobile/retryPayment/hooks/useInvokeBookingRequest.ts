@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 
+import { notify } from 'Components/common/notify';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
@@ -52,9 +53,11 @@ import {
 //TODO: Handle live pricing & saved cards logic before 100% rollout
 export const useInvokeBookingRequest = ({
 	paymentMethod,
+	setForceValidate,
 }: {
 	paymentMethod?: TPaymentMethod;
 	applePaySession?: any;
+	setForceValidate: (arg: boolean) => void;
 }) => {
 	const dispatch = useDispatch();
 	const { query } = useRouter();
@@ -432,11 +435,23 @@ export const useInvokeBookingRequest = ({
 		}
 	};
 
+	const validateRequestWithToastMessage = () => {
+		setForceValidate(true);
+
+		const bookingRequestData = validateBookingRequest();
+		const { isValid, error: errorMessage } = bookingRequestData;
+
+		if (!isValid) notify.show(errorMessage, 'error', 3000);
+
+		return bookingRequestData;
+	};
+
 	return {
 		validateBookingRequest,
 		initiateBookingRequest,
 		onStageChange,
 		getBookingRequest: () => bookingRequestRef.current,
 		supportedPaymentMethods,
+		validateRequestWithToastMessage,
 	};
 };

@@ -84,6 +84,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			tokenizedCvv: '',
 			isCvvRequired: false,
 			cardScheme: '',
+			cardBin: '',
 		},
 		isVendorSwipeSheetOpen: false,
 		hasSentCheckoutStartedForSavedCards: false,

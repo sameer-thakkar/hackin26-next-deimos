@@ -79,6 +79,7 @@ describe('SavedCardSelection', () => {
 			paymentMethod: 'CARD',
 			savedCardId: '01H8X840Y1N72W8A1234567890',
 			tokenizedCvv: '',
+			cardBin: '424242',
 		});
 	});
 
@@ -140,16 +141,19 @@ describe('SavedCardSelection', () => {
 			cardScheme: 'VISA',
 			cvv: '1',
 			isCvvRequired: true,
+			cardBin: '424242',
 		});
 		expect(onEnterCvvMock).toHaveBeenNthCalledWith(2, {
 			cardScheme: 'VISA',
 			cvv: '2',
 			isCvvRequired: true,
+			cardBin: '424242',
 		});
 		expect(onEnterCvvMock).toHaveBeenNthCalledWith(3, {
 			cardScheme: 'VISA',
 			cvv: '3',
 			isCvvRequired: true,
+			cardBin: '424242',
 		});
 	});
 

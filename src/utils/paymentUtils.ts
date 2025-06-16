@@ -676,7 +676,8 @@ export const onRetryCTAClicked = ({
 	});
 
 	setForceValidate(true);
-	const { isValid } = validateBookingRequest();
+
+	const { isValid, error: errorMessage } = validateBookingRequest();
 
 	trackEvent({
 		eventName: 'Confirm & Pay Clicked',
@@ -693,6 +694,7 @@ export const onRetryCTAClicked = ({
 	});
 
 	if (!isValid) {
+		notify.show(errorMessage, 'error', 3000);
 		return setTimeout(
 			() => scrollToFirstInputError({ isMobile: true }),
 			100,
