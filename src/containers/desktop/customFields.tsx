@@ -1,4 +1,4 @@
-import React from 'react';
+import { Component } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'loda... Remove this comment to see the full error message
@@ -15,6 +15,7 @@ import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
 import FormElement from '@headout/aer/src/molecules/FormElement';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -123,7 +124,15 @@ const SubHeading = styled.div`
 	color: ${colors.GREY_DS.G2};
 `;
 
-class CustomFields extends React.Component<any, any> {
+const customTextFieldStyle = (subText: boolean) =>
+	css({
+		width: '100% !important',
+		'& input[id^="phone-model"]': {
+			marginBottom: !subText ? '-0.25rem !important' : undefined,
+		},
+	});
+
+class CustomFields extends Component<any, any> {
 	state = {
 		hasAutofilledEmail: false,
 	};
@@ -856,18 +865,11 @@ class CustomFields extends React.Component<any, any> {
 				key={index}
 			>
 				<FormElement
-					size='full'
 					title={displayNameLabel}
 					subtitle={subText || undefined}
 					error={showErrorMessage}
 					forElement={customID}
-					css={{
-						'input[id^="phone-model"]': {
-							marginBottom: !subText
-								? '-0.25rem !important'
-								: undefined,
-						},
-					}}
+					className={customTextFieldStyle(!!subText)}
 				>
 					<Input
 						height={null}
