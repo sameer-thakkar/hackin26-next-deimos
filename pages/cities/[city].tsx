@@ -26,6 +26,7 @@ import {
 	getCurrentLanguageCode,
 	getDeviceType,
 	getHost,
+	isBot as checkIfBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -194,6 +195,7 @@ CityPage.getInitialProps = async ({
 	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
 	const host = getHost(store.getState());
+	const isBot = checkIfBot(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
@@ -253,7 +255,7 @@ CityPage.getInitialProps = async ({
 	];
 
 	const prismicLongFormUID = `city-${cityCode}`;
-	if (isServer) {
+	if (isServer && isBot) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,

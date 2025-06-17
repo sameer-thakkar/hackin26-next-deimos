@@ -318,7 +318,7 @@ CityPage.getInitialProps = async ({
 	}
 
 	const prismicLongFormUID = `city-${cityCode}`;
-	if (isServer) {
+	if (isServer && isBot) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,
