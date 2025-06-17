@@ -80,7 +80,7 @@ export const Separator = styled.div<{ dashed?: boolean; noMargin: boolean }>`
 
 export const BreakupValue = styled.div`
 	color: ${colors.GREY['44']};
-	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM)};
+	${getFontDetailsByLabel(TYPE_LABELS.TABLE_MEDIUM_HEAVY)};
 
 	&.tea-green {
 		color: ${colors.GREEN_3};

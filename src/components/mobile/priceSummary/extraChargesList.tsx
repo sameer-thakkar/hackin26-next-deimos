@@ -1,19 +1,58 @@
-import React from 'react';
+import React, { useEffect,useRef } from 'react';
+/* eslint-disable-next-line no-restricted-imports */
+import styled from 'styled-components';
 
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
-import { getCurrency, getExtraChargesList } from 'Utils/breakupUtils';
+import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { FeeText } from 'Components/desktop/bookingItineraryCard/components/additionalFees';
+
+import {
+	getCurrency,
+	getExtraChargesList,
+	getFeeLabel,
+} from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 
 import { strings } from 'Constants/strings';
 
+import colors from 'Static/typography/colors';
+import TYPE_LABELS from 'Static/typography/labels';
+
 import { BreakupLabel, BreakupRow, BreakupValue } from './styles';
+
+const Message = styled.div<{ $showTooltipOnClick?: boolean }>`
+	${getFontDetailsByLabel(TYPE_LABELS.LIST_SMALL)}
+	color: ${colors.GREY['66']};
+	padding: ${({ $showTooltipOnClick }) =>
+		$showTooltipOnClick ? '0.25rem' : 0};
+`;
 
 const ExtraChargesList = (props: any) => {
 	const { breakup, isSelectScreenExperiment } = props;
 	const currency = getCurrency(breakup);
 	const extraChargesList = getExtraChargesList(breakup);
+
+	const tooltipRef = useRef<null | { closeTooltip: () => void }>(null);
+
+	useEffect(() => {
+		if (!tooltipRef.current) return;
+		const handleClickAnywhere = (event: MouseEvent) => {
+			const target = event.target as Element;
+
+			const serviceFeeTooltip = target.closest('.service-fee-tooltip');
+
+			if (!serviceFeeTooltip && tooltipRef.current?.closeTooltip) {
+				tooltipRef.current.closeTooltip();
+			}
+		};
+
+		document.addEventListener('click', handleClickAnywhere);
+
+		return () => {
+			document.removeEventListener('click', handleClickAnywhere);
+		};
+	}, []);
 
 	return (
 		extraChargesList?.map((item: any, index: any) => {
@@ -21,20 +60,40 @@ const ExtraChargesList = (props: any) => {
 			let itemName = name;
 			let tooltip = null;
 			const valueAsString = formatPrice(value, currency);
-			if (name === 'Fees') {
-				itemName = strings.EXTRA_CHARGES.SERVICE_FEE.TEXT;
-				tooltip = (
-					<BreakupItemTooltip
-						className='service-fee-tooltip'
-						text={itemName}
-						isSelectScreenExperiment={isSelectScreenExperiment}
-						tooltipHTML={
-							<LP className='block'>
-								{strings.EXTRA_CHARGES.SERVICE_FEE.TOOLTIP_TEXT}
-							</LP>
-						}
-						tooltipType='service fee'
-					/>
+
+			if (name.toLowerCase() === 'fees' || name.toLowerCase() === 'fee') {
+				return (
+					<BreakupRow key={index}>
+						<PriceBreakupItemTooltip
+							className='service-fee-tooltip'
+							showInfoIconOnMobile={false}
+							tooltipRef={tooltipRef}
+							tooltipHTML={
+								<div
+									onClick={e => e.stopPropagation()}
+									onKeyUp={e => e.stopPropagation()}
+								>
+									<Message $showTooltipOnClick={true}>
+										{
+											strings.EXTRA_CHARGES.SERVICE_FEE
+												.TOOLTIP_TEXT
+										}
+									</Message>
+								</div>
+							}
+							position='br'
+							tooltipType='service fee'
+							renderDesktopToolTipOnMobile={true}
+							skipHidingBottomBar={true}
+						>
+							<FeeText $isDesktop={false}>
+								{getFeeLabel(name)}
+							</FeeText>
+						</PriceBreakupItemTooltip>
+						<BreakupValue className='block value'>
+							{valueAsString}
+						</BreakupValue>
+					</BreakupRow>
 				);
 			}
 

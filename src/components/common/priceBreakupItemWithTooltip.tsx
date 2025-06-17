@@ -67,6 +67,7 @@ type PriceBreakupItemTooltipPropType = {
 		closeTooltip: () => void;
 	} | null>;
 	isSelectScreenExperiment?: boolean;
+	skipHidingBottomBar?: boolean;
 };
 
 const PriceBreakupItemTooltip = ({
@@ -86,6 +87,7 @@ const PriceBreakupItemTooltip = ({
 	renderDesktopToolTipOnMobile = false,
 	tooltipRef,
 	isSelectScreenExperiment,
+	skipHidingBottomBar = false,
 }: PriceBreakupItemTooltipPropType) => {
 	const [isTooltipOpen, toggleTooltip] = useState(false);
 
@@ -110,11 +112,15 @@ const PriceBreakupItemTooltip = ({
 		if (isTooltipOpen) {
 			toggleTooltip(false);
 			toggleCursorPointer(true);
-			bottomBar?.classList.add('bottom-bar-show');
+			if (!skipHidingBottomBar) {
+				bottomBar?.classList.add('bottom-bar-show');
+			}
 		} else {
 			toggleTooltip(true);
 			toggleCursorPointer(false);
-			bottomBar?.classList.remove('bottom-bar-show');
+			if (!skipHidingBottomBar) {
+				bottomBar?.classList.remove('bottom-bar-show');
+			}
 		}
 	};
 
