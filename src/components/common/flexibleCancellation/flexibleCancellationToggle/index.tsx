@@ -6,7 +6,6 @@ import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
 import { Checkbox, Text } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
 
 import {
 	FLEXI_CANCELLATION_SHIELD_SVG_URL,
@@ -50,6 +49,8 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import {
+	flexContentStyles,
+	flexibleCancellationContainer,
 	infoButtonStyles,
 	infoPopupStyles,
 	toggleContainerStyles,
@@ -335,62 +336,64 @@ export const FlexibleCancellationToggle = ({
 
 	return (
 		<div className={toggleContainerStyles} ref={containerRef}>
-			<Checkbox
-				onCheckedChange={handleFlexiCancellationToggle}
-				id={'flexible-cancellation-checkbox'}
-				size='small'
-				variant='unstyled'
-				hasCheckAnimation={false}
-				defaultChecked={isChecked ? 'yes' : 'no'}
-				state={canAvailFlexibleCancellation ? 'default' : 'disabled'}
-			/>
+			<div className={flexibleCancellationContainer}>
+				<Checkbox
+					onCheckedChange={handleFlexiCancellationToggle}
+					id='flexible-cancellation-checkbox'
+					size='small'
+					variant='unstyled'
+					hasCheckAnimation={false}
+					defaultChecked={isChecked ? 'yes' : 'no'}
+					state={
+						canAvailFlexibleCancellation ? 'default' : 'disabled'
+					}
+				/>
 
-			<div
-				className={css({
-					flex: 1,
-				})}
-			>
-				<Text textStyle={'subheading.large'}>
-					{canAvailFlexibleCancellation
-						? strings.formatString(
-								strings.FLEXIBLE_CANCELLATION.FLEXI_CANCEL_AT,
-								formatPrice(insurancePremium, currency),
-						  )
-						: strings.FLEXIBLE_CANCELLATION
-								.FLEXI_CANCEL_AT_DISABLED}
-				</Text>
+				<div className={flexContentStyles.textContainer}>
+					<Text className={flexContentStyles.heading}>
+						{canAvailFlexibleCancellation
+							? strings.formatString(
+									strings.FLEXIBLE_CANCELLATION
+										.FLEXI_CANCEL_AT,
+									formatPrice(insurancePremium, currency),
+							  )
+							: strings.FLEXIBLE_CANCELLATION
+									.FLEXI_CANCEL_AT_DISABLED}
+					</Text>
 
-				<Text textStyle={'para.regular'} className='description'>
-					{canAvailFlexibleCancellation
-						? strings.formatString(
-								strings.FLEXIBLE_CANCELLATION.INSTANT_REFUND,
-								deadlineHours,
-						  )
-						: strings.formatString(
-								strings.FLEXIBLE_CANCELLATION
-									.INSTANT_REFUND_DISABLED,
-								formatPrice(
-									maxInsurableThresholdAmount,
-									currencyInsuranceThreshold,
-								),
-						  )}
-				</Text>
+					<Text className={flexContentStyles.subheading}>
+						{canAvailFlexibleCancellation
+							? strings.formatString(
+									strings.FLEXIBLE_CANCELLATION
+										.INSTANT_REFUND,
+									deadlineHours,
+							  )
+							: strings.formatString(
+									strings.FLEXIBLE_CANCELLATION
+										.INSTANT_REFUND_DISABLED,
+									formatPrice(
+										maxInsurableThresholdAmount,
+										currencyInsuranceThreshold,
+									),
+							  )}
 
-				<button
-					className={infoButtonStyles}
-					onClick={() => {
-						setShowFlexibleCancellationInfo(true);
-						trackEvent({
-							eventName: isMobile
-								? 'Swipesheet Viewed'
-								: 'Popup Viewed',
-							[ANALYTICS_PROPERTIES.POPUP_TYPE]:
-								'Flexible Cancellation',
-						});
-					}}
-				>
-					{strings.FLEXIBLE_CANCELLATION.KNOW_MORE}
-				</button>
+						<button
+							className={infoButtonStyles}
+							onClick={() => {
+								setShowFlexibleCancellationInfo(true);
+								trackEvent({
+									eventName: isMobile
+										? 'Swipesheet Viewed'
+										: 'Popup Viewed',
+									[ANALYTICS_PROPERTIES.POPUP_TYPE]:
+										'Flexible Cancellation',
+								});
+							}}
+						>
+							{strings.FLEXIBLE_CANCELLATION.KNOW_MORE}
+						</button>
+					</Text>
+				</div>
 			</div>
 
 			<Image
@@ -400,7 +403,7 @@ export const FlexibleCancellationToggle = ({
 						: FLEXI_CANCELLATION_SHIELD_SVG_URL_DISABLED
 				}
 				alt='flexi-cancellation-shield'
-				width={51}
+				width={52}
 				height={47.79}
 			/>
 
@@ -420,20 +423,20 @@ export const FlexibleCancellationToggle = ({
 					/>
 				</PopUpSlide>
 
-				<div
-					onClick={() => setShowFlexibleCancellationInfo(false)}
-					className={infoPopupStyles}
+				<Modal
+					open={showFlexibleCancellationInfo}
+					onRequestClose={() =>
+						setShowFlexibleCancellationInfo(false)
+					}
+					showCloseButton
 				>
-					<Modal
-						open={showFlexibleCancellationInfo}
-						onRequestClose={() =>
-							setShowFlexibleCancellationInfo(false)
-						}
-						showCloseButton
+					<div
+						onClick={() => setShowFlexibleCancellationInfo(false)}
+						className={infoPopupStyles}
 					>
 						<FlexibleCancellationInfo isMobile={isMobile} />
-					</Modal>
-				</div>
+					</div>
+				</Modal>
 			</RenderOneOf>
 		</div>
 	);

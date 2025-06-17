@@ -1,12 +1,17 @@
 import { css } from '@headout/pixie/css';
 
+export const flexibleCancellationContainer = css({
+	display: 'flex',
+	gap: 'space.12',
+});
+
 export const toggleContainerStyles = css({
-	paddingX: 'space.16',
-	paddingY: 'space.20',
+	padding: 'space.16 !important',
 	borderBottom: '6px solid #f8f8f8',
 
 	display: 'flex',
-	gap: 'space.12',
+	gap: 'space.16',
+	justifyContent: 'space-between',
 
 	'& span': {
 		marginTop: '0.125rem',
@@ -17,38 +22,22 @@ export const toggleContainerStyles = css({
 		alignSelf: 'start',
 	},
 
-	'& .description': {
-		display: 'inline',
-		marginTop: 'space.2',
-	},
-
 	'@media (min-width: 768px)': {
-		paddingY: '1.125rem',
 		marginTop: '3.5rem',
 		marginBottom: '-space.16',
 		border: '1px solid',
 		borderColor: 'semantic.dividers.dark',
 		borderRadius: 'radius.6',
+		gap: 'space.24',
 
 		'& .checkbox': {
 			marginTop: '0.125rem!',
-		},
-
-		'& .description': {
-			marginTop: 'space.8',
-			marginRight: 'space.4',
 		},
 	},
 });
 
 export const infoButtonStyles = css({
-	fontFamily: 'font.family.ht',
-	fontWeight: 'font.weight.300',
 	color: 'semantic.link.candy',
-
-	fontSize: 'font.size.14',
-	lineHeight: 'lh.20',
-
 	display: 'inline',
 });
 
@@ -66,3 +55,31 @@ export const infoPopupStyles = css({
 		},
 	},
 });
+
+export const flexContentStyles = {
+	textContainer: css({
+		display: 'flex',
+		flexDirection: 'column',
+		gap: 'space.8',
+	}),
+	heading: css({
+		fontSize: 'font.size.18',
+		lineHeight: 'lh.24',
+		letterSpacing: 'ls.0',
+		fontWeight: 'font.weight.600',
+		fontFamily: 'font.family.ht',
+
+		'@media (max-width: 768px)': {
+			fontSize: 'font.size.16 !important',
+			lineHeight: 'lh.20',
+			fontWeight: 'font.weight.500',
+		},
+	}),
+	subheading: css({
+		fontSize: 'font.size.14',
+		lineHeight: 'lh.20',
+		letterSpacing: 'ls.0',
+		fontWeight: 'font.weight.300',
+		fontFamily: 'font.family.ht',
+	}),
+};
