@@ -45,6 +45,7 @@ import type {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	AUTOMATED_PRODUCT_RANKING_VERSION,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	QUERY_PARAM,
@@ -613,6 +614,7 @@ export const fetchProductCardsByCollectionId =
 			offset,
 			limit,
 			'sort-type': sortType,
+			'src-version': AUTOMATED_PRODUCT_RANKING_VERSION,
 		})!}${currencyParam}`;
 		const params = getProductFeedSortKey({
 			sortType,

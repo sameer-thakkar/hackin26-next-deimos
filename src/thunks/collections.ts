@@ -47,6 +47,7 @@ import type { ECollectionType } from 'ReduxTypes/collection';
 import type { TSimilarCollectionResponse } from 'ReduxTypes/collections';
 
 import {
+	AUTOMATED_PRODUCT_RANKING_VERSION,
 	COLLECTION_PAGE_SECTIONS,
 	GLOBAL_CITY_CODE,
 	PRODUCTS_GRID_DEFAULT_COUNT,
@@ -87,6 +88,7 @@ export const fetchCollectionProductCardsById =
 			? `language=${currentLanguageCode.toUpperCase()}`
 			: '';
 		const limitParam = `limit=${limit}`;
+		const srcVersionParam = `src-version=${AUTOMATED_PRODUCT_RANKING_VERSION}`;
 		// const unavailableTours = includeUnavailable
 		// 	? 'include-unavailable=true' : '';
 
@@ -109,6 +111,7 @@ export const fetchCollectionProductCardsById =
 			// sectionCarousel,
 			platform,
 			offsetParam,
+			srcVersionParam,
 		];
 
 		const queryString = queryParams.filter(query => !!query).join('&');
@@ -385,12 +388,14 @@ export const fetchCollectionById =
 		const langParam = getApiLanguageParameter(lang);
 		const limitParam = `limit=${limit}`;
 		const secondaryCityParam = cityCode ? `secondary-city=${cityCode}` : '';
+		const srcVersionParam = `src-version=${AUTOMATED_PRODUCT_RANKING_VERSION}`;
 
 		const queryParams = [
 			currencyParam,
 			langParam,
 			limitParam,
 			secondaryCityParam,
+			srcVersionParam,
 		];
 		const queryString = queryParams.filter(query => !!query).join('&');
 
