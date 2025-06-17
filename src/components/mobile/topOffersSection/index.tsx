@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import Marquee from 'react-light-marquee';
 import { useDispatch, useSelector } from 'react-redux';
 
@@ -60,15 +60,26 @@ const TopOffers = ({
 	});
 	const dispatch = useDispatch();
 	useEffect(() => {
-		dispatch(
-			fetchProductCardsByCityCode({
-				limit: 6,
-				offset: 0,
-				cityCode,
-				filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
-			}),
-		);
-	}, []);
+		if (!productCardsData?.length) {
+			dispatch(
+				fetchProductCardsByCityCode({
+					limit: 6,
+					offset: 0,
+					cityCode,
+					filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
+				}),
+			);
+		}
+	}, [productCardsData]);
+
+	const memoizedProductCardsData = useMemo(() => {
+		return productCardsData
+			?.slice(0, 6)
+			?.filter(
+				productCardData => productCardData.listingPrice.bestDiscount,
+			);
+	}, [productCardsData]);
+
 	return (
 		<div className={styles.container}>
 			<TrackScrollIntoView callback={onScrollIntoView}>
@@ -77,21 +88,15 @@ const TopOffers = ({
 				</h2>
 			</TrackScrollIntoView>
 			<MobileCarousel gridSpace='small'>
-				{productCardsData
-					.slice(0, 6)
-					.filter(
-						productCardData =>
-							productCardData.listingPrice.bestDiscount,
-					)
-					.map((productCardData, index) => (
-						<MiniVerticalCard
-							index={index}
-							key={index}
-							parentIdenfitier='Top Offers'
-							cardType={PRODUCT_CARD_TYPE.TOP_OFFERS}
-							{...productCardData}
-						/>
-					))}
+				{memoizedProductCardsData?.map((productCardData, index) => (
+					<MiniVerticalCard
+						index={index}
+						key={index}
+						parentIdenfitier='Top Offers'
+						cardType={PRODUCT_CARD_TYPE.TOP_OFFERS}
+						{...productCardData}
+					/>
+				))}
 			</MobileCarousel>
 			<div ref={wrapperRef} className={styles.marqueeContainer}>
 				<Marquee

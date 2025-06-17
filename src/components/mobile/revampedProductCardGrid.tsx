@@ -15,14 +15,10 @@ import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-const ProductCardComponentV2 = dynamic(
-	() =>
-		import('Components/common/productCardComponent').then(
-			module => module.ProductCardComponentV2,
-		),
-	{
-		ssr: false,
-	},
+const ProductCardComponentV2 = dynamic(() =>
+	import('Components/common/productCardComponent').then(
+		module => module.ProductCardComponentV2,
+	),
 );
 
 type Props = {

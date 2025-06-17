@@ -1,13 +1,16 @@
 import { useState } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import {
 	EXPAND_SCROLL_OFFSET,
 	MAX_COLLECTIONS_TO_SHOW,
+	MAX_COLLECTIONS_TO_SHOW_WHEN_BOT,
 	MIN_COLLECTIONS_TO_SHOW,
 } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionsCards/constants';
 
 import { trackEvent } from 'Utils/analytics';
+import { isBot as checkIfBot } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -19,10 +22,23 @@ export const useCollectionVisibility = (
 	allPlacesToVisitURL: string,
 ) => {
 	const router = useRouter();
-	const [visibleCollectionsCnt, setVisibleCollectionsCnt] = useState(
-		totalCollections <= MAX_COLLECTIONS_TO_SHOW
-			? totalCollections
-			: MIN_COLLECTIONS_TO_SHOW,
+	const isBot = useSelector(checkIfBot);
+
+	const getInitialVisibleCollectionsCnt = () => {
+		// If bot, show all collections
+		if (isBot) {
+			return totalCollections < MAX_COLLECTIONS_TO_SHOW_WHEN_BOT
+				? totalCollections
+				: MAX_COLLECTIONS_TO_SHOW_WHEN_BOT;
+		}
+		if (totalCollections <= MAX_COLLECTIONS_TO_SHOW) {
+			return totalCollections;
+		}
+		return MIN_COLLECTIONS_TO_SHOW;
+	};
+
+	const [visibleCollectionsCnt, setVisibleCollectionsCnt] = useState(() =>
+		getInitialVisibleCollectionsCnt(),
 	);
 
 	const isSeeAllLabelVisible = visibleCollectionsCnt === totalCollections;
