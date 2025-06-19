@@ -3948,10 +3948,6 @@ export const SUPPORT_PHONE_NUMBERS = [
 		phoneNumber: '+1 347 897 0100',
 	},
 	{
-		countryName: '🇫🇷  France',
-		phoneNumber: '+33755537735',
-	},
-	{
 		countryName: '🇬🇧  United Kingdom',
 		phoneNumber: '+44 117 325 5305',
 	},
@@ -3972,20 +3968,12 @@ export const SUPPORT_PHONE_NUMBERS = [
 		phoneNumber: '+65 3135 1295',
 	},
 	{
-		countryName: '🇲🇾  Malaysia',
-		phoneNumber: '+601548770486',
-	},
-	{
-		countryName: '🇵🇱  Poland',
-		phoneNumber: '+48729087896',
+		countryName: '🇩🇪  Germany',
+		phoneNumber: '+49 30 21927376',
 	},
 	{
 		countryName: '🇮🇹  Italy',
 		phoneNumber: '+39 02 4013 6894',
-	},
-	{
-		countryName: '🇵🇹  Portugal',
-		phoneNumber: '+351300057144',
 	},
 ];
 
