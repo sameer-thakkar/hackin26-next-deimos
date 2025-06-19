@@ -46,15 +46,8 @@ const ReviewsPageElements = (props: any) => {
 	);
 };
 
-ReviewsPageElements.getInitialProps = async ({
-	store,
-	query,
-	req,
-	pathname,
-	asPath,
-	res,
-	localizedStrings,
-}: any) => {
+ReviewsPageElements.getInitialProps = async (ctx: any) => {
+	const { store, query, req, pathname, asPath, res, localizedStrings } = ctx;
 	const { id, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const { getTitle, getMetaScript, getMetaDescription } = serverFunctions;
@@ -70,7 +63,7 @@ ReviewsPageElements.getInitialProps = async ({
 		.then(response => response.json())
 		.then(json => {
 			const { city, url: sanitizedUrl } = json;
-			store.dispatch(changeCity({ cityCode: city.code }));
+			store.dispatch(changeCity({ cityCode: city.code, context: ctx }));
 			const langPrefix =
 				lang && lang !== 'EN' ? `/${lang.toLowerCase()}` : '';
 			const computedUrl =

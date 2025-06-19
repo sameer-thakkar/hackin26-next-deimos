@@ -88,17 +88,11 @@ const getOGImageParams = ({ store, url, isDesktop, persona, title }: any) => {
 	return params;
 };
 
-export const getInitialProps = async ({
-	store,
-	query,
-	req,
-	res,
-	asPath,
-	pathname,
-	localizedStrings,
-}: any) => {
+export const getInitialProps = async (ctx: any) => {
+	const { store, query, req, res, asPath, pathname, localizedStrings } = ctx;
 	const { city, personaId, lang, categories, subCategories, offset, limit } =
 		query;
+
 	if (localizedStrings) {
 		strings.setContent({
 			default: localizedStrings,
@@ -154,7 +148,7 @@ export const getInitialProps = async ({
 
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.PERSONA)),
-		store.dispatch(changeCity({ cityCode: currentCityCode })),
+		store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx })),
 		store.dispatch(
 			fetchProductListByPersonaId({
 				city: currentCityCode,

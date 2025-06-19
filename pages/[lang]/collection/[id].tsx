@@ -369,16 +369,17 @@ const getRedirectionCollectionToCategoryInfo = (collectionId: any) => {
 	return targetDestinationInfo;
 };
 
-CollectionsPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	asPath,
-	req,
-	res,
-	localizedStrings,
-	isBot,
-}: any) => {
+CollectionsPage.getInitialProps = async (ctx: any) => {
+	const {
+		store,
+		query,
+		pathname,
+		req,
+		asPath,
+		res,
+		localizedStrings,
+		isBot,
+	} = ctx;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const isServer = !!req;
@@ -573,7 +574,7 @@ CollectionsPage.getInitialProps = async ({
 						fetchCollectionsInfoById({ id, cityCode, lang }),
 					),
 			  ]),
-		store.dispatch(changeCity({ cityCode })),
+		store.dispatch(changeCity({ cityCode, context: ctx })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(fetchBlogPosts({ collectionId: id })),

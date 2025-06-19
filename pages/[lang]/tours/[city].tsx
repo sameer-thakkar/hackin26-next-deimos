@@ -59,14 +59,8 @@ const CategoryPage = (props: any) => {
 	);
 };
 
-CategoryPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	req,
-	asPath,
-	localizedStrings,
-}: any) => {
+CategoryPage.getInitialProps = async (ctx: any) => {
+	const { store, query, pathname, req, asPath, localizedStrings } = ctx;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { href } = location;
@@ -87,7 +81,7 @@ CategoryPage.getInitialProps = async ({
 	);
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.TOURS)),
-		store.dispatch(changeCity({ cityCode })),
+		store.dispatch(changeCity({ cityCode, context: ctx })),
 		store.dispatch(fetchCategoriesByCityCode({ cityCode, lang })),
 		store.dispatch(
 			fetchProductList({

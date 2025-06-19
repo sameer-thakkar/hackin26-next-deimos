@@ -494,6 +494,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		store.dispatch(
 			changeCity({
 				cityCode: product?.city?.code,
+				context: ctx,
 			}),
 		);
 

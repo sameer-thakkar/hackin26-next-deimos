@@ -275,45 +275,36 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 
 	/* PrePush Server Functions */
 	try {
-		await fetch(
+		const response = await fetch(
 			`${getApiCDNBaseUrlV2({
 				state: store.getState(),
 			})}/api/v2/tour-group/basic-info/get/id/${id}`,
-		)
-			.then(response => response.json())
-			.then(json => {
-				const {
-					city,
-					allTags,
-					url: sanitizedUrl,
-					secondaryCities,
-				} = json;
+		);
+		const json = await response.json();
+		const { city, allTags, url: sanitizedUrl, secondaryCities } = json;
 
-				isSecondaryCity =
-					secondaryCities &&
-					secondaryCities.length &&
-					secondaryCities.includes(cityParam);
+		isSecondaryCity =
+			secondaryCities &&
+			secondaryCities.length &&
+			secondaryCities.includes(cityParam);
 
-				const cityCode = isSecondaryCity ? cityParam : city.code;
+		const cityCode = isSecondaryCity ? cityParam : city.code;
+		store.dispatch(changeCity({ cityCode, context: ctx }));
 
-				store.dispatch(changeCity({ cityCode }));
+		const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
 
-				const isOneTimeEvent =
-					allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
+		if (isOneTimeEvent) {
+			const computedUrl = `${getBookingLandingStageUrl(sanitizedUrl)}${
+				location.search
+			}`;
 
-				if (isOneTimeEvent) {
-					const computedUrl = `${getBookingLandingStageUrl(
-						sanitizedUrl,
-					)}${location.search}`;
+			return redirectTo(res, computedUrl);
+		}
 
-					return redirectTo(res, computedUrl);
-				}
+		const langParam = lang ? `/${lang.toLowerCase()}` : '';
+		const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
 
-				const langParam = lang ? `/${lang.toLowerCase()}` : '';
-				const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
-
-				if (computedUrl === url) return Promise.resolve();
-			});
+		if (computedUrl === url) return Promise.resolve();
 	} catch (err) {
 		if (err && (err as any).status === 404) {
 			return renderError(res, 404);

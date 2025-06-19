@@ -128,15 +128,8 @@ const CategoryPage = (props: any) => {
 	);
 };
 
-CategoryPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	req,
-	asPath,
-	localizedStrings,
-	res,
-}: any) => {
+CategoryPage.getInitialProps = async (ctx: any) => {
+	const { store, query, pathname, req, asPath, localizedStrings, res } = ctx;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const isServer = !!req;
@@ -260,7 +253,7 @@ CategoryPage.getInitialProps = async ({
 		}
 
 		pagePromisesList.push(
-			store.dispatch(changeCity({ cityCode })),
+			store.dispatch(changeCity({ cityCode, context: ctx })),
 			store.dispatch(fetchBlogPosts({ categoryId: id, city: cityCode })),
 			store.dispatch(
 				fetchNearByCities({
@@ -283,7 +276,12 @@ CategoryPage.getInitialProps = async ({
 				}),
 			),
 		);
+	} else {
+		pagePromisesList.push(
+			store.dispatch(changeCity({ cityCode: null, context: ctx })),
+		);
 	}
+
 	pagePromisesList.push(
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY)),
 		store.dispatch(

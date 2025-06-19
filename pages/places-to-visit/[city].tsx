@@ -46,15 +46,8 @@ const CityCollectionsPage = (props: any) => {
 	);
 };
 
-CityCollectionsPage.getInitialProps = async ({
-	store,
-	query,
-	req,
-	localizedStrings,
-	asPath,
-	res,
-	pathname,
-}: any) => {
+CityCollectionsPage.getInitialProps = async (ctx: any) => {
+	const { store, query, req, localizedStrings, asPath, res, pathname } = ctx;
 	const { city, lang = 'en' } = query;
 	const { getTitle, getMetaTags, getMetaDescription } = serverFunctions;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
@@ -89,7 +82,7 @@ CityCollectionsPage.getInitialProps = async ({
 
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.PLACES_TO_VISIT)),
-		store.dispatch(changeCity({ cityCode: currentCityCode })),
+		store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx })),
 		store.dispatch(
 			fetchCollections({
 				cityCode: currentCityCode,

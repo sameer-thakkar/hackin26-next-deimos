@@ -169,15 +169,8 @@ const getOGImageParams = ({ store, lang, url, host }: any) => {
 	return params;
 };
 
-CityPage.getInitialProps = async ({
-	store,
-	query,
-	req,
-	res,
-	asPath,
-	pathname,
-	localizedStrings,
-}: any) => {
+CityPage.getInitialProps = async (ctx: any) => {
+	const { store, query, req, res, pathname, asPath, localizedStrings } = ctx;
 	/* PrePush Server Functions */
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
@@ -211,7 +204,7 @@ CityPage.getInitialProps = async ({
 	const currentCityCode = getSanitizedCityName(city);
 	const pagePromisesList = [
 		store.dispatch(changePage(PAGE_TYPE.CITY)),
-		store.dispatch(changeCity({ cityCode: currentCityCode })),
+		store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx })),
 		store.dispatch(
 			fetchCategoryFeed({
 				cityCode: currentCityCode,

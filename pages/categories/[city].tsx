@@ -28,12 +28,8 @@ const CategoriesPage = (props: any) => {
 	);
 };
 
-CategoriesPage.getInitialProps = async ({
-	store,
-	query,
-	req,
-	localizedStrings,
-}: any) => {
+CategoriesPage.getInitialProps = async (ctx: any) => {
+	const { store, query, req, localizedStrings } = ctx;
 	const { city, lang } = query;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentCityCode = city && getSanitizedCityName(city);
@@ -44,7 +40,9 @@ CategoriesPage.getInitialProps = async ({
 		});
 	}
 	if (currentCityCode) {
-		await store.dispatch(changeCity({ cityCode: currentCityCode }));
+		await store.dispatch(
+			changeCity({ cityCode: currentCityCode, context: ctx }),
+		);
 	}
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.CATEGORY_TAB)),

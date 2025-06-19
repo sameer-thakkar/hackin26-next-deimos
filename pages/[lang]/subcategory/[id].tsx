@@ -122,15 +122,8 @@ const SubCategoryPage = (props: any) => {
 	);
 };
 
-SubCategoryPage.getInitialProps = async ({
-	store,
-	query,
-	pathname,
-	req,
-	asPath,
-	localizedStrings,
-	res,
-}: any) => {
+SubCategoryPage.getInitialProps = async (ctx: any) => {
+	const { store, query, pathname, req, asPath, localizedStrings, res } = ctx;
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const currentUrlPath = asPath.split('?')[0];
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
@@ -177,7 +170,7 @@ SubCategoryPage.getInitialProps = async ({
 		}
 
 		pagePromisesList.push(
-			store.dispatch(changeCity({ cityCode })),
+			store.dispatch(changeCity({ cityCode, context: ctx })),
 			store.dispatch(
 				fetchBlogPosts({ subCategoryId: id, city: cityCode }),
 			),
@@ -194,7 +187,12 @@ SubCategoryPage.getInitialProps = async ({
 				}),
 			),
 		);
+	} else {
+		pagePromisesList.push(
+			store.dispatch(changeCity({ cityCode: null, context: ctx })),
+		);
 	}
+
 	pagePromisesList.push(
 		store.dispatch(changePage(PAGE_TYPE.SUB_CATEGORY)),
 		store.dispatch(

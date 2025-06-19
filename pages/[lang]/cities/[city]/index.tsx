@@ -140,16 +140,17 @@ const CityPage = (props: any) => {
 	);
 };
 
-CityPage.getInitialProps = async ({
-	store,
-	query,
-	req,
-	res,
-	asPath,
-	pathname,
-	localizedStrings,
-	isBot,
-}: any) => {
+CityPage.getInitialProps = async (ctx: any) => {
+	const {
+		store,
+		query,
+		req,
+		res,
+		asPath,
+		pathname,
+		localizedStrings,
+		isBot,
+	} = ctx;
 	/* PrePush Server Functions */
 	const citiesMap = getCitiesMap(store.getState());
 	const cityCode = getApiString(query.city);
@@ -182,7 +183,7 @@ CityPage.getInitialProps = async ({
 
 	const currentCityCode = getSanitizedCityName(city);
 	store.dispatch(changePage(PAGE_TYPE.CITY));
-	store.dispatch(changeCity({ cityCode: currentCityCode }));
+	store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx }));
 
 	const pagePromisesList = [
 		store.dispatch(

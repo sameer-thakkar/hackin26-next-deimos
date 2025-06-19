@@ -49,15 +49,8 @@ const HomePage = (props: any) => {
 	);
 };
 
-HomePage.getInitialProps = async ({
-	store,
-	query,
-	req,
-	res,
-	pathname,
-	asPath,
-	localizedStrings,
-}: any) => {
+HomePage.getInitialProps = async (ctx: any) => {
+	const { store, query, req, res, pathname, asPath, localizedStrings } = ctx;
 	const { lang } = query;
 	const [path] = asPath?.split('?') || [];
 	const state = store.getState();
@@ -80,7 +73,7 @@ HomePage.getInitialProps = async ({
 			}`,
 		);
 	} else {
-		await store.dispatch(changeCity({ cityCode: null }));
+		await store.dispatch(changeCity({ cityCode: null, context: ctx }));
 	}
 
 	/* PreRender Server Functions */
