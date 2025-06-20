@@ -4,13 +4,11 @@ import { useSelector } from 'react-redux';
 import PageLoader from 'Components/common/pageLoader';
 import { SvgLoader } from 'Components/common/svgPageLoader';
 
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIfWhitelabelledHost, isWhitelabel } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getHost, getSandboxID } from 'Utils/stateUtils';
 
 import { HSID_DEFAULT_VALUE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const BrandLoader = ({
 	isLoading,
@@ -29,32 +27,13 @@ export const BrandLoader = ({
 
 	const showHOInLoader = useMemo(() => {
 		const isDesktop = PlatformUtils.isDesktop();
-		if (
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			isDesktop ||
-			!isWhiteLableHost
-		)
-			return false;
+		if (!hsid || hsid === HSID_DEFAULT_VALUE || isDesktop) return false;
 
-		if (isExperimentWhitelabelledHost) {
+		if (isExperimentWhitelabelledHost || !isWhiteLableHost) {
 			return false;
 		}
 
-		const isTracked =
-			typeof window !== 'undefined'
-				? (window as any)['__is_loader_experiment_tracked']
-				: false;
-		if (typeof window !== 'undefined') {
-			(window as any)['__is_loader_experiment_tracked'] = true;
-		}
-		return (
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.BRAND_LOADER_EXP,
-				hsid,
-				Boolean(isTracked),
-			) === VARIANTS.TREATMENT
-		);
+		return true;
 	}, [hsid, isWhiteLableHost]);
 
 	if (isLoading && showHOInLoader) return <SvgLoader />;

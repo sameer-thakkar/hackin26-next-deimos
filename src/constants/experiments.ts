@@ -54,7 +54,6 @@ const DAY_TRIPS_COLLECTION_PAGE_REVAMP = 'Day Trips Collection Page Revamp';
 const HOME_CURRENCY_EXPERIMENT = 'Home Currency Experiment v2';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
 const CANCELLATION_INSURANCE_EXPERIMENT = 'Cancellation Insurance v1';
-const BRAND_LOADER_EXP = 'New Loader Experiment';
 const HOP_ON_HOP_OFF_DWEB_REVAMP = 'HOHO Dweb Select Page Revamp 2025';
 const REVAMPED_COLLECTION_HEADER = 'Revamped Collection Header';
 const COMBO_SCRATCH_PRICE_EXPERIMENT = 'Combo Scratch Price Experiment';
@@ -72,7 +71,6 @@ const DROPS_EXPERIMENT = 'Drops Experiment';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
-	BRAND_LOADER_EXP,
 	BROADWAY_SELECT_PAGE_REVAMP,
 	BROADWAY_SVG_EXPERIMENT,
 	CANCELLATION_INSURANCE_EXPERIMENT,
@@ -108,11 +106,6 @@ export const EXPERIMENTS = {
 	[ADD_ON_EXPERIMENT]: new Experiment(
 		ADD_ON_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
-		[50, 50],
-	),
-	[BRAND_LOADER_EXP]: new Experiment(
-		BRAND_LOADER_EXP,
-		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
 		[50, 50],
 	),
 	[BROADWAY_SELECT_PAGE_REVAMP]: new Experiment(
