@@ -139,8 +139,12 @@ export const BookingItineraryCard = ({
 	isReserveNowPayLaterSelected,
 	isReserveNowPayLaterDisabled,
 }: BookingItineraryCardPropsType) => {
-	const { isAddOnFlow, getBookingCardInfo, priceSavedAsString } =
-		useBookingCardCheckoutContext({ seatNumbers, id });
+	const {
+		isAddOnFlow,
+		isCrossSellFlow,
+		getBookingCardInfo,
+		priceSavedAsString,
+	} = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { priceAsString } = useBreakupContext({ id });
 	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -264,7 +268,7 @@ export const BookingItineraryCard = ({
 					priceAsString={priceAsString}
 					isSwipeSheetOpen={isOpen}
 					openDetailsSwipeSheet={openSwipeSheet}
-					showClubbedItinerary
+					showClubbedItinerary={isAddOnFlow || isCrossSellFlow}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 					isReserveNowPayLaterDisabled={isReserveNowPayLaterDisabled}
 				/>
@@ -280,7 +284,8 @@ export const BookingItineraryCard = ({
 			</Conditional>
 			<RenderOneOf
 				positionalConditions={[
-					bookingTgids.length === 1,
+					bookingTgids.length === 1 ||
+						(!isAddOnFlow && !isCrossSellFlow),
 					bookingTgids.length > 1,
 				]}
 			>

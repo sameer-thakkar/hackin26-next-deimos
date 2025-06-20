@@ -916,13 +916,16 @@ export const getBookingDetails = ({
 const sortCartBookingsArray = ({
 	bookings,
 	baseProductId,
+	shouldAllowAllBookings,
 }: {
 	bookings: any[];
 	baseProductId: number;
+	shouldAllowAllBookings?: boolean;
 }) => {
 	const baseProductBookingObjectIdx = bookings.findIndex(
 		bookingObj => bookingObj.id == baseProductId,
 	);
+	if (!shouldAllowAllBookings) return [bookings[baseProductBookingObjectIdx]];
 	if (baseProductBookingObjectIdx === 0) return bookings;
 	const temp = bookings[baseProductBookingObjectIdx];
 	bookings[baseProductBookingObjectIdx] = bookings[0];
@@ -961,6 +964,7 @@ export const getBreakupRequest = ({
 		? sortCartBookingsArray({
 				bookings: Object.values(bookings),
 				baseProductId,
+				shouldAllowAllBookings: fetchBreakupForAllBookings,
 		  })
 		: [bookings[baseProductId]];
 
@@ -1227,12 +1231,20 @@ export const getVariantBookingRequest = ({
 	bookings,
 	pricingMap,
 	breakup,
-}: any) => {
+	shouldAllowAllBookings,
+}: {
+	comment?: string | null;
+	product?: any;
+	bookings?: any;
+	pricingMap?: any;
+	breakup?: any;
+	shouldAllowAllBookings?: boolean;
+}) => {
 	const allBookings = Object.values(bookings) as Booking[];
-
 	const variantBookingRequests = sortCartBookingsArray({
 		bookings: allBookings,
 		baseProductId: product?.id,
+		shouldAllowAllBookings,
 	})
 		.filter(bookingObject => bookingObject)
 		.map((booking: Booking) => {

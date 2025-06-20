@@ -31,6 +31,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBreakup,
 	getCurrentLanguageCode,
+	getProductFeatureFlags,
 	getSandboxID,
 	getSupportedPaymentMethods,
 } from 'Utils/stateUtils';
@@ -534,12 +535,18 @@ export const validateBookingLivePriceBreakup =
 		const breakup = getBreakupObject(state);
 		const { priceBreakup } = breakup;
 
+		const { addOnEnabled, crossSellEnabled } = getProductFeatureFlags(
+			state,
+			id,
+		);
+
 		const variantBookingRequest = getVariantBookingRequest({
 			bookings: state.bookings,
 			comment: null,
 			pricingMap: state.pricingStore.byProductId,
 			product,
 			breakup,
+			shouldAllowAllBookings: addOnEnabled || crossSellEnabled,
 		});
 
 		// Disables Confirm & Pay CTA

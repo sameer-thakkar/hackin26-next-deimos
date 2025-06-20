@@ -12,7 +12,11 @@ import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getStackTrace, log } from 'Utils/logUtils';
 import { getSeatmapBookingDetails } from 'Utils/seatmapUtils';
-import { getBreakup, getProduct } from 'Utils/stateUtils';
+import {
+	getBreakup,
+	getProduct,
+	getProductFeatureFlags,
+} from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
@@ -96,6 +100,11 @@ export const fetchBreakup =
 
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
+		const { addOnEnabled, crossSellEnabled } = getProductFeatureFlags(
+			state,
+			id,
+		);
+
 		const insuranceConfigs = product?.insuranceConfigs;
 
 		const breakupRequest = isCombo
@@ -112,7 +121,9 @@ export const fetchBreakup =
 					applyingPromo,
 					isExternalSeatmap,
 					breakup,
-					fetchBreakupForAllBookings,
+					fetchBreakupForAllBookings:
+						(addOnEnabled || crossSellEnabled) &&
+						fetchBreakupForAllBookings,
 					insuranceConfigs,
 			  });
 

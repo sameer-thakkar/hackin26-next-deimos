@@ -1318,7 +1318,7 @@ export const getProductFeatureFlags = (
 	state: Record<keyof typeof reducers, any>,
 	id: string | number,
 ): Record<string, boolean> => {
-	return state?.productStore?.productFeatureFlags?.[String(id)];
+	return state?.productStore?.productFeatureFlags?.[String(id)] || {};
 };
 
 export const getGuestCount = (state: any) => {
