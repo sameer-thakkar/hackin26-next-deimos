@@ -8,6 +8,7 @@ export default defineConfig({
 	lightningcss: true,
 	preflight: false,
 	presets: [Preset],
+	logLevel: 'error',
 	include: [
 		'./src/(components|containers)/**/*.{js,jsx,ts,tsx}',
 		'./pages/**/*.{js,jsx,ts,tsx}',
