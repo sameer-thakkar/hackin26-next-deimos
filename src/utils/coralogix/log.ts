@@ -169,6 +169,7 @@ export const sendException = (uncaughtException: any) => {
 	const getErrorMessage = () => {
 		if (typeof uncaughtException === 'string') return uncaughtException;
 		if (title) return title;
+		if (exception) return exception;
 		if (hint?.tags?.exceptionLabel) return hint.tags.exceptionLabel;
 		return uncaughtException?.message || JSON.stringify(uncaughtException);
 	};

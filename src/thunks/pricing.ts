@@ -176,6 +176,12 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 	dispatch: Dispatch<any>;
 }) => {
 	try {
+		if (!id) {
+			throw new Error(
+				'user-field-tour-group api exception: id is undefined / null',
+			);
+		}
+
 		const hostName = getApiCDNBaseUrl({
 			state,
 		});
@@ -191,13 +197,23 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 				userFields,
 			}),
 		);
-	} catch (e) {
+	} catch (err) {
+		if (!id) {
+			sendException({
+				title: 'user-field-tour-group api exception: id is undefined / null',
+				methodName: 'fetchAndSetCustomFieldsToPricingStore',
+				metaData: {
+					error: err,
+				},
+			});
+			return;
+		}
 		sendException({
 			exception: 'user-field-tour-group api exception',
 			hint: {
 				extra: {
 					id,
-					error: e,
+					error: err,
 				},
 			},
 			methodName: 'fetchAndSetCustomFieldsToPricingStore',
