@@ -609,7 +609,7 @@ export const Selection = ({
 						booking={booking}
 						qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
 					>
-						{isOnSelectPage || showOldDateLayout ? (
+						{isOnSelectPage || showOldDateLayout || isOpenDated ? (
 							<Icon
 								svg={Calendar}
 								height={16}

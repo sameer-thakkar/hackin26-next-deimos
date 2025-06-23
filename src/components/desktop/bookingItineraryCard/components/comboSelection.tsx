@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -16,20 +17,17 @@ import LinkCTA from 'Components/common/linkCTA';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
-import { getPricePayableBreakup, isFlexiStart } from 'Utils/bookingFlowUtils';
+import { getPricePayableBreakup } from 'Utils/bookingFlowUtils';
 import {
+	getComboTourTime,
 	getTourSelectionState,
 	shouldTriggerDateAnimation,
 } from 'Utils/bookingUtils';
 import { getBookingPriceBreakupList } from 'Utils/breakupUtils';
-import {
-	formatTime,
-	formatTimeSuffix,
-	getDateDayAndMonth,
-	getHumanReadableTime,
-} from 'Utils/dateUtils';
+import { getDateDayAndMonth } from 'Utils/dateUtils';
 import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
@@ -238,6 +236,7 @@ const TourSelectionDetail = ({
 	scrollToTour?: (index: number) => void;
 	shouldTriggerDateAnimation: boolean;
 }) => {
+	const lang = useSelector(getCurrentLanguageCode);
 	const tourName = truncateWithEllipsis({
 		text: getPrefixedTourName(tour),
 		limit: 44,
@@ -249,20 +248,14 @@ const TourSelectionDetail = ({
 		pricing?.sortedInventoryDatesByTour?.[tour.id]?.[0] ===
 			selectedTourDate;
 	const { date, month, day } = getDateDayAndMonth(selectedTourDate ?? '');
-	const isFlexiTimeTour = isFlexiStart(tour);
 
-	const { inventoryMapByTourDate } = pricing;
-	const inventoryTimeSlots =
-		inventoryMapByTourDate?.[tour.id]?.[selectedTourDate];
-
-	const { startTime, endTime } =
-		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
-	const formattedStartTime = getHumanReadableTime(startTime);
-	const formattedEndTime = getHumanReadableTime(endTime);
-
-	const time = isFlexiTimeTour
-		? `${formattedStartTime} - ${formattedEndTime}`
-		: formatTimeSuffix(formatTime(selectedTourTime));
+	const time = getComboTourTime({
+		tour,
+		pricing,
+		selectedTourDate,
+		selectedTourTime,
+		lang,
+	});
 
 	return (
 		<DescriptionLayout

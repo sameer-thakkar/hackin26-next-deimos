@@ -25,6 +25,7 @@ import {
 	hasValidTour,
 	isComboVariant,
 	isExternalSeatmapProduct,
+	isFlexiStart,
 	isSeatmap,
 } from 'Utils/bookingFlowUtils';
 import {
@@ -41,6 +42,7 @@ import {
 	formatTime,
 	formatTimeSuffix,
 	formatUsingDayJS,
+	getHumanReadableTime,
 	getLocalTimezone,
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
@@ -242,16 +244,60 @@ export const getSelectSlotDateTimeString = (
 	lang = 'en',
 	displayTime = true,
 ) => {
-	const { date, time } = getSelectSlotDateTime(booking, pricing, lang);
+	const { date, time } = getSelectSlotDateTime(booking, pricing, lang, false);
 
 	return time && displayTime ? `${date}, ${time}` : `${date}`;
+};
+
+export const getTrailingText = (lang: string) => {
+	if (lang === 'de') {
+		return ` ${DE_TIME_SUFFIX}`;
+	}
+	if (lang === 'nl') {
+		return ` ${NL_TIME_SUFFIX}`;
+	}
+	return '';
+};
+
+export const getComboTourTime = ({
+	tour,
+	pricing,
+	selectedTourDate,
+	selectedTourTime,
+	lang,
+}: {
+	tour: any;
+	pricing: any;
+	selectedTourDate: string;
+	selectedTourTime: string;
+	lang: string;
+}) => {
+	const trailingText = getTrailingText(lang);
+	const isFlexiTimeTour = isFlexiStart(tour);
+
+	const { inventoryMapByTourDate } = pricing;
+	const inventoryTimeSlots =
+		inventoryMapByTourDate?.[tour.id]?.[selectedTourDate];
+
+	const { startTime, endTime } =
+		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
+	const formattedStartTime = getHumanReadableTime(startTime);
+	const formattedEndTime = getHumanReadableTime(endTime);
+
+	return isFlexiTimeTour
+		? formattedStartTime === formattedEndTime
+			? `${formattedStartTime}${trailingText}`
+			: `${formattedStartTime}${trailingText}-${formattedEndTime}${trailingText}`
+		: formatTimeSuffix(formatTime(selectedTourTime));
 };
 
 export const getSelectSlotDateTime = (
 	booking: any,
 	pricing: any,
 	lang = 'en',
+	showFlexiStartAndEndTime = true,
 ) => {
+	const trailingText = getTrailingText(lang);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimeToDayJSDate(selectedDate, selectedTime);
 
@@ -264,26 +310,40 @@ export const getSelectSlotDateTime = (
 		isFixedStart =
 			inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION ||
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION;
+
+		const isFlexiTimeTour =
+			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION ||
+			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION ||
+			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION;
+
+		if (showFlexiStartAndEndTime && isFlexiTimeTour) {
+			const inventory =
+				getAvailableInventory(
+					{ date: selectedDate, time: selectedTime, tourId },
+					pricing,
+				) ?? {};
+			const { startTime, endTime } = inventory;
+
+			const formattedStartTime = getHumanReadableTime(startTime);
+			const formattedEndTime = getHumanReadableTime(endTime);
+
+			return {
+				time:
+					formattedStartTime === formattedEndTime
+						? `${formattedStartTime}${trailingText}`
+						: `${formattedStartTime}${trailingText}-${formattedEndTime}${trailingText}`,
+				date: date,
+				showTime: !!startTime && !!endTime,
+			};
+		}
 	}
 
 	if (booking.airportTransfers?.quoteId) {
 		isFixedStart = true;
 	}
 
-	const getTrailingText = () => {
-		if (lang === 'de') {
-			return ` ${DE_TIME_SUFFIX} `;
-		}
-		if (lang === 'nl') {
-			return ` ${NL_TIME_SUFFIX} `;
-		}
-		return '';
-	};
-
 	return {
-		time: formatTimeSuffix(
-			isFixedStart ? `${time}${getTrailingText()}` : null,
-		),
+		time: formatTimeSuffix(isFixedStart ? `${time}${trailingText}` : null),
 		date: date,
 		showTime: isFixedStart,
 	};

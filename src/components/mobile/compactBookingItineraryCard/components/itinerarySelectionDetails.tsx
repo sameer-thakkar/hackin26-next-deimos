@@ -25,6 +25,7 @@ import { getCurrentDateInTimezone } from 'Utils/dateUtils';
 import {
 	getFormattedValidUntilDate,
 	getPropertyValueLocalisation,
+	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
@@ -78,8 +79,14 @@ export const ItinerarySelectionDetails = ({
 		product,
 		isAddOnFlow,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
+	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 	const { tourFilters, ticketDescription } = getBookingCardInfo(true);
+	const description =
+		hasSingleVariant && !ticketDescription
+			? product?.name
+			: ticketDescription;
+
 	const { date, time } = getSelectSlotDateTime(
 		booking,
 		pricing,
@@ -88,11 +95,12 @@ export const ItinerarySelectionDetails = ({
 	const isMultiPartShow =
 		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
 
-	const showExpandedTime = (time || isMultiPartShow) && showTimeSection;
+	const showExpandedTime =
+		(time || isMultiPartShow) && showTimeSection && !isOpenDated;
 
 	const guestCount = getTotalGuestCount(booking);
 	const paxDescription = getPeopleDisplayDescription(booking, pricing);
-	const isSeatNameAndNumber = Array.isArray(ticketDescription);
+	const isSeatNameAndNumber = Array.isArray(description);
 
 	const ticketValidity = getTicketValidityByTourId({
 		checkoutMetadata,
@@ -178,6 +186,7 @@ export const ItinerarySelectionDetails = ({
 			getTicketValidityForOpenDated,
 			date,
 			showExpandedTime,
+			viewOnSwipesheet,
 			isMultiPartShow,
 			time,
 		],
@@ -247,16 +256,14 @@ export const ItinerarySelectionDetails = ({
 				</RowLayout>
 			</Conditional>
 		),
-		[tourFilters, product, getFiltersDisplayLabel],
+		[tourFilters, product, viewOnSwipesheet, getFiltersDisplayLabel],
 	)();
 
 	const selectionDetailsSection = useCallback(
 		() => (
 			<Conditional
 				if={
-					isSeatNameAndNumber
-						? ticketDescription.length > 0
-						: !!ticketDescription
+					isSeatNameAndNumber ? description.length > 0 : !!description
 				}
 			>
 				<RowLayout>
@@ -268,7 +275,7 @@ export const ItinerarySelectionDetails = ({
 					/>
 					{isSeatNameAndNumber ? (
 						<SeatLayout $stacked={stackedSeatsLayout}>
-							{ticketDescription.map(
+							{description.map(
 								(
 									[seatName, seatNumber]: [
 										seatName: string,
@@ -278,8 +285,7 @@ export const ItinerarySelectionDetails = ({
 								) => (
 									<SeatContainer
 										$hasMargin={
-											index !==
-											ticketDescription.length - 1
+											index !== description.length - 1
 										}
 										key={seatNumber}
 									>
@@ -290,8 +296,7 @@ export const ItinerarySelectionDetails = ({
 										<Conditional
 											if={
 												!stackedSeatsLayout &&
-												index !==
-													ticketDescription.length - 1
+												index !== description.length - 1
 											}
 										>
 											<TextWithSeat>
@@ -309,7 +314,7 @@ export const ItinerarySelectionDetails = ({
 							$allowOverflow={viewOnSwipesheet}
 							data-qa-marker='it-tour-name'
 						>
-							{ticketDescription}
+							{description}
 						</Text>
 					)}
 				</RowLayout>
@@ -317,7 +322,7 @@ export const ItinerarySelectionDetails = ({
 		),
 		[
 			isSeatNameAndNumber,
-			ticketDescription,
+			description,
 			viewOnSwipesheet,
 			stackedSeatsLayout,
 		],
@@ -350,7 +355,12 @@ export const ItinerarySelectionDetails = ({
 				</RowLayout>
 			</Conditional>
 		),
-		[getTicketValidityDescription, isOpenDated, validityType],
+		[
+			getTicketValidityDescription,
+			isOpenDated,
+			validityType,
+			viewOnSwipesheet,
+		],
 	)();
 
 	if (!showDateSection) {

@@ -1,4 +1,5 @@
 import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -12,20 +13,16 @@ import { DateCard } from 'Components/common/dateCard';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
-import { isFlexiStart } from 'Utils/bookingFlowUtils';
 import {
+	getComboTourTime,
 	getPeopleDisplayDescription,
 	getTotalGuestCount,
 	getTourSelectionState,
 	shouldTriggerDateAnimation,
 } from 'Utils/bookingUtils';
-import {
-	formatTime,
-	formatTimeSuffix,
-	getDateDayAndMonth,
-	getHumanReadableTime,
-} from 'Utils/dateUtils';
+import { getDateDayAndMonth } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { strings } from 'Constants/strings';
@@ -78,6 +75,7 @@ const TourDetails = ({
 	booking: any;
 	shouldTriggerDateAnimation: boolean;
 }) => {
+	const lang = useSelector(getCurrentLanguageCode);
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
 	const tourName = getPrefixedTourName(tour);
@@ -85,20 +83,14 @@ const TourDetails = ({
 	const { selectedTourDate, selectedTourTime } = selectionState;
 
 	const { date, month, day } = getDateDayAndMonth(selectedTourDate);
-	const isFlexiTimeTour = isFlexiStart(tour);
 
-	const { inventoryMapByTourDate } = pricing;
-	const inventoryTimeSlots =
-		inventoryMapByTourDate?.[tour.id]?.[selectedTourDate];
-
-	const { startTime, endTime } =
-		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
-	const formattedStartTime = getHumanReadableTime(startTime);
-	const formattedEndTime = getHumanReadableTime(endTime);
-
-	const time = isFlexiTimeTour
-		? `${formattedStartTime} - ${formattedEndTime}`
-		: formatTimeSuffix(formatTime(selectedTourTime));
+	const time = getComboTourTime({
+		tour,
+		pricing,
+		selectedTourDate,
+		selectedTourTime,
+		lang,
+	});
 
 	const firstAvailableTourDate =
 		pricing?.sortedInventoryDatesByTour?.[tourId]?.[0];
