@@ -2140,4 +2140,18 @@ const PL_STRINGS_MAP = {
 	SIGN_IN_FAILED: 'Logowanie nie powiodło się. Spróbuj ponownie.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Wybierz jedną z poniższych opcji',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Wybierz preferowaną opcję, aby kontynuować',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'Zjednoczone Emiraty Arabskie',
+		SPAIN: 'Hiszpania',
+		SINGAPORE: 'Singapur',
+		MALAYSIA: 'Malezja',
+		POLAND: 'Polska',
+		FRANCE: 'Francja',
+		UNITED_KINGDOM: 'Wielka Brytania',
+		ITALY: 'Włochy',
+		PORTUGAL: 'Portugalia',
+		UNITED_STATES: 'Stany Zjednoczone',
+		GERMANY: 'Niemcy',
+	},
 };

@@ -564,6 +564,7 @@ const VoucherBody = ({
 			<Conditional
 				if={!hasStructuredRedemptionInstruction && cancellationPolicy}
 			>
+				<hr className='my-24' />
 				<VoucherCancellationPolicy data-testid='qaid-voucher-cancellation-policy'>
 					<NewLH3
 						textStyle='heading.medium'

@@ -3832,4 +3832,18 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Veuillez choisir une option ci-dessous',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Sélectionnez une option pour continuer',
+	COUNTRIES: {
+		AUSTRALIA: 'Australie',
+		UAE: 'Émirats arabes unis',
+		SPAIN: 'Espagne',
+		SINGAPORE: 'Singapour',
+		MALAYSIA: 'Malaisie',
+		POLAND: 'Pologne',
+		FRANCE: 'France',
+		UNITED_KINGDOM: 'Royaume-Uni',
+		ITALY: 'Italie',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'États-Unis',
+		GERMANY: 'Allemagne',
+	},
 };

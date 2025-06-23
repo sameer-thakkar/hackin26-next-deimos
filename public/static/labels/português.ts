@@ -3785,6 +3785,20 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Ver Meus bilhetes para ver os seus bilhetes, modificar a reserva ou obter ajuda da nossa equipa.',
 		MY_BOOKINGS: 'Meus bilhetes',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Austrália',
+		UAE: 'EAU',
+		SPAIN: 'Espanha',
+		SINGAPORE: 'Singapura',
+		MALAYSIA: 'Malásia',
+		POLAND: 'Polônia',
+		FRANCE: 'França',
+		UNITED_KINGDOM: 'Reino Unido',
+		ITALY: 'Itália',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Estados Unidos',
+		GERMANY: 'Alemanha',
+	},
 	DROPS: {
 		TITLE: 'Preços a partir de {0}. Todo dia.',
 		SUBTITLE:

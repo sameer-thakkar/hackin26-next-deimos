@@ -2135,6 +2135,7 @@ export const HEADOUT_HELP_NUMBERS = {
 	PL: '+48729087896',
 	IT: '+39 02 4013 6894',
 	PT: '+351300057144',
+	DE: '+49 30 21927376',
 };
 
 export const COUPON_TYPE = {

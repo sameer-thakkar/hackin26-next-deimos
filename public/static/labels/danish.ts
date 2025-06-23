@@ -2143,4 +2143,18 @@ export const DA = {
 	SIGN_IN_FAILED: 'Log ind mislykkedes. Prøv igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Vælg en mulighed nedenfor',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Vælg en mulighed for at fortsætte',
+	COUNTRIES: {
+		AUSTRALIA: 'Australien',
+		UAE: 'UAE',
+		SPAIN: 'Spanien',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Polen',
+		FRANCE: 'Frankrig',
+		UNITED_KINGDOM: 'Storbritannien',
+		ITALY: 'Italien',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'USA',
+		GERMANY: 'Tyskland',
+	},
 };

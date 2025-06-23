@@ -3763,6 +3763,20 @@ export const IT = {
 			'Visualizza I tuoi biglietti per visualizzare i tuoi biglietti, modificare la prenotazione o ricevere assistenza dal nostro team.',
 		MY_BOOKINGS: 'I tuoi biglietti',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'Emirati Arabi Uniti',
+		SPAIN: 'Spagna',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malesia',
+		POLAND: 'Polonia',
+		FRANCE: 'Francia',
+		UNITED_KINGDOM: 'Regno Unito',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portogallo',
+		UNITED_STATES: 'Stati Uniti',
+		GERMANY: 'Germania',
+	},
 	DROPS: {
 		TITLE: 'A soli {0}. Tutti i giorni.',
 		SUBTITLE:

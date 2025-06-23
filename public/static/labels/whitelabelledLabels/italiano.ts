@@ -3773,4 +3773,18 @@ const IT_STRINGS_MAP = {
 		'Seleziona lo stesso numero di persone per entrambe le esperienze.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Seleziona una delle seguenti opzioni',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Seleziona una preferenza per continuare',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'Emirati Arabi Uniti',
+		SPAIN: 'Spagna',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malesia',
+		POLAND: 'Polonia',
+		FRANCE: 'Francia',
+		UNITED_KINGDOM: 'Regno Unito',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portogallo',
+		UNITED_STATES: 'Stati Uniti',
+		GERMANY: 'Germania',
+	},
 };

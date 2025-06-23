@@ -30,6 +30,7 @@ export enum COUNTRY_CODES {
 	POLAND = 'PL',
 	ITALY = 'IT',
 	PORTUGAL = 'PT',
+	GERMANY = 'DE',
 }
 
 export enum TicketUIType {

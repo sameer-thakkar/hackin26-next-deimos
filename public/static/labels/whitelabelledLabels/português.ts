@@ -3793,4 +3793,18 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'Por favor, selecione o mesmo número de pessoas em ambas as experiências.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Escolha uma das opções abaixo',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Escolha uma opção para continuar',
+	COUNTRIES: {
+		AUSTRALIA: 'Austrália',
+		UAE: 'EAU',
+		SPAIN: 'Espanha',
+		SINGAPORE: 'Singapura',
+		MALAYSIA: 'Malásia',
+		POLAND: 'Polônia',
+		FRANCE: 'França',
+		UNITED_KINGDOM: 'Reino Unido',
+		ITALY: 'Itália',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Estados Unidos',
+		GERMANY: 'Alemanha',
+	},
 };

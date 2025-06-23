@@ -2124,4 +2124,18 @@ export const NO = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Du er innlogget!',
 	SIGN_IN_FAILED: 'Innloggingen mislyktes. Prøv igjen.',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'De forente arabiske emirater',
+		SPAIN: 'Spania',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Polen',
+		FRANCE: 'Frankrike',
+		UNITED_KINGDOM: 'Storbritannia',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'USA',
+		GERMANY: 'Tyskland',
+	},
 };

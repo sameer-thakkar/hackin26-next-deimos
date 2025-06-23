@@ -3357,6 +3357,20 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Check My Bookings to view your tickets, modify booking, or get help from our team.',
 		MY_BOOKINGS: 'My Bookings',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'UAE',
+		SPAIN: 'Spain',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Poland',
+		FRANCE: 'France',
+		UNITED_KINGDOM: 'United Kingdom',
+		ITALY: 'Italy',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'United States',
+		GERMANY: 'Germany',
+	},
 	COUPON_CODE_DISCOUNT_ERROR: {
 		INVALID_PAYMENT_METHOD:
 			"This payment method isn't eligible for the offer. Please try a Visa card or remove the coupon to continue.",

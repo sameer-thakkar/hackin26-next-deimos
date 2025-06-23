@@ -2145,4 +2145,18 @@ const RO_STRINGS_MAP = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selectați una dintre opțiunile de mai jos',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Selectați o opțiune pentru a continua',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'Emiratele Arabe Unite',
+		SPAIN: 'Spania',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Polonia',
+		FRANCE: 'Franța',
+		UNITED_KINGDOM: 'Regatul Unit',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portugalia',
+		UNITED_STATES: 'SUA',
+		GERMANY: 'Germania',
+	},
 };

@@ -3770,6 +3770,20 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Consulta Mis entradas para ver tus tickets, modificar la reserva o recibir ayuda de nuestro equipo.',
 		MY_BOOKINGS: 'Mis entradas',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'EAU',
+		SPAIN: 'España',
+		SINGAPORE: 'Singapur',
+		MALAYSIA: 'Malasia',
+		POLAND: 'Polonia',
+		FRANCE: 'Francia',
+		UNITED_KINGDOM: 'Reino Unido',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Estados Unidos',
+		GERMANY: 'Alemania',
+	},
 	DROPS: {
 		TITLE: 'Cada día, experiencias por sólo {0}.',
 		SUBTITLE:

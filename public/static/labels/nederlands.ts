@@ -3165,6 +3165,20 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Bekijk Mijn tickets om je tickets te bekijken, je boeking te wijzigen of hulp van ons team te krijgen.',
 		MY_BOOKINGS: 'Mijn tickets',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Australië',
+		UAE: 'VAE',
+		SPAIN: 'Spanje',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Maleisië',
+		POLAND: 'Polen',
+		FRANCE: 'Frankrijk',
+		UNITED_KINGDOM: 'Verenigd Koninkrijk',
+		ITALY: 'Italië',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Verenigde Staten',
+		GERMANY: 'Duitsland',
+	},
 	DROPS: {
 		TITLE: 'Prijzen dalen naar slechts {0}. Dagelijks.',
 		SUBTITLE:

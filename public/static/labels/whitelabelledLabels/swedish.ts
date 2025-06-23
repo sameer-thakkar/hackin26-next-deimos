@@ -2119,4 +2119,18 @@ const SV_STRINGS_MAP = {
 	SIGN_IN_FAILED: 'Inloggningen misslyckades. Försök igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Välj ett av alternativen nedan',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Välj en preferens för att fortsätta',
+	COUNTRIES: {
+		AUSTRALIA: 'Australien',
+		UAE: 'Förenade Arabemiraten',
+		SPAIN: 'Spanien',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Polen',
+		FRANCE: 'Frankrike',
+		UNITED_KINGDOM: 'Förenade kungariket',
+		ITALY: 'Italien',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'USA',
+		GERMANY: 'Tyskland',
+	},
 };

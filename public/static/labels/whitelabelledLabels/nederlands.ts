@@ -3172,4 +3172,18 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		'Selecteer hetzelfde aantal personen voor beide ervaringen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Kies een optie hieronder',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Kies een optie om verder te gaan',
+	COUNTRIES: {
+		AUSTRALIA: 'Australië',
+		UAE: 'VAE',
+		SPAIN: 'Spanje',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Maleisië',
+		POLAND: 'Polen',
+		FRANCE: 'Frankrijk',
+		UNITED_KINGDOM: 'Verenigd Koninkrijk',
+		ITALY: 'Italië',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Verenigde Staten',
+		GERMANY: 'Duitsland',
+	},
 };

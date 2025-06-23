@@ -3824,6 +3824,20 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Voir Mes billets pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
 		MY_BOOKINGS: 'Mes billets',
 	},
+	COUNTRIES: {
+		AUSTRALIA: 'Australie',
+		UAE: 'Émirats arabes unis',
+		SPAIN: 'Espagne',
+		SINGAPORE: 'Singapour',
+		MALAYSIA: 'Malaisie',
+		POLAND: 'Pologne',
+		FRANCE: 'France',
+		UNITED_KINGDOM: 'Royaume-Uni',
+		ITALY: 'Italie',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'États-Unis',
+		GERMANY: 'Allemagne',
+	},
 	DROPS: {
 		TITLE: 'Prix à {0} seulement. Tous les jours.',
 		SUBTITLE:

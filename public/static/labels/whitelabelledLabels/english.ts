@@ -3325,4 +3325,18 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		'Please select the same number of guests in both the experiences',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Select a preference to continue',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'UAE',
+		SPAIN: 'Spain',
+		SINGAPORE: 'Singapore',
+		MALAYSIA: 'Malaysia',
+		POLAND: 'Poland',
+		FRANCE: 'France',
+		UNITED_KINGDOM: 'United Kingdom',
+		ITALY: 'Italy',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'United States',
+		GERMANY: 'Germany',
+	},
 };

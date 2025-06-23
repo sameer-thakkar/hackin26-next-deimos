@@ -2140,4 +2140,18 @@ const RU_STRINGS_MAP = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Пожалуйста выберите один из вариантов внизу',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Выберите вариант чтобы продолжить',
+	COUNTRIES: {
+		AUSTRALIA: 'Австралия',
+		UAE: 'ОАЭ',
+		SPAIN: 'Испания',
+		SINGAPORE: 'Сингапур',
+		MALAYSIA: 'Малазия',
+		POLAND: 'Польша',
+		FRANCE: 'Франция',
+		UNITED_KINGDOM: 'Великобритания',
+		ITALY: 'Италия',
+		PORTUGAL: 'Португалия',
+		UNITED_STATES: 'США',
+		GERMANY: 'Германия',
+	},
 };

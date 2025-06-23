@@ -3779,4 +3779,18 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selecciona una de las siguientes opciones',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Selecciona una opción para continuar',
+	COUNTRIES: {
+		AUSTRALIA: 'Australia',
+		UAE: 'EAU',
+		SPAIN: 'España',
+		SINGAPORE: 'Singapur',
+		MALAYSIA: 'Malasia',
+		POLAND: 'Polonia',
+		FRANCE: 'Francia',
+		UNITED_KINGDOM: 'Reino Unido',
+		ITALY: 'Italia',
+		PORTUGAL: 'Portugal',
+		UNITED_STATES: 'Estados Unidos',
+		GERMANY: 'Alemania',
+	},
 };

@@ -2138,4 +2138,18 @@ export const TR = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Lütfen aşağıdaki seçenekler arasından seçim yapın',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Seçim yapın',
+	COUNTRIES: {
+		AUSTRALIA: 'Avustralya',
+		UAE: 'BAE',
+		SPAIN: 'İspanya',
+		SINGAPORE: 'Singapur',
+		MALAYSIA: 'Malezya',
+		POLAND: 'Polonya',
+		FRANCE: 'Fransa',
+		UNITED_KINGDOM: 'Birleşik Krallık',
+		ITALY: 'İtalya',
+		PORTUGAL: 'Portekiz',
+		UNITED_STATES: 'Amerika Birleşik Devletleri',
+		GERMANY: 'Almanya',
+	},
 };

@@ -4,6 +4,7 @@ import { css } from '@headout/pixie/css';
 import { COUNTRY_CODES } from 'Components/common/vouchers/voucher/interface';
 
 import { HEADOUT_HELP_NUMBERS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 	const experienceCountryCode = getCountryCodeFromCountry(experienceCountry);
@@ -34,66 +35,61 @@ export default function HelpNumbers({ experienceCountry, cardCountry }: any) {
 	const isPT =
 		experienceCountryCode == COUNTRY_CODES.PORTUGAL ||
 		cardCountry == COUNTRY_CODES.PORTUGAL;
+	const isDE =
+		experienceCountryCode == COUNTRY_CODES.GERMANY ||
+		cardCountry == COUNTRY_CODES.GERMANY;
 	const isUK =
 		experienceCountryCode == COUNTRY_CODES.UK ||
 		cardCountry == COUNTRY_CODES.UK ||
-		(!isAUS && !isUAE && !isFR && !isES);
+		(!isAUS && !isUAE && !isFR && !isES && !isDE);
 
 	return (
 		<div>
 			{isAUS && (
 				<HelpNumbersParagraph>
-					Australia <PhoneNumber number={HEADOUT_HELP_NUMBERS.AUS} />
+					{strings.COUNTRIES.AUSTRALIA}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.AUS} />
 				</HelpNumbersParagraph>
 			)}
 			{isUAE && (
 				<HelpNumbersParagraph>
-					UAE <PhoneNumber number={HEADOUT_HELP_NUMBERS.UAE} />
+					{strings.COUNTRIES.UAE}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.UAE} />
 				</HelpNumbersParagraph>
 			)}
 			{isES && (
 				<HelpNumbersParagraph>
-					Spain <PhoneNumber number={HEADOUT_HELP_NUMBERS.ES} />
+					{strings.COUNTRIES.SPAIN}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.ES} />
 				</HelpNumbersParagraph>
 			)}
 			{isSG && (
 				<HelpNumbersParagraph>
-					Singapore <PhoneNumber number={HEADOUT_HELP_NUMBERS.SG} />
-				</HelpNumbersParagraph>
-			)}
-			{isMY && (
-				<HelpNumbersParagraph>
-					Malaysia <PhoneNumber number={HEADOUT_HELP_NUMBERS.MY} />
-				</HelpNumbersParagraph>
-			)}
-			{isPL && (
-				<HelpNumbersParagraph>
-					Poland <PhoneNumber number={HEADOUT_HELP_NUMBERS.PL} />
-				</HelpNumbersParagraph>
-			)}
-			{isFR && (
-				<HelpNumbersParagraph>
-					France <PhoneNumber number={HEADOUT_HELP_NUMBERS.FR} />
+					{strings.COUNTRIES.SINGAPORE}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.SG} />
 				</HelpNumbersParagraph>
 			)}
 			{isUK && (
 				<HelpNumbersParagraph>
-					United Kingdom{' '}
+					{strings.COUNTRIES.UNITED_KINGDOM}{' '}
 					<PhoneNumber number={HEADOUT_HELP_NUMBERS.UK} />
 				</HelpNumbersParagraph>
 			)}
 			{isIT && (
 				<HelpNumbersParagraph>
-					Italy <PhoneNumber number={HEADOUT_HELP_NUMBERS.IT} />
+					{strings.COUNTRIES.ITALY}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.IT} />
 				</HelpNumbersParagraph>
 			)}
-			{isPT && (
+			{isDE && (
 				<HelpNumbersParagraph>
-					Portugal <PhoneNumber number={HEADOUT_HELP_NUMBERS.PT} />
+					{strings.COUNTRIES.GERMANY}{' '}
+					<PhoneNumber number={HEADOUT_HELP_NUMBERS.DE} />
 				</HelpNumbersParagraph>
 			)}
 			<HelpNumbersParagraph>
-				United States <PhoneNumber number={HEADOUT_HELP_NUMBERS.USA} />
+				{strings.COUNTRIES.UNITED_STATES}{' '}
+				<PhoneNumber number={HEADOUT_HELP_NUMBERS.USA} />
 			</HelpNumbersParagraph>
 		</div>
 	);
