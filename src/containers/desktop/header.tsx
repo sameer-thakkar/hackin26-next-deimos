@@ -25,6 +25,7 @@ import LanguageCurrencyPicker from 'Components/desktop/languageCurrencySelector/
 import { AppIconSvg } from 'Assets/svg/header/AppIconSvg';
 import { HamburgerIcon } from 'Assets/svg/header/HamburgerIcon';
 
+import { trackEvent } from 'Utils/analytics';
 import { showCategories } from 'Utils/categoryUtils';
 import {
 	getCollectionLimit,
@@ -69,6 +70,7 @@ import { fetchCategoriesByCityCode } from 'Thunks/categories';
 import { fetchCollections } from 'Thunks/collections';
 import { changeCity } from 'Actions/city';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ALL_COLLECTIONS,
 	DESKTOP_HEADER_CLASSNAME,
@@ -812,6 +814,13 @@ class HeaderElements extends React.Component<
 							? { href: url }
 							: {
 									onClick: () => {
+										trackEvent({
+											eventName:
+												ANALYTICS_EVENTS.HEADER
+													.TOP_COLLECTION_CLICKED,
+											[ANALYTICS_PROPERTIES.HEADER
+												.OPTION_TEXT]: displayName,
+										});
 										Router.push(url);
 									},
 							  })}
@@ -831,6 +840,12 @@ class HeaderElements extends React.Component<
 			<LinkCTA
 				as='button'
 				onClick={() => {
+					trackEvent({
+						eventName:
+							ANALYTICS_EVENTS.HEADER.TOP_COLLECTION_CLICKED,
+						[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]:
+							strings.HD_BEST_SELLERS,
+					});
 					Router.push(productClickUrl);
 				}}
 				key='best-sellers'
@@ -869,6 +884,19 @@ class HeaderElements extends React.Component<
 			</div>
 		);
 
+		const trackDropdownItemClick = (
+			optionText: string,
+			ranking: number,
+			level: string,
+		) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.HEADER.DROPDOWN_OPTION_CLICKED,
+				[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]: optionText,
+				[ANALYTICS_PROPERTIES.HEADER.RANKING]: ranking,
+				[ANALYTICS_PROPERTIES.HEADER.LEVEL]: level,
+			});
+		};
+
 		return (
 			<HoverLink
 				href={this.getCollectionsClickHref()}
@@ -890,6 +918,15 @@ class HeaderElements extends React.Component<
 					selectedCategoryId={selectedCategoryId}
 					setSelectedCategoryId={changeCategory}
 					isHeaderDropdown
+					onCategoryClick={(category, index) => {
+						trackDropdownItemClick(category, index, '1');
+					}}
+					onSubCategoryClick={(subCategory, index) => {
+						trackDropdownItemClick(subCategory, index, '2');
+					}}
+					onCollectionClick={(collection, index) => {
+						trackDropdownItemClick(collection, index, '2');
+					}}
 				/>
 			</HoverLink>
 		);

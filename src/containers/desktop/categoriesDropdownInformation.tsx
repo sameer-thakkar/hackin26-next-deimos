@@ -197,47 +197,49 @@ interface Props {
 	currenciesMap: object;
 	selectedCategoryId: string;
 	setSelectedCategoryId: (category: string) => void;
+	onCategoryClick?: (category: string, rank: number) => void;
+	onSubCategoryClick?: (subCategory: string, rank: number) => void;
+	onCollectionClick?: (collection: string, rank: number) => void;
 }
 
 const CategoryNamesSection = ({
 	category,
 	onHoverCategory,
 	selectedCategoryId,
+	onCategoryClick,
 }) => {
 	const { name, as, isCategory, id } = category;
 	const categoryClassName = classNames({
 		'category-link': true,
 		selected: selectedCategoryId === id,
 	});
-	return isCategory && id !== ALL_COLLECTIONS ? (
+	const handleCategoryClick = () => {
+		onCategoryClick?.(name);
+		Router.push(as);
+	};
+	return (
 		<CategoryContainer
 			onMouseEnter={() => onHoverCategory(id)}
 			className={categoryClassName}
-			onClick={() => Router.push(as)}
+			onClick={id !== ALL_COLLECTIONS ? handleCategoryClick : null}
 		>
 			<LSpan className={'category-name'}>{name}</LSpan>
 			<ChevronRight />
 		</CategoryContainer>
-	) : isCategory && id === ALL_COLLECTIONS ? (
-		<CategoryContainer
-			onMouseEnter={() => onHoverCategory(id)}
-			className={categoryClassName}
-		>
-			<LSpan className={'category-name'}>{name}</LSpan>
-			<ChevronRight />
-		</CategoryContainer>
-	) : null;
+	);
 };
 
-const SubCategoryNamesSection = ({ category }) => {
+const SubCategoryNamesSection = ({ category, onSubCategoryClick }) => {
 	const { name, as } = category;
+	const handleSubCategoryClick = () => {
+		onSubCategoryClick?.(name);
+		Router.push(as);
+	};
 	return (
 		<SubcategoryNameWrapper>
 			<LinkCTA
 				className={'subcategory-section'}
-				onClick={() => {
-					Router.push(as);
-				}}
+				onClick={handleSubCategoryClick}
 				as='button'
 				text={name}
 				underline={false}
@@ -254,6 +256,7 @@ const CollectionCard = ({
 	currentCityCode,
 	currenciesMap,
 	index,
+	onCollectionClick,
 }) => {
 	if (index >= MAX_COLLECTION_CARDS_IN_HEADER) return null;
 	const { displayName, cardImageUrl, urlSlugs, startingPrice, cityCode } =
@@ -280,10 +283,15 @@ const CollectionCard = ({
 			? `${strings.FROM} ${collectionStartingPrice}`
 			: cityDisplayName;
 
+	const handleCollectionClick = () => {
+		onCollectionClick?.(displayName, index);
+		window.open(collectionUrlAsPath, '_blank');
+	};
+
 	return (
 		<CollectionCardWrapper
 			className={'collection-card'}
-			onClick={() => window.open(collectionUrlAsPath, '_blank')}
+			onClick={handleCollectionClick}
 		>
 			<Image
 				src={cardImageUrl}
@@ -309,6 +317,9 @@ const CategoriesDropdownInformation = (props: Props) => {
 		currenciesMap,
 		selectedCategoryId,
 		setSelectedCategoryId,
+		onCategoryClick,
+		onSubCategoryClick,
+		onCollectionClick,
 	} = props;
 	const subCategoriesInfo = getSubCategoriesInfoByCategoryId(
 		categoriesAndSubCategoriesInfo,
@@ -319,16 +330,19 @@ const CategoriesDropdownInformation = (props: Props) => {
 			<CategoriesDropdownContainer>
 				<CategoryNamesContainer>
 					<div className={'categoryList'}>
-						{categoriesAndSubCategoriesInfo.map(
-							(category, index) => (
+						{categoriesAndSubCategoriesInfo
+							.filter(({ isCategory }) => isCategory)
+							.map((category, index) => (
 								<CategoryNamesSection
 									key={index}
 									category={category}
 									onHoverCategory={setSelectedCategoryId}
 									selectedCategoryId={selectedCategoryId}
+									onCategoryClick={name => {
+										onCategoryClick?.(name, index + 1);
+									}}
 								/>
-							),
-						)}
+							))}
 					</div>
 				</CategoryNamesContainer>
 				<SubCategoriesContainer>
@@ -337,6 +351,9 @@ const CategoriesDropdownInformation = (props: Props) => {
 							<SubCategoryNamesSection
 								key={index}
 								category={subCategory}
+								onSubCategoryClick={name =>
+									onSubCategoryClick?.(name, index + 1)
+								}
 							/>
 						))}
 					</Conditional>
@@ -351,6 +368,9 @@ const CategoriesDropdownInformation = (props: Props) => {
 									currentCityCode={cityCode}
 									citiesMap={citiesMap}
 									currenciesMap={currenciesMap}
+									onCollectionClick={name =>
+										onCollectionClick?.(name, index + 1)
+									}
 								/>
 							),
 						)}

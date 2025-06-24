@@ -3,6 +3,9 @@ import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { ALL_COLLECTIONS } from 'Constants/constants';
 
 type Props = {
@@ -113,10 +116,16 @@ class HoverLink extends React.Component<Props, State> {
 	};
 
 	showPopupBox = () => {
+		const { isHeaderDropdown } = this.props;
 		if ((this as any).timer) {
 			clearTimeout((this as any).timer);
 		}
 		this.setState({ showPopup: true });
+		if (isHeaderDropdown) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.HEADER.DROPDOWN_SHOWN,
+			});
+		}
 	};
 
 	hidePopupBox = () => {

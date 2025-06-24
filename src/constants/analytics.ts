@@ -228,6 +228,11 @@ export const ANALYTICS_PROPERTIES = {
 	DISPLAY_TYPE: 'Display Type',
 	HEADOUT_PICKS: 'Headout Picks',
 	EXPERIENCES_SHOWN: 'Experiences Shown',
+	HEADER: {
+		OPTION_TEXT: 'Option Text',
+		RANKING: 'Ranking',
+		LEVEL: 'Level',
+	},
 };
 
 export const ANALYTICS_EVENTS = {
@@ -493,6 +498,11 @@ export const ANALYTICS_EVENTS = {
 	SIGN_IN_SUCCESS: 'sign_in_success',
 	SIGN_IN_FAILURE: 'sign_in_failure',
 	SIGN_IN_INITIATED: 'Sign In Initiated',
+	HEADER: {
+		DROPDOWN_SHOWN: 'Header Dropdown Shown',
+		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
+		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
+	},
 };
 
 export const SELECT_PAGE = {
