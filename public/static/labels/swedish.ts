@@ -2132,6 +2132,7 @@ export const SV = {
 	SIGN_IN_FAILED: 'Inloggningen misslyckades. Försök igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Välj ett av alternativen nedan',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Välj en preferens för att fortsätta',
+	MIN_PAX_ERROR: 'Vælg mindst {0} gæster for oplevelsen.',
 	COUNTRIES: {
 		AUSTRALIA: 'Australien',
 		UAE: 'Förenade Arabemiraten',

@@ -3217,4 +3217,5 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			},
 		},
 	},
+	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 };

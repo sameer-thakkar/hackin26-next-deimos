@@ -2124,6 +2124,7 @@ export const NO = {
 
 	SUCCESSFULLY_SIGNED_IN: 'Du er innlogget!',
 	SIGN_IN_FAILED: 'Innloggingen mislyktes. Prøv igjen.',
+	MIN_PAX_ERROR: 'Velg minst {0} gjester for opplevelsen.',
 	COUNTRIES: {
 		AUSTRALIA: 'Australia',
 		UAE: 'De forente arabiske emirater',

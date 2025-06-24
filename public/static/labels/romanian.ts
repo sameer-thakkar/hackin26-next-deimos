@@ -2157,6 +2157,7 @@ export const RO = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Selectați una dintre opțiunile de mai jos',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Selectați o opțiune pentru a continua',
+	MIN_PAX_ERROR: 'Selectați minim {0} oaspeți pentru experiență.',
 	COUNTRIES: {
 		AUSTRALIA: 'Australia',
 		UAE: 'Emiratele Arabe Unite',

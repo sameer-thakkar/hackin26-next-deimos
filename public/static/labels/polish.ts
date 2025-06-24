@@ -2152,6 +2152,7 @@ export const PL = {
 	SIGN_IN_FAILED: 'Logowanie nie powiodło się. Spróbuj ponownie.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Wybierz jedną z poniższych opcji',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Wybierz preferowaną opcję, aby kontynuować',
+	MIN_PAX_ERROR: 'Wybierz minimum {0} odwiedzających na tę wycieczkę.',
 	COUNTRIES: {
 		AUSTRALIA: 'Australia',
 		UAE: 'Zjednoczone Emiraty Arabskie',

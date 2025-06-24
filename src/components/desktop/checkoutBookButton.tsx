@@ -3,6 +3,7 @@ import { Button } from '@headout/eevee';
 
 import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
+import { notify } from 'Components/common/notify';
 import PayPalButton from 'Components/common/payPalButton';
 
 import { useGetButtonState } from 'Hooks/useGetCheckoutButtonState';
@@ -28,6 +29,7 @@ type TCheckoutBookButton = {
 		applePaySession?: any,
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
+	maxPaxException?: string | null;
 };
 const CheckoutBookButton = ({
 	lang,
@@ -44,6 +46,7 @@ const CheckoutBookButton = ({
 	getBookingRequest = () => null,
 	paypalOnClick = () => undefined,
 	onPaymentCapture = () => null,
+	maxPaxException = null,
 }: TCheckoutBookButton) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
@@ -85,12 +88,17 @@ const CheckoutBookButton = ({
 					as={'button'}
 					icon={showLock && <Icon src={lock} height={2} />}
 					primaryText={bookingButtonText}
-					onClick={onBookNowClick}
+					onClick={
+						maxPaxException
+							? () => notify.show(maxPaxException, 'error', 3000)
+							: onBookNowClick
+					}
 					data-qa-marker='Confirm & pay'
 					state={
 						isButtonLoading || clickToActionLoadingState
 							? 'loading'
-							: isButtonDisabled || deactivated
+							: isButtonDisabled ||
+							  (deactivated && !maxPaxException)
 							? 'disabled'
 							: 'default'
 					}

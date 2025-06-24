@@ -2152,6 +2152,7 @@ export const RU = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Пожалуйста выберите один из вариантов внизу',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Выберите вариант чтобы продолжить',
+	MIN_PAX_ERROR: 'Пожалуйста выберите минимум {0} гостей для мероприятия.',
 	COUNTRIES: {
 		AUSTRALIA: 'Австралия',
 		UAE: 'ОАЭ',

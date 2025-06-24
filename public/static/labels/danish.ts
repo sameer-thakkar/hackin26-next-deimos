@@ -2143,6 +2143,8 @@ export const DA = {
 	SIGN_IN_FAILED: 'Log ind mislykkedes. Prøv igen.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Vælg en mulighed nedenfor',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Vælg en mulighed for at fortsætte',
+	MAX_PAX_ERROR: 'Vælg mindst {0} gæster for oplevelsen.',
+
 	COUNTRIES: {
 		AUSTRALIA: 'Australien',
 		UAE: 'UAE',

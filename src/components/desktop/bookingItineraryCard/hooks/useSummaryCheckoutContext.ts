@@ -1,3 +1,5 @@
+import { useMemo } from 'react';
+
 import { getPriceProfile, getTourSelectionState } from 'Utils/bookingUtils';
 import {
 	validateAllSelections,
@@ -5,6 +7,7 @@ import {
 } from 'Utils/validationUtils';
 
 import { PROFILE_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import { useBookingState } from './useBookingState';
 
@@ -35,22 +38,33 @@ export const useSummaryCheckoutContext = ({
 			return hasInvalidSelections();
 		} else {
 			const priceProfile = getPriceProfile(pricing, booking);
-			const { selectionMap, groupSize } = booking;
+			const { groupSize } = booking;
 			const profileType = priceProfile?.priceProfileType;
-			const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
-				(people, total) => (total as any) + (people as any),
-				0,
-			) as unknown as number;
 
-			if (profileType === PROFILE_TYPE.PER_PERSON)
-				return selectedPaxCount < Number(minNumberofPax);
-			else if (profileType === PROFILE_TYPE.PER_GROUP)
-				return groupSize <= 0;
+			if (profileType === PROFILE_TYPE.PER_GROUP) return groupSize <= 0;
 		}
 	};
 
 	const hasValidSelections = () =>
 		validateAllSelections({ booking, pricing });
+
+	const maxPaxException = useMemo(() => {
+		const priceProfile = getPriceProfile(pricing, booking);
+		const { selectionMap } = booking;
+		const profileType = priceProfile?.priceProfileType;
+		const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+			(people, total) => (total as any) + (people as any),
+			0,
+		) as unknown as number;
+
+		if (
+			profileType === PROFILE_TYPE.PER_PERSON &&
+			selectedPaxCount < Number(minNumberofPax)
+		)
+			return strings.formatString(strings.MIN_PAX_ERROR, minNumberofPax);
+
+		return null;
+	}, [pricing, booking, minNumberofPax]);
 
 	return {
 		pricing,
@@ -58,5 +72,6 @@ export const useSummaryCheckoutContext = ({
 		lang,
 		isDeactivated,
 		hasValidSelections,
+		maxPaxException,
 	};
 };

@@ -197,12 +197,18 @@ export const Summary = ({
 	isRetryFlow?: boolean;
 	onCancelBooking?: () => void;
 }) => {
-	const { lang, isDeactivated, hasValidSelections, pricing, booking } =
-		useSummaryCheckoutContext({
-			isCombo,
-			minNumberofPax,
-			id,
-		});
+	const {
+		lang,
+		isDeactivated,
+		hasValidSelections,
+		maxPaxException,
+		pricing,
+		booking,
+	} = useSummaryCheckoutContext({
+		isCombo,
+		minNumberofPax,
+		id,
+	});
 	const { host } = useSelector((state: any) => ({
 		host: getHost(state),
 	}));
@@ -325,6 +331,7 @@ export const Summary = ({
 				paypalOnClick={paypalOnClick}
 				onPaymentCapture={onPaymentCapture}
 				lang={lang}
+				maxPaxException={maxPaxException}
 				isDeactivated={isDeactivated() || !hasValidSelections()}
 			/>
 		);
@@ -470,6 +477,7 @@ export const Summary = ({
 						getBookingRequest={getBookingRequest}
 						paypalOnClick={paypalOnClick}
 						onPaymentCapture={onPaymentCapture}
+						maxPaxException={maxPaxException}
 					/>
 					<Conditional if={isRetryFlow}>
 						<Button

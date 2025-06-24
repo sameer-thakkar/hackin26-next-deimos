@@ -34,6 +34,7 @@ interface OnlyPriceSummaryProps {
 	lang?: string;
 	isDeactivated?: boolean;
 	productID: string;
+	maxPaxException?: string | null;
 }
 
 export const OnlyPriceSummary = ({
@@ -49,6 +50,7 @@ export const OnlyPriceSummary = ({
 	lang,
 	isDeactivated,
 	productID,
+	maxPaxException,
 }: OnlyPriceSummaryProps) => {
 	const { product, selectedVariantId } = useSelector(state => ({
 		product: getProduct(state, productID),
@@ -186,6 +188,7 @@ export const OnlyPriceSummary = ({
 					getBookingRequest={getBookingRequest}
 					paypalOnClick={paypalOnClick}
 					onPaymentCapture={onPaymentCapture}
+					maxPaxException={maxPaxException}
 				/>
 			</Box>
 		</Box>

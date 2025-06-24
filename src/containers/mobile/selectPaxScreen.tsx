@@ -687,6 +687,16 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 		const { instantCheckout } = booking;
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
 
+		const variants = product?.variants?.find(
+			(variant: any) => variant.id === selectedVariantId,
+		);
+
+		const tour = variants?.tours?.find(
+			(tour: any) => tour.id === selectedTourId,
+		);
+
+		const minNumberofPax = tour?.minPax ?? 0;
+
 		const getNextRoute = (nextStage: string) =>
 			getBookingFlowRoute({
 				lang,
@@ -798,6 +808,24 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
 			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
 
+		let maxPaxException = null;
+
+		const priceProfile = getPriceProfile(pricing, booking);
+		const profileType = priceProfile?.priceProfileType;
+		const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
+			(people, total) => (total as any) + (people as any),
+			0,
+		) as unknown as number;
+
+		if (
+			profileType === PROFILE_TYPE.PER_PERSON &&
+			selectedPaxCount < Number(minNumberofPax)
+		)
+			maxPaxException = strings.formatString(
+				strings.MIN_PAX_ERROR,
+				minNumberofPax,
+			);
+
 		return (
 			<>
 				<Conditional
@@ -879,6 +907,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							onTrackNextClicked={trackCartPageExperiment}
 							shouldRenderRnplBanner
 							shallowRoute={shallowRoute}
+							maxPaxException={maxPaxException}
 						/>
 					</Conditional>
 				</PaxSelectionWrapper>

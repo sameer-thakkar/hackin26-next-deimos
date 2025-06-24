@@ -1413,15 +1413,21 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const noPricePayable = formatPrice(0, currency);
 
 		let deactivated = false;
+		let maxPaxException = null;
 		if (!this.isCombo) {
 			const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
 				(people, total) => (total as any) + (people as any),
 				0,
 			);
-			if (profileType === PROFILE_TYPE.PER_PERSON)
-				deactivated =
-					(selectedPaxCount as any) < this.getMinNumberOfTickets();
-			else if (profileType === PROFILE_TYPE.PER_GROUP)
+			if (
+				profileType === PROFILE_TYPE.PER_PERSON &&
+				(selectedPaxCount as any) < this.getMinNumberOfTickets()
+			) {
+				maxPaxException = strings.formatString(
+					strings.MIN_PAX_ERROR,
+					this.getMinNumberOfTickets(),
+				);
+			} else if (profileType === PROFILE_TYPE.PER_GROUP)
 				deactivated = groupSize <= 0;
 		}
 
@@ -1454,6 +1460,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								? this.state.paymentMethod
 								: undefined
 						}
+						maxPaxException={maxPaxException}
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>

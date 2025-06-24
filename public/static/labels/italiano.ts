@@ -3815,4 +3815,5 @@ export const IT = {
 			},
 		},
 	},
+	MIN_PAX_ERROR: 'Seleziona almeno {0} persone per questa esperienza',
 };

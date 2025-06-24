@@ -2138,6 +2138,7 @@ export const TR = {
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE:
 		'Lütfen aşağıdaki seçenekler arasından seçim yapın',
 	SELECT_PREFERENCE_TO_CONTINUE: 'Seçim yapın',
+	MIN_PAX_ERROR: 'Deneyim için lütfen minimum {0} konuk seçin.',
 	COUNTRIES: {
 		AUSTRALIA: 'Avustralya',
 		UAE: 'BAE',

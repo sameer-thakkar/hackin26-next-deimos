@@ -252,6 +252,7 @@ const BottomBarElements = ({
 	showHoHoExperimentV2,
 	shouldRenderRnplBanner = false,
 	shallowRoute = false,
+	maxPaxException,
 	ctaText = null,
 	showOnlyCta = false,
 }: any) => {
@@ -274,6 +275,11 @@ const BottomBarElements = ({
 
 	const dispatch = useDispatch();
 	const onClick = async () => {
+		if (maxPaxException) {
+			notify.show(maxPaxException, 'error', 3000);
+			return;
+		}
+
 		const { liveInventoryCheck } = product;
 		const {
 			selectedDate,
