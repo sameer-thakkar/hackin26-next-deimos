@@ -19,6 +19,8 @@ export const CompanyDetails = () => {
 				canonicalUrl={canonicalUrl}
 			/>
 			<CompanyDetailsContent />
+			<CompanyDetailsContent region='UK' />
+			<CompanyDetailsContent region='EU' />
 		</>
 	);
 };

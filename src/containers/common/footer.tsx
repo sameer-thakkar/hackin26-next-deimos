@@ -399,9 +399,6 @@ const FooterElements = (props: FooterElementsProps) => {
 		'/apps/drops',
 		location,
 	);
-	const isCompanyDetailsPage =
-		doesCurrentRouteIncludeString('/company-details', location) ||
-		doesCurrentRouteIncludeString('/subsidiary-details', location);
 	const hideFooterLists = !isAppTicketsPage;
 	const currentPage = useSelector(state => getCurrentPage(state));
 	const cityCode = useSelector(state => getCurrentCityCode(state));
@@ -572,15 +569,6 @@ const FooterElements = (props: FooterElementsProps) => {
 			href: INFLUENCER_PROGRAM_LINK,
 		},
 	];
-
-	if (isCompanyDetailsPage) {
-		headoutLinks.push({
-			label: strings.FT_SUBSIDIARY_DETAILS,
-			href: '/subsidiary-details',
-			prefetch: false,
-			rel: 'noreferrer noopener',
-		});
-	}
 
 	return (
 		<FooterWrapper

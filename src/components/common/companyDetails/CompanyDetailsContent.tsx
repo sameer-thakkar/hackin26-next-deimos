@@ -68,11 +68,6 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 					{strings.COMPANY_DETAILS_CONTENT.title}
 				</Text>
 			</Conditional>
-			<Conditional if={region === 'UK'}>
-				<Text as='h1' className={styles.pageTitle}>
-					{strings.FT_SUBSIDIARY_DETAILS}
-				</Text>
-			</Conditional>
 
 			<Conditional if={region !== 'ROW'}>
 				<Text className={styles.sectionTitle}>
@@ -130,7 +125,7 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 					))}
 				</Box>
 			</Box>
-			<Conditional if={region === 'ROW'}>
+			<Conditional if={region === 'EU'}>
 				<Box className={styles.section}>
 					<Text as='h2' className={styles.sectionTitle}>
 						{strings.COMPANY_DETAILS_CONTENT.ODR.title}
