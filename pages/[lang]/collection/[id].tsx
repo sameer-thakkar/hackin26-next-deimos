@@ -72,8 +72,8 @@ import {
 	fetchCollectionCitiesRanking,
 	fetchCollectionProductCardsById,
 	fetchCollections,
-	fetchCollectionsInfoById,
 	fetchCollectionsInfoByIdSections,
+	fetchProductsByCollectionId,
 	fetchSimilarCollections,
 } from 'Thunks/collections';
 import { fetchPoiInfo } from 'Thunks/poi';
@@ -497,7 +497,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	const earlyCollectionFetchPromise = (cityCode: string) =>
 		store.dispatch(
-			fetchCollectionById({
+			fetchProductsByCollectionId({
 				id,
 				params: paginationParams,
 				cityCode,
@@ -570,9 +570,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 			? [earlyCollectionSectionsFetchPromise()]
 			: [
 					earlyCollectionFetchPromise(cityCode),
-					store.dispatch(
-						fetchCollectionsInfoById({ id, cityCode, lang }),
-					),
+					store.dispatch(fetchCollectionById({ id, cityCode, lang })),
 			  ]),
 		store.dispatch(changeCity({ cityCode, context: ctx })),
 		store.dispatch(fetchCollections({ cityCode, lang, limit: 10 })),
@@ -609,9 +607,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	if (isDayTripCollection) {
 		pagePromisesList.push(
-			store.dispatch(
-				fetchCollectionsInfoById({ id, type: collectionType, lang }),
-			),
+			store.dispatch(fetchCollectionById({ id, lang })),
 			store.dispatch(
 				fetchCityCollectionsBySubCategoryId({
 					cityCode,

@@ -43,7 +43,6 @@ import {
 } from 'Utils/urlUtils';
 
 import { setLazyOverride } from 'Thunks/app';
-import { fetchCollectionsInfoById } from 'Thunks/collections';
 import {
 	type TCollectionSectionKeys,
 	type TCollectionWithSections,
@@ -92,49 +91,6 @@ export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
 
 export const mapDispatchToProps = (dispatch: any) => {
 	return {
-		onFetchCollectionsInfoById({
-			id,
-			lang,
-			params,
-			includeCarouselSections,
-		}: any) {
-			dispatch(
-				fetchCollectionsInfoById({
-					id,
-					lang,
-					params,
-					...(includeCarouselSections && {
-						includeCarouselSections,
-					}),
-				}),
-			);
-		},
-
-		onMountDispatch({
-			id,
-			lang,
-			limit,
-			isDistributionPartner,
-			includeCarouselSections,
-			includeUnavailable,
-		}: any) {
-			// Prices Markup works based on h-at, so we need to refresh API call on Client Side.
-			// to show markedup prices for Distribution Partner.
-			if (isDistributionPartner)
-				dispatch(
-					fetchCollectionsInfoById({
-						id,
-						params: null,
-						lang,
-						limit,
-						...(includeCarouselSections && {
-							includeCarouselSections,
-						}),
-						...(includeUnavailable && { includeUnavailable }),
-					}),
-				);
-		},
-
 		onOverrideLazyload() {
 			return dispatch(setLazyOverride());
 		},

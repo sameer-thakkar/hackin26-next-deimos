@@ -43,7 +43,6 @@ import {
 } from 'Actions/collections';
 import { receiveProductList, receiveProducts } from 'Actions/product';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
-import type { ECollectionType } from 'ReduxTypes/collection';
 import type { TSimilarCollectionResponse } from 'ReduxTypes/collections';
 
 import {
@@ -62,7 +61,6 @@ type FetchCollectionInfoByIdArgs = {
 	offset?: number;
 	includeUnavailable?: boolean;
 	includeCarouselSections?: boolean;
-	type?: ECollectionType;
 };
 
 type FetchCollectionBasicArgs = {
@@ -305,12 +303,11 @@ export const fetchCollectionsInfoByIdSections =
 			});
 	};
 
-export const fetchCollectionsInfoById =
+export const fetchCollectionById =
 	({
 		id,
 		cityCode,
 		lang,
-		type,
 	}: FetchCollectionInfoByIdArgs): ThunkAction<
 		void,
 		any,
@@ -328,30 +325,31 @@ export const fetchCollectionsInfoById =
 
 		const url = `${getApiCDNBaseUrlV2({
 			state: getState(),
-		})}/api/v1/collection/?ids[]=${id}&${queryString}`;
+		})}/api/v2/collections/${id}?${queryString}`;
 
 		dispatch(requestCollectionById(Number(id)));
-		dispatch(incrementAPICount());
 
 		const options = getBaseRequestOptions(getState());
 
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {
-				dispatch(decrementAPICount());
-				const { collections } = json;
-				const collection = collections[0];
-				collection.type = type;
+				const {
+					result: { collection },
+				} = json;
+				const mappedCollection = mapNewToOldCollectionCard(
+					collection,
+					lang,
+				);
 				dispatch(
 					receiveCollectionById(
 						Number(collection.id),
-						collection,
+						mappedCollection,
 						url,
 					),
 				);
 			})
 			.catch(err => {
-				dispatch(decrementAPICount());
 				dispatch(
 					receiveCollectionById(
 						Number(id),
@@ -369,7 +367,7 @@ export const fetchCollectionsInfoById =
 			});
 	};
 
-export const fetchCollectionById =
+export const fetchProductsByCollectionId =
 	({
 		id,
 		lang,

@@ -10,7 +10,6 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
@@ -52,13 +51,9 @@ import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
-	COOKIE,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
-	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
-	PRODUCTS_GRID_DEFAULT_COUNT,
-	UserProfileTypes,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -162,7 +157,6 @@ const CollectionsPage = ({
 	paginationParams,
 	productListInfo,
 	helmetFunctions,
-	onMountDispatch,
 	cookies,
 	isFetching,
 	blogPosts,
@@ -251,25 +245,7 @@ const CollectionsPage = ({
 		carouselSections = productMapCarouselSections;
 	}
 
-	const isDistributionPartner =
-		cookies?.[COOKIE.USER_PROFILE_TYPE] ===
-		UserProfileTypes.DISTRIBUTION_PARTNER;
-
 	useEffect(() => {
-		const query = location?.query;
-		onMountDispatch({
-			id,
-			lang,
-			query,
-			isDistributionPartner,
-			limit: useOldDesign
-				? NEXT_NEW_PRODUCTS_PAGINATION
-				: PRODUCTS_GRID_DEFAULT_COUNT,
-			...(useOldDesign && {
-				includeUnavailable: true,
-				includeCarouselSections: true,
-			}),
-		});
 		storeLastVisitedCollection(collectionsInfo);
 		sendVariableToDataLayer({
 			name: ANALYTICS_PROPERTIES.IS_PINNED_CARD_PRESENT,
@@ -414,8 +390,6 @@ const CollectionsPage = ({
 		collectionName: displayName,
 		isMobile: false,
 	});
-
-	if (isDistributionPartner && isFetching) return <BrandLoader isLoading />;
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
