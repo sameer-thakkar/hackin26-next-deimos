@@ -569,6 +569,11 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 						<Banner
 							variant='default'
 							icon={false}
+							className={css({
+								'&': {
+									minWidth: '100%',
+								},
+							})}
 							content={
 								<ReactMarkdownRenderer
 									markdown={paxSelectionInfo}
