@@ -208,8 +208,8 @@ const BottomCta = ({
 						) => {
 							event.preventDefault();
 							selectedVariantId
-								? onProceedToCheckoutClicked
-								: onSelectTourClicked;
+								? onProceedToCheckoutClicked()
+								: onSelectTourClicked();
 						}}
 						icon={icon}
 						onClick={
