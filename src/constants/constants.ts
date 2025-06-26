@@ -3999,3 +3999,5 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 	/** Visa Card Discount Code and the allowed bins */
 	HOVISA20: ['472643', '476641', '473731'],
 };
+
+export const HARDCODED_SPECIAL_OFFER_TGIDS = [17432, 18551];
