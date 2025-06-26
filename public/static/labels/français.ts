@@ -388,7 +388,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		"L'heure de début est dans votre fuseau horaire {0}.",
 
 	// timeListItem.jsx
-	VPTLI_ENTER_INFO: "Entrez à tout moment pendant les heures d'ouverture.",
+	VPTLI_ENTER_INFO: "Entrez à tout moment pendant les heures d'ouverture ",
 
 	// priceInfo.jsx
 	VPPI_DISCOUNT: 'Moins {0} %',
@@ -672,7 +672,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	CP_FEES_DESC: 'Some Dummy Text Here',
 
-	CP_SELECT_NUMBER_OF_TIX: 'Choisissez le nombre de billets.',
+	CP_SELECT_NUMBER_OF_TIX: 'Choisissez le nombre de billets',
 
 	SELECT_SCREEN_PROMOCODE_NOTE:
 		'Les codes promo sont applicables au moment du paiement.',
