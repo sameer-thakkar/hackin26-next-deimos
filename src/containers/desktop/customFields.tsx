@@ -860,7 +860,10 @@ class CustomFields extends Component<any, any> {
 
 		return (
 			<ContainerItem
-				style={{ width: `calc(50% - 12px)` }}
+				style={{
+					width: `calc(50% - 12px)`,
+					alignItems: 'flex-end',
+				}}
 				tailwind={primaryGuestField ? 'mt-5' : 'mt-4'}
 				key={index}
 			>
