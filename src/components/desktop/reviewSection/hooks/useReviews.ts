@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useEffect,useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import type { EReviewRatingFilter } from '@headout/espeon/types';
@@ -24,6 +24,7 @@ export const useReviews = ({
 	onReviewFilterChange,
 	onReviewSortChange,
 	onMediaFilterChange,
+	onReviewsUpdate,
 	initialMediaFilter = false,
 	initialReviewSortType = EReviewSortType.MostRelevant,
 	initialReviewRatingFilter = null,
@@ -48,6 +49,11 @@ export const useReviews = ({
 	const [isFetching, setIsFetching] = useState(!initialReviews?.length);
 
 	const language = useSelector(state => getCurrentLanguageCode(state));
+
+	// Update parent component when reviews change
+	useEffect(() => {
+		onReviewsUpdate?.(reviews);
+	}, [reviews, onReviewsUpdate]);
 
 	const ratingData: Record<number, number> = {
 		5: 0,
@@ -93,6 +99,9 @@ export const useReviews = ({
 				setShowCount(updatedReviews.length);
 				setReviews(updatedReviews);
 				setOffset(nextOffset);
+
+				// Call the callback to update parent component with current reviews
+				onReviewsUpdate?.(updatedReviews);
 			} catch (error) {
 				setIsFetching(false);
 				return;
@@ -168,8 +177,18 @@ export const useReviews = ({
 		onReviewSortChange?.(null);
 		onMediaFilterChange?.(false);
 		setShowCount(initialReviews?.length || 3);
+		setReviews(initialReviews || []);
+		onReviewsUpdate?.(initialReviews || []);
 		fetchReviews();
-	}, [fetchReviews, initialReviews?.length]);
+	}, [
+		fetchReviews,
+		initialReviews?.length,
+		initialReviews,
+		onReviewFilterChange,
+		onReviewSortChange,
+		onMediaFilterChange,
+		onReviewsUpdate,
+	]);
 
 	return {
 		showCount,

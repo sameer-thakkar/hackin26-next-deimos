@@ -46,6 +46,8 @@ const ReviewSection = ({
 	const [pageReviewSort, setPageReviewSort] =
 		useState<EReviewSortType | null>(EReviewSortType.MostRelevant);
 	const [pageMediaFilter, setPageMediaFilter] = useState<boolean>(false);
+	const [currentFilteredReviews, setCurrentFilteredReviews] =
+		useState(userReviews);
 
 	const { reviewsDetails } = product;
 	const { ratingsCount, ratingsSplit } = reviewsDetails;
@@ -124,16 +126,28 @@ const ReviewSection = ({
 		setPageMediaFilter(hasMedia);
 	};
 
+	const handleReviewsUpdate = (reviews: any[]) => {
+		setCurrentFilteredReviews(reviews);
+	};
+
 	let initialFilters: {
 		initialReviewRatingFilter?: EReviewRatingFilter | null;
 		initialMediaFilter?: boolean;
 		initialReviewSortType?: EReviewSortType | null;
 	} = {};
 	if (showInitialReviewProps) {
+		// When showInitialReviewProps is true, use current page filters (from show all button)
 		initialFilters = {
 			initialReviewRatingFilter: pageReviewFilter,
 			initialMediaFilter: pageMediaFilter,
 			initialReviewSortType: pageReviewSort,
+		};
+	} else {
+		// When showInitialReviewProps is false, use default values (from independent modal button)
+		initialFilters = {
+			initialReviewRatingFilter: null,
+			initialMediaFilter: false,
+			initialReviewSortType: EReviewSortType.MostRelevant,
 		};
 	}
 
@@ -156,8 +170,16 @@ const ReviewSection = ({
 						isPopUp={true}
 						{...commonReviewContentProps}
 						{...initialFilters}
-						userReviews={userReviews}
-						key='dnd'
+						userReviews={
+							showInitialReviewProps
+								? currentFilteredReviews
+								: userReviews
+						}
+						key={
+							showInitialReviewProps
+								? 'filtered-modal'
+								: 'default-modal'
+						}
 					/>
 				</Modal>
 			</Conditional>
@@ -170,6 +192,7 @@ const ReviewSection = ({
 					onReviewFilterChange={handleReviewFilterChange}
 					onReviewSortChange={handleReviewSortChange}
 					onMediaFilterChange={handleMediaFilterChange}
+					onReviewsUpdate={handleReviewsUpdate}
 					{...initialFilters}
 				/>
 			</Conditional>

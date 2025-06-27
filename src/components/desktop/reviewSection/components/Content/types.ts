@@ -33,6 +33,7 @@ export type TReviewContentProps = {
 	onReviewFilterChange?: (filter: EReviewRatingFilter | null) => void;
 	onReviewSortChange?: (sort: EReviewSortType | null) => void;
 	onMediaFilterChange?: (hasMediaFilter: boolean) => void;
+	onReviewsUpdate?: (reviews: TReviewMediasResponse['items']) => void;
 	initialMediaFilter?: boolean;
 	initialReviewSortType?: EReviewSortType | null;
 	initialReviewRatingFilter?: EReviewRatingFilter | null;

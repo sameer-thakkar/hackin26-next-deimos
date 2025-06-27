@@ -25,7 +25,7 @@ const VariantCardWrapper = styled.div<{
 	display: grid;
 	grid-template-rows: repeat(3, max-content) auto;
 	grid-template-columns: 1fr auto;
-	grid-template-areas: 'name name' 'from-price from-price' 'price price' 'select select' 'desc desc';
+	grid-template-areas: 'name name' 'price price' 'select select' 'desc desc';
 	width: ${props => props.desktopCardWidth || 16.25}rem;
 	background: ${colors.WHITE};
 	border: 1px solid ${colors.GREY.E2};

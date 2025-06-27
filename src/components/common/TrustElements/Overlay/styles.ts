@@ -94,7 +94,7 @@ export const overlayStyles = sva({
 		},
 
 		overlayContents: {
-			padding: 'space.12',
+			margin: 'space.12',
 			textStyle: 'para.medium',
 
 			'@media (max-width: 768px)': {

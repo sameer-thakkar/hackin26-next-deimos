@@ -31,6 +31,10 @@ export const verticalProductCardRootOverrideStyles = css.raw({
 	marginRight: 'space.16',
 	maxWidth: '[9.75rem]',
 
+	'@media (max-width: 768px)': {
+		maxWidth: 'calc((100vw - 32px) / 2 - 12px)',
+	},
+
 	'@media (min-width: 768px)': {
 		marginRight: 'space.24',
 		maxWidth: 'unset',
