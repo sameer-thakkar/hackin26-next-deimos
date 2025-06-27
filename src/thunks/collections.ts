@@ -337,10 +337,7 @@ export const fetchCollectionById =
 				const {
 					result: { collection },
 				} = json;
-				const mappedCollection = mapNewToOldCollectionCard(
-					collection,
-					lang,
-				);
+				const mappedCollection = mapNewToOldCollectionCard(collection);
 				dispatch(
 					receiveCollectionById(
 						Number(collection.id),
@@ -634,10 +631,8 @@ export const fetchCityCollectionsBySubCategoryId =
 				} = json;
 
 				const mappedCollections = collections.map(collection => {
-					const mappedCollection = mapNewToOldCollectionCard(
-						collection,
-						lang,
-					);
+					const mappedCollection =
+						mapNewToOldCollectionCard(collection);
 					return mappedCollection;
 				});
 

@@ -77,11 +77,11 @@ export const fetchSearchResults =
 				let results;
 				if (productOnly) {
 					results = json.result[key].items.map((x: any) =>
-						mapNewToOldProductCard(x, lang.toUpperCase()),
+						mapNewToOldProductCard(x),
 					);
 				} else {
 					results = json.result[key].items.map((x: any) =>
-						mapNewToOldCollectionCard(x, lang.toUpperCase()),
+						mapNewToOldCollectionCard(x),
 					);
 				}
 

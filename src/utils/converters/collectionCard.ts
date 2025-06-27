@@ -5,7 +5,7 @@
  * @param currentLang Current Language to put the slug in the right place
  * @returns Collection Card Object in Old Schema
  */
-const mapNewToOldCollectionCard = (input: any, currentLang = 'EN') => {
+const mapNewToOldCollectionCard = (input: any) => {
 	const medias = input.medias?.map(
 		(media: {
 			url: any;
@@ -66,9 +66,13 @@ const mapNewToOldCollectionCard = (input: any, currentLang = 'EN') => {
 		cityDisplayName: input.primaryCity?.displayName,
 		cityCode: input.primaryCity?.code,
 		ratingCount: input.ratings.count,
-		urlSlugs: {
-			[currentLang]: input.urlSlug,
-		},
+		urlSlugs: input.seoInfo?.urlSlugs?.reduce(
+			(acc: any, urlSlug: any) => ({
+				...acc,
+				[urlSlug.language]: urlSlug.slug,
+			}),
+			{},
+		),
 		subtext: input.content?.subtext,
 		durationInMinutes: input.durationInMinutes,
 		personaAffinityTags: input.personas.map((persona: any) => ({
