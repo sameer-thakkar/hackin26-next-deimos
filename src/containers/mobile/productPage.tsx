@@ -463,6 +463,7 @@ const getBookMapCTALangMap = () => {
 			span {
 				font-size: 0.875rem;
 				line-height: 1rem;
+				text-align: center;
 			}
 
 			&::before,

@@ -489,14 +489,14 @@ export const DropdownContainer = styled.div`
 		border: 0;
 		padding: 0;
 		transition: max-height 200ms ease-in-out !important;
-		box-shadow: none;
+		box-shadow: rgba(0, 0, 0, 0.1) 0px 4px 6px -1px;
 		visibility: hidden;
 	}
 
 	&.show-app-section {
-		max-height: 21.125rem;
+		max-height: 21.875rem;
 		padding-top: 0.75rem;
-		padding-bottom: 0.75rem;
+		padding-bottom: 1.5rem;
 		border-bottom: 1px solid ${colors.GREY['E2']};
 		visibility: visible;
 		overflow: hidden;

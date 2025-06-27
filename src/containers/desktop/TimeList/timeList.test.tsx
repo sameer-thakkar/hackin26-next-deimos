@@ -156,9 +156,7 @@ describe('TimeList', () => {
 				initialState: initialStateForSelectMultiDate,
 			},
 		);
-		expect(
-			screen.queryByText('Duration: 2 hrs 30 mins'),
-		).toBeInTheDocument();
+		expect(screen.queryByText('Duration: 2 hr 30 min')).toBeInTheDocument();
 	});
 	it('Should display closing time in case of flexible duration', async () => {
 		renderWithEnv(

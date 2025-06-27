@@ -230,9 +230,9 @@ export const EN = {
 
 	BOOKING_PAGE_TIME: {
 		HOUR: ' hr',
-		HOURS: ' hrs',
+		HOURS: ' hr',
 		MINUTE: ' min',
-		MINUTES: ' mins',
+		MINUTES: ' min',
 	},
 
 	SOLD_OUT: 'Sold out',
