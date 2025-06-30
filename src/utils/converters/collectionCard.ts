@@ -45,6 +45,9 @@ const mapNewToOldCollectionCard = (input: any) => {
 		id: input.id,
 		name: input.displayName,
 		media: medias,
+		title: input.content?.title,
+		metaDescription: input.seoInfo?.metaDescription,
+		noIndex: input.seoInfo?.noIndex,
 		microBrandInfo: {
 			descriptors: input.descriptors || null,
 			highlights: null,

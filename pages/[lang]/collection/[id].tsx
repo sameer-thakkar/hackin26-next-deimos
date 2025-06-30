@@ -783,6 +783,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		noIndex: collectionNoIndexTag,
 		ratingsInfo,
 	} = collectionInfo;
+
 	const { slices } = serverPrismicLongFormContent;
 
 	const queryParamsString = getStringifiedQueryFromObject(
@@ -796,6 +797,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		supportedLanguages: unFormattedSupportedLanguages,
 		noIndexTag: collectionNoIndexTag,
 	});
+
 	const faqSlices = slices?.length
 		? slices.filter(
 				({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
