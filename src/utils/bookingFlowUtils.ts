@@ -2721,7 +2721,7 @@ export const getPropertyToursFiltered = ({
 			?.filter((item: any) => item.type === filterType)
 			.map((item: any) => item.value);
 
-		if (!filterList?.length) return true;
+		if (!filterList?.length || filterSelected === undefined) return true;
 
 		return filterList.includes(filterSelected);
 	});
