@@ -1,6 +1,7 @@
 import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
+import Cookies from 'js-cookie';
 
 import { Button, Text } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
@@ -11,6 +12,7 @@ import SkeletonLoader from 'Components/common/skeletonLoader';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getUser, getUserFetchStatus } from 'Utils/stateUtils';
+import { isSignedIn } from 'Utils/userUtils';
 
 import { openLoginModal } from 'Actions/user';
 
@@ -25,6 +27,9 @@ export const SignInBanner = () => {
 	const user = useSelector(getUser);
 	const isUserLoading = useSelector(getUserFetchStatus);
 
+	const cookies = Cookies.get();
+	const shouldBeSignedIn = isSignedIn(cookies);
+
 	const handleCTAClick = () => {
 		if (user) {
 			router.push('/profile/booking');
@@ -36,7 +41,7 @@ export const SignInBanner = () => {
 		}
 	};
 
-	if (isUserLoading) {
+	if (isUserLoading || (shouldBeSignedIn && !user)) {
 		return (
 			<div className={signInBannerStyle}>
 				<div className='banner-content'>
