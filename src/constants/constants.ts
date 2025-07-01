@@ -3983,6 +3983,7 @@ export const whitelabelDomains = {
 	abudhabiTickets: 'abudhabi-tickets.com',
 	londonTickets: 'london-tickets.co.uk',
 	osakaTickets: 'osaka-tickets.com',
+	pompeiiTickets: 'pompeii-tickets.com',
 };
 
 export const SIGN_IN_BANNER_IMAGE_URL = {

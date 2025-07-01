@@ -95,6 +95,10 @@ export const getWhitelabeledHostBasicInfo = (actualHost: string) => {
 			return {
 				brandName: 'Osaka Tickets',
 			};
+		case host.includes(whitelabelDomains.pompeiiTickets):
+			return {
+				brandName: 'Pompeii Tickets',
+			};
 		default:
 			return defaultInfo;
 	}
@@ -108,6 +112,7 @@ export const checkIfWhitelabelledHost = (host?: string) => {
 		case host.includes(whitelabelDomains.osakaTickets):
 		case host.includes(whitelabelDomains.abudhabiTickets):
 		case host.includes(whitelabelDomains.portoTickets):
+		case host.includes(whitelabelDomains.pompeiiTickets):
 			return true;
 		default:
 			return false;
