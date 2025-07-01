@@ -25,7 +25,11 @@ import {
 	isSingleDateProduct,
 } from 'Utils/bookingFlowUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { hasMultipleAvailableVariants } from 'Utils/productUtils';
+import {
+	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
+} from 'Utils/productUtils';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 
 import {
@@ -248,13 +252,18 @@ const VariantCardList = ({
 
 		// For multi variant
 		const { currency, tourMap } = pricing;
+		const isFiltersFlow =
+			isFilterPropertiesFlow(product) || isGuidedTourFlow(product);
 
-		const filteredTourList = getPropertyToursFiltered({
-			variantsList: sortedVariantList,
-			filterSelected,
-			filterType,
-			pointToPointTransferState,
-		});
+		const filteredTourList =
+			isFiltersFlow && !filterSelected
+				? []
+				: getPropertyToursFiltered({
+						variantsList: sortedVariantList,
+						filterSelected,
+						filterType,
+						pointToPointTransferState,
+				  });
 
 		if (isLoadingInventory || showLoading) {
 			return Object.keys(tourMap).map((tourId: any) => {

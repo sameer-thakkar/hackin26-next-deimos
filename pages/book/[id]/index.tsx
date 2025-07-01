@@ -145,9 +145,15 @@ import {
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-const SmartLook = dynamic(() => import('Components/common/smartLook'), {
-	ssr: false,
-});
+const SmartLook = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "smart-look" */ 'Components/common/smartLook'
+		),
+	{
+		ssr: false,
+	},
+);
 
 const getSelectionInfoFromUrl = (location: any) => ({
 	dateFromUrl: getDateFromUrl(location),

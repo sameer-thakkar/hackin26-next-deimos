@@ -717,16 +717,7 @@ const SelectScreen = ({
 			return null;
 		}
 
-		if (
-			showFilters &&
-			filterType &&
-			!checkNonFilterToursExist({
-				pricing,
-				filterType,
-			}) &&
-			!filterValue
-		)
-			return null;
+		if (showFilters && filterType && !filterValue) return null;
 
 		return (
 			<>
