@@ -6,32 +6,29 @@ export const HOLIDAY_ILLUSTRATIONS: Record<
 	string,
 	IHolidayIllustrationProps | null
 > = {
-	EASTER: {
+	US_INDEPENDENCE: {
 		desktop: {
 			illustrationType: 'animation',
 			assetUrl:
-				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/desktop-easter.riv',
+				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/us-independence-common.riv',
+			artboard: 'MB dWeb Fireworks',
 			anchor: 'bottom',
 		},
 		mobile: {
 			illustrationType: 'animation',
 			assetUrl:
-				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/mweb-easter-ho.riv',
+				'https://cdn-imgix-open.headout.com/holiday-theming/exp-gallery/us-independence-common.riv',
+			artboard: 'mWeb and app Fireworks',
 			anchor: 'bottom',
 		},
 	},
 };
 
 export const HOLIDAY_CONFIG_LIST: Record<string, IHolidayProps> = {
-	EASTER: {
-		illustration: HOLIDAY_ILLUSTRATIONS.EASTER,
-		startDate: '2025-04-13',
-		endDate: '2025-04-21',
-		includedCountries: [
-			...MARKET_WISE_COUNTRIES.APAC,
-			...MARKET_WISE_COUNTRIES.EUROPE,
-			...MARKET_WISE_COUNTRIES.AMERICA,
-			...MARKET_WISE_COUNTRIES.OCEANIA,
-		],
+	US_INDEPENDENCE: {
+		illustration: HOLIDAY_ILLUSTRATIONS.US_INDEPENDENCE,
+		startDate: '2025-06-28',
+		endDate: '2025-07-05',
+		includedCountries: MARKET_WISE_COUNTRIES.AMERICA,
 	},
 };

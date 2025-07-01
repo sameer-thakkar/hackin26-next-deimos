@@ -1,6 +1,7 @@
 export interface IRiveAnimation {
 	illustrationType: 'animation';
 	assetUrl: string;
+	artboard?: string;
 	anchor?: 'top' | 'bottom';
 }
 

@@ -3742,7 +3742,7 @@ export const SCARCITY_BOOSTER_TYPE: Record<
 	LIKELY_TO_SELL_OUT: 'likelyToSellOut',
 };
 
-export const SENSITIVE_COLLECTION_IDS = [4426, 2659, 2660, 5320];
+export const SENSITIVE_COLLECTION_IDS = [4426, 2659, 2660, 5320, 236]; // Auschwitz and 9/11 memorial
 
 export const CURATED_HEADER_COLLECTION_IDS = [
 	189, 254, 1878, 158, 3111, 229, 279, 243, 220, 1223, 325, 1854, 4012, 534,

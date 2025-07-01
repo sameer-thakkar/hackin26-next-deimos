@@ -42,6 +42,7 @@ const HolidayTheming: React.FC<IHolidayThemingProps> = ({
 				<RiveFrame
 					src={illustrationConfig.assetUrl}
 					stateMachines='State Machine 1'
+					artboard={illustrationConfig.artboard}
 					layout={
 						new Layout({
 							fit: isMobile ? Fit.Cover : Fit.FitWidth,
