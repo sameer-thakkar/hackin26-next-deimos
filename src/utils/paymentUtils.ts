@@ -16,7 +16,7 @@ import {
 	isServer,
 } from 'Utils/envUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getSandboxID, shouldEnableApplePay } from 'Utils/stateUtils';
+import { shouldEnableApplePay } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
 import { handleBookingError } from 'Thunks/booking';
@@ -39,11 +39,9 @@ import {
 	QUERY_PARAM,
 	RETRY_EXPERIMENT_TGIDS,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
-import { getABTestingVariantBySandboxId } from './experiments/experimentUtils';
 import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
@@ -621,25 +619,13 @@ export const isPartOfPaymentRetryExperiment = (id?: string | number) =>
 	RETRY_EXPERIMENT_TGIDS.includes(Number(id));
 
 export const shouldAllowPaymentRetry = (
-	state: RootStateOrAny,
+	// keeping it as this will be used for disabling specific flow products like BNPL in future
+	_state: RootStateOrAny,
 	id: string | number,
 ) => {
-	const isMobile = !PlatformUtils.isDesktop();
-	const hsid = getSandboxID(state);
 	const isPartOfTheExperiment = isPartOfPaymentRetryExperiment(id);
-	const variant = isMobile
-		? getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
-				hsid,
-				true,
-		  )
-		: getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB,
-				hsid,
-				true,
-		  );
 
-	return isPartOfTheExperiment && variant === VARIANTS.TREATMENT;
+	return isPartOfTheExperiment;
 };
 
 export const onRetryCTAClicked = ({

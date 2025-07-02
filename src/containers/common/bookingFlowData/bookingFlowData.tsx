@@ -35,7 +35,6 @@ import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
 import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import { write } from 'Utils/localStorageUtils';
@@ -44,7 +43,6 @@ import { pollPaymentStatusService } from 'Utils/paymentServices';
 import {
 	confirmPayment,
 	getGooglePayMerchantInfo,
-	isPartOfPaymentRetryExperiment,
 	isPaymentGatewaySupported,
 	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
@@ -108,7 +106,6 @@ import {
 	THREE_DS_REDIRECT_TYPE,
 	VERIFICATION_PAYMENT_API_FAILURE,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
@@ -792,22 +789,7 @@ class BookingFlowData extends Component<
 		secureId: any;
 		localizedErrorMessage: any;
 	}) => {
-		const { lang, shouldInvokePaymentRetry, id } = this.props;
-		const isMobile = !PlatformUtils.isDesktop();
-		// track experiment
-		if (isPartOfPaymentRetryExperiment(id)) {
-			if (isMobile) {
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
-					this.props?.hsid,
-				);
-			} else {
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB,
-					this.props?.hsid,
-				);
-			}
-		}
+		const { lang, shouldInvokePaymentRetry } = this.props;
 
 		if (shouldInvokePaymentRetry) {
 			this.removeRedirectQueryParams();

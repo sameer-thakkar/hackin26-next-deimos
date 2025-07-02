@@ -14,7 +14,6 @@ import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
 import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
@@ -24,15 +23,12 @@ import {
 	fetchPaymentToken,
 	getPaymentMethodInfo,
 	handleChargeAction,
-	isPartOfPaymentRetryExperiment,
 	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
-import PlatformUtils from 'Utils/platformUtils';
 import {
 	getBreakup,
 	getCurrentLanguageCode,
 	getProductFeatureFlags,
-	getSandboxID,
 	getSupportedPaymentMethods,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
@@ -68,7 +64,6 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 export interface TExternalPaymentSourceInfo {
@@ -177,25 +172,10 @@ export const handleBookingError =
 		trackOrderFailure(bookingRequest, getBreakup(state), err);
 		if (err) {
 			logError(err);
-			const { metadata, code, localisedMessage, message } = err;
+			const { metadata } = err;
 			const { redirectFlowType, publicItineraryId } = metadata ?? {};
 			const isRedirectFlowType =
 				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
-
-			// track event
-			if (isRedirectFlowType && isPartOfPaymentRetryExperiment(id)) {
-				getABTestingVariantBySandboxId(
-					PlatformUtils.isDesktop()
-						? EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_DWEB
-						: EXPERIMENT_NAMES.PAYMENT_RETRY_EXPERIMENT_MWEB,
-					getSandboxID(state),
-					false,
-					{
-						'Payment Response Code': code,
-						'Payment Response Message': localisedMessage || message,
-					},
-				);
-			}
 
 			if (isRedirectFlowType && shouldAllowPaymentRetry(getState(), id)) {
 				Cookies.remove(COOKIE.RETRY_PAYMENT);
