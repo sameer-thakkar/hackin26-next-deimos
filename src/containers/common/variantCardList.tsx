@@ -15,6 +15,7 @@ import VariantCard from 'Components/common/variantCard';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
 
+import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -128,6 +129,8 @@ const VariantCardList = ({
 			});
 		}
 	};
+
+	const { skipFilterSelection } = usePriorityFilter({ id });
 
 	const selectedDate = useSelector(state => getSelectedDate(state, id));
 	const isSelectPageExperimentalFlow = useSelector(state =>
@@ -253,7 +256,8 @@ const VariantCardList = ({
 		// For multi variant
 		const { currency, tourMap } = pricing;
 		const isFiltersFlow =
-			isFilterPropertiesFlow(product) || isGuidedTourFlow(product);
+			(isFilterPropertiesFlow(product) || isGuidedTourFlow(product)) &&
+			!skipFilterSelection;
 
 		const filteredTourList =
 			isFiltersFlow && !filterSelected
