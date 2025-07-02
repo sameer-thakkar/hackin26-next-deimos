@@ -20,12 +20,7 @@ import { getHost, getUser, showGoogleLoginButton } from 'Utils/stateUtils';
 
 import { fetchUserDetails, signInUser } from 'Thunks/user';
 
-import { CITY_PAGE } from 'Constants/analytics';
-import {
-	LOGIN_EVENT,
-	LOGIN_MODAL_FLOW_TYPE,
-	LOGIN_OPTION,
-} from 'Constants/constants';
+import { LOGIN_EVENT, LOGIN_OPTION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 type GoogleLoginButtonElementsProps = {
@@ -37,7 +32,6 @@ type GoogleLoginButtonElementsProps = {
 	cookies?: any;
 	user?: any;
 	showGoogleLogin: boolean;
-	flowType?: string;
 };
 
 type GoogleLoginButtonElementsState = any;
@@ -112,7 +106,7 @@ class GoogleLoginButtonElements extends Component<
 	};
 
 	onSuccessfulLogin = () => {
-		const { onSuccess, flowType } = this.props;
+		const { onSuccess } = this.props;
 		if (onSuccess) {
 			onSuccess();
 		}
@@ -120,14 +114,8 @@ class GoogleLoginButtonElements extends Component<
 		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.GOOGLE,
-			flowType:
-				flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
-					? CITY_PAGE.TOFU_COUPON
-					: null,
 		});
-		if (flowType !== LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
-			notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
-		}
+		notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
 	};
 
 	formatAuthError = (error: { error: string }) => {

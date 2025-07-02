@@ -5,15 +5,10 @@ import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import {
-	highlightStyles,
 	LoginModalWrapper,
 	subtitleStyles,
 	titleStyles,
 } from 'Containers/common/loginModal/styles';
-import {
-	getAppleParams,
-	getGoogleParams,
-} from 'Containers/common/loginModal/utils';
 
 import Conditional from 'Components/common/conditional';
 import LoginEmailSent from 'Components/common/loginEmailSent';
@@ -22,10 +17,8 @@ import Modal from 'Components/common/modal';
 
 import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
-import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import {
-	getCampaignDetails,
 	getLoginModalFlowType,
 	getUser,
 	isLoginModalOpen,
@@ -42,8 +35,6 @@ import {
 	shouldHideEmailLogin as resetShouldHideEmailLogin,
 } from 'Actions/user';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { LOGIN_MODAL_FLOW_TYPE, LOGIN_OPTION } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import EmailLoginBox from '../emailLoginBox';
@@ -73,21 +64,9 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	};
 
 	componentDidUpdate(prevProps: LoginModalProps) {
-		const { isOpen, location, flowType } = this.props;
+		const { isOpen, location } = this.props;
 		if (isOpen && location.pathname !== prevProps.location.pathname) {
 			this.triggerClose();
-		}
-
-		if (
-			isOpen &&
-			!prevProps.isOpen &&
-			flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
-		) {
-			trackEvent({
-				eventName:
-					ANALYTICS_EVENTS.TOFU_COUPON_CODE
-						.TOFU_SIGN_IN_SWIPESHEET_VIEWED,
-			});
 		}
 	}
 
@@ -103,14 +82,6 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 	onSend = (email: any) => {
 		this.setState({ email });
-		if (this.props.flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
-			trackEvent({
-				eventName:
-					ANALYTICS_EVENTS.TOFU_COUPON_CODE
-						.TOFU_SIGN_IN_SWIPESHEET_CTA_CLICKED,
-				[ANALYTICS_PROPERTIES.CTA_TYPE]: LOGIN_OPTION.EMAIL,
-			});
-		}
 	};
 
 	getLoginModalContent = (user: any) => {
@@ -121,75 +92,34 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 		return (
 			<>
-				<Text
-					as='h2'
-					className={titleStyles({
-						flowType: this.props.flowType,
-					})}
-				>
+				<Text as='h2' className={titleStyles({})}>
 					{this.getTitle()}
 				</Text>
-				<Conditional
-					if={this.props.flowType !== LOGIN_MODAL_FLOW_TYPE.CAMPAIGN}
-				>
-					<Text as='p' className={subtitleStyles}>
-						{subtitle}
-					</Text>
-				</Conditional>
+				<Text as='p' className={subtitleStyles}>
+					{subtitle}
+				</Text>
 				<LoginWrapper
 					user={user}
 					showGoogleLogin={this.props.showGoogleLogin}
 					showAppleLogin={this.props.showAppleLogin}
 					hideEmailButton
 					addDivider={!this.props.shouldHideEmailLogin}
-					googleProps={getGoogleParams(this.props.flowType)}
-					appleProps={getAppleParams(this.props.flowType)}
 				/>
 
 				<Conditional if={!this.props.shouldHideEmailLogin}>
-					<EmailLoginBox
-						onSend={this.onSend}
-						autoFocus={
-							this.props.flowType !==
-							LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
-						}
-					/>
+					<EmailLoginBox onSend={this.onSend} />
 				</Conditional>
 			</>
 		);
 	};
 
 	getTitle = (): React.ReactNode => {
-		const { isSaveCardFlowEnabled, flowType } = this.props;
-		const { discountInfo, isMysteryCampaign } = this.props.campaignDetails;
+		const { isSaveCardFlowEnabled } = this.props;
 
 		if (isSaveCardFlowEnabled) {
 			return strings.SAVED_CARDS.LOGIN_MODAL.TITLE;
 		}
-
-		switch (flowType) {
-			case LOGIN_MODAL_FLOW_TYPE.CAMPAIGN:
-				return isMysteryCampaign ? (
-					<>
-						{strings.CAMPAIGN.SIGN_IN_TO_CLAIM_YOUR}{' '}
-						<Text as='span' className={highlightStyles}>
-							{strings.CAMPAIGN.SECRET_DEAL}
-						</Text>
-					</>
-				) : (
-					<>
-						{strings.CAMPAIGN.SIGN_IN_TO_CLAIM}{' '}
-						<Text as='span' className={highlightStyles}>
-							{strings.formatString(
-								strings.CAMPAIGN.OFF_PERCENT,
-								discountInfo.discountValue,
-							)}
-						</Text>
-					</>
-				);
-			default:
-				return strings.LOGIN_MODAL.TITLE;
-		}
+		return strings.LOGIN_MODAL.TITLE;
 	};
 
 	triggerClose = () => {
@@ -245,14 +175,7 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 							this.getLoginModalContent()
 						)}
 					</div>
-					<Conditional
-						if={
-							isMobile &&
-							!email &&
-							this.props.flowType !==
-								LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
-						}
-					>
+					<Conditional if={isMobile && !email}>
 						<MobileHorizontalDivider />
 					</Conditional>
 				</Modal>
@@ -269,7 +192,6 @@ const mapStateToProps = (state: any) => ({
 	shouldHideEmailLogin: shouldHideEmailLogin(state),
 	isSaveCardFlowEnabled: isSaveCardFlowEnabled(state),
 	flowType: getLoginModalFlowType(state),
-	campaignDetails: getCampaignDetails(state),
 });
 
 const mapDispatchToProps = {

@@ -4,8 +4,6 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css, cva } from '@headout/pixie/css';
 
-import { LOGIN_MODAL_FLOW_TYPE } from 'Constants/constants';
-
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -184,15 +182,7 @@ export const titleStyles = cva({
 		},
 	},
 	variants: {
-		flowType: {
-			[LOGIN_MODAL_FLOW_TYPE.CAMPAIGN]: {
-				paddingBottom: '0',
-				marginTop: 'space.16',
-				'@media (max-width: 768px)': {
-					textStyle: 'heading.medium',
-				},
-			},
-		},
+		flowType: {},
 	},
 });
 
@@ -202,9 +192,4 @@ export const subtitleStyles = css({
 		textStyle: 'ui.label.small',
 		paddingTop: '0.75rem',
 	},
-});
-
-export const highlightStyles = css({
-	textStyle: 'heading.medium',
-	color: 'semantic.text.positive',
 });

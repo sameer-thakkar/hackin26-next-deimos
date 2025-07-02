@@ -423,9 +423,6 @@ export const COOKIE = {
 	RETRY_PAYMENT_FAILURE_URL: 'retry-payment-failure-url',
 	RETRY_PAYMENT_FAILURE_MESSAGE: 'retry-payment-failure-message',
 	MIXPANEL_REPLAY: 'mixpanel-replay',
-	DISCOUNT_CAMPAIGN: 'discount-campaign',
-	EXPIRED_OR_HAS_CLAIMED_CAMPAIGN: 'expired-or-has-claimed-campaign',
-	CAMPAIGN_EXPIRY: 'campaign-expiry',
 };
 
 export const PROMOTION_TYPES = {
@@ -4102,9 +4099,7 @@ export const LEGAL_NOTICE_FIELDS: {
 	{ key: 'POSTAL_ADD', isArray: true },
 ];
 
-export const LOGIN_MODAL_FLOW_TYPE = {
-	CAMPAIGN: 'campaign',
-};
+export const LOGIN_MODAL_FLOW_TYPE = {};
 export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];
 
 export const SUPPORT_PHONE_NUMBERS = [

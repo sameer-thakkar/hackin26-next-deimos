@@ -19,12 +19,10 @@ import { getUser, showAppleLoginButton } from 'Utils/stateUtils';
 
 import { signInUser } from 'Thunks/user';
 
-import { CITY_PAGE } from 'Constants/analytics';
 import {
 	APPLE_SIGN_IN,
 	LOCALE_MAP,
 	LOGIN_EVENT,
-	LOGIN_MODAL_FLOW_TYPE,
 	LOGIN_OPTION,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -35,8 +33,6 @@ const AppleLoginButtonElements = ({
 	showAppleLogin,
 	handleSignIn,
 	onSuccess,
-	onClick,
-	flowType,
 }: any) => {
 	const { lang = 'en' } = params;
 	const [isProcessing, setIsProcessing] = useState(false);
@@ -69,14 +65,8 @@ const AppleLoginButtonElements = ({
 		trackEvent({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.APPLE,
-			flowType:
-				flowType === LOGIN_MODAL_FLOW_TYPE.CAMPAIGN
-					? CITY_PAGE.TOFU_COUPON
-					: null,
 		});
-		if (flowType !== LOGIN_MODAL_FLOW_TYPE.CAMPAIGN) {
-			notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
-		}
+		notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
 	};
 
 	const failureCallback = () => {
@@ -110,7 +100,6 @@ const AppleLoginButtonElements = ({
 				error(err);
 			});
 
-		onClick?.();
 		trackEvent({
 			eventName: 'Sign In Clicked Step2',
 			type: LOGIN_OPTION.APPLE,

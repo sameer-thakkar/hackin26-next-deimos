@@ -37,7 +37,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			location: PropTypes.object,
 			onUrgencyBannerRemove: PropTypes.func,
 			onUrgencyBannerCouponApplied: PropTypes.func,
-			campaignDetails: PropTypes.object,
 		};
 		state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
@@ -159,7 +158,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 				});
 			}
 
-			const { campaignDetails, user } = this.props as any;
 			const { type: urgencyBannerType, c: urgencyBannerCoupon } =
 				urgencyBannerInfoFromStore ?? {};
 			const { autoApplied, isHOCOSuccessPopupShown } = this.state;
@@ -179,24 +177,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 					this.setState({ isHOCOSuccessPopupShown: true }, () => {
 						onUrgencyBannerCouponApplied(true);
 					});
-				}
-			} else if (
-				!urgencyBannerCoupon &&
-				campaignDetails?.discountInfo &&
-				campaignDetails?.autoApplied &&
-				!!user &&
-				!location?.pathname.includes('/checkout/pax') &&
-				breakup
-			) {
-				if (!autoApplied && !isApplied) {
-					this.setState({ autoApplied: true }, () => {
-						onSetPromoCode(
-							campaignDetails.discountInfo.discountCode,
-						);
-						onPromoCodeApply({ id, booking });
-					});
-				} else if (!isHOCOSuccessPopupShown && isApplied) {
-					this.setState({ isHOCOSuccessPopupShown: true });
 				}
 			}
 		}

@@ -45,8 +45,6 @@ import { userStore } from 'Reducers/user';
 import { userGeoLocation } from 'Reducers/userGeoLocation';
 import { voucherReducer } from 'Reducers/voucher';
 
-import { campaignStore } from './campaign';
-
 export type TReducers = Record<string, any>;
 
 export const reducers: TReducers = {
@@ -97,7 +95,6 @@ export const reducers: TReducers = {
 	promoStore,
 	cartStore: cartReducer,
 	breakupStore,
-	campaignStore,
 };
 
 const rootReducer = combineReducers(reducers);

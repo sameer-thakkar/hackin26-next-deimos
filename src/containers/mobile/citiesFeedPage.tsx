@@ -144,14 +144,6 @@ const SectionsTabCarousel = dynamic(
 		),
 );
 
-const CampaignBanner = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'CampaignBanner' */ 'Components/mobile/campaign'
-		).then(mod => mod.CampaignBanner),
-	{ ssr: false },
-);
-
 export const illustrationStyle = css({
 	position: 'absolute',
 	right: '10px',
@@ -510,9 +502,6 @@ const CitiesPageElements = ({
 						)}
 					/>
 				</Conditional>
-				<LazyComponent>
-					<CampaignBanner />
-				</LazyComponent>
 				<Conditional if={!shouldShowRevampedCityPage}>
 					<TopExperiencesSection
 						cityDisplayName={cityDisplayName}

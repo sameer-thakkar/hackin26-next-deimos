@@ -14,12 +14,10 @@ import { strings } from 'Constants/strings';
 
 type Props = {
 	openModal?: (...args: any[]) => any;
-	onClickCallback?: (...args: any[]) => any;
 };
 
-const EmailLoginButtonElements = ({ openModal, onClickCallback }: Props) => {
+const EmailLoginButtonElements = ({ openModal }: Props) => {
 	const onClick = () => {
-		onClickCallback?.();
 		openModal?.();
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.SIGN_IN_STEP_1,
