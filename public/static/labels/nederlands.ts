@@ -2232,6 +2232,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Dwaal door Marina Bay, geniet van streetfood in hawkercenters en bewonder futuristische tuinen.',
 		BARCELONA:
 			'Wandel langs Las Ramblas, bewonder de Sagrada Familia, eet tapas en geniet van de zon.',
+		LONDON: 'Steek de Theems over naar Big Ben, check de topmusea en geniet van fish and chips in oude pubs.',
+		FLORENCE:
+			'Bewonder meesterwerken uit de renaissance in het Uffizi, beklim de Duomo en proef Toscaanse wijn op gezellige pleinen.',
 	},
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
 

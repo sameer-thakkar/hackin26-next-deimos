@@ -2826,7 +2826,15 @@ export const TOFU_REVIEWS_SECTION_INDEX = 8;
 export const NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP: {
 	[key: string]: string[];
 } = {
-	en: ['DUBAI', 'SINGAPORE', 'PARIS', 'ROME'],
+	en: [
+		'DUBAI',
+		'SINGAPORE',
+		'PARIS',
+		'ROME',
+		'LONDON',
+		'FLORENCE',
+		'BARCELONA',
+	],
 	fr: ['PARIS'],
 	it: ['ROME'],
 };
@@ -3174,6 +3182,66 @@ export const TOFU_CITY_BOOKINGS_LAST_MONTH: Map<
 			{ collectionId: 2889, visibleBookingsCount: '1K' },
 			{ collectionId: 1537, visibleBookingsCount: '1K' },
 			{ collectionId: 524, visibleBookingsCount: '100' },
+		],
+	],
+	[
+		'FLORENCE',
+		[
+			{ collectionId: 1348, visibleBookingsCount: '50' },
+			{ collectionId: 2722, visibleBookingsCount: '50' },
+			{ collectionId: 1470, visibleBookingsCount: '50' },
+			{ collectionId: 1353, visibleBookingsCount: '50' },
+			{ collectionId: 1346, visibleBookingsCount: '50' },
+			{ collectionId: 1347, visibleBookingsCount: '50' },
+			{ collectionId: 2726, visibleBookingsCount: '100' },
+			{ collectionId: 2568, visibleBookingsCount: '200' },
+			{ collectionId: 5417, visibleBookingsCount: '200' },
+			{ collectionId: 2574, visibleBookingsCount: '300' },
+			{ collectionId: 1686, visibleBookingsCount: '400' },
+			{ collectionId: 1687, visibleBookingsCount: '400' },
+			{ collectionId: 535, visibleBookingsCount: '1.6K' },
+			{ collectionId: 534, visibleBookingsCount: '2.7K' },
+			{ collectionId: 553, visibleBookingsCount: '3K' },
+		],
+	],
+	[
+		'BARCELONA',
+		[
+			{ collectionId: 1366, visibleBookingsCount: '100' },
+			{ collectionId: 2998, visibleBookingsCount: '100' },
+			{ collectionId: 3508, visibleBookingsCount: '200' },
+			{ collectionId: 3681, visibleBookingsCount: '200' },
+			{ collectionId: 1748, visibleBookingsCount: '300' },
+			{ collectionId: 3176, visibleBookingsCount: '400' },
+			{ collectionId: 1954, visibleBookingsCount: '400' },
+			{ collectionId: 1955, visibleBookingsCount: '400' },
+			{ collectionId: 1376, visibleBookingsCount: '400' },
+			{ collectionId: 283, visibleBookingsCount: '500' },
+			{ collectionId: 1510, visibleBookingsCount: '600' },
+			{ collectionId: 1308, visibleBookingsCount: '800' },
+			{ collectionId: 327, visibleBookingsCount: '900' },
+			{ collectionId: 3510, visibleBookingsCount: '3K' },
+			{ collectionId: 325, visibleBookingsCount: '6.2K' },
+		],
+	],
+	[
+		'LONDON',
+		[
+			{ collectionId: 212, visibleBookingsCount: '100' },
+			{ collectionId: 5673, visibleBookingsCount: '100' },
+			{ collectionId: 3157, visibleBookingsCount: '200' },
+			{ collectionId: 1515, visibleBookingsCount: '400' },
+			{ collectionId: 229, visibleBookingsCount: '800' },
+			{ collectionId: 1601, visibleBookingsCount: '800' },
+			{ collectionId: 5152, visibleBookingsCount: '1.1K' },
+			{ collectionId: 1621, visibleBookingsCount: '1.2K' },
+			{ collectionId: 1493, visibleBookingsCount: '1.3K' },
+			{ collectionId: 1548, visibleBookingsCount: '1.4K' },
+			{ collectionId: 548, visibleBookingsCount: '1.6K' },
+			{ collectionId: 1528, visibleBookingsCount: '3.2K' },
+			{ collectionId: 1516, visibleBookingsCount: '3.8K' },
+			{ collectionId: 279, visibleBookingsCount: '6K' },
+			{ collectionId: 167, visibleBookingsCount: '14K' },
 		],
 	],
 ]);
@@ -3685,6 +3753,102 @@ export const CITY_BLOGS_DATA: {
 			url: 'https://www.headout.com/blog/rome-on-a-budget/',
 			subText:
 				'Rome is without doubt one of the most popular travel destinations in the world. Home to some of the globe’s most historic and emblematic monuments, it comes as no surprise that over 9 million people flock to the Italian capital, year after year, to get a taste of this age-old city steeped in culture and history.',
+		},
+	],
+	LONDON: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/db48a90d442343a3153acc31fa839a50-Best%20time%20to%20visit%20london%20-%20Tower%20Bridge.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/best-time-to-visit-london/',
+			title: 'Month on month guide',
+			subText:
+				'"Visit London in the summer," they said. "The weather will be perfect," they said. As any local will tell you, planning a London trip isn\'t that simple. The city\'s charm shifts dramatically with the seasons, and the "perfect" time to visit depends entirely on what you\'re hoping to experience—from spring\'s blooming gardens to winter\'s festive markets.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/b63ec754a647f2be16d35288686c7b75-arkadiusz-radek-bpR3LOdhMk0-unsplash.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/london-travel-guide/',
+			title: 'Travel guide',
+			subText:
+				'With its roots in the Roman times, London has been every traveler’s delight for ages. A beautiful blend of history and modernism, London has glass skyscrapers surrounded by old cathedrals and tiny Victorian houses.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/collection-hero-image/3729/image/071cd754641ee637765829c33e251694-3729_Romantic%20West%20End%20Shows_Hero%20image.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/west-end-shows/',
+			title: 'West end shows',
+			subText:
+				"From ballet to pantomimes, the West End is a creative powerhouse. When loaded with these choices, with limited time and tickets, you've got to pick the best genres that impresses you the most.",
+		},
+	],
+	FLORENCE: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/blog-banner/image/54b99e371a7c31a1be5efe829de97a66-Banner.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/trip-planner-florence-itineraries/',
+			title: 'Trip planner',
+			subText:
+				'The birthplace of Gelato, Florence is an Italian city that was one of the most important cultural centers in all of Europe during the Renaissance period. Naturally, it holds a wealth of art masterpieces and even has many places where you can simply stroll through history.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/3685bc9bc7816a6898c75579ce9d4621-florence%202.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/best-time-to-visit-florence/',
+			title: 'Best time to visit',
+			subText:
+				"Florence is a must-visit destination in Italy, and it rightly deserves to be and timing your visit can greatly affect your experience. While the city doesn't face extreme temperatures like some Northern European cities, it's still worth considering the weather and tourist crowds.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/53e82da3a8bfebb89eb4f83fe4186b23-30761-FromFlorence-PisaGuidedDayTourwithoptionalLeaningTowerTickets-013.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/florence-travel-guide/',
+			title: 'Travel guide',
+			subText:
+				'Attracting more than 10 million tourists every year from around the globe, the city of Florence is easily one of the most visited places in Italy owing to its abundant historic, artistic, social and economic past.',
+		},
+	],
+	BARCELONA: [
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/5ee9157fb13961c1c98d4576c861da0f-This%20is%20a%20Photograph%20of%20Ariel%20view%20of%20Sagrada%20Familia.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/barcelona-travel-guide/',
+			title: 'Travel guide',
+			subText:
+				'A jewel of a seaside town on the eastern coast of the Iberian Peninsula; Barcelona is a heady mix of dramatic architecture, a vibrant city life, glorious weather and delicious food.',
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/tour/13376/TOUR-IMAGE/88d5861a-41e9-4ef3-b3b4-0b695db74e50-11409-barcelona-Casa-Batllo--Fast-Track-Early-Bird-Entry-Ticket-13.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/gaudi-tour-barcelona/',
+			title: 'Self Guided Gaudi Tours',
+			subText:
+				"Sagrada Familia. Park Güell. Casa Milà. Palau Guell. Casa Batlló. Casa Vicens. Everywhere you go in Barcelona, you will find a dash of Antoni Gaudí's magic. His work will stop you in your tracks and leave you awestruck with its rarity and grandeur.",
+		},
+		{
+			image: {
+				url: 'https://cdn-imgix.headout.com/media/images/5ddc9c89f19d5d622d4d857517b85536-blog%20barcelons.jpg',
+				alt: 'blog',
+			},
+			url: 'https://www.headout.com/blog/best-time-to-visit-barcelona/',
+			title: 'Best time to visit',
+			subText:
+				'Barcelona, the vibrant capital of Catalonia in Spain, is celebrated for its art, architecture, and lively street culture. Its Mediterranean climate offers mild, humid winters and warm, dry summers, making it an ideal destination throughout the year.',
 		},
 	],
 };

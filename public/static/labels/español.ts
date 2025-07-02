@@ -2843,7 +2843,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		SINGAPORE:
 			'Visita Marina Bay, prueba comida en los hawker centers y pasea por los jardines futuristas.',
 		BARCELONA:
-			'Conoce Las Ramblas, la Sagrada Familia y las tapas; bajo el sol del mediterráneo.',
+			'Conoce Las Ramblas y la Sagrada Familia y prueba las tapas bajo el sol del mediterráneo.',
+		LONDON: 'Cruza el Támesis hasta el Big Ben, explora museos de talla mundial y disfruta de fish and chips en pubs históricos.',
+		FLORENCE:
+			'Admira las obras maestras del Renacimiento en la Galería Uffizi, sube al Duomo y saborea el vino toscano en encantadoras plazas.',
 	},
 	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
 

@@ -2705,6 +2705,9 @@ export const DE = {
 			'Von der Marina Bay spazieren Sie an futuristischen Gärten vorbei zu den Hawker Centern.',
 		BARCELONA:
 			'Von Las Ramblas bis zur Sagrada Familia – genießen Sie Kultur, Modernisme und leckere Tapas.',
+		LONDON: 'Nach einem Spaziergang an der Themse sehen Sie Big Ben und Weltklasse-Museen oder lassen sich Fish and Chips im urigen Pub schmecken.',
+		FLORENCE:
+			'Bewundern Sie Meisterwerke der Renaissance in den Uffizien, erklimmen Sie den Dom und genießen Sie toskanischen Wein.',
 	},
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
 

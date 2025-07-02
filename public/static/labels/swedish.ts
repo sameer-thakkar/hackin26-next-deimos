@@ -1927,7 +1927,10 @@ export const SV = {
 		SINGAPORE:
 			'Vandra genom Marina Bay, njut av gatumat i food-courts och förundras över futuristiska trädgårdar.',
 		BARCELONA:
-			'Promenera längs Las Ramblas, förundras över Sagrada Familia, ät tapas och njut av medelhavssolen.',
+			'Promenera längs med Las Ramblas, beundra Sagrada Familia, ät tapas och njut av medelhavssolen.',
+		LONDON: 'Korsa Themsen till Big Ben, utforska museer i världsklass och njut av fish and chips på historiska pubar.',
+		FLORENCE:
+			'Beundra renässansmästerverk på Uffizierna, ta trapporna upp i Duomo och njut av toskanskt vin på charmiga torg.',
 	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjäla rekommendationer från experter',
 	PLAN_YOUR_TRIP: 'Planera din resa',

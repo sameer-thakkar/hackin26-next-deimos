@@ -2832,6 +2832,9 @@ export const IT = {
 			'Passeggia per Marina Bay, fai un tour dello street food nei mercatini ed entra in giardini futuristici.',
 		BARCELONA:
 			'Passeggia sulla Rambla, lasciati incantare dalla Sagrada Familia e mangia tapas nel Barrio Gotico.',
+		LONDON: 'Attraversa il Tamigi e raggiungi il Big Ben, scopri musei di fama mondiale e prova il fish and chips nei pub tipici.',
+		FLORENCE:
+			'Ammira i capolavori rinascimentali agli Uffizi, sali sulla cupola del Duomo e prova le specialità toscane sullo sfondo di splendide piazze.',
 	},
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 

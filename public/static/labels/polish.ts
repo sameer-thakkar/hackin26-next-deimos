@@ -1941,7 +1941,10 @@ export const PL = {
 		SINGAPORE:
 			'Spaceruj przez Marina Bay, kosztuj ulicznego jedzenia i podziwiaj futurystyczne ogrody botaniczne.',
 		BARCELONA:
-			'Przechadzaj się Las Ramblas, podziwiaj Sagrada Familia i delektuj się tapas w śródziemnomorskim słońcu.',
+			'Spaceruj po Las Ramblas, podziwiaj Sagrada Familia i delektuj się tapas w śródziemnomorskim słońcu.',
+		LONDON: 'Zobacz Big Bena nad Tamizą, zwiedzaj światowej klasy muzea i spróbuj fish and chips w pubach o wielowiekowej historii.',
+		FLORENCE:
+			'Podziwiaj renesansowe dzieła w Uffizi, wespnij się na szczyt słynnej katedry i delektuj się toskańskim winem na uroczych placach.',
 	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Skorzystaj ze wskazówek ekspertów',
 	PLAN_YOUR_TRIP: 'Zaplanuj wycieczkę',

@@ -1933,7 +1933,10 @@ export const TR = {
 		SINGAPORE:
 			"Marina Körfezi'nde gezin, seyyar satıcı merkezlerinde sokak yemeklerinin tadına bakın ve fütüristik bahçelere hayran kalın.",
 		BARCELONA:
-			"Las Ramblas bölgesinde gezintiye çıkın, Sagrada Familia'ya hayran kalın, tapas yiyin ve Akdeniz güneşinin tadını çıkarın.",
+			'Las Ramblas’ta keyifli bir yürüyüş yapın, Sagrada Familia’nın eşsiz mimarisini görün, tapasların tadına bakın ve Akdeniz güneşinin tadını çıkarın.',
+		LONDON: 'Thames Nehri üzerinden Big Ben’e ulaşın, etkileyici müzeleri keşfedin ve tarihi publarda fish & chips molası verin.',
+		FLORENCE:
+			'Uffizi Galerisi’nde Rönesans’ın eşsiz eserlerini görün, Duomo’nun zirvesine çıkın ve etkileyici meydanlarda Toskana şarabı yudumlayın.',
 	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Uzmanlardan tavsiyeler alın',
 	PLAN_YOUR_TRIP: 'Seyahatinizi planlayın',

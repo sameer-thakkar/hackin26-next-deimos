@@ -2872,6 +2872,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Promenez-vous dans Marina Bay, savourez la cuisine de rue et admirez les jardins futuristes.',
 		BARCELONA:
 			'Flânez sur Las Ramblas, admirez la Sagrada Familia, mangez des tapas et profitez du soleil.',
+		LONDON: "Traversez la Tamise jusqu'à Big Ben, visitez des musées prestigieux et dégustez des fish and chips dans des pubs historiques.",
+		FLORENCE:
+			"Admirez les chefs-d'œuvre de la Renaissance au musée des Offices, montez au sommet du Duomo et savourez le vin toscan sur de charmantes piazzas.",
 	},
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
 

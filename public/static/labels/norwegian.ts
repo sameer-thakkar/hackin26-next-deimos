@@ -1921,7 +1921,10 @@ export const NO = {
 		SINGAPORE:
 			'Spaser gjennom Marina Bay, utforsk spennenede gatemat og beundre futuristiske hager.',
 		BARCELONA:
-			'Vandre langs Las Ramblas, besøk Sagrada Familia, spis tapas og bare nyt middelhavssolen.',
+			'Vandre langs Las Ramblas, utforsk Sagrada Familia, spis tapas og nyt middelhavssolen.',
+		LONDON: 'Kryss Themsen for å komme til Big Ben, utforsk museer i verdensklasse og spis fish and chips i historiske puber.',
+		FLORENCE:
+			'Beundre mesterverk fra renessansetiden på Uffiizi, bestig Duomo og nyt toskansk vin i sjarmerende piazzas.',
 	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjel anbefalinger fra eksperter',
 	PLAN_YOUR_TRIP: 'Planlegg reisen din',

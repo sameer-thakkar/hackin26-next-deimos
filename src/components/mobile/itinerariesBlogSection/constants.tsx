@@ -30,6 +30,20 @@ export const ITINERARY_BLOGS_DATA: { [k: string]: { [j: number]: string } } = {
 		3: 'https://www.headout.com/blog/3-day-singapore-itinerary/',
 		1: 'https://www.headout.com/blog/1-day-singapore-itinerary/',
 	},
+	LONDON: {
+		1: 'https://www.headout.com/blog/one-day-in-london/',
+		3: 'https://www.headout.com/blog/london-in-3-days/',
+		5: 'https://www.headout.com/blog/5-day-london-itinerary/',
+	},
+	FLORENCE: {
+		1: 'https://www.headout.com/blog/one-day-in-florence/',
+		3: 'https://www.headout.com/blog/3-days-in-florence-itinerary/',
+	},
+	BARCELONA: {
+		1: 'https://www.headout.com/blog/barcelona-1-day/',
+		3: 'https://www.headout.com/blog/barcelona-3-days/',
+		5: 'https://www.headout.com/blog/barcelona-5-days/',
+	},
 };
 export const ITINERARY_BLOGS_CARD_STYLES = [
 	{
@@ -493,6 +507,327 @@ export const CE_SUBTEXTS: {
 				it: 'Un coinvolgente zoo adatto alle famiglie nel cuore della splendida Villa Borghese.',
 			},
 			collectionId: 2704,
+		},
+	},
+	LONDON: {
+		167: {
+			collectionName: 'London Theatre Tickets',
+			subtexts: {
+				en: 'See West End come alive with world-class musicals and plays in London’s iconic theatre district.',
+			},
+			collectionId: 167,
+		},
+		279: {
+			collectionName: 'London Eye',
+			subtexts: {
+				en: 'Soar 135 meters above London and take in panoramic views of the city’s iconic landmarks from this towering observation wheel.',
+			},
+			collectionId: 279,
+		},
+		1516: {
+			collectionName: 'Tower of London',
+			subtexts: {
+				en: 'Explore 1,000 years of history at the Tower of London, home to the Crown Jewels, royal history, and legendary Beefeaters.',
+			},
+			collectionId: 1516,
+		},
+		212: {
+			collectionName: 'London to Stonehenge',
+			subtexts: {
+				en: 'Uncover the mystery of Stonehenge, the 5,000-year-old UNESCO site, on a guided day trip from London.',
+			},
+			collectionId: 212,
+		},
+		229: {
+			collectionName: 'Harry Potter Tours',
+			subtexts: {
+				en: 'Step behind the scenes at Warner Bros. Studio Tour to experience the magic of Harry Potter and iconic movie sets.',
+			},
+			collectionId: 229,
+		},
+		1528: {
+			collectionName: 'Madam Tussauds London',
+			subtexts: {
+				en: 'Meet lifelike wax figures of your favorite stars, world leaders, and superheroes at Madame Tussauds London.',
+			},
+			collectionId: 1528,
+		},
+		1493: {
+			collectionName: 'Westminster Abbey',
+			subtexts: {
+				en: 'Discover British history at Westminster Abbey, the site of royal weddings, coronations, and memorials to poets like Eliot and Tennyson.',
+			},
+			collectionId: 1493,
+		},
+		548: {
+			collectionName: 'The Shard',
+			subtexts: {
+				en: "Soak in 360-degree views from The Shard, Western Europe's tallest building, with world-class dining.",
+			},
+			collectionId: 548,
+		},
+		1621: {
+			collectionName: 'Sea Life London Aquarium',
+			subtexts: {
+				en: 'Dive into the depths of the ocean at Sea Life London, home to 500+ species and interactive underwater experiences.',
+			},
+			collectionId: 1621,
+		},
+		1515: {
+			collectionName: 'London to Windsor Castle',
+			subtexts: {
+				en: "Visit Windsor Castle, the world's oldest and largest royal home, with 1000 years of royal history.",
+			},
+			collectionId: 1515,
+		},
+		5673: {
+			collectionName: 'Moco Museum London',
+			subtexts: {
+				en: 'See bold modern art by Banksy, Warhol, and Kusama at Moco Museum, a hub of contemporary creativity.',
+			},
+			collectionId: 5673,
+		},
+		1601: {
+			collectionName: 'London Dungeon',
+			subtexts: {
+				en: 'Get spooked with London Dungeon, where spine-tingling historical events unfold in thrilling, immersive sets.',
+			},
+			collectionId: 1601,
+		},
+		5152: {
+			collectionName: 'Frameless London',
+			subtexts: {
+				en: 'Experience mind-bending digital art and immersive VR adventures at Frameless London, where reality is redefined.',
+			},
+			collectionId: 5152,
+		},
+		1548: {
+			collectionName: 'Tower Bridge',
+			subtexts: {
+				en: 'Walk across Tower Bridge and enjoy great views from its glass-floor walkways high above the Thames.',
+			},
+			collectionId: 1548,
+		},
+		3157: {
+			collectionName: 'Up At the O2 Climb',
+			subtexts: {
+				en: 'Climb the O2 for thrilling 360° views of London, including Olympic Park and Greenwich, in just 90 minutes.',
+			},
+			collectionId: 3157,
+		},
+	},
+	FLORENCE: {
+		533: {
+			collectionName: 'Uffiizi gallery',
+			subtexts: {
+				en: 'Step inside the Uffizi, Florence’s most famous art gallery, to see works by Botticelli, Michelangelo, and other Renaissance giants.',
+			},
+			collectionId: 533,
+		},
+		534: {
+			collectionName: 'Accademia Gallery Tickets',
+			subtexts: {
+				en: 'See Michelangelo’s iconic David up close at the Accademia Gallery; a must-see masterpiece in Florence.',
+			},
+			collectionId: 534,
+		},
+		5417: {
+			collectionName: 'Pitti Palace and Boboli Gardens',
+			subtexts: {
+				en: 'Walk through royal apartments at Pitti Palace, then explore Boboli Gardens, a sculpture-filled park overlooking Florence.',
+			},
+			collectionId: 5417,
+		},
+		1353: {
+			collectionName: 'Florence To Chianti Tours',
+			subtexts: {
+				en: 'Leave the city behind for rolling hills, vineyard visits, and olive oil tastings in Tuscany’s Chianti region.',
+			},
+			collectionId: 1353,
+		},
+		535: {
+			collectionName: 'Duomo Florence',
+			subtexts: {
+				en: 'Climb Florence’s cathedral to the top of Brunelleschi’s dome and take in views of the entire city skyline.',
+			},
+			collectionId: 535,
+		},
+		2574: {
+			collectionName: 'Palazzo Vecchio',
+			subtexts: {
+				en: 'Step inside Florence’s town hall and uncover political power, Medici history, and Renaissance art in one grand building.',
+			},
+			collectionId: 2574,
+		},
+		2726: {
+			collectionName: 'Medici Chapel',
+			subtexts: {
+				en: 'Visit the Medici Chapel to see exquisite sculptures and tombs of Florence’s powerful Medici family.',
+			},
+			collectionId: 2726,
+		},
+		2568: {
+			collectionName: 'Florence to Leaning Tower of Pisa Tours',
+			subtexts: {
+				en: 'Hop over from Florence to see the Leaning Tower of Pisa, famous for its iconic four-degree lean.',
+			},
+			collectionId: 2568,
+		},
+		1348: {
+			collectionName: 'Florence to Cinque Terre the Easy Way',
+			subtexts: {
+				en: 'From Florence, visit Cinque Terre, a UNESCO World Heritage site famed for scenic hillside villages.',
+			},
+			collectionId: 1348,
+		},
+		2722: {
+			collectionName: 'Bargello National Museum',
+			subtexts: {
+				en: 'Discover Renaissance masterworks by Donatello, Verrocchio, and more at Florence’s Bargello Museum.',
+			},
+			collectionId: 2722,
+		},
+		1346: {
+			collectionName: 'Florence To Pisa Tours',
+			subtexts: {
+				en: 'Explore the city of Pisa, home to the Leaning Tower, grand cathedrals, and historic squares.',
+			},
+			collectionId: 1346,
+		},
+		1347: {
+			collectionName: 'Florence To Siena Tours',
+			subtexts: {
+				en: 'Take a day trip from Florence to Siena, a UNESCO medieval gem and top destination in Tuscany.',
+			},
+			collectionId: 1347,
+		},
+		1470: {
+			collectionName: 'Florence To Tuscany Tours',
+			subtexts: {
+				en: 'Escape Florence to Tuscany, the birthplace of Italian Renaissance, and enjoy its famous wines.',
+			},
+			collectionId: 1470,
+		},
+		1686: {
+			collectionName: 'Boboli gardens',
+			subtexts: {
+				en: 'A Renaissance park behind the Pitti Palace, famous for sculptures, fountains, and beautiful views.',
+			},
+			collectionId: 1686,
+		},
+		1687: {
+			collectionName: 'Palazzo Pitti',
+			subtexts: {
+				en: 'A Florence Renaissance palace known for royal rooms and art galleries, including Palatine Gallery.',
+			},
+			collectionId: 1687,
+		},
+	},
+	BARCELONA: {
+		327: {
+			collectionName: 'Sagrada Familia',
+			subtexts: {
+				en: 'Tour Barcelona’s most iconic building, a still-unfinished cathedral designed by Gaudí with towering spires and intricate facades.',
+			},
+			collectionId: 327,
+		},
+		325: {
+			collectionName: 'Park Güell',
+			subtexts: {
+				en: 'Wander through mosaic benches, gingerbread-style houses, and sweeping city views at Gaudí’s Park Güell.',
+			},
+			collectionId: 325,
+		},
+		1376: {
+			collectionName: 'Barcelona Flamenco Show Tickets',
+			subtexts: {
+				en: 'Feel the rhythm, passion, and precision of live flamenco in one of Barcelona’s intimate tablaos.',
+			},
+			collectionId: 1376,
+		},
+		1955: {
+			collectionName: 'Palau de la Música Catalana Tickets',
+			subtexts: {
+				en: 'Tour this stunning modernist concert hall, known for its stained glass, mosaic pillars, and UNESCO-listed design.',
+			},
+			collectionId: 1955,
+		},
+		1748: {
+			collectionName: 'Casa Batllo',
+			subtexts: {
+				en: 'Step into Gaudí’s dreamlike Casa Batlló, where curved walls, colorful tiles, and a dragon-like roof steal the show.',
+			},
+			collectionId: 1748,
+		},
+		3176: {
+			collectionName: 'Montserrat Monastery',
+			subtexts: {
+				en: 'Ride up to a mountaintop abbey surrounded by jagged peaks and see the famous Black Madonna statue.',
+			},
+			collectionId: 3176,
+		},
+		283: {
+			collectionName: 'Camp Nou Tours',
+			subtexts: {
+				en: 'Visit Camp Nou, the legendary home stadium of FC Barcelona and a must-see for any football fan.',
+			},
+			collectionId: 283,
+		},
+		1308: {
+			collectionName: 'Casa Mila Tickets',
+			subtexts: {
+				en: 'Visit Casa Milà (La Pedrera), Gaudí’s sculptural stone residence with an iconic rooftop and artistic interiors.',
+			},
+			collectionId: 1308,
+		},
+		3681: {
+			collectionName: 'Moco Museum Barcelona',
+			subtexts: {
+				en: 'Explore thought-provoking contemporary art, from Banksy to Kusama, in Barcelona’s boldest modern art museum.',
+			},
+			collectionId: 3681,
+		},
+		1510: {
+			collectionName: 'Montjuic Cable Car',
+			subtexts: {
+				en: 'Glide above Barcelona on the Montjuïc Cable Car and enjoy sweeping views of the city and coastline.',
+			},
+			collectionId: 1510,
+		},
+		3510: {
+			collectionName: 'Hola Barcelona Travel Card',
+			subtexts: {
+				en: 'Unlimited access to Barcelona’s entire public transport network, including airport transfers.',
+			},
+			collectionId: 3510,
+		},
+		1366: {
+			collectionName: 'Portaventura World tickets',
+			subtexts: {
+				en: 'Thrilling rides, diverse themed areas, and unforgettable fun for the family, all in one epic park.',
+			},
+			collectionId: 1366,
+		},
+		3508: {
+			collectionName: 'Barcelona Cathedral',
+			subtexts: {
+				en: 'Marvel at the Gothic architecture and serene courtyards of Barcelona Cathedral, nestled in the heart of the Gothic Quarter.',
+			},
+			collectionId: 3508,
+		},
+		2998: {
+			collectionName: 'The World of Banksy Barcelona',
+			subtexts: {
+				en: 'See Banksy’s iconic works like Laugh Now, Flower Thrower, and more at Barcelona’s Banksy Museum.',
+			},
+			collectionId: 2998,
+		},
+		1954: {
+			collectionName: 'Barcelona Zoo',
+			subtexts: {
+				en: 'Enjoy a day out at Barcelona Zoo, where you’ll find 400+ species of mammals, reptiles, and birds.',
+			},
+			collectionId: 1954,
 		},
 	},
 };

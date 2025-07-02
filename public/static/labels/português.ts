@@ -2820,6 +2820,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Passeie pela Marina Bay, saboreie a comida dos hawker centers e visite os jardins futuristas.',
 		BARCELONA:
 			'Passeie pelas Ramblas, maravilhe-se com a Sagrada Família e experimente deliciosas tapas.',
+		LONDON: 'Atravesse o rio Tâmisa até o Big Ben, explore museus mundialmente famosos e experimente fish and chips em pubs históricos.',
+		FLORENCE:
+			'Admire as obras-primas da Renascença na Galeria Uffizi, suba ao Duomo e saboreie o vinho toscano em praças encantadoras.',
 	},
 	BEST_SEATS: 'Os melhores assentos vizinhos neste setor',
 

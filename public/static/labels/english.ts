@@ -2340,6 +2340,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'Wander through Marina Bay, savor street food at hawker centers and marvel at futuristic gardens.',
 		BARCELONA:
 			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
+		LONDON: 'Cross the Thames to Big Ben, explore world-class museums and enjoy fish and chips in historic pubs.',
+		FLORENCE:
+			'Admire Renaissance masterpieces at the Uffizi, climb the Duomo and savor Tuscan wine in charming piazzas.',
 	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Steal recommendations from experts',
 	PLAN_YOUR_TRIP: 'Plan your trip',
