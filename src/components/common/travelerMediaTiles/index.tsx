@@ -1,4 +1,10 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useLayoutEffect,
+	useRef,
+	useState,
+} from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 
@@ -123,6 +129,7 @@ const TravelerMedia = ({
 	const [currentLanguage, changeCurrentLanguageTo] = useState(lang);
 	const [isLoaded, setIsLoaded] = useState<boolean[]>([]);
 
+	const savedScrollPosition = useRef<number>(0);
 	const observer = useRef<IntersectionObserver | null>(null);
 	const mediaCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -244,11 +251,19 @@ const TravelerMedia = ({
 		}
 	}, [lang, currentLanguage]);
 
+	useLayoutEffect(() => {
+		if (!showStoryCarousel && savedScrollPosition.current) {
+			window.scrollTo(0, savedScrollPosition.current);
+			savedScrollPosition.current = 0;
+		}
+	}, [showStoryCarousel]);
+
 	const selectMedia = (
 		reviewIndex: number,
 		mediaIndex: number,
 		netIndex: number,
 	) => {
+		savedScrollPosition.current = window.scrollY;
 		setMediaIndex(mediaIndex);
 		setReviewIndex(reviewIndex);
 		setShowStoryCarousel(true);
@@ -369,7 +384,9 @@ const TravelerMedia = ({
 				</MobileCarousel>
 			</RenderOneOf>
 
-			<Conditional if={reviewIndex !== -1}>
+			<Conditional
+				if={reviewIndex !== -1 && (isDesktop || showStoryCarousel)}
+			>
 				{createPortal(
 					<ModalContainer>
 						<Modal

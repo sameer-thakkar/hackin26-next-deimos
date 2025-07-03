@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import dynamic from 'next/dynamic';
 
@@ -41,7 +41,17 @@ export default function ReviewStoryWrapper({
 	const [storyIndex, setStoryIndex] = useState(0);
 	const isDesktop = PlatformUtils.isDesktop();
 
+	const savedScrollPosition = useRef<number>(0);
+
+	useLayoutEffect(() => {
+		if (!showStoryCarousel && savedScrollPosition.current) {
+			window.scrollTo(0, savedScrollPosition.current);
+			savedScrollPosition.current = 0;
+		}
+	}, [showStoryCarousel]);
+
 	const storyPreviewed = (index: number, rating?: number) => {
+		savedScrollPosition.current = window.scrollY;
 		setShowStoryCarousel(true);
 		setStoryIndex(index);
 		if (rating) {
