@@ -541,7 +541,8 @@ export const Selection = ({
 					if={
 						Array.isArray(ticketDescription)
 							? ticketDescription.length > 0
-							: !!ticketDescriptionWithDefault
+							: !!ticketDescriptionWithDefault &&
+							  ticketDescriptionWithDefault !== '-'
 					}
 				>
 					<SelectionLayout

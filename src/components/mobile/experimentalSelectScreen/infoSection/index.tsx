@@ -3,12 +3,9 @@ import ReactMarkdown from 'react-markdown';
 
 import Conditional from 'Components/common/conditional';
 
-import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { autoScrollToView } from 'Utils/scrollUtils';
-
-import { strings } from 'Constants/strings';
 
 import { AnimatedCard } from '../variants/variantCard/components/animatedCard';
 
@@ -19,7 +16,6 @@ export const InfoSection = ({
 }: {
 	bookPageInstructions?: string;
 }) => {
-	const { tgid } = useVariantCard();
 	const [isOpen, setIsOpen] = useState(false);
 	const [clampText, setClampText] = useState(false);
 
@@ -66,9 +62,6 @@ export const InfoSection = ({
 						ref={cardRef}
 						updateParentState={setIsOpen}
 						minHeightOverride={isSingleItem ? 100 : 24}
-						primaryContent={
-							<h6>{strings.IMPORTANT_INFORMATION}</h6>
-						}
 						secondaryContent={
 							<div className='openList'>
 								<ReactMarkdown>

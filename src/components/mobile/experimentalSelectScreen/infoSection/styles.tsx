@@ -13,24 +13,31 @@ export const InfoBox = styled.div<{
 	$isDesktop?: boolean;
 	$isSingleItem?: boolean;
 }>`
-	padding: 0.75rem 0.75rem 0.75rem 1.125rem;
-
-	${({ $isDesktop }) =>
+	padding: ${({ $isDesktop }) =>
 		$isDesktop
-			? `
-		margin: 7px 16px 7px 16px
-	`
-			: 'margin: 1rem 1rem 2rem 1rem'};
-	background: #f8f8f8;
-	border-radius: 0.25rem;
+			? `0.75rem 0.75rem 0.875rem 1.125rem`
+			: '0.75rem 0.75rem 0.875rem 1.2rem'};
+
+	margin: ${({ $isDesktop }) =>
+		$isDesktop ? `7px 16px 7px 16px` : '2rem 1rem 2rem 1rem'};
+	border-radius: 0.375rem;
 	overflow: hidden;
 	position: relative;
+
+	border: 1px solid ${colors.GREY.E2};
+	border-left: 0;
 
 	&::after {
 		content: '';
 		height: 100%;
 		width: 0.375rem;
-		background: ${colors.GREY['66']};
+		background-image: radial-gradient(
+				at 1.954732510288066% 100%,
+				#0b4744 0px,
+				transparent 50%
+			),
+			radial-gradient(at 100% 0%, #0f5753 0px, transparent 50%);
+		background-color: #001d1c;
 		position: absolute;
 		left: 0;
 		top: 0;
@@ -55,16 +62,16 @@ export const InfoBox = styled.div<{
 			li {
 				${({ $isDesktop }) =>
 					$isDesktop
-						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
-						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)
+						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 			}
 		}
 
 		p {
 			${({ $isDesktop }) =>
 				$isDesktop
-					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
-					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)
+					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		}
 
 		margin-top: 0.25rem;
@@ -90,8 +97,8 @@ export const InfoBox = styled.div<{
 		p {
 			${({ $isDesktop }) =>
 				$isDesktop
-					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
-					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+					? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)
+					: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 		}
 		ul {
 			li {
@@ -101,8 +108,8 @@ export const InfoBox = styled.div<{
 				margin-bottom: 0.25rem;
 				${({ $isDesktop }) =>
 					$isDesktop
-						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)
-						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_SMALL)};
+						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)
+						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 				position: relative;
 				padding-left: ${({ $isSingleItem }) =>
 					$isSingleItem ? '0' : '0.625rem'};

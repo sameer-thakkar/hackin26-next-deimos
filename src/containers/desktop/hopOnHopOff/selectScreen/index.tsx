@@ -51,8 +51,9 @@ const DvtPickerContainer = styled.div<{
 	isSelectPageExperimentalFlow?: boolean;
 }>`
 	position: sticky;
-	top: ${props => (props.isSelectPageExperimentalFlow ? '68px' : '6.25rem')};
-	margin-top: -4rem;
+	top: ${props => (props.isSelectPageExperimentalFlow ? '68px' : '4.25rem')};
+	margin-top: ${props =>
+		props.isSelectPageExperimentalFlow ? '1.5rem' : '-4rem'};
 	left: 100%;
 	min-width: 25rem;
 	max-width: 25rem;
@@ -292,6 +293,7 @@ const HopOnHopOffSelectScreen = ({
 			})}
 		>
 			<BookingFlowHeader isStickyHeader={false} />
+
 			<HopOnHopOffBanner
 				showHoHoExperimentV2={false}
 				showHopOnHopOffRevampExperiment

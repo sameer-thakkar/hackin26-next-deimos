@@ -2,7 +2,7 @@ import React from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { css, cx } from '@headout/pixie/css';
+import { css } from '@headout/pixie/css';
 
 import VariantCardList from 'Containers/common/variantCardList';
 import TimeList from 'Containers/mobile/timeList';
@@ -160,6 +160,7 @@ export const HorizontalVariantListMobile = ({
 				routeToNextStepOnVariantClick={false}
 				showVariantCardForSingleVariant={false}
 				shallowRouteToNextStepOnVariantClick
+				isNewSelectPage
 			/>
 			<Conditional if={!!selectedTourId && isSingleTime}>
 				<div className={timeListContainerStyles}>
@@ -174,7 +175,6 @@ export const HorizontalVariantListMobile = ({
 					</div>
 				</div>
 			</Conditional>
-			<div className={cx(variantListDividerStyles)} />
 		</div>
 	);
 };
@@ -201,14 +201,4 @@ const singleTourTimeListStyles = css({
 	'& > div:first-child': {
 		paddingBottom: 0,
 	},
-});
-
-const variantListDividerStyles = css({
-	height: '1px',
-	backgroundColor: 'transparent',
-	marginLeft: '1rem',
-	marginRight: '1rem',
-	width: 'calc(100% - 2rem)',
-	marginTop: '2rem',
-	marginBottom: '1rem',
 });

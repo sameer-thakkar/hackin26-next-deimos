@@ -57,10 +57,16 @@ import { getTicketLabel } from './airportTransfers/sharedTransfersSelectPage/cla
 import { VariantLevelBooster } from './scarcityBoosters/VariantLevelBooster';
 import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
 
-export const StyledVariantCardWrapper = styled.div<{ hideBody: boolean }>`
+export const StyledVariantCardWrapper = styled.div<{
+	hideBody: boolean;
+	$isNewSelectPage: boolean;
+}>`
 	padding: 1rem;
 	position: relative;
-	box-shadow: 0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1);
+	box-shadow: ${({ $isNewSelectPage }) =>
+		$isNewSelectPage
+			? `0px 2px 6px -2px ${colors.GREY_DS.G6}, 0px 0px 0px 1px ${colors.GREY_DS.G6}`
+			: '0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1)'};
 	border-radius: 0.5rem;
 	${({ hideBody }) =>
 		hideBody
@@ -235,6 +241,7 @@ const VariantCard = ({
 	isDesktop,
 	toggleLoading,
 	openRnplKnowMoreModal,
+	isNewSelectPage,
 }: any) => {
 	const { variantInfo, variantName: name } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
@@ -548,6 +555,7 @@ const VariantCard = ({
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
 			ref={tourItemRef}
+			$isNewSelectPage={isNewSelectPage}
 			data-variant-selected={isSelected}
 			data-qa-marker={`variant-card-${
 				isAvailable ? 'available' : 'soldout'
@@ -700,10 +708,19 @@ const VariantCard = ({
 							closestAvailable={closestAvailable}
 						/>
 					</Conditional>
+					<Conditional if={isNewSelectPage}>
+						<div
+							className={css({
+								borderTop: `1px solid`,
+								borderColor: 'semantic.dividers.dark',
+								margin: '0 -1rem',
+							})}
+						/>
+					</Conditional>
 					<Conditional if={finalVariantInfo}>
 						<ReactMarkdownRenderer
 							markdown={finalVariantInfo}
-							hasTopBorder
+							hasTopBorder={!isNewSelectPage}
 							externalLinkPopupHeader={
 								variantName ? variantName : name
 							}

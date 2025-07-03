@@ -313,9 +313,10 @@ const HopOnHopOffContentSection = ({
 					}
 				}
 			},
-			{ threshold: threshold },
+			{ threshold },
 		);
-		observer.observe(document.getElementById('hoho-banner') as Element);
+		if (document.getElementById('hoho-banner'))
+			observer.observe(document.getElementById('hoho-banner') as Element);
 		return () => {
 			observer.disconnect();
 		};

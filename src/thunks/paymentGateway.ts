@@ -80,7 +80,9 @@ export const fetchPaymentGateway =
 		})}${langParam}`;
 
 		const customHeaders = new Headers();
-		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+		if (typeof window !== 'undefined') {
+			customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+		}
 
 		if (normalizedIds.length === 0) {
 			sendException({
@@ -163,7 +165,9 @@ export const fetchSavedCards =
 		const langParam = getApiLanguageParameter(lang);
 
 		const customHeaders = new Headers();
-		customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+		if (typeof window !== 'undefined') {
+			customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+		}
 
 		const url = `${baseUrl}?${langParam}`;
 

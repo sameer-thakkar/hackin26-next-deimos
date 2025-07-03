@@ -90,6 +90,7 @@ const VariantCardList = ({
 	openRnplKnowMoreModal,
 	shallowRouteToNextStepOnVariantClick = false,
 	pointToPointTransferState,
+	isNewSelectPage = false,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
@@ -336,6 +337,7 @@ const VariantCardList = ({
 						tourId,
 					)}
 					openRnplKnowMoreModal={openRnplKnowMoreModal}
+					isNewSelectPage={isNewSelectPage}
 				/>
 			),
 		);

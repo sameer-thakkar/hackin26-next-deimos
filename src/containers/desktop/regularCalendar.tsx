@@ -538,24 +538,13 @@ const RegularCalendar = ({
 							<PromoIcon />
 							<Text
 								textStyle='subheading.small'
-								color='transparent'
-								className={css({
-									background:
-										'radial-gradient(50% 50% at 50% 50%, #C15CF8 0%, #7F33A8 100%)',
-									backgroundClip: 'text' as any,
-								})}
-							>
-								london calling
-							</Text>
-							<Text
-								textStyle='subheading.small'
 								color='semantic.text.grey.3'
 								className={css({
 									marginLeft: '3px',
 									fontWeight: '400',
 								})}
 							>
-								&#124; {strings.SPECIAL_OFFER}
+								{strings.DISCOUNTED_SEATS_AVAILABLE}
 							</Text>
 						</span>
 					)}

@@ -72,6 +72,8 @@ const HopOnHopOffBanner = ({
 
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 
+	if (isNewDwebSelectPage) return null;
+
 	return (
 		<Banner $showHoHoExperimentV2={showHoHoExperimentV2} id='hoho-banner'>
 			<BannerContentWrapper>

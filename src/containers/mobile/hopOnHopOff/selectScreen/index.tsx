@@ -324,12 +324,20 @@ const HopOnHopOffSelectScreenMobile = ({
 	};
 
 	return (
-		<>
+		<div
+			className={css({
+				paddingTop: isNewSelectPage ? '57px' : 0,
+			})}
+		>
 			<HopOnHopOffHeader
 				disableStickyHeader={isNewSelectPage}
 				showHoHoExperimentV2={showHoHoExperimentV2}
 			/>
-			<HopOnHopOffBanner showHoHoExperimentV2={showHoHoExperimentV2} />
+			<Conditional if={!isNewSelectPage}>
+				<HopOnHopOffBanner
+					showHoHoExperimentV2={showHoHoExperimentV2}
+				/>
+			</Conditional>
 
 			<Conditional if={isNewSelectPage}>
 				<ScrollButton
@@ -536,7 +544,7 @@ const HopOnHopOffSelectScreenMobile = ({
 			</SlideInAnimate>
 
 			{children}
-		</>
+		</div>
 	);
 };
 

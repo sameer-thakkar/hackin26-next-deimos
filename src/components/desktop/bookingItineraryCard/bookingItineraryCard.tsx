@@ -90,7 +90,7 @@ export const BookingItineraryCardContainer = styled.div`
 	z-index: 1;
 `;
 
-const StickyContainer = styled.div`
+export const StickyContainer = styled.div`
 	position: sticky;
 	top: 6.125rem;
 	width: 100%;

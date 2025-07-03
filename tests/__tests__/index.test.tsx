@@ -235,7 +235,7 @@ describe('booking page getInitialProps', () => {
 		});
 		mockAPICall({
 			method: 'get',
-			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v7/tour-groups/3023/calendar/?`,
+			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v7/tour-groups/3023/calendar`,
 			status: 200,
 			response: hiFiCalendarApiMock,
 		});

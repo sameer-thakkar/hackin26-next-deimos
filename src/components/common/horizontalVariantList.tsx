@@ -151,6 +151,7 @@ export const HorizontalVariantList = () => {
 				isPriceFetchInProgress={isPriceFetchInProgress}
 				routeToNextStepOnVariantClick={false}
 				showVariantCardForSingleVariant={false}
+				isNewSelectPage
 			/>
 		</div>
 	);

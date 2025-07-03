@@ -34,7 +34,7 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	const [highlightWidth, setHighlightWidth] = useState(0);
 	const [shouldTranslate, setShouldTranslate] = useState(true);
 
-	const SCROLL_OFFSET = PlatformUtils.isDesktop() ? 60 : 116;
+	const SCROLL_OFFSET = PlatformUtils.isDesktop() ? 140 : 50;
 
 	const visitedTabsRef = useRef<Set<string>>(new Set());
 
@@ -54,7 +54,7 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 		if (datePickerHeader) {
 			setHasScrolled(
 				datePickerHeader.getBoundingClientRect().bottom <=
-					SCROLL_OFFSET + (PlatformUtils.isDesktop() ? 100 : 0),
+					SCROLL_OFFSET,
 			);
 		}
 
@@ -182,7 +182,7 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	}, []);
 
 	return (
-		<div className={cx(tabContainer, hasScrolled && 'scrolled')}>
+		<>
 			<Conditional if={!PlatformUtils.isDesktop()}>
 				<div className={headingWrapper}>
 					<div
@@ -201,32 +201,33 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 					</div>
 				</div>
 			</Conditional>
-
-			<div className={tabListWrapper}>
-				{tabList.map((tab, index) => (
+			<div className={cx(tabContainer, hasScrolled && 'scrolled')}>
+				<div className={tabListWrapper}>
+					{tabList.map((tab, index) => (
+						<div
+							className={cx(
+								tabItem,
+								activeTab === tab && activeTabItem,
+							)}
+							key={tab}
+							data-tab-element={
+								activeTab === tab ? 'active' : 'inactive'
+							}
+							onClick={() => handleTabClick(tab, index)}
+						>
+							{tab}
+						</div>
+					))}
 					<div
-						className={cx(
-							tabItem,
-							activeTab === tab && activeTabItem,
-						)}
-						key={tab}
-						data-tab-element={
-							activeTab === tab ? 'active' : 'inactive'
-						}
-						onClick={() => handleTabClick(tab, index)}
-					>
-						{tab}
-					</div>
-				))}
-				<div
-					style={{
-						marginLeft: `${highlightPosition}px`,
-						width: `${highlightWidth}px`,
-					}}
-					className={activeHighlight}
-				/>
+						style={{
+							marginLeft: `${highlightPosition}px`,
+							width: `${highlightWidth}px`,
+						}}
+						className={activeHighlight}
+					/>
+				</div>
 			</div>
-		</div>
+		</>
 	);
 };
 
@@ -249,6 +250,11 @@ const headingWrapper = css({
 	paddingRight: 'space.24',
 	borderBottom: '1px solid #e2e2e2',
 	gap: 'space.4',
+	position: 'fixed',
+	top: '0',
+	zIndex: '101',
+	height: '57px',
+	width: '100%',
 
 	'& .heading': {
 		textStyle: 'heading.small',
@@ -284,6 +290,11 @@ const tabContainer = css({
 
 	'&.scrolled': {
 		transform: 'translateY(0)',
+	},
+	'@media (max-width: 768px)': {
+		'&.scrolled': {
+			transform: 'translateY(57px)',
+		},
 	},
 });
 
