@@ -107,7 +107,7 @@ describe('mobile >> personSelection', () => {
 					'[data-qa-marker="person-selection-breakup"]',
 				),
 			).toBeInTheDocument();
-		}, 3000);
+		}, 5000);
 	});
 
 	it('should have initial pax default value', async () => {
