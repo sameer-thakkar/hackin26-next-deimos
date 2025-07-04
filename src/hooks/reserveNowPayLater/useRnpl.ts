@@ -1,6 +1,6 @@
-import { useCallback, useMemo } from 'react';
+import { useCallback, useEffect } from 'react';
 import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { useQuery } from '@tanstack/react-query';
 
@@ -11,29 +11,54 @@ import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
 } from 'Utils/checkoutMetadata';
-import { countNoOfDaysFromToday, getDurationInHours } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
+import {
+	countNoOfDaysFromToday,
+	formatTimeSuffix,
+	getDurationInHours,
+	getHumanReadableDate,
+	getHumanReadableTime,
+} from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCancellationPolicyString } from 'Utils/productUtils';
+import {
+	getCancellationPolicyString,
+	hasMultipleAvailableVariants,
+} from 'Utils/productUtils';
 import { QUERY_KEYS } from 'Utils/queryClient';
-import { getSandboxID } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import type { TTourIdRequestTypes } from 'Thunks/checkoutMetadata';
 import { triggerFetchCancellationPolicy } from 'Thunks/checkoutMetadata';
+import { setReserveNowPayLater } from 'Actions/booking';
 
-import { RESERVE_NOW_PAY_LATER_ALLOWED_TGIDS } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { FLEXIBLE_START_TIME } from 'Constants/constants';
 
 type TCancellationPolicy = {
-	cancellable: boolean;
-	cancellableUpTo: number;
+	cancellationPolicy: {
+		cancellable: boolean;
+		cancellableUpTo: number;
+	};
+	bnpl: {
+		scheduledCharge: {
+			timestampUTC: string;
+			timestampLocal: {
+				timestamp: string;
+				timezone: string;
+			};
+		};
+	};
 };
+
+type TGetChargedOnDate<T extends boolean> = T extends true
+	? { chargeDate: string; chargeTime: string }
+	: string;
 
 export const useRnpl = () => {
 	const isDesktop = PlatformUtils.isDesktop();
+	const dispatch = useDispatch();
 	const {
 		selectedDate,
+		selectedTime,
 		product,
 		selectedTourId,
 		booking,
@@ -41,37 +66,46 @@ export const useRnpl = () => {
 		id,
 		pricing,
 	} = useBookingState();
+	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 	const { asPath } = useRouter();
 	const isCheckoutPage = asPath?.includes('checkout');
+	const isSelectPage = asPath?.includes('select');
 	const isPaxSelectionMwebPage =
 		!isDesktop && asPath?.includes('/select/pax/');
 	const tourIds = pricing?.tourIds ?? [];
-	const { hsid, state } = useSelector((state: RootStateOrAny) => ({
-		hsid: getSandboxID(state),
+
+	const { state, lang } = useSelector((state: RootStateOrAny) => ({
+		lang: getCurrentLanguageCode(state),
 		state,
 	}));
 	const differenceBetweenSelectedAndCurrentDate =
 		countNoOfDaysFromToday(selectedDate);
 
-	const isExperiencePartOfTheExperiment = useMemo(
-		() => RESERVE_NOW_PAY_LATER_ALLOWED_TGIDS.includes(Number(id)),
-		[id],
-	);
+	const leadTime = Number(product?.bnpl?.minLeadTimeHours ?? 0) / 24;
+	const isExperienceEligibleForPayLater = product?.bnpl?.eligible && leadTime;
 
 	const shouldFetchCancellationPolicy =
-		isExperiencePartOfTheExperiment &&
-		differenceBetweenSelectedAndCurrentDate >= 4;
+		isExperienceEligibleForPayLater &&
+		differenceBetweenSelectedAndCurrentDate >= leadTime;
 
 	const fetchCancellationPolicy = async () => {
 		try {
 			const requestObject: TTourIdRequestTypes[] = tourIds.reduce(
 				(acc: TTourIdRequestTypes[], tourId: string | number) => {
 					const date = selectedDate;
-					const time = getFirstTourTimeFromInventory({
+					const timeFromInventory = getFirstTourTimeFromInventory({
 						pricing,
 						tourId,
 						selectedDate,
 					});
+
+					const time =
+						isCheckoutPage &&
+						Number(tourId) === Number(selectedTourId) &&
+						selectedTime &&
+						selectedTime !== FLEXIBLE_START_TIME
+							? selectedTime
+							: timeFromInventory;
 
 					if (date && time) {
 						acc.push({
@@ -93,6 +127,9 @@ export const useRnpl = () => {
 			const response = await triggerFetchCancellationPolicy({
 				requestArray: requestObject,
 				state,
+				additionalParams: {
+					tourGroupId: product?.id,
+				},
 			});
 
 			const responseJson = await response.json();
@@ -103,11 +140,18 @@ export const useRnpl = () => {
 		}
 	};
 
-	const { data: cancellationPolicyInfoBasedOnTourId = {} } = useQuery({
+	const { data: cancellationPolicyInfo = {} } = useQuery({
 		enabled: shouldFetchCancellationPolicy,
-		queryKey: [QUERY_KEYS.CANCELLATION_POLICY, tourIds, selectedDate],
+		queryKey: [
+			QUERY_KEYS.CANCELLATION_POLICY,
+			tourIds,
+			selectedDate,
+			selectedTime,
+			isCheckoutPage,
+			isSelectPage,
+			pricing, // this is mandatory to re-fetch if inventory api is triggered for far future dates
+		],
 		refetchOnWindowFocus: false,
-		staleTime: 1000 * 60 * 60 * 2,
 		keepPreviousData: true,
 		retry: 1,
 		queryFn: fetchCancellationPolicy,
@@ -120,74 +164,76 @@ export const useRnpl = () => {
 					},
 				) => ({
 					...acc,
-					[item.tourId]: item.cancellationPolicy,
+					[item.tourId]: {
+						cancellationPolicy: item.cancellationPolicy,
+						bnpl: item.bnpl,
+					},
 				}),
 				{},
 			),
 	});
 
-	const { maxCancellableUpto, minCancellableUpto } = useMemo(() => {
-		let minCancellableUpto: number | null = null;
-		let maxCancellableUpto: number | null = null;
+	// reset booking state on select page
+	useEffect(() => {
+		if (isSelectPage) {
+			dispatch(
+				setReserveNowPayLater({
+					id,
+					isReserveNowPayLaterSelected: false,
+				}),
+			);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [isSelectPage]);
 
-		Object.keys(cancellationPolicyInfoBasedOnTourId).forEach(tourId => {
-			const { cancellableUpTo, cancellable } =
-				cancellationPolicyInfoBasedOnTourId[Number(tourId)];
-
-			if (cancellable) {
-				if (
-					!minCancellableUpto ||
-					cancellableUpTo < minCancellableUpto
-				) {
-					minCancellableUpto = cancellableUpTo;
-				}
-
-				if (
-					!maxCancellableUpto ||
-					cancellableUpTo > maxCancellableUpto
-				) {
-					maxCancellableUpto = cancellableUpTo;
-				}
-			}
-		});
-
-		return {
-			minCancellableUpto,
-			maxCancellableUpto,
-		};
-	}, [cancellationPolicyInfoBasedOnTourId]);
-
-	const hasCancellationInfo =
-		typeof minCancellableUpto === 'number' ||
-		typeof maxCancellableUpto === 'number';
-
-	const shouldTrackReserveNowPayLater = !!(
-		shouldFetchCancellationPolicy && hasCancellationInfo
+	const getTourIdToCheck = useCallback(
+		(tourId?: string | number) =>
+			isCheckoutPage || isPaxSelectionMwebPage || hasSingleVariant
+				? selectedTourId
+				: tourId,
+		[
+			hasSingleVariant,
+			isCheckoutPage,
+			isPaxSelectionMwebPage,
+			selectedTourId,
+		],
 	);
 
-	const experimentVariant = isDesktop
-		? getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_DWEB,
-				hsid,
-				true,
-		  )
-		: getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_MWEB,
-				hsid,
-				true,
-		  );
+	const isReserveNowPayLaterFlowEnabled = useCallback(
+		(tourId?: string | number) => {
+			const tourIdToCheck = getTourIdToCheck(tourId);
 
-	const isReserveNowPayLaterFlowEnabled =
-		shouldTrackReserveNowPayLater &&
-		experimentVariant === VARIANTS.TREATMENT &&
-		!!(isCheckoutPage || isPaxSelectionMwebPage
-			? cancellationPolicyInfoBasedOnTourId?.[selectedTourId]?.cancellable
-			: true);
+			const selectedTourCancellationPolicy =
+				cancellationPolicyInfo?.[tourIdToCheck];
+
+			return !!(
+				shouldFetchCancellationPolicy &&
+				selectedTourCancellationPolicy?.cancellationPolicy
+					?.cancellable &&
+				selectedTourCancellationPolicy?.bnpl
+			);
+		},
+		[
+			cancellationPolicyInfo,
+			getTourIdToCheck,
+			shouldFetchCancellationPolicy,
+		],
+	);
 
 	const getCanellationText = useCallback(
-		() => `${getDurationInHours(minCancellableUpto as unknown as number)}`,
+		(tourId?: string | number) => {
+			const tourIdToCheck = getTourIdToCheck(tourId);
 
-		[minCancellableUpto],
+			const selectedTourCancellationPolicy =
+				cancellationPolicyInfo?.[tourIdToCheck];
+
+			const cancellableUpto =
+				selectedTourCancellationPolicy?.cancellationPolicy
+					?.cancellableUpTo;
+
+			return `${getDurationInHours(cancellableUpto)}`;
+		},
+		[cancellationPolicyInfo, getTourIdToCheck],
 	);
 
 	const getAmendableDateAndTime = () => {
@@ -200,25 +246,61 @@ export const useRnpl = () => {
 			tourId: selectedTourId,
 		});
 
-		return getCancellationPolicyString({
+		const { amendableDate, amendableTime } = getCancellationPolicyString({
 			cancellationPolicy,
 			ticketValidity,
 			booking,
 			isBookingFlow: true,
 			returnValuesInsteadOfString: true,
 		} as any);
+
+		return {
+			amendableDate: amendableDate ?? 0,
+			amendableTime: formatTimeSuffix(amendableTime ?? '0'),
+		};
 	};
+
+	const getChargedOnDate = useCallback(
+		<T extends boolean>(
+			tourId?: string | number,
+			valuesInsteadOfString: T = false as T,
+		): TGetChargedOnDate<T> => {
+			const dateFormat = lang === 'de' ? 'DD. MMM YYYY' : 'MMM DD, YYYY';
+			const tourIdToCheck = getTourIdToCheck(tourId);
+
+			const chargeOnUnFormatted =
+				cancellationPolicyInfo?.[tourIdToCheck]?.bnpl?.scheduledCharge
+					?.timestampLocal?.timestamp;
+
+			const [date, time] = chargeOnUnFormatted?.split('T') ?? [];
+			const humanReadableDate = getHumanReadableDate(
+				date,
+				lang,
+				dateFormat,
+			);
+			const humanReadableTime = getHumanReadableTime(time);
+
+			if (valuesInsteadOfString) {
+				return {
+					chargeDate: humanReadableDate ?? 0,
+					chargeTime: (humanReadableTime ?? '0') as string,
+				} as TGetChargedOnDate<T>;
+			}
+
+			return `${humanReadableDate}, ${humanReadableTime}` as TGetChargedOnDate<T>;
+		},
+		[cancellationPolicyInfo, getTourIdToCheck, lang],
+	);
 
 	const pricePayableToday = formatPrice(0, product?.currency);
 
 	return {
+		tourgroupId: id,
 		pricePayableToday,
 		isReserveNowPayLaterFlowEnabled,
-		shouldTrackReserveNowPayLater,
+		cancellationPolicyInfo,
 		getCanellationText,
 		getAmendableDateAndTime,
-		hsid,
-		cancellationPolicyInfoBasedOnTourId,
-		cancellableUpto: minCancellableUpto,
+		getChargedOnDate,
 	};
 };

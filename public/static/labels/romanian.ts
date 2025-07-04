@@ -2087,6 +2087,30 @@ export const RO = {
 		RETRY_PAYEMENT_WITH: 'Reîncercați să efectuați plata cu',
 	},
 
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Rezervare acum, plată mai târziu',
+		CANCEL_BEFORE:
+			'Rezervați locul astăzi, gratuit, și anultați anulați gratuit cu până la {0} ore înainte.',
+		KNOW_MORE: 'Aflați mai mult',
+		KNOW_MORE_DETAILS:
+			'Rezervați experiența la {0} astăzi. Anulați gratuit cu până la {1} ore înainte de începerea experienței.',
+		OPTION_AT_CHECKOUT:
+			'Puteți selecta această opțiune la finalizarea comenzii.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Opțiunea de rezervare acum, plată mai târziu disponibilă la finalizarea comenzii',
+		WHEN_TO_PAY: 'Alegeți când doriți să plătiți',
+		PAY_NOW: 'Plătiți acum',
+		RESERVE_NOW_DESC:
+			'Vom debita cardul dvs. cu {1} pe {1}, {2}. Puteți anula gratuit până la {3}, {4} ora locală.',
+		PAYABLE_TODAY: 'Plătiți astăzi',
+		PAYMENT_HEADING: 'Confirmați cu cardul de credit sau de debit',
+		PAYMENT_TRUST: 'Cardul dvs. nu va fi debitat astăzi.',
+		SOUNDS_GOOD: 'Sună bine',
+		BOOK_NOW_AT: 'Confirmați la {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Veți plăti în {0}, iar totalul va fi {1}. Suma finală poate varia în funcție de cursul practicat de banca dvs.',
+	},
+
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Detalii companie',
 		LEGAL_INFO: {

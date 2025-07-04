@@ -2484,35 +2484,25 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SCROLL_TO_TOP: 'Selected option',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Book now, pay later',
-		BOOK_NOW_AT: 'Book now at {0}',
-		LAST_DATE:
+		CANCEL_BEFORE:
 			'Lock in your spot, pay nothing today, and cancel for free up to {0} hours before the experience.',
 		KNOW_MORE: 'Know more',
-		PAY_NOTHING_TODAY: 'Pay nothing today',
-		PAY_NOTHING_TODAY_DESC:
-			'Lock in your spot at no cost before it sells out.',
-		CANCEL_FREE: 'Cancel for free',
-		CANCEL_FREE_DETAIL: 'Up to {0} hours before the experience.',
-		PAY_LATER: "Pay when you're ready",
-		PAY_LATER_DETAIL:
-			'Or let us charge your card automatically once the cancellation window closes.',
-		NOTE: 'Note',
-		NOTE_DETAIL:
-			'Select <strong>Book now, pay later</strong> option during checkout.',
+		KNOW_MORE_DETAILS:
+			'Book your experience at {0} today. Cancel for free up to {1} hours before the experience starts.',
+		OPTION_AT_CHECKOUT: 'You can select this option at checkout.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Book now, pay later available at checkout',
 		WHEN_TO_PAY: 'Select when to pay',
 		PAY_NOW: 'Pay now',
 		RESERVE_NOW_DESC:
-			"We'll charge {0} automatically after {1} local time on {2}. You can cancel for free before then.",
+			"We'll charge your card {0} on {1}, {2}. You can cancel for free until {3}, {4} local time.",
 		PAYABLE_TODAY: 'You pay today',
-		PAYMENT_TRUST:
-			"Enter your card details to secure your booking. You won't be charged today.",
-		UNAVAILABLE: 'Book now, pay later unavailable for you',
-		UNAVAILABLE_DESC:
-			'This feature is unavailable for your selections. Please choose the <strong>Pay now</strong> option to complete your booking.',
-		GOT_IT: 'Got it',
-		CANCEL_ANYTIME:
-			'Lock in your spot, pay nothing today, and cancel for free anytime before the experience starts',
-		BEFORE_THE_EXPERIENCE: 'Anytime before the experience starts',
+		PAYMENT_HEADING: 'Confirm with credit or debit card',
+		PAYMENT_TRUST: "Your card won't be charged today.",
+		SOUNDS_GOOD: 'Sounds good',
+		BOOK_NOW_AT: 'Confirm at {0}',
+		BILLABLE_CURRENCY_WARNING:
+			"You will be paying in {0} and your total will be {1}. The total you pay could differ slightly according to your bank's exchange rates.",
 	},
 
 	COMPANY_DETAILS_CONTENT: {

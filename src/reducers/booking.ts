@@ -1425,6 +1425,26 @@ export const bookings = (state: any = {}, action: any) => {
 			};
 		}
 
+		case ActionTypes.SET_RESERVE_NOW_PAY_LATER: {
+			const { id, isReserveNowPayLaterSelected } = action;
+			let booking = state?.[id];
+
+			if (booking) {
+				booking = {
+					...booking,
+					isReserveNowPayLaterSelected:
+						!!isReserveNowPayLaterSelected,
+				};
+			} else {
+				throw new Error('Booking object not set-');
+			}
+
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		default:
 			return state;
 	}

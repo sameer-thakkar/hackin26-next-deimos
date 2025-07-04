@@ -37,6 +37,8 @@ function propsGetterWrapper(WrappedComponent: any) {
 			location: PropTypes.object,
 			onUrgencyBannerRemove: PropTypes.func,
 			onUrgencyBannerCouponApplied: PropTypes.func,
+			campaignDetails: PropTypes.object,
+			isCancellableTourId: PropTypes.bool,
 		};
 		state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
@@ -224,15 +226,15 @@ function propsGetterWrapper(WrappedComponent: any) {
 const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
 
 const FunctionalOldCheckoutScreen = (props: any) => {
-	const { cancellationPolicyInfoBasedOnTourId } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 	const { selectedTourId } = useBookingState();
-	const isCancellableTourId =
-		cancellationPolicyInfoBasedOnTourId?.[selectedTourId]?.cancellable;
 
 	return (
 		<OldCheckoutScreen
 			{...props}
-			isCancellableTourId={isCancellableTourId}
+			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
+				selectedTourId,
+			)}
 		/>
 	);
 };

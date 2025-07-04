@@ -71,9 +71,11 @@ const RnplContainer = styled.div`
 export const BillableCurrencyBanner = ({
 	id,
 	isCrossSell = false,
+	isPayLater = false,
 }: {
 	id: string;
 	isCrossSell?: boolean;
+	isPayLater?: boolean;
 }) => {
 	const {
 		billableCurrency,
@@ -90,17 +92,29 @@ export const BillableCurrencyBanner = ({
 	let message = null;
 
 	if (showUserBillableCurrency && userBillableCurrency) {
-		message = strings.formatString(
-			strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
-			`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
-			userBillablePriceAsString,
-		);
+		message = isPayLater
+			? strings.formatString(
+					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+					`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
+					userBillablePriceAsString,
+			  )
+			: strings.formatString(
+					strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+					`${userBillableCurrency?.currencyName} (${userBillableCurrencyCode})`,
+					userBillablePriceAsString,
+			  );
 	} else if (billableCurrency?.code !== currency?.code && billableCurrency) {
-		message = strings.formatString(
-			strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
-			`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
-			billablePriceAsString,
-		);
+		message = isPayLater
+			? strings.formatString(
+					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+					`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
+					billablePriceAsString,
+			  )
+			: strings.formatString(
+					strings.MWEB_CHECKOUT_PAGE.BILLABLE_CURRENCY_WARNING,
+					`${billableCurrency?.currencyName} (${billableCurrency?.code})`,
+					billablePriceAsString,
+			  );
 	}
 
 	return (
@@ -179,7 +193,10 @@ export const TotalPayable = ({
 					</RnplContainer>
 				</Conditional>
 				<Conditional if={isBillableCurrencyBannerVisible}>
-					<BillableCurrencyBanner id={id} />
+					<BillableCurrencyBanner
+						id={id}
+						isPayLater={renderReserveNowPayLater}
+					/>
 				</Conditional>
 			</Container>
 			<Conditional if={isOverflowing && !isInView}>

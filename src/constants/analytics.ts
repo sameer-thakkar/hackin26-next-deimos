@@ -619,6 +619,6 @@ export const PLATFORM_NAME = {
 };
 
 export const SELECTED_PAYMENT_TIME_OPTIONS = {
-	RNPL: 'RNPL',
+	RNPL: 'BNPL',
 	PAY_NOW: 'Pay now',
 } as const;

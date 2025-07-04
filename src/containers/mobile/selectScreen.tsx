@@ -108,6 +108,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import SingleDateBlock from '../common/singleDate';
 
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
+import { RnplBanner } from './reserveNowPayLater/rnplBanner';
 import BottomBar from './bottomBar';
 import SelectionSwipesheets from './SelectionSwipesheets';
 
@@ -137,13 +138,6 @@ const TimeList = dynamic(
 			/* webpackChunkName: 'TimeList' */
 			'./timeList'
 		),
-);
-
-const RnplBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'RnplBanner' */
-		'./reserveNowPayLater/rnplBanner'
-	).then(module => module.RnplBanner),
 );
 
 const KnowMoreSwipesheet = dynamic(() =>
@@ -266,6 +260,7 @@ type SelectScreenProps = {
 	productFeatureFlags?: Record<string, boolean>;
 	showCartPage?: boolean;
 	showLiveInventoryPopup?: boolean;
+	showCancellationPolicyForTourId?: string | number;
 	currencyCode?: string;
 };
 
@@ -283,6 +278,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		isExperimentTracked: false,
 		scarcityBoostersProperties: {},
 		isKnowMoreModalVisible: false,
+		showCancellationPolicyForTourId: undefined,
 	};
 
 	componentDidMount() {
@@ -844,6 +840,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 				showOnlyCta={isSelectGuidedTourTicketCta || isSelectTimeCta}
 				isPaxStage={subStage === BOOKING_FLOW_SUBSTAGE.PAX}
 				shouldRenderPaxInput={subStage === BOOKING_FLOW_SUBSTAGE.PAX}
+				shouldRenderRnplBanner={subStage === BOOKING_FLOW_SUBSTAGE.PAX}
 			/>
 		);
 	};
@@ -985,15 +982,16 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		});
 	};
 
-	openRnplKnowMoreSwipesheet = (opened: string) => {
+	openRnplKnowMoreSwipesheet = (opened: string, tourId?: string | number) => {
 		trackEvent({
 			eventName: 'Select Page Drawer Open',
-			'Drawer Type': 'RNPL Know More',
+			'Drawer Type': 'BNPL Know More',
 			'Opened Via': opened,
 		});
 
 		this.setState({
 			isKnowMoreModalVisible: true,
+			showCancellationPolicyForTourId: tourId,
 		});
 	};
 
@@ -1158,11 +1156,16 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 						) : (
 							<SingleDateBlock id={id} />
 						)}
-						<RnplBanner
-							openKnowMoreModal={() =>
-								this.openRnplKnowMoreSwipesheet('RNPL Banner')
-							}
-						/>
+						<Conditional if={hasSingleVariant}>
+							<RnplBanner
+								openKnowMoreModal={() =>
+									this.openRnplKnowMoreSwipesheet(
+										'RNPL Banner',
+										selectedTourId,
+									)
+								}
+							/>
+						</Conditional>
 						<Conditional
 							if={
 								showDateLevelLikelyToSellOutBooster &&
@@ -1233,9 +1236,12 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 								}
 								filterValue={filterValue}
 								filterType={priorityFilterType}
-								openRnplKnowMoreModal={() =>
+								openRnplKnowMoreModal={(
+									tourId: string | number,
+								) =>
 									this.openRnplKnowMoreSwipesheet(
 										'RNPL Variant Descriptor',
+										tourId,
 									)
 								}
 								shallowRouteToNextStepOnVariantClick
@@ -1264,13 +1270,15 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 					onClose={() => {
 						trackEvent({
 							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'RNPL Know More',
+							'Drawer Type': 'BNPL Know More',
 						});
 
 						this.setState({
 							isKnowMoreModalVisible: false,
+							showCancellationPolicyForTourId: undefined,
 						});
 					}}
+					tourId={this.state.showCancellationPolicyForTourId}
 				/>
 
 				<Conditional

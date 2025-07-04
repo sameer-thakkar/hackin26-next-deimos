@@ -28,9 +28,11 @@ interface TfetchCheckoutMetadataParams {
 export const triggerFetchCancellationPolicy = ({
 	requestArray,
 	state,
+	additionalParams,
 }: {
 	requestArray: Array<TTourIdRequestTypes>;
 	state: RootStateOrAny;
+	additionalParams?: Record<string, any>;
 }) => {
 	const url = `${getApiBaseUrl()}/api/v1/checkout-page-info`;
 	const lang: string = getCurrentLanguageCode(state);
@@ -38,6 +40,7 @@ export const triggerFetchCancellationPolicy = ({
 	const baseOptions = getPostRequest({
 		language: lang.toUpperCase(),
 		checkoutBookingComponents: requestArray,
+		...(additionalParams ?? {}),
 	});
 	const options = getBaseRequestOptions(state, baseOptions);
 

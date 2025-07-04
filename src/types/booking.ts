@@ -50,6 +50,7 @@ export type Booking = {
 		quoteId: string;
 	};
 	flexiCancellationOptIn?: boolean;
+	isReserveNowPayLaterSelected?: boolean;
 };
 
 export type BookingResponse = {

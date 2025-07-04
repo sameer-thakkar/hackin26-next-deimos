@@ -100,6 +100,7 @@ import {
 	LOG_LEVELS,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
+	PAYMENT_PLAN,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
 	QUERY_PARAM,
@@ -220,7 +221,8 @@ class BookingFlowData extends Component<
 			isPaymentGatewaySupported({
 				supportedPaymentMethods,
 				paymentGatewayType: PAYMENT_GATEWAY_TYPE.CHECKOUT,
-			})
+			}) ||
+			product?.bnpl?.eligible
 		) {
 			loadCheckoutLibrary();
 		}
@@ -789,9 +791,14 @@ class BookingFlowData extends Component<
 		secureId: any;
 		localizedErrorMessage: any;
 	}) => {
-		const { lang, shouldInvokePaymentRetry } = this.props;
+		const { lang, shouldInvokePaymentRetry, location } = this.props;
+		const paymentPlan = getQueryFromURLByName(
+			location,
+			QUERY_PARAM.PAYMENT_PLAN,
+		);
+		const isRnplBooking = paymentPlan === PAYMENT_PLAN.BOOK_NOW_PAYLATER;
 
-		if (shouldInvokePaymentRetry) {
+		if (shouldInvokePaymentRetry && !isRnplBooking) {
 			this.removeRedirectQueryParams();
 			Cookies.set(COOKIE.RETRY_PAYMENT, secureId);
 			Cookies.set(
@@ -1068,6 +1075,7 @@ class BookingFlowData extends Component<
 			QUERY_PARAM.REDIRECT_RESULT,
 			QUERY_PARAM.RESULT_CODE,
 			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
+			QUERY_PARAM.PAYMENT_PLAN,
 		]);
 	};
 

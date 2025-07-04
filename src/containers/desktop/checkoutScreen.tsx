@@ -148,13 +148,6 @@ const LivePriceModal = dynamic(
 		),
 );
 
-const ReserveNowPayLaterFailureModal = dynamic(() =>
-	import(
-		/* webpackChunkName: 'ReserveNowPayLaterFailureModal' */
-		'Components/common/reserveNowPayLater/failureModal'
-	).then(module => module.ReserveNowPayLaterFailureModal),
-);
-
 const ProductBookingWrapper = styled.div`
 	.core-number-picker {
 		.value {
@@ -321,17 +314,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		if (!bookingDataValidityResponse?.isValid) return;
 
-		if (bookingDataValidityResponse?.isValid) {
-			if (this.state.isReserveNowPayLaterSelected) {
-				trackEvent({
-					eventName: 'Checkout Page Drawer Opened',
-					'Drawer Type': 'RNPL Unavailable',
-				});
-				return this.setState({
-					isReserveNowPayLaterFailureModalOpen: true,
-				});
-			}
-
+		if (bookingDataValidityResponse.isValid) {
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
 			}
@@ -1078,7 +1061,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		} = this.props;
 		const {
 			forceValidate,
-			isReserveNowPayLaterSelected,
 			paymentMethod: selectedPaymentMethod,
 			savedCardDetails: { savedCardId },
 		} = this.state;
@@ -1126,7 +1108,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					clientKey={publicKey}
 					getBookingRequest={this.getBookingRequest}
 					onPaymentCapture={onStageChange}
-					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					isReserveNowPayLaterSelected={
+						booking?.isReserveNowPayLaterSelected
+					}
 				/>
 			);
 		}
@@ -1143,9 +1127,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					forceValidate={forceValidate && !resetCardDetails()}
 					publicKey={publicKey}
 					paymentGateway={paymentMethodInfo?.paymentGateway ?? ''}
-					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					isReserveNowPayLaterSelected={
+						booking?.isReserveNowPayLaterSelected
+					}
 					onFieldFocusCb={deSelectSavedCard}
 					resetCardDetails={resetCardDetails()}
+					disableSaveCardsCheckbox={
+						!!booking?.isReserveNowPayLaterSelected
+					}
 				/>
 			);
 		}
@@ -1202,11 +1191,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			savedCards,
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
+			booking,
 		} = this.props;
 		const {
 			forceValidate,
 			paymentMethod,
-			isReserveNowPayLaterSelected,
 			savedCardDetails: { savedCardId, tokenizedCvv },
 		} = this.state;
 
@@ -1291,7 +1280,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						}
 						checkoutAmount={billablePrice}
 						isReserveNowPayLaterSelected={
-							isReserveNowPayLaterSelected
+							booking?.isReserveNowPayLaterSelected
 						}
 						savedCards={savedCards}
 					/>
@@ -1303,7 +1292,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						className='block'
 						color={colors.GREY['44']}
 					>
-						{isReserveNowPayLaterSelected
+						{booking?.isReserveNowPayLaterSelected
 							? strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY
 							: strings.CP_TOTAL_PAYABLE}
 						:
@@ -1315,14 +1304,14 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						color={colors.GREY['44']}
 					>
 						&nbsp;
-						{isReserveNowPayLaterSelected
+						{booking?.isReserveNowPayLaterSelected
 							? noPricePayable
 							: pricePayableAsString}
 					</Text>
 				</Container>
 
 				{!showcaseOnlyCurrency &&
-				!isReserveNowPayLaterSelected &&
+				!booking?.isReserveNowPayLaterSelected &&
 				billableCurrency ? (
 					<Container tailwind='items-center'>
 						<ContainerItem className={tooltipContainerStyles}>
@@ -1406,7 +1395,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	renderBookButton = () => {
-		const { lang } = this.props;
+		const { lang, booking } = this.props;
 		const { selectionMap, profileType, groupSize, currency } =
 			this.getProcessedData();
 
@@ -1438,7 +1427,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						lang={lang}
 						onBookNowClick={() => this.onBookNowClick()}
 						bookButtonText={
-							this.state.isReserveNowPayLaterSelected
+							booking?.isReserveNowPayLaterSelected
 								? strings.formatString(
 										strings.RESERVE_NOW_PAY_LATER
 											.BOOK_NOW_AT,
@@ -1468,6 +1457,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	getNormalCheckoutSection = (childrenProps: any) => {
+		const { pricePayable } = this.getProcessedData();
+
 		return (
 			<>
 				{this.renderUserCountSelection(childrenProps)}
@@ -1475,19 +1466,16 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				{this.renderPromoCodeSection()}
 
 				<FlexibleCancellationToggle />
-				<ReserveNowPaymentSection
-					isReserveNowPayLaterSelected={
-						this.state.isReserveNowPayLaterSelected
-					}
-					isReserveNowPayLaterDisabled={
-						this.state.isReserveNowPayLaterDisabled
-					}
-					onRadioButtonToggle={state => {
-						this.setState({
-							isReserveNowPayLaterSelected: state,
-						});
-					}}
-				/>
+				<Conditional if={pricePayable > 0}>
+					<ReserveNowPaymentSection
+						isReserveNowPayLaterSelected={
+							this.props.booking?.isReserveNowPayLaterSelected
+						}
+						isReserveNowPayLaterDisabled={
+							this.state.isReserveNowPayLaterDisabled
+						}
+					/>
+				</Conditional>
 				{this.renderPaymentSection()}
 				{/* @ts-expect-error TS(2554): Expected 0 arguments, but got 1. */}
 				{this.renderFootnote(childrenProps)}
@@ -1544,8 +1532,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			showLivePricePopup,
 			showLoader,
 			livePriceCheckInProgress,
-			isReserveNowPayLaterSelected,
-			isReserveNowPayLaterFailureModalOpen,
 		} = this.state;
 
 		const cancellationPolicy = getCancellationPolicyByTourId({
@@ -1716,7 +1702,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								}
 								onPaymentCapture={this.props.onStageChange}
 								isReserveNowPayLaterSelected={
-									isReserveNowPayLaterSelected
+									booking?.isReserveNowPayLaterSelected
 								}
 							/>
 						</BookingCardCheckoutWrapper>
@@ -1736,22 +1722,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							}}
 							onClose={this.onLivePriceModalClose}
 							isDesktop
-						/>
-					</Conditional>
-					<Conditional if={isReserveNowPayLaterFailureModalOpen}>
-						<ReserveNowPayLaterFailureModal
-							onClose={() => {
-								trackEvent({
-									eventName: 'Checkout Page Drawer Closed',
-									'Drawer Type': 'RNPL Unavailable',
-								});
-
-								this.setState({
-									isReserveNowPayLaterSelected: false,
-									isReserveNowPayLaterDisabled: true,
-									isReserveNowPayLaterFailureModalOpen: false,
-								});
-							}}
 						/>
 					</Conditional>
 				</ProductBookingWrapper>

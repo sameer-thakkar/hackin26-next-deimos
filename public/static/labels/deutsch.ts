@@ -2890,35 +2890,24 @@ export const DE = {
 	MEETING_POINT: 'Treffpunkt',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Jetzt buchen, später zahlen',
-		BOOK_NOW_AT: 'Jezt für {0} buchen',
-		LAST_DATE:
-			'Sichern Sie sich Ihren Platz, zahlen Sie heute nichts und stornieren Sie bis zu {0} Stunden vor dem Erlebnis kostenlos.',
+		CANCEL_BEFORE:
+			'Sichern Sie sich Ihren Platz, zahlen Sie heute nichts und stornieren Sie kostenlos bis zu {0} Stunden vor dem Erlebnis.',
 		KNOW_MORE: 'Mehr erfahren',
-		PAY_NOTHING_TODAY: 'Heute nichts bezahlen',
-		PAY_NOTHING_TODAY_DESC:
-			'Sichern Sie sich Ihren Platz kostenlos, bevor er ausverkauft ist.',
-		CANCEL_FREE: 'Kostenlos stornieren',
-		CANCEL_FREE_DETAIL: 'Bis zu {0} Stunden vor dem Erlebnis.',
-		PAY_LATER: 'Später bezahlen',
-		PAY_LATER_DETAIL:
-			'Oder lassen Sie den Betrag automatisch abbuchen, sobald die Stornierungsfrist abgelaufen ist.',
-		NOTE: 'Hinweis',
-		NOTE_DETAIL:
-			'Wählen Sie bei der Buchung die Option <strong>Jetzt buchen, später zahlen.</strong>',
+		KNOW_MORE_DETAILS:
+			'Buchen Sie Ihr Erlebnis heute für {0}. Kostenlose Stornierung bis zu {1} Stunden vor Erlebnisbeginn möglich.',
+		OPTION_AT_CHECKOUT: 'Sie können diese Option beim Bezahlen wählen.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT: 'Jetzt buchen, später zahlen verfügbar',
 		WHEN_TO_PAY: 'Wann möchten Sie bezahlen?',
 		PAY_NOW: 'Jetzt bezahlen',
 		RESERVE_NOW_DESC:
-			'Wir werden am {2} nach {1} Uhr Ortszeit automatisch {0} abbuchen. Sie können vorher kostenlos stornieren.',
-		PAYABLE_TODAY: 'Du zahlst heute',
-		PAYMENT_TRUST:
-			'Geben Sie Ihre Kartendaten ein, um Ihre Buchung zu sichern. Die Zahlung wird nicht heute abgebucht.',
-		UNAVAILABLE: 'Jetzt buchen, später zahlen ist nicht verfügbar',
-		UNAVAILABLE_DESC:
-			'Die Funktion ist für Ihre Auswahl nicht verfügbar. Bitte wählen Sie die Option <strong>Jetzt bezahlen</strong>, um Ihre Buchung abzuschließen.',
-		GOT_IT: 'Verstanden',
-		CANCEL_ANYTIME:
-			'Sichere dir deinen Platz, zahle heute nichts und storniere kostenlos jederzeit vor Beginn der Erfahrung.',
-		BEFORE_THE_EXPERIENCE: 'Jederzeit vor Beginn der Erfahrung.',
+			'Es werden {0} am {1} um {2} abgebucht. Sie können bis zum {3}, {4} Ortszeit, kostenlos stornieren.',
+		PAYABLE_TODAY: 'Heute zu zahlen',
+		PAYMENT_HEADING: 'Mit Kredit- oder Debitkarte bestätigen',
+		PAYMENT_TRUST: 'Ihre Karte wird heute nicht belastet.',
+		SOUNDS_GOOD: 'Klingt gut',
+		BOOK_NOW_AT: 'Für {0} bestätigen',
+		BILLABLE_CURRENCY_WARNING:
+			'Ihre Zahlung erfolgt in {0} und der Gesamtbetrag ist {1}. Der Gesamtbetrag kann je nach Wechselkurs Ihrer Bank variieren.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Unternehmensdaten',

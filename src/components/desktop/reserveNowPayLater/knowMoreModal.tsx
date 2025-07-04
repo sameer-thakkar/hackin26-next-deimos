@@ -1,20 +1,13 @@
-import type { ReactElement } from 'react';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
+import { Icon, Text } from '@headout/eevee';
+import Cross from '@headout/onix/web/ui/cross/Cross';
 import { css } from '@headout/pixie/css';
 
-import Conditional from 'Components/common/conditional';
-import DangerousHTML from 'Components/common/dangerousHTML';
 import SlimModal, { ModalWrapper } from 'Components/desktop/genericSlimModal';
 
-import {
-	Close,
-	Trust,
-	WalletClosed,
-	WalletLarge,
-	WalletOpen,
-} from 'Assets/svg/rnpl';
+import { WalletLarge } from 'Assets/svg/rnpl';
 
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 
@@ -41,39 +34,6 @@ const headingSubLayout = css({
 	alignItems: 'flex-start',
 });
 
-const detailsContainer = css({
-	display: 'flex',
-	gap: 'space.12',
-
-	'& > div:first-child': {
-		position: 'relative',
-	},
-});
-
-const detailsLayout = css({
-	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.20',
-});
-
-const iconConnectorEl = css({
-	position: 'absolute',
-	zIndex: '-1',
-	left: '13.7px',
-	borderLeft: '2px solid rgba(190, 239, 249, 1)',
-	height: '100%',
-	top: '26px',
-});
-
-const noteLayout = css({
-	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.4',
-	padding: 'space.12',
-	backgroundColor: 'rgba(255, 248, 229, 1)',
-	borderRadius: '8px',
-});
-
 const Header = ({ onClose }: { onClose: () => void }) => (
 	<div className={headingLayout}>
 		<div className={headingSubLayout}>
@@ -81,112 +41,26 @@ const Header = ({ onClose }: { onClose: () => void }) => (
 				<WalletLarge />
 			</div>
 			<button onClick={onClose}>
-				<Close />
+				<Icon svg={Cross} width={20} height={20} />
 			</button>
 		</div>
-		<div
-			className={css({
-				display: 'flex',
-				flexDirection: 'column',
-				gap: 'space.2',
-			})}
-		>
-			<div
-				className={css({
-					textStyle: 'heading.medium',
-					color: 'rgba(0, 68, 82, 1)',
-				})}
-			>
-				{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
-			</div>
-		</div>
-	</div>
-);
-
-const DetailsInfo = ({
-	heading,
-	details,
-	icon,
-	svgConnecterEnabled = true,
-}: {
-	heading: string;
-	details: string;
-	icon: ReactElement;
-	svgConnecterEnabled?: boolean;
-}) => (
-	<div className={detailsContainer}>
-		<div>
-			{icon}
-			<Conditional if={svgConnecterEnabled}>
-				<div className={iconConnectorEl} />
-			</Conditional>
-		</div>
-		<div className={headingLayout}>
-			<div
-				className={css({
-					textStyle: 'subheading.large',
-					color: 'rgba(34, 34, 34, 1)',
-				})}
-			>
-				{heading}
-			</div>
-			<div
-				className={css({
-					textStyle: 'para.regular',
-					color: 'rgba(68, 68, 68, 1)',
-				})}
-			>
-				{details}
-			</div>
-		</div>
-	</div>
-);
-
-export const Details = ({
-	cancellationText,
-	cancellableUpto,
-}: {
-	cancellationText: string;
-	cancellableUpto: number | null;
-}) => (
-	<div className={detailsLayout}>
-		<DetailsInfo
-			heading={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY}
-			details={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY_DESC}
-			icon={<WalletClosed />}
-			key={strings.RESERVE_NOW_PAY_LATER.PAY_NOTHING_TODAY}
-		/>
-		<DetailsInfo
-			heading={strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE}
-			details={
-				cancellableUpto
-					? strings.formatString(
-							strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE_DETAIL,
-							cancellationText,
-					  )
-					: strings.RESERVE_NOW_PAY_LATER.BEFORE_THE_EXPERIENCE
-			}
-			icon={<Trust />}
-			key={strings.RESERVE_NOW_PAY_LATER.CANCEL_FREE}
-		/>
-		<DetailsInfo
-			heading={strings.RESERVE_NOW_PAY_LATER.PAY_LATER}
-			details={strings.RESERVE_NOW_PAY_LATER.PAY_LATER_DETAIL}
-			icon={<WalletOpen />}
-			key={strings.RESERVE_NOW_PAY_LATER.PAY_LATER}
-			svgConnecterEnabled={false}
-		/>
+		<Text textStyle='heading.medium' color='core.oceanblue.900'>
+			{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
+		</Text>
+		<Text textStyle='ui.label.regular.heavy' color='core.oceanblue.900'>
+			{strings.RESERVE_NOW_PAY_LATER.OPTION_AT_CHECKOUT}
+		</Text>
 	</div>
 );
 
 export const KnowMoreModal = ({
 	onClose,
+	pricePayableToday,
 	cancellationText,
-	cancellableUpto,
 }: {
-	cancellationText: string;
+	pricePayableToday: string;
 	onClose: () => void;
-	cancellableUpto: number | null;
+	cancellationText: string;
 }) => {
 	useBodyScrollLock(true);
 	return (
@@ -196,50 +70,23 @@ export const KnowMoreModal = ({
 					className={css({
 						display: 'flex',
 						flexDirection: 'column',
-						gap: 'space.16',
+						gap: 'space.12',
 					})}
 				>
+					<Header onClose={onClose} />
 					<div
 						className={css({
-							display: 'flex',
-							flexDirection: 'column',
-							gap: 'space.12',
+							borderBottom: '1px solid',
+							borderColor: 'core.grey.200',
 						})}
-					>
-						<Header onClose={onClose} />
-						<div
-							className={css({
-								borderBottom:
-									'1px solid rgba(240, 240, 240, 1)',
-							})}
-						/>
-						<Details
-							cancellationText={cancellationText}
-							cancellableUpto={cancellableUpto}
-						/>
-					</div>
-					<div className={noteLayout}>
-						<div
-							className={css({
-								textStyle: 'ui.label.medium.heavy',
-								color: 'rgba(34, 34, 34, 1)',
-							})}
-						>{`${strings.RESERVE_NOW_PAY_LATER.NOTE}:`}</div>
-						<div
-							className={css({
-								textStyle: 'ui.label.regular',
-								color: 'rgba(68, 68, 68, 1)',
-
-								'& strong': {
-									textStyle: 'ui.label.regular.heavy',
-								},
-							})}
-						>
-							<DangerousHTML
-								html={strings.RESERVE_NOW_PAY_LATER.NOTE_DETAIL}
-							/>
-						</div>
-					</div>
+					/>
+					<Text textStyle='para.medium' color='core.grey.800'>
+						{strings.formatString(
+							strings.RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS,
+							pricePayableToday,
+							cancellationText,
+						)}
+					</Text>
 				</div>
 			</SlimModal>
 		</Layout>

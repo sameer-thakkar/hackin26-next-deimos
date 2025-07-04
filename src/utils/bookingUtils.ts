@@ -81,6 +81,7 @@ import {
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
+	PAYMENT_PLAN,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -1500,9 +1501,11 @@ export const getBookingData = ({
 		: null;
 
 	let redirectDirectlyToPaymentRetry = false;
+	const isRnplBooking = booking?.isReserveNowPayLaterSelected;
 
 	if (
 		shouldAllowPaymentRetryRedirect &&
+		!isRnplBooking &&
 		paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT &&
 		(paymentMethod === PAYMENT_METHOD.IDEAL ||
 			paymentMethod === PAYMENT_METHOD.CARD)
@@ -1530,12 +1533,24 @@ export const getBookingData = ({
 		redirectUrl.searchParams.delete('_gl');
 		redirectUrl.searchParams.delete(QUERY_PARAM.REDIRECT_RESULT);
 	}
+
+	if (isRnplBooking) {
+		redirectUrl.searchParams.set(
+			QUERY_PARAM.PAYMENT_PLAN,
+			PAYMENT_PLAN.BOOK_NOW_PAYLATER,
+		);
+	}
+
 	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);
 	const paymentDetails = {
 		cardDetails:
 			paymentMethod === PAYMENT_METHOD.CARD && finalPrice !== 0
 				? paymentInfo
 				: null,
+		type:
+			booking?.isReserveNowPayLaterSelected && finalPrice !== 0
+				? 'PAYLATER_CARD_VERIFICATION'
+				: 'BOOKING',
 		paymentGateway,
 		paymentMethod,
 		usingHeadoutWalletPay: true,

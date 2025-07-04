@@ -2337,35 +2337,25 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	MEETING_POINT: 'Ontmoetingspunt',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Boek nu, betaal later',
-		BOOK_NOW_AT: 'Boek nu voor {0}',
-		LAST_DATE:
-			'Reserveer je plek, betaal vandaag niets en annuleer gratis tot {0} uur voor de ervaring.',
+		CANCEL_BEFORE:
+			'Reserveer je plek, betaal vandaag nog niks en annuleer gratis tot {0} uur voor de ervaring.',
 		KNOW_MORE: 'Meer info',
-		PAY_NOTHING_TODAY: 'Betaal vandaag niets',
-		PAY_NOTHING_TODAY_DESC:
-			'Reserveer gratis je plek voordat het uitverkocht is',
-		CANCEL_FREE: 'Annuleer kosteloos',
-		CANCEL_FREE_DETAIL: 'Tot {0} uur voor de ervaring',
-		PAY_LATER: 'Betaal wanneer jij wilt',
-		PAY_LATER_DETAIL:
-			'Of laat ons het bedrag automatisch van je kaart afschrijven zodra het annuleringsvenster sluit.',
-		NOTE: 'Opmerking',
-		NOTE_DETAIL:
-			'Kies de optie <strong>"Boek nu, betaal later"</strong> tijdens het boeken.',
-		WHEN_TO_PAY: 'Wanneer wil je betalen?',
+		KNOW_MORE_DETAILS:
+			'Boek vandaag nog je ervaring op {0}. Gratis annuleren tot {1} uur voordat de ervaring begint.',
+		OPTION_AT_CHECKOUT: 'Je kunt deze optie selecteren bij het afrekenen.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Nu boeken, later betalen beschikbaar bij de kassa',
+		WHEN_TO_PAY: 'Kies wanneer je wilt betalen',
 		PAY_NOW: 'Nu betalen',
 		RESERVE_NOW_DESC:
-			'We zullen automatisch {0} afschrijven na {1} uur lokale tijd op {2}. Je kunt voor die tijd kosteloos annuleren.',
+			'We schrijven {0} van je kaart af op {1}, {2}. Je kunt gratis annuleren tot {3}, {4} lokale tijd.',
 		PAYABLE_TODAY: 'Je betaalt vandaag',
-		PAYMENT_TRUST:
-			'Voer je kaartgegevens in om je boeking vast te leggen. De betaling wordt vandaag nog niet afgeschreven.',
-		UNAVAILABLE: '"Nu boeken, later betalen" is niet beschikbaar',
-		UNAVAILABLE_DESC:
-			'Deze optie is niet beschikbaar voor je selectie. Kies de optie <strong>Nu betalen</strong> om je boeking af te ronden.',
-		GOT_IT: 'Begrepen',
-		CANCEL_ANYTIME:
-			'Reserveer je plek, betaal vandaag niets en annuleer gratis op elk moment vóór de start van de ervaring.',
-		BEFORE_THE_EXPERIENCE: 'Op elk moment vóór de start van de ervaring.',
+		PAYMENT_HEADING: 'Bevestig met je creditcard of betaalkaart',
+		PAYMENT_TRUST: 'Je kaart wordt vandaag niet belast.',
+		SOUNDS_GOOD: 'Oké',
+		BOOK_NOW_AT: 'Bevestigen op {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Je betaalt in {0} en het totaalbedrag is {1}. Het bedrag dat je betaalt, kan een beetje verschillen door de wisselkoers van je bank.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Bedrijfsgegevens',

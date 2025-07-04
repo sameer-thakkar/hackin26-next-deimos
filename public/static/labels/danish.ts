@@ -2072,6 +2072,27 @@ export const DA = {
 			'Det frigiver din nuværende plads og gør den tilgængelig for andre. Du skal genbooke din ønskede plads. Fremtidig tilgængelighed kan ikke garanteres.',
 		RETRY_PAYEMENT_WITH: 'Forsøg at betale igen med',
 	},
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Book nu, betal senere',
+		CANCEL_BEFORE:
+			'Book din plads uden at betale noget i dag, og afbestil gratis op til {0} timer før oplevelsen.',
+		KNOW_MORE: 'Få mere at vide',
+		KNOW_MORE_DETAILS:
+			'Book din oplevelse på {0} i dag. Det er gratis at afbestille op til {1} timer før oplevelsen starter.',
+		OPTION_AT_CHECKOUT: 'Du kan vælge denne mulighed ved kassen.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT: 'Book nu, betal senere ved kassen',
+		WHEN_TO_PAY: 'Vælg, hvornår du vil betale',
+		PAY_NOW: 'Betal nu',
+		RESERVE_NOW_DESC:
+			'Vi trækker {0} på dit kort den {1} kl. {2}. Du kan afbestille gratis indtil den {3} kl. {4} lokal tid.',
+		PAYABLE_TODAY: 'I dag betaler du',
+		PAYMENT_HEADING: 'Bekræft med kredit- eller betalingskort',
+		PAYMENT_TRUST: 'Vi trækker ikke pengene i dag.',
+		SOUNDS_GOOD: 'Lyder godt',
+		BOOK_NOW_AT: 'Bekræft {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Du betaler i {0}, beløbet i alt er {1}. Det samlede beløb kan variere lidt afhængigt af din banks valutakurser.',
+	},
 
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Virksomhedsoplysninger',

@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useDispatch } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -15,8 +16,11 @@ import { PaymentMethod } from 'Components/desktop/reserveNowPayLater/reserveNowP
 import { DisabledWallet, WalletSmall } from 'Assets/svg/rnpl';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useRnplPGResolution } from 'Hooks/reserveNowPayLater/useRnplPGResolution';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
+
+import { setReserveNowPayLater } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
 
@@ -36,16 +40,20 @@ const paymentLayout = css({
 export const PaymentSection = ({
 	isReserveNowPayLaterSelected,
 	isReserveNowPayLaterDisabled,
-	onRadioButtonToggle,
 }: {
 	isReserveNowPayLaterSelected: boolean;
 	isReserveNowPayLaterDisabled: boolean;
-	onRadioButtonToggle: (state: boolean) => void;
 }) => {
-	const { isReserveNowPayLaterFlowEnabled, getAmendableDateAndTime } =
-		useRnpl();
+	const dispatch = useDispatch();
+	const {
+		isReserveNowPayLaterFlowEnabled,
+		getAmendableDateAndTime,
+		getChargedOnDate,
+		tourgroupId,
+	} = useRnpl();
 	const { priceAsString } = useBreakupContext();
 	const containerRef = useRef<HTMLDivElement | null>(null);
+	const isRnplFlowEnabled = isReserveNowPayLaterFlowEnabled();
 
 	const isInView = useOnScreen({
 		ref: containerRef,
@@ -59,23 +67,32 @@ export const PaymentSection = ({
 		if (isInView) {
 			trackEvent({
 				eventName: 'Checkout Page Section Viewed',
-				Section: 'RNPL Option Selection',
+				Section: 'BNPL Option Selection',
 			});
 		}
 	}, [isInView]);
 
-	if (!isReserveNowPayLaterFlowEnabled) {
+	const { handlePaymentGatewayResolution } = useRnplPGResolution();
+
+	if (!isRnplFlowEnabled) {
 		return null;
 	}
 
 	const { amendableDate, amendableTime } = getAmendableDateAndTime() ?? {};
+	const { chargeDate, chargeTime } = getChargedOnDate(tourgroupId, true);
 
 	const onPaymentOptionSelected = (state: boolean) => {
 		trackEvent({
-			eventName: 'RNPL Option Selected',
-			Option: state ? 'RNPL' : 'Pay Now',
+			eventName: 'BNPL Option Selected',
+			Option: state ? 'BNPL' : 'Pay Now',
 		});
-		onRadioButtonToggle(state);
+		handlePaymentGatewayResolution(state);
+		dispatch(
+			setReserveNowPayLater({
+				id: tourgroupId,
+				isReserveNowPayLaterSelected: state,
+			}),
+		);
 	};
 
 	return (
@@ -126,8 +143,10 @@ export const PaymentSection = ({
 					desc={strings.formatString(
 						strings.RESERVE_NOW_PAY_LATER.RESERVE_NOW_DESC,
 						priceAsString,
-						amendableTime,
+						chargeDate,
+						chargeTime,
 						amendableDate,
+						amendableTime,
 					)}
 					onRadioButtonToggle={() => {
 						if (!isReserveNowPayLaterDisabled) {

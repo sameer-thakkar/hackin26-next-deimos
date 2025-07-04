@@ -205,15 +205,15 @@ const CheckoutWrapperWithRouter = withRouter(
 );
 
 const FunctionalCheckoutWrapper = (props: any) => {
-	const { cancellationPolicyInfoBasedOnTourId } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 	const { selectedTourId } = useBookingState();
-	const isCancellableTourId =
-		cancellationPolicyInfoBasedOnTourId?.[selectedTourId]?.cancellable;
 
 	return (
 		<CheckoutWrapperWithRouter
 			{...props}
-			isCancellableTourId={isCancellableTourId}
+			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
+				selectedTourId,
+			)}
 		/>
 	);
 };

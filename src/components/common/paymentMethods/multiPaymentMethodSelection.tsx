@@ -83,7 +83,6 @@ const StyledPaymentMethodCard = styled.div<{
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
-	$isReserveNowPayLaterSelected?: boolean;
 }>`
 	cursor: pointer;
 	padding: 1.25rem 1rem;
@@ -92,9 +91,8 @@ const StyledPaymentMethodCard = styled.div<{
 	gap: 1.5rem;
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 
-	${({ $hasOnlySinglePaymentMethod, $isReserveNowPayLaterSelected }) =>
-		($hasOnlySinglePaymentMethod || $isReserveNowPayLaterSelected) &&
-		'padding:0; '};
+	${({ $hasOnlySinglePaymentMethod }) =>
+		$hasOnlySinglePaymentMethod && 'padding:0; '};
 
 	svg {
 		align-self: center;
@@ -680,18 +678,35 @@ const MultiPaymentMethodSelection = ({
 			id={PAYMENT_METHODS_CONTAINER_ID}
 			$isRetryFlow={isRetryFlow}
 		>
-			<Text
-				as='h2'
-				color={colors.GREY_DS.G2}
-				typeSetLabel={TYPE_LABELS.HEADING_LARGE}
-				className='block'
-			>
-				{getPaymentSectionHeading({
-					hasOnlySinglePaymentMethod,
-					isReserveNowPayLaterSelected,
-					isRetryFlow,
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'column',
+					gap: 'space.4',
 				})}
-			</Text>
+			>
+				<Text
+					as='h2'
+					color={colors.GREY_DS.G2}
+					typeSetLabel={TYPE_LABELS.HEADING_LARGE}
+					className='block'
+				>
+					{getPaymentSectionHeading({
+						hasOnlySinglePaymentMethod,
+						isReserveNowPayLaterSelected,
+						isRetryFlow,
+					})}
+				</Text>
+				<Conditional if={isReserveNowPayLaterSelected}>
+					<Text
+						color={colors.GREY_DS.G2}
+						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
+						className='block number-of-methods'
+					>
+						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
+					</Text>
+				</Conditional>
+			</div>
 
 			<div
 				className={css({
@@ -709,15 +724,6 @@ const MultiPaymentMethodSelection = ({
 				/>
 
 				<div className={otherPaymentMethodStyles.container}>
-					<Conditional if={isReserveNowPayLaterSelected}>
-						<Text
-							color={colors.GREY_DS.G2}
-							typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
-							className='block number-of-methods'
-						>
-							{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
-						</Text>
-					</Conditional>
 					<Conditional if={showLabelForOtherPaymentMethod}>
 						<Text
 							align='left'
@@ -728,8 +734,9 @@ const MultiPaymentMethodSelection = ({
 					</Conditional>
 					<div
 						className={
-							hasOnlySinglePaymentMethod &&
-							firstPaymentMethod === PAYMENT_METHOD.CARD
+							(hasOnlySinglePaymentMethod &&
+								firstPaymentMethod === PAYMENT_METHOD.CARD) ||
+							isReserveNowPayLaterSelected
 								? otherPaymentMethodStyles.paymentMethodsContainerBase
 								: otherPaymentMethodStyles.paymentMethodsContainerWithBorder
 						}
@@ -751,7 +758,8 @@ const MultiPaymentMethodSelection = ({
 
 								const isSelected =
 									(paymentMethod === selectedPaymentMethod &&
-										!isSavedCardSelected) ||
+										(!isSavedCardSelected ||
+											isReserveNowPayLaterSelected)) ||
 									hasOnlySinglePaymentMethod; // Don't show card payment method as selected when a saved card is being used;
 
 								const showDivider =
@@ -905,8 +913,8 @@ const MultiPaymentMethodSelection = ({
 										</StyledPaymentMethodCard>
 										<Conditional
 											if={
-												showDivider ||
-												isReserveNowPayLaterSelected
+												showDivider &&
+												!isReserveNowPayLaterSelected
 											}
 										>
 											<HorizontalLine />
@@ -917,6 +925,9 @@ const MultiPaymentMethodSelection = ({
 						)}
 					</div>
 				</div>
+				<Conditional if={isReserveNowPayLaterSelected}>
+					<HorizontalLine />
+				</Conditional>
 			</div>
 		</StyledPaymentMethodsWrapper>
 	);

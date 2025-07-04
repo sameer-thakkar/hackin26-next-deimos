@@ -20,6 +20,7 @@ import {
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
 import { decrementAPICount, incrementAPICount } from 'Actions/apiCount';
+import { setReserveNowPayLater } from 'Actions/booking';
 import {
 	fetchedBreakup,
 	fetchingBreakup,
@@ -165,6 +166,15 @@ export const fetchBreakup =
 						timestamp,
 					}),
 				);
+
+				if (!isCombo && json?.priceBreakup?.pricePayable === 0) {
+					dispatch(
+						setReserveNowPayLater({
+							id,
+							isReserveNowPayLaterSelected: false,
+						}),
+					);
+				}
 			})
 			.catch(err => {
 				if (err.code === 'CAL-0120') {

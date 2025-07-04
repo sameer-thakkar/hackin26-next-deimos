@@ -700,8 +700,9 @@ export const getPaymentSectionHeading = ({
 	isRetryFlow?: boolean;
 }): string => {
 	switch (true) {
-		case hasOnlySinglePaymentMethod:
 		case isReserveNowPayLaterSelected:
+			return strings.RESERVE_NOW_PAY_LATER.PAYMENT_HEADING;
+		case hasOnlySinglePaymentMethod:
 			return strings.MWEB_CHECKOUT_PAGE.PAY_WITH_CARD_TYPE;
 		case isRetryFlow:
 			return strings.RETRY_PAYMENT.RETRY_PAYEMENT_WITH;

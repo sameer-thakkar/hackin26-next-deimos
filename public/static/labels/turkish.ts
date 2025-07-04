@@ -2053,6 +2053,29 @@ export const TR = {
 		SEE_MORE_CTA_LABEL: 'Diğer {0} gösteri',
 	},
 
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Rezervasyonu şimdi yap, sonra öde',
+		CANCEL_BEFORE:
+			'Bugün ödemesiz rezervasyonunu tamamla, {0} saat kala deneyimi iptal etme fırsatından yararlan!',
+		KNOW_MORE: 'Detaylı bilgi',
+		KNOW_MORE_DETAILS:
+			'Deneyim rezervasyonunuzu {0} karşılığında bugün yapın. Deneyim başlamadan {1} saat öncesine kadar ücretsiz iptal fırsatı.',
+		OPTION_AT_CHECKOUT: 'Bu seçeneği, ödeme sırasında seçebilirsiniz.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Rezervasyonu şimdi yap, sonra öde seçeneğini ödemede uygulayabilirsiniz',
+		WHEN_TO_PAY: 'Ödeme tarihinizi seçin',
+		PAY_NOW: 'Hemen öde',
+		RESERVE_NOW_DESC:
+			'Kartınızdan {1}, {2} tarihinde {0} tahsil edilecektir. {3} tarihi {4} yerel saatine kadar ücretsiz olarak iptal edebilirsiniz.',
+		PAYABLE_TODAY: 'Bugün ödenecek tutar',
+		PAYMENT_HEADING: 'Kredi kartı veya banka kartı ile onaylayın',
+		PAYMENT_TRUST: 'Kartınızdan bugün herhangi bir ücret alınmayacaktır.',
+		SOUNDS_GOOD: 'Harika, devam et',
+		BOOK_NOW_AT: 'Onayla - {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Ödeme {0} para biriminde ve toplam {1} tutarındadır. Bankanızın döviz kuruna bağlı olarak tutarda fark olabilir.',
+	},
+
 	RETRY_PAYMENT: {
 		HEADER_TITLE: 'REZERVASYON NO.: {0}',
 		PAYMENT_FAILED: 'Ödeme işlemi başarısız',

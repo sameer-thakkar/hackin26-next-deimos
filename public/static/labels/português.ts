@@ -2974,37 +2974,26 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	OPTIONS: 'Opções',
 	MEETING_POINT: 'Ponto de encontro',
 	RESERVE_NOW_PAY_LATER: {
-		BOOK_NOW_PAY_LATER: 'Reservar agora, pagar depois',
-		BOOK_NOW_AT: 'Reserve hoje por {0}',
-		LAST_DATE:
-			'Garanta seu lugar, não pague nada hoje e cancele gratuitamente até X horas antes da experiência.',
+		BOOK_NOW_PAY_LATER: 'Reserve agora, pague depois',
+		CANCEL_BEFORE:
+			'Garanta seu lugar, não pague nada hoje e cancele gratuitamente até {0} horas antes da experiência',
 		KNOW_MORE: 'Saiba mais',
-		PAY_NOTHING_TODAY: 'Não pague nada hoje',
-		PAY_NOTHING_TODAY_DESC:
-			'Garanta seu lugar sem custo adicional antes que os ingressos acabem.',
-		CANCEL_FREE: 'Cancele gratuitamente',
-		CANCEL_FREE_DETAIL: 'Até {0} horas antes da experiência.',
-		PAY_LATER: 'Pague quando quiser',
-		PAY_LATER_DETAIL:
-			'Ou deixe que a cobrança seja feita automaticamente após o prazo de cancelamento.',
-		NOTE: 'Observação',
-		NOTE_DETAIL:
-			'Escolha a opção <strong>Reservar agora, pagar depois</strong> ao finalizar a compra.',
+		KNOW_MORE_DETAILS:
+			'Reserve sua experiência em {0} hoje mesmo. Você pode cancelar gratuitamente até {1} horas antes do início da experiência.',
+		OPTION_AT_CHECKOUT: 'Você pode selecionar essa opção no checkout.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Disponibilidade no checkout de reservar agora e só pagar depois',
 		WHEN_TO_PAY: 'Escolha quando pagar',
 		PAY_NOW: 'Pagar agora',
 		RESERVE_NOW_DESC:
-			'A cobrança de {0} será feita após {1} (horário local) de {2}. Você pode cancelar gratuitamente antes disso.',
-		PAYABLE_TODAY: 'Você paga hoje',
-		PAYMENT_TRUST:
-			'Insira os dados do seu cartão para garantir a sua reserva. O valor não será cobrado hoje.',
-		UNAVAILABLE: 'Reservar hoje, pagar depois não está disponível',
-		UNAVAILABLE_DESC:
-			'Esta opção não está disponível para sua seleção. Escolha <strong>Pagar agora</strong> para concluir sua reserva.',
-		GOT_IT: 'Entendido',
-		CANCEL_ANYTIME:
-			'Garanta seu lugar, não pague nada hoje e cancele grátis a qualquer momento antes do início da experiência.',
-		BEFORE_THE_EXPERIENCE:
-			'A qualquer momento antes do início da experiência.',
+			'Cobraremos de seu cartão {0} em {1}, {2}. Você pode cancelar gratuitamente até {3}, {4}, horário local.',
+		PAYABLE_TODAY: 'Hoje você paga',
+		PAYMENT_HEADING: 'Confirme seu cartão de crédito ou débito',
+		PAYMENT_TRUST: 'Nada será cobrado no seu cartão hoje.',
+		SOUNDS_GOOD: 'Vamos nessa',
+		BOOK_NOW_AT: 'Confirme por {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Você pagará em {0} e o total será {1}. O valor total poderá variar de acordo com as taxas de câmbio do seu banco.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Dados da empresa',

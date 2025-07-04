@@ -2086,6 +2086,30 @@ export const PL = {
 		RETRY_PAYEMENT_WITH: 'Ponów płatność z',
 	},
 
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Rezerwuj teraz, zapłać później',
+		CANCEL_BEFORE:
+			'Zarezerwuj miejsce, nic dziś nie płacąc, i anuluj za darmo do {0} godz. przed aktywnością.',
+		KNOW_MORE: 'Czytaj dalej',
+		KNOW_MORE_DETAILS:
+			'Zarezerwuj wycieczkę w cenie {0} już dziś. Anuluj bezpłatnie do {1} godzin przed rozpoczęciem wycieczki.',
+		OPTION_AT_CHECKOUT:
+			'Możesz wybrać tę opcję podczas finalizacji zamówienia.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Opcja „rezerwuj teraz, zapłać później” dostępna podczas finalizacji zamówienia',
+		WHEN_TO_PAY: 'Wybierz, kiedy chcesz zapłacić',
+		PAY_NOW: 'Zapłać teraz',
+		RESERVE_NOW_DESC:
+			'Obciążymy Twoją kartę kwotą {0} w dniu {1}, {2}. Możesz anulować bezpłatnie do {3}, {4} czasu lokalnego.',
+		PAYABLE_TODAY: 'Dzisiaj płacisz',
+		PAYMENT_HEADING: 'Potwierdź za pomocą karty kredytowej lub debetowej',
+		PAYMENT_TRUST: 'Twoja karta nie zostanie dziś obciążona.',
+		SOUNDS_GOOD: 'W porządku',
+		BOOK_NOW_AT: 'Potwierdź za {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Zapłacisz kwotę {1} w {0}. Całkowita zapłacona kwota może się nieco różnić ze względu na kurs wymiany walut Twojego banku.',
+	},
+
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Dane firmy',
 		LEGAL_INFO: {

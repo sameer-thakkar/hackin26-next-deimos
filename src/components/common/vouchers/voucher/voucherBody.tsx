@@ -119,6 +119,7 @@ const VoucherBody = ({
 		pickupLocation,
 		deliveryType,
 		bookingInsurance,
+		voucherVisibility,
 	} = bookingDetails;
 	const {
 		parentTourGroupName,
@@ -207,12 +208,17 @@ const VoucherBody = ({
 			)
 		);
 	}, [redemptionInstructionV2]);
-
 	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
 	const {
 		toHide: hideProtectedTicket,
 		protectedUntil: hideUntilProtectedTicket,
-	} = getHideProtectedTicket(bookingStartTime, bookingInsurance as any) || {};
+	} =
+		getHideProtectedTicket({
+			voucherVisibility,
+			lang: language,
+			date: bookingStartTime,
+			bookingInsurance,
+		}) || {};
 
 	return (
 		<VoucherContainer data-testid='qaid-voucher-container'>

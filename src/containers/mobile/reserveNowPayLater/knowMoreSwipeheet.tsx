@@ -1,8 +1,6 @@
-import { Button } from '@headout/eevee';
+import { Button, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import DangerousHTML from 'Components/common/dangerousHTML';
-import { Details } from 'Components/desktop/reserveNowPayLater/knowMoreModal';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
 import { WalletModalMedium } from 'Assets/svg/rnpl';
@@ -13,7 +11,7 @@ import { strings } from 'Constants/strings';
 
 const swipesheetLayout = css({
 	//Overrides the zIndex set by bottomBar
-	zIndex: 1001,
+	zIndex: 1000003,
 
 	'& .overflow-container': {
 		position: 'relative',
@@ -26,10 +24,10 @@ const layout = css({
 	marginLeft: 'space.24',
 	marginRight: 'space.24',
 	marginTop: 28,
-	marginBottom: 'space.32',
+	marginBottom: 'space.24',
 	display: 'flex',
 	flexDirection: 'column',
-	gap: 'space.16',
+	gap: 'space.12',
 });
 
 const buttonLayout = css({
@@ -46,36 +44,25 @@ const headingLayout = css({
 	alignItems: 'center',
 });
 
-const noteLayout = css({
-	display: 'flex',
-	flexDirection: 'column',
-	gap: 'space.2',
-	padding: 'space.12',
-	backgroundColor: 'rgba(255, 248, 229, 1)',
-	borderRadius: '8px',
-});
-
 export const KnowMoreSwipeSheet = ({
 	isOpen,
 	onClose,
+	tourId,
 }: {
 	isOpen: boolean;
 	onClose: () => void;
+	tourId?: undefined;
 }) => {
 	const {
 		isReserveNowPayLaterFlowEnabled,
 		getCanellationText,
-		cancellableUpto,
+		pricePayableToday,
 	} = useRnpl();
-
-	if (!isReserveNowPayLaterFlowEnabled) {
-		return null;
-	}
 
 	return (
 		<div className={swipesheetLayout}>
 			<PopUpSlide
-				visible={isOpen}
+				visible={isOpen && isReserveNowPayLaterFlowEnabled(tourId)}
 				onClose={onClose}
 				isSelectorModal
 				fullHeight={false}
@@ -86,14 +73,28 @@ export const KnowMoreSwipeSheet = ({
 						<div className={headingLayout}>
 							<div
 								className={css({
-									textStyle: 'heading.regular',
-									color: 'rgba(0, 68, 82, 1)',
+									display: 'flex',
+									flexDirection: 'column',
 								})}
 							>
-								{
-									strings.RESERVE_NOW_PAY_LATER
-										.BOOK_NOW_PAY_LATER
-								}
+								<Text
+									color='core.oceanblue.900'
+									textStyle='heading.regular'
+								>
+									{
+										strings.RESERVE_NOW_PAY_LATER
+											.BOOK_NOW_PAY_LATER
+									}
+								</Text>
+								<Text
+									textStyle='ui.label.small.heavy'
+									color='core.oceanblue.900'
+								>
+									{
+										strings.RESERVE_NOW_PAY_LATER
+											.OPTION_AT_CHECKOUT
+									}
+								</Text>
 							</div>
 							<div>
 								<WalletModalMedium />
@@ -101,45 +102,25 @@ export const KnowMoreSwipeSheet = ({
 						</div>
 						<div
 							className={css({
-								borderBottom:
-									'1px solid rgba(240, 240, 240, 1)',
+								borderBottom: '1px solid',
+								borderColor: 'core.grey.200',
 							})}
 						/>
-						<Details
-							cancellationText={getCanellationText()}
-							cancellableUpto={cancellableUpto}
-						/>
-						<div className={noteLayout}>
-							<div
-								className={css({
-									textStyle: 'ui.label.regular.heavy',
-									color: 'rgba(0, 0, 0, 1)',
-								})}
-							>{`${strings.RESERVE_NOW_PAY_LATER.NOTE}:`}</div>
-							<div
-								className={css({
-									textStyle: 'ui.label.small',
-									color: 'rgba(68, 68, 68, 1)',
-
-									'& strong': {
-										textStyle: 'ui.label.small.heavy',
-									},
-								})}
-							>
-								<DangerousHTML
-									html={
-										strings.RESERVE_NOW_PAY_LATER
-											.NOTE_DETAIL
-									}
-								/>
-							</div>
-						</div>
+						<Text textStyle='para.regular' color='core.grey.800'>
+							{strings.formatString(
+								strings.RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS,
+								pricePayableToday,
+								getCanellationText(tourId),
+							)}
+						</Text>
 					</div>
 					<div className={buttonLayout}>
 						<Button
 							as='button'
 							size='medium'
-							primaryText={strings.RESERVE_NOW_PAY_LATER.GOT_IT}
+							primaryText={
+								strings.RESERVE_NOW_PAY_LATER.SOUNDS_GOOD
+							}
 							variant='primary'
 							state='default'
 							btnType='black'

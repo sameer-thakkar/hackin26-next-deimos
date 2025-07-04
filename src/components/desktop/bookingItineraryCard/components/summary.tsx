@@ -347,6 +347,7 @@ export const Summary = ({
 			billableCurrencyCode,
 			billableCurrencyName,
 			billablePriceAsString,
+			isPayLater: !!isReserveNowPayLaterSelected,
 		});
 
 	return (

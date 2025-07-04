@@ -659,3 +659,15 @@ export const setAllBookingUserFields = (
 		tourId,
 	};
 };
+
+export const setReserveNowPayLater = ({
+	id,
+	isReserveNowPayLaterSelected,
+}: {
+	id: string | number;
+	isReserveNowPayLaterSelected: boolean;
+}) => ({
+	id: String(id),
+	isReserveNowPayLaterSelected,
+	type: ActionTypes.SET_RESERVE_NOW_PAY_LATER,
+});

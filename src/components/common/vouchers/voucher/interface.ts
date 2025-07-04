@@ -227,6 +227,17 @@ export interface TVoucherData {
 			};
 			status: string;
 		};
+		voucherVisibility?: {
+			shouldHide: boolean;
+			hideUntil?: {
+				timestampUTC: string;
+				timestampLocal: {
+					timestamp: string;
+					timezone: string;
+				};
+			};
+			hideReasons?: string[];
+		};
 	};
 	isDummy: boolean;
 	pages?: number;

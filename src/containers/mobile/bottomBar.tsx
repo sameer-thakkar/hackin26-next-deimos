@@ -143,7 +143,7 @@ export const StyledBottomBar = styled.div<{
 		gap: 4px;
 		color: rgba(0, 68, 82, 1);
 		position: absolute;
-		top: -37px;
+		top: -33px;
 		display: flex;
 		align-items: center;
 	}
@@ -503,14 +503,17 @@ const BottomBarElements = ({
 			$showOnlyCta={showOnlyCta}
 		>
 			<Conditional
-				if={isReserveNowPayLaterFlowEnabled && shouldRenderRnplBanner}
+				if={shouldRenderRnplBanner && isReserveNowPayLaterFlowEnabled()}
 			>
 				<div className='rnpl-banner'>
 					<div>
 						<WalletSmall />
 					</div>
 					<div>
-						{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
+						{
+							strings.RESERVE_NOW_PAY_LATER
+								.BOOK_NOW_PAY_LATER_AT_CHECKOUT
+						}
 					</div>
 				</div>
 			</Conditional>

@@ -9,6 +9,7 @@ export const getBillableCurrencyMessageAndDescription = ({
 	billableCurrencyCode,
 	billableCurrencyName,
 	billablePriceAsString,
+	isPayLater = false,
 }: {
 	showUserBillableCurrency: boolean;
 	userBillableCurrency: any;
@@ -18,6 +19,7 @@ export const getBillableCurrencyMessageAndDescription = ({
 	billableCurrencyCode: string;
 	billableCurrencyName: string;
 	billablePriceAsString: string;
+	isPayLater?: boolean;
 }) => {
 	let toolTipMessage = null,
 		toolTipDescription = null;
@@ -26,21 +28,33 @@ export const getBillableCurrencyMessageAndDescription = ({
 			strings.CP_BILLABLE.CURRENCY,
 			userBillableCurrencyCode,
 		);
-		toolTipDescription = strings.formatString(
-			strings.CP_BILLABLE.DESCRIPTION,
-			<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
-			<b>{userBillablePriceAsString}</b>,
-		);
+		toolTipDescription = isPayLater
+			? strings.formatString(
+					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+					<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
+					<b>{userBillablePriceAsString}</b>,
+			  )
+			: strings.formatString(
+					strings.CP_BILLABLE.DESCRIPTION,
+					<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
+					<b>{userBillablePriceAsString}</b>,
+			  );
 	} else if (billableCurrency) {
 		toolTipMessage = strings.formatString(
 			strings.CP_BILLABLE.CURRENCY,
 			billableCurrencyCode,
 		);
-		toolTipDescription = strings.formatString(
-			strings.CP_BILLABLE.DESCRIPTION,
-			<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-			<b>{billablePriceAsString}</b>,
-		);
+		toolTipDescription = isPayLater
+			? strings.formatString(
+					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
+					<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
+					<b>{billablePriceAsString}</b>,
+			  )
+			: strings.formatString(
+					strings.CP_BILLABLE.DESCRIPTION,
+					<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
+					<b>{billablePriceAsString}</b>,
+			  );
 	}
 
 	return {

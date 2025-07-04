@@ -222,9 +222,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		showLoader: true,
 		isTimeUpTracked: false,
 		livePriceCheckInProgress: false,
-		isReserveNowPayLaterSelected: false,
 		isReserveNowPayLaterDisabled: false,
-		isReserveNowPayLaterFailureModalOpen: false,
 		savedCardDetails: {
 			savedCardId: undefined,
 			tokenizedCvv: '',
@@ -414,12 +412,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentCard: { saveCardCheckboxState },
 		} = this.props;
 		const { id } = product;
-		const {
-			paymentMethod,
-			userSubscribed,
-			isReserveNowPayLaterSelected,
-			savedCardDetails,
-		} = this.state;
+		const { paymentMethod, userSubscribed, savedCardDetails } = this.state;
 		const flowType = getAnalyticsFlowType(product);
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
@@ -475,14 +468,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 				? 'SAVED_CARD'
 				: paymentMethod,
 			'Payment Attempt': 'Original',
-			Is_RNPL_Variant: isCancellableTourId,
+			'Is BNPL Variant': isCancellableTourId,
 			[ANALYTICS_PROPERTIES.POSITION]: position,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				paymentMethodInfo?.paymentGatewayType,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
 				paymentMethodInfo?.paymentGateway,
 			[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]:
-				isReserveNowPayLaterSelected
+				booking?.isReserveNowPayLaterSelected
 					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
 					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
@@ -736,10 +729,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
 				}),
-				[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]: this.state
-					.isReserveNowPayLaterSelected
-					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
-					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
+				[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]:
+					booking?.isReserveNowPayLaterSelected
+						? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+						: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			});
 		},
 		1000,
@@ -758,6 +751,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paymentCard,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
+			booking,
 		} = this.props;
 		const {
 			forceValidate,
@@ -831,6 +825,9 @@ export class ProductMainCheckout extends Component<Props, State> {
 					isMobile
 					onFieldFocusCb={deSelectSavedCard}
 					resetCardDetails={resetCardDetails()}
+					disableSaveCardsCheckbox={
+						!!booking?.isReserveNowPayLaterSelected
+					}
 				/>
 			);
 		}
@@ -850,6 +847,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 			savedCards,
+			booking,
 		} = this.props;
 		const { forceValidate, paymentMethod, savedCardDetails } = this.state;
 
@@ -915,7 +913,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 					isMobile
 					savedCards={savedCards}
 					isReserveNowPayLaterSelected={
-						this.state.isReserveNowPayLaterSelected
+						booking?.isReserveNowPayLaterSelected
 					}
 				/>
 			</div>
@@ -989,7 +987,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 				originalTimezone: timeZone,
 				targetTimezone: 'UTC',
 			}),
-			Is_RNPL_Variant: isCancellableTourId,
+			'Is BNPL Variant': isCancellableTourId,
 			[ANALYTICS_PROPERTIES.TOUR_ID]: booking?.selectedTourId,
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,

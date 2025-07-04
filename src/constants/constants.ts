@@ -730,6 +730,11 @@ export const PAYMENT_METHOD = {
 	AFFIRM: 'AFFIRM',
 } as const;
 
+export const PAYMENT_PLAN = {
+	PAY_NOW: 'PAY_NOW',
+	BOOK_NOW_PAYLATER: 'BOOK_NOW_PAYLATER',
+} as const;
+
 export type TPaymentMethod =
 	(typeof PAYMENT_METHOD)[keyof typeof PAYMENT_METHOD];
 
@@ -1149,6 +1154,7 @@ export const QUERY_PARAM = {
 	GOOGLE_CAMPAIGN_ID: 'gclid',
 	FACEBOOK_CAMPAIGN_ID: 'fbclid',
 	BING_CAMPAIGN_ID: 'msclkid',
+	PAYMENT_PLAN: 'paymentPlan',
 };
 
 export const LSCACHE_PARAM = {
@@ -3910,8 +3916,6 @@ export const CURATED_HEADER_COLLECTION_IDS = [
 	1892, 1876, 533, 535, 1516, 252, 1894, 1487, 3732, 3640, 1456, 2862, 2660,
 	1173, 269, 1651,
 ];
-
-export const RESERVE_NOW_PAY_LATER_ALLOWED_TGIDS: number[] = [];
 
 export const BROADWAY_SECTION_STATES = {
 	DATE: 'date',

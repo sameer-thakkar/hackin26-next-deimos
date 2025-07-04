@@ -4,7 +4,6 @@ import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
@@ -38,8 +37,6 @@ import {
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-
-import TYPE_LABELS from 'Static/typography/labels';
 
 const PaymentLayout = styled(FormFieldsLayout)<{
 	$hasOnlySinglePaymentMethod: boolean;
@@ -76,10 +73,6 @@ const Heading = styled(HeadingSmall)`
 	display: flex;
 	flex-direction: column;
 	gap: 6px;
-
-	.total-payment-available {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
 `;
 
 const RadioButtonWrapper = styled.div`
@@ -209,20 +202,32 @@ const MobileMultiPaymentMethodSelection = ({
 			ref={containerRef}
 			$hasOnlySinglePaymentMethod={hasOnlySinglePaymentMethod}
 		>
-			<Heading>
-				<h3 data-qa-marker='card-deatils-header'>
-					{getPaymentSectionHeading({
-						hasOnlySinglePaymentMethod,
-						isReserveNowPayLaterSelected,
-						isRetryFlow,
-					})}
-				</h3>
+			<div
+				className={css({
+					display: 'flex',
+					flexDirection: 'column',
+					gap: 'space.2',
+				})}
+			>
+				<Heading>
+					<h3 data-qa-marker='card-deatils-header'>
+						{getPaymentSectionHeading({
+							hasOnlySinglePaymentMethod,
+							isReserveNowPayLaterSelected,
+							isRetryFlow,
+						})}
+					</h3>
+				</Heading>
 				<Conditional if={isReserveNowPayLaterSelected}>
-					<div className='total-payment-available'>
+					<Text
+						textStyle='ui.label.small'
+						color='core.grey.800'
+						align='left'
+					>
 						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
-					</div>
+					</Text>
 				</Conditional>
-			</Heading>
+			</div>
 
 			<div
 				className={css({
@@ -309,8 +314,9 @@ const OtherPaymentMethodSelection = ({
 			</Conditional>
 			<div
 				className={
-					hasOnlySinglePaymentMethod &&
-					selectedPaymentMethod === PAYMENT_METHOD.CARD
+					(hasOnlySinglePaymentMethod &&
+						selectedPaymentMethod === PAYMENT_METHOD.CARD) ||
+					isReserveNowPayLaterSelected
 						? otherPaymentMethodStyles.paymentMethodsContainer.base
 						: otherPaymentMethodStyles.paymentMethodsContainer
 								.withBorder
@@ -333,7 +339,8 @@ const OtherPaymentMethodSelection = ({
 
 						const isSelected =
 							(paymentMethod === selectedPaymentMethod &&
-								!isSavedCardSelected) ||
+								(!isSavedCardSelected ||
+									isReserveNowPayLaterSelected)) ||
 							hasOnlySinglePaymentMethod; // Don't show card payment method as selected when a saved card is being used;
 
 						const showDivider =
@@ -436,7 +443,12 @@ const OtherPaymentMethodSelection = ({
 										</Conditional>
 									</Conditional>
 								</PaymentContent>
-								<Conditional if={showDivider}>
+								<Conditional
+									if={
+										showDivider &&
+										!isReserveNowPayLaterSelected
+									}
+								>
 									<HorizontalLine />
 								</Conditional>
 							</>

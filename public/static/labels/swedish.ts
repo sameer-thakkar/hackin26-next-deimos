@@ -2066,6 +2066,29 @@ export const SV = {
 		RETRY_PAYEMENT_WITH: 'Försök att betala igen med',
 	},
 
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Boka nu och betala senare',
+		CANCEL_BEFORE:
+			'Lock in your spot, pay nothing today, and cancel for free up to {0} hours before the experience.',
+		KNOW_MORE: 'Know more',
+		KNOW_MORE_DETAILS:
+			'Boka din upplevelse för {0} redan idag. Avboka kostnadsfritt upp till {1} timmar innan upplevelsen börjar.',
+		OPTION_AT_CHECKOUT: 'Du kan välja det här alternativet i kassan.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Du kan välja att boka nu och betala senare i kassan.',
+		WHEN_TO_PAY: 'Select when to pay',
+		PAY_NOW: 'Pay now',
+		RESERVE_NOW_DESC:
+			'Vi debiterar ditt kort på {0} den {1}, {2}. Du kan avboka kostnadsfritt fram till {3}, {4} lokal tid.',
+		PAYABLE_TODAY: 'You pay today',
+		PAYMENT_HEADING: 'Bekräfta med kredit- eller betalkort.',
+		PAYMENT_TRUST: "Your card won't be charged today.",
+		SOUNDS_GOOD: 'Sounds good',
+		BOOK_NOW_AT: 'Bekräfta vid {0}',
+		BILLABLE_CURRENCY_WARNING:
+			"You will be paying in {0} and your total will be {1}. The total you pay could differ slightly according to your bank's exchange rates.",
+	},
+
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Företagsuppgifter',
 		LEGAL_INFO: {

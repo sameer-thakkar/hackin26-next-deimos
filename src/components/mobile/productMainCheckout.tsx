@@ -99,13 +99,6 @@ const LivePriceModal = dynamic(
 		),
 );
 
-const ReserveNowPayLaterFailureModal = dynamic(() =>
-	import(
-		/* webpackChunkName: 'ReserveNowPayLaterFailureModal' */
-		'Components/common/reserveNowPayLater/failureModal'
-	).then(module => module.ReserveNowPayLaterFailureModal),
-);
-
 const VendorDetailSwipeSheet = dynamic(() =>
 	import(
 		/* webpackChunkName: 'VendorDetail' */
@@ -181,9 +174,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		showLoader: true,
 		livePriceCheckInProgress: false,
 		isVendorSwipeSheetOpen: false,
-		isReserveNowPayLaterSelected: false,
 		isReserveNowPayLaterDisabled: false,
-		isReserveNowPayLaterFailureModalOpen: false,
 		savedCardDetails: {
 			savedCardId: undefined,
 			tokenizedCvv: '',
@@ -628,17 +619,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		if (!bookingDataValidity?.isValid) return;
 
 		if (bookingDataValidity.isValid) {
-			if (this.state.isReserveNowPayLaterSelected) {
-				trackEvent({
-					eventName: 'Checkout Page Drawer Opened',
-					'Drawer Type': 'RNPL Unavailable',
-				});
-
-				return this.setState({
-					isReserveNowPayLaterFailureModalOpen: true,
-				});
-			}
-
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
 				return this.performLivePriceCheck();
 			}
@@ -835,8 +815,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			showLoader,
 			livePriceCheckInProgress,
 			isVendorSwipeSheetOpen,
-			isReserveNowPayLaterFailureModalOpen,
-			isReserveNowPayLaterSelected,
 		} = this.state;
 
 		const { selectedDate, selectedTime, selectedTourId } = booking;
@@ -965,7 +943,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 										isPayPalSelected,
 										isGooglePaySelected,
 										callToAction:
-											isReserveNowPayLaterSelected
+											booking?.isReserveNowPayLaterSelected
 												? strings.formatString(
 														strings
 															.RESERVE_NOW_PAY_LATER
@@ -985,7 +963,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						}
 						showTimerStrip={showTimer}
 						isReserveNowPayLaterSelected={
-							isReserveNowPayLaterSelected
+							booking?.isReserveNowPayLaterSelected
 						}
 						isReserveNowPayLaterDisabled={
 							this.state.isReserveNowPayLaterDisabled
@@ -1014,21 +992,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					</BookingUserDetails>
 
 					<FlexibleCancellationToggle isMobile />
-					<PaymentSection
-						isReserveNowPayLaterSelected={
-							this.state.isReserveNowPayLaterSelected
-						}
-						isReserveNowPayLaterDisabled={
-							this.state.isReserveNowPayLaterDisabled
-						}
-						onRadioButtonToggle={state => {
-							this.setState({
-								isReserveNowPayLaterSelected: state,
-							});
-						}}
-					/>
-
-					<Conditional if={pricePayable}>
+					<Conditional if={pricePayable > 0}>
+						<PaymentSection
+							isReserveNowPayLaterSelected={
+								booking?.isReserveNowPayLaterSelected
+							}
+							isReserveNowPayLaterDisabled={
+								this.state.isReserveNowPayLaterDisabled
+							}
+						/>
 						{this.getPaymentSection()}
 					</Conditional>
 					<CheckoutFootnote
@@ -1082,22 +1054,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							}}
 						/>
 					</Conditional>
-					<ReserveNowPayLaterFailureModal
-						isMobile
-						isOpen={isReserveNowPayLaterFailureModalOpen}
-						onClose={() => {
-							trackEvent({
-								eventName: 'Checkout Page Drawer Closed',
-								'Drawer Type': 'RNPL Unavailable',
-							});
-
-							this.setState({
-								isReserveNowPayLaterSelected: false,
-								isReserveNowPayLaterDisabled: true,
-								isReserveNowPayLaterFailureModalOpen: false,
-							});
-						}}
-					/>
 					<VendorDetailSwipeSheet
 						onClose={() => {
 							trackEvent({

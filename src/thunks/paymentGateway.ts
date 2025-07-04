@@ -22,6 +22,7 @@ import {
 } from 'Actions/paymentGateway';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
+import type { PAYMENT_PLAN } from 'Constants/constants';
 import {
 	CUSTOM_HEADER,
 	GOOGLE_PAY,
@@ -38,17 +39,23 @@ export const fetchPaymentGateway =
 		userCountryCode,
 		cookies,
 		merchantInfo,
+		paymentPlan,
+		signal,
+		cleanupHandler,
 	}: {
 		ids: (string | number)[];
 		lang?: string;
 		tourCity: string;
 		userCountryCode: string;
+		paymentPlan?: keyof typeof PAYMENT_PLAN;
 		cookies: Record<string, string>;
 		merchantInfo?: {
 			merchantId: string;
 			merchantOrigin: string;
 			authJwt: string;
 		};
+		signal?: AbortSignal;
+		cleanupHandler?: () => void;
 	}) =>
 	async (dispatch: (...args: any[]) => void, getState: any) => {
 		const state: mappedStateTypes = getState();
@@ -73,6 +80,7 @@ export const fetchPaymentGateway =
 			...(userCountryCode && { userCountry: userCountryCode }),
 			...(applePaySupport && { applePaySupport }),
 			...(googlePaySupport && { googlePaySupport }),
+			...(paymentPlan && { paymentPlan }),
 		};
 		const url = `${baseUrl}?${getStringifiedQueryFromObject(query, {
 			sort: false,
@@ -97,7 +105,7 @@ export const fetchPaymentGateway =
 			return;
 		}
 
-		return fetch(url, { headers: customHeaders })
+		return fetch(url, { headers: customHeaders, signal })
 			.then(response => response.json())
 			.then(json => {
 				const supportedPaymentMethods = [
@@ -146,6 +154,9 @@ export const fetchPaymentGateway =
 					err,
 				);
 				notify.showNetworkError(err);
+			})
+			.finally(() => {
+				cleanupHandler?.();
 			});
 	};
 

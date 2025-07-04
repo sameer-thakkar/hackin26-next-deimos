@@ -330,6 +330,10 @@ const SelectScreen = ({
 
 	const [isBreakupFetching, toggleBreakupFetching] = useState(false);
 	const [isKnowMoreModalVisible, setIsKnowMoreModalVisible] = useState(false);
+	const showCancellationPolicyForTourId = useRef<number | undefined>(
+		undefined,
+	);
+
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -375,10 +379,9 @@ const SelectScreen = ({
 	);
 
 	const {
-		shouldTrackReserveNowPayLater,
 		isReserveNowPayLaterFlowEnabled,
 		getCanellationText,
-		cancellableUpto,
+		pricePayableToday,
 	} = useRnpl();
 
 	useLayoutEffect(() => {
@@ -392,15 +395,6 @@ const SelectScreen = ({
 				?.classList.remove('remove-min-height');
 		};
 	}, [product]);
-
-	useEffect(() => {
-		if (shouldTrackReserveNowPayLater) {
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.RESERVE_NOW_PAY_LATER_DWEB,
-				hsid,
-			);
-		}
-	}, [shouldTrackReserveNowPayLater]);
 
 	useEffect(() => {
 		if (isOpenDated || showPaxOnSelectScreen) {
@@ -684,13 +678,16 @@ const SelectScreen = ({
 		);
 	};
 
-	const openKnowMoreModal = (opened: string) => {
+	const openKnowMoreModal = (opened: string, tourId?: number) => {
 		trackEvent({
 			eventName: 'Select Page Drawer Open',
-			'Drawer Type': 'RNPL Know More',
+			'Drawer Type': 'BNPL Know More',
 			'Opened Via': opened,
 		});
 
+		if (tourId) {
+			showCancellationPolicyForTourId.current = tourId;
+		}
 		setIsKnowMoreModalVisible(true);
 	};
 
@@ -771,8 +768,8 @@ const SelectScreen = ({
 						isPriceFetchInProgress={isPriceFetchInProgress}
 						filterValue={filterValue}
 						filterType={filterType}
-						openRnplKnowMoreModal={() =>
-							openKnowMoreModal('RNPL Variant Descriptor')
+						openRnplKnowMoreModal={(tourId: number) =>
+							openKnowMoreModal('RNPL Variant Descriptor', tourId)
 						}
 					/>
 				</Conditional>
@@ -1102,17 +1099,26 @@ const SelectScreen = ({
 							calendarOpenByDefault={isLtt && !selectedDate}
 							isLtt={isLtt}
 						/>
-						<Conditional if={isReserveNowPayLaterFlowEnabled}>
+						<Conditional
+							if={
+								hasSingleVariant &&
+								isReserveNowPayLaterFlowEnabled()
+							}
+						>
 							<RnplBanner
 								openKnowMoreModal={() =>
-									openKnowMoreModal('RNPL Banner')
+									openKnowMoreModal(
+										'RNPL Banner',
+										selectedTourId,
+									)
 								}
 							/>
 						</Conditional>
 						<Conditional if={shouldShowDateLevelBooster}>
 							<div
 								className={
-									isReserveNowPayLaterFlowEnabled
+									hasSingleVariant &&
+									isReserveNowPayLaterFlowEnabled()
 										? css({
 												'& > div:first-child': {
 													marginTop: 0,
@@ -1232,13 +1238,16 @@ const SelectScreen = ({
 					onClose={() => {
 						trackEvent({
 							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'RNPL Know More',
+							'Drawer Type': 'BNPL Know More',
 						});
 
+						showCancellationPolicyForTourId.current = undefined;
 						setIsKnowMoreModalVisible(false);
 					}}
-					cancellationText={getCanellationText()}
-					cancellableUpto={cancellableUpto}
+					cancellationText={getCanellationText(
+						showCancellationPolicyForTourId.current,
+					)}
+					pricePayableToday={pricePayableToday}
 				/>
 			</Conditional>
 		</div>

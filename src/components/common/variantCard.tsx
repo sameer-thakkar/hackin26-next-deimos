@@ -126,11 +126,12 @@ const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	}
 `;
 
-export const CardHead = styled.div<{ hideBody: boolean }>`
+const CardHead = styled.div<{ $hideBody: boolean; $hasBnplStrip: boolean }>`
 	display: grid;
-	grid-template-rows: auto 1fr auto;
+	grid-template-rows: ${({ $hasBnplStrip }) =>
+		$hasBnplStrip ? 'auto 1fr auto auto' : 'auto 1fr auto'};
 	grid-row-gap: 1rem;
-	flex-grow: ${({ hideBody }) => hideBody && 1};
+	flex-grow: ${({ $hideBody }) => $hideBody && 1};
 	height: 100%;
 
 	.variant-level-booster {
@@ -159,7 +160,6 @@ const ReserveNowPayLaterBlock = styled.div`
 	margin-left: -1rem;
 	height: 31px;
 	color: rgba(0, 68, 82, 1);
-	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
 	text-decoration: underline;
 	text-transform: none;
 	padding: 0.25rem 1rem;
@@ -171,10 +171,6 @@ const ReserveNowPayLaterBlock = styled.div`
 		rgba(214, 248, 255, 0.2) 75%,
 		rgba(214, 248, 255, 0) 100%
 	);
-
-	& > button {
-		text-align: left;
-	}
 `;
 
 type INextAvailableBoosterProps = {
@@ -249,17 +245,10 @@ const VariantCard = ({
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
 	const [isDraggingCardFromButton, setIsDraggingCardFromButton] =
 		useState(false);
-	const {
-		isReserveNowPayLaterFlowEnabled,
-		cancellationPolicyInfoBasedOnTourId,
-	} = useRnpl();
-	const isCancellableTourId =
-		cancellationPolicyInfoBasedOnTourId?.[tourId]?.cancellable;
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 
 	const shouldShowRnplStrip =
-		isAvailable &&
-		isReserveNowPayLaterFlowEnabled &&
-		cancellationPolicyInfoBasedOnTourId?.[tourId]?.cancellable;
+		isAvailable && isReserveNowPayLaterFlowEnabled(tourId);
 
 	const { width: windowWidth } = useWindowSize();
 	const showClosestAvailable =
@@ -450,7 +439,7 @@ const VariantCard = ({
 				'Tour Entry Time': getEntryTimeType(),
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
-				Is_RNPL_Variant: isCancellableTourId,
+				'Is BNPL Variant': shouldShowRnplStrip,
 				...scarcityBoostersProperties,
 			});
 		}
@@ -561,7 +550,10 @@ const VariantCard = ({
 				isAvailable ? 'available' : 'soldout'
 			}`}
 		>
-			<CardHead hideBody={hideVariantDetails}>
+			<CardHead
+				$hideBody={hideVariantDetails}
+				$hasBnplStrip={shouldShowRnplStrip}
+			>
 				<Conditional
 					if={
 						((!showDateLevelLikelyToSellOutBooster &&
@@ -592,9 +584,10 @@ const VariantCard = ({
 				</Conditional>
 				<div
 					className={css({
-						display: 'flex',
-						flexDirection: 'column',
-						gap: 'space.6',
+						display: 'grid',
+						gridTemplateRows: 'subgrid',
+						gridRowStart: shouldShowRnplStrip ? 'span 2' : 'span 1',
+						alignItems: 'end',
 					})}
 				>
 					<TextBlock
@@ -622,7 +615,13 @@ const VariantCard = ({
 							<div>
 								<WalletSmall />
 							</div>
-							<button onClick={openRnplKnowMoreModal}>
+							<button
+								onClick={() => openRnplKnowMoreModal(tourId)}
+								className={css({
+									textStyle: 'ui.label.small.heavy',
+									textAlign: 'left',
+								})}
+							>
 								{
 									strings.RESERVE_NOW_PAY_LATER
 										.BOOK_NOW_PAY_LATER

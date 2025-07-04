@@ -2060,6 +2060,29 @@ export const NO = {
 		RETRY_PAYEMENT_WITH: 'Forsøk å betale igjen med',
 	},
 
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: 'Bestill nå, betal senere',
+		CANCEL_BEFORE:
+			'Bestill nå uten å betale noe. Du kan avbestille gratis inntil {0} timer før opplevelsen starter.',
+		KNOW_MORE: 'Mer informasjon',
+		KNOW_MORE_DETAILS:
+			'Bestill opplevelsen for {0} i dag. Avbestill gratis inntil {1} timer før opplevelsen starter.',
+		OPTION_AT_CHECKOUT: 'Du kan velge dette alternativet i kassen.',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT:
+			'Bestill nå, betal senere er tilgjengelig i kassen',
+		WHEN_TO_PAY: 'Vælg, hvornår du vil betale',
+		PAY_NOW: 'Betal nå',
+		RESERVE_NOW_DESC:
+			'Vi belaster kortet ditt {0} {1}, {2}. Du kan avbestille gratis frem til {3}, {4} lokal tid.',
+		PAYABLE_TODAY: 'Beløp som skal betales i dag',
+		PAYMENT_HEADING: 'Bekreft med kreditt- eller debetkort',
+		PAYMENT_TRUST: 'Kortet ditt vil ikke bli belastet i dag.',
+		SOUNDS_GOOD: 'Enig',
+		BOOK_NOW_AT: 'Bekreft {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'Du betaler i {0}, det totale beløbet er {1}. Det samlede beløbet kan variere lidt afhængig af din banks valutakurser.',
+	},
+
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Bedriftsinformasjon',
 		LEGAL_INFO: {

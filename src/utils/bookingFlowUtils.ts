@@ -235,6 +235,7 @@ export const getBookingFlowUrl = ({
 	showFullScreenPax = null,
 	currencyCode = null,
 	isAddOnFlow = false,
+	showPaymentDetails = false,
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
@@ -267,6 +268,7 @@ export const getBookingFlowUrl = ({
 		? {
 				...(trackConversion && { trackConversion }),
 				...(id && { id }),
+				...(showPaymentDetails && { showPaymentDetails }),
 		  }
 		: {};
 	const recommendationsStageQuery = isRecommendationsStage

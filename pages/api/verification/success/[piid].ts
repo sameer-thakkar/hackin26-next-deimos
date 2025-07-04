@@ -51,6 +51,7 @@ async function handler(req: any, res: any) {
 		stage: BOOKING_FLOW_STAGE.CONFIRMATION,
 		key: secureId,
 		trackConversion: true,
+		showPaymentDetails: true,
 	});
 	if (source === 'IOS') {
 		confirmationUrl = getConfirmationPageDeepLink(secureId);
