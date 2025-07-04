@@ -28,6 +28,7 @@ const ExperienceCards = ({
 	collectionId,
 	trackExperienceCardsScrolled,
 	trackExperienceListExpanded,
+	trackUserIntent,
 }: TExperienceCardsProps) => {
 	const experienceCardsContainerRef = useRef<HTMLDivElement>(null);
 	const seeAllCtaRef = useRef(null);
@@ -52,6 +53,11 @@ const ExperienceCards = ({
 		container?.addEventListener('scroll', throttledScroll);
 		return () => container?.removeEventListener('scroll', throttledScroll);
 	}, [throttledScroll]);
+
+	const handleClick = (e: React.MouseEvent<HTMLDivElement>) => {
+		handleSeeAllCtaClick(e);
+		trackUserIntent?.();
+	};
 
 	return (
 		<div
@@ -91,6 +97,7 @@ const ExperienceCards = ({
 											ANALYTICS_PROPERTIES.EXPERIENCE_CARD_IN_VERTICAL_COLLECTION_CARD
 										}
 										collectionRanking={index}
+										trackUserIntent={trackUserIntent}
 										{...value}
 									/>
 								),
@@ -115,7 +122,7 @@ const ExperienceCards = ({
 						>
 							<div
 								className={styles.viewAllCta}
-								onClick={handleSeeAllCtaClick}
+								onClick={handleClick}
 								data-qa-marker='qaid-experience-cards-see-all-cta'
 							>
 								<Text as='span' textStyle='cta.regular'>

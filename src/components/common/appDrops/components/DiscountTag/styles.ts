@@ -8,7 +8,7 @@ export const discountTagRecipe = sva({
 			top: '-space.10',
 			left: '50%',
 			transform: 'translateX(-50%)',
-			zIndex: '1',
+			zIndex: '2',
 
 			'@media (min-width: 768px)': {
 				position: 'static',
@@ -21,6 +21,16 @@ export const discountTagRecipe = sva({
 				'&::after': {
 					borderLeft: 'transparent',
 				},
+			},
+
+			'@media (max-width: 768px)': {
+				borderRadius:
+					'0 0 token(spacing.space.8) token(spacing.space.8)',
+				borderWidth: '0 token(spacing.space.1) token(spacing.space.1)',
+				borderStyle: 'solid',
+				borderColor: '#6B01341C',
+				boxShadow:
+					'0px 1px 16px 1px #6B01341A, 0px 1px 10px 0px #6B01340D',
 			},
 
 			'&::before': {
@@ -58,13 +68,15 @@ export const discountTagRecipe = sva({
 			maxWidth: 'fit-content',
 			minWidth: '[12.875rem]',
 			alignItems: 'center',
-			padding: 'token(spacing.space.8) token(spacing.space.16)',
-			borderRadius: '0 0 token(radius.16) token(radius.16)',
+			padding: '7.2px 9.6px',
+			borderRadius: '0 0 token(spacing.space.8) token(spacing.space.8)',
 			background:
 				'radial-gradient(131.5% 140.11% at 49.79% 0.71%, #FFE5E5 0%, #FFFFFF 100%)',
 			color: 'core.primary.white',
 
 			'@media (min-width: 768px)': {
+				borderRadius:
+					'0 0 token(spacing.space.16) token(spacing.space.16)',
 				background: 'transparent',
 				height: '[1.875rem]',
 				padding: '0',
@@ -133,6 +145,11 @@ export const onText = css({
 	lineHeight: '24px',
 	letterSpacing: '0px',
 	marginBottom: 'space.8',
+
+	'@media (max-width: 768px)': {
+		textStyle: 'subheading.large !important',
+		marginBottom: 'space.2',
+	},
 });
 
 export const headerLogoContainer = css({
@@ -141,4 +158,7 @@ export const headerLogoContainer = css({
 	justifyContent: 'flex-end',
 	gap: 'space.8',
 	height: '[20px]',
+	'@media (max-width: 768px)': {
+		gap: 'space.6',
+	},
 });

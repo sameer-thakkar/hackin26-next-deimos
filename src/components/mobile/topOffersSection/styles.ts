@@ -10,7 +10,7 @@ export const sectionStyles = sva({
 	],
 	base: {
 		container: {
-			marginBlockEnd: 'space.48',
+			marginBlockEnd: '[56px]',
 			background:
 				'linear-gradient(172.63deg, #FFFFFF 50.11%, rgba(219, 255, 218, 0.4) 93.48%)',
 		},

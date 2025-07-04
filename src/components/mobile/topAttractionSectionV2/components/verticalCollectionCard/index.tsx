@@ -3,6 +3,7 @@ import { useRouter } from 'next/router';
 
 import { Text } from '@headout/eevee';
 
+import { storeUserShownIntent } from 'Components/common/appDrops/utils';
 import Image from 'Components/common/image';
 import ExperienceCards from 'Components/mobile/topAttractionSectionV2/components/experienceCards';
 import { useCollectionAnalytics } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/hooks/useCollectionAnalytics';
@@ -271,6 +272,7 @@ const VerticalCollectionCard = ({
 				collectionId={collectionId}
 				trackExperienceCardsScrolled={trackExperienceCardsScrolled}
 				trackExperienceListExpanded={trackExperienceListExpanded}
+				trackUserIntent={storeUserShownIntent}
 			/>
 		</div>
 	);

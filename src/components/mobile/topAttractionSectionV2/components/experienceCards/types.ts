@@ -10,4 +10,5 @@ export type TExperienceCardsProps = {
 	collectionId: string;
 	trackExperienceCardsScrolled: () => void;
 	trackExperienceListExpanded: () => void;
+	trackUserIntent?: () => void;
 };

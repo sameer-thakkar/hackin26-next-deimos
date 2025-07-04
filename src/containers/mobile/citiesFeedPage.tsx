@@ -16,6 +16,7 @@ import {
 	Heading as PersonaAffinityHeading,
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
+import { checkDropsEligibility } from 'Components/common/appDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
@@ -50,6 +51,7 @@ import WhyHeadoutStrip, {
 	WhyHeadoutContainer,
 } from 'Components/mobile/whyHeadoutStrip';
 
+import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import {
 	getTopProductIds,
@@ -103,6 +105,7 @@ import {
 	SORT_TYPE,
 	TOFU_CITY_PAGE_COLLECTIONS_DATA,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -110,6 +113,19 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import CityBanner from './cityBanner';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
+
+const DropsExitIntent = dynamic(() =>
+	import(
+		/* webpackChunkName: 'DropsExitIntent' */ 'Components/common/appDrops/components/DropsExitIntent'
+	).then(mod => mod.DropsExitIntent),
+);
+
+const DropsBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'DropsBanner' */ 'Components/common/appDrops'
+		),
+);
 
 const BlogsSection = dynamic(
 	() =>
@@ -388,6 +404,13 @@ const CitiesPageElements = ({
 		paramLang,
 	});
 
+	const mWebDropsVariant = useABTesting({
+		shouldResolveVariant: checkDropsEligibility(cityCode),
+		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
+	});
+
+	const isEligibleForDrops = mWebDropsVariant === VARIANTS.CITY_PAGE_REVAMPED;
+
 	useEffect(() => {
 		onMountDispatch({ cityCode });
 		window.scrollTo({
@@ -549,6 +572,11 @@ const CitiesPageElements = ({
 							CITY_PAGE.DEAL_OR_NO_DEAL,
 						)}
 					/>
+					<Conditional if={isEligibleForDrops}>
+						<LazyComponent>
+							<DropsBanner cityCode={cityCode} />
+						</LazyComponent>
+					</Conditional>
 
 					<Conditional if={shouldShowPersonaSection}>
 						<PersonaAffinityEntryBox
@@ -748,6 +776,9 @@ const CitiesPageElements = ({
 			</BreadCrumbContainer>
 			<DownloadAppSection />
 			<WhyHeadoutStrip />
+			<Conditional if={isEligibleForDrops}>
+				<DropsExitIntent cityCode={cityCode} />
+			</Conditional>
 		</CityPageWrapper>
 	);
 };

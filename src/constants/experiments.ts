@@ -61,7 +61,6 @@ const BROADWAY_SELECT_PAGE_REVAMP = 'Broadway Select Page Revamp';
 const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
 const PINNED_REVIEWS_EXPERIMENT = 'Pinned Reviews Experiment';
-const MWEB_DROPS_EXPERIMENT = 'Mweb Drops Experiment';
 const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
 const DROPS_EXPERIMENT = 'Drops Experiment';
 
@@ -81,7 +80,6 @@ export const EXPERIMENT_NAMES = {
 	HOP_ON_HOP_OFF_DWEB_REVAMP,
 	MB_FULLFILLED_BY_HEADOUT,
 	MULTI_CITIES_CONFIRMATION,
-	MWEB_DROPS_EXPERIMENT,
 	PINNED_REVIEWS_EXPERIMENT,
 	PROXIMITY_CONF_PAGE_EXPERIMENT,
 	REVAMP_SELECT_PAGE,

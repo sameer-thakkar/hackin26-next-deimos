@@ -1,12 +1,17 @@
 import { css } from '@headout/pixie/css';
 
 export const exitIntentBottomSheetContent = css({
-	padding: '24px 16px',
+	padding: '13px 19px 24px',
 	display: 'flex',
 	flexDirection: 'column',
 	background: 'core.primary.white',
 	borderTopRadius: '20px',
-	marginTop: '240px',
+	marginTop: '[280px]',
+	overflow: 'hidden',
+
+	'@media (min-width: 376px)': {
+		marginTop: '[312px]',
+	},
 });
 
 export const exitIntentDiscountTag = css({
@@ -102,15 +107,20 @@ export const exitIntentAnimationContainer = css({
 
 export const exitIntentRiveContainer = css({
 	position: 'absolute',
-	top: 'space.12',
-	height: '[244px]',
+	top: 'space.16',
+	height: '[260px]',
 	width: '[100%]',
+
+	'@media (min-width: 376px)': {
+		height: '[300px]',
+		top: 'space.14',
+	},
 });
 
 export const exitIntentButtonContainer = css({
+	marginTop: 'space.24',
 	display: 'flex',
 	flexDirection: 'column',
-	marginTop: 'space.16',
 	gap: 'space.8',
 });
 
@@ -119,7 +129,7 @@ export const exitIntentDiscountTagPadding = css({
 });
 
 export const exitIntentHeadingMargin = css({
-	marginBottom: 'space.4',
+	margin: '0 token(spacing.space.24) token(spacing.space.2) token(spacing.space.24) !important',
 	textAlign: 'center !important',
 	maxWidth: '[300px]',
 	'@media (max-width: 767px)': {
@@ -128,7 +138,7 @@ export const exitIntentHeadingMargin = css({
 });
 
 export const exitIntentDescriptionMargin = css({
-	marginBottom: 'space.16',
+	margin: '0 token(spacing.space.24)',
 	textAlign: 'center !important',
 	maxWidth: '[300px]',
 	'@media (max-width: 767px)': {
@@ -141,5 +151,21 @@ export const exitIntentStepsMarginTop = css({
 });
 
 export const exitIntentButton = css({
-	height: '[2.25rem]',
+	padding: 'token(spacing.space.6) token(spacing.space.12) !important',
+});
+
+export const riveBlendingBG = css({
+	position: 'absolute',
+	top: 0,
+	left: 0,
+	width: '100%',
+	height: '[60px]',
+	background:
+		'linear-gradient(180deg, #660131 37.51%, rgba(102, 1, 49, 0.00) 100%);',
+	zIndex: 1,
+	borderRadius: '15px 15px 0 0',
+
+	'@media (min-width: 376px)': {
+		height: '[80px]',
+	},
 });

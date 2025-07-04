@@ -27,6 +27,7 @@ import {
 	exitIntentDescriptionMargin,
 	exitIntentHeadingMargin,
 	exitIntentRiveContainer,
+	riveBlendingBG,
 } from './styles';
 
 const ExitIntentBottomSheetContent = ({
@@ -52,6 +53,8 @@ const ExitIntentBottomSheetContent = ({
 			] ?? DROPS_FALLBACK_LINK;
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.DROPS_BANNER_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Mobile',
+			[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Exit Modal',
 			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Download',
 		});
 		window.open(link, '_blank', 'noopener,noreferrer');
@@ -60,6 +63,8 @@ const ExitIntentBottomSheetContent = ({
 	const handleNotNow = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.DROPS_BANNER_CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.PLATFORM_NAME]: 'Mobile',
+			[ANALYTICS_PROPERTIES.BANNER_TYPE]: 'Exit Modal',
 			[ANALYTICS_PROPERTIES.CTA_TYPE]: 'Not Now',
 		});
 		if (onClose) {
@@ -71,6 +76,7 @@ const ExitIntentBottomSheetContent = ({
 		<div>
 			<div className={exitIntentBottomSheetContent}>
 				<DiscountTag variant={{ variant: 'exitIntent' }} />
+				<div className={riveBlendingBG} />
 				<Text
 					as='h1'
 					className={exitIntentHeadingMargin}
@@ -114,6 +120,7 @@ const ExitIntentBottomSheetContent = ({
 						variant='tertiary'
 						className={exitIntentButton}
 						size='small'
+						color='core.grey.900'
 						btnType='black'
 						primaryText={strings.DROPS.EXIT_INTENT.NOT_NOW}
 						onClick={handleNotNow}

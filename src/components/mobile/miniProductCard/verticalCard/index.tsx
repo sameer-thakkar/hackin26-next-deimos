@@ -50,6 +50,7 @@ const MiniVerticalCard = (props: TProps) => {
 		ratings,
 		cardType,
 		collectionRanking,
+		trackUserIntent,
 	} = props;
 	const { url: imageUrl, metadata } = medias[0] ?? {};
 	const altText = metadata?.altText;
@@ -112,7 +113,7 @@ const MiniVerticalCard = (props: TProps) => {
 	const onCardClick = (e: MouseEvent<HTMLDivElement>) => {
 		e.stopPropagation();
 		e.preventDefault();
-
+		trackUserIntent?.();
 		sendAnalyticsEvent();
 		router.push(productUrl);
 	};

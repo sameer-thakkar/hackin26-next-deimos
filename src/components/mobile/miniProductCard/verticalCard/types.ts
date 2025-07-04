@@ -6,4 +6,5 @@ export interface TProps
 	parentIdenfitier?: string;
 	cardType?: string;
 	collectionRanking?: number;
+	trackUserIntent?: () => void;
 }

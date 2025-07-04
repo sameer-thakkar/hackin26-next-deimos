@@ -40,7 +40,9 @@ export const ExitIntentContentWrapper = ({
 			if (trackingEventName) {
 				trackEvent({
 					eventName: trackingEventName,
-					platformName: isMobile ? 'Mobile' : 'Desktop',
+					[ANALYTICS_PROPERTIES.PLATFORM_NAME]: isMobile
+						? 'Mobile'
+						: 'Desktop',
 					[ANALYTICS_PROPERTIES.QR_CODE_SHOWN]: !isMobile
 						? 'TRUE'
 						: 'FALSE',
