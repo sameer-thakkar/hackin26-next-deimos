@@ -688,6 +688,7 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			productFeatureFlags,
 			showInSwipesheet = true,
 			shallowRoute = false,
+			isCombo,
 		} = this.props;
 		const { instantCheckout } = booking;
 		const { crossSellEnabled, addOnEnabled } = productFeatureFlags ?? {};
@@ -824,7 +825,8 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 
 		if (
 			profileType === PROFILE_TYPE.PER_PERSON &&
-			selectedPaxCount < Number(minNumberofPax)
+			selectedPaxCount < Number(minNumberofPax) &&
+			!isCombo
 		)
 			maxPaxException = strings.formatString(
 				strings.MIN_PAX_ERROR,

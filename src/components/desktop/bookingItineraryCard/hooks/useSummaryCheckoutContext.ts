@@ -50,6 +50,7 @@ export const useSummaryCheckoutContext = ({
 
 	const maxPaxException = useMemo(() => {
 		const priceProfile = getPriceProfile(pricing, booking);
+
 		const { selectionMap } = booking;
 		const profileType = priceProfile?.priceProfileType;
 		const selectedPaxCount = Object.values(selectionMap ?? {}).reduce(
@@ -59,7 +60,8 @@ export const useSummaryCheckoutContext = ({
 
 		if (
 			profileType === PROFILE_TYPE.PER_PERSON &&
-			selectedPaxCount < Number(minNumberofPax)
+			selectedPaxCount < Number(minNumberofPax) &&
+			!isCombo
 		)
 			return strings.formatString(strings.MIN_PAX_ERROR, minNumberofPax);
 
