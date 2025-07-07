@@ -567,6 +567,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CURRENCY: 'Your card will be charged in {0}',
 		DESCRIPTION:
 			'You are paying in {0} and your total is {1}. The total you pay could differ slightly according to your bank’s exchange rates.',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Paying in {0} helps you avoid any additional bank charges.',
+		YOU_PAY: "You'll pay {0}",
 	},
 
 	CP_TOTAL_PAYABLE: 'Total payable',

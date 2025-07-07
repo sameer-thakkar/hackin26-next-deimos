@@ -679,6 +679,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		CURRENCY: 'A compra será cobrada em {0}',
 		DESCRIPTION:
 			'O preço indicado está em {0} de acordo com a taxa de conversão atual. Seu cartão será cobrado em {1}.',
+		YOU_PAY: 'Você pagará {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Pagar em {0} te ajuda a evitar taxas bancárias extras.',
 	},
 
 	CP_TOTAL_PAYABLE: 'Total a pagar',

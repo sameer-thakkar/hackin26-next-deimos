@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
@@ -18,6 +20,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { CurrencyChangeInfo } from '../CurrencyChangeInfo';
 import { RowLayout, TextSmall } from '../style';
 
 import { OverflowTotalPayable } from './components/overflowTotalPayable';
@@ -173,9 +176,20 @@ export const TotalPayable = ({
 		<>
 			<Container $isAddOn={isAddOn} ref={totalPayableRef}>
 				<Layout $addBottomSpacing={renderReserveNowPayLater}>
-					<Text data-qa-marker='ot-total-payable-text'>
-						{strings.CP_TOTAL_PAYABLE}
-					</Text>
+					<Box>
+						<Text data-qa-marker='ot-total-payable-text'>
+							{strings.CP_TOTAL_PAYABLE}
+						</Text>
+						<Conditional if={!renderReserveNowPayLater}>
+							<CurrencyChangeInfo
+								id={id}
+								containerStyles={css({
+									marginTop: 'space.4',
+								})}
+								shouldShowInfoIcon={false}
+							/>
+						</Conditional>
+					</Box>
 					<Text>
 						{isTourTotalPayableVisible && selectedTourId
 							? tourPriceAsString

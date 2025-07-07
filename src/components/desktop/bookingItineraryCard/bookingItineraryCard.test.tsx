@@ -127,9 +127,7 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('MYR 17.6')).toBeInTheDocument();
 		expect(screen.getByText('Headout discount')).toBeInTheDocument();
 		expect(screen.getByText('- MYR 7.3')).toBeInTheDocument();
-		expect(
-			screen.getByText('Your card will be charged in EUR'),
-		).toBeInTheDocument();
+		expect(screen.getByText("You'll pay €16.55")).toBeInTheDocument();
 		expect(
 			screen.queryByText('Skip-the-Line Tickets to Sev...'),
 		).toBeNull();
@@ -214,8 +212,6 @@ describe('bookingItineraryCard', () => {
 		expect(screen.getByText('2 Guests')).toBeInTheDocument();
 		expect(screen.getByText('Headout credits')).toBeInTheDocument();
 		expect(screen.getByText('- ₩10,648')).toBeInTheDocument();
-		expect(
-			screen.getByText('Your card will be charged in JPY'),
-		).toBeInTheDocument();
+		expect(screen.getByText("You'll pay ¥11,899")).toBeInTheDocument();
 	});
 });

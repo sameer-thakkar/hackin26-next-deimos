@@ -40,6 +40,7 @@ import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
+import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
 import { billableCurrencyStyles } from 'Components/desktop/bookingItineraryCard/components/summary';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import ConciergeOnRequest from 'Components/desktop/conciergeOnRequest';
@@ -1206,7 +1207,11 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			billablePriceAsString,
 			billableCurrency,
 			currency,
+			userBillableCurrency,
+			userBillableCurrencyCode,
+			userBillablePriceAsString,
 		} = this.getProcessedData();
+
 		const {
 			currencyName: billableCurrencyName,
 			code: billableCurrencyCode,
@@ -1214,6 +1219,20 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		const showcaseOnlyCurrency =
 			billablePriceAsString === pricePayableAsString;
 		const noPricePayable = formatPrice(0, currency);
+
+		const {
+			toolTipMessage: billableCurrencyToolTipMessage,
+			toolTipDescription: billableCurrencyToolTipDescription,
+		} = getBillableCurrencyMessageAndDescription({
+			showUserBillableCurrency: currency !== userBillableCurrencyCode,
+			userBillableCurrency,
+			userBillableCurrencyCode,
+			userBillablePriceAsString,
+			billableCurrency,
+			billableCurrencyCode,
+			billableCurrencyName,
+			billablePriceAsString: billablePriceAsString ?? '',
+		});
 
 		return (
 			<>
@@ -1319,14 +1338,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								tooltipHTML={
 									<LP className='block'>
 										{billableCurrency
-											? strings.formatString(
-													strings.CP_BILLABLE
-														.DESCRIPTION,
-													<b>{`${billableCurrencyName} (${billableCurrencyCode})`}</b>,
-													<b>
-														{billablePriceAsString}
-													</b>,
-											  )
+											? billableCurrencyToolTipDescription
 											: null}
 									</LP>
 								}
@@ -1336,11 +1348,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 									<div className={billableCurrencyStyles}>
 										<div>
 											{billableCurrency
-												? strings.formatString(
-														strings.CP_BILLABLE
-															.CURRENCY,
-														billableCurrencyCode,
-												  )
+												? billableCurrencyToolTipMessage
 												: null}
 										</div>
 										<div>

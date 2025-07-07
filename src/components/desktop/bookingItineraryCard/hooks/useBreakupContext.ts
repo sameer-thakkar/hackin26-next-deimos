@@ -31,6 +31,7 @@ export const useBreakupContext = ({
 } = {}) => {
 	const { booking, breakup, pricing } = useBookingState({ id });
 	const currencyMap = useSelector(state => getCurrenciesMap(state));
+
 	const selectedTourId = showTourIdBasedBreakup
 		? booking.selectedTourId
 		: null;

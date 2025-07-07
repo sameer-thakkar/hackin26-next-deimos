@@ -567,6 +567,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 			availableSeatsMap,
 			breakup,
 			currencies,
+			citiesMap,
+			currentCity,
 		} = this.props;
 		const {
 			name,
@@ -647,6 +649,15 @@ export class ProductMainCheckout extends Component<Props, State> {
 			});
 		}
 
+		const userBillableCurrency = userBillableCurrencyCode
+			? currencies?.currenciesMap?.[userBillableCurrencyCode]
+			: {};
+		const userBillablePrice = getUserBillablePrice(breakup);
+		const userBillablePriceAsString = formatPrice(
+			userBillablePrice,
+			userBillableCurrency,
+		);
+
 		return {
 			product,
 			pricing,
@@ -683,6 +694,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 			paxValidation,
 			paxAvailability,
 			breakup,
+			userBillableCurrency,
+			userBillablePrice,
+			userBillablePriceAsString,
+			userBillableCurrencyCode,
 		};
 	};
 

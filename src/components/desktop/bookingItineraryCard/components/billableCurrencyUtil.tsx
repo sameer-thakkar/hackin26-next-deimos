@@ -21,13 +21,21 @@ export const getBillableCurrencyMessageAndDescription = ({
 	billablePriceAsString: string;
 	isPayLater?: boolean;
 }) => {
-	let toolTipMessage = null,
+	let toolTipMessage = strings.formatString(
+			strings.CP_BILLABLE.YOU_PAY,
+			userBillablePriceAsString,
+		),
 		toolTipDescription = null;
-	if (showUserBillableCurrency && userBillableCurrency) {
-		toolTipMessage = strings.formatString(
-			strings.CP_BILLABLE.CURRENCY,
-			userBillableCurrencyCode,
+
+	if (
+		showUserBillableCurrency &&
+		userBillableCurrencyCode !== billableCurrencyCode
+	) {
+		toolTipDescription = strings.formatString(
+			strings.CP_BILLABLE.DESCRIPTION_WITH_USER_CURRENCY,
+			<b>{userBillableCurrencyCode}</b>,
 		);
+	} else if (showUserBillableCurrency && userBillableCurrency) {
 		toolTipDescription = isPayLater
 			? strings.formatString(
 					strings.RESERVE_NOW_PAY_LATER.BILLABLE_CURRENCY_WARNING,
@@ -41,8 +49,8 @@ export const getBillableCurrencyMessageAndDescription = ({
 			  );
 	} else if (billableCurrency) {
 		toolTipMessage = strings.formatString(
-			strings.CP_BILLABLE.CURRENCY,
-			billableCurrencyCode,
+			strings.CP_BILLABLE.YOU_PAY,
+			billablePriceAsString,
 		);
 		toolTipDescription = isPayLater
 			? strings.formatString(

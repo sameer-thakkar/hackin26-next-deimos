@@ -6,6 +6,7 @@ import styled from 'styled-components';
 
 import Image from '@headout/aer/src/atoms/Image';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
@@ -34,6 +35,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { AirportTransferItinerary } from './airportTransferItinerary';
 import { ComboItinerary } from './comboItinerary';
+import { CurrencyChangeInfo } from './CurrencyChangeInfo';
 import { DiscountBlockWithShimmer } from './discountBlock';
 import { ItinerarySelectionDetailsWithCard } from './itinerarySelectionDetailsWithCard';
 import { Heading } from './style';
@@ -444,11 +446,14 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 							!isReserveNowPayLaterDisabled
 						}
 					>
-						<PayableAs>
-							{showPriceLabel
-								? strings.VOUCHER.PRICE
-								: strings.CP_TOTAL_PAYABLE}
-						</PayableAs>
+						<Box>
+							<PayableAs>
+								{showPriceLabel
+									? strings.VOUCHER.PRICE
+									: strings.CP_TOTAL_PAYABLE}
+							</PayableAs>
+							<CurrencyChangeInfo id={id} />
+						</Box>
 						<PricePayableContainer>
 							<Conditional if={isChildExperience && !isAddOnFlow}>
 								<ScratchPrice>{priceAsString}</ScratchPrice>

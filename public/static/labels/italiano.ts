@@ -659,6 +659,9 @@ export const IT = {
 			'Ogni addebito sulla tua carta di credito verrà effettuato in {0}',
 		DESCRIPTION:
 			'Il prezzo viene qui indicato in {0} in rispetto del tasso di conversione corrente. Ogni addebito sulla tua carta verrà effettuato in {1}.',
+		YOU_PAY: 'Pagherai {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Pagando in {0} eviti di incorrere in eventuali commissioni bancarie.',
 	},
 
 	CP_TOTAL_PAYABLE: 'Totale da pagare',
