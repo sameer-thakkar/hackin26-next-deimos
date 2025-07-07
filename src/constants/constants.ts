@@ -167,7 +167,6 @@ export const PAGE_TYPE = {
 	SEARCH_LIST: 'Search Results Page',
 	TOUR_LIST: 'TOUR_LIST',
 	COLLECTION: 'Collection Page',
-	DAY_TRIPS_COLLECTION: 'Day Trips Collection Page',
 	CATEGORY: 'Category Page',
 	SUB_CATEGORY: 'Sub Category Page',
 	CATEGORY_TAB: 'Category Tab Page',
@@ -4189,4 +4188,5 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 	HOVISA20: ['472643', '476641', '473731'],
 };
 
+export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
 export const HARDCODED_SPECIAL_OFFER_TGIDS = [17432, 18551];

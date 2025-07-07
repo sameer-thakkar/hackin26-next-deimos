@@ -1,4 +1,3 @@
-import { ProductDescriptor } from 'Components/common/descriptors/interface';
 
 /**
  * Converts Product Card data object to the schema
@@ -9,35 +8,6 @@ import { ProductDescriptor } from 'Components/common/descriptors/interface';
  */
 const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 	const showRatings = !!(input.ratings?.count > 10);
-
-	const { descriptors: combinedDescriptors } = input;
-	const { standardDescriptors, inclusionBasedDescriptors } =
-		combinedDescriptors.reduce(
-			(acc: any, curr: any) => {
-				// special case for Inclusion based descriptors
-				if (
-					curr.type === 'INCLUSION_BASED' ||
-					curr.code === ProductDescriptor.GROUP_SIZE
-				) {
-					const description = curr.description ?? '';
-					curr.displayName = description || curr.displayName;
-				} else if (curr.code === ProductDescriptor.DURATION) {
-					// special case for duration, if description has a number, use it as displayName otherwise use the original displayName
-					const description = curr.description ?? '';
-					curr.displayName = /\d/.test(description)
-						? description
-						: curr.displayName;
-				}
-
-				if (curr.type === 'STANDARD') {
-					acc.standardDescriptors.push(curr);
-				} else if (curr.type === 'INCLUSION_BASED') {
-					acc.inclusionBasedDescriptors.push(curr);
-				}
-				return acc;
-			},
-			{ standardDescriptors: [], inclusionBasedDescriptors: [] },
-		);
 
 	return {
 		...input,
@@ -106,8 +76,6 @@ const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 			[currentLang]: input.urlSlug,
 		},
 		currencyCode: input.listingPrice?.currencyCode,
-		standardDescriptors,
-		inclusionBasedDescriptors,
 		highlights: input.content.highlights,
 		tourGroupUrl: input.urlSlug,
 	};

@@ -1872,44 +1872,11 @@ export const SV = {
 	CANCEL: 'Avbryt',
 	SETTINGS: 'Inställningar',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Slipp stressen med att planera. Vi täcker varje detalj - kuraterad resplan, bekväma transporter och expertguider. Det är det bästa sättet att se sevärdheterna utan krångel.',
-		},
-		WHY_WITH_HO: {
-			TITLE: 'Boka stressfritt med Headout',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Enkelt beslutsfattande med noggrant utvalda upplevelser. ',
-				DESCRIPTION:
-					'Vi tar hand om alla detaljer från transfer till måltider så att du får en minnesvärd resa.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Upplev resan genom ögonen på en lokal expert.',
-				DESCRIPTION:
-					'Våra guider ger dig rika insikter och minnesvärda berättelser på varje resa.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Få sinnesfrid med maximal flexibilitet ',
-				DESCRIPTION:
-					'Livet händer, men vi har täckt upp dig med gratis avbokningar eller enkel ombokning.',
-			},
-			GUEST_SUPPORT: {
-				TITLE: '24x7 support tillgänglig för dig hela tiden',
-				DESCRIPTION:
-					'Res tryggt med vetskapen om att vårt team bara är ett samtal eller ett meddelande bort.',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: '{M+ resenärer älskar oss',
-				SUBTITLE_WITH_REVIEWS:
-					'Läs riktiga omdömen från riktiga resenärer',
 				SUBTITLE_WITHOUT_REVIEWS:
 					'Leverera en upplevelse som är bäst i klassen',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'Varför boka med oss?',
-				SUBTITLE: 'Bekymmersfria resor. Ta reda på hur det går till.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Utforska fler destinationer från {0}',

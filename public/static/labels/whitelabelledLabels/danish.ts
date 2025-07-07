@@ -1879,44 +1879,11 @@ export const DA = {
 	CANCEL: 'Annuller',
 	SETTINGS: 'Indstillinger',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Spring planlægningsstresset over. Vi klarer hver eneste detalje for dig: en kurateret rejseplan, komfortabel transport og ekspertguider. Det er den bedste måde at se seværdighederne på uden alt besværet.',
-		},
-		WHY_WITH_HO: {
-			TITLE: 'Book stressfrit med #{domainCapitalised}',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Enkel beslutningstagning takket være nøje udvalgte oplevelser. ',
-				DESCRIPTION:
-					'Vi håndterer alle detaljerne lige fra transport til måltider, så du får en mindeværdig rejse.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Oplev turen gennem en lokal eksperts øjne.',
-				DESCRIPTION:
-					'Vores guider sidder inde med dybdegående viden og mindeværdige historier om hver eneste tur.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Få ro i sindet med maksimal fleksibilitet ',
-				DESCRIPTION:
-					'Livet er ikke altid til at planlægge, men vi har din ryg takket være gratis aflysninger eller nem ombookning.',
-			},
-			GUEST_SUPPORT: {
-				TITLE: 'Døgnåben support til hver en tid',
-				DESCRIPTION:
-					'Rejs med ro i sindet velvidende, at vores team kun er et opkald eller en besked væk.',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: '{0}+ millioner rejsende elsker os',
-				SUBTITLE_WITH_REVIEWS:
-					'Læs rigtige anmeldelser fra rigtige rejsende',
 				SUBTITLE_WITHOUT_REVIEWS:
 					'Leverer den bedste oplevelse i klassen',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'Hvorfor booke hos os?',
-				SUBTITLE: 'Problemfri ture. Find ud af hvordan.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Udforsk flere destinationer fra {0}',

@@ -108,6 +108,7 @@ import {
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	SORT_MODE_KEY,
+	SUB_CATEGORY_ID_DAY_TRIPS,
 } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -156,16 +157,6 @@ const CollectionsMobilePage = dynamic(
 	() =>
 		import(
 			/* webpackChunkName: "collections-mobile-page" */ 'Containers/mobile/collectionsPage'
-		),
-	{
-		loading: () => <BrandLoader isLoading />,
-	},
-);
-
-const DayTripsCollectionPage = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "day-trips-collection-page" */ 'Containers/common/dayTripsCollectionPage'
 		),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -341,10 +332,6 @@ const CollectionsPage = (props: any) => {
 
 	if (error) return <Error statusCode={statusCode} />;
 
-	if (collectionType === ECollectionType.DAY_TRIP) {
-		return <DayTripsCollectionPage {...componentProps} />;
-	}
-
 	if (ENTERTAINMENT_COLLECTION_IDS.includes(Number(id))) {
 		return <EntertainmentCollectionPage {...componentProps} />;
 	}
@@ -496,6 +483,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		);
 
 	const earlyCollectionFetchPromise = (cityCode: string) =>
+		//TODO: migrate to new product-cards api (fetchCollectionProductCardsById)
 		store.dispatch(
 			fetchProductsByCollectionId({
 				id,
@@ -553,14 +541,6 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	let collectionBannerMedia;
 
-	const collectionBannerURL = `${getApiCDNBaseUrlV2({
-		state: store.getState(),
-	})}/api/v3/banners/?${getStringifiedQueryFromObject({
-		entityId: id,
-		mediaResourceType: 'COLLECTION_BANNER',
-		platform: 'ALL',
-	})}`;
-
 	const urlSlugs = urlSlugsMutable;
 
 	const pagePromisesList = [
@@ -611,36 +591,11 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 			store.dispatch(
 				fetchCityCollectionsBySubCategoryId({
 					cityCode,
-					subCategoryId: '1143',
+					subCategoryId: SUB_CATEGORY_ID_DAY_TRIPS,
 					lang,
 					limit: 10,
 				}),
 			),
-			fetchWrapper(collectionBannerURL)
-				.then(res => res.json())
-				.then(json => {
-					collectionBannerMedia = (
-						json?.result?.banners || []
-					).reduce(
-						(acc: any, banner: any) => {
-							if (banner.type === 'IMAGE') {
-								acc.images = [
-									...acc.images,
-									{
-										...banner,
-										alt: banner?.metadata?.altText,
-									},
-								];
-							} else if (banner.type === 'VIDEO') {
-								acc.video = { ...banner };
-							}
-							return acc;
-						},
-						{ images: [], video: null },
-					);
-
-					return json;
-				}),
 		);
 	}
 

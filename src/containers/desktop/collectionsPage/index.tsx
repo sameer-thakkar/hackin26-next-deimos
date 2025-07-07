@@ -54,6 +54,7 @@ import {
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
+	SUB_CATEGORY_ID_DAY_TRIPS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -89,12 +90,23 @@ const CollectionReviewsModal = dynamic(
 		ssr: false,
 	},
 );
-const PinnedCard = dynamic(() => import('Containers/desktop/pinnedCard'));
+const PinnedCard = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'PinnedCard' */ 'Containers/desktop/pinnedCard'
+		),
+);
 const SectionsTabCarousel = dynamic(
-	() => import('Components/desktop/sectionsTabCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: 'SectionsTabCarousel' */ 'Components/desktop/sectionsTabCarousel'
+		),
 );
 const ProductCardList = dynamic(
-	() => import('Components/common/productCardList'),
+	() =>
+		import(
+			/* webpackChunkName: 'ProductCardList' */ 'Components/common/productCardList'
+		),
 );
 const FullWidthProductCard = dynamic(
 	() =>
@@ -103,49 +115,109 @@ const FullWidthProductCard = dynamic(
 		),
 );
 const ProductCardGrid = dynamic(
-	() => import('Components/common/productCardGrid'),
+	() =>
+		import(
+			/* webpackChunkName: 'ProductCardGrid' */ 'Components/common/productCardGrid'
+		),
 );
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BlogsSection' */ 'Components/common/blogsSection'
+		),
+);
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: 'LongFormContent' */ 'Components/common/longFormContent'
+		),
 );
-const Video = dynamic(() => import('Components/common/video'));
+const Video = dynamic(
+	() => import(/* webpackChunkName: 'Video' */ 'Components/common/video'),
+);
 const OperatingHourTag = dynamic(
-	() => import('Components/common/operatingHourTag'),
+	() =>
+		import(
+			/* webpackChunkName: 'OperatingHourTag' */ 'Components/common/operatingHourTag'
+		),
 );
 const TopAttractionSection = dynamic(
-	() => import('Components/desktop/topAttractionSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'TopAttractionSection' */ 'Components/desktop/topAttractionSection'
+		),
 );
-const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ReviewSection' */ 'Components/common/reviewSection'
+		),
+);
 const ThingsToDoSection = dynamic(
-	() => import('Components/common/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+		),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/common/downloadAppSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'DownloadAppSection' */ 'Components/common/downloadAppSection'
+		),
 );
 const NearByCitiesCarousel = dynamic(
-	() => import('Components/desktop/nearByCitiesCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: 'NearByCitiesCarousel' */ 'Components/desktop/nearByCitiesCarousel'
+		),
 );
 const NavigationButtons = dynamic(
-	() => import('Components/desktop/navigationButtons'),
+	() =>
+		import(
+			/* webpackChunkName: 'NavigationButtons' */ 'Components/desktop/navigationButtons'
+		),
 );
 const AboutPoiSection = dynamic(
-	() => import('Containers/common/aboutPoiSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'AboutPoiSection' */ 'Containers/common/aboutPoiSection'
+		),
 );
 const CollectionHighlightSection = dynamic(
-	() => import('Containers/common/lfcHighlightsSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'CollectionHighlightSection' */ 'Containers/common/lfcHighlightsSection'
+		),
 );
 const WhyVisitSection = dynamic(
-	() => import('Containers/common/whyVisitSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'WhyVisitSection' */ 'Containers/common/whyVisitSection'
+		),
 );
 const FunFactsSection = dynamic(
-	() => import('Containers/common/funFactsSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'FunFactsSection' */ 'Containers/common/funFactsSection'
+		),
 );
 const ProTipsSection = dynamic(
-	() => import('Components/common/proTipsSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'ProTipsSection' */ 'Components/common/proTipsSection'
+		),
 );
 const PlanYourVisitSection = dynamic(
-	() => import('Containers/common/planYourVisitSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'PlanYourVisitSection' */ 'Containers/common/planYourVisitSection'
+		),
+);
+const NearByDestinationsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "NearByDestinationsSection" */ 'Components/common/nearByDestinationsSection'
+		),
 );
 
 const CollectionsPage = ({
@@ -212,6 +284,7 @@ const CollectionsPage = ({
 		content?.data ?? {};
 
 	const isPoiCollection = collectionType === ECollectionType.POI;
+	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 
 	const city = useSelector(state => getCurrentCity(state));
 	const { displayName, cityCode: currentCityCode } = city;
@@ -401,7 +474,7 @@ const CollectionsPage = ({
 			<CollectionWrapper>
 				<HelmetUtilities {...helmetFunctions} />
 
-				<Conditional if={!isPoiCollection}>
+				<Conditional if={!isPoiCollection && !isDayTripCollection}>
 					<BreadCrumbContainer>
 						<BreadCrumb linkTexts={linkTexts} linkUrls={linkUrls} />
 					</BreadCrumbContainer>
@@ -419,7 +492,7 @@ const CollectionsPage = ({
 					/>
 				</Conditional>
 
-				<Conditional if={isPoiCollection}>
+				<Conditional if={isPoiCollection || isDayTripCollection}>
 					<div className={styles.floatingActionButtonContainer}>
 						<Button
 							as='button'
@@ -486,7 +559,9 @@ const CollectionsPage = ({
 					<SectionContainer
 						className={'product-cards'}
 						ref={experiencesSectionRef}
-						$isPoiCollection={isPoiCollection}
+						$isPoiCollection={
+							isPoiCollection || isDayTripCollection
+						}
 					>
 						{filteredProductIdList.map((productId, index) => (
 							<FullWidthProductCard
@@ -501,6 +576,21 @@ const CollectionsPage = ({
 							/>
 						))}
 					</SectionContainer>
+				</Conditional>
+
+				<Conditional if={!useOldDesign && isDayTripCollection}>
+					<LazyComponent>
+						<SectionContainer
+							className={'nearby-destinations-section'}
+						>
+							<NearByDestinationsSection
+								id={String(id)}
+								cityCode={cityCode}
+								isDesktop
+								subCategoryId={SUB_CATEGORY_ID_DAY_TRIPS}
+							/>
+						</SectionContainer>
+					</LazyComponent>
 				</Conditional>
 
 				<Conditional if={pinnedCardId && useOldDesign}>
@@ -772,7 +862,7 @@ const CollectionsPage = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={isPoiCollection}>
+				<Conditional if={isPoiCollection || isDayTripCollection}>
 					<LazyComponent>
 						<BreadCrumbContainer>
 							<BreadCrumb

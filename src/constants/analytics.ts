@@ -591,7 +591,6 @@ export const COLLECTION_PAGE = {
 	TRAM_STATION: 'Tram station',
 	ADDRESS: 'Address',
 	CURATED_EXPERIENCES: 'Curated Experiences',
-	WHY_DAY_TRIPS_WITH_HO: 'Why Day Trips with Headout',
 	OTHER_DESTINATIONS: 'Other Destinations',
 	REVIEWS: 'Reviews',
 	FLOATING_ACTION_BUTTON: 'Sticky Action Button',

@@ -1906,43 +1906,10 @@ const RO_STRINGS_MAP = {
 	CANCEL: 'Anulare',
 	SETTINGS: 'Setări',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Anulare Ne ocupăm de fiecare detaliu - itinerar personalizat, transferuri confortabile și ghizi specializați. Este cea mai bună modalitate de a vizita atracțiile fără stres.',
-		},
-		WHY_WITH_HO: {
-			TITLE: 'Rezervați fără griji cu #{domainCapitalised}',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Decizii simple, cu experiențe atent selectate. ',
-				DESCRIPTION:
-					'Gestionăm toate detaliile, de la transport la mese, pentru o călătorie memorabilă.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Experimentați călătoria prin ochii unui expert local.',
-				DESCRIPTION:
-					'Ghizii noștri aduc perspective bogate și povești de neuitat în fiecare călătorie.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Bucurați-vă de liniște cu flexibilitate maximă  ',
-				DESCRIPTION:
-					'Viața surprinde, dar noi vă protejăm cu anulări gratuite sau reprogramări ușoare. ',
-			},
-			GUEST_SUPPORT: {
-				TITLE: 'Asistență 24/7 disponibilă oricând ',
-				DESCRIPTION:
-					'Călătoriți liniștit, știind că echipa noastră e doar la un apel distanță. ',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: '{0}M+ de călători ne adoră',
-				SUBTITLE_WITH_REVIEWS:
-					'Citiți recenzii reale de la călători reali',
 				SUBTITLE_WITHOUT_REVIEWS: 'Oferim experiențe de top',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'De ce să rezervați cu noi?',
-				SUBTITLE: 'Călătorii fără bătăi de cap. Aflați cum.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Explorați mai multe destinații din {0}',

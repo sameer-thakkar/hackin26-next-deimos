@@ -18,12 +18,7 @@ import {
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	COLLECTION_PAGE,
-	LAYOUT_STYLE,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -102,30 +97,6 @@ const FullWidthProductCardComponent = (props: Props) => {
 
 		if (section) {
 			eventsData['Card Area Clicked'] = section;
-		}
-
-		if (pageType === PAGE_TYPE.DAY_TRIPS_COLLECTION) {
-			const { ratings: { value: averageRating } = {} } = productCardInfo;
-
-			const { id: collectionId, name: collectionName } =
-				collectionsInfo || {};
-
-			eventsData = {
-				...eventsData,
-				...{
-					[ANALYTICS_PROPERTIES.RANKING]: productCardPosition,
-					// [ANALYTICS_PROPERTIES.PAGE_TYPE]:
-					// 	PAGE_TYPE.DAY_TRIPS_COLLECTION,
-					[ANALYTICS_PROPERTIES.SECTION]:
-						COLLECTION_PAGE.CURATED_EXPERIENCES,
-					[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]:
-						productCardInfo.name,
-					[ANALYTICS_PROPERTIES.CARD_TYPE]: LAYOUT_STYLE.FULL_WIDTH,
-					[ANALYTICS_PROPERTIES.COLLECTION_ID]: collectionId,
-					[ANALYTICS_PROPERTIES.COLLECTION_NAME]: collectionName,
-					[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
-				},
-			};
 		}
 
 		trackEvent(eventsData);

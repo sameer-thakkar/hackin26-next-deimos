@@ -1888,43 +1888,10 @@ const TR_STRINGS_MAP = {
 	CANCEL: 'İptal',
 	SETTINGS: 'Ayarlar',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Planlama stresinden kurtulun. Sizin için her detayı düşündük - özel seyahat programı, konforlu transferler ve uzman rehberler. Güçlük çekmeden gezip görmenin en iyi yolu.',
-		},
-		WHY_WITH_HO: {
-			TITLE: '#{domainCapitalised} ile stressiz rezervasyon yapın',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Özenle seçilmiş deneyimlerle kolayca karar verebilirsiniz. ',
-				DESCRIPTION:
-					'Unutulmaz bir seyahat geçirmeniz için transferlerden yemeklere kadar her ayrıntıyı düşünüyoruz.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Gezinizi yerel bir uzman eşliğinde deneyimleyin.',
-				DESCRIPTION:
-					'Rehberlerimiz her geziyi birbirinden değerli bilgiler ve ilginç hikayelerle zenginleştirmektedir.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Maksimum esneklikle huzur dolu bir deneyimin keyfini çıkarın ',
-				DESCRIPTION:
-					'Hayatta her şey olabilir, ancak ücretsiz iptal veya kolay yeniden planlama olanaklarıyla sizlere güvence sunuyoruz.',
-			},
-			GUEST_SUPPORT: {
-				TITLE: '7/24 kesintisiz destek ile hizmetinizdeyiz',
-				DESCRIPTION:
-					'Ekibimizin size bir telefon ya da mesaj kadar yakın olduğunu bilerek gönül rahatlığıyla seyahat edin.',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: '{0} milyondan fazla gezgin bizi tercih ediyor',
-				SUBTITLE_WITH_REVIEWS:
-					'Gerçek gezginlerin gerçek yorumlarını okuyun',
 				SUBTITLE_WITHOUT_REVIEWS: 'Birinci sınıf deneyimler sunuyoruz',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'Rezervasyon için neden mi bizi seçmelisiniz?',
-				SUBTITLE: 'Zahmetsiz seyahatler. Nasıl olduğunu öğrenin.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE:

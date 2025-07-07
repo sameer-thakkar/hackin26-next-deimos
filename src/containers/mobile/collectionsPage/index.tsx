@@ -79,6 +79,7 @@ import {
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
+	SUB_CATEGORY_ID_DAY_TRIPS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -234,6 +235,13 @@ const PlanYourVisitSection = dynamic(
 		),
 );
 
+const NearByDestinationsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "NearByDestinationsSection" */ 'Components/common/nearByDestinationsSection'
+		),
+);
+
 /* Styled Components */
 const CollectionWrapper = styled.div`
 	display: flex;
@@ -300,10 +308,6 @@ const CollectionWrapper = styled.div`
 
 	.product-list-wrapper .product-grid-wrapper {
 		padding: 0 0 1.5rem 1rem;
-	}
-
-	.top-attractions-carousel-wrapper {
-		padding: 0 0.5rem;
 	}
 
 	${StyledContainer} {
@@ -574,6 +578,7 @@ const CollectionsPage = ({
 		content?.data ?? {};
 
 	const isPoiCollection = collectionType === ECollectionType.POI;
+	const isDayTripCollection = collectionType === ECollectionType.DAY_TRIP;
 
 	const {
 		quickInfo,
@@ -866,7 +871,7 @@ const CollectionsPage = ({
 		<CollectionWrapper ref={collectionWrapperRef}>
 			<HelmetUtilities {...helmetFunctions} />
 
-			<Conditional if={isPoiCollection}>
+			<Conditional if={isPoiCollection || isDayTripCollection}>
 				<div className={styles.floatingActionButtonContainer}>
 					<Button
 						as='button'
@@ -919,7 +924,7 @@ const CollectionsPage = ({
 				/>
 			</Conditional>
 
-			<Conditional if={!isPoiCollection}>
+			<Conditional if={!isPoiCollection && !isDayTripCollection}>
 				<BreadCrumbContainer>
 					<BreadCrumb
 						linkTexts={linkTexts}
@@ -1234,6 +1239,17 @@ const CollectionsPage = ({
 				/>
 			</Conditional>
 
+			<Conditional if={!useOldDesign && isDayTripCollection}>
+				<LazyComponent>
+					<NearByDestinationsSection
+						id={String(id)}
+						cityCode={cityCode}
+						isDesktop={false}
+						subCategoryId={SUB_CATEGORY_ID_DAY_TRIPS}
+					/>
+				</LazyComponent>
+			</Conditional>
+
 			<Conditional if={visitingTips?.length >= 1}>
 				<LazyComponent>
 					<ProTipsSection tipsList={visitingTips} />
@@ -1380,7 +1396,7 @@ const CollectionsPage = ({
 				</LazyComponent>
 			</Conditional>
 
-			<Conditional if={isPoiCollection}>
+			<Conditional if={isPoiCollection || isDayTripCollection}>
 				<LazyComponent>
 					<BreadCrumb
 						linkTexts={linkTexts}

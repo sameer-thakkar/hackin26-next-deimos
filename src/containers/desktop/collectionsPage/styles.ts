@@ -118,6 +118,10 @@ export const SectionContainer = styled.div<{
 		margin: 3rem auto 0 auto;
 	}
 
+	&.nearby-destinations-section {
+		margin: 0 auto;
+	}
+
 	&.product-cards {
 		margin: ${({ $isPoiCollection }) =>
 			$isPoiCollection ? '2.25rem auto 0 auto' : '6rem auto 0 auto'};

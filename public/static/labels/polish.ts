@@ -1886,44 +1886,11 @@ export const PL = {
 	CANCEL: 'Anuluj',
 	SETTINGS: 'Ustawienia',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Pozbądź się stresu związanego z planowaniem. Zajmiemy się każdym szczegółem - planem podróży, wygodnymi transferami i profesjonalnymi przewodnikami. To najlepszy sposób na bezproblemowe zwiedzanie.',
-		},
-		WHY_WITH_HO: {
-			TITLE: 'Rezerwuj bez stresu z Headout',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Łatwe podejmowanie decyzji dzięki starannie wyselekcjonowanym wycieczkom. ',
-				DESCRIPTION:
-					'Zajmiemy się każdym szczegółem od transferów po posiłki, aby zapewnić Ci niezapomniane doświadczenie.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Poznawaj nowe miejsca oczami lokalnego eksperta.',
-				DESCRIPTION:
-					'Nasi przewodnicy wzbogacą Twoją podróż o ciekawe przemyślenia i fascynujące historie.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Maksymalna elastyczność gwarancją spokoju ',
-				DESCRIPTION:
-					'Życie bywa nieprzewidywalne, ale dzięki opcji darmowego anulowania i łatwej zmiany terminu nie musisz się o to martwić.',
-			},
-			GUEST_SUPPORT: {
-				TITLE: 'Zawsze dostępna obsługa klienta 24/7',
-				DESCRIPTION:
-					'Podróżuj bez zmartwień, wiedząc, że nasz zespół zawsze jest do Twojej dyspozycji.',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: '{0} mln+ podróżników nas uwielbia',
-				SUBTITLE_WITH_REVIEWS:
-					'Przeczytaj prawdziwe recenzje prawdziwych użytkowników',
 				SUBTITLE_WITHOUT_REVIEWS:
 					'Oferujemy wycieczki najwyższej klasy',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'Dlaczego warto u nas rezerwować?',
-				SUBTITLE: 'Bezproblemowe wycieczki. Dowiedz się więcej.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: '{0}: odkryj więcej celów podróży',

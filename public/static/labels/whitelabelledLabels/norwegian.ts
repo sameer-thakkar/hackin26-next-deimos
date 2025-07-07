@@ -1879,43 +1879,11 @@ const NO_STRINGS_MAP = {
 	CANCEL: 'Avbryt',
 	SETTINGS: 'Innstillinger',
 	DAY_TRIPS: {
-		BANNER: {
-			SUBTEXT:
-				'Dropp stresset med planleggingen. Vi tar oss av det hele – reiserute laget spesielt for deg, komfortabel transport og ekspertguider. Det er den beste måten å oppleve severdighetene på, helt uten stresset.',
-		},
-		WHY_WITH_HO: {
-			TITLE: 'Stressfri bestilling med #{domainCapitalised}',
-			CURATED_EXPERIENCES: {
-				TITLE: 'Enkel beslutningstaking med nøye utvalgte opplevelser. ',
-				DESCRIPTION:
-					'Vi tar oss av det hele, fra transport til måltider, slik at du får en minneverdig reise.',
-			},
-			EXPERT_GUIDES: {
-				TITLE: 'Opplev turen gjennom øynene til en lokal ekspert.',
-				DESCRIPTION:
-					'Guidene våre bidrar med fantastisk innsikt og minneverdige historier på hver eneste reise.',
-			},
-			FLEXI_CANCELLATION: {
-				TITLE: 'Få ro i sjelen med maksimal fleksibilitet ',
-				DESCRIPTION:
-					'Livet skjer, derfor tilbyr vi gratis avbestillinger eller enkel flytting.',
-			},
-			GUEST_SUPPORT: {
-				TITLE: 'Døgnåpen support er tilgjengelig hver dag',
-				DESCRIPTION:
-					'Reis med ro i sjelen i visshet om at teamet vårt bare er en samtale eller en melding unna.',
-			},
-		},
 		JUMP_LINK_ITEMS: {
 			TESTIMONIALS: {
 				TITLE: 'Over {0} millioner reisende elsker oss',
-				SUBTITLE_WITH_REVIEWS: 'Les ekte anmeldelser fra ekte reisende',
 				SUBTITLE_WITHOUT_REVIEWS:
 					'Vi leverer den beste opplevelsen i klassen',
-			},
-			HEADOUT_VERIFIED: {
-				TITLE: 'Hvorfor bestille med oss?',
-				SUBTITLE: 'Stressfrie reiser. Finn ut hvordan.',
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: 'Utforsk flere destinasjoner fra {0}.',

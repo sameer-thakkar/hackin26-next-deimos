@@ -15,7 +15,8 @@ export const nearByDestinationsSectionStyles = cva({
 			},
 			false: {
 				width: '100vw',
-				marginTop: 'space.40',
+				marginTop: 'space.24',
+				marginBottom: 'space.8',
 			},
 		},
 	},
