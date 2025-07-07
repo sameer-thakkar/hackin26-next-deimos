@@ -558,6 +558,175 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
         </div>
       </div>
     </div>
+  </div>
+  <div
+    class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
+  >
+    <p
+      class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+    >
+      Australia
+    </p>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Legal information
+      </h2>
+      <div
+        class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
+      >
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Legal entity name
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            Headout Pty Ltd.
+          </p>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Correspondence address
+          </p>
+          <div
+            class=""
+          >
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              LEVEL 17 347
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              KENT STREET
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              SYDNEY NSW 2000
+            </p>
+          </div>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Authorised representatives
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            Suren Sultania, Varun Mukesh Khona, Uttam Garodia
+          </p>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Company registration number
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            687 891 792
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Legal notice
+      </h2>
+      <div
+        class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
+      >
+        <p
+          class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+        >
+          All legal correspondence must be directed to our Legal Department via email or post:
+        </p>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Email address
+          </p>
+          <a
+            aria-label="legal@headout.com"
+            class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_core.purps.800 hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_core.purps.800 focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2 text_semantic.link.primary"
+            href="mailto:legal@headout.com"
+            tabindex="0"
+            target="_blank"
+          >
+            <div
+              class="d_flex items_flex-start justify_center gap_space.4"
+            >
+              <span
+                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+              >
+                legal@headout.com
+              </span>
+            </div>
+          </a>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Postal address
+          </p>
+          <div
+            class=""
+          >
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              Legal Department
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              LEVEL 17 347
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              KENT STREET
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              SYDNEY NSW 2000
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
     <div
       class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
     >
@@ -1146,6 +1315,175 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
               class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
             >
               Germany
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div
+    class="my_space.48 mx_auto px_space.16 max-w_77rem d_flex flex_column gap_space.24 text_semantic.text.black.translucent [@media_(max-width:_768px)]:my_space.24"
+  >
+    <p
+      class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+    >
+      Australia
+    </p>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Legal information
+      </h2>
+      <div
+        class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
+      >
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Legal entity name
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            Headout Pty Ltd.
+          </p>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Correspondence address
+          </p>
+          <div
+            class=""
+          >
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              LEVEL 17 347
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              KENT STREET
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              SYDNEY NSW 2000
+            </p>
+          </div>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Authorised representatives
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            Suren Sultania, Varun Mukesh Khona, Uttam Garodia
+          </p>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Company registration number
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            687 891 792
+          </p>
+        </div>
+      </div>
+    </div>
+    <div
+      class="p_space.32 border_1px_solid border_semantic.dividers.dark rounded_16 d_flex flex_column gap_space.16 [@media_(max-width:_768px)]:p_space.20 [@media_(max-width:_768px)]:rounded_12"
+    >
+      <h2
+        class="p_0 mx_0 my_0 text-align_initial textStyle_heading.large text_semantic.text.grey.1 [@media_(max-width:_768px)]:textStyle_heading.medium"
+      >
+        Legal notice
+      </h2>
+      <div
+        class="d_flex flex_column gap_space.20 [@media_(max-width:_768px)]:gap_space.24"
+      >
+        <p
+          class="p_0 mx_0 my_0 text-align_initial textStyle_para.large [@media_(max-width:_768px)]:textStyle_para.medium"
+        >
+          All legal correspondence must be directed to our Legal Department via email or post:
+        </p>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Email address
+          </p>
+          <a
+            aria-label="legal@headout.com"
+            class="w_fit-content d_flex items_center gap_space.4 hover:cursor_pointer hover:text_core.purps.800 hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) focusVisible:text_core.purps.800 focusVisible:ring_1px_solid_token(colors.semantic.text.primary) focusVisible:rounded_radius.2 text_semantic.link.primary"
+            href="mailto:legal@headout.com"
+            tabindex="0"
+            target="_blank"
+          >
+            <div
+              class="d_flex items_flex-start justify_center gap_space.4"
+            >
+              <span
+                class="p_0 mx_0 my_0 text-align_initial hover:transition_background_0.3s_cubic-bezier(0.7,_0,_0.3,_1) textStyle_ui.label.large underline-offset_token(spacing.space.3) text-decoration-line_underline text-decor-color_currentColor decoration-thickness_token(spacing.space.1)"
+              >
+                legal@headout.com
+              </span>
+            </div>
+          </a>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Postal address
+          </p>
+          <div
+            class=""
+          >
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              Legal Department
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              LEVEL 17 347
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              KENT STREET
+            </p>
+            <p
+              class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+            >
+              SYDNEY NSW 2000
             </p>
           </div>
         </div>

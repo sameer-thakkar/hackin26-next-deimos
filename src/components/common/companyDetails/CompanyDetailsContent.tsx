@@ -6,6 +6,7 @@ import LinkCTA from 'Components/common/linkCTA';
 
 import {
 	COMPANY_DETAILS,
+	LEGAL_ENTITY_REGIONS,
 	LEGAL_INFO_FIELDS,
 	LEGAL_NOTICE_FIELDS,
 } from 'Constants/constants';
@@ -22,7 +23,7 @@ type TLegalListValueProps = {
 };
 
 type TLegalRegionProps = {
-	region?: 'EU' | 'UK' | 'ROW';
+	region?: 'EU' | 'UK' | 'AUS' | 'ROW';
 };
 
 const LegalListValue: React.FC<TLegalListValueProps> = ({
@@ -71,7 +72,7 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 
 			<Conditional if={region !== 'ROW'}>
 				<Text className={styles.sectionTitle}>
-					{region === 'UK' ? 'United Kingdom' : 'European Union'}
+					{LEGAL_ENTITY_REGIONS[region]}
 				</Text>
 			</Conditional>
 
@@ -81,19 +82,28 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 				</Text>
 				<Box className={styles.contentListWrapper}>
 					{LEGAL_INFO_FIELDS.map(({ key, isArray }) => (
-						<Box key={key} className={styles.contentListItem}>
-							<Text className={styles.contentListItemKey}>
-								{
-									strings.COMPANY_DETAILS_CONTENT.LEGAL_INFO[
-										key
-									]
-								}
-							</Text>
-							<LegalListValue
-								value={COMPANY_DETAILS[region].LEGAL_INFO[key]}
-								isArray={isArray}
-							/>
-						</Box>
+						<Conditional
+							if={
+								COMPANY_DETAILS[region].LEGAL_INFO[key].length >
+								0
+							}
+							key={key}
+						>
+							<Box className={styles.contentListItem}>
+								<Text className={styles.contentListItemKey}>
+									{
+										strings.COMPANY_DETAILS_CONTENT
+											.LEGAL_INFO[key]
+									}
+								</Text>
+								<LegalListValue
+									value={
+										COMPANY_DETAILS[region].LEGAL_INFO[key]
+									}
+									isArray={isArray}
+								/>
+							</Box>
+						</Conditional>
 					))}
 				</Box>
 			</Box>
@@ -125,7 +135,7 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 					))}
 				</Box>
 			</Box>
-			<Conditional if={region === 'EU'}>
+			<Conditional if={region === 'AUS'}>
 				<Box className={styles.section}>
 					<Text as='h2' className={styles.sectionTitle}>
 						{strings.COMPANY_DETAILS_CONTENT.ODR.title}

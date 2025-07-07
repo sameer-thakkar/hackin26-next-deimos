@@ -21,6 +21,7 @@ export const CompanyDetails = () => {
 			<CompanyDetailsContent />
 			<CompanyDetailsContent region='UK' />
 			<CompanyDetailsContent region='EU' />
+			<CompanyDetailsContent region='AUS' />
 		</>
 	);
 };

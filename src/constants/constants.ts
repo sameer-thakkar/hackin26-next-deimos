@@ -4080,6 +4080,24 @@ export const COMPANY_DETAILS = {
 			],
 		},
 	},
+	AUS: {
+		LEGAL_INFO: {
+			ENTITY_NAME: 'Headout Pty Ltd.',
+			ADDRESS: ['LEVEL 17 347', 'KENT STREET', 'SYDNEY NSW 2000'],
+			AUTH_REP: 'Suren Sultania, Varun Mukesh Khona, Uttam Garodia',
+			REG_NO: '687 891 792',
+			TIN: '',
+		},
+		LEGAL_NOTICE: {
+			EMAIL_ADD: 'legal@headout.com',
+			POSTAL_ADD: [
+				'Legal Department',
+				'LEVEL 17 347',
+				'KENT STREET',
+				'SYDNEY NSW 2000',
+			],
+		},
+	},
 	ODR_LINK: 'https://ec.europa.eu/consumers/odr',
 };
 
@@ -4102,6 +4120,13 @@ export const LEGAL_NOTICE_FIELDS: {
 	{ key: 'EMAIL_ADD', isLink: true },
 	{ key: 'POSTAL_ADD', isArray: true },
 ];
+
+export const LEGAL_ENTITY_REGIONS = {
+	UK: 'United Kingdom',
+	EU: 'European Union',
+	AUS: 'Australia',
+	ROW: '',
+};
 
 export const LOGIN_MODAL_FLOW_TYPE = {};
 export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];
