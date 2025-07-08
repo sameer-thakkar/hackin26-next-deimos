@@ -8,6 +8,7 @@ import styled from 'styled-components';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
@@ -54,6 +55,9 @@ import {
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { getAllPaxTypes } from 'Reducers/paxStore';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import type { TRIGGERED_BY } from 'Constants/analytics';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -456,6 +460,7 @@ interface IPersonSelectionElementsProp {
 	paxValidation?: any;
 	trackOnPeopleChange?: (count?: any, type?: any) => void;
 	selectedDate?: string;
+	paxTypes?: PaxTypes;
 }
 
 class PersonSelectionElements extends React.Component<IPersonSelectionElementsProp> {
@@ -530,7 +535,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 		personType: string;
 		maxPax: number;
 	}) => {
-		const { paxAvailability, selectionMap, paxValidation, tour } =
+		const { paxAvailability, selectionMap, paxValidation, tour, paxTypes } =
 			this.props;
 
 		const { maxPax: tourMaxPax } = tour;
@@ -564,7 +569,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 					const errorMessage = strings.formatString(
 						strings.PAX_AVAILABILITY,
 						maxPax,
-						strings.CP_PERSON_TYPES[personType]?.singular ??
+						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
 					);
 					notify.show(errorMessage, 'error', 2000);
@@ -609,6 +614,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			isCrossSell = false,
 			pricing,
 			selectedDate,
+			paxTypes,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
@@ -698,7 +704,7 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 			<div key={type} className='person-profile'>
 				<div className='profile-description'>
 					<LP className='profile-type'>
-						{strings.CP_PERSON_TYPES[type]?.singular || displayName}
+						{paxTypes?.[type]?.displayName || displayName}
 					</LP>
 					<p className='profile-text'>{profileText}</p>
 				</div>
@@ -807,8 +813,8 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 				</CorePersonSelection>
 				<Conditional if={Boolean(breakup) && !isCrossSell}>
 					<div
+						className={css({ width: '100%' })}
 						data-qa-marker='person-selection-breakup'
-						css={{ width: '100%' }}
 					>
 						<BookingPriceBreakup
 							breakup={breakup}
@@ -857,6 +863,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		breakupByPaxType = getBookingPriceBreakupByPaxType(breakup, tour.id);
 	}
 	const selectedVariantId = getSelectedVariantId(state, id);
+	const paxTypes = getAllPaxTypes(state);
 
 	return {
 		id,
@@ -880,6 +887,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		isLivePricingEnabled,
 		selectedVariantId,
 		selectedDate,
+		paxTypes,
 	};
 };
 

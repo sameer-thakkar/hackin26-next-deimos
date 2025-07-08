@@ -1,5 +1,7 @@
 import type { MComboUpsell } from 'Components/mobile/comboUpsell/interfaces';
 
+import type { PaxTypes } from 'ReduxTypes/paxStore';
+
 import { COMBO_UPSELL_TGID_TID_MAP, PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -39,6 +41,7 @@ export const getEditedPaxString = (
 	priceProfile: any,
 	paxValidation: any,
 	tourSelectionMap: { [key: string]: any },
+	paxTypes?: PaxTypes,
 ) => {
 	if (!priceProfile) return null;
 
@@ -51,8 +54,8 @@ export const getEditedPaxString = (
 				const paxNum = tourSelectionMap?.[paxType];
 				const name =
 					(Number(paxNum) > 1
-						? strings.CP_PERSON_TYPES[paxType]?.plural
-						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						? paxTypes?.[paxType]?.displayNamePlural
+						: paxTypes?.[paxType]?.displayName) ||
 					paxValidation?.[paxType]?.displayName;
 
 				return `${paxNum} ${name}`;

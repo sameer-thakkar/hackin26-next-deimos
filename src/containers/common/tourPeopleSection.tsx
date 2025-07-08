@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { connect } from 'react-redux';
+import { connect, useSelector } from 'react-redux';
 
 import TourGroupSelection from 'Components/common/groupSelection';
 import TourPersonSelection from 'Components/common/tourPersonSelection';
@@ -17,6 +17,7 @@ import {
 } from 'Utils/stateUtils';
 
 import { setTourPeople } from 'Actions/booking';
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { FLEXIBLE_START_TIME, PROFILE_TYPE } from 'Constants/constants';
 
@@ -58,6 +59,8 @@ const TourPeopleSection = ({
 			(inv: any) => inv?.startTime === selectedTourTime,
 		);
 	}
+
+	const paxTypes = useSelector(state => getAllPaxTypes(state));
 
 	useEffect(() => {
 		if (!inventory || tourSelectionMap || tourGroupSize) return;
@@ -139,7 +142,6 @@ const TourPeopleSection = ({
 		return (
 			<TourPersonSelection
 				finalProfilePersons={finalProfilePersons}
-				// @ts-expect-error TS(2769): No overload matches this call.
 				tourGroupId={id}
 				selectionMap={tourSelectionMap}
 				currency={currency}
@@ -147,6 +149,7 @@ const TourPeopleSection = ({
 				pricing={pricing}
 				onPersonSelectionChange={onPersonSelectionChange}
 				showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
+				paxTypes={paxTypes}
 			/>
 		);
 	}

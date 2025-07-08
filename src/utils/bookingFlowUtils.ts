@@ -39,7 +39,6 @@ import {
 } from 'Utils/gen';
 import { removeFromCache } from 'Utils/localStorageUtils';
 import {
-	getAvailableInventory,
 	getDistinctTimes,
 	getInventoryWithMinPrice,
 	getListingPriceFromPriceProfile,
@@ -74,6 +73,7 @@ import {
 
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { setTourUserDetails } from 'Actions/booking';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import {
 	ACTIVE_LANGUAGE_CODES,
@@ -1476,59 +1476,6 @@ export const getSelectedInventoryDiscount = ({
 	return discount > 0 ? discount : null;
 };
 
-export const getTourPaxDescription = ({
-	pricing,
-	selectionState,
-	tourId,
-}: any) => {
-	const {
-		selectedTourDate,
-		selectedTourTime,
-		tourSelectionMap,
-		tourGroupSize,
-	} = selectionState || {};
-
-	if (!selectedTourDate || !selectedTourTime) return '';
-
-	const inventory = getAvailableInventory(
-		{
-			date: selectedTourDate,
-			time: selectedTourTime,
-			tourId,
-		},
-		pricing,
-	);
-
-	if (!inventory) return null;
-
-	const { priceProfile, paxValidation } = inventory;
-
-	if (!priceProfile || !tourSelectionMap) return '';
-
-	const { priceProfileType, persons } = priceProfile;
-	if (priceProfileType === PROFILE_TYPE.PER_PERSON) {
-		return persons
-			.map(({ type: paxType }: any) => {
-				const paxNum = tourSelectionMap?.[paxType];
-				const name =
-					(Number(paxNum) > 1
-						? strings.CP_PERSON_TYPES[paxType]?.plural
-						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
-					paxValidation?.[paxType]?.displayName;
-
-				if (!paxNum || !name) return '';
-
-				return `${paxNum} ${name}`;
-			})
-			.filter((x: any) => !!x)
-			.join(', ');
-	}
-
-	return Number(tourGroupSize) > 0
-		? strings.formatString(strings.PPD_GROUP_SIZE, tourGroupSize)
-		: '';
-};
-
 export const handleCachedDateExpiry = (id: any, date: any) => {
 	removeFromCache(id, LSCACHE_PARAM.DATE);
 	notify.show(strings.EARLIER_DATE_UNAVAILABLE, 'error', 4000);
@@ -1839,10 +1786,12 @@ export const getPricesWithSelection = ({
 	booking,
 	pricing,
 	flowType,
+	paxTypes,
 }: {
 	booking: any;
 	pricing: any;
 	flowType: string;
+	paxTypes?: PaxTypes;
 }): {
 	number: number;
 	type: string;
@@ -1858,6 +1807,7 @@ export const getPricesWithSelection = ({
 				booking,
 				pricing,
 				priceProfile,
+				paxTypes,
 		  );
 };
 

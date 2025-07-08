@@ -80,6 +80,7 @@ import {
 } from 'Utils/urlUtils';
 
 import type { TExternalPaymentSourceInfo } from 'Thunks/booking';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import {
 	ANALYTICS_PROPERTIES,
@@ -184,6 +185,7 @@ type Props = {
 	citiesMap?: any;
 	savedCards?: TSavedCard[];
 	isCancellableTourId?: boolean;
+	paxTypes?: PaxTypes;
 };
 
 export type TGetBookingRequestReturn = {
@@ -567,6 +569,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			availableSeatsMap,
 			breakup,
 			currencies,
+			paxTypes,
 			citiesMap,
 			currentCity,
 		} = this.props;
@@ -624,6 +627,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 			pricing,
 			priceProfile,
+			paxTypes,
 		);
 		const priceAsString = formatPrice(totalPrice, currency);
 		const pricePayableAsString = formatPrice(pricePayable, currency);

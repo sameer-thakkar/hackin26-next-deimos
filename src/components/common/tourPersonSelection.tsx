@@ -12,6 +12,8 @@ import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingU
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 
+import type { PaxTypes } from 'ReduxTypes/paxStore';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -378,7 +380,7 @@ const PriceWrapper = styled.div<{ selectionCount?: boolean }>`
 `;
 
 type Props = {
-	tourGroupId: number;
+	tourGroupId: number | string;
 	finalProfilePersons: any;
 	selectionMap: any;
 	currency: any;
@@ -386,6 +388,7 @@ type Props = {
 	pricing?: any;
 	showOriginalPriceAsPrimary?: boolean;
 	onPersonSelectionChange: (...args: any[]) => any;
+	paxTypes?: PaxTypes;
 };
 
 class TourPersonSelection extends Component<Props> {
@@ -407,6 +410,7 @@ class TourPersonSelection extends Component<Props> {
 			tourGroupId: id,
 			pricing,
 			showOriginalPriceAsPrimary,
+			paxTypes,
 		} = this.props;
 		const { paxValidation, paxAvailability, tourId } = inventory;
 
@@ -445,7 +449,7 @@ class TourPersonSelection extends Component<Props> {
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 
 		const profileText = description || getProfileText(ageFrom, ageTo);
-		const paxName = strings.CP_PERSON_TYPES[type]?.singular || displayName;
+		const paxName = paxTypes?.[type]?.displayName || displayName;
 
 		return (
 			<div

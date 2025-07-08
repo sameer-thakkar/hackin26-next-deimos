@@ -62,6 +62,7 @@ import {
 } from 'Utils/validationUtils';
 
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { TRIGGERED_BY } from 'Constants/analytics';
 import {
@@ -951,8 +952,13 @@ class CustomFields extends Component<any, any> {
 	};
 
 	getRemainingCustomerFieldsForm = () => {
-		const { booking, forceValidate, onSetTourUserDetails, pricing } =
-			this.props;
+		const {
+			booking,
+			forceValidate,
+			onSetTourUserDetails,
+			pricing,
+			paxTypes,
+		} = this.props;
 
 		if (this.isCombo) {
 			// Opting for a function call instead of JSX to prevent the creation of a react object during rendering when null is returned.
@@ -963,6 +969,7 @@ class CustomFields extends Component<any, any> {
 					booking,
 					pricing,
 					setUserDetails: onSetTourUserDetails,
+					paxTypes,
 					lang: this.props.lang,
 				}),
 			);
@@ -988,6 +995,7 @@ class CustomFields extends Component<any, any> {
 			priceProfile,
 			selectionMap,
 			groupSize,
+			paxTypes,
 		});
 
 		const mergedUserFields = mergeUserFields(this.props.bookings);
@@ -1113,6 +1121,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const user = getUser(state);
 	const userGeoLocation = getUserGeoLocation(state);
 	const currentCountryCode = getCurrentCountryCode(state);
+	const paxTypes = getAllPaxTypes(state);
 
 	return {
 		product,
@@ -1122,6 +1131,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		pricing,
 		userGeoLocation,
 		currentCountryCode,
+		paxTypes,
 	};
 };
 

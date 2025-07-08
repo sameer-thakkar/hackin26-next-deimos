@@ -10,6 +10,8 @@ import dayjs from 'Utils/dayjsUtil';
 import { getParticipantsInfo } from 'Utils/paymentProof';
 import { getBooking, getItineraryProductId } from 'Utils/stateUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 import { strings } from 'Constants/strings';
 
 const Wrapper = styled.div`
@@ -248,7 +250,7 @@ const FooterPage = styled.div`
 `;
 
 // @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
-function PaymentProofPage({ booking, itineraryId }) {
+function PaymentProofPage({ booking, itineraryId, paxTypes }) {
 	const isCombo = booking.bookingResponse.bookings.length > 1 ? true : false;
 	const paymentData = {
 		name: booking?.bookingResponse?.bookings[0]?.bookingUserFields[0][0]
@@ -334,6 +336,7 @@ function PaymentProofPage({ booking, itineraryId }) {
 									).format('MMM Do, YYYY')}`}</BookingInfo>
 									<BookingInfoNoMargin>{`Participants: ${getParticipantsInfo(
 										guestNumbers,
+										paxTypes,
 									)}`}</BookingInfoNoMargin>
 								</div>
 								<SelfAlignStart>
@@ -398,9 +401,11 @@ function PaymentProofPage({ booking, itineraryId }) {
 
 export const mapStateToProps = (state: any, ownProps: any) => {
 	const id = getItineraryProductId(state, ownProps.secureItineraryId);
+	const paxTypes = getAllPaxTypes(state);
 	return {
 		itineraryId: ownProps.itineraryId,
 		booking: getBooking(state, id),
+		paxTypes,
 	};
 };
 

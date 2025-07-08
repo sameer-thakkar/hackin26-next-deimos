@@ -64,6 +64,8 @@ import {
 import { read } from 'Utils/sessionStoreUtil';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
+import type { PaxTypes } from 'ReduxTypes/paxStore';
+
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
@@ -120,7 +122,12 @@ export const getCustomerCount = ({ selectionMap, groupSize }: any) =>
 		  )
 		: groupSize;
 
-export const getGuestList = ({ priceProfile, selectionMap, groupSize }: any) =>
+export const getGuestList = ({
+	priceProfile,
+	selectionMap,
+	groupSize,
+	paxTypes,
+}: any) =>
 	selectionMap && Object.keys(selectionMap).length !== 0
 		? priceProfile?.persons
 				.map(({ type: paxType }: any) =>
@@ -128,7 +135,7 @@ export const getGuestList = ({ priceProfile, selectionMap, groupSize }: any) =>
 						{ length: selectionMap[paxType] },
 						(_x, i) =>
 							`${
-								strings.CP_PERSON_TYPES?.[paxType]?.singular ||
+								paxTypes?.[paxType]?.displayName ||
 								capitalizeFirstLetter(paxType)
 							} ${i + 1}`,
 					),
@@ -406,11 +413,17 @@ export const getTicketDescription = (booking: any, pricing: any) => {
 	return tourCount > 1 ? variantName : '';
 };
 
-export const getPeopleDisplayDescription = (
-	booking: any,
-	pricing: any,
-	tourId?: string,
-) => {
+export const getPeopleDisplayDescription = ({
+	booking,
+	pricing,
+	tourId,
+	paxTypes,
+}: {
+	booking: any;
+	pricing: any;
+	tourId?: string;
+	paxTypes?: any;
+}) => {
 	if (!booking) return '';
 	const { selectionMap, groupSize, comboSelections } = booking;
 	const selections = getPeopleSelections(booking, pricing, tourId);
@@ -424,12 +437,11 @@ export const getPeopleDisplayDescription = (
 		return selections
 			.map(selection => {
 				let personDisplayName = capitalizeFirstLetter(selection.type);
-				if (strings.CP_PERSON_TYPES[selection.type]) {
+				if (paxTypes?.[selection.type]) {
 					personDisplayName =
 						((selection as any).number > 1
-							? strings.CP_PERSON_TYPES[selection.type]?.plural
-							: strings.CP_PERSON_TYPES[selection.type]
-									?.singular) ||
+							? paxTypes?.[selection.type]?.displayNamePlural
+							: paxTypes?.[selection.type]?.displayName) ||
 						capitalizeFirstLetter(selection.type);
 				}
 				return `${selection.number} ${personDisplayName}`;
@@ -534,6 +546,7 @@ export const getPricesWithSelections = (
 	booking: any,
 	pricing: any,
 	priceProfile: any,
+	paxTypes?: PaxTypes,
 ): Array<any> => {
 	// @ts-expect-error TS(7034): Variable 'pricesWithSelections' implicitly has typ... Remove this comment to see the full error message
 	let pricesWithSelections = [];
@@ -557,8 +570,8 @@ export const getPricesWithSelections = (
 				originalPrice: retailPrice,
 				displayName:
 					(Number(selection.number) > 1
-						? strings.CP_PERSON_TYPES[selection.type]?.plural
-						: strings.CP_PERSON_TYPES[selection.type]?.singular) ||
+						? paxTypes?.[selection.type]?.displayNamePlural
+						: paxTypes?.[selection.type]?.displayName) ||
 					displayName,
 			};
 		});

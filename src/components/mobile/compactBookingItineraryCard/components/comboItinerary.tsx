@@ -25,6 +25,8 @@ import { getTour } from 'Utils/pricingUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getPrefixedTourName } from 'Utils/tourUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 import { strings } from 'Constants/strings';
 
 import { Heading, RowLayout, Text } from './style';
@@ -79,6 +81,7 @@ const TourDetails = ({
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
 	const tourName = getPrefixedTourName(tour);
+	const paxTypes = useSelector(getAllPaxTypes);
 
 	const { selectedTourDate, selectedTourTime } = selectionState;
 
@@ -99,11 +102,12 @@ const TourDetails = ({
 
 	const comboTourBooking = booking.comboSelections[tourId];
 	const guestCount = getTotalGuestCount(comboTourBooking);
-	const paxDescription = getPeopleDisplayDescription(
+	const paxDescription = getPeopleDisplayDescription({
 		booking,
 		pricing,
 		tourId,
-	);
+		paxTypes,
+	});
 
 	return (
 		<SubSection>
@@ -167,10 +171,9 @@ const TourDetails = ({
 									<>
 										{`${guestCount} ${
 											guestCount > 1
-												? strings.CP_PERSON_TYPES
-														.GENERAL.plural
-												: strings.CP_PERSON_TYPES
-														.GENERAL.singular
+												? paxTypes?.GENERAL
+														?.displayNamePlural
+												: paxTypes?.GENERAL?.displayName
 										}`}
 									</>
 								</RenderOneOf>

@@ -1,4 +1,5 @@
 import { memo, useEffect, useMemo, useRef } from 'react';
+import { useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll } from 'react-scroll';
 import Image from 'next/image';
@@ -34,6 +35,8 @@ import type {
 } from 'Utils/crossSell/types';
 import { stopEventPropagation, truncateNumber } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
+
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { strings } from 'Constants/strings';
 
@@ -177,6 +180,8 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 
 	const cardRef = useRef<HTMLDivElement>(null);
 
+	const paxTypes = useSelector(getAllPaxTypes);
+
 	useEffect(() => {
 		requestAnimationFrame(() => {
 			if (!(isCardSelected && cardRef.current)) return;
@@ -200,6 +205,7 @@ const ProductCard: React.FC<IProductCard> = memo((props: IProductCard) => {
 				priceProfile,
 				paxValidation,
 				selectionMap,
+				paxTypes,
 			});
 		}
 		return '';

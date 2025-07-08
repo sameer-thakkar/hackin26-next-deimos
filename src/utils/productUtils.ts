@@ -370,7 +370,7 @@ const getOffersSchema = ({
 	};
 };
 
-export const getProductPageTitle = (product: any, host: string) => {
+export const getProductPageTitle = (product: any, host?: string) => {
 	if (!product) return null;
 	const { metaTitle, name, city } = product;
 	if (metaTitle) {
@@ -380,7 +380,7 @@ export const getProductPageTitle = (product: any, host: string) => {
 	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 	let brand = 'Headout';
 
-	if (isWhitelabelledHost) {
+	if (isWhitelabelledHost && host) {
 		const { brandName } = getWhitelabeledHostBasicInfo(host);
 		brand = brandName;
 	}

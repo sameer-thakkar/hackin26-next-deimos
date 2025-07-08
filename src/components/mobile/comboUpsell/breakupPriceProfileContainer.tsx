@@ -1,10 +1,11 @@
 import React from 'react';
+import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
 
 import { formatPrice } from 'Utils/gen';
 
-import { strings } from 'Constants/strings';
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { PaxDetails, PaxPrice, PaxSelection } from './styles';
 
@@ -23,10 +24,11 @@ const BreakupPriceProfileContainer = ({
 	displayName,
 	priceBreakupByPaxType,
 }: IBreakupPriceProfileContainer) => {
+	const paxTypes = useSelector(getAllPaxTypes);
 	const name =
 		(Number(paxNum) > 1
-			? strings.CP_PERSON_TYPES[paxType]?.plural
-			: strings.CP_PERSON_TYPES[paxType]?.singular) || displayName;
+			? paxTypes?.[paxType]?.displayNamePlural
+			: paxTypes?.[paxType]?.displayName) || displayName;
 
 	const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
 	if (!price || !name) return null;

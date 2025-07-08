@@ -12,6 +12,8 @@ import { isBroadwayShow as isBroadwayShowfromBookingUtils } from 'Utils/bookingU
 import { formatPrice, getProfileText } from 'Utils/gen';
 import { getMinMaxPaxForPaxType, getTour } from 'Utils/pricingUtils';
 
+import type { PaxTypes } from 'ReduxTypes/paxStore';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -373,16 +375,19 @@ const CorePersonSelection = styled.div`
 `;
 
 type Props = {
-	tourGroupId: number;
+	tourGroupId: number | string;
 	finalProfilePersons: any;
 	selectionMap: any;
 	currency: any;
 	onPersonSelectionChange: (...args: any[]) => any;
+	paxTypes?: PaxTypes;
+	inventory?: any;
+	pricing?: any;
+	trackOnPersonChange?: (...args: any[]) => any;
 };
 
 class TourPersonSelection extends React.Component<Props> {
 	handleSelectionChange = (personType: any, val: any, changeQuery: any) => {
-		// @ts-expect-error TS(2339): Property 'trackOnPersonChange' does not exist on t... Remove this comment to see the full error message
 		const { onPersonSelectionChange, selectionMap, trackOnPersonChange } =
 			this.props;
 		if (trackOnPersonChange)
@@ -399,11 +404,10 @@ class TourPersonSelection extends React.Component<Props> {
 		const {
 			currency,
 			selectionMap,
-			// @ts-expect-error TS(2339): Property 'inventory' does not exist on type 'Reado... Remove this comment to see the full error message
 			inventory,
 			tourGroupId: id,
-			// @ts-expect-error TS(2339): Property 'pricing' does not exist on type 'Readonl... Remove this comment to see the full error message
 			pricing,
+			paxTypes,
 		} = this.props;
 
 		// @ts-expect-error TS(2345): Argument of type 'number' is not assignable to par... Remove this comment to see the full error message
@@ -446,7 +450,7 @@ class TourPersonSelection extends React.Component<Props> {
 			<div key={type} className='person-profile'>
 				<div className='profile-description'>
 					<LP className='profile-type'>
-						{strings.CP_PERSON_TYPES[type]?.singular || displayName}
+						{paxTypes?.[type]?.displayName || displayName}
 					</LP>
 					<p className='profile-text'>{profileText}</p>
 				</div>

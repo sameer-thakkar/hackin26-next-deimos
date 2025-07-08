@@ -19,6 +19,7 @@ import {
 	comboInventoriesApiMock,
 	multiVariantInventoriesApiMock,
 } from 'Constants/mocks/api/inventories';
+import { paxTypesEnglishMock } from 'Constants/mocks/api/paxTypes';
 import {
 	comboProductApiMock,
 	hifiProductApiMock,
@@ -100,6 +101,14 @@ describe('booking page getInitialProps', () => {
 			})}/api/v6/tour-groups/9379?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: multiVariantProductApiMock,
+		});
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v2/pax-types?language=en`,
+			status: 200,
+			response: paxTypesEnglishMock,
 		});
 
 		const props = await BookingFlow.getInitialProps({
@@ -264,6 +273,15 @@ describe('booking page getInitialProps', () => {
 			},
 		});
 
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v2/pax-types?language=en`,
+			status: 200,
+			response: paxTypesEnglishMock,
+		});
+
 		const props = await BookingFlow.getInitialProps({
 			req: {
 				headers: {},
@@ -391,6 +409,15 @@ describe('booking page getInitialProps', () => {
 			},
 		});
 
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v2/pax-types?language=en`,
+			status: 200,
+			response: paxTypesEnglishMock,
+		});
+
 		const props = await BookingFlow.getInitialProps({
 			req: {
 				headers: {},
@@ -506,6 +533,16 @@ describe('booking page getInitialProps', () => {
 				addOnEnabled: false,
 			},
 		});
+
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v2/pax-types?language=en`,
+			status: 200,
+			response: paxTypesEnglishMock,
+		});
+
 		const props = await BookingFlow.getInitialProps({
 			req: {
 				headers: {},

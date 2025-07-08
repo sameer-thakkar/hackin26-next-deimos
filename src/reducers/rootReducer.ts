@@ -25,6 +25,7 @@ import { itineraryStore } from 'Reducers/itinerary';
 import { languageReducer } from 'Reducers/language';
 import { orderList } from 'Reducers/order';
 import { page } from 'Reducers/page';
+import { paxTypesReducer as paxStore } from 'Reducers/paxStore';
 import { paymentCard } from 'Reducers/paymentCard';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
 import { personaStore } from 'Reducers/persona';
@@ -95,6 +96,7 @@ export const reducers: TReducers = {
 	promoStore,
 	cartStore: cartReducer,
 	breakupStore,
+	paxStore,
 };
 
 const rootReducer = combineReducers(reducers);

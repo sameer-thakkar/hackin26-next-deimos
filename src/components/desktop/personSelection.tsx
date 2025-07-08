@@ -1,4 +1,5 @@
 import React from 'react';
+import { connect } from 'react-redux';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
@@ -18,6 +19,8 @@ import {
 	getSharedRemainingAvailability,
 } from 'Utils/pricingUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -33,7 +36,7 @@ const NonGroupComponentsContainer = styled.div`
 	gap: 1.5rem;
 `;
 
-export default class PersonSelection extends PersonSelectionBase {
+class PersonSelection extends PersonSelectionBase {
 	showErrorFlag = false;
 
 	getNonGroupComponents() {
@@ -49,6 +52,7 @@ export default class PersonSelection extends PersonSelectionBase {
 			product,
 			breakup,
 			showScarcityBooster,
+			paxTypes,
 		} = this.props;
 
 		const { livePricingSupported } = product ?? {};
@@ -105,8 +109,7 @@ export default class PersonSelection extends PersonSelectionBase {
 					<PersonNumberPicker
 						personType={type}
 						displayName={
-							strings.CP_PERSON_TYPES[type]?.singular ||
-							displayName
+							paxTypes?.[type]?.displayName || displayName
 						}
 						profileText={profileText}
 						selectedNumber={
@@ -156,7 +159,7 @@ export default class PersonSelection extends PersonSelectionBase {
 		maxPax: number;
 	}) => {
 		// @ts-expect-error TS(2339): Property 'paxValidation' does not exist on type 'R... Remove this comment to see the full error message
-		const { paxAvailability, selectionMap, paxValidation, tour } =
+		const { paxAvailability, selectionMap, paxValidation, tour, paxTypes } =
 			this.props;
 
 		const { maxPax: tourMaxPax } = tour;
@@ -190,7 +193,7 @@ export default class PersonSelection extends PersonSelectionBase {
 					const errorMessage = strings.formatString(
 						strings.PAX_AVAILABILITY,
 						maxPax,
-						strings.CP_PERSON_TYPES[personType]?.singular ??
+						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
 					);
 					notify.show(errorMessage, 'error', 2000);
@@ -265,3 +268,9 @@ export default class PersonSelection extends PersonSelectionBase {
 		);
 	}
 }
+
+const mapStateToProps = (state: any) => ({
+	paxTypes: getAllPaxTypes(state),
+});
+
+export default connect(mapStateToProps)(PersonSelection);

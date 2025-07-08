@@ -8,6 +8,8 @@ import { formatPrice } from 'Utils/gen';
 import { getAvailableInventory } from 'Utils/pricingUtils';
 import { getBreakup } from 'Utils/stateUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 import { PROFILE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -27,7 +29,10 @@ export const ComboPaxDetails = ({
 	shouldShowEachPaxPrice?: boolean;
 }) => {
 	const { pricing, product } = useBookingState({ id });
-	const breakup = useSelector(getBreakup);
+	const { breakup, paxTypes } = useSelector(state => ({
+		breakup: getBreakup(state),
+		paxTypes: getAllPaxTypes(state),
+	}));
 	const {
 		selectedTourDate,
 		selectedTourTime,
@@ -64,8 +69,8 @@ export const ComboPaxDetails = ({
 					const paxNum = tourSelectionMap?.[paxType];
 					const name =
 						(Number(paxNum) > 1
-							? strings.CP_PERSON_TYPES[paxType]?.plural
-							: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+							? paxTypes?.[paxType]?.displayNamePlural
+							: paxTypes?.[paxType]?.displayName) ||
 						paxValidation?.[paxType]?.displayName;
 					const price = priceBreakupByPaxType?.[paxType]?.retailPrice;
 

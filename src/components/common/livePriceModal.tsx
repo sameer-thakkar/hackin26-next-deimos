@@ -49,6 +49,8 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
@@ -195,26 +197,36 @@ const LivePriceModal = ({
 	onClose: (args?: { noTrack?: boolean }) => void;
 	isDesktop?: boolean;
 }) => {
-	const { booking, priceProfile, breakup, pricing, lang, host, product } =
-		useSelector(state => {
-			const booking = getBooking(state, id);
-			const pricing = getPricing(state, id);
-			const breakup = getBreakup(state);
-			const product = getProduct(state, id);
-			const lang = getCurrentLanguageCode(state);
-			const priceProfile = getPriceProfile(pricing, booking);
-			const host = getHost(state);
+	const {
+		booking,
+		priceProfile,
+		breakup,
+		pricing,
+		lang,
+		host,
+		product,
+		paxTypes,
+	} = useSelector(state => {
+		const booking = getBooking(state, id);
+		const pricing = getPricing(state, id);
+		const breakup = getBreakup(state);
+		const product = getProduct(state, id);
+		const lang = getCurrentLanguageCode(state);
+		const priceProfile = getPriceProfile(pricing, booking);
+		const host = getHost(state);
+		const paxTypes = getAllPaxTypes(state);
 
-			return {
-				booking,
-				priceProfile,
-				breakup,
-				product,
-				pricing,
-				lang,
-				host,
-			};
-		});
+		return {
+			booking,
+			priceProfile,
+			breakup,
+			product,
+			pricing,
+			lang,
+			host,
+			paxTypes,
+		};
+	});
 
 	const selectPageUrl = useMemo(() => {
 		let stage = null;
@@ -258,6 +270,7 @@ const LivePriceModal = ({
 		booking,
 		pricing,
 		priceProfile,
+		paxTypes,
 	);
 	const priceBreakupByPaxType = getBookingPriceBreakupByPaxType(
 		breakup,

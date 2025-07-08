@@ -75,6 +75,8 @@ import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 import { deleteInvalidSelectedSeat } from 'Actions/seatSelectionValidation';
+import { getAllPaxTypes } from 'Reducers/paxStore';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
@@ -380,6 +382,7 @@ export type mappedStateTypes = {
 	savedCards?: TSavedCard[];
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
+	paxTypes?: PaxTypes;
 };
 
 export const mapStateToProps = (
@@ -440,6 +443,7 @@ export const mapStateToProps = (
 	const checkoutMetadata = getCheckoutMetadataById({ state, id });
 	const isFetchingBreakup = state.breakupStore.fetchingBreakup;
 	const numberOfBookingTGIDs = (getBookingTgids(state) ?? []).length;
+	const paxTypes = getAllPaxTypes(state);
 
 	return {
 		id,
@@ -478,5 +482,6 @@ export const mapStateToProps = (
 		breakup,
 		isFetchingBreakup,
 		numberOfBookingTGIDs,
+		paxTypes,
 	};
 };

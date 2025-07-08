@@ -93,6 +93,7 @@ const CustomTourFields = ({
 	isMobile = false,
 	children,
 	lang,
+	paxTypes,
 }: any) => {
 	const userFields = getTourUserFields(booking, tourId);
 
@@ -401,6 +402,7 @@ const CustomTourFields = ({
 			priceProfile,
 			selectionMap: tourSelectionMap,
 			groupSize: tourGroupSize,
+			paxTypes,
 		});
 
 		return userFields?.slice(1)?.map((guest: any, guestIndex: any) => (

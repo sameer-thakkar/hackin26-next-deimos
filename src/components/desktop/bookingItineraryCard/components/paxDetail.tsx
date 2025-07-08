@@ -82,6 +82,7 @@ export const PaxDetail = ({
 		breakup,
 		product,
 		pricing,
+		paxTypes,
 	} = usePaxDetailContext({
 		seatNumbers,
 		id,
@@ -176,8 +177,8 @@ export const PaxDetail = ({
 				const paxNum = booking?.selectionMap?.[paxType];
 				const name =
 					(Number(paxNum) > 1
-						? strings.CP_PERSON_TYPES[paxType]?.plural
-						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						? paxTypes?.[paxType]?.displayNamePlural
+						: paxTypes?.[paxType]?.displayName) ||
 					paxValidation?.[paxType]?.displayName;
 				const price =
 					getPriceBreakupByPaxType()?.[paxType]?.retailPrice;

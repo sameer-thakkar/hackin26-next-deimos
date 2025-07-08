@@ -16,6 +16,7 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import { getTour } from 'Utils/pricingUtils';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import { COOKIE, PROFILE_TYPE, TIME } from 'Constants/constants';
 import { EXPERIMENT_NAMES } from 'Constants/experiments';
@@ -310,11 +311,13 @@ export const getFormattedPaxString = ({
 	priceProfile,
 	paxValidation,
 	selectionMap,
+	paxTypes,
 }: {
 	groupSize: MCartStore.ISingularCartSelection['groupSize'];
 	priceProfile: IPriceProfile;
 	paxValidation: any;
 	selectionMap: { [key: string]: any };
+	paxTypes?: PaxTypes;
 }) => {
 	if (!priceProfile) return null;
 
@@ -328,8 +331,8 @@ export const getFormattedPaxString = ({
 
 				const name =
 					(Number(paxNum) > 1
-						? strings.CP_PERSON_TYPES[paxType]?.plural
-						: strings.CP_PERSON_TYPES[paxType]?.singular) ||
+						? paxTypes?.[paxType]?.displayNamePlural
+						: paxTypes?.[paxType]?.displayName) ||
 					paxValidation?.[paxType]?.displayName;
 
 				return `${paxNum} ${name}`;

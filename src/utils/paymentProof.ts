@@ -1,14 +1,14 @@
-import { strings } from 'Constants/strings';
+import type { PaxTypes } from 'ReduxTypes/paxStore';
 
-export const getParticipantsInfo = (guestArray: any) => {
+export const getParticipantsInfo = (guestArray: any, paxTypes: PaxTypes) => {
 	return (
 		guestArray
 			// @ts-expect-error TS(7031): Binding element 'type' implicitly has an 'any' typ... Remove this comment to see the full error message
 			.map(({ type, persons }) => {
 				const paxDisplayName =
 					persons > 1
-						? strings.CP_PERSON_TYPES[type]?.plural
-						: strings.CP_PERSON_TYPES[type]?.singular;
+						? paxTypes?.[type]?.displayNamePlural
+						: paxTypes?.[type]?.displayName;
 				return `${persons} ${paxDisplayName}`;
 			})
 			.join(', ')

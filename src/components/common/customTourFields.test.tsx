@@ -1,8 +1,10 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { renderWithEnv } from 'Tests/helper';
 
 import { getBooking, getPricing } from 'Utils/stateUtils';
 
+import { paxTypesEnglishMock } from 'Constants/mocks/api/paxTypes';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
 import CustomTourFields from './customTourFields';
@@ -13,13 +15,14 @@ describe('customTourFields', () => {
 		const pricing = getPricing(comboBookingStore, '18020');
 		const setUserDetails = jest.fn();
 
-		const { container } = render(
+		const { container } = renderWithEnv(
 			<CustomTourFields
 				booking={booking}
 				pricing={pricing}
 				setUserDetails={setUserDetails}
 				tourId='17458'
 				forceValidate={false}
+				paxTypes={paxTypesEnglishMock}
 			/>,
 		);
 
@@ -73,13 +76,14 @@ describe('customTourFields', () => {
 		const pricing = getPricing(comboBookingStore, '18020');
 		const setUserDetails = jest.fn();
 
-		render(
+		renderWithEnv(
 			<CustomTourFields
 				booking={booking}
 				pricing={pricing}
 				setUserDetails={setUserDetails}
 				tourId='17458'
 				forceValidate={false}
+				paxTypes={paxTypesEnglishMock}
 			/>,
 		);
 
@@ -96,13 +100,14 @@ describe('customTourFields', () => {
 		const pricing = getPricing(comboBookingStore, '18020');
 		const setUserDetails = jest.fn();
 
-		render(
+		renderWithEnv(
 			<CustomTourFields
 				booking={booking}
 				pricing={pricing}
 				setUserDetails={setUserDetails}
 				tourId='17458'
 				forceValidate={false}
+				paxTypes={paxTypesEnglishMock}
 			/>,
 		);
 

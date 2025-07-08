@@ -1,5 +1,7 @@
 import React from 'react';
 
+import type { PaxTypes } from 'ReduxTypes/paxStore';
+
 import 'Utils/gen';
 
 type Props = {
@@ -15,6 +17,7 @@ type Props = {
 	paxAvailability: PaxAvailability[];
 	tour: Record<string, any>;
 	showScarcityBooster?: boolean;
+	paxTypes?: PaxTypes;
 };
 
 export default class PersonSelection extends React.Component<Props> {

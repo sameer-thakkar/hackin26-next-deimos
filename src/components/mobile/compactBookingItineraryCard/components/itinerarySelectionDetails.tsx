@@ -1,4 +1,5 @@
 import { useCallback } from 'react';
+import { useSelector } from 'react-redux';
 
 import { Icon } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
@@ -29,6 +30,8 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import {
 	CHECKOUT_DATE_TIME_DELIMITER,
@@ -79,8 +82,8 @@ export const ItinerarySelectionDetails = ({
 		product,
 		isAddOnFlow,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
+	const paxTypes = useSelector(getAllPaxTypes);
 	const hasSingleVariant = !hasMultipleAvailableVariants(product);
-
 	const { tourFilters, ticketDescription } = getBookingCardInfo(true);
 	const description =
 		hasSingleVariant && !ticketDescription
@@ -99,8 +102,13 @@ export const ItinerarySelectionDetails = ({
 		(time || isMultiPartShow) && showTimeSection && !isOpenDated;
 
 	const guestCount = getTotalGuestCount(booking);
-	const paxDescription = getPeopleDisplayDescription(booking, pricing);
-	const isSeatNameAndNumber = Array.isArray(description);
+
+	const paxDescription = getPeopleDisplayDescription({
+		booking,
+		pricing,
+		paxTypes,
+	});
+  const isSeatNameAndNumber = Array.isArray(description);
 
 	const ticketValidity = getTicketValidityByTourId({
 		checkoutMetadata,

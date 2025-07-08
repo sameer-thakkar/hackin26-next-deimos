@@ -100,6 +100,7 @@ import { fetchCalendarInventories } from 'Thunks/calendar';
 import type { TTourIdRequestTypes } from 'Thunks/checkoutMetadata';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import { fetchCities } from 'Thunks/city';
+import { fetchPaxTypes } from 'Thunks/paxStore';
 import {
 	fetchAndSetCustomFieldsToPricingStore,
 	fetchPricingForRange,
@@ -488,6 +489,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(resetBookingStore({ id })),
 			store.dispatch(fetchCities()),
 			store.dispatch(fetchProductFeatureFlags({ id })),
+			store.dispatch(fetchPaxTypes(lang)),
 		]);
 
 		product = getProduct(store.getState(), id);
@@ -693,6 +695,15 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			clientPromises.push(
 				store.dispatch(fetchProductFeatureFlags({ id })),
 			);
+		}
+		// Fetch pax types on client side if not in store
+		const state = store.getState();
+		if (
+			(!state.paxStore?.paxTypes ||
+				Object.keys(state.paxStore.paxTypes).length === 0) &&
+			lang
+		) {
+			clientPromises.push(store.dispatch(fetchPaxTypes(lang)));
 		}
 		await Promise.all(clientPromises);
 		product = getProduct(store.getState(), id);

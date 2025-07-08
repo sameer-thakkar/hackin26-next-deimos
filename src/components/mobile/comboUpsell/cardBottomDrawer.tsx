@@ -16,11 +16,9 @@ import { getEditedPaxString } from 'Utils/comboUpsell';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { stopEventPropagation } from 'Utils/gen';
 import { getPriceFetchingStatusByProductId } from 'Utils/pricingUtils';
-import {
-	getBooking,
-	getCalendarInventories,
-	getPricing,
-} from 'Utils/stateUtils';
+import { getBooking, getPricing } from 'Utils/stateUtils';
+
+import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -61,16 +59,11 @@ const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 		isCalendarTGIDFetchInProgress,
 		isCalendarTIDFetchInProgress,
 		isPriceFetchInPogress,
-		// inventoryData,
+		paxTypes,
 	} = useSelector(state => ({
 		comboBookingDetails: getBooking(state, comboTourGroupId) ?? {},
 		pricing: getPricing(state, comboTourGroupId) ?? {},
-		inventoryData:
-			getCalendarInventories(
-				state,
-				comboTourGroupId,
-				upsellProductTourId,
-			) ?? {},
+		paxTypes: getAllPaxTypes(state),
 		isCalendarTGIDFetchInProgress: getParallelCalendarFetchStatus({
 			state,
 			id: comboTourGroupId,
@@ -94,8 +87,6 @@ const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 	const isInventoryAvailable =
 		inventoryMapByTourDate?.[upsellProductTourId]?.[defaultSelectedDate];
 
-	// const { inventoryMap } = inventoryData;
-	// const isDateSelectionEnabled = !isUnavailableProduct(inventoryMap);
 	const isDateSelectionEnabled = true;
 	const isTimeSelectionEnabled = Boolean(
 		selectedTourDate && !hasFlexiStartTime,
@@ -184,6 +175,7 @@ const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 						priceProfile,
 						paxValidation,
 						tourSelectionMap,
+						paxTypes,
 				  )
 				: strings.COMBO_UPSELL.WHO_COMING,
 			icon: (

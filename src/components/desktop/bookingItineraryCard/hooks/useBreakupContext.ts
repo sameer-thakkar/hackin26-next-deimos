@@ -22,6 +22,8 @@ import {
 import { formatPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
+import { getAllPaxTypes } from 'Reducers/paxStore';
+
 export const useBreakupContext = ({
 	id,
 	showTourIdBasedBreakup,
@@ -31,7 +33,7 @@ export const useBreakupContext = ({
 } = {}) => {
 	const { booking, breakup, pricing } = useBookingState({ id });
 	const currencyMap = useSelector(state => getCurrenciesMap(state));
-
+	const paxTypes = useSelector(getAllPaxTypes);
 	const selectedTourId = showTourIdBasedBreakup
 		? booking.selectedTourId
 		: null;
@@ -59,7 +61,11 @@ export const useBreakupContext = ({
 		selectedTourId,
 	);
 	const walletCreditsAsString = formatPrice(walletCreditsUsed, currency);
-	const peopleDisplayDesc = getPeopleDisplayDescription(booking, pricing);
+	const peopleDisplayDesc = getPeopleDisplayDescription({
+		booking,
+		pricing,
+		paxTypes,
+	});
 	const originalPrice = getOriginalPrice(breakup);
 	const originalPriceAsString = formatPrice(originalPrice, currency);
 	const creditAndPurchaseDiscount = formatPrice(
