@@ -558,6 +558,7 @@ const BookingFlowRouteScreen = ({
 					<HopOnHopOffSelectScreenMobile
 						isNewSelectPage={showSelectPageMwebExperiment}
 						showHoHoExperimentV2={showHoHoExperimentV2}
+						showCartPage={showCartPage}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
@@ -602,13 +603,11 @@ const BookingFlowRouteScreen = ({
 					isNewSelectPage={showSelectPageMwebExperiment}
 					isPaxSelection
 					showHoHoExperimentV2={showHoHoExperimentV2}
+					showCartPage={showCartPage}
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
 					}
-				>
-					{/* <CombinedDateAndPaxSelectionDrawer /> */}
-					<SelectPaxScreenMobile />
-				</HopOnHopOffSelectScreenMobile>
+				/>
 			);
 
 		if (showRevampExperiment)
@@ -665,13 +664,11 @@ const BookingFlowRouteScreen = ({
 						isPaxSelection={!showSelectPageMwebExperiment}
 						isNewSelectPage={showSelectPageMwebExperiment}
 						showHoHoExperimentV2={showHoHoExperimentV2}
+						showCartPage={showCartPage}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
-					>
-						{/* <CombinedDateAndPaxSelectionDrawer /> */}
-						<SelectTimeScreenMobile />
-					</HopOnHopOffSelectScreenMobile>
+					/>
 				);
 
 			if (showRevampExperiment) return <MobileSelectScreenWrapper />;

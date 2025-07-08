@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
@@ -13,6 +12,7 @@ import { css } from '@headout/pixie/css';
 import Calendar from 'Containers/common/calendar';
 import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
 import BottomBar from 'Containers/mobile/bottomBar';
+import SelectionSwipesheets from 'Containers/mobile/SelectionSwipesheets';
 
 import Conditional from 'Components/common/conditional';
 import { useDvtPicker } from 'Components/common/DvtPicker';
@@ -34,7 +34,11 @@ import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
 import { ScrollButton } from 'Components/mobile/newSelectPage/scrollButton';
 
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
-import { getBookingFlowRoute, getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import {
+	getBookingFlowRoute,
+	getBookingFlowUrl,
+	isTourGroupOpenDated,
+} from 'Utils/bookingFlowUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getCityCountryName } from 'Utils/cityUtils';
 import { computeDaysTillExperience } from 'Utils/dateUtils';
@@ -111,17 +115,17 @@ const HohoBottomBarWrapper = styled.div`
 `;
 
 const HopOnHopOffSelectScreenMobile = ({
-	children,
 	showHoHoExperimentV2,
 	isPaxSelection = false,
 	showHopOnHopOffRevampExperiment,
 	isNewSelectPage,
+	showCartPage,
 }: {
-	children?: ReactNode;
 	isPaxSelection?: boolean;
 	showHoHoExperimentV2: boolean;
 	showHopOnHopOffRevampExperiment: boolean;
 	isNewSelectPage?: boolean;
+	showCartPage?: boolean;
 }) => {
 	const router = useRouter();
 	const { query } = router;
@@ -191,57 +195,70 @@ const HopOnHopOffSelectScreenMobile = ({
 		}
 	}, [isScrollButtonActive, isNewSelectPage]);
 
-	const nextRouteTime = getBookingFlowRoute({
+	const getNextStage = () => {
+		if (router.asPath.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`)) {
+			if (showCartPage) {
+				return BOOKING_FLOW_STAGE.RECOMMENDATIONS;
+			}
+
+			return BOOKING_FLOW_STAGE.CHECKOUT;
+		}
+
+		return BOOKING_FLOW_STAGE.SELECT;
+	};
+
+	const getNextSubStage = () => {
+		// TODO: Add this back once we have the preroperty selection flow on the new select page
+		// if (isSelectGuidedTourTicketCta) {
+		// 	return BOOKING_FLOW_SUBSTAGE.VARIANT;
+		// }
+		// const isSelectTimeCta =
+		// 	isGuidedTourFlow(product) && subStage === '' && !isSingleTime;
+
+		const subStage = router?.asPath
+			?.split(`/${BOOKING_FLOW_STAGE.SELECT}/`)?.[1]
+			?.split('?')
+			.filter(e => e !== '/')[0];
+
+		const isOpenDated = isTourGroupOpenDated(product);
+
+		if (subStage === '' && timeSlots?.length !== 1) {
+			return BOOKING_FLOW_SUBSTAGE.TIME;
+		}
+
+		if (router.asPath.includes(`/${BOOKING_FLOW_SUBSTAGE.PAX}`)) {
+			return '';
+		}
+
+		if (router.asPath.includes(`/${BOOKING_FLOW_SUBSTAGE.TIME}`)) {
+			return BOOKING_FLOW_SUBSTAGE.PAX;
+		}
+
+		return timeSlots?.length > 1 && !isOpenDated
+			? BOOKING_FLOW_SUBSTAGE.TIME
+			: BOOKING_FLOW_SUBSTAGE.PAX;
+	};
+
+	const nextRoute = getBookingFlowRoute({
 		lang,
-		stage: BOOKING_FLOW_STAGE.SELECT,
-		subStage: BOOKING_FLOW_SUBSTAGE.TIME,
+		stage: getNextStage(),
+		subStage: getNextSubStage(),
 		date: selectedDate,
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
 	});
 
-	const nextUrlTime = getBookingFlowUrl({
+	const nextUrl = getBookingFlowUrl({
 		id,
 		lang,
-		stage: BOOKING_FLOW_STAGE.SELECT,
-		subStage: BOOKING_FLOW_SUBSTAGE.TIME,
+		stage: getNextStage(),
+		subStage: getNextSubStage(),
 		date: selectedDate,
 		time: selectedTime,
 		tourId: selectedTourId,
 		variantId: selectedVariantId,
 	});
-
-	const nextRoutePax = getBookingFlowRoute({
-		lang,
-		stage: BOOKING_FLOW_STAGE.SELECT,
-		subStage: BOOKING_FLOW_SUBSTAGE.PAX,
-		date: selectedDate,
-		time: selectedTime,
-		tourId: selectedTourId,
-		variantId: selectedVariantId,
-	});
-
-	const nextUrlPax = getBookingFlowUrl({
-		id,
-		lang,
-		stage: BOOKING_FLOW_STAGE.SELECT,
-		subStage: BOOKING_FLOW_SUBSTAGE.PAX,
-		date: selectedDate,
-		time: selectedTime,
-		tourId: selectedTourId,
-		variantId: selectedVariantId,
-	});
-
-	const nextRoute =
-		timeSlots?.length === 1 || router.asPath.includes('/time')
-			? nextRoutePax
-			: nextRouteTime;
-
-	const nextUrl =
-		timeSlots?.length === 1 || router.asPath.includes('/time')
-			? nextUrlPax
-			: nextUrlTime;
 
 	const primaryCollectionId = getPrimaryCollectionId(product);
 	const primaryCategoryId = getPrimaryCategoryId(product);
@@ -543,7 +560,7 @@ const HopOnHopOffSelectScreenMobile = ({
 				</HohoBottomBarWrapper>
 			</SlideInAnimate>
 
-			{children}
+			<SelectionSwipesheets />
 		</div>
 	);
 };

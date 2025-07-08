@@ -1023,7 +1023,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			priorityFilterType,
 			booking: { filterValue = null },
 			hsid,
-			showCartPage,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
@@ -1236,14 +1235,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 								}
 								filterValue={filterValue}
 								filterType={priorityFilterType}
-								openRnplKnowMoreModal={(
-									tourId: string | number,
-								) =>
-									this.openRnplKnowMoreSwipesheet(
-										'RNPL Variant Descriptor',
-										tourId,
-									)
-								}
 								shallowRouteToNextStepOnVariantClick
 							/>
 						</Conditional>

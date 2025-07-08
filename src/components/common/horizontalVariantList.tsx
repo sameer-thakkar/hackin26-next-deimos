@@ -69,7 +69,7 @@ export const HorizontalVariantList = () => {
 			isPriceFetchInProgress: getPriceFetchingStatus(state, id),
 		}));
 
-	const { selectedVariantId, selectedTourId } = booking;
+	const { selectedVariantId } = booking;
 	const isOpenDated = isTourGroupOpenDated(product);
 
 	const setBookingVariant = ({

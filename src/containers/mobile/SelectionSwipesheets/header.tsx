@@ -68,7 +68,7 @@ export const SwipesheetTitle = ({
 	handleBackButtonClick,
 	handleCloseButtonClick,
 }: {
-	selectionStage: 'variant' | 'time' | 'pax' | null;
+	selectionStage: 'variant' | 'time' | 'pax' | 'loadingCheckout' | null;
 	id: string;
 	handleBackButtonClick: (previousStage: 'variant' | 'time' | null) => void;
 	handleCloseButtonClick: () => void;
@@ -125,6 +125,8 @@ export const SwipesheetTitle = ({
 				return strings.SELECT_TIME;
 			case 'pax':
 				return strings.CP_SELECT_NUMBER_OF_TIX;
+			case 'loadingCheckout':
+				return strings.CP_SELECT_NUMBER_OF_TIX;
 		}
 	}, [selectionStage, isSingleTime]);
 
@@ -157,7 +159,7 @@ export const SwipesheetTitle = ({
 			setShowBackButton(true);
 		} else if (selectionStage === 'pax' && isTimeSwipesheetPresent) {
 			setShowBackButton(true);
-		} else {
+		} else if (selectionStage !== 'loadingCheckout') {
 			setShowBackButton(false);
 		}
 	}, [selectionStage]);

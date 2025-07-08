@@ -712,23 +712,8 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	const isCrossSellEnabled = productFeatureFlags?.crossSellEnabled;
 	const isAddOnEnabled = productFeatureFlags?.addOnEnabled;
-	const isHsidValid = hsid && hsid !== HSID_DEFAULT_VALUE;
 
-	const getCartExperimentVariant = (): string | undefined => {
-		const experimentName = isAddOnEnabled
-			? EXPERIMENT_NAMES.ADD_ON_EXPERIMENT
-			: EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
-
-		return (
-			query?.experimentOverride ??
-			getABTestingVariantBySandboxId(experimentName, hsid, true)
-		);
-	};
-
-	const showCartPage =
-		isHsidValid &&
-		(isCrossSellEnabled || isAddOnEnabled) &&
-		getCartExperimentVariant() === VARIANTS.TREATMENT;
+	const showCartPage = isCrossSellEnabled || isAddOnEnabled;
 
 	const { livePricingSupported } = product || {};
 	const isLivePricingEnabled = checkIsLivePricingEnabled(

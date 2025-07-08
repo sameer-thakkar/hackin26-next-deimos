@@ -51,7 +51,7 @@ export const KnowMoreSwipeSheet = ({
 }: {
 	isOpen: boolean;
 	onClose: () => void;
-	tourId?: undefined;
+	tourId?: string | number | undefined;
 }) => {
 	const {
 		isReserveNowPayLaterFlowEnabled,

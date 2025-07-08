@@ -232,9 +232,7 @@ const SelectionSwipesheets = ({
 			>
 				<SwipesheetTitle
 					id={id}
-					selectionStage={
-						selectionStage as 'variant' | 'time' | 'pax'
-					}
+					selectionStage={selectionStage}
 					handleBackButtonClick={handleBackButtonClick}
 					handleCloseButtonClick={() => {
 						document.getElementById('bottomsheet-overlay')?.click();

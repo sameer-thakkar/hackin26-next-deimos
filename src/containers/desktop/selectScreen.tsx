@@ -768,9 +768,6 @@ const SelectScreen = ({
 						isPriceFetchInProgress={isPriceFetchInProgress}
 						filterValue={filterValue}
 						filterType={filterType}
-						openRnplKnowMoreModal={(tourId: number) =>
-							openKnowMoreModal('RNPL Variant Descriptor', tourId)
-						}
 					/>
 				</Conditional>
 			</>

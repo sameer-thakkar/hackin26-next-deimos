@@ -1,7 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
-import Conditional from 'Components/common/conditional';
+import { css } from '@headout/pixie/css';
+
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
@@ -48,7 +50,12 @@ export const InfoSection = ({
 
 	return (
 		<>
-			<Conditional if={bookPageInstructions}>
+			<RenderOneOf
+				positionalConditions={[
+					Boolean(bookPageInstructions),
+					!bookPageInstructions,
+				]}
+			>
 				<InfoBox
 					$isOpen={isOpen}
 					$hasBottomBar={false}
@@ -79,7 +86,8 @@ export const InfoSection = ({
 						showToggleButton={!isSingleItem}
 					></AnimatedCard>
 				</InfoBox>
-			</Conditional>
+				<div className={css({ margin: 'space.24' })} />
+			</RenderOneOf>
 		</>
 	);
 };

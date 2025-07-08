@@ -5,16 +5,21 @@ import styled from 'styled-components';
 
 import { css } from '@headout/pixie/css';
 
+import { KnowMoreSwipeSheet } from 'Containers/mobile/reserveNowPayLater/knowMoreSwipeheet';
+
 import Button from 'Components/common/button';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import RenderOneOf from 'Components/common/renderOneOf';
 import ScrollableCardList, {
 	CardSlider,
 } from 'Components/common/scrollableCardList';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import VariantCard from 'Components/common/variantCard';
+import { KnowMoreModal } from 'Components/desktop/reserveNowPayLater/knowMoreModal';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
@@ -87,13 +92,19 @@ const VariantCardList = ({
 	routeToNextStepOnVariantClick = true,
 	filterValue,
 	filterType,
-	openRnplKnowMoreModal,
 	shallowRouteToNextStepOnVariantClick = false,
 	pointToPointTransferState,
 	isNewSelectPage = false,
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
+	const [isKnowMoreModalVisible, setIsKnowMoreModalVisible] = useState(false);
+	const showCancellationPolicyForTourId = useRef<string | number | undefined>(
+		undefined,
+	);
+
+	const { getCanellationText, pricePayableToday } = useRnpl();
+
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -147,6 +158,16 @@ const VariantCardList = ({
 
 		return !inventoryByDate;
 	}, [pricing, selectedDate]);
+
+	const openRnplKnowMoreModal = (tourId: string | number) => {
+		setIsKnowMoreModalVisible(true);
+		showCancellationPolicyForTourId.current = tourId;
+		trackEvent({
+			eventName: 'Select Page Drawer Open',
+			'Drawer Type': 'BNPL Know More',
+			'Opened Via': 'RNPL Variant Descriptor',
+		});
+	};
 
 	const onVariantCardClick = ({
 		tourId,
@@ -428,23 +449,59 @@ const VariantCardList = ({
 		return <StyledWrapper>{variantListContent}</StyledWrapper>;
 
 	return (
-		<StyledWrapper>
-			<ScrollableCardList
-				columnGap={gap}
-				elementsToShow={3}
-				icon={<ChevronBordered />}
-				flatArrows
-				onScroll={trackCardsScroll}
-				scrollToPos={scrollToPos}
-				setScrollPos={setScrollPos}
-				currentSlide={currentSlide}
-				isSelectPageExperimentalFlow={
-					isSelectPageExperimentalFlow?.desktop
-				}
+		<>
+			<StyledWrapper>
+				<ScrollableCardList
+					columnGap={gap}
+					elementsToShow={3}
+					icon={<ChevronBordered />}
+					flatArrows
+					onScroll={trackCardsScroll}
+					scrollToPos={scrollToPos}
+					setScrollPos={setScrollPos}
+					currentSlide={currentSlide}
+					isSelectPageExperimentalFlow={
+						isSelectPageExperimentalFlow?.desktop
+					}
+				>
+					{variantListContent}
+				</ScrollableCardList>
+			</StyledWrapper>
+			<RenderOneOf
+				positionalConditions={[
+					isDesktop && isKnowMoreModalVisible,
+					!isDesktop,
+				]}
 			>
-				{variantListContent}
-			</ScrollableCardList>
-		</StyledWrapper>
+				<KnowMoreModal
+					onClose={() => {
+						trackEvent({
+							eventName: 'Select Page Drawer Closed',
+							'Drawer Type': 'BNPL Know More',
+						});
+
+						showCancellationPolicyForTourId.current = undefined;
+						setIsKnowMoreModalVisible(false);
+					}}
+					cancellationText={getCanellationText(
+						showCancellationPolicyForTourId.current,
+					)}
+					pricePayableToday={pricePayableToday}
+				/>
+				<KnowMoreSwipeSheet
+					isOpen={isKnowMoreModalVisible}
+					onClose={() => {
+						trackEvent({
+							eventName: 'Select Page Drawer Closed',
+							'Drawer Type': 'BNPL Know More',
+						});
+						setIsKnowMoreModalVisible(false);
+						showCancellationPolicyForTourId.current = undefined;
+					}}
+					tourId={showCancellationPolicyForTourId.current}
+				/>
+			</RenderOneOf>
+		</>
 	);
 };
 
