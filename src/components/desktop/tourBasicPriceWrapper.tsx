@@ -10,7 +10,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { getCurrentLanguageCode, getSelectedVariantId } from 'Utils/stateUtils';
 
-import { HARDCODED_SPECIAL_OFFER_TGIDS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -95,7 +94,7 @@ const ListingCTA = styled.div`
 `;
 
 const TourBasicPriceWrapper = ({ product }: any) => {
-	const { currency, listingPrice, variants, id } = product;
+	const { currency, listingPrice, variants } = product;
 
 	const { language, selectedVariantId } = useSelector(state => ({
 		language: getCurrentLanguageCode(state),
@@ -138,12 +137,10 @@ const TourBasicPriceWrapper = ({ product }: any) => {
 				{bestDiscount >= 3 && (
 					<ListingCTA>
 						<LSpan className='discount-percentage'>
-							{HARDCODED_SPECIAL_OFFER_TGIDS.includes(id)
-								? strings.SPECIAL_OFFER
-								: strings.formatString(
-										strings.OFF_PERCENT,
-										bestDiscount,
-								  )}
+							{strings.formatString(
+								strings.OFF_PERCENT,
+								bestDiscount,
+							)}
 						</LSpan>
 					</ListingCTA>
 				)}
