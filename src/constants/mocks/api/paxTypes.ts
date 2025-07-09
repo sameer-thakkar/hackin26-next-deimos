@@ -576,10 +576,10 @@ export const paxTypesEnglishMock = {
 		displayNamePlural: 'GA Travelcards',
 	},
 	GENERAL: {
-		displayName: 'General',
+		displayName: 'Guest',
 		languageCode: 'EN',
 		code: 'GENERAL',
-		displayNamePlural: 'Persons',
+		displayNamePlural: 'Guests',
 	},
 	GENERAL_NON_REFUNDABLE: {
 		displayName: 'General (Non Refundable)',
