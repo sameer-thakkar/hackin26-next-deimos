@@ -323,7 +323,8 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	const { slices } = serverPrismicLongFormContent;
 
 	const categoryInfo = getCategoriesInfoById(store.getState(), id, cityCode);
-	if (!categoryInfo) {
+
+	if (!categoryInfo || Object.keys(categoryInfo).length === 0) {
 		return renderError(res, 404);
 	}
 	const { heading, metaTitle, metaDescription, urlSlugs } = categoryInfo;

@@ -879,5 +879,6 @@ export const getFaviconUrl = (
  * @returns The normalized URL without trailing slashes
  */
 export const normalizeUrl = (url: string): string => {
+	if (!url) return '';
 	return url.replace(/\/$/, '');
 };

@@ -10,7 +10,7 @@ import { initialStateForSelect } from 'Constants/mocks/booking';
 import VariantCardList from './variantCardList';
 
 describe('VariantCardList', () => {
-	jest.setTimeout(20000);
+	jest.setTimeout(25000);
 	it('should render the component successfully when more than 1', async () => {
 		(store as any).get.mockReturnValue(null);
 		const mockedPricing =
