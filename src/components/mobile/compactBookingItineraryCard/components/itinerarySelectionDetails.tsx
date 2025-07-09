@@ -108,7 +108,7 @@ export const ItinerarySelectionDetails = ({
 		pricing,
 		paxTypes,
 	});
-  const isSeatNameAndNumber = Array.isArray(description);
+	const isSeatNameAndNumber = Array.isArray(description);
 
 	const ticketValidity = getTicketValidityByTourId({
 		checkoutMetadata,

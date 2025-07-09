@@ -1,7 +1,10 @@
+import type { TSavedCardsResponse } from 'src/types/pricing';
+
 import fetch from 'Utils/fetchWrapper';
 
-import { PAYMENT_POLLING_STATE } from 'Constants/constants';
+import { CUSTOM_HEADER, PAYMENT_POLLING_STATE } from 'Constants/constants';
 
+import { getApiLanguageParameter } from './fetchUtils';
 import { getApiBaseUrl } from './urlUtils';
 
 const delay = (delay: number) =>
@@ -61,3 +64,28 @@ export const pollPaymentStatusService = async ({
 
 	await poll();
 };
+
+// API function to fetch saved cards from the backend.
+export async function fetchSavedCardsApi({
+	lang = 'en',
+}: {
+	lang?: string;
+}): Promise<TSavedCardsResponse | null> {
+	const baseUrl = `${getApiBaseUrl()}/api/v1/payment/saved-cards`;
+	const langParam = getApiLanguageParameter(lang);
+
+	const customHeaders = new Headers();
+	customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
+
+	const url = `${baseUrl}?${langParam}`;
+
+	const response = await fetch(url, { headers: customHeaders });
+	if (response.status === 404) {
+		return null;
+	}
+	if (!response.ok) {
+		throw new Error(`Saved cards API error - ${response.status}`);
+	}
+	const json = (await response.json()) as TSavedCardsResponse;
+	return json || null;
+}

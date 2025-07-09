@@ -1,9 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
-import { fetchSavedCards } from 'src/thunks/paymentGateway';
-import type { TSavedCard } from 'src/types/pricing';
-import { getSavedCards, getUser } from 'src/utils/stateUtils';
+import { useQuery } from '@tanstack/react-query';
+import type { TSavedCard, TSavedCardsResponse } from 'src/types/pricing';
+import { getUser } from 'src/utils/stateUtils';
+
+import { fetchSavedCardsApi } from 'Utils/paymentServices';
 
 interface UseGetSavedCardsResult {
 	savedCards: TSavedCard[] | null;
@@ -21,50 +22,39 @@ export const useGetSavedCards = (): UseGetSavedCardsResult => {
 	const {
 		query: { lang },
 	} = useRouter();
-	const dispatch = useDispatch();
-	const [isLoading, setIsLoading] = useState<boolean>(false);
-	const [error, setError] = useState<Error | null>(null);
-
-	const savedCards = useSelector((state: any) => getSavedCards(state));
 	const user = useSelector((state: any) => getUser(state));
 
-	// Fix noSavedCards logic - separate error state from empty state
+	const QUERY_KEYS = ['savedCards', lang, user?.userId];
+
+	const {
+		data: savedCardsResponse = null,
+		isLoading,
+		error,
+		refetch,
+	} = useQuery<TSavedCardsResponse | null, Error>(
+		QUERY_KEYS,
+		() => fetchSavedCardsApi({ lang: lang as string }),
+		{
+			enabled: !!user?.userId,
+			refetchInterval: false,
+			staleTime: 1000 * 60 * 60 * 2,
+			cacheTime: 1000 * 60 * 60 * 2,
+		},
+	);
+
+	const savedCards = savedCardsResponse?.savedCards || null;
+
 	const noSavedCards =
 		!isLoading &&
 		(!savedCards ||
 			(Array.isArray(savedCards) && savedCards.length === 0) ||
 			!!error);
 
-	const fetchCards = useCallback(() => {
-		try {
-			setIsLoading(true);
-			setError(null);
-			dispatch(
-				fetchSavedCards({
-					lang: lang as string,
-					skipApiCall: !user,
-				}),
-			);
-		} catch (err) {
-			setError(
-				err instanceof Error
-					? err
-					: new Error('An error occurred while fetching saved cards'),
-			);
-		} finally {
-			setIsLoading(false);
-		}
-	}, [dispatch, lang, user]);
-
-	useEffect(() => {
-		fetchCards();
-	}, []);
-
 	return {
 		savedCards,
 		isLoading,
-		error,
+		error: error ?? null,
 		noSavedCards,
-		refetch: fetchCards,
+		refetch,
 	};
 };

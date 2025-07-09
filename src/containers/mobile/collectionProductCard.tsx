@@ -16,10 +16,7 @@ import {
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-} from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 

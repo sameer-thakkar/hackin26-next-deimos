@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 
+import { mapBrandToBackendReceivedBrand } from 'Utils/cardUtils';
 import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import { getHost, getSupportedPaymentMethods } from 'Utils/stateUtils';
@@ -44,17 +45,16 @@ export const useIsSaveCardSupportedForBrand = (brand: string = ''): boolean => {
 		state => getSupportedPaymentMethods(state),
 	);
 	const host = useSelector(state => getHost(state));
+	const mappedBrand = mapBrandToBackendReceivedBrand(brand);
 
 	return useCallback(() => {
-		if (!supportedPaymentMethods || !brand) return false;
+		if (!supportedPaymentMethods || !mappedBrand) return false;
 
 		if (checkIfWhitelabelledHost(host)) return false;
 
 		const cardPaymentMethod = supportedPaymentMethods.find(
 			method => method.paymentMethod === PAYMENT_METHOD.CARD,
 		);
-
-		if (!brand) return false;
 
 		if (!cardPaymentMethod) return false;
 
@@ -67,6 +67,6 @@ export const useIsSaveCardSupportedForBrand = (brand: string = ''): boolean => {
 		const supportedNetworks =
 			cardPaymentMethod.metadata.saveCardSupportedNetworks;
 
-		return supportedNetworks.includes(brand.toLowerCase());
+		return supportedNetworks.includes(mappedBrand);
 	}, [brand, supportedPaymentMethods])();
 };

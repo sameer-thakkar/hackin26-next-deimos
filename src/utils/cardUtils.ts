@@ -253,9 +253,14 @@ export const getBrandIcon = (brand: string, useNewIcon = false) => {
 		case 'visa':
 			return visa;
 		case 'diners':
+		case 'diners club':
+		case 'diners-club':
+		case 'diners_club':
 			return diners;
 		case 'amex':
 		case 'american express':
+		case 'american-express':
+		case 'american_express':
 			return amex;
 		case 'discover':
 			return discover;
@@ -263,6 +268,34 @@ export const getBrandIcon = (brand: string, useNewIcon = false) => {
 			return brandCVV;
 		default:
 			return useNewIcon ? creditFrontDark : creditFront;
+	}
+};
+
+export const mapBrandToBackendReceivedBrand = (brand: string) => {
+	if (!brand) return brand;
+
+	switch (brand.toLowerCase()) {
+		case 'mc':
+		case 'mastercard':
+			return 'mastercard';
+		case 'amex':
+		case 'american express':
+		case 'american-express':
+		case 'american_express':
+			return 'american_express';
+		case 'diners':
+		case 'diners club':
+		case 'diners-club':
+		case 'diners_club':
+			return 'diners_club';
+		case 'discover':
+			return 'discover';
+		case 'jcb':
+			return 'jcb';
+		case 'visa':
+			return 'visa';
+		default:
+			return 'other';
 	}
 };
 

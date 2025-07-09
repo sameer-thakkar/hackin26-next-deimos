@@ -1,4 +1,3 @@
-
 /**
  * Converts Product Card data object to the schema
  * compatible with FE to avoid cascading changes.

@@ -1,4 +1,4 @@
-import type { TSavedCardsResponse } from 'src/types/pricing';
+import { fetchSavedCardsApi } from 'src/utils/paymentServices';
 
 import { notify } from 'Components/common/notify';
 
@@ -183,35 +183,19 @@ export const fetchSavedCards =
 		const url = `${baseUrl}?${langParam}`;
 
 		try {
-			const response = await fetch(url, { headers: customHeaders });
-
-			if (response.status === 404) {
+			const savedCardsResponse = await fetchSavedCardsApi({ lang });
+			if (savedCardsResponse === null) {
 				dispatch(setSavedCards(null)); // User not logged in - set empty saved cards
 				return;
 			}
-
-			if (!response.ok) {
-				sendException({
-					exception: `Saved cards API error - ${response.status}`,
-					hint: {
-						extra: { url: baseUrl, status: response.status },
-					},
-					title: 'Error fetching saved cards',
-					category: LOG_CATEGORIES.API_ERROR,
-					methodName: 'fetchSavedCards',
-				});
-			}
-
-			const json = (await response.json()) as TSavedCardsResponse;
-			dispatch(setSavedCards(json));
-		} catch (err) {
-			error('An error occurred while fetching saved cards', err);
+			dispatch(setSavedCards(savedCardsResponse));
+		} catch (err: any) {
 			dispatch(setSavedCards(null)); // Set empty saved cards on error
 
 			sendException({
 				exception: 'Failed to fetch saved cards',
 				hint: {
-					extra: { url: baseUrl, error: err },
+					extra: { error: err },
 				},
 				title: 'An error occurred while fetching saved cards',
 				category: LOG_CATEGORIES.API_ERROR,
