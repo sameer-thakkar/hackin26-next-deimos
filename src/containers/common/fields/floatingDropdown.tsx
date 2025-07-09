@@ -60,10 +60,6 @@ const Container = styled.div<{
 		box-shadow: none !important;
 	}
 
-	.react-select__indicator-separator {
-		display: none;
-	}
-
 	.react-select__value-container {
 		padding-right: 0.3125rem !important;
 		padding-left: 0.75rem !important;

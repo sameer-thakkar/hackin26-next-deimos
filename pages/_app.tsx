@@ -2,7 +2,7 @@ import { createRef, useEffect } from 'react';
 import { Provider } from 'react-redux';
 import App from 'next/app';
 import dynamic from 'next/dynamic';
-import Router from 'next/router';
+import Router, { useRouter } from 'next/router';
 import withRedux from 'next-redux-wrapper';
 import { QueryClientProvider } from '@tanstack/react-query';
 import classNames from 'classnames';
@@ -250,7 +250,7 @@ type Props = {
 	cookies: any;
 };
 
-class AppElements extends App<Props> {
+class AppElementsClass extends App<Props> {
 	static getInitialProps: any;
 
 	constructor(props: any) {
@@ -974,6 +974,12 @@ class AppElements extends App<Props> {
 		);
 	}
 }
+
+const AppElements = (props: any) => {
+	const { query, pathname, asPath } = useRouter();
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	return <AppElementsClass {...props} location={location} />;
+};
 
 AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
