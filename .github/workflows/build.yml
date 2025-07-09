@@ -146,6 +146,7 @@ jobs:
                       type=semver,pattern={{version}}
                       type=ref,event=branch,prefix=${{ matrix.env }}-,suffix=-{{sha}}-{{date 'YYYYMMDD'}}
                       type=raw,value=latest,enable=${{ github.ref == format('refs/heads/{0}', 'main') }}
+                      type=raw,value=${{ github.ref_name }}-${{ github.event.repository.name }},enable=${{ matrix.env == 'test' }}
 
             - name: Upload Source Maps To Coralogix
               run: |
@@ -226,4 +227,20 @@ jobs:
               "tag": "${{ needs.build.outputs.dockerImageTag }}",
               "test_suite": "SANITY"
             }'
-             
+    
+    update-ondemand:
+      needs: build
+      runs-on: ubuntu-latest
+      steps:
+        - name: Print tag to refresh
+          run: |
+            echo "Docker Image Tag: ${{ github.ref_name }}-${{ github.event.repository.name }}"
+        - name: Update ODEs
+          run: |
+            curl --location "${{ secrets.MEDUSA_TEST_URL }}/twirp/medusa.pb.qa.automation.ODEWebhook/DeletePodsWithImageTag" \
+            --header 'Content-Type: application/json' \
+            --header 'Accept: application/json' \
+            --header 'x-api-key: ${{ secrets.MEDUSA_API_KEY }}' \
+            --data '{
+              "image_tag": "${{ github.ref_name }}-${{ github.event.repository.name }}"
+            }'
