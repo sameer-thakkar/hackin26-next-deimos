@@ -648,6 +648,20 @@ exports[`Desktop > CompanyDetails matches snapshot 1`] = `
             687 891 792
           </p>
         </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Tax identification number(TIN)
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            692 185 385
+          </p>
+        </div>
       </div>
     </div>
     <div
@@ -1408,6 +1422,20 @@ exports[`Mobile > CompanyDetails matches snapshot 1`] = `
             class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
           >
             687 891 792
+          </p>
+        </div>
+        <div
+          class="d_flex gap_space.8 [@media_(max-width:_768px)]:flex_column [@media_(max-width:_768px)]:gap_space.0"
+        >
+          <p
+            class="p_0 mx_0 my_0 text-align_initial w_16rem shrink_0 textStyle_subheading.large text_semantic.text.grey.2 [@media_(max-width:_768px)]:w_fit-content"
+          >
+            Tax identification number(TIN)
+          </p>
+          <p
+            class="p_0 mx_0 my_0 text-align_initial textStyle_ui.label.large"
+          >
+            692 185 385
           </p>
         </div>
       </div>

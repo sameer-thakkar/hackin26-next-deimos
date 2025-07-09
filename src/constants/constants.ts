@@ -4085,7 +4085,7 @@ export const COMPANY_DETAILS = {
 			ADDRESS: ['LEVEL 17 347', 'KENT STREET', 'SYDNEY NSW 2000'],
 			AUTH_REP: 'Suren Sultania, Varun Mukesh Khona, Uttam Garodia',
 			REG_NO: '687 891 792',
-			TIN: '',
+			TIN: '692 185 385',
 		},
 		LEGAL_NOTICE: {
 			EMAIL_ADD: 'legal@headout.com',
