@@ -48,6 +48,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	isNumericProductId,
+	normalizeUrl,
 } from 'Utils/urlUtils';
 
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
@@ -372,7 +373,12 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			? urlSlugs?.[apiLang]
 			: urlSlugs?.EN;
 	if (currentUrlPath !== correctLangUrl) {
-		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		}
 	}
 	const getTitle = ({ store, params, host }: any) => {
 		return getProductPageTitle(

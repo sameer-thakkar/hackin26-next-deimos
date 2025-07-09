@@ -42,6 +42,7 @@ const SearchProductCard = ({
 			cardIndex={cardIndex}
 			priority={eagerLoadFirstImage && cardIndex === 0}
 			fullWidthCards={isMobile}
+			showUpdatedProductCard
 			cardData={{
 				clickEvent: sendSearchCardAnalytics,
 				productURL: clickUrl,

@@ -493,6 +493,7 @@ const LongDescriptors = ({
 
 			const operatingHourDescriptorData = getOperatingHoursDescriptorData(
 				product.operatingScheduleInfo,
+				lang,
 			);
 
 			LONG_DESCRIPTORS_MAP.OPERATING_HOURS = {

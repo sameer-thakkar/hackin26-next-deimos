@@ -872,3 +872,12 @@ export const getFaviconUrl = (
 ) => {
 	return `https://www.headout.com/static/favicons/favicon-${size}.png`;
 };
+
+/**
+ * Normalizes a URL by removing trailing slashes for comparison purposes
+ * @param url - The URL to normalize
+ * @returns The normalized URL without trailing slashes
+ */
+export const normalizeUrl = (url: string): string => {
+	return url.replace(/\/$/, '');
+};

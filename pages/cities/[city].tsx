@@ -32,6 +32,7 @@ import {
 	getApiString,
 	getCurrentUrl,
 	getLocationObjectFromRouter,
+	normalizeUrl,
 } from 'Utils/urlUtils';
 
 import { fetchCityBanners } from 'Thunks/banner';
@@ -191,7 +192,12 @@ CityPage.getInitialProps = async (ctx: any) => {
 	const isBot = checkIfBot(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		}
 	}
 
 	/* PreRender Server Functions */

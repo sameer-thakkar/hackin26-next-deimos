@@ -46,6 +46,7 @@ import {
 	getLocationObjectFromRouter,
 	getSanitizedQueryParams,
 	getStringifiedQueryFromObject,
+	normalizeUrl,
 } from 'Utils/urlUtils';
 
 import { fetchBlogPosts } from 'Thunks/blogs';
@@ -328,7 +329,12 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	const { heading, metaTitle, metaDescription, urlSlugs } = categoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
-		return redirectTo(res, `${correctUrlSlug}`, 301);
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
+
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return redirectTo(res, `${correctUrlSlug}`, 301);
+		}
 	}
 	const queryParamsString = getStringifiedQueryFromObject(
 		removeCategoryDefaultParamsKeys(query),

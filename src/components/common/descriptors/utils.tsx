@@ -19,6 +19,7 @@ import {
 
 export const getOperatingHoursDescriptorData = (
 	scheduleInfo: TProductOperatingScheduleInfo,
+	lang: string,
 ): TLongDescriptorData => {
 	const { status, openingTime, closingTime, closestOpenDate } = scheduleInfo;
 
@@ -68,7 +69,9 @@ export const getOperatingHoursDescriptorData = (
 			return {
 				label: strings.formatString(
 					strings.PPD_OPENS_ON,
-					closestOpenDate,
+					lang === 'en'
+						? dayjs(closestOpenDate).format('YYYY-MM-DD')
+						: dayjs(closestOpenDate).format('DD-MM-YYYY'),
 				),
 				icon: <OperatingHoursClosed />,
 				background: colors.GREY_DS.G8,

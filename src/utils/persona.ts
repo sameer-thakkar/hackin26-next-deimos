@@ -24,6 +24,7 @@ import {
 	getCurrentUrl,
 	getLocationObjectFromRouter,
 	getStringifiedQueryFromObject,
+	normalizeUrl,
 } from 'Utils/urlUtils';
 
 import { fetchCategoriesByCityCode } from 'Thunks/categories';
@@ -127,7 +128,14 @@ export const getInitialProps = async (ctx: any) => {
 	const correctLangUrl = urlSlugs[apiLang];
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		// Normalize URLs by removing trailing slashes for comparison
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+		// Only redirect if the normalized URLs are actually different
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		}
 	}
 
 	const categoryList =
