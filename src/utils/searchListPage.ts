@@ -161,9 +161,12 @@ const haveSearchResultsLoaded = ({
 const mapStateToProps = (state: any, ownProps: any) => {
 	const queryParams = ownProps.params;
 	const query = queryParams.q || '';
-	const cityCode = getApiString(
-		queryParams.c || state?.city?.currentCityCode || '',
-	);
+	const selectedCityCode =
+		queryParams.c === 'worldwide'
+			? ''
+			: queryParams.c || state?.city?.currentCityCode || '';
+
+	const cityCode = getApiString(selectedCityCode);
 
 	let cityBasedSearchResults = null;
 	if (cityCode)
