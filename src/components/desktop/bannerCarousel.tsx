@@ -8,6 +8,7 @@ import {
 	type TSwiperSlideChangedCbProps,
 } from '@headout/espeon/components/common/CustomSwiper';
 
+import { Paginator } from 'Components/common/slickWrapper/paginator';
 import Banner from 'Components/desktop/banner';
 
 import { getBanners } from 'Utils/stateUtils';
@@ -47,6 +48,7 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 	}));
 
 	const [currentIndex, setCurrentIndex] = useState(0);
+	const [currentPaginatorIndex, setCurrentPaginatorIndex] = useState(0);
 
 	if (banners.length === 1) {
 		return (
@@ -79,10 +81,12 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 				autoPlay
 				nextPrevControls='show'
 				loop
-				paginationDots
+				beforeChangeCallback={index => setCurrentPaginatorIndex(index)}
+				withIndicatorBackground={false}
 				onSlideChanged={onSlideChanged}
 				hasRoundedCorners
 				nextPrevControlPosX='25px'
+				slideThrottleTimer={0}
 			>
 				{banners.map((banner: any, i: number) => (
 					<Banner
@@ -95,6 +99,16 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 					/>
 				))}
 			</Swiper>
+			<Paginator
+				tabSize={1.5}
+				dotSize={0.375}
+				bottom={2}
+				totalCount={banners.length}
+				activeIndex={currentPaginatorIndex}
+				onChange={page => {
+					setCurrentIndex(page - 1);
+				}}
+			/>
 		</FeedPageBanner>
 	);
 };

@@ -113,7 +113,6 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 		<SliderWrapper noOfSlides={banners.length}>
 			<SwiperWrapper>
 				<Swiper
-					loop
 					autoPlay
 					allowLoopOnMobile
 					autoPlayTimeMs={currentSlideDuration}
@@ -122,6 +121,7 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 					}
 					onSlideChanged={event => setCurrentIndex(event.index ?? 0)}
 					isMobile
+					slideThrottleTimer={0}
 				>
 					{banners.map((banner: any, i: any) => (
 						<Banner
@@ -142,6 +142,12 @@ const BannerCarousel = ({ cityDisplayName }: Props) => {
 				totalCount={banners.length}
 				activeIndex={currentPaginatorIndex}
 				activeSlideTimer={currentSlideDuration}
+				onChange={page => {
+					if (page === banners?.length - 1) {
+						return;
+					}
+					setCurrentPaginatorIndex(page - 1);
+				}}
 			/>
 		</SliderWrapper>
 	);

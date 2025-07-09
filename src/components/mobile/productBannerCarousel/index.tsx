@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { CarouselIndicator } from '@headout/eevee';
 import {
 	Swiper,
 	type TSwiperRefActions,
@@ -12,7 +13,6 @@ import {
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import SwiperIndicator from 'Components/common/swiperIndicator';
 
 import { getThumbnailFromYTVideoUrl } from 'Utils/productUtils';
 import { isBot as isBotFromStateUtils } from 'Utils/stateUtils';
@@ -192,23 +192,21 @@ const ProductBannerCarousel: React.FC<
 						onSlideChanged={onSlideChanged}
 						beforeChangeCallback={setCurrentPaginationIndex}
 						isMobile
+						slideThrottleTimer={0}
 					>
 						{getBannerComponents()}
 					</Swiper>
 
 					<Conditional if={imageUploads?.length}>
 						<PaginatorWrapper>
-							<SwiperIndicator
-								activeIndex={currentPaginationIndex}
-								total={galleryMedias.length}
-								limit={DOTS_LIMIT}
-								size={1.2}
-								paginatorType='TimedPaginator'
-								containerWidthOverride={containerWidthOverride}
-								marginOverride={6}
-								activeSlideTimer={3000}
-								tabSize={1.5}
-								dotSize={0.375}
+							<CarouselIndicator
+								currentPage={currentPaginationIndex + 1}
+								intervalMs={3000}
+								onChange={page =>
+									setCurrentPaginationIndex(page - 1)
+								}
+								totalPages={galleryMedias.length}
+								isTimed
 							/>
 						</PaginatorWrapper>
 					</Conditional>

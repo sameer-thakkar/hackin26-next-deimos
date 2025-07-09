@@ -3,6 +3,8 @@ import React from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
+import { CarouselIndicator } from '@headout/eevee';
+
 import colors from 'Static/typography/colors';
 
 interface Props {
@@ -17,6 +19,7 @@ interface Props {
 	currentIndexTime?: number;
 	onDotClick?: (index: number) => void;
 	activeSlideTimer?: number;
+	onChange: (page: number) => void;
 }
 
 export const PaginatorWrapper = styled.ul<
@@ -87,32 +90,23 @@ export const PaginatorDot = styled.li<PaginatorButtonProps>`
 `;
 
 export const Paginator = ({
-	tabSize = 3.6,
-	dotSize = 8,
 	totalCount,
 	activeIndex,
-	onDotClick,
 	bottom = 3,
 	activeSlideTimer,
+	onChange,
 }: Props) => {
 	if (totalCount <= 1) return null;
 
 	return (
 		<PaginatorWrapper bottom={bottom}>
-			{[...Array(totalCount)].map((_, i) => (
-				<PaginatorDot
-					tabSize={tabSize}
-					dotSize={dotSize}
-					isActive={i === activeIndex}
-					key={`dot` + i}
-					data-num={i}
-					data-active={i === activeIndex}
-					onClick={() => onDotClick?.(i)}
-					activeSlideTimer={activeSlideTimer}
-				>
-					<span aria-hidden={true} key={'active' + activeIndex} />
-				</PaginatorDot>
-			))}
+			<CarouselIndicator
+				currentPage={activeIndex + 1}
+				intervalMs={activeSlideTimer}
+				onChange={onChange}
+				totalPages={totalCount}
+				isTimed
+			/>
 		</PaginatorWrapper>
 	);
 };

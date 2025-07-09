@@ -13,7 +13,6 @@ import type { CollectionVideo } from 'Containers/mobile/collectionsPage';
 
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import SwiperIndicator from 'Components/common/swiperIndicator';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import usePageLoaded from 'Hooks/usePageLoaded';
@@ -25,7 +24,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
 import {
 	LeftArrowShadow,
-	PagintorContainer,
 	productMediaSlidesWrapperOverrideStyles,
 	RightArrowShadow,
 	StyledContainer,
@@ -80,6 +78,7 @@ const ProductCardMediaCarousel = ({
 	const slider = useRef<TSwiperRefActions>(null);
 
 	const [currentPaginationIndex, setCurrentPaginationIndex] = useState(0);
+
 	const [currentIndex, setCurrentIndex] = useState(0);
 	const [isFirstSlideTracked, setIsFirstSlideTracked] = useState(false);
 	const [areAllImagesRendered, setAreAllImagesRendered] = useState(false);
@@ -180,6 +179,8 @@ const ProductCardMediaCarousel = ({
 			<Swiper
 				loop
 				swiperRef={slider}
+				paginationDots={isCardActive}
+				isTimed={!isDesktop}
 				onSlideChanged={onSlideChanged}
 				nextPrevControls={isDesktop && isCardActive ? 'show' : 'hide'}
 				nextPrevControlSize='small'
@@ -188,6 +189,7 @@ const ProductCardMediaCarousel = ({
 				autoPlayTimeMs={autoPlayTimeMs}
 				beforeChangeCallback={setCurrentPaginationIndex}
 				allowLoopOnMobile
+				slideThrottleTimer={0}
 				isMobile={!isDesktop}
 				wrapperOverrideStyles={
 					shouldDisablePointerEvents && !isDesktop
@@ -236,29 +238,6 @@ const ProductCardMediaCarousel = ({
 					),
 				)}
 			</Swiper>
-			<Conditional if={shouldShowCarousel}>
-				<PagintorContainer>
-					<SwiperIndicator
-						activeIndex={currentPaginationIndex}
-						total={productImages.length}
-						limit={dotsLimit}
-						size={isDesktop ? 1 : 1.2}
-						paginatorType={isDesktop ? 'Default' : 'TimedPaginator'}
-						containerWidthOverride={
-							isDesktop
-								? undefined
-								: (dotsLimit - 1) *
-										(mobileDotSize + 2 * mobileDotMargin) +
-								  (mobileTabSize + 2 * mobileTabMargin)
-							// (dots - 1) * (dotSize + (2 * dotMargin)) + (tabSize + (2 * tabMargin))
-						}
-						marginOverride={isDesktop ? undefined : 6}
-						activeSlideTimer={autoPlayTimeMs}
-						tabSize={1.5}
-						dotSize={0.375}
-					/>
-				</PagintorContainer>
-			</Conditional>
 			<Conditional if={isDesktop && shouldShowCarousel}>
 				<LeftArrowShadow
 					onClick={event =>

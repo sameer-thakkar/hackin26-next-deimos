@@ -120,9 +120,18 @@ export const StyledContainer = styled.div`
 export const PagintorContainer = styled.div`
 	position: absolute;
 	bottom: 0;
+	padding-bottom: 8px;
+	background: linear-gradient(
+		180deg,
+		rgba(0, 0, 0, 0) 86.34%,
+		rgba(0, 0, 0, 0.6) 100%
+	);
+
+	height: 100%;
 	display: flex;
 	width: 100%;
 	justify-content: center;
+	align-items: flex-end;
 `;
 
 export const OpacityAnimation = keyframes`
