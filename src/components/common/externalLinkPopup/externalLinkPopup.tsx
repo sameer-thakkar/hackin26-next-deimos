@@ -7,6 +7,7 @@ import Head from 'next/head';
 import Button from '@headout/aer/src/atoms/Button';
 import Image from '@headout/aer/src/atoms/Image';
 
+import { InlineLoader } from 'Components/common/inlineLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { trackEvent } from 'Utils/analytics';
@@ -18,7 +19,6 @@ import { strings } from 'Constants/strings';
 
 import Conditional from '../conditional';
 import Modal from '../modal';
-import { InlineLoader } from '../pageLoader/styles';
 
 import {
 	DrawerWrapper,

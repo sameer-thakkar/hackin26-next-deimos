@@ -2605,10 +2605,6 @@ export const TOUR_PROPERTIES = {
 	LANG: 'LANGUAGE_CODE',
 };
 
-export const GIF_LOADER_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoader.gif`;
-
-export const GIF_LOADER_WHITE_BG_URL = `https://${CDN_IMGIX_BASE_SERVER}/assets/gif/headoutGifLoaderWhiteBg.gif`;
-
 export const COLLECTION_DESC_TYPE = {
 	COLLECTION_LANDING_PAGE: 'COLLECTION_LANDING_PAGE',
 	GENERAL: 'GENERAL',

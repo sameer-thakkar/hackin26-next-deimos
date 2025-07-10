@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { InlineLoader } from 'Components/common/pageLoader/styles';
+import { InlineLoader } from 'Components/common/inlineLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { trackEvent } from 'Utils/analytics';

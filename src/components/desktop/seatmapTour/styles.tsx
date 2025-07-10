@@ -21,15 +21,6 @@ export const TourPageWrapper = styled.main`
 				background-color: red;
 			}
 		}
-		.seatmap-loader {
-			height: 100% !important;
-			flex-grow: 1;
-			position: relative !important;
-			display: flex;
-			justify-content: center;
-			align-items: center;
-			background-color: ${colors.GREY.EB};
-		}
 	}
 `;
 

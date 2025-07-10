@@ -10,12 +10,13 @@ import OldButton from '@headout/aer/src/atoms/OldButton';
 import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
 import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
+import { InlineLoader } from 'Components/common/inlineLoader';
 import LinkCTA from 'Components/common/linkCTA';
-import { InlineLoader } from 'Components/common/pageLoader/styles';
 
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -144,20 +145,19 @@ const LoaderWrapper = styled.div`
 	justify-content: center;
 	align-items: center;
 	position: relative;
-
-	${InlineLoader} {
-		width: 2.5rem;
-		height: 2.5rem;
-		display: flex;
-		flex-direction: column;
-		justify-content: center;
-		align-items: center;
-
-		&:before {
-			border-top-color: ${colors.GREY_DS.G2};
-		}
-	}
 `;
+
+const inlineLoaderStyles = css.raw({
+	width: '2.5rem',
+	height: '2.5rem',
+	display: 'flex',
+	flexDirection: 'column',
+	justifyContent: 'center',
+	alignItems: 'center',
+	'&:before': {
+		borderTopColor: 'core.grey.800',
+	},
+});
 
 type PromoCodeProps = {
 	product?: any;
@@ -431,7 +431,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 
 					<Conditional if={breakupFetchingStatus}>
 						<LoaderWrapper>
-							<InlineLoader />
+							<InlineLoader className={inlineLoaderStyles} />
 						</LoaderWrapper>
 					</Conditional>
 				</PromocodeContainer>

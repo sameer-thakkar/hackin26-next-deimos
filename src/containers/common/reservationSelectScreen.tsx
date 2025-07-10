@@ -21,12 +21,12 @@ import ReservationModal from 'Containers/desktop/lofiReservationConfirmationModa
 import GenericDrawer from 'Containers/mobile/genericDrawer';
 
 import Accordion from 'Components/common/accordion';
+import { BrandLoader } from 'Components/common/brandLoader';
 import BroadwayBottombar from 'Components/common/broadway/bottombar';
 import BroadwaySvg from 'Components/common/broadway/broadwaySvg';
 import { BookingItineraryCard } from 'Components/common/broadwayItineraryCard';
 import { BroadwaySeatmapSelector } from 'Components/common/broadwaySeatmapSelector';
 import Conditional from 'Components/common/conditional';
-import PageLoader from 'Components/common/pageLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { ReservationLoaderModal } from 'Components/common/reservationLoaderModal';
 import { ServiceFeesSubtext } from 'Components/common/serviceFeesSubtext';
@@ -498,8 +498,14 @@ const BroadwaySelectPage = ({
 
 	useBodyScrollLock(Boolean(displayModal));
 
-	if (!booking || !pricing || isPriceFetchInProgress || isExperiment === null)
-		return <PageLoader />;
+	if (
+		!booking ||
+		!pricing ||
+		isPriceFetchInProgress ||
+		isExperiment === null
+	) {
+		return <BrandLoader isLoading />;
+	}
 
 	const slotClickHandler = (tour: any) => {
 		const { id: tourId, variantId } = tour;

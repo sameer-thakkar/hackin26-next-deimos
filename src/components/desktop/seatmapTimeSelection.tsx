@@ -1,5 +1,8 @@
 import React from 'react';
 
+import { css } from '@headout/pixie/css';
+
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import SeatMapSelectionPanel from 'Components/desktop/seatmapDateTimeSelectionPanel';
 import SeatmapSeatSelectionPanel from 'Components/desktop/seatmapSeatSelectionPanel';
@@ -18,7 +21,6 @@ import { hideZendeskChatWidget } from 'Utils/zenchatUtils';
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
-	GIF_LOADER_URL,
 	SEATMAP_RESIZE_THRESHOLD,
 	seatMapListenerType,
 } from 'Constants/constants';
@@ -26,8 +28,18 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 
-import PageLoader from '../common/pageLoader';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
+
+const seatmapIframeLoaderStyles = css.raw({
+	height: '100%',
+	width: '100%',
+	position: 'relative',
+	display: 'flex',
+	justifyContent: 'center',
+	alignItems: 'center',
+	backgroundColor: 'core.grey.200',
+	zIndex: 998, // smaller than the calendar modal
+});
 
 class SeatmapTimeSelection extends TourTimeSelectionBase {
 	deviceType = 'DESKTOP';
@@ -370,10 +382,9 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					<Conditional
 						if={!seatmapLoaded || !filteredTime || !currency}
 					>
-						<PageLoader
-							gifSrc={GIF_LOADER_URL}
-							className='seatmap-loader'
-							imgProps={{ fetchPriority: 'high' }}
+						<BrandLoader
+							isLoading
+							className={seatmapIframeLoaderStyles}
 						/>
 					</Conditional>
 					<Conditional if={filteredTime}>

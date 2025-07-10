@@ -1087,7 +1087,7 @@ class BookingFlowData extends Component<
 		if (!hasDataLoaded) return <BrandLoader isLoading />;
 
 		return (
-			<BrandLoader isLoading={!hasDataLoaded} showClosing>
+			<BrandLoader isLoading={!hasDataLoaded}>
 				<div className={isDesktop ? '' : 'booking-flow-entry-wrapper'}>
 					{!isDesktop && this.getMobileBookingFlowHeader()}
 					{children}

@@ -7,7 +7,6 @@ import withCookies from 'HOC/withCookies';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
-import PageLoader from 'Components/common/pageLoader';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
@@ -60,7 +59,7 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 const BroadwaySelectScreen = dynamic(
 	() => import('Containers/common/broadwaySelectScreen'),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 
@@ -251,7 +250,7 @@ const HOHOSelectScreenMobile = dynamic(
 			'Containers/mobile/hohoSelectPaxScreen'
 		).then(({ HOHOSelectScreenMobile }) => HOHOSelectScreenMobile),
 	{
-		loading: PageLoader,
+		loading: () => <BrandLoader isLoading />,
 	},
 );
 

@@ -66,6 +66,8 @@ const SvgAnimatedLoader = () => {
 				<g filter='url(#big-blur)' transform='translate(52,60)'>
 					<g
 						style={{
+							willChange: 'transform',
+							animationFillMode: 'forwards',
 							animation:
 								'rotateSvgPageLoaderGroup 3s linear infinite',
 						}}
@@ -91,6 +93,8 @@ const SvgAnimatedLoader = () => {
 					strokeLinejoin='round'
 					pathLength='483'
 					style={{
+						willChange: 'strokeDashoffset',
+						animationFillMode: 'forwards',
 						animation:
 							'rotateSvgPageLoaderDashOffset 2s ease-in-out infinite',
 					}}

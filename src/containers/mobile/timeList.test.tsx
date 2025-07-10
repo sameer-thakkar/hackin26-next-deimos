@@ -48,7 +48,7 @@ describe('mobile >> TimeList', () => {
 			bookings: { selectedTourId: null },
 		});
 		expect(
-			container.querySelector("[data-qa-marker='page-loader']"),
+			container.querySelector("[data-qa-marker='qaid-page-loader']"),
 		).toBeInTheDocument();
 	});
 

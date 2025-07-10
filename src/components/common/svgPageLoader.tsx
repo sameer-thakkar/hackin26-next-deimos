@@ -1,27 +1,26 @@
 import { css } from '@headout/pixie/css';
+import type { SystemStyleObject } from '@headout/pixie/types';
 
 import LoaderFallback from 'Assets/svg/loaderFallback';
 import SvgAnimatedLoader from 'Assets/svg/svgAnimatedLoader';
 
-const loaderWrapperStyles = (isClosing?: boolean) =>
-	css({
-		width: '100vw',
-		height: '100vh',
-		textAlign: 'center',
-		position: 'fixed',
-		zIndex: '1001', // select screen bottom bar is 1000
-		top: 0,
-		left: 0,
-		right: 0,
-		bottom: 0,
-		backgroundColor: 'white',
-		overflow: 'hidden',
-		display: 'flex',
-		justifyContent: 'center',
-		alignItems: 'center',
-		opacity: isClosing ? '0' : '1',
-		transition: 'opacity 200ms cubic-bezier(.42, 0, .58, 1)',
-	});
+const loaderWrapperStyles = css.raw({
+	width: '100vw',
+	height: '100vh',
+	textAlign: 'center',
+	position: 'fixed',
+	zIndex: '1001', // select screen bottom bar is 1000
+	top: 0,
+	left: 0,
+	right: 0,
+	bottom: 0,
+	backgroundColor: 'white',
+	overflow: 'hidden',
+	display: 'flex',
+	justifyContent: 'center',
+	alignItems: 'center',
+	opacity: '1',
+});
 
 export const rotateSvgPageLoaderGroup = {
 	'0%': {
@@ -42,13 +41,17 @@ export const rotateSvgPageLoaderDashOffset = {
 };
 
 export const SvgLoader = ({
-	isClosing,
 	onClose,
+	className,
 }: {
-	isClosing?: boolean;
 	onClose?: () => void;
+	className?: SystemStyleObject;
 }) => (
-	<div className={loaderWrapperStyles(isClosing)} onTransitionEnd={onClose}>
+	<div
+		className={css(loaderWrapperStyles, className)}
+		onTransitionEnd={onClose}
+		data-qa-marker='qaid-page-loader'
+	>
 		<LoaderFallback />
 		<SvgAnimatedLoader />
 	</div>

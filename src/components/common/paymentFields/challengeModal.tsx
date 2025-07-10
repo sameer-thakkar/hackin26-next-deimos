@@ -7,6 +7,7 @@ import type UIElement from '@adyen/adyen-web/dist/types/components/UIElement';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
+import { InlineLoader } from 'Components/common/inlineLoader';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
@@ -34,7 +35,6 @@ import {
 	ModalWrapper,
 } from '../externalLinkPopup/styles';
 import Modal from '../modal';
-import { InlineLoader } from '../pageLoader/styles';
 import { failureMessage } from '../payPalButton';
 
 const CustomModalWrapper = styled(ModalWrapper)`

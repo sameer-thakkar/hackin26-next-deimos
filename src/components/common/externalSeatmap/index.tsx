@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { InlineLoader } from 'Components/common/inlineLoader';
 import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { useExternalIframe } from 'Hooks/useExternalIframe';
@@ -16,7 +17,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { BrandLoader } from '../brandLoader';
 import Conditional from '../conditional';
-import { InlineLoader } from '../pageLoader/styles';
 
 import { EventDetails } from './eventDetails';
 import { IframeWrapper } from './styles';

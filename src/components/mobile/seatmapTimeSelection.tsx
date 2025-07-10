@@ -3,6 +3,7 @@ import dynamic from 'next/dynamic';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import SeatmapErrorMessage from 'Components/common/seatmapSelectPage/seatErrorMessage';
 import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
@@ -27,7 +28,6 @@ import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
 
-import PageLoader from '../common/pageLoader';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 
 const SeatmapSeatsColumn = dynamic(
@@ -457,9 +457,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			modifiedInvalidBookableFromSelectedSeats?.[errorSeat] ?? {};
 		return (
 			<SelectionPageWrapper hasPromotionBanner={hasPromotionBanner}>
-				{!seatmapLoaded ? (
-					<PageLoader imgProps={{ fetchPriority: 'high' }} />
-				) : null}
+				{!seatmapLoaded ? <BrandLoader isLoading /> : null}
 				<SeatmapWrapper seatsSelected={seats?.length > 0}>
 					{/* have date & filtered-time as a key to force re-render on change of date or time */}
 					<iframe

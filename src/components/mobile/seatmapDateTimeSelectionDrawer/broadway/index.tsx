@@ -5,7 +5,7 @@ import Calendar from 'Containers/common/calendar';
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 
 import Conditional from 'Components/common/conditional';
-import { InlineLoader } from 'Components/common/pageLoader/styles';
+import { InlineLoader } from 'Components/common/inlineLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import {
