@@ -11,6 +11,7 @@ let CoralogixRum: any;
 
 interface UserContext {
 	hsid: string;
+	experiments: Record<string, string>;
 }
 
 interface LogOptions {
@@ -139,6 +140,7 @@ export const sendCoralogixLog = async ({
 
 export const setCoralogixClientContext = async ({
 	hsid,
+	experiments,
 }: UserContext): Promise<void> => {
 	if (
 		['production', 'test'].indexOf(
@@ -151,6 +153,7 @@ export const setCoralogixClientContext = async ({
 	coralogixRum?.setUserContext({
 		user_id: hsid,
 		user_name: hsid,
+		experiments,
 	});
 };
 

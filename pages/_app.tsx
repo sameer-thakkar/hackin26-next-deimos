@@ -26,6 +26,7 @@ import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import ServiceWorker from 'Components/common/serviceWorker';
 
+import { getAndSetExperiment } from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -113,6 +114,7 @@ import { changePage } from 'Actions/page';
 import { setPromoDetails } from 'Actions/promo';
 import { setServerPageStatus } from 'Actions/serverStatus';
 import { changeUserProfileType, setSandboxID } from 'Actions/user';
+import { getExperiments } from 'Reducers/experiments';
 import { ECollectionType } from 'ReduxTypes/collection';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -152,14 +154,15 @@ import { GlobalFocusStyle } from 'Static/globalStyles/focus';
 import '../styles/globals.css';
 
 const ArabicGlobalStyle = dynamic(() =>
-	import('Static/globalStyles/arabic').then(
-		module => module.ArabicGlobalStyle,
-	),
+	import(
+		/* webpackChunkName: 'ArabicGlobalStyle' */ 'Static/globalStyles/arabic'
+	).then(module => module.ArabicGlobalStyle),
 );
+
 const ReactSelectStyles = dynamic(() =>
-	import('Static/globalStyles/reactSelect').then(
-		module => module.ReactSelectStyles,
-	),
+	import(
+		/* webpackChunkName: 'ReactSelectStyles' */ 'Static/globalStyles/reactSelect'
+	).then(module => module.ReactSelectStyles),
 );
 
 const ConsentBanner = dynamic(
@@ -411,7 +414,10 @@ class AppElementsClass extends App<Props> {
 		const nakedDomain = getNakedDomain(hostname);
 		if (cookieHSID) {
 			store.dispatch(setSandboxID({ hsid: cookieHSID }));
-			setCoralogixClientContext({ hsid: cookieHSID });
+			setCoralogixClientContext({
+				hsid: cookieHSID,
+				experiments: getExperiments(state),
+			});
 			this.onHSIDReady({ hsid: cookieHSID });
 		}
 
@@ -1005,6 +1011,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	if (query?.amp) {
 		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
 	}
+
+	getAndSetExperiment({ docCookies: cookies, dispatch: store.dispatch });
 
 	// TTD Promo Handler
 	const ttdProductId = query?.product_id;
