@@ -10,6 +10,7 @@ import { css } from '@headout/pixie/css';
 import TermsSection from 'Containers/common/termsSection';
 
 import Conditional from 'Components/common/conditional';
+import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
 import { LivePriceStripContainer } from 'Components/common/iconTextStrip';
 import LinkCTA from 'Components/common/linkCTA';
 import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
@@ -18,8 +19,6 @@ import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithToolt
 import RenderOneOf from 'Components/common/renderOneOf';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
-
-import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
@@ -91,7 +90,7 @@ const StyledText = styled.div<{ $useRnplColor?: boolean }>`
 `;
 
 export const billableCurrencyStyles = css({
-	textStyle: 'ui.label.small',
+	textStyle: 'ui.label.regular',
 	color: 'semantic.text.grey.3',
 	display: 'flex',
 	gap: 'space.4',
@@ -257,7 +256,7 @@ export const Summary = ({
 			<div className={billableCurrencyStyles}>
 				<div>{message}</div>
 				<div>
-					<InfoSmall />
+					<CurrencyChangeInfoIcon />
 				</div>
 			</div>
 		</PriceBreakupItemTooltip>

@@ -11,6 +11,7 @@ import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import { CurrencyChangeInfo } from 'Components/common/currencyChangeInfo';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import { TourNameWithCover } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/components/tourNameWithCover';
@@ -35,7 +36,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { AirportTransferItinerary } from './airportTransferItinerary';
 import { ComboItinerary } from './comboItinerary';
-import { CurrencyChangeInfo } from './CurrencyChangeInfo';
 import { DiscountBlockWithShimmer } from './discountBlock';
 import { ItinerarySelectionDetailsWithCard } from './itinerarySelectionDetailsWithCard';
 import { Heading } from './style';
@@ -175,6 +175,7 @@ export const PricePayableContainer = styled.div`
 	display: flex;
 	gap: 6px;
 	align-items: center;
+	align-self: flex-start;
 `;
 
 const PayableAs = styled.div`
@@ -452,7 +453,16 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 									? strings.VOUCHER.PRICE
 									: strings.CP_TOTAL_PAYABLE}
 							</PayableAs>
-							<CurrencyChangeInfo id={id} />
+							<CurrencyChangeInfo
+								id={id}
+								infoIconProps={{
+									shouldShowInfoIcon: true,
+									infoIconStyles: css.raw({
+										width: '0.75rem',
+										height: '0.75rem',
+									}),
+								}}
+							/>
 						</Box>
 						<PricePayableContainer>
 							<Conditional if={isChildExperience && !isAddOnFlow}>

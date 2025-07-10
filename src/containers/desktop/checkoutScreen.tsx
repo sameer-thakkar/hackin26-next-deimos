@@ -23,6 +23,7 @@ import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirm
 import BookingEditSection from 'Components/common/bookingEditSection';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import GroupSelection from 'Components/common/groupSelection';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
@@ -48,8 +49,6 @@ import SlimModal from 'Components/desktop/genericSlimModal';
 import PaymentCardComponent from 'Components/desktop/paymentCardComponent';
 import PersonSelection from 'Components/desktop/personSelection';
 import { ReserveNowPaymentSection } from 'Components/desktop/reserveNowPayLater/reserveNowPaymentSection';
-
-import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import {
 	getPaxLevelTicketsRemainingBooster,
@@ -1352,7 +1351,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 												: null}
 										</div>
 										<div>
-											<InfoSmall />
+											<CurrencyChangeInfoIcon />
 										</div>
 									</div>
 								</ContainerItem>

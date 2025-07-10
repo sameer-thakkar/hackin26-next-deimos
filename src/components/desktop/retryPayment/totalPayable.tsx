@@ -3,10 +3,9 @@ import { useCallback } from 'react';
 import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
-
-import { InfoSmall } from 'Assets/svg/checkout/Info';
 
 import { strings } from 'Constants/strings';
 
@@ -47,7 +46,7 @@ export const TotalPayable = () => {
 				<div className={billableCurrencyStyles}>
 					<div>{message}</div>
 					<div>
-						<InfoSmall />
+						<CurrencyChangeInfoIcon />
 					</div>
 				</div>
 			</PriceBreakupItemTooltip>

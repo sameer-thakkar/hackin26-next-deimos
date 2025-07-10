@@ -8,6 +8,7 @@ import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import { CurrencyChangeInfo } from 'Components/common/currencyChangeInfo';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import { Info } from 'Assets/svg/checkout/Info';
@@ -20,7 +21,6 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { CurrencyChangeInfo } from '../CurrencyChangeInfo';
 import { RowLayout, TextSmall } from '../style';
 
 import { OverflowTotalPayable } from './components/overflowTotalPayable';
@@ -186,7 +186,9 @@ export const TotalPayable = ({
 								containerStyles={css({
 									marginTop: 'space.4',
 								})}
-								shouldShowInfoIcon={false}
+								infoIconProps={{
+									shouldShowInfoIcon: false,
+								}}
 							/>
 						</Conditional>
 					</Box>

@@ -1,23 +1,35 @@
 import classNames from 'classnames';
 
-import { Box, Icon, Text } from '@headout/eevee';
-import SvgInfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
+import { Box, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
+import type { SystemStyleObject } from '@headout/pixie/types';
 
 import Conditional from 'Components/common/conditional';
 import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
+import { CurrencyChangeInfoIcon } from './CurrencyChangeInfoIcon';
+
 interface ICurrencyChangeInfo {
 	id: string;
 	containerStyles?: string;
-	shouldShowInfoIcon?: boolean;
+	infoIconProps: {
+		shouldShowInfoIcon?: boolean;
+		infoIconStyles?: SystemStyleObject;
+		width?: number;
+		height?: number;
+	};
 }
 
 export const CurrencyChangeInfo = ({
 	id,
 	containerStyles = '',
-	shouldShowInfoIcon = true,
+	infoIconProps = {
+		shouldShowInfoIcon: true,
+		infoIconStyles: {},
+		width: 14,
+		height: 14,
+	},
 }: ICurrencyChangeInfo) => {
 	const {
 		billableCurrency,
@@ -67,24 +79,18 @@ export const CurrencyChangeInfo = ({
 				<Text textStyle='ui.label.small' color='core.grey.700'>
 					{billableCurrencyInfo}
 				</Text>
-				<Conditional if={shouldShowInfoIcon}>
-					<Box>
-						<Icon
-							svg={props => (
-								<SvgInfoCircle
-									{...props}
-									viewBox='0 0 14 14'
-									overflow='visible'
-								/>
-							)}
-							width={14}
-							height={14}
-							className={css({
+				<Conditional if={infoIconProps.shouldShowInfoIcon}>
+					<CurrencyChangeInfoIcon
+						width={infoIconProps.width}
+						height={infoIconProps.height}
+						className={css.raw(
+							css.raw({
 								alignSelf: 'center',
 								color: 'core.grey.700',
-							})}
-						/>
-					</Box>
+							}),
+							infoIconProps.infoIconStyles,
+						)}
+					/>
 				</Conditional>
 			</Box>
 		</Conditional>
