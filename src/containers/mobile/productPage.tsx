@@ -105,7 +105,7 @@ import {
 	QUERY_PARAM,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -719,18 +719,6 @@ class ProductPageElements extends ProductPageBase {
 					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
 					this.props.hsid,
 					true,
-				);
-		}
-
-		if (
-			pinnedReviewsConfig?.exposePinnedReviews &&
-			!this.pinnedReviewsExperimentVariant &&
-			this.props.hsid !== HSID_DEFAULT_VALUE
-		) {
-			this.pinnedReviewsExperimentVariant =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.PINNED_REVIEWS_EXPERIMENT,
-					this.props.hsid,
 				);
 		}
 	}
@@ -1388,10 +1376,7 @@ class ProductPageElements extends ProductPageBase {
 		const { exposeLoadMore = false, exposePinnedReviews = false } =
 			pinnedReviewsConfig ?? {};
 
-		const shouldShowPinnedReviews =
-			pinnedReviews &&
-			exposePinnedReviews &&
-			this.pinnedReviewsExperimentVariant === VARIANTS.TREATMENT;
+		const shouldShowPinnedReviews = pinnedReviews && exposePinnedReviews;
 
 		return (
 			<ProductPageWrapper
