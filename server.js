@@ -238,6 +238,44 @@ app.prepare().then(() => {
 		next();
 	});
 
+	server.use((req, res, next) => {
+		// Make cache depend on both currency and language cookies
+		const originalSetHeaderCombined = res.setHeader.bind(res);
+
+		res.setHeader = function (name, value) {
+			const lowerName = name.toLowerCase();
+
+			switch (lowerName) {
+				case 'vary':
+					// If setting Vary header, ensure our values are included
+					const existingVary = res.getHeader('Vary') || '';
+					const varyValues = new Set();
+
+					// Add existing vary values
+					if (existingVary) {
+						existingVary
+							.split(',')
+							.forEach(v => varyValues.add(v.trim()));
+					}
+
+					// Add our required vary values
+					value.split(',').forEach(v => varyValues.add(v.trim()));
+
+					// Always include Cookie for currency/language
+					varyValues.add('Cookie');
+					varyValues.add('Accept-Encoding');
+					varyValues.add('User-Agent');
+
+					value = Array.from(varyValues).join(', ');
+					break;
+			}
+
+			return originalSetHeaderCombined(name, value);
+		};
+
+		next();
+	});
+
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.all('*', (req, res) => {
 		return handle(req, res);
