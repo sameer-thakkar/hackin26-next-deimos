@@ -38,6 +38,10 @@ const TimeListDropdown = styled.div`
 		width: 100%;
 	}
 
+	.list {
+		transform: translateY(-28px);
+	}
+
 	.core-dropdown {
 		width: 25rem;
 		height: unset;

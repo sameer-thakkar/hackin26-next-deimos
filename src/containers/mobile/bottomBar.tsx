@@ -464,7 +464,7 @@ const BottomBarElements = ({
 		}
 
 		const localDate = localDateTimeToDayJSDate(selectedDate);
-		return !hasSingleVariant && localDate.format('ddd, MMM D');
+		return localDate.format('ddd, MMM D');
 	};
 
 	const getTourFromTourId = (tourId: any) =>
