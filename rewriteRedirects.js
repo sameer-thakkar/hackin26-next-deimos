@@ -234,7 +234,7 @@ const externalRewrites = [
 	},
 	{
 		source: '/headout-reviews/',
-		destination: 'https://headout.framer.website/reviews/',
+		destination: 'https://headout.framer.website/headout-reviews/',
 	},
 	{
 		source: '/newsroom/',
