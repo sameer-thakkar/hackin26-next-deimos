@@ -278,10 +278,10 @@ export const FlexibleCancellationToggle = ({
 	}, [isOnScreen]);
 
 	useEffect(() => {
-		if (isTracked) return;
+		if (isTracked || hideToggle) return;
 		toggleTracked(true);
 		trackEvent({ eventName: 'Flexible Cancellation Applicable' });
-	}, [isOnScreen]);
+	}, [hideToggle]);
 
 	if (hideToggle) return null;
 
