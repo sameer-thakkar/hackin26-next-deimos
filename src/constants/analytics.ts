@@ -233,6 +233,8 @@ export const ANALYTICS_PROPERTIES = {
 		RANKING: 'Ranking',
 		LEVEL: 'Level',
 	},
+	PROMPT_TEXT: 'Prompt Text',
+	ERROR_TYPE: 'Error Type',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -487,6 +489,15 @@ export const ANALYTICS_EVENTS = {
 		ERROR_RESCHEDULING: 'Reschedule Failed',
 		SUCCESS_RESCHEDULING: 'Reschedule Success',
 	},
+	TOFU_AI_ITINERARY: {
+		AI_CONCIERGE_CTA_CLICKED: 'AI Concierge CTA Clicked',
+		AI_CONCIERGE_PROMPT_SELECTED: 'AI Concierge Prompt Selected',
+		AI_CONCIERGE_PROMPT_TYPED_IN: 'AI Concierge Prompt Typed In',
+		AI_CONCIERGE_ERROR: 'AI Concierge Error',
+		AI_CONCIERGE_RESULT_MODAL_SHOWN: 'AI Concierge Result Modal Shown',
+		AI_CONCIERGE_RESULT_MODAL_CLOSED: 'AI Concierge Result Modal Closed',
+	},
+	SIGN_IN_SWIPESHEET_SHOWN: 'Sign In Swipesheet Shown',
 	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
 	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',
 	SIGN_IN_SUCCESS: 'sign_in_success',
@@ -550,6 +561,7 @@ export const CITY_PAGE = {
 	CITY_VERTICAL_PRODUCT_FEED: 'City Vertical Product Feed',
 	DEAL_OR_NO_DEAL: 'Deal or no deal?',
 	DROPS_BANNER: 'Drops Banner',
+	AI_CONCIERGE: 'AI Concierge',
 };
 
 export const PRODUCT_PAGE = {

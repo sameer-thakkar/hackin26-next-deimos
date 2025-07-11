@@ -17,6 +17,7 @@ import Modal from 'Components/common/modal';
 
 import { CloseSvg } from 'Assets/svg/alert/CloseSvg';
 
+import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getLoginModalFlowType,
@@ -35,6 +36,12 @@ import {
 	shouldHideEmailLogin as resetShouldHideEmailLogin,
 } from 'Actions/user';
 
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
+import { LOGIN_MODAL_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import EmailLoginBox from '../emailLoginBox';
@@ -64,9 +71,19 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 	};
 
 	componentDidUpdate(prevProps: LoginModalProps) {
-		const { isOpen, location } = this.props;
+		const { isOpen, location, flowType } = this.props;
 		if (isOpen && location.pathname !== prevProps.location.pathname) {
 			this.triggerClose();
+		}
+		if (
+			isOpen &&
+			!prevProps.isOpen &&
+			flowType === LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY
+		) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SIGN_IN_SWIPESHEET_SHOWN,
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: CITY_PAGE.AI_CONCIERGE,
+			});
 		}
 	}
 
@@ -92,12 +109,24 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 
 		return (
 			<>
-				<Text as='h2' className={titleStyles({})}>
+				<Text
+					as='h2'
+					className={titleStyles({
+						flowType: this.props.flowType,
+					})}
+				>
 					{this.getTitle()}
 				</Text>
-				<Text as='p' className={subtitleStyles}>
-					{subtitle}
-				</Text>
+				<Conditional
+					if={
+						this.props.flowType !==
+						LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY
+					}
+				>
+					<Text as='p' className={subtitleStyles}>
+						{subtitle}
+					</Text>
+				</Conditional>
 				<LoginWrapper
 					user={user}
 					showGoogleLogin={this.props.showGoogleLogin}
@@ -107,19 +136,28 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 				/>
 
 				<Conditional if={!this.props.shouldHideEmailLogin}>
-					<EmailLoginBox onSend={this.onSend} />
+					<EmailLoginBox
+						onSend={this.onSend}
+						autoFocus={
+							this.props.flowType !==
+							LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY
+						}
+					/>
 				</Conditional>
 			</>
 		);
 	};
 
 	getTitle = (): React.ReactNode => {
-		const { isSaveCardFlowEnabled } = this.props;
+		const { isSaveCardFlowEnabled, flowType } = this.props;
 
 		if (isSaveCardFlowEnabled) {
 			return strings.SAVED_CARDS.LOGIN_MODAL.TITLE;
+		} else if (flowType === LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY) {
+			return strings.AI_ITINERARY.SIGN_IN_SHEET_TITLE;
+		} else {
+			return strings.LOGIN_MODAL.TITLE;
 		}
-		return strings.LOGIN_MODAL.TITLE;
 	};
 
 	triggerClose = () => {
@@ -175,7 +213,14 @@ class LoginModal extends React.Component<LoginModalProps, LoginModalState> {
 							this.getLoginModalContent()
 						)}
 					</div>
-					<Conditional if={isMobile && !email}>
+					<Conditional
+						if={
+							isMobile &&
+							!email &&
+							this.props.flowType !==
+								LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY
+						}
+					>
 						<MobileHorizontalDivider />
 					</Conditional>
 				</Modal>

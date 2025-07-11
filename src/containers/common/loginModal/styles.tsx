@@ -4,6 +4,8 @@ import styled from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { css, cva } from '@headout/pixie/css';
 
+import { LOGIN_MODAL_FLOW_TYPE } from 'Constants/constants';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -91,7 +93,7 @@ export const LoginModalWrapper = styled.div`
 			width: 100%;
 			bottom: 0;
 			position: fixed;
-			border-radius: 0.5rem 0.5rem 0 0;
+			border-radius: 1rem 1rem 0 0;
 			padding: 1rem 1rem 2rem 1rem;
 
 			.login-modal {
@@ -182,7 +184,16 @@ export const titleStyles = cva({
 		},
 	},
 	variants: {
-		flowType: {},
+		flowType: {
+			[LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY]: {
+				paddingBottom: '0',
+				marginTop: 'space.16',
+				color: 'semantic.text.grey.1',
+				'@media (max-width: 768px)': {
+					textStyle: 'heading.medium',
+				},
+			},
+		},
 	},
 });
 

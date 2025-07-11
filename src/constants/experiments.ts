@@ -60,6 +60,7 @@ const BROADWAY_SELECT_PAGE_REVAMP = 'Broadway Select Page Revamp';
 const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
 const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
+const TOFU_AI_ITINERARY_EXPERIMENT = 'Tofu AI Itinerary Experiment';
 const DROPS_EXPERIMENT = 'Drops Experiment';
 
 export const EXPERIMENT_NAMES = {
@@ -85,6 +86,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_FLOW_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
+	TOFU_AI_ITINERARY_EXPERIMENT,
 	TOFU_CITY_PAGE_M5,
 };
 
@@ -186,6 +188,11 @@ export const EXPERIMENTS = {
 	),
 	[SELECT_SCREEN_PAX]: new Experiment(
 		SELECT_SCREEN_PAX,
+		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
+		[0, 100],
+	),
+	[TOFU_AI_ITINERARY_EXPERIMENT]: new Experiment(
+		TOFU_AI_ITINERARY_EXPERIMENT,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
 	),
