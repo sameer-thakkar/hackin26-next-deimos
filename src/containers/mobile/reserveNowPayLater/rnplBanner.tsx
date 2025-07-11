@@ -1,3 +1,4 @@
+import Conditional from 'Components/common/conditional';
 import { RnplBanner as RnplBannerCommon } from 'Components/common/reserveNowPayLater/rnplBanner';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
@@ -7,11 +8,15 @@ export const RnplBanner = ({
 }: {
 	openKnowMoreModal: () => void;
 }) => {
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled, hasSingleVariant } = useRnpl(true);
 
 	if (!isReserveNowPayLaterFlowEnabled()) {
 		return null;
 	}
 
-	return <RnplBannerCommon openKnowMoreModal={openKnowMoreModal} isMobile />;
+	return (
+		<Conditional if={hasSingleVariant}>
+			<RnplBannerCommon openKnowMoreModal={openKnowMoreModal} isMobile />
+		</Conditional>
+	);
 };

@@ -382,7 +382,7 @@ const SelectScreen = ({
 		isReserveNowPayLaterFlowEnabled,
 		getCanellationText,
 		pricePayableToday,
-	} = useRnpl();
+	} = useRnpl(true);
 
 	useLayoutEffect(() => {
 		document

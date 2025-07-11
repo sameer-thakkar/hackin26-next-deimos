@@ -226,7 +226,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
 
 const FunctionalOldCheckoutScreen = (props: any) => {
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl(true);
 	const { selectedTourId } = useBookingState();
 
 	return (

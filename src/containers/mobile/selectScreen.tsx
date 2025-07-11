@@ -1155,16 +1155,14 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 						) : (
 							<SingleDateBlock id={id} />
 						)}
-						<Conditional if={hasSingleVariant}>
-							<RnplBanner
-								openKnowMoreModal={() =>
-									this.openRnplKnowMoreSwipesheet(
-										'RNPL Banner',
-										selectedTourId,
-									)
-								}
-							/>
-						</Conditional>
+						<RnplBanner
+							openKnowMoreModal={() =>
+								this.openRnplKnowMoreSwipesheet(
+									'RNPL Banner',
+									selectedTourId,
+								)
+							}
+						/>
 						<Conditional
 							if={
 								showDateLevelLikelyToSellOutBooster &&

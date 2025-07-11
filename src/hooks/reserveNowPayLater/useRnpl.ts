@@ -6,6 +6,7 @@ import { useQuery } from '@tanstack/react-query';
 
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
+import { trackEvent } from 'Utils/analytics';
 import { getFirstTourTimeFromInventory } from 'Utils/bookingFlowUtils';
 import {
 	getCancellationPolicyByTourId,
@@ -53,7 +54,7 @@ type TGetChargedOnDate<T extends boolean> = T extends true
 	? { chargeDate: string; chargeTime: string }
 	: string;
 
-export const useRnpl = () => {
+export const useRnpl = (shouldTrack = false) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const dispatch = useDispatch();
 	const {
@@ -83,10 +84,10 @@ export const useRnpl = () => {
 
 	const leadTime = Number(product?.bnpl?.minLeadTimeHours ?? 0) / 24;
 	const isExperienceEligibleForPayLater = product?.bnpl?.eligible && leadTime;
-
-	const shouldFetchCancellationPolicy =
-		isExperienceEligibleForPayLater &&
+	const isLeadTimeConditionMet =
 		differenceBetweenSelectedAndCurrentDate >= leadTime;
+	const shouldFetchCancellationPolicy =
+		isExperienceEligibleForPayLater && isLeadTimeConditionMet;
 
 	const fetchCancellationPolicy = async () => {
 		try {
@@ -140,7 +141,7 @@ export const useRnpl = () => {
 		}
 	};
 
-	const { data: cancellationPolicyInfo = {} } = useQuery({
+	const { data: cancellationPolicyInfo = {}, fetchStatus } = useQuery({
 		enabled: shouldFetchCancellationPolicy,
 		queryKey: [
 			QUERY_KEYS.CANCELLATION_POLICY,
@@ -185,6 +186,53 @@ export const useRnpl = () => {
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [isSelectPage]);
+
+	const trackEventForRnplStatus = (
+		isSelectedDateHasAtleastOneBnplTour: boolean,
+	) => {
+		trackEvent({
+			eventName: 'BNPL Status Toggled',
+			'Is Lead Time Condition Met': isLeadTimeConditionMet,
+			Status: isSelectedDateHasAtleastOneBnplTour
+				? 'Available'
+				: 'Unavailable',
+		});
+	};
+
+	//track when shouldFetchCancellationPolicy is true
+	useEffect(() => {
+		if (
+			shouldTrack &&
+			isExperienceEligibleForPayLater &&
+			fetchStatus === 'idle' &&
+			shouldFetchCancellationPolicy &&
+			Object.keys(cancellationPolicyInfo)?.length > 0
+		) {
+			const isSelectedDateHasAtleastOneBnplTour = () =>
+				Object.values(cancellationPolicyInfo).some(item => item.bnpl);
+			const isSelectedTourIdHasBnpl = () =>
+				!!cancellationPolicyInfo?.[selectedTourId]?.bnpl;
+
+			trackEventForRnplStatus(
+				isCheckoutPage
+					? isSelectedTourIdHasBnpl()
+					: isSelectedDateHasAtleastOneBnplTour(),
+			);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [cancellationPolicyInfo]);
+
+	// track when shouldFetchCancellationPolicy is false
+	useEffect(() => {
+		if (
+			shouldTrack &&
+			isExperienceEligibleForPayLater &&
+			!shouldFetchCancellationPolicy
+		) {
+			trackEventForRnplStatus(false);
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedDate]);
 
 	const getTourIdToCheck = useCallback(
 		(tourId?: string | number) =>
@@ -297,8 +345,9 @@ export const useRnpl = () => {
 	return {
 		tourgroupId: id,
 		pricePayableToday,
-		isReserveNowPayLaterFlowEnabled,
 		cancellationPolicyInfo,
+		hasSingleVariant,
+		isReserveNowPayLaterFlowEnabled,
 		getCanellationText,
 		getAmendableDateAndTime,
 		getChargedOnDate,

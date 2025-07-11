@@ -205,7 +205,7 @@ const CheckoutWrapperWithRouter = withRouter(
 );
 
 const FunctionalCheckoutWrapper = (props: any) => {
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl(true);
 	const { selectedTourId } = useBookingState();
 
 	return (
