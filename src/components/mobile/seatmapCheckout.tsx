@@ -426,6 +426,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 	renderPaymentButton = ({
 		isApplePaySelected,
 		isPayPalSelected,
+		isPayPalPayLaterSelected,
 		isGooglePaySelected,
 		callToAction,
 		onClickCallback,
@@ -434,6 +435,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 		isApplePaySelected: boolean;
 		isGooglePaySelected: boolean;
 		isPayPalSelected: boolean;
+		isPayPalPayLaterSelected: boolean;
 		callToAction: string;
 		onClickCallback: () => void;
 		bookingStatus: string;
@@ -444,6 +446,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			<PaymentMethodButton
 				isApplePaySelected={isApplePaySelected}
 				isPayPalSelected={isPayPalSelected}
+				isPayPalPayLaterSelected={isPayPalPayLaterSelected}
 				isGooglePaySelected={isGooglePaySelected}
 				lang={language}
 				onClick={onClickCallback}
@@ -496,6 +499,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 		const bookingStatus = this.getBookingStatus(booking);
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
+		const isPayPalPayLaterSelected =
+			paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
@@ -534,6 +539,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 								isApplePaySelected,
 								isGooglePaySelected,
 								isPayPalSelected,
+								isPayPalPayLaterSelected,
 								callToAction,
 								onClickCallback,
 								bookingStatus,

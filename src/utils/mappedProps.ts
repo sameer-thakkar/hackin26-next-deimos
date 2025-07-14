@@ -330,6 +330,7 @@ export type TSupportedPaymentMethods = {
 		scriptUrl?: string;
 		saveCardEnabled?: boolean;
 		saveCardSupportedNetworks?: string[];
+		isPromotionalMessagingEnabled?: boolean;
 	} | null;
 	paymentGateway: string;
 	paymentGatewayType: TPaymentGatewayType;

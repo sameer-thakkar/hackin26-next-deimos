@@ -461,16 +461,19 @@ export const hasRedirectedFromPaymentFlow = (location: any) => {
 	return hasAdyenRedirectParams || hasCheckoutRedirectParams;
 };
 
+export type TPaypalConfig = {
+	metadata: {
+		scriptUrl: string;
+		parameters: string;
+		isPromotionalMessagingEnabled?: boolean;
+	};
+};
+
 export const embedPaypalSDKScript = ({
 	paypalConfig,
 	callback = () => {},
 }: {
-	paypalConfig: {
-		metadata: {
-			scriptUrl: string;
-			parameters: string;
-		};
-	};
+	paypalConfig: TPaypalConfig;
 	callback?: () => void;
 }) => {
 	const { scriptUrl, parameters } = paypalConfig?.metadata ?? {};
@@ -559,10 +562,11 @@ export const getAdyenEnv = () => {
 	return ADYEN.ENV.TEST;
 };
 
-export const checkWhichPaymentMethod = (paymentMethod: any) => {
+export const checkWhichPaymentMethod = (paymentMethod: TPaymentMethod) => {
 	return {
 		isCard: paymentMethod === PAYMENT_METHOD.CARD,
 		isPaypal: paymentMethod === PAYMENT_METHOD.PAYPAL,
+		isPaypalPayLater: paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER,
 		isApplePay: paymentMethod === PAYMENT_METHOD.APPLE_PAY,
 		isGooglePay: paymentMethod === PAYMENT_METHOD.GOOGLE_PAY,
 		isFpx: paymentMethod === PAYMENT_METHOD.FPX_ONLINE_BANKING,

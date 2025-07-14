@@ -748,6 +748,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	renderPaymentButton = ({
 		isApplePaySelected,
 		isPayPalSelected,
+		isPayPalPayLaterSelected,
 		isGooglePaySelected,
 		callToAction,
 		onClickCallback,
@@ -756,6 +757,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		isApplePaySelected: boolean;
 		isGooglePaySelected: boolean;
 		isPayPalSelected: boolean;
+		isPayPalPayLaterSelected: boolean;
 		callToAction: string;
 		onClickCallback: () => void;
 		dataQaMarker?: string;
@@ -780,6 +782,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				dataQaMarker={dataQaMarker}
 				isApplePaySelected={isApplePaySelected}
 				isPayPalSelected={isPayPalSelected}
+				isPayPalPayLaterSelected={isPayPalPayLaterSelected}
 				isGooglePaySelected={isGooglePaySelected}
 			/>
 		);
@@ -835,6 +838,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const isApplePaySelected = paymentMethod === PAYMENT_METHOD.APPLE_PAY;
 		const savedSessions = JSON.parse(read(RESERVATION_SESSION_STORAGE_KEY));
 		const isPayPalSelected = paymentMethod === PAYMENT_METHOD.PAYPAL;
+		const isPayPalPayLaterSelected =
+			paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER;
 		const isGooglePaySelected = paymentMethod === PAYMENT_METHOD.GOOGLE_PAY;
 		const showTimer =
 			(isReservationFlow(product) || isExternalSeatmapProduct(product)) &&
@@ -941,6 +946,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 								? this.renderPaymentButton({
 										isApplePaySelected,
 										isPayPalSelected,
+										isPayPalPayLaterSelected,
 										isGooglePaySelected,
 										callToAction:
 											booking?.isReserveNowPayLaterSelected
@@ -1044,7 +1050,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							onClose={this.onLivePriceModalClose}
 							onCheckout={() => {
 								if (
-									isPayPalSelected &&
+									(isPayPalSelected ||
+										isPayPalPayLaterSelected) &&
 									shouldRenderPaypalViaSDK
 								) {
 									this.onLivePriceModalClose();

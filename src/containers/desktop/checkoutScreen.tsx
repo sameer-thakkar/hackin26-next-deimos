@@ -1457,6 +1457,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								: undefined
 						}
 						maxPaxException={maxPaxException}
+						position='Checkout Form'
 					/>
 				</CheckoutBookButtonWrapper>
 			</Container>
@@ -1580,7 +1581,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		};
 		const isReservationFlowType = isReservationFlow(product);
 		const shouldRenderPaypalViaSDK = supportedPaymentMethods?.filter(
-			({ paymentMethod }: any) => paymentMethod === PAYMENT_METHOD.PAYPAL,
+			({ paymentMethod }: any) =>
+				paymentMethod === PAYMENT_METHOD.PAYPAL ||
+				paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER,
 		)?.[0]?.metadata;
 
 		if (showLoader) {
@@ -1719,7 +1722,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							id={id}
 							onCheckout={() => {
 								if (
-									paymentMethod === PAYMENT_METHOD.PAYPAL &&
+									(paymentMethod === PAYMENT_METHOD.PAYPAL ||
+										paymentMethod ===
+											PAYMENT_METHOD.PAYPAL_PAY_LATER) &&
 									shouldRenderPaypalViaSDK
 								) {
 									this.onLivePriceModalClose();

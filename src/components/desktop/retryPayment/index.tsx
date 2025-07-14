@@ -194,6 +194,10 @@ export const RetryPayment = ({
 										paymentMethod ===
 										PAYMENT_METHOD.GOOGLE_PAY
 									}
+									isPayPalPayLaterSelected={
+										paymentMethod ===
+										PAYMENT_METHOD.PAYPAL_PAY_LATER
+									}
 								/>
 								<Button
 									as='button'

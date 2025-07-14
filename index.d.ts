@@ -14,13 +14,27 @@ declare namespace paypal {
 		onCancel?: (err: any) => void;
 		onClick: (data: any, actions: any) => void;
 		style?: Record<string, number | string | boolean>;
+		fundingSource: FUNDING;
 	};
 
-	type Buttons = {
+	function Buttons(options: ButtonsOptions): {
+		render: (selector: string) => void;
+		isEligible: () => boolean;
+	};
+
+	type MessagesOptions = {
+		onRender: () => void;
+		onClick: (data: any, actions: any) => void;
+	};
+
+	function Messages(options: MessagesOptions): {
 		render: (selector: string) => void;
 	};
 
-	function Buttons(options: ButtonsOptions): Buttons;
+	enum FUNDING {
+		PAYLATER = 'paylater',
+		PAYPAL = 'paypal',
+	}
 }
 
 declare module 'react-lottie' {

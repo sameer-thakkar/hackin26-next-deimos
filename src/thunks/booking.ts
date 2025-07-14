@@ -19,6 +19,7 @@ import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
 import { error as logError } from 'Utils/logUtils';
 import {
+	checkWhichPaymentMethod,
 	enableCheckoutTokenization,
 	fetchPaymentToken,
 	getPaymentMethodInfo,
@@ -120,8 +121,11 @@ const handlePostBooking =
 			});
 		const { chargeAction } = json;
 		if (chargeAction) {
+			const paymentMethod = checkWhichPaymentMethod(
+				bookingRequest?.paymentMethod,
+			);
 			if (
-				bookingRequest?.paymentMethod === PAYMENT_METHOD.PAYPAL &&
+				(paymentMethod.isPaypal || paymentMethod.isPaypalPayLater) &&
 				chargeAction?.actionType === 'CONTEXT'
 			) {
 				return Promise.resolve(json);

@@ -73,9 +73,7 @@ export const AffirmPromotionalMessages: React.FC<
 			 */
 			affirm.events.on('prequal:close', () => {
 				trackEvent({
-					eventName:
-						ANALYTICS_EVENTS.AFFIRM
-							.AFFIRM_PAYMENT_METHOD_CTA_CLICKED,
+					eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE_CTA_CLICKED,
 					...trackAffirmPaymentStatusEventProps({
 						supportedPaymentMethods,
 						checkoutAmount: amount,

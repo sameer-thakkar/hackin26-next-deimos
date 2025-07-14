@@ -4,7 +4,8 @@ import { Button } from '@headout/eevee';
 import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
 import { notify } from 'Components/common/notify';
-import PayPalButton from 'Components/common/payPalButton';
+import PayPalButton from 'Components/common/payPal/payPalButton';
+import { PayPalPayLaterButton } from 'Components/common/payPal/payPalPayLaterButton';
 
 import { useGetButtonState } from 'Hooks/useGetCheckoutButtonState';
 
@@ -30,6 +31,7 @@ type TCheckoutBookButton = {
 	) => Promise<unknown> | undefined;
 	onPaymentCapture?: () => void;
 	maxPaxException?: string | null;
+	position?: 'Checkout Form' | 'Itinerary Card';
 };
 const CheckoutBookButton = ({
 	lang,
@@ -47,6 +49,7 @@ const CheckoutBookButton = ({
 	paypalOnClick = () => undefined,
 	onPaymentCapture = () => null,
 	maxPaxException = null,
+	position = 'Checkout Form',
 }: TCheckoutBookButton) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
@@ -73,12 +76,21 @@ const CheckoutBookButton = ({
 		case PAYMENT_METHOD.PAYPAL:
 			return (
 				<PayPalButton
-					lang={lang}
-					onClick={onBookNowClick}
 					paypalSDKOnClick={paypalOnClick}
 					validateRequest={validateBookingRequest}
 					getBookingRequest={getBookingRequest}
 					onPaymentCapture={onPaymentCapture}
+				/>
+			);
+
+		case PAYMENT_METHOD.PAYPAL_PAY_LATER:
+			return (
+				<PayPalPayLaterButton
+					paypalSDKOnClick={paypalOnClick}
+					validateRequest={validateBookingRequest}
+					getBookingRequest={getBookingRequest}
+					onPaymentCapture={onPaymentCapture}
+					position={position}
 				/>
 			);
 

@@ -39,7 +39,7 @@ import {
 	trackPaymentFieldAdded,
 } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
-import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
+import { modifyPaymentMethodsParams } from 'Utils/paymentMethods/modifyPaymentMethod';
 import {
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
@@ -73,7 +73,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import {
-	AffirmDisabledMessage,
 	affirmStatus,
 	trackAffirmPaymentStatusEventProps,
 } from '../affirmPromotionalMessages';
@@ -244,11 +243,14 @@ type Props = {
 	isRetryFlow?: boolean;
 };
 
-const PAYMENT_METHOD_ICONS = {
+export const PAYMENT_METHOD_ICONS = {
 	[PAYMENT_METHOD.CARD]: <Icon svg={CreditCard} height={24} width={24} />,
 	[PAYMENT_METHOD.APPLE_PAY]: <Icon svg={ApplePay} height={20} width={20} />,
 	[PAYMENT_METHOD.GOOGLE_PAY]: <Icon svg={GPay} height={24} width={24} />,
 	[PAYMENT_METHOD.PAYPAL]: <Icon svg={PayPalSvg} height={24} width={24} />,
+	[PAYMENT_METHOD.PAYPAL_PAY_LATER]: (
+		<Icon svg={PayPalSvg} height={24} width={24} />
+	),
 	[PAYMENT_METHOD.IDEAL]: <Icon svg={IDeal} width={24} />,
 	[PAYMENT_METHOD.FPX_ONLINE_BANKING]: (
 		<Icon svg={FPXSvg} height={24} width={24} />
@@ -258,6 +260,17 @@ const PAYMENT_METHOD_ICONS = {
 
 type TPaymentMethodIcon =
 	(typeof PAYMENT_METHOD_ICONS)[keyof typeof PAYMENT_METHOD_ICONS];
+
+export type TAvailablePaymentMethod = {
+	Icon: TPaymentMethodIcon;
+	value: TPaymentMethod;
+	subtext?:
+		| string
+		| ReactElement
+		| ((props: { isMobile?: boolean; amount?: number }) => ReactNode);
+	decreaseOpacity?: boolean;
+	disabledRadioButton?: boolean;
+};
 
 const getPaymentOptions = (supportedPaymentMethods: any) =>
 	supportedPaymentMethods?.map(
@@ -301,6 +314,7 @@ const MultiPaymentMethodSelection = ({
 	isRetryFlow,
 }: Props) => {
 	const [cardKey, setCardKey] = useState<number>(Date.now());
+
 	const user = useSelector((state: any) => getUser(state));
 
 	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
@@ -311,7 +325,7 @@ const MultiPaymentMethodSelection = ({
 	const isSaveCardEnabled = useIsSaveCardEnabled();
 
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
-	const firstPaymentMethod = availablePaymentMethods?.[0].value;
+	const firstPaymentMethod = availablePaymentMethods?.[0]?.value;
 	const customFields = supportedPaymentMethods?.find(
 		({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
@@ -327,9 +341,7 @@ const MultiPaymentMethodSelection = ({
 	useEffect(() => {
 		if (isAffirmPaymentMethodAvailable) {
 			trackEvent({
-				eventName:
-					ANALYTICS_EVENTS.AFFIRM
-						.AFFIRM_PAYMENT_METHOD_STATUS_TOGGLED,
+				eventName: ANALYTICS_EVENTS.PAYMENT_METHOD_STATUS_TOGGLED,
 				...trackAffirmPaymentStatusEventProps({
 					supportedPaymentMethods,
 					checkoutAmount,
@@ -381,7 +393,7 @@ const MultiPaymentMethodSelection = ({
 			jsCustomFields?.length > 0 &&
 			jsCustomFields?.every(
 				({ id }: any) =>
-					// @ts-expect-error
+					selectedPaymentMethod &&
 					jsCustomFieldValues?.[selectedPaymentMethod]?.[id],
 			);
 		if (areAllFieldsSet)
@@ -412,7 +424,8 @@ const MultiPaymentMethodSelection = ({
 							? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
 							: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 					});
-					setFieldValue?.(selectedPaymentMethod, id, value);
+					selectedPaymentMethod &&
+						setFieldValue?.(selectedPaymentMethod, id, value);
 				};
 				const selectedFieldValue =
 					// @ts-expect-error TS(2538): Type 'undefined' cannot be used as an index type.
@@ -639,7 +652,7 @@ const MultiPaymentMethodSelection = ({
 
 	const labelToShowForOtherPaymentMethod =
 		hasOnlySinglePaymentMethod &&
-		availablePaymentMethods?.some(
+		modifiedPaymentMethods?.some(
 			(method: any) => method?.value === PAYMENT_METHOD.CARD,
 		)
 			? strings.CHECKOUT_PAGE.OR_USE_ANOTHER_CARD
@@ -764,7 +777,7 @@ const MultiPaymentMethodSelection = ({
 
 								const showDivider =
 									index !==
-									availablePaymentMethods?.length - 1;
+									modifiedPaymentMethods?.length - 1;
 
 								return (
 									<>
@@ -934,56 +947,3 @@ const MultiPaymentMethodSelection = ({
 };
 
 export default MultiPaymentMethodSelection;
-
-export type TAvailablePaymentMethod = {
-	Icon: TPaymentMethodIcon;
-	value: TPaymentMethod;
-	subtext?:
-		| string
-		| ReactElement
-		| ((props: { isMobile?: boolean; amount?: number }) => ReactNode);
-	decreaseOpacity?: boolean;
-	disabledRadioButton?: boolean;
-};
-const modifyPaymentMethodsParams = ({
-	availablePaymentMethods,
-	supportedPaymentMethods,
-	checkoutAmount,
-	renderAffirmPromotionalMessage,
-}: {
-	availablePaymentMethods: TAvailablePaymentMethod[];
-	supportedPaymentMethods?: TSupportedPaymentMethods;
-	checkoutAmount?: number;
-	renderAffirmPromotionalMessage: ({
-		isMobile,
-	}: {
-		isMobile?: boolean;
-	}) => ReactNode;
-}) => {
-	const {
-		isAffirmPaymentMethodAvailable,
-		isAmountLessThenMinEligibilityAmount,
-	} = affirmStatus({
-		supportedPaymentMethods,
-		checkoutAmount,
-	});
-
-	const AffirmSubText = !isAmountLessThenMinEligibilityAmount
-		? renderAffirmPromotionalMessage
-		: AffirmDisabledMessage;
-
-	return availablePaymentMethods?.map((paymentMethod: any) => ({
-		...paymentMethod,
-		subtext:
-			isAffirmPaymentMethodAvailable &&
-			paymentMethod.value === PAYMENT_METHOD.AFFIRM
-				? AffirmSubText
-				: paymentMethod.subtext,
-		decreaseOpacity:
-			isAmountLessThenMinEligibilityAmount &&
-			paymentMethod.value === PAYMENT_METHOD.AFFIRM,
-		disabledRadioButton:
-			isAmountLessThenMinEligibilityAmount &&
-			paymentMethod.value === PAYMENT_METHOD.AFFIRM,
-	}));
-};

@@ -1339,7 +1339,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 					}
 				},
 			});
-		} else if (paymentMethod === PAYMENT_METHOD.PAYPAL) {
+		} else if (
+			paymentMethod === PAYMENT_METHOD.PAYPAL ||
+			paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER
+		) {
 			return new Promise((resolve, reject) => {
 				makeBooking({
 					bookingRequest,

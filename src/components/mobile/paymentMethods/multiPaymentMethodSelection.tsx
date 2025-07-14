@@ -14,9 +14,9 @@ import {
 } from 'Containers/mobile/customFields.style';
 
 import Conditional from 'Components/common/conditional';
-import type {
-	TAvailablePaymentMethod,
-	TOnSelectPaymentMethodProps,
+import {
+	type TAvailablePaymentMethod,
+	type TOnSelectPaymentMethodProps,
 } from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import {
 	HorizontalLine,

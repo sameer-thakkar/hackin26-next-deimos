@@ -414,7 +414,10 @@ export const useInvokeBookingRequest = ({
 					}
 				},
 			});
-		} else if (paymentMethod === PAYMENT_METHOD.PAYPAL) {
+		} else if (
+			paymentMethod === PAYMENT_METHOD.PAYPAL ||
+			paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER
+		) {
 			return new Promise((resolve, reject) => {
 				dispatch(
 					makeBooking({

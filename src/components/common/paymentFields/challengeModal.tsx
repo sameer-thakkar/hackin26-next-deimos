@@ -35,7 +35,7 @@ import {
 	ModalWrapper,
 } from '../externalLinkPopup/styles';
 import Modal from '../modal';
-import { failureMessage } from '../payPalButton';
+import { failureMessage } from '../payPal/payPalButton';
 
 const CustomModalWrapper = styled(ModalWrapper)`
 	.core-modal-content {

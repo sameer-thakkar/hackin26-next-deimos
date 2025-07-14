@@ -478,6 +478,7 @@ export const Summary = ({
 						paypalOnClick={paypalOnClick}
 						onPaymentCapture={onPaymentCapture}
 						maxPaxException={maxPaxException}
+						position='Itinerary Card'
 					/>
 					<Conditional if={isRetryFlow}>
 						<Button

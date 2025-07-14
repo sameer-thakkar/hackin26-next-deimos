@@ -114,7 +114,8 @@ export const fetchPaymentGateway =
 				const user = getUser(state);
 				const paypalConfig = supportedPaymentMethods.filter(
 					({ paymentMethod }) =>
-						paymentMethod === PAYMENT_METHOD.PAYPAL,
+						paymentMethod === PAYMENT_METHOD.PAYPAL ||
+						paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER,
 				)?.[0];
 
 				const shouldEmbedPaypalScript =

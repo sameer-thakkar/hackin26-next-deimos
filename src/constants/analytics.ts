@@ -449,11 +449,6 @@ export const ANALYTICS_EVENTS = {
 	EMAIL_SAVED: 'Email Saved',
 	STICKY_ACTION_BUTTON_CLICKED: 'Sticky Action Button Clicked',
 	MIXPANEL_SESSION_REPLAY: 'Mixpanel Session Replay',
-	AFFIRM: {
-		AFFIRM_PAYMENT_METHOD_STATUS_TOGGLED:
-			'Affirm Payment Method Status Toggled',
-		AFFIRM_PAYMENT_METHOD_CTA_CLICKED: 'Affirm Payment Method CTA Clicked',
-	},
 	REELS_SLICE_VIEWED: 'Reels Slice Viewed',
 	REEL_ITEM_CLICKED: 'Reel Item Clicked',
 	REEL_ITEM_CLOSED: 'Reel Item Closed',
@@ -500,6 +495,11 @@ export const ANALYTICS_EVENTS = {
 	SIGN_IN_SWIPESHEET_SHOWN: 'Sign In Swipesheet Shown',
 	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
 	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',
+	PAYPAL_PAY_LATER: {
+		PAY_LATER_BUTTON_RENDERED: 'PayPal Pay Later Button Rendered',
+		PAY_LATER_MESSAGE_RENDERED: 'PayPal Pay Later Message Rendered',
+	},
+	PAYMENT_METHOD_STATUS_TOGGLED: 'Payment Method Status Toggled',
 	SIGN_IN_SUCCESS: 'sign_in_success',
 	SIGN_IN_FAILURE: 'sign_in_failure',
 	SIGN_IN_INITIATED: 'Sign In Initiated',

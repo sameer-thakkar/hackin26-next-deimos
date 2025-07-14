@@ -2,10 +2,12 @@ import { Button } from '@headout/eevee';
 
 import ApplePayButton from 'Components/common/applePayButton';
 import GooglePayButton from 'Components/common/googlePayButton';
-import PayPalButton from 'Components/common/payPalButton';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import { useGetButtonState } from 'Hooks/useGetCheckoutButtonState';
+
+import PayPalButton from './payPal/payPalButton';
+import { PayPalPayLaterButton } from './payPal/payPalPayLaterButton';
 
 interface PaymentMethodButtonProps {
 	lang?: string;
@@ -18,6 +20,7 @@ interface PaymentMethodButtonProps {
 	dataQaMarker?: string;
 	isApplePaySelected: boolean;
 	isPayPalSelected: boolean;
+	isPayPalPayLaterSelected: boolean;
 	isGooglePaySelected: boolean;
 	disableButton?: boolean;
 	dataQaId?: string;
@@ -34,6 +37,7 @@ export const PaymentMethodButton = ({
 	dataQaMarker = '',
 	isApplePaySelected,
 	isPayPalSelected,
+	isPayPalPayLaterSelected,
 	isGooglePaySelected,
 	dataQaId,
 }: PaymentMethodButtonProps) => {
@@ -44,6 +48,7 @@ export const PaymentMethodButton = ({
 			positionalConditions={[
 				isApplePaySelected,
 				isPayPalSelected,
+				isPayPalPayLaterSelected,
 				isGooglePaySelected,
 				true,
 			]}
@@ -54,12 +59,16 @@ export const PaymentMethodButton = ({
 				onClick={onClick}
 			/>
 			<PayPalButton
-				onClick={onClick}
 				paypalSDKOnClick={paypalSDKOnClick}
 				validateRequest={validateRequest}
 				getBookingRequest={getBookingRequest}
 				onPaymentCapture={onPaymentCapture}
-				lang={lang}
+			/>
+			<PayPalPayLaterButton
+				paypalSDKOnClick={paypalSDKOnClick}
+				validateRequest={validateRequest}
+				getBookingRequest={getBookingRequest}
+				onPaymentCapture={onPaymentCapture}
 			/>
 			<GooglePayButton
 				disabled={isButtonLoading}

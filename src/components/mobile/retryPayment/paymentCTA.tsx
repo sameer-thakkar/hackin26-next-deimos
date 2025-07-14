@@ -255,6 +255,9 @@ export const PaymentCTA = memo(
 						isGooglePaySelected={
 							paymentMethod === PAYMENT_METHOD.GOOGLE_PAY
 						}
+						isPayPalPayLaterSelected={
+							paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER
+						}
 					/>
 				</div>
 				<CancelBookingLayer
