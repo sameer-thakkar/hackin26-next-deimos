@@ -74,8 +74,8 @@ export const NO = {
 	PPHP_PITCH_3: 'Oppdag mer enn 10 000 opplevelser',
 	PPHP_PITCH_4: 'Bla gjennom verifiserte anmeldelser og profesjonelle bilder',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'vurdering',
+		plural: 'vurderinger',
 	},
 	PPD_MOBILE_TICKET: 'Mobilbillett',
 	PPD_HOTEL_PICKUP: 'Henting på hotellet',
@@ -2132,5 +2132,10 @@ export const NO = {
 		PORTUGAL: 'Portugal',
 		UNITED_STATES: 'USA',
 		GERMANY: 'Tyskland',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Elsket av',
+		GUESTS_WORLDWIDE: 'gjester verden over',
+		HEAR_FROM_OUR_GUESTS: 'Ting de har å si',
 	},
 };

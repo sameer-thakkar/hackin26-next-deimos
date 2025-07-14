@@ -77,8 +77,8 @@ export const RU = {
 	PPHP_PITCH_4:
 		'Ознакомьтесь с проверенными отзывами и профессиональными фотографиями.',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'оценка',
+		plural: 'оценки',
 	},
 	PPD_MOBILE_TICKET: 'Электронный билет',
 	PPD_HOTEL_PICKUP: 'Трансфер из отеля',
@@ -2159,5 +2159,10 @@ export const RU = {
 		PORTUGAL: 'Португалия',
 		UNITED_STATES: 'США',
 		GERMANY: 'Германия',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Полюбились',
+		GUESTS_WORLDWIDE: 'гостям со всего света',
+		HEAR_FROM_OUR_GUESTS: 'Вот что они рассказали',
 	},
 };

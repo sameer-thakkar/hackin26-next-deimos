@@ -75,8 +75,8 @@ export const SV = {
 	PPHP_PITCH_4:
 		'Bläddra bland verifierade recensioner och professionella foton',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'betyg',
+		plural: 'betyg',
 	},
 	PPD_MOBILE_TICKET: 'Mobilbiljett',
 	PPD_HOTEL_PICKUP: 'Upphämtning på hotellet',
@@ -2140,4 +2140,12 @@ export const SV = {
 		UNITED_STATES: 'USA',
 		GERMANY: 'Tyskland',
 	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Älskad av',
+		GUESTS_WORLDWIDE: 'gäster världen över',
+		HEAR_FROM_OUR_GUESTS: 'Deras recensioner',
+	},
+	TRUST_TOOLTIP_HEADER: 'Hur samlar vi in ​​recensioner?',
+	TRUST_TOOLTIP_CONTENT:
+		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
 };

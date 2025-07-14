@@ -75,8 +75,8 @@ export const DA = {
 	PPHP_PITCH_3: 'Se og læs mere om mere end 10.000 forskellige oplevelser',
 	PPHP_PITCH_4: 'Se verificerede anmeldelser og professionelle billeder',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'bedømmelse',
+		plural: 'bedømmelser',
 	},
 	PPD_MOBILE_TICKET: 'Mobilbillet',
 	PPD_HOTEL_PICKUP: 'Afhentning på hotellet',
@@ -2146,5 +2146,11 @@ export const DA = {
 		PORTUGAL: 'Portugal',
 		UNITED_STATES: 'USA',
 		GERMANY: 'Tyskland',
+	},
+
+	REVIEW_CARDS: {
+		LOVED_BY: 'Elsket af',
+		GUESTS_WORLDWIDE: 'gæster over hele verden',
+		HEAR_FROM_OUR_GUESTS: 'Her er deres anmeldelser',
 	},
 };

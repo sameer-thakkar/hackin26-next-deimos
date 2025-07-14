@@ -77,8 +77,8 @@ export const PL = {
 	PPHP_PITCH_3: 'Odkrywaj i wybieraj spośród ponad 10 000 aktywności',
 	PPHP_PITCH_4: 'Przeglądaj zweryfikowane opinie i profesjonalne zdjęcia',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'recenzja',
+		plural: 'recenzje',
 	},
 	PPD_MOBILE_TICKET: 'Bilet mobilny',
 	PPD_HOTEL_PICKUP: 'Odbiór z hotelu',
@@ -2160,5 +2160,10 @@ export const PL = {
 		PORTUGAL: 'Portugalia',
 		UNITED_STATES: 'Stany Zjednoczone',
 		GERMANY: 'Niemcy',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Uwielbiane przez',
+		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
+		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
 	},
 };

@@ -77,8 +77,8 @@ export const TR = {
 	PPHP_PITCH_3: "10.000'den fazla deneyimi keşfedin",
 	PPHP_PITCH_4: 'Doğrulanmış yorumlara ve profesyonel fotoğraflara göz atın',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'değerlendirme',
+		plural: 'değerlendirme',
 	},
 	PPD_MOBILE_TICKET: 'Mobil bilet',
 	PPD_HOTEL_PICKUP: 'Otelden araç servisi',
@@ -2146,4 +2146,13 @@ export const TR = {
 		UNITED_STATES: 'Amerika Birleşik Devletleri',
 		GERMANY: 'Almanya',
 	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Dünya çapında',
+		GUESTS_WORLDWIDE: 'ziyaretçi hayran kaldı',
+		HEAR_FROM_OUR_GUESTS: 'Deneyimleyenlerin görüşleri',
+	},
+
+	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
+	TRUST_TOOLTIP_CONTENT:
+		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
 };

@@ -77,8 +77,8 @@ export const RO = {
 	PPHP_PITCH_3: 'Descoperiți și conectați-vă cu peste 10.000 de experiențe',
 	PPHP_PITCH_4: 'Răsfoiți recenzii verificate și fotografii profesionale',
 	RATINGS: {
-		singular: 'rating',
-		plural: 'ratings',
+		singular: 'evaluare',
+		plural: 'evaluări',
 	},
 	PPD_MOBILE_TICKET: 'Bilet mobil',
 	PPD_HOTEL_PICKUP: 'Ridicarea la hotel',
@@ -2162,5 +2162,10 @@ export const RO = {
 		PORTUGAL: 'Portugalia',
 		UNITED_STATES: 'SUA',
 		GERMANY: 'Germania',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: 'Apreciat de',
+		GUESTS_WORLDWIDE: 'oaspeți din întreaga lume',
+		HEAR_FROM_OUR_GUESTS: 'Ce au avut de spus',
 	},
 };
