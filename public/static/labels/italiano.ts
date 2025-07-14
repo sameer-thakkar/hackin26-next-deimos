@@ -689,7 +689,7 @@ export const IT = {
 	],
 
 	// promoCode.jsx
-	CPPC_HAVE_COUPON: 'Sei in possesso di un Codice Promozionale?',
+	CPPC_HAVE_COUPON: 'Hai un codice promozionale?',
 
 	CPPC_ENTER_PROMO: 'Inserisci il codice promozionale',
 	CPPC_COPY_CODE: 'COPIA IL CODICE',
@@ -726,6 +726,7 @@ export const IT = {
 		confirmationError: 'Gli indirizzi e-mail non corrispondono',
 	},
 	CPPC_APPLY: 'APPLICA',
+	CPPC_APPLIED: 'APPLICATO',
 	CPPC_HURRY_LIMITED_TIME: 'Affrettati, questa è una offerta a tempo.',
 
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
@@ -849,13 +850,13 @@ export const IT = {
 	PMPCMN_PAYMENT_DETAILS: 'Aggiungi i dati di pagamento',
 	PMPCMN_LIKELY_TO_SELL_OUT: "Prossimo all'esaurimento",
 	PMPCMN_TERMS_1: "Cliccando su '{0}' si accettano le nostre ",
-	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0}, {1} e l’{2}.',
+	TERMS_AND_CONDITION: 'Continuando, accetti le nostre {0}, {1} e la {2}.',
 	CPUD_ERROR: 'Errore : ',
 	CPUD_ERROR_PHONE: 'Inserisci un numero di telefono valido',
 
 	PMPCMN_TERMS_2: 'condizioni generali',
 	PMPCMN_TERMS_3: 'e la nostra',
-	PMPCMN_TERMS_4: 'informativa sulla privacy',
+	PMPCMN_TERMS_4: "L'informativa sulla privacy",
 	PMPCMN_PAY_PRICE: 'SOMMA DA PAGARE {0}',
 	PMP_TRUST_ENCRYPTION:
 		'I dati sensibili della tua carta verranno criptati tramite SSL prima di essere trasmessi al nostro fidato fornitore di servizi di pagamento.',
@@ -1123,7 +1124,7 @@ export const IT = {
 	},
 	CPCB_ON_REQUEST: 'SU RICHIESTA',
 	CPCB_PENDING: 'IN ATTESA DI CONFERMA',
-	CPCB_CONFIRM_N_PAY: 'Conferma & paga',
+	CPCB_CONFIRM_N_PAY: 'Conferma e paga',
 	CPCB_COMPLETE_MY_BOOKING: 'COMPLETA LA MIA PRENOTAZIONE',
 
 	// conceirgeOnRequest.jsx
