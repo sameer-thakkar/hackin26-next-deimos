@@ -364,6 +364,9 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
 	]);
 	const product = getProduct(store.getState(), id);
+	if (!product) {
+		return renderError(res, 404);
+	}
 	const country = getCountryFromCurrentCity(store.getState());
 	const { code: countryCode } = country || {};
 	const { urlSlugs, canonicalUrl } = product;

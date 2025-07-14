@@ -29,6 +29,7 @@ export const getCollectionCardDetails = ({
 		cardImageUrl,
 		startingPrice,
 		urlSlugs,
+		urlSlug,
 		cityCode: collectionPrimaryCityCode,
 		cityDisplayName,
 	} = collectionDetails;
@@ -51,7 +52,7 @@ export const getCollectionCardDetails = ({
 				lang,
 				city: cityCodeParam,
 		  })
-		: '';
+		: urlSlug ?? '';
 
 	let collectionStartingPrice;
 

@@ -5,7 +5,7 @@ import { Button } from '@headout/eevee';
 
 import { LeftArrowIcon } from 'Assets/svg/LeftArrowIcon';
 
-import { backButtonOverrideStyles,fullPageModalStyles } from './styles';
+import { backButtonOverrideStyles, fullPageModalStyles } from './styles';
 import type { TFullPageModal } from './types';
 
 const FullPageModal = ({

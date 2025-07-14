@@ -104,7 +104,7 @@ export const MainMediaContainer = styled.div`
 	width: 100%;
 	max-width: 50rem;
 	background: ${colors.SKELETON_GREY};
-	border-radius: 0.75rem;
+	border-radius: 12px;
 
 	button {
 		z-index: 3;
