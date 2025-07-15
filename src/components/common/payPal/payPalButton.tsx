@@ -60,6 +60,7 @@ const PayPalButton = ({
 					borderRadius: 12,
 					disableMaxWidth: true,
 					height: 48,
+					color: 'gold',
 				},
 				fundingSource: window.paypal.FUNDING.PAYPAL,
 				createOrder,
