@@ -1444,6 +1444,7 @@ export const SV = {
 		'Vi erbjuder världens bästa upplevelser bara för dig',
 	SEARCH_RESULTS: 'Sökresultat',
 	SEE_MORE_RESULTS_FOR: 'Se fler resultat för',
+	COUNT_EXPERIENCE: '{0} upplevelse',
 	COUNT_EXPERIENCES: '{0} upplevelser',
 	SPECIAL_OFFER: 'Specialerbjudande',
 	REVIEW_LOC: {

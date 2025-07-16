@@ -1437,6 +1437,7 @@ export const NO = {
 		'Verdens beste opplevelser satt sammen spesielt for deg',
 	SEARCH_RESULTS: 'Søkeresultater',
 	SEE_MORE_RESULTS_FOR: 'Se flere resultater for',
+	COUNT_EXPERIENCE: '{0} opplevelse',
 	COUNT_EXPERIENCES: '{0} opplevelser',
 	SPECIAL_OFFER: 'Spesialtilbud',
 	REVIEW_LOC: {

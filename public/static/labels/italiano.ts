@@ -2124,6 +2124,8 @@ export const IT = {
 
 	SEARCH_RESULTS: 'Risultati di ricerca',
 	SEE_MORE_RESULTS_FOR: 'Vedi altri risultati per',
+	COUNT_EXPERIENCE: '{0} esperienza',
+	COUNT_EXPERIENCES: '{0} esperienze',
 	SPECIAL_OFFER: 'Offerta speciale',
 
 	REVIEW_LOC: {

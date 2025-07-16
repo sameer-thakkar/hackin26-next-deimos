@@ -1785,6 +1785,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SEARCH_RESULTS: 'Search results',
 	SEE_MORE_RESULTS_FOR: 'See more results for',
+	COUNT_EXPERIENCE: '{0} experience',
 	COUNT_EXPERIENCES: '{0} experiences',
 	SPECIAL_OFFER: 'Special Offer',
 

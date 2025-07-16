@@ -2131,6 +2131,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	SEARCH_RESULTS: 'Resultados',
 	SEE_MORE_RESULTS_FOR: 'Ver más resultados para',
+	COUNT_EXPERIENCE: '{0} experiencia',
+	COUNT_EXPERIENCES: '{0} experiencias',
 	SPECIAL_OFFER: 'Oferta especial',
 
 	REVIEW_LOC: {

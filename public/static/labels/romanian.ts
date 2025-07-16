@@ -1460,6 +1460,7 @@ export const RO = {
 		'Cele mai bune experiențe din lume, selecționate cu grijă doar pentru dumneavoastră',
 	SEARCH_RESULTS: 'Rezultatele căutării',
 	SEE_MORE_RESULTS_FOR: 'Vedeți mai multe rezultate pentru',
+	COUNT_EXPERIENCE: '{0} experiență',
 	COUNT_EXPERIENCES: '{0} experiențe',
 	SPECIAL_OFFER: 'Ofertă specială',
 	REVIEW_LOC: {

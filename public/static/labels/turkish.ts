@@ -1447,6 +1447,7 @@ export const TR = {
 		'Sizin için özenle seçilmiş dünyanın en iyi deneyimleri',
 	SEARCH_RESULTS: 'Arama sonuçları',
 	SEE_MORE_RESULTS_FOR: 'Aramanız için daha fazla sonuç',
+	COUNT_EXPERIENCE: '{0} deneyim',
 	COUNT_EXPERIENCES: '{0} deneyim',
 	SPECIAL_OFFER: 'Özel Teklif',
 	REVIEW_LOC: {

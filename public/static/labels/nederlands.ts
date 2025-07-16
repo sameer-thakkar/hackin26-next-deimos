@@ -1632,6 +1632,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	SEARCH_RESULTS: 'Zoekresultaten',
 	SEE_MORE_RESULTS_FOR: 'Meer resultaten voor',
+	COUNT_EXPERIENCE: '{0} ervaring',
+	COUNT_EXPERIENCES: '{0} ervaringen',
 	SPECIAL_OFFER: 'Speciale aanbieding',
 
 	REVIEW_LOC: {

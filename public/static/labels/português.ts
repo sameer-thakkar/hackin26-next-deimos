@@ -2095,6 +2095,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 	GREED_IS_GOOD_TITLE: 'Toda a conveniência para você',
 
+	COUNT_EXPERIENCE: '{0} experiência',
 	COUNT_EXPERIENCES: '{0} experiências',
 	UNDO_CTA: 'Desfazer',
 

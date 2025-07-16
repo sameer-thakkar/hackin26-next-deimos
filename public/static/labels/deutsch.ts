@@ -2036,6 +2036,8 @@ export const DE = {
 
 	SEARCH_RESULTS: 'Suchergebnisse',
 	SEE_MORE_RESULTS_FOR: 'Weitere Ergebnisse für',
+	COUNT_EXPERIENCE: '{0} Erlebnis',
+	COUNT_EXPERIENCES: '{0} Erlebnisse',
 	SPECIAL_OFFER: 'Sonderangebot',
 
 	REVIEW_LOC: {

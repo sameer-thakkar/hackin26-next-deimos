@@ -17,7 +17,6 @@ import { truncateToWord } from 'Utils/stringUtils';
 import { SEARCH_ENTITY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -128,7 +127,9 @@ const SearchItem = ({
 						<Conditional if={shouldShowExperienceCount}>
 							<LSpan className='search-result-experience-count'>
 								{strings.formatString(
-									EN.COUNT_EXPERIENCES,
+									countExperiences > 1
+										? strings.COUNT_EXPERIENCES
+										: strings.COUNT_EXPERIENCE,
 									countExperiences || '',
 								)}
 								<DividerDotSvg />

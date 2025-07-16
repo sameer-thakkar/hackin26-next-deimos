@@ -1452,6 +1452,7 @@ export const RU = {
 		'Лучшие в мире впечатления, подобранные специально для вас',
 	SEARCH_RESULTS: 'Результаты поиска',
 	SEE_MORE_RESULTS_FOR: 'Посмотреть другие результаты для',
+	COUNT_EXPERIENCE: '{0} мероприятие',
 	COUNT_EXPERIENCES: '{0} мероприятий',
 	SPECIAL_OFFER: 'Специальное предложение',
 	REVIEW_LOC: {

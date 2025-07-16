@@ -1454,7 +1454,8 @@ export const PL = {
 		'Najlepsze wycieczki na świecie wybrane specjalnie dla Ciebie',
 	SEARCH_RESULTS: 'Wyniki wyszukiwania',
 	SEE_MORE_RESULTS_FOR: 'Zobacz więcej wyników dla',
-	COUNT_EXPERIENCES: 'Aktywności: {0}',
+	COUNT_EXPERIENCE: '{0} aktywność',
+	COUNT_EXPERIENCES: '{0} aktywność',
 	SPECIAL_OFFER: 'Oferta specjalna',
 	REVIEW_LOC: {
 		VIEW_ORIGINAL: 'Wyświetl oryginalną recenzję: język {0}',

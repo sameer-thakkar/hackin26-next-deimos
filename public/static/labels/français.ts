@@ -2139,6 +2139,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SEARCH_RESULTS: 'Résultats de la recherche',
 	SEE_MORE_RESULTS_FOR: 'Voir plus de résultats pour',
+	COUNT_EXPERIENCE: '{0} expérience',
+	COUNT_EXPERIENCES: '{0} expériences',
 	SPECIAL_OFFER: 'Offre spéciale',
 
 	REVIEW_LOC: {
