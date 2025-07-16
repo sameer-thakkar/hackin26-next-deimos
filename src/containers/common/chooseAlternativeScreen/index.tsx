@@ -72,6 +72,7 @@ const ChooseAlternativePage = ({
 		token,
 		isRescheduleFlow = 'false',
 		email,
+		secureBookingId,
 	} = params;
 	const [isPageReady, togglePageState] = useState(false);
 	const [slotConfirmed, toggleConfirmationState] = useState(false);
@@ -404,6 +405,7 @@ const ChooseAlternativePage = ({
 				email,
 				date,
 				time,
+				secureBookingId,
 				successCallback,
 				failureCallback,
 			});

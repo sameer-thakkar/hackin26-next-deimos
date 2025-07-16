@@ -496,14 +496,22 @@ export const confirmAlternateSlot =
 	};
 
 export const rescheduleBooking =
-	({ bookingId, email, date, time, successCallback, failureCallback }: any) =>
+	({
+		bookingId,
+		email,
+		date,
+		time,
+		secureBookingId,
+		successCallback,
+		failureCallback,
+	}: any) =>
 	() => {
 		return fetch(
-			`${getApiBaseUrl()}/api/v5/booking/${bookingId}?emailId=${email}`,
+			`${getApiBaseUrl()}/api/v6/booking?bookingId=${bookingId}&emailId=${email}&secureBookingId=${secureBookingId}`,
 		)
 			.then(response => response.json())
 			.then(json => {
-				const { secureBookingId, inventoryDateTime } = json;
+				const { inventoryDateTime } = json;
 
 				const inventoryTimezoneString = inventoryDateTime.slice(19);
 
