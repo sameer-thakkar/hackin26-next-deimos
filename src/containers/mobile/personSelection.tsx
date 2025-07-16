@@ -82,7 +82,7 @@ export const CorePersonSelection = styled.div`
 
 	.person-profile {
 		display: grid;
-		grid-template-columns: 1fr auto 1fr;
+		grid-template-columns: 2fr auto 1fr;
 		grid-column-gap: 6.25rem;
 		width: calc(100% - 3rem);
 		box-sizing: border-box;

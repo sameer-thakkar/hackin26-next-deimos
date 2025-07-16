@@ -30,7 +30,7 @@ const wrapperStyles = css({
 	position: 'absolute',
 	width: '100vw',
 	left: 0,
-	top: 0,
+	top: '71px',
 });
 
 export const SwipesheetLevelBooster = ({
