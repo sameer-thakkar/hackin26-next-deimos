@@ -1155,6 +1155,7 @@ export const QUERY_PARAM = {
 	FACEBOOK_CAMPAIGN_ID: 'fbclid',
 	BING_CAMPAIGN_ID: 'msclkid',
 	PAYMENT_PLAN: 'paymentPlan',
+	SRC_VERSION: 'src-version',
 };
 
 export const LSCACHE_PARAM = {
@@ -1649,6 +1650,8 @@ export const NEAR_BY_CITIES_COUNT = 10;
 export const COLLECTION_PAGE_PRODUCT_CARD_COUNT = 9;
 export const TOP_OFFERS_COUNT = 6;
 export const AUTOMATED_PRODUCT_RANKING_VERSION = 'v3';
+export const AUTOMATED_PRODUCT_RANKING_BY_CATEGORY_VERSION = 'v3';
+export const AUTOMATED_PRODUCT_RANKING_BY_SUBCATEGORY_VERSION = 'v3';
 
 export const INVENTORY_STATUS = {
 	CLOSED: 'CLOSED',

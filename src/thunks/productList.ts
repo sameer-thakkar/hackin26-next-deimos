@@ -45,6 +45,8 @@ import type {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
+	AUTOMATED_PRODUCT_RANKING_BY_CATEGORY_VERSION,
+	AUTOMATED_PRODUCT_RANKING_BY_SUBCATEGORY_VERSION,
 	AUTOMATED_PRODUCT_RANKING_VERSION,
 	GLOBAL_CITY_CODE,
 	NEXT_NEW_PRODUCTS_PAGINATION,
@@ -181,6 +183,12 @@ export const fetchProductListByCategoryId =
 			: '';
 		let parsedQueryParams = queryParser.parse(params);
 
+		parsedQueryParams = {
+			...parsedQueryParams,
+			[QUERY_PARAM.SRC_VERSION]:
+				AUTOMATED_PRODUCT_RANKING_BY_CATEGORY_VERSION,
+		};
+
 		if (
 			parsedQueryParams[QUERY_PARAM.LIMIT] &&
 			!isNumber(parsedQueryParams[QUERY_PARAM.LIMIT] as string)
@@ -265,8 +273,13 @@ export const fetchProductListBySubCategoryId =
 		const useSeatMap = `&use-seatmap-prices=1`;
 		const limitParam =
 			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
-
 		let parsedQueryParams = queryParser.parse(params);
+
+		parsedQueryParams = {
+			...parsedQueryParams,
+			[QUERY_PARAM.SRC_VERSION]:
+				AUTOMATED_PRODUCT_RANKING_BY_SUBCATEGORY_VERSION,
+		};
 
 		if (
 			parsedQueryParams[QUERY_PARAM.LIMIT] &&
