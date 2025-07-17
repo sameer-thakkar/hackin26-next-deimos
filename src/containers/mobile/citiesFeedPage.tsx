@@ -815,7 +815,7 @@ const CitiesPageElements = ({
 			</BreadCrumbContainer>
 			<DownloadAppSection />
 			<WhyHeadoutStrip />
-			<Conditional if={isEligibleForDrops}>
+			<Conditional if={isEligibleForDrops && shouldShowRevampedCityPage}>
 				<DropsExitIntent cityCode={cityCode} />
 			</Conditional>
 		</CityPageWrapper>
