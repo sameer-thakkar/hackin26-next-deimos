@@ -491,6 +491,7 @@ const TimeListDropdown = ({
 												showScarcityBoostersTimeListItem={
 													usingScarcityBoosters
 												}
+												isCombo={isCombo}
 												{...(isCombo && {
 													onDropDownItemSelect:
 														() => {

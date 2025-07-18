@@ -445,6 +445,7 @@ class TourPersonSelection extends Component<Props> {
 		const showPrice =
 			(showOriginalPriceAsPrimary ? retailPrice : listingPrice) *
 			(isOverlay ? 1 : Math.max(selectionCount, 1));
+
 		const orignalPrice =
 			retailPrice * (isOverlay ? 1 : Math.max(selectionCount, 1));
 

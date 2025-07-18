@@ -680,6 +680,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	isLastItem?: boolean;
 	showNewTimeSlot?: boolean;
 	preventMarginTop?: boolean;
+	isCombo?: boolean;
 };
 
 const TimeListItem = memo(
@@ -705,6 +706,7 @@ const TimeListItem = memo(
 		isLastItem = false,
 		showNewTimeSlot = false,
 		preventMarginTop = false,
+		isCombo = false,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
 
@@ -1025,6 +1027,7 @@ const TimeListItem = memo(
 							priceTag={priceTag}
 							hasSingleVariant={hasSingleVariant}
 							isCrossSell={isCrossSell}
+							showOriginalPriceAsPrimary={isCombo}
 						/>
 					</PriceBlock>
 				</Conditional>
