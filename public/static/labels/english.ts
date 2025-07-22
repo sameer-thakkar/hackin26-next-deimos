@@ -882,7 +882,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	FT_CHAT: 'Chat with us',
 	FT_CALL: 'Call us',
 	FT_CALL_DISCLAIMER:
-		'Call support is available in English only. For help in other languages, please reach out via chat.',
+		'Call support is available in English only. For help in other languages, please reach out via chat',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_PRIVACY_MAIL: 'privacy@headout.com',
 	FT_OUR_STORY: 'Our story',

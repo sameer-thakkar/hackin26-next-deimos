@@ -740,7 +740,7 @@ export const PL = {
 	FT_CHAT: 'Czatuj z nami',
 	FT_CALL: 'Zadzwoń do nas',
 	FT_CALL_DISCLAIMER:
-		'Telefoniczna obsługa klienta jest dostępna jedynie w języku angielskim. Aby uzyskać pomoc w innym języku, użyj czatu.',
+		'Telefoniczna obsługa klienta jest dostępna jedynie w języku angielskim. Aby uzyskać pomoc w innym języku, użyj czatu',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Nasza historia',
 	FT_CAREERS: 'Kariera',

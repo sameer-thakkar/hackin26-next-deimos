@@ -737,7 +737,7 @@ export const RO = {
 	FT_CHAT: 'Intrați pe chat cu noi',
 	FT_CALL: 'Sunați-ne',
 	FT_CALL_DISCLAIMER:
-		'Asistența telefonică este disponibilă doar în limba engleză. Pentru ajutor în alte limbi, vă rugăm să ne contactați prin chat.',
+		'Asistența telefonică este disponibilă doar în limba engleză. Pentru ajutor în alte limbi, vă rugăm să ne contactați prin chat',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Povestea noastră',
 	FT_CAREERS: 'Cariere',

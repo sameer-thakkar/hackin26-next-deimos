@@ -1099,7 +1099,7 @@ export const DE = {
 	FT_CHAT: 'Live-Chat',
 	FT_CALL: 'Anrufen',
 	FT_CALL_DISCLAIMER:
-		'Telefonischen Support bieten wir derzeit nur auf Englisch an. Im Chat helfen wir Ihnen aber gern auch in anderen Sprachen weiter.',
+		'Telefonischen Support bieten wir derzeit nur auf Englisch an. Im Chat helfen wir Ihnen aber gern auch in anderen Sprachen weiter',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Über uns',
 

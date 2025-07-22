@@ -728,7 +728,7 @@ export const DA = {
 	FT_CHAT: 'Chat med os',
 	FT_CALL: 'Ring til os',
 	FT_CALL_DISCLAIMER:
-		'Opkaldssupport er kun tilgængelig på engelsk. Kontakt os via chat for hjælp på andre sprog.',
+		'Opkaldssupport er kun tilgængelig på engelsk. Kontakt os via chat for hjælp på andre sprog',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vores historie',
 	FT_CAREERS: 'Karriere',

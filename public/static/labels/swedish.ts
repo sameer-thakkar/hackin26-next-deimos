@@ -730,7 +730,7 @@ export const SV = {
 	FT_CHAT: 'Chatta med oss',
 	FT_CALL: 'Ring oss',
 	FT_CALL_DISCLAIMER:
-		'Support via telefon är endast tillgänglig på engelska. Kontakta oss via chatt för hjälp på andra språk.',
+		'Support via telefon är endast tillgänglig på engelska. Kontakta oss via chatt för hjälp på andra språk',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vår berättelse',
 	FT_CAREERS: 'Karriär',

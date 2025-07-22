@@ -1185,7 +1185,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	FT_CHAT: 'Chattez avec nous',
 	FT_CALL: 'Appelez-nous',
 	FT_CALL_DISCLAIMER:
-		"L'assistance téléphonique est disponible en anglais uniquement. Pour obtenir de l'aide dans d'autres langues, veuillez utiliser le chat.",
+		"L'assistance téléphonique est disponible en anglais uniquement. Pour obtenir de l'aide dans d'autres langues, veuillez utiliser le chat",
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'À propos',
 	FT_OUR_STORY: 'Notre histoire',

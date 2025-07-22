@@ -863,7 +863,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	FT_CHAT: 'Chat met ons',
 	FT_CALL: 'Bel ons',
 	FT_CALL_DISCLAIMER:
-		'Telefonische ondersteuning is alleen beschikbaar in het Engels. Voor hulp in andere talen kun je contact opnemen via chat.',
+		'Telefonische ondersteuning is alleen beschikbaar in het Engels. Voor hulp in andere talen kun je contact opnemen via chat',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Over ons',
 	FT_CAREERS: 'Carrière',
