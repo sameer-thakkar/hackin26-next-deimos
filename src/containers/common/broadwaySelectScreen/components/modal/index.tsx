@@ -17,6 +17,7 @@ import {
 	areAllBroadwaySectionsSoldOut,
 	bookingFlowPush,
 	getDefaultPaxType,
+	getSeatNamesString,
 	getValidBroadwayPax,
 	saveBroadwaySoldOutSectionSession,
 } from 'Utils/bookingFlowUtils';
@@ -110,9 +111,7 @@ export const BroadwayModal: React.FC<BroadwayModalProps> = ({
 
 	const selectedPax = selectionMap?.[defaultPaxType];
 	const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
-	const selectedSeatsInfo = `${seatsObject?.map(({ row, seatNumbers }: any) =>
-		seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
-	)}`;
+	const selectedSeatsInfo = getSeatNamesString(seatsObject);
 	const expiryTime = new Date(
 		savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
 	);
@@ -249,11 +248,7 @@ export const BroadwayModal: React.FC<BroadwayModalProps> = ({
 					id={id}
 					ctaSection={isDesktop ? ctaContent : null}
 					displayBorder={false}
-					seatNumbers={`${savedSessions?.[id][
-						selectedVariantId
-					]?.seats.map(({ row, seatNumbers }: any) =>
-						seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
-					)}`}
+					seatNumbers={getSeatNamesString(seatsObject)}
 					customDisclaimerHeadingFontStyling={
 						isDesktop
 							? `${getFontDetailsByLabel(

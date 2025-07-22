@@ -56,6 +56,7 @@ import {
 	bookingFlowPush,
 	getBroadwayVariantPrice,
 	getDefaultPaxType,
+	getSeatNamesString,
 	getSortedTourSlotsProps,
 	getValidBroadwayPax,
 	isTourAvailableAtFilteredTime,
@@ -1258,10 +1259,7 @@ const BroadwaySelectPage = ({
 		const defaultPaxType = getDefaultPaxType(pricing);
 		const selectedPax = selectionMap?.[defaultPaxType];
 		const seatsObject = savedSessions?.[id]?.[selectedVariantId]?.seats;
-		const selectedSeatsInfo = `${seatsObject?.map(
-			({ row, seatNumbers }: any) =>
-				seatNumbers.map((seatNum: any) => ` ${row}${seatNum}`),
-		)}`;
+		const selectedSeatsInfo = getSeatNamesString(seatsObject);
 		const expiryTime = new Date(
 			savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
 		);

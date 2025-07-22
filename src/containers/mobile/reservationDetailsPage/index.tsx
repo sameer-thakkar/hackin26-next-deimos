@@ -228,7 +228,9 @@ const ReservationDetailsPage = ({ isDesktop }: { isDesktop: boolean }) => {
 	let expiryTime = new Date(
 		savedSessions?.[id]?.[selectedVariantId]?.reserveSessionExpiry,
 	);
-	const sectionName = mapBroadwayInboundSectionName(seatsObject?.[0].section);
+	const sectionName = mapBroadwayInboundSectionName(
+		seatsObject?.[0]?.section ?? '',
+	);
 	const people = getValidBroadwayPax(
 		pricing,
 		selectedDate,

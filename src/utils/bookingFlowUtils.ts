@@ -1913,7 +1913,7 @@ export const mapBroadwayInboundSectionName = (section: string) => {
 			return broadwaySectionNames.DRESS;
 		default:
 			trackEvent({ eventName: 'Broadway missing section code', section });
-			return '';
+			return section;
 	}
 };
 
@@ -1952,7 +1952,7 @@ export const mapBroadwayInboundSectionToDisplayName = (section: string) => {
 		case broadwaySectionNames.BALC:
 			return 'Balcony';
 		default:
-			return '';
+			return section;
 	}
 };
 
@@ -2827,4 +2827,20 @@ export const determineLanguageFilter = (
 	);
 
 	return isAvailable ? targetLanguage : null;
+};
+
+export const getSeatNamesString = (
+	seatsObject: {
+		row: string;
+		seatNumbers: string[];
+	}[],
+) => {
+	return seatsObject
+		?.map(
+			({ row, seatNumbers }) =>
+				`${strings.ROW}: ${row} | ${
+					strings.CARD_BOOKING_TITLE.SEATS
+				}: ${seatNumbers.join(', ')}`,
+		)
+		.join('; ');
 };

@@ -169,17 +169,11 @@ export const SeatBoxWrapper = styled.div<{
 
 	.seat-number {
 		padding: 0.25rem 0;
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
-		@media (max-width: 768px) {
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
-		}
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	}
 
 	.seat-variant {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)}
-		@media (max-width: 768px) {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)}
-		}
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)}
 	}
 `;
 
@@ -246,7 +240,7 @@ export const SeatsContainer = styled.div`
 	flex-shrink: 1;
 
 	.seat-numbers {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		color: ${colors.GREY_DS.G2};
 	}
 
