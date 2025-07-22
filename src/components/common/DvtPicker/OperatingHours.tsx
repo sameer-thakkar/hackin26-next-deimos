@@ -49,11 +49,7 @@ export const OperatingHours: React.FC<IOperatingHours> = (
 				isSelectPageExperimentalFlow?.desktop
 			}
 		>
-			<LP className='only-available'>
-				{isSelectPageExperimentalFlow?.desktop
-					? strings.VPTLI_ENTER_INFO
-					: strings.HOHO.HOP_ON_OFF_ANYTIME}
-			</LP>
+			<LP className='only-available'>{strings.VPTLI_ENTER_INFO}</LP>
 			<p className='time-slot'>
 				{getOperatingHoursString({ startTime, endTime })}
 			</p>
