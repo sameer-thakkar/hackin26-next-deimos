@@ -175,6 +175,14 @@ export const fetchAndSetCustomFieldsToPricingStore = async ({
 	id: string;
 	dispatch: Dispatch<any>;
 }) => {
+	if (!id) {
+		sendException({
+			exception:
+				'user-field-tour-group api exception: id is undefined / null',
+			methodName: 'fetchAndSetCustomFieldsToPricingStore',
+		});
+		return;
+	}
 	try {
 		if (!id) {
 			throw new Error(
