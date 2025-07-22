@@ -361,7 +361,7 @@ const redirects = [
 	},
 	{
 		source: '/login/creators',
-		destination: `${process.env.NEXT_PUBLIC_CREATOR_LOGIN_URL}/login`,
+		destination: `${process.env.NEXT_PUBLIC_CREATOR_TOOL_URL}/login`,
 		permanent: true,
 	},
 ];
