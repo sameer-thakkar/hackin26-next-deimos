@@ -251,6 +251,7 @@ const SearchBoxElements = ({
 			onClick={!isSearchPage ? handleFocus : undefined}
 		>
 			<input
+				id={UNIVERSAL_SEARCH_ID}
 				type='text'
 				value={query || ''}
 				onChange={handleChange}

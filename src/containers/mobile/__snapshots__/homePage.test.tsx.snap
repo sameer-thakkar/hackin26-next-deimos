@@ -2373,6 +2373,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
         >
           <input
             aria-label="Search experiences"
+            id="universal-search-input"
             placeholder=""
             readonly=""
             type="text"
