@@ -510,7 +510,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		const isEligibleforSelectPageExperiment =
 			checkSelectPageExperimentEligibility({
 				product,
-				currentUrl: location?.href,
+				currentUrl,
 			});
 		if (isEligibleforSelectPageExperiment) {
 			store.dispatch(
