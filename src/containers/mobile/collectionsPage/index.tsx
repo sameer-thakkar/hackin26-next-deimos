@@ -10,6 +10,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { Pill } from '@headout/espeon/components/common/Pill';
 import { COLORS } from '@headout/fresh-aer';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import {
 	MobileBlogsContainer,
@@ -500,6 +501,10 @@ const FeedSectionContainer = styled.div`
 		padding: 0 1rem 0.625rem;
 	}
 `;
+
+const breadCrumbWrapperStyles = pixieCss({
+	paddingInline: 'space.24',
+});
 
 export type CollectionVideo = {
 	url: string;
@@ -1397,7 +1402,7 @@ const CollectionsPage = ({
 			</Conditional>
 
 			<Conditional if={isPoiCollection || isDayTripCollection}>
-				<LazyComponent>
+				<LazyComponent className={breadCrumbWrapperStyles}>
 					<BreadCrumb
 						linkTexts={linkTexts}
 						linkUrls={linkUrls}

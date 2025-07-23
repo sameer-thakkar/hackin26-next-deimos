@@ -13,11 +13,8 @@ import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
 import { getCitiesMap, getHost, getProduct } from 'Utils/stateUtils';
 
 const BreadCrumbWrapper = styled.div`
-	margin: 0.5rem 0;
-
-	.bread-crumb-wrapper {
-		padding: 0 1.5rem;
-	}
+	padding-inline: 1.5rem;
+	margin-bottom: 1.5rem;
 `;
 
 type BreadCrumbsProps = {
@@ -45,14 +42,13 @@ const BreadCrumbs = ({
 	const { lang = 'en' } = params;
 
 	const currentCity = citiesMap?.[currentCityCode ?? code];
-	const { linkTexts, linkUrls, linkTitles, linkTypes } =
-		getBreadcrumbsForProductPage({
-			product,
-			city: currentCity,
-			lang,
-			...shouldShowEntities,
-			host,
-		});
+	const { linkTexts, linkUrls, linkTypes } = getBreadcrumbsForProductPage({
+		product,
+		city: currentCity,
+		lang,
+		...shouldShowEntities,
+		host,
+	});
 
 	const trackNavigationBreadcrumbsClick = (type: any) => {
 		trackEvent({
@@ -63,11 +59,10 @@ const BreadCrumbs = ({
 	};
 
 	return (
-		<BreadCrumbWrapper className={'bread-crumb-container'}>
+		<BreadCrumbWrapper>
 			<BreadCrumb
 				linkTexts={linkTexts}
 				linkUrls={linkUrls}
-				linkTitles={linkTitles}
 				linkTypes={linkTypes}
 				trackNavigationBreadcrumbsClick={
 					trackNavigationBreadcrumbsClick

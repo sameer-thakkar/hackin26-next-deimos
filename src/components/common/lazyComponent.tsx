@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Box } from '@headout/eevee';
+
 import Conditional from 'Components/common/conditional';
 
 import useOnScreen from 'Hooks/useOnScreen';
@@ -21,6 +23,7 @@ const LazyComponent = ({
 	target = 'USER',
 	placeHolderHeight = DEFAULT_PLACEHOLDER_HEIGHT,
 	id,
+	className,
 }: PropsWithChildren<{
 	/**
 	 * Target:
@@ -36,6 +39,7 @@ const LazyComponent = ({
 	target?: 'BOT' | 'USER' | 'BOTH' | 'NONE';
 	placeHolderHeight?: string;
 	id?: string;
+	className?: string;
 }>) => {
 	const lazyElementRef = useRef<HTMLDivElement>(null);
 	const isIntersecting = useOnScreen({
@@ -68,7 +72,7 @@ const LazyComponent = ({
 
 	// TODO: After React 18 Upgrade, move this block to work with `useTransition` + actual shimmer placeholder.
 	return (
-		<div id={id}>
+		<Box id={id} className={className}>
 			<Conditional if={shouldRender}>{children}</Conditional>
 			<Conditional if={!shouldRender}>
 				<PlaceHolder
@@ -79,7 +83,7 @@ const LazyComponent = ({
 					ref={lazyElementRef}
 				/>
 			</Conditional>
-		</div>
+		</Box>
 	);
 };
 

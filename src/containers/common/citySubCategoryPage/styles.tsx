@@ -126,7 +126,6 @@ export const StyledCitySubCategoryPageWrapper = styled.div<{
 export const StyledSubCategoryBreadcrumbContainer = styled.div`
 	width: 100%;
 	margin-bottom: 2.625rem;
-	overflow: auto hidden;
 `;
 
 export const StyledSubCategoryRatingsContainer = styled(

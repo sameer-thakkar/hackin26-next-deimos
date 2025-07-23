@@ -82,6 +82,7 @@ const BreadCrumbContainer = styled.div`
 
 	@media (max-width: 768px) {
 		margin: 1.5rem 0;
+		padding-left: 1.5rem;
 	}
 `;
 

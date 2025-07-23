@@ -141,6 +141,7 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; }' is missing the follow... Remove this comment to see the full error message */}
 					<Logo clickUrl={getFeedClickUrl()} />
 				</div>
+
 				<div>
 					<Conditional if={!isConfirmationStage && !instantCheckout}>
 						<CheckoutFlowStageDisplay

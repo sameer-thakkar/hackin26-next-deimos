@@ -5,8 +5,10 @@ import { withRouter } from 'next/router';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box } from '@headout/eevee';
 import type { TSwiperRefActions } from '@headout/espeon/components/common/CustomSwiper';
 import type { TModalRef } from '@headout/espeon/components/common/Modal';
+import { css as pixieCss } from '@headout/pixie/css';
 
 import HeadoutPitch from 'Containers/common/headoutPitch';
 import ProductPageBase, {
@@ -384,6 +386,11 @@ export const ProductName = styled.h1`
 const PinnedReviewsSectionWrapper = styled.div`
 	margin-top: 2rem;
 `;
+
+const breadCrumbWrapperStyles = pixieCss({
+	marginBottom: 'space.8',
+	marginTop: 'space.24',
+});
 
 class ProductPageElements extends ProductPageBase {
 	stickySectionNavigationObserver: IntersectionObserver | null = null;
@@ -937,8 +944,8 @@ class ProductPageElements extends ProductPageBase {
 		const disableTranslate = this.shouldDisableTranslate();
 		const { vendorSanitaryInfo, vendorSanitaryImages } = product;
 		const { lang } = query;
-		const { linkTexts, linkUrls, linkTitles, linkTypes } =
-			getBreadcrumbsForProductPage({
+		const { linkTexts, linkUrls, linkTypes } = getBreadcrumbsForProductPage(
+			{
 				product,
 				city: currentCity,
 				lang,
@@ -947,7 +954,8 @@ class ProductPageElements extends ProductPageBase {
 					categoriesAndSubCategoriesInfo,
 				}),
 				host,
-			});
+			},
+		);
 		const cancellationPolicyContent = getCancellationPolicyContent({
 			cancellationPolicy,
 			reschedulePolicy,
@@ -1024,16 +1032,16 @@ class ProductPageElements extends ProductPageBase {
 						showMachineTranslatedCalloutBanner
 					}
 				>
-					<BreadCrumb
-						linkTexts={linkTexts}
-						linkUrls={linkUrls}
-						linkTitles={linkTitles}
-						linkTypes={linkTypes}
-						trackNavigationBreadcrumbsClick={
-							this.trackNavigationBreadcrumbsClick
-						}
-						isProductPage
-					/>
+					<Box className={breadCrumbWrapperStyles}>
+						<BreadCrumb
+							linkTexts={linkTexts}
+							linkUrls={linkUrls}
+							linkTypes={linkTypes}
+							trackNavigationBreadcrumbsClick={
+								this.trackNavigationBreadcrumbsClick
+							}
+						/>
+					</Box>
 
 					<MainContent $isMultiLayout={useMultiLayout}>
 						<TopWrapper className='top-wrapper'>

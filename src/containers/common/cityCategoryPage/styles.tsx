@@ -110,12 +110,11 @@ export const StyledCategoryPageWrapper = styled.div<{
 `;
 
 export const StyledCategoryBreadcrumbContainer = styled.div`
-	width: 100%;
 	margin-bottom: 2.625rem;
-	overflow: auto hidden;
 
 	@media only screen and (max-width: 767px), print {
 		margin-top: 1.5rem;
+		padding-left: 1.5rem;
 	}
 `;
 

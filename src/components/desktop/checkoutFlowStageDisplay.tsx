@@ -3,10 +3,8 @@ import { connect } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 
-import Icon from '@headout/aer/src/atoms/Icon';
-import Text from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
-import ContainerItem from '@headout/aer/src/layout/ContainerItem';
+import { Breadcrumb } from '@headout/eevee';
 
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -28,11 +26,6 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import chevron from 'Static/svg/desktop/chevron.svg';
-import chevronGallery from 'Static/svg/desktop/chevron-gallery.svg';
-import colors from 'Static/typography/colors';
-import TYPE_LABELS from 'Static/typography/labels';
-
 const STAGES = {
 	PRODUCT: {
 		name: 'PRODUCT',
@@ -51,8 +44,8 @@ const STAGES = {
 type CheckoutFlowStageDisplayProps = {
 	tourId: number;
 	productName: string;
-	location: any;
 	host?: string;
+	location: any;
 	showCheckoutFlow: boolean;
 	urlSlugs: any;
 	isSeatmap: boolean;
@@ -66,8 +59,8 @@ type CheckoutFlowStageDisplayProps = {
 
 const CheckoutFlowStageDisplay = ({
 	id,
-	location,
 	productName,
+	location,
 	showCheckoutFlow,
 	urlSlugs,
 	isCombo,
@@ -81,7 +74,7 @@ const CheckoutFlowStageDisplay = ({
 
 	const getStage = () => {
 		const pathArray = location.href.split('/');
-		return pathArray[pathArray.length - 1];
+		return pathArray[pathArray.length - 2];
 	};
 
 	const getCurrentStage = () => {
@@ -95,23 +88,6 @@ const CheckoutFlowStageDisplay = ({
 			default:
 				return STAGES.TICKETS;
 		}
-	};
-
-	const chevronIcon = (
-		<Icon
-			src={getCurrentStage() === STAGES.PAY ? chevron : chevronGallery}
-			height={1.5}
-			width={1.5}
-			alt=''
-		/>
-	);
-
-	const sendAnalyticsEvent = (type: any) => {
-		trackEvent({
-			'Tour Group ID': Number(id),
-			eventName: 'Navigation Breadcrumbs Clicked',
-			Type: type,
-		});
 	};
 
 	const documentReferrer =
@@ -153,83 +129,65 @@ const CheckoutFlowStageDisplay = ({
 		time: booking?.selectedTime,
 	});
 
+	const handleProductPageClick = () => {
+		trackEvent({
+			'Tour Group ID': Number(id),
+			eventName: 'Navigation Breadcrumbs Clicked',
+			Type: 'Product Page',
+		});
+	};
+
+	const handleSelectPageClick = () => {
+		trackEvent({
+			'Tour Group ID': Number(id),
+			eventName: 'Navigation Breadcrumbs Clicked',
+			Type: 'Select Page',
+		});
+	};
+
 	return (
 		<Container align='center'>
-			<ContainerItem>
-				{showCheckoutFlow ? (
-					<Text
-						color={colors.GREY_DS.G2}
-						tailwind={'cursor-pointer'}
-						typeSetLabel={
-							isSeatmap
-								? TYPE_LABELS.UI_LABEL_REGULAR
-								: TYPE_LABELS.UI_LABEL_SMALL
-						}
-						className='block'
-						as='h1'
-					>
-						1. {truncateToWord(productName, 34)}
-					</Text>
-				) : (
-					<a
-						href={`${productLink}?${productLinkSearchParams.toString()}`}
-						onClick={() => sendAnalyticsEvent('Product Page')}
-					>
-						<Text
-							color={colors.GREY_DS.G2}
-							tailwind={'cursor-pointer hover:underline'}
-							typeSetLabel={
-								isSeatmap
-									? TYPE_LABELS.UI_LABEL_REGULAR
-									: TYPE_LABELS.UI_LABEL_SMALL
-							}
-							className='block'
-							as='h1'
-						>
-							1. {experienceName}
-						</Text>
-					</a>
-				)}
-			</ContainerItem>
-			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
-			<ContainerItem>
-				<Link
+			<Breadcrumb.Root
+				size='sm'
+				bgTheme='light'
+				scrollable={false}
+				itemAs={Link}
+				target='_self'
+			>
+				<Breadcrumb.Item
+					text={`1. ${
+						showCheckoutFlow
+							? truncateToWord(productName, 34)
+							: experienceName
+					}`}
+					href={`${productLink}?${productLinkSearchParams.toString()}`}
+					as={'h1'}
+					textVariant='emphasized'
+					selected={showCheckoutFlow}
+					{...(!showCheckoutFlow && {
+						onClick: handleProductPageClick,
+					})}
+				/>
+				<Breadcrumb.Item
+					text={`2. ${
+						isSeatmap ? strings.SEAT_SELECTION : strings.TICKETS
+					}`}
 					href={isCombo ? calculatedComboRoute : selectPageUrl}
-					onClick={() => sendAnalyticsEvent('Select Page')}
-				>
-					<Text
-						color={colors.GREY_DS.G2}
-						tailwind={'cursor-pointer hover:underline'}
-						typeSetLabel={
-							isSeatmap
-								? TYPE_LABELS.UI_LABEL_REGULAR
-								: TYPE_LABELS.UI_LABEL_SMALL
-						}
-						className='block'
-					>
-						2.{' '}
-						{isSeatmap ? strings.SEAT_SELECTION : strings.TICKETS}
-					</Text>
-				</Link>
-			</ContainerItem>
-			<ContainerItem tailwind='ml-2 mr-2'>{chevronIcon}</ContainerItem>
-			<ContainerItem>
-				<Text
-					color={
+					selected={getCurrentStage() === STAGES.TICKETS}
+					textVariant='emphasized'
+					onClick={handleSelectPageClick}
+				/>
+				<Breadcrumb.Item
+					text={`3. ${strings.CPCB_CONFIRM_N_PAY}`}
+					href={'#'}
+					selected={true}
+					textVariant={
 						getCurrentStage() === STAGES.PAY
-							? colors.GREY_DS.G2
-							: colors.GREY_DS.G3
+							? 'emphasized'
+							: 'normal'
 					}
-					typeSetLabel={
-						isSeatmap
-							? TYPE_LABELS.UI_LABEL_REGULAR
-							: TYPE_LABELS.UI_LABEL_SMALL
-					}
-					className='block'
-				>
-					3. {strings.CPCB_CONFIRM_N_PAY}
-				</Text>
-			</ContainerItem>
+				/>
+			</Breadcrumb.Root>
 		</Container>
 	);
 };

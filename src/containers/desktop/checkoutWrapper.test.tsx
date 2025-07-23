@@ -64,7 +64,7 @@ describe('Desktop >> Checkout Screen', () => {
 
 		// header
 		expect(
-			screen.getByText(/1. Guided Tour of Vatican Museums &.../),
+			screen.getByText(/1\. guided tour of vatican muse\.\.\./i),
 		).toBeInTheDocument();
 		expect(screen.getByText(/2. Tickets/)).toBeInTheDocument();
 		expect(screen.getAllByText(/Confirm & pay/)).not.toBeNull();

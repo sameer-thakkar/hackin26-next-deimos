@@ -295,7 +295,7 @@ const AiItineraryWidget = ({
 						onClose={() => setError('')}
 						content={error}
 						offset={72}
-						color={token('colors.core.warningred.100')}
+						backgroundColor={token('colors.core.warningred.100')}
 						size='small'
 						position='fixed'
 					/>

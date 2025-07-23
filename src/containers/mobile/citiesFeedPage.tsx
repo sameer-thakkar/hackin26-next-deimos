@@ -175,7 +175,8 @@ export const illustrationStyle = css({
 });
 
 const BreadCrumbContainer = styled.div`
-	padding: 1.5rem;
+	padding-block: 1.5rem !important;
+	padding-inline: 0.5rem !important;
 `;
 /* Styled Components */
 const CityPageWrapper = styled.div`
