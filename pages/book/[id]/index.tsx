@@ -66,7 +66,6 @@ import {
 	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -182,7 +181,6 @@ const BookingFlow = (props: any) => {
 		showCartPage,
 		showHoHoExperimentV2,
 		showHopOnHopOffRevampExperiment,
-		isEligibleforSelectPageExperiment,
 	} = props;
 
 	const dispatch = useDispatch();
@@ -365,9 +363,6 @@ const BookingFlow = (props: any) => {
 					showHoHoExperimentV2={showHoHoExperimentV2}
 					showHopOnHopOffRevampExperiment={
 						showHopOnHopOffRevampExperiment
-					}
-					isEligibleforSelectPageExperiment={
-						isEligibleforSelectPageExperiment
 					}
 				/>
 			</BookingFlowData>
@@ -836,12 +831,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	let isEligibleforSelectPageExperiment =
-		checkSelectPageExperimentEligibility({
-			product,
-			currentUrl,
-		});
-
 	const showHopOnHopOffRevampExperiment =
 		hsid && hsid !== HSID_DEFAULT_VALUE
 			? getABTestingVariantBySandboxId(
@@ -858,7 +847,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		showCartPage,
 		showHoHoExperimentV2:
 			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
-		isEligibleforSelectPageExperiment,
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

@@ -620,11 +620,11 @@ export const SingleTimeSlotContainer = styled.div<{
 	}
 
 	.only-available {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL_HEAVY)};
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
 	.time-slot {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-		margin-top: 0.25rem;
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
+		margin-top: 0.5rem;
 	}
 	.hours {
 		display: flex;

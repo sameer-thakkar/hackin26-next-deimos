@@ -18,7 +18,6 @@ import {
 	isDVTBookingFlow,
 	validateMobileBookingFlow,
 } from 'Utils/bookingUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -275,7 +274,6 @@ type BookingFlowRouteScreenProps = {
 	showHopOnHopOffRevampExperiment: boolean;
 	showHoHoExperimentV2: boolean;
 	tourMinInventoryData?: any;
-	isEligibleforSelectPageExperiment: boolean;
 };
 
 const BookingFlowRouteScreen = ({
@@ -296,13 +294,9 @@ const BookingFlowRouteScreen = ({
 	host,
 	hsid,
 	tourMinInventoryData,
-	isEligibleforSelectPageExperiment,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
-	const [showLoading, toggleLoading] = useState(
-		isEligibleforSelectPageExperiment,
-	);
 
 	if (errorMessageToShow) {
 		notify.show(errorMessageToShow, 'error', 8000);
@@ -404,36 +398,22 @@ const BookingFlowRouteScreen = ({
 	const dispatch = useDispatch();
 
 	useLayoutEffect(() => {
-		if (hsid && hsid !== HSID_DEFAULT_VALUE) {
-			if (
-				checkSelectPageExperimentEligibility({
-					product,
-					currentUrl: location?.href,
-				})
-			) {
-				const experimentName = isDesktop
-					? EXPERIMENT_NAMES.DWEB_SELECT_FLOW_EXPERIMENT
-					: EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT;
-				const experimentVariant = getABTestingVariantBySandboxId(
-					experimentName,
-					hsid,
-				);
-				if (experimentVariant) {
-					dispatch(
-						setVariantFlow({
-							id,
-							isSelectPageExperimentalFlow: {
-								[isDesktop ? 'desktop' : 'mweb']:
-									experimentVariant === VARIANTS.TREATMENT,
-							},
-						}),
-					);
-				}
-			}
-
-			toggleLoading(false);
+		const isEligibleforSelectPageExperiment =
+			checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: location?.href,
+			});
+		if (isEligibleforSelectPageExperiment) {
+			dispatch(
+				setVariantFlow({
+					id,
+					isSelectPageExperimentalFlow: {
+						[isDesktop ? 'desktop' : 'mweb']: true,
+					},
+				}),
+			);
 		}
-	}, [hsid]);
+	}, []);
 
 	useEffect(() => {
 		if (
@@ -628,10 +608,7 @@ const BookingFlowRouteScreen = ({
 		);
 	};
 
-	if (
-		calculatedLocationFromQuery?.calculatedHref?.includes('/tour') ||
-		showLoading
-	) {
+	if (calculatedLocationFromQuery?.calculatedHref?.includes('/tour')) {
 		return <BrandLoader isLoading />;
 	}
 
