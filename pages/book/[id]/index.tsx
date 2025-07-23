@@ -66,6 +66,7 @@ import {
 	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -124,6 +125,7 @@ import {
 	setTourPeople,
 	setTourSlot,
 	setTourTime,
+	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -505,6 +507,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		/**
 		 * Calendar Data Fetch.
 		 */
+		const isEligibleforSelectPageExperiment =
+			checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: location?.href,
+			});
+		if (isEligibleforSelectPageExperiment) {
+			store.dispatch(
+				setVariantFlow({
+					id,
+					isSelectPageExperimentalFlow: {
+						[isMobile ? 'mweb' : 'desktop']: true,
+					},
+				}),
+			);
+		}
 		let variantId = Number(variantFromUrl);
 		const isMultiVariantComboProduct =
 			checkIfMultiVariantComboProduct(product);

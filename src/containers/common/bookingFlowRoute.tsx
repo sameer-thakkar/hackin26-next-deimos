@@ -1,5 +1,5 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { connect, useDispatch, useSelector } from 'react-redux';
+import { useEffect, useRef, useState } from 'react';
+import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter, withRouter } from 'next/router';
 
@@ -21,7 +21,6 @@ import {
 import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { read, write } from 'Utils/sessionStoreUtil';
 import {
 	getBooking,
@@ -42,7 +41,6 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 	setFingerprintVisitorDetails,
-	setVariantFlow,
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -392,26 +390,6 @@ const BookingFlowRouteScreen = ({
 		};
 		if (!fingerprintVisitorDetails) {
 			fetchAndSetFingerprintDetails();
-		}
-	}, []);
-
-	const dispatch = useDispatch();
-
-	useLayoutEffect(() => {
-		const isEligibleforSelectPageExperiment =
-			checkSelectPageExperimentEligibility({
-				product,
-				currentUrl: location?.href,
-			});
-		if (isEligibleforSelectPageExperiment) {
-			dispatch(
-				setVariantFlow({
-					id,
-					isSelectPageExperimentalFlow: {
-						[isDesktop ? 'desktop' : 'mweb']: true,
-					},
-				}),
-			);
 		}
 	}, []);
 

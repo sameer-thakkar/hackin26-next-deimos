@@ -388,7 +388,9 @@ class HorizontalDateList extends PureComponent<
 		const toStartDate = this.getFirstDateToShow(selectedDate);
 
 		(this as any).SHOW_MAX_DATES = PlatformUtils.isDesktop()
-			? selectPageExperimentFlow?.desktop && window?.innerWidth < 1260
+			? selectPageExperimentFlow?.desktop &&
+			  typeof window !== 'undefined' &&
+			  window?.innerWidth < 1260
 				? SHOW_MAX_DATES_DESKTOP_COMPACT
 				: SHOW_MAX_DATES_DESKTOP
 			: selectPageExperimentFlow?.mweb

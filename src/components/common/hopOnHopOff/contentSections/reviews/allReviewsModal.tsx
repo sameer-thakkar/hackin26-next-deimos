@@ -122,7 +122,7 @@ export const AllReviewsModal: React.FC<AllReviewsModalProps> = ({
 			open={open}
 			setOpen={setOpen}
 			variant='85p'
-			container={document?.body}
+			container={typeof window !== 'undefined' ? document?.body : null}
 			scrollingContainerRef={containerRef}
 			zIndex={2000}
 		>
