@@ -723,26 +723,26 @@ export const DE = {
 
 	CPUD_MENTION_COUNTRY: 'Einschließlich Landesvorwahl',
 	CPUD_ERROR_NAME: 'Bitte einen vollständigen Namen eingeben',
-	CPUD_ERROR_EMAIL: 'Bitte eine gültige E-Mail-Adresse eingeben',
+	CPUD_ERROR_EMAIL: 'Bitte eine gültige E-Mail-Adresse angeben',
 
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		'Die E-Mail-Adresse enthält ungültige Zeichen',
+		'Bitte gültige Zeichen eingeben (ungültig: {0})',
 
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
 	CPUD_NAME_HELPER_TEXT: 'wie auf dem Ausweis angegeben',
 	USER_FIELDS_NAME_DESCRIPTION: 'Wie auf dem Ausweis angegeben',
 
-	USER_FIELDS_UNQIUE_NAME: 'Gästenamen können nicht identisch sein',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Bitte Vor- und Nachnamen angeben',
+	USER_FIELDS_UNQIUE_NAME: 'Bitte für jeden Gast einen Namen angeben',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Bitte den vollständigen Namen wie auf dem Ausweis angeben',
 	CPUD_ERROR_WEIGHT: 'Bitte ein gültiges Gewicht eingeben',
 	CPUD_ERROR_MAX_PAX: 'Maximal {0} Personen können an dieser Tour teilnehmen',
 	CARD_HOLDER_NAME_ERROR: 'Den Namen wie auf der Karte eingeben',
-	CPUD_ENTER_VALID_CARD: 'Bitte gültige Kartendaten eingeben',
-	CPUD_MIN_CVV_ERROR: 'Mindestens 3 Zeichen erforderlich',
+	CPUD_ENTER_VALID_CARD: 'Bitte eine gültige Kartennummer eingeben',
+	CPUD_MIN_CVV_ERROR: 'Bitte die 3-stellige CVV-Nummer angeben',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mindestens 4 Zeichen erforderlich',
 
-	CPUD_EXPIRED_CARD_ERROR:
-		'Karte abgelaufen. Bitte gültige Kartendaten eingeben',
+	CPUD_EXPIRED_CARD_ERROR: 'Bitte ein gültiges Ablaufdatum angeben (MM/JJ)',
 
 	PHONE_INPUT_FIELD: {
 		displayname: 'Telefonnummer',
@@ -760,9 +760,9 @@ export const DE = {
 	},
 
 	// text input
-	CPUD_ERROR_VALUE: 'Bitte einen gültigen Wert eingeben',
+	CPUD_ERROR_VALUE: 'Bitte einen gültigen Promo Code angeben',
 
-	ERROR_IS_REQUIRED: 'Dieses Feld muss ausgefüllt werden',
+	ERROR_IS_REQUIRED: 'Dies ist ein Pflichtfeld',
 	CPUD_CARD_ERROR_NAME: 'Bitte einen gültigen Karteninhabernamen eingeben',
 	CPUD_CARD_ERROR_NUMBER: 'Bitte eine gültige Kartennummer eingeben',
 	CPUD_CARD_ERROR_MONTH: 'Ungültiger Monat',
@@ -796,14 +796,13 @@ export const DE = {
 	PMPCMN_NO_TICKETS_ERROR: 'Zum Fortfahren mindestens ein Ticket auswählen',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Keine Tickets ausgewählt',
 	PMPCMN_CONFIRM_EMAIL: 'E-Mail-Adresse bestätigen',
-	PMPCMN_VERIFY_EMAIL_ERROR:
-		'Die E-Mail-Adressen müssen genau übereinstimmen',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Die E-Mail-Adressen müssen übereinstimmen',
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
 	TERMS_AND_CONDITION:
 		'Wenn Sie fortfahren, stimmen Sie unseren {0}, {1}, und unserer {2} zu.',
 
-	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Handynummer angeben',
+	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Telefonnummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
 	PMPCMN_FULL_NAME: 'Name',
 

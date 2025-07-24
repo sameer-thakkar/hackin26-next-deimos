@@ -308,8 +308,7 @@ export const JA = {
 	CPUD_DROPDOWN_HELP: 'オプションを検索または選択してください',
 	CPUD_NAME_HELPER_TEXT: 'IDの名前と同じ',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
 
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '氏名を追加',
 	CPUD_ERROR_WEIGHT: '有効な体重を入力してください',

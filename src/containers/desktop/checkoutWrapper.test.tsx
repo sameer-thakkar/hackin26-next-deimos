@@ -170,12 +170,14 @@ describe('Desktop >> Checkout Screen', () => {
 		expect(
 			screen.getByText('Enter a valid card number'),
 		).toBeInTheDocument();
-		expect(screen.getByText('Invalid expiry date')).toBeInTheDocument();
 		expect(
-			screen.getByText('Minimum 3 characters required'),
+			screen.getByText('Enter a valid expiry date (MM/YY)'),
 		).toBeInTheDocument();
+		expect(screen.getByText('Enter 3-digit CVV')).toBeInTheDocument();
 		expect(
-			screen.getByText('Add name as printed on the card'),
+			screen.getByText(
+				'Enter the name exactly as it appears on the card',
+			),
 		).toBeInTheDocument();
 
 		const cardNameField = container.querySelector(
@@ -186,7 +188,9 @@ describe('Desktop >> Checkout Screen', () => {
 
 		// Cannot test the rest of card fields as those are external iframes
 		expect(
-			screen.queryByText('Add name as printed on the card'),
+			screen.queryByText(
+				'Enter the name exactly as it appears on the card',
+			),
 		).toBeNull();
 
 		await userEvent.click(

@@ -139,9 +139,7 @@ describe('desktop >> customFields', () => {
 		});
 
 		expect(
-			screen.getByText(
-				/Guest names cannot be the same for more than one guest./,
-			),
+			screen.getByText(/Enter a unique name for each guest/),
 		).toBeInTheDocument();
 	});
 
@@ -297,9 +295,9 @@ describe('desktop >> customFields', () => {
 			container.querySelector('[data-qa-marker="full-name-input-box"]'),
 		).toHaveValue('Manas Kumar');
 		expect(
-			screen.getByText('Please enter a valid mobile number'),
+			screen.getByText('Enter a valid phone number'),
 		).toBeInTheDocument();
-		expect(screen.queryAllByText('Add a valid email ID')).not.toBeNull();
+		expect(screen.queryAllByText('Enter a valid email ID')).not.toBeNull();
 		expect(screen.getByText('This field is required')).toBeInTheDocument();
 	});
 

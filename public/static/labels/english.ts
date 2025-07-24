@@ -632,23 +632,23 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CPUD_YOUR_TICKETS_SENT_HERE: 'Your order details will be sent here',
 	CPUD_MENTION_COUNTRY: 'Please mention the country code',
 	CPUD_ERROR_NAME: 'Please enter a valid full name',
-	CPUD_ERROR_EMAIL: 'Add a valid email ID',
-	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'The email contains invalid character',
+	CPUD_ERROR_EMAIL: 'Enter a valid email ID',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'Enter a valid character (found invalid: {0})',
 	CPUD_DROPDOWN_HELP: 'Search or pick your option',
 	CPUD_NAME_HELPER_TEXT: 'Must match ID',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest',
 
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Please enter both the first and last names',
+	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Enter full name as per your valid ID',
 	CPUD_ERROR_WEIGHT: 'Please enter a valid weight',
 	CPUD_ERROR_MAX_PAX: 'Maximum {0} people are allowed for this tour',
-	CARD_HOLDER_NAME_ERROR: 'Add name as printed on the card',
+	CARD_HOLDER_NAME_ERROR: 'Enter the name exactly as it appears on the card',
 	CPUD_ENTER_VALID_CARD: 'Enter a valid card number',
-	CPUD_MIN_CVV_ERROR: 'Minimum 3 characters required',
+	CPUD_MIN_CVV_ERROR: 'Enter 3-digit CVV',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 characters required',
-	CPUD_EXPIRED_CARD_ERROR: 'Invalid expiry date',
-	CPUD_ERROR_VALUE: 'Please ensure all the fields are filled correctly',
+	CPUD_EXPIRED_CARD_ERROR: 'Enter a valid expiry date (MM/YY)',
+	CPUD_ERROR_VALUE: 'Enter a valid promo code',
 	ERROR_IS_REQUIRED: 'This field is required',
 
 	SIGN_IN_TO_APPLY: {
@@ -685,8 +685,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	PMPCMN_NO_TICKETS_ERROR: 'Please select at least one ticket to continue.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'No ticket selected',
 	PMPCMN_CONFIRM_EMAIL: 'Confirm email address',
-	PMPCMN_VERIFY_EMAIL_ERROR: `The email address needs to match exactly`,
-	PMPCMN_PHONE_NO_ERROR: 'Please enter a valid mobile number',
+	PMPCMN_VERIFY_EMAIL_ERROR: `Enter matching email ID`,
+	PMPCMN_PHONE_NO_ERROR: 'Enter a valid phone number',
 	PMPCMN_NUMBER_ERROR: 'Add a valid numerical value',
 	PMPCMN_FULL_NAME: 'Full name',
 

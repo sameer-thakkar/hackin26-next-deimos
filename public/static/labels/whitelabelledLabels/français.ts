@@ -802,20 +802,19 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_NAME_HELPER_TEXT: "Identique à la carte d'identité",
 	USER_FIELDS_NAME_DESCRIPTION:
 		"Identique à celui qui figure sur la carte d'identité.",
-	USER_FIELDS_UNQIUE_NAME:
-		'Les noms des participant·es ne peuvent pas être identiques.',
+	USER_FIELDS_UNQIUE_NAME: 'Entrez un nom différent pour chaque personne',
 	PMPCMN_ADD_PMPCMN_FULL_NAME:
-		'Veuillez saisir votre prénom et nom de famille.',
+		"Entrez le nom correspondant à votre pièce d'identité",
 
 	CPUD_YOUR_TICKETS_SENT_HERE:
 		'Les détails de votre commande vous seront envoyés ici.',
 
 	CPUD_MENTION_COUNTRY: "Veuillez mentionner l'indicatif du pays.",
 	CPUD_ERROR_NAME: 'Veuillez entrer un nom complet valide.',
-	CPUD_ERROR_EMAIL: 'Veuillez entrer une adresse e-mail valide.',
+	CPUD_ERROR_EMAIL: 'Entrez une adresse e-mail valide',
 
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		"L'adresse e-mail contient des caractères invalides",
+		'Entrez un caractère valide (invalide : {0})',
 
 	CPUD_DROPDOWN_HELP: 'Recherchez ou sélectionnez votre option',
 
@@ -824,14 +823,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_ERROR_MAX_PAX:
 		'Maximum {0} personnes sont autorisées pour cette visite.',
 
-	CARD_HOLDER_NAME_ERROR:
-		"Ajoutez le nom tel qu'il est inscrit sur la carte.",
-	CPUD_ENTER_VALID_CARD:
-		'Veillez à ce que tous les champs soient correctement remplis.',
+	CARD_HOLDER_NAME_ERROR: "Entrez le nom tel qu'il apparaît sur la carte",
+	CPUD_ENTER_VALID_CARD: 'Entrez un numéro de carte valide',
 
-	CPUD_MIN_CVV_ERROR: 'Minimum 3 caractères requis.',
+	CPUD_MIN_CVV_ERROR: 'Entrez le CVV à 3 chiffres',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 caractères requis.',
-	CPUD_EXPIRED_CARD_ERROR: "Date d'expiration invalide",
+	CPUD_EXPIRED_CARD_ERROR: "Entrez une date d'expiration valide (MM/AA)",
 
 	PHONE_INPUT_FIELD: {
 		prompt: "Veuillez mentionner l'indicatif du pays.",
@@ -849,7 +846,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	// text input
-	CPUD_ERROR_VALUE: 'Veuillez saisir une valeur valide ',
+	CPUD_ERROR_VALUE: 'Entrez un code promo valide',
 
 	ERROR_IS_REQUIRED: 'Ce champ est obligatoire',
 	CPUD_CARD_ERROR_NAME: 'Veuillez saisir un nom de titulaire de carte valide',
@@ -889,7 +886,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PMPCMN_NO_TICKETS_MESSAGE: 'Aucun billet sélectionné',
 	PMPCMN_CONFIRM_EMAIL: "Confirmer l'adresse e-mail",
 	PMPCMN_VERIFY_EMAIL_ERROR: `Les adresses électroniques doivent être identiques.`,
-	PMPCMN_PHONE_NO_ERROR: 'Veuillez saisir un numéro de téléphone valide.',
+	PMPCMN_PHONE_NO_ERROR: 'Entrez un numéro de téléphone valide',
 	PMPCMN_NUMBER_ERROR: 'Ajouter un chiffre valide',
 	PMPCMN_FULL_NAME: 'Nom',
 

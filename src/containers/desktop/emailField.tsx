@@ -50,7 +50,10 @@ export const EmailField = ({
 		const zendeskInvalidCharacters =
 			getZendeskInvalidCharacters(inputValue);
 		if (inputValue.length > 0 && zendeskInvalidCharacters)
-			return `${strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS}- ${zendeskInvalidCharacters}`;
+			return `${strings.formatString(
+				strings.CPUD_ERROR_EMAIL_INVALID_CHARACTERS,
+				zendeskInvalidCharacters,
+			)}`;
 		else if (inputValue.length > 0) return strings.CPUD_ERROR_EMAIL;
 		return null;
 	};

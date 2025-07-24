@@ -292,8 +292,7 @@ export const ZH_HANS = {
 	CPUD_DROPDOWN_HELP: '搜索或选择您的选项',
 	CPUD_NAME_HELPER_TEXT: '与您ID上的一致',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
 
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '请输入体重',

@@ -758,14 +758,15 @@ const IT_STRINGS_MAP = {
 
 	CPUD_MENTION_COUNTRY: 'Si prega di indicare il codice nazionale',
 	CPUD_ERROR_NAME: 'Inserisci un nome completo valido',
-	CPUD_ERROR_EMAIL: 'Inserisci un indirizzo e-mail valido',
+	CPUD_ERROR_EMAIL: "Inserisci un'email valida",
 
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		'Questa e-mail contiene caratteri non validi',
+		'Inserisci un carattere valido (non valido: {0})',
 
 	CPUD_DROPDOWN_HELP: 'Cerca o scegli la tua opzione',
-	USER_FIELDS_UNQIUE_NAME: 'I nomi degli ospiti non possono essere identici.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Inserisci nome e cognome',
+	USER_FIELDS_UNQIUE_NAME: 'Inserisci un nome unico per ogni ospite',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Inserisci il nome completo come sul documento',
 	CPUD_ERROR_WEIGHT: 'Per favore, inserisci un peso valido',
 
 	CPUD_ERROR_MAX_PAX:
@@ -774,12 +775,11 @@ const IT_STRINGS_MAP = {
 	CARD_HOLDER_NAME_ERROR:
 		'Inserisci il nome come viene riportato sulla carta',
 
-	CPUD_ENTER_VALID_CARD: 'Inserisci i dati di una carta valida',
-	CPUD_MIN_CVV_ERROR: 'Minimo 3 caratteri',
+	CPUD_ENTER_VALID_CARD: 'Inserisci un numero carta valido',
+	CPUD_MIN_CVV_ERROR: 'Inserisci CVV di 3 cifre',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimo 4 caratteri',
 
-	CPUD_EXPIRED_CARD_ERROR:
-		"Questa carta non è più valida, si prega di provare un'altra carta",
+	CPUD_EXPIRED_CARD_ERROR: 'Inserisci data di scadenza valida (MM/AA)',
 
 	PHONE_INPUT_FIELD: {
 		prompt: 'Si prega di indicare il codice nazionale',
@@ -796,7 +796,7 @@ const IT_STRINGS_MAP = {
 		prompt: '',
 	},
 	// text input
-	CPUD_ERROR_VALUE: 'Si prega di inserire un valore valido.',
+	CPUD_ERROR_VALUE: 'Inserisci codice promo valido',
 	PMPCMN_FREE_CANCELLATION:
 		"Cancellazione gratuita fino a 24 ore prima dell'evento",
 	PMPCMN_ENTER_PAYMENT_DETAILS: 'Inserisci i dettagli di pagamento',
@@ -840,8 +840,8 @@ const IT_STRINGS_MAP = {
 
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nessun biglietto selezionato',
 	PMPCMN_CONFIRM_EMAIL: "Conferma l'indirizzo e-mail",
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Gli indirizzi e-mail devono corrispondere',
-	PMPCMN_PHONE_NO_ERROR: 'Inserisci un numero di telefono valido',
+	PMPCMN_VERIFY_EMAIL_ERROR: "L'email deve corrispondere",
+	PMPCMN_PHONE_NO_ERROR: 'Inserisci numero telefono valido',
 	PMPCMN_NUMBER_ERROR: 'Inserisci un numero valido',
 
 	PMPCMN_CARD_SECURE_TEXT:

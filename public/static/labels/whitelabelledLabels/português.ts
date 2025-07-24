@@ -772,26 +772,27 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		'Os detalhes da compra serão enviados por aqui',
 
 	CPUD_MENTION_COUNTRY: 'Inclua o código do país',
-	CPUD_ERROR_EMAIL: 'Insira um e-mail válido',
+	CPUD_ERROR_EMAIL: 'Insira um endereço de e-mail válido',
 	CPUD_ERROR_NAME: 'Insira um nome completo válido',
 
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		'O endereço de e-mail contém caracteres inválidos',
+		'Insira um caractere válido (inválido: {0})',
 
 	CPUD_DROPDOWN_HELP: 'Procure ou selecione sua opção',
 	CPUD_NAME_HELPER_TEXT: 'Como no documento',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como no documento de identidade',
-	USER_FIELDS_UNQIUE_NAME: 'Os nomes dos visitantes não podem ser idênticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Insira seu nome e sobrenome completo',
+	USER_FIELDS_UNQIUE_NAME: 'Insira um nome diferente para ogni pessoa',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Insira o nome completo como consta no documento',
 
 	CPUD_ERROR_WEIGHT: 'Insira um peso válido',
 	CPUD_ERROR_MAX_PAX: 'Máximo de {0} pessoas permitidas nesta experiência',
 	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
-	CPUD_ENTER_VALID_CARD: 'Adicione um cartão válido',
-	CPUD_MIN_CVV_ERROR: 'Pelo menos 3 caracteres devem ser inseridos',
+	CPUD_ENTER_VALID_CARD: 'Insira um número de cartão válido',
+	CPUD_MIN_CVV_ERROR: 'Insira o código de segurança de 3 dígitos',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Pelo menos 4 caracteres devem ser inseridos',
-	CPUD_EXPIRED_CARD_ERROR: 'Data de vencimento inválida',
-	CPUD_ERROR_VALUE: 'Preencha todos os campos corretamente',
+	CPUD_EXPIRED_CARD_ERROR: 'Insira uma data de expiração válida (MM/YY)',
+	CPUD_ERROR_VALUE: 'Insira um código promocional válido',
 
 	PHONE_INPUT_FIELD: {
 		prompt: 'Insira o código do país',
@@ -842,8 +843,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PMPCMN_NO_TICKETS_ERROR: 'Selecione pelo menos um ingresso para continuar',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Não há ingressos selecionados',
 	PMPCMN_CONFIRM_EMAIL: 'Confirmar endereço de e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Os endereços de e-mail devem ser idênticos',
-	PMPCMN_PHONE_NO_ERROR: 'Insira um número de celular válido',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'O e-mail deve ser o mesmo',
+	PMPCMN_PHONE_NO_ERROR: 'Insira um número de telefone válido',
 	PMPCMN_NUMBER_ERROR: 'Insira um número válido',
 	PMPCMN_FULL_NAME: 'Nome completo',
 

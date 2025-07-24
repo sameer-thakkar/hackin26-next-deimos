@@ -626,19 +626,21 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	CPUD_MENTION_COUNTRY: 'Gelieve de landcode te vermelden',
 	CPUD_ERROR_NAME: 'Voer een geldige volledige naam in',
-	CPUD_ERROR_EMAIL: 'Voeg een geldige email ID toe',
-	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: 'De e-mail bevat ongeldige tekens',
+	CPUD_ERROR_EMAIL: 'Voer een geldig e-mailadres in',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
+		'Voer geldige karakters in in (ongeldig: {0})',
 	CPUD_DROPDOWN_HELP: 'Zoek of kies jouw optie',
 	CPUD_NAME_HELPER_TEXT: 'Zoals op identiteitsbewijs',
-	USER_FIELDS_UNQIUE_NAME: 'Gastennamen mogen niet identiek zijn.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Voer je voor- én achtenaam in',
+	USER_FIELDS_UNQIUE_NAME: 'Voer voor elke gast een naam in',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Voer de volledige naam in zoals die op het identiteitsbewijs staat',
 	CPUD_ERROR_WEIGHT: 'Voer een geldig gewicht in',
 	CPUD_ERROR_MAX_PAX: 'Er zijn maximaal {0} mensen toegestaan bij deze tour',
-	CARD_HOLDER_NAME_ERROR: 'Voeg de naam toe zoals geprint op de kaart',
-	CPUD_ENTER_VALID_CARD: 'Voeg een geldige kaart toe',
-	CPUD_MIN_CVV_ERROR: 'Minimaal 3 tekens verplicht',
+	CARD_HOLDER_NAME_ERROR: 'Voer de naam in zoals op de kaart vermeld staat',
+	CPUD_ENTER_VALID_CARD: 'Voer een geldig kaartnummer in',
+	CPUD_MIN_CVV_ERROR: 'Voer het 3-cijferige CVV-nummer in',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimaal 4 tekens vereist',
-	CPUD_EXPIRED_CARD_ERROR: 'Deze kaart is verlopen, probeert u een andere',
+	CPUD_EXPIRED_CARD_ERROR: 'Voer een geldige vervaldatum in (MM/YY)',
 
 	PHONE_INPUT_FIELD: {
 		displayname: 'Telefoonnummer',
@@ -647,9 +649,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	// text input
-	CPUD_ERROR_VALUE: 'Vul a.u.b. een geldige waarde in',
+	CPUD_ERROR_VALUE: 'Voer een geldige actiecode in',
 
-	ERROR_IS_REQUIRED: 'Dit veld moet ingevuld zijn',
+	ERROR_IS_REQUIRED: 'Dit is een verplicht veld',
 	CPUD_CARD_ERROR_NAME: 'Vul a.u.b. een geldige naam van de kaarthouder in',
 	CPUD_CARD_ERROR_NUMBER: 'Vul a.u.b. een geldig kaartnummer in',
 	CPUD_CARD_ERROR_MONTH: 'Ongeldige maand',
@@ -677,7 +679,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PMPCMN_NO_TICKETS_MESSAGE: 'Geen kaartje geselecteerd',
 	PMPCMN_CONFIRM_EMAIL: 'Bevestig e-mailadres',
 	PMPCMN_VERIFY_EMAIL_ERROR: `De e-mailadressen komen niet overeen`,
-	PMPCMN_PHONE_NO_ERROR: 'Voer een geldig mobiel nummer in',
+	PMPCMN_PHONE_NO_ERROR: 'Voer een geldig telefoonnummer in',
 	PMPCMN_NUMBER_ERROR: 'Voer een geldige numerieke waarde in',
 	PMPCMN_FULL_NAME: 'Volledige naam',
 

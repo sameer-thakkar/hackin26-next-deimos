@@ -472,8 +472,7 @@ export const AR = {
 	CPUD_DROPDOWN_HELP: 'ابحث أو حدد خيارك',
 	CPUD_NAME_HELPER_TEXT: 'مطابق لبطاقة الهوية',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
 
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'الرجاء إضافة الاسم الكامل',
 	CPUD_ERROR_WEIGHT: 'الرجاء إدخال وزن صالح',

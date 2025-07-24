@@ -292,8 +292,7 @@ export const ZH_HANT = {
 	CPUD_DROPDOWN_HELP: '搜索或選擇您的選項',
 	CPUD_NAME_HELPER_TEXT: '與您護照上的一致',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
 
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '請輸入體重',

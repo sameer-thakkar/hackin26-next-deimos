@@ -788,15 +788,15 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_ERROR_EMAIL: 'Introduce un correo electrónico válido',
 
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		'El correo electrónico contiene caracteres no válidos',
+		'Intenta con otro carácter válido (inválido: {0}).',
 
 	CPUD_DROPDOWN_HELP: 'Busca o elige la opción más adecuada para ti',
 	CPUD_NAME_HELPER_TEXT: 'tal como figura en el DNI',
 	USER_FIELDS_NAME_DESCRIPTION: 'Como figura en el DNI',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Los nombres de los participantes no pueden ser idénticos.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Introduce tu nombre y apellidos',
+	USER_FIELDS_UNQIUE_NAME: 'Introduce un nombre diferente para cada persona',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Introduce tu nombre completo tal y como aparece en tu DNI',
 	CPUD_ERROR_WEIGHT: 'Introduce un peso válido',
 
 	CPUD_ERROR_MAX_PAX:
@@ -806,11 +806,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		'Introduce el nombre tal y como aparece en la tarjeta',
 	CPUD_ENTER_VALID_CARD: 'Introduce un número de tarjeta válido',
 
-	CPUD_MIN_CVV_ERROR: 'Mínimo 3 caracteres',
+	CPUD_MIN_CVV_ERROR: 'Introduce el código de seguridad de 3 dígitos',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mínimo 4 caracteres',
 
-	CPUD_EXPIRED_CARD_ERROR:
-		'Esta tarjeta está vencida, por favor introduce otra tarjeta.',
+	CPUD_EXPIRED_CARD_ERROR: 'Introduce una fecha de caducidad válida (MM/YY)',
 
 	PHONE_INPUT_FIELD: {
 		displayname: 'Número de teléfono',
@@ -828,7 +827,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	// text input
-	CPUD_ERROR_VALUE: 'Introduce un valor válido',
+	CPUD_ERROR_VALUE: 'Introduce un código de descuento válido',
 	CPUD_CARD_ERROR_NAME: 'Introduce un nombre válido del titular',
 	CPUD_CARD_ERROR_NUMBER: 'Introduce un número de tarjeta válido',
 	CPUD_CARD_ERROR_MONTH: 'Mes no válido',
@@ -862,7 +861,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PMPCMN_NO_TICKETS_ERROR:
 		'Selecciona al menos un tipo de entrada para continuar.',
 	PMPCMN_VERIFY_EMAIL_ERROR:
-		'Las direcciones de correo electrónico deben coincidir',
+		'La dirección de correo electrónico debe coincidir',
 	PMPCMN_FULL_NAME: 'Nombre',
 	CPUD_CONFIRM_EMAIL_HELPER_TEXT: 'para asegurarnos de que es correcto',
 

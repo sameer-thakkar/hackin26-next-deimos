@@ -429,8 +429,7 @@ export const ID = {
 	CPUD_DROPDOWN_HELP: 'Cari atau pilih opsi Anda',
 	CPUD_NAME_HELPER_TEXT: 'Sama seperti di ID Anda',
 
-	USER_FIELDS_UNQIUE_NAME:
-		'Guest names cannot be the same for more than one guest.',
+	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
 
 	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Silakan tambahkan nama lengkap',
 	CPUD_ERROR_WEIGHT: 'Silakan masukkan berat yang valid',

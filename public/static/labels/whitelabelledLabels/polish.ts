@@ -561,24 +561,25 @@ const PL_STRINGS_MAP = {
 		'Tu zostaną przesłane szczegóły Twojego zamówienia',
 	CPUD_MENTION_COUNTRY: 'Podaj kod kraju',
 	CPUD_ERROR_NAME: 'Podaj prawidłowe imię i nazwisko',
-	CPUD_ERROR_EMAIL: 'Podaj prawidłowy adres e-mail',
+	CPUD_ERROR_EMAIL: 'Wprowadź prawidłowy adres e-mail',
 	CPUD_ERROR_EMAIL_INVALID_CHARACTERS:
-		'Wiadomość e-mail zawiera nieprawidłowy znak',
+		'Wprowadź prawidłowy znak (znaleziono nieprawidłowy: {0})',
 	CPUD_DROPDOWN_HELP: 'Wyszukaj lub wybierz swoją opcję',
 	CPUD_NAME_HELPER_TEXT: 'Muszą być takie same jak na dowodzie tożsamości',
 	USER_FIELDS_UNQIUE_NAME:
-		'Imię i nazwisko odwiedzającego nie może być takie same dla więcej niż jednego odwiedzającego.',
-	PMPCMN_ADD_PMPCMN_FULL_NAME: 'Wprowadź zarówno imiona, jak i nazwiska',
+		'Wprowadź unikalne imię i nazwisko dla każdego odwiedzającego',
+	PMPCMN_ADD_PMPCMN_FULL_NAME:
+		'Wprowadź pełne imię i nazwisko, takie jak na ważnym dokumencie tożsamości',
 	CPUD_ERROR_WEIGHT: 'Wprowadź prawidłową wagę',
 	CPUD_ERROR_MAX_PAX:
 		'Maksymalna liczba osób, które mogą wziąć udział w tej wycieczce, wynosi {0}',
 	CARD_HOLDER_NAME_ERROR:
-		'Dodaj imię i nazwisko takie jak wydrukowane na karcie',
+		'Wprowadź imię i nazwisko dokładnie tak, jak widnieje na karcie',
 	CPUD_ENTER_VALID_CARD: 'Wprowadź prawidłowy numer karty',
-	CPUD_MIN_CVV_ERROR: 'Wymagane minimum 3 znaki',
+	CPUD_MIN_CVV_ERROR: 'Wprowadź 3-cyfrowy kod CVV',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Wymagane minimum 4 znaki',
-	CPUD_EXPIRED_CARD_ERROR: 'Nieprawidłowa data ważności',
-	CPUD_ERROR_VALUE: 'Upewnij się, że wszystkie pola są wypełnione poprawnie',
+	CPUD_EXPIRED_CARD_ERROR: 'Wprowadź prawidłową datę wygaśnięcia (MM/RR)',
+	CPUD_ERROR_VALUE: 'Wprowadź prawidłowy kod promocyjny',
 	ERROR_IS_REQUIRED: 'To pole jest wymagane',
 	SIGN_IN_TO_APPLY: {
 		message: 'Musisz się {0}, aby skorzystać z tego kuponu.',
@@ -607,8 +608,8 @@ const PL_STRINGS_MAP = {
 		'Wybierz przynajmniej jeden bilet, aby kontynuować.',
 	PMPCMN_NO_TICKETS_MESSAGE: 'Nie wybrano biletu',
 	PMPCMN_CONFIRM_EMAIL: 'Potwierdź adres e-mail',
-	PMPCMN_VERIFY_EMAIL_ERROR: 'Ups! Adresy e-mail się nie zgadzają',
-	PMPCMN_PHONE_NO_ERROR: 'Wprowadź prawidłowy numer telefonu komórkowego',
+	PMPCMN_VERIFY_EMAIL_ERROR: 'Wprowadź pasujący adres e-mail',
+	PMPCMN_PHONE_NO_ERROR: 'Wprowadź prawidłowy numer telefonu',
 	PMPCMN_NUMBER_ERROR: 'Dodaj prawidłową wartość liczbową',
 	PMPCMN_FULL_NAME: 'Pełne imię i nazwisko',
 	PMPCMN_CARD_SECURE_TEXT:

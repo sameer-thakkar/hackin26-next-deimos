@@ -47,7 +47,7 @@ describe('Utils > bookingValidationUtils', () => {
 		bookingState.userFields[0][1].value = '+919620279612';
 
 		expect(validateUserFieldsInBookingData(bookingState, false)).toEqual({
-			error: 'Error : add a valid email ID',
+			error: 'Error : enter a valid email ID',
 			fieldId: 'user_field_email',
 			isValid: false,
 			userFieldsSize: null,
@@ -56,7 +56,7 @@ describe('Utils > bookingValidationUtils', () => {
 		bookingState.userFields[0][2].value = 'manas.kumar@headout.com';
 
 		expect(validateUserFieldsInBookingData(bookingState, false)).toEqual({
-			error: 'Error : please ensure all the fields are filled correctly',
+			error: 'Error : enter a valid promo code',
 			fieldId: '',
 			isValid: false,
 			userFieldsSize: null,
@@ -125,7 +125,7 @@ describe('Utils > bookingValidationUtils', () => {
 			'9620279612';
 
 		expect(validateUserFieldsInBookingData(bookingState, true)).toEqual({
-			error: 'Error : add a valid email ID',
+			error: 'Error : enter a valid email ID',
 			fieldId: 'user_field_email',
 			isValid: false,
 			userFieldsSize: null,
@@ -135,7 +135,7 @@ describe('Utils > bookingValidationUtils', () => {
 			'manas.kumar@headout.com';
 
 		expect(validateUserFieldsInBookingData(bookingState, true)).toEqual({
-			error: 'Error : please ensure all the fields are filled correctly',
+			error: 'Error : enter a valid promo code',
 			fieldId: '',
 			isValid: false,
 			userFieldsSize: null,
@@ -145,7 +145,7 @@ describe('Utils > bookingValidationUtils', () => {
 			'somePassportId';
 
 		expect(validateUserFieldsInBookingData(bookingState, true)).toEqual({
-			error: 'Error : please ensure all the fields are filled correctly',
+			error: 'Error : enter a valid promo code',
 			fieldId: '',
 			isValid: false,
 			userFieldsSize: null,

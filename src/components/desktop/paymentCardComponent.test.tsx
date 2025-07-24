@@ -128,18 +128,22 @@ describe('PaymentCardComponent', () => {
 		await userEvent.type(cardExpiry, '02');
 		await userEvent.click(nameOnCard);
 
-		expect(screen.getByText('Invalid expiry date')).toBeInTheDocument();
+		expect(
+			screen.getByText('Enter a valid expiry date (MM/YY)'),
+		).toBeInTheDocument();
 
 		await userEvent.type(cardExpiry, '21');
 		await userEvent.click(nameOnCard);
 
-		expect(screen.getByText('Invalid expiry date')).toBeInTheDocument();
+		expect(
+			screen.getByText('Enter a valid expiry date (MM/YY)'),
+		).toBeInTheDocument();
 
 		await userEvent.type(cardExpiry, '{backspace}{backspace}31');
 		await userEvent.click(nameOnCard);
 
 		expect(
-			screen.queryByText('Invalid expiry date'),
+			screen.queryByText('Enter a valid expiry date (MM/YY)'),
 		).not.toBeInTheDocument();
 
 		const cardCVV = container.querySelector('#credit-card-cvv') as Element;
@@ -147,15 +151,11 @@ describe('PaymentCardComponent', () => {
 		await userEvent.type(cardCVV, '11');
 		await userEvent.click(nameOnCard);
 
-		expect(
-			screen.getByText('Minimum 3 characters required'),
-		).toBeInTheDocument();
+		expect(screen.getByText('Enter 3-digit CVV')).toBeInTheDocument();
 
 		await userEvent.type(cardCVV, '1');
 		await userEvent.click(nameOnCard);
 
-		expect(
-			screen.queryByText('Minimum 3 characters required'),
-		).not.toBeInTheDocument();
+		expect(screen.queryByText('Enter 3-digit CVV')).not.toBeInTheDocument();
 	});
 });
