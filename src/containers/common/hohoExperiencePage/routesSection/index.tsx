@@ -8,7 +8,6 @@ import { Box } from '@headout/eevee';
 import { Itinerary } from '@headout/espeon/components/Itinerary';
 import { css } from '@headout/pixie/css';
 
-import AttractionsCarousel from 'Containers/common/hohoExperiencePage/AttractionsCarousel';
 import { SectionHeading } from 'Containers/common/hohoExperiencePage/AttractionsCarousel/styles';
 import RouteDetails from 'Containers/common/hohoExperiencePage/routeDetails';
 import type { TItinerary } from 'Containers/common/hohoExperiencePage/routeDetails/types';
@@ -30,17 +29,13 @@ import {
 } from 'Utils/productUtils';
 import { getItineraries, getProduct } from 'Utils/stateUtils';
 
-import type { TAttractionsCarouselImageDimensions } from '../AttractionsCarousel/types';
-
 interface RoutesSectionProps {
 	showHopOnHopOffRevampExperiment?: boolean;
 	showHoHoExperimentV2?: boolean;
-	imageDimensions?: TAttractionsCarouselImageDimensions;
 }
 const RoutesSection = ({
 	showHoHoExperimentV2,
 	showHopOnHopOffRevampExperiment,
-	imageDimensions,
 }: RoutesSectionProps) => {
 	const { query } = useRouter();
 	const { id, lang } = query;
@@ -149,13 +144,6 @@ const RoutesSection = ({
 	return (
 		<Conditional if={routes?.length}>
 			<div id='Routes & Schedules'>
-				<AttractionsCarousel
-					routeSectionsData={routes?.[activeRouteIndex]?.sections}
-					index={activeRouteIndex}
-					showHoHoExperimentV2={showHoHoExperimentV2}
-					tgid={Number(id)}
-					imageDimensions={imageDimensions}
-				/>
 				<Conditional if={!showHoHoExperimentV2}>
 					<SectionHeading
 						$showHoHoExperimentV2={showHoHoExperimentV2}

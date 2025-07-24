@@ -362,10 +362,6 @@ const HopOnHopOffContentSection = ({
 			content: routes?.length > 0 && (
 				<Divider>
 					<RoutesSection
-						imageDimensions={{
-							width: 149,
-							height: 92,
-						}}
 						showHopOnHopOffRevampExperiment={
 							showHopOnHopOffRevampExperiment
 						}
