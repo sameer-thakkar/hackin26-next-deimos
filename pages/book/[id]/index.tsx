@@ -517,7 +517,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				setVariantFlow({
 					id,
 					isSelectPageExperimentalFlow: {
-						[isMobile ? 'mweb' : 'desktop']: true,
+						[isMobile ? 'mweb' : 'desktop']: false,
 					},
 				}),
 			);
@@ -546,11 +546,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					fetchItineraryData({ id: id, sections: true, lang }),
 				),
 			);
+			hohoItineraryPromise.push(
+				store.dispatch(
+					fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }),
+				),
+			);
 		}
-
-		hohoItineraryPromise.push(
-			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 1000 })),
-		);
 
 		let calendarAPIFetchPromises: any[] = [];
 		if (isCombo) {
