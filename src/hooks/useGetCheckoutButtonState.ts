@@ -31,7 +31,10 @@ export const useGetButtonState = () => {
 
 	return {
 		isButtonDisabled:
-			!booking || !product || !pricing || !supportedPaymentMethods,
+			!booking ||
+			!product ||
+			!pricing ||
+			(pathname.includes('/checkout') && !supportedPaymentMethods),
 		isButtonLoading: isBookingStatusPending,
 	};
 };
