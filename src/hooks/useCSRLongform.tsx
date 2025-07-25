@@ -11,11 +11,13 @@ type PrismicResponse = Awaited<
 const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	const { query } = useRouter();
 	const store = useSelector(state => state);
-	const [lfcContent, setLfcContent] = useState<PrismicResponse>(serverLFC);
+	const [lfcContent, setLfcContent] = useState<PrismicResponse>(
+		serverLFC ?? {},
+	);
 	const { lang, bypassCache = '' } = query;
 
 	useEffect(() => {
-		if (serverLFC.id === currentLFCUID) return;
+		if (!currentLFCUID || serverLFC?.id === currentLFCUID) return;
 
 		getPrismicSlicesFromApi({
 			uid: currentLFCUID,
