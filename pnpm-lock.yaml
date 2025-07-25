@@ -27,8 +27,8 @@ importers:
         specifier: headout/aer#fedec5c8b1f4812ec1559d593453296c55452ff3
         version: git+https://git@github.com:headout/aer.git#fedec5c8b1f4812ec1559d593453296c55452ff3(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@19.1.0)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
-        specifier: 1.83.1
-        version: 1.83.1(7349411c79cafbf95df9a1d98d441c6e)
+        specifier: 1.84.0
+        version: 1.84.0(7349411c79cafbf95df9a1d98d441c6e)
       '@headout/brok':
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1669,8 +1669,8 @@ packages:
       prop-types: ^15.7.2
       react: ^17.0.2
 
-  '@headout/aqua@1.83.1':
-    resolution: {integrity: sha512-0uu4e3roA5NvhsnNnFfFpVR9DTkh8hjdGWQ6nr0EfNV6g3qxXWztAz7awL1dh2eBemma521SSF+KvuKZ1cnKuQ==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.83.1/4b73ebaac3844ef21a93e831407a9f3dd00fa340}
+  '@headout/aqua@1.84.0':
+    resolution: {integrity: sha512-15ZoWdCNXNT1bWYxLjkTLQJ3WqsTeftNRnbxnMrIp4t/SdyeXR/eLJfY5xkCCHQ3mSU0/FK+wLLY7aUrqFGjew==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.84.0/dbc7993e16eefaa684d2cb2b2767db4db35a4f1f}
     peerDependencies:
       '@headout/brok': '*'
       '@headout/fresh-aer': '*'
@@ -12292,7 +12292,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.83.1(7349411c79cafbf95df9a1d98d441c6e)':
+  '@headout/aqua@1.84.0(7349411c79cafbf95df9a1d98d441c6e)':
     dependencies:
       '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
