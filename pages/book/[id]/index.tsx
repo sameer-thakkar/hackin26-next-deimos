@@ -548,9 +548,13 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			);
 		}
 
-		hohoItineraryPromise.push(
-			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 1000 })),
-		);
+		if (isEligibleforSelectPageExperiment || isHOHO) {
+			hohoItineraryPromise.push(
+				store.dispatch(
+					fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }),
+				),
+			);
+		}
 
 		let calendarAPIFetchPromises: any[] = [];
 		if (isCombo) {

@@ -151,6 +151,7 @@ export const useRnpl = (shouldTrack = false) => {
 			isCheckoutPage,
 			isSelectPage,
 			pricing?.fromDate, // this is mandatory to re-fetch if inventory api is triggered for far future dates
+			pricing?.toDate, // this is mandatory to re-fetch if inventory api is triggered for far future dates
 		],
 		refetchOnWindowFocus: false,
 		keepPreviousData: true,
