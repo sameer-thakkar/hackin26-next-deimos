@@ -334,7 +334,7 @@ const TourSelectionBarElements = ({
 							clickToActionLoadingState ? 'loading' : 'default'
 						}
 						primaryText={capitalizeOnlyFirstLetter(
-							callToActionText.toLowerCase(),
+							callToActionText,
 						)}
 						onClick={onNextClick}
 						aria-label='Next Button'
