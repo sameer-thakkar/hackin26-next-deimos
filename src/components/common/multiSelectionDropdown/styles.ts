@@ -8,7 +8,6 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 export const dropDownContentStyles = css({
-	width: '17.5rem',
 	borderRadius: '0.5rem',
 	overflowX: 'auto',
 	padding: '0px !important',
@@ -26,8 +25,8 @@ export const dropDownContentStyles = css({
 });
 
 export const dropDownCheckboxStyles = css({
-	width: 'auto',
-	justifyContent: 'space-between',
+	width: 'auto !important',
+	justifyContent: 'space-between !important',
 	'&:hover': {
 		backgroundColor: 'semantic.surface.light.grey.2',
 	},

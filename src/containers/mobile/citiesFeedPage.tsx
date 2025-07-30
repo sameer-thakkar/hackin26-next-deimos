@@ -16,7 +16,9 @@ import {
 	Heading as PersonaAffinityHeading,
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
-import { checkDropsEligibility } from 'Components/common/appDrops/utils';
+import {
+	checkDropsEligibility,
+} from 'Components/common/appDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -427,7 +429,9 @@ const CitiesPageElements = ({
 		shouldResolveVariant: checkDropsEligibility(cityCode),
 		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_CITY_PAGE_M5,
 	});
-	const isEligibleForDrops = mWebDropsVariant === VARIANTS.CITY_PAGE_REVAMPED;
+	const isEligibleForDrops =
+		checkDropsEligibility(cityCode) &&
+		mWebDropsVariant === VARIANTS.CITY_PAGE_REVAMPED;
 
 	useEffect(() => {
 		onMountDispatch({ cityCode });
