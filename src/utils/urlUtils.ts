@@ -18,14 +18,13 @@ import {
 	QUERY_PARAM,
 	REWRITE_NORMALISED_HREF_MAP,
 	SORT_FILTER_KEYS,
-	UserProfileTypes,
 } from 'Constants/constants';
 
 import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
 import { fromEntries } from './gen';
-import { getHost, getUserProfileType } from './stateUtils';
+import { getHost } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
@@ -61,10 +60,7 @@ export const getApiCDNBaseUrl = ({ state = {} }) => {
 	const host = getHost(state);
 	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 
-	if (
-		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
-		isWhitelabelledHost
-	) {
+	if (isWhitelabelledHost) {
 		return getApiBaseUrl();
 	}
 
@@ -75,10 +71,7 @@ export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
 	const host = getHost(state);
 	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 
-	if (
-		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
-		isWhitelabelledHost
-	) {
+	if (isWhitelabelledHost) {
 		return getApiBaseUrl();
 	}
 
@@ -89,10 +82,7 @@ export const getApiCDNSearchUrl = ({ state = {} }) => {
 	const host = getHost(state);
 	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 
-	if (
-		getUserProfileType(state) === UserProfileTypes.DISTRIBUTION_PARTNER ||
-		isWhitelabelledHost
-	) {
+	if (isWhitelabelledHost) {
 		return getApiBaseUrl();
 	}
 
