@@ -102,9 +102,6 @@ export const InfoBox = styled.div<{
 		}
 		ul {
 			li {
-				display: flex;
-				align-items: start;
-				gap: 0.25rem;
 				margin-bottom: 0.25rem;
 				${({ $isDesktop }) =>
 					$isDesktop
@@ -113,6 +110,19 @@ export const InfoBox = styled.div<{
 				position: relative;
 				padding-left: ${({ $isSingleItem }) =>
 					$isSingleItem ? '0' : '0.625rem'};
+
+				a {
+					${({ $isDesktop }) =>
+						$isDesktop
+							? getFontDetailsByLabel(
+									TYPE_LABELS.PARAGRAPH_MEDIUM,
+							  )
+							: getFontDetailsByLabel(
+									TYPE_LABELS.PARAGRAPH_REGULAR,
+							  )};
+					text-decoration: underline;
+				}
+
 				&::after {
 					content: '';
 					position: absolute;
@@ -121,6 +131,7 @@ export const InfoBox = styled.div<{
 					background: ${colors.GREY['44']};
 					margin: 0 auto;
 					left: 0;
+					top: 0;
 					margin-top: 0.55rem;
 					${({ $isSingleItem }) =>
 						$isSingleItem &&
