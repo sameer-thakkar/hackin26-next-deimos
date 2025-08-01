@@ -4189,6 +4189,9 @@ export const SIGN_IN_BANNER_IMAGE_URL = {
 	MOBILE: 'https://cdn-imgix.headout.com/assets/images/help-page/mweb-banner.png',
 };
 
+export const POMPEII_CHECK_IN_URL = (bookingId: string) =>
+	`https://pompeii-arrival-usher.lovable.app/checkin/?bookingId=${bookingId}`;
+
 /**
  * This is a mapping of discount codes to their allowed BIN numbers for card-specific discounts.
  * This is part of proj-visa-card-discounts project.

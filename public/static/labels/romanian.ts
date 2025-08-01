@@ -1333,6 +1333,7 @@ export const RO = {
 	PLEASE_SELECT_DATE: 'Vă rugăm să selectați o dată pentru a continua',
 	DISCOUNTED_SEATS_AVAILABLE: 'Date cu oferte speciale',
 	VOUCHER: {
+		CHECK_IN: 'Intrare',
 		DUMMY_CALLOUT_COPY:
 			'Acest bilet este doar pentru testare internă. Nu este disponibil pentru utilizare.',
 		BOOKING_ID: 'ID DE REZERVARE',

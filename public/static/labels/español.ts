@@ -1948,6 +1948,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Entrar',
 		DUMMY_CALLOUT_COPY:
 			'Esta entrada se ha generado para pruebas internas. No es válida para su uso.',
 		SCAN_TICKETS: 'Escanear entradas',

@@ -1961,6 +1961,7 @@ export const IT = {
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Entra',
 		DUMMY_CALLOUT_COPY:
 			'Questo biglietto è stato generato come test interno. Non è pertanto valido o utilizzabile.',
 		BOOKING_ID: 'Codice di Prenotazione',

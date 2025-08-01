@@ -1328,6 +1328,7 @@ const NO_STRINGS_MAP = {
 	PLEASE_SELECT_DATE: 'Velg en dato for å fortsette',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datoer med spesialtilbud',
 	VOUCHER: {
+		CHECK_IN: 'Inngang',
 		DUMMY_CALLOUT_COPY:
 			'Denne billetten er kun for interne testformål. Ikke tilgjengelig for bruk.',
 		BOOKING_ID: 'BESTILLINGS-ID',

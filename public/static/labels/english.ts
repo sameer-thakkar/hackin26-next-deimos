@@ -1704,6 +1704,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		PURCHASE_DATE: 'Purchase date',
 		DISCLAIMER_HEADING: 'Disclaimer',
 		PRICE: 'Price',
+		CHECK_IN: 'Check in',
 		DISCLAIMER_PARAGRAPH: `This ticket gives one person entry to the park(s) or the event indicated above.  It is only valid for the indicated date(s).
 		A non-dated ticket does not guarantee access to the park(s) in the event that the park is crowded on that day.
 		The person undertakes responsibility to comply with the Rules of Procedure of each zone posted at the entrance.

@@ -1954,6 +1954,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	DISCOUNTED_SEATS_AVAILABLE: 'Datas com ofertas especiais',
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Entrar',
 		BOOKING_ID: 'NÚMERO DA RESERVA',
 		DOWNLOAD_AND_SHOW: 'Baixar e mostrar ingresso',
 		YOUR_TICKET: 'Seu ingresso',

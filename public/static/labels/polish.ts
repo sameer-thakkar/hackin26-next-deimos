@@ -1328,6 +1328,7 @@ export const PL = {
 	PLEASE_SELECT_DATE: 'Wybierz datę, aby kontynuować',
 	DISCOUNTED_SEATS_AVAILABLE: 'Daty z ofertami specjalnymi',
 	VOUCHER: {
+		CHECK_IN: 'Wstęp',
 		DUMMY_CALLOUT_COPY:
 			'Ten bilet służy wyłącznie do celów testów wewnętrznych. Nie można go użyć.',
 		BOOKING_ID: 'ID REZERWACJI',

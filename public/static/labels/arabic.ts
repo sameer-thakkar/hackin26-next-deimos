@@ -1282,6 +1282,7 @@ export const AR = {
 	DISCOUNTED_SEATS_AVAILABLE: 'مواعيد بعروض خاصة',
 
 	VOUCHER: {
+		CHECK_IN: 'الدخول',
 		DUMMY_CALLOUT_COPY:
 			'هذه التذكرة مخصصة للاختبار الداخلي فقط. غير متوفر للاستخدام.',
 		BOOKING_ID: 'رقم الحجز',

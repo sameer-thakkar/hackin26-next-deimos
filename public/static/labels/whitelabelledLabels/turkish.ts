@@ -1334,6 +1334,7 @@ const TR_STRINGS_MAP = {
 	PLEASE_SELECT_DATE: 'Devam etmek için lütfen bir tarih seçin',
 	DISCOUNTED_SEATS_AVAILABLE: 'Özel teklifli tarihler',
 	VOUCHER: {
+		CHECK_IN: 'Giriş',
 		DUMMY_CALLOUT_COPY:
 			'Bu bilet yalnızca dahili test amaçlıdır. Kullanım amaçlı değildir.',
 		BOOKING_ID: 'REZERVASYON NUMARASI',

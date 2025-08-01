@@ -1329,6 +1329,7 @@ const SV_STRINGS_MAP = {
 	PLEASE_SELECT_DATE: 'Välj ett datum för att fortsätta',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datum med specialerbjudanden',
 	VOUCHER: {
+		CHECK_IN: 'Ingang',
 		DUMMY_CALLOUT_COPY:
 			'Denna biljett är endast avsedd för interna tester. Ej tillgänglig för användning.',
 		BOOKING_ID: 'BOKNINGS-ID',

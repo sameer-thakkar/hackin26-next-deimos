@@ -1882,6 +1882,7 @@ const DE_STRINGS_MAP = {
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Einchecken',
 		DUMMY_CALLOUT_COPY:
 			'Dieses Ticket ist nur für interne Testzwecke gedacht. Nicht verfügbar für den Gebrauch.',
 		BOOKING_ID: 'Buchungsnummer',

@@ -11,7 +11,7 @@ import {
 	RedemptionPolicies,
 	RedemptionTypeCalloutBanner,
 } from '@headout/aqua';
-import { Box, Text } from '@headout/eevee';
+import { Box, Button, Text } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
 
 import Logo from 'Containers/common/logo';
@@ -43,6 +43,7 @@ import {
 	timeConversion,
 } from 'Utils/voucherUtils';
 
+import { POMPEII_CHECK_IN_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { AdditionalInformation } from './AdditionalInformation';
@@ -161,6 +162,8 @@ const VoucherBody = ({
 	const isDisneyVoucher = metaData?.isDisneyVoucher ?? false;
 	const isChristmasRockettesVoucher =
 		metaData?.isChristmasRockettesVoucher ?? false;
+	const isPompeiiCheckInApplicable =
+		metaData?.isPompeiiCheckInApplicable ?? false;
 	const shouldShowPaxPrice =
 		isDisneyVoucher || (multiplePage && showPaxPriceForMultiPageVoucher);
 	const paxSellingPrice =
@@ -212,6 +215,10 @@ const VoucherBody = ({
 		);
 	}, [redemptionInstructionV2]);
 	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
+	const isCheckInApplicable =
+		isPompeiiCheckInApplicable &&
+		tourDate &&
+		dayjs(tourDate).isSame(dayjs(), 'day');
 	const {
 		toHide: hideProtectedTicket,
 		protectedUntil: hideUntilProtectedTicket,
@@ -364,7 +371,17 @@ const VoucherBody = ({
 					}
 				/>
 			</VoucherPaxDetails>
-
+			<Conditional if={isCheckInApplicable}>
+				<Button
+					primaryText={strings.VOUCHER.CHECK_IN}
+					as='button'
+					variant='primary'
+					className={css({ width: '100%', margin: '16px 0' })}
+					onClick={() => {
+						window.open(POMPEII_CHECK_IN_URL(bookingID), '_blank');
+					}}
+				/>
+			</Conditional>
 			<VoucherTicketContainer
 				data-testid='qaid-voucher-ticket-container'
 				$hideProtected={hideProtectedTicket}

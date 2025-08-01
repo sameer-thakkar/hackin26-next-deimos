@@ -1984,8 +1984,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Entrer',
 		TRACKING_LINK: 'Lien de suivi',
-
 		DUMMY_CALLOUT_COPY:
 			'Ce billet est uniquement prévu pour des tests en interne. Ne peut être utilisé.',
 		BOOKING_ID: 'Numéro de réservation',

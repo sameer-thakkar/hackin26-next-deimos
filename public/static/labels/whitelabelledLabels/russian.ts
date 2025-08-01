@@ -1339,6 +1339,7 @@ const RU_STRINGS_MAP = {
 	PLEASE_SELECT_DATE: 'Выберите дату, чтобы продолжить',
 	DISCOUNTED_SEATS_AVAILABLE: 'Даты со специальными предложениями',
 	VOUCHER: {
+		CHECK_IN: 'Вход',
 		DUMMY_CALLOUT_COPY:
 			'Этот билет предназначен исключительно для внутреннего тестирования. Недоступно для использования.',
 		BOOKING_ID: 'КОД БРОНИРОВАНИЯ',

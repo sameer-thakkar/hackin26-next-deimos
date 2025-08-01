@@ -1481,6 +1481,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Inchecken',
 		DUMMY_CALLOUT_COPY:
 			'Dit ticket is alleen voor interne testdoeleinden. Niet beschikbaar voor gebruik.',
 		BOOKING_ID: 'Bestellings-ID',

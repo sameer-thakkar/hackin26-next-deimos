@@ -938,6 +938,7 @@ export const KO = {
 	DISCOUNTED_SEATS_AVAILABLE: '특별 혜택 기간',
 
 	VOUCHER: {
+		CHECK_IN: '입장',
 		DUMMY_CALLOUT_COPY: '내부 테스트용 티켓입니다. 사용할 수 없습니다.',
 		BOOKING_ID: '예약 ID',
 		DOWNLOAD_AND_SHOW: '티켓 다운로드 및 확인',

@@ -1642,6 +1642,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	// ****************** Voucher Page ************************
 	VOUCHER: {
+		CHECK_IN: 'Check In',
 		DUMMY_CALLOUT_COPY:
 			'This ticket is for internal testing purpose only. Not available for use.',
 		BOOKING_ID: 'BOOKING ID',

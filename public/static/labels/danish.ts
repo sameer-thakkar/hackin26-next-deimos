@@ -1321,6 +1321,7 @@ export const DA = {
 	PLEASE_SELECT_DATE: 'Vælg en dato for at fortsætte',
 	DISCOUNTED_SEATS_AVAILABLE: 'Datoer med særtilbud',
 	VOUCHER: {
+		CHECK_IN: 'Indgang',
 		DUMMY_CALLOUT_COPY:
 			'Denne billet er kun til interne testformål. Ikke til almindelig brug.',
 		BOOKING_ID: 'BOOKING-ID',

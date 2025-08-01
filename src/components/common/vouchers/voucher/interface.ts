@@ -208,6 +208,7 @@ export interface TVoucherData {
 			isDisneyVoucher: boolean;
 			disneyBookingId?: string;
 			isChristmasRockettesVoucher?: boolean;
+			isPompeiiCheckInApplicable?: boolean;
 		};
 		multiplePage: boolean;
 		showPaxPriceForMultiPageVoucher: boolean;
