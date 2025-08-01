@@ -1172,8 +1172,14 @@ export const getBreadcrumbsForProductPage = ({
 		cityCode,
 		urlSlugs: cityUrlSlugs,
 	} = city;
-	const { primaryCategory, primarySubCategory, collectionsFromRoot } =
-		product;
+	const {
+		primaryCategory,
+		primarySubCategory,
+		collectionsFromRoot,
+		name,
+		urlSlugs,
+		url,
+	} = product;
 	const linkUrl = (collection: any) =>
 		`${getBaseUrl(host)}${collection?.urlSlugs?.[apiLang]}`;
 
@@ -1262,6 +1268,14 @@ export const getBreadcrumbsForProductPage = ({
 		linkTypes = linkTypes.concat(
 			collectionsFromRoot.map(() => 'Collection Page'),
 		);
+	}
+
+	// Add the current product as the final breadcrumb item (non-clickable)
+	if (name) {
+		linkTexts.push(name);
+		linkTitles.push(name);
+		linkUrls.push(urlSlugs[lang] ?? url);
+		linkTypes.push('Product Page');
 	}
 
 	return { linkUrls, linkTexts, linkTitles, linkTypes };

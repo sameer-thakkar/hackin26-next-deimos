@@ -74,6 +74,7 @@ jestPreviewConfigure({ autoPreview: true });
 
 window.IntersectionObserver = MockedObserver;
 Element.prototype.scrollIntoView = jest.fn();
+Element.prototype.scrollTo = jest.fn();
 Object.defineProperty(window, 'scrollTo', { value: jest.fn(), writable: true });
 Object.defineProperty(window, 'scroll', { value: jest.fn(), writable: true });
 Object.defineProperty(window, 'CSS', {
