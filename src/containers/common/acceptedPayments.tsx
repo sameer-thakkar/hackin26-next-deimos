@@ -1,11 +1,11 @@
 import React from 'react';
 
 import { Icon } from '@headout/eevee';
-import Affirm from '@headout/onix/web/ui/payment/AffirmCard';
 import Amex from '@headout/onix/web/ui/payment/Amex';
 import ApplePay from '@headout/onix/web/ui/payment/ApplePay';
 import Diners from '@headout/onix/web/ui/payment/DinersCard';
 import Discover from '@headout/onix/web/ui/payment/Discover';
+import FpxCard from '@headout/onix/web/ui/payment/FpxCard';
 import GPay from '@headout/onix/web/ui/payment/GPay';
 import IDeal from '@headout/onix/web/ui/payment/IDealCard';
 import Maestro from '@headout/onix/web/ui/payment/MaestroCard';
@@ -38,7 +38,7 @@ const ICON_LIST = {
 	DISCOVER: <Icon svg={Discover} />,
 	DINERS: <Icon svg={Diners} />,
 	IDEAL: <Icon svg={IDeal} />,
-	AFFIRM: <Icon svg={Affirm} />,
+	FPX: <Icon svg={FpxCard} />,
 };
 
 const AcceptedMethods = () => {

@@ -38,7 +38,7 @@
 		"@headout/eevee": "4.4.0",
 		"@headout/espeon": "2.20.1",
 		"@headout/fresh-aer": "2.7.3-3",
-		"@headout/onix": "^3.1.0",
+		"@headout/onix": "^4.0.3",
 		"@headout/pixie": "2.1.0",
 		"@newrelic/next": "^0.4.0",
 		"@next/bundle-analyzer": "^12.1.0",
