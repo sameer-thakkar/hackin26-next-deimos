@@ -216,9 +216,7 @@ const VoucherBody = ({
 	}, [redemptionInstructionV2]);
 	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
 	const isCheckInApplicable =
-		isPompeiiCheckInApplicable &&
-		tourDate &&
-		dayjs(tourDate).isSame(dayjs(), 'day');
+		tourDate && dayjs(tourDate).isSame(dayjs(), 'day');
 	const {
 		toHide: hideProtectedTicket,
 		protectedUntil: hideUntilProtectedTicket,
@@ -371,12 +369,27 @@ const VoucherBody = ({
 					}
 				/>
 			</VoucherPaxDetails>
-			<Conditional if={isCheckInApplicable}>
+			<Conditional if={isPompeiiCheckInApplicable}>
 				<Button
 					primaryText={strings.VOUCHER.CHECK_IN}
+					disabled={!isCheckInApplicable}
 					as='button'
 					variant='primary'
-					className={css({ width: '100%', margin: '16px 0' })}
+					color={
+						isCheckInApplicable
+							? 'core.primary.white'
+							: 'core.grey.600'
+					}
+					className={css({
+						width: '100%',
+						margin: '16px 0',
+						background: isCheckInApplicable
+							? 'core.primary.purps'
+							: 'core.grey.300',
+						borderColor: isCheckInApplicable
+							? 'core.primary.purps'
+							: 'core.grey.300 !important',
+					})}
 					onClick={() => {
 						window.open(POMPEII_CHECK_IN_URL(bookingID), '_blank');
 					}}
