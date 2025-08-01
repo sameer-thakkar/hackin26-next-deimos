@@ -100,6 +100,12 @@ export module MVoucher {
 		row: string;
 		seatNumber: string;
 		seatCode: string;
+		description: string;
+	}
+
+	export interface ISeatDescription {
+		seatInfo: string;
+		seatDescription: string;
 	}
 
 	export interface ISeatmapDetails {

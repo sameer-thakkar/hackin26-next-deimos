@@ -3784,4 +3784,5 @@ export const IT = {
 		},
 	},
 	MIN_PAX_ERROR: 'Seleziona almeno {0} persone per questa esperienza',
+	SEATS_INFO: 'Informazioni sui posti a sedere',
 };

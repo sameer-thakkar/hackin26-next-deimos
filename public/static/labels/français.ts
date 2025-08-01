@@ -3843,4 +3843,5 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	MIN_PAX_ERROR:
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
+	SEATS_INFO: 'Informations sur les places assises',
 };

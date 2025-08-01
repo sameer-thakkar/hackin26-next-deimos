@@ -3348,4 +3348,5 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'This card can’t be used with the offer. Please try an eligible Visa card or remove the coupon to continue.',
 	},
 	MIN_PAX_ERROR: 'Please select a minimum of {0} guests for the experience',
+	SEATS_INFO: 'Seats info',
 };

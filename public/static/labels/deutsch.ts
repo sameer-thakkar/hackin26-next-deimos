@@ -3722,4 +3722,5 @@ export const DE = {
 	},
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
+	SEATS_INFO: 'Informationen zu den Sitzplätzen',
 };

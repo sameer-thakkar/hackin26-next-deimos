@@ -20,6 +20,7 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DisneyVoucherDetails from 'Components/common/disneyVoucher/disneyVoucherDetails';
 import HelpNumbers from 'Components/common/helpNumbers/helpNumbers';
+import { NewLH1 } from 'Components/common/localizedTags/localizedHeading1';
 import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import { NewLH3 } from 'Components/common/localizedTags/localizedHeading3';
 import { NewLP } from 'Components/common/localizedTags/localizedParagraph';
@@ -35,6 +36,7 @@ import {
 	checkIfWalletTypeTickets,
 	getIsDurationFixed,
 	getPaxDetailString,
+	getSeatmapDescriptionInfo,
 	getSeatmapDetailString,
 	getTicket,
 	getValidity,
@@ -45,7 +47,7 @@ import { strings } from 'Constants/strings';
 
 import { AdditionalInformation } from './AdditionalInformation';
 import { ImageViewer } from './imageViewer';
-import type { TVoucherData } from './interface';
+import type { MVoucher, TVoucherData } from './interface';
 import {
 	ETourType,
 	TicketRedemptionMethods,
@@ -171,6 +173,7 @@ const VoucherBody = ({
 		? parentTourGroupName
 		: tourGroupName;
 	const hasStructuredRedemptionInstruction = !!redemptionInstructionV2;
+
 	const getVoucherTicketHeading = (): string => {
 		switch (true) {
 			case tourType === ETourType.AIRPORT_TRANSFER:
@@ -220,6 +223,8 @@ const VoucherBody = ({
 			bookingInsurance,
 		}) || {};
 
+	const seatsDescriptionInfo: Array<MVoucher.ISeatDescription> =
+		getSeatmapDescriptionInfo(seatmapDetails);
 	return (
 		<VoucherContainer data-testid='qaid-voucher-container'>
 			<VoucherLogoContainer data-testid='qaid-voucher-logo-container'>
@@ -488,6 +493,38 @@ const VoucherBody = ({
 					/>
 				</Conditional>
 			</VoucherTicketContainer>
+
+			<Conditional if={seatsDescriptionInfo?.length}>
+				<div>
+					<NewLH1
+						textStyle='subheading.large'
+						color='semantic.text.grey.1'
+						style={{ marginTop: '24px', marginBottom: '12px' }}
+					>
+						{strings.SEATS_INFO}
+					</NewLH1>
+					{seatsDescriptionInfo?.map(
+						(
+							seatDetails: MVoucher.ISeatDescription,
+							index: number,
+						) => {
+							const { seatInfo, seatDescription } =
+								seatDetails || {};
+							return (
+								<NewLH2
+									key={index}
+									textStyle='ui.label.small'
+									color='semantic.text.grey.2'
+									style={{ marginBottom: '8px' }}
+								>
+									{seatInfo}: {seatDescription}
+								</NewLH2>
+							);
+						},
+					)}
+				</div>
+			</Conditional>
+
 			<Conditional
 				if={extraInformationHtml && !hasStructuredRedemptionInstruction}
 			>

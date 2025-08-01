@@ -3785,4 +3785,5 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
+	SEATS_INFO: 'Información sobre los asientos',
 };

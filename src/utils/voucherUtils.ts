@@ -60,6 +60,29 @@ export const getSeatmapDetailString = (
 	return seatmapDetailString;
 };
 
+export const getSeatmapDescriptionInfo = (
+	seatmapDetails: Array<MVoucher.ISeatmapDetails>,
+) => {
+	if (!seatmapDetails) return [];
+
+	const seatsDescriptionInfo: Array<MVoucher.ISeatDescription> = [];
+
+	seatmapDetails.forEach(seat => {
+		const { sectionName, seatDetails } = seat || {};
+		seatDetails.forEach(seatDetail => {
+			const { row, seatNumber, description } = seatDetail || {};
+			if (description) {
+				seatsDescriptionInfo.push({
+					seatInfo: `${sectionName}, ${row}${seatNumber}`,
+					seatDescription: description,
+				});
+			}
+		});
+	});
+
+	return seatsDescriptionInfo;
+};
+
 export const timeConversion = (milliseconds: number) => {
 	const hours = Math.floor(dayjs.duration(milliseconds).asHours());
 	const min = parseInt(dayjs.utc(milliseconds).format('mm'));
