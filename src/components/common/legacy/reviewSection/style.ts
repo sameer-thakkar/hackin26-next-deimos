@@ -13,7 +13,7 @@ import {
 	ReviewerCountryName,
 	ReviewWrapper,
 	StyledLinkWrapper,
-} from '../reviewElement/style';
+} from '../../reviewElement/style';
 
 export const Container = styled.div`
 	margin: auto auto 0;

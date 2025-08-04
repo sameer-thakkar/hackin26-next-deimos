@@ -174,7 +174,8 @@ const CityCategoryAdditionalContentSections = ({
 			<LazyComponent>
 				<ReviewSection
 					city={cityCode}
-					isDesktop={isDesktop}
+					lang={lang}
+					isMobile={!isDesktop}
 					categoryId={categoryId}
 					subCategoryId={subCategoryId}
 				/>

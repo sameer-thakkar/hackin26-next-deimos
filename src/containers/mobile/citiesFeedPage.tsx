@@ -16,9 +16,7 @@ import {
 	Heading as PersonaAffinityHeading,
 } from 'Containers/common/personaAffinity/entryBox/styles';
 
-import {
-	checkDropsEligibility,
-} from 'Components/common/appDrops/utils';
+import { checkDropsEligibility } from 'Components/common/appDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
 import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
@@ -29,10 +27,6 @@ import Heading from 'Components/common/heading';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import ReviewSection from 'Components/common/reviewSection';
-import {
-	Heading as ReviewHeading,
-	MobileCarousel,
-} from 'Components/common/reviewSection/style';
 import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
@@ -298,12 +292,6 @@ const CityPageWrapper = styled.div`
 		}
 		${SubCategoriesContainer} {
 			padding: 0 1rem;
-		}
-		${ReviewHeading} {
-			padding: 0 1rem;
-		}
-		${MobileCarousel} {
-			padding: 0 0.25rem;
 		}
 		.long-form-wrapper {
 			padding: 0 1rem 3rem !important;
@@ -761,7 +749,7 @@ const CitiesPageElements = ({
 				/>
 			</Conditional>
 			<Conditional if={!shouldShowRevampedCityPage}>
-				<ReviewSection city={cityCode} ratingPosition='right' />
+				<ReviewSection city={cityCode} lang={paramLang} isMobile />
 			</Conditional>
 			<div
 				className={'feed-container margin-bottom nearby-cities-section'}

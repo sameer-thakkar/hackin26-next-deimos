@@ -1,7 +1,7 @@
 import { sva } from '@headout/pixie/css';
 
 export const reviewSectionStylesRecipe = sva({
-	slots: ['root', 'headingContainer'],
+	slots: ['root', 'headingContainer', 'heading'],
 	base: {
 		root: {
 			display: 'flex',
@@ -13,7 +13,13 @@ export const reviewSectionStylesRecipe = sva({
 			'@media (min-width: 768px)': {
 				maxWidth: '[75rem]',
 				minWidth: '[62.5rem]',
-				margin: '[72px auto 74px]',
+				margin: '[72px auto 0]',
+			},
+
+			'@media (max-width: 768px)': {
+				width: ['100vw'],
+				padding: '0 token(spacing.space.16)',
+				overflow: 'hidden',
 			},
 		},
 		headingContainer: {
@@ -25,6 +31,9 @@ export const reviewSectionStylesRecipe = sva({
 				justifyContent: 'space-between',
 				width: '100%',
 			},
+		},
+		heading: {
+			maxWidth: 'calc(100% - 40px)',
 		},
 	},
 });

@@ -455,8 +455,8 @@ const CitiesPageElements = ({
 				<LazyComponent>
 					<ReviewSection
 						city={cityCode}
-						isDesktop
-						ratingPosition='right'
+						lang={lang}
+						isMobile={false}
 					/>
 				</LazyComponent>
 				<SpaceBlock space={4} />

@@ -5,7 +5,7 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { pill } from 'Containers/common/personaAffinity/entryBox/styles';
 
-import { GradientWrapper } from 'Components/common/reviewSection/style';
+import { GradientWrapper } from 'Components/common/legacy/reviewSection/style';
 import { disableActions } from 'Components/common/youtubeVideo/style';
 import { CarouselContainer } from 'Components/desktop/dynamicWidthContentCarousel';
 import { TopAttractionSectionWrapper } from 'Components/desktop/topAttractionSection';

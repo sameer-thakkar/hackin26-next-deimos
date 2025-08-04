@@ -36,13 +36,13 @@ importers:
         specifier: 4.4.0
         version: 4.4.0(@headout/pixie@2.1.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.20.1
-        version: 2.20.1(@headout/eevee@4.4.0(@headout/pixie@2.1.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.1.0)(@pandacss/dev@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3))(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)
+        specifier: 2.23.0
+        version: 2.23.0(@headout/eevee@4.4.0(@headout/pixie@2.1.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.1.0)(@pandacss/dev@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3))(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/onix':
-        specifier: ^4.0.3
+        specifier: 4.0.3
         version: 4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie':
         specifier: 2.1.0
@@ -1734,11 +1734,11 @@ packages:
       react: ^18.3.1
       react-dom: ^18.3.1
 
-  '@headout/espeon@2.20.1':
-    resolution: {integrity: sha512-kmoEaFaetQf/mrNv96ABGjVwY0V6Gm687TLpU2SA1enVNMPYfQvEeyaAq0ICOFMTdSUxkDXLtDxrvKCpFzg0ZA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.20.1/69c7e74c65819324611decb397935d2ba4e2e4ae}
+  '@headout/espeon@2.23.0':
+    resolution: {integrity: sha512-4ZTPTMj5xbaTNBoERY0VK0cQ1EHiFCq2D3bZgMU/HhENWda7unM+LrH4gCu/xg5RRcUGwajWtbMLu0UqkAkurg==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.23.0/04fa4f6ce2d28d9e6950a98485f362567d21f10a}
     peerDependencies:
-      '@headout/eevee': 4.1.1
-      '@headout/onix': 4.0.2
+      '@headout/eevee': 4.3.0
+      '@headout/onix': 4.0.3
       '@headout/pixie': 2.1.0
       '@pandacss/dev': ^0.41.0
       leaflet: ^1.9.4
@@ -12374,7 +12374,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.20.1(@headout/eevee@4.4.0(@headout/pixie@2.1.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.1.0)(@pandacss/dev@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3))(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)':
+  '@headout/espeon@2.23.0(@headout/eevee@4.4.0(@headout/pixie@2.1.0)(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/onix@4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(@headout/pixie@2.1.0)(@pandacss/dev@0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3))(@types/react@18.3.5)(leaflet-defaulticon-compatibility@0.1.2)(leaflet@1.9.4)(next@14.2.28(@babel/core@7.26.0(supports-color@8.1.1))(@opentelemetry/api@1.9.0)(babel-plugin-macros@3.1.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(plyr@3.7.8)(react-dom@18.3.1(react@18.3.1))(react-pdf@5.2.0(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(webpack@5.94.0))(react@18.3.1)(swiper@11.1.14)(webpack@5.94.0)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28

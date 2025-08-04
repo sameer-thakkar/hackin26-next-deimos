@@ -835,9 +835,9 @@ const CollectionsPage = ({
 				</LazyComponent>
 				<LazyComponent>
 					<ReviewSection
-						collection={id}
-						isDesktop
-						ratingPosition='right'
+						collectionId={id}
+						lang={lang}
+						isMobile={false}
 						city={
 							cityCode !== currentCityCode
 								? currentCityCode

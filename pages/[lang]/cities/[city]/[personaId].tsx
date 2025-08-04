@@ -185,7 +185,8 @@ const PersonaPage = ({
 				</Conditional>
 				<ReviewSection
 					city={cityCode}
-					isDesktop={isDesktop}
+					lang={lang}
+					isMobile={!isDesktop}
 					persona={personaId}
 				/>
 			</Conditional>

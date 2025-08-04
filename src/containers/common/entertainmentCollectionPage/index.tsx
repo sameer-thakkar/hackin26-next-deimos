@@ -3,13 +3,13 @@ import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import ChildCollectionSection from 'Containers/common/entertainmentCollectionPage/components/childCollectionSection';
-import ReviewSection from 'Containers/common/entertainmentCollectionPage/components/reviewSection';
 import TopShows from 'Containers/common/entertainmentCollectionPage/components/topShows';
 
 import Conditional from 'Components/common/conditional';
 import CuratedCollectionHeader from 'Components/common/curatedCollectionHeader';
 import type { TCuratedCollectionHeaderProps } from 'Components/common/curatedCollectionHeader/types';
 import LazyComponent from 'Components/common/lazyComponent';
+import ReviewSection from 'Components/common/reviewSection';
 // Static imports to prevent flickering in first fold
 import DesktopSectionsTabCarousel from 'Components/desktop/sectionsTabCarousel';
 import MobileSectionsTabCarousel from 'Components/mobile/sectionsTabCarousel';

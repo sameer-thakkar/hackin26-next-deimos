@@ -10,7 +10,7 @@ import { illustrationStyle } from 'Containers/mobile/citiesFeedPage';
 import TravelGuidesBlog from 'Containers/mobile/travelGuidesBlog';
 
 import Conditional from 'Components/common/conditional';
-import ReviewSection from 'Components/common/reviewSection';
+import ReviewSection from 'Components/common/legacy/reviewSection';
 
 import ButtonLoader from 'Assets/svg/buttonLoader';
 import HeartEnvelope from 'Assets/svg/heartEnvelope';

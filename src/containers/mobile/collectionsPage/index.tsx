@@ -29,10 +29,6 @@ import {
 	StyledMwebCarousel,
 } from 'Components/common/proTipsSection/styles';
 import RenderOneOf from 'Components/common/renderOneOf';
-import {
-	Heading as ReviewSectionHeading,
-	MobileCarousel,
-} from 'Components/common/reviewSection/style';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import CollectionDescriptionSwipesheet from 'Components/mobile/collectionDescriptionSwipesheet';
 import CollectionOverview from 'Components/mobile/collectionOverview';
@@ -298,13 +294,8 @@ const CollectionWrapper = styled.div`
 		margin-left: 1rem !important;
 	}
 
-	${ReviewSectionHeading},
 	${SubCategoriesContainer} {
 		padding: 0 1rem;
-	}
-
-	${MobileCarousel} {
-		padding: 0 0.25rem;
 	}
 
 	.product-list-wrapper .product-grid-wrapper {
@@ -1369,8 +1360,9 @@ const CollectionsPage = ({
 			</LazyComponent>
 			<LazyComponent>
 				<ReviewSection
-					collection={id}
-					ratingPosition='right'
+					collectionId={id}
+					isMobile
+					lang={lang}
 					city={cityCode !== currentCityCode ? currentCityCode : null}
 				/>
 			</LazyComponent>
