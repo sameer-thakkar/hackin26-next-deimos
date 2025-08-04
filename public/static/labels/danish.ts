@@ -755,7 +755,7 @@ export const DA = {
 		'Har du spørgsmål? Chat direkte med vores eksperter døgnet rundt',
 	CMN_NEW: 'Nyhed',
 	CMN_UNAVAILABLE: 'Ikke tilgængelig',
-	FROM: 'from',
+	FROM: 'fra',
 	CMN_SAVE_UPTO_PERCENT: 'Spar op til {0} %',
 	CMN_NOTE: 'BEMÆRK:',
 	CMN_NEXT: 'NÆSTE',

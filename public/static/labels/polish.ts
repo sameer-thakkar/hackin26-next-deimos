@@ -767,7 +767,7 @@ export const PL = {
 	CMN_LIVE_CHAT: 'Masz pytanie? Czatuj na żywo z naszymi ekspertami 24/7',
 	CMN_NEW: 'Nowość',
 	CMN_UNAVAILABLE: 'Niedostępne',
-	FROM: 'from',
+	FROM: 'od',
 	CMN_SAVE_UPTO_PERCENT: 'Zaoszczędź do {0}%',
 	CMN_NOTE: 'UWAGA:',
 	CMN_NEXT: 'DALEJ',

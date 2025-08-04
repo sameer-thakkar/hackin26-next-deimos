@@ -768,7 +768,7 @@ export const RU = {
 	CMN_LIVE_CHAT: 'Есть вопросы? Живой чат с нашими экспертами 24/7',
 	CMN_NEW: 'Новое',
 	CMN_UNAVAILABLE: 'Недоступно',
-	FROM: 'from',
+	FROM: 'от',
 	CMN_SAVE_UPTO_PERCENT: 'Экономия до {0} %',
 	CMN_NOTE: 'ПРИМЕЧАНИЕ:',
 	CMN_NEXT: 'ДАЛЕЕ',

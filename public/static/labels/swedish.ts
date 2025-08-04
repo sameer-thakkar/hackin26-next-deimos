@@ -757,7 +757,7 @@ export const SV = {
 		'Har du någon fråga? Livechatta med våra experter dygnet runt',
 	CMN_NEW: 'Ny',
 	CMN_UNAVAILABLE: 'Ej tillgänglig',
-	FROM: 'from',
+	FROM: 'från',
 	CMN_SAVE_UPTO_PERCENT: 'Få upp till {0} % rabatt',
 	CMN_NOTE: 'OBS!',
 	CMN_NEXT: 'NÄSTA',

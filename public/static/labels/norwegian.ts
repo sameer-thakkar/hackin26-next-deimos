@@ -752,7 +752,7 @@ export const NO = {
 	CMN_LIVE_CHAT: 'Har du et spørsmål? Chat med ekspertene våre døgnet rundt',
 	CMN_NEW: 'Nyhet',
 	CMN_UNAVAILABLE: 'Ikke tilgjengelig',
-	FROM: 'from',
+	FROM: 'fra',
 	CMN_SAVE_UPTO_PERCENT: 'Spar opptil {0} %',
 	CMN_NOTE: 'MERK:',
 	CMN_NEXT: 'NESTE',

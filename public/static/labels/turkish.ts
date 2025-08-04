@@ -759,7 +759,7 @@ export const TR = {
 		'Bir sorunuz mu var? Uzmanlarımızla 7/24 canlı destek üzerinden iletişime geçin',
 	CMN_NEW: 'Yeni',
 	CMN_UNAVAILABLE: 'Bulunamadı',
-	FROM: 'from',
+	FROM: 'başlangıç fiyatı',
 	CMN_SAVE_UPTO_PERCENT: '%{0} oranına varan tasarruf imkanı',
 	CMN_NOTE: 'NOT:',
 	CMN_NEXT: 'SONRAKİ',

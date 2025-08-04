@@ -763,7 +763,7 @@ export const RO = {
 	CMN_LIVE_CHAT: 'Aveți o întrebare? Chat live cu experții noștri 24/7',
 	CMN_NEW: 'Nou',
 	CMN_UNAVAILABLE: 'Indisponibil',
-	FROM: 'from',
+	FROM: 'de la',
 	CMN_SAVE_UPTO_PERCENT: 'Economisiți până la {0}%',
 	CMN_NOTE: 'NOTĂ:',
 	CMN_NEXT: 'URMĂTORUL',
