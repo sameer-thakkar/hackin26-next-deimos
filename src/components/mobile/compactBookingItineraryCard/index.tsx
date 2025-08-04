@@ -75,6 +75,13 @@ const GradientOverlay = styled.div`
 		rgba(17, 17, 17, 1) 100%
 	);
 	z-index: 1;
+
+	&::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: rgba(0, 0, 0, 0.3);
+	}
 `;
 
 const FallbackBackground = styled(Cover)`
