@@ -703,6 +703,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		CURRENCY: 'El cargo a tu tarjeta se realizará en {0}',
 		DESCRIPTION:
 			'El precio que se muestra aquí está en {0} conforme al tipo de cambio vigente. El cargo a tu tarjeta se realizará en {1}.',
+		YOU_PAY: 'Pagarás {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'El pago en {0} evita cualquier cargo bancario adicional.',
 	},
 
 	CP_TOTAL_PAYABLE: 'Total a pagar',

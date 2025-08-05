@@ -54,6 +54,16 @@ const PT_STRINGS_MAP = {
 			'Em busca de um presente perfeito para seus entes queridos que seja incrível, fácil de comprar e seguro? Já encontramos para você!',
 		CTA: 'Vamos lá',
 	},
+
+	CP_BILLABLE: {
+		CURRENCY: 'A compra será cobrada em {0}',
+		DESCRIPTION:
+			'O preço indicado está em {0} de acordo com a taxa de conversão atual. Seu cartão será cobrado em {1}.',
+		YOU_PAY: 'Você pagará {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Pagar em {0} te ajuda a evitar taxas bancárias extras.',
+	},
+
 	/* ************* Tourlist Page *************** */
 	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: 'Mais populares',
@@ -688,12 +698,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		line1: 'Esta experiência vem com uma recompensa em cashback',
 		line2: 'O valor em cashback será automaticamente adicionado a sua conta da #{domainCapitalised} e poderá ser utilizado na sua próxima reserva com a #{domainCapitalised}.',
 		line3: 'Você precisa fazer login para ter acesso a esta oferta.',
-	},
-
-	CP_BILLABLE: {
-		CURRENCY: 'A compra será cobrada em {0}',
-		DESCRIPTION:
-			'O preço indicado está em {0} de acordo com a taxa de conversão atual. Seu cartão será cobrado em {1}.',
 	},
 
 	CP_TOTAL_PAYABLE: 'Total a pagar',

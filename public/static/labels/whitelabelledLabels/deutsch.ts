@@ -647,6 +647,9 @@ const DE_STRINGS_MAP = {
 		CURRENCY: 'Ihre Kreditkarte wird in {0} belastet',
 		DESCRIPTION:
 			'Der hier angegebene Preis ist in {0} gemäß dem aktuellen Umrechnungskurs. Ihre Karte wird in {1} belastet.',
+		YOU_PAY: 'Sie zahlen {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Die Zahlung in {0} vermeidet zusätzliche Bankgebühren.',
 	},
 
 	CP_TOTAL_PAYABLE: 'Gesamtbetrag',

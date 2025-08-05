@@ -719,6 +719,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		CURRENCY: 'Votre carte sera débitée en {0}',
 		DESCRIPTION:
 			'Le prix indiqué ici est en {0} selon le taux de conversion actuel. Votre carte sera débitée en {1}.',
+		YOU_PAY: 'Vous paierez {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			"Le paiement en {0} vous permet d'éviter les frais bancaires supplémentaires.",
 	},
 
 	CP_TOTAL_PAYABLE: 'Total à payer',
