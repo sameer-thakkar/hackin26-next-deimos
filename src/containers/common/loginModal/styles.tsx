@@ -2,9 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { css, cva } from '@headout/pixie/css';
-
-import { LOGIN_MODAL_FLOW_TYPE } from 'Constants/constants';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -175,25 +173,11 @@ export const LoginModalWrapper = styled.div`
 	}
 `;
 
-export const titleStyles = cva({
-	base: {
-		textStyle: 'heading.medium',
-		paddingBottom: '0.75rem',
-		'@media (max-width: 768px)': {
-			textStyle: 'heading.regular',
-		},
-	},
-	variants: {
-		flowType: {
-			[LOGIN_MODAL_FLOW_TYPE.AI_ITINERARY]: {
-				paddingBottom: '0',
-				marginTop: 'space.16',
-				color: 'semantic.text.grey.1',
-				'@media (max-width: 768px)': {
-					textStyle: 'heading.medium',
-				},
-			},
-		},
+export const titleStyles = css({
+	textStyle: 'heading.medium',
+	paddingBottom: 'space.12',
+	'@media (max-width: 768px)': {
+		textStyle: 'heading.regular',
 	},
 });
 
@@ -201,6 +185,6 @@ export const subtitleStyles = css({
 	textStyle: 'ui.label.medium',
 	'@media (max-width: 768px)': {
 		textStyle: 'ui.label.small',
-		paddingTop: '0.75rem',
+		paddingTop: 'space.12',
 	},
 });

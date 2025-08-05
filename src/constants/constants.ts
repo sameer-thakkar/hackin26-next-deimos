@@ -2840,13 +2840,6 @@ export const NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP: {
 	fr: ['PARIS'],
 	it: ['ROME'],
 };
-export const AI_ITINERARY_EXPERIMENT_CITIES = [
-	'DUBAI',
-	'SINGAPORE',
-	'LONDON',
-	'FLORENCE',
-	'BARCELONA',
-];
 
 export type TNewExperienceCardWidget = {
 	title: string;
@@ -4132,10 +4125,6 @@ export const LEGAL_ENTITY_REGIONS = {
 	EU: 'European Union',
 	AUS: 'Australia',
 	ROW: '',
-};
-
-export const LOGIN_MODAL_FLOW_TYPE = {
-	AI_ITINERARY: 'aiItinerary',
 };
 
 export const ENTERTAINMENT_COLLECTION_IDS = [167, 24];

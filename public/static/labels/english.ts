@@ -3292,29 +3292,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 
 	SUCCESSFULLY_SIGNED_IN: 'You have successfully signed in!',
 	SIGN_IN_FAILED: 'Sign-in failed. Please try again.',
-	AI_ITINERARY: {
-		TITLE: 'AI-crafted {0} itinerary ',
-		CAPTION: 'Personalized experience, just a tap away.',
-		SIGN_IN_SHEET_TITLE: 'Unlock your free AI-crafted itinerary now',
-		DEFAULT_PROMPT: 'Best of {0} in 3 days ',
-		INPUT_PLACEHOLDER: 'Ask anything about {0}',
-		CTA_LABEL: 'Plan my trip',
-		PROMPTS: [
-			'Local {0} secrets',
-			'{0} trip with kids in 4 days',
-			'Luxury day on a budget in {0}',
-			'Romantic getaway in {0}',
-			'Adventure spots in {0}',
-			'{0} on a budget',
-		],
-		ERRORS: {
-			EXCEEDED_REQUESTS:
-				'Exceeded request limit for now. Try again later.',
-			UNRELATED_PROMPT:
-				'Try putting an itinerary related request instead.',
-			SOMETHING_WENT_WRONG: 'Something went wrong. Please try again.',
-		},
-	},
 	COMBOS_EQUAL_PAX_ERROR:
 		'Please select the same number of guests in both the experiences',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Please select an option from below',

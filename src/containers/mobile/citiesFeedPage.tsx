@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -18,7 +18,6 @@ import {
 
 import { checkDropsEligibility } from 'Components/common/appDrops/utils';
 import { MobileBlogsContainer } from 'Components/common/blogsSection/styles';
-import { BrandLoader } from 'Components/common/brandLoader';
 import BreadCrumb from 'Components/common/breadCrumb';
 import { SubCategoriesContainer } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -31,7 +30,6 @@ import SearchBox from 'Components/common/searchBox';
 import ThingsToDoSection from 'Components/common/thingsToDoSection';
 import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
 import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/interface';
-import { checkAiItineraryEligibility } from 'Components/mobile/AiItineraryWidget/utils';
 import BannerCarousel from 'Components/mobile/bannerCarousel';
 import { StyledCollectionCardRating } from 'Components/mobile/collectionCard/styles';
 import ExpandedCategoryView from 'Components/mobile/expandedCategoryView';
@@ -75,7 +73,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	isBot,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -112,12 +109,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import CityBanner from './cityBanner';
 import RecentlyViewedProductList from './recentlyViewedListWrapper';
-
-const AiItineraryWidget = dynamic(() =>
-	import(
-		/* webpackChunkName: 'AiItineraryWidget' */ 'Components/mobile/AiItineraryWidget'
-	).then(mod => mod.AiItineraryWidget),
-);
 
 const DropsExitIntent = dynamic(() =>
 	import(
@@ -398,19 +389,10 @@ const CitiesPageElements = ({
 	shouldShowPersonaSection,
 	onOverrideLazyload,
 }: any) => {
-	const isUser = useSelector(state => !isBot(state));
 	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
 		pageType,
 		cityCode,
 		paramLang,
-	});
-
-	const shouldResolveAiItineraryVariant =
-		isUser && checkAiItineraryEligibility(paramLang, cityCode);
-
-	const aiItineraryVariant = useABTesting({
-		shouldResolveVariant: shouldResolveAiItineraryVariant,
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.TOFU_AI_ITINERARY_EXPERIMENT,
 	});
 
 	const mWebDropsVariant = useABTesting({
@@ -471,13 +453,6 @@ const CitiesPageElements = ({
 	};
 
 	if (!citiesMap) return null;
-
-	if (shouldResolveAiItineraryVariant && aiItineraryVariant === null) {
-		return <BrandLoader isLoading />;
-	}
-	const shouldShowAiItinerary =
-		shouldResolveAiItineraryVariant &&
-		aiItineraryVariant === VARIANTS.TREATMENT;
 
 	const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
 		cityCode?.toUpperCase(),
@@ -576,21 +551,6 @@ const CitiesPageElements = ({
 					/>
 				</Conditional>
 				<Conditional if={shouldShowRevampedCityPage}>
-					<Conditional if={shouldShowAiItinerary}>
-						<TrackScrollIntoView
-							callback={trackSectionViews(
-								ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,
-								CITY_PAGE.AI_CONCIERGE,
-							)}
-						>
-							<div className='core-section-header-container'>
-								<AiItineraryWidget
-									cityCode={cityCode}
-									cityDisplayName={cityDisplayName}
-								/>
-							</div>
-						</TrackScrollIntoView>
-					</Conditional>
 					<ItinerariesBlogSection
 						onScrollIntoView={trackSectionViews(
 							ANALYTICS_EVENTS.CITY_PAGE.SECTION_VIEWED,

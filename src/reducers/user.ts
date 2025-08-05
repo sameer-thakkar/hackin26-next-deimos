@@ -121,11 +121,6 @@ const isSaveCardFlowEnabled = (state: any, action: any) => ({
 	isSaveCardFlowEnabled: action.isSaveCardFlowEnabled,
 });
 
-const setLoginModalFlowType = (state: any, action: any) => ({
-	...state,
-	loginModalFlowType: action.flowType,
-});
-
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
 export const userStore = (state = initialStateReducer, action) => {
 	switch (action.type) {
@@ -170,9 +165,6 @@ export const userStore = (state = initialStateReducer, action) => {
 		}
 		case ActionTypes.SET_SANDBOX_ID: {
 			return setSandboxID(state, action);
-		}
-		case ActionTypes.SET_LOGIN_MODAL_FLOW_TYPE: {
-			return setLoginModalFlowType(state, action);
 		}
 		default:
 			return state;
