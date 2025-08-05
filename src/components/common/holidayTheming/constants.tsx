@@ -1,5 +1,3 @@
-import { MARKET_WISE_COUNTRIES } from 'Constants/constants';
-
 import type { IHolidayIllustrationProps, IHolidayProps } from './interface';
 
 export const HOLIDAY_ILLUSTRATIONS: Record<
@@ -25,10 +23,10 @@ export const HOLIDAY_ILLUSTRATIONS: Record<
 };
 
 export const HOLIDAY_CONFIG_LIST: Record<string, IHolidayProps> = {
-	US_INDEPENDENCE: {
+	KSC_CELEBRATION: {
 		illustration: HOLIDAY_ILLUSTRATIONS.US_INDEPENDENCE,
-		startDate: '2025-06-28',
-		endDate: '2025-07-05',
-		includedCountries: MARKET_WISE_COUNTRIES.AMERICA,
+		startDate: '2025-08-01',
+		endDate: '2025-12-30',
+		includedCollectionIDs: [3111],
 	},
 };

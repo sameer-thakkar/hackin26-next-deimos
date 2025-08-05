@@ -24,7 +24,8 @@ export interface IHolidayIllustrationProps {
 
 export interface IHolidayProps {
 	illustration: IHolidayIllustrationProps | null;
-	includedCountries: string[];
+	includedCountries?: string[];
+	includedCollectionIDs?: number[];
 	startDate: string;
 	endDate: string;
 }

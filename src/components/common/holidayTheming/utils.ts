@@ -15,12 +15,14 @@ import { HOLIDAY_CONFIG_LIST } from './constants';
  */
 export const shouldExcludeHolidayTheming = (
 	country: string,
-	includedCountries: string[],
+	includedCountries?: string[],
+	includedCollectionIDs?: number[],
 	primaryCollectionId?: number,
 	startDate?: string,
 	endDate?: string,
 ) => {
-	if (!country) return true;
+	if (!country && !primaryCollectionId) return true;
+
 	const today = dayjs();
 	if (
 		!!startDate &&
@@ -36,10 +38,20 @@ export const shouldExcludeHolidayTheming = (
 	)
 		return true;
 
+	// If this holiday explicitly targets a collection and the current collection matches,
+	// we should NOT exclude, regardless of country/includedCountries.
+	if (
+		primaryCollectionId &&
+		Array.isArray(includedCollectionIDs) &&
+		includedCollectionIDs.length > 0 &&
+		includedCollectionIDs.includes(primaryCollectionId)
+	) {
+		return false;
+	}
+
 	return (
-		!!country &&
-		!!includedCountries.length &&
-		!includedCountries.includes(country)
+		!country ||
+		!(includedCountries?.length && includedCountries.includes(country))
 	);
 };
 
@@ -51,6 +63,7 @@ export const getActiveHolidayTheme = (
 		const shouldExclude = shouldExcludeHolidayTheming(
 			country,
 			holiday.includedCountries,
+			holiday.includedCollectionIDs,
 			primaryCollectionId,
 			holiday.startDate,
 			holiday.endDate,
