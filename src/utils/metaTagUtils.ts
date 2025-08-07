@@ -95,7 +95,7 @@ export const getListPageScriptMeta = ({
 	const cities = state.productList;
 	const apiLang = getApiString(lang);
 	let itemList = {
-		'@context': 'http://www.schema.org',
+		'@context': 'https://schema.org',
 		'@type': 'ItemList',
 		itemListElement: [],
 	};
@@ -103,16 +103,62 @@ export const getListPageScriptMeta = ({
 		Object.keys(cities[city]).forEach(listSelectorId => {
 			let productIdList = cities[city][listSelectorId]['productIdList'];
 			(itemList as any).numberOfItems = productIdList.length;
-			productIdList.map((productId: any, index: any) => {
+			productIdList.forEach((productId: any, index: any) => {
+				const productCard = listSelectorId.includes('pf-')
+					? getProductCardV2(state, productId)
+					: getProductCard(state, productId);
+
+				if (!productCard) return; // Skip if product not found
+
+				const item = {
+					'@type': 'Event',
+					name:
+						productCard.displayName ||
+						productCard.name ||
+						productCard.title ||
+						'',
+					image:
+						productCard.imageUrl ||
+						productCard.medias?.[0]?.url ||
+						'',
+					url:
+						productCard.urlSlug ||
+						productCard.urlSlugs?.[apiLang] ||
+						'',
+					...(productCard.listingPrice && {
+						offers: {
+							'@type': 'Offer',
+							price: productCard.listingPrice.finalPrice,
+							priceCurrency:
+								productCard.listingPrice.currencyCode,
+							availability: 'https://schema.org/InStock',
+						},
+					}),
+					// for old response type
+					...(productCard.reviewsDetails?.ratingsCount > 0 && {
+						aggregateRating: {
+							'@type': 'AggregateRating',
+							ratingValue:
+								productCard.reviewsDetails.averageRating,
+							reviewCount:
+								productCard.reviewsDetails.ratingsCount,
+						},
+					}),
+					// for new response type
+					...(productCard.ratings?.count > 0 && {
+						aggregateRating: {
+							'@type': 'AggregateRating',
+							ratingValue: productCard.ratings?.value,
+							reviewCount: productCard.ratings?.count,
+						},
+					}),
+				};
+
 				// @ts-expect-error
 				itemList.itemListElement.push({
 					'@type': 'ListItem',
 					position: index + 1,
-					url: listSelectorId.includes('pf-')
-						? getProductCardV2(state, productId).urlSlug
-						: getProductCard(state, productId).urlSlug
-						? getProductCard(state, productId).urlSlug
-						: getProductCard(state, productId).urlSlugs?.[apiLang],
+					item,
 				});
 			});
 		});
