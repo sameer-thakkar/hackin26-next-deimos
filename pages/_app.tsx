@@ -15,6 +15,8 @@ import { StyleSheetManager } from 'styled-components';
 import { ErrorCode, renderError } from 'Server/errors';
 import { initializeClarity } from 'Server/initializeTrackingScripts';
 
+import ExperimentProvider from 'HOC/experimentProvider';
+
 import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 
@@ -26,7 +28,9 @@ import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import { getAndSetExperiment } from 'Hooks/useGetSetExperiment';
+import {
+	getAndSetExperiment,
+} from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -870,110 +874,118 @@ class AppElementsClass extends App<Props> {
 			>
 				<QueryClientProvider client={queryClient}>
 					<Provider store={store}>
-						{this.getLanguageBasedGlobalStyling(lang)}
-						{(isCheckoutPage || isPaymentRetryPage) && (
-							<ReactSelectStyles />
-						)}
-						<AccessibilityGlobalStyle />
-						<GlobalFocusStyle />
-						<AquaGlobalStyleObject />
-						<Analytics host={host} />
-						<ProductCardProvider>
-							<Conditional if={hsidReady}>
-								<SiftAnalytics cookies={cookies} />
-							</Conditional>
-							<Conditional
-								if={
-									!isSignedIn(cookies) &&
-									!isBookingPage &&
-									!isPaymentRetryPage &&
-									!isWhitelabelledHost
-								}
-							>
-								<GoogleOneTapSignin />
-							</Conditional>
-							<Conditional if={!pageLoaded}>
-								<BrandLoader isLoading />
-							</Conditional>
-							<Notifications
-								key='notifications'
-								isDesktop={PlatformUtils.isDesktop()}
-							/>
-							<NotificationToast />
-							<ConditionalBiLinkBanner
-								showBiLinkBanner={
-									!isBiLinkGeneratorPage && pageLoaded
-								}
-								location={location}
-								setShowTimerPopUp={this.setShowTimerPopUp}
-							/>
-							<Conditional if={pageLoaded && !hideCommonHeader}>
-								<CommonHeader currentPage={currentPage} />
-							</Conditional>
-
-							<ZendeskChat
-								isBot={isBot}
-								location={location}
-								isZendeskChatEnabled={isZendeskChatEnabled}
-							/>
-
-							<Conditional if={showComponent && pageLoaded}>
-								<main
-									key='content-main'
-									className={
-										PlatformUtils.isDesktop()
-											? headerClassDesktop
-											: headerClassMobile
+						<ExperimentProvider>
+							{this.getLanguageBasedGlobalStyling(lang)}
+							{(isCheckoutPage || isPaymentRetryPage) && (
+								<ReactSelectStyles />
+							)}
+							<AccessibilityGlobalStyle />
+							<GlobalFocusStyle />
+							<AquaGlobalStyleObject />
+							<Analytics host={host} />
+							<ProductCardProvider>
+								<Conditional if={hsidReady}>
+									<SiftAnalytics cookies={cookies} />
+								</Conditional>
+								<Conditional
+									if={
+										!isSignedIn(cookies) &&
+										!isBookingPage &&
+										!isPaymentRetryPage &&
+										!isWhitelabelledHost
 									}
-									// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-									ref={this.selfRef}
 								>
-									<Component
-										{...pageProps}
-										deviceType={deviceType}
-									/>
-								</main>
-							</Conditional>
-
-							<Conditional
-								if={!showComponent && serverStatusCode}
-							>
-								<Error
-									statusCode={serverStatusCode}
-									location={location}
-									query={location?.query}
-									err={err}
+									<GoogleOneTapSignin />
+								</Conditional>
+								<Conditional if={!pageLoaded}>
+									<BrandLoader isLoading />
+								</Conditional>
+								<Notifications
+									key='notifications'
+									isDesktop={PlatformUtils.isDesktop()}
 								/>
-							</Conditional>
-							<Conditional if={!isBiLinkGeneratorPage}>
-								<BiLinkPopup
-									showTimerPopUp={showTimerPopUp}
+								<NotificationToast />
+								<ConditionalBiLinkBanner
+									showBiLinkBanner={
+										!isBiLinkGeneratorPage && pageLoaded
+									}
+									location={location}
 									setShowTimerPopUp={this.setShowTimerPopUp}
 								/>
-							</Conditional>
-
-							<HasOffers key='has-offers' />
-
-							<Conditional if={pageLoaded && !hideCommonFooter}>
-								<Conditional if={!hideWhyHeadoutStrip}>
-									<WhyHeadoutStrip key='whyHeadoutStrip' />
+								<Conditional
+									if={pageLoaded && !hideCommonHeader}
+								>
+									<CommonHeader currentPage={currentPage} />
 								</Conditional>
-								<Footer />
+
+								<ZendeskChat
+									isBot={isBot}
+									location={location}
+									isZendeskChatEnabled={isZendeskChatEnabled}
+								/>
+
+								<Conditional if={showComponent && pageLoaded}>
+									<main
+										key='content-main'
+										className={
+											PlatformUtils.isDesktop()
+												? headerClassDesktop
+												: headerClassMobile
+										}
+										// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+										ref={this.selfRef}
+									>
+										<Component
+											{...pageProps}
+											deviceType={deviceType}
+										/>
+									</main>
+								</Conditional>
+
+								<Conditional
+									if={!showComponent && serverStatusCode}
+								>
+									<Error
+										statusCode={serverStatusCode}
+										location={location}
+										query={location?.query}
+										err={err}
+									/>
+								</Conditional>
+								<Conditional if={!isBiLinkGeneratorPage}>
+									<BiLinkPopup
+										showTimerPopUp={showTimerPopUp}
+										setShowTimerPopUp={
+											this.setShowTimerPopUp
+										}
+									/>
+								</Conditional>
+
+								<HasOffers key='has-offers' />
+
+								<Conditional
+									if={pageLoaded && !hideCommonFooter}
+								>
+									<Conditional if={!hideWhyHeadoutStrip}>
+										<WhyHeadoutStrip key='whyHeadoutStrip' />
+									</Conditional>
+									<Footer />
+								</Conditional>
+								<ServiceWorker key='service-worker' />
+								<LoginModal location={location} />
+							</ProductCardProvider>
+							<Conditional if={typeof window !== 'undefined'}>
+								<HeadoutSessionIdSetterComponent />
 							</Conditional>
-							<ServiceWorker key='service-worker' />
-							<LoginModal location={location} />
-						</ProductCardProvider>
-						<Conditional if={typeof window !== 'undefined'}>
-							<HeadoutSessionIdSetterComponent />
-						</Conditional>
-						<div id='modal-root' />
-						<Clarity />
-						<Conditional if={!isDev}>
-							<ConsentBanner isPageLoaded={pageLoaded} />
-						</Conditional>
-						<Conditional if={!isSeatmapSelectPage}>
-							<PerformanceMonitor />
-						</Conditional>
+							<div id='modal-root' />
+							<Clarity />
+							<Conditional if={!isDev}>
+								<ConsentBanner isPageLoaded={pageLoaded} />
+							</Conditional>
+							<Conditional if={!isSeatmapSelectPage}>
+								<PerformanceMonitor />
+							</Conditional>
+						</ExperimentProvider>
 					</Provider>
 				</QueryClientProvider>
 			</StyleSheetManager>
