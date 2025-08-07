@@ -2974,8 +2974,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		BOOK_NOW_AT: 'Confirmer pour {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Vous paierez en {0} et votre total sera de {1}. Le montant peut varier selon les taux de change de votre banque.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Réservez maintenant sans rien payer. Annulez gratuitement si vos plans changent.',
 	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'réservations en un mois',

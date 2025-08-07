@@ -11,11 +11,12 @@ export enum ProductDescriptor {
 	DURATION = 'DURATION',
 	AUDIO_GUIDE = 'AUDIO_GUIDE',
 	MEALS_INCLUDED = 'MEALS_INCLUDED',
+	INSTANT_CONFIRMATION = 'INSTANT_CONFIRMATION',
+	MOBILE_TICKET = 'MOBILE_TICKET',
 	TRANSFERS = 'TRANSFERS',
 	HOTEL_PICKUP = 'HOTEL_PICKUP',
 	FLEXIBLE_CANCELLATION = 'FLEXIBLE_CANCELLATION',
 	GROUP_SIZE = 'GROUP_SIZE',
-	BOOK_NOW_PAY_LATER = 'BOOK_NOW_PAY_LATER',
 }
 
 export type TComboDaySchedule = {
@@ -31,8 +32,6 @@ export type TOperatingHoursTableInfo = {
 export type TProductDescriptor = {
 	code: ProductDescriptor;
 	name: string;
-	description?: string;
-	iconUrl?: string;
 };
 
 export type TProductOperatingScheduleInfo = {

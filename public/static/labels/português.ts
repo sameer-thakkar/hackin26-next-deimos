@@ -2968,8 +2968,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		BOOK_NOW_AT: 'Confirme por {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Você pagará em {0} e o total será {1}. O valor total poderá variar de acordo com as taxas de câmbio do seu banco.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Reserve agora sem pagar nada. Cancele gratuitamente se os planos mudarem.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Dados da empresa',

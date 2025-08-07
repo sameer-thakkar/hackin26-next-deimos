@@ -2329,8 +2329,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		BOOK_NOW_AT: 'Bevestigen op {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Je betaalt in {0} en het totaalbedrag is {1}. Het bedrag dat je betaalt, kan een beetje verschillen door de wisselkoers van je bank.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Boek nu zonder iets te betalen. Gratis annuleren als je plannen veranderen.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Bedrijfsgegevens',

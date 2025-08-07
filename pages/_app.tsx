@@ -28,7 +28,9 @@ import HasOffers from 'Components/common/hasOffers';
 import Notifications from 'Components/common/notify';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import { getAndSetExperiment } from 'Hooks/useGetSetExperiment';
+import {
+	getAndSetExperiment,
+} from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,

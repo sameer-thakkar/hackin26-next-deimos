@@ -2351,8 +2351,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		CANCEL_ANYTIME:
 			'Reserveer je plek, betaal vandaag niets en annuleer gratis op elk moment vóór de start van de ervaring.',
 		BEFORE_THE_EXPERIENCE: 'Op elk moment vóór de start van de ervaring.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Boek nu zonder iets te betalen. Gratis annuleren als je plannen veranderen.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Bedrijfsgegevens',

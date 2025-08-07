@@ -1023,6 +1023,11 @@ export const getDescriptorsMap = () => ({
 		label: strings.PPD_FREE_CANCEL,
 	},
 	HOTEL_PICKUP: { icon: 'taxi', label: strings.PPD_HOTEL_PICKUP },
+	INSTANT_CONFIRMATION: {
+		icon: 'instant',
+		label: strings.PPD_INSTANT_CONFIRMATION,
+	},
+	MOBILE_TICKET: { icon: 'mobile', label: strings.PPD_MOBILE_TICKET },
 	SKIP_THE_LINE: { icon: 'skip', label: strings.PPD_SKIP_LINE },
 	AUDIO_GUIDE: {
 		icon: 'headphones',

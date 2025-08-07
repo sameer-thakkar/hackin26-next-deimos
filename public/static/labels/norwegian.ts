@@ -2051,8 +2051,6 @@ export const NO = {
 		BOOK_NOW_AT: 'Bekreft {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Du betaler i {0}, det totale beløbet er {1}. Det samlede beløbet kan variere lidt afhængig af din banks valutakurser.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Bestill nå uten å betale noe. Gratis avbestilling hvis planene dine forandres',
 	},
 
 	COMPANY_DETAILS_CONTENT: {

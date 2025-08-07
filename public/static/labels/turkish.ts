@@ -2043,8 +2043,6 @@ export const TR = {
 		BOOK_NOW_AT: 'Onayla - {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Ödeme {0} para biriminde ve toplam {1} tutarındadır. Bankanızın döviz kuruna bağlı olarak tutarda fark olabilir.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Hiçbir ödeme yapmadan şimdi rezervasyon yapın. Planlarınızda değişiklik olursa ücretsiz iptal edin.',
 	},
 
 	RETRY_PAYMENT: {

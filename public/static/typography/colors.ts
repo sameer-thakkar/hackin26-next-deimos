@@ -79,7 +79,6 @@ const colors = {
 		G6: '#e2e2e2',
 	},
 	LIGHT_BLUE: '#d6f8ff',
-	LIGHT_BLUE_40: 'rgba(214, 248, 255, 0.4)',
 	DARK_BLUE: '#1A4D57',
 	GENTLE_WARN_FG: '#922727',
 	GENTLE_WARN_BG: '#FFD8D8',

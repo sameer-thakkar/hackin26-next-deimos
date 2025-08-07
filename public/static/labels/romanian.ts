@@ -2078,8 +2078,6 @@ export const RO = {
 		BOOK_NOW_AT: 'Confirmați la {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Veți plăti în {0}, iar totalul va fi {1}. Suma finală poate varia în funcție de cursul practicat de banca dvs.',
-		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
-			'Rezervați acum fără niciun avans. Anulați gratuit dacă vi se schimbă planurile.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {
