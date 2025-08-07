@@ -2996,6 +2996,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		CANCEL_ANYTIME:
 			'Réservez votre place, ne payez rien aujourd’hui et annulez gratuitement à tout moment avant le début de l’expérience.',
 		BEFORE_THE_EXPERIENCE: 'À tout moment avant le début de l’expérience.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Réservez maintenant sans rien payer. Annulez gratuitement si vos plans changent.',
 	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'réservations en un mois',

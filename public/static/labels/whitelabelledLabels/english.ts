@@ -2492,6 +2492,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CANCEL_ANYTIME:
 			'Lock in your spot, pay nothing today, and cancel for free anytime before the experience starts',
 		BEFORE_THE_EXPERIENCE: 'Anytime before the experience starts',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Book now without paying anything. Cancel for free if your plans change.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {

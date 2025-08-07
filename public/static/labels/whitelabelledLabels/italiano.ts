@@ -2960,6 +2960,8 @@ const IT_STRINGS_MAP = {
 			'Blocca il tuo posto, non paghi nulla oggi e cancelli gratis in qualsiasi momento prima dell’inizio dell’esperienza.',
 		BEFORE_THE_EXPERIENCE:
 			'In qualsiasi momento prima dell’inizio dell’esperienza.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Prenota ora senza pagare. Cancella gratis se cambi idea.',
 	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'prenotazioni in un mese',

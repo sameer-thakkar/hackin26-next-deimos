@@ -2908,6 +2908,8 @@ const DE_STRINGS_MAP = {
 		CANCEL_ANYTIME:
 			'Sichere dir deinen Platz, zahle heute nichts und storniere kostenlos jederzeit vor Beginn der Erfahrung.',
 		BEFORE_THE_EXPERIENCE: 'Jederzeit vor Beginn der Erfahrung.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Buchen Sie jetzt kostenlos. Stornieren Sie gratis, falls sich Ihre Pläne ändern.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Unternehmensdaten',

@@ -2935,6 +2935,8 @@ export const IT = {
 		BOOK_NOW_AT: 'Conferma per {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Pagherai in {0} e il totale è {1}. In base al tasso di cambio della tua banca, potrebbe variare leggermente.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Prenota ora senza pagare. Cancella gratis se cambi idea.',
 	},
 
 	TOFU: {
