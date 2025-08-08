@@ -2994,6 +2994,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Garanta seu lugar, não pague nada hoje e cancele grátis a qualquer momento antes do início da experiência.',
 		BEFORE_THE_EXPERIENCE:
 			'A qualquer momento antes do início da experiência.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Reserve agora sem pagar nada. Cancele gratuitamente se os planos mudarem.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Dados da empresa',

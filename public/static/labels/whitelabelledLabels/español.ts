@@ -2975,6 +2975,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Asegura tu plaza, no pagues nada hoy y cancela gratis en cualquier momento antes de que comience la experiencia.',
 		BEFORE_THE_EXPERIENCE:
 			'En cualquier momento antes de que comience la experiencia.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Reserva ahora sin pagar nada. Cancela gratis si cambias de planes.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Datos de la empresa',

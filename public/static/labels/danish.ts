@@ -2061,6 +2061,8 @@ export const DA = {
 		BOOK_NOW_AT: 'Bekræft {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Du betaler i {0}, beløbet i alt er {1}. Det samlede beløb kan variere lidt afhængigt af din banks valutakurser.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Book nu, uden at betale. Få gratis annullering, hvis dine planer ændrer sig.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {

@@ -2947,6 +2947,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		BOOK_NOW_AT: 'Reservar por {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'El pago se realizará en {0} y el total será de {1}. El importe puede variar en función del tipo de cambio de tu banco.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Reserva ahora sin pagar nada. Cancela gratis si cambias de planes.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Datos de la empresa',

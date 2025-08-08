@@ -2477,6 +2477,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		BOOK_NOW_AT: 'Confirm at {0}',
 		BILLABLE_CURRENCY_WARNING:
 			"You will be paying in {0} and your total will be {1}. The total you pay could differ slightly according to your bank's exchange rates.",
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Book now without paying anything. Cancel for free if your plans change.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {

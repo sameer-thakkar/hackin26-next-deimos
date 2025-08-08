@@ -43,8 +43,6 @@ const ProductOverview: FC<Props> = ({
 				lang={lang}
 				poiInfo={poiInfo}
 				excludedDescriptors={[
-					ProductDescriptor.MOBILE_TICKET,
-					ProductDescriptor.INSTANT_CONFIRMATION,
 					ProductDescriptor.TRANSFERS,
 					ProductDescriptor.HOTEL_PICKUP,
 				]}

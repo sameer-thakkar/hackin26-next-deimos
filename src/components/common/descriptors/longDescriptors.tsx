@@ -5,7 +5,6 @@ import classNames from 'classnames';
 import dayjs from 'dayjs';
 
 import { Icon } from '@headout/eevee';
-import CheckmarkInsideCircleFilled from '@headout/onix/web/ui/checkmark/CheckmarkInsideCircleFilled';
 import AudioFilled from '@headout/onix/web/ui/fill/AudioFilled';
 import CarFilled from '@headout/onix/web/ui/fill/CarFilled';
 import ClockFilled from '@headout/onix/web/ui/fill/ClockFilled';
@@ -13,7 +12,6 @@ import HotelFilled from '@headout/onix/web/ui/fill/HotelFilled';
 import CalendarTickFilled from '@headout/onix/web/ui/fill/miscellaneous/CalendarTickFilled';
 import Meal2Filled from '@headout/onix/web/ui/fill/miscellaneous/Meal2Filled';
 import ShieldTickFilled from '@headout/onix/web/ui/fill/ShieldTickFilled';
-import SmartphoneFilled from '@headout/onix/web/ui/fill/SmartphoneFilled';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -46,6 +44,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 import { ChevronRightSvg } from 'Assets/svg/collections';
 import GuidedTour from 'Assets/svg/descriptors/guidedTour';
 import { OperatingHoursClosed } from 'Assets/svg/descriptors/operatingHours';
+import { WalletLarge } from 'Assets/svg/rnpl';
 
 import { trackEvent } from 'Utils/analytics';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
@@ -98,14 +97,13 @@ const DESCRIPTORS_RANKING = [
 	ProductDescriptor.OPERATING_HOURS,
 	ProductDescriptor.FLEXIBLE_DURATION,
 	ProductDescriptor.FREE_CANCELLATION,
+	ProductDescriptor.BOOK_NOW_PAY_LATER,
 	ProductDescriptor.EXTENDED_VALIDITY,
 	ProductDescriptor.AUDIO_GUIDE,
 	ProductDescriptor.GUIDED_TOUR,
 	ProductDescriptor.TRANSFERS,
 	ProductDescriptor.HOTEL_PICKUP,
 	ProductDescriptor.MEALS_INCLUDED,
-	ProductDescriptor.INSTANT_CONFIRMATION,
-	ProductDescriptor.MOBILE_TICKET,
 ];
 
 type OperatingHoursInfo = {
@@ -343,30 +341,6 @@ const LongDescriptors = ({
 			label: strings.PPD_MEALS_INCLUDED,
 			subtext: strings.PPD_MEALS_INCLUDED_SUBTEXT,
 		},
-		INSTANT_CONFIRMATION: {
-			icon: (
-				<Icon
-					svg={CheckmarkInsideCircleFilled}
-					className={css({
-						color: 'core.linkblue.700',
-					})}
-				/>
-			),
-			background: colors.PALE_BLUE,
-			label: strings.PPD_INSTANT_CONFIRMATION,
-		},
-		MOBILE_TICKET: {
-			icon: (
-				<Icon
-					svg={SmartphoneFilled}
-					className={css({
-						color: 'core.purps.700',
-					})}
-				/>
-			),
-			background: colors.GREY.FLOATING,
-			label: strings.PPD_MOBILE_TICKET,
-		},
 		TRANSFERS: {
 			icon: (
 				<Icon
@@ -395,6 +369,25 @@ const LongDescriptors = ({
 			icon: <GuidedTour />,
 			background: colors.PALE_CYAN,
 			label: strings.PPD_GUIDED_TOUR,
+		},
+		BOOK_NOW_PAY_LATER: {
+			icon: <WalletLarge />,
+			background: colors.LIGHT_BLUE_40,
+			label:
+				descriptors.find(
+					(descriptor: TProductDescriptor) =>
+						descriptor.code ===
+						ProductDescriptor.BOOK_NOW_PAY_LATER,
+				)?.displayName ||
+				strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER,
+			subtext:
+				descriptors.find(
+					(descriptor: TProductDescriptor) =>
+						descriptor.code ===
+						ProductDescriptor.BOOK_NOW_PAY_LATER,
+				)?.description ||
+				strings.RESERVE_NOW_PAY_LATER
+					.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
 		},
 	};
 

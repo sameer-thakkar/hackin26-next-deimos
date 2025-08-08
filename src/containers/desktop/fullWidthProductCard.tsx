@@ -176,9 +176,9 @@ const FullWidthProductCardComponent = (props: Props) => {
 				yourPick: strings.PRODUCT_CARD.YOUR_PICK,
 				descriptors: {
 					FREE_CANCELLATION: strings.PPD_FREE_CANCEL,
+					BOOK_NOW_PAY_LATER:
+						strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER,
 					EXTENDED_VALIDITY: strings.PPD_VALIDITY,
-					INSTANT_CONFIRMATION: strings.PPD_INSTANT_CONFIRMATION,
-					MOBILE_TICKET: strings.PPD_MOBILE_TICKET,
 					DURATION: strings.DURATION,
 					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION,
 					FLEXIBLE_DURATION_LABEL: strings.FLEXIBLE_DURATION,
@@ -197,6 +197,9 @@ const FullWidthProductCardComponent = (props: Props) => {
 							.CANCELLATION_BEFORE_X_DAYS,
 					EXTENDED_VALIDITY: strings.PPD_EXTENDED_VALIDITY,
 					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
+					BOOK_NOW_PAY_LATER_SUBTEXT:
+						strings.RESERVE_NOW_PAY_LATER
+							.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
 				},
 			}}
 			onCtaClick={handleClick}

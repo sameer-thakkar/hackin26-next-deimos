@@ -2882,6 +2882,8 @@ export const DE = {
 		BOOK_NOW_AT: 'Für {0} bestätigen',
 		BILLABLE_CURRENCY_WARNING:
 			'Ihre Zahlung erfolgt in {0} und der Gesamtbetrag ist {1}. Der Gesamtbetrag kann je nach Wechselkurs Ihrer Bank variieren.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Buchen Sie jetzt kostenlos. Stornieren Sie gratis, falls sich Ihre Pläne ändern.',
 	},
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Unternehmensdaten',

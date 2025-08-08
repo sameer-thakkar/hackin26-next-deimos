@@ -2056,6 +2056,8 @@ export const SV = {
 		BOOK_NOW_AT: 'Bekräfta vid {0}',
 		BILLABLE_CURRENCY_WARNING:
 			"You will be paying in {0} and your total will be {1}. The total you pay could differ slightly according to your bank's exchange rates.",
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Boka nu utan att betala någonting. Avboka kostnadsfritt om dina planer ändras.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {

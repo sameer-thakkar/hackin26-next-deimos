@@ -2078,6 +2078,8 @@ export const PL = {
 		BOOK_NOW_AT: 'Potwierdź za {0}',
 		BILLABLE_CURRENCY_WARNING:
 			'Zapłacisz kwotę {1} w {0}. Całkowita zapłacona kwota może się nieco różnić ze względu na kurs wymiany walut Twojego banku.',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'Zarezerwuj teraz bez płacenia. Zrezygnuj za darmo, jeśli Twoje plany się zmienią.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {
