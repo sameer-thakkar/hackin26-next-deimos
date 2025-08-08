@@ -13,6 +13,7 @@ import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { CancelIcon } from 'Assets/svg/paymentRetry';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import { useKeyboardOpen } from 'Hooks/useKeyboardOpen';
 import { trackEvent } from 'Utils/analytics';
@@ -200,11 +201,15 @@ export const PaymentCTA = memo(
 		setForceValidate,
 		setIsCancelBookingOpen,
 		isCancelBookingOpen,
+		savedCardDetails,
+		whatsappOptIn,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setForceValidate: (arg: boolean) => void;
 		setIsCancelBookingOpen: (arg: boolean) => void;
 		isCancelBookingOpen: boolean;
+		savedCardDetails: TSavedCardState;
+		whatsappOptIn: boolean;
 	}) => {
 		const { query } = useRouter();
 
@@ -221,6 +226,8 @@ export const PaymentCTA = memo(
 		} = useInvokeBookingRequest({
 			paymentMethod,
 			setForceValidate,
+			savedCardDetails,
+			whatsappOptIn,
 		});
 
 		const onRetryPayment = () =>

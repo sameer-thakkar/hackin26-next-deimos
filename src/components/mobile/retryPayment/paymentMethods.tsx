@@ -5,10 +5,12 @@ import { useDispatch, useSelector } from 'react-redux';
 import { css } from '@headout/pixie/css';
 
 import { PaymentCardSection } from 'Components/common/paymentCardSection';
+import type { TOnSelectPaymentMethodProps } from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import MultiPaymentMethodSelection from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
@@ -16,6 +18,7 @@ import { debounce } from 'Utils/gen';
 import { getPaymentMethodInfo, identifyCardProvider } from 'Utils/paymentUtils';
 import {
 	getCustomPaymentFieldValues,
+	getSavedCards,
 	getSupportedPaymentMethods,
 } from 'Utils/stateUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
@@ -32,22 +35,27 @@ export const PaymentMethods = memo(
 		setPaymentMethod,
 		forceValidate,
 		isDesktop,
+		savedCardDetails,
+		setSavedCardDetails,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setPaymentMethod: (paymentMethod: TPaymentMethod) => void;
 		forceValidate: boolean;
 		isDesktop?: boolean;
+		savedCardDetails: TSavedCardState;
+		setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
 	}) => {
 		const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 		const customPaymentFieldValues = useSelector(
 			getCustomPaymentFieldValues,
 		);
 		const { billablePrice } = useBreakupContext();
-		const { product, id } = useBookingState();
+		const { product, id, booking } = useBookingState();
 		const paymentCard = useSelector(
 			(state: RootStateOrAny) => state?.paymentCard,
 		);
 		const prevPaymentCard = usePreviousProps(paymentCard);
+		const savedCards = useSelector(getSavedCards);
 
 		const dispatch = useDispatch();
 
@@ -55,6 +63,7 @@ export const PaymentMethods = memo(
 			selectedPaymentMethod: any,
 			supportedPaymentMethods: any,
 			triggeredBy = TRIGGERED_BY.USER,
+			eventPaymentType?: string,
 		) => {
 			const index = supportedPaymentMethods?.findIndex(
 				({ paymentMethod }: any) =>
@@ -68,7 +77,8 @@ export const PaymentMethods = memo(
 			trackEvent({
 				eventName: 'Payment Option Selected',
 				'Page Type': PAGE_TYPE.PAYMENT_RETRY,
-				[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: selectedPaymentMethod,
+				[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
+					eventPaymentType ?? selectedPaymentMethod,
 				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 					paymentMethodInfo?.paymentGatewayType,
 				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
@@ -131,15 +141,30 @@ export const PaymentMethods = memo(
 			>
 				<MultiPaymentMethodSelection
 					selectedPaymentMethod={paymentMethod}
+					selectedSavedCardId={savedCardDetails?.savedCardId}
+					userInputCvv={savedCardDetails?.tokenizedCvv}
 					onChange={({
 						paymentMethod,
 						triggeredBy = TRIGGERED_BY.USER,
-					}) => {
+						savedCardId,
+						tokenizedCvv,
+						isCvvRequired,
+						cardScheme,
+						cardBin,
+					}: TOnSelectPaymentMethodProps) => {
 						setPaymentMethod(paymentMethod);
+						setSavedCardDetails({
+							savedCardId,
+							tokenizedCvv,
+							isCvvRequired,
+							cardScheme,
+							cardBin,
+						});
 						sendPaymentSelectedEvent(
 							paymentMethod,
 							supportedPaymentMethods,
 							triggeredBy,
+							savedCardId ? 'SAVED_CARD' : paymentMethod,
 						);
 					}}
 					supportedPaymentMethods={supportedPaymentMethods}
@@ -150,13 +175,18 @@ export const PaymentMethods = memo(
 						<PaymentCardSection
 							forceValidate={forceValidate}
 							isMobile={!isDesktop}
+							setSavedCardDetails={setSavedCardDetails}
+							savedCardDetails={savedCardDetails}
+							paymentMethod={paymentMethod}
 						/>
 					)}
 					renderAffirmPromotionalMessage={() => <></>}
 					checkoutAmount={billablePrice}
 					isMobile={!isDesktop}
-					//TODO: Disable Saved cards in retry-payment for experiment
-					savedCards={[]}
+					savedCards={savedCards}
+					isReserveNowPayLaterSelected={
+						booking?.isReserveNowPayLaterSelected
+					}
 					isRetryFlow
 				/>
 			</div>

@@ -83,7 +83,6 @@ import {
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
-	PAYMENT_PLAN,
 	PROFILE_TYPE,
 	QUERY_PARAM,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -1545,13 +1544,6 @@ export const getBookingData = ({
 		});
 		redirectUrl.searchParams.delete('_gl');
 		redirectUrl.searchParams.delete(QUERY_PARAM.REDIRECT_RESULT);
-	}
-
-	if (isRnplBooking) {
-		redirectUrl.searchParams.set(
-			QUERY_PARAM.PAYMENT_PLAN,
-			PAYMENT_PLAN.BOOK_NOW_PAYLATER,
-		);
 	}
 
 	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);

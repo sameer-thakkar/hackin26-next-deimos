@@ -73,6 +73,7 @@ export const useRnpl = (shouldTrack = false) => {
 	const isSelectPage = asPath?.includes('select');
 	const isPaxSelectionMwebPage =
 		!isDesktop && asPath?.includes('/select/pax/');
+	const isRetryPage = asPath?.includes('/retry-payment/');
 	const tourIds = pricing?.tourIds ?? [];
 
 	const { state, lang } = useSelector((state: RootStateOrAny) => ({
@@ -101,7 +102,7 @@ export const useRnpl = (shouldTrack = false) => {
 					});
 
 					const time =
-						isCheckoutPage &&
+						(isCheckoutPage || isRetryPage) &&
 						Number(tourId) === Number(selectedTourId) &&
 						selectedTime &&
 						selectedTime !== FLEXIBLE_START_TIME
@@ -237,7 +238,10 @@ export const useRnpl = (shouldTrack = false) => {
 
 	const getTourIdToCheck = useCallback(
 		(tourId?: string | number) =>
-			isCheckoutPage || isPaxSelectionMwebPage || hasSingleVariant
+			isCheckoutPage ||
+			isPaxSelectionMwebPage ||
+			hasSingleVariant ||
+			isRetryPage
 				? selectedTourId
 				: tourId,
 		[
@@ -245,6 +249,7 @@ export const useRnpl = (shouldTrack = false) => {
 			isCheckoutPage,
 			isPaxSelectionMwebPage,
 			selectedTourId,
+			isRetryPage,
 		],
 	);
 

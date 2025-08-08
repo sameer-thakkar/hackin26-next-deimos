@@ -7,7 +7,9 @@ import { css } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { PaymentSection } from 'Components/mobile/reserveNowPayLater/paymentSection';
 
+import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { trackEvent } from 'Utils/analytics';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
@@ -31,9 +33,11 @@ const contentWrapper = css({
 export const RetryPayment = ({
 	bookingId,
 	errorMessage,
+	whatsappOptIn,
 }: {
 	bookingId: string;
 	errorMessage?: string;
+	whatsappOptIn: boolean;
 }) => {
 	const [hasTransitioned, setHasTransitioned] = useState(false);
 	const [isCancelBookingOpen, setIsCancelBookingOpen] = useState(false);
@@ -45,6 +49,8 @@ export const RetryPayment = ({
 		TPaymentMethod | undefined
 	>(undefined);
 	const [forceValidate, setForceValidate] = useState(false);
+	const { savedCardDetails, setSavedCardDetails } =
+		useSavedCardStateHandler();
 
 	const cancelBooking = () => {
 		trackEvent({
@@ -64,10 +70,18 @@ export const RetryPayment = ({
 					<div className={contentWrapper}>
 						<Banner errorMessage={errorMessage} />
 						<ItineraryDetailWithTimer timer={itineraryTimer} />
+						<PaymentSection
+							isReserveNowPayLaterSelected={
+								booking?.isReserveNowPayLaterSelected
+							}
+							isReserveNowPayLaterDisabled={false}
+						/>
 						<PaymentMethods
 							paymentMethod={paymentMethod}
 							setPaymentMethod={setPaymentMethod}
 							forceValidate={forceValidate}
+							savedCardDetails={savedCardDetails}
+							setSavedCardDetails={setSavedCardDetails}
 						/>
 					</div>
 					<PaymentCTA
@@ -75,6 +89,8 @@ export const RetryPayment = ({
 						setForceValidate={setForceValidate}
 						setIsCancelBookingOpen={setIsCancelBookingOpen}
 						isCancelBookingOpen={isCancelBookingOpen}
+						savedCardDetails={savedCardDetails}
+						whatsappOptIn={whatsappOptIn}
 					/>
 				</>
 			</Conditional>

@@ -8,6 +8,7 @@ import { notify } from 'Components/common/notify';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { trackEvent } from 'Utils/analytics';
 import { bookingFlowPush, isComboVariant } from 'Utils/bookingFlowUtils';
 import { getCustomerEmail, getSelectedInventory } from 'Utils/bookingUtils';
@@ -50,14 +51,18 @@ import {
 	type TPaymentMethod,
 } from 'Constants/constants';
 
-//TODO: Handle live pricing & saved cards logic before 100% rollout
+//TODO: Handle live pricing
 export const useInvokeBookingRequest = ({
 	paymentMethod,
 	setForceValidate,
+	savedCardDetails,
+	whatsappOptIn,
 }: {
 	paymentMethod?: TPaymentMethod;
 	applePaySession?: any;
 	setForceValidate: (arg: boolean) => void;
+	savedCardDetails: TSavedCardState;
+	whatsappOptIn: boolean;
 }) => {
 	const dispatch = useDispatch();
 	const { query } = useRouter();
@@ -109,6 +114,7 @@ export const useInvokeBookingRequest = ({
 			customPaymentFieldValues,
 			isCombo,
 			tour,
+			savedCardDetails,
 		});
 
 	const getBookingRequest = (): any & {
@@ -123,12 +129,16 @@ export const useInvokeBookingRequest = ({
 			paymentGateway: paymentMethodInfo?.paymentGateway,
 		});
 
-		const externalPaymentSourceInfo =
-			paymentMethod && customPaymentFieldValues?.[paymentMethod]
+		const externalPaymentSourceInfo = {
+			...(paymentMethod && customPaymentFieldValues?.[paymentMethod]
 				? customPaymentFieldValues[paymentMethod]
-				: null;
+				: {}),
+			...(savedCardDetails?.tokenizedCvv
+				? { tokenizedCvv: savedCardDetails?.tokenizedCvv }
+				: {}),
+		};
 		const subscriptions = {
-			whatsApp: false,
+			whatsApp: !!whatsappOptIn,
 		};
 
 		return {
@@ -146,6 +156,7 @@ export const useInvokeBookingRequest = ({
 			externalPaymentSourceInfo,
 			subscriptions,
 			securityParam: null,
+			savedCardId: savedCardDetails?.savedCardId,
 		};
 	};
 

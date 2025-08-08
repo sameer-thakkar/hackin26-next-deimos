@@ -7,10 +7,13 @@ import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/Cur
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+
 import { strings } from 'Constants/strings';
 
 import { getBillableCurrencyMessageAndDescription } from '../bookingItineraryCard/components/billableCurrencyUtil';
 import { billableCurrencyStyles } from '../bookingItineraryCard/components/summary';
+import { useBookingState } from '../bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from '../bookingItineraryCard/hooks/useBreakupContext';
 
 const layout = css({
@@ -31,6 +34,8 @@ export const TotalPayable = () => {
 		userBillablePriceAsString,
 		userBillableCurrency,
 	} = useBreakupContext();
+	const { booking } = useBookingState();
+	const { pricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
@@ -69,11 +74,20 @@ export const TotalPayable = () => {
 	return (
 		<div className={layout}>
 			<Text textStyle='heading.regular' color='#545454'>
-				{`${strings.CP_TOTAL_PAYABLE}: ${priceAsString}`}
+				{`${
+					booking?.isReserveNowPayLaterSelected
+						? strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY
+						: strings.CP_TOTAL_PAYABLE
+				}: ${
+					booking?.isReserveNowPayLaterSelected
+						? pricePayableToday
+						: priceAsString
+				}`}
 			</Text>
 
 			{(billableCurrencyCode !== currencyCode ||
 				showUserBillableCurrency) &&
+				!booking?.isReserveNowPayLaterSelected &&
 				getMessageWithTooltip(toolTipMessage, toolTipDescription)}
 		</div>
 	);

@@ -10,6 +10,8 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { RetryPayment as DesktopRetryPayment } from 'Components/desktop/retryPayment';
 import { RetryPayment } from 'Components/mobile/retryPayment';
 
+import { useCheckoutPageInfo } from 'Hooks/paymentRetry/useCheckoutPageInfo';
+import { useFetchAndSetSavedCards } from 'Hooks/paymentRetry/useFetchAndSetSavedCards';
 import { useHandleGatewayParams } from 'Hooks/paymentRetry/useHandleGatewayParam';
 import { usePaymentGateway } from 'Hooks/paymentRetry/usePaymentGateway';
 import { usePromoParity } from 'Hooks/paymentRetry/usePromoParity';
@@ -25,20 +27,28 @@ import { changePage } from 'Actions/page';
 
 import { COOKIE, PAGE_TYPE } from 'Constants/constants';
 
+type TItineraryDetails = {
+	coupon: {
+		code: string;
+	} | null;
+	bookings: Array<{
+		bookingUserFields: [];
+		tourId: string;
+		id: string;
+		tourGroupId: number;
+	}>;
+	whatsappOptIn: boolean;
+};
+
 type TPaymentRetryProps = {
 	secureId: string;
-	itineraryDetails: {
-		coupon: {
-			code: string;
-		} | null;
-		bookings: Array<{ bookingUserFields: []; tourId: string; id: string }>;
-	};
+	itineraryDetails: TItineraryDetails;
 };
 
 const PaymentRetry = (props: TPaymentRetryProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const { itineraryDetails, secureId } = props;
-	const { coupon, bookings } = itineraryDetails ?? {};
+	const { coupon, bookings, whatsappOptIn } = itineraryDetails ?? {};
 	const bookingId = bookings?.[0]?.id;
 	const { product } = useBookingState();
 	const host = useSelector(state => getHost(state));
@@ -48,6 +58,8 @@ const PaymentRetry = (props: TPaymentRetryProps) => {
 	usePaymentGateway();
 	usePromoParity(coupon);
 	useUserFieldsParity(bookings);
+	useFetchAndSetSavedCards();
+	useCheckoutPageInfo();
 	const { errorMessage } = useHandleGatewayParams(secureId);
 
 	useEffect(() => {
@@ -65,10 +77,12 @@ const PaymentRetry = (props: TPaymentRetryProps) => {
 				<DesktopRetryPayment
 					bookingId={bookingId}
 					errorMessage={errorMessage}
+					whatsappOptIn={whatsappOptIn}
 				/>
 				<RetryPayment
 					bookingId={bookingId}
 					errorMessage={errorMessage}
+					whatsappOptIn={whatsappOptIn}
 				/>
 			</RenderOneOf>
 		</>
@@ -93,7 +107,7 @@ PaymentRetry.getInitialProps = async (ctx: any) => {
 		return renderError(res, 404);
 	}
 
-	let itineraryDetails = null;
+	let itineraryDetails: TItineraryDetails | null = null;
 
 	await Promise.all([
 		store.dispatch(changePage(PAGE_TYPE.PAYMENT_RETRY)),

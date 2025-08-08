@@ -4,6 +4,7 @@ import { useDispatch, useSelector } from 'react-redux';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import {
 	getPaymentGatewayCredentials,
 	getPaymentMethodInfo,
@@ -30,12 +31,18 @@ import CheckoutPaymentFields from './paymentFields/checkoutPaymentFields';
 export const PaymentCardSection = ({
 	forceValidate,
 	isMobile,
+	paymentMethod,
+	savedCardDetails,
+	setSavedCardDetails,
 }: {
 	forceValidate?: boolean;
 	isMobile?: boolean;
+	paymentMethod?: string;
+	savedCardDetails: TSavedCardState;
+	setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
 }) => {
 	const dispatch = useDispatch();
-	const { lang } = useBookingState();
+	const { lang, booking } = useBookingState();
 	const paymentCard = useSelector(
 		(state: RootStateOrAny) => state?.paymentCard,
 	);
@@ -84,6 +91,25 @@ export const PaymentCardSection = ({
 		paymentGateway: paymentMethodInfo?.paymentGateway,
 	});
 
+	const deSelectSavedCard = () => {
+		if (
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			savedCardDetails?.savedCardId
+		) {
+			setSavedCardDetails({
+				savedCardId: undefined,
+				tokenizedCvv: undefined,
+				isCvvRequired: false,
+				cardScheme: undefined,
+				cardBin: undefined,
+			});
+		}
+	};
+
+	const resetCardDetails = () =>
+		paymentMethod === PAYMENT_METHOD.CARD &&
+		!!savedCardDetails?.savedCardId;
+
 	if (paymentMethodInfo?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.ADYEN) {
 		return (
 			<AdyenPaymentFields
@@ -116,11 +142,15 @@ export const PaymentCardSection = ({
 				setCheckoutPaymentFieldValidities={
 					setCheckoutPaymentFieldValiditie
 				}
-				forceValidate={!!forceValidate}
+				forceValidate={!!forceValidate && !resetCardDetails()}
 				publicKey={publicKey}
 				paymentGateway={paymentMethodInfo?.paymentGateway}
 				isMobile={isMobile}
-				disableSaveCardsCheckbox
+				onFieldFocusCb={deSelectSavedCard}
+				disableSaveCardsCheckbox={
+					!!booking?.isReserveNowPayLaterSelected
+				}
+				resetCardDetails={resetCardDetails()}
 			/>
 		);
 	}

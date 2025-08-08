@@ -12,11 +12,13 @@ import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import Conditional from 'Components/common/conditional';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
+import { ReserveNowPaymentSection } from 'Components/desktop/reserveNowPayLater/reserveNowPaymentSection';
 import { useInvokeBookingRequest } from 'Components/mobile/retryPayment/hooks/useInvokeBookingRequest';
 import { CancelBookingLayer } from 'Components/mobile/retryPayment/paymentCTA';
 import { PaymentMethods } from 'Components/mobile/retryPayment/paymentMethods';
 import { Transition } from 'Components/mobile/retryPayment/transition';
 
+import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
@@ -83,9 +85,11 @@ const paymentButtonLayout = css({
 export const RetryPayment = ({
 	bookingId,
 	errorMessage,
+	whatsappOptIn,
 }: {
 	bookingId: string;
 	errorMessage?: string;
+	whatsappOptIn: boolean;
 }) => {
 	const [hasTransitioned, setHasTransitioned] = useState(false);
 	const { productTags, host } = useSelector((state: RootStateOrAny) => ({
@@ -103,6 +107,8 @@ export const RetryPayment = ({
 
 	const { id, booking, product, lang } = useBookingState();
 	const { showTermsSection } = useTermsAndConditionContext({ id });
+	const { savedCardDetails, setSavedCardDetails } =
+		useSavedCardStateHandler();
 
 	const flowType = getAnalyticsFlowType(product);
 
@@ -116,6 +122,8 @@ export const RetryPayment = ({
 	} = useInvokeBookingRequest({
 		paymentMethod,
 		setForceValidate,
+		savedCardDetails,
+		whatsappOptIn,
 	});
 
 	const onRetryPaymentCTAClick = () =>
@@ -149,11 +157,20 @@ export const RetryPayment = ({
 							bookingId={bookingId}
 							errorMessage={errorMessage}
 						/>
+						<ReserveNowPaymentSection
+							isReserveNowPayLaterDisabled={false}
+							isReserveNowPayLaterSelected={
+								booking?.isReserveNowPayLaterSelected
+							}
+							isRetryPage
+						/>
 						<PaymentMethods
 							paymentMethod={paymentMethod}
 							setPaymentMethod={setPaymentMethod}
 							forceValidate={forceValidate}
 							isDesktop
+							savedCardDetails={savedCardDetails}
+							setSavedCardDetails={setSavedCardDetails}
 						/>
 						<TotalPayable />
 						<Conditional if={showTermsSection}>
@@ -231,6 +248,9 @@ export const RetryPayment = ({
 							getBookingRequest={getBookingRequest}
 							paypalOnClick={onRetryPaymentCTAClick as any}
 							onPaymentCapture={onStageChange}
+							isReserveNowPayLaterSelected={
+								booking?.isReserveNowPayLaterSelected
+							}
 							isRetryFlow
 							onCancelBooking={() =>
 								cancelBooking('Cancel Booking')

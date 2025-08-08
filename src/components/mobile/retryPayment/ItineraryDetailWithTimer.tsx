@@ -28,7 +28,8 @@ export const ItineraryDetailWithTimer = ({
 }: {
 	timer: ReactElement;
 }) => {
-	const { product, pricing, selectedVariantId, id } = useBookingState();
+	const { product, pricing, selectedVariantId, id, booking } =
+		useBookingState();
 	const { getBookingCardInfo } = useBookingCardCheckoutContext({
 		id: product?.id,
 	});
@@ -75,6 +76,9 @@ export const ItineraryDetailWithTimer = ({
 				priceAsString={priceAsString}
 				isSwipeSheetOpen={isOpen}
 				openDetailsSwipeSheet={openSwipeSheet}
+				isReserveNowPayLaterSelected={
+					booking?.isReserveNowPayLaterSelected
+				}
 				isRetryPage
 			/>
 			<ItinerarySwipeSheet
@@ -84,6 +88,9 @@ export const ItineraryDetailWithTimer = ({
 				tourName={name}
 				isCombo={isCombo}
 				closeSwipeSheet={closeSwipeSheet}
+				isReserveNowPayLaterSelected={
+					booking?.isReserveNowPayLaterSelected
+				}
 				isRetryPage
 			/>
 		</div>

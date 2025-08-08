@@ -49,12 +49,13 @@ const PaymentDisplaySmall = styled(PaymentDisplayName)`
 	${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
 `;
 
-const container = css({
-	display: 'flex',
-	flexDirection: 'column',
-	marginTop: 'space.80',
-	gap: 'space.32',
-});
+const container = (isRetryPage: boolean) =>
+	css({
+		display: 'flex',
+		flexDirection: 'column',
+		marginTop: isRetryPage ? 'space.32' : 'space.80',
+		gap: 'space.32',
+	});
 
 const listing = css({
 	padding: 'space.20',
@@ -185,9 +186,11 @@ export const PaymentMethod = ({
 export const ReserveNowPaymentSection = ({
 	isReserveNowPayLaterSelected,
 	isReserveNowPayLaterDisabled,
+	isRetryPage = false,
 }: {
 	isReserveNowPayLaterSelected: boolean;
 	isReserveNowPayLaterDisabled: boolean;
+	isRetryPage?: boolean;
 }) => {
 	const {
 		tourgroupId,
@@ -241,7 +244,7 @@ export const ReserveNowPaymentSection = ({
 	};
 
 	return (
-		<div className={container} ref={containerRef}>
+		<div className={container(isRetryPage)} ref={containerRef}>
 			<Heading>{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}</Heading>
 			<div className={listing}>
 				<PaymentMethod
