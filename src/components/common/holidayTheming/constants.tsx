@@ -27,6 +27,6 @@ export const HOLIDAY_CONFIG_LIST: Record<string, IHolidayProps> = {
 		illustration: HOLIDAY_ILLUSTRATIONS.US_INDEPENDENCE,
 		startDate: '2025-08-01',
 		endDate: '2025-12-30',
-		includedCollectionIDs: [3111],
+		includedCollectionIDs: [3111, 234],
 	},
 };
