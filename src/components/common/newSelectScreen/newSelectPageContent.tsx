@@ -90,7 +90,7 @@ export const NewSelectPageDetailsSection: React.FC<
 
 	const { averageRating, reviewsCount, reviewCountries } = reviewsDetails;
 
-	const { exposeLoadMore } = pinnedReviewsConfig;
+	const { exposeLoadMore } = pinnedReviewsConfig ?? {};
 
 	const {
 		cancellationPolicyV2: cancellationPolicy,
