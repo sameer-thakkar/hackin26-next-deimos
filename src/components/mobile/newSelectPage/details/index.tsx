@@ -10,11 +10,9 @@ import {
 	SectionHeader,
 } from 'Components/mobile/newSelectPage/details/style';
 
-import { trackEvent } from 'Utils/analytics';
 import { getCancellationPolicyContent } from 'Utils/productUtils';
 import { getProduct } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import ImageGallery from '../../../common/hopOnHopOff/imageGallery';
@@ -53,14 +51,6 @@ const HopOnHopOffDetailsSection = ({
 		reschedulePolicy,
 		ticketValidity,
 	});
-
-	const trackSectionViewedEvent = (sectionName: string, ranking: number) => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.MICROSITE_PAGE_SECTION_VIEWED,
-			[ANALYTICS_PROPERTIES.RANKING]: ranking,
-			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
-		});
-	};
 
 	return (
 		<DetailsWrapper id='details-section-wrapper'>

@@ -891,7 +891,6 @@ class ProductPageElements extends ProductPageBase {
 			itineraryData,
 			isBot,
 			citiesMap,
-			languageCode,
 			pinnedReviews,
 			pinnedReviewsConfig,
 			host,

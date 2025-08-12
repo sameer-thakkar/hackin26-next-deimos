@@ -106,7 +106,7 @@ import {
 	fetchPricingForRange,
 } from 'Thunks/pricing';
 import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
-import { fetchReviewsByTgid } from 'Thunks/review';
+import { fetchPinnedReviewsByTgid, fetchReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
@@ -487,6 +487,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			store.dispatch(fetchCities()),
 			store.dispatch(fetchProductFeatureFlags({ id })),
 			store.dispatch(fetchPaxTypes(lang)),
+			store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
 		]);
 
 		product = getProduct(store.getState(), id);
