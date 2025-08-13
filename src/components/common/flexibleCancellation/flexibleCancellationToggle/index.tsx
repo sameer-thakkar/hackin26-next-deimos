@@ -51,6 +51,7 @@ import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import {
 	flexContentStyles,
 	flexibleCancellationContainer,
+	flexiCancellationInfoModalContentStyles,
 	infoButtonStyles,
 	infoPopupStyles,
 	toggleContainerStyles,
@@ -435,6 +436,7 @@ export const FlexibleCancellationToggle = ({
 						setShowFlexibleCancellationInfo(false)
 					}
 					showCloseButton
+					contentClassName={flexiCancellationInfoModalContentStyles}
 				>
 					<div
 						onClick={() => setShowFlexibleCancellationInfo(false)}

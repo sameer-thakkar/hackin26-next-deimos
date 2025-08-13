@@ -83,3 +83,8 @@ export const flexContentStyles = {
 		fontFamily: 'font.family.ht',
 	}),
 };
+
+export const flexiCancellationInfoModalContentStyles = css({
+	minWidth: '49.5rem!',
+	borderRadius: 'radius.12',
+});
