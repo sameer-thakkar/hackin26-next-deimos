@@ -1156,7 +1156,8 @@ const SelectScreen = ({
 								getFilterVsTourIdMapping({
 									pricing,
 									filterType,
-								})[filterValue].length === 1) ||
+								})[filterValue].length === 1 &&
+								!!selectedVariantId) ||
 							!!selectedVariantId) &&
 						!(isSingleTime && isSingleDate) &&
 						!isOpenDated

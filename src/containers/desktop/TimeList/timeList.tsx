@@ -22,6 +22,7 @@ import {
 } from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
 import {
+	checkNonFilterToursExist,
 	getAnalyticsFlowType,
 	getFilterVsTourIdMapping,
 	getFlexiTours,
@@ -256,7 +257,13 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			  })
 			: {};
 		const isSingleVarinatLanguage =
-			filterType && filterValue && isGuidedTourFlow(product)
+			filterType &&
+			filterValue &&
+			isGuidedTourFlow(product) &&
+			!checkNonFilterToursExist({
+				pricing,
+				filterType,
+			})
 				? filterVsTourIdMapping?.[filterValue].length === 1
 				: false;
 		const shouldScrollToTimeElement =
