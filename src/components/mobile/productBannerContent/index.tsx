@@ -86,7 +86,7 @@ const ProductBannerContent = ({
 						multipleStars={false}
 						lang={lang}
 						onRatingCountClick={onRatingClick}
-						showRatingLabel={!showRatings}
+						showNewLabel={!showRatings}
 						ratingLabelText={strings.CMN_NEW}
 					/>
 				</ProductRating>

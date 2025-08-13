@@ -130,7 +130,7 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 							size={'regular'}
 							multipleStars={false}
 							lang={currentLang}
-							showRatingLabel={!showRatings}
+							showNewLabel={!showRatings}
 							ratingLabelText={strings.CMN_NEW}
 						/>
 

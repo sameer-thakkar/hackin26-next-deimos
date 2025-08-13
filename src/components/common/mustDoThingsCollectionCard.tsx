@@ -308,7 +308,7 @@ const MustDoThingsCollectionCard = ({
 							size={isDesktop ? 'medium' : 'regular'}
 							multipleStars={false}
 							lang={lang}
-							showRatingLabel={false}
+							showNewLabel={false}
 							ratingLabelText=''
 						/>
 					</StyledCollectionCardRating>

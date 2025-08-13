@@ -87,7 +87,7 @@ const HopOnHopOffBanner = ({
 						size='large'
 						multipleStars={false}
 						lang={lang}
-						showRatingLabel={!showRatings}
+						showNewLabel={!showRatings}
 						ratingLabelText={strings.CMN_NEW}
 					/>
 				</Conditional>

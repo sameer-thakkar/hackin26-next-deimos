@@ -537,7 +537,7 @@ const ProductCardComponent = ({
 								size={'small'}
 								multipleStars={false}
 								lang={currentLang}
-								showRatingLabel={!showRatings}
+								showNewLabel={!showRatings}
 								ratingLabelText={strings.CMN_NEW}
 							/>
 

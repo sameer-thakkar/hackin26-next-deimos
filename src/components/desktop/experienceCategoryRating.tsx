@@ -94,7 +94,7 @@ const ExperienceCategoryRating = ({
 					size='medium'
 					multipleStars={false}
 					lang={lang}
-					showRatingLabel={!showRatings}
+					showNewLabel={!showRatings}
 					ratingLabelText={strings.CMN_NEW}
 				/>
 			</ProductRating>
