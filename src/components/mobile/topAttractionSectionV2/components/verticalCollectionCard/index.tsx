@@ -2,8 +2,10 @@ import React, { useEffect, useRef } from 'react';
 import { useRouter } from 'next/router';
 
 import { Text } from '@headout/eevee';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 import { storeUserShownIntent } from 'Components/common/appDrops/utils';
+import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import ExperienceCards from 'Components/mobile/topAttractionSectionV2/components/experienceCards';
 import { useCollectionAnalytics } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/hooks/useCollectionAnalytics';
@@ -15,11 +17,9 @@ import {
 	getFormattedPrice,
 } from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionCard/utils';
 
-import { StarSvg } from 'Assets/svg/feedPage';
 import { DownNoTailArrowSvg } from 'Assets/svg/tourListPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -117,7 +117,7 @@ const VerticalCollectionCard = ({
 					className={styles.imageContainer}
 					data-qa-marker='qaid-vertical-collection-card-image-container'
 				>
-					{index + 1 && (
+					<Conditional if={index + 1}>
 						<Text
 							as='span'
 							className={styles.rankContainer}
@@ -132,7 +132,7 @@ const VerticalCollectionCard = ({
 								alt={'rank-' + (index + 1)}
 							/>
 						</Text>
-					)}
+					</Conditional>
 					<Image
 						className={styles.imageStyles}
 						src={cardImageUrl}
@@ -149,40 +149,18 @@ const VerticalCollectionCard = ({
 				>
 					<div className={styles.detailsTop}>
 						<div className={styles.descriptor}>
-							{ratings?.ratingsCount && (
-								<Text
-									as='span'
-									className={styles.rating}
-									data-qa-marker='qaid-vertical-collection-card-rating'
-								>
-									<StarSvg
-										className={styles.ratingStar}
-										role='img'
-										aria-hidden='true'
+							<Conditional if={ratings?.ratingsCount}>
+								<div data-qa-marker='qaid-vertical-collection-card-rating'>
+									<StarRating
+										rating={ratings?.averageRating}
+										ratingCount={ratings?.ratingsCount}
+										size='small'
+										multipleStars={false}
+										lang={lang}
+										ratingLabelText={strings.CMN_NEW}
 									/>
-									<Text
-										as='span'
-										className={styles.averageRating}
-										aria-hidden='true'
-										data-qa-marker='qaid-vertical-collection-card-avg-rating'
-									>
-										{ratings?.averageRating?.toPrecision(2)}
-									</Text>
-									<Text
-										as='span'
-										className={styles.ratingsCount}
-										aria-hidden='true'
-										data-qa-marker='qaid-vertical-collection-card-rating-count'
-									>
-										(
-										{getLocalizedCount(
-											ratings?.ratingsCount,
-											lang,
-										)}
-										)
-									</Text>
-								</Text>
-							)}
+								</div>
+							</Conditional>
 							<Text
 								as='h3'
 								className={`${styles.header} ${styles.collectionName}`}
@@ -238,7 +216,7 @@ const VerticalCollectionCard = ({
 						</Text>
 					</div>
 
-					{priceLabel && (
+					<Conditional if={priceLabel}>
 						<Text
 							as='span'
 							className={styles.priceLink}
@@ -258,7 +236,7 @@ const VerticalCollectionCard = ({
 								/>
 							</div>
 						</Text>
-					)}
+					</Conditional>
 				</div>
 			</div>
 

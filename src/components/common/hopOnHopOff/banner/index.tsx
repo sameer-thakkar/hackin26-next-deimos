@@ -1,35 +1,28 @@
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { css } from '@headout/pixie/css';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 import Conditional from 'Components/common/conditional';
 import {
 	Banner,
 	BannerContentWrapper,
 	experienceTitleWrapperCss,
-	ReviewSection,
 } from 'Components/common/hopOnHopOff/banner/styles';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { Arrow } from 'Assets/svg/homePage';
-import { StarFullSvg } from 'Assets/svg/star';
 
 import { trackEvent } from 'Utils/analytics';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-
 import { ChevronContainer } from '../header/styles';
 
 const HopOnHopOffBanner = ({
 	showHoHoExperimentV2,
-	showHopOnHopOffRevampExperiment,
 	isNewDwebSelectPage,
 }: {
 	showHoHoExperimentV2: boolean;
@@ -87,41 +80,16 @@ const HopOnHopOffBanner = ({
 					</ChevronContainer>
 				</Conditional>
 				<Conditional if={averageRating && averageRating > 0}>
-					<ReviewSection
-						$showHoHoExperimentV2={showHoHoExperimentV2}
-						onClick={scrollToReviewSection}
-					>
-						<Conditional if={showRatings}>
-							<StarFullSvg
-								width={16}
-								height={16}
-								color={colors.CANDY_1}
-							/>
-						</Conditional>
-
-						<span className={showRatings ? 'rating-count' : 'new'}>
-							{showRatings
-								? averageRating.toFixed(1)
-								: strings.CMN_NEW}
-						</span>
-
-						<Conditional if={showRatings}>
-							<div className='review-count'>
-								{'('}
-								<LSpan
-									className={`underline ${css({
-										textStyle:
-											showHopOnHopOffRevampExperiment
-												? 'ui.label.large'
-												: undefined,
-									})}`}
-								>
-									{getLocalizedCount(reviewsCount, lang)}
-								</LSpan>
-								{')'}
-							</div>
-						</Conditional>
-					</ReviewSection>
+					<StarRating
+						onRatingCountClick={scrollToReviewSection}
+						rating={averageRating}
+						ratingCount={showRatings ? reviewsCount : undefined}
+						size='large'
+						multipleStars={false}
+						lang={lang}
+						showRatingLabel={!showRatings}
+						ratingLabelText={strings.CMN_NEW}
+					/>
 				</Conditional>
 
 				<h1 className={experienceTitleWrapperCss}>{name}</h1>

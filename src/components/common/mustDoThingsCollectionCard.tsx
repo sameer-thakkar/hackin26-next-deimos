@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 /* Components, Assets */
 import Image from 'Components/common/image';
@@ -15,16 +16,12 @@ import {
 	StyledCollectionRankContainer,
 } from 'Components/mobile/collectionCard/styles';
 
-import {
-	ChevronRight,
-	ChevronRightCitiesPage,
-	StarSvg,
-} from 'Assets/svg/feedPage';
+import { ChevronRight, ChevronRightCitiesPage } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCollectionUrlAsPath } from 'Utils/collectionsUtils';
-import { formatPrice, truncateNumber } from 'Utils/gen';
+import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
@@ -305,17 +302,15 @@ const MustDoThingsCollectionCard = ({
 			<CollectionDetails topAttrVariant={topAttrVariant}>
 				<Conditional if={topAttrVariant && ratings?.ratingsCount}>
 					<StyledCollectionCardRating>
-						<StarSvg
-							className={'rating-star'}
-							role='img'
-							aria-hidden='true'
+						<StarRating
+							rating={ratings.averageRating}
+							ratingCount={ratings.ratingsCount}
+							size={isDesktop ? 'medium' : 'regular'}
+							multipleStars={false}
+							lang={lang}
+							showRatingLabel={false}
+							ratingLabelText=''
 						/>
-						<LSpan className={'average-rating'} aria-hidden='true'>
-							{ratings?.averageRating?.toPrecision(2)}
-						</LSpan>
-						<LSpan className={'ratings-count'} aria-hidden='true'>
-							({truncateNumber(ratings?.ratingsCount)})
-						</LSpan>
 					</StyledCollectionCardRating>
 				</Conditional>
 				<Link href={collectionUrlHref} aria-label={displayName}>

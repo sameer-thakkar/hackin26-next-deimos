@@ -11,6 +11,8 @@ import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import isEqual from 'lodash.isequal';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import Conditional from 'Components/common/conditional';
 import L1Booster from 'Components/common/l1Booster';
 import LinkCTA from 'Components/common/linkCTA';
@@ -18,13 +20,11 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
 import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
 
-import { StarSvg } from 'Assets/svg/feedPage';
 import { InstantConfirmationSvg } from 'Assets/svg/product';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getDescriptorByType,
@@ -76,7 +76,6 @@ import {
 	ProductRatingContainer,
 	ProductSubText,
 	Ratings,
-	Reviews,
 	StyledProductCardTitleWrapper,
 	StyledYourPickContainer,
 } from './styles';
@@ -92,8 +91,6 @@ const YourPickStar = dynamic(
 	() =>
 		import(/* webpackChunkName: 'YourPickStarSVG' */ 'Assets/yourPickStar'),
 );
-
-const isDesktop = PlatformUtils.isDesktop();
 
 const ProductCardComponent = ({
 	id,
@@ -127,6 +124,7 @@ const ProductCardComponent = ({
 	dataQAMarker,
 	customHandleClick,
 }: Props) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const isSafari = PlatformUtils.isSafari(
 		typeof window !== 'undefined' ? window?.navigator?.userAgent : '',
 	);
@@ -531,31 +529,19 @@ const ProductCardComponent = ({
 						$isSafari={!!isSafari}
 					>
 						<Ratings>
-							<div className='product-rating'>
-								<Conditional if={showRatings}>
-									<StarSvg className='star-svg' />
-								</Conditional>
-								<LSpan className={'rating-count'}>
-									{showRatings
-										? averageRating.toFixed(1)
-										: strings.CMN_NEW}
-								</LSpan>
-							</div>
+							<StarRating
+								rating={averageRating}
+								ratingCount={parseInt(
+									String(ratingCount).replace(/,/g, ''),
+								)}
+								size={'small'}
+								multipleStars={false}
+								lang={currentLang}
+								showRatingLabel={!showRatings}
+								ratingLabelText={strings.CMN_NEW}
+							/>
 
 							<Conditional if={ratingsPresent}>
-								<Reviews
-									className={'review-count'}
-									aria-hidden='true'
-									$isSafari={!!isSafari}
-								>
-									(
-									{getLocalizedCount(
-										ratingCount,
-										currentLang,
-									)}
-									)
-								</Reviews>
-
 								<span className='sr-only'>
 									Rated {averageRating} out of 5.0 from{' '}
 									{ratingCount} {strings.RATINGS.plural}.

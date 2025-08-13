@@ -56,56 +56,6 @@ export const BannerContentWrapper = styled.div`
 	}
 `;
 
-export const ReviewSection = styled.div<{ $showHoHoExperimentV2: boolean }>`
-	display: flex;
-	align-items: center;
-	color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-	cursor: pointer;
-	margin-bottom: 0.5rem;
-
-	.rating-count {
-		margin-left: 0.25rem;
-		margin-right: 0.125rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
-	}
-
-	.review-count {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		.underline {
-			text-decoration: underline;
-			text-underline-offset: 2px;
-		}
-	}
-
-	.new {
-		text-transform: uppercase;
-	}
-
-	@media (max-width: 768px) {
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2
-				? 'margin-bottom: 6px;'
-				: 'margin-bottom: 0.25rem;'}
-
-		svg {
-			height: 0.875rem;
-			width: 0.875rem;
-		}
-		.rating-count {
-			margin: 0 0.125rem;
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-			text-decoration: underline;
-			text-underline-offset: 2px;
-		}
-		.review-count {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-			.underline {
-				text-decoration: none;
-			}
-		}
-	}
-`;
-
 export const experienceTitleWrapperCss = css({
 	maxWidth: '50rem',
 	textStyle: 'heading.large',

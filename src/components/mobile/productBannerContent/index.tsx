@@ -1,19 +1,16 @@
 import { useCallback, useEffect, useRef } from 'react';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import Conditional from 'Components/common/conditional';
 import type { TProductDescriptor } from 'Components/common/descriptors/interface';
 import ShortDescriptors from 'Components/common/descriptors/shortDescriptors';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { StarFullSvg } from 'Assets/svg/star';
-
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getSuffixNameFromTag } from 'Utils/productUtils';
 
 import { strings } from 'Constants/strings';
-
-import colors from 'Static/typography/colors';
 
 import { CategoryRatingText, ProductName, ProductRating } from './style';
 
@@ -43,7 +40,6 @@ const ProductBannerContent = ({
 	onShowMoreClick,
 }: Props) => {
 	const { ratingsCount, averageRating, showRatings } = reviewsDetails;
-	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
 	const suffixProductName = getSuffixNameFromTag({
 		allTags,
 		currentLang: lang,
@@ -81,36 +77,18 @@ const ProductBannerContent = ({
 				<ProductRating
 					$isSafariMobile={isSafariMobile}
 					ref={productRatingRef}
-					onClick={onRatingClick}
 					aria-label='Read product ratings'
 				>
-					<div>
-						<Conditional if={showRatings}>
-							<StarFullSvg
-								width={14}
-								height={14}
-								color={colors.CANDY_PINK}
-							/>
-						</Conditional>
-
-						<span
-							className={`product-rating-value ${
-								showRatings ? 'rating' : 'new'
-							}`}
-						>
-							{showRatings
-								? averageRating.toFixed(1)
-								: strings.CMN_NEW}
-						</span>
-					</div>
-
-					<Conditional if={showRatings}>
-						<div className='product-rating-text'>
-							{'('}
-							<LSpan>{localizedRatingsCount}</LSpan>
-							{')'}
-						</div>
-					</Conditional>
+					<StarRating
+						rating={averageRating}
+						ratingCount={ratingsCount}
+						size='regular'
+						multipleStars={false}
+						lang={lang}
+						onRatingCountClick={onRatingClick}
+						showRatingLabel={!showRatings}
+						ratingLabelText={strings.CMN_NEW}
+					/>
 				</ProductRating>
 			</CategoryRatingText>
 

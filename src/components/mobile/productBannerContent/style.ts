@@ -56,33 +56,4 @@ export const ProductRating = styled.button<{ $isSafariMobile: boolean }>`
 	color: ${colors.CANDY_PINK};
 	border-radius: 0.25rem;
 	pointer-events: all;
-
-	div {
-		display: flex;
-		align-items: center;
-		gap: 0.125rem;
-	}
-
-	.product-rating {
-		&-value {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-
-			&.new {
-				text-transform: uppercase;
-			}
-		}
-
-		&-text {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
-
-			span {
-				text-decoration-line: underline;
-			}
-		}
-	}
-
-	svg {
-		margin-top: ${({ $isSafariMobile }) =>
-			$isSafariMobile ? '0' : '0.125rem'};
-	}
 `;

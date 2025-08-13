@@ -3,6 +3,8 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import CityCategoryAdditionalContentSections from 'Containers/common/cityCategoryPage/cityCategoryAdditionalContentSections';
 import CityCategoryTopExperiences from 'Containers/common/cityCategoryPage/cityCategoryTopExperiences';
 import { StyledCategoryBreadcrumbContainer } from 'Containers/common/cityCategoryPage/styles';
@@ -21,11 +23,8 @@ import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/cate
 import Conditional from 'Components/common/conditional';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LP from 'Components/common/localizedTags/localizedParagraph';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SubCategoryCarousel from 'Components/common/subCategoryCarousel';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
-
-import { StarSvg } from 'Assets/svg/feedPage';
 
 import {
 	sendVariableToDataLayer,
@@ -55,6 +54,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const PopularCollectionsSection = dynamic(
 	() =>
@@ -211,6 +211,7 @@ const CitySubCategoryPage = ({
 					<SubCategoryRatings
 						ratingsInfo={localizedSubCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
+						lang={lang}
 					/>
 				</Conditional>
 				<Conditional if={!isDesktop && isTicketCategory}>
@@ -235,6 +236,7 @@ const CitySubCategoryPage = ({
 					<SubCategoryRatings
 						ratingsInfo={localizedSubCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
+						lang={lang}
 					/>
 				</Conditional>
 			</div>
@@ -300,19 +302,19 @@ const CitySubCategoryPage = ({
 const SubCategoryRatings = ({
 	ratingsInfo,
 	isTicketCategory,
+	lang,
 }: TSubCategoryRatingsProps) => {
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return (
 		<StyledSubCategoryRatingsContainer $isTicketCategory={isTicketCategory}>
-			<div className='star-icon-container'>
-				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
-			</div>
-			<LSpan className='average-rating' aria-hidden='true'>
-				{averageRating.toPrecision(2)}
-			</LSpan>
-			<LSpan className='ratings-count' aria-hidden='true'>
-				({ratingsCount})
-			</LSpan>
+			<StarRating
+				rating={Number(averageRating.toPrecision(2))}
+				ratingCount={parseInt(String(ratingsCount).replace(/,/g, ''))}
+				size='large'
+				multipleStars={false}
+				lang={lang}
+				ratingLabelText={strings.CMN_NEW}
+			/>
 		</StyledSubCategoryRatingsContainer>
 	);
 };

@@ -3,6 +3,8 @@ import { connect, useSelector } from 'react-redux';
 import Link from 'next/link';
 import { withRouter } from 'next/router';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -21,12 +23,9 @@ import {
 	StyledCollectionRankContainer,
 } from 'Components/mobile/collectionCard/styles';
 
-import { StarSvg } from 'Assets/svg/feedPage';
-
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { getCollectionPageUrl } from 'Utils/collectionsUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
@@ -37,6 +36,7 @@ import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COLLECTION_CARD_RANK_FONTS } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const CollectionCard = ({
 	collectionCardInfo,
@@ -173,17 +173,14 @@ const CollectionCard = ({
 				</Conditional>
 				<Conditional if={ratings?.count}>
 					<StyledCollectionCardRating>
-						<StarSvg
-							className={'rating-star'}
-							role='img'
-							aria-hidden='true'
+						<StarRating
+							rating={ratings?.value?.toPrecision(2)}
+							ratingCount={ratings?.count}
+							size='small'
+							multipleStars={false}
+							lang={lang}
+							ratingLabelText={strings.CMN_NEW}
 						/>
-						<LSpan className={'average-rating'} aria-hidden='true'>
-							{ratings?.value?.toPrecision(2)}
-						</LSpan>
-						<LSpan className={'ratings-count'} aria-hidden='true'>
-							({getLocalizedCount(ratings?.count, lang)})
-						</LSpan>
 					</StyledCollectionCardRating>
 				</Conditional>
 				<CollectionName

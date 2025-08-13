@@ -123,33 +123,7 @@ export const StyledCategoryRatingsContainer = styled.div`
 	margin: 0 0 0.25rem 1.5rem;
 	align-items: center;
 
-	.star-icon-container {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		margin-right: 0.125rem;
-	}
-
-	.average-rating {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-		color: ${COLORS.CANDY_1};
-		margin-right: 0.25rem;
-	}
-
-	.ratings-count {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-		color: ${COLORS.CANDY_1};
-	}
-
 	@media only screen and (min-width: 768px), print {
 		margin: 0 0 0.5rem 0;
-
-		.average-rating {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
-		}
-
-		.ratings-count {
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-		}
 	}
 `;

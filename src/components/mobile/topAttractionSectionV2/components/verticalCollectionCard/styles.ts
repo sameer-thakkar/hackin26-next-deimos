@@ -13,9 +13,6 @@ export const verticalCardStyles = sva({
 		'bookings',
 		'priceLink',
 		'bookingsProfileImg',
-		'ratingStar',
-		'averageRating',
-		'ratingsCount',
 		'collectionName',
 		'collectionSubtext',
 		'imageStyles',
@@ -31,17 +28,6 @@ export const verticalCardStyles = sva({
 			alignItems: 'center',
 			position: 'relative',
 			gap: 'space.2',
-		},
-		ratingStar: {
-			margin: '[0]',
-		},
-		averageRating: {
-			color: 'semantic.text.candy',
-			textStyle: 'ui.label.small.heavy',
-		},
-		ratingsCount: {
-			color: 'semantic.text.candy',
-			textStyle: 'ui.label.small',
 		},
 		rankContainer: {
 			position: 'absolute',

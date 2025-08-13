@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import SubCategoryCarousel from 'src/components/common/subCategoryCarousel';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import CityCategoryAdditionalContentSections from 'Containers/common/cityCategoryPage/cityCategoryAdditionalContentSections';
 import CityCategoryTopExperiences from 'Containers/common/cityCategoryPage/cityCategoryTopExperiences';
 import type {
@@ -19,10 +21,7 @@ import BreadCrumb from 'Components/common/breadCrumb';
 import type { TCategoriesAndSubCategoriesInfoItem } from 'Components/common/categoriesAndSubCategories/interface';
 import Conditional from 'Components/common/conditional';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
-
-import { StarSvg } from 'Assets/svg/feedPage';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
 import { checkIfTicketCategory } from 'Utils/categoryUtils';
@@ -50,6 +49,7 @@ import {
 	NEXT_NEW_PRODUCTS_PAGINATION,
 	PAGE_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 const CitySubCategorySections = dynamic(
 	() =>
@@ -238,6 +238,8 @@ const CityCategoryPage = ({
 				<Conditional if={categoryRatingsInfo?.showRatings}>
 					<CategoryRatings
 						ratingsInfo={localizedCategoryRatingsInfo!}
+						lang={lang}
+						isDesktop={isDesktop}
 					/>
 				</Conditional>
 				<LH1 className='page-heading'>{categoryHeading}</LH1>
@@ -311,19 +313,22 @@ const CityCategoryPage = ({
 	);
 };
 
-const CategoryRatings = ({ ratingsInfo }: TCategoryRatingsProps) => {
+const CategoryRatings = ({
+	ratingsInfo,
+	lang,
+	isDesktop,
+}: TCategoryRatingsProps) => {
 	const { averageRating, ratingsCount } = ratingsInfo;
 	return (
 		<StyledCategoryRatingsContainer>
-			<div className='star-icon-container'>
-				<StarSvg width={16} height={16} role='img' aria-hidden='true' />
-			</div>
-			<LSpan className='average-rating' aria-hidden='true'>
-				{averageRating.toPrecision(2)}
-			</LSpan>
-			<LSpan className='ratings-count' aria-hidden='true'>
-				({ratingsCount})
-			</LSpan>
+			<StarRating
+				rating={averageRating}
+				ratingCount={parseInt(String(ratingsCount).replace(/,/g, ''))}
+				size={isDesktop ? 'medium' : 'regular'}
+				multipleStars={false}
+				lang={lang}
+				ratingLabelText={strings.CMN_NEW}
+			/>
 		</StyledCategoryRatingsContainer>
 	);
 };

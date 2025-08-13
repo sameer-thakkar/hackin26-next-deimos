@@ -4,16 +4,14 @@ import { useSelector } from 'react-redux';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 
+import { StarRating } from '@headout/espeon/components/StarRating';
+
 import Conditional from 'Components/common/conditional';
 import Image from 'Components/common/image';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
-
-import { StarSvg } from 'Assets/svg/feedPage';
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCityParamForProductUrl,
 	getProductCardClickUrlV2,
@@ -33,7 +31,6 @@ import {
 	Content,
 	PriceContainer,
 	Ratings,
-	Reviews,
 	Title,
 } from './styles';
 import type { TMiniProductCardProps } from './types';
@@ -127,26 +124,17 @@ const MiniProductCard: React.FC<TMiniProductCardProps> = ({
 			<Content>
 				<div className='ratings-title-container'>
 					<Ratings>
-						<div className='product-rating'>
-							<Conditional if={showRatings}>
-								<StarSvg className='star-svg' />
-							</Conditional>
-							<LSpan className={'rating-count'}>
-								{showRatings
-									? ratings.value.toFixed(1)
-									: strings.CMN_NEW}
-							</LSpan>
-						</div>
+						<StarRating
+							rating={ratings.value}
+							ratingCount={ratings.count}
+							size={'regular'}
+							multipleStars={false}
+							lang={currentLang}
+							showRatingLabel={!showRatings}
+							ratingLabelText={strings.CMN_NEW}
+						/>
 
 						<Conditional if={ratings.count > 0}>
-							<Reviews
-								className={'review-count'}
-								aria-hidden='true'
-							>
-								({getLocalizedCount(ratings.count, currentLang)}
-								)
-							</Reviews>
-
 							<span className='sr-only'>
 								Rated {ratings.value} out of 5.0 from{' '}
 								{ratings.count} {strings.RATINGS.plural}.

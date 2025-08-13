@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 
 // eslint-disable-next-line import/namespace
 import { Text } from '@headout/eevee';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 import Image from 'Components/common/image';
 import PriceBlock from 'Components/common/priceBlock';
@@ -13,7 +14,6 @@ import PriceBlock from 'Components/common/priceBlock';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import type { MCrossSellRecommendations } from 'Utils/crossSell/types';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCityParamForProductUrl,
 	getProductCardClickUrl,
@@ -30,7 +30,6 @@ import { MediaSourceType, MediaType } from 'ReduxTypes/generics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 
-import Ratings from './ratings';
 import { miniVerticalCardStyles } from './styles';
 import { type TProps } from './types';
 
@@ -152,14 +151,13 @@ const MiniVerticalCard = (props: TProps) => {
 					className={classes.ratingContainer}
 					data-qa-marker='qaid-mini-vertical-card-ratings'
 				>
-					<Ratings
-						ratings={{
-							count: getLocalizedCount(
-								ratings.count,
-								currentLanguage,
-							),
-							value: ratings.value,
-						}}
+					<StarRating
+						rating={ratings.value}
+						ratingCount={ratings.count}
+						size={'small'}
+						multipleStars={false}
+						lang={currentLanguage}
+						ratingLabelText={''}
 					/>
 				</div>
 				<Link

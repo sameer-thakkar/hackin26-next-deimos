@@ -4,14 +4,13 @@ import { useRouter } from 'next/router';
 
 import Image from '@headout/aer/src/atoms/Image';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 import HorizontalDateList from 'Containers/common/horizontalDateList';
 import SingleTourDate from 'Containers/common/singleDate';
 
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
-import LSpan from 'Components/common/localizedTags/localizedSpan';
-import { Reviews } from 'Components/common/productCardComponent/styles';
 import FilterTime from 'Components/common/seatmapSelectPage/timeSelection';
 import UndoSeatDeletion from 'Components/common/seatmapSelectPage/undoSeatDeletion';
 import SkeletonLoader from 'Components/common/skeletonLoader';
@@ -26,13 +25,11 @@ import {
 } from 'Components/desktop/seatmapDateTimeSelectionPanel/styles';
 
 import { LocationPinIcon } from 'Assets/svg/bookingPage';
-import { StarSvg } from 'Assets/svg/feedPage';
 
 import { trackEvent } from 'Utils/analytics';
 import { isSingleDateProduct } from 'Utils/bookingFlowUtils';
 import { isLttShow } from 'Utils/bookingUtils';
 import { getImgixUrl } from 'Utils/imageUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import { getDistinctTimes } from 'Utils/pricingUtils';
 import { getAddressAsString } from 'Utils/productUtils';
 import {
@@ -196,23 +193,21 @@ const SeatMapSelectionPanel = ({
 							});
 						}}
 					/>
-					<div className='rating-container'>
-						<div className='product-rating'>
-							<Conditional if={showRatings}>
-								<StarSvg className='star-svg' />
-							</Conditional>
-							<LSpan className='rating-count'>
-								{showRatings
-									? averageRating.toFixed(1)
-									: strings.CMN_NEW}
-							</LSpan>
+					<Conditional if={showRatings}>
+						<div className='rating-container'>
+							<StarRating
+								rating={averageRating}
+								ratingCount={
+									ratingsPresent ? reviewsCount : undefined
+								}
+								size='regular'
+								multipleStars={false}
+								lang={lang}
+								showRatingLabel={!showRatings}
+								ratingLabelText={strings.CMN_NEW}
+							/>
 						</div>
-						<Conditional if={ratingsPresent}>
-							<Reviews className={'review-count'}>
-								({getLocalizedCount(reviewsCount, lang)})
-							</Reviews>
-						</Conditional>
-					</div>
+					</Conditional>
 					<div className='experience-location'>
 						<LocationPinIcon /> {address?.split(',')?.[0]}
 					</div>

@@ -195,17 +195,6 @@ export const ProductRatingContainer = styled.div<{
 	align-items: center;
 	justify-self: start;
 	margin-right: auto;
-
-	span.rating-count {
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-	}
-
-	svg {
-		margin: ${({ $isSafari }) => ($isSafari ? '0 2px 0 0' : '2px 2px 0 0')};
-		height: 12px;
-		width: 12px;
-		fill: ${COLORS.TEXT.HEADOUT_CANDY_1};
-	}
 `;
 
 export const ProductSubText = styled.p`
@@ -224,31 +213,12 @@ export const Ratings = styled.div`
 	display: grid;
 	grid-template-columns: auto auto;
 	align-items: center;
-
-	.product-rating {
-		display: flex;
-		justify-content: center;
-		align-items: center;
-
-		.rating-count {
-			text-transform: uppercase;
-			letter-spacing: 0.0313rem;
-			color: ${COLORS.TEXT.HEADOUT_CANDY_1};
-			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
-		}
-	}
 `;
 
 export const Reviews = styled.span<{
 	$isSafari?: boolean;
 }>`
 	padding-bottom: ${({ $isSafari }) => ($isSafari ? '2px' : '0')};
-	&.review-count {
-		margin-left: 0.125rem;
-		text-transform: uppercase;
-		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
 `;
 
 export const PriceContainer = styled.div<{

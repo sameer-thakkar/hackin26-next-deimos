@@ -1,16 +1,14 @@
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { StarRating } from '@headout/espeon/components/StarRating';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
-import { StarFullSvg } from 'Assets/svg/star';
-
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -44,39 +42,6 @@ const ExperienceCategoryWrapper = styled.div`
 const ProductRating = styled.button<{ $hasReviews?: boolean }>`
 	display: flex;
 	align-items: center;
-
-	.product-rating-value {
-		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)}
-
-		&.rating {
-			margin-left: 0.25rem;
-		}
-
-		&.new {
-			text-transform: uppercase;
-			cursor: initial;
-		}
-	}
-
-	.product-rating-text {
-		margin-left: 0.125rem;
-		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE)};
-
-		span {
-			all: unset;
-			${({ $hasReviews }) =>
-				$hasReviews &&
-				css`
-					text-decoration: underline;
-				`}
-		}
-	}
-
-	svg {
-		margin-top: 0.125rem;
-	}
 `;
 
 type Props = {
@@ -102,8 +67,6 @@ const ExperienceCategoryRating = ({
 
 	const lang = useSelector(state => getCurrentLanguageCode(state));
 
-	const localizedRatingsCount = getLocalizedCount(ratingsCount, lang);
-
 	const onRatingClick = useCallback(() => {
 		if (!showRatings) return;
 		trackWidgetClick?.();
@@ -121,33 +84,19 @@ const ExperienceCategoryRating = ({
 			</Conditional>
 
 			<ProductRating
-				onClick={onRatingClick}
 				aria-label='View product ratings'
 				$hasReviews={reviewsCount > 0}
 			>
-				<Conditional if={showRatings}>
-					<StarFullSvg
-						width={16}
-						height={16}
-						color={colors.CANDY_1}
-					/>
-				</Conditional>
-
-				<span
-					className={`product-rating-value ${
-						showRatings ? 'rating' : 'new'
-					}`}
-				>
-					{showRatings ? averageRating.toFixed(1) : strings.CMN_NEW}
-				</span>
-
-				<Conditional if={showRatings}>
-					<div className='product-rating-text'>
-						{'('}
-						<LSpan>{localizedRatingsCount}</LSpan>
-						{')'}
-					</div>
-				</Conditional>
+				<StarRating
+					rating={averageRating}
+					ratingCount={ratingsCount}
+					onRatingCountClick={onRatingClick}
+					size='medium'
+					multipleStars={false}
+					lang={lang}
+					showRatingLabel={!showRatings}
+					ratingLabelText={strings.CMN_NEW}
+				/>
 			</ProductRating>
 		</ExperienceCategoryWrapper>
 	);

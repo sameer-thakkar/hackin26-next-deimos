@@ -2,7 +2,7 @@
 
 exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedListWrapper successfully 1`] = `
 <DocumentFragment>
-  .c13 {
+  .c12 {
   position: absolute;
   top: 0.5rem;
   left: 0.5rem;
@@ -30,7 +30,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   z-index: 10;
 }
 
-.c12 {
+.c11 {
   display: grid;
   grid-template-areas: 'scratch scratch' 'price saved';
   -webkit-box-pack: left;
@@ -47,7 +47,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin-right: 0.625rem;
 }
 
-.c12 .tour-price {
+.c11 .tour-price {
   grid-area: price;
   color: #444;
   margin-right: 0.125rem;
@@ -63,7 +63,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   letter-spacing: 0px;
 }
 
-.c12 .tour-scratch-price {
+.c11 .tour-scratch-price {
   grid-area: scratch;
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
@@ -79,7 +79,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-transform: lowercase;
 }
 
-.c12 .tour-scratch-price > span {
+.c11 .tour-scratch-price > span {
   color: #666666;
   font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   font-size: 12px;
@@ -96,7 +96,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-decoration: line-through;
 }
 
-.c18 {
+.c17 {
   padding: 0.125rem 0.375rem 0.1875rem 0.25rem;
   color: #ffffff;
   border-radius: 0.25rem;
@@ -119,7 +119,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   text-align: center;
 }
 
-.c17 {
+.c16 {
   height: 20px;
   margin: auto 0;
   grid-area: saved;
@@ -137,7 +137,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   justify-content: center;
 }
 
-.c11 {
+.c10 {
   padding: 0.25rem 0.5rem;
   margin-top: -0.1875rem;
   display: inline-block;
@@ -238,7 +238,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   grid-template-areas: 'tour-l2booster tour-rating' 'tour-name tour-name'  'next-available-date next-available-date' 'tour-price tour-price';
 }
 
-.c14 {
+.c13 {
   display: grid;
   grid-gap: 0.25rem 0;
   grid-template-columns: minmax(0,1fr) auto;
@@ -288,26 +288,6 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin-right: auto;
 }
 
-.c7 span.rating-count {
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 16px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-}
-
-.c7 svg {
-  margin: 2px 2px 0 0;
-  height: 12px;
-  width: 12px;
-  fill: #e5006e;
-}
-
 .c8 {
   display: grid;
   grid-template-columns: auto auto;
@@ -317,67 +297,13 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   align-items: center;
 }
 
-.c8 .product-rating {
-  display: -webkit-box;
-  display: -webkit-flex;
-  display: -ms-flexbox;
-  display: flex;
-  -webkit-box-pack: center;
-  -webkit-justify-content: center;
-  -ms-flex-pack: center;
-  justify-content: center;
-  -webkit-align-items: center;
-  -webkit-box-align: center;
-  -ms-flex-align: center;
-  align-items: center;
-}
-
-.c8 .product-rating .rating-count {
-  text-transform: uppercase;
-  -webkit-letter-spacing: 0.0313rem;
-  -moz-letter-spacing: 0.0313rem;
-  -ms-letter-spacing: 0.0313rem;
-  letter-spacing: 0.0313rem;
-  color: #e5006e;
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 14px;
-  font-weight: 500;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 16px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-}
-
 .c9 {
-  padding-bottom: 0;
-}
-
-.c9.review-count {
-  margin-left: 0.125rem;
-  text-transform: uppercase;
-  color: #E5006E;
-  font-family: halyard-text,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-  font-size: 12px;
-  font-weight: 300;
-  font-style: normal;
-  font-feature-settings: normal;
-  line-height: 16px;
-  -webkit-letter-spacing: 0px;
-  -moz-letter-spacing: 0px;
-  -ms-letter-spacing: 0px;
-  letter-spacing: 0px;
-}
-
-.c10 {
   margin-top: 0.5rem;
   grid-area: tour-price;
   color: #666666;
 }
 
-.c15 {
+.c14 {
   grid-area: tour-descriptors;
   display: grid;
   -webkit-align-items: flex-start;
@@ -388,7 +314,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   margin: 0.25rem 0 0.0625rem 0;
 }
 
-.c16 {
+.c15 {
   display: grid;
   grid-template-columns: 1rem auto;
   grid-column-gap: 0.25rem;
@@ -398,7 +324,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   align-items: end;
 }
 
-.c16 .descriptor-text {
+.c15 .descriptor-text {
   color: #666666;
   font-size: 0.875rem;
   line-height: 1rem;
@@ -406,7 +332,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
   font-weight: 300;
 }
 
-.c16 svg {
+.c15 svg {
   height: 1rem;
   width: 1rem;
 }
@@ -584,38 +510,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.2
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.2
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          6,240
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (6,240)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -624,11 +559,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c11"
+                  class="c10"
                 >
                   Unavailable
                 </div>
@@ -731,38 +666,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.3
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.3
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          27,436
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (27,436)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -771,11 +715,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -797,7 +741,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -847,7 +791,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -882,11 +826,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -919,22 +863,23 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
                     <span
-                      class="notranslate rating-count"
+                      class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                     >
-                      New
+                      NEW
                     </span>
                   </div>
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -956,7 +901,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -1006,7 +951,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1041,11 +986,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1078,38 +1023,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.8
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.8
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          853
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (853)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -1118,11 +1072,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1131,10 +1085,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c17"
+                    class="c16"
                   >
                     <div
-                      class="c18"
+                      class="c17"
                       data-qa-marker="qaid-product-card-saved-tag"
                     >
                       10% off
@@ -1154,7 +1108,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -1204,7 +1158,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1239,11 +1193,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1276,22 +1230,23 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
                     <span
-                      class="notranslate rating-count"
+                      class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                     >
-                      New
+                      NEW
                     </span>
                   </div>
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1313,7 +1268,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -1363,7 +1318,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1398,11 +1353,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1435,38 +1390,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.3
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.3
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          553
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (553)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -1475,21 +1439,21 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
                     data-qa-marker="qaid-product-card-scratch-price"
                   />
                   <div
-                    class="c17"
+                    class="c16"
                   >
                     <div
-                      class="c18"
+                      class="c17"
                       data-qa-marker="qaid-product-card-saved-tag"
                     >
                       49% off
@@ -1553,7 +1517,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1588,11 +1552,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1625,38 +1589,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.5
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.5
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          84
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (84)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -1665,11 +1638,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1735,7 +1708,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1770,11 +1743,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1807,38 +1780,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.2
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.2
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          340
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (340)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -1847,11 +1829,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -1917,7 +1899,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -1952,11 +1934,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -1989,38 +1971,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.7
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.7
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          1,160
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (1,160)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -2029,11 +2020,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2099,7 +2090,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -2134,11 +2125,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -2171,38 +2162,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      3.0
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        3.0
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          37
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (37)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -2211,11 +2211,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2224,10 +2224,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c17"
+                    class="c16"
                   >
                     <div
-                      class="c18"
+                      class="c17"
                       data-qa-marker="qaid-product-card-saved-tag"
                     >
                       3% off
@@ -2247,7 +2247,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -2297,7 +2297,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -2332,11 +2332,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -2369,38 +2369,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.2
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.2
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          21,247
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (21,247)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -2409,11 +2418,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2435,7 +2444,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -2485,7 +2494,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -2520,11 +2529,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -2557,22 +2566,23 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
                     <span
-                      class="notranslate rating-count"
+                      class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                     >
-                      New
+                      NEW
                     </span>
                   </div>
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2638,7 +2648,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -2673,11 +2683,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -2710,38 +2720,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.4
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.4
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          1,790
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (1,790)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -2750,11 +2769,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -2820,7 +2839,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -2855,11 +2874,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -2892,22 +2911,23 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
                     <span
-                      class="notranslate rating-count"
+                      class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
                     >
-                      New
+                      NEW
                     </span>
                   </div>
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 />
               </div>
             </div>
@@ -2922,7 +2942,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -2972,7 +2992,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -3007,11 +3027,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -3044,38 +3064,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.2
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.2
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          7,691
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (7,691)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -3084,11 +3113,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"
@@ -3097,10 +3126,10 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                     from 
                   </div>
                   <div
-                    class="c17"
+                    class="c16"
                   >
                     <div
-                      class="c18"
+                      class="c17"
                       data-qa-marker="qaid-product-card-saved-tag"
                     >
                       14% off
@@ -3120,7 +3149,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
             class="c1 product-card"
           >
             <div
-              class="c13"
+              class="c12"
               data-qa-marker="qaid-l1-booster"
             >
               Free cancellation
@@ -3170,7 +3199,7 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
               </div>
             </div>
             <div
-              class="c14"
+              class="c13"
             >
               <div
                 class="c5"
@@ -3205,11 +3234,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </a>
               </div>
               <div
-                class="c15"
+                class="c14"
                 data-qa-marker="qaid-product-card-descriptors"
               >
                 <div
-                  class="c16"
+                  class="c15"
                 >
                   <svg
                     aria-hidden="true"
@@ -3242,38 +3271,47 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                   class="c8"
                 >
                   <div
-                    class="product-rating"
+                    class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                    data-testid="star-rating"
                   >
-                    <svg
-                      aria-hidden="true"
-                      class="star-svg"
-                      fill="none"
-                      height="12"
-                      role="img"
-                      viewBox="0 0 12 12"
-                      width="12"
-                      xmlns="http://www.w3.org/2000/svg"
+                    <div
+                      class="d_flex flex_row items_center gap_space.2 shrink_0"
                     >
-                      <path
-                        d="M6.125 1.275l1.545 3.13 3.455.505-2.5 2.435.59 3.44-3.09-1.625-3.09 1.625.59-3.44-2.5-2.435 3.455-.505 1.545-3.13z"
-                        fill="#e5006e"
-                        stroke="#e5006e"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                    <span
-                      class="notranslate rating-count"
+                      <svg
+                        class="d_flex items_center justify_center shrink_0 h_[12px] w_[12px]"
+                        color="#e5006e"
+                        fill="none"
+                        height="12"
+                        viewBox="0 0 16 16"
+                        width="12"
+                      >
+                        <path
+                          d="M7.12745 1.54814C7.48501 0.817286 8.51487 0.817286 8.87243 1.54814L10.3539 4.57625C10.4957 4.86607 10.769 5.06702 11.0851 5.11395L14.1666 5.82024C14.9639 5.9386 15.2821 6.92995 14.7059 7.5L12.54 9.6459C12.3114 9.87195 12.2071 10.1971 12.2607 10.5159L13.0225 13.8471C13.1577 14.6511 12.3245 15.2638 11.6108 14.8852L8.45185 13.3168C8.16883 13.1667 7.83105 13.1667 7.54803 13.3168L4.25333 14.8852C3.53963 15.2638 2.70646 14.6511 2.84161 13.8471L3.73923 10.5159C3.79282 10.1971 3.68844 9.87195 3.45993 9.6459L1.29415 7.5C0.717904 6.92995 1.03615 5.93859 1.83338 5.82024L4.91477 5.11395C5.23091 5.06702 5.50418 4.86607 5.64597 4.57624L7.12745 1.54814Z"
+                          fill="currentColor"
+                        />
+                      </svg>
+                    </div>
+                    <div
+                      class="d_flex items_center gap_space.2"
                     >
-                      4.4
-                    </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center text-align_left white-space_nowrap shrink_0 textStyle_ui.label.small.heavy text_semantic.link.candy"
+                      >
+                        4.4
+                      </span>
+                      <span
+                        class="p_0 mx_0 my_0 text-align_initial d_inline-flex items_center white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                      >
+                        (
+                        <span
+                          class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                        >
+                          9,348
+                        </span>
+                        )
+                      </span>
+                    </div>
                   </div>
-                  <span
-                    aria-hidden="true"
-                    class="c9 review-count"
-                  >
-                    (9,348)
-                  </span>
                   <span
                     class="sr-only"
                   >
@@ -3282,11 +3320,11 @@ exports[`Mobile >> RecentlyViewedListWrapper should render the RecentlyViewedLis
                 </div>
               </div>
               <div
-                class="c10"
+                class="c9"
                 data-qa-marker="qaid-product-card-price"
               >
                 <div
-                  class="c12 price-block-container"
+                  class="c11 price-block-container"
                 >
                   <div
                     class="tour-scratch-price"

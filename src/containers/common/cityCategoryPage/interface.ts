@@ -22,6 +22,8 @@ export type TCategoryRatingsProps = {
 		ratingsCount: number | string;
 		showRating?: boolean;
 	};
+	lang: string;
+	isDesktop?: boolean;
 };
 
 export type TCityCategoryTopExperienceProps = {

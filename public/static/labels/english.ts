@@ -910,7 +910,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CMN_HEADOUT_DISCOUNT: 'Headout discount',
 	CMN_HEADOUT_WALLET: 'Headout wallet',
 	CMN_LIVE_CHAT: 'Have a question? Live chat with our experts 24/7',
-	CMN_NEW: 'New',
+	CMN_NEW: 'NEW',
 	CMN_UNAVAILABLE: 'Unavailable',
 	FROM: 'from',
 	CMN_SAVE_UPTO_PERCENT: 'Save up to {0}%',
@@ -3217,7 +3217,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Opening on',
 		TOP_SHOWS: 'Top shows',
-		NEW: 'New',
+		NEW: 'NEW',
 		MUSICALS: 'Musicals',
 		PLAYS: 'Plays',
 		KIDS: 'Kids',

@@ -87,22 +87,8 @@ export const StyledCollectionCardRating = styled.span`
 	display: flex;
 	align-items: center;
 	margin-top: 0.5rem;
-
-	.rating-star {
-		margin-top: 0.0625rem;
-	}
-
-	.average-rating {
-		color: ${colors.CANDY_1};
-		margin: 0 0.25rem 0 0.125rem;
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY)};
-	}
-
-	.ratings-count {
-		color: ${colors.CANDY_1};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
 `;
+
 export const StyledCollectionRankContainer = styled.span`
 	position: absolute;
 	bottom: -2px;
