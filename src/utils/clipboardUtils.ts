@@ -46,8 +46,16 @@ export const copyTextToClipboard = (text: any, successText: any) => {
 
 		document.execCommand('copy');
 		document.body.removeChild(textArea);
-		notify.show(successText || 'Copied!', 'success', 2000);
+		notify.show({
+			text: successText || 'Copied!',
+			type: 'success',
+			timeout: 2000,
+		});
 	} catch (err) {
-		notify.show('Error in copying!', 'error', 2000);
+		notify.show({
+			text: 'Error in copying!',
+			type: 'error',
+			timeout: 2000,
+		});
 	}
 };

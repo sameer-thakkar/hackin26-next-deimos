@@ -205,13 +205,29 @@ const BiLinkGenerator = () => {
 
 	const handleGenerateBiLink = () => {
 		const inValidObjectError = () =>
-			notify.show('This is not a valid object', 'error', 3000);
+			notify.show({
+				text: 'This is not a valid object',
+				type: 'error',
+				timeout: 3000,
+			});
 		const emptyObjectError = () =>
-			notify.show('Enter a object to encode', 'error', 3000);
+			notify.show({
+				text: 'Enter a object to encode',
+				type: 'error',
+				timeout: 3000,
+			});
 		const fieldMissingError = (message: any) =>
-			notify.show(message, 'error', 3000);
+			notify.show({
+				text: message,
+				type: 'error',
+				timeout: 3000,
+			});
 		const showSuccessfulGenerated = () =>
-			notify.show('BiLink Generated Successfully', 'success', 3000);
+			notify.show({
+				text: 'BiLink Generated Successfully',
+				type: 'success',
+				timeout: 3000,
+			});
 
 		if (biLinkObj && !showEditor) {
 			try {
@@ -248,7 +264,11 @@ const BiLinkGenerator = () => {
 
 	const handleDecodeBiLinkObj = () => {
 		const showSuccessfulGenerated = () =>
-			notify.show('BiLink Decoded Successfully', 'success', 3000);
+			notify.show({
+				text: 'BiLink Decoded Successfully',
+				type: 'success',
+				timeout: 3000,
+			});
 		if (biLink && !showEditor) {
 			showSuccessfulGenerated();
 			setBiLinkObj(getExpandedBiLinkObject(decodeBiLink(biLink)));
@@ -258,7 +278,11 @@ const BiLinkGenerator = () => {
 				JSON.stringify(decodeBiLink(biLinkFromCodeEditor), null, '\t'),
 			);
 		} else {
-			notify.show('Enter valid bi Link to decode', 'error', 3000);
+			notify.show({
+				text: 'Enter valid bi Link to decode',
+				type: 'error',
+				timeout: 3000,
+			});
 		}
 	};
 

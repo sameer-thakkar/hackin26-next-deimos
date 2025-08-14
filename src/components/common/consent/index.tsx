@@ -88,12 +88,12 @@ const ConsentBanner = ({ isPageLoaded }: { isPageLoaded: boolean }) => {
 		onHideModal();
 		if (actor === 'User') {
 			setConsentStateCookie(state);
-			notify.show(
-				(strings as TStaticStringLabels).COOKIE_CONSENT
+			notify.show({
+				text: (strings as TStaticStringLabels).COOKIE_CONSENT
 					.PREFERNCES_SAVED,
-				'info',
-				3000,
-			);
+				type: 'info',
+				timeout: 3000,
+			});
 		}
 	};
 

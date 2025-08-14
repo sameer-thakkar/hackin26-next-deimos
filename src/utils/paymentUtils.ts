@@ -652,7 +652,11 @@ export const onRetryCTAClicked = ({
 	initiateBookingRequest: () => Promise<unknown> | undefined;
 }) => {
 	if (paymentMethod === undefined) {
-		return notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+		return notify.show({
+			text: strings.SELECT_PAYMENT_METHOD,
+			type: 'error',
+			timeout: 3000,
+		});
 	}
 
 	const secureIdFromCookies = Cookies.get(COOKIE.RETRY_PAYMENT);
@@ -684,7 +688,11 @@ export const onRetryCTAClicked = ({
 	});
 
 	if (!isValid) {
-		notify.show(errorMessage, 'error', 3000);
+		notify.show({
+			text: errorMessage,
+			type: 'error',
+			timeout: 3000,
+		});
 		return setTimeout(
 			() => scrollToFirstInputError({ isMobile: true }),
 			100,

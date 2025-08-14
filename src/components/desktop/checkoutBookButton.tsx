@@ -102,7 +102,12 @@ const CheckoutBookButton = ({
 					primaryText={bookingButtonText}
 					onClick={
 						maxPaxException
-							? () => notify.show(maxPaxException, 'error', 3000)
+							? () =>
+									notify.show({
+										text: maxPaxException,
+										type: 'error',
+										timeout: 3000,
+									})
 							: onBookNowClick
 					}
 					data-qa-marker='Confirm & pay'

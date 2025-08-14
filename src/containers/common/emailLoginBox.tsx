@@ -113,7 +113,11 @@ class EmailLoginBoxSection extends React.Component<
 				onFailure: () => this.setState({ isSending: false }),
 			});
 		} else {
-			notify.show(strings.EMAIL_LOGIN.INPUT_ERROR, 'error', 3000);
+			notify.show({
+				text: strings.EMAIL_LOGIN.INPUT_ERROR,
+				type: 'error',
+				timeout: 3000,
+			});
 		}
 	};
 
@@ -126,7 +130,11 @@ class EmailLoginBoxSection extends React.Component<
 			eventName: 'Sign In Clicked Step2',
 			type: LOGIN_OPTION.EMAIL,
 		});
-		notify.show(strings.EMAIL_LOGIN.EMAIL_SENT, 'success', 3000);
+		notify.show({
+			text: strings.EMAIL_LOGIN.EMAIL_SENT,
+			type: 'success',
+			timeout: 3000,
+		});
 	};
 
 	setEmail = (email: any) => {

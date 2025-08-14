@@ -277,7 +277,11 @@ const BottomBarElements = ({
 	const dispatch = useDispatch();
 	const onClick = async () => {
 		if (maxPaxException) {
-			notify.show(maxPaxException, 'error', 3000);
+			notify.show({
+				text: maxPaxException,
+				type: 'error',
+				timeout: 3000,
+			});
 			return;
 		}
 
@@ -405,7 +409,11 @@ const BottomBarElements = ({
 		}
 
 		if (error) {
-			notify.show(error, 'error', 3000);
+			notify.show({
+				text: error,
+				type: 'error',
+				timeout: 3000,
+			});
 		} else if (nextUrl) {
 			router.push(nextRoute, nextUrl, {
 				shallow: isNewSelectPage || shallowRoute,

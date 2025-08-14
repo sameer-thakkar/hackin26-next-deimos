@@ -241,13 +241,25 @@ const FeedbackForm = () => {
 			const response = await sendFeedbackData(formData);
 
 			if (response.ok) {
-				notify.show(strings.FEEDBACK.THANKS_FEEDBACK, 'success', 3000);
+				notify.show({
+					text: strings.FEEDBACK.THANKS_FEEDBACK,
+					type: 'success',
+					timeout: 3000,
+				});
 				router.push('/');
 			} else {
-				notify.show('Something went wrong', 'error', 3000);
+				notify.show({
+					text: 'Something went wrong',
+					type: 'error',
+					timeout: 3000,
+				});
 			}
 		} catch (error) {
-			notify.show('Something went wrong', 'error', 3000);
+			notify.show({
+				text: 'Something went wrong',
+				type: 'error',
+				timeout: 3000,
+			});
 		} finally {
 			setFeedbackSubmitLoading(false);
 		}

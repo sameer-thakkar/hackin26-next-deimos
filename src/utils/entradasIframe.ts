@@ -48,7 +48,11 @@ export const fetchExternalSeatmap = async ({
 
 		if (data?.iframeLink) return data?.iframeLink;
 	} catch (err: any) {
-		notify.show(strings.EXTERNAL_SEATMAP.FETCH_FAILED, 'error', 3000);
+		notify.show({
+			text: strings.EXTERNAL_SEATMAP.FETCH_FAILED,
+			type: 'error',
+			timeout: 3000,
+		});
 	}
 };
 

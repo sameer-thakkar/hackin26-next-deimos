@@ -359,7 +359,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 			(!paymentMethod && finalPrice > 0) ||
 			isAffirmPaymentSelectedAndIneligible
 		) {
-			notify.show(strings.SELECT_PAYMENT_METHOD, 'error', 3000);
+			notify.show({
+				text: strings.SELECT_PAYMENT_METHOD,
+				type: 'error',
+				timeout: 3000,
+			});
 			scrollToPaymentMethodsContainer({ isMobile: true });
 			return;
 		}
@@ -367,7 +371,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 		if (!bookingDataValidity.isValid) {
 			// wait for the card errors' calculation (depends on forceValidate)
 			setTimeout(() => scrollToFirstInputError({ isMobile: true }), 100);
-			notify.show(bookingDataValidity.error, 'error', 3000);
+			notify.show({
+				text: bookingDataValidity.error,
+				type: 'error',
+				timeout: 3000,
+			});
 		}
 
 		return bookingDataValidity;

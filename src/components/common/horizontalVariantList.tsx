@@ -114,13 +114,14 @@ export const HorizontalVariantList = () => {
 	};
 
 	const setClosestAvailableDate = ({ id, date }: TBookingDateParams) => {
-		notify.show(
-			strings.VP_DATE_CHANGED +
+		notify.show({
+			text:
+				strings.VP_DATE_CHANGED +
 				' ' +
 				getHumanReadableDate(date, lang as any, 'MMMM DD'),
-			'warning',
-			3000,
-		);
+			type: 'warning',
+			timeout: 3000,
+		});
 		dispatch(setBookingDate({ id, date }, true));
 	};
 

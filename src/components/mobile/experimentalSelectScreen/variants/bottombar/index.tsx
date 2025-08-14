@@ -232,7 +232,11 @@ const BottomBar = ({
 		}
 
 		if (error) {
-			notify.show(error, 'error', 3000);
+			notify.show({
+				text: error,
+				type: 'error',
+				timeout: 3000,
+			});
 		} else if (updatedNextUrl) {
 			Router.replace(updatedNextRoute, updatedNextUrl);
 		} else {

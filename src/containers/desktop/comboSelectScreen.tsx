@@ -14,6 +14,7 @@ import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
+import type { TToastType } from 'Components/common/notify';
 import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
@@ -305,11 +306,11 @@ const ComboSelectScreen = () => {
 		for (const tourId of tourIds) {
 			const comboSelections = booking?.comboSelections?.[tourId];
 			if (!comboSelections?.selectedTourTime) {
-				notify.show(
-					strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE,
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
+				notify.show({
+					text: strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE,
+					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+					timeout: 5000,
+				});
 				const tourIndex = tourIds.indexOf(tourId);
 				scrollToTour(tourIndex);
 				return;
@@ -317,11 +318,11 @@ const ComboSelectScreen = () => {
 		}
 
 		if (hasInvalidSelections()) {
-			notify.show(
-				strings.CP_VALIDATION_TEXT.SINGULAR,
-				NOTIFY_TOAST_TYPES.ERROR,
-				5000,
-			);
+			notify.show({
+				text: strings.CP_VALIDATION_TEXT.SINGULAR,
+				type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+				timeout: 5000,
+			});
 			return;
 		}
 
@@ -332,26 +333,30 @@ const ComboSelectScreen = () => {
 			);
 
 			if (!hasBothToursEqualPaxSelction) {
-				return notify.show(
-					strings.COMBOS_EQUAL_PAX_ERROR,
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
+				return notify.show({
+					text: strings.COMBOS_EQUAL_PAX_ERROR,
+					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+					timeout: 5000,
+				});
 			}
 		}
 
 		const validatedPaxRatio = validateComboPaxRatio(booking);
 		if (validatedPaxRatio) {
 			const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
-			notify.show(
-				strings.formatString(
+			notify.show({
+				text: strings.formatString(
 					strings.CP_PAX_RATIO_VALIDATION_TEXT,
 					minPax + delta,
 				),
-				NOTIFY_TOAST_TYPES.ERROR,
-				10000,
-				{ minPax, maxPax, 'Error Message': 'Combo pax ratio error' },
-			);
+				type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+				timeout: 10000,
+				trackProps: {
+					minPax,
+					maxPax,
+					'Error Message': 'Combo pax ratio error',
+				},
+			});
 			document.querySelector(`.pax-selection-${tourId}`)?.scrollIntoView({
 				behavior: 'smooth',
 				block: 'end',

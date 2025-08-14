@@ -73,15 +73,13 @@ class CurrencySelectorElements extends React.Component<CurrencySelectorElementsP
 		if (currentCurrencyCode !== currencyCode) {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			onCurrencySelected({ currencyCode, cookies });
-			notify.showConfirmation(
-				strings.formatString(
+			notify.showConfirmation({
+				text: strings.formatString(
 					strings.SELECTOR_MODAL.CURRENCY_CHANGE,
 					currencyCode,
 				),
-				3000,
-				undefined,
-				99999,
-			);
+				timeout: 3000,
+			});
 			if (isHeader) {
 				setCurrencyCookie(currencyCode);
 

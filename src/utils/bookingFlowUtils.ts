@@ -1478,7 +1478,11 @@ export const getSelectedInventoryDiscount = ({
 
 export const handleCachedDateExpiry = (id: any, date: any) => {
 	removeFromCache(id, LSCACHE_PARAM.DATE);
-	notify.show(strings.EARLIER_DATE_UNAVAILABLE, 'error', 4000);
+	notify.show({
+		text: strings.EARLIER_DATE_UNAVAILABLE,
+		type: 'error',
+		timeout: 4000,
+	});
 	trackEvent({
 		eventName: 'Date Expiry Message Displayed',
 		Date: date,
@@ -1891,7 +1895,11 @@ export async function fetchExternalSeatmap(
 		const data = await response.json();
 		return data.iframeLink;
 	} catch (error) {
-		notify.show('Failed to fetch seatmap', 'error', 3000);
+		notify.show({
+			text: 'Failed to fetch seatmap',
+			type: 'error',
+			timeout: 3000,
+		});
 	}
 }
 

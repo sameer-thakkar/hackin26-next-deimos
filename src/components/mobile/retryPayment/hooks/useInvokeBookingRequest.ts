@@ -455,7 +455,12 @@ export const useInvokeBookingRequest = ({
 		const bookingRequestData = validateBookingRequest();
 		const { isValid, error: errorMessage } = bookingRequestData;
 
-		if (!isValid) notify.show(errorMessage, 'error', 3000);
+		if (!isValid)
+			notify.show({
+				text: errorMessage,
+				type: 'error',
+				timeout: 3000,
+			});
 
 		return bookingRequestData;
 	};

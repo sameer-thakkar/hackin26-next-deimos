@@ -23,10 +23,10 @@ export const useVehicleCategory = (onError?: () => void) => {
 			.then(r => r.json())
 			.then(data => {
 				if (data.error) {
-					notify.show(
-						data.error.localisedMessage || data.error.message,
-						'error',
-					);
+					notify.show({
+						text: data.error.localisedMessage || data.error.message,
+						type: 'error',
+					});
 
 					onError?.();
 
@@ -35,7 +35,10 @@ export const useVehicleCategory = (onError?: () => void) => {
 				setVehicleCategory(data.quotes[0]?.vehicle?.vehicleCategory);
 			})
 			.catch((error: { localisedMessage: string; message: string }) => {
-				notify.show(error.localisedMessage || error.message, 'error');
+				notify.show({
+					text: error.localisedMessage || error.message,
+					type: 'error',
+				});
 
 				onError?.();
 			});

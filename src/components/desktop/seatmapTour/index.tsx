@@ -48,7 +48,11 @@ class SeatmapTour extends SeatmapTourBase {
 	};
 
 	removedSeatWithId = (id: any) => {
-		notify.show(strings.VPSM_SEAT_REMOVED, 'success', 2000);
+		notify.show({
+			text: strings.VPSM_SEAT_REMOVED,
+			type: 'success',
+			timeout: 2000,
+		});
 		// @ts-expect-error TS(2339): Property 'currentSelectedSeats' does not exist on ... Remove this comment to see the full error message
 		const { currentSelectedSeats } = this.state || {};
 		if (

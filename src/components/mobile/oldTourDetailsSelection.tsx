@@ -16,6 +16,7 @@ import BookPageBanner from 'Components/common/bookPageBanner';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
+import type { TToastType } from 'Components/common/notify';
 import { notify } from 'Components/common/notify';
 import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 
@@ -253,11 +254,11 @@ const TourDetailsSelection = ({
 			});
 		} else if (currentSubstep === COMBO_SUBSTEP.PAX_FIELDS) {
 			if (!validateTourPaxSelections(tourSelectionMap, tourGroupSize)) {
-				notify.show(
-					strings.CP_VALIDATION_TEXT.SINGULAR,
-					NOTIFY_TOAST_TYPES.ERROR,
-					5000,
-				);
+				notify.show({
+					text: strings.CP_VALIDATION_TEXT.SINGULAR,
+					type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+					timeout: 5000,
+				});
 				return;
 			}
 			const people = {
@@ -317,30 +318,30 @@ const TourDetailsSelection = ({
 						validateComboEqualSelection(booking, pricing);
 
 					if (!hasBothToursEqualPaxSelction) {
-						return notify.show(
-							strings.COMBOS_EQUAL_PAX_ERROR,
-							NOTIFY_TOAST_TYPES.ERROR,
-							5000,
-						);
+						return notify.show({
+							text: strings.COMBOS_EQUAL_PAX_ERROR,
+							type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+							timeout: 5000,
+						});
 					}
 				}
 
 				const validatedPaxRatio = validateComboPaxRatio(booking);
 				if (validatedPaxRatio) {
 					const { minPax, maxPax, delta, tourId } = validatedPaxRatio;
-					notify.show(
-						strings.formatString(
+					notify.show({
+						text: strings.formatString(
 							strings.CP_PAX_RATIO_VALIDATION_TEXT,
 							minPax + delta,
 						),
-						NOTIFY_TOAST_TYPES.ERROR,
-						10000,
-						{
+						type: NOTIFY_TOAST_TYPES.ERROR as TToastType,
+						timeout: 10000,
+						trackProps: {
 							minPax,
 							maxPax,
 							'Error Message': 'Combo pax ratio error',
 						},
-					);
+					});
 					if (tourIds) {
 						jumpToStep(tourIds.indexOf(parseInt(tourId)) + 1);
 					}

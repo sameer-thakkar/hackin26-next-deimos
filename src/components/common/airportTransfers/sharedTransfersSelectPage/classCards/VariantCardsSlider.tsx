@@ -65,12 +65,12 @@ export const VariantCardsSlider = ({
 		prevDate?: string;
 	}) => {
 		const { dateSelected } = props ?? {};
-		notify.show(
-			`${strings.VP_DATE_CHANGED} ${dayjs(
+		notify.show({
+			text: `${strings.VP_DATE_CHANGED} ${dayjs(
 				dateSelected ?? selectedDate,
 			).format('MMMM DD')}`,
-			'warning',
-		);
+			type: 'warning',
+		});
 		toggleAutoScrollTimeEl(true);
 	};
 

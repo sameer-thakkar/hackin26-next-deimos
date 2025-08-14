@@ -786,32 +786,52 @@ const UpsellProductCardWrapper = ({
 			if (!selectedTourDate && !tourSelectionMap) {
 				errorToastMessage =
 					strings.COMBO_UPSELL.ERROR_MSGS.DATE_AND_PAX_MISSING;
-				notify.show(errorToastMessage, 'error', 3000);
+				notify.show({
+					text: errorToastMessage,
+					type: 'error',
+					timeout: 3000,
+				});
 				isSelectionComplete = false;
 			}
 
 			if (selectedTourDate && !tourSelectionMap) {
 				errorToastMessage = strings.COMBO_UPSELL.ERROR_MSGS.PAX_MISSING;
-				notify.show(errorToastMessage, 'error', 3000);
+				notify.show({
+					text: errorToastMessage,
+					type: 'error',
+					timeout: 3000,
+				});
 				isSelectionComplete = false;
 			}
 		} else {
 			if (!selectedTourDate && !selectedTourTime && !tourSelectionMap) {
 				errorToastMessage = strings.COMBO_UPSELL.ERROR_MSGS.ALL_MISSING;
-				notify.show(errorToastMessage, 'error', 3000);
+				notify.show({
+					text: errorToastMessage,
+					type: 'error',
+					timeout: 3000,
+				});
 				isSelectionComplete = false;
 			}
 
 			if (selectedTourDate && !selectedTourTime && !tourSelectionMap) {
 				errorToastMessage =
 					strings.COMBO_UPSELL.ERROR_MSGS.TIME_AND_PAX_MISSING;
-				notify.show(errorToastMessage, 'error', 3000);
+				notify.show({
+					text: errorToastMessage,
+					type: 'error',
+					timeout: 3000,
+				});
 				isSelectionComplete = false;
 			}
 
 			if (selectedTourDate && selectedTourTime && !tourSelectionMap) {
 				errorToastMessage = strings.COMBO_UPSELL.ERROR_MSGS.PAX_MISSING;
-				notify.show(errorToastMessage, 'error', 3000);
+				notify.show({
+					text: errorToastMessage,
+					type: 'error',
+					timeout: 3000,
+				});
 				isSelectionComplete = false;
 			}
 		}

@@ -151,11 +151,11 @@ class AffiliatesPreferences extends React.Component<Props, State> {
 				isApplying: false,
 			},
 			() => {
-				notify.show(
-					strings.PRICE_MARKUP.SUCCESS_MESSAGE,
-					'success',
-					4000,
-				);
+				notify.show({
+					text: strings.PRICE_MARKUP.SUCCESS_MESSAGE,
+					type: 'success',
+					timeout: 4000,
+				});
 			},
 		);
 	}
@@ -194,7 +194,11 @@ class AffiliatesPreferences extends React.Component<Props, State> {
 		const { markupType, markupValue, markupCurrencyCode } = this.state;
 		// Distribution (@malaiya) asked us to limit the markup to 500
 		if (markupValue < 0 || markupValue > 500) {
-			notify.show(strings.PRICE_MARKUP.ERROR_MESSAGE, 'error', 4000);
+			notify.show({
+				text: strings.PRICE_MARKUP.ERROR_MESSAGE,
+				type: 'error',
+				timeout: 4000,
+			});
 			this.setState({ isApplying: false });
 		} else {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message

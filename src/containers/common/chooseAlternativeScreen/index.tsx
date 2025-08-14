@@ -133,11 +133,11 @@ const ChooseAlternativePage = ({
 
 	useEffect(() => {
 		if (!bookingId || !piid || !token) {
-			notify.show(
-				strings.CHOOSE_ALTERNATIVE.INVALID_LINK,
-				'error',
-				16000,
-			);
+			notify.show({
+				text: strings.CHOOSE_ALTERNATIVE.INVALID_LINK,
+				type: 'error',
+				timeout: 16000,
+			});
 		}
 	}, [bookingId, piid, token]);
 
@@ -271,11 +271,11 @@ const ChooseAlternativePage = ({
 		let scopedTime = time;
 
 		if (date === originalDate && time === originalTime) {
-			notify.show(
-				strings.CHOOSE_ALTERNATIVE.PLEASE_SELECT_VALID_SLOT,
-				'error',
-				4000,
-			);
+			notify.show({
+				text: strings.CHOOSE_ALTERNATIVE.PLEASE_SELECT_VALID_SLOT,
+				type: 'error',
+				timeout: 4000,
+			});
 			return;
 		}
 
@@ -288,11 +288,11 @@ const ChooseAlternativePage = ({
 
 		const successCallback = () => {
 			setIsLoading(false);
-			notify.show(
-				strings.CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS,
-				'success',
-				8000,
-			);
+			notify.show({
+				text: strings.CHOOSE_ALTERNATIVE.SLOT_UPDATED_SUCCESS,
+				type: 'success',
+				timeout: 8000,
+			});
 
 			trackEvent({
 				eventName:
@@ -347,11 +347,11 @@ const ChooseAlternativePage = ({
 					);
 				}
 				toggleConfirmationState(false);
-				notify.show(
-					strings.CHOOSE_ALTERNATIVE.TIME_NOT_AVAILABLE,
-					'error',
-					4000,
-				);
+				notify.show({
+					text: strings.CHOOSE_ALTERNATIVE.TIME_NOT_AVAILABLE,
+					type: 'error',
+					timeout: 4000,
+				});
 				return;
 			}
 
@@ -380,11 +380,11 @@ const ChooseAlternativePage = ({
 			}
 			dispatch(removeDateFromInventory({ id, date }));
 			toggleConfirmationState(false);
-			notify.show(
-				strings.CHOOSE_ALTERNATIVE.DATE_NOT_AVAILABLE,
-				'error',
-				4000,
-			);
+			notify.show({
+				text: strings.CHOOSE_ALTERNATIVE.DATE_NOT_AVAILABLE,
+				type: 'error',
+				timeout: 4000,
+			});
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.RESCHEDULE_PAGE.ERROR_RESCHEDULING,
 				bookingId,

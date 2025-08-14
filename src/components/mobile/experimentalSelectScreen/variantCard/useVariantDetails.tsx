@@ -184,11 +184,11 @@ const useVariantDetails = ({
 
 	const handleNextAvailableClick = () => {
 		setTimeout(() => {
-			notify.show(
-				`${strings.VP_DATE_CHANGED} ${tour?.closestAvailable?.closestAvailableDate}`,
-				'warning',
-				3000,
-			);
+			notify.show({
+				text: `${strings.VP_DATE_CHANGED} ${tour?.closestAvailable?.closestAvailableDate}`,
+				type: 'warning',
+				timeout: 3000,
+			});
 		}, 1000);
 
 		dispatch(

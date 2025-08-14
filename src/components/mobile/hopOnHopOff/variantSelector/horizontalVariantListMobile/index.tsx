@@ -118,13 +118,14 @@ export const HorizontalVariantListMobile = ({
 	};
 
 	const changeBookingDate = ({ id, date }: TBookingDateParams) => {
-		notify.show(
-			strings.VP_DATE_CHANGED +
+		notify.show({
+			text:
+				strings.VP_DATE_CHANGED +
 				' ' +
 				getHumanReadableDate(date, lang as any, 'MMMM DD'),
-			'warning',
-			30000,
-		);
+			type: 'warning',
+			timeout: 30000,
+		});
 
 		dispatch(setBookingDate({ id, date }, false));
 	};

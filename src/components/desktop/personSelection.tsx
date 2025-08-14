@@ -187,7 +187,11 @@ class PersonSelection extends PersonSelectionBase {
 					strings.COMMON_PAX_AVAILABILITY,
 					maxPax,
 				);
-				notify.show(errorMessage, 'error', 2000);
+				notify.show({
+					text: errorMessage,
+					type: 'error',
+					timeout: 2000,
+				});
 			} else {
 				if (maxPax === paxValidation[personType].maxPax) {
 					const errorMessage = strings.formatString(
@@ -196,7 +200,11 @@ class PersonSelection extends PersonSelectionBase {
 						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
 					);
-					notify.show(errorMessage, 'error', 2000);
+					notify.show({
+						text: errorMessage,
+						type: 'error',
+						timeout: 2000,
+					});
 				} else {
 					const errorMessage =
 						availableTickets === totalPaxSum
@@ -209,7 +217,11 @@ class PersonSelection extends PersonSelectionBase {
 									totalPaxSum,
 							  );
 
-					notify.show(errorMessage, 'error', 2000);
+					notify.show({
+						text: errorMessage,
+						type: 'error',
+						timeout: 2000,
+					});
 				}
 			}
 
@@ -222,10 +234,18 @@ class PersonSelection extends PersonSelectionBase {
 				selectionMap as Record<string, number>,
 			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
 			if (total >= remaining) {
-				notify.show(remainingText, 'error', 2000);
+				notify.show({
+					text: remainingText,
+					type: 'error',
+					timeout: 2000,
+				});
 			}
 		} else if (value >= availableTickets) {
-			notify.show(remainingText, 'error', 2000);
+			notify.show({
+				text: remainingText,
+				type: 'error',
+				timeout: 2000,
+			});
 		}
 	};
 

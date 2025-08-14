@@ -115,7 +115,10 @@ class GoogleLoginButtonElements extends Component<
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.GOOGLE,
 		});
-		notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
+		notify.show({
+			text: strings.SUCCESSFULLY_SIGNED_IN,
+			type: 'success',
+		});
 	};
 
 	formatAuthError = (error: { error: string }) => {

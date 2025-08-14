@@ -450,17 +450,15 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			subStage !== BOOKING_FLOW_SUBSTAGE.VARIANT &&
 			selectedDate !== prevSelectedDate
 		) {
-			setTimeout(
-				() =>
-					notify.show(
-						`${strings.VP_DATE_CHANGED} ${
-							selectedDate &&
-							getHumanReadableDate(selectedDate, lang, 'MMMM Do')
-						}`,
-						'warning',
-						3000,
-					),
-				50,
+			setTimeout(() =>
+				notify.show({
+					text: `${strings.VP_DATE_CHANGED} ${
+						selectedDate &&
+						getHumanReadableDate(selectedDate, lang, 'MMMM Do')
+					}`,
+					type: 'warning',
+					timeout: 3000,
+				}),
 			);
 			this.setState({ showDateChangeBanner: false });
 		}

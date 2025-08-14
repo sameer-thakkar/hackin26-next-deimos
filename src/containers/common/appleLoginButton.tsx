@@ -66,7 +66,10 @@ const AppleLoginButtonElements = ({
 			eventName: LOGIN_EVENT.SUCCESSFUL,
 			source: LOGIN_OPTION.APPLE,
 		});
-		notify.show(strings.SUCCESSFULLY_SIGNED_IN, 'success');
+		notify.show({
+			text: strings.SUCCESSFULLY_SIGNED_IN,
+			type: 'success',
+		});
 	};
 
 	const failureCallback = () => {
@@ -74,7 +77,10 @@ const AppleLoginButtonElements = ({
 			eventName: LOGIN_EVENT.FAILED,
 			source: LOGIN_OPTION.APPLE,
 		});
-		notify.show(strings.SIGN_IN_FAILED, 'error');
+		notify.show({
+			text: strings.SIGN_IN_FAILED,
+			type: 'error',
+		});
 	};
 
 	const handleClick = () => {

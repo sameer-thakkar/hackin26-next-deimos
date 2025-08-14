@@ -171,8 +171,8 @@ export const VariantCard = ({
 				eventName: 'Next Availability Clicked',
 				tourGroupId: tgid,
 			});
-			notify.show(
-				`${strings.VP_DATE_CHANGED} ${
+			notify.show({
+				text: `${strings.VP_DATE_CHANGED} ${
 					selectedDate &&
 					getHumanReadableDate(
 						closestAvailableStrDate,
@@ -180,8 +180,8 @@ export const VariantCard = ({
 						'MMMM DD',
 					)
 				}`,
-				'warning',
-			);
+				type: 'warning',
+			});
 			if (selectedDate !== closestAvailableStrDate) {
 				setClosestAvailableDate({
 					id: tgid,

@@ -156,14 +156,14 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 				);
 			}
 
-			notify.showConfirmation(
-				strings.formatString(
+			notify.showConfirmation({
+				text: strings.formatString(
 					strings.SELECTOR_MODAL.LANGUAGE_CHANGE,
 					languageName,
 				),
-				3000,
-				'0px',
-			);
+				timeout: 3000,
+				position: 'top',
+			});
 		}
 	};
 

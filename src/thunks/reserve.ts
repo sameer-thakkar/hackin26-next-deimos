@@ -86,11 +86,11 @@ export const fetchReserveSessionKey =
 					};
 				}
 				if (isExternalSeatmap)
-					notify.show(
-						strings.EXTERNAL_SEATMAP.RESERVATION_FAILED,
-						'error',
-						3000,
-					);
+					notify.show({
+						text: strings.EXTERNAL_SEATMAP.RESERVATION_FAILED,
+						type: 'error',
+						timeout: 3000,
+					});
 				dispatch(setAPIServerAPIStatus(url, err.status));
 				error(err);
 				return null;

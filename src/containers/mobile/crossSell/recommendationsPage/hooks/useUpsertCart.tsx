@@ -394,11 +394,11 @@ export const useUpsertCart = () => {
 				mutationVariables.action === 'add' &&
 				mutationVariables.cartSelectionDetails
 			) {
-				notify.show(
-					strings.RECOMMENDATIONS_PAGE.COULD_NOT_ADD_EXP,
-					'error',
-					3000,
-				);
+				notify.show({
+					text: strings.RECOMMENDATIONS_PAGE.COULD_NOT_ADD_EXP,
+					type: 'error',
+					timeout: 3000,
+				});
 			}
 
 			trackErrorViewed({

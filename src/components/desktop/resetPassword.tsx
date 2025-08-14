@@ -26,7 +26,11 @@ class ResetPassword extends React.PureComponent<Props, State> {
 	componentDidUpdate(prevProps: Props, _prevState: State) {
 		if (prevProps.resetPassword !== this.props.resetPassword) {
 			if (this.props.resetPassword.success) {
-				notify.show('Password changed', 'success', 4000);
+				notify.show({
+					text: 'Password changed',
+					type: 'success',
+					timeout: 4000,
+				});
 				Router.replace('/profile');
 			}
 		}
@@ -109,7 +113,11 @@ class ResetPassword extends React.PureComponent<Props, State> {
 			// @ts-expect-error TS(2722): Cannot invoke an object which is possibly 'undefin... Remove this comment to see the full error message
 			this.props.resetAffiliatePassword(data);
 		} else {
-			notify.show('Enter Correct Details', 'error', 4000);
+			notify.show({
+				text: 'Enter Correct Details',
+				type: 'error',
+				timeout: 4000,
+			});
 		}
 	};
 

@@ -563,7 +563,11 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 					strings.COMMON_PAX_AVAILABILITY,
 					maxPax,
 				);
-				notify.show(errorMessage, 'error', 2000);
+				notify.show({
+					text: errorMessage,
+					type: 'error',
+					timeout: 2000,
+				});
 			} else {
 				if (maxPax === paxValidation[personType].maxPax) {
 					const errorMessage = strings.formatString(
@@ -572,13 +576,21 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 						paxTypes?.[personType]?.displayName ??
 							paxValidation[personType]?.displayName,
 					);
-					notify.show(errorMessage, 'error', 2000);
+					notify.show({
+						text: errorMessage,
+						type: 'error',
+						timeout: 2000,
+					});
 				} else {
 					const errorMessage = strings.formatString(
 						strings.COMMON_PAX_AVAILABILITY,
 						totalPaxSum,
 					);
-					notify.show(errorMessage, 'error', 2000);
+					notify.show({
+						text: errorMessage,
+						type: 'error',
+						timeout: 2000,
+					});
 				}
 			}
 
@@ -591,10 +603,18 @@ class PersonSelectionElements extends React.Component<IPersonSelectionElementsPr
 				selectionMap as Record<string, number>,
 			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
 			if (total >= remaining) {
-				notify.show(remainingText, 'error', 2000);
+				notify.show({
+					text: remainingText,
+					type: 'error',
+					timeout: 2000,
+				});
 			}
 		} else if (value >= availableTickets) {
-			notify.show(remainingText, 'error', 2000);
+			notify.show({
+				text: remainingText,
+				type: 'error',
+				timeout: 2000,
+			});
 		}
 	};
 

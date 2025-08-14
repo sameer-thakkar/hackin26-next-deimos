@@ -6,6 +6,7 @@ import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import type { TToastType } from 'Components/common/notify';
 import { notify } from 'Components/common/notify';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
@@ -65,15 +66,16 @@ export const PickupDropoffLocationField = ({
 	) => {
 		if (!hasMultipleOptions) {
 			if (isMobile) {
-				notify.show(
-					type === 'DESTINATION'
-						? strings.SHARED_AIRPORT_TRANSFER
-								.ONLY_ONE_DESTINATION_AVAILABLE
-						: strings.SHARED_AIRPORT_TRANSFER
-								.ONLY_ONE_AIRPORT_AVAILABLE,
-					NOTIFY_TOAST_TYPES.WARN,
-					2000,
-				);
+				notify.show({
+					text:
+						type === 'DESTINATION'
+							? strings.SHARED_AIRPORT_TRANSFER
+									.ONLY_ONE_DESTINATION_AVAILABLE
+							: strings.SHARED_AIRPORT_TRANSFER
+									.ONLY_ONE_AIRPORT_AVAILABLE,
+					type: NOTIFY_TOAST_TYPES.WARN as TToastType,
+					timeout: 2000,
+				});
 			} else {
 				showSingleLocationToastOnDesktop?.({
 					text:

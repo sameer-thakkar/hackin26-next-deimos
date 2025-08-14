@@ -297,7 +297,11 @@ const BookingFlowRouteScreen = ({
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
 
 	if (errorMessageToShow) {
-		notify.show(errorMessageToShow, 'error', 8000);
+		notify.show({
+			text: errorMessageToShow,
+			type: 'error',
+			timeout: 8000,
+		});
 	}
 	const { id, lang } = query;
 	const product = useSelector(state => getProduct(state, id) ?? {});

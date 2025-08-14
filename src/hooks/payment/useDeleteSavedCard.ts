@@ -51,7 +51,10 @@ export const useDeleteSavedCard = ({
 							.FAILED_TOAST_MESSAGE;
 
 			setError(errorMessage);
-			notify.show(errorMessage, 'error');
+			notify.show({
+				text: errorMessage,
+				type: 'error',
+			});
 
 			return false;
 		} finally {

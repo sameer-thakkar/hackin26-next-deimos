@@ -167,7 +167,11 @@ const Calendar = ({
 		const targetClassList = [...target.classList];
 
 		if (!closeOnOverlayClicked) {
-			notify.show(strings.PLEASE_SELECT_DATE, 'error', 4000);
+			notify.show({
+				text: strings.PLEASE_SELECT_DATE,
+				type: 'error',
+				timeout: 4000,
+			});
 			return;
 		}
 
