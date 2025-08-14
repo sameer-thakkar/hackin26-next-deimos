@@ -43,6 +43,7 @@ import {
 	getProduct,
 	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 
 import {
 	setBookingTime,
@@ -265,7 +266,7 @@ const BottomBarElements = ({
 	} = useLiveInventorySupport({
 		tourGroupId: Number(id),
 	});
-
+	const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 	const selectPageExperimentFlow = useSelector((state: any) =>
 		getSelectPageExperimentFlow(state, id),
@@ -395,6 +396,7 @@ const BottomBarElements = ({
 			tgid: id,
 			flowType,
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 			drawerType,
 		});
 

@@ -21,7 +21,9 @@ import LivePriceBanner from 'Components/common/livePriceBanner';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
+import RenderOneOf from 'Components/common/renderOneOf';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
+import SingleTimeSingleVariantCard from 'Components/common/SingleTimeSingleVariantCard';
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
@@ -72,6 +74,7 @@ import {
 	getSandboxID,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { isFreeGuidedTourGroup } from 'Utils/tourUtils';
 import {
 	getLocationObjectFromRouter,
 	getSanitizedPaxQuery,
@@ -169,6 +172,11 @@ const Section = styled.div<{ addBottomMargin?: boolean }>`
 	row-gap: 1rem;
 	& > p {
 		margin-left: 1rem;
+	}
+
+	// give more gap in mweb variant selection section
+	&#variant_selection_section {
+		row-gap: 1.5rem;
 	}
 
 	${({ addBottomMargin }) => addBottomMargin && '\tmargin-bottom: 3.875rem;'}
@@ -347,6 +355,8 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			scarcityBoostersProperties,
 		});
 
+		const isFGT = isFreeGuidedTourGroup(String(id));
+
 		triggerSelectPageEvents({
 			flowType,
 			price: finalPrice,
@@ -358,6 +368,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			isLivePricingEnabled,
 			numberOfFilters,
 			scarcityBoostersProperties,
+			freeGuidedTourPresence: isFGT,
 		});
 	}
 
@@ -1021,11 +1032,12 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			selectedVariantId,
 			showFilters,
 			priorityFilterType,
-			booking: { filterValue = null },
+			booking,
 			hsid,
 		} = this.props;
 
 		const { selectedDate, selectedTourId } = this.props;
+		const { filterValue = null } = booking;
 
 		if (!pricing && isPriceFetchInProgress) {
 			return <BrandLoader isLoading />;
@@ -1074,6 +1086,9 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			(!isGuidedTourFlow(product) &&
 				isFilterPropertiesFlow(product) &&
 				filterValue);
+
+		const isFGT = isFreeGuidedTourGroup(String(id));
+
 		return (
 			<SelectScreenWrapper
 				// @ts-expect-error TS(2769): No overload matches this call.
@@ -1236,9 +1251,16 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 								shallowRouteToNextStepOnVariantClick
 							/>
 						</Conditional>
-						<Conditional if={showTimeSelection}>
+						<RenderOneOf
+							positionalConditions={[
+								isFGT && hasSingleVariant,
+								Boolean(showTimeSelection),
+							]}
+							noDefault
+						>
+							<SingleTimeSingleVariantCard />
 							{this.getTimeSectionHTML()}
-						</Conditional>
+						</RenderOneOf>
 					</Section>
 				</Conditional>
 				<Conditional

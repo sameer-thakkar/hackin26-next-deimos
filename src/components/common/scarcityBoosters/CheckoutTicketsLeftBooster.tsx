@@ -6,7 +6,7 @@ import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
 
-const wrapperStyles = css({
+export const checkoutBoosterWrapperStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
 	justifyContent: 'center',
@@ -58,14 +58,6 @@ const wrapperStyles = css({
 	},
 });
 
-const headerStyles = css({
-	textStyle: 'ui.label.large.heavy',
-	color: 'core.candy.800',
-	'@media (max-width: 768px)': {
-		textStyle: 'ui.label.medium.heavy',
-	},
-});
-
 export const CheckoutTicketsLeftBooster = ({
 	ticketCount,
 }: {
@@ -73,7 +65,7 @@ export const CheckoutTicketsLeftBooster = ({
 }) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	return (
-		<div className={wrapperStyles}>
+		<div className={checkoutBoosterWrapperStyles}>
 			<TicketsLeftIconBoosterBackground className='background' />
 			{isMobile
 				? strings.formatString(

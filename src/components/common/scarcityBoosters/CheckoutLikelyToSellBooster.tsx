@@ -44,14 +44,6 @@ const wrapperStyles = css({
 	},
 });
 
-const headerStyles = css({
-	textStyle: 'ui.label.large.heavy',
-	color: 'core.candy.800',
-	'@media (max-width: 768px)': {
-		textStyle: 'ui.label.medium.heavy',
-	},
-});
-
 export const CheckoutLikelyToSellBooster = () => {
 	return (
 		<div className={wrapperStyles}>

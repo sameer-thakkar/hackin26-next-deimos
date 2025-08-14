@@ -1,7 +1,11 @@
 import { getFlexiTours } from 'Utils/bookingFlowUtils';
 import { takeOutKeys } from 'Utils/gen';
 
-import { FLEXIBLE_START_TIME, INVENTORY_TYPE } from 'Constants/constants';
+import {
+	FLEXIBLE_START_TIME,
+	FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
+	INVENTORY_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export const getDuration = (duration: any, inventoryType: any) => {
@@ -134,4 +138,26 @@ export const getPrefixedTourName = (tour: any) => {
 	return parentProductName
 		? `${parentProductName}: ${localisedName}`
 		: localisedName;
+};
+
+export const isFreeGuidedTour = (productId: string, tourId: string) => {
+	/*
+	// TODO: add statsig check, & return default bool
+	*/
+	const freeGuidedTourData = (
+		FREE_GUIDED_TOUR_GROUP_EXPERIMENT as Record<string, any>
+	)[productId];
+	return Array.isArray(freeGuidedTourData?.free_guided_tours)
+		? freeGuidedTourData.free_guided_tours.includes(Number(tourId))
+		: false;
+};
+
+export const isFreeGuidedTourGroup = (productId: string) => {
+	/*
+	// TODO: add statsig check, & return default bool
+	*/
+	const freeGuidedTourData = (
+		FREE_GUIDED_TOUR_GROUP_EXPERIMENT as Record<string, any>
+	)[productId];
+	return !!freeGuidedTourData;
 };

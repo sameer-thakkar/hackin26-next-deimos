@@ -37,11 +37,13 @@ import {
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
+import { isFreeGuidedTourGroup } from 'Utils/tourUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	FLEXIBLE_START_TIME,
+	FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -306,6 +308,22 @@ const VariantCardList = ({
 					/>
 				);
 			});
+		}
+
+		if (isFreeGuidedTourGroup(String(id))) {
+			// sort the filtered variant list as per FREE_GUIDED_TOUR_GROUP_EXPERIMENT[id].variantIds
+			const experiment =
+				FREE_GUIDED_TOUR_GROUP_EXPERIMENT[
+					String(id) as keyof typeof FREE_GUIDED_TOUR_GROUP_EXPERIMENT
+				];
+			if (experiment && Array.isArray(experiment.variantIds)) {
+				const variantIds = experiment.variantIds as number[];
+				filteredTourList.sort(
+					(a: any, b: any) =>
+						variantIds.indexOf(Number(a.variantId)) -
+						variantIds.indexOf(Number(b.variantId)),
+				);
+			}
 		}
 
 		return filteredTourList.map(

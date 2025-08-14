@@ -1,6 +1,9 @@
+import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { css } from '@headout/pixie/css';
 
 import {
+	BoosterStar,
+	HOExclusiveIcon,
 	LikelyToSellOutIcon,
 	TicketsLeftIcon,
 } from 'Assets/svg/scarcityBoosters';
@@ -17,20 +20,34 @@ const wrapperStyles = css({
 	alignItems: 'center',
 	justifyContent: 'center',
 	width: 'max-content',
-	gap: 'space.6',
+	gap: 'space.3',
 	paddingX: 'space.8',
 	paddingTop: '3px',
-	paddingBottom: '5px',
+	paddingBottom: 'space.4',
 	borderRadius: 'radius.4',
 	backgroundColor: 'core.candy.100',
 	textStyle: 'ui.label.small.heavy',
 	color: 'core.candy.800',
 	shadow: '0px -1px 0px 0px #5700281A inset',
+});
+
+const boosterIcon = css({
 	'@media (max-width: 768px)': {
-		'& svg': {
-			height: '16px',
-			width: '16px',
-		},
+		height: '[16px]',
+		width: '[16px]',
+	},
+});
+
+const exclusiveBoosterText = css({
+	textStyle: 'ui.label.small.heavy',
+	height: '[16px]',
+	lineHeight: '[14px]',
+});
+
+const exclusiveBoosterIcon = css({
+	'@media (max-width: 768px)': {
+		width: '[64px]',
+		height: '[12px]',
 	},
 });
 
@@ -44,17 +61,17 @@ export const VariantLevelBooster = ({
 			{boosterType === 'likelyToSellOut' ? (
 				<>
 					<Conditional if={showIcon}>
-						<LikelyToSellOutIcon />
+						<LikelyToSellOutIcon className={boosterIcon} />
 					</Conditional>
 					{
 						strings.SCARCITY_BOOSTERS.LIKELY_TO_SELL_OUT
 							.SELLING_OUT_FAST
 					}
 				</>
-			) : (
+			) : boosterType === 'xTicketsLeft' ? (
 				<>
 					<Conditional if={showIcon}>
-						<TicketsLeftIcon />
+						<TicketsLeftIcon className={boosterIcon} />
 					</Conditional>
 					{strings.formatString(
 						ticketCount && ticketCount > 1
@@ -65,7 +82,15 @@ export const VariantLevelBooster = ({
 						ticketCount,
 					)}
 				</>
-			)}
+			) : boosterType === 'HOExclusive' ? (
+				<>
+					<HOExclusiveIcon className={exclusiveBoosterIcon} />
+					<BoosterStar />
+					<TextBlock className={exclusiveBoosterText}>
+						{strings.SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.EXCLUSIVE}
+					</TextBlock>
+				</>
+			) : null}
 		</div>
 	);
 };

@@ -1054,6 +1054,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: 'Select date and time',
 
+	//SingleTimeSingleVariantCard.tsx
+	singleTimeSingleVariantCard: {
+		availability: 'This experience is available only at this time',
+	},
+
 	//singleDate.jsx
 	NOT_AVAILABLE: 'Not available',
 
@@ -2397,6 +2402,11 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				'Only {0} tickets left—get yours before they’re gone!',
 			X_TICKETS_LEFT_SINGULAR: '{0} ticket left',
 			X_TICKETS_LEFT: '{0} tickets left',
+		},
+		FREE_GUIDED_TOUR: {
+			EXCLUSIVE: 'Exclusive',
+			TIP_GUIDE_LATER:
+				'Only pay for tickets now and tip the guide if you like the tour.',
 		},
 	},
 

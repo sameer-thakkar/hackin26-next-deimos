@@ -31,7 +31,9 @@ import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
 import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
+import RenderOneOf from 'Components/common/renderOneOf';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
+import SingleTimeSingleVariantCard from 'Components/common/SingleTimeSingleVariantCard';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { PointFinger } from 'Assets/svg/selectScreen';
@@ -109,6 +111,7 @@ import {
 	BOOKING_FLOW_TYPE,
 	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	FLEXIBLE_START_TIME,
+	FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
 	HSID_DEFAULT_VALUE,
 	INVENTORY_STATUS,
 	PAGE_TYPE,
@@ -356,6 +359,11 @@ const SelectScreen = ({
 
 	const currencyCode = product.listingPrice?.currencyCode;
 
+	const hasSingleVariant = isSingleVariantProduct(product);
+	const freeGuidedTourPresence = Object.keys(
+		FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
+	).includes(String(id));
+
 	const showPaxOnSelectScreen = useMemo(() => {
 		if (
 			EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
@@ -527,6 +535,7 @@ const SelectScreen = ({
 			isLivePricingEnabled,
 			numberOfFilters,
 			scarcityBoostersProperties,
+			freeGuidedTourPresence,
 		});
 	}, []);
 
@@ -837,7 +846,6 @@ const SelectScreen = ({
 		selectedDate,
 		selectedTourId,
 	);
-	const hasSingleVariant = isSingleVariantProduct(product);
 	const isSingleDate = isSingleDateProduct(inventoryMap);
 
 	const firstTour = getFirstAvailableTour({ pricing, selectedDate });
@@ -847,6 +855,22 @@ const SelectScreen = ({
 		isMultiVariantSingleAvailability =
 			variantList?.length === 1 && variantList[0].isAvailable;
 	}
+
+	const showTimeListWrapper =
+		(isSingleDate ||
+			hasSingleVariant ||
+			(showFilters &&
+				filterValue &&
+				filterType &&
+				isGuidedTourFlow(product) &&
+				getFilterVsTourIdMapping({
+					pricing,
+					filterType,
+				})[filterValue].length === 1 &&
+				!!selectedVariantId) ||
+			!!selectedVariantId) &&
+		!(isSingleTime && isSingleDate) &&
+		!isOpenDated;
 
 	const onCheckoutClick = async (
 		id: string,
@@ -1145,27 +1169,16 @@ const SelectScreen = ({
 					<BrandLoader isLoading />
 				</Conditional>
 
-				<Conditional
-					if={
-						(isSingleDate ||
-							hasSingleVariant ||
-							(showFilters &&
-								filterValue &&
-								filterType &&
-								isGuidedTourFlow(product) &&
-								getFilterVsTourIdMapping({
-									pricing,
-									filterType,
-								})[filterValue].length === 1 &&
-								!!selectedVariantId) ||
-							!!selectedVariantId) &&
-						!(isSingleTime && isSingleDate) &&
-						!isOpenDated
-					}
+				<RenderOneOf
+					positionalConditions={[
+						isPriceFetchInProgress,
+						freeGuidedTourPresence && hasSingleVariant,
+						showTimeListWrapper,
+					]}
+					noDefault
 				>
-					<Conditional if={isPriceFetchInProgress}>
-						<Shimmer />
-					</Conditional>
+					<Shimmer />
+					<SingleTimeSingleVariantCard />
 					<Section>
 						<TimeListWrapper
 							id={id}
@@ -1182,7 +1195,7 @@ const SelectScreen = ({
 							offsetFromTop={showPaxOnSelectScreen && 204}
 						/>
 					</Section>
-				</Conditional>
+				</RenderOneOf>
 				<Conditional
 					if={showPaxOnSelectScreen && isPaxOnSelectAvailable}
 				>

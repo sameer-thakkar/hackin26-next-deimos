@@ -9,8 +9,12 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
 
+import { strings } from 'Constants/strings';
+
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import Conditional from './conditional';
 
 const ExternalLinkPopup = dynamic(
 	() => import('./externalLinkPopup/externalLinkPopup'),
@@ -62,6 +66,10 @@ const Content = styled.div<{ $hasTopBorder: boolean }>`
 		${getFontDetailsByLabel(TYPE_LABELS.LIST_REGULAR)};
 	}
 
+	&& > .tip-nudge-text {
+		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR_HEAVY)};
+	}
+
 	&& a {
 		text-decoration: underline;
 	}
@@ -70,6 +78,11 @@ const Content = styled.div<{ $hasTopBorder: boolean }>`
 		display: none; //only render lists + nested lists; paras are not allowed
 	}
 `;
+
+const tipNudgeText = css({
+	color: 'core.candy.800', // or map to colors.HEADOUT_CANDY.DARK_TONE equivalent token
+	marginBottom: 'space.12', // 0.75rem
+});
 
 export const ReactMarkdownRenderer = ({
 	hasTopBorder = false,
@@ -80,6 +93,7 @@ export const ReactMarkdownRenderer = ({
 	disableStyles,
 	addOnlyListStyles = false,
 	listOverideStyles,
+	isFGT = false,
 }: {
 	markdown: string;
 	hasTopBorder?: boolean;
@@ -90,6 +104,7 @@ export const ReactMarkdownRenderer = ({
 	disableStyles?: boolean;
 	addOnlyListStyles?: boolean;
 	listOverideStyles?: string;
+	isFGT?: boolean;
 }) => {
 	const markdownComponents = useMemo(
 		() =>
@@ -167,6 +182,11 @@ export const ReactMarkdownRenderer = ({
 
 	return (
 		<Content $hasTopBorder={hasTopBorder}>
+			<Conditional if={isFGT}>
+				<div className={cx('tip-nudge-text', tipNudgeText)}>
+					{strings.SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.TIP_GUIDE_LATER}
+				</div>
+			</Conditional>
 			<ReactMarkdown
 				components={markdownComponents}
 				rehypePlugins={[rehypeRaw]}

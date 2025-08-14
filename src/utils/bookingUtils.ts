@@ -1960,6 +1960,7 @@ export const triggerSelectPageEvents = ({
 	isLivePricingEnabled,
 	numberOfFilters,
 	scarcityBoostersProperties,
+	freeGuidedTourPresence = false,
 }: any) => {
 	if (!hasCurrencyParam) {
 		sendVariableToDataLayer({
@@ -1981,6 +1982,7 @@ export const triggerSelectPageEvents = ({
 			[ANALYTICS_PROPERTIES.FB_PIXEL_CURRENCY]: currencyCode,
 			[ANALYTICS_PROPERTIES.NO_OF_TOUS]: toursCount,
 			[ANALYTICS_PROPERTIES.LIVE_PRICING_ENABLED]: isLivePricingEnabled,
+			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: freeGuidedTourPresence,
 			...(numberOfFilters
 				? {
 						[ANALYTICS_PROPERTIES.NUMBER_OF_FILTERS]:

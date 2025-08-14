@@ -9,6 +9,7 @@ import styled from 'styled-components';
 import Conditional from 'Components/common/conditional';
 import { GooglePayButtonWrapper } from 'Components/common/googlePayButton';
 import RenderOneOf from 'Components/common/renderOneOf';
+import CheckoutGuideTipNudge from 'Components/common/scarcityBoosters/CheckoutGuideTipNudge';
 import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
 import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
@@ -26,11 +27,13 @@ import {
 import { trackEvent } from 'Utils/analytics';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
+	getBooking,
 	getBookingTgids,
 	getPricing,
 	getSandboxID,
 	getSelectedDate,
 } from 'Utils/stateUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 
 import { COOKIE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
@@ -243,21 +246,25 @@ export const BookingItineraryCard = ({
 		},
 	} = useScarcityBoosters();
 
-	const { pricing, selectedDate, hsid } = useSelector(state => {
+	const { pricing, selectedDate, hsid, booking } = useSelector(state => {
 		return {
 			hsid: getSandboxID(state),
+			booking: getBooking(state, id) ?? {},
 			pricing: getPricing(state, id) ?? {},
 			selectedDate: getSelectedDate(state, id),
 		};
 	});
 
+	const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
+
 	const usingScarcityBoosters =
-		getABTestingVariantBySandboxId(
+		isFGT ||
+		(getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
 			hsid,
 			true,
 		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate }));
 
 	return (
 		<>
@@ -339,12 +346,14 @@ export const BookingItineraryCard = ({
 			<Conditional if={usingScarcityBoosters}>
 				<RenderOneOf
 					positionalConditions={[
+						isFGT,
 						shouldShowTicketsRemainingBooster,
 						currentTimeslotHasLikelyToSellOutBooster,
 						true,
 					]}
 					noDefault
 				>
+					<CheckoutGuideTipNudge />
 					<CheckoutTicketsLeftBooster ticketCount={remaining} />
 					<CheckoutLikelyToSellBooster />
 					{null}

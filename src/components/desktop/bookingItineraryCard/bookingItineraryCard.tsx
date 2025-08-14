@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
+import CheckoutGuideTipNudge from 'Components/common/scarcityBoosters/CheckoutGuideTipNudge';
 import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/CheckoutLikelyToSellBooster';
 import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { usePromoContext } from 'Components/mobile/bookingItineraryCard/hooks/usePromoContext';
@@ -19,6 +20,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getSandboxID, getSelectedDate } from 'Utils/stateUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 import { validateAllSelections } from 'Utils/validationUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
@@ -162,13 +164,16 @@ export const BookingItineraryCard = ({
 		selectedDate: getSelectedDate(state, id),
 	}));
 
+	const isFGT = isFreeGuidedTour(id, booking?.selectedTourId); // get value from booking.selectedTourId
+
 	const usingScarcityBoosters =
-		getABTestingVariantBySandboxId(
+		isFGT ||
+		(getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
 			hsid,
 			true,
 		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate }));
 
 	return (
 		<StickyContainer>
@@ -267,6 +272,7 @@ export const BookingItineraryCard = ({
 			<Conditional if={usingScarcityBoosters}>
 				<RenderOneOf
 					positionalConditions={[
+						isFGT,
 						shouldShowTicketsRemainingBooster ||
 							shouldShowTicketsRemainingBoosterForAnyIndividualPaxGroup,
 						currentTimeslotHasLikelyToSellOutBooster,
@@ -274,6 +280,7 @@ export const BookingItineraryCard = ({
 					]}
 					noDefault
 				>
+					<CheckoutGuideTipNudge />
 					<CheckoutTicketsLeftBooster ticketCount={remaining} />
 					<CheckoutLikelyToSellBooster />
 					{null}

@@ -41,6 +41,7 @@ import {
 	getSelectedVariantId,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
@@ -239,7 +240,7 @@ const VariantCard = ({
 	openRnplKnowMoreModal,
 	isNewSelectPage,
 }: any) => {
-	const { variantInfo, variantName: name } = tour || {};
+	const { variantInfo, variantName: name, productId } = tour || {};
 	const finalVariantInfo = cleanupVariantInfo(variantInfo);
 	const contentRef = useRef<HTMLDivElement | null>(null);
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
@@ -254,6 +255,7 @@ const VariantCard = ({
 	const showClosestAvailable =
 		!isAvailable && !isOpenDated && closestAvailable?.closestAvailableDate;
 	const [isVisibilityTracked, setTrackVisibility] = useState(false);
+	const isFGT = isFreeGuidedTour(productId, tourId);
 
 	const isOnScreen = useOnScreen({
 		ref: tourItemRef,
@@ -290,12 +292,13 @@ const VariantCard = ({
 	);
 
 	const usingScarcityBoosters =
-		getABTestingVariantBySandboxId(
+		isFGT ||
+		(getABTestingVariantBySandboxId(
 			EXPERIMENT_NAMES.SCARCITY_BOOSTERS,
 			hsid,
 			true,
 		) === VARIANTS.SHOW_SCARCITY_BOOSTERS &&
-		shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate });
+			shouldTriggerScarcityBoosterExperiment({ pricing, selectedDate }));
 
 	const isSelected = selectedVariantId === variantId;
 
@@ -436,6 +439,7 @@ const VariantCard = ({
 				[ANALYTICS_PROPERTIES.VID]: variantId,
 				[ANALYTICS_PROPERTIES.DISCOUNT]: Boolean(discount),
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 				'Tour Entry Time': getEntryTimeType(),
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
@@ -540,6 +544,19 @@ const VariantCard = ({
 		return variantName ? variantName : name;
 	})();
 
+	// Add getBoosterType function
+	const getBoosterType = () => {
+		if (isFGT) return 'HOExclusive';
+		if (
+			(shouldShowTicketsRemainingBooster &&
+				currentTimeslotTourId === tourId) ||
+			toursWithTopLevelXTicketsLeft[tourId]
+		) {
+			return 'xTicketsLeft';
+		}
+		return 'likelyToSellOut';
+	};
+
 	return (
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
@@ -556,24 +573,20 @@ const VariantCard = ({
 			>
 				<Conditional
 					if={
-						((!showDateLevelLikelyToSellOutBooster &&
+						isFGT ||
+						(((!showDateLevelLikelyToSellOutBooster &&
 							toursWithTopLevelLikelyToSellOut.includes(
 								tourId,
 							)) ||
 							(tourId === currentTimeslotTourId &&
 								shouldShowTicketsRemainingBooster) ||
 							hasSingleTimeslotScarcityBooster) &&
-						usingScarcityBoosters
+							usingScarcityBoosters)
 					}
 				>
 					<VariantLevelBooster
-						boosterType={
-							(shouldShowTicketsRemainingBooster &&
-								currentTimeslotTourId === tourId) ||
-							toursWithTopLevelXTicketsLeft[tourId]
-								? 'xTicketsLeft'
-								: 'likelyToSellOut'
-						}
+						boosterType={getBoosterType()}
+						showIcon={true}
 						ticketCount={
 							shouldShowTicketsRemainingBooster &&
 							currentTimeslotTourId === tourId
@@ -718,6 +731,7 @@ const VariantCard = ({
 					</Conditional>
 					<Conditional if={finalVariantInfo}>
 						<ReactMarkdownRenderer
+							isFGT={isFGT}
 							markdown={finalVariantInfo}
 							hasTopBorder={!isNewSelectPage}
 							externalLinkPopupHeader={

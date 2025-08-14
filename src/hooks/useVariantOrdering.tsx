@@ -39,7 +39,6 @@ export const useVariantOrdering = ({
 	selectedFilter?: string;
 }) => {
 	const dayjsLocale = dayjs?.locale();
-
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -57,6 +56,7 @@ export const useVariantOrdering = ({
 			isGuidedTour: isGuidedTourFlow(getProduct(state, tgid)),
 		}),
 	);
+
 	const { priorityFilterType } = usePriorityFilter({ id: tgid });
 	const getClosestDatesAvailable = (id: any) => {
 		const { sortedInventoryDates, inventoryMap } = inventoryData;

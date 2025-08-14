@@ -40,7 +40,9 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	PROFILE_TYPE,
@@ -210,6 +212,8 @@ const TourSelectionBarElements = ({
 		if (elementHeight > 0) reactScroll.scrollTo(scrollPosition);
 	}, []);
 
+	const isFGT = isFreeGuidedTour(String(tgid), booking?.selectedTourId);
+
 	useEffect(() => {
 		// Scroll into view in case single time experience or open dated
 		if (isSingleTime || isOpenDated) {
@@ -228,6 +232,7 @@ const TourSelectionBarElements = ({
 			trackBookingFlowCTAClick({
 				label: trackCtaLabel,
 				tgid: id as string,
+				[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 				flowType,
 			});
 		}

@@ -233,6 +233,9 @@ export const ANALYTICS_PROPERTIES = {
 		RANKING: 'Ranking',
 		LEVEL: 'Level',
 	},
+	PROMPT_TEXT: 'Prompt Text',
+	ERROR_TYPE: 'Error Type',
+	HAS_FREE_GT: 'Has Free GT',
 };
 
 export const ANALYTICS_EVENTS = {

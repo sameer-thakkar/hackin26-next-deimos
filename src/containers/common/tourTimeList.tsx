@@ -44,11 +44,11 @@ import {
 	getSelectedTourDate,
 	getSelectedTourTime,
 } from 'Utils/stateUtils';
-import { getOpenCloseTime } from 'Utils/tourUtils';
+import { getOpenCloseTime, isFreeGuidedTour } from 'Utils/tourUtils';
 
 import { setTourTime } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -444,9 +444,10 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 			tourId,
 			date: selectedTourDate,
 		});
+		const isFGT = isFreeGuidedTour(String(id), String(tourId));
 
 		trackEvent({
-			eventName: 'Experience Time Selected',
+			eventName: ANALYTICS_EVENTS.EXPERIENCE_TIME_SELECTED,
 			'Experience Time': time,
 			[ANALYTICS_PROPERTIES.RANKING]: tourIds.indexOf(Number(tourId)) + 1,
 			[ANALYTICS_PROPERTIES.NO_OF_TOURS]: tourIds?.length,
@@ -463,6 +464,7 @@ class TourTimeList extends Component<TourTimeListProps, TourTimeListState> {
 					experienceTime: time,
 					timeZone,
 				}),
+			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 		});
 	};
 

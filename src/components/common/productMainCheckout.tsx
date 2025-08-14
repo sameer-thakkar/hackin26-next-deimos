@@ -73,6 +73,7 @@ import {
 } from 'Utils/recaptchaUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
+import { isFreeGuidedTour } from 'Utils/tourUtils';
 import {
 	getQueryFromURLByName,
 	getRedirectResultFromUrl,
@@ -416,6 +417,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const { id } = product;
 		const { paymentMethod, userSubscribed, savedCardDetails } = this.state;
 		const flowType = getAnalyticsFlowType(product);
+		const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
@@ -481,6 +483,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 					? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
 					: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 			[ANALYTICS_PROPERTIES.NUMBER_OF_TGID_IN_CART]: numberOfBookingTGIDs,
+			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 			...scarcityBoostersProperties,
 
 			...(isFlexibleCancellationProduct
@@ -957,6 +960,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		const paxCount = getTotalGuestCount(booking);
 		const paxTypeCount = getTotalGuestTypeCount(booking);
 		const selectedTourId = booking?.selectedTourId;
+		const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
 
 		const isSavedCardPresent =
 			savedCards?.length &&
@@ -1009,6 +1013,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.VARIANT_ID]: booking?.selectedVariantId,
 			[ANALYTICS_PROPERTIES.PAX_COUNT]: paxCount,
 			[ANALYTICS_PROPERTIES.PAX_TYPE]: paxTypeCount,
+			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 			[ANALYTICS_PROPERTIES.FLEXIBLE_CANCELLATION]: product
 				?.insuranceConfigs?.length
 				? 'True'
