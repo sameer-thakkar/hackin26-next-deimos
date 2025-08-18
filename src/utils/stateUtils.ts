@@ -1341,3 +1341,17 @@ export const getCloudFrontCountryCode = (state: any) => {
 export const getPageLoaderCount = (state: any) => {
 	return state?.page?.pageLoaderCount || 0;
 };
+
+export const getLoginModalFlowType = (state: any) => {
+	return state?.user?.loginModalFlowType;
+};
+
+export const getConfirmationPageExperimentBucket = (
+	state: any,
+): 'CONTROL' | 'TREATMENT' | undefined => {
+	return (
+		state?.experiments?.experiments?.[
+			'confirmation-page-recommendation-360'
+		] ?? 'CONTROL'
+	);
+};

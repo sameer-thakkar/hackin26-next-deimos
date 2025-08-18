@@ -388,6 +388,7 @@ class AppElementsClass extends App<Props> {
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'store' does not exist on type 'Readonly<... Remove this comment to see the full error message
 		const { store, lang, isCookieBannerShown } = this.props;
+
 		const { hostname } = location;
 		initializeDynamicViewPorts({ isMobile: !PlatformUtils.isDesktop() });
 		initializeCoralogixRum();
@@ -1001,7 +1002,6 @@ const AppElements = (props: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	return <AppElementsClass {...props} location={location} />;
 };
-
 AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
 	const isServer = !!req;
@@ -1028,7 +1028,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	}
 
 	getAndSetExperiment({ docCookies: cookies, dispatch: store.dispatch });
-
 	// TTD Promo Handler
 	const ttdProductId = query?.product_id;
 	if (ttdProductId) {

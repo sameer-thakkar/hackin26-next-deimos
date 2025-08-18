@@ -14,7 +14,11 @@ import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 import { useCartExperimentParamValues } from 'Hooks/useCartExperimentParamValues';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode, getProductFeatureFlags } from 'Utils/stateUtils';
+import {
+	getConfirmationPageExperimentBucket,
+	getCurrentCityCode,
+	getProductFeatureFlags,
+} from 'Utils/stateUtils';
 
 import { fetchProductFeatureFlags } from 'Thunks/product';
 import { changePage } from 'Actions/page';
@@ -139,7 +143,6 @@ const ConfirmationPage = () => {
 		id: String(id),
 	});
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
-
 	useEffect(() => {
 		router.beforePopState(() => {
 			router.replace('/');
@@ -172,6 +175,9 @@ const ConfirmationPage = () => {
 			? JSON.parse(trackConversion)
 			: false;
 
+	const confirmationPageExperimentBucket = useSelector(state =>
+		getConfirmationPageExperimentBucket(state),
+	);
 	return (
 		<ConfirmationPageWrapper>
 			<Head>
@@ -184,6 +190,7 @@ const ConfirmationPage = () => {
 				trackConversion={trackConversionBooleanValue}
 				confProximityExperimentVariant={'CONTROL'}
 				cartBookingExperimentParams={cartExperimentParamValues}
+				confirmationPageExperimentBucket={confirmationPageExperimentBucket}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>
