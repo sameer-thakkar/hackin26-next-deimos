@@ -65,7 +65,7 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { checkIfWhitelabelledHost, isWhitelabel } from 'Utils/hostUtils';
+import { isWhitelabel } from 'Utils/hostUtils';
 import initCookies from 'Utils/initialiseCookies';
 import {
 	getFirstValidLocale,
@@ -755,7 +755,6 @@ class AppElementsClass extends App<Props> {
 			this.state;
 		const { query } = location;
 		const { lang = 'en' } = query;
-		const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
 		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
@@ -855,8 +854,7 @@ class AppElementsClass extends App<Props> {
 			!isManageBookingPage &&
 			!isConfirmationPage &&
 			!isAppTicketsPage &&
-			!shouldShowCookieBanner &&
-			!isWhitelabelledHost;
+			!shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
 			'content-main': !isPaymentProofPage,
@@ -891,8 +889,7 @@ class AppElementsClass extends App<Props> {
 										if={
 											!isSignedIn(cookies) &&
 											!isBookingPage &&
-											!isPaymentRetryPage &&
-											!isWhitelabelledHost
+											!isPaymentRetryPage
 										}
 									>
 										<GoogleOneTapSignin />
@@ -1182,11 +1179,8 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	let localizedStrings = null;
 
 	const assignLocalizationLabels = async () => {
-		const isWhitelabelled = checkIfWhitelabelledHost(host);
 		localizedStrings = await getLocalizationLabels({
 			lang,
-			whitelabelled: isWhitelabelled,
-			host,
 		});
 	};
 

@@ -18,10 +18,6 @@ import {
 	removeCategoryDefaultParamsKeys,
 } from 'Utils/collectionsUtils';
 import {
-	checkIfWhitelabelledHost,
-	getWhitelabeledHostBasicInfo,
-} from 'Utils/hostUtils';
-import {
 	getFaqSlicesScriptMeta,
 	getListPageScriptMeta,
 } from 'Utils/metaTagUtils';
@@ -35,7 +31,6 @@ import {
 	getCollectionCardById,
 	getCollectionCardIdsByCategoryId,
 	getDeviceType,
-	getHost,
 	getSubCategoryFiltersDataByCategoryId,
 	isBot,
 } from 'Utils/stateUtils';
@@ -191,7 +186,6 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 		: productListLimit;
 
 	if (cityCode && cityCode !== GLOBAL_CITY_CODE) {
-		const currentCity = store.getState()?.city?.citiesMap?.[cityCode];
 		const topCollectionPOIIds = getCollectionCardIdsByCategoryId(
 			store.getState(),
 			id,
@@ -311,7 +305,6 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 				lang,
 				bypassCache,
 				currentUrl,
-				state,
 			}),
 		);
 	}
@@ -357,15 +350,6 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 			  })
 			: false;
 
-	const host = getHost(store.getState());
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-	const { brandName } = getWhitelabeledHostBasicInfo(host);
-	let domain = 'Headout';
-
-	if (isWhitelabelledHost) {
-		domain = brandName;
-	}
-
 	return {
 		categoryId: id,
 		location,
@@ -379,7 +363,7 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 		serverPrismicLongFormContent,
 		productListLimit,
 		helmetFunctions: {
-			title: metaTitle || `${heading} | ${domain}`,
+			title: metaTitle || `${heading} | Headout`,
 			metaDescription,
 			canonicalUrl: `${getCategoryCanonicalUrl({
 				urlSlugs,

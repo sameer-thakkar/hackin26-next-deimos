@@ -27,10 +27,6 @@ import SocialMedia from 'Components/common/socialMedia';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
 import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
-import {
-	checkIfWhitelabelledHost,
-	replaceUrlWithWhitelabelHost,
-} from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -390,7 +386,6 @@ const FooterElements = (props: FooterElementsProps) => {
 	} = props;
 	const [showCallUsOverlay, setShowCallUsOverlay] = useState(false);
 	const { query, pathname, asPath } = useRouter();
-	const isExperimentWhitelabelledHost = checkIfWhitelabelledHost(host!);
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const isBookingFlow = doesCurrentRouteIncludeString('/book/', location);
 	const isEnglish = languageCode === 'en';
@@ -596,62 +591,56 @@ const FooterElements = (props: FooterElementsProps) => {
 					className={isCityPageRevamped ? 'revamped-footer' : ''}
 					$isCollectionPage={isCollectionUrl(location.pathname)}
 				>
-					<Conditional if={!isExperimentWhitelabelledHost}>
-						<FooterBlock className='help-1'>
-							<FooterHeading>
-								<LSpan>
-									{strings.STICKY_FOOTER.HEADING.GETHELP}
-								</LSpan>
-							</FooterHeading>
-							<ul>
-								{contactLinks.map((link, index) => {
-									return (
-										<FooterListItem key={index}>
-											{link?.onClick ? (
-												<LinkCTA
-													as='button'
-													text={link.label}
-													onClick={link.onClick}
-													underline={false}
-													leadingIcon={link.icon}
-													data-qa-marker={`contact-link-${index}`}
-												/>
-											) : (
-												<LinkCTA
-													as='anchor'
-													href={link?.href}
-													text={link.label}
-													rel='noreferrer noopener'
-													target='_blank'
-													underline={false}
-													prefetch={false}
-													leadingIcon={link.icon}
-													data-qa-marker={`contact-link-${index}`}
-												/>
-											)}
-										</FooterListItem>
-									);
-								})}
-							</ul>
-						</FooterBlock>
-					</Conditional>
-					<Conditional if={!isExperimentWhitelabelledHost}>
-						<FooterBlock className='downloads-5'>
-							<StoreLinks>
-								<Image
-									src={DOWNLOAD_APP_QR}
-									width={DOWNLOAD_APP_QR_DIM}
-									height={DOWNLOAD_APP_QR_DIM}
-									alt={strings.SCAN_CODES}
-								/>{' '}
-								<LSpan>{strings.CMN_DOWNLOAD_HEADOUT}</LSpan>
-							</StoreLinks>
-						</FooterBlock>
-					</Conditional>
+					<FooterBlock className='help-1'>
+						<FooterHeading>
+							<LSpan>
+								{strings.STICKY_FOOTER.HEADING.GETHELP}
+							</LSpan>
+						</FooterHeading>
+						<ul>
+							{contactLinks.map((link, index) => {
+								return (
+									<FooterListItem key={index}>
+										{link?.onClick ? (
+											<LinkCTA
+												as='button'
+												text={link.label}
+												onClick={link.onClick}
+												underline={false}
+												leadingIcon={link.icon}
+												data-qa-marker={`contact-link-${index}`}
+											/>
+										) : (
+											<LinkCTA
+												as='anchor'
+												href={link?.href}
+												text={link.label}
+												rel='noreferrer noopener'
+												target='_blank'
+												underline={false}
+												prefetch={false}
+												leadingIcon={link.icon}
+												data-qa-marker={`contact-link-${index}`}
+											/>
+										)}
+									</FooterListItem>
+								);
+							})}
+						</ul>
+					</FooterBlock>
+					<FooterBlock className='downloads-5'>
+						<StoreLinks>
+							<Image
+								src={DOWNLOAD_APP_QR}
+								width={DOWNLOAD_APP_QR_DIM}
+								height={DOWNLOAD_APP_QR_DIM}
+								alt={strings.SCAN_CODES}
+							/>{' '}
+							<LSpan>{strings.CMN_DOWNLOAD_HEADOUT}</LSpan>
+						</StoreLinks>
+					</FooterBlock>
 
-					<Conditional
-						if={showCitiesList || isExperimentWhitelabelledHost}
-					>
+					<Conditional if={showCitiesList}>
 						<FooterBlock className='cities-2'>
 							<FooterHeading>
 								<LSpan>
@@ -665,16 +654,10 @@ const FooterElements = (props: FooterElementsProps) => {
 												?.toUpperCase()
 												?.replace(/-/g, '_')
 										: 'EN';
-									const url = isExperimentWhitelabelledHost
-										? replaceUrlWithWhitelabelHost(
-												citiesMap?.[item]?.urlSlugs?.[
-													currentLang
-												],
-												host!,
-										  )
-										: citiesMap?.[item]?.urlSlugs?.[
-												currentLang
-										  ];
+									const url =
+										citiesMap?.[item]?.urlSlugs?.[
+											currentLang
+										];
 
 									// TODO: DO WE NEED THIS?
 									const pagesHref = `/[lang]/cities/[city]?city=${citiesMap?.[

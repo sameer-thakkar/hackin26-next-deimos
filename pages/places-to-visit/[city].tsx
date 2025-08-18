@@ -11,11 +11,7 @@ import { getLocalizedSelfCanonicalUrl } from 'Utils/localizationUtils';
 import { getPlacesToVisitSlug } from 'Utils/placesToVisit';
 import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
-import {
-	getCitiesMap,
-	getCurrentLanguageCode,
-	getHost,
-} from 'Utils/stateUtils';
+import { getCitiesMap, getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getCurrentUrl, getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { fetchCollections } from 'Thunks/collections';
@@ -57,7 +53,6 @@ CityCollectionsPage.getInitialProps = async (ctx: any) => {
 	const citiesMap = getCitiesMap(store.getState());
 	const { noIndex: isCurrentCityNoIndex } =
 		citiesMap?.[currentCityCode] || {};
-	const host = getHost(store.getState());
 
 	if (localizedStrings) {
 		strings.setContent({
@@ -96,9 +91,9 @@ CityCollectionsPage.getInitialProps = async (ctx: any) => {
 		cityCode: currentCityCode,
 		query,
 		helmetFunctions: {
-			title: getTitle({ store, lang, host }),
+			title: getTitle({ store, lang }),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, asPath),
-			metaDescription: getMetaDescription({ store, lang, host }),
+			metaDescription: getMetaDescription({ store, lang }),
 			metaTags: getMetaTags({ params: query }),
 			isNoIndex: isNoIndex({ isCityNoIndex: isCurrentCityNoIndex }),
 			currentUrl,

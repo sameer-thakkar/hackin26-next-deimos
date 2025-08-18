@@ -4,7 +4,6 @@ import { setCookie } from 'nookies';
 import queryParser from 'query-string';
 
 import { getCookie } from 'Utils/cookieUtils';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { read } from 'Utils/localStorageUtils';
 
 import {
@@ -24,7 +23,6 @@ import { hasValidPax } from './bookingFlowUtils';
 import { formatToInventoryTime } from './dateUtils';
 import { isServer } from './envUtils';
 import { fromEntries } from './gen';
-import { getHost } from './stateUtils';
 import { replaceNotAlphaNumbericWithHyphen } from './stringUtils';
 import { validateDate, validateTime } from './validationUtils';
 
@@ -56,36 +54,15 @@ export const getApiBaseUrl = () => {
 	return ''; // i.e use Relative URL, cookies will be attached correctly in this case for WL.
 };
 
-export const getApiCDNBaseUrl = ({ state = {} }) => {
-	const host = getHost(state);
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-
-	if (isWhitelabelledHost) {
-		return getApiBaseUrl();
-	}
-
+export const getApiCDNBaseUrl = ({ state: _state = {} }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL;
 };
 
-export const getApiCDNBaseUrlV2 = ({ state = {} }: { state?: any }) => {
-	const host = getHost(state);
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-
-	if (isWhitelabelledHost) {
-		return getApiBaseUrl();
-	}
-
+export const getApiCDNBaseUrlV2 = ({ state: _state = {} }: { state?: any }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_DEIMOS;
 };
 
-export const getApiCDNSearchUrl = ({ state = {} }) => {
-	const host = getHost(state);
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-
-	if (isWhitelabelledHost) {
-		return getApiBaseUrl();
-	}
-
+export const getApiCDNSearchUrl = ({ state: _state = {} }) => {
 	return process.env.NEXT_PUBLIC_API_CDN_BASE_URL_SEARCH;
 };
 
@@ -93,15 +70,8 @@ export const getApiCDNSearchUrl = ({ state = {} }) => {
  *
  * @returns string - The base URL of the server
  */
-export const getBaseUrl = (hostFromParam = '') => {
-	const windowHost =
-		typeof window !== 'undefined' ? window.location.host : '';
-	const host = hostFromParam || windowHost;
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-
-	return isWhitelabelledHost
-		? `https://${host}`
-		: process.env.NEXT_PUBLIC_BASE_URL;
+export const getBaseUrl = () => {
+	return process.env.NEXT_PUBLIC_BASE_URL;
 };
 
 export const getBaseHost = () => process.env.NEXT_PUBLIC_BASE_HOST;

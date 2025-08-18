@@ -8,9 +8,8 @@ import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
 import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentLanguageCode, getHost } from 'Utils/stateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { DOWNLOAD_APP_SECTION_BACKGROUND_IMAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -20,8 +19,6 @@ import { downloadAppSectionStyles } from './styles';
 
 const DownloadAppSection = () => {
 	const [backgroundLoaded, setBackgroundLoaded] = useState(false);
-	const host = useSelector(state => getHost(state));
-	const isExperimentWhitelabelledHost = checkIfWhitelabelledHost(host);
 
 	const handleBackgroundLoad = () => {
 		setBackgroundLoaded(_ => true);
@@ -45,8 +42,6 @@ const DownloadAppSection = () => {
 	const dimensions = isMobile
 		? { width: 327, height: 327 }
 		: { width: 1200, height: 314 };
-
-	if (isExperimentWhitelabelledHost) return null;
 
 	return (
 		<div

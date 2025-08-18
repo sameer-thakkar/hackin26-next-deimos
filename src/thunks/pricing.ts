@@ -36,10 +36,7 @@ import {
 } from 'Actions/pricing';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
-import {
-	PAGE_TYPE,
-	PRICE_FETCH_STATUS,
-} from 'Constants/constants';
+import { PAGE_TYPE, PRICE_FETCH_STATUS } from 'Constants/constants';
 
 import { fetchSeatingSVG } from './seatingSVG';
 

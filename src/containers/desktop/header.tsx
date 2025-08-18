@@ -39,7 +39,6 @@ import {
 	getHeightForContainerInPixels,
 	getNodeFromClassName,
 } from 'Utils/gen';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { error } from 'Utils/logUtils';
 import {
 	getCategoriesInfoByCityCode,
@@ -592,7 +591,6 @@ type HeaderElementsProps = {
 	transparentBar?: boolean;
 	isAtTop?: boolean;
 	isBot?: boolean;
-	isExperimentWhitelabelledHost?: boolean;
 };
 
 type HeaderElementsState = any;
@@ -975,12 +973,12 @@ class HeaderElements extends React.Component<
 	};
 
 	hideSignUpBox = () => {
-		const { location, isExperimentWhitelabelledHost } = this.props;
+		const { location } = this.props;
 		const isAppTicketPage = doesCurrentRouteIncludeString(
 			'/apps',
 			location,
 		);
-		return isAppTicketPage || isExperimentWhitelabelledHost;
+		return isAppTicketPage;
 	};
 
 	handleHeaderLeftScroll = () => {
@@ -1253,8 +1251,6 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const user = getUser(state);
 	const localizedContentLanguageCode = getLocalizedContentLanguageCode(state);
 	const host = getHost(state);
-	const isExperimentWhitelabelledHost = checkIfWhitelabelledHost(host!);
-
 	return {
 		currentCityCode,
 		user,
@@ -1284,10 +1280,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		),
 		isBot: isBot(state),
 		showDownloadHeadoutApp:
-			!isExperimentWhitelabelledHost &&
 			getDomainConfig(state)?.['showDownloadHeadoutApp'],
 		showSearch: getDomainConfig(state)?.['showSearch'],
-		isExperimentWhitelabelledHost,
 	};
 };
 

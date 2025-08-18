@@ -12,10 +12,6 @@ import {
 	getApiLanguageParameter,
 } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
-import {
-	checkIfWhitelabelledHost,
-	getWhitelabeledHostBasicInfo,
-} from 'Utils/hostUtils';
 import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
@@ -370,20 +366,14 @@ const getOffersSchema = ({
 	};
 };
 
-export const getProductPageTitle = (product: any, host?: string) => {
+export const getProductPageTitle = (product: any) => {
 	if (!product) return null;
 	const { metaTitle, name, city } = product;
 	if (metaTitle) {
 		return metaTitle;
 	}
 
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-	let brand = 'Headout';
-
-	if (isWhitelabelledHost && host) {
-		const { brandName } = getWhitelabeledHostBasicInfo(host);
-		brand = brandName;
-	}
+	const brand = 'Headout';
 
 	const titles = [
 		`${name} ${city?.displayName} | ${strings.TICKETS}, ${strings.TOURS} & ${strings.DEALS} | ${brand}`,
@@ -410,7 +400,7 @@ export const getProductMetaDescription = (product: any) => {
 
 export const htmlEscapeQuotes = (str: any) => str.replace(/\"/g, '&quot;');
 
-export const getProductMetaTags = ({ product, paramLang, host }: any) => {
+export const getProductMetaTags = ({ product, paramLang }: any) => {
 	if (!product) return null;
 	const { listingPrice, name, displayTags, supportedLanguages } = product;
 	let tags = [
@@ -426,10 +416,10 @@ export const getProductMetaTags = ({ product, paramLang, host }: any) => {
 			getProductMetaDescription(product),
 		)}" />`,
 		`<meta property="og:title" content="${htmlEscapeQuotes(
-			getProductPageTitle(product, host),
+			getProductPageTitle(product),
 		)}" />`,
 		`<meta property="twitter:title" content="${htmlEscapeQuotes(
-			getProductPageTitle(product, host),
+			getProductPageTitle(product),
 		)}" />`,
 		'<meta name="twitter:card" content="summary_large_image" />',
 		'<meta name="twitter:site" content="@headout" />',
@@ -1152,7 +1142,6 @@ export const getBreadcrumbsForProductPage = ({
 	showCategory,
 	showSubCategory,
 	serverStrings,
-	host = '',
 }: {
 	product: any;
 	city: any;
@@ -1160,7 +1149,6 @@ export const getBreadcrumbsForProductPage = ({
 	showCategory: boolean;
 	showSubCategory: boolean;
 	serverStrings?: TStaticStringLabels;
-	host?: string;
 }) => {
 	if (serverStrings)
 		strings.setContent({
@@ -1181,7 +1169,7 @@ export const getBreadcrumbsForProductPage = ({
 		url,
 	} = product;
 	const linkUrl = (collection: any) =>
-		`${getBaseUrl(host)}${collection?.urlSlugs?.[apiLang]}`;
+		`${getBaseUrl()}${collection?.urlSlugs?.[apiLang]}`;
 
 	let linkTexts = [strings.BREADCRUMB_HOME, cityDisplayName],
 		linkTitles = [

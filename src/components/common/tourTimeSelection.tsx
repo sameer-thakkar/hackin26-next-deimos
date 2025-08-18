@@ -5,7 +5,6 @@ import NextRouter from 'next/router';
 import { checkIsMicroband, trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { filterSeatMapBySlot } from 'Utils/seatmapUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -361,13 +360,10 @@ class TourTimeSelection extends React.Component<Props, State> {
 
 	processMessage = (message: Message) => {
 		const { data: stringifyData, origin } = message;
-		const isWhiteLabelledOrigin = checkIfWhitelabelledHost(origin);
-
 		if (
 			origin.includes('headout') ||
 			origin.includes('localhost') ||
-			origin.includes('book.') ||
-			isWhiteLabelledOrigin
+			origin.includes('book.')
 		) {
 			try {
 				const parsedData = JSON.parse(stringifyData);

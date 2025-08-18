@@ -11,7 +11,6 @@ import type { TVoucherData } from 'Components/common/vouchers/voucher/interface'
 import { PageBreakHR } from 'Components/common/vouchers/voucher/styles';
 import VoucherBody from 'Components/common/vouchers/voucher/voucherBody';
 
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getHost, getVoucherData } from 'Utils/stateUtils';
 import { getVoucherBookingList } from 'Utils/voucherUtils';
@@ -36,7 +35,6 @@ export function StatelessVoucherWrapper({
 		voucherData.status === BOOKING_STATUS.UNCAPTURED;
 	const isPending = voucherData.status === BOOKING_STATUS.PENDING;
 	const host = useSelector(state => getHost(state));
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host!);
 	const [voucherLanguageData, setVoucherLanguageData] = useState('en');
 
 	useEffect(() => {
@@ -45,8 +43,6 @@ export function StatelessVoucherWrapper({
 			const language = voucherData.language?.toLowerCase();
 			const localizedStrings = await getLocalizationLabels({
 				lang: language,
-				whitelabelled: isWhitelabelledHost,
-				host: host!,
 			});
 			if (localizedStrings) {
 				strings.setContent({ default: localizedStrings });

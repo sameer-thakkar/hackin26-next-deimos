@@ -24,7 +24,6 @@ type BreadCrumbsProps = {
 	citiesMap?: any;
 	currentCityCode: string;
 	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
-	host: string;
 };
 
 const BreadCrumbs = ({
@@ -33,7 +32,6 @@ const BreadCrumbs = ({
 	currentCityCode,
 	citiesMap,
 	shouldShowEntities,
-	host,
 }: BreadCrumbsProps) => {
 	if (!product) return null;
 	const {
@@ -47,7 +45,6 @@ const BreadCrumbs = ({
 		city: currentCity,
 		lang,
 		...shouldShowEntities,
-		host,
 	});
 
 	const trackNavigationBreadcrumbsClick = (type: any) => {

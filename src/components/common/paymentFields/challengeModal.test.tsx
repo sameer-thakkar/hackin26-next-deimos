@@ -28,6 +28,7 @@ const paymentProps = {
 			[CheckoutFieldType.EXPIRY_DATE]: false,
 			[CheckoutFieldType.CVV]: false,
 		},
+		saveCardCheckboxState: false,
 	},
 	paymentGateway: 'ADYEN_EU',
 	forceValidate: false,

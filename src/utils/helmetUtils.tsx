@@ -3,7 +3,6 @@ import { connect } from 'react-redux';
 import Head from 'next/head';
 import stringToReactElement from 'htmr';
 
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import {
 	getBannerImage,
 	getTwitterCardAndOGImageMetaTags,
@@ -47,7 +46,6 @@ const HelmetUtilities = (props: any) => {
 	} = props;
 
 	const isNotHOMainDomain = host !== HEADOUT_DOMAIN;
-	const isWhitelabelled = checkIfWhitelabelledHost(host);
 
 	const canonicalUrl = React.useMemo(() => {
 		// this updates canonical URL on client side route change (usually for filters/sort/pagination)

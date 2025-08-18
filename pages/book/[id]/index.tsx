@@ -771,7 +771,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	const host = getHost(store.getState());
 
 	const helmetFunctions = {
-		title: getProductPageTitle(getProduct(store.getState(), id), host),
+		title: getProductPageTitle(getProduct(store.getState(), id)),
 		canonicalUrl,
 		metaDescription: getProductMetaDescription(
 			getProduct(store.getState(), id),

@@ -24,7 +24,6 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 			lang: lang as string,
 			bypassCache: bypassCache as string,
 			currentUrl: window?.location?.href,
-			state: store,
 		}).then(setLfcContent);
 	}, []);
 

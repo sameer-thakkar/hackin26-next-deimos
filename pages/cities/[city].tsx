@@ -25,7 +25,6 @@ import {
 	getCurrentCity,
 	getCurrentLanguageCode,
 	getDeviceType,
-	getHost,
 	isBot as checkIfBot,
 } from 'Utils/stateUtils';
 import {
@@ -152,12 +151,11 @@ const getOGimage = ({ store }: any) => {
 	});
 };
 
-const getOGImageParams = ({ store, lang, url, host }: any) => {
+const getOGImageParams = ({ store, lang, url }: any) => {
 	const imageData = getOGimage({ store });
 	const title = getTitle({
 		store,
 		lang,
-		host,
 	});
 	let params = {
 		title,
@@ -188,7 +186,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang || 'EN'];
 	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
-	const host = getHost(store.getState());
 	const isBot = checkIfBot(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
@@ -260,7 +257,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
-				state: store.getState(),
 				currentUrl,
 			}),
 		);
@@ -284,14 +280,13 @@ CityPage.getInitialProps = async (ctx: any) => {
 		serverPrismicLongFormContent,
 		prismicLongFormUID,
 		helmetFunctions: {
-			title: getTitle({ store, lang, host }),
+			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang, host }),
+			metaDescription: getMetaDescription({ store, lang }),
 			openGraphImageParamters: getOGImageParams({
 				store,
 				lang,
 				url: currentUrl,
-				host,
 			}),
 			metaTags: getMetaTags({ store }),
 			currentUrl,

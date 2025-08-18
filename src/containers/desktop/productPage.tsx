@@ -952,7 +952,6 @@ class ProductPageElements extends ProductPageBase {
 					product,
 					categoriesAndSubCategoriesInfo,
 				}),
-				host,
 			},
 		);
 		const cancellationPolicyContent = getCancellationPolicyContent({

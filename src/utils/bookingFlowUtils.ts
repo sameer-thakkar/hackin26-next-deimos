@@ -58,7 +58,6 @@ import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTr
 import {
 	getBooking,
 	getCurrencyCodesList,
-	getHost,
 	getInventoryMapByTourDate,
 	getPricing,
 	getProduct,
@@ -468,10 +467,7 @@ export const hideMobileStickyFooter = ({ currentPage, location }: any) =>
 	doesCurrentRouteIncludeString('/confirmation', location);
 
 export const getTitle = ({ store, params }: any) => {
-	getProductPageTitle(
-		getProduct(store.getState(), params.id),
-		getHost(store.getState()),
-	);
+	getProductPageTitle(getProduct(store.getState(), params.id));
 };
 
 export const getCanonicalUrl = ({ store, params }: any) => {

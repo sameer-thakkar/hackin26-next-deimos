@@ -1,6 +1,4 @@
 import fetch from 'Utils/fetchWrapper';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
-import { getHost } from 'Utils/stateUtils';
 
 import {
 	LOG_CATEGORIES,
@@ -278,20 +276,14 @@ export const getPrismicSlicesFromApi = async ({
 	uid,
 	lang,
 	bypassCache = '',
-	state,
 }: {
 	uid: string;
 	lang: string;
 	bypassCache?: string;
 	currentUrl?: string;
-	state?: any;
 }): Promise<SlicesData> => {
 	try {
-		const host = getHost(state);
-		const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-		const domain = isWhitelabelledHost
-			? `https://${host}`
-			: process.env.NEXT_PUBLIC_BASE_URL;
+		const domain = process.env.NEXT_PUBLIC_BASE_URL;
 		const bypassCache̦Param = bypassCache ? '?bypassCache=true' : '';
 		const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
 

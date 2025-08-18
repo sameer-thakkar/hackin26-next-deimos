@@ -7,7 +7,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { checkIfSitemapPage, checkIfStudentDiscountPage } from 'Utils/gen';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getHost } from 'Utils/stateUtils';
 import { getApiString } from 'Utils/urlUtils';
@@ -63,7 +62,6 @@ const LanguageList = (props: any) => {
 
 	const isStudentDiscountPage = checkIfStudentDiscountPage(currentPage);
 	const isSitemapPage = checkIfSitemapPage(currentPage);
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
 
 	const onLanguageItemClick = async ({
 		isFallback,
@@ -76,8 +74,6 @@ const LanguageList = (props: any) => {
 
 		const localizedStrings = await getLocalizationLabels({
 			lang: languageCode,
-			whitelabelled: isWhitelabelledHost,
-			host,
 		});
 
 		strings.setContent({

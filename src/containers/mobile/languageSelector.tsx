@@ -17,7 +17,6 @@ import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { getPageDataFromLocation } from 'Utils/appUtils';
 import { filterPredicateFactory } from 'Utils/gen';
-import { checkIfWhitelabelledHost } from 'Utils/hostUtils';
 import { getLocalizationLabels } from 'Utils/localizationUtils';
 import { getHost } from 'Utils/stateUtils';
 import {
@@ -127,13 +126,10 @@ class LanguageSelectorElements extends React.Component<LanguageSelectorElementsP
 			const languageName = languageMap?.find(
 				({ code }) => code === languageCode,
 			)?.displayName;
-			const isWhitelabelledHost = checkIfWhitelabelledHost(host!);
 			// download the new language file
 			// set the strings
 			const localizedStrings = await getLocalizationLabels({
 				lang: languageCode,
-				whitelabelled: isWhitelabelledHost,
-				host: host!,
 			});
 
 			strings.setContent({

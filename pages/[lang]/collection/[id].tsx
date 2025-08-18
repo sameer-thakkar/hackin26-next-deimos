@@ -696,7 +696,6 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 			uid: prismicLongFormUID,
 			lang,
 			bypassCache,
-			state: store.getState(),
 			currentUrl,
 		});
 	}

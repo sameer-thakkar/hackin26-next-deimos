@@ -10,7 +10,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCurrentCityCode,
-	getHost,
 	getUserLandingUrl,
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
@@ -56,7 +55,6 @@ HomePage.getInitialProps = async (ctx: any) => {
 	const state = store.getState();
 	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
 	const isBot = isBotfromStateUtils(state);
-	const host = getHost(state);
 
 	/* PrePush Server Functions */
 	const userLandingUrl = getUserLandingUrl(state);
@@ -111,9 +109,9 @@ HomePage.getInitialProps = async (ctx: any) => {
 
 	return {
 		helmetFunctions: {
-			title: getTitle({ lang, host }),
+			title: getTitle({ lang }),
 			canonicalUrl: getLocalizedSelfCanonicalUrl(lang, path),
-			metaDescription: getMetaDescription({ lang, host }),
+			metaDescription: getMetaDescription({ lang }),
 			metaTags: getMetaTags(),
 			currentUrl,
 		},

@@ -4149,14 +4149,6 @@ export const SUPPORT_PHONE_NUMBERS = [
 	},
 ];
 
-export const whitelabelDomains = {
-	portoTickets: 'porto-tickets.com',
-	abudhabiTickets: 'abudhabi-tickets.com',
-	londonTickets: 'london-tickets.co.uk',
-	osakaTickets: 'osaka-tickets.com',
-	pompeiiTickets: 'pompeii-tickets.com',
-};
-
 export const SIGN_IN_BANNER_IMAGE_URL = {
 	DESKTOP:
 		'https://cdn-imgix.headout.com/assets/images/help-page/dweb-banner.png',

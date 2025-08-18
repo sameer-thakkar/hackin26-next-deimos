@@ -29,7 +29,6 @@ import {
 	getCurrentCity,
 	getCurrentLanguageCode,
 	getDeviceType,
-	getHost,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -169,7 +168,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
-	const host = getHost(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
@@ -332,7 +330,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 				lang,
 				bypassCache,
 				currentUrl,
-				state: store.getState(),
 			}),
 		);
 	}
@@ -381,14 +378,13 @@ CityPage.getInitialProps = async (ctx: any) => {
 		serverPrismicLongFormContent,
 		prismicLongFormUID,
 		helmetFunctions: {
-			title: getTitle({ store, lang, host }),
+			title: getTitle({ store, lang }),
 			canonicalUrl: getCanonicalUrl({ store, lang }),
-			metaDescription: getMetaDescription({ store, lang, host }),
+			metaDescription: getMetaDescription({ store, lang }),
 			openGraphImageParamters: getOGImageParams({
 				store,
 				lang,
 				url: currentUrl,
-				host,
 			}),
 			metaTags: getMetaTags({ store }),
 			currentUrl,

@@ -31,18 +31,16 @@ const getCityDisplayName = ({ store }: any) => {
 	return store.getState()?.city?.citiesMap?.[currentCityCode]?.displayName;
 };
 
-const getTitle = ({ store, lang, host }: any) =>
+const getTitle = ({ store, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.TITLE',
-		host,
 	)(getCityDisplayName({ store }));
 
-const getMetaDescription = ({ store, lang, host }: any) =>
+const getMetaDescription = ({ store, lang }: any) =>
 	getLocalizedMetaTags(
 		lang,
 		'PLACES_TO_VISIT.DESCRIPTION',
-		host,
 	)(getCityDisplayName({ store }));
 
 const getMetaTags = ({ params }: any) => {

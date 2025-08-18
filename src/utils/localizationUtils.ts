@@ -1,10 +1,6 @@
 import defaultsDeep from 'lodash/defaultsDeep';
 
 import dayjs from 'Utils/dayjsUtil';
-import {
-	checkIfWhitelabelledHost,
-	getWhitelabeledHostBasicInfo,
-} from 'Utils/hostUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 
 import {
@@ -16,7 +12,6 @@ import {
 } from 'Constants/constants';
 
 import { localizedMetaDataLabels } from 'Static/json/localisedMetaData';
-import { getWhitelabelledLocalizedMetaDataLabels } from 'Static/json/whitelabelledLocalisedMetaLabels';
 import { EN } from 'Static/labels/english';
 
 import 'dayjs/locale/fr';
@@ -106,88 +101,37 @@ const langStrings = {
 	sv: () => import('Static/labels/swedish'),
 };
 
-const whitelabelledLangStrings = {
-	en: () => import('Static/labels/whitelabelledLabels/english'),
-	ru: () => import('Static/labels/whitelabelledLabels/russian'),
-	sv: () => import('Static/labels/whitelabelledLabels/swedish'),
-	ro: () => import('Static/labels/whitelabelledLabels/romanian'),
-	pt: () => import('Static/labels/whitelabelledLabels/português'),
-	pl: () => import('Static/labels/whitelabelledLabels/polish'),
-	id: () => import('Static/labels/whitelabelledLabels/indonesian'),
-	no: () => import('Static/labels/whitelabelledLabels/norwegian'),
-	da: () => import('Static/labels/whitelabelledLabels/danish'),
-	es: () => import('Static/labels/whitelabelledLabels/español'),
-	fr: () => import('Static/labels/whitelabelledLabels/français'),
-	it: () => import('Static/labels/whitelabelledLabels/italiano'),
-	de: () => import('Static/labels/whitelabelledLabels/deutsch'),
-	nl: () => import('Static/labels/whitelabelledLabels/nederlands'),
-};
-
-export const getLocalizationLabels = async ({
-	lang,
-	whitelabelled = false,
-	host = '',
-}: {
-	lang: string;
-	whitelabelled?: boolean;
-	host: string;
-}) => {
+export const getLocalizationLabels = async ({ lang }: { lang: string }) => {
 	let localeStrings;
-	if (whitelabelled) {
-		if (lang === 'en' || !(lang in whitelabelledLangStrings)) {
-			localeStrings = (await whitelabelledLangStrings['en']())['EN'](
-				host,
-			);
-		}
-
+	if (lang === 'en' || !(lang in langStrings)) {
+		localeStrings = EN;
+	} else {
 		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		localeStrings = (await whitelabelledLangStrings[lang]())[
+		localeStrings = (await langStrings[lang]())[
 			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
 			langExportNameMap[lang]
-		](host);
-	} else {
-		if (lang === 'en' || !(lang in langStrings)) {
-			localeStrings = EN;
-		} else {
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			localeStrings = (await langStrings[lang]())[
-				// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-				langExportNameMap[lang]
-			];
-		}
+		];
 	}
 
 	return defaultsDeep(localeStrings, EN);
 };
 
-export const getLocalizedMetaTags = (
-	lang: string,
-	labelKey: string,
-	host: string,
-) => {
-	const isWhitelabelledHost = checkIfWhitelabelledHost(host);
-	let whitelabelledMetaLabels: any;
-	if (isWhitelabelledHost) {
-		const whitelabelledBasicInfo = getWhitelabeledHostBasicInfo(host);
-		whitelabelledMetaLabels = getWhitelabelledLocalizedMetaDataLabels(
-			whitelabelledBasicInfo.brandName,
-		);
-	}
-
-	const metaDataLabels = isWhitelabelledHost
-		? { ...localizedMetaDataLabels, ...whitelabelledMetaLabels }
-		: localizedMetaDataLabels;
+export const getLocalizedMetaTags = (lang: string, labelKey: string) => {
+	const metaDataLabels = localizedMetaDataLabels;
 
 	if (
 		!lang ||
 		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang) ||
-		!metaDataLabels[lang]
+		!metaDataLabels[lang as keyof typeof metaDataLabels]
 	)
 		lang = 'en';
 
 	return labelKey
 		.split('.')
-		.reduce((prev, current) => prev && prev[current], metaDataLabels[lang]);
+		.reduce(
+			(prev: any, current: string) => prev && prev[current],
+			metaDataLabels[lang as keyof typeof metaDataLabels],
+		);
 };
 
 export const getLocalizedSelfCanonicalUrl = (lang: string, path: string) => {

@@ -669,7 +669,7 @@ class BookingFlowData extends Component<
 
 	updateDocumentTitle = () => {
 		const { product, host } = this.props;
-		document.title = getProductPageTitle(product, host!) || document.title;
+		document.title = getProductPageTitle(product) || document.title;
 	};
 
 	getMobileBookingFlowHeader = () => {
