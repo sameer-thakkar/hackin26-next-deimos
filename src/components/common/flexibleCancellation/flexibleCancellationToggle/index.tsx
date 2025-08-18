@@ -102,6 +102,8 @@ export const FlexibleCancellationToggle = ({
 
 	const currency = getCurrency(breakup);
 
+	const flexiCancellationOptIn = booking?.flexiCancellationOptIn ?? false;
+
 	const insuranceConfigs = useSelector(
 		state =>
 			getProduct(state, productId)
@@ -166,6 +168,7 @@ export const FlexibleCancellationToggle = ({
 		() =>
 			(searchParams?.get('flexibleCancellation') === 'true' &&
 				canAvailFlexibleCancellation) ||
+			flexiCancellationOptIn ||
 			false,
 	);
 
@@ -230,7 +233,10 @@ export const FlexibleCancellationToggle = ({
 	}, []);
 
 	useEffect(() => {
-		if (!canAvailFlexibleCancellation && isChecked) {
+		if (
+			(!canAvailFlexibleCancellation && isChecked) ||
+			(!isCurrentTimeBeforeDeadline && isChecked)
+		) {
 			setChecked(false);
 			dispatch(
 				setBookingFlexiCancellationOptIn({
@@ -266,7 +272,7 @@ export const FlexibleCancellationToggle = ({
 				},
 			);
 		}
-	}, [canAvailFlexibleCancellation]);
+	}, [canAvailFlexibleCancellation, isCurrentTimeBeforeDeadline]);
 
 	const isOnScreen = useOnScreen({
 		ref: hideToggle ? { current: null } : containerRef,
