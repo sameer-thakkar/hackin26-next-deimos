@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { useSelector } from 'react-redux';
+import React, { useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
@@ -11,8 +11,17 @@ import {
 
 import { cleanupVariantInfo } from 'Utils/bookingFlowUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getFirstAvailableTour } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
+
+import {
+	setBookingPeople,
+	setBookingSlot,
+	setBookingTime,
+	setBookingTourId,
+	setBookingVariantId,
+} from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -23,14 +32,59 @@ import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
 import { styles } from './styles';
 
 const SingleTimeSingleVariantCard = () => {
+	const dispatch = useDispatch();
 	const { query } = useRouter();
-	const tgId = query.id;
+	const tgId = String(query.id);
 
 	const { booking, product, pricing } = useSelector(state => ({
 		booking: getBooking(state, tgId),
 		product: getProduct(state, tgId),
 		pricing: getPricing(state, tgId),
 	}));
+
+	useEffect(() => {
+		if (!pricing || !booking?.selectedDate) return;
+		const firstTour = getFirstAvailableTour({
+			pricing,
+			selectedDate: booking.selectedDate,
+		});
+		if (!booking?.selectedTourId && firstTour?.id) {
+			dispatch(
+				setBookingTourId({
+					id: tgId,
+					tourId: firstTour.id,
+					defaultSelection: true,
+				}),
+			);
+		}
+		if (!booking?.selectedVariantId && firstTour?.variantId) {
+			dispatch(
+				setBookingVariantId({
+					id: tgId,
+					variantId: firstTour.variantId,
+					defaultSelection: true,
+				}),
+			);
+		}
+	}, [
+		dispatch,
+		tgId,
+		pricing,
+		booking?.selectedDate,
+		booking?.selectedTourId,
+		booking?.selectedVariantId,
+	]);
+
+	useEffect(() => {
+		if (!booking?.selectedTime) {
+			dispatch(
+				setBookingPeople({
+					id: tgId,
+					people: { selectionMap: null },
+				}),
+			);
+		}
+	}, [dispatch, tgId, booking?.selectedTime]);
 
 	const time = useMemo(() => {
 		if (
@@ -60,6 +114,36 @@ const SingleTimeSingleVariantCard = () => {
 		pricing,
 		booking?.selectedDate,
 		booking?.selectedTourId,
+	]);
+
+	useEffect(() => {
+		if (!booking?.selectedTime && time) {
+			dispatch(
+				setBookingTime({ id: tgId, time, defaultSelection: true }),
+			);
+		}
+		if (
+			booking?.selectedTourId &&
+			(!booking?.selectionMap ||
+				Object.keys(booking?.selectionMap)?.length === 0)
+		) {
+			dispatch(
+				setBookingSlot({
+					id: tgId,
+					time: time,
+					pricing: pricing,
+					tourId: booking?.selectedTourId,
+				}),
+			);
+		}
+	}, [
+		dispatch,
+		pricing,
+		tgId,
+		time,
+		booking?.selectedTime,
+		booking?.selectedTourId,
+		booking?.selectionMap,
 	]);
 
 	const variant = product?.variants?.[0];
