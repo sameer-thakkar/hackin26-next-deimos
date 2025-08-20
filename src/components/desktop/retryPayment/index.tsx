@@ -133,6 +133,7 @@ export const RetryPayment = ({
 			paymentMethod,
 			query,
 			supportedPaymentMethods,
+			isReserveNowPayLaterSelected: booking?.isReserveNowPayLaterSelected,
 			setForceValidate,
 			validateBookingRequest,
 			initiateBookingRequest,

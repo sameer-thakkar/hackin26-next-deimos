@@ -1045,7 +1045,7 @@ export const PL = {
 	PAYMENT_METHOD: {
 		CARD: 'Karta kredytowa lub debetowa',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Ładowanie...',
 	PLUS_MORE: '+{0} więcej',
 	MORE: 'więcej',
@@ -1785,6 +1785,8 @@ export const PL = {
 			Routes: 'Trasy',
 			Details: 'Szczegóły',
 			Reviews: 'Recenzje',
+			Selections: 'Wybory',
+			Guest_Stories: 'Historie podróżników',
 		},
 		TIMMINGS: 'Godziny',
 		BOARDING_POINTS: 'Punkty wejścia na pokład: {0}',
@@ -2055,7 +2057,7 @@ export const PL = {
 			'Spowoduje to zwolnienie Twojego obecnego miejsca i udostępnienie go innym. Konieczna będzie ponowna rezerwacja preferowanego miejsca, jednak w przyszłości może być ono niedostępne.',
 		RETRY_PAYEMENT_WITH: 'Ponów płatność z',
 	},
-
+	MEETING_POINT: 'Punkt spotkania',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Rezerwuj teraz, zapłać później',
 		CANCEL_BEFORE:

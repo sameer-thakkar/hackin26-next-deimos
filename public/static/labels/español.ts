@@ -1697,7 +1697,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Eliminado de la lista de deseos',
 	ADD_TO_WISHLIST: 'Agregar a la lista de deseos',
 	// product page
-	WISHLIST_BTN_SAVED: 'de ahorro',
+	WISHLIST_BTN_SAVED: 'Ahorraste {0}',
 	WISHLIST_BTN_SAVE: 'Guardar',
 
 	// Loading spinner
@@ -2638,6 +2638,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			Routes: 'Rutas',
 			Details: 'Detalles',
 			Reviews: 'Reseñas',
+			Guest_Stories: 'Historias reales',
 		},
 	},
 	EXPERIENCE_ITINERARY: {

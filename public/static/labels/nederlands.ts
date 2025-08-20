@@ -1252,7 +1252,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	// product page
-	WISHLIST_BTN_SAVED: 'bespaard',
+	WISHLIST_BTN_SAVED: '{0} bespaard',
 
 	// Loading spinner
 	LOADING: 'Laden...',
@@ -2074,6 +2074,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			Routes: 'Routes',
 			Details: 'Details',
 			Reviews: 'Beoordelingen',
+			Guest_Stories: 'Gastervaringen',
 		},
 	},
 

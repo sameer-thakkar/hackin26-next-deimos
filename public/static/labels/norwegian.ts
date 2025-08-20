@@ -1029,7 +1029,7 @@ export const NO = {
 	PAYMENT_METHOD: {
 		CARD: 'Kreditt- eller debetkort',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Laster inn …',
 	PLUS_MORE: '+{0} flere',
 	MORE: 'til',
@@ -1764,6 +1764,8 @@ export const NO = {
 			Routes: 'Ruter',
 			Details: 'Detaljer',
 			Reviews: 'Anmeldelser',
+			Selections: 'Valg',
+			Guest_Stories: 'Historier fra gjester',
 		},
 		TIMMINGS: 'Tidspunkter',
 		BOARDING_POINTS: '{0} ombordstigningssteder',
@@ -2029,7 +2031,7 @@ export const NO = {
 			'Dette frigjør plassen du har nå, og gjør den tilgjengelig for andre. Du må bestille plassen på nytt, og vi kan  ikke garantere fremtidig tilgjengelighet.',
 		RETRY_PAYEMENT_WITH: 'Forsøk å betale igjen med',
 	},
-
+	MEETING_POINT: 'Møtested',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Bestill nå, betal senere',
 		CANCEL_BEFORE:

@@ -1611,7 +1611,7 @@ export const DE = {
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Von der Wunschliste entfernt',
 	ADD_TO_WISHLIST: 'Zur Wunschliste hinzufügen',
 
-	WISHLIST_BTN_SAVED: 'gespart',
+	WISHLIST_BTN_SAVED: '{0} gespart',
 	WISHLIST_BTN_SAVE: 'Speichern',
 	WELCOME_TOAST: 'Willkommen {0}',
 
@@ -2541,6 +2541,7 @@ export const DE = {
 			Routes: 'Routen',
 			Details: 'Details',
 			Reviews: 'Rezensionen',
+			Guest_Stories: 'Stories von Gästen',
 		},
 	},
 

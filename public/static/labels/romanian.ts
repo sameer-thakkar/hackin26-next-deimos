@@ -1043,7 +1043,7 @@ export const RO = {
 	PAYMENT_METHOD: {
 		CARD: 'Card de credit sau de debit',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Încărcare ...',
 	PLUS_MORE: '+{0} mai mult',
 	MORE: 'altele',
@@ -1791,6 +1791,8 @@ export const RO = {
 			Routes: 'Rute',
 			Details: 'Detalii',
 			Reviews: 'Recenzii',
+			Selections: 'Selecții',
+			Guest_Stories: 'Poveștile oaspeților',
 		},
 		TIMMINGS: 'Ore',
 		BOARDING_POINTS: '{0} puncte de îmbarcare',
@@ -2055,7 +2057,7 @@ export const RO = {
 			'Aceasta acțiune va elibera locul, făcându-l disponibil pentru alte persoane. Va fi nevoie să rezervați din nou locul dorit, iar disponibilitatea pe viitor nu este garantată.',
 		RETRY_PAYEMENT_WITH: 'Reîncercați să efectuați plata cu',
 	},
-
+	MEETING_POINT: 'Punct de întâlnire',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Rezervare acum, plată mai târziu',
 		CANCEL_BEFORE:

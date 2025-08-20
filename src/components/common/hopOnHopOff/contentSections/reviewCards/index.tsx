@@ -64,7 +64,7 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 		<>
 			<Box
 				id='Guest Stories'
-				data-tab-name='Guest Stories'
+				data-tab-name={strings.HOHO.CONTENT_TABS.Guest_Stories}
 				className={cx(styles.container, 'tab-detail-section')}
 			>
 				<PinnedReviewsSection

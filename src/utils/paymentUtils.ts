@@ -22,7 +22,10 @@ import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import { handleBookingError } from 'Thunks/booking';
 import { setBookingId, setBookingResponseData } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
+} from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
 import {
 	ADYEN,
@@ -638,12 +641,14 @@ export const onRetryCTAClicked = ({
 	paymentMethod,
 	query,
 	supportedPaymentMethods,
+	isReserveNowPayLaterSelected,
 	setForceValidate,
 	validateBookingRequest,
 	initiateBookingRequest,
 }: {
 	id: string;
 	flowType: string;
+	isReserveNowPayLaterSelected: boolean;
 	paymentMethod?: TPaymentMethod | null;
 	query: ParsedUrlQuery;
 	supportedPaymentMethods: any;
@@ -685,6 +690,10 @@ export const onRetryCTAClicked = ({
 			paymentMethodInfo?.paymentGatewayType,
 		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
 			paymentMethodInfo?.paymentGateway,
+		[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]:
+			isReserveNowPayLaterSelected
+				? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
+				: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
 	});
 
 	if (!isValid) {

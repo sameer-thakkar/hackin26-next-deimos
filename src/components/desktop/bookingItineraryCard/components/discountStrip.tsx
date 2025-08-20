@@ -77,7 +77,10 @@ export const DiscountStrip = ({
 			<DiscountDescription>
 				<DiscountCoupon />
 				<DiscountText>
-					{priceSavedAsString} {strings.WISHLIST_BTN_SAVED}
+					{strings.formatString(
+						strings.WISHLIST_BTN_SAVED,
+						priceSavedAsString ?? '',
+					)}
 				</DiscountText>
 			</DiscountDescription>
 		</DiscountContainer>

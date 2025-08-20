@@ -1021,7 +1021,7 @@ export const AR = {
 		CARD: 'بطاقة الائتمان أو الخصم',
 	},
 
-	WISHLIST_BTN_SAVED: 'تم الحفظ',
+	WISHLIST_BTN_SAVED: '{0} تم الحفظ',
 
 	// Loading spinner
 	LOADING: 'جار التحميل...',

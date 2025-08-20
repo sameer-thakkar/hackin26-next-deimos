@@ -1714,7 +1714,7 @@ export const IT = {
 	WELCOME_TOAST: 'Ciao {0}',
 
 	// product page
-	WISHLIST_BTN_SAVED: 'risparmiati',
+	WISHLIST_BTN_SAVED: '{0} risparmiati',
 
 	// Loading spinner
 	LOADING: 'Caricamento...',
@@ -2674,6 +2674,7 @@ export const IT = {
 			Routes: 'Percorsi',
 			Details: 'Dettagli',
 			Reviews: 'Recensioni',
+			Guest_Stories: 'Racconti dei nostri ospiti',
 		},
 	},
 

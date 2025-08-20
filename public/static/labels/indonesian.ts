@@ -949,7 +949,7 @@ export const ID = {
 		CARD: 'Kartu Kredit atau Debit',
 	},
 
-	WISHLIST_BTN_SAVED: 'Tersimpan',
+	WISHLIST_BTN_SAVED: '{0} Tersimpan',
 	LOADING: 'Memuat...',
 	PLUS_MORE: '+{0} lainnya',
 	SELECT_PREFERRED_DATE: 'Pilih tanggal pilihan Anda',

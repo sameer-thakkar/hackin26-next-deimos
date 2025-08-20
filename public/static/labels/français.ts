@@ -1715,7 +1715,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	WISHLIST_TOAST_ADDED_TO_LIST: 'Ajouté à la liste de favoris',
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de favoris',
 	ADD_TO_WISHLIST: 'Ajouter à la liste de favoris',
-	WISHLIST_BTN_SAVED: 'Enregistré',
+	WISHLIST_BTN_SAVED: '{0} économisés',
 	WISHLIST_BTN_SAVE: 'Enregistrer',
 
 	// Loading spinner
@@ -2658,6 +2658,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			Routes: 'Itinéraires',
 			Details: 'Détails',
 			Reviews: 'Avis',
+			Guest_Stories: 'Histoires vécues',
 		},
 	},
 

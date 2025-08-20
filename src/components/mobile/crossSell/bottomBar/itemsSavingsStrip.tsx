@@ -103,7 +103,10 @@ const ProductListAndSavingsBanner = ({
 			</div>
 			<div className='saved-amt'>
 				<DiscountIcon />
-				{savedAmt} {strings.WISHLIST_BTN_SAVED.toLowerCase()}
+				{strings.formatString(
+					strings.WISHLIST_BTN_SAVED.toLowerCase(),
+					savedAmt ?? '',
+				)}
 			</div>
 		</ProductListAndSavingsWrapper>
 	);

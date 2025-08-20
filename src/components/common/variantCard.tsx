@@ -156,10 +156,11 @@ const Body = styled.div`
 
 const ReserveNowPayLaterBlock = styled.div`
 	display: flex;
-	align-items: center;
+	align-items: flex-start;
 	gap: 6px;
 	margin-left: -1rem;
-	height: 31px;
+	max-height: 42px;
+	min-height: 26px;
 	color: rgba(0, 68, 82, 1);
 	text-decoration: underline;
 	text-transform: none;
@@ -172,6 +173,10 @@ const ReserveNowPayLaterBlock = styled.div`
 		rgba(214, 248, 255, 0.2) 75%,
 		rgba(214, 248, 255, 0) 100%
 	);
+
+	& > div:first-child {
+		margin-top: 1px;
+	}
 `;
 
 type INextAvailableBoosterProps = {

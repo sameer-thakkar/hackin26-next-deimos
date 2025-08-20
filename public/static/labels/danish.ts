@@ -1034,7 +1034,7 @@ export const DA = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- eller betalingskort',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Indlæser ...',
 	PLUS_MORE: '+{0} flere',
 	MORE: 'til',
@@ -1777,6 +1777,8 @@ export const DA = {
 			Routes: 'Ruter',
 			Details: 'Detaljer',
 			Reviews: 'Anmeldelser',
+			Selections: 'Valg',
+			Guest_Stories: 'Beretninger fra gæster',
 		},
 		TIMMINGS: 'Tidspunkter',
 		BOARDING_POINTS: '{0} påstigningssteder',
@@ -2041,6 +2043,7 @@ export const DA = {
 			'Det frigiver din nuværende plads og gør den tilgængelig for andre. Du skal genbooke din ønskede plads. Fremtidig tilgængelighed kan ikke garanteres.',
 		RETRY_PAYEMENT_WITH: 'Forsøg at betale igen med',
 	},
+	MEETING_POINT: 'Mødested',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Book nu, betal senere',
 		CANCEL_BEFORE:

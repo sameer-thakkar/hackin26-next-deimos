@@ -1281,7 +1281,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		CARD: 'Credit or debit card',
 	},
 
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 
 	// Loading spinner
 	LOADING: 'Loading...',
@@ -2176,6 +2176,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			Routes: 'Routes',
 			Details: 'Details',
 			Reviews: 'Reviews',
+			Guest_Stories: 'Guest Stories',
 		},
 
 		TIMMINGS: 'Timings',

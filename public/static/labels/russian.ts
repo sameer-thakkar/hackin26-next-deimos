@@ -1045,7 +1045,7 @@ export const RU = {
 	PAYMENT_METHOD: {
 		CARD: 'Кредитная или дебетовая карта',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Идет загрузка...',
 	PLUS_MORE: '+ еще {0} города',
 	MORE: 'более',
@@ -1781,6 +1781,8 @@ export const RU = {
 			Routes: 'Маршруты',
 			Details: 'Подробности',
 			Reviews: 'Отзывы',
+			Selections: 'Выбор',
+			Guest_Stories: 'Истории гостей',
 		},
 		TIMMINGS: 'Расписания',
 		BOARDING_POINTS: '{0} точек посадки',
@@ -2052,6 +2054,7 @@ export const RU = {
 			'Это отменит бронь на ваше место, сделав его доступным другим. Вам нужно будет снова забронировать ваше место, без гарантии наличия.',
 		RETRY_PAYEMENT_WITH: 'Повторите попытку оплаты по',
 	},
+	MEETING_POINT: 'Место встречи',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Бронируйте сейчас, платите потом',
 		CANCEL_BEFORE:

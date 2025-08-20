@@ -1668,7 +1668,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Removido da lista de desejos',
 	ADD_TO_WISHLIST: 'Adicionar à lista de desejos',
 
-	WISHLIST_BTN_SAVED: 'Salvo',
+	WISHLIST_BTN_SAVED: '{0} Salvo',
 	WISHLIST_BTN_SAVE: 'Salvar',
 
 	// Loading spinner
@@ -2659,6 +2659,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			Routes: 'Rotas',
 			Details: 'Detalhes',
 			Reviews: 'Avaliações',
+			Guest_Stories: 'Histórias dos visitantes',
 		},
 	},
 

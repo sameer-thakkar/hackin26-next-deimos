@@ -214,7 +214,7 @@ export const PaymentCTA = memo(
 		const { query } = useRouter();
 
 		const isKeyboardOpen = useKeyboardOpen();
-		const { lang, id, product } = useBookingState();
+		const { lang, id, product, booking } = useBookingState();
 		const flowType = getAnalyticsFlowType(product);
 		const {
 			validateBookingRequest,
@@ -237,6 +237,8 @@ export const PaymentCTA = memo(
 				paymentMethod,
 				query,
 				supportedPaymentMethods,
+				isReserveNowPayLaterSelected:
+					booking?.isReserveNowPayLaterSelected,
 				setForceValidate,
 				validateBookingRequest,
 				initiateBookingRequest,

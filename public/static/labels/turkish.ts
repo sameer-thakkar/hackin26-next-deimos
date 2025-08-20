@@ -1038,7 +1038,7 @@ export const TR = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredi kartı veya banka kartı',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Yükleniyor...',
 	PLUS_MORE: '+{0} şehir',
 	MORE: 'daha fazla',
@@ -1775,6 +1775,8 @@ export const TR = {
 			Routes: 'Rotalar',
 			Details: 'Detaylar',
 			Reviews: 'Yorumlar',
+			Selections: 'Özel Seçimler',
+			Guest_Stories: 'Konuk Hikayeleri',
 		},
 		TIMMINGS: 'Saatler',
 		BOARDING_POINTS: '{0} kalkış noktası',
@@ -2021,7 +2023,7 @@ export const TR = {
 		MORE_SHOWS: 'Daha fazla',
 		SEE_MORE_CTA_LABEL: 'Diğer {0} gösteri',
 	},
-
+	MEETING_POINT: 'Buluşma Noktası',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Rezervasyonu şimdi yap, sonra öde',
 		CANCEL_BEFORE:

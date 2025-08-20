@@ -1034,7 +1034,7 @@ export const SV = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- eller betalkort',
 	},
-	WISHLIST_BTN_SAVED: 'saved',
+	WISHLIST_BTN_SAVED: '{0} saved',
 	LOADING: 'Laddar ...',
 	PLUS_MORE: 'Över {0} till',
 	MORE: 'till',
@@ -1768,6 +1768,8 @@ export const SV = {
 			Routes: 'Rutter',
 			Details: 'Information',
 			Reviews: 'Recensioner',
+			Selections: 'Val',
+			Guest_Stories: 'Berättelser från gäster',
 		},
 		TIMMINGS: 'Tider',
 		BOARDING_POINTS: '{0} ombordstigningsplatser',
@@ -2034,7 +2036,7 @@ export const SV = {
 			'Detta frigör din nuvarande plats och gör den tillgänglig för andra. Du måste då boka om den önskade platsen och framtida tillgänglighet kan inte garanteras.',
 		RETRY_PAYEMENT_WITH: 'Försök att betala igen med',
 	},
-
+	MEETING_POINT: 'Mötesplats',
 	RESERVE_NOW_PAY_LATER: {
 		BOOK_NOW_PAY_LATER: 'Boka nu och betala senare',
 		CANCEL_BEFORE:

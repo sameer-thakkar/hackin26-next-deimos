@@ -806,7 +806,7 @@ export const KO = {
 			'Headout 앱을 사용해 휴대전화로 티켓을 예약하고 앱 전용 상품을 확인하세요. 모두에게 행복한 제안이 될 것입니다.',
 	},
 
-	WISHLIST_BTN_SAVED: '저장했습니다',
+	WISHLIST_BTN_SAVED: '{0} 저장했습니다',
 	LOADING: '불러오는 중...',
 	PLUS_MORE: '{0} 추가',
 	SELECT_PREFERRED_DATE: '원하는 날짜를 선택하세요',
