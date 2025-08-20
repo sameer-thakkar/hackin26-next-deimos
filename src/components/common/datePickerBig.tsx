@@ -32,8 +32,7 @@ type DatePickerBigProps = {
 	goToNextStage?: (...args: any[]) => any;
 	selectedDate?: string;
 	onClose?: (...args: any[]) => any;
-	isGetTicketsClicked?: boolean;
-	useGetTicketsClicked?: boolean;
+	routeToSelectOnCheckAvailability?: boolean;
 	excludedClassesForClosingCalendar?: any[];
 	shouldScrollIntoView?: boolean;
 	currentPage?: string;

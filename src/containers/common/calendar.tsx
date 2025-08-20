@@ -85,8 +85,7 @@ const Calendar = ({
 	onVariantChange,
 	booking,
 	router,
-	useGetTicketsClicked,
-	isGetTicketsClicked,
+	routeToSelectOnCheckAvailability,
 	shouldScrollIntoView,
 	isComparisonTable,
 	hidePrice,
@@ -284,7 +283,7 @@ const Calendar = ({
 		}
 
 		// move to next page
-		if (useGetTicketsClicked && isGetTicketsClicked) {
+		if (routeToSelectOnCheckAvailability) {
 			// NOTE: setting selectedDate explicitly since booking object doesn't update via mapStateToProps
 			const {
 				query: { lang },

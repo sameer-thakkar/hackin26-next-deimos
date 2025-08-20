@@ -190,7 +190,6 @@ class BookButtonCardElements extends React.Component<
 	BookButtonCardElementsState
 > {
 	state = {
-		isGetTicketsClicked: false,
 		isTooltipOpen: false,
 		isCashbackModalOpen: false,
 	};
@@ -234,14 +233,12 @@ class BookButtonCardElements extends React.Component<
 	onClickDateSelector = () => {
 		// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
 		const { showDateSelector } = this.props;
-		this.setState({ isGetTicketsClicked: false });
 		showDateSelector();
 	};
 
 	onClickGetTickets = () => {
 		// @ts-expect-error TS(2339): Property 'showDateSelector' does not exist on type... Remove this comment to see the full error message
 		const { showDateSelector } = this.props;
-		this.setState({ isGetTicketsClicked: true });
 		showDateSelector();
 	};
 
@@ -290,7 +287,6 @@ class BookButtonCardElements extends React.Component<
 			resetBookingPax,
 			resetBookingVariant,
 		} = this.props;
-		const { isGetTicketsClicked } = this.state;
 		const isSeatmap =
 			product?.flowType === BOOKING_FLOW_TYPE.SEATMAP ||
 			isExternalSeatmapProduct(product);
@@ -309,8 +305,7 @@ class BookButtonCardElements extends React.Component<
 				changeQueryOnSelection={false}
 				trackCalendarDateSelected={!isSeatmap}
 				onTimeChange={onTimeChange}
-				isGetTicketsClicked={isBroadway || isGetTicketsClicked}
-				useGetTicketsClicked={!isBroadway && !isSeatmap}
+				routeToSelectOnCheckAvailability={!isBroadway && !isSeatmap}
 				showTimeSlots={isSeatmap || isBroadway}
 				onFetchPricing={onFetchPricing}
 				isSeatmap={isSeatmap}

@@ -911,8 +911,7 @@ const BroadwaySelectPage = ({
 			<Calendar
 				id={id}
 				isSvg
-				useGetTicketsClicked={false}
-				isGetTicketsClicked
+				routeToSelectOnCheckAvailability={false}
 				isStaticPositioned={true}
 				onDateChange={() => {
 					// @ts-expect-error TS(2554): Expected 3 arguments, but got 1.

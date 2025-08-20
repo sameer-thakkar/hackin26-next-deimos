@@ -309,6 +309,12 @@ const TimeSlotWrapper = styled.div<{
 	}
 `;
 
+const TimeSlotAvailableTimeWrapper = styled.div`
+	display: flex;
+	flex-direction: column;
+	flex-grow: 1;
+`;
+
 const PaxSelectorWrapper = styled.div`
 	margin-top: 1.75rem;
 	.heading {
@@ -781,7 +787,7 @@ const RegularCalendar = ({
 							isMultiTimeSlot={showTimeHeading}
 							isBroadwayTimeSlot={isBroadwayTimeSlot}
 						>
-							<div>
+							<TimeSlotAvailableTimeWrapper>
 								<Conditional if={selectedDate}>
 									<div
 										data-qa-marker='calendar-date-heading'
@@ -852,7 +858,7 @@ const RegularCalendar = ({
 										/>
 									</PaxSelectorWrapper>
 								</Conditional>
-							</div>
+							</TimeSlotAvailableTimeWrapper>
 							<Conditional
 								if={
 									isBroadwayTimeSlot &&

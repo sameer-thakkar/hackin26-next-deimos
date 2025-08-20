@@ -157,8 +157,7 @@ const BookingFlowCalendar: React.FC<
 				changeQueryOnSelection={true}
 				trackCalendarDateSelected={false}
 				onTimeChange={onTimeChange}
-				isGetTicketsClicked={false}
-				useGetTicketsClicked={false}
+				routeToSelectOnCheckAvailability={false}
 				showTimeSlots={true}
 				onFetchPricing={onFetchPricing}
 				isSeatmap={true}

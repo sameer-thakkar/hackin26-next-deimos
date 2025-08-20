@@ -267,7 +267,7 @@ export const LoaderWrapper = styled.div`
 	display: flex;
 	flex-grow: 1;
 	width: 100%;
-	height: 80%;
+	height: 100%;
 	justify-content: center;
 	align-items: center;
 	margin: auto auto;

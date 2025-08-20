@@ -168,8 +168,7 @@ const ProductMainSelect = (props: any) => {
 				id={id}
 				isSvg
 				onClose={() => {}} // empty function, as the calendar takes the complete viewport
-				useGetTicketsClicked={isSingleTime}
-				isGetTicketsClicked
+				routeToSelectOnCheckAvailability={isSingleTime}
 				animateClosing={
 					props.product?.flowType !== BOOKING_FLOW_TYPE.SVG
 				}

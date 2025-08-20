@@ -406,8 +406,7 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 				<Calendar
 					id={id}
 					onClose={closeCalendar}
-					useGetTicketsClicked={false}
-					isGetTicketsClicked
+					routeToSelectOnCheckAvailability={false}
 					animateClosing={false}
 					isLtt
 					showTimeSlots
