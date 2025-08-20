@@ -34,7 +34,6 @@ import {
 import { checkIfTicketCategory, getCategoryUrl } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
@@ -127,14 +126,6 @@ const CitySubCategoryPage = ({
 	subCategoryDisplayName = subCategoryDisplayName || subCategoryHeading;
 	categoryDisplayName = categoryDisplayName || categoryName;
 
-	const localizedSubCategoryRatingsInfo = {
-		...subCategoryRatingsInfo,
-		ratingsCount: getLocalizedCount(
-			subCategoryRatingsInfo.ratingsCount,
-			lang,
-		),
-	};
-
 	const isNoIndex = doesUrlContainsSortingParams
 		? true
 		: helmetFunctions?.isNoIndex;
@@ -209,7 +200,7 @@ const CitySubCategoryPage = ({
 					}
 				>
 					<SubCategoryRatings
-						ratingsInfo={localizedSubCategoryRatingsInfo!}
+						ratingsInfo={subCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
 						lang={lang}
 					/>
@@ -234,7 +225,7 @@ const CitySubCategoryPage = ({
 					}
 				>
 					<SubCategoryRatings
-						ratingsInfo={localizedSubCategoryRatingsInfo!}
+						ratingsInfo={subCategoryRatingsInfo!}
 						isTicketCategory={isTicketCategory}
 						lang={lang}
 					/>
@@ -309,7 +300,7 @@ const SubCategoryRatings = ({
 		<StyledSubCategoryRatingsContainer $isTicketCategory={isTicketCategory}>
 			<StarRating
 				rating={Number(averageRating.toPrecision(2))}
-				ratingCount={parseInt(String(ratingsCount).replace(/,/g, ''))}
+				ratingCount={Number(ratingsCount)}
 				size='large'
 				multipleStars={false}
 				lang={lang}

@@ -190,7 +190,9 @@ const ConfirmationPage = () => {
 				trackConversion={trackConversionBooleanValue}
 				confProximityExperimentVariant={'CONTROL'}
 				cartBookingExperimentParams={cartExperimentParamValues}
-				confirmationPageExperimentBucket={confirmationPageExperimentBucket}
+				confirmationPageExperimentBucket={
+					confirmationPageExperimentBucket
+				}
 			/>
 			{isMobile ? <WhyHeadoutStripMobile /> : null}
 		</ConfirmationPageWrapper>

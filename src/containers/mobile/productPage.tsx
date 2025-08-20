@@ -11,6 +11,7 @@ import type {
 	EReviewRatingFilter,
 	EReviewSortType,
 } from '@headout/espeon/types';
+import { getLocalizedCount } from '@headout/espeon/utils/number';
 
 import withCookies from 'HOC/withCookies';
 
@@ -60,7 +61,6 @@ import {
 	isCruisesItinerary as checkIfCruisesItinerary,
 	isHOHOItinerary as checkIfHOHOItinerary,
 } from 'Utils/itineraryUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import { pickByKeys } from 'Utils/object';
 import {
 	checkIfMultiVariantComboProduct,

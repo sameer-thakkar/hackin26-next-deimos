@@ -15,7 +15,6 @@ import {
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { COOKIE, DEVICE_TYPE } from 'Constants/constants';
-import { useGetAndSetExperiments } from 'Hooks/useGetSetExperiment';
 
 const Analytics = ({ host }: any) => {
 	const externalGTMKey = getExternalGTMKey(host);

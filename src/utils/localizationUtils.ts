@@ -161,20 +161,6 @@ export const getMicrosoftLCID = (langCode: string): number | undefined => {
 	return MICROSOFT_LCID_MAP[langCode];
 };
 
-export const getLocalizedCount = (count: number, lang = 'en') => {
-	const locale =
-		lang in langExportNameMap
-			? langExportNameMap[lang as keyof typeof langExportNameMap]
-			: langExportNameMap.en;
-	const formatter = new Intl.NumberFormat(locale, {
-		maximumFractionDigits: 0,
-		minimumFractionDigits: 0,
-		useGrouping: true,
-	});
-
-	return formatter.format(count);
-};
-
 /**
  * Formats a nested object of labels by replacing placeholder patterns with values
  * from a replacements object.

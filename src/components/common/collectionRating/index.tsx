@@ -1,12 +1,11 @@
 import { strings } from '@headout/aqua';
 import { Text } from '@headout/eevee';
+import { getLocalizedCount } from '@headout/espeon/utils/number';
 
 import { ratingsOhStylesRecipe } from 'Components/common/collectionRating/styles';
 import type { TCollectionRatingProps } from 'Components/common/collectionRating/types';
 
 import { StarSvg } from 'Assets/svg/feedPage';
-
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 const CollectionRating = ({
 	showCollectionRating,

@@ -44,6 +44,9 @@ const YoutubeVideo = dynamic(
 		import(
 			/* webpackChunkName: 'YoutubeVideo' */ 'Components/common/youtubeVideo'
 		),
+	{
+		ssr: false,
+	},
 );
 
 type ImageUpload = {

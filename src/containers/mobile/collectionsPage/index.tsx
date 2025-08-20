@@ -9,6 +9,7 @@ import styled, { css } from 'styled-components';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Button } from '@headout/eevee';
 import { Pill } from '@headout/espeon/components/common/Pill';
+import { getLocalizedCount } from '@headout/espeon/utils/number';
 import { COLORS } from '@headout/fresh-aer';
 import { css as pixieCss } from '@headout/pixie/css';
 
@@ -58,7 +59,6 @@ import {
 } from 'Utils/collectionsUtils';
 import { createSanitisedIdentifer, isBlogSupportedLang } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,

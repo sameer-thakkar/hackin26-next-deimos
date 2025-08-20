@@ -3,12 +3,11 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { getLocalizedCount } from '@headout/espeon/utils/number';
 import { COLORS } from '@headout/fresh-aer';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-
-import { getLocalizedCount } from 'Utils/localizationUtils';
 
 import { StarIcon } from 'Constants/descriptorSvg';
 import { strings } from 'Constants/strings';

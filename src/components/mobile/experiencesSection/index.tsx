@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 
 import { getProductFeedSortKey } from 'Utils/productUtils';
@@ -44,11 +44,22 @@ const ExperiencesSection = ({
 		sortType,
 		ids: [filterType],
 	});
-	const productCardIds = useSelector(state =>
+	const allProductCardIds = useSelector(state =>
 		collectionId
 			? getProductIdListByCollectionId(state, collectionId, paramKey) ||
 			  []
 			: getProductIdListByCityCode(state, cityCode, paramKey) || [],
+	);
+
+	// Filter out products that don't have newProductCardData when using subtext layout
+	const productCardIds = useMemo(
+		() =>
+			isSubTextLayout && newExperienceCardsData
+				? allProductCardIds.filter((productId: number) =>
+						newExperienceCardsData.has(+productId),
+				  )
+				: allProductCardIds,
+		[isSubTextLayout, newExperienceCardsData, allProductCardIds],
 	);
 
 	const transformProductCard = (productCardData: Record<string, any>) => {

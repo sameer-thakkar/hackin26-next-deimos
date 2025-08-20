@@ -27,7 +27,6 @@ import { trackEvent, trackPageView } from 'Utils/analytics';
 import { checkIfTicketCategory } from 'Utils/categoryUtils';
 import { getBreadCrumbsForFilterViewPage } from 'Utils/collectionsUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getLocalizedCount } from 'Utils/localizationUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCategoriesInfoById,
@@ -112,11 +111,6 @@ const CityCategoryPage = ({
 		heading: categoryHeading,
 		ratingsInfo: categoryRatingsInfo,
 	} = categoryDetails ?? {};
-
-	const localizedCategoryRatingsInfo = {
-		...categoryRatingsInfo,
-		ratingsCount: getLocalizedCount(categoryRatingsInfo.ratingsCount, lang),
-	};
 
 	categoryDisplayName = categoryDisplayName || categoryHeading;
 
@@ -237,7 +231,7 @@ const CityCategoryPage = ({
 				</Conditional>
 				<Conditional if={categoryRatingsInfo?.showRatings}>
 					<CategoryRatings
-						ratingsInfo={localizedCategoryRatingsInfo!}
+						ratingsInfo={categoryRatingsInfo!}
 						lang={lang}
 						isDesktop={isDesktop}
 					/>
@@ -323,7 +317,7 @@ const CategoryRatings = ({
 		<StyledCategoryRatingsContainer>
 			<StarRating
 				rating={averageRating}
-				ratingCount={parseInt(String(ratingsCount).replace(/,/g, ''))}
+				ratingCount={Number(ratingsCount)}
 				size={isDesktop ? 'medium' : 'regular'}
 				multipleStars={false}
 				lang={lang}
