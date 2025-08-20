@@ -319,6 +319,7 @@ const createBooking =
 		const {
 			cardHolderName,
 			cardLast4,
+			cardBin,
 			cardFirst6,
 			encryptedCardDetails,
 			saveCardCheckboxState,
@@ -332,6 +333,7 @@ const createBooking =
 		}
 		const paymentInfo = {
 			cardHolderName: paymentToken?.name || cardHolderName,
+			cardBin: paymentToken?.bin || cardBin,
 			cardFirst6: paymentToken?.bin || cardFirst6,
 			cardLast4: paymentToken?.last4 || cardLast4,
 			...(isNonEmptyObject(encryptedCardDetails) && {

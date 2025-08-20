@@ -22,6 +22,7 @@ export type TPaymentCard = {
 	addressLine2: string;
 	addressState: string;
 	addressZip: string;
+	cardBin: string;
 	cardFirst6: string;
 	saveCardCheckboxState: boolean;
 	cardHolderName: string;

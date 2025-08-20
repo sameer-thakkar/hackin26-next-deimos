@@ -12,9 +12,9 @@ export const paymentCard = (
 		addressZip: '',
 		cardHolderName: '',
 		saveCardCheckboxState: false,
-		cardFirst6: '',
 		cardNumber: '',
 		cardLast4: '',
+		cardFirst6: '',
 		cvv: '',
 		encryptedCardDetails: {},
 		month: '',
@@ -57,6 +57,7 @@ export const paymentCard = (
 				cardLast4,
 			};
 		}
+
 		case ActionTypes.SET_CARD_FIRST_6: {
 			const { cardFirst6 } = action;
 			return {

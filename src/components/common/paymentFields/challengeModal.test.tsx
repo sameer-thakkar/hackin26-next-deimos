@@ -16,6 +16,7 @@ const paymentProps = {
 		addressZip: '',
 		cardHolderName: 'John Doe',
 		cardFirst6: '123456',
+		cardBin: '12345678',
 		cardNumber: '1234567890123456',
 		cardLast4: '3456',
 		cvv: '123',
