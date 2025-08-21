@@ -184,7 +184,7 @@ export const ReactMarkdownRenderer = ({
 		<Content $hasTopBorder={hasTopBorder}>
 			<Conditional if={isFGT}>
 				<div className={cx('tip-nudge-text', tipNudgeText)}>
-					{strings.SCARCITY_BOOSTERS.FREE_GUIDED_TOUR.TIP_GUIDE_LATER}
+					{strings.FREE_GT_VARIANT_INFO_HEADING}
 				</div>
 			</Conditional>
 			<ReactMarkdown

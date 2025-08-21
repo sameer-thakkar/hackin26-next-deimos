@@ -2411,6 +2411,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 
+	FREE_GT_VARIANT_INFO_HEADING: 'Why this free tour is special:',
+
 	FLEXIBLE_CANCELLATION: {
 		TITLE: 'Flexible cancellation',
 		DESCRIPTOR_SUBTEXT:
