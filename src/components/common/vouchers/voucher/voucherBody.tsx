@@ -608,7 +608,7 @@ const VoucherBody = ({
 				</VoucherSection>
 			</Conditional>
 
-			<Conditional if={!!additionalInfo}>
+			<Conditional if={!!additionalInfo && hasStructuredRedemptionInstruction}>
 				<VoucherSection
 					title={strings.MTICKETS.ADDITIONAL_INFORMATION}
 					headingTestId={'qaid-additiona-information-heading'}
