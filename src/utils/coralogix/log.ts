@@ -60,7 +60,8 @@ export const initializeCoralogixRum = async (): Promise<void> => {
 	if (
 		['production', 'test'].indexOf(
 			process.env.NEXT_PUBLIC_NODE_ENV as string,
-		) === -1
+		) === -1 &&
+		!process.env.NEXT_PUBLIC_CORALOGIX_DISABLED
 	) {
 		return;
 	}
@@ -80,7 +81,8 @@ export const sendCoralogixLog = async ({
 	if (
 		['production', 'test'].indexOf(
 			process.env.NEXT_PUBLIC_NODE_ENV as string,
-		) === -1
+		) === -1 &&
+		!process.env.NEXT_PUBLIC_CORALOGIX_DISABLED
 	) {
 		return;
 	}
@@ -145,7 +147,8 @@ export const setCoralogixClientContext = async ({
 	if (
 		['production', 'test'].indexOf(
 			process.env.NEXT_PUBLIC_NODE_ENV as string,
-		) === -1
+		) === -1 &&
+		!process.env.NEXT_PUBLIC_CORALOGIX_DISABLED
 	) {
 		return;
 	}
@@ -161,7 +164,8 @@ export const sendException = (uncaughtException: any) => {
 	if (
 		['production', 'test'].indexOf(
 			process.env.NEXT_PUBLIC_NODE_ENV as string,
-		) === -1
+		) === -1 &&
+		!process.env.NEXT_PUBLIC_CORALOGIX_DISABLED
 	) {
 		return;
 	}
