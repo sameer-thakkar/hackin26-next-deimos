@@ -1349,9 +1349,7 @@ export const getLoginModalFlowType = (state: any) => {
 export const getConfirmationPageExperimentBucket = (
 	state: any,
 ): 'CONTROL' | 'TREATMENT' | undefined => {
-	return (
-		state?.experiments?.experiments?.[
-			'confirmation-page-recommendation-360'
-		] ?? 'CONTROL'
-	);
+	return state?.experiments?.experiments?.[
+		'confirmation-page-recommendation-360'
+	];
 };
