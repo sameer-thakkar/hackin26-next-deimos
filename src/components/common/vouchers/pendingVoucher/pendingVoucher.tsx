@@ -48,7 +48,6 @@ export default function PendingVoucher({
 		tourDate,
 		vendor,
 		redemptionInstructionV2,
-		deliveryType,
 		additionalInfo,
 	} = bookingDetails;
 
@@ -178,7 +177,10 @@ export default function PendingVoucher({
 								redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
 							}
 							ImageViewer={ImageViewer}
-							ticketDeliveryType={deliveryType}
+							isHostedRedemptionType={
+								redemptionInstructionV2?.instructions
+									?.redemptionType === 'HOSTED'
+							}
 						/>
 						<Conditional if={!!additionalInfo}>
 							<VoucherSection

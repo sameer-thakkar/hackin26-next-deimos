@@ -31,6 +31,15 @@ jest.mock('@headout/aqua', () => ({
 		toHide: false,
 		protectedUntil: '',
 	}),
+	TicketRedemptionType: {
+		SCAN: 'SCAN',
+		SHOW: 'SHOW',
+		EXCHANGE: 'EXCHANGE',
+		GUIDED_TOUR: 'GUIDED_TOUR',
+		HOHO: 'HOHO',
+		HOSTED: 'HOSTED',
+		LIVE: 'LIVE',
+	},
 }));
 
 jest.mock('@coralogix/browser', () => Promise.resolve({}));

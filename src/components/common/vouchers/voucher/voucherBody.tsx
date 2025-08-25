@@ -10,6 +10,7 @@ import {
 	RedemptionLocation,
 	RedemptionPolicies,
 	RedemptionTypeCalloutBanner,
+	TicketRedemptionType,
 } from '@headout/aqua';
 import { Box, Button, Text } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
@@ -399,12 +400,87 @@ const VoucherBody = ({
 				data-testid='qaid-voucher-ticket-container'
 				$hideProtected={hideProtectedTicket}
 			>
+				{!hideAttachments && <hr />}
+				<Conditional
+					if={
+						!hideCallout &&
+						!!ticketRedemptionType &&
+						!pickupLocation &&
+						!(
+							ticketRedemptionType === 'GUIDED_TOUR' ||
+							// hide the callout if there are no attachments when redemption type is SCAN
+							(ticketRedemptionType === 'SCAN' && hideAttachments)
+						)
+					}
+				>
+					<Box
+						mt={hideAttachments ? '24px' : '20px'}
+						mb={hideAttachments ? '0' : '20px'}
+					>
+						{ticketRedemptionType ? (
+							<RedemptionTypeCalloutBanner
+								redemptionType={ticketRedemptionType}
+								ticketDeliveryType={deliveryType}
+								data-testid='qaid-callout-banner'
+							/>
+						) : null}
+					</Box>
+				</Conditional>
+				<Conditional
+					if={
+						!hideCallout &&
+						!calloutInstructionsHtml &&
+						!ticketRedemptionType &&
+						escortedEntry
+					}
+				>
+					<Box
+						mt={hideAttachments ? '24px' : '20px'}
+						mb={hideAttachments ? '0' : '20px'}
+					>
+						<RedemptionTypeCalloutBanner
+							redemptionType={TicketRedemptionType.HOSTED}
+							ticketDeliveryType={deliveryType}
+							data-testid='qaid-callout-banner'
+						/>
+					</Box>
+				</Conditional>
+
+				<Conditional
+					if={
+						!hideCallout &&
+						!calloutInstructionsHtml &&
+						!ticketRedemptionType &&
+						!escortedEntry &&
+						exchangeForTicket
+					}
+				>
+					<Box
+						mt={hideAttachments ? '24px' : '20px'}
+						mb={hideAttachments ? '0' : '20px'}
+					>
+						<RedemptionTypeCalloutBanner
+							redemptionType={TicketRedemptionType.EXCHANGE}
+							ticketDeliveryType={deliveryType}
+							data-testid='qaid-callout-banner'
+						/>
+					</Box>
+				</Conditional>
+
+				<Conditional if={!hideCallout && slotSubmissionLink}>
+					<CalloutBanner
+						type={CalloutBannerTypes.isPseudoOpenDated}
+						availableSlotsLink={availableSlotsLink}
+						bookingAdvanceHour={bookingAdvanceHour}
+						slotSubmissionLink={slotSubmissionLink}
+						data-testid='qaid-callout-banner'
+					/>
+				</Conditional>
 				<Conditional if={!hideAttachments}>
 					<div
 						className='voucher-ticket-header'
 						data-testid='qaid-voucher-ticket-header'
 					>
-						<hr />
 						<NewLH2
 							testId='qaid-voucher-ticket-heading'
 							textStyle='heading.medium'
@@ -440,72 +516,6 @@ const VoucherBody = ({
 							</NewLP>
 						</Conditional>
 					</div>
-				</Conditional>
-
-				<Conditional
-					if={
-						!hideCallout &&
-						!calloutInstructionsHtml &&
-						!ticketRedemptionType &&
-						escortedEntry
-					}
-				>
-					<CalloutBanner
-						type={CalloutBannerTypes.isEscortedEntry}
-						data-testid='qaid-callout-banner'
-					/>
-				</Conditional>
-
-				<Conditional
-					if={
-						!hideCallout &&
-						!calloutInstructionsHtml &&
-						!ticketRedemptionType &&
-						!escortedEntry &&
-						exchangeForTicket
-					}
-				>
-					<CalloutBanner
-						type={CalloutBannerTypes.isTicketExchange}
-						data-testid='qaid-callout-banner'
-					/>
-				</Conditional>
-
-				<Conditional
-					if={
-						!hideCallout &&
-						!!ticketRedemptionType &&
-						!pickupLocation &&
-						!(
-							ticketRedemptionType === 'HOSTED' ||
-							ticketRedemptionType === 'GUIDED_TOUR' ||
-							// hide the callout if there are no attachments when redemption type is SCAN
-							(ticketRedemptionType === 'SCAN' && hideAttachments)
-						)
-					}
-				>
-					<Box
-						mt={hideAttachments ? '24px' : '20px'}
-						mb={hideAttachments ? '0' : '20px'}
-					>
-						{ticketRedemptionType ? (
-							<RedemptionTypeCalloutBanner
-								redemptionType={ticketRedemptionType}
-								data-testid='qaid-callout-banner'
-								ticketDeliveryType={deliveryType}
-							/>
-						) : null}
-					</Box>
-				</Conditional>
-
-				<Conditional if={!hideCallout && slotSubmissionLink}>
-					<CalloutBanner
-						type={CalloutBannerTypes.isPseudoOpenDated}
-						availableSlotsLink={availableSlotsLink}
-						bookingAdvanceHour={bookingAdvanceHour}
-						slotSubmissionLink={slotSubmissionLink}
-						data-testid='qaid-callout-banner'
-					/>
 				</Conditional>
 
 				<Conditional if={!hideAttachments}>
@@ -599,11 +609,10 @@ const VoucherBody = ({
 						addresses={
 							redemptionInstructionV2?.optionAddress as IRedemptionInstruction['optionAddress']
 						}
+						ImageViewer={ImageViewer}
 						isHostedRedemptionType={
 							!hideCallout && ticketRedemptionType === 'HOSTED'
 						}
-						ImageViewer={ImageViewer}
-						ticketDeliveryType={deliveryType}
 					/>
 				</VoucherSection>
 			</Conditional>
