@@ -1009,6 +1009,16 @@ export const RO = {
 			LESS_INCLUSIONS: 'Mai puține elemente incluse',
 			NEXT_AVAILABLE: 'Următorul disponibil',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Experimentați ce este mai bun din {0}',
+			OUT_OF: '#{0} din {1} în {2}',
+			DESCRIPTION:
+				'Am făcut noi munca grea – găsiți doar cele mai bune experiențe {0} dintre sute de opțiuni, pentru ca dvs. să alegeți cu ușurință.',
+			RATINGS_LABEL: 'Peste {0} de călători adoră acest lucru',
+			RATINGS_DESCRIPTION: 'Vedeți ce au de spus',
+			OVERVIEW_LABEL: 'Ghid pentru vizitatori',
+			OVERVIEW_DESCRIPTION: 'Atracții de neratat & informații esențiale',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Cele mai bune lucruri de făcut în întreaga lume',

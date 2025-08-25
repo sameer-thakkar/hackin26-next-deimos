@@ -1000,6 +1000,16 @@ export const DA = {
 			LESS_INCLUSIONS: 'Inkluderet, se mindre',
 			NEXT_AVAILABLE: 'Næste mulige dato',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Oplev det bedste af {0}',
+			OUT_OF: '#{0} ud af {1} i {2}',
+			DESCRIPTION:
+				'Vi har gjort det hårde arbejde. Find de bedste {0} oplevelser blandt flere hundrede, så du nemt kan vælge.',
+			RATINGS_LABEL: '{0}+ rejsende er vilde med dette',
+			RATINGS_DESCRIPTION: 'Se, hvad de siger',
+			OVERVIEW_LABEL: 'Guide til besøgende',
+			OVERVIEW_DESCRIPTION: 'Must-see highlights & vigtig info',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'De mest populære ting at lave over hele verden',

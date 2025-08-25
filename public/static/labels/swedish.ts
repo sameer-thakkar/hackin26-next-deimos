@@ -1001,6 +1001,16 @@ export const SV = {
 			LESS_INCLUSIONS: 'Färre inkluderingar',
 			NEXT_AVAILABLE: 'Nästa tillgänglighet',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Upplev endast det bästa av {0}',
+			OUT_OF: '#{0} av {1} i {2}',
+			DESCRIPTION:
+				'Vi har gjort jobbet! Välj helt enkelt de bästa {0}-upplevelserna bland hundratals alternativ.',
+			RATINGS_LABEL: 'Över {0} resenärer älskar detta',
+			RATINGS_DESCRIPTION: 'Så här säger de',
+			OVERVIEW_LABEL: 'Besökarens guide',
+			OVERVIEW_DESCRIPTION: 'Absoluta höjdpunkter och viktig information',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Bästa upplevelserna i hela världen',

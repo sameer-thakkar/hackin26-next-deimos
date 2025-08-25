@@ -1011,6 +1011,16 @@ export const PL = {
 			LESS_INCLUSIONS: 'W cenie: zobacz mniej',
 			NEXT_AVAILABLE: 'Następne dostępne',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '{0} – doświadcz tego, co najlepsze',
+			OUT_OF: '#{0} z {1} w: {2}',
+			DESCRIPTION:
+				'Wykonaliśmy trudną robotę za Ciebie – wybraliśmy tylko najlepsze wycieczki w: {0}, żeby ułatwić Ci wybór.',
+			RATINGS_LABEL: 'Ponad {0} podróżników to uwielbia',
+			RATINGS_DESCRIPTION: 'Zobacz, co mają do powiedzenia',
+			OVERVIEW_LABEL: 'Przewodnik dla odwiedzających',
+			OVERVIEW_DESCRIPTION: 'Obowiązkowe atrakcje i ważne informacje',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Popularne aktywności na całym świecie',

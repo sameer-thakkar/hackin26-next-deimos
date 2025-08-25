@@ -28,7 +28,20 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 	] = useState<Array<Object>>([]);
 	const currentCity = useSelector(state => getCurrentCity(state));
 
+	const clearSearchResults = () => {
+		setTopCitySearchCodeResults([]);
+		setTopProductSearchCodeResults([]);
+		setTopCollectionsSearchCodeResults([]);
+	};
+
 	const fetchSearchResults = () => {
+		// Check if query is longer than 30 characters and skip API call
+		if (searchQuery?.length > 30) {
+			setIsFetchingResults(false);
+			clearSearchResults();
+			return;
+		}
+
 		setStartTime(Date.now());
 		setShouldTrack(true);
 
@@ -85,9 +98,7 @@ const useNativeSearch = (searchQuery: string, language = 'en') => {
 				? fetchSearchResults()
 				: debouncedFetchSearchResults();
 		} else {
-			setTopCitySearchCodeResults([]);
-			setTopProductSearchCodeResults([]);
-			setTopCollectionsSearchCodeResults([]);
+			clearSearchResults();
 		}
 
 		prevSearchQuery.current = searchQuery;

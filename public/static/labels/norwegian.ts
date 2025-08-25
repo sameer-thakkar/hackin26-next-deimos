@@ -996,6 +996,16 @@ export const NO = {
 			LESS_INCLUSIONS: 'Færre inkluderinger',
 			NEXT_AVAILABLE: 'Neste tilgjengelig',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'Opplev det beste av {0}',
+			OUT_OF: '#{0} av {1} i {2}',
+			DESCRIPTION:
+				'Vi har tatt grovarbeidet. Finn bare de beste {0} opplevelsene av flere hundre, slik at det blir lett for deg å velge.',
+			RATINGS_LABEL: '{0}+ reisende elsker dette',
+			RATINGS_DESCRIPTION: 'Se hva de har å si om det',
+			OVERVIEW_LABEL: 'Besøksguide',
+			OVERVIEW_DESCRIPTION: 'Høydepunkter og viktig informasjon',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'De beste tingene å gjøre over hele verden',

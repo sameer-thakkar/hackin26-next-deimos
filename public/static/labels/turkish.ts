@@ -1005,6 +1005,17 @@ export const TR = {
 			LESS_INCLUSIONS: 'Daha Az Hizmet Kapsamındakiler',
 			NEXT_AVAILABLE: 'En Yakın Rezervasyon',
 		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: 'En iyi {0} deneyimlerini keşfedin',
+			OUT_OF: '{2} şehrindeki {1} deneyim arasında {0} numara',
+			DESCRIPTION:
+				'Zor kısmı biz hallettik - Yüzlercesi arasından en iyi {0} deneyimleri burada; daha kolay seçim yapıp daha çok gezme fırsatı.',
+			RATINGS_LABEL: '{0}+ gezginin favorisi',
+			RATINGS_DESCRIPTION: 'Gezi hikayelerini keşfedin',
+			OVERVIEW_LABEL: 'Ziyaretçi rehberi',
+			OVERVIEW_DESCRIPTION:
+				'Mutlaka görmeniz gerekenler ve önemli bilgiler',
+		},
 	},
 	TOP_ATTRACTION: {
 		GLOBAL: 'Dünya çapında yapılacak en iyi aktiviteler',
