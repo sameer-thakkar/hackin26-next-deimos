@@ -18,6 +18,7 @@ import {
 	isDVTBookingFlow,
 	validateMobileBookingFlow,
 } from 'Utils/bookingUtils';
+import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
@@ -295,6 +296,8 @@ const BookingFlowRouteScreen = ({
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
+	const [isUserFieldsRevampExperiment, setIsUserFieldsRevampExperiment] =
+		useState(false);
 
 	if (errorMessageToShow) {
 		notify.show({
@@ -362,6 +365,17 @@ const BookingFlowRouteScreen = ({
 	}, [isHOHOPaxSelection]);
 
 	useSetUserCustomField({ id });
+
+	useEffect(() => {
+		if (!hsid || hsid === HSID_DEFAULT_VALUE) return;
+		const isUserFieldsRevampExperiment =
+			getABTestingVariantBySandboxId(
+				EXPERIMENT_NAMES.USER_FIELDS_REVAMP,
+				hsid,
+				true,
+			) === VARIANTS.TREATMENT;
+		setIsUserFieldsRevampExperiment(isUserFieldsRevampExperiment);
+	}, [hsid]);
 
 	const checkRoute =
 		!showSelectPageMwebExperiment && !isDVTBookingFlow(product)
@@ -646,14 +660,18 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
 			return isDesktop ? (
-				<CheckoutScreenDesktop />
+				<CheckoutScreenDesktop
+					isUserFieldsRevampExperiment={isUserFieldsRevampExperiment}
+				/>
 			) : (
 				<CheckoutScreenMobile />
 			);
 
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? (
-				<CheckoutScreenDesktop />
+				<CheckoutScreenDesktop
+					isUserFieldsRevampExperiment={isUserFieldsRevampExperiment}
+				/>
 			) : (
 				<CheckoutScreenMobile>
 					{/* @ts-expect-error */}

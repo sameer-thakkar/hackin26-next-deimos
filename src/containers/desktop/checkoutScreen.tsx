@@ -17,7 +17,7 @@ import withCookies from 'HOC/withCookies';
 
 import CheckoutFootnote from 'Containers/common/checkoutFootnote';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import CustomFieldsContainer from 'Containers/desktop/customFields';
+import CustomFieldsContainer from 'Containers/desktop/customFieldsOld';
 
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import BookingEditSection from 'Components/common/bookingEditSection';
@@ -139,6 +139,8 @@ import { strings } from 'Constants/strings';
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import CustomFieldsDesktop from './CustomFields';
 
 const LivePriceModal = dynamic(
 	() =>
@@ -266,7 +268,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 	validateBookingRequest = (position = 'Checkout Form') => {
 		const { paymentMethod } = this.state;
-		const { supportedPaymentMethods, breakup } = this.props;
+		const {
+			supportedPaymentMethods,
+			breakup,
+			setCustomFieldValidationError,
+			product,
+		} = this.props as any;
 		const finalPrice = getPricePayable(breakup);
 
 		const bookingDataValidity = this.getBookingDataValidity();
@@ -297,6 +304,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		}
 
 		if (!bookingDataValidity.isValid) {
+			setCustomFieldValidationError({
+				id: product?.id,
+				customFieldValidationError: true,
+			});
 			notify.show({
 				text: bookingDataValidity.error,
 				type: 'error',
@@ -310,7 +321,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	};
 
 	handleBookButtonClick = (position: string, applePaySession: any = null) => {
-		const { product, booking, user } = this.props;
+		const { product, booking, user, setCustomFieldValidationError } = this
+			.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
 			PAGE_TYPE.CHECKOUT,
@@ -1170,7 +1182,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	renderUserInfoSection = (childrenProps: any) => {
 		const { forceValidate } = this.state;
 		const { productTags } = childrenProps;
-		const { product, lang } = this.props;
+		const { product, lang, isUserFieldsRevampExperiment } = this.props;
 		const { profileType } = this.getProcessedData();
 		const isSeatmap = product?.flowType === BOOKING_FLOW_TYPE.SEATMAP;
 		const isReservationFlowType = isReservationFlow(product);
@@ -1181,6 +1193,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			!isExternalSeatmap &&
 			!this.isCombo &&
 			!this.shouldSkipPaxSelection();
+
+		if (!this.isCombo && isUserFieldsRevampExperiment) {
+			return <CustomFieldsDesktop />;
+		}
 
 		return (
 			<CustomFieldsContainer

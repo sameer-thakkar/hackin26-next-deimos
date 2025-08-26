@@ -61,6 +61,7 @@ const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
 const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
 const DROPS_EXPERIMENT = 'Drops Experiment';
+const USER_FIELDS_REVAMP = 'User Fields Revamp';
 
 export const EXPERIMENT_NAMES = {
 	ADD_ON_EXPERIMENT,
@@ -86,6 +87,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
 	TOFU_CITY_PAGE_M5,
+	USER_FIELDS_REVAMP,
 };
 
 export const EXPERIMENTS = {
@@ -193,6 +195,11 @@ export const EXPERIMENTS = {
 		TOFU_CITY_PAGE_M5,
 		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
 		[50, 50],
+	),
+	[USER_FIELDS_REVAMP]: new Experiment(
+		USER_FIELDS_REVAMP,
+		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
+		[100, 0],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',

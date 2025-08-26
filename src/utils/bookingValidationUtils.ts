@@ -43,7 +43,7 @@ const isNumberExcludedFromValidation = (
 };
 
 export const checkPhoneNumberValidity = (field: any) => {
-	const { value, countryDialCode, phoneNumber } = field;
+	const { value, countryDialCode, phoneNumber } = field ?? {};
 	if (phoneNumber && !value && !countryDialCode) {
 		return true;
 	}

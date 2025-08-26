@@ -13,7 +13,11 @@ import {
 import CheckoutWrapper from './checkoutWrapper';
 
 jest.mock('react-lottie', () => () => <div>Lottie Animation</div>);
-jest.mock('Containers/desktop/customFields', () => () => (
+jest.mock('Containers/desktop/customFieldsOld', () => () => (
+	<div>Mocked User Fields Components</div>
+));
+
+jest.mock('Containers/desktop/CustomFields', () => () => (
 	<div>Mocked User Fields Components</div>
 ));
 jest.mock(

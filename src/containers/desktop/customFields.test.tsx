@@ -8,7 +8,7 @@ import {
 } from 'Constants/mocks/booking';
 import { comboBookingStore } from 'Constants/mocks/comboBookingStore';
 
-import CustomFieldsContainer from './customFields';
+import CustomFieldsContainer from './customFieldsOld';
 
 const remainingUserField = [
 	{

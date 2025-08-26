@@ -70,6 +70,7 @@ import {
 	setPromoCode,
 	setUserDetails,
 	setUserNameComplete,
+	toggleCustomFieldValidationError,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
@@ -101,6 +102,15 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	preMountDispatch(id: any) {
 		dispatch(resetBookingStore({ id }));
+	},
+
+	setCustomFieldValidationError({ id, customFieldValidationError }: any) {
+		dispatch(
+			toggleCustomFieldValidationError({
+				id,
+				customFieldValidationError,
+			}),
+		);
 	},
 	// @ts-expect-error TS(7006): Parameter 'id' implicitly has an 'any' type.
 	onMountDispatch(id: any, stage: any, currentCity: any) {

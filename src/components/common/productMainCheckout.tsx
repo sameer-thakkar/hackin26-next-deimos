@@ -124,6 +124,7 @@ type Props = {
 	currentCity?: any;
 	user?: any;
 	paymentCard: TPaymentCard;
+	isUserFieldsRevampExperiment?: boolean;
 	onDateChange: (...args: any[]) => any;
 	onPeopleChange: (...args: any[]) => any;
 	onUserDetailsChange: (...args: any[]) => any;

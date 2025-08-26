@@ -889,6 +889,24 @@ export const bookings = (state: any = {}, action: any) => {
 			};
 		}
 
+		case ActionTypes.TOGGLE_CUSTOM_FIELD_VALIDATION_ERROR: {
+			const { id, customFieldValidationError } = action;
+			let booking = state?.[id];
+
+			if (booking) {
+				booking = {
+					...booking,
+					customFieldValidationError,
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
+
 		case ActionTypes.SET_BOOKING_STAGE: {
 			const { id, stage } = action;
 			let booking = state?.[id];
@@ -1486,6 +1504,7 @@ export const seatSVGs = (state = {}, action) => {
 				},
 			};
 		}
+
 		default:
 			return state;
 	}

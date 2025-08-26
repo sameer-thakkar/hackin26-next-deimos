@@ -671,3 +671,17 @@ export const setReserveNowPayLater = ({
 	isReserveNowPayLaterSelected,
 	type: ActionTypes.SET_RESERVE_NOW_PAY_LATER,
 });
+
+export const toggleCustomFieldValidationError = ({
+	id,
+	customFieldValidationError,
+}: {
+	id: string;
+	customFieldValidationError: boolean;
+}) => {
+	return {
+		type: ActionTypes.TOGGLE_CUSTOM_FIELD_VALIDATION_ERROR,
+		id,
+		customFieldValidationError,
+	};
+};

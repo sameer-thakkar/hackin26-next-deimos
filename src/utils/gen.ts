@@ -874,3 +874,16 @@ export const generateUniqueClassName = (str: string) => {
 		.trim();
 	return `class-${className}`;
 };
+
+export const getNestedValue = (obj: Record<string, unknown>, path: string) => {
+	return path
+		.split('.')
+		.reduce((current: Record<string, unknown> | unknown, key) => {
+			return current &&
+				typeof current === 'object' &&
+				current !== null &&
+				key in current
+				? (current as Record<string, unknown>)[key]
+				: undefined;
+		}, obj);
+};
