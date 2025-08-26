@@ -135,7 +135,7 @@ const CompanyDetailsContent = ({ region = 'ROW' }: TLegalRegionProps) => {
 					))}
 				</Box>
 			</Box>
-			<Conditional if={region === 'AUS'}>
+			<Conditional if={region === 'ROW'}>
 				<Box className={styles.section}>
 					<Text as='h2' className={styles.sectionTitle}>
 						{strings.COMPANY_DETAILS_CONTENT.ODR.title}

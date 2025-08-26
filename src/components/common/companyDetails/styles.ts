@@ -17,6 +17,7 @@ export const styles = {
 	}),
 	pageTitle: css({
 		textStyle: 'display.regular',
+		color: 'semantic.text.black.translucent',
 
 		'@media (max-width: 768px)': {
 			textStyle: 'display.xs',
