@@ -12,8 +12,7 @@ const usePriorityFilter = ({ id }: { id: string | number }) => {
 	const { priorityFilterType, skipFilterSelection } = useMemo(() => {
 		const filterTypeVsValueMap =
 			getPropertyTypeToPropertyValueMap(product) ?? {};
-		if (Object.keys(filterTypeVsValueMap).length === 0)
-			return { skipFilterSelection: true };
+		if (Object.keys(filterTypeVsValueMap).length === 0) return {};
 		if (isGuidedTourFlow(product))
 			return {
 				priorityFilterType: TOUR_PROPERTIES.LANG,
@@ -21,7 +20,7 @@ const usePriorityFilter = ({ id }: { id: string | number }) => {
 					!filterTypeVsValueMap[TOUR_PROPERTIES.LANG] ||
 					filterTypeVsValueMap[TOUR_PROPERTIES.LANG].length === 0,
 			};
-		const [priorityFilterType, filterValues] =
+		const [priorityFilterType] =
 			Object.entries(filterTypeVsValueMap)?.reduce(
 				(acc, curr) => {
 					if (!acc || acc[1].length < curr[1].length) return curr;
@@ -31,7 +30,6 @@ const usePriorityFilter = ({ id }: { id: string | number }) => {
 			) ?? [];
 		return {
 			priorityFilterType,
-			skipFilterSelection: filterValues?.length < 2,
 		};
 	}, [product]);
 	return { priorityFilterType, skipFilterSelection };
