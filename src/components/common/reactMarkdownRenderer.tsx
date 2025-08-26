@@ -9,6 +9,8 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
 
+import LinkCTA from 'Components/common/linkCTA';
+
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -110,7 +112,26 @@ export const ReactMarkdownRenderer = ({
 		() =>
 			enableExternalLinksPopup
 				? {
-						a({ href, children }: any) {
+						a({ href, children, node, ...props }: any) {
+							const hasTargetBlank =
+								props.target === '_blank' ||
+								node?.properties?.target === '_blank';
+
+							if (hasTargetBlank) {
+								return (
+									<LinkCTA
+										as='anchor'
+										href={href}
+										text={children}
+										isExternalLink={true}
+										target='_blank'
+										rel='noopener noreferrer'
+										underline={false}
+										{...props}
+									/>
+								);
+							}
+
 							return (
 								<ExternalLinkPopup
 									href={href ?? ''}
