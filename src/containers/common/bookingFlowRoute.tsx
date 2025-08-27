@@ -367,6 +367,7 @@ const BookingFlowRouteScreen = ({
 	useSetUserCustomField({ id });
 
 	useEffect(() => {
+		if (!router?.asPath?.includes('/checkout')) return;
 		if (!hsid || hsid === HSID_DEFAULT_VALUE) return;
 		const isUserFieldsRevampExperiment =
 			getABTestingVariantBySandboxId(
