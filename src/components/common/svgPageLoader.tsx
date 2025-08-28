@@ -6,7 +6,10 @@ import SvgAnimatedLoader from 'Assets/svg/svgAnimatedLoader';
 
 const loaderWrapperStyles = css.raw({
 	width: '100vw',
-	height: '100vh',
+	height: 'calc(var(--1dvh, 1vh) * 100)',
+	'@supports (height: 100dvh)': {
+		height: '100dvh',
+	},
 	textAlign: 'center',
 	position: 'fixed',
 	zIndex: '1001', // select screen bottom bar is 1000

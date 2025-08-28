@@ -31,7 +31,7 @@ import { EN } from 'Static/labels/english';
 import TourTimeSelectionBase from '../common/tourTimeSelection';
 
 const seatmapIframeLoaderStyles = css.raw({
-	height: '100%',
+	height: '100%!',
 	width: '100%',
 	position: 'relative',
 	display: 'flex',
