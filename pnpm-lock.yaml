@@ -71,9 +71,6 @@ importers:
       cookie:
         specifier: ^0.4.2
         version: 0.4.2
-      coralogix-logger:
-        specifier: ^1.1.28
-        version: 1.1.30
       dateformat:
         specifier: ^5.0.3
         version: 5.0.3
@@ -4772,10 +4769,6 @@ packages:
     resolution: {integrity: sha512-XgZ0pFcakEUlbwQEVNg3+QAis1FyTL3Qel9FYy8pSkQqoG3PNoT0bOCQtOXcOkur21r2Eq2kI+IE+gsmAEVlYw==, tarball: https://registry.npmjs.org/copy-descriptor/-/copy-descriptor-0.1.1.tgz}
     engines: {node: '>=0.10.0'}
 
-  coralogix-logger@1.1.30:
-    resolution: {integrity: sha512-e+zyB031LpDYJuv/AIK42tevCtuRegjvis/4fS/siHS/rMBnQLvTduw8mdeUnxtWECNaiiaHsUxVlPTEthKTtg==, tarball: https://registry.npmjs.org/coralogix-logger/-/coralogix-logger-1.1.30.tgz}
-    engines: {node: '>=0.10.0'}
-
   core-js-compat@3.38.1:
     resolution: {integrity: sha512-JRH6gfXxGmrzF3tZ57lFx97YARxCXPaMzPo6jELZhv88pBH5VXpQ+y0znKGlFnzuaihqhLbefxSJxWJMPtfDzw==, tarball: https://registry.npmjs.org/core-js-compat/-/core-js-compat-3.38.1.tgz}
 
@@ -8315,9 +8308,6 @@ packages:
   object-path@0.11.8:
     resolution: {integrity: sha512-YJjNZrlXJFM42wTBn6zgOJVar9KFJvzx6sTWDte8sWZF//cnjl0BxHNpfZx+ZffXX63A9q0b1zsFiBX4g4X5KA==, tarball: https://registry.npmjs.org/object-path/-/object-path-0.11.8.tgz}
     engines: {node: '>= 10.12.0'}
-
-  object-sizeof@1.1.1:
-    resolution: {integrity: sha512-B6ogVDXOvOVIv+2fgihNembMAL0txPXZaITXw9t1+hGwtiDECldvaEnSLfOoxcxpvcNBOe+P25rOfgXb1UyqYg==, tarball: https://registry.npmjs.org/object-sizeof/-/object-sizeof-1.1.1.tgz}
 
   object-visit@1.0.1:
     resolution: {integrity: sha512-GBaMwwAVK9qbQN3Scdo0OyvgPW7l3lnaVMj84uTOZlswkX0KpF6fyDBJhtTthf7pymztoN36/KEr1DyhF96zEA==, tarball: https://registry.npmjs.org/object-visit/-/object-visit-1.0.1.tgz}
@@ -17343,17 +17333,6 @@ snapshots:
 
   copy-descriptor@0.1.1: {}
 
-  coralogix-logger@1.1.30:
-    dependencies:
-      axios: 1.7.7
-      form-data: 2.5.1
-      json-stringify-safe: 5.0.1
-      object-sizeof: 1.1.1
-      proxy-from-env: 1.1.0
-      rxjs: 7.8.1
-    transitivePeerDependencies:
-      - debug
-
   core-js-compat@3.38.1:
     dependencies:
       browserslist: 4.24.2
@@ -21739,8 +21718,6 @@ snapshots:
   object-keys@1.1.1: {}
 
   object-path@0.11.8: {}
-
-  object-sizeof@1.1.1: {}
 
   object-visit@1.0.1:
     dependencies:
