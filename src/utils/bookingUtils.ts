@@ -827,6 +827,9 @@ export const getAMCustomerUser = ({ booking }: any) => {
 				name: field?.displayName,
 				value: field?.value,
 				required: field?.required,
+				address: field?.address,
+				latitude: field?.latitude,
+				longitude: field?.longitude,
 			};
 			singleUserFields.push(fieldObj);
 		});
@@ -860,6 +863,9 @@ export const getTourUserDetails = ({ booking, tourId }: any) => {
 				name: field?.displayName,
 				value: field?.value,
 				required: field?.required,
+				address: field?.address,
+				latitude: field?.latitude,
+				longitude: field?.longitude,
 			};
 			singleUserFields.push(fieldObj);
 		});

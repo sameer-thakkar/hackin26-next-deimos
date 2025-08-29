@@ -582,6 +582,10 @@ export const FIELD_NAME = {
 	ADDRESS: 'ADDRESS',
 };
 
+export const FIELD_DATA_TYPE = {
+	PICKUP_LOCATION: 'LOCATION',
+};
+
 export const COMMON_FIELD_NAME = {
 	NAME: 'NAME',
 	EMAIL: 'EMAIL',

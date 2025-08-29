@@ -2172,4 +2172,43 @@ export const TR = {
 	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Servis hizmeti detayları',
+		HEADER_SUBTITLE: 'Otel, simge yapı veya adres araması yapabilirsiniz',
+		MODAL_POPUP_TITLE: 'Servis hizmeti konumunuzu seçin',
+		PICKUP_AVAILABLE: 'Servis hizmeti mevcut',
+		PICKUP_NOT_AVAILABLE:
+			'Bu konuma servis hizmeti mevcut değil. Yakındaki noktalardan birini seçin.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Çerçevelenen bölgedeki herhangi bir yerden servis hizmeti sağlanabilir.',
+		INPUT_LABEL: 'Servis hizmeti konumu',
+		INPUT_LABEL_COMBO: 'Servis hizmeti konumu | {0}',
+		INPUT_PLACEHOLDER: 'Otel, simge yapı veya adres ara',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Otel, simge yapı veya adres ara',
+			SEARCH_CLEAR_TEXT: 'Temizle',
+			PREDEFINED_LOCATIONS: '{0} konum',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Seçim yaptınız',
+			SELECT_ANOTHER_LOCATION: 'Başka bir konum seçin',
+			CONFIRM: 'Onayla',
+			INVALID_LOCATION: 'Bu konuma servis hizmeti mevcut değil.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Bu konuma servis hizmeti mevcut değil. Başka bir konum seçin.',
+				INVALID_LOCATION_AREA:
+					'Bu konuma servis hizmeti mevcut değil. Çerçevelenen bölgeden seçim yapın.',
+			},
+		},
+		LOCATE_ON_MAP: 'Harita üzerinde bul',
+		VIEW_ON_MAP: 'Haritada görüntüle',
+		TIMING_CONTENT: {
+			EXACT_TIME: '{0} saatinde servisle alınacaksınız',
+			ABSOLUTE_TIME_RANGE:
+				'Saat {0} ile {1} arasında servisle alınacaksınız',
+			RELATIVE_TIME_RANGE:
+				'Deneyiminizden {0} - {1} önce servisle alınacaksınız.',
+		},
+	},
 };

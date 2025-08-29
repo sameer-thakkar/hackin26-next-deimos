@@ -2183,4 +2183,42 @@ export const PL = {
 		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
 		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
 	},
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Szczegóły odbioru',
+		HEADER_SUBTITLE: 'Możesz wyszukać hotel, punkt orientacyjny lub adres',
+		MODAL_POPUP_TITLE: 'Wybierz miejsce odbioru',
+		PICKUP_AVAILABLE: 'Dostępny odbiór',
+		PICKUP_NOT_AVAILABLE:
+			'Odbiór nie jest tam dostępny. Wybierz spośród pobliskich miejsc.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Odbiór jest dostępny z dowolnego miejsca na zaznaczonym obszarze.',
+		INPUT_LABEL: 'Miejsce odbioru',
+		INPUT_LABEL_COMBO: 'Miejsce odbioru | {0}',
+		INPUT_PLACEHOLDER: 'Wyszukaj hotel, punkt orientacyjny lub adres',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Wyszukaj hotel, punkt orientacyjny lub adres',
+			SEARCH_CLEAR_TEXT: 'Wyczyść',
+			PREDEFINED_LOCATIONS: 'Lokalizacje: {0}',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Twój wybór',
+			SELECT_ANOTHER_LOCATION: 'Wybierz inną lokalizację',
+			CONFIRM: 'Potwierdź',
+			INVALID_LOCATION: 'Odbiór nie jest tam dostępny.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Odbiór nie jest tam dostępny. Wybierz inną lokalizację.',
+				INVALID_LOCATION_AREA:
+					'Odbiór nie jest tam dostępny. Wybierz miejsce w zaznaczonym obszarze.',
+			},
+		},
+		LOCATE_ON_MAP: 'Znajdź na mapie',
+		VIEW_ON_MAP: 'Wyświetl na mapie',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Odbiór odbędzie się o {0}',
+			ABSOLUTE_TIME_RANGE: 'Odbiór odbędzie się między {0} a {1}',
+			RELATIVE_TIME_RANGE:
+				'Odbiór odbędzie się {0} - {1} przed rozpoczęciem wycieczki.',
+		},
+	},
 };

@@ -1,3 +1,5 @@
+import type { LocationConfig } from 'src/types/booking';
+
 import { FIELD_NAME } from 'Constants/constants';
 
 export type customUserFieldType = {
@@ -20,6 +22,7 @@ export type customUserFieldType = {
 	minValue?: number;
 	displayName?: string;
 	userFieldOptions: Record<string, any>[];
+	locationConfig?: LocationConfig;
 };
 
 export type customUserFieldModelType = {
@@ -42,6 +45,7 @@ export type customUserFieldModelType = {
 	type: string;
 	fieldID: number;
 	customFieldType?: string;
+	locationConfig?: LocationConfig;
 };
 
 export const createUserFieldModel = (
@@ -69,4 +73,5 @@ export const createUserFieldModel = (
 	...(field.type === FIELD_NAME.CUSTOM
 		? { customFieldType: field.datatype }
 		: {}),
+	locationConfig: field.locationConfig,
 });

@@ -3790,4 +3790,36 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
 	SEATS_INFO: 'Información sobre los asientos',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Información sobre el punto de salida',
+		HEADER_SUBTITLE: 'Puedes buscar por hotel, monumento o dirección',
+		MODAL_POPUP_TITLE: 'Selecciona el lugar de salida',
+		PICKUP_AVAILABLE: 'Punto de salida disponible',
+		PICKUP_NOT_AVAILABLE:
+			'Esta ubicación no está disponible. Selecciona uno de los lugares cercanos.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Puedes seleccionar cualquier punto de salida dentro de la zona resaltada.',
+		INPUT_LABEL: 'Lugar de salida',
+		INPUT_LABEL_COMBO: 'Lugar de salida | {0}',
+		INPUT_PLACEHOLDER: 'Buscar por hotel, monumento o dirección',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Buscar por hotel, monumento o dirección',
+			SEARCH_CLEAR_TEXT: 'Restablecer',
+			PREDEFINED_LOCATIONS: '{0} ubicación(es)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Has seleccionado',
+			SELECT_ANOTHER_LOCATION: 'Seleccionar',
+			CONFIRM: 'Confirmar',
+			INVALID_LOCATION: 'Esta ubicación no está disponible.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Esta ubicación no está disponible. Selecciona otro punto de salida.',
+				INVALID_LOCATION_AREA:
+					'Esta ubicación no está disponible. Selecciona otra dentro del área resaltada.',
+			},
+		},
+		LOCATE_ON_MAP: 'Localizar en el mapa',
+		VIEW_ON_MAP: 'Ver en el mapa',
+	},
 };

@@ -3727,4 +3727,43 @@ export const DE = {
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
 	SEATS_INFO: 'Informationen zu den Sitzplätzen',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Angaben zur Abholung',
+		HEADER_SUBTITLE:
+			'Sie können nach Hotel, Wahrzeichen oder Adresse suchen',
+		MODAL_POPUP_TITLE: 'Wählen Sie Ihren Abholort',
+		PICKUP_AVAILABLE: 'Abholung verfügbar',
+		PICKUP_NOT_AVAILABLE:
+			'Abholung ist hier nicht möglich. Wählen Sie einen Ort in der Nähe aus.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Die Abholung ist überall im markierten Bereich möglich.',
+		INPUT_LABEL: 'Abholort',
+		INPUT_LABEL_COMBO: 'Abholort | {0}',
+		INPUT_PLACEHOLDER: 'Nach Hotel, Wahrzeichen oder Adresse suchen',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Nach Hotel, Wahrzeichen oder Adresse suchen',
+			SEARCH_CLEAR_TEXT: 'Zurücksetzen',
+			PREDEFINED_LOCATIONS: '{0} Standort/e',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Sie haben ausgewählt',
+			SELECT_ANOTHER_LOCATION: 'Anderen Abholort wählen',
+			CONFIRM: 'Bestätigen',
+			INVALID_LOCATION: 'Abholung ist hier nicht möglich.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Abholung ist hier nicht möglich. Wählen Sie einen anderen Ort.',
+				INVALID_LOCATION_AREA:
+					'Abholung ist hier nicht möglich. Wählen Sie einen Abholort im markierten Bereich.',
+			},
+		},
+		LOCATE_ON_MAP: 'Auf der Karte anzeigen',
+		VIEW_ON_MAP: 'Auf der Karte anzeigen',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Sie werden um {0} abgeholt.',
+			ABSOLUTE_TIME_RANGE: 'Sie werden zwischen {0} und {1} abgeholt.',
+			RELATIVE_TIME_RANGE:
+				'Sie werden {0} bis {1} Minuten vor Beginn Ihres Erlebnisses abgeholt.',
+		},
+	},
 };

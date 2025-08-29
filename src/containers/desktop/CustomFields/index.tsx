@@ -14,6 +14,7 @@ import { useRouter } from 'next/router';
 import { Box, Form, FormField, Input, Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
+import CustomPickupLocationField from 'Components/common/pickupFieldCheckout/customPickupField';
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
@@ -25,9 +26,10 @@ import {
 } from 'Utils/bookingUtils';
 import { getUser } from 'Utils/stateUtils';
 
-import { setUserDetails } from 'Actions/booking';
+import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 
 import { TRIGGERED_BY } from 'Constants/analytics';
+import { FIELD_DATA_TYPE } from 'Constants/constants';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -857,6 +859,12 @@ const PrimaryCustomerForm = memo<{
 
 			<Box className={styles.formGrid}>
 				{fieldEntries.map(([fieldKey, fieldData]) => {
+					if (
+						fieldData.dataType === FIELD_DATA_TYPE.PICKUP_LOCATION
+					) {
+						return null;
+					}
+
 					const typedFieldData = fieldData as UserField & {
 						defaultValue: string;
 						type: string;
@@ -1077,6 +1085,43 @@ const SecondaryCustomerForms = memo<{
 
 SecondaryCustomerForms.displayName = 'SecondaryCustomerForms';
 
+const CustomPickupLocationForm = memo<{
+	booking: any;
+	pricing: any;
+}>(({ booking, pricing }) => {
+	const bookings = useSelector((state: any) => state.bookings);
+
+	const dispatch = useDispatch();
+
+	const onSetUserDetails = useCallback(
+		(bookingId: number, userDetails: Array<any[]>) => {
+			dispatch(setUserDetails(bookingId, userDetails));
+		},
+		[dispatch],
+	);
+
+	const onSetTourUserDetails = useCallback(
+		(bookingId: number, tourId: number, userDetails: Array<any[]>) => {
+			dispatch(setTourUserDetails(bookingId, tourId, userDetails));
+		},
+		[dispatch],
+	);
+
+	return (
+		<CustomPickupLocationField
+			bookings={bookings}
+			booking={booking}
+			pricing={pricing}
+			onSetUserDetails={onSetUserDetails}
+			onSetTourUserDetails={onSetTourUserDetails}
+			forceValidate={false}
+			isCombo={false} // TODO: change this when combo is implemented
+		/>
+	);
+});
+
+CustomPickupLocationForm.displayName = 'CustomPickupLocationForm';
+
 const CustomFieldsDesktop = () => {
 	const { booking, pricing, id } = useBookingState();
 	const { schema } = useCustomFieldsData();
@@ -1145,6 +1190,12 @@ const CustomFieldsDesktop = () => {
 						<Box>
 							<SecondaryCustomerForms
 								schema={schema}
+								booking={booking}
+								pricing={pricing}
+							/>
+						</Box>
+						<Box>
+							<CustomPickupLocationForm
 								booking={booking}
 								pricing={pricing}
 							/>

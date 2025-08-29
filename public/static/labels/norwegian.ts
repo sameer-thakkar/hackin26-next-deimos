@@ -2154,4 +2154,41 @@ export const NO = {
 		GUESTS_WORLDWIDE: 'gjester verden over',
 		HEAR_FROM_OUR_GUESTS: 'Ting de har å si',
 	},
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Detaljer om hentingen',
+		HEADER_SUBTITLE: 'Du kan søke etter hotell, landemerke eller adresse',
+		MODAL_POPUP_TITLE: 'Velg sted for henting',
+		PICKUP_AVAILABLE: 'Henting tilgjengelig',
+		PICKUP_NOT_AVAILABLE:
+			'Henting er ikke tilgjengelig her. Velg blant steder i nærheten.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Henting er tilgjengelig hvor som helst innenfor det markerte området.',
+		INPUT_LABEL: 'Sted for henting',
+		INPUT_LABEL_COMBO: 'Sted for henting | {0}',
+		INPUT_PLACEHOLDER: 'Søk etter hotell, landemerke eller adresse',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Søk etter hotell, landemerke eller adresse',
+			SEARCH_CLEAR_TEXT: 'Fjern',
+			PREDEFINED_LOCATIONS: '{0} sted(er)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Du valgte',
+			SELECT_ANOTHER_LOCATION: 'Velg et annet sted',
+			CONFIRM: 'Bekreft',
+			INVALID_LOCATION: 'Henting er ikke tilgjengelig her.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Henting er ikke tilgjengelig her. Velg et annet sted.',
+				INVALID_LOCATION_AREA:
+					'Henting er ikke tilgjengelig her. Velg innenfor det markerte området.',
+			},
+		},
+		LOCATE_ON_MAP: 'Finn på kartet',
+		VIEW_ON_MAP: 'Vis på kart',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Du blir hentet kl. {0}',
+			ABSOLUTE_TIME_RANGE: 'Du blir hentet mellom kl. {0} og {1}',
+			RELATIVE_TIME_RANGE: 'Du blir hentet {0} – {1} før opplevelsen.',
+		},
+	},
 };

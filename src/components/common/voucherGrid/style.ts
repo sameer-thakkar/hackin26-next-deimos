@@ -80,6 +80,10 @@ export const SpanFourResponsiveContainer = styled.div`
 	}
 `;
 
+export const SpanFour = styled.div`
+	grid-column: span 4 / span 4;
+`;
+
 export const SpanTwoContainer = styled.div`
 	grid-column: span 2 / span 2;
 `;
@@ -95,6 +99,12 @@ export const LineDivider = styled.div`
 		grid-column: span 4 / span 4;
 		/* border-top: 1px solid ${colors.GREY_DS.G6}; */
 	}
+`;
+
+export const GrayG6Divider = styled.div`
+	display: block;
+	grid-column: span 4 / span 4;
+	border-top: 1px solid ${colors.GREY_DS.G6};
 `;
 
 export const VoucherGridLink = styled.a`

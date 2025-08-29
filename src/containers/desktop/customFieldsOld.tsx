@@ -21,6 +21,7 @@ import withCookies from 'HOC/withCookies';
 
 import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
+import CustomPickupLocationField from 'Components/common/pickupFieldCheckout/customPickupField';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import {
@@ -67,6 +68,7 @@ import { getAllPaxTypes } from 'Reducers/paxStore';
 import { TRIGGERED_BY } from 'Constants/analytics';
 import {
 	DROPDOWN_TYPES,
+	FIELD_DATA_TYPE,
 	FIELD_NAME,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
@@ -559,6 +561,9 @@ class CustomFields extends Component<any, any> {
 			description,
 		} = field || {};
 		const primaryGuestField = customerIndex === 0;
+
+		// Do not render pickup location field on checkout page
+		if (dataType === FIELD_DATA_TYPE.PICKUP_LOCATION) return null;
 
 		// Do not render custom fields on checkout page for combo flow
 		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
@@ -1108,6 +1113,17 @@ class CustomFields extends Component<any, any> {
 						</div>
 					</form>
 				</Wrapper>
+				<div className='user-details-wrapper'>
+					<CustomPickupLocationField
+						bookings={this.props.bookings}
+						booking={this.props.booking}
+						pricing={this.props.pricing}
+						onSetUserDetails={this.props.onSetUserDetails}
+						onSetTourUserDetails={this.props.onSetTourUserDetails}
+						forceValidate={this.props.forceValidate}
+						isCombo={this.isCombo}
+					/>
+				</div>
 			</>
 		);
 	}

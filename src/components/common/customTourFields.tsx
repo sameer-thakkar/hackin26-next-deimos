@@ -34,7 +34,7 @@ import {
 import { getDisplayName } from 'Utils/userFieldsUtils';
 import { checkFullName, validateUniqueFullName } from 'Utils/validationUtils';
 
-import { FIELD_NAME } from 'Constants/constants';
+import { FIELD_DATA_TYPE, FIELD_NAME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import ChevronDown from 'Static/svg/desktop/chevronDown.svg';
@@ -116,6 +116,9 @@ const CustomTourFields = ({
 			value,
 			description = '',
 		} = field;
+
+		// Do not render pickup location field on checkout page
+		if (dataType === FIELD_DATA_TYPE.PICKUP_LOCATION) return null;
 
 		if (name !== FIELD_NAME.CUSTOM && guestIndex === 0) return null;
 

@@ -1,3 +1,5 @@
+import type { LocationConfig } from 'src/types/booking';
+
 interface PriceProfile {
 	priceProfileType: string;
 	persons: Person[];
@@ -45,6 +47,7 @@ interface UserField {
 	tourUserCustomFieldEnumValues: any[] | null;
 	displayName: string;
 	dataType: string;
+	locationConfig?: LocationConfig;
 }
 
 interface AdditionalProperty {

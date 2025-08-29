@@ -3188,4 +3188,43 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 	SEATS_INFO: 'Informatie over zitplaatsen',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Informatie omtrent ophalen',
+		HEADER_SUBTITLE: 'Je kunt zoeken op hotel, oriëntatiepunt of adres',
+		MODAL_POPUP_TITLE: 'Selecteer je ophaallocatie',
+		PICKUP_AVAILABLE: 'Afhalen beschikbaar',
+		PICKUP_NOT_AVAILABLE:
+			'Ophalen is hier niet beschikbaar. Kies uit nabijgelegen plekken.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Ophalen kan overal binnen het aangegeven gebied.',
+		INPUT_LABEL: 'Ophaallocatie',
+		INPUT_LABEL_COMBO: 'Ophaallocatie | {0}',
+		INPUT_PLACEHOLDER: 'Zoeken naar hotel, bezienswaardigheid of adres',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER:
+				'Zoeken naar hotel, bezienswaardigheid of adres',
+			SEARCH_CLEAR_TEXT: 'Verwijderen',
+			PREDEFINED_LOCATIONS: '{0} locatie(s)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Je hebt geselecteerd',
+			SELECT_ANOTHER_LOCATION: 'Selecteer een andere locatie.',
+			CONFIRM: 'Bevestig',
+			INVALID_LOCATION: 'Ophalen is hier niet beschikbaar.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Ophalen is hier niet beschikbaar. Selecteer een andere locatie.',
+				INVALID_LOCATION_AREA:
+					'Ophalen is hier niet beschikbaar. Selecteer binnen het gemarkeerde gebied.',
+			},
+		},
+		LOCATE_ON_MAP: 'Op kaart weergeven',
+		VIEW_ON_MAP: 'Bekijk op kaart',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Je wordt opgehaald om {0}.',
+			ABSOLUTE_TIME_RANGE: 'Je wordt tussen {0} en {1} opgehaald.',
+			RELATIVE_TIME_RANGE:
+				'Je wordt {0} - {1} minuten voor de ervaring opgehaald.',
+		},
+	},
 };

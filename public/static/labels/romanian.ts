@@ -2184,4 +2184,42 @@ export const RO = {
 		GUESTS_WORLDWIDE: 'oaspeți din întreaga lume',
 		HEAR_FROM_OUR_GUESTS: 'Ce au avut de spus',
 	},
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Detalii preluare',
+		HEADER_SUBTITLE: 'Puteți căuta hotel, punct de reper sau adresă',
+		MODAL_POPUP_TITLE: 'Selectați locația de preluare',
+		PICKUP_AVAILABLE: 'Preluare disponibilă',
+		PICKUP_NOT_AVAILABLE:
+			'Preluarea nu este disponibilă aici. Selectați din locurile din apropiere.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Preluarea este disponibilă oriunde în zona evidențiată.',
+		INPUT_LABEL: 'Locația de preluare',
+		INPUT_LABEL_COMBO: 'Locația de preluare | {0}',
+		INPUT_PLACEHOLDER: 'Căutare hotel, punct de reper sau adresă',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Căutare hotel, punct de reper sau adresă',
+			SEARCH_CLEAR_TEXT: 'Ștergeți',
+			PREDEFINED_LOCATIONS: '{0} locație/locații',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Ați selectat',
+			SELECT_ANOTHER_LOCATION: 'Selectați o altă locație',
+			CONFIRM: 'Confirmare',
+			INVALID_LOCATION: 'Preluarea nu este disponibilă aici.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Preluarea nu este disponibilă aici. Selectați o altă locație.',
+				INVALID_LOCATION_AREA:
+					'Preluarea nu este disponibilă aici. Selectați în zona evidențiată',
+			},
+		},
+		LOCATE_ON_MAP: 'Localizați pe hartă',
+		VIEW_ON_MAP: 'Vizualizați pe hartă',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Veți fi preluat la {0}',
+			ABSOLUTE_TIME_RANGE: 'Veți fi preluat între {0} și {1}',
+			RELATIVE_TIME_RANGE:
+				'Veți fi preluat cu {0} – {1} înainte de experiență.',
+		},
+	},
 };

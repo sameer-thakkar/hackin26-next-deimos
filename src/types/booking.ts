@@ -122,4 +122,54 @@ export type UserField = {
 	customFieldType?: string;
 	unFormattedValue?: string | null;
 	countryDialCode?: string | null;
+	address?: string;
+	latitude?: number;
+	longitude?: number;
+	locationConfig?: LocationConfig;
+};
+
+export type LocationConfig = {
+	id: number;
+	tourUserFieldId: number;
+	locationType: string;
+	predefinedLocations?: PredefinedLocation[];
+	boundaries?: Boundary[];
+	timingType?: string;
+	note?: PickupLocationNote;
+};
+
+export type PredefinedLocation = {
+	id: number;
+	latitude: number;
+	longitude: number;
+	displayName: string;
+	address: string;
+	timingConfig?: TimingConfig;
+	note?: PickupLocationNote;
+};
+
+export type Boundary = {
+	metadata: {
+		geojson: {
+			type: string;
+			coordinates: Array<Array<[number, number]>>;
+		};
+	};
+	isPlace: boolean;
+	displayName: string;
+	timingConfig?: TimingConfig;
+	note?: PickupLocationNote;
+};
+
+export type TimingConfig = {
+	timingType?: string;
+	startTime?: string;
+	endTime?: string;
+	minPeriod?: number;
+	maxPeriod?: number;
+};
+
+export type PickupLocationNote = {
+	content: string | null;
+	language: string | null;
 };

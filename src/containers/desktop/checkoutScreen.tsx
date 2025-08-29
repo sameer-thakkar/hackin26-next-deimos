@@ -1487,7 +1487,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			</Container>
 		);
 	};
-
 	getNormalCheckoutSection = (childrenProps: any) => {
 		const { pricePayable } = this.getProcessedData();
 
@@ -1496,7 +1495,6 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 				{this.renderUserCountSelection(childrenProps)}
 				{this.renderUserInfoSection(childrenProps)}
 				{this.renderPromoCodeSection()}
-
 				<FlexibleCancellationToggle />
 				<Conditional if={pricePayable > 0}>
 					<ReserveNowPaymentSection

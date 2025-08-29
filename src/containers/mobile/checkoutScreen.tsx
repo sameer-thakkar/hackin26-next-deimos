@@ -44,7 +44,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 
 		componentDidMount() {
 			// @ts-expect-error TS(2339): Property 'id' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
-			const { id, pricing, onFetchPricing } = this.props;
+			const { id, pricing, booking, onFetchPricing } = this.props;
 			if (!pricing) {
 				onFetchPricing(id);
 			}

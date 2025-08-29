@@ -2182,4 +2182,43 @@ export const RU = {
 		GUESTS_WORLDWIDE: 'гостям со всего света',
 		HEAR_FROM_OUR_GUESTS: 'Вот что они рассказали',
 	},
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Информация о месте встречи',
+		HEADER_SUBTITLE:
+			'Вы можете искать отель, достопримечательность или адрес.',
+		MODAL_POPUP_TITLE: 'Выберите место откуда вас заберут',
+		PICKUP_AVAILABLE: 'Доступна опция подбора',
+		PICKUP_NOT_AVAILABLE:
+			'Подбор здесь не предусмотрен. Выбирайте из близлежащих мест.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Подбор возможен в любом месте в пределах выделенной зоны.',
+		INPUT_LABEL: 'Место встречи',
+		INPUT_LABEL_COMBO: 'Место встречи | {0}',
+		INPUT_PLACEHOLDER: 'Поиск отеля, достопримечательности или адреса',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Поиск отеля, достопримечательности или адреса',
+			SEARCH_CLEAR_TEXT: 'Очистить',
+			PREDEFINED_LOCATIONS: '{0} место(а)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Вы выбрали',
+			SELECT_ANOTHER_LOCATION: 'Выберите другое местоположение',
+			CONFIRM: 'Подтвердить',
+			INVALID_LOCATION: 'Подбор здесь не предусмотрен.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Подбор здесь не предусмотрен. Выберите другое местоположение.',
+				INVALID_LOCATION_AREA:
+					'Подбор здесь не предусмотрен. Вы можете выбрать в пределах выделенной области.',
+			},
+		},
+		LOCATE_ON_MAP: 'Найдите на карте',
+		VIEW_ON_MAP: 'Посмотреть на карте',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Вас заберут в {0}.',
+			ABSOLUTE_TIME_RANGE: 'Вас заберут между {0} и {1}.',
+			RELATIVE_TIME_RANGE:
+				'Вас заберут за {0} - {1} до начала мероприятия.',
+		},
+	},
 };

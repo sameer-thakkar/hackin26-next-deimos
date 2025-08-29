@@ -3789,4 +3789,45 @@ export const IT = {
 	},
 	MIN_PAX_ERROR: 'Seleziona almeno {0} persone per questa esperienza',
 	SEATS_INFO: 'Informazioni sui posti a sedere',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Dettagli del prelievo',
+		HEADER_SUBTITLE:
+			'Puoi cercare un hotel, un punto di riferimento o un indirizzo',
+		MODAL_POPUP_TITLE: 'Seleziona il luogo del prelievo',
+		PICKUP_AVAILABLE: 'Prelievo disponibile',
+		PICKUP_NOT_AVAILABLE:
+			'Il prelievo non è disponibile qui. Scegli tra le località vicine.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			"Il prelievo è disponibile ovunque nell'area evidenziata.",
+		INPUT_LABEL: 'Luogo di prelievo',
+		INPUT_LABEL_COMBO: 'Luogo di prelievo | {0}',
+		INPUT_PLACEHOLDER:
+			'Cerca un hotel, un punto di riferimento o un indirizzo',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER:
+				'Cerca un hotel, un punto di riferimento o un indirizzo',
+			SEARCH_CLEAR_TEXT: 'Cancella',
+			PREDEFINED_LOCATIONS: '{0} posizione/i',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Hai selezionato',
+			SELECT_ANOTHER_LOCATION: "Seleziona un'altra posizione",
+			CONFIRM: 'Conferma',
+			INVALID_LOCATION: 'Il prelievo non è disponibile qui.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					"Il prelievo non è disponibile qui. Seleziona un'altra posizione.",
+				INVALID_LOCATION_AREA:
+					"Il prelievo non è disponibile qui. Seleziona all'interno dell'area evidenziata.",
+			},
+		},
+		LOCATE_ON_MAP: 'Trova sulla mappa',
+		VIEW_ON_MAP: 'Visualizza sulla mappa',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Il prelievo avrà luogo alle {0}',
+			ABSOLUTE_TIME_RANGE: 'Il prelievo avrà luogo tra le {0} e le {1}.',
+			RELATIVE_TIME_RANGE:
+				'Il prelievo avverrà {0} - {1} prima della tua esperienza.',
+		},
+	},
 };

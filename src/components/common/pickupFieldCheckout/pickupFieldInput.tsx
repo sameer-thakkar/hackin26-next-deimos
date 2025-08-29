@@ -1,0 +1,148 @@
+import { useEffect, useState } from 'react';
+
+import AerInput from '@headout/aer/src/atoms/Input';
+import FormElement from '@headout/aer/src/molecules/FormElement';
+import { Box, Icon, Input } from '@headout/eevee';
+import ArrowRight from '@headout/onix/web/ui/arrow/stroke/ArrowRight';
+
+import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
+
+import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
+import { pickupFieldInputStyles } from 'Components/common/pickupFieldCheckout/styles';
+import type { TPickupFieldInputProps } from 'Components/common/pickupFieldCheckout/types';
+
+import { ErrorIcon } from 'Assets/svg/checkout/error';
+
+import {
+	getAddressContent,
+	isPredefinedLocationPickup,
+} from 'Utils/pickupFieldCheckoutScreen';
+import { getTour } from 'Utils/pricingUtils';
+
+import { strings } from 'Constants/strings';
+
+const PickupFieldInput = ({
+	isMobile = false,
+	pricing,
+	forceValidate,
+}: TPickupFieldInputProps) => {
+	const {
+		setShowPickupSlide,
+		pickupLocationField,
+		confirmedLocation,
+		setHideMap,
+		isCombo,
+		showPickupSlide,
+	} = usePickupContext();
+	const tour = getTour(pricing, pickupLocationField?.tourId);
+	const parentProductName = tour?.parentProductName ?? '';
+	const [error, setError] = useState(null);
+	const [hasModalBeenOpened, setHasModalBeenOpened] = useState(false);
+
+	const checkErrorMessage = () => {
+		if (!pickupLocationField) return null;
+
+		// FIX: Show error only after modal has been closed OR when forceValidated
+		// AND the modal is not currently open
+		if (
+			(hasModalBeenOpened || forceValidate) &&
+			!showPickupSlide && // Don't show error while modal is open
+			pickupLocationField.required &&
+			!confirmedLocation?.displayName
+		) {
+			return strings.ERROR_IS_REQUIRED;
+		}
+
+		return null;
+	};
+
+	useEffect(() => {
+		const errorMessage = checkErrorMessage();
+		setError(errorMessage);
+	}, [
+		pickupLocationField,
+		confirmedLocation,
+		forceValidate,
+		hasModalBeenOpened,
+		showPickupSlide,
+	]);
+
+	const handlePickupFieldClick = () => {
+		setHasModalBeenOpened(true);
+		setShowPickupSlide(true);
+		if (isPredefinedLocationPickup(pickupLocationField)) {
+			setHideMap(true);
+		}
+	};
+
+	const renderPickupFieldInput = () => {
+		const label = isCombo
+			? strings.formatString(
+					strings.PICKUP_FIELD_CHECKOUT.INPUT_LABEL_COMBO,
+					parentProductName,
+			  )
+			: strings.PICKUP_FIELD_CHECKOUT.INPUT_LABEL;
+
+		const inputValue = getAddressContent(
+			pickupLocationField,
+			confirmedLocation,
+		);
+		const customIcon = error ? (
+			<ErrorIcon />
+		) : (
+			<Icon
+				svg={ArrowRight}
+				height={isMobile ? 20 : 24}
+				width={isMobile ? 20 : 24}
+			/>
+		);
+
+		if (!isMobile) {
+			return (
+				<FormElement
+					size='full'
+					{...(label && isCombo ? { title: label } : {})}
+					forElement='full-name'
+				>
+					<Input
+						{...(!error && customIcon
+							? { suffix: customIcon }
+							: {})}
+						inputSize='large'
+						readOnly
+						value={inputValue}
+						className={pickupFieldInputStyles}
+						error={error ?? null}
+						placeholder={
+							strings.PICKUP_FIELD_CHECKOUT.INPUT_PLACEHOLDER
+						}
+					/>
+				</FormElement>
+			);
+		}
+
+		return (
+			<FloatingTextField
+				title={label}
+				value={inputValue}
+				hasValue={!!confirmedLocation?.displayName?.trim()}
+				error={error ?? null}
+				icon={customIcon}
+			>
+				<AerInput
+					size='full'
+					readOnly
+					value={inputValue}
+					unStyled
+					required
+				/>
+			</FloatingTextField>
+		);
+	};
+
+	return (
+		<Box onClick={handlePickupFieldClick}>{renderPickupFieldInput()}</Box>
+	);
+};
+
+export default PickupFieldInput;

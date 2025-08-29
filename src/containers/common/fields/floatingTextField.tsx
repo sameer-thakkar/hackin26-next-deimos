@@ -25,6 +25,8 @@ export const Container = styled.div<{
 	$errored: boolean;
 	$hasIcon: boolean;
 	$multiLineLabel: boolean;
+	$hasValue: boolean;
+	$isFocused: boolean;
 }>`
 	position: relative;
 	width: 100%;
@@ -95,6 +97,26 @@ export const Container = styled.div<{
 		}
 	}
 
+	${({ $hasValue, $isFocused, $errored }) =>
+		($hasValue || $isFocused) &&
+		`
+		& > input + label {
+			width: 70%;
+			max-width: 270px;
+			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+			transform: translate(0.75rem, 0.5rem);
+			color: ${$errored ? colors.WARNING_RED : colors.GREY['66']};
+		}
+	`}
+
+	${({ $isFocused, $errored }) =>
+		$isFocused &&
+		`
+		& > input + label {
+			color: ${$errored ? colors.WARNING_RED : colors.PURPS_DARK};
+		}
+	`}
+
 	.icon-container {
 		position: absolute;
 		top: 0;
@@ -119,6 +141,8 @@ type TextFieldPropsType = {
 		title: string;
 		error: string;
 	};
+	hasValue?: boolean;
+	isFocused?: boolean;
 };
 
 export const FloatingTextField = ({
@@ -130,11 +154,16 @@ export const FloatingTextField = ({
 	showErrorMessage = true,
 	qaMarkers,
 	value,
+	hasValue,
+	isFocused,
 }: TextFieldPropsType) => {
 	const subLabel = subtitle ? `(${subtitle})` : '';
 	const label = `${title} ${subLabel}`.trim();
 	const { title: titleQAMarker, error: errorQAMarker } = qaMarkers ?? {};
 	const labelLength = label.length;
+
+	const hasValueToShow =
+		hasValue !== undefined ? hasValue : !!(value && value.trim());
 
 	useTrackErrorEvent({
 		error,
@@ -149,6 +178,8 @@ export const FloatingTextField = ({
 				$errored={!!error}
 				$hasIcon={!!icon}
 				$multiLineLabel={labelLength > LABEL_BUFFER}
+				$hasValue={hasValueToShow}
+				$isFocused={isFocused || false}
 			>
 				{children}
 				<label

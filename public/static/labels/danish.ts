@@ -2170,4 +2170,42 @@ export const DA = {
 		GUESTS_WORLDWIDE: 'gæster over hele verden',
 		HEAR_FROM_OUR_GUESTS: 'Her er deres anmeldelser',
 	},
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Oplysninger om afhentning',
+		HEADER_SUBTITLE: 'Du kan søge efter hotel, vartegn eller adresse',
+		MODAL_POPUP_TITLE: 'Vælg dit sted for afhentning',
+		PICKUP_AVAILABLE: 'Afhentning tilgængelig',
+		PICKUP_NOT_AVAILABLE:
+			'Afhentning er ikke tilgængelig her. Vælg mellem steder i nærheden.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Afhentning er tilgængelig overalt inden for det markerede område.',
+		INPUT_LABEL: 'Afhentningssted',
+		INPUT_LABEL_COMBO: 'Afhentningssted | {0}',
+		INPUT_PLACEHOLDER: 'Søg efter hotel, vartegn eller adresse',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Søg efter hotel, vartegn eller adresse',
+			SEARCH_CLEAR_TEXT: 'Fjern',
+			PREDEFINED_LOCATIONS: '{0} placering(er)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Du har valgt',
+			SELECT_ANOTHER_LOCATION: 'Vælg en anden placering',
+			CONFIRM: 'Bekræft',
+			INVALID_LOCATION: 'Afhentning er ikke tilgængelig her.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Afhentning er ikke tilgængelig her. Vælg en anden placering.',
+				INVALID_LOCATION_AREA:
+					'Afhentning er ikke tilgængelig her. Vælg inden for det fremhævede område.',
+			},
+		},
+		LOCATE_ON_MAP: 'Find på kortet',
+		VIEW_ON_MAP: 'Vis på kort',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Du vil blive afhentet kl. {0}.',
+			ABSOLUTE_TIME_RANGE: 'Du vil blive afhentet mellem {0} og {1}.',
+			RELATIVE_TIME_RANGE:
+				'Du bliver hentet {0} - {1} før din oplevelse.',
+		},
+	},
 };

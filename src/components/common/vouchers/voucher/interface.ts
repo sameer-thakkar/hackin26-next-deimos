@@ -69,6 +69,27 @@ export module MVoucher {
 		paxPrice: number;
 	}
 
+	export interface ILocationDetails {
+		longitude?: number;
+		latitude?: number;
+		timingType?:
+			| 'EXACT_TIME'
+			| 'ABSOLUTE_TIME_RANGE'
+			| 'RELATIVE_TIME_RANGE';
+		timingConfig?: {
+			startTime?: string;
+			endTime?: string;
+			minPeriod?: number;
+			maxPeriod?: number;
+		};
+		globalNote?: {
+			content: string;
+		};
+		localNote?: {
+			content: string;
+		};
+	}
+
 	export interface ITour {
 		parentTourGroupName: string;
 		tourName: string;
@@ -217,6 +238,7 @@ export interface TVoucherData {
 			paxPrice: number;
 		};
 		pickupLocation?: string;
+		locationDetails?: MVoucher.ILocationDetails;
 		bookingCurrencyCode: string;
 		language: TLanguage;
 		bookingInsurance?: {
@@ -265,6 +287,7 @@ export interface TVoucherGridDetailProps {
 	partnerReferenceNumber?: string;
 	validity: string;
 	pickupLocation?: string;
+	locationDetails?: MVoucher.ILocationDetails;
 	tourDate?: string;
 	seatmapDetails: string | null;
 	isOpenDated: boolean;
@@ -272,6 +295,8 @@ export interface TVoucherGridDetailProps {
 	paxPrice: string | null;
 	inventoryType: InventoryType;
 	hasStructuredRedemptionInstruction?: boolean;
+	pickupTimeDisplay: string | null;
+	pickupLocationImportantNotes: string[];
 }
 
 export interface TVendorPartnerDetails {

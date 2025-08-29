@@ -3342,4 +3342,42 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	MIN_PAX_ERROR: 'Please select a minimum of {0} guests for the experience',
 	SEATS_INFO: 'Seats info',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Pickup details',
+		HEADER_SUBTITLE: 'You can search for hotel, landmark, or address',
+		MODAL_POPUP_TITLE: 'Select your pickup location',
+		PICKUP_AVAILABLE: 'Pickup available',
+		PICKUP_NOT_AVAILABLE:
+			"Pickup isn't available here. Select from nearby spots.",
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Pickup is available anywhere within the highlighted area.',
+		INPUT_LABEL: 'Pickup location',
+		INPUT_LABEL_COMBO: 'Pickup location | {0}',
+		INPUT_PLACEHOLDER: 'Select pickup location',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Search for a location',
+			SEARCH_CLEAR_TEXT: 'Clear',
+			PREDEFINED_LOCATIONS: '{0} locations',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'You selected',
+			SELECT_ANOTHER_LOCATION: 'Select another location',
+			CONFIRM: 'Confirm',
+			INVALID_LOCATION: "Pickup isn't available here.",
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					"Pickup isn't available here. Select another location.",
+				INVALID_LOCATION_AREA:
+					"Pickup isn't available here. Select within the highlighted area.",
+			},
+		},
+		LOCATE_ON_MAP: 'Locate on map',
+		VIEW_ON_MAP: 'View on map',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'You will be picked up at {0}',
+			ABSOLUTE_TIME_RANGE: 'You will be picked up between {0} - {1}',
+			RELATIVE_TIME_RANGE:
+				'You will be picked up {0} - {1} before your experience.',
+		},
+	},
 };

@@ -20,6 +20,7 @@ import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
 
 import Conditional from 'Components/common/conditional';
 import CustomTourFields from 'Components/common/customTourFields';
+import CustomPickupLocationField from 'Components/common/pickupFieldCheckout/customPickupField';
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
@@ -70,6 +71,7 @@ import { getAllPaxTypes } from 'Reducers/paxStore';
 import { TRIGGERED_BY } from 'Constants/analytics';
 import {
 	DROPDOWN_TYPES,
+	FIELD_DATA_TYPE,
 	FIELD_NAME,
 	PREFERRED_COUNTRIES_CODES,
 } from 'Constants/constants';
@@ -525,6 +527,9 @@ class CustomFields extends React.Component<any, any> {
 			value,
 			description,
 		} = field;
+
+		// Do not render custom field for pickup location
+		if (dataType === FIELD_DATA_TYPE.PICKUP_LOCATION) return null;
 
 		// Do not render custom fields on checkout page for combo flow
 		if (this.isCombo && name === FIELD_NAME.CUSTOM) return null;
@@ -1053,6 +1058,16 @@ class CustomFields extends React.Component<any, any> {
 			<Form autoComplete='off'>
 				{primaryCustomerFieldsForm}
 				{remainingCustomerFieldsForm}
+				<CustomPickupLocationField
+					bookings={this.props.bookings}
+					booking={this.props.booking}
+					pricing={this.props.pricing}
+					onSetUserDetails={this.props.onSetUserDetails}
+					onSetTourUserDetails={this.props.onSetTourUserDetails}
+					forceValidate={this.props.forceValidate}
+					isMobile={true}
+					isCombo={this.isCombo}
+				/>
 			</Form>
 		);
 	}

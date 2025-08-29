@@ -12,8 +12,9 @@ import type {
 import { InventoryType } from '../vouchers/voucher/interface';
 
 import {
+	GrayG6Divider,
 	LineDivider,
-	SpanFourResponsiveContainer,
+	SpanFour,
 	SpanOneContainer,
 	SpanTwoContainer,
 	SpanTwoResponsiveContainerFixedRowOne,
@@ -28,6 +29,7 @@ export default function VoucherGridDetails({
 	paxString,
 	paxPrice,
 	pickupLocation,
+	locationDetails,
 	meetingPointAddress,
 	meetingPointLongitude,
 	meetingPointLatitude,
@@ -43,6 +45,8 @@ export default function VoucherGridDetails({
 	filterValues,
 	filterType,
 	hasStructuredRedemptionInstruction,
+	pickupTimeDisplay,
+	pickupLocationImportantNotes,
 }: Readonly<TVoucherGridDetailProps>) {
 	let guidedTourLanguage;
 	let filters;
@@ -218,6 +222,17 @@ export default function VoucherGridDetails({
 				</SpanTwoResponsiveContainerFixedRowThree>
 			</Conditional>
 
+			<Conditional if={guidedTourLanguage && tourDuration && tourEndTime}>
+				<SpanOneContainer>
+					<VoucherGridCellLabel testId='qaid-language-heading'>
+						{strings.LANGUAGE}
+					</VoucherGridCellLabel>
+					<VoucherGridCellValue data-testid='qaid-tour-language'>
+						{guidedTourLanguage}
+					</VoucherGridCellValue>
+				</SpanOneContainer>
+			</Conditional>
+
 			<Conditional
 				if={
 					// Show this if pickup location is available otherwise show meeting point address if structured redemption instruction is not available
@@ -227,7 +242,13 @@ export default function VoucherGridDetails({
 			>
 				<>
 					<LineDivider />
-					<SpanFourResponsiveContainer>
+					{hasStructuredRedemptionInstruction ? null : (
+						<>
+							<GrayG6Divider />
+							<LineDivider />
+						</>
+					)}
+					<SpanFour>
 						<VoucherGridCellLabel testId='qaid-location-reach-here-heading'>
 							{pickupLocation
 								? strings.VOUCHER.GRID.PICKUP_LOCATION
@@ -237,10 +258,21 @@ export default function VoucherGridDetails({
 							{pickupLocation ?? meetingPointAddress}
 						</VoucherGridCellValue>
 						<Conditional
-							if={meetingPointLatitude && !pickupLocation}
+							if={
+								(pickupLocation &&
+									locationDetails?.latitude &&
+									locationDetails?.longitude) ||
+								(meetingPointLatitude && !pickupLocation)
+							}
 						>
 							<VoucherGridLink
-								href={`https://www.google.com/maps/search/?api=1&query=${meetingPointLatitude},${meetingPointLongitude}`}
+								href={`https://www.google.com/maps/search/?api=1&query=${
+									pickupLocation &&
+									locationDetails?.latitude &&
+									locationDetails?.longitude
+										? `${locationDetails.latitude},${locationDetails.longitude}`
+										: `${meetingPointLatitude},${meetingPointLongitude}`
+								}`}
 								target='_blank'
 								rel='noreferrer'
 								className='voucher-grid-link'
@@ -251,20 +283,46 @@ export default function VoucherGridDetails({
 								</LSpan>
 							</VoucherGridLink>
 						</Conditional>
-					</SpanFourResponsiveContainer>
+					</SpanFour>
 				</>
 			</Conditional>
-			<LineDivider />
 
-			<Conditional if={guidedTourLanguage && tourDuration && tourEndTime}>
-				<SpanOneContainer>
-					<VoucherGridCellLabel testId='qaid-language-heading'>
-						{strings.LANGUAGE}
+			{/* Pickup Time Section */}
+			<Conditional
+				if={pickupTimeDisplay && !hasStructuredRedemptionInstruction}
+			>
+				<LineDivider />
+				<SpanFour>
+					<VoucherGridCellLabel testId='qaid-pickup-time-heading'>
+						{strings.PRIVATE_AIRPORT_TRANSFER.PICKUP_TIME}
 					</VoucherGridCellLabel>
-					<VoucherGridCellValue data-testid='qaid-tour-language'>
-						{guidedTourLanguage}
+					<VoucherGridCellValue data-testid='qaid-pickup-time'>
+						{pickupTimeDisplay}
 					</VoucherGridCellValue>
-				</SpanOneContainer>
+				</SpanFour>
+			</Conditional>
+
+			{/* Important Notes Section */}
+			<Conditional
+				if={
+					pickupLocationImportantNotes?.length > 0 &&
+					!hasStructuredRedemptionInstruction
+				}
+			>
+				<LineDivider />
+				<SpanFour>
+					<VoucherGridCellLabel testId='qaid-important-info-heading'>
+						{strings.IMPORTANT_INFORMATION}
+					</VoucherGridCellLabel>
+					{pickupLocationImportantNotes?.map((note, index) => (
+						<VoucherGridCellValue
+							key={index}
+							data-testid={`qaid-important-note-${index}`}
+						>
+							• {note}
+						</VoucherGridCellValue>
+					))}
+				</SpanFour>
 			</Conditional>
 		</VoucherGridContainer>
 	);
@@ -278,7 +336,7 @@ export const VoucherPartnerDetailsGrid = ({
 	const partnerReferenceNumberList = partnerReferenceNumber
 		?.replace(/, /g, ' ')
 		?.split(',');
-	const vendorContactInfoList = vendorContactInfo?.split(',') ?? false;
+	const vendorContactInfoList = vendorContactInfo?.split(',') ?? [];
 	return (
 		<VoucherGridContainer data-testid='qaid-voucher-grid-container'>
 			<Conditional if={vendorName}>
@@ -289,7 +347,7 @@ export const VoucherPartnerDetailsGrid = ({
 					<VoucherGridCellValue data-testid='qaid-vendor-name'>
 						{vendorName}
 					</VoucherGridCellValue>
-					{vendorContactInfo &&
+					{vendorContactInfoList.length > 0 &&
 						vendorContactInfoList.map(
 							(contactNumber: any, idx: any) => (
 								<div key={`contact-${idx}`}>

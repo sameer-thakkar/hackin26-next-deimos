@@ -1004,7 +1004,6 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 							isCombo={(this as any).isCombo}
 						/>
 					</BookingUserDetails>
-
 					<FlexibleCancellationToggle isMobile />
 					<Conditional if={pricePayable > 0}>
 						<PaymentSection

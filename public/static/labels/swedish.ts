@@ -2164,4 +2164,42 @@ export const SV = {
 	TRUST_TOOLTIP_HEADER: 'Hur samlar vi in ​​recensioner?',
 	TRUST_TOOLTIP_CONTENT:
 		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Upphämtningsinformation',
+		HEADER_SUBTITLE: 'Du kan söka efter hotell, landmärke eller adress',
+		MODAL_POPUP_TITLE: 'Välj plats för upphämtning',
+		PICKUP_AVAILABLE: 'Upphämtning tillgänglig',
+		PICKUP_NOT_AVAILABLE:
+			'Upphämtning är inte möjligt här. Välj från närliggande platser.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Upphämtning är möjligt var som helst inom det markerade området.',
+		INPUT_LABEL: 'Plats för upphämtning',
+		INPUT_LABEL_COMBO: 'Plats för upphämtning | {0}',
+		INPUT_PLACEHOLDER: 'Sök efter hotell, landmärke eller adress',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Sök efter hotell, landmärke eller adress',
+			SEARCH_CLEAR_TEXT: 'Rensa',
+			PREDEFINED_LOCATIONS: '{0} plats(er)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Du har valt',
+			SELECT_ANOTHER_LOCATION: 'Välj en annan plats',
+			CONFIRM: 'Bekräfta',
+			INVALID_LOCATION: 'Upphämtning är inte möjligt här.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'Upphämtning är inte möjligt här. Välj en annan plats.',
+				INVALID_LOCATION_AREA:
+					'Upphämtning är inte möjligt här. Välj inom det markerade området.',
+			},
+		},
+		LOCATE_ON_MAP: 'Hitta på kartan',
+		VIEW_ON_MAP: 'Visa på karta',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Du blir upphämtad kl. {0}.',
+			ABSOLUTE_TIME_RANGE: 'Du blir upphämtad mellan {0} och {1}.',
+			RELATIVE_TIME_RANGE:
+				'Du blir upphämtad {0}–{1} före din upplevelse.',
+		},
+	},
 };

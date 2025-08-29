@@ -3847,4 +3847,44 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	MIN_PAX_ERROR:
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
 	SEATS_INFO: 'Informations sur les places assises',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Détails de la prise en charge',
+		HEADER_SUBTITLE:
+			'Vous pouvez rechercher un hôtel, un lieu ou une adresse.',
+		MODAL_POPUP_TITLE: 'Sélectionnez votre lieu de prise en charge',
+		PICKUP_AVAILABLE: 'Prise en charge possible',
+		PICKUP_NOT_AVAILABLE:
+			"La prise en charge n'est pas disponible ici. Choisissez parmi les lieux situés à proximité.",
+		PICKUP_AVAILABLE_ANYWHERE:
+			'La prise en charge est disponible partout dans la zone indiquée.',
+		INPUT_LABEL: 'Point de prise en charge',
+		INPUT_LABEL_COMBO: 'Point de prise en charge | {0}',
+		INPUT_PLACEHOLDER: 'Chercher un hôtel, un lieu ou une adresse',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER: 'Chercher un hôtel, un lieu ou une adresse',
+			SEARCH_CLEAR_TEXT: 'Annuler',
+			PREDEFINED_LOCATIONS: '{0} lieu(x)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Votre sélection',
+			SELECT_ANOTHER_LOCATION: 'Sélectionner un autre lieu',
+			CONFIRM: 'Confirmer',
+			INVALID_LOCATION: "La prise en charge n'est pas disponible ici.",
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					"La prise en charge n'est pas disponible ici. Sélectionnez un autre lieu.",
+				INVALID_LOCATION_AREA:
+					"La prise en charge n'est pas disponible ici. Sélectionnez une zone surlignée.",
+			},
+		},
+		LOCATE_ON_MAP: 'Localiser sur la carte',
+		VIEW_ON_MAP: 'Voir sur la carte',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Vous serez pris·e en charge à {0}.',
+			ABSOLUTE_TIME_RANGE:
+				'Vous serez pris·e en charge entre {0} et {1}.',
+			RELATIVE_TIME_RANGE:
+				'Vous serez pris·e en charge {0} à {1} minutes avant le début de votre expérience',
+		},
+	},
 };

@@ -6,6 +6,8 @@ import dayjs from 'dayjs';
 import type { IRedemptionInstruction } from '@headout/aqua';
 import {
 	getHideProtectedTicket,
+	getImportantInformation,
+	getPickupTimeDisplay,
 	RedemptionGeneralInstructions,
 	RedemptionLocation,
 	RedemptionPolicies,
@@ -108,7 +110,6 @@ const VoucherBody = ({
 		cancellationPolicy,
 		experienceCountry: experience,
 		cardCountry: card,
-		redemptionInstructionV2,
 		additionalInfo,
 		isOpenDated,
 		slotSubmissionLink,
@@ -124,6 +125,8 @@ const VoucherBody = ({
 		deliveryType,
 		bookingInsurance,
 		voucherVisibility,
+		locationDetails,
+		redemptionInstructionV2,
 	} = bookingDetails;
 	const {
 		parentTourGroupName,
@@ -206,15 +209,6 @@ const VoucherBody = ({
 		? guidedTourPropertyObj.localisedContent.value
 		: undefined;
 
-	const showGeneralInstructions = useMemo(() => {
-		return (
-			redemptionInstructionV2?.instructions?.hasLateArrivalPolicy ||
-			redemptionInstructionV2?.instructions?.photoIdRequired ||
-			redemptionInstructionV2?.instructions?.reportingTime?.some(
-				reportingTime => reportingTime?.value,
-			)
-		);
-	}, [redemptionInstructionV2]);
 	const bookingStartTime = dayjs(`${tourDate} ${tourStartTime}`);
 	const isCheckInApplicable =
 		tourDate && dayjs(tourDate).isSame(dayjs(), 'day');
@@ -231,6 +225,27 @@ const VoucherBody = ({
 
 	const seatsDescriptionInfo: Array<MVoucher.ISeatDescription> =
 		getSeatmapDescriptionInfo(seatmapDetails);
+
+	const pickupDetailsTimeDisplay = getPickupTimeDisplay(
+		locationDetails,
+		language,
+	);
+
+	const pickupDetailsImportantNotes =
+		getImportantInformation(locationDetails);
+
+	const showGeneralInstructions = useMemo(() => {
+		return (
+			redemptionInstructionV2?.instructions?.hasLateArrivalPolicy ||
+			redemptionInstructionV2?.instructions?.photoIdRequired ||
+			redemptionInstructionV2?.instructions?.reportingTime?.some(
+				reportingTime => reportingTime?.value,
+			) ||
+			pickupDetailsTimeDisplay ||
+			pickupDetailsImportantNotes?.length
+		);
+	}, [redemptionInstructionV2, locationDetails, language]);
+
 	return (
 		<VoucherContainer data-testid='qaid-voucher-container'>
 			<VoucherLogoContainer data-testid='qaid-voucher-logo-container'>
@@ -322,6 +337,7 @@ const VoucherBody = ({
 					{strings.VOUCHER.BOOKING_DETAILS}
 				</NewLH2>
 				<VoucherGridDetails
+					locationDetails={locationDetails}
 					customerName={customerName}
 					pickupLocation={pickupLocation}
 					meetingPointAddress={meetingPointAddress}
@@ -368,6 +384,8 @@ const VoucherBody = ({
 					hasStructuredRedemptionInstruction={
 						hasStructuredRedemptionInstruction
 					}
+					pickupTimeDisplay={pickupDetailsTimeDisplay}
+					pickupLocationImportantNotes={pickupDetailsImportantNotes}
 				/>
 			</VoucherPaxDetails>
 			<Conditional if={isPompeiiCheckInApplicable}>
@@ -588,9 +606,20 @@ const VoucherBody = ({
 					headingTestId={'qaid-general-instructions-heading'}
 					contentTestId={'qaid-redemption-general-instructions'}
 				>
-					{redemptionInstructionV2?.instructions ? (
+					{redemptionInstructionV2?.instructions ||
+					pickupDetailsTimeDisplay ||
+					pickupDetailsImportantNotes?.length ? (
 						<RedemptionGeneralInstructions
-							{...redemptionInstructionV2.instructions}
+							pickupDetailsTimeDisplay={pickupDetailsTimeDisplay}
+							pickupDetailsImportantNotes={
+								pickupDetailsImportantNotes
+							}
+							locationDetails={locationDetails}
+							{...redemptionInstructionV2?.instructions}
+							redemptionType={
+								redemptionInstructionV2?.instructions
+									?.redemptionType as any
+							}
 						/>
 					) : null}
 				</VoucherSection>

@@ -3807,4 +3807,45 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 	SEATS_INFO: 'Informações sobre os lugares',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: 'Detalhes de embarque',
+		HEADER_SUBTITLE:
+			'Você pode pesquisar por hotel, ponto de referência ou endereço',
+		MODAL_POPUP_TITLE: 'Selecione seu local de embarque',
+		PICKUP_AVAILABLE: 'Traslado disponível',
+		PICKUP_NOT_AVAILABLE:
+			'O embarque não está disponível aqui. Selecione locais próximos.',
+		PICKUP_AVAILABLE_ANYWHERE:
+			'Você pode embarcar em qualquer lugar dentro da área destacada.',
+		INPUT_LABEL: 'Ponto de partida',
+		INPUT_LABEL_COMBO: 'Ponto de partida | {0}',
+		INPUT_PLACEHOLDER:
+			'Pesquise por hotel, ponto de referência ou endereço',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER:
+				'Pesquise por hotel, ponto de referência ou endereço',
+			SEARCH_CLEAR_TEXT: 'Limpar',
+			PREDEFINED_LOCATIONS: '{0} lugar(es)',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: 'Você selecionou',
+			SELECT_ANOTHER_LOCATION: 'Selecione outro local',
+			CONFIRM: 'Confirmar',
+			INVALID_LOCATION: 'O embarque não está disponível aqui.',
+			BANNER_TEXT: {
+				INVALID_LOCATION:
+					'O embarque não está disponível aqui. Selecione outro local.',
+				INVALID_LOCATION_AREA:
+					'O embarque não está disponível aqui. Selecione dentro da área destacada.',
+			},
+		},
+		LOCATE_ON_MAP: 'Localizar no mapa',
+		VIEW_ON_MAP: 'Ver no mapa',
+		TIMING_CONTENT: {
+			EXACT_TIME: 'Seu horário de embarque é às {0}',
+			ABSOLUTE_TIME_RANGE: 'Seu embarque acontecerá entre {0} e {1}',
+			RELATIVE_TIME_RANGE:
+				'Seu embarque acontecerá {0} - {1} antes da sua experiência.',
+		},
+	},
 };

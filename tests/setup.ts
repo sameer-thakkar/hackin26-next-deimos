@@ -31,6 +31,8 @@ jest.mock('@headout/aqua', () => ({
 		toHide: false,
 		protectedUntil: '',
 	}),
+	getImportantInformation: jest.fn(() => []),
+	getPickupTimeDisplay: jest.fn(() => null),
 	TicketRedemptionType: {
 		SCAN: 'SCAN',
 		SHOW: 'SHOW',
