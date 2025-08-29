@@ -4183,44 +4183,4 @@ export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {
 		variantIds: [79702],
 		free_guided_tours: [77310],
 	},
-	'7563': {
-		// Park Guell
-		variantIds: [27537, 80914, 13770, 33832, 66525],
-		free_guided_tours: [77567],
-	},
-	'36547': {
-		// Park Guell
-		variantIds: [80015],
-		free_guided_tours: [77567],
-	},
-	'13473': {
-		// TopKapi
-		variantIds: [25752, 80643, 55060, 55070],
-		free_guided_tours: [77665],
-	},
-	'36595': {
-		// TopKapi
-		variantIds: [80120],
-		free_guided_tours: [77665],
-	},
-	'11982': {
-		// Sophia
-		variantIds: [22881, 80644, 61113, 76411, 64003],
-		free_guided_tours: [77664],
-	},
-	'36594': {
-		// Sophia5
-		variantIds: [80119],
-		free_guided_tours: [77664],
-	},
-	'3586': {
-		// Prado
-		variantIds: [45737, 80615, 53670],
-		free_guided_tours: [77754],
-	},
-	'36632': {
-		// Prado
-		variantIds: [80225],
-		free_guided_tours: [77754],
-	},
 };
