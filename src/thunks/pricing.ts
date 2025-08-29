@@ -28,6 +28,7 @@ import {
 	getProductVariants,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { computeEffectiveVariantId } from 'Utils/variantUtils';
 
 import {
 	receivePricingForRange,
@@ -115,9 +116,18 @@ export const fetchPricingForRange =
 			);
 		}
 
+		// Prefer explicit id; otherwise read from booking store; otherwise single-variant product id
+		const effectiveVariantId = computeEffectiveVariantId({
+			state,
+			productId,
+			suppliedVariantId: variantId,
+		});
+
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
-		const variantIdParam = variantId ? `&variantId=${variantId}` : '';
+		const variantIdParam = effectiveVariantId
+			? `&variantId=${effectiveVariantId}`
+			: '';
 		const paxSelectionsParam = paxSelections
 			? `&paxSelections=${JSON.stringify(paxSelections)}`
 			: '';
@@ -142,7 +152,7 @@ export const fetchPricingForRange =
 				dispatch(
 					receivePricingForRange({
 						productId,
-						variantId,
+						variantId: effectiveVariantId,
 						pricingJSON: pricingJson,
 						inventoryTimeZone,
 						variants,

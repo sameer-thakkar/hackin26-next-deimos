@@ -16,6 +16,7 @@ import {
 	getProduct,
 } from 'Utils/stateUtils';
 import { getApiBaseUrl, getApiCDNBaseUrl } from 'Utils/urlUtils';
+import { computeEffectiveVariantId } from 'Utils/variantUtils';
 
 import {
 	receiveCalendarInventories,
@@ -68,7 +69,15 @@ export const fetchCalendarInventories =
 		const fromDateParam = fromDate ? `&from-date=${fromDate}` : '';
 		const toDateParam = toDate ? `&to-date=${toDate}` : '';
 		const tourIdParam = tourId ? `&tourId=${tourId}` : '';
-		const variantIdParam = variantId ? `&variantId=${variantId}` : '';
+		// Prefer explicit variantId; otherwise booking store; otherwise single-variant fallback
+		const effectiveVariantId = computeEffectiveVariantId({
+			state: getState(),
+			productId: id,
+			suppliedVariantId: variantId,
+		});
+		const variantIdParam = effectiveVariantId
+			? `&variantId=${effectiveVariantId}`
+			: '';
 		const livePriceParam =
 			isBookingPage && isLivePricingEnabled && shouldFetchLivePrice // shouldFetchLivePrice flag is only on for Fn calls from Next server functions (isServer isn't sufficient since we'd want this to work on CSR)
 				? '&livePricingSupported=true'
