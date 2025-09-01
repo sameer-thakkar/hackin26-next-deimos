@@ -33,7 +33,7 @@
 		"@ducanh2912/next-pwa": "^10.2.9",
 		"@fingerprintjs/fingerprintjs-pro": "^3.11.12",
 		"@headout/aer": "headout/aer#f22c76901a15e74cf3bd46c358c36bb59376d414",
-		"@headout/aqua": "1.89.3",
+		"@headout/aqua": "1.90.0",
 		"@headout/brok": "1.2.1",
 		"@headout/eevee": "4.5.3",
 		"@headout/espeon": "2.24.5",
