@@ -32,6 +32,7 @@ const SearchInput = ({
 	setSessionToken,
 	isMobile,
 	showPickupAvailable,
+	inputRef,
 }: TSearchInputProps) => {
 	const {
 		selectedLocation,
@@ -48,6 +49,7 @@ const SearchInput = ({
 		>
 			<Box className={pickupSearchInputContainerStyles}>
 				<Input
+					inputRef={inputRef}
 					placeholder={
 						strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
 							.SEARCH_PLACEHOLDER

@@ -24,7 +24,10 @@ import {
 	isPointInPolygon,
 	isPointInPolygons,
 	isPredefinedLocationPickup,
+	parseDistanceToMeters,
 } from 'Utils/pickupFieldCheckoutScreen';
+
+import { strings } from 'Constants/strings';
 
 import PickupSearchResultItemSkeletonLoader from './searchResultItemSkeletonLoader';
 
@@ -173,14 +176,24 @@ const PickupSearchResult = ({
 							const distanceMeters: number | undefined =
 								routeResult?.distanceMeters;
 
-							// if (distanceText) {
-							// 	distanceText = strings.formatString(strings.PICKUP_FIELD_CHECKOUT.PICKUP_SEARCH_RESULT.DISTANCE_TEXT, distanceText);
-							// }
+							const derivedMeters =
+								distanceMeters !== undefined &&
+								distanceMeters !== null
+									? distanceMeters
+									: parseDistanceToMeters(distanceText);
+
+							if (distanceText) {
+								distanceText = strings.formatString(
+									strings.PICKUP_FIELD_CHECKOUT
+										.PICKUP_SEARCH_RESULT.DISTANCE_TEXT,
+									distanceText,
+								);
+							}
 
 							return {
 								...loc,
 								distance: distanceText,
-								distanceMeters: distanceMeters,
+								distanceMeters: derivedMeters,
 							};
 						},
 					);
@@ -338,15 +351,17 @@ const PickupSearchResult = ({
 		let clonedPredefinedLocations = [...predefinedLocations];
 
 		clonedPredefinedLocations.sort((a, b) => {
-			if (a.distanceMeters && b.distanceMeters) {
-				return a.distanceMeters - b.distanceMeters;
+			const aHas =
+				a.distanceMeters !== undefined && a.distanceMeters !== null;
+			const bHas =
+				b.distanceMeters !== undefined && b.distanceMeters !== null;
+			if (aHas && bHas) {
+				return (
+					(a.distanceMeters as number) - (b.distanceMeters as number)
+				);
 			}
-			if (a.distanceMeters && !b.distanceMeters) {
-				return -1;
-			}
-			if (!a.distanceMeters && b.distanceMeters) {
-				return 1;
-			}
+			if (aHas && !bHas) return -1;
+			if (!aHas && bHas) return 1;
 			return 0;
 		});
 

@@ -2207,5 +2207,9 @@ export const DA = {
 			RELATIVE_TIME_RANGE:
 				'Du bliver hentet {0} - {1} før din oplevelse.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Læs mere',
+			READ_LESS: 'Læs mindre',
+		},
 	},
 };

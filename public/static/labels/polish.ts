@@ -2220,5 +2220,9 @@ export const PL = {
 			RELATIVE_TIME_RANGE:
 				'Odbiór odbędzie się {0} - {1} przed rozpoczęciem wycieczki.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Czytaj więcej',
+			READ_LESS: 'Czytaj mniej',
+		},
 	},
 };

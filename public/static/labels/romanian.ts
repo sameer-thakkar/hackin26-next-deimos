@@ -2221,5 +2221,9 @@ export const RO = {
 			RELATIVE_TIME_RANGE:
 				'Veți fi preluat cu {0} – {1} înainte de experiență.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Citiți mai mult',
+			READ_LESS: 'Citește mai puțin',
+		},
 	},
 };

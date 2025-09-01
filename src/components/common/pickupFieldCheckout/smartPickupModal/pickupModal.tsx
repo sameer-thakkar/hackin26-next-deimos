@@ -38,6 +38,7 @@ const PickupModal = ({
 		setHideMap,
 		confirmedLocation,
 		selectedLocation,
+		setSearchQuery,
 	} = usePickupContext();
 	const modalRef = useRef<TModalRef>(null);
 	const hasSetInitialLocation = useRef(false);
@@ -66,7 +67,10 @@ const PickupModal = ({
 
 	return (
 		<Box
-			onClick={() => setShowPickupSlide(false)}
+			onClick={() => {
+				setShowPickupSlide(false);
+				setSearchQuery('');
+			}}
 			className={pickupModalOverlayStyles}
 		>
 			<Modal
@@ -102,6 +106,7 @@ const PickupModal = ({
 							className={pickupSlideCloseButtonStyles}
 							onClick={() => {
 								setShowPickupSlide(false);
+								setSearchQuery('');
 								if (isAreaLocationPickup(pickupLocationField)) {
 									setHideMap(false);
 								}

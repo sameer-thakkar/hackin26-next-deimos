@@ -3765,5 +3765,9 @@ export const DE = {
 			RELATIVE_TIME_RANGE:
 				'Sie werden {0} bis {1} Minuten vor Beginn Ihres Erlebnisses abgeholt.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Weiterlesen',
+			READ_LESS: 'Weniger lesen',
+		},
 	},
 };

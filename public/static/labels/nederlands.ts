@@ -3226,5 +3226,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			RELATIVE_TIME_RANGE:
 				'Je wordt {0} - {1} minuten voor de ervaring opgehaald.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Lees meer',
+			READ_LESS: 'Lees minder',
+		},
 	},
 };

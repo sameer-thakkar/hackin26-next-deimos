@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 
+import { strings } from '@headout/aqua';
 import { Banner, Box, Icon, Link, Text } from '@headout/eevee';
 import MinusIcon from '@headout/onix/web/ui/symbols/stroke/Minus';
 import PlusIcon from '@headout/onix/web/ui/symbols/stroke/Plus';
@@ -76,7 +77,11 @@ const GlobaNotes = ({ isMobile }: { isMobile: boolean }) => {
 									as='button'
 									size={isMobile ? 'small' : 'regular'}
 									text={
-										isExpanded ? 'Read less' : 'Read more'
+										isExpanded
+											? strings.PICKUP_FIELD_CHECKOUT
+													.GLOBAL_NOTES.READ_LESS
+											: strings.PICKUP_FIELD_CHECKOUT
+													.GLOBAL_NOTES.READ_MORE
 									}
 									onClick={handleReadMore}
 									underline={false}

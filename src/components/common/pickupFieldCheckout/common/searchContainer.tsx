@@ -25,6 +25,35 @@ import { isPredefinedLocationPickup } from 'Utils/pickupFieldCheckoutScreen';
 
 import { strings } from 'Constants/strings';
 
+function useIOSNoBounceFocus(inputRef: React.RefObject<HTMLInputElement>) {
+	useEffect(() => {
+		const el = inputRef.current;
+		if (!el) return;
+
+		// On iOS, prevent Safari's built-in "pan to focus" and do our own focus.
+		const onTouchStartCapture = (e: TouchEvent) => {
+			e.preventDefault(); // stop Safari from auto-scrolling/panning
+
+			try {
+				(el as any).focus({ preventScroll: true });
+			} catch {
+				el.focus();
+			}
+		};
+
+		el.addEventListener('touchstart', onTouchStartCapture, {
+			capture: true,
+			passive: false,
+		});
+
+		return () => {
+			el.removeEventListener('touchstart', onTouchStartCapture, {
+				capture: true,
+			} as any);
+		};
+	}, [inputRef]);
+}
+
 const SearchContainer = ({ isMobile = false }: TSearchContainerProps) => {
 	const {
 		hideMap,
@@ -36,6 +65,7 @@ const SearchContainer = ({ isMobile = false }: TSearchContainerProps) => {
 		setShowPredictions,
 		searchQuery,
 		setSearchQuery,
+		searchInputRef,
 	} = usePickupContext();
 
 	const [isSearchInputFocused, setIsSearchInputFocused] = useState(false);
@@ -55,6 +85,18 @@ const SearchContainer = ({ isMobile = false }: TSearchContainerProps) => {
 		);
 	const [showPickupAvailable, setShowPickupAvailable] = useState(true);
 	const [isHeaderVisible, setIsHeaderVisible] = useState(false);
+
+	useIOSNoBounceFocus(searchInputRef);
+
+	const dismissKeyboard = () => {
+		if (
+			searchInputRef.current &&
+			document.activeElement === searchInputRef.current
+		) {
+			searchInputRef.current.blur();
+			return;
+		}
+	};
 
 	const handleSearchQueryChange = (value: string) => {
 		setSearchQuery(value);
@@ -118,9 +160,21 @@ const SearchContainer = ({ isMobile = false }: TSearchContainerProps) => {
 				setSessionToken={setSessionToken}
 				isMobile={isMobile}
 				showPickupAvailable={showPickupAvailable}
+				inputRef={searchInputRef}
 			/>
 			<Conditional if={hideMap}>
-				<Box className={pickupResultsContainerStyles}>
+				<Box
+					className={pickupResultsContainerStyles}
+					onTouchStart={dismissKeyboard}
+					onPointerDown={dismissKeyboard}
+					onMouseDown={dismissKeyboard}
+					onTouchStartCapture={(
+						e: React.TouchEvent<HTMLDivElement>,
+					) => e.stopPropagation()}
+					onMouseDownCapture={(e: React.MouseEvent<HTMLDivElement>) =>
+						e.stopPropagation()
+					}
+				>
 					<Conditional
 						if={
 							selectedLocation?.invalidLocation &&

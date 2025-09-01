@@ -3821,5 +3821,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		LOCATE_ON_MAP: 'Localizar en el mapa',
 		VIEW_ON_MAP: 'Ver en el mapa',
+		GLOBAL_NOTES: {
+			READ_MORE: 'Leer más',
+			READ_LESS: 'Leer menos',
+		},
 	},
 };

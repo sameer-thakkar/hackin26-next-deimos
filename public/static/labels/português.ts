@@ -3847,5 +3847,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			RELATIVE_TIME_RANGE:
 				'Seu embarque acontecerá {0} - {1} antes da sua experiência.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Saiba mais',
+			READ_LESS: 'Leia menos',
+		},
 	},
 };

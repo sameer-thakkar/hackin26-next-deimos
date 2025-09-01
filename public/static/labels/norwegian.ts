@@ -2190,5 +2190,9 @@ export const NO = {
 			ABSOLUTE_TIME_RANGE: 'Du blir hentet mellom kl. {0} og {1}',
 			RELATIVE_TIME_RANGE: 'Du blir hentet {0} – {1} før opplevelsen.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Les mer',
+			READ_LESS: 'Les mindre',
+		},
 	},
 };

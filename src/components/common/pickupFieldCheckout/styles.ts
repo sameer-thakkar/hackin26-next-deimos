@@ -385,6 +385,22 @@ export const pickupResultItemContentStyles = css({
 		color: 'core.primary.purps',
 		'--location-star-color': 'var(--colors-core-primary-purps)',
 	},
+	// Disable hover effects on touch devices to prevent stuck hover states
+	'@media (hover: none) and (pointer: coarse)': {
+		'&:hover [data-id="icon-container"]': {
+			backgroundColor: 'core.grey.100',
+			color: 'inherit',
+			'--location-star-color': 'inherit',
+		},
+	},
+	// Additional touch device handling to prevent hover state persistence
+	'@media (hover: none)': {
+		'&:hover [data-id="icon-container"]': {
+			backgroundColor: 'core.grey.100',
+			color: 'inherit',
+			'--location-star-color': 'inherit',
+		},
+	},
 });
 
 export const pickupResultIconStyles = css({
@@ -400,6 +416,13 @@ export const pickupResultIconStyles = css({
 	'&[data-selected="true"]': {
 		backgroundColor: 'core.purps.20',
 		color: 'core.primary.purps',
+	},
+	// Reset hover state on touch devices
+	'@media (hover: none)': {
+		'&:hover': {
+			backgroundColor: 'core.grey.100',
+			color: 'inherit',
+		},
 	},
 });
 

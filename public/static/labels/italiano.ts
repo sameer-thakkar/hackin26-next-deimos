@@ -3829,5 +3829,9 @@ export const IT = {
 			RELATIVE_TIME_RANGE:
 				'Il prelievo avverrà {0} - {1} prima della tua esperienza.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Leggi Tutto',
+			READ_LESS: 'Leggi di meno',
+		},
 	},
 };

@@ -2220,5 +2220,9 @@ export const RU = {
 			RELATIVE_TIME_RANGE:
 				'Вас заберут за {0} - {1} до начала мероприятия.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Читать далее',
+			READ_LESS: 'Читать меньше',
+		},
 	},
 };

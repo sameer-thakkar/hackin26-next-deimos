@@ -291,6 +291,7 @@ export const AreaLocationPicker = ({
 			}
 		} else if (mapRef.current && boundaries?.length > 0) {
 			getMapBounds(mapRef.current, boundaries);
+			markersRef.current = clearMarkers(markersRef.current);
 		}
 	}, [selectedLocation, boundaries]);
 

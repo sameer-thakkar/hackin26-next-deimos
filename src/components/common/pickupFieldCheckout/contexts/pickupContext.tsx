@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { createContext, useContext, useReducer } from 'react';
+import { createContext, useContext, useReducer, useRef } from 'react';
 import type { Booking, UserField } from 'src/types/booking';
 import type { Pricing } from 'src/types/pricing';
 
@@ -118,6 +118,7 @@ interface PickupContextProps extends State {
 	setShowPredictions: (show: boolean) => void;
 	setIsInitialModalOpen: (isInitial: boolean) => void;
 	setSearchQuery: (query: string) => void;
+	searchInputRef: React.RefObject<HTMLInputElement>;
 }
 
 const PickupContext = createContext<PickupContextProps>({} as any);
@@ -128,6 +129,7 @@ export const PickupContextProvider = ({
 	children: ReactNode;
 }) => {
 	const [state, dispatch] = useReducer(reducer, initialState);
+	const searchInputRef = useRef<HTMLInputElement | null>(null);
 
 	const setShowPickupSlide = (show: boolean) =>
 		dispatch({
@@ -175,6 +177,7 @@ export const PickupContextProvider = ({
 				setShowPredictions,
 				setIsInitialModalOpen,
 				setSearchQuery,
+				searchInputRef,
 			}}
 		>
 			{children}

@@ -42,6 +42,27 @@ const SlideCommonContent = ({
 	const [frozenSelectedLocation, setFrozenSelectedLocation] =
 		useState(selectedLocation);
 
+	// Prevent scroll and gesture events from propagating to parent SwipeSheet
+	const handleContentScroll = (e: React.UIEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+	};
+
+	const handleTouchStart = (e: React.TouchEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+	};
+
+	const handleTouchMove = (e: React.TouchEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+	};
+
+	const handleMouseDown = (e: React.MouseEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+	};
+
+	const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+		e.stopPropagation();
+	};
+
 	useEffect(() => {
 		if (selectedLocation) {
 			if (confirmationState === CONFIRMATION_STATE.HIDDEN) {
@@ -81,6 +102,11 @@ const SlideCommonContent = ({
 					? pickupSlideContentMobileStyles
 					: pickupSlideContentStyles
 			}
+			onScroll={handleContentScroll}
+			onTouchStart={handleTouchStart}
+			onTouchMove={handleTouchMove}
+			onMouseDown={handleMouseDown}
+			onMouseMove={handleMouseMove}
 		>
 			<Box
 				className={

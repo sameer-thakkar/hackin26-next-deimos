@@ -3379,5 +3379,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			RELATIVE_TIME_RANGE:
 				'You will be picked up {0} - {1} before your experience.',
 		},
+		PICKUP_SEARCH_RESULT: {
+			DISTANCE_TEXT: '{0} away',
+		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Read more',
+			READ_LESS: 'Read less',
+		},
 	},
 };

@@ -206,4 +206,5 @@ export type TSearchInputProps = {
 	) => void;
 	isMobile: boolean;
 	showPickupAvailable: boolean;
+	inputRef: React.RefObject<HTMLInputElement>;
 };

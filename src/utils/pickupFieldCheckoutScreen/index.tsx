@@ -273,3 +273,26 @@ export const getAddressContent = (
 
 	return addressContent;
 };
+
+export const parseDistanceToMeters = (
+	distanceText?: string,
+): number | undefined => {
+	if (!distanceText) {
+		return undefined;
+	}
+	try {
+		const match = distanceText.trim().match(/([\d.,]+)\s*(km|m)/i);
+		if (!match) {
+			return undefined;
+		}
+		const numericText = match[1].replace(',', '.');
+		const unit = match[2].toLowerCase();
+		const value = parseFloat(numericText);
+		if (Number.isNaN(value)) {
+			return undefined;
+		}
+		return unit === 'km' ? Math.round(value * 1000) : Math.round(value);
+	} catch {
+		return undefined;
+	}
+};

@@ -3886,5 +3886,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			RELATIVE_TIME_RANGE:
 				'Vous serez pris·e en charge {0} à {1} minutes avant le début de votre expérience',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'En savoir plus',
+			READ_LESS: 'Lire moins',
+		},
 	},
 };

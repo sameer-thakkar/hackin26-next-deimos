@@ -2210,5 +2210,9 @@ export const TR = {
 			RELATIVE_TIME_RANGE:
 				'Deneyiminizden {0} - {1} önce servisle alınacaksınız.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Devamını oku',
+			READ_LESS: 'Daha az görüntüle',
+		},
 	},
 };

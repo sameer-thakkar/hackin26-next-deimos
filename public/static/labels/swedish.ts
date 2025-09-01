@@ -2201,5 +2201,9 @@ export const SV = {
 			RELATIVE_TIME_RANGE:
 				'Du blir upphämtad {0}–{1} före din upplevelse.',
 		},
+		GLOBAL_NOTES: {
+			READ_MORE: 'Läs mer',
+			READ_LESS: 'Visa mindre',
+		},
 	},
 };

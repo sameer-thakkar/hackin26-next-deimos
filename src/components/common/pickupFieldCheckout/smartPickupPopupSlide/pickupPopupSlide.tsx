@@ -15,7 +15,7 @@ import type { TPickupPopupSlideProps } from 'Components/common/pickupFieldChecko
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
+import { usePickupBodyScrollLock } from 'Hooks/usePickupBodyScrollLock';
 import { isAreaLocationPickup } from 'Utils/pickupFieldCheckoutScreen';
 
 import { strings } from 'Constants/strings';
@@ -32,17 +32,25 @@ const PickupPopupSlide = ({
 		pickupLocationField,
 		confirmedLocation,
 		setHideMap,
+		setSearchQuery,
+		searchInputRef,
 	} = usePickupContext();
 	const contentWrapperRef = useRef<HTMLDivElement>(null);
 	const mainSwipeSheetContainerRef = useRef<HTMLDivElement>(null);
 
-	// Prevent background scrolling when SwipeSheet is open
-	useBodyScrollLock(showPickupSlide);
+	// Prevent background scrolling when SwipeSheet is open (pickups only)
+	usePickupBodyScrollLock(showPickupSlide);
 
 	const handleSwipeSheetOpen = (bool: boolean) => {
 		if (!bool) {
 			setShowPickupSlide(false);
+			setSearchQuery('');
 		}
+	};
+
+	// Prevent scroll events from propagating to parent SwipeSheet
+	const handleContentScroll = (e: React.UIEvent<HTMLDivElement>) => {
+		e.stopPropagation();
 	};
 
 	useEffect(() => {
@@ -66,6 +74,27 @@ const PickupPopupSlide = ({
 					<div
 						className={pickupSwipeSheetContainerStyles}
 						ref={mainSwipeSheetContainerRef}
+						onScroll={handleContentScroll}
+						onTouchStartCapture={e => {
+							if (
+								searchInputRef?.current &&
+								document.activeElement ===
+									searchInputRef.current &&
+								e.target !== searchInputRef.current
+							) {
+								searchInputRef.current.blur();
+							}
+						}}
+						onMouseDownCapture={e => {
+							if (
+								searchInputRef?.current &&
+								document.activeElement ===
+									searchInputRef.current &&
+								e.target !== searchInputRef.current
+							) {
+								searchInputRef.current.blur();
+							}
+						}}
 					>
 						<Box className={pickupSlideHeaderStyles}>
 							<Box className={pickupSlideHeaderContentStyles}>

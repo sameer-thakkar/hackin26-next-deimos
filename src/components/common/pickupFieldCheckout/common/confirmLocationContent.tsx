@@ -417,7 +417,9 @@ const ConfirmLocationContent = ({
 				</RenderOneOf>
 				<Conditional
 					if={
-						isMobile && (selectedLocation?.invalidLocation || false)
+						isMobile &&
+						(selectedLocation?.invalidLocation || false) &&
+						isAreaLocationPickup(pickupLocationField)
 					}
 				>
 					<Text textStyle='para.regular' color='core.warningred.600'>
