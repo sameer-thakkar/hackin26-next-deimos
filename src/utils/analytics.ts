@@ -480,6 +480,7 @@ export const setCustomDimensions = (values: any) => {
 		layoutType,
 		countryName,
 		cityDisplayName,
+		experimentId,
 	} = values;
 	const dimensionsMap = {
 		[ANALYTICS_PROPERTIES.PLATFORM_NAME]: platform,
@@ -510,6 +511,7 @@ export const setCustomDimensions = (values: any) => {
 		[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: subCategoryName,
 		[ANALYTICS_PROPERTIES.AVERAGE_RATING]: averageRating,
 		[ANALYTICS_PROPERTIES.NO_OF_REVIEWS]: reviewCount,
+		[ANALYTICS_PROPERTIES.EXPERIMENT_ID]: experimentId,
 		[ANALYTICS_PROPERTIES.GOOGLE_REMARKETING.DRM_CUSTOM_PARAMS]: {
 			[ANALYTICS_PROPERTIES.CITY]: currentCity,
 			[ANALYTICS_PROPERTIES.LANGUAGE]: currentLanguage,

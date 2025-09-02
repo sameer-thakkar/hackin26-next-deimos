@@ -422,6 +422,7 @@ export const COOKIE = {
 	RETRY_PAYMENT_FAILURE_URL: 'retry-payment-failure-url',
 	RETRY_PAYMENT_FAILURE_MESSAGE: 'retry-payment-failure-message',
 	MIXPANEL_REPLAY: 'mixpanel-replay',
+	EXPERIMENT_ID: 'headout-exp-id',
 };
 
 export const PROMOTION_TYPES = {

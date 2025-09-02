@@ -9,6 +9,7 @@ export const ANALYTICS_PROPERTIES = {
 	MONTH: 'Month',
 	EXPERIENCE_TIME: 'Experience Time',
 	EXPERIENCE_DATE: 'Experience Date',
+	EXPERIMENT_ID: 'headout-exp-id',
 	RANKING: 'Ranking',
 	SEAT: {
 		NUMBER: 'Seat Number',

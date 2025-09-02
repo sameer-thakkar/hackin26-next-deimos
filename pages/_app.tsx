@@ -694,6 +694,7 @@ class AppElementsClass extends App<Props> {
 			currencyCode: currencyCode ?? defaultCityCurrencyCode,
 			countryName,
 			countryDisplayName: displayName,
+			experimentId: cookies[COOKIE.EXPERIMENT_ID],
 			...pageSpecificProperties,
 		});
 	};
