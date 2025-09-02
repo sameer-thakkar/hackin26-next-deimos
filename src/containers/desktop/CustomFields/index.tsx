@@ -1122,7 +1122,11 @@ const CustomPickupLocationForm = memo<{
 
 CustomPickupLocationForm.displayName = 'CustomPickupLocationForm';
 
-const CustomFieldsDesktop = () => {
+const CustomFieldsDesktop = ({
+	addExtraMargin = false,
+}: {
+	addExtraMargin?: boolean;
+}) => {
 	const { booking, pricing, id } = useBookingState();
 	const { schema } = useCustomFieldsData();
 
@@ -1136,20 +1140,23 @@ const CustomFieldsDesktop = () => {
 		}
 	}, [booking?.bookingStatus, id]);
 
-	const addExtraMargin = true;
-	const remainingCustomerFieldsForm = true;
+	const hasRemainingCustomerFields = useMemo(() => {
+		if (!schema || Object.keys(schema).length === 0) {
+			return false;
+		}
 
-	const hasSecondaryForms = useMemo(() => {
+		// Check if there are secondary passengers (beyond index 0)
 		const secondarySchemas = Object.entries(schema).filter(
 			([paxIndex]) => Number(paxIndex) > 0,
 		);
+
 		return secondarySchemas.length > 0;
 	}, [schema]);
 
 	return (
 		<Box>
 			<RenderOneOf
-				positionalConditions={[Boolean(remainingCustomerFieldsForm)]}
+				positionalConditions={[Boolean(hasRemainingCustomerFields)]}
 			>
 				<FormSectionHeading
 					title={strings.CPUD_ENTER_DETAILS}
@@ -1183,7 +1190,7 @@ const CustomFieldsDesktop = () => {
 						<Box>
 							<PrimaryCustomerForm
 								schema={schema}
-								showTitle={hasSecondaryForms}
+								showTitle={hasRemainingCustomerFields}
 								booking={booking}
 							/>
 						</Box>

@@ -1195,7 +1195,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			!this.shouldSkipPaxSelection();
 
 		if (!this.isCombo && isUserFieldsRevampExperiment) {
-			return <CustomFieldsDesktop />;
+			return (
+				<CustomFieldsDesktop addExtraMargin={showPaxSelectionElem} />
+			);
 		}
 
 		return (
