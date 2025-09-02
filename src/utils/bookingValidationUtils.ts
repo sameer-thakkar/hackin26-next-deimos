@@ -1,4 +1,4 @@
-import { parsePhoneNumberFromString } from 'libphonenumber-js/mobile';
+import { parsePhoneNumberFromString } from 'libphonenumber-js';
 
 import { getCommonTourUserFields } from 'Utils/bookingUtils';
 import { isCardBinAllowed } from 'Utils/cardUtils';
