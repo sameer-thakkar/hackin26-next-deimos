@@ -2040,6 +2040,7 @@ export const IT = {
 		Inoltre, se non diversamente concordato, i biglietti non possono essere offerti o utilizzati per scopi pubblicitari o promozionali, come ad esempio per lotteria.
 		Un biglietto privo del numero di serie di Disneyland® Paris non sarà valido.
 		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenze L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-22-3405, 3420, 3421, 3422 e 3454 e L-R-25-2587 e 2588.`,
+		SELECTED_OPTION: 'Opzione selezionata',
 	},
 
 	BROWSE_BY_THEMES: {

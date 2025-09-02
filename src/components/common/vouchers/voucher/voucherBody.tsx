@@ -297,15 +297,36 @@ const VoucherBody = ({
 					>
 						{tourGroupHeadingDisplay}
 					</NewLH2>
-					<Text
-						mt='space.4'
-						textStyle={'para.regular'}
-						color='semantic.text.grey.2'
-						data-testid='qaid-tour-name'
-						className={cx('tour-name', css({ fontSize: '14px' }))}
+					<div
+						className={css({
+							display: 'flex',
+							flexDirection: 'row',
+							alignItems: 'center',
+							marginTop: '4px',
+						})}
 					>
-						{tourName}
-					</Text>
+						<Text
+							textStyle={'ui.label.medium'}
+							color='semantic.text.grey.3'
+							className={cx(
+								'tour-name',
+								css({ fontSize: '15px' }),
+							)}
+						>
+							{`${strings.VOUCHER.SELECTED_OPTION}`}
+						</Text>
+						<Text
+							data-testid='qaid-tour-name'
+							textStyle={'ui.label.medium'}
+							color='semantic.text.grey.3'
+							className={cx(
+								'tour-name',
+								css({ fontSize: '15px', fontWeight: '500' }),
+							)}
+						>
+							{`: ${tourName}`}
+						</Text>
+					</div>
 				</div>
 
 				<Conditional if={vendorImage}>
@@ -320,8 +341,10 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-			<VoucherPaxDetails data-testid='qaid-voucher-pax-details'>
-				<hr className='my-24' />
+			<VoucherPaxDetails
+				data-testid='qaid-voucher-pax-details'
+				className={css({ marginTop: '24px' })}
+			>
 				<Conditional if={!!calloutInstructionsHtml && !hideCallout}>
 					<CalloutBanner
 						type={CalloutBannerTypes.isHTMLBasedContent}

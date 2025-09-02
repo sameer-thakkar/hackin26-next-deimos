@@ -1559,6 +1559,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		Bovendien mogen de tickets, tenzij anders overeengekomen, niet worden aangeboden of gebruikt voor reclame- of promotiedoeleinden, d.w.z. loterijgebruik.
 		Een ticket zonder serienummer van Disneyland® Paris is ongeldig.
 		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenties L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 en 4484, L-D-22-3405, 3420, 3421, 3422 en 3454 en L-R-25-2587 en 2588.`,
+		SELECTED_OPTION: 'Geselecteerde optie',
 	},
 
 	BROWSE_BY_THEMES: {

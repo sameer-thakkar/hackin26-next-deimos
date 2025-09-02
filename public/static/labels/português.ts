@@ -2023,6 +2023,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		PRICE: 'Preço',
 		DISCLAIMER_PARAGRAPH:
 			'Este ingresso permite a entrada de uma pessoa no(s) parque(s) ou no evento indicado acima.  Ele é válido somente para a(s) data(s) indicada(s).\n\t\tUm ingresso sem data não garante o acesso ao(s) parque(s) no caso dele(s) estar(em) lotado(s) naquele dia.\n\t\tA pessoa se responsabiliza pelo cumprimento das Regras de Procedimento de cada zona afixadas na entrada.\n\t\tÉ proibido revender o ingresso, a menos que autorizado.\n\t\tAlém disso, salvo acordo em contrário, os ingressos não devem ser oferecidos ou usados para fins publicitários ou promocionais, como por exemplo, uso em loteria.\n\t\tUm ingresso que não tenha um número de série da Disneyland® Paris será inválido.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licenças L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 e 4484, L-D-22-3405, 3420, 3421, 3422 e 3454 e L-R-25-2587 e 2588.',
+		SELECTED_OPTION: 'Opções selecionadas',
 	},
 
 	BROWSE_BY_THEMES: {

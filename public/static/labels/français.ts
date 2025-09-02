@@ -2053,6 +2053,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		En outre, sauf accord contraire, les billets ne peuvent pas être offerts ou utilisés à des fins publicitaires ou promotionnelles, par exemple dans le cadre d'une loterie.
 		Un billet ne comportant pas de numéro de série Disneyland® Paris ne sera pas valable.
 		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licences L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 et 4484, L-D-22-3405, 3420, 3421, 3422 et 3454 et L-R-25-2587 et 2588.`,
+		SELECTED_OPTION: 'Option sélectionnée',
 	},
 
 	BROWSE_BY_THEMES: {

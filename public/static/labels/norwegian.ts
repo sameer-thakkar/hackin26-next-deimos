@@ -1399,6 +1399,7 @@ export const NO = {
 		PRICE: 'Pris',
 		DISCLAIMER_PARAGRAPH:
 			'Denne billetten gir én person adgang til parken(e) eller arrangementet som er angitt ovenfor.  Den er kun gyldig for de(n) angitte datoen(e).\n\t\tEn udatert billett garanterer ikke adgang til parken(e) dersom parken(e) er overfylt den aktuelle dagen.\n\t\tPersonen forplikter seg til å overholde reglementet for hver sone som er oppslått ved inngangen.\n\t\tDet er forbudt å videreselge billetten uten tillatelse.\n\t\tMed mindre annet er avtalt, må billettene heller ikke tilbys eller brukes til reklame- eller salgsfremmende formål, f.eks. lotteribruk.\n\t\tEn billett som ikke har et serienummer fra Disneyland® Paris, er ikke gyldig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Lisensene L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 og 4484, L-D-22-3405, 3420, 3421, 3422 og 3454 og L-R-25-2587 og 2588.',
+		SELECTED_OPTION: 'Valgt alternativ',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Vis alle {0}',

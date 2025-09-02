@@ -1406,6 +1406,7 @@ export const TR = {
 		PRICE: 'Fiyat',
 		DISCLAIMER_PARAGRAPH:
 			'Bu biletle bir kişi yukarıda belirtilen park(lar)a veya etkinliğe giriş yapabilir.  Yalnızca belirtilen tarih(ler) için geçerlidir.\n\t\tTarihsiz bir bilet, parkın o gün kalabalık olması durumunda park(lar)a erişimi garanti etmez.\n\t\tKişi, her alanın girşinde asılı olan Prosedür Kurallarına uyma sorumluluğunu üstlenir.\n\t\tİzin verilmediği sürece biletin yeniden satılması yasaktır.\n\t\tAyrıca, aksi kararlaştırılmadıkça, biletler herhangi bir reklam veya promosyon amacıyla, örneğin piyango kullanımı için teklif edilemez veya kullanılamaz.\n\t\tDisneyland® Paris seri numarasına sahip olmayan biletler geçersiz olacaktır.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Lisanslar L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 ve 4484, L-D-22-3405, 3420, 3421, 3422 ve 3454 ve L-R-25-2587 ve 2588.',
+		SELECTED_OPTION: 'Seçilen seçenek',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Tümünü görüntüle {0}',

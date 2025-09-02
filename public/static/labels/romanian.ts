@@ -1419,6 +1419,7 @@ export const RO = {
 		PRICE: 'Preț',
 		DISCLAIMER_PARAGRAPH:
 			'Acest bilet permite accesul unei persoane în parcul (parcurile) sau la evenimentul indicat mai sus.  Acesta este valabil numai pentru data (datele) indicată (indicate).\n\t\tUn bilet nedatat nu garantează accesul în parc(uri) în cazul în care parcul este aglomerat în ziua respectivă.\n\t\tPersoana își asumă responsabilitatea de a respecta regulamentul de procedură al fiecărei zone afișat la intrare.\n\t\tEste interzisă revânzarea biletului, cu excepția cazului în care dețineți autorizație pentru a face acest lucru.\n\t\tÎn plus, fără acord prealabil, biletele nu pot fi utilizate sau oferite în scopuri publicitare sau promoționale, cum ar fi utilizarea lor în loterii.\n\t\tUn bilet care nu are un număr de serie Disneyland® Paris nu va fi valabil.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licențele L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 și 4484, L-D-22-3405, 3420, 3421, 3422 și 3454 și L-R-25-2587 și 2588.',
+		SELECTED_OPTION: 'Opțiune selectată',
 	},
 	BROWSE_BY_THEMES: {
 		VIEW_ALL_CATEGORY: 'Vizionare toate {0}',

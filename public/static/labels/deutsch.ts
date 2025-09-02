@@ -1943,6 +1943,7 @@ export const DE = {
 		PRICE: 'Preis',
 		DISCLAIMER_PARAGRAPH:
 			'Dieses Ticket berechtigt eine Person zum Eintritt in den/die Park(s) oder die oben angegebene Veranstaltung.  Das Ticket ist nur für das/die angegebene/n Datum/Daten gültig.\n\t\tEin nicht datiertes Ticket garantiert nicht den Zugang zu den Parks, falls der Park an diesem Tag überfüllt ist.\n\t\tDie Besucher verpflichten sich, die am Eingang ausgehängte Geschäftsordnung der jeweiligen Zone einzuhalten.\n\t\tEs ist verboten, das Ticket ohne Genehmigung weiterzuverkaufen.\n\t\tDarüber hinaus dürfen die Tickets, sofern nicht anders vereinbart, nicht zu Werbe- oder Verkaufsförderungszwecken angeboten oder verwendet werden, d. h. nicht für Gewinnspiele.\n\t\tEin Ticket ohne Seriennummer von Disneyland® Paris ist ungültig.\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licences L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 and 4484, L-D-22-3405, 3420, 3421, 3422 and 3454 and L-R-25-2587 and 2588.',
+		SELECTED_OPTION: 'Ausgewählte Option',
 	},
 
 	BROWSE_BY_THEMES: {
