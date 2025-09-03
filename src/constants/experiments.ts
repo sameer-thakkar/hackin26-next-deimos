@@ -59,7 +59,6 @@ const COMBO_SCRATCH_PRICE_EXPERIMENT = 'Combo Scratch Price Experiment';
 const BROADWAY_SELECT_PAGE_REVAMP = 'Broadway Select Page Revamp';
 const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
-const TOFU_CITY_PAGE_M5 = 'Tofu City Page Revamp M5';
 const DROPS_EXPERIMENT = 'Drops Experiment';
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
 
@@ -86,7 +85,6 @@ export const EXPERIMENT_NAMES = {
 	SELECT_FLOW_EXPERIMENT,
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
-	TOFU_CITY_PAGE_M5,
 	USER_FIELDS_REVAMP,
 };
 
@@ -190,11 +188,6 @@ export const EXPERIMENTS = {
 		SELECT_SCREEN_PAX,
 		[VARIANTS.TREATMENT, VARIANTS.CONTROL],
 		[0, 100],
-	),
-	[TOFU_CITY_PAGE_M5]: new Experiment(
-		TOFU_CITY_PAGE_M5,
-		[VARIANTS.CITY_PAGE_OLD, VARIANTS.CITY_PAGE_REVAMPED],
-		[50, 50],
 	),
 	[USER_FIELDS_REVAMP]: new Experiment(
 		USER_FIELDS_REVAMP,
