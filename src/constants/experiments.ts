@@ -192,7 +192,7 @@ export const EXPERIMENTS = {
 	[USER_FIELDS_REVAMP]: new Experiment(
 		USER_FIELDS_REVAMP,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
-		[0, 100],
+		[100, 0],
 	),
 	USER_RECORDING_SCRIPT_RANDOMIZATION: new Experiment(
 		'user_recording_script_randomization',
