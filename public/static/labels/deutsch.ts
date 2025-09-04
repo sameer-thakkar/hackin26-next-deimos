@@ -800,7 +800,7 @@ export const DE = {
 	PMPCMN_PAYMENT_DETAILS: 'Zahlungsdaten eingeben',
 	PMPCMN_LIKELY_TO_SELL_OUT: 'Bald ausverkauft',
 	TERMS_AND_CONDITION:
-		'Wenn Sie fortfahren, stimmen Sie unseren {0}, {1}, und unserer {2} zu.',
+		'Wenn Sie fortfahren, stimmen Sie unseren {0}, unserer {1} und unserer {2} zu.',
 
 	PMPCMN_PHONE_NO_ERROR: 'Bitte eine gültige Telefonnummer angeben',
 	PMPCMN_NUMBER_ERROR: 'Geben Sie einen gültigen numerischen Wert ein',
