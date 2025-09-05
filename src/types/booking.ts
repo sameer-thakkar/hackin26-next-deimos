@@ -125,7 +125,7 @@ export type UserField = {
 	address?: string;
 	latitude?: number;
 	longitude?: number;
-	locationConfig?: LocationConfig;
+	locationConfig?: LocationConfig | null;
 };
 
 export type LocationConfig = {
@@ -135,7 +135,7 @@ export type LocationConfig = {
 	predefinedLocations?: PredefinedLocation[];
 	boundaries?: Boundary[];
 	timingType?: string;
-	note?: PickupLocationNote;
+	note?: PickupLocationNote | null;
 };
 
 export type PredefinedLocation = {
@@ -144,8 +144,8 @@ export type PredefinedLocation = {
 	longitude: number;
 	displayName: string;
 	address: string;
-	timingConfig?: TimingConfig;
-	note?: PickupLocationNote;
+	timingConfig?: TimingConfig | null;
+	note?: PickupLocationNote | null;
 };
 
 export type Boundary = {
@@ -157,8 +157,8 @@ export type Boundary = {
 	};
 	isPlace: boolean;
 	displayName: string;
-	timingConfig?: TimingConfig;
-	note?: PickupLocationNote;
+	timingConfig?: TimingConfig | null;
+	note?: PickupLocationNote | null;
 };
 
 export type TimingConfig = {
@@ -170,6 +170,6 @@ export type TimingConfig = {
 };
 
 export type PickupLocationNote = {
-	content: string | null;
-	language: string | null;
+	content?: string | null;
+	language?: string | null;
 };

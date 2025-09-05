@@ -67,7 +67,10 @@ export const AreaLocationPicker = ({
 		map: google.maps.Map,
 	) => {
 		const customMarker = (
-			<Box className={pickupMapMarkerStyles} data-selected={true}>
+			<Box
+				className={pickupMapMarkerStyles}
+				data-selected={isInsidePolygon}
+			>
 				<RenderOneOf
 					positionalConditions={[isInsidePolygon, !isInsidePolygon]}
 				>

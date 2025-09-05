@@ -20,6 +20,8 @@ import {
 	pickupConfirmLocationItemStyles,
 	pickupConfirmLocationMobileNotesStyles,
 	pickupConfirmLocationMobileStyles,
+	pickupConfirmLocationNotesItemStyle,
+	pickupConfirmLocationNotesListStyle,
 	pickupConfirmLocationNotesStyles,
 	pickupConfirmLocationStyles,
 	pickupResultIconStyles,
@@ -155,7 +157,8 @@ const ConfirmLocationContent = ({
 		}
 	};
 
-	const getTimingContent = (timingConfig: TimingConfig | undefined) => {
+	const getTimingContent = (timingConfig: TimingConfig | null) => {
+		if (!timingConfig) return null;
 		const timingType = pickupLocationField?.locationConfig?.timingType;
 		const { startTime, endTime, minPeriod, maxPeriod } = timingConfig || {};
 
@@ -211,36 +214,82 @@ const ConfirmLocationContent = ({
 	const renderNotesBanner = (className?: string) => {
 		const note = selectedLocation?.note;
 		const timingConfig = selectedLocation?.timingConfig;
-		if ((!note || !note.content) && !timingConfig) return null;
-		if ((!note || !note.content) && !isMobile) return null;
 
 		const noteContent = note?.content;
-		const timingContent = getTimingContent(timingConfig);
+		const timingContent = getTimingContent(timingConfig ?? null);
+		const hasTiming = Boolean(timingContent);
+		const hasNote = Boolean(noteContent);
+
+		if (!hasNote && !hasTiming) return null;
 
 		return (
 			<Banner
 				content={
 					<Box>
-						<Conditional if={timingContent && isMobile}>
+						<Conditional if={hasTiming && hasNote}>
+							<ul
+								className={pickupConfirmLocationNotesListStyle({
+									isMobile,
+								})}
+							>
+								<li>
+									<Text
+										as='span'
+										textStyle={
+											isMobile
+												? 'ui.label.small.heavy'
+												: 'ui.label.regular.heavy'
+										}
+										color='core.grey.800'
+										className={
+											pickupConfirmLocationNotesItemStyle
+										}
+									>
+										{timingContent}
+									</Text>
+								</li>
+								<li>
+									<Text
+										as='span'
+										textStyle={
+											isMobile
+												? 'ui.label.small'
+												: 'ui.label.regular'
+										}
+										color='core.grey.800'
+										className={
+											pickupConfirmLocationNotesItemStyle
+										}
+									>
+										{noteContent}
+									</Text>
+								</li>
+							</ul>
+						</Conditional>
+						<Conditional if={hasTiming && !hasNote}>
 							<Text
+								as='span'
 								textStyle={
-									isMobile ? 'para.small' : 'para.regular'
+									isMobile
+										? 'ui.label.small.heavy'
+										: 'ui.label.regular.heavy'
 								}
 								color='core.grey.800'
 							>
-								{isMobile
-									? `• ${timingContent}`
-									: timingContent}
+								{timingContent}
 							</Text>
 						</Conditional>
-						<Conditional if={Boolean(noteContent)}>
+						<Conditional if={!hasTiming && hasNote}>
 							<Text
+								as='span'
 								textStyle={
-									isMobile ? 'para.small' : 'para.regular'
+									isMobile
+										? 'ui.label.small'
+										: 'ui.label.regular'
 								}
 								color='core.grey.800'
 							>
-								{isMobile ? `• ${noteContent}` : noteContent}
+								{noteContent}
 							</Text>
 						</Conditional>
 					</Box>
@@ -392,27 +441,15 @@ const ConfirmLocationContent = ({
 							textStyle='subheading.large'
 							className={ellipsisTextStyles}
 						>
-							{getAddressContent(
-								pickupLocationField,
-								selectedLocation,
-							)}
+							{selectedLocation?.displayName}
 						</Text>
-						<Conditional
-							if={Boolean(
-								selectedLocation &&
-									selectedLocation?.timingConfig,
-							)}
+						<Text
+							textStyle='ui.label.regular'
+							color='core.grey.800'
+							className={ellipsisTextStyles}
 						>
-							<Text
-								textStyle='ui.label.regular'
-								color='core.grey.800'
-								className={ellipsisTextStyles}
-							>
-								{getTimingContent(
-									selectedLocation?.timingConfig,
-								)}
-							</Text>
-						</Conditional>
+							{selectedLocation?.address}
+						</Text>
 					</Box>
 				</RenderOneOf>
 				<Conditional

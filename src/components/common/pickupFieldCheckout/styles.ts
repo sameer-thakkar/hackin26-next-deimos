@@ -564,6 +564,25 @@ export const pickupConfirmLocationMobileNotesStyles = css({
 	padding: 'space.12!',
 	maxHeight: 'fit-content!',
 });
+
+export const pickupConfirmLocationNotesListStyle = (props: {
+	isMobile: boolean;
+}) =>
+	css({
+		listStyle: 'disc',
+		paddingLeft: props.isMobile ? '16px' : '12px',
+		margin: 0,
+		'& > li': {
+			marginBottom: '4px',
+			'&::marker': {
+				fontSize: props.isMobile ? '8px' : '10px',
+			},
+		},
+	});
+
+export const pickupConfirmLocationNotesItemStyle = css({
+	display: 'inline',
+});
 /** Confirm location styles: End*/
 
 /** Map marker styles: Start*/
@@ -591,6 +610,7 @@ export const pickupFieldGlobalNotesContainerStyles = css({
 
 export const pickupFieldGlobalNotesBannerStyles = css({
 	padding: 'space.12!',
+	maxHeight: 'fit-content!',
 });
 
 export const pickupFieldGlobalNotesTextStyles = css({
