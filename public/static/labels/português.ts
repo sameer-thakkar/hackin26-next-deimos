@@ -2890,7 +2890,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		IF_YOU_ARE_SURE:
 			'Se você tem certeza, nós temos certeza. Apenas lembre-se de que nenhum reembolso é possível.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Apenas {0}% do preço total',
-		CHOSEN_BY_TRAVELERS: 'Escolhido por {0}K viajantes na semana passada',
+		CHOSEN_BY_TRAVELERS:
+			'Escolhido por centenas de viajantes na semana passada',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
 	},
 	CHOOSE_OPTION: 'Escolha uma opção',

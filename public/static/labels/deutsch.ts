@@ -2778,7 +2778,7 @@ export const DE = {
 		IF_YOU_ARE_SURE:
 			'Wenn Sie sicher sind, sind wir sicher. Denken Sie nur daran, dass keine Rückerstattung möglich ist.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Nur {0}% des Gesamtpreises',
-		CHOSEN_BY_TRAVELERS: 'Gewählt von {0}K Reisenden letzte Woche',
+		CHOSEN_BY_TRAVELERS: 'Gewählt von Hunderten Reisenden letzte Woche',
 		HEADOUT_PROTECTS: 'headout SCHÜTZT',
 	},
 	CHOOSE_OPTION: 'Option wählen',

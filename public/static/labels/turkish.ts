@@ -2030,7 +2030,7 @@ export const TR = {
 		IF_YOU_ARE_SURE:
 			'Emin iseniz, biz de eminiz. Sadece hiçbir iade mümkün olmadığını unutmayın.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Toplam fiyatın sadece %{0}',
-		CHOSEN_BY_TRAVELERS: 'Geçen hafta {0}K gezgin tarafından seçildi',
+		CHOSEN_BY_TRAVELERS: 'Geçen hafta yüzlerce gezgin tarafından seçildi',
 		HEADOUT_PROTECTS: 'headout KORUR',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

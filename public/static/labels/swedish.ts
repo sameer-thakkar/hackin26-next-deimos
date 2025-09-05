@@ -2028,7 +2028,7 @@ export const SV = {
 		IF_YOU_ARE_SURE:
 			'Om du är säker är vi säkra. Kom bara ihåg att ingen återbetalning är möjlig.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Endast {0}% av totalpriset',
-		CHOSEN_BY_TRAVELERS: 'Vald av {0}K resenärer förra veckan',
+		CHOSEN_BY_TRAVELERS: 'Vald av hundratals resenärer förra veckan',
 		HEADOUT_PROTECTS: 'headout SKYDAR',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

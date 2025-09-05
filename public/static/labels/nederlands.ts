@@ -2301,7 +2301,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		IF_YOU_ARE_SURE:
 			'Als je zeker bent, zijn wij zeker. Houd er alleen rekening mee dat geen terugbetaling mogelijk is.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Slechts {0}% van de totale prijs',
-		CHOSEN_BY_TRAVELERS: 'Gekozen door {0}K reizigers vorige week',
+		CHOSEN_BY_TRAVELERS: ' Gekozen door honderden reizigers vorige week',
 		HEADOUT_PROTECTS: 'headout BESCHERMT',
 	},
 	CHOOSE_OPTION: 'Kies een optie',

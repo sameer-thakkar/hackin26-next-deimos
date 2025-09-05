@@ -2045,7 +2045,7 @@ export const RO = {
 		IF_YOU_ARE_SURE:
 			'Dacă ești sigur, noi suntem siguri. Doar ține minte că nicio rambursare nu este posibilă.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Doar {0}% din prețul total',
-		CHOSEN_BY_TRAVELERS: 'Ales de {0}K călători săptămâna trecută',
+		CHOSEN_BY_TRAVELERS: 'Ales de sute de călători săptămâna trecută',
 		HEADOUT_PROTECTS: 'headout PROTEAZĂ',
 	},
 	TRUST_TOOLTIP_HEADER: 'Cum colectăm recenziile?',

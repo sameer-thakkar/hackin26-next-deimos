@@ -2904,7 +2904,8 @@ export const IT = {
 		IF_YOU_ARE_SURE:
 			'Se sei sicuro, noi siamo sicuri. Ricorda solo che non è possibile alcun rimborso.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del prezzo totale',
-		CHOSEN_BY_TRAVELERS: 'Scelto da {0}K viaggiatori la settimana scorsa',
+		CHOSEN_BY_TRAVELERS:
+			'Scelto da centinaia di viaggiatori la settimana scorsa',
 		HEADOUT_PROTECTS: 'headout PROTEGGE',
 	},
 	CHOOSE_OPTION: "Scegli un'opzione",

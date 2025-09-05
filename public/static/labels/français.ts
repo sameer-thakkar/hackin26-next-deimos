@@ -2943,7 +2943,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		IF_YOU_ARE_SURE:
 			"Si vous êtes sûr, nous sommes sûrs. Gardez juste à l'esprit qu'aucun remboursement n'est possible.",
 		ONLY_PERCENTAGE_OF_TOTAL: 'Seulement {0}% du prix total',
-		CHOSEN_BY_TRAVELERS: 'Choisi par {0}K voyageurs la semaine dernière',
+		CHOSEN_BY_TRAVELERS:
+			'Choisi par des centaines de voyageurs la semaine dernière',
 		HEADOUT_PROTECTS: 'headout PROTÈGE',
 	},
 	CHOOSE_OPTION: 'Choisissez une option',

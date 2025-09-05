@@ -2019,7 +2019,7 @@ export const NO = {
 		IF_YOU_ARE_SURE:
 			'Hvis du er sikker, er vi sikre. Husk bare at ingen refusjon er mulig.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Kun {0}% av totalprisen',
-		CHOSEN_BY_TRAVELERS: 'Valgt av {0}K reisende forrige uke',
+		CHOSEN_BY_TRAVELERS: 'Valgt av hundrevis av reisende forrige uke',
 		HEADOUT_PROTECTS: 'headout BESKYTTER',
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan samler vi inn anmeldelser?',

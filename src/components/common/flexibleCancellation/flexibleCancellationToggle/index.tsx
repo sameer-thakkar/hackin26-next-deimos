@@ -663,10 +663,7 @@ export const FlexibleCancellationToggle = ({
 					/>
 				</div>
 				<Text textStyle='ui.label.regular' color='semantic.text.grey.3'>
-					{strings.formatString(
-						strings.FLEXIBLE_CANCELLATION.CHOSEN_BY_TRAVELERS,
-						35,
-					)}
+					{strings.FLEXIBLE_CANCELLATION.CHOSEN_BY_TRAVELERS}
 				</Text>
 			</div>
 

@@ -2033,7 +2033,7 @@ export const DA = {
 		IF_YOU_ARE_SURE:
 			'Hvis du er sikker, er vi sikre. Husk bare, at ingen refusion er mulig.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Kun {0}% af totalprisen',
-		CHOSEN_BY_TRAVELERS: 'Valgt af {0}K rejsende sidste uge',
+		CHOSEN_BY_TRAVELERS: 'Valgt af hundreder af rejsende sidste uge',
 		HEADOUT_PROTECTS: 'headout BESKYTTER',
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan indsamler vi anmeldelser?',

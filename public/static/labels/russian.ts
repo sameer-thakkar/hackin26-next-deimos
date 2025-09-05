@@ -2042,7 +2042,8 @@ export const RU = {
 		IF_YOU_ARE_SURE:
 			'Если вы уверены, мы уверены. Просто помните, что никакой возврат невозможен.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Только {0}% от общей цены',
-		CHOSEN_BY_TRAVELERS: 'Выбрано {0}K путешественниками на прошлой неделе',
+		CHOSEN_BY_TRAVELERS:
+			'Выбрано сотнями путешественников на прошлой неделе',
 		HEADOUT_PROTECTS: 'headout ЗАЩИЩАЕТ',
 	},
 	TRUST_TOOLTIP_HEADER: 'Как мы собираем отзывы?',

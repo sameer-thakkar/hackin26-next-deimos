@@ -2916,7 +2916,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		IF_YOU_ARE_SURE:
 			'Si estás seguro, nosotros estamos seguros. Solo ten en cuenta que no es posible ningún reembolso.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del precio total',
-		CHOSEN_BY_TRAVELERS: 'Elegido por {0}K viajeros la semana pasada',
+		CHOSEN_BY_TRAVELERS: 'Elegido por cientos de viajeros la semana pasada',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
 	},
 	CHOOSE_OPTION: 'Elige una opción',

@@ -2047,7 +2047,7 @@ export const PL = {
 			'Jeśli jesteś pewien, my jesteśmy pewni. Pamiętaj tylko, że żaden zwrot nie jest możliwy.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Tylko {0}% ceny całkowitej',
 		CHOSEN_BY_TRAVELERS:
-			'Wybrane przez {0}K podróżników w zeszłym tygodniu',
+			'Wybrane przez setki podróżników w zeszłym tygodniu',
 		HEADOUT_PROTECTS: 'headout CHRONI',
 	},
 	TRUST_TOOLTIP_HEADER: 'Jak zbieramy recenzje?',
