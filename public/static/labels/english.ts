@@ -2509,6 +2509,76 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			"You will be paying in {0} and your total will be {1}. The total you pay could differ slightly according to your bank's exchange rates.",
 		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
 			'Book now without paying anything. Cancel for free if your plans change.',
+		BNPL_TERMS_CONTENT: {
+			TITLE: 'Book Now, Pay Later Terms and Conditions',
+			TERMS_OF_USE: 'Terms of Use',
+			INTRO: "These Book Now, Pay Later Terms and Conditions ('Terms') govern all Bookings made by the User while using the Book Now Pay Later ('BNPL') feature available on the Platform. These Terms shall be read along with the {0}, and all capitalized terms used, but not defined herein, shall have the respective meanings ascribed to them in the {1}. In case of any overlap or non-alignment in terms of interpretation, the final decision shall always be taken by Headout, and You shall not interpret the terms as per your own convenience.",
+			SECTIONS: [
+				{
+					TITLE: '1. What is BNPL?',
+					CONTENT:
+						'Book Now, Pay Later ("BNPL") is a deferred payment facility provided by Headout that enables eligible users to book experiences without making an upfront payment at the time of booking. Upon selection of BNPL during the checkout process, the user\'s booking shall be confirmed and recorded as a valid reservation, subject to the terms set forth herein. Under the BNPL facility:',
+					SUB_POINTS: [
+						'No upfront payment is required at the time of booking.',
+						'The user shall provide valid card details at the time of booking, and Headout shall initiate an automatic charge ("auto-payment") to the provided payment instrument on a date and time specified at the time of booking, typically occurring before the expiration of the applicable cancellation window.',
+						'The user may cancel the booking at any time before the scheduled auto-payment without incurring any payment obligation.',
+					],
+				},
+				{
+					TITLE: '2. What are the terms of eligibility?',
+					SUB_POINTS: [
+						'BNPL is available only for bookings made at least four (4) or more days in advance of the experience date.',
+						'Only selected, cancellable experiences are eligible.',
+						'Headout reserves the right to determine eligibility.',
+					],
+				},
+				{
+					TITLE: '3. What is the Booking and Payment Process?',
+					SUB_POINTS: [
+						'When You choose BNPL, your booking is confirmed and a reservation is created immediately.',
+						'You will be required to enter valid card details at the time of booking. No payment will be deducted at this stage.',
+						'Payment will be charged on your card 12-24 hours before the cancellation window closes. The exact time will be shown at checkout and in your confirmation email. If booking is cancelled before the card is charged, You will not be liable to make any payment for such booking(s).',
+						'If the payment is successful, your tickets will be unlocked and made accessible via your registered account/email.',
+						'If the payment fails, your booking will be automatically cancelled, and you will be notified via email.',
+						'You may cancel your BNPL booking at any time before the cancellation window closes, as per the cancellation policy of the experience.',
+						'If cancellation occurs after the payment is processed, the applicable refund will be governed by our regular cancellation policy.',
+					],
+				},
+				{
+					TITLE: '4. What are the exclusions?',
+					CONTENT: 'BNPL does not apply to:',
+					SUB_POINTS: [
+						'Non-cancellable experiences',
+						'Experiences scheduled to take place within four (4) days from the booking date.',
+					],
+				},
+				{
+					TITLE: '5. Other Terms:',
+					SUB_POINTS: [
+						'Card details are tokenized and stored securely via our Payment Service Provider (PSP) in compliance with applicable laws and regulations.',
+						'You authorize us to initiate a one-time charge on the scheduled auto-payment date.',
+						'You will receive confirmation, reminders, and updates related to your BNPL booking via email and/or push notifications.',
+						'Reminder emails will be sent 24 hours before the scheduled auto-payment',
+						'We reserve the right to restrict or suspend BNPL access for users found abusing the system.',
+					],
+				},
+				{
+					TITLE: '6. Limitations of Liability',
+					CONTENT:
+						'Headout acts solely as an intermediary platform and is not the provider of the experiences. Our liability is limited to refunding the Covered Amount. We disclaim responsibility for all indirect losses.',
+				},
+				{
+					TITLE: '7. Modifications',
+					CONTENT:
+						'Headout may modify or discontinue the BNPL and these Terms at any time. The latest version will always be available on our website. Continued use after updates indicates your acceptance.',
+				},
+				{
+					TITLE: '8. Contact Us',
+					CONTENT:
+						'For support related to BNPL, reach out to us at support@headout.com',
+				},
+			],
+		},
 	},
 
 	COMPANY_DETAILS_CONTENT: {

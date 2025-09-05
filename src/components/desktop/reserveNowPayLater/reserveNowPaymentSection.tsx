@@ -1,4 +1,4 @@
-import type { ReactElement } from 'react';
+import type { ReactElement, ReactNode } from 'react';
 import { useEffect, useRef } from 'react';
 import { useDispatch } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
@@ -24,6 +24,8 @@ import { strings } from 'Constants/strings';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { useBreakupContext } from '../bookingItineraryCard/hooks/useBreakupContext';
+
+import { BnplTermsLink } from './bnplTermsModal';
 
 const spacingBottom = css({
 	paddingBottom: 'space.16',
@@ -121,6 +123,7 @@ export const PaymentMethod = ({
 	onRadioButtonToggle,
 	paymentName,
 	isMobile,
+	descCta,
 }: {
 	isSelected: boolean;
 	title: string | ReactElement;
@@ -130,6 +133,7 @@ export const PaymentMethod = ({
 	onRadioButtonToggle: () => void;
 	paymentName: string;
 	isMobile?: boolean;
+	descCta?: ReactNode;
 }) => {
 	const spacingClassOnTheBasisOfProp = hasBottomSpacing
 		? spacingBottom
@@ -140,11 +144,18 @@ export const PaymentMethod = ({
 
 	return (
 		<>
-			<button
+			<div
 				onClick={onRadioButtonToggle}
 				className={`${spacingClass} ${radioButtonLayout} ${
 					isMobile ? alignItemsStart : ''
 				}`}
+				role='button'
+				tabIndex={0}
+				onKeyDown={e => {
+					if (e.key === 'Enter' || e.key === ' ') {
+						onRadioButtonToggle();
+					}
+				}}
 			>
 				<div className={radioSVG}>
 					<RadioButton
@@ -165,11 +176,11 @@ export const PaymentMethod = ({
 								disabled ? disabledDescription : ''
 							}`}
 						>
-							{desc}
+							{desc} {descCta}
 						</div>
 					</Conditional>
 				</div>
-			</button>
+			</div>
 			<Conditional if={hasBottomSpacing}>
 				<div
 					className={css({
@@ -286,6 +297,7 @@ export const ReserveNowPaymentSection = ({
 						amendableDate,
 						amendableTime,
 					)}
+					descCta={<BnplTermsLink />}
 					onRadioButtonToggle={() => {
 						if (!isReserveNowPayLaterDisabled) {
 							onPaymentOptionSelected(true);

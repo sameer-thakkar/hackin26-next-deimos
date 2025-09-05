@@ -217,7 +217,8 @@ const PopUpSlide = ({
 
 	useBodyScrollLock(visible);
 
-	const clickEvent = () => {
+	const clickEvent = (event?: React.MouseEvent) => {
+		event?.stopPropagation?.(); // Prevent event bubbling to parent elements
 		if (onClose) {
 			onClose();
 		}

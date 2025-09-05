@@ -11,6 +11,7 @@ import {
 } from 'Containers/mobile/customFields.style';
 
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
+import { BnplTermsLink } from 'Components/desktop/reserveNowPayLater/bnplTermsModal';
 import { PaymentMethod } from 'Components/desktop/reserveNowPayLater/reserveNowPaymentSection';
 
 import { DisabledWallet, WalletSmall } from 'Assets/svg/rnpl';
@@ -148,6 +149,7 @@ export const PaymentSection = ({
 						amendableDate,
 						amendableTime,
 					)}
+					descCta={<BnplTermsLink />}
 					onRadioButtonToggle={() => {
 						if (!isReserveNowPayLaterDisabled) {
 							onPaymentOptionSelected(true);
