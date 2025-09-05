@@ -2456,7 +2456,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		IF_YOU_ARE_SURE:
 			'If you are sure, we are sure. Just keep in mind that no refund is possible.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Only {0}% of total price',
-		CHOSEN_BY_TRAVELERS: 'Chosen by {0}K travelers last week',
+		CHOSEN_BY_TRAVELERS: 'Chosen by hundreds of travelers last week',
 		HEADOUT_PROTECTS: 'headout PROTECTS',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
