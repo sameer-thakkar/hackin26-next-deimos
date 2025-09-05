@@ -1970,6 +1970,10 @@ export const IT = {
 		CONFIRMATION_NUMBER: 'Mostra il numero di conferma',
 		SCAN_TICKETS: 'Codice da scannerizzare',
 		DOWNLOAD_TICKETS: 'Scarica il biglietto',
+		UNLOCK_CODES_CTA: 'Visualizza ID biglietto',
+		UNLOCK_TICKETS:
+			'Clicca sul pulsante qui sotto per sbloccare il tuo ID di registrazione unico e iscriverti sul sito ufficiale per assicurarti il posto.',
+		START_REGISTRATION: 'Accedi al tuo ID di registrazione',
 		CLAIM_TICKETS: 'Ottieni i biglietti',
 		ACCESS_TRACKING_LINK: 'Accedi al link di tracciamento',
 		TRACKING_LINK: 'Collegamento di Tracciamento',

@@ -1332,6 +1332,10 @@ export const NO = {
 		DOWNLOAD_AND_SHOW: 'Last ned og vis billett',
 		YOUR_TICKET: 'Billetten din',
 		CONFIRMATION_NUMBER: 'Vis bekreftelsesnummer',
+		UNLOCK_CODES_CTA: 'Se billett-ID',
+		UNLOCK_TICKETS:
+			'Klikk på knappen nedenfor for å låse opp din unike registrerings-ID og registrere deg på den offisielle nettsiden for å sikre plassen din.',
+		START_REGISTRATION: 'Få tilgang til registrerings-ID-en din',
 		SCAN_TICKETS: 'Skann billetter',
 		CLAIM_TICKETS: 'Få billetter',
 		DOWNLOAD_TICKETS: 'Last ned billetten',

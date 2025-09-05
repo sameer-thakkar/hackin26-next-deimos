@@ -1953,7 +1953,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		DOWNLOAD_TICKETS: 'Baixar ingressos',
 		ACCESS_TRACKING_LINK: 'Acessar o link de rastreamento',
 		TRACKING_LINK: 'Link de rastreamento',
-
+		UNLOCK_CODES_CTA: 'Ver ID do bilhete',
+		UNLOCK_TICKETS:
+			'Clica no botão abaixo para desbloquear o teu ID de registro único e inscrever-te no site oficial para garantir a tua vaga.',
+		START_REGISTRATION: 'Acessar o teu ID de registro',
 		CLAIM_TICKETS: 'Obter ingressos',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
 			'Acesse os detalhes do motorista e as informações do ponto de encontro aqui.',

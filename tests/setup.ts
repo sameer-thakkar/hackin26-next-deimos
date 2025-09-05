@@ -31,6 +31,7 @@ jest.mock('@headout/aqua', () => ({
 		toHide: false,
 		protectedUntil: '',
 	}),
+	checkIfTicketRequiresUnlocking: jest.fn(() => false),
 	getImportantInformation: jest.fn(() => []),
 	getPickupTimeDisplay: jest.fn(() => null),
 	TicketRedemptionType: {

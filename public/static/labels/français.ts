@@ -1980,6 +1980,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		DOWNLOAD_AND_SHOW: 'Téléchargez et montrez votre billet',
 		YOUR_TICKET: 'Votre billet',
 		CONFIRMATION_NUMBER: 'Montrez le numéro de confirmation',
+		UNLOCK_CODES_CTA: 'Voir l’ID du billet',
+		UNLOCK_TICKETS:
+			'Cliquez sur le bouton ci-dessous pour débloquer votre ID d’inscription unique et vous inscrire sur le site officiel afin de réserver votre place.',
+		START_REGISTRATION: 'Accéder à votre ID d’inscription',
 		SCAN_TICKETS: 'Scannez les billets',
 		CLAIM_TICKETS: 'Récupérer les billets',
 		DOWNLOAD_TICKETS: 'Télécharger le billet',

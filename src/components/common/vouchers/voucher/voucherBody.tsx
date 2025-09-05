@@ -5,6 +5,7 @@ import dayjs from 'dayjs';
 
 import type { IRedemptionInstruction } from '@headout/aqua';
 import {
+	checkIfTicketRequiresUnlocking,
 	getHideProtectedTicket,
 	getImportantInformation,
 	getPickupTimeDisplay,
@@ -136,11 +137,13 @@ const VoucherBody = ({
 		meetingPointLongitude,
 		meetingPointLatitude,
 		tourPropertiesV2,
+		tourId,
 	} = tour || {};
 	const {
 		name: vendorName,
 		imageUrl: vendorImage,
 		vendorContactInfo,
+		vendorId,
 	} = vendor || {};
 	const escortedEntry =
 		ticketRedemptionMethod === TicketRedemptionMethods.ESCORTED_ENTRY;
@@ -180,11 +183,19 @@ const VoucherBody = ({
 		? parentTourGroupName
 		: tourGroupName;
 	const hasStructuredRedemptionInstruction = !!redemptionInstructionV2;
+	const doesTicketRequireUnlocking = checkIfTicketRequiresUnlocking(
+		tourId,
+		vendorId,
+	);
 
-	const getVoucherTicketHeading = (): string => {
+	const getVoucherTicketHeading = (
+		doesTicketRequireUnlocking: boolean,
+	): string => {
 		switch (true) {
 			case tourType === ETourType.AIRPORT_TRANSFER:
 				return strings.VOUCHER.TRACKING_LINK;
+			case doesTicketRequireUnlocking:
+				return strings.VOUCHER.START_REGISTRATION;
 			case multipleTickets || (ticketType.pdf?.length ?? 0) >= 1:
 				return strings.VOUCHER.YOUR_TICKET;
 			case (ticketType.text?.length ?? 0) >= 1:
@@ -527,14 +538,18 @@ const VoucherBody = ({
 							textStyle='heading.medium'
 							color='semantic.text.grey.1'
 						>
-							{getVoucherTicketHeading()}
+							{getVoucherTicketHeading(
+								doesTicketRequireUnlocking,
+							)}
 						</NewLH2>
 						<Conditional if={multipleTickets}>
 							<NewLP
 								className='ticket-subheading'
 								data-testid='qaid-ticket-subheading'
 							>
-								{strings.VOUCHER.DOWNLOAD_AND_SHOW}
+								{doesTicketRequireUnlocking
+									? strings.VOUCHER.UNLOCK_TICKETS
+									: strings.VOUCHER.DOWNLOAD_AND_SHOW}
 							</NewLP>
 						</Conditional>
 
@@ -552,6 +567,8 @@ const VoucherBody = ({
 								{tourType === ETourType.AIRPORT_TRANSFER
 									? strings.VOUCHER
 											.ACCESS_DRIVER_AND_RIDE_DETAILS
+									: doesTicketRequireUnlocking
+									? strings.VOUCHER.UNLOCK_TICKETS
 									: strings.VOUCHER
 											.DOWNLOAD_AND_SHOW_PARAGRAPH}
 							</NewLP>
@@ -569,6 +586,7 @@ const VoucherBody = ({
 						isChristmasRockettesVoucher={
 							isChristmasRockettesVoucher
 						}
+						doesTicketRequireUnlocking={doesTicketRequireUnlocking}
 						hideProtectedTicket={hideProtectedTicket}
 						hideUntilProtectedTicket={hideUntilProtectedTicket}
 					/>

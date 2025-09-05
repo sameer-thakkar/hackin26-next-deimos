@@ -1334,6 +1334,10 @@ export const SV = {
 		DOWNLOAD_AND_SHOW: 'Ladda ned och visa biljett',
 		YOUR_TICKET: 'Din biljett',
 		CONFIRMATION_NUMBER: 'Visa bekräftelsenummer',
+		UNLOCK_CODES_CTA: 'Visa biljett-ID',
+		UNLOCK_TICKETS:
+			'Klicka på knappen nedan för att låsa upp ditt unika registrerings-ID och registrera dig på den officiella webbplatsen för att säkra din plats.',
+		START_REGISTRATION: 'Få åtkomst till ditt registrerings-ID',
 		SCAN_TICKETS: 'Skanna biljetter',
 		CLAIM_TICKETS: 'Kräv biljetter',
 		DOWNLOAD_TICKETS: 'Ladda ner biljett',

@@ -1351,6 +1351,10 @@ export const RO = {
 		DOWNLOAD_AND_SHOW: 'Descărcați și arătați biletul',
 		YOUR_TICKET: 'Biletul dumneavoastră',
 		CONFIRMATION_NUMBER: 'Afișați numărul de confirmare',
+		UNLOCK_CODES_CTA: 'Vezi ID-ul biletului',
+		UNLOCK_TICKETS:
+			'Apasă butonul de mai jos pentru a debloca ID-ul tău unic de înregistrare și pentru a te înscrie pe site-ul oficial, asigurându-ți locul.',
+		START_REGISTRATION: 'Accesează ID-ul tău de înregistrare',
 		SCAN_TICKETS: 'Scanați bilete',
 		CLAIM_TICKETS: 'Revendicați biletele',
 		DOWNLOAD_TICKETS: 'Descărcare bilet',

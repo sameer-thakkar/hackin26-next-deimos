@@ -1959,7 +1959,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		CLAIM_TICKETS: 'Obtén tus entradas',
 		CONFIRMATION_NUMBER: 'Ver número de confirmación',
 		TRACKING_LINK: 'Enlace de seguimiento',
-
+		UNLOCK_CODES_CTA: 'Ver ID de entrada',
+		UNLOCK_TICKETS:
+			'Haz clic en el botón de abajo para desbloquear tu ID de registro único y registrarte en el sitio web oficial para asegurar tu lugar.',
+		START_REGISTRATION: 'Accede a tu ID de registro',
 		DOWNLOAD_TICKETS: 'Descargar la entrada',
 		ACCESS_TRACKING_LINK: 'Acceder al enlace de seguimiento',
 

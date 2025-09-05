@@ -1879,6 +1879,10 @@ export const DE = {
 		ACCESS_TRACKING_LINK: 'Zugriff auf Tracking-Link',
 		TRACKING_LINK: 'Tracking-Link',
 		CLAIM_TICKETS: 'Tickets abrufen',
+		UNLOCK_CODES_CTA: 'Ticket-ID anzeigen',
+		UNLOCK_TICKETS:
+			'Klicken Sie auf die Schaltfläche unten, um Ihre eindeutige Registrierungs-ID freizuschalten und sich auf der offiziellen Website anzumelden, um sich Ihren Platz zu sichern.',
+		START_REGISTRATION: 'Greifen Sie auf Ihre Registrierungs-ID zu',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:
 			'Hier erhalten Sie Zugriff auf die Fahrerdetails und Informationen zum Treffpunkt.',
 		DOWNLOAD_AND_SHOW_PARAGRAPH:

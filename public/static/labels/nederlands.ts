@@ -1488,6 +1488,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		DOWNLOAD_AND_SHOW: 'Download je ticket en laat het zien',
 		YOUR_TICKET: 'Jouw ticket',
 		CONFIRMATION_NUMBER: 'Laat bevestigingsnummer zien',
+		UNLOCK_CODES_CTA: 'Bekijk ticket-ID',
+		UNLOCK_TICKETS:
+			'Klik op de knop hieronder om je unieke registratie-ID te ontgrendelen en je aan te melden op de officiële website om je plek te verzekeren.',
+		START_REGISTRATION: 'Toegang tot je registratie-ID',
 		SCAN_TICKETS: 'Scan Tickets',
 		DOWNLOAD_TICKETS: 'Download ticket',
 		CLAIM_TICKETS: 'Tickets ontvangen',

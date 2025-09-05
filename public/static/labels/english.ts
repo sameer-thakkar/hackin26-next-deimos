@@ -1646,6 +1646,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		SCAN_TICKETS: 'Scan tickets',
 		CLAIM_TICKETS: 'Claim Tickets',
 		DOWNLOAD_TICKETS: 'Download ticket',
+		UNLOCK_CODES_CTA: 'View Ticket ID',
+		UNLOCK_TICKETS:
+			'Click the button below to unlock your unique registration ID to sign up on the official website and secure your spot.',
+		START_REGISTRATION: 'Access your registration ID',
 		ACCESS_TRACKING_LINK: 'Access Tracking Link',
 		TRACKING_LINK: 'Tracking Link',
 		ACCESS_DRIVER_AND_RIDE_DETAILS:

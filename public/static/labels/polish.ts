@@ -1346,6 +1346,11 @@ export const PL = {
 		DOWNLOAD_AND_SHOW: 'Pobierz i pokaż bilet',
 		YOUR_TICKET: 'Twój bilet',
 		CONFIRMATION_NUMBER: 'Pokaż numer potwierdzenia',
+		UNLOCK_CODES_CTA: 'Zobacz ID biletu',
+		UNLOCK_TICKETS:
+			'Kliknij przycisk poniżej, aby odblokować swój unikalny identyfikator rejestracji i zapisać się na oficjalnej stronie, aby zabezpieczyć swoje miejsce.',
+		START_REGISTRATION:
+			'Uzyskaj dostęp do swojego identyfikatora rejestracji',
 		SCAN_TICKETS: 'Skanuj bilety',
 		CLAIM_TICKETS: 'Odbierz bilety',
 		DOWNLOAD_TICKETS: 'Pobierz bilet',

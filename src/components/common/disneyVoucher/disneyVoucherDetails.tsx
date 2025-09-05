@@ -47,6 +47,7 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 				ticketType={ticket}
 				multipleTickets={false}
 				isDummy={false}
+				doesTicketRequireUnlocking={false}
 				isDisneyVoucher={true}
 			/>
 		</div>

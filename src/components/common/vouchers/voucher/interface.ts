@@ -91,6 +91,7 @@ export module MVoucher {
 	}
 
 	export interface ITour {
+		tourId: string;
 		parentTourGroupName: string;
 		tourName: string;
 		variantName: string;
@@ -114,6 +115,7 @@ export module MVoucher {
 		name: string;
 		imageUrl: string;
 		vendorContactInfo: string;
+		vendorId: string;
 	}
 
 	export interface ISeatDetails {

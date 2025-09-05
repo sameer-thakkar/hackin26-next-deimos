@@ -29,6 +29,7 @@ interface ITicketSection {
 	isChristmasRockettesVoucher?: boolean;
 	hideProtectedTicket?: boolean;
 	hideUntilProtectedTicket?: string;
+	doesTicketRequireUnlocking: boolean;
 }
 
 export default function TicketSection({
@@ -40,6 +41,7 @@ export default function TicketSection({
 	isChristmasRockettesVoucher,
 	hideProtectedTicket,
 	hideUntilProtectedTicket,
+	doesTicketRequireUnlocking,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	const isQRSectionVisible = qr?.length >= 1;
@@ -103,6 +105,17 @@ export default function TicketSection({
 		);
 	}
 
+	const pdfCTAText = (ticket: any, idx: number) =>
+		tourType === ETourType.AIRPORT_TRANSFER
+			? strings.VOUCHER.ACCESS_TRACKING_LINK
+			: isChristmasRockettesVoucher
+			? strings.VOUCHER.CLAIM_TICKETS
+			: doesTicketRequireUnlocking
+			? strings.VOUCHER.UNLOCK_CODES_CTA
+			: `${strings.VOUCHER.DOWNLOAD_TICKETS} ${
+					ticket.name ? ticket.name : ''
+			  } ${pdf?.length > 1 ? idx + 1 : ''}`;
+
 	return (
 		<TicketContainer>
 			<div>
@@ -128,24 +141,7 @@ export default function TicketSection({
 										rel='noopener noreferrer'
 									>
 										<button>
-											{tourType ===
-											ETourType.AIRPORT_TRANSFER
-												? strings.VOUCHER
-														.ACCESS_TRACKING_LINK
-												: isChristmasRockettesVoucher
-												? strings.VOUCHER.CLAIM_TICKETS
-												: `${
-														strings.VOUCHER
-															.DOWNLOAD_TICKETS
-												  } ${
-														ticket.name
-															? ticket.name
-															: ''
-												  } ${
-														pdf?.length > 1
-															? idx + 1
-															: ''
-												  }`}
+											{pdfCTAText(ticket, idx)}
 										</button>
 									</a>
 								</div>
