@@ -523,7 +523,7 @@ const SelectScreen = ({
 		}
 		const numberOfFilters =
 			filterType &&
-			getPropertyTypeToPropertyValueMap(product)?.[filterType].length;
+			getPropertyTypeToPropertyValueMap(product)?.[filterType]?.length;
 
 		triggerSelectPageEvents({
 			flowType,
