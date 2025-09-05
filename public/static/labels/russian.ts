@@ -2032,6 +2032,18 @@ export const RU = {
 		TICKETS_CONFIRMED:
 			'Ваши билеты подтверждены! Чтобы сохранить ваш бронирование безопасным, билеты будут показаны 24 часа до начала мероприятия.',
 		PROTECTED_UNTIL: 'Защищено до {0}',
+		UNSURE_TRAVEL_PLANS: 'Не уверены в планах путешествия?',
+		REFUND_GUARANTEED: '100% возврат гарантирован',
+		NO_REFUND: 'Без возврата',
+		SAFE_CHOICE: 'Безопасный выбор',
+		CANCELLABLE_UNTIL: 'Отменяемо до {0}',
+		LOCAL_TIME: 'местное время.',
+		NO_QUESTIONS_ASKED: 'Без вопросов, отменяйте по любой причине.',
+		IF_YOU_ARE_SURE:
+			'Если вы уверены, мы уверены. Просто помните, что никакой возврат невозможен.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Только {0}% от общей цены',
+		CHOSEN_BY_TRAVELERS: 'Выбрано {0}K путешественниками на прошлой неделе',
+		HEADOUT_PROTECTS: 'headout ЗАЩИЩАЕТ',
 	},
 	TRUST_TOOLTIP_HEADER: 'Как мы собираем отзывы?',
 	TRUST_TOOLTIP_CONTENT:

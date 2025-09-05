@@ -2762,11 +2762,24 @@ export const DE = {
 		INSTANT_REFUND:
 			'Volle Rückerstattung bei Stornierung bis zu {0} Stunden vor Erlebnisbeginn. ',
 		INSTANT_REFUND_DISABLED:
-			'Diese Option ist nicht verfügbar, da der Gesamtbetrag {0} übersteigt. ',
+			'Diese ist nicht verfügbar, da der Gesamtbetrag {0} übersteigt. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible Stornierungsgebühr',
 		TICKETS_CONFIRMED:
 			'Ihre Tickets sind bestätigt! Um Ihre Buchung zu sichern, werden die Tickets 24 Stunden vor Beginn des Erlebnisses sichtbar.',
 		PROTECTED_UNTIL: 'Geschützt bis zum {0}',
+		UNSURE_TRAVEL_PLANS: 'Unsicher bei Ihren Reiseplänen?',
+		REFUND_GUARANTEED: '100% Rückerstattung garantiert',
+		NO_REFUND: 'Keine Rückerstattung',
+		SAFE_CHOICE: 'Sichere Wahl',
+		CANCELLABLE_UNTIL: 'Stornierbar bis {0}',
+		LOCAL_TIME: 'Ortszeit.',
+		NO_QUESTIONS_ASKED:
+			'Keine Fragen gestellt, stornieren Sie aus jedem Grund.',
+		IF_YOU_ARE_SURE:
+			'Wenn Sie sicher sind, sind wir sicher. Denken Sie nur daran, dass keine Rückerstattung möglich ist.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Nur {0}% des Gesamtpreises',
+		CHOSEN_BY_TRAVELERS: 'Gewählt von {0}K Reisenden letzte Woche',
+		HEADOUT_PROTECTS: 'headout SCHÜTZT',
 	},
 	CHOOSE_OPTION: 'Option wählen',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

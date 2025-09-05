@@ -2008,6 +2008,19 @@ export const NO = {
 		TICKETS_CONFIRMED:
 			'Billettene dine er bekreftet! For å holde bestillingen trygg er billettene synlige i 24 timer før opplevelsen starter.',
 		PROTECTED_UNTIL: 'Beskyttet frem til {0}',
+		UNSURE_TRAVEL_PLANS: 'Ikke sikker på reiseplanene dine?',
+		REFUND_GUARANTEED: '100% refusjon garantert',
+		NO_REFUND: 'Ingen refusjon',
+		SAFE_CHOICE: 'Sikker valg',
+		CANCELLABLE_UNTIL: 'Kansellerbar til {0}',
+		LOCAL_TIME: 'lokal tid.',
+		NO_QUESTIONS_ASKED:
+			'Ingen spørsmål stilles, avbestill av enhver grunn.',
+		IF_YOU_ARE_SURE:
+			'Hvis du er sikker, er vi sikre. Husk bare at ingen refusjon er mulig.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Kun {0}% av totalprisen',
+		CHOSEN_BY_TRAVELERS: 'Valgt av {0}K reisende forrige uke',
+		HEADOUT_PROTECTS: 'headout BESKYTTER',
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan samler vi inn anmeldelser?',
 	TRUST_TOOLTIP_CONTENT:

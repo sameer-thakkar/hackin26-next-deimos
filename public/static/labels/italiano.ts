@@ -2888,12 +2888,24 @@ export const IT = {
 		INSTANT_REFUND:
 			"Rimborso completo immediato se cancelli {0} ore prima dell'inizio dell'esperienza. ",
 		INSTANT_REFUND_DISABLED:
-			'Questa opzione non è disponibile perché il totale supera {0}. ',
+			'Questa non è disponibile perché il totale supera {0}. ',
 		FLEXIBLE_CANCELLATION_FEE:
 			'Commissione per la cancellazione flessibile',
 		TICKETS_CONFIRMED:
 			"I tuoi biglietti sono confermati! Per garantire la sicurezza della tua prenotazione, i biglietti saranno visibili 24 ore prima dell'inizio dell'esperienza.",
 		PROTECTED_UNTIL: 'Protezione fino al giorno {0}',
+		UNSURE_TRAVEL_PLANS: 'Non sei sicuro dei tuoi piani di viaggio?',
+		REFUND_GUARANTEED: 'Rimborso 100% garantito',
+		NO_REFUND: 'Nessun rimborso',
+		SAFE_CHOICE: 'Scelta sicura',
+		CANCELLABLE_UNTIL: 'Cancellabile fino al {0}',
+		LOCAL_TIME: 'ora locale.',
+		NO_QUESTIONS_ASKED: 'Nessuna domanda, cancella per qualsiasi motivo.',
+		IF_YOU_ARE_SURE:
+			'Se sei sicuro, noi siamo sicuri. Ricorda solo che non è possibile alcun rimborso.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del prezzo totale',
+		CHOSEN_BY_TRAVELERS: 'Scelto da {0}K viaggiatori la settimana scorsa',
+		HEADOUT_PROTECTS: 'headout PROTEGGE',
 	},
 	CHOOSE_OPTION: "Scegli un'opzione",
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

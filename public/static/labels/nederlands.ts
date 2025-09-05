@@ -2284,11 +2284,25 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		FLEXI_CANCEL_AT_DISABLED: 'Flexibel annuleren niet mogelijk',
 		INSTANT_REFUND:
 			'Onmiddellijk volledige terugbetaling als je {0} uur van tevoren annuleert. ',
-		INSTANT_REFUND_DISABLED: 'Niet van toepassing bij bedragen boven {0}. ',
+		INSTANT_REFUND_DISABLED:
+			'Niet mogelijk omdat het totaal {0} overschrijdt.',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexibele annuleringskosten',
 		TICKETS_CONFIRMED:
 			'Je tickets zijn bevestigd! Om een veilige boeking te garanderen, zijn de tickets 24 uur voor de start van de experience zichtbaar.',
 		PROTECTED_UNTIL: 'Beschermd tot {0}',
+		UNSURE_TRAVEL_PLANS: 'Niet zeker van je reisplannen?',
+		REFUND_GUARANTEED: '100% terugbetaling gegarandeerd',
+		NO_REFUND: 'Geen terugbetaling',
+		SAFE_CHOICE: 'Veilige keuze',
+		CANCELLABLE_UNTIL: 'Annuleerbaar tot {0}',
+		LOCAL_TIME: 'lokale tijd.',
+		NO_QUESTIONS_ASKED:
+			'Geen vragen gesteld, annuleer om welke reden dan ook.',
+		IF_YOU_ARE_SURE:
+			'Als je zeker bent, zijn wij zeker. Houd er alleen rekening mee dat geen terugbetaling mogelijk is.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Slechts {0}% van de totale prijs',
+		CHOSEN_BY_TRAVELERS: 'Gekozen door {0}K reizigers vorige week',
+		HEADOUT_PROTECTS: 'headout BESCHERMT',
 	},
 	CHOOSE_OPTION: 'Kies een optie',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

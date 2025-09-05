@@ -2035,6 +2035,18 @@ export const RO = {
 		TICKETS_CONFIRMED:
 			'Biletele dvs. sunt confirmate! Pentru siguranța rezervării, biletele vor fi vizibile cu 24 de ore înainte de ora de începere a experienței.',
 		PROTECTED_UNTIL: 'Protejat până la {0}',
+		UNSURE_TRAVEL_PLANS: 'Nu ești sigur de planurile tale de călătorie?',
+		REFUND_GUARANTEED: 'Rambursare 100% garantată',
+		NO_REFUND: 'Fără rambursare',
+		SAFE_CHOICE: 'Alegere sigură',
+		CANCELLABLE_UNTIL: 'Anulabil până la {0}',
+		LOCAL_TIME: 'ora locală.',
+		NO_QUESTIONS_ASKED: 'Fără întrebări, anulează din orice motiv.',
+		IF_YOU_ARE_SURE:
+			'Dacă ești sigur, noi suntem siguri. Doar ține minte că nicio rambursare nu este posibilă.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Doar {0}% din prețul total',
+		CHOSEN_BY_TRAVELERS: 'Ales de {0}K călători săptămâna trecută',
+		HEADOUT_PROTECTS: 'headout PROTEAZĂ',
 	},
 	TRUST_TOOLTIP_HEADER: 'Cum colectăm recenziile?',
 	TRUST_TOOLTIP_CONTENT:

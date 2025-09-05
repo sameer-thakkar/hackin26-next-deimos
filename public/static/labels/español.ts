@@ -2901,11 +2901,23 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		INSTANT_REFUND:
 			'Si cancelas 24 horas antes de la hora de inicio de la experiencia, obtendrás el reembolso completo al instante. ',
 		INSTANT_REFUND_DISABLED:
-			'Esta opción no es aplicable ya que el total a pagar supera los {0}. ',
+			'Esta no es aplicable ya que el total a pagar supera los {0}. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Tasa de cancelación flexible',
 		TICKETS_CONFIRMED:
 			'¡Tus entradas están confirmadas! Para garantizar la seguridad de tu reserva, las entradas serán visibles 24 horas antes de la hora de inicio de la experiencia.',
 		PROTECTED_UNTIL: 'Protegido hasta el {0}',
+		UNSURE_TRAVEL_PLANS: '¿No estás seguro de tus planes de viaje?',
+		REFUND_GUARANTEED: 'Reembolso 100% garantizado',
+		NO_REFUND: 'Sin reembolso',
+		SAFE_CHOICE: 'Opción segura',
+		CANCELLABLE_UNTIL: 'Cancelable hasta el {0}',
+		LOCAL_TIME: 'hora local.',
+		NO_QUESTIONS_ASKED: 'Sin preguntas, cancela por cualquier razón.',
+		IF_YOU_ARE_SURE:
+			'Si estás seguro, nosotros estamos seguros. Solo ten en cuenta que no es posible ningún reembolso.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del precio total',
+		CHOSEN_BY_TRAVELERS: 'Elegido por {0}K viajeros la semana pasada',
+		HEADOUT_PROTECTS: 'headout PROTEGE',
 	},
 	CHOOSE_OPTION: 'Elige una opción',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

@@ -2441,11 +2441,23 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INSTANT_REFUND:
 			'Instant full refund if you cancel {0} hours before the experience start time. ',
 		INSTANT_REFUND_DISABLED:
-			'This option isn’t applicable as your total payable exceeds {0}. ',
+			'This isn’t applicable as your total payable exceeds {0}. ',
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible cancellation fee',
 		TICKETS_CONFIRMED:
 			'Your tickets are confirmed! To keep your booking safe, the tickets will be visible 24 hours before the experience start time.',
 		PROTECTED_UNTIL: 'Protected until {0}',
+		UNSURE_TRAVEL_PLANS: 'Unsure of your travel plans?',
+		REFUND_GUARANTEED: '100% refund guaranteed',
+		NO_REFUND: 'No refund',
+		SAFE_CHOICE: 'Safe choice',
+		CANCELLABLE_UNTIL: 'Cancellable until {0}',
+		LOCAL_TIME: 'local time.',
+		NO_QUESTIONS_ASKED: 'No questions asked, cancel for any reason.',
+		IF_YOU_ARE_SURE:
+			'If you are sure, we are sure. Just keep in mind that no refund is possible.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Only {0}% of total price',
+		CHOSEN_BY_TRAVELERS: 'Chosen by {0}K travelers last week',
+		HEADOUT_PROTECTS: 'headout PROTECTS',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Real reviews of real experiences. Trusted by explorers everywhere.',

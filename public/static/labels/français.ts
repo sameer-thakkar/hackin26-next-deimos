@@ -2927,11 +2927,24 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INSTANT_REFUND:
 			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance. ",
 		INSTANT_REFUND_DISABLED:
-			"Cette option n'est pas applicable si le montant à payer dépasse {0}. ",
+			"Cette n'est pas applicable si le montant à payer dépasse {0}. ",
 		FLEXIBLE_CANCELLATION_FEE: "Frais d'annulation flexible",
 		TICKETS_CONFIRMED:
 			"Vos billets sont confirmés ! Pour garantir une réservation en toute sécurité, les billets seront visibles 24 heures avant l'heure de début de l'expérience.",
 		PROTECTED_UNTIL: "Protégé jusqu'au {0}",
+		UNSURE_TRAVEL_PLANS: 'Pas sûr de vos projets de voyage ?',
+		REFUND_GUARANTEED: 'Remboursement 100% garanti',
+		NO_REFUND: 'Pas de remboursement',
+		SAFE_CHOICE: 'Choix sûr',
+		CANCELLABLE_UNTIL: "Annulable jusqu'au {0}",
+		LOCAL_TIME: 'heure locale.',
+		NO_QUESTIONS_ASKED:
+			"Aucune question posée, annulez pour n'importe quelle raison.",
+		IF_YOU_ARE_SURE:
+			"Si vous êtes sûr, nous sommes sûrs. Gardez juste à l'esprit qu'aucun remboursement n'est possible.",
+		ONLY_PERCENTAGE_OF_TOTAL: 'Seulement {0}% du prix total',
+		CHOSEN_BY_TRAVELERS: 'Choisi par {0}K voyageurs la semaine dernière',
+		HEADOUT_PROTECTS: 'headout PROTÈGE',
 	},
 	CHOOSE_OPTION: 'Choisissez une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:

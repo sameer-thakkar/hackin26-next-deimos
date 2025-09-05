@@ -2022,6 +2022,19 @@ export const DA = {
 		TICKETS_CONFIRMED:
 			'Dine billetter er blevet bekræftet! For en sikkerheds skyld vil dine billetter først være synlige 24 timer før oplevelsens starttidspunkt.',
 		PROTECTED_UNTIL: 'Skjult indtil {0}',
+		UNSURE_TRAVEL_PLANS: 'Ikke sikker på dine rejseplaner?',
+		REFUND_GUARANTEED: '100% refusion garanteret',
+		NO_REFUND: 'Ingen refusion',
+		SAFE_CHOICE: 'Sikkert valg',
+		CANCELLABLE_UNTIL: 'Afbestillingsbar til {0}',
+		LOCAL_TIME: 'lokal tid.',
+		NO_QUESTIONS_ASKED:
+			'Ingen spørgsmål stilles, afbestil af enhver grund.',
+		IF_YOU_ARE_SURE:
+			'Hvis du er sikker, er vi sikre. Husk bare, at ingen refusion er mulig.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Kun {0}% af totalprisen',
+		CHOSEN_BY_TRAVELERS: 'Valgt af {0}K rejsende sidste uge',
+		HEADOUT_PROTECTS: 'headout BESKYTTER',
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan indsamler vi anmeldelser?',
 	TRUST_TOOLTIP_CONTENT:
