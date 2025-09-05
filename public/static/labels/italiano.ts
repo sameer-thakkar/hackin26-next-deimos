@@ -1912,7 +1912,7 @@ export const IT = {
 			"Questi biglietti non possono essere cancellati. Tuttavia, possono essere riprogrammati prima dell'ora locale {0} del giorno {1}.",
 
 		CANCELLABLE_UNTIL_TIME:
-			"Puoi cancellare gratuitamente fino all'ora locale {0} del giorno {1}.",
+			'Puoi annullare gratuitamente fino al giorno {0}, {1} ora locale.',
 	},
 
 	VALIDITY: {

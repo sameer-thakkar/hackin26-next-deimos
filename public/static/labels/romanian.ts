@@ -495,6 +495,7 @@ export const RO = {
 		CURRENCY: 'Cardul dumneavoastră va fi debitat în {0}',
 		DESCRIPTION:
 			'Plătiți în {0}, iar totalul este {1}. Suma totală pe care o plătiți poate diferi ușor în funcție de ratele de schimb ale băncii dumneavoastră. ',
+		YOU_PAY: 'Veți plăti {0}',
 	},
 	CP_TOTAL_PAYABLE: 'Total de plătit',
 	CPTI_SUPPORT: 'Asistență 24/7',
@@ -1053,7 +1054,7 @@ export const RO = {
 	PAYMENT_METHOD: {
 		CARD: 'Card de credit sau de debit',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} economisiți',
 	LOADING: 'Încărcare ...',
 	PLUS_MORE: '+{0} mai mult',
 	MORE: 'altele',
@@ -1239,7 +1240,7 @@ export const RO = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Aceste bilete nu pot fi anulate. Cu toate acestea, ele pot fi reprogramate înainte de ora locală {0} din data de {1}.',
 		CANCELLABLE_UNTIL_TIME:
-			'Puteți anula gratuit până la {0}, ora locală, în data de {1}.',
+			'Puteți anula gratuit până la {0}, {1} ora locală.',
 	},
 	VALIDITY: {
 		HEADING: 'Valabilitatea biletului',
@@ -2039,6 +2040,9 @@ export const RO = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Recenzii reale, apreciate de exploratori.',
 	COMBO_DISCOUNT_BANNER: 'Oferta de {0}% se activează la final',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Oferit de',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Deschidere pe',
 		TOP_SHOWS: 'Principalele spectacole',

@@ -494,6 +494,7 @@ export const DA = {
 		CURRENCY: 'Dit kort vil blive debiteret i {0}',
 		DESCRIPTION:
 			'Du betaler med {0}, og det samlede beløb er {1}. Det beløb, du betaler, kan variere lidt alt efter din banks valutakurser.',
+		YOU_PAY: 'Du betaler {0}',
 	},
 	CP_TOTAL_PAYABLE: 'At betale i alt',
 	CPTI_SUPPORT: 'Support døgnet rundt',
@@ -1044,7 +1045,7 @@ export const DA = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- eller betalingskort',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} gemt',
 	LOADING: 'Indlæser ...',
 	PLUS_MORE: '+{0} flere',
 	MORE: 'til',
@@ -1229,7 +1230,7 @@ export const DA = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Disse billetter kan ikke annulleres. De kan dog ombookes før den {1} kl. {0} lokal tid.',
 		CANCELLABLE_UNTIL_TIME:
-			'Du kan afbestille gratis indtil den {1} kl. {0} lokal tid.',
+			'Du kan afbestille gratis indtil den {0} kl. {1} lokal tid.',
 	},
 	VALIDITY: {
 		HEADING: 'Billettens gyldighed',
@@ -2026,6 +2027,9 @@ export const DA = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Ægte anmeldelser, som opdagelsesrejsende overalt har tillid til.',
 	COMBO_DISCOUNT_BANNER: 'Kombi-tilbuddet på {0}% låses op, når alt er valgt',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Udbydes af',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Åbner den',
 		TOP_SHOWS: 'Bedste shows',

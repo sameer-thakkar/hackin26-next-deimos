@@ -252,8 +252,8 @@ export const ReserveNowPaymentSection = ({
 					title={strings.RESERVE_NOW_PAY_LATER.PAY_NOW}
 					desc={strings.formatString(
 						strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
-						amendableTime ?? '',
 						amendableDate ?? '',
+						amendableTime ?? '',
 					)}
 					hasBottomSpacing
 					onRadioButtonToggle={() => onPaymentOptionSelected(false)}

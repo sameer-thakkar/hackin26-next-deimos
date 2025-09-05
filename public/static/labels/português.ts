@@ -1875,7 +1875,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Estes ingressos não podem ser cancelados. No entanto, eles podem ser alterados até as {0} do dia {1}.',
 
 		CANCELLABLE_UNTIL_TIME:
-			'Você pode cancelar gratuitamente ente ingresso até as {0} do dia {1}.',
+			'Você pode cancelar gratuitamente até {0}, {1}, horário local.',
 	},
 
 	VALIDITY: {

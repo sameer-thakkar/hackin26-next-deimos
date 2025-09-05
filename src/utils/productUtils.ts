@@ -1401,8 +1401,8 @@ export const getCancellationPolicyString = ({
 			  }
 			: strings.formatString(
 					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
-					amendableTime,
 					amendableDate,
+					amendableTime,
 			  );
 	}
 };

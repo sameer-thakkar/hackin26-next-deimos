@@ -496,6 +496,7 @@ export const PL = {
 		CURRENCY: 'Twoja karta zostanie obciążona w {0}',
 		DESCRIPTION:
 			'Płacisz w {0}, a całkowita cena wynosi {1}. Całkowita cena do zapłaty może nieznacznie się różnić w zależności od kursu wymiany Twojego banku.',
+		YOU_PAY: 'Zapłacisz {0}',
 	},
 	CP_TOTAL_PAYABLE: 'Razem do zapłaty',
 	CPTI_SUPPORT: 'Wsparcie 24/7',
@@ -1055,7 +1056,7 @@ export const PL = {
 	PAYMENT_METHOD: {
 		CARD: 'Karta kredytowa lub debetowa',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: 'Zaoszczędzono {0}',
 	LOADING: 'Ładowanie...',
 	PLUS_MORE: '+{0} więcej',
 	MORE: 'więcej',
@@ -1237,7 +1238,7 @@ export const PL = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Tych biletów nie można anulować. Jednak można przełożyć je przed {1}, {0} czasu lokalnego.',
 		CANCELLABLE_UNTIL_TIME:
-			'Możesz anulować za darmo do {1}, {0} czasu lokalnego.',
+			'Możesz anulować bezpłatnie do {0}, {1} czasu lokalnego.',
 	},
 	VALIDITY: {
 		HEADING: 'Okres ważności biletów',
@@ -2039,6 +2040,9 @@ export const PL = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Prawdziwe recenzje, którym ufają podróżnicy.',
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Dostarczone przez',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Premiera',
 		TOP_SHOWS: 'Popularne',

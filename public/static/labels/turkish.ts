@@ -498,6 +498,7 @@ export const TR = {
 		CURRENCY: 'Kartınızdan {0} cinsinden tahsil edilecektir',
 		DESCRIPTION:
 			'{0} cinsinden ödeme yapıyorsunuz ve toplam tutar {1}. Ödeyeceğiniz toplam tutar, bankanızın döviz kurlarına bağlı olarak biraz farklılık gösterebilir.',
+		YOU_PAY: '{0} ödeyeceksiniz',
 	},
 	CP_TOTAL_PAYABLE: 'Ödenecek toplam tutar',
 	CPTI_SUPPORT: '7/24 Destek',
@@ -1049,7 +1050,7 @@ export const TR = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredi kartı veya banka kartı',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} tasarruf',
 	LOADING: 'Yükleniyor...',
 	PLUS_MORE: '+{0} şehir',
 	MORE: 'daha fazla',
@@ -1230,7 +1231,7 @@ export const TR = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Bu biletler iptal edilemez. Ancak, {1} tarihinde {0} yerel saatinden önce biletler yeniden planlanabilir.',
 		CANCELLABLE_UNTIL_TIME:
-			'{1} tarihinde yerel saatle {0} saatine kadar ücretsiz olarak iptal edebilirsiniz.',
+			'{1} tarihi {0} yerel saatine kadar ücretsiz olarak iptal edebilirsiniz.',
 	},
 	VALIDITY: {
 		HEADING: 'Bilet geçerliliği',
@@ -2024,6 +2025,9 @@ export const TR = {
 		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE: 'Gezginlerin güvendiği gerçek yorumlar.',
 	COMBO_DISCOUNT_BANNER: '%{0} kombo indirim seçimlerden sonra aktifleşecek',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Sağlayıcı',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Açılış Günü',
 		TOP_SHOWS: 'Gösteriler',

@@ -493,6 +493,7 @@ export const SV = {
 		CURRENCY: 'Ditt kort kommer att debiteras i {0}',
 		DESCRIPTION:
 			'Du betalar in {0} och din summa är {1}. Summan du betalar kan skilja sig något beroende på din banks växelkurs.',
+		YOU_PAY: 'Du ska betala {0}',
 	},
 	CP_TOTAL_PAYABLE: 'Total betalning',
 	CPTI_SUPPORT: 'Support dygnet runt',
@@ -1044,7 +1045,7 @@ export const SV = {
 	PAYMENT_METHOD: {
 		CARD: 'Kredit- eller betalkort',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} sparat',
 	LOADING: 'Laddar ...',
 	PLUS_MORE: 'Över {0} till',
 	MORE: 'till',
@@ -1226,7 +1227,7 @@ export const SV = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Dessa biljetter kan inte avbokas. De kan dock ombokas före {0} lokal tid den {1}.',
 		CANCELLABLE_UNTIL_TIME:
-			'Du kan avboka kostnadsfritt fram till {0} lokal tid den {1}.',
+			'Du kan avboka kostnadsfritt fram till {0}, {1} lokal tid.',
 	},
 	VALIDITY: {
 		HEADING: 'Biljettens giltighetstid',
@@ -2018,6 +2019,9 @@ export const SV = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Verkliga recensioner som är betrodda av upptäcktsresande överallt.',
 	COMBO_DISCOUNT_BANNER: 'Komborabatten på {0} % tillämpas när allt är valt',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Tillhandahållen av',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Öppnar den',
 		TOP_SHOWS: 'Toppshower',

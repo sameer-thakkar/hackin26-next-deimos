@@ -491,6 +491,7 @@ export const NO = {
 		CURRENCY: 'Kortet ditt vil bli belastet i {0}',
 		DESCRIPTION:
 			'Du betaler i {0} og totalbeløpet er {1}. Totalbeløpet kan variere noe avhengig av bankens vekslingskurs.',
+		YOU_PAY: 'Du betaler {0}',
 	},
 	CP_TOTAL_PAYABLE: 'Totalbeløp å betale',
 	CPTI_SUPPORT: 'Støtte døgnet rundt',
@@ -1039,7 +1040,7 @@ export const NO = {
 	PAYMENT_METHOD: {
 		CARD: 'Kreditt- eller debetkort',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} spart',
 	LOADING: 'Laster inn …',
 	PLUS_MORE: '+{0} flere',
 	MORE: 'til',
@@ -1222,7 +1223,7 @@ export const NO = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Disse billettene kan ikke avbestilles. De kan imidlertid flyttes før {0} lokal tid {1}.',
 		CANCELLABLE_UNTIL_TIME:
-			'Du kan avbestille gratis frem til {0} lokal tid {1}.',
+			'Du kan avbestille gratis frem til {0}, {1} lokal tid.',
 	},
 	VALIDITY: {
 		HEADING: 'Billettens gyldighet',
@@ -2013,6 +2014,9 @@ export const NO = {
 		'Ekte anmeldelser fra eventyrere over hele verden.',
 	COMBO_DISCOUNT_BANNER:
 		'Kombotilbudet ditt på {0} % låses opp når alt er valgt',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Levert av',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Åpner',
 		TOP_SHOWS: 'Toppshow',

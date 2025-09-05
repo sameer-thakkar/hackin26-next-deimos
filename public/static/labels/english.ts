@@ -1514,7 +1514,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			"These tickets can't be cancelled. However, they can be rescheduled before {0} local time on {1}.",
 
 		CANCELLABLE_UNTIL_TIME:
-			'You can cancel for free until {0} local time on {1}.',
+			'You can cancel for free until {0}, {1} local time.',
 	},
 
 	VALIDITY: {

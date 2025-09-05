@@ -499,6 +499,7 @@ export const RU = {
 		CURRENCY: 'С вашей карты будет списана сумма в размере {0}',
 		DESCRIPTION:
 			'Оплата проходит в {0}, и ваша итоговая сумма составляет {1}. Итоговая сумма оплаты может немного различаться, в зависимости от курса обмена вашего банка.',
+		YOU_PAY: 'Вы заплатите {0}',
 	},
 	CP_TOTAL_PAYABLE: 'Итого к оплате',
 	CPTI_SUPPORT: 'Поддержка 24/7',
@@ -1056,7 +1057,7 @@ export const RU = {
 	PAYMENT_METHOD: {
 		CARD: 'Кредитная или дебетовая карта',
 	},
-	WISHLIST_BTN_SAVED: '{0} saved',
+	WISHLIST_BTN_SAVED: '{0} сэкономлено',
 	LOADING: 'Идет загрузка...',
 	PLUS_MORE: '+ еще {0} города',
 	MORE: 'более',
@@ -1235,7 +1236,7 @@ export const RU = {
 		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
 			'Эти билеты нельзя отменить. Однако их можно перенести до {0} по местному времени {1}.',
 		CANCELLABLE_UNTIL_TIME:
-			'Вы можете сделать бесплатную отмену до {0} по местному времени {1}.',
+			'Вы можете бесплатно отменить до {0}, {1} по местному времени.',
 	},
 	VALIDITY: {
 		HEADING: 'Срок действия билета',
@@ -2036,6 +2037,9 @@ export const RU = {
 	TRUSTPILOT_WIDGET_CAPTION_MOBILE:
 		'Настоящие отзывы, которым доверяют путешественники.',
 	COMBO_DISCOUNT_BANNER: 'Ваша скидка {0}% разблокируется в конце',
+	PARTNER_INFO: {
+		SUPPLIED_BY: 'Поставляется компанией',
+	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Дата открытия',
 		TOP_SHOWS: 'Топ-шоу',

@@ -1901,7 +1901,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Estas entradas no se pueden cancelar. Sin embargo, se pueden reprogramar antes de las {0} local del {1}.',
 
 		CANCELLABLE_UNTIL_TIME:
-			'Puedes cancelar gratis hasta las {0} local del {1}.',
+			'Puedes cancelar gratuitamente hasta el {0} a las {1} hora local.',
 	},
 
 	VALIDITY: {

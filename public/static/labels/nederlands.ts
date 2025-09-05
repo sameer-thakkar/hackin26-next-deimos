@@ -1437,7 +1437,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Deze tickets kunnen niet geannuleerd worden. Ze kunnen echter verplaatst worden vóór {0} plaatselijke tijd op {1}.',
 
 		CANCELLABLE_UNTIL_TIME:
-			'Je kunt gratis opzeggen tot {0} plaatselijke tijd op {1}.',
+			'Je kunt gratis annuleren tot {0}, {1} lokale tijd.',
 	},
 
 	VALIDITY: {
