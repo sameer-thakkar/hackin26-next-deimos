@@ -120,7 +120,6 @@ export const fetchBreakup =
 					bookings: state.bookings,
 					productIdPricingMap: state.pricingStore.byProductId,
 					applyingPromo,
-					isExternalSeatmap,
 					breakup,
 					fetchBreakupForAllBookings:
 						(addOnEnabled || crossSellEnabled) &&
