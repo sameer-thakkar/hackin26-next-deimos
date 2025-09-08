@@ -139,6 +139,9 @@ const partnerInfoLabel = css({
 	'& div:hover': {
 		color: 'semantic.text.grey.3 !important',
 	},
+	'& div': {
+		display: 'inline-block',
+	},
 });
 
 const inlineEl = css({
@@ -263,47 +266,45 @@ export const Summary = ({
 	);
 
 	const getVendorDetailsWithTooltip = () => (
-		<PriceBreakupItemTooltip
-			tooltipHTML={
-				<div
-					className={css({
-						display: 'flex',
-						flexDirection: 'column',
-						maxHeight: '25rem',
-						overflowY: 'auto',
-						gap: 'space.12',
-					})}
-				>
-					<div
-						className={css({
-							textStyle: 'para.small',
-						})}
-					>
-						{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}
-					</div>
+		<div className={partnerInfoLabel}>
+			{`${strings.PARTNER_INFO.SUPPLIED_BY} `}
+			<PriceBreakupItemTooltip
+				tooltipHTML={
 					<div
 						className={css({
 							display: 'flex',
 							flexDirection: 'column',
-							gap: 'space.16',
+							maxHeight: '25rem',
+							overflowY: 'auto',
+							gap: 'space.12',
 						})}
 					>
-						{supplyPartnersLegalInfo?.map(vendor => (
-							<VendorDetailCard
-								vendor={vendor}
-								key={vendor.vendorId}
-							/>
-						))}
+						<div
+							className={css({
+								textStyle: 'para.small',
+							})}
+						>
+							{strings.PARTNER_INFO.SUPPLIED_BY.toLocaleUpperCase()}
+						</div>
+						<div
+							className={css({
+								display: 'flex',
+								flexDirection: 'column',
+								gap: 'space.16',
+							})}
+						>
+							{supplyPartnersLegalInfo?.map(vendor => (
+								<VendorDetailCard
+									vendor={vendor}
+									key={vendor.vendorId}
+								/>
+							))}
+						</div>
 					</div>
-				</div>
-			}
-			tooltipType='SP Details'
-			trackMultiple
-		>
-			<div className={partnerInfoLabel}>
-				<div
-					className={inlineEl}
-				>{`${strings.PARTNER_INFO.SUPPLIED_BY} `}</div>
+				}
+				tooltipType='SP Details'
+				trackMultiple
+			>
 				<LinkCTA
 					as='div'
 					text={getSupplyPartnersFormattedName(
@@ -312,8 +313,8 @@ export const Summary = ({
 					size='small'
 					className={inlineEl}
 				/>
-			</div>
-		</PriceBreakupItemTooltip>
+			</PriceBreakupItemTooltip>
+		</div>
 	);
 
 	if (variant === 'onlyPrice') {
