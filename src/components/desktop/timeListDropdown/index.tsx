@@ -410,6 +410,7 @@ const TimeListDropdown = ({
 										? false
 										: usingScarcityBoosters
 								}
+								preventMarginBottom={true}
 							/>
 						) : (
 							<div className='select-time-slot'>

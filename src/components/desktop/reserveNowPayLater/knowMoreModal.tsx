@@ -16,6 +16,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 
 const Layout = styled.div`
+	position: absolute;
 	${ModalWrapper} {
 		background-color: ${colors.WHITE};
 		padding: 20px;

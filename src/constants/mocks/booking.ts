@@ -28048,7 +28048,6 @@ export const initialStateForGroupedPax = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [],
-								additionalPropertiesV2: [],
 								vendorsMeetingLocation: {},
 							},
 						],
@@ -28254,7 +28253,6 @@ export const initialStateForGroupedPax = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [],
-								additionalPropertiesV2: [],
 								vendorsMeetingLocation: {
 									'1869': {
 										latitude: -8.4095178,
@@ -28291,7 +28289,6 @@ export const initialStateForGroupedPax = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [],
-						additionalPropertiesV2: [],
 						vendorsMeetingLocation: {},
 					},
 					{
@@ -28316,7 +28313,6 @@ export const initialStateForGroupedPax = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [],
-						additionalPropertiesV2: [],
 						vendorsMeetingLocation: {
 							'1869': {
 								latitude: -8.4095178,
@@ -28349,7 +28345,6 @@ export const initialStateForGroupedPax = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [],
-							additionalPropertiesV2: [],
 							vendorsMeetingLocation: {},
 						},
 					],
@@ -28376,7 +28371,6 @@ export const initialStateForGroupedPax = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [],
-							additionalPropertiesV2: [],
 							vendorsMeetingLocation: {
 								'1869': {
 									latitude: -8.4095178,

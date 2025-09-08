@@ -1,9 +1,17 @@
-import React, { useCallback, useEffect, useMemo, useRef } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
+
+import { Button } from '@headout/eevee';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import TimeListItem from 'Components/common/timeListItem';
@@ -27,6 +35,9 @@ import {
 	BOOKING_STAGES,
 	TOUR_FLOW_TYPE,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+const PAGINATE_TIME_SLOTS_LIMIT = 6;
 
 const TimeListWrapper = styled.div`
 	display: grid;
@@ -61,6 +72,7 @@ type VerticalTimeListProps = {
 	hidePageLoader?: boolean;
 	preventMarginTop?: boolean;
 	preventPaddingBottom?: boolean;
+	paginateTimeSlots?: boolean;
 };
 
 const TimeList: React.FC<VerticalTimeListProps> = ({
@@ -75,6 +87,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	hidePageLoader,
 	preventMarginTop,
 	preventPaddingBottom,
+	paginateTimeSlots = false,
 }) => {
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -96,6 +109,9 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			product: getProduct(state, id),
 		};
 	});
+	const [showMoreTimeSlotsClicked, setShowMoreTimeSlotsClicked] = useState(
+		Boolean(selectedTime),
+	);
 
 	const tour = useMemo(
 		() => pricing?.tourMap?.[`${selectedTourId}`]?.[0],
@@ -180,7 +196,29 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			selectFirstAvailableTimeSlot(selectedTime);
 		}
 		if (selectedDate) sendAnalyticsEvent();
+		if (
+			selectedTime &&
+			!timeSlots?.some(
+				(slot: any) =>
+					slot.startTime === selectedTime &&
+					slot.startDate === selectedDate,
+			)
+		) {
+			onTimeChange({
+				id,
+				time: null,
+				tourId: selectedTourId,
+				pricing,
+				defaultSelection: true,
+			});
+		}
 	}, [getTimeSlots, selectedDate, selectedTourId, selectedTime]);
+
+	useEffect(() => {
+		if (!selectedTime && showMoreTimeSlotsClicked) {
+			setShowMoreTimeSlotsClicked(false);
+		}
+	}, [selectedDate]);
 
 	const selectFirstAvailableTimeSlot = useCallback(
 		(selectedTime: any) => {
@@ -261,7 +299,14 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 		const timeSlots = getTimeSlots();
 
-		return timeSlots.map((slot: any, index: any) => {
+		const displayedTimeSlots =
+			paginateTimeSlots &&
+			timeSlots.length > PAGINATE_TIME_SLOTS_LIMIT &&
+			!showMoreTimeSlotsClicked
+				? timeSlots.slice(0, PAGINATE_TIME_SLOTS_LIMIT)
+				: timeSlots;
+
+		const timeSlotHTML = displayedTimeSlots.map((slot: any, index: any) => {
 			const { startTime: slotTimeKey } = slot;
 			const { endTime, duration } = getSchedule(tour, slot);
 			const isActive = slotTimeKey === selectedTime;
@@ -305,6 +350,29 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 				/>
 			);
 		});
+
+		if (
+			paginateTimeSlots &&
+			timeSlots.length > PAGINATE_TIME_SLOTS_LIMIT &&
+			!showMoreTimeSlotsClicked
+		) {
+			return (
+				<>
+					{timeSlotHTML}
+					<Button
+						as='button'
+						size='medium'
+						variant='tertiary'
+						btnType='black'
+						width='100%'
+						primaryText={strings.MWEB_CHECKOUT_PAGE.VIEW_MORE}
+						onClick={() => setShowMoreTimeSlotsClicked(true)}
+					/>
+				</>
+			);
+		}
+
+		return timeSlotHTML;
 	};
 
 	if (!selectedTourId && !hidePageLoader) {

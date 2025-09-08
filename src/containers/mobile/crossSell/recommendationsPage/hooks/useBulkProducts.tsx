@@ -79,6 +79,7 @@ export const useBulkProducts = ({
 						currencyCode,
 						lang,
 						state,
+						dispatch,
 					}),
 				enabled,
 				onSuccess: onBulkProductFetchSuccess,

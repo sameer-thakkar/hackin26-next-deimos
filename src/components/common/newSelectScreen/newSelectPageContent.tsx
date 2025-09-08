@@ -3,6 +3,9 @@ import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
+import { Text } from '@headout/eevee';
+
+import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
 import Conditional from 'Components/common/conditional';
@@ -11,13 +14,17 @@ import { ContentSection } from 'Components/mobile/newSelectPage/details/componen
 import {
 	DetailsWrapper,
 	Section,
-	SectionHeader,
 } from 'Components/mobile/newSelectPage/details/style';
 
 import { getPinnedReviewsTrackingContext } from 'Utils/analytics';
 import { pickByKeys } from 'Utils/object';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCancellationPolicyContent } from 'Utils/productUtils';
+import {
+	getCancellationPolicyContent,
+	getTicketValidityContent,
+	isGuidedTourFlow,
+	isSingleVariantProduct,
+} from 'Utils/productUtils';
 import {
 	getPinnedReviewsConfig,
 	getReviewsFromStore,
@@ -27,6 +34,9 @@ import { getCurrentLanguageCode, getProduct } from 'Utils/stateUtils';
 
 import { sectionList } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { UserReviewCards } from '../hopOnHopOff/contentSections/reviewCards';
+import RenderOneOf from '../renderOneOf';
 
 const PinnedReviewsSection = dynamic(() =>
 	import(
@@ -43,8 +53,6 @@ const ReviewSection = dynamic(
 
 type TSelectPageDetailsSectionProps = {
 	tgid: number;
-	showHoHoExperimentV2?: boolean;
-	showHopOnHopOffRevampExperiment?: boolean;
 	heroImageDimension?: {
 		width: number;
 		height: number;
@@ -59,12 +67,8 @@ type TSectionLabels = {
 	[K in (typeof sectionList)[number]]: string;
 };
 
-export const NewSelectPageDetailsSection: React.FC<
-	TSelectPageDetailsSectionProps
-> = ({
+export const DetailsSection: React.FC<TSelectPageDetailsSectionProps> = ({
 	tgid,
-	showHoHoExperimentV2,
-	showHopOnHopOffRevampExperiment,
 	heroImageDimension,
 	imageDimensions,
 }) => {
@@ -98,14 +102,18 @@ export const NewSelectPageDetailsSection: React.FC<
 		ticketValidity,
 		imageUploads,
 	} = product;
+	const isSingleVariant = isSingleVariantProduct(product);
 
 	const labels: TSectionLabels = {
+		inclusions: strings.PP_HEADING_INCLUSIONS,
+		exclusions: strings.PP_HEADING_EXCLUSIONS,
 		highlights: strings.PP_HEADING_HIGHLIGHTS,
+		itinerary: strings.ITINERARY.TAB,
 		ticketValidity: strings.VALIDITY.HEADING,
 		cancellationPolicy: strings.CANCELLATION_POLICY_HEADING,
 		operatingHours: strings.OPERATING_HOURS,
 		faq: strings.HOHO.NEED_TO_KNOW,
-		ticketDeliveryInfo: strings.MEETING_POINT,
+		ticketDeliveryInfo: strings.PP_HEADING_MY_TICKETS,
 		startLocation: strings.PP_HEADING_WHERE,
 		additionalInfo: strings.PP_HEADING_ADD_INFO,
 		needToKnow: strings.HOHO.NEED_TO_KNOW,
@@ -119,93 +127,142 @@ export const NewSelectPageDetailsSection: React.FC<
 
 	const [showReviewModal, setShowReviewModal] = useState(false);
 
+	const isDesktop = PlatformUtils.isDesktop();
+
 	return (
 		<DetailsWrapper id='details-section-wrapper'>
-			<Conditional if={PlatformUtils.isDesktop()}>
-				<PinnedReviewsSection
-					reviews={pinnedReviews || []}
-					isMobile={false}
-					strings={{
-						...pickByKeys(strings, [
-							'REVIEWS_SECTION',
-							'REVIEW_LOC',
-							'ALL_PHOTOS',
-						]),
-						...{
-							X_MORE: strings.ITINERARY.MORE,
-							READ_MORE: strings.READ_MORE,
-						},
-						formatString: strings.formatString,
-					}}
-					shouldFocusProductCardOnCTAClick={true}
-					lang={lang}
-					onCTAClick={() => {}}
-					trackingContext={getPinnedReviewsTrackingContext(product)}
-					rating={averageRating}
-					ratingsCount={reviewsCount}
-					{...(exposeLoadMore && {
-						onSeeMoreClick: () => {
-							setShowReviewModal(true);
-						},
-					})}
-				/>
-				<Conditional if={showReviewModal}>
-					<ReviewSection
-						product={product}
-						params={query}
-						userReviews={getReviewsWithImageUrls(
-							product?.topReviews,
-						)}
-						reviewCountries={reviewCountries}
-						averageRating={averageRating}
-						showCount={5}
-						collapsed
-						compactHeader
-						totalReviews={reviewsCount}
-						isPopupOpen={showReviewModal}
-						handleModalClose={() => setShowReviewModal(false)}
-						onlyShowPopup
-					/>
-				</Conditional>
-			</Conditional>
-			{sectionList.map(sectionName => {
-				return (
-					<Conditional
-						key={sectionName}
-						if={
-							product?.[sectionName] &&
-							typeof product?.[sectionName] === 'string'
-						}
+			<RenderOneOf
+				positionalConditions={[
+					isDesktop && pinnedReviews?.length > 0,
+					pinnedReviews?.length > 0,
+				]}
+			>
+				<>
+					<div
+						id='Guest Stories'
+						data-tab-name='Guest Stories'
+						className='tab-detail-section'
 					>
-						<ContentSection
-							sectionName={sectionName}
-							showHoHoExperimentV2={showHoHoExperimentV2}
-							labels={labels}
+						<PinnedReviewsSection
+							reviews={pinnedReviews || []}
+							isMobile={false}
+							strings={{
+								...pickByKeys(strings, [
+									'REVIEWS_SECTION',
+									'REVIEW_LOC',
+									'ALL_PHOTOS',
+								]),
+								...{
+									X_MORE: strings.ITINERARY.MORE,
+									READ_MORE: strings.READ_MORE,
+								},
+								formatString: strings.formatString,
+							}}
+							shouldFocusProductCardOnCTAClick={true}
+							lang={lang}
+							onCTAClick={() => {}}
+							trackingContext={getPinnedReviewsTrackingContext({
+								product,
+								isSelectPage: true,
+							})}
+							rating={averageRating}
+							ratingsCount={reviewsCount}
+							{...(exposeLoadMore && {
+								onSeeMoreClick: () => {
+									setShowReviewModal(true);
+								},
+							})}
+						/>
+					</div>
+					<Conditional if={showReviewModal}>
+						<ReviewSection
 							product={product}
-							showHopOnHopOffRevampExperiment={
-								showHopOnHopOffRevampExperiment
-							}
-							imageUploads={imageUploads}
-							tgid={tgid}
-							heroImageDimension={heroImageDimension}
-							imageDimensions={imageDimensions}
+							params={query}
+							userReviews={getReviewsWithImageUrls(
+								product?.topReviews,
+							)}
+							reviewCountries={reviewCountries}
+							averageRating={averageRating}
+							showCount={5}
+							collapsed
+							compactHeader
+							totalReviews={reviewsCount}
+							isPopupOpen={showReviewModal}
+							handleModalClose={() => setShowReviewModal(false)}
+							onlyShowPopup
 						/>
 					</Conditional>
-				);
-			})}
+				</>
+				<UserReviewCards tgid={Number(tgid)} />
+			</RenderOneOf>
+			{sectionList
+				.filter(
+					sectionName =>
+						isSingleVariant ||
+						isGuidedTourFlow(product) ||
+						(sectionName !== 'inclusions' &&
+							sectionName !== 'exclusions'),
+				)
+				.map(sectionName => {
+					if (sectionName === 'itinerary') {
+						return <RoutesSection key={sectionName} />;
+					}
+					if (
+						sectionName === 'ticketValidity' &&
+						getTicketValidityContent({
+							ticketValidity: product.ticketValidity,
+						})
+					) {
+						return (
+							<ContentSection
+								key={sectionName}
+								sectionName={sectionName}
+								labels={labels}
+								product={product}
+								imageUploads={imageUploads}
+								tgid={tgid}
+								heroImageDimension={heroImageDimension}
+								imageDimensions={imageDimensions}
+							/>
+						);
+					}
+					return (
+						<Conditional
+							key={sectionName}
+							if={
+								product?.[sectionName] &&
+								typeof product?.[sectionName] === 'string'
+							}
+						>
+							<ContentSection
+								sectionName={sectionName}
+								labels={labels}
+								product={product}
+								imageUploads={imageUploads}
+								tgid={tgid}
+								heroImageDimension={heroImageDimension}
+								imageDimensions={imageDimensions}
+							/>
+						</Conditional>
+					);
+				})}
 
 			<Conditional if={cancellationPolicyContent}>
-				<Divider showDivider={showHopOnHopOffRevampExperiment}>
+				<Divider>
 					<Section
 						className='tab-detail-section'
 						id='Cancellation Policy'
 						data-tab-name={strings.CANCELLATION_POLICY_HEADING}
 					>
-						<SectionHeader
-							$showHoHoExperimentV2={showHoHoExperimentV2}
+						<Text
+							textStyle={
+								isDesktop ? 'heading.regular' : 'heading.small'
+							}
+							color='semantic.text.grey.2'
+							marginBottom={isDesktop ? 'space.8' : 'space.4'}
 						>
 							{strings.CANCELLATION_POLICY_HEADING}
-						</SectionHeader>
+						</Text>
 						<HtmlContent
 							htmlContent={cancellationPolicyContent}
 							disableTranslate

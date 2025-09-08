@@ -35,6 +35,7 @@ import {
 } from 'Constants/constants';
 
 import { useLiveInventorySupport } from './useLiveInventorySupport';
+import { useVariantDescriptors } from './useVariantDescriptors';
 
 export const useDvtCheckoutRouting = ({
 	id,
@@ -60,6 +61,10 @@ export const useDvtCheckoutRouting = ({
 	const { couponCode } = router.query;
 	const { selectedDate, selectedTime, selectedTourId, selectedVariantId } =
 		booking;
+
+	const { trackingProperties } = useVariantDescriptors({
+		tourId: selectedTourId,
+	});
 
 	const {
 		requestLiveInventoryCheckByProduct,
@@ -93,6 +98,7 @@ export const useDvtCheckoutRouting = ({
 			eventName: 'Select Page CTA Clicked',
 			label: getBookButtonLabel(),
 			from,
+			...trackingProperties,
 		});
 
 		if (!selectedTourId) {

@@ -62,6 +62,7 @@ const TimeListWrapper = styled.div<{
 	$isLastItem?: boolean;
 	$showNewTimeSlot?: boolean;
 	$preventMarginTop?: boolean;
+	$preventMarginBottom?: boolean;
 }>`
 	display: grid;
 	justify-content: space-between;
@@ -242,6 +243,7 @@ const TimeListWrapper = styled.div<{
 		isActive,
 		$showTimeslotLevelBooster,
 		isSelectedOption,
+		$preventMarginBottom,
 	}) =>
 		$showScarcityBoostersTimeListItem &&
 		`
@@ -249,7 +251,7 @@ const TimeListWrapper = styled.div<{
 		border: 0.0625rem solid;
 		border-radius: 0.5rem;
 		position: relative;
-		margin-bottom: 0.75rem;
+		margin-bottom: ${$preventMarginBottom ? '0' : '0.75rem'};
 
 		.slot-info {
 			${$showTimeslotLevelBooster ? 'margin-bottom: 0.625rem;' : ''}
@@ -681,6 +683,7 @@ type Props = React.HTMLAttributes<HTMLDivElement> & {
 	showNewTimeSlot?: boolean;
 	preventMarginTop?: boolean;
 	isCombo?: boolean;
+	preventMarginBottom?: boolean;
 };
 
 const TimeListItem = memo(
@@ -706,6 +709,7 @@ const TimeListItem = memo(
 		isLastItem = false,
 		showNewTimeSlot = false,
 		preventMarginTop = false,
+		preventMarginBottom = false,
 		isCombo = false,
 	}: Props) => {
 		const timeItemRef = useRef(null) as any;
@@ -960,6 +964,7 @@ const TimeListItem = memo(
 				onClick={onDropDownItemSelect ? handleClick : undefined}
 				$showNewTimeSlot={showNewTimeSlot}
 				$preventMarginTop={preventMarginTop}
+				$preventMarginBottom={preventMarginBottom}
 			>
 				<div className='time-availability'>
 					<Conditional if={singleTimeSlotMode}>

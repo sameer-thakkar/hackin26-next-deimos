@@ -2203,6 +2203,12 @@ export const RU = {
 		GUESTS_WORLDWIDE: 'гостям со всего света',
 		HEAR_FROM_OUR_GUESTS: 'Вот что они рассказали',
 	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Информация о месте встречи',
 		HEADER_SUBTITLE:

@@ -3866,6 +3866,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	MIN_PAX_ERROR:
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
 	SEATS_INFO: 'Informations sur les places assises',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Détails de la prise en charge',
 		HEADER_SUBTITLE:

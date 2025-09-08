@@ -1,7 +1,5 @@
 import { render, screen } from '@testing-library/react';
 
-import { useMediaQuery } from 'Hooks/useMediaQuery';
-
 import VoxBanner from './VoxBanner';
 
 jest.mock('next/image', () => ({
@@ -40,16 +38,9 @@ jest.mock('Components/common/localizedTags/localizedHeading2', () => ({
 	},
 }));
 
-const mockedCustomHook = jest.mocked(useMediaQuery);
-
-afterEach(() => {
-	mockedCustomHook.mockClear();
-});
-
 describe('Inital render', () => {
 	it('Initial render when the device is mobile', () => {
-		mockedCustomHook.mockReturnValueOnce(true);
-		render(<VoxBanner />);
+		render(<VoxBanner isMobileOverride />);
 
 		const image = screen.getByAltText('audioGuide-banner');
 
@@ -77,8 +68,7 @@ describe('Inital render', () => {
 	});
 
 	it('Initial render when the device is not mobile', () => {
-		mockedCustomHook.mockReturnValueOnce(false);
-		render(<VoxBanner />);
+		render(<VoxBanner isMobileOverride={false} />);
 
 		const image = screen.getByAltText('audioGuide-banner');
 		const localizedParagraph = screen.queryByTestId('LP');

@@ -36,7 +36,6 @@ import {
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
-import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
@@ -91,7 +90,6 @@ import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	COOKIE,
-	EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE,
 	FAIL_ITINERARY_API,
 	FLEXIBLE_START_TIME,
 	FPX_FAILURE_CASES,
@@ -156,12 +154,9 @@ type BookingFlowDataProps = {
 		calculatedPagesRoute: string;
 	};
 	children: React.ReactNode;
-	showHoHoExperimentV2?: boolean;
-	isNewSelectPage?: boolean;
 	paymentGatewayCredentials?: any;
 	host?: string;
 	shouldInvokePaymentRetry?: boolean;
-	hsid?: string;
 	user?: any;
 	onFetchSavedCards?: (args: TFetchavedCardsProps) => any;
 	router: any;
@@ -370,8 +365,6 @@ class BookingFlowData extends Component<
 			booking,
 			domainConfig,
 			getInventoryData,
-			showHoHoExperimentV2,
-			host,
 		} = this.props as any;
 		const {
 			id,
@@ -577,37 +570,25 @@ class BookingFlowData extends Component<
 				(person: any) => person.type === 'GENERAL',
 			)[0] ?? { listingPrice: null };
 
-			const isHopOnHopOff =
-				product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-				host?.includes('hop-on-hop-off') &&
-				showHoHoExperimentV2 &&
-				!EXCLUDED_HOHO_CITIES_FROM_HOHO_SELECT_PAGE.includes(
-					product?.city?.code,
-				);
-
-			if (!isHopOnHopOff) {
-				trackEvent({
-					eventName: isBroadway
-						? 'Seatmap Section Selected'
-						: 'Experience Tour Selected',
-					[ANALYTICS_PROPERTIES.TGID]: Number(id),
-					[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
-					[ANALYTICS_PROPERTIES.TID]: Number(tourId),
-					[ANALYTICS_PROPERTIES.VID]: Number(variantId),
-					'Seat Section': isBroadway ? variant?.name : undefined,
-					'Section Price': isBroadway ? price : undefined,
-					'Seats Left': isBroadway
-						? selectedInventory.paxAvailability[0].remaining
-						: undefined,
-					'Other Info': isBroadway ? null : undefined,
-					[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
-						isDefaultTour || isDefaultVariant
-							? 'Automatic'
-							: 'User',
-					[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
-					[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
-				});
-			}
+			trackEvent({
+				eventName: isBroadway
+					? 'Seatmap Section Selected'
+					: 'Experience Tour Selected',
+				[ANALYTICS_PROPERTIES.TGID]: Number(id),
+				[ANALYTICS_PROPERTIES.FLOW_TYPE]: flowType,
+				[ANALYTICS_PROPERTIES.TID]: Number(tourId),
+				[ANALYTICS_PROPERTIES.VID]: Number(variantId),
+				'Seat Section': isBroadway ? variant?.name : undefined,
+				'Section Price': isBroadway ? price : undefined,
+				'Seats Left': isBroadway
+					? selectedInventory.paxAvailability[0].remaining
+					: undefined,
+				'Other Info': isBroadway ? null : undefined,
+				[ANALYTICS_PROPERTIES.TRIGGERED_BY]:
+					isDefaultTour || isDefaultVariant ? 'Automatic' : 'User',
+				[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
+				[ANALYTICS_PROPERTIES.DISCOUNT]: !!discount,
+			});
 		}
 		if (
 			prevSelectionMap &&
@@ -673,20 +654,9 @@ class BookingFlowData extends Component<
 	};
 
 	getMobileBookingFlowHeader = () => {
-		const {
-			product,
-			pricing,
-			booking,
-			location,
-			showHoHoExperimentV2,
-			host,
-		} = this.props as any;
+		const { product, pricing, booking, location, host } = this.props as any;
 		const { name: headerTitle } = product;
 		const stage = getCurrentBookingStage(location);
-
-		const isHopOnHopOff =
-			isHopOnHopOffExperimentEligible(product, host) &&
-			showHoHoExperimentV2;
 
 		const showDateTime =
 			isExternalSeatmapProduct(product) ||
@@ -703,8 +673,7 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			booking?.isSelectPageExperimentalFlow?.mweb ||
-			isHopOnHopOff
+			booking?.isSelectPageExperimentalFlow?.mweb
 		) {
 			return null;
 		}

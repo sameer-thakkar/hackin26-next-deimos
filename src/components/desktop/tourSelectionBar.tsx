@@ -14,6 +14,7 @@ import { Button } from '@headout/eevee';
 import Conditional from 'Components/common/conditional';
 import { hpPartTwoTime } from 'Components/common/customHarryPotter';
 
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -214,6 +215,10 @@ const TourSelectionBarElements = ({
 
 	const isFGT = isFreeGuidedTour(String(tgid), booking?.selectedTourId);
 
+	const { trackingProperties } = useVariantDescriptors({
+		tourId: selectedTourId,
+	});
+
 	useEffect(() => {
 		// Scroll into view in case single time experience or open dated
 		if (isSingleTime || isOpenDated) {
@@ -234,6 +239,7 @@ const TourSelectionBarElements = ({
 				tgid: id as string,
 				[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 				flowType,
+				...trackingProperties,
 			});
 		}
 	};

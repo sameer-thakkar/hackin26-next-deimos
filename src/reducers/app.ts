@@ -1,10 +1,12 @@
 import { ActionTypes } from 'Actions/actions';
 
-const initialState: { activeModal: string | null; overrideLazyload: boolean } =
-	{
-		activeModal: null,
-		overrideLazyload: false,
-	};
+const initialState: {
+	activeModal: string | null;
+	overrideLazyload: boolean;
+} = {
+	activeModal: null,
+	overrideLazyload: false,
+};
 
 export const app = (
 	state = initialState,

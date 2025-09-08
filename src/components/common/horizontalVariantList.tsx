@@ -4,8 +4,10 @@ import { useRouter } from 'next/router';
 
 import VariantCardList from 'Containers/common/variantCardList';
 
+import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import { isFilterPropertiesFlow } from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -69,8 +71,10 @@ export const HorizontalVariantList = () => {
 			isPriceFetchInProgress: getPriceFetchingStatus(state, id),
 		}));
 
-	const { selectedVariantId } = booking;
+	const { selectedVariantId, filterValue } = booking;
 	const isOpenDated = isTourGroupOpenDated(product);
+
+	const { priorityFilterType } = usePriorityFilter({ id: id as string });
 
 	const setBookingVariant = ({
 		id,
@@ -130,30 +134,25 @@ export const HorizontalVariantList = () => {
 	};
 
 	return (
-		<div
-			data-tab-name={strings.HOHO.CONTENT_TABS.Selections}
-			className='tab-detail-section'
-			id='Selections-scrollable-section'
-		>
-			<VariantCardList
-				id={id}
-				product={product}
-				pricing={pricing}
-				isOpenDated={isOpenDated}
-				params={query}
-				onVariantChange={setBookingVariant}
-				onTourClick={setBookingTour}
-				onSlotSelect={changeBookingSlot}
-				setClosestAvailableDate={setClosestAvailableDate}
-				setBookingTime={changeBookingTime}
-				selectedDate={changeBookingDate}
-				selectedVariantId={selectedVariantId}
-				inventoryData={inventoryData}
-				isPriceFetchInProgress={isPriceFetchInProgress}
-				routeToNextStepOnVariantClick={false}
-				showVariantCardForSingleVariant={false}
-				isNewSelectPage
-			/>
-		</div>
+		<VariantCardList
+			id={id}
+			product={product}
+			pricing={pricing}
+			isOpenDated={isOpenDated}
+			params={query}
+			onVariantChange={setBookingVariant}
+			onTourClick={setBookingTour}
+			onSlotSelect={changeBookingSlot}
+			setClosestAvailableDate={setClosestAvailableDate}
+			setBookingTime={changeBookingTime}
+			selectedDate={changeBookingDate}
+			selectedVariantId={selectedVariantId}
+			inventoryData={inventoryData}
+			isPriceFetchInProgress={isPriceFetchInProgress}
+			routeToNextStepOnVariantClick={false}
+			showVariantCardForSingleVariant={isFilterPropertiesFlow(product)}
+			filterSelected={filterValue}
+			filterType={priorityFilterType}
+		/>
 	);
 };

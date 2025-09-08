@@ -2,10 +2,12 @@ import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
 
 import { Icon } from '@headout/eevee';
+import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Grid from '@headout/onix/web/ui/stroke/Grid';
+import Location from '@headout/onix/web/ui/stroke/Location';
 import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import TicketTime from '@headout/onix/web/ui/stroke/TicketTime';
 import Users from '@headout/onix/web/ui/stroke/Users';
@@ -14,8 +16,12 @@ import { css, cx } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { getAddressLine } from 'Components/common/variantCard/utils';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 
+import type { TServicePoint } from 'Hooks/useVariantDescriptors';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
+import { trackEvent } from 'Utils/analytics';
 import {
 	getPeopleDisplayDescription,
 	getSelectSlotDateTime,
@@ -31,13 +37,16 @@ import {
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
 
+import { getExperiment } from 'Reducers/experiments';
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	CHECKOUT_DATE_TIME_DELIMITER,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
@@ -126,6 +135,19 @@ export const ItinerarySelectionDetails = ({
 				}),
 			),
 		[ticketValidity, experienceTimeZone],
+	);
+
+	const { servicePoints } = useVariantDescriptors({
+		tourId: booking?.selectedTourId,
+		time: booking?.selectedTime,
+	});
+
+	const showVariantDescriptors = useSelector(
+		state =>
+			getExperiment(
+				state,
+				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+			) === VARIANTS.TREATMENT,
 	);
 
 	const getFiltersDisplayLabel = useCallback(
@@ -267,6 +289,55 @@ export const ItinerarySelectionDetails = ({
 		[tourFilters, product, viewOnSwipesheet, getFiltersDisplayLabel],
 	)();
 
+	const servicePointSection = useCallback(
+		() => (
+			<Conditional
+				if={
+					servicePoints &&
+					servicePoints?.length &&
+					servicePoints?.[0]?.googleMapLink &&
+					showVariantDescriptors
+				}
+			>
+				<RowLayout>
+					<Icon
+						width={ITINERARY_ICON_DIM}
+						svg={Location}
+						className={iconAlignment}
+					/>
+					<Text $overflowWithLineClamp={viewOnSwipesheet}>
+						{getAddressLine(servicePoints?.[0] as TServicePoint)}
+					</Text>
+					<Conditional if={viewOnSwipesheet}>
+						<Icon
+							svg={SvgDirectionalArrowTopRight}
+							width={16}
+							height={16}
+							role='button'
+							aria-label='Open in Google Maps'
+							onClick={() => {
+								trackEvent({
+									eventName: 'Meeting Point Clicked',
+									meetingPoint: description,
+									[ANALYTICS_PROPERTIES.LINK]:
+										servicePoints?.[0]?.googleMapLink,
+									[ANALYTICS_PROPERTIES.PLACEMENT]:
+										'Itinerary card button',
+								});
+								window.open(
+									servicePoints?.[0]?.googleMapLink as string,
+									'_blank',
+								);
+							}}
+							className={iconAlignment}
+						/>
+					</Conditional>
+				</RowLayout>
+			</Conditional>
+		),
+		[servicePoints],
+	)();
+
 	const selectionDetailsSection = useCallback(
 		() => (
 			<Conditional
@@ -378,6 +449,7 @@ export const ItinerarySelectionDetails = ({
 				{selectionDetailsSection}
 				{dateAndTimeSection}
 				{paxSection}
+				{servicePointSection}
 				{ticketValiditySection}
 			</>
 		);
@@ -389,6 +461,7 @@ export const ItinerarySelectionDetails = ({
 			{paxSection}
 			{tourFiltersOrGuidedTourSection}
 			{selectionDetailsSection}
+			{servicePointSection}
 			{ticketValiditySection}
 		</>
 	);

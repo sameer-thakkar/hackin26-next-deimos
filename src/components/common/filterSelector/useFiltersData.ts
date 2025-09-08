@@ -1,10 +1,12 @@
 import { useCallback, useLayoutEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import usePreviousProps from 'Hooks/usePreviousProps';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
 import {
+	bookingFlowPush,
 	checkNonFilterToursExist,
 	getAdditionalProperty,
 	getFilterVsTourIdMapping,
@@ -13,7 +15,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	hasMultipleAvailableVariants,
-	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
 import {
@@ -33,6 +34,7 @@ import {
 } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_STAGE, BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 import type { onTourSelectProps } from './inteface';
 
@@ -58,6 +60,8 @@ export const useFiltersData = ({
 	shouldAutoSelect,
 }: TUseFiltersData) => {
 	const dispatch = useDispatch();
+	const router = useRouter();
+	const { lang } = router.query;
 
 	const {
 		selectedTourId,
@@ -117,8 +121,8 @@ export const useFiltersData = ({
 			});
 		});
 		const finalFilters = uniqueFilters.map(variant => {
-			variant.tour.additionalPropertiesV2 =
-				variant.tour.additionalPropertiesV2.sort(
+			variant.tour.additionalProperties =
+				variant.tour.additionalProperties.sort(
 					(filterA: any, filterB: any) =>
 						hashMap[filterA.value] - hashMap[filterB.value],
 				);
@@ -190,6 +194,16 @@ export const useFiltersData = ({
 					hasMultipleAvailableVariants(product)
 				) {
 					dispatch(setBookingTime({ id, time: null }));
+					if (!isDesktop && !isNextAvailable) {
+						bookingFlowPush({
+							id,
+							lang: lang as string,
+							stage: BOOKING_FLOW_STAGE.SELECT,
+							subStage: BOOKING_FLOW_SUBSTAGE.TIME,
+							date: selectedDate,
+							shallow: true,
+						});
+					}
 				} else if (isSingleTimeSlot) {
 					dispatch(
 						setBookingSlot({
@@ -314,11 +328,7 @@ export const useFiltersData = ({
 		) {
 			const selectedTourFilters: string[] =
 				getAdditionalProperty(tourObj, priorityFilterType) ?? [];
-			if (
-				selectedTourFilters.includes(bookingFilterValue) &&
-				isFilterPropertiesFlow(product)
-			)
-				return;
+			if (selectedTourFilters.includes(bookingFilterValue)) return;
 			onTourClick?.(null);
 			return;
 		}

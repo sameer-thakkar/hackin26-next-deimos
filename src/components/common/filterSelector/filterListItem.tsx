@@ -4,6 +4,7 @@ import dayjs from 'dayjs';
 
 import { Dropdown, Link } from '@headout/eevee';
 import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import type { FilterListItemProps } from 'Components/common/filterSelector/inteface';
@@ -11,13 +12,19 @@ import { FilterSelectorListItem } from 'Components/common/filterSelector/styles'
 import Price from 'Components/common/price';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 
+import { isHeadoutHost } from 'Utils/hostUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
 	getPropertyValueLocalisation,
 	getSavingsPercent,
 	getSavingsString,
 } from 'Utils/productUtils';
-import { getCurrentLanguageCode, getProduct } from 'Utils/stateUtils';
+import {
+	getBooking,
+	getCurrentLanguageCode,
+	getHost,
+	getProduct,
+} from 'Utils/stateUtils';
 
 import { fetchPricingForRange } from 'Thunks/pricing';
 
@@ -38,10 +45,20 @@ export const FilterListItem = ({
 }: FilterListItemProps) => {
 	const dispatch = useDispatch();
 
-	const { lang, product } = useSelector(state => ({
+	const {
+		lang,
+		product,
+		host,
+		booking: { isSelectPageExperimentalFlow },
+	} = useSelector(state => ({
 		lang: getCurrentLanguageCode(state),
 		product: getProduct(state, id),
+		host: getHost(state),
+		booking: getBooking(state, id),
 	}));
+
+	const { mweb: isNewSelectPageMweb, desktop: isNewSelectPageDesktop } =
+		isSelectPageExperimentalFlow || {};
 
 	const {
 		tour,
@@ -76,7 +93,15 @@ export const FilterListItem = ({
 	const scrollToVariantSection = () => {
 		const element = document.getElementById('variant_selection_section');
 		if (!element) return;
-		const offset = isDesktop ? 127 : 76;
+		let desktopOffset = 127,
+			mobileOffset = 76;
+		if (isNewSelectPageDesktop) {
+			desktopOffset = isHeadoutHost(host) ? 111 : 161;
+		}
+		if (isNewSelectPageMweb) {
+			mobileOffset = isHeadoutHost(host) ? 76 : 109;
+		}
+		const offset = isDesktop ? desktopOffset : mobileOffset;
 		const elementPosition =
 			element.getBoundingClientRect().top + window.pageYOffset;
 		const scrollToPosition = elementPosition - offset;
@@ -129,8 +154,11 @@ export const FilterListItem = ({
 		return (
 			<SkeletonLoader
 				width='100%'
-				height='6.2rem'
-				borderRadius='0.6rem'
+				height='3.375rem'
+				borderRadius='0.375rem'
+				className={css({
+					margin: '0.25rem 0',
+				})}
 			/>
 		);
 

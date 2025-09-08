@@ -1,10 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import ReactMarkdown from 'react-markdown';
 
-import { css } from '@headout/pixie/css';
-
-import RenderOneOf from 'Components/common/renderOneOf';
-
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { autoScrollToView } from 'Utils/scrollUtils';
@@ -48,46 +44,38 @@ export const InfoSection = ({
 		};
 	}, [isOpen, infoBoxRef]);
 
+	if (!bookPageInstructions) return null;
+
 	return (
-		<>
-			<RenderOneOf
-				positionalConditions={[
-					Boolean(bookPageInstructions),
-					!bookPageInstructions,
-				]}
-			>
-				<InfoBox
-					$isOpen={isOpen}
-					$hasBottomBar={false}
-					$clampText={clampText && !isSingleItem}
-					$isDesktop={PlatformUtils.isDesktop()}
-					ref={infoBoxRef}
-					$isSingleItem={isSingleItem}
-					className='select-page-info-box'
-				>
-					<AnimatedCard
-						ref={cardRef}
-						updateParentState={setIsOpen}
-						minHeightOverride={isSingleItem ? 100 : 24}
-						secondaryContent={
-							<div className='openList'>
-								<ReactMarkdown>
-									{bookPageInstructions ?? ''}
-								</ReactMarkdown>
-							</div>
-						}
-						trackReadMoreClick={() => {
-							trackEvent({
-								eventName: 'Good To Know Clicked',
-								Action: isOpen ? 'Collapse' : 'Expand',
-							});
-						}}
-						isPaxInfo={true}
-						showToggleButton={!isSingleItem}
-					></AnimatedCard>
-				</InfoBox>
-				<div className={css({ margin: 'space.24' })} />
-			</RenderOneOf>
-		</>
+		<InfoBox
+			$isOpen={isOpen}
+			$hasBottomBar={false}
+			$clampText={clampText && !isSingleItem}
+			$isDesktop={PlatformUtils.isDesktop()}
+			ref={infoBoxRef}
+			$isSingleItem={isSingleItem}
+			className='select-page-info-box'
+		>
+			<AnimatedCard
+				ref={cardRef}
+				updateParentState={setIsOpen}
+				minHeightOverride={isSingleItem ? 100 : 24}
+				secondaryContent={
+					<div className='openList'>
+						<ReactMarkdown>
+							{bookPageInstructions ?? ''}
+						</ReactMarkdown>
+					</div>
+				}
+				trackReadMoreClick={() => {
+					trackEvent({
+						eventName: 'Good To Know Clicked',
+						Action: isOpen ? 'Collapse' : 'Expand',
+					});
+				}}
+				isPaxInfo={true}
+				showToggleButton={!isSingleItem}
+			></AnimatedCard>
+		</InfoBox>
 	);
 };

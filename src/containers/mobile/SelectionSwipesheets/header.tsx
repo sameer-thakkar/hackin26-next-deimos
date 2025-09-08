@@ -78,7 +78,12 @@ export const SwipesheetTitle = ({
 	const {
 		product,
 		pricing,
-		booking: { selectedDate, selectedTourId, filterValue },
+		booking: {
+			selectedDate,
+			selectedTourId,
+			filterValue,
+			isSelectPageExperimentalFlow: { mweb },
+		},
 	} = useSelector(state => ({
 		product: getProduct(state, id),
 		pricing: getPricing(state, id),
@@ -108,6 +113,7 @@ export const SwipesheetTitle = ({
 	const isTicketSwipesheetPresent =
 		isGuidedTour &&
 		filterValue &&
+		!mweb &&
 		(hasNonFilterTours || !isSingleFilterVariant);
 
 	const hasSingleVariant = isSingleVariantProduct(product);

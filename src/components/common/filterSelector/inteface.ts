@@ -2,7 +2,7 @@ import type { MutableRefObject } from 'react';
 
 export type commonProps = {
 	id: string;
-	onClosestAvailableClick: (val?: any) => void;
+	onClosestAvailableClick?: (val?: any) => void;
 	onTourClick?: (lang: string | null, isDefaultSelection?: boolean) => void;
 	onDefaultTourNotAvailable?: () => void;
 	selectByDefault?: boolean;

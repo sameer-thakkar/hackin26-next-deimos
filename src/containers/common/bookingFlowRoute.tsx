@@ -9,7 +9,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
+import { getFingerprintVisitorId } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
@@ -19,7 +19,6 @@ import {
 	validateMobileBookingFlow,
 } from 'Utils/bookingUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
-import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { read, write } from 'Utils/sessionStoreUtil';
@@ -44,7 +43,6 @@ import {
 	setFingerprintVisitorDetails,
 } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -260,18 +258,13 @@ type BookingFlowRouteScreenProps = {
 	comboStep?: number;
 	comboSubstep?: string;
 	errorMessageToShow?: string;
-	hsid?: any;
-	host?: any;
 	product?: any;
 	setFingerprintVisitorDetails?: any;
 	booking?: any;
 	pricing?: any;
-	showRevampExperiment?: boolean;
 	showFilters?: boolean | null;
 	priorityFilterType?: string;
 	showCartPage: boolean;
-	showHopOnHopOffRevampExperiment: boolean;
-	showHoHoExperimentV2: boolean;
 	tourMinInventoryData?: any;
 };
 
@@ -284,14 +277,9 @@ const BookingFlowRouteScreen = ({
 	comboSubstep,
 	booking,
 	setFingerprintVisitorDetails,
-	showRevampExperiment,
 	showFilters,
 	priorityFilterType,
 	showCartPage,
-	showHopOnHopOffRevampExperiment,
-	showHoHoExperimentV2,
-	host,
-	hsid,
 	tourMinInventoryData,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
@@ -325,9 +313,6 @@ const BookingFlowRouteScreen = ({
 	const isPointToPointTransfer =
 		product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
-	const isHopOnHopOff =
-		isHopOnHopOffExperimentEligible(product, host) && showHoHoExperimentV2;
-
 	const stageAsPerUrl = href?.split('/')?.[lang ? 4 : 3] || '';
 	const subStageAsPerUrl = href?.split('/')?.[lang ? 5 : 4] || '';
 	let finalStage = `${stageAsPerUrl}${
@@ -340,7 +325,7 @@ const BookingFlowRouteScreen = ({
 		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
 	);
 
-	const { pricing, selectedDate } = useSelector(state => {
+	const { pricing, selectedDate, hsid } = useSelector(state => {
 		return {
 			hsid: getSandboxID(state),
 			pricing: getPricing(state, id) ?? {},
@@ -413,27 +398,6 @@ const BookingFlowRouteScreen = ({
 	}, []);
 
 	useEffect(() => {
-		if (
-			product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF &&
-			isDesktop &&
-			host.includes('hop-on-hop-off') &&
-			hsid &&
-			hsid !== HSID_DEFAULT_VALUE &&
-			stageAsPerUrl.includes(BOOKING_FLOW_STAGE.SELECT)
-		) {
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					showHopOnHopOffRevampExperiment
-						? VARIANTS.TREATMENT
-						: VARIANTS.CONTROL,
-			});
-		}
-	}, []);
-
-	useEffect(() => {
 		let { stage } = getStagesAsPerQuery();
 		if (!checkRoute) {
 			const {
@@ -491,14 +455,8 @@ const BookingFlowRouteScreen = ({
 				return <SharedAirportTransferSelectScreenDesktop />;
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenDesktop />;
-			case showHopOnHopOffRevampExperiment ||
-				showSelectPageDwebExperiment:
-				return (
-					<HopOnHopOffSelectScreen
-						showHoHoExperimentV2={false}
-						showHopOnHopOffRevampExperiment
-					/>
-				);
+			case showSelectPageDwebExperiment:
+				return <HopOnHopOffSelectScreen />;
 			default:
 				return (
 					<SelectScreenDesktop
@@ -529,21 +487,10 @@ const BookingFlowRouteScreen = ({
 				);
 			case isPrivateAirportTransfer:
 				return <PrivateAirportTransfersSelectScreenMobile />;
-			case isHopOnHopOff || showSelectPageMwebExperiment:
+			case showSelectPageMwebExperiment:
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isNewSelectPage={showSelectPageMwebExperiment}
-						showHoHoExperimentV2={showHoHoExperimentV2}
 						showCartPage={showCartPage}
-						showHopOnHopOffRevampExperiment={
-							showHopOnHopOffRevampExperiment
-						}
-					/>
-				);
-			case showRevampExperiment:
-				return (
-					<MobileSelectScreenWrapper
-						isRouteToRecommendationsPage={showCartPage}
 					/>
 				);
 			default:
@@ -551,7 +498,6 @@ const BookingFlowRouteScreen = ({
 					<SelectScreenMobile
 						isOpenDated={isOpenDated}
 						subStage={subStageAsPerUrl}
-						showRevampExperiment={showRevampExperiment}
 						showFilters={showFilters}
 						priorityFilterType={priorityFilterType}
 					/>
@@ -573,31 +519,15 @@ const BookingFlowRouteScreen = ({
 					<SelectPaxScreenMobile isCombo={isCombo} />
 				</SharedAirportTransferSelectScreenMobile>
 			);
-		if (isHopOnHopOff || showSelectPageMwebExperiment)
+		if (showSelectPageMwebExperiment)
 			return (
-				<HopOnHopOffSelectScreenMobile
-					isNewSelectPage={showSelectPageMwebExperiment}
-					isPaxSelection
-					showHoHoExperimentV2={showHoHoExperimentV2}
-					showCartPage={showCartPage}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-				/>
-			);
-
-		if (showRevampExperiment)
-			return (
-				<MobileSelectScreenWrapper
-					isRouteToRecommendationsPage={showCartPage}
-				/>
+				<HopOnHopOffSelectScreenMobile showCartPage={showCartPage} />
 			);
 
 		return (
 			<SelectScreenMobile
 				isOpenDated={isOpenDated}
 				subStage={subStageAsPerUrl}
-				showRevampExperiment={showRevampExperiment}
 				showFilters={showFilters}
 				priorityFilterType={priorityFilterType}
 				showCartPage={showCartPage}
@@ -631,24 +561,15 @@ const BookingFlowRouteScreen = ({
 						<SelectTimeScreenMobile />
 					</SharedAirportTransferSelectScreenMobile>
 				);
-			if (isHopOnHopOff || showSelectPageMwebExperiment)
+			if (showSelectPageMwebExperiment)
 				return (
 					<HopOnHopOffSelectScreenMobile
-						isPaxSelection={!showSelectPageMwebExperiment}
-						isNewSelectPage={showSelectPageMwebExperiment}
-						showHoHoExperimentV2={showHoHoExperimentV2}
 						showCartPage={showCartPage}
-						showHopOnHopOffRevampExperiment={
-							showHopOnHopOffRevampExperiment
-						}
 					/>
 				);
 
-			if (showRevampExperiment) return <MobileSelectScreenWrapper />;
-
 			return (
 				<SelectScreenMobile
-					showRevampExperiment={showRevampExperiment}
 					subStage={subStageAsPerUrl}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}

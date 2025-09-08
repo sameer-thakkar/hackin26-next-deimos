@@ -1132,12 +1132,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
 										localisedContent: {
 											type: 'Language',
 											value: 'English',
@@ -1341,12 +1335,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'FR',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'FR',
 										localisedContent: {
 											type: 'Language',
 											value: 'French',
@@ -1514,12 +1502,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'ES',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'ES',
@@ -1701,12 +1683,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'IT',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'IT',
 										localisedContent: {
 											type: 'Language',
 											value: 'Italian',
@@ -1862,12 +1838,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'DE',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'DE',
@@ -2034,12 +2004,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
@@ -2214,12 +2178,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'PT',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'PT',
@@ -2592,12 +2550,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
 										localisedContent: {
 											type: 'Language',
 											value: 'English',
@@ -2800,12 +2752,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'FR',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'FR',
 										localisedContent: {
 											type: 'Language',
 											value: 'French',
@@ -2973,12 +2919,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'ES',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'ES',
@@ -3160,12 +3100,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'IT',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'IT',
 										localisedContent: {
 											type: 'Language',
 											value: 'Italian',
@@ -3321,12 +3255,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'DE',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'DE',
@@ -3493,12 +3421,6 @@ export const initialStateForGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
@@ -3676,12 +3598,6 @@ export const initialStateForGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'PT',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'PT',
 										localisedContent: {
 											type: 'Language',
 											value: 'Portugese',
@@ -3724,12 +3640,6 @@ export const initialStateForGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'EN',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
@@ -3819,12 +3729,6 @@ export const initialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'FR',
-							},
-						],
-						additionalPropertiesV2: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'FR',
 								localisedContent: {
 									type: 'Language',
 									value: 'French',
@@ -3876,12 +3780,6 @@ export const initialStateForGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'ES',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'ES',
@@ -3947,12 +3845,6 @@ export const initialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'IT',
-							},
-						],
-						additionalPropertiesV2: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'IT',
 								localisedContent: {
 									type: 'Language',
 									value: 'Italian',
@@ -3992,12 +3884,6 @@ export const initialStateForGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'DE',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'DE',
@@ -4048,12 +3934,6 @@ export const initialStateForGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'EN',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
@@ -4115,12 +3995,6 @@ export const initialStateForGuidedTour = {
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'PT',
-							},
-						],
-						additionalPropertiesV2: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'PT',
 								localisedContent: {
 									type: 'Language',
 									value: 'Portugese',
@@ -4159,12 +4033,6 @@ export const initialStateForGuidedTour = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'EN',
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
@@ -4256,12 +4124,6 @@ export const initialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
-								},
-							],
-							additionalPropertiesV2: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'EN',
 									localisedContent: {
 										type: 'Language',
 										value: 'English',
@@ -4322,12 +4184,6 @@ export const initialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'FR',
-								},
-							],
-							additionalPropertiesV2: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'FR',
 									localisedContent: {
 										type: 'Language',
 										value: 'French',
@@ -4381,12 +4237,6 @@ export const initialStateForGuidedTour = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'ES',
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'ES',
@@ -4454,12 +4304,6 @@ export const initialStateForGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'IT',
-								},
-							],
-							additionalPropertiesV2: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'IT',
 									localisedContent: {
 										type: 'Language',
 										value: 'Italian',
@@ -4501,12 +4345,6 @@ export const initialStateForGuidedTour = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'DE',
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'DE',
@@ -4559,12 +4397,6 @@ export const initialStateForGuidedTour = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'PT',
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'PT',
@@ -111546,12 +111378,6 @@ export const availableVariantObject = {
 			{
 				type: 'LANGUAGE_CODE',
 				value: 'EN',
-			},
-		],
-		additionalPropertiesV2: [
-			{
-				type: 'LANGUAGE_CODE',
-				value: 'EN',
 				localisedContent: {
 					type: 'Language',
 					value: 'English',
@@ -111847,12 +111673,6 @@ export const unavailableVariantObject = {
 			{
 				type: 'LANGUAGE_CODE',
 				value: 'DE',
-			},
-		],
-		additionalPropertiesV2: [
-			{
-				type: 'LANGUAGE_CODE',
-				value: 'DE',
 				localisedContent: {
 					type: 'Language',
 					value: 'German',
@@ -112015,12 +111835,6 @@ export const soldOutVariantObject = {
 		language: 'EN',
 		boosterTags: [],
 		additionalProperties: [
-			{
-				type: 'LANGUAGE_CODE',
-				value: 'DE',
-			},
-		],
-		additionalPropertiesV2: [
 			{
 				type: 'LANGUAGE_CODE',
 				value: 'DE',
@@ -113234,12 +113048,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
 										localisedContent: {
 											type: 'Language',
 											value: 'English',
@@ -113438,7 +113246,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- French-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -113599,7 +113406,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Spanish-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -113768,7 +113574,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Italian-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1806': {
 										latitude: 41.891486,
@@ -113917,7 +113722,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- German-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -114075,12 +113879,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
@@ -114254,7 +114052,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- Expert Portuguese-speaking guide\r\n- Guided tour of the Colosseum, Palatine Hill & Roman Forum\r\n- Special access to the Colosseum Arena \r\n- Access to the Colosseum floors 1 and 2\r\n- Access to Palatine Hill & Roman Forum\r\n- Headsets\r\n\r\n- _Note: This booking is inclusive of a 26 EUR entry ticket._',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8928892,
@@ -114618,12 +114415,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
 										localisedContent: {
 											type: 'Language',
 											value: 'English',
@@ -114822,7 +114613,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- French-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -114983,7 +114773,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Spanish-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -115152,7 +114941,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Italian-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1806': {
 										latitude: 41.891486,
@@ -115301,7 +115089,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- German-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8922307,
@@ -115459,12 +115246,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'LANGUAGE_CODE',
-										value: 'EN',
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'LANGUAGE_CODE',
 										value: 'EN',
@@ -115638,7 +115419,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 									'- Expert Portuguese-speaking guide\r\n- Guided tour of the Colosseum, Palatine Hill & Roman Forum\r\n- Special access to the Colosseum Arena \r\n- Access to the Colosseum floors 1 and 2\r\n- Access to Palatine Hill & Roman Forum\r\n- Headsets\r\n\r\n- _Note: This booking is inclusive of a 26 EUR entry ticket._',
 								language: 'EN',
 								boosterTags: [],
-								additionalProperties: [],
 								vendorsMeetingLocation: {
 									'1610': {
 										latitude: 41.8928892,
@@ -115675,12 +115455,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'EN',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
@@ -115766,7 +115540,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- French-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 						language: 'EN',
 						boosterTags: [],
-						additionalProperties: [],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8922307,
@@ -115811,7 +115584,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Spanish-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 						language: 'EN',
 						boosterTags: [],
-						additionalProperties: [],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8922307,
@@ -115864,7 +115636,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Italian-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 						language: 'EN',
 						boosterTags: [],
-						additionalProperties: [],
 						vendorsMeetingLocation: {
 							'1806': {
 								latitude: 41.891486,
@@ -115897,7 +115668,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- German-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 						language: 'EN',
 						boosterTags: [],
-						additionalProperties: [],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8922307,
@@ -115939,12 +115709,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'LANGUAGE_CODE',
-								value: 'EN',
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'LANGUAGE_CODE',
 								value: 'EN',
@@ -116002,7 +115766,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							'- Expert Portuguese-speaking guide\r\n- Guided tour of the Colosseum, Palatine Hill & Roman Forum\r\n- Special access to the Colosseum Arena \r\n- Access to the Colosseum floors 1 and 2\r\n- Access to Palatine Hill & Roman Forum\r\n- Headsets\r\n\r\n- _Note: This booking is inclusive of a 26 EUR entry ticket._',
 						language: 'EN',
 						boosterTags: [],
-						additionalProperties: [],
 						vendorsMeetingLocation: {
 							'1610': {
 								latitude: 41.8928892,
@@ -116035,12 +115798,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'EN',
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
@@ -116132,12 +115889,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								{
 									type: 'LANGUAGE_CODE',
 									value: 'EN',
-								},
-							],
-							additionalPropertiesV2: [
-								{
-									type: 'LANGUAGE_CODE',
-									value: 'EN',
 									localisedContent: {
 										type: 'Language',
 										value: 'English',
@@ -116194,7 +115945,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- French-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 							language: 'EN',
 							boosterTags: [],
-							additionalProperties: [],
 							vendorsMeetingLocation: {
 								'1610': {
 									latitude: 41.8922307,
@@ -116241,7 +115991,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Spanish-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 							language: 'EN',
 							boosterTags: [],
-							additionalProperties: [],
 							vendorsMeetingLocation: {
 								'1610': {
 									latitude: 41.8922307,
@@ -116296,7 +116045,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- Italian-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 							language: 'EN',
 							boosterTags: [],
-							additionalProperties: [],
 							vendorsMeetingLocation: {
 								'1806': {
 									latitude: 41.891486,
@@ -116331,7 +116079,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								'- **Focus on history and adventure!**\r\n\r\n- Perfect for a complete Colosseum experience with expert insights\r\n- Guided tour of the Colosseum, Palatine Hill, & Roman Forum\r\n- Exclusive access to the Arena stage\r\n- German-speaking guide\r\n- Headsets\r\n\r\n\r\n- **Group Size: Up to 25 people** \r\n- **Duration: 2.5 to 3 hours**\r\n\r\n- Note: This booking is inclusive of a 26 EUR entry ticket',
 							language: 'EN',
 							boosterTags: [],
-							additionalProperties: [],
 							vendorsMeetingLocation: {
 								'1610': {
 									latitude: 41.8922307,
@@ -116374,7 +116121,6 @@ export const initialStateForSingleLanguageGuidedTour = {
 								'- Expert Portuguese-speaking guide\r\n- Guided tour of the Colosseum, Palatine Hill & Roman Forum\r\n- Special access to the Colosseum Arena \r\n- Access to the Colosseum floors 1 and 2\r\n- Access to Palatine Hill & Roman Forum\r\n- Headsets\r\n\r\n- _Note: This booking is inclusive of a 26 EUR entry ticket._',
 							language: 'EN',
 							boosterTags: [],
-							additionalProperties: [],
 							vendorsMeetingLocation: {
 								'1610': {
 									latitude: 41.8928892,
@@ -224392,18 +224138,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ARENA_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum Arena access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'5118': {
 										latitude: 41.8902102,
@@ -224565,18 +224299,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'1855': {
 										latitude: 41.8945845,
@@ -224723,18 +224445,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -224994,18 +224704,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'4138': {
 										latitude: 41.8902102,
@@ -225163,18 +224861,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -225376,18 +225062,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -225614,18 +225288,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ARENA_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum Arena access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ARENA_ACCESS',
@@ -226065,18 +225727,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ARENA_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum Arena access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'5118': {
 										latitude: 41.8902102,
@@ -226238,18 +225888,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'1855': {
 										latitude: 41.8945845,
@@ -226396,18 +226034,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -226667,18 +226293,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'4138': {
 										latitude: 41.8902102,
@@ -226836,18 +226450,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -227049,18 +226651,6 @@ export const initialStateForPropertySelection = {
 								language: 'EN',
 								boosterTags: [],
 								additionalProperties: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum access',
-										},
-										showAsGenericType: false,
-									},
-								],
-								additionalPropertiesV2: [
 									{
 										type: 'TICKET_TYPE',
 										value: 'COLOSSEUM_ACCESS',
@@ -227298,18 +226888,6 @@ export const initialStateForPropertySelection = {
 										showAsGenericType: false,
 									},
 								],
-								additionalPropertiesV2: [
-									{
-										type: 'TICKET_TYPE',
-										value: 'COLOSSEUM_ARENA_ACCESS',
-										localisedContent: {
-											type: 'Ticket type',
-											description: null,
-											value: 'Colosseum Arena access',
-										},
-										showAsGenericType: false,
-									},
-								],
 								vendorsMeetingLocation: {
 									'1622': {
 										latitude: 41.8917125,
@@ -227350,18 +226928,6 @@ export const initialStateForPropertySelection = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ARENA_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum Arena access',
-								},
-								showAsGenericType: false,
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'TICKET_TYPE',
 								value: 'COLOSSEUM_ARENA_ACCESS',
@@ -227417,18 +226983,6 @@ export const initialStateForPropertySelection = {
 								showAsGenericType: false,
 							},
 						],
-						additionalPropertiesV2: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum access',
-								},
-								showAsGenericType: false,
-							},
-						],
 						vendorsMeetingLocation: {
 							'1855': {
 								latitude: 41.8945845,
@@ -227470,18 +227024,6 @@ export const initialStateForPropertySelection = {
 								showAsGenericType: false,
 							},
 						],
-						additionalPropertiesV2: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum access',
-								},
-								showAsGenericType: false,
-							},
-						],
 						vendorsMeetingLocation: {
 							'2974': {
 								latitude: 41.89325289999999,
@@ -227511,18 +227053,6 @@ export const initialStateForPropertySelection = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum access',
-								},
-								showAsGenericType: false,
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'TICKET_TYPE',
 								value: 'COLOSSEUM_ACCESS',
@@ -227586,18 +227116,6 @@ export const initialStateForPropertySelection = {
 								showAsGenericType: false,
 							},
 						],
-						additionalPropertiesV2: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum access',
-								},
-								showAsGenericType: false,
-							},
-						],
 						vendorsMeetingLocation: {
 							'1813': {
 								latitude: 41.8898113,
@@ -227626,18 +227144,6 @@ export const initialStateForPropertySelection = {
 						language: 'EN',
 						boosterTags: [],
 						additionalProperties: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum access',
-								},
-								showAsGenericType: false,
-							},
-						],
-						additionalPropertiesV2: [
 							{
 								type: 'TICKET_TYPE',
 								value: 'COLOSSEUM_ACCESS',
@@ -227713,18 +227219,6 @@ export const initialStateForPropertySelection = {
 								showAsGenericType: false,
 							},
 						],
-						additionalPropertiesV2: [
-							{
-								type: 'TICKET_TYPE',
-								value: 'COLOSSEUM_ARENA_ACCESS',
-								localisedContent: {
-									type: 'Ticket type',
-									description: null,
-									value: 'Colosseum Arena access',
-								},
-								showAsGenericType: false,
-							},
-						],
 						vendorsMeetingLocation: {
 							'1622': {
 								latitude: 41.8917125,
@@ -227772,18 +227266,6 @@ export const initialStateForPropertySelection = {
 									showAsGenericType: false,
 								},
 							],
-							additionalPropertiesV2: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum access',
-									},
-									showAsGenericType: false,
-								},
-							],
 							vendorsMeetingLocation: {
 								'1855': {
 									latitude: 41.8945845,
@@ -227815,18 +227297,6 @@ export const initialStateForPropertySelection = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ARENA_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum Arena access',
-									},
-									showAsGenericType: false,
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'TICKET_TYPE',
 									value: 'COLOSSEUM_ARENA_ACCESS',
@@ -227885,18 +227355,6 @@ export const initialStateForPropertySelection = {
 									showAsGenericType: false,
 								},
 							],
-							additionalPropertiesV2: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum access',
-									},
-									showAsGenericType: false,
-								},
-							],
 							vendorsMeetingLocation: {
 								'2974': {
 									latitude: 41.89325289999999,
@@ -227928,18 +227386,6 @@ export const initialStateForPropertySelection = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum access',
-									},
-									showAsGenericType: false,
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'TICKET_TYPE',
 									value: 'COLOSSEUM_ACCESS',
@@ -228005,18 +227451,6 @@ export const initialStateForPropertySelection = {
 									showAsGenericType: false,
 								},
 							],
-							additionalPropertiesV2: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ARENA_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum Arena access',
-									},
-									showAsGenericType: false,
-								},
-							],
 							vendorsMeetingLocation: {
 								'1622': {
 									latitude: 41.8917125,
@@ -228051,18 +227485,6 @@ export const initialStateForPropertySelection = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum access',
-									},
-									showAsGenericType: false,
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'TICKET_TYPE',
 									value: 'COLOSSEUM_ACCESS',
@@ -228129,18 +227551,6 @@ export const initialStateForPropertySelection = {
 							language: 'EN',
 							boosterTags: [],
 							additionalProperties: [
-								{
-									type: 'TICKET_TYPE',
-									value: 'COLOSSEUM_ACCESS',
-									localisedContent: {
-										type: 'Ticket type',
-										description: null,
-										value: 'Colosseum access',
-									},
-									showAsGenericType: false,
-								},
-							],
-							additionalPropertiesV2: [
 								{
 									type: 'TICKET_TYPE',
 									value: 'COLOSSEUM_ACCESS',

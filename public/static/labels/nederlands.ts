@@ -3207,6 +3207,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 	SEATS_INFO: 'Informatie over zitplaatsen',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Informatie omtrent ophalen',
 		HEADER_SUBTITLE: 'Je kunt zoeken op hotel, oriëntatiepunt of adres',

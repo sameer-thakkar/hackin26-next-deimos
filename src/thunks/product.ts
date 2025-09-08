@@ -66,6 +66,58 @@ export const fetchProductCards =
 			});
 	};
 
+export const fetchVariants =
+	({
+		tourGroupIds,
+		lang = 'en',
+		currencyCode,
+		populateTours = false,
+		req,
+	}: {
+		tourGroupIds: string | number | (string | number)[];
+		lang: string;
+		currencyCode: string;
+		populateTours?: boolean;
+		req?: any;
+	}) =>
+	(dispatch: any, getState: any) => {
+		const state = getState();
+		const langParam = getApiLanguageParameter(lang);
+		const currencyParam = getApiCurrencyParameter(state, currencyCode);
+		const populateToursParam = populateTours ? `&populate-tours=true` : '';
+		const tourGroupIdsParam = Array.isArray(tourGroupIds)
+			? `tour-group-ids[]=${tourGroupIds.join(',')}`
+			: `tour-group-ids=${tourGroupIds}`;
+		const queryParams = [
+			langParam,
+			currencyParam,
+			populateToursParam,
+			tourGroupIdsParam,
+		];
+		const queryString = queryParams.filter(query => !!query).join('&');
+
+		const url = `${getApiCDNBaseUrlV2({
+			state,
+		})}/api/v7/tour-groups/variants?${queryString}`;
+
+		const requestOptions = req
+			? { headers: { cookie: req.headers.cookie } }
+			: {};
+		const options = getBaseRequestOptions(state, requestOptions);
+
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(json => {
+				return json.tourGroupVariants;
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				notify.showNetworkError(err);
+				dispatch(decrementAPICount());
+			});
+	};
+
 export const fetchProduct =
 	({
 		id,
@@ -101,6 +153,7 @@ export const fetchProduct =
 				metaData: message,
 				category: LOG_CATEGORIES.API_ERROR,
 			});
+			return Promise.reject(new Error('fetchProduct called without id'));
 		}
 
 		if (isTranslationRequest) {
@@ -114,13 +167,26 @@ export const fetchProduct =
 			: {};
 		const options = getBaseRequestOptions(getState(), requestOptions);
 
-		return fetch(url, options)
-			.then(response => response.json())
-			.then(productJson => {
+		const fetchProductPromise = fetch(url, options).then(response =>
+			response.json(),
+		);
+		const fetchVariantsPromise = dispatch(
+			fetchVariants({
+				tourGroupIds: id,
+				lang,
+				currencyCode,
+				populateTours: true,
+				req,
+			}),
+		);
+
+		return Promise.all([fetchProductPromise, fetchVariantsPromise])
+			.then(([productJson, variantsJson]) => {
 				if (isTranslationRequest) {
 					dispatch(
 						receiveTranslatedProductContent({
 							productJson,
+							variantsJson,
 							url,
 						}),
 					);
@@ -128,6 +194,7 @@ export const fetchProduct =
 					dispatch(
 						receiveProduct({
 							productJson,
+							variantsJson,
 							url,
 						}),
 					);

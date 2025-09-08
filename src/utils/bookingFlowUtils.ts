@@ -49,9 +49,11 @@ import {
 import {
 	getProductMetaDescription,
 	getProductPageTitle,
+	getPropertyTypeLocalisation,
 	getURLSlugForEntity,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
 } from 'Utils/productUtils';
 import { read as readFromSessionStore } from 'Utils/sessionStoreUtil';
 import { generateTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
@@ -625,7 +627,13 @@ export const getVariantList = (pricing: any, selectedDate: any) => {
 export const getSchedule = (tour: any, inventory: any, lang?: string) => {
 	if (inventory && tour) {
 		const { startTime, endTime } = inventory;
-		const { duration } = tour;
+		const duration =
+			endTime && startTime
+				? dayjs(endTime, 'HH:mm:ss').diff(
+						dayjs(startTime, 'HH:mm:ss'),
+						'milliseconds',
+				  )
+				: tour?.duration;
 
 		return {
 			startTime: getHumanReadableTime(startTime, lang),
@@ -2326,7 +2334,7 @@ export const getAdditionalProperty = (tour: any, type: string) => {
 		case TOUR_PROPERTIES.LANG:
 			return getGuidedTourLanguageCodes(tour);
 		default:
-			const properties = tour?.additionalPropertiesV2
+			const properties = tour?.additionalProperties
 				?.map((item: any) => {
 					if (item.type === type) {
 						return item.value;
@@ -2340,7 +2348,7 @@ export const getAdditionalProperty = (tour: any, type: string) => {
 };
 
 export const getGuidedTourLanguageCodes = (tour: any) => {
-	return tour?.additionalPropertiesV2
+	return tour?.additionalProperties
 		?.map((item: any) => {
 			if (item.type === TOUR_PROPERTIES.LANG) {
 				return item.value;
@@ -2673,7 +2681,7 @@ export const getPropertyToursFiltered = ({
 	}
 
 	return variantsList.filter((variant: any) => {
-		const filterList = variant?.tour?.additionalPropertiesV2
+		const filterList = variant?.tour?.additionalProperties
 			?.filter((item: any) => item.type === filterType)
 			.map((item: any) => item.value);
 
@@ -2784,8 +2792,8 @@ export const getSortedFilterList = ({
 	});
 
 	const finalFilters = uniqueFilters.map((variant: any) => {
-		variant.tour.additionalPropertiesV2 =
-			variant.tour.additionalPropertiesV2.sort(
+		variant.tour.additionalProperties =
+			variant.tour.additionalProperties.sort(
 				(filterA: any, filterB: any) =>
 					hashMap[filterA.value] - hashMap[filterB.value],
 			);
@@ -2847,4 +2855,23 @@ export const getSeatNamesString = (
 				}: ${seatNumbers.join(', ')}`,
 		)
 		.join('; ');
+};
+
+export const getFilterSectionTitle = ({
+	product,
+	priorityFilterType,
+}: {
+	product: any;
+	priorityFilterType: string;
+}) => {
+	if (isFilterPropertiesFlow(product) && priorityFilterType) {
+		const prioFilterDisplayName =
+			getPropertyTypeLocalisation({
+				product,
+				propertyTypeLabel: priorityFilterType,
+			}) ?? strings.CHOOSE_OPTION;
+		return prioFilterDisplayName;
+	}
+
+	return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
 };

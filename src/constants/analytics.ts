@@ -475,6 +475,7 @@ export const ANALYTICS_EVENTS = {
 	REVIEWS_MEDIA_SCROLLED: 'Reviews Media Scrolled',
 	REVIEW_CARD_CLICKED: 'Review Card Clicked',
 	EXPERIENCE_PAGE_SECTION_VIEWED: 'Experience Page Section Viewed',
+	SELECT_PAGE_SECTION_VIEWED: 'Select Page Section Viewed',
 	PINNED_REVIEWS_SWIPESHEET_OPENED: 'Pinned Reviews SwipeSheet Opened',
 	PINNED_REVIEWS_SWIPESHEET_CLOSED: 'Pinned Reviews SwipeSheet Closed',
 	PINNED_REVIEWS_MODAL_OPENED: 'Pinned Reviews Modal Opened',
@@ -504,6 +505,7 @@ export const ANALYTICS_EVENTS = {
 		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
 		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
 	},
+	MEETING_POINT_CLICKED: 'Meeting Point Clicked',
 	USER_CARD_CURRENCY_CHARGE: {
 		EXPERIMENT_VIEWED: 'Experiment Viewed',
 	},

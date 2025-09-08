@@ -2,7 +2,7 @@ export const getPropertyTypeToPropertyValueMap = (product: any) => {
 	if (!product || !product.variants) return {};
 	const tours = product.variants.flatMap((variant: any) => variant.tours);
 	const additionalProperties = tours.flatMap(
-		(tour: any) => tour.additionalPropertiesV2,
+		(tour: any) => tour.additionalProperties,
 	);
 	const res: Record<string, string[]> = additionalProperties.reduce(
 		(acc: Record<string, string[]>, curr: any) => {

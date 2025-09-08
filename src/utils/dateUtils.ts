@@ -666,3 +666,29 @@ export const getDateDayAndMonth = (date: string) => {
 		day: dayjsDateObj.format('ddd'),
 	};
 };
+
+export const formatDuration = (ms: number) => {
+	const dur = dayjs.duration(ms);
+	const hours = dur.hours();
+	const minutes = dur.minutes();
+
+	const parts = [];
+	if (hours)
+		parts.push(
+			`${hours}${
+				hours === 1
+					? strings.BOOKING_PAGE_TIME.HOUR
+					: strings.BOOKING_PAGE_TIME.HOURS
+			}`,
+		);
+	if (minutes || parts.length === 0)
+		parts.push(
+			`${minutes}${
+				minutes === 1
+					? strings.BOOKING_PAGE_TIME.MINUTE
+					: strings.BOOKING_PAGE_TIME.MINUTES
+			}`,
+		);
+
+	return parts.join(' ');
+};

@@ -15,3 +15,8 @@ export const setExperimentsLoading = (isLoading: boolean) => ({
 	type: ActionTypes.SET_EXPERIMENTS_LOADING,
 	payload: { isLoading },
 });
+
+export const setExperimentTracked = (experimentName: string) => ({
+	type: ActionTypes.EXPERIMENT_TRACKED,
+	payload: { experimentName },
+});

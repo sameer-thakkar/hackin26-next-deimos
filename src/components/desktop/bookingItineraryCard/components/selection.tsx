@@ -1,15 +1,18 @@
 import type { ReactElement } from 'react';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Icon } from '@headout/eevee';
+import { Box, Icon } from '@headout/eevee';
+import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Chatbox from '@headout/onix/web/ui/stroke/Chatbox';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Edit from '@headout/onix/web/ui/stroke/Edit';
 import Grid from '@headout/onix/web/ui/stroke/Grid';
+import Location from '@headout/onix/web/ui/stroke/Location';
 import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import TicketTime from '@headout/onix/web/ui/stroke/TicketTime';
 import { css, cx } from '@headout/pixie/css';
@@ -18,14 +21,13 @@ import Conditional from 'Components/common/conditional';
 import { getShowPartTimeString } from 'Components/common/customHarryPotter';
 import { DateCard } from 'Components/common/dateCard';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { getAddressLine } from 'Components/common/variantCard/utils';
 import { overflowWithLineClamp } from 'Components/mobile/compactBookingItineraryCard/components/style';
 
+import type { TServicePoint } from 'Hooks/useVariantDescriptors';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
-import {
-	checkIfGrandPrixProduct,
-	getBookingFlowUrl,
-	isExternalSeatmapProduct,
-} from 'Utils/bookingFlowUtils';
+import { checkIfGrandPrixProduct } from 'Utils/bookingFlowUtils';
 import { getSelectSlotDateTime, isBroadwayShow } from 'Utils/bookingUtils';
 import { getTicketValidityByTourId } from 'Utils/checkoutMetadata';
 import { getCurrentDateInTimezone, getDateDayAndMonth } from 'Utils/dateUtils';
@@ -36,14 +38,18 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+import { getHost } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
+import { getExperiment } from 'Reducers/experiments';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -52,6 +58,7 @@ import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { useBookingCardCheckoutContext } from '../hooks/useBookingCardCheckoutContext';
+import { scrollToSelectPageSection } from '../utils';
 
 const trackAnalytics = ({ type, id }: { type: string; id: string }) => {
 	trackEvent({
@@ -97,6 +104,7 @@ const DescriptionText = styled.div<{ $alignStart?: boolean }>`
 
 const TextBlock = styled.div<{
 	$shouldTruncate?: boolean;
+	$lineClamp?: number;
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	color: ${colors.GREY['44']};
@@ -116,26 +124,6 @@ const TextBlockLight = styled(TextBlock)`
 const TextBlockBold = styled(TextBlock)`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 	font-weight: ${fonts.FONT_WEIGHT.MEDIUM};
-`;
-
-const EditLink = styled.button`
-	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_SMALL)};
-	letter-spacing: 0.6px;
-	text-transform: uppercase;
-	color: ${colors.BEACH};
-	margin-top: 1px;
-	padding: 0.125rem 0.375rem;
-
-	&:hover {
-		background-color: ${colors.GREY_DS.G8};
-		border-radius: 0.25rem;
-		transition: background-color 0.25s ease-in-out;
-	}
-
-	&:active {
-		transform: scale(0.98);
-		transition: transform 0.25s ease-in-out;
-	}
 `;
 
 const editButton = css({
@@ -193,7 +181,6 @@ const OpenDatedLayout = ({
 const SelectionLayout = ({
 	description,
 	children,
-	editUrl,
 	shouldShowEditLink = true,
 	isOpenDated,
 	getTicketValidityForOpenDated,
@@ -203,11 +190,12 @@ const SelectionLayout = ({
 	shouldTruncateDescription = true,
 	qaMarker,
 	isEditHyperLink = true,
-	isOnSelectPage = false,
+	routeToLink,
+	ariaLabel,
+	lineClamp,
 }: {
 	description: string | [string[]];
 	children: ReactElement;
-	editUrl?: string;
 	shouldShowEditLink?: boolean;
 	onClick?: () => void;
 	isOpenDated?: boolean;
@@ -217,10 +205,11 @@ const SelectionLayout = ({
 	booking?: any;
 	qaMarker?: string;
 	isEditHyperLink?: boolean;
-	isOnSelectPage: boolean;
+	routeToLink?: string;
+	ariaLabel?: string;
+	lineClamp?: number;
 }) => {
 	const { back } = useRouter();
-	const isVariantEdit = editUrl?.includes('date');
 	const getTruncatedDesription = () => capitalizeOnlyFirstLetter(description);
 
 	const onClickHandler = () => {
@@ -281,6 +270,7 @@ const SelectionLayout = ({
 								<TextBlock
 									data-qa-marker={qaMarker}
 									$shouldTruncate={shouldTruncateDescription}
+									$lineClamp={lineClamp}
 								>
 									{getTruncatedDesription()}
 								</TextBlock>
@@ -293,40 +283,38 @@ const SelectionLayout = ({
 						)}
 					</DescriptionText>
 					<Conditional if={shouldShowEditLink && description !== '-'}>
-						<RenderOneOf positionalConditions={[isOnSelectPage]}>
-							<EditLink
-								aria-label={`edit ${
-									isVariantEdit
-										? 'tour preference'
-										: 'date and time'
-								}`}
-								title={`Edit ${
-									isVariantEdit
-										? 'tour preference'
-										: 'date and time'
-								}`}
-								role='button'
-								data-qa-marker={qaMarker && `${qaMarker}-edit`}
-							>
-								{strings.CMN_EDIT}
-							</EditLink>
-							<button
-								className={cx(editButton, iconAlignment)}
-								aria-label={`edit ${
-									isVariantEdit
-										? 'tour preference'
-										: 'date and time'
-								}`}
-								title={`Edit ${
-									isVariantEdit
-										? 'tour preference'
-										: 'date and time'
-								}`}
-								data-qa-marker={qaMarker && `${qaMarker}-edit`}
-							>
-								<Icon svg={Edit} width={16} />
-							</button>
-						</RenderOneOf>
+						<Box
+							as='button'
+							className={cx(editButton, iconAlignment)}
+							aria-label={`edit ${ariaLabel}`}
+							title={`Edit ${ariaLabel}`}
+							data-qa-marker={qaMarker && `${qaMarker}-edit`}
+						>
+							<Icon svg={Edit} width={16} />
+						</Box>
+					</Conditional>
+					<Conditional if={routeToLink}>
+						<Icon
+							svg={SvgDirectionalArrowTopRight}
+							width={16}
+							height={16}
+							role='button'
+							aria-label='Open in Google Maps'
+							onClick={() => {
+								trackEvent({
+									eventName: 'Meeting Point Clicked',
+									meetingPoint: description,
+									[ANALYTICS_PROPERTIES.LINK]: routeToLink,
+									[ANALYTICS_PROPERTIES.PLACEMENT]:
+										'Itinerary card button',
+								});
+								window.open(routeToLink as string, '_blank');
+							}}
+							className={css({
+								color: 'semantic.icon.grey.2',
+								cursor: 'pointer',
+							})}
+						/>
 					</Conditional>
 				</>
 			)}
@@ -339,7 +327,6 @@ export const Selection = ({
 	id,
 	showDefaultVariantWhenNoSelection = false,
 	isEditButtonHyperLink = true,
-	onEditButtonClick,
 	isOnRetryPage = false,
 	isOnSelectPage = false,
 }: {
@@ -362,7 +349,6 @@ export const Selection = ({
 		checkoutMetadata,
 		experienceTimeZone,
 		getBookingCardInfo,
-		getStage,
 		getTicketValidityForOpenDated,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
 	const { date, time } = getSelectSlotDateTime(
@@ -375,7 +361,6 @@ export const Selection = ({
 		product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID);
 	const { day, month, date: dateNumber } = getDateDayAndMonth(selectedDate);
 
-	const isExternalSeatmap = isExternalSeatmapProduct(product);
 	const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 	let slotDescription =
@@ -388,42 +373,8 @@ export const Selection = ({
 	slotDescription =
 		isOnSelectPage || showOldDateLayout ? slotDescription : time ?? '';
 
-	const editStage = getStage({
-		stageForDateSelect: true,
-		isMobile: false,
-	});
+	const { selectedTourId } = booking;
 
-	const { selectedVariantId, selectedTourId, isExperimentalFlow } = booking;
-
-	const slotEditUrl = getBookingFlowUrl({
-		id: product?.id,
-		lang,
-		stage: isExternalSeatmap
-			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
-			: editStage,
-		...(isExperimentalFlow && {
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		}),
-	});
-
-	const lastStage = getStage({
-		isMobile: false,
-	});
-
-	const lastStageUrl = getBookingFlowUrl({
-		id: product?.id,
-		lang,
-		stage: isExternalSeatmap
-			? BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT
-			: lastStage,
-		date: selectedDate,
-		time: selectedTime,
-		...(isExperimentalFlow && {
-			tourId: selectedTourId,
-			variantId: selectedVariantId,
-		}),
-	});
 	const shouldTruncateDescription = !isBroadwayShow(product);
 
 	const {
@@ -434,6 +385,14 @@ export const Selection = ({
 
 	let shouldShowEditLinkForTicketDescription = true;
 	const ticketDescriptionWithDefault = (() => {
+		if (
+			isOnSelectPage &&
+			typeof window !== 'undefined' &&
+			!document.querySelector('#variant_selection_section')
+		) {
+			shouldShowEditLinkForTicketDescription = false;
+		}
+
 		if (Array.isArray(ticketDescription)) {
 			return ticketDescription;
 		}
@@ -450,12 +409,18 @@ export const Selection = ({
 		return ticketDescription;
 	})();
 
-	const getTourLanguageList = () => {
+	const getTourFilterList = () => {
+		if (!tourFilters?.length && booking?.filterValue) {
+			return getPropertyValueLocalisation({
+				product,
+				propertyValueLabel: booking?.filterValue,
+			});
+		}
 		return tourFilters
-			?.map((lang: string) =>
+			?.map((filter: string) =>
 				getPropertyValueLocalisation({
 					product,
-					propertyValueLabel: lang,
+					propertyValueLabel: filter,
 				}),
 			)
 			?.join(', ');
@@ -480,6 +445,42 @@ export const Selection = ({
 	const isFirstAvailableDateSelected =
 		pricing?.sortedInventoryDates?.[0] === selectedDate;
 
+	const { servicePoints } = useVariantDescriptors({
+		tourId: selectedTourId,
+		time: selectedTime,
+	});
+
+	const { showVariantDescriptors, host } = useSelector((state: any) => ({
+		showVariantDescriptors:
+			getExperiment(
+				state,
+				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+			) === VARIANTS.TREATMENT,
+		host: getHost(state),
+	}));
+
+	const scrollToElement = (
+		elementSelector:
+			| '.time-slot-section'
+			| '#desktop-variant-selector'
+			| '#desktop-filter-selector'
+			| 'top'
+			| null,
+	) => {
+		if (!isOnSelectPage && elementSelector) {
+			try {
+				sessionStorage.setItem('scroll:afterBack', elementSelector);
+			} catch (_e) {
+				void 0;
+			}
+			return;
+		}
+		scrollToSelectPageSection({
+			elementSelector,
+			host,
+		});
+	};
+
 	return (
 		<Container>
 			<Conditional
@@ -495,26 +496,27 @@ export const Selection = ({
 			<div>
 				<Conditional
 					if={
-						tourFilters?.length &&
+						(booking?.filterValue || tourFilters?.length) &&
 						(isFilterPropertiesFlow(product) ||
 							isGuidedTourFlow(product))
 					}
 				>
 					<SelectionLayout
-						description={getTourLanguageList()}
-						editUrl={lastStageUrl}
+						description={getTourFilterList()}
 						shouldShowEditLink={
 							!booking.instantCheckout && !isOnRetryPage
 						}
+						isEditHyperLink={!isOnSelectPage}
+						ariaLabel='property preference'
 						shouldTruncateDescription={shouldTruncateDescription}
-						qaMarker='itinerary-card-language'
-						onClick={() =>
+						qaMarker='itinerary-card-filter'
+						onClick={() => {
+							scrollToElement('#desktop-filter-selector');
 							trackAnalytics({
-								type: 'Language',
+								type: 'Filter',
 								id: product?.id,
-							})
-						}
-						isOnSelectPage={isOnSelectPage}
+							});
+						}}
 					>
 						<RenderOneOf
 							positionalConditions={[
@@ -546,9 +548,8 @@ export const Selection = ({
 					}
 				>
 					<SelectionLayout
-						isOnSelectPage={isOnSelectPage}
 						description={ticketDescriptionWithDefault}
-						editUrl={lastStageUrl}
+						ariaLabel='variant preference'
 						shouldShowEditLink={
 							!booking.instantCheckout &&
 							!isOnRetryPage &&
@@ -558,11 +559,11 @@ export const Selection = ({
 						qaMarker={
 							QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.VARIANT_NAME
 						}
-						isEditHyperLink={isEditButtonHyperLink}
+						isEditHyperLink={
+							isEditButtonHyperLink && !isOnSelectPage
+						}
 						onClick={() => {
-							if (!isEditButtonHyperLink) {
-								onEditButtonClick?.(0);
-							}
+							scrollToElement('#desktop-variant-selector');
 							trackAnalytics({ type: 'Tour', id: product?.id });
 						}}
 					>
@@ -582,10 +583,11 @@ export const Selection = ({
 					}
 				>
 					<SelectionLayout
-						isOnSelectPage={isOnSelectPage}
 						description={slotDescription}
-						editUrl={slotEditUrl}
-						isEditHyperLink={isEditButtonHyperLink}
+						ariaLabel='date and time'
+						isEditHyperLink={
+							isEditButtonHyperLink && !isOnSelectPage
+						}
 						isOpenDated={isOpenDated}
 						getTicketValidityForOpenDated={
 							getTicketValidityForOpenDated
@@ -595,9 +597,11 @@ export const Selection = ({
 							!isOnRetryPage
 						}
 						onClick={() => {
-							if (!isEditButtonHyperLink) {
-								onEditButtonClick?.(0);
-							}
+							scrollToElement(
+								isOnSelectPage && !selectedTime
+									? null
+									: '.time-slot-section',
+							);
 							trackAnalytics({
 								type: 'Datetime',
 								id: product?.id,
@@ -626,6 +630,34 @@ export const Selection = ({
 						)}
 					</SelectionLayout>
 				</Conditional>
+				<Conditional
+					if={
+						selectedTourId &&
+						selectedTime &&
+						servicePoints &&
+						servicePoints?.length > 0 &&
+						showVariantDescriptors &&
+						!isOnSelectPage
+					}
+				>
+					<SelectionLayout
+						description={
+							getAddressLine(
+								servicePoints?.[0] as TServicePoint,
+							) as string
+						}
+						shouldTruncateDescription
+						lineClamp={1}
+						shouldShowEditLink={false}
+						routeToLink={servicePoints?.[0]?.googleMapLink}
+					>
+						<Icon
+							width={16}
+							svg={Location}
+							className={iconAlignment}
+						/>
+					</SelectionLayout>
+				</Conditional>
 
 				<Conditional
 					if={
@@ -636,7 +668,6 @@ export const Selection = ({
 					}
 				>
 					<SelectionLayout
-						isOnSelectPage={isOnSelectPage}
 						shouldTruncateDescription={false}
 						description={getTicketValidityDescription()}
 						shouldShowEditLink={false}

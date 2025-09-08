@@ -893,7 +893,6 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			pinnedReviews,
 			pinnedReviewsConfig,
-			host,
 		} = this.props;
 
 		if (!product || !currentCity) {
@@ -1204,7 +1203,7 @@ class ProductPageElements extends ProductPageBase {
 											lang={lang}
 											onCTAClick={() => {}}
 											trackingContext={getPinnedReviewsTrackingContext(
-												product,
+												{ product },
 											)}
 											rating={averageRating}
 											ratingsCount={reviewsCount}

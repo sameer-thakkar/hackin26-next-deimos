@@ -22,9 +22,13 @@ import {
 import { paxTypesEnglishMock } from 'Constants/mocks/api/paxTypes';
 import {
 	comboProductApiMock,
+	comboVariantsApiMock,
 	hifiProductApiMock,
+	hifiVariantsApiMock,
 	lofiProductApiMock,
+	lofiVariantsApiMock,
 	multiVariantProductApiMock,
+	multiVariantVariantsApiMock,
 } from 'Constants/mocks/api/tourGroup';
 import {
 	comboReduxInitialState,
@@ -106,6 +110,14 @@ describe('booking page getInitialProps', () => {
 			method: 'get',
 			url: `${getApiCDNBaseUrlV2({
 				state: store.getState(),
+			})}/api/v7/tour-groups/variants?&language=en&&populate-tours=true&tour-group-ids=9379`,
+			status: 200,
+			response: multiVariantVariantsApiMock,
+		});
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
 			})}/api/v2/pax-types?language=en`,
 			status: 200,
 			response: paxTypesEnglishMock,
@@ -168,6 +180,7 @@ describe('booking page getInitialProps', () => {
 				search: '?date=2024-03-31&variantId=16985',
 			},
 			showCartPage: false,
+			showSelectPageExperiment: false,
 		});
 
 		const propsCheckout = await BookingFlow.getInitialProps({
@@ -230,6 +243,7 @@ describe('booking page getInitialProps', () => {
 			},
 
 			showCartPage: false,
+			showSelectPageExperiment: false,
 		});
 	});
 
@@ -263,6 +277,14 @@ describe('booking page getInitialProps', () => {
 			response: hifiProductApiMock,
 		});
 
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v7/tour-groups/variants?&language=en&&populate-tours=true&tour-group-ids=3023`,
+			status: 200,
+			response: hifiVariantsApiMock,
+		});
 		mockAPICall({
 			method: 'get',
 			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/feature-flags/3023`,
@@ -340,8 +362,7 @@ describe('booking page getInitialProps', () => {
 			},
 
 			showCartPage: false,
-			showHoHoExperimentV2: false,
-			showHopOnHopOffRevampExperiment: false,
+			showSelectPageExperiment: false,
 		});
 	}, 10000);
 
@@ -379,6 +400,14 @@ describe('booking page getInitialProps', () => {
 			url: `${process.env.NEXT_PUBLIC_API_CDN_BASE_URL}/api/v1/user-field/tour-group/508`,
 			status: 200,
 			response: {},
+		});
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v7/tour-groups/variants?&language=en&&populate-tours=true&tour-group-ids=508`,
+			status: 200,
+			response: lofiVariantsApiMock,
 		});
 		mockAPICall({
 			method: 'get',
@@ -467,8 +496,7 @@ describe('booking page getInitialProps', () => {
 			},
 
 			showCartPage: false,
-			showHoHoExperimentV2: false,
-			showHopOnHopOffRevampExperiment: false,
+			showSelectPageExperiment: false,
 		});
 	});
 
@@ -521,6 +549,14 @@ describe('booking page getInitialProps', () => {
 			})}/api/v6/tour-groups/17798?fetch-collection-svg=false&fetch-all-listing-prices=1&&language=en&use-seatmap-prices=false&include-unavailable=true`,
 			status: 200,
 			response: comboProductApiMock,
+		});
+		mockAPICall({
+			method: 'get',
+			url: `${getApiCDNBaseUrlV2({
+				state: store.getState(),
+			})}/api/v7/tour-groups/variants?&language=en&&populate-tours=true&tour-group-ids=17798`,
+			status: 200,
+			response: comboVariantsApiMock,
 		});
 		mockAPICall({
 			method: 'get',
@@ -590,10 +626,8 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?variantId=34007',
 			},
-			showHopOnHopOffRevampExperiment: false,
-
 			showCartPage: false,
-			showHoHoExperimentV2: false,
+			showSelectPageExperiment: false,
 		});
 		const checkoutProps = await BookingFlow.getInitialProps({
 			req: {
@@ -662,11 +696,8 @@ describe('booking page getInitialProps', () => {
 				},
 				search: '?date.19468=2024-04-05&pax.adult.19468=2&pax.child.19468=0&pax.infant.19468=0&variantId=34007&date.17000=2024-04-02&time.17000=10%3A30%3A00&pax.adult.17000=1&pax.child.17000=0&pax.infant.17000=0&time.19468=07%3A30%3A00',
 			},
-
-			showHopOnHopOffRevampExperiment: false,
-
 			showCartPage: false,
-			showHoHoExperimentV2: false,
+			showSelectPageExperiment: false,
 		});
 
 		// TODO: Debug and fix

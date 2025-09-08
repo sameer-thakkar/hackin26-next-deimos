@@ -15,6 +15,7 @@ import {
 	getFilterVsTourIdMapping,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getPropertyValueLocalisation } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -30,6 +31,8 @@ import { setBookingDate } from 'Actions/booking';
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { notify } from '../notify';
 
 import { useFiltersData } from './useFiltersData';
 
@@ -101,7 +104,16 @@ export const FilterList = ({
 
 	const handleNonAvailableTour = useCallback(
 		(closestAvailableStrDate: string, lang: string) => {
-			onClosestAvailableClick(closestAvailableStrDate);
+			notify.show({
+				text: `${strings.VP_DATE_CHANGED} ${getHumanReadableDate(
+					closestAvailableStrDate,
+					lang,
+					'MMMM DD',
+				)}`,
+				type: 'warning',
+				timeout: 3000,
+			});
+			onClosestAvailableClick?.();
 			if (selectedDate === closestAvailableStrDate) return;
 			const selectedDateObj = new Date(selectedDate);
 			const closestDateObj = new Date(closestAvailableStrDate);
@@ -120,7 +132,7 @@ export const FilterList = ({
 				date: closestAvailableStrDate,
 			});
 		},
-		[id, onClosestAvailableClick, selectedDate, setClosestAvailableDate],
+		[id, selectedDate, setClosestAvailableDate],
 	);
 
 	useEffect(() => {

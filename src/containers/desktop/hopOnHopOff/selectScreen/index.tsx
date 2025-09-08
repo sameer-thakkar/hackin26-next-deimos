@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -8,13 +8,10 @@ import { Box } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer/src/constants/colors';
 import { css } from '@headout/pixie/css';
 
-import Calendar from 'Containers/common/calendar';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
-import HopOnHopOffContentSection from 'Containers/desktop/hopOnHopOff/contentSection';
+import ContentSection from 'Containers/desktop/hopOnHopOff/contentSection';
 
 import Conditional from 'Components/common/conditional';
-import { useDvtPicker } from 'Components/common/DvtPicker';
-import HopOnHopOffBanner from 'Components/common/hopOnHopOff/banner';
 import TabContainer from 'Components/common/hopOnHopOff/tabsSection';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import {
@@ -23,37 +20,23 @@ import {
 } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import { BannerContainer } from 'Components/desktop/bookingItineraryCard/components/banner';
 import { Container } from 'Components/desktop/bookingItineraryCard/components/selection';
+import { scrollToSelectPageSection } from 'Components/desktop/bookingItineraryCard/utils';
 import { ScrollButton } from 'Components/mobile/newSelectPage/scrollButton';
 
 import { useDvtCheckoutRouting } from 'Hooks/useDvtCheckoutRouting';
+import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { trackEvent, trackSectionViewedEvent } from 'Utils/analytics';
-import { getBookingFlowRoutes } from 'Utils/bookingFlowUtils';
-import { computeDaysTillExperience } from 'Utils/dateUtils';
-import {
-	getCurrentCityTimeZone,
-	getPricing,
-	getProduct,
-	getSelectPageExperimentFlow,
-} from 'Utils/stateUtils';
-import { getDateFromUrl } from 'Utils/urlUtils';
+import { isHeadoutHost } from 'Utils/hostUtils';
+import { isFilterPropertiesFlow, isGuidedTourFlow } from 'Utils/productUtils';
+import { getBooking, getHost, getProduct } from 'Utils/stateUtils';
 
-import { setBookingDate, setBookingSlot } from 'Actions/booking';
-
-import {
-	ANALYTICS_EVENTS,
-	ANALYTICS_PROPERTIES,
-	SELECT_PAGE,
-} from 'Constants/analytics';
-import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import { SELECT_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-const DvtPickerContainer = styled.div<{
-	isSelectPageExperimentalFlow?: boolean;
-}>`
+const DvtPickerContainer = styled.div<{ $isHeadoutHost?: boolean }>`
 	position: sticky;
-	top: ${props => (props.isSelectPageExperimentalFlow ? '68px' : '4.25rem')};
-	margin-top: ${props =>
-		props.isSelectPageExperimentalFlow ? '1.5rem' : '-4rem'};
+	top: ${({ $isHeadoutHost }) => ($isHeadoutHost ? '1.5rem' : '68px')};
+	margin-top: 1.5rem;
 	left: 100%;
 	min-width: 25rem;
 	max-width: 25rem;
@@ -79,50 +62,34 @@ const DvtPickerContainer = styled.div<{
 
 const SelectPageWrapper = styled.div`
 	position: relative;
-
 	width: 75rem;
-
 	margin: 0 auto;
-
 	display: flex;
 	flex-direction: row-reverse;
 	justify-content: space-between;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
 `;
 
-interface HopOnHopOffSelectScreenProps {
-	showHoHoExperimentV2: boolean;
-	showHopOnHopOffRevampExperiment: boolean;
-}
+const HopOnHopOffSelectScreen = () => {
+	const { query } = useRouter();
+	const { id } = query;
 
-const HopOnHopOffSelectScreen = ({
-	showHoHoExperimentV2,
-	showHopOnHopOffRevampExperiment,
-}: HopOnHopOffSelectScreenProps) => {
-	const { query, push } = useRouter();
-	const { id, lang } = query;
-
-	const product = useSelector(state => getProduct(state, id));
-	const pricing = useSelector(state => getPricing(state, id));
-	const isSelectPageExperimentalFlow = useSelector(state =>
-		getSelectPageExperimentFlow(state, id),
-	);
-	const timezone = useSelector(state => getCurrentCityTimeZone(state));
-	const dispatch = useDispatch();
+	const { product, host, filterValue } = useSelector(state => ({
+		product: getProduct(state, id),
+		host: getHost(state),
+		filterValue: getBooking(state, id)?.filterValue,
+	}));
 	const [scrolledToTop, setScrolledToTop] = useState(true);
 	const [shouldShowErrorWhenNoSelection, setShouldShowErrorWhenNoSelection] =
 		useState(false);
 
 	const [hasUserScrolled, setHasUserScrolled] = useState(false);
 
-	const { selectedDate, selectedTourId, selectedVariantId, selectedTime } =
-		useDvtPicker();
+	const { selectedDate, selectedTourId, selectedTime } = useDvtPicker();
 
 	const { name, id: productID } = product ?? {};
 	const [highlightTimeSelection, toggleHighlightTimeSelection] =
 		useState(false);
-
-	const [isCalendarOpen, setIsCalendarOpen] = useState(false);
 
 	useEffect(() => {
 		toggleHighlightTimeSelection(false);
@@ -147,86 +114,30 @@ const HopOnHopOffSelectScreen = ({
 		]);
 	}, []);
 
-	const openCalendar = () => {
-		setIsCalendarOpen(true);
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.CALENDAR_OPENED,
-			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: name,
-			Action: 'More Dates',
-		});
-	};
+	// Handle post-back scroll targets set before navigating here
+	useEffect(() => {
+		try {
+			const targetId = sessionStorage.getItem('scroll:afterBack');
+			if (!targetId) return;
+			sessionStorage.removeItem('scroll:afterBack');
 
-	const closeCalendar = () => {
-		setIsCalendarOpen(false);
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.CALENDAR_CLOSED,
-			[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: name,
-		});
-	};
+			const attemptScroll = () => {
+				scrollToSelectPageSection({
+					elementSelector: targetId as
+						| '.time-slot-section'
+						| '#desktop-variant-selector'
+						| '#desktop-filter-selector'
+						| null,
+					host,
+				});
+			};
 
-	const onCalendarDateSelected = ({ date }: { date: string }) => {
-		setShouldShowErrorWhenNoSelection(false);
-
-		dispatch(
-			setBookingSlot({
-				id,
-				pricing,
-				time: null,
-				fallbackToBookingTime: false,
-				tourId: Number(selectedTourId),
-			}),
-		);
-		dispatch(setBookingDate({ id, date }));
-
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.EXPERIENCE_DATE_SELECTED,
-			[ANALYTICS_PROPERTIES.LEAD_TIME_DAYS]: computeDaysTillExperience(
-				date,
-				timezone,
-			),
-			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: 'User',
-			[ANALYTICS_PROPERTIES.PLACEMENT]: 'Calendar',
-		});
-	};
-
-	const handleNextClick = (
-		from:
-			| 'Booking Itinerary Card'
-			| 'Tour Selection Bar' = 'Booking Itinerary Card',
-	) => {
-		trackEvent({
-			eventName: 'Select Page CTA Clicked',
-			label: 'Next',
-			from,
-		});
-
-		if (!selectedVariantId) {
-			scrollToTour();
-			return setShouldShowErrorWhenNoSelection(true);
+			// start after first paint
+			setTimeout(attemptScroll, 0);
+		} catch {
+			void 0;
 		}
-
-		if (!selectedTime) {
-			scrollToTour();
-			return toggleHighlightTimeSelection(true);
-		}
-
-		const {
-			calculatedRoute: checkoutLink,
-			calculatedPagesRoute: checkoutRoute,
-			// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: string | string... Remove this comment to see the full error message
-		} = getBookingFlowRoutes({
-			id,
-			lang,
-			query: {
-				...query,
-				tourId: selectedTourId,
-				variantId: selectedVariantId,
-				[QUERY_PARAM.DATE]: getDateFromUrl(window.location),
-			},
-			stage: BOOKING_FLOW_STAGE.CHECKOUT,
-		});
-		push(checkoutRoute, checkoutLink);
-	};
+	}, []);
 
 	const onSectionViewed = useCallback(() => {
 		if (scrolledToTop) {
@@ -235,15 +146,8 @@ const HopOnHopOffSelectScreen = ({
 	}, [scrolledToTop]);
 
 	const scrollToTour = () => {
-		const tourElement = document.getElementById(
-			`Selections-scrollable-section`,
-		);
-		const bannerHeader = document.getElementById('hoho-banner');
-		const bannerHeaderHeight =
-			bannerHeader?.getBoundingClientRect()?.height ?? (0 as number);
-		const top = isSelectPageExperimentalFlow?.desktop
-			? bannerHeaderHeight + 68 - 40 // 68 is top header height and 48 is height of sticky header
-			: bannerHeaderHeight + 68 - 52; // 68 is top header height and 52 is height of sticky header
+		const tourElement = document.getElementById(`Options`);
+		const top = 68 - 52; // 68 is top header height and 52 is height of sticky header
 
 		if (tourElement) {
 			window.scrollTo({
@@ -259,17 +163,16 @@ const HopOnHopOffSelectScreen = ({
 	const [isScrollButtonActive, setIsScrollButtonActive] = useState(false);
 
 	useEffect(() => {
-		if (
-			isScrollButtonActive &&
-			!hasUserScrolled &&
-			isSelectPageExperimentalFlow?.desktop
-		) {
+		if (isScrollButtonActive && !hasUserScrolled) {
 			setHasUserScrolled(true);
 		}
-	}, [isScrollButtonActive, isSelectPageExperimentalFlow?.desktop]);
+	}, [isScrollButtonActive]);
 
 	const getBookButtonText = () => {
-		if (!isSelectPageExperimentalFlow?.desktop) return strings.NEXT;
+		if (isFilterPropertiesFlow(product) && !filterValue)
+			return strings.SELECT_OPTION;
+		if (isGuidedTourFlow(product) && !filterValue)
+			return strings.SELECT_PREFERRED_LANGUAGE;
 		if (!selectedTourId) return strings.SELECT_OPTION;
 		if (!selectedTime) return strings.SELECT_TIME;
 		return strings.NEXT;
@@ -277,8 +180,8 @@ const HopOnHopOffSelectScreen = ({
 
 	const {
 		onCheckoutClick,
-		showLiveInventoryPopup,
 		onLiveInventoryModalClose,
+		showLiveInventoryPopup,
 	} = useDvtCheckoutRouting({
 		id: id as string,
 		scrollToTour,
@@ -293,46 +196,22 @@ const HopOnHopOffSelectScreen = ({
 			})}
 		>
 			<BookingFlowHeader isStickyHeader={false} />
-
-			<HopOnHopOffBanner
-				showHoHoExperimentV2={false}
-				showHopOnHopOffRevampExperiment
-				isNewDwebSelectPage={isSelectPageExperimentalFlow?.desktop}
-			/>
-
-			<Conditional if={isSelectPageExperimentalFlow?.desktop}>
-				<ScrollButton
-					hasUserScrolled={hasUserScrolled}
-					isScrollButtonActive={isScrollButtonActive}
-					selectedTourId={selectedTourId}
-				/>
+			<Conditional if={!isHeadoutHost(host)}>
+				<ScrollButton hasUserScrolled={hasUserScrolled} />
 				<TabContainer
 					hasScrolled={isScrollButtonActive}
 					setHasScrolled={setIsScrollButtonActive}
 					name={name}
 				/>
 			</Conditional>
-
 			<SelectPageWrapper>
-				<DvtPickerContainer
-					isSelectPageExperimentalFlow={
-						isSelectPageExperimentalFlow?.desktop
-					}
-				>
+				<DvtPickerContainer $isHeadoutHost={isHeadoutHost(host)}>
 					<BookingItineraryCard
 						shouldSkipFetchBreakup
 						id={productID}
 						bannerVariant='textual'
-						onBookNowClick={
-							isSelectPageExperimentalFlow?.desktop
-								? () =>
-										onCheckoutClick(
-											'Booking Itinerary Card',
-										)
-								: () =>
-										handleNextClick(
-											'Booking Itinerary Card',
-										)
+						onBookNowClick={() =>
+							onCheckoutClick('Booking Itinerary Card')
 						}
 						bookButtonText={getBookButtonText()}
 						isOnSelectPage
@@ -344,52 +223,29 @@ const HopOnHopOffSelectScreen = ({
 						summaryVariant='onlyPrice'
 						showDefaultVariantWhenNoSelection
 						isEditButtonHyperLink={false}
-						onEditButtonClick={scrollToTour}
 					/>
 				</DvtPickerContainer>
-				<Conditional
-					if={
-						showLiveInventoryPopup &&
-						isSelectPageExperimentalFlow?.desktop
-					}
-				>
+				<Conditional if={showLiveInventoryPopup}>
 					<LiveInventoryModal
 						onClick={onLiveInventoryModalClose}
 						onClose={onLiveInventoryModalClose}
 					/>
 				</Conditional>
-				<HopOnHopOffContentSection
-					showHoHoExperimentV2={showHoHoExperimentV2}
+				<ContentSection
 					showErrorWhenNoVariantSelection={
 						shouldShowErrorWhenNoSelection
 					}
 					onVariantSelect={() => {
 						setShouldShowErrorWhenNoSelection(false);
 					}}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-					openCalendar={openCalendar}
-					handleNextClick={
-						isSelectPageExperimentalFlow?.desktop
-							? () => onCheckoutClick('Tour Selection Bar')
-							: handleNextClick
+					handleNextClick={() =>
+						onCheckoutClick('Tour Selection Bar')
 					}
 					highlightTimeSelection={highlightTimeSelection}
 					toggleHighlightTimeSelection={toggleHighlightTimeSelection}
 					onSectionViewed={onSectionViewed}
 				/>
 			</SelectPageWrapper>
-
-			<Conditional if={isCalendarOpen}>
-				<Calendar
-					id={id}
-					onClose={closeCalendar}
-					changeQueryOnSelection={true}
-					trackDateSelected={onCalendarDateSelected}
-					shouldNotFireCalendarOpenEvents
-				/>
-			</Conditional>
 		</Box>
 	);
 };

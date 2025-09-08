@@ -23,6 +23,7 @@ interface ISingleTimeSlotAvailable {
 	duration?: string;
 	singleVariant?: boolean;
 	isSelectPageExperimentalFlow?: boolean;
+	selectedTourId?: number;
 }
 
 const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
@@ -34,6 +35,7 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 			duration,
 			singleVariant,
 			isSelectPageExperimentalFlow,
+			selectedTourId,
 		} = props;
 
 		const timerItemRef = useRef<HTMLDivElement>(null);
@@ -45,7 +47,7 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 					block: 'center',
 				});
 			}
-		}, []);
+		}, [selectedTourId]);
 
 		const durationText = duration
 			? strings.formatString(strings.VPVD_FIXED, duration)
@@ -61,6 +63,7 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 					startTime={startTime}
 					endTime={endTime}
 					singleVariant={Boolean(singleVariant)}
+					ref={timerItemRef}
 				/>
 			);
 		}

@@ -38,21 +38,25 @@ export const requestProduct = ({ id }) => ({
 	type: ActionTypes.REQUEST_PRODUCT,
 });
 
-export const receiveProduct = ({ productJson, url }: any) => ({
+export const receiveProduct = ({ productJson, url, variantsJson }: any) => ({
 	productJson,
 	url,
+	variantsJson,
 	type: ActionTypes.RECEIVE_PRODUCT,
 });
 
 export const receiveTranslatedProductContent = ({
 	productJson,
 	url,
+	variantsJson,
 }: {
 	productJson: any;
 	url: string;
+	variantsJson: any;
 }) => ({
 	productJson,
 	url,
+	variantsJson,
 	type: ActionTypes.RECEIVE_PRODUCT_CONTENT_TRANSLATED,
 });
 

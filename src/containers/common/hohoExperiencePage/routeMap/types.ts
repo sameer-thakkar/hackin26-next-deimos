@@ -20,5 +20,4 @@ export type TRouteMap = {
 	routeName: string;
 	sectionName: string;
 	itinerary: Itinerary;
-	showHoHoExperimentV2?: boolean;
 };

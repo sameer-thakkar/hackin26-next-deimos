@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Box } from 'styled-system/jsx';
 
-import { Icon, Link } from '@headout/eevee';
+import { Icon, Link, Text } from '@headout/eevee';
 import Minus from '@headout/onix/web/ui/symbols/stroke/Minus';
 import Plus from '@headout/onix/web/ui/symbols/stroke/Plus';
 import { css } from '@headout/pixie/css';
@@ -11,13 +11,11 @@ import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 import Conditional from 'Components/common/conditional';
 import ImageGallery from 'Components/common/hopOnHopOff/imageGallery';
 import { HtmlContent } from 'Components/common/htmlContent';
-import {
-	Section,
-	SectionHeader,
-} from 'Components/mobile/newSelectPage/details/style';
+import { Section } from 'Components/mobile/newSelectPage/details/style';
 
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
+import { getTicketValidityContent } from 'Utils/productUtils';
 
 import { SELECT_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -27,20 +25,16 @@ const truncateSections = ['highlights', 'faq'];
 
 export const ContentSection = ({
 	sectionName,
-	showHoHoExperimentV2,
 	labels,
 	product,
-	showHopOnHopOffRevampExperiment,
 	imageUploads,
 	tgid,
 	heroImageDimension,
 	imageDimensions,
 }: {
 	sectionName: string;
-	showHoHoExperimentV2?: boolean;
 	labels: any;
 	product: any;
-	showHopOnHopOffRevampExperiment?: boolean;
 	imageUploads: any;
 	tgid: number;
 	heroImageDimension: any;
@@ -50,6 +44,8 @@ export const ContentSection = ({
 	const [isExpanded, toggleExpanded] = useState(false);
 	const [contentHeight, setContentHeight] = useState(0);
 	const [showOverlay, setShowOverlay] = useState(false);
+
+	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
 		if (ref.current && truncateSections.includes(sectionName)) {
@@ -94,9 +90,18 @@ export const ContentSection = ({
 		}
 	};
 
+	const getHtmlContent = useCallback(() => {
+		if (sectionName === 'ticketValidity') {
+			return getTicketValidityContent({
+				ticketValidity: product.ticketValidity,
+			}) as string;
+		}
+		return product[sectionName];
+	}, [sectionName, product]);
+
 	return (
 		<>
-			<Divider showDivider={showHopOnHopOffRevampExperiment}>
+			<Divider showDivider>
 				<Section
 					className='tab-detail-section'
 					id={sectionName}
@@ -111,11 +116,17 @@ export const ContentSection = ({
 						}
 					}}
 				>
-					<SectionHeader $showHoHoExperimentV2={showHoHoExperimentV2}>
+					<Text
+						textStyle={
+							isDesktop ? 'heading.regular' : 'heading.small'
+						}
+						color='semantic.text.grey.2'
+						marginBottom={isDesktop ? 'space.8' : 'space.4'}
+					>
 						{labels?.[sectionName] ?? sectionName}
-					</SectionHeader>
+					</Text>
 					<HtmlContent
-						htmlContent={product[sectionName]}
+						htmlContent={getHtmlContent()}
 						disableTranslate
 					/>
 					<Conditional
@@ -132,9 +143,7 @@ export const ContentSection = ({
 						<Link
 							as='button'
 							className='read-more-button'
-							size={
-								PlatformUtils.isDesktop() ? 'medium' : 'regular'
-							}
+							size={isDesktop ? 'medium' : 'regular'}
 							onClick={handleReadMore}
 							text={
 								isExpanded
@@ -162,17 +171,23 @@ export const ContentSection = ({
 				}
 			>
 				<Box>
-					<Divider showDivider={showHopOnHopOffRevampExperiment}>
+					<Divider showDivider>
 						<Section
 							data-tab-name={strings.HOHO.GALLERY}
 							className='tab-detail-section'
 							id='Gallery'
 						>
-							<SectionHeader
-								$showHoHoExperimentV2={showHoHoExperimentV2}
+							<Text
+								textStyle={
+									isDesktop
+										? 'heading.regular'
+										: 'heading.small'
+								}
+								color='semantic.text.grey.2'
+								marginBottom={isDesktop ? 'space.8' : 'space.4'}
 							>
 								{strings.HOHO.GALLERY}
-							</SectionHeader>
+							</Text>
 
 							<ImageGallery
 								tgid={tgid}

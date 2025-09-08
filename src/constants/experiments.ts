@@ -57,9 +57,10 @@ const HOP_ON_HOP_OFF_DWEB_REVAMP = 'HOHO Dweb Select Page Revamp 2025';
 const REVAMPED_COLLECTION_HEADER = 'Revamped Collection Header';
 const COMBO_SCRATCH_PRICE_EXPERIMENT = 'Combo Scratch Price Experiment';
 const BROADWAY_SELECT_PAGE_REVAMP = 'Broadway Select Page Revamp';
-const SELECT_FLOW_EXPERIMENT = 'Select Flow Experiment';
+const SELECT_FLOW_EXPERIMENT = 'select-flow-experiment';
 const DWEB_SELECT_FLOW_EXPERIMENT = 'Dweb Select Flow Experiment';
 const DROPS_EXPERIMENT = 'Drops Experiment';
+const VARIANT_DESCRIPTORS_EXPERIMENT = 'variant-descriptors-experiment';
 const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
 
@@ -88,6 +89,7 @@ export const EXPERIMENT_NAMES = {
 	SELECT_REVAMP,
 	SELECT_SCREEN_PAX,
 	USER_FIELDS_REVAMP,
+	VARIANT_DESCRIPTORS_EXPERIMENT,
 };
 
 export const EXPERIMENTS = {

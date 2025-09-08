@@ -14,7 +14,13 @@ const DateList = dynamic(
 		),
 );
 
-const ExperimentalDateStrip = ({ id }: { id: string }) => {
+const ExperimentalDateStrip = ({
+	id,
+	onDateChange,
+}: {
+	id: string;
+	onDateChange: (date: string) => void;
+}) => {
 	const [isCalendarOpen, toggleCalendar] = useState(false);
 
 	const onMoreDatesClick = () => {
@@ -32,6 +38,7 @@ const ExperimentalDateStrip = ({ id }: { id: string }) => {
 					toggleCalendar(false);
 				}}
 				isCalendarOpen={isCalendarOpen}
+				onDateClick={onDateChange}
 			/>
 		</div>
 	);
@@ -167,7 +174,7 @@ const dateStripText = css({
 	color: 'core.grey.800',
 	padding: '12px 16px 8px 16px',
 	'@media (min-width: 768px)': {
-		textStyle: 'heading.medium',
+		textStyle: 'heading.regular',
 		padding: '24px 0 16px',
 	},
 });

@@ -3914,7 +3914,10 @@ export const BROADWAY_SECTION_STATES = {
 };
 
 export const sectionList = [
+	'inclusions',
+	'exclusions',
 	'highlights',
+	'itinerary',
 	'ticketValidity',
 	'cancellationPolicy',
 	'operatingHours',

@@ -146,10 +146,8 @@ export const FilterSelectorWrapper = ({
 		<FilterList
 			selectByDefault
 			id={id}
-			onClosestAvailableClick={closestAvailableStrDate => {
-				onClosestAvailableClick({
-					dateSelected: closestAvailableStrDate,
-				});
+			onClosestAvailableClick={() => {
+				onClosestAvailableClick?.();
 				// note: This is done to remove the state update from the immediate call stack and delay its execution until all other state updates happen
 				setTimeout(() => {
 					toggleDropdown(false);
@@ -169,7 +167,9 @@ export const FilterSelectorWrapper = ({
 	return (
 		<SelectorWrapper>
 			<div
-				className='lang-filter-label'
+				className={css({
+					textStyle: 'heading.regular',
+				})}
 				data-qa-markers='select-page-language-selection-label'
 			>
 				{isGuidedTourFlow(product)

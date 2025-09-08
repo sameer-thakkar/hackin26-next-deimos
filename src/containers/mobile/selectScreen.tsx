@@ -22,6 +22,7 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { RnplBanner } from 'Components/common/reserveNowPayLater/rnplBanner';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import SingleTimeSingleVariantCard from 'Components/common/SingleTimeSingleVariantCard';
 
@@ -41,6 +42,7 @@ import {
 	getBookingFlowUrl,
 	getCheckoutMetadataRequestObject,
 	getFilteredVariantList,
+	getFilterSectionTitle,
 	getFilterVsTourIdMapping,
 	getPropertyToursFiltered,
 	isSingleDateProduct,
@@ -54,7 +56,6 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import {
 	getBookPageInstructions,
-	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,
 	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
@@ -111,7 +112,6 @@ import TYPE_LABELS from 'Static/typography/labels';
 import SingleDateBlock from '../common/singleDate';
 
 import { deleteCart } from './crossSell/recommendationsPage/hooks/useUpsertCart';
-import { RnplBanner } from './reserveNowPayLater/rnplBanner';
 import BottomBar from './bottomBar';
 import SelectionSwipesheets from './SelectionSwipesheets';
 
@@ -141,13 +141,6 @@ const TimeList = dynamic(
 			/* webpackChunkName: 'TimeList' */
 			'./timeList'
 		),
-);
-
-const KnowMoreSwipesheet = dynamic(() =>
-	import(
-		/* webpackChunkName: 'KnowMoreSwipeheet' */
-		'./reserveNowPayLater/knowMoreSwipeheet'
-	).then(module => module.KnowMoreSwipeSheet),
 );
 
 const SelectScreenWrapper = styled.div`
@@ -285,8 +278,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		showDateChangeBanner: false,
 		isExperimentTracked: false,
 		scarcityBoostersProperties: {},
-		isKnowMoreModalVisible: false,
-		showCancellationPolicyForTourId: undefined,
 	};
 
 	componentDidMount() {
@@ -633,21 +624,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
 	};
 
-	getFilterSectionTitle = () => {
-		const { product, priorityFilterType } = this.props;
-
-		if (isFilterPropertiesFlow(product) && priorityFilterType) {
-			const prioFilterDisplayName =
-				getPropertyTypeLocalisation({
-					product,
-					propertyTypeLabel: priorityFilterType,
-				}) ?? strings.CHOOSE_OPTION;
-			return prioFilterDisplayName;
-		}
-
-		return strings.SELECT_PREFERRED_LANGUAGE; // Guided Tour
-	};
-
 	showBottomBar = (showTimeStep: any) => {
 		const {
 			id,
@@ -897,7 +873,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			>
 				<FilterList
 					id={id}
-					onClosestAvailableClick={this.onClickClosestAvailableDate}
 					clearBookingObjectOnLangChange={
 						subStage === '' ||
 						subStage === BOOKING_FLOW_SUBSTAGE.VARIANT
@@ -991,26 +966,9 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		});
 	};
 
-	openRnplKnowMoreSwipesheet = (opened: string, tourId?: string | number) => {
-		trackEvent({
-			eventName: 'Select Page Drawer Open',
-			'Drawer Type': 'BNPL Know More',
-			'Opened Via': opened,
-		});
-
-		this.setState({
-			isKnowMoreModalVisible: true,
-			showCancellationPolicyForTourId: tourId,
-		});
-	};
-
 	render() {
-		const {
-			isCalendarOpen,
-			showLoader,
-			isNextAvailableDateClick,
-			isKnowMoreModalVisible,
-		} = this.state;
+		const { isCalendarOpen, showLoader, isNextAvailableDateClick } =
+			this.state;
 
 		const {
 			id,
@@ -1051,7 +1009,10 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 			];
 		const isSingleTime = inventoryTimeSlots?.length === 1;
 		const variantSelectionTitle = this.getVariantTimeSectionTitle();
-		const filterSelectionTitle = this.getFilterSectionTitle();
+		const filterSelectionTitle = getFilterSectionTitle({
+			product,
+			priorityFilterType: priorityFilterType as string,
+		});
 		const bookPageInstructions = getBookPageInstructions(product);
 		const hasBookPageInstructions = !!bookPageInstructions;
 		const currencyCode = product?.listingPrice?.currencyCode;
@@ -1080,10 +1041,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		if (isScarcityBoosterWithSingleTimeSlotMode) showTimeSelection = true;
 
 		const showVariantCardsSelectionSection =
-			!showFilters ||
-			(!isGuidedTourFlow(product) &&
-				isFilterPropertiesFlow(product) &&
-				filterValue);
+			!showFilters || (isFilterPropertiesFlow(product) && filterValue);
 
 		const isFGT = isFreeGuidedTourGroup(String(id));
 
@@ -1168,14 +1126,14 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 						) : (
 							<SingleDateBlock id={id} />
 						)}
-						<RnplBanner
-							openKnowMoreModal={() =>
-								this.openRnplKnowMoreSwipesheet(
-									'RNPL Banner',
-									selectedTourId,
-								)
-							}
-						/>
+						<div
+							className={css({
+								marginLeft: 'space.24',
+								marginRight: 'space.24',
+							})}
+						>
+							<RnplBanner />
+						</div>
 						<Conditional
 							if={
 								showDateLevelLikelyToSellOutBooster &&
@@ -1274,21 +1232,6 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 				/>
 
 				<LivePriceBanner />
-				<KnowMoreSwipesheet
-					isOpen={isKnowMoreModalVisible}
-					onClose={() => {
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'BNPL Know More',
-						});
-
-						this.setState({
-							isKnowMoreModalVisible: false,
-							showCancellationPolicyForTourId: undefined,
-						});
-					}}
-					tourId={this.state.showCancellationPolicyForTourId}
-				/>
 
 				<Conditional
 					if={

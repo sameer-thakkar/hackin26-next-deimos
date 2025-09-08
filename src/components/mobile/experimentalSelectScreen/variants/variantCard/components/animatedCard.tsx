@@ -166,7 +166,6 @@ const ToggleReadMoreButton = ({
 	return (
 		<ReadMoreButton
 			$overrideMargin={overrideMargin}
-			$addTopMargin={false}
 			$isPaxInfo={isPaxInfo}
 			onClick={onClick}
 		>

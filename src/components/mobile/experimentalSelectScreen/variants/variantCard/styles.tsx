@@ -130,7 +130,7 @@ export const ReadMoreButton = styled.div<{
 		$addTopMargin ? 'margin-top: 0.125rem;' : 'margin-top: 0.0625rem;'}
 
 	${({ $isPaxInfo, $isExpanded }) =>
-		!$isPaxInfo && $isExpanded ? 'margin-top: 0.25rem;' : 'margin-top: 0;'};
+		!$isPaxInfo && $isExpanded && 'margin-top: 0.25rem;'};
 
 	${({ $overrideMargin }) => $overrideMargin && 'margin-top: 6px;'}
 

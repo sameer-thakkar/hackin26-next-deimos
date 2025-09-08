@@ -5,13 +5,13 @@ import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-import { useDvtPicker } from 'Components/common/DvtPicker';
 import Price from 'Components/common/price';
 import { SavedTag } from 'Components/common/priceBlock';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 
 import { DiscountTagOpener } from 'Assets/svg/discountTagOpener';
 
+import { useDvtPicker } from 'Hooks/useDvtPicker';
 import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
@@ -61,7 +61,7 @@ export const OnlyPriceSummary = ({
 
 	const { variants = [] } = product ?? {};
 
-	const { sortedVariantList } = useDvtPicker();
+	const { variantList: sortedVariantList } = useDvtPicker();
 
 	const selectedVariant =
 		variants?.find(
@@ -94,8 +94,12 @@ export const OnlyPriceSummary = ({
 			className={css({
 				marginX: 'space.20',
 				paddingY: 'space.16',
-				borderTop: '1px dashed',
-				borderColor: 'semantic.dividers.dark',
+				...(finalPrice
+					? {
+							borderTop: '1px dashed',
+							borderColor: 'semantic.dividers.dark',
+					  }
+					: { paddingTop: 0 }),
 			})}
 		>
 			{hasScratchPrice && (
@@ -172,7 +176,7 @@ export const OnlyPriceSummary = ({
 				className={css({
 					display: 'flex',
 					justifyContent: 'space-between',
-					marginTop: 'space.16',
+					marginTop: finalPrice ? 'space.16' : 0,
 					marginBottom: 'space.4',
 				})}
 			>

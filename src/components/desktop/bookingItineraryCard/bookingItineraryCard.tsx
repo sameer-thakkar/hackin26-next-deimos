@@ -120,7 +120,6 @@ export const BookingItineraryCard = ({
 	summaryVariant,
 	showDefaultVariantWhenNoSelection = false,
 	isEditButtonHyperLink = true,
-	onEditButtonClick,
 	shouldSkipFetchBreakup = false,
 	showComboDiscountApplicationBanner = false,
 	isReserveNowPayLaterSelected,
@@ -208,7 +207,6 @@ export const BookingItineraryCard = ({
 							showDefaultVariantWhenNoSelection={
 								showDefaultVariantWhenNoSelection
 							}
-							onEditButtonClick={onEditButtonClick}
 							isEditButtonHyperLink={isEditButtonHyperLink}
 							isOnRetryPage={isRetryFlow}
 							isOnSelectPage={isOnSelectPage}

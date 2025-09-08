@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
+import { Text } from '@headout/eevee';
 import {
 	Swiper,
 	type TSwiperRefActions,
@@ -25,7 +26,6 @@ import {
 	CarouselContainer,
 	CarouselSection,
 	HeadingContainer,
-	SectionHeading,
 	SwiperContainer,
 } from './styles';
 import type { TAttractionsCarousel, TAttractionsList } from './types';
@@ -53,13 +53,7 @@ const sortAttractions = (
 };
 
 const AttractionsCarousel = (props: TAttractionsCarousel) => {
-	const {
-		routeSectionsData,
-		index,
-		showHoHoExperimentV2,
-		tgid,
-		imageDimensions,
-	} = props;
+	const { routeSectionsData, index, tgid, imageDimensions } = props;
 
 	const galleryRef = useRef<HTMLDivElement>(null);
 	const hasScrolled = useRef(false);
@@ -128,11 +122,14 @@ const AttractionsCarousel = (props: TAttractionsCarousel) => {
 		<CarouselSection key={index}>
 			<CarouselContainer>
 				<HeadingContainer>
-					<SectionHeading
-						$showHoHoExperimentV2={showHoHoExperimentV2}
+					<Text
+						textStyle={
+							isDesktop ? 'heading.regular' : 'heading.small'
+						}
+						color='semantic.text.grey.2'
 					>
 						{strings.HOHO.TOP_ATTRACTIONS}
-					</SectionHeading>
+					</Text>
 					<Conditional if={isDesktop && topAttractions.length > 5}>
 						<NavigationButtons
 							showLeftArrow={showLeftArrow}

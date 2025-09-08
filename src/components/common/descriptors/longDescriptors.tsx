@@ -379,7 +379,7 @@ const LongDescriptors = ({
 						descriptor.code ===
 						ProductDescriptor.BOOK_NOW_PAY_LATER,
 				)?.displayName ||
-				strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER,
+				strings.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER,
 			subtext:
 				descriptors.find(
 					(descriptor: TProductDescriptor) =>

@@ -1,11 +1,4 @@
-import {
-	useCallback,
-	useEffect,
-	useLayoutEffect,
-	useMemo,
-	useRef,
-	useState,
-} from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -29,9 +22,9 @@ import DateListWrapper from 'Components/common/dateListWrapper';
 import { FilterSelectorWrapper } from 'Components/common/filterSelector/selectorWrapper';
 import { LiveInventoryModal } from 'Components/common/liveInventoryModal';
 import LivePriceBanner from 'Components/common/livePriceBanner';
-import { notify } from 'Components/common/notify';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { RnplBanner } from 'Components/common/reserveNowPayLater/rnplBanner';
 import { DateLevelLikelyToSellOutScarcityBooster } from 'Components/common/scarcityBoosters/DateLevelLikelyToSellOutScarcityBooster';
 import SingleTimeSingleVariantCard from 'Components/common/SingleTimeSingleVariantCard';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
@@ -46,7 +39,7 @@ import {
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
-import { trackEvent, trackPageLoaded } from 'Utils/analytics';
+import { trackPageLoaded } from 'Utils/analytics';
 import {
 	bookingFlowPush,
 	checkNonFilterToursExist,
@@ -66,7 +59,6 @@ import {
 	isLttShow,
 	triggerSelectPageEvents,
 } from 'Utils/bookingUtils';
-import dayjs from 'Utils/dayjsUtil';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
@@ -137,20 +129,6 @@ const PromoBanner = dynamic(
 			/* webpackChunkName: 'PromoBanner' */
 			'Components/common/promoBanner'
 		),
-);
-
-const RnplBanner = dynamic(() =>
-	import(
-		/* webpackChunkName: 'RnplBanner' */
-		'Components/common/reserveNowPayLater/rnplBanner'
-	).then(module => module.RnplBanner),
-);
-
-const KnowMoreModal = dynamic(() =>
-	import(
-		/* webpackChunkName: 'KnowMoreModal' */
-		'Components/desktop/reserveNowPayLater/knowMoreModal'
-	).then(module => module.KnowMoreModal),
 );
 
 const shine = keyframes`
@@ -332,10 +310,6 @@ const SelectScreen = ({
 	const isLtt = isLttShow(host);
 
 	const [isBreakupFetching, toggleBreakupFetching] = useState(false);
-	const [isKnowMoreModalVisible, setIsKnowMoreModalVisible] = useState(false);
-	const showCancellationPolicyForTourId = useRef<number | undefined>(
-		undefined,
-	);
 
 	const {
 		isLiveInventoryCheckInProgress,
@@ -386,23 +360,7 @@ const SelectScreen = ({
 		Boolean(breakup),
 	);
 
-	const {
-		isReserveNowPayLaterFlowEnabled,
-		getCanellationText,
-		pricePayableToday,
-	} = useRnpl(true);
-
-	useLayoutEffect(() => {
-		document
-			.querySelector('.content-main')
-			?.classList.add('remove-min-height');
-
-		return () => {
-			document
-				.querySelector('.content-main')
-				?.classList.remove('remove-min-height');
-		};
-	}, [product]);
+	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 
 	useEffect(() => {
 		if (isOpenDated || showPaxOnSelectScreen) {
@@ -685,19 +643,6 @@ const SelectScreen = ({
 			inventoryDetails?.availableTourIds?.length > 0 &&
 			inventoryDetails?.availability !== INVENTORY_STATUS.CLOSED
 		);
-	};
-
-	const openKnowMoreModal = (opened: string, tourId?: number) => {
-		trackEvent({
-			eventName: 'Select Page Drawer Open',
-			'Drawer Type': 'BNPL Know More',
-			'Opened Via': opened,
-		});
-
-		if (tourId) {
-			showCancellationPolicyForTourId.current = tourId;
-		}
-		setIsKnowMoreModalVisible(true);
 	};
 
 	const getHorizontalVariantCards = useCallback(() => {
@@ -1008,17 +953,7 @@ const SelectScreen = ({
 		});
 	};
 
-	const onClosestAvailableClick = (props?: {
-		dateSelected?: string;
-		prevDate?: string;
-	}) => {
-		const { dateSelected } = props ?? {};
-		notify.show({
-			text: `${strings.VP_DATE_CHANGED} ${dayjs(
-				dateSelected ?? selectedDate,
-			).format('MMMM DD')}`,
-			type: 'warning',
-		});
+	const onClosestAvailableClick = () => {
 		toggleAutoScrollTimeEl(true);
 	};
 
@@ -1120,26 +1055,11 @@ const SelectScreen = ({
 							calendarOpenByDefault={isLtt && !selectedDate}
 							isLtt={isLtt}
 						/>
-						<Conditional
-							if={
-								hasSingleVariant &&
-								isReserveNowPayLaterFlowEnabled()
-							}
-						>
-							<RnplBanner
-								openKnowMoreModal={() =>
-									openKnowMoreModal(
-										'RNPL Banner',
-										selectedTourId,
-									)
-								}
-							/>
-						</Conditional>
+						<RnplBanner />
 						<Conditional if={shouldShowDateLevelBooster}>
 							<div
 								className={
-									hasSingleVariant &&
-									isReserveNowPayLaterFlowEnabled()
+									hasSingleVariant
 										? css({
 												'& > div:first-child': {
 													marginTop: 0,
@@ -1242,23 +1162,6 @@ const SelectScreen = ({
 				<LiveInventoryModal
 					onClick={onLiveInventoryModalClose}
 					onClose={onLiveInventoryModalClose}
-				/>
-			</Conditional>
-			<Conditional if={isKnowMoreModalVisible}>
-				<KnowMoreModal
-					onClose={() => {
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'BNPL Know More',
-						});
-
-						showCancellationPolicyForTourId.current = undefined;
-						setIsKnowMoreModalVisible(false);
-					}}
-					cancellationText={getCanellationText(
-						showCancellationPolicyForTourId.current,
-					)}
-					pricePayableToday={pricePayableToday}
 				/>
 			</Conditional>
 		</div>

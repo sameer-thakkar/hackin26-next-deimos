@@ -1,30 +1,47 @@
+import { useState } from 'react';
+
 import { css, cx } from '@headout/pixie/css';
 
+import { KnowMoreSwipeSheet as MobileKnowMoreSwipeSheet } from 'Containers/mobile/reserveNowPayLater/knowMoreSwipeheet';
+
 import RenderOneOf from 'Components/common/renderOneOf';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { KnowMoreModal } from 'Components/desktop/reserveNowPayLater/knowMoreModal';
 
 import { Chevron, ChevronSmall, Wallet, WalletMedium } from 'Assets/svg/rnpl';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
+import { trackEvent } from 'Utils/analytics';
+import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
 
-const layoutStyle = css({
-	padding: 'space.16',
-	borderRadius: 12,
-	display: 'flex',
-	gap: 'space.12',
-	backgroundColor: 'rgba(214, 248, 255, 0.4)',
-});
+const layoutStyle = (isNewSelectPage?: boolean) =>
+	css({
+		padding: 'space.16',
+		borderRadius: 12,
+		display: 'flex',
+		gap: 'space.12',
+		backgroundColor: 'rgba(214, 248, 255, 0.4)',
+		...(isNewSelectPage && {
+			marginTop: 'space.24',
+		}),
+	});
 
-const layoutMobile = css({
-	marginLeft: 'space.24',
-	marginRight: 'space.24',
-	padding: 'space.12',
-	backgroundColor: 'rgba(214, 248, 255, 0.4)',
-	display: 'flex',
-	gap: 'space.6',
-	borderRadius: 12,
-});
+const layoutMobile = (isNewSelectPage?: boolean) =>
+	css({
+		padding: 'space.12',
+		backgroundColor: 'rgba(214, 248, 255, 0.4)',
+		display: 'flex',
+		gap: 'space.6',
+		borderRadius: 12,
+		...(isNewSelectPage && {
+			marginTop: 'space.24',
+			marginLeft: 'space.16',
+			marginRight: 'space.16',
+		}),
+	});
 
 const knowMoreButton = css({
 	textStyle: 'ui.label.medium.heavy',
@@ -47,66 +64,113 @@ const knowMoreButtonMobile = cx(
 );
 
 export const RnplBanner = ({
-	openKnowMoreModal,
-	isMobile,
+	isNewSelectPage,
 }: {
-	openKnowMoreModal: () => void;
-	isMobile?: boolean;
+	isNewSelectPage?: boolean;
 }) => {
-	const { getCanellationText, cancellationPolicyInfo, pricePayableToday } =
-		useRnpl();
+	const { selectedTourId } = useBookingState();
+	const { showRnplDescriptor } = useVariantDescriptors({
+		tourId: selectedTourId,
+	});
+	const { getCanellationText, pricePayableToday, hasSingleVariant } =
+		useRnpl(true);
+
+	const isMobile = !PlatformUtils.isDesktop();
+
+	const [isKnowMoreOpen, setIsKnowMoreOpen] = useState(false);
+
+	if (!hasSingleVariant || !showRnplDescriptor) {
+		return null;
+	}
+
+	const handleClose = () => {
+		trackEvent({
+			eventName: 'Select Page Drawer Closed',
+			'Drawer Type': 'BNPL Know More',
+		});
+		setIsKnowMoreOpen(false);
+	};
 
 	return (
-		<div className={isMobile ? layoutMobile : layoutStyle}>
-			<div>
-				<RenderOneOf positionalConditions={[!!isMobile]}>
-					<WalletMedium />
-					<Wallet />
-				</RenderOneOf>
-			</div>
+		<>
 			<div
-				className={css({
-					display: 'flex',
-					flexDirection: 'column',
-					gap: isMobile ? 'space.2' : 'space.4',
-				})}
+				className={
+					isMobile
+						? layoutMobile(isNewSelectPage)
+						: layoutStyle(isNewSelectPage)
+				}
 			>
-				<div
-					className={css({
-						textStyle: isMobile
-							? 'heading.small'
-							: 'heading.regular',
-						color: 'rgba(0, 68, 82, 1)',
-					})}
-				>
-					{strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER}
+				<div>
+					<RenderOneOf positionalConditions={[!!isMobile, true]}>
+						<WalletMedium />
+						<Wallet />
+					</RenderOneOf>
 				</div>
 				<div
 					className={css({
-						textStyle: isMobile ? 'para.small' : 'para.medium',
-						color: 'rgba(68, 68, 68, 1)',
+						display: 'flex',
+						flexDirection: 'column',
+						gap: isMobile ? 'space.2' : 'space.4',
 					})}
 				>
-					{strings.formatString(
-						strings.RESERVE_NOW_PAY_LATER.CANCEL_BEFORE,
-						getCanellationText(),
-					)}
-				</div>
-				<button
-					className={isMobile ? knowMoreButtonMobile : knowMoreButton}
-					onClick={() => {
-						openKnowMoreModal();
-					}}
-				>
-					<div>{strings.RESERVE_NOW_PAY_LATER.KNOW_MORE}</div>
-					<div className='chevron-container'>
-						<RenderOneOf positionalConditions={[!!isMobile]}>
-							<ChevronSmall />
-							<Chevron />
-						</RenderOneOf>
+					<div
+						className={css({
+							textStyle: isMobile
+								? 'heading.small'
+								: 'heading.regular',
+							color: 'rgba(0, 68, 82, 1)',
+						})}
+					>
+						{strings.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER}
 					</div>
-				</button>
+					<div
+						className={css({
+							textStyle: isMobile ? 'para.small' : 'para.medium',
+							color: 'rgba(68, 68, 68, 1)',
+						})}
+					>
+						{strings.formatString(
+							strings.RESERVE_NOW_PAY_LATER.CANCEL_BEFORE,
+							getCanellationText(),
+						)}
+					</div>
+					<button
+						className={
+							isMobile ? knowMoreButtonMobile : knowMoreButton
+						}
+						onClick={() => {
+							trackEvent({
+								eventName: 'Select Page Drawer Open',
+								'Drawer Type': 'BNPL Know More',
+								'Opened Via': 'RNPL Banner',
+							});
+							setIsKnowMoreOpen(true);
+						}}
+					>
+						<div>{strings.RESERVE_NOW_PAY_LATER.KNOW_MORE}</div>
+						<div className='chevron-container'>
+							<RenderOneOf positionalConditions={[!!isMobile]}>
+								<ChevronSmall />
+								<Chevron />
+							</RenderOneOf>
+						</div>
+					</button>
+				</div>
 			</div>
-		</div>
+
+			<RenderOneOf positionalConditions={[!isMobile, !!isMobile]}>
+				{isKnowMoreOpen ? (
+					<KnowMoreModal
+						onClose={handleClose}
+						pricePayableToday={pricePayableToday}
+						cancellationText={getCanellationText()}
+					/>
+				) : null}
+				<MobileKnowMoreSwipeSheet
+					isOpen={isKnowMoreOpen}
+					onClose={handleClose}
+				/>
+			</RenderOneOf>
+		</>
 	);
 };

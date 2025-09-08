@@ -5,19 +5,25 @@ import { useRouter } from 'next/router';
 import Button from '@headout/aer/src/atoms/Button';
 
 import Conditional from 'Components/common/conditional';
-import { useDvtPicker } from 'Components/common/DvtPicker';
 import {
 	BottomCtaWrapper,
 	VariantStrip,
 } from 'Components/common/hopOnHopOff/bottomCta/style';
-import { PriceTagSection } from 'Components/common/priceTagSection';
 import { SlideInAnimate } from 'Components/common/slideInAnimate';
 
 import { EditIcon } from 'Assets/svg/edit';
 import { VariantIcon } from 'Assets/svg/variant';
 
+import { useDvtPicker } from 'Hooks/useDvtPicker';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
-import { getProduct, getSelectedVariantId } from 'Utils/stateUtils';
+import { isHeadoutHost } from 'Utils/hostUtils';
+import {
+	getHost,
+	getProduct,
+	getSelectedTourId,
+	getSelectedVariantId,
+} from 'Utils/stateUtils';
 
 import { SELECT_PAGE } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
@@ -37,28 +43,26 @@ const variantStripAdditionalStyles: Record<string, string | number> = {
 	zIndex: 0,
 };
 
-const BottomCta = ({
-	onProceedClicked,
-	isNewSelectPage = false,
-}: {
-	onProceedClicked: () => void;
-	isNewSelectPage?: boolean;
-}) => {
+const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 	const { query } = useRouter();
 	const { id } = query;
 
-	const scrollOffset = isNewSelectPage ? 100 : 417;
+	const scrollOffset = 100;
 
-	const { product, selectedVariantId } = useSelector(state => ({
-		product: getProduct(state, id),
-		selectedVariantId: getSelectedVariantId(state, id),
-	}));
+	const { product, selectedVariantId, selectedTourId, host } = useSelector(
+		state => ({
+			product: getProduct(state, id),
+			selectedVariantId: getSelectedVariantId(state, id),
+			selectedTourId: getSelectedTourId(state, id),
+			host: getHost(state),
+		}),
+	);
 	const [slideInCta, setSlideInCta] = useState(false);
 	const [slideInVariantStrip, setSlideInVariantStrip] = useState(false);
 
 	const { variants = [] } = product ?? {};
 
-	const { sortedVariantList } = useDvtPicker();
+	const { variantList } = useDvtPicker();
 	const selectedVariant = variants?.find(
 		(variant: any) => variant.id === selectedVariantId,
 	);
@@ -66,15 +70,18 @@ const BottomCta = ({
 	const { listingPrice } =
 		selectedVariant ??
 		variants?.find(
-			(variant: any) => variant.id === sortedVariantList?.[0]?.variantId,
+			(variant: any) => variant.id === variantList?.[0]?.variantId,
 		) ??
 		{};
 
-	const { currencyCode, originalPrice, finalPrice, bestDiscount } =
-		listingPrice ?? {};
+	const { bestDiscount } = listingPrice ?? {};
+
+	const { trackingProperties } = useVariantDescriptors({
+		tourId: selectedTourId,
+	});
 
 	useEffect(() => {
-		if (sortedVariantList && sortedVariantList.length > 1) {
+		if (variantList && variantList.length > 1) {
 			setSlideInCta(
 				Boolean(selectedVariantId) || window.scrollY > scrollOffset,
 			);
@@ -86,9 +93,16 @@ const BottomCta = ({
 		}
 
 		const handleScroll = () => {
-			setSlideInCta(
-				window.scrollY > scrollOffset || Boolean(selectedVariantId),
-			);
+			const optionsElement = document.querySelector('#Options');
+			if (optionsElement) {
+				const { bottom } = optionsElement.getBoundingClientRect();
+				setSlideInCta(
+					bottom < scrollOffset || Boolean(selectedVariantId),
+				);
+			} else
+				setSlideInCta(
+					window.scrollY > scrollOffset || Boolean(selectedVariantId),
+				);
 		};
 
 		window.addEventListener('scroll', handleScroll);
@@ -99,41 +113,30 @@ const BottomCta = ({
 	const icon = !selectedVariantId && <AnimatedArrow />;
 
 	const onSelectTourClicked = () => {
-		if (isNewSelectPage) {
-			trackEvent({
-				eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-				Label: 'Select options',
-			});
+		trackEvent({
+			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
+			Label: 'Select options',
+			...trackingProperties,
+		});
+		const variantsElement = document.querySelector(
+			'#variant_selection_section',
+		);
+		if (variantsElement) {
+			const mobileOffset = isHeadoutHost(host) ? 76 : 109;
+			const elementPosition =
+				variantsElement.getBoundingClientRect().top +
+				window.pageYOffset;
+			const scrollToPosition = elementPosition - mobileOffset;
 			window.scrollTo({
-				top: 0,
+				top: scrollToPosition,
 				behavior: 'smooth',
 			});
 			return;
 		}
-
-		trackEvent({
-			eventName: SELECT_PAGE.SELECT_PAGE_CTA_CLICKED,
-			Label: 'Edit',
-		});
-
-		const variantSelectorElement = document.getElementById(
-			'mweb-variant-selector',
-		);
-
-		const banner = document.getElementById('hoho-banner');
-
-		if (!variantSelectorElement || !banner) return;
-
 		window.scrollTo({
-			top: banner.getBoundingClientRect().bottom + window.scrollY - 56,
+			top: 0,
 			behavior: 'smooth',
 		});
-
-		variantSelectorElement.classList.add('highlighted');
-
-		setTimeout(() => {
-			variantSelectorElement.classList.remove('highlighted');
-		}, 2000);
 	};
 
 	const onProceedToCheckoutClicked = () => {
@@ -180,16 +183,6 @@ const BottomCta = ({
 					$hasSelectedVariant={Boolean(selectedVariantId)}
 					$isSingleVariant={variants.length === 1}
 				>
-					<Conditional if={!isNewSelectPage}>
-						<PriceTagSection
-							currencyCode={currencyCode}
-							originalPrice={originalPrice}
-							bestDiscount={bestDiscount}
-							finalPrice={finalPrice}
-							showFrom={!selectedVariantId}
-							showVerticalVersion
-						/>
-					</Conditional>
 					<Button
 						size='medium'
 						color='purps'

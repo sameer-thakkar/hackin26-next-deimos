@@ -13,8 +13,8 @@ import type { ITour, TTourIdPropertiesMap } from './types';
 export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 	const tourIdPropertiesMap: TTourIdPropertiesMap = {};
 	tours?.forEach((tour: any) => {
-		if (tour.additionalPropertiesV2?.length) {
-			tourIdPropertiesMap[tour.id] = tour.additionalPropertiesV2;
+		if (tour.additionalProperties?.length) {
+			tourIdPropertiesMap[tour.id] = tour.additionalProperties;
 		}
 	});
 	return tourIdPropertiesMap;
@@ -23,7 +23,7 @@ export const generateTourIdPropertiesMap = (tours: ITour[]) => {
 export const generatePotentialPropertyValuesMap = (
 	tours: ITour[],
 ): Record<string, string[]> => {
-	const allProperties = tours.flatMap(tour => tour.additionalPropertiesV2);
+	const allProperties = tours.flatMap(tour => tour.additionalProperties);
 
 	const typeValuesMap = {} as Record<string, Set<string> | string[]>;
 

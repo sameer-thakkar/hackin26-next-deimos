@@ -6,64 +6,36 @@ import { COLORS } from '@headout/fresh-aer';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-export const ChevronContainer = styled.div<{
-	$showHoHoExperimentV2?: boolean;
-	$disableStickyHeader?: boolean;
-}>`
-	${({ $disableStickyHeader }) =>
-		!$disableStickyHeader &&
-		`
-		height: 2rem;
-		width: 2rem;
-		background-color: ${COLORS.BRAND_COLORS.WHITE}4D;
-	`}
+export const ChevronContainer = styled.div`
 	display: flex;
 	justify-content: center;
 	align-items: center;
 	border-radius: 50%;
 
 	svg {
-		height: ${({ $disableStickyHeader }) =>
-			$disableStickyHeader ? '1.25rem' : '1rem'};
-		width: ${({ $disableStickyHeader }) =>
-			$disableStickyHeader ? '1.25rem' : '1rem'};
-		${({ $showHoHoExperimentV2, $disableStickyHeader }) =>
-			($showHoHoExperimentV2 || $disableStickyHeader) &&
-			`
-				transform: rotate(180deg);
-			`}
+		height: 1.25rem;
+		width: 1.25rem;
+		transform: rotate(180deg);
 		path {
 			stroke: ${COLORS.BRAND_COLORS.WHITE};
 		}
 	}
 `;
 
-export const HeaderWrapper = styled.div<{
-	$showHoHoExperimentV2?: boolean;
-	$showHopOnHopOffRevampExperiment?: boolean;
-	$disableStickyHeader?: boolean;
-	$hasScrolled?: boolean;
-}>`
-	position: ${({ $showHopOnHopOffRevampExperiment, $disableStickyHeader }) =>
-		$showHopOnHopOffRevampExperiment || $disableStickyHeader
-			? 'relative'
-			: 'sticky'};
-	top: ${({ $showHopOnHopOffRevampExperiment }) =>
-		$showHopOnHopOffRevampExperiment ? 'unset' : 0};
+export const HeaderWrapper = styled.div`
+	position: relative;
+	top: 0;
 	display: flex;
 	justify-content: space-between;
 	height: 4.25rem;
 	padding: 1.125rem 0;
 	background-color: ${COLORS.BRAND_COLORS.WHITE};
-	box-shadow: ${({ $hasScrolled }) =>
-		$hasScrolled ? '0px 2px 8px 0px rgba(0, 0, 0, 0.1)' : 'none'};
+	box-shadow: none;
 	z-index: 2;
-	min-height: ${({ $disableStickyHeader }) =>
-		$disableStickyHeader ? 'auto' : '3.5rem'};
+	min-height: auto;
 
 	@media (max-width: 768px) {
-		height: ${({ $disableStickyHeader }) =>
-			$disableStickyHeader ? '2.375rem' : 'auto'};
+		height: 2.375rem;
 		align-items: center;
 		justify-content: start;
 
@@ -77,8 +49,7 @@ export const HeaderWrapper = styled.div<{
 			vertical-align: middle;
 		}
 
-		padding: ${({ $hasScrolled }) =>
-			!$hasScrolled ? '0.875rem 1rem 0.625rem' : '0.75rem 0.625rem'};
+		padding: 0.75rem 0.625rem;
 		${ChevronContainer} {
 			margin-right: 1.2813rem;
 			height: 1rem;
@@ -89,16 +60,10 @@ export const HeaderWrapper = styled.div<{
 				}
 			}
 		}
-
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2 &&
-			`
-				border-bottom: 1px solid ${COLORS.GRAY.G6};
-			`}
 	}
 `;
 
-export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
+export const HeaderContent = styled.div`
 	display: flex;
 	justify-content: space-between;
 	width: 75rem;
@@ -123,15 +88,13 @@ export const HeaderContent = styled.div<{ $isDarkHeader?: boolean }>`
 
 		.elementText {
 			padding: 0.5625rem 0.75rem 0.6875rem;
-			color: ${({ $isDarkHeader }) =>
-				$isDarkHeader ? COLORS.BRAND_COLORS.WHITE : COLORS.GRAY.G2};
+			color: ${COLORS.GRAY.G2};
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
 			margin-left: 0.25rem;
 
 			&:hover,
 			&.selected {
-				background: ${({ $isDarkHeader }) =>
-					$isDarkHeader ? '#00000034' : COLORS.GRAY.G8};
+				background: ${COLORS.GRAY.G8};
 				border-radius: 0.25rem;
 			}
 		}

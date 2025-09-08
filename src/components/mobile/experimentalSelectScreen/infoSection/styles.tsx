@@ -19,7 +19,7 @@ export const InfoBox = styled.div<{
 			: '0.75rem 0.75rem 0.875rem 1.2rem'};
 
 	margin: ${({ $isDesktop }) =>
-		$isDesktop ? `7px 16px 7px 16px` : '2rem 1rem 2rem 1rem'};
+		$isDesktop ? `7px 16px 0 16px` : '2rem 1rem 2rem 1rem'};
 	border-radius: 0.375rem;
 	overflow: hidden;
 	position: relative;

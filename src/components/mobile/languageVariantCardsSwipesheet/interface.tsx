@@ -75,7 +75,7 @@ export interface Tour {
 	variantInfo: string;
 	language: string;
 	boosterTags: any[];
-	additionalPropertiesV2: AdditionalProperty[];
+	additionalProperties: AdditionalProperty[];
 }
 
 interface Inventory {

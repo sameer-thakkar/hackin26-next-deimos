@@ -807,8 +807,7 @@ export const trackSectionViewedEvent = (
 				if (entry.isIntersecting) {
 					const rank = sectionIds.indexOf(entry.target.id) + 1;
 					trackEvent({
-						eventName:
-							ANALYTICS_EVENTS.MICROSITE_PAGE_SECTION_VIEWED,
+						eventName: ANALYTICS_EVENTS.SELECT_PAGE_SECTION_VIEWED,
 						[ANALYTICS_PROPERTIES.SECTION]: entry.target.id,
 						[ANALYTICS_PROPERTIES.RANKING]: rank,
 					});
@@ -835,12 +834,18 @@ export const createTrackingHandler =
 			...properties,
 		});
 
-export const getPinnedReviewsTrackingContext = (
-	product: Record<string, any>,
-) => {
+export const getPinnedReviewsTrackingContext = ({
+	product,
+	isSelectPage = false,
+}: {
+	product: Record<string, any>;
+	isSelectPage?: boolean;
+}) => {
 	return {
 		onReviewSectionView: createTrackingHandler(
-			ANALYTICS_EVENTS.EXPERIENCE_PAGE_SECTION_VIEWED,
+			isSelectPage
+				? ANALYTICS_EVENTS.SELECT_PAGE_SECTION_VIEWED
+				: ANALYTICS_EVENTS.EXPERIENCE_PAGE_SECTION_VIEWED,
 			{
 				[ANALYTICS_PROPERTIES.SECTION]: 'Pinned Reviews',
 				...getExperiencePageEventCommonProperties(product),

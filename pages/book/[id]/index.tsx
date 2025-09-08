@@ -11,8 +11,10 @@ import { renderError } from 'Server/errors';
 import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
+import { getAndSetExperimentsFromHeaders } from 'Hooks/useGetSetExperiment';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
+import { trackEvent } from 'Utils/analytics';
 import {
 	determineLanguageFilter,
 	getAdditionalProperty,
@@ -47,9 +49,7 @@ import {
 import { getTourSelectionState, isDVTBookingFlow } from 'Utils/bookingUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { nextDateFormatted } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { isHopOnHopOffExperimentEligible } from 'Utils/hoponhopoffUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read, write } from 'Utils/localStorageUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -61,9 +61,9 @@ import {
 	getProductPageTitle,
 	getURLSlugForEntity,
 	hasComboVariants,
+	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
-	isHopOnHopOffRevampEligible,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
 import { checkSelectPageExperimentEligibility } from 'Utils/select';
@@ -106,7 +106,7 @@ import {
 	fetchPricingForRange,
 } from 'Thunks/pricing';
 import { fetchProduct, fetchProductFeatureFlags } from 'Thunks/product';
-import { fetchPinnedReviewsByTgid, fetchReviewsByTgid } from 'Thunks/review';
+import { fetchPinnedReviewsByTgid } from 'Thunks/review';
 import { fetchItineraryData } from 'Thunks/routesItinerary';
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 import { setAirportTranferSearchFormState } from 'Actions/airportTransferSearch';
@@ -128,8 +128,11 @@ import {
 	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
+import { setExperimentTracked } from 'Actions/experiments';
 import { changePage } from 'Actions/page';
+import { getExperiment, getExperimentTracked } from 'Reducers/experiments';
 
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -181,8 +184,7 @@ const BookingFlow = (props: any) => {
 		comboStep,
 		comboSubstep,
 		showCartPage,
-		showHoHoExperimentV2,
-		showHopOnHopOffRevampExperiment,
+		isEligibleForSelectPageExperiment,
 	} = props;
 
 	const dispatch = useDispatch();
@@ -195,21 +197,35 @@ const BookingFlow = (props: any) => {
 
 	const { instantCheckout, variantFromUrl } =
 		getSelectionInfoFromUrl(location);
-	const { booking, pricing, isPriceFetchInProgress, product } = useSelector(
-		state => {
-			const booking = getBooking(state, id) ?? {};
-			const pricing = getPricing(state, id) ?? {};
-			const product = getProduct(state, id) ?? {};
-			const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+	const {
+		booking,
+		pricing,
+		isPriceFetchInProgress,
+		product,
+		experimentVariant,
+		selectPageExperimentTracked,
+	} = useSelector(state => {
+		const booking = getBooking(state, id) ?? {};
+		const pricing = getPricing(state, id) ?? {};
+		const product = getProduct(state, id) ?? {};
+		const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
+		const experimentVariant = getExperiment(
+			state,
+			EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+		);
 
-			return {
-				product,
-				booking,
-				pricing,
-				isPriceFetchInProgress,
-			};
-		},
-	);
+		return {
+			product,
+			booking,
+			pricing,
+			isPriceFetchInProgress,
+			experimentVariant,
+			selectPageExperimentTracked: getExperimentTracked(
+				state,
+				EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+			),
+		};
+	});
 
 	const { priorityFilterType, skipFilterSelection } = usePriorityFilter({
 		id,
@@ -345,6 +361,24 @@ const BookingFlow = (props: any) => {
 		}
 	}, []);
 
+	useEffect(() => {
+		if (
+			isEligibleForSelectPageExperiment &&
+			experimentVariant &&
+			!selectPageExperimentTracked
+		) {
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: experimentVariant,
+			});
+			dispatch(
+				setExperimentTracked(EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT),
+			);
+		}
+	}, [isEligibleForSelectPageExperiment]);
+
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
@@ -358,14 +392,9 @@ const BookingFlow = (props: any) => {
 					isCombo={isCombo}
 					comboStep={comboStep}
 					comboSubstep={comboSubstep}
-					showRevampExperiment={false}
 					showFilters={showFilters}
 					priorityFilterType={priorityFilterType}
 					showCartPage={showCartPage}
-					showHoHoExperimentV2={showHoHoExperimentV2}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
 				/>
 			</BookingFlowData>
 		</>
@@ -473,6 +502,11 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	store.dispatch(changePage(PAGE_TYPE.BOOKING));
 
+	const experiments = getAndSetExperimentsFromHeaders({
+		headers: req?.headers as any,
+		dispatch: store.dispatch,
+	});
+
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(
@@ -505,24 +539,26 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 
 		product = getProduct(store.getState(), id);
-		/**
-		 * Calendar Data Fetch.
-		 */
-		const isEligibleforSelectPageExperiment =
+		const isEligibleForSelectPageExperiment =
 			checkSelectPageExperimentEligibility({
 				product,
 				currentUrl,
 			});
-		if (isEligibleforSelectPageExperiment) {
-			store.dispatch(
-				setVariantFlow({
-					id,
-					isSelectPageExperimentalFlow: {
-						[isMobile ? 'mweb' : 'desktop']: true,
-					},
-				}),
-			);
-		}
+
+		const showNewSelectPage = isEligibleForSelectPageExperiment
+			? experiments[EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT] ===
+			  VARIANTS.TREATMENT
+			: product.flowType === BOOKING_FLOW_TYPE.NORMAL;
+
+		store.dispatch(
+			setVariantFlow({
+				id,
+				isSelectPageExperimentalFlow: {
+					[isMobile ? 'mweb' : 'desktop']: showNewSelectPage,
+				},
+			}),
+		);
+
 		let variantId = Number(variantFromUrl);
 		const isMultiVariantComboProduct =
 			checkIfMultiVariantComboProduct(product);
@@ -531,7 +567,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		}
 
 		const isCombo = isComboVariantFromProduct(product, variantId);
-		const isHOHO = isHopOnHopOffRevampEligible(product);
 
 		const airportTransferForTourCitiesPromise: any[] = [];
 		if (isPrivateAirportTransferFlow) {
@@ -540,19 +575,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			);
 		}
 
-		const hohoItineraryPromise: any[] = [];
-		if (isHOHO) {
-			hohoItineraryPromise.push(
+		const newSelectPagePromises: any[] = [];
+
+		if (showNewSelectPage) {
+			newSelectPagePromises.push(
 				store.dispatch(
 					fetchItineraryData({ id: id, sections: true, lang }),
-				),
-			);
-		}
-
-		if (isEligibleforSelectPageExperiment || isHOHO) {
-			hohoItineraryPromise.push(
-				store.dispatch(
-					fetchReviewsByTgid({ tgId: id, lang, limit: 1000 }),
 				),
 			);
 		}
@@ -617,7 +645,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 		await Promise.all([
 			...airportTransferForTourCitiesPromise,
-			...hohoItineraryPromise,
+			...newSelectPagePromises,
 			...calendarAPIFetchPromises,
 			fetchAndSetCustomFieldsToPricingStore({
 				id,
@@ -691,6 +719,22 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 					}
 				}),
 			]);
+		}
+
+		if (showNewSelectPage) {
+			const availableVariant = getAvailableVariants(product)?.[0];
+			const availableTourIds = availableVariant?.tours;
+			if (!hasMultipleAvailableVariants(product)) {
+				store.dispatch(
+					setBookingVariantId({
+						id,
+						variantId: availableVariant?.id,
+					}),
+				);
+				store.dispatch(
+					setBookingTourId({ id, tourId: availableTourIds?.[0]?.id }),
+				);
+			}
 		}
 	}
 
@@ -853,22 +897,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		defaultSelectedDate = dateFromUrl;
 	}
 
-	const showHopOnHopOffRevampExperiment =
-		hsid && hsid !== HSID_DEFAULT_VALUE
-			? getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.HOP_ON_HOP_OFF_DWEB_REVAMP,
-					hsid,
-					true,
-			  ) === VARIANTS.TREATMENT &&
-			  !isMobile &&
-			  isHopOnHopOffExperimentEligible(product, host)
-			: false;
-
 	const experimentVariants = {
-		showHopOnHopOffRevampExperiment,
 		showCartPage,
-		showHoHoExperimentV2:
-			isMobile && product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
+		showSelectPageExperiment: checkSelectPageExperimentEligibility({
+			product,
+			currentUrl,
+		}),
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

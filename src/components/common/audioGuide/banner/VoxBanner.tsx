@@ -10,14 +10,15 @@ import { strings } from 'Constants/strings';
 
 import { AudioGuideContainer } from './style';
 
-const VoxBanner = () => {
-	const [isMobile] = useState(useMediaQuery('(max-width: 680px)'));
+const VoxBanner = ({ isMobileOverride }: { isMobileOverride?: boolean }) => {
+	const isMobile = useMediaQuery('(max-width: 680px)');
+	const [isMobileBanner] = useState(isMobileOverride || isMobile);
 	const [height, setHeight] = useState(280);
 	const WIDTH = 506;
 
 	useEffect(() => {
-		if (isMobile) setHeight(420);
-	}, [isMobile]);
+		if (isMobileBanner) setHeight(420);
+	}, [isMobileBanner]);
 
 	return (
 		<AudioGuideContainer>
@@ -29,7 +30,7 @@ const VoxBanner = () => {
 				width={WIDTH}
 				height={height}
 				src={
-					isMobile
+					isMobileBanner
 						? 'https://cdn-imgix-open.headout.com/audio-guide/mobile-banner.png'
 						: `https://cdn-imgix-open.headout.com/audio-guide/desktop-banner.png`
 				}

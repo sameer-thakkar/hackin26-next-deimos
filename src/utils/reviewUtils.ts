@@ -206,7 +206,7 @@ export const fetchFilteredReviews = async ({
 };
 
 export const getTopReviews = (allReviews: TReview[], limit = 5) => {
-	const filteredReviews = allReviews.filter(review => {
+	const filteredReviews = allReviews?.filter(review => {
 		// Check if review has rating 4 or 5
 		const hasHighRating = review.rating >= 4;
 
@@ -219,12 +219,12 @@ export const getTopReviews = (allReviews: TReview[], limit = 5) => {
 	});
 
 	// Sort by recency (most recent first)
-	const sortedReviews = filteredReviews.sort((a, b) => {
+	const sortedReviews = filteredReviews?.sort((a, b) => {
 		// Sort in descending order (most recent first)
 		return b.reviewTime - a.reviewTime;
 	});
 
-	return sortedReviews.slice(0, limit);
+	return sortedReviews?.slice(0, limit);
 };
 
 export const getPinnedReviewsConfig = (state: any, id: string) => {

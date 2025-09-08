@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 
+import { Text } from '@headout/eevee';
+
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
 
 import Conditional from 'Components/common/conditional';
@@ -10,7 +12,7 @@ import { getAddressAsString } from 'Utils/productUtils';
 import { LANDMARK_MAP_MARKER_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { Section, SectionHeader } from '../details/style';
+import { Section } from '../details/style';
 
 import { MapOverlay } from './overlay';
 
@@ -82,9 +84,13 @@ export const NewSelectPageMapSection: React.FC<THoHoMapSectionProps> = ({
 						id='Where'
 						data-tab-name='Where'
 					>
-						<SectionHeader $showHoHoExperimentV2={false}>
+						<Text
+							textStyle='heading.small'
+							color='semantic.text.grey.2'
+							marginBottom='space.4'
+						>
 							{strings.PP_HEADING_WHERE}
-						</SectionHeader>
+						</Text>
 
 						<MapSection
 							disableTranslate={false}

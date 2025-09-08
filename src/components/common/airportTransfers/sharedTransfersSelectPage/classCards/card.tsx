@@ -56,7 +56,7 @@ export const ClassCard = ({
 		const variantName = tour?.variantName;
 		const variantInfo = tour?.variantInfo;
 
-		const isRoundTripTour = tour?.additionalPropertiesV2.some(
+		const isRoundTripTour = tour?.additionalProperties.some(
 			p => p.value === TRIP_TYPE_OPTIONS.ROUND_TRIP,
 		);
 

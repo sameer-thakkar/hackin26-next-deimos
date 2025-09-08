@@ -2186,6 +2186,12 @@ export const SV = {
 	TRUST_TOOLTIP_HEADER: 'Hur samlar vi in ​​recensioner?',
 	TRUST_TOOLTIP_CONTENT:
 		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Upphämtningsinformation',
 		HEADER_SUBTITLE: 'Du kan söka efter hotell, landmärke eller adress',

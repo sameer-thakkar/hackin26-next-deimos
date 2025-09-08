@@ -94,13 +94,23 @@ const addProductCardsToStateV2 = (
 	};
 };
 
-export const modifyProductJson = (productJson: any) => {
+export const modifyProductJson = (
+	productJson: any,
+	variantsJson: Record<string, any>,
+) => {
+	if (!productJson.id) return {};
+
+	const variantsData = variantsJson?.[productJson.id]?.variants;
+	const combinedProductJson = variantsData
+		? { ...productJson, variants: variantsData }
+		: productJson;
+
 	const propertyTypes: Record<string, any> = {};
 	const propertyValues: Record<string, any> = {};
-	const { variants } = productJson;
+	const { variants } = combinedProductJson;
 	const additionalProperties = variants
 		.flatMap((variant: any) => variant.tours)
-		.flatMap((tour: any) => tour.additionalPropertiesV2);
+		.flatMap((tour: any) => tour.additionalProperties);
 
 	additionalProperties.forEach((prop: any) => {
 		if (!prop) return;
@@ -108,7 +118,8 @@ export const modifyProductJson = (productJson: any) => {
 			propertyTypes[prop.type] = prop?.localisedContent?.type;
 		propertyValues[prop.value] = prop?.localisedContent?.value;
 	});
-	return { ...productJson, propertyTypes, propertyValues };
+
+	return { ...combinedProductJson, propertyTypes, propertyValues };
 };
 
 export const productStore = (state = initialState, action: any) => {
@@ -165,7 +176,7 @@ export const productStore = (state = initialState, action: any) => {
 			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT: {
-			const { productJson } = action;
+			const { productJson, variantsJson } = action;
 			const { id } = productJson;
 			const productMap = state?.byId;
 			return {
@@ -173,7 +184,7 @@ export const productStore = (state = initialState, action: any) => {
 				byId: {
 					...productMap,
 					[String(id)]: {
-						...modifyProductJson(productJson),
+						...modifyProductJson(productJson, variantsJson),
 					},
 				},
 				status: {
@@ -192,7 +203,7 @@ export const productStore = (state = initialState, action: any) => {
 			const { productsJson } = action;
 			if (!productsJson) return;
 			const modifiedProductJson = Object.values(productsJson)
-				.map((product: any) => modifyProductJson(product))
+				.map((product: any) => product)
 				.reduce(
 					(acc: any, product: any) => ({
 						...(acc ?? {}),
@@ -216,12 +227,15 @@ export const productStore = (state = initialState, action: any) => {
 			};
 		}
 		case ActionTypes.RECEIVE_PRODUCT_CONTENT_TRANSLATED: {
-			const { productJson } = action;
+			const { productJson, variantsJson } = action;
 			const { id } = productJson;
 			const productMap = state?.byIdInEnglish;
 			return {
 				...state,
-				byIdInEnglish: { ...productMap, [String(id)]: productJson },
+				byIdInEnglish: {
+					...productMap,
+					[String(id)]: modifyProductJson(productJson, variantsJson),
+				},
 				status: {
 					...state.status,
 					isFetching: {

@@ -3806,6 +3806,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
 	SEATS_INFO: 'Información sobre los asientos',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Información sobre el punto de salida',
 		HEADER_SUBTITLE: 'Puedes buscar por hotel, monumento o dirección',

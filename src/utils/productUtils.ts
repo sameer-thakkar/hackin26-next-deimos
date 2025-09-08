@@ -16,8 +16,11 @@ import { getImgixImageUrlFixed, sanitiseURLProtocol } from 'Utils/imageUtils';
 import { getLocalizedPercentage } from 'Utils/localizationUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
+import { fetchVariants } from 'Thunks/product';
+import { modifyProductJson } from 'Reducers/product';
+
 import {
-	ANALYTICS_FLOW_TYPE,
+	BOOKING_FLOW_TYPE,
 	BROADWAY_COLLECTION_ID,
 	DESCRIPTORS_RANKING_LOGIC,
 	FLEXIBLE_START_TIME,
@@ -2024,36 +2027,61 @@ export const fetchBulkProducts = async ({
 	lang,
 	currencyCode,
 	state,
+	dispatch,
 }: {
 	tgids: (number | string)[];
 	lang: string;
 	currencyCode: string;
 	state: any;
+	dispatch: any;
 }) => {
 	if (tgids.length < 1) return {};
 	const hostName = getApiCDNBaseUrlV2({ state });
 	const currencyParam = getApiCurrencyParameter(state, currencyCode);
 	const langParam = getApiLanguageParameter(lang, true);
-	const fetchPromises = tgids.map(tgid =>
+
+	// Fetch products
+	const productFetchPromises = tgids.map(tgid =>
 		fetch(
 			`${hostName}${ENDPOINTS.PRODUCT}${tgid}/?${langParam}${currencyParam}`,
 		),
 	);
-	const productResponses = await Promise.all(fetchPromises);
+
+	// Fetch bulk variants
+	const variantsFetchPromise = dispatch(
+		fetchVariants({
+			tourGroupIds: tgids,
+			lang,
+			currencyCode,
+			populateTours: true,
+		}),
+	);
+
+	const [productResponses, variantsData] = await Promise.all([
+		Promise.all(productFetchPromises),
+		variantsFetchPromise,
+	]);
+
 	const productsData = await Promise.all(
 		productResponses.map(response => response.json()),
 	);
+
 	const productsObject = productsData.reduce((acc, curr) => {
-		return { ...acc, [curr.id]: curr };
+		const modifiedProduct = modifyProductJson(curr, variantsData);
+		return { ...acc, [curr.id]: modifiedProduct };
 	}, {});
+
 	return productsObject;
 };
 
 export const isGuidedTourFlow = (product: any) =>
-	product?.flowType === ANALYTICS_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION;
+	product?.flowType === BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION;
 
 export const isFilterPropertiesFlow = (product: any) =>
-	product?.flowType === ANALYTICS_FLOW_TYPE.PROPERTY_SELECTION;
+	product?.flowType === BOOKING_FLOW_TYPE.PROPERTY_SELECTION;
+
+export const isHopOnHopOffFlow = (product: any) =>
+	product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF;
 
 export const getPropertyTypeLocalisation = ({
 	product,

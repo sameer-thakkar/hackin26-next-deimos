@@ -12,7 +12,7 @@ import type { EXPERIMENT_VARIANTS } from 'Reducers/experiments';
 
 const EXPERIMENT_GROUP_COOKIE_KEY_PREFIX = 'statsig_';
 
-export const getAndSetExperiment = ({
+export const getAndSetExperimentFromCookies = ({
 	docCookies,
 	dispatch,
 }: {
@@ -60,7 +60,10 @@ export const useGetAndSetExperiments = () => {
 
 	useEffect(() => {
 		try {
-			getAndSetExperiment({ docCookies: Cookies.get() || {}, dispatch });
+			getAndSetExperimentFromCookies({
+				docCookies: Cookies.get() || {},
+				dispatch,
+			});
 		} catch (error) {
 			sendCoralogixLog({
 				title: 'Error extracting experiments:',
@@ -69,4 +72,84 @@ export const useGetAndSetExperiments = () => {
 			});
 		}
 	}, [dispatch]);
+};
+
+/**
+ * Server-side util: reads experiments from request headers.
+ * Expected header: `X-Exp-Group` containing a stringified JSON of experiment→variant map.
+ * Dispatches to the experiment store and returns the parsed map.
+ */
+export const getAndSetExperimentsFromHeaders = ({
+	headers,
+	dispatch,
+}: {
+	headers?: Record<string, unknown> | null;
+	dispatch?: any;
+}): Record<string, EXPERIMENT_VARIANTS> => {
+	try {
+		if (!headers) {
+			dispatch && dispatch(setExperimentsLoading(false));
+			return {};
+		}
+
+		const rawHeader = headers['X-Exp-Group'] || headers['x-exp-group'];
+
+		if (!rawHeader) {
+			dispatch(setExperimentsLoading(false));
+			return {};
+		}
+
+		const value = Array.isArray(rawHeader)
+			? rawHeader[0]
+			: (rawHeader as string);
+		if (!value || typeof value !== 'string') {
+			dispatch(setExperimentsLoading(false));
+			return {};
+		}
+
+		let decoded: string = value;
+		try {
+			decoded = decodeURIComponent(value);
+		} catch (_) {
+			// If not URI-encoded, proceed with raw value
+		}
+
+		let experiments: Record<string, EXPERIMENT_VARIANTS>;
+		try {
+			experiments = JSON.parse(decoded) as Record<
+				string,
+				EXPERIMENT_VARIANTS
+			>;
+		} catch (parseError) {
+			sendCoralogixLog({
+				title: 'Error parsing X-Exp-Group header JSON:',
+				metaData: { value: decoded, error: parseError },
+				severity: 'ERROR',
+			});
+			dispatch(setExperimentsLoading(false));
+			return {};
+		}
+
+		sendCoralogixLog({
+			title: 'SSR Experiments (header):',
+			metaData: experiments,
+			severity: 'INFO',
+		});
+
+		dispatch(
+			setExperimentsData({
+				experiments,
+			}),
+		);
+
+		return experiments;
+	} catch (e: unknown) {
+		sendCoralogixLog({
+			title: 'Error extracting SSR experiments from headers:',
+			metaData: e,
+			severity: 'ERROR',
+		});
+		dispatch(setExperimentsLoading(false));
+		return {};
+	}
 };

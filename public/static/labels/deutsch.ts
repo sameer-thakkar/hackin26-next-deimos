@@ -2546,7 +2546,7 @@ export const DE = {
 			Routes: 'Routen',
 			Details: 'Details',
 			Reviews: 'Rezensionen',
-			Guest_Stories: 'Stories von Gästen',
+			Guest_Stories: 'Stories von gästen',
 		},
 	},
 
@@ -3745,6 +3745,12 @@ export const DE = {
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
 	SEATS_INFO: 'Informationen zu den Sitzplätzen',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Angaben zur Abholung',
 		HEADER_SUBTITLE:

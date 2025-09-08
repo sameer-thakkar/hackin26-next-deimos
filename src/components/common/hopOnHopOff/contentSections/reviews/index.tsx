@@ -17,9 +17,9 @@ import { strings } from 'Constants/strings';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
+const ReviewSectionWrapper = styled.div`
 	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 		margin-bottom: 16px;
 	}
 
@@ -30,14 +30,7 @@ const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	@media (max-width: 768px) {
 		padding-bottom: 80px;
 		.title {
-			${({ $showHoHoExperimentV2 }) =>
-				$showHoHoExperimentV2
-					? `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		`
-					: `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		`}
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 		}
 
 		${RatingsAverage} {
@@ -47,14 +40,11 @@ const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 `;
 
 interface HopOnHopOffReviewsSectionProps {
-	showHopOnHopOffRevampExperiment?: boolean;
 	tgid: number;
-	showHoHoExperimentV2?: boolean;
 }
 
 const HopOnHopOffReviewsSection = ({
 	tgid,
-	showHoHoExperimentV2,
 }: HopOnHopOffReviewsSectionProps) => {
 	const { query } = useRouter();
 	const product = useSelector(state => getProduct(state, tgid));
@@ -80,7 +70,6 @@ const HopOnHopOffReviewsSection = ({
 				id='Ratings & Reviews'
 				data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
 				className='tab-detail-section'
-				$showHoHoExperimentV2={showHoHoExperimentV2}
 			>
 				<div className='title'>{strings.PPRS_RATINGS_AND_REVIEWS}</div>
 				<ReviewSection

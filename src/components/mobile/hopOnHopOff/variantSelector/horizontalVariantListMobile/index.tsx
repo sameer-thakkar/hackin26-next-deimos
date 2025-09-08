@@ -5,6 +5,7 @@ import { useRouter } from 'next/router';
 import { css } from '@headout/pixie/css';
 
 import VariantCardList from 'Containers/common/variantCardList';
+import { Shimmer } from 'Containers/desktop/TimeList/timeList';
 import TimeList from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
@@ -12,6 +13,11 @@ import { notify } from 'Components/common/notify';
 
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import {
+	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
+} from 'Utils/productUtils';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -61,21 +67,39 @@ type TBookingTimeParams = {
 
 export const HorizontalVariantListMobile = ({
 	isSingleTime,
+	filterSelected,
+	filterType,
+	variantList,
 }: {
 	isSingleTime: boolean;
+	filterSelected: string;
+	filterType: string;
+	variantList: any[];
 }) => {
 	const { query } = useRouter();
 	const dispatch = useDispatch();
 
 	const { id, lang } = query;
-	const { product, pricing, booking, inventoryData, isPriceFetchInProgress } =
-		useSelector(state => ({
-			product: getProduct(state, id),
+	const {
+		product,
+		pricing,
+		booking,
+		inventoryData,
+		isPriceFetchInProgress,
+		isSingleVariant,
+		isGuidedTour,
+	} = useSelector(state => {
+		const product = getProduct(state, id);
+		return {
+			product,
 			pricing: getPricing(state, id),
 			booking: getBooking(state, id),
 			inventoryData: getCalendarInventories(state, id),
 			isPriceFetchInProgress: getPriceFetchingStatus(state, id),
-		}));
+			isSingleVariant: !hasMultipleAvailableVariants(product),
+			isGuidedTour: isGuidedTourFlow(product),
+		};
+	});
 
 	const { selectedVariantId, selectedTourId } = booking;
 	const isOpenDated = isTourGroupOpenDated(product);
@@ -124,7 +148,6 @@ export const HorizontalVariantListMobile = ({
 				' ' +
 				getHumanReadableDate(date, lang as any, 'MMMM DD'),
 			type: 'warning',
-			timeout: 30000,
 		});
 
 		dispatch(setBookingDate({ id, date }, false));
@@ -135,54 +158,78 @@ export const HorizontalVariantListMobile = ({
 	};
 
 	return (
-		<div
-			data-tab-name={strings.OPTIONS}
-			id='Options'
-			className='tab-detail-section'
-		>
-			<div className={headingStyles}>
-				{strings.VP_TITLE_SELECT_PREFERENCE}
-			</div>
-			<VariantCardList
-				id={id}
-				product={product}
-				pricing={pricing}
-				isOpenDated={isOpenDated}
-				params={query}
-				onVariantChange={setBookingVariant}
-				onTourClick={setBookingTour}
-				onSlotSelect={changeBookingSlot}
-				setClosestAvailableDate={changeBookingDate}
-				setBookingTime={changeBookingTime}
-				selectedDate={changeBookingDate}
-				selectedVariantId={selectedVariantId}
-				inventoryData={inventoryData}
-				isPriceFetchInProgress={isPriceFetchInProgress}
-				routeToNextStepOnVariantClick={false}
-				showVariantCardForSingleVariant={false}
-				shallowRouteToNextStepOnVariantClick
-				isNewSelectPage
-			/>
-			<Conditional if={!!selectedTourId && isSingleTime}>
+		<>
+			<Conditional
+				if={
+					!isSingleVariant &&
+					!(isGuidedTour && variantList?.length === 1)
+				}
+			>
+				<section>
+					<div
+						className={headingStyles}
+						id='variant_selection_section'
+					>
+						{strings.VP_TITLE_SELECT_PREFERENCE}
+					</div>
+					<VariantCardList
+						id={id}
+						product={product}
+						pricing={pricing}
+						isOpenDated={isOpenDated}
+						params={query}
+						onVariantChange={setBookingVariant}
+						onTourClick={setBookingTour}
+						onSlotSelect={changeBookingSlot}
+						setClosestAvailableDate={changeBookingDate}
+						setBookingTime={changeBookingTime}
+						selectedDate={changeBookingDate}
+						selectedVariantId={selectedVariantId}
+						inventoryData={inventoryData}
+						isPriceFetchInProgress={isPriceFetchInProgress}
+						routeToNextStepOnVariantClick={false}
+						showVariantCardForSingleVariant={isFilterPropertiesFlow(
+							product,
+						)}
+						shallowRouteToNextStepOnVariantClick
+						isNewSelectPage
+						filterSelected={filterSelected}
+						filterType={filterType}
+					/>
+				</section>
+			</Conditional>
+			<Conditional if={isPriceFetchInProgress}>
+				<Shimmer className={css({ margin: '1.5rem 1rem' })} />
+			</Conditional>
+			<Conditional
+				if={!!selectedTourId && (isSingleTime || isSingleVariant)}
+			>
 				<div className={timeListContainerStyles}>
-					<div className={headingStyles}>{strings.VP_TITLE_TIME}</div>
+					<Conditional if={isSingleVariant && !isSingleTime}>
+						<div className={headingStyles}>
+							{strings.VP_TITLE_TIME}
+						</div>
+					</Conditional>
 					<div className={singleTourTimeListStyles}>
 						<TimeList
 							id={id}
 							tourId={selectedTourId}
 							shouldAutoScroll={isSingleTime}
-							showNewTimeSlot={true}
+							showNewTimeSlot={isSingleTime}
+							disableDefaultSelection={!isSingleTime}
+							paginateTimeSlots
 						/>
 					</div>
 				</div>
 			</Conditional>
-		</div>
+		</>
 	);
 };
 
 const headingStyles = css({
 	textStyle: 'heading.small',
-	padding: '1.5rem 1rem 0.75rem 1rem',
+	marginLeft: 'space.16',
+	marginRight: 'space.16',
 	marginBottom: 'space.16',
 });
 
@@ -190,12 +237,14 @@ const timeListContainerStyles = css({
 	'& .time-list': {
 		paddingBottom: '0 !important',
 	},
+	'& .timelist-strip': {
+		marginTop: '0 !important',
+	},
 });
 
 const singleTourTimeListStyles = css({
-	margin: '0 1rem',
-	marginTop: '-0.875rem',
-
+	marginLeft: 'space.16',
+	marginRight: 'space.16',
 	'& .single-time-slot-mode': {
 		margin: 0,
 	},

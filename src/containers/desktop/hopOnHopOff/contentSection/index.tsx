@@ -1,10 +1,10 @@
-import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { COLORS } from '@headout/fresh-aer';
 
 import {
@@ -16,9 +16,7 @@ import {
 	CarouselSection,
 	HeadingContainer,
 } from 'Containers/common/hohoExperiencePage/AttractionsCarousel/styles';
-import RoutesSection from 'Containers/common/hohoExperiencePage/routesSection';
 
-import { useDvtPicker } from 'Components/common/DvtPicker';
 import {
 	Header,
 	HeaderDateItem,
@@ -26,38 +24,32 @@ import {
 	SingleTimeSlotContainer,
 	VariantDetailsCard,
 } from 'Components/common/DvtPicker/styles';
-import HopOnHopOffInclusionsSection from 'Components/common/hopOnHopOff/contentSections/inclusions';
-import HopOnHopOffReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
+import ReviewsSection from 'Components/common/hopOnHopOff/contentSections/reviews';
 import { ImageGalleryWrapper } from 'Components/common/hopOnHopOff/imageGallery/style';
 import { VariantSelectorWrapper } from 'Components/common/hopOnHopOff/variantCards/style';
-import { NewSelectPageDetailsSection } from 'Components/common/newSelectScreen/newSelectPageContent';
-import ScrollableTabs from 'Components/common/scrollableTabs';
+import { DetailsSection } from 'Components/common/newSelectScreen/newSelectPageContent';
 import {
 	ScrollableTabsContentWrapper,
 	TabName,
 	TabNamesContent,
 	TabNamesWrapper,
 } from 'Components/common/scrollableTabs/style';
-import HopOnHopOffDetailsSection from 'Components/mobile/newSelectPage/details';
+import { getTimeInvMap } from 'Components/desktop/timeListDropdown';
 import { DetailsWrapper } from 'Components/mobile/newSelectPage/details/style';
 
-import { trackEvent } from 'Utils/analytics';
-import {
-	getItineraries,
-	getProduct,
-	getSelectPageExperimentFlow,
-} from 'Utils/stateUtils';
-
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { strings } from 'Constants/strings';
+import { useDvtPicker } from 'Hooks/useDvtPicker';
+import { isHeadoutHost } from 'Utils/hostUtils';
+import { getHost, getPricing, getProduct } from 'Utils/stateUtils';
 
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { Divider } from '../components/Divider';
 import { SelectionSection } from '../components/selectionSection';
 
-const ContentSection = styled.div`
+const ContentSectionWrapper = styled.div`
 	width: 50rem;
+	display: flex;
+	flex-direction: column;
+	gap: 2rem;
 
 	${ScrollableTabsContentWrapper} {
 		overflow-x: visible;
@@ -171,8 +163,7 @@ const ContentSection = styled.div`
 	}
 
 	${SingleTimeSlotContainer} {
-		margin-top: 2rem;
-		margin-left: 0 !important;
+		margin: 0 !important;
 	}
 
 	${CarouselSection} {
@@ -204,10 +195,7 @@ const ContentSection = styled.div`
 	}
 `;
 
-interface HopOnHopOffContentSectionProps {
-	showHoHoExperimentV2: boolean;
-	showHopOnHopOffRevampExperiment: boolean;
-	openCalendar: () => void;
+interface ContentSectionProps {
 	handleNextClick: (
 		from: 'Booking Itinerary Card' | 'Tour Selection Bar',
 	) => void;
@@ -218,109 +206,30 @@ interface HopOnHopOffContentSectionProps {
 	onSectionViewed: (sectionName: string) => void;
 }
 
-const HopOnHopOffContentSection = ({
-	showHoHoExperimentV2,
-	showHopOnHopOffRevampExperiment,
-	openCalendar,
+const ContentSection = ({
 	handleNextClick,
 	showErrorWhenNoVariantSelection,
 	onVariantSelect,
 	highlightTimeSelection,
 	toggleHighlightTimeSelection,
-	onSectionViewed,
-}: HopOnHopOffContentSectionProps) => {
+}: ContentSectionProps) => {
 	const { query } = useRouter();
 	const { id } = query;
 
-	const { itineraries: routes } = useSelector(
-		state => getItineraries(state, id) ?? {},
-	);
+	const { pricing, product, host } = useSelector(state => ({
+		pricing: getPricing(state, id),
+		product: getProduct(state, id),
+		host: getHost(state),
+	}));
 
-	const isSelectPageExperimentalFlow = useSelector(state =>
-		getSelectPageExperimentFlow(state, id),
-	);
-
-	const { timeSlots, sortedVariantList } = useDvtPicker();
-
-	let TABS = showHopOnHopOffRevampExperiment
-		? [
-				strings.HOHO.CONTENT_TABS.Selections,
-				strings.HOHO.CONTENT_TABS.Routes,
-				strings.HOHO.CONTENT_TABS.Inclusions,
-				strings.HOHO.CONTENT_TABS.Details,
-				strings.HOHO.CONTENT_TABS.Reviews,
-		  ]
-		: [
-				strings.HOHO.CONTENT_TABS.Inclusions,
-				strings.HOHO.CONTENT_TABS.Routes,
-				strings.HOHO.CONTENT_TABS.Details,
-				strings.HOHO.CONTENT_TABS.Reviews,
-		  ];
-	const product = useSelector(state => getProduct(state, id));
-
-	const { selectedTourId, resetTime, resetVariant } = useDvtPicker();
-
-	const { reviewsDetails, topReviews } = product;
-	const { showRatings } = reviewsDetails;
-
-	if (!(showRatings && topReviews && topReviews.length > 0)) {
-		TABS = TABS.filter(tab => tab !== strings.HOHO.CONTENT_TABS.Reviews);
-	}
-	if (!routes || !routes.length) {
-		TABS = TABS.filter(tab => tab !== strings.HOHO.CONTENT_TABS.Routes);
-	}
-
-	const onTabClicked = (tabName: string, index: number) => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.INFORMATION_TAB_CLICKED,
-			[ANALYTICS_PROPERTIES.INFORMATION_HEADING]: tabName,
-			[ANALYTICS_PROPERTIES.RANKING]: index + 1,
-		});
-	};
-
-	useEffect(() => {
-		if (!showHopOnHopOffRevampExperiment) {
-			return;
-		}
-		let threshold = 0.36;
-
-		if (
-			document.getElementById('hoho-banner')?.getBoundingClientRect()
-				?.height
-		) {
-			threshold =
-				56.64 /
-				(document.getElementById('hoho-banner')?.getBoundingClientRect()
-					?.height ?? 1);
-		}
-
-		const observer = new IntersectionObserver(
-			([e]) => {
-				const tabsElement = document.getElementById(
-					'tab-names-wrapper hop-on-hop-off-tabs',
-				);
-				if (e.isIntersecting) {
-					if (tabsElement) {
-						tabsElement.style.visibility = 'hidden';
-						tabsElement.style.opacity = '0';
-						tabsElement.style.height = '0';
-					}
-				} else {
-					if (tabsElement) {
-						tabsElement.style.visibility = 'visible';
-						tabsElement.style.opacity = '1';
-						tabsElement.style.height = '3.25rem';
-					}
-				}
-			},
-			{ threshold },
-		);
-		if (document.getElementById('hoho-banner'))
-			observer.observe(document.getElementById('hoho-banner') as Element);
-		return () => {
-			observer.disconnect();
-		};
-	}, [showHopOnHopOffRevampExperiment]);
+	const {
+		selectedTourId,
+		resetTime,
+		resetVariant,
+		timeSlots,
+		variantList: sortedVariantList,
+		selectedTime,
+	} = useDvtPicker();
 
 	const onDateChange = (selectedDate: string) => {
 		if (
@@ -328,6 +237,18 @@ const HopOnHopOffContentSection = ({
 			(selectedTourId || sortedVariantList.length === 1)
 		) {
 			resetVariant(selectedDate);
+			const timeInventoryMap = getTimeInvMap(
+				product,
+				pricing,
+				selectedDate,
+				selectedTourId,
+			);
+			const selectedTimeInventory = timeInventoryMap?.find(
+				(item: any) => item.startTime === selectedTime,
+			);
+			if (!selectedTimeInventory) {
+				resetTime(Number(selectedTourId));
+			}
 			return;
 		}
 
@@ -335,115 +256,33 @@ const HopOnHopOffContentSection = ({
 		resetVariant(selectedDate);
 	};
 
-	const tabs = [
-		{
-			name: strings.HOHO.CONTENT_TABS.Selections,
-			content: (
-				<SelectionSection
-					showHoHoExperimentV2={showHoHoExperimentV2}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-					id={String(id)}
-					onDateChange={onDateChange}
-					handleNextClick={handleNextClick}
-					openCalendar={openCalendar}
-					showErrorWhenNoVariantSelected={
-						showErrorWhenNoVariantSelection
-					}
-					onVariantSelect={onVariantSelect}
-					highlightTimeSelection={highlightTimeSelection}
-					toggleHighlightTimeSelection={toggleHighlightTimeSelection}
-				/>
-			),
-		},
-		{
-			name: 'Routes',
-			content: routes?.length > 0 && (
-				<Divider>
-					<RoutesSection
-						showHopOnHopOffRevampExperiment={
-							showHopOnHopOffRevampExperiment
-						}
-					/>
-				</Divider>
-			),
-		},
-		...(!isSelectPageExperimentalFlow?.desktop
-			? [
-					{
-						name: 'Inclusions',
-						content: (
-							<Divider>
-								<HopOnHopOffInclusionsSection
-									tgid={Number(id)}
-								/>
-							</Divider>
-						),
-					},
-			  ]
-			: []),
-
-		{
-			name: 'Details',
-			content: isSelectPageExperimentalFlow?.desktop ? (
-				<NewSelectPageDetailsSection
-					tgid={Number(id)}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-					heroImageDimension={{
-						width: 458,
-						height: 326,
-					}}
-					imageDimensions={{
-						width: 159,
-						height: 159,
-					}}
-				/>
-			) : (
-				<HopOnHopOffDetailsSection
-					tgid={Number(id)}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-					heroImageDimension={{
-						width: 458,
-						height: 326,
-					}}
-					imageDimensions={{
-						width: 159,
-						height: 159,
-					}}
-				/>
-			),
-		},
-		{
-			name: 'Reviews',
-			content: (
-				<HopOnHopOffReviewsSection
-					tgid={Number(id)}
-					showHopOnHopOffRevampExperiment={
-						showHopOnHopOffRevampExperiment
-					}
-				/>
-			),
-		},
-	];
-
 	return (
-		<ContentSection>
-			<ScrollableTabs
-				id='hop-on-hop-off-tabs'
-				tabNames={TABS}
-				isMobile={false}
-				onClickCallback={onTabClicked}
-				tabs={tabs}
-				onSectionViewed={onSectionViewed}
-				isSelectPageExperimentalFlow={isSelectPageExperimentalFlow}
+		<ContentSectionWrapper>
+			<SelectionSection
+				id={String(id)}
+				onDateChange={onDateChange}
+				handleNextClick={handleNextClick}
+				showErrorWhenNoVariantSelected={showErrorWhenNoVariantSelection}
+				onVariantSelect={onVariantSelect}
+				highlightTimeSelection={highlightTimeSelection}
+				toggleHighlightTimeSelection={toggleHighlightTimeSelection}
 			/>
-		</ContentSection>
+			<Conditional if={!isHeadoutHost(host)}>
+				<DetailsSection
+					tgid={Number(id)}
+					heroImageDimension={{
+						width: 458,
+						height: 326,
+					}}
+					imageDimensions={{
+						width: 159,
+						height: 159,
+					}}
+				/>
+				<ReviewsSection tgid={Number(id)} />
+			</Conditional>
+		</ContentSectionWrapper>
 	);
 };
 
-export default HopOnHopOffContentSection;
+export default ContentSection;

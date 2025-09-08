@@ -14,13 +14,7 @@ import { MapContainer } from './styles';
 import type { TRouteMap } from './types';
 
 const HOHORouteMap = (props: TRouteMap) => {
-	const {
-		routeMapData,
-		routeName,
-		sectionName,
-		itinerary,
-		showHoHoExperimentV2,
-	} = props;
+	const { routeMapData, routeName, sectionName, itinerary } = props;
 
 	const { itineraryRoute: { polyline = '' } = {} } = routeMapData || {};
 

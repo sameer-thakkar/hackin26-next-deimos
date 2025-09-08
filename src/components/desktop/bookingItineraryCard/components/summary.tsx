@@ -256,6 +256,7 @@ export const Summary = ({
 		getSupplyPartnersFormattedName,
 	} = useSupplyPartnersLegalInfo({
 		vendorIds: Array.isArray(vendorIds) ? vendorIds : [vendorIds],
+		shouldFetchPartnerDetails: !isOnSelectPage,
 	});
 
 	const getMessageWithTooltip = (message: string | null, desc: string) => {

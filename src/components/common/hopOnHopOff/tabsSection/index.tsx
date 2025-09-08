@@ -28,13 +28,14 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	hasScrolled,
 	setHasScrolled,
 }) => {
+	const isDesktop = PlatformUtils.isDesktop();
 	const [tabList, setTabList] = useState<string[]>([]);
 	const [activeTab, setActiveTab] = useState<string>('');
 	const [highlightPosition, setHighlightPosition] = useState(0);
 	const [highlightWidth, setHighlightWidth] = useState(0);
 	const [shouldTranslate, setShouldTranslate] = useState(true);
 
-	const SCROLL_OFFSET = PlatformUtils.isDesktop() ? 140 : 50;
+	const SCROLL_OFFSET = isDesktop ? 68 : 109;
 
 	const visitedTabsRef = useRef<Set<string>>(new Set());
 
@@ -60,13 +61,10 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 
 		const topMostSection = Array.from(tabSections).reduce(
 			(acc, section) => {
-				const rect = section.getBoundingClientRect();
-				// ARBITRARY OFFSET
+				const { top } = section.getBoundingClientRect();
 
-				if (rect.top >= 25) {
-					if (!acc || rect.top < acc.getBoundingClientRect().top) {
-						return section;
-					}
+				if (top <= SCROLL_OFFSET + 32) {
+					return section;
 				}
 				return acc;
 			},
@@ -135,7 +133,7 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 		const ranking = tabList.indexOf(sectionName);
 
 		trackEvent({
-			eventName: ANALYTICS_EVENTS.MICROSITE_PAGE_SECTION_VIEWED,
+			eventName: ANALYTICS_EVENTS.SELECT_PAGE_SECTION_VIEWED,
 			[ANALYTICS_PROPERTIES.SECTION]: sectionName,
 			[ANALYTICS_PROPERTIES.RANKING]: ranking,
 		});
@@ -201,32 +199,34 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 					</div>
 				</div>
 			</Conditional>
-			<div className={cx(tabContainer, hasScrolled && 'scrolled')}>
-				<div className={tabListWrapper}>
-					{tabList.map((tab, index) => (
+			<Conditional if={tabList && tabList.length > 1}>
+				<div className={cx(tabContainer, hasScrolled && 'scrolled')}>
+					<div className={tabListWrapper}>
+						{tabList.map((tab, index) => (
+							<div
+								className={cx(
+									tabItem,
+									activeTab === tab && activeTabItem,
+								)}
+								key={tab}
+								data-tab-element={
+									activeTab === tab ? 'active' : 'inactive'
+								}
+								onClick={() => handleTabClick(tab, index)}
+							>
+								{tab}
+							</div>
+						))}
 						<div
-							className={cx(
-								tabItem,
-								activeTab === tab && activeTabItem,
-							)}
-							key={tab}
-							data-tab-element={
-								activeTab === tab ? 'active' : 'inactive'
-							}
-							onClick={() => handleTabClick(tab, index)}
-						>
-							{tab}
-						</div>
-					))}
-					<div
-						style={{
-							marginLeft: `${highlightPosition}px`,
-							width: `${highlightWidth}px`,
-						}}
-						className={activeHighlight}
-					/>
+							style={{
+								marginLeft: `${highlightPosition}px`,
+								width: `${highlightWidth}px`,
+							}}
+							className={activeHighlight}
+						/>
+					</div>
 				</div>
-			</div>
+			</Conditional>
 		</>
 	);
 };

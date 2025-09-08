@@ -16,13 +16,13 @@ export const overflowDisableWithEllipses = css`
 	padding-bottom: 2px;
 `;
 
-export const overflowWithLineClamp = css`
+export const overflowWithLineClamp = css<{ $lineClamp?: number }>`
 	white-space: normal;
 	overflow: hidden;
 	text-overflow: ellipsis;
 	padding-bottom: 2px;
 	display: -webkit-box !important;
-	-webkit-line-clamp: 2;
+	-webkit-line-clamp: ${({ $lineClamp }) => $lineClamp || 1};
 	-webkit-box-orient: vertical;
 `;
 
@@ -36,6 +36,7 @@ export const Heading = styled.header<{ $allowOverflow?: boolean }>`
 export const Text = styled.div<{
 	$allowOverflow?: boolean;
 	$removeBottomPadding?: boolean;
+	$overflowWithLineClamp?: boolean;
 }>`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 
@@ -45,6 +46,9 @@ export const Text = styled.div<{
 			: 'padding-bottom: 2px'};
 
 	${({ $allowOverflow }) => !$allowOverflow && overflowDisableWithEllipses};
+
+	${({ $overflowWithLineClamp }) =>
+		$overflowWithLineClamp && overflowWithLineClamp}
 
 	color: ${colors.GREY_DS.G2};
 	line-height: 1.4;
@@ -74,7 +78,7 @@ export const TextWithSeat = styled.span<{
 
 export const RowLayout = styled.div`
 	display: grid;
-	grid-template-columns: auto 1fr;
+	grid-template-columns: auto 1fr auto;
 	column-gap: 6px;
 	align-items: center;
 	color: ${colors.GREY[66]};

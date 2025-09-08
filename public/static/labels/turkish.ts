@@ -1789,7 +1789,7 @@ export const TR = {
 			Details: 'Detaylar',
 			Reviews: 'Yorumlar',
 			Selections: 'Özel Seçimler',
-			Guest_Stories: 'Konuk Hikayeleri',
+			Guest_Stories: 'Konuk hikayeleri',
 		},
 		TIMMINGS: 'Saatler',
 		BOARDING_POINTS: '{0} kalkış noktası',
@@ -2189,6 +2189,12 @@ export const TR = {
 	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Servis hizmeti detayları',
 		HEADER_SUBTITLE: 'Otel, simge yapı veya adres araması yapabilirsiniz',

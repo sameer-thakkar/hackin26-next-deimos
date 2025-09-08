@@ -29,7 +29,6 @@ import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
 import ServiceWorker from 'Components/common/serviceWorker';
 
-import { getAndSetExperiment } from 'Hooks/useGetSetExperiment';
 import { ProductCardProvider } from 'Contexts/productCardContext';
 import {
 	getLastVisitedCollectionId,
@@ -859,10 +858,10 @@ class AppElementsClass extends App<Props> {
 			!shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
-			'content-main': !isPaymentProofPage,
+			'content-main': !isPaymentProofPage && !isBookingPage,
 		});
 		const headerClassMobile = classNames({
-			'content-main': !isHomePage,
+			'content-main': !isHomePage && !isBookingPage,
 			'no-padding': true,
 			'bg-white': isHelpPage,
 		});
@@ -1028,7 +1027,6 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
 	}
 
-	getAndSetExperiment({ docCookies: cookies, dispatch: store.dispatch });
 	// TTD Promo Handler
 	const ttdProductId = query?.product_id;
 	if (ttdProductId) {

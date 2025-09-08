@@ -7,7 +7,7 @@ import fonts from 'Static/typography/fonts';
 
 import DangerousHTML from './dangerousHTML';
 
-const HtmlContentWrapper = styled.div`
+export const HtmlContentWrapper = styled.div`
 	.content-html {
 		margin-top: 0.5rem;
 		width: 90%;

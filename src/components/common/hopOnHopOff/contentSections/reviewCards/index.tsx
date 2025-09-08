@@ -39,13 +39,21 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 		currentLang,
 		pinnedReviews,
 		pinnedReviewsConfig,
-	} = useSelector((state: RootStateOrAny) => ({
-		product: getProduct(state, tgid),
-		allReviews: getReviewsFromStore(state?.reviewStore, tgid) as TReview[],
-		currentLang: getCurrentLanguageCode(state),
-		pinnedReviews: getReviewsFromStore(state?.reviewStore, tgid, 'pinned'),
-		pinnedReviewsConfig: getPinnedReviewsConfig(state, `${tgid}`),
-	}));
+	} = useSelector((state: RootStateOrAny) => {
+		const product = getProduct(state, tgid);
+		return {
+			product,
+			allReviews: (getReviewsFromStore(state?.reviewStore, tgid) ||
+				product?.topReviews) as TReview[],
+			currentLang: getCurrentLanguageCode(state),
+			pinnedReviews: getReviewsFromStore(
+				state?.reviewStore,
+				tgid,
+				'pinned',
+			),
+			pinnedReviewsConfig: getPinnedReviewsConfig(state, `${tgid}`),
+		};
+	});
 
 	const { reviewsDetails = { averageRating: 0, ratingsCount: 0 } } =
 		product || {};
@@ -58,7 +66,7 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 	}, []);
 	const handleCloseModal = useCallback(() => setIsModalOpen(false), []);
 
-	if (!topReviews?.length) return null;
+	if (!pinnedReviews?.length) return null;
 
 	return (
 		<>
@@ -85,7 +93,10 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 					shouldFocusProductCardOnCTAClick={true}
 					lang={currentLang}
 					onCTAClick={() => {}}
-					trackingContext={getPinnedReviewsTrackingContext(product)}
+					trackingContext={getPinnedReviewsTrackingContext({
+						product,
+						isSelectPage: true,
+					})}
 					rating={averageRating}
 					ratingsCount={ratingsCount}
 					{...(exposeLoadMore && {
@@ -107,12 +118,7 @@ export const UserReviewCards: React.FC<UserReviewCardsProps> = ({ tgid }) => {
 
 const styles = {
 	container: css({
-		paddingTop: 'space.16',
-		paddingLeft: 'space.16',
-		paddingRight: 'space.16',
-		paddingBottom: 'space.32',
 		position: 'relative',
-		marginBottom: 'space.32',
 	}),
 
 	leftPaddingContainer: css({

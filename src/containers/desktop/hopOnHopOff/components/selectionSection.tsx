@@ -4,32 +4,32 @@ import { useSelector } from 'react-redux';
 import { strings } from '@headout/aqua';
 import { Box } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
-import { css } from '@headout/pixie/css';
+import { css, cx } from '@headout/pixie/css';
 
-import { useDvtPicker } from 'Components/common/DvtPicker';
-import { DatePickerHeader } from 'Components/common/DvtPicker/DatePickerHeader';
+import { FilterSelectorWrapper } from 'Components/common/filterSelector/selectorWrapper';
 import { VariantCards } from 'Components/common/hopOnHopOff/variantCards';
-import RenderOneOf from 'Components/common/renderOneOf';
+import { RnplBanner } from 'Components/common/reserveNowPayLater/rnplBanner';
 import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 import { InfoSection } from 'Components/mobile/experimentalSelectScreen/infoSection';
 import ExperimentalDateStrip from 'Components/mobile/hopOnHopOff/variantSelector/dateStrip';
 
-import { hasSingleTimeSlot, isSingleDateProduct } from 'Utils/bookingFlowUtils';
+import { useDvtPicker } from 'Hooks/useDvtPicker';
+import usePriorityFilter from 'Hooks/usePriorityFilter';
+import { hasSingleTimeSlot } from 'Utils/bookingFlowUtils';
 import {
 	getBookPageInstructions,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
+	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
-	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 
 interface SelectionSectionProps {
 	id: string;
-	showHoHoExperimentV2: boolean;
-	showHopOnHopOffRevampExperiment: boolean;
-	openCalendar: () => void;
 	onDateChange: (date: string) => void;
 	handleNextClick: (
 		from: 'Booking Itinerary Card' | 'Tour Selection Bar',
@@ -42,9 +42,6 @@ interface SelectionSectionProps {
 
 export const SelectionSection = ({
 	id,
-	showHopOnHopOffRevampExperiment,
-	showHoHoExperimentV2,
-	openCalendar,
 	handleNextClick,
 	onDateChange,
 	showErrorWhenNoVariantSelected,
@@ -52,26 +49,30 @@ export const SelectionSection = ({
 	toggleHighlightTimeSelection,
 	highlightTimeSelection,
 }: SelectionSectionProps) => {
-	const {
-		sortedVariantList,
-		selectedTourId,
-		timeSlots,
-		selectedDate,
-		selectedTime,
-	} = useDvtPicker();
+	const { selectedTourId, selectedDate, selectedTime, filterValue } =
+		useDvtPicker();
 
 	const getBookButtonText = () => {
-		if (!isSelectPageExperimentalFlow?.desktop) return strings.NEXT;
 		if (!selectedTourId) return strings.SELECT_OPTION;
 		if (!selectedTime) return strings.SELECT_TIME;
 		return strings.NEXT;
 	};
 
-	const pricing = useSelector((state: any) => getPricing(state, id));
-	const product = useSelector(state => getProduct(state, id));
-	const isSelectPageExperimentalFlow = useSelector(state =>
-		getSelectPageExperimentFlow(state, id),
+	const { pricing, product, isPriceFetchForDateInProgress } = useSelector(
+		(state: any) => {
+			const pricing = getPricing(state, id);
+			const { sortedInventoryDates } = pricing ?? {};
+			const isPriceFetchForDateInProgress =
+				getPriceFetchingStatus(state, id) &&
+				!sortedInventoryDates?.includes(selectedDate);
+			return {
+				pricing,
+				product: getProduct(state, id),
+				isPriceFetchForDateInProgress,
+			};
+		},
 	);
+
 	const bookPageInstructions = getBookPageInstructions(product);
 	const isSingleTime = hasSingleTimeSlot(
 		pricing?.inventoryMap,
@@ -83,16 +84,36 @@ export const SelectionSection = ({
 
 	const hasSingleVariant = isSingleVariantProduct(product);
 
+	// Filter-related state and logic
+	const { skipFilterSelection } = usePriorityFilter({
+		id,
+	});
+	const showFilters =
+		(isFilterPropertiesFlow(product) || isGuidedTourFlow(product)) &&
+		!skipFilterSelection;
+
+	const onClosestAvailableClick = (props?: {
+		dateSelected?: string;
+		prevDate?: string;
+	}) => {
+		if (props?.dateSelected) {
+			// This will be handled by the parent component through onDateChange
+			onDateChange(props.dateSelected);
+		}
+	};
+
 	const enableScrollToTourSelectionOnVariantSelect = () => {
 		onVariantSelect();
 		setDisableScrollToTourSelection(false);
 	};
-	const isSingleDateTour = isSingleDateProduct(pricing?.inventoryMap);
 
 	return (
 		<Box
 			className={css({
 				position: 'relative',
+				display: 'flex',
+				flexDirection: 'column',
+				gap: 'space.32',
 				'& .select-page-info-box': {
 					marginLeft: '0 !important',
 					marginRight: '0 !important',
@@ -100,102 +121,83 @@ export const SelectionSection = ({
 			})}
 		>
 			<Box
-				className={
-					isSelectPageExperimentalFlow?.desktop
-						? css({
-								width: 'calc(100vw + 55rem)',
-								marginLeft: '-65rem',
-								paddingLeft: '65rem',
-						  })
-						: css({
-								width: 'calc(100vw + 55rem)',
-								marginLeft: '-65rem',
-								paddingLeft: '65rem',
-								borderBottomWidth: '1px',
-								borderBottomColor: 'semantic.dividers.dark',
-						  })
-				}
-			>
-				<RenderOneOf
-					positionalConditions={[
-						!!isSelectPageExperimentalFlow?.desktop,
-						!isSelectPageExperimentalFlow?.desktop,
-					]}
-				>
-					<ExperimentalDateStrip id={id} />
-					<DatePickerHeader
-						numberOfDaysToShow={7}
-						onMoreDatesClick={openCalendar}
-						numberOfTimeSlotsAvailable={timeSlots?.length}
-						onDateChange={onDateChange}
-						numberOfTours={sortedVariantList?.length}
-						numberOfAvailableTours={
-							sortedVariantList?.filter?.(
-								(tour: any) => tour.inventory,
-							).length
-						}
-						showHoHoExperimentV2={false}
-						showHopOnHopOffRevampExperiment={
-							showHopOnHopOffRevampExperiment
-						}
-						shouldShowMoreDates={!isSingleDateTour}
-						isNewDwebSelectPage={
-							isSelectPageExperimentalFlow?.desktop
-						}
-					/>
-				</RenderOneOf>
-			</Box>
-			<VariantCards
-				highlightTimeSelection={highlightTimeSelection}
-				toggleHighlightTimeSelection={toggleHighlightTimeSelection}
-				id='desktop-variant-selector'
-				showHoHoExperimentV2={showHoHoExperimentV2}
-				showHopOnHopOffRevampExperiment={
-					showHopOnHopOffRevampExperiment
-				}
-				onVariantSelect={enableScrollToTourSelectionOnVariantSelect}
-				showErrorWhenNoVariantSelected={showErrorWhenNoVariantSelected}
-				onTimeSelectorClose={() => {}}
-				highlightText={strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE}
-				showSelectPageDwebExperiment={
-					isSelectPageExperimentalFlow?.desktop
-				}
-			/>
-			<Box
 				className={css({
-					marginTop:
-						isSelectPageExperimentalFlow?.desktop && !selectedTourId
-							? '0'
-							: 'space.32',
+					width: 'calc(100vw + 55rem)',
+					marginLeft: '-65rem',
+					paddingLeft: '65rem',
 				})}
 			>
-				<TourSelectionBar
-					id={id}
-					key={disableScrollToTourSelection}
-					disableScroll={disableScrollToTourSelection}
-					selectedTourId={selectedTourId}
-					selectedDate={selectedDate}
-					hasSingleVariant={hasSingleVariant}
-					selectedTime={selectedTime}
-					isSingleTime={isSingleTime}
-					displaySelection
-					selectedDateFormat='ddd, MMM DD'
-					callToActionText={getBookButtonText()}
-					isNewSelectPage={isSelectPageExperimentalFlow?.desktop}
-					onClick={() => handleNextClick('Tour Selection Bar')}
-				/>
+				<ExperimentalDateStrip id={id} onDateChange={onDateChange} />
 			</Box>
-			<Conditional if={isSelectPageExperimentalFlow?.desktop}>
-				<Box
-					marginTop={
-						selectedTourId && isSelectPageExperimentalFlow?.desktop
-							? 'space.32'
-							: '0'
+			<RnplBanner isNewSelectPage />
+
+			<div
+				data-tab-name={strings.HOHO.CONTENT_TABS.Selections}
+				id='Options'
+				className={cx(
+					'tab-detail-section',
+					css({
+						display: 'flex',
+						flexDirection: 'column',
+						gap: 'space.32',
+					}),
+				)}
+			>
+				<Conditional if={showFilters}>
+					<Box
+						id='desktop-filter-selector'
+						className={css({
+							width: '100%',
+						})}
+					>
+						<FilterSelectorWrapper
+							id={id}
+							onClosestAvailableClick={onClosestAvailableClick}
+							showLoading={isPriceFetchForDateInProgress}
+							toggleAutoScrollTimeEl={() => {}}
+						/>
+					</Box>
+				</Conditional>
+
+				<Conditional
+					if={
+						showFilters
+							? Boolean(filterValue) ||
+							  isPriceFetchForDateInProgress
+							: true
 					}
 				>
-					<InfoSection bookPageInstructions={bookPageInstructions} />
-				</Box>
-			</Conditional>
+					<VariantCards
+						highlightTimeSelection={highlightTimeSelection}
+						toggleHighlightTimeSelection={
+							toggleHighlightTimeSelection
+						}
+						id='desktop-variant-selector'
+						onVariantSelect={
+							enableScrollToTourSelectionOnVariantSelect
+						}
+						showErrorWhenNoVariantSelected={
+							showErrorWhenNoVariantSelected
+						}
+						highlightText={strings.HOHO.SELECT_TIMESLOT_TO_CONTINUE}
+					/>
+					<TourSelectionBar
+						id={id}
+						key={disableScrollToTourSelection}
+						disableScroll={disableScrollToTourSelection}
+						selectedTourId={selectedTourId}
+						selectedDate={selectedDate}
+						hasSingleVariant={hasSingleVariant}
+						selectedTime={selectedTime}
+						isSingleTime={isSingleTime}
+						displaySelection
+						selectedDateFormat='ddd, MMM DD'
+						callToActionText={getBookButtonText()}
+						onClick={() => handleNextClick('Tour Selection Bar')}
+					/>
+				</Conditional>
+			</div>
+			<InfoSection bookPageInstructions={bookPageInstructions} />
 		</Box>
 	);
 };

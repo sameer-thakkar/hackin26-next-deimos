@@ -13,7 +13,6 @@ import PlatformUtils from 'Utils/platformUtils';
 import type { TTourIdPropertiesMap } from 'Utils/sharedAirportTransfer/types';
 import {
 	getBooking,
-	getInventoryMap,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
@@ -53,7 +52,6 @@ export const VariantCardsSlider = ({
 
 	const { pricing, product, isPriceFetchInProgress, filterValue } =
 		useSelector(state => ({
-			inventoryMap: getInventoryMap(state, productId),
 			pricing: getPricing(state, productId),
 			product: getProduct(state, productId),
 			isPriceFetchInProgress: getPriceFetchingStatus(state, productId),

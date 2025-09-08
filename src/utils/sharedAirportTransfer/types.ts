@@ -20,7 +20,7 @@ export interface ITour {
 	variantInfo: string;
 	language: string;
 	boosterTags: any[];
-	additionalPropertiesV2: AdditionalProperty[];
+	additionalProperties: AdditionalProperty[];
 }
 
 export type AdditionalProperty = {

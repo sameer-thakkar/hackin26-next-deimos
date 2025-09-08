@@ -2181,7 +2181,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			Routes: 'Routes',
 			Details: 'Details',
 			Reviews: 'Reviews',
-			Guest_Stories: 'Guest Stories',
+			Guest_Stories: 'Guest stories',
 		},
 
 		TIMMINGS: 'Timings',
@@ -3429,6 +3429,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	MIN_PAX_ERROR: 'Please select a minimum of {0} guests for the experience',
 	SEATS_INFO: 'Seats info',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+	PPD_FREE_CANCEL_DESCRIPTION:
+		'Free cancelation upto {0} hours before the experience',
+
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Pickup details',
 		HEADER_SUBTITLE: 'You can search for hotel, landmark, or address',

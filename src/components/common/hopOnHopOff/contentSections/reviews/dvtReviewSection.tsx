@@ -27,9 +27,9 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { AllReviewsModal } from './allReviewsModal';
 
-const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
+const ReviewSectionWrapper = styled.div`
 	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
+		${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
 	}
 
 	.review-banner {
@@ -39,14 +39,7 @@ const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 	@media (max-width: 768px) {
 		padding-bottom: 80px;
 		.title {
-			${({ $showHoHoExperimentV2 }) =>
-				$showHoHoExperimentV2
-					? `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		`
-					: `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		`}
+			${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)}
 		}
 
 		${RatingsAverage} {
@@ -56,16 +49,10 @@ const ReviewSectionWrapper = styled.div<{ $showHoHoExperimentV2?: boolean }>`
 `;
 
 interface HopOnHopOffReviewsSectionProps {
-	showHopOnHopOffRevampExperiment?: boolean;
 	tgid: number;
-	showHoHoExperimentV2?: boolean;
 }
 
-export const DvtReviewsSection = ({
-	showHopOnHopOffRevampExperiment,
-	tgid,
-	showHoHoExperimentV2,
-}: HopOnHopOffReviewsSectionProps) => {
+export const DvtReviewsSection = ({ tgid }: HopOnHopOffReviewsSectionProps) => {
 	const { query } = useRouter();
 	const product = useSelector(state => getProduct(state, tgid));
 	const [shouldShowAllReviewsOverlay, setShouldShowAllReviewsOverlay] =
@@ -81,8 +68,10 @@ export const DvtReviewsSection = ({
 		ratingsCount,
 	} = reviewsDetails;
 
-	const allReviews = useSelector<RootStateOrAny>(state =>
-		getReviewsFromStore(state?.reviewStore, tgid),
+	const allReviews = useSelector<RootStateOrAny>(
+		state =>
+			getReviewsFromStore(state?.reviewStore, tgid) ||
+			product?.topReviews,
 	) as TReview[];
 
 	const isMobile = !PlatformUtils.isDesktop();
@@ -98,27 +87,8 @@ export const DvtReviewsSection = ({
 	};
 
 	const ReviewSection = isMobile ? ReviewSectionMobile : ReviewSectionDesktop;
-	const allReviewsOfUsers = getReviewsWithImageUrls(allReviews);
 
 	const renderReviewSection = () => {
-		if (showHopOnHopOffRevampExperiment) {
-			return (
-				<ReviewSection
-					product={product}
-					trackReviewsClicks={true}
-					params={query}
-					userReviews={allReviewsOfUsers}
-					reviewCountries={reviewCountries}
-					averageRating={averageRating}
-					showCount={5}
-					compactHeader
-					ratingsSplit={ratingsSplit ?? {}}
-					ratingsCount={ratingsCount}
-					totalReviews={reviewsCount}
-				/>
-			);
-		}
-
 		return (
 			<ReviewSection
 				onShowMoreClick={onShowAllReviews}
@@ -145,7 +115,6 @@ export const DvtReviewsSection = ({
 			id='Ratings & Reviews'
 			data-tab-name={strings.PPRS_RATINGS_AND_REVIEWS}
 			className='tab-detail-section'
-			$showHoHoExperimentV2={showHoHoExperimentV2}
 		>
 			<AllReviewsModal
 				product={product}

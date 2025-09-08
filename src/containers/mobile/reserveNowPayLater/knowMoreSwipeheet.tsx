@@ -12,6 +12,7 @@ import { strings } from 'Constants/strings';
 const swipesheetLayout = css({
 	//Overrides the zIndex set by bottomBar
 	zIndex: 1000003,
+	position: 'absolute',
 
 	'& .overflow-container': {
 		position: 'relative',
@@ -53,16 +54,12 @@ export const KnowMoreSwipeSheet = ({
 	onClose: () => void;
 	tourId?: string | number | undefined;
 }) => {
-	const {
-		isReserveNowPayLaterFlowEnabled,
-		getCanellationText,
-		pricePayableToday,
-	} = useRnpl();
+	const { getCanellationText, pricePayableToday } = useRnpl();
 
 	return (
 		<div className={swipesheetLayout}>
 			<PopUpSlide
-				visible={isOpen && isReserveNowPayLaterFlowEnabled(tourId)}
+				visible={isOpen}
 				onClose={onClose}
 				isSelectorModal
 				fullHeight={false}

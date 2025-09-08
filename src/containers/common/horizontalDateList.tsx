@@ -529,7 +529,7 @@ class HorizontalDateList extends PureComponent<
 			return;
 		}
 
-		onDateClick?.();
+		onDateClick?.(selectedDateKey);
 
 		if (onSeatMapDateChange && !isOnMount) {
 			if (pricing) {

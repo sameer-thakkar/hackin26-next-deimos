@@ -64,3 +64,7 @@ export const showCashbackInfoSection = (
 
 export const getHostPrimaryDomainName = (host?: string) =>
 	host?.replace(/www.|book./g, '')?.toUpperCase();
+
+export const isHeadoutHost = (host?: string) => {
+	return host?.includes('www.headout.com');
+};

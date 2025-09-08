@@ -1,6 +1,10 @@
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
-
-import { hasMultipleAvailableVariants } from './productUtils';
+import { isHeadoutHost } from './hostUtils';
+import {
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
+	isHopOnHopOffFlow,
+	isSingleVariantProduct,
+} from './productUtils';
 
 export const checkSelectPageExperimentEligibility = ({
 	product,
@@ -9,6 +13,8 @@ export const checkSelectPageExperimentEligibility = ({
 	product: any;
 	currentUrl: string;
 }) =>
-	product?.flowType === BOOKING_FLOW_TYPE.NORMAL &&
-	hasMultipleAvailableVariants(product) &&
-	currentUrl.includes('book.');
+	isSingleVariantProduct(product) ||
+	isFilterPropertiesFlow(product) ||
+	isGuidedTourFlow(product) ||
+	isHopOnHopOffFlow(product) ||
+	isHeadoutHost(currentUrl);

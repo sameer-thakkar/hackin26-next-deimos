@@ -1,25 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch,useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import { css } from '@headout/pixie/css';
 
-import { KnowMoreSwipeSheet } from 'Containers/mobile/reserveNowPayLater/knowMoreSwipeheet';
-
 import Button from 'Components/common/button';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import RenderOneOf from 'Components/common/renderOneOf';
 import ScrollableCardList, {
 	CardSlider,
 } from 'Components/common/scrollableCardList';
 import SkeletonLoader from 'Components/common/skeletonLoader';
 import VariantCard from 'Components/common/variantCard';
-import { KnowMoreModal } from 'Components/desktop/reserveNowPayLater/knowMoreModal';
 
 import { ChevronBordered } from 'Assets/commonSvgs';
 
-import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { useVariantOrdering } from 'Hooks/useVariantOrdering';
 import { trackEvent } from 'Utils/analytics';
@@ -38,11 +33,19 @@ import {
 } from 'Utils/productUtils';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 
+import { setExperimentTracked } from 'Actions/experiments';
+import { getExperiment, getExperimentTracked } from 'Reducers/experiments';
+
+import {
+	ANALYTICS_PROPERTIES,
+	SELECT_PAGE,
+} from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	FLEXIBLE_START_TIME,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 export const StyledWrapper = styled.div`
@@ -98,13 +101,7 @@ const VariantCardList = ({
 }: any) => {
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
-	const [isKnowMoreModalVisible, setIsKnowMoreModalVisible] = useState(false);
-	const showCancellationPolicyForTourId = useRef<string | number | undefined>(
-		undefined,
-	);
-
-	const { getCanellationText, pricePayableToday } = useRnpl();
-
+	const dispatch = useDispatch();
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -144,10 +141,23 @@ const VariantCardList = ({
 
 	const { skipFilterSelection } = usePriorityFilter({ id });
 
-	const selectedDate = useSelector(state => getSelectedDate(state, id));
-	const isSelectPageExperimentalFlow = useSelector(state =>
-		getSelectPageExperimentFlow(state, id),
-	);
+	const {
+		selectedDate,
+		isSelectPageExperimentalFlow,
+		variantDescriptorsVariant,
+		isVariantDescriptorsTracked,
+	} = useSelector(state => ({
+		selectedDate: getSelectedDate(state, id),
+		isSelectPageExperimentalFlow: getSelectPageExperimentFlow(state, id),
+		variantDescriptorsVariant: getExperiment(
+			state,
+			EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+		),
+		isVariantDescriptorsTracked: getExperimentTracked(
+			state,
+			EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+		),
+	}));
 
 	const [scrollToPos, setScrollPos] = useState<number | null>(null);
 	const [showLoading, toggleLoading] = useState(false);
@@ -158,16 +168,6 @@ const VariantCardList = ({
 
 		return !inventoryByDate;
 	}, [pricing, selectedDate]);
-
-	const openRnplKnowMoreModal = (tourId: string | number) => {
-		setIsKnowMoreModalVisible(true);
-		showCancellationPolicyForTourId.current = tourId;
-		trackEvent({
-			eventName: 'Select Page Drawer Open',
-			'Drawer Type': 'BNPL Know More',
-			'Opened Via': 'RNPL Variant Descriptor',
-		});
-	};
 
 	const onVariantCardClick = ({
 		tourId,
@@ -357,7 +357,6 @@ const VariantCardList = ({
 						selectedDate,
 						tourId,
 					)}
-					openRnplKnowMoreModal={openRnplKnowMoreModal}
 					isNewSelectPage={isNewSelectPage}
 				/>
 			),
@@ -424,6 +423,23 @@ const VariantCardList = ({
 		if (selectedVariantId) previousSelectedDate.current = selectedDate;
 	}, [selectedDate, selectedVariantId]);
 
+	useEffect(() => {
+		if (variantDescriptorsVariant && !isVariantDescriptorsTracked) {
+			trackEvent({
+				eventName: [SELECT_PAGE.EXPERIMENT_VIEWED],
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					variantDescriptorsVariant,
+			});
+			dispatch(
+				setExperimentTracked(
+					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+				),
+			);
+		}
+	}, []);
+
 	if (!selectedDate) {
 		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;
 	}
@@ -467,40 +483,6 @@ const VariantCardList = ({
 					{variantListContent}
 				</ScrollableCardList>
 			</StyledWrapper>
-			<RenderOneOf
-				positionalConditions={[
-					isDesktop && isKnowMoreModalVisible,
-					!isDesktop,
-				]}
-			>
-				<KnowMoreModal
-					onClose={() => {
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'BNPL Know More',
-						});
-
-						showCancellationPolicyForTourId.current = undefined;
-						setIsKnowMoreModalVisible(false);
-					}}
-					cancellationText={getCanellationText(
-						showCancellationPolicyForTourId.current,
-					)}
-					pricePayableToday={pricePayableToday}
-				/>
-				<KnowMoreSwipeSheet
-					isOpen={isKnowMoreModalVisible}
-					onClose={() => {
-						trackEvent({
-							eventName: 'Select Page Drawer Closed',
-							'Drawer Type': 'BNPL Know More',
-						});
-						setIsKnowMoreModalVisible(false);
-						showCancellationPolicyForTourId.current = undefined;
-					}}
-					tourId={showCancellationPolicyForTourId.current}
-				/>
-			</RenderOneOf>
 		</>
 	);
 };

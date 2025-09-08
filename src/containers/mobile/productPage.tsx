@@ -1539,7 +1539,7 @@ class ProductPageElements extends ProductPageBase {
 									lang={lang}
 									onCTAClick={() => {}}
 									trackingContext={getPinnedReviewsTrackingContext(
-										product,
+										{ product },
 									)}
 									rating={averageRating}
 									ratingsCount={reviewsCount}
@@ -1631,7 +1631,7 @@ class ProductPageElements extends ProductPageBase {
 										}}
 										lang={lang! as any}
 										trackEventFn={trackEvent}
-										isMobile={true}
+										isMobile
 										isBot={isBot}
 										isHohoItinerary={isHOHOItinerary}
 										isCruisesItinerary={isCruisesItinerary}

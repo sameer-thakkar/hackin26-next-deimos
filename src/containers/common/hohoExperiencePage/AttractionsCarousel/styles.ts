@@ -1,11 +1,6 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { COLORS } from '@headout/fresh-aer';
-
-import TYPE_LABELS from 'Static/typography/labels';
-
 export const CarouselSection = styled.div`
 	@media (max-width: 768px) {
 		padding: 0 0 2.25rem;
@@ -44,22 +39,6 @@ export const HeadingContainer = styled.div`
 	@media (max-width: 768px) {
 		width: calc(100% - (5.46vw * 2));
 		max-width: 1200px;
-	}
-`;
-
-export const SectionHeading = styled.h2<{ $showHoHoExperimentV2?: boolean }>`
-	margin: unset;
-	${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	color: ${COLORS.GRAY.G2};
-	@media (max-width: 768px) {
-		${({ $showHoHoExperimentV2 }) =>
-			$showHoHoExperimentV2
-				? `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_SMALL)};
-		`
-				: `
-			${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)};
-		`}
 	}
 `;
 

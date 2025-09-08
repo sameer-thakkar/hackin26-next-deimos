@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button } from '@headout/eevee';
+import { Box, Button } from '@headout/eevee';
 import { COLORS } from '@headout/fresh-aer';
 import { css } from '@headout/pixie/css';
 
@@ -16,8 +16,8 @@ import { notify } from 'Components/common/notify';
 
 import { WalletSmall } from 'Assets/svg/rnpl';
 
-import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackBookingFlowCTAClick } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
@@ -27,11 +27,12 @@ import {
 	isFlexiStart,
 } from 'Utils/bookingFlowUtils';
 import { formatTimeSuffix, localDateTimeToDayJSDate } from 'Utils/dateUtils';
-import dayjs from 'Utils/dayjsUtil';
 import {
 	getFirstAvailableTour,
 	getOpenDatedValidity,
 	hasMultipleAvailableVariants,
+	isFilterPropertiesFlow,
+	isGuidedTourFlow,
 	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
@@ -249,8 +250,6 @@ const BottomBarElements = ({
 	containerClassName = '',
 	defaultName,
 	showDateOnly,
-	onProceedToCheckout,
-	showHoHoExperimentV2,
 	shouldRenderRnplBanner = false,
 	shallowRoute = false,
 	maxPaxException,
@@ -267,12 +266,15 @@ const BottomBarElements = ({
 		tourGroupId: Number(id),
 	});
 	const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
 	const selectPageExperimentFlow = useSelector((state: any) =>
 		getSelectPageExperimentFlow(state, id),
 	);
 
 	const isNewSelectPage = selectPageExperimentFlow?.mweb;
+
+	const { trackingProperties } = useVariantDescriptors({
+		tourId: booking?.selectedTourId,
+	});
 
 	const dispatch = useDispatch();
 	const onClick = async () => {
@@ -390,11 +392,6 @@ const BottomBarElements = ({
 			}
 		}
 
-		if (showHoHoExperimentV2) {
-			onProceedToCheckout?.();
-			return;
-		}
-
 		trackBookingFlowCTAClick({
 			Label: EN.NEXT,
 			tgid: id,
@@ -402,6 +399,7 @@ const BottomBarElements = ({
 			[ANALYTICS_PROPERTIES.MB_NAME]: mbName,
 			[ANALYTICS_PROPERTIES.HAS_FREE_GT]: isFGT,
 			drawerType,
+			...trackingProperties,
 		});
 
 		if (isPaxStage && onTrackNextClicked) {
@@ -427,7 +425,6 @@ const BottomBarElements = ({
 
 	const getSubtitleText = () => {
 		const { selectedDate, selectedTime, selectedTourId } = booking;
-		const hasSingleVariant = !hasMultipleAvailableVariants(product);
 
 		if (isOpenDated) {
 			return getOpenDatedValidity({
@@ -442,17 +439,6 @@ const BottomBarElements = ({
 				selectedTime || '',
 			);
 			return localDateTime.format('ddd, MMM D');
-		}
-
-		if (
-			showHoHoExperimentV2 &&
-			selectedTourId &&
-			selectedDate &&
-			!selectedTime
-		) {
-			return hasSingleVariant
-				? null
-				: dayjs(selectedDate).format('ddd, MMM D');
 		}
 
 		if (!selectedDate || !selectedTime || !selectedTourId) {
@@ -503,6 +489,13 @@ const BottomBarElements = ({
 		isLiveInventoryCheckInProgress ||
 		router.asPath.includes(BOOKING_FLOW_STAGE.CHECKOUT);
 
+	const { showRnplDescriptor } = useVariantDescriptors({
+		tourId: booking?.selectedTourId,
+	});
+
+	const showFilters =
+		isGuidedTourFlow(product) || isFilterPropertiesFlow(product);
+
 	return (
 		/* Note: Fix: Always append wrapper in class-name for top level div class */
 		<StyledBottomBar
@@ -512,9 +505,7 @@ const BottomBarElements = ({
 			$isNewSelectPage={isNewSelectPage}
 			$showOnlyCta={showOnlyCta}
 		>
-			<Conditional
-				if={shouldRenderRnplBanner && isReserveNowPayLaterFlowEnabled()}
-			>
+			<Conditional if={shouldRenderRnplBanner && showRnplDescriptor}>
 				<div className='rnpl-banner'>
 					<div>
 						<WalletSmall />
@@ -546,6 +537,20 @@ const BottomBarElements = ({
 						</Conditional>
 					</div>
 				</Conditional>
+				<Conditional
+					if={
+						isNewSelectPage &&
+						!booking?.selectedTourId &&
+						showFilters
+					}
+				>
+					<Box
+						className={css({
+							height: '40px',
+							minWidth: '140px',
+						})}
+					/>
+				</Conditional>
 
 				<ButtonWrapper
 					$isFullWidth={isNewSelectPage || showOnlyCta}
@@ -554,12 +559,7 @@ const BottomBarElements = ({
 					<Button
 						as='button'
 						onClick={onClick}
-						primaryText={
-							ctaText ||
-							(isNewSelectPage && !booking?.selectedTourId
-								? strings.CBB_CHECK_AVAIL
-								: strings.NEXT)
-						}
+						primaryText={ctaText || strings.NEXT}
 						state={
 							isButtonLoading
 								? 'loading'

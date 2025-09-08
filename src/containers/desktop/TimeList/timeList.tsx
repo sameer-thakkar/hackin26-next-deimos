@@ -7,8 +7,8 @@ import groupBy from 'lodash.groupby';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
-import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -269,7 +269,8 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 		const shouldScrollToTimeElement =
 			!isSingleVarinatLanguage &&
 			this.prevSelectedTourId.current !== selectedTourId &&
-			selectedTourId;
+			selectedTourId &&
+			this.prevSelectedTourId.current;
 
 		if (isTimeDropdownOpen && !isDropdownOpen) {
 			this.setState({ isDropdownOpen: true });
@@ -317,8 +318,8 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 				//
 			}
 		}
+		this.prevSelectedTourId.current = selectedTourId;
 		if (isSingleTime && shouldScrollToTimeElement) {
-			this.prevSelectedTourId.current = selectedTourId;
 			this.scrollToCenter();
 		}
 
@@ -662,15 +663,13 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 				>
 					<Conditional if={showHeading}>
 						<TitleText>
-							<TextBlock
-								as='h2'
-								className='select-text'
+							<Text
+								textStyle='heading.regular'
 								id='select-time'
-								typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 								data-qa-marker='pick-a-time'
 							>
 								{customLabel ?? strings.SELECT_PREFERRED_TIME}
-							</TextBlock>
+							</Text>
 						</TitleText>
 					</Conditional>
 					<TimeListDropdown

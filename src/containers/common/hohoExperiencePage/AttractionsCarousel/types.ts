@@ -7,7 +7,6 @@ export type TAttractionsCarousel = {
 	routeSectionsData: Record<string, any>[];
 	index: number;
 	tgid: number;
-	showHoHoExperimentV2?: boolean;
 	imageDimensions?: TAttractionsCarouselImageDimensions;
 };
 

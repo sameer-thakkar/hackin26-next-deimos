@@ -13,9 +13,6 @@ export const SelectorWrapper = styled.div`
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	.lang-filter-label {
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_REGULAR)}
-	}
 `;
 export const dropdownTriggerStyles = (isError?: boolean) =>
 	css({

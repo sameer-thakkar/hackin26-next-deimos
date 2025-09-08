@@ -1,6 +1,6 @@
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
-import { withRouter } from 'next/router';
+import { useRouter, withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -18,6 +18,7 @@ import {
 	getDomainConfig,
 	getGuestCount,
 	getHost,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 import { doesCurrentRouteIncludeString } from 'Utils/urlUtils';
 
@@ -40,7 +41,9 @@ const TrustpilotWidget = dynamic(
 	},
 );
 
-const StripContainerStyled = styled.div`
+const StripContainerStyled = styled.div<{
+	isNewSelectPage?: boolean;
+}>`
 	display: flex;
 	flex-direction: column;
 	background: ${colors.WHITE};
@@ -51,13 +54,19 @@ const StripContainerStyled = styled.div`
 	margin: 3.5rem auto;
 
 	.title {
-		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
+		${({ isNewSelectPage }) =>
+			getFontDetailsByLabel(
+				isNewSelectPage
+					? TYPE_LABELS.HEADING_LARGE
+					: TYPE_LABELS.DISPLAY_SMALL,
+			)};
 	}
 
 	.content {
 		display: flex;
 		justify-content: space-between;
-		margin: 4rem 0 0;
+		margin: ${({ isNewSelectPage }) =>
+			isNewSelectPage ? '2rem 0 0' : '4rem 0 0'};
 
 		.why-block {
 			display: flex;
@@ -103,6 +112,8 @@ type WhyHeadoutStripProps = {
 };
 
 const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
+	const router = useRouter();
+	const { id } = router.query || {};
 	const guestCount = useSelector(state => {
 		return getGuestCount(state);
 	});
@@ -110,7 +121,10 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 		return getCurrentLanguageCode(state);
 	});
 	const isDesktop = PlatformUtils.isDesktop();
-
+	const isNewSelectPage = useSelector(state => {
+		const { desktop, mweb } = getSelectPageExperimentFlow(state, id) ?? {};
+		return desktop || mweb;
+	});
 	const totalServed =
 		guestCount === FALLBACK_GUEST_COUNT
 			? FALLBACK_GUEST_COUNT
@@ -188,7 +202,7 @@ const WhyHeadoutStrip = (props: WhyHeadoutStripProps) => {
 	}
 
 	return (
-		<StripContainerStyled>
+		<StripContainerStyled isNewSelectPage={isNewSelectPage}>
 			<LH2 className='title'>
 				{strings.formatString(strings.GWHS_TITLE_DESKTOP, totalServed)}
 			</LH2>

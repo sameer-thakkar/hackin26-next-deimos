@@ -13,15 +13,14 @@ import { css } from '@headout/pixie/css';
 import Conditional from 'Components/common/conditional';
 import PriceBlock from 'Components/common/priceBlock';
 
-import { WalletSmall } from 'Assets/svg/rnpl';
 import { TickSvg } from 'Assets/svg/selectScreen';
 
-import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	shouldTriggerScarcityBoosterExperiment,
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
+import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import useWindowSize from 'Hooks/useWindowSize';
 import { trackEvent } from 'Utils/analytics';
 import {
@@ -54,21 +53,24 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { getTicketLabel } from './airportTransfers/sharedTransfersSelectPage/classCards/utils';
-import { VariantLevelBooster } from './scarcityBoosters/VariantLevelBooster';
-import { ReactMarkdownRenderer } from './reactMarkdownRenderer';
+import { getTicketLabel } from '../airportTransfers/sharedTransfersSelectPage/classCards/utils';
+import { ReactMarkdownRenderer } from '../reactMarkdownRenderer';
+import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
+
+import VariantDescriptors from './variantDescriptors';
 
 export const StyledVariantCardWrapper = styled.div<{
 	hideBody: boolean;
 	$isNewSelectPage: boolean;
 }>`
 	padding: 1rem;
+	padding-bottom: 1.25rem;
 	position: relative;
 	box-shadow: ${({ $isNewSelectPage }) =>
 		$isNewSelectPage
-			? `0px 2px 6px -2px ${colors.GREY_DS.G6}, 0px 0px 0px 1px ${colors.GREY_DS.G6}`
+			? `0px 0px 0px 1px ${colors.GREY.E2}, 0px 2px 6px -2px ${colors.GREY.E2}, 0px -4px 0px 0px rgba(226, 226, 226, 0.50) inset`
 			: '0 0 1px rgba(0, 0, 0, 0.1), 0 2px 8px rgba(0, 0, 0, 0.1)'};
-	border-radius: 0.5rem;
+	border-radius: 0.75rem;
 	${({ hideBody }) =>
 		hideBody
 			? 'display: flex; flex-direction: column'
@@ -127,10 +129,10 @@ const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	}
 `;
 
-const CardHead = styled.div<{ $hideBody: boolean; $hasBnplStrip: boolean }>`
+const CardHead = styled.div<{ $hideBody: boolean; $hasDescriptors: boolean }>`
 	display: grid;
-	grid-template-rows: ${({ $hasBnplStrip }) =>
-		$hasBnplStrip ? 'auto 1fr auto auto' : 'auto 1fr auto'};
+	grid-template-rows: ${({ $hasDescriptors }) =>
+		$hasDescriptors ? 'auto auto 1fr auto' : 'auto 1fr auto'};
 	grid-row-gap: 1rem;
 	flex-grow: ${({ $hideBody }) => $hideBody && 1};
 	height: 100%;
@@ -152,31 +154,6 @@ const Body = styled.div`
 	display: grid;
 	align-items: start;
 	height: max-content;
-`;
-
-const ReserveNowPayLaterBlock = styled.div`
-	display: flex;
-	align-items: flex-start;
-	gap: 6px;
-	margin-left: -1rem;
-	max-height: 42px;
-	min-height: 26px;
-	color: rgba(0, 68, 82, 1);
-	text-decoration: underline;
-	text-transform: none;
-	padding: 0.25rem 1rem;
-	background: linear-gradient(
-		90deg,
-		rgba(214, 248, 255, 0.5) 0%,
-		rgba(214, 248, 255, 0.4) 25%,
-		rgba(214, 248, 255, 0.3) 50%,
-		rgba(214, 248, 255, 0.2) 75%,
-		rgba(214, 248, 255, 0) 100%
-	);
-
-	& > div:first-child {
-		margin-top: 1px;
-	}
 `;
 
 type INextAvailableBoosterProps = {
@@ -242,7 +219,6 @@ const VariantCard = ({
 	filterType,
 	isDesktop,
 	toggleLoading,
-	openRnplKnowMoreModal,
 	isNewSelectPage,
 }: any) => {
 	const { variantInfo, variantName: name, productId } = tour || {};
@@ -251,10 +227,11 @@ const VariantCard = ({
 	const tourItemRef = useRef<HTMLDivElement | null>(null);
 	const [isDraggingCardFromButton, setIsDraggingCardFromButton] =
 		useState(false);
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+	const { showRnplDescriptor, trackingProperties } = useVariantDescriptors({
+		tourId: tourId,
+	});
 
-	const shouldShowRnplStrip =
-		isAvailable && isReserveNowPayLaterFlowEnabled(tourId);
+	const shouldShowRnplStrip = isAvailable && showRnplDescriptor;
 
 	const { width: windowWidth } = useWindowSize();
 	const showClosestAvailable =
@@ -350,6 +327,7 @@ const VariantCard = ({
 				[ANALYTICS_PROPERTIES.FLOW_TYPE]: getAnalyticsFlowType(product),
 				[ANALYTICS_PROPERTIES.TGID]: id,
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				...trackingProperties,
 			});
 			setTrackVisibility(true);
 		}
@@ -449,6 +427,7 @@ const VariantCard = ({
 				'Tour Property': tourFilter,
 				'Tour Property Type': filterType,
 				'Is BNPL Variant': shouldShowRnplStrip,
+				...trackingProperties,
 				...scarcityBoostersProperties,
 			});
 		}
@@ -534,13 +513,13 @@ const VariantCard = ({
 			return getTicketLabel({
 				isAvailable,
 				isFullWidth: false,
-				tier: tour?.additionalPropertiesV2?.find(
+				tier: tour?.additionalProperties?.find(
 					(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
 				)?.value,
 				variantName,
 				strings,
 				tierProperty:
-					tour?.additionalPropertiesV2?.find(
+					tour?.additionalProperties?.find(
 						(item: any) => item.type === TOUR_PROPERTY_TYPE.TIER,
 					) ?? {},
 			});
@@ -574,7 +553,7 @@ const VariantCard = ({
 		>
 			<CardHead
 				$hideBody={hideVariantDetails}
-				$hasBnplStrip={shouldShowRnplStrip}
+				$hasDescriptors={isAvailable}
 			>
 				<Conditional
 					if={
@@ -600,14 +579,7 @@ const VariantCard = ({
 						}
 					/>
 				</Conditional>
-				<div
-					className={css({
-						display: 'grid',
-						gridTemplateRows: 'subgrid',
-						gridRowStart: shouldShowRnplStrip ? 'span 2' : 'span 1',
-						alignItems: 'end',
-					})}
-				>
+				<div>
 					<TextBlock
 						as='h3'
 						className='block'
@@ -628,26 +600,10 @@ const VariantCard = ({
 							/>
 						</Conditional>
 					</TextBlock>
-					<Conditional if={shouldShowRnplStrip}>
-						<ReserveNowPayLaterBlock>
-							<div>
-								<WalletSmall />
-							</div>
-							<button
-								onClick={() => openRnplKnowMoreModal(tourId)}
-								className={css({
-									textStyle: 'ui.label.small.heavy',
-									textAlign: 'left',
-								})}
-							>
-								{
-									strings.RESERVE_NOW_PAY_LATER
-										.BOOK_NOW_PAY_LATER
-								}
-							</button>
-						</ReserveNowPayLaterBlock>
-					</Conditional>
 				</div>
+				<Conditional if={isAvailable}>
+					<VariantDescriptors tourId={tourId} />
+				</Conditional>
 
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>
@@ -717,7 +673,12 @@ const VariantCard = ({
 					</ButtonWrapper>
 				</PriceCTAWrapper>
 			</CardHead>
-			<Conditional if={!hideVariantDetails}>
+			<Conditional
+				if={
+					!hideVariantDetails &&
+					(finalVariantInfo || showClosestAvailable)
+				}
+			>
 				<Body ref={contentRef}>
 					<Conditional if={showClosestAvailable}>
 						<NextAvailableBooster
@@ -725,7 +686,7 @@ const VariantCard = ({
 							closestAvailable={closestAvailable}
 						/>
 					</Conditional>
-					<Conditional if={isNewSelectPage}>
+					<Conditional if={isNewSelectPage && finalVariantInfo}>
 						<div
 							className={css({
 								borderTop: `1px solid`,

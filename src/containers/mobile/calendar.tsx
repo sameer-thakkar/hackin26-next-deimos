@@ -4,7 +4,8 @@ import { connect } from 'react-redux';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Text } from '@headout/eevee';
+import { Box, Icon, Text } from '@headout/eevee';
+import SvgInfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
 import DateBig from 'Containers/common/dateBig';
@@ -13,7 +14,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import DummyCalendar from 'Components/mobile/dummyCalendar';
 
 import { CalendarNewSvg } from 'Assets/svg/calendar';
-import { InfoIcon } from 'Assets/svg/infoIcon';
 import { PromoIcon } from 'Assets/svg/promoIcon';
 
 import usePricingTrimingRule from 'Hooks/usePriceTrimingRule';
@@ -264,21 +264,6 @@ const StyledFootNote = styled.div`
 		color: ${colors.GREY_DS.G3};
 		display: flex;
 		flex-direction: column;
-
-		span {
-			font-size: 0.75rem;
-
-			&.promo-legend {
-				margin-bottom: 6px;
-			}
-
-			display: flex;
-			align-items: center;
-
-			svg {
-				margin-right: 4px;
-			}
-		}
 	}
 `;
 
@@ -383,17 +368,29 @@ const Calendar = ({
 							</Text>
 						</span>
 					)}
-
-					<Text
-						textStyle='ui.label.small'
-						color='semantic.text.grey.3'
+					<Box
+						className={css({
+							display: 'flex',
+							alignItems: 'center',
+							gap: 'space.4',
+						})}
 					>
-						<InfoIcon />
-						{strings.formatString(
-							strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-							`${currencyName} (${symbol})`,
-						)}
-					</Text>
+						<Icon
+							svg={SvgInfoCircle}
+							width={14}
+							height={14}
+							color='semantic.text.grey.3'
+						/>
+						<Text
+							textStyle='ui.label.small'
+							color='semantic.text.grey.3'
+						>
+							{strings.formatString(
+								strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
+								`${currencyName} (${symbol})`,
+							)}
+						</Text>
+					</Box>
 				</span>
 			</StyledFootNote>
 		);

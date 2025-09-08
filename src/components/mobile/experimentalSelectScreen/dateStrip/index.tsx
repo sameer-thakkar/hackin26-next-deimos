@@ -1,5 +1,5 @@
 import React, { useCallback, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 
 import DateList from 'Containers/common/horizontalDateList';
@@ -9,35 +9,28 @@ import Conditional from 'Components/common/conditional';
 import { useVariantCard } from 'Contexts/variantContext';
 import { trackEvent } from 'Utils/analytics';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
-import {
-	getBooking,
-	getDeviceType,
-	getPricing,
-	getProduct,
-} from 'Utils/stateUtils';
+import { getDeviceType, getProduct } from 'Utils/stateUtils';
 
 import { DEVICE_TYPE, TOUR_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { DateStripWrapper, Heading } from './styles';
 
-const Calendar = dynamic(() => import('Containers/common/calendar'));
+const Calendar = dynamic(
+	() =>
+		import(/* webpackChunkName: 'Calendar' */ 'Containers/common/calendar'),
+);
 
 export const DateStrip: React.FC = () => {
 	const { tgid, clearBookingSelection } = useVariantCard();
 	const [showCalendar, setShowCalendar] = useState<boolean>(false);
 
-	const { product, platform, booking, pricing } = useSelector(
-		(state: any) => ({
-			product: getProduct(state, tgid),
-			platform: getDeviceType(state),
-			booking: getBooking(state, tgid),
-			pricing: getPricing(state, tgid),
-		}),
-	);
+	const { product, platform } = useSelector((state: any) => ({
+		product: getProduct(state, tgid),
+		platform: getDeviceType(state),
+	}));
 
 	const isMultiVariant = hasMultipleAvailableVariants(product);
-	const dispatch = useDispatch();
 
 	const handleCalendarClose = useCallback(() => {
 		setShowCalendar(false);
