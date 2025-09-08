@@ -64,6 +64,7 @@ export const getSeatmapBookingDetails = ({
 	breakup,
 	insuranceConfigs,
 	flexiCancellationOptInOverride,
+	cardBin,
 }: {
 	pricing: Pricing;
 	booking: Booking;
@@ -72,6 +73,7 @@ export const getSeatmapBookingDetails = ({
 	comment?: string;
 	insuranceConfigs: TInsuranceConfig[];
 	flexiCancellationOptInOverride?: boolean;
+	cardBin?: string;
 }) => {
 	const {
 		id,
@@ -147,6 +149,11 @@ export const getSeatmapBookingDetails = ({
 					},
 			  }
 			: {}),
+		paymentDetails: cardBin
+			? {
+					cardBin,
+			  }
+			: null,
 	};
 };
 

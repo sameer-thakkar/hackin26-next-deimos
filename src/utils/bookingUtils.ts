@@ -1022,6 +1022,7 @@ export const getBreakupRequest = ({
 	fetchBreakupForAllBookings,
 	insuranceConfigs,
 	flexiCancellationOptInOverride = false,
+	cardBin,
 }: {
 	productIdPricingMap: {
 		[productId: number]: Pricing;
@@ -1037,6 +1038,7 @@ export const getBreakupRequest = ({
 	id: number;
 	insuranceConfigs: TInsuranceConfig[];
 	flexiCancellationOptInOverride?: boolean;
+	cardBin?: string;
 }) => {
 	const allBookings = fetchBreakupForAllBookings
 		? sortCartBookingsArray({
@@ -1159,19 +1161,28 @@ export const getBreakupRequest = ({
 
 	return {
 		variantBookingBreakupRequestList,
+		paymentDetails: cardBin
+			? {
+					cardBin,
+			  }
+			: null,
 		clientCurrency: getClientCurrency(productIdPricingMap[baseProductId]),
 		couponCode,
 	};
 };
 
 export const getComboBreakupRequest = ({
-	// @ts-expect-error TS(7031): Binding element 'pricing' implicitly has an 'any' ... Remove this comment to see the full error message
 	pricing,
-	// @ts-expect-error TS(7031): Binding element 'booking' implicitly has an 'any' ... Remove this comment to see the full error message
 	booking,
 	applyingPromo = true,
-	// @ts-expect-error TS(7031): Binding element 'breakup' implicitly has an 'any' ... Remove this comment to see the full error message
 	breakup,
+	cardBin,
+}: {
+	pricing: any;
+	booking: any;
+	applyingPromo?: boolean;
+	breakup: BreakupResponse;
+	cardBin?: string;
 }) => {
 	const {
 		id,
@@ -1297,6 +1308,11 @@ export const getComboBreakupRequest = ({
 
 	return {
 		variantBookingBreakupRequestList: [variantBookingBreakupDetails],
+		paymentDetails: cardBin
+			? {
+					cardBin,
+			  }
+			: null,
 		clientCurrency,
 		couponCode,
 	};

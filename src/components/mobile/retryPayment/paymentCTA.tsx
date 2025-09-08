@@ -1,14 +1,18 @@
 import { memo, useMemo } from 'react';
+import type { RootStateOrAny } from 'react-redux';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
+import { CurrencyDecisionSource } from 'src/types/booking';
 
-import { Button, Icon, Text } from '@headout/eevee';
+import { Box, Button, Icon, Text } from '@headout/eevee';
 import CrossIcon from '@headout/onix/web/ui/cross/Cross';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 import SlimModal from 'Components/desktop/genericSlimModal';
 
 import { CancelIcon } from 'Assets/svg/paymentRetry';
@@ -21,7 +25,9 @@ import {
 	bookingFlowReplace,
 	getAnalyticsFlowType,
 } from 'Utils/bookingFlowUtils';
+import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
+import { getBreakup } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
@@ -32,6 +38,7 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { CardCurrencyChangeInfo } from '../compactBookingItineraryCard/components/CardCurrencyChangeInfo';
 import PopUpSlide from '../popUpSlide';
 
 import { useInvokeBookingRequest } from './hooks/useInvokeBookingRequest';
@@ -94,6 +101,17 @@ const closeModalIcon = css({
 	top: '7px',
 	right: '0',
 });
+
+const cardCurrencyChangeInfoWrapper = (isKeyboardOpen: boolean) =>
+	css({
+		position: isKeyboardOpen ? 'static' : 'absolute',
+		width: '100%',
+		height: '100%',
+		left: 0,
+		right: 0,
+		zIndex: 1000,
+		top: '-space.32',
+	});
 
 export const CancelBookingLayer = ({
 	isOpen,
@@ -203,6 +221,7 @@ export const PaymentCTA = memo(
 		isCancelBookingOpen,
 		savedCardDetails,
 		whatsappOptIn,
+		openSwipeSheet,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setForceValidate: (arg: boolean) => void;
@@ -210,11 +229,23 @@ export const PaymentCTA = memo(
 		isCancelBookingOpen: boolean;
 		savedCardDetails: TSavedCardState;
 		whatsappOptIn: boolean;
+		openSwipeSheet: (position: string) => void;
 	}) => {
 		const { query } = useRouter();
 
 		const isKeyboardOpen = useKeyboardOpen();
 		const { lang, id, product, booking } = useBookingState();
+		const isCurrencyDecisionSourceCardCountry = useSelector(
+			(state: RootStateOrAny) =>
+				getCurrencyDecisionSource(getBreakup(state)) ===
+				CurrencyDecisionSource.USER_PAYMENT_CARD_COUNTRY,
+		);
+
+		const { isCardCurrencyChargeExperimentTreatment } =
+			useCardCurrencyCharge({
+				hasFeeDiscountSection: false,
+			});
+
 		const flowType = getAnalyticsFlowType(product);
 		const {
 			validateBookingRequest,
@@ -247,6 +278,23 @@ export const PaymentCTA = memo(
 		return (
 			<>
 				<div className={wrapper(isKeyboardOpen)}>
+					<Conditional
+						if={
+							isCurrencyDecisionSourceCardCountry &&
+							isCardCurrencyChargeExperimentTreatment
+						}
+					>
+						<Box
+							className={cardCurrencyChangeInfoWrapper(
+								isKeyboardOpen,
+							)}
+						>
+							<CardCurrencyChangeInfo
+								openSwipeSheet={() => openSwipeSheet('bottom')}
+							/>
+						</Box>
+					</Conditional>
+
 					<PaymentMethodButton
 						lang={lang}
 						onClick={onRetryPayment}

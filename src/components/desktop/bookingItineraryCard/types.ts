@@ -1,3 +1,6 @@
+import type { CurrencyDecisionSource } from 'src/types/booking';
+import type { Currency } from 'src/types/breakup';
+
 export type BannerVariant = 'textual' | 'image';
 export type SummaryVariant = 'default' | 'onlyPrice';
 
@@ -72,4 +75,10 @@ export interface ProductListingPrice {
 	groupSize: any;
 	extraCharges: number;
 	isPricingInclusiveOfExtraCharges: boolean;
+}
+
+export interface UserBillablePriceV2 {
+	currency: Currency['code'];
+	currencyDecisionSource: keyof typeof CurrencyDecisionSource;
+	value: number;
 }

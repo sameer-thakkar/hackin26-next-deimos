@@ -1,4 +1,8 @@
+import { CurrencyDecisionSource } from 'src/types/booking';
+
 import { strings } from 'Constants/strings';
+
+import type { UserBillablePriceV2 } from '../types';
 
 export const getBillableCurrencyMessageAndDescription = ({
 	showUserBillableCurrency,
@@ -10,6 +14,8 @@ export const getBillableCurrencyMessageAndDescription = ({
 	billableCurrencyName,
 	billablePriceAsString,
 	isPayLater = false,
+	userBillablePriceV2,
+	isCardCurrencyChargeEnabled,
 }: {
 	showUserBillableCurrency: boolean;
 	userBillableCurrency: any;
@@ -20,6 +26,8 @@ export const getBillableCurrencyMessageAndDescription = ({
 	billableCurrencyName: string;
 	billablePriceAsString: string;
 	isPayLater?: boolean;
+	userBillablePriceV2?: UserBillablePriceV2;
+	isCardCurrencyChargeEnabled: boolean;
 }) => {
 	let toolTipMessage = strings.formatString(
 			strings.CP_BILLABLE.YOU_PAY,
@@ -27,7 +35,18 @@ export const getBillableCurrencyMessageAndDescription = ({
 		),
 		toolTipDescription = null;
 
-	if (
+	const isGettingChargedInCardCurrency =
+		isCardCurrencyChargeEnabled &&
+		userBillablePriceV2?.currencyDecisionSource ===
+			CurrencyDecisionSource.USER_PAYMENT_CARD_COUNTRY;
+
+	if (isGettingChargedInCardCurrency) {
+		toolTipDescription = strings.formatString(
+			strings.CP_BILLABLE.DESCRIPTION,
+			<b>{`${userBillableCurrency.currencyName} (${userBillableCurrencyCode})`}</b>,
+			<b>{userBillablePriceAsString}</b>,
+		);
+	} else if (
 		showUserBillableCurrency &&
 		userBillableCurrencyCode !== billableCurrencyCode
 	) {

@@ -21,6 +21,7 @@ export const getBreakupJson = async ({
 	promoStore,
 	insuranceConfigs,
 	abortController,
+	cardBin,
 }: {
 	id: number;
 	booking: Booking;
@@ -30,6 +31,7 @@ export const getBreakupJson = async ({
 	promoStore: any;
 	insuranceConfigs: TInsuranceConfig[];
 	abortController?: AbortController;
+	cardBin?: string;
 }) => {
 	const breakupRequest = getBreakupRequest({
 		id,
@@ -41,6 +43,7 @@ export const getBreakupJson = async ({
 		fetchBreakupForAllBookings: false,
 		insuranceConfigs,
 		flexiCancellationOptInOverride: true,
+		cardBin,
 	});
 
 	if (!breakupRequest) return null;
@@ -94,6 +97,7 @@ export const fetchSeatmapBreakupJSON = async ({
 	deviceStore,
 	promoStore,
 	abortController,
+	cardBin,
 }: {
 	booking: Booking;
 	pricing: Pricing;
@@ -102,6 +106,7 @@ export const fetchSeatmapBreakupJSON = async ({
 	deviceStore: any;
 	promoStore: any;
 	abortController?: AbortController;
+	cardBin?: string;
 }) => {
 	const bookingDetails = getSeatmapBookingDetails({
 		booking,
@@ -110,6 +115,7 @@ export const fetchSeatmapBreakupJSON = async ({
 		applyingPromo: true,
 		insuranceConfigs,
 		flexiCancellationOptInOverride: true,
+		cardBin,
 	});
 
 	const baseRequest = getPostRequest(bookingDetails);

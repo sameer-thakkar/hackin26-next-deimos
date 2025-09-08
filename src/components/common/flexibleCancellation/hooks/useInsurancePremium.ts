@@ -5,6 +5,8 @@ import type { Booking } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
 import type { Pricing } from 'src/types/pricing';
 
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
+
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getBreakupFetchingStatus } from 'Utils/stateUtils';
 
@@ -39,7 +41,10 @@ export const useInsurancePremium = ({
 		null,
 	);
 	const isFetchingBreakup = useSelector(getBreakupFetchingStatus);
-
+	const cardBin = useSelector((state: any) => state?.paymentCard?.cardBin);
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		skipExperimentTracking: true,
+	});
 	const deviceStore = useSelector(
 		(state: RootStateOrAny) => state?.deviceStore,
 	);
@@ -83,6 +88,9 @@ export const useInsurancePremium = ({
 				insuranceConfigs,
 				promoStore,
 				abortController,
+				cardBin: isCardCurrencyChargeExperimentTreatment
+					? cardBin
+					: undefined,
 			});
 
 		getBreakupResponse().then(breakupResponse => {
@@ -94,7 +102,7 @@ export const useInsurancePremium = ({
 			abortController.abort();
 		};
 		// eslint-disable-next-line react-hooks/exhaustive-deps
-	}, [isFetchingBreakup, isChecked, insurancePremiumFromBreakup]);
+	}, [isFetchingBreakup, isChecked, insurancePremiumFromBreakup, cardBin]);
 
 	const finalInsurancePremium =
 		isChecked && !isFetchingBreakup

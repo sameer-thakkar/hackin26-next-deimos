@@ -3,8 +3,10 @@ import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
 import { BrandLoader } from 'Components/common/brandLoader';
+import { useFetchAndUpdateBreakupStore } from 'Components/common/paymentFields/hooks/useFetchAndUpdateBreakupStore';
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import {
@@ -32,6 +34,7 @@ type Props = {
 	seatSVG?: string;
 	seatMap?: any;
 	user?: any;
+	isCardCurrencyChargeEnabled: boolean;
 	fetchUserDetails: (...args: any[]) => any;
 	onDateChange: (...args: any[]) => any;
 	onTimeChange: (...args: any[]) => any;
@@ -45,12 +48,15 @@ type Props = {
 	onUserNameComplete: (...args: any[]) => any;
 	onCardHolderNameChange: (...args: any[]) => any;
 	onCardNumberChange: (...args: any[]) => any;
+	onCardBinChange: (cardBin: string) => void;
 	onMonthChange: (...args: any[]) => any;
 	onYearChange: (...args: any[]) => any;
 	onCVVChange: (...args: any[]) => any;
 	onAddressChange: (...args: any[]) => any;
 	onUrgencyBannerRemove: (...args: any[]) => any;
 	onUrgencyBannerCouponApplied: (...args: any[]) => any;
+	fetchAndUpdateBreakupStore: () => Promise<void>;
+	isFetchingBreakup?: boolean;
 };
 
 type State = any;
@@ -137,6 +143,12 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		return POST_CHECKOUT_STAGES.includes(stage);
 	};
 
+	onCardBinChange = (cardBin: string) => {
+		const { onCardBinChange, fetchAndUpdateBreakupStore } = this.props;
+		onCardBinChange(cardBin);
+		fetchAndUpdateBreakupStore();
+	};
+
 	triggerStageChange = () => {
 		const {
 			product = {},
@@ -180,7 +192,7 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	};
 
 	render() {
-		const { booking } = this.props;
+		const { booking, isCardCurrencyChargeEnabled } = this.props;
 
 		if (!booking || this.hasStageChanged(booking)) {
 			return <BrandLoader isLoading />;
@@ -194,6 +206,8 @@ class CheckoutWrapper extends React.Component<Props, State> {
 					onDateChange={this.onDateChange}
 					onPeopleChange={this.onPeopleChange}
 					onStageChange={this.onStageChange}
+					onCardBinChange={this.onCardBinChange}
+					isCardCurrencyChargeEnabled={isCardCurrencyChargeEnabled}
 				/>
 			</>
 		);
@@ -207,6 +221,10 @@ const CheckoutWrapperWithRouter = withRouter(
 const FunctionalCheckoutWrapper = (props: any) => {
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl(true);
 	const { selectedTourId } = useBookingState();
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		skipExperimentTracking: true,
+	});
 
 	return (
 		<CheckoutWrapperWithRouter
@@ -214,6 +232,10 @@ const FunctionalCheckoutWrapper = (props: any) => {
 			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
 				selectedTourId,
 			)}
+			fetchAndUpdateBreakupStore={fetchAndUpdateBreakupStore}
+			isCardCurrencyChargeEnabled={
+				isCardCurrencyChargeExperimentTreatment
+			}
 		/>
 	);
 };

@@ -17,12 +17,15 @@ import {
 	getPriceSaved,
 	getUserBillableCurrency,
 	getUserBillablePrice,
+	getUserBillablePriceV2,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getCurrenciesMap } from 'Utils/stateUtils';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
+
+import { useCardCurrencyCharge } from './useCardCurrencyCharge';
 
 export const useBreakupContext = ({
 	id,
@@ -82,6 +85,18 @@ export const useBreakupContext = ({
 		userBillableCurrency,
 	);
 
+	const userBillablePriceV2 = getUserBillablePriceV2(breakup);
+
+	const isDiscountedTour =
+		(promoCodeDiscount && promoCodeDiscount > 0) ||
+		(cartDiscount && cartDiscount > 0) ||
+		inventoryDiscount > 0;
+
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		hasFeeDiscountSection: isDiscountedTour,
+		skipExperimentTracking: true,
+	});
+
 	return {
 		breakup,
 		currency,
@@ -111,5 +126,8 @@ export const useBreakupContext = ({
 		userBillablePriceAsString,
 		userBillableCurrencyCode,
 		billablePrice,
+		userBillablePriceV2,
+		isDiscountedTour,
+		isCardCurrencyChargeExperimentTreatment,
 	};
 };

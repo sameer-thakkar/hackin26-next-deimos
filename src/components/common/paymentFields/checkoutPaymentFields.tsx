@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import Image from '@headout/aer/src/atoms/Image';
@@ -28,6 +28,7 @@ import {
 	SecurityTextWrapper,
 	SecurityWrapper,
 } from 'Components/common/paymentFields/styles';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
@@ -60,6 +61,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 
 import { CvvTooltip } from '../paymentMethods/cvvTooltip';
 
+import { useFetchAndUpdateBreakupStore } from './hooks/useFetchAndUpdateBreakupStore';
 import { useIsSaveCardSupportedForBrand } from './saveCardCheckbox/hook/useIsSaveCardSupported';
 import { SaveCardCheckbox } from './saveCardCheckbox/saveCardCheckbox';
 import { FloatingPaymentField } from './floatingPaymentField';
@@ -106,8 +108,36 @@ const CheckoutPaymentFields = ({
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
 	const isSaveCardSupportedForBrand = useIsSaveCardSupportedForBrand(brand);
 	const dispatch = useDispatch();
+	const previousCardBinRef = useRef('');
+	const cardBinFromStoreRef = useRef('');
+	const isCardNumberValidRef = useRef(false);
+	const cardBinFromStore = useSelector(
+		(state: any) => state?.paymentCard?.cardBin,
+	);
 
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
+
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		skipExperimentTracking: true,
+	});
+
+	const isCardCurrencyChargeExperimentTreatmentRef = useRef(
+		isCardCurrencyChargeExperimentTreatment,
+	);
+
+	useEffect(() => {
+		isCardCurrencyChargeExperimentTreatmentRef.current =
+			isCardCurrencyChargeExperimentTreatment;
+	}, [isCardCurrencyChargeExperimentTreatment]);
+
+	useEffect(() => {
+		cardBinFromStoreRef.current = cardBinFromStore;
+	}, [cardBinFromStore]);
+
+	useEffect(() => {
+		isCardNumberValidRef.current = isCardNumberValid;
+	}, [isCardNumberValid]);
 
 	const getValidityState = (fieldType: CheckoutFieldType) => {
 		switch (fieldType) {
@@ -256,6 +286,21 @@ const CheckoutPaymentFields = ({
 		if (!getValidityState(element) && !checkIfFieldEmpty(element)) {
 			const setFieldError = getErrorFieldSetter(element);
 			setFieldError(getDefaultPaymentFieldErrorLabel(element));
+			return;
+		}
+
+		if (
+			element === CheckoutFieldType.CARD_NUMBER &&
+			isCardCurrencyChargeExperimentTreatmentRef.current
+		) {
+			if (
+				isCardNumberValidRef.current &&
+				!cardBinFromStoreRef.current &&
+				previousCardBinRef.current
+			) {
+				dispatch(setCardBin(previousCardBinRef.current));
+			}
+			fetchAndUpdateBreakupStore();
 		}
 	};
 
@@ -277,10 +322,19 @@ const CheckoutPaymentFields = ({
 		if (isValid && !isEmpty && !error) {
 			trackEncryptedFieldState(element);
 		}
+
+		if (
+			element === CheckoutFieldType.CARD_NUMBER &&
+			isEmpty &&
+			isCardCurrencyChargeExperimentTreatmentRef.current
+		) {
+			dispatch(setCardBin(''));
+		}
 	};
 
 	const onBinChange = ({ bin }: any) => {
 		dispatch(setCardBin(bin));
+		previousCardBinRef.current = bin;
 	};
 
 	useEffect(() => {

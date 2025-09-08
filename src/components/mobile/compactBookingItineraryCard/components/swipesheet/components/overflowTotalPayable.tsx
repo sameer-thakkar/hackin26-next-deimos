@@ -1,10 +1,12 @@
 import type { MutableRefObject } from 'react';
+import { CurrencyDecisionSource } from 'src/types/booking';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import Conditional from 'Components/common/conditional';
+import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import { useDelay } from 'Hooks/useDelay';
@@ -65,8 +67,42 @@ export const OverflowTotalPayable = ({
 	onPriceDetailsCallback: () => void;
 	id: string;
 }) => {
-	const { priceAsString, billableCurrency, currency, billablePriceAsString } =
-		useBreakupContext({ id });
+	const {
+		billableCurrency,
+		billablePriceAsString,
+		currency,
+		userBillableCurrencyCode,
+		userBillablePriceAsString,
+		userBillableCurrency,
+		userBillablePriceV2,
+		isCardCurrencyChargeExperimentTreatment,
+		priceAsString,
+	} = useBreakupContext({ id });
+
+	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
+		billableCurrency ?? {};
+	const { code: currencyCode } = currency ?? {};
+
+	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
+
+	const isCardCurrencyChargeEnabled =
+		isCardCurrencyChargeExperimentTreatment &&
+		userBillablePriceV2?.currencyDecisionSource ===
+			CurrencyDecisionSource.USER_PAYMENT_CARD_COUNTRY;
+
+	const { toolTipMessage: billableCurrencyInfo } =
+		getBillableCurrencyMessageAndDescription({
+			showUserBillableCurrency,
+			userBillableCurrency,
+			userBillableCurrencyCode,
+			userBillablePriceAsString,
+			billableCurrency,
+			billableCurrencyCode,
+			billableCurrencyName,
+			billablePriceAsString,
+			userBillablePriceV2: userBillablePriceV2,
+			isCardCurrencyChargeEnabled,
+		});
 
 	const animate = useDelay(50);
 
@@ -88,10 +124,7 @@ export const OverflowTotalPayable = ({
 								});
 							}}
 						>
-							{strings.formatString(
-								strings.CP_YOU_PAY,
-								billablePriceAsString ?? 0,
-							)}
+							{billableCurrencyInfo}
 						</TooltipText>
 					</Conditional>
 				</PriceBlock>

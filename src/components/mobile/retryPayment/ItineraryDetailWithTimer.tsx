@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import type { ReactElement } from 'react-markdown/lib/react-markdown';
 
 import { css } from '@headout/pixie/css';
@@ -7,10 +6,7 @@ import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItinera
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
-import { trackEvent } from 'Utils/analytics';
 import { isComboVariant } from 'Utils/bookingFlowUtils';
-
-import { PAGE_TYPE } from 'Constants/constants';
 
 import { ItineraryDetails } from '../compactBookingItineraryCard/components/itineraryDetails';
 import { ItinerarySwipeSheet } from '../compactBookingItineraryCard/components/swipesheet';
@@ -25,8 +21,14 @@ const wrapper = css({
 
 export const ItineraryDetailWithTimer = ({
 	timer,
+	openSwipeSheet,
+	closeSwipeSheet,
+	isPaymentDetailsSwipeSheetOpen,
 }: {
 	timer: ReactElement;
+	openSwipeSheet: (position: string) => void;
+	closeSwipeSheet: (position: string) => void;
+	isPaymentDetailsSwipeSheetOpen: boolean;
 }) => {
 	const { product, pricing, selectedVariantId, id, booking } =
 		useBookingState();
@@ -37,34 +39,6 @@ export const ItineraryDetailWithTimer = ({
 	const { priceAsString } = useBreakupContext();
 	const { name, imageUrl } = getBookingCardInfo();
 	const isCombo = isComboVariant(pricing, selectedVariantId);
-	const [isOpen, setIsOpen] = useState(false);
-
-	const openSwipeSheet = (position: string) => {
-		trackEvent({
-			eventName: 'Checkout Page CTA Clicked',
-			'CTA Type': 'Expand Details',
-			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
-		});
-		trackEvent({
-			eventName: 'Swipesheet Viewed',
-			'Swipesheet Type': 'Order Details',
-			Position: position,
-			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
-		});
-
-		setIsOpen(true);
-	};
-
-	const closeSwipeSheet = (position: string) => {
-		trackEvent({
-			eventName: 'Swipesheet Closed',
-			'Swipesheet Type': 'Order Details',
-			Position: position,
-			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
-		});
-
-		setIsOpen(false);
-	};
 
 	return (
 		<div className={wrapper}>
@@ -74,7 +48,7 @@ export const ItineraryDetailWithTimer = ({
 				tourName={name}
 				isCombo={isCombo}
 				priceAsString={priceAsString}
-				isSwipeSheetOpen={isOpen}
+				isSwipeSheetOpen={isPaymentDetailsSwipeSheetOpen}
 				openDetailsSwipeSheet={openSwipeSheet}
 				isReserveNowPayLaterSelected={
 					booking?.isReserveNowPayLaterSelected
@@ -82,7 +56,7 @@ export const ItineraryDetailWithTimer = ({
 				isRetryPage
 			/>
 			<ItinerarySwipeSheet
-				isOpen={isOpen}
+				isOpen={isPaymentDetailsSwipeSheetOpen}
 				id={id}
 				imageUrl={imageUrl}
 				tourName={name}

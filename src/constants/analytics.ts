@@ -234,6 +234,9 @@ export const ANALYTICS_PROPERTIES = {
 		RANKING: 'Ranking',
 		LEVEL: 'Level',
 	},
+	USER_CARD_CURRENCY_CHARGE: {
+		IS_DISCOUNTED_TOUR: 'Is Discounted Tour',
+	},
 	PROMPT_TEXT: 'Prompt Text',
 	ERROR_TYPE: 'Error Type',
 	HAS_FREE_GT: 'Has Free GT',
@@ -500,6 +503,9 @@ export const ANALYTICS_EVENTS = {
 		DROPDOWN_SHOWN: 'Header Dropdown Shown',
 		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
 		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
+	},
+	USER_CARD_CURRENCY_CHARGE: {
+		EXPERIMENT_VIEWED: 'Experiment Viewed',
 	},
 };
 

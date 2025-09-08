@@ -4,6 +4,7 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 
 import { BrandLoader } from 'Components/common/brandLoader';
+import { useFetchAndUpdateBreakupStore } from 'Components/common/paymentFields/hooks/useFetchAndUpdateBreakupStore';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
 
@@ -39,6 +40,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			onUrgencyBannerCouponApplied: PropTypes.func,
 			campaignDetails: PropTypes.object,
 			isCancellableTourId: PropTypes.bool,
+			fetchAndUpdateBreakupStore: PropTypes.func,
 		};
 		state = { autoApplied: false, isHOCOSuccessPopupShown: false };
 
@@ -200,11 +202,20 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const { id } = product;
 			onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
 		};
+
+		onCardBinChange = (cardBin: any) => {
+			// @ts-expect-error TS(2339): Property 'fetchAndUpdateBreakupStore' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
+			const { fetchAndUpdateBreakupStore, onCardBinChange } = this.props;
+			onCardBinChange(cardBin);
+			fetchAndUpdateBreakupStore(cardBin);
+		};
+
 		getWrappedComponent = () => (
 			<WrappedComponent
 				{...this.props}
 				onPeopleChange={this.onPeopleChange}
 				onStageChange={this.onStageChange}
+				onCardBinChange={this.onCardBinChange}
 			/>
 		);
 
@@ -228,6 +239,7 @@ const OldCheckoutScreen = propsGetterWrapper(ProductMainCheckout);
 const FunctionalOldCheckoutScreen = (props: any) => {
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl(true);
 	const { selectedTourId } = useBookingState();
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
 
 	return (
 		<OldCheckoutScreen
@@ -235,6 +247,7 @@ const FunctionalOldCheckoutScreen = (props: any) => {
 			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
 				selectedTourId,
 			)}
+			fetchAndUpdateBreakupStore={fetchAndUpdateBreakupStore}
 		/>
 	);
 };

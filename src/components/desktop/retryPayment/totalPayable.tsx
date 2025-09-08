@@ -1,6 +1,7 @@
 import { useCallback } from 'react';
 
 import { Text } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { css } from '@headout/pixie/css';
 
 import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
@@ -15,6 +16,7 @@ import { getBillableCurrencyMessageAndDescription } from '../bookingItineraryCar
 import { billableCurrencyStyles } from '../bookingItineraryCard/components/summary';
 import { useBookingState } from '../bookingItineraryCard/hooks/useBookingState';
 import { useBreakupContext } from '../bookingItineraryCard/hooks/useBreakupContext';
+import { useCardCurrencyCharge } from '../bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 const layout = css({
 	display: 'flex',
@@ -33,6 +35,8 @@ export const TotalPayable = () => {
 		userBillableCurrencyCode,
 		userBillablePriceAsString,
 		userBillableCurrency,
+		userBillablePriceV2,
+		isDiscountedTour,
 	} = useBreakupContext();
 	const { booking } = useBookingState();
 	const { pricePayableToday } = useRnpl();
@@ -40,6 +44,10 @@ export const TotalPayable = () => {
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
 	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
+
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		hasFeeDiscountSection: isDiscountedTour,
+	});
 
 	const getMessageWithTooltip = useCallback(
 		(message: string | null, desc: string) => (
@@ -69,6 +77,9 @@ export const TotalPayable = () => {
 			billableCurrencyCode,
 			billableCurrencyName,
 			billablePriceAsString,
+			userBillablePriceV2,
+			isCardCurrencyChargeEnabled:
+				isCardCurrencyChargeExperimentTreatment,
 		});
 
 	return (
@@ -85,10 +96,15 @@ export const TotalPayable = () => {
 				}`}
 			</Text>
 
-			{(billableCurrencyCode !== currencyCode ||
-				showUserBillableCurrency) &&
-				!booking?.isReserveNowPayLaterSelected &&
-				getMessageWithTooltip(toolTipMessage, toolTipDescription)}
+			<Conditional
+				if={
+					(billableCurrencyCode !== currencyCode ||
+						showUserBillableCurrency) &&
+					!booking?.isReserveNowPayLaterSelected
+				}
+			>
+				{getMessageWithTooltip(toolTipMessage, toolTipDescription)}
+			</Conditional>
 		</div>
 	);
 };

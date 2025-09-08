@@ -39,6 +39,7 @@ import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/commo
 import PromoCode from 'Components/common/promoCode';
 import { ReactMarkdownRenderer } from 'Components/common/reactMarkdownRenderer';
 import { PaxLevelBooster } from 'Components/common/scarcityBoosters/PaxLevelBooster';
+import SkeletonLoader from 'Components/common/skeletonLoader';
 import Timer from 'Components/common/timer';
 import { BookingItineraryCard } from 'Components/desktop/bookingItineraryCard/bookingItineraryCard';
 import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
@@ -1218,6 +1219,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			onSettingCustomPaymentFieldValue,
 			customPaymentFieldValues,
 			booking,
+			onCardBinChange,
+			isCardCurrencyChargeEnabled,
+			isFetchingBreakup,
 		} = this.props;
 		const {
 			forceValidate,
@@ -1235,6 +1239,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			userBillableCurrency,
 			userBillableCurrencyCode,
 			userBillablePriceAsString,
+			userBillablePriceV2,
 		} = this.getProcessedData();
 
 		const {
@@ -1257,6 +1262,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			billableCurrencyCode,
 			billableCurrencyName,
 			billablePriceAsString: billablePriceAsString ?? '',
+			userBillablePriceV2,
+			isCardCurrencyChargeEnabled,
 		});
 
 		return (
@@ -1285,6 +1292,8 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 								paymentMethod !== currentPaymentMethod;
 							const hasSavedCardChanged =
 								savedCardId !== currentSavedCardId;
+
+							onCardBinChange(cardBin ?? '');
 
 							this.setState({
 								paymentMethod,
@@ -1353,38 +1362,50 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 							: pricePayableAsString}
 					</Text>
 				</Container>
-
-				{!showcaseOnlyCurrency &&
-				!booking?.isReserveNowPayLaterSelected &&
-				billableCurrency ? (
+				<Conditional
+					if={
+						!showcaseOnlyCurrency &&
+						!booking?.isReserveNowPayLaterSelected &&
+						billableCurrency
+					}
+				>
 					<Container tailwind='items-center'>
 						<ContainerItem className={tooltipContainerStyles}>
-							<BreakupItemTooltip
-								tooltipHTML={
-									<LP className='block'>
-										{billableCurrency
-											? billableCurrencyToolTipDescription
-											: null}
-									</LP>
-								}
-								tooltipType='billable currency'
-							>
-								<ContainerItem>
-									<div className={billableCurrencyStyles}>
-										<div>
+							{isFetchingBreakup &&
+							isCardCurrencyChargeEnabled ? (
+								<SkeletonLoader
+									width='6.625rem'
+									height='1rem'
+									borderRadius='4px'
+								/>
+							) : (
+								<BreakupItemTooltip
+									tooltipHTML={
+										<LP className='block'>
 											{billableCurrency
-												? billableCurrencyToolTipMessage
+												? billableCurrencyToolTipDescription
 												: null}
+										</LP>
+									}
+									tooltipType='billable currency'
+								>
+									<ContainerItem>
+										<div className={billableCurrencyStyles}>
+											<div>
+												{billableCurrency
+													? billableCurrencyToolTipMessage
+													: null}
+											</div>
+											<div>
+												<CurrencyChangeInfoIcon />
+											</div>
 										</div>
-										<div>
-											<CurrencyChangeInfoIcon />
-										</div>
-									</div>
-								</ContainerItem>
-							</BreakupItemTooltip>
+									</ContainerItem>
+								</BreakupItemTooltip>
+							)}
 						</ContainerItem>
 					</Container>
-				) : null}
+				</Conditional>
 			</>
 		);
 	};

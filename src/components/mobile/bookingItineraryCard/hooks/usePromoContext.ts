@@ -51,7 +51,12 @@ export const usePromoContext = ({
 
 	const onFetchSeatmapBreakup = ({ id, booking, pricing }: any) => {
 		dispatch(
-			fetchSeatmapBreakup({ id, booking, pricing, shouldShowErrorToast }),
+			fetchSeatmapBreakup({
+				id,
+				booking,
+				pricing,
+				shouldShowErrorToast,
+			}),
 		);
 	};
 

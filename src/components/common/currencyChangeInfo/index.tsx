@@ -1,4 +1,5 @@
 import classNames from 'classnames';
+import { CurrencyDecisionSource } from 'src/types/booking';
 
 import { Box, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -38,6 +39,8 @@ export const CurrencyChangeInfo = ({
 		userBillableCurrencyCode,
 		userBillablePriceAsString,
 		userBillableCurrency,
+		userBillablePriceV2,
+		isCardCurrencyChargeExperimentTreatment,
 	} = useBreakupContext({ id });
 
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
@@ -45,6 +48,11 @@ export const CurrencyChangeInfo = ({
 	const { code: currencyCode } = currency ?? {};
 
 	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
+
+	const isCardCurrencyChargeEnabled =
+		isCardCurrencyChargeExperimentTreatment &&
+		userBillablePriceV2?.currencyDecisionSource ===
+			CurrencyDecisionSource.USER_PAYMENT_CARD_COUNTRY;
 
 	const { toolTipMessage: billableCurrencyInfo } =
 		getBillableCurrencyMessageAndDescription({
@@ -56,7 +64,10 @@ export const CurrencyChangeInfo = ({
 			billableCurrencyCode,
 			billableCurrencyName,
 			billablePriceAsString,
+			userBillablePriceV2: userBillablePriceV2,
+			isCardCurrencyChargeEnabled,
 		});
+
 	return (
 		<Conditional
 			if={

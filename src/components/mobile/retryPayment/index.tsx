@@ -15,7 +15,11 @@ import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setPaymentError } from 'Actions/booking';
 
-import { PAYMENT_METHOD, type TPaymentMethod } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	PAYMENT_METHOD,
+	type TPaymentMethod,
+} from 'Constants/constants';
 
 import { useTimer } from './hooks/useTimer';
 import { Banner } from './banner';
@@ -51,6 +55,8 @@ export const RetryPayment = ({
 	const [forceValidate, setForceValidate] = useState(false);
 	const { savedCardDetails, setSavedCardDetails } =
 		useSavedCardStateHandler();
+	const [isPaymentDetailsSwipeSheetOpen, setIsPaymentDetailsSwipeSheetOpen] =
+		useState(false);
 
 	const cancelBooking = () => {
 		trackEvent({
@@ -61,6 +67,33 @@ export const RetryPayment = ({
 		setIsCancelBookingOpen(true);
 	};
 
+	const openSwipeSheet = (position: string) => {
+		trackEvent({
+			eventName: 'Checkout Page CTA Clicked',
+			'CTA Type': 'Expand Details',
+			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
+		});
+		trackEvent({
+			eventName: 'Swipesheet Viewed',
+			'Swipesheet Type': 'Order Details',
+			Position: position,
+			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
+		});
+
+		setIsPaymentDetailsSwipeSheetOpen(true);
+	};
+
+	const closeSwipeSheet = (position: string) => {
+		trackEvent({
+			eventName: 'Swipesheet Closed',
+			'Swipesheet Type': 'Order Details',
+			Position: position,
+			'Page Type': PAGE_TYPE.PAYMENT_RETRY,
+		});
+
+		setIsPaymentDetailsSwipeSheetOpen(false);
+	};
+
 	return (
 		<>
 			<Navbar bookingId={bookingId} cancelBooking={cancelBooking} />
@@ -69,7 +102,14 @@ export const RetryPayment = ({
 				<>
 					<div className={contentWrapper}>
 						<Banner errorMessage={errorMessage} />
-						<ItineraryDetailWithTimer timer={itineraryTimer} />
+						<ItineraryDetailWithTimer
+							timer={itineraryTimer}
+							openSwipeSheet={openSwipeSheet}
+							closeSwipeSheet={closeSwipeSheet}
+							isPaymentDetailsSwipeSheetOpen={
+								isPaymentDetailsSwipeSheetOpen
+							}
+						/>
 						<PaymentSection
 							isReserveNowPayLaterSelected={
 								booking?.isReserveNowPayLaterSelected
@@ -91,6 +131,7 @@ export const RetryPayment = ({
 						isCancelBookingOpen={isCancelBookingOpen}
 						savedCardDetails={savedCardDetails}
 						whatsappOptIn={whatsappOptIn}
+						openSwipeSheet={openSwipeSheet}
 					/>
 				</>
 			</Conditional>

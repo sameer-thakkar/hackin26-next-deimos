@@ -56,6 +56,7 @@ import {
 	setBookingTourId,
 	setBookingVariantId,
 	setCardAddress,
+	setCardBin,
 	setCardCVV,
 	setCardFirst6,
 	setCardHolderName,
@@ -210,6 +211,9 @@ export const mapDispatchToProps = (dispatch: any, ownProps: any) => ({
 	},
 	onCardLast4Change(cardLast4: any) {
 		dispatch(setCardLast4(cardLast4));
+	},
+	onCardBinChange(cardBin: string) {
+		dispatch(setCardBin(cardBin));
 	},
 	onMonthChange(month: any) {
 		dispatch(setCardMonthExpiry(month));

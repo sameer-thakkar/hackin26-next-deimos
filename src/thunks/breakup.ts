@@ -28,12 +28,14 @@ import {
 } from 'Actions/breakup';
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import { setThunkErrorByCategory } from 'Actions/thunkErrors';
+import { getExperiment } from 'Reducers/experiments';
 
 import {
 	COUPON_ERROR,
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const triggerBreakupRequest = async (
 	breakupRequestObject: Exclude<ReturnType<typeof getBreakupRequest>, null> &
@@ -99,6 +101,16 @@ export const fetchBreakup =
 		const product = getProduct(state, id);
 		const breakup = getBreakup(state);
 
+		const isCardCurrencyChargeExperimentEnabled =
+			getExperiment(
+				state,
+				EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
+			) === VARIANTS.TREATMENT;
+
+		const cardBin = isCardCurrencyChargeExperimentEnabled
+			? state?.paymentCard?.cardBin
+			: undefined;
+
 		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
 		const { addOnEnabled, crossSellEnabled } = getProductFeatureFlags(
@@ -114,6 +126,7 @@ export const fetchBreakup =
 					pricing,
 					applyingPromo,
 					breakup,
+					cardBin,
 			  })
 			: getBreakupRequest({
 					id: Number(id),
@@ -125,6 +138,7 @@ export const fetchBreakup =
 						(addOnEnabled || crossSellEnabled) &&
 						fetchBreakupForAllBookings,
 					insuranceConfigs,
+					cardBin,
 			  });
 
 		if (!breakupRequest) return;
@@ -222,6 +236,11 @@ export const fetchSeatmapBreakup =
 
 		const state = getState();
 		const insuranceConfigs = getProduct(state, id)?.insuranceConfigs;
+		const isCardCurrencyChargeExperimentEnabled =
+			getExperiment(
+				state,
+				EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
+			) === VARIANTS.TREATMENT;
 
 		const bookingDetails = getSeatmapBookingDetails({
 			booking,
@@ -230,6 +249,9 @@ export const fetchSeatmapBreakup =
 			applyingPromo: true,
 			insuranceConfigs,
 			flexiCancellationOptInOverride: fetchBreakupWithInsurance,
+			cardBin: isCardCurrencyChargeExperimentEnabled
+				? state?.paymentCard?.cardBin
+				: undefined,
 		});
 		const baseRequest = getPostRequest(bookingDetails);
 		const request = getBaseRequestOptions(state, baseRequest);

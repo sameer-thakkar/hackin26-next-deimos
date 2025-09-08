@@ -34,7 +34,7 @@ export const experimentsReducer = (
 };
 
 export const getExperiment = (state: any, experimentName: string) => {
-	return state?.experiments?.[experimentName];
+	return state?.experiments?.experiments?.[experimentName];
 };
 
 export const getExperiments = (state: any) => {

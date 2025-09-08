@@ -48,6 +48,7 @@ const mappedProps = ({
 	const currency = getCurrency(breakup);
 	const isOpenDated = isTourGroupOpenDated(product);
 	const userCountryCode = getUserGeoLocation(state)?.userCountryCode;
+	const cardBin = state?.paymentCard?.cardBin;
 
 	return {
 		product,
@@ -70,6 +71,7 @@ const mappedProps = ({
 		userCountryCode,
 		selectedVariantId,
 		selectedTourId,
+		cardBin,
 	};
 };
 

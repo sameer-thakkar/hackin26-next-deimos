@@ -1,4 +1,7 @@
+import type { CurrencyDecisionSource } from 'src/types/booking';
 import type { BreakupResponse } from 'src/types/breakup';
+
+import type { UserBillablePriceV2 } from 'Components/desktop/bookingItineraryCard/types';
 
 import { FEE_LABELS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -436,6 +439,15 @@ export const getUserBillablePrice = (breakup: any) =>
 
 export const getUserBillableCurrency = (breakup: any) =>
 	breakup?.userBillablePrice?.currency;
+
+export const getUserBillablePriceV2 = (
+	breakup: any,
+): UserBillablePriceV2 | undefined => breakup?.userBillablePriceV2;
+
+export const getCurrencyDecisionSource = (
+	breakup: any,
+): keyof typeof CurrencyDecisionSource =>
+	breakup?.userBillablePriceV2?.currencyDecisionSource;
 
 // This util evaluates combos with only two tours have exact same selection state
 export const validateComboEqualSelection = (booking: any, pricing: any) => {

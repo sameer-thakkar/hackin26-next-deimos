@@ -51,6 +51,8 @@ import TYPE_LABELS from 'Static/typography/labels';
 import LoginWrapper from '../common/loginWrapper';
 import BreakupItemTooltip from '../common/priceBreakupItemWithTooltip';
 
+import SkeletonLoader from './skeletonLoader';
+
 const ShowInputPromoCodeWrapper = styled.div`
 	margin-top: 0.5rem;
 `;
@@ -290,7 +292,17 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 					{couponError?.error?.message}
 				</Text>
 			);
+		} else if (this.props.breakupFetchingStatus && appliedPromoCode) {
+			return (
+				<SkeletonLoader
+					width='324px'
+					height='24px'
+					borderRadius='4px'
+					margin='8px 0 0 0'
+				/>
+			);
 		}
+
 		return null;
 	}
 

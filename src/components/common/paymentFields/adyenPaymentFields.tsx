@@ -28,6 +28,7 @@ import {
 	SecurityTextWrapper,
 	SecurityWrapper,
 } from 'Components/common/paymentFields/styles';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
@@ -63,6 +64,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { CvvTooltip } from '../paymentMethods/cvvTooltip';
 import type { TGetBookingRequestReturn } from '../productMainCheckout';
 
+import { useFetchAndUpdateBreakupStore } from './hooks/useFetchAndUpdateBreakupStore';
 import { ChallengeModal } from './challengeModal';
 import { FloatingPaymentField } from './floatingPaymentField';
 import type { TPaymentCard } from './interface';
@@ -146,6 +148,19 @@ const AdyenPaymentFields = ({
 	const booking = useSelector((state: RootStateOrAny) =>
 		getBooking(state, id),
 	);
+
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		skipExperimentTracking: true,
+	});
+
+	const isCardCurrencyChargeExperimentTreatmentRef = useRef(
+		isCardCurrencyChargeExperimentTreatment,
+	);
+
+	useEffect(() => {
+		isCardCurrencyChargeExperimentTreatmentRef.current =
+			isCardCurrencyChargeExperimentTreatment;
+	}, [isCardCurrencyChargeExperimentTreatment]);
 
 	const { cardHolderName } = paymentCard;
 
@@ -329,6 +344,8 @@ const AdyenPaymentFields = ({
 
 	const onBrandIdentification = ({ brand }: any) => setBrand(brand);
 
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
+
 	const storeBinValue = ({ binValue }: any) => {
 		if (binValue.length === CARD_BIN_LENGTH) {
 			onCardFirst6Change(binValue);
@@ -361,6 +378,13 @@ const AdyenPaymentFields = ({
 			!!endDigits
 		) {
 			onCardLast4Change(endDigits);
+		}
+
+		if (
+			encryptedFieldName === ADYEN.FIELD_TYPE.CARD_NUMBER &&
+			isCardCurrencyChargeExperimentTreatmentRef.current
+		) {
+			fetchAndUpdateBreakupStore();
 		}
 	};
 

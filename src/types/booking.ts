@@ -173,3 +173,9 @@ export type PickupLocationNote = {
 	content?: string | null;
 	language?: string | null;
 };
+
+export const CurrencyDecisionSource = {
+	IP_COUNTRY: 'IP_COUNTRY',
+	USER_PAYMENT_CARD_COUNTRY: 'USER_PAYMENT_CARD_COUNTRY',
+	TOUR_COUNTRY: 'TOUR_COUNTRY',
+} as const;

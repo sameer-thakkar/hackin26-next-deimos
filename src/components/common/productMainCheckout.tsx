@@ -40,6 +40,7 @@ import {
 	getRetailPriceInUSD,
 	getUserBillableCurrency,
 	getUserBillablePrice,
+	getUserBillablePriceV2,
 	getWalletCreditsUsedForBooking,
 } from 'Utils/breakupUtils';
 import {
@@ -136,6 +137,7 @@ type Props = {
 	onCardNumberChange: (...args: any[]) => any;
 	onCardFirst6Change: (...args: any[]) => any;
 	onCardLast4Change: (...args: any[]) => any;
+	onCardBinChange: (cardBin: string) => void;
 	onMonthChange: (...args: any[]) => any;
 	onYearChange: (...args: any[]) => any;
 	onCVVChange: (...args: any[]) => any;
@@ -158,6 +160,7 @@ type Props = {
 	supportedPaymentMethods?: TSupportedPaymentMethods;
 	paymentGatewayCredentials?: any;
 	customPaymentFieldValues?: any;
+	isCardCurrencyChargeEnabled: boolean;
 	onSettingCustomPaymentFieldValue?: (...args: any[]) => any;
 	fetchUserDetails?: (...args: any[]) => any;
 	onFetchBreakup: (...args: any[]) => any;
@@ -665,6 +668,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			userBillablePrice,
 			userBillableCurrency,
 		);
+		const userBillablePriceV2 = getUserBillablePriceV2(breakup);
 
 		return {
 			product,
@@ -706,6 +710,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			userBillablePrice,
 			userBillablePriceAsString,
 			userBillableCurrencyCode,
+			userBillablePriceV2,
 		};
 	};
 
@@ -871,6 +876,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			customPaymentFieldValues,
 			savedCards,
 			booking,
+			onCardBinChange,
 		} = this.props;
 		const { forceValidate, paymentMethod, savedCardDetails } = this.state;
 
@@ -910,6 +916,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 								cardBin,
 							},
 						});
+
+						// if last selection was card, reset the card bin & breakup store
+						if (
+							(hasPaymentMethodChanged || hasSavedCardChanged) &&
+							currentPaymentMethod === PAYMENT_METHOD.CARD
+						) {
+							onCardBinChange(cardBin ?? '');
+						}
 
 						// Only send the event if there's a change in payment method or saved card
 						if (hasPaymentMethodChanged || hasSavedCardChanged) {

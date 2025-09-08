@@ -17,6 +17,7 @@ import LivePriceDisclaimer from 'Components/common/livePriceDisclaimer';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
 import RenderOneOf from 'Components/common/renderOneOf';
+import SkeletonLoader from 'Components/common/skeletonLoader';
 import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
 
@@ -25,7 +26,7 @@ import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo'
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { getHost } from 'Utils/stateUtils';
+import { getBreakupFetchingStatus, getHost } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 
 import type { TPaymentMethod } from 'Constants/constants';
@@ -40,6 +41,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { useBreakupContext } from '../hooks/useBreakupContext';
+import { useCardCurrencyCharge } from '../hooks/useCardCurrencyCharge';
 import { useSummaryCheckoutContext } from '../hooks/useSummaryCheckoutContext';
 import { useTermsAndConditionContext } from '../hooks/useTermsAndConditionContext';
 import type { SummaryVariant } from '../types';
@@ -211,8 +213,9 @@ export const Summary = ({
 		minNumberofPax,
 		id,
 	});
-	const { host } = useSelector((state: any) => ({
+	const { host, isBreakupLoading } = useSelector((state: any) => ({
 		host: getHost(state),
+		isBreakupLoading: getBreakupFetchingStatus(state),
 	}));
 
 	const {
@@ -224,12 +227,17 @@ export const Summary = ({
 		userBillableCurrencyCode,
 		userBillablePriceAsString,
 		userBillableCurrency,
+		userBillablePriceV2,
 	} = useBreakupContext({ id });
 	const { pricePayableToday: rnplPricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
 	const { code: currencyCode } = currency ?? {};
 	const showUserBillableCurrency = currencyCode !== userBillableCurrencyCode;
+
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		hasFeeDiscountSection,
+	});
 
 	const { showTermsSection } = useTermsAndConditionContext({ id });
 
@@ -250,20 +258,32 @@ export const Summary = ({
 		vendorIds: Array.isArray(vendorIds) ? vendorIds : [vendorIds],
 	});
 
-	const getMessageWithTooltip = (message: string | null, desc: string) => (
-		<PriceBreakupItemTooltip
-			tooltipHTML={<LP className='block'>{desc}</LP>}
-			tooltipType='billable currency'
-			trackMultiple
-		>
-			<div className={billableCurrencyStyles}>
-				<div>{message}</div>
-				<div>
-					<CurrencyChangeInfoIcon />
+	const getMessageWithTooltip = (message: string | null, desc: string) => {
+		if (isBreakupLoading && isCardCurrencyChargeExperimentTreatment) {
+			return (
+				<SkeletonLoader
+					width='6.625rem'
+					height='1rem'
+					borderRadius='4px'
+				/>
+			);
+		}
+
+		return (
+			<PriceBreakupItemTooltip
+				tooltipHTML={<LP className='block'>{desc}</LP>}
+				tooltipType='billable currency'
+				trackMultiple
+			>
+				<div className={billableCurrencyStyles}>
+					<div>{message}</div>
+					<div>
+						<CurrencyChangeInfoIcon />
+					</div>
 				</div>
-			</div>
-		</PriceBreakupItemTooltip>
-	);
+			</PriceBreakupItemTooltip>
+		);
+	};
 
 	const getVendorDetailsWithTooltip = () => (
 		<div className={partnerInfoLabel}>
@@ -348,6 +368,9 @@ export const Summary = ({
 			billableCurrencyName,
 			billablePriceAsString,
 			isPayLater: !!isReserveNowPayLaterSelected,
+			userBillablePriceV2,
+			isCardCurrencyChargeEnabled:
+				isCardCurrencyChargeExperimentTreatment,
 		});
 
 	return (

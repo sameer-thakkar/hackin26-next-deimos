@@ -3,6 +3,7 @@ import { useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Image from 'next/image';
 import cookie from 'nookies';
+import { CurrencyDecisionSource } from 'src/types/booking';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
 
@@ -14,6 +15,7 @@ import { CheckoutLikelyToSellBooster } from 'Components/common/scarcityBoosters/
 import { CheckoutTicketsLeftBooster } from 'Components/common/scarcityBoosters/CheckoutTicketsLeftBooster';
 import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 import { Navbar } from 'Components/mobile/bookingItineraryCard/components/navbar';
 import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDetails';
 
@@ -25,10 +27,12 @@ import {
 	useScarcityBoosters,
 } from 'Hooks/useScarcityBoosters';
 import { trackEvent } from 'Utils/analytics';
+import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import {
 	getBooking,
 	getBookingTgids,
+	getBreakup,
 	getPricing,
 	getSandboxID,
 	getSelectedDate,
@@ -41,6 +45,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
+import { CardCurrencyChangeInfo } from './components/CardCurrencyChangeInfo';
 import { DiscountBlockWithTransition } from './components/discountBlock';
 import { ItineraryDetails } from './components/itineraryDetails';
 import { PriceDetailWithTransition } from './components/priceDetail';
@@ -167,6 +172,17 @@ export const BookingItineraryCard = ({
 			rootMargin,
 		},
 	});
+	const currencyDecisionSource = useSelector((state: any) =>
+		getCurrencyDecisionSource(getBreakup(state)),
+	);
+	const isCurrencyDecisionSourceCardCountry =
+		currencyDecisionSource ===
+		CurrencyDecisionSource.USER_PAYMENT_CARD_COUNTRY;
+
+	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+		hasFeeDiscountSection: !!priceSavedAsString,
+	});
+
 	const { imageUrl, name } = getBookingCardInfo();
 	const paymentButton = renderPaymentButton();
 	const { bookingTgids } = useSelector(state => ({
@@ -326,11 +342,24 @@ export const BookingItineraryCard = ({
 			</RenderOneOf>
 			<Conditional if={!!paymentButton}>
 				<FixedContainer $isKeyBoardOpen={isKeyBoardOpen}>
-					<Conditional if={!!priceSavedAsString && !isOutOfView}>
+					<RenderOneOf
+						positionalConditions={[
+							isCurrencyDecisionSourceCardCountry &&
+								isCardCurrencyChargeExperimentTreatment,
+							!!priceSavedAsString &&
+								!isOutOfView &&
+								!isCurrencyDecisionSourceCardCountry,
+						]}
+						noDefault
+					>
+						<CardCurrencyChangeInfo
+							openSwipeSheet={() => openSwipeSheet('bottom')}
+						/>
 						<DiscountBlockWithTransition
 							priceSavedAsString={priceSavedAsString}
 						/>
-					</Conditional>
+					</RenderOneOf>
+
 					<ButtonContainer className='checkout-confirm-container'>
 						<PriceDetailWithTransition
 							onClick={openSwipeSheet}
