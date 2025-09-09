@@ -1,6 +1,7 @@
 import type { RootStateOrAny } from 'react-redux';
 
 import { notify } from 'Components/common/notify';
+import { getTourGroupIdFromState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
@@ -23,6 +24,7 @@ export interface TTourIdRequestTypes {
 interface TfetchCheckoutMetadataParams {
 	id: string;
 	requestArray: Array<TTourIdRequestTypes>;
+	additionalParams?: Record<string, any>;
 }
 
 export const triggerFetchCancellationPolicy = ({
@@ -61,9 +63,14 @@ export const fetchCheckoutMetadata =
 			return Promise.resolve();
 		dispatch(requestCheckoutMetadata({ id }));
 
+		const tourGroupId = id ?? getTourGroupIdFromState(getState());
+
 		return triggerFetchCancellationPolicy({
 			requestArray,
 			state: getState(),
+			additionalParams: {
+				tourGroupId,
+			},
 		})
 			.then(response => response.json())
 			.then(json => {
