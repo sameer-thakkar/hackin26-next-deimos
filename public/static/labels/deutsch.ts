@@ -729,7 +729,7 @@ export const DE = {
 		'Bitte gültige Zeichen eingeben (ungültig: {0})',
 
 	CPUD_DROPDOWN_HELP: 'Option suchen oder auswählen',
-	CPUD_NAME_HELPER_TEXT: 'wie auf dem Ausweis angegeben',
+	CPUD_NAME_HELPER_TEXT: 'Wie auf dem Ausweis angegeben',
 	USER_FIELDS_NAME_DESCRIPTION: 'Wie auf dem Ausweis angegeben',
 
 	USER_FIELDS_UNQIUE_NAME: 'Bitte für jeden Gast einen Namen angeben',
