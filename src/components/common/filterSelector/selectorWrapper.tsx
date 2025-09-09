@@ -8,6 +8,7 @@ import {
 import { useDispatch, useSelector } from 'react-redux';
 
 import { Dropdown, Text } from '@headout/eevee';
+import { Conditional } from '@headout/espeon/components/common/Conditional';
 import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css, cx } from '@headout/pixie/css';
 
@@ -25,6 +26,11 @@ import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { getPropertyTypeToPropertyValueMap } from 'Utils/additionaPropertyUtils';
 import { trackEvent } from 'Utils/analytics';
 import {
+	checkNonFilterToursExist,
+	getFilterVsTourIdMapping,
+} from 'Utils/bookingFlowUtils';
+import { getPriceFetchingStatusByProductId } from 'Utils/pricingUtils';
+import {
 	getPropertyTypeLocalisation,
 	getPropertyValueLocalisation,
 	isFilterPropertiesFlow,
@@ -35,8 +41,6 @@ import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
 import { setBookingFilterValue } from 'Actions/booking';
 
 import { strings } from 'Constants/strings';
-
-import Conditional from '../conditional';
 
 import { useFiltersData } from './useFiltersData';
 
@@ -52,6 +56,7 @@ export const FilterSelectorWrapper = ({
 
 	const {
 		pricing,
+		isPricingFetchInProgress,
 		product,
 		booking: {
 			selectedDate,
@@ -61,6 +66,10 @@ export const FilterSelectorWrapper = ({
 	} = useSelector(state => ({
 		pricing: getPricing(state, id),
 		booking: getBooking(state, id),
+		isPricingFetchInProgress: getPriceFetchingStatusByProductId(
+			state,
+			Number(id),
+		),
 		product: getProduct(state, id),
 	}));
 	const { priorityFilterType = '' } = usePriorityFilter({ id });
@@ -102,7 +111,7 @@ export const FilterSelectorWrapper = ({
 		onTourClick,
 	});
 
-	const isSingleLanguage = useMemo(() => {
+	const isSingleFilter = useMemo(() => {
 		const filterTypeVsFilterValueMap =
 			getPropertyTypeToPropertyValueMap(product);
 		return filterTypeVsFilterValueMap[priorityFilterType].length === 1;
@@ -142,7 +151,38 @@ export const FilterSelectorWrapper = ({
 		toggleErrorState(false);
 	}, [selectedDate]);
 
-	const langList = (
+	useEffect(() => {
+		const filterVsTourIdMapping = getFilterVsTourIdMapping({
+			pricing,
+			filterType: priorityFilterType,
+		});
+		const isSingleFilterVariant =
+			filterVsTourIdMapping[filterSelected]?.length === 1 &&
+			!checkNonFilterToursExist({
+				pricing,
+				filterType: priorityFilterType,
+			});
+		const selectedFilterTourId = filterVsTourIdMapping[filterSelected]?.[0];
+
+		if (
+			isSingleFilterVariant &&
+			filterSelected &&
+			!isPricingFetchInProgress &&
+			selectedDate &&
+			pricing?.inventoryMapByDate?.[selectedDate] &&
+			!pricing?.inventoryMapByTourDate?.[selectedFilterTourId]?.[
+				selectedDate
+			]
+		)
+			dispatch(
+				setBookingFilterValue({
+					id,
+					filterValue: null,
+				}),
+			);
+	}, [selectedDate, isPricingFetchInProgress]);
+
+	const filterList = (
 		<FilterList
 			selectByDefault
 			id={id}
@@ -162,7 +202,7 @@ export const FilterSelectorWrapper = ({
 		/>
 	);
 
-	if (isSingleLanguage) return langList;
+	if (isSingleFilter) return filterList;
 
 	return (
 		<SelectorWrapper>
@@ -225,7 +265,7 @@ export const FilterSelectorWrapper = ({
 					data-qa-marker='select-page-language-selection-dropdown-menu'
 					avoidCollisions={false}
 				>
-					{langList}
+					{filterList}
 				</Dropdown.Content>
 			</Dropdown.Root>
 		</SelectorWrapper>
