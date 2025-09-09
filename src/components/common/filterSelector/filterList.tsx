@@ -19,6 +19,7 @@ import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getPropertyValueLocalisation } from 'Utils/productUtils';
 import {
 	getBooking,
+	getCurrentLanguageCode,
 	getPricing,
 	getProduct,
 	getSelectedDate,
@@ -48,6 +49,9 @@ export const FilterList = ({
 	isDesktop,
 }: commonProps) => {
 	const dispatch = useDispatch();
+	const currentLanguageCode = useSelector(state =>
+		getCurrentLanguageCode(state),
+	);
 
 	const setClosestAvailableDate = useCallback(
 		({ id, date }: { id: string; date: string }) => {
@@ -107,7 +111,7 @@ export const FilterList = ({
 			notify.show({
 				text: `${strings.VP_DATE_CHANGED} ${getHumanReadableDate(
 					closestAvailableStrDate,
-					lang,
+					currentLanguageCode,
 					'MMMM DD',
 				)}`,
 				type: 'warning',
@@ -132,7 +136,7 @@ export const FilterList = ({
 				date: closestAvailableStrDate,
 			});
 		},
-		[id, selectedDate, setClosestAvailableDate],
+		[id, selectedDate, setClosestAvailableDate, currentLanguageCode],
 	);
 
 	useEffect(() => {
