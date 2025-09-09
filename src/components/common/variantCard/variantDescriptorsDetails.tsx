@@ -327,7 +327,9 @@ const Content = ({
 
 	const cancellableUpToHours = useMemo(() => {
 		if (!cancellableUpToMax && cancellableUpToMax !== 0) return null;
-		return getDurationInHours(cancellableUpToMax);
+		const durationInHours = getDurationInHours(cancellableUpToMax);
+		if (typeof durationInHours !== 'number') return 0;
+		return durationInHours;
 	}, [cancellableUpToMax]);
 
 	const {

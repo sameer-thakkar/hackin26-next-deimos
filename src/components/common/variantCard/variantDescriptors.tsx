@@ -207,7 +207,7 @@ const VariantDescriptors = ({
 			</Box>
 			{/* Details Modal / Swipesheet */}
 			{typeof window !== 'undefined' &&
-				showVariantDescriptors &&
+				(showVariantDescriptors || showRnplDescriptor) &&
 				createPortal(
 					<VariantDescriptorsDetails
 						open={isVariantDescriptorsOpen}
