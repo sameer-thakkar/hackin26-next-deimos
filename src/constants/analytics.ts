@@ -236,6 +236,9 @@ export const ANALYTICS_PROPERTIES = {
 	},
 	USER_CARD_CURRENCY_CHARGE: {
 		IS_DISCOUNTED_TOUR: 'Is Discounted Tour',
+		SELECTED_CURRENCY: 'Selected Currency',
+		PAYABLE_CURRENCY: 'Payable Currency',
+		DECISION_SOURCE: 'Decision Source',
 	},
 	PROMPT_TEXT: 'Prompt Text',
 	ERROR_TYPE: 'Error Type',
