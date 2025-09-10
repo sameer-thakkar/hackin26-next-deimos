@@ -4171,8 +4171,8 @@ export const POMPEII_CHECK_IN_URL = (bookingId: string) =>
  * This is part of proj-visa-card-discounts project.
  */
 export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
-	/** Visa Card Discount Code and the allowed bins */
-	HOVISA20: ['472643', '476641', '473731'],
+	/** Card Discount Code and the allowed bins */
+	HOHDFC20: ['472643', '476641', '473731'],
 };
 export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
 
