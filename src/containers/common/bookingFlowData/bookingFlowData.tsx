@@ -36,6 +36,7 @@ import {
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
 import { getPostRequest } from 'Utils/fetchUtils';
+import { isHeadoutHost } from 'Utils/hostUtils';
 import { write } from 'Utils/localStorageUtils';
 import { log } from 'Utils/logUtils';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
@@ -673,7 +674,8 @@ class BookingFlowData extends Component<
 			!pricing ||
 			!stage ||
 			shouldHideHeader.includes(stage) ||
-			booking?.isSelectPageExperimentalFlow?.mweb
+			(booking?.isSelectPageExperimentalFlow?.mweb &&
+				!isHeadoutHost(host))
 		) {
 			return null;
 		}

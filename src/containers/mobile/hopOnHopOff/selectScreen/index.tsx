@@ -202,7 +202,7 @@ const HopOnHopOffSelectScreenMobile = ({
 	return (
 		<div
 			className={css({
-				paddingTop: '57px',
+				paddingTop: !isHeadoutHost(host) ? '57px' : 0,
 				paddingBottom: isHeadoutHost(host)
 					? bottomBarIn
 						? '88px'
