@@ -52,7 +52,7 @@ import { getSectionContainerId } from 'Utils/cityUtils';
 import {
 	getAboutSectionPoiInfo,
 	getBreadcrumbsForCollectionPage,
-	isValidTTDParams,
+	isValidUTM,
 	mapDispatchToProps,
 	mapStateToProps,
 	shouldShowCollectionRating,
@@ -701,7 +701,7 @@ const CollectionsPage = ({
 
 	let highlightTGID;
 
-	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+	if (isValidUTM(product_id, utm_source, utm_medium)) {
 		highlightTGID = Number(product_id);
 	}
 

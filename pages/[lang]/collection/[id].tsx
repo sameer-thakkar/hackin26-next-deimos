@@ -25,7 +25,7 @@ import {
 	getQueryParamsFromPath,
 	isNoIndex,
 	isOldQueryParameter,
-	isValidTTDParams,
+	isValidUTM,
 	removeCategoryDefaultParamsKeys,
 	shouldShowCollectionRating,
 } from 'Utils/collectionsUtils';
@@ -616,7 +616,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	const { product_id, utm_source, utm_medium } = query;
 
-	if (isValidTTDParams(product_id, utm_source, utm_medium)) {
+	if (isValidUTM(product_id, utm_source, utm_medium)) {
 		pagePromisesList.push(
 			store.dispatch(
 				fetchProductCards({

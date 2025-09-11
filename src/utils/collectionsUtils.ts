@@ -729,12 +729,20 @@ export const getCollectionSitemapBaseHref = ({
 	}`;
 };
 
-export const isValidTTDParams = (
+export const isValidUTM = (
 	productId: string | number,
 	utmSource: string,
 	utmMedium: string,
 ) => {
-	return productId && utmSource === 'google' && utmMedium === 'ttd';
+	if (!productId) return false;
+	switch (utmSource) {
+		case 'google':
+			return utmMedium === 'ttd';
+		case 'facebook':
+			return utmMedium === 'cpc';
+		default:
+			return false;
+	}
 };
 
 export const getTopCollectionIds = (
