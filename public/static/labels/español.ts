@@ -3806,11 +3806,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
 	SEATS_INFO: 'Información sobre los asientos',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Reunirse en en:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Información sobre el punto de salida',
@@ -3848,4 +3846,19 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			READ_LESS: 'Leer menos',
 		},
 	},
+
+	BETWEEN: 'Entre',
+	CANCEL_FREE_TILL_START:
+		'Cancela gratis hasta justo antes de que empiece la experiencia',
+	CANCEL_FREE_UNTIL: 'Cancela gratis hasta el',
+	CANCEL_FREE: 'Cancelar gratis',
+	UNTIL: 'hasta el',
+	BNPL_DESCRIPTION:
+		'Reserva hoy tu plaza sin coste alguno. Cancela gratuitamente hasta {0} horas antes del inicio de tu experiencia. Puedes seleccionar esta opción durante el pago.',
+	MEETING_POINT_DETAILS:
+		'Los detalles del punto de encuentro se comparten al finalizar la compra',
+	PICKUP_AVAILABLE: 'Traslado disponible',
+	STAY_UNTIL_CLOSING: 'Explora hasta el cierre a las',
+	PICKUP_DESCRIPTION:
+		'Puedes seleccionar el punto de salida que prefieras al finalizar la compra.',
 };

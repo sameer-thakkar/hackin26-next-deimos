@@ -2189,11 +2189,9 @@ export const TR = {
 	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Şurada buluş in:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Servis hizmeti detayları',
@@ -2238,4 +2236,17 @@ export const TR = {
 			READ_LESS: 'Daha az görüntüle',
 		},
 	},
+	BETWEEN: 'Between',
+	CANCEL_FREE_TILL_START:
+		'Cancel for free until right before the experience starts',
+	CANCEL_FREE_UNTIL: 'Cancel for free until',
+	CANCEL_FREE: 'Cancel for free',
+	UNTIL: 'until',
+	BNPL_DESCRIPTION:
+		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
+	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	PICKUP_AVAILABLE: 'Pickup available',
+	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
+	PICKUP_DESCRIPTION:
+		'You can select your preferred pickup point at checkout.',
 };

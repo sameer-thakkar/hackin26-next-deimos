@@ -2206,11 +2206,9 @@ export const PL = {
 		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
 		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
 	},
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Spotkaj się w w:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Szczegóły odbioru',
@@ -2254,4 +2252,19 @@ export const PL = {
 			READ_LESS: 'Czytaj mniej',
 		},
 	},
+
+	BETWEEN: 'Pomiędzy',
+	CANCEL_FREE_TILL_START:
+		'Anuluj bezpłatnie do momentu przed rozpoczęciem wycieczki',
+	CANCEL_FREE_UNTIL: 'Anuluj za darmo do',
+	CANCEL_FREE: 'Anuluj za darmo',
+	UNTIL: 'do',
+	BNPL_DESCRIPTION:
+		'Zarezerwuj miejsce już dziś bez ponoszenia kosztów. Anuluj bezpłatnie do {0} godzin przed rozpoczęciem wycieczki. Możesz wybrać tę opcję podczas finalizacji zamówienia.',
+	MEETING_POINT_DETAILS:
+		'Szczegóły dotyczące miejsca spotkania udostępniane podczas finalizacji zamówienia',
+	PICKUP_AVAILABLE: 'Dostępny odbiór',
+	STAY_UNTIL_CLOSING: 'Zostań i zwiedzaj aż do zamknięcia o',
+	PICKUP_DESCRIPTION:
+		'Możesz wybrać preferowany punkt odbioru podczas finalizacji zamówienia.',
 };

@@ -3745,11 +3745,9 @@ export const DE = {
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
 	SEATS_INFO: 'Informationen zu den Sitzplätzen',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Treffen bei in:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Angaben zur Abholung',
@@ -3794,4 +3792,17 @@ export const DE = {
 			READ_LESS: 'Weniger lesen',
 		},
 	},
+
+	BETWEEN: 'Zwischen {time} und {time}',
+	CANCEL_FREE_TILL_START: 'Kostenlos stornieren bis kurz vor Erlebnisbeginn',
+	CANCEL_FREE_UNTIL: 'Kostenlos stornieren bis zum ',
+	CANCEL_FREE: 'Kostenlos stornieren',
+	UNTIL: 'bis',
+	BNPL_DESCRIPTION:
+		'Sichern Sie sich noch heute kostenfrei Ihren Platz. Bis zu {0} Stunden vor Erlebnisbeginn können Sie kostenlos stornieren. Diese Option können Sie beim Bezahlen auswählen.',
+	MEETING_POINT_DETAILS: 'Details zum Treffpunkt erhalten Sie beim Bezahlen',
+	PICKUP_AVAILABLE: 'Abholung verfügbar',
+	STAY_UNTIL_CLOSING: 'Erkunden Sie bis zur Schließung um',
+	PICKUP_DESCRIPTION:
+		'Wählen Sie Ihren gewünschten Abholort beim Bezahlen aus.',
 };

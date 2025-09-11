@@ -3807,11 +3807,9 @@ export const IT = {
 	},
 	MIN_PAX_ERROR: 'Seleziona almeno {0} persone per questa esperienza',
 	SEATS_INFO: 'Informazioni sui posti a sedere',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Incontrarsi a in:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Dettagli del prelievo',
@@ -3858,4 +3856,19 @@ export const IT = {
 			READ_LESS: 'Leggi di meno',
 		},
 	},
+
+	BETWEEN: 'Tra le ore {time} e le ore {time}',
+	CANCEL_FREE_TILL_START:
+		"Cancella gratis fino a poco prima dell'inizio dell'esperienza",
+	CANCEL_FREE_UNTIL: 'Cancella gratis fino al giorno',
+	CANCEL_FREE: 'Cancella gratis',
+	UNTIL: 'fino al',
+	BNPL_DESCRIPTION:
+		"Blocca il tuo posto a costo zero oggi stesso. Cancella gratuitamente fino a {0} ore prima dell'inizio dell'esperienza. Puoi selezionare questa opzione durante il checkout.",
+	MEETING_POINT_DETAILS:
+		"I dettagli del punto d'incontro vengono condivisi al momento del pagamento",
+	PICKUP_AVAILABLE: 'Prelievo disponibile',
+	STAY_UNTIL_CLOSING: 'Rimani fino alla chiusura, alle',
+	PICKUP_DESCRIPTION:
+		'Puoi selezionare il punto di prelievo che preferisci al momento del pagamento.',
 };

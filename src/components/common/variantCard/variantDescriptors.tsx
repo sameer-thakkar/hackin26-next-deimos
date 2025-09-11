@@ -42,6 +42,7 @@ const VariantDescriptors = ({
 		servicePoints,
 		cancellable,
 		showRnplDescriptor,
+		isPickupEnabled,
 	} = useVariantDescriptors({ tourId });
 
 	const [isVariantDescriptorsOpen, setIsVariantDescriptorsOpen] =
@@ -66,6 +67,10 @@ const VariantDescriptors = ({
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
 			) === VARIANTS.TREATMENT,
 	);
+
+	const pickupDescriptor = isPickupEnabled
+		? strings?.PICKUP_AVAILABLE
+		: strings?.MEETING_POINT;
 
 	return (
 		<>
@@ -96,7 +101,7 @@ const VariantDescriptors = ({
 							svg={SvgShieldTickFilled}
 							width={12}
 							height={13}
-							ariaLabel='Cancel for free'
+							ariaLabel={strings?.CANCEL_FREE}
 							className={css({
 								color: 'semantic.surface.dark.success.1',
 							})}
@@ -104,19 +109,21 @@ const VariantDescriptors = ({
 						<Text
 							as='span'
 							color='semantic.text.grey.2'
-							textStyle='ui.label.small.heavy'
+							textStyle='ui.label.small'
 						>
-							Cancel for free
-						</Text>
-						<Conditional if={Boolean(cancellableUpToDateString)}>
 							<Text
 								as='span'
 								color='semantic.text.grey.2'
-								textStyle='ui.label.small'
+								textStyle='ui.label.small.heavy'
 							>
-								{` till ${cancellableUpToDateString}`}
+								{strings?.CANCEL_FREE}
 							</Text>
-						</Conditional>
+							<Conditional
+								if={Boolean(cancellableUpToDateString)}
+							>
+								{` ${strings?.UNTIL} ${cancellableUpToDateString}`}
+							</Conditional>
+						</Text>
 					</Box>
 				</Conditional>
 
@@ -127,7 +134,7 @@ const VariantDescriptors = ({
 							svg={Clock}
 							width={12}
 							height={12}
-							ariaLabel='Duration'
+							ariaLabel={strings?.DURATION}
 						/>
 						<Text
 							color='semantic.text.grey.2'
@@ -164,7 +171,10 @@ const VariantDescriptors = ({
 							svg={ChevronRight}
 							width={12}
 							height={12}
-							ariaLabel='Meeting Points'
+							ariaLabel={
+								strings?.RESERVE_NOW_PAY_LATER
+									?.BOOK_NOW_PAY_LATER
+							}
 							className={css({
 								marginLeft: '-space.4',
 							})}
@@ -184,20 +194,20 @@ const VariantDescriptors = ({
 							svg={Location}
 							width={12}
 							height={12}
-							ariaLabel='Meeting Points'
+							ariaLabel={pickupDescriptor}
 						/>
 						<Text
 							as='span'
 							color='semantic.text.grey.2'
 							textStyle='ui.label.small'
 						>
-							{strings?.MEETING_POINT}
+							{pickupDescriptor}
 						</Text>
 						<Icon
 							svg={ChevronRight}
 							width={12}
 							height={12}
-							ariaLabel='Meeting Points'
+							ariaLabel={pickupDescriptor}
 							className={css({
 								marginLeft: '-space.4',
 							})}

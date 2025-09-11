@@ -3866,11 +3866,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	MIN_PAX_ERROR:
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
 	SEATS_INFO: 'Informations sur les places assises',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Rendez-vous à dans:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Détails de la prise en charge',
@@ -3916,4 +3914,19 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			READ_LESS: 'Lire moins',
 		},
 	},
+
+	BETWEEN: 'Entre {time} – {time}',
+	CANCEL_FREE_TILL_START:
+		'Vous pouvez annuler gratuitement jusqu’à l’approche du début de l’expérience.',
+	CANCEL_FREE_UNTIL: "Annulez gratuitement jusqu'au",
+	CANCEL_FREE: 'Annuler gratuitement',
+	UNTIL: "jusqu'au",
+	BNPL_DESCRIPTION:
+		"Réservez aujourd'hui gratuitement. Annulez gratuitement jusqu'à {0} heures avant le début de votre expérience. Vous pouvez sélectionner cette option lors du paiement.",
+	MEETING_POINT_DETAILS:
+		'Les détails du point de rendez-vous sont précisés lors du paiement.',
+	PICKUP_AVAILABLE: 'Prise en charge possible',
+	STAY_UNTIL_CLOSING: "Restez et explorez jusqu'à la fermeture à",
+	PICKUP_DESCRIPTION:
+		'Vous pouvez choisir votre point de prise en charge au moment du paiement.',
 };

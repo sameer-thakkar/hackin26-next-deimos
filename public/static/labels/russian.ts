@@ -2203,11 +2203,9 @@ export const RU = {
 		GUESTS_WORLDWIDE: 'гостям со всего света',
 		HEAR_FROM_OUR_GUESTS: 'Вот что они рассказали',
 	},
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Встретиться в в:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Информация о месте встречи',
@@ -2252,4 +2250,18 @@ export const RU = {
 			READ_LESS: 'Читать меньше',
 		},
 	},
+
+	BETWEEN: 'Между {временем} - {временем}',
+	CANCEL_FREE_TILL_START: 'Отмените бесплатно до самого начала мероприятия',
+	CANCEL_FREE_UNTIL: 'Отмените бесплатно до',
+	CANCEL_FREE: 'Отмените бесплатно',
+	UNTIL: 'до',
+	BNPL_DESCRIPTION:
+		'Сохраните ваше место бесплатно уже сегодня. Отмените бесплатно за {0} часов до начала мероприятия. Вы можете выбрать эту опцию во время оформления заказа.',
+	MEETING_POINT_DETAILS:
+		'Информация о месте встречи сообщается при выезде из отеля',
+	PICKUP_AVAILABLE: 'Доступна опция подбора',
+	STAY_UNTIL_CLOSING: 'Оставайтесь и исследуйте до закрытия в',
+	PICKUP_DESCRIPTION:
+		'Вы можете выбрать желаемый пункт подбора во время оформления заказа.',
 };

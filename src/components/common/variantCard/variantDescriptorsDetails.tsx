@@ -1,5 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
 import { Box, Icon, Link, Text } from '@headout/eevee';
@@ -24,8 +25,7 @@ import type { TServicePoint } from 'Hooks/useVariantDescriptors';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { getCurrency } from 'Utils/breakupUtils';
-import { getDurationInHours } from 'Utils/dateUtils';
-import { formatPrice } from 'Utils/gen';
+import { getDurationInHours, getHumanReadableDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 
 import { getExperiment } from 'Reducers/experiments';
@@ -160,17 +160,24 @@ const MeetingPointRow = ({
 				<Box
 					className={css({
 						display: 'flex',
-						flexDirection: 'row',
+						flexDirection: 'column',
 						gap: 'space.1',
 						flex: 1,
 					})}
 				>
 					<Text
 						as='span'
+						textStyle='ui.label.medium.heavy'
+						color='semantic.text.grey.2'
+					>
+						{strings?.PICKUP_AVAILABLE}
+					</Text>
+					<Text
+						as='span'
 						textStyle='ui.label.medium'
 						color='semantic.text.grey.2'
 					>
-						{strings?.PICKUP_ON_NEXT_STEP}
+						{strings?.PICKUP_DESCRIPTION}
 					</Text>
 				</Box>
 				<Box
@@ -186,7 +193,7 @@ const MeetingPointRow = ({
 						textStyle='ui.label.medium'
 						color='semantic.text.grey.2'
 					>
-						{strings?.MEETING_POINT_ON_NEXT_STEP}
+						{strings?.MEETING_POINT_DETAILS}
 					</Text>
 				</Box>
 				<Box
@@ -234,7 +241,11 @@ const MeetingPointRow = ({
 				</Box>
 			</RenderOneOf>
 			<Conditional
-				if={Boolean(!hasMultiplePoints && firstPoint?.googleMapLink)}
+				if={Boolean(
+					!hasMultiplePoints &&
+						firstPoint?.googleMapLink &&
+						!isPickupEnabled,
+				)}
 			>
 				<Icon
 					svg={SvgDirectionalArrowTopRight}
@@ -314,6 +325,8 @@ const Content = ({
 }: {
 	tourId: string | number | null | undefined;
 }) => {
+	const router = useRouter();
+	const lang = (router.locale || 'en') as string;
 	const currency = useSelector((state: any) => getCurrency(state));
 	const {
 		inventoryType,
@@ -323,6 +336,7 @@ const Content = ({
 		cancellable,
 		showRnplDescriptor,
 		isPickupEnabled,
+		cancellableUpToMinDate,
 	} = useVariantDescriptors({ tourId });
 
 	const cancellableUpToHours = useMemo(() => {
@@ -340,8 +354,8 @@ const Content = ({
 		if (!inventoryType || !durationValue) return {};
 		if (inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION) {
 			return {
-				durationLabel: `Enter anytime between ${durationValue}`,
-				durationDescriptor: durationValue,
+				durationLabel: strings?.NEW_SELECT_PAGE?.VISIT_ANYTIME,
+				durationDescriptor: `${strings?.BETWEEN} | ${durationValue}`,
 				isDescriptionPrimary: false,
 			};
 		} else if (
@@ -356,8 +370,8 @@ const Content = ({
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
 		) {
 			return {
-				durationLabel: strings?.VPVS_CLOSES_AT?.split(':')[0],
-				durationDescriptor: durationValue,
+				durationLabel: strings?.VOUCHER?.GRID?.CLOSING_TIME,
+				durationDescriptor: `${strings?.STAY_UNTIL_CLOSING} ${durationValue}`,
 			};
 		}
 		return {};
@@ -370,6 +384,20 @@ const Content = ({
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
 			) === VARIANTS.TREATMENT,
 	);
+
+	const cancelableDescriptor = useMemo(() => {
+		if (!cancellable) return null;
+		if (cancellableUpToHours === 0) {
+			return strings?.CANCEL_FREE_TILL_START;
+		}
+		if (cancellableUpToMinDate)
+			return `${strings?.CANCEL_FREE_UNTIL} ${getHumanReadableDate(
+				cancellableUpToMinDate,
+				lang,
+				'MMM DD, YYYY',
+			)}`;
+		return null;
+	}, [cancellable, cancellableUpToHours, cancellableUpToMinDate, lang]);
 
 	return (
 		<Box
@@ -395,14 +423,7 @@ const Content = ({
 						label={strings?.PPD_FREE_CANCEL}
 						iconColor='semantic.surface.dark.success.1'
 						iconBackgroundColor='semantic.surface.light.success.1'
-						description={
-							cancellableUpToHours || cancellableUpToHours === 0
-								? strings?.formatString(
-										strings?.PPD_FREE_CANCEL_DESCRIPTION,
-										cancellableUpToHours,
-								  )
-								: null
-						}
+						description={cancelableDescriptor}
 					/>
 				</Conditional>
 
@@ -427,8 +448,7 @@ const Content = ({
 							strings?.RESERVE_NOW_PAY_LATER?.BOOK_NOW_PAY_LATER
 						}
 						description={strings?.formatString(
-							strings?.RESERVE_NOW_PAY_LATER?.KNOW_MORE_DETAILS,
-							formatPrice(0, currency),
+							strings?.BNPL_DESCRIPTION,
 							cancellableUpToHours,
 						)}
 					/>

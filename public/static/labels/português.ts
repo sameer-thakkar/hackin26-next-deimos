@@ -3824,11 +3824,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 	SEATS_INFO: 'Informações sobre os lugares',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Encontrar-se em em:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Detalhes de embarque',
@@ -3875,4 +3873,19 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			READ_LESS: 'Leia menos',
 		},
 	},
+
+	BETWEEN: 'Entre',
+	CANCEL_FREE_TILL_START:
+		'Cancele gratuitamente até pouco antes do início da experiência',
+	CANCEL_FREE_UNTIL: 'Cancele gratuitamente até',
+	CANCEL_FREE: 'Cancele gratuitamente',
+	UNTIL: 'até',
+	BNPL_DESCRIPTION:
+		'Garanta seu lugar sem pagar nada hoje. Cancele gratuitamente até {0} horas antes do início da experiência. Você pode selecionar essa opção durante o check-out.',
+	MEETING_POINT_DETAILS:
+		'Os detalhes do ponto de encontro serão compartilhados no check-out',
+	PICKUP_AVAILABLE: 'Traslado disponível',
+	STAY_UNTIL_CLOSING: 'Fique e explore até o horário de encerramento, às',
+	PICKUP_DESCRIPTION:
+		'Selecione o ponto de embarque de sua preferência no check-out.',
 };

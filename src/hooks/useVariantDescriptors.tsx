@@ -212,10 +212,7 @@ export const useVariantDescriptors = ({
 						minDuration,
 					)} - ${formatDuration(maxDuration)}`;
 					return {
-						durationDescriptorString: strings.formatString(
-							strings.VPVD_FIXED,
-							durationValue,
-						),
+						durationDescriptorString: `${strings.DURATION} | ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};
@@ -232,10 +229,7 @@ export const useVariantDescriptors = ({
 				).format('HH:mm');
 				const durationValue = getHumanReadableTime(maxEndTime, lang);
 				return {
-					durationDescriptorString: strings.formatString(
-						strings.VPVS_CLOSES_AT,
-						durationValue,
-					),
+					durationDescriptorString: `${strings.VOUCHER.GRID.CLOSING_TIME} | ${durationValue}`,
 					durationValue,
 					inventoryType,
 				};

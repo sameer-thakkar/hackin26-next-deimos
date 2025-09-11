@@ -2192,11 +2192,9 @@ export const DA = {
 		GUESTS_WORLDWIDE: 'gæster over hele verden',
 		HEAR_FROM_OUR_GUESTS: 'Her er deres anmeldelser',
 	},
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Mød på i:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Oplysninger om afhentning',
@@ -2240,4 +2238,17 @@ export const DA = {
 			READ_LESS: 'Læs mindre',
 		},
 	},
+	BETWEEN: 'Mellem',
+	CANCEL_FREE_TILL_START:
+		'Afbestil gratis indtil lige før oplevelsen starter',
+	CANCEL_FREE_UNTIL: 'Afbestil gratis indtil',
+	CANCEL_FREE: 'Afbestil gratis',
+	UNTIL: 'indtil',
+	BNPL_DESCRIPTION:
+		'Book din plads uden omkostninger i dag. Aflys gratis op til {0} timer før din oplevelse starter. Du kan vælge denne mulighed ved kassen.',
+	MEETING_POINT_DETAILS: 'Oplysninger om mødested deles ved kassen',
+	PICKUP_AVAILABLE: 'Afhentning tilgængelig',
+	STAY_UNTIL_CLOSING: 'Bliv og gå på opdagelse, indtil vi lukker kl',
+	PICKUP_DESCRIPTION:
+		'Du kan vælge dit foretrukne afhentningssted ved kassen.',
 };

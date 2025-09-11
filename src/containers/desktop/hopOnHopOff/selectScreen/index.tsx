@@ -110,7 +110,6 @@ const HopOnHopOffSelectScreen = () => {
 			'Tickets',
 			'Cancellation Policy',
 			'Ratings & Reviews',
-			'Footer',
 		]);
 	}, []);
 

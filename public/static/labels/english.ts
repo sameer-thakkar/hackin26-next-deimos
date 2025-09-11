@@ -3429,11 +3429,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	MIN_PAX_ERROR: 'Please select a minimum of {0} guests for the experience',
 	SEATS_INFO: 'Seats info',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Meet at:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Pickup details',
@@ -3480,4 +3478,17 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			READ_LESS: 'Read less',
 		},
 	},
+	BETWEEN: 'Between',
+	CANCEL_FREE_TILL_START:
+		'Cancel for free until right before the experience starts',
+	CANCEL_FREE_UNTIL: 'Cancel for free until',
+	CANCEL_FREE: 'Cancel for free',
+	UNTIL: 'until',
+	BNPL_DESCRIPTION:
+		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
+	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	PICKUP_AVAILABLE: 'Pickup available',
+	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
+	PICKUP_DESCRIPTION:
+		'You can select your preferred pickup point at checkout.',
 };

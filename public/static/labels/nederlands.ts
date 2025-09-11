@@ -3207,11 +3207,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 	SEATS_INFO: 'Informatie over zitplaatsen',
-	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
+
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
-	PPD_FREE_CANCEL_DESCRIPTION:
-		'Free cancelation upto {0} hours before the experience',
+	MEET_AT: 'Ontmoet bij in:',
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Informatie omtrent ophalen',
@@ -3256,4 +3254,18 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			READ_LESS: 'Lees minder',
 		},
 	},
+
+	BETWEEN: 'Tussen',
+	CANCEL_FREE_TILL_START:
+		'Gratis annuleren tot vlak voordat de ervaring begint',
+	CANCEL_FREE_UNTIL: 'Gratis annuleren tot',
+	CANCEL_FREE: 'Gratis annuleren',
+	UNTIL: 'tot',
+	BNPL_DESCRIPTION:
+		'Leg je plek vandaag nog vast zonder kosten. Annuleer gratis tot {0} uur voor de start van je ervaring. Je kunt deze optie selecteren tijdens het afrekenen.',
+	MEETING_POINT_DETAILS: 'Details ontmoetingspunt gedeeld bij afrekenen',
+	PICKUP_AVAILABLE: 'Afhalen beschikbaar',
+	STAY_UNTIL_CLOSING: 'Blijf en verken tot sluitingstijd om',
+	PICKUP_DESCRIPTION:
+		'Je kunt het afhaalpunt van je voorkeur selecteren bij het afrekenen.',
 };
