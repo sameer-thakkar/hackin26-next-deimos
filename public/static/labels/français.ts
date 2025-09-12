@@ -3935,5 +3935,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		DWEB_BANNER: "Survolez n'importe quel siège pour vérifier sa vue",
 		SEAT_NAVIGATION: 'Siège {0} sur {1}',
 		VIEW_FROM_SEAT: 'Vue depuis le siège',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Vues générées par IA offrant un aperçu précis.',
 	},
 };

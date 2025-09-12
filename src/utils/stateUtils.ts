@@ -1354,8 +1354,14 @@ export const getConfirmationPageExperimentBucket = (
 	];
 };
 
-export const getSeatMapExperimentBucket = (
-	state: any,
-): 'CONTROL' | 'TREATMENT' | undefined => {
+export const getSeatMapExperimentBucket = (state: any): string | undefined => {
+	if (
+		typeof state?.experiments?.experiments?.['view_from_seats'] === 'string'
+	) {
+		return state?.experiments?.experiments?.[
+			'view_from_seats'
+		].toUpperCase();
+	}
+
 	return state?.experiments?.experiments?.['view_from_seats'];
 };

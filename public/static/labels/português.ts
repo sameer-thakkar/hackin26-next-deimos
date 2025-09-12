@@ -3896,5 +3896,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Passe o mouse por qualquer assento para ver a visibilidade',
 		SEAT_NAVIGATION: 'Assento {0} de {1}',
 		VIEW_FROM_SEAT: 'Vista do assento',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Vistas geradas por IA para uma prévia precisa.',
 	},
 };

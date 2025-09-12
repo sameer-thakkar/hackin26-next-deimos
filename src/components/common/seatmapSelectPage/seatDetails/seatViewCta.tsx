@@ -7,6 +7,8 @@ import { ZoomOut } from 'Assets/svg/zoomout';
 
 import { trackEvent } from 'Utils/analytics';
 
+import { strings } from 'Constants/strings';
+
 const DUMMY_IMAGE_URL =
 	'https://cdn-imgix-open.headout.com/ltt-3023/stalls_w46.jpg?auto=format&h=10&w=10&crop=faces&fit=crop&fm=jpeg&q=112.5';
 
@@ -71,7 +73,7 @@ export const SeatViewCta = ({
 			onClick={() => {
 				trackEvent({
 					eventName: 'View From Seats CTA Clicked',
-					Placement: '',
+					Placement: 'Seat List',
 					properties: {
 						row,
 						seat,
@@ -100,7 +102,7 @@ export const SeatViewCta = ({
 			<Link
 				as='button'
 				size='small'
-				text='Seat View'
+				text={strings.VIEW_FROM_SEATS.VIEW_FROM_SEAT}
 				heavy
 				underline={false}
 				trailingIcon={

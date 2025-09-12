@@ -3811,5 +3811,7 @@ export const DE = {
 		DWEB_BANNER: 'Mouseover für Sitzplatzvorschau',
 		SEAT_NAVIGATION: 'Platz {0} von {1}',
 		VIEW_FROM_SEAT: 'Sitzplatzvorschau',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Sitzansichten per KI – eine genaue Vorschau.',
 	},
 };

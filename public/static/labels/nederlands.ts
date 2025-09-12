@@ -3276,5 +3276,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			'Ga met de muis over een zitplaats om het uitzicht te checken',
 		SEAT_NAVIGATION: 'Zitplaats {0} van {1}',
 		VIEW_FROM_SEAT: 'Uitzicht vanaf zitplaats',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Stoelzicht via AI, een nauwkeurige weergave.',
 	},
 };

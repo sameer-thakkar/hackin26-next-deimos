@@ -182,6 +182,10 @@ const SeatmapSeatsContainer = ({
 								...seatDetails,
 								idx: _index,
 							});
+							trackEvent({
+								eventName: 'Select Page Drawer Open',
+								drawerType: 'View from seats',
+							});
 							setSeatViewOpen(true);
 						}}
 					/>

@@ -88,6 +88,10 @@ class TourTimeSelection extends React.Component<Props, State> {
 	};
 
 	onSeatViewClicked = (seat: Seat) => {
+		trackEvent({
+			eventName: 'Select Page Drawer Open',
+			drawerType: 'View from seats',
+		});
 		this.setState({
 			seatView: seat,
 		});

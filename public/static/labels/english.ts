@@ -3483,6 +3483,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		DWEB_BANNER: 'Hover over any seat to check its view',
 		SEAT_NAVIGATION: 'Seat {0} of {1}',
 		VIEW_FROM_SEAT: 'View from seat',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Seat views are AI-generated and give an accurate preview.',
 	},
 	BETWEEN: 'Between',
 	CANCEL_FREE_TILL_START:

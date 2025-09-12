@@ -3868,5 +3868,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			'Pasa el cursor por cualquier asiento para comprobar su visibilidad',
 		SEAT_NAVIGATION: 'Asiento {0} de {1}',
 		VIEW_FROM_SEAT: 'Vista del asiento',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Vistas generadas por IA que dan una vista precisa.',
 	},
 };

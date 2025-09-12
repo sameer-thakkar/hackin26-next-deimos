@@ -3877,5 +3877,7 @@ export const IT = {
 		DWEB_BANNER: 'Passa su un posto per controllare la vista',
 		SEAT_NAVIGATION: 'Posto {0} di {1}',
 		VIEW_FROM_SEAT: 'Vista dal posto',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'Viste generate con IA per un’anteprima accurata.',
 	},
 };

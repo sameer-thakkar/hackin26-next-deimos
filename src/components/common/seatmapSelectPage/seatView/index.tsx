@@ -166,6 +166,13 @@ const separatorStyles = css({
 	marginTop: '2px',
 });
 
+const imageContainerStyles = css({
+	width: '100%',
+	height: '100%',
+	overflow: 'hidden',
+	borderRadius: '8px',
+});
+
 const imageStyles = css({
 	width: '100%',
 	height: '100%',
@@ -326,13 +333,6 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 			[],
 		);
 
-		useEffect(() => {
-			trackEvent({
-				eventName: 'Select Page Drawer Open',
-				drawerType: 'View from seats',
-			});
-		}, []);
-
 		// Reset image state when seat changes
 		useEffect(() => {
 			setImageState('loading');
@@ -348,11 +348,35 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 			}
 
 			return (
-				<Image
-					url={imageUrl}
-					alt={`View from seat ${seat.seatRow}-${seat.seatNumber}`}
-					className={imageStyles}
-				/>
+				<Box className={imageContainerStyles}>
+					<Image
+						url={imageUrl}
+						alt={`View from seat ${seat.seatRow}-${seat.seatNumber}`}
+						className={imageStyles}
+					/>
+					<Conditional if={PlatformUtils.isDesktop()}>
+						<Text
+							className={css({
+								position: 'absolute',
+								bottom: '0',
+								right: '0',
+								color: 'semantic.text.grey.3',
+								textStyle: 'ui.label.small',
+								zIndex: 10,
+								width: '100%',
+								padding: '12px',
+								textAlign: 'right',
+								background:
+									'linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(0, 0, 0, 0.6) 100%)',
+							})}
+						>
+							{
+								strings.VIEW_FROM_SEATS
+									.VIEW_FROM_SEATS_AI_GENERATED_IMAGE
+							}
+						</Text>
+					</Conditional>
+				</Box>
 			);
 		};
 
@@ -516,6 +540,24 @@ const NavigationControls = React.memo<{
 						{currentSeat?.seatSection}
 					</Text>
 				</Box>
+				<Conditional if={!PlatformUtils.isDesktop()}>
+					<Text
+						className={css({
+							color: 'semantic.text.grey.3',
+							textStyle: 'ui.label.small',
+							zIndex: 10,
+							width: '100vw',
+							padding: 'space.12',
+							marginTop: 'space.8',
+							textAlign: 'center !important',
+						})}
+					>
+						{
+							strings.VIEW_FROM_SEATS
+								.VIEW_FROM_SEATS_AI_GENERATED_IMAGE
+						}
+					</Text>
+				</Conditional>
 			</Box>
 
 			<Conditional if={totalSeats > 1}>
@@ -729,17 +771,6 @@ export const SeatView = memo<SeatViewProps>(
 			},
 			[slideIndex],
 		);
-
-		// Track drawer open event when drawer opens
-		useEffect(() => {
-			if (open) {
-				trackEvent({
-					eventName: 'Select Page Drawer Open',
-					'Drawer Type': 'View from seats',
-					'Number of selected seats': selectedSeats.length,
-				});
-			}
-		}, [open]);
 
 		// Initialize swiper position when opened
 		useEffect(() => {
