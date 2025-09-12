@@ -75,8 +75,7 @@ export const curatedCollectionHeaderRecipe = sva({
 		rankingText: {
 			textStyle: 'subheading.regular',
 			color: 'semantic.text.grey.2',
-			borderBottom:
-				'[1px dashed token(colors.semantic.surface.dark.primary.2)]',
+			borderBottom: '[1px solid token(colors.semantic.text.grey.3)]',
 			width: 'fit-content',
 		},
 		buttonCards: {
