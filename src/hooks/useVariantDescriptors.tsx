@@ -265,10 +265,10 @@ export const useVariantDescriptors = ({
 								vendorId: vendorIdNum,
 								pickupEnabled: vendorInfo?.pickupEnabled,
 							});
-							isPickupEnabled =
-								vendorInfo?.pickupEnabled || isPickupEnabled;
 						}
 					}
+					isPickupEnabled =
+						vendorInfo?.pickupEnabled || isPickupEnabled;
 				},
 			);
 

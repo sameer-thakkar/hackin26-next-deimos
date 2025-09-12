@@ -187,8 +187,10 @@ const VariantDescriptors = ({
 				{/* Meeting Points Descriptor */}
 				<Conditional
 					if={
-						Boolean(servicePoints && servicePoints.length > 0) &&
-						showVariantDescriptors
+						Boolean(
+							(servicePoints && servicePoints.length > 0) ||
+								isPickupEnabled,
+						) && showVariantDescriptors
 					}
 				>
 					<Box as='li' className={rowStyles}>

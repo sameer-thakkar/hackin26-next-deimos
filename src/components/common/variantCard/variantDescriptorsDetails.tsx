@@ -456,7 +456,8 @@ const Content = ({
 
 				<Conditional
 					if={
-						Boolean(servicePoints?.length) && showVariantDescriptors
+						Boolean(servicePoints?.length || isPickupEnabled) &&
+						showVariantDescriptors
 					}
 				>
 					<MeetingPointRow
