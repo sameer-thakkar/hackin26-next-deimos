@@ -1839,6 +1839,8 @@ export enum seatMapListenerType {
 	clearFilterClicked = 'clearFilterClicked',
 	applyFilterClicked = 'applyFilterClicked',
 	log = 'log',
+	seatViewClicked = 'seat-view-clicked',
+	toggleVfsMode = 'toggleVfsMode',
 }
 
 export const LOCALE_MAP = {

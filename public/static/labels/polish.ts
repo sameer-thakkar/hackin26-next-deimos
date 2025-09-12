@@ -2267,4 +2267,11 @@ export const PL = {
 	STAY_UNTIL_CLOSING: 'Zostań i zwiedzaj aż do zamknięcia o',
 	PICKUP_DESCRIPTION:
 		'Możesz wybrać preferowany punkt odbioru podczas finalizacji zamówienia.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Naciśnij dowolne miejsce, aby sprawdzić widok',
+		DWEB_BANNER: 'Najedź na dowolne miejsce, aby sprawdzić widok',
+		SEAT_NAVIGATION: 'Miejsce {0} z {1}',
+		VIEW_FROM_SEAT: 'Widok z miejsca',
+	},
 };

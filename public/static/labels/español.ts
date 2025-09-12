@@ -3861,4 +3861,12 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	STAY_UNTIL_CLOSING: 'Explora hasta el cierre a las',
 	PICKUP_DESCRIPTION:
 		'Puedes seleccionar el punto de salida que prefieras al finalizar la compra.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Toca el asiento para comprobar su visibilidad',
+		DWEB_BANNER:
+			'Pasa el cursor por cualquier asiento para comprobar su visibilidad',
+		SEAT_NAVIGATION: 'Asiento {0} de {1}',
+		VIEW_FROM_SEAT: 'Vista del asiento',
+	},
 };

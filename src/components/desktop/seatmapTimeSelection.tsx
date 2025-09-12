@@ -4,6 +4,7 @@ import { css } from '@headout/pixie/css';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import { SeatView } from 'Components/common/seatmapSelectPage/seatView';
 import SeatMapSelectionPanel from 'Components/desktop/seatmapDateTimeSelectionPanel';
 import SeatmapSeatSelectionPanel from 'Components/desktop/seatmapSeatSelectionPanel';
 
@@ -357,7 +358,11 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 			},
 			booking: { id },
 			setSeatmapIframeLoaded,
+			hasVfs,
 		} = this.props;
+
+		const { seatView } = this.state;
+
 		const {
 			seatmapEmbeddedUrl: seatmapEmbeddedUrlV1,
 			seatmapEmbeddedUrlV2,
@@ -378,6 +383,24 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 
 		return (
 			<>
+				<Conditional if={seatView && hasVfs}>
+					<SeatView
+						open={!!seatView}
+						setOpen={() => this.setState({ seatView: null })}
+						seatViewDetails={seatView}
+						totalSeats={
+							seatView
+								? [seatView, ...(seats || [])]?.length
+								: (seats || [])?.length
+						}
+						selectedSeats={
+							seatView
+								? [seatView, ...(seats || [])]
+								: seats || []
+						}
+					/>
+				</Conditional>
+
 				<div className='seatmap-iframe'>
 					<Conditional
 						if={!seatmapLoaded || !filteredTime || !currency}
@@ -402,6 +425,12 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 							ref={node => (this.seatmapIframe = node) as any}
 							onLoad={() => {
 								this.onIframeLoaded(this.deviceType);
+								this.sendMessageToIframe(
+									seatMapListenerType.toggleVfsMode,
+									{
+										hasVfs,
+									},
+								);
 								setSeatmapIframeLoaded?.();
 							}}
 							onError={e => {

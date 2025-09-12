@@ -23,4 +23,11 @@ export type seatmapSeatDetailsProps = {
 		originalPrice: string;
 		price: string;
 	};
+	onSeatViewClick?: (props: {
+		row: string;
+		seat: string;
+		section: string;
+		idx: number;
+	}) => void;
+	index?: number;
 };

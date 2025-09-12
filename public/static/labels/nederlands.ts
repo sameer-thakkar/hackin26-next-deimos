@@ -3268,4 +3268,13 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	STAY_UNTIL_CLOSING: 'Blijf en verken tot sluitingstijd om',
 	PICKUP_DESCRIPTION:
 		'Je kunt het afhaalpunt van je voorkeur selecteren bij het afrekenen.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER:
+			'We staan voor je klaar. Gebruik bij boekingsvragen het nummer van je boeking voor snellere service, maar elk ander nummer werkt ook.',
+		DWEB_BANNER:
+			'Ga met de muis over een zitplaats om het uitzicht te checken',
+		SEAT_NAVIGATION: 'Zitplaats {0} van {1}',
+		VIEW_FROM_SEAT: 'Uitzicht vanaf zitplaats',
+	},
 };

@@ -2235,4 +2235,11 @@ export const NO = {
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Trykk på en plass for å sjekke utsikten derfra',
+		DWEB_BANNER: 'Hold markøren over en plass for å sjekke utsikten derfra',
+		SEAT_NAVIGATION: 'Plass {0} av {1}',
+		VIEW_FROM_SEAT: 'Utsikt fra plassen',
+	},
 };

@@ -3929,4 +3929,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	STAY_UNTIL_CLOSING: "Restez et explorez jusqu'à la fermeture à",
 	PICKUP_DESCRIPTION:
 		'Vous pouvez choisir votre point de prise en charge au moment du paiement.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: "Cliquez sur n'importe quel siège pour vérifier sa vue",
+		DWEB_BANNER: "Survolez n'importe quel siège pour vérifier sa vue",
+		SEAT_NAVIGATION: 'Siège {0} sur {1}',
+		VIEW_FROM_SEAT: 'Vue depuis le siège',
+	},
 };

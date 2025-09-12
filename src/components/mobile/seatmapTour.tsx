@@ -5,7 +5,7 @@ import { withRouter } from 'next/router';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 
 import { trackEvent } from 'Utils/analytics';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getSeatMapExperimentBucket } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
@@ -47,6 +47,8 @@ class SeatmapTour extends SeatmapTourBase {
 			onTourChange,
 			location,
 			setSeatmapIframeLoaded,
+			// @ts-expect-error TS(2339): Property 'hasVfs' does not exist on type 'Readonly<Props>'.
+			hasVfs,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
@@ -82,6 +84,7 @@ class SeatmapTour extends SeatmapTourBase {
 					seatmapLoadStartedTimestamp={seatmapLoadStartedTimestamp}
 					mbName={mbName}
 					setSeatmapIframeLoaded={setSeatmapIframeLoaded}
+					hasVfs={hasVfs}
 				/>
 				<PaymentFailureModal
 					booking={booking}
@@ -102,8 +105,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
+	const hasVfs = getSeatMapExperimentBucket(state) === 'TREATMENT';
 
-	return { mbName: name, location };
+	return { mbName: name, location, hasVfs };
 };
 
 const mapDispatchToProps = {

@@ -3805,4 +3805,11 @@ export const DE = {
 	STAY_UNTIL_CLOSING: 'Erkunden Sie bis zur Schließung um',
 	PICKUP_DESCRIPTION:
 		'Wählen Sie Ihren gewünschten Abholort beim Bezahlen aus.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Platz antippen für Sitzplatzvorschau',
+		DWEB_BANNER: 'Mouseover für Sitzplatzvorschau',
+		SEAT_NAVIGATION: 'Platz {0} von {1}',
+		VIEW_FROM_SEAT: 'Sitzplatzvorschau',
+	},
 };

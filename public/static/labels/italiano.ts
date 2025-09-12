@@ -3871,4 +3871,11 @@ export const IT = {
 	STAY_UNTIL_CLOSING: 'Rimani fino alla chiusura, alle',
 	PICKUP_DESCRIPTION:
 		'Puoi selezionare il punto di prelievo che preferisci al momento del pagamento.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Tocca un posto per controllare la vista',
+		DWEB_BANNER: 'Passa su un posto per controllare la vista',
+		SEAT_NAVIGATION: 'Posto {0} di {1}',
+		VIEW_FROM_SEAT: 'Vista dal posto',
+	},
 };

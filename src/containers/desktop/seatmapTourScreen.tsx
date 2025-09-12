@@ -27,6 +27,7 @@ const SeatMapTourScreenWrapper = (props: any) => {
 		<SeatmapTour
 			{...props}
 			setSeatmapIframeLoaded={setSeatmapIframeLoaded}
+			hasSeatmapIframeLoadedOnce={hasSeatmapIframeLoadedOnce}
 		/>
 	);
 };

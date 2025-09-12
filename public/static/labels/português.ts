@@ -3888,4 +3888,13 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	STAY_UNTIL_CLOSING: 'Fique e explore até o horário de encerramento, às',
 	PICKUP_DESCRIPTION:
 		'Selecione o ponto de embarque de sua preferência no check-out.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER:
+			'Estamos aqui para ajudar. Para chamadas sobre reservas, ligar pelo número informado durante a compra agiliza o atendimento, mas qualquer número pode ser utilizado.',
+		DWEB_BANNER:
+			'Passe o mouse por qualquer assento para ver a visibilidade',
+		SEAT_NAVIGATION: 'Assento {0} de {1}',
+		VIEW_FROM_SEAT: 'Vista do assento',
+	},
 };

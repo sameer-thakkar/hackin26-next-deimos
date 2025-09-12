@@ -3478,6 +3478,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			READ_LESS: 'Read less',
 		},
 	},
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: "Tap any seat to check it's view",
+		DWEB_BANNER: 'Hover over any seat to check its view',
+		SEAT_NAVIGATION: 'Seat {0} of {1}',
+		VIEW_FROM_SEAT: 'View from seat',
+	},
 	BETWEEN: 'Between',
 	CANCEL_FREE_TILL_START:
 		'Cancel for free until right before the experience starts',

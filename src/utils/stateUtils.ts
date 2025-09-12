@@ -1353,3 +1353,9 @@ export const getConfirmationPageExperimentBucket = (
 		'confirmation-page-recommendation-360'
 	];
 };
+
+export const getSeatMapExperimentBucket = (
+	state: any,
+): 'CONTROL' | 'TREATMENT' | undefined => {
+	return state?.experiments?.experiments?.['view_from_seats'];
+};

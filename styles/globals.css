@@ -1,1 +1,11 @@
 @layer reset, base, tokens, recipes, utilities;
+
+/* TODO: Move this to somewhere else */
+@keyframes shimmer {
+	0% {
+		background-position: -200% 0;
+	}
+	100% {
+		background-position: 200% 0;
+	}
+}

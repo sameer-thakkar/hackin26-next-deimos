@@ -9,7 +9,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
-import { getFingerprintVisitorId } from 'Utils/analytics';
+import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
@@ -29,6 +29,7 @@ import {
 	getPricing,
 	getProduct,
 	getSandboxID,
+	getSeatMapExperimentBucket,
 	getSelectedDate,
 	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
@@ -325,11 +326,12 @@ const BookingFlowRouteScreen = ({
 		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
 	);
 
-	const { pricing, selectedDate, hsid } = useSelector(state => {
+	const { pricing, selectedDate, vfsState, hsid } = useSelector(state => {
 		return {
 			hsid: getSandboxID(state),
 			pricing: getPricing(state, id) ?? {},
 			selectedDate: getSelectedDate(state, id),
+			vfsState: getSeatMapExperimentBucket(state),
 		};
 	});
 
@@ -352,6 +354,16 @@ const BookingFlowRouteScreen = ({
 	useSetUserCustomField({ id });
 
 	// REMOVE THIS AFTER FULL ROLLOUT IS STABLE
+	useEffect(() => {
+		if (String(id) === '3023' && typeof vfsState === 'string') {
+			trackEvent({
+				eventName: 'Experiment Viewed',
+				'Experiment Name': 'view_from_seat',
+				'Experiment Variant': vfsState,
+			});
+		}
+	}, [vfsState, id]);
+
 	useEffect(() => {
 		if (!router?.asPath?.includes('/checkout') || isCombo) return;
 		if (!isDesktop || !hsid || hsid === HSID_DEFAULT_VALUE) return;

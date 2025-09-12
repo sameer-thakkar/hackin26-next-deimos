@@ -1,4 +1,6 @@
 import { useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
@@ -16,10 +18,13 @@ import { trackEvent } from 'Utils/analytics';
 import { getTotalPriceForAllSeats } from 'Utils/bookingUtils';
 import { formatPrice } from 'Utils/gen';
 import { getOrderedSeatSelection } from 'Utils/seatmapUtils';
+import { getSeatMapExperimentBucket } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+
+import { SeatView } from '../seatView';
 
 const SeatmapSeatsContainer = ({
 	clearSelectedSeats,
@@ -39,11 +44,24 @@ const SeatmapSeatsContainer = ({
 
 	const [undo, setUndo] = useState(false);
 	const [clear, setCleared] = useState(false);
+	const [seatViewOpen, setSeatViewOpen] = useState(false);
+	const [seatViewDetails, setSeatViewDetails] = useState<{
+		row: string;
+		seat: string;
+		section: string;
+		idx: number;
+	} | null>(null);
 	const [undoSeat, setUndoSeat] = useState<undefined | number>();
+
 	const errorSeat = Object.keys(invalidBookableFromSelectedSeats ?? {})?.[0];
 	const { unvalidityReason } =
 		invalidBookableFromSelectedSeats?.[errorSeat] ?? {};
 	const showError = !undo && unvalidityReason;
+
+	const router = useRouter();
+
+	const hasVfs =
+		useSelector(state => getSeatMapExperimentBucket(state)) === 'TREATMENT';
 
 	const setSavedSeats = (seats?: any) => {
 		if (!seats) return;
@@ -158,44 +176,64 @@ const SeatmapSeatsContainer = ({
 								? onClearSeats
 								: onSeatDelete
 						}
+						index={_index}
+						onSeatViewClick={seatDetails => {
+							setSeatViewDetails({
+								...seatDetails,
+								idx: _index,
+							});
+							setSeatViewOpen(true);
+						}}
 					/>
 				);
 			});
 	};
 	return (
-		<SelectedSeatsWrapper collapsed={collapsed}>
-			<SelectedSeatsHeading>
-				<div className='seat-count'>
-					{strings.formatString(
-						selectedSeats && selectedSeats.length > 1
-							? strings.LTT.SEATS_SELECTED.PLURAL
-							: strings.LTT.SEATS_SELECTED.SINGLE,
-						selectedSeats?.length,
-					)}
-				</div>
-				<div className='clear-all'>
-					<LinkCTA
-						linkType='destructive'
-						as='button'
-						text={strings.LTT.CLEAR_ALL}
-						underline={false}
-						size='regular'
-						heavy
-						onClick={onClearSeats}
-					/>
-				</div>
-			</SelectedSeatsHeading>
-			<SeatsWrapper>
-				<div className='separator-gradient' />
-				{getSeats()}
-			</SeatsWrapper>
-			<Conditional if={undo}>
-				<UndoSeatDeletion onClick={undoSeatRemoval} />
+		<>
+			<Conditional if={selectedSeats?.length && hasVfs}>
+				<SeatView
+					seatViewDetails={seatViewDetails}
+					open={seatViewOpen}
+					setOpen={setSeatViewOpen}
+					selectedSeats={selectedSeats ?? []}
+					totalSeats={selectedSeats?.length ?? 0}
+				/>
 			</Conditional>
-			<Conditional if={showError}>
-				<SeatmapErrorMessage />
-			</Conditional>
-		</SelectedSeatsWrapper>
+
+			<SelectedSeatsWrapper collapsed={collapsed}>
+				<SelectedSeatsHeading>
+					<div className='seat-count'>
+						{strings.formatString(
+							selectedSeats && selectedSeats.length > 1
+								? strings.LTT.SEATS_SELECTED.PLURAL
+								: strings.LTT.SEATS_SELECTED.SINGLE,
+							selectedSeats?.length,
+						)}
+					</div>
+					<div className='clear-all'>
+						<LinkCTA
+							linkType='destructive'
+							as='button'
+							text={strings.LTT.CLEAR_ALL}
+							underline={false}
+							size='regular'
+							heavy
+							onClick={onClearSeats}
+						/>
+					</div>
+				</SelectedSeatsHeading>
+				<SeatsWrapper>
+					<div className='separator-gradient' />
+					{getSeats()}
+				</SeatsWrapper>
+				<Conditional if={undo}>
+					<UndoSeatDeletion onClick={undoSeatRemoval} />
+				</Conditional>
+				<Conditional if={showError}>
+					<SeatmapErrorMessage />
+				</Conditional>
+			</SelectedSeatsWrapper>
+		</>
 	);
 };
 

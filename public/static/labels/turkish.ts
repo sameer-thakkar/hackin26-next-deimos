@@ -2249,4 +2249,12 @@ export const TR = {
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER:
+			'Koltuk üzerine tıklayın, oturduğunuz yerden sahne nasıl görünüyor öğrenin.',
+		DWEB_BANNER: 'Koltuk üzerine gelerek sahne manzarasını görün.',
+		SEAT_NAVIGATION: 'Koltuk: {0} / {1}',
+		VIEW_FROM_SEAT: 'Koltuktan sahne görüşü',
+	},
 };

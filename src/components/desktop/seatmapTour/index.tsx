@@ -7,6 +7,7 @@ import withCookies from 'HOC/withCookies';
 
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
+import Conditional from 'Components/common/conditional';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import {
 	SeatmapSelectPageContainer,
@@ -14,7 +15,7 @@ import {
 } from 'Components/desktop/seatmapTour/styles';
 
 import { trackEvent } from 'Utils/analytics';
-import { getDomainConfig } from 'Utils/stateUtils';
+import { getDomainConfig, getSeatMapExperimentBucket } from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setBookingVariantId } from 'Actions/booking';
@@ -26,6 +27,8 @@ import { strings } from 'Constants/strings';
 import { notify } from '../../common/notify';
 import SeatmapTourBase from '../../common/seatmapTour';
 import SeatmapTimeSelection from '../seatmapTimeSelection';
+
+import { VfsBanner } from './banner';
 
 class SeatmapTour extends SeatmapTourBase {
 	static propTypes = {
@@ -108,6 +111,10 @@ class SeatmapTour extends SeatmapTourBase {
 			onClearSeatSelectionValidation,
 			location,
 			setSeatmapIframeLoaded,
+			// @ts-expect-error TS(2339): Property 'hasSeatmapIframeLoadedOnce' does not exi... Remove this comment to see the full error message
+			hasSeatmapIframeLoadedOnce,
+			// @ts-expect-error TS(2339): Property 'hasSeatmapIframeLoadedOnce' does not exi... Remove this comment to see the full error message
+			hasVfs,
 		} = this.props;
 		const { selectedDate, selectedTime } = booking;
 		// @ts-expect-error TS(2339): Property 'seatmapLoadStartedTimestamp' does not ex... Remove this comment to see the full error message
@@ -116,7 +123,15 @@ class SeatmapTour extends SeatmapTourBase {
 		return (
 			<SeatmapSelectPageContainer hasPromotionBanner={hasPromotionBanner}>
 				<BookingFlowHeader isSeatmap />
-				<TourPageWrapper>
+				<TourPageWrapper $hasVfs={hasVfs}>
+					<Conditional if={hasVfs}>
+						<VfsBanner
+							hasSeatmapIframeLoadedOnce={
+								hasSeatmapIframeLoadedOnce
+							}
+						/>
+					</Conditional>
+
 					<SeatmapTimeSelection
 						seatSVG={seatSVG}
 						pricing={pricing}
@@ -146,6 +161,7 @@ class SeatmapTour extends SeatmapTourBase {
 						}
 						mbName={mbName}
 						setSeatmapIframeLoaded={setSeatmapIframeLoaded}
+						hasVfs={hasVfs}
 					/>
 					<PaymentFailureModal
 						booking={booking}
@@ -166,6 +182,7 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	),
+	hasVfs: getSeatMapExperimentBucket(state) === 'TREATMENT',
 });
 
 const mapDispatchToProps = {

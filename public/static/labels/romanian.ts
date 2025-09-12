@@ -2265,4 +2265,12 @@ export const RO = {
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Atingeți orice loc pentru a vedea vizibilitatea lui',
+		DWEB_BANNER:
+			'Plasați cursorul pe orice loc pentru a vedea vizibilitatea lui',
+		SEAT_NAVIGATION: 'Locul {0} din {1}',
+		VIEW_FROM_SEAT: 'Vedere de la loc',
+	},
 };

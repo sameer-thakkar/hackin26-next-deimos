@@ -2246,4 +2246,11 @@ export const SV = {
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Tryck på en sittplats för att visa dess vy',
+		DWEB_BANNER: 'Hovra över en sittplats för att visa dess vy',
+		SEAT_NAVIGATION: 'Sittplats {0} av {1}',
+		VIEW_FROM_SEAT: 'Vy från sittplatsen',
+	},
 };

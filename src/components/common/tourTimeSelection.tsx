@@ -36,6 +36,7 @@ type Props = {
 	onTourChange?: (...args: any[]) => any;
 	router?: Router;
 	setSeatmapIframeLoaded?: () => void;
+	hasVfs?: boolean;
 };
 
 type State = any;
@@ -83,6 +84,13 @@ class TourTimeSelection extends React.Component<Props, State> {
 		isSeatSelectionPanelClosing: false,
 		seatmapLoaded: false,
 		hasPromotionBanner: false,
+		seatView: null,
+	};
+
+	onSeatViewClicked = (seat: Seat) => {
+		this.setState({
+			seatView: seat,
+		});
 	};
 
 	UNSAFE_componentWillReceiveProps(nextProps: any) {
@@ -373,6 +381,20 @@ class TourTimeSelection extends React.Component<Props, State> {
 					// 	this.iframeInitCompleted();
 					// 	break;
 					// }
+					case seatMapListenerType.seatViewClicked: {
+						trackEvent({
+							eventName: 'View From Seats CTA Clicked',
+							Placement: 'Popup',
+							properties: {
+								row: data.row,
+								seat: data.seat,
+								section: data.section,
+								index: data.index,
+							},
+						});
+						this.onSeatViewClicked(data);
+						break;
+					}
 					case seatMapListenerType.onSeatAdded: {
 						const { seat } = data;
 						this.onSeatAdded(seat);

@@ -3,7 +3,7 @@ import styled from 'styled-components';
 
 import colors from 'Static/typography/colors';
 
-export const TourPageWrapper = styled.main`
+export const TourPageWrapper = styled.main<{ $hasVfs?: boolean }>`
 	flex-grow: 1;
 	max-height: calc(100% - 5.3125rem);
 	background-color: ${colors.GREY.F0};
@@ -12,6 +12,7 @@ export const TourPageWrapper = styled.main`
 	width: calc(100% - 22.25rem);
 	& > .seatmap-iframe {
 		flex-grow: 1;
+		padding-top: 0;
 		iframe {
 			width: 100%;
 			height: 100%;

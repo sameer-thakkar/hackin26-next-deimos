@@ -2251,4 +2251,11 @@ export const DA = {
 	STAY_UNTIL_CLOSING: 'Bliv og gå på opdagelse, indtil vi lukker kl',
 	PICKUP_DESCRIPTION:
 		'Du kan vælge dit foretrukne afhentningssted ved kassen.',
+
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: 'Tryk på en plads for at se udsynet',
+		DWEB_BANNER: 'Placer markøren over en plads for at se udsynet',
+		SEAT_NAVIGATION: 'Plads {0} af {1}',
+		VIEW_FROM_SEAT: 'Udsyn fra pladsen',
+	},
 };

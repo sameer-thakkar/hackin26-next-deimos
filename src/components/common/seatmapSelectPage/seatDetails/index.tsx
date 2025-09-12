@@ -1,4 +1,9 @@
 import React, { useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+
+import { Box } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import type { seatmapSeatDetailsProps } from 'Components/common/seatmapSelectPage/seatDetails/interface';
@@ -11,6 +16,21 @@ import {
 import SlideOutAndDeleteWrapper from 'Components/common/slideOutAndDeleteWrapper';
 
 import { TrashCircle } from 'Assets/svg/mobile/bookingPage';
+
+import { getSeatMapExperimentBucket } from 'Utils/stateUtils';
+
+import { SeatViewCta } from './seatViewCta';
+
+const containerStyles = css({
+	display: 'flex',
+	gap: 'space.4',
+	width: '100%',
+	alignItems: 'center',
+});
+
+const wrapperStyles = css({
+	flex: 1,
+});
 
 const SeatmapSeatDetails = ({
 	id,
@@ -27,9 +47,16 @@ const SeatmapSeatDetails = ({
 	cleared,
 	idx,
 	isUndoSeat,
+	onSeatViewClick,
 }: seatmapSeatDetailsProps) => {
 	const selfRef = useRef<HTMLDivElement>(null);
 	const [isDeleted, setDeleted] = useState(false);
+
+	const router = useRouter();
+
+	const hasVfs =
+		useSelector(state => getSeatMapExperimentBucket(state)) === 'TREATMENT';
+
 	const handleSeatRemove = () => {
 		setDeleted(true);
 		setTimeout(() => {
@@ -60,36 +87,57 @@ const SeatmapSeatDetails = ({
 				idx={idx}
 				isUndoSeat={isUndoSeat}
 			>
-				<div className='container-column'>
-					<SeatDetails seatColor={color} hasDesc={description}>
-						<div className='seat-location'>
-							<div className='seat-description'>
-								<div className='seat-color' />
-								<div className='seat-name'>
-									{row}-{seat}
-								</div>
-							</div>
-							<div className='seat-section'>{section}</div>
-						</div>
-						<div className='seat-price'>
-							{retailPriceWithoutCurrency <
-								originalPriceWithoutCurrency && (
-								<div className='scratch-price'>
-									{originalPrice}
-								</div>
-							)}
-							<div className='discounted-price'>
-								{priceWithCurrency}
-							</div>
-						</div>
-					</SeatDetails>
-					<SeatDescription>{description}</SeatDescription>
-				</div>
-				<Conditional if={onCloseClick}>
-					<div className='delete-icon' onClick={handleSeatRemove}>
-						<TrashCircle />
-					</div>
-				</Conditional>
+				<Box className='container-column'>
+					<Box className={containerStyles}>
+						<Box className={wrapperStyles}>
+							<SeatDetails
+								seatColor={color}
+								hasDesc={description}
+							>
+								<Box className='seat-location'>
+									<Box className='seat-description'>
+										<Box className='seat-color' />
+										<Box className='seat-name'>
+											{row}-{seat}
+										</Box>
+									</Box>
+									<Box className='seat-section'>
+										{section}
+									</Box>
+								</Box>
+								<Box className='seat-price'>
+									{retailPriceWithoutCurrency <
+										originalPriceWithoutCurrency && (
+										<Box className='scratch-price'>
+											{originalPrice}
+										</Box>
+									)}
+									<Box className='discounted-price'>
+										{priceWithCurrency}
+									</Box>
+								</Box>
+							</SeatDetails>
+							<SeatDescription>{description}</SeatDescription>
+						</Box>
+						<Conditional if={onCloseClick}>
+							<Box
+								className='delete-icon'
+								onClick={handleSeatRemove}
+							>
+								<TrashCircle />
+							</Box>
+						</Conditional>
+					</Box>
+					<Conditional if={hasVfs}>
+						<SeatViewCta
+							onSeatViewClick={onSeatViewClick}
+							row={row ?? ''}
+							seat={seat ?? ''}
+							section={section ?? ''}
+							index={idx}
+						/>
+					</Conditional>
+				</Box>
 			</SeatDetailsWrapper>
 			<Conditional if={isUndoSeat}>
 				<DummyPlaceHolder height={description ? 120 : 80} />
