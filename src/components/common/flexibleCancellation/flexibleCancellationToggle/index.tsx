@@ -59,8 +59,6 @@ import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
-import useABTesting from 'Hooks/useABTesting';
-import { useCookies } from 'Hooks/useCookies';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
@@ -84,7 +82,6 @@ import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 import { setBookingFlexiCancellationOptIn } from 'Actions/booking';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 export const FlexibleCancellationToggle = ({
 	isMobile = false,
@@ -100,10 +97,6 @@ export const FlexibleCancellationToggle = ({
 		useState(false);
 
 	const router = useRouter();
-
-	const cookies = useCookies();
-
-	const experimentVariantFromMB = cookies.cancellationInsuranceVariantFromMB;
 
 	const productId = router.query.id as string;
 
@@ -168,15 +161,6 @@ export const FlexibleCancellationToggle = ({
 		return selectedTourCancellationPolicy?.cancellable;
 	});
 
-	const experimentVariantFromHSID = useABTesting({
-		shouldResolveVariant: !hasFreeCancellation,
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-		noTrack: true,
-	});
-
-	const experimentVariant =
-		experimentVariantFromMB || experimentVariantFromHSID;
-
 	const isCurrentTimeBeforeDeadline =
 		useIsCancellationBeforeInsuranceDeadline({
 			productId,
@@ -230,7 +214,7 @@ export const FlexibleCancellationToggle = ({
 		pricing,
 		breakup,
 		insuranceConfigs,
-		disableFetch: experimentVariant !== VARIANTS.TREATMENT,
+		disableFetch: false,
 	});
 
 	const flexiCancellationReleasePeriod =
@@ -245,7 +229,6 @@ export const FlexibleCancellationToggle = ({
 		});
 
 	const hideToggle =
-		experimentVariant !== VARIANTS.TREATMENT ||
 		!selectedTIDVIDInsuranceConfig ||
 		!insurancePremium ||
 		!isCurrentTimeBeforeDeadline ||

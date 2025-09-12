@@ -17,7 +17,7 @@ export const getAndSetExperimentFromCookies = ({
 	dispatch,
 }: {
 	docCookies: any;
-	dispatch: any;
+	dispatch?: any;
 }) => {
 	try {
 		const expGroupCookies = Object.keys(docCookies).filter((key: string) =>

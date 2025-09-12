@@ -54,7 +54,6 @@ import {
 import { getTotalGuestCount } from 'Utils/bookingUtils';
 import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
 import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -99,13 +98,11 @@ import {
 	BOOKING_FLOW_TYPE,
 	BROADWAY_SECTION_STATES,
 	EXPERIENCE_PAGE_CONTENT_START_ID,
-	HSID_DEFAULT_VALUE,
 	LANDMARK_MAP_MARKER_URL,
 	LOCATION_MAP_SECTION_HASH,
 	QUERY_PARAM,
 	REVIEW_SECTION_HASH,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -681,7 +678,7 @@ class ProductPageElements extends ProductPageBase {
 	}
 
 	componentDidUpdate(prevProps: any) {
-		const { product, router, pinnedReviewsConfig } = this.props;
+		const { product, router } = this.props;
 		const { product: prevProduct, router: prevRouter } = prevProps;
 		if (product && product?.flowType !== prevProduct?.flowType)
 			sendVariableToDataLayer({
@@ -704,23 +701,6 @@ class ProductPageElements extends ProductPageBase {
 		}
 
 		if (product) this.initialiseSectionNavigator();
-
-		const hasFlexibleCancellation = product?.insuranceConfigs?.[0];
-		const hasFreeCancellation = product?.cancellationPolicyV2?.cancellable;
-
-		if (
-			hasFlexibleCancellation &&
-			!hasFreeCancellation &&
-			!this.cancellationInsuranceABTestingVariant &&
-			this.props.hsid !== HSID_DEFAULT_VALUE
-		) {
-			this.cancellationInsuranceABTestingVariant =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-					this.props.hsid,
-					true,
-				);
-		}
 	}
 
 	componentWillUnmount() {
@@ -1448,9 +1428,6 @@ class ProductPageElements extends ProductPageBase {
 						cookies={cookies}
 						poiInfo={poiInfo}
 						lang={isSwitchedToOriginalLang ? 'en' : lang}
-						cancellationInsuranceABTestingVariant={
-							this.cancellationInsuranceABTestingVariant
-						}
 					/>
 					<Conditional if={this.state.isContentTranslating}>
 						<ProductPageContentSkeleton />

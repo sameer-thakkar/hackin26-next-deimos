@@ -106,7 +106,6 @@ import {
 	scrollToPaymentMethodsContainer,
 } from 'Utils/scrollUtils';
 import { read, remove } from 'Utils/sessionStoreUtil';
-import { generatePotentialPropertyValuesMap } from 'Utils/sharedAirportTransfer/stateTransformationUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
@@ -122,7 +121,6 @@ import {
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	COOKIE,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	EXPRESS_CHECKOUT_OPTIONS,
 	INFORMATION_BANNER_TYPE,
 	LIVE_PRICING,
@@ -131,7 +129,6 @@ import {
 	PAYMENT_METHOD,
 	PROFILE_TYPE,
 	RESERVATION_SESSION_STORAGE_KEY,
-	TOUR_PROPERTIES,
 } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
@@ -822,36 +819,12 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 	);
 
 	shouldSkipPaxSelection = () => {
-		const {
-			product,
-			// @ts-expect-error
-			shouldRunPaxExperiment = true,
-			pricing,
-		} = this.props;
+		const { product } = this.props;
 
 		const isPrivateAirportTransferFlow =
 			product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
 
 		if (isPrivateAirportTransferFlow) return true;
-
-		if (shouldRunPaxExperiment) {
-			const isGuidedTour = Object.keys(
-				generatePotentialPropertyValuesMap(pricing?.tours),
-			)?.includes(TOUR_PROPERTIES.LANG);
-			const isLangFilters =
-				EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-					product?.primarySubCategory?.id,
-				);
-			const isTreatment = false;
-			// getABTestingVariantBySandboxId(
-			// 	EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-			// 	hsid,
-			// 	true,
-			// ) === VARIANTS.TREATMENT;
-			const isSvgFlow = product?.flowType === BOOKING_FLOW_TYPE.SVG;
-
-			return !isGuidedTour && !isSvgFlow && !isLangFilters && isTreatment;
-		}
 
 		return false;
 	};

@@ -2,16 +2,19 @@ import React from 'react';
 import { connect } from 'react-redux';
 
 import { isProductionEnvironment, isServer } from 'Utils/envUtils';
-import { getABTestingVariant } from 'Utils/experiments/experimentUtils';
 import { getSmartLookKey } from 'Utils/keyUtils';
 import { getCurrentPage, getSandboxID, isBot } from 'Utils/stateUtils';
 
+import { getExperiment } from 'Reducers/experiments';
+
 import { COOKIE } from 'Constants/constants';
+import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 type SmartLookProps = {
 	cookies?: any;
 	isBot?: boolean;
 	currentPage?: string;
+	initializeScript?: boolean;
 };
 
 type SmartLookState = any;
@@ -46,10 +49,7 @@ class SmartLook extends React.Component<SmartLookProps, SmartLookState> {
 	}
 
 	initializeIfApplicable() {
-		// @ts-expect-error TS(2339): Property 'hsid' does not exist on type 'Readonly<S... Remove this comment to see the full error message
-		const { isBot, hsid, cookies } = this.props;
-		// Do not initialize on dev env
-		// if (isDevelopmentEnvironment()) return;
+		const { isBot, cookies, initializeScript } = this.props;
 
 		// Only proceed if not already initialized.
 		if (this.state.initialized) {
@@ -58,28 +58,14 @@ class SmartLook extends React.Component<SmartLookProps, SmartLookState> {
 		// Do not proceed forward for bots or display traffic or not prod env.
 		if (
 			isBot ||
-			// @ts-expect-error TS(2538): Type '{ GOOGLE_TRANSLATE: string; CURRENT_CITY_COD... Remove this comment to see the full error message
-			cookies?.[COOKIE]?.IS_DISPLAY_TRAFFIC ||
+			cookies?.[COOKIE.IS_DISPLAY_TRAFFIC] ||
 			!isProductionEnvironment()
 		) {
 			return;
 		}
-		const updatedHsid = hsid || cookies?.[COOKIE.SANDBOX_ID];
-		const experimentName = 'USER_RECORDING_SCRIPT_RANDOMIZATION';
-		if (updatedHsid) {
-			(this as any).abTestingVariant =
-				(this as any).abTestingVariant ||
-				getABTestingVariant(
-					experimentName,
-					{
-						[COOKIE.SANDBOX_ID]: updatedHsid,
-					},
-					true,
-				);
-			// Only proceed if A/B variant allows
-			if ((this as any).abTestingVariant === 'LOAD') {
-				this.initialize();
-			}
+		// Only proceed if A/B variant allows
+		if (initializeScript) {
+			this.initialize();
 		}
 	}
 
@@ -101,6 +87,11 @@ const mapStateToProps = (state: any, _ownProps: any) => ({
 	isBot: isBot(state),
 	currentPage: getCurrentPage(state),
 	hsid: getSandboxID(state),
+	initializeScript:
+		getExperiment(
+			state,
+			EXPERIMENT_NAMES.USER_RECORDING_SCRIPT_RANDOMIZATION,
+		) === VARIANTS.TREATMENT,
 });
 
 export default connect(mapStateToProps, null)(SmartLook);

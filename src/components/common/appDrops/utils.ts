@@ -2,8 +2,6 @@ import { parseCookies, setCookie } from 'nookies';
 
 import PlatformUtils from 'Utils/platformUtils';
 
-import { VARIANTS } from 'Constants/experiments';
-
 import {
 	dropsEligibleCountries,
 	dropsExitIntentAvailabilityClickedKey,
@@ -30,16 +28,6 @@ export const storeUserShownIntent = () => {
 	} catch (error) {
 		// Silent fail if cookie operations fail
 	}
-};
-
-export const shouldShowDrops = (
-	cityCode: string,
-	mWebDropsVariant: string | null,
-) => {
-	return (
-		checkDropsEligibility(cityCode) &&
-		mWebDropsVariant === VARIANTS.SHOW_DROPS
-	);
 };
 
 /**

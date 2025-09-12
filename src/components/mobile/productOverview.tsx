@@ -23,15 +23,9 @@ type Props = {
 	cookies?: any;
 	lang: string;
 	poiInfo?: any;
-	cancellationInsuranceABTestingVariant?: string | null;
 };
 
-const ProductOverview: FC<Props> = ({
-	product,
-	lang,
-	poiInfo,
-	cancellationInsuranceABTestingVariant,
-}) => {
+const ProductOverview: FC<Props> = ({ product, lang, poiInfo }) => {
 	return (
 		<Wrapper>
 			<Conditional if={isTourGroupOpenDated(product)}>
@@ -46,9 +40,6 @@ const ProductOverview: FC<Props> = ({
 					ProductDescriptor.TRANSFERS,
 					ProductDescriptor.HOTEL_PICKUP,
 				]}
-				cancellationInsuranceABTestingVariant={
-					cancellationInsuranceABTestingVariant ?? null
-				}
 			/>
 		</Wrapper>
 	);

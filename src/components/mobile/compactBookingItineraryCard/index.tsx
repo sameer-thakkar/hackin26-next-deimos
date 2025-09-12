@@ -2,7 +2,6 @@ import type { ReactElement, ReactNode } from 'react';
 import { useMemo, useRef } from 'react';
 import { useSelector } from 'react-redux';
 import Image from 'next/image';
-import cookie from 'nookies';
 import { CurrencyDecisionSource } from 'src/types/booking';
 // eslint-disable-next-line no-restricted-imports
 import styled from 'styled-components';
@@ -39,7 +38,6 @@ import {
 } from 'Utils/stateUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
 
-import { COOKIE } from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
@@ -189,26 +187,12 @@ export const BookingItineraryCard = ({
 		bookingTgids: getBookingTgids(state),
 	}));
 
-	const commonAnalyticsProperties = useMemo(() => {
-		const cookies = cookie.get();
-		const hsid = cookies[COOKIE.SANDBOX_ID];
-
-		const experimentName = isAddOnFlow
-			? EXPERIMENT_NAMES.ADD_ON_EXPERIMENT
-			: EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
-
-		const experimentVariant = getABTestingVariantBySandboxId(
-			experimentName,
-			hsid,
-			true,
-		);
-
-		return {
-			'Experiment Name': experimentName,
-			'Experiment Variant': experimentVariant,
+	const commonAnalyticsProperties = useMemo(
+		() => ({
 			'Number of TGIDs in Cart': bookingTgids?.length,
-		};
-	}, [bookingTgids?.length, isAddOnFlow]);
+		}),
+		[bookingTgids?.length],
+	);
 
 	const closeSwipeSheet = (position: string) => {
 		trackEvent({

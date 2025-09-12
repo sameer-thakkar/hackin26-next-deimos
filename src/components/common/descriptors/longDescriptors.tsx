@@ -58,7 +58,6 @@ import { getDeviceType, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE, SKIP_FLEXI_DESCRIPTOR_LIST } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -120,7 +119,6 @@ type TLongDescriptorsProps = {
 	lang: string;
 	poiInfo: TPoiData[];
 	excludedDescriptors?: ProductDescriptor[];
-	cancellationInsuranceABTestingVariant: string | null;
 };
 
 const LongDescriptors = ({
@@ -128,7 +126,6 @@ const LongDescriptors = ({
 	lang,
 	poiInfo,
 	excludedDescriptors,
-	cancellationInsuranceABTestingVariant,
 }: TLongDescriptorsProps) => {
 	const {
 		descriptors,
@@ -495,11 +492,7 @@ const LongDescriptors = ({
 			};
 		}
 
-		if (
-			!hasFlexibleCancellation ||
-			cancellationPolicy?.cancellable ||
-			cancellationInsuranceABTestingVariant !== VARIANTS.TREATMENT
-		) {
+		if (!hasFlexibleCancellation || cancellationPolicy?.cancellable) {
 			const flexibleCancellationIndex = availableDescriptors.indexOf(
 				ProductDescriptor.FLEXIBLE_CANCELLATION,
 			);
@@ -514,7 +507,6 @@ const LongDescriptors = ({
 
 		return mappedDescriptorsList;
 	}, [
-		cancellationInsuranceABTestingVariant,
 		poiInfo,
 		product,
 		excludedDescriptors,

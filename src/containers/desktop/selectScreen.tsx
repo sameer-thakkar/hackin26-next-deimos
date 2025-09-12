@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'reac... Remove this comment to see the full error message
 import { animateScroll as reactScroll } from 'react-scroll';
@@ -12,7 +12,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Banner, Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
-import { PaxSelectionSection } from 'Containers/common/paxSelectionSection';
 import VariantCardList from 'Containers/common/variantCardList';
 import BookingFlowHeader from 'Containers/desktop/bookingFlowHeader';
 
@@ -31,7 +30,6 @@ import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 
 import { PointFinger } from 'Assets/svg/selectScreen';
 
-import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
@@ -72,7 +70,6 @@ import {
 } from 'Utils/productUtils';
 import {
 	getBooking,
-	getBreakup,
 	getCalendarInventories,
 	getCurrenciesMap,
 	getCurrentLanguageCode,
@@ -87,7 +84,6 @@ import {
 import { getVariantList } from 'Utils/tourUtils';
 import { getLocationObjectFromRouter, removePageQuery } from 'Utils/urlUtils';
 
-import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 import {
 	setBookingDate,
@@ -101,10 +97,8 @@ import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
-	EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP,
 	FLEXIBLE_START_TIME,
 	FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
-	HSID_DEFAULT_VALUE,
 	INVENTORY_STATUS,
 	PAGE_TYPE,
 	QUERY_PARAM,
@@ -291,7 +285,6 @@ const SelectScreen = ({
 		selectedTime,
 		selectedTourId,
 		selectedVariantId,
-		fetchingBreakup,
 		filterValue = null,
 	} = booking;
 	const { couponCode } = router.query;
@@ -309,8 +302,6 @@ const SelectScreen = ({
 	const datePickerRef = useRef<HTMLDivElement>(null);
 	const isLtt = isLttShow(host);
 
-	const [isBreakupFetching, toggleBreakupFetching] = useState(false);
-
 	const {
 		isLiveInventoryCheckInProgress,
 		requestLiveInventoryCheckByProduct,
@@ -326,9 +317,8 @@ const SelectScreen = ({
 		toursWithTopLevelXTicketsLeft,
 	} = useScarcityBoosters();
 
-	const { hsid, breakup } = useSelector(state => ({
+	const { hsid } = useSelector(state => ({
 		hsid: getSandboxID(state),
-		breakup: getBreakup(state),
 	}));
 
 	const currencyCode = product.listingPrice?.currencyCode;
@@ -338,32 +328,21 @@ const SelectScreen = ({
 		FREE_GUIDED_TOUR_GROUP_EXPERIMENT,
 	).includes(String(id));
 
-	const showPaxOnSelectScreen = useMemo(() => {
-		if (
-			EXCLUDED_SUBCAT_IDS_DWEB_SELECT_PAX_EXP.includes(
-				product.primarySubCategory?.id,
-			) ||
-			!hsid ||
-			hsid === HSID_DEFAULT_VALUE ||
-			showFilters
-		)
-			return false;
-		return false;
-		// getABTestingVariantBySandboxId(
-		// 	EXPERIMENT_NAMES.SELECT_SCREEN_PAX,
-		// 	hsid,
-		// 	true,
-		// ) === VARIANTS.TREATMENT
-	}, [hsid, showFilters]);
 
-	const [isPaxOnSelectAvailable, toggleShowPaxSelect] = useState(
-		Boolean(breakup),
-	);
+	useLayoutEffect(() => {
+		document
+			.querySelector('.content-main')
+			?.classList.add('remove-min-height');
 
-	const { isReserveNowPayLaterFlowEnabled } = useRnpl();
+		return () => {
+			document
+				.querySelector('.content-main')
+				?.classList.remove('remove-min-height');
+		};
+	}, [product]);
 
 	useEffect(() => {
-		if (isOpenDated || showPaxOnSelectScreen) {
+		if (isOpenDated) {
 			const checkoutMetadataRequestObject =
 				getCheckoutMetadataRequestObject({
 					booking,
@@ -371,20 +350,7 @@ const SelectScreen = ({
 				});
 			onFetchCheckoutMetadata({ ...checkoutMetadataRequestObject });
 		}
-	}, [isOpenDated, selectedVariantId, selectedTime, showPaxOnSelectScreen]);
-
-	useEffect(() => {
-		if (!isBreakupFetching || fetchingBreakup || !breakup) return;
-		setTimeout(() => {
-			toggleBreakupFetching(false);
-			toggleShowPaxSelect(true);
-		}, 500);
-	}, [isBreakupFetching, fetchingBreakup, breakup]);
-
-	useEffect(() => {
-		if (breakup) return;
-		toggleShowPaxSelect(false);
-	}, [selectedDate, selectedTime, selectedTourId, selectedVariantId]);
+	}, [isOpenDated, selectedVariantId, selectedTime]);
 
 	const setDefaultTour = () => {
 		const { availabilities, tourMap } = pricing;
@@ -745,29 +711,6 @@ const SelectScreen = ({
 		product,
 	]);
 
-	useEffect(() => {
-		if (
-			selectedDate &&
-			selectedTime &&
-			selectedTourId &&
-			showPaxOnSelectScreen &&
-			!breakup
-		) {
-			setSlot({
-				id,
-				tourId: selectedTourId,
-				time: selectedTime,
-				pricing,
-			});
-		}
-	}, [
-		selectedTime,
-		selectedDate,
-		selectedTourId,
-		showPaxOnSelectScreen,
-		isPriceFetchInProgress,
-	]);
-
 	if (!pricing || !product) {
 		return <BrandLoader isLoading />;
 	}
@@ -916,7 +859,6 @@ const SelectScreen = ({
 				time: startTime,
 				pricing,
 				tourId: parseInt(tourId),
-				retainSelectionMap: showPaxOnSelectScreen,
 			});
 			setBookingTour(
 				{ id, tourId: parseInt(tourId), defaultSelection: true },
@@ -928,7 +870,6 @@ const SelectScreen = ({
 				time: selectedTime,
 				pricing,
 				tourId: parseInt(tourId),
-				retainSelectionMap: showPaxOnSelectScreen,
 			});
 			setBookingTour(
 				{ id, tourId: parseInt(tourId), defaultSelection: true },
@@ -965,17 +906,6 @@ const SelectScreen = ({
 		const variantId = hasSingleVariant
 			? firstTour?.variantId
 			: selectedVariantId;
-
-		if (
-			showPaxOnSelectScreen &&
-			!isPaxOnSelectAvailable &&
-			selectedTime &&
-			id
-		) {
-			toggleBreakupFetching(true);
-			dispatch(fetchBreakup({ id: parseInt(id), booking, pricing }));
-			return;
-		}
 
 		onCheckoutClick(
 			id ?? '',
@@ -1112,17 +1042,9 @@ const SelectScreen = ({
 							highlight={highlightTimeSelection}
 							isTimeDropdownOpen={isTimeDropdownOpen}
 							setDefaultOpen={setIsTimeDropdownOpen}
-							offsetFromTop={showPaxOnSelectScreen && 204}
 						/>
 					</Section>
 				</RenderOneOf>
-				<Conditional
-					if={showPaxOnSelectScreen && isPaxOnSelectAvailable}
-				>
-					<Section>
-						<PaxSelectionSection />
-					</Section>
-				</Conditional>
 				<TourSelectionBar
 					id={id}
 					selectedTourId={
@@ -1138,22 +1060,10 @@ const SelectScreen = ({
 					displaySelection={
 						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
-					clickToActionLoadingState={
-						isLiveInventoryCheckInProgress || isBreakupFetching
-					}
+					clickToActionLoadingState={isLiveInventoryCheckInProgress}
 					selectedDateFormat='ddd, MMM DD'
 					onClick={handleNextClick}
-					ctaWidth={showPaxOnSelectScreen ? '17.6875rem' : undefined}
-					showPax={
-						showPaxOnSelectScreen &&
-						breakup &&
-						isPaxOnSelectAvailable
-					}
-					callToActionText={
-						showPaxOnSelectScreen && !isPaxOnSelectAvailable
-							? strings.SELECT_GUESTS
-							: strings.NEXT
-					}
+					callToActionText={strings.NEXT}
 				/>
 				<LivePriceBanner />
 			</SelectScreenWrapper>

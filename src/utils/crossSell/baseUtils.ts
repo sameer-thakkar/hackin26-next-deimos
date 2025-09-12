@@ -12,14 +12,12 @@ import { notify } from 'Components/common/notify';
 import { ENDPOINTS } from 'Utils/apiEndpoints';
 import { concatenateWith } from 'Utils/arrayUtils';
 import { addDurationToDate } from 'Utils/dateUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { getTour } from 'Utils/pricingUtils';
 
 import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import { COOKIE, PROFILE_TYPE, TIME } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import type {
@@ -505,29 +503,6 @@ export const generateCrossSellCheckoutRoute = ({
 }): string => {
 	const baseURL = `/checkout?id=${tourGroupId}&currencyCode=${currencyCode}`;
 	return isAddOnFlow ? `${baseURL}&isAddOnFlow=true` : baseURL;
-};
-
-export const getCartExperimentName = (
-	crossSellEnabled: boolean,
-	addOnEnabled: boolean,
-) => {
-	if (addOnEnabled) return EXPERIMENT_NAMES.ADD_ON_EXPERIMENT;
-	if (crossSellEnabled) return EXPERIMENT_NAMES.CROSS_SELL_EXPERIMENT;
-	return null;
-};
-
-export const getCartExperimentVariant = (
-	hsid: string,
-	crossSellEnabled: boolean,
-	addOnEnabled: boolean,
-): string | null => {
-	const experimentName = getCartExperimentName(
-		crossSellEnabled,
-		addOnEnabled,
-	);
-	return experimentName
-		? getABTestingVariantBySandboxId(experimentName, hsid, true)
-		: null;
 };
 
 export const getDiscountedPrice = (

@@ -80,10 +80,7 @@ describe('Desktop >> Home Page', () => {
 		const initialState = cloneDeep(initialStateHomePage);
 
 		const { container, asFragment } = renderWithEnv(
-			<HomePageDesktop
-				location={{ query: { lang: 'en' } }}
-				shouldRunPaxExperiment={false}
-			/>,
+			<HomePageDesktop location={{ query: { lang: 'en' } }} />,
 			{
 				initialState,
 				initialRoute: {
@@ -103,7 +100,6 @@ describe('Desktop >> Home Page', () => {
 			<HomePageDesktop
 				inTransition={true}
 				location={{ query: { lang: 'en' } }}
-				shouldRunPaxExperiment={false}
 			/>,
 			{
 				initialState,
@@ -121,10 +117,7 @@ describe('Desktop >> Home Page', () => {
 		const initialState = cloneDeep(initialStateHomePage);
 
 		const { container } = renderWithEnv(
-			<HomePageDesktop
-				location={{ query: { lang: 'es' } }}
-				shouldRunPaxExperiment={false}
-			/>,
+			<HomePageDesktop location={{ query: { lang: 'es' } }} />,
 			{
 				initialState,
 				initialRoute: {

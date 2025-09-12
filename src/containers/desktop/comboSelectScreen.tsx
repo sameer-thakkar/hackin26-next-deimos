@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { useRouter } from 'next/router';
@@ -45,7 +45,6 @@ import {
 	validateComboPaxRatio,
 } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { formatPrice } from 'Utils/gen';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getBookPageInstructions } from 'Utils/productUtils';
@@ -75,12 +74,10 @@ import { resetBookingStore, setBookingVariantId } from 'Actions/booking';
 import {
 	ANALYTICS_FLOW_TYPE,
 	BOOKING_FLOW_STAGE,
-	HSID_DEFAULT_VALUE,
 	NOTIFY_TOAST_TYPES,
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { EN } from 'Static/labels/english';
@@ -205,16 +202,6 @@ const ComboSelectScreen = () => {
 	useEffect(() => {
 		removePageQuery(QUERY_PARAM.EDIT_VARIANT_ID);
 	}, []);
-
-	const showOriginalPriceAsPrimary = useMemo(() => {
-		if (!hsid || hsid === HSID_DEFAULT_VALUE) return false;
-		return (
-			getABTestingVariantBySandboxId(
-				EXPERIMENT_NAMES.COMBO_SCRATCH_PRICE_EXPERIMENT,
-				hsid,
-			) === VARIANTS.TREATMENT
-		);
-	}, [hsid]);
 
 	useEffect(() => {
 		if (!pricing || !product || !booking) return;
@@ -474,7 +461,7 @@ const ComboSelectScreen = () => {
 			scrollRef={scrollRef}
 			displayDateErrorMessage={displayDateErrorMessage}
 			unchosenTourDateIndexes={unchosenTourDateIndexes}
-			showOriginalPriceAsPrimary={showOriginalPriceAsPrimary}
+			showOriginalPriceAsPrimary
 		/>
 	));
 
@@ -564,9 +551,7 @@ const ComboSelectScreen = () => {
 							minNumberofPax={0}
 							scrollToTour={scrollToTour}
 							unchosenTourDateIndexes={unchosenTourDateIndexes}
-							showComboDiscountApplicationBanner={
-								showOriginalPriceAsPrimary
-							}
+							showComboDiscountApplicationBanner
 							clickToActionLoadingState={
 								isLiveInventoryCheckInProgress
 							}

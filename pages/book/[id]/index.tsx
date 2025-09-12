@@ -71,7 +71,6 @@ import {
 	getBooking,
 	getCalendarInventories,
 	getFirstAvailableDateForAllTours,
-	getHost,
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
@@ -818,7 +817,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 	})}/`;
 
 	const canonicalUrl = !isNoIndex ? bookingFlowUrl : experiencePageUrl;
-	const host = getHost(store.getState());
 
 	const helmetFunctions = {
 		title: getProductPageTitle(getProduct(store.getState(), id)),

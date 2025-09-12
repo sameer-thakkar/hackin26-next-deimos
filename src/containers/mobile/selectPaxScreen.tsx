@@ -59,7 +59,6 @@ import {
 } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getPaxSelectionDataByTourId } from 'Utils/checkoutMetadata';
-import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { getSharedRemainingAvailabilityText } from 'Utils/pricingUtils';
@@ -90,7 +89,7 @@ import { getCustomerCount, validateAllSelections } from 'Utils/validationUtils';
 import { fetchBreakup } from 'Thunks/breakup';
 import { fetchCheckoutMetadata } from 'Thunks/checkoutMetadata';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -765,24 +764,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 			product?.flowType === BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER ||
 			product?.flowType === BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT;
 
-		const trackCartPageExperiment = () => {
-			if (!crossSellEnabled && !addOnEnabled) return;
-
-			const experimentName = getCartExperimentName(
-				crossSellEnabled,
-				addOnEnabled,
-			);
-
-			trackEvent({
-				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]: experimentName,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					isRouteToRecommendationsPage
-						? VARIANTS.TREATMENT
-						: VARIANTS.CONTROL,
-			});
-		};
-
 		const showPaxSelectionLevelBooster =
 			doesCurrentTimeslotHaveLikelyToSellOutBooster({
 				pricing,
@@ -911,7 +892,6 @@ class selectPaxScreen extends React.PureComponent<selectPaxScreenProps> {
 							selectSubStage={BOOKING_FLOW_SUBSTAGE.PAX}
 							tourId={selectedTourId}
 							isPaxStage
-							onTrackNextClicked={trackCartPageExperiment}
 							shouldRenderRnplBanner
 							shallowRoute={shallowRoute}
 							maxPaxException={maxPaxException}

@@ -50,7 +50,7 @@ describe('Desktop >> Checkout Screen', () => {
 		initialState.bookings[9379].selectedDate = '2023-09-22';
 		initialState.bookings[9379].selectedTime = '19:00:00';
 
-		renderWithEnv(<CheckoutWrapper shouldRunPaxExperiment={false} />, {
+		renderWithEnv(<CheckoutWrapper />, {
 			initialState: initialState,
 			initialRoute: {
 				pathname: '/book/[id]/[...slug]',

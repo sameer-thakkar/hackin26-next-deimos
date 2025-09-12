@@ -88,11 +88,8 @@ describe('Mobile >> Home Page', () => {
 	it('should render the HOME Page successfully', async () => {
 		const initialState = cloneDeep(initialStateHomePage);
 
-		const { container, asFragment } = renderWithEnv(
-			<HomePageMobile
-				location={{ query: { lang: 'en' } }}
-				shouldRunPaxExperiment={false}
-			/>,
+		const { asFragment } = renderWithEnv(
+			<HomePageMobile location={{ query: { lang: 'en' } }} />,
 			{
 				initialState,
 				initialRoute: {

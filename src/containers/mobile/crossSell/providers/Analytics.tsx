@@ -1,16 +1,10 @@
-import React, { createContext, useCallback, useMemo, useState } from 'react';
+import React, { createContext, useCallback, useState } from 'react';
 import { shallowEqual, useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 import cookie from 'nookies';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	getCartExperimentName,
-	getCartExperimentVariant,
-} from 'Utils/crossSell/baseUtils';
 import { debounce } from 'Utils/gen';
 import { getBookingTgids } from 'Utils/stateUtils';
-import { getQueryObjectFromUrl } from 'Utils/urlUtils';
 
 import { COOKIE } from 'Constants/constants';
 
@@ -229,28 +223,6 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 		}),
 		shallowEqual,
 	);
-	const router = useRouter();
-	const { isAddOnFlow } = getQueryObjectFromUrl(router.asPath) as Record<
-		string,
-		string
-	>;
-
-	const commonEventProperties = useMemo(() => {
-		const experimentName = getCartExperimentName(
-			true,
-			Boolean(isAddOnFlow),
-		);
-		const experimentVariant = getCartExperimentVariant(
-			hsid,
-			true,
-			Boolean(isAddOnFlow),
-		);
-
-		return {
-			[CROSS_SELL_EVENT_PROPERTIES.EXPERIMENT_NAME]: experimentName,
-			[CROSS_SELL_EVENT_PROPERTIES.EXPERIMENT_VARIANT]: experimentVariant,
-		};
-	}, [hsid]);
 
 	const trackRecommendationsPageViewed = useCallback(
 		(recommendationsPresent: number, isAddOnFlow: boolean = false) => {
@@ -264,10 +236,9 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				[CROSS_SELL_EVENT_PROPERTIES.RECOMMENDATIONS_PRESENT]:
 					recommendationsPresent,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 			});
 		},
-		[numberOfCartItems, commonEventProperties],
+		[numberOfCartItems],
 	);
 
 	const trackCrossSellCTAClicked = useCallback(
@@ -279,11 +250,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.CROSS_SELL_PAGE_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CTA_TYPES]: ctaType,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackAddOnCTAClicked = useCallback(
@@ -295,11 +265,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.ADD_ON_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CTA_TYPES]: ctaType,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[numberOfCartItems, commonEventProperties],
+		[numberOfCartItems],
 	);
 
 	const trackSkipToPaymentClicked = useCallback(
@@ -334,11 +303,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.EXPERIENCE_CARD_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackExpandedCardViewed = useCallback(
@@ -346,11 +314,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.EXPANDED_EXPERIENCE_CARD_VIEWED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackSwipeSheetViewed = useCallback(
@@ -365,11 +332,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				[CROSS_SELL_EVENT_PROPERTIES.SWIPESHEET_TYPE]: swipesheetType,
 				[CROSS_SELL_EVENT_PROPERTIES.NUMBER_OF_VARIANTS]:
 					numberOfVariants,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackCalendarOpened = useCallback(
@@ -378,11 +344,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.CALENDAR_OPENED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 				'Calendar Type': 'Regular Calendar',
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackCalendarClosed = useCallback(
@@ -391,11 +356,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.CALENDAR_CLOSED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 				'Calendar Type': 'Regular Calendar',
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackSwipeSheetClosed = useCallback(
@@ -408,7 +372,6 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.SWIPESHEET_CLOSED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 				[CROSS_SELL_EVENT_PROPERTIES.SWIPESHEET_TYPE]: swipesheetType,
-				...commonEventProperties,
 				...customProperties,
 				...(numberOfVariants !== undefined
 					? {
@@ -418,7 +381,7 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 					: {}),
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackExperienceVariantSelected = useCallback(
@@ -426,11 +389,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.EXPERIENCE_VARIANT_SELECTED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackExperienceDateSelected = useCallback(
@@ -442,11 +404,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.EXPERIENCE_DATE_SELECTED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 				[CROSS_SELL_EVENT_PROPERTIES.TRIGGERED_BY]: triggeredBy,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackMoreDatesClicked = useCallback(
@@ -454,11 +415,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.MORE_DATES_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackExperiencePaxUpdated = useCallback(
@@ -468,11 +428,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.EXPERIENCE_PAX_UPDATED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackAddToOrderClicked = useCallback(
@@ -480,11 +439,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.ADD_TO_ORDER_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackErrorViewed = useCallback(
@@ -492,11 +450,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.ERROR_VIEWED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackOrderDetailsCTAClicked = useCallback(
@@ -508,11 +465,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				eventName: EVENT_NAMES.ORDER_DETAILS_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CTA_TYPES]: ctaType,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackConfirmDeletionCTAClicked = useCallback(
@@ -520,11 +476,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.CONFIRM_DELETION_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackKeepExperienceCTAClicked = useCallback(
@@ -532,11 +487,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.KEEP_EXPERIENCE_CTA_CLICKED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackNextCTAClicked = useCallback(
@@ -555,11 +509,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 				trackEvent({
 					eventName: EVENT_NAMES.NEXT_CTA_CLICKED,
 					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-					...commonEventProperties,
 				});
 			}
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackCheckoutStarted = useCallback(
@@ -567,20 +520,18 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.CHECKOUT_STARTED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackCheckoutPageCTAClicked = useCallback(() => {
 		trackEvent({
 			eventName: EVENT_NAMES.CHECKOUT_PAGE_CTA_CLICKED,
 			[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-			...commonEventProperties,
 		});
-	}, [commonEventProperties, numberOfCartItems]);
+	}, [numberOfCartItems]);
 
 	const trackScrollIntoView = useCallback(
 		(tourGroupId: string | number) => {
@@ -589,13 +540,12 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 					eventName: EVENT_NAMES.RECOMMENDATION_CARD_VIEWED,
 					[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
 					[CROSS_SELL_EVENT_PROPERTIES.TGID]: tourGroupId,
-					...commonEventProperties,
 				});
 			}, 300);
 
 			debouncedTrack();
 		},
-		[commonEventProperties, numberOfCartItems],
+		[numberOfCartItems],
 	);
 
 	const trackAddOnProductAdded = useCallback(
@@ -603,11 +553,10 @@ const CrossSellAnalyticsProvider: React.FC<React.PropsWithChildren<{}>> = ({
 			trackEvent({
 				eventName: EVENT_NAMES.ADD_ON_ADDED,
 				[CROSS_SELL_EVENT_PROPERTIES.CART_ITEMS]: numberOfCartItems,
-				...commonEventProperties,
 				...customProperties,
 			});
 		},
-		[numberOfCartItems, commonEventProperties],
+		[numberOfCartItems],
 	);
 
 	return (

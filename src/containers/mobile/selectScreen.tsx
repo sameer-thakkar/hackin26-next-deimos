@@ -50,7 +50,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { triggerSelectPageEvents } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
-import { getCartExperimentVariant } from 'Utils/crossSell/baseUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
@@ -404,11 +403,8 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 				id &&
 				prevSelectedDate &&
 				isHsidValid &&
-				getCartExperimentVariant(
-					hsid,
-					crossSellEnabled,
-					addOnEnabled,
-				) === VARIANTS.TREATMENT;
+				crossSellEnabled &&
+				addOnEnabled;
 
 			if (shouldDeleteUserCart) {
 				deleteCart(id, hsid);

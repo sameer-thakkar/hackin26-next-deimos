@@ -9,13 +9,7 @@ import type { TSwiperRefActions } from '@headout/espeon/components/common/Custom
 
 import withCookies from 'HOC/withCookies';
 
-import DropsBanner from 'Components/common/appDrops';
-import { DropsExitIntent } from 'Components/common/appDrops/components/DropsExitIntent';
-import {
-	checkDropsEligibility,
-	shouldShowDrops,
-	storeUserShownIntent,
-} from 'Components/common/appDrops/utils';
+import { storeUserShownIntent } from 'Components/common/appDrops/utils';
 import Conditional from 'Components/common/conditional';
 import FeedSectionHeader from 'Components/common/feedSectionHeader';
 import LazyComponent from 'Components/common/lazyComponent';
@@ -27,7 +21,6 @@ import type { SectionTabInfo } from 'Components/desktop/sectionsTabCarousel/inte
 import { TopAttractionSectionContainer } from 'Components/desktop/topAttractionSection';
 import ViewAllLink from 'Components/desktop/viewAllLink';
 
-import useABTesting from 'Hooks/useABTesting';
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
 import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
@@ -50,7 +43,6 @@ import {
 	getHost,
 	getNearByCityCodes,
 	getPersonas,
-	getSandboxID,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 import {
@@ -74,33 +66,68 @@ import {
 	HOME_PAGE,
 } from 'Constants/analytics';
 import { PAGE_TYPE, SORT_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BlogsSection' */ 'Components/common/blogsSection'
+		),
+);
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: 'LongFormContent' */ 'Components/common/longFormContent'
+		),
 );
 
-const BreadCrumb = dynamic(() => import('Components/common/breadCrumb'));
-const ReviewSection = dynamic(() => import('Components/common/reviewSection'));
+const BreadCrumb = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BreadCrumb' */ 'Components/common/breadCrumb'
+		),
+);
+const ReviewSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ReviewSection' */ 'Components/common/reviewSection'
+		),
+);
 const ThingsToDoSection = dynamic(
-	() => import('Components/common/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+		),
 );
 const NearByCitiesCarousel = dynamic(
-	() => import('Components/desktop/nearByCitiesCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: 'NearByCitiesCarousel' */ 'Components/desktop/nearByCitiesCarousel'
+		),
 );
 const MustDoThingsSection = dynamic(
-	() => import('Containers/common/mustDoThingsSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'MustDoThingsSection' */ 'Containers/common/mustDoThingsSection'
+		),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/common/downloadAppSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'DownloadAppSection' */ 'Components/common/downloadAppSection'
+		),
 );
 const ExpandedCategoryView = dynamic(
-	() => import('Components/desktop/expandedCategoryView'),
+	() =>
+		import(
+			/* webpackChunkName: 'ExpandedCategoryView' */ 'Components/desktop/expandedCategoryView'
+		),
 );
 const TopAttractionSection = dynamic(
-	() => import('Components/desktop/topAttractionSection'),
+	() =>
+		import(
+			/* webpackChunkName: 'TopAttractionSection' */ 'Components/desktop/topAttractionSection'
+		),
 );
 
 const PersonaAffinityEntryBox = dynamic(
@@ -195,17 +222,9 @@ const CitiesPageElements = ({
 }: any) => {
 	const recommendedProductsCarouselRef = useRef<TSwiperRefActions>(null);
 	const recommendedSwiperProps = useSwiperArrows();
-	const { language, hsid } = useSelector((state: any) => ({
+	const { language } = useSelector((state: any) => ({
 		language: getCurrentLanguageCode(state),
-		hsid: getSandboxID(state),
 	}));
-
-	const mWebDropsVariant = useABTesting({
-		shouldResolveVariant: checkDropsEligibility(cityCode),
-		EXPERIMENT_TYPE: EXPERIMENT_NAMES.DROPS_EXPERIMENT,
-	});
-
-	const isEligibleForDrops = shouldShowDrops(cityCode, mWebDropsVariant);
 
 	useEffect(() => {
 		onMountDispatch({ cityCode, cookies, lang: language });
@@ -366,9 +385,6 @@ const CitiesPageElements = ({
 							/>
 						</div>
 					) : null}
-					<Conditional if={isEligibleForDrops}>
-						<DropsBanner cityCode={cityCode} />
-					</Conditional>
 					<LazyComponent>
 						<TopAttractionSection
 							lang={lang}
@@ -483,9 +499,6 @@ const CitiesPageElements = ({
 					<DownloadAppSection />
 				</LazyComponent>
 			</div>
-			<Conditional if={isEligibleForDrops}>
-				<DropsExitIntent cityCode={cityCode} />
-			</Conditional>
 		</CityPageContainer>
 	);
 };

@@ -11,7 +11,6 @@ import { ConfirmationScreen } from '@headout/aqua';
 
 import WhyHeadoutStripMobile from 'Components/mobile/whyHeadoutStrip';
 
-import { useCartExperimentParamValues } from 'Hooks/useCartExperimentParamValues';
 import { checkIsEmptyObject } from 'Utils/crossSell/baseUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -137,11 +136,8 @@ const isMobile = !PlatformUtils.isDesktop();
 
 const ConfirmationPage = () => {
 	const router = useRouter();
-	const { piid, showPaymentDetails, trackConversion, id } = router.query;
+	const { piid, showPaymentDetails, trackConversion } = router.query;
 	const [multiCityVariant, setMultiCityVariant] = useState('');
-	const cartExperimentParamValues = useCartExperimentParamValues({
-		id: String(id),
-	});
 	const currentCityCode = useSelector(state => getCurrentCityCode(state));
 	useEffect(() => {
 		router.beforePopState(() => {
@@ -188,8 +184,7 @@ const ConfirmationPage = () => {
 				showPaymentSuccessfulScreen={showPaymentSuccessfulScreen}
 				multiCityVariant={multiCityVariant}
 				trackConversion={trackConversionBooleanValue}
-				confProximityExperimentVariant={'CONTROL'}
-				cartBookingExperimentParams={cartExperimentParamValues}
+				confProximityExperimentVariant='CONTROL'
 				confirmationPageExperimentBucket={
 					confirmationPageExperimentBucket
 				}

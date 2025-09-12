@@ -54,129 +54,187 @@ import {
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const BroadwaySelectScreen = dynamic(
-	() => import('Containers/common/broadwaySelectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "BroadwaySelectScreen" */ 'Containers/common/broadwaySelectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const ExternalSeatmap = dynamic(
-	() => import('Containers/common/externalSeatmap'),
+	() =>
+		import(
+			/* webpackChunkName: "ExternalSeatmap" */ 'Containers/common/externalSeatmap'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const ComboSelectScreenDesktop = dynamic(
-	() => import('Containers/desktop/comboSelectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "ComboSelectScreenDesktop" */ 'Containers/desktop/comboSelectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const OldComboSelectScreenMobile = dynamic(
-	() => import('Containers/mobile/oldComboSelectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "OldComboSelectScreenMobile" */ 'Containers/mobile/oldComboSelectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const CheckoutScreenDesktop = dynamic(
-	() => import('Containers/desktop/checkoutWrapper'),
+	() =>
+		import(
+			/* webpackChunkName: "CheckoutScreenDesktop" */ 'Containers/desktop/checkoutWrapper'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SvgTourScreenDesktop = dynamic(
-	() => import('Containers/desktop/svgTourScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SvgTourScreenDesktop" */ 'Containers/desktop/svgTourScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SeatmapTourScreenDesktop = dynamic(
-	() => import('Containers/desktop/seatmapTourScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SeatmapTourScreenDesktop" */ 'Containers/desktop/seatmapTourScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SeatmapCheckoutScreenMobile = dynamic(
-	() => import('Containers/mobile/seatmapCheckoutScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SeatmapCheckoutScreenMobile" */ 'Containers/mobile/seatmapCheckoutScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SvgSelectScreenMobile = dynamic(
-	() => import('Containers/mobile/svgSelectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SvgSelectScreenMobile" */ 'Containers/mobile/svgSelectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SvgTourScreenMobile = dynamic(
-	() => import('Containers/mobile/svgTourScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SvgTourScreenMobile" */ 'Containers/mobile/svgTourScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SvgSelectPaxScreen = dynamic(
-	() => import('Containers/mobile/svgSelectPaxScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SvgSelectPaxScreen" */ 'Containers/mobile/svgSelectPaxScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SeatmapTourScreenMobile = dynamic(
-	() => import('Containers/mobile/seatmapTourScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SeatmapTourScreenMobile" */ 'Containers/mobile/seatmapTourScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const CheckoutScreenMobile = dynamic(
-	() => import('Containers/mobile/checkoutScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "CheckoutScreenMobile" */ 'Containers/mobile/checkoutScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SelectScreenDesktop = dynamic(
-	() => import('Containers/desktop/selectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SelectScreenDesktop" */ 'Containers/desktop/selectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SelectScreenMobile = dynamic(
-	() => import('Containers/mobile/selectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SelectScreenMobile" */ 'Containers/mobile/selectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SelectTimeScreenMobile = dynamic(
-	() => import('Containers/mobile/selectTimeScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SelectTimeScreenMobile" */ 'Containers/mobile/selectTimeScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const SelectPaxScreenMobile = dynamic(
-	() => import('Containers/mobile/selectPaxScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "SelectPaxScreenMobile" */ 'Containers/mobile/selectPaxScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
+
 const ReservationDetailsPage = dynamic(
-	() => import('Containers/mobile/reservationDetailsPage'),
+	() =>
+		import(
+			/* webpackChunkName: "ReservationDetailsPage" */ 'Containers/mobile/reservationDetailsPage'
+		),
 );
 
 const ComboUpsellScreen = dynamic(
-	() => import('Components/mobile/comboUpsell'),
+	() =>
+		import(
+			/* webpackChunkName: "ComboUpsellScreen" */ 'Components/mobile/comboUpsell'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
@@ -184,14 +242,19 @@ const ComboUpsellScreen = dynamic(
 
 const PrivateAirportTransfersSelectScreenMobile = dynamic(
 	() =>
-		import('Containers/mobile/privateAirportTransfers/selectScreenMobile'),
+		import(
+			/* webpackChunkName: "PrivateAirportTransfersSelectScreenMobile" */ 'Containers/mobile/privateAirportTransfers/selectScreenMobile'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const PrivateAirportTransfersSelectScreenDesktop = dynamic(
-	() => import('Containers/desktop/privateAirportTransfers/selectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "PrivateAirportTransfersSelectScreenDesktop" */ 'Containers/desktop/privateAirportTransfers/selectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
@@ -200,7 +263,7 @@ const PrivateAirportTransfersSelectScreenDesktop = dynamic(
 const SharedAirportTransferSelectScreenMobile = dynamic(
 	() =>
 		import(
-			'Containers/mobile/sharedAirportTransfers/selectScreenMobile'
+			/* webpackChunkName: "SharedAirportTransferSelectScreenMobile" */ 'Containers/mobile/sharedAirportTransfers/selectScreenMobile'
 		).then(m => m.SharedAirportTransferSelectScreenMobile),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -210,7 +273,7 @@ const SharedAirportTransferSelectScreenMobile = dynamic(
 const SharedAirportTransferSelectScreenDesktop = dynamic(
 	() =>
 		import(
-			'Containers/desktop/sharedAirportTransfers/selectScreenDesktop'
+			/* webpackChunkName: "SharedAirportTransferSelectScreenDesktop" */ 'Containers/desktop/sharedAirportTransfers/selectScreenDesktop'
 		).then(m => m.SharedAirportTransferSelectScreenDesktop),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -218,14 +281,20 @@ const SharedAirportTransferSelectScreenDesktop = dynamic(
 );
 
 const HopOnHopOffSelectScreen = dynamic(
-	() => import('Containers/desktop/hopOnHopOff/selectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "HopOnHopOffSelectScreen" */ 'Containers/desktop/hopOnHopOff/selectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
 
 const HopOnHopOffSelectScreenMobile = dynamic(
-	() => import('Containers/mobile/hopOnHopOff/selectScreen'),
+	() =>
+		import(
+			/* webpackChunkName: "HopOnHopOffSelectScreenMobile" */ 'Containers/mobile/hopOnHopOff/selectScreen'
+		),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
@@ -233,18 +302,18 @@ const HopOnHopOffSelectScreenMobile = dynamic(
 
 const MobileSelectScreenWrapper = dynamic(
 	() =>
-		import('Containers/mobile/mobileSelectScreen').then(
-			({ MobileSelectScreenWrapper }) => MobileSelectScreenWrapper,
-		),
+		import(
+			/* webpackChunkName: "MobileSelectScreenWrapper" */ 'Containers/mobile/mobileSelectScreen'
+		).then(({ MobileSelectScreenWrapper }) => MobileSelectScreenWrapper),
 	{
 		loading: () => <BrandLoader isLoading />,
 	},
 );
+
 const HOHOSelectScreenMobile = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'HOHOSelectScreenMobile' */
-			'Containers/mobile/hohoSelectPaxScreen'
+			/* webpackChunkName: "HOHOSelectScreenMobile" */ 'Containers/mobile/hohoSelectPaxScreen'
 		).then(({ HOHOSelectScreenMobile }) => HOHOSelectScreenMobile),
 	{
 		loading: () => <BrandLoader isLoading />,
@@ -267,6 +336,7 @@ type BookingFlowRouteScreenProps = {
 	priorityFilterType?: string;
 	showCartPage: boolean;
 	tourMinInventoryData?: any;
+	hsid?: string;
 };
 
 const BookingFlowRouteScreen = ({
@@ -282,6 +352,7 @@ const BookingFlowRouteScreen = ({
 	priorityFilterType,
 	showCartPage,
 	tourMinInventoryData,
+	hsid,
 }: BookingFlowRouteScreenProps) => {
 	const router = useRouter();
 	const [bookingFlowMountTime, setBookingFlowMountTime] = useState(0);
@@ -326,9 +397,8 @@ const BookingFlowRouteScreen = ({
 		query[QUERY_PARAM.HOHO_MWEB_FULL_SCREEN_PAX] === 'true',
 	);
 
-	const { pricing, selectedDate, vfsState, hsid } = useSelector(state => {
+	const { pricing, selectedDate, vfsState } = useSelector(state => {
 		return {
-			hsid: getSandboxID(state),
 			pricing: getPricing(state, id) ?? {},
 			selectedDate: getSelectedDate(state, id),
 			vfsState: getSeatMapExperimentBucket(state),

@@ -11,9 +11,6 @@ import Conditional from 'Components/common/conditional';
 import { trackEvent } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 
-import { ANALYTICS_EVENTS } from 'Constants/analytics';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
-
 import { SeatingChartWrapper } from './styles';
 
 type BroadwaySvgProps = {
@@ -309,15 +306,6 @@ const BroadwaySvg: React.FC<BroadwaySvgProps> = ({
 			window.removeEventListener('scroll', handleScroll);
 		};
 	}, [svgContainer, svgData, handleSvgPosition]);
-
-	useEffect(() => {
-		if (svgData) {
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.EXP_COMPONENT_LOADED,
-				'Experiment Name': EXPERIMENT_NAMES.BROADWAY_SVG_EXPERIMENT,
-			});
-		}
-	}, [svgData]);
 
 	return (
 		<Conditional if={tgid}>

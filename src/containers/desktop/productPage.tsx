@@ -44,7 +44,6 @@ import {
 	routeToBookingFlow,
 } from 'Utils/bookingFlowUtils';
 import { getCityCountryCode, getCityCountryName } from 'Utils/cityUtils';
-import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import { createSanitisedIdentifer, getAccordionIndex } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
 import {
@@ -85,10 +84,8 @@ import {
 import {
 	ALERT_TYPE,
 	ANALYTICS_FLOW_TYPE,
-	HSID_DEFAULT_VALUE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -430,7 +427,6 @@ class ProductPageElements extends ProductPageBase {
 			showInitialReviewProps: true,
 		};
 	}
-	cancellationInsuranceABTestingVariant: string | null = null;
 	pinnedReviewsExperimentVariant: string | null = null;
 
 	componentDidMount() {
@@ -506,23 +502,6 @@ class ProductPageElements extends ProductPageBase {
 
 				this.setState({ hasScrolled: true });
 			}
-		}
-
-		const hasFlexibleCancellation = product?.insuranceConfigs?.[0];
-		const hasFreeCancellation = product?.cancellationPolicyV2?.cancellable;
-
-		if (
-			hasFlexibleCancellation &&
-			!hasFreeCancellation &&
-			!this.cancellationInsuranceABTestingVariant &&
-			this.props.hsid !== HSID_DEFAULT_VALUE
-		) {
-			this.cancellationInsuranceABTestingVariant =
-				getABTestingVariantBySandboxId(
-					EXPERIMENT_NAMES.CANCELLATION_INSURANCE_EXPERIMENT,
-					this.props.hsid,
-					true,
-				);
 		}
 	}
 
@@ -1094,9 +1073,6 @@ class ProductPageElements extends ProductPageBase {
 								product={product}
 								lang={isSwitchedToOriginalLang ? 'en' : lang}
 								poiInfo={poiInfo}
-								cancellationInsuranceABTestingVariant={
-									this.cancellationInsuranceABTestingVariant
-								}
 							/>
 							<Conditional if={isContentTranslating}>
 								<ProductPageContentSkeleton />

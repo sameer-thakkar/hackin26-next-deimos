@@ -24,7 +24,6 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCustomerCount, getTotalGuestCount } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
-import { getCartExperimentName } from 'Utils/crossSell/baseUtils';
 import {
 	getBooking,
 	getBreakup,
@@ -38,14 +37,12 @@ import { getSanitizedPaxQuery } from 'Utils/urlUtils';
 
 import { setBookingSlot } from 'Actions/booking';
 
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_STAGES,
 	MWEB_DRAWER_TYPES,
 } from 'Constants/constants';
-import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
@@ -300,24 +297,6 @@ export const TimePaxBottomSheet = ({
 		);
 	};
 
-	const trackCartPageExperiment = () => {
-		if (!crossSellEnabled && !addOnEnabled) return;
-
-		const experimentName = getCartExperimentName(
-			crossSellEnabled,
-			addOnEnabled,
-		);
-
-		trackEvent({
-			eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-			[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]: experimentName,
-			[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-				isRouteToRecommendationsPage
-					? VARIANTS.TREATMENT
-					: VARIANTS.CONTROL,
-		});
-	};
-
 	const closeSheet = useCallback(() => {
 		trackEvent({
 			eventName: 'Select Page Drawer Closed',
@@ -391,7 +370,6 @@ export const TimePaxBottomSheet = ({
 					tourId={selectedTourId}
 					isInBottomsheet
 					isPaxStage
-					onTrackNextClicked={trackCartPageExperiment}
 				/>
 			</Conditional>
 		</DraggableBottomSheet>
