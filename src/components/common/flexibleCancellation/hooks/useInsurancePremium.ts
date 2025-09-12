@@ -42,7 +42,7 @@ export const useInsurancePremium = ({
 	);
 	const isFetchingBreakup = useSelector(getBreakupFetchingStatus);
 	const cardBin = useSelector((state: any) => state?.paymentCard?.cardBin);
-	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+	const { cardCurrencyChargeExperiment } = useCardCurrencyCharge({
 		skipExperimentTracking: true,
 	});
 	const deviceStore = useSelector(
@@ -88,9 +88,7 @@ export const useInsurancePremium = ({
 				insuranceConfigs,
 				promoStore,
 				abortController,
-				cardBin: isCardCurrencyChargeExperimentTreatment
-					? cardBin
-					: undefined,
+				cardBin: cardCurrencyChargeExperiment ? cardBin : undefined,
 			});
 
 		getBreakupResponse().then(breakupResponse => {

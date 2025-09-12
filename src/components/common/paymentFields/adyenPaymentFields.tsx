@@ -149,18 +149,18 @@ const AdyenPaymentFields = ({
 		getBooking(state, id),
 	);
 
-	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+	const { cardCurrencyChargeExperiment } = useCardCurrencyCharge({
 		skipExperimentTracking: true,
 	});
 
-	const isCardCurrencyChargeExperimentTreatmentRef = useRef(
-		isCardCurrencyChargeExperimentTreatment,
+	const isUnderCardCurrencyChargeExperimentRef = useRef(
+		!!cardCurrencyChargeExperiment,
 	);
 
 	useEffect(() => {
-		isCardCurrencyChargeExperimentTreatmentRef.current =
-			isCardCurrencyChargeExperimentTreatment;
-	}, [isCardCurrencyChargeExperimentTreatment]);
+		isUnderCardCurrencyChargeExperimentRef.current =
+			!!cardCurrencyChargeExperiment;
+	}, [cardCurrencyChargeExperiment]);
 
 	const { cardHolderName } = paymentCard;
 
@@ -382,7 +382,7 @@ const AdyenPaymentFields = ({
 
 		if (
 			encryptedFieldName === ADYEN.FIELD_TYPE.CARD_NUMBER &&
-			isCardCurrencyChargeExperimentTreatmentRef.current
+			isUnderCardCurrencyChargeExperimentRef.current
 		) {
 			fetchAndUpdateBreakupStore();
 		}

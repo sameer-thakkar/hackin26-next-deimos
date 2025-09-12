@@ -35,7 +35,7 @@ import {
 	THUNK_ERROR_CODES,
 	THUNK_ERROR_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 export const triggerBreakupRequest = async (
 	breakupRequestObject: Exclude<ReturnType<typeof getBreakupRequest>, null> &
@@ -101,13 +101,12 @@ export const fetchBreakup =
 		const product = getProduct(state, id);
 		const breakup = getBreakup(state);
 
-		const isCardCurrencyChargeExperimentEnabled =
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
-			) === VARIANTS.TREATMENT;
+		const isUnderCardCurrencyChargeExperiment = getExperiment(
+			state,
+			EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
+		);
 
-		const cardBin = isCardCurrencyChargeExperimentEnabled
+		const cardBin = isUnderCardCurrencyChargeExperiment
 			? state?.paymentCard?.cardBin
 			: undefined;
 
@@ -236,11 +235,10 @@ export const fetchSeatmapBreakup =
 
 		const state = getState();
 		const insuranceConfigs = getProduct(state, id)?.insuranceConfigs;
-		const isCardCurrencyChargeExperimentEnabled =
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
-			) === VARIANTS.TREATMENT;
+		const isUnderCardCurrencyChargeExperiment = getExperiment(
+			state,
+			EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT,
+		);
 
 		const bookingDetails = getSeatmapBookingDetails({
 			booking,
@@ -249,7 +247,7 @@ export const fetchSeatmapBreakup =
 			applyingPromo: true,
 			insuranceConfigs,
 			flexiCancellationOptInOverride: fetchBreakupWithInsurance,
-			cardBin: isCardCurrencyChargeExperimentEnabled
+			cardBin: isUnderCardCurrencyChargeExperiment
 				? state?.paymentCard?.cardBin
 				: undefined,
 		});

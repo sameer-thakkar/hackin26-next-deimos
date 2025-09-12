@@ -118,18 +118,18 @@ const CheckoutPaymentFields = ({
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 
 	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
-	const { isCardCurrencyChargeExperimentTreatment } = useCardCurrencyCharge({
+	const { cardCurrencyChargeExperiment } = useCardCurrencyCharge({
 		skipExperimentTracking: true,
 	});
 
-	const isCardCurrencyChargeExperimentTreatmentRef = useRef(
-		isCardCurrencyChargeExperimentTreatment,
+	const isUnderCardCurrencyChargeExperimentRef = useRef(
+		cardCurrencyChargeExperiment,
 	);
 
 	useEffect(() => {
-		isCardCurrencyChargeExperimentTreatmentRef.current =
-			isCardCurrencyChargeExperimentTreatment;
-	}, [isCardCurrencyChargeExperimentTreatment]);
+		isUnderCardCurrencyChargeExperimentRef.current =
+			!!cardCurrencyChargeExperiment;
+	}, [cardCurrencyChargeExperiment]);
 
 	useEffect(() => {
 		cardBinFromStoreRef.current = cardBinFromStore;
@@ -291,7 +291,7 @@ const CheckoutPaymentFields = ({
 
 		if (
 			element === CheckoutFieldType.CARD_NUMBER &&
-			isCardCurrencyChargeExperimentTreatmentRef.current
+			isUnderCardCurrencyChargeExperimentRef.current
 		) {
 			if (
 				isCardNumberValidRef.current &&
@@ -326,7 +326,7 @@ const CheckoutPaymentFields = ({
 		if (
 			element === CheckoutFieldType.CARD_NUMBER &&
 			isEmpty &&
-			isCardCurrencyChargeExperimentTreatmentRef.current
+			isUnderCardCurrencyChargeExperimentRef.current
 		) {
 			dispatch(setCardBin(''));
 		}

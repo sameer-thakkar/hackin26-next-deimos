@@ -1,9 +1,11 @@
 import { useEffect } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useSelector } from 'react-redux';
+import { CurrencyDecisionSource } from 'src/types/booking';
 
 import { trackEvent } from 'Utils/analytics';
 import {
+	getBillableCurrency,
 	getCurrency,
 	getCurrencyDecisionSource,
 	getUserBillablePriceV2,
@@ -12,6 +14,8 @@ import { getBreakup } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
+
+const ALLOWED_CURRENCIES = ['USD', 'GBP', 'EUR'];
 
 interface UseCardCurrencyChargeProps {
 	hasFeeDiscountSection?: boolean;
@@ -26,14 +30,16 @@ export const useCardCurrencyCharge = ({
 		currencyDecisionSource,
 		selectedCurrency,
 		finalPayableCurrency,
-		cardBin,
 		cardCurrencyChargeExperiment,
+		cardCurrency,
+		billableCurrency,
 	} = useSelector((state: RootStateOrAny) => {
 		const breakup = getBreakup(state);
 		const selectedCurrency = getCurrency(breakup)?.code;
+		const billableCurrency = getBillableCurrency(breakup)?.code;
 		const finalPayableCurrency = getUserBillablePriceV2(breakup)?.currency;
+		const cardCurrency = getUserBillablePriceV2(breakup)?.cardCurrency;
 		const currencyDecisionSource = getCurrencyDecisionSource(breakup);
-		const cardBin = state?.paymentCard?.cardBin;
 		const cardCurrencyChargeExperiment =
 			state?.experiments?.experiments?.[
 				EXPERIMENT_NAMES.CARD_CURRENCY_CHARGE_EXPERIMENT
@@ -42,8 +48,9 @@ export const useCardCurrencyCharge = ({
 			selectedCurrency,
 			finalPayableCurrency,
 			currencyDecisionSource,
-			cardBin,
 			cardCurrencyChargeExperiment,
+			cardCurrency,
+			billableCurrency,
 		};
 	});
 
@@ -51,13 +58,34 @@ export const useCardCurrencyCharge = ({
 		cardCurrencyChargeExperiment === VARIANTS.TREATMENT;
 
 	useEffect(() => {
+		const isCardCurrencySupported = cardCurrency
+			? ALLOWED_CURRENCIES.includes(cardCurrency)
+			: false;
+
+		if (!isCardCurrencySupported) {
+			return;
+		}
+
+		const isCardCurrencyDifferentFromDestinationCurrency =
+			cardCurrency !== billableCurrency;
+
+		if (!isCardCurrencyDifferentFromDestinationCurrency) {
+			return;
+		}
+
+		const isUserUnderIPAddressCheck =
+			currencyDecisionSource === CurrencyDecisionSource.IP_COUNTRY;
+
+		if (isUserUnderIPAddressCheck) {
+			return;
+		}
+
 		if (
 			cardCurrencyChargeExperiment &&
 			!skipExperimentTracking &&
 			finalPayableCurrency &&
 			selectedCurrency &&
-			currencyDecisionSource &&
-			cardBin
+			currencyDecisionSource
 		) {
 			trackEvent({
 				eventName:
@@ -84,8 +112,12 @@ export const useCardCurrencyCharge = ({
 		hasFeeDiscountSection,
 		selectedCurrency,
 		finalPayableCurrency,
-		cardBin,
+		cardCurrency,
+		billableCurrency,
 	]);
 
-	return { isCardCurrencyChargeExperimentTreatment };
+	return {
+		isCardCurrencyChargeExperimentTreatment,
+		cardCurrencyChargeExperiment,
+	};
 };

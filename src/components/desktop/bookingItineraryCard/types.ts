@@ -81,4 +81,5 @@ export interface UserBillablePriceV2 {
 	currency: Currency['code'];
 	currencyDecisionSource: keyof typeof CurrencyDecisionSource;
 	value: number;
+	cardCurrency: Currency['code'] | null;
 }
