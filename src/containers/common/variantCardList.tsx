@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch,useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -36,10 +36,7 @@ import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 import { setExperimentTracked } from 'Actions/experiments';
 import { getExperiment, getExperimentTracked } from 'Reducers/experiments';
 
-import {
-	ANALYTICS_PROPERTIES,
-	SELECT_PAGE,
-} from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -426,7 +423,7 @@ const VariantCardList = ({
 	useEffect(() => {
 		if (variantDescriptorsVariant && !isVariantDescriptorsTracked) {
 			trackEvent({
-				eventName: [SELECT_PAGE.EXPERIMENT_VIEWED],
+				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
 				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
 					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
 				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:

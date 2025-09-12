@@ -184,7 +184,6 @@ const BookingFlow = (props: any) => {
 		comboStep,
 		comboSubstep,
 		showCartPage,
-		isEligibleForSelectPageExperiment,
 	} = props;
 
 	const dispatch = useDispatch();
@@ -203,6 +202,7 @@ const BookingFlow = (props: any) => {
 		isPriceFetchInProgress,
 		product,
 		experimentVariant,
+		isEligibleForSelectPageExperiment,
 		selectPageExperimentTracked,
 	} = useSelector(state => {
 		const booking = getBooking(state, id) ?? {};
@@ -213,6 +213,11 @@ const BookingFlow = (props: any) => {
 			state,
 			EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
 		);
+		const isEligibleForSelectPageExperiment =
+			checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: router.asPath,
+			});
 
 		return {
 			product,
@@ -220,6 +225,7 @@ const BookingFlow = (props: any) => {
 			pricing,
 			isPriceFetchInProgress,
 			experimentVariant,
+			isEligibleForSelectPageExperiment,
 			selectPageExperimentTracked: getExperimentTracked(
 				state,
 				EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
