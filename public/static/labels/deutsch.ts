@@ -1098,7 +1098,7 @@ export const DE = {
 	FT_CHAT: 'Live-Chat',
 	FT_CALL: 'Anrufen',
 	FT_CALL_DISCLAIMER:
-		'Telefonischen Support bieten wir derzeit nur auf Englisch an. Im Chat helfen wir Ihnen aber gern auch in anderen Sprachen weiter',
+		'Wir sind für Sie da. Bei Fragen zur Buchung rufen Sie am besten von der Telefonnummer an, die mit Ihrer Buchung verknüpft ist. Jede andere Nummer funktioniert aber auch.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Über uns',
 

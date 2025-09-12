@@ -729,7 +729,7 @@ export const DA = {
 	FT_CHAT: 'Chat med os',
 	FT_CALL: 'Ring til os',
 	FT_CALL_DISCLAIMER:
-		'Opkaldssupport er kun tilgængelig på engelsk. Kontakt os via chat for hjælp på andre sprog',
+		'Vi hører gerne fra dig. Ved bookingrelaterede spørgsmål er det hurtigere at bruge det telefonnummer, der er knyttet til din booking, men alle numre fungerer.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vores historie',
 	FT_CAREERS: 'Karriere',

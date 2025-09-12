@@ -1138,7 +1138,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	FT_CHAT: 'Fale conosco',
 	FT_CALL: 'Fale conosco',
 	FT_CALL_DISCLAIMER:
-		'O atendimento por telefone está disponível apenas em inglês. Para assistência em outros idiomas, entre em contato pelo chat',
+		'Estamos aqui para ajudar. Para chamadas sobre reservas, ligar pelo número informado durante a compra agiliza o atendimento, mas qualquer número pode ser utilizado.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Sobre nós',
 

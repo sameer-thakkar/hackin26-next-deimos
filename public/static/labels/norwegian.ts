@@ -727,7 +727,7 @@ export const NO = {
 	FT_CHAT: 'Chat med oss',
 	FT_CALL: 'Ring oss',
 	FT_CALL_DISCLAIMER:
-		'Support over telefonen er kun tilgjengelig på engelsk. Ta kontakt via chat for å få hjelp på andre språk',
+		'Vi vil gjerne høre fra deg. For bestillingsrelaterte anrop går det fortere hvis du bruker telefonnummeret du oppga i bestillingen, men alle numre fungerer.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Vår historie',
 	FT_CAREERS: 'Karriere',

@@ -1182,7 +1182,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	FT_CHAT: 'Chattez avec nous',
 	FT_CALL: 'Appelez-nous',
 	FT_CALL_DISCLAIMER:
-		"L'assistance téléphonique est disponible en anglais uniquement. Pour obtenir de l'aide dans d'autres langues, veuillez utiliser le chat",
+		"Nous sommes là pour répondre à vos questions. Pour les questions relatives à votre réservation, il est plus rapide d'utiliser le numéro de téléphone utilisé lors de votre réservation, mais vous pouvez appeler n'importe quel numéro.",
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'À propos',
 	FT_OUR_STORY: 'Notre histoire',

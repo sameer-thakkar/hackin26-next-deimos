@@ -1175,7 +1175,7 @@ export const IT = {
 	FT_CHAT: 'Chatta con noi',
 	FT_CALL: 'Contattaci',
 	FT_CALL_DISCLAIMER:
-		"L'assistenza telefonica è disponibile solo in inglese. Se hai bisogno di aiuto in un'altra lingua, puoi contattarci in chat",
+		'Siamo qui per risolvere i tuoi dubbi. Se hai domande sulla prenotazione, è preferibile usare il numero di telefono collegato alla prenotazione. Puoi comunque chiamarci da qualsiasi numero.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_ABOUT_US: 'Chi siamo',
 

@@ -742,7 +742,7 @@ export const PL = {
 	FT_CHAT: 'Czatuj z nami',
 	FT_CALL: 'Zadzwoń do nas',
 	FT_CALL_DISCLAIMER:
-		'Telefoniczna obsługa klienta jest dostępna jedynie w języku angielskim. Aby uzyskać pomoc w innym języku, użyj czatu',
+		'Służymy pomocą we wszystkich sprawach. Odpowiedzi na pytania dotyczące rezerwacji uzyskasz najszybciej, dzwoniąc z numeru powiązanego z Twoją rezerwacją, ale każdy inny numer również się sprawdzi.',
 	FT_SUPPORT_MAIL: 'support@headout.com',
 	FT_OUR_STORY: 'Nasza historia',
 	FT_CAREERS: 'Kariera',

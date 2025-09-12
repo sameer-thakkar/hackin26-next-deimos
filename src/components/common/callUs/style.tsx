@@ -1,7 +1,7 @@
 import { sva } from '@headout/pixie/css';
 
 export const callUsStylesRecipe = sva({
-	slots: ['subtitleContainer', 'subtitleLink'],
+	slots: ['subtitleContainer'],
 	base: {
 		subtitleContainer: {
 			color: 'core.grey.700',
@@ -10,9 +10,6 @@ export const callUsStylesRecipe = sva({
 				color: 'core.grey.900',
 				textStyle: 'ui.paragraph.medium',
 			},
-		},
-		subtitleLink: {
-			display: 'inline-block',
 		},
 	},
 });

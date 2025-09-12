@@ -1,6 +1,6 @@
 import React from 'react';
 
-import { Link, Text } from '@headout/eevee';
+import { Text } from '@headout/eevee';
 import { CallUsOverlay } from '@headout/espeon/components/CallUsOverlay';
 
 import PlatformUtils from 'Utils/platformUtils';
@@ -11,7 +11,7 @@ import { strings } from 'Constants/strings';
 import { callUsStylesRecipe } from './style';
 import type { TCallUsProps } from './types';
 
-function CallUs({ isOpen, onClose, handleChatClick }: TCallUsProps) {
+function CallUs({ isOpen, onClose }: TCallUsProps) {
 	const isDesktop = PlatformUtils.isDesktop();
 	const styles = callUsStylesRecipe();
 
@@ -28,15 +28,7 @@ function CallUs({ isOpen, onClose, handleChatClick }: TCallUsProps) {
 
 	const subtitle: React.ReactNode = (
 		<Text as='span' className={styles.subtitleContainer}>
-			{strings.FT_CALL_DISCLAIMER}{' '}
-			<Link
-				className={styles.subtitleLink}
-				as='button'
-				onClick={handleChatClick}
-				size='medium'
-				linkType='candy'
-				text={`${strings.HERE.toLowerCase()}.`}
-			/>
+			{strings.FT_CALL_DISCLAIMER}
 		</Text>
 	);
 	return (

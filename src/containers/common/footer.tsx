@@ -815,11 +815,7 @@ const FooterElements = (props: FooterElementsProps) => {
 					}
 				/>
 			</FooterBottom>
-			<CallUs
-				isOpen={showCallUsOverlay}
-				onClose={closeCallUsOverlay}
-				handleChatClick={openZendeskChatWidget}
-			/>
+			<CallUs isOpen={showCallUsOverlay} onClose={closeCallUsOverlay} />
 		</FooterWrapper>
 	);
 };
