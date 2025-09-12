@@ -200,10 +200,7 @@ export const useVariantDescriptors = ({
 				if (minDuration === maxDuration) {
 					const durationValue = formatDuration(minDuration);
 					return {
-						durationDescriptorString: strings.formatString(
-							strings.VPVD_FIXED,
-							durationValue,
-						),
+						durationDescriptorString: `${strings.DURATION} | ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};

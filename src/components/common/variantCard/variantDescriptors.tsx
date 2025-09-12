@@ -128,7 +128,9 @@ const VariantDescriptors = ({
 				</Conditional>
 
 				{/* Duration Descriptor */}
-				<Conditional if={durationDescriptor && showVariantDescriptors}>
+				<Conditional
+					if={Boolean(durationDescriptor) && showVariantDescriptors}
+				>
 					<Box as='li' className={rowStyles}>
 						<Icon
 							svg={Clock}
