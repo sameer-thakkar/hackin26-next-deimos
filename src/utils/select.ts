@@ -1,3 +1,5 @@
+import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+
 import { isHeadoutHost } from './hostUtils';
 import {
 	isFilterPropertiesFlow,
@@ -6,6 +8,17 @@ import {
 	isSingleVariantProduct,
 } from './productUtils';
 
+const EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST = [
+	BOOKING_FLOW_TYPE.SEATMAP,
+	BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP,
+	BOOKING_FLOW_TYPE.SVG,
+	BOOKING_FLOW_TYPE.COMBO,
+	BOOKING_FLOW_TYPE.RESERVATION,
+	BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT,
+];
+
 export const checkSelectPageExperimentEligibility = ({
 	product,
 	currentUrl,
@@ -13,8 +26,10 @@ export const checkSelectPageExperimentEligibility = ({
 	product: any;
 	currentUrl: string;
 }) =>
-	isSingleVariantProduct(product) ||
+	(isSingleVariantProduct(product) &&
+		product?.flowType === BOOKING_FLOW_TYPE.NORMAL) ||
 	isFilterPropertiesFlow(product) ||
 	isGuidedTourFlow(product) ||
 	isHopOnHopOffFlow(product) ||
-	isHeadoutHost(currentUrl);
+	(isHeadoutHost(currentUrl) &&
+		!EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST.includes(product?.flowType));

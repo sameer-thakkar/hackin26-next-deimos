@@ -24,7 +24,6 @@ import { useMediaQuery } from 'Hooks/useMediaQuery';
 import type { TServicePoint } from 'Hooks/useVariantDescriptors';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
-import { getCurrency } from 'Utils/breakupUtils';
 import { getDurationInHours, getHumanReadableDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 
@@ -327,7 +326,6 @@ const Content = ({
 }) => {
 	const router = useRouter();
 	const lang = (router.locale || 'en') as string;
-	const currency = useSelector((state: any) => getCurrency(state));
 	const {
 		inventoryType,
 		durationValue,

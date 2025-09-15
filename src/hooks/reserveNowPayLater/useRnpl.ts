@@ -13,7 +13,6 @@ import {
 import {
 	countNoOfDaysFromToday,
 	formatTimeSuffix,
-	getDurationInHours,
 	getHumanReadableDate,
 	getHumanReadableTime,
 } from 'Utils/dateUtils';
@@ -175,22 +174,6 @@ export const useRnpl = (shouldTrack = false) => {
 		[cancellationPolicyInfo, getTourIdToCheck],
 	);
 
-	const getCanellationText = useCallback(
-		(tourId?: string | number) => {
-			const tourIdToCheck = getTourIdToCheck(tourId);
-
-			const selectedTourCancellationPolicy =
-				cancellationPolicyInfo?.[tourIdToCheck];
-
-			const cancellableUpto =
-				selectedTourCancellationPolicy?.cancellationPolicy
-					?.cancellableUpTo;
-
-			return `${getDurationInHours(cancellableUpto)}`;
-		},
-		[cancellationPolicyInfo, getTourIdToCheck],
-	);
-
 	const getAmendableDateAndTime = () => {
 		const cancellationPolicy = getCancellationPolicyByTourId({
 			checkoutMetadata,
@@ -255,7 +238,6 @@ export const useRnpl = (shouldTrack = false) => {
 		cancellationPolicyInfo,
 		hasSingleVariant,
 		isReserveNowPayLaterFlowEnabled,
-		getCanellationText,
 		getAmendableDateAndTime,
 		getChargedOnDate,
 	};

@@ -48,13 +48,13 @@ const headingLayout = css({
 export const KnowMoreSwipeSheet = ({
 	isOpen,
 	onClose,
-	tourId,
+	cancellationText,
 }: {
 	isOpen: boolean;
 	onClose: () => void;
-	tourId?: string | number | undefined;
+	cancellationText: number;
 }) => {
-	const { getCanellationText, pricePayableToday } = useRnpl();
+	const { pricePayableToday } = useRnpl();
 
 	return (
 		<div className={swipesheetLayout}>
@@ -107,7 +107,7 @@ export const KnowMoreSwipeSheet = ({
 							{strings.formatString(
 								strings.RESERVE_NOW_PAY_LATER.KNOW_MORE_DETAILS,
 								pricePayableToday,
-								getCanellationText(tourId),
+								cancellationText,
 							)}
 						</Text>
 					</div>

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import { css, cx } from '@headout/pixie/css';
 
@@ -13,6 +13,7 @@ import { Chevron, ChevronSmall, Wallet, WalletMedium } from 'Assets/svg/rnpl';
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
+import { getDurationInHours } from 'Utils/dateUtils';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
@@ -69,11 +70,17 @@ export const RnplBanner = ({
 	isNewSelectPage?: boolean;
 }) => {
 	const { selectedTourId } = useBookingState();
-	const { showRnplDescriptor } = useVariantDescriptors({
+	const { showRnplDescriptor, cancellableUpToMax } = useVariantDescriptors({
 		tourId: selectedTourId,
 	});
-	const { getCanellationText, pricePayableToday, hasSingleVariant } =
-		useRnpl(true);
+	const cancellableUpToHours = useMemo(() => {
+		if (!cancellableUpToMax && cancellableUpToMax !== 0) return 0;
+		const durationInHours = getDurationInHours(cancellableUpToMax);
+		if (typeof durationInHours !== 'number') return 0;
+		return durationInHours;
+	}, [cancellableUpToMax]);
+
+	const { pricePayableToday, hasSingleVariant } = useRnpl(true);
 
 	const isMobile = !PlatformUtils.isDesktop();
 
@@ -131,7 +138,7 @@ export const RnplBanner = ({
 					>
 						{strings.formatString(
 							strings.RESERVE_NOW_PAY_LATER.CANCEL_BEFORE,
-							getCanellationText(),
+							cancellableUpToHours,
 						)}
 					</div>
 					<button
@@ -163,12 +170,13 @@ export const RnplBanner = ({
 					<KnowMoreModal
 						onClose={handleClose}
 						pricePayableToday={pricePayableToday}
-						cancellationText={getCanellationText()}
+						cancellationText={cancellableUpToHours}
 					/>
 				) : null}
 				<MobileKnowMoreSwipeSheet
 					isOpen={isKnowMoreOpen}
 					onClose={handleClose}
+					cancellationText={cancellableUpToHours}
 				/>
 			</RenderOneOf>
 		</>

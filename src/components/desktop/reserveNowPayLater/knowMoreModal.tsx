@@ -61,7 +61,7 @@ export const KnowMoreModal = ({
 }: {
 	pricePayableToday: string;
 	onClose: () => void;
-	cancellationText: string;
+	cancellationText: number;
 }) => {
 	useBodyScrollLock(true);
 	return (
