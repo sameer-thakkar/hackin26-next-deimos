@@ -77,6 +77,20 @@ const SlimModal = ({
 	};
 
 	useEffect(() => {
+		const onKeyDown = (event: KeyboardEvent) => {
+			if (event.key === 'Escape' && closeOnOverlayClick) {
+				onClose?.();
+			}
+		};
+
+		window?.addEventListener('keydown', onKeyDown);
+
+		return () => {
+			window?.removeEventListener('keydown', onKeyDown);
+		};
+	}, []);
+
+	useEffect(() => {
 		if (modalRef.current) {
 			const contentHeight = modalRef.current.scrollHeight;
 			setMaxHeight(`${contentHeight}px`);
