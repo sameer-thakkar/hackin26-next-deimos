@@ -1559,6 +1559,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	SELECT_OPTION: 'Selecionar uma opção',
+	SELECT_YOUR_OPTION: 'Selecione a opção desejada',
 	PLEASE_SELECT: 'Selecione uma opção',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'As melhores experiências do mundo',
 	EXPERIENCES_IN: '{0} experiências em {1}',

@@ -3,6 +3,7 @@ import React from 'react';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { Box, Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -10,7 +11,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { formatTime, getDayName } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
-import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { COMBO_SUBSTEP, FLEXIBLE_START_TIME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -137,6 +137,13 @@ const TourSelectionSummary = ({
 
 		if (index + 1 > currentStep) return null;
 
+		const {
+			name: tourName = '',
+			primaryVariantName = '',
+			parentProductName: productName = '',
+		} = tour ?? {};
+		const variantName = primaryVariantName || tourName;
+
 		return (
 			<TourDetails
 				key={tourId}
@@ -146,9 +153,14 @@ const TourSelectionSummary = ({
 			>
 				<StepNumber>{index + 1}</StepNumber>
 				<TourName>
-					<LSpan className='tour-name-text'>
-						{getPrefixedTourName(tour)}
-					</LSpan>
+					<Box display='flex' flexDirection='column' gap='space.4'>
+						<Text textStyle='heading.small' color='core.grey.800'>
+							{productName}
+						</Text>
+						<Text textStyle='ui.label.small' color='core.grey.700'>
+							{variantName}
+						</Text>
+					</Box>
 				</TourName>
 				<TourSelections>
 					<span className='tour-selection-text'>

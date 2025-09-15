@@ -1174,6 +1174,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	SELECT_OPTION: 'Selecteer een optie',
+	SELECT_YOUR_OPTION: 'Selecteer de gewenste optie',
 	PLEASE_SELECT: 'Maak a.u.b. een selectie',
 	COLLECTIONS_IN: 'Collecties in {0}',
 	EXPERIENCES_IN: '{0} Ervaringen in {1}',

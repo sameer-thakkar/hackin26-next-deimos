@@ -54,7 +54,8 @@ describe('Desktop >> SelectScreen', () => {
 		expect(screen.getByText(/Confirm & pay/)).toBeInTheDocument();
 
 		expect(screen.getByText('More dates')).toBeInTheDocument();
-		expect(screen.getByText('What do you prefer?')).toBeInTheDocument();
+
+		expect(screen.getByText('Select your option')).toBeInTheDocument();
 	});
 
 	/* it('should render the live inventory modal successfully', async () => {

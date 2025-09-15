@@ -290,12 +290,13 @@ export const getComboTourTime = ({
 		inventoryTimeSlots?.length > 0 && inventoryTimeSlots[0];
 	const formattedStartTime = getHumanReadableTime(startTime);
 	const formattedEndTime = getHumanReadableTime(endTime);
+	const formattedSelectedTourTime = getHumanReadableTime(selectedTourTime);
 
 	return isFlexiTimeTour
 		? formattedStartTime === formattedEndTime
 			? `${formattedStartTime}${trailingText}`
 			: `${formattedStartTime}${trailingText}-${formattedEndTime}${trailingText}`
-		: formatTimeSuffix(formatTime(selectedTourTime));
+		: `${formattedSelectedTourTime}${trailingText}`;
 };
 
 export const getSelectSlotDateTime = (

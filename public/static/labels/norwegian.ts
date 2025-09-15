@@ -975,6 +975,7 @@ export const NO = {
 		},
 	},
 	SELECT_OPTION: 'Velg et alternativ',
+	SELECT_YOUR_OPTION: 'Velg ditt alternativ',
 	PLEASE_SELECT: 'Vennligst velg et alternativ',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'De beste opplevelsene over hele verden',
 	COLLECTIONS_IN: 'Samlinger i {0}',

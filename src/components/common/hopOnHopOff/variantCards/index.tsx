@@ -151,7 +151,7 @@ export const VariantCards = ({
 						className={headingStyles}
 						id='variant_selection_section'
 					>
-						{strings.VP_TITLE_SELECT_PREFERENCE}
+						{strings.SELECT_YOUR_OPTION}
 					</LP>
 					<Conditional
 						if={showErrorWhenNoVariantSelected && !selectedTourId}

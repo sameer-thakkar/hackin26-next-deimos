@@ -1206,6 +1206,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	SELECT_OPTION: 'Select an option',
+	SELECT_YOUR_OPTION: 'Select your option',
 	PLEASE_SELECT: 'Please make a selection',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Top things to do worldwide',
 	COLLECTIONS_IN: 'Collections in {0}',

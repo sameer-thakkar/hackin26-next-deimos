@@ -1604,6 +1604,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	SELECT_OPTION: 'Sélectionner une option',
+	SELECT_YOUR_OPTION: 'Sélectionnez votre option',
 	PLEASE_SELECT: 'Veuillez sélectionner',
 	COLLECTIONS_IN: 'Collections à {0}',
 	EXPERIENCES_IN: '{0} expériences en matière de {1}',

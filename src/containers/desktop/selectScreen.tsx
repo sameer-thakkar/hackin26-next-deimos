@@ -651,7 +651,7 @@ const SelectScreen = ({
 						className='block'
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 					>
-						{strings.VP_TITLE_SELECT_PREFERENCE}
+						{strings.SELECT_YOUR_OPTION}
 					</TextBlock>
 
 					<Conditional if={dateUpdated}>

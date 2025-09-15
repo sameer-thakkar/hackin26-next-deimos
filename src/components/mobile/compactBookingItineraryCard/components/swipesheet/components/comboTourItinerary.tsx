@@ -1,6 +1,9 @@
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
+import { Icon } from '@headout/eevee';
+import Ticket from '@headout/onix/web/ui/stroke/Ticket';
+
 import Conditional from 'Components/common/conditional';
 import { ComboPaxDetails } from 'Components/desktop/bookingItineraryCard/components/comboPaxDetails';
 import { TourNumber } from 'Components/desktop/bookingItineraryCard/components/comboSelection';
@@ -11,7 +14,6 @@ import { Clock } from 'Assets/svg/checkout/clock';
 import { getTourSlotDetails } from 'Utils/bookingFlowUtils';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { getTour } from 'Utils/pricingUtils';
-import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { CHECKOUT_DATE_TIME_DELIMITER } from 'Constants/constants';
 
@@ -62,7 +64,13 @@ export const TourItinerary = ({
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
-	const tourName = getPrefixedTourName(tour);
+	const {
+		name: tourName = '',
+		primaryVariantName = '',
+		parentProductName: productName = '',
+	} = tour ?? {};
+	const variantName = primaryVariantName || tourName;
+
 	const [tourSelectionDate, tourSelectionTime] = (
 		getTourSlotDetails(selectionState, CHECKOUT_DATE_TIME_DELIMITER) ?? ''
 	).split(CHECKOUT_DATE_TIME_DELIMITER);
@@ -74,7 +82,7 @@ export const TourItinerary = ({
 					<TourNumberWithMargin>
 						<div>{tourNumber}</div>
 					</TourNumberWithMargin>
-					<Heading $allowOverflow>{tourName}</Heading>
+					<Heading $allowOverflow>{productName}</Heading>
 				</TourHeadingRow>
 			</HeadingLayout>
 			<SelectionLayout>
@@ -91,6 +99,14 @@ export const TourItinerary = ({
 						<Clock />
 						<Text $allowOverflow $removeBottomPadding>
 							{tourSelectionTime}
+						</Text>
+					</RowLayout>
+				</Conditional>
+				<Conditional if={variantName}>
+					<RowLayout>
+						<Icon svg={Ticket} width={16} />
+						<Text $allowOverflow $removeBottomPadding>
+							{variantName}
 						</Text>
 					</RowLayout>
 				</Conditional>

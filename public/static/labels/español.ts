@@ -1586,6 +1586,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	SELECT_OPTION: 'Selecciona una opción',
+	SELECT_YOUR_OPTION: 'Selecciona la opción deseada',
 	PLEASE_SELECT: 'Selecciona una opción',
 	TOP_COLLECTIONS_IN: 'Las mejores colecciones en {0}',
 	COLLECTIONS_IN: 'Colecciones en {0}',

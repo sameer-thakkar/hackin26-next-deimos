@@ -5,7 +5,7 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Banner, Box } from '@headout/eevee';
+import { Banner, Box, Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import { ComboUrgencyBanner } from 'Containers/common/comboUrgencyBanner/comboUrgencyBanner';
@@ -19,7 +19,6 @@ import TourDateListWrapper from 'Components/common/tourDateListWrapper';
 import { getTourSelectionState } from 'Utils/bookingUtils';
 import { doesTourHaveSingleTimeSlot } from 'Utils/pricingUtils';
 import { getCalendarInventories, getProduct } from 'Utils/stateUtils';
-import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -64,13 +63,7 @@ const StepNumber = styled.div`
 	${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_LARGE_HEAVY)};
 	text-align: center;
 	line-height: 2rem;
-`;
-
-const TourName = styled.div`
-	.tour-name-text {
-		color: ${colors.GREY['44']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_LARGE)};
-	}
+	align-self: flex-start;
 `;
 
 const TourSectionContent = styled.div`
@@ -136,6 +129,11 @@ const TourDetailsSelection = ({
 	});
 	const { sortedInventoryDates } = tourMinInventoryData;
 	const tour = tourMap?.[String(tourId)]?.[0];
+	const {
+		parentProductName = '',
+		primaryVariantName = '',
+		name = '',
+	} = tour || {};
 	const isSingleDate = sortedInventoryDates?.length === 1;
 	const isSingleTime = doesTourHaveSingleTimeSlot(
 		inventoryMapByTourDate,
@@ -175,10 +173,26 @@ const TourDetailsSelection = ({
 				<StepNumber data-qa-marker={`variant-number-${tourIndex + 1}`}>
 					{tourIndex + 1}
 				</StepNumber>
-				<TourName data-qa-marker={`variant-title-${tourIndex + 1}`}>
-					<LSpan className='tour-name-text'>
-						{getPrefixedTourName(tour)}
-					</LSpan>
+				<Box data-qa-marker={`variant-title-${tourIndex + 1}`}>
+					<Text
+						textStyle='heading.large'
+						color='semantic.text.grey.2'
+					>
+						{parentProductName || primaryVariantName || name}
+					</Text>
+					<Conditional
+						if={parentProductName && (primaryVariantName || name)}
+					>
+						<Text
+							textStyle='ui.label.medium'
+							color='semantic.text.grey.2'
+							className={css({
+								marginTop: 'space.8',
+							})}
+						>
+							{primaryVariantName || name}
+						</Text>
+					</Conditional>
 					<Conditional
 						if={displayDateErrorMessage && tourDateNotSelected}
 					>
@@ -186,7 +200,7 @@ const TourDetailsSelection = ({
 							{strings.SELECT_DATE_TO_PROCEED}
 						</ErrorBlock>
 					</Conditional>
-				</TourName>
+				</Box>
 			</TourSectionHeading>
 			<TourSectionContent>
 				<TourDateListWrapper

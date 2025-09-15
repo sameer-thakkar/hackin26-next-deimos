@@ -988,6 +988,7 @@ export const RO = {
 		},
 	},
 	SELECT_OPTION: 'Selectați o opțiune',
+	SELECT_YOUR_OPTION: 'Selectați opțiunea',
 	PLEASE_SELECT: 'Vă rugăm să faceți o selecție',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Cele mai bune activități din întreaga lume',
 	COLLECTIONS_IN: 'Colecții în {0}',

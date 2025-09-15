@@ -125,7 +125,7 @@ export const SwipesheetTitle = ({
 	const getTitle = useCallback(() => {
 		switch (selectionStage) {
 			case 'variant':
-				return strings.VP_TITLE_SELECT_PREFERENCE;
+				return strings.SELECT_YOUR_OPTION;
 			case 'time':
 				if (isSingleTime) return strings.SINGLE_TIME;
 				return strings.SELECT_TIME;

@@ -88,7 +88,7 @@ export const VariantSection = ({
 
 	return (
 		<VariantSectionWrapper id='variantSection' ref={variantsRef}>
-			<Heading>{strings.VP_TITLE_SELECT_PREFERENCE}</Heading>
+			<Heading>{strings.SELECT_YOUR_OPTION}</Heading>
 			<VariantsWrapper $hasBottomSheet={hasBottomSheet}>
 				<Conditional if={!isLoading}>
 					{sortedVariantList?.map((tour, index) => (

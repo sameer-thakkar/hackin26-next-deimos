@@ -135,7 +135,7 @@ const editButton = css({
 	},
 });
 
-const iconAlignment = css({
+export const iconAlignment = css({
 	alignSelf: 'flex-start !important',
 	marginTop: '3px',
 });

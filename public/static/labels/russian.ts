@@ -991,6 +991,7 @@ export const RU = {
 		},
 	},
 	SELECT_OPTION: 'Выберите вариант',
+	SELECT_YOUR_OPTION: 'Выберите свой вариант',
 	PLEASE_SELECT: 'Пожалуйста, сделайте выбор',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Лучшие развлечения по всему миру',
 	COLLECTIONS_IN: 'Коллекции в {0}',

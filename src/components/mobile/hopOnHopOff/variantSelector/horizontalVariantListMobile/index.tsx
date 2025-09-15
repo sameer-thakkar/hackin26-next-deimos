@@ -170,7 +170,7 @@ export const HorizontalVariantListMobile = ({
 						className={headingStyles}
 						id='variant_selection_section'
 					>
-						{strings.VP_TITLE_SELECT_PREFERENCE}
+						{strings.SELECT_YOUR_OPTION}
 					</div>
 					<VariantCardList
 						id={id}

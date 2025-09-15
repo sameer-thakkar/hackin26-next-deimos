@@ -1496,6 +1496,7 @@ export const DE = {
 	},
 
 	SELECT_OPTION: 'Option wählen',
+	SELECT_YOUR_OPTION: 'Welches Erlebnis darf es sein?',
 	PLEASE_SELECT: 'Bitte eine Option wählen',
 	COLLECTIONS_IN: 'Kategorien in {0}',
 	EXPERIENCES_IN: '{0} Erlebnisse in {1}',

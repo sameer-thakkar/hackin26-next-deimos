@@ -979,6 +979,7 @@ export const DA = {
 		},
 	},
 	SELECT_OPTION: 'Vælg en valgmulighed',
+	SELECT_YOUR_OPTION: 'Vælg en valgmulighed',
 	PLEASE_SELECT: 'Foretag venligst et valg',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'De bedste oplevelser i hele verden',
 	COLLECTIONS_IN: 'Samlinger i {0}',

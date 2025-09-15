@@ -3,8 +3,9 @@ import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
-import { Icon, Text as EeveeText } from '@headout/eevee';
+import { Box, Icon, Text } from '@headout/eevee';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
+import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import Users from '@headout/onix/web/ui/stroke/Users';
 import { css } from '@headout/pixie/css';
 
@@ -23,13 +24,12 @@ import {
 import { getDateDayAndMonth } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
-import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { strings } from 'Constants/strings';
 
-import { Heading, RowLayout, Text } from './style';
+import { Heading, RowLayout } from './style';
 
 const Section = styled.section`
 	display: flex;
@@ -47,7 +47,7 @@ const SubSection = styled(Section)`
 	& > div:last-child {
 		display: flex;
 		flex-direction: column;
-		gap: 8px;
+		gap: 10px;
 		flex-grow: 1;
 	}
 `;
@@ -71,16 +71,23 @@ const TourDetails = ({
 	pricing,
 	booking,
 	shouldTriggerDateAnimation,
+	tourNumber,
 }: {
 	tourId: string;
 	pricing: any;
 	booking: any;
 	shouldTriggerDateAnimation: boolean;
+	tourNumber: number;
 }) => {
 	const lang = useSelector(getCurrentLanguageCode);
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
-	const tourName = getPrefixedTourName(tour);
+	const {
+		name: tourName = '',
+		primaryVariantName = '',
+		parentProductName: productName = '',
+	} = tour ?? {};
+	const variantName = primaryVariantName || tourName;
 	const paxTypes = useSelector(getAllPaxTypes);
 
 	const { selectedTourDate, selectedTourTime } = selectionState;
@@ -110,79 +117,140 @@ const TourDetails = ({
 	});
 
 	return (
-		<SubSection>
-			<DateCard
-				date={date}
-				month={month}
-				day={day}
-				triggerAnimation={
-					isFirstAvailableDateSelected || shouldTriggerDateAnimation
-				}
-			/>
-			<div>
-				<TourHeadingRow>
+		<Box display='flex' flexDirection='column' gap='space.8'>
+			<Box
+				display='flex'
+				flexDirection='row'
+				gap='space.6'
+				padding='4px 0'
+				background='linear-gradient(90deg, transparent 33.07%, #f8f8f8 -13.01%)'
+				borderRadius='radius.4'
+				alignItems='center'
+			>
+				<Box
+					width='16px'
+					height='16px'
+					backgroundColor='core.grey.800'
+					borderRadius='radius.4'
+					display='flex'
+					justifyContent='center'
+					alignItems='center'
+				>
 					<Text
-						className={css({
-							textStyle: 'ui.label.regular.heavy !important',
-						})}
+						textStyle='ui.label.small.heavy'
+						color='core.primary.white'
 					>
-						{tourName}
+						{tourNumber}
 					</Text>
-				</TourHeadingRow>
-				<Conditional if={time}>
+				</Box>
+				<Text
+					textStyle='ui.label.regular.heavy'
+					color='core.grey.800'
+					className={css({
+						whiteSpace: 'nowrap',
+						overflow: 'hidden',
+						textOverflow: 'ellipsis',
+						paddingTop: '2px',
+						marginTop: '-2px',
+					})}
+				>
+					{productName}
+				</Text>
+			</Box>
+			<SubSection>
+				<DateCard
+					date={date}
+					month={month}
+					day={day}
+					triggerAnimation={
+						isFirstAvailableDateSelected ||
+						shouldTriggerDateAnimation
+					}
+				/>
+				<div>
+					<Conditional if={variantName}>
+						<RowLayout>
+							<Icon
+								svg={Ticket}
+								width={16}
+								className={iconClass}
+							/>
+							<Text
+								textStyle='ui.label.regular'
+								color='core.grey.800'
+								className={css({
+									whiteSpace: 'nowrap',
+									overflow: 'hidden',
+									textOverflow: 'ellipsis',
+									paddingBottom: '2px',
+								})}
+							>
+								{variantName}
+							</Text>
+						</RowLayout>
+					</Conditional>
+					<Conditional if={time}>
+						<RowLayout>
+							<Icon
+								svg={Clock}
+								width={16}
+								className={iconClass}
+							/>
+							<Text
+								textStyle='ui.label.regular'
+								color='core.grey.800'
+							>
+								{time}
+							</Text>
+						</RowLayout>
+					</Conditional>
 					<RowLayout>
-						<Icon svg={Clock} width={16} className={iconClass} />
-						<EeveeText
+						<Icon
+							svg={Users}
+							width={16}
+							aria-label='user selection'
+							className={iconClass}
+						/>
+						<Text
 							textStyle='ui.label.regular'
 							color='core.grey.800'
 						>
-							{time}
-						</EeveeText>
+							<RenderOneOf
+								positionalConditions={[
+									comboTourBooking?.tourGroupSize,
+									true,
+								]}
+							>
+								<>
+									{strings.formatString(
+										strings.GROUP_OF,
+										guestCount ?? 0,
+									)}
+								</>
+								<>
+									<RenderOneOf
+										positionalConditions={[
+											!!paxDescription,
+										]}
+									>
+										<>{paxDescription}</>
+										<>
+											{`${guestCount} ${
+												guestCount > 1
+													? paxTypes?.GENERAL
+															?.displayNamePlural
+													: paxTypes?.GENERAL
+															?.displayName
+											}`}
+										</>
+									</RenderOneOf>
+								</>
+							</RenderOneOf>
+						</Text>
 					</RowLayout>
-				</Conditional>
-				<RowLayout>
-					<Icon
-						svg={Users}
-						width={16}
-						aria-label='user selection'
-						className={iconClass}
-					/>
-					<EeveeText
-						textStyle='ui.label.regular'
-						color='core.grey.800'
-					>
-						<RenderOneOf
-							positionalConditions={[
-								comboTourBooking?.tourGroupSize,
-								true,
-							]}
-						>
-							<>
-								{strings.formatString(
-									strings.GROUP_OF,
-									guestCount ?? 0,
-								)}
-							</>
-							<>
-								<RenderOneOf
-									positionalConditions={[!!paxDescription]}
-								>
-									<>{paxDescription}</>
-									<>
-										{`${guestCount} ${
-											guestCount > 1
-												? paxTypes?.GENERAL
-														?.displayNamePlural
-												: paxTypes?.GENERAL?.displayName
-										}`}
-									</>
-								</RenderOneOf>
-							</>
-						</RenderOneOf>
-					</EeveeText>
-				</RowLayout>
-			</div>
-		</SubSection>
+				</div>
+			</SubSection>
+		</Box>
 	);
 };
 
@@ -204,13 +272,14 @@ export const ComboItinerary = ({
 	return (
 		<Section>
 			<Heading>{tourName}</Heading>
-			{tourIds?.map((tourId: string) => (
+			{tourIds?.map((tourId: string, idx: number) => (
 				<TourDetails
 					key={tourId}
 					tourId={tourId}
 					pricing={pricing}
 					booking={booking}
 					shouldTriggerDateAnimation={triggerDateAnimation}
+					tourNumber={idx + 1}
 				/>
 			))}
 		</Section>

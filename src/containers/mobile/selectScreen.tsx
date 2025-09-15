@@ -617,7 +617,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 		if (!hasMultipleAvailableVariants(product))
 			return strings.VP_TITLE_TIME;
 
-		return strings.VP_TITLE_SELECT_PREFERENCE; // Multi Tour
+		return strings.SELECT_YOUR_OPTION; // Multi Tour
 	};
 
 	showBottomBar = (showTimeStep: any) => {

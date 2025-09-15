@@ -116,7 +116,7 @@ describe('bookingItineraryCard', () => {
 		).toBeInTheDocument();
 		expect(screen.getByText(/MYR 7.3 saved/)).toBeInTheDocument();
 		expect(
-			screen.getByText('Skip-the-Line Tickets to Alcázar of Sevi...'),
+			screen.getByText('Skip-the-Line Tickets to Alcázar of Seville'),
 		).toBeInTheDocument();
 
 		expect(screen.getByText('Oct')).toBeInTheDocument();

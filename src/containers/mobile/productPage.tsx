@@ -1450,7 +1450,7 @@ class ProductPageElements extends ProductPageBase {
 								ref={this.variantSection}
 								className='variant-selection-heading'
 							>
-								{strings.VP_TITLE_SELECT_PREFERENCE}
+								{strings.SELECT_OPTION}
 							</VariantListHeading>
 							<ComboVariantCardList
 								variants={variants}

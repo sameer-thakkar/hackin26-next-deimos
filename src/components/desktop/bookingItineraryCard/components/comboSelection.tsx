@@ -5,10 +5,11 @@ import { useRouter } from 'next/router';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Icon } from '@headout/eevee';
+import { Icon, Text } from '@headout/eevee';
 import Calendar from '@headout/onix/web/ui/stroke/Calendar';
 import Clock from '@headout/onix/web/ui/stroke/Clock';
 import Edit from '@headout/onix/web/ui/stroke/Edit';
+import Ticket from '@headout/onix/web/ui/stroke/Ticket';
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
@@ -29,7 +30,6 @@ import { truncateWithEllipsis } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
-import { getPrefixedTourName } from 'Utils/tourUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -40,6 +40,7 @@ import { useBookingCardCheckoutContext } from '../hooks/useBookingCardCheckoutCo
 
 import { ComboAdditionalFees } from './comboAdditionalFees';
 import { ComboPaxDetails } from './comboPaxDetails';
+import { iconAlignment } from './selection';
 
 const trackAnalytics = ({ type, id }: { type: string; id: string }) => {
 	trackEvent({
@@ -98,7 +99,7 @@ const DescriptionLayout = styled.div<{
 	display: flex;
 	cursor: ${({ $isOnSelectPage }) => !$isOnSelectPage && 'pointer'};
 	align-items: stretch;
-	gap: 0.75rem;
+	gap: 0.5rem;
 `;
 
 const DescriptionColumnLayout = styled(DescriptionLayout)`
@@ -137,7 +138,7 @@ const TourDescription = styled.div`
 	display: flex;
 	flex-direction: column;
 	flex: 1;
-	gap: 12px;
+	gap: 8px;
 	margin-top: auto;
 	margin-bottom: auto;
 	overflow-y: hidden;
@@ -151,6 +152,7 @@ const TourText = styled.div`
 	overflow: hidden;
 	text-overflow: ellipsis;
 	width: 100%;
+	margin-bottom: -2px;
 `;
 
 const TourSelection = styled.div`
@@ -160,7 +162,7 @@ const TourSelection = styled.div`
 	gap: 8px;
 `;
 
-const TourDate = styled.div`
+const TourInformation = styled.div`
 	display: flex;
 	gap: 0.375rem;
 	align-items: flex-start;
@@ -237,10 +239,16 @@ const TourSelectionDetail = ({
 	shouldTriggerDateAnimation: boolean;
 }) => {
 	const lang = useSelector(getCurrentLanguageCode);
-	const tourName = truncateWithEllipsis({
-		text: getPrefixedTourName(tour),
+	const {
+		name: tourName = '',
+		primaryVariantName = '',
+		parentProductName = '',
+	} = tour ?? {};
+	const productName = truncateWithEllipsis({
+		text: parentProductName,
 		limit: 44,
 	});
+	const variantName = primaryVariantName || tourName;
 
 	const { selectedTourDate, selectedTourTime } = selectionState ?? {};
 	const isFirstAvailableDateSelected =
@@ -283,14 +291,35 @@ const TourSelectionDetail = ({
 			</RenderOneOf>
 			<TourDescription>
 				<TourText data-qa-marker={`variant-it-title-${tourNumber}`}>
-					{tourName}
+					{productName}
 				</TourText>
+				<TourInformation>
+					<Icon
+						width={16}
+						svg={Ticket}
+						aria-label='tour preference'
+						className={iconAlignment}
+					/>
+					<Text
+						textStyle='ui.label.medium'
+						color='core.grey.800'
+						className={css({
+							overflow: 'hidden',
+							textOverflow: 'ellipsis',
+							display: '-webkit-box' as any,
+							WebkitLineClamp: 2,
+							['WebkitBoxOrient' as any]: 'vertical' as any,
+						})}
+					>
+						{variantName}
+					</Text>
+				</TourInformation>
 				<Conditional if={selectionState && time}>
 					<TourSelection>
-						<TourDate>
+						<TourInformation>
 							<Icon svg={Clock} width={16} />
 							<TourSelectionDate>{time}</TourSelectionDate>
-						</TourDate>
+						</TourInformation>
 						<Conditional if={!isOnSelectPage && !isOnRetryPage}>
 							<button
 								className={editTour}

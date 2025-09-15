@@ -39,10 +39,9 @@ describe('select screen >> Combos', () => {
 		});
 
 		expect(
-			screen.getByText(
-				'Skip-the-Line Tickets to Alcázar of Seville: Fast track Access',
-			),
-		).toBeInTheDocument();
+			screen.getAllByText('Skip-the-Line Tickets to Alcázar of Seville'),
+		).toHaveLength(2);
+		expect(screen.getAllByText('Fast track Access')).toHaveLength(2);
 		expect(screen.getByText('Pick a time')).toBeInTheDocument();
 		expect(
 			screen.getByText('Select number of tickets'),

@@ -44,10 +44,9 @@ describe('mWeb >> Combo Select screen', () => {
 		// Tour 1 -> Time
 		expect(screen.getByText('1'));
 		expect(
-			screen.getByText(
-				'Skip-the-Line Tickets to Alcázar of Seville: Fast track Access',
-			),
-		);
+			screen.getAllByText('Skip-the-Line Tickets to Alcázar of Seville'),
+		).toHaveLength(1);
+		expect(screen.getAllByText('Fast track Access')).toHaveLength(1);
 		expect(screen.getByText('Pick a time')).toBeInTheDocument();
 
 		await userEvent.click(screen.getByText('Next'));
@@ -62,9 +61,10 @@ describe('mWeb >> Combo Select screen', () => {
 		expect(screen.getByText('2'));
 		expect(
 			screen.getByText(
-				'Skip-the-Line Tickets to Seville Cathedral and Giralda: Fast Track Tickets',
+				'Skip-the-Line Tickets to Seville Cathedral and Giralda',
 			),
 		);
+		expect(screen.getByText('Fast Track Tickets')).toBeInTheDocument();
 
 		// Tour 2 -> Time
 		await userEvent.click(screen.getByText('Oct 15'));

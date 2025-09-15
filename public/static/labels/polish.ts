@@ -990,6 +990,7 @@ export const PL = {
 		},
 	},
 	SELECT_OPTION: 'Wybierz opcję',
+	SELECT_YOUR_OPTION: 'Wybierz opcję',
 	PLEASE_SELECT: 'Dokonaj wyboru',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Popularne atrakcje z całego świata',
 	COLLECTIONS_IN: 'Kolekcje w: {0}',

@@ -1601,6 +1601,7 @@ export const IT = {
 	TOP_COLLECTIONS_IN: 'Le migliori collezioni per {0}',
 
 	SELECT_OPTION: "Seleziona un'opzione",
+	SELECT_YOUR_OPTION: 'Seleziona la variante desiderata',
 	PLEASE_SELECT: 'Si prega di effettuare una selezione',
 	COLLECTIONS_IN: 'Collezioni per {0}',
 	EXPERIENCES_IN: '{0} Esperienze in {1}',
