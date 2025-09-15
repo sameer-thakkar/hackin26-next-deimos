@@ -4178,15 +4178,4 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 };
 export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
 
-export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {
-	'7600': {
-		// Accademia
-		variantIds: [13827, 80859, 19495, 75996],
-		free_guided_tours: [77310],
-	},
-	'36402': {
-		//  Accademia
-		variantIds: [79702],
-		free_guided_tours: [77310],
-	},
-};
+export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
