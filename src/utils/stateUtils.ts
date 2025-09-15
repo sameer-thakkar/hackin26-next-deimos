@@ -1362,6 +1362,5 @@ export const getSeatMapExperimentBucket = (state: any): string | undefined => {
 			'view_from_seats'
 		].toUpperCase();
 	}
-
 	return state?.experiments?.experiments?.['view_from_seats'];
 };

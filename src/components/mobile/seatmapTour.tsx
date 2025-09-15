@@ -12,6 +12,7 @@ import { setBookingTourId, setBookingVariantId } from 'Actions/booking';
 import { clearValidationSeatSelection } from 'Actions/seatSelectionValidation';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { VFS_ENABLED_TOUR_IDS } from 'Constants/experiments';
 
 import SeatmapTourBase from '../common/seatmapTour';
 
@@ -105,7 +106,9 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	);
-	const hasVfs = getSeatMapExperimentBucket(state) === 'TREATMENT';
+	const hasVfs =
+		getSeatMapExperimentBucket(state) === 'TREATMENT' &&
+		VFS_ENABLED_TOUR_IDS.includes(String(ownProps.router?.query?.id));
 
 	return { mbName: name, location, hasVfs };
 };

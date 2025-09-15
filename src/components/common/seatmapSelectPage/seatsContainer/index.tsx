@@ -22,6 +22,7 @@ import { getSeatMapExperimentBucket } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { ANALYTICS_FLOW_TYPE } from 'Constants/constants';
+import { VFS_ENABLED_TOUR_IDS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { SeatView } from '../seatView';
@@ -61,7 +62,9 @@ const SeatmapSeatsContainer = ({
 	const router = useRouter();
 
 	const hasVfs =
-		useSelector(state => getSeatMapExperimentBucket(state)) === 'TREATMENT';
+		useSelector(state => getSeatMapExperimentBucket(state)) ===
+			'TREATMENT' &&
+		VFS_ENABLED_TOUR_IDS.includes(String(router?.query?.id));
 
 	const setSavedSeats = (seats?: any) => {
 		if (!seats) return;

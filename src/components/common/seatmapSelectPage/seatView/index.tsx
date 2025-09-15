@@ -170,7 +170,6 @@ const imageContainerStyles = css({
 	width: '100%',
 	height: '100%',
 	overflow: 'hidden',
-	borderRadius: '8px',
 });
 
 const imageStyles = css({
@@ -186,7 +185,6 @@ const skeletonStyles = css({
 	background: 'linear-gradient(90deg, #2a2a2a 25%, #404040 50%, #2a2a2a 75%)',
 	backgroundSize: '200% 100%',
 	animation: 'shimmer 1.5s infinite',
-	borderRadius: '8px',
 	position: 'relative',
 	overflow: 'hidden',
 });
@@ -316,6 +314,8 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 				position: 'relative' as const,
 				// Hardware acceleration
 				transform: 'translateZ(0)',
+				// Ensure proper touch handling for mobile
+				touchAction: 'none',
 			}),
 			[isZoomed],
 		);
@@ -427,8 +427,8 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 					onPanning={handleZoomOrPan}
 					disablePadding
 					// Smooth zoom configuration
-					limitToBounds={false}
-					centerZoomedOut={false}
+					limitToBounds={true}
+					centerZoomedOut={true}
 				>
 					<TransformComponent
 						wrapperStyle={wrapperStyle}
@@ -470,115 +470,124 @@ const NavigationControls = React.memo<{
 	const isLastSlide = slideIndex === totalSeats - 1;
 
 	return (
-		<Box className={navigationContainerStyles}>
-			<Conditional if={totalSeats > 1}>
-				<Icon
-					color={
-						isFirstSlide ? 'semantic.text.white.disabled' : 'white'
-					}
-					height={DIMENSIONS.navigationIconSize}
-					width={DIMENSIONS.navigationIconSize}
-					svg={ChevronCircleLeft}
-					cursor='pointer'
-					onClick={onPrevSlide}
-				/>
-			</Conditional>
-
-			<Box className={seatInfoContainerStyles}>
-				{totalSeats === 1 ? (
-					<Text
-						textStyle={
-							PlatformUtils.isDesktop()
-								? 'ui.label.large'
-								: 'ui.label.medium'
+		<>
+			<Box className={navigationContainerStyles}>
+				<Conditional if={totalSeats > 1}>
+					<Icon
+						color={
+							isFirstSlide
+								? 'semantic.text.white.disabled'
+								: 'white'
 						}
-						color='semantic.text.white'
-						className={seatCountStyles}
-					>
-						{strings.VIEW_FROM_SEATS.VIEW_FROM_SEAT}
-					</Text>
-				) : (
-					<Text
-						textStyle={
-							PlatformUtils.isDesktop()
-								? 'ui.label.large'
-								: 'ui.label.medium'
-						}
-						color='semantic.text.white'
-						className={seatCountStyles}
-					>
-						{strings.formatString(
-							strings.VIEW_FROM_SEATS.SEAT_NAVIGATION,
-							slideIndex + 1,
-							totalSeats,
-						)}
-					</Text>
-				)}
+						height={DIMENSIONS.navigationIconSize}
+						width={DIMENSIONS.navigationIconSize}
+						svg={ChevronCircleLeft}
+						cursor='pointer'
+						onClick={onPrevSlide}
+					/>
+				</Conditional>
 
-				<Box className={seatDetailsContainerStyles}>
-					<Text
-						color='semantic.text.white'
-						textStyle={
-							PlatformUtils.isDesktop()
-								? 'heading.medium'
-								: 'heading.regular'
-						}
-					>
-						{currentSeat?.seatRow}-{currentSeat?.seatNumber}
-					</Text>
+				<Box className={seatInfoContainerStyles}>
+					{totalSeats === 1 ? (
+						<Text
+							textStyle={
+								PlatformUtils.isDesktop()
+									? 'ui.label.large'
+									: 'ui.label.medium'
+							}
+							color='semantic.text.white'
+							className={seatCountStyles}
+						>
+							{strings.VIEW_FROM_SEATS.VIEW_FROM_SEAT}
+						</Text>
+					) : (
+						<Text
+							textStyle={
+								PlatformUtils.isDesktop()
+									? 'ui.label.large'
+									: 'ui.label.medium'
+							}
+							color='semantic.text.white'
+							className={seatCountStyles}
+						>
+							{strings.formatString(
+								strings.VIEW_FROM_SEATS.SEAT_NAVIGATION,
+								slideIndex + 1,
+								totalSeats,
+							)}
+						</Text>
+					)}
 
-					<Box className={separatorStyles} />
+					<Box className={seatDetailsContainerStyles}>
+						<Text
+							color='semantic.text.white'
+							textStyle={
+								PlatformUtils.isDesktop()
+									? 'heading.medium'
+									: 'heading.regular'
+							}
+						>
+							{currentSeat?.seatRow}-{currentSeat?.seatNumber}
+						</Text>
 
-					<Text
-						color='semantic.text.white'
-						textStyle={
-							PlatformUtils.isDesktop()
-								? 'heading.medium'
-								: 'heading.regular'
-						}
-					>
-						{currentSeat?.seatSection}
-					</Text>
+						<Box className={separatorStyles} />
+
+						<Text
+							color='semantic.text.white'
+							textStyle={
+								PlatformUtils.isDesktop()
+									? 'heading.medium'
+									: 'heading.regular'
+							}
+						>
+							{currentSeat?.seatSection}
+						</Text>
+					</Box>
 				</Box>
-				<Conditional if={!PlatformUtils.isDesktop()}>
-					<Text
-						className={css({
-							color: 'semantic.text.grey.3',
-							textStyle: 'ui.label.small',
-							zIndex: 10,
-							width: '100vw',
-							padding: 'space.12',
-							marginTop: 'space.8',
-							textAlign: 'center !important',
-						})}
-					>
-						{
-							strings.VIEW_FROM_SEATS
-								.VIEW_FROM_SEATS_AI_GENERATED_IMAGE
+
+				<Conditional if={totalSeats > 1}>
+					<Icon
+						color={
+							isLastSlide
+								? 'semantic.text.white.disabled'
+								: 'white'
 						}
-					</Text>
+						height={DIMENSIONS.navigationIconSize}
+						width={DIMENSIONS.navigationIconSize}
+						svg={ChevronCircleRight}
+						onClick={onNextSlide}
+						cursor='pointer'
+					/>
 				</Conditional>
 			</Box>
-
-			<Conditional if={totalSeats > 1}>
-				<Icon
-					color={
-						isLastSlide ? 'semantic.text.white.disabled' : 'white'
-					}
-					height={DIMENSIONS.navigationIconSize}
-					width={DIMENSIONS.navigationIconSize}
-					svg={ChevronCircleRight}
-					onClick={onNextSlide}
-					cursor='pointer'
-				/>
+			<Conditional if={!PlatformUtils.isDesktop()}>
+				<Text
+					className={css({
+						color: 'semantic.text.grey.3',
+						textStyle: 'ui.label.small',
+						zIndex: 10,
+						width: '100vw',
+						padding: 'space.12',
+						marginTop: 'space.8',
+						textAlign: 'center !important',
+					})}
+				>
+					{strings.VIEW_FROM_SEATS.VIEW_FROM_SEATS_AI_GENERATED_IMAGE}
+				</Text>
 			</Conditional>
-		</Box>
+		</>
 	);
 });
 
 NavigationControls.displayName = 'NavigationControls';
 
-const ZoomControls = ({ transformRef }: { transformRef: any }) => {
+const ZoomControls = ({
+	transformRef,
+	onZoomChange,
+}: {
+	transformRef: any;
+	onZoomChange: (isZoomed: boolean) => void;
+}) => {
 	const handleZoomIn = () => {
 		if (
 			transformRef &&
@@ -586,6 +595,8 @@ const ZoomControls = ({ transformRef }: { transformRef: any }) => {
 			typeof transformRef.zoomIn === 'function'
 		) {
 			transformRef.zoomIn(0.5);
+			// Immediately update zoom state since zoomIn will trigger onZoom callback
+			onZoomChange(true);
 			trackEvent({
 				eventName: 'View From Seats Swipesheet Zoom In Clicked',
 			});
@@ -599,6 +610,11 @@ const ZoomControls = ({ transformRef }: { transformRef: any }) => {
 			typeof transformRef.zoomOut === 'function'
 		) {
 			transformRef.zoomOut(0.5);
+			// Check if we're at minimum scale after zoom out
+			const currentScale = transformRef.state?.scale || 1;
+			if (currentScale <= ZOOM_CONFIG.minScale) {
+				onZoomChange(false);
+			}
 			trackEvent({
 				eventName: 'View From Seats Swipesheet Zoom Out Clicked',
 			});
@@ -612,6 +628,8 @@ const ZoomControls = ({ transformRef }: { transformRef: any }) => {
 			typeof transformRef.resetTransform === 'function'
 		) {
 			transformRef.resetTransform(0);
+			// Reset always goes to minimum scale
+			onZoomChange(false);
 			trackEvent({
 				eventName: 'View From Seats Swipesheet Reset Zoom Clicked',
 			});
@@ -709,6 +727,7 @@ export const SeatView = memo<SeatViewProps>(
 	}) => {
 		const swiperRef = useRef<TSwiperRefActions | null>(null);
 		const transformRefs = useRef<Map<number, any>>(new Map());
+		const modalRef = useRef<HTMLDivElement | null>(null);
 
 		const [slideIndex, setSlideIndex] = useState(seatViewDetails?.idx ?? 0);
 		const [isZoomed, setIsZoomed] = useState(false);
@@ -783,6 +802,14 @@ export const SeatView = memo<SeatViewProps>(
 			}
 		}, [open, seatViewDetails?.idx]);
 
+		// Focus management for keyboard navigation
+		useEffect(() => {
+			if (open && modalRef.current) {
+				// Focus the modal container to enable keyboard events
+				modalRef.current.focus();
+			}
+		}, [open]);
+
 		// Ensure refs are ready after component opens
 		useEffect(() => {
 			if (open) {
@@ -825,6 +852,36 @@ export const SeatView = memo<SeatViewProps>(
 				),
 			);
 		}, [slideIndex]);
+
+		// Keyboard navigation
+		useEffect(() => {
+			const handleKeyDown = (event: KeyboardEvent) => {
+				// Only handle keyboard events when the modal is open
+				if (!open) return;
+
+				// Prevent default behavior for arrow keys
+				if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+					event.preventDefault();
+				}
+
+				// Navigate based on arrow key pressed
+				if (event.key === 'ArrowLeft') {
+					handlePrevSlide();
+				} else if (event.key === 'ArrowRight') {
+					handleNextSlide();
+				}
+			};
+
+			// Add event listener when component mounts or when open state changes
+			if (open) {
+				document.addEventListener('keydown', handleKeyDown);
+			}
+
+			// Cleanup event listener
+			return () => {
+				document.removeEventListener('keydown', handleKeyDown);
+			};
+		}, [open, handlePrevSlide, handleNextSlide]);
 
 		// Cleanup refs when component unmounts
 		useEffect(() => {
@@ -961,7 +1018,8 @@ export const SeatView = memo<SeatViewProps>(
 							</Box>
 						</Conditional>
 
-						<Box
+						<div
+							ref={modalRef}
 							className={css({
 								width: '800px',
 								height: '500px',
@@ -970,7 +1028,9 @@ export const SeatView = memo<SeatViewProps>(
 								overflow: 'hidden',
 								borderRadius: '10px',
 								position: 'relative',
+								outline: 'none', // Remove focus outline
 							})}
+							tabIndex={-1} // Make it focusable for keyboard events
 						>
 							<Conditional if={!isSingleSeat}>
 								<Swiper
@@ -999,9 +1059,10 @@ export const SeatView = memo<SeatViewProps>(
 									transformRef={transformRefs.current.get(
 										slideIndex,
 									)}
+									onZoomChange={handleZoomChange}
 								/>
 							)}
-						</Box>
+						</div>
 						<NavigationControls
 							slideIndex={slideIndex}
 							totalSeats={uniqueSeats.length}

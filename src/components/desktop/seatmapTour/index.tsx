@@ -22,6 +22,7 @@ import { setBookingVariantId } from 'Actions/booking';
 import { clearValidationSeatSelection } from 'Actions/seatSelectionValidation';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { VFS_ENABLED_TOUR_IDS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import { notify } from '../../common/notify';
@@ -182,7 +183,9 @@ const mapStateToProps = (state: any, ownProps: any) => ({
 		ownProps.router.pathname,
 		ownProps.router.asPath,
 	),
-	hasVfs: getSeatMapExperimentBucket(state) === 'TREATMENT',
+	hasVfs:
+		getSeatMapExperimentBucket(state) === 'TREATMENT' &&
+		VFS_ENABLED_TOUR_IDS.includes(String(ownProps.router?.query?.id)),
 });
 
 const mapDispatchToProps = {
