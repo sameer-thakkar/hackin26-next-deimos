@@ -308,36 +308,41 @@ const VoucherBody = ({
 					>
 						{tourGroupHeadingDisplay}
 					</NewLH2>
-					<div
-						className={css({
-							display: 'flex',
-							flexDirection: 'row',
-							alignItems: 'center',
-							marginTop: '4px',
-						})}
-					>
-						<Text
-							textStyle={'ui.label.medium'}
-							color='semantic.text.grey.3'
-							className={cx(
-								'tour-name',
-								css({ fontSize: '15px' }),
-							)}
+					<Conditional if={tourName && tourName?.length > 0}>
+						<div
+							className={css({
+								display: 'flex',
+								flexDirection: 'row',
+								alignItems: 'center',
+								marginTop: '4px',
+							})}
 						>
-							{`${strings.VOUCHER.SELECTED_OPTION}`}
-						</Text>
-						<Text
-							data-testid='qaid-tour-name'
-							textStyle={'ui.label.medium'}
-							color='semantic.text.grey.3'
-							className={cx(
-								'tour-name',
-								css({ fontSize: '15px', fontWeight: '500' }),
-							)}
-						>
-							{`: ${tourName}`}
-						</Text>
-					</div>
+							<Text
+								textStyle={'ui.label.medium'}
+								color='semantic.text.grey.3'
+								className={cx(
+									'tour-name',
+									css({ fontSize: '15px' }),
+								)}
+							>
+								{`${strings.VOUCHER.SELECTED_OPTION}`}
+							</Text>
+							<Text
+								data-testid='qaid-tour-name'
+								textStyle={'ui.label.medium'}
+								color='semantic.text.grey.3'
+								className={cx(
+									'tour-name',
+									css({
+										fontSize: '15px',
+										fontWeight: '500',
+									}),
+								)}
+							>
+								{`: ${tourName}`}
+							</Text>
+						</div>
+					</Conditional>
 				</div>
 
 				<Conditional if={vendorImage}>
