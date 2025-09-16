@@ -33,10 +33,8 @@ const isEmailField = (name: string, displayName?: string): boolean => {
 	return displayName.toLowerCase().includes('email');
 };
 
-const isNameField = (name: string, displayName?: string): boolean => {
-	if (name === FIELD_NAME.NAME) return true;
-	if (!displayName) return false;
-	return displayName.toLowerCase().includes('name');
+const isNameField = (name: string, _displayName?: string): boolean => {
+	return name === FIELD_NAME.NAME;
 };
 
 const isCustomField = (name: string): boolean => name === FIELD_NAME.CUSTOM;
@@ -49,7 +47,7 @@ const isValidEmail = (email: string): boolean => {
 };
 
 const isValidName = (name: string): boolean => {
-	const nameRegex = /^[a-zA-Z\s'-]+$/;
+	const nameRegex = /^[a-zA-Z0-9\s'-]+$/;
 	const nameParts = name.split(' ').filter(part => part.trim().length > 0);
 	return nameRegex.test(name) && nameParts.length > 1;
 };
@@ -176,7 +174,7 @@ export const generateMultiUserSchema = (
 					const fieldKey =
 						field?.name !== 'CUSTOM'
 							? field.name
-							: field.displayName
+							: `${field.id} ${field.displayName}`
 									?.toUpperCase()
 									.replace(' ', '_');
 

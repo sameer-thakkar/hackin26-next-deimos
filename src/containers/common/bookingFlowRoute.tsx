@@ -435,7 +435,12 @@ const BookingFlowRouteScreen = ({
 	}, [vfsState, id]);
 
 	useEffect(() => {
-		if (!router?.asPath?.includes('/checkout') || isCombo) return;
+		if (
+			!router?.asPath?.includes('/checkout') ||
+			isCombo ||
+			String(id) === '3023'
+		)
+			return;
 		if (!isDesktop || !hsid || hsid === HSID_DEFAULT_VALUE) return;
 		const isUserFieldsRevampExperiment =
 			getABTestingVariantBySandboxId(

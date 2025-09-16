@@ -15,6 +15,8 @@ import { Box, Dropdown, Icon, Input, PhoneInput, Text } from '@headout/eevee';
 import SvgChevronDown from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
 import { css, cx } from '@headout/pixie/css';
 
+import { useTrackErrorEvent } from 'Containers/common/fields/useTrackErrorEvent';
+
 import { trackCheckoutFieldAdded } from 'Utils/analytics';
 import {
 	getUserFieldQaMarker,
@@ -60,6 +62,7 @@ interface PhoneFieldProps {
 	paxIndex: number;
 	qaMarker: string;
 	errorQaMarker: string;
+	fieldData: UserField;
 }
 
 interface PhoneValidationState {
@@ -92,6 +95,12 @@ const DropdownField = memo<DropdownFieldProps>(
 			searchState.query,
 			searchState.isActive,
 		]);
+
+		useTrackErrorEvent({
+			error,
+			title: fieldData.displayName,
+			value: currentValue,
+		});
 
 		// Event handlers
 		const handleSelect = useCallback(
@@ -194,9 +203,9 @@ const DropdownField = memo<DropdownFieldProps>(
 );
 
 const PhoneField = memo<PhoneFieldProps>(
-	({ fieldId, error, fieldName, qaMarker, errorQaMarker }) => {
+	({ fieldId, error, fieldName, qaMarker, errorQaMarker, fieldData }) => {
 		const { updateField } = useFormFieldUpdater();
-		const { trigger, setValue } = useFormContext();
+		const { trigger, setValue, getValues } = useFormContext();
 		const [validationState, setValidationState] =
 			useState<PhoneValidationState>({
 				hasBeenValidated: false,
@@ -226,6 +235,12 @@ const PhoneField = memo<PhoneFieldProps>(
 				}
 			}
 		}, []);
+
+		useTrackErrorEvent({
+			error,
+			title: fieldName,
+			value: getValues(fieldName),
+		});
 
 		const defaultCountry = useMemo(
 			() =>
@@ -260,14 +275,49 @@ const PhoneField = memo<PhoneFieldProps>(
 			(phoneValue: string, country: any) => {
 				if (!phoneValue) return '';
 
+				// Remove all special characters except the starting +
+				const cleanedPhoneValue = phoneValue.startsWith('+')
+					? '+' + phoneValue.slice(1).replace(/[^\d]/g, '')
+					: phoneValue.replace(/[^\d]/g, '');
+
 				try {
-					return (
-						parsePhoneNumber(phoneValue, country)?.number ||
-						phoneValue
+					const parsedNumber = parsePhoneNumber(
+						cleanedPhoneValue,
+						country,
 					);
+					if (parsedNumber?.number) {
+						return parsedNumber.number;
+					}
+
+					// If parsing fails but we have a country, try to format with country code
+					if (
+						country &&
+						cleanedPhoneValue &&
+						!cleanedPhoneValue.startsWith('+')
+					) {
+						try {
+							const withCountryCode = parsePhoneNumber(
+								cleanedPhoneValue,
+								country,
+							);
+							if (withCountryCode?.number) {
+								return withCountryCode.number;
+							}
+						} catch (countryError) {
+							// If country-specific parsing fails, fall back to original logic
+						}
+					}
+
+					// If we have a + prefix, preserve it
+					return cleanedPhoneValue.startsWith('+')
+						? cleanedPhoneValue
+						: `+${cleanedPhoneValue}`;
 				} catch (error) {
 					// Handle parsing errors for incomplete phone numbers during typing
-					return phoneValue;
+					// Preserve the + prefix if it exists
+					return cleanedPhoneValue.startsWith('+')
+						? cleanedPhoneValue
+						: `+${cleanedPhoneValue}`;
 				}
 			},
 			[],
@@ -276,9 +326,9 @@ const PhoneField = memo<PhoneFieldProps>(
 		// Event handlers
 		const handleChange = useCallback(
 			async (phoneValue: string, country: any) => {
-				// Store raw phone value during typing without validation
+				const value = parsePhoneNumberSafely(phoneValue, country);
 
-				setValue(fieldName, phoneValue, {
+				setValue(fieldName, value, {
 					shouldValidate: false,
 					shouldTouch: false,
 					shouldDirty: true,
@@ -286,7 +336,6 @@ const PhoneField = memo<PhoneFieldProps>(
 
 				// Validate on change only if field has been validated before
 				if (validationState.hasBeenValidated) {
-					const value = parsePhoneNumberSafely(phoneValue, country);
 					await updateField(fieldName, value, { validate: false });
 					await trigger(fieldName);
 				}
@@ -309,7 +358,7 @@ const PhoneField = memo<PhoneFieldProps>(
 					await trigger(fieldName);
 
 					trackCheckoutFieldAdded({
-						fieldName,
+						fieldName: fieldData?.displayName,
 						fieldValue: phoneValue,
 						triggeredBy: TRIGGERED_BY.USER,
 					});
@@ -370,6 +419,7 @@ interface ConditionalValidationInputProps {
 	qaMarker: string;
 	errorQaMarker: string;
 	subText?: string;
+	fieldData: UserField;
 }
 
 interface ValidationState {
@@ -388,13 +438,20 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 		qaMarker,
 		errorQaMarker,
 		subText,
+		fieldData,
 	}) => {
-		const { trigger } = useFormContext();
+		const { trigger, getValues } = useFormContext();
 		const [validationState, setValidationState] = useState<ValidationState>(
 			{
 				hasBeenValidated: false,
 			},
 		);
+
+		useTrackErrorEvent({
+			error,
+			title: fieldName,
+			value: getValues(fieldName),
+		});
 
 		// Event handlers
 		const handleChange = useCallback(
@@ -418,7 +475,7 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 				const newValue = event.target.value;
 
 				trackCheckoutFieldAdded({
-					fieldName,
+					fieldName: fieldData?.displayName,
 					fieldValue: newValue,
 					triggeredBy: TRIGGERED_BY.USER,
 				});
@@ -434,7 +491,13 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 					}));
 				}
 			},
-			[field, fieldName, trigger, validationState.hasBeenValidated],
+			[
+				field,
+				fieldName,
+				trigger,
+				validationState.hasBeenValidated,
+				fieldData.displayName,
+			],
 		);
 
 		return (
@@ -473,7 +536,7 @@ export const FieldRenderer = memo<FieldRendererProps>(
 	({ fieldData, field, fieldId, isRequired, paxIndex, error, subText }) => {
 		if (
 			fieldData.dataType === 'ENUM' &&
-			fieldData.userFieldOptions?.length > 1
+			fieldData.userFieldOptions?.length > 0
 		) {
 			return (
 				<DropdownField
@@ -496,6 +559,7 @@ export const FieldRenderer = memo<FieldRendererProps>(
 		if (isFieldType(fieldData, FIELD_IDENTIFIERS.PHONE, fieldType)) {
 			return (
 				<PhoneField
+					fieldData={fieldData}
 					fieldId={fieldId}
 					error={error}
 					fieldName={field.name}
@@ -529,6 +593,7 @@ export const FieldRenderer = memo<FieldRendererProps>(
 					errorQaMarker={
 						getUserFieldQAMarkers(fieldData.displayName).error
 					}
+					fieldData={fieldData}
 				/>
 			);
 		}
@@ -550,6 +615,7 @@ export const FieldRenderer = memo<FieldRendererProps>(
 						getUserFieldQAMarkers(fieldData.displayName).error
 					}
 					subText={subText}
+					fieldData={fieldData}
 				/>
 			);
 		}
@@ -571,6 +637,7 @@ export const FieldRenderer = memo<FieldRendererProps>(
 					UserFieldQAMarkerType.ERROR,
 				)}
 				subText={subText}
+				fieldData={fieldData}
 			/>
 		);
 	},

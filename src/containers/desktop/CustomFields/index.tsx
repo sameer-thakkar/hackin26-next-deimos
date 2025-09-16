@@ -13,6 +13,8 @@ import { useRouter } from 'next/router';
 
 import { Box, Form, FormField, Input, Text } from '@headout/eevee';
 
+import { useTrackErrorEvent } from 'Containers/common/fields/useTrackErrorEvent';
+
 import Conditional from 'Components/common/conditional';
 import CustomPickupLocationField from 'Components/common/pickupFieldCheckout/customPickupField';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -333,6 +335,9 @@ const validateUserFields = (
 			const isEmailField = typedFieldData.name
 				?.toLowerCase()
 				.includes('email');
+			const isPhoneField = typedFieldData.name
+				?.toLowerCase()
+				.includes('phone');
 
 			// Create processed field object
 			const processedField = {
@@ -340,6 +345,17 @@ const validateUserFields = (
 				value: fieldValue || '',
 				edited: true,
 			};
+
+			// Ensure phone numbers have proper formatting with country code
+			if (isPhoneField && fieldValue) {
+				const phoneValue = fieldValue.toString().trim();
+				// Ensure the phone number starts with + if it's not empty
+				if (phoneValue && !phoneValue.startsWith('+')) {
+					processedField.value = `+${phoneValue.replace(/\D+/g, '')}`;
+				} else if (phoneValue) {
+					processedField.value = phoneValue;
+				}
+			}
 
 			// Validate required fields
 			if (typedFieldData.required) {
@@ -438,6 +454,10 @@ const FormValidationWrapper = memo<{
 	const saveTimeoutRef = useRef<NodeJS.Timeout>();
 	const lastProcessedValuesRef = useRef<string>('');
 	const lastNameValuesRef = useRef<string>('');
+	const hasAutoFilledRef = useRef<{ name: boolean; email: boolean }>({
+		name: false,
+		email: false,
+	});
 
 	const { booking } = useBookingState();
 	const user = useSelector((state: any) => getUser(state));
@@ -539,7 +559,7 @@ const FormValidationWrapper = memo<{
 
 	// Autofill name data
 	useEffect(() => {
-		if (user?.name && memoizedSchema[0]) {
+		if (user?.name && memoizedSchema[0] && !hasAutoFilledRef.current.name) {
 			const currentValues = values || {};
 			const primaryUserValues = currentValues?.userFields?.[0];
 
@@ -578,6 +598,7 @@ const FormValidationWrapper = memo<{
 						fieldValue: user.name,
 						triggeredBy: TRIGGERED_BY.AUTOMATIC,
 					});
+					hasAutoFilledRef.current.name = true;
 				}
 			}
 		}
@@ -585,7 +606,11 @@ const FormValidationWrapper = memo<{
 
 	// Autofill email data
 	useEffect(() => {
-		if (user?.email && memoizedSchema[0]) {
+		if (
+			user?.email &&
+			memoizedSchema[0] &&
+			!hasAutoFilledRef.current.email
+		) {
 			const currentValues = values || {};
 			const primaryUserValues = currentValues?.userFields?.[0];
 
@@ -628,6 +653,28 @@ const FormValidationWrapper = memo<{
 						triggeredBy: TRIGGERED_BY.AUTOMATIC,
 					});
 				}
+
+				// Autofill confirm email (hardcoded field name)
+				const currentConfirmEmailValue =
+					primaryUserValues?.confirmEmail;
+				if (
+					user.email &&
+					(!currentConfirmEmailValue ||
+						currentConfirmEmailValue === '')
+				) {
+					setValue(`userFields.0.confirmEmail`, user.email, {
+						shouldValidate: true,
+						shouldTouch: true,
+						shouldDirty: true,
+					});
+					trackCheckoutFieldAdded({
+						fieldName: strings.PMPCMN_CONFIRM_EMAIL,
+						fieldValue: user.email,
+						triggeredBy: TRIGGERED_BY.AUTOMATIC,
+					});
+				}
+
+				hasAutoFilledRef.current.email = true;
 			}
 		}
 	}, [user?.email, memoizedSchema, setValue, values]);
@@ -715,7 +762,7 @@ const ConfirmEmailField = memo<{
 	booking: any;
 }>(({ fieldData, paxIndex, emailFieldKey, booking }) => {
 	const values = useWatch();
-	const { trigger } = useFormContext();
+	const { trigger, getValues } = useFormContext();
 	const [hasBeenValidated, setHasBeenValidated] = useState(false);
 
 	// Watch for changes in the original email field and trigger validation on confirm email
@@ -805,31 +852,51 @@ const ConfirmEmailField = memo<{
 				fieldId: string;
 				isRequired: boolean;
 				error: string | undefined;
-			}) => (
-				<Input
-					id={fieldId}
-					{...field}
-					type='email'
-					autoComplete='new-password'
-					aria-invalid={!!error}
-					inputSize='large'
-					aria-required={isRequired}
-					aria-describedby={error ? error : undefined}
-					error={error}
-					disablePaste
-					onBlur={(e: any) => {
-						field.onBlur(e);
-						handleBlur();
-					}}
-					onChange={(e: any) => {
-						field.onChange(e);
-						handleChange();
-					}}
-					data-qa-marker={'confirm-email-input-box'}
-				/>
-			)}
+			}) => {
+				return (
+					<ConfirmEmailInput
+						error={error}
+						value={getValues(`userFields.${paxIndex}.confirmEmail`)}
+					>
+						<Input
+							id={fieldId}
+							{...field}
+							type='email'
+							autoComplete='new-password'
+							aria-invalid={!!error}
+							inputSize='large'
+							aria-required={isRequired}
+							aria-describedby={error ? error : undefined}
+							error={error}
+							disablePaste
+							onBlur={(e: any) => {
+								field.onBlur(e);
+								handleBlur();
+							}}
+							onChange={(e: any) => {
+								field.onChange(e);
+								handleChange();
+							}}
+							data-qa-marker={'confirm-email-input-box'}
+						/>
+					</ConfirmEmailInput>
+				);
+			}}
 		</FormField>
 	);
+});
+
+const ConfirmEmailInput = memo<{
+	children: React.ReactNode;
+	error?: string;
+	value: string;
+}>(({ children, error, value }) => {
+	useTrackErrorEvent({
+		error,
+		title: strings.PMPCMN_CONFIRM_EMAIL,
+		value,
+	});
+	return children;
 });
 
 ConfirmEmailField.displayName = 'ConfirmEmailField';
