@@ -1,174 +1,113 @@
 name: Selective Sync to Child Repo
 
 on:
-  push:
-    branches:
-      - main
+    push:
+        branches:
+            - main
 
 jobs:
-  sync-child:
-    runs-on: self-hosted-prod-4
-    permissions:
-      contents: write
-      pull-requests: write
-    
-    steps:
-    - name: Checkout deimos repo
-      uses: actions/checkout@v4
-      with:
-        ref: main
-        path: deimos
-        fetch-depth: 0
-    
-    - name: Checkout zapdos repo
-      uses: actions/checkout@v4
-      with:
-        repository: headout/zapdos
-        token: ${{ secrets.GHA_PAT }}
-        path: zapdos
+    sync-child:
+        runs-on: self-hosted-prod-4
+        permissions:
+            contents: write
+            pull-requests: write
 
-    - name: Sync everything to child repo
-      run: |
-        # Go to deimos repository
-        cd deimos
+        steps:
+            - name: Checkout deimos repo
+              uses: actions/checkout@v4
+              with:
+                  ref: main
+                  path: deimos
+                  fetch-depth: 0
 
-        # Get the latest commit short hash
-        LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
+            - name: Checkout zapdos repo
+              uses: actions/checkout@v4
+              with:
+                  repository: headout/zapdos
+                  token: ${{ secrets.GHA_PAT }}
+                  path: zapdos
 
-        # Go back to main directory
-        cd ..
+            - name: Sync everything to child repo
+              run: |
+                  # Go to deimos repository
+                  cd deimos
 
-        # Create a new branch from main in zapdos
-        cd zapdos
+                  # Get the latest commit short hash
+                  LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
 
-        # Add github config
-        git config user.name "github-actions"
-        git config user.email "github-action@users.noreply.github.com"
+                  # Go back to main directory
+                  cd ..
 
-        # Create a sync branch in zapdos
-        git checkout main
-        git checkout -b sync-from-parent-${LATEST_COMMIT_SHORT} || git checkout sync-from-parent-${LATEST_COMMIT_SHORT}
+                  # Create a new branch from main in zapdos
+                  cd zapdos
 
-        # Copy everything using tar (more efficient than cp)
-        # First, backup all .md files at any depth
-        echo "🔄 Starting backup of existing .md files..."
-        mkdir -p /tmp/zapdos-md-backup
-        
-        MD_FILES=$(find . -name '*.md' -type f)
-        if [ -z "$MD_FILES" ]; then
-          echo "📝 No .md files found to backup"
-        else
-          echo "📝 Found .md files to backup:"
-          echo "$MD_FILES"
-          echo ""
-          
-          find . -name '*.md' -type f | while read -r file; do
-            echo "  📄 Backing up: $file"
-            mkdir -p "/tmp/zapdos-md-backup/$(dirname "$file")"
-            cp "$file" "/tmp/zapdos-md-backup/$file"
-          done
-          
-          echo "✅ Backup completed. Files stored in /tmp/zapdos-md-backup"
-        fi
+                  # Add github config
+                  git config user.name "github-actions"
+                  git config user.email "github-action@users.noreply.github.com"
 
-        # Remove existing files in zapdos (except .git, .github, .env, charts, ci)
-        find . -mindepth 1 \
-          \( -path './.git*' -o -path './.github*' -o -path './.env*' -o -path './charts*' -o -path './ci*' \) -prune -o -print0 \
-        | xargs -0 rm -rf --
+                  # Create a sync branch in zapdos
+                  git checkout main
+                  git checkout -b sync-from-parent-${LATEST_COMMIT_SHORT} || git checkout sync-from-parent-${LATEST_COMMIT_SHORT}
 
-        # Go back to main directory
-        cd ..
-        
-        # Create tar archive and extract to zapdos
-        tar -C ./deimos \
-          --exclude='.git*' \
-          --exclude='.env*' \
-          --exclude='charts' \
-          --exclude='ci*' \
-          --exclude='.github*' \
-          --exclude='*.md' \
-          -czf - . \
-        | tar -xzf - -C ./zapdos/
+                  # Copy everything using tar (more efficient than cp)
 
-        # Store the current working directory (should be the main directory)
-        MAIN_DIR=$(pwd)
-        
-        # Go to zapdos repository
-        cd zapdos
-        ZAPDOS_DIR=$(pwd)
+                  # Remove existing files in zapdos (except .git, .github, .env, charts, ci)
+                  echo "=== RUNNING FIND COMMAND ==="
+                  find . -mindepth 1 \
+                    \( -path './.git*' -o -path './.github*' -o -path './.env*' -o -path './charts' -o -path './ci' \) -prune -o -print0 \
+                  | xargs -0 rm -rf --
 
-        # Restore all .md files from backup BEFORE git operations
-        echo ""
-        echo "🔄 Starting restore of .md files..."
-        if [ -d "/tmp/zapdos-md-backup" ]; then
-          cd /tmp/zapdos-md-backup
-          
-          BACKUP_FILES=$(find . -name '*.md' -type f)
-          if [ -z "$BACKUP_FILES" ]; then
-            echo "📝 No .md files in backup to restore"
-          else
-            echo "📝 Restoring .md files from backup:"
-            echo "$BACKUP_FILES"
-            echo ""
-            
-            find . -name '*.md' -type f | while read -r file; do
-              target_file="$ZAPDOS_DIR/$file"
-              echo "  📄 Restoring: $file -> $target_file"
-              mkdir -p "$(dirname "$target_file")"
-              cp "$file" "$target_file"
-            done
-            
-            echo "✅ Restore completed. All .md files restored to zapdos"
-          fi
-          
-          # Go back to zapdos directory using absolute path
-          cd "$ZAPDOS_DIR"
-          echo "Back in zapdos directory: $(pwd)"
-        else
-          echo "⚠️  Backup directory not found at /tmp/zapdos-md-backup"
-        fi
+                  # Go back to main directory
+                  cd ..
 
-        # Create sync branch from main
-        git add .
-        git commit -m "Sync changes from parent repo feat-ci-mirror-base-repo branch ${LATEST_COMMIT_SHORT}" || echo "No changes to commit"
-        git push origin sync-from-parent-${LATEST_COMMIT_SHORT} --force
+                  # Create tar archive and extract to zapdos
+                  tar -C ./deimos \
+                    --exclude='.git*' \
+                    --exclude='.env*' \
+                    --exclude='charts' \
+                    --exclude='ci' \
+                    --exclude='.github*' \
+                    -czf - . \
+                  | tar -xzf - -C ./zapdos/
 
-        # Cleanup temporary backup
-        echo ""
-        echo "🧹 Cleaning up temporary backup directory..."
-        rm -rf /tmp/zapdos-md-backup
-        echo "✅ Cleanup completed"
+                  # Go to zapdos repository
+                  cd zapdos
 
-    - name: Create Pull Request in zapdos
-      run: |
-        # Go to deimos repository
-        cd deimos
+                  # Create sync branch from main
+                  git add .
+                  git commit -m "Sync changes from parent repo feat-ci-mirror-base-repo branch ${LATEST_COMMIT_SHORT}" || echo "No changes to commit"
+                  git push origin sync-from-parent-${LATEST_COMMIT_SHORT} --force
 
-        # Get the latest commit short hash
-        LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
+            - name: Create Pull Request in zapdos
+              run: |
+                  # Go to deimos repository
+                  cd deimos
 
-        # Go back to main directory
-        cd ..
-        cd zapdos
+                  # Get the latest commit short hash
+                  LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
 
-        PR_HEAD="sync-from-parent-${LATEST_COMMIT_SHORT}"
-        PR_BASE="main"
+                  # Go back to main directory
+                  cd ..
+                  cd zapdos
 
-        # Create PR payload
-        PAYLOAD=$(
-          jq -n \
-            --arg title "Automated Sync from parent feat-ci-mirror-base-repo branch" \
-            --arg body "This PR is automatically created by GitHub Actions to sync changes from the parent repo." \
-            --arg base "$PR_BASE" \
-            --arg head "$PR_HEAD" \
-            '{title:$title, body:$body, head:$head, base:$base}'
-        )
-        
-        # Create PR in zapdos repository
-        curl -L -X POST \
-          -H "Accept: application/vnd.github+json" \
-          -H "Authorization: Bearer $GITHUB_TOKEN" \
-          https://api.github.com/repos/headout/zapdos/pulls \
-          -d "$PAYLOAD"
-      env:
-        GITHUB_TOKEN: ${{ secrets.GHA_PAT }} 
+                  PR_HEAD="sync-from-parent-${LATEST_COMMIT_SHORT}"
+                  PR_BASE="main"
+
+                  # Create PR payload
+                  PAYLOAD=$(
+                    jq -n \
+                      --arg title "Automated Sync from parent feat-ci-mirror-base-repo branch" \
+                      --arg body "This PR is automatically created by GitHub Actions to sync changes from the parent repo." \
+                      --arg base "$PR_BASE" \
+                      --arg head "$PR_HEAD" \
+                      '{title:$title, body:$body, head:$head, base:$base}'
+                  )
+
+                  # Create PR in zapdos repository
+                  curl -L -X POST \
+                    -H "Accept: application/vnd.github+json" \
+                    -H "Authorization: Bearer $GITHUB_TOKEN" \
+                    https://api.github.com/repos/headout/zapdos/pulls \
+                    -d "$PAYLOAD"
+              env:
+                  GITHUB_TOKEN: ${{ secrets.GHA_PAT }}
