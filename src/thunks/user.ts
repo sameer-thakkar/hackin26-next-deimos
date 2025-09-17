@@ -255,6 +255,7 @@ export const signOut = () => (dispatch: any, getState: any) => {
 			}
 			Cookies.destroy(null, COOKIE.USER_PROFILE_TYPE, { path: '/' });
 			Cookies.destroy(null, COOKIE.IS_SIGNED_IN, { path: '/' });
+			Cookies.destroy(null, COOKIE.IS_LOGGED_IN, { path: '/' });
 			Cookies.destroy(null, COOKIE.HEADOUT_ACCESS_TOKEN, { path: '/' });
 			Cookies.destroy(null, COOKIE.LOGIN_SUCCESS_TRACKER, { path: '/' });
 
