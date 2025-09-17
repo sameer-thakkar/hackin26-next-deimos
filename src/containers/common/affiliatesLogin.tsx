@@ -50,6 +50,7 @@ const AffiliatesLogin = ({ authenticate, cookies }: any) => {
 
 				<form className='card-body' onSubmit={tryAuth}>
 					<label htmlFor='affiliates-email' className='m-y-1 d-block'>
+						{/* @ts-ignore-next-line. To be fixed by the code owner */}
 						{strings.CMN_CONTACT.EMAIL} <br />
 						<input
 							id='affiliates-email'

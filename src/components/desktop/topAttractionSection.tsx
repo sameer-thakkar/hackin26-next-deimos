@@ -101,11 +101,13 @@ const TopAttractionSection = ({
 			case useSimilarCollections:
 				return strings.formatString(
 					strings.TOP_ATTRACTION.SIMILAR_COLLECTION,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					cityName,
 				);
 			case showCityNameInHeading:
 				return strings.formatString(
 					strings.TOP_ATTRACTION.CITY,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					cityName,
 				);
 			default:

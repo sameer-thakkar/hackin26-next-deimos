@@ -94,8 +94,10 @@ const TourSchedule = ({
 					>
 						{inventoryType ===
 						INVENTORY_TYPE.FIXED_START_FIXED_DURATION
-							? strings.formatString(strings.STARTS_AT, startTime)
-							: strings.formatString(strings.OPENS_AT, startTime)}
+							? // @ts-ignore-next-line to be fixed by code owners
+							  strings.formatString(strings.STARTS_AT, startTime)
+							: // @ts-ignore-next-line to be fixed by code owners
+							  strings.formatString(strings.OPENS_AT, startTime)}
 					</TextBlock>
 				</Booster>
 			</Conditional>

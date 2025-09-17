@@ -177,7 +177,9 @@ export const getPaymentMethodDisplayName = (
 	supportedPaymentMethods: any,
 	paymentMethod: any,
 ) =>
-	strings.PAYMENT_METHOD[paymentMethod] ||
+	strings.PAYMENT_METHOD[
+		paymentMethod as keyof typeof strings.PAYMENT_METHOD
+	] ||
 	getPaymentMethodInfo({ supportedPaymentMethods, paymentMethod })
 		?.displayName ||
 	capitalizeFirstLetter(String(paymentMethod).split('_').join(' '));

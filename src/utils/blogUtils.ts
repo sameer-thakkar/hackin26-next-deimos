@@ -28,7 +28,8 @@ export const getBlogDetails = ({
 	switch (blogPageType) {
 		case BLOG_PAGE_TYPE.CITY:
 			content = isHeading
-				? strings.formatString(strings.BLOG.CITY_HEADING, city)
+				? // @ts-ignore-next-line. To be fixed by the code owner
+				  strings.formatString(strings.BLOG.CITY_HEADING, city)
 				: strings.BLOG.CITY_DESCRIPTION;
 			break;
 		case BLOG_PAGE_TYPE.BROADWAY:

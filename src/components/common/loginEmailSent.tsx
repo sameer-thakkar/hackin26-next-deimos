@@ -24,6 +24,7 @@ const LoginEmailSent = ({ email }: Props) => (
 			<EmailSentSvg />
 		</div>
 		<LH2 className='login-modal-title'>{strings.EMAIL_LOGIN.CHECK}</LH2>
+		{/* @ts-ignore-next-line to be fixed by code owners */}
 		<LP>{strings.formatString(strings.EMAIL_LOGIN.INSTRUCTIONS, email)}</LP>
 	</div>
 );

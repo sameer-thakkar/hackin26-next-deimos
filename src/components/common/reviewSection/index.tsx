@@ -103,6 +103,7 @@ const ReviewSection = ({
 				strings={{
 					REVIEWS_SECTION: strings.REVIEWS_SECTION,
 					REVIEW_LOC: strings.REVIEW_LOC,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					ALL_PHOTOS: strings.REVIEWS_SECTION.ALL_PHOTOS,
 					formatString: strings.formatString,
 					X_MORE: strings.ITINERARY.MORE,

@@ -865,6 +865,7 @@ const TimeListItem = memo(
 							<Time>
 								{strings.formatString(
 									'{0} - {1}',
+									// @ts-ignore-next-line to be fixed by code owners
 									getHumanReadableTime(startTime),
 									getHumanReadableTime(endTime),
 								)}
@@ -915,6 +916,7 @@ const TimeListItem = memo(
 								<span className='descriptor-text'>
 									{strings.formatString(
 										'{0} - {1}',
+										// @ts-ignore-next-line to be fixed by code owners
 										getHumanReadableTime(startTime),
 										getHumanReadableTime(endTime),
 									)}

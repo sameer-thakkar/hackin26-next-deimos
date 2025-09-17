@@ -192,6 +192,7 @@ class SeatmapTimeSelection extends TourTimeSelectionBase {
 					},
 					() => {
 						const errorMessageTemplate =
+							// @ts-ignore-next-line. To be fixed by the code owner
 							strings.SEATMAP_SEATS_SELECTION[
 								unvalidityReason ?? 'ERROR_MESSAGE'
 							];

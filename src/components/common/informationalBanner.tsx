@@ -43,6 +43,7 @@ const InformationalBanner = ({
 					content={
 						<div className={'content'}>
 							<LSpan className='block'>
+								{/* @ts-ignore-next-line. To be fixed by the code owner */}
 								{formatTimeSuffix(bannerContent)}
 							</LSpan>
 						</div>

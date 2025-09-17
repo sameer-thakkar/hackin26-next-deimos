@@ -209,6 +209,7 @@ const VoucherBody = ({
 	);
 	const {
 		value: filterPropertyValues = undefined,
+		// @ts-ignore-next-line. To be fixed by the code owner
 		type: filterType = strings.OPTION,
 	} =
 		!guidedTourPropertyObj &&

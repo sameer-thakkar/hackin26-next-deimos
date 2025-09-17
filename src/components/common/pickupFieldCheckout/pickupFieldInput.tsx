@@ -36,7 +36,7 @@ const PickupFieldInput = ({
 	} = usePickupContext();
 	const tour = getTour(pricing, pickupLocationField?.tourId);
 	const parentProductName = tour?.parentProductName ?? '';
-	const [error, setError] = useState(null);
+	const [error, setError] = useState<string | null>(null);
 	const [hasModalBeenOpened, setHasModalBeenOpened] = useState(false);
 
 	const checkErrorMessage = () => {

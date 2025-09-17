@@ -196,12 +196,19 @@ const BlogsSection = ({
 					...unorderedPosts[index],
 					title: isCity
 						? strings.formatString(
-								strings.BLOG.CITY_BLOG_HEADINGS[type],
+								strings.BLOG.CITY_BLOG_HEADINGS[
+									type as keyof typeof strings.BLOG.CITY_BLOG_HEADINGS
+								],
+								// @ts-ignore-next-line. To be fixed by the code owner
 								city,
 						  )
 						: isBroadway
-						? strings.BLOG.BROADWAY_BLOG_HEADINGS[type]
-						: strings.BLOG.LTD_BLOG_HEADINGS[type],
+						? strings.BLOG.BROADWAY_BLOG_HEADINGS[
+								type as keyof typeof strings.BLOG.BROADWAY_BLOG_HEADINGS
+						  ]
+						: strings.BLOG.LTD_BLOG_HEADINGS[
+								type as keyof typeof strings.BLOG.LTD_BLOG_HEADINGS
+						  ],
 				});
 		});
 
@@ -261,8 +268,10 @@ const BlogsSection = ({
 			case BLOG_PAGE_TYPE.CITY:
 				return strings.formatString(
 					tofuVariant
-						? strings.BLOG.TIPS_TRICKS_AND_MORE
+						? // @ts-ignore-next-line. To be fixed by the code owner
+						  strings.BLOG.TIPS_TRICKS_AND_MORE
 						: strings.BLOG.CITY_SECTION_HEADING,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					city,
 				);
 			case BLOG_PAGE_TYPE.BROADWAY:

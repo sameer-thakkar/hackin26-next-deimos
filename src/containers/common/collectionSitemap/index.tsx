@@ -197,6 +197,7 @@ const CollectionSitemap: React.FC<
 									}
 									className='block btn-text'
 								>
+									{/* @ts-ignore-next-line. To be fixed by the code owner */}
 									{index === 0 ? strings[label] : label}
 								</a>
 							</StyledTab>

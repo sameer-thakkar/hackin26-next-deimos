@@ -653,6 +653,7 @@ class CustomFields extends React.Component<any, any> {
 					value={value}
 					subtitle={subText || strings.CPUD_NAME_HELPER_TEXT}
 					error={errorMessage ?? null}
+					// @ts-ignore-next-line. To be fixed by the code owner
 					icon={errorMessage && <ErrorIcon />}
 					key={index}
 					qaMarkers={getUserFieldQAMarkers(
@@ -722,7 +723,9 @@ class CustomFields extends React.Component<any, any> {
 							title={displayNameLabel}
 							inputEl={input}
 							countrySelect={countrySelect}
+							// @ts-ignore-next-line. To be fixed by the code owner
 							error={showErrorMessage ?? null}
+							// @ts-ignore-next-line. To be fixed by the code owner
 							icon={showErrorMessage && <ErrorIcon />}
 							value={value}
 						/>
@@ -776,6 +779,7 @@ class CustomFields extends React.Component<any, any> {
 				<FloatingDropdown
 					title={displayNameLabel}
 					subtitle={subText}
+					// @ts-ignore-next-line. To be fixed by the code owner
 					error={showErrorMessage}
 					onFocusCallback={trackDropdownClick}
 					optionSelected={!!selectedValue}
@@ -824,6 +828,7 @@ class CustomFields extends React.Component<any, any> {
 				title={displayNameLabel}
 				subtitle={subText}
 				error={showErrorMessage ?? null}
+				// @ts-ignore-next-line. To be fixed by the code owner
 				icon={showErrorMessage && <ErrorIcon />}
 				key={index}
 				value={value}

@@ -174,8 +174,8 @@ const ConfirmLocationContent = ({
 					`You will be picked up between {0} - {1}`;
 				return strings.formatString(
 					absoluteTimingContent,
-					startTimeFormatted,
-					endTimeFormatted,
+					startTimeFormatted ?? '',
+					endTimeFormatted ?? '',
 				);
 			case 'RELATIVE_TIME_RANGE':
 				if (!minPeriod || !maxPeriod) return null;
@@ -204,7 +204,7 @@ const ConfirmLocationContent = ({
 					`You will be picked up at {0}`;
 				return strings.formatString(
 					exactTimingContent,
-					exactTimeFormatted,
+					exactTimeFormatted ?? '',
 				);
 			default:
 				return null;

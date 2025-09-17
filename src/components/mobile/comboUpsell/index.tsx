@@ -359,6 +359,7 @@ const ComboUpsellScreenComponent = () => {
 								{strings.formatString(
 									strings.COMBO_UPSELL
 										.SCREEN_TITLE_OFF_PERCENT,
+									// @ts-ignore-next-line to be fixed by code owners
 									highestAvailableComboDiscount,
 								)}
 							</span>
@@ -375,6 +376,7 @@ const ComboUpsellScreenComponent = () => {
 					<LP className='upsell-heading-para'>
 						{strings.formatString(
 							strings.COMBO_UPSELL.SCREEN_SUBTEXT,
+							// @ts-ignore-next-line to be fixed by code owners
 							cityName,
 						)}
 					</LP>

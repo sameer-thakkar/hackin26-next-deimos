@@ -402,6 +402,7 @@ export default function ReviewElement({
 									reviewContent === content
 										? strings.formatString(
 												strings.REVIEW_LOC.TRANSLATE,
+												// @ts-ignore-next-line. To be fixed by the code owner
 												strings.REVIEW_LOC.LANGUAGES[
 													currentLanguage.toUpperCase()
 												] ??
@@ -412,6 +413,7 @@ export default function ReviewElement({
 										? strings.formatString(
 												strings.REVIEW_LOC
 													.VIEW_ORIGINAL,
+												// @ts-ignore-next-line. To be fixed by the code owner
 												strings.REVIEW_LOC.LANGUAGES[
 													sourceLanguage!.toUpperCase()
 												] ??

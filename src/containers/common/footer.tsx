@@ -634,6 +634,7 @@ const FooterElements = (props: FooterElementsProps) => {
 								src={DOWNLOAD_APP_QR}
 								width={DOWNLOAD_APP_QR_DIM}
 								height={DOWNLOAD_APP_QR_DIM}
+								// @ts-ignore-next-line. To be fixed by the code owner
 								alt={strings.SCAN_CODES}
 							/>{' '}
 							<LSpan>{strings.CMN_DOWNLOAD_HEADOUT}</LSpan>

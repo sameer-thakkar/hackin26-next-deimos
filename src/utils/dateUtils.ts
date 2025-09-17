@@ -607,6 +607,7 @@ export const getOperatingHoursString = ({
 }) => {
 	return strings.formatString(
 		'{0} - {1}',
+		// @ts-ignore-next-line to be fixed by code owners
 		getHumanReadableTime(startTime),
 		getHumanReadableTime(endTime),
 	);

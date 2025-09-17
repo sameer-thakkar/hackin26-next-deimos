@@ -5,7 +5,7 @@ import { strings } from 'Constants/strings';
 import { DropdownSelector } from '../dropDownSelector/DropDownSelector';
 
 interface IPaxSelectionSection {
-	formattedPaxString: string;
+	formattedPaxString: string | null;
 	onPaxSelectionSectionClicked: () => void;
 }
 

@@ -97,7 +97,8 @@ const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 	const humanReadableSelectedTourTime =
 		selectedTourTime === FLEXIBLE_START_TIME
 			? FLEXIBLE_START_TIME
-			: getHumanReadableTime(selectedTourTime);
+			: // @ts-ignore-next-line to be fixed by code owners
+			  getHumanReadableTime(selectedTourTime);
 
 	if (
 		isCalendarTGIDFetchInProgress ||
@@ -152,6 +153,7 @@ const CardBottomDrawer: FC<React.PropsWithChildren<ICardBottomDrawer>> = ({
 			identifier: 'time-selection',
 			isSelectionEnabled: isTimeSelectionEnabled,
 			isSelectionVisible: !hasFlexiStartTime,
+			// @ts-ignore-next-line to be fixed by code owners
 			sectionDisplayText: selectedTourTime
 				? humanReadableSelectedTourTime
 				: strings.COMBO_UPSELL.SELECT_A_TIME,

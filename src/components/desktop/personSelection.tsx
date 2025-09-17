@@ -235,6 +235,7 @@ class PersonSelection extends PersonSelectionBase {
 			).reduce((accSum, selectionValue) => selectionValue + accSum, 0);
 			if (total >= remaining) {
 				notify.show({
+					// @ts-ignore-next-line. To be fixed by the code owner
 					text: remainingText,
 					type: 'error',
 					timeout: 2000,
@@ -242,6 +243,7 @@ class PersonSelection extends PersonSelectionBase {
 			}
 		} else if (value >= availableTickets) {
 			notify.show({
+				// @ts-ignore-next-line. To be fixed by the code owner
 				text: remainingText,
 				type: 'error',
 				timeout: 2000,

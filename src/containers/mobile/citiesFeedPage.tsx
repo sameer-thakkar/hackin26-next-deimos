@@ -445,6 +445,7 @@ const CitiesPageElements = ({
 			<Conditional if={shouldShowRevampedCityPage}>
 				<CityBanner
 					bannerUrl={getCityImage(citiesMap, cityCode)}
+					// @ts-ignore-next-line. To be fixed by the code owner
 					bannerSubtext={strings.CITY_BANNER_SUBTEXT[cityCode] || ''}
 					cityName={cityDisplayName}
 				/>
@@ -564,15 +565,19 @@ const CitiesPageElements = ({
 							displayNameValuePath,
 						}) => {
 							let sectionHeading = displayNamePath.reduce(
+								// @ts-ignore-next-line. To be fixed by the code owner
 								(acc, key) => acc[key],
 								strings,
 							);
 
 							if (displayNameValuePath) {
 								//TODO: displayNamePath should be BE driven, will work in usecases specific to this task, might fail in others
+								// @ts-ignore-next-line. To be fixed by the code owner
 								sectionHeading = strings.formatString(
+									// @ts-ignore-next-line. To be fixed by the code owner
 									sectionHeading,
 									displayNameValuePath.reduce(
+										// @ts-ignore-next-line. To be fixed by the code owner
 										(acc, key) => acc[key],
 										strings,
 									),
@@ -583,6 +588,7 @@ const CitiesPageElements = ({
 								<ExperiencesSection
 									key={collectionId}
 									cityCode={cityCode}
+									// @ts-ignore-next-line. To be fixed by the code owner
 									sectionHeading={sectionHeading}
 									sortType={SORT_TYPE.POPULARITY}
 									collectionId={collectionId}

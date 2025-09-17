@@ -200,10 +200,7 @@ export const PrivacyPolicy = () => {
 					data-qa-marker={'privacy-policy-content'}
 				>
 					{strings.PRIVACY_POLICY_CONTENT.sections.map(
-						(
-							section: PrivacyPolicySection,
-							sectionIndex: number,
-						) => (
+						(section, sectionIndex) => (
 							<li
 								key={sectionIndex}
 								className={policySectionStyles}

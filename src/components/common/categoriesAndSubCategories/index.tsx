@@ -152,11 +152,13 @@ const CategoriesAndSubCategories = forwardRef<
 								? strings.formatString(
 										strings.BROWSE_BY_THEMES
 											.VIEW_ALL_CATEGORY,
+										// @ts-ignore-next-line. To be fixed by the code owner
 										heading,
 								  )
 								: strings.formatString(
 										strings.BROWSE_BY_THEMES
 											.VIEW_ALL_CATEGORY,
+										// @ts-ignore-next-line. To be fixed by the code owner
 										name,
 								  );
 

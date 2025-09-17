@@ -1,7 +1,6 @@
 import { EN as EN_AQUA } from '@headout/aqua/src/constants/labels/english';
 
-export const EN = {
-	...EN_AQUA,
+export const LABELS = {
 	OR: 'or',
 	AT: 'at',
 
@@ -3500,4 +3499,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+};
+
+export const EN = {
+	...EN_AQUA,
+	...LABELS,
 };

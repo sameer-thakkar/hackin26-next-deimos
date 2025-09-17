@@ -230,6 +230,7 @@ describe('TimeListItem', () => {
 			screen.getByText(
 				strings.formatString(
 					'{0} - {1}',
+					// @ts-ignore-next-line to be fixed by code owners
 					getHumanReadableTime(renderProps.inventory.startTime),
 					getHumanReadableTime(renderProps.inventory.endTime),
 				),
@@ -276,6 +277,7 @@ describe('TimeListItem', () => {
 			screen.getByText(
 				strings.formatString(
 					'{0} - {1}',
+					// @ts-ignore-next-line to be fixed by code owners
 					getHumanReadableTime(renderProps.inventory.startTime),
 					getHumanReadableTime(renderProps.inventory.endTime),
 				),

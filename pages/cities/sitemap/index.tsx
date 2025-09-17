@@ -50,6 +50,7 @@ CitiesSitemapPage.getInitialProps = async ({
 		const filterObject = CITIES_SITEMAP_FILTERS.find(
 			(filterObj: any) => filterObj.urlParam === filter,
 		);
+		// @ts-ignore-next-line. To be fixed by the code owner
 		const filterLabel = strings[filterObject?.label ?? ''];
 		return filter
 			? strings.formatString(

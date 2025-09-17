@@ -99,7 +99,7 @@ export const BnplTermsInfo = ({ onRequestClose }: TBnplTermsInfoProps) => {
 
 			{/* Sections */}
 			{strings.RESERVE_NOW_PAY_LATER.BNPL_TERMS_CONTENT.SECTIONS.map(
-				(section: Record<string, string | string[]>, index: number) => (
+				(section, index) => (
 					<Box
 						as='div'
 						key={`${section.TITLE}_${index}`}

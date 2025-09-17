@@ -76,6 +76,7 @@ export default function TicketSection({
 						<div className={protectedTicketTextOverlayStyle}>
 							{strings.formatString(
 								strings.FLEXIBLE_CANCELLATION.PROTECTED_UNTIL,
+								// @ts-ignore-next-line to be fixed by code owners
 								hideUntilProtectedTicket,
 							)}
 						</div>

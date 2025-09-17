@@ -285,6 +285,7 @@ const getPaymentOptions = (supportedPaymentMethods: any) =>
 		}) => ({
 			value: paymentMethod,
 			label:
+				// @ts-ignore-next-line. To be fixed by the code owner
 				strings.PAYMENT_METHOD[paymentMethod] ||
 				displayName ||
 				capitalizeFirstLetter(
@@ -458,6 +459,7 @@ const MultiPaymentMethodSelection = ({
 							aria-label={label}
 							title={label}
 							onFocusCallback={onFocus}
+							// @ts-ignore-next-line. To be fixed by the code owner
 							error={
 								showError &&
 								formatErrorMessage(strings.PLEASE_SELECT)

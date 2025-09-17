@@ -18,12 +18,14 @@ export const DeleteLoadingContainer = () => {
 				className={processingTextHeading}
 				data-qa-marker='delete-account-loading-title'
 			>
+				{/* @ts-ignore-next-line. To be fixed by the code owner */}
 				{strings.PROCESSING}
 			</div>
 			<div
 				className={doNotCloseText}
 				data-qa-marker='delete-account-loading-message'
 			>
+				{/* @ts-ignore-next-line. To be fixed by the code owner */}
 				{strings.DO_NOT_CLOSE}
 			</div>
 		</div>

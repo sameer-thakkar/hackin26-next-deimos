@@ -120,12 +120,14 @@ const CitiesSitemap: React.FC<
 									}
 									onClick={() =>
 										trackFilterApplied(
+											// @ts-ignore-next-line. To be fixed by the code owner
 											strings[label],
 											index,
 										)
 									}
 									className='block btn-text'
 								>
+									{/* @ts-ignore-next-line. To be fixed by the code owner */}
 									{strings[label]}
 								</a>
 							</StyledTab>

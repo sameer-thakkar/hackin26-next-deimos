@@ -225,6 +225,7 @@ const PaymentFailureModal = ({
 						{strings.TRANSACTION_FAILED}
 					</span>
 					<p className='modal-subtext'>
+						{/* @ts-ignore-next-line. To be fixed by the code owner */}
 						{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
 							paymentError?.code
 						] || paymentError?.message}

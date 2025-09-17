@@ -1,29 +1,145 @@
 import { FR as FR_AQUA } from '@headout/aqua/src/constants/labels/français';
 
-export const FR = {
+import type { Labels } from 'Constants/strings';
+
+type FR_LABELS = Labels & typeof FR_AQUA;
+
+export const FR: FR_LABELS = {
 	...FR_AQUA,
 	OR: 'ou',
 	AT: 'à',
 
-	CTP_CFP_NOT_IN_YOUR_CITY: 'Pas dans votre ville ?',
-	CTP_CFP_FRET_NOT:
-		"Pas d'inquiétude, il y en a d'autres parmi lesquelles vous pouvez choisir.",
-	CTP_CFP_BESTSELLERS: {
-		title: 'Meilleure vente',
-		description: 'Parcourez nos activités les plus populaires',
+	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} way to fall in love with {1}',
+	CPPC_APPLIED: 'Applied',
+	FT_PRIVACY_MAIL: 'privacy@headout.com',
+	CMN_HEADOUT: 'Headout',
+
+	singleTimeSingleVariantCard: {
+		availability: 'This experience is available only at this time',
 	},
-	CTP_CFP_COLLECTIONS: {
-		title: 'Collections',
-		description: 'Découvrez des activités par thème',
+
+	GET_INSPIRED: 'Get Inspired',
+
+	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
+	MEET_AT: 'Meet at: ',
+
+	BLOG: {
+		SECTION_HEADING: 'Travel guides and tips',
+		CITY_SECTION_HEADING: 'Get inspired for your {0} visit',
+		CITY_EXPLORE_LOCAL_HEADING: 'Explore {0} like a local',
+		BROADWAY_SECTION_HEADING: 'More About Broadway Shows',
+		LTD_SECTION_HEADING: 'More About West End Shows',
+		CITY_HEADING: '{0} Travel Guide',
+		BROADWAY_HEADING: 'Broadway Theatre Guide',
+		LTD_HEADING: 'London Theatre Guide',
+		CITY_DESCRIPTION:
+			'Top things to do, budget hacks, public transportation, best restaurants & hotels, culture tips & more inside!',
+		BROADWAY_DESCRIPTION: "A first timer's guide to all things Broadway.",
+		LTD_DESCRIPTION: "A first timer's guide to all things West End.",
+		CITY_BLOG_HEADINGS: {
+			ITINERARIES: 'Detailed {0} Itineraries',
+			BEST_TIME_TO_VISIT: 'Best Time To Visit {0}',
+			DAY_TRIPS: 'Day Trips from {0}',
+			TIPS: '{0} Travel Tips',
+		},
+		BROADWAY_BLOG_HEADINGS: {
+			SHOWS: '50+ Trending Broadway Shows',
+			CHEAP_TICKET: 'How to snag cheap Broadway tickets',
+			SEATING: 'Broadway Theatre seating plans',
+			RESTAURANTS: '30 best restaurants on Broadway District',
+		},
+		LTD_BLOG_HEADINGS: {
+			SHOWS: '50+ trending West End shows',
+			CHEAP_TICKET: 'How to snag cheap West End tickets',
+			SEATING: 'London Theatre seating plans',
+			RESTAURANTS: '30 best restaurants on West End District',
+		},
 	},
-	BROWSE_BY_CATEGORIES: 'Rechercher par catégories',
-	CTP_CFP_TOP_TEN_EXP: '10 meilleures expériences',
+
+	PAYMENT_PROOF_LEAD_GUEST: 'Lead Guest',
+	PAYMENT_PROOF_DATE: 'Date',
+	PAYMENT_PROOF_BOOKING_ID: 'Booking ID',
+	PAYMENT_PROOF_ITINERARY_ID: 'Itinerary ID',
+	PAYMENT_PROOF_HEADING: 'Proof of Payment',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Total Amount Paid',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'We have received the payment of',
+	PAYMENT_PROOF_FOOTER_ONE:
+		'The name of the local service provider or tour operator will be present on the admission ticket. The tour operator reserves the right to assign third party companies with the rights and duties under the travel contract. Headout Inc has no influence over this.',
+
+	PAYMENT_PROOF_PLEASE_NOTE: 'Please Note:',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		'This is not an invoice for VAT purposes. Please note that this document is proof of payment only.It is not your ticket and cannot be redeemed against the experience booked.',
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Phone: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
+	EACH: 'each',
+	PLEASE_SELECT_DATE: 'Please select a date to continue',
+
+	DROPS_PAGE: {
+		EPIC_EXPERIENCE: 'Epic experiences at just AED 49',
+		DOWNLOAD_APP: 'Download the Headout app',
+		JOIN_DAILY_AT: 'Join daily at',
+		AT_TIME: ' 5pm ',
+		WIN: 'GST (Dubai Standard Time), win your experience',
+		BOOK_NOW: 'Book now, travel anytime',
+		SCAN_TO_DOWNLOAD: 'Scan to download',
+		AVAILABLE_ON: 'Available on',
+	},
+	DROPS_PAGE_3: {
+		ON: 'on',
+		HEADING: 'Prices drop to just {0}. Daily.',
+		SUBHEADING:
+			'{0} best is now yours at up to {1} off. New drops everyday, only on the Headout app',
+	},
+
+	THINK_TWICE: 'Think twice-this action is permanent',
+
+	PLEASE_NOTE_USING_SIGN:
+		'Please note that if you sign in using the same email, a new account will be created for you.',
+
+	I_WILL_STAY: `I'll stay`,
+
+	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Steal recommendations from experts',
+
+	PLAN_YOUR_TRIP: 'Plan your trip',
+	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Your travel guide for {0}',
+	TYPE_SOMETHING: 'Type something...',
+	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY:
+		'Email has been submitted successfully',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: ' subscribing to the newsletter: ',
+	ENTER_A_VALID_EMAIL_ID: 'Enter a valid email ID',
+	SIGN_UP_FOR_THE_LATEST: 'Sign up for the latest {0} travel guides',
+	GET_A_FREE_CITY_GUIDE: 'Get a FREE city guide curated from 11K+ articles',
+	TRAVEL_TIPS_TO_YOUR_INBOX:
+		'Travel tips, blogs, and itineraries for {0} delivered straight to your inbox.',
+
+	DAY_PLAN: 'DAY PLAN',
+	CITY_IN_FOCUS: '{0} in focus',
+	TOP_OFFERS_TODAY: 'Top offers today',
+	BUCKET_LIST_EXPERIENCES: 'Bucket list experiences',
+	EXPLORE_CITY_LIKE_LOCAL: 'Explore {0} like a local',
+	DETAILED_DUBAI_ITINERARY: 'Detailed {0} Itinerary',
+	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
+
+	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} unwrapped: Travel guide',
+	FREE_GT_VARIANT_INFO_HEADING: 'Why this free tour is special:',
+	SCROLL_TO_TOP: 'Selected option',
+	COUPON_CODE_DISCOUNT_ERROR: {
+		INVALID_PAYMENT_METHOD:
+			"This payment method isn't eligible for the offer. Please try a Visa card or remove the coupon to continue.",
+		INVALID_CARD:
+			'This card can’t be used with the offer. Please try an eligible Visa card or remove the coupon to continue.',
+	},
 
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Meilleures expériences à {0}',
-		description: 'Des activités triées sur le volet pour vous',
 	},
-	CTP_CFP_THIS_WEEK_ONLY: 'Uniquement cette semaine',
 	CITY_PAGE_TOP_EXP: 'Meilleures expériences',
 	CITY_PAGE_TOP_ATTR: 'Meilleures attractions',
 	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 des activités à faire',
@@ -43,13 +159,6 @@ export const FR = {
 	CONTINUE_BOOKING: 'Poursuivre ma réservation',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Recommandations Headout',
-		description: 'Des activités triées sur le volet pour vous',
-	},
-	CTP_STAY_AT_HOME_GIFT: {
-		title: 'Le cadeau idéal pour rester à la maison',
-		description:
-			'Vous voulez offrir un cadeau parfait pour vos proches qui soit à la fois génial, facile à acheter et sûr ? Ne cherchez plus !',
-		CTA: "C'est parti",
 	},
 
 	/* ************* Tourlist Page *************** */
@@ -59,8 +168,6 @@ export const FR = {
 	CP_PICKED_FOR_YOU: 'Sélectionnées pour vous',
 	CP_PRICE_LOW_HIGH: 'Prix (croissant)',
 	CP_PRICE_HIGH_LOW: 'Prix (décroissant)',
-	WHAT_CUSTOMERS_LOVE: 'Ce que nos client·es aiment à propos des {0} à {1}',
-	CPEX_TITLE: "Vous n'arrivez pas à choisir ? Consultez notre sélection",
 	CPEX_VIEW_ALL: 'Voir toutes les activités',
 
 	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
@@ -68,7 +175,6 @@ export const FR = {
 
 	CPF_SORT_BY: 'Trier par',
 	CPF_PRICE_RANGE: 'Fourchette de prix',
-	CPF_CTA: 'Appliquer',
 	CPF_EVENT_DATE: "Date de l'événement",
 	CPF_EVENT_TIME: "Heure de l'événement",
 	CPF_RESET: 'Annuler les filtres',
@@ -86,11 +192,6 @@ export const FR = {
 
 	STICKY_FOOTER: {
 		HEADING: {
-			PROFILE: 'Profil',
-			COLLECTIONS: 'Collections',
-			HELP: 'Aide',
-			MORE: 'Plus',
-			COMPANY: 'Entreprise',
 			CITIES: 'Villes',
 			EXPLORE: 'Explorer',
 			SEARCH: 'Rechercher',
@@ -100,11 +201,8 @@ export const FR = {
 			ACCEPTED_PAYMENTS: 'Moyens de paiement',
 		},
 	},
-	CFP_OUR_COLLECTIONS: 'Nos collections',
 
 	CT_HEADER: 'Meilleures villes',
-	BBC_FROM: 'À partir de',
-	BBC_BEST_DISCOUNT: "Jusqu'à moins {0} %",
 	BBC_SAVE_DISCOUNT: 'Vous économisez {0} %',
 	BBC_CTA_PICK_DATE: 'Sélectionnez une date',
 	BBC_CTA_SELECT_DATE: 'Sélectionnez une date',
@@ -116,14 +214,11 @@ export const FR = {
 	BBC_LOGIN_INFO:
 		'Inscrivez-vous pour obtenir {0} en cashback sous la forme de crédits Headout. ' +
 		"Utilisez-les pour bénéficier d'une réduction lors de votre prochaine expérience. Ils sont valables indéfiniment.",
-	ONLINE: 'En ligne',
 
 	LAST_ENTRY: 'Dernière entrée',
 	CLOSED: 'Fermé',
 	OPERATING_HOURS: "Heures d'ouverture",
 	SELECT_SCHEDULE: 'Sélectionnez un horaire',
-	OPEN_TODAY: "Ouvert aujourd'hui : {0} - {1}",
-	OPENS_ON: 'Ouvre le {0} {1}',
 	//productCard.jsx
 	//Newly Arrived
 	PRODUCT_CARD: {
@@ -134,7 +229,6 @@ export const FR = {
 
 	// contentBookButton.jsx
 	CBB_CHECK_AVAIL: 'Vérifier la disponibilité',
-	CBB_CTA: "C'est parti !",
 
 	// suppoertcard.jsx, PPSC , pp-> Product page
 	PPSC_CONTACT_TITLE: 'Vous avez des questions ?',
@@ -153,8 +247,6 @@ export const FR = {
 	PPHP_PITCH_4:
 		'Parcourez nos commentaires vérifiés et nos photos professionnelles.',
 
-	PPPR_SEE_TOP: 'Voir les meilleurs commentaires',
-
 	RATINGS: { singular: 'évaluation', plural: 'évaluations' },
 
 	// productPageDescriptors.jsx, PPD
@@ -163,12 +255,7 @@ export const FR = {
 	PPD_HOTEL_PICKUP: "Départ depuis l'hôtel",
 	PPD_INSTANT_CONFIRMATION: 'Confirmation immédiate',
 	PPD_SKIP_LINE: 'Accès coupe-file',
-	PPD_FLEXI_DATE: 'Dates flexibles',
-	PPD_OPENS_TODAY: 'Ouvre aujourd’hui: {0} - {1}',
-	PPD_CLOSES_AT: 'Ferme à {0}',
-	PP_HEADING_SIMILAR_PROD: 'Autres activités similaires à {0}',
 	PPRM_READ_MORE: 'Poursuivre la lecture',
-	PPRS_REVIEWS_WITH_COUNT: 'Évaluations et commentaires ({0})',
 
 	FLEXIBLE_DURATION: 'Durée flexible',
 	PPD_FLEXIBLE_DURATION: 'Découvrez à votre rythme',
@@ -242,7 +329,6 @@ export const FR = {
 		'Des personnes de <strong>{0}</strong> et <strong>plus de {1} pays</strong> ont adoré cette expérience',
 
 	PPPR_SHOW_MORE_CTA: 'Voir plus de commentaires',
-	PPPR_OUT_OF_5: 'sur 5',
 
 	RATING_LEVEL: {
 		5: 'Excellent',
@@ -251,17 +337,11 @@ export const FR = {
 		2: 'Mauvais',
 		1: 'Très mauvais',
 	},
-	PPPR_LOAD_MORE: 'Afficher {0} commentaires supplémentaires',
-	CUSTOMER_REVIEWS: '{0} commentaires de nos client·es',
 	REVIEW_COUNT: '{0} commentaires ',
-	FILTER: 'Filtrer',
 	SORT_BY: 'Trier par',
 	MOST_RELEVANT: 'Le plus pertinent',
 	RATING_HIGH_TO_LOW: 'Évaluation : par ordre décroissant',
 	RATING_LOW_TO_HIGH: 'Évaluation : par ordre croissant',
-	TOP_REVIEWS: 'Meilleurs commentaires',
-	MORE_PHOTO: 'photo',
-	MORE_PHOTOS: 'photos',
 	APPLY: 'Appliquer',
 	RESET: 'Réinitialiser',
 	SEE_MORE: 'Voir plus',
@@ -325,18 +405,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	PPMI_CHAT: 'CHAT',
 	PPMI_THANKS: 'Merci pour vos commentaires.',
-	VP_SEAT: {
-		singular: 'Siège',
-		plural: 'Sièges',
-	},
-	VP_UNDO: 'ANNULER',
-	VP_SEAT_REMOVED: 'a été retiré',
 
 	// image - https://imgur.com/AFMdJpF.jpg
 	// selectScreen.jsx
 	VP_TITLE_DATE: "Date de l'événement",
 	VP_TITLE_SELECT_DATE: 'Sélectionnez une date',
-	VP_TITLE_SELECT_TIME: 'Sélectionnez un horaire de début',
 
 	VP_TITLE_TIME: 'Votre horaire de début',
 	VP_TITLE_SHOWTIME: 'Sélectionnez un horaire de spectacle',
@@ -352,29 +425,17 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SOLD_OUT: 'Épuisé',
 	REMOVE: 'Supprimer',
-	VP_TICKET_UNAVAILABLE: {
-		normal: 'Billets indisponibles',
-		withDate: 'Billets indisponibles pour {0}',
-	},
 
 	// dateButton.jsx
 	VPDB_TODAY: "Aujourd'hui",
 
 	VPDB_TOM: 'Demain',
-	VPTS_SHOW_TIME: 'Horaire :',
-	VPSM_SEATS: 'Sièges',
 	VPSM_YOUR_SEATS: 'Sélectionnez un siège',
 	VPSM_SEATS_SELECTED: {
 		SINGLE: '{0} siège sélectionné',
 		PLURAL: '{0} sièges sélectionnés',
 	},
-	VPSM_LOADING_SEATS: 'Chargement des sièges...',
-	VPSM_SELECT_SEATS: 'Choisissez vos sièges sur le plan pour continuer !',
-	VPSM_SEAT_ADDED: 'Siège ajouté',
 	VPSM_SEAT_REMOVED: 'Siège retiré',
-	VPSM_SEAT_SOLD_OUT:
-		"Il n'y a plus de sièges disponibles. Veuillez essayer un autre jour ou horaire.",
-
 	VPSM_ISI:
 		'Notre algorithme sélectionnera automatiquement les meilleures sièges disponibles dans la catégorie de votre choix.',
 
@@ -384,8 +445,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		FOOTNOTE: 'Tous les prix sont en {0}',
 		WHICH_DAY: 'Quel jour ?',
 	},
-	TIMELIST_TIMEZONE_DISCLAIMER:
-		"L'heure de début est dans votre fuseau horaire {0}.",
 
 	// timeListItem.jsx
 	VPTLI_ENTER_INFO: "Entrez à tout moment pendant les heures d'ouverture ",
@@ -400,7 +459,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	VPVI_SELLING_FAST: 'Dépêchez-vous, bientôt épuisé !',
 	VPVI_NEXT_AVAIL: 'Prochaine disponibilité :',
 	VPVI_FLEX_ENTRY: 'Entrée flexible',
-	VPVI_FREE_AUDIOGUIDE: 'Audioguide gratuit',
 
 	VP_DATE_CHANGED: 'La date choisie a été modifiée au',
 
@@ -409,51 +467,20 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	VPVD_FIX_FLEXI: 'Durée : Horaires flexibles',
 	VPVD_FLEXI_FLEXI: 'Durée : Tant que vous le voulez.',
-	VPVS_STARTS: 'Ouvre à : {0}',
 
 	STARTS_AT: 'Commence à : {0}',
 	OPENS_AT: 'Ouverture: {0}',
-	VPVS_CLOSES: 'Ferme à : {0}',
 	VPVS_CLOSES_AT: 'Ferme à : {0}',
 	VPVS_OPERATING_HOURS: "Horaires d'ouverture :\n{0} - {1}",
 
 	// FromPrice.jsx
 	SAVE_PERCENT: 'Économisez {0}%',
-	SAVE_UPTO_PERCENT: "Jusqu'à - {0} %",
 	OFF_PERCENT: '{0} % de réduction',
 
 	// bottomBar.jsx
 	NEXT: 'Prochaine étape',
 
 	PREVIOUS: 'Précédent',
-	BPOC_STATUS: {
-		PENDING: {
-			bookingProcessStatus: 'Réservation en cours...',
-			statusText: 'Billets envoyés par e-mail !',
-		},
-		COMPLETED: {
-			bookingProcessStatus: 'Réservation effectuée',
-			statusText: 'Billets envoyés par e-mail',
-		},
-		CANCELLED: {
-			bookingProcessStatus: 'Remboursé',
-			statusText: 'Réservation annulée !',
-		},
-	},
-	BPOC_VIEW_RESERVATION: 'Afficher votre réservation',
-	BPOS_PAYMENT_CONFIRMED: 'Paiement confirmé',
-	BPOS_PAYMENT_UNCAPTURED: {
-		STATUS: 'Confirmation du paiement en attente.',
-		DESCRIPTION: "Votre paiement n'est pas encore confirmé.",
-	},
-	ORDER_DETAILS_HEADERS: {
-		DATE: 'DATE DE RÉSERVATION',
-		CONTACT: 'DÉTAILS DU CONTACT',
-		SENT: 'BILLETS ENVOYÉS À',
-		WILL_BE_SENT: 'LES BILLETS SERONT ENVOYÉS À',
-		LOCATION: "LIEU DE L'EXPÉRIENCE",
-		PAYMENT: 'MOYEN DE PAIEMENT',
-	},
 
 	ITINERARY: {
 		TAB: 'Itinéraire',
@@ -656,21 +683,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 
 		CASHBACK_UNDERLINED: {
-			GUEST: '<u>Inscrivez-vousp</u> pour recevoir {0} de cashback !',
 			LOGGED_IN: 'Vous recevrez <u>{0} de cashback !</u>',
 		},
-		CASHBACK_BLOCK_HEADING: 'Vous recevrez {0} comme crédits Headout',
 
 		CASHBACK_BLOCK_SUBHEADING:
 			'Utilisez votre cashback pour réserver des expériences dans plus de 80 villes du monde entier !',
-		COUPON_DISCOUNT: 'Coupon de réduction',
-		WALLET: 'Portefeuille de crédits',
-		HEADOUT_PRO_DISCOUNT: 'Remise Headout Pro',
 
 		DISCOUNT: 'Réduction',
 		FEES_FOR: 'Frais pour {0}',
 	},
-	CP_FEES_DESC: 'Some Dummy Text Here',
 
 	CP_SELECT_NUMBER_OF_TIX: 'Choisissez le nombre de billets',
 
@@ -687,16 +708,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SINGULAR: 'Veuillez sélectionner au moins un billet pour continuer',
 		PLURAL: 'Veuillez sélectionner au moins {0} billets pour continuer',
 	},
-	CP_USER_DETAILS_FORM: 'Entrez les coordonnées',
-	CP_SUBTEXT_DETAILS_FORM:
-		"Si vous réservez pour quelqu'un d'autre, veuillez mentionner ses coordonnées.",
-	CP_CONFIRM_BOOKING: 'CONFIRMER MA RÉSERVATION',
-	CP_CTA: "PASSER À L'ÉTAPE FINALE",
-	CP_CASHBACK_DESCRIPTION: {
-		line1: "Cette activité est accompagnée d’une offre de cashback d'une valeur de",
-		line2: 'Votre cashback sera automatiquement ajouté à votre compte Headout et pourra être utilisé lors de vos prochaines réservations.',
-		line3: 'Vous devez être connecté·e pour profiter de cette offre.',
-	},
 
 	// bookingSummaryCard.jsx
 	CP_RECEIVE_CASHBACK: 'Vous recevrez {0} de cashback',
@@ -712,10 +723,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	CP_TOTAL_PAYABLE: 'Total à payer',
 	CP_YOU_PAY: 'Vous paierez {0}',
-	CPTI_ENCRYPTION: 'Cryptage 256-bit',
-	CPTI_BEST_PRICE: 'Meilleur prix garanti',
 	CPTI_SUPPORT: 'Assistance 24h/24 et 7j/7',
-	CPTI_GENUINE: 'Expériences uniques',
 
 	//checkoutDetailsComponent.jx
 	CPCD_PROMO_CODE_APPLIED: 'Code promo appliqué',
@@ -742,36 +750,26 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPPC_HAVE_COUPON: 'Vous avez un code promo ?',
 
 	CPPC_ENTER_PROMO: 'Entrez votre code promo',
-	CPPC_COUPON_CODE_COPIES: 'Coupon promo enregistré !',
 	CPPC_COPY_CODE: 'COPIER LE CODE',
 	COPY: 'Copier',
 	COPIED: 'Copié',
-	CPPC_COPY_DISCOUNT_CODE: 'COPIER LE CODE DE RÉDUCTION',
-	CPPC_TAP_TO_CODE: 'TAPEZ POUR COPIER',
 
 	CPPC_USE_CODE: {
-		withTitle: '{0} utilisez le code {1} lors du paiement.',
 		withoutTitle:
 			'Utilisez le code <strong>{0}</strong> au moment du paiement',
 	},
 
 	CPPC_USE_CODE_CHECKOUT: {
-		WITH_TITLE: '{0} utilisez le code {1} au moment du paiement.',
-
 		WITHOUT_TITLE:
 			'Utilisez le code <strong>{0}</strong> au moment du paiement',
 	},
 
 	CPPC_USE_CODE_DISCOUNT: {
-		WITH_TITLE: "{0} utilisez le code {1} pour béneficier d'une réduction.",
-
 		WITHOUT_TITLE:
 			"Utilisez le code <strong>{0}</strong> pour béneficier d'une réduction",
 	},
 	CPPC_APPLY: 'ACTIVER',
-	CPPC_HURRY_OFFER_ENDS_IN: "Dépêchez-vous, l'offre prend fin dans",
 	CPPC_HURRY_LIMITED_TIME: 'Dépêchez-vous, offre à durée limitée seulement.',
-	CPPC_LOGIN_BUTTON: 'Continuez avec Facebook pour utiliser le code.',
 
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
 		'{0} utilisé. Vous économisez {1} et recevrez {2} de crédits additionels.',
@@ -780,17 +778,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	CPPC_CASHBACK_APPLIED:
 		'{0} utilisé.  Vous recevrez {1} de crédits additionels.',
-	CPUD_YOUR_DETAILS: 'Entrez les coordonnées',
 	CPUD_ENTER_DETAILS: 'Entrez les coordonnées',
 	LEAD_GUEST_DETAILS: 'Coordonnées personnelles',
-	CPUD_EMAIL: {
-		description: 'Les détails de votre commande vous seront envoyés ici.',
-		confirmationLabel: "Confirmer l'adresse e-mail",
-		confirmationError: 'Les adresses e-mail ne correspondent pas.',
-	},
 	CPUD_NAME_HELPER_TEXT: "Identique à la carte d'identité",
-	USER_FIELDS_NAME_DESCRIPTION:
-		"Identique à celui qui figure sur la carte d'identité.",
 	USER_FIELDS_UNQIUE_NAME: 'Entrez un nom différent pour chaque personne',
 	PMPCMN_ADD_PMPCMN_FULL_NAME:
 		"Entrez le nom correspondant à votre pièce d'identité",
@@ -820,18 +810,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_EXPIRED_CARD_ERROR: "Entrez une date d'expiration valide (MM/AA)",
 
 	PHONE_INPUT_FIELD: {
-		prompt: "Veuillez mentionner l'indicatif du pays.",
 		displayname: 'Numéro de téléphone',
 		COUNTRY_CODE_PLACEHOLDER: 'Indiquez le nom ou le code du pays',
 		SEARCH_COUNTRY_CODE: `Rechercher l'indicatif du pays`,
-	},
-	CPCF_FIRST_NAME: {
-		displayname: 'Prénom',
-		prompt: '',
-	},
-	CPCF_LAST_NAME: {
-		displayname: 'Nom de famille',
-		prompt: '',
 	},
 
 	// text input
@@ -860,14 +841,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	/* ***************** Checkout Page ************** */
 	PMPCMN_RATING: '{0} étoiles attribuées par {1} personnes.',
 
-	PMPCMN_FREE_CANCELLATION:
-		"Annulation gratuite jusqu'à 24 heures à l'avance.",
-	PMPCMN_ENTER_PAYMENT_DETAILS: 'Saisissez les détails du paiement',
-	PMPCMN_BOOK_TEXT:
-		"Vous réservez pour quelqu'un d'autre ? Ajoutez ses coordonnées.",
 	GUESTS: 'Participant·es',
-	PMPCMN_WALLET_USED: 'Montant du portefeuille utilisé',
-	PMPCMN_ENTER_DETAILS: 'Entrez vos coordonnées',
 
 	PMPCMN_NO_TICKETS_ERROR:
 		'Veuillez sélectionner au moins un billet pour continuer.',
@@ -890,10 +864,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		WHATSAPP:
 			'Nous pourrions envoyer des mises à jour par SMS/sur Whatsapp',
 	},
-	PMPCMN_PAYMENT_DETAILS: 'Entrer les détails du paiement',
-	PMPCMN_LIKELY_TO_SELL_OUT: 'Expérience bientôt épuisée"',
 	TERMS_AND_CONDITION: 'En continuant, vous acceptez {0}, {1} et {2}.',
-	PMPCMN_TERMS_1: 'En cliquant sur « {0} », vous acceptez ',
 	CPUD_ERROR: 'Erreur : ',
 	CPUD_ERROR_PHONE: 'Veuillez introduire un numéro de téléphone valide.',
 
@@ -901,62 +872,31 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'Votre réservation est en cours et ne sera pas traitée si vous quittez cette page.',
 
 	PMPCMN_TERMS_2: 'nos conditions générales',
-	PMPCMN_TERMS_3: 'et ',
 	PMPCMN_TERMS_4: 'notre politique de confidentialité.',
-	PMPCMN_PAY_PRICE: 'PAYER {0}',
-	PMP_TRUST_ENCRYPTION:
-		"Les détails confidentiels de votre carte sont cryptés au moyen du système SSL avant d'être transmis à notre fournisseur de services de paiement sécurisé.",
-	PMP_HEADOUT_PROMISE: {
-		title: 'Une promesse Headout',
-		description:
-			'Chez Headout, nous vous garantissons des activités de haute qualité, les meilleurs prix et une expérience client de qualité. À chaque fois.',
-	},
-	PMP_CTA_CONFIRM: '{0} | CONFIRMER',
 
 	// paymentCardComponent.jsx
 	PMP_CARD_NUMBER: {
 		title: 'Numéro de carte',
-		hint: 'Entrez votre numéro de carte bancaire',
 	},
 
 	PMP_CARD_EXPIRY: { title: 'Expiration', hint: 'MM/AA' },
 
 	PMP_CARD_CVV: {
 		title: 'CVV',
-		hint: '',
 	},
 
 	PMP_HOLDER_NAME: {
 		title: 'Nom du titulaire',
-		hint: 'Entrez le nom du titulaire',
-	},
-	PAYMENT_CARD: {
-		ERROR: {
-			INCOMPLETE: 'Incomplet',
-			EXPIRED: 'Expiré',
-		},
 	},
 
 	/* ********** Confirmation Page ******************* */
 	CONFIRMATION_PAGE_TITLE: 'Headout: Page de confirmation',
-	BOOKING_ID: 'NUMÉRO DE RÉSERVATION',
-	CNFCM_THIS_IS_NOT_FINAL_TICKET:
-		"Ceci n'est pas votre billet définitif. Vous allez recevoir un e-mail de confirmation à l'adresse",
-	CNFCM_SHARE_EXPERIENCE: 'Partager cette activité',
-	CNFCM_SHARE: {
-		FB: 'Partager sur Facebook',
-		TWITTER: 'Partager sur Twitter',
-		EMAIL: 'Partager par e-mail',
-	},
 
 	// addTocalender.jsx
 	CNF_ADD_TO_CALENDER: 'Ajouter à votre calendrier',
-	CNF_ADD_TO_GOOGLE_CALENDER: 'Ajouter au calendrier Google',
-	CNF_ADD_TO_I_CALENDER: 'Ajouter à iCalendar',
 
 	CNF_CONTINUE: {
 		TITLE: {
-			FACEBOOK: 'Continuer avec Facebook',
 			GOOGLE: 'Continuer avec Google',
 			APPLE: 'Continuer avec Apple',
 			EMAIL: 'Continuer par e-mail',
@@ -969,16 +909,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: 'Dates non disponibles en {0}',
 
 	LIMITED_DATES_AVAILABLE: 'Dates disponibles limitées',
-	NO_EARLY_DATES: 'Pas de dates antérieures disponibles',
-	HEADER_LOGIN_BOX: {
-		WHY_JOIN_HEADOUT: "Pourquoi s'inscrire sur Headout ?",
-		LOGIN_PITCH_1:
-			'Obtenez des offres exclusives et des réductions exclusives réservées à nos membres.',
-		LOGIN_PITCH_2:
-			"Créez vos propres alertes et listes de souhaits afin de ne jamais passer à côté d'une opportunité.",
-		LOGIN_PITCH_3:
-			'Profitez des recommendations personnalisées et payez plus rapidement.',
-	},
+
 	// seatmapConfirmation.jsx
 	CNFSM_YOU_GOT_CASHBACK: 'Hourra ! Vous obtenez {0} de cashback.',
 
@@ -997,7 +928,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	GMHS_WHY_HEADOUT: 'Pourquoi choisir Headout ?',
 	GWHS_TITLE_DESKTOP:
 		'Nous avons été choisis par plus de {0} millions de personnes, vous pouvez compter sur nous',
-	GWHS_TITLE_MOBILE: 'Pourquoi faire confiance à Headout ?',
 
 	GWHS_ITEMS_DESKTOP: [
 		{
@@ -1064,20 +994,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				PERCENTAGE: 'Pourcentage',
 			},
 		},
-		INVITE_SECTION: {
-			TITLE: 'Partagez et invitez vos amis !',
-			TEXT: "Offrez 10 $ à un·e ami·e sur Headout, et recevez 10 $ lorsqu'il/elle réserve avec nous.",
-			INVITE_FRIENDS: 'Inviter des amis',
-		},
-		HELP_SECTION: {
-			DESC: "De l'aide à portée d'un clic. Vous pouvez également obtenir des réponses à vos questions en utilisant notre section d'aide.",
-			LINK: "Obtenir de l'aide",
-		},
-
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: 'Crédits Headout',
-				NOTE: "Vous n'avez aucun crédit. Achetez sans plus attendre sur Headout et recevez du crédit. C'est aussi simple que ça.",
 			},
 			INFO: {
 				TITLE: 'Comment utiliser vos crédits Headout ?',
@@ -1088,52 +1007,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			EXPLORE: 'Explorez nos meilleures destinations',
 			BROWSE: 'Parcourez la sélection de Headout',
 		},
-		NO_RESERVATIONS: "Vous n'avez pas encore fait de réservation",
-		EXPLORE_NEW: 'Explorer de nouvelles activités',
 		CITY: 'Ville',
 	},
-	DPWL_DESCRIPTION:
-		'Cette expérience a  été ajoutée à votre liste de souhaits.',
-	DPWL_LOVE_THIS:
-		"Vous aimez ça ? Tout ce qu'il vous reste à faire est de vous connecter via Facebook, et nous aurons votre liste de souhaits prête en un rien de temps.",
-	DPWL_PERSONALISE:
-		'Vous pouvez personnaliser vos listes en créant une liste de souhaits personnalisée ci-dessous.',
-	DPBPOC_STATUS: {
-		PENDING: {
-			subStatusText: 'Nous vous avons envoyé une confirmation à {0}',
-			statusText: 'Réservation confirmée !',
-		},
-		COMPLETED: {
-			subStatusText: 'Nous vous avons envoyé une confirmation à {0}',
-			statusText: 'Réservation confirmée',
-		},
-		CANCELLED: {
-			subStatusText: 'Réservation annulée !',
-			statusText: 'Réservation annulée !',
-		},
-	},
-	DPBPOC_TEXT: {
-		PENDING:
-			"Les détails de votre réservation vous seront envoyés par e-mail peu après l'achat.",
-		CANCELLED:
-			'Le montant sera reçu dans un délai de 2 à 7 jours selon votre banque.',
-	},
-
 	DBPOC_OPEN_UNTIL: "Ouvert jusqu'à {0}",
-	DPCP_ALL_SET: '{0}, tout est prêt !',
-	DPCP_HOW_IT_WORKS: 'Voilà comment cela fonctionne',
-	DPCP_HANDPICK_ACTIVIY: {
-		title: "D'autres activités triées sur le volet pour vous",
-		description: "Pourquoi se contenter d'une seule activité ?",
-	},
 
 	// timesHeader.jsx
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: "Choisissez l'une des options ci-dessous",
-	CPCB_ON_REQUEST: 'SUR DEMANDE',
-	CPCB_PENDING: 'EN ATTENTE',
 
 	CPCB_CONFIRM_N_PAY: 'Confirmer et payer',
-	CPCB_COMPLETE_MY_BOOKING: 'COMPLÉTER MA RÉSERVATION',
 
 	// conceirgeOnRequest.jsx
 	CPCOR_LIMITED_AVAILABILITY: {
@@ -1148,53 +1029,26 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	// customFields.jsx
 	CPCF_EMAIL: {
 		displayname: 'Adresse e-mail',
-		prompt: 'Votre confirmation de commande sera envoyée à cette adresse',
-		confirmationPrompt: 'Veuillez confirmer votre e-mail',
-		confirmationLabel: 'Confirmer votre e-mail',
-		confirmationError: 'NE CORRESPOND PAS',
 	},
-	RP_REVIEWED_IN: 'Commenté en {0}',
 	RP_SHOW_ALL_REVIEWS: 'Voir tous les commentaires',
-	RP_REVIEWS_FOR: 'Commentaires des utilisateurs pour ',
-	BROWSE_PRODUCT: 'Revoir le produit',
-	RP_OUT_OF_FIVE: 'Sur 5',
-	CPGNP_TICKETS: 'Billets',
-	HD_CHANGE_PLANS: 'Changement de plans ? Aucun problème.',
-	HD_FREE_CANCELLATION:
-		"Annulation GRATUITE jusqu'à {0} avant le début de votre activité.",
 	HD_BEST_SELLERS: 'Meilleures ventes',
 	FT_PRIVACY_POLICY: 'Politique de confidentialité',
 	FT_TERMS_USE: "Conditions d'utilisation",
 	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Fait avec ❤️\u00A0à travers le 🌎',
-	HD_BROWSE_BY: 'Parcourir par',
-	HD_HEADOUT_PICKS: 'Sélection Headout',
-	FT_HEADOUT_EXPERIENCE:
-		"Headout façonne notre manière de découvrir nos villes à l'avenir.",
-	FT_CONTACT_EMAIL: "N'hésitez pas à nous contacter par e-mail.",
 
 	/* Section-1 */
 	FT_HELP_CENTER: 'Assistance',
-	FT_HUB: 'Hub pour partenaires',
-	FT_JOIN_HEADOUT: 'Rejoindre Headout',
-	FT_BLOG: 'Blog de voyage',
-	FT_SP_SUPPORT: 'Espace fournisseurs',
-	FT_STUDENT_GRADUATE_DISCOUNT: 'Réductions étudiantes',
 	FT_CHAT: 'Chattez avec nous',
 	FT_CALL: 'Appelez-nous',
 	FT_CALL_DISCLAIMER:
 		"Nous sommes là pour répondre à vos questions. Pour les questions relatives à votre réservation, il est plus rapide d'utiliser le numéro de téléphone utilisé lors de votre réservation, mais vous pouvez appeler n'importe quel numéro.",
 	FT_SUPPORT_MAIL: 'support@headout.com',
-	FT_ABOUT_US: 'À propos',
 	FT_OUR_STORY: 'Notre histoire',
-	FT_PRESS_MEDIA: 'Presse',
 
 	FT_CAREERS: 'Carrières',
 	FT_NEWSROOM: 'Actualités',
 	FT_COMPANY_BLOG: 'Notre blog',
 	FT_TRAVEL_BLOG: 'Blog de voyage',
-	FT_HUB_SUPPLY: 'Hub | Partenaire fournisseur',
-	FT_EXP_PARTNERS: 'Nos partenaires',
-	CREATOR_PARTNERSHIPS: 'Partenariats avec les créateurs',
 	FT_EXP_PROVIDERS: "Fournisseurs d'expérience",
 	CREATORS_AND_INFLUENCERS: 'Créateurs et influenceurs',
 	FT_AFFILIATES_PORTAL: 'Espace affiliés',
@@ -1212,47 +1066,31 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CMN_EDIT: 'MODIFIER',
 	CMN_HEADOUT_DISCOUNT: 'Réductions Headout',
 	CMN_NEW: 'Nouveau',
-	CMN_MODIFY: 'Modifier',
 
 	CMN_PROMO_CODE: 'Code promo',
 	CMN_HEADOUT_WALLET: 'Portefeuille Headout',
-	CMN_FB_SIGN_IN: 'Identifiez-vous pour gagner du temps',
 	CMN_LIVE_CHAT: 'Une question ? Chattez avec nos experts 24h/24 et 7jrs/7.',
-	CMN_NEED_HELP: "BESOIN D'AIDE ?",
-	CMN_NEWLY_ARRIVED: 'Nouvelles expériences',
-	CMN_LOADING: 'Chargement...',
 	CMN_UNAVAILABLE: 'Indisponible',
 	FROM: 'À partir de',
 	CMN_SAVE_UPTO_PERCENT: "Jusqu'à - {0} %",
-	CMN_MORE: 'Plus',
-	CMN_NOW: 'Maintenant',
 	CMN_NOTE: 'REMARQUE :',
-	CMN_PROCESSING: 'En cours',
 
 	CMN_NEXT: 'PROCHAINE',
 	CMN_SELECT: 'SÉLECTIONNER',
 	CMN_SOLD_OUT: 'ÉPUISÉ',
-	CMN_BOOK: 'RÉSERVER',
 
 	CMN_DETAILS: {
 		view: 'Voir les détails',
-		hide: 'Masquer les détails',
 	},
-	CMN_COPY_LINK: 'Copier ce lien',
 
 	CMN_PARTNERS: 'Partenaires',
 	CMN_DOWNLOAD_HEADOUT: `Téléchargez l'application Headout`,
 
 	CMN_CONTACT: {
 		help: 'Aide',
-		text: 'Contact',
 		chat: 'Chat',
-		chatWithUs: 'Chattez avec nous',
 		liveChat: 'Chat en direct',
 		call: 'Appeler le {0}',
-		callUs: 'Appelez-nous',
-		callUsAt: 'Appelez-nous au {0}',
-		callOurHelpline: "Appelez-nous sur notre ligne d'assistance 24/7",
 		email: 'E-mail',
 		emailUs: 'Écrivez-nous',
 		facebookMessenger: 'Facebook Messenger',
@@ -1260,7 +1098,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	HELP: 'Aide',
-	CMN_CLOSE: 'Fermer',
 
 	PRODUCT_META_DESCRIPTION:
 		"Réservez vos billets pour {0} à {1} maintenant ! Meilleurs prix et offres pour {0}. Retrouvez plus d'informations, d'horaires, d'avis et de photos ici.",
@@ -1289,12 +1126,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DEALS: 'Promos',
 
 	REVIEWS: {
-		singular: 'Commentaire',
 		plural: 'Commentaires',
 	},
-	SIGHTSEEING: 'Visites touristiques',
-	BEST_PRICE: 'Meilleur prix',
-	CPGNP_GROUP_SIZE: 'Taille du groupe',
 	INVENTORY_UNAVAILABLE: {
 		HEADING: 'Oups, nous avons un problème',
 		MESSAGE: `Oh non ! Toutes les expériences proposées à cette date sont soit épuisées, soit indisponibles. Mais nous pouvons vous en proposer plusieurs à d'autres dates. Vous avez amplement le choix !`,
@@ -1308,11 +1141,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		BUTTON_TEXT: 'Prévenez-moi',
 		INPUT_PLACEHOLDER: 'Tapez votre adresse e-mail',
 	},
-	DOWNLOAD_SECTION: {
-		TITLE: 'Sur la route avec Headout',
-		SUBTITLE:
-			'Téléchargez notre application pour payer plus facilement et rapidement.\nNous pouvons vous envoyer le lien de téléchargement pour commencer tout de suite !',
-	},
 	LANGUAGE: 'Langue',
 	CURRENCY: 'Devise',
 	POPULAR_CURRENCIES: 'Devises fréquentes',
@@ -1322,11 +1150,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	// Search Bar
 	SEARCH_BAR: {
-		CTA: "C'est parti !",
-		PLACEHOLDER: 'Rechercher une expérience',
 		SELECT: 'Sélectionner une ville',
 	},
-	WHERE_HEADING: 'Où allez-vous ?',
 
 	// User Profile Page
 	UPP_TABS: {
@@ -1337,29 +1162,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		LEGAL: 'Légal',
 		FAQ_SHORT: 'Foire aux questions',
 		MY_ACCOUNT: 'Mon compte',
-		LOGOUT: 'Se déconnecter',
-		UPCOMING_RESERVATIONS: 'Prochaines réservations',
-		PREV_RESERVATIONS: 'Réservations précédentes',
-		UPCOMING: 'Prochainement',
-		PREV: 'Précédent',
-		MANAGE: 'Gérer vos réservations passées et à venir',
+		PRICE_MARKUP: 'Price Markup',
+		DELETE_ACCOUNT: 'Delete Account',
 	},
 
 	//CVR Boosters
 	CVRB: {
-		TRUST_ELEMENT:
-			'Passez votre commande en toute sécurité et réservez au meilleur prix dès maintenant !',
-		ONLY: 'Seulement',
-		SEAT_LEFT: 'place disponible !',
-		SEATS_LEFT: 'places disponibles !',
 		SELL_OUT_SOON: 'Peut-être bientôt en rupture de stock',
 		NO_ADDITIONAL_FEE: 'Pas de frais additionnels',
-		FREE_CANCELLATION: "Annulation gratuite jusqu'au {0}.",
-		PAPER_LESS:
-			"Pas besoin d'imprimer ! Recevez votre e-billet sur votre téléphone.",
-		PEOPLE_WATCHING:
-			"D'autres personnes consultent la même expérience en ce moment.",
-		GET_TICKETS: 'ACHETEZ VOS BILLETS',
 	},
 
 	RESET_PASSWORD: {
@@ -1368,40 +1178,14 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		CONFIRM_NEW_PASSWORD: 'CONFIRMER LE NOUVEAU MOT DE PASSE',
 		ERROR_TEXT: 'NE CORRESPOND PAS',
 	},
-	VIEW_TICKETS: 'VOIR LES BILLETS',
-	SELECT_TICKET: 'Sélectionner votre billet',
-	SEATMAP_SELECT_PAGE: {
-		CONFIRM_PAY: 'CONFIRMER ET PAYER',
-		SEATS: 'SIÈGES',
-		SELECT_DATE: 'SÉLECTIONNER UNE DATE',
-		SELECT_SEATS: 'SÉLECTIONNER UN SIÈGE',
-		TIME: 'Heure',
-		DATE: 'Date',
-	},
 
 	// Free Tours
 	FREE_TOUR_CONTENT: {
-		HEADING: "OBTENEZ UNE VISITE À PIED GRATUITE D'UNE VALEUR DE {0}.",
-		INFORMATION:
-			"Explorez {0} avec une visite guidée à pied gratuite d'une valeur de {1}. Choisissez votre date et préparez-vous à découvrir les secrets derrière certaines des attractions les plus populaires de {2}.",
-		CTA: 'PROFITEZ DE VOTRE VISITE',
 		POPUP_COPY: 'COPIER LE CODE',
 		MOBILE_BANNER_TITLE: 'Obtenez votre visite gratuite',
 	},
-	FREE_SIM_CONTENT: {
-		HEADING: "OBTENEZ GRATUITEMENT UNE CARTE SIM D'UNE VALEUR DE 5 AED",
-		INFORMATION:
-			"Récupérez votre carte SIM gratuite d'une valeur de % AED dès votre arrivée à Dubaï aux terminaux 1 et 3 !",
-		CTA: 'RÉCUPÉRER VOTRE CARTE',
-	},
-	FI_WAIT:
-		'Veuillez patienter pendant que nous nous occupons de votre inscription.',
-	FI_TRY: "Vous rencontrez des problèmes ? N'hésitez pas à nous contacter.",
 	// World Wide Search
 	SEARCH_LIST_PAGE: {
-		SHOW_MORE: 'Voir plus',
-		NOTHING_FOUND: 'Aucun résultat pour {0}',
-
 		WORLD_COLLECTION: 'Collections dans le monde entier',
 		WORLD_EXPERIENCES: 'Expériences dans le monde entier',
 		SHOWING_RESULTS: 'Résultats pour',
@@ -1417,7 +1201,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Malheureusement, nous ne supportons pas ce navigateur.\n' +
 			'Pour obtenir la meilleure expérience, veuillez télécharger la dernière version de Google Chrome, Safari, Firefox ou Microsoft Edge.',
 	},
-	SVG_FLOW_VIEW_DESC: 'Vos sièges sont côte à côte et la vue est dégagée.',
 
 	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: 'Vous avez économisé',
@@ -1461,6 +1244,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		BOOK_WITH: 'Payer avec ',
 		OTHER_PAYMENT_OPTIONS: 'Autres modes de paiement',
+		OR_USE_ANOTHER_CARD: 'Or use another card',
 	},
 
 	// Don't change the keyNames as API provides that
@@ -1478,6 +1262,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Veuillez sélectionner des sièges côte à côte pour poursuivre la réservation.',
 		INVALID_QUANTITY_SELECTED:
 			"Vous ne pouvez sélectionner qu'un minimum de {0} et un maximum de {1} sièges pour ce spectacle.",
+		ALL_SEATS_AT_TABLE_NOT_SELECTED:
+			'Please note that you need to purchase all seats at the table.',
 	},
 
 	PRICE_MARKUP: {
@@ -1492,7 +1278,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	EXTRA_CHARGES: {
 		SERVICE_FEE: {
 			TEXT: 'Frais de service',
-			INCL: '{0} de frais de service inclus',
 			TOOLTIP_TEXT:
 				"Ce montant permet de couvrir les frais des paiements en ligne, l'assistance 24/7, et à gérer une entreprise internationale de confiance.",
 		},
@@ -1502,12 +1287,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SANITARY_ALERT: {
 		TITLE: 'Nous faisons de votre sécurité notre priorité.',
 		DESCRIPTION: `Nous avons pris des mesures importantes pour améliorer la propreté à l'aide de désinfectants et nous avons prévu un nettoyage approfondi et régulier des zones à nettoyer. Les foules sont également contrôlées pour éviter les encombrements.`,
-		READ_MORE: 'En savoir plus',
-	},
-	EMERGENCY_BANNER: {
-		MAIN_HEADING: 'Mise à jour concernant la pandémie de COVID-19',
-		SUB_HEADING:
-			"Plus de 600 attractions dans le monde sont désormais ouvertes et peuvent être visitées en toute sécurité. Consultez notre outil de suivi des réouvertures dans le monde pour plus d'informations.",
 		READ_MORE: 'En savoir plus',
 	},
 	FREE_CANCELLATION_BANNER: {
@@ -1540,8 +1319,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	ATTRACTION_TRACKER_PAGE: {
-		HEADING: 'Situation en direct : Principales attractions dans le monde',
-
 		CONTENT: {
 			TOP: "Voici une liste de toutes les attractions principales et de tous les hauts lieux culturels du monde, ainsi que leur situation actuelle. Les parcs à thème, les musées et les attractions de pays tels que le Japon, l'Australie, l'Italie et d'autres encore ont commencé à s'ouvrir à de nouvelles lignes directrices en matière de billetterie et de sécurité.",
 			MIDDLE: "La majorité de ces sites sont FERMÉS pour l'instant, mais nous sommes impatients de les voir rouvrir leurs portes. Dès leur ouverture, vous pouvez compter sur Headout pour vous aider à en profiter pleinement.",
@@ -1550,43 +1327,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 		OPEN_IN_NEW_TAB: 'Ouvrir dans un nouvel onglet',
 		LIVE: 'Mises à jour de la situation en direct',
-		TRACK_ATTRACTION: "Vérifier le statut de l'attraction",
-	},
-	NON_EXPERIENCE: {
-		CONFIRMATION_PAGE: {
-			HEADING: 'Paiement confirmé',
-			SUB_HEADING: 'Votre réservation',
-		},
-	},
-	TOTAL_PAID: 'Montant total',
-	FAQ: 'Foire aux questions',
-	WALLET_PAGE_BUY_CREDITS: {
-		BASE_CURRENCY: 'Cela vaut ',
-		VALIDITY:
-			"Vos crédits sont valables pendant un an à compter de la date d'émission.",
 	},
 
 	CBB_BOOK_NOW: 'Réserver',
 
-	CITY_DROPDOWN: {
-		DEFAULT_TEXT: 'Où allez-vous ?',
-		SEARCH_BAR: 'Chercher des expériences',
-		CAROUSEL_HEADING: 'Meilleures destinations',
-	},
-
 	CITY_SEARCH_PAGE: {
 		HEADING: 'Où allez-vous maintenant ?',
-		SEARCH_INPUT_PLACEHOLDER: 'Trouvez votre prochaine aventure ici',
-
 		HEADING_MOBILE: 'Rechercher une expérience',
 		CLOSE_CITIES: 'Meilleures destinations près de chez vous',
-		ALL_LOCATION: 'Découvrez toutes nos villes à travers le monde',
-
 		RECENT_SEARCHES: 'Recherches récentes',
-		USE_MY_LOCATION: 'Utiliser ma localisation',
-		TOP_LOCATION: 'Meilleures destinations',
-		EXPLORE_LOCATIONS: 'Parcourir toutes les destinations',
-		SEARCHING: 'Recherche en cours...',
 	},
 
 	HOME_PAGE: {
@@ -1609,7 +1358,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	COLLECTIONS_IN: 'Collections à {0}',
 	EXPERIENCES_IN: '{0} expériences en matière de {1}',
 	TOP_THINGS_TO_DO_WORLDWIDE: 'Principales activités dans le monde',
-	TOP_COLLECTIONS_IN: 'Meilleures collections à {0}',
 
 	DOWNLOAD_APPS: {
 		TITLE: "Téléchargez l'app Headout et économisez jusqu'à 80 %",
@@ -1618,7 +1366,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	ALL_CATEGORIES: 'Toutes les catégories',
-	VIEW_ALL: 'Tout afficher',
 
 	COLLECTIONS_PAGE: {
 		TOP_EXPERIENCES: 'Meilleures expériences',
@@ -1632,15 +1379,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			MORE_INCLUSIONS: 'En voir plus',
 			LESS_INCLUSIONS: 'En voir moins',
 			NEXT_AVAILABLE: 'Prochaine disponibilité',
-			FREE_CANCELLATION: {
-				HEADING: 'Annulation gratuite',
-				NO_CANCELLATION:
-					'Ce billet ne peut être annulé mais peut être reporté sur demande.',
-				PARTIAL_CANCELLATION:
-					"Vous pouvez annuler jusqu'à {0} heures à l'avance pour un remboursement complet.",
-				FULL_CANCELLATION:
-					'Annulez à tout moment avant le début de la visite.',
-			},
 		},
 
 		HEADER: {
@@ -1653,8 +1391,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			OVERVIEW_LABEL: 'Aperçu',
 			OVERVIEW_DESCRIPTION: '{0} : Tout ce que vous devez savoir',
 		},
-
-		PINNED_CARD_READ_MORE: "En savoir plus sur l'expérience",
 	},
 
 	TOP_ATTRACTION: {
@@ -1665,9 +1401,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	PLACES_TO_VISIT: {
-		NAME: 'Endroits à visiter',
 		TITLE: 'Endroits à visiter à {0}',
-		SLUG: 'endroits-a-visiter',
 	},
 
 	THINGS_TO_DO: {
@@ -1676,7 +1410,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	CATEGORY_PAGE: {
 		RESET: 'Réinitialiser',
-		FILTER: 'Filtres',
 
 		ALL: 'Tout',
 		APPLY: 'Appliquer',
@@ -1697,31 +1430,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SHOW_MORE: 'Voir plus',
 	COLLAPSE_ALL: 'Masquer tout',
 	BREADCRUMB_HOME: 'Accueil',
-	WORLDWIDE: 'à travers le monde',
-	NEARBY_DESTINATION: 'Destinations à proximité',
-	IN: 'à',
 	PAYMENT_METHOD: {
 		CARD: 'Carte de crédit ou de débit',
 	},
-	MY_WISHLIST_SINGULAR: 'Favori',
-	MY_WISHLIST_PLURAL: 'Mes favoris',
-	LISTING_SINGULAR: '{0} élément',
-	LISTING_PLURAL: '{0} éléments',
-	WISHLIST_CREATE_NEW: 'Créer une nouvelle liste de favoris',
-	WISHLIST_CREATE_BUTTON: 'Créer',
-	EXPLORE_MORE: 'EXPLOREZ PLUS',
-	WISHLIST_EMPTY_WISHLIST:
-		'Oups ! On dirait que vous avez oublié de remplir votre liste de favoris.',
-	WISHLIST_TOAST_NEW_LIST: 'Nouvelle liste de favoris créée',
-	WISHLIST_TOAST_ADDED_TO_LIST: 'Ajouté à la liste de favoris',
-	WISHLIST_TOAST_REMOVED_FROM_LIST: 'Retiré de la liste de favoris',
-	ADD_TO_WISHLIST: 'Ajouter à la liste de favoris',
 	WISHLIST_BTN_SAVED: '{0} économisés',
-	WISHLIST_BTN_SAVE: 'Enregistrer',
 
 	// Loading spinner
 	LOADING: 'Chargement en cours...',
-	WELCOME_TOAST: 'Bonjour {0}',
 
 	//collection page/footer
 	PLUS_MORE: '+ {0}',
@@ -1748,7 +1463,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DURATION: 'Durée',
 
 	TWO_PART_SHOW: {
-		PLAY_INFO: 'Cette pièce est en deux parties.',
 		SELECTED_SEATS_DESCRIPTION:
 			'Les places sélectionnées sont pour les deux parties du spectacle.',
 	},
@@ -1767,13 +1481,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SELECT_TIME: 'Sélectionnez un créneau horaire',
 	GROUP_OF: 'Groupe de {0} personnes',
-	ENTER_DETAILS: 'Entrez les détails',
 
 	PRIMARY_GUEST: 'Participant·e principal·e',
 	LEAD_GUEST: 'Participant·e principal·e',
 	GUEST_NUMBER: 'Participant·e {0}',
-	NUMBER_OF_HOURS: '{0} heures',
-	SHOW_ALL: 'Tout afficher',
 
 	SELECTED: 'Sélectionné',
 	NEXT_AVAILABLE: 'Prochaine disponibilité:',
@@ -1786,8 +1497,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		COMBO: 'Combo',
 		SELLING_OUT_FAST: 'Bientôt épuisé',
 	},
-	CHECKOUT_INACTIVITY_DESCRIPTION:
-		'Nous conservons vos billets pendant encore {0}.',
 
 	REQUEST_TIMEOUT_TRY_AGAIN:
 		'Le traitement de la demande a pris trop de temps. Essayez à nouveau plus tard.',
@@ -1803,7 +1512,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SLOT_UPDATED_SUCCESS:
 			'Le créneau a été mis à jour avec succès. Vous devriez recevoir vos billets sous peu.',
 	},
-	PAGE_NO_UI: ' — Page {0}',
 
 	PAGE_NO_META: ' (Page {0})',
 
@@ -1819,12 +1527,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SUB_HEADING:
 			'Découvrez ce que {0} a de mieux à offrir, selon des spécialistes. Profitez de réductions de dernière minute, de cashback, recevez vos billets immédiatement et bien plus.',
 	},
-	COMBO_OF: 'Combo de {0}',
-	PLAN_YOUR_COMBO: 'Planifiez votre visite combo',
 	WHO_ALL: 'Pour combien de personnes ?',
 	WHAT_TIME: 'Quelle heure préférez-vous ?',
-	COMBO_SUMMARY: 'Résumé de votre combo',
-	PAYMENT_VERIFICATION_FAILED: 'Échec de la vérification du paiement.',
 	SELECT_DATE_TO_PROCEED: 'Veuillez sélectionner une date pour continuer',
 	SELECT_DATE: 'Sélectionner une date',
 
@@ -1842,10 +1546,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	IMPORTANT_INFORMATION: 'Informations importantes',
 	THINGS_TO_DO_IN_CITY: 'Que faire à {0}',
-	CITY_TOURIST_ATTRACTIONS: 'Principales attractions à {0}',
 	TOP_EXPERIENCES_IN_CITY: 'Meilleures expériences à {0}',
 	POPULAR_THINGS_TO_DO: 'Expériences les plus populaires',
-	TOURIST_ATTRACTIONS: 'Principales attractions',
 
 	PAYMENT_FAILURE_ERROR_MESSAGES: {
 		'PAY-0700': `Une erreur inconnue s'est produite avec la passerelle de paiement.`,
@@ -1864,6 +1566,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'PAY-0752': `Vous utilisez une ancienne version de l'application. Veuillez mettre l'application à jour ou consulter le site www.headout.com pour réserver vos billets.`,
 		'PAY-0753': `Échec du paiement : l'adresse e-mail utilisée pour cette réservation figure peut-être sur la liste noire de notre passerelle de paiement. Veuillez réessayer avec une autre adresse e-mail.`,
 		'PAY-0300': `La devise n'est pas acceptée.`,
+		'PAY-0748': 'Payment Capture Failed',
+		'PAY-0749': 'Payment Refund Failed',
+		'PAY-0750': 'Payment Void Not Allowed',
+		'PAY-0751': 'Payment Void Failed',
+		'PAY-0301': 'Payment Transaction not marked risky.',
+		'PAY-0302': 'Payment Transaction expired.',
 	},
 
 	INVALID_CARD_DETAILS: 'Données de la carte non valides’',
@@ -1893,10 +1601,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CANCELLATION_POLICY_HEADING: "Politique d'annulation",
 
 	CANCELLATION_POLICY: {
-		HEADING: 'Politique de modification',
-		CANCELLABLE_UNTIL_DATE: 'L’annulation est gratuite jusqu’à {0} le {1}.',
-		NON_REFUNDABLE_TICKETS: 'annulation stricte',
-
 		NON_CANCELLABLE_NON_RESCHEDULABLE:
 			'Ces billets ne peuvent être ni annulés ni reportés.',
 
@@ -1925,16 +1629,12 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Ces billets ne peuvent pas être annulés. Toutefois, ils peuvent être reportés jusqu’à {0} le {1}.',
 
 		CANCELLABLE_UNTIL_TIME:
-			"Vous pouvez résilier gratuitement jusqu'au {0} à {1} heure locale.",
+			'Vous pouvez annuler gratuitement jusqu’à {0} le {1}.',
 	},
 
 	VALIDITY: {
 		HEADING: 'Validité des billets',
 		UNTIL_DATE: 'Ces billets sont valables jusqu’au {0}.',
-		NO_EXTENDED_VALIDITY:
-			'Ces billets ne sont valables que pour la date et l’heure sélectionnées.',
-		VALID_FOR_MONTHS: 'Valable pendant : {0} mois',
-		VALID_FOR_DAYS: 'Valable pendant : {0} jours',
 		UNTIL_DAYS_FROM_PURCHASE:
 			'Ces billets sont valables pendant {0} jours à compter de la date d’achat.',
 
@@ -1981,10 +1681,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		DOWNLOAD_AND_SHOW: 'Téléchargez et montrez votre billet',
 		YOUR_TICKET: 'Votre billet',
 		CONFIRMATION_NUMBER: 'Montrez le numéro de confirmation',
-		UNLOCK_CODES_CTA: 'Voir l’ID du billet',
-		UNLOCK_TICKETS:
-			'Cliquez sur le bouton ci-dessous pour débloquer votre ID d’inscription unique et vous inscrire sur le site officiel afin de réserver votre place.',
-		START_REGISTRATION: 'Accéder à votre ID d’inscription',
 		SCAN_TICKETS: 'Scannez les billets',
 		CLAIM_TICKETS: 'Récupérer les billets',
 		DOWNLOAD_TICKETS: 'Télécharger le billet',
@@ -2017,7 +1713,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			START_TIME: 'Début',
 			CLOSING_TIME: 'Heure de fermeture',
 			OPENING_TIME: 'Heure d’ouverture',
-			END_TIME: 'Fin',
 			VALID_UNTIL: `Valable jusqu'au`,
 			LOCATION_REACH_HERE: 'Adresse',
 			PICKUP_LOCATION: 'Point de rencontre',
@@ -2059,39 +1754,23 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		Un billet ne comportant pas de numéro de série Disneyland® Paris ne sera pas valable.
 		EURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - €3,033,978,999.61 - Licences L-R-22-678, 681, 684, 686, 689, 695, 696, 700, 702, 707, 712, 725, 730, 731 et 4484, L-D-22-3405, 3420, 3421, 3422 et 3454 et L-R-25-2587 et 2588.`,
 		SELECTED_OPTION: 'Option sélectionnée',
+		UNLOCK_CODES_CTA: 'View Ticket ID',
+		UNLOCK_TICKETS:
+			'Click the button below to unlock your unique registration ID to sign up on the official website and secure your spot.',
+		START_REGISTRATION: 'Access your registration ID',
 	},
 
 	BROWSE_BY_THEMES: {
-		CATEGORY_SUB_IN_CITY: '{0} à {1}',
-		VIEW_ALL_CATEGORY_SUB_IN_CITY: 'Voir les {0} à {1}',
 		VIEW_ALL_CATEGORY: 'Voir toutes les expériences',
 	},
 
 	// ****************** Vox Audio Guide Help Page ************************
 	HOW_TO_ACCESS_AUDIO_GUIDE: "Comment accéder à l'audioguide ?",
-	WE_HAVE_LISTED_DOWN_STEP_BY_STEP:
-		'Nous avons établi une liste pour vous, étape par étape',
 
 	FOLLOW_INSTRUCTIONS:
 		'Suivez les instructions suivantes pour accéder aux audioguides',
 
 	STEP: 'Étape',
-	NUMERIC_ONE: '1',
-	DOWNLOAD_HEADOUT_APP:
-		"Téléchargez l'application Headout sur votre téléphone portable.",
-	DOWNLOAD_HEADOUT: "Téléchargez l'application Headout",
-	NUMERIC_TWO: '2',
-	TAP_ON_ACCOUNT_ICON:
-		"Tapez sur l'icône du compte dans la barre de navigation.",
-	NUMERIC_THREE: '3',
-	SING_IN_WITH_EMAIL:
-		"Connectez-vous avec l'adresse e-mail que vous avez utilisée pour votre réservation.",
-	NUMERIC_FOUR: '4',
-	FROM_THE_LIST_TAP_MY_BOOKING:
-		'Dans le menu, cliquez sur « Mes réservations ».',
-	NUMERIC_FIVE: '5',
-	FIND_EXPERIENCE_AND_PLAY_AUDIO_GUIDE:
-		"Trouvez votre expérience et tapez sur « lancer l'audioguide ».",
 	INSTALL_OUR_APP: 'Installez notre application',
 	INSTALL_OUR_APP_DESC: `Téléchargez et installez l'application Headout sur votre téléphone portable.`,
 	GO_TO_ACCOUNT_PAGE: 'Rendez-vous sur la page du compte',
@@ -2177,8 +1856,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				'Le prix a augmenté de {0}. Cela peut arriver en raison de changements de prix de dernière minute de la part du partenaire local. Ne vous inquiétez pas, ce tarif est le plus bas pour le créneau que vous avez choisi.',
 		},
 		DISCLAIMER: {
-			TITLE: 'Tarification dynamique',
-
 			DESCRIPTION:
 				'Les prix de cette expérience sont susceptibles de changer au moment de la réservation en raison de modifications de dernière minute de la part du partenaire local.',
 		},
@@ -2192,9 +1869,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 		PRODUCT_MORE_DETAILS: 'Plus de détails',
 		SELECT_A_DATE: 'Sélectionner une date',
-		SELECT_PAX: 'Sélectionner le nombre de personnes',
 		OFF_WITH_PERCENT: 'Réduction {0} %',
-		UPGRADE: 'Améliorer votre expérience',
 
 		SELECT_A_TIME: 'Sélectionner un créneau horaire',
 		RATINGS_TEXT: '{0} évaluations',
@@ -2203,11 +1878,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			PROCEED_TO_CHECKOUT: 'Procéder au paiement',
 			SKIP: 'Je passe',
 			SELECT_PRODUCT: 'Sélectionner le produit',
-			OKAY: 'Ok',
-			CONFIRM_TIME: 'Confirmer le créneau horaire',
-			CONFIRM_PAX: 'Confirmer le nombre de personnes',
 		},
-		FARE_BREAKUP: 'Détail du tarif',
 
 		MORE_DETAILS: "Plus d'informations",
 		PROCEED_TO_CHECKOUT: 'Procéder au paiement',
@@ -2263,12 +1934,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			SINGLE: '{0} siège sélectionné',
 			PLURAL: '{0} sièges sélectionnés',
 		},
-		SESSION_EXPIRED: {
-			HEADING: 'Oups ! Votre session a expiré.',
-			SUBTEXT:
-				'Il semble que vous ayez besoin de plus de temps pour confirmer votre sélection. Veuillez sélectionner à nouveau vos places afin de procéder à la réservation.',
-			CTA: 'Sélectionner à nouveau mes places',
-		},
 	},
 
 	REVIEWS_SECTION: {
@@ -2322,10 +1987,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	SELECT_PAGE_REVAMP: {
 		SELECT_DATE: 'Sélection',
-		MORE_DETAILS: 'Plus de détails',
 
 		PHOTO_GALLERY: 'Galerie photos',
-		GOT_IT: "J'ai compris",
 
 		HEADOUT_GALLERY: 'Galerie Headout',
 		GUEST_SNAPSHOTS: 'Clichés souvenirs',
@@ -2335,41 +1998,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SLOT_UNAVAILABLE: "Ce créneau n'est plus disponible.",
 		DIFFERENT_SLOT: 'Veuillez sélectionner un autre créneau.',
 		CTA: 'Réserver un autre créneau',
-	},
-	GUIDED_TOUR_POPUP: {
-		LEVEL_UP_ALT:
-			'Économisez {0} et faites-vous accompagner par un·e guide',
-		LEVEL_UP: 'Optez pour une visite guidée pour {0} de plus',
-		DETAIL: 'Prêt·e à vivre une expérience unique ? Nos guides la rendront encore plus mémorable, immersive et agréable. Découvrez des anecdotes passionnantes, recevez des conseils et bien plus.',
-		CTA: {
-			SKIP: 'Je passe',
-			PROCEED: 'Procéder',
-			INCLUSIONS_CTA: 'Voir ce qui est inclus',
-		},
-		ERROR: {
-			VARIANT_NOT_SELECTED:
-				'Veuillez sélectionner une langue pour continuer.',
-			TIME_NOT_SELECTED:
-				'Veuillez sélectionner une heure de début pour continuer.',
-			DATE_CHANGED_AUTOMATICALLY: 'La date a été mise à jour à {0}',
-		},
-		HEAR_FROM_OUR_GUESTS: 'Commentaires de nos visiteurs',
-		GUIDED_TOUR_REVIEWS: [
-			'Notre guide Angela était formidable et connaissait parfaitement les lieux',
-			'Le guide était très heureux de répondre aux questions concernant la visite',
-			'Notre guide était formidable et nous a même recommandé un excellent déjeuner!',
-			"L'organisation et notre guide ont rendu l'expérience très agréable",
-			'Beaucoup de contenu éducatif, je le referai sûrement avec mes enfants',
-			"La visite a été bien organisée et a duré le temps qu'il fallait",
-			'Bon guide et bonne organisation! A recommander!!!',
-			'Notre guide, Maria, a réussi à nous trouver les meilleurs points de vue',
-			'Visite détaillée et émouvante menée par un guide passionné',
-			"Jeff nous a montré des aspects du lieu que nous n'aurions pas vus autrement",
-			'',
-			'',
-			'',
-			'',
-		],
 	},
 
 	COOKIE_BANNER: {
@@ -2401,14 +2029,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 	DISCOVER_TOP_THINGS_WORLDWIDE:
 		'Découvrez les meilleures choses à faire à travers le monde',
-	MEMBERSHIP_FAILURE_NUDGE: {
-		OOPS_TRY_AGAIN:
-			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
-		SIGN_IN_UNSUCCESSFUL: 'Échec de la connexion',
-		REGISTRATION_FAILED: 'Inscription échouée',
-		ERROR_IN_ENROLLING:
-			"Oups ! Une erreur s'est produite lors de votre inscription à notre programme de récompenses. Veuillez réessayer.",
-	},
 
 	BROADWAY_SELECT: {
 		HEADERS: {
@@ -2424,7 +2044,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		BUTTON_GET_SEATS: 'Obtenir des sièges',
 		BUTTON_CANCEL: 'Annuler',
 		BEST_AVAILABLE: 'Meilleure disponibilité',
-		PROCEED_WITH_SELECTION: 'Souhaitez-vous poursuivre avec votre choix ?',
 
 		SLOT_UNAVAILABLE: 'Non disponible',
 
@@ -2537,6 +2156,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		EDIT_SEARCH_NUDGE:
 			"Modifiez l'heure ou le lieu sélectionné pour voir les options disponibles.",
 		EDIT_SELECTION: 'Modifier la sélection',
+		ONWARD_JOURNEY: 'Onward journey',
 	},
 
 	CREDITS_PAGE_LOGIN_SECTION: {
@@ -2563,7 +2183,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VISIT_ANYTIME: 'Entrée possible à tout moment',
 		HIDE_INCLUSIONS: 'Masquer les inclusions ',
 		VIEW_INCLUSIONS: 'Voir les inclusions',
-		UNAVAILABLE_DATE: 'Cette date est indisponible',
 		SELECT_PAX: 'Sélectionner les participants',
 		GUEST: 'participant·e',
 		GUESTS: 'participant·es',
@@ -2587,7 +2206,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		PAY_WITH_CARD_TYPE: 'Payer avec une carte de crédit ou de débit',
 		ENTER_PROMO_CODE: 'Saisir le code promo',
 		PROMO_CODE: 'Code promo',
-		GOT_A_PROMO_CODE: 'Vous avez un code promo ?',
 		OTHER_PAYMENT_OPTIONS: 'Autres modes de paiement',
 	},
 
@@ -2605,12 +2223,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	ABOUT_POI_NAME: 'Informations sur : {0}',
 	WHY_VISIT_POI_NAME: '{0} : Pourquoi faut-il visiter ?',
 	HIGHLIGHTS: 'Points forts',
-	SEE_MORE_DESCRIPTION: 'Voir plus',
-	FUN_FACTS_ABOUT_POI: '{0} : Faits à savoir',
 	PRO_TIPS_TO_PICK: 'Conseils pour vous aider à choisir',
 	PLAN_YOUR_VISIT: 'Planifier votre visite',
 	GETTING_THERE: "Comment s'y rendre",
-	LOCATION: 'Emplacement',
 
 	ENTRANCES: 'Entrées',
 	TIMINGS: 'Horaires',
@@ -2618,21 +2233,15 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	ACCESSIBILITY: 'Accessibilité',
 	RESCTRICTED_ITEMS: 'Restrictions',
 	DRESS_CODE: 'Code vestimentaire',
-	GUEST_RESTRICTIONS: 'Restrictions concernant les visiteurs',
-	NEAREST_MODE: '{0} à proximité',
 	NEAREST_BUS_STOP: 'Arrêt de bus le plus proche',
 	NEAREST_METRO_STATION: 'Station de métro la plus proche',
 	NEAREST_TRAIN_STATION: 'Gare ferroviaire la plus proche',
 	NEAREST_PARKING: 'Parking le plus proche',
-	NEAREST_AIRPORT: 'Aéroport le plus proche',
 
 	NOT_ALLOWED: 'Interdit',
 	DID_YOU_KNOW: 'Le saviez-vous ?',
 	GUEST_GUIDELINES: 'Directives pour les visiteurs',
 	NEAREST_TRAM_STATION: 'Arrêt de tram plus proche',
-
-	DAY: 'Jour',
-	DAYS: 'Jours',
 
 	HOHO: {
 		STOPS_AND_ATTRACTIONS: 'Arrêts et attractions à proximité',
@@ -2666,6 +2275,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			Reviews: 'Avis',
 			Guest_Stories: 'Histoires vécues',
 		},
+
+		ALL_PHOTOS: 'All photos',
+		TIMMINGS: 'Timings',
+		BOARDING_POINTS: '{0} boarding points',
 	},
 
 	BROADWAY_FEE: 'Le prix comprend des frais de service de {0}.',
@@ -2685,50 +2298,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		TAX: 'Taxe',
 		FEE: 'Frais de dossier',
 	},
-
-	EXPERIENCE_ITINERARY: {
-		LABEL: {
-			ADMISSION_TICKET_INCLUDED: 'Billets inclus',
-			TICKET_INCLUDED_BASED_ON_SELECTION:
-				'Billets inclus (selon la sélection)',
-			FREE_ADMISSION: 'Entrée gratuite',
-			ADMISSION_TICKET_NOT_INCLUDED: 'Billets non inclus',
-			INCLUDED_IN_COST: 'Inclus dans le prix',
-			INCLUDED_DEPENDING_ON_OPTION: 'Inclus (selon la sélection)',
-			AVAILABLE_AT_ADDITIONAL_PRICE: 'Frais supplémentaires (sur place)',
-			BREAKFAST: 'Petit-déjeuner',
-			LUNCH: 'Déjeuner',
-			SNACKS: 'Collation',
-			DINNER: 'Dîner',
-			DRINKS: 'Boissons',
-			OTHERS: 'Nourriture et boissons',
-			EXPERIENCE_INVOLVES_PICKUP:
-				'Cette expérience prévoit une prise en charge à différents endroits. Vous pouvez choisir votre lieu de prise en charge dans les étapes suivantes.',
-			STARTING_POINT_VARIES:
-				'Les détails du point de départ seront communiqués avec les billets.',
-			STOP_DESCRIPTION_SIGHTSEEING: 'Visites touristiques et photos',
-			STOP_DESCRIPTION_GUIDE:
-				"Les guides vous raconteront l'histoire et les anecdotes du lieu.",
-			CAR: 'Voiture',
-			SUV: 'SUV',
-			MINIVAN: 'Monospace',
-			BUS_COACH: 'Autobus',
-			MINIBUS: 'Minibus',
-			FERRY: 'Ferry',
-			BOAT: 'Bateau',
-			SPEEDBOAT: 'Bateau à moteur',
-			YACHT: 'Yacht',
-			SHIP: 'Navire',
-			TRAIN: 'Train',
-			WALK: 'À pied',
-		},
-	},
-	HEADOUT_DYNAMIC_LINK_TITLE: 'Découvrez la ville avec Headout',
-	DYNAMIC_DISPLAY_NAME_WITH_DISCOUNT: 'Réduction de $discount %',
-	TOP_RECOMMENDATIONS: 'Les recommandations Headout',
-	COLLECTION_SECTION_BESTSELLER: 'Meilleures ventes',
-	COLLECTION_SECTION_TOP_EXPERIENCES: 'Meilleures expériences',
-	COLLECTION_SECTION_MORE_EXPERIENCES: "Plus d'expériences",
 
 	COMMON_PAX_AVAILABILITY:
 		'Désolé, vous ne pouvez réserver que {0} billets pour cette expérience.',
@@ -2773,6 +2342,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 
 		LIMITED_OFFER: "Offre limitée valable aujourd'hui",
 		OFFER_DISCOUNT: 'Réduction',
+		ADD_ON_PRODUCT_REMOVED: 'Add-on has been removed',
 	},
 
 	TOTAL_PAX_BROADWAY: {
@@ -2864,6 +2434,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		"Les horaires sont indiqués à l'heure locale du lieu du lieu.",
 
 	FEEDBACK: {
+		OR: 'OR',
+		PLEASE_ENTER_NAME: 'Please enter your full name',
+		FILE_SIZE_UPLOAD: 'You can only upload a maximum of 3 images/videos.',
 		MIN_CHARS: '30 caractères min',
 		DRAG_AND_DROP_MESSAGE:
 			'Déposez votre fichier ou cliquez ici pour le télécharger.',
@@ -2902,6 +2475,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			X_TICKETS_LEFT: '{0} billets restants',
 			X_TICKETS_LEFT_SINGULAR: '{0} billet restant',
 		},
+		FREE_GUIDED_TOUR: {
+			EXCLUSIVE: 'Exclusive',
+			TIP_GUIDE_LATER:
+				'Only pay for tickets now and tip the guide if you like the tour.',
+		},
 	},
 
 	FLEXIBLE_CANCELLATION: {
@@ -2928,25 +2506,23 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INSTANT_REFUND:
 			"Remboursement immédiat et intégral en cas d'annulation {0} heures à l'avance. ",
 		INSTANT_REFUND_DISABLED:
-			"Cette n'est pas applicable si le montant à payer dépasse {0}. ",
+			"Cette option n'est pas applicable si le montant à payer dépasse {0}. ",
 		FLEXIBLE_CANCELLATION_FEE: "Frais d'annulation flexible",
 		TICKETS_CONFIRMED:
 			"Vos billets sont confirmés ! Pour garantir une réservation en toute sécurité, les billets seront visibles 24 heures avant l'heure de début de l'expérience.",
 		PROTECTED_UNTIL: "Protégé jusqu'au {0}",
-		UNSURE_TRAVEL_PLANS: 'Pas sûr de vos projets de voyage ?',
-		REFUND_GUARANTEED: 'Remboursement 100% garanti',
-		NO_REFUND: 'Pas de remboursement',
-		SAFE_CHOICE: 'Choix sûr',
-		CANCELLABLE_UNTIL: "Annulable jusqu'au {0}",
-		LOCAL_TIME: 'heure locale.',
-		NO_QUESTIONS_ASKED:
-			"Aucune question posée, annulez pour n'importe quelle raison.",
+		UNSURE_TRAVEL_PLANS: 'Unsure of your travel plans?',
+		REFUND_GUARANTEED: '100% refund guaranteed',
+		NO_REFUND: 'No refund',
+		SAFE_CHOICE: 'Safe choice',
+		CANCELLABLE_UNTIL: 'Cancellable until {0}',
+		LOCAL_TIME: 'local time.',
+		NO_QUESTIONS_ASKED: 'No questions asked, cancel for any reason.',
 		IF_YOU_ARE_SURE:
-			"Si vous êtes sûr, nous sommes sûrs. Gardez juste à l'esprit qu'aucun remboursement n'est possible.",
-		ONLY_PERCENTAGE_OF_TOTAL: 'Seulement {0}% du prix total',
-		CHOSEN_BY_TRAVELERS:
-			'Choisi par des centaines de voyageurs la semaine dernière',
-		HEADOUT_PROTECTS: 'headout PROTÈGE',
+			'If you are sure, we are sure. Just keep in mind that no refund is possible.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Only {0}% of total price',
+		CHOSEN_BY_TRAVELERS: 'Chosen by hundreds of travelers last week',
+		HEADOUT_PROTECTS: 'headout PROTECTS',
 	},
 	CHOOSE_OPTION: 'Choisissez une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2997,6 +2573,76 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Vous paierez en {0} et votre total sera de {1}. Le montant peut varier selon les taux de change de votre banque.',
 		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
 			'Réservez maintenant sans rien payer. Annulez gratuitement si vos plans changent.',
+		BNPL_TERMS_CONTENT: {
+			TITLE: 'Book Now, Pay Later Terms and Conditions',
+			TERMS_OF_USE: 'Terms of Use',
+			INTRO: "These Book Now, Pay Later Terms and Conditions ('Terms') govern all Bookings made by the User while using the Book Now Pay Later ('BNPL') feature available on the Platform. These Terms shall be read along with the {0}, and all capitalized terms used, but not defined herein, shall have the respective meanings ascribed to them in the {1}. In case of any overlap or non-alignment in terms of interpretation, the final decision shall always be taken by Headout, and You shall not interpret the terms as per your own convenience.",
+			SECTIONS: [
+				{
+					TITLE: '1. What is BNPL?',
+					CONTENT:
+						'Book Now, Pay Later ("BNPL") is a deferred payment facility provided by Headout that enables eligible users to book experiences without making an upfront payment at the time of booking. Upon selection of BNPL during the checkout process, the user\'s booking shall be confirmed and recorded as a valid reservation, subject to the terms set forth herein. Under the BNPL facility:',
+					SUB_POINTS: [
+						'No upfront payment is required at the time of booking.',
+						'The user shall provide valid card details at the time of booking, and Headout shall initiate an automatic charge ("auto-payment") to the provided payment instrument on a date and time specified at the time of booking, typically occurring before the expiration of the applicable cancellation window.',
+						'The user may cancel the booking at any time before the scheduled auto-payment without incurring any payment obligation.',
+					],
+				},
+				{
+					TITLE: '2. What are the terms of eligibility?',
+					SUB_POINTS: [
+						'BNPL is available only for bookings made at least four (4) or more days in advance of the experience date.',
+						'Only selected, cancellable experiences are eligible.',
+						'Headout reserves the right to determine eligibility.',
+					],
+				},
+				{
+					TITLE: '3. What is the Booking and Payment Process?',
+					SUB_POINTS: [
+						'When You choose BNPL, your booking is confirmed and a reservation is created immediately.',
+						'You will be required to enter valid card details at the time of booking. No payment will be deducted at this stage.',
+						'Payment will be charged on your card 12-24 hours before the cancellation window closes. The exact time will be shown at checkout and in your confirmation email. If booking is cancelled before the card is charged, You will not be liable to make any payment for such booking(s).',
+						'If the payment is successful, your tickets will be unlocked and made accessible via your registered account/email.',
+						'If the payment fails, your booking will be automatically cancelled, and you will be notified via email.',
+						'You may cancel your BNPL booking at any time before the cancellation window closes, as per the cancellation policy of the experience.',
+						'If cancellation occurs after the payment is processed, the applicable refund will be governed by our regular cancellation policy.',
+					],
+				},
+				{
+					TITLE: '4. What are the exclusions?',
+					CONTENT: 'BNPL does not apply to:',
+					SUB_POINTS: [
+						'Non-cancellable experiences',
+						'Experiences scheduled to take place within four (4) days from the booking date.',
+					],
+				},
+				{
+					TITLE: '5. Other Terms:',
+					SUB_POINTS: [
+						'Card details are tokenized and stored securely via our Payment Service Provider (PSP) in compliance with applicable laws and regulations.',
+						'You authorize us to initiate a one-time charge on the scheduled auto-payment date.',
+						'You will receive confirmation, reminders, and updates related to your BNPL booking via email and/or push notifications.',
+						'Reminder emails will be sent 24 hours before the scheduled auto-payment',
+						'We reserve the right to restrict or suspend BNPL access for users found abusing the system.',
+					],
+				},
+				{
+					TITLE: '6. Limitations of Liability',
+					CONTENT:
+						'Headout acts solely as an intermediary platform and is not the provider of the experiences. Our liability is limited to refunding the Covered Amount. We disclaim responsibility for all indirect losses.',
+				},
+				{
+					TITLE: '7. Modifications',
+					CONTENT:
+						'Headout may modify or discontinue the BNPL and these Terms at any time. The latest version will always be available on our website. Continued use after updates indicates your acceptance.',
+				},
+				{
+					TITLE: '8. Contact Us',
+					CONTENT:
+						'For support related to BNPL, reach out to us at support@headout.com',
+				},
+			],
+		},
 	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'réservations en un mois',
@@ -3807,7 +3453,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		SUBTEXT:
 			'Connectez-vous pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
 		BUTTON: 'Se connecter',
-		CHECK: 'Voir',
 		MY_BOOKINGS_SUBTEXT:
 			'Voir Mes billets pour voir vos billets, modifier votre réservation ou obtenir de l’aide de notre équipe.',
 		MY_BOOKINGS: 'Mes billets',
@@ -3868,9 +3513,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
 	SEATS_INFO: 'Informations sur les places assises',
 
-	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Rendez-vous à dans:',
-
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Détails de la prise en charge',
 		HEADER_SUBTITLE:
@@ -3913,6 +3555,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		GLOBAL_NOTES: {
 			READ_MORE: 'En savoir plus',
 			READ_LESS: 'Lire moins',
+		},
+		PICKUP_SEARCH_RESULT: {
+			DISTANCE_TEXT: '{0} away',
 		},
 	},
 

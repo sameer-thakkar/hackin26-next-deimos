@@ -50,7 +50,7 @@ export const TotalPayable = () => {
 	});
 
 	const getMessageWithTooltip = useCallback(
-		(message: string | null, desc: string) => (
+		(message: string | null, desc: string | null) => (
 			<PriceBreakupItemTooltip
 				tooltipHTML={<LP className='block'>{desc}</LP>}
 				tooltipType='billable currency'

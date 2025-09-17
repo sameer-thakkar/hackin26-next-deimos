@@ -132,6 +132,7 @@ const SortingDropdown = (props: Props) => {
 				<SortIconSvg />
 				<LSpan
 					className={'label-text sorting-dropdown'}
+					// @ts-ignore-next-line. To be fixed by the code owner
 				>{`${strings.CPF_SORT_BY}: ${strings[selectedModeLabel]}`}</LSpan>
 			</DropdownLabelContainer>
 
@@ -150,6 +151,7 @@ const SortingDropdown = (props: Props) => {
 								key={label}
 							>
 								<LSpan className={'item-text sorting-dropdown'}>
+									{/* @ts-ignore-next-line. To be fixed by the code owner */}
 									{strings[label]}
 								</LSpan>
 

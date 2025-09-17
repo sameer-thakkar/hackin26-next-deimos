@@ -184,6 +184,7 @@ export const useRnpl = (shouldTrack = false) => {
 			tourId: selectedTourId,
 		});
 
+		// @ts-ignore-next-line. To be fixed by the code owner
 		const { amendableDate, amendableTime } = getCancellationPolicyString({
 			cancellationPolicy,
 			ticketValidity,

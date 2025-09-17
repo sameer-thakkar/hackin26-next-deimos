@@ -1347,6 +1347,7 @@ export const getCancellationPolicyString = ({
 			case VALIDITY_TYPES.UNTIL_DATE:
 				return strings.formatString(
 					strings.CANCELLATION_POLICY.VALID_UNTIL_DATE,
+					// @ts-ignore-next-line to be fixed by code owners
 					formattedValidUptoDate,
 				);
 			case VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE:
@@ -1377,6 +1378,7 @@ export const getCancellationPolicyString = ({
 			: strings.formatString(
 					strings.CANCELLATION_POLICY
 						.NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					amendableTime,
 					amendableDate,
 			  );
@@ -1404,6 +1406,7 @@ export const getCancellationPolicyString = ({
 			  }
 			: strings.formatString(
 					strings.CANCELLATION_POLICY.CANCELLABLE_UNTIL_TIME,
+					// @ts-ignore-next-line. To be fixed by the code owner
 					amendableDate,
 					amendableTime,
 			  );
@@ -1457,6 +1460,7 @@ export const getTicketValidityString = ({ ticketValidity = {} }) => {
 		case VALIDITY_TYPES.UNTIL_DATE:
 			return strings.formatString(
 				strings.VALIDITY.UNTIL_DATE,
+				// @ts-ignore-next-line to be fixed by code owners
 				formattedValidUptoDate,
 			);
 		case VALIDITY_TYPES.UNTIL_DAYS_FROM_PURCHASE:

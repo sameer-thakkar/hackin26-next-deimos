@@ -53,6 +53,7 @@ export const SwipesheetLevelBooster = ({
 					{strings.formatString(
 						strings.SCARCITY_BOOSTERS.TICKETS_LEFT
 							.X_TICKETS_LEFT_GET_YOURS,
+						// @ts-ignore-next-line. To be fixed by the code owner
 						ticketCount,
 					)}
 				</>

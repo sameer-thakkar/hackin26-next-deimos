@@ -91,16 +91,20 @@ const CheckoutPaymentFields = ({
 	const activeFieldRef = useRef(null);
 	const onFieldFocusCbRef = useRef(onFieldFocusCb);
 	const [brand, setBrand] = useState('');
-	const [cardHolderNameError, setCardHolderNameError] = useState(null);
+	const [cardHolderNameError, setCardHolderNameError] = useState<
+		string | null
+	>(null);
 	const [isCardNumberValid, setCardNumberValidity] = useState(false);
 	const [isExpiryValid, setExpiryValidity] = useState(false);
 	const [isCVVValid, setCVVValidity] = useState(false);
 	const [isCardNumberFieldEmpty, setCardNumberEmptyState] = useState(true);
 	const [isExpiryFieldEmpty, setExpiryEmptyState] = useState(true);
 	const [isCVVFieldEmpty, setCVVEmptyState] = useState(true);
-	const [cardNumberFieldError, setCardNumberFieldError] = useState('');
-	const [expiryFieldError, setExpiryFieldError] = useState('');
-	const [cvvFieldError, setCVVFieldError] = useState('');
+	const [cardNumberFieldError, setCardNumberFieldError] = useState<
+		string | null
+	>('');
+	const [expiryFieldError, setExpiryFieldError] = useState<string | null>('');
+	const [cvvFieldError, setCVVFieldError] = useState<string | null>('');
 	const isActiveCardNumberField =
 		activeField === CheckoutFieldType.CARD_NUMBER;
 	const isActiveExpiryField = activeField === CheckoutFieldType.EXPIRY_DATE;
@@ -454,6 +458,7 @@ const CheckoutPaymentFields = ({
 				<FloatingTextField
 					title={strings.PMP_HOLDER_NAME.title}
 					error={cardHolderNameError}
+					// @ts-ignore-next-line. To be fixed by the code owner
 					icon={cardHolderNameError && <ErrorIcon />}
 					value={cardHolderName}
 				>

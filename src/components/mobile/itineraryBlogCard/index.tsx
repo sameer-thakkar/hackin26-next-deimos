@@ -41,8 +41,10 @@ const ItinerariesBlogCard = ({
 		currentLang === 'en'
 			? strings.DAY_PLAN
 			: daysCount === 1
-			? strings.DAY
-			: strings.DAYS;
+			? // @ts-ignore-next-line. To be fixed by the code owner
+			  strings.DAY
+			: // @ts-ignore-next-line. To be fixed by the code owner
+			  strings.DAYS;
 
 	return (
 		<a

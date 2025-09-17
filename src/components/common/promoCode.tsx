@@ -458,6 +458,7 @@ class PromoCode extends React.Component<PromoCodeProps, PromoCodeState> {
 			<LinkCTA
 				as='button'
 				onClick={this.showPromoCode}
+				// @ts-ignore-next-line. To be fixed by the code owner
 				text={this.props.customPromoHeading ?? strings.CPPC_HAVE_COUPON}
 				linkType='positive'
 				size='large'

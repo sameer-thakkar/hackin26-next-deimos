@@ -82,6 +82,7 @@ const useVariantDetails = ({
 		useState<boolean>(false);
 	const [subtext, setSubtext] = useState<string | null>(null);
 	const [timeText, setTimeText] = useState<string>(
+		// @ts-ignore-next-line. To be fixed by the code owner
 		strings.NEW_SELECT_PAGE.SELECT_TIME,
 	);
 
@@ -353,6 +354,7 @@ const useVariantDetails = ({
 				setDefaultTime(true);
 			} else {
 				setTimeText(
+					// @ts-ignore-next-line. To be fixed by the code owner
 					selectedTime
 						? getHumanReadableTime(selectedTime)
 						: strings.SELECT_TIME,

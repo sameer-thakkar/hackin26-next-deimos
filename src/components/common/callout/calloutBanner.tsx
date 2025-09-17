@@ -35,6 +35,7 @@ const CalloutBanner = ({
 		if (isSwitchedToOriginalLang) {
 			return strings.formatString(
 				strings.PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED,
+				// @ts-ignore-next-line to be fixed by code owners
 				currentLangDisplayName,
 			);
 		} else {

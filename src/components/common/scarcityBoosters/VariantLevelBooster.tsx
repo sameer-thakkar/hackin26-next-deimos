@@ -79,6 +79,7 @@ export const VariantLevelBooster = ({
 									.X_TICKETS_LEFT
 							: strings.SCARCITY_BOOSTERS.TICKETS_LEFT
 									.X_TICKETS_LEFT_SINGULAR,
+						// @ts-ignore-next-line. To be fixed by the code owner
 						ticketCount,
 					)}
 				</>

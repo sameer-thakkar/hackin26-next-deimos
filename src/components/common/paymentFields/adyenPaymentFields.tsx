@@ -187,6 +187,7 @@ const AdyenPaymentFields = ({
 			}
 
 			setCardHolderNameError(
+				// @ts-ignore-next-line. To be fixed by the code owner
 				hasCardHolderNameError ? strings.CARD_HOLDER_NAME_ERROR : null,
 			);
 		}
@@ -439,6 +440,7 @@ const AdyenPaymentFields = ({
 
 		if (forceValidate) {
 			validateCardHolderName();
+			// @ts-ignore-next-line. To be fixed by the code owner
 			setAdyenFieldErrors({
 				[ADYEN.FIELD_TYPE.CARD_NUMBER]: getFieldErrorLabel(
 					ADYEN.FIELD_TYPE.CARD_NUMBER,

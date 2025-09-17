@@ -214,6 +214,7 @@ const SeatmapSeatsContainer = ({
 							selectedSeats && selectedSeats.length > 1
 								? strings.LTT.SEATS_SELECTED.PLURAL
 								: strings.LTT.SEATS_SELECTED.SINGLE,
+							// @ts-ignore-next-line. To be fixed by the code owner
 							selectedSeats?.length,
 						)}
 					</div>

@@ -259,7 +259,10 @@ export const Summary = ({
 		shouldFetchPartnerDetails: !isOnSelectPage,
 	});
 
-	const getMessageWithTooltip = (message: string | null, desc: string) => {
+	const getMessageWithTooltip = (
+		message: string | null,
+		desc: string | null,
+	) => {
 		if (isBreakupLoading && isCardCurrencyChargeExperimentTreatment) {
 			return (
 				<SkeletonLoader
