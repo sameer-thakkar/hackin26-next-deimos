@@ -243,6 +243,9 @@ export const ANALYTICS_PROPERTIES = {
 	PROMPT_TEXT: 'Prompt Text',
 	ERROR_TYPE: 'Error Type',
 	HAS_FREE_GT: 'Has Free GT',
+	REVIEW_ID: 'Review ID',
+	CURRENT_COUNT: 'Current Count',
+	NEW_COUNT: 'New Count',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -508,6 +511,12 @@ export const ANALYTICS_EVENTS = {
 		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
 		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
 	},
+	REVIEW_STORY_NAVIGATION: 'Review Story Navigation',
+	REVIEW_STORY_CLOSED: 'Review Story Closed',
+	REVIEW_TRUST_BANNER_CLICKED: 'Review Trust Banner Clicked',
+	REVIEW_TRUST_BANNER_CLOSED: 'Review Trust Banner Closed',
+	GUEST_SNAPHOSTS_CLICKED: 'Guest Snapshots Clicked',
+	READ_MORE_CLICKED: 'Read More Clicked',
 	MEETING_POINT_CLICKED: 'Meeting Point Clicked',
 	USER_CARD_CURRENCY_CHARGE: {
 		EXPERIMENT_VIEWED: 'Experiment Viewed',

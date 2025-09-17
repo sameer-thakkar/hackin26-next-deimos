@@ -858,9 +858,6 @@ export const getPinnedReviewsTrackingContext = ({
 				...getExperiencePageEventCommonProperties(product),
 			},
 		),
-		onToggleReviewContent: createTrackingHandler(
-			ANALYTICS_EVENTS.REVIEW_LOC,
-		),
 		onCardClick: createTrackingHandler(
 			ANALYTICS_EVENTS.REVIEW_CARD_CLICKED,
 			{
@@ -875,6 +872,17 @@ export const getPinnedReviewsTrackingContext = ({
 				...getExperiencePageEventCommonProperties(product),
 			},
 		),
+	};
+};
+
+export const getPinnedReviewsCardTrackingContext = () => {
+	return {
+		reviewCard: {
+			onTranslationToggled: (isTranslated = false) =>
+				createTrackingHandler(ANALYTICS_EVENTS.REVIEW_LOC, {
+					Translation: isTranslated,
+				}),
+		},
 		onModalOpen: createTrackingHandler(
 			ANALYTICS_EVENTS.PINNED_REVIEWS_MODAL_OPENED,
 		),

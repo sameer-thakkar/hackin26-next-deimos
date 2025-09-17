@@ -6,12 +6,12 @@ import type { TModalRef } from '@headout/espeon/components/common/Modal';
 import { Modal } from '@headout/espeon/components/common/Modal';
 import type { EReviewRatingFilter } from '@headout/espeon/types';
 import { EReviewSortType } from '@headout/espeon/types';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import RatingBar from 'Components/common/ratingBar';
 import type { TProps as TTravelerMediaProps } from 'Components/common/travelerMediaTiles/interface';
-import ReviewContent from 'Components/desktop/reviewSection/components/Content';
-import type { TReviewContentProps } from 'Components/desktop/reviewSection/components/Content/types';
+import type { TReviewContentProps } from 'Components/desktop/reviewSection/components/EspeonContent/types';
 
 import { getTravelerMedia } from 'Utils/stateUtils';
 
@@ -19,17 +19,14 @@ import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
 
 import { strings } from 'Constants/strings';
 
+import EspeonContent from './components/EspeonContent';
 import type { TReviewSectionProps } from './types';
 
 const ReviewSection = ({
 	product,
 	collapsed = false,
-	compactHeader,
 	showCount: initialShowCount,
-	totalReviews: totalReviewsCount,
 	onShowAllClick,
-	travelerMediaData,
-	fetchTravelerMedia,
 	lang,
 	userReviews,
 	reviewCountries,
@@ -93,8 +90,6 @@ const ReviewSection = ({
 		return null;
 	}
 
-	const totalReviews = totalReviewsCount || userReviews.length;
-
 	const commonReviewContentProps: Omit<
 		TReviewContentProps,
 		'isPopUp' | 'collapsed'
@@ -104,14 +99,10 @@ const ReviewSection = ({
 		initialShowCount,
 		product,
 		reviewCountries,
-		fetchTravelerMedia,
 		lang: lang!,
-		compactHeader,
 		showPopup,
-		totalReviews,
 		modalRef: modalController || controllerRef,
 		onShowAllClick,
-		travelerMediaData,
 	};
 
 	const handleReviewFilterChange = (filter: EReviewRatingFilter | null) => {
@@ -165,29 +156,33 @@ const ReviewSection = ({
 						</Text>
 					}
 				>
-					<ReviewContent
-						collapsed={false}
-						isPopUp={true}
-						{...commonReviewContentProps}
-						{...initialFilters}
-						userReviews={
-							showInitialReviewProps
-								? currentFilteredReviews
-								: userReviews
-						}
-						key={
-							showInitialReviewProps
-								? 'filtered-modal'
-								: 'default-modal'
-						}
-					/>
+					<div
+						className={css({
+							width: '762px',
+						})}
+					>
+						<EspeonContent
+							collapsed={false}
+							{...commonReviewContentProps}
+							{...initialFilters}
+							userReviews={
+								showInitialReviewProps
+									? currentFilteredReviews
+									: userReviews
+							}
+							key={
+								showInitialReviewProps
+									? 'filtered-modal'
+									: 'default-modal'
+							}
+						/>
+					</div>
 				</Modal>
 			</Conditional>
 
 			<Conditional if={!onlyShowPopup}>
-				<ReviewContent
+				<EspeonContent
 					collapsed={collapsed}
-					isPopUp={false}
 					{...commonReviewContentProps}
 					onReviewFilterChange={handleReviewFilterChange}
 					onReviewSortChange={handleReviewSortChange}

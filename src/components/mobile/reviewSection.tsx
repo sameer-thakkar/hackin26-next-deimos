@@ -1,33 +1,16 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import { connect } from 'react-redux';
-import dynamic from 'next/dynamic';
-/* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
 
-import { Button, Text } from '@headout/eevee';
-import { EmptyState as ReviewEmptyState } from '@headout/espeon/components/ReviewSection/component/EmptyState';
-import { Filters as ReviewFilterAndSorter } from '@headout/espeon/components/ReviewSection/component/Filters';
 import { EReviewRatingFilter, EReviewSortType } from '@headout/espeon/types';
-import { css as pixieCss } from '@headout/pixie/css';
 
 import type { TReviewCountries } from 'Components/common/aggregatedCountries/interface';
-import Conditional from 'Components/common/conditional';
-import RatingBar from 'Components/common/ratingBar';
-import RatingsStarsAndAverage from 'Components/common/ratingsStarsAndAverage';
-import ReviewElement from 'Components/common/reviewElement';
-import TravelerMedia from 'Components/common/travelerMediaTiles';
 import type {
 	TFetchReviewsCallback,
 	TProps as TTravelerMediaProps,
 } from 'Components/common/travelerMediaTiles/interface';
-import TrustOverlay from 'Components/common/TrustElements/Overlay';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	fetchFilteredReviews,
-	getRatingFilterLabel,
-	getSortTypeLabel,
-} from 'Utils/reviewUtils';
+import { fetchFilteredReviews, getRatingFilterLabel } from 'Utils/reviewUtils';
 import { getTravelerMedia } from 'Utils/stateUtils';
 
 import { fetchTravelerMediaByTgid } from 'Thunks/travelerMedia';
@@ -37,48 +20,8 @@ import {
 	ANALYTICS_PROPERTIES,
 	SELECT_PAGE,
 } from 'Constants/analytics';
-import { DEFAULT_TOP_REVIEWS_COUNT } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
-import colors from 'Static/typography/colors';
-import fonts from 'Static/typography/fonts';
-
-const AggregatedCountries = dynamic(
-	() =>
-		/* webpackChunkName: 'AggregatedCountries' */ import(
-			'Components/common/aggregatedCountries'
-		),
-);
-const SortOptions = dynamic(
-	() =>
-		/* webpackChunkName: 'SortOptions' */ import(
-			'Components/mobile/sortOptions'
-		),
-);
-
-const Wrapper = styled.div`
-	margin: 0.5rem 0;
-	font-family: ${fonts.HALYARD.TEXT};
-`;
-
-const RatingsGraph = styled.div`
-	padding-bottom: 1rem;
-`;
-
-const Divider = styled.div`
-	border-bottom: 1px dashed ${colors.GREY_DS['G6']};
-	margin-top: 1.5rem;
-`;
-
-const buttonWrapper = pixieCss({
-	marginTop: 'space.24',
-	width: 'fill',
-	color: 'semantic.text.grey.1 !important',
-});
-
-const reviewsHeading = pixieCss({
-	marginTop: 'space.24',
-});
+import EspeonMobileReviewSection from './espeonReviewsSection';
 
 type Props = {
 	userReviews?: any;
@@ -362,9 +305,7 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			averageRating,
 			ratingsSplit,
 			currentLanguage,
-			travelerMediaData,
 			fetchTravelerMedia,
-			product: { id, reviewsDetails },
 			reviewCountries,
 			topReviews,
 			hideUserMedia,
@@ -372,244 +313,35 @@ class ReviewSection extends React.PureComponent<Props, State> {
 			userReviews,
 		} = this.props;
 
-		const {
-			showCount,
-			isFetching,
-			reviewRatingFilter,
-			hasMediaFilter,
-			reviewSortType,
-		} = this.state;
-		const allReviews = this.getProcessedReviews(showCount);
-		const reviewSectionComps = [...allReviews].map(
-			(userReview: any, index: any) => {
-				if (
-					this.state?.topReviewIds?.includes(userReview?.id as never)
-				) {
-					return null;
-				}
-				return (
-					<ReviewElement
-						key={index + userReview?.id}
-						currentLanguage={currentLanguage}
-						isPartner={userReview.source === 'PARTNER'}
-						{...userReview}
-					/>
-				);
-			},
-		);
-
-		const topReviewSectionComps = [...(topReviews || [])].map(
-			(userReview: any, index: any) => {
-				return (
-					<ReviewElement
-						key={index + userReview?.id}
-						currentLanguage={currentLanguage}
-						{...userReview}
-					/>
-				);
-			},
-		);
-
-		// @ts-expect-error TS(7034): Variable 'ratingBarComps' implicitly has type 'any... Remove this comment to see the full error message
-		const ratingBarComps = [];
-		const ratingData = {
-			5: 0,
-			4: 0,
-			3: 0,
-			2: 0,
-			1: 0,
-			...ratingsSplit,
-		};
-		Object.keys(ratingData)
-			.reverse()
-			.forEach(ratingStr => {
-				const rating = Number(ratingStr);
-				const count = Number(ratingData[ratingStr]);
-
-				if (rating === 0) {
-					return;
-				}
-				ratingBarComps.push(
-					<RatingBar
-						key={rating}
-						rating={rating}
-						count={count}
-						totalCount={ratingsCount}
-					/>,
-				);
-			});
-
-		const {
-			exposeRatings,
-			exposeLoadMore,
-			exposeFiltering,
-			exposeSorting,
-		} = reviewsDetails?.displayConfig ?? {};
-
-		const showReviews =
-			(userReviews && userReviews.length > 0) ||
-			(topReviews && topReviews.length > 0);
-
 		return (
-			<Wrapper>
-				<TrustOverlay />
-				<Conditional if={exposeRatings}>
-					<div>
-						<RatingsStarsAndAverage averageRating={averageRating} />
-						<RatingsGraph>
-							{/* @ts-expect-error TS(7005): Variable 'ratingBarComps' implicitly has an 'any[]... Remove this comment to see the full error message */}
-							{ratingBarComps}
-						</RatingsGraph>
-					</div>
-				</Conditional>
-
-				<Conditional
-					if={
-						!!reviewCountries?.countries?.length &&
-						reviewCountries.countries.length > 5
-					}
-				>
-					<AggregatedCountries
-						slideAnimation
-						lang={currentLanguage}
-						reviewCountries={reviewCountries!}
-					/>
-				</Conditional>
-
-				<Conditional
-					if={
-						travelerMediaData &&
-						travelerMediaData.total &&
-						!hideUserMedia
-					}
-				>
-					<>
-						<TravelerMedia
-							{...travelerMediaData!}
-							fetchReviews={fetchTravelerMedia}
-							lang={currentLanguage}
-							tgid={id}
-							isInModal={isInModal}
-						/>
-					</>
-				</Conditional>
-
-				<Conditional if={showReviews}>
-					<Divider />
-
-					<Text
-						textStyle={'heading.regular'}
-						className={reviewsHeading}
-					>
-						{strings.REVIEWS_SECTION.REVIEWS_SECTION_HEADER}
-					</Text>
-
-					<Conditional if={exposeSorting || exposeFiltering}>
-						<Suspense>
-							<ReviewFilterAndSorter
-								currentSortType={reviewSortType}
-								currentRatingFilter={reviewRatingFilter}
-								showOnlyReviewsWithMedia={hasMediaFilter}
-								displayConfig={reviewsDetails?.displayConfig}
-								isDesktop={false}
-								onSortTypeChange={this.handleSortTypeChange}
-								onFilterChange={this.handleFilterChange}
-								labels={strings.REVIEWS_SECTION}
-								getRatingFilterLabel={getRatingFilterLabel}
-								getSortTypeLabel={getSortTypeLabel}
-							/>
-						</Suspense>
-					</Conditional>
-
-					<Conditional if={allReviews && allReviews.length > 0}>
-						<>
-							<Conditional
-								if={
-									!hasMediaFilter &&
-									!reviewRatingFilter &&
-									reviewSortType ===
-										EReviewSortType.MostRelevant
-								}
-							>
-								{topReviewSectionComps}
-							</Conditional>
-
-							{reviewSectionComps}
-
-							<Conditional
-								if={
-									showCount >= DEFAULT_TOP_REVIEWS_COUNT &&
-									exposeLoadMore
-								}
-							>
-								{collapsed ? (
-									<div className={buttonWrapper}>
-										<Button
-											as='button'
-											variant='secondary'
-											btnType='black'
-											primaryText={
-												strings.RP_SHOW_ALL_REVIEWS
-											}
-											onClick={
-												this.onCollapsedShowMoreClick
-											}
-											data-qa-marker='show-all-reviews-button'
-											data-qa-id='show-all-reviews-button'
-										/>
-									</div>
-								) : (
-									<div className={buttonWrapper}>
-										<Button
-											as='button'
-											variant='secondary'
-											btnType='black'
-											primaryText={
-												strings.PPPR_SHOW_MORE_CTA
-											}
-											onClick={this.onShowMoreClick}
-											state={
-												isFetching
-													? 'loading'
-													: 'default'
-											}
-										/>
-									</div>
-								)}
-							</Conditional>
-						</>
-					</Conditional>
-
-					<Conditional
-						if={
-							(!allReviews || allReviews.length === 0) &&
-							(exposeSorting || exposeFiltering)
-						}
-					>
-						<ReviewEmptyState
-							labels={strings.REVIEWS_SECTION}
-							onClick={() => {
-								this.setState(
-									{
-										reviewRatingFilter: null,
-										hasMediaFilter: false,
-										reviewSortType:
-											EReviewSortType.MostRelevant,
-										sortType: 'MOST_RELEVANT',
-										offset: 0,
-									},
-									() => {
-										this.fetchReviews();
-										this.props.onReviewFilterChange?.(null);
-										this.props.onReviewSortChange?.(null);
-										this.props.onMediaFilterChange?.(false);
-									},
-								);
-							}}
-						/>
-					</Conditional>
-				</Conditional>
-			</Wrapper>
+			<EspeonMobileReviewSection
+				userReviews={userReviews}
+				averageRating={averageRating}
+				collapsed={collapsed}
+				onShowMoreClick={this.props.onShowMoreClick}
+				reviewsCount={this.props.reviewsCount}
+				ratingsCount={ratingsCount}
+				ratingsSplit={ratingsSplit}
+				reviewCountries={reviewCountries}
+				product={this.props.product}
+				trackReviewsClicks={this.props.trackReviewsClicks}
+				showSortOption={this.props.showSortOption}
+				sortType={this.props.sortType}
+				currentLanguage={currentLanguage}
+				fetchTravelerMedia={fetchTravelerMedia}
+				paginationStep={this.state.paginationStep}
+				isOnSelectPage={this.props.isOnSelectPage}
+				topReviews={topReviews}
+				hideUserMedia={hideUserMedia}
+				isInModal={isInModal}
+				initialReviewRatingFilter={this.props.initialReviewRatingFilter}
+				initialReviewSortType={this.props.initialReviewSortType}
+				initialMediaFilter={this.props.initialMediaFilter}
+				onReviewFilterChange={this.props.onReviewFilterChange}
+				onReviewSortChange={this.props.onReviewSortChange}
+				onMediaFilterChange={this.props.onMediaFilterChange}
+				reduxState={this.props.reduxState}
+			/>
 		);
 	}
 }

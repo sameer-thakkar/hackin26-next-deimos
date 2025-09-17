@@ -118,7 +118,6 @@ class ProductPageElements extends React.Component<ProductPageElementsProps> {
 			secondaryCity,
 			message: `product page - client - ${window?.location?.href}`,
 		});
-		fetchTravelerMediaByTgid({ tgId: id ?? '' });
 		fetchCalendarInventories({ id, shouldFetchLivePrice: true });
 		fetchSimilarProducts({ id, lang });
 		resetBookingStore({ id });

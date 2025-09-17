@@ -7,10 +7,9 @@ import PropTypes from 'prop-types';
 import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import type {
-	EReviewRatingFilter,
-	EReviewSortType,
-} from '@headout/espeon/types';
+import { Box } from '@headout/eevee';
+import type { EReviewRatingFilter } from '@headout/espeon/types';
+import { EReviewSortType } from '@headout/espeon/types';
 import { getLocalizedCount } from '@headout/espeon/utils/number';
 
 import withCookies from 'HOC/withCookies';
@@ -43,6 +42,7 @@ import { ChevronRight } from 'Assets/svg/productCard';
 
 import {
 	getExperiencePageEventCommonProperties,
+	getPinnedReviewsCardTrackingContext,
 	getPinnedReviewsTrackingContext,
 	sendVariableToDataLayer,
 	trackEvent,
@@ -650,7 +650,7 @@ class ProductPageElements extends ProductPageBase {
 		selectionStage: BROADWAY_SECTION_STATES.DEFAULT,
 		userReviews: [],
 		reviewRatingFilter: null,
-		reviewSortType: null,
+		reviewSortType: EReviewSortType.MostRelevant,
 		mediaFilter: false,
 		showInitialReviewProps: true,
 	};
@@ -904,6 +904,7 @@ class ProductPageElements extends ProductPageBase {
 				)}
 			/>
 		);
+
 		const body = (
 			<ReviewOverlayWrapper>
 				<ReviewSection
@@ -916,12 +917,12 @@ class ProductPageElements extends ProductPageBase {
 					initialReviewSortType={
 						this.state.showInitialReviewProps
 							? this.state.reviewSortType
-							: null
+							: EReviewSortType.MostRelevant
 					}
 					initialMediaFilter={
 						this.state.showInitialReviewProps
 							? this.state.mediaFilter
-							: null
+							: false
 					}
 					averageRating={averageRating}
 					collapsed={false}
@@ -1358,6 +1359,35 @@ class ProductPageElements extends ProductPageBase {
 
 		const shouldShowPinnedReviews = pinnedReviews && exposePinnedReviews;
 
+		const pinnedReviewsLabels = {
+			...pickByKeys(strings, ['REVIEWS_SECTION']),
+			REVIEW_CARD: {
+				MODAL_TITLE: strings.REVIEWS_SECTION.REVIEW_CARD_MODAL_TITLE,
+				VERIFIED_PARTNER_REVIEW:
+					strings.REVIEWS_SECTION.VERIFIED_REVIEW,
+				VERIFIED_BOOKING: strings.REVIEWS_SECTION.TRUST_VB_TAG,
+				X_MORE: strings.PARTNER_INFO.X_MORE,
+				READ_MORE: strings.READ_MORE,
+				READ_LESS: strings.SEE_LESS,
+				REVIEW_LOC: {
+					VIEW_ORIGINAL: strings.REVIEW_LOC.VIEW_ORIGINAL,
+					VIEW_ORIGINAL_NO_LANG:
+						strings.REVIEW_LOC.VIEW_ORIGINAL_NO_LANG,
+					TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
+					LANGUAGES: {
+						EN: strings.REVIEW_LOC.LANGUAGES.EN,
+						ES: strings.REVIEW_LOC.LANGUAGES.ES,
+						FR: strings.REVIEW_LOC.LANGUAGES.FR,
+						IT: strings.REVIEW_LOC.LANGUAGES.IT,
+						DE: strings.REVIEW_LOC.LANGUAGES.DE,
+						PT: strings.REVIEW_LOC.LANGUAGES.PT,
+						NL: strings.REVIEW_LOC.LANGUAGES.NL,
+					},
+				},
+			},
+			formatString: strings.formatString,
+		};
+
 		return (
 			<ProductPageWrapper
 				$hasMachineTranslatedContent={
@@ -1496,22 +1526,12 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 						<Conditional if={shouldShowPinnedReviews}>
-							<PinnedReviewsSectionWrapper>
+							<>
+								<Box height='24px' />
 								<PinnedReviewsSection
 									reviews={pinnedReviews || []}
 									isMobile={true}
-									strings={{
-										...pickByKeys(strings, [
-											'REVIEWS_SECTION',
-											'REVIEW_LOC',
-											'ALL_PHOTOS',
-										]),
-										...{
-											X_MORE: strings.ITINERARY.MORE,
-											READ_MORE: strings.READ_MORE,
-										},
-										formatString: strings.formatString,
-									}}
+									strings={pinnedReviewsLabels}
 									shouldFocusProductCardOnCTAClick={true}
 									lang={lang}
 									onCTAClick={() => {}}
@@ -1525,8 +1545,9 @@ class ProductPageElements extends ProductPageBase {
 											this.showRatingReviewOverlay();
 										},
 									})}
+									reviewCardTrackingContext={getPinnedReviewsCardTrackingContext()}
 								/>
-							</PinnedReviewsSectionWrapper>
+							</>
 						</Conditional>
 						<Conditional if={highlights}>
 							<AccordionContentSection
