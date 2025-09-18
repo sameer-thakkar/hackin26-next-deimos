@@ -61,3 +61,11 @@ styled-system
 styled-system-studio
 
 .npmrc
+
+# AI agents stuff
+docs/
+.claude/
+.kiro/
+memory/
+scripts/
+templates/
