@@ -2907,16 +2907,17 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		TICKETS_CONFIRMED:
 			'¡Tus entradas están confirmadas! Para garantizar la seguridad de tu reserva, las entradas serán visibles 24 horas antes de la hora de inicio de la experiencia.',
 		PROTECTED_UNTIL: 'Protegido hasta el {0}',
-		UNSURE_TRAVEL_PLANS: '¿No estás seguro de tus planes de viaje?',
-		REFUND_GUARANTEED: 'Reembolso 100% garantizado',
+		UNSURE_TRAVEL_PLANS: '¿Tienes dudas sobre sus planes de viaje?',
+		REFUND_GUARANTEED: 'Reembolso garantizado al 100 %',
 		NO_REFUND: 'Sin reembolso',
-		SAFE_CHOICE: 'Opción segura',
+		SAFE_CHOICE: 'Elección segura',
 		CANCELLABLE_UNTIL: 'Cancelable hasta el {0}',
 		LOCAL_TIME: 'hora local.',
-		NO_QUESTIONS_ASKED: 'Sin preguntas, cancela por cualquier razón.',
+		NO_QUESTIONS_ASKED:
+			'Puedes cancelar la experiencia por cualquier motivo.',
 		IF_YOU_ARE_SURE:
-			'Si estás seguro, nosotros estamos seguros. Solo ten en cuenta que no es posible ningún reembolso.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del precio total',
+			'Si tú estás seguro, pues adelante, pero ten en cuenta que no es posible ningún reembolso.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Sólo el {0} % del precio total',
 		CHOSEN_BY_TRAVELERS: 'Elegido por cientos de viajeros la semana pasada',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
 	},

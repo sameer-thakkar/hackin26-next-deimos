@@ -2895,16 +2895,16 @@ export const IT = {
 		TICKETS_CONFIRMED:
 			"I tuoi biglietti sono confermati! Per garantire la sicurezza della tua prenotazione, i biglietti saranno visibili 24 ore prima dell'inizio dell'esperienza.",
 		PROTECTED_UNTIL: 'Protezione fino al giorno {0}',
-		UNSURE_TRAVEL_PLANS: 'Non sei sicuro dei tuoi piani di viaggio?',
-		REFUND_GUARANTEED: 'Rimborso 100% garantito',
+		UNSURE_TRAVEL_PLANS: 'I tuoi piani di viaggio non sono fissi?',
+		REFUND_GUARANTEED: 'Rimborso garantito al 100%',
 		NO_REFUND: 'Nessun rimborso',
 		SAFE_CHOICE: 'Scelta sicura',
-		CANCELLABLE_UNTIL: 'Cancellabile fino al {0}',
+		CANCELLABLE_UNTIL: 'Cancellabile fino al giorno {0}',
 		LOCAL_TIME: 'ora locale.',
-		NO_QUESTIONS_ASKED: 'Nessuna domanda, cancella per qualsiasi motivo.',
+		NO_QUESTIONS_ASKED: 'Puoi cancellare senza dover dare un motivo.',
 		IF_YOU_ARE_SURE:
-			'Se sei sicuro, noi siamo sicuri. Ricorda solo che non è possibile alcun rimborso.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Solo {0}% del prezzo totale',
+			'Significa che hai la massima certezza. Non potrai ottenere un rimborso.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Solo il {0}% del prezzo totale',
 		CHOSEN_BY_TRAVELERS:
 			'Scelto da centinaia di viaggiatori la settimana scorsa',
 		HEADOUT_PROTECTS: 'headout PROTEGGE',

@@ -2021,16 +2021,17 @@ export const TR = {
 		TICKETS_CONFIRMED:
 			'Biletleriniz onaylanmıştır! Rezervasyonunuzu güvende tutmak için, biletler deneyim başlangıç saatinden 24 saat önce görünür olur.',
 		PROTECTED_UNTIL: '{0} tarihine kadar korunur',
-		UNSURE_TRAVEL_PLANS: 'Seyahat planlarınızdan emin değil misiniz?',
+		UNSURE_TRAVEL_PLANS: 'Seyahat planlarınız kesinleşmedi mi?',
 		REFUND_GUARANTEED: '%100 iade garantili',
-		NO_REFUND: 'İade yok',
+		NO_REFUND: 'İadesiz',
 		SAFE_CHOICE: 'Güvenli seçim',
 		CANCELLABLE_UNTIL: '{0} kadar iptal edilebilir',
 		LOCAL_TIME: 'yerel saatine',
-		NO_QUESTIONS_ASKED: 'Soru sorulmaz, herhangi bir nedenle iptal edin.',
+		NO_QUESTIONS_ASKED:
+			'Herhangi bir gerekçe sunmadan iptal edebilirsiniz.',
 		IF_YOU_ARE_SURE:
-			'Emin iseniz, biz de eminiz. Sadece hiçbir iade mümkün olmadığını unutmayın.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Toplam fiyatın sadece %{0}',
+			'Siz eminseniz, biz de eminiz. İade yapılamayacağını unutmayın.',
+		ONLY_PERCENTAGE_OF_TOTAL: `Toplam tutarın sadece %{0}'u`,
 		CHOSEN_BY_TRAVELERS: 'Geçen hafta yüzlerce gezgin tarafından seçildi',
 		HEADOUT_PROTECTS: 'headout KORUR',
 	},

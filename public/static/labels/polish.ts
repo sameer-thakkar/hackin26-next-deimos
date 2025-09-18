@@ -2037,16 +2037,16 @@ export const PL = {
 		TICKETS_CONFIRMED:
 			'Twoje bilety zostały potwierdzone! Aby zapewnić bezpieczeństwo Twojej rezerwacji, bilety będą widoczne 24 godz. przed rozpoczęciem aktywności.',
 		PROTECTED_UNTIL: 'Ochrona do {0}',
-		UNSURE_TRAVEL_PLANS: 'Nie jesteś pewien swoich planów podróży?',
-		REFUND_GUARANTEED: '100% zwrot gwarantowany',
-		NO_REFUND: 'Brak zwrotu',
+		UNSURE_TRAVEL_PLANS: 'Twój plan podróży może się zmienić?',
+		REFUND_GUARANTEED: 'Gwarantowany 100% zwrot pieniędzy',
+		NO_REFUND: 'Brak zwrotów pieniędzy',
 		SAFE_CHOICE: 'Bezpieczny wybór',
-		CANCELLABLE_UNTIL: 'Anulowalne do {0}',
+		CANCELLABLE_UNTIL: 'Możliwość anulowania do {0}',
 		LOCAL_TIME: 'czasu lokalnego.',
-		NO_QUESTIONS_ASKED: 'Bez pytań, anuluj z dowolnego powodu.',
+		NO_QUESTIONS_ASKED: 'Bez zbędnych pytań, anuluj z dowolnego powodu.',
 		IF_YOU_ARE_SURE:
-			'Jeśli jesteś pewien, my jesteśmy pewni. Pamiętaj tylko, że żaden zwrot nie jest możliwy.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Tylko {0}% ceny całkowitej',
+			'Jeśli wiesz na pewno, my też jesteśmy pewni. Pamiętaj tylko, że zwrot pieniędzy nie jest możliwy.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Tylko {0}% całkowitej ceny',
 		CHOSEN_BY_TRAVELERS:
 			'Wybrane przez setki podróżników w zeszłym tygodniu',
 		HEADOUT_PROTECTS: 'headout CHRONI',

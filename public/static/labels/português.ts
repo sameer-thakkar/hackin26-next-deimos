@@ -2882,14 +2882,15 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 
 		PROTECTED_UNTIL: 'Protegidos até {0}',
 		UNSURE_TRAVEL_PLANS: 'Não tem certeza dos seus planos de viagem?',
-		REFUND_GUARANTEED: 'Reembolso 100% garantido',
+		REFUND_GUARANTEED: '100% de reembolso garantido',
 		NO_REFUND: 'Sem reembolso',
-		SAFE_CHOICE: 'Escolha segura',
+		SAFE_CHOICE: 'Melhor opção',
 		CANCELLABLE_UNTIL: 'Cancelável até {0}',
-		LOCAL_TIME: 'hora local.',
-		NO_QUESTIONS_ASKED: 'Sem perguntas, cancele por qualquer motivo.',
+		LOCAL_TIME: 'horário local.',
+		NO_QUESTIONS_ASKED:
+			'Você pode cancelar por qualquer motivo, sem preocupação.',
 		IF_YOU_ARE_SURE:
-			'Se você tem certeza, nós temos certeza. Apenas lembre-se de que nenhum reembolso é possível.',
+			'Se você tem certeza, nós temos certeza. Mas lembre-se de que você não receberá reembolso caso os planos mudem.',
 		ONLY_PERCENTAGE_OF_TOTAL: 'Apenas {0}% do preço total',
 		CHOSEN_BY_TRAVELERS:
 			'Escolhido por centenas de viajantes na semana passada',

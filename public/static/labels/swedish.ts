@@ -2018,17 +2018,17 @@ export const SV = {
 		TICKETS_CONFIRMED:
 			'Biljetterna är bekräftade! För bokningssäkerhet blir biljetterna synliga 24 timmar innan upplevelsens starttid.',
 		PROTECTED_UNTIL: 'Skyddad till {0}',
-		UNSURE_TRAVEL_PLANS: 'Osäker på dina reseplaner?',
-		REFUND_GUARANTEED: '100% återbetalning garanterad',
+		UNSURE_TRAVEL_PLANS: 'Är du osäker på dina resplaner?',
+		REFUND_GUARANTEED: '100% garanterad återbetalning',
 		NO_REFUND: 'Ingen återbetalning',
 		SAFE_CHOICE: 'Säkert val',
-		CANCELLABLE_UNTIL: 'Avbokningsbar till {0}',
+		CANCELLABLE_UNTIL: 'Avbokningsbart fram till {0}',
 		LOCAL_TIME: 'lokal tid.',
 		NO_QUESTIONS_ASKED:
-			'Inga frågor ställda, avboka av vilken anledning som helst.',
+			'Vi ställer inga frågor. Avbokningen kan göras oavsett anledning.',
 		IF_YOU_ARE_SURE:
-			'Om du är säker är vi säkra. Kom bara ihåg att ingen återbetalning är möjlig.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Endast {0}% av totalpriset',
+			'Om du är säker, är vi säkra. Tänk bara på att ingen återbetalning är möjlig.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Endast {0} % av totalbeloppet',
 		CHOSEN_BY_TRAVELERS: 'Vald av hundratals resenärer förra veckan',
 		HEADOUT_PROTECTS: 'headout SKYDAR',
 	},

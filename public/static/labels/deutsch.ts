@@ -2768,17 +2768,16 @@ export const DE = {
 		TICKETS_CONFIRMED:
 			'Ihre Tickets sind bestätigt! Um Ihre Buchung zu sichern, werden die Tickets 24 Stunden vor Beginn des Erlebnisses sichtbar.',
 		PROTECTED_UNTIL: 'Geschützt bis zum {0}',
-		UNSURE_TRAVEL_PLANS: 'Unsicher bei Ihren Reiseplänen?',
-		REFUND_GUARANTEED: '100% Rückerstattung garantiert',
+		UNSURE_TRAVEL_PLANS: 'Reisepläne sind noch unsicher?',
+		REFUND_GUARANTEED: '100 % Rückerstattung garantiert',
 		NO_REFUND: 'Keine Rückerstattung',
 		SAFE_CHOICE: 'Sichere Wahl',
 		CANCELLABLE_UNTIL: 'Stornierbar bis {0}',
 		LOCAL_TIME: 'Ortszeit.',
-		NO_QUESTIONS_ASKED:
-			'Keine Fragen gestellt, stornieren Sie aus jedem Grund.',
+		NO_QUESTIONS_ASKED: 'Stornierung ohne Angabe von Gründen',
 		IF_YOU_ARE_SURE:
-			'Wenn Sie sicher sind, sind wir sicher. Denken Sie nur daran, dass keine Rückerstattung möglich ist.',
-		ONLY_PERCENTAGE_OF_TOTAL: 'Nur {0}% des Gesamtpreises',
+			'Wenn Sie sich sicher sind, sind wir uns sicher. Beachten Sie bitte, dass keine Rückerstattung möglich ist.',
+		ONLY_PERCENTAGE_OF_TOTAL: 'Nur {0} % des Gesamtbetrags',
 		CHOSEN_BY_TRAVELERS: 'Gewählt von Hunderten Reisenden letzte Woche',
 		HEADOUT_PROTECTS: 'headout SCHÜTZT',
 	},
