@@ -30,6 +30,7 @@ const scrollButtonStyles = ({
 		borderTop: '1px solid core.primary.black',
 		width: 'fit-content',
 		transition: 'bottom 0.3s ease-in-out',
+		cursor: 'pointer',
 
 		display: 'flex',
 		alignItems: 'center',
