@@ -69,3 +69,5 @@ export interface ICurrency {
 	precision: number;
 	currency: string;
 }
+
+export const USD_CURRENCY_CODE = 'USD';

@@ -2254,4 +2254,5 @@ export const SV = {
 		SEAT_NAVIGATION: 'Sittplats {0} av {1}',
 		VIEW_FROM_SEAT: 'Vy från sittplatsen',
 	},
+	CURRENCY_TOOLTIP: 'Priserna visas i USD ($). Ändra valuta här.',
 };

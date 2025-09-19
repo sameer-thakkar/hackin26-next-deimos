@@ -95,6 +95,16 @@ const UniversalSearch = dynamic(
 	{ ssr: false },
 );
 
+const CurrencyDisclaimerTooltip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CurrencyDisclaimerTooltip' */ 'Containers/common/CurrencyDisclaimerTooltip'
+		).then(mod => mod.CurrencyDisclaimerTooltip),
+	{
+		ssr: false,
+	},
+);
+
 const transparentBgGradient = `linear-gradient(180deg,rgb(0 0 0 / 60%) -28.88%,rgba(0,0,0,0) 100%);`;
 const StyledMobileHeader = styled.header<{
 	$transparentBg?: boolean;
@@ -594,6 +604,7 @@ class HeaderElements extends React.Component<
 			SHOW_CONTENT_PAGE_HASH,
 			location,
 		);
+
 		return (
 			<StyledMobileHeader
 				className={classNames('mobile-header', className)}
@@ -697,6 +708,7 @@ class HeaderElements extends React.Component<
 										{currency}
 									</span>
 								</Conditional>
+								<CurrencyDisclaimerTooltip isMobile />
 							</HeaderElementSection>
 						</Conditional>
 					</div>

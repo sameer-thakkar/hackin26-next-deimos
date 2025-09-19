@@ -2272,4 +2272,6 @@ export const RU = {
 		SEAT_NAVIGATION: 'Место {0} из {1}',
 		VIEW_FROM_SEAT: 'Вид с вашего места',
 	},
+	CURRENCY_TOOLTIP:
+		'Вы смотрите цены в долларах США ($). Поменяйте валюту здесь.',
 };

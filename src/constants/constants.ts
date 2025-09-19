@@ -1003,6 +1003,8 @@ export const BROADWAY_ACCORDION = {
 };
 
 export const RESERVATION_SESSION_STORAGE_KEY = 'reservationSessions';
+export const CURRENCY_TOOLTIP_LOCAL_STORAGE_KEY =
+	'currency-tooltip-disclaimer-shown';
 
 export const UNIT_ABBREVIATIONS = ['K', 'M', 'B', 'T'];
 
@@ -4180,3 +4182,5 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
 
 export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
+
+export const MEXICO_COUNTRY_CODE = 'MX';

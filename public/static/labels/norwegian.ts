@@ -2242,4 +2242,5 @@ export const NO = {
 		SEAT_NAVIGATION: 'Plass {0} av {1}',
 		VIEW_FROM_SEAT: 'Utsikt fra plassen',
 	},
+	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Du kan bytte valuta her.',
 };

@@ -3873,4 +3873,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Vistas generadas por IA que dan una vista precisa.',
 	},
+	CURRENCY_TOOLTIP:
+		'Estás viendo los precios en USD ($). Cambia de moneda aquí.',
 };

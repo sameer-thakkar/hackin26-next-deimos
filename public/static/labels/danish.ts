@@ -2258,4 +2258,5 @@ export const DA = {
 		SEAT_NAVIGATION: 'Plads {0} af {1}',
 		VIEW_FROM_SEAT: 'Udsyn fra pladsen',
 	},
+	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Skift valuta her.',
 };

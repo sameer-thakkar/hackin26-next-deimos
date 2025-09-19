@@ -2275,4 +2275,5 @@ export const PL = {
 		SEAT_NAVIGATION: 'Miejsce {0} z {1}',
 		VIEW_FROM_SEAT: 'Widok z miejsca',
 	},
+	CURRENCY_TOOLTIP: 'Widzisz ceny w USD ($). Zmień walutę tutaj.',
 };

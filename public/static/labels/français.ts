@@ -3584,4 +3584,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Vues générées par IA offrant un aperçu précis.',
 	},
+	CURRENCY_TOOLTIP:
+		'Les prix sont affichés en dollars américains ($). Changez la devise ici.',
 };

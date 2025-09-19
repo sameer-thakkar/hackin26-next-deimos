@@ -3901,4 +3901,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Vistas geradas por IA para uma prévia precisa.',
 	},
+	CURRENCY_TOOLTIP:
+		'Você está vendo os preços em USD ($). Mude a moeda aqui.',
 };

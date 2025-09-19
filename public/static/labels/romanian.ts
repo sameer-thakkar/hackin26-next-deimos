@@ -2274,4 +2274,6 @@ export const RO = {
 		SEAT_NAVIGATION: 'Locul {0} din {1}',
 		VIEW_FROM_SEAT: 'Vedere de la loc',
 	},
+	CURRENCY_TOOLTIP:
+		'Vizualizați prețurile în USD ($). Schimbați moneda aici.',
 };

@@ -3499,6 +3499,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point at checkout.',
+	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
 };
 
 export const EN = {

@@ -2259,4 +2259,6 @@ export const TR = {
 		SEAT_NAVIGATION: 'Koltuk: {0} / {1}',
 		VIEW_FROM_SEAT: 'Koltuktan sahne görüşü',
 	},
+	CURRENCY_TOOLTIP:
+		'Fiyatları USD ($) cinsinden görüntülüyorsunuz. Para birimini buradan değiştirin.',
 };

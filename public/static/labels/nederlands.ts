@@ -3280,4 +3280,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Stoelzicht via AI, een nauwkeurige weergave.',
 	},
+	CURRENCY_TOOLTIP:
+		'Je bekijkt de prijzen in USD ($). Wissel hier van valuta.',
 };

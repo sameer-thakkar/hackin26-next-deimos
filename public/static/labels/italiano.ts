@@ -3881,4 +3881,5 @@ export const IT = {
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Viste generate con IA per un’anteprima accurata.',
 	},
+	CURRENCY_TOOLTIP: 'Il prezzo che vedi è in USD ($). Cambia la valuta qui.',
 };

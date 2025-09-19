@@ -3814,4 +3814,6 @@ export const DE = {
 		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
 			'Sitzansichten per KI – eine genaue Vorschau.',
 	},
+	CURRENCY_TOOLTIP:
+		'Sie sehen die Preise in USD ($). Ändern Sie die Währung hier.',
 };

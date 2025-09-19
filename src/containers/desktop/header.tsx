@@ -86,10 +86,29 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const UniversalSearch = dynamic(
-	() => import('Containers/desktop/universalSearch'),
+	() =>
+		import(
+			/* webpackChunkName: 'UniversalSearch' */
+			'Containers/desktop/universalSearch'
+		),
 );
 const CategoriesDropdownInformation = dynamic(
-	() => import('Containers/desktop/categoriesDropdownInformation'),
+	() =>
+		import(
+			/* webpackChunkName: 'CategoriesDropdownInformation' */
+			'Containers/desktop/categoriesDropdownInformation'
+		),
+	{
+		ssr: false,
+	},
+);
+
+const CurrencyDisclaimerTooltip = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'CurrencyDisclaimerTooltip' */
+			'Containers/common/CurrencyDisclaimerTooltip'
+		).then(mod => mod.CurrencyDisclaimerTooltip),
 	{
 		ssr: false,
 	},
@@ -1129,7 +1148,7 @@ class HeaderElements extends React.Component<
 												: languageCurrencySelectorLightStylesOverride
 										}
 									/>
-
+									<CurrencyDisclaimerTooltip />
 									<DropdownContainer
 										className={`currency-language-selector ${
 											!showLanguageDropdown
