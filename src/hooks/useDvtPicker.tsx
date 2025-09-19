@@ -30,9 +30,10 @@ import {
 } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { BOOKING_FLOW_SUBSTAGE } from 'Constants/constants';
 
 export const useDvtPicker = () => {
-	const { query } = useRouter();
+	const { query, asPath } = useRouter();
 	const {
 		id,
 		variantId: variantIdFromQuery,
@@ -236,6 +237,9 @@ export const useDvtPicker = () => {
 					pricing,
 					time: startTime,
 					fallbackToBookingTime,
+					retainSelectionMap: asPath.includes(
+						`/${BOOKING_FLOW_SUBSTAGE.PAX}`,
+					),
 					tourId:
 						tourId ?? selectedTourId
 							? Number(selectedTourId)
