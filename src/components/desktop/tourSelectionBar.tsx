@@ -26,7 +26,6 @@ import {
 	getPriceProfile,
 	getSelectSlotDateTime,
 } from 'Utils/bookingUtils';
-import { getLocalisedPrice } from 'Utils/currencyUtils';
 import { formatTimeSuffix } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getPriceTag } from 'Utils/pricingUtils';
@@ -147,7 +146,6 @@ type TourSelectionBarElementsProps = {
 	clickToActionLoadingState?: boolean;
 	containerClassName?: string;
 	disableScroll?: boolean;
-	showPricePerPerson?: boolean;
 	priceTag: any;
 	currency: any;
 	lang: string;
@@ -183,10 +181,7 @@ const TourSelectionBarElements = ({
 	clickToActionLoadingState = false,
 	containerClassName = '',
 	disableScroll = false,
-	showPricePerPerson,
-	priceTag,
 	lang,
-	currency,
 	callToActionText = strings.NEXT,
 	ctaWidth,
 	showPax,
@@ -324,19 +319,6 @@ const TourSelectionBarElements = ({
 						</Conditional>
 					</TextBlock>
 				</SelectionDetails>
-				<Conditional if={showPricePerPerson && priceTag}>
-					<PayableSection>
-						<div className='info'>{strings.PAYABLE_PER_PERSON}</div>
-						<div className='per-person-price'>
-							{priceTag &&
-								getLocalisedPrice(
-									priceTag.price,
-									currency,
-									lang,
-								)}
-						</div>
-					</PayableSection>
-				</Conditional>
 				<ButtonWrapper $width={ctaWidth}>
 					<Button
 						as={'anchor'}

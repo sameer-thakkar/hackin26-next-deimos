@@ -1060,9 +1060,6 @@ const SelectScreen = ({
 					hasSingleVariant={hasSingleVariant}
 					selectedTime={selectedTime}
 					isSingleTime={isSingleTime}
-					showPricePerPerson={
-						showFilters && isGuidedTourFlow(product)
-					}
 					displaySelection={
 						product?.flowType !== BOOKING_FLOW_TYPE.SEATMAP
 					}
