@@ -345,7 +345,7 @@ export const FlexibleCancellationToggle = ({
 		);
 
 		if (selectRefund) {
-			router.push(
+			router.replace(
 				{
 					pathname: router.pathname,
 					query: {
@@ -360,7 +360,7 @@ export const FlexibleCancellationToggle = ({
 			);
 		} else {
 			const { flexibleCancellation, ...otherQueryParams } = router.query;
-			router.push(
+			router.replace(
 				{
 					pathname: router.pathname,
 					query: otherQueryParams,
