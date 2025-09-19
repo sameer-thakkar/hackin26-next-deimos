@@ -108,3 +108,5 @@ export const NonComboPageRescheduleSelection = memo(
 		);
 	},
 );
+
+NonComboPageRescheduleSelection.displayName = 'NonComboPageRescheduleSelection';

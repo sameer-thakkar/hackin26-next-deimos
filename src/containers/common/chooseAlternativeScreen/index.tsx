@@ -151,7 +151,7 @@ const ChooseAlternativePage = ({
 	);
 
 	const redirectToBookingDetails = useCallback(() => {
-		const bookingDetailsUrl = `/manage-booking/${bookingId}/?emailId=${email}`;
+		const bookingDetailsUrl = `/manage-booking?bookingId=${bookingId}&emailId=${email}&secureBookingId=${secureBookingId}`;
 
 		// Router push is not loading the header for some reason. Hence using window.location. Router push is a fallback here
 		if (typeof window !== 'undefined') {
