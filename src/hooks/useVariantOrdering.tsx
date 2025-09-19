@@ -399,14 +399,11 @@ export const useVariantOrdering = ({
 			} else if (!a.offer && b.offer) {
 				return 1; // a > b
 			} else if ((a.offer && b.offer) || (!a.offer && !b.offer)) {
-				const { price: priceOfA }: any = getPriceTag(
-					a.inventory,
-					currency,
-				);
-				const { price: priceOfB }: any = getPriceTag(
-					b.inventory,
-					currency,
-				);
+				const { price: priceOfA, discount: discountA }: any =
+					getPriceTag(a.inventory, currency);
+				const { price: priceOfB, discount: discountB }: any =
+					getPriceTag(b.inventory, currency);
+
 				// if same price then sort according to start time
 				if (priceOfA === priceOfB) {
 					const aStartTime = a.scheduleInventory?.startTime;
@@ -414,6 +411,10 @@ export const useVariantOrdering = ({
 
 					if (aStartTime < bStartTime) {
 						return -1;
+					}
+
+					if (aStartTime === bStartTime) {
+						return discountB - discountA;
 					}
 
 					return 1;
@@ -432,10 +433,18 @@ export const useVariantOrdering = ({
 				if (proximityComparison !== 0) {
 					return proximityComparison;
 				} else {
-					const { price: priceOfA = 0 }: any =
-						getPriceTag(a.inventory, currency) ?? {};
-					const { price: priceOfB = 0 }: any =
-						getPriceTag(b.inventory, currency) ?? {};
+					const {
+						price: priceOfA = 0,
+						discount: discountA = 0,
+					}: any = getPriceTag(a.inventory, currency) ?? {};
+					const {
+						price: priceOfB = 0,
+						discount: discountB = 0,
+					}: any = getPriceTag(b.inventory, currency) ?? {};
+
+					if (priceOfA === priceOfB) {
+						return discountB - discountA;
+					}
 
 					return priceOfA - priceOfB;
 				}
