@@ -1039,7 +1039,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATUM',
-		SHOWTIME: 'SHOWTIME',
+		TIME: 'Tijd',
 		PREFERENCE: 'VOORKEUR',
 		START_TIME: 'Aanvangstijd',
 	},

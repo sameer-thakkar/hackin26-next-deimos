@@ -867,7 +867,7 @@ export const TR = {
 	NOT_AVAILABLE: 'Mevcut değil',
 	SCREEN_TITLE: {
 		DATE: 'TARİH',
-		SHOWTIME: 'GÖSTERİ SAATİ',
+		TIME: 'Saat',
 		PREFERENCE: 'TERCİH',
 		START_TIME: 'BAŞLANGIÇ SAATİ',
 	},

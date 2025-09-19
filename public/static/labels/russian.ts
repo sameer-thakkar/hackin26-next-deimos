@@ -875,7 +875,7 @@ export const RU = {
 	NOT_AVAILABLE: 'Не доступно',
 	SCREEN_TITLE: {
 		DATE: 'Дата',
-		SHOWTIME: 'ВРЕМЯ СЕАНСА',
+		TIME: 'Время',
 		PREFERENCE: 'ПРЕДПОЧТЕНИЯ',
 		START_TIME: 'ВРЕМЯ НАЧАЛА',
 	},

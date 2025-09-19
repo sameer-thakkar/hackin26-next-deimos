@@ -1419,7 +1419,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'FECHA',
-		SHOWTIME: 'FUNCIÓN',
+		TIME: 'Horario',
 		PREFERENCE: 'TU PREFERENCIA',
 		START_TIME: 'Hora de inicio',
 	},

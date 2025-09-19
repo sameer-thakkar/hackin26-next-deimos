@@ -1382,7 +1382,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATA',
-		SHOWTIME: 'HORA DO ESPETÁCULO',
+		TIME: 'Hora',
 		PREFERENCE: 'PREFERÊNCIAS',
 		START_TIME: 'HORA DE INÍCIO',
 	},

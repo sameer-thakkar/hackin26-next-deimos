@@ -598,7 +598,7 @@ export const ZH_HANS = {
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日期',
-		SHOWTIME: '秀场时间',
+		TIME: '时间',
 		PREFERENCE: '偏好',
 	},
 

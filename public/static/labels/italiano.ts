@@ -1428,7 +1428,7 @@ export const IT = {
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATA',
-		SHOWTIME: 'ORARIO DELLO SHOW',
+		TIME: 'Orario',
 		PREFERENCE: 'PREFERENZA',
 		START_TIME: 'Orario di inizio',
 	},

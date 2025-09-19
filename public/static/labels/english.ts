@@ -1064,7 +1064,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATE',
-		SHOWTIME: 'SHOWTIME',
+		TIME: 'TIME',
 		PREFERENCE: 'PREFERENCE',
 		START_TIME: 'START TIME',
 	},

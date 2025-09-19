@@ -836,7 +836,7 @@ export const AR = {
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'التاريخ',
-		SHOWTIME: 'موعد العرض',
+		TIME: 'توقيت',
 		PREFERENCE: 'مفضل',
 		START_TIME: 'وقت البدء',
 	},

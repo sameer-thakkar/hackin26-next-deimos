@@ -859,7 +859,7 @@ export const NO = {
 	NOT_AVAILABLE: 'Ikke tilgjengelig',
 	SCREEN_TITLE: {
 		DATE: 'DATO',
-		SHOWTIME: 'FORESTILLINGSTID',
+		TIME: 'Tidspunkt',
 		PREFERENCE: 'PREFERANSE',
 		START_TIME: 'STARTTID',
 	},

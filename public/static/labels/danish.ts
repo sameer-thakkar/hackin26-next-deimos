@@ -863,7 +863,7 @@ export const DA = {
 	NOT_AVAILABLE: 'Ikke tilgængelig',
 	SCREEN_TITLE: {
 		DATE: 'DATO',
-		SHOWTIME: 'SHOWETS STARTTIDSPUNKT',
+		TIME: 'Klokkeslæt',
 		PREFERENCE: 'PRÆFERENCE',
 		START_TIME: 'STARTTIDSPUNKT',
 	},

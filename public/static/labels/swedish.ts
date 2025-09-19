@@ -865,7 +865,7 @@ export const SV = {
 	NOT_AVAILABLE: 'Ej tillgänglig',
 	SCREEN_TITLE: {
 		DATE: 'DATUM',
-		SHOWTIME: 'VISNINGSTID',
+		TIME: 'Tid',
 		PREFERENCE: 'PREFERENS',
 		START_TIME: 'STARTTID',
 	},

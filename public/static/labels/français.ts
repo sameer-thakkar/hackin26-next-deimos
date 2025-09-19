@@ -1214,7 +1214,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: 'DATE',
-		SHOWTIME: 'HORAIRES DU SPECTACLE',
+		TIME: 'Horaire',
 		PREFERENCE: 'PRÉFÉRENCE',
 		START_TIME: 'HEURE DE DÉBUT',
 	},

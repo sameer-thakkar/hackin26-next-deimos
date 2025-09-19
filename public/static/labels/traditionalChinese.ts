@@ -599,7 +599,7 @@ export const ZH_HANT = {
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日期',
-		SHOWTIME: '秀場時間',
+		TIME: '時間',
 		PREFERENCE: '偏好',
 	},
 

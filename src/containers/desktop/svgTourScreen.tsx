@@ -404,8 +404,7 @@ class SvgTourScreen extends React.Component<
 												isGrandPrixProduct
 													? strings.SCREEN_TITLE
 															.START_TIME
-													: strings.SCREEN_TITLE
-															.SHOWTIME
+													: strings.SCREEN_TITLE.TIME
 											}
 										/>
 										<TimeSelectorWrapper

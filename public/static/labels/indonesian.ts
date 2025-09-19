@@ -767,7 +767,7 @@ export const ID = {
 
 	SCREEN_TITLE: {
 		DATE: 'TANGGAL',
-		SHOWTIME: 'WAKTU PERTUNJUKAN',
+		TIME: 'Waktu',
 		PREFERENCE: 'PREFERENSI',
 	},
 

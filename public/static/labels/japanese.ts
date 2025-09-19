@@ -626,7 +626,7 @@ export const JA = {
 	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日付',
-		SHOWTIME: 'ショー時間',
+		TIME: '時間',
 		PREFERENCE: '好み',
 	},
 

@@ -641,7 +641,7 @@ export const KO = {
 
 	SCREEN_TITLE: {
 		DATE: '날짜',
-		SHOWTIME: '공연시간',
+		TIME: '시간',
 		PREFERENCE: '선호',
 		START_TIME: '시작 시간',
 	},

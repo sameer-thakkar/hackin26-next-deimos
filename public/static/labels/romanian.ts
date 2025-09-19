@@ -871,7 +871,7 @@ export const RO = {
 	NOT_AVAILABLE: 'Nu este disponibil',
 	SCREEN_TITLE: {
 		DATE: 'Data',
-		SHOWTIME: 'AFIȘARE ORĂ',
+		TIME: 'Ora',
 		PREFERENCE: 'PREFERINȚĂ',
 		START_TIME: 'ORA DE START',
 	},
