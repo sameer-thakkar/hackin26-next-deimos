@@ -1,4 +1,4 @@
-import type { MutableRefObject } from 'react';
+import { type MutableRefObject,useMemo } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -10,6 +10,7 @@ import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithToolt
 import { ToolTipWrapper } from 'Components/common/toolTip';
 import { overflowDisableWithEllipses } from 'Components/mobile/compactBookingItineraryCard/components/style';
 
+import { getFeeLabel } from 'Utils/breakupUtils';
 import { formatPrice } from 'Utils/gen';
 import { getTour } from 'Utils/pricingUtils';
 import { getRemValuesForStyling } from 'Utils/stylingUtils';
@@ -51,6 +52,11 @@ const Fees = styled.div<{ $isDesktop: boolean }>`
 const FeeText = styled(Fees)`
 	text-decoration: underline;
 	background-color: ${colors.WHITE};
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	max-width: 20rem;
+	margin-bottom: -2px;
 `;
 
 const FeeValue = styled(Fees)`
@@ -114,27 +120,54 @@ export const ComboAdditionalFees = ({
 	const isDesktop = !isMobile;
 	const Wrapper = showTooltipOnClick ? CustomStyledRow : Row;
 
+	const feeTypes = useMemo(() => {
+		const feeTypes: string[] = [];
+		tourFeesList.forEach(tourFee => {
+			if (tourFee.extraCharges.value <= 0) return;
+			if (feeTypes.includes(tourFee.extraCharges.name)) return;
+			feeTypes.push(tourFee.extraCharges.name);
+		});
+		return feeTypes.map(feeType => getFeeLabel(feeType));
+	}, [tourFeesList]);
+
 	const tooltipContent = (
 		<>
 			<Layout $showTooltipOnClick={showTooltipOnClick}>
-				<StyledBox>
-					<Text
-						role='heading'
-						textStyle='ui.label.large.heavy'
-						as='p'
-					>
-						{strings.FEE_TYPES.FEE}
-					</Text>
-				</StyledBox>
+				<Conditional if={feeTypes.length === 1}>
+					<StyledBox>
+						<Text
+							role='heading'
+							textStyle='ui.label.large.heavy'
+							as='p'
+						>
+							{feeTypes[0]}
+						</Text>
+					</StyledBox>
+				</Conditional>
 				{tourFeesList.map((breakupItem: any) => {
 					const {
 						tourId,
-						extraCharges: { value: extraChargesValue },
+						extraCharges: {
+							value: extraChargesValue,
+							name: feeName,
+						},
 					} = breakupItem;
 					const tour = getTour(pricing, tourId);
+					const feeLabel = getFeeLabel(feeName);
 
 					return (
 						<Conditional if={extraChargesValue !== 0} key={tourId}>
+							<Conditional if={feeTypes.length > 1}>
+								<StyledBox>
+									<Text
+										role='heading'
+										textStyle='ui.label.large.heavy'
+										as='p'
+									>
+										{feeLabel}
+									</Text>
+								</StyledBox>
+							</Conditional>
 							<PriceDetail
 								selection={getPrefixedTourName(tour)}
 								price={formatPrice(extraChargesValue, currency)}
@@ -170,9 +203,7 @@ export const ComboAdditionalFees = ({
 				hideOverflow
 				trackMultiple
 			>
-				<FeeText $isDesktop={isDesktop}>
-					{strings.FEE_TYPES.FEE}
-				</FeeText>
+				<FeeText $isDesktop={isDesktop}>{feeTypes.join(', ')}</FeeText>
 			</PriceBreakupItemTooltip>
 			<FeeValue $isDesktop={isDesktop}>
 				{formatPrice(totalFees, currency)}

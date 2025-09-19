@@ -2202,7 +2202,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		VENDOR_SERVICE_FEE: 'Vendor service fee',
 		INTREPID_MEUSEUM: 'Intrepid museum',
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
-		AUDIO_GUIDE_FEE: 'Audio guide fee',
+		AUDIO_GUIDE_FEE: 'Audio guide',
 		FEE: 'Booking fee',
 	},
 
