@@ -446,6 +446,7 @@ const BookingFlowRouteScreen = ({
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.USER_FIELDS_REVAMP,
 				hsid,
+				true,
 			) === VARIANTS.TREATMENT;
 		setIsUserFieldsRevampExperiment(isUserFieldsRevampExperiment);
 	}, [hsid]);

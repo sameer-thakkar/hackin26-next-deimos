@@ -238,7 +238,7 @@ const PhoneField = memo<PhoneFieldProps>(
 
 		useTrackErrorEvent({
 			error,
-			title: fieldName,
+			title: fieldData?.displayName,
 			value: getValues(fieldName),
 		});
 
@@ -449,7 +449,7 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 
 		useTrackErrorEvent({
 			error,
-			title: fieldName,
+			title: fieldData?.displayName,
 			value: getValues(fieldName),
 		});
 
