@@ -65,6 +65,7 @@ import { CvvTooltip } from '../paymentMethods/cvvTooltip';
 import type { TGetBookingRequestReturn } from '../productMainCheckout';
 
 import { useFetchAndUpdateBreakupStore } from './hooks/useFetchAndUpdateBreakupStore';
+import { useCardPaymentFieldErrorTracking } from './hooks/usePaymentFieldErrorTracking';
 import { ChallengeModal } from './challengeModal';
 import { FloatingPaymentField } from './floatingPaymentField';
 import type { TPaymentCard } from './interface';
@@ -156,6 +157,15 @@ const AdyenPaymentFields = ({
 	const isUnderCardCurrencyChargeExperimentRef = useRef(
 		!!cardCurrencyChargeExperiment,
 	);
+
+	// Error tracking for all payment fields
+	useCardPaymentFieldErrorTracking({
+		cardNumberFieldError: adyenFieldErrors[ADYEN.FIELD_TYPE.CARD_NUMBER],
+		expiryFieldError: adyenFieldErrors[ADYEN.FIELD_TYPE.EXPIRY_DATE],
+		cvvFieldError: adyenFieldErrors[ADYEN.FIELD_TYPE.CVV],
+		cardHolderNameError,
+		cardHolderName: paymentCard.cardHolderName,
+	});
 
 	useEffect(() => {
 		isUnderCardCurrencyChargeExperimentRef.current =

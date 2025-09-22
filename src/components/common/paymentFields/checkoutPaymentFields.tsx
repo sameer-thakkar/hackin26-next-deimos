@@ -62,6 +62,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 import { CvvTooltip } from '../paymentMethods/cvvTooltip';
 
 import { useFetchAndUpdateBreakupStore } from './hooks/useFetchAndUpdateBreakupStore';
+import { useCardPaymentFieldErrorTracking } from './hooks/usePaymentFieldErrorTracking';
 import { useIsSaveCardSupportedForBrand } from './saveCardCheckbox/hook/useIsSaveCardSupported';
 import { SaveCardCheckbox } from './saveCardCheckbox/saveCardCheckbox';
 import { FloatingPaymentField } from './floatingPaymentField';
@@ -134,6 +135,15 @@ const CheckoutPaymentFields = ({
 		isUnderCardCurrencyChargeExperimentRef.current =
 			!!cardCurrencyChargeExperiment;
 	}, [cardCurrencyChargeExperiment]);
+
+	// Error tracking for all payment fields
+	useCardPaymentFieldErrorTracking({
+		cardNumberFieldError,
+		expiryFieldError,
+		cvvFieldError,
+		cardHolderNameError,
+		cardHolderName: paymentCard.cardHolderName,
+	});
 
 	useEffect(() => {
 		cardBinFromStoreRef.current = cardBinFromStore;
