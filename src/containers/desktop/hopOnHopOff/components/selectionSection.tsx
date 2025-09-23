@@ -38,6 +38,7 @@ interface SelectionSectionProps {
 	onVariantSelect: () => void;
 	highlightTimeSelection: boolean;
 	toggleHighlightTimeSelection: (shouldHighlight: boolean) => void;
+	clickToActionLoadingState?: boolean;
 }
 
 export const SelectionSection = ({
@@ -48,6 +49,7 @@ export const SelectionSection = ({
 	onVariantSelect,
 	toggleHighlightTimeSelection,
 	highlightTimeSelection,
+	clickToActionLoadingState = false,
 }: SelectionSectionProps) => {
 	const { selectedTourId, selectedDate, selectedTime, filterValue } =
 		useDvtPicker();
@@ -193,6 +195,7 @@ export const SelectionSection = ({
 						displaySelection
 						selectedDateFormat='ddd, MMM DD'
 						callToActionText={getBookButtonText()}
+						clickToActionLoadingState={clickToActionLoadingState}
 						onClick={() => handleNextClick('Tour Selection Bar')}
 					/>
 				</Conditional>

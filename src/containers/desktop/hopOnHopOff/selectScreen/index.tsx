@@ -181,6 +181,7 @@ const HopOnHopOffSelectScreen = () => {
 		onCheckoutClick,
 		onLiveInventoryModalClose,
 		showLiveInventoryPopup,
+		isLiveInventoryCheckInProgress,
 	} = useDvtCheckoutRouting({
 		id: id as string,
 		scrollToTour,
@@ -243,6 +244,7 @@ const HopOnHopOffSelectScreen = () => {
 					highlightTimeSelection={highlightTimeSelection}
 					toggleHighlightTimeSelection={toggleHighlightTimeSelection}
 					onSectionViewed={onSectionViewed}
+					clickToActionLoadingState={isLiveInventoryCheckInProgress}
 				/>
 			</SelectPageWrapper>
 		</Box>

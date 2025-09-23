@@ -204,6 +204,7 @@ interface ContentSectionProps {
 	highlightTimeSelection: boolean;
 	toggleHighlightTimeSelection: (shouldHighlight: boolean) => void;
 	onSectionViewed: (sectionName: string) => void;
+	clickToActionLoadingState?: boolean;
 }
 
 const ContentSection = ({
@@ -212,6 +213,7 @@ const ContentSection = ({
 	onVariantSelect,
 	highlightTimeSelection,
 	toggleHighlightTimeSelection,
+	clickToActionLoadingState = false,
 }: ContentSectionProps) => {
 	const { query } = useRouter();
 	const { id } = query;
@@ -266,6 +268,7 @@ const ContentSection = ({
 				onVariantSelect={onVariantSelect}
 				highlightTimeSelection={highlightTimeSelection}
 				toggleHighlightTimeSelection={toggleHighlightTimeSelection}
+				clickToActionLoadingState={clickToActionLoadingState}
 			/>
 			<Conditional if={!isHeadoutHost(host)}>
 				<DetailsSection
