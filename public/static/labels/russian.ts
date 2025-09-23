@@ -7,6 +7,7 @@ export const RU = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: '{0} - лучшие впечатления',
 	},
+	OFF_PERCENT: 'Скидка {0}%',
 	CITY_PAGE_TOP_EXP: 'Лучшие впечатления',
 	CITY_PAGE_TOP_ATTR: 'Главные достопримечательности',
 	TOP_10_TRENDING_THINGS_TO_DO: '10 популярных мероприятий',

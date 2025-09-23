@@ -7,6 +7,7 @@ export const TR = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: '{0} şehrindeki en popüler deneyimler',
 	},
+	OFF_PERCENT: '%{0} indirim',
 	CITY_PAGE_TOP_EXP: 'En popüler deneyimler',
 	CITY_PAGE_TOP_ATTR: 'En popüler yerler',
 	TOP_10_TRENDING_THINGS_TO_DO: 'En popüler 10 etkinlik',

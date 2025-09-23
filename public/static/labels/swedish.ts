@@ -7,6 +7,7 @@ export const SV = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'De bästa upplevelserna i {0}',
 	},
+	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_EXP: 'De bästa upplevelserna',
 	CITY_PAGE_TOP_ATTR: 'De bästa sevärdheterna',
 	TOP_10_TRENDING_THINGS_TO_DO: 'Topp 10 trending saker att göra',

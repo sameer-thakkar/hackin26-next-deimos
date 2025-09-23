@@ -7,6 +7,8 @@ export const NO = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'De beste opplevelsene i {0}',
 	},
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Velg ett av alternativene nedenfor',
+	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_EXP: 'De beste opplevelsene',
 	CITY_PAGE_TOP_ATTR: 'De beste attraksjonene',
 	TOP_10_TRENDING_THINGS_TO_DO: 'De 10 beste tingene å gjøre',

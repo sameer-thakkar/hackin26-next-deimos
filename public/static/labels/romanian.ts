@@ -7,6 +7,7 @@ export const RO = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Experiențe de top în {0}',
 	},
+	OFF_PERCENT: '{0}% reducere',
 	CITY_PAGE_TOP_EXP: 'Experiențe de top ',
 	CITY_PAGE_TOP_ATTR: 'Atracții de top',
 	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 activități în tendințe',

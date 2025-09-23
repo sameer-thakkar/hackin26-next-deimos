@@ -7,6 +7,7 @@ export const DA = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'De mest populære oplevelser i {0}',
 	},
+	OFF_PERCENT: '{0}% rabat',
 	CITY_PAGE_TOP_EXP: 'De mest populære oplevelser',
 	CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
 	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 trending ting at lave',

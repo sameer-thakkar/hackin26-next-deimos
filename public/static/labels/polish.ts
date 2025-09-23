@@ -7,6 +7,7 @@ export const PL = {
 	CTP_CFP_TOP_EXP_IN_CITY: {
 		title: 'Najlepsze aktywności w: {0}',
 	},
+	OFF_PERCENT: '{0}% zniżki',
 	CITY_PAGE_TOP_EXP: 'Popularne aktywności',
 	CITY_PAGE_TOP_ATTR: 'Popularne atrakcje',
 	TOP_10_TRENDING_THINGS_TO_DO: '10 najpopularniejszych aktywności',
