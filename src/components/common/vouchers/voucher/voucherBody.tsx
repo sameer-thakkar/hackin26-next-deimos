@@ -310,39 +310,25 @@ const VoucherBody = ({
 						{tourGroupHeadingDisplay}
 					</NewLH2>
 					<Conditional if={tourName && tourName?.length > 0}>
-						<div
+						<Text
+							textStyle={'ui.label.medium'}
+							color='semantic.text.grey.3'
 							className={css({
-								display: 'flex',
-								flexDirection: 'row',
-								alignItems: 'center',
-								marginTop: '4px',
+								fontSize: '15px',
+								display: 'inline',
 							})}
 						>
-							<Text
-								textStyle={'ui.label.medium'}
-								color='semantic.text.grey.3'
-								className={cx(
-									'tour-name',
-									css({ fontSize: '15px' }),
-								)}
-							>
-								{`${strings.VOUCHER.SELECTED_OPTION}`}
-							</Text>
+							{`${strings.VOUCHER.SELECTED_OPTION}: `}
 							<Text
 								data-testid='qaid-tour-name'
-								textStyle={'ui.label.medium'}
-								color='semantic.text.grey.3'
-								className={cx(
-									'tour-name',
-									css({
-										fontSize: '15px',
-										fontWeight: '500',
-									}),
-								)}
+								className={css({
+									fontWeight: '500',
+									display: 'inline',
+								})}
 							>
-								{`: ${tourName}`}
+								{tourName}
 							</Text>
-						</div>
+						</Text>
 					</Conditional>
 				</div>
 
