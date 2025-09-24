@@ -5,7 +5,6 @@ import { withRouter } from 'next/router';
 import classNames from 'classnames';
 
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
-import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentCityCode } from 'Utils/stateUtils';
@@ -63,26 +62,19 @@ const CommonHeader = (props: any) => {
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
 
-	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
-		pageType: currentPage,
-		cityCode,
-		paramLang: lang,
-	});
-
 	const isCityPage = isCityPageUrl(location.pathname);
-	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
 
 	const isHomePage = isHomePageUrl(location.pathname);
 	const isExperiencePage = isExperiencePageUrl(location.pathname);
 	const [transparentBar, setTransparentBar] = useState(
-		isHomePage || isExperiencePage || isCityPageRevamped,
+		isHomePage || isExperiencePage || isCityPage,
 	);
 	const [isAtTop, setIsAtTop] = useState(true);
 
 	const isDesktop = PlatformUtils.isDesktop();
 
 	useEffect(() => {
-		if (!isHomePage && !isExperiencePage && !isCityPageRevamped) {
+		if (!isHomePage && !isExperiencePage && !isCityPage) {
 			setTransparentBar(false);
 			return;
 		}
@@ -116,7 +108,7 @@ const CommonHeader = (props: any) => {
 		return () => {
 			observer.disconnect();
 		};
-	}, [isHomePage, isExperiencePage, isCityPageRevamped]);
+	}, [isHomePage, isExperiencePage, isCityPage]);
 
 	useEffect(() => {
 		const checkIfAtTop = () => {
@@ -153,7 +145,7 @@ const CommonHeader = (props: any) => {
 			transparentBar={transparentBar}
 			headerClassName={classNames({
 				'header--transparent': transparentBar,
-				'revamped-header-container': isCityPageRevamped,
+				'revamped-header-container': isCityPage,
 			})}
 			isAtTop={isAtTop}
 		/>

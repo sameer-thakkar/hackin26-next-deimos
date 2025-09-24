@@ -2,8 +2,12 @@ import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Error from 'pages/_error';
+import type { TCitySection } from 'Zustand/slices/citySections/types';
 
 import { renderError } from 'Server/errors';
+
+import { ComponentRegistry } from 'Containers/mobile/cityPage/componentRegistry';
+import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from 'Containers/mobile/cityPage/constants';
 
 import { BrandLoader } from 'Components/common/brandLoader';
 
@@ -15,7 +19,9 @@ import {
 	getOGImageParams,
 	getTitle,
 } from 'Utils/citiesFeedPage';
-import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
+import { processSectionDataLoading } from 'Utils/cityPageUtils';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { getApiCurrencyParameter } from 'Utils/fetchUtils';
 import { getSanitizedCityName } from 'Utils/gen';
 import { saveEntitiesToLocalStorage } from 'Utils/localStorageUtils';
 import { getFaqSlicesScriptMeta } from 'Utils/metaTagUtils';
@@ -24,11 +30,11 @@ import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
 	getCitiesMap,
-	getCollectionCardById,
-	getCollectionCardIdsByCityCode,
 	getCurrentCity,
+	getCurrentCurrency,
 	getCurrentLanguageCode,
 	getDeviceType,
+	getHost,
 } from 'Utils/stateUtils';
 import {
 	getApiString,
@@ -45,36 +51,22 @@ import {
 } from 'Thunks/categories';
 import { fetchNearByCities } from 'Thunks/city';
 import { fetchCollections } from 'Thunks/collections';
-import { fetchCollectionsByCityCode } from 'Thunks/collectionsList';
 import { fetchPersonasByCity } from 'Thunks/persona';
-import {
-	fetchProductCardsByCityCode,
-	fetchProductCardsByCollectionId,
-	fetchProductList,
-} from 'Thunks/productList';
+import { fetchProductList } from 'Thunks/productList';
 import { fetchReviewsByCity } from 'Thunks/review';
 import { changeCity } from 'Actions/city';
 import { changePage } from 'Actions/page';
 
 import {
 	BANNERS_PLATFORM,
-	CITIES,
-	CITY_FILTER_TYPE,
-	CITY_PAGE_APIS_INITIAL_OFFSET,
 	DEVICE_TYPE,
-	DUBAI_FOOD_TOURS_COLLECTION,
 	LFC_SLICE_TYPES,
-	NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP,
-	NEW_EXPERIENCES_CARD_COUNT,
+	LOG_CATEGORIES,
+	LOG_LEVELS,
 	PAGE_TYPE,
 	RECENTLY_VIEWED_ENTITIES,
 	SEARCH_ENTITY_TYPE,
 	SORT_TYPE,
-	TOFU_CITY_PAGE_COLLECTIONS_DATA,
-	TOFU_EXPERIENCES_COLLECTIONS,
-	TOP_ATTRACTIONS_COUNT,
-	TOP_EXPERIENCES_COUNT,
-	TOP_OFFERS_COUNT,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -84,12 +76,9 @@ const CitiesFeedPageDesktop = dynamic(
 		loading: () => <BrandLoader isLoading />,
 	},
 );
-const CitiesFeedPageMobile = dynamic(
-	() => import('Containers/mobile/citiesFeedPage'),
-	{
-		loading: () => <BrandLoader isLoading />,
-	},
-);
+const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
+	loading: () => <BrandLoader isLoading />,
+});
 
 const CityPage = (props: any) => {
 	const { error, statusCode } = props;
@@ -136,11 +125,20 @@ const CityPage = (props: any) => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...componentProps} />
 	) : (
-		<CitiesFeedPageMobile {...componentProps} />
+		<CityPageMobile {...componentProps} />
 	);
 };
 
 CityPage.getInitialProps = async (ctx: any) => {
+	const { store } = ctx;
+	const deviceType = getDeviceType(store.getState());
+	if (deviceType === DEVICE_TYPE.DESKTOP) {
+		return loadForDesktop(ctx);
+	}
+	return loadForMobile(ctx);
+};
+
+const loadForDesktop = async (ctx: any) => {
 	const {
 		store,
 		query,
@@ -168,6 +166,7 @@ CityPage.getInitialProps = async (ctx: any) => {
 	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
 	const { noIndex } = citiesMap?.[cityCode] || {};
 	const deviceType = getDeviceType(store.getState());
+	const host = getHost(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
@@ -238,90 +237,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 		store.dispatch(fetchPersonasByCity({ city: currentCityCode })),
 	];
 
-	const isRevampedCityPageBotFlow =
-		isBot &&
-		shouldShowRevampedCityPageFn({
-			pageType: PAGE_TYPE.CITY,
-			cityCode,
-			paramLang: lang,
-		});
-
-	if (isRevampedCityPageBotFlow) {
-		const customWidgets = TOFU_CITY_PAGE_COLLECTIONS_DATA.get(
-			cityCode?.toUpperCase(),
-		);
-
-		customWidgets?.forEach(widget => {
-			const { collectionId } = widget;
-
-			pagePromisesList.push(
-				store.dispatch(
-					fetchProductCardsByCollectionId({
-						collectionId,
-						limit: TOFU_EXPERIENCES_COLLECTIONS.has(collectionId)
-							? NEW_EXPERIENCES_CARD_COUNT
-							: TOP_EXPERIENCES_COUNT,
-						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-						sortType: SORT_TYPE.POPULARITY,
-					}),
-				),
-			);
-		});
-
-		pagePromisesList.push(
-			store.dispatch(
-				fetchProductCardsByCityCode({
-					limit: TOP_EXPERIENCES_COUNT,
-					offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-					cityCode: cityCode,
-					sortType: SORT_TYPE.POPULARITY,
-					filterType: CITY_FILTER_TYPE.COMBOS,
-				}),
-			),
-		);
-
-		pagePromisesList.push(
-			store.dispatch(
-				fetchProductCardsByCityCode({
-					limit: TOP_OFFERS_COUNT,
-					offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-					cityCode,
-					filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
-				}),
-			),
-		);
-
-		if (cityCode === CITIES.DUBAI) {
-			const collectionId = DUBAI_FOOD_TOURS_COLLECTION.collectionId;
-			pagePromisesList.push(
-				store.dispatch(
-					fetchProductCardsByCollectionId({
-						collectionId,
-						limit: TOP_EXPERIENCES_COUNT,
-						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-						sortType: SORT_TYPE.POPULARITY,
-					}),
-				),
-			);
-		}
-	}
-
-	const validNewCityLayoutCities =
-		NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP?.[lang];
-	const isValidNewLayoutCity = validNewCityLayoutCities?.includes(cityCode);
-
-	if (isValidNewLayoutCity) {
-		pagePromisesList.push(
-			store.dispatch(
-				fetchCollectionsByCityCode({
-					limit: `${TOP_ATTRACTIONS_COUNT}`,
-					offset: `${CITY_PAGE_APIS_INITIAL_OFFSET}`,
-					cityCode,
-				}),
-			),
-		);
-	}
-
 	const prismicLongFormUID = `city-${cityCode}`;
 	if (isServer && isBot) {
 		pagePromisesList.push(
@@ -336,32 +251,6 @@ CityPage.getInitialProps = async (ctx: any) => {
 
 	const promiseResponsesList = await Promise.all(pagePromisesList);
 
-	if (isRevampedCityPageBotFlow) {
-		const collectionIds = getCollectionCardIdsByCityCode(
-			store.getState(),
-			cityCode,
-		);
-
-		const collectionsArray = collectionIds.map((collectionId: any) =>
-			getCollectionCardById(store.getState(), collectionId),
-		);
-
-		const filteredCollections = collectionsArray
-			?.filter((collection: any) => !!collection?.subtext)
-			?.slice(0, 10);
-
-		const promises = filteredCollections.map((collection: any) =>
-			store.dispatch(
-				fetchProductCardsByCollectionId({
-					collectionId: `${collection.id}`,
-					limit: 4,
-				}),
-			),
-		);
-
-		await Promise.allSettled(promises);
-	}
-
 	const serverPrismicLongFormContent =
 		promiseResponsesList.find(result => !!result?.slices) ?? {};
 	const { slices } = serverPrismicLongFormContent;
@@ -372,6 +261,173 @@ CityPage.getInitialProps = async (ctx: any) => {
 		  )
 		: [];
 
+	return {
+		params: query,
+		cityCode,
+		serverPrismicLongFormContent,
+		prismicLongFormUID,
+		helmetFunctions: {
+			title: getTitle({ store, lang, host }),
+			canonicalUrl: getCanonicalUrl({ store, lang }),
+			metaDescription: getMetaDescription({ store, lang, host }),
+			openGraphImageParamters: getOGImageParams({
+				store,
+				lang,
+				url: currentUrl,
+				host,
+			}),
+			metaTags: getMetaTags({ store }),
+			currentUrl,
+			isNoIndex: noIndex,
+			scripts: [
+				...(faqSlices.length
+					? [getFaqSlicesScriptMeta({ slices: faqSlices })]
+					: []),
+			],
+		},
+	};
+};
+
+const loadForMobile = async (ctx: any) => {
+	const {
+		store,
+		query,
+		req,
+		res,
+		asPath,
+		pathname,
+		localizedStrings,
+		isBot,
+		zStore,
+	} = ctx;
+	/* PrePush Server Functions */
+	const citiesMap = getCitiesMap(store.getState());
+	const cityCode = getApiString(query.city);
+	const isServer = !!req;
+	const currency = getCurrentCurrency(store.getState());
+	const currencyParam = getApiCurrencyParameter(store.getState(), currency);
+
+	if (!citiesMap?.[cityCode]) {
+		return renderError(res, 404);
+	}
+
+	const location = getLocationObjectFromRouter(query, pathname, asPath);
+	const { city, lang, bypassCache = '' } = query;
+	const currentUrlPath = asPath.split('?')[0];
+	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+	const apiLang = getApiString(lang);
+	const correctLangUrl = citiesMap?.[cityCode]?.urlSlugs?.[apiLang];
+	const { noIndex } = citiesMap?.[cityCode] || {};
+
+	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+		if (normalizedCurrentPath !== normalizedCorrectUrl) {
+			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		}
+	}
+
+	/* PreRender Server Functions */
+	if (localizedStrings) {
+		strings.setContent({
+			default: localizedStrings,
+		});
+	}
+
+	const currentCityCode = getSanitizedCityName(city);
+
+	store.dispatch(changePage(PAGE_TYPE.CITY));
+	store.dispatch(changeCity({ cityCode: currentCityCode, context: ctx }));
+
+	// === LOAD CITY SECTIONS ===
+	try {
+		await zStore
+			.getState()
+			.loadCitySections(
+				currentCityCode,
+				lang,
+				'MOBILE_WEB',
+				currencyParam,
+			);
+	} catch (e) {
+		return renderError(res, 500);
+	}
+
+	const sections = zStore.getState().citySections[currentCityCode] || [];
+	if (!sections.length) {
+		return renderError(res, 500);
+	}
+
+	// === PROCESS SECTIONS DATA LOADING ===
+	const pagePromisesList: Promise<any>[] = [];
+
+	// Determine how many sections to preload (all for bots, limited for users)
+	const sectionsToProcess = sections.slice(
+		0,
+		!isBot ? CITY_PAGE_PRE_LOAD_SECTION_COUNT : sections.length,
+	);
+
+	// Process each section and create data loading promises
+	sectionsToProcess.forEach((section: TCitySection) => {
+		const { type } = section;
+		const component = ComponentRegistry[type];
+
+		// Only process sections that have a data loader
+		if (!component?.dataLoader) return;
+
+		const dataLoadingPromise = processSectionDataLoading(
+			section,
+			component,
+			currentCityCode,
+			lang,
+			currency,
+			store,
+			zStore,
+			isBot,
+		);
+
+		pagePromisesList.push(dataLoadingPromise);
+	});
+
+	// === LOAD PRISMIC LONGFORM CONTENT ===
+	let serverPrismicLongFormContent: any = {};
+	const prismicLongFormUID = `city-${cityCode}`;
+	if (isServer) {
+		pagePromisesList.push(
+			getPrismicSlicesFromApi({
+				uid: prismicLongFormUID,
+				lang,
+				bypassCache,
+				currentUrl,
+			})
+				.then(res => {
+					serverPrismicLongFormContent = res;
+				})
+				.catch(e => {
+					sendCoralogixLog({
+						title: `[City Page] Error fetching Prismic Slices`,
+						severity: LOG_LEVELS.ERROR as any,
+						methodName: 'CityPage.getInitialProps',
+						metaData: e,
+						category: LOG_CATEGORIES.API_ERROR,
+					});
+					return {};
+				}),
+		);
+	}
+
+	// Wait for all section data to load
+	await Promise.all(pagePromisesList);
+
+	// Extract FAQ slices for structured data
+	const { slices } = serverPrismicLongFormContent;
+	const faqSlices =
+		slices?.filter(
+			({ slice_type }: any) => slice_type === LFC_SLICE_TYPES.FAQ_ROW,
+		) || [];
+
+	// === RETURN PAGE PROPS ===
 	return {
 		params: query,
 		cityCode,

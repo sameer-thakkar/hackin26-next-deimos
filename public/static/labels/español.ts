@@ -2815,18 +2815,6 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagarás {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Pasea por sus calles, prueba macarons junto al Sena y visita la Torre Eiffel.',
-		DUBAI: 'Sube al Burj Khalifa, atraviesa el desierto, compra en los zocos y relájate en las playas.',
-		ROME: 'Tira una moneda en la Fontana di Trevi, visita el Coliseo y toma un helado en Plaza de España.',
-		SINGAPORE:
-			'Visita Marina Bay, prueba comida en los hawker centers y pasea por los jardines futuristas.',
-		BARCELONA:
-			'Conoce Las Ramblas y la Sagrada Familia y prueba las tapas bajo el sol del mediterráneo.',
-		LONDON: 'Cruza el Támesis hasta el Big Ben, explora museos de talla mundial y disfruta de fish and chips en pubs históricos.',
-		FLORENCE:
-			'Admira las obras maestras del Renacimiento en la Galería Uffizi, sube al Duomo y saborea el vino toscano en encantadoras plazas.',
-	},
 	BEST_SEATS: 'Los mejores asientos próximos de esta sección',
 
 	// POI Additional Info Banner
@@ -3808,7 +3796,18 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
 	SEATS_INFO: 'Información sobre los asientos',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Más de {0} reservas en un mes',
+		SEE_MORE: 'Ver {0} más',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Descubre las mejores experiencias',
+	},
+	TIPS_TRICKS_AND_MORE: 'Consejos, trucos y mucho más',
+	SAVE_AT_LEAST_10: 'Al menos un 10 % de descuento',
+	TOP_OFFERS: 'Mejores ofertas',
+	GUARANTEED_SAVINGS: 'Ahorro garantizado',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Reunirse en en:',
 

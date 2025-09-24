@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import Conditional from 'Components/common/conditional';
@@ -7,10 +7,16 @@ import { toBase64 } from 'Components/common/image/util';
 import { NewLH2 } from 'Components/common/localizedTags/localizedHeading2';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 
+import { trackEvent } from 'Utils/analytics';
 import { getDownloadAppAssets } from 'Utils/downloadAppAssets';
 import PlatformUtils from 'Utils/platformUtils';
 import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	STORE_TYPE,
+} from 'Constants/analytics';
 import { DOWNLOAD_APP_SECTION_BACKGROUND_IMAGE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -42,6 +48,13 @@ const DownloadAppSection = () => {
 	const dimensions = isMobile
 		? { width: 327, height: 327 }
 		: { width: 1200, height: 314 };
+
+	const trackAppStoreLinkClicked = useCallback((storeType: string) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.APP_STORE_LINK_CLICKED,
+			[ANALYTICS_PROPERTIES.STORE_TYPE]: storeType,
+		});
+	}, []);
 
 	return (
 		<div
@@ -83,6 +96,9 @@ const DownloadAppSection = () => {
 								rel='noopener noreferrer'
 								target='_blank'
 								href={APP_STORE_LINK}
+								onClick={() =>
+									trackAppStoreLinkClicked(STORE_TYPE.APPLE)
+								}
 							>
 								<Image
 									alt='Download iPhone app'
@@ -97,6 +113,9 @@ const DownloadAppSection = () => {
 								target='_blank'
 								href={PLAY_STORE_LINK}
 								className='playstore-link'
+								onClick={() =>
+									trackAppStoreLinkClicked(STORE_TYPE.GOOGLE)
+								}
 							>
 								<Image
 									alt='Download Android app'

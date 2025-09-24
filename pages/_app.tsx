@@ -11,6 +11,8 @@ import Cookies from 'js-cookie';
 import cookie, { setCookie } from 'nookies';
 /* eslint-disable-next-line no-restricted-imports */
 import { StyleSheetManager } from 'styled-components';
+import { createZStore } from 'Zustand/createStore';
+import { ZustandProvider } from 'Zustand/ZustandProvider';
 
 import { ToastProvider } from '@headout/eevee';
 
@@ -755,6 +757,7 @@ class AppElementsClass extends App<Props> {
 			isBot,
 			err,
 			localizedStrings,
+			zStore,
 		} = this.props as Record<string, any>;
 		const showComponent = !serverStatusCode;
 		const { showTimerPopUp, pageLoaded, hsidReady, showCookieBanner } =
@@ -877,124 +880,137 @@ class AppElementsClass extends App<Props> {
 			>
 				<QueryClientProvider client={queryClient}>
 					<Provider store={store}>
-						<ToastProvider>
-							<ExperimentProvider>
-								{this.getLanguageBasedGlobalStyling(lang)}
-								{(isCheckoutPage || isPaymentRetryPage) && (
-									<ReactSelectStyles />
-								)}
-								<AccessibilityGlobalStyle />
-								<GlobalFocusStyle />
-								<AquaGlobalStyleObject />
-								<Analytics host={host} />
-								<ProductCardProvider>
-									<Conditional if={hsidReady}>
-										<SiftAnalytics cookies={cookies} />
-									</Conditional>
-									<Conditional
-										if={
-											!isSignedIn(cookies) &&
-											!isBookingPage &&
-											!isPaymentRetryPage
-										}
-									>
-										<GoogleOneTapSignin />
-									</Conditional>
-									<Conditional if={!pageLoaded}>
-										<BrandLoader isLoading />
-									</Conditional>
-
-									<NotificationToast />
-									<ConditionalBiLinkBanner
-										showBiLinkBanner={
-											!isBiLinkGeneratorPage && pageLoaded
-										}
-										location={location}
-										setShowTimerPopUp={
-											this.setShowTimerPopUp
-										}
-									/>
-									<Conditional
-										if={pageLoaded && !hideCommonHeader}
-									>
-										<CommonHeader
-											currentPage={currentPage}
-										/>
-									</Conditional>
-
-									<ZendeskChat
-										isBot={isBot}
-										location={location}
-										isZendeskChatEnabled={
-											isZendeskChatEnabled
-										}
-									/>
-
-									<Conditional
-										if={showComponent && pageLoaded}
-									>
-										<main
-											key='content-main'
-											className={
-												PlatformUtils.isDesktop()
-													? headerClassDesktop
-													: headerClassMobile
+						<ZustandProvider initState={zStore}>
+							<ToastProvider>
+								<ExperimentProvider>
+									{this.getLanguageBasedGlobalStyling(lang)}
+									{(isCheckoutPage || isPaymentRetryPage) && (
+										<ReactSelectStyles />
+									)}
+									<AccessibilityGlobalStyle />
+									<GlobalFocusStyle />
+									<AquaGlobalStyleObject />
+									<Analytics host={host} />
+									<ProductCardProvider>
+										<Conditional if={hsidReady}>
+											<SiftAnalytics cookies={cookies} />
+										</Conditional>
+										<Conditional
+											if={
+												!isSignedIn(cookies) &&
+												!isBookingPage &&
+												!isPaymentRetryPage
 											}
-											// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-											ref={this.selfRef}
 										>
-											<Component
-												{...pageProps}
-												deviceType={deviceType}
-											/>
-										</main>
-									</Conditional>
-
-									<Conditional
-										if={!showComponent && serverStatusCode}
-									>
-										<Error
-											statusCode={serverStatusCode}
+											<GoogleOneTapSignin />
+										</Conditional>
+										<Conditional if={!pageLoaded}>
+											<BrandLoader isLoading />
+										</Conditional>
+										<NotificationToast />
+										<ConditionalBiLinkBanner
+											showBiLinkBanner={
+												!isBiLinkGeneratorPage &&
+												pageLoaded
+											}
 											location={location}
-											query={location?.query}
-											err={err}
-										/>
-									</Conditional>
-									<Conditional if={!isBiLinkGeneratorPage}>
-										<BiLinkPopup
-											showTimerPopUp={showTimerPopUp}
 											setShowTimerPopUp={
 												this.setShowTimerPopUp
 											}
 										/>
-									</Conditional>
-
-									<HasOffers key='has-offers' />
-
-									<Conditional
-										if={pageLoaded && !hideCommonFooter}
-									>
-										<Conditional if={!hideWhyHeadoutStrip}>
-											<WhyHeadoutStrip key='whyHeadoutStrip' />
+										<Conditional
+											if={pageLoaded && !hideCommonHeader}
+										>
+											<CommonHeader
+												currentPage={currentPage}
+											/>
 										</Conditional>
-										<Footer />
+
+										<ZendeskChat
+											isBot={isBot}
+											location={location}
+											isZendeskChatEnabled={
+												isZendeskChatEnabled
+											}
+										/>
+
+										<Conditional
+											if={showComponent && pageLoaded}
+										>
+											<main
+												key='content-main'
+												className={
+													PlatformUtils.isDesktop()
+														? headerClassDesktop
+														: headerClassMobile
+												}
+												// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+												ref={this.selfRef}
+											>
+												<Component
+													{...pageProps}
+													deviceType={deviceType}
+												/>
+											</main>
+										</Conditional>
+
+										<Conditional
+											if={
+												!showComponent &&
+												serverStatusCode
+											}
+										>
+											<Error
+												statusCode={serverStatusCode}
+												location={location}
+												query={location?.query}
+												err={err}
+											/>
+										</Conditional>
+										<Conditional
+											if={!isBiLinkGeneratorPage}
+										>
+											<BiLinkPopup
+												showTimerPopUp={showTimerPopUp}
+												setShowTimerPopUp={
+													this.setShowTimerPopUp
+												}
+											/>
+										</Conditional>
+
+										<HasOffers key='has-offers' />
+
+										<Conditional
+											if={pageLoaded && !hideCommonFooter}
+										>
+											<Conditional
+												if={!hideWhyHeadoutStrip}
+											>
+												<WhyHeadoutStrip key='whyHeadoutStrip' />
+											</Conditional>
+											<Footer />
+										</Conditional>
+										<ServiceWorker key='service-worker' />
+										<LoginModal location={location} />
+									</ProductCardProvider>
+									<Conditional
+										if={typeof window !== 'undefined'}
+									>
+										<HeadoutSessionIdSetterComponent />
 									</Conditional>
-									<ServiceWorker key='service-worker' />
-									<LoginModal location={location} />
-								</ProductCardProvider>
-								<Conditional if={typeof window !== 'undefined'}>
-									<HeadoutSessionIdSetterComponent />
-								</Conditional>
-								<div id='modal-root' />
-								<Clarity />
-								<Conditional if={!isDev}>
-									<ConsentBanner isPageLoaded={pageLoaded} />
-								</Conditional>
-								<Conditional if={!isSeatmapSelectPage}>
-									<PerformanceMonitor />
-								</Conditional>
-							</ExperimentProvider>
-						</ToastProvider>
+									<div id='modal-root' />
+									<Clarity />
+									<Conditional if={!isDev}>
+										<ConsentBanner
+											isPageLoaded={pageLoaded}
+										/>
+									</Conditional>
+									<Conditional if={!isSeatmapSelectPage}>
+										<PerformanceMonitor />
+									</Conditional>
+								</ExperimentProvider>
+							</ToastProvider>
+						</ZustandProvider>
 					</Provider>
 				</QueryClientProvider>
 			</StyleSheetManager>
@@ -1023,6 +1039,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const languageFromUrl = getLanguageFromUrl(location);
 	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
 	const { host } = req ? req.headers : window.location;
+	const zStore = createZStore();
 
 	if (cookieHSID) {
 		store.dispatch(setSandboxID({ hsid: cookieHSID }));
@@ -1302,6 +1319,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 				...ctx,
 				localizedStrings,
 				isBot: isUABot,
+				zStore,
 		  })
 		: {};
 
@@ -1379,6 +1397,12 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		}
 	}
 
+	const zStoreState = Object.fromEntries(
+		Object.entries(zStore.getState()).filter(
+			([_, v]) => typeof v !== 'function',
+		),
+	);
+
 	return {
 		lang,
 		pageProps: transformedPageProps,
@@ -1393,6 +1417,7 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 		isCookieBannerShown: cookieBanner !== 'false',
 		err: ctx.err,
 		experiments,
+		zStore: zStoreState,
 	};
 };
 

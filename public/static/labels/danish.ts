@@ -10,7 +10,7 @@ export const DA = {
 	OFF_PERCENT: '{0}% rabat',
 	CITY_PAGE_TOP_EXP: 'De mest populære oplevelser',
 	CITY_PAGE_TOP_ATTR: 'De vigtigste seværdigheder',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 trending ting at lave',
+	TOP_TRENDING_THINGS_TO_DO: 'Top {0} trending ting at lave',
 	ONE_EXP_TO_EXPLORE: '{0} oplevelse at udforske',
 	TOTAL_EXPS_TO_EXPLORE: '{0} oplevelser at udforske',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} måder at forelske sig i {1} på',
@@ -1918,15 +1918,6 @@ export const DA = {
 		SUFFIX: '{0} % rabat anvendt!',
 	},
 	USER_CURRENCY_PAYABLE: 'Du betaler {0}.',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Spadsér gennem de charmerende gader, nyd nogle lækre macarons ved Seinen, og oplev Eiffel-tårnets glitrende belysning.',
-		DUBAI: 'Nyd udsigten fra Burj Khalifa, oplev de gyldne ørkenbanker, gå på shoppetur i byens souks, og slap af på Jumeirah-strandene.',
-		ROME: 'Smid en mønt i Trevi-springvandet, udforsk Colosseum, og nyd en italiensk is på Den Spanske Trappe.',
-		SINGAPORE:
-			'Oplev Marina Bay, prøv den lækre streetfood i Hawker Centers, og se de fantastiske, futuristiske haver.',
-		BARCELONA:
-			'Gå en tur ned ad Las Ramblas, oplev den bemærkelsesværdige Segrada Familia, spis tapas, og nyd middelhavssolen.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjæl anbefalinger fra eksperter',
 	PLAN_YOUR_TRIP: 'Planlæg din rejse',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Din rejseguide til {0}',
@@ -1944,12 +1935,12 @@ export const DA = {
 	DAY_PLAN: 'DAGSPLAN',
 	CITY_IN_FOCUS: '{0} i fokus',
 	SAVE_AT_LEAST_10: 'Spar mindst 10 %',
-	TOP_OFFERS: 'De bedste tilbud',
+	TOP_OFFERS: 'Toptilbud',
 	GUARANTEED_SAVINGS: 'Garanterede besparelser',
 	TOP_OFFERS_TODAY: 'De bedste tilbud i dag',
 	DEAL_OR_NO_DEAL: 'Tilbud eller ej?',
 	EXPLORE_CITY_LIKE_LOCAL: 'Udforsk {0} som en lokal',
-	TIPS_TRICKS_AND_MORE: 'Tips, tricks og meget mere',
+	TIPS_TRICKS_AND_MORE: 'Tips og tricks',
 	BEST_SEATS: 'De bedste pladser ved siden af hinanden i denne sektion',
 	DETAILED_DUBAI_ITINERARY: 'Detaljeret {0} rejseplan',
 	FEEDBACK: {
@@ -2193,7 +2184,14 @@ export const DA = {
 		GUESTS_WORLDWIDE: 'gæster over hele verden',
 		HEAR_FROM_OUR_GUESTS: 'Her er deres anmeldelser',
 	},
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Mere end {0} bookinger sidste måned',
+		SEE_MORE: 'Se {0} til',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Oplev det bedste',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Mød på i:',
 

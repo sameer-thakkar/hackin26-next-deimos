@@ -1,121 +1,206 @@
-import { useEffect, useMemo } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useCallback, useMemo } from 'react';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import { getProductFeedSortKey } from 'Utils/productUtils';
-import {
-	getProductIdListByCityCode,
-	getProductIdListByCollectionId,
-} from 'Utils/stateUtils';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
 
-import {
-	fetchProductCardsByCityCode,
-	fetchProductCardsByCollectionId,
-} from 'Thunks/productList';
+import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
+
+import { trackEvent } from 'Utils/analytics';
 
 import {
-	CITY_PAGE_APIS_INITIAL_OFFSET,
-	defaultNewExperienceCard,
-	getExperienceCardsData,
-	isExpCardsSubtextLayout,
-	NEW_EXPERIENCES_CARD_COUNT,
-	TOFU_EXPERIENCES_COLLECTIONS,
-	TOP_EXPERIENCES_COUNT,
-} from 'Constants/constants';
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	ENTITY_TYPE,
+} from 'Constants/analytics';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 
-import TopExperiencesSection from '../topExperiencesSection';
+import { ProductCardWrapper } from './components/ProductCardWrapper';
+import {
+	experiencesSectionProductListStyles,
+	pageSectionContentOverrideStyles,
+} from './styles';
 
 type TProps = {
-	cityCode: string;
-	sortType?: string;
-	filterType?: string;
-	sectionHeading: string;
-	collectionId?: string;
+	sectionTitle: string;
+	entityType: string;
+	entityId: string;
+	sortType: string;
+	filterType: string;
+	enableProductCardViewEvent?: boolean;
+	onScrollIntoView?: (ref: any, sectionTitle: string) => void;
 };
 const ExperiencesSection = ({
-	cityCode,
-	sortType = '',
-	filterType = '',
-	sectionHeading,
-	collectionId = '',
+	sectionTitle,
+	entityType,
+	entityId,
+	sortType,
+	filterType,
+	enableProductCardViewEvent = true,
+	onScrollIntoView,
 }: TProps) => {
-	const isSubTextLayout = isExpCardsSubtextLayout(collectionId, cityCode);
-	const newExperienceCardsData = getExperienceCardsData(collectionId);
-	const paramKey = getProductFeedSortKey({
+	const paramKey = getProductListParamKey({
+		entityType,
+		entityId,
 		sortType,
-		ids: [filterType],
+		filterType,
 	});
-	const allProductCardIds = useSelector(state =>
-		collectionId
-			? getProductIdListByCollectionId(state, collectionId, paramKey) ||
-			  []
-			: getProductIdListByCityCode(state, cityCode, paramKey) || [],
+	const productCardIds = useZStore(
+		state => state.productList[paramKey] || [],
 	);
 
-	// Filter out products that don't have newProductCardData when using subtext layout
-	const productCardIds = useMemo(
-		() =>
-			isSubTextLayout && newExperienceCardsData
-				? allProductCardIds.filter((productId: number) =>
-						newExperienceCardsData.has(+productId),
-				  )
-				: allProductCardIds,
-		[isSubTextLayout, newExperienceCardsData, allProductCardIds],
-	);
-
-	const transformProductCard = (productCardData: Record<string, any>) => {
-		if (isSubTextLayout && newExperienceCardsData) {
-			const productId = productCardData.id;
-			const newProductCardData = newExperienceCardsData.get(+productId);
-
-			const { title, subText, productImages } =
-				newProductCardData ?? defaultNewExperienceCard;
-
-			return {
-				...productCardData,
-				media: { productImages },
-				subText,
-				name: title,
+	const trackExperienceCardView = useCallback(
+		({
+			id,
+			cardIndex,
+			cardData,
+		}: {
+			id: string | number;
+			cardIndex: number;
+			cardData: {
+				name: string;
+				cityCode: string;
+				primaryCollection: {
+					id: string;
+				};
+				primaryCategory: {
+					id: string;
+				};
 			};
-		}
+		}) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_VIEWED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: cardData.name,
+				[ANALYTICS_PROPERTIES.SECTION]: sectionTitle,
+				[ANALYTICS_PROPERTIES.RANKING]: cardIndex + 1,
+				[ANALYTICS_PROPERTIES.CITY]: cardData.cityCode,
+				[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.STANDARD,
+				...(entityType === ENTITY_TYPE.COLLECTION
+					? {
+							[ANALYTICS_PROPERTIES.COLLECTION_ID]: entityId,
+					  }
+					: {}),
+				...(cardData.primaryCollection?.id
+					? {
+							[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+								cardData.primaryCollection.id,
+					  }
+					: {}),
+				...(cardData.primaryCategory?.id
+					? {
+							[ANALYTICS_PROPERTIES.CATEGORY_ID]:
+								cardData.primaryCategory.id,
+					  }
+					: {}),
+			});
+		},
+		[sectionTitle, entityType, entityId],
+	);
 
-		return productCardData;
-	};
+	const trackExperienceCardClick = useCallback(
+		({
+			id,
+			cardIndex,
+			cardData,
+		}: {
+			id: string | number;
+			cardIndex: number;
+			cardData: {
+				name: string;
+				cityCode: string;
+				primaryCollection: {
+					id: string;
+				};
+				primaryCategory: {
+					id: string;
+				};
+			};
+		}) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.TGID]: id,
+				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: cardData.name,
+				[ANALYTICS_PROPERTIES.SECTION]: sectionTitle,
+				[ANALYTICS_PROPERTIES.RANKING]: cardIndex + 1,
+				[ANALYTICS_PROPERTIES.CITY]: cardData.cityCode,
+				[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.STANDARD,
+				...(entityType === ENTITY_TYPE.COLLECTION
+					? {
+							[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+								Number(entityId) || entityId,
+					  }
+					: {}),
+				...(cardData.primaryCollection?.id
+					? {
+							[ANALYTICS_PROPERTIES.COLLECTION_ID]:
+								cardData.primaryCollection.id,
+					  }
+					: {}),
+				...(cardData.primaryCategory?.id
+					? {
+							[ANALYTICS_PROPERTIES.CATEGORY_ID]:
+								cardData.primaryCategory.id,
+					  }
+					: {}),
+			});
+		},
+		[sectionTitle, entityType, entityId],
+	);
 
-	const dispatch = useDispatch();
-	useEffect(() => {
-		if (!cityCode) return;
-		dispatch(
-			collectionId
-				? fetchProductCardsByCollectionId({
-						collectionId,
-						limit: TOFU_EXPERIENCES_COLLECTIONS.has(collectionId)
-							? NEW_EXPERIENCES_CARD_COUNT
-							: TOP_EXPERIENCES_COUNT,
-						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-						sortType,
-						productFeedKeyIdentifier: filterType,
-				  })
-				: fetchProductCardsByCityCode({
-						limit: TOP_EXPERIENCES_COUNT,
-						offset: CITY_PAGE_APIS_INITIAL_OFFSET,
-						cityCode: cityCode,
-						sortType: sortType,
-						filterType: filterType,
-				  }),
-		);
-	}, [cityCode, dispatch, filterType, sortType, collectionId]);
+	const sectionTrackingContext = useMemo(
+		() => ({
+			onSectionViewed: (ref: any) =>
+				onScrollIntoView?.(ref, sectionTitle),
+		}),
+		[onScrollIntoView, sectionTitle],
+	);
+
+	const productCards = useMemo(() => {
+		return productCardIds.map((productId: string, index: number) => (
+			<ProductCardWrapper
+				id={Number(productId)}
+				productCardPosition={index + 1}
+				showBooster
+				{...(enableProductCardViewEvent && {
+					onCardView: data =>
+						trackExperienceCardView({
+							...data,
+							cardIndex: index,
+						}),
+				})}
+				trackCardClick={data =>
+					trackExperienceCardClick({
+						...data,
+						cardIndex: index,
+					})
+				}
+			/>
+		));
+	}, [
+		productCardIds,
+		enableProductCardViewEvent,
+		trackExperienceCardView,
+		trackExperienceCardClick,
+	]);
+
+	if (productCardIds.length === 0) {
+		return null;
+	}
 
 	return (
-		<div>
-			<TopExperiencesSection
-				sectionHeading={sectionHeading}
-				availableRecommendedProductIds={productCardIds}
-				showRevampedCityPage={true}
-				transformProductCard={transformProductCard}
-				showProductCardBooster={!isSubTextLayout}
-				showProductCardDescriptors={!isSubTextLayout}
-			/>
-		</div>
+		<PageSection
+			overrideStyles={{
+				content: pageSectionContentOverrideStyles,
+			}}
+			trackingContext={sectionTrackingContext}
+			title={sectionTitle}
+			data-qa-marker={`qaid-experiences-section-${sectionTitle}`}
+			data-qa-marker-title='qaid-heading-2'
+		>
+			<div className={experiencesSectionProductListStyles}>
+				{productCards}
+			</div>
+		</PageSection>
 	);
 };
 

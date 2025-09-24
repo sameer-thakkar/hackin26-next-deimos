@@ -1,65 +1,111 @@
-import React from 'react';
+import React, { useCallback } from 'react';
+import { useSelector } from 'react-redux';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import type { PositionProperties } from 'Components/common/bgGradientLayer/types';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
+import { ItineraryBlogCard } from '@headout/espeon/components/ItineraryBlogCard';
 
+import { trackEvent } from 'Utils/analytics';
+import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
-import ItinerariesBlogCard from '../itineraryBlogCard';
-import MobileCarousel from '../mobileCarousel';
+import {
+	ITINERARY_BLOGS_CARD_STYLES,
+	LANGUAGES_WITH_DAY_PLAN,
+} from './constants';
+import {
+	itinerariesBlogCardContainerStyles,
+	pageSectionContentOverrideStyles,
+	pageSectionRootOverrideStyles,
+} from './styles';
 
-import { ITINERARY_BLOGS_CARD_STYLES, ITINERARY_BLOGS_DATA } from './constants';
-import { itinerariesBlogSectionStyles } from './styles';
+type TProps = {
+	onScrollIntoView: () => void;
+	sectionTitle: string;
+};
 
-const ItinerariesBlogSection = ({
-	cityCode,
-	onScrollIntoView,
-}: {
-	cityCode: string;
-	onScrollIntoView?: (ref: any) => void;
-}) => {
-	const styles = itinerariesBlogSectionStyles();
+const ItinerariesBlogSection = ({ onScrollIntoView, sectionTitle }: TProps) => {
+	const { currentCityCode, currentLang } = useSelector(state => ({
+		currentCityCode: getCurrentCityCode(state),
+		currentLang: getCurrentLanguageCode(state),
+	}));
+	const cityBlogs = useZStore(state => state.itineraries[currentCityCode]);
+
+	const handleClick = useCallback(
+		(url: string, daysCount: number, index: number) => {
+			window.open(url, '_blank', 'noopener noreferrer');
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.ITINERARY_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.SECTION]:
+					CITY_PAGE.MOST_LOVED_ITINERARIES,
+				[ANALYTICS_PROPERTIES.CITY]: currentCityCode,
+				[ANALYTICS_PROPERTIES.ITINERARY_NAME]: daysCount + ' Day Plan',
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+			});
+		},
+		[currentCityCode],
+	);
+
+	const handleBlogCardClick = useCallback(
+		(cardStyles: { daysCount: number }, index: number) => {
+			handleClick(
+				cityBlogs[cardStyles.daysCount],
+				cardStyles.daysCount,
+				index,
+			);
+		},
+		[handleClick, cityBlogs],
+	);
+
+	if (!cityBlogs || Object.keys(cityBlogs).length === 0) {
+		return null;
+	}
+
 	return (
-		<div className={styles.container}>
-			<TrackScrollIntoView callback={onScrollIntoView}>
-				<h2
-					className={
-						styles.sectionTitle + ' core-section-header-container'
-					}
-				>
-					{strings.MOST_LOVED_ITINERARIES}
-				</h2>
-			</TrackScrollIntoView>
-			<MobileCarousel gap='small' gridSpace='small'>
-				{ITINERARY_BLOGS_CARD_STYLES.map(
-					(cardStyles, index) =>
-						ITINERARY_BLOGS_DATA?.[cityCode][
-							cardStyles.daysCount
-						] && (
-							<ItinerariesBlogCard
-								key={cardStyles.daysCount}
-								daysCount={cardStyles.daysCount}
-								solidColor={cardStyles.solidColor}
-								gradientColor={cardStyles.gradientColor}
-								positions={
-									cardStyles.positions as PositionProperties[]
-								}
-								dimensions={cardStyles.dimensions}
-								blurLevel={cardStyles.blurLevel}
-								bagIcon={cardStyles.BagIcon}
-								fontColor={cardStyles.fontColor}
-								url={
-									ITINERARY_BLOGS_DATA[cityCode][
-										cardStyles.daysCount
-									]
-								}
-								pageTurnIcon={cardStyles.PageTurnIcon}
-								index={index}
-							/>
-						),
-				)}
-			</MobileCarousel>
-		</div>
+		<PageSection
+			trackingContext={{ onSectionViewed: onScrollIntoView }}
+			title={sectionTitle}
+			overrideStyles={{
+				root: pageSectionRootOverrideStyles,
+				content: pageSectionContentOverrideStyles,
+			}}
+			data-qa-marker='qaid-most-loved-itineraries-section'
+			data-qa-marker-title-container='qaid-most-loved-itineraries-section-title-container'
+			data-qa-marker-title='qaid-heading-2'
+		>
+			<div className={itinerariesBlogCardContainerStyles}>
+				{ITINERARY_BLOGS_CARD_STYLES.map((cardStyles, index) => {
+					if (!cityBlogs[cardStyles.daysCount]) return null;
+					const dayPlanText = LANGUAGES_WITH_DAY_PLAN.includes(
+						currentLang,
+					)
+						? strings.DAY_PLAN
+						: cardStyles.daysCount === 1
+						? strings.DAY
+						: strings.DAYS;
+					return (
+						<ItineraryBlogCard
+							key={cardStyles.daysCount}
+							title={String(cardStyles.daysCount).padStart(
+								2,
+								'0',
+							)}
+							subtitle={dayPlanText}
+							variant={cardStyles.variant}
+							onClick={() =>
+								handleBlogCardClick(cardStyles, index)
+							}
+						/>
+					);
+				})}
+			</div>
+		</PageSection>
 	);
 };
 

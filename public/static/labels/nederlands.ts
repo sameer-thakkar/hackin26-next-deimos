@@ -650,6 +650,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		sign_in: 'Meld je',
 	},
 
+	DAY: 'DAG',
+	DAYS: 'DAGEN',
+
 	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
 		title: 'Damn, deze plaats/deze prijs is niet meer beschikbaar',
@@ -2204,18 +2207,6 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	USER_CURRENCY_PAYABLE: 'Je betaalt {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Wandel door charmante straatjes, proef macarons aan de Seine en bewonder de fonkelende Eiffeltoren.',
-		DUBAI: 'Beklim Burj Khalifa, scheur door woestijnen, shop in souks en relax op de stranden van Jumeirah.',
-		ROME: 'Verken de Trevifontein en het Colosseum of smul van een gelato bij de Spaanse Trappen.',
-		SINGAPORE:
-			'Dwaal door Marina Bay, geniet van streetfood in hawkercenters en bewonder futuristische tuinen.',
-		BARCELONA:
-			'Wandel langs Las Ramblas, bewonder de Sagrada Familia, eet tapas en geniet van de zon.',
-		LONDON: 'Steek de Theems over naar Big Ben, check de topmusea en geniet van fish and chips in oude pubs.',
-		FLORENCE:
-			'Bewonder meesterwerken uit de renaissance in het Uffizi, beklim de Duomo en proef Toscaanse wijn op gezellige pleinen.',
-	},
 	BEST_SEATS: 'De beste naburige zitplaatsen in deze sectie',
 
 	// POI Additional Info Banner
@@ -3208,7 +3199,18 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 	SEATS_INFO: 'Informatie over zitplaatsen',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: '{0}+ boekingen in een maand',
+		SEE_MORE: 'Zie {0} andere',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Ontdek de beste ervaringen',
+	},
+	TIPS_TRICKS_AND_MORE: 'Tips, tricks en meer',
+	SAVE_AT_LEAST_10: 'Minstens 10% korting',
+	TOP_OFFERS: 'Beste deals',
+	GUARANTEED_SAVINGS: 'Gegarandeerde besparingen',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Ontmoet bij in:',
 

@@ -42,6 +42,7 @@ const MultiSelectionFilter = forwardRef<
 			onApply,
 			onMultiSelectDropdownClick,
 			onMultiOptionClick,
+			swiperContainerClassName,
 		},
 		ref,
 	) => {
@@ -266,7 +267,11 @@ const MultiSelectionFilter = forwardRef<
 
 		return (
 			<SwiperContainer
-				className='filter-container'
+				className={`filter-container${
+					swiperContainerClassName
+						? ` ${swiperContainerClassName}`
+						: ''
+				}`}
 				$stickyTop={stickyTop}
 				ref={ref}
 			>

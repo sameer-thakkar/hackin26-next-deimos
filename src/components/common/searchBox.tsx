@@ -136,6 +136,7 @@ type SearchBoxElementsProps = {
 	lang?: string;
 	transparentSearchButton?: boolean;
 	fullWidth?: boolean;
+	className?: string;
 };
 
 const SearchBoxElements = ({
@@ -148,6 +149,7 @@ const SearchBoxElements = ({
 	cityCode,
 	transparentSearchButton = false,
 	fullWidth = false,
+	className,
 }: SearchBoxElementsProps) => {
 	const dispatch = useDispatch();
 	const searchFieldRef = useRef() as MutableRefObject<HTMLInputElement>;
@@ -242,7 +244,11 @@ const SearchBoxElements = ({
 	const isSearchPage = currentPage === PAGE_TYPE.SEARCH_LIST;
 	return (
 		<SearchInputWrapper
-			className={`search-input-wrapper`}
+			className={
+				className
+					? `search-input-wrapper ${className}`
+					: 'search-input-wrapper'
+			}
 			$isMobile={!PlatformUtils.isDesktop()}
 			$searchLocation={searchLocation}
 			$isHomePage={currentPage === PAGE_TYPE.HOME}

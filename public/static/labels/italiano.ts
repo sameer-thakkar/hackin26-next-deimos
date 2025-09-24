@@ -26,7 +26,7 @@ export const IT = {
 
 	CITY_PAGE_TOP_EXP: 'Le esperienze migliori',
 	CITY_PAGE_TOP_ATTR: 'Le attrazioni migliori',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Le 10 migliori cose da fare',
+	TOP_TRENDING_THINGS_TO_DO: 'Le {0} migliori cose da fare',
 	MOST_LOVED_ITINERARIES: 'Gli itinerari amati dai nostri ospiti',
 	DEAL_OR_NO_DEAL: 'Offerte da non farsi scappare',
 	TOP_OFFERS: 'Migliori offerte',
@@ -2806,18 +2806,6 @@ export const IT = {
 	},
 
 	USER_CURRENCY_PAYABLE: 'Pagherai {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Scopri eleganti stradine, assapora un macaron e guarda la Torre Eiffel illuminata.',
-		DUBAI: 'Sali sul Burj Khalifa, avventurati nel deserto, visita i souk e rilassati su spiagge eleganti.',
-		ROME: 'Esplora il Colosseo e il Foro Romano, poi concediti un gelato nella cornice di Piazza di Spagna.',
-		SINGAPORE:
-			'Passeggia per Marina Bay, fai un tour dello street food nei mercatini ed entra in giardini futuristici.',
-		BARCELONA:
-			'Passeggia sulla Rambla, lasciati incantare dalla Sagrada Familia e mangia tapas nel Barrio Gotico.',
-		LONDON: 'Attraversa il Tamigi e raggiungi il Big Ben, scopri musei di fama mondiale e prova il fish and chips nei pub tipici.',
-		FLORENCE:
-			'Ammira i capolavori rinascimentali agli Uffizi, sali sulla cupola del Duomo e prova le specialità toscane sullo sfondo di splendide piazze.',
-	},
 	BEST_SEATS: 'I migliori posti adiacenti in questa sezione',
 
 	// POI Additional Info Banner
@@ -2960,7 +2948,7 @@ export const IT = {
 	},
 
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'prenotazioni in un mese',
+		BOOKINGS_LAST_MONTH: '{0}+ prenotazioni in un mese',
 		SEE_MORE: 'Vedi altri {0}',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

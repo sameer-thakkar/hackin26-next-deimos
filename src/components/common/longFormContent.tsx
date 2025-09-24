@@ -41,6 +41,7 @@ const LongFormContent = ({
 	lfcSuffixOverride = '',
 	wrapInFAQSchema = false,
 	shouldOpenFirstAccordionPanel = false,
+	className = '',
 }) => {
 	const finalSlices = slices.reduce((acc: any, slice: any, index: any) => {
 		if (slice.slice_type.startsWith('rich_text')) {
@@ -84,7 +85,10 @@ const LongFormContent = ({
 	};
 
 	return (
-		<LongformWrapper className={'long-form-wrapper'} {...dynamicProps}>
+		<LongformWrapper
+			className={`long-form-wrapper${className ? ` ${className}` : ''}`}
+			{...dynamicProps}
+		>
 			{finalSlices
 				.map((slice: any, index: any) => (
 					<LazyComponent key={`${slice.slice_type}_${index}`}>

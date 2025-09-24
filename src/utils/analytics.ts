@@ -21,7 +21,7 @@ import {
 	getPrimaryCollectionName,
 } from 'Utils/productUtils';
 import { getAppliedPromoCode } from 'Utils/promoUtils';
-import { getFirstLastName } from 'Utils/stringUtils';
+import { capitalizeOnlyFirstLetter, getFirstLastName } from 'Utils/stringUtils';
 
 import {
 	ANALYTICS_EVENTS,
@@ -896,5 +896,30 @@ export const getPinnedReviewsCardTrackingContext = () => {
 		onSwipeSheetClose: createTrackingHandler(
 			ANALYTICS_EVENTS.PINNED_REVIEWS_SWIPESHEET_CLOSED,
 		),
+	};
+};
+
+export const getPersonaAffinityTrackingContext = (sectionHeading: string) => {
+	return {
+		onSwiperArrowClick: (props: { direction?: string } = {}) => {
+			const direction =
+				typeof props.direction === 'string'
+					? capitalizeOnlyFirstLetter(props.direction)
+					: undefined;
+			return trackEvent({
+				eventName: ANALYTICS_EVENTS.CAROUSEL.CHEVRON_CLICKED,
+				[ANALYTICS_PROPERTIES.DIRECTION]: direction,
+				[ANALYTICS_PROPERTIES.SECTION]: sectionHeading,
+			});
+		},
+		onPersonaClick: (
+			props: { rank?: number; personaType?: string } = {},
+		) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.PERSONA.SELECTED,
+				[ANALYTICS_PROPERTIES.RANKING]: props.rank,
+				[ANALYTICS_PROPERTIES.PERSONA_TYPE]: props.personaType,
+			});
+		},
 	};
 };

@@ -5,65 +5,117 @@ import React, {
 	useRef,
 	useState,
 } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
+import type { TProduct } from 'Zustand/entityTypes/product';
+import { shallow } from 'zustand/shallow';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import Heading from 'Components/common/heading';
-import MultiSelectionFilter from 'Components/common/multiSelectionFilter';
+import type { TFilterItem } from '@headout/espeon/components/common/Filters';
+import { Filter } from '@headout/espeon/components/common/Filters';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
+import type { TProductInfo } from '@headout/espeon/components/MiniProductCard';
+import { PaginatedProductListMWeb } from '@headout/espeon/components/PaginatedProductListMWeb';
+import { ReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import { getEntityIcon } from '@headout/onix/web/utils/index';
+
+import TravelGuidesBlog from 'Containers/mobile/travelGuidesBlog';
+
 import type { TMultiSelectionFilterOptionItem } from 'Components/common/multiSelectionFilter/interface';
 import { TMultiSelectionFilterPosition } from 'Components/common/multiSelectionFilter/interface';
-import { FilterSkeleton } from 'Components/common/multiSelectionFilter/skeleton';
 import RenderOneOf from 'Components/common/renderOneOf';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import InfiniteScrollProductFeed from 'Components/mobile/infiniteScrollProductFeed';
-import MiniProductCard from 'Components/mobile/miniProductCard';
-import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types';
 
 import { trackEvent } from 'Utils/analytics';
 import { generateLimitOffsetByPageNumber } from 'Utils/cityUtils';
-import { getProductFeedSortKey } from 'Utils/productUtils';
+import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import { pickByKeys } from 'Utils/object';
 import {
-	getProductCardV2,
-	getProductIdListByCityCode,
-	getProductListDataByCityCode,
-	getSubCategoriesListByCityCode,
+	getProductCardClickUrlV2,
+	getProductFeedSortKey,
+} from 'Utils/productUtils';
+import {
+	getCitiesMap,
+	getCurrenciesMap,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
 } from 'Utils/stateUtils';
 
-import { fetchProductCardsByCityCode } from 'Thunks/productList';
-
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import {
 	CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT,
+	CTA_TYPE,
+	PRODUCT_CARD_TYPE,
 	SORT_TYPE,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { ProductFeedSkeleton } from './skeleton';
-import { StyledCityPageProductFeedWrapper } from './styles';
+import { ProductFeedLoader } from './components/ProductFeedLoader';
+import { ReviewSectionHeader } from './components/ReviewSectionHeader';
+import {
+	REVIEWS_SECTION_INDEX,
+	TRAVEL_GUIDES_SECTION_INDEX,
+} from './constants';
+import {
+	containerStyles,
+	contentsStyles,
+	crossStyles,
+	filterContainerStyles,
+	headingStyles,
+	pageSectionOverrideStyles,
+	reviewSectionOverrideStyles,
+} from './styles';
 
 type TProps = {
-	cityCode?: string;
-	cityDisplayName?: string;
+	initialNextOffset?: number;
+	initialTotal?: number;
 	onScrollIntoView?: (ref: any) => void;
+	sectionTitle: string;
 };
 
+const HEADER_HEIGHT = 56; // Height of the mobile header
+
 const CityPageProductFeed = ({
-	cityCode = '',
+	initialNextOffset = 0,
+	initialTotal = 0,
 	onScrollIntoView,
-	cityDisplayName = '',
+	sectionTitle,
 }: TProps) => {
-	const pageNumberRef = useRef(1);
+	const cityCode = useSelector(getCurrentCityCode);
+	const cityDisplayName = useSelector(
+		state => getCitiesMap(state)?.[cityCode]?.displayName,
+	);
+	const router = useRouter();
 	const filterContainerRef = useRef<HTMLDivElement>(null);
 	const filterTopRef = useRef<HTMLDivElement>(null);
-	const dispatch = useDispatch();
-	const subCats = useSelector(state =>
-		getSubCategoriesListByCityCode(state, cityCode),
-	) as any[];
-	const subCatArray = useSelector(state =>
-		Object.values(getSubCategoriesListByCityCode(state, cityCode)),
-	) as any[];
-	const [selectedSubCategories, setSelectedSubCategories] = useState<
-		boolean[]
-	>(subCatArray?.map(() => false));
+	const subCatIdArray = useZStore(state => state.subCategoryList[cityCode]);
+	const subCatArray = useZStore(
+		state => subCatIdArray.map(id => state.subCategories[id]),
+		shallow,
+	);
+	const currentLang = useSelector(state => getCurrentLanguageCode(state));
+
+	const reviews = useZStore(state => {
+		return state.reviewList[cityCode]?.map(id => state.reviews[id]) || [];
+	}, shallow);
+	const blogs = useZStore(
+		state =>
+			state.blogs[cityCode]?.map(blog => ({
+				...blog,
+				subText: blog.subtext,
+			})) || [],
+	);
+	const currenciesMap = useSelector(state => getCurrenciesMap(state));
+	const loadProductsByCity = useZStore(state => state.loadProductsByCity);
+	const currencyCode = useSelector(state => getCurrentCurrency(state));
+	const currencyParam = useSelector(state =>
+		getApiCurrencyParameter(state, currencyCode),
+	);
+	const [isFetching, setIsFetching] = useState(false);
 
 	const subCatOptions = subCatArray?.map(
 		({ id, displayName }: any, index: number) => ({
@@ -82,12 +134,29 @@ const CityPageProductFeed = ({
 		}),
 	);
 
+	const [filterItems, setFilterItems] = useState<TFilterItem[]>(() => {
+		return (
+			subCatArray?.map(({ id, displayName }: any) => {
+				const subCategoryIcon = getEntityIcon({
+					entityId: id,
+					isCategory: false,
+				});
+				return {
+					id,
+					label: displayName,
+					isSelected: false,
+					icon: subCategoryIcon,
+				};
+			}) ?? []
+		);
+	});
+
 	const selectedSubcatList = useMemo(
 		() =>
-			Object.values(subCats)
-				?.filter((_, index) => selectedSubCategories[index])
+			filterItems
+				?.filter(subCat => subCat.isSelected)
 				.map(({ id }) => id),
-		[subCats, selectedSubCategories],
+		[filterItems],
 	);
 
 	const paramKey = getProductFeedSortKey({
@@ -95,23 +164,36 @@ const CityPageProductFeed = ({
 		ids: selectedSubcatList,
 	});
 
-	const productCardsData: TProductCardDataV2[] = useSelector(
-		state =>
-			getProductIdListByCityCode(state, cityCode, paramKey)?.map(
-				(id: number) => getProductCardV2(state, id),
-			) || [],
-	);
-	const { total, isFetching, nextOffset } = useSelector(
-		state => getProductListDataByCityCode(state, cityCode, paramKey) ?? {},
-	);
+	const totals = useRef<{ [key: string]: number }>({
+		[paramKey]: initialTotal,
+	});
+
+	const nextOffset = useRef<{ [key: string]: number }>({
+		[paramKey]: initialNextOffset,
+	});
+
+	const pageNumberRef = useRef<{ [key: string]: number }>({
+		[paramKey]: 1,
+	});
+
+	const productCardsData: TProduct[] = useZStore(state => {
+		const productCardIds = state.productList[paramKey];
+		return productCardIds?.map(id => state.products[id]) || [];
+	}, shallow);
 
 	useEffect(() => {
 		const onScrollIntoView = () => {
 			if (!filterContainerRef.current) return;
 			const stickyElement = filterContainerRef.current;
 			const top = stickyElement.getBoundingClientRect?.()?.top ?? 0;
-			if (top === 56) stickyElement.classList.add('sticky');
-			else stickyElement.classList.remove('sticky');
+			if (top === HEADER_HEIGHT) {
+				stickyElement.classList.add('sticky');
+				stickyElement.style.boxShadow =
+					'0px 2px 8px 0px #0000001a, 0px 0px 1px 0px #0000001a';
+			} else {
+				stickyElement.classList.remove('sticky');
+				stickyElement.style.boxShadow = 'none';
+			}
 		};
 		window.addEventListener('scroll', onScrollIntoView);
 
@@ -121,34 +203,49 @@ const CityPageProductFeed = ({
 	}, []);
 
 	const fetchProducts = useCallback(
-		({ pageNumber }: { pageNumber?: number }) => {
-			if (pageNumber) pageNumberRef.current = pageNumber;
-			else pageNumberRef.current += 1;
+		async ({ pageNumber }: { pageNumber?: number }) => {
+			if (pageNumber) {
+				pageNumberRef.current[paramKey] = pageNumber;
+			} else {
+				pageNumberRef.current[paramKey] += 1;
+			}
 			const { limit, offset } = generateLimitOffsetByPageNumber({
-				pageNumber: pageNumberRef.current,
+				pageNumber: pageNumberRef.current[paramKey],
 				limit: CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT,
 			});
 
 			if (pageNumber === 1) {
 				keepSkeletonAlive();
 			}
-
-			dispatch(
-				fetchProductCardsByCityCode({
-					limit,
-					offset,
+			setIsFetching(true);
+			const { nextOffset: newNextOffset, total: newTotal } =
+				await loadProductsByCity({
+					key: paramKey,
+					lang: currentLang,
+					currencyParam,
 					cityCode,
 					subCategories: selectedSubcatList,
 					sortType: SORT_TYPE.POPULARITY,
-					pageNumber: pageNumberRef.current,
-				}),
-			);
+					filterType: '',
+					limit,
+					offset,
+				});
+			nextOffset.current[paramKey] = newNextOffset;
+			totals.current[paramKey] = newTotal;
+			setIsFetching(false);
 		},
-		[cityCode, dispatch, selectedSubcatList],
+		[
+			cityCode,
+			currencyParam,
+			currentLang,
+			selectedSubcatList,
+			loadProductsByCity,
+			paramKey,
+		],
 	);
 	const scrollToFilterTabs = () => {
 		if (!filterTopRef.current) return;
-		const headerOffset = 56;
+		const headerOffset = HEADER_HEIGHT;
 		const elementPosition =
 			filterTopRef.current.getBoundingClientRect().top;
 		const offsetPosition = elementPosition + window.scrollY - headerOffset;
@@ -159,13 +256,16 @@ const CityPageProductFeed = ({
 	};
 
 	useEffect(() => {
-		fetchProducts({ pageNumber: 1 });
-	}, [fetchProducts]);
+		if (productCardsData.length === 0) {
+			fetchProducts({ pageNumber: 1 });
+		}
+	}, [fetchProducts, productCardsData.length]);
+
 	const timerRef = useRef<number | null>(null);
 	const [timeElapsed, setTimeElapsed] = useState<boolean>(true);
 
 	const showFilterSkeleton =
-		!timeElapsed || (isFetching && pageNumberRef.current === 1);
+		!timeElapsed || (isFetching && pageNumberRef.current[paramKey] === 1);
 
 	const keepSkeletonAlive = () => {
 		setTimeElapsed(false);
@@ -192,93 +292,288 @@ const CityPageProductFeed = ({
 			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: categoryName,
 		});
 	};
-	const trackDropdownClick = () => {
-		trackEvent({
-			eventName: ANALYTICS_EVENTS.CATEGORY_FILTER_LIST_SHOWN,
-		});
+
+	const onFiltersSelectionChange = useCallback(
+		(
+			options: Array<{
+				id: number | string;
+				label: string;
+				isSelected: boolean;
+			}>,
+		) => {
+			setFilterItems(prev => {
+				options.forEach(item => {
+					const idx = prev.findIndex(sc => sc.id === item.id);
+					if (idx !== -1) {
+						const wasSelected = Boolean(prev?.[idx].isSelected);
+						const nowSelected = Boolean(item.isSelected);
+						if (wasSelected !== nowSelected) {
+							const option = subCatOptions?.[idx] as
+								| TMultiSelectionFilterOptionItem
+								| undefined;
+							if (option)
+								onSelectClick(
+									option,
+									TMultiSelectionFilterPosition.PILL,
+									nowSelected,
+								);
+						}
+					}
+				});
+
+				return options;
+			});
+		},
+		[subCatOptions],
+	);
+
+	const trackDropdownClick = (isOpen: boolean) => {
+		if (isOpen) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CATEGORY_FILTER_LIST_SHOWN,
+			});
+		}
 	};
-	const trackMultipleOptionClick = (
-		id: number | string,
-		name: string,
-		isSelected: boolean,
-	) => {
+	const trackMultipleOptionClick = (item: TFilterItem) => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.FILTER_LIST_ITEM_CLICKED,
-			[ANALYTICS_PROPERTIES.IS_SELECTED]: isSelected,
-			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: id,
-			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: name,
+			[ANALYTICS_PROPERTIES.IS_SELECTED]: item.isSelected,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: item.id,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]: item.label,
 		});
 	};
 	const onApply = () => {
-		scrollToFilterTabs();
-
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.FILTER_APPLY_CTA_CLICKED,
 		});
 	};
 	const onReset = () => {
-		scrollToFilterTabs();
-
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.FILTER_CLEAR_CTA_CLICKED,
 		});
 	};
 
-	const hasMore = !!nextOffset;
+	const hasMore = !!nextOffset.current[paramKey];
+
+	const handleFetchMore = useCallback(() => {
+		fetchProducts({});
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.CTA_CLICKED,
+			[ANALYTICS_PROPERTIES.LABEL]: strings.SEE_MORE,
+			[ANALYTICS_PROPERTIES.SECTION]:
+				CITY_PAGE.CITY_VERTICAL_PRODUCT_FEED,
+			[ANALYTICS_PROPERTIES.CTA_TYPE]: CTA_TYPE.SEE_MORE,
+		});
+	}, [fetchProducts]);
+
+	const reviewsTrackingContext = {
+		onReviewSectionView: () => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.REVIEW_SECTION_VIEWED,
+				Ranking: REVIEWS_SECTION_INDEX,
+				[ANALYTICS_PROPERTIES.INSERT_TYPE]: 'Reviews',
+			});
+		},
+	};
+
+	const interleavedSections = useMemo(() => {
+		const sections = [];
+		if (
+			!!blogs.length &&
+			blogs.length > 2 &&
+			productCardsData.length > TRAVEL_GUIDES_SECTION_INDEX
+		) {
+			sections.push({
+				index: TRAVEL_GUIDES_SECTION_INDEX,
+				component: (
+					<TravelGuidesBlog
+						index={TRAVEL_GUIDES_SECTION_INDEX}
+						items={blogs}
+					/>
+				),
+			});
+		}
+		if (reviews.length > 3) {
+			sections.push({
+				index: blogs.length
+					? REVIEWS_SECTION_INDEX
+					: TRAVEL_GUIDES_SECTION_INDEX,
+				component: (
+					<ReviewsSection
+						reviews={reviews}
+						strings={{
+							...pickByKeys(strings, ['REVIEWS_SECTION']),
+							REVIEW_CARD: {
+								MODAL_TITLE:
+									strings.REVIEWS_SECTION
+										.REVIEW_CARD_MODAL_TITLE,
+								VERIFIED_PARTNER_REVIEW:
+									strings.REVIEWS_SECTION.VERIFIED_REVIEW,
+								VERIFIED_BOOKING:
+									strings.REVIEWS_SECTION.TRUST_VB_TAG,
+								X_MORE: strings.PARTNER_INFO.X_MORE,
+								READ_MORE: strings.READ_MORE,
+								READ_LESS: strings.SEE_LESS,
+								REVIEW_LOC: {
+									VIEW_ORIGINAL:
+										strings.REVIEW_LOC.VIEW_ORIGINAL,
+									VIEW_ORIGINAL_NO_LANG:
+										strings.REVIEW_LOC
+											.VIEW_ORIGINAL_NO_LANG,
+									TRANSLATE: strings.REVIEW_LOC.TRANSLATE,
+									LANGUAGES: {
+										EN: strings.REVIEW_LOC.LANGUAGES.EN,
+										ES: strings.REVIEW_LOC.LANGUAGES.ES,
+										FR: strings.REVIEW_LOC.LANGUAGES.FR,
+										IT: strings.REVIEW_LOC.LANGUAGES.IT,
+										DE: strings.REVIEW_LOC.LANGUAGES.DE,
+										PT: strings.REVIEW_LOC.LANGUAGES.PT,
+										NL: strings.REVIEW_LOC.LANGUAGES.NL,
+									},
+								},
+							},
+							formatString: strings.formatString,
+						}}
+						overrideStyles={reviewSectionOverrideStyles}
+						isMobile={true}
+						trackingContext={reviewsTrackingContext}
+						lang={currentLang}
+						variant='dark'
+						sectionTitle={<ReviewSectionHeader />}
+						showRatingValue={true}
+						zIndexForImageGallery={100002} // Because header is 100001
+						shouldFocusProductCardOnCTAClick={false}
+						onCTAClick={({ tgid }: { tgid: string }) => {
+							router.push(`/tour/${tgid}`);
+						}}
+					/>
+				),
+			});
+		}
+		return sections;
+	}, [
+		selectedSubcatList.length,
+		productCardsData.length,
+		cityCode,
+		reviews,
+		currentLang,
+		router,
+	]);
+
+	const handleProductClick = (product: TProductInfo) => {
+		const productUrl = getProductCardClickUrlV2({
+			urlSlug: product.urlSlug,
+			paramCity: cityCode,
+		});
+		router.push(productUrl);
+	};
+
+	const trackCardClick = useCallback(
+		(product: TProductInfo, rank: number) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.TGID]: product.id,
+				[ANALYTICS_PROPERTIES.EXPERIENCE_NAME]: product.displayName,
+				[ANALYTICS_PROPERTIES.CITY]: cityCode,
+				[ANALYTICS_PROPERTIES.POSITION]: rank - 1,
+				[ANALYTICS_PROPERTIES.SECTION]:
+					CITY_PAGE.CITY_VERTICAL_PRODUCT_FEED,
+				[ANALYTICS_PROPERTIES.RANKING]: rank,
+				[ANALYTICS_PROPERTIES.CARD_TYPE]: PRODUCT_CARD_TYPE.STANDARD,
+			});
+		},
+		[],
+	);
+
+	const productCardTrackingContext = useMemo(
+		() => ({
+			onCardClick: trackCardClick,
+		}),
+		[trackCardClick],
+	);
 
 	return (
-		<StyledCityPageProductFeedWrapper>
-			<TrackScrollIntoView callback={onScrollIntoView}>
-				<Heading className='feed-elements-heading core-section-header-container city-page-revamped-filter-header'>
-					<h2 className={'heading-text product-feed-heading'}>
-						{total === 1
-							? strings.formatString(
-									strings.ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY,
-									total,
-									cityDisplayName,
-							  )
-							: strings.formatString(
-									strings.TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY,
-									total || '',
-									cityDisplayName,
-							  )}
-					</h2>
-				</Heading>
-			</TrackScrollIntoView>
+		<PageSection
+			trackingContext={{ onSectionViewed: onScrollIntoView }}
+			overrideStyles={pageSectionOverrideStyles}
+			title={
+				!showFilterSkeleton
+					? strings.formatString(
+							sectionTitle,
+							totals.current[paramKey] ?? '',
+							cityDisplayName,
+					  )
+					: ''
+			}
+			data-qa-marker='qaid-city-product-feed-section'
+			data-qa-marker-title='qaid-heading-2'
+		>
 			<div ref={filterTopRef} id='filter-top' />
 			<RenderOneOf
-				positionalConditions={[!showFilterSkeleton, showFilterSkeleton]}
+				positionalConditions={[showFilterSkeleton, !showFilterSkeleton]}
 			>
-				<MultiSelectionFilter
-					options={subCatOptions}
-					selectedOptions={selectedSubCategories}
-					setSelectedOptions={setSelectedSubCategories}
-					showDropdown={true}
-					stickyTop={'3.5rem'}
-					ref={filterContainerRef}
-					onApply={onApply}
-					onReset={onReset}
-					onSelection={onSelectClick}
-					onMultiSelectDropdownClick={trackDropdownClick}
-					onMultiOptionClick={trackMultipleOptionClick}
-				/>
-				<FilterSkeleton />
+				<ProductFeedLoader />
+				<>
+					<div
+						ref={filterContainerRef}
+						className={filterContainerStyles}
+					>
+						<Filter
+							isDropdown={true}
+							isPills={true}
+							isMultiSelect={true}
+							isDesktop={false}
+							sortOnSelection={true}
+							items={filterItems}
+							title={strings.CATEGORIES}
+							onSelectionChange={onFiltersSelectionChange}
+							showCounter
+							qaidPrefix={'city-feed'}
+							enableTwoStepApplicationOnBottomSheet
+							ctaLabels={{
+								apply: strings.APPLY,
+								reset: strings.RESET,
+							}}
+							overrideStyles={{
+								container: containerStyles,
+								dropdownOverlay: {
+									headingStyles: headingStyles,
+									crossStyles: crossStyles,
+									contentsStyles: contentsStyles,
+								},
+							}}
+							trackingContext={{
+								onApplyClicked: onApply,
+								onResetClicked: onReset,
+								onDropdownOptionClicked:
+									trackMultipleOptionClick,
+								onDropDownClicked: trackDropdownClick,
+							}}
+						/>
+					</div>
+					<PaginatedProductListMWeb
+						fetchMore={handleFetchMore}
+						hasMore={hasMore}
+						productCardsData={productCardsData}
+						hideInterleavedSections={selectedSubcatList?.length > 0}
+						lang={currentLang}
+						labels={{
+							new: strings.CMN_NEW,
+							from: strings.FROM,
+							offPercentage: strings.OFF_PERCENT,
+							cashbackText: strings.PRODUCT_CARD.CASHBACK,
+							seeMore: strings.SEE_MORE,
+						}}
+						currencyList={
+							currenciesMap ? Object.values(currenciesMap) : []
+						}
+						interleavedSections={interleavedSections}
+						onCardClick={handleProductClick}
+						productCardTrackingContext={productCardTrackingContext}
+					/>
+				</>
 			</RenderOneOf>
-			<RenderOneOf
-				positionalConditions={[!showFilterSkeleton, showFilterSkeleton]}
-			>
-				<InfiniteScrollProductFeed
-					fetchMore={fetchProducts}
-					hasMore={hasMore}
-					cardComponent={MiniProductCard}
-					productCardsData={productCardsData}
-					loadMoreBtn
-					cityCode={cityCode}
-					filterApplied={selectedSubcatList?.length > 0}
-				/>
-				<ProductFeedSkeleton />
-			</RenderOneOf>
-		</StyledCityPageProductFeedWrapper>
+		</PageSection>
 	);
 };
 

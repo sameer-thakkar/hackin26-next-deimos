@@ -2631,8 +2631,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	GUEST_GUIDELINES: 'Orientações aos visitantes',
 	NEAREST_TRAM_STATION: 'Ponto de bonde mais próximo',
 
-	DAY: 'Dia',
-	DAYS: 'Dias',
+	DAY: 'DIA',
+	DAYS: 'DIAS',
 
 	HOHO: {
 		EVERY_X_MINS: 'A cada {0}',
@@ -2792,18 +2792,6 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	USER_CURRENCY_PAYABLE: 'Você pagará {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Caminhe por ruas charmosas, saboreie macarons à beira do Sena e maravilhe-se com a Torre Eiffel.',
-		DUBAI: 'Suba nas alturas do Burj Khalifa, atravesse desertos, compre nos souks e relaxe nas praias.',
-		ROME: 'Jogue uma moeda na Fonte de Trevi, explore o Coliseu e delicie-se com um gelato.',
-		SINGAPORE:
-			'Passeie pela Marina Bay, saboreie a comida dos hawker centers e visite os jardins futuristas.',
-		BARCELONA:
-			'Passeie pelas Ramblas, maravilhe-se com a Sagrada Família e experimente deliciosas tapas.',
-		LONDON: 'Atravesse o rio Tâmisa até o Big Ben, explore museus mundialmente famosos e experimente fish and chips em pubs históricos.',
-		FLORENCE:
-			'Admire as obras-primas da Renascença na Galeria Uffizi, suba ao Duomo e saboreie o vinho toscano em praças encantadoras.',
-	},
 	BEST_SEATS: 'Os melhores assentos vizinhos neste setor',
 
 	// POI Additional Info Banner
@@ -3826,7 +3814,18 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 	SEATS_INFO: 'Informações sobre os lugares',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Mais de {0} reservas em um mês',
+		SEE_MORE: 'Ver mais {0}',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Viva as melhores experiências',
+	},
+	TIPS_TRICKS_AND_MORE: 'Dicas, truques e mais',
+	SAVE_AT_LEAST_10: 'Mínimo de 10% de desconto',
+	TOP_OFFERS: 'Melhores ofertas',
+	GUARANTEED_SAVINGS: 'Economia garantida',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Encontrar-se em em:',
 

@@ -1,0 +1,128 @@
+import React, { useCallback, useMemo } from 'react';
+import { useSelector } from 'react-redux';
+import Link from 'next/link';
+import { useRouter } from 'next/router';
+import { useZStore } from 'Zustand/ZustandProvider';
+
+import { Text } from '@headout/eevee';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
+import { HorizontalCardList } from '@headout/espeon/components/HorizontalCardList';
+
+import Conditional from 'Components/common/conditional';
+
+import { ChevronRight } from 'Assets/svg/productCard';
+
+import { trackEvent } from 'Utils/analytics';
+import { getCityUrl } from 'Utils/cityUtils';
+import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { strings } from 'Constants/strings';
+
+import {
+	chevronRightIcon,
+	pageSectionContentStyles,
+	viewAllLinkStyles,
+} from './styles';
+import type { THorizontalCityCardGallery } from './types';
+
+export const HorizontalCityCardGallery = ({
+	imagesInView,
+	showViewAll,
+	showChevron,
+	sectionTitle,
+	onScrollIntoView,
+}: THorizontalCityCardGallery) => {
+	const currentCityCode = useSelector(getCurrentCityCode);
+	const paramLang = useSelector(getCurrentLanguageCode);
+	const router = useRouter();
+
+	const nearbyCities = useZStore(
+		state =>
+			state.nearByCities[currentCityCode]?.map(
+				cityCode => state.cities[cityCode],
+			) ?? [],
+	);
+
+	const cityItems = useMemo(
+		() =>
+			nearbyCities?.map((city, index) => {
+				return {
+					id: city.cityCode,
+					title: strings.formatString(
+						strings.THINGS_TO_DO_IN_CITY,
+						city.displayName,
+					),
+					subtitle: city.country.displayName,
+					imageUrl: city.imageURL,
+					href: getCityUrl({ city, paramLang }),
+					renderImageInServer: index < (imagesInView || 0),
+				};
+			}) ?? [],
+		[nearbyCities, paramLang, imagesInView],
+	);
+
+	const onClick = useCallback(
+		(id: string, index: number, href?: string) => {
+			const cityDisplayName = nearbyCities.find(
+				city => city.cityCode === id,
+			)?.displayName;
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SITEMAP.CITY_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.CITY]: cityDisplayName,
+				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
+				[ANALYTICS_PROPERTIES.CITY_CODE]: id,
+			});
+			if (href) {
+				router.push(href);
+			}
+		},
+		[nearbyCities, router],
+	);
+
+	const trackSeeAllCitiesClicked = useCallback(() => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CITIES_CLICKED,
+			[ANALYTICS_PROPERTIES.SECTION]: sectionTitle,
+		});
+	}, [sectionTitle]);
+
+	const showMoreElement = (
+		<Link
+			prefetch={false}
+			href={`${paramLang ? `/${paramLang}` : ''}/cities`}
+			className={viewAllLinkStyles}
+			onClickCapture={trackSeeAllCitiesClicked}
+		>
+			<Text as='span'>{strings.CMN_SEE_ALL}</Text>
+			<Conditional if={showChevron}>
+				<ChevronRight
+					className={chevronRightIcon}
+					width={8.57}
+					height={8.57}
+				/>
+			</Conditional>
+		</Link>
+	);
+
+	if (!cityItems.length || cityItems.length < 3) return null;
+
+	return (
+		<PageSection
+			title={sectionTitle}
+			trackingContext={{
+				onSectionViewed: onScrollIntoView,
+			}}
+			overrideStyles={{
+				content: pageSectionContentStyles,
+			}}
+			{...(showViewAll && {
+				headingRightElement: showMoreElement,
+			})}
+			data-qa-marker='qaid-nearby-cities-section'
+			data-qa-marker-title='qaid-heading-2'
+		>
+			<HorizontalCardList items={cityItems} onClick={onClick} />
+		</PageSection>
+	);
+};

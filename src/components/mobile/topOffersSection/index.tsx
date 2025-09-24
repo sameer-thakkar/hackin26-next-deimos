@@ -1,41 +1,48 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useMemo, useRef } from 'react';
 import Marquee from 'react-light-marquee';
-import { useDispatch, useSelector } from 'react-redux';
+import { useSelector } from 'react-redux';
+import type { TMedia } from 'Zustand/entityTypes/generics';
+import { MediaType } from 'Zustand/entityTypes/generics';
+import type { TProduct } from 'Zustand/entityTypes/product';
+import { shallow } from 'zustand/shallow';
+import { useZStore } from 'Zustand/ZustandProvider';
 
 import { Text } from '@headout/eevee';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
 
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
+import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
+
+import RenderOneOf from 'Components/common/renderOneOf';
 
 import StarIcon from 'Assets/svg/starIcon';
 
 import useOnScreen from 'Hooks/useOnScreen';
-import { getProductFeedSortKey } from 'Utils/productUtils';
 import {
 	getCurrentCityCode,
-	getProductCardV2,
-	getProductIdListByCityCode,
+	getProductListDataByCityCode,
 } from 'Utils/stateUtils';
 
-import { fetchProductCardsByCityCode } from 'Thunks/productList';
-
-import {
-	CITY_FILTER_TYPE,
-	PRODUCT_CARD_TYPE,
-	SORT_TYPE,
-} from 'Constants/constants';
+import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import type { TProductCardDataV2 } from '../miniProductCard/types';
 import MiniVerticalCard from '../miniProductCard/verticalCard';
-import MobileCarousel from '../mobileCarousel';
 
-import { sectionStyles } from './styles';
+import {
+	pageSectionContentOverrideStyles,
+	pageSectionRootOverrideStyles,
+	sectionStyles,
+} from './styles';
+import { TopOffersSectionLoader } from './topOffersSectionLoader';
+import type { TTopOffersProps } from './types';
 
 const TopOffers = ({
 	onScrollIntoView,
-}: {
-	onScrollIntoView?: (ref: any) => void;
-}) => {
+	entityType,
+	entityId,
+	sortType,
+	filterType,
+	sectionTitle,
+}: TTopOffersProps) => {
 	const offerLabels = [
 		strings.SAVE_AT_LEAST_10,
 		strings.TOP_OFFERS,
@@ -43,88 +50,108 @@ const TopOffers = ({
 	];
 	const styles = sectionStyles();
 	const cityCode = useSelector(state => getCurrentCityCode(state));
-	const paramKey = getProductFeedSortKey({
-		sortType: SORT_TYPE.POPULARITY,
-		ids: [CITY_FILTER_TYPE.CITY_TOP_OFFERS],
+	const paramKey = getProductListParamKey({
+		entityType: entityType ?? '',
+		entityId: entityId ?? '',
+		sortType: sortType ?? '',
+		filterType: filterType ?? '',
 	});
-	const productCardsData: TProductCardDataV2[] = useSelector(
-		state =>
-			getProductIdListByCityCode(state, cityCode, paramKey)?.map(
-				(id: number) => getProductCardV2(state, id),
-			) || [],
+	const productCardsData: TProduct[] = useZStore(state => {
+		return (
+			state.productList[paramKey]?.map(
+				(id: string) => state.products[Number(id)],
+			) ?? []
+		);
+	}, shallow);
+	const { isFetching } = useSelector(
+		state => getProductListDataByCityCode(state, cityCode, paramKey) ?? {},
 	);
+
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const isOnScreen = useOnScreen({
 		ref: wrapperRef,
 		options: { threshold: 1 },
 	});
-	const dispatch = useDispatch();
-	useEffect(() => {
-		if (!productCardsData?.length) {
-			dispatch(
-				fetchProductCardsByCityCode({
-					limit: 6,
-					offset: 0,
-					cityCode,
-					filterType: CITY_FILTER_TYPE.CITY_TOP_OFFERS,
-				}),
-			);
-		}
-	}, [productCardsData]);
 
 	const memoizedProductCardsData = useMemo(() => {
 		return productCardsData
 			?.slice(0, 6)
 			?.filter(
-				productCardData => productCardData.listingPrice.bestDiscount,
-			);
+				productCardData => productCardData.listingPrice?.bestDiscount,
+			)
+			?.map(productCardData => ({
+				...productCardData,
+				medias: productCardData.medias.filter(
+					media => media.type === MediaType.IMAGE,
+				) as TMedia<MediaType.IMAGE>[],
+			}));
 	}, [productCardsData]);
 
+	if (!productCardsData?.length || productCardsData.length < 4) return null;
+
 	return (
-		<div className={styles.container}>
-			<TrackScrollIntoView callback={onScrollIntoView}>
-				<h2 className={styles.title + ' core-section-header-container'}>
-					{strings.DEAL_OR_NO_DEAL}
-				</h2>
-			</TrackScrollIntoView>
-			<MobileCarousel gridSpace='small'>
-				{memoizedProductCardsData?.map((productCardData, index) => (
-					<MiniVerticalCard
-						index={index}
-						key={index}
-						parentIdenfitier='Top Offers'
-						cardType={PRODUCT_CARD_TYPE.TOP_OFFERS}
-						{...productCardData}
-					/>
-				))}
-			</MobileCarousel>
-			<div ref={wrapperRef} className={styles.marqueeContainer}>
-				<Marquee
-					id='topoffers'
-					direction='left'
-					play={isOnScreen}
-					initialSlideIndex={0}
-				>
-					{offerLabels.map((label, index) => (
-						<div
-							key={index}
-							className={styles.marqueeLabelContainer}
+		<PageSection
+			overrideStyles={{
+				...(!isFetching && {
+					root: pageSectionRootOverrideStyles,
+				}),
+				content: pageSectionContentOverrideStyles,
+			}}
+			trackingContext={{ onSectionViewed: onScrollIntoView }}
+			title={sectionTitle}
+			data-qa-marker='qaid-deal-or-no-deal-section'
+			data-qa-marker-title-container='qaid-deal-or-no-deal-section-title-container'
+			data-qa-marker-title='qaid-heading-2'
+		>
+			<RenderOneOf positionalConditions={[!isFetching, isFetching]}>
+				<>
+					<div className={styles.productCardsContainer}>
+						{memoizedProductCardsData?.map(
+							(productCardData, index) => (
+								<MiniVerticalCard
+									index={index}
+									key={productCardData.id}
+									parentIdentifier='Top Offers'
+									cardType={PRODUCT_CARD_TYPE.TOP_OFFERS}
+									enableProductCardViewEvent={false}
+									{...productCardData}
+								/>
+							),
+						)}
+					</div>
+					<div
+						ref={wrapperRef}
+						className={styles.marqueeContainer}
+						data-qa-marker='qaid-deal-or-no-deal-section-marquee'
+					>
+						<Marquee
+							id='topoffers'
+							direction='left'
+							play={isOnScreen}
+							initialSlideIndex={0}
 						>
-							<Text
-								key={index}
-								as='span'
-								color='semantic.text.white'
-								textStyle={'ui.label.small.heavy'}
-								className={styles.marqueeLabel}
-							>
-								{label}
-							</Text>
-							<StarIcon />
-						</div>
-					))}
-				</Marquee>
-			</div>
-		</div>
+							{offerLabels.map((label, index) => (
+								<div
+									key={`${label}-${index}`}
+									className={styles.marqueeLabelContainer}
+								>
+									<Text
+										as='span'
+										color='semantic.text.white'
+										textStyle={'ui.label.small.heavy'}
+										className={styles.marqueeLabel}
+									>
+										{label}
+									</Text>
+									<StarIcon />
+								</div>
+							))}
+						</Marquee>
+					</div>
+				</>
+				<TopOffersSectionLoader />
+			</RenderOneOf>
+		</PageSection>
 	);
 };
 

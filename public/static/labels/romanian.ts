@@ -10,7 +10,7 @@ export const RO = {
 	OFF_PERCENT: '{0}% reducere',
 	CITY_PAGE_TOP_EXP: 'Experiențe de top ',
 	CITY_PAGE_TOP_ATTR: 'Atracții de top',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 activități în tendințe',
+	TOP_TRENDING_THINGS_TO_DO: 'Top {0} activități în tendințe',
 	ONE_EXP_TO_EXPLORE: '{0} experiențe de explorat',
 	TOTAL_EXPS_TO_EXPLORE: '{0} experiențe de explorat',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
@@ -1931,15 +1931,6 @@ export const RO = {
 		SUFFIX: 'Reducere de {0}% aplicată!',
 	},
 	USER_CURRENCY_PAYABLE: 'Veți plăti {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Plimbați-vă pe străzi fermecătoare, savurați macarons pe malul Senei și admirați strălucitorul Turn Eiffel. ',
-		DUBAI: 'Explorați Burj Khalifa, alergați prin deșerturi aurii, faceți cumpărături în souk-uri și relaxați-vă pe plajele Jumeirah.',
-		ROME: 'Aruncați o monedă în Fântâna Trevi, explorați Colosseumul și răsfățați-vă cu o înghețată pe Treptele Spaniole. ',
-		SINGAPORE:
-			'Plimbați-vă prin Marina Bay, savurați mâncăruri stradale și minunați-vă de grădinile futuriste.',
-		BARCELONA:
-			'Plimbați-vă de-a lungul Las Ramblas, admirați Sagrada Familia, mâncați tapas și bucurați-vă de soarele mediteranean.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Recomandări de la experți',
 	PLAN_YOUR_TRIP: 'Planificați-vă călătoria',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Ghidul dumneavoastră de călătorie pentru {0}',
@@ -1955,7 +1946,7 @@ export const RO = {
 		'Sfaturi de călătorie, bloguri și itinerarii pentru {0}, livrate direct în inbox-ul dumneavoastră.',
 	HANDPICKED_ITINERARIES: 'Itinerarii atent selectate',
 	MOST_LOVED_ITINERARIES: 'Itinerarii preferate de oaspeții noștri',
-	DAY_PLAN: 'PLANUL ZILEI',
+	DAY_PLAN: 'PLANIFICARE PE ZILE',
 	CITY_IN_FOCUS: '{0} în prim-plan',
 	SAVE_AT_LEAST_10: 'Economisiți cel puțin 10%',
 	TOP_OFFERS: 'Oferte de top',
@@ -2207,7 +2198,14 @@ export const RO = {
 		GUESTS_WORLDWIDE: 'oaspeți din întreaga lume',
 		HEAR_FROM_OUR_GUESTS: 'Ce au avut de spus',
 	},
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: '{0}+ rezervări luna trecută',
+		SEE_MORE: 'Vedeți încă {0}',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Descoperiți ce este mai bun',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Întâlnire la în:',
 

@@ -120,6 +120,8 @@ export const FR: FR_LABELS = {
 		'Travel tips, blogs, and itineraries for {0} delivered straight to your inbox.',
 
 	DAY_PLAN: 'DAY PLAN',
+	DAY: 'JOUR',
+	DAYS: 'JOURS',
 	CITY_IN_FOCUS: '{0} in focus',
 	TOP_OFFERS_TODAY: 'Top offers today',
 	BUCKET_LIST_EXPERIENCES: 'Bucket list experiences',
@@ -142,7 +144,7 @@ export const FR: FR_LABELS = {
 	},
 	CITY_PAGE_TOP_EXP: 'Meilleures expériences',
 	CITY_PAGE_TOP_ATTR: 'Meilleures attractions',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 des activités à faire',
+	TOP_TRENDING_THINGS_TO_DO: 'Top {0} des activités à faire',
 	MOST_LOVED_ITINERARIES: 'Itinéraires préférés de nos visiteurs',
 	DEAL_OR_NO_DEAL: 'Offres à ne pas manquer',
 	TOP_OFFERS: 'Meilleures offres',
@@ -2412,18 +2414,6 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	USER_CURRENCY_PAYABLE: 'Vous paierez {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Flânez dans les rues, dégustez des macarons le long de la Seine et admirez la tour Eiffel.',
-		DUBAI: 'Gravissez le Burj Khalifa, arpentez les déserts et les souks et prélassez-vous à Jumeirah.',
-		ROME: "Avec une glace, flânez de la place d'Espagne au Colisée en passant par la fontaine de Trevi.",
-		SINGAPORE:
-			'Promenez-vous dans Marina Bay, savourez la cuisine de rue et admirez les jardins futuristes.',
-		BARCELONA:
-			'Flânez sur Las Ramblas, admirez la Sagrada Familia, mangez des tapas et profitez du soleil.',
-		LONDON: "Traversez la Tamise jusqu'à Big Ben, visitez des musées prestigieux et dégustez des fish and chips dans des pubs historiques.",
-		FLORENCE:
-			"Admirez les chefs-d'œuvre de la Renaissance au musée des Offices, montez au sommet du Duomo et savourez le vin toscan sur de charmantes piazzas.",
-	},
 	BEST_SEATS: 'Les meilleurs sièges voisins de cette section',
 
 	// POI Additional Info Banner
@@ -2645,7 +2635,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'réservations en un mois',
+		BOOKINGS_LAST_MONTH: '{0}+ réservations en un mois',
 		SEE_MORE: 'Voir {0} autres',
 	},
 	TOFU_VERTICAL_COLLECTION_LAYOUT: {

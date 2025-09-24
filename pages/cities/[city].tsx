@@ -66,12 +66,9 @@ const CitiesFeedPageDesktop = dynamic(
 		loading: () => <BrandLoader isLoading />,
 	},
 );
-const CitiesFeedPageMobile = dynamic(
-	() => import('Containers/mobile/citiesFeedPage'),
-	{
-		loading: () => <BrandLoader isLoading />,
-	},
-);
+const CityPageMobile = dynamic(() => import('Containers/mobile/cityPage'), {
+	loading: () => <BrandLoader isLoading />,
+});
 
 const CityPage = (props: any) => {
 	const { error, statusCode } = props;
@@ -118,7 +115,7 @@ const CityPage = (props: any) => {
 	return PlatformUtils.isDesktop() ? (
 		<CitiesFeedPageDesktop {...componentProps} />
 	) : (
-		<CitiesFeedPageMobile {...componentProps} />
+		<CityPageMobile {...componentProps} />
 	);
 };
 

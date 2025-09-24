@@ -35,6 +35,7 @@ export const ANALYTICS_PROPERTIES = {
 	NO_OF_TOURS: 'No of Tours',
 	LEAD_TIME_DAYS: 'Lead Time Days',
 	CITY: 'City',
+	CITY_CODE: 'City Code',
 	DISPLAY_PRICE: 'Display Price',
 	DISPLAY_CURRENCY: 'Display Currency',
 	PLATFORM_NAME: 'Platform Name',
@@ -244,6 +245,7 @@ export const ANALYTICS_PROPERTIES = {
 	PROMPT_TEXT: 'Prompt Text',
 	ERROR_TYPE: 'Error Type',
 	HAS_FREE_GT: 'Has Free GT',
+	STORE_TYPE: 'Store Type',
 	REVIEW_ID: 'Review ID',
 	CURRENT_COUNT: 'Current Count',
 	NEW_COUNT: 'New Count',
@@ -290,6 +292,7 @@ export const ANALYTICS_EVENTS = {
 		SECTION_VIEWED: 'City Page Section Viewed',
 		BANNER_CLICKED: 'City Page ProductBanner Clicked',
 		CTA_CLICKED: 'City Page CTA Clicked',
+		SEE_ALL_CITIES_CLICKED: 'See All Cities Clicked',
 	},
 	SEARCH: {
 		STARTED: 'Search Started',
@@ -512,6 +515,9 @@ export const ANALYTICS_EVENTS = {
 		TOP_COLLECTION_CLICKED: 'Header Top Collection Clicked',
 		DROPDOWN_OPTION_CLICKED: 'Header Dropdown Option Clicked',
 	},
+	ITINERARY_CARD_CLICKED: 'Itinerary Card Clicked',
+	REVIEW_SECTION_VIEWED: 'Review Section Viewed',
+	APP_STORE_LINK_CLICKED: 'App Store Link Clicked',
 	REVIEW_STORY_NAVIGATION: 'Review Story Navigation',
 	REVIEW_STORY_CLOSED: 'Review Story Closed',
 	REVIEW_TRUST_BANNER_CLICKED: 'Review Trust Banner Clicked',
@@ -646,3 +652,13 @@ export const SELECTED_PAYMENT_TIME_OPTIONS = {
 	RNPL: 'BNPL',
 	PAY_NOW: 'Pay now',
 } as const;
+
+export const STORE_TYPE = {
+	APPLE: 'Apple',
+	GOOGLE: 'Google',
+};
+
+export const ENTITY_TYPE = {
+	COLLECTION: 'COLLECTION',
+	CITY: 'CITY',
+};

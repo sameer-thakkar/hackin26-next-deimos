@@ -28,16 +28,16 @@ importers:
         version: git+https://git@github.com:headout/aer.git#7a827978ed4295aa1f41ea39e85a046fd6e7cc58(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@19.1.0)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
         specifier: 1.93.1
-        version: 1.93.1(13b11e4970b245e8171f8c3bab266553)
+        version: 1.93.1(xayjlfl5fs4ojudvygv52vinsq)
       '@headout/brok':
         specifier: 1.2.1
         version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/eevee':
-        specifier: 4.5.4
-        version: 4.5.4(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+        specifier: 4.6.0
+        version: 4.6.0(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.27.0
-        version: 2.27.0(9c63537b6b951aaebfdeb96276e98274)
+        specifier: 2.28.0
+        version: 2.28.0(z6cwvsfmjqixdxcpaby2gnndl4)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -98,6 +98,9 @@ importers:
       htmr:
         specifier: ^1.0.1
         version: 1.0.2(react@18.3.1)
+      immer:
+        specifier: ^10.1.1
+        version: 10.1.1
       isomorphic-dompurify:
         specifier: ^0.24.0
         version: 0.24.0(supports-color@8.1.1)
@@ -275,6 +278,9 @@ importers:
       web-vitals:
         specifier: ^3.5.2
         version: 3.5.2
+      zustand:
+        specifier: ^5.0.6
+        version: 5.0.6(@types/react@18.3.5)(immer@10.1.1)(react@18.3.1)(use-sync-external-store@1.5.0(react@18.3.1))
     devDependencies:
       '@babel/preset-env':
         specifier: ^7.25.8
@@ -297,6 +303,9 @@ importers:
       '@pandacss/dev':
         specifier: 0.41.0
         version: 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
+      '@redux-devtools/extension':
+        specifier: ^3.3.0
+        version: 3.3.0(redux@4.2.1)
       '@size-limit/file':
         specifier: ^11.1.4
         version: 11.1.5(size-limit@11.1.5)
@@ -1747,8 +1756,8 @@ packages:
   '@headout/eevee-scripts@1.1.0':
     resolution: {integrity: sha512-lYxKGcr63S1e5ZCHDKhTw3Yw1YnhKQiN64MwJjaiMM4D/cqIIXkSuLhsc4gUJRnnsLxT6zeQESpWE9FSWk3FCA==, tarball: https://npm.pkg.github.com/download/@headout/eevee-scripts/1.1.0/81f6c2256e33738856b43cc62e88621da734c4bd}
 
-  '@headout/eevee@4.5.4':
-    resolution: {integrity: sha512-0Zdcn4JigsxeHT7WoO9yS1BHQacugvB4ImKrX4d6onD7SgXGFAV8RcaRCQEjRRViuczfSn8UlBTaZS89ov7snQ==, tarball: https://npm.pkg.github.com/download/@headout/eevee/4.5.4/ed5fcbbeb4cafe70e191618457dc95705edafdf4}
+  '@headout/eevee@4.6.0':
+    resolution: {integrity: sha512-hDwP9RshTjlqkgBLvirgXQpVpYcjiJzRKd53atHX5A3D4xi93R9geEs5OmaOa1GxvFpngb4v5zXQVF0mcWkD/Q==, tarball: https://npm.pkg.github.com/download/@headout/eevee/4.6.0/6112a08071803fc5cd8c40fbd7a3a87bf34cf7b7}
     peerDependencies:
       '@headout/pixie': 2.1.1
       country-telephone-data: ^0.6.3
@@ -1757,10 +1766,10 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.27.0':
-    resolution: {integrity: sha512-eAMd6XHFy5+kUSpUctp1xIvaUJtti/N4bMCqiol5JuMKsTe3BPayEUBYraTlKiu6vkl1wte4wU/eSlLF92aQFQ==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.27.0/87659a7d8b714cdc0315c2e11d1bd9c3992c049c}
+  '@headout/espeon@2.28.0':
+    resolution: {integrity: sha512-FTN9WKM9L1CMlqEUnlsIgeFrToORvJvjdKOu0j2zUoT+az1TdYkFMPG8LolLe0blGfZxejzV/Skd4jJF1QqqeA==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.28.0/95827729a2d7fe310080dad16759f43c9aa2d926}
     peerDependencies:
-      '@headout/eevee': 4.5.4
+      '@headout/eevee': 4.6.0
       '@headout/onix': 4.0.3
       '@headout/pixie': 2.1.1
       '@pandacss/dev': ^0.41.0
@@ -1784,6 +1793,13 @@ packages:
 
   '@headout/onix@4.0.3':
     resolution: {integrity: sha512-T2A2dtAPp3VgpLnI08S02j7ljaUO4E/fkP4zL9rXGUKcaAjJn1tx5wk6v0h9Dqa3PaaASX8fSvbrPeiMkS06Zg==, tarball: https://npm.pkg.github.com/download/@headout/onix/4.0.3/14b46a85c1ed7699ac4e85c0eec214bb20b8d132}
+    peerDependencies:
+      react: ^18.3.1
+      react-native: '*'
+      react-native-svg: ^15.8.0
+
+  '@headout/onix@4.1.0':
+    resolution: {integrity: sha512-XFIpKVrJ5typ5Dc+D+h8EY05/ziFmg9+ptflXL9SWz01BlFirS7U2CJkSVnw32c/Oxu2DA6dJ9MDcJvcGYFsqg==, tarball: https://npm.pkg.github.com/download/@headout/onix/4.1.0/a8910f87feefa5daae4b13628c6e25aa33b71971}
     peerDependencies:
       react: ^18.3.1
       react-native: '*'
@@ -2833,6 +2849,11 @@ packages:
 
   '@react-navigation/routers@7.4.1':
     resolution: {integrity: sha512-42mZrMzQ0LfKxUb5OHIurYrPYyRsXFLolucILrvm21f0O40Sw0Ufh1bnn/jRqnxZZu7wvpUGIGYM8nS9zVE1Aw==, tarball: https://registry.npmjs.org/@react-navigation/routers/-/routers-7.4.1.tgz}
+
+  '@redux-devtools/extension@3.3.0':
+    resolution: {integrity: sha512-X34S/rC8S/M1BIrkYD1mJ5f8vlH0BDqxXrs96cvxSBo4FhMdbhU+GUGsmNYov1xjSyLMHgo8NYrUG8bNX7525g==, tarball: https://registry.npmjs.org/@redux-devtools/extension/-/extension-3.3.0.tgz}
+    peerDependencies:
+      redux: ^3.1.0 || ^4.0.0 || ^5.0.0
 
   '@rive-app/canvas@2.29.3':
     resolution: {integrity: sha512-tZrKAEMdmjg5ipAAVoOe/CqW9Y+zW/gqZBvFTmWszJGaXbW6wt+hRPkTuHIlpNMLA6oFe57t/5xHsxLoXTq8mA==, tarball: https://registry.npmjs.org/@rive-app/canvas/-/canvas-2.29.3.tgz}
@@ -6442,6 +6463,12 @@ packages:
     resolution: {integrity: sha512-47xSUiQioGaB96nqtp5/q55m0aBQSQdyIloMOc/x+QVTDZLNmXE892IIDrJ0hM1A5vcNUDD5tDffkSP5lCaIIA==, tarball: https://registry.npmjs.org/image-size/-/image-size-0.6.3.tgz}
     engines: {node: '>=4.0'}
     hasBin: true
+
+  immer@10.1.1:
+    resolution: {integrity: sha512-s2MPrmjovJcoMaHtx6K11Ra7oD05NT97w1IC5zpMkT6Atjr7H8LjaDd81iIxUYpMKSRRNMJE703M1Fhr/TctHw==, tarball: https://registry.npmjs.org/immer/-/immer-10.1.1.tgz}
+
+  immutable@4.3.7:
+    resolution: {integrity: sha512-1hqclzwYwjRDFLjcFxOM5AYkkG0rpFPpr1RLPMEuGczoS7YA8gLhy8SWXYRAA/XwfEHpfo3cw5JGioS32fnMRw==, tarball: https://registry.npmjs.org/immutable/-/immutable-4.3.7.tgz}
 
   import-fresh@2.0.0:
     resolution: {integrity: sha512-eZ5H8rcgYazHbKC3PG4ClHNykCSxtAhxSSEM+2mb+7evD2CKF5V7c0dNum7AdpDh0ZdICwZY9sRSn8f+KH96sg==, tarball: https://registry.npmjs.org/import-fresh/-/import-fresh-2.0.0.tgz}
@@ -11270,6 +11297,24 @@ packages:
     resolution: {integrity: sha512-rVksvsnNCdJ/ohGc6xgPwyN8eheCxsiLM8mxuE/t/mOVqJewPuO1miLpTHQiRgTKCLexL4MeAFVagts7HmNZ2Q==, tarball: https://registry.npmjs.org/yocto-queue/-/yocto-queue-0.1.0.tgz}
     engines: {node: '>=10'}
 
+  zustand@5.0.6:
+    resolution: {integrity: sha512-ihAqNeUVhe0MAD+X8M5UzqyZ9k3FFZLBTtqo6JLPwV53cbRB/mJwBI0PxcIgqhBBHlEs8G45OTDTMq3gNcLq3A==, tarball: https://registry.npmjs.org/zustand/-/zustand-5.0.6.tgz}
+    engines: {node: '>=12.20.0'}
+    peerDependencies:
+      '@types/react': '>=18.0.0'
+      immer: '>=9.0.6'
+      react: '>=18.0.0'
+      use-sync-external-store: '>=1.2.0'
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+      immer:
+        optional: true
+      react:
+        optional: true
+      use-sync-external-store:
+        optional: true
+
   zwitch@2.0.4:
     resolution: {integrity: sha512-bXE4cR/kVZhKZX/RjPEflHaKVhUVl85noU3v6b8apfQEc1x4A+zBxjZ4lN8LqGd6WZ3dl98pY4o717VFmoPp+A==, tarball: https://registry.npmjs.org/zwitch/-/zwitch-2.0.4.tgz}
 
@@ -12755,7 +12800,7 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.93.1(13b11e4970b245e8171f8c3bab266553)':
+  '@headout/aqua@1.93.1(xayjlfl5fs4ojudvygv52vinsq)':
     dependencies:
       '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -12823,9 +12868,9 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@headout/eevee@4.5.4(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
+  '@headout/eevee@4.6.0(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
-      '@headout/onix': 4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/onix': 4.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie': 2.1.1
       '@radix-ui/react-dropdown-menu': 2.1.2(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
       country-telephone-data: 0.6.3
@@ -12839,11 +12884,11 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.27.0(9c63537b6b951aaebfdeb96276e98274)':
+  '@headout/espeon@2.28.0(z6cwvsfmjqixdxcpaby2gnndl4)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28
-      '@headout/eevee': 4.5.4(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@headout/eevee': 4.6.0(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/onix': 4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/pixie': 2.1.1
       '@pandacss/dev': 0.41.0(jsdom@20.0.3(supports-color@8.1.1))(typescript@5.7.3)
@@ -12884,6 +12929,11 @@ snapshots:
       to-style: 1.3.3
 
   '@headout/onix@4.0.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
+    dependencies:
+      react: 18.3.1
+      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+
+  '@headout/onix@4.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
@@ -14232,6 +14282,12 @@ snapshots:
   '@react-navigation/routers@7.4.1':
     dependencies:
       nanoid: 3.3.11
+
+  '@redux-devtools/extension@3.3.0(redux@4.2.1)':
+    dependencies:
+      '@babel/runtime': 7.26.0
+      immutable: 4.3.7
+      redux: 4.2.1
 
   '@rive-app/canvas@2.29.3': {}
 
@@ -19377,6 +19433,10 @@ snapshots:
   ignore@7.0.5: {}
 
   image-size@0.6.3: {}
+
+  immer@10.1.1: {}
+
+  immutable@4.3.7: {}
 
   import-fresh@2.0.0:
     dependencies:
@@ -24983,5 +25043,12 @@ snapshots:
   yn@3.1.1: {}
 
   yocto-queue@0.1.0: {}
+
+  zustand@5.0.6(@types/react@18.3.5)(immer@10.1.1)(react@18.3.1)(use-sync-external-store@1.5.0(react@18.3.1)):
+    optionalDependencies:
+      '@types/react': 18.3.5
+      immer: 10.1.1
+      react: 18.3.1
+      use-sync-external-store: 1.5.0(react@18.3.1)
 
   zwitch@2.0.4: {}

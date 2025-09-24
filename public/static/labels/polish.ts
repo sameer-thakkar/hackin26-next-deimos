@@ -10,7 +10,7 @@ export const PL = {
 	OFF_PERCENT: '{0}% zniżki',
 	CITY_PAGE_TOP_EXP: 'Popularne aktywności',
 	CITY_PAGE_TOP_ATTR: 'Popularne atrakcje',
-	TOP_10_TRENDING_THINGS_TO_DO: '10 najpopularniejszych aktywności',
+	TOP_TRENDING_THINGS_TO_DO: '{0} najpopularniejszych aktywności',
 	ONE_EXP_TO_EXPLORE: '{0} aktywność do odkrycia',
 	TOTAL_EXPS_TO_EXPLORE: '{0} aktywności do odkrycia',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
@@ -1925,18 +1925,6 @@ export const PL = {
 		SUFFIX: 'Zastosowano {0}% zniżki!',
 	},
 	USER_CURRENCY_PAYABLE: 'Zapłacisz {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Przechadzaj się czarującymi uliczkami, delektuj się makaronikami nad Sekwaną i podziwiaj błyszczącą wieżę Eiffla.',
-		DUBAI: 'Wjedź na szczyt Burdż Chalifa, odkrywaj złote pustynie, kupuj pamiątki na targowiskach i odpręż się na plażach Jumeirah.',
-		ROME: 'Wrzuć monetę do Fontanny di Trevi, zwiedź Koloseum i delektuj się włoskimi lodami przy Schodach Hiszpańskich.',
-		SINGAPORE:
-			'Spaceruj przez Marina Bay, kosztuj ulicznego jedzenia i podziwiaj futurystyczne ogrody botaniczne.',
-		BARCELONA:
-			'Spaceruj po Las Ramblas, podziwiaj Sagrada Familia i delektuj się tapas w śródziemnomorskim słońcu.',
-		LONDON: 'Zobacz Big Bena nad Tamizą, zwiedzaj światowej klasy muzea i spróbuj fish and chips w pubach o wielowiekowej historii.',
-		FLORENCE:
-			'Podziwiaj renesansowe dzieła w Uffizi, wespnij się na szczyt słynnej katedry i delektuj się toskańskim winem na uroczych placach.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Skorzystaj ze wskazówek ekspertów',
 	PLAN_YOUR_TRIP: 'Zaplanuj wycieczkę',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Twój przewodnik turystyczny: {0}',
@@ -1954,10 +1942,10 @@ export const PL = {
 	HANDPICKED_ITINERARIES: 'Starannie opracowane plany podróży',
 	MOST_LOVED_ITINERARIES:
 		'Plany podróży uwielbiane przez naszych odwiedzających',
-	DAY_PLAN: 'PLAN DNIA',
+	DAY_PLAN: '-DNIOWY PLAN DNIA',
 	CITY_IN_FOCUS: '{0} w centrum uwagi',
-	SAVE_AT_LEAST_10: 'Zaoszczędź przynajmniej 10%',
-	TOP_OFFERS: 'Najlepsze oferty',
+	SAVE_AT_LEAST_10: 'Zaoszczędź co najmniej 10%',
+	TOP_OFFERS: 'Popularne oferty',
 	GUARANTEED_SAVINGS: 'Gwarantowane oszczędności',
 	TOP_OFFERS_TODAY: 'Najlepsze oferty dnia',
 	DEAL_OR_NO_DEAL: 'Wchodzisz w to?',
@@ -2208,7 +2196,14 @@ export const PL = {
 		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
 		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
 	},
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: '{0}+ rezerwacji w zeszłym miesiącu',
+		SEE_MORE: 'Zobacz jeszcze {0}',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Doświadcz tego, co najlepsze',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Spotkaj się w w:',
 

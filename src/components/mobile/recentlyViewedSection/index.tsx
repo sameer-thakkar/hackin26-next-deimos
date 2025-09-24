@@ -1,0 +1,110 @@
+import React, { useEffect, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { shallow } from 'zustand/shallow';
+
+import { PageSection } from '@headout/espeon/components/common/PageSection';
+import {
+	EOrientation,
+	MiniProductCardLoader,
+} from '@headout/espeon/components/MiniProductCard';
+
+import { MiniVerticalCardFromId } from 'Components/mobile/miniProductCard/verticalCard';
+
+import { createSanitisedIdentifer } from 'Utils/gen';
+import {
+	getCurrentCityCode,
+	getProductCard,
+	getRecentlyViewedProductIds,
+} from 'Utils/stateUtils';
+import { getHumanReadableStringFromSanitizedIdentifier } from 'Utils/stringUtils';
+
+import { fetchRecentProductIdList } from 'Thunks/productList';
+
+import { GLOBAL_CITY_CODE, PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
+
+import {
+	pageSectionContentOverrideStyles,
+	productListWrapperStyles,
+} from './styles';
+import type { TRecentlyViewedSectionProps } from './types';
+
+export const RecentlyViewedSection = ({
+	onScrollIntoView,
+	lang = 'en',
+}: TRecentlyViewedSectionProps) => {
+	const dispatch = useDispatch();
+	const cityCode = useSelector(getCurrentCityCode);
+	const pageHeading = strings.CONTINUE_BOOKING;
+
+	const parentIdentifier = useMemo(
+		() => createSanitisedIdentifer(pageHeading),
+		[pageHeading],
+	);
+
+	const humanReadableParentIdentifier = useMemo(
+		() => getHumanReadableStringFromSanitizedIdentifier(parentIdentifier),
+		[parentIdentifier],
+	);
+
+	let productIds = useSelector(
+		state =>
+			getRecentlyViewedProductIds(state, cityCode || GLOBAL_CITY_CODE)
+				?.map((id: string | number) => getProductCard(state, id))
+				?.map((p: any) => p?.id),
+		shallow,
+	);
+
+	useEffect(() => {
+		dispatch(
+			fetchRecentProductIdList({
+				lang,
+				cityCode: cityCode || GLOBAL_CITY_CODE,
+			}),
+		);
+	}, [cityCode, lang, dispatch]);
+
+	const productCards = useMemo(
+		() =>
+			productIds?.map((id: string, index: number) => {
+				const numericId = parseInt(id, 10);
+				return id && !isNaN(numericId) ? (
+					<MiniVerticalCardFromId
+						id={numericId}
+						key={id}
+						parentIdentifier={humanReadableParentIdentifier}
+						index={index}
+						cardType={PRODUCT_CARD_TYPE.RECENTLY_VIEWED}
+						enableProductCardViewEvent={false}
+					/>
+				) : (
+					<MiniProductCardLoader
+						key={index}
+						orientation={EOrientation.Vertical}
+					/>
+				);
+			}),
+		[productIds, humanReadableParentIdentifier],
+	);
+
+	const pageSectionTrackingContext = useMemo(
+		() => ({ onSectionViewed: onScrollIntoView }),
+		[onScrollIntoView],
+	);
+
+	if (!productIds?.length) return null;
+	return (
+		<PageSection
+			trackingContext={pageSectionTrackingContext}
+			title={pageHeading}
+			overrideStyles={{
+				content: pageSectionContentOverrideStyles,
+			}}
+			data-qa-marker='recently-viewed-list-wrapper'
+			data-qa-marker-title-container='recently-viewed-list-header'
+			data-qa-marker-title='recently-viewed-list-title'
+		>
+			<div className={productListWrapperStyles}>{productCards}</div>
+		</PageSection>
+	);
+};

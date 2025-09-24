@@ -10,7 +10,7 @@ export const LABELS = {
 
 	CITY_PAGE_TOP_EXP: 'Top experiences',
 	CITY_PAGE_TOP_ATTR: 'Top attractions',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Top 10 trending things to do',
+	TOP_TRENDING_THINGS_TO_DO: 'Top {0} trending things to do',
 	ONE_EXP_TO_EXPLORE: '{0} experience to explore',
 	TOTAL_EXPS_TO_EXPLORE: '{0} experiences to explore',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} ways to fall in love with {1}',
@@ -2317,18 +2317,6 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	USER_CURRENCY_PAYABLE: 'You will pay {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Stroll charming streets, savor macarons by the Seine and marvel at the sparkling Eiffel Tower.',
-		DUBAI: 'Ascend Burj Khalifa, dash across golden deserts, shop in souks and unwind on Jumeirah beaches.',
-		ROME: 'Toss a coin in Trevi Fountain, explore the Colosseum and indulge in gelato by the Spanish Steps.',
-		SINGAPORE:
-			'Wander through Marina Bay, savor street food at hawker centers and marvel at futuristic gardens.',
-		BARCELONA:
-			'Stroll along Las Ramblas, marvel at Sagrada Familia, eat tapas and soak up the Mediterranean sun.',
-		LONDON: 'Cross the Thames to Big Ben, explore world-class museums and enjoy fish and chips in historic pubs.',
-		FLORENCE:
-			'Admire Renaissance masterpieces at the Uffizi, climb the Duomo and savor Tuscan wine in charming piazzas.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Steal recommendations from experts',
 	PLAN_YOUR_TRIP: 'Plan your trip',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Your travel guide for {0}',
@@ -2344,6 +2332,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	HANDPICKED_ITINERARIES: 'Handpicked itineraries',
 	MOST_LOVED_ITINERARIES: 'Most-loved itineraries by our guests',
 	DAY_PLAN: 'DAY PLAN',
+	DAY: 'DAY',
+	DAYS: 'DAYS',
 	CITY_IN_FOCUS: '{0} in focus',
 	SAVE_AT_LEAST_10: 'Save at least 10%',
 	TOP_OFFERS: 'Top offers',
@@ -3311,7 +3301,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 	},
 	TOFU: {
-		BOOKINGS_LAST_MONTH: 'bookings last month',
+		BOOKINGS_LAST_MONTH: '{0}+ bookings last month',
 		SEE_MORE: 'See {0} more',
 	},
 	ENTERTAINMENT_COLLECTIONS: {

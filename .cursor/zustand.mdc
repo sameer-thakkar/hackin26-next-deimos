@@ -1,0 +1,245 @@
+---
+description: Comprehensive Zustand Slice Architecture Guide - Enforces standardized patterns for creating type-safe, normalized state management slices with proper directory structure, naming conventions, and integration patterns. Includes templates for state, actions, loaders, and type definitions following immutable update principles with Immer middleware.
+alwaysApply: false
+---
+
+# Zustand Slice Creation Guide
+
+## Directory Structure
+
+When creating a new Zustand slice, follow this exact directory structure:
+
+```
+src/zustand/slices/[sliceName]/
+├── index.ts              # Export slice and types
+├── types.ts              # TypeScript type definitions
+├── state.ts              # Initial state definition
+├── actions.ts            # Action functions
+├── [sliceName]Slice.ts   # Main slice configuration
+├── loaders.ts            # (Optional) Async data loading functions
+└── constants.ts          # (Optional) Slice-specific constants
+```
+
+## Naming Conventions
+
+### File Naming
+
+-   Slice directory: `camelCase` (e.g., `productList`, `cityBanners`)
+-   Main slice file: `[sliceName]Slice.ts` (e.g., `productListSlice.ts`)
+-   Other files: `camelCase.ts` (e.g., `actions.ts`, `types.ts`)
+
+### Type Naming
+
+-   All types prefixed with `T` and use `PascalCase`
+-   State type: `T[SliceName]State` (e.g., `TProductListState`)
+-   Actions type: `T[SliceName]Actions` (e.g., `TProductListActions`)
+-   Loaders type: `T[SliceName]Loaders` (e.g., `TProductListLoaders`)
+-   Combined slice type: `T[SliceName]Slice` (e.g., `TProductListSlice`)
+
+### Variable Naming
+
+-   Store functions: `[sliceName]Store[Type]` (e.g., `productListStoreActions`)
+-   Slice export: `[sliceName]Slice` (e.g., `productListSlice`)
+
+## Required File Templates
+
+### 1. types.ts
+
+```typescript
+import type { TEntityType } from 'Zustand/entityTypes/entityType';
+
+export type T[SliceName]State = {
+  [stateName]: T[StateName];
+};
+
+export type T[SliceName]Actions = {
+  set[StateName]: (data: T[StateName]) => void;
+  add[StateName]: (key: string, items: TEntityType[]) => void;
+};
+
+// Optional: Only if async operations needed
+export type T[SliceName]Loaders = {
+  load[DataName]: (params: {
+    key?: string;
+    lang: string;
+    // ... other params
+  }) => Promise<void>;
+};
+
+export type T[SliceName]Slice = T[SliceName]State &
+  T[SliceName]Actions &
+  T[SliceName]Loaders; // Include loaders only if they exist
+
+export type T[StateName] = {
+  [key: string]: string[]; // Typically stores entity IDs
+};
+```
+
+### 2. state.ts
+
+```typescript
+import type { TStateCreator } from 'Zustand/type';
+
+import type { T[StateName], T[SliceName]State } from './types';
+
+export const [sliceName]StoreState: TStateCreator<T[SliceName]State> = () => ({
+  [stateName]: {} as T[StateName],
+});
+```
+
+### 3. actions.ts
+
+```typescript
+import type { TEntityType } from 'Zustand/entityTypes/entityType';
+import type { TStateCreator } from 'Zustand/type';
+
+import type { T[StateName], T[SliceName]Actions } from './types';
+
+export const [sliceName]StoreActions: TStateCreator<T[SliceName]Actions> = set => ({
+  set[StateName]: ([stateName]: T[StateName]) => set({ [stateName] }),
+  add[StateName]: (key: string, items: TEntityType[]) => {
+    set(state => {
+      if (!state.[stateName][key]) {
+        state.[stateName][key] = [];
+      }
+
+      const existingIds = state.[stateName][key]!;
+      items.forEach(item => {
+        if (!existingIds.includes(String(item.id))) {
+          state.[entityPlural][item.id] = item; // Store in normalized format
+          existingIds.push(String(item.id));
+        }
+      });
+      state.[stateName][key] = existingIds;
+    });
+  },
+});
+```
+
+### 4. loaders.ts (Optional - only if async operations needed)
+
+```typescript
+import { fetch[DataName] } from 'Services/[serviceName]/fetch[DataName]';
+import type { TEntityType } from 'Zustand/entityTypes/entityType';
+import type { TStateCreator } from 'Zustand/type';
+
+import type { T[SliceName]Loaders } from './types';
+
+export const [sliceName]StoreLoaders: TStateCreator<T[SliceName]Loaders> = set => ({
+  load[DataName]: async ({ key, lang, ...params }) => {
+    const { result } = await fetch[DataName]({ lang, ...params });
+    const { items } = result;
+
+    set(state => {
+      const finalKey = key ?? `${param1}-${param2}`;
+      if (!state.[stateName][finalKey]) {
+        state.[stateName][finalKey] = [];
+      }
+
+      const existingIds = state.[stateName][finalKey]!;
+      items.forEach((item: TEntityType) => {
+        if (!existingIds.includes(String(item.id))) {
+          state.[entityPlural][String(item.id)] = item;
+          existingIds.push(String(item.id));
+        }
+      });
+      state.[stateName][finalKey] = existingIds;
+    });
+  },
+});
+```
+
+### 5. [sliceName]Slice.ts
+
+```typescript
+import type { TStateCreator } from 'Zustand/type';
+
+import { [sliceName]StoreActions } from './actions';
+import { [sliceName]StoreLoaders } from './loaders'; // Only if loaders exist
+import { [sliceName]StoreState } from './state';
+import type { T[SliceName]Slice } from './types';
+
+/**
+ * [SliceName] slice for Zustand store that manages [description] state and actions.
+ * Stores the [description] by [key].
+ */
+export const [sliceName]Slice: TStateCreator<T[SliceName]Slice> = (set, get, store) => ({
+  ...[sliceName]StoreState(set, get, store),
+  ...[sliceName]StoreActions(set, get, store),
+  ...[sliceName]StoreLoaders(set, get, store), // Only if loaders exist
+});
+```
+
+### 6. index.ts
+
+```typescript
+export { [sliceName]Slice } from './[sliceName]Slice';
+export type { T[SliceName]Slice } from './types';
+```
+
+## Integration Steps
+
+### 1. Update main type file (src/zustand/type.ts)
+
+```typescript
+// Add import
+import type { T[SliceName]Slice } from './slices/[sliceName]';
+
+// Add to TStoreState union type
+export type TStoreState = TProductSlice &
+  // ... existing types
+  T[SliceName]Slice &
+  // ... remaining types
+```
+
+### 2. Update store configuration
+
+Add the slice to your main store configuration where slices are combined.
+
+## Best Practices
+
+### State Management
+
+-   **Normalized State**: Store entities by ID in separate object and use arrays of IDs for lists
+-   **Immutable Updates**: Always use Immer-compatible patterns in actions
+-   **Key-based Storage**: Use meaningful keys for different data sets (e.g., `cityCode-sortType`)
+
+### Type Safety
+
+-   Import entity types from `Zustand/entityTypes/`
+-   Use `TStateCreator` for all store functions
+-   Ensure all async functions have proper return types
+
+### Error Handling
+
+-   Wrap async operations in try-catch blocks
+-   Provide meaningful error states if needed
+-   Validate parameters before making API calls
+
+### Performance
+
+-   Avoid deep nesting in state structure
+-   Use shallow selectors when possible
+-   Implement proper memoization for computed values
+
+### Documentation
+
+-   Add JSDoc comments for slice purpose and key behavior
+-   Document complex state transformations
+-   Include examples for non-obvious usage patterns
+
+## Entity Types Location
+
+Store entity type definitions in `src/zustand/entityTypes/[entityName].ts` and import them in slice types.
+
+## Service Integration
+
+-   Import API functions from `Services/[serviceName]/`
+-   Follow existing service function naming conventions
+-   Handle API responses consistently across slices
+
+## Constants
+
+If you need slice-specific constants, create a `constants.ts` file in the slice directory and import them where needed.
+
+Remember: This pattern uses Zustand with Immer middleware for immutable state updates. Always follow the established patterns for consistency across the codebase.

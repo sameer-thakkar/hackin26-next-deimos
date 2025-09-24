@@ -62,7 +62,7 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
-import { SHOW_CONTENT_PAGE_HASH } from './citiesFeedPage';
+import { SHOW_CONTENT_PAGE_HASH } from './cityPage';
 
 const PopUpSlide = dynamic(
 	() =>

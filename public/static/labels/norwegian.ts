@@ -11,7 +11,7 @@ export const NO = {
 	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_EXP: 'De beste opplevelsene',
 	CITY_PAGE_TOP_ATTR: 'De beste attraksjonene',
-	TOP_10_TRENDING_THINGS_TO_DO: 'De 10 beste tingene å gjøre',
+	TOP_TRENDING_THINGS_TO_DO: 'De {0} beste tingene å gjøre',
 	ONE_EXP_TO_EXPLORE: '{0} opplevelse å utforske',
 	TOTAL_EXPS_TO_EXPLORE: '{0} opplevelser å utforske',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} måter å forelske seg i {1}',
@@ -1905,18 +1905,6 @@ export const NO = {
 		SUFFIX: '{0}% rabatt ble lagt til!',
 	},
 	USER_CURRENCY_PAYABLE: 'Du betaler {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Vandre langsmed sjarmerende gater, spis makroner ved elven Seine og ta deg en tur til Eiffeltårnet.',
-		DUBAI: 'Bestig Burj Khalifa, reis gjennom gylne ørkner, besøk markeder og ta livet med ro på Jumeirah Beach.',
-		ROME: 'Kast en mynt i Trevifontenen, utforsk Colosseum og kos deg med iskrem ved Spansketrappen.',
-		SINGAPORE:
-			'Spaser gjennom Marina Bay, utforsk spennenede gatemat og beundre futuristiske hager.',
-		BARCELONA:
-			'Vandre langs Las Ramblas, utforsk Sagrada Familia, spis tapas og nyt middelhavssolen.',
-		LONDON: 'Kryss Themsen for å komme til Big Ben, utforsk museer i verdensklasse og spis fish and chips i historiske puber.',
-		FLORENCE:
-			'Beundre mesterverk fra renessansetiden på Uffiizi, bestig Duomo og nyt toskansk vin i sjarmerende piazzas.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjel anbefalinger fra eksperter',
 	PLAN_YOUR_TRIP: 'Planlegg reisen din',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Reiseguiden din for {0}',
@@ -1939,7 +1927,7 @@ export const NO = {
 	TOP_OFFERS_TODAY: 'Dagens topptilbud',
 	DEAL_OR_NO_DEAL: 'Hva sier du?',
 	EXPLORE_CITY_LIKE_LOCAL: 'Utforsk {0} som de lokale',
-	TIPS_TRICKS_AND_MORE: 'Tips, triks og mer',
+	TIPS_TRICKS_AND_MORE: 'Tips og triks',
 	BEST_SEATS: 'De beste nabosetene i denne seksjonen',
 	DETAILED_DUBAI_ITINERARY: 'Detaljert reiserute for {0}',
 	FEEDBACK: {
@@ -2178,7 +2166,14 @@ export const NO = {
 		GUESTS_WORLDWIDE: 'gjester verden over',
 		HEAR_FROM_OUR_GUESTS: 'Ting de har å si',
 	},
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Mer enn {0} bestillinger forrige måned',
+		SEE_MORE: 'Se {0} flere',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Opplev det beste',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Møt på i:',
 

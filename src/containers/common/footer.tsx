@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { connect, useSelector } from 'react-redux';
+import { connect } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { createGlobalStyle } from 'styled-components';
@@ -26,7 +26,6 @@ import LSpan from 'Components/common/localizedTags/localizedSpan';
 import SocialMedia from 'Components/common/socialMedia';
 
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
-import { shouldShowRevampedCityPage as shouldShowRevampedCityPageFn } from 'Utils/cityUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCurrentCityCode,
@@ -395,18 +394,9 @@ const FooterElements = (props: FooterElementsProps) => {
 		location,
 	);
 	const hideFooterLists = !isAppTicketsPage;
-	const currentPage = useSelector(state => getCurrentPage(state));
-	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const shouldShowRevampedCityPage = shouldShowRevampedCityPageFn({
-		pageType: currentPage,
-		cityCode,
-		paramLang: languageCode || '',
-	});
-
 	const isCityPage = isCityPageUrl(location.pathname);
-	const isCityPageRevamped = isCityPage && shouldShowRevampedCityPage;
 
 	const copyrightText = useMemo(() => {
 		return `© 2014-${new Date().getFullYear()} Headout, 82 Nassau
@@ -573,9 +563,7 @@ const FooterElements = (props: FooterElementsProps) => {
 		>
 			<GlobalStyle />
 			<Conditional if={hideFooterLists}>
-				<FooterHeader
-					className={isCityPageRevamped ? 'revamped-footer' : ''}
-				>
+				<FooterHeader className={isCityPage ? 'revamped-footer' : ''}>
 					{/* @ts-expect-error TS(2739): Type '{ clickUrl: string; whitewash: false; }' is ... Remove this comment to see the full error message */}
 					<Logo
 						clickUrl={
@@ -588,7 +576,7 @@ const FooterElements = (props: FooterElementsProps) => {
 				</FooterHeader>
 
 				<FooterContent
-					className={isCityPageRevamped ? 'revamped-footer' : ''}
+					className={isCityPage ? 'revamped-footer' : ''}
 					$isCollectionPage={isCollectionUrl(location.pathname)}
 				>
 					<FooterBlock className='help-1'>
@@ -756,7 +744,7 @@ const FooterElements = (props: FooterElementsProps) => {
 				</FooterContent>
 			</Conditional>
 			<FooterBottom
-				className={isCityPageRevamped ? 'revamped-footer' : ''}
+				className={isCityPage ? 'revamped-footer' : ''}
 				isDarkBg={isAppTicketsPage && !isDropsPromotionPage}
 			>
 				<FooterBottomLinks

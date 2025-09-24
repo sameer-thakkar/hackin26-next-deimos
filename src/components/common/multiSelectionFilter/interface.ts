@@ -27,6 +27,7 @@ export type TMultiSelectionFilterProps = {
 	useUrlUpdates?: boolean;
 	urlConfigKey?: string;
 	stickyTop?: string;
+	swiperContainerClassName?: string;
 };
 
 export type TMultiSelectionFilterOptionItem = {

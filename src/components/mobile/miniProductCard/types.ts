@@ -1,3 +1,5 @@
+import type { EOrientation } from '@headout/espeon/components/MiniProductCard';
+
 import type { MediaType, TMedia } from 'ReduxTypes/generics';
 
 type TCatObj = { displayName: string; id: number };
@@ -27,10 +29,15 @@ export type TProductCardDataV2 = {
 	primaryCategory?: TCatObj;
 	primarySubCategory?: TCatObj;
 	primaryCity?: { code: string; displayName: string };
+	cardType?: string;
+	collectionRanking?: number;
+	trackUserIntent?: () => void;
 };
 
-export interface TMiniProductCardProps extends TProductCardDataV2 {
+export interface TMiniProductCardProps
+	extends Omit<TProductCardDataV2, 'descriptors' | 'langauge'> {
 	index: number;
-	clickEvent?: () => void;
-	parentIdenfitier?: string;
+	parentIdentifier?: string;
+	orientation?: EOrientation;
+	enableProductCardViewEvent?: boolean;
 }

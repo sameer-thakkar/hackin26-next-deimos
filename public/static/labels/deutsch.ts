@@ -2678,18 +2678,6 @@ export const DE = {
 	},
 
 	USER_CURRENCY_PAYABLE: 'Sie zahlen {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Mit dem funkelnden Eiffelturm im Rücken genießen Sie köstliche Macarons am Ufer der Seine.',
-		DUBAI: 'Neben den Höhen des Burj Khalifa erleben Sie endlos weite goldene Wüsten und belebte Suqs.',
-		ROME: 'Mit einem Gelato schlendern Sie von der Spanischen Treppe vorbei am Trevi-Brunnen zum Kolosseum.',
-		SINGAPORE:
-			'Von der Marina Bay spazieren Sie an futuristischen Gärten vorbei zu den Hawker Centern.',
-		BARCELONA:
-			'Von Las Ramblas bis zur Sagrada Familia – genießen Sie Kultur, Modernisme und leckere Tapas.',
-		LONDON: 'Nach einem Spaziergang an der Themse sehen Sie Big Ben und Weltklasse-Museen oder lassen sich Fish and Chips im urigen Pub schmecken.',
-		FLORENCE:
-			'Bewundern Sie Meisterwerke der Renaissance in den Uffizien, erklimmen Sie den Dom und genießen Sie toskanischen Wein.',
-	},
 	BEST_SEATS: 'Die besten Plätze nebeneinander in diesem Abschnitt',
 
 	// POI Additional Info Banner
@@ -3745,7 +3733,18 @@ export const DE = {
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
 	SEATS_INFO: 'Informationen zu den Sitzplätzen',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Über {0} Buchungen letzten Monat',
+		SEE_MORE: '{0} weitere anzeigen',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Entdecken Sie die besten Erlebnisse',
+	},
+	TIPS_TRICKS_AND_MORE: 'Tipps und Tricks',
+	SAVE_AT_LEAST_10: 'Mind. 10 % Rabatt',
+	TOP_OFFERS: 'Top-Angebote',
+	GUARANTEED_SAVINGS: 'Garantierter Preisnachlass',
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Treffen bei in:',
 

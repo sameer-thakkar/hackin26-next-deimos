@@ -1,23 +1,31 @@
-import { sva } from '@headout/pixie/css';
+import { css } from '@headout/pixie/css';
 
-export const itinerariesBlogSectionStyles = sva({
-	slots: ['container', 'sectionTitle'],
-	base: {
-		container: {
-			display: 'flex',
-			flexDirection: 'column',
-			rowGap: 'space.16',
-			marginBlockEnd: 'space.48',
-		},
-		sectionTitle: {
-			color: 'semantic.text.grey.2',
-			// oldFontToken: Heading/Small;
-			fontFamily: 'font.family.hd',
-			fontSize: 'font.size.18',
-			fontWeight: 'font.weight.500',
-			lineHeight: 'lh.24',
-			letterSpacing: 'ls.6',
-			paddingLeft: 'space.16',
-		},
+export const itinerariesBlogCardContainerStyles = css({
+	display: 'flex',
+	gap: 'space.16',
+	padding: '0 token(spacing.space.16)',
+	overflow: 'auto',
+
+	scrollbarWidth: 'none',
+	'&::-webkit-scrollbar': {
+		display: 'none',
+	},
+	'&::-webkit-scrollbar-track': {
+		display: 'none',
+	},
+	'&::-webkit-scrollbar-thumb': {
+		display: 'none',
+	},
+});
+
+export const pageSectionRootOverrideStyles = css.raw({
+	'@media (max-width: 768px)': {
+		marginTop: '-space.16',
+	},
+});
+
+export const pageSectionContentOverrideStyles = css.raw({
+	'@media (max-width: 768px)': {
+		margin: '0px 0px',
 	},
 });

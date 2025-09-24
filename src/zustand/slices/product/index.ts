@@ -1,0 +1,2 @@
+export { productSlice } from './productSlice';
+export type { TProductSlice } from './type';

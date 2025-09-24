@@ -45,7 +45,7 @@ export const fetchPersonasByCity =
 
 		return fetch(url, options)
 			.then(response => response.json())
-			.then(json =>
+			.then((json: any) =>
 				dispatch(
 					receivePersonasByCity({
 						city,

@@ -10,7 +10,7 @@ export const SV = {
 	OFF_PERCENT: '{0} % rabatt',
 	CITY_PAGE_TOP_EXP: 'De bästa upplevelserna',
 	CITY_PAGE_TOP_ATTR: 'De bästa sevärdheterna',
-	TOP_10_TRENDING_THINGS_TO_DO: 'Topp 10 trending saker att göra',
+	TOP_TRENDING_THINGS_TO_DO: 'Topp {0} trending saker att göra',
 	ONE_EXP_TO_EXPLORE: '{0} upplevelser att utforska',
 	TOTAL_EXPS_TO_EXPLORE: '{0} upplevelser att utforska',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} sätt att bli kär i {1}',
@@ -1909,18 +1909,6 @@ export const SV = {
 		SUFFIX: '{0}% rabatt tillämpas!',
 	},
 	USER_CURRENCY_PAYABLE: 'Du kommer att betala {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: 'Promenera på charmiga gator, njut av makroner vid Seine och förundras över det glittrande Eiffeltornet.',
-		DUBAI: 'Ta en tur upp i Burj Khalifa, flanera över gyllene sanddynor, shoppa i souks och varva ned på Jumeirahs stränder.',
-		ROME: 'Kasta ett mynt i Fontana di Trevi, utforska Colosseum och njut av gelato vid Spanska trappan.',
-		SINGAPORE:
-			'Vandra genom Marina Bay, njut av gatumat i food-courts och förundras över futuristiska trädgårdar.',
-		BARCELONA:
-			'Promenera längs med Las Ramblas, beundra Sagrada Familia, ät tapas och njut av medelhavssolen.',
-		LONDON: 'Korsa Themsen till Big Ben, utforska museer i världsklass och njut av fish and chips på historiska pubar.',
-		FLORENCE:
-			'Beundra renässansmästerverk på Uffizierna, ta trapporna upp i Duomo och njut av toskanskt vin på charmiga torg.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Stjäla rekommendationer från experter',
 	PLAN_YOUR_TRIP: 'Planera din resa',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: 'Din reseguide för {0}',
@@ -1939,12 +1927,12 @@ export const SV = {
 	DAY_PLAN: 'DAGSPLAN',
 	CITY_IN_FOCUS: '{0} i fokus',
 	SAVE_AT_LEAST_10: 'Spara minst 10%.',
-	TOP_OFFERS: 'Bästa erbjudanden',
-	GUARANTEED_SAVINGS: 'Garanterade besparingar',
+	TOP_OFFERS: 'Utvalda erbjudanden',
+	GUARANTEED_SAVINGS: 'Garanterade rabatter',
 	TOP_OFFERS_TODAY: 'Bästa erbjudanden idag',
 	DEAL_OR_NO_DEAL: 'Erbjudanden eller inte?',
 	EXPLORE_CITY_LIKE_LOCAL: 'Utforska {0} som en lokal',
-	TIPS_TRICKS_AND_MORE: 'Tips, tricks och mycket mer',
+	TIPS_TRICKS_AND_MORE: 'Tips och trix',
 	BEST_SEATS: 'De bästa intilliggande platserna i denna sektion',
 	DETAILED_DUBAI_ITINERARY: 'Detaljerad {0} resplan',
 	FEEDBACK: {
@@ -2188,7 +2176,14 @@ export const SV = {
 	TRUST_TOOLTIP_HEADER: 'Hur samlar vi in ​​recensioner?',
 	TRUST_TOOLTIP_CONTENT:
 		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Över {0} bokningar förra månaden',
+		SEE_MORE: 'Se fler',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'Upplev det bästa',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Möt vid i:',
 

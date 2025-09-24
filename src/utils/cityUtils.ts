@@ -17,8 +17,6 @@ import {
 	GLOBAL_CITY_CODE,
 	LANDING_PAGE_BANNER_TYPES,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
-	NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP,
-	PAGE_TYPE,
 	RECENTLY_VIEWED_CITIES_KEY,
 	SECTION_CONSTRUCTOR_PREFIX,
 	SITEMAP_PAGE_LIMIT,
@@ -52,6 +50,9 @@ export const getCityDisplayName = (citiesMap: any, cityCode: any) =>
 
 export const getCityImage = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.imageURL;
+
+export const getCityDescription = (citiesMap: any, cityCode: any) =>
+	citiesMap?.[cityCode]?.description;
 
 export const getCityCountryName = (citiesMap: any, cityCode: any) =>
 	cityCode ? citiesMap?.[cityCode]?.country?.displayName : null;
@@ -223,24 +224,6 @@ export const getSectionTabInfos = (sections: any[]): SectionTabInfo[] => {
 			}),
 		};
 	});
-};
-
-export const shouldShowRevampedCityPage = ({
-	pageType,
-	cityCode,
-	paramLang,
-}: {
-	pageType: string;
-	cityCode: string;
-	paramLang: string;
-}) => {
-	const validCitiesByLanguage =
-		NEW_CITY_LAYOUT_VALID_CITY_LANGUAGE_MAP[paramLang?.toLowerCase()];
-	const isValidCity = validCitiesByLanguage?.includes(
-		cityCode?.toUpperCase(),
-	);
-
-	return pageType === PAGE_TYPE.CITY && isValidCity;
 };
 
 export const getCountryName = (countryCode: string | null) => {

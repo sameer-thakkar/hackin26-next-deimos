@@ -1,76 +1,179 @@
-import { connect } from 'react-redux';
+import { useMemo } from 'react';
+import { useSelector } from 'react-redux';
+import { shallow } from 'zustand/shallow';
+import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionListByCity';
+import { useZStore } from 'Zustand/ZustandProvider';
 
-import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import { TrackScrollIntoView } from 'Components/common/trackInViewWrapper';
-import VerticalCollectionCards from 'Components/mobile/topAttractionSectionV2/components/verticalCollectionsCards';
-
-import { getAllPlacesToVisitURL } from 'Utils/collectionsUtils';
+import { PageSection } from '@headout/espeon/components/common/PageSection';
 import {
-	getCollectionCardById,
-	getCollectionCardIdsByCityCode,
+	SliceTopAttractionsSection,
+	SliceTopAttractionsSectionLoader,
+} from '@headout/espeon/components/SliceTopAttractionsSection';
+
+import RenderOneOf from 'Components/common/renderOneOf';
+
+import { getApiCurrencyParameter } from 'Utils/fetchUtils';
+import {
+	getCurrenciesMap,
+	getCurrentCityCode,
+	getCurrentCurrency,
+	getCurrentLanguageCode,
+	isBot as checkIfBot,
 } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
-import { CE_SUBTEXTS } from '../itinerariesBlogSection/constants';
-import { FeedSectionHeader } from '../topAttractionSection';
-
-import { topAttrCarouselContainerStyles } from './styles';
+import { useAnalyticsTracking } from './hooks/useAnalyticsTracking';
+import { useCollectionEventHandlers } from './hooks/useCollectionEventHandlers';
+import { useCollectionProducts } from './hooks/useCollectionProducts';
+import { useFetchCollectionProducts } from './hooks/useFetchCollectionProducts';
+import {
+	pageSectionContentOverrideStyles,
+	topAttractionsSectionContainerStyles,
+} from './styles';
 import type { TProps } from './types';
+import { mapCollectionsToCardProps } from './utils';
 
-const TopAttractionSectionV2 = ({
-	onScrollIntoView,
-	lang,
-	cityCode,
-	collectionsArray,
-}: TProps) => {
-	const uppercasedCityCode = cityCode?.toUpperCase();
-	const sectionHeading = strings.TOP_10_TRENDING_THINGS_TO_DO;
-
-	const filteredCollections = collectionsArray
-		?.slice(0, 10)
-		.map(collection => ({
-			...collection,
-			subtext:
-				CE_SUBTEXTS[uppercasedCityCode]?.[collection.id]?.subtexts[
-					lang
-				] || collection.subtext,
-		}));
-	const styles = topAttrCarouselContainerStyles();
-	const allPlacesToVisitURL = getAllPlacesToVisitURL({
-		lang,
-		cityCode,
+const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
+	const cityCode = useSelector(getCurrentCityCode);
+	const lang = useSelector(getCurrentLanguageCode);
+	const collectionIds = useZStore(state => {
+		return state.collectionListByCity[
+			COLLECTION_STORE_KEYS.CITY_TOP_COLLECTIONS
+		]?.[cityCode];
 	});
+
+	const collectionsArray = useZStore(
+		state =>
+			collectionIds?.map(
+				(collectionId: string) => state.collections[collectionId],
+			) ?? [],
+		shallow,
+	);
+
+	const sectionHeading = useMemo(
+		() =>
+			strings.formatString(
+				sectionTitle,
+				Math.min(collectionsArray.length, 10),
+			),
+		[sectionTitle, collectionsArray.length],
+	);
+
+	const filteredCollections = useMemo(
+		() => collectionsArray?.slice(0, 10),
+		[collectionsArray],
+	);
+	const styles = topAttractionsSectionContainerStyles();
+
+	const isBot = useSelector(checkIfBot);
+
+	const currencyCode = useSelector(getCurrentCurrency);
+	const currencyParam = useSelector(state =>
+		getApiCurrencyParameter(state, currencyCode),
+	);
+
+	const { isFetching: isFetchingProducts } = useFetchCollectionProducts(
+		filteredCollections,
+		lang,
+		currencyParam,
+	);
+
+	const { trackingContext } = useAnalyticsTracking({
+		cityCode,
+		sectionHeading,
+		lang,
+	});
+
+	const currenciesMap = useSelector(getCurrenciesMap);
+	const allCollectionProducts = useCollectionProducts(filteredCollections);
+
+	const collectionsKey = useMemo(
+		() => filteredCollections.map(c => c.id).join('-'),
+		[filteredCollections],
+	);
+	const productsKey = useMemo(
+		() =>
+			Object.values(allCollectionProducts)
+				.map(products => products.map(product => product.id).join('-'))
+				.sort()
+				.join('-'),
+		[allCollectionProducts],
+	);
+
+	const collectionCardPropsArray = useMemo(() => {
+		return mapCollectionsToCardProps({
+			filteredCollections,
+			allCollectionProducts,
+			cityCode,
+			lang,
+			currenciesMap,
+		});
+	}, [collectionsKey, productsKey, cityCode, lang, currenciesMap]);
+
+	// Hide collection ratings if all collections have new label
+	const hideCollectionRatings = useMemo(() => {
+		return filteredCollections.every(
+			collection => collection.ratings.count <= 10,
+		);
+	}, [filteredCollections]);
+
+	const { handleProductClick, handleCollectionSeeAllClick } =
+		useCollectionEventHandlers({
+			lang,
+			cityCode,
+		});
+
+	const pageSectionTrackingContext = useMemo(
+		() => ({ onSectionViewed: onScrollIntoView }),
+		[onScrollIntoView],
+	);
+
+	if (filteredCollections.length < 4) {
+		return null;
+	}
 
 	return (
 		<div
 			data-qa-marker='qaid-top-attraction-section-v2'
 			className={styles.container}
 		>
-			<TrackScrollIntoView callback={onScrollIntoView}>
-				<FeedSectionHeader className='core-section-header-container'>
-					<LH2 className={'heading-text'}>{sectionHeading}</LH2>
-				</FeedSectionHeader>
-			</TrackScrollIntoView>
-			<VerticalCollectionCards
-				filteredCollections={filteredCollections}
-				cityCode={cityCode}
-				lang={lang}
-				allPlacesToVisitURL={allPlacesToVisitURL}
-			/>
+			<PageSection
+				trackingContext={pageSectionTrackingContext}
+				title={sectionHeading}
+				data-qa-marker='qaid-top-attraction-section-v2'
+				data-qa-marker-title-container='qaid-top-attraction-section-v2-title-container'
+				data-qa-marker-title='qaid-heading-2'
+				overrideStyles={{
+					content: pageSectionContentOverrideStyles,
+				}}
+			>
+				<RenderOneOf
+					positionalConditions={[
+						isFetchingProducts,
+						!isFetchingProducts,
+					]}
+				>
+					<SliceTopAttractionsSectionLoader
+						collectionCardCount={4}
+						experienceCardCount={4}
+						showExperienceCardsForFirst={true}
+					/>
+					<SliceTopAttractionsSection
+						collectionCardsProps={collectionCardPropsArray}
+						hideCollectionRatings={hideCollectionRatings}
+						labels={{
+							seeMore: strings.TOFU.SEE_MORE,
+						}}
+						trackingContext={trackingContext}
+						isBot={isBot}
+						onProductClick={handleProductClick}
+						onCollectionSeeAllClick={handleCollectionSeeAllClick}
+					/>
+				</RenderOneOf>
+			</PageSection>
 		</div>
 	);
 };
 
-const mapStateToProps = (state: any, ownProps: any) => {
-	const { cityCode } = ownProps;
-	const collectionIds = getCollectionCardIdsByCityCode(state, cityCode);
-	const collectionsArray = collectionIds.map((collectionId: any) =>
-		getCollectionCardById(state, collectionId),
-	);
-	return {
-		collectionsArray,
-	};
-};
-
-export default connect(mapStateToProps)(TopAttractionSectionV2);
+export default TopAttractionSectionV2;

@@ -1,20 +1,26 @@
-import { sva } from '@headout/pixie/css';
+import { css, sva } from '@headout/pixie/css';
 
-export const topAttrCarouselContainerStyles = sva({
-	slots: ['container', 'cardContainer'],
+export const topAttractionsSectionContainerStyles = sva({
+	slots: ['container', 'cardContainer', 'skeletonContainer'],
 	base: {
 		container: {
 			marginBlockEnd: 'space.48',
-			'& .core-section-header-container': {
-				marginBlockEnd: 'space.12',
-				position: 'relative',
-				zIndex: 1,
-			},
 		},
 		cardContainer: {
 			width: '16.875rem',
 			maxWidth: '16.875rem',
 			minWidth: '16.875rem',
 		},
+		skeletonContainer: {
+			display: 'flex',
+			flexDirection: 'column',
+			gap: 'space.20',
+		},
+	},
+});
+
+export const pageSectionContentOverrideStyles = css.raw({
+	'@media (max-width: 768px)': {
+		margin: '0',
 	},
 });

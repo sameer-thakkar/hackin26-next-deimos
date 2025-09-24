@@ -10,7 +10,7 @@ export const TR = {
 	OFF_PERCENT: '%{0} indirim',
 	CITY_PAGE_TOP_EXP: 'En popüler deneyimler',
 	CITY_PAGE_TOP_ATTR: 'En popüler yerler',
-	TOP_10_TRENDING_THINGS_TO_DO: 'En popüler 10 etkinlik',
+	TOP_TRENDING_THINGS_TO_DO: 'En popüler {0} etkinlik',
 	ONE_EXP_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
 	TOTAL_EXPS_TO_EXPLORE: 'Keşfedilecek {0} deneyim',
 	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY:
@@ -1912,18 +1912,6 @@ export const TR = {
 		SUFFIX: '%{0} indirim uygulandı!',
 	},
 	USER_CURRENCY_PAYABLE: 'Ödenecek tutar {0}',
-	CITY_BANNER_SUBTEXT: {
-		PARIS: "Etkileyici sokaklarda dolaşın, Seine Nehri kıyısında makaronların tadına bakın ve ışıltılı Eyfel Kulesi'ni hayranlıkla izleyin.",
-		DUBAI: "Burj Khalifa'ya çıkın, altın sarısı çöllerde gezinin, çarşılarda alışveriş yapın ve Jumeirah plajlarında dinlenin.",
-		ROME: "Trevi Çeşmesi'nde bozuk para atın, Kolezyum'u keşfedin ve İspanyol Merdivenleri'nde gelato yiyin.",
-		SINGAPORE:
-			"Marina Körfezi'nde gezin, seyyar satıcı merkezlerinde sokak yemeklerinin tadına bakın ve fütüristik bahçelere hayran kalın.",
-		BARCELONA:
-			'Las Ramblas’ta keyifli bir yürüyüş yapın, Sagrada Familia’nın eşsiz mimarisini görün, tapasların tadına bakın ve Akdeniz güneşinin tadını çıkarın.',
-		LONDON: 'Thames Nehri üzerinden Big Ben’e ulaşın, etkileyici müzeleri keşfedin ve tarihi publarda fish & chips molası verin.',
-		FLORENCE:
-			'Uffizi Galerisi’nde Rönesans’ın eşsiz eserlerini görün, Duomo’nun zirvesine çıkın ve etkileyici meydanlarda Toskana şarabı yudumlayın.',
-	},
 	STEAL_RECOMMENDATIONS_FROM_EXPERTS: 'Uzmanlardan tavsiyeler alın',
 	PLAN_YOUR_TRIP: 'Seyahatinizi planlayın',
 	YOUR_TRAVEL_GUIDE_FOR_CITY: '{0} için seyahat rehberiniz',
@@ -1940,13 +1928,13 @@ export const TR = {
 	MOST_LOVED_ITINERARIES: 'Misafirlerimizin en sevdiği seyahat rotaları',
 	DAY_PLAN: 'GÜNLÜK PLAN',
 	CITY_IN_FOCUS: '{0} şehrini keşfedin',
-	SAVE_AT_LEAST_10: 'En az %10 tasarruf edin',
-	TOP_OFFERS: 'En popüler teklifler',
+	SAVE_AT_LEAST_10: "%10'dan başlayan indirimler",
+	TOP_OFFERS: 'En uygun fiyatlar',
 	GUARANTEED_SAVINGS: 'Tasarruf garantisi',
 	TOP_OFFERS_TODAY: 'Bugünkü en popüler teklifler',
 	DEAL_OR_NO_DEAL: 'Var mısınız, yok musunuz?',
 	EXPLORE_CITY_LIKE_LOCAL: '{0} şehrini yerel gibi keşfedin',
-	TIPS_TRICKS_AND_MORE: 'Tavsiyeler, özel bilgiler ve daha fazlası',
+	TIPS_TRICKS_AND_MORE: 'Pratik Bilgiler, Tavsiyeler ve Daha Fazlası',
 	BEST_SEATS: 'Bu bölümdeki en iyi bitişik koltuklar',
 	DETAILED_DUBAI_ITINERARY: 'Detaylı {0} Programı',
 	FEEDBACK: {
@@ -2192,7 +2180,14 @@ export const TR = {
 	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
-
+	TOFU: {
+		BOOKINGS_LAST_MONTH: 'Geçen ay +{0} rezervasyon',
+		SEE_MORE: '{0} Alternatifi Gör',
+	},
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: 'En özel noktaları keşfedin',
+	},
+	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Şurada buluş in:',
 

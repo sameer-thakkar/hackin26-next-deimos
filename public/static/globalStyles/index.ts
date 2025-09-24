@@ -12,7 +12,6 @@ import {
 	rotateSvgPageLoaderDashOffset,
 	rotateSvgPageLoaderGroup,
 } from 'Components/common/svgPageLoader';
-import { shimmerSkeletonKeyframe } from 'Components/mobile/miniProductCard/verticalCard/skeleton/styles';
 import {
 	paymentFailedAnimation,
 	slideDownAnimationFrame,
@@ -1017,7 +1016,6 @@ export const globalStyles = defineGlobalStyles({
 });
 
 export const keyframeTokens = defineKeyframes({
-	shimmerSkeletonKeyframe,
 	loadingDotsAnimation,
 	float,
 	floatReverse,

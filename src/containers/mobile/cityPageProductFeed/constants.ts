@@ -1,0 +1,2 @@
+export const REVIEWS_SECTION_INDEX = 8;
+export const TRAVEL_GUIDES_SECTION_INDEX = 4;

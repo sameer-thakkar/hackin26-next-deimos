@@ -43,6 +43,7 @@ type Props = {
 		productCard: Record<string, any>,
 	) => Record<string, any>;
 	showBooster?: boolean;
+	productGridWrapperClassName?: string;
 };
 const RevampedProductCardGrid = ({
 	productIds = [],
@@ -58,6 +59,7 @@ const RevampedProductCardGrid = ({
 	hasPriorityImage = false,
 	sectionDataPayload,
 	productCardClassname = '',
+	productGridWrapperClassName = '',
 	showUpdatedProductCard = false,
 	transformProductCard,
 	showDescriptors = true,
@@ -195,6 +197,7 @@ const RevampedProductCardGrid = ({
 	const productGripWrapperClass = classNames({
 		'product-grid-wrapper': true,
 		'vertical-list': showAsVerticalList,
+		[productGridWrapperClassName]: !!productGridWrapperClassName,
 	});
 
 	return (
