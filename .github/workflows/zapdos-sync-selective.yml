@@ -27,13 +27,35 @@ jobs:
         token: ${{ secrets.GHA_PAT }}
         path: zapdos
 
-    - name: Sync everything to child repo
+    - name: Compute sync branch name
       run: |
         # Go to deimos repository
         cd deimos
 
-        # Get the latest commit short hash
+        # Single-line subject and multiline body
+        LATEST_COMMIT_SUBJECT=$(git log -1 --pretty=%s)
+        ESCAPED_LATEST_COMMIT_SUBJECT=$(printf '%s\n' "$LATEST_COMMIT_SUBJECT" | sed 's/"/\\"/g' | sed "s/'/\\'/g")
+        echo "ESCAPED_LATEST_COMMIT_SUBJECT=${ESCAPED_LATEST_COMMIT_SUBJECT}" >> "$GITHUB_ENV"
+
+        # Short hash
         LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
+        echo "LATEST_COMMIT_SHORT=${LATEST_COMMIT_SHORT}" >> "$GITHUB_ENV"
+
+        # Slugify the subject for safe branch names (lowercase, dash-separated, max 80 chars)
+        LATEST_COMMIT_MESSAGE_SLUG=$(echo "$LATEST_COMMIT_SUBJECT" \
+          | tr '[:upper:]' '[:lower:]' \
+          | sed -E 's/[^a-z0-9]+/-/g; s/^-+|-+$//g' \
+          | cut -c1-80)
+        echo "LATEST_COMMIT_MESSAGE_SLUG=${LATEST_COMMIT_MESSAGE_SLUG}" >> "$GITHUB_ENV"
+
+        SYNC_BRANCH_NAME="sync-${LATEST_COMMIT_MESSAGE_SLUG}-${LATEST_COMMIT_SHORT}"
+
+        echo "SYNC_BRANCH_NAME=${SYNC_BRANCH_NAME}" >> "$GITHUB_ENV"
+
+    - name: Sync everything to child repo
+      run: |
+        # Go to deimos repository
+        cd deimos
 
         # Go back to main directory
         cd ..
@@ -47,7 +69,7 @@ jobs:
 
         # Create a sync branch in zapdos
         git checkout main
-        git checkout -b sync-from-parent-${LATEST_COMMIT_SHORT} || git checkout sync-from-parent-${LATEST_COMMIT_SHORT}
+        git checkout -b $SYNC_BRANCH_NAME || git checkout $SYNC_BRANCH_NAME
 
         # Copy everything using tar (more efficient than cp)
 
@@ -74,28 +96,25 @@ jobs:
 
         # Create sync branch from main
         git add .
-        git commit -m "Sync changes from parent repo feat-ci-mirror-base-repo branch ${LATEST_COMMIT_SHORT}" || echo "No changes to commit"
-        git push origin sync-from-parent-${LATEST_COMMIT_SHORT} --force
+        git commit -m "Auto-sync: $ESCAPED_LATEST_COMMIT_SUBJECT (${LATEST_COMMIT_SHORT})" || echo "No changes to commit"
+        git push origin $SYNC_BRANCH_NAME --force
 
     - name: Create Pull Request in zapdos
       run: |
         # Go to deimos repository
         cd deimos
 
-        # Get the latest commit short hash
-        LATEST_COMMIT_SHORT=$(git rev-parse --short HEAD)
-
         # Go back to main directory
         cd ..
         cd zapdos
 
-        PR_HEAD="sync-from-parent-${LATEST_COMMIT_SHORT}"
+        PR_HEAD="$SYNC_BRANCH_NAME"
         PR_BASE="main"
 
         # Create PR payload
         PAYLOAD=$(
           jq -n \
-            --arg title "Automated Sync from parent feat-ci-mirror-base-repo branch" \
+            --arg title "Auto-sync: $ESCAPED_LATEST_COMMIT_SUBJECT (${LATEST_COMMIT_SHORT})" \
             --arg body "This PR is automatically created by GitHub Actions to sync changes from the parent repo." \
             --arg base "$PR_BASE" \
             --arg head "$PR_HEAD" \
