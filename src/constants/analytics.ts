@@ -38,6 +38,7 @@ export const ANALYTICS_PROPERTIES = {
 	DISPLAY_PRICE: 'Display Price',
 	DISPLAY_CURRENCY: 'Display Currency',
 	PLATFORM_NAME: 'Platform Name',
+	SERVICE_NAME: 'Service Name',
 	SIGNED_IN: 'Signed In',
 	HSID: 'HSID',
 	LANGUAGE: 'Language',

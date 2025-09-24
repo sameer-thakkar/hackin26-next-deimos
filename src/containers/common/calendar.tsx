@@ -298,7 +298,7 @@ const Calendar = ({
 					lang,
 					date,
 				},
-				false,
+				true,
 				isComparisonTable ? comparisonTableProductInfo : product,
 			);
 		}

@@ -516,7 +516,7 @@ class ProfilePageElements extends React.Component<
 
 		return (
 			<div className='profile-page-item'>
-				<Link
+				<a
 					href={`/profile/saved-cards`}
 					onClick={() => {
 						trackEvent({
@@ -536,7 +536,7 @@ class ProfilePageElements extends React.Component<
 						</span>
 						<RightNoTailArrow className='down-arrow' />
 					</div>
-				</Link>
+				</a>
 			</div>
 		);
 	};

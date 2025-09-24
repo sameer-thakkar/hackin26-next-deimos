@@ -521,6 +521,11 @@ class AppElementsClass extends App<Props> {
 				this.setState({ pageLoaded: true });
 			}
 		});
+
+		// adds loader for browser routing
+		window.addEventListener('beforeunload', () => {
+			this.componentMountedRouteStartHandler('', { shallow: false });
+		});
 	}
 
 	componentDidUpdate() {

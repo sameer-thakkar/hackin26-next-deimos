@@ -272,7 +272,7 @@ class BookButtonCardElements extends React.Component<
 		if (args?.isOverlayClicked) {
 			showDateSelector();
 		} else {
-			routeToBookingFlow(product?.id, booking, { lang }, false, product);
+			routeToBookingFlow(product?.id, booking, { lang }, true, product);
 		}
 	};
 

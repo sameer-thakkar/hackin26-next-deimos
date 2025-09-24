@@ -174,6 +174,7 @@ const ConfirmationPage = () => {
 	const confirmationPageExperimentBucket = useSelector(state =>
 		getConfirmationPageExperimentBucket(state),
 	);
+
 	return (
 		<ConfirmationPageWrapper>
 			<Head>

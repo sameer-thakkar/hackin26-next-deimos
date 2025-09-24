@@ -163,7 +163,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		onTimeChange?.({ id, time, defaultSelection });
 	};
 
-	routeToBookingFlow = (selectedTime: any) => {
+	routeToBookingFlow = (selectedTime: any, reload = false) => {
 		const {
 			product,
 			location: {
@@ -185,7 +185,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 				lang,
 				date,
 			},
-			false,
+			reload,
 			product,
 		);
 	};
@@ -223,7 +223,10 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 			if (time && time !== filteredTime) this.onFilterTimeClick({ time });
 		}
 		if (this.props.routeToBookingFlow && !this.props.isBroadwayTimeSlot)
-			this.routeToBookingFlow(this.props.filteredTime);
+			this.routeToBookingFlow(
+				this.props.filteredTime,
+				!(isSeatmapPage || isExternalSeatmap),
+			);
 	};
 
 	getSpinningLoader = () => (
