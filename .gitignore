@@ -63,9 +63,10 @@ styled-system-studio
 .npmrc
 
 # AI agents stuff
-docs/
-.claude/
-.kiro/
+templates/
 memory/
 scripts/
-templates/
+.claude/
+specs/
+docs/
+.kiro/

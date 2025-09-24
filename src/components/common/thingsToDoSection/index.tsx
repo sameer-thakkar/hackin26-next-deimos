@@ -156,8 +156,12 @@ const ThingsToDoSection = ({
 		mwebPagePadding,
 	});
 
-	if (!(showStarredCategories || categoriesAndSubCategoriesInfo.length))
-		return null;
+	const hasStarredCategories =
+		showStarredCategories && starredCategoriesAndSubCategoriesList.length;
+	const hasCategoriesAndSubCategories =
+		!showStarredCategories && categoriesAndSubCategoriesInfo.length;
+
+	if (!(hasStarredCategories || hasCategoriesAndSubCategories)) return null;
 
 	return (
 		<div

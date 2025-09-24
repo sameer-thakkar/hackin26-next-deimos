@@ -2,7 +2,8 @@
 import React, { createRef } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
-import Router from 'next/router';
+import type { NextRouter } from 'next/router';
+import { withRouter } from 'next/router';
 import classNames from 'classnames';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
@@ -30,6 +31,7 @@ import { showCategories } from 'Utils/categoryUtils';
 import {
 	getCollectionLimit,
 	getCollectionPageUrl,
+	getCollectionUrlAsPath,
 	getTopCollectionCardInfoByCityCode,
 } from 'Utils/collectionsUtils';
 import { isServer } from 'Utils/envUtils';
@@ -610,6 +612,7 @@ type HeaderElementsProps = {
 	transparentBar?: boolean;
 	isAtTop?: boolean;
 	isBot?: boolean;
+	router: NextRouter;
 };
 
 type HeaderElementsState = any;
@@ -809,16 +812,17 @@ class HeaderElements extends React.Component<
 			// @ts-expect-error TS(2339): Property 'topCollectionsInfoByCityCode' does not e... Remove this comment to see the full error message
 			topCollectionsInfoByCityCode,
 			paramLang: lang,
-			currentCityCode,
 			isBot,
+			router,
 		} = this.props;
 		return (
 			topCollectionsInfoByCityCode &&
 			topCollectionsInfoByCityCode.map((collectionCardInfo: any) => {
-				const { id, displayName, urlSlugs, cityCode } =
-					collectionCardInfo;
+				const { id, displayName, urlSlugs } = collectionCardInfo;
 
-				const url = getCollectionPageUrl(id);
+				const url = urlSlugs
+					? getCollectionUrlAsPath({ urlSlugs, lang })
+					: getCollectionPageUrl(id);
 				return (
 					<LinkCTA
 						as={isBot ? 'anchor' : 'button'}
@@ -838,7 +842,7 @@ class HeaderElements extends React.Component<
 											[ANALYTICS_PROPERTIES.HEADER
 												.OPTION_TEXT]: displayName,
 										});
-										Router.push(url);
+										router.push(url);
 									},
 							  })}
 					/>
@@ -848,7 +852,7 @@ class HeaderElements extends React.Component<
 	};
 
 	getHeaderLeftItems = () => {
-		const { host, currentPage, isBot: isBotFromProps } = this.props;
+		const { host, currentPage, isBot: isBotFromProps, router } = this.props;
 		const productClickUrl = this.getProductClickUrl();
 
 		if (!showCategories({ host })) return null;
@@ -863,7 +867,7 @@ class HeaderElements extends React.Component<
 						[ANALYTICS_PROPERTIES.HEADER.OPTION_TEXT]:
 							strings.HD_BEST_SELLERS,
 					});
-					Router.push(productClickUrl);
+					router.push(productClickUrl);
 				}}
 				key='best-sellers'
 				underline={false}
@@ -1310,6 +1314,8 @@ const mapDispatchToProps = {
 	onFetchCollections: fetchCollections,
 };
 
-const Header = connect(mapStateToProps, mapDispatchToProps)(HeaderElements);
+const Header = withRouter(
+	connect(mapStateToProps, mapDispatchToProps)(HeaderElements),
+);
 
 export default Header;

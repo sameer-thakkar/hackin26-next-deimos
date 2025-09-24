@@ -486,11 +486,30 @@ class ProductPageElements extends ProductPageBase {
 			const sectionId = searchParams.get('scrollTo');
 
 			if (!sectionId) return;
+			const headerOffset = 132;
+
+			// Special handling for highlights section to show both pinned reviews and highlights
+			if (sectionId === strings.PP_HEADING_HIGHLIGHTS) {
+				const pinnedReviewsElement = document.getElementById(
+					'pinned-reviews-section',
+				);
+				if (pinnedReviewsElement) {
+					const elementPosition =
+						pinnedReviewsElement.getBoundingClientRect().top;
+					const offsetPosition =
+						elementPosition + window.scrollY - headerOffset;
+					window.scrollTo({
+						top: offsetPosition,
+						behavior: 'smooth',
+					});
+					this.setState({ hasScrolled: true });
+					return;
+				}
+			}
 
 			const scrollElement = document.getElementById(sectionId);
 
 			if (scrollElement) {
-				const headerOffset = 132;
 				const elementPosition =
 					scrollElement.getBoundingClientRect().top;
 				const offsetPosition =
@@ -1184,7 +1203,7 @@ class ProductPageElements extends ProductPageBase {
 									/>
 								</Conditional>
 								<Conditional if={showPinnedReviews}>
-									<PinnedReviewsSectionWrapper>
+									<PinnedReviewsSectionWrapper id='pinned-reviews-section'>
 										<PinnedReviewsSection
 											reviews={pinnedReviews || []}
 											isMobile={false}

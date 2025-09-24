@@ -30,12 +30,12 @@ export const useCollectionData = (
 			bookingInfo => bookingInfo.collectionId === +collectionId,
 		) ?? [];
 
-	const collectionUrlHref = getCollectionUrlAsPath({ urlSlugs, lang });
+	const collectionUrlAsPath = getCollectionUrlAsPath({ urlSlugs, lang });
 
 	return {
 		products,
 		lastMonthBookingCount,
 		currenciesMap,
-		collectionUrlHref,
+		collectionUrlAsPath,
 	};
 };

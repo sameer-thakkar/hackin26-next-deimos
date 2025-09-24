@@ -15,6 +15,7 @@ type InitialState = {
 	totalCitiesCount: number;
 	discoverableCitiesCount: number;
 	primaryCityCode: string | null;
+	lastFetchedUrl: string | null;
 };
 
 const initialState: InitialState = {
@@ -29,6 +30,7 @@ const initialState: InitialState = {
 	totalCitiesCount: 0,
 	discoverableCitiesCount: 0,
 	primaryCityCode: null,
+	lastFetchedUrl: null,
 };
 
 // @ts-expect-error TS(7006): Parameter 'action' implicitly has an 'any' type.
@@ -53,7 +55,7 @@ export const city = (state = initialState, action) => {
 			};
 		}
 		case cityActions.RECEIVE_CITIES: {
-			const { json, receivedAt } = action;
+			const { json, receivedAt, url } = action;
 			const cityCodes = json.map((c: any) => c.cityCode);
 			const discoverableCityCodes = json
 				.filter((c: any) => c.discoverable)
@@ -71,6 +73,7 @@ export const city = (state = initialState, action) => {
 				lastUpdated: receivedAt,
 				totalCitiesCount: json.length,
 				discoverableCitiesCount: discoverableCityCodes.length,
+				lastFetchedUrl: url,
 			};
 		}
 		case ActionTypes.RECEIVE_CLOSEBY_CITY_CODES: {

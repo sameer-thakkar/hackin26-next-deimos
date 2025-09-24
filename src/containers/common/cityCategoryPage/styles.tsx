@@ -79,7 +79,7 @@ export const StyledCategoryPageWrapper = styled.div<{
 	}
 
 	@media only screen and (min-width: 768px), print {
-		padding: 2rem 0;
+		padding: 2rem 0 0;
 
 		.page-header-wrapper,
 		.page-content-wrapper {

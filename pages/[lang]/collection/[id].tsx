@@ -61,6 +61,7 @@ import {
 	getLocationObjectFromRouter,
 	getLowerCaseLangCodes,
 	getStringifiedQueryFromObject,
+	normalizeUrl,
 } from 'Utils/urlUtils';
 
 import { fetchBlogPosts } from 'Thunks/blogs';
@@ -531,7 +532,10 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 
-	if (correctUrlSlug !== currentUrlPath) {
+	const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+	const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
+
+	if (normalizedCurrentPath !== normalizedCorrectUrl) {
 		return redirectTo(
 			res,
 			addQueryParamsToUrl(correctUrlSlug, restQueryParams),

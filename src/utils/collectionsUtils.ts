@@ -279,10 +279,6 @@ export const getCollectionUrlAsPath = ({
 	return slug;
 };
 
-// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.
-export const getCollectionUrlHref = ({ id, lang = 'en', city = '' }) =>
-	`/[lang]/collection/[id]/?id=${id}&lang=${lang}${city && `&=city${city}`}`;
-
 // @ts-expect-error TS(7031): Binding element 'urlSlugs' implicitly has an 'any'... Remove this comment to see the full error message
 export const getCategoryUrlAsPath = ({ urlSlugs, lang = 'en' }) =>
 	urlSlugs?.[getApiString(lang) || 'EN'];
@@ -590,11 +586,8 @@ export const getBreadcrumbsForCollectionPage = ({
 }: any) => {
 	const { displayName } = city;
 	const urlSlugs = city.urlSlugs;
-	const {
-		displayName: collectionDisplayName,
-		cityCode,
-		parentCollections,
-	} = collection;
+	const { displayName: collectionDisplayName, parentCollections } =
+		collection;
 	if (serverStrings) {
 		strings.setContent({
 			default: serverStrings,
@@ -607,11 +600,8 @@ export const getBreadcrumbsForCollectionPage = ({
 		linkUrls = [
 			getGlobalPageUrlAsPath({ lang }),
 			getCityUrlAsPath({ lang, urlSlugs }),
-		],
-		linkHrefs = [
-			getGlobalPageUrlHref({ lang }),
-			getCityUrlHref({ lang, cityCode }),
 		];
+
 	if (parentCollections?.length > 0) {
 		linkTexts = linkTexts.concat(
 			parentCollections.map(
@@ -628,19 +618,11 @@ export const getBreadcrumbsForCollectionPage = ({
 					: '',
 			),
 		);
-		linkHrefs = linkHrefs.concat(
-			parentCollections.map((parentCollection: any) =>
-				parentCollection.active
-					? getCollectionUrlHref({ id: parentCollection.id, lang })
-					: '',
-			),
-		);
 	}
 	linkTexts.push(collectionDisplayName);
-	linkHrefs.push('');
 	linkUrls.push('');
 
-	return { linkTexts, linkHrefs, linkUrls };
+	return { linkTexts, linkUrls };
 };
 
 export const shouldShowCollectionRating = (ratingsInfo: {

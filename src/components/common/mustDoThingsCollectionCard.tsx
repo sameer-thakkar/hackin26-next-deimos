@@ -200,7 +200,7 @@ const MustDoThingsCollectionCard = ({
 		ratingsInfo: ratings,
 		startingPrice,
 	} = collectionInfo;
-	const collectionUrlHref = getCollectionUrlAsPath({
+	const collectionUrlAsPath = getCollectionUrlAsPath({
 		urlSlugs,
 		lang,
 	});
@@ -216,7 +216,7 @@ const MustDoThingsCollectionCard = ({
 		e.preventDefault();
 		e.stopPropagation();
 		trackCollectionCardClicked();
-		router.push(collectionUrlHref);
+		router.push(collectionUrlAsPath);
 	};
 
 	const trackCollectionCardClicked = () => {
@@ -313,7 +313,7 @@ const MustDoThingsCollectionCard = ({
 						/>
 					</StyledCollectionCardRating>
 				</Conditional>
-				<Link href={collectionUrlHref} aria-label={displayName}>
+				<Link href={collectionUrlAsPath} aria-label={displayName}>
 					<CollectionHeader
 						onClick={handleClick}
 						className='collection-name'
@@ -331,7 +331,7 @@ const MustDoThingsCollectionCard = ({
 						<LinkCTA
 							linkType='candy'
 							as='link'
-							href={collectionUrlHref}
+							href={collectionUrlAsPath}
 							text={strings.SEE_TICKETS}
 							heavy
 							underline={false}

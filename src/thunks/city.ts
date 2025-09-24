@@ -8,6 +8,7 @@ import PlatformUtils from 'Utils/platformUtils';
 import {
 	getCityCodes,
 	getCurrentLanguageCode,
+	getLastFetchedCitiesUrl,
 	getTotalCitiesCount,
 } from 'Utils/stateUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
@@ -27,26 +28,33 @@ import {
 	NEARBY_CITIES_DEFAULT_LIMIT,
 } from 'Constants/constants';
 
-const shouldFetchCities = (state: any) => {
+const shouldFetchCities = (state: any, currentUrl: string) => {
 	const currentCitiesCount = getCityCodes(state)?.length;
 	const totalCities = getTotalCitiesCount(state);
-	return !currentCitiesCount || currentCitiesCount < totalCities;
+	const lastFetchedUrl = getLastFetchedCitiesUrl(state);
+
+	// Check if we need to fetch due to URL changes or count conditions
+	return (
+		lastFetchedUrl !== currentUrl ||
+		!currentCitiesCount ||
+		currentCitiesCount < totalCities
+	);
 };
 
 export const fetchCities = () => (dispatch: any, getState: any) => {
 	const state = getState();
 	const isDesktop = PlatformUtils.isDesktop();
 	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
-	const currentLanguageCode = getCurrentLanguageCode(getState());
+	const currentLanguageCode = getCurrentLanguageCode(state);
 
 	const url = `${getApiCDNBaseUrlV2({
 		state,
 	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
 
 	dispatch(requestCities());
-	const options = getBaseRequestOptions(getState());
+	const options = getBaseRequestOptions(state);
 
-	if (!shouldFetchCities(state)) return Promise.resolve();
+	if (!shouldFetchCities(state, url)) return Promise.resolve();
 
 	return fetch(url, options)
 		.then(response => response.json())

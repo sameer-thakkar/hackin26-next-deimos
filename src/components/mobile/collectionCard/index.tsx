@@ -25,7 +25,6 @@ import {
 
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
-import { getCollectionPageUrl } from 'Utils/collectionsUtils';
 import {
 	getCollectionCardById,
 	getCollectionCardByIdV2,
@@ -89,7 +88,7 @@ const CollectionCard = ({
 	}, [isOnScreen]);
 
 	const onClick = () => {
-		router.push(getCollectionPageUrl(id));
+		router.push(collectionUrlAsPath);
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.COLLECTION_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.COLLECTION_ID]: id,

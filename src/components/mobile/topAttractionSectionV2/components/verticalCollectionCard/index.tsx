@@ -52,7 +52,7 @@ const VerticalCollectionCard = ({
 		products,
 		lastMonthBookingCount,
 		currenciesMap,
-		collectionUrlHref,
+		collectionUrlAsPath,
 	} = useCollectionData(collectionId, cityCode, urlSlugs, lang);
 
 	const {
@@ -88,7 +88,7 @@ const VerticalCollectionCard = ({
 		e.preventDefault();
 		e.stopPropagation();
 		trackSeeAllExperiences();
-		router.push(collectionUrlHref);
+		router.push(collectionUrlAsPath);
 	};
 
 	const handleCollectionCardClick = (e: React.MouseEvent<HTMLDivElement>) => {

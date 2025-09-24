@@ -152,6 +152,10 @@ export const getCityCodes = (state: any) => {
 	return state?.city?.cityCodes;
 };
 
+export const getLastFetchedCitiesUrl = (state: any) => {
+	return state?.city?.lastFetchedUrl;
+};
+
 export const getCity = (state: any, cityCode: any) => {
 	return state?.city?.citiesMap?.[cityCode];
 };

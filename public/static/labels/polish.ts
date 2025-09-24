@@ -1576,7 +1576,7 @@ export const PL = {
 		TRUST_VB_TAG: 'Zweryfikowana rezerwacja',
 		HEADING: 'From the happy customers',
 		HEADING_BOOSTER_TEXT: 'Loved by 35 million+',
-		SEE_MORE_BUTTON_TEXT: 'Show all {0} reviews',
+		SEE_MORE_BUTTON_TEXT: 'Pokaż wszystkie recenzje {0}',
 		REVIEW_CARD_MODAL_TITLE: 'Review',
 	},
 	PERSONA_AFFINITY: {

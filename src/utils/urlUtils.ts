@@ -394,6 +394,21 @@ export const keepKeysBasedOnConstant = (
 	return newQuery;
 };
 
+/**
+ * Maps dynamic Next.js URLs to their corresponding canonical URL patterns for rewrite normalization.
+ * This function analyzes the href path and returns the appropriate pattern from REWRITE_NORMALISED_HREF_MAP.
+ *
+ * When adding new page types, ensure you:
+ * 1. Add a regex pattern here to detect the route (e.g., /tour/, /cities/)
+ * 2. Map it to the corresponding pattern in REWRITE_NORMALISED_HREF_MAP
+ *
+ * PS: Incase you face the back button issue on a page, adding the regex pattern here should fix it :)
+ *
+ * Examples:
+ * - '/tour/paris-eiffel-tower' → '/:lang/:slug/(.*)e-:id(\\d+)/' (EXPERIENCE_PAGE)
+ * - '/cities/paris' → '/:lang/(.*)city-:city/' (CITY_PAGE)
+ * - '/category/museums' → '/:lang/(.*)ca-:id(\\d+)/' (CATEGORY_PAGE)
+ */
 export const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
 	if (/tour\//.test(href)) return REWRITE_NORMALISED_HREF_MAP.EXPERIENCE_PAGE;
 
@@ -401,6 +416,14 @@ export const getRewriteNormalisedHrefFromCurrentHref = (href: string) => {
 
 	if (/category\//.test(href))
 		return REWRITE_NORMALISED_HREF_MAP.CATEGORY_PAGE;
+
+	// Handle collection pages
+	if (/collection\//.test(href))
+		return REWRITE_NORMALISED_HREF_MAP.COLLECTION_PAGE;
+
+	// Handle places-to-visit pages
+	if (/places-to-visit\//.test(href))
+		return REWRITE_NORMALISED_HREF_MAP.PLACES_TO_VISIT_PAGE;
 
 	return href;
 };

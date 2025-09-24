@@ -64,7 +64,6 @@ const LogoSection: React.FC<
 		<LinkWrapper
 			className='logo-wrapper'
 			url={linkUrl}
-			href={linkUrl}
 			linkProps={linkProps}
 		>
 			<LogoWrapper className='main-logo-wrapper'>
