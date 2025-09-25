@@ -157,7 +157,10 @@ export const PaymentMethod = ({
 					}
 				}}
 			>
-				<div className={radioSVG}>
+				<div
+					data-qa-marker='rnpl-checkout-pay-now-radio-button'
+					className={radioSVG}
+				>
 					<RadioButton
 						paymentMethod={paymentName}
 						disabled={disabled}
@@ -169,12 +172,18 @@ export const PaymentMethod = ({
 						isMobile ? space2 : ''
 					}`}
 				>
-					<DisplayName $disabled={disabled}>{title}</DisplayName>
+					<DisplayName
+						data-qa-marker='rnpl-checkout-pay-now-radio-button-title'
+						$disabled={disabled}
+					>
+						{title}
+					</DisplayName>
 					<Conditional if={!!desc}>
 						<div
 							className={`${descriptionStyle} ${
 								disabled ? disabledDescription : ''
 							}`}
+							data-qa-marker='rnpl-checkout-pay-now-radio-button-description'
 						>
 							{desc} {descCta}
 						</div>
@@ -256,7 +265,9 @@ export const ReserveNowPaymentSection = ({
 
 	return (
 		<div className={container(isRetryPage)} ref={containerRef}>
-			<Heading>{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}</Heading>
+			<Heading data-qa-marker='rnpl-payment-checkout-section-heading'>
+				{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}
+			</Heading>
 			<div className={listing}>
 				<PaymentMethod
 					isSelected={!isReserveNowPayLaterSelected}

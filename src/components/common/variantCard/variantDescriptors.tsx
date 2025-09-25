@@ -149,7 +149,11 @@ const VariantDescriptors = ({
 
 				{/* RNPL Descriptor */}
 				<Conditional if={showRnplDescriptor}>
-					<Box as='li' className={rowStyles}>
+					<Box
+						data-qa-marker='variant-descriptors-rnpl-descriptor'
+						as='li'
+						className={rowStyles}
+					>
 						<Icon
 							svg={RnplVariantDescriptorIcon}
 							width={12}

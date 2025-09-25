@@ -223,6 +223,7 @@ const MobileMultiPaymentMethodSelection = ({
 						textStyle='ui.label.small'
 						color='core.grey.800'
 						align='left'
+						data-qa-marker='rnpl-payment-checkout-payment-card-description'
 					>
 						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
 					</Text>

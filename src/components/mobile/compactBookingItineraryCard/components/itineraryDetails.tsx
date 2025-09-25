@@ -495,12 +495,17 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 					}
 				>
 					<PricePayable>
-						<PayableAs className={rnplTextColor}>
+						<PayableAs
+							data-qa-marker='rnpl-checkout-payable-today'
+							className={rnplTextColor}
+						>
 							{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
 						</PayableAs>
 						<PricePayableContainer>
 							<PayableAs className={rnplTextColor}>
-								<div>{pricePayableToday}</div>
+								<div data-qa-marker='rnpl-checkout-payable-today-price'>
+									{pricePayableToday}
+								</div>
 								<RnplChevron
 									className='price-chevron'
 									style={{

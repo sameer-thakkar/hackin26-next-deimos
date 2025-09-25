@@ -98,7 +98,7 @@ export const PaymentSection = ({
 
 	return (
 		<Layout ref={containerRef}>
-			<HeadingSmall>
+			<HeadingSmall data-qa-marker='rnpl-payment-checkout-section-heading'>
 				{strings.RESERVE_NOW_PAY_LATER.WHEN_TO_PAY}
 			</HeadingSmall>
 			<div className={paymentLayout}>

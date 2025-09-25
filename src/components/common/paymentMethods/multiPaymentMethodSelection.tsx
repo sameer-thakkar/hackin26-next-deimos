@@ -717,6 +717,7 @@ const MultiPaymentMethodSelection = ({
 						color={colors.GREY_DS.G2}
 						typeSetLabel={TYPE_LABELS.UI_LABEL_REGULAR}
 						className='block number-of-methods'
+						data-qa-marker='rnpl-payment-checkout-payment-card-description'
 					>
 						{strings.RESERVE_NOW_PAY_LATER.PAYMENT_TRUST}
 					</Text>

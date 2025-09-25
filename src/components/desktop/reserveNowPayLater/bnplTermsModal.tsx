@@ -96,6 +96,7 @@ export const BnplTermsLink = () => {
 				as='button'
 				onClick={handleOpenModal}
 				size={'regular'}
+				data-qa-marker='rnpl-checkout-know-more-link'
 				text={`${strings.RESERVE_NOW_PAY_LATER.KNOW_MORE}.`}
 				className={linkStyles}
 			/>

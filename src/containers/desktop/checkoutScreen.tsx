@@ -1317,6 +1317,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 						className='block'
 						color={colors.GREY['44']}
+						data-qa-marker='rnpl-checkout-payable-today-bottom'
 					>
 						{booking?.isReserveNowPayLaterSelected
 							? strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY
@@ -1328,6 +1329,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						typeSetLabel={TYPE_LABELS.HEADING_REGULAR}
 						className='block'
 						color={colors.GREY['44']}
+						data-qa-marker='rnpl-checkout-payable-today-price-bottom'
 					>
 						&nbsp;
 						{booking?.isReserveNowPayLaterSelected

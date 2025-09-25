@@ -82,6 +82,7 @@ export const BnplTermsInfo = ({ onRequestClose }: TBnplTermsInfoProps) => {
 				textStyle='heading.medium'
 				marginBottom='space.16'
 				marginTop='-space.8'
+				data-qa-marker='rnpl-bnpl-terms-info-title'
 			>
 				{strings.RESERVE_NOW_PAY_LATER.BNPL_TERMS_CONTENT.TITLE}
 			</Text>

@@ -201,10 +201,12 @@ export const TotalPayable = ({
 				<Conditional if={renderReserveNowPayLater}>
 					<RnplContainer>
 						<Layout>
-							<RnplText>
+							<RnplText data-qa-marker='rnpl-checkout-payable-today-bottom'>
 								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
 							</RnplText>
-							<RnplText>{pricePayableToday}</RnplText>
+							<RnplText data-qa-marker='rnpl-checkout-payable-today-price-bottom'>
+								{pricePayableToday}
+							</RnplText>
 						</Layout>
 					</RnplContainer>
 				</Conditional>

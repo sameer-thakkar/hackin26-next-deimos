@@ -65,6 +65,7 @@ const DetailsRow = ({
 				className={css({
 					color: iconColor,
 				})}
+				data-qa-marker='rnpl-descriptor-modal-icon'
 			/>
 		</Box>
 		<Box
@@ -86,12 +87,14 @@ const DetailsRow = ({
 						? 'semantic.text.grey.3'
 						: 'semantic.text.grey.2'
 				}
+				data-qa-marker='rnpl-descriptor-modal-heading'
 			>
 				{label}
 			</Text>
 			<Conditional if={Boolean(description)}>
 				<Text
 					as='span'
+					data-qa-marker='rnpl-descriptor-modal-description'
 					textStyle={
 						isDescriptionPrimary
 							? 'ui.label.medium.heavy'
@@ -300,6 +303,7 @@ const Header = ({ title, onClose }: { title: string; onClose: () => void }) => {
 					overflow: 'hidden',
 					textOverflow: 'ellipsis',
 				})}
+				data-qa-marker='rnpl-descriptor-modal-title'
 			>
 				{title}
 			</Text>

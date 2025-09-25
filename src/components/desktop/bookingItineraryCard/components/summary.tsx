@@ -419,10 +419,16 @@ export const Summary = ({
 						})}
 					>
 						<FlexLayout>
-							<StyledText $useRnplColor>
+							<StyledText
+								data-qa-marker='rnpl-checkout-payable-today'
+								$useRnplColor
+							>
 								{strings.RESERVE_NOW_PAY_LATER.PAYABLE_TODAY}
 							</StyledText>
-							<StyledText $useRnplColor>
+							<StyledText
+								data-qa-marker='rnpl-checkout-payable-today-price'
+								$useRnplColor
+							>
 								{rnplPricePayableToday}
 							</StyledText>
 						</FlexLayout>
