@@ -208,7 +208,10 @@ export const FilterSelectorWrapper = ({
 		<SelectorWrapper>
 			<div
 				className={css({
-					textStyle: 'heading.regular',
+					textStyle: 'heading.medium',
+					fontWeight: 'font.weight.500',
+					fontFamily: 'font.family.hd',
+					letterSpacing: 'ls.8',
 				})}
 				data-qa-markers='select-page-language-selection-label'
 			>

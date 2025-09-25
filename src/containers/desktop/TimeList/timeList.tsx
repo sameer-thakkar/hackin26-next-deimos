@@ -9,6 +9,7 @@ import styled, { keyframes } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Text } from '@headout/eevee';
+import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -664,9 +665,14 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 					<Conditional if={showHeading}>
 						<TitleText>
 							<Text
-								textStyle='heading.regular'
+								textStyle='heading.medium'
 								id='select-time'
 								data-qa-marker='pick-a-time'
+								className={css({
+									fontWeight: 'font.weight.500',
+									fontFamily: 'font.family.hd',
+									letterSpacing: 'ls.8',
+								})}
 							>
 								{customLabel ?? strings.SELECT_PREFERRED_TIME}
 							</Text>
