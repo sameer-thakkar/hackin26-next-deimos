@@ -282,7 +282,21 @@ export const getRequiredCvvLength = (cardScheme: string): number =>
 export const isAmericanExpress = (cardScheme: string): boolean =>
 	cardScheme === 'AMERICAN_EXPRESS';
 
-export const validateCardDetailsInBookingData = (cardDetails: any) => {
+/**
+ * Validates card details for booking data with support for Checkout Flow SDK
+ * @param cardDetails - The card details object containing card information
+ * @param isCheckoutFlowSDKEnabledForCard - Indicates if the CARD payment method is served
+ *   from Checkout payment gateway and is powered by CKO's FLOWS SDK. When true,
+ *   we don't need to validate the each card details but as a whole.
+ * @returns Object with isValid boolean and error message
+ */
+export const validateCardDetailsInBookingData = ({
+	cardDetails,
+	isCheckoutFlowSDKEnabledForCard = false,
+}: {
+	cardDetails: any;
+	isCheckoutFlowSDKEnabledForCard?: boolean;
+}) => {
 	const {
 		cardHolderName,
 		cardNumber,
@@ -293,6 +307,15 @@ export const validateCardDetailsInBookingData = (cardDetails: any) => {
 		isValid: isCardValid,
 		paymentFieldValidities,
 	} = cardDetails;
+
+	if (isCheckoutFlowSDKEnabledForCard) {
+		return {
+			isValid: isCardValid,
+			error: isCardValid
+				? ''
+				: strings.ENTER_VALID_CARD_DETAILS_TO_CONTINUE,
+		};
+	}
 
 	const nameError =
 		cardHolderName && cardHolderName.length > 0

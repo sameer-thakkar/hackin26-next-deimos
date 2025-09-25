@@ -345,6 +345,7 @@ export const validateBookingDataOnCheckoutPage = ({
 	isCombo,
 	tour,
 	savedCardDetails,
+	isCheckoutFlowSDKEnabledForCard = false,
 }: any): { isValid: boolean; error: string } => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
@@ -399,6 +400,17 @@ export const validateBookingDataOnCheckoutPage = ({
 			return '';
 		}
 
+		// For checkout flow SDK, only validate paymentCard.isValid
+		if (
+			isCheckoutFlowSDKEnabledForCard &&
+			paymentMethod === PAYMENT_METHOD.CARD &&
+			!isUsingSavedCard
+		) {
+			return paymentCard?.isValid
+				? ''
+				: strings.ENTER_VALID_CARD_DETAILS_TO_CONTINUE;
+		}
+
 		if (isUsingSavedCard) {
 			// For saved cards, validate CVV only if it's required
 			if (savedCardDetails?.isCvvRequired) {
@@ -412,7 +424,12 @@ export const validateBookingDataOnCheckoutPage = ({
 		}
 
 		// For new card payments, validate all card details
-		const cardValidity = validateCardDetailsInBookingData(paymentCard);
+		const cardValidity = validateCardDetailsInBookingData({
+			cardDetails: paymentCard,
+			isCheckoutFlowSDKEnabledForCard:
+				isCheckoutFlowSDKEnabledForCard &&
+				paymentMethod === PAYMENT_METHOD.CARD,
+		});
 		return cardValidity.isValid ? '' : cardValidity.error;
 	};
 
@@ -504,6 +521,7 @@ export const validateBookingData = ({
 	isCombo,
 	tour,
 	savedCardDetails,
+	isCheckoutFlowSDKEnabledForCard = false,
 }: any): { isValid: boolean; error: any } => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
@@ -524,6 +542,7 @@ export const validateBookingData = ({
 			isCombo,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

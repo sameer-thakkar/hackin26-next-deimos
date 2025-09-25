@@ -766,6 +766,7 @@ export const IT = {
 
 	CPUD_ENTER_VALID_CARD: 'Inserisci un numero carta valido',
 	CPUD_MIN_CVV_ERROR: 'Inserisci CVV di 3 cifre',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Inserisci il CVV (3 o 4 cifre)',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimo 4 caratteri',
 
 	CPUD_EXPIRED_CARD_ERROR: 'Inserisci data di scadenza valida (MM/AA)',
@@ -1861,6 +1862,8 @@ export const IT = {
 	},
 
 	INVALID_CARD_DETAILS: 'I dettagli della carta non sono validi',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Inserisci un numero carta valido per continuare',
 	TRANSACTION_PROCESSING: 'Stiamo elaborando la tua transazione',
 	DO_NOT_REFRESH: 'Ti preghiamo di non chiudere o aggiornare questa pagina.',
 	TRANSACTION_FAILED: 'Transazione non riuscita',

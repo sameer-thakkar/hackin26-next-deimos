@@ -20,6 +20,7 @@ import {
 	getCustomPaymentFieldValues,
 	getSavedCards,
 	getSupportedPaymentMethods,
+	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 import { validateCardDetailsInBookingData } from 'Utils/validationUtils';
 
@@ -27,7 +28,11 @@ import { setCustomPaymentFieldValue } from 'Actions/paymentGateway';
 
 import { ANALYTICS_PROPERTIES, TRIGGERED_BY } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
-import { PAGE_TYPE, PAYMENT_METHOD } from 'Constants/constants';
+import {
+	PAGE_TYPE,
+	PAYMENT_GATEWAY_TYPE,
+	PAYMENT_METHOD,
+} from 'Constants/constants';
 
 export const PaymentMethods = memo(
 	({
@@ -49,6 +54,9 @@ export const PaymentMethods = memo(
 		const customPaymentFieldValues = useSelector(
 			getCustomPaymentFieldValues,
 		);
+		const isCheckoutFlowSDKEnabledForCard = useSelector(
+			hasCheckoutFlowSDKEnabledForCard,
+		);
 		const { billablePrice } = useBreakupContext();
 		const { product, id, booking } = useBookingState();
 		const paymentCard = useSelector(
@@ -56,6 +64,11 @@ export const PaymentMethods = memo(
 		);
 		const prevPaymentCard = usePreviousProps(paymentCard);
 		const savedCards = useSelector(getSavedCards);
+
+		const paymentMethodInfo = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: paymentMethod ?? null,
+		});
 
 		const dispatch = useDispatch();
 
@@ -69,10 +82,6 @@ export const PaymentMethods = memo(
 				({ paymentMethod }: any) =>
 					paymentMethod === selectedPaymentMethod,
 			);
-			const paymentMethodInfo = getPaymentMethodInfo({
-				supportedPaymentMethods,
-				paymentMethod: selectedPaymentMethod,
-			});
 
 			trackEvent({
 				eventName: 'Payment Option Selected',
@@ -87,6 +96,14 @@ export const PaymentMethods = memo(
 				[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 					supportedPaymentMethods?.length,
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
+				...(paymentMethodInfo?.paymentMethod === PAYMENT_METHOD.CARD &&
+					paymentMethodInfo?.paymentGatewayType ===
+						PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+						[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+							isCheckoutFlowSDKEnabledForCard
+								? 'Flows'
+								: 'Frames',
+					}),
 			});
 		};
 
@@ -101,6 +118,14 @@ export const PaymentMethods = memo(
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
 				}),
+				...(paymentMethod === PAYMENT_METHOD.CARD &&
+					paymentMethodInfo?.paymentGatewayType ===
+						PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+						[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+							isCheckoutFlowSDKEnabledForCard
+								? 'Flows'
+								: 'Frames',
+					}),
 			});
 		}, 1000);
 
@@ -109,11 +134,17 @@ export const PaymentMethods = memo(
 				return;
 			}
 
-			if (paymentMethod === PAYMENT_METHOD.CARD) {
+			const isUsingSavedCard =
+				!!savedCardDetails?.savedCardId &&
+				paymentMethod === PAYMENT_METHOD.CARD;
+
+			if (paymentMethod === PAYMENT_METHOD.CARD && !isUsingSavedCard) {
 				const didPaymentDetailsUpdate = paymentCard !== prevPaymentCard;
 
-				const cardValidity =
-					validateCardDetailsInBookingData(paymentCard);
+				const cardValidity = validateCardDetailsInBookingData({
+					cardDetails: paymentCard,
+					isCheckoutFlowSDKEnabledForCard,
+				});
 				if (cardValidity.isValid && didPaymentDetailsUpdate) {
 					debouncedTrackPaymentDetailsAdded();
 				}

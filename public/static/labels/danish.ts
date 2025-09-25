@@ -553,6 +553,7 @@ export const DA = {
 	CARD_HOLDER_NAME_ERROR: 'Tilføj navn, som det står på kortet',
 	CPUD_ENTER_VALID_CARD: 'Indtast et gyldigt kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Skal være mindst tre tegn langt',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Indtast CVV på 3 eller 4 cifre',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Skal være mindst fire tegn langt',
 	CPUD_EXPIRED_CARD_ERROR: 'Ugyldig udløbsdato',
 	CPUD_ERROR_VALUE: 'Kontrollér, at alle felter er udfyldt korrekt',
@@ -1162,6 +1163,8 @@ export const DA = {
 		'PAY-0300': 'Valuta understøttes ikke.',
 	},
 	INVALID_CARD_DETAILS: 'Ugyldige kortoplysninger',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Indtast gyldige kortoplysninger for at fortsætte',
 	TRANSACTION_PROCESSING: 'Vi er ved at behandle din transaktion!',
 	DO_NOT_REFRESH:
 		'Bliv venligst på siden, og afhold dig fra at opdatere den.',

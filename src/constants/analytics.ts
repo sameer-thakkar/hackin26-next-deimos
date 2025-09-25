@@ -249,6 +249,7 @@ export const ANALYTICS_PROPERTIES = {
 	REVIEW_ID: 'Review ID',
 	CURRENT_COUNT: 'Current Count',
 	NEW_COUNT: 'New Count',
+	PAYMENT_SDK_TYPE: 'Payment SDK Type',
 };
 
 export const ANALYTICS_EVENTS = {

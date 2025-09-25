@@ -1,7 +1,7 @@
 import type { TProduct } from 'Zustand/entityTypes/product';
 import type { TStateCreator } from 'Zustand/type';
 
-import type { TProducts,TProductSliceActions } from './type';
+import type { TProducts, TProductSliceActions } from './type';
 
 export const productStoreActions: TStateCreator<
 	TProductSliceActions

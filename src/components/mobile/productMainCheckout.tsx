@@ -254,6 +254,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			breakup,
 			savedCards,
 			user,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props as any;
 
 		const {
@@ -320,6 +321,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isCombo: (this as any).isCombo,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 
 		this.handlePostRedirectionLoadingState(window?.location || location);
@@ -416,7 +418,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			paymentMethod === PAYMENT_METHOD.CARD &&
 			!savedCardDetails.savedCardId
 		) {
-			const cardValidity = validateCardDetailsInBookingData(paymentCard);
+			const cardValidity = validateCardDetailsInBookingData({
+				cardDetails: paymentCard,
+				isCheckoutFlowSDKEnabledForCard,
+			});
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (
 			paymentMethod === PAYMENT_METHOD.CARD &&
@@ -550,6 +555,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			breakup,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const { paymentMethod, savedCardDetails } = this.state;
 		const finalPrice = getPricePayable(breakup);
@@ -567,6 +573,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			isCombo: (this as any).isCombo,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 
 		return bookingDataValidity;
@@ -636,7 +643,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 	};
 
 	onClickBook = () => {
-		const { isBookNowClicked } = this.state;
+		const {
+			isBookNowClicked,
+			paymentMethod,
+			savedCardDetails: { savedCardId },
+		} = this.state;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
 			this.setState(
 				{
@@ -645,6 +656,15 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 				},
 				() => {
 					this.onMakeBooking();
+
+					// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
+					if (
+						paymentMethod === PAYMENT_METHOD.CARD &&
+						!savedCardId &&
+						(window as any).CheckoutFlow
+					) {
+						(window as any).CheckoutFlow.tokenizeCard();
+					}
 				},
 			);
 		}

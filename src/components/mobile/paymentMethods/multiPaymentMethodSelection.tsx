@@ -37,6 +37,8 @@ import {
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
+import { useSelector } from 'react-redux';
+import { hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 
 const PaymentLayout = styled(FormFieldsLayout)<{
 	$hasOnlySinglePaymentMethod: boolean;
@@ -102,19 +104,26 @@ const RadioButtonWrapper = styled.div`
 `;
 
 const PaymentContent = styled.div<{
-	$hasOnlySinglePaymentMethod: boolean;
+	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
 	$isReserveNowPayLaterSelected?: boolean;
+	$noGap?: boolean;
+	$hideDisplay?: boolean;
 }>`
 	padding: 1.25rem 1rem;
 	display: flex;
 	flex-direction: column;
 	gap: 12px;
+
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 
 	${({ $hasOnlySinglePaymentMethod, $isReserveNowPayLaterSelected }) =>
 		($hasOnlySinglePaymentMethod || $isReserveNowPayLaterSelected) &&
 		'padding:0; '};
+
+	.card-fields {
+		display: ${({ $hideDisplay }) => ($hideDisplay ? 'none' : 'block')};
+	}
 `;
 
 export type TCvvInputParams = {
@@ -134,7 +143,6 @@ const MobileMultiPaymentMethodSelection = ({
 	minimumEligibleAmountUSD,
 	isMobile,
 	savedCards,
-	setCardForPayment,
 	selectedSavedCardId,
 	userInputCvv,
 	onEnterCvv,
@@ -142,6 +150,8 @@ const MobileMultiPaymentMethodSelection = ({
 	labelToShowForOtherPaymentMethod,
 	showLabelForOtherPaymentMethod,
 	isRetryFlow,
+	onSelectSavedCard,
+	cardKey,
 }: {
 	availablePaymentMethods?: TAvailablePaymentMethod[];
 	supportedPaymentMethods?: Array<any>;
@@ -152,7 +162,6 @@ const MobileMultiPaymentMethodSelection = ({
 	minimumEligibleAmountUSD?: number;
 	isMobile?: boolean;
 	savedCards?: TSavedCard[];
-	setCardForPayment: (args: TOnSelectPaymentMethodProps) => void;
 	selectedSavedCardId?: string;
 	userInputCvv?: string;
 	onEnterCvv: (cvvInput: TCvvInputParams) => void;
@@ -160,10 +169,12 @@ const MobileMultiPaymentMethodSelection = ({
 	showLabelForOtherPaymentMethod: boolean;
 	labelToShowForOtherPaymentMethod: string;
 	isRetryFlow?: boolean;
+	onSelectSavedCard: (args: TOnSelectPaymentMethodProps) => void;
+	cardKey: number;
 }) => {
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
+
 	const containerRef = useRef<HTMLDivElement | null>(null);
-	const [cardKey, setCardKey] = useState<number>(Date.now());
 
 	const isInView = useOnScreen({
 		ref: containerRef,
@@ -172,20 +183,6 @@ const MobileMultiPaymentMethodSelection = ({
 		},
 		disconnectAfterOneIntersection: true,
 	});
-
-	const onSelectSavedCard = (args: TOnSelectPaymentMethodProps) => {
-		// Force unmount/remount by changing the key
-		if (
-			selectedPaymentMethod === PAYMENT_METHOD.CARD &&
-			!selectedSavedCardId
-		)
-			setCardKey(Date.now());
-
-		// Call onChange after a minimal delay to ensure the component unmounts first
-		setTimeout(() => {
-			setCardForPayment(args);
-		}, 0);
-	};
 
 	useEffect(() => {
 		if (isInView) {
@@ -256,6 +253,7 @@ const MobileMultiPaymentMethodSelection = ({
 					minimumEligibleAmountUSD={minimumEligibleAmountUSD}
 					isMobile={isMobile}
 					selectedSavedCardId={selectedSavedCardId}
+					savedCards={savedCards}
 					hasOnlySinglePaymentMethod={hasOnlySinglePaymentMethod}
 					isReserveNowPayLaterSelected={
 						isReserveNowPayLaterSelected ?? false
@@ -285,6 +283,7 @@ const OtherPaymentMethodSelection = ({
 	minimumEligibleAmountUSD,
 	isMobile,
 	selectedSavedCardId,
+	savedCards,
 	hasOnlySinglePaymentMethod,
 	isReserveNowPayLaterSelected,
 	uniqueKey,
@@ -300,12 +299,22 @@ const OtherPaymentMethodSelection = ({
 	minimumEligibleAmountUSD?: number;
 	isMobile?: boolean;
 	selectedSavedCardId?: string;
+	savedCards?: TSavedCard[];
 	hasOnlySinglePaymentMethod: boolean;
 	isReserveNowPayLaterSelected: boolean;
 	uniqueKey: number;
 	showLabelForOtherPaymentMethod: boolean;
 	labelToShowForOtherPaymentMethod: string;
 }) => {
+	const firstPaymentMethod = availablePaymentMethods?.[0]?.value;
+	const hasNoSavedCards = !savedCards?.length;
+	const isSingleCardPayment = hasNoSavedCards && hasOnlySinglePaymentMethod;
+	const isReserveNowFlow = hasNoSavedCards && isReserveNowPayLaterSelected;
+	const shouldUseSimplifiedStyling = isSingleCardPayment || isReserveNowFlow;
+	const isCheckoutFlowSDKEnabledForCard = useSelector(
+		hasCheckoutFlowSDKEnabledForCard,
+	);
+
 	return (
 		<div className={otherPaymentMethodStyles.container}>
 			<Conditional if={showLabelForOtherPaymentMethod}>
@@ -315,9 +324,9 @@ const OtherPaymentMethodSelection = ({
 			</Conditional>
 			<div
 				className={
-					(hasOnlySinglePaymentMethod &&
-						selectedPaymentMethod === PAYMENT_METHOD.CARD) ||
-					isReserveNowPayLaterSelected
+					(isSingleCardPayment &&
+						firstPaymentMethod === PAYMENT_METHOD.CARD) ||
+					isReserveNowFlow
 						? otherPaymentMethodStyles.paymentMethodsContainer.base
 						: otherPaymentMethodStyles.paymentMethodsContainer
 								.withBorder
@@ -340,12 +349,20 @@ const OtherPaymentMethodSelection = ({
 
 						const isSelected =
 							(paymentMethod === selectedPaymentMethod &&
-								(!isSavedCardSelected ||
-									isReserveNowPayLaterSelected)) ||
-							hasOnlySinglePaymentMethod; // Don't show card payment method as selected when a saved card is being used;
+								(!isSavedCardSelected || isReserveNowFlow)) ||
+							isSingleCardPayment; // Don't show card payment method as selected when a saved card is being used;
 
 						const showDivider =
 							index !== availablePaymentMethods?.length - 1;
+
+						const isRenderedCheckoutFlowCard =
+							paymentMethod === PAYMENT_METHOD.CARD &&
+							isCheckoutFlowSDKEnabledForCard &&
+							!isSingleCardPayment &&
+							(selectedPaymentMethod !== PAYMENT_METHOD.CARD ||
+								(selectedPaymentMethod ===
+									PAYMENT_METHOD.CARD &&
+									selectedSavedCardId));
 						return (
 							<>
 								<PaymentContent
@@ -374,23 +391,20 @@ const OtherPaymentMethodSelection = ({
 												disabledRadioButton,
 										)
 									}
+									$noGap={isRenderedCheckoutFlowCard}
+									$hideDisplay={isRenderedCheckoutFlowCard}
 									$hasOnlySinglePaymentMethod={
-										hasOnlySinglePaymentMethod
+										shouldUseSimplifiedStyling
 									}
 									$isReserveNowPayLaterSelected={
-										!!isReserveNowPayLaterSelected
+										!!isReserveNowFlow
 									}
 									tabIndex={0}
 									role='button'
 									$decreaseOpacity={decreaseOpacity}
 								>
 									<Conditional
-										if={
-											!(
-												hasOnlySinglePaymentMethod ||
-												!!isReserveNowPayLaterSelected
-											)
-										}
+										if={!shouldUseSimplifiedStyling}
 									>
 										<RadioButtonWrapper
 											id={`radio-button-${paymentMethod}`}
@@ -424,17 +438,25 @@ const OtherPaymentMethodSelection = ({
 											</div>
 										</RadioButtonWrapper>
 									</Conditional>
-									<Conditional if={isSelected}>
+									<Conditional
+										if={
+											isSelected ||
+											// Loading the card details for checkout flow SDK in the background for latency reasons
+											isRenderedCheckoutFlowCard
+										}
+									>
 										<Conditional
 											if={
 												selectedPaymentMethod ===
 													PAYMENT_METHOD.CARD ||
-												hasOnlySinglePaymentMethod
+												isSingleCardPayment ||
+												isRenderedCheckoutFlowCard
 											}
 										>
 											<div
 												id={`card-details-${uniqueKey}`}
 												key={`card-details-${uniqueKey}`}
+												className='card-fields'
 											>
 												{renderCardDetails?.()}
 											</div>
@@ -445,10 +467,7 @@ const OtherPaymentMethodSelection = ({
 									</Conditional>
 								</PaymentContent>
 								<Conditional
-									if={
-										showDivider &&
-										!isReserveNowPayLaterSelected
-									}
+									if={showDivider && !isReserveNowFlow}
 								>
 									<HorizontalLine />
 								</Conditional>

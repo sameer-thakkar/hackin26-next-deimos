@@ -1,7 +1,7 @@
 import type { TCollection } from 'Zustand/entityTypes/collection';
 import type { TStateCreator } from 'Zustand/type';
 
-import type { TCollections,TCollectionSliceActions } from './type';
+import type { TCollections, TCollectionSliceActions } from './type';
 
 export const collectionStoreActions: TStateCreator<
 	TCollectionSliceActions

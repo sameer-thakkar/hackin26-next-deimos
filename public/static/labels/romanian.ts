@@ -559,6 +559,8 @@ export const RO = {
 	CARD_HOLDER_NAME_ERROR: 'Adăugați numele tipărit pe card',
 	CPUD_ENTER_VALID_CARD: 'Introduceți un număr de card valid',
 	CPUD_MIN_CVV_ERROR: 'Minim 3 caractere necesare',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE:
+		'Introduceți un cod CVV de 3 sau 4 cifre',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minim 4 caractere necesare',
 	CPUD_EXPIRED_CARD_ERROR: 'Data de expirare invalidă',
 	CPUD_ERROR_VALUE:
@@ -1172,6 +1174,8 @@ export const RO = {
 		'PAY-0300': 'Moneda nu este acceptată.',
 	},
 	INVALID_CARD_DETAILS: 'Detalii nevalabile ale cardului',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Introduceți detaliile corecte ale cardului pentru a continua',
 	TRANSACTION_PROCESSING: 'Vă procesăm tranzacția!',
 	DO_NOT_REFRESH:
 		'Vă rugăm să nu închideți sau să reîmprospătați această pagină.',

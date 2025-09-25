@@ -551,6 +551,7 @@ export const NO = {
 	CARD_HOLDER_NAME_ERROR: 'Legg til navnet som står på kortet',
 	CPUD_ENTER_VALID_CARD: 'Skriv inn et gyldig kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Minimum tre tegn',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Skriv inn CVV med 3 eller 4 sifre',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum fire tegn',
 	CPUD_EXPIRED_CARD_ERROR: 'Ugyldig utløpsdato',
 	CPUD_ERROR_VALUE: 'Sørg for at alle feltene er fylt ut korrekt',
@@ -1159,6 +1160,8 @@ export const NO = {
 		'PAY-0300': 'Valutaen støttes ikke.',
 	},
 	INVALID_CARD_DETAILS: 'Ugyldige kortopplysninger',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Oppgi gyldige kortopplysninger for å fortsette',
 	TRANSACTION_PROCESSING: 'Vi behandler transaksjonen din!',
 	DO_NOT_REFRESH: 'Ikke lukk eller oppdater denne siden.',
 	TRANSACTION_FAILED: 'Transaksjonen mislyktes',

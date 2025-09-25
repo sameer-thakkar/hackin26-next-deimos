@@ -6,6 +6,7 @@ import type { TProductCardDataV2 } from 'Components/mobile/miniProductCard/types
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getPlaceholderBanner } from 'Utils/cityUtils';
 import { generateFilterKey } from 'Utils/gen';
+import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
@@ -477,11 +478,57 @@ export const getTourGroupSize = (state: any, id: any, tourId: any) =>
 export const getSupportedPaymentMethods = (state: any) =>
 	state?.paymentGatewayStore?.supportedPaymentMethods;
 
+export const hasCheckoutFlowSDKEnabled = (state: {
+	paymentGatewayStore?: {
+		supportedPaymentMethods?: TSupportedPaymentMethods;
+	};
+}) => {
+	const supportedPaymentMethods = getSupportedPaymentMethods(state);
+
+	return (
+		supportedPaymentMethods?.some(
+			(method: TSupportedPaymentMethods[0]) =>
+				method.paymentGatewayType === 'CHECKOUT' &&
+				method.metadata?.sdkType === 'FLOW',
+		) ?? false
+	);
+};
+
+export const hasCheckoutFlowSDKEnabledForCard = (state: {
+	paymentGatewayStore?: {
+		supportedPaymentMethods?: TSupportedPaymentMethods;
+	};
+}) => {
+	const supportedPaymentMethods = getSupportedPaymentMethods(state);
+
+	return (
+		supportedPaymentMethods?.some(
+			(method: TSupportedPaymentMethods[0]) =>
+				method.paymentGatewayType === 'CHECKOUT' &&
+				method.metadata?.sdkType === 'FLOW' &&
+				method.paymentMethod === 'CARD',
+		) ?? false
+	);
+};
+
 export const getSavedCards = (state: any) =>
 	state?.paymentGatewayStore?.savedCards;
 
 export const getPaymentGatewayCredentials = (state: any) =>
 	state?.paymentGatewayStore?.paymentGatewayCredentials;
+
+// Payment Session selectors
+export const getPaymentSessionApiData = (state: any) =>
+	state?.paymentSessionStore?.sessionData;
+
+export const getPaymentSessionApiLoading = (state: any) =>
+	state?.paymentSessionStore?.isLoading;
+
+export const getPaymentSessionApiError = (state: any) =>
+	state?.paymentSessionStore?.error;
+
+export const getPaymentSessionApiRequest = (state: any) =>
+	state?.paymentSessionStore?.request;
 
 export const getCustomPaymentFieldValues = (state: any) =>
 	state?.paymentGatewayStore?.customPaymentFieldValues;

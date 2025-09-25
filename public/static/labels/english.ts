@@ -645,6 +645,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	CARD_HOLDER_NAME_ERROR: 'Enter the name exactly as it appears on the card',
 	CPUD_ENTER_VALID_CARD: 'Enter a valid card number',
 	CPUD_MIN_CVV_ERROR: 'Enter 3-digit CVV',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Enter 3 or 4 digit CVV',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 characters required',
 	CPUD_EXPIRED_CARD_ERROR: 'Enter a valid expiry date (MM/YY)',
 	CPUD_ERROR_VALUE: 'Enter a valid promo code',
@@ -1418,6 +1419,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 
 	INVALID_CARD_DETAILS: 'Invalid card details',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Enter valid card details to continue',
 	TRANSACTION_PROCESSING: 'We are processing your transaction!',
 	DO_NOT_REFRESH: 'Please do not close or refresh this page.',
 	TRANSACTION_FAILED: 'Transaction failed',

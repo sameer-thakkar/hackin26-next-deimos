@@ -30,6 +30,8 @@ import {
 	getCustomPaymentFieldValues,
 	getPaymentGatewayCredentials as getPaymentGatewayCredentialsFromState,
 	getSupportedPaymentMethods,
+	hasCheckoutFlowSDKEnabled,
+	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 
 import { makeBooking } from 'Thunks/booking';
@@ -93,11 +95,14 @@ export const useInvokeBookingRequest = ({
 		supportedPaymentMethods,
 		customPaymentFieldValues,
 		paymentGatewayCredentials,
+		isCheckoutFlowSDKEnabledForCard,
 	} = useSelector((state: RootStateOrAny) => ({
 		paymentCard: state?.paymentCard,
 		supportedPaymentMethods: getSupportedPaymentMethods(state),
 		customPaymentFieldValues: getCustomPaymentFieldValues(state),
 		paymentGatewayCredentials: getPaymentGatewayCredentialsFromState(state),
+		isCheckoutFlowSDKEnabledForCard:
+			hasCheckoutFlowSDKEnabledForCard(state),
 	}));
 
 	const bookingRequestRef = useRef<any>(null);
@@ -115,6 +120,7 @@ export const useInvokeBookingRequest = ({
 			isCombo,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 
 	const getBookingRequest = (): any & {

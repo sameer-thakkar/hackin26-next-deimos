@@ -1,6 +1,6 @@
 import React from 'react';
 
-const fontFaceList = `
+export const fontFaceList = `
     @font-face {
 		font-family: halyard-display;
 		src: url("https://use.typekit.net/af/165087/00000000000000007735adc0/30/l?primer=f592e0a4b9356877842506ce344308576437e4f677d7c9b78ca2162e6cad991a&fvd=n5&v=3")

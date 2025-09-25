@@ -93,7 +93,7 @@ interface IPaymentToken {
 	issuer_country: string;
 	token: string;
 	name: string;
-	success: () => void;
+	success?: () => void;
 	bin: string;
 	last4: string;
 }
@@ -437,9 +437,14 @@ const sendBookingRequest =
 		}
 
 		return fetchPaymentToken(bookingRequest)
-			.then((paymentToken: any) =>
-				dispatch(createBooking({ bookingRequest, paymentToken })),
-			)
+			.then((paymentToken: any) => {
+				return dispatch(
+					createBooking({
+						bookingRequest,
+						paymentToken,
+					}),
+				);
+			})
 			.catch(
 				(error: { localisedMessage: any; message: any; code: any }) => {
 					dispatch(

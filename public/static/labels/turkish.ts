@@ -557,6 +557,7 @@ export const TR = {
 	CARD_HOLDER_NAME_ERROR: 'Kart üzerinde yazan ismi ekleyin',
 	CPUD_ENTER_VALID_CARD: 'Geçerli bir kart numarası girin',
 	CPUD_MIN_CVV_ERROR: 'En az 3 karakter gereklidir',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: '3 veya 4 haneli CVV kodunu girin',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'En az 4 karakter gereklidir',
 	CPUD_EXPIRED_CARD_ERROR: 'Geçersiz son kullanma tarihi',
 	CPUD_ERROR_VALUE: 'Lütfen tüm alanların doğru doldurulduğundan emin olun',
@@ -1165,6 +1166,8 @@ export const TR = {
 		'PAY-0300': 'Para birimi desteklenmiyor.',
 	},
 	INVALID_CARD_DETAILS: 'Geçersiz kart bilgileri',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Devam etmek için geçerli kart bilgileri girin',
 	TRANSACTION_PROCESSING: 'İşleminizi gerçekleştiriyoruz!',
 	DO_NOT_REFRESH: 'Lütfen bu sayfayı kapatmayın veya yenilemeyin.',
 	TRANSACTION_FAILED: 'İşlem başarısız oldu',

@@ -280,6 +280,7 @@ const CheckoutPaymentFields = ({
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: 'Frames',
 		});
 	};
 
@@ -495,19 +496,7 @@ const CheckoutPaymentFields = ({
 					}
 				/>
 
-				<SecurityWrapper>
-					<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
-					<Image
-						fit='contain'
-						style={{ width: 250 }}
-						src={getImgixUrl({
-							url: SECURITY_COMPLIANCE_SVG,
-							height: 16,
-							quality: 70,
-						})}
-						alt={strings.PBTI_DESC_1}
-					/>
-				</SecurityWrapper>
+				<SecurityComplianceWidgetForMobile />
 			</PaymentFieldLayout>
 		);
 	}
@@ -654,30 +643,50 @@ const CheckoutPaymentFields = ({
 				/>
 			</FormWrapper>
 
-			<div>
-				<SecurityTextWrapper>
-					<Text
-						className={'block'}
-						typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
-						color={colors.GREY['44']}
-					>
-						{strings.PMPCMN_CARD_SECURE_TEXT}
-					</Text>
-				</SecurityTextWrapper>
-				<Image
-					fit='contain'
-					style={{ width: 250 }}
-					tailwind='mt-2'
-					src={getImgixUrl({
-						url: SECURITY_COMPLIANCE_SVG,
-						height: 16,
-						quality: 70,
-					})}
-					alt={strings.PBTI_DESC_1}
-				/>
-			</div>
+			<SecurityComplianceWidgetForDesktop />
 		</>
 	);
 };
 
 export default CheckoutPaymentFields;
+
+export const SecurityComplianceWidgetForDesktop = () => (
+	<div>
+		<SecurityTextWrapper>
+			<Text
+				className={'block'}
+				typeSetLabel={TYPE_LABELS.UI_LABEL_SMALL}
+				color={colors.GREY['44']}
+			>
+				{strings.PMPCMN_CARD_SECURE_TEXT}
+			</Text>
+		</SecurityTextWrapper>
+		<Image
+			fit='contain'
+			style={{ width: 250 }}
+			tailwind='mt-2'
+			src={getImgixUrl({
+				url: SECURITY_COMPLIANCE_SVG,
+				height: 16,
+				quality: 70,
+			})}
+			alt={strings.PBTI_DESC_1}
+		/>
+	</div>
+);
+
+export const SecurityComplianceWidgetForMobile = () => (
+	<SecurityWrapper>
+		<div> {strings.PMPCMN_CARD_SECURE_TEXT}</div>
+		<Image
+			fit='contain'
+			style={{ width: 250 }}
+			src={getImgixUrl({
+				url: SECURITY_COMPLIANCE_SVG,
+				height: 16,
+				quality: 70,
+			})}
+			alt={strings.PBTI_DESC_1}
+		/>
+	</SecurityWrapper>
+);

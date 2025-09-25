@@ -28,6 +28,7 @@ import { page } from 'Reducers/page';
 import { paxTypesReducer as paxStore } from 'Reducers/paxStore';
 import { paymentCard } from 'Reducers/paymentCard';
 import { paymentGatewayStore } from 'Reducers/paymentGateway';
+import { paymentSessionStore } from 'Reducers/paymentSession';
 import { personaStore } from 'Reducers/persona';
 import { poiStore } from 'Reducers/poi';
 import { pricingStore } from 'Reducers/pricing';
@@ -71,6 +72,7 @@ export const reducers: TReducers = {
 	similarProductStore,
 	orderList,
 	paymentGatewayStore,
+	paymentSessionStore,
 	pricingStore,
 	personaStore,
 	faqStore,

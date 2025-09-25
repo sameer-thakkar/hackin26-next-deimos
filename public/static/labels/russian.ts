@@ -565,6 +565,7 @@ export const RU = {
 	CARD_HOLDER_NAME_ERROR: 'Добавьте имя, указанное на карте',
 	CPUD_ENTER_VALID_CARD: 'Введите действительный номер карты',
 	CPUD_MIN_CVV_ERROR: 'Введите код из 3 цифр',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Введите код CVV из 3 или 4 цифр',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Требуется минимум 4 символа',
 	CPUD_EXPIRED_CARD_ERROR: 'Введите действительный срок действия (ММ/ГГ)',
 	CPUD_ERROR_VALUE: 'Введите действительный промо-код',
@@ -1171,6 +1172,8 @@ export const RU = {
 		'PAY-0300': 'Валюта не поддерживается.',
 	},
 	INVALID_CARD_DETAILS: 'Недействительные данные карты',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Введите данные действующей карты чтобы продолжить',
 	TRANSACTION_PROCESSING: 'Мы обрабатываем вашу операцию!',
 	DO_NOT_REFRESH: 'Не закрывайте и не обновляйте эту страницу.',
 	TRANSACTION_FAILED: 'Ошибка операции',

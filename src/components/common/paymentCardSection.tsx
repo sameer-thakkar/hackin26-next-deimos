@@ -12,6 +12,7 @@ import {
 import {
 	getPaymentGatewayCredentials as getPaymentGatewayCredentialsFromState,
 	getSupportedPaymentMethods,
+	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 
 import {
@@ -26,7 +27,7 @@ import {
 import { PAYMENT_GATEWAY_TYPE, PAYMENT_METHOD } from 'Constants/constants';
 
 import AdyenPaymentFields from './paymentFields/adyenPaymentFields';
-import CheckoutPaymentFields from './paymentFields/checkoutPaymentFields';
+import CheckoutPaymentFieldsWrapper from './paymentFields/checkoutPaymentFieldsWrapper';
 
 export const PaymentCardSection = ({
 	forceValidate,
@@ -52,6 +53,9 @@ export const PaymentCardSection = ({
 	);
 	const onCardHolderNameChange = (cardHolderName: string) =>
 		dispatch(setCardHolderName(cardHolderName));
+	const isCheckoutFlowSDKEnabledForCard = useSelector(
+		hasCheckoutFlowSDKEnabledForCard,
+	);
 
 	const onCardFirst6Change = (cardFirst6: any) =>
 		dispatch(setCardFirst6(cardFirst6));
@@ -135,10 +139,10 @@ export const PaymentCardSection = ({
 		paymentMethodInfo?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT
 	) {
 		return (
-			<CheckoutPaymentFields
+			<CheckoutPaymentFieldsWrapper
 				paymentCard={paymentCard}
 				onCardHolderNameChange={onCardHolderNameChange}
-				setCardValidity={setCardValidity}
+				setCardValidity={dispatchSetCardValidity}
 				setCheckoutPaymentFieldValidities={
 					setCheckoutPaymentFieldValiditie
 				}
@@ -151,6 +155,7 @@ export const PaymentCardSection = ({
 					!!booking?.isReserveNowPayLaterSelected
 				}
 				resetCardDetails={resetCardDetails()}
+				useFlow={isCheckoutFlowSDKEnabledForCard}
 			/>
 		);
 	}

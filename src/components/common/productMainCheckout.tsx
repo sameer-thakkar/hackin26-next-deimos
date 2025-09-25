@@ -3,7 +3,7 @@ import { Component } from 'react';
 import Router from 'next/router';
 import type { TSavedCard } from 'src/types/pricing';
 
-import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
+import CheckoutPaymentFieldsWrapper from 'Components/common/paymentFields/checkoutPaymentFieldsWrapper';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
 
 import {
@@ -191,6 +191,7 @@ type Props = {
 	savedCards?: TSavedCard[];
 	isCancellableTourId?: boolean;
 	paxTypes?: PaxTypes;
+	isCheckoutFlowSDKEnabledForCard?: boolean;
 };
 
 export type TGetBookingRequestReturn = {
@@ -417,6 +418,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 			isCancellableTourId,
 			paymentCard: { saveCardCheckboxState },
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const { id } = product;
 		const { paymentMethod, userSubscribed, savedCardDetails } = this.state;
@@ -499,6 +501,13 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 			[ANALYTICS_PROPERTIES.SAVED_CARD.SAVE_CARD_ATTEMPTED]:
 				saveCardCheckboxState ? 'True' : 'False',
+
+			...(paymentMethodInfo?.paymentMethod === PAYMENT_METHOD.CARD &&
+				paymentMethodInfo?.paymentGatewayType ===
+					PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+					[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+						isCheckoutFlowSDKEnabledForCard ? 'Flows' : 'Frames',
+				}),
 		});
 	};
 
@@ -735,12 +744,22 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 	debouncedTrackPaymentDetailsAdded = debounce(
 		({ paymentMethod, paymentCard, triggeredBy }: any) => {
-			const { product, booking, breakup } = this.props;
+			const {
+				product,
+				booking,
+				breakup,
+				isCheckoutFlowSDKEnabledForCard,
+				supportedPaymentMethods,
+			} = this.props;
 			const { id } = booking;
 			const cartValue = getRetailPriceInUSD(breakup);
 			const isPaymentMethod = checkWhichPaymentMethod(paymentMethod);
 			const isParticularPaymentMethod =
 				isPaymentMethod.isCard || isPaymentMethod.isFpx;
+			const paymentMethodInfo = getPaymentMethodInfo({
+				supportedPaymentMethods,
+				paymentMethod: paymentMethod ?? null,
+			});
 
 			trackEvent({
 				eventName: 'Checkout Payment Details Added',
@@ -761,6 +780,14 @@ export class ProductMainCheckout extends Component<Props, State> {
 					booking?.isReserveNowPayLaterSelected
 						? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
 						: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
+				...(isPaymentMethod.isCard &&
+					paymentMethodInfo?.paymentGatewayType ===
+						PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+						[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+							isCheckoutFlowSDKEnabledForCard
+								? 'Flows'
+								: 'Frames',
+					}),
 			});
 		},
 		1000,
@@ -780,6 +807,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
 			booking,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const {
 			forceValidate,
@@ -840,7 +868,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			PAYMENT_GATEWAY_TYPE.CHECKOUT
 		) {
 			return (
-				<CheckoutPaymentFields
+				<CheckoutPaymentFieldsWrapper
 					paymentCard={paymentCard}
 					onCardHolderNameChange={onCardHolderNameChange}
 					setCardValidity={setCardValidity}
@@ -856,6 +884,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 					disableSaveCardsCheckbox={
 						!!booking?.isReserveNowPayLaterSelected
 					}
+					useFlow={isCheckoutFlowSDKEnabledForCard}
 				/>
 			);
 		}
@@ -1048,6 +1077,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 		triggeredBy = TRIGGERED_BY.USER,
 		eventPaymentType?: string,
 	) => {
+		const { isCheckoutFlowSDKEnabledForCard } = this.props;
 		const index = supportedPaymentMethods?.findIndex(
 			({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 		);
@@ -1068,6 +1098,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.NO_OF_PAYMENT_OPTIONS]:
 				supportedPaymentMethods?.length,
 			[ANALYTICS_PROPERTIES.TRIGGERED_BY]: triggeredBy,
+			...(paymentMethodInfo?.paymentMethod === PAYMENT_METHOD.CARD &&
+				paymentMethodInfo?.paymentGatewayType ===
+					PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+					[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+						isCheckoutFlowSDKEnabledForCard ? 'Flows' : 'Frames',
+				}),
 		});
 	};
 

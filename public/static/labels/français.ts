@@ -808,6 +808,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	CPUD_ENTER_VALID_CARD: 'Entrez un numéro de carte valide',
 
 	CPUD_MIN_CVV_ERROR: 'Entrez le CVV à 3 chiffres',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE:
+		'Entrez un CVV valide (3 ou 4 chiffres)',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimum 4 caractères requis.',
 	CPUD_EXPIRED_CARD_ERROR: "Entrez une date d'expiration valide (MM/AA)",
 
@@ -1577,7 +1579,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 
 	INVALID_CARD_DETAILS: 'Données de la carte non valides’',
-
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Entrez des informations valides pour continuer',
 	TRANSACTION_PROCESSING:
 		'Nous sommes en train de traiter votre transaction.',
 

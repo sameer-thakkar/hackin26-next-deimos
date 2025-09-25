@@ -32,6 +32,7 @@ import {
 } from 'Utils/checkoutMetadata';
 import {
 	checkWhichPaymentMethod,
+	getPaymentMethodInfo,
 	hasRedirectedFromPaymentFlow,
 } from 'Utils/paymentUtils';
 import {
@@ -48,6 +49,7 @@ import type { TPaymentMethod } from 'Constants/constants';
 import {
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
@@ -130,6 +132,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			product,
 			savedCards,
 			user,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props as any;
 		const {
 			windowWidth,
@@ -140,6 +143,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 		} = this.state;
 		const { supportedPaymentMethods: prevSupportedPaymentMethods } =
 			prevProps;
+
+		const paymentMethodInfo = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod: paymentMethod ?? null,
+		});
 
 		const isSavedCardPresent =
 			savedCards?.length &&
@@ -229,7 +237,10 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentMethod === PAYMENT_METHOD.CARD &&
 			!savedCardDetails.savedCardId
 		) {
-			const cardValidity = validateCardDetailsInBookingData(paymentCard);
+			const cardValidity = validateCardDetailsInBookingData({
+				cardDetails: paymentCard,
+				isCheckoutFlowSDKEnabledForCard,
+			});
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (
 			paymentMethod === PAYMENT_METHOD.CARD &&
@@ -270,6 +281,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 				[ANALYTICS_PROPERTIES.TRIGGERED_BY]: isParticularPaymentMethod
 					? TRIGGERED_BY.USER
 					: TRIGGERED_BY.AUTOMATIC,
+
+				...(isPaymentMethod.isCard &&
+					paymentMethodInfo?.paymentGatewayType ===
+						PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+						[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+							isCheckoutFlowSDKEnabledForCard
+								? 'Flows'
+								: 'Frames',
+					}),
 			});
 		}
 	}
@@ -307,6 +327,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paymentCard,
 			supportedPaymentMethods,
 			customPaymentFieldValues,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 
 		const finalPrice = getPricePayable(breakup);
@@ -326,6 +347,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 			paxValidation,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 
 		return bookingDataValidity;
@@ -408,6 +430,15 @@ class SeatmapCheckout extends ProductMainCheckout {
 				},
 				() => {
 					this.onMakeBooking(paymentMethod, savedCardDetails);
+
+					// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
+					if (
+						paymentMethod === PAYMENT_METHOD.CARD &&
+						!savedCardDetails?.savedCardId &&
+						(window as any).CheckoutFlow
+					) {
+						(window as any).CheckoutFlow.tokenizeCard();
+					}
 				},
 			);
 		}

@@ -47,7 +47,7 @@ import {
 	getPaymentSectionHeading,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getUser } from 'Utils/stateUtils';
+import { getUser, hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 import {
 	formatErrorMessage,
@@ -82,12 +82,14 @@ const StyledPaymentMethodCard = styled.div<{
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
+	$noGap?: boolean;
+	$hideDisplay?: boolean;
 }>`
 	cursor: pointer;
 	padding: 1.25rem 1rem;
 	display: flex;
 	flex-direction: column;
-	gap: 1.5rem;
+	${({ $noGap }) => !$noGap && 'gap: 1.5rem;'};
 	${({ $decreaseOpacity }) => $decreaseOpacity && 'opacity: 0.6'};
 
 	${({ $hasOnlySinglePaymentMethod }) =>
@@ -133,6 +135,8 @@ const StyledPaymentMethodCard = styled.div<{
 		.custom-field-wrapper {
 			width: 50%;
 		}
+
+		display: ${({ $hideDisplay }) => ($hideDisplay ? 'none' : 'block')};
 	}
 
 	@media (max-width: 768px) {
@@ -167,6 +171,8 @@ const StyledPaymentMethodCard = styled.div<{
 					margin-top: -0.5rem;
 				}
 			}
+
+			display: ${({ $hideDisplay }) => ($hideDisplay ? 'none' : 'block')};
 		}
 	}
 `;
@@ -272,8 +278,19 @@ export type TAvailablePaymentMethod = {
 	disabledRadioButton?: boolean;
 };
 
-const getPaymentOptions = (supportedPaymentMethods: any) =>
-	supportedPaymentMethods?.map(
+const getPaymentOptions = (
+	supportedPaymentMethods: any,
+	isReserveNowPayLaterSelected?: boolean,
+) => {
+	// Filter for only Card payment method when Reserve Now Pay Later is selected
+	const filteredPaymentMethods = isReserveNowPayLaterSelected
+		? supportedPaymentMethods?.filter(
+				({ paymentMethod }: { paymentMethod: TPaymentMethod }) =>
+					paymentMethod === PAYMENT_METHOD.CARD,
+		  )
+		: supportedPaymentMethods;
+
+	return filteredPaymentMethods?.map(
 		({
 			paymentMethod,
 			displayName,
@@ -295,6 +312,7 @@ const getPaymentOptions = (supportedPaymentMethods: any) =>
 			subtext,
 		}),
 	);
+};
 
 const MultiPaymentMethodSelection = ({
 	selectedPaymentMethod,
@@ -315,10 +333,16 @@ const MultiPaymentMethodSelection = ({
 	isRetryFlow,
 }: Props) => {
 	const [cardKey, setCardKey] = useState<number>(Date.now());
+	const isCheckoutFlowSDKEnabledForCard = useSelector(
+		hasCheckoutFlowSDKEnabledForCard,
+	);
 
 	const user = useSelector((state: any) => getUser(state));
 
-	const availablePaymentMethods = getPaymentOptions(supportedPaymentMethods);
+	const availablePaymentMethods = getPaymentOptions(
+		supportedPaymentMethods,
+		isReserveNowPayLaterSelected,
+	);
 	const paymentMethodInfo = getPaymentMethodInfo({
 		supportedPaymentMethods,
 		paymentMethod: selectedPaymentMethod ?? null,
@@ -327,6 +351,10 @@ const MultiPaymentMethodSelection = ({
 
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 	const firstPaymentMethod = availablePaymentMethods?.[0]?.value;
+	const hasNoSavedCards = !savedCards?.length;
+	const isSingleCardPayment = hasNoSavedCards && hasOnlySinglePaymentMethod;
+	const isReserveNowFlow = hasNoSavedCards && isReserveNowPayLaterSelected;
+	const shouldUseSimplifiedStyling = isSingleCardPayment || isReserveNowFlow;
 	const customFields = supportedPaymentMethods?.find(
 		({ paymentMethod }: any) => paymentMethod === selectedPaymentMethod,
 	)?.customFields;
@@ -531,6 +559,13 @@ const MultiPaymentMethodSelection = ({
 	) => {
 		if (disableClick) return; // Disable click
 
+		if (
+			selectedPaymentMethod === PAYMENT_METHOD.CARD &&
+			!selectedSavedCardId &&
+			paymentMethod !== PAYMENT_METHOD.CARD
+		)
+			setCardKey(Date.now());
+
 		const isSwitchingBetweenCardOptions =
 			selectedSavedCardId &&
 			selectedPaymentMethod === PAYMENT_METHOD.CARD &&
@@ -673,7 +708,6 @@ const MultiPaymentMethodSelection = ({
 				isMobile={isMobile}
 				isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 				savedCards={savedCards}
-				setCardForPayment={onChange}
 				selectedSavedCardId={selectedSavedCardId}
 				userInputCvv={userInputCvv}
 				onEnterCvv={onEnterCvv}
@@ -684,6 +718,8 @@ const MultiPaymentMethodSelection = ({
 					labelToShowForOtherPaymentMethod
 				}
 				isRetryFlow={isRetryFlow}
+				onSelectSavedCard={onSelectSavedCard}
+				cardKey={cardKey}
 			/>
 		);
 	}
@@ -750,9 +786,9 @@ const MultiPaymentMethodSelection = ({
 					</Conditional>
 					<div
 						className={
-							(hasOnlySinglePaymentMethod &&
+							(isSingleCardPayment &&
 								firstPaymentMethod === PAYMENT_METHOD.CARD) ||
-							isReserveNowPayLaterSelected
+							isReserveNowFlow
 								? otherPaymentMethodStyles.paymentMethodsContainerBase
 								: otherPaymentMethodStyles.paymentMethodsContainerWithBorder
 						}
@@ -775,20 +811,33 @@ const MultiPaymentMethodSelection = ({
 								const isSelected =
 									(paymentMethod === selectedPaymentMethod &&
 										(!isSavedCardSelected ||
-											isReserveNowPayLaterSelected)) ||
-									hasOnlySinglePaymentMethod; // Don't show card payment method as selected when a saved card is being used;
+											isReserveNowFlow)) ||
+									isSingleCardPayment; // Don't show card payment method as selected when a saved card is being used;
 
 								const showDivider =
 									index !==
 									modifiedPaymentMethods?.length - 1;
+
+								const isRenderedCheckoutFlowCard =
+									paymentMethod === PAYMENT_METHOD.CARD &&
+									isCheckoutFlowSDKEnabledForCard &&
+									!isSingleCardPayment &&
+									(selectedPaymentMethod !==
+										PAYMENT_METHOD.CARD ||
+										(selectedPaymentMethod ===
+											PAYMENT_METHOD.CARD &&
+											selectedSavedCardId));
 
 								return (
 									<>
 										<StyledPaymentMethodCard
 											key={paymentMethod + index}
 											$hasOnlySinglePaymentMethod={
-												hasOnlySinglePaymentMethod ||
-												isReserveNowPayLaterSelected
+												shouldUseSimplifiedStyling
+											}
+											$noGap={isRenderedCheckoutFlowCard}
+											$hideDisplay={
+												isRenderedCheckoutFlowCard
 											}
 											isSelected={isSelected}
 											onClick={(
@@ -819,12 +868,7 @@ const MultiPaymentMethodSelection = ({
 											$decreaseOpacity={decreaseOpacity}
 										>
 											<Conditional
-												if={
-													!(
-														hasOnlySinglePaymentMethod ||
-														isReserveNowPayLaterSelected
-													)
-												}
+												if={!shouldUseSimplifiedStyling}
 											>
 												<div
 													className='card-content radio-button'
@@ -890,13 +934,20 @@ const MultiPaymentMethodSelection = ({
 													</div>
 												</div>
 											</Conditional>
-											<Conditional if={isSelected}>
+											<Conditional
+												if={
+													isSelected ||
+													// Loading the card details for checkout flow SDK in the background for latency reasons
+													isRenderedCheckoutFlowCard
+												}
+											>
 												<Conditional
 													if={
 														selectedPaymentMethod ===
 															PAYMENT_METHOD.CARD ||
 														customFieldsSection ||
-														hasOnlySinglePaymentMethod
+														isSingleCardPayment ||
+														isRenderedCheckoutFlowCard
 													}
 												>
 													<div className='custom-fields'>
@@ -904,7 +955,8 @@ const MultiPaymentMethodSelection = ({
 															if={
 																selectedPaymentMethod ===
 																	PAYMENT_METHOD.CARD ||
-																hasOnlySinglePaymentMethod
+																isSingleCardPayment ||
+																isRenderedCheckoutFlowCard
 															}
 														>
 															<div
@@ -929,8 +981,7 @@ const MultiPaymentMethodSelection = ({
 										</StyledPaymentMethodCard>
 										<Conditional
 											if={
-												showDivider &&
-												!isReserveNowPayLaterSelected
+												showDivider && !isReserveNowFlow
 											}
 										>
 											<HorizontalLine />
@@ -941,7 +992,7 @@ const MultiPaymentMethodSelection = ({
 						)}
 					</div>
 				</div>
-				<Conditional if={isReserveNowPayLaterSelected}>
+				<Conditional if={isReserveNowFlow}>
 					<HorizontalLine />
 				</Conditional>
 			</div>

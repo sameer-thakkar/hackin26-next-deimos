@@ -778,6 +778,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	CARD_HOLDER_NAME_ERROR: 'Insira o nome como consta no cartão',
 	CPUD_ENTER_VALID_CARD: 'Insira um número de cartão válido',
 	CPUD_MIN_CVV_ERROR: 'Insira o código de segurança de 3 dígitos',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Insira o código de 3 ou 4 dígitos',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Pelo menos 4 caracteres devem ser inseridos',
 	CPUD_EXPIRED_CARD_ERROR: 'Insira uma data de expiração válida (MM/YY)',
 	CPUD_ERROR_VALUE: 'Insira um código promocional válido',
@@ -1824,6 +1825,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 
 	INVALID_CARD_DETAILS: 'Os dados do cartão são inválidos',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Insira os dados válidos do cartão para continuar.',
 	TRANSACTION_PROCESSING: 'Estamos processando sua transação!',
 	DO_NOT_REFRESH: 'Não feche nem atualize esta página.',
 	TRANSACTION_FAILED: 'Falha na transação',

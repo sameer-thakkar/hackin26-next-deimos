@@ -565,6 +565,7 @@ export const PL = {
 		'Wprowadź imię i nazwisko dokładnie tak, jak widnieje na karcie',
 	CPUD_ENTER_VALID_CARD: 'Wprowadź prawidłowy numer karty',
 	CPUD_MIN_CVV_ERROR: 'Wprowadź 3-cyfrowy kod CVV',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Wprowadź 3- lub 4-cyfrowy kod CVV',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Wymagane minimum 4 znaki',
 	CPUD_EXPIRED_CARD_ERROR: 'Wprowadź prawidłową datę wygaśnięcia (MM/RR)',
 	CPUD_ERROR_VALUE: 'Wprowadź prawidłowy kod promocyjny',
@@ -1172,6 +1173,8 @@ export const PL = {
 		'PAY-0300': 'Waluta nie jest obsługiwana.',
 	},
 	INVALID_CARD_DETAILS: 'Nieprawidłowe dane karty',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Wprowadź prawidłowe dane karty, aby kontynuować',
 	TRANSACTION_PROCESSING: 'Przetwarzamy Twoją transakcję!',
 	DO_NOT_REFRESH: 'Nie zamykaj ani nie odświeżaj tej strony.',
 	TRANSACTION_FAILED: 'Transakcja nie powiodła się',

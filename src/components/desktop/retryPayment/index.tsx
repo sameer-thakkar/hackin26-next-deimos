@@ -22,7 +22,11 @@ import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHa
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
-import { getHost, getProductTags } from 'Utils/stateUtils';
+import {
+	getHost,
+	getProductTags,
+	hasCheckoutFlowSDKEnabledForCard,
+} from 'Utils/stateUtils';
 import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
 import { setPaymentError } from 'Actions/booking';
@@ -109,6 +113,9 @@ export const RetryPayment = ({
 	const { showTermsSection } = useTermsAndConditionContext({ id });
 	const { savedCardDetails, setSavedCardDetails } =
 		useSavedCardStateHandler();
+	const isCheckoutFlowSDKEnabledForCard = useSelector(
+		hasCheckoutFlowSDKEnabledForCard,
+	);
 
 	const flowType = getAnalyticsFlowType(product);
 
@@ -137,6 +144,8 @@ export const RetryPayment = ({
 			setForceValidate,
 			validateBookingRequest,
 			initiateBookingRequest,
+			isCheckoutFlowSDKEnabledForCard,
+			savedCardDetails,
 		});
 
 	const cancelBooking = (ctaType: string) => {

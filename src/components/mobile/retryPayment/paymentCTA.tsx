@@ -27,7 +27,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
-import { getBreakup } from 'Utils/stateUtils';
+import { getBreakup, hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
@@ -232,6 +232,9 @@ export const PaymentCTA = memo(
 		openSwipeSheet: (position: string) => void;
 	}) => {
 		const { query } = useRouter();
+		const isCheckoutFlowSDKEnabledForCard = useSelector(
+			hasCheckoutFlowSDKEnabledForCard,
+		);
 
 		const isKeyboardOpen = useKeyboardOpen();
 		const { lang, id, product, booking } = useBookingState();
@@ -273,6 +276,8 @@ export const PaymentCTA = memo(
 				setForceValidate,
 				validateBookingRequest,
 				initiateBookingRequest,
+				isCheckoutFlowSDKEnabledForCard,
+				savedCardDetails,
 			});
 
 		return (

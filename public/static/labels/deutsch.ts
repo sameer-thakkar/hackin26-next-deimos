@@ -740,6 +740,8 @@ export const DE = {
 	CARD_HOLDER_NAME_ERROR: 'Den Namen wie auf der Karte eingeben',
 	CPUD_ENTER_VALID_CARD: 'Bitte eine gültige Kartennummer eingeben',
 	CPUD_MIN_CVV_ERROR: 'Bitte die 3-stellige CVV-Nummer angeben',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE:
+		'3- oder 4-stelligen Sicherheitscode eingeben',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mindestens 4 Zeichen erforderlich',
 
 	CPUD_EXPIRED_CARD_ERROR: 'Bitte ein gültiges Ablaufdatum angeben (MM/JJ)',
@@ -1765,6 +1767,8 @@ export const DE = {
 	},
 
 	INVALID_CARD_DETAILS: 'Ungültige Kartenangaben',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Zum Fortfahren bitte gültige Kartendaten angeben',
 	TRANSACTION_PROCESSING: 'Ihre Transaktion wird bearbeitet!',
 	DO_NOT_REFRESH: 'Diese Seite bitte nicht schließen oder aktualisieren.',
 	TRANSACTION_FAILED: 'Transaktion fehlgeschlagen',

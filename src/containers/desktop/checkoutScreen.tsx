@@ -31,7 +31,7 @@ import LP from 'Components/common/localizedTags/localizedParagraph';
 import { notify } from 'Components/common/notify';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import AdyenPaymentFields from 'Components/common/paymentFields/adyenPaymentFields';
-import CheckoutPaymentFields from 'Components/common/paymentFields/checkoutPaymentFields';
+import CheckoutPaymentFieldsWrapper from 'Components/common/paymentFields/checkoutPaymentFieldsWrapper';
 import type { TOnSelectPaymentMethodProps } from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import MultiPaymentMethodSelection from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import BreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
@@ -242,6 +242,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			customPaymentFieldValues,
 			breakup,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -259,6 +260,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isCombo: this.isCombo,
 			tour,
 			savedCardDetails,
+			isCheckoutFlowSDKEnabledForCard,
 		});
 
 		return bookingDataValidity;
@@ -349,8 +351,22 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 		position = 'Checkout Form',
 		applePaySession: any = null,
 	) => {
+		const {
+			paymentMethod,
+			savedCardDetails: { savedCardId },
+		} = this.state;
+
 		this.setState({ forceValidate: true }, () => {
 			this.handleBookButtonClick(position, applePaySession);
+
+			// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
+			if (
+				paymentMethod === PAYMENT_METHOD.CARD &&
+				!savedCardId &&
+				(window as any)?.CheckoutFlow
+			) {
+				(window as any).CheckoutFlow.tokenizeCard();
+			}
 		});
 	};
 
@@ -480,6 +496,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			isFetchingBreakup,
 			savedCards,
 			user,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props as any;
 		const { livePricingSupported } = product;
 		const isLivePricingEnabled = checkIsLivePricingEnabled(
@@ -684,7 +701,10 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		// Skip card validation if using a saved card since those details are already validated
 		if (paymentMethod === PAYMENT_METHOD.CARD && !savedCardId) {
-			const cardValidity = validateCardDetailsInBookingData(paymentCard);
+			const cardValidity = validateCardDetailsInBookingData({
+				cardDetails: paymentCard,
+				isCheckoutFlowSDKEnabledForCard,
+			});
 			paymentDetailsValidity = cardValidity.isValid;
 		} else if (paymentMethod) {
 			didPaymentDetailsUpdate =
@@ -1052,6 +1072,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			pricing,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
+			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const {
 			forceValidate,
@@ -1111,7 +1132,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 
 		if (paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT) {
 			return (
-				<CheckoutPaymentFields
+				<CheckoutPaymentFieldsWrapper
 					paymentCard={paymentCard}
 					onCardHolderNameChange={onCardHolderNameChange}
 					setCardValidity={setCardValidity}
@@ -1129,6 +1150,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 					disableSaveCardsCheckbox={
 						!!booking?.isReserveNowPayLaterSelected
 					}
+					useFlow={isCheckoutFlowSDKEnabledForCard}
 				/>
 			);
 		}

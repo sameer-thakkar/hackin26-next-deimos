@@ -26,6 +26,7 @@ import {
 	getSupportedPaymentMethods,
 	getUser,
 	getUserGeoLocation,
+	hasCheckoutFlowSDKEnabledForCard,
 	isBot as isBotfromStateUtils,
 } from 'Utils/stateUtils';
 
@@ -345,6 +346,7 @@ export type TSupportedPaymentMethods = {
 		saveCardEnabled?: boolean;
 		saveCardSupportedNetworks?: string[];
 		isPromotionalMessagingEnabled?: boolean;
+		sdkType?: 'FLOW';
 	} | null;
 	paymentGateway: string;
 	paymentGatewayType: TPaymentGatewayType;
@@ -398,6 +400,7 @@ export type mappedStateTypes = {
 	paymentGatewayCredentials?: any;
 	numberOfBookingTGIDs?: number;
 	paxTypes?: PaxTypes;
+	isCheckoutFlowSDKEnabledForCard?: boolean;
 };
 
 export const mapStateToProps = (
@@ -459,6 +462,8 @@ export const mapStateToProps = (
 	const isFetchingBreakup = state.breakupStore.fetchingBreakup;
 	const numberOfBookingTGIDs = (getBookingTgids(state) ?? []).length;
 	const paxTypes = getAllPaxTypes(state);
+	const isCheckoutFlowSDKEnabledForCard =
+		hasCheckoutFlowSDKEnabledForCard(state);
 
 	return {
 		id,
@@ -498,5 +503,6 @@ export const mapStateToProps = (
 		isFetchingBreakup,
 		numberOfBookingTGIDs,
 		paxTypes,
+		isCheckoutFlowSDKEnabledForCard,
 	};
 };

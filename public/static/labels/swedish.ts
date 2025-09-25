@@ -553,6 +553,7 @@ export const SV = {
 	CARD_HOLDER_NAME_ERROR: 'Lägg till namnet som det visas på kortet',
 	CPUD_ENTER_VALID_CARD: 'Ange ett giltigt kortnummer',
 	CPUD_MIN_CVV_ERROR: 'Minst tre tecken krävs',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Ange din 3- eller 4-siffriga CVV-kod',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minst fyra tecken krävs',
 	CPUD_EXPIRED_CARD_ERROR: 'Ogiltigt utgångsdatum',
 	CPUD_ERROR_VALUE: 'Se till att alla fält är korrekt ifyllda',
@@ -1162,6 +1163,8 @@ export const SV = {
 		'PAY-0300': 'Valutan stöds inte.',
 	},
 	INVALID_CARD_DETAILS: 'Ogiltiga kortuppgifter',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Ange giltiga kortuppgifter för att fortsätta',
 	TRANSACTION_PROCESSING: 'Vi behandlar din transaktion!',
 	DO_NOT_REFRESH: 'Stäng inte och uppdatera inte den här sidan.',
 	TRANSACTION_FAILED: 'Transaktionen misslyckades',

@@ -1,5 +1,5 @@
 import type { Dispatch } from 'react';
-import type { RootStateOrAny } from 'react-redux';
+import { type RootStateOrAny } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 import cardValidator from 'card-validator';
 import Cookies from 'js-cookie';
@@ -9,6 +9,7 @@ import type { ParsedUrlQuery } from 'querystring';
 import embedScript from 'Components/common/embedScript';
 import { notify } from 'Components/common/notify';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { sendVariableToDataLayer, trackEvent } from 'Utils/analytics';
 import {
 	isOnDemandEnv,
@@ -62,6 +63,12 @@ export const fetchPaymentToken = (bookingRequest: any) => {
 	const { paymentGatewayType, paymentCard } = bookingRequest;
 	switch (paymentGatewayType) {
 		case PAYMENT_GATEWAY_TYPE.CHECKOUT: {
+			// Check for Checkout Flow first
+			if ((window as any).CheckoutFlow) {
+				return (window as any).CheckoutFlow.tokenizeCard();
+			}
+
+			// Fallback to Frames
 			//@ts-ignore
 			if (Frames) {
 				//@ts-ignore
@@ -647,6 +654,8 @@ export const onRetryCTAClicked = ({
 	setForceValidate,
 	validateBookingRequest,
 	initiateBookingRequest,
+	isCheckoutFlowSDKEnabledForCard,
+	savedCardDetails,
 }: {
 	id: string;
 	flowType: string;
@@ -657,6 +666,8 @@ export const onRetryCTAClicked = ({
 	setForceValidate: (arg: boolean) => void;
 	validateBookingRequest: () => { isValid: boolean; error: any };
 	initiateBookingRequest: () => Promise<unknown> | undefined;
+	isCheckoutFlowSDKEnabledForCard: boolean;
+	savedCardDetails?: TSavedCardState;
 }) => {
 	if (paymentMethod === undefined) {
 		return notify.show({
@@ -678,6 +689,15 @@ export const onRetryCTAClicked = ({
 
 	setForceValidate(true);
 
+	// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
+	if (
+		paymentMethodInfo?.paymentMethod === PAYMENT_METHOD.CARD &&
+		!savedCardDetails?.savedCardId &&
+		(window as any).CheckoutFlow
+	) {
+		(window as any).CheckoutFlow.tokenizeCard();
+	}
+
 	const { isValid, error: errorMessage } = validateBookingRequest();
 
 	trackEvent({
@@ -696,6 +716,12 @@ export const onRetryCTAClicked = ({
 			isReserveNowPayLaterSelected
 				? SELECTED_PAYMENT_TIME_OPTIONS.RNPL
 				: SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
+		...(paymentMethodInfo?.paymentMethod === PAYMENT_METHOD.CARD &&
+			paymentMethodInfo?.paymentGatewayType ===
+				PAYMENT_GATEWAY_TYPE.CHECKOUT && {
+				[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]:
+					isCheckoutFlowSDKEnabledForCard ? 'Flows' : 'Frames',
+			}),
 	});
 
 	if (!isValid) {

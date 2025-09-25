@@ -16,6 +16,7 @@ import { getClientCurrency } from 'Utils/pricingUtils';
 import { getPricing, getUser } from 'Utils/stateUtils';
 import { getApiBaseUrl, getStringifiedQueryFromObject } from 'Utils/urlUtils';
 
+import { fetchPaymentSessionForFlowMethods } from 'Thunks/paymentSession';
 import {
 	setPaymentGatewayDetails,
 	setSavedCards,
@@ -111,6 +112,7 @@ export const fetchPaymentGateway =
 				const supportedPaymentMethods = [
 					...(json?.supportedPaymentMethods || []),
 				];
+
 				const user = getUser(state);
 				const paypalConfig = supportedPaymentMethods.filter(
 					({ paymentMethod }) =>
@@ -147,6 +149,16 @@ export const fetchPaymentGateway =
 				}
 
 				dispatch(setPaymentGatewayDetails(json));
+
+				// Automatically fetch payment session for Flow SDK enabled methods
+				fetchPaymentSessionForFlowMethods({
+					dispatch,
+					supportedPaymentMethods: [
+						...(json?.supportedPaymentMethods || []),
+					],
+					lang,
+					signal,
+				});
 			})
 			.catch(err => {
 				dispatch(setAPIServerAPIStatus(url, err.status));
@@ -171,17 +183,6 @@ export const fetchSavedCards =
 		if (skipApiCall) {
 			return;
 		}
-
-		const baseUrl = `${getApiBaseUrl()}/api/v1/payment/saved-cards`;
-
-		const langParam = getApiLanguageParameter(lang);
-
-		const customHeaders = new Headers();
-		if (typeof window !== 'undefined') {
-			customHeaders.append(CUSTOM_HEADER.ORIGIN, window.location.origin);
-		}
-
-		const url = `${baseUrl}?${langParam}`;
 
 		try {
 			const savedCardsResponse = await fetchSavedCardsApi({ lang });

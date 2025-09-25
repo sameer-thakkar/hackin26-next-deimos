@@ -795,6 +795,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CPUD_ENTER_VALID_CARD: 'Introduce un número de tarjeta válido',
 
 	CPUD_MIN_CVV_ERROR: 'Introduce el código de seguridad de 3 dígitos',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: 'Introduce el CVV de 3 o 4 dígitos',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Mínimo 4 caracteres',
 
 	CPUD_EXPIRED_CARD_ERROR: 'Introduce una fecha de caducidad válida (MM/YY)',
@@ -899,7 +900,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		hint: 'Introduce el número de tarjeta',
 	},
 
-	PMP_CARD_EXPIRY: { title: 'Fecha de caducidad', hint: 'MM/AA' },
+	PMP_CARD_EXPIRY: { title: 'vencimiento', hint: 'MM/AA' },
 
 	PMP_CARD_CVV: {
 		title: 'Código de seguridad',
@@ -1852,6 +1853,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 
 	INVALID_CARD_DETAILS: 'Los datos de la tarjeta no son válidos',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Introduce los datos válidos de la tarjeta para continuar.',
 	TRANSACTION_PROCESSING: 'Estamos procesando tu transacción',
 	TRANSACTION_FAILED: 'La transacción ha fallado',
 	RETRY: 'Reintentar',

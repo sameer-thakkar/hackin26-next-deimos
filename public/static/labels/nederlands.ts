@@ -626,6 +626,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	CARD_HOLDER_NAME_ERROR: 'Voer de naam in zoals op de kaart vermeld staat',
 	CPUD_ENTER_VALID_CARD: 'Voer een geldig kaartnummer in',
 	CPUD_MIN_CVV_ERROR: 'Voer het 3-cijferige CVV-nummer in',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE:
+		'Voer de 3- of 4-cijferige veiligheidscode in',
 	CPUD_MIN_CVV_ERROR_FOR_AMEX: 'Minimaal 4 tekens vereist',
 	CPUD_EXPIRED_CARD_ERROR: 'Voer een geldige vervaldatum in (MM/YY)',
 
@@ -1393,6 +1395,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 
 	INVALID_CARD_DETAILS: 'Ongeldige kaartgegevens',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE:
+		'Voer geldige kaartgegevens in om door te gaan',
 	TRANSACTION_PROCESSING: 'We zijn je transactie aan het verwerken.',
 	DO_NOT_REFRESH: 'Sluit of ververs deze pagina a.u.b. niet.',
 	TRANSACTION_FAILED: 'Transactie mislukt',
