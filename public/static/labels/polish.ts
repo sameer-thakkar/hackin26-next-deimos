@@ -2199,6 +2199,8 @@ export const PL = {
 		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
 		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
 	},
+	SCROLL_TO_DETAILS: 'Przewiń w dół, aby poznać szczegóły',
+
 	TOFU: {
 		BOOKINGS_LAST_MONTH: '{0}+ rezerwacji w zeszłym miesiącu',
 		SEE_MORE: 'Zobacz jeszcze {0}',

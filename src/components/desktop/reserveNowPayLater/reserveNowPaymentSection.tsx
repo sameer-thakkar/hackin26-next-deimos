@@ -71,6 +71,7 @@ const radioButtonLayout = css({
 	display: 'flex',
 	alignItems: 'flex-start',
 	gap: 'space.16',
+	cursor: 'pointer',
 });
 
 const alignItemsStart = css({

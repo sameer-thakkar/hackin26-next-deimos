@@ -2169,6 +2169,8 @@ export const NO = {
 		GUESTS_WORLDWIDE: 'gjester verden over',
 		HEAR_FROM_OUR_GUESTS: 'Ting de har å si',
 	},
+	SCROLL_TO_DETAILS: 'Rull for flere opplysninger',
+
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Mer enn {0} bestillinger forrige måned',
 		SEE_MORE: 'Se {0} flere',

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
-import { Button, Icon } from '@headout/eevee';
+import { Icon } from '@headout/eevee';
 import CloseIcon from '@headout/onix/web/ui/cross/Cross';
 import { css } from '@headout/pixie/css';
 
@@ -54,6 +54,10 @@ const backButtonWrapperStyles = (showBackButton: boolean) =>
 		height: '1.875rem',
 		margin: '0 0.5rem 0 0',
 		pointerEvents: showBackButton ? 'auto' : 'none',
+		paddingX: 'space.4',
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
 	});
 
 const closeButtonStyles = css({
@@ -174,7 +178,17 @@ export const SwipesheetTitle = ({
 		<div className={swipesheetHeaderWrapperStyles}>
 			<div className={swipeSheetHeaderContentStyles(showBackButton)}>
 				<div className={backButtonWrapperStyles(showBackButton)}>
-					<Button
+					<Icon
+						svg={ArrowLeft}
+						stroke={colors.GREY_DS.G2}
+						aria-label='arrow-left'
+						height={20}
+						width={20}
+						onClick={() =>
+							handleBackButtonClick(getPreviousStage())
+						}
+					/>
+					{/* <Button
 						variant='tertiary'
 						btnType='black'
 						size='medium'
@@ -187,7 +201,7 @@ export const SwipesheetTitle = ({
 						overrideStyles={{
 							root: {
 								height: '1.875rem',
-								backgroundColor: 'semantic.surface.light.white',
+								backgroundColor: 'red',
 								border: 'none',
 							},
 						}}
@@ -197,7 +211,7 @@ export const SwipesheetTitle = ({
 								aria-label='arrow-left'
 							/>
 						}
-					/>
+					/> */}
 				</div>
 
 				<div>{getTitle()}</div>

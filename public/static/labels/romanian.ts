@@ -2202,6 +2202,7 @@ export const RO = {
 		GUESTS_WORLDWIDE: 'oaspeți din întreaga lume',
 		HEAR_FROM_OUR_GUESTS: 'Ce au avut de spus',
 	},
+	SCROLL_TO_DETAILS: 'Derulați pentru mai multe detalii',
 	TOFU: {
 		BOOKINGS_LAST_MONTH: '{0}+ rezervări luna trecută',
 		SEE_MORE: 'Vedeți încă {0}',

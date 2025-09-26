@@ -150,9 +150,9 @@ describe('test urlUtils', () => {
 
 	it('util > getPaxFromUrl', () => {
 		expect(getPaxFromUrl(getLocationObject({}))).toEqual({
-			adult: '3',
-			child: '1',
-			infant: '2',
+			adult: 3,
+			child: 1,
+			infant: 2,
 		});
 		expect(getPaxFromUrl(getLocationObject({ pax: '' }))).toEqual({});
 
@@ -161,8 +161,8 @@ describe('test urlUtils', () => {
 				getLocationObject({ pax: 'adult=3&pax.child=1&pax.infant=2' }),
 			),
 		).toEqual({
-			child: '1',
-			infant: '2',
+			child: 1,
+			infant: 2,
 		});
 		expect(
 			getPaxFromUrl(
@@ -171,7 +171,7 @@ describe('test urlUtils', () => {
 				}),
 			),
 		).toEqual({
-			infant: '2',
+			infant: 2,
 		});
 	});
 

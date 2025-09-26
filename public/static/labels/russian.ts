@@ -2196,6 +2196,7 @@ export const RU = {
 		GUESTS_WORLDWIDE: 'гостям со всего света',
 		HEAR_FROM_OUR_GUESTS: 'Вот что они рассказали',
 	},
+	SCROLL_TO_DETAILS: 'Пролистайте для большей информации',
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Более {0} бронирований в прошлом месяце',
 		SEE_MORE: 'Посмотреть ещё {0}',

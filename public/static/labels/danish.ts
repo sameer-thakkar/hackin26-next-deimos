@@ -2187,6 +2187,7 @@ export const DA = {
 		GUESTS_WORLDWIDE: 'gæster over hele verden',
 		HEAR_FROM_OUR_GUESTS: 'Her er deres anmeldelser',
 	},
+	SCROLL_TO_DETAILS: 'Rul for flere oplysninger',
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Mere end {0} bookinger sidste måned',
 		SEE_MORE: 'Se {0} til',

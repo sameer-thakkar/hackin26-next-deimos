@@ -2179,6 +2179,7 @@ export const SV = {
 	TRUST_TOOLTIP_HEADER: 'Hur samlar vi in ​​recensioner?',
 	TRUST_TOOLTIP_CONTENT:
 		'Betygen består av verifierade recensioner från både Headout-gäster och våra betrodda partner som driver upplevelsen lokalt. Alla recensioner kommer från verkliga resenärer som har deltagit i upplevelsen.',
+	SCROLL_TO_DETAILS: 'Skrolla för mer information',
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Över {0} bokningar förra månaden',
 		SEE_MORE: 'Se fler',

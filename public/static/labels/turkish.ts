@@ -2183,6 +2183,8 @@ export const TR = {
 	TRUST_TOOLTIP_HEADER: 'Yorumları nasıl mı topluyoruz?',
 	TRUST_TOOLTIP_CONTENT:
 		'Bu değerlendirmeler, hem Headout misafirlerinden hem de deneyimi yerel olarak sunan güvenilir iş ortaklarımızdan gelen onaylı yorumları içerir. Tüm yorumlar, bu deneyime katılmış gezginlere aittir.',
+	SCROLL_TO_DETAILS: 'Detaylar için kaydırın',
+
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Geçen ay +{0} rezervasyon',
 		SEE_MORE: '{0} Alternatifi Gör',

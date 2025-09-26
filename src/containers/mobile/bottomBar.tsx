@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { connect, useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
@@ -466,6 +466,8 @@ const BottomBarElements = ({
 	const getTourFromTourId = (tourId: any) =>
 		pricing?.tourMap?.[String(tourId)]?.[0];
 
+	const bottomBarRef = useRef<HTMLDivElement>(null);
+
 	/**
 	 * Title displays:
 	 * 1. Tour name in Mt case
@@ -488,6 +490,14 @@ const BottomBarElements = ({
 	const isButtonLoading =
 		isLiveInventoryCheckInProgress ||
 		router.asPath.includes(BOOKING_FLOW_STAGE.CHECKOUT);
+
+	const buttonRef = useRef<HTMLButtonElement>(null);
+
+	useEffect(() => {
+		if (bottomBarRef.current) {
+			bottomBarRef.current.blur();
+		}
+	}, [booking?.selectedTourId]);
 
 	const { showRnplDescriptor } = useVariantDescriptors({
 		tourId: booking?.selectedTourId,
@@ -571,6 +581,7 @@ const BottomBarElements = ({
 							icon: <AnimatedArrow />,
 							iconPosition: 'trailing',
 						})}
+						ref={buttonRef}
 						data-qa-marker={'bottom-bar-next-button'}
 						data-qa-id={'bottom-bar-next-button'}
 					/>

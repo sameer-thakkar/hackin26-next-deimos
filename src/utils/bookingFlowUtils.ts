@@ -1250,7 +1250,7 @@ export const getValidPax = (pricing, date, time, tour, pax) => {
 					Object.entries(pax)
 						.map(([paxType, paxSelections]) => [
 							paxType.toUpperCase(),
-							Number(paxSelections),
+							Math.round(Number(paxSelections)),
 						])
 						.filter(([paxType]) => personTypes.includes(paxType)),
 				);
@@ -1269,7 +1269,7 @@ export const getValidPax = (pricing, date, time, tour, pax) => {
 				}
 			} else if (priceProfileType === PROFILE_TYPE.PER_GROUP) {
 				const groupSizes = groups.map((group: any) => group?.people);
-				const groupSizeSelection = Number(pax.groupSize);
+				const groupSizeSelection = Math.round(Number(pax.groupSize));
 				const { minPax, maxPax } =
 					paxValidation?.[PAX_TYPES.GROUP] ?? {};
 				if (
@@ -1309,7 +1309,7 @@ export const getValidBroadwayPax = (pricing, date, time, pax) => {
 					Object.entries(pax)
 						.map(([paxType, paxSelections]) => [
 							paxType.toUpperCase(),
-							Number(paxSelections),
+							Math.round(Number(paxSelections)),
 						])
 						.filter(
 							([paxType, paxSelections]: any) =>
@@ -1358,7 +1358,7 @@ export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 			Object.entries(pax)
 				.map(([paxType, paxSelections]) => [
 					paxType.toUpperCase(),
-					Number(paxSelections),
+					Math.round(Number(paxSelections)),
 				])
 				.filter(([paxType]) => personTypes.includes(paxType)),
 		);
@@ -1381,7 +1381,7 @@ export const getValidTourPax = (pricing, variant, tourId, date, time, pax) => {
 		}
 	} else if (priceProfileType === PROFILE_TYPE.PER_GROUP) {
 		const groupSizes = groups.map((group: any) => group?.people);
-		const groupSizeSelection = Number(pax.groupSize);
+		const groupSizeSelection = Math.round(Number(pax.groupSize));
 		const { minPax, maxPax } = paxValidation?.[PAX_TYPES.GROUP] ?? {};
 		if (
 			groupSizeSelection &&

@@ -190,7 +190,7 @@ export const getPaxFromUrl = (location: any) => {
 				)
 				.map(([paramKey, paramValue]) => [
 					paramKey.slice(QUERY_PARAM.PAX_PREFIX.length),
-					paramValue,
+					Math.round(Number(paramValue)),
 				]),
 		);
 	}
@@ -240,7 +240,7 @@ export const getTourPaxFromUrl = (location: any, tourId: any) => {
 						queryParamPrefix.length,
 						-(String(tourId).length + 1),
 					),
-					paramValue,
+					Math.round(Number(paramValue)),
 				]),
 		);
 	}
