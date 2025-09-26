@@ -57,6 +57,8 @@ import { strings } from 'Constants/strings';
 import { ProductFeedLoader } from './components/ProductFeedLoader';
 import { ReviewSectionHeader } from './components/ReviewSectionHeader';
 import {
+	MIN_BLOGS_REQUIRED_TO_SHOW_SECTION,
+	MIN_REVIEWS_REQUIRED_TO_SHOW_SECTION,
 	REVIEWS_SECTION_INDEX,
 	TRAVEL_GUIDES_SECTION_INDEX,
 } from './constants';
@@ -380,7 +382,7 @@ const CityPageProductFeed = ({
 		const sections = [];
 		if (
 			!!blogs.length &&
-			blogs.length > 2 &&
+			blogs.length >= MIN_BLOGS_REQUIRED_TO_SHOW_SECTION &&
 			productCardsData.length > TRAVEL_GUIDES_SECTION_INDEX
 		) {
 			sections.push({
@@ -393,11 +395,13 @@ const CityPageProductFeed = ({
 				),
 			});
 		}
-		if (reviews.length > 3) {
+		if (reviews.length >= MIN_REVIEWS_REQUIRED_TO_SHOW_SECTION) {
 			sections.push({
-				index: blogs.length
-					? REVIEWS_SECTION_INDEX
-					: TRAVEL_GUIDES_SECTION_INDEX,
+				index:
+					!!blogs.length &&
+					blogs.length >= MIN_BLOGS_REQUIRED_TO_SHOW_SECTION
+						? REVIEWS_SECTION_INDEX
+						: TRAVEL_GUIDES_SECTION_INDEX,
 				component: (
 					<ReviewsSection
 						reviews={reviews}

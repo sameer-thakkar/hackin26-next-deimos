@@ -1,8 +1,8 @@
 import { ActionTypes } from 'Actions/actions';
 import type {
 	PaymentSessionData,
-	PaymentSessionRequest,
 	PaymentSessionError,
+	PaymentSessionRequest,
 } from 'Actions/paymentSession';
 
 export interface PaymentSessionState {

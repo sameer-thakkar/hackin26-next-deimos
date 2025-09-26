@@ -393,7 +393,7 @@ const loadForMobile = async (ctx: any) => {
 	// === LOAD PRISMIC LONGFORM CONTENT ===
 	let serverPrismicLongFormContent: any = {};
 	const prismicLongFormUID = `city-${cityCode}`;
-	if (isServer) {
+	if (isServer && isBot) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,

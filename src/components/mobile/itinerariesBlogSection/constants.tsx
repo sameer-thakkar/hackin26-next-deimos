@@ -18,3 +18,5 @@ export const LANGUAGES_WITH_DAY_PLAN = [
 	'da',
 	'sv',
 ];
+
+export const MIN_ITINERARIES_REQUIRED_TO_SHOW_SECTION = 3;

@@ -1,5 +1,6 @@
 import type { ReactElement } from 'react';
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
 import type { TSavedCard } from 'src/types/pricing';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -31,14 +32,13 @@ import {
 	getPaymentMethodDisplayName,
 	getPaymentSectionHeading,
 } from 'Utils/paymentUtils';
+import { hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 
 import {
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
-import { useSelector } from 'react-redux';
-import { hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 
 const PaymentLayout = styled(FormFieldsLayout)<{
 	$hasOnlySinglePaymentMethod: boolean;

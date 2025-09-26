@@ -1,4 +1,5 @@
 import { notify } from 'Components/common/notify';
+import { loadCheckoutFlowWebComponents } from 'Components/common/paymentFields/loadCheckoutFlowWebSdk';
 
 import { sendException } from 'Utils/coralogix/log';
 import { getApiLanguageParameter } from 'Utils/fetchUtils';
@@ -16,7 +17,6 @@ import { setAPIServerAPIStatus } from 'Actions/serverStatus';
 
 import type { TPaymentMethod } from 'Constants/constants';
 import { CUSTOM_HEADER, LOG_CATEGORIES } from 'Constants/constants';
-import { loadCheckoutFlowWebComponents } from 'Components/common/paymentFields/loadCheckoutFlowWebSdk';
 
 export const fetchPaymentSession =
 	({

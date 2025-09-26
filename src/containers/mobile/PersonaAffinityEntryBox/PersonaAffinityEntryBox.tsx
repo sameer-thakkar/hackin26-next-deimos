@@ -1,4 +1,5 @@
 import { shallowEqual, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 import { useZStore } from 'Zustand/ZustandProvider';
 
 import { PageSection } from '@headout/espeon/components/common/PageSection';
@@ -34,12 +35,14 @@ const PersonaAffinityEntryBox = ({
 		return { isDesktop, lang, cityName, currentCity };
 	}, shallowEqual);
 
+	const router = useRouter();
+
 	const personaAffinities = useZStore(state => state.personas[currentCity]);
 
 	const sectionHeading = strings.formatString(sectionTitle, cityName || '');
 
 	const handlePersonaClick = (urlSlug: string) => {
-		window.open(urlSlug, '_blank', 'noopener,noreferrer');
+		router.push(urlSlug);
 	};
 
 	if (!personaAffinities || personaAffinities.length <= 2) return null;

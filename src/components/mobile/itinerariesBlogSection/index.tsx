@@ -18,6 +18,7 @@ import { strings } from 'Constants/strings';
 import {
 	ITINERARY_BLOGS_CARD_STYLES,
 	LANGUAGES_WITH_DAY_PLAN,
+	MIN_ITINERARIES_REQUIRED_TO_SHOW_SECTION,
 } from './constants';
 import {
 	itinerariesBlogCardContainerStyles,
@@ -63,7 +64,10 @@ const ItinerariesBlogSection = ({ onScrollIntoView, sectionTitle }: TProps) => {
 		[handleClick, cityBlogs],
 	);
 
-	if (!cityBlogs || Object.keys(cityBlogs).length === 0) {
+	if (
+		!cityBlogs ||
+		Object.keys(cityBlogs).length < MIN_ITINERARIES_REQUIRED_TO_SHOW_SECTION
+	) {
 		return null;
 	}
 

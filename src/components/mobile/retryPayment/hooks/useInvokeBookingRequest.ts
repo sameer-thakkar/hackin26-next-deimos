@@ -30,7 +30,6 @@ import {
 	getCustomPaymentFieldValues,
 	getPaymentGatewayCredentials as getPaymentGatewayCredentialsFromState,
 	getSupportedPaymentMethods,
-	hasCheckoutFlowSDKEnabled,
 	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 

@@ -1,6 +1,7 @@
 import React from 'react';
 
 import type { CheckoutProps } from 'Components/common/paymentFields/interface';
+
 import CheckoutFlowPaymentFields from './checkoutFlowPaymentFields';
 import CheckoutFramesPaymentFields from './checkoutPaymentFields';
 

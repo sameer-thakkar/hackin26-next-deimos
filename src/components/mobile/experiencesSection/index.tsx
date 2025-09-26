@@ -15,6 +15,7 @@ import {
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
 
 import { ProductCardWrapper } from './components/ProductCardWrapper';
+import { MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION } from './constants';
 import {
 	experiencesSectionProductListStyles,
 	pageSectionContentOverrideStyles,
@@ -158,6 +159,7 @@ const ExperiencesSection = ({
 	const productCards = useMemo(() => {
 		return productCardIds.map((productId: string, index: number) => (
 			<ProductCardWrapper
+				key={productId}
 				id={Number(productId)}
 				productCardPosition={index + 1}
 				showBooster
@@ -183,7 +185,7 @@ const ExperiencesSection = ({
 		trackExperienceCardClick,
 	]);
 
-	if (productCardIds.length === 0) {
+	if (productCardIds.length < MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION) {
 		return null;
 	}
 
