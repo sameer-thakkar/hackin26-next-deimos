@@ -354,7 +354,7 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 						alt={`View from seat ${seat.seatRow}-${seat.seatNumber}`}
 						className={imageStyles}
 					/>
-					<Conditional if={PlatformUtils.isDesktop()}>
+					{/* <Conditional if={PlatformUtils.isDesktop()}>
 						<Text
 							className={css({
 								position: 'absolute',
@@ -375,7 +375,7 @@ const ZoomableImage = React.memo<ZoomableImageProps>(
 									.VIEW_FROM_SEATS_AI_GENERATED_IMAGE
 							}
 						</Text>
-					</Conditional>
+					</Conditional> */}
 				</Box>
 			);
 		};
@@ -560,7 +560,7 @@ const NavigationControls = React.memo<{
 					/>
 				</Conditional>
 			</Box>
-			<Conditional if={!PlatformUtils.isDesktop()}>
+			{/* <Conditional if={!PlatformUtils.isDesktop()}>
 				<Text
 					className={css({
 						color: 'semantic.text.grey.3',
@@ -574,7 +574,7 @@ const NavigationControls = React.memo<{
 				>
 					{strings.VIEW_FROM_SEATS.VIEW_FROM_SEATS_AI_GENERATED_IMAGE}
 				</Text>
-			</Conditional>
+			</Conditional> */}
 		</>
 	);
 });
