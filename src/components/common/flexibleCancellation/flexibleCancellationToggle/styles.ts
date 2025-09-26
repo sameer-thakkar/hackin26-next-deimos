@@ -144,7 +144,7 @@ export const optionsContainerStyles = css({
 
 export const optionCardStyles = css({
 	flex: 1,
-	padding: 'space.20',
+	padding: 'space.16',
 	border: '1px solid',
 	borderColor: 'semantic.dividers.primary',
 	borderRadius: 'radius.12',
@@ -165,7 +165,7 @@ export const optionCardStyles = css({
 
 export const refundGuaranteedCardStyles = css({
 	flex: 1,
-	padding: 'space.20',
+	padding: 'space.16',
 	border: '1px solid',
 	borderColor: 'semantic.dividers.primary',
 	borderRadius: 'radius.12',
@@ -179,19 +179,19 @@ export const refundGuaranteedCardStyles = css({
 
 	'@media (min-width: 768px)': {
 		minWidth: '420px',
-		padding: 'space.12',
 	},
 
 	'@media (max-width: 768px)': {
 		borderBottom: '0',
 		borderBottomRightRadius: '0',
 		borderBottomLeftRadius: '0',
+		padding: 'space.12',
 	},
 });
 
 export const disabledRefundGuaranteedCardStyles = css({
 	flex: 1,
-	padding: 'space.20',
+	padding: 'space.16',
 	border: '1px solid',
 	borderColor: 'semantic.dividers.light',
 	borderRadius: 'radius.12',
@@ -206,13 +206,13 @@ export const disabledRefundGuaranteedCardStyles = css({
 
 	'@media (min-width: 768px)': {
 		minWidth: '420px',
-		padding: 'space.12',
 	},
 
 	'@media (max-width: 768px)': {
 		borderBottom: '0',
 		borderBottomRightRadius: '0',
 		borderBottomLeftRadius: '0',
+		padding: 'space.12',
 	},
 });
 
@@ -376,7 +376,7 @@ export const socialProofStyles = css({
 
 export const refundGuaranteedCardFadedStyles = css({
 	flex: 1,
-	padding: 'space.20',
+	padding: 'space.16',
 	border: '1px solid',
 	borderColor: 'semantic.dividers.primary',
 	borderRadius: 'radius.12',
@@ -391,13 +391,13 @@ export const refundGuaranteedCardFadedStyles = css({
 
 	'@media (min-width: 768px)': {
 		minWidth: '420px',
-		padding: 'space.12',
 	},
 
 	'@media (max-width: 768px)': {
 		borderBottom: '0',
 		borderBottomRightRadius: '0',
 		borderBottomLeftRadius: '0',
+		padding: 'space.12',
 	},
 });
 
@@ -413,7 +413,7 @@ export const socialProofFadedStyles = css({
 
 export const optionCardFadedStyles = css({
 	flex: 1,
-	padding: 'space.20',
+	padding: 'space.16',
 	border: '1px solid',
 	borderColor: 'semantic.dividers.primary',
 	borderRadius: 'radius.12',
