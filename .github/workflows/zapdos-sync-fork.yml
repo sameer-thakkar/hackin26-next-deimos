@@ -1,4 +1,4 @@
-name: Zapdos sync selective
+name: Zapdos Sync Fork
 
 on:
   push:
@@ -19,7 +19,7 @@ jobs:
         ref: main
         path: deimos
         fetch-depth: 0
-    
+
     - name: Checkout zapdos repo
       uses: actions/checkout@v4
       with:
@@ -54,12 +54,11 @@ jobs:
 
     - name: Sync everything to child repo
       run: |
-        # Go to deimos repository
-        cd deimos
+        # Get deimos directory
+        DEIMOS_DIR="$(cd deimos && pwd -P)"
 
-        # Go back to main directory
-        cd ..
-
+        echo $DEIMOS_DIR
+        
         # Create a new branch from main in zapdos
         cd zapdos
 
@@ -67,45 +66,36 @@ jobs:
         git config user.name "github-actions"
         git config user.email "github-action@users.noreply.github.com"
 
-        # Create a sync branch in zapdos
+        # Checkout main
         git checkout main
+
+        # Remove upstream remote if it exists
+        git remote remove upstream 2>/dev/null || true
+
+        # Add upstream remote
+        git remote add upstream $DEIMOS_DIR
+
+        # Add tagopts as --no-tags
+        git config remote.upstream.tagopt --no-tags
+
+        # Fetch upstream
+        git fetch --no-tags upstream
+
+        # Create a sync branch in zapdos
         git checkout -b $SYNC_BRANCH_NAME || git checkout $SYNC_BRANCH_NAME
 
-        # Copy everything using tar (more efficient than cp)
+        # Rest the head to the upstream branch
+        git reset --hard upstream/main
 
-        # Remove existing files in zapdos (except .git, .github, .env, charts, ci)
-        find . -mindepth 1 \
-          \( -path './.git*' -o -path './.github*' -o -path './.env*' -o -path './charts' -o -path './ci' \) -prune -o -print0 \
-        | xargs -0 rm -rf --
+        # Push the sync branch to remote
+        git push origin $SYNC_BRANCH_NAME
 
-        # Go back to main directory
+        # Cleanup
+        # go back to main directory
         cd ..
-        
-        # Create tar archive and extract to zapdos
-        tar -C ./deimos \
-          --exclude='.git*' \
-          --exclude='.env*' \
-          --exclude='charts' \
-          --exclude='ci' \
-          --exclude='.github*' \
-          -czf - . \
-        | tar -xzf - -C ./zapdos/
-
-        # Go to zapdos repository
-        cd zapdos
-
-        # Create sync branch from main
-        git add .
-        git commit -m "Auto-sync: $ESCAPED_LATEST_COMMIT_SUBJECT (${LATEST_COMMIT_SHORT})" || echo "No changes to commit"
-        git push origin $SYNC_BRANCH_NAME --force
-
+  
     - name: Create Pull Request in zapdos
       run: |
-        # Go to deimos repository
-        cd deimos
-
-        # Go back to main directory
-        cd ..
         cd zapdos
 
         PR_HEAD="$SYNC_BRANCH_NAME"
