@@ -814,9 +814,11 @@ const TimeListItem = memo(
 			return null;
 		};
 
-		const durationText = duration
-			? strings.formatString(strings.VPVD_FIXED, duration)
-			: null;
+		const durationText =
+			duration &&
+			inventoryType?.endsWith(INVENTORY_DURATION_TYPE.FIXED_DURATION)
+				? strings.formatString(strings.VPVD_FIXED, duration)
+				: null;
 
 		const isSharedAirportTransferFlow = useSelector(
 			state =>
@@ -922,6 +924,7 @@ const TimeListItem = memo(
 									)}
 								</span>
 							</div>
+
 							<Conditional if={durationText}>
 								<div className='descriptor operating-hours duration'>
 									<HourGlassIcon />
