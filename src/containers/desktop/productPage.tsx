@@ -185,16 +185,11 @@ const BookButtonCard = dynamic(
 			/* webpackChunkName: 'BookButtonCard' */ 'Components/desktop/bookButtonCard'
 		),
 );
-const Itinerary = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components/Itinerary'
-		).then(m => m.Itinerary),
-	{
-		ssr: false,
-	},
+const ItineraryV2 = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ItineraryV2' */ '@headout/espeon/components/ItineraryV2'
+	).then(m => m.ItineraryV2),
 );
-
 const PinnedReviewsSection = dynamic(() =>
 	import(
 		/* webpackChunkName: 'PinnedReviewsSection' */ '@headout/espeon/components/ReviewsSection'
@@ -1320,23 +1315,14 @@ class ProductPageElements extends ProductPageBase {
 										}
 									>
 										<div className='itinerary-section'>
-											<Itinerary
+											<ItineraryV2
 												itineraryData={
 													itineraryData as any
 												}
-												strings={{
-													ITINERARY:
-														strings.ITINERARY,
-													formatString:
-														strings.formatString,
-													PREVIOUS: strings.PREVIOUS,
-													NEXT: strings.NEXT,
-													SEE_ALL:
-														strings.CMN_SEE_ALL,
-												}}
 												lang={lang}
 												trackEventFn={trackEvent}
 												isMobile={false}
+												showTitle={false}
 												isBot={isBot}
 												isHohoItinerary={
 													isHOHOItinerary
@@ -1344,7 +1330,14 @@ class ProductPageElements extends ProductPageBase {
 												isCruisesItinerary={
 													isCruisesItinerary
 												}
-												showTitle={false}
+												strings={{
+													ITINERARY:
+														strings.ITINERARY,
+													PREVIOUS: strings.PREVIOUS,
+													NEXT: strings.NEXT,
+													SEE_ALL:
+														strings.CMN_SEE_ALL,
+												}}
 												isPreviewMode={
 													isItineraryInPreviewMode
 												}

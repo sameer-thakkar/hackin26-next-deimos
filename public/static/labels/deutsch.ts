@@ -419,7 +419,9 @@ export const DE = {
 				WITHOUT_MINS: '{0} Std.',
 			},
 			ATTRACTIONS_COUNT: '{0} Attraktionen',
+			ATTRACTION_COUNT: '{0} Attraktion',
 			ACTIVITIES_COUNT: '{0} Aktivitäten',
+			ACTIVITY_COUNT: '{0} Aktivität',
 			TOTAL_DURATION: 'Gesamtzeit',
 			FREQUENCY: 'Häufigkeit',
 			FIRST_DEPARTURE: 'Erste Abfahrt',
@@ -445,6 +447,7 @@ export const DE = {
 		BOARDING_POINTS: 'Einstiegsstellen',
 		LANDMARKS: 'Sehenswürdigkeiten',
 		VIEW_IN_MAPS: 'Kartenansicht',
+		VIEW_ALL_STOPS: 'Alle Haltestellen anzeigen',
 	},
 
 	/* ************** Checkout Page ******************* */

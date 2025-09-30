@@ -23664,7 +23664,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
       </div>
     </div>
     <div
-      class="m_0_token(spacing.space.24)_token(spacing.space.48) d_grid rounded_18px overflow_hidden"
+      class="d_grid rounded_18px overflow_hidden m_0_token(spacing.space.24)_token(spacing.space.48)"
       data-qa-marker="download-app-section"
     >
       <img

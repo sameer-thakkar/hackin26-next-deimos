@@ -472,7 +472,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 				WITHOUT_MINS: '{0} h',
 			},
 			ATTRACTIONS_COUNT: '{0} atracciones',
+			ATTRACTION_COUNT: '{0} atracción',
 			ACTIVITIES_COUNT: '{0} actividades',
+			ACTIVITY_COUNT: '{0} actividad',
 			TOTAL_DURATION: 'Duración',
 			FREQUENCY: 'Frecuencia',
 			FIRST_DEPARTURE: 'Primera salida',
@@ -497,6 +499,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		BOARDING_POINTS: 'Puntos de embarque',
 		LANDMARKS: 'Sitios de interés',
 		VIEW_IN_MAPS: 'Ver en el mapa',
+		VIEW_ALL_STOPS: 'Ver todas las paradas',
 	},
 
 	/* ************** Checkout Page ******************* */

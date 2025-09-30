@@ -230,7 +230,6 @@ export const fetchProductListByCategoryId =
 			? { headers: { cookie: req.headers.cookie } }
 			: {};
 		const options = getBaseRequestOptions(getState(), requestOptions);
-
 		return fetch(url, options)
 			.then(response => response.json())
 			.then(json => {

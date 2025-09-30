@@ -217,6 +217,7 @@ export const PL = {
 		HEADING: 'Plan wycieczki',
 		VIEW_ITINERARY: 'Wyświetl plan podróży',
 		VIEW_DETAILS: 'Wyświetl szczegóły',
+		VIEW_ALL_STOPS: 'Wyświetl wszystkie przystanki',
 		PASSES_BY_SECTION_HEADING: 'Po drodze',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Główne punkty',
@@ -245,7 +246,9 @@ export const PL = {
 				WITHOUT_MINS: '{0} godz.',
 			},
 			ATTRACTIONS_COUNT: 'Atrakcje: {0}',
+			ATTRACTION_COUNT: '{0} atrakcja',
 			ACTIVITIES_COUNT: 'Aktywności: {0}',
+			ACTIVITY_COUNT: '{0} aktywność',
 			TOTAL_DURATION: 'CAŁKOWITY CZAS TRWANIA',
 			FREQUENCY: 'CZĘSTOTLIWOŚĆ',
 			FIRST_DEPARTURE: 'PIERWSZY KURS',

@@ -12,8 +12,13 @@ import {
 import { getBreadcrumbsForProductPage } from 'Utils/productUtils';
 import { getCitiesMap, getHost, getProduct } from 'Utils/stateUtils';
 
-const BreadCrumbWrapper = styled.div`
-	padding-inline: 1.5rem;
+type TPagePadding = '16px' | '24px';
+
+const BreadCrumbWrapper = styled.div<{
+	$pagePadding?: TPagePadding;
+}>`
+	padding-inline: ${({ $pagePadding }) =>
+		$pagePadding === '16px' ? '1rem' : '1.5rem'};
 	margin-bottom: 1.5rem;
 `;
 
@@ -24,6 +29,7 @@ type BreadCrumbsProps = {
 	citiesMap?: any;
 	currentCityCode: string;
 	shouldShowEntities: { showCategory: boolean; showSubCategory: boolean };
+	pagePadding?: TPagePadding;
 };
 
 const BreadCrumbs = ({
@@ -32,6 +38,7 @@ const BreadCrumbs = ({
 	currentCityCode,
 	citiesMap,
 	shouldShowEntities,
+	pagePadding = '24px',
 }: BreadCrumbsProps) => {
 	if (!product) return null;
 	const {
@@ -56,7 +63,7 @@ const BreadCrumbs = ({
 	};
 
 	return (
-		<BreadCrumbWrapper>
+		<BreadCrumbWrapper $pagePadding={pagePadding}>
 			<BreadCrumb
 				linkTexts={linkTexts}
 				linkUrls={linkUrls}

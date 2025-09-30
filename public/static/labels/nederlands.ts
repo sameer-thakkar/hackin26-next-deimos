@@ -361,7 +361,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				WITHOUT_MINS: '{0} uur',
 			},
 			ATTRACTIONS_COUNT: '{0} bezienswaardigheden',
+			ATTRACTION_COUNT: '{0} attractie',
 			ACTIVITIES_COUNT: '{0} activiteiten',
+			ACTIVITY_COUNT: '{0} activiteit',
 			TOTAL_DURATION: 'Totale duur',
 			FREQUENCY: 'Frequentie',
 			FIRST_DEPARTURE: 'Eerste vertrek',
@@ -386,6 +388,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		BOARDING_POINTS: 'Opstapplaatsen',
 		LANDMARKS: 'Bezienswaardigheden',
 		VIEW_IN_MAPS: 'Bekijk op de kaart',
+		VIEW_ALL_STOPS: 'Bekijk alle haltes',
 	},
 
 	/* ************** Checkout Page ******************* */

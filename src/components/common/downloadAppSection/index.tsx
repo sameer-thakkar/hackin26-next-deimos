@@ -23,7 +23,15 @@ import { strings } from 'Constants/strings';
 import { downloadAppSectionLoader } from './components/loader';
 import { downloadAppSectionStyles } from './styles';
 
-const DownloadAppSection = () => {
+type TPagePadding = '16px' | '24px';
+
+type DownloadAppSectionProps = {
+	mwebPagePadding?: TPagePadding;
+};
+
+const DownloadAppSection = ({
+	mwebPagePadding = '24px',
+}: DownloadAppSectionProps) => {
 	const [backgroundLoaded, setBackgroundLoaded] = useState(false);
 
 	const handleBackgroundLoad = () => {
@@ -43,7 +51,7 @@ const DownloadAppSection = () => {
 
 	const isMobile = !PlatformUtils.isDesktop();
 
-	const styles = downloadAppSectionStyles({ isMobile });
+	const styles = downloadAppSectionStyles({ isMobile, mwebPagePadding });
 
 	const dimensions = isMobile
 		? { width: 327, height: 327 }

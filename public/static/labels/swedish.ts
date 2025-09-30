@@ -214,6 +214,7 @@ export const SV = {
 		HEADING: 'Resplan för upplevelsen',
 		VIEW_ITINERARY: 'Visa resplan',
 		VIEW_DETAILS: 'Visa information',
+		VIEW_ALL_STOPS: 'Visa alla stopp',
 		PASSES_BY_SECTION_HEADING: 'Passerar',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Höjdpunkter',
@@ -242,7 +243,9 @@ export const SV = {
 				WITHOUT_MINS: '{0} timmar',
 			},
 			ATTRACTIONS_COUNT: '{0} sevärdheter',
+			ATTRACTION_COUNT: '{0} attraktion',
 			ACTIVITIES_COUNT: '{0} aktiviteter',
+			ACTIVITY_COUNT: '{0} aktivitet',
 			TOTAL_DURATION: 'TOTAL VARAKTIGHET',
 			FREQUENCY: 'FREKVENS',
 			FIRST_DEPARTURE: 'FÖRSTA AVGÅNG',

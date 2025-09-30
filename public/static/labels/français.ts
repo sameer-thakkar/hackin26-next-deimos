@@ -517,7 +517,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 				WITHOUT_MINS: '{0} h',
 			},
 			ATTRACTIONS_COUNT: '{0} attractions',
+			ATTRACTION_COUNT: '{0} attraction',
 			ACTIVITIES_COUNT: '{0} activités',
+			ACTIVITY_COUNT: '{0} activité',
 			TOTAL_DURATION: 'Durée totale',
 			FREQUENCY: 'Fréquence',
 			FIRST_DEPARTURE: 'Premier départ',
@@ -542,6 +544,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		BOARDING_POINTS: "Points d'embarquement",
 		LANDMARKS: 'Monuments',
 		VIEW_IN_MAPS: 'Voir sur la carte',
+		VIEW_ALL_STOPS: 'Voir tous les arrêts',
 	},
 
 	/* ************** Checkout Page ******************* */

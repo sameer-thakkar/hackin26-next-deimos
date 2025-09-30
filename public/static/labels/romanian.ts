@@ -216,6 +216,7 @@ export const RO = {
 		HEADING: 'Itinerariul experienței',
 		VIEW_ITINERARY: 'Vizualizare itinerariu',
 		VIEW_DETAILS: 'Vedeți detalii',
+		VIEW_ALL_STOPS: 'Vedeți toate stațiile',
 		PASSES_BY_SECTION_HEADING: 'Trece pe lângă',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Repere',
@@ -244,7 +245,9 @@ export const RO = {
 				WITHOUT_MINS: '{0} ore',
 			},
 			ATTRACTIONS_COUNT: '{0} atracții',
+			ATTRACTION_COUNT: '{0} atracție',
 			ACTIVITIES_COUNT: '{0} activități',
+			ACTIVITY_COUNT: '{0} activitate',
 			TOTAL_DURATION: 'DURATA TOTALĂ',
 			FREQUENCY: 'FRECVENȚĂ',
 			FIRST_DEPARTURE: 'PRIMA PLECARE',

@@ -325,7 +325,9 @@ export const LABELS = {
 				WITHOUT_MINS: '{0} hours',
 			},
 			ATTRACTIONS_COUNT: '{0} attractions',
+			ATTRACTION_COUNT: '{0} attraction',
 			ACTIVITIES_COUNT: '{0} activities',
+			ACTIVITY_COUNT: '{0} activity',
 			TOTAL_DURATION: 'TOTAL DURATION',
 			FREQUENCY: 'FREQUENCY',
 			FIRST_DEPARTURE: 'FIRST DEPARTURE',
@@ -350,6 +352,7 @@ export const LABELS = {
 		BOARDING_POINTS: 'Boarding points',
 		LANDMARKS: 'Landmarks',
 		VIEW_IN_MAPS: 'View in maps',
+		VIEW_ALL_STOPS: 'View all stops',
 	},
 
 	COOKIE_CONSENT: {

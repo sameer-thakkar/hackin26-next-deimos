@@ -25,6 +25,8 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+type TPagePadding = '16px' | '24px';
+
 const TrustpilotWidget = dynamic(
 	() =>
 		import(
@@ -37,8 +39,10 @@ const TrustpilotWidget = dynamic(
 
 export const WhyHeadoutContainer = styled.div<{
 	$marginTopOverride?: string;
+	$pagePadding?: TPagePadding;
 }>`
-	margin: 3rem 1.5rem;
+	margin: 3rem
+		${({ $pagePadding }) => ($pagePadding === '16px' ? '1rem' : '1.5rem')};
 	margin-top: ${({ $marginTopOverride }) => $marginTopOverride || '3rem'};
 
 	&.is-collections-page {
@@ -46,7 +50,10 @@ export const WhyHeadoutContainer = styled.div<{
 	}
 
 	.payment-section-wrapper + & {
-		margin: 0 1.5rem 3rem;
+		margin: 0
+			${({ $pagePadding }) =>
+				$pagePadding === '16px' ? '1rem' : '1.5rem'}
+			3rem;
 	}
 
 	.title {
@@ -91,10 +98,14 @@ export const WhyHeadoutContainer = styled.div<{
 	}
 `;
 
-type WhyHeadoutStripProps = {
-	showWhyHeadoutBlock?: boolean;
+type WhyHeadoutStripOwnProps = {
 	className?: string;
 	marginTopOverride?: string;
+	pagePadding?: TPagePadding;
+};
+
+type WhyHeadoutStripProps = WhyHeadoutStripOwnProps & {
+	showWhyHeadoutBlock?: boolean;
 };
 const WhyHeadoutStrip = ({
 	// @ts-expect-error TS(2339): Property 'router' does not exist on type 'WhyHeado... Remove this comment to see the full error message
@@ -102,6 +113,7 @@ const WhyHeadoutStrip = ({
 	showWhyHeadoutBlock,
 	className = '',
 	marginTopOverride,
+	pagePadding = '24px',
 }: WhyHeadoutStripProps) => {
 	const lang = useSelector(state => {
 		return getCurrentLanguageCode(state);
@@ -171,6 +183,7 @@ const WhyHeadoutStrip = ({
 	return (
 		<WhyHeadoutContainer
 			$marginTopOverride={marginTopOverride}
+			$pagePadding={pagePadding}
 			className={className}
 		>
 			<h2 className='title'>
@@ -212,4 +225,9 @@ const mapStateToProps = (state: any) => ({
 	showWhyHeadoutBlock: getDomainConfig(state)?.['showWhyHeadoutBlock'],
 });
 
-export default withRouter(connect(mapStateToProps, null)(WhyHeadoutStrip));
+const createWhyHeadoutStrip = (comp: any) =>
+	connect(mapStateToProps, null)(comp);
+
+export default withRouter(
+	createWhyHeadoutStrip(WhyHeadoutStrip),
+) as React.ComponentType<WhyHeadoutStripOwnProps>;

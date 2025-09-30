@@ -465,7 +465,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 				WITHOUT_MINS: '{0} horas',
 			},
 			ATTRACTIONS_COUNT: '{0} atrações',
+			ATTRACTION_COUNT: '{0} atração',
 			ACTIVITIES_COUNT: '{0} atividades',
+			ACTIVITY_COUNT: '{0} atividade',
 			TOTAL_DURATION: 'Duração total',
 			FREQUENCY: 'Frequência',
 			FIRST_DEPARTURE: 'Primeira partida',
@@ -489,6 +491,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		BOARDING_POINTS: 'Pontos de embarque',
 		LANDMARKS: 'Pontos turísticos',
 		VIEW_IN_MAPS: 'Ver no mapa',
+		VIEW_ALL_STOPS: 'Ver todas as paradas',
 	},
 
 	/* ************** Checkout Page ******************* */

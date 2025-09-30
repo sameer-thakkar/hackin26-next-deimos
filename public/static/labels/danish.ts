@@ -215,6 +215,7 @@ export const DA = {
 		HEADING: 'Plan for oplevelsen',
 		VIEW_ITINERARY: 'Se planen',
 		VIEW_DETAILS: 'Se detaljer',
+		VIEW_ALL_STOPS: 'Se alle stop',
 		PASSES_BY_SECTION_HEADING: 'Kører forbi',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Højdepunkter',
@@ -243,7 +244,9 @@ export const DA = {
 				WITHOUT_MINS: '{0} timer',
 			},
 			ATTRACTIONS_COUNT: '{0} seværdigheder',
+			ATTRACTION_COUNT: '{0} attraktion',
 			ACTIVITIES_COUNT: '{0} aktiviteter',
+			ACTIVITY_COUNT: '{0} aktivitet',
 			TOTAL_DURATION: 'SAMLET VARIGHED',
 			FREQUENCY: 'HYPPIGHED',
 			FIRST_DEPARTURE: 'FØRSTE AFGANG',

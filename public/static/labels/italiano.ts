@@ -443,7 +443,9 @@ export const IT = {
 				WITHOUT_MINS: '{0} ore',
 			},
 			ATTRACTIONS_COUNT: '{0} attrazioni',
+			ATTRACTION_COUNT: '{0} attrazione',
 			ACTIVITIES_COUNT: '{0} attività',
+			ACTIVITY_COUNT: '{0} attività',
 			TOTAL_DURATION: 'Durata',
 			FREQUENCY: 'Frequenza',
 			FIRST_DEPARTURE: 'Prima partenza',
@@ -468,6 +470,7 @@ export const IT = {
 		BOARDING_POINTS: 'Punti di imbarco',
 		LANDMARKS: 'Punti di interesse',
 		VIEW_IN_MAPS: 'Vedi sulla mappa',
+		VIEW_ALL_STOPS: 'Vedi tutte le fermate',
 	},
 
 	BPOC_STATUS: {

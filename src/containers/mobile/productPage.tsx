@@ -210,14 +210,10 @@ const LeafletMap = dynamic(
 		ssr: false,
 	},
 );
-const Itinerary = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'Itinerary' */ '@headout/espeon/components/Itinerary'
-		).then(m => m.Itinerary),
-	{
-		ssr: false,
-	},
+const ItineraryV2 = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ItineraryV2' */ '@headout/espeon/components/ItineraryV2'
+	).then(m => m.ItineraryV2),
 );
 
 const PinnedReviewsSection = dynamic(() =>
@@ -253,7 +249,7 @@ const ProductPageWrapper = styled.div<{
 	}
 
 	.itinerary-section {
-		max-width: calc(100vw - 3rem);
+		max-width: calc(100vw - 2rem);
 	}
 
 	.accordion-content .heading {
@@ -280,13 +276,13 @@ const BannerGradient = styled.div`
 `;
 
 const ProductWrapper = styled.div`
-	padding: 1.5rem;
+	padding: 1rem;
 	position: relative;
 	background-color: white;
 
 	.top-attractions-carousel-wrapper,
 	.circular-categories-container {
-		margin: 0 -1.5rem;
+		margin: 0 -1rem;
 
 		.view-all-link-wrapper {
 			right: 0;
@@ -336,7 +332,11 @@ const ProductWrapper = styled.div`
 
 	.reviews-section {
 		.content-body {
-			max-width: calc(100vw - 3rem);
+			max-width: calc(100vw - 2rem);
+		}
+
+		.review-banner {
+			margin-left: -1rem;
 		}
 	}
 
@@ -392,7 +392,7 @@ const OverlayFooterContainer = styled.div`
 `;
 
 const ReviewOverlayWrapper = styled.div`
-	padding: 0 1.5rem 1.5rem;
+	padding: 0 1rem 1rem;
 	z-index: 101;
 	background-color: white;
 `;
@@ -487,7 +487,7 @@ const BookNowCTA = styled.div<{
 		z-index: 2;
 		position: relative;
 		display: flex;
-		padding: 0.75rem 1.5rem 0.75rem;
+		padding: 0.75rem 1rem 0.75rem;
 		justify-content: space-between;
 		align-items: center;
 		flex-wrap: wrap;
@@ -530,7 +530,7 @@ const MapOverlayWrapper = styled.div`
 const MapSectionWrapper = styled.div`
 	position: absolute;
 	bottom: 6rem;
-	padding: 1.5rem;
+	padding: 1rem;
 	width: 100%;
 	z-index: 400;
 `;
@@ -737,17 +737,6 @@ class ProductPageElements extends ProductPageBase {
 
 	onOverlayCloseClick = () => {
 		this.props.router.back();
-	};
-
-	onToggleItinerarySwipeSheet = (open: boolean) => {
-		this.setState({
-			...this.state,
-			isItinerarySwipeSheetOpen: open,
-		});
-		const nav = document.querySelector('.mobile-header') as HTMLElement;
-		if (nav) {
-			nav.style.display = open ? 'none' : 'block';
-		}
 	};
 
 	handleNextStepModalClick = (val: boolean) => {
@@ -1345,6 +1334,12 @@ class ProductPageElements extends ProductPageBase {
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
+		const itineraryPortalContainer =
+			typeof window !== 'undefined'
+				? (document.getElementById(
+						'itinerary-swipesheet',
+				  ) as HTMLElement)
+				: null;
 
 		const variantListingPrice =
 			booking?.selectedVariantId &&
@@ -1618,25 +1613,24 @@ class ProductPageElements extends ProductPageBase {
 								overflow='visible'
 							>
 								<div className='itinerary-section'>
-									<Itinerary
+									<ItineraryV2
+										isMobile={true}
 										itineraryData={itineraryData as any}
+										lang={lang}
+										trackEventFn={trackEvent}
+										isBot={isBot}
+										isHohoItinerary={isHOHOItinerary}
+										isCruisesItinerary={isCruisesItinerary}
+										showTitle={false}
+										portalContainer={
+											itineraryPortalContainer!
+										}
 										strings={{
 											ITINERARY: strings.ITINERARY,
-											formatString: strings.formatString,
 											PREVIOUS: strings.PREVIOUS,
 											NEXT: strings.NEXT,
 											SEE_ALL: strings.CMN_SEE_ALL,
 										}}
-										lang={lang! as any}
-										trackEventFn={trackEvent}
-										isMobile
-										isBot={isBot}
-										isHohoItinerary={isHOHOItinerary}
-										isCruisesItinerary={isCruisesItinerary}
-										onToggleItinerarySwipeSheet={
-											this.onToggleItinerarySwipeSheet
-										}
-										showTitle={false}
 										isPreviewMode={isItineraryInPreviewMode}
 										itineraryPreviewId={itineraryPreviewId}
 										additionalTrackingProperties={{
@@ -1898,7 +1892,7 @@ class ProductPageElements extends ProductPageBase {
 									primaryCategory={primaryCategoryId}
 									showStarredCategories
 									isMobile
-									mwebPagePadding='24px'
+									mwebPagePadding='16px'
 								/>
 							</Conditional>
 						</Conditional>
@@ -1929,9 +1923,10 @@ class ProductPageElements extends ProductPageBase {
 						location={location}
 						currentPage={currentPage}
 						shouldShowEntities={shouldShowEntities}
+						pagePadding='16px'
 					/>
-					<DownloadAppSection />
-					<WhyHeadoutStrip />
+					<DownloadAppSection mwebPagePadding='16px' />
+					<WhyHeadoutStrip pagePadding='16px' />
 				</Conditional>
 
 				<Conditional

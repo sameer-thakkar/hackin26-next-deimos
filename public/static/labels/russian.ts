@@ -248,7 +248,9 @@ export const RU = {
 				WITHOUT_MINS: '{0} ч',
 			},
 			ATTRACTIONS_COUNT: '{0} достопримечательностей',
+			ATTRACTION_COUNT: '{0} достопримечательность',
 			ACTIVITIES_COUNT: '{0} мероприятий',
+			ACTIVITY_COUNT: '{0} мероприятие',
 			TOTAL_DURATION: 'ОБЩАЯ ПРОДОЛЖИТЕЛЬНОСТЬ',
 			FREQUENCY: 'ЧАСТОТА',
 			FIRST_DEPARTURE: 'ПЕРВОЕ ОТПРАВЛЕНИЕ',
@@ -274,6 +276,7 @@ export const RU = {
 		BOARDING_POINTS: 'Точки посадки',
 		LANDMARKS: 'Достопримечательности',
 		VIEW_IN_MAPS: 'Просмотр в Google Maps',
+		VIEW_ALL_STOPS: 'Просмотреть все остановки',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

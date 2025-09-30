@@ -12,7 +12,6 @@ export const downloadAppSectionStyles = sva({
 	],
 	base: {
 		container: {
-			margin: '0 token(spacing.space.24) token(spacing.space.48)',
 			display: 'grid',
 			borderRadius: '18px',
 			overflow: 'hidden',
@@ -46,6 +45,10 @@ export const downloadAppSectionStyles = sva({
 		},
 	},
 	variants: {
+		mwebPagePadding: {
+			'16px': {},
+			'24px': {},
+		},
 		isMobile: {
 			true: {
 				background: {
@@ -102,5 +105,26 @@ export const downloadAppSectionStyles = sva({
 	},
 	defaultVariants: {
 		isMobile: true,
+		mwebPagePadding: '24px',
 	},
+	compoundVariants: [
+		{
+			isMobile: true,
+			mwebPagePadding: '16px',
+			css: {
+				container: {
+					margin: '0 token(spacing.space.16) token(spacing.space.48)',
+				},
+			},
+		},
+		{
+			isMobile: true,
+			mwebPagePadding: '24px',
+			css: {
+				container: {
+					margin: '0 token(spacing.space.24) token(spacing.space.48)',
+				},
+			},
+		},
+	],
 });

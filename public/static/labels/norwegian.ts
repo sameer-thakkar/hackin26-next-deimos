@@ -214,6 +214,7 @@ export const NO = {
 		HEADING: 'Reiseplan for opplevelsen',
 		VIEW_ITINERARY: 'Vis reiseplan',
 		VIEW_DETAILS: 'Vis detaljer',
+		VIEW_ALL_STOPS: 'Vis alle stopp',
 		PASSES_BY_SECTION_HEADING: 'Reiser forbi',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Høydepunkter',
@@ -242,7 +243,9 @@ export const NO = {
 				WITHOUT_MINS: '{0} timer',
 			},
 			ATTRACTIONS_COUNT: '{0} attraksjoner',
+			ATTRACTION_COUNT: '{0} attraksjon',
 			ACTIVITIES_COUNT: '{0} aktiviteter',
+			ACTIVITY_COUNT: '{0} aktivitet',
 			TOTAL_DURATION: 'TOTAL VARIGHET',
 			FREQUENCY: 'HYPPIGHET',
 			FIRST_DEPARTURE: 'FØRSTE AVGANG',

@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
 import { Box, Text } from '@headout/eevee';
-import { Itinerary } from '@headout/espeon/components/Itinerary';
+import { ItineraryV2 } from '@headout/espeon/components/ItineraryV2';
 import { css, cx } from '@headout/pixie/css';
 
 import { Divider } from 'Containers/desktop/hopOnHopOff/components/Divider';
@@ -14,10 +14,6 @@ import { HtmlContent } from 'Components/common/htmlContent';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCityCountryName } from 'Utils/cityUtils';
-import {
-	isCruisesItinerary as checkIfCruisesItinerary,
-	isHOHOItinerary as checkIfHOHOItinerary,
-} from 'Utils/itineraryUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getPrimaryCategoryId,
@@ -58,15 +54,8 @@ const RoutesSection = () => {
 	const primaryCollectionName = getPrimaryCollectionName(product);
 	const primaryCategoryName = getPrimaryCategoryName(product);
 	const primarySubCategoryName = getPrimarySubCategoryName(product);
-	const isHOHOItinerary = checkIfHOHOItinerary(itinerararyData![0]);
-	const isCruisesItinerary = checkIfCruisesItinerary(itinerararyData![0]);
 
 	const isMobile = !PlatformUtils.isDesktop();
-
-	const isItineraryInPreviewMode = !!(
-		query.bypassCache && query.itineraryPreviewId
-	);
-	const itineraryPreviewId = Number(query.itineraryPreviewId);
 
 	const renderItinerary = () => {
 		return itinerararyData?.length > 0 ? (
@@ -83,24 +72,21 @@ const RoutesSection = () => {
 				id='Itinerary'
 				data-tab-name={strings.ITINERARY.TAB}
 			>
-				<Itinerary
-					itineraryData={itinerararyData as any}
+				<ItineraryV2
+					itineraryData={itinerararyData}
 					strings={{
 						ITINERARY: strings.ITINERARY,
-						formatString: strings.formatString,
 						PREVIOUS: strings.PREVIOUS,
 						NEXT: strings.NEXT,
-						SEE_ALL: strings.CMN_SEE_ALL,
+						SEE_ALL: strings.SEE_ALL,
 					}}
-					lang={lang}
+					isPreviewMode
+					lang={lang as any}
 					trackEventFn={trackEvent}
 					isMobile={isMobile}
 					isBot={false}
-					isHohoItinerary={isHOHOItinerary}
-					isCruisesItinerary={isCruisesItinerary}
+					isHohoItinerary={true}
 					showTitle={false}
-					isPreviewMode={isItineraryInPreviewMode}
-					itineraryPreviewId={itineraryPreviewId}
 					additionalTrackingProperties={{
 						currency: product.currency,
 						city: (currentCity as any).cityCode,

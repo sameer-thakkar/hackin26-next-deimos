@@ -218,6 +218,7 @@ export const TR = {
 		HEADING: 'Deneyim programı',
 		VIEW_ITINERARY: 'Programı Görüntüle',
 		VIEW_DETAILS: 'Detayları görüntüle',
+		VIEW_ALL_STOPS: 'Tüm duraklarını görüntüle',
 		PASSES_BY_SECTION_HEADING: 'Geçiş Rotaları',
 		SUB_SECTION_HEADING: {
 			HIGHLIGHTS: 'Öne Çıkanlar',
@@ -246,7 +247,9 @@ export const TR = {
 				WITHOUT_MINS: '{0} saat',
 			},
 			ATTRACTIONS_COUNT: '{0} cazibe merkezi',
+			ATTRACTION_COUNT: '{0} cazibe yeri',
 			ACTIVITIES_COUNT: '{0} aktivite',
+			ACTIVITY_COUNT: '{0} etkinlik',
 			TOTAL_DURATION: 'TOPLAM SÜRE',
 			FREQUENCY: 'SIKLIK',
 			FIRST_DEPARTURE: 'İLK KALKIŞ',

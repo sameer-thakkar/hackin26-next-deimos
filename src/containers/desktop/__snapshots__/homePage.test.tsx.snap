@@ -22199,7 +22199,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
       class="c95"
     />
     <div
-      class="m_0_auto d_grid rounded_18px overflow_hidden min-w_70rem max-w_75rem"
+      class="d_grid rounded_18px overflow_hidden m_0_auto min-w_70rem max-w_75rem"
       data-qa-marker="download-app-section"
     >
       <img

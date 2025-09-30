@@ -322,6 +322,11 @@ class MyDocument extends Document {
 					<Main />
 					<NextScript />
 					<div id='review-media-gallery' />
+					{/* To put over header */}
+					<div
+						id='itinerary-swipesheet'
+						style={{ zIndex: 100002, position: 'relative' }}
+					/>
 				</body>
 			</Html>
 		);
