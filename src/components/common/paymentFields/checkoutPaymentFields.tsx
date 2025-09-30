@@ -74,6 +74,23 @@ declare global {
 	}
 }
 
+const trackPaymentFieldLoad = ({
+	element,
+	loadTime,
+}: {
+	element: string;
+	loadTime: number;
+}) =>
+	trackEvent({
+		eventName: 'Payment Field Iframe Loaded',
+		[ANALYTICS_PROPERTIES.FIELD_NAME]: element,
+		[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
+		[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+			PAYMENT_GATEWAY_TYPE.CHECKOUT,
+		[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: 'Frames',
+		[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+	});
+
 const CheckoutPaymentFields = ({
 	paymentCard,
 	onCardHolderNameChange,
@@ -120,6 +137,9 @@ const CheckoutPaymentFields = ({
 		(state: any) => state?.paymentCard?.cardBin,
 	);
 
+	// Track component mount time for load time measurement
+	const componentMountTimeRef = useRef<number>(performance.now());
+
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 
 	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
@@ -130,6 +150,8 @@ const CheckoutPaymentFields = ({
 	const isUnderCardCurrencyChargeExperimentRef = useRef(
 		cardCurrencyChargeExperiment,
 	);
+
+	const trackPaymentFieldLoadRef = useRef(trackPaymentFieldLoad);
 
 	useEffect(() => {
 		isUnderCardCurrencyChargeExperimentRef.current =
@@ -270,18 +292,15 @@ const CheckoutPaymentFields = ({
 			setCVVValidity(false);
 			setExpiryValidity(false);
 			setCardNumberValidity(false);
+
+			// Reset the component mount time when resetting
+			componentMountTimeRef.current = performance.now();
 		}
 	}, [resetCardDetails]);
 
 	const onFrameActivation = ({ element }: any) => {
-		trackEvent({
-			eventName: 'Payment Field Iframe Loaded',
-			[ANALYTICS_PROPERTIES.FIELD_NAME]: element,
-			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
-			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
-				PAYMENT_GATEWAY_TYPE.CHECKOUT,
-			[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: 'Frames',
-		});
+		const loadTime = performance.now() - componentMountTimeRef.current;
+		trackPaymentFieldLoadRef.current({ element, loadTime });
 	};
 
 	const onFieldFocus = ({ element }: any) => {
@@ -414,6 +433,15 @@ const CheckoutPaymentFields = ({
 	useEffect(() => {
 		onFieldFocusCbRef.current = onFieldFocusCb;
 	}, [onFieldFocusCb]);
+
+	// Update the trackPaymentFieldLoadRef ref when the component unmounts
+	useEffect(() => {
+		trackPaymentFieldLoadRef.current = trackPaymentFieldLoad;
+
+		return () => {
+			trackPaymentFieldLoadRef.current = () => {};
+		};
+	}, [trackPaymentFieldLoad]);
 
 	if (isMobile) {
 		const expiryLabel = `${strings.PMP_CARD_EXPIRY.title} (MM/YY)`;

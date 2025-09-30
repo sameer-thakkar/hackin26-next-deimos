@@ -32,7 +32,7 @@ import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/h
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
-import { trackPaymentFieldAdded } from 'Utils/analytics';
+import { trackEvent, trackPaymentFieldAdded } from 'Utils/analytics';
 import {
 	getAdyenPaymentFieldErrors,
 	getBrandIcon,
@@ -46,7 +46,10 @@ import { getBooking } from 'Utils/stateUtils';
 
 import { setBookingBrowserInfo, setCardBin } from 'Actions/booking';
 
-import { SELECTED_PAYMENT_TIME_OPTIONS } from 'Constants/analytics';
+import {
+	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
+} from 'Constants/analytics';
 import {
 	ADYEN,
 	CARD_BIN_LENGTH,
@@ -157,6 +160,8 @@ const AdyenPaymentFields = ({
 	const isUnderCardCurrencyChargeExperimentRef = useRef(
 		!!cardCurrencyChargeExperiment,
 	);
+
+	const componentMountTimeRef = useRef<number>(performance.now());
 
 	// Error tracking for all payment fields
 	useCardPaymentFieldErrorTracking({
@@ -399,6 +404,17 @@ const AdyenPaymentFields = ({
 		}
 	};
 
+	const onAdyenCardReady = () => {
+		const loadTime = performance.now() - componentMountTimeRef.current;
+		trackEvent({
+			eventName: 'Payment Field Iframe Loaded',
+			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+				PAYMENT_GATEWAY_TYPE.ADYEN,
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		});
+	};
+
 	useEffect(() => {
 		const callback = () => {
 			setIsChallengeModalOpen(true);
@@ -430,6 +446,7 @@ const AdyenPaymentFields = ({
 			onBrand: onBrandIdentification,
 			onBinValue: storeBinValue,
 			onFieldValid: storeFieldValue,
+			onConfigSuccess: onAdyenCardReady,
 			brands: ['mc', 'visa', 'amex', 'discover', 'diners', 'jcb', 'cup'],
 		};
 		const mountFields = async () => {

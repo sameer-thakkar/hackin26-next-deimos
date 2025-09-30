@@ -79,6 +79,9 @@ const CheckoutFlowPaymentFields = ({
 	const [brand, setBrand] = useState('');
 	const [isCardNumberValid, setIsCardNumberValid] = useState(false);
 
+	// Track component mount time for load time measurement
+	const componentMountTimeRef = useRef<number>(performance.now());
+
 	const dispatch = useDispatch();
 
 	const onFieldFocusCbRef = useRef(onFieldFocusCb);
@@ -262,12 +265,16 @@ const CheckoutFlowPaymentFields = ({
 	);
 
 	const onFlowReady = () => {
+		// Calculate load time from component mount to flow ready
+		const loadTime = performance.now() - componentMountTimeRef.current;
+
 		trackEvent({
 			eventName: 'Payment Field Iframe Loaded',
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
 			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
 				PAYMENT_GATEWAY_TYPE.CHECKOUT,
 			[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: 'Flows',
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
 		});
 	};
 
@@ -369,6 +376,8 @@ const CheckoutFlowPaymentFields = ({
 			if (cardComponent) {
 				cardComponent.unmount();
 			}
+			// Reset the component mount time when resetting
+			componentMountTimeRef.current = performance.now();
 		}
 	}, [resetCardDetails]);
 
