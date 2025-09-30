@@ -14,9 +14,9 @@ import { notify } from 'Components/common/notify';
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import {
-	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
+	isSingleVariantProduct,
 } from 'Utils/productUtils';
 import {
 	getBooking,
@@ -96,7 +96,7 @@ export const HorizontalVariantListMobile = ({
 			booking: getBooking(state, id),
 			inventoryData: getCalendarInventories(state, id),
 			isPriceFetchInProgress: getPriceFetchingStatus(state, id),
-			isSingleVariant: !hasMultipleAvailableVariants(product),
+			isSingleVariant: isSingleVariantProduct(product),
 			isGuidedTour: isGuidedTourFlow(product),
 		};
 	});
