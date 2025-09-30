@@ -6,9 +6,8 @@ import { Box } from '@headout/eevee';
 import Conditional from 'Components/common/conditional';
 import PickupSearchResultItem from 'Components/common/pickupFieldCheckout/common/searchResultItem';
 import {
-	LOCATION_SOURCE,
-	PLACE_FIELDS,
-} from 'Components/common/pickupFieldCheckout/constants';
+ EVENT,	LOCATION_SOURCE,
+	PLACE_FIELDS } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupResultsListMobileStyles,
@@ -19,12 +18,14 @@ import type {
 	TPickupSearchResultProps,
 } from 'Components/common/pickupFieldCheckout/types';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	isAreaLocationPickup,
 	isPointInPolygon,
 	isPointInPolygons,
 	isPredefinedLocationPickup,
 	parseDistanceToMeters,
+	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 
 import { strings } from 'Constants/strings';
@@ -46,7 +47,18 @@ const PickupSearchResult = ({
 		pickupLocationField,
 		showPredictions,
 		setShowPredictions,
-		setHideMap,
+		setIsMapView,
+		wasMapView,
+		isMapView,
+		isInitialModalOpen,
+		selectedLocation,
+		setSelectedLocation,
+		setIsInitialModalOpen,
+		setLocationDetailsWithDistances,
+		locationDetailsWithDistances,
+		setIsSearching,
+		invalidLocation,
+		setInvalidLocation,
 	} = usePickupContext();
 	const [activeItem, setActiveItem] = useState<string | null>(null);
 	const [fetchingDistanceMatrix, setFetchingDistanceMatrix] = useState(false);
@@ -54,15 +66,7 @@ const PickupSearchResult = ({
 		pickupLocationField?.locationConfig?.predefinedLocations ?? [],
 	);
 	const [hasSearched, setHasSearched] = useState(false);
-	const {
-		selectedLocation,
-		setSelectedLocation,
-		hideMap,
-		isInitialModalOpen,
-		setIsInitialModalOpen,
-	} = usePickupContext();
 
-	// Function to reset locations to original order
 	const resetLocationDetails = useCallback(() => {
 		setLocationDetails(
 			pickupLocationField?.locationConfig?.predefinedLocations ?? [],
@@ -75,26 +79,23 @@ const PickupSearchResult = ({
 		}
 	}, [searchQuery]);
 
-	// Reset hasSearched when modal opens initially
 	useEffect(() => {
-		if (hideMap && isInitialModalOpen) {
+		if (!isMapView && isInitialModalOpen) {
 			setHasSearched(false);
 		}
-	}, [hideMap, isInitialModalOpen]);
+	}, [isMapView, isInitialModalOpen]);
 
-	// Reset location details to original order when clear button is clicked
 	useEffect(() => {
-		if (searchQuery.trim().length === 0 && !showPredictions) {
+		if (!invalidLocation) {
 			resetLocationDetails();
 		}
-	}, [searchQuery, showPredictions, resetLocationDetails]);
+	}, [invalidLocation]);
 
-	// Reset location details to original order when selected location is cleared
 	useEffect(() => {
-		if (selectedLocation === null) {
-			resetLocationDetails();
+		if (!isMapView && locationDetailsWithDistances.length > 0) {
+			setLocationDetails(locationDetailsWithDistances);
 		}
-	}, [selectedLocation, resetLocationDetails]);
+	}, [isMapView, locationDetailsWithDistances]);
 
 	const handleHoldStart = useCallback((id: string) => {
 		setActiveItem(id);
@@ -198,6 +199,7 @@ const PickupSearchResult = ({
 						},
 					);
 				setLocationDetails(updatedLocationDetails);
+				setLocationDetailsWithDistances(updatedLocationDetails);
 				setFetchingDistanceMatrix(false);
 			} catch (e) {
 				setFetchingDistanceMatrix(false);
@@ -211,6 +213,15 @@ const PickupSearchResult = ({
 	const handleSearchResultClick = async (
 		prediction: google.maps.places.AutocompleteSuggestion,
 	) => {
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_RESULT_CLICKED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			source: EVENT.SOURCE.SEARCH_PREDICTION,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+		});
+
 		const place = prediction.placePrediction?.toPlace();
 
 		if (
@@ -219,6 +230,7 @@ const PickupSearchResult = ({
 			selectedLocation?.placeId === place.id
 		) {
 			setSelectedLocation(null);
+			setIsSearching(false);
 			return;
 		}
 
@@ -231,6 +243,7 @@ const PickupSearchResult = ({
 		});
 
 		setSessionToken(null);
+		setIsSearching(false);
 		if (isPredefinedLocationPickup(pickupLocationField)) {
 			setShowPredictions(false);
 		}
@@ -267,10 +280,47 @@ const PickupSearchResult = ({
 			  }
 			: null;
 
-		if (isAreaLocationPickup(pickupLocationField)) {
+		setIsSearching(false);
+		if (
+			isPredefinedLocationPickup(pickupLocationField) ||
+			locationDetails?.invalidLocation
+		) {
+			setSearchQuery(locationDetails?.displayName ?? '');
+		} else {
 			setSearchQuery('');
-			setHideMap(false);
 		}
+
+		if (locationDetails?.invalidLocation) {
+			setInvalidLocation(locationDetails);
+		}
+
+		const shouldSwitchToMapView =
+			isAreaLocationPickup(pickupLocationField) ||
+			(isMobile && wasMapView);
+
+		if (shouldSwitchToMapView) {
+			setIsMapViewUtil(pickupLocationField, true, setIsMapView);
+		}
+
+		const isInvalid =
+			isAreaLocationPickup(pickupLocationField) && place?.location
+				? !isPointInPolygons(place.location, boundaries)
+				: true;
+		const resultType =
+			isPredefinedLocationPickup(pickupLocationField) || isInvalid
+				? 'Invalid'
+				: 'Valid';
+
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_SELECTED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			source: EVENT.SOURCE.SEARCH_PREDICTION,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			isValid: resultType,
+			location: locationDetails,
+		});
 
 		setSelectedLocation(locationDetails);
 	};
@@ -280,13 +330,50 @@ const PickupSearchResult = ({
 			selectedLocation?.source === LOCATION_SOURCE.PREDEFINED &&
 			selectedLocation?.id === location.id
 		) {
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_DESELECTED,
+				type: isPredefinedLocationPickup(pickupLocationField)
+					? EVENT.TYPE.PREDEFINED
+					: EVENT.TYPE.AREA,
+				source: EVENT.SOURCE.SEARCH_PREDEFINED,
+				view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+				location: selectedLocation,
+			});
 			setSelectedLocation(null);
+			setIsSearching(false);
 			return;
 		}
 		setSelectedLocation({
 			...location,
 			source: LOCATION_SOURCE.PREDEFINED,
 		});
+
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_RESULT_CLICKED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			source: EVENT.SOURCE.SEARCH_PREDEFINED,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+		});
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_SELECTED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			source: EVENT.SOURCE.SEARCH_PREDEFINED,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			isValid: EVENT.LOCATION_VALIDITY.VALID,
+			location: location,
+		});
+
+		if (!invalidLocation) {
+			setSearchQuery('');
+		}
+		setIsSearching(false);
+		if (isMobile && wasMapView) {
+			setIsMapViewUtil(pickupLocationField, true, setIsMapView);
+		}
 	};
 
 	const filteredLocations = (query: string, locations: TPickupLocation[]) => {
@@ -307,7 +394,6 @@ const PickupSearchResult = ({
 		predictions: google.maps.places.AutocompleteSuggestion[],
 	) => {
 		if (isLoadingPredictions && searchQuery.trim().length > 0) {
-			// Show skeleton loaders while loading
 			return Array.from({ length: 3 }, (_, index) => (
 				<PickupSearchResultItemSkeletonLoader
 					key={`skeleton-${index}`}
@@ -365,43 +451,45 @@ const PickupSearchResult = ({
 			return 0;
 		});
 
-		return clonedPredefinedLocations?.map((location: TPickupLocation) => {
-			const {
-				address = '',
-				displayName = '',
-				id,
-				distance = '',
-			} = location;
+		return clonedPredefinedLocations
+			?.filter(Boolean)
+			.map((location: TPickupLocation) => {
+				const {
+					address = '',
+					displayName = '',
+					id,
+					distance = '',
+				} = location;
 
-			return (
-				<PickupSearchResultItem
-					key={id}
-					id={id.toString()}
-					mainText={displayName}
-					secondaryText={address}
-					onClick={() => {
-						handlePredefinedLocationClick(location);
-					}}
-					isMobile={isMobile}
-					activeItem={activeItem}
-					handleHoldStart={handleHoldStart}
-					handleHoldEnd={handleHoldEnd}
-					showPickupAvailable={showPickupAvailable}
-					selected={
-						selectedLocation?.source ===
-							LOCATION_SOURCE.PREDEFINED &&
-						selectedLocation?.id === id
-					}
-					distance={distance}
-					fetchingDistanceMatrix={fetchingDistanceMatrix}
-					isPredefinedLocation={true}
-					searchQuery={searchQuery}
-					shouldAnimate={hideMap && !hasSearched}
-					isInitialModalOpen={isInitialModalOpen}
-					setIsInitialModalOpen={setIsInitialModalOpen}
-				/>
-			);
-		});
+				return (
+					<PickupSearchResultItem
+						key={id}
+						id={id.toString()}
+						mainText={displayName}
+						secondaryText={address}
+						onClick={() => {
+							handlePredefinedLocationClick(location);
+						}}
+						isMobile={isMobile}
+						activeItem={activeItem}
+						handleHoldStart={handleHoldStart}
+						handleHoldEnd={handleHoldEnd}
+						showPickupAvailable={showPickupAvailable}
+						selected={
+							selectedLocation?.source ===
+								LOCATION_SOURCE.PREDEFINED &&
+							selectedLocation?.id === id
+						}
+						distance={distance}
+						fetchingDistanceMatrix={fetchingDistanceMatrix}
+						isPredefinedLocation={true}
+						searchQuery={searchQuery}
+						shouldAnimate={!isMapView && !hasSearched}
+						isInitialModalOpen={isInitialModalOpen}
+						setIsInitialModalOpen={setIsInitialModalOpen}
+					/>
+				);
+			});
 	};
 
 	return (

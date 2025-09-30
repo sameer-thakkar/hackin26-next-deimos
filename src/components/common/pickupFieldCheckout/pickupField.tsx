@@ -3,7 +3,6 @@ import { useEffect } from 'react';
 import { Box } from '@headout/eevee';
 
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
-import GlobaNotes from 'Components/common/pickupFieldCheckout/globalNotes';
 import PickupFieldInput from 'Components/common/pickupFieldCheckout/pickupFieldInput';
 import PickupModal from 'Components/common/pickupFieldCheckout/smartPickupModal/pickupModal';
 import PickupPopupSlide from 'Components/common/pickupFieldCheckout/smartPickupPopupSlide/pickupPopupSlide';
@@ -74,7 +73,6 @@ const PickupField = ({
 					onSetTourUserDetails={onSetTourUserDetails}
 				/>
 			</RenderOneOf>
-			<GlobaNotes isMobile={isMobile} />
 		</Box>
 	);
 };

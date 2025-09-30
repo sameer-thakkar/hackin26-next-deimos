@@ -200,15 +200,66 @@ export const getPickupLocationFieldIndex = (
 	);
 };
 
+// Common function to adjust map center with popup offset
+const adjustMapCenterWithOffset = (
+	map: google.maps.Map,
+	center: google.maps.LatLng,
+	paddingPx: number,
+) => {
+	const projection = map.getProjection();
+	if (!projection) {
+		map.setCenter(center);
+		return;
+	}
+
+	const zoom = map.getZoom() || 16;
+	const scale = Math.pow(2, zoom);
+	const degreesPerPixel = 180 / (256 * scale);
+
+	// Calculate lat offset (negative to move up)
+	const latOffset = -(paddingPx * degreesPerPixel);
+
+	// Create new center point with offset
+	const offsetCenter = new google.maps.LatLng(
+		center.lat() + latOffset,
+		center.lng(),
+	);
+
+	map.setCenter(offsetCenter);
+};
+
 export const setMapCenter = (
 	map: google.maps.Map,
 	latLng: google.maps.LatLng,
+	paddingPx: number = 200,
 ) => {
-	map.setCenter({
-		lat: latLng.lat(),
-		lng: latLng.lng(),
-	});
+	// Set zoom first, then adjust center with offset
 	map.setZoom(16);
+
+	// Applied a small delay toensure zoom is applied before calculating offset
+	setTimeout(() => {
+		adjustMapCenterWithOffset(map, latLng, paddingPx);
+	}, 50);
+};
+
+export const fitBoundsWithBottomPadding = (
+	map: google.maps.Map,
+	bounds: {
+		north: number;
+		south: number;
+		east: number;
+		west: number;
+	},
+	paddingPx: number = 200,
+) => {
+	// First fit bounds normally
+	map.fitBounds(bounds, 100);
+
+	// Then adjust center to account for popup height
+	const currentCenter = map.getCenter();
+	if (currentCenter) {
+		adjustMapCenterWithOffset(map, currentCenter, paddingPx);
+	}
 };
 
 export const isAreaLocationPickup = (location: UserField): boolean => {
@@ -217,27 +268,6 @@ export const isAreaLocationPickup = (location: UserField): boolean => {
 
 export const isPredefinedLocationPickup = (location: UserField): boolean => {
 	return location?.locationConfig?.locationType === LOCATION_TYPE.PREDEFINED;
-};
-
-export const getPaddingForZoom = (zoom: number): number => {
-	if (zoom >= 18) {
-		return 0.0002;
-	} else if (zoom >= 16) {
-		return 0.0005;
-	} else if (zoom >= 14) {
-		return 0.005;
-	} else if (zoom >= 12) {
-		return 0.01;
-	} else if (zoom >= 10) {
-		return 0.1;
-	} else if (zoom >= 8) {
-		return 0.2;
-	} else if (zoom >= 6) {
-		return 0.5;
-	} else if (zoom >= 4) {
-		return 0.8;
-	}
-	return 1;
 };
 
 export const getAddressContent = (
@@ -295,4 +325,114 @@ export const parseDistanceToMeters = (
 	} catch {
 		return undefined;
 	}
+};
+
+export const isInvalidSelectedLocation = (
+	location: TPickupLocation | null,
+): boolean => {
+	return location?.invalidLocation ?? false;
+};
+
+export const shouldNotRenderMapUtil = (userField: UserField): boolean => {
+	const predifinedLocationCount =
+		userField?.locationConfig?.predefinedLocations?.length ?? 0;
+	return (
+		isPredefinedLocationPickup(userField) &&
+		(predifinedLocationCount === 0 || predifinedLocationCount > 20)
+	);
+};
+
+export const setIsMapViewUtil = (
+	userField: UserField,
+	boolean: boolean,
+	setIsMapView: (isSerchView: boolean) => void,
+	setWasMapView?: (wasMapView: boolean) => void,
+) => {
+	const shouldNotRenderMap = shouldNotRenderMapUtil(userField);
+	if (shouldNotRenderMap && !boolean) {
+		setIsMapView(false);
+		setWasMapView?.(false);
+		return;
+	}
+	setIsMapView(boolean);
+	setWasMapView?.(boolean);
+};
+
+export const getCountryCodeFromPredefinedLocation = async (
+	predefinedLocations: Array<{ latitude: number; longitude: number }>,
+): Promise<string | null> => {
+	if (!predefinedLocations?.length || !window.google?.maps?.Geocoder) {
+		return null;
+	}
+
+	const firstLocation = predefinedLocations[0];
+	const geocoder = new window.google.maps.Geocoder();
+
+	return new Promise((resolve, reject) => {
+		geocoder.geocode(
+			{
+				location: {
+					lat: firstLocation.latitude,
+					lng: firstLocation.longitude,
+				},
+			},
+			(
+				results: google.maps.GeocoderResult[] | null,
+				status: google.maps.GeocoderStatus,
+			) => {
+				if (status === 'OK' && results?.[0]) {
+					const countryComponent = results[0].address_components.find(
+						component => component.types.includes('country'),
+					);
+					resolve(countryComponent?.short_name || null);
+				} else {
+					reject(new Error(`Geocoding failed: ${status}`));
+				}
+			},
+		);
+	});
+};
+
+export const getCountryCodeFromAreaBoundaries = async (
+	boundaries: Array<{
+		metadata: {
+			geojson: {
+				coordinates: number[][][];
+			};
+		};
+	}>,
+): Promise<string | null> => {
+	if (!boundaries?.length || !window.google?.maps?.Geocoder) {
+		return null;
+	}
+
+	const firstBoundary = boundaries[0];
+	const coordinates = firstBoundary.metadata?.geojson?.coordinates;
+
+	if (!coordinates?.[0]?.[0]) {
+		return null;
+	}
+
+	// Get first vertex of first boundary
+	const [lng, lat] = coordinates[0][0];
+	const geocoder = new window.google.maps.Geocoder();
+
+	return new Promise((resolve, reject) => {
+		geocoder.geocode(
+			{ location: { lat, lng } },
+			(
+				results: google.maps.GeocoderResult[] | null,
+				status: google.maps.GeocoderStatus,
+			) => {
+				if (status === 'OK' && results?.[0]) {
+					const countryComponent = results[0].address_components.find(
+						component => component.types.includes('country'),
+					);
+					resolve(countryComponent?.short_name || null);
+				} else {
+					reject(new Error(`Geocoding failed: ${status}`));
+				}
+			},
+		);
+	});
 };

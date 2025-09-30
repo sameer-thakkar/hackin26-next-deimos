@@ -2198,7 +2198,8 @@ export const NO = {
 		INPUT_LABEL_COMBO: 'Sted for henting | {0}',
 		INPUT_PLACEHOLDER: 'Søk etter hotell, landemerke eller adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Søk etter hotell, landemerke eller adresse',
+			SEARCH_PLACEHOLDER:
+				'Skriv inn adressen din for å finne henting i nærheten',
 			SEARCH_CLEAR_TEXT: 'Fjern',
 			PREDEFINED_LOCATIONS: '{0} sted(er)',
 		},
@@ -2216,6 +2217,7 @@ export const NO = {
 		},
 		LOCATE_ON_MAP: 'Finn på kartet',
 		VIEW_ON_MAP: 'Vis på kart',
+		VIEW_LIST: 'Se liste',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Du blir hentet kl. {0}',
 			ABSOLUTE_TIME_RANGE: 'Du blir hentet mellom kl. {0} og {1}',

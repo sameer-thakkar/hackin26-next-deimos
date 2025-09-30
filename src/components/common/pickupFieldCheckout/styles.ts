@@ -12,6 +12,16 @@ export const ellipsisTextStyles = css({
 	lineHeight: 'normal',
 });
 
+export const noFocusOutlineStyles = css({
+	outline: 'none',
+	'&:focus': {
+		outline: 'none',
+	},
+	'&:focus-visible': {
+		outline: 'none',
+	},
+});
+
 export const pickupFieldMobileContainerStyles = css({
 	display: 'flex',
 	flexDirection: 'column',
@@ -39,11 +49,13 @@ export const pickupFieldMobileInputContainerStyles = css({
 export const pickupFieldInputContainerStyles = css({
 	marginTop: 'space.24',
 	width: 'calc(50% - 12px)',
+	minWidth: 'calc(50% - 12px)',
 });
 
 export const pickupFieldInputWrapperStyles = css({
 	display: 'flex',
 	justifyContent: 'space-between',
+	flexWrap: 'wrap',
 });
 
 export const pickupFieldMobileInputWrapperStyles = css({
@@ -88,8 +100,6 @@ export const pickupSlideHeaderStyles = css({
 	display: 'flex',
 	justifyContent: 'space-between',
 	alignItems: 'center',
-	borderBottom: '1px solid',
-	borderColor: 'core.grey.300',
 	paddingY: 'space.16',
 	paddingX: 'space.16',
 });
@@ -97,11 +107,20 @@ export const pickupSlideHeaderStyles = css({
 export const pickupSlideContentCommonStyles = css({
 	overflow: 'hidden',
 	width: '100%',
-	display: 'grid',
-	gridTemplateAreas:
-		'"modal-content-container-layout" "confirm-location-container"',
-	gridTemplateRows: '1fr min-content',
+	display: 'flex',
+	flexDirection: 'column',
 });
+
+export const pickupCommonContentHeaderContainerStyles = (props: {
+	isMapView: boolean;
+}) =>
+	css({
+		display: 'flex',
+		flexDirection: 'column',
+		width: '100%',
+		boxShadow: props.isMapView ? 'shadow.level.1' : 'none',
+		zIndex: 100000001,
+	});
 
 export const pickupSlideContentHeightStyles = css({
 	height: '100%',
@@ -180,6 +199,7 @@ export const pickupModalHeaderStyles = css({
 	alignItems: 'center',
 	justifyContent: 'space-between',
 	width: '100%',
+	height: '100%',
 });
 
 export const pickupSlideHeaderContentStyles = css({
@@ -189,37 +209,46 @@ export const pickupSlideHeaderContentStyles = css({
 });
 
 export const pickupModalHeaderContainerStyles = css({
-	paddingY: 'space.14',
+	paddingX: 'space.20!',
+	paddingY: 'space.14!',
+	borderBottom: '0px !important',
+	minHeight: '56px',
 });
 /** Modal styles: End*/
 
 /** Search bar styles: Start*/
 export const pickupSearchContainerStyles = css({
-	gridArea: 'modal-content-container-layout',
-	gridTemplateAreas: '"search-bar-container" "search-results-container"',
-	gridTemplateRows: 'min-content 1fr',
-	display: 'grid',
+	display: 'flex',
+	flexDirection: 'column',
 	height: '100%',
 	overflow: 'hidden',
 });
 
 export const pickupSearchBarStyles = css({
-	gridArea: 'search-bar-container',
 	paddingX: 'space.20',
 	paddingY: 'space.16',
 	position: 'relative',
 });
 
 export const pickupSearchBarMobileStyles = css({
-	gridArea: 'search-bar-container',
 	paddingX: 'space.16',
 	paddingY: 'space.16',
 	position: 'relative',
 });
 
-export const pickupSearchInputStyles = css({
-	borderRadius: 'radius.12 !important',
-});
+export const pickupSearchInputStyles = (props: { isClearVisible: boolean }) =>
+	css({
+		borderRadius: '0px !important',
+		borderRight: '0px !important',
+		borderLeft: '0px !important',
+		padding: '20px !important',
+		paddingRight: props.isClearVisible
+			? '70px !important'
+			: '48px !important',
+		'&:focus': {
+			borderColor: 'core.grey.300 !important',
+		},
+	});
 
 export const pickupSearchClearTextStyles = css({
 	cursor: 'pointer',
@@ -227,9 +256,22 @@ export const pickupSearchClearTextStyles = css({
 });
 /** Search bar styles: End*/
 
+/** View list panel styles: Start*/
+export const pickupViewListPanelContainerStyles = (props: {
+	isMobile: boolean;
+}) =>
+	css({
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		paddingX: props.isMobile ? 'space.16' : 'space.20',
+		paddingY: props.isMobile ? 'space.8' : 'space.10',
+		width: '100%',
+	});
+/** View list panel styles: End*/
+
 /** Map styles: Start*/
 export const pickupCommonMapStyles = css({
-	gridArea: 'modal-content-container-layout',
 	height: '100%',
 	width: '100%',
 	display: 'flex',
@@ -244,10 +286,8 @@ export const pickupCommonMapHiddenStyles = css({
 
 /** Search results styles: Start*/
 export const pickupResultsContainerStyles = css({
-	gridArea: 'search-results-container',
 	display: 'flex',
 	flexDirection: 'column',
-	paddingTop: 0,
 	height: '100%',
 	overflow: 'hidden',
 	width: '100%',
@@ -257,18 +297,16 @@ export const pickupResultsHeaderStyles = css({
 	display: 'flex',
 	justifyContent: 'space-between',
 	alignItems: 'center',
-	marginBottom: 'space.8',
 	paddingX: 'space.20',
+	paddingY: 'space.10',
 	maxHeight: '0',
 	opacity: 0,
 	overflow: 'hidden',
-	transform: 'translateY(-10px)',
 	transition: 'transform 0.3s cubic-bezier(0, 0, 0.3, 1)',
 	'&[data-visible="true"]': {
 		maxHeight: '100px',
 		opacity: 1,
 		transform: 'translateY(0)',
-		marginBottom: 'space.8',
 	},
 });
 
@@ -281,7 +319,6 @@ export const pickupResultsHeaderMobileStyles = css({
 	maxHeight: '0',
 	opacity: 0,
 	overflow: 'hidden',
-	transform: 'translateY(-10px)',
 	transition: 'transform 0.3s cubic-bezier(0, 0, 0.3, 1)',
 	'&[data-visible="true"]': {
 		maxHeight: '100px',
@@ -290,6 +327,7 @@ export const pickupResultsHeaderMobileStyles = css({
 		marginBottom: 'space.8',
 	},
 });
+
 export const pickupResultsHeaderButtonStyles = css({
 	display: 'flex',
 	alignItems: 'center',
@@ -310,9 +348,6 @@ export const pickupResultsListStyles = css({
 	'&[data-header-visible="true"]': {
 		transform: 'translateY(0)',
 	},
-	'&[data-header-visible="false"]': {
-		transform: 'translateY(-10px)',
-	},
 });
 
 export const pickupResultsListMobileStyles = css({
@@ -326,9 +361,6 @@ export const pickupResultsListMobileStyles = css({
 	transition: 'transform 0.3s cubic-bezier(0, 0, 0.3, 1)',
 	'&[data-header-visible="true"]': {
 		transform: 'translateY(0)',
-	},
-	'&[data-header-visible="false"]': {
-		transform: 'translateY(-10px)',
 	},
 });
 
@@ -370,7 +402,7 @@ export const pickupResultItemSlideInStyles = css({
 
 export const pickupResultItemContentStyles = css({
 	display: 'flex',
-	alignItems: 'center',
+	alignItems: 'flex-start',
 	gap: 'space.10',
 	transform: 'scale(1)',
 	transition: 'transform 0.1s ease-out',
@@ -457,16 +489,23 @@ export const pickupResultItemLoadingStyles = css({
 export const pickupSearchInputContainerStyles = css({
 	position: 'relative',
 	width: '100%',
+
+	'& > div > div': {
+		right: '20px !important',
+	},
 });
 
 export const pickupSearchResultDropdownContentContainerStyles = css({
 	position: 'absolute',
-	top: 'calc(100% + 8px)',
-	left: 0,
-	width: '100%',
+	top: 'calc(100% + 12px)',
+	left: '20px',
+	width: 'calc(100% - 40px)',
 	backgroundColor: 'core.primary.white',
 	borderRadius: 'radius.12',
+	boxShadow: 'shadow.top.1',
 	zIndex: 100000001,
+	maxHeight: '364px',
+	overflow: 'auto',
 });
 /** Search results styles: End*/
 
@@ -478,12 +517,20 @@ export const pickupConfirmLocationContainerAnimatedStyles = css({
 	backgroundColor: 'core.primary.white',
 	minWidth: '0',
 	transform: 'translateY(100%)',
-	transition: 'transform 0.3s cubic-bezier(0, 0, 0.3, 1)',
-	'&[data-slide-in="true"]': {
+	transition:
+		'transform 0.3s cubic-bezier(0, 0, 0.3, 1), opacity 0.3s cubic-bezier(0, 0, 0.3, 1)',
+	opacity: 0,
+	pointerEvents: 'none',
+	'&[data-visible="true"]': {
 		transform: 'translateY(0)',
+		opacity: 1,
+		pointerEvents: 'auto',
 	},
-	'&[data-slide-out="true"]': {
+	'&[data-visible="false"]': {
 		transform: 'translateY(100%)',
+		opacity: 0,
+		height: 0,
+		pointerEvents: 'none',
 	},
 	'&[data-map-open="true"]': {
 		position: 'absolute',
@@ -492,6 +539,16 @@ export const pickupConfirmLocationContainerAnimatedStyles = css({
 		right: 0,
 		zIndex: 10,
 	},
+});
+
+export const pickupConfirmLocationHeaderStyles = css({
+	display: 'flex',
+	justifyContent: 'space-between',
+	alignItems: 'center',
+	paddingY: 'space.16',
+	paddingX: 'space.16',
+	borderBottom: '1px solid',
+	borderColor: 'core.grey.200',
 });
 
 export const pickupConfirmLocationStyles = css({
@@ -544,6 +601,15 @@ export const pickupConfirmLocationBannerStyles = css({
 	paddingX: 'space.24!',
 	backgroundColor: 'core.candy.100!',
 });
+
+export const pickupConfirmLocationHeaderBannerStyles = (props: {
+	isMobile: boolean;
+}) =>
+	css({
+		paddingY: 'space.8!',
+		paddingX: props.isMobile ? 'space.16!' : 'space.20!',
+		backgroundColor: 'core.candy.100!',
+	});
 
 export const pickupConfirmClearButtonStyles = css({
 	padding: 'space.4',

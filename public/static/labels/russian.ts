@@ -2225,7 +2225,8 @@ export const RU = {
 		INPUT_LABEL_COMBO: 'Место встречи | {0}',
 		INPUT_PLACEHOLDER: 'Поиск отеля, достопримечательности или адреса',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Поиск отеля, достопримечательности или адреса',
+			SEARCH_PLACEHOLDER:
+				'Укажите ваш адрес, чтобы найти ближайший пункт подбора',
 			SEARCH_CLEAR_TEXT: 'Очистить',
 			PREDEFINED_LOCATIONS: '{0} место(а)',
 		},
@@ -2243,6 +2244,7 @@ export const RU = {
 		},
 		LOCATE_ON_MAP: 'Найдите на карте',
 		VIEW_ON_MAP: 'Посмотреть на карте',
+		VIEW_LIST: 'Посмотреть список',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Вас заберут в {0}.',
 			ABSOLUTE_TIME_RANGE: 'Вас заберут между {0} и {1}.',

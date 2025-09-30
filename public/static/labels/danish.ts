@@ -2215,7 +2215,8 @@ export const DA = {
 		INPUT_LABEL_COMBO: 'Afhentningssted | {0}',
 		INPUT_PLACEHOLDER: 'Søg efter hotel, vartegn eller adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Søg efter hotel, vartegn eller adresse',
+			SEARCH_PLACEHOLDER:
+				'Indtast din adresse for at finde afhentning i nærheden',
 			SEARCH_CLEAR_TEXT: 'Fjern',
 			PREDEFINED_LOCATIONS: '{0} placering(er)',
 		},
@@ -2233,6 +2234,7 @@ export const DA = {
 		},
 		LOCATE_ON_MAP: 'Find på kortet',
 		VIEW_ON_MAP: 'Vis på kort',
+		VIEW_LIST: 'Vis liste',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Du vil blive afhentet kl. {0}.',
 			ABSOLUTE_TIME_RANGE: 'Du vil blive afhentet mellem {0} og {1}.',

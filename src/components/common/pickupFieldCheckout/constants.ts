@@ -23,6 +23,63 @@ export const DEFAULT_MAP_OPTIONS = {
 	gestureHandling: 'greedy',
 };
 
+const MAP_STYLES = [
+	{
+		featureType: 'all',
+		elementType: 'labels.text',
+		stylers: [
+			{
+				color: '#878787',
+			},
+		],
+	},
+	{
+		featureType: 'all',
+		elementType: 'labels.text.stroke',
+		stylers: [
+			{
+				visibility: 'off',
+			},
+		],
+	},
+	{
+		featureType: 'landscape',
+		elementType: 'all',
+		stylers: [
+			{
+				color: '#f9f5ed',
+			},
+		],
+	},
+	{
+		featureType: 'road.highway',
+		elementType: 'all',
+		stylers: [
+			{
+				color: '#f5f5f5',
+			},
+		],
+	},
+	{
+		featureType: 'road.highway',
+		elementType: 'geometry.stroke',
+		stylers: [
+			{
+				color: '#c9c9c9',
+			},
+		],
+	},
+	{
+		featureType: 'water',
+		elementType: 'all',
+		stylers: [
+			{
+				color: '#aee0f4',
+			},
+		],
+	},
+];
+
 export const LOCATION_TYPE = {
 	PREDEFINED: 'PREDEFINED',
 	AREA: 'AREA',
@@ -38,4 +95,49 @@ export const CONFIRMATION_STATE = {
 	SLIDING_IN: 'sliding-in' as const,
 	VISIBLE: 'visible' as const,
 	SLIDING_OUT: 'sliding-out' as const,
+};
+
+export const BASE_TOOLTIP_Z = 100_000;
+
+export const EVENT = {
+	NAME: {
+		SMART_PICKUPS_SECTION_CLICKED: 'Smart Pickups Section Clicked',
+		SMART_PICKUPS_SECTION_VIEWED: 'Smart Pickups Section Viewed',
+		SMART_PICKUPS_LOCATION_DESELECTED: 'Smart Pickups Location Deselected',
+		SMART_PICKUPS_LOCATION_MAP_AREA_CLICKED:
+			'Smart Pickups Location Map Area Clicked',
+		SMART_PICKUPS_LOCATION_CONFIRM_CLICKED:
+			'Smart Pickups Location Confirm Clicked',
+		SMART_PICKUPS_LOCATION_CLEARED: 'Smart Pickups Location Cleared',
+		SMART_PICKUPS_LOCATION_SELECTED: 'Smart Pickups Location Selected',
+		SMART_PICKUPS_LOCATE_ON_MAP_CLICKED:
+			'Smart Pickups Locate on Map Clicked',
+		SMART_PICKUPS_SEARCH_CLEARED: 'Smart Pickups Search Cleared',
+		SMART_PICKUPS_SEARCH_RESULT_CLICKED:
+			'Smart Pickups Search Result Clicked',
+		SMART_PICKUPS_SEARCH_INITIATED: 'Smart Pickups Search Initiated',
+		SMART_PICKUPS_LIST_VIEW_PAGE_VIEWED:
+			'Smart Pickups List View Page Viewed',
+		SMART_PICKUPS_MAP_PAGE_VIEWED: 'Smart Pickups Map Page Viewed',
+		SMART_PICKUPS_VIEW_LIST_CLICKED: 'Smart Pickups View List Clicked',
+		SMART_PICKUPS_MODAL_OPENED: 'Smart Pickups Modal Opened',
+		SMART_PICKUPS_SWIPE_SHEET_OPENED: 'Smart Pickups Swipe Sheet Opened',
+	},
+	TYPE: {
+		PREDEFINED: 'Predefined',
+		AREA: 'Area',
+	},
+	SOURCE: {
+		MAP: 'Map',
+		SEARCH_PREDEFINED: 'SearchPredefined',
+		SEARCH_PREDICTION: 'SearchPrediction',
+	},
+	VIEW: {
+		MAP_VIEW: 'MapView',
+		LIST_VIEW: 'ListView',
+	},
+	LOCATION_VALIDITY: {
+		VALID: 'Valid',
+		INVALID: 'Invalid',
+	},
 };

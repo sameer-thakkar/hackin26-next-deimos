@@ -3851,7 +3851,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 			'Pesquise por hotel, ponto de referência ou endereço',
 		SEARCH_CONTAINER: {
 			SEARCH_PLACEHOLDER:
-				'Pesquise por hotel, ponto de referência ou endereço',
+				'Digite seu endereço para encontrar um ponto de embarque próximo',
 			SEARCH_CLEAR_TEXT: 'Limpar',
 			PREDEFINED_LOCATIONS: '{0} lugar(es)',
 		},
@@ -3869,6 +3869,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 		LOCATE_ON_MAP: 'Localizar no mapa',
 		VIEW_ON_MAP: 'Ver no mapa',
+		VIEW_LIST: 'Ver lista',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Seu horário de embarque é às {0}',
 			ABSOLUTE_TIME_RANGE: 'Seu embarque acontecerá entre {0} e {1}',

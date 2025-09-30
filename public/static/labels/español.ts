@@ -3830,7 +3830,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		INPUT_LABEL_COMBO: 'Lugar de salida | {0}',
 		INPUT_PLACEHOLDER: 'Buscar por hotel, monumento o dirección',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Buscar por hotel, monumento o dirección',
+			SEARCH_PLACEHOLDER:
+				'Introduce tu dirección para encontrar un punto de salida cercano',
 			SEARCH_CLEAR_TEXT: 'Restablecer',
 			PREDEFINED_LOCATIONS: '{0} ubicación(es)',
 		},
@@ -3848,6 +3849,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		LOCATE_ON_MAP: 'Localizar en el mapa',
 		VIEW_ON_MAP: 'Ver en el mapa',
+		VIEW_LIST: 'Ver lista',
 		GLOBAL_NOTES: {
 			READ_MORE: 'Leer más',
 			READ_LESS: 'Leer menos',

@@ -3822,7 +3822,7 @@ export const IT = {
 			'Cerca un hotel, un punto di riferimento o un indirizzo',
 		SEARCH_CONTAINER: {
 			SEARCH_PLACEHOLDER:
-				'Cerca un hotel, un punto di riferimento o un indirizzo',
+				'Inserisci il tuo indirizzo per trovare il punto di prelievo più vicino',
 			SEARCH_CLEAR_TEXT: 'Cancella',
 			PREDEFINED_LOCATIONS: '{0} posizione/i',
 		},
@@ -3840,6 +3840,7 @@ export const IT = {
 		},
 		LOCATE_ON_MAP: 'Trova sulla mappa',
 		VIEW_ON_MAP: 'Visualizza sulla mappa',
+		VIEW_LIST: "Visualizza l'elenco",
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Il prelievo avrà luogo alle {0}',
 			ABSOLUTE_TIME_RANGE: 'Il prelievo avrà luogo tra le {0} e le {1}.',

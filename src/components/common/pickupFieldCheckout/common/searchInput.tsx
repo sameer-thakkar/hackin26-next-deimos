@@ -4,10 +4,9 @@ import SearchIcon from '@headout/onix/web/ui/stroke/miscellaneous/Search';
 
 import Conditional from 'Components/common/conditional';
 import PickupSearchResult from 'Components/common/pickupFieldCheckout/common/searchResult';
+import { EVENT,LOCATION_SOURCE  } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
-	pickupSearchBarMobileStyles,
-	pickupSearchBarStyles,
 	pickupSearchClearTextStyles,
 	pickupSearchInputContainerStyles,
 	pickupSearchInputStyles,
@@ -15,7 +14,11 @@ import {
 } from 'Components/common/pickupFieldCheckout/styles';
 import type { TSearchInputProps } from 'Components/common/pickupFieldCheckout/types';
 
-import { isAreaLocationPickup } from 'Utils/pickupFieldCheckoutScreen';
+import { trackEvent } from 'Utils/analytics';
+import {
+	isAreaLocationPickup,
+	setIsMapViewUtil,
+} from 'Utils/pickupFieldCheckoutScreen';
 
 import { strings } from 'Constants/strings';
 
@@ -24,7 +27,6 @@ const SearchInput = ({
 	searchQuery,
 	setSearchQuery,
 	setShowPickupAvailable,
-	showInputError,
 	handleOnFocus,
 	handleOnBlur,
 	predictions,
@@ -36,85 +38,97 @@ const SearchInput = ({
 }: TSearchInputProps) => {
 	const {
 		selectedLocation,
-		pickupLocationField,
+		isMapView,
 		setSelectedLocation,
-		setShowPredictions,
+		isSearching,
+		invalidLocation,
+		setIsSearching,
+		setLocationDetailsWithDistances,
+		setInvalidLocation,
+		wasMapView,
+		setIsMapView,
+		pickupLocationField,
 	} = usePickupContext();
 
-	return (
-		<Box
-			className={
-				isMobile ? pickupSearchBarMobileStyles : pickupSearchBarStyles
+	const handleSearchClear = () => {
+		if (searchQuery.length > 0) {
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_CLEARED,
+				type: isAreaLocationPickup(pickupLocationField)
+					? EVENT.TYPE.AREA
+					: EVENT.TYPE.PREDEFINED,
+				source: EVENT.SOURCE.MAP,
+				view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+				location: invalidLocation,
+			});
+
+			setSearchQuery('');
+			setIsSearching(false);
+			setShowPickupAvailable(true);
+			if (
+				selectedLocation?.source === LOCATION_SOURCE.PREDICTION ||
+				selectedLocation?.invalidLocation
+			) {
+				setSelectedLocation(null);
 			}
-		>
-			<Box className={pickupSearchInputContainerStyles}>
-				<Input
-					inputRef={inputRef}
-					placeholder={
-						strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
-							.SEARCH_PLACEHOLDER
-					}
-					handleChange={handleSearchQueryChange}
-					value={searchQuery}
-					size='full'
-					className={pickupSearchInputStyles}
-					onFocus={handleOnFocus}
-					onBlur={handleOnBlur}
-					customIcon={
-						searchQuery.length > 0 ? (
-							<Text
-								className={pickupSearchClearTextStyles}
-								textStyle='tags.regular'
-								color='core.grey.900'
-							>
-								{strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT.toUpperCase()}
-							</Text>
-						) : (
-							<Icon svg={SearchIcon} height={16} width={16} />
-						)
-					}
-					iconSide='right'
-					onIconClick={() => {
-						if (searchQuery.length > 0) {
-							setSearchQuery('');
-							setShowPredictions(false);
-							setShowPickupAvailable(true);
-							if (
-								selectedLocation?.invalidLocation ||
-								isAreaLocationPickup(pickupLocationField)
-							) {
-								setSelectedLocation(null);
-							}
-						}
-					}}
-					isError={showInputError}
-				/>
-				<Conditional
-					if={
-						!isMobile &&
-						isAreaLocationPickup(pickupLocationField) &&
-						searchQuery.trim().length > 0
-					}
+			setLocationDetailsWithDistances([]);
+			setInvalidLocation(null);
+			if (isMobile && wasMapView) {
+				setIsMapViewUtil(pickupLocationField, true, setIsMapView);
+			}
+		}
+	};
+
+	return (
+		<Box className={pickupSearchInputContainerStyles}>
+			<Input
+				inputRef={inputRef}
+				placeholder={
+					strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
+						.SEARCH_PLACEHOLDER
+				}
+				handleChange={handleSearchQueryChange}
+				value={searchQuery}
+				size='full'
+				className={pickupSearchInputStyles({
+					isClearVisible: searchQuery.length > 0,
+				})}
+				onFocus={handleOnFocus}
+				onBlur={handleOnBlur}
+				customIcon={
+					searchQuery.length > 0 ? (
+						<Text
+							className={pickupSearchClearTextStyles}
+							textStyle='tags.regular'
+							color='core.grey.900'
+						>
+							{strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER.SEARCH_CLEAR_TEXT.toUpperCase()}
+						</Text>
+					) : (
+						<Icon svg={SearchIcon} height={16} width={16} />
+					)
+				}
+				iconSide='right'
+				onIconClick={handleSearchClear}
+				hasCustomPadding
+			/>
+			<Conditional if={!isMobile && isMapView && isSearching}>
+				<Box
+					className={pickupSearchResultDropdownContentContainerStyles}
 				>
-					<Box
-						className={
-							pickupSearchResultDropdownContentContainerStyles
-						}
-					>
-						<PickupSearchResult
-							predictions={predictions ?? []}
-							setSessionToken={setSessionToken}
-							isMobile={isMobile}
-							searchQuery={searchQuery}
-							setSearchQuery={setSearchQuery}
-							showPickupAvailable={showPickupAvailable}
-							setShowPickupAvailable={setShowPickupAvailable}
-							isLoadingPredictions={isLoadingPredictions}
-							isHeaderVisible={true}
-						/>
-					</Box>
-				</Conditional>
-			</Box>
+					<PickupSearchResult
+						predictions={predictions ?? []}
+						setSessionToken={setSessionToken}
+						isMobile={isMobile}
+						searchQuery={searchQuery}
+						setSearchQuery={setSearchQuery}
+						showPickupAvailable={showPickupAvailable}
+						setShowPickupAvailable={setShowPickupAvailable}
+						isLoadingPredictions={isLoadingPredictions}
+						isHeaderVisible={true}
+					/>
+				</Box>
+			</Conditional>
 		</Box>
 	);
 };

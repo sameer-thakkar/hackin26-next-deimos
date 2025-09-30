@@ -3769,7 +3769,7 @@ export const DE = {
 		INPUT_LABEL_COMBO: 'Abholort | {0}',
 		INPUT_PLACEHOLDER: 'Nach Hotel, Wahrzeichen oder Adresse suchen',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Nach Hotel, Wahrzeichen oder Adresse suchen',
+			SEARCH_PLACEHOLDER: 'Adresse eingeben, um Abholort zu finden',
 			SEARCH_CLEAR_TEXT: 'Zurücksetzen',
 			PREDEFINED_LOCATIONS: '{0} Standort/e',
 		},
@@ -3787,6 +3787,7 @@ export const DE = {
 		},
 		LOCATE_ON_MAP: 'Auf der Karte anzeigen',
 		VIEW_ON_MAP: 'Auf der Karte anzeigen',
+		VIEW_LIST: 'Liste ansehen',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Sie werden um {0} abgeholt.',
 			ABSOLUTE_TIME_RANGE: 'Sie werden zwischen {0} und {1} abgeholt.',

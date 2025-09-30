@@ -6,6 +6,8 @@ const useGooglePlaceAutocomplete = (
 	sessionToken: google.maps.places.AutocompleteSessionToken | null,
 	isGoogleMapsScriptLoaded: boolean,
 	showPredictions: boolean,
+	shouldFetchPredictions: boolean,
+	includedRegionCodes?: string[],
 	debounceDelay: number = 300,
 ) => {
 	const [predictions, setPredictions] = useState<
@@ -14,12 +16,14 @@ const useGooglePlaceAutocomplete = (
 	const [isLoading, setIsLoading] = useState(false);
 	const queryRef = useRef(query);
 	const sessionTokenRef = useRef(sessionToken);
+	const shouldFetchPredictionsRef = useRef(shouldFetchPredictions);
 
 	// Keep refs updated with latest values
 	useEffect(() => {
 		queryRef.current = query;
 		sessionTokenRef.current = sessionToken;
-	}, [query, sessionToken]);
+		shouldFetchPredictionsRef.current = shouldFetchPredictions;
+	}, [query, sessionToken, shouldFetchPredictions]);
 
 	// Clear predictions when showPredictions changes to false
 	useEffect(() => {
@@ -28,13 +32,21 @@ const useGooglePlaceAutocomplete = (
 		}
 	}, [showPredictions]);
 
+	// Clear predictions when shouldFetchPredictions changes to false
+	useEffect(() => {
+		if (!shouldFetchPredictions) {
+			setPredictions([]);
+		}
+	}, [shouldFetchPredictions]);
+
 	const fetchPredictions = async (
 		request: google.maps.places.AutocompleteRequest,
 	) => {
 		const currentQuery = queryRef.current;
+		const currentShouldFetch = shouldFetchPredictionsRef.current;
 
 		// Clear predictions immediately for empty queries
-		if (!currentQuery.trim()) {
+		if (!currentQuery.trim() || !currentShouldFetch) {
 			setPredictions([]);
 			return;
 		}
@@ -66,7 +78,8 @@ const useGooglePlaceAutocomplete = (
 		if (
 			!isGoogleMapsScriptLoaded ||
 			!sessionTokenRef.current ||
-			!showPredictions
+			!showPredictions ||
+			!shouldFetchPredictions
 		)
 			return;
 
@@ -74,6 +87,7 @@ const useGooglePlaceAutocomplete = (
 			input: query,
 			sessionToken: sessionTokenRef.current,
 			includedPrimaryTypes: ['establishment'],
+			...(includedRegionCodes && { includedRegionCodes }),
 		};
 
 		debouncedFetchPredictions(request);
@@ -87,6 +101,8 @@ const useGooglePlaceAutocomplete = (
 		isGoogleMapsScriptLoaded,
 		debouncedFetchPredictions,
 		showPredictions,
+		shouldFetchPredictions,
+		includedRegionCodes,
 	]);
 
 	return {

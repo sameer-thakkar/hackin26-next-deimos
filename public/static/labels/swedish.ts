@@ -2207,7 +2207,8 @@ export const SV = {
 		INPUT_LABEL_COMBO: 'Plats för upphämtning | {0}',
 		INPUT_PLACEHOLDER: 'Sök efter hotell, landmärke eller adress',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Sök efter hotell, landmärke eller adress',
+			SEARCH_PLACEHOLDER:
+				'Hitta upphämtning i närheten genom att ange din adress',
 			SEARCH_CLEAR_TEXT: 'Rensa',
 			PREDEFINED_LOCATIONS: '{0} plats(er)',
 		},
@@ -2225,6 +2226,7 @@ export const SV = {
 		},
 		LOCATE_ON_MAP: 'Hitta på kartan',
 		VIEW_ON_MAP: 'Visa på karta',
+		VIEW_LIST: 'Visa lista',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Du blir upphämtad kl. {0}.',
 			ABSOLUTE_TIME_RANGE: 'Du blir upphämtad mellan {0} och {1}.',

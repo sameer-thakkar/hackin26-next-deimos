@@ -7,9 +7,11 @@ import type { TPickupLocation } from 'Components/common/pickupFieldCheckout/type
 
 interface State {
 	showPickupSlide: boolean;
-	hideMap: boolean;
+	isMapView: boolean;
+	wasMapView: boolean;
 	selectedLocation: TPickupLocation | null;
 	confirmedLocation: TPickupLocation | null;
+	invalidLocation: TPickupLocation | null;
 	pickupLocationField: UserField;
 	isCombo: boolean;
 	booking: Booking;
@@ -17,13 +19,18 @@ interface State {
 	showPredictions: boolean;
 	isInitialModalOpen: boolean;
 	searchQuery: string;
+	isLoadingLocation: boolean;
+	locationDetailsWithDistances: TPickupLocation[];
+	isSearching: boolean;
 }
 
 const initialState: State = {
 	showPickupSlide: false,
-	hideMap: false,
+	isMapView: true,
+	wasMapView: false,
 	selectedLocation: null,
 	confirmedLocation: null,
+	invalidLocation: null,
 	pickupLocationField: {} as UserField,
 	isCombo: false,
 	booking: {} as Booking,
@@ -31,6 +38,9 @@ const initialState: State = {
 	showPredictions: true,
 	isInitialModalOpen: true,
 	searchQuery: '',
+	isLoadingLocation: false,
+	locationDetailsWithDistances: [],
+	isSearching: false,
 };
 
 enum ActionType {
@@ -38,7 +48,9 @@ enum ActionType {
 	CLOSE_PICKUP = 'CLOSE_PICKUP',
 	SET_SELECTED_LOCATION = 'SET_SELECTED_LOCATION',
 	SET_CONFIRMED_LOCATION = 'SET_CONFIRMED_LOCATION',
-	SET_HIDE_MAP = 'SET_HIDE_MAP',
+	SET_INVALID_LOCATION = 'SET_INVALID_LOCATION',
+	SET_IS_MAP_VIEW = 'SET_IS_MAP_VIEW',
+	SET_WAS_MAP_VIEW = 'SET_WAS_MAP_VIEW',
 	SET_PICKUP_LOCATION_FIELD = 'SET_PICKUP_LOCATION_FIELD',
 	SET_IS_COMBO = 'SET_IS_COMBO',
 	SET_BOOKING = 'SET_BOOKING',
@@ -46,6 +58,9 @@ enum ActionType {
 	SET_SHOW_PREDICTIONS = 'SET_SHOW_PREDICTIONS',
 	SET_INITIAL_MODAL_OPEN = 'SET_INITIAL_MODAL_OPEN',
 	SET_SEARCH_QUERY = 'SET_SEARCH_QUERY',
+	SET_IS_LOADING_LOCATION = 'SET_IS_LOADING_LOCATION',
+	SET_LOCATION_DETAILS_WITH_DISTANCES = 'SET_LOCATION_DETAILS_WITH_DISTANCES',
+	SET_IS_SEARCHING = 'SET_IS_SEARCHING',
 }
 
 type Action =
@@ -59,14 +74,28 @@ type Action =
 			type: ActionType.SET_CONFIRMED_LOCATION;
 			payload: TPickupLocation | null;
 	  }
-	| { type: ActionType.SET_HIDE_MAP; payload: boolean }
+	| {
+			type: ActionType.SET_INVALID_LOCATION;
+			payload: TPickupLocation | null;
+	  }
+	| { type: ActionType.SET_IS_MAP_VIEW; payload: boolean }
+	| { type: ActionType.SET_WAS_MAP_VIEW; payload: boolean }
 	| { type: ActionType.SET_PICKUP_LOCATION_FIELD; payload: UserField }
 	| { type: ActionType.SET_IS_COMBO; payload: boolean }
 	| { type: ActionType.SET_BOOKING; payload: Booking }
 	| { type: ActionType.SET_PRICING; payload: Pricing }
 	| { type: ActionType.SET_SHOW_PREDICTIONS; payload: boolean }
 	| { type: ActionType.SET_INITIAL_MODAL_OPEN; payload: boolean }
-	| { type: ActionType.SET_SEARCH_QUERY; payload: string };
+	| { type: ActionType.SET_SEARCH_QUERY; payload: string }
+	| { type: ActionType.SET_IS_LOADING_LOCATION; payload: boolean }
+	| {
+			type: ActionType.SET_LOCATION_DETAILS_WITH_DISTANCES;
+			payload: TPickupLocation[];
+	  }
+	| {
+			type: ActionType.SET_IS_SEARCHING;
+			payload: boolean;
+	  };
 
 const reducer = (state: State, action: Action): State => {
 	switch (action.type) {
@@ -75,18 +104,26 @@ const reducer = (state: State, action: Action): State => {
 				...state,
 				showPickupSlide: true,
 				isInitialModalOpen: true,
+				wasMapView: true,
 			};
 		case ActionType.CLOSE_PICKUP:
 			return {
 				...state,
 				showPickupSlide: false,
+				isSearching: false,
+				searchQuery: '',
+				showPredictions: true,
 			};
 		case ActionType.SET_SELECTED_LOCATION:
 			return { ...state, selectedLocation: action.payload };
 		case ActionType.SET_CONFIRMED_LOCATION:
 			return { ...state, confirmedLocation: action.payload };
-		case ActionType.SET_HIDE_MAP:
-			return { ...state, hideMap: action.payload };
+		case ActionType.SET_INVALID_LOCATION:
+			return { ...state, invalidLocation: action.payload };
+		case ActionType.SET_IS_MAP_VIEW:
+			return { ...state, isMapView: action.payload };
+		case ActionType.SET_WAS_MAP_VIEW:
+			return { ...state, wasMapView: action.payload };
 		case ActionType.SET_PICKUP_LOCATION_FIELD:
 			return { ...state, pickupLocationField: action.payload };
 		case ActionType.SET_IS_COMBO:
@@ -101,6 +138,12 @@ const reducer = (state: State, action: Action): State => {
 			return { ...state, isInitialModalOpen: action.payload };
 		case ActionType.SET_SEARCH_QUERY:
 			return { ...state, searchQuery: action.payload };
+		case ActionType.SET_IS_LOADING_LOCATION:
+			return { ...state, isLoadingLocation: action.payload };
+		case ActionType.SET_LOCATION_DETAILS_WITH_DISTANCES:
+			return { ...state, locationDetailsWithDistances: action.payload };
+		case ActionType.SET_IS_SEARCHING:
+			return { ...state, isSearching: action.payload };
 		default:
 			return state;
 	}
@@ -110,14 +153,19 @@ interface PickupContextProps extends State {
 	setShowPickupSlide: (show: boolean) => void;
 	setSelectedLocation: (location: TPickupLocation | null) => void;
 	setConfirmedLocation: (location: TPickupLocation | null) => void;
+	setInvalidLocation: (location: TPickupLocation | null) => void;
 	setPickupLocationField: (field: UserField) => void;
-	setHideMap: (hide: boolean) => void;
+	setIsMapView: (hide: boolean) => void;
+	setWasMapView: (hide: boolean) => void;
 	setIsCombo: (isCombo: boolean) => void;
 	setBooking: (booking: Booking) => void;
 	setPricing: (pricing: Pricing) => void;
 	setShowPredictions: (show: boolean) => void;
 	setIsInitialModalOpen: (isInitial: boolean) => void;
 	setSearchQuery: (query: string) => void;
+	setIsLoadingLocation: (loading: boolean) => void;
+	setLocationDetailsWithDistances: (locations: TPickupLocation[]) => void;
+	setIsSearching: (isSearching: boolean) => void;
 	searchInputRef: React.RefObject<HTMLInputElement>;
 }
 
@@ -139,8 +187,12 @@ export const PickupContextProvider = ({
 		dispatch({ type: ActionType.SET_SELECTED_LOCATION, payload: loc });
 	const setConfirmedLocation = (loc: TPickupLocation | null) =>
 		dispatch({ type: ActionType.SET_CONFIRMED_LOCATION, payload: loc });
-	const setHideMap = (hide: boolean) =>
-		dispatch({ type: ActionType.SET_HIDE_MAP, payload: hide });
+	const setInvalidLocation = (loc: TPickupLocation | null) =>
+		dispatch({ type: ActionType.SET_INVALID_LOCATION, payload: loc });
+	const setIsMapView = (hide: boolean) =>
+		dispatch({ type: ActionType.SET_IS_MAP_VIEW, payload: hide });
+	const setWasMapView = (hide: boolean) =>
+		dispatch({ type: ActionType.SET_WAS_MAP_VIEW, payload: hide });
 	const setPickupLocationField = (field: UserField) =>
 		dispatch({
 			type: ActionType.SET_PICKUP_LOCATION_FIELD,
@@ -161,6 +213,18 @@ export const PickupContextProvider = ({
 		});
 	const setSearchQuery = (query: string) =>
 		dispatch({ type: ActionType.SET_SEARCH_QUERY, payload: query });
+	const setIsLoadingLocation = (loading: boolean) =>
+		dispatch({
+			type: ActionType.SET_IS_LOADING_LOCATION,
+			payload: loading,
+		});
+	const setLocationDetailsWithDistances = (locations: TPickupLocation[]) =>
+		dispatch({
+			type: ActionType.SET_LOCATION_DETAILS_WITH_DISTANCES,
+			payload: locations,
+		});
+	const setIsSearching = (isSearching: boolean) =>
+		dispatch({ type: ActionType.SET_IS_SEARCHING, payload: isSearching });
 
 	return (
 		<PickupContext.Provider
@@ -169,14 +233,19 @@ export const PickupContextProvider = ({
 				setShowPickupSlide,
 				setSelectedLocation,
 				setConfirmedLocation,
+				setInvalidLocation,
 				setPickupLocationField,
-				setHideMap,
+				setIsMapView,
+				setWasMapView,
 				setIsCombo,
 				setBooking,
 				setPricing,
 				setShowPredictions,
 				setIsInitialModalOpen,
 				setSearchQuery,
+				setIsLoadingLocation,
+				setLocationDetailsWithDistances,
+				setIsSearching,
 				searchInputRef,
 			}}
 		>

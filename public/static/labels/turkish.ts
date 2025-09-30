@@ -2212,7 +2212,8 @@ export const TR = {
 		INPUT_LABEL_COMBO: 'Servis hizmeti konumu | {0}',
 		INPUT_PLACEHOLDER: 'Otel, simge yapı veya adres ara',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Otel, simge yapı veya adres ara',
+			SEARCH_PLACEHOLDER:
+				'Yakındaki servis hizmetini bulmak için adresinizi girin',
 			SEARCH_CLEAR_TEXT: 'Temizle',
 			PREDEFINED_LOCATIONS: '{0} konum',
 		},
@@ -2230,6 +2231,7 @@ export const TR = {
 		},
 		LOCATE_ON_MAP: 'Harita üzerinde bul',
 		VIEW_ON_MAP: 'Haritada görüntüle',
+		VIEW_LIST: 'Listeyi görüntüle',
 		TIMING_CONTENT: {
 			EXACT_TIME: '{0} saatinde servisle alınacaksınız',
 			ABSOLUTE_TIME_RANGE:

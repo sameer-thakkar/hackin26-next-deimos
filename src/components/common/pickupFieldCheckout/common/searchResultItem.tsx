@@ -71,30 +71,23 @@ const PickupSearchResultItem = ({
 			? pickupResultItemSlideInStyles
 			: pickupResultItemStyles;
 
-	const renderPickupAvailableOrDistance = () => (
-		<RenderOneOf
-			positionalConditions={[showPickupAvailable, !showPickupAvailable]}
-		>
-			<Conditional
-				if={isPredefinedLocation && searchQuery?.trim().length > 0}
-			>
-				<Box
-					className={pickupResultItemPickupAvailableStyles}
-					data-selected={selected}
-				>
-					<Icon svg={LocationPinFilled} height={14} width={14}></Icon>
-					<Text textStyle='ui.label.small.heavy'>
-						{strings.PICKUP_FIELD_CHECKOUT.PICKUP_AVAILABLE}
+	const renderPickupAvailableOrDistance = () => {
+		if (distance && !fetchingDistanceMatrix) {
+			return (
+				<Box className={pickupResultItemPickupAvailableStyles}>
+					<Text
+						textStyle='ui.label.small.heavy'
+						color={selected ? 'core.purps.700' : 'core.candy.600'}
+					>
+						{distance}
 					</Text>
 				</Box>
-			</Conditional>
-			<Box className={pickupResultItemPickupAvailableStyles}>
-				<RenderOneOf
-					positionalConditions={[
-						fetchingDistanceMatrix,
-						!fetchingDistanceMatrix,
-					]}
-				>
+			);
+		}
+
+		if (fetchingDistanceMatrix) {
+			return (
+				<Box className={pickupResultItemPickupAvailableStyles}>
 					<Box className={pickupResultItemLoadingStyles}>
 						<SkeletonLoader
 							width='60px'
@@ -102,16 +95,34 @@ const PickupSearchResultItem = ({
 							borderRadius='4px'
 						/>
 					</Box>
-					<Text
-						textStyle='ui.label.small.heavy'
-						color={selected ? 'core.purps.700' : 'core.candy.600'}
+				</Box>
+			);
+		}
+
+		if (showPickupAvailable && !distance) {
+			return (
+				<Conditional
+					if={isPredefinedLocation && searchQuery?.trim().length > 0}
+				>
+					<Box
+						className={pickupResultItemPickupAvailableStyles}
+						data-selected={selected}
 					>
-						{distance}
-					</Text>
-				</RenderOneOf>
-			</Box>
-		</RenderOneOf>
-	);
+						<Icon
+							svg={LocationPinFilled}
+							height={14}
+							width={14}
+						></Icon>
+						<Text textStyle='ui.label.small.heavy'>
+							{strings.PICKUP_FIELD_CHECKOUT.PICKUP_AVAILABLE}
+						</Text>
+					</Box>
+				</Conditional>
+			);
+		}
+
+		return null;
+	};
 
 	return (
 		<Box key={id} className={containerStyles} data-animated={isAnimated}>

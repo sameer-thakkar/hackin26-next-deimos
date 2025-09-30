@@ -3523,7 +3523,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INPUT_LABEL_COMBO: 'Point de prise en charge | {0}',
 		INPUT_PLACEHOLDER: 'Chercher un hôtel, un lieu ou une adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Chercher un hôtel, un lieu ou une adresse',
+			SEARCH_PLACEHOLDER:
+				'Entrez votre adresse pour trouver un point de prise en charge à proximité.',
 			SEARCH_CLEAR_TEXT: 'Annuler',
 			PREDEFINED_LOCATIONS: '{0} lieu(x)',
 		},
@@ -3541,6 +3542,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		LOCATE_ON_MAP: 'Localiser sur la carte',
 		VIEW_ON_MAP: 'Voir sur la carte',
+		VIEW_LIST: 'Voir la liste',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Vous serez pris·e en charge à {0}.',
 			ABSOLUTE_TIME_RANGE:

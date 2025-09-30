@@ -3442,7 +3442,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INPUT_LABEL_COMBO: 'Pickup location | {0}',
 		INPUT_PLACEHOLDER: 'Select pickup location',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Search for a location',
+			SEARCH_PLACEHOLDER: 'Search for your hotel, address, or landmark',
 			SEARCH_CLEAR_TEXT: 'Clear',
 			PREDEFINED_LOCATIONS: '{0} locations',
 		},
@@ -3460,6 +3460,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		},
 		LOCATE_ON_MAP: 'Locate on map',
 		VIEW_ON_MAP: 'View on map',
+		VIEW_LIST: 'View list',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'You will be picked up at {0}',
 			ABSOLUTE_TIME_RANGE: 'You will be picked up between {0} - {1}',

@@ -7,15 +7,18 @@ import ArrowRight from '@headout/onix/web/ui/arrow/stroke/ArrowRight';
 
 import { FloatingTextField } from 'Containers/common/fields/floatingTextField';
 
+import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import { pickupFieldInputStyles } from 'Components/common/pickupFieldCheckout/styles';
 import type { TPickupFieldInputProps } from 'Components/common/pickupFieldCheckout/types';
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	getAddressContent,
 	isPredefinedLocationPickup,
+	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 import { getTour } from 'Utils/pricingUtils';
 
@@ -30,9 +33,10 @@ const PickupFieldInput = ({
 		setShowPickupSlide,
 		pickupLocationField,
 		confirmedLocation,
-		setHideMap,
+		setIsMapView,
 		isCombo,
 		showPickupSlide,
+		setWasMapView,
 	} = usePickupContext();
 	const tour = getTour(pricing, pickupLocationField?.tourId);
 	const parentProductName = tour?.parentProductName ?? '';
@@ -68,10 +72,21 @@ const PickupFieldInput = ({
 	]);
 
 	const handlePickupFieldClick = () => {
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_SECTION_CLICKED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+		});
 		setHasModalBeenOpened(true);
 		setShowPickupSlide(true);
 		if (isPredefinedLocationPickup(pickupLocationField)) {
-			setHideMap(true);
+			setIsMapViewUtil(
+				pickupLocationField,
+				false,
+				setIsMapView,
+				setWasMapView,
+			);
 		}
 	};
 
@@ -101,8 +116,8 @@ const PickupFieldInput = ({
 			return (
 				<FormElement
 					size='full'
-					{...(label && isCombo ? { title: label } : {})}
-					forElement='full-name'
+					forElement='pickup-field-input'
+					{...(isCombo && label && { title: label })}
 				>
 					<Input
 						{...(!error && customIcon
@@ -110,6 +125,7 @@ const PickupFieldInput = ({
 							: {})}
 						inputSize='large'
 						readOnly
+						onFocus={e => e.target.blur()}
 						value={inputValue}
 						className={pickupFieldInputStyles}
 						error={error ?? null}

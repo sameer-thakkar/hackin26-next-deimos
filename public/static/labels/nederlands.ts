@@ -3235,7 +3235,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		INPUT_PLACEHOLDER: 'Zoeken naar hotel, bezienswaardigheid of adres',
 		SEARCH_CONTAINER: {
 			SEARCH_PLACEHOLDER:
-				'Zoeken naar hotel, bezienswaardigheid of adres',
+				'Voer je adres in om een ophaalpunt in de buurt te vinden',
 			SEARCH_CLEAR_TEXT: 'Verwijderen',
 			PREDEFINED_LOCATIONS: '{0} locatie(s)',
 		},
@@ -3253,6 +3253,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		LOCATE_ON_MAP: 'Op kaart weergeven',
 		VIEW_ON_MAP: 'Bekijk op kaart',
+		VIEW_LIST: 'Lijst',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Je wordt opgehaald om {0}.',
 			ABSOLUTE_TIME_RANGE: 'Je wordt tussen {0} en {1} opgehaald.',

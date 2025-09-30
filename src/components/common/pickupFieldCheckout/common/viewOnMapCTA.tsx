@@ -8,17 +8,19 @@ const ViewOnMapCTA = ({
 	iconRight,
 	iconLeft,
 	text,
+	linkType,
 }: TViewOnMapCTAProps) => {
 	return (
 		<Link
 			as='button'
 			text={text}
 			onClick={onClick}
-			trailingIcon={iconRight}
-			leadingIcon={iconLeft}
+			{...(iconRight ? { trailingIcon: iconRight } : {})}
+			{...(iconLeft ? { leadingIcon: iconLeft } : {})}
 			heavy
 			underline={false}
 			className={pickupResultsHeaderButtonStyles}
+			{...(linkType ? { linkType } : {})}
 		/>
 	);
 };

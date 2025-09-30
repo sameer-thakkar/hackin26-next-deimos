@@ -6,6 +6,7 @@ import { Modal } from '@headout/espeon/components/common/Modal';
 
 import Conditional from 'Components/common/conditional';
 import SlideCommonContent from 'Components/common/pickupFieldCheckout/common/slideCommonContent';
+import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupModalBodyStyles,
@@ -21,7 +22,12 @@ import type { TPickupModalProps } from 'Components/common/pickupFieldCheckout/ty
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { isAreaLocationPickup } from 'Utils/pickupFieldCheckoutScreen';
+import { trackEvent } from 'Utils/analytics';
+import {
+	isAreaLocationPickup,
+	isPredefinedLocationPickup,
+	setIsMapViewUtil,
+} from 'Utils/pickupFieldCheckoutScreen';
 
 import { strings } from 'Constants/strings';
 
@@ -35,10 +41,11 @@ const PickupModal = ({
 		setShowPickupSlide,
 		setSelectedLocation,
 		pickupLocationField,
-		setHideMap,
+		setIsMapView,
 		confirmedLocation,
 		selectedLocation,
 		setSearchQuery,
+		setInvalidLocation,
 	} = usePickupContext();
 	const modalRef = useRef<TModalRef>(null);
 	const hasSetInitialLocation = useRef(false);
@@ -46,6 +53,12 @@ const PickupModal = ({
 	useEffect(() => {
 		if (showPickupSlide) {
 			modalRef?.current?.open();
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_MODAL_OPENED,
+				type: isPredefinedLocationPickup(pickupLocationField)
+					? EVENT.TYPE.PREDEFINED
+					: EVENT.TYPE.AREA,
+			});
 		} else {
 			modalRef?.current?.close();
 			hasSetInitialLocation.current = false;
@@ -65,14 +78,20 @@ const PickupModal = ({
 		}
 	}, [confirmedLocation, modalRef?.current?.isOpen]);
 
+	const handleCloseModal = () => {
+		setShowPickupSlide(false);
+		setSearchQuery('');
+		if (isAreaLocationPickup(pickupLocationField)) {
+			setIsMapViewUtil(pickupLocationField, true, setIsMapView);
+		}
+		if (selectedLocation?.invalidLocation) {
+			setSelectedLocation(null);
+		}
+		setInvalidLocation(null);
+	};
+
 	return (
-		<Box
-			onClick={() => {
-				setShowPickupSlide(false);
-				setSearchQuery('');
-			}}
-			className={pickupModalOverlayStyles}
-		>
+		<Box onClick={handleCloseModal} className={pickupModalOverlayStyles}>
 			<Modal
 				ref={modalRef}
 				headerScrollBehavior={false}
@@ -104,16 +123,7 @@ const PickupModal = ({
 						</Box>
 						<Box
 							className={pickupSlideCloseButtonStyles}
-							onClick={() => {
-								setShowPickupSlide(false);
-								setSearchQuery('');
-								if (isAreaLocationPickup(pickupLocationField)) {
-									setHideMap(false);
-								}
-								if (selectedLocation?.invalidLocation) {
-									setSelectedLocation(null);
-								}
-							}}
+							onClick={handleCloseModal}
 						>
 							<CloseIcon />
 						</Box>

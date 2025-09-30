@@ -1,26 +1,38 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
-import { Box } from '@headout/eevee';
+import { strings } from '@headout/aqua';
+import { Banner, Box, Icon, Text } from '@headout/eevee';
+import MenuIcon from '@headout/onix/web/ui/stroke/miscellaneous/Menu';
 
 import Conditional from 'Components/common/conditional';
-import AreaLocationPicker from 'Components/common/pickupFieldCheckout/common/areaLocationPicker';
 import ConfirmLocationContent from 'Components/common/pickupFieldCheckout/common/confirmLocationContent';
-import PredefinedLocationPicker from 'Components/common/pickupFieldCheckout/common/predefinedLocationPicker';
-import SmartPickupSearch from 'Components/common/pickupFieldCheckout/common/searchContainer';
-import { CONFIRMATION_STATE } from 'Components/common/pickupFieldCheckout/constants';
+import MapContainer from 'Components/common/pickupFieldCheckout/common/mapContainer';
+import SearchContainer from 'Components/common/pickupFieldCheckout/common/searchContainer';
+import SearchInput from 'Components/common/pickupFieldCheckout/common/searchInput';
+import ViewOnMapCTA from 'Components/common/pickupFieldCheckout/common/viewOnMapCTA';
+import { EVENT,LOCATION_SOURCE  } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
-	pickupCommonMapHiddenStyles,
-	pickupCommonMapStyles,
+	pickupCommonContentHeaderContainerStyles,
 	pickupConfirmLocationContainerAnimatedStyles,
+	pickupConfirmLocationHeaderBannerStyles,
 	pickupSlideContentMobileStyles,
 	pickupSlideContentStyles,
+	pickupViewListPanelContainerStyles,
 } from 'Components/common/pickupFieldCheckout/styles';
 import type { TPickupCommonContentProps } from 'Components/common/pickupFieldCheckout/types';
 
+import useGooglePlaceAutocomplete from 'Hooks/smartPickup/useGooglePlaceAutocomplete';
+import useSessionToken from 'Hooks/smartPickup/useSessionToken';
+import { trackEvent } from 'Utils/analytics';
+import { useGoogleMapsScript } from 'Utils/common/googleMapsScriptLoader';
+import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
+	getCountryCodeFromAreaBoundaries,
+	getCountryCodeFromPredefinedLocation,
 	isAreaLocationPickup,
 	isPredefinedLocationPickup,
+	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 
 const SlideCommonContent = ({
@@ -28,19 +40,93 @@ const SlideCommonContent = ({
 	onSetUserDetails,
 	onSetTourUserDetails,
 }: TPickupCommonContentProps) => {
-	const { selectedLocation, hideMap, pickupLocationField } =
-		usePickupContext();
+	const {
+		selectedLocation,
+		isMapView,
+		pickupLocationField,
+		searchQuery,
+		showPredictions,
+		searchInputRef,
+		setSearchQuery,
+		setShowPredictions,
+		setSelectedLocation,
+		setIsMapView,
+		setWasMapView,
+		isLoadingLocation,
+		isSearching,
+		setIsSearching,
+		invalidLocation,
+		setInvalidLocation,
+		wasMapView,
+	} = usePickupContext();
+	const [showPickupAvailable, setShowPickupAvailable] = useState(true);
+	const [isSearchInputFocused, setIsSearchInputFocused] = useState(false);
+	const { isLoaded } = useGoogleMapsScript();
+	const [targetCountryCode, setTargetCountryCode] = useState<string | null>(
+		null,
+	);
+	const [sessionToken, setSessionToken] = useSessionToken(
+		isLoaded,
+		isSearchInputFocused,
+	);
+	const regionCodes = useMemo(
+		() => (targetCountryCode ? [targetCountryCode] : undefined),
+		[targetCountryCode],
+	);
 
-	const [confirmationState, setConfirmationState] = useState<
-		(typeof CONFIRMATION_STATE)[keyof typeof CONFIRMATION_STATE]
-	>(CONFIRMATION_STATE.HIDDEN);
+	const { predictions, setPredictions, isLoading } =
+		useGooglePlaceAutocomplete(
+			searchQuery,
+			sessionToken,
+			isLoaded,
+			showPredictions,
+			isSearching,
+			regionCodes,
+			300,
+		);
 
-	// The below state is to manage the confirmation content visibility
-	// The frozenSelectedLocation is used to keep the selected location frozen during the slide-out animation
-	const [shouldRenderConfirmation, setShouldRenderConfirmation] =
-		useState(false);
-	const [frozenSelectedLocation, setFrozenSelectedLocation] =
-		useState(selectedLocation);
+	useEffect(() => {
+		if (!isLoaded || !pickupLocationField?.locationConfig) {
+			return;
+		}
+
+		const detectCountry = async () => {
+			try {
+				if (
+					isAreaLocationPickup(pickupLocationField) &&
+					pickupLocationField?.locationConfig?.boundaries?.length
+				) {
+					const countryCode = await getCountryCodeFromAreaBoundaries(
+						pickupLocationField.locationConfig.boundaries,
+					);
+					setTargetCountryCode(countryCode);
+				} else if (
+					isPredefinedLocationPickup(pickupLocationField) &&
+					pickupLocationField?.locationConfig?.predefinedLocations
+						?.length
+				) {
+					const countryCode =
+						await getCountryCodeFromPredefinedLocation(
+							pickupLocationField.locationConfig
+								.predefinedLocations,
+						);
+					setTargetCountryCode(countryCode);
+				}
+			} catch (error) {
+				sendCoralogixLog({
+					title: 'Error detecting country code',
+					severity: 'ERROR',
+					metaData: {
+						error,
+					},
+				});
+			}
+		};
+		detectCountry();
+	}, [pickupLocationField, isLoaded]);
+
+	// Simple boolean state for showing/hiding confirmation popup
+	const [showConfirmation, setShowConfirmation] = useState(false);
 
 	// Prevent scroll and gesture events from propagating to parent SwipeSheet
 	const handleContentScroll = (e: React.UIEvent<HTMLDivElement>) => {
@@ -64,36 +150,70 @@ const SlideCommonContent = ({
 	};
 
 	useEffect(() => {
-		if (selectedLocation) {
-			if (confirmationState === CONFIRMATION_STATE.HIDDEN) {
-				setShouldRenderConfirmation(true);
-				setConfirmationState(CONFIRMATION_STATE.SLIDING_IN);
-				setFrozenSelectedLocation(selectedLocation);
-				setTimeout(() => {
-					setConfirmationState(CONFIRMATION_STATE.VISIBLE);
-				}, 10);
-			} else if (confirmationState === CONFIRMATION_STATE.SLIDING_OUT) {
-				setShouldRenderConfirmation(true);
-				setConfirmationState(CONFIRMATION_STATE.SLIDING_IN);
-				setFrozenSelectedLocation(selectedLocation);
-				setTimeout(() => {
-					setConfirmationState(CONFIRMATION_STATE.VISIBLE);
-				}, 10);
-			} else if (confirmationState === CONFIRMATION_STATE.VISIBLE) {
-				setFrozenSelectedLocation(selectedLocation);
-			}
-		} else if (
-			!selectedLocation &&
-			confirmationState !== CONFIRMATION_STATE.HIDDEN
-		) {
-			setConfirmationState(CONFIRMATION_STATE.SLIDING_OUT);
-			setTimeout(() => {
-				setShouldRenderConfirmation(false);
-				setConfirmationState(CONFIRMATION_STATE.HIDDEN);
-				setFrozenSelectedLocation(null);
-			}, 300);
+		if (selectedLocation || isLoadingLocation) {
+			setShowPredictions(false);
+			setShowConfirmation(true);
+		} else {
+			setShowConfirmation(false);
 		}
-	}, [selectedLocation, isMobile, confirmationState]);
+	}, [selectedLocation, isLoadingLocation]);
+
+	const handleSearchQueryChange = (value: string) => {
+		setSearchQuery(value);
+		setShowPredictions(true);
+		setShowPickupAvailable(true);
+		setInvalidLocation(null);
+		if (selectedLocation?.source === LOCATION_SOURCE.PREDICTION) {
+			setSelectedLocation(null);
+		}
+		if (value.trim().length > 0) {
+			setIsSearching(true);
+			// Switch to list view when user starts typing in mobile
+			if (isMobile) {
+				setIsMapViewUtil(pickupLocationField, false, setIsMapView);
+			}
+		} else {
+			setIsSearching(false);
+			if (isMobile && wasMapView) {
+				setIsMapViewUtil(pickupLocationField, true, setIsMapView);
+			}
+		}
+	};
+
+	const handleOnFocus = () => {
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_INITIATED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+		});
+		setIsSearchInputFocused(true);
+	};
+
+	const handleOnBlur = () => {
+		setIsSearchInputFocused(false);
+		// Close dropdown when input loses focus
+		setIsSearching(false);
+	};
+
+	useEffect(() => {
+		if (searchQuery.trim().length === 0) {
+			setPredictions([]);
+		}
+	}, [searchQuery]);
+
+	useEffect(() => {
+		if (!isMapView) {
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_LIST_VIEW_PAGE_VIEWED,
+			});
+			return;
+		}
+		if (isPredefinedLocationPickup(pickupLocationField)) {
+			trackEvent({ eventName: EVENT.NAME.SMART_PICKUPS_MAP_PAGE_VIEWED });
+		}
+	}, [isMapView]);
 
 	return (
 		<Box
@@ -109,51 +229,137 @@ const SlideCommonContent = ({
 			onMouseMove={handleMouseMove}
 		>
 			<Box
-				className={
-					hideMap
-						? pickupCommonMapHiddenStyles
-						: pickupCommonMapStyles
-				}
+				className={pickupCommonContentHeaderContainerStyles({
+					isMapView,
+				})}
 			>
+				<SearchInput
+					handleSearchQueryChange={handleSearchQueryChange}
+					searchQuery={searchQuery}
+					setSearchQuery={setSearchQuery}
+					setShowPickupAvailable={setShowPickupAvailable}
+					handleOnFocus={handleOnFocus}
+					handleOnBlur={handleOnBlur}
+					predictions={predictions}
+					isLoadingPredictions={isLoading}
+					setSessionToken={setSessionToken}
+					isMobile={isMobile}
+					showPickupAvailable={showPickupAvailable}
+					inputRef={searchInputRef}
+				/>
 				<Conditional
-					if={isPredefinedLocationPickup(pickupLocationField)}
+					if={
+						invalidLocation !== null &&
+						isPredefinedLocationPickup(pickupLocationField)
+					}
 				>
-					<PredefinedLocationPicker
-						predefinedLocations={
-							pickupLocationField?.locationConfig
-								?.predefinedLocations ?? []
+					<Banner
+						icon={false}
+						content={
+							<Text
+								textStyle='para.regular'
+								color='core.warningred.600'
+							>
+								{isAreaLocationPickup(pickupLocationField)
+									? strings.PICKUP_FIELD_CHECKOUT
+											.PICKUP_CONFIRM_LOCATION_POPUP
+											.BANNER_TEXT.INVALID_LOCATION_AREA
+									: strings.PICKUP_FIELD_CHECKOUT
+											.PICKUP_CONFIRM_LOCATION_POPUP
+											.BANNER_TEXT.INVALID_LOCATION}
+							</Text>
 						}
+						size='small'
+						variant='error'
+						isRounded={false}
+						className={pickupConfirmLocationHeaderBannerStyles({
+							isMobile,
+						})}
 					/>
 				</Conditional>
-				<Conditional if={isAreaLocationPickup(pickupLocationField)}>
-					<AreaLocationPicker
-						boundaries={
-							pickupLocationField?.locationConfig?.boundaries ??
-							[]
-						}
-					/>
+				<Conditional
+					if={
+						isMapView &&
+						isPredefinedLocationPickup(pickupLocationField)
+					}
+				>
+					<Box
+						className={pickupViewListPanelContainerStyles({
+							isMobile,
+						})}
+					>
+						<ViewOnMapCTA
+							onClick={() => {
+								setIsMapViewUtil(
+									pickupLocationField,
+									false,
+									setIsMapView,
+									setWasMapView,
+								);
+								if (!invalidLocation) {
+									setSearchQuery('');
+								}
+
+								trackEvent({
+									eventName:
+										EVENT.NAME
+											.SMART_PICKUPS_VIEW_LIST_CLICKED,
+									type: isAreaLocationPickup(
+										pickupLocationField,
+									)
+										? EVENT.TYPE.AREA
+										: EVENT.TYPE.PREDEFINED,
+									source: EVENT.SOURCE.MAP,
+									location: invalidLocation,
+								});
+							}}
+							iconLeft={
+								<Icon svg={MenuIcon} height={16} width={16} />
+							}
+							text={strings.PICKUP_FIELD_CHECKOUT.VIEW_LIST}
+						/>
+						<Conditional
+							if={isPredefinedLocationPickup(pickupLocationField)}
+						>
+							<Text
+								textStyle='ui.label.regular'
+								color='core.grey800'
+							>
+								{strings.formatString(
+									strings.PICKUP_FIELD_CHECKOUT
+										.SEARCH_CONTAINER.PREDEFINED_LOCATIONS,
+									pickupLocationField?.locationConfig
+										?.predefinedLocations?.length ?? 0,
+								)}
+							</Text>
+						</Conditional>
+					</Box>
 				</Conditional>
 			</Box>
-			<SmartPickupSearch isMobile={isMobile} />
-			<Conditional if={shouldRenderConfirmation}>
-				<Box
-					className={pickupConfirmLocationContainerAnimatedStyles}
-					data-slide-in={confirmationState === 'visible'}
-					data-slide-out={confirmationState === 'sliding-out'}
-					data-map-open={!hideMap}
-				>
-					<ConfirmLocationContent
-						isMobile={isMobile}
-						onSetUserDetails={onSetUserDetails}
-						onSetTourUserDetails={onSetTourUserDetails}
-						overrideSelectedLocation={
-							confirmationState === 'sliding-out'
-								? frozenSelectedLocation
-								: undefined
-						}
-					/>
-				</Box>
-			</Conditional>
+			<SearchContainer
+				isMobile={isMobile}
+				predictions={predictions}
+				setSessionToken={setSessionToken}
+				isLoading={isLoading}
+				showPickupAvailable={showPickupAvailable}
+				setShowPickupAvailable={setShowPickupAvailable}
+			/>
+			<MapContainer />
+			<Box
+				className={pickupConfirmLocationContainerAnimatedStyles}
+				data-visible={
+					showConfirmation &&
+					((selectedLocation && !selectedLocation.invalidLocation) ||
+						isAreaLocationPickup(pickupLocationField))
+				}
+				data-map-open={isMapView}
+			>
+				<ConfirmLocationContent
+					isMobile={isMobile}
+					onSetUserDetails={onSetUserDetails}
+					onSetTourUserDetails={onSetTourUserDetails}
+				/>
+			</Box>
 		</Box>
 	);
 };

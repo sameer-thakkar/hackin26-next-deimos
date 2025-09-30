@@ -2228,7 +2228,8 @@ export const PL = {
 		INPUT_LABEL_COMBO: 'Miejsce odbioru | {0}',
 		INPUT_PLACEHOLDER: 'Wyszukaj hotel, punkt orientacyjny lub adres',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Wyszukaj hotel, punkt orientacyjny lub adres',
+			SEARCH_PLACEHOLDER:
+				'Wprowadź swój adres, aby znaleźć punkt odbioru w pobliżu',
 			SEARCH_CLEAR_TEXT: 'Wyczyść',
 			PREDEFINED_LOCATIONS: 'Lokalizacje: {0}',
 		},
@@ -2246,6 +2247,7 @@ export const PL = {
 		},
 		LOCATE_ON_MAP: 'Znajdź na mapie',
 		VIEW_ON_MAP: 'Wyświetl na mapie',
+		VIEW_LIST: 'Wyświetl listę',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Odbiór odbędzie się o {0}',
 			ABSOLUTE_TIME_RANGE: 'Odbiór odbędzie się między {0} a {1}',

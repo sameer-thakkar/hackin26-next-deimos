@@ -3,12 +3,11 @@ import type { Booking, TimingConfig } from 'src/types/booking';
 
 import { Banner, Box, Button, Icon, Text } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
-import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 import AlertTriangleFilled from '@headout/onix/web/ui/fill/AlertTriangleFilled';
 import LocationFilled from '@headout/onix/web/ui/fill/LocationFilled';
-import MapFilled from '@headout/onix/web/ui/fill/MapFilled';
 
-import ViewOnMapCTA from 'Components/common/pickupFieldCheckout/common/viewOnMapCTA';
+import ConfirmLocationSkeletonLoader from 'Components/common/pickupFieldCheckout/common/confirmLocationSkeletonLoader';
+import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	ellipsisTextStyles,
@@ -17,6 +16,7 @@ import {
 	pickupConfirmLocationButtonContainerMobileStyles,
 	pickupConfirmLocationButtonContainerStyles,
 	pickupConfirmLocationContentStyles,
+	pickupConfirmLocationHeaderStyles,
 	pickupConfirmLocationItemStyles,
 	pickupConfirmLocationMobileNotesStyles,
 	pickupConfirmLocationMobileStyles,
@@ -27,13 +27,13 @@ import {
 	pickupResultIconStyles,
 	pickupResultItemDetailsStyles,
 	pickupSearchClearTextStyles,
-	pickupSlideHeaderStyles,
 } from 'Components/common/pickupFieldCheckout/styles';
 import type { TConfirmLocationContentProps } from 'Components/common/pickupFieldCheckout/types';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import LocationTickFilled from 'Assets/svg/LocationTickFilled';
 
+import { trackEvent } from 'Utils/analytics';
 import { getTourUserFields } from 'Utils/bookingUtils';
 import {
 	formatDurationToHoursMinutes,
@@ -44,6 +44,7 @@ import {
 	getPickupLocationField,
 	getPickupLocationFieldIndex,
 	isAreaLocationPickup,
+	isPredefinedLocationPickup,
 	isValidLocation,
 } from 'Utils/pickupFieldCheckoutScreen';
 
@@ -57,15 +58,17 @@ const ConfirmLocationContent = ({
 }: TConfirmLocationContentProps) => {
 	const {
 		selectedLocation: contextSelectedLocation,
-		setHideMap,
-		hideMap,
 		setShowPickupSlide,
 		isCombo,
 		booking,
 		pickupLocationField,
+		wasMapView,
 		setConfirmedLocation,
 		setSelectedLocation,
 		setSearchQuery,
+		isLoadingLocation,
+		setInvalidLocation,
+		setLocationDetailsWithDistances,
 	} = usePickupContext();
 
 	// Use override if provided, otherwise use context value
@@ -150,6 +153,14 @@ const ConfirmLocationContent = ({
 	};
 
 	const handleConfirmLocation = () => {
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_CONFIRM_CLICKED,
+			type: isPredefinedLocationPickup(pickupLocationField)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			location: selectedLocation,
+		});
 		if (isCombo) {
 			handleComboConfirmLocation();
 		} else {
@@ -302,6 +313,10 @@ const ConfirmLocationContent = ({
 		);
 	};
 
+	if (isLoadingLocation) {
+		return <ConfirmLocationSkeletonLoader isMobile={isMobile} />;
+	}
+
 	return (
 		<>
 			<Conditional
@@ -340,7 +355,7 @@ const ConfirmLocationContent = ({
 				/>
 			</Conditional>
 			<Conditional if={isMobile}>
-				<Box className={pickupSlideHeaderStyles}>
+				<Box className={pickupConfirmLocationHeaderStyles}>
 					<Text textStyle='subheading.large' color='core.grey.900'>
 						{
 							strings.PICKUP_FIELD_CHECKOUT
@@ -350,6 +365,18 @@ const ConfirmLocationContent = ({
 					<Box
 						className={pickupConfirmClearButtonStyles}
 						onClick={() => {
+							trackEvent({
+								eventName:
+									EVENT.NAME.SMART_PICKUPS_LOCATION_CLEARED,
+								type: isAreaLocationPickup(pickupLocationField)
+									? EVENT.TYPE.AREA
+									: EVENT.TYPE.PREDEFINED,
+								source: EVENT.SOURCE.MAP,
+								view: wasMapView
+									? EVENT.VIEW.MAP_VIEW
+									: EVENT.VIEW.LIST_VIEW,
+								location: selectedLocation,
+							});
 							setSelectedLocation(null);
 							if (isAreaLocationPickup(pickupLocationField)) {
 								setSearchQuery('');
@@ -409,34 +436,6 @@ const ConfirmLocationContent = ({
 						</Box>
 					</Box>
 					<Box className={pickupConfirmLocationContentStyles}>
-						<Conditional if={hideMap}>
-							<ViewOnMapCTA
-								onClick={() => {
-									setHideMap(false);
-								}}
-								iconRight={
-									<Icon
-										svg={ChevronRight}
-										height={12}
-										width={12}
-									/>
-								}
-								iconLeft={
-									<Icon
-										svg={MapFilled}
-										height={12}
-										width={12}
-									/>
-								}
-								text={
-									selectedLocation?.invalidLocation
-										? strings.PICKUP_FIELD_CHECKOUT
-												.VIEW_ON_MAP
-										: strings.PICKUP_FIELD_CHECKOUT
-												.LOCATE_ON_MAP
-								}
-							/>
-						</Conditional>
 						<Text
 							textStyle='subheading.large'
 							className={ellipsisTextStyles}
@@ -501,10 +500,13 @@ const ConfirmLocationContent = ({
 						onClick={() => {
 							if (selectedLocation?.invalidLocation) {
 								setSelectedLocation(null);
+								setInvalidLocation(null);
 							} else {
 								handleConfirmLocation();
 								setShowPickupSlide(false);
 								setConfirmedLocation(selectedLocation);
+								setInvalidLocation(null);
+								setLocationDetailsWithDistances([]);
 							}
 						}}
 					/>

@@ -99,9 +99,10 @@ export type TPickupModalProps = {
 
 export type TViewOnMapCTAProps = {
 	onClick: () => void;
-	iconRight: ReactElement;
-	iconLeft: ReactElement;
+	iconRight?: ReactElement;
+	iconLeft?: ReactElement;
 	text: string;
+	linkType?: 'grey1';
 };
 
 export type TPickupCommonContentProps = {
@@ -153,6 +154,13 @@ export type TPickupSearchResultProps = {
 
 export type TSearchContainerProps = {
 	isMobile?: boolean;
+	predictions: google.maps.places.AutocompleteSuggestion[];
+	setSessionToken: (
+		sessionToken: google.maps.places.AutocompleteSessionToken | null,
+	) => void;
+	isLoading: boolean;
+	showPickupAvailable: boolean;
+	setShowPickupAvailable: (showPickupAvailable: boolean) => void;
 };
 
 export type TPredefinedLocationPickerProps = {
@@ -196,7 +204,6 @@ export type TSearchInputProps = {
 	searchQuery: string;
 	setSearchQuery: (query: string) => void;
 	setShowPickupAvailable: (show: boolean) => void;
-	showInputError: boolean;
 	handleOnFocus: () => void;
 	handleOnBlur: () => void;
 	predictions: google.maps.places.AutocompleteSuggestion[];
@@ -207,4 +214,8 @@ export type TSearchInputProps = {
 	isMobile: boolean;
 	showPickupAvailable: boolean;
 	inputRef: React.RefObject<HTMLInputElement>;
+};
+
+export type TConfirmLocationSkeletonLoaderProps = {
+	isMobile?: boolean;
 };

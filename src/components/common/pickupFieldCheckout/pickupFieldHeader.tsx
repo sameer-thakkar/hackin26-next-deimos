@@ -1,11 +1,6 @@
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import Container from '@headout/aer/src/layout/Container';
-import { Box } from '@headout/eevee';
 
-import {
-	pickupFieldSubHeadingMobileStyles,
-	pickupFieldSubHeadingStyles,
-} from 'Components/common/pickupFieldCheckout/styles';
 import type { TPickupFieldHeaderProps } from 'Components/common/pickupFieldCheckout/types';
 
 import { strings } from 'Constants/strings';
@@ -29,15 +24,6 @@ const PickupFieldHeader = ({ isMobile = false }: TPickupFieldHeaderProps) => {
 				>
 					{strings.PICKUP_FIELD_CHECKOUT.HEADER_TITLE}
 				</TextBlock>
-				<Box
-					className={
-						isMobile
-							? pickupFieldSubHeadingMobileStyles
-							: pickupFieldSubHeadingStyles
-					}
-				>
-					{strings.PICKUP_FIELD_CHECKOUT.HEADER_SUBTITLE}
-				</Box>
 			</Container>
 		</>
 	);

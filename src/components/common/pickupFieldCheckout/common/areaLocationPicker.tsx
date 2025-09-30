@@ -15,9 +15,8 @@ import LocationFilled from '@headout/onix/web/ui/fill/LocationFilled';
 import {
 	AREA_PICKER_MAP_CONTAINER_ID,
 	DEFAULT_MAP_OPTIONS,
-	MAP_ID,
-	PLACE_FIELDS,
-} from 'Components/common/pickupFieldCheckout/constants';
+ EVENT,	MAP_ID,
+	PLACE_FIELDS } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupMapContainerStyles,
@@ -28,13 +27,14 @@ import RenderOneOf from 'Components/common/renderOneOf';
 
 import LocationTickFilled from 'Assets/svg/LocationTickFilled';
 
+import { trackEvent } from 'Utils/analytics';
 import { createNodeFromReactElement } from 'Utils/common/createNodeFromReactElement';
 import { useGoogleMapsScript } from 'Utils/common/googleMapsScriptLoader';
 import {
 	clearMarkers,
+	fitBoundsWithBottomPadding,
 	getExtendedBoundsFromBoundaries,
 	getMergedGeoJSON,
-	getPaddingForZoom,
 	isPointInPolygon,
 	isPointInPolygons,
 	isValidLatLng,
@@ -46,7 +46,8 @@ import colors from 'Static/typography/colors';
 export const AreaLocationPicker = ({
 	boundaries,
 }: TAreaLocationPickerProps) => {
-	const { setSelectedLocation, selectedLocation } = usePickupContext();
+	const { setSelectedLocation, selectedLocation, setIsLoadingLocation } =
+		usePickupContext();
 	const { isLoaded, error } = useGoogleMapsScript();
 	const mapRef = useRef<google.maps.Map | null>(null);
 	const geoJSONBoundariesRef = useRef<
@@ -94,6 +95,14 @@ export const AreaLocationPicker = ({
 			markersRef.current = currentMarkers.filter(
 				marker => marker !== markerView,
 			);
+
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_DESELECTED,
+				type: EVENT.TYPE.AREA,
+				source: EVENT.SOURCE.MAP,
+				view: EVENT.VIEW.MAP_VIEW,
+				location: selectedLocation,
+			});
 
 			setSelectedLocation(null);
 		});
@@ -182,10 +191,9 @@ export const AreaLocationPicker = ({
 				'bounds_changed',
 				() => {
 					const zoom = map.getZoom() ?? 14;
-					const padding = getPaddingForZoom(zoom);
 
 					map.fitBounds({
-						north: extendedBounds.north + padding,
+						north: extendedBounds.north,
 						south: extendedBounds.south,
 						east: extendedBounds.east,
 						west: extendedBounds.west,
@@ -204,7 +212,6 @@ export const AreaLocationPicker = ({
 		} else {
 			// For subsequent calls, we can use the current zoom
 			const currentZoom = initialZoomRef.current || 14;
-			const padding = getPaddingForZoom(currentZoom);
 
 			const latLngBounds = new window.google.maps.LatLngBounds(
 				new window.google.maps.LatLng(
@@ -212,7 +219,7 @@ export const AreaLocationPicker = ({
 					extendedBounds.west,
 				),
 				new window.google.maps.LatLng(
-					extendedBounds.north + padding,
+					extendedBounds.north,
 					extendedBounds.east,
 				),
 			);
@@ -222,7 +229,7 @@ export const AreaLocationPicker = ({
 				map.setCenter(latLngBounds.getCenter());
 			} else {
 				map.fitBounds({
-					north: extendedBounds.north + padding,
+					north: extendedBounds.north,
 					south: extendedBounds.south,
 					east: extendedBounds.east,
 					west: extendedBounds.west,
@@ -260,7 +267,7 @@ export const AreaLocationPicker = ({
 					0,
 				);
 				if (extendedBounds) {
-					mapRef.current.fitBounds({
+					const bounds = {
 						north: Math.max(
 							extendedBounds.north,
 							selectedLocation.latitude,
@@ -277,7 +284,9 @@ export const AreaLocationPicker = ({
 							extendedBounds.west,
 							selectedLocation.longitude,
 						),
-					});
+					};
+
+					fitBoundsWithBottomPadding(mapRef.current, bounds, 100);
 				}
 			} else if (isValidLocation(selectedLocation)) {
 				if (initialZoomRef.current) {
@@ -374,6 +383,11 @@ export const AreaLocationPicker = ({
 			clickListenerRef.current = map.addListener(
 				'click',
 				async (event: google.maps.MapMouseEvent) => {
+					trackEvent({
+						eventName:
+							EVENT.NAME.SMART_PICKUPS_LOCATION_MAP_AREA_CLICKED,
+						type: EVENT.TYPE.AREA,
+					});
 					if (isProcessingClickRef.current) {
 						return;
 					}
@@ -399,6 +413,21 @@ export const AreaLocationPicker = ({
 
 						markersRef.current.push(markerView);
 
+						setIsLoadingLocation(true);
+
+						const tempLocation = {
+							latitude: latLng.lat(),
+							longitude: latLng.lng(),
+							id: 0,
+							placeId: '',
+							displayName: '',
+							address: '',
+							invalidLocation: !isInsidePolygon,
+							timingConfig: null,
+							note: null,
+						};
+						setSelectedLocation(tempLocation);
+
 						const geocodeResult = await fetchGeocode(latLng);
 
 						const placeId = geocodeResult.place_id;
@@ -422,11 +451,18 @@ export const AreaLocationPicker = ({
 								note,
 							};
 							setSelectedLocation(newLocation);
+							trackEvent({
+								eventName: 'Smart Pickups Location Selected',
+								type: 'Area',
+								source: 'Map',
+								view: 'MapView',
+								isValid: isInsidePolygon ? 'Valid' : 'Invalid',
+								location: newLocation,
+							});
 						}
 					} catch (error) {
 						isProcessingClickRef.current = false;
-					} finally {
-						isProcessingClickRef.current = false;
+						setIsLoadingLocation(false);
 					}
 				},
 			);

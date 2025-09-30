@@ -2230,7 +2230,8 @@ export const RO = {
 		INPUT_LABEL_COMBO: 'Locația de preluare | {0}',
 		INPUT_PLACEHOLDER: 'Căutare hotel, punct de reper sau adresă',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Căutare hotel, punct de reper sau adresă',
+			SEARCH_PLACEHOLDER:
+				'Introduceți adresa dvs. pentru a găsi preluări în apropiere',
 			SEARCH_CLEAR_TEXT: 'Ștergeți',
 			PREDEFINED_LOCATIONS: '{0} locație/locații',
 		},
@@ -2248,6 +2249,7 @@ export const RO = {
 		},
 		LOCATE_ON_MAP: 'Localizați pe hartă',
 		VIEW_ON_MAP: 'Vizualizați pe hartă',
+		VIEW_LIST: 'Vizualizați lista',
 		TIMING_CONTENT: {
 			EXACT_TIME: 'Veți fi preluat la {0}',
 			ABSOLUTE_TIME_RANGE: 'Veți fi preluat între {0} și {1}',
