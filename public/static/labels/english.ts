@@ -3442,7 +3442,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INPUT_LABEL_COMBO: 'Pickup location | {0}',
 		INPUT_PLACEHOLDER: 'Select pickup location',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Search for your hotel, address, or landmark',
+			SEARCH_PLACEHOLDER: 'Enter your address to find nearby pickup',
 			SEARCH_CLEAR_TEXT: 'Clear',
 			PREDEFINED_LOCATIONS: '{0} locations',
 		},
