@@ -26,6 +26,8 @@ import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { getDurationInHours, getHumanReadableDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
+import { getProduct } from 'Utils/stateUtils';
 
 import { getExperiment } from 'Reducers/experiments';
 
@@ -329,7 +331,8 @@ const Content = ({
 	tourId: string | number | null | undefined;
 }) => {
 	const router = useRouter();
-	const lang = (router.locale || 'en') as string;
+	const { id, lang = 'en' } =
+		(router.query as { id: string; lang: string }) ?? {};
 	const {
 		inventoryType,
 		durationValue,
@@ -381,6 +384,10 @@ const Content = ({
 
 	const showVariantDescriptors = useSelector(
 		state =>
+			!checkSelectPageExperimentEligibility({
+				product: getProduct(state, id),
+				currentUrl: router.asPath,
+			}) &&
 			getExperiment(
 				state,
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,

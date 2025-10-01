@@ -553,7 +553,9 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		const showNewSelectPage = isEligibleForSelectPageExperiment
 			? experiments[EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT] ===
 			  VARIANTS.TREATMENT
-			: product.flowType === BOOKING_FLOW_TYPE.NORMAL;
+			: product.flowType === BOOKING_FLOW_TYPE.NORMAL ||
+			  isFilterPropertiesFlow(product) ||
+			  isGuidedTourFlow(product);
 
 		store.dispatch(
 			setVariantFlow({

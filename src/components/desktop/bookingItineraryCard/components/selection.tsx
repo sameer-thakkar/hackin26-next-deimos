@@ -38,6 +38,7 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { getHost } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
 
@@ -338,6 +339,7 @@ export const Selection = ({
 	isOnRetryPage?: boolean;
 	isOnSelectPage?: boolean;
 }) => {
+	const router = useRouter();
 	const {
 		booking,
 		pricing,
@@ -452,6 +454,10 @@ export const Selection = ({
 
 	const { showVariantDescriptors, host } = useSelector((state: any) => ({
 		showVariantDescriptors:
+			!checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: router.asPath,
+			}) &&
 			getExperiment(
 				state,
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,

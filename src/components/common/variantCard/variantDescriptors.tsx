@@ -16,6 +16,8 @@ import { RnplVariantDescriptorIcon } from 'Assets/svg/rnpl';
 
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { getHumanReadableDate } from 'Utils/dateUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
+import { getProduct } from 'Utils/stateUtils';
 
 import { getExperiment } from 'Reducers/experiments';
 
@@ -35,7 +37,8 @@ const VariantDescriptors = ({
 	tourId: string | number | null | undefined;
 }) => {
 	const router = useRouter();
-	const lang = (router.locale || 'en') as string;
+	const { id, lang = 'en' } =
+		(router.query as { id: string; lang: string }) ?? {};
 	const {
 		durationDescriptor,
 		cancellableUpToMinDate,
@@ -62,6 +65,10 @@ const VariantDescriptors = ({
 
 	const showVariantDescriptors = useSelector(
 		state =>
+			!checkSelectPageExperimentEligibility({
+				product: getProduct(state, id),
+				currentUrl: router.asPath,
+			}) &&
 			getExperiment(
 				state,
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,

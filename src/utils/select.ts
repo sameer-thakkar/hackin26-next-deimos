@@ -2,8 +2,6 @@ import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 import { isHeadoutHost } from './hostUtils';
 import {
-	isFilterPropertiesFlow,
-	isGuidedTourFlow,
 	isHopOnHopOffFlow,
 	isSingleVariantProduct,
 } from './productUtils';
@@ -28,8 +26,6 @@ export const checkSelectPageExperimentEligibility = ({
 }) =>
 	(isSingleVariantProduct(product) &&
 		product?.flowType === BOOKING_FLOW_TYPE.NORMAL) ||
-	isFilterPropertiesFlow(product) ||
-	isGuidedTourFlow(product) ||
 	isHopOnHopOffFlow(product) ||
 	(isHeadoutHost(currentUrl) &&
 		!EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST.includes(product?.flowType));

@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -31,6 +32,7 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 
 import { setExperimentTracked } from 'Actions/experiments';
@@ -96,6 +98,7 @@ const VariantCardList = ({
 	pointToPointTransferState,
 	isNewSelectPage = false,
 }: any) => {
+	const router = useRouter();
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
 	const dispatch = useDispatch();
@@ -146,10 +149,15 @@ const VariantCardList = ({
 	} = useSelector(state => ({
 		selectedDate: getSelectedDate(state, id),
 		isSelectPageExperimentalFlow: getSelectPageExperimentFlow(state, id),
-		variantDescriptorsVariant: getExperiment(
-			state,
-			EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-		),
+		variantDescriptorsVariant: !checkSelectPageExperimentEligibility({
+			product,
+			currentUrl: router.asPath,
+		})
+			? getExperiment(
+					state,
+					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
+			  )
+			: null,
 		isVariantDescriptorsTracked: getExperimentTracked(
 			state,
 			EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,

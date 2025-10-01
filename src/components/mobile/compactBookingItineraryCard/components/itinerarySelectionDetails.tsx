@@ -1,5 +1,6 @@
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 
 import { Icon } from '@headout/eevee';
 import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
@@ -36,6 +37,7 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
+import { checkSelectPageExperimentEligibility } from 'Utils/select';
 
 import { getExperiment } from 'Reducers/experiments';
 import { getAllPaxTypes } from 'Reducers/paxStore';
@@ -79,6 +81,7 @@ export const ItinerarySelectionDetails = ({
 	viewOnSwipesheet?: boolean;
 	showDateSection?: boolean;
 }) => {
+	const router = useRouter();
 	const {
 		booking,
 		checkoutMetadata,
@@ -144,6 +147,10 @@ export const ItinerarySelectionDetails = ({
 
 	const showVariantDescriptors = useSelector(
 		state =>
+			!checkSelectPageExperimentEligibility({
+				product,
+				currentUrl: router.asPath,
+			}) &&
 			getExperiment(
 				state,
 				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
