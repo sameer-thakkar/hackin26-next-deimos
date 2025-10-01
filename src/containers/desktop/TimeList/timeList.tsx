@@ -585,11 +585,10 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			return;
 		}
 
-		if (!disableAutoSelect) {
-			// On first render, i.e when `prevSelectedDate` is undefined, select the first timeslot
-			let selectedTimeKey = prevSelectedDate
-				? selectedTime
-				: firstTimeSlot;
+		// Always select the first timeslot by default, regardless of disableAutoSelect
+		if (!disableAutoSelect || !selectedTime) {
+			// Always select the first timeslot by default
+			let selectedTimeKey = firstTimeSlot;
 
 			const isSharedAirportTransferFlow =
 				this.props.product?.flowType ===
@@ -602,7 +601,7 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 				selectedTimeKey =
 					this.timeInventoryMap.find(
 						(i: any) => i.startTime === selectedTime,
-					)?.startTime ?? null;
+					)?.startTime ?? firstTimeSlot;
 			}
 
 			this.onTimeSlotClick({

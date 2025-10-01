@@ -10,9 +10,7 @@ import { trackEvent } from 'Utils/analytics';
 import {
 	getInventoryType,
 	getSchedule,
-	validateTimeSelection,
 } from 'Utils/bookingFlowUtils';
-import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,
@@ -139,21 +137,19 @@ const DynamicTimeList = ({ id, isSeatmapFlow }: any) => {
 					inv?.startTime === selectedTime,
 			);
 
-			if (selectedTimeSlot) return; // valid selectedTime -> retain selection
-
-			const cachedTime = validateTimeSelection(
-				pricing,
-				readDateSelection(id),
-				readTimeSelection(id),
-			);
+			// Always select the first available timeslot by default
 			const timeSlot = availableTimeSlots.find(
 				(inv: any) => inv?.availability !== 'CLOSED',
 			);
+
 			if (timeSlot) {
-				onTimeSlotClick({
-					selectedTimeKey: cachedTime || timeSlot?.startTime,
-					defaultSelection: true,
-				});
+				// If no time is selected or the selected time is not valid, select the first available
+				if (!selectedTimeSlot) {
+					onTimeSlotClick({
+						selectedTimeKey: timeSlot?.startTime,
+						defaultSelection: true,
+					});
+				}
 			}
 		},
 		[availableTimeSlots, pricing, id, onTimeSlotClick],
@@ -186,7 +182,7 @@ const DynamicTimeList = ({ id, isSeatmapFlow }: any) => {
 	};
 
 	useEffect(() => {
-		// We auto select first available time slot if selected date or time changes.
+		// Always select first available time slot when selected date or time changes.
 		const {
 			selectedDate: currSelDate,
 			selectedTourId: currSelTourId,
@@ -194,9 +190,9 @@ const DynamicTimeList = ({ id, isSeatmapFlow }: any) => {
 		} = booking;
 
 		sendAnalyticsEvent();
-		const shouldAutoSelect = availableTimeSlots.length === 1;
 
-		if (shouldAutoSelect && currSelTourId && currSelDate) {
+		// Always select the first available timeslot by default
+		if (currSelTourId && currSelDate) {
 			selectFirstAvailableTimeSlot(curSelectedTime);
 		}
 	}, [selectedDate]);

@@ -17,12 +17,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	getInventoryType,
-	getSchedule,
-	validateTimeSelection,
-} from 'Utils/bookingFlowUtils';
-import { readDateSelection, readTimeSelection } from 'Utils/localStorageUtils';
+import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import { getPriceTag, getStructuredTimeList } from 'Utils/pricingUtils';
 import { hasMultipleAvailableVariants } from 'Utils/productUtils';
 import { getBooking, getPricing, getProduct } from 'Utils/stateUtils';
@@ -64,7 +59,6 @@ type VerticalTimeListProps = {
 	changeBookingStage?: any;
 	isSeatmapFlow?: boolean;
 	scrollIntoView?: boolean;
-	disableDefaultSelection?: boolean;
 	showTimeSwipesheetLevelBooster?: boolean;
 	shouldAutoScroll?: boolean;
 	tourId?: any;
@@ -73,12 +67,12 @@ type VerticalTimeListProps = {
 	preventMarginTop?: boolean;
 	preventPaddingBottom?: boolean;
 	paginateTimeSlots?: boolean;
+	disableDefaultSelection?: boolean;
 };
 
 const TimeList: React.FC<VerticalTimeListProps> = ({
 	id,
 	shouldAutoScroll,
-	disableDefaultSelection,
 	scrollIntoView,
 	changeBookingStage,
 	isSeatmapFlow,
@@ -158,8 +152,8 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	useEffect(() => {
 		sendAnalyticsEvent();
 
-		if (!disableDefaultSelection)
-			selectFirstAvailableTimeSlot(selectedTime);
+		// Always select the first available timeslot by default
+		selectFirstAvailableTimeSlot(selectedTime);
 		if (scrollIntoView) {
 			containerRef.current?.scrollIntoView();
 		}
@@ -228,22 +222,19 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 					inv?.startTime === selectedTime,
 			);
 
-			if (selectedTimeSlot) return; // valid selectedTime -> retain selection
-
-			const cachedTime = validateTimeSelection(
-				pricing,
-				readDateSelection(id),
-				readTimeSelection(id),
-			);
-
+			// Always select the first available timeslot by default
 			const timeSlot = getTimeSlots().find(
 				(inv: any) => inv?.availability !== 'CLOSED',
 			);
+
 			if (timeSlot) {
-				onTimeSlotClick({
-					selectedTimeKey: cachedTime || timeSlot?.startTime,
-					defaultSelection: true,
-				});
+				// If no time is selected or the selected time is not valid, select the first available
+				if (!selectedTimeSlot) {
+					onTimeSlotClick({
+						selectedTimeKey: timeSlot?.startTime,
+						defaultSelection: true,
+					});
+				}
 			}
 		},
 		[pricing, id, getTimeSlots],

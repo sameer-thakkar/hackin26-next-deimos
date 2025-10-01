@@ -229,8 +229,11 @@ const HopOnHopOffSelectScreenMobile = ({
 				</ContentSectionWrapper>
 			</Conditional>
 
-			<Conditional if={!selectedTourId}>
-				<BottomCta onProceedClicked={onProceedToCheckout} />
+			<Conditional if={!selectedTourId || isSingleVariant}>
+				<BottomCta
+					isSingleVariant={isSingleVariant}
+					onProceedClicked={onProceedToCheckout}
+				/>
 			</Conditional>
 
 			<SlideInAnimate

@@ -43,7 +43,13 @@ const variantStripAdditionalStyles: Record<string, string | number> = {
 	zIndex: 0,
 };
 
-const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
+const BottomCta = ({
+	onProceedClicked,
+	isSingleVariant,
+}: {
+	onProceedClicked: () => void;
+	isSingleVariant: boolean;
+}) => {
 	const { query } = useRouter();
 	const { id } = query;
 
@@ -87,30 +93,49 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 			);
 			setSlideInVariantStrip(Boolean(selectedVariantId));
 		} else {
-			setTimeout(() => {
-				setSlideInCta(Boolean(selectedVariantId));
-			}, 600);
+			if (!isSingleVariant) {
+				setTimeout(() => {
+					setSlideInCta(Boolean(selectedVariantId));
+				}, 600);
+			} else {
+				// For single variant cases, only show CTA when user scrolls down
+				setSlideInCta(window.scrollY > scrollOffset);
+			}
 		}
 
 		const handleScroll = () => {
 			const optionsElement = document.querySelector('#Options');
 			if (optionsElement) {
 				const { bottom } = optionsElement.getBoundingClientRect();
-				setSlideInCta(
-					bottom < scrollOffset || Boolean(selectedVariantId),
-				);
-			} else
-				setSlideInCta(
-					window.scrollY > scrollOffset || Boolean(selectedVariantId),
-				);
+				if (isSingleVariant) {
+					// For single variant cases, only show CTA when scrolled past options or scroll offset
+					setSlideInCta(
+						bottom < scrollOffset || window.scrollY > scrollOffset,
+					);
+				} else {
+					setSlideInCta(
+						bottom < scrollOffset || Boolean(selectedVariantId),
+					);
+				}
+			} else {
+				if (isSingleVariant) {
+					// For single variant cases, only show CTA when scrolled down
+					setSlideInCta(window.scrollY > scrollOffset);
+				} else {
+					setSlideInCta(
+						window.scrollY > scrollOffset ||
+							Boolean(selectedVariantId),
+					);
+				}
+			}
 		};
 
 		window.addEventListener('scroll', handleScroll);
 
 		return () => window.removeEventListener('scroll', handleScroll);
-	}, [selectedVariantId]);
+	}, [selectedVariantId, isSingleVariant, variantList]);
 
-	const icon = !selectedVariantId && <AnimatedArrow />;
+	const icon = (!selectedVariantId || isSingleVariant) && <AnimatedArrow />;
 
 	const onSelectTourClicked = () => {
 		trackEvent({
@@ -151,7 +176,7 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 				timingFunction='ease-in-out'
 				additionalStyles={bottomCtaAdditionalStyles}
 			>
-				<Conditional if={selectedVariantId}>
+				<Conditional if={selectedVariantId && !isSingleVariant}>
 					<SlideInAnimate
 						in={slideInVariantStrip}
 						animateDurationInMS={200}
@@ -180,7 +205,9 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 				<BottomCtaWrapper
 					$hadDiscount={bestDiscount && bestDiscount > 0}
 					$startAnimation={slideInCta}
-					$hasSelectedVariant={Boolean(selectedVariantId)}
+					$hasSelectedVariant={
+						Boolean(selectedVariantId) && !isSingleVariant
+					}
 					$isSingleVariant={variants.length === 1}
 				>
 					<Button
@@ -188,22 +215,26 @@ const BottomCta = ({ onProceedClicked }: { onProceedClicked: () => void }) => {
 						color='purps'
 						variant='primary'
 						text={
-							selectedVariantId
+							selectedVariantId && !isSingleVariant
 								? strings.NEXT
+								: isSingleVariant
+								? strings.SELECT_TIME
 								: strings.SELECT_OPTION
 						}
 						aria-label='Proceed button'
 						className={`proceed-button ${
-							selectedVariantId ? 'proceed' : 'select'
+							selectedVariantId && !isSingleVariant
+								? 'proceed'
+								: 'select'
 						}`}
 						onTouchEnd={() => {
-							selectedVariantId
+							selectedVariantId && !isSingleVariant
 								? onProceedToCheckoutClicked()
 								: onSelectTourClicked();
 						}}
 						icon={icon}
 						onClick={
-							selectedVariantId
+							selectedVariantId && !isSingleVariant
 								? onProceedToCheckoutClicked
 								: onSelectTourClicked
 						}

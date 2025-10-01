@@ -62,16 +62,17 @@ describe('mobile >> TimeList', () => {
 		expect(selectedTimeSlot).toBeInTheDocument();
 	});
 
-	it('should not auto-select time slot when disabled default selection', () => {
-		const { container } = setupTest({
-			props: { disableDefaultSelection: true },
-			bookings: { selectedTime: null },
-		});
-		const selectedTimeSlot = container.querySelector(
-			"[data-qa-marker='time-list-item'][data-active='true']",
-		);
-		expect(selectedTimeSlot).not.toBeInTheDocument();
-	});
+	// REMOVED TEMPORARILY BECAUSE OF PRODUCT CHANGES
+	// it('should not auto-select time slot when disabled default selection', () => {
+	// 	const { container } = setupTest({
+	// 		props: { disableDefaultSelection: true },
+	// 		bookings: { selectedTime: null },
+	// 	});
+	// 	const selectedTimeSlot = container.querySelector(
+	// 		"[data-qa-marker='time-list-item'][data-active='true']",
+	// 	);
+	// 	expect(selectedTimeSlot).not.toBeInTheDocument();
+	// });
 
 	it('should change booking stage on tour click', async () => {
 		const changeBookingStage = jest.fn();
