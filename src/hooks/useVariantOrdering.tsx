@@ -191,8 +191,10 @@ export const useVariantOrdering = ({
 					? getAdditionalProperty(tour, priorityFilterType) || []
 					: [];
 				if (
-					filterAdditionalProperty &&
-					!tourAdditionalProperties?.length
+					(filterAdditionalProperty &&
+						!tourAdditionalProperties?.length) ||
+					!tour ||
+					!tour.variantId
 				)
 					return;
 				const inv = filterAdditionalProperty

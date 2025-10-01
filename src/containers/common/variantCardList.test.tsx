@@ -179,7 +179,35 @@ describe('VariantCardList', () => {
 						...initialStateForSelect.pricingStore.byProductId[
 							'9379'
 						],
-						tourMap: [],
+						tourMap: {
+							'17000': [
+								{
+									id: 17000,
+									name: 'English Guided Tour',
+									duration: 9000000,
+									inventoryType: 'FIXED_START_FIXED_DURATION',
+									minPax: 1,
+									maxPax: 10,
+									cashbackValue: 0,
+									cashbackType: 'PERCENTAGE',
+									variantId: 17170,
+									parentProductName:
+										'Guided Tour of Vatican Museums & Sistine Chapel',
+									variantName: 'English Guided Tour',
+									productId: 9379,
+									ticketDeliveryInfo: null,
+									confirmedTicketInfo: null,
+									variantInfo:
+										'- Skip-the-line entrance to the Vatican Museums\r\n- Entrance to the Sistine Chapel\r\n- Expert English-speaking local guide\r\n- Audio equipment to hear the guide clearly \r\n- Group size of 25 or less',
+									language: 'EN',
+									boosterTags: [],
+									primaryVariantName: '',
+									userFields: [],
+									additionalProperties: [],
+									vendorsMeetingLocation: {},
+								},
+							],
+						},
 						inventoryMap: {
 							'2023-09-25': {
 								'17000': [
