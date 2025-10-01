@@ -15,8 +15,10 @@ import LocationFilled from '@headout/onix/web/ui/fill/LocationFilled';
 import {
 	AREA_PICKER_MAP_CONTAINER_ID,
 	DEFAULT_MAP_OPTIONS,
- EVENT,	MAP_ID,
-	PLACE_FIELDS } from 'Components/common/pickupFieldCheckout/constants';
+	EVENT,
+	MAP_ID,
+	PLACE_FIELDS,
+} from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupMapContainerStyles,
@@ -52,7 +54,7 @@ export const AreaLocationPicker = ({
 	const mapRef = useRef<google.maps.Map | null>(null);
 	const geoJSONBoundariesRef = useRef<
 		(Feature<Polygon | MultiPolygon, GeoJsonProperties> | null)[]
-	>(getMergedGeoJSON(boundaries));
+	>([]);
 	const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
 	const isProcessingClickRef = useRef(false);
 	const clickListenerRef = useRef<google.maps.MapsEventListener | null>(null);
@@ -121,8 +123,19 @@ export const AreaLocationPicker = ({
 		};
 	}, []);
 
+	useEffect(() => {
+		if (boundaries && boundaries.length > 0) {
+			geoJSONBoundariesRef.current = getMergedGeoJSON(boundaries);
+		}
+	}, [boundaries]);
+
 	const getPolygons = (): OverlayConfig[] => {
-		return geoJSONBoundariesRef.current
+		const currentBoundaries =
+			boundaries && boundaries.length > 0
+				? getMergedGeoJSON(boundaries)
+				: geoJSONBoundariesRef.current;
+
+		return currentBoundaries
 			?.map(
 				(
 					boundary: Feature<
@@ -460,6 +473,8 @@ export const AreaLocationPicker = ({
 								location: newLocation,
 							});
 						}
+						setIsLoadingLocation(false);
+						isProcessingClickRef.current = false;
 					} catch (error) {
 						isProcessingClickRef.current = false;
 						setIsLoadingLocation(false);

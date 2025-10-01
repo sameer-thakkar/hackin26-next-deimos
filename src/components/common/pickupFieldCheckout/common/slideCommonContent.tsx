@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { useSelector } from 'react-redux';
 
 import { strings } from '@headout/aqua';
 import { Banner, Box, Icon, Text } from '@headout/eevee';
@@ -10,7 +11,10 @@ import MapContainer from 'Components/common/pickupFieldCheckout/common/mapContai
 import SearchContainer from 'Components/common/pickupFieldCheckout/common/searchContainer';
 import SearchInput from 'Components/common/pickupFieldCheckout/common/searchInput';
 import ViewOnMapCTA from 'Components/common/pickupFieldCheckout/common/viewOnMapCTA';
-import { EVENT,LOCATION_SOURCE  } from 'Components/common/pickupFieldCheckout/constants';
+import {
+	EVENT,
+	LOCATION_SOURCE,
+} from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupCommonContentHeaderContainerStyles,
@@ -26,14 +30,12 @@ import useGooglePlaceAutocomplete from 'Hooks/smartPickup/useGooglePlaceAutocomp
 import useSessionToken from 'Hooks/smartPickup/useSessionToken';
 import { trackEvent } from 'Utils/analytics';
 import { useGoogleMapsScript } from 'Utils/common/googleMapsScriptLoader';
-import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
-	getCountryCodeFromAreaBoundaries,
-	getCountryCodeFromPredefinedLocation,
 	isAreaLocationPickup,
 	isPredefinedLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
+import { getProduct } from 'Utils/stateUtils';
 
 const SlideCommonContent = ({
 	isMobile = false,
@@ -58,12 +60,17 @@ const SlideCommonContent = ({
 		invalidLocation,
 		setInvalidLocation,
 		wasMapView,
+		booking,
 	} = usePickupContext();
 	const [showPickupAvailable, setShowPickupAvailable] = useState(true);
 	const [isSearchInputFocused, setIsSearchInputFocused] = useState(false);
 	const { isLoaded } = useGoogleMapsScript();
 	const [targetCountryCode, setTargetCountryCode] = useState<string | null>(
 		null,
+	);
+	const productId = booking?.id;
+	const product = useSelector(state =>
+		productId ? getProduct(state, productId) : null,
 	);
 	const [sessionToken, setSessionToken] = useSessionToken(
 		isLoaded,
@@ -86,44 +93,8 @@ const SlideCommonContent = ({
 		);
 
 	useEffect(() => {
-		if (!isLoaded || !pickupLocationField?.locationConfig) {
-			return;
-		}
-
-		const detectCountry = async () => {
-			try {
-				if (
-					isAreaLocationPickup(pickupLocationField) &&
-					pickupLocationField?.locationConfig?.boundaries?.length
-				) {
-					const countryCode = await getCountryCodeFromAreaBoundaries(
-						pickupLocationField.locationConfig.boundaries,
-					);
-					setTargetCountryCode(countryCode);
-				} else if (
-					isPredefinedLocationPickup(pickupLocationField) &&
-					pickupLocationField?.locationConfig?.predefinedLocations
-						?.length
-				) {
-					const countryCode =
-						await getCountryCodeFromPredefinedLocation(
-							pickupLocationField.locationConfig
-								.predefinedLocations,
-						);
-					setTargetCountryCode(countryCode);
-				}
-			} catch (error) {
-				sendCoralogixLog({
-					title: 'Error detecting country code',
-					severity: 'ERROR',
-					metaData: {
-						error,
-					},
-				});
-			}
-		};
-		detectCountry();
-	}, [pickupLocationField, isLoaded]);
+		setTargetCountryCode(product?.city?.country?.code);
+	}, [product]);
 
 	// Simple boolean state for showing/hiding confirmation popup
 	const [showConfirmation, setShowConfirmation] = useState(false);
