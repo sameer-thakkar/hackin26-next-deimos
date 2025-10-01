@@ -3865,11 +3865,11 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	BNPL_DESCRIPTION:
 		'Reserva hoy tu plaza sin coste alguno. Cancela gratuitamente hasta {0} horas antes del inicio de tu experiencia. Puedes seleccionar esta opción durante el pago.',
 	MEETING_POINT_DETAILS:
-		'Los detalles del punto de encuentro se comparten al finalizar la compra',
+		'Su punto de encuentro exacto se mostrará en la página siguiente, según sus selecciones.',
 	PICKUP_AVAILABLE: 'Traslado disponible',
 	STAY_UNTIL_CLOSING: 'Explora hasta el cierre a las',
 	PICKUP_DESCRIPTION:
-		'Puedes seleccionar el punto de salida que prefieras al finalizar la compra.',
+		'Puede seleccionar su punto de recogida preferido en la página siguiente.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Toca el asiento para comprobar su visibilidad',

@@ -3891,11 +3891,11 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	BNPL_DESCRIPTION:
 		'Garanta seu lugar sem pagar nada hoje. Cancele gratuitamente até {0} horas antes do início da experiência. Você pode selecionar essa opção durante o check-out.',
 	MEETING_POINT_DETAILS:
-		'Os detalhes do ponto de encontro serão compartilhados no check-out',
+		'O seu ponto de encontro exato será mostrado na página seguinte, com base nas suas seleções.',
 	PICKUP_AVAILABLE: 'Traslado disponível',
 	STAY_UNTIL_CLOSING: 'Fique e explore até o horário de encerramento, às',
 	PICKUP_DESCRIPTION:
-		'Selecione o ponto de embarque de sua preferência no check-out.',
+		'Você pode selecionar o seu ponto de coleta preferido na página seguinte.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER:

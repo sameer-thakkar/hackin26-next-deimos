@@ -273,6 +273,17 @@ const SelectionLayout = ({
 									$shouldTruncate={shouldTruncateDescription}
 									$lineClamp={lineClamp}
 								>
+									<Conditional if={routeToLink}>
+										<span
+											className={css({
+												textStyle:
+													'ui.label.medium.heavy',
+												color: 'semantic.text.grey.2',
+											})}
+										>
+											{strings.MEET_AT}
+										</span>{' '}
+									</Conditional>
 									{getTruncatedDesription()}
 								</TextBlock>
 								<TextBlock>
@@ -312,7 +323,7 @@ const SelectionLayout = ({
 								window.open(routeToLink as string, '_blank');
 							}}
 							className={css({
-								color: 'semantic.icon.grey.2',
+								color: 'semantic.icon.grey.1',
 								cursor: 'pointer',
 							})}
 						/>
@@ -653,11 +664,12 @@ export const Selection = ({
 							) as string
 						}
 						shouldTruncateDescription
-						lineClamp={1}
+						lineClamp={2}
 						shouldShowEditLink={false}
 						routeToLink={servicePoints?.[0]?.googleMapLink}
 					>
 						<Icon
+							color='semantic.icon.grey.1'
 							width={16}
 							svg={Location}
 							className={iconAlignment}

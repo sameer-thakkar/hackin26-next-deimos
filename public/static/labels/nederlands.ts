@@ -3274,11 +3274,12 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	UNTIL: 'tot',
 	BNPL_DESCRIPTION:
 		'Leg je plek vandaag nog vast zonder kosten. Annuleer gratis tot {0} uur voor de start van je ervaring. Je kunt deze optie selecteren tijdens het afrekenen.',
-	MEETING_POINT_DETAILS: 'Details ontmoetingspunt gedeeld bij afrekenen',
+	MEETING_POINT_DETAILS:
+		'Uw exacte ontmoetingspunt wordt op de volgende pagina getoond, gebaseerd op uw selecties.',
 	PICKUP_AVAILABLE: 'Afhalen beschikbaar',
 	STAY_UNTIL_CLOSING: 'Blijf en verken tot sluitingstijd om',
 	PICKUP_DESCRIPTION:
-		'Je kunt het afhaalpunt van je voorkeur selecteren bij het afrekenen.',
+		'U kunt uw voorkeursopstappunt op de volgende pagina selecteren.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER:

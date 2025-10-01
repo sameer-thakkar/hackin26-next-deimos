@@ -225,7 +225,7 @@ const SelectionSwipesheets = ({
 	return (
 		<Conditional if={isOpen}>
 			<DraggableBottomSheet
-				sheetHeight='75vh'
+				sheetHeight='90dvh'
 				onCloseCompletion={onCloseSwipesheets}
 				enableDrag={false}
 				dragLimit={50}

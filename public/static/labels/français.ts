@@ -3568,11 +3568,11 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	BNPL_DESCRIPTION:
 		"Réservez aujourd'hui gratuitement. Annulez gratuitement jusqu'à {0} heures avant le début de votre expérience. Vous pouvez sélectionner cette option lors du paiement.",
 	MEETING_POINT_DETAILS:
-		'Les détails du point de rendez-vous sont précisés lors du paiement.',
+		'Votre point de rencontre exact sera affiché sur la page suivante, en fonction de vos sélections.',
 	PICKUP_AVAILABLE: 'Prise en charge possible',
 	STAY_UNTIL_CLOSING: "Restez et explorez jusqu'à la fermeture à",
 	PICKUP_DESCRIPTION:
-		'Vous pouvez choisir votre point de prise en charge au moment du paiement.',
+		'Vous pouvez sélectionner votre point de prise en charge préféré sur la page suivante.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: "Cliquez sur n'importe quel siège pour vérifier sa vue",

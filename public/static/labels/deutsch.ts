@@ -3807,11 +3807,12 @@ export const DE = {
 	UNTIL: 'bis',
 	BNPL_DESCRIPTION:
 		'Sichern Sie sich noch heute kostenfrei Ihren Platz. Bis zu {0} Stunden vor Erlebnisbeginn können Sie kostenlos stornieren. Diese Option können Sie beim Bezahlen auswählen.',
-	MEETING_POINT_DETAILS: 'Details zum Treffpunkt erhalten Sie beim Bezahlen',
+	MEETING_POINT_DETAILS:
+		'Ihr genauer Treffpunkt wird auf der nächsten Seite angezeigt, basierend auf Ihren Auswahloptionen.',
 	PICKUP_AVAILABLE: 'Abholung verfügbar',
 	STAY_UNTIL_CLOSING: 'Erkunden Sie bis zur Schließung um',
 	PICKUP_DESCRIPTION:
-		'Wählen Sie Ihren gewünschten Abholort beim Bezahlen aus.',
+		'Sie können Ihren bevorzugten Abholpunkt auf der nächsten Seite auswählen.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Platz antippen für Sitzplatzvorschau',

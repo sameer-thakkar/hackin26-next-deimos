@@ -312,7 +312,20 @@ export const ItinerarySelectionDetails = ({
 						svg={Location}
 						className={iconAlignment}
 					/>
-					<Text $overflowWithLineClamp={viewOnSwipesheet}>
+					<Text
+						$overflowWithLineClamp={viewOnSwipesheet}
+						$lineClamp={viewOnSwipesheet ? 2 : undefined}
+					>
+						{
+							<span
+								className={css({
+									textStyle: 'ui.label.medium.heavy',
+									color: 'semantic.text.grey.2',
+								})}
+							>
+								{strings.MEET_AT}
+							</span>
+						}{' '}
 						{getAddressLine(servicePoints?.[0] as TServicePoint)}
 					</Text>
 					<Conditional if={viewOnSwipesheet}>
@@ -336,6 +349,7 @@ export const ItinerarySelectionDetails = ({
 									'_blank',
 								);
 							}}
+							color='semantic.icon.grey.1'
 							className={iconAlignment}
 						/>
 					</Conditional>

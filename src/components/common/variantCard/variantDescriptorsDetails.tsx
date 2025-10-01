@@ -178,8 +178,8 @@ const MeetingPointRow = ({
 					</Text>
 					<Text
 						as='span'
-						textStyle='ui.label.medium'
-						color='semantic.text.grey.2'
+						textStyle='ui.label.small'
+						color='semantic.text.grey.3'
 					>
 						{strings?.PICKUP_DESCRIPTION}
 					</Text>
@@ -187,15 +187,22 @@ const MeetingPointRow = ({
 				<Box
 					className={css({
 						display: 'flex',
-						flexDirection: 'row',
+						flexDirection: 'column',
 						gap: 'space.1',
 						flex: 1,
 					})}
 				>
 					<Text
 						as='span'
-						textStyle='ui.label.medium'
+						textStyle='ui.label.medium.heavy'
 						color='semantic.text.grey.2'
+					>
+						{strings?.MEETING_POINT}
+					</Text>
+					<Text
+						as='span'
+						textStyle='ui.label.small'
+						color='semantic.text.grey.3'
 					>
 						{strings?.MEETING_POINT_DETAILS}
 					</Text>
@@ -214,12 +221,14 @@ const MeetingPointRow = ({
 						textStyle='ui.label.medium.heavy'
 						color='semantic.text.grey.2'
 					>
-						{strings?.MEET_AT}
+						{strings?.MEETING_POINT}
 					</Text>
 					<Link
 						href={firstPoint?.googleMapLink as string}
 						as='a'
 						target='_blank'
+						color='semantic.text.grey.3'
+						size='small'
 						text={addressText as string}
 						className={css({
 							maxWidth: '100%',
@@ -272,7 +281,7 @@ const MeetingPointRow = ({
 						);
 					}}
 					className={css({
-						color: 'semantic.icon.grey.2',
+						color: 'semantic.icon.grey.3',
 						cursor: 'pointer',
 					})}
 				/>
@@ -360,7 +369,7 @@ const Content = ({
 		if (inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FLEXIBLE_DURATION) {
 			return {
 				durationLabel: strings?.NEW_SELECT_PAGE?.VISIT_ANYTIME,
-				durationDescriptor: `${strings?.BETWEEN} | ${durationValue}`,
+				durationDescriptor: `${strings?.BETWEEN}: ${durationValue}`,
 				isDescriptionPrimary: false,
 			};
 		} else if (
@@ -370,6 +379,7 @@ const Content = ({
 			return {
 				durationLabel: strings?.DURATION,
 				durationDescriptor: durationValue,
+				isDescriptionPrimary: false,
 			};
 		} else if (
 			inventoryType === INVENTORY_TYPE.FIXED_START_FLEXIBLE_DURATION
@@ -377,6 +387,7 @@ const Content = ({
 			return {
 				durationLabel: strings?.VOUCHER?.GRID?.CLOSING_TIME,
 				durationDescriptor: `${strings?.STAY_UNTIL_CLOSING} ${durationValue}`,
+				isDescriptionPrimary: false,
 			};
 		}
 		return {};
@@ -436,19 +447,6 @@ const Content = ({
 					/>
 				</Conditional>
 
-				<Conditional
-					if={Boolean(durationDescriptor) && showVariantDescriptors}
-				>
-					<DetailsRow
-						icon={SvgClockFilled}
-						label={durationLabel}
-						iconColor='core.peachyorange.800'
-						iconBackgroundColor='semantic.surface.light.warning'
-						description={durationDescriptor ?? ''}
-						isDescriptionPrimary={isDescriptionPrimary}
-					/>
-				</Conditional>
-
 				<Conditional if={showRnplDescriptor}>
 					<DetailsRow
 						icon={WalletLarge}
@@ -460,6 +458,19 @@ const Content = ({
 							strings?.BNPL_DESCRIPTION,
 							cancellableUpToHours,
 						)}
+					/>
+				</Conditional>
+
+				<Conditional
+					if={Boolean(durationDescriptor) && showVariantDescriptors}
+				>
+					<DetailsRow
+						icon={SvgClockFilled}
+						label={durationLabel}
+						iconColor='core.peachyorange.800'
+						iconBackgroundColor='semantic.surface.light.warning'
+						description={durationDescriptor ?? ''}
+						isDescriptionPrimary={isDescriptionPrimary}
 					/>
 				</Conditional>
 

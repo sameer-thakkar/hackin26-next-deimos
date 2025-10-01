@@ -3491,11 +3491,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	UNTIL: 'until',
 	BNPL_DESCRIPTION:
 		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
-	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	MEETING_POINT_DETAILS:
+		'Your exact meeting point will be shown on the next page, based on your selections.',
 	PICKUP_AVAILABLE: 'Pickup available',
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
-		'You can select your preferred pickup point at checkout.',
+		'You can select your preferred pickup point on the next page.',
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
 };
 

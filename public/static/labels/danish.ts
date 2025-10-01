@@ -2254,11 +2254,12 @@ export const DA = {
 	UNTIL: 'indtil',
 	BNPL_DESCRIPTION:
 		'Book din plads uden omkostninger i dag. Aflys gratis op til {0} timer før din oplevelse starter. Du kan vælge denne mulighed ved kassen.',
-	MEETING_POINT_DETAILS: 'Oplysninger om mødested deles ved kassen',
+	MEETING_POINT_DETAILS:
+		'Dit præcise mødested vil blive vist på næste side, baseret på dine valg.',
 	PICKUP_AVAILABLE: 'Afhentning tilgængelig',
 	STAY_UNTIL_CLOSING: 'Bliv og gå på opdagelse, indtil vi lukker kl',
 	PICKUP_DESCRIPTION:
-		'Du kan vælge dit foretrukne afhentningssted ved kassen.',
+		'Du kan vælge dit foretrukne afhentningssted på næste side.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tryk på en plads for at se udsynet',

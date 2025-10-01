@@ -2270,11 +2270,12 @@ export const RO = {
 	UNTIL: 'until',
 	BNPL_DESCRIPTION:
 		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
-	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	MEETING_POINT_DETAILS:
+		'Punctul exact de întâlnire va fi afișat pe pagina următoare, în funcție de selecțiile dvs.',
 	PICKUP_AVAILABLE: 'Pickup available',
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
-		'You can select your preferred pickup point at checkout.',
+		'Puteți selecta punctul de preluare preferat pe pagina următoare.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Atingeți orice loc pentru a vedea vizibilitatea lui',

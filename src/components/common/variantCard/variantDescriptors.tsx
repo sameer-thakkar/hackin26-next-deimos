@@ -61,7 +61,9 @@ const VariantDescriptors = ({
 	}, [cancellableUpToMinDate, lang]);
 
 	const openDetails =
-		showRnplDescriptor || (servicePoints && servicePoints.length > 0);
+		showRnplDescriptor ||
+		(servicePoints && servicePoints.length > 0) ||
+		isPickupEnabled;
 
 	const showVariantDescriptors = useSelector(
 		state =>
@@ -134,26 +136,6 @@ const VariantDescriptors = ({
 					</Box>
 				</Conditional>
 
-				{/* Duration Descriptor */}
-				<Conditional
-					if={Boolean(durationDescriptor) && showVariantDescriptors}
-				>
-					<Box as='li' className={rowStyles}>
-						<Icon
-							svg={Clock}
-							width={12}
-							height={12}
-							ariaLabel={strings?.DURATION}
-						/>
-						<Text
-							color='semantic.text.grey.2'
-							textStyle='ui.label.small'
-						>
-							{durationDescriptor}
-						</Text>
-					</Box>
-				</Conditional>
-
 				{/* RNPL Descriptor */}
 				<Conditional if={showRnplDescriptor}>
 					<Box
@@ -192,6 +174,26 @@ const VariantDescriptors = ({
 								marginLeft: '-space.4',
 							})}
 						/>
+					</Box>
+				</Conditional>
+
+				{/* Duration Descriptor */}
+				<Conditional
+					if={Boolean(durationDescriptor) && showVariantDescriptors}
+				>
+					<Box as='li' className={rowStyles}>
+						<Icon
+							svg={Clock}
+							width={12}
+							height={12}
+							ariaLabel={strings?.DURATION}
+						/>
+						<Text
+							color='semantic.text.grey.2'
+							textStyle='ui.label.small'
+						>
+							{durationDescriptor}
+						</Text>
 					</Box>
 				</Conditional>
 

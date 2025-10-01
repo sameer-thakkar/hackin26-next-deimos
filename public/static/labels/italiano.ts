@@ -3862,11 +3862,11 @@ export const IT = {
 	BNPL_DESCRIPTION:
 		"Blocca il tuo posto a costo zero oggi stesso. Cancella gratuitamente fino a {0} ore prima dell'inizio dell'esperienza. Puoi selezionare questa opzione durante il checkout.",
 	MEETING_POINT_DETAILS:
-		"I dettagli del punto d'incontro vengono condivisi al momento del pagamento",
+		'Il tuo punto d’incontro esatto verrà mostrato nella pagina successiva, in base alle tue selezioni.',
 	PICKUP_AVAILABLE: 'Prelievo disponibile',
 	STAY_UNTIL_CLOSING: 'Rimani fino alla chiusura, alle',
 	PICKUP_DESCRIPTION:
-		'Puoi selezionare il punto di prelievo che preferisci al momento del pagamento.',
+		'Puoi selezionare il tuo punto di prelievo preferito nella pagina successiva.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tocca un posto per controllare la vista',

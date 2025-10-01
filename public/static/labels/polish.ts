@@ -2269,11 +2269,11 @@ export const PL = {
 	BNPL_DESCRIPTION:
 		'Zarezerwuj miejsce już dziś bez ponoszenia kosztów. Anuluj bezpłatnie do {0} godzin przed rozpoczęciem wycieczki. Możesz wybrać tę opcję podczas finalizacji zamówienia.',
 	MEETING_POINT_DETAILS:
-		'Szczegóły dotyczące miejsca spotkania udostępniane podczas finalizacji zamówienia',
+		'Dokładne miejsce spotkania zostanie wyświetlone na następnej stronie, w oparciu o dokonane przez Ciebie wybory.',
 	PICKUP_AVAILABLE: 'Dostępny odbiór',
 	STAY_UNTIL_CLOSING: 'Zostań i zwiedzaj aż do zamknięcia o',
 	PICKUP_DESCRIPTION:
-		'Możesz wybrać preferowany punkt odbioru podczas finalizacji zamówienia.',
+		'Na następnej stronie możesz wybrać preferowany punkt odbioru.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Naciśnij dowolne miejsce, aby sprawdzić widok',

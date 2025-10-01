@@ -2247,11 +2247,12 @@ export const SV = {
 	UNTIL: 'until',
 	BNPL_DESCRIPTION:
 		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
-	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	MEETING_POINT_DETAILS:
+		'Din exakta mötesplats visas på nästa sida, baserat på dina val.',
 	PICKUP_AVAILABLE: 'Pickup available',
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
-		'You can select your preferred pickup point at checkout.',
+		'Du kan välja din önskade upphämtningsplats på nästa sida.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tryck på en sittplats för att visa dess vy',

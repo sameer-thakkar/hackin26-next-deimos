@@ -2237,11 +2237,11 @@ export const NO = {
 	UNTIL: 'until',
 	BNPL_DESCRIPTION:
 		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
-	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	MEETING_POINT_DETAILS:
+		'Det nøyaktige møtestedet ditt vises på neste side, basert på valgene dine.',
 	PICKUP_AVAILABLE: 'Pickup available',
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
-	PICKUP_DESCRIPTION:
-		'You can select your preferred pickup point at checkout.',
+	PICKUP_DESCRIPTION: 'Du kan velge ditt foretrukne hentested på neste side.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Trykk på en plass for å sjekke utsikten derfra',

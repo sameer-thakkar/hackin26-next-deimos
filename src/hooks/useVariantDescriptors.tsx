@@ -185,7 +185,7 @@ export const useVariantDescriptors = ({
 					lang,
 				)} - ${getHumanReadableTime(maxEndTime, lang)}`;
 				return {
-					durationDescriptorString: `${strings.NEW_SELECT_PAGE.VISIT_ANYTIME} | ${durationValue}`,
+					durationDescriptorString: `${strings.NEW_SELECT_PAGE.VISIT_ANYTIME}: ${durationValue}`,
 					durationValue,
 					inventoryType,
 				};
@@ -200,7 +200,7 @@ export const useVariantDescriptors = ({
 				if (minDuration === maxDuration) {
 					const durationValue = formatDuration(minDuration);
 					return {
-						durationDescriptorString: `${strings.DURATION} | ${durationValue}`,
+						durationDescriptorString: `${strings.DURATION}: ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};
@@ -209,7 +209,7 @@ export const useVariantDescriptors = ({
 						minDuration,
 					)} - ${formatDuration(maxDuration)}`;
 					return {
-						durationDescriptorString: `${strings.DURATION} | ${durationValue}`,
+						durationDescriptorString: `${strings.DURATION}: ${durationValue}`,
 						durationValue,
 						inventoryType,
 					};
@@ -226,7 +226,7 @@ export const useVariantDescriptors = ({
 				).format('HH:mm');
 				const durationValue = getHumanReadableTime(maxEndTime, lang);
 				return {
-					durationDescriptorString: `${strings.VOUCHER.GRID.CLOSING_TIME} | ${durationValue}`,
+					durationDescriptorString: `${strings.VOUCHER.GRID.CLOSING_TIME}: ${durationValue}`,
 					durationValue,
 					inventoryType,
 				};

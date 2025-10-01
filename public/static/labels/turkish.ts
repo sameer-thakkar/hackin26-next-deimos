@@ -2252,11 +2252,12 @@ export const TR = {
 	UNTIL: 'until',
 	BNPL_DESCRIPTION:
 		'Lock in your spot at no cost today. Cancel for free up to {0} hours before the start of your experience. You can select this option during checkout.',
-	MEETING_POINT_DETAILS: 'Meeting point details shared at checkout',
+	MEETING_POINT_DETAILS:
+		'Seçimlerinize göre kesin buluşma noktanız bir sonraki sayfada gösterilecektir.',
 	PICKUP_AVAILABLE: 'Pickup available',
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
-		'You can select your preferred pickup point at checkout.',
+		'Tercih ettiğiniz teslim alma noktasını bir sonraki sayfada seçebilirsiniz.',
 
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER:
