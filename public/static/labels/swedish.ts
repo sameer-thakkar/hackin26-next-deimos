@@ -2207,7 +2207,9 @@ export const SV = {
 		INPUT_LABEL_COMBO: 'Plats för upphämtning | {0}',
 		INPUT_PLACEHOLDER: 'Sök efter hotell, landmärke eller adress',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
+				'Hitta upphämtning i närheten genom att ange din adress',
+			SEARCH_PLACEHOLDER_AREA:
 				'Hitta upphämtning i närheten genom att ange din adress',
 			SEARCH_CLEAR_TEXT: 'Rensa',
 			PREDEFINED_LOCATIONS: '{0} plats(er)',

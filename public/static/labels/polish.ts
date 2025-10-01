@@ -2228,8 +2228,10 @@ export const PL = {
 		INPUT_LABEL_COMBO: 'Miejsce odbioru | {0}',
 		INPUT_PLACEHOLDER: 'Wyszukaj hotel, punkt orientacyjny lub adres',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Wprowadź swój adres, aby znaleźć punkt odbioru w pobliżu',
+			SEARCH_PLACEHOLDER_AREA:
+				'Wyszukaj hotel, punkt orientacyjny lub adres',
 			SEARCH_CLEAR_TEXT: 'Wyczyść',
 			PREDEFINED_LOCATIONS: 'Lokalizacje: {0}',
 		},

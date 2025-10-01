@@ -2230,8 +2230,9 @@ export const RO = {
 		INPUT_LABEL_COMBO: 'Locația de preluare | {0}',
 		INPUT_PLACEHOLDER: 'Căutare hotel, punct de reper sau adresă',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Introduceți adresa dvs. pentru a găsi preluări în apropiere',
+			SEARCH_PLACEHOLDER_AREA: 'Căutare hotel, punct de reper sau adresă',
 			SEARCH_CLEAR_TEXT: 'Ștergeți',
 			PREDEFINED_LOCATIONS: '{0} locație/locații',
 		},

@@ -2198,8 +2198,10 @@ export const NO = {
 		INPUT_LABEL_COMBO: 'Sted for henting | {0}',
 		INPUT_PLACEHOLDER: 'Søk etter hotell, landemerke eller adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Skriv inn adressen din for å finne henting i nærheten',
+			SEARCH_PLACEHOLDER_AREA:
+				'Søk etter hotell, landemerke eller adresse',
 			SEARCH_CLEAR_TEXT: 'Fjern',
 			PREDEFINED_LOCATIONS: '{0} sted(er)',
 		},

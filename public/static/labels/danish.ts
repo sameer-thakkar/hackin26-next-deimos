@@ -2215,8 +2215,9 @@ export const DA = {
 		INPUT_LABEL_COMBO: 'Afhentningssted | {0}',
 		INPUT_PLACEHOLDER: 'Søg efter hotel, vartegn eller adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Indtast din adresse for at finde afhentning i nærheden',
+			SEARCH_PLACEHOLDER_AREA: 'Søg efter hotel, vartegn eller adresse',
 			SEARCH_CLEAR_TEXT: 'Fjern',
 			PREDEFINED_LOCATIONS: '{0} placering(er)',
 		},

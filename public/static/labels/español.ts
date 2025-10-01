@@ -3830,8 +3830,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		INPUT_LABEL_COMBO: 'Lugar de salida | {0}',
 		INPUT_PLACEHOLDER: 'Buscar por hotel, monumento o dirección',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Introduce tu dirección para encontrar un punto de salida cercano',
+			SEARCH_PLACEHOLDER_AREA: 'Buscar por hotel, monumento o dirección',
 			SEARCH_CLEAR_TEXT: 'Restablecer',
 			PREDEFINED_LOCATIONS: '{0} ubicación(es)',
 		},

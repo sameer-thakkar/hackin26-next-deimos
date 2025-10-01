@@ -2225,8 +2225,10 @@ export const RU = {
 		INPUT_LABEL_COMBO: 'Место встречи | {0}',
 		INPUT_PLACEHOLDER: 'Поиск отеля, достопримечательности или адреса',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Укажите ваш адрес, чтобы найти ближайший пункт подбора',
+			SEARCH_PLACEHOLDER_AREA:
+				'Поиск отеля, достопримечательности или адреса',
 			SEARCH_CLEAR_TEXT: 'Очистить',
 			PREDEFINED_LOCATIONS: '{0} место(а)',
 		},

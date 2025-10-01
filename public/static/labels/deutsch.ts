@@ -3769,7 +3769,10 @@ export const DE = {
 		INPUT_LABEL_COMBO: 'Abholort | {0}',
 		INPUT_PLACEHOLDER: 'Nach Hotel, Wahrzeichen oder Adresse suchen',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER: 'Adresse eingeben, um Abholort zu finden',
+			SEARCH_PLACEHOLDER_PREDEFINED:
+				'Adresse eingeben, um Abholort zu finden',
+			SEARCH_PLACEHOLDER_AREA:
+				'Nach Hotel, Wahrzeichen oder Adresse suchen',
 			SEARCH_CLEAR_TEXT: 'Zurücksetzen',
 			PREDEFINED_LOCATIONS: '{0} Standort/e',
 		},

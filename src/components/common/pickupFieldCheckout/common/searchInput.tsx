@@ -4,7 +4,10 @@ import SearchIcon from '@headout/onix/web/ui/stroke/miscellaneous/Search';
 
 import Conditional from 'Components/common/conditional';
 import PickupSearchResult from 'Components/common/pickupFieldCheckout/common/searchResult';
-import { EVENT,LOCATION_SOURCE  } from 'Components/common/pickupFieldCheckout/constants';
+import {
+	EVENT,
+	LOCATION_SOURCE,
+} from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupSearchClearTextStyles,
@@ -84,8 +87,11 @@ const SearchInput = ({
 			<Input
 				inputRef={inputRef}
 				placeholder={
-					strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
-						.SEARCH_PLACEHOLDER
+					isAreaLocationPickup(pickupLocationField)
+						? strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
+								.SEARCH_PLACEHOLDER_AREA
+						: strings.PICKUP_FIELD_CHECKOUT.SEARCH_CONTAINER
+								.SEARCH_PLACEHOLDER_PREDEFINED
 				}
 				handleChange={handleSearchQueryChange}
 				value={searchQuery}

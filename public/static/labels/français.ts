@@ -3523,8 +3523,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		INPUT_LABEL_COMBO: 'Point de prise en charge | {0}',
 		INPUT_PLACEHOLDER: 'Chercher un hôtel, un lieu ou une adresse',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Entrez votre adresse pour trouver un point de prise en charge à proximité.',
+			SEARCH_PLACEHOLDER_AREA:
+				'Chercher un hôtel, un lieu ou une adresse',
 			SEARCH_CLEAR_TEXT: 'Annuler',
 			PREDEFINED_LOCATIONS: '{0} lieu(x)',
 		},

@@ -3850,8 +3850,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		INPUT_PLACEHOLDER:
 			'Pesquise por hotel, ponto de referência ou endereço',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Digite seu endereço para encontrar um ponto de embarque próximo',
+			SEARCH_PLACEHOLDER_AREA:
+				'Pesquise por hotel, ponto de referência ou endereço',
 			SEARCH_CLEAR_TEXT: 'Limpar',
 			PREDEFINED_LOCATIONS: '{0} lugar(es)',
 		},

@@ -3821,8 +3821,10 @@ export const IT = {
 		INPUT_PLACEHOLDER:
 			'Cerca un hotel, un punto di riferimento o un indirizzo',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Inserisci il tuo indirizzo per trovare il punto di prelievo più vicino',
+			SEARCH_PLACEHOLDER_AREA:
+				'Cerca un hotel, un punto di riferimento o un indirizzo',
 			SEARCH_CLEAR_TEXT: 'Cancella',
 			PREDEFINED_LOCATIONS: '{0} posizione/i',
 		},

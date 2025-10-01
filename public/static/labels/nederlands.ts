@@ -3234,8 +3234,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		INPUT_LABEL_COMBO: 'Ophaallocatie | {0}',
 		INPUT_PLACEHOLDER: 'Zoeken naar hotel, bezienswaardigheid of adres',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Voer je adres in om een ophaalpunt in de buurt te vinden',
+			SEARCH_PLACEHOLDER_AREA:
+				'Zoeken naar hotel, bezienswaardigheid of adres',
 			SEARCH_CLEAR_TEXT: 'Verwijderen',
 			PREDEFINED_LOCATIONS: '{0} locatie(s)',
 		},

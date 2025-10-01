@@ -2212,8 +2212,9 @@ export const TR = {
 		INPUT_LABEL_COMBO: 'Servis hizmeti konumu | {0}',
 		INPUT_PLACEHOLDER: 'Otel, simge yapı veya adres ara',
 		SEARCH_CONTAINER: {
-			SEARCH_PLACEHOLDER:
+			SEARCH_PLACEHOLDER_PREDEFINED:
 				'Yakındaki servis hizmetini bulmak için adresinizi girin',
+			SEARCH_PLACEHOLDER_AREA: 'Otel, simge yapı veya adres ara',
 			SEARCH_CLEAR_TEXT: 'Temizle',
 			PREDEFINED_LOCATIONS: '{0} konum',
 		},
