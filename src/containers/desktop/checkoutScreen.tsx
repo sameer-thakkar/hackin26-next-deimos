@@ -24,7 +24,6 @@ import BookingEditSection from 'Components/common/bookingEditSection';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
-import NewCustomFields from 'Components/common/CustomFields';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import GroupSelection from 'Components/common/groupSelection';
 import CheckoutInformationalBanner from 'Components/common/informationalBanner';
@@ -138,6 +137,8 @@ import { strings } from 'Constants/strings';
 import Lightning from 'Static/svg/desktop/lightning.svg';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import CustomFieldsDesktop from './CustomFields';
 
 const LivePriceModal = dynamic(
 	() =>
@@ -1190,7 +1191,9 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 			!this.shouldSkipPaxSelection();
 
 		if (!this.isCombo && isUserFieldsRevampExperiment) {
-			return <NewCustomFields addExtraMargin={showPaxSelectionElem} />;
+			return (
+				<CustomFieldsDesktop addExtraMargin={showPaxSelectionElem} />
+			);
 		}
 
 		return (
