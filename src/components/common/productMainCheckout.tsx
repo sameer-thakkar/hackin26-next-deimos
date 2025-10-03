@@ -162,6 +162,13 @@ type Props = {
 	customPaymentFieldValues?: any;
 	isCardCurrencyChargeEnabled: boolean;
 	onSettingCustomPaymentFieldValue?: (...args: any[]) => any;
+	setCustomFieldValidationError?: ({
+		id,
+		customFieldValidationError,
+	}: {
+		id: string;
+		customFieldValidationError: boolean;
+	}) => void;
 	fetchUserDetails?: (...args: any[]) => any;
 	onFetchBreakup: (...args: any[]) => any;
 	onFetchSeatmapBreakup: (...args: any[]) => any;

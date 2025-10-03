@@ -7,10 +7,7 @@ import { InlineLoader } from 'Components/common/inlineLoader';
 import TimeListItem from 'Components/common/timeListItem';
 
 import { trackEvent } from 'Utils/analytics';
-import {
-	getInventoryType,
-	getSchedule,
-} from 'Utils/bookingFlowUtils';
+import { getInventoryType, getSchedule } from 'Utils/bookingFlowUtils';
 import {
 	getListingPriceFromPriceProfile,
 	getPriceTag,

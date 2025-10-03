@@ -11,7 +11,8 @@ import { useFormContext, useFormState, useWatch } from 'react-hook-form';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
-import { Box, Form, FormField, Input, Text } from '@headout/eevee';
+import { Box, Input, Text } from '@headout/eevee';
+import { Form, FormField } from '@headout/eevee/form';
 
 import { useTrackErrorEvent } from 'Containers/common/fields/useTrackErrorEvent';
 

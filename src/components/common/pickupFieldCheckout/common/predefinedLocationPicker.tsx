@@ -6,9 +6,11 @@ import { Box, Icon } from '@headout/eevee';
 
 import {
 	DEFAULT_MAP_OPTIONS,
- EVENT,	LOCATION_SOURCE,
+	EVENT,
+	LOCATION_SOURCE,
 	MAP_ID,
-	PREDEFINED_PICKER_MAP_CONTAINER_ID } from 'Components/common/pickupFieldCheckout/constants';
+	PREDEFINED_PICKER_MAP_CONTAINER_ID,
+} from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupMapContainerStyles,

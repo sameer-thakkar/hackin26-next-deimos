@@ -81,6 +81,8 @@ module.exports = async () => ({
 		'react-leaflet': '<rootDir>/__mocks__/react-leaflet.ts',
 		'@headout/eevee$':
 			'<rootDir>/node_modules/@headout/eevee/dist/index.jsx',
+		'@headout/eevee/form':
+			'<rootDir>/node_modules/@headout/eevee/dist/form.jsx',
 		'^@headout/onix/web/(.*)$':
 			'<rootDir>/node_modules/@headout/onix/dist/web/$1',
 		'@headout/aqua/src/constants/labels/english':

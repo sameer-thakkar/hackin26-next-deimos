@@ -16,11 +16,13 @@ import GenericDrawer from 'Containers/mobile/genericDrawer';
 import { isAffirmPaymentSelectedAndIneligibleFn } from 'Components/common/affirmPromotionalMessages';
 import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
+import NewCustomFields from 'Components/common/CustomFields';
 import { FlexibleCancellationToggle } from 'Components/common/flexibleCancellation/flexibleCancellationToggle';
 import { notify } from 'Components/common/notify';
 import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
 import { ProductMainCheckout as ProductMainCheckoutBase } from 'Components/common/productMainCheckout';
+import RenderOneOf from 'Components/common/renderOneOf';
 import Timer from 'Components/common/timer';
 
 import {
@@ -72,6 +74,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
 	LIVE_PRICING,
@@ -631,7 +634,13 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		);
 		const bookingDataValidity = this.validateBookingRequest();
 
-		if (!bookingDataValidity?.isValid) return;
+		if (!bookingDataValidity?.isValid) {
+			this.props.setCustomFieldValidationError?.({
+				id,
+				customFieldValidationError: true,
+			});
+			return;
+		}
 
 		if (bookingDataValidity.isValid) {
 			if (isLivePricingEnabled && !this.state.livePricingReady) {
@@ -829,6 +838,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			pricing,
 			lang,
+			isUserFieldsRevampExperiment,
 		} = this.props as any;
 
 		const { id } = product;
@@ -1004,26 +1014,39 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 						}
 					/>
 
-					<BookingUserDetails
-						profileType={profileType}
-						isCombo={(this as any).isCombo}
-						forceValidate={forceValidate}
-						addBottomSpacing={!pricePayable}
-						setVerifyEmailFieldMatchingStatus={
-							this.setVerifyEmailFieldMatchingStatus
-						}
-						setInvalidEmailCharacterErrorMessage={
-							this.setInvalidEmailCharacterErrorMessage
-						}
-						lang={lang}
+					<RenderOneOf
+						positionalConditions={[
+							product?.flowType !== BOOKING_FLOW_TYPE.COMBO &&
+								isUserFieldsRevampExperiment,
+							!(
+								product?.flowType !== BOOKING_FLOW_TYPE.COMBO &&
+								isUserFieldsRevampExperiment
+							),
+						]}
 					>
-						<PromoCode
-							id={product?.id}
-							onPromoCodeApply={this.handlePromoCodeApply}
-							onPromoCodeInputChange={onPromoCodeInputChange}
+						<NewCustomFields />
+						<BookingUserDetails
+							profileType={profileType}
 							isCombo={(this as any).isCombo}
-						/>
-					</BookingUserDetails>
+							forceValidate={forceValidate}
+							addBottomSpacing={!pricePayable}
+							setVerifyEmailFieldMatchingStatus={
+								this.setVerifyEmailFieldMatchingStatus
+							}
+							setInvalidEmailCharacterErrorMessage={
+								this.setInvalidEmailCharacterErrorMessage
+							}
+							lang={lang}
+						>
+							<PromoCode
+								id={product?.id}
+								onPromoCodeApply={this.handlePromoCodeApply}
+								onPromoCodeInputChange={onPromoCodeInputChange}
+								isCombo={(this as any).isCombo}
+							/>
+						</BookingUserDetails>
+					</RenderOneOf>
+
 					<FlexibleCancellationToggle isMobile />
 					<Conditional if={pricePayable > 0}>
 						<PaymentSection

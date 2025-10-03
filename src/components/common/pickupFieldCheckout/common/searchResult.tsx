@@ -6,8 +6,10 @@ import { Box } from '@headout/eevee';
 import Conditional from 'Components/common/conditional';
 import PickupSearchResultItem from 'Components/common/pickupFieldCheckout/common/searchResultItem';
 import {
- EVENT,	LOCATION_SOURCE,
-	PLACE_FIELDS } from 'Components/common/pickupFieldCheckout/constants';
+	EVENT,
+	LOCATION_SOURCE,
+	PLACE_FIELDS,
+} from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupResultsListMobileStyles,

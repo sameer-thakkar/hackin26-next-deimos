@@ -11,7 +11,8 @@ import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import { parsePhoneNumber } from 'libphonenumber-js';
 
-import { Box, Dropdown, Icon, Input, PhoneInput, Text } from '@headout/eevee';
+import { Box, Dropdown, Icon, Input, Text } from '@headout/eevee';
+import { PhoneInput } from '@headout/eevee/form';
 import SvgChevronDown from '@headout/onix/web/ui/chevron/stroke/ChevronDown';
 import { css, cx } from '@headout/pixie/css';
 

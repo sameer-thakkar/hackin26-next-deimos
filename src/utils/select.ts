@@ -1,10 +1,7 @@
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
 import { isHeadoutHost } from './hostUtils';
-import {
-	isHopOnHopOffFlow,
-	isSingleVariantProduct,
-} from './productUtils';
+import { isHopOnHopOffFlow, isSingleVariantProduct } from './productUtils';
 
 const EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST = [
 	BOOKING_FLOW_TYPE.SEATMAP,

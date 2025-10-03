@@ -441,7 +441,9 @@ const BookingFlowRouteScreen = ({
 			String(id) === '3023'
 		)
 			return;
-		if (!isDesktop || !hsid || hsid === HSID_DEFAULT_VALUE) return;
+
+		if (isDesktop || !hsid || hsid === HSID_DEFAULT_VALUE) return;
+
 		const isUserFieldsRevampExperiment =
 			getABTestingVariantBySandboxId(
 				EXPERIMENT_NAMES.USER_FIELDS_REVAMP,
@@ -670,20 +672,20 @@ const BookingFlowRouteScreen = ({
 
 		case BOOKING_FLOW_STAGE.CHECKOUT:
 			return isDesktop ? (
-				<CheckoutScreenDesktop
+				<CheckoutScreenDesktop isUserFieldsRevampExperiment={true} />
+			) : (
+				<CheckoutScreenMobile
 					isUserFieldsRevampExperiment={isUserFieldsRevampExperiment}
 				/>
-			) : (
-				<CheckoutScreenMobile />
 			);
 
 		case `${BOOKING_FLOW_STAGE.CHECKOUT}${BOOKING_FLOW_SUBSTAGE.PAX}`:
 			return isDesktop ? (
-				<CheckoutScreenDesktop
-					isUserFieldsRevampExperiment={isUserFieldsRevampExperiment}
-				/>
+				<CheckoutScreenDesktop isUserFieldsRevampExperiment={true} />
 			) : (
-				<CheckoutScreenMobile>
+				<CheckoutScreenMobile
+					isUserFieldsRevampExperiment={isUserFieldsRevampExperiment}
+				>
 					{/* @ts-expect-error */}
 					<SelectPaxScreenMobile isOpenDated={isOpenDated} />
 				</CheckoutScreenMobile>
