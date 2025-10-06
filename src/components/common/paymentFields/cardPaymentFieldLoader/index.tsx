@@ -1,8 +1,14 @@
-import React from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 
 import { css } from '@headout/pixie/css';
 
 import SkeletonLoader from 'Components/common/skeletonLoader';
+
+import { useVisibilityTracking } from 'Hooks/useVisibilityTracking';
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { PAYMENT_METHOD } from 'Constants/constants';
 
 // Desktop styles
 const desktopShimmerContainer = css({
@@ -39,17 +45,65 @@ const mobileShimmerContainer = css({
 interface PaymentFieldShimmerProps {
 	isMobile?: boolean;
 	showLoader: boolean;
+	paymentGatewayType?: string;
+	paymentSDKType?: string;
 }
 
 export const CardPaymentFieldLoader = ({
 	isMobile = false,
 	showLoader = false,
+	paymentGatewayType,
+	paymentSDKType,
 }: PaymentFieldShimmerProps) => {
+	const loaderRef = useRef<HTMLDivElement>(null);
+	const hasTrackedRef = useRef<boolean>(false);
+
+	// Track visibility using intersection observer
+	const { totalVisibleTime } = useVisibilityTracking({
+		ref: loaderRef,
+		isVisible: showLoader,
+	});
+
+	const sendVisibilityEvent = useCallback(() => {
+		if (totalVisibleTime > 0 && !hasTrackedRef.current) {
+			hasTrackedRef.current = true;
+
+			trackEvent({
+				eventName: 'Skeleton Loader Visible',
+				[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
+				[ANALYTICS_PROPERTIES.LOAD_TIME]: totalVisibleTime,
+				...(paymentGatewayType && {
+					[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+						paymentGatewayType,
+				}),
+				...(paymentSDKType && {
+					[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: paymentSDKType,
+				}),
+				Component: 'Card Payment',
+			});
+		}
+	}, [totalVisibleTime, paymentGatewayType, paymentSDKType]);
+
+	// Send analytics event when loader becomes hidden or component unmounts
+	useEffect(() => {
+		// Normal case: loader becomes hidden
+		if (!showLoader) {
+			sendVisibilityEvent();
+		}
+
+		// Cleanup: Track on unmount if loader was still visible
+		return () => {
+			if (showLoader) {
+				sendVisibilityEvent();
+			}
+		};
+	}, [showLoader, sendVisibilityEvent]);
+
 	if (!showLoader) return null;
 
 	if (isMobile) {
 		return (
-			<div className={mobileShimmerContainer}>
+			<div ref={loaderRef} className={mobileShimmerContainer}>
 				{/* Card number field with helper */}
 				<MobileFieldGroup helperWidth='48.2%' />
 
@@ -71,7 +125,7 @@ export const CardPaymentFieldLoader = ({
 	}
 
 	return (
-		<div className={desktopShimmerContainer}>
+		<div ref={loaderRef} className={desktopShimmerContainer}>
 			{/* Card number field */}
 			<FieldGroup
 				labelWidth='53%'

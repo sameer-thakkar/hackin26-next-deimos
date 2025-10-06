@@ -71,6 +71,7 @@ const CheckoutFlowPaymentFields = ({
 	onFieldFocusCb,
 	resetCardDetails,
 	disableSaveCardsCheckbox = false,
+	checkoutStartedLoadTime,
 }: CheckoutProps) => {
 	const [cardComponent, setCardComponent] = useState<any>(null); // Store card component for tokenization
 	const [checkoutInstance, setCheckoutInstance] = useState<any>(null);
@@ -268,6 +269,12 @@ const CheckoutFlowPaymentFields = ({
 		// Calculate load time from component mount to flow ready
 		const loadTime = performance.now() - componentMountTimeRef.current;
 
+		// Calculate effective load time (Checkout Flow SDK load time - Checkout Started load time)
+		const effectiveLoadTime =
+			checkoutStartedLoadTime !== undefined
+				? Math.max(0, loadTime - checkoutStartedLoadTime)
+				: undefined;
+
 		trackEvent({
 			eventName: 'Payment Field Iframe Loaded',
 			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: PAYMENT_METHOD.CARD,
@@ -275,6 +282,9 @@ const CheckoutFlowPaymentFields = ({
 				PAYMENT_GATEWAY_TYPE.CHECKOUT,
 			[ANALYTICS_PROPERTIES.PAYMENT_SDK_TYPE]: 'Flows',
 			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+			...(effectiveLoadTime !== undefined && {
+				[ANALYTICS_PROPERTIES.EFFECTIVE_LOAD_TIME]: effectiveLoadTime,
+			}),
 		});
 	};
 
@@ -403,6 +413,8 @@ const CheckoutFlowPaymentFields = ({
 				<CardPaymentFieldLoader
 					showLoader={shouldShowShimmer}
 					isMobile={true}
+					paymentGatewayType={PAYMENT_GATEWAY_TYPE.CHECKOUT}
+					paymentSDKType='Flows'
 				/>
 
 				<SaveCardCheckbox
@@ -429,7 +441,11 @@ const CheckoutFlowPaymentFields = ({
 					id='card-container'
 					className={flowContainerStyles}
 				>
-					<CardPaymentFieldLoader showLoader={shouldShowShimmer} />
+					<CardPaymentFieldLoader
+						showLoader={shouldShowShimmer}
+						paymentGatewayType={PAYMENT_GATEWAY_TYPE.CHECKOUT}
+						paymentSDKType='Flows'
+					/>
 				</Box>
 
 				<SaveCardCheckbox

@@ -223,6 +223,9 @@ export type TGetBookingRequestReturn = {
 type State = any;
 
 export class ProductMainCheckout extends Component<Props, State> {
+	// Track component mount time for load time measurement (initialized in componentDidMount)
+	componentMountTimeRef!: number;
+
 	state = {
 		forceValidate: false,
 		exitSurveyVisible: false,
@@ -246,9 +249,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			cardBin: '',
 		},
 		hasSentCheckoutStartedForSavedCards: false,
+		checkoutStartedLoadTime: undefined,
 	};
 
 	componentDidMount() {
+		// Initialize component mount time when component actually mounts
+		this.componentMountTimeRef = performance.now();
 		const {
 			pricing,
 			product,
@@ -892,6 +898,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 						!!booking?.isReserveNowPayLaterSelected
 					}
 					useFlow={isCheckoutFlowSDKEnabledForCard}
+					checkoutStartedLoadTime={this.state.checkoutStartedLoadTime}
 				/>
 			);
 		}
@@ -1047,6 +1054,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			}),
 		};
 
+		// Calculate load time from component mount to checkout started
+		const loadTime = performance.now() - this.componentMountTimeRef;
+
+		// Save load time in state for later use
+		this.setState({ checkoutStartedLoadTime: loadTime });
+
 		trackEvent({
 			eventName: 'Checkout Started',
 			'Tour Group ID': id,
@@ -1075,6 +1088,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			[ANALYTICS_PROPERTIES.SAVED_CARD.IS_SAVED_CARD]: isSavedCardPresent
 				? 'True'
 				: 'False',
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
 		});
 	};
 

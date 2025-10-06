@@ -102,6 +102,7 @@ export const ANALYTICS_PROPERTIES = {
 	EXPERIMENT_NAME: 'Experiment Name',
 	COMPONENT_NAME: 'Component Name',
 	LOAD_TIME: 'Load Time',
+	EFFECTIVE_LOAD_TIME: 'Effective Load Time',
 	INITIAL_STATE: 'Initial State',
 	CATEGORY: 'Category',
 	SUB_CATEGORY: 'Sub Category',

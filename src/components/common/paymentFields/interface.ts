@@ -13,6 +13,7 @@ export type CheckoutProps = {
 	onFieldFocusCb?: () => void;
 	resetCardDetails?: boolean;
 	disableSaveCardsCheckbox?: boolean;
+	checkoutStartedLoadTime?: number;
 };
 
 export type TPaymentCard = {

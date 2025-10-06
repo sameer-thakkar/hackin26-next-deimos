@@ -1151,6 +1151,7 @@ class CheckoutScreen extends ProductMainCheckoutBase {
 						!!booking?.isReserveNowPayLaterSelected
 					}
 					useFlow={isCheckoutFlowSDKEnabledForCard}
+					checkoutStartedLoadTime={this.state.checkoutStartedLoadTime}
 				/>
 			);
 		}
