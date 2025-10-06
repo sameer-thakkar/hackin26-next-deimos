@@ -10,7 +10,6 @@ import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
 import withCookies from 'HOC/withCookies';
 
-import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import { BrandLoader } from 'Components/common/brandLoader';
 import CreditsSection from 'Components/common/creditsSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
@@ -241,8 +240,6 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 			// location,
 			// currentCityCode,
 			user,
-			onUpdateAffiliateDetails,
-			currenciesMap,
 			resetPassword,
 			onResetAffiliatePassword,
 			languageCode,
@@ -258,17 +255,6 @@ class ProfilePageElements extends React.Component<ProfilePageElementsProps> {
 					<ProfileContentWrapper>
 						<CreditsSection />
 					</ProfileContentWrapper>
-				);
-			}
-			case PROFILE_PAGE_TAB.PRICE_MARKUP: {
-				return (
-					<div className='modal-content'>
-						<AffiliatesPreferences
-							user={user}
-							updateAffiliateDetails={onUpdateAffiliateDetails}
-							currenciesMap={currenciesMap}
-						/>
-					</div>
 				);
 			}
 			case PROFILE_PAGE_TAB.RESET_PASSWORD: {

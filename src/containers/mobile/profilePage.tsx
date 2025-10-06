@@ -9,17 +9,14 @@ import { css } from '@headout/pixie/css';
 
 import withCookies from 'HOC/withCookies';
 
-import AffiliatesPreferences from 'Components/common/affiliatesPreferences';
 import Conditional from 'Components/common/conditional';
 import LoadingDots from 'Components/common/loadingDots';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import LoginWrapper from 'Components/common/loginWrapper';
-import Modal from 'Components/common/modal';
 import { SavedCardCount } from 'Components/common/profileSection/savedCardSection/SavedCardCount';
 import SocialMedia from 'Components/common/socialMedia';
 import PopUpSlide from 'Components/mobile/popUpSlide';
 
-import { CrossIconSvg } from 'Assets/svg/mobile/bookingPage';
 import { GiftSvg, RightNoTailArrow } from 'Assets/svg/profilePage';
 
 import { trackEvent, trackPageView } from 'Utils/analytics';
@@ -257,10 +254,10 @@ const ProfilePageBody = styled.div`
 				margin: 0 0.4688rem;
 			}
 		}
-			&.delete-section {
-			display: 'flex', 
-			justifyContent: 'space-between'
-			}
+		&.delete-section {
+			display: flex;
+			justify-content: space-between;
+		}
 	}
 
 	.help-section {
@@ -404,8 +401,6 @@ class ProfilePageElements extends React.Component<
 		// @ts-expect-error TS(2349): This expression is not callable.
 		this.trackAccountPageOptionClicked(eventName);
 	};
-
-	getCrossIconSvg = () => <CrossIconSvg />;
 
 	getUserFirstName = (name: any) => name.split(' ')[0];
 
@@ -784,65 +779,6 @@ class ProfilePageElements extends React.Component<
 		);
 	}
 
-	getPriceMarkupModal() {
-		const { user, onUpdateAffiliateDetails, currenciesMap } = this.props;
-		const { activeModal } = this.state;
-		if (user) {
-			const { affiliateDetails } = user;
-			if (affiliateDetails && affiliateDetails.markUpEnabled) {
-				return (
-					<Modal
-						open={activeModal === PROFILE_PAGE_MODAL.MARKUP}
-						contentClassName='popup-content'
-					>
-						<div className='modal-content'>
-							<div
-								className='cross-icon'
-								onClick={this.deactivateModal}
-							>
-								{this.getCrossIconSvg()}
-							</div>
-							<AffiliatesPreferences
-								user={user}
-								updateAffiliateDetails={
-									onUpdateAffiliateDetails
-								}
-								currenciesMap={currenciesMap}
-							/>
-						</div>
-					</Modal>
-				);
-			}
-		}
-		return null;
-	}
-
-	getPriceMarkupLink = () => {
-		const { user } = this.props;
-		if (user) {
-			const { affiliateDetails } = user;
-			if (affiliateDetails && affiliateDetails.markUpEnabled) {
-				return (
-					<div
-						className='profile-page-item'
-						onClick={() =>
-							this.trackPageEventHandler(
-								ANALYTICS_EVENTS.PROFILE_PAGE.PRICE_MARKUP,
-							)
-						}
-					>
-						<div className='left-side'>
-							<span onClick={this.priceMarkupOnClick}>
-								Price Markup
-							</span>
-						</div>
-					</div>
-				);
-			}
-		}
-		return null;
-	};
-
 	getChangeCurrency = () => {
 		const { currencyCode, currentCity } = this.props;
 		if (!currentCity) {
@@ -935,22 +871,6 @@ class ProfilePageElements extends React.Component<
 		window.document.body.style.overflow = 'auto';
 	};
 
-	priceMarkupOnClick = () => {
-		const { user } = this.props;
-		if (user) {
-			const { affiliateDetails } = user;
-			if (affiliateDetails && affiliateDetails.markUpEnabled) {
-				changePageQuery({
-					[QUERY_PARAM.SELECTOR]:
-						PROFILE_PAGE_MODAL.MARKUP.toLowerCase(),
-				});
-				this.setState({
-					activeModal: PROFILE_PAGE_MODAL.MARKUP,
-				});
-			}
-		}
-	};
-
 	render() {
 		const { user, cookies, helmetFunctions, params, isUserInfoLoading } =
 			this.props;
@@ -991,7 +911,6 @@ class ProfilePageElements extends React.Component<
 					{this.getCityInfo()}
 					{this.getChangeLanguage()}
 					{this.getChangeCurrency()}
-					{this.getPriceMarkupLink()}
 					{this.getWalletInfo()}
 					{this.getSavedCardsInfo()}
 					{this.getAcounDeleteSection()}
@@ -1007,7 +926,6 @@ class ProfilePageElements extends React.Component<
 						</>
 					)}
 				</ProfilePageBody>
-				{this.getPriceMarkupModal()}
 				{this.getCurrencySelectorModal()}
 				{this.getLanguageSelectorModal()}
 			</ProfilePageWrapper>

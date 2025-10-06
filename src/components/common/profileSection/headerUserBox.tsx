@@ -318,9 +318,7 @@ class HeaderUserBox extends React.Component<
 			},
 			host,
 		} = this.props;
-		const { name, email, userProfileType, affiliateDetails } = user;
-
-		const { markUpEnabled } = affiliateDetails ?? {};
+		const { name, email, userProfileType } = user;
 
 		const langURLPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 		const isWhitelabel =
@@ -362,26 +360,6 @@ class HeaderUserBox extends React.Component<
 								</div>
 							</div>
 							<div className={'account-items'}>
-								<Conditional
-									if={
-										markUpEnabled &&
-										userProfileType ===
-											UserProfileTypes.DISTRIBUTION_PARTNER
-									}
-								>
-									<Link
-										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.PRICE_MARKUP}/`}
-										prefetch={false}
-										className='item-link account-item'
-										rel='nofollow'
-									>
-										<div className='label'>
-											<LSpan>
-												{strings.UPP_TABS.PRICE_MARKUP}
-											</LSpan>
-										</div>
-									</Link>
-								</Conditional>
 								<Conditional if={!isWhitelabel}>
 									<Link
 										href={`${langURLPrefix}/profile/${PROFILE_PAGE_TAB.BOOKING}`}
