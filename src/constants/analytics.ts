@@ -253,6 +253,7 @@ export const ANALYTICS_PROPERTIES = {
 };
 
 export const ANALYTICS_EVENTS = {
+	CATEGORY_SORTED: 'Category Sorted',
 	SELECT_PAGE_POPUP_OPENED: 'Select Page Popup Opened',
 	SELECT_PAGE_POPUP_CLOSED: 'Select Page Popup Closed',
 	SELECT_PAGE_POPUP_DATE_SELECTED: 'Select Page Popup Date Selected',
@@ -662,4 +663,11 @@ export const STORE_TYPE = {
 export const ENTITY_TYPE = {
 	COLLECTION: 'COLLECTION',
 	CITY: 'CITY',
+};
+
+export const SORT_TYPE_LABELS = {
+	RECOMMENDED: 'CP_PICKED_FOR_YOU',
+	POPULARITY: 'CP_SORT_POPULARITY',
+	PRICE_LOW_TO_HIGH: 'CP_PRICE_LOW_HIGH',
+	PRICE_HIGH_TO_LOW: 'CP_PRICE_HIGH_LOW',
 };

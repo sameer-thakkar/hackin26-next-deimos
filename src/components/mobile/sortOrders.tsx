@@ -4,9 +4,13 @@ import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
+import { trackEvent } from 'Utils/analytics';
+
+import { ANALYTICS_EVENTS, SORT_TYPE_LABELS } from 'Constants/analytics';
 import { SORT_ORDER, SORT_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
@@ -67,18 +71,22 @@ class SortOrders extends React.Component<Props> {
 	}
 
 	onPopularityClicked = () => {
+		this.trackSortEvent(SORT_TYPE_LABELS.POPULARITY);
 		this.changeFiltersTo(POPULARITY, DESC);
 	};
 
 	onRecommendedClicked = () => {
+		this.trackSortEvent(SORT_TYPE_LABELS.RECOMMENDED);
 		this.changeFiltersTo(null, null);
 	};
 
 	onPriceLowToHighClicked = () => {
+		this.trackSortEvent(SORT_TYPE_LABELS.PRICE_LOW_TO_HIGH);
 		this.changeFiltersTo(PRICE, ASC);
 	};
 
 	onPriceHighToLowClicked = () => {
+		this.trackSortEvent(SORT_TYPE_LABELS.PRICE_HIGH_TO_LOW);
 		this.changeFiltersTo(PRICE, DESC);
 	};
 
@@ -103,6 +111,14 @@ class SortOrders extends React.Component<Props> {
 
 	isPriceHighToLowOrder = () =>
 		this.getSortType() === PRICE && this.getSortOrder() === DESC;
+
+	trackSortEvent = (sortLabel: string) => {
+		trackEvent({
+			eventName: ANALYTICS_EVENTS.CATEGORY_SORTED,
+			sortType: EN[sortLabel as keyof typeof EN] || sortLabel, //TODO: change it to static labels for both mweb and dweb
+			productList: this.props.productIds || [],
+		});
+	};
 
 	render() {
 		return (

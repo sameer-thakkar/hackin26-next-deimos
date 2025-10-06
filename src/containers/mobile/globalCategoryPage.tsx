@@ -29,7 +29,7 @@ import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
 import { ChevronDownSvg } from 'Assets/svg/desktop/chevronDown';
 
-import { trackEvent, trackPageView } from 'Utils/analytics';
+import { trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
 import {
 	getBreadCrumbsForFilterViewPage,
@@ -41,7 +41,6 @@ import {
 	onEnterKeyPress,
 } from 'Utils/gen';
 import HelmetUtilities from 'Utils/helmetUtils';
-import { getStructuredFilters } from 'Utils/productUtils';
 import {
 	getBlogsByCategoryId,
 	getBlogsBySubCategoryId,
@@ -434,14 +433,6 @@ const GlobalCategoryPageElements = ({
 		});
 	};
 
-	const sendAnalyticsEvent = (filters: any) => {
-		const structuredFilters = getStructuredFilters(filters);
-		trackEvent({
-			eventName: 'Category Sorted',
-			...structuredFilters,
-		});
-	};
-
 	const onSortFiltersChanged = (sortType: any, sortOrder: any) => {
 		let newFilters = { ...filters };
 		if (!sortType || !sortOrder) {
@@ -467,7 +458,6 @@ const GlobalCategoryPageElements = ({
 		const newQueryObj = Object.assign({}, newFilters);
 		const newQuery = getStringifiedQueryFromObject(newQueryObj);
 		setPageSortingParams(newQuery);
-		sendAnalyticsEvent(newFilters);
 		// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
 		replacePageQuery(newQueryObj, false);
 		onFetchProductList({
@@ -834,6 +824,7 @@ const GlobalCategoryPageElements = ({
 							<SortOrders
 								onChange={onSortFiltersChanged}
 								filters={filters}
+								productIds={productIds}
 							/>
 						</CategoryModalContent>
 					</PopUpSlide>
