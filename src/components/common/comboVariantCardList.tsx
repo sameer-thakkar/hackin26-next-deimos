@@ -11,7 +11,10 @@ import ArrowButtonList from './arrowButtonList';
 const VariantCardSliderWrapper = styled.div<{
 	$hideLeftGradient?: boolean;
 	$hideRightGradient?: boolean;
+	$isDesktop?: boolean;
 }>`
+	${({ $isDesktop }) => !$isDesktop && 'margin: 0 -16px;'}
+	${({ $isDesktop }) => !$isDesktop && 'padding: 0 16px;'}
 	.arrow-button-wrapper {
 		top: initial;
 		bottom: 50%;
@@ -145,6 +148,7 @@ const ComboVariantCardList = ({
 
 	return (
 		<VariantCardSliderWrapper
+			$isDesktop={PlatformUtils.isDesktop()}
 			$hideLeftGradient={
 				cardsToTheRight === availableVariants.length - elementsToShow
 			}
