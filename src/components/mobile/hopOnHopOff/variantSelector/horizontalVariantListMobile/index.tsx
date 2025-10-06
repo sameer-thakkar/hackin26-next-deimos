@@ -9,10 +9,8 @@ import { Shimmer } from 'Containers/desktop/TimeList/timeList';
 import TimeList from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
-import { notify } from 'Components/common/notify';
 
 import { isTourGroupOpenDated } from 'Utils/bookingFlowUtils';
-import { getHumanReadableDate } from 'Utils/dateUtils';
 import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
@@ -142,14 +140,6 @@ export const HorizontalVariantListMobile = ({
 	};
 
 	const changeBookingDate = ({ id, date }: TBookingDateParams) => {
-		notify.show({
-			text:
-				strings.VP_DATE_CHANGED +
-				' ' +
-				getHumanReadableDate(date, lang as any, 'MMMM DD'),
-			type: 'warning',
-		});
-
 		dispatch(setBookingDate({ id, date }, false));
 	};
 

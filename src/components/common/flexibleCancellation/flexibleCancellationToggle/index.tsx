@@ -64,6 +64,7 @@ import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getSelectedInventory } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
@@ -395,7 +396,9 @@ export const FlexibleCancellationToggle = ({
 		);
 
 		const userTimezone = currentCityTimezone || dayjs.tz.guess();
-		const deadlineTimeInUserTz = deadlineTime.tz(userTimezone);
+		const deadlineTimeInUserTz = getHumanReadableTime(
+			deadlineTime.tz(userTimezone).format(),
+		);
 
 		const dateOptions: Intl.DateTimeFormatOptions = {
 			month: 'short',
@@ -409,10 +412,12 @@ export const FlexibleCancellationToggle = ({
 
 		const locale = currentLanguage || 'en';
 
-		const date = deadlineTimeInUserTz
+		if (!deadlineTimeInUserTz) return null;
+
+		const date = dayjs(deadlineTimeInUserTz)
 			.toDate()
 			.toLocaleDateString(locale, dateOptions);
-		const time = deadlineTimeInUserTz
+		const time = dayjs(deadlineTimeInUserTz)
 			.toDate()
 			.toLocaleTimeString(locale, timeOptions);
 
@@ -523,7 +528,7 @@ export const FlexibleCancellationToggle = ({
 												}}
 											>
 												{deadlineInfo.date},{' '}
-												{deadlineInfo.time}{' '}
+												{deadlineInfo.time}
 												{
 													strings
 														.FLEXIBLE_CANCELLATION

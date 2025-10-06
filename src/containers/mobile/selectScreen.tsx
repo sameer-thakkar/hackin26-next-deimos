@@ -1095,7 +1095,7 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 							>
 								{strings.formatString(
 									strings.HORIZONTAL_DATE_LIST.FOOTNOTE,
-									`${currencyCode} (${currenciesMap[currencyCode].localSymbol})`,
+									`${currencyCode} (${currenciesMap?.[currencyCode]?.localSymbol})`,
 								)}
 							</TextBlock>
 						</div>

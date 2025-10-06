@@ -29,6 +29,7 @@ import {
 	getAnalyticsFlowType,
 	getSelectedInventoryDiscount,
 } from 'Utils/bookingFlowUtils';
+import { getHumanReadableDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
@@ -54,6 +55,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { getTicketLabel } from '../airportTransfers/sharedTransfersSelectPage/classCards/utils';
+import { notify } from '../notify';
 import { ReactMarkdownRenderer } from '../reactMarkdownRenderer';
 import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
 
@@ -442,6 +444,7 @@ const VariantCard = ({
 
 	const handleNonAvailableTour = async () => {
 		const { closestAvailableStrDate } = closestAvailable;
+
 		trackEvent({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
@@ -453,6 +456,17 @@ const VariantCard = ({
 		});
 
 		if (selectedDate !== closestAvailableStrDate) {
+			notify.show({
+				text:
+					strings.VP_DATE_CHANGED +
+					' ' +
+					getHumanReadableDate(
+						closestAvailableStrDate,
+						lang as any,
+						'MMMM DD',
+					),
+				type: 'warning',
+			});
 			setClosestAvailableDate({ id, date: closestAvailableStrDate });
 		}
 
