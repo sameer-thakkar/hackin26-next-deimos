@@ -63,6 +63,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 
 	const [isCalendarOpen, setCalendarOpen] = useState(openCalendarFirst);
 	const [isInlineCalendarOpen, setInlineCalendarOpen] = useState(false);
+
 	const [isDrawerOpen, setDrawerOpen] = useState(!openCalendarFirst);
 	const [transitionType, setTransitionType] = useState('');
 	const [isTransitioning, setTransitioning] = useState(false);
@@ -192,6 +193,7 @@ const SeatmapDateTimeSelectionDrawer = ({
 	return (
 		<>
 			<SeatsSelectionOverlayWrapper
+				id='seats-selection-drawer-overlay'
 				isOpen={(isDrawerOpen || isCalendarOpen) && isOpen}
 				onClick={() => {
 					if ((!inventoryData && !transitionType) || isBroadway)

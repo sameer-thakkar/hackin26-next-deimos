@@ -5,6 +5,8 @@ import { css } from '@headout/pixie/css';
 
 import { BannerBg, TouchSvg } from 'Assets/svg/ltt/BannerBg';
 
+import { useElementPresence } from 'Hooks/useElementPresence';
+import { useResizeObserverForElement } from 'Hooks/useResizeObserver';
 import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
@@ -111,12 +113,27 @@ export const VfsBanner = ({
 }: {
 	hasSeatmapIframeLoadedOnce: boolean;
 }) => {
-	const [isVisible, setIsVisible] = useState(true);
-	const [shouldRender, setShouldRender] = useState(true);
+	const [isVisible, setIsVisible] = useState(false);
+	const [shouldRender, setShouldRender] = useState(false);
 	const isDesktop = PlatformUtils.isDesktop();
 
+	const { exists: isCalendarOpen } = useElementPresence(
+		'.calendar-main-wrapper',
+	);
+	const { element: timeDrawerElement } = useElementPresence(
+		'#seats-selection-drawer-overlay',
+	);
+	const timeDrawerHeight = useResizeObserverForElement(timeDrawerElement);
+
 	useEffect(() => {
-		if (hasSeatmapIframeLoadedOnce) {
+		// Only show banner when iframe is loaded AND calendar is closed
+		if (
+			hasSeatmapIframeLoadedOnce &&
+			!isCalendarOpen &&
+			!timeDrawerHeight
+		) {
+			setIsVisible(true);
+			setShouldRender(true);
 			const timer = setTimeout(() => {
 				setIsVisible(false);
 				// Remove from DOM after transition completes
@@ -127,7 +144,7 @@ export const VfsBanner = ({
 
 			return () => clearTimeout(timer);
 		}
-	}, [hasSeatmapIframeLoadedOnce]);
+	}, [hasSeatmapIframeLoadedOnce, isCalendarOpen, timeDrawerHeight]);
 
 	if (!shouldRender) {
 		return null;

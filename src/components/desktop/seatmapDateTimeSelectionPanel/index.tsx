@@ -113,6 +113,7 @@ const SeatMapSelectionPanel = ({
 
 	const [isCalendarOpen, setCalendarOpen] =
 		useState<boolean>(isSeatmapSelectPage);
+
 	const [isSelectPageFirstCalendar, setIsSelectPageFirstCalendar] =
 		useState<boolean>(isSeatmapSelectPage);
 	const [highlightInCalendar, setHighlightInCalendar] = useState<boolean>(
@@ -254,7 +255,9 @@ const SeatMapSelectionPanel = ({
 						}}
 						isCalendarOpen={isCalendarOpen}
 						isNarrow
-						onClickMoreDates={() => setCalendarOpen(true)}
+						onClickMoreDates={() => {
+							setCalendarOpen(true);
+						}}
 						onClose={() => {
 							setCalendarOpen(false);
 							setIsSelectPageFirstCalendar(false);
