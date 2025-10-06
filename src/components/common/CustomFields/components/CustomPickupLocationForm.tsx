@@ -3,6 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 
 import CustomPickupLocationField from 'Components/common/pickupFieldCheckout/customPickupField';
 
+import PlatformUtils from 'Utils/platformUtils';
+
 import { setTourUserDetails, setUserDetails } from 'Actions/booking';
 
 export const CustomPickupLocationForm = memo<{
@@ -20,6 +22,8 @@ export const CustomPickupLocationForm = memo<{
 		[dispatch],
 	);
 
+	const isDesktop = PlatformUtils.isDesktop();
+
 	const onSetTourUserDetails = useCallback(
 		(bookingId: number, tourId: number, userDetails: Array<any[]>) => {
 			dispatch(setTourUserDetails(bookingId, tourId, userDetails));
@@ -36,6 +40,7 @@ export const CustomPickupLocationForm = memo<{
 			onSetTourUserDetails={onSetTourUserDetails}
 			forceValidate={false}
 			isCombo={false}
+			isMobile={!isDesktop}
 		/>
 	);
 });
