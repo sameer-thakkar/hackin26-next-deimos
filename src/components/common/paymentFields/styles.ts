@@ -130,7 +130,7 @@ export const InputField = styled.div<{
 `;
 
 export const SecurityTextWrapper = styled.div`
-	margin-top: 2rem;
+	margin-top: 1rem;
 
 	@media (max-width: 768px) {
 		margin-top: 1.75rem;
