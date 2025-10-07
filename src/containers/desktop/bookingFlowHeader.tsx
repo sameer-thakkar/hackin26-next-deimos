@@ -11,6 +11,7 @@ import { getTourGroupIdFromState } from 'Components/desktop/bookingItineraryCard
 import CheckoutFlowStageDisplay from 'Components/desktop/checkoutFlowStageDisplay';
 import HelpButton from 'Components/desktop/HelpButton';
 
+import { getCityUrl } from 'Utils/cityUtils';
 import { debounce } from 'Utils/gen';
 import {
 	getBooking,
@@ -71,6 +72,7 @@ type BookingFlowHeaderElementProps = {
 	isSeatmap?: boolean;
 	lang: string;
 	isStickyHeader?: boolean;
+	cityPageURL?: string;
 };
 
 const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
@@ -107,6 +109,10 @@ const BookingFlowHeaderElement = (props: BookingFlowHeaderElementProps) => {
 			const langSuffix = lang !== 'en' ? `/${lang}` : '';
 
 			return `https://${host.replace('book.', 'www.')}${langSuffix}`;
+		}
+
+		if (props.cityPageURL) {
+			return props.cityPageURL;
 		}
 
 		return '/';
@@ -195,6 +201,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 			: '+1 347-897-0100',
 		loginConfig: getDomainConfig(state)?.['login'],
 		showHelpLink: getDomainConfig(state)?.['showHelpLink'],
+		cityPageURL: getCityUrl({
+			city: getCurrentCity(state),
+			paramLang: lang,
+		}),
 	};
 };
 
