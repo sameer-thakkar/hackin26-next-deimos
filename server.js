@@ -1,4 +1,16 @@
-require('dd-trace').init();
+require('dd-trace').init({
+	version: process.env.DD_VERSION,
+	// AppSec stack trace configuration
+	appsec: {
+		stackTrace: {
+			enabled: process.env.DD_APPSEC_STACK_TRACE_ENABLED !== 'false',
+			maxDepth:
+				parseInt(process.env.DD_APPSEC_MAX_STACK_TRACE_DEPTH) || 32,
+			maxStackTraces:
+				parseInt(process.env.DD_APPSEC_MAX_STACK_TRACES) || 2,
+		},
+	},
+});
 const express = require('express');
 const next = require('next');
 const promClient = require('prom-client');

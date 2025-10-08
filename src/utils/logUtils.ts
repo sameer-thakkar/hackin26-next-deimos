@@ -30,11 +30,35 @@ export const logWithTime = (...printStatement) => {
 
 // @ts-expect-error TS(7019): Rest parameter 'err' implicitly has an 'any[]' typ... Remove this comment to see the full error message
 export const error = (...err) => {
+	const errorObj = err[0];
+
 	if (
 		(isServer() && !isDevelopmentEnvironment()) ||
 		isProductionEnvironment()
 	) {
-		//
+		// Log errors in production server-side
+		if (isServer()) {
+			const errorData =
+				errorObj instanceof Error
+					? {
+							message: errorObj.message,
+							stack: errorObj.stack,
+							name: errorObj.name,
+					  }
+					: { raw: errorObj };
+
+			// log to console.error so dd-trace picks it up
+			// eslint-disable-next-line no-console
+			console.error({
+				level: 'error',
+				message: errorData.message,
+				stack: errorData.stack,
+				...errorData,
+			});
+		} else {
+			// Client-side production
+			console.error(...err); // eslint-disable-line no-console
+		}
 	} else {
 		console.error(...err); // eslint-disable-line no-console
 	}

@@ -12,11 +12,12 @@ const makeError = ({
 	localisedMessage,
 	metadata,
 }: any) => {
-	const error = new Error(message);
+	const errorMessage =
+		localisedMessage || message || title || strings.UNKNOWN_ERROR;
+	const error = new Error(errorMessage);
 	(error as any).url = response.url;
 	(error as any).status = response.status;
 	(error as any).code = code || `STATUS-${response.status}`;
-	error.message = message || strings.UNKNOWN_ERROR;
 	(error as any).localisedMessage = localisedMessage;
 	(error as any).title = title;
 	(error as any).metadata = metadata;

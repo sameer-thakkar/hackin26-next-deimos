@@ -48,7 +48,8 @@ const nextConfig = {
 	trailingSlash: true,
 	poweredByHeader: false,
 	productionBrowserSourceMaps:
-		process.env.NEXT_PUBLIC_NODE_ENV !== 'production',
+		process.env.NEXT_PUBLIC_NODE_ENV !== 'production' ||
+		process.env.CI_SOURCEMAPS === 'true',
 	eslint: {
 		ignoreDuringBuilds: true,
 	},
@@ -111,6 +112,11 @@ const nextConfig = {
 		];
 	},
 	webpack(config, options) {
+		// Enable source maps for server-side code in production
+		if (options.isServer && process.env.CI_SOURCEMAPS === 'true') {
+			config.devtool = 'source-map';
+		}
+
 		if (!options.isServer) {
 			config.resolve.fallback = {
 				...config.resolve.fallback,
