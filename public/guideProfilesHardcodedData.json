@@ -1,0 +1,284 @@
+{
+	"MBs": {
+		"parkguell-tickets.com": {
+			"tgids": {
+				"7563": {
+					"variantIds": ["33832"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Raul",
+					"guideIds": ["guide_1", "guide_2", "guide_3", "guide_4"],
+					"reviewIds": [
+						"review_10",
+						"review_11",
+						"review_12",
+						"review_13"
+					]
+				}
+			}
+		},
+		"barcelona-tickets.com": {
+			"tgids": {
+				"7563": {
+					"variantIds": ["33832"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Raul",
+					"guideIds": ["guide_1", "guide_2", "guide_3", "guide_4"],
+					"reviewIds": [
+						"review_10",
+						"review_11",
+						"review_12",
+						"review_13"
+					]
+				}
+			}
+		},
+		"thevaticantickets.com": {
+			"tgids": {
+				"6732": {
+					"variantIds": ["65339"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/paolo_expanded.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Paolo",
+					"guideIds": [
+						"guide_15",
+						"guide_20",
+						"guide_19",
+						"guide_18"
+					],
+					"reviewIds": [
+						"review_1",
+						"review_2",
+						"review_3",
+						"review_4"
+					]
+				}
+			}
+		},
+		"localhost": {
+			"tgids": {
+				"6732": {
+					"variantIds": ["65339"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/paolo_expanded.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Paolo",
+					"guideIds": [
+						"guide_15",
+						"guide_20",
+						"guide_19",
+						"guide_18"
+					],
+					"reviewIds": [
+						"review_1",
+						"review_2",
+						"review_3",
+						"review_4"
+					]
+				}
+			}
+		},
+		"dev-headout.com": {
+			"tgids": {
+				"6732": {
+					"variantIds": ["65339"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/paolo_expanded.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Paolo",
+					"guideIds": [
+						"guide_15",
+						"guide_20",
+						"guide_19",
+						"guide_18"
+					],
+					"reviewIds": [
+						"review_1",
+						"review_2",
+						"review_3",
+						"review_4"
+					]
+				}
+			}
+		},
+		"test-headout.com": {
+			"tgids": {
+				"6732": {
+					"variantIds": ["65339"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/paolo_expanded.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Paolo",
+					"guideIds": [
+						"guide_15",
+						"guide_20",
+						"guide_19",
+						"guide_18"
+					],
+					"reviewIds": [
+						"review_1",
+						"review_2",
+						"review_3",
+						"review_4"
+					]
+				},
+				"7563": {
+					"variantIds": ["33832"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Raul",
+					"guideIds": ["guide_1", "guide_2", "guide_3", "guide_4"],
+					"reviewIds": [
+						"review_10",
+						"review_11",
+						"review_12",
+						"review_13"
+					]
+				}
+			}
+		}
+	},
+	"guides": {
+		"guide_1": {
+			"id": "guide_1",
+			"name": "Paula",
+			"descriptors": [
+				"Guide for 14 years",
+				"Photo spots expert",
+				"Arts major"
+			],
+			"bio": "I will show you where the best photos can be taken, not only the famous ones but also quiet spots.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_2": {
+			"id": "guide_2",
+			"name": "Raul",
+			"descriptors": [
+				"Guide for 8 years",
+				"History buff",
+				"Funny stories"
+			],
+			"bio": "I taught history before this. Now the streets of Barcelona are my classroom.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/raul_expanded.png?h=248&w=398&fit=facearea&facepad=8&faceindex=3"
+		},
+		"guide_3": {
+			"id": "guide_3",
+			"name": "Pilar Gómez",
+			"descriptors": [
+				"Guide for 11 years",
+				"Barcelona local",
+				"Knows shortcuts"
+			],
+			"bio": "The views from Park Guell's terrace are amazing. Like I love pointing out the sea hiding behind the city.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/spanish_m2(1).png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_4": {
+			"id": "guide_4",
+			"name": "Alba",
+			"descriptors": [
+				"Guide for 8 years",
+				"Barcelona local",
+				"History major"
+			],
+			"bio": "I was born here & honestly can’t shut up about Barcelona. My tours feel like gossiping with a friend.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_r3kt3br3kt3br3kt.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_15": {
+			"id": "guide_15",
+			"name": "Paolo Brizzi",
+			"descriptors": [
+				"Guide for 22 years",
+				"Rome local",
+				"History major"
+			],
+			"bio": "I’ll show you the Vatican's hidden corners, with tales that you won’t find in a guidebook.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/paolo_expanded.png?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
+		},
+		"guide_18": {
+			"id": "guide_18",
+			"name": "Lucilla P. Favino ",
+			"descriptors": ["Guide for 24 years", "Arts major", "Kids love me"],
+			"bio": "I love involving children and families in my fun games so that the tour feels like an adventure!",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/lucilla_expanded.png?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
+		},
+		"guide_19": {
+			"id": "guide_19",
+			"name": "Francesco Macioci ",
+			"descriptors": [
+				"Guide for 11 years",
+				"Photo spots expert",
+				"Funny stories"
+			],
+			"bio": "I share funny anecdotes about art and history but in a friendly way, never arrogant or know-it-all.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/francesco_expanded.png?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
+		},
+		"guide_20": {
+			"id": "guide_20",
+			"name": "Ian Sutton ",
+			"descriptors": [
+				"Guide for 12 years",
+				"Foodie guide",
+				"Funny stories"
+			],
+			"bio": "I have bene in tourism all my life, first as a manager and now guide. I like to keep my tours funny.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/ian_expanded.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		}
+	},
+	"reviews": {
+		"review_1": {
+			"id": "review_1",
+			"nonCustomerName": "Andrea",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_14.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-07-01",
+			"content": "Paolo's sense of humor, knowledge about the history and art related to the Vatican and Rome made our tour unforgettable.",
+			"rating": ""
+		},
+		"review_2": {
+			"id": "review_2",
+			"nonCustomerName": "Lucy",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_2.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-06-01",
+			"content": "Ian is exceptional, very knowledgeable, competent passionate, accompanied us on the tour of the Vatican museums in Rome.",
+			"rating": ""
+		},
+		"review_3": {
+			"id": "review_3",
+			"nonCustomerName": "Matthew",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_23.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-07-01",
+			"content": "Francesco was brilliant, so enthusiastic and knew so much of the history and interesting facts to share. ",
+			"rating": ""
+		},
+		"review_4": {
+			"id": "review_4",
+			"nonCustomerName": "Biljana",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_1.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-08-01",
+			"content": "Our tour guide Lucilla was excellent. Early entry was fantastic and very well organised.",
+			"rating": ""
+		},
+		"review_10": {
+			"id": "review_10",
+			"nonCustomerName": "Juana",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_7.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "We loved every minute of our tour due to the amazing guide Paula, she was equally witty, funny, and sweet.",
+			"rating": ""
+		},
+		"review_11": {
+			"id": "review_11",
+			"nonCustomerName": "Sebastian",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_8.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "Great tour guide Raul, given loads of information, quick entry despite being really busy.",
+			"rating": ""
+		},
+		"review_12": {
+			"id": "review_12",
+			"nonCustomerName": "Brandon",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_9.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-07-01",
+			"content": "Our guide Pilar was fabulous. He is very knowledgeable and made the tour fun. The Park is amazing!",
+			"rating": ""
+		},
+		"review_13": {
+			"id": "review_13",
+			"nonCustomerName": "Fiona",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_10.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-06-01",
+			"content": "The guide Alba super good super knowledgeable, nice, kind made our experience very nice and positive.",
+			"rating": ""
+		}
+	}
+}

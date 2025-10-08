@@ -3499,6 +3499,15 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	STAY_UNTIL_CLOSING: 'Stay and explore until closing at',
 	PICKUP_DESCRIPTION:
 		'You can select your preferred pickup point on the next page.',
+	GUIDE_PROFILES: {
+		BADGE_TITLE: 'Expert guides',
+		BANNER_TITLE: 'Tap to meet our guides',
+		KNOW_MORE: 'Know more',
+		MODAL_TITLE: 'Meet the experts behind the tour',
+		MODAL_SUBTITLE:
+			'You’ll be matched with the best available guide. Meet some of them here.',
+		REVIEWS_SECTION_TITLE: 'Hear from our guests',
+	},
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
 };
 

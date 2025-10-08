@@ -3586,4 +3586,13 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	},
 	CURRENCY_TOOLTIP:
 		'Les prix sont affichés en dollars américains ($). Changez la devise ici.',
+	GUIDE_PROFILES: {
+		BADGE_TITLE: 'Expert guides',
+		BANNER_TITLE: 'Tap to meet our guides',
+		KNOW_MORE: 'Know more',
+		MODAL_TITLE: 'Meet the experts behind the tour',
+		MODAL_SUBTITLE:
+			'You’ll be matched with the best available guide. Meet some of them here.',
+		REVIEWS_SECTION_TITLE: 'Hear from our guests',
+	},
 };

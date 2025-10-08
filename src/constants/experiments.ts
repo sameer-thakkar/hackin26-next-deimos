@@ -8,9 +8,11 @@ export const VARIANTS = {
 	CITY_PAGE_REVAMPED: 'Treatment',
 	CONTROL: 'Control',
 	HIDE_SCARCITY_BOOSTERS: 'Control',
+	SHOW_GUIDE_PROFILES: 'Treatment',
 	SHOW_SCARCITY_BOOSTERS: 'Treatment',
 	TREATMENT: 'Treatment',
 };
+const GUIDE_PROFILES_EXPERIMENT = 'guide_profiles_experiment';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
 const USER_RECORDING_SCRIPT_RANDOMIZATION =
 	'user-recording-script-randomization';
@@ -21,6 +23,7 @@ const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
 
 export const EXPERIMENT_NAMES = {
 	CARD_CURRENCY_CHARGE_EXPERIMENT,
+	GUIDE_PROFILES_EXPERIMENT,
 	SCARCITY_BOOSTERS,
 	SELECT_FLOW_EXPERIMENT,
 	USER_FIELDS_REVAMP,

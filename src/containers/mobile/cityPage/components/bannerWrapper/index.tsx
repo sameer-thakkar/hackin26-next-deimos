@@ -11,8 +11,8 @@ import { getCitiesMap, getCurrentCityCode } from 'Utils/stateUtils';
 
 import { PAGE_TYPE, SEARCH_LOCATION } from 'Constants/constants';
 
-const CityBannerMWeb = dynamic(
-	/* webpackChunkName: 'CityBannerMWeb' */
+const CityBannerMweb = dynamic(
+	/* webpackChunkName: 'CityBannerMweb' */
 	() =>
 		import('@headout/espeon/components/CityBannerMweb').then(
 			mod => mod.CityBannerMweb,
@@ -27,7 +27,7 @@ export const BannerWrapper: React.FC = () => {
 	const cityDisplayName = citiesMap?.[currentCityCode]?.displayName;
 	return (
 		<>
-			<CityBannerMWeb
+			<CityBannerMweb
 				bannerUrl={bannerUrl}
 				labels={{
 					cityName: cityDisplayName,

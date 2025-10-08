@@ -14,6 +14,7 @@ import {
 	getPriceFetchingStatus,
 	getPricing,
 	getProduct,
+	getSelectPageExperimentFlow,
 } from 'Utils/stateUtils';
 
 import {
@@ -133,6 +134,11 @@ export const HorizontalVariantList = () => {
 		dispatch(setBookingTime({ id, time }, false));
 	};
 
+	const selectPageExperimentFlow = useSelector((state: any) =>
+		getSelectPageExperimentFlow(state, id),
+	);
+	const isNewSelectPage = selectPageExperimentFlow?.desktop;
+
 	return (
 		<VariantCardList
 			id={id}
@@ -153,6 +159,7 @@ export const HorizontalVariantList = () => {
 			showVariantCardForSingleVariant={isFilterPropertiesFlow(product)}
 			filterSelected={filterValue}
 			filterType={priorityFilterType}
+			isNewSelectPage={isNewSelectPage}
 		/>
 	);
 };

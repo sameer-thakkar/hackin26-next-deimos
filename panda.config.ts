@@ -27,6 +27,17 @@ export default defineConfig({
 		extend: {
 			keyframes: {
 				...keyframeTokens,
+				// todo: move these keyframes to the aqua package if guide profiles experiment scales to 100%
+				badgeSwayLeft: {
+					'0%': { transform: 'rotate(0)' },
+					'50%': { transform: 'rotate(12deg)' },
+					'100%': { transform: 'rotate(0)' },
+				},
+				badgeSwayRight: {
+					'0%': { transform: 'rotate(0)' },
+					'50%': { transform: 'rotate(-12deg)' },
+					'100%': { transform: 'rotate(0)' },
+				},
 			},
 		},
 	},

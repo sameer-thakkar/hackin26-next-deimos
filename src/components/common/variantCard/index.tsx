@@ -1,12 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import noop from 'lodash/noop';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { Button, Link } from '@headout/eevee';
+import { Box, Button, Link } from '@headout/eevee';
 import InfoCircle from '@headout/onix/web/ui/stroke/InfoCircle';
 import { css } from '@headout/pixie/css';
 
@@ -35,6 +36,7 @@ import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtil
 import PlatformUtils from 'Utils/platformUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
 import {
+	getGuideProfilesExperimentBucket,
 	getPricing,
 	getProduct,
 	getSandboxID,
@@ -46,7 +48,10 @@ import { isFreeGuidedTour } from 'Utils/tourUtils';
 import { fetchPricingForRange } from 'Thunks/pricing';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { BOOKING_FLOW_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	eligibleVariantIdsForGuideProfiles,
+} from 'Constants/constants';
 import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { TOUR_PROPERTY_TYPE } from 'Constants/sharedAirportTransfers';
 import { strings } from 'Constants/strings';
@@ -60,6 +65,16 @@ import { ReactMarkdownRenderer } from '../reactMarkdownRenderer';
 import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
 
 import VariantDescriptors from './variantDescriptors';
+
+const GuideProfilesBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'GuideProfilesBanner' */ 'Components/common/GuideProfilesBanner'
+		).then(m => m.GuideProfilesBanner),
+	{
+		ssr: false,
+	},
+);
 
 export const StyledVariantCardWrapper = styled.div<{
 	hideBody: boolean;
@@ -151,8 +166,9 @@ const PriceCTAWrapper = styled.div`
 	align-self: end;
 `;
 
-const Body = styled.div`
-	grid-row-gap: 1rem;
+const Body = styled.div<{ $showGuideProfiles: boolean }>`
+	grid-row-gap: ${({ $showGuideProfiles }) =>
+		$showGuideProfiles ? 0 : '1rem'};
 	display: grid;
 	align-items: start;
 	height: max-content;
@@ -555,6 +571,15 @@ const VariantCard = ({
 		return 'likelyToSellOut';
 	};
 
+	const resolveGuideProfilesExperiment =
+		useSelector(state => getGuideProfilesExperimentBucket(state)) ===
+		VARIANTS.SHOW_GUIDE_PROFILES;
+	const isEligibleForGuideProfiles =
+		eligibleVariantIdsForGuideProfiles.includes(variantId);
+
+	const showGuideProfiles =
+		resolveGuideProfilesExperiment && isEligibleForGuideProfiles;
+
 	return (
 		<StyledVariantCardWrapper
 			hideBody={hideVariantDetails}
@@ -693,7 +718,7 @@ const VariantCard = ({
 					(finalVariantInfo || showClosestAvailable)
 				}
 			>
-				<Body ref={contentRef}>
+				<Body ref={contentRef} $showGuideProfiles={showGuideProfiles}>
 					<Conditional if={showClosestAvailable}>
 						<NextAvailableBooster
 							handleNonAvailableTour={handleNonAvailableTour}
@@ -701,13 +726,21 @@ const VariantCard = ({
 						/>
 					</Conditional>
 					<Conditional if={isNewSelectPage && finalVariantInfo}>
-						<div
-							className={css({
-								borderTop: `1px solid`,
-								borderColor: 'semantic.dividers.dark',
-								margin: '0 -1rem',
-							})}
-						/>
+						<Box>
+							<Box
+								className={css({
+									borderTop: `1px solid`,
+									borderColor: 'semantic.dividers.dark',
+									margin: '0 -1rem',
+								})}
+							/>
+							<Conditional if={showGuideProfiles}>
+								<GuideProfilesBanner
+									productId={productId}
+									variantRanking={index + 1}
+								/>
+							</Conditional>
+						</Box>
 					</Conditional>
 					<Conditional if={finalVariantInfo}>
 						<ReactMarkdownRenderer

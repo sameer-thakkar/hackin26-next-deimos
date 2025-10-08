@@ -1415,3 +1415,9 @@ export const getSeatMapExperimentBucket = (state: any): string | undefined => {
 	}
 	return state?.experiments?.experiments?.['view_from_seats'];
 };
+
+export const getGuideProfilesExperimentBucket = (
+	state: any,
+): 'CONTROL' | 'TREATMENT' | undefined => {
+	return state?.experiments?.experiments?.['guide_profiles_experiment'];
+};

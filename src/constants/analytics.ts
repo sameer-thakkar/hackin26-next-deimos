@@ -246,6 +246,7 @@ export const ANALYTICS_PROPERTIES = {
 	PROMPT_TEXT: 'Prompt Text',
 	ERROR_TYPE: 'Error Type',
 	HAS_FREE_GT: 'Has Free GT',
+	COMPONENT: 'Component',
 	STORE_TYPE: 'Store Type',
 	REVIEW_ID: 'Review ID',
 	CURRENT_COUNT: 'Current Count',
@@ -531,6 +532,15 @@ export const ANALYTICS_EVENTS = {
 	USER_CARD_CURRENCY_CHARGE: {
 		EXPERIMENT_VIEWED: 'Experiment Viewed',
 	},
+	GUIDE_PROFILES_EXPERIMENT: {
+		GUIDE_PROFILES_POPUP_OPENED: 'Guide Profile Popup Opened',
+		GUIDE_PROFILES_POPUP_CLOSED: 'Guide Profile Popup Closed',
+		GUIDE_PROFILE_ENTRY_POINT_VIEWED: 'Guide Profile Entry Point Viewed',
+		GUIDE_PROFILE_ENTRY_POINT_CLICKED: 'Guide Profile Entry Point Clicked',
+		GUIDE_REVIEW_VIEWED: 'Guide Review Viewed',
+		GUIDE_VIEWED: 'Guide Viewed',
+		GUIDE_POPUP_COMPONENT_CLICKED: 'Guide Popup Component Clicked',
+	},
 };
 
 export const SELECT_PAGE = {
@@ -545,6 +555,9 @@ export const SELECT_PAGE = {
 	SELECT_PAGE_CTA_CLICKED: 'Select Page CTA Clicked',
 	DATE_FILTER_APPLIED: 'Date Filter Applied',
 	DRAWER_TYPE: 'Drawer Type',
+	SELECT_PAGE_NAME: 'Select Page',
+	GUIDE_IMAGE: 'Guide Image',
+	GUIDE_REVIEW: 'Guide Review',
 };
 
 //section names
