@@ -115,30 +115,6 @@ jobs:
                   RELEASE_VERSION: ${{ env.GIT_VERSION }}
                   CI_SOURCEMAPS: 'true'
 
-            - name: Upload source maps to Datadog
-              if: startsWith(github.ref, 'refs/tags/')
-              continue-on-error: true
-              run: pnpm upload-sourcemaps
-              env:
-                  DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}
-                  DD_SERVICE: next-deimos
-                  DD_ENV: ${{ matrix.env }}
-                  DD_VERSION: ${{ steps.docker_meta.outputs.version }}
-                  APP_ENV: ${{ matrix.env }}
-
-            - name: Notify Datadog upload status
-              if: startsWith(github.ref, 'refs/tags/')
-              run: |
-                  echo "✅ Source maps uploaded successfully for ${{ matrix.env }} environment"
-                  echo "📊 Service: next-deimos"
-                  echo "🏷️  Version: ${{ steps.docker_meta.outputs.version }}"
-                  echo "🌍 Environment: ${{ matrix.env }}"
-
-            - name: Clean up source maps
-              run: |
-                  find .next -name "*.map" -type f -delete
-                  echo "✅ Source maps cleaned up"
-
             - name: Check Bundle-sizes
               run: pnpm size
 
@@ -181,6 +157,36 @@ jobs:
                      -v ${{ steps.docker_meta.outputs.version || 'v-default-1.0' }} \
                      -f "./.next/static/chunks"
               if: matrix.env == 'production'
+
+            - name: Upload source maps to Datadog
+              id: datadog_upload
+              if: startsWith(github.ref, 'refs/tags/')
+              continue-on-error: true
+              run: pnpm upload-sourcemaps
+              env:
+                  DATADOG_API_KEY: ${{ secrets.DD_API_KEY }}
+                  DD_SERVICE: next-deimos
+                  DD_ENV: ${{ matrix.env }}
+                  DD_VERSION: ${{ steps.docker_meta.outputs.version }}
+                  APP_ENV: ${{ matrix.env }}
+
+
+            - name: Notify Datadog upload status
+              if: startsWith(github.ref, 'refs/tags/')
+              run: |
+                  if [ "${{ steps.datadog_upload.outcome }}" == "success" ]; then
+                    echo "✅ Source maps uploaded successfully for ${{ matrix.env }} environment"
+                  else
+                    echo "❌ Source maps upload failed for ${{ matrix.env }} environment"
+                  fi
+                  echo "📊 Service: next-deimos"
+                  echo "🏷️  Version: ${{ steps.docker_meta.outputs.version }}"
+                  echo "🌍 Environment: ${{ matrix.env }}"
+
+            - name: Clean up source maps
+              run: |
+                  find .next -name "*.map" -type f -delete
+                  echo "✅ Source maps cleaned up"
 
             - name: Prepare Node Modules required during Runtime
               run: |
