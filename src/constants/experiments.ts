@@ -40,6 +40,6 @@ export const EXPERIMENTS = {
 	[USER_FIELDS_REVAMP]: new Experiment(
 		USER_FIELDS_REVAMP,
 		[VARIANTS.CONTROL, VARIANTS.TREATMENT],
-		[90, 10],
+		[50, 50],
 	),
 };
