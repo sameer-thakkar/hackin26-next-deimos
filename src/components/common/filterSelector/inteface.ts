@@ -16,6 +16,7 @@ export type commonProps = {
 	isDesktop?: boolean;
 	couponCode?: any;
 	datePickerRef?: MutableRefObject<HTMLDivElement | null>;
+	isNewSelectPage?: boolean;
 };
 
 export type AdditionalProperty = {

@@ -49,6 +49,7 @@ export const FilterSelectorWrapper = ({
 	onClosestAvailableClick,
 	showLoading,
 	toggleAutoScrollTimeEl,
+	isNewSelectPage = false,
 }: commonProps) => {
 	const dispatch = useDispatch();
 	const [isErrorState, toggleErrorState] = useState(false);
@@ -207,12 +208,18 @@ export const FilterSelectorWrapper = ({
 	return (
 		<SelectorWrapper>
 			<div
-				className={css({
-					textStyle: 'heading.medium',
-					fontWeight: 'font.weight.500',
-					fontFamily: 'font.family.hd',
-					letterSpacing: 'ls.8',
-				})}
+				className={
+					isNewSelectPage
+						? css({
+								textStyle: 'heading.regular',
+						  })
+						: css({
+								textStyle: 'heading.medium',
+								fontWeight: 'font.weight.500',
+								fontFamily: 'font.family.hd',
+								letterSpacing: 'ls.8',
+						  })
+				}
 				data-qa-markers='select-page-language-selection-label'
 			>
 				{isGuidedTourFlow(product)

@@ -157,6 +157,7 @@ export const SelectionSection = ({
 							onClosestAvailableClick={onClosestAvailableClick}
 							showLoading={isPriceFetchForDateInProgress}
 							toggleAutoScrollTimeEl={() => {}}
+							isNewSelectPage
 						/>
 					</Box>
 				</Conditional>
