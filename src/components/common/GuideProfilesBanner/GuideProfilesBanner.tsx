@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect,useState } from 'react';
 
 import { Box, Link } from '@headout/eevee';
 import { ProductCardBadge } from '@headout/espeon/components/ProductCardBadge';
@@ -26,7 +26,15 @@ export const GuideProfilesBanner: React.FC<TGuideBanner> = ({
 	variantRanking,
 }) => {
 	const [openModal, setOpenModal] = useState(false);
-	const styles = guideBannerStyles();
+	const [isBannerVisible, setIsBannerVisible] = useState(false);
+	const styles = guideBannerStyles({ isBannerVisible });
+
+	useEffect(() => {
+		const frameId = requestAnimationFrame(() => {
+			setIsBannerVisible(true);
+		});
+		return () => cancelAnimationFrame(frameId);
+	}, []);
 
 	const currentTgidData: TGuideProfilesTgidData =
 		getGuideProfilesData(productId);

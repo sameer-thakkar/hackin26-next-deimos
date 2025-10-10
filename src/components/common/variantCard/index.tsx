@@ -174,6 +174,10 @@ const Body = styled.div<{ $showGuideProfiles: boolean }>`
 	height: max-content;
 `;
 
+const nextAvailableBoosterWrapperStyles = css({
+	marginBottom: 'space.16',
+});
+
 type INextAvailableBoosterProps = {
 	handleNonAvailableTour: () => void;
 	closestAvailable: any;
@@ -720,10 +724,18 @@ const VariantCard = ({
 			>
 				<Body ref={contentRef} $showGuideProfiles={showGuideProfiles}>
 					<Conditional if={showClosestAvailable}>
-						<NextAvailableBooster
-							handleNonAvailableTour={handleNonAvailableTour}
-							closestAvailable={closestAvailable}
-						/>
+						<Box
+							className={
+								showGuideProfiles
+									? nextAvailableBoosterWrapperStyles
+									: ''
+							}
+						>
+							<NextAvailableBooster
+								handleNonAvailableTour={handleNonAvailableTour}
+								closestAvailable={closestAvailable}
+							/>
+						</Box>
 					</Conditional>
 					<Conditional if={isNewSelectPage && finalVariantInfo}>
 						<Box>

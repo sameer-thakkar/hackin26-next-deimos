@@ -13,16 +13,26 @@ export const guideBannerStyles = sva({
 			display: 'flex',
 			flexDirection: 'row',
 			justifyContent: 'space-between',
-			height: '[58px]',
+			height: 0,
 			cursor: 'pointer',
 			'& .chevron-icon': {
-				transition: 'all 0.3s cubic-bezier(0.7, 0, 0.3, 1)',
+				transition: 'transform 0.3s cubic-bezier(0.7, 0, 0.3, 1)',
 			},
 
 			_hover: {
 				'& .chevron-icon': {
 					transform: 'translateX(2px)',
 				},
+			},
+			opacity: 0,
+			transition:
+				'height 200ms cubic-bezier(0.7, 0, 0.3, 1), opacity 200ms cubic-bezier(0.7, 0, 0.3, 1)',
+
+			// Hide all child elements of the banner while it is expanding
+			'& > *': {
+				opacity: 0,
+				transition: 'opacity 300ms cubic-bezier(0.7, 0, 0.3, 1)',
+				transitionDelay: '300ms',
 			},
 		},
 		content: {
@@ -50,6 +60,17 @@ export const guideBannerStyles = sva({
 		badge: {
 			transform: 'rotate(6deg)',
 			margin: 'token(spacing.space.8) token(spacing.space.14) token(spacing.space.6) 0',
+		},
+	},
+	variants: {
+		isBannerVisible: {
+			true: {
+				root: {
+					height: '[58px]',
+					opacity: 1,
+					'& > *': { opacity: 1 },
+				},
+			},
 		},
 	},
 });

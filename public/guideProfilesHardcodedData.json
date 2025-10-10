@@ -71,6 +71,18 @@
 						"review_3",
 						"review_4"
 					]
+				},
+				"7563": {
+					"variantIds": ["33832"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Raul",
+					"guideIds": ["guide_1", "guide_2", "guide_3", "guide_4"],
+					"reviewIds": [
+						"review_10",
+						"review_11",
+						"review_12",
+						"review_13"
+					]
 				}
 			}
 		},
@@ -91,6 +103,18 @@
 						"review_2",
 						"review_3",
 						"review_4"
+					]
+				},
+				"7563": {
+					"variantIds": ["33832"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Gemini_Generated_Image_rovy41rovy41rovy.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Raul",
+					"guideIds": ["guide_1", "guide_2", "guide_3", "guide_4"],
+					"reviewIds": [
+						"review_10",
+						"review_11",
+						"review_12",
+						"review_13"
 					]
 				}
 			}
