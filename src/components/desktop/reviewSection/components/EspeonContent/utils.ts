@@ -321,7 +321,7 @@ export const createModalConfig = ({
 export const getLabels = (strings: any) => ({
 	formatString: strings.formatString,
 	RATINGS_DISPLAY: {
-		RATINGS_COUNT: strings.RATINGS.plural,
+		REVIEWS_COUNT: strings.REVIEW_COUNT,
 	},
 	TRUST_OVERLAY: {
 		QUESTION_TEXT: strings.TRUST_TOOLTIP_HEADER,
