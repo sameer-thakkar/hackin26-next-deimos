@@ -8,6 +8,7 @@ import { HorizontalProductCardDweb } from '@headout/espeon/components/Horizontal
 import type { TProduct } from '@headout/espeon/types';
 
 import { trackEvent } from 'Utils/analytics';
+import { checkIsDexTGID } from 'Utils/dex/dexUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
 import {
 	getCity,
@@ -215,6 +216,11 @@ const FullWidthProductCardComponent = (props: Props) => {
 			overrideDescriptors={overrideDescriptors}
 			lineClampDefault={lineClampDefault}
 			disableRatingsLabel={disableRatingsLabel}
+			aiGuideBoosterText={
+				checkIsDexTGID(productId)
+					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
+					: null
+			}
 		/>
 	);
 };

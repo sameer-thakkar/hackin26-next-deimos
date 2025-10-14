@@ -50,6 +50,8 @@ import {
 import { POMPEII_CHECK_IN_URL } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { DexVoucherPageInsert } from '../dexVoucherPageInsert/dexVoucherPageInsert';
+
 import { AdditionalInformation } from './AdditionalInformation';
 import { ImageViewer } from './imageViewer';
 import type { MVoucher, TVoucherData } from './interface';
@@ -171,6 +173,9 @@ const VoucherBody = ({
 		metaData?.isChristmasRockettesVoucher ?? false;
 	const isPompeiiCheckInApplicable =
 		metaData?.isPompeiiCheckInApplicable ?? false;
+
+	const dexRedemptionDetail = metaData?.dexRedemptionDetail;
+
 	const shouldShowPaxPrice =
 		isDisneyVoucher || (multiplePage && showPaxPriceForMultiPageVoucher);
 	const paxSellingPrice =
@@ -344,6 +349,7 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
+
 			<VoucherPaxDetails
 				data-testid='qaid-voucher-pax-details'
 				className={css({ marginTop: '24px' })}
@@ -614,6 +620,12 @@ const VoucherBody = ({
 						},
 					)}
 				</div>
+			</Conditional>
+
+			<Conditional if={dexRedemptionDetail}>
+				<DexVoucherPageInsert
+					dexRedemptionDetail={dexRedemptionDetail!}
+				/>
 			</Conditional>
 
 			<Conditional

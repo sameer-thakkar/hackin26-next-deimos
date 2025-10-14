@@ -2261,7 +2261,28 @@ export const DA = {
 	STAY_UNTIL_CLOSING: 'Bliv og gå på opdagelse, indtil vi lukker kl',
 	PICKUP_DESCRIPTION:
 		'Du kan vælge dit foretrukne afhentningssted på næste side.',
-
+	DEX_AUDIOGUIDE: {
+		TITLE: 'Immersive AI audioguide for {0}',
+		SUBTITLE: 'Included with your ticket',
+		CTA_BUTTON_MOBILE: 'Download the app',
+		ON: 'on',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Download the app',
+			NOT_NOW: `I'll grab the next deal`,
+		},
+		DOWNLOAD_DEX: 'Download Dex and explore with stories, maps, & audio.',
+		COPIED: 'Copied!',
+		INVITE_CODE: 'Invite code: {0}',
+		ENTER_CODE:
+			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audioguide',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Includes immersive AI audioguide',
+		DESCRIPTOR: {
+			TITLE: 'Includes immersive AI audioguide',
+			DESCRIPTION:
+				'Download Dex for an interactive experience with stories, maps, & audio.',
+		},
+	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tryk på en plads for at se udsynet',
 		DWEB_BANNER: 'Placer markøren over en plads for at se udsynet',

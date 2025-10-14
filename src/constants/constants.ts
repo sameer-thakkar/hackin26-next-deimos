@@ -3282,3 +3282,6 @@ export const eligibleVariantIdsForGuideProfiles = [33832, 65339];
 export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
 
 export const MEXICO_COUNTRY_CODE = 'MX';
+
+export const DEX_BY_HEADOUT_LOGO_URL =
+	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo.svg';

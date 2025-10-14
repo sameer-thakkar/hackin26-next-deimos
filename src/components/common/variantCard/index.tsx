@@ -32,6 +32,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getHumanReadableDate } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
+import { checkIsDexVariant } from 'Utils/dex/dexUtils';
 import { getABTestingVariantBySandboxId } from 'Utils/experiments/experimentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import { getListingPrice } from 'Utils/pricingUtils';
@@ -60,6 +61,7 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 import { getTicketLabel } from '../airportTransfers/sharedTransfersSelectPage/classCards/utils';
+import { DexVariantInsert } from '../dex/dexVariantInsert';
 import { notify } from '../notify';
 import { ReactMarkdownRenderer } from '../reactMarkdownRenderer';
 import { VariantLevelBooster } from '../scarcityBoosters/VariantLevelBooster';
@@ -79,6 +81,7 @@ const GuideProfilesBanner = dynamic(
 export const StyledVariantCardWrapper = styled.div<{
 	hideBody: boolean;
 	$isNewSelectPage: boolean;
+	$isDexVariant?: boolean;
 }>`
 	padding: 1rem;
 	padding-bottom: 1.25rem;
@@ -96,6 +99,12 @@ export const StyledVariantCardWrapper = styled.div<{
 	&.default-auto-height {
 		grid-template-rows: 1fr auto;
 	}
+	${({ $isDexVariant }) =>
+		$isDexVariant &&
+		`
+		padding: 0;
+		padding-bottom: 1rem;
+	`}
 `;
 
 export const PriceWrapper = styled.div<{ isAvailable?: boolean }>`
@@ -146,7 +155,11 @@ const ClosestAvailableCTA = styled.div<{ $isInTitle?: boolean }>`
 	}
 `;
 
-const CardHead = styled.div<{ $hideBody: boolean; $hasDescriptors: boolean }>`
+const CardHead = styled.div<{
+	$hideBody: boolean;
+	$hasDescriptors: boolean;
+	$isDexVariant?: boolean;
+}>`
 	display: grid;
 	grid-template-rows: ${({ $hasDescriptors }) =>
 		$hasDescriptors ? 'auto auto 1fr auto' : 'auto 1fr auto'};
@@ -158,6 +171,12 @@ const CardHead = styled.div<{ $hideBody: boolean; $hasDescriptors: boolean }>`
 		position: absolute;
 		top: -12px;
 	}
+
+	${({ $isDexVariant }) =>
+		$isDexVariant &&
+		`
+		padding: 1rem 1rem 0 1rem;
+	`}
 `;
 
 const PriceCTAWrapper = styled.div`
@@ -254,6 +273,7 @@ const VariantCard = ({
 	});
 
 	const shouldShowRnplStrip = isAvailable && showRnplDescriptor;
+	const isDexVariant = checkIsDexVariant(variantId, tourId) && isAvailable;
 
 	const { width: windowWidth } = useWindowSize();
 	const showClosestAvailable =
@@ -469,7 +489,6 @@ const VariantCard = ({
 			eventName: 'Next Availability Clicked',
 			tourGroupId: id,
 		});
-
 		onClosestAvailableClick?.({
 			dateSelected: closestAvailableStrDate,
 			prevDate: closestAvailableStrDate,
@@ -589,6 +608,7 @@ const VariantCard = ({
 			hideBody={hideVariantDetails}
 			ref={tourItemRef}
 			$isNewSelectPage={isNewSelectPage}
+			$isDexVariant={isDexVariant}
 			data-variant-selected={isSelected}
 			data-qa-marker={`variant-card-${
 				isAvailable ? 'available' : 'soldout'
@@ -597,6 +617,7 @@ const VariantCard = ({
 			<CardHead
 				$hideBody={hideVariantDetails}
 				$hasDescriptors={isAvailable}
+				$isDexVariant={isDexVariant}
 			>
 				<Conditional
 					if={
@@ -647,7 +668,6 @@ const VariantCard = ({
 				<Conditional if={isAvailable}>
 					<VariantDescriptors tourId={tourId} />
 				</Conditional>
-
 				<PriceCTAWrapper>
 					<PriceWrapper isAvailable={isAvailable}>
 						<PriceBlock
@@ -723,54 +743,85 @@ const VariantCard = ({
 				}
 			>
 				<Body ref={contentRef} $showGuideProfiles={showGuideProfiles}>
-					<Conditional if={showClosestAvailable}>
+					<Box>
 						<Box
-							className={
-								showGuideProfiles
-									? nextAvailableBoosterWrapperStyles
-									: ''
-							}
+							className={css({
+								padding: isDexVariant ? '0 space.16' : '',
+							})}
 						>
-							<NextAvailableBooster
-								handleNonAvailableTour={handleNonAvailableTour}
-								closestAvailable={closestAvailable}
-							/>
-						</Box>
-					</Conditional>
-					<Conditional if={isNewSelectPage && finalVariantInfo}>
-						<Box>
-							<Box
-								className={css({
-									borderTop: `1px solid`,
-									borderColor: 'semantic.dividers.dark',
-									margin: '0 -1rem',
-								})}
-							/>
-							<Conditional if={showGuideProfiles}>
-								<GuideProfilesBanner
-									productId={productId}
-									variantRanking={index + 1}
-								/>
+							<Conditional if={showClosestAvailable}>
+								<Box
+									marginBottom='space.16'
+									className={
+										showGuideProfiles
+											? nextAvailableBoosterWrapperStyles
+											: ''
+									}
+								>
+									<NextAvailableBooster
+										handleNonAvailableTour={
+											handleNonAvailableTour
+										}
+										closestAvailable={closestAvailable}
+									/>
+								</Box>
+							</Conditional>
+							<Conditional
+								if={
+									isNewSelectPage &&
+									finalVariantInfo &&
+									!isDexVariant
+								}
+							>
+								<Box>
+									<Box
+										className={css({
+											borderTop: `1px solid`,
+											borderColor:
+												'semantic.dividers.dark',
+											margin: '0 -1rem',
+										})}
+									/>
+									<Conditional if={showGuideProfiles}>
+										<GuideProfilesBanner
+											productId={productId}
+											variantRanking={index + 1}
+										/>
+									</Conditional>
+								</Box>
 							</Conditional>
 						</Box>
-					</Conditional>
-					<Conditional if={finalVariantInfo}>
-						<ReactMarkdownRenderer
-							isFGT={isFGT}
-							markdown={finalVariantInfo}
-							hasTopBorder={!isNewSelectPage}
-							externalLinkPopupHeader={
-								variantName ? variantName : name
-							}
-							metadata={{
-								[ANALYTICS_PROPERTIES.VARIANT_NAME]:
-									variantName ?? name,
-								[ANALYTICS_PROPERTIES.VID]: variantId,
-								[ANALYTICS_PROPERTIES.LABEL]: finalVariantInfo,
-							}}
-							enableExternalLinksPopup
-						/>
-					</Conditional>
+						<Conditional if={isDexVariant}>
+							<DexVariantInsert />
+						</Conditional>
+						<Conditional if={finalVariantInfo}>
+							<Box
+								className={css({
+									padding: isDexVariant ? '0 1rem' : '',
+								})}
+							>
+								<ReactMarkdownRenderer
+									isFGT={isFGT}
+									markdown={finalVariantInfo}
+									hasTopBorder={
+										!isNewSelectPage && !isDexVariant
+									}
+									externalLinkPopupHeader={
+										variantName ? variantName : name
+									}
+									metadata={{
+										[ANALYTICS_PROPERTIES.VARIANT_NAME]:
+											variantName ?? name,
+										[ANALYTICS_PROPERTIES.VID]: variantId,
+										[ANALYTICS_PROPERTIES.LABEL]:
+											finalVariantInfo,
+									}}
+									enableExternalLinksPopup
+									hasTopPadding={!isDexVariant}
+								/>
+							</Box>
+						</Conditional>
+					</Box>
 				</Body>
 			</Conditional>
 		</StyledVariantCardWrapper>

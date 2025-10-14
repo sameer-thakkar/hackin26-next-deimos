@@ -2272,7 +2272,29 @@ export const RU = {
 	STAY_UNTIL_CLOSING: 'Оставайтесь и исследуйте до закрытия в',
 	PICKUP_DESCRIPTION:
 		'Вы можете выбрать предпочитаемый вами пункт самовывоза на следующей странице.',
-
+	DEX_AUDIOGUIDE: {
+		TITLE: 'Immersive AI audioguide for {0}',
+		SUBTITLE: 'Included with your ticket',
+		CTA_BUTTON_MOBILE: 'Download the app',
+		ON: 'on',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Download the app',
+			NOT_NOW: `I'll grab the next deal`,
+		},
+		DOWNLOAD_DEX: 'Download Dex and explore with stories, maps, & audio.',
+		COPIED: 'Copied!',
+		INVITE_CODE: 'Invite code: {0}',
+		ENTER_CODE:
+			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audioguide',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT:
+			'Включен иммерсивный аудиогид с искусственным интеллектом',
+		DESCRIPTOR: {
+			TITLE: 'Включен иммерсивный аудиогид с искусственным интеллектом',
+			DESCRIPTION:
+				'Скачай Dex, чтобы получить интерактивный опыт с историями, картами и аудио.',
+		},
+	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Нажмите на любое место чтобы проверить вид',
 		DWEB_BANNER: 'Наведите курсор на любое место чтобы увидеть вид с него',

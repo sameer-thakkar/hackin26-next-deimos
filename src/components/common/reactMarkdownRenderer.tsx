@@ -25,13 +25,13 @@ const ExternalLinkPopup = dynamic(
 	},
 );
 
-const Content = styled.div<{ $hasTopBorder: boolean }>`
+const Content = styled.div<{ $hasTopBorder: boolean; $hasTopPadding: boolean }>`
 	${({ $hasTopBorder }) =>
 		$hasTopBorder &&
 		`    border-top: 0.0625rem dashed ${colors.GREY_DS.G6};`}
 
 	margin-top: -0.25rem;
-	padding-top: 0.75rem;
+	padding-top: ${({ $hasTopPadding }) => ($hasTopPadding ? '0.75rem' : '0')};
 	color: ${colors.GREY_DS.G3};
 
 	ul {
@@ -96,6 +96,7 @@ export const ReactMarkdownRenderer = ({
 	addOnlyListStyles = false,
 	listOverideStyles,
 	isFGT = false,
+	hasTopPadding = true,
 }: {
 	markdown: string;
 	hasTopBorder?: boolean;
@@ -107,6 +108,7 @@ export const ReactMarkdownRenderer = ({
 	addOnlyListStyles?: boolean;
 	listOverideStyles?: string;
 	isFGT?: boolean;
+	hasTopPadding?: boolean;
 }) => {
 	const markdownComponents = useMemo(
 		() =>
@@ -202,7 +204,7 @@ export const ReactMarkdownRenderer = ({
 	}
 
 	return (
-		<Content $hasTopBorder={hasTopBorder}>
+		<Content $hasTopBorder={hasTopBorder} $hasTopPadding={hasTopPadding}>
 			<Conditional if={isFGT}>
 				<div className={cx('tip-nudge-text', tipNudgeText)}>
 					{strings.FREE_GT_VARIANT_INFO_HEADING}

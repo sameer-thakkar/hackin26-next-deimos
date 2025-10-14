@@ -3871,7 +3871,28 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	STAY_UNTIL_CLOSING: 'Explora hasta el cierre a las',
 	PICKUP_DESCRIPTION:
 		'Puede seleccionar su punto de recogida preferido en la página siguiente.',
-
+	DEX_AUDIOGUIDE: {
+		TITLE: 'Immersive AI audioguide for {0}',
+		SUBTITLE: 'Included with your ticket',
+		CTA_BUTTON_MOBILE: 'Download the app',
+		ON: 'on',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Download the app',
+			NOT_NOW: `I'll grab the next deal`,
+		},
+		DOWNLOAD_DEX: 'Download Dex and explore with stories, maps, & audio.',
+		COPIED: 'Copied!',
+		INVITE_CODE: 'Invite code: {0}',
+		ENTER_CODE:
+			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Incluye audioguía IA',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Incluye audioguía de IA inmersiva',
+		DESCRIPTOR: {
+			TITLE: 'Incluye audioguía de IA inmersiva',
+			DESCRIPTION:
+				'Descarga Dex para disfrutar de una experiencia interactiva con historias, mapas y audio.',
+		},
+	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Toca el asiento para comprobar su visibilidad',
 		DWEB_BANNER:

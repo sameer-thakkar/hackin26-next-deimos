@@ -23,6 +23,8 @@ const imageDomains = [
 	'static.transferz.com', // Airport transfers
 	's3.amazonaws.com',
 	'cdn-s3-open.headout.com',
+	'cdn-dex-open.headout.com',
+	'dex-tour-data.s3.ap-south-1.amazonaws.com',
 ];
 
 const withBundleAnalyzer = bundleAnalyser({

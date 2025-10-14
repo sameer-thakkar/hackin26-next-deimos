@@ -16,6 +16,7 @@ export enum ProductDescriptor {
 	FLEXIBLE_CANCELLATION = 'FLEXIBLE_CANCELLATION',
 	GROUP_SIZE = 'GROUP_SIZE',
 	BOOK_NOW_PAY_LATER = 'BOOK_NOW_PAY_LATER',
+	DEX_AUDIO_GUIDE = 'DEX_AUDIO_GUIDE',
 }
 
 export type TComboDaySchedule = {

@@ -191,6 +191,25 @@ export interface IRedemptionAddress {
 	linkedAddress: string[];
 }
 
+export interface IDexVenueDetails {
+	venueId: string;
+	title: string;
+	description: string;
+	shortDescription: string;
+	heroVideo: string;
+	heroImage: string;
+	fullVideo: string;
+	tagline: string;
+}
+export interface IDexRedemptionDetail {
+	eligible: boolean;
+	redemptionCode: string;
+	expiryDate: string;
+	venueId: string;
+	dexUrl: string;
+	venueDetails: IDexVenueDetails;
+}
+
 export interface TVoucherData {
 	bookingDetails: {
 		status: BOOKING_STATUS;
@@ -232,6 +251,7 @@ export interface TVoucherData {
 			disneyBookingId?: string;
 			isChristmasRockettesVoucher?: boolean;
 			isPompeiiCheckInApplicable?: boolean;
+			dexRedemptionDetail?: IDexRedemptionDetail | null;
 		};
 		multiplePage: boolean;
 		showPaxPriceForMultiPageVoucher: boolean;

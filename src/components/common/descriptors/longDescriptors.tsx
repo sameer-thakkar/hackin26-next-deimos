@@ -62,6 +62,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
+import { ImmersiveAiAudioGuideIcon } from '../dex/icons';
 import { FlexibleCancellationInfo } from '../flexibleCancellation/flexibleCancellationInfo';
 import { infoPopupStyles } from '../flexibleCancellation/flexibleCancellationInfo/style';
 
@@ -94,6 +95,7 @@ const DESCRIPTORS_RANKING = [
 	ProductDescriptor.FLEXIBLE_CANCELLATION,
 	ProductDescriptor.DURATION,
 	ProductDescriptor.OPERATING_HOURS,
+	ProductDescriptor.DEX_AUDIO_GUIDE,
 	ProductDescriptor.FLEXIBLE_DURATION,
 	ProductDescriptor.FREE_CANCELLATION,
 	ProductDescriptor.BOOK_NOW_PAY_LATER,
@@ -385,6 +387,13 @@ const LongDescriptors = ({
 				)?.description ||
 				strings.RESERVE_NOW_PAY_LATER
 					.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
+		},
+		DEX_AUDIO_GUIDE: {
+			icon: <ImmersiveAiAudioGuideIcon />,
+			// note - out of DS color
+			background: '#FFECE5',
+			label: strings.DEX_AUDIOGUIDE.DESCRIPTOR.TITLE,
+			subtext: strings.DEX_AUDIOGUIDE.DESCRIPTOR.DESCRIPTION,
 		},
 	};
 

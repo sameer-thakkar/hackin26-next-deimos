@@ -6,6 +6,7 @@ import type { TLanguageCode } from '@headout/aqua';
 import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
 
 import { trackEvent } from 'Utils/analytics';
+import { checkIsDexTGID } from 'Utils/dex/dexUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
 import {
 	getCity,
@@ -223,6 +224,11 @@ const CollectionProductCardComponent = (props: Props) => {
 			overrideDescriptors={overrideDescriptors}
 			onMoreInfoClick={onInfoClick ? handleMoreInfo : undefined}
 			disableRatingsLabel={disableRatingsLabel}
+			aiGuideBoosterText={
+				checkIsDexTGID(productId)
+					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
+					: null
+			}
 		/>
 	);
 };

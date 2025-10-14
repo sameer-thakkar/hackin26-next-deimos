@@ -3282,7 +3282,28 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	STAY_UNTIL_CLOSING: 'Blijf en verken tot sluitingstijd om',
 	PICKUP_DESCRIPTION:
 		'U kunt uw voorkeursopstappunt op de volgende pagina selecteren.',
-
+	DEX_AUDIOGUIDE: {
+		TITLE: 'Immersive AI audioguide for {0}',
+		SUBTITLE: 'Included with your ticket',
+		CTA_BUTTON_MOBILE: 'Download the app',
+		ON: 'on',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Download the app',
+			NOT_NOW: `I'll grab the next deal`,
+		},
+		DOWNLOAD_DEX: 'Download Dex and explore with stories, maps, & audio.',
+		COPIED: 'Copied!',
+		INVITE_CODE: 'Invite code: {0}',
+		ENTER_CODE:
+			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Inclusief AI-audiogids',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Inclusief meeslepende AI-audiogids',
+		DESCRIPTOR: {
+			TITLE: 'Inclusief meeslepende AI-audiogids',
+			DESCRIPTION:
+				'Download Dex voor een interactieve ervaring met verhalen, kaarten en audio.',
+		},
+	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER:
 			'We staan voor je klaar. Gebruik bij boekingsvragen het nummer van je boeking voor snellere service, maar elk ander nummer werkt ook.',

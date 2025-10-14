@@ -3816,7 +3816,28 @@ export const DE = {
 	STAY_UNTIL_CLOSING: 'Erkunden Sie bis zur Schließung um',
 	PICKUP_DESCRIPTION:
 		'Sie können Ihren bevorzugten Abholpunkt auf der nächsten Seite auswählen.',
-
+	DEX_AUDIOGUIDE: {
+		TITLE: 'Immersive AI audioguide for {0}',
+		SUBTITLE: 'Included with your ticket',
+		CTA_BUTTON_MOBILE: 'Download the app',
+		ON: 'on',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: 'Download the app',
+			NOT_NOW: `I'll grab the next deal`,
+		},
+		DOWNLOAD_DEX: 'Download Dex and explore with stories, maps, & audio.',
+		COPIED: 'Copied!',
+		INVITE_CODE: 'Invite code: {0}',
+		ENTER_CODE:
+			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'KI-Audioguide inklusive',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Immersiver KI-Audioguide inklusive',
+		DESCRIPTOR: {
+			TITLE: 'Immersiver KI-Audioguide inklusive',
+			DESCRIPTION:
+				'Laden Sie Dex herunter und genießen Sie ein interaktives Erlebnis mit Geschichten, Karten und Audio.',
+		},
+	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Platz antippen für Sitzplatzvorschau',
 		DWEB_BANNER: 'Mouseover für Sitzplatzvorschau',

@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -585,3 +586,16 @@ export const PageBreakHR = styled.div`
 		display: none;
 	}
 `;
+
+export const enterCodeText = css({
+	marginTop: '4px',
+});
+
+export const dexAudioGuideTitle = css({
+	marginBottom: '8px',
+	maxWidth: '270px',
+});
+
+export const dexAudioGuideSubtitle = css({
+	marginBottom: '4px',
+});
