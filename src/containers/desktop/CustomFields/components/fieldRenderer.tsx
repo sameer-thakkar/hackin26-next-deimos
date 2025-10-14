@@ -57,7 +57,6 @@ interface SearchState {
 }
 
 interface PhoneFieldProps {
-	fieldId: string;
 	error?: string;
 	fieldName: string;
 	paxIndex: number;
@@ -204,7 +203,7 @@ const DropdownField = memo<DropdownFieldProps>(
 );
 
 const PhoneField = memo<PhoneFieldProps>(
-	({ fieldId, error, fieldName, qaMarker, errorQaMarker, fieldData }) => {
+	({ error, fieldName, qaMarker, errorQaMarker, fieldData }) => {
 		const { updateField } = useFormFieldUpdater();
 		const { trigger, setValue, getValues } = useFormContext();
 		const [validationState, setValidationState] =
@@ -388,7 +387,7 @@ const PhoneField = memo<PhoneFieldProps>(
 
 		return (
 			<PhoneInput
-				id={fieldId}
+				id='phone'
 				name={fieldName}
 				ref={ref}
 				defaultCountry={defaultCountry}
@@ -561,7 +560,6 @@ export const FieldRenderer = memo<FieldRendererProps>(
 			return (
 				<PhoneField
 					fieldData={fieldData}
-					fieldId={fieldId}
 					error={error}
 					fieldName={field.name}
 					paxIndex={paxIndex}
