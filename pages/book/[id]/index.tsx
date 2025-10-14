@@ -561,8 +561,7 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			setVariantFlow({
 				id,
 				isSelectPageExperimentalFlow: {
-					mweb: showNewSelectPage,
-					desktop: showNewSelectPage,
+					[isMobile ? 'mweb' : 'desktop']: showNewSelectPage,
 				},
 			}),
 		);

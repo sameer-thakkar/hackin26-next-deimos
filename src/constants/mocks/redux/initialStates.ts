@@ -307,7 +307,7 @@ export const hifiReduxInitialState = {
 			isBookButtonLocked: false,
 			isDefaultDate: true,
 			isDefaultVariant: undefined,
-			isSelectPageExperimentalFlow: { desktop: false, mweb: false },
+			isSelectPageExperimentalFlow: { desktop: false },
 			itineraryComment: null,
 			itineraryDetails: null,
 			language: null,
@@ -416,7 +416,7 @@ export const lofiReduxInitialState = {
 			stage: null,
 			userFields: null,
 			fingerprintVisitorDetails: null,
-			isSelectPageExperimentalFlow: { desktop: false, mweb: false },
+			isSelectPageExperimentalFlow: { desktop: false },
 			comboUpsell: {
 				data: null,
 				status: {
@@ -2215,7 +2215,7 @@ export const comboReduxInitialState = {
 			stage: null,
 			userFields: null,
 			fingerprintVisitorDetails: null,
-			isSelectPageExperimentalFlow: { desktop: false, mweb: false },
+			isSelectPageExperimentalFlow: { desktop: false },
 			comboUpsell: {
 				data: null,
 				status: {
