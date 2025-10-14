@@ -1,5 +1,6 @@
 import { BOOKING_FLOW_TYPE } from 'Constants/constants';
 
+import { isTourGroupOpenDated } from './bookingFlowUtils';
 import { isHeadoutHost } from './hostUtils';
 import { isHopOnHopOffFlow, isSingleVariantProduct } from './productUtils';
 
@@ -20,9 +21,18 @@ export const checkSelectPageExperimentEligibility = ({
 }: {
 	product: any;
 	currentUrl: string;
-}) =>
-	(isSingleVariantProduct(product) &&
-		product?.flowType === BOOKING_FLOW_TYPE.NORMAL) ||
-	isHopOnHopOffFlow(product) ||
-	(isHeadoutHost(currentUrl) &&
-		!EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST.includes(product?.flowType));
+}) => {
+	const isOpenDated = isTourGroupOpenDated(product);
+
+	if (isOpenDated) {
+		return false;
+	}
+
+	return (
+		(isSingleVariantProduct(product) &&
+			product?.flowType === BOOKING_FLOW_TYPE.NORMAL) ||
+		isHopOnHopOffFlow(product) ||
+		(isHeadoutHost(currentUrl) &&
+			!EXCLUDED_FLOW_TYPES_FOR_HEADOUT_HOST.includes(product?.flowType))
+	);
+};

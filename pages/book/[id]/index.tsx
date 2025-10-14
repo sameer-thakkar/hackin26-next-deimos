@@ -550,12 +550,21 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 				currentUrl,
 			});
 
+		const shouldShowNewSelectPageIfNotEligible = () => {
+			if (isTourGroupOpenDated(product)) {
+				return false;
+			}
+			return (
+				product.flowType === BOOKING_FLOW_TYPE.NORMAL ||
+				isFilterPropertiesFlow(product) ||
+				isGuidedTourFlow(product)
+			);
+		};
+
 		const showNewSelectPage = isEligibleForSelectPageExperiment
 			? experiments[EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT] ===
 			  VARIANTS.TREATMENT
-			: product.flowType === BOOKING_FLOW_TYPE.NORMAL ||
-			  isFilterPropertiesFlow(product) ||
-			  isGuidedTourFlow(product);
+			: shouldShowNewSelectPageIfNotEligible();
 
 		store.dispatch(
 			setVariantFlow({
