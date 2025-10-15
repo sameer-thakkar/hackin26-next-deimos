@@ -266,11 +266,6 @@ const ProductCardComponent = ({
 			});
 		customHandleClick?.();
 
-		if (!isDesktop && tourId) {
-			router.push(`/tour/${tourId}`);
-			return;
-		}
-
 		!isDesktop ? router.push(clickUrl) : window.open(clickUrl, '_blank');
 	};
 
