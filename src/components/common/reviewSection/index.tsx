@@ -62,10 +62,6 @@ const ReviewSection = ({
 
 	const { reviews } = reviewsData ?? {};
 
-	const handleReviewCardCTAClick = ({ tgid }: { tgid: string }) => {
-		router.push(`/tour/${tgid}`);
-	};
-
 	useEffect(() => {
 		if (!isFirstView) return;
 
@@ -133,7 +129,6 @@ const ReviewSection = ({
 						},
 					},
 				}}
-				onCTAClick={handleReviewCardCTAClick}
 				zIndexForImageGallery={100002} // to keep above header
 				fullWidthHeading={isMobile}
 				consumer='entertainmentPageHO'
