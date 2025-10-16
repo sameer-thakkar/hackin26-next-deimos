@@ -10,7 +10,6 @@ export const viewAllLinkStyles = css({
 	alignItems: 'center',
 	display: 'flex',
 	textDecoration: 'none',
-	marginRight: 'space.8',
 });
 
 export const chevronRightIcon = css({

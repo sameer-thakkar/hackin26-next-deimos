@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { shallow } from 'zustand/shallow';
 import { COLLECTION_STORE_KEYS } from 'Zustand/slices/collectionListByCity';
 import { useZStore } from 'Zustand/ZustandProvider';
@@ -27,12 +28,20 @@ import { useAnalyticsTracking } from './hooks/useAnalyticsTracking';
 import { useCollectionEventHandlers } from './hooks/useCollectionEventHandlers';
 import { useCollectionProducts } from './hooks/useCollectionProducts';
 import { useFetchCollectionProducts } from './hooks/useFetchCollectionProducts';
+import { MIN_COLLECTIONS_TO_DISPLAY_TOP_ATTRACTIONS } from './constants';
 import {
 	pageSectionContentOverrideStyles,
 	topAttractionsSectionContainerStyles,
 } from './styles';
 import type { TProps } from './types';
 import { mapCollectionsToCardProps } from './utils';
+
+const TopExperiencesSection = dynamic(() =>
+	import(
+		/* webpackChunkName: "TopExperiencesSection" */
+		'Components/mobile/topExperiencesSection'
+	).then(module => module.TopExperiencesSection),
+);
 
 const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 	const cityCode = useSelector(getCurrentCityCode);
@@ -129,8 +138,11 @@ const TopAttractionSectionV2 = ({ onScrollIntoView, sectionTitle }: TProps) => {
 		[onScrollIntoView],
 	);
 
-	if (filteredCollections.length < 4) {
-		return null;
+	// If the number of collections is less than the minimum criteria to display top attractions, show the top experiences section as fallback for consistent UI
+	if (
+		filteredCollections.length < MIN_COLLECTIONS_TO_DISPLAY_TOP_ATTRACTIONS
+	) {
+		return <TopExperiencesSection />;
 	}
 
 	return (

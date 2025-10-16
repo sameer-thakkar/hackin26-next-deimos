@@ -1,11 +1,17 @@
 import { useCallback, useMemo } from 'react';
+import { useSelector } from 'react-redux';
+import Link from 'next/link';
 import { useZStore } from 'Zustand/ZustandProvider';
 
+import { Icon, Text } from '@headout/eevee';
 import { PageSection } from '@headout/espeon/components/common/PageSection';
+import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 
 import { getProductListParamKey } from 'Containers/mobile/cityPage/utils';
 
 import { trackEvent } from 'Utils/analytics';
+import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
+import { getWebPathString } from 'Utils/urlUtils';
 
 import {
 	ANALYTICS_EVENTS,
@@ -13,12 +19,15 @@ import {
 	ENTITY_TYPE,
 } from 'Constants/analytics';
 import { PRODUCT_CARD_TYPE } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 import { ProductCardWrapper } from './components/ProductCardWrapper';
 import { MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION } from './constants';
 import {
+	chevronRightIcon,
 	experiencesSectionProductListStyles,
 	pageSectionContentOverrideStyles,
+	viewAllLinkStyles,
 } from './styles';
 
 type TProps = {
@@ -48,6 +57,10 @@ const ExperiencesSection = ({
 	const productCardIds = useZStore(
 		state => state.productList[paramKey] || [],
 	);
+
+	const lang = useSelector(getCurrentLanguageCode);
+
+	const cityCode = useSelector(getCurrentCityCode);
 
 	const trackExperienceCardView = useCallback(
 		({
@@ -185,6 +198,33 @@ const ExperiencesSection = ({
 		trackExperienceCardClick,
 	]);
 
+	const toursLink = useMemo(
+		() =>
+			`${
+				lang && lang !== 'en' ? `/${lang}` : ''
+			}/tours/${getWebPathString(cityCode)}`,
+		[lang, cityCode],
+	);
+
+	const showMoreElement = useMemo(
+		() => (
+			<Link
+				prefetch={false}
+				href={toursLink}
+				className={viewAllLinkStyles}
+			>
+				<Text as='span'>{strings.CMN_SEE_ALL}</Text>
+				<Icon
+					svg={SvgChevronRight}
+					className={chevronRightIcon}
+					width={12}
+					height={12}
+				/>
+			</Link>
+		),
+		[toursLink],
+	);
+
 	if (productCardIds.length < MIN_EXPERIENCES_REQUIRED_TO_SHOW_SECTION) {
 		return null;
 	}
@@ -198,6 +238,7 @@ const ExperiencesSection = ({
 			title={sectionTitle}
 			data-qa-marker={`qaid-experiences-section-${sectionTitle}`}
 			data-qa-marker-title='qaid-heading-2'
+			headingRightElement={showMoreElement}
 		>
 			<div className={experiencesSectionProductListStyles}>
 				{productCards}

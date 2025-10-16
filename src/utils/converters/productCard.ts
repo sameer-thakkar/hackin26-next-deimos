@@ -1,3 +1,6 @@
+import { MediaType } from 'Zustand/entityTypes/generics';
+import type { TProduct } from 'Zustand/entityTypes/product';
+
 /**
  * Converts Product Card data object to the schema
  * compatible with FE to avoid cascading changes.
@@ -77,6 +80,58 @@ const mapNewToOldProductCard = (input: any, currentLang = 'EN') => {
 		currencyCode: input.listingPrice?.currencyCode,
 		highlights: input.content.highlights,
 		tourGroupUrl: input.urlSlug,
+	};
+};
+
+export const mapOldToNewProductCardList = (
+	input: any,
+	currentLang = 'EN',
+): TProduct => {
+	return {
+		...input,
+		id: input.id,
+		displayName: input.name,
+		medias: input.media?.productImages?.map(
+			(media: {
+				url?: string | null;
+				type?: string | null;
+				metadata?: {
+					altText?: string | null;
+					videoDuration?: number | null;
+					uploadDate?: string | null;
+				};
+			}) => ({
+				url: media.url,
+				type: media.type ?? MediaType.IMAGE,
+				metadata: {
+					altText: media.metadata?.altText,
+					videoDuration: media.metadata?.videoDuration,
+					uploadDate: media.metadata?.uploadDate,
+				},
+			}),
+		),
+		descriptors: input.microBrandInfo?.descriptors,
+		language: input.microBrandInfo?.supportedLanguages?.[0] || 'EN',
+		ratings: {
+			count:
+				input.showRatings == null ||
+				input.showRatings === undefined ||
+				input.showRatings
+					? input.ratingsCount ||
+					  input.ratingsInfo?.ratingsCount ||
+					  input.ratingCount ||
+					  0
+					: 0,
+			value: input.averageRating || input.ratingsInfo?.averageRating || 0,
+		},
+		primaryCity: {
+			displayName: input.cityDisplayName,
+			code: input.cityCode,
+		},
+		urlSlug: input.urlSlugs?.[currentLang] || input.tourGroupUrl || '',
+		content: {
+			highlights: input.highlights,
+		},
 	};
 };
 

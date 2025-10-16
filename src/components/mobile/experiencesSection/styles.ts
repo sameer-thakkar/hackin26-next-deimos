@@ -34,3 +34,13 @@ export const pageSectionContentOverrideStyles = css.raw({
 		margin: '0',
 	},
 });
+
+export const viewAllLinkStyles = css({
+	alignItems: 'center',
+	display: 'flex',
+	textDecoration: 'none',
+});
+
+export const chevronRightIcon = css({
+	marginLeft: '[0.1786rem]',
+});

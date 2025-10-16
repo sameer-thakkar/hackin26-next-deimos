@@ -1,3 +1,4 @@
+import fetch from 'Utils/fetchWrapper';
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
 
 import type { BANNERS_PLATFORM } from 'Constants/constants';

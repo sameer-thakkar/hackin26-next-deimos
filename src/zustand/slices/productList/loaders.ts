@@ -1,6 +1,9 @@
 import { fetchProductCardsByCityCode } from 'Services/products/fetchProductCardsByCity';
 import { fetchProductCardsByCollection } from 'Services/products/fetchProductCardsByCollection';
+import { fetchRecommendedProductCardsByCity } from 'Services/products/fetchRecommendedProductCardsByCity';
 import type { TStateCreator } from 'Zustand/type';
+
+import { mapOldToNewProductCardList } from 'Utils/converters/productCard';
 
 import { SORT_MODE_KEY } from 'Constants/constants';
 
@@ -60,6 +63,30 @@ export const productListStoreLoaders: TStateCreator<TProductListLoaders> = (
 		const finalKey = key ?? `${cityCode}-${sortType}-${filterType}`;
 		const { addProductList } = get();
 		addProductList(finalKey, items);
+		return { nextOffset, total, nextUrl };
+	},
+	loadRecommendedProductsByCity: async ({
+		key,
+		lang,
+		currencyParam,
+		cityCode,
+		limit,
+		sortType = SORT_MODE_KEY.RECOMMENDED,
+	}) => {
+		const result = await fetchRecommendedProductCardsByCity({
+			lang,
+			currencyParam,
+			cityCode,
+			limit,
+			sortType,
+		});
+		const { pageData } = result;
+		const { items, nextOffset, total, nextUrl } = pageData;
+		const { addProductList } = get();
+		addProductList(
+			key,
+			items.map((item: any) => mapOldToNewProductCardList(item, lang)),
+		);
 		return { nextOffset, total, nextUrl };
 	},
 });

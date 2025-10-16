@@ -4,13 +4,12 @@ import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { useZStore } from 'Zustand/ZustandProvider';
 
-import { Text } from '@headout/eevee';
+import { Icon, Text } from '@headout/eevee';
 import { PageSection } from '@headout/espeon/components/common/PageSection';
 import { HorizontalCardList } from '@headout/espeon/components/HorizontalCardList';
+import SvgChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
 
 import Conditional from 'Components/common/conditional';
-
-import { ChevronRight } from 'Assets/svg/productCard';
 
 import { trackEvent } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
@@ -96,10 +95,11 @@ export const HorizontalCityCardGallery = ({
 		>
 			<Text as='span'>{strings.CMN_SEE_ALL}</Text>
 			<Conditional if={showChevron}>
-				<ChevronRight
+				<Icon
+					svg={SvgChevronRight}
 					className={chevronRightIcon}
-					width={8.57}
-					height={8.57}
+					width={12}
+					height={12}
 				/>
 			</Conditional>
 		</Link>
