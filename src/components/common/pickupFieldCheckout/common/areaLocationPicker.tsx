@@ -100,10 +100,10 @@ export const AreaLocationPicker = ({
 
 			trackEvent({
 				eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_DESELECTED,
-				type: EVENT.TYPE.AREA,
-				source: EVENT.SOURCE.MAP,
-				view: EVENT.VIEW.MAP_VIEW,
-				location: selectedLocation,
+				[EVENT.PROPERTY.TYPE]: EVENT.TYPE.AREA,
+				[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+				[EVENT.PROPERTY.VIEW]: EVENT.VIEW.MAP_VIEW,
+				[EVENT.PROPERTY.LOCATION]: selectedLocation,
 			});
 
 			setSelectedLocation(null);

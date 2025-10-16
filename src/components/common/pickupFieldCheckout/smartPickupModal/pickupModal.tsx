@@ -6,7 +6,6 @@ import { Modal } from '@headout/espeon/components/common/Modal';
 
 import Conditional from 'Components/common/conditional';
 import SlideCommonContent from 'Components/common/pickupFieldCheckout/common/slideCommonContent';
-import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupModalBodyStyles,
@@ -22,10 +21,8 @@ import type { TPickupModalProps } from 'Components/common/pickupFieldCheckout/ty
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
-import { trackEvent } from 'Utils/analytics';
 import {
 	isAreaLocationPickup,
-	isPredefinedLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 
@@ -53,12 +50,6 @@ const PickupModal = ({
 	useEffect(() => {
 		if (showPickupSlide) {
 			modalRef?.current?.open();
-			trackEvent({
-				eventName: EVENT.NAME.SMART_PICKUPS_MODAL_OPENED,
-				type: isPredefinedLocationPickup(pickupLocationField)
-					? EVENT.TYPE.PREDEFINED
-					: EVENT.TYPE.AREA,
-			});
 		} else {
 			modalRef?.current?.close();
 			hasSetInitialLocation.current = false;

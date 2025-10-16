@@ -155,11 +155,15 @@ const ConfirmLocationContent = ({
 	const handleConfirmLocation = () => {
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_CONFIRM_CLICKED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
-			location: selectedLocation,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.LOCATION]: selectedLocation,
 		});
 		if (isCombo) {
 			handleComboConfirmLocation();
@@ -368,14 +372,16 @@ const ConfirmLocationContent = ({
 							trackEvent({
 								eventName:
 									EVENT.NAME.SMART_PICKUPS_LOCATION_CLEARED,
-								type: isAreaLocationPickup(pickupLocationField)
+								[EVENT.PROPERTY.TYPE]: isAreaLocationPickup(
+									pickupLocationField,
+								)
 									? EVENT.TYPE.AREA
 									: EVENT.TYPE.PREDEFINED,
-								source: EVENT.SOURCE.MAP,
-								view: wasMapView
+								[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+								[EVENT.PROPERTY.VIEW]: wasMapView
 									? EVENT.VIEW.MAP_VIEW
 									: EVENT.VIEW.LIST_VIEW,
-								location: selectedLocation,
+								[EVENT.PROPERTY.LOCATION]: selectedLocation,
 							});
 							setSelectedLocation(null);
 							if (isAreaLocationPickup(pickupLocationField)) {

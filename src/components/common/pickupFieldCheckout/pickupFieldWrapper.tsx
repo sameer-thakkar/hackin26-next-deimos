@@ -42,7 +42,7 @@ const PickupFieldWrapper = ({
 		if (!isOnScreen || !pickupFieldContainerRef.current) return;
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_SECTION_VIEWED,
-			isCombo: isCombo,
+			[EVENT.PROPERTY.IS_COMBO]: isCombo,
 		});
 	}, [isOnScreen]);
 

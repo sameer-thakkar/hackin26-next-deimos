@@ -217,11 +217,15 @@ const PickupSearchResult = ({
 	) => {
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_RESULT_CLICKED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			source: EVENT.SOURCE.SEARCH_PREDICTION,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.SEARCH_PREDICTION,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
 		});
 
 		const place = prediction.placePrediction?.toPlace();
@@ -315,13 +319,17 @@ const PickupSearchResult = ({
 
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_SELECTED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			source: EVENT.SOURCE.SEARCH_PREDICTION,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
-			isValid: resultType,
-			location: locationDetails,
+			[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.SEARCH_PREDICTION,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.VALIDITY]: resultType,
+			[EVENT.PROPERTY.LOCATION]: locationDetails,
 		});
 
 		setSelectedLocation(locationDetails);
@@ -334,12 +342,16 @@ const PickupSearchResult = ({
 		) {
 			trackEvent({
 				eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_DESELECTED,
-				type: isPredefinedLocationPickup(pickupLocationField)
+				[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+					pickupLocationField,
+				)
 					? EVENT.TYPE.PREDEFINED
 					: EVENT.TYPE.AREA,
-				source: EVENT.SOURCE.SEARCH_PREDEFINED,
-				view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
-				location: selectedLocation,
+				[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.SEARCH_PREDEFINED,
+				[EVENT.PROPERTY.VIEW]: wasMapView
+					? EVENT.VIEW.MAP_VIEW
+					: EVENT.VIEW.LIST_VIEW,
+				[EVENT.PROPERTY.LOCATION]: selectedLocation,
 			});
 			setSelectedLocation(null);
 			setIsSearching(false);
@@ -352,21 +364,29 @@ const PickupSearchResult = ({
 
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_RESULT_CLICKED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			source: EVENT.SOURCE.SEARCH_PREDEFINED,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.SEARCH_PREDEFINED,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
 		});
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_SELECTED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			source: EVENT.SOURCE.SEARCH_PREDEFINED,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
-			isValid: EVENT.LOCATION_VALIDITY.VALID,
-			location: location,
+			[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.SEARCH_PREDEFINED,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.VALIDITY]: EVENT.LOCATION_VALIDITY.VALID,
+			[EVENT.PROPERTY.LOCATION]: location,
 		});
 
 		if (!invalidLocation) {

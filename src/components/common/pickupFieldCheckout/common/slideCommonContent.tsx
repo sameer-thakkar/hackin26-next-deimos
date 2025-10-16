@@ -154,10 +154,14 @@ const SlideCommonContent = ({
 	const handleOnFocus = () => {
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_INITIATED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
-			view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
+			[EVENT.PROPERTY.VIEW]: wasMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
 		});
 		setIsSearchInputFocused(true);
 	};
@@ -275,13 +279,13 @@ const SlideCommonContent = ({
 									eventName:
 										EVENT.NAME
 											.SMART_PICKUPS_VIEW_LIST_CLICKED,
-									type: isAreaLocationPickup(
+									[EVENT.PROPERTY.TYPE]: isAreaLocationPickup(
 										pickupLocationField,
 									)
 										? EVENT.TYPE.AREA
 										: EVENT.TYPE.PREDEFINED,
-									source: EVENT.SOURCE.MAP,
-									location: invalidLocation,
+									[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+									[EVENT.PROPERTY.LOCATION]: invalidLocation,
 								});
 							}}
 							iconLeft={

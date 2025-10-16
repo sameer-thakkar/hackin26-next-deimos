@@ -281,11 +281,12 @@ export const PredefinedLocationPicker = ({
 				if (current?.id === location.id) {
 					trackEvent({
 						eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_DESELECTED,
-						type: EVENT.TYPE.PREDEFINED,
-						source: EVENT.SOURCE.MAP,
-						view: EVENT.VIEW.MAP_VIEW,
-						isValid: EVENT.LOCATION_VALIDITY.VALID,
-						location: selectedLocation,
+						[EVENT.PROPERTY.TYPE]: EVENT.TYPE.PREDEFINED,
+						[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+						[EVENT.PROPERTY.VIEW]: EVENT.VIEW.MAP_VIEW,
+						[EVENT.PROPERTY.VALIDITY]:
+							EVENT.LOCATION_VALIDITY.VALID,
+						[EVENT.PROPERTY.LOCATION]: selectedLocation,
 					});
 					setSelectedLocation(null);
 					selectedLocationRef.current = null;
@@ -299,11 +300,11 @@ export const PredefinedLocationPicker = ({
 				setSelectedLocation(newLoc);
 				trackEvent({
 					eventName: EVENT.NAME.SMART_PICKUPS_LOCATION_SELECTED,
-					type: EVENT.TYPE.PREDEFINED,
-					source: EVENT.SOURCE.MAP,
-					view: EVENT.VIEW.MAP_VIEW,
-					isValid: EVENT.LOCATION_VALIDITY.VALID,
-					location: newLoc,
+					[EVENT.PROPERTY.TYPE]: EVENT.TYPE.PREDEFINED,
+					[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+					[EVENT.PROPERTY.VIEW]: EVENT.VIEW.MAP_VIEW,
+					[EVENT.PROPERTY.VALIDITY]: EVENT.LOCATION_VALIDITY.VALID,
+					[EVENT.PROPERTY.LOCATION]: newLoc,
 				});
 				selectedLocationRef.current = newLoc;
 				updateAllMarkers(location.id);

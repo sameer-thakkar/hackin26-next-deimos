@@ -74,7 +74,9 @@ const PickupFieldInput = ({
 	const handlePickupFieldClick = () => {
 		trackEvent({
 			eventName: EVENT.NAME.SMART_PICKUPS_SECTION_CLICKED,
-			type: isPredefinedLocationPickup(pickupLocationField)
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
 				? EVENT.TYPE.PREDEFINED
 				: EVENT.TYPE.AREA,
 		});

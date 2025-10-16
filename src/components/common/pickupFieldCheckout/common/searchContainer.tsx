@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import { Box, Icon, Text } from '@headout/eevee';
 import ChevronRight from '@headout/onix/web/ui/chevron/stroke/ChevronRight';
@@ -16,6 +16,7 @@ import {
 import type { TSearchContainerProps } from 'Components/common/pickupFieldCheckout/types';
 
 import { useIOSNoBounceFocus } from 'Hooks/smartPickup/useIOSNoBounceFocus';
+import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import {
 	isAreaLocationPickup,
@@ -45,8 +46,11 @@ const SearchContainer = ({
 		setSearchQuery,
 		searchInputRef,
 		isSearching,
+		hasLocateOnMapTracked,
+		setHasLocateOnMapTracked,
 	} = usePickupContext();
 	const [isHeaderVisible, setIsHeaderVisible] = useState(false);
+	const locateOnMapRef = useRef<HTMLDivElement | null>(null);
 
 	useIOSNoBounceFocus(searchInputRef);
 
@@ -75,6 +79,33 @@ const SearchContainer = ({
 		) &&
 		(searchQuery.trim().length === 0 || !isSearching);
 
+	const isLocateOnMapVisible = useOnScreen({
+		ref: locateOnMapRef,
+		disconnectAfterOneIntersection: true,
+	});
+
+	useEffect(() => {
+		if (
+			isLocateOnMapVisible &&
+			shouldShowCTA &&
+			!shouldNotRenderMapUtil(pickupLocationField)
+		) {
+			if (!hasLocateOnMapTracked) {
+				setHasLocateOnMapTracked(true);
+				trackEvent({
+					eventName: EVENT.NAME.SMART_PICKUPS_LOCATE_ON_MAP_VIEWED,
+					[EVENT.PROPERTY.TYPE]: isAreaLocationPickup(
+						pickupLocationField,
+					)
+						? EVENT.TYPE.AREA
+						: EVENT.TYPE.PREDEFINED,
+					[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+					[EVENT.PROPERTY.LOCATION]: invalidLocation,
+				});
+			}
+		}
+	}, [isLocateOnMapVisible, shouldShowCTA, pickupLocationField]);
+
 	return (
 		<Conditional if={!isMapView}>
 			<Box
@@ -97,53 +128,59 @@ const SearchContainer = ({
 						<Conditional
 							if={!shouldNotRenderMapUtil(pickupLocationField)}
 						>
-							<ViewOnMapCTA
-								onClick={() => {
-									setIsMapViewUtil(
-										pickupLocationField,
-										true,
-										setIsMapView,
-										setWasMapView,
-									);
-									// This was done to clear the search query
-									// when the user clicks on the map view CTA on search results view
-									if (!invalidLocation) {
-										setSearchQuery('');
-									}
-									trackEvent({
-										eventName:
-											EVENT.NAME
-												.SMART_PICKUPS_LOCATE_ON_MAP_CLICKED,
-										type: isAreaLocationPickup(
+							<Box ref={locateOnMapRef as any}>
+								<ViewOnMapCTA
+									onClick={() => {
+										setIsMapViewUtil(
 											pickupLocationField,
-										)
-											? EVENT.TYPE.AREA
-											: EVENT.TYPE.PREDEFINED,
-										source: EVENT.SOURCE.MAP,
-										location: invalidLocation,
-									});
-								}}
-								iconRight={
-									<Icon
-										svg={ChevronRight}
-										height={12}
-										width={12}
-									/>
-								}
-								iconLeft={
-									<Icon
-										svg={MapFilled}
-										height={16}
-										width={16}
-									/>
-								}
-								text={
-									strings.PICKUP_FIELD_CHECKOUT.LOCATE_ON_MAP
-								}
-								{...(selectedLocation?.invalidLocation
-									? { linkType: 'grey1' }
-									: {})}
-							/>
+											true,
+											setIsMapView,
+											setWasMapView,
+										);
+										// This was done to clear the search query
+										// when the user clicks on the map view CTA on search results view
+										if (!invalidLocation) {
+											setSearchQuery('');
+										}
+										trackEvent({
+											eventName:
+												EVENT.NAME
+													.SMART_PICKUPS_LOCATE_ON_MAP_CLICKED,
+											[EVENT.PROPERTY.TYPE]:
+												isAreaLocationPickup(
+													pickupLocationField,
+												)
+													? EVENT.TYPE.AREA
+													: EVENT.TYPE.PREDEFINED,
+											[EVENT.PROPERTY.SOURCE]:
+												EVENT.SOURCE.MAP,
+											[EVENT.PROPERTY.LOCATION]:
+												invalidLocation,
+										});
+									}}
+									iconRight={
+										<Icon
+											svg={ChevronRight}
+											height={12}
+											width={12}
+										/>
+									}
+									iconLeft={
+										<Icon
+											svg={MapFilled}
+											height={16}
+											width={16}
+										/>
+									}
+									text={
+										strings.PICKUP_FIELD_CHECKOUT
+											.LOCATE_ON_MAP
+									}
+									{...(selectedLocation?.invalidLocation
+										? { linkType: 'grey1' }
+										: {})}
+								/>
+							</Box>
 						</Conditional>
 						<Conditional
 							if={isPredefinedLocationPickup(pickupLocationField)}

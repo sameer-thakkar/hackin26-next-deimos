@@ -22,6 +22,7 @@ interface State {
 	isLoadingLocation: boolean;
 	locationDetailsWithDistances: TPickupLocation[];
 	isSearching: boolean;
+	hasLocateOnMapTracked: boolean;
 }
 
 const initialState: State = {
@@ -41,6 +42,7 @@ const initialState: State = {
 	isLoadingLocation: false,
 	locationDetailsWithDistances: [],
 	isSearching: false,
+	hasLocateOnMapTracked: false,
 };
 
 enum ActionType {
@@ -61,6 +63,7 @@ enum ActionType {
 	SET_IS_LOADING_LOCATION = 'SET_IS_LOADING_LOCATION',
 	SET_LOCATION_DETAILS_WITH_DISTANCES = 'SET_LOCATION_DETAILS_WITH_DISTANCES',
 	SET_IS_SEARCHING = 'SET_IS_SEARCHING',
+	SET_HAS_LOCATE_ON_MAP_TRACKED = 'SET_HAS_LOCATE_ON_MAP_TRACKED',
 }
 
 type Action =
@@ -94,6 +97,10 @@ type Action =
 	  }
 	| {
 			type: ActionType.SET_IS_SEARCHING;
+			payload: boolean;
+	  }
+	| {
+			type: ActionType.SET_HAS_LOCATE_ON_MAP_TRACKED;
 			payload: boolean;
 	  };
 
@@ -144,6 +151,8 @@ const reducer = (state: State, action: Action): State => {
 			return { ...state, locationDetailsWithDistances: action.payload };
 		case ActionType.SET_IS_SEARCHING:
 			return { ...state, isSearching: action.payload };
+		case ActionType.SET_HAS_LOCATE_ON_MAP_TRACKED:
+			return { ...state, hasLocateOnMapTracked: action.payload };
 		default:
 			return state;
 	}
@@ -166,6 +175,7 @@ interface PickupContextProps extends State {
 	setIsLoadingLocation: (loading: boolean) => void;
 	setLocationDetailsWithDistances: (locations: TPickupLocation[]) => void;
 	setIsSearching: (isSearching: boolean) => void;
+	setHasLocateOnMapTracked: (tracked: boolean) => void;
 	searchInputRef: React.RefObject<HTMLInputElement>;
 }
 
@@ -225,6 +235,11 @@ export const PickupContextProvider = ({
 		});
 	const setIsSearching = (isSearching: boolean) =>
 		dispatch({ type: ActionType.SET_IS_SEARCHING, payload: isSearching });
+	const setHasLocateOnMapTracked = (tracked: boolean) =>
+		dispatch({
+			type: ActionType.SET_HAS_LOCATE_ON_MAP_TRACKED,
+			payload: tracked,
+		});
 
 	return (
 		<PickupContext.Provider
@@ -246,6 +261,7 @@ export const PickupContextProvider = ({
 				setIsLoadingLocation,
 				setLocationDetailsWithDistances,
 				setIsSearching,
+				setHasLocateOnMapTracked,
 				searchInputRef,
 			}}
 		>

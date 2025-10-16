@@ -57,12 +57,14 @@ const SearchInput = ({
 		if (searchQuery.length > 0) {
 			trackEvent({
 				eventName: EVENT.NAME.SMART_PICKUPS_SEARCH_CLEARED,
-				type: isAreaLocationPickup(pickupLocationField)
+				[EVENT.PROPERTY.TYPE]: isAreaLocationPickup(pickupLocationField)
 					? EVENT.TYPE.AREA
 					: EVENT.TYPE.PREDEFINED,
-				source: EVENT.SOURCE.MAP,
-				view: wasMapView ? EVENT.VIEW.MAP_VIEW : EVENT.VIEW.LIST_VIEW,
-				location: invalidLocation,
+				[EVENT.PROPERTY.SOURCE]: EVENT.SOURCE.MAP,
+				[EVENT.PROPERTY.VIEW]: wasMapView
+					? EVENT.VIEW.MAP_VIEW
+					: EVENT.VIEW.LIST_VIEW,
+				[EVENT.PROPERTY.LOCATION]: invalidLocation,
 			});
 
 			setSearchQuery('');
