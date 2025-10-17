@@ -57,7 +57,7 @@ export const OnlyPriceSummary = ({
 		selectedVariantId: getSelectedVariantId(state, productID),
 	}));
 
-	const getPriceAndDiscount = useGetPriceAndDiscount();
+	const getPriceAndDiscount = useGetPriceAndDiscount({ productID });
 
 	const { variants = [] } = product ?? {};
 
