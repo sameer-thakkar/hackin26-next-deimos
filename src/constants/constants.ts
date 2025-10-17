@@ -3286,3 +3286,5 @@ export const MEXICO_COUNTRY_CODE = 'MX';
 
 export const DEX_BY_HEADOUT_LOGO_URL =
 	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo.svg';
+
+export const HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS = [37513];

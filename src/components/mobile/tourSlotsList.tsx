@@ -17,7 +17,10 @@ import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { getDomainConfig, getProduct } from 'Utils/stateUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { INVENTORY_TYPE } from 'Constants/constants';
+import {
+	HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS,
+	INVENTORY_TYPE,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -294,8 +297,15 @@ class TourSlotsList extends TourSlotsListBase {
 	};
 
 	getTourSlotsComponents() {
-		return (this as any).sortedTourSlotsProps.map(
-			(tourSlotsProps: any, index: any) => {
+		return (this as any).sortedTourSlotsProps
+			.filter((tourSlotsProps: any) =>
+				HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS.includes(
+					Number((this as any).props.id),
+				)
+					? this.isTourAvailableAtFilteredTime(tourSlotsProps)
+					: true,
+			)
+			.map((tourSlotsProps: any, index: any) => {
 				const {
 					// @ts-expect-error
 					id,
@@ -329,8 +339,7 @@ class TourSlotsList extends TourSlotsListBase {
 						pricing={pricing}
 					/>
 				);
-			},
-		);
+			});
 	}
 
 	render() {

@@ -8,6 +8,8 @@ import {
 import { takeOutKeys } from 'Utils/gen';
 import { getListingPriceFromInventory } from 'Utils/pricingUtils';
 
+import { HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS } from 'Constants/constants';
+
 import SvgTourSlotComponent from './svgTourSlotComponent';
 
 type Props = {
@@ -24,6 +26,15 @@ type Props = {
 	onRemoveClickedTour: (...args: any[]) => any;
 	onTourItemClick: (...args: any[]) => any;
 };
+
+interface AvailableTour {
+	id: string;
+	variantId: string;
+	isAvailable: boolean;
+	nextAvailable: any;
+	tour: any;
+	inventory: any;
+}
 
 class SvgTourSlotList extends React.Component<Props> {
 	getToursHTML = (
@@ -86,10 +97,8 @@ class SvgTourSlotList extends React.Component<Props> {
 	getTourList = (pricing: any, selectedDate: any, selectedTime: any) => {
 		const { inventoryMapByDateTime, tourMap } = pricing;
 		const allKeys = takeOutKeys(tourMap);
-		// @ts-expect-error TS(7034): Variable 'availableTours' implicitly has type 'any... Remove this comment to see the full error message
-		const availableTours = [];
-		// @ts-expect-error TS(7034): Variable 'unavailableTours' implicitly has type 'a... Remove this comment to see the full error message
-		const unavailableTours = [];
+		const availableTours: AvailableTour[] = [];
+		const unavailableTours: AvailableTour[] = [];
 		if (selectedDate && selectedTime) {
 			const filteredInventoryByTime = inventoryMapByDateTime?.[
 				selectedDate
@@ -111,7 +120,6 @@ class SvgTourSlotList extends React.Component<Props> {
 					});
 				});
 			}
-			// @ts-expect-error TS(7005): Variable 'availableTours' implicitly has an 'any[]... Remove this comment to see the full error message
 			const availableToursKeys = availableTours.map(tour => tour.id);
 			const unavailableToursKeys = allKeys.filter(
 				x => !availableToursKeys.includes(x),
@@ -140,11 +148,17 @@ class SvgTourSlotList extends React.Component<Props> {
 				});
 			});
 		}
-		// @ts-expect-error TS(7005): Variable 'availableTours' implicitly has an 'any[]... Remove this comment to see the full error message
-		return this.sortTourListByPrice(availableTours).concat(
-			// @ts-expect-error TS(7005): Variable 'unavailableTours' implicitly has an 'any... Remove this comment to see the full error message
-			this.sortTourListById(unavailableTours),
-		);
+		if (
+			HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS.includes(
+				Number(this.props.product?.id),
+			)
+		) {
+			return this.sortTourListByPrice(availableTours);
+		} else {
+			return this.sortTourListByPrice(availableTours).concat(
+				this.sortTourListById(unavailableTours),
+			);
+		}
 	};
 
 	getNextDatesAvailable = (id: any) => {
