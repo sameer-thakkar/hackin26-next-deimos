@@ -161,11 +161,12 @@ export const GuideProfilesModal = ({
 
 	return (
 		<Modal
-			smallCloseIcon={true}
 			onClose={closeModal}
 			ref={modalRef}
 			showCloseIcon
 			contentClassName={styles.root}
+			closeButtonSize='small'
+			modalBorderRadius='12'
 		>
 			{mainContent}
 		</Modal>

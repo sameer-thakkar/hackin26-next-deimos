@@ -14,7 +14,6 @@ export const guideProfilesModalStyles = sva({
 		root: {
 			width: '[543px]',
 			height: '[566px]',
-			borderRadius: 'radius.12 !important',
 		},
 		sectionTitle: {
 			color: 'core.grey.900',
