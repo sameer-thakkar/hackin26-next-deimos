@@ -2299,7 +2299,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	REQUEST_FAILED: 'Request failed',
 	WERE_DELETION_INITIATE_REQUEST:
 		'We were unable to initiate your deletion request due to an error. Please write to us at privacy@headout.com to initiate the deletion manually',
-	DELETE_ACCOUNT: 'Delete Account',
+	DELETE_ACCOUNT: 'Delete account',
 	I_WILL_STAY: `I'll stay`,
 	DELETE: 'Delete',
 	CANCEL: 'Cancel',

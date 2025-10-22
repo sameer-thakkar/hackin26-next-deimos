@@ -12,7 +12,7 @@ import enhanceWithClickOutside from 'Components/common/outsideClickHoc';
 import { ViewSavedCard } from 'Components/common/profileSection/savedCardSection/viewSavedCard';
 
 import { trackEvent } from 'Utils/analytics';
-import { convertibleFormatPrice, truncateWithEllipsis } from 'Utils/gen';
+import { convertibleFormatPrice } from 'Utils/gen';
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
 import { getRandomImage } from 'Utils/reviewUtils';
 import { getDomainConfig, getHost } from 'Utils/stateUtils';
@@ -131,11 +131,10 @@ const HeaderUserBoxWrapper = styled.div`
 				}
 
 				.user-email {
-					width: 100%;
-
-					span {
-						color: ${colors.GREY['9A']};
-					}
+					max-width: 14.44rem;
+					overflow: hidden;
+					text-overflow: ellipsis;
+					color: ${colors.GREY['9A']};
 				}
 			}
 
@@ -350,12 +349,7 @@ class HeaderUserBox extends React.Component<
 										<span>{name}</span>
 									</div>
 									<div className='user-email'>
-										<span>
-											{truncateWithEllipsis({
-												text: email,
-												limit: 21,
-											})}
-										</span>
+										<span>{email}</span>
 									</div>
 								</div>
 							</div>

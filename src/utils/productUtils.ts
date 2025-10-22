@@ -1424,7 +1424,7 @@ export const getCancellationPolicyContent = ({
 	booking = {},
 	bookingId = null,
 }) => `
-	<h2>${capitalizeFirstLetter(strings.CANCELLATION_POLICY_HEADING)}</h2>
+	<h2>${strings.CANCELLATION_POLICY_HEADING}</h2>
 	<p>${getCancellationPolicyString({
 		cancellationPolicy,
 		reschedulePolicy,
