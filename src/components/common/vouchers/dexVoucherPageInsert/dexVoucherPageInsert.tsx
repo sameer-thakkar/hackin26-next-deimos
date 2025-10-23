@@ -241,7 +241,7 @@ export const DexVoucherPageInsert = (props: IDexVoucherPageInsertProps) => {
 					borderTop='1px dashed'
 					borderColor='core.grey.300'
 				/>
-				<Box display='flex' gap='12px'>
+				<Box display='flex' gap='12px' flexWrap='wrap'>
 					{DEX_REDEMPTION_INSTRUCTIONS.map(instruction => (
 						<Box key={instruction.id} display='flex' gap='6px'>
 							<Image
