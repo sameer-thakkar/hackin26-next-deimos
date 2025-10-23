@@ -162,13 +162,11 @@ export const ComboVariantCard = ({
 				as={'button'}
 				variant={!selected ? 'secondary' : 'tertiary'}
 				size='small'
-				primaryText={
-					!selected
-						? capitalizeFirstLetter(
-								strings.CMN_SELECT.toLowerCase(),
-						  )
-						: ''
-				}
+				primaryText={capitalizeFirstLetter(
+					selected
+						? strings.SELECTED
+						: strings.CMN_SELECT.toLowerCase(),
+				)}
 				icon={
 					selected ? (
 						<TickSvg
