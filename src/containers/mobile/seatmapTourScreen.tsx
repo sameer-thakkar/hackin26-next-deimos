@@ -136,6 +136,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 						.onDeleteSeatFromSelectedSeatsValidationDetails
 				}
 				bookingFlowMountTime={(this.props as any).bookingFlowMountTime}
+				setPaymentError={(this.props as any).setPaymentError}
 			/>
 		);
 		render() {

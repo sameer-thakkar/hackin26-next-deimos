@@ -12,7 +12,8 @@ export const DateTimeWrapper = styled.div<{
 	white-space: nowrap;
 	display: flex;
 	align-items: center;
-	justify-content: center;
+	justify-content: ${({ openDateTimeDrawerOnClick }) =>
+		openDateTimeDrawerOnClick ? 'center' : 'flex-start'};
 	svg {
 		margin-right: 0.375rem;
 	}

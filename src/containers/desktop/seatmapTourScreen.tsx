@@ -130,6 +130,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 				}
 				host={(this.props as any).host}
 				bookingFlowMountTime={(this.props as any).bookingFlowMountTime}
+				setPaymentError={(this.props as any).setPaymentError}
 			/>
 		);
 
