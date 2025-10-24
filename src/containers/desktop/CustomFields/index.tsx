@@ -22,6 +22,7 @@ import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { trackCheckoutFieldAdded } from 'Utils/analytics';
+import { getUserFieldQAMarkers } from 'Utils/bookingFlowUtils';
 import {
 	getGuestList,
 	getPriceProfile,
@@ -854,6 +855,9 @@ const ConfirmEmailField = memo<{
 				isRequired: boolean;
 				error: string | undefined;
 			}) => {
+				const { error: errorQAMarker } = getUserFieldQAMarkers(
+					QA_MARKERS.CHECKOUT_PAGE.USER_FIELDS.CONFIRM_EMAIL,
+				);
 				return (
 					<ConfirmEmailInput
 						error={error}
@@ -879,6 +883,7 @@ const ConfirmEmailField = memo<{
 								handleChange();
 							}}
 							data-qa-marker={'confirm-email-input-box'}
+							errorQaMarker={errorQAMarker}
 						/>
 					</ConfirmEmailInput>
 				);

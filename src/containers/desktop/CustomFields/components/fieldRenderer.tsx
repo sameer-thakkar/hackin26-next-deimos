@@ -568,7 +568,9 @@ export const FieldRenderer = memo<FieldRendererProps>(
 						UserFieldQAMarkerType.INPUT_BOX,
 					)}
 					errorQaMarker={
-						getUserFieldQAMarkers(fieldData.displayName).error
+						getUserFieldQAMarkers(
+							fieldData.displayName.toLowerCase(),
+						).error
 					}
 				/>
 			);
@@ -590,7 +592,9 @@ export const FieldRenderer = memo<FieldRendererProps>(
 					)}
 					subText={subText}
 					errorQaMarker={
-						getUserFieldQAMarkers(fieldData.displayName).error
+						getUserFieldQAMarkers(
+							fieldData.displayName.toLowerCase(),
+						).error
 					}
 					fieldData={fieldData}
 				/>
