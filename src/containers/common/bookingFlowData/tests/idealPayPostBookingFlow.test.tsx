@@ -1,5 +1,5 @@
 import mockRouter from 'next-router-mock';
-import { screen, waitFor } from '@testing-library/react';
+import { waitFor } from '@testing-library/react';
 // @ts-expect-error TS(7016): Could not find a declaration file for module 'lodash.clonedeep'
 import cloneDeep from 'lodash.clonedeep';
 import { renderWithEnv } from 'Tests/helper';
@@ -74,18 +74,6 @@ describe('Handle Post Redirection Flow: Ideal Payment', () => {
 	it('should ensure query param redirect has the value "IDEAL_CHECKOUT"', async () => {
 		const { query } = mockRouter;
 		expect(query).toHaveProperty('redirect', 'IDEAL_CHECKOUT');
-	});
-
-	it('shows error message for ideal payment failure', async () => {
-		setupConfirmPaymentHandlerFailure();
-
-		await waitFor(() => {
-			expect(
-				screen.getByText(
-					'Please try again or choose a different payment method to complete your booking',
-				),
-			).toBeInTheDocument();
-		});
 	});
 
 	it('should remove all redirect-related query params after processing', async () => {

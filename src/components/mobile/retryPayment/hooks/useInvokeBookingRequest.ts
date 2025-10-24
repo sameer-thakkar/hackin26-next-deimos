@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
@@ -9,10 +9,14 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
-import { trackEvent } from 'Utils/analytics';
+import { identifyGuestUser, trackEvent } from 'Utils/analytics';
 import { bookingFlowPush, isComboVariant } from 'Utils/bookingFlowUtils';
-import { getCustomerEmail, getSelectedInventory } from 'Utils/bookingUtils';
-import { validateBookingDataOnCheckoutPage } from 'Utils/bookingValidationUtils';
+import {
+	getCustomerEmail,
+	getSelectedInventory,
+	getTotalPassengersFromBooking,
+} from 'Utils/bookingUtils';
+import { validateBookingData } from 'Utils/bookingValidationUtils';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read } from 'Utils/localStorageUtils';
@@ -26,6 +30,7 @@ import {
 } from 'Utils/paymentUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getTourCountryCode } from 'Utils/productUtils';
+import { getSeatDetails } from 'Utils/seatmapUtils';
 import {
 	getCustomPaymentFieldValues,
 	getPaymentGatewayCredentials as getPaymentGatewayCredentialsFromState,
@@ -33,37 +38,46 @@ import {
 	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 
-import { makeBooking } from 'Thunks/booking';
+import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
 import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 import { madeBooking, setBookingStage } from 'Actions/booking';
 
+import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
 	COOKIE,
 	COUNTRY_CODES,
 	GOOGLE_PAY,
+	LIVE_PRICING,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	POST_CHECKOUT_STAGES,
 	type TPaymentMethod,
 } from 'Constants/constants';
 
-//TODO: Handle live pricing
+export type TLivePricingState = {
+	livePricingReady: boolean;
+	showLivePricePopup: boolean;
+	livePriceCheckInProgress: boolean;
+};
+
 export const useInvokeBookingRequest = ({
 	paymentMethod,
 	setForceValidate,
 	savedCardDetails,
 	whatsappOptIn,
+	shouldSkipStageChange = false,
 }: {
 	paymentMethod?: TPaymentMethod;
 	applePaySession?: any;
 	setForceValidate: (arg: boolean) => void;
 	savedCardDetails: TSavedCardState;
 	whatsappOptIn: boolean;
+	shouldSkipStageChange?: boolean;
 }) => {
 	const dispatch = useDispatch();
 	const { query } = useRouter();
@@ -94,23 +108,32 @@ export const useInvokeBookingRequest = ({
 		supportedPaymentMethods,
 		customPaymentFieldValues,
 		paymentGatewayCredentials,
+		availableSeatsMap,
 		isCheckoutFlowSDKEnabledForCard,
 	} = useSelector((state: RootStateOrAny) => ({
 		paymentCard: state?.paymentCard,
 		supportedPaymentMethods: getSupportedPaymentMethods(state),
 		customPaymentFieldValues: getCustomPaymentFieldValues(state),
 		paymentGatewayCredentials: getPaymentGatewayCredentialsFromState(state),
+		availableSeatsMap: state?.seatMap?.[Number(product?.id)] ?? null,
 		isCheckoutFlowSDKEnabledForCard:
 			hasCheckoutFlowSDKEnabledForCard(state),
 	}));
 
 	const bookingRequestRef = useRef<any>(null);
+	const [livePricingState, setLivePricingState] = useState<TLivePricingState>(
+		{
+			livePricingReady: false,
+			showLivePricePopup: false,
+			livePriceCheckInProgress: false,
+		},
+	);
 
 	const validateBookingRequest = () =>
-		validateBookingDataOnCheckoutPage({
+		validateBookingData({
 			booking,
 			paymentCard,
-			pricePayable,
+			finalPrice: pricePayable,
 			paymentMethod,
 			paxValidation,
 			paxAvailability,
@@ -121,6 +144,64 @@ export const useInvokeBookingRequest = ({
 			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
 		});
+
+	const getApplePayRequestObject = () => {
+		const tourCountry = getTourCountryCode(product);
+		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
+
+		return {
+			countryCode:
+				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
+			currencyCode: code,
+			supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
+			merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
+			total: { label: merchantLabel, amount: billablePrice },
+		};
+	};
+
+	const performLivePriceCheck = async () => {
+		let applePaySession: any = null;
+
+		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+			const request = getApplePayRequestObject();
+			applePaySession = new (window as any).ApplePaySession(
+				APPLE_PAY.VERSION,
+				request,
+			);
+
+			setLivePricingState(prev => ({
+				...prev,
+				livePriceCheckInProgress: true,
+			}));
+		}
+
+		const { priceDelta } = (await dispatch(
+			validateBookingLivePriceBreakup({ booking, pricing, product }),
+		)) as any;
+
+		if (typeof priceDelta === 'number' && priceDelta !== 0) {
+			setLivePricingState(prev => ({
+				...prev,
+				showLivePricePopup: true,
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			}));
+
+			return LIVE_PRICING.PRICE_CHANGED;
+		} else {
+			setLivePricingState(prev => ({
+				...prev,
+				livePricingReady: true,
+				livePriceCheckInProgress: false,
+			}));
+
+			if (!user) {
+				identifyGuestUser(booking);
+			}
+
+			return initiateBookingRequest(applePaySession);
+		}
+	};
 
 	const getBookingRequest = (): any & {
 		securityParam: null;
@@ -146,6 +227,22 @@ export const useInvokeBookingRequest = ({
 			whatsApp: !!whatsappOptIn,
 		};
 
+		let comment = '';
+
+		if (
+			booking &&
+			availableSeatsMap &&
+			availableSeatsMap?.[booking?.selectedDate]
+		) {
+			comment = getSeatDetails({
+				availableSeatsMap,
+				nPeople: getTotalPassengersFromBooking(booking),
+				date: booking?.selectedDate,
+				time: booking?.selectedTime,
+				tourId: booking?.selectedTourId,
+			});
+		}
+
 		return {
 			id: product?.id,
 			product,
@@ -153,12 +250,15 @@ export const useInvokeBookingRequest = ({
 			booking,
 			paymentCard,
 			customerEmail: getCustomerEmail(user, booking),
-			comment: '',
+			comment,
 			paymentGateway: paymentMethodInfo?.paymentGateway,
 			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
 			publicKey,
 			paymentMethod,
-			externalPaymentSourceInfo,
+			externalPaymentSourceInfo:
+				Object.keys(externalPaymentSourceInfo).length === 0
+					? null
+					: externalPaymentSourceInfo,
 			subscriptions,
 			securityParam: null,
 			savedCardId: savedCardDetails?.savedCardId,
@@ -172,20 +272,6 @@ export const useInvokeBookingRequest = ({
 		callback,
 		onError,
 	}: any) => {
-		const getApplePayRequestObject = () => {
-			const tourCountry = getTourCountryCode(product);
-			const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
-
-			return {
-				countryCode:
-					userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
-				currencyCode: code,
-				supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
-				merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
-				total: { label: merchantLabel, amount: billablePrice },
-			};
-		};
-
 		const { id } = product;
 		const tourCountry = getTourCountryCode(product);
 		const paymentMethodInfo = getPaymentMethodInfo({
@@ -340,10 +426,14 @@ export const useInvokeBookingRequest = ({
 		product,
 		pricing,
 		user,
+		availableSeatsMap,
 	]);
 
 	useEffect(() => {
-		if (POST_CHECKOUT_STAGES.includes(booking?.stage)) {
+		if (
+			!shouldSkipStageChange &&
+			POST_CHECKOUT_STAGES.includes(booking?.stage)
+		) {
 			const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 			/**
 			 * Checking if the applied coupon code is the urgencyBanner coupon code
@@ -376,8 +466,8 @@ export const useInvokeBookingRequest = ({
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [booking?.stage]);
 
-	const initiateBookingRequest = () => {
-		const bookingRequest = getBookingRequest();
+	const initiateBookingRequest = (applePaySession?: any) => {
+		const bookingRequest = bookingRequestRef.current;
 
 		const resetBookingStatus = (id: string) => {
 			dispatch(
@@ -412,7 +502,7 @@ export const useInvokeBookingRequest = ({
 				totalAmount: billablePrice,
 				currencyCode: code,
 				callback: makeCustomBooking,
-				applePaySession: null,
+				applePaySession,
 				onError: () => {
 					if (isLivePricingEnabled) {
 						resetBookingStatus?.(bookingRequest.id);
@@ -470,12 +560,33 @@ export const useInvokeBookingRequest = ({
 		return bookingRequestData;
 	};
 
+	const onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
+		if (!noTrack)
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CLOSED,
+				[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Live Pricing',
+			});
+		setLivePricingState(prev => ({
+			...prev,
+			livePricingReady: false,
+			showLivePricePopup: false,
+		}));
+	};
+
 	return {
 		validateBookingRequest,
 		initiateBookingRequest,
 		onStageChange,
 		getBookingRequest: () => bookingRequestRef.current,
-		supportedPaymentMethods,
 		validateRequestWithToastMessage,
+		performLivePriceCheck,
+		onLivePriceModalClose,
+		setLivePricingState,
+		supportedPaymentMethods,
+		shouldInvokeLivePriceCheck:
+			isLivePricingEnabled && !livePricingState.livePricingReady,
+		showLivePricePopup: livePricingState.showLivePricePopup,
+		livePriceCheckInProgress: livePricingState.livePriceCheckInProgress,
+		livePricingState,
 	};
 };

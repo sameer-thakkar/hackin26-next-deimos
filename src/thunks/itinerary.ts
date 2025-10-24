@@ -1,10 +1,12 @@
 import { notify } from 'Components/common/notify';
 
+import { getDateRangeForCombos } from 'Utils/bookingUtils';
 import { getPatchRequest, getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { write } from 'Utils/localStorageUtils';
 import { error } from 'Utils/logUtils';
 import { getDateWeekRange } from 'Utils/pricingUtils';
+import { syncAndProcessSeatmapInventoryToStore } from 'Utils/seatmapUtils';
 import { getPricing, getProduct } from 'Utils/stateUtils';
 import { getApiBaseUrl } from 'Utils/urlUtils';
 
@@ -38,6 +40,7 @@ import { fetchCities } from './city';
 import {
 	fetchAndSetCustomFieldsToPricingStore,
 	fetchPricingForRange,
+	fetchSeatmapInventory,
 } from './pricing';
 import { fetchProduct } from './product';
 
@@ -98,17 +101,35 @@ const hydrateNonComboApplicationState =
 
 		let seatMapInfo: any[] | null = isPaymentRetryPage ? null : [];
 		if (isSeatmap) {
-			seatMapInfo = seatmapDetails.map(
-				({ price, row, seatCode, seatNumber, section }: any) => ({
-					currency: clientCurrencySymbol,
-					id: `SE-${section}-${row}-${seatNumber}`,
-					price,
-					seatCode,
-					seatNumber,
-					seatRow: row,
-					seatSection: section,
-				}),
-			);
+			if (isPaymentRetryPage) {
+				seatMapInfo = guestNumbers.map(
+					({
+						userSellingPrice: price,
+						venueSeatDetail,
+						venueBookableId: id,
+					}: any) => ({
+						currency: clientCurrencySymbol,
+						id,
+						price,
+						seatCode: `${venueSeatDetail?.seat}${venueSeatDetail?.row}`,
+						seatNumber: venueSeatDetail?.seat,
+						seatRow: venueSeatDetail?.row,
+						seatSection: venueSeatDetail?.section,
+					}),
+				);
+			} else {
+				seatMapInfo = seatmapDetails.map(
+					({ price, row, seatCode, seatNumber, section }: any) => ({
+						currency: clientCurrencySymbol,
+						id: `SE-${section}-${row}-${seatNumber}`,
+						price,
+						seatCode,
+						seatNumber,
+						seatRow: row,
+						seatSection: section,
+					}),
+				);
+			}
 		}
 		const name = userDetails[0].find(
 			(item: any) => item.tourUserFieldType.name === FIELD_NAME.NAME,
@@ -133,6 +154,18 @@ const hydrateNonComboApplicationState =
 		dispatch(setBookingId({ id, json }));
 
 		return Promise.all([
+			...[
+				isSeatmap && isPaymentRetryPage
+					? fetchSeatmapInventory({
+							state: getState(),
+							id,
+							includeExtraCharges: true,
+							date,
+							time,
+							currencyCode: clientCurrencyCode,
+					  })
+					: [],
+			],
 			dispatch(
 				fetchProduct({
 					id,
@@ -154,7 +187,17 @@ const hydrateNonComboApplicationState =
 				dispatch: dispatch,
 			}),
 		])
-			.then(() => {
+			.then(response => {
+				const seatmapInventory = response?.[0];
+
+				// sync booking store with bookable values for seatmap
+				if (seatmapInventory?.bookables) {
+					seatMapInfo = syncAndProcessSeatmapInventoryToStore({
+						bookables: seatmapInventory?.bookables,
+						seatMapInfo,
+					});
+				}
+
 				// Fetching Price Separately since its dependent on Product.
 				return dispatch(
 					fetchPricingForRange({
@@ -245,7 +288,12 @@ const hydrateComboApplicationState =
 			selectedDate = selectedBooking?.selectedDate;
 		}
 		const couponCode = coupon ? coupon.code : null;
-		const { fromDate, toDate } = getDateWeekRange({ selectedDate });
+		let { fromDate, toDate } = getDateWeekRange({ selectedDate });
+		if (isPaymentRetryPage) {
+			const dateRange = getDateRangeForCombos(bookings);
+			fromDate = fromDate ?? dateRange?.fromDate;
+			toDate = toDate ?? dateRange?.toDate;
+		}
 		write('appliedCouponCode', couponCode);
 		const itineraryDetails = {
 			...json,
@@ -296,7 +344,7 @@ const hydrateComboApplicationState =
 						selectedDate,
 						productId: id,
 						lang,
-						variantId: selectedVariantId,
+						variantId: selectedVariantId ?? variantId,
 					}),
 				),
 			)

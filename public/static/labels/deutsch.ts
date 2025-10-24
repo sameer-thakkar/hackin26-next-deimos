@@ -3740,6 +3740,10 @@ export const DE = {
 	MIN_PAX_ERROR:
 		'Bitte wählen Sie mindestens {0} Gäste für das Erlebnis aus.',
 	SEATS_INFO: 'Informationen zu den Sitzplätzen',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Ihr Zeitfenster ist jetzt ausverkauft',
+		SELECT_CTA_TYPE: 'Anderes Zeitfenster wählen',
+	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Über {0} Buchungen letzten Monat',
 		SEE_MORE: '{0} weitere anzeigen',

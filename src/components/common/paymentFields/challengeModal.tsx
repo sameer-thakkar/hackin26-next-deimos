@@ -124,6 +124,7 @@ export const ChallengeModal = ({
 		const bookingResponse = bookingRequest?.booking?.bookingResponse;
 		const hasErrorBeenHandled =
 			bookingResponse?.status === BOOKING_STATUS.ERROR;
+		const secureId = bookingResponse?.secureId;
 
 		if (!hasErrorBeenHandled) {
 			if (err) {
@@ -141,7 +142,13 @@ export const ChallengeModal = ({
 				bookingResponse,
 				bookingRequest,
 				hostName,
-				err: failureMessage,
+				err: {
+					...failureMessage,
+					metadata: {
+						redirectFlowType: BOOKING_STATUS.RETRY,
+						publicItineraryId: secureId,
+					},
+				},
 				customAction: () => {
 					adyenInstanceRef.current?.unmount();
 					onClose();

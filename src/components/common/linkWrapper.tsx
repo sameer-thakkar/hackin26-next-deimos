@@ -10,6 +10,7 @@ type Props = {
 	linkProps?: any;
 	href?: any;
 	prefetch?: boolean;
+	openExternalLinkInNewTab?: boolean;
 };
 
 const LinkWrapper = ({
@@ -20,6 +21,7 @@ const LinkWrapper = ({
 	className,
 	linkProps,
 	prefetch = false,
+	openExternalLinkInNewTab = true,
 }: Props) => {
 	switch (true) {
 		case noLinkCondition:
@@ -28,7 +30,7 @@ const LinkWrapper = ({
 			return (
 				<a
 					rel='noopener noreferrer'
-					target='_blank'
+					target={openExternalLinkInNewTab ? '_blank' : '_self'}
 					className={className}
 					href={url}
 					{...linkProps}

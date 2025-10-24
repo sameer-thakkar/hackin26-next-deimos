@@ -2289,5 +2289,9 @@ export const DA = {
 		SEAT_NAVIGATION: 'Plads {0} af {1}',
 		VIEW_FROM_SEAT: 'Udsyn fra pladsen',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Dit tidspunkt er udsolgt',
+		SELECT_CTA_TYPE: 'Find et andet tidspunkt',
+	},
 	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Skift valuta her.',
 };

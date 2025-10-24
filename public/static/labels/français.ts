@@ -3508,6 +3508,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	MIN_PAX_ERROR:
 		'Veuillez sélectionner un minimum de {0} personnes pour cette expérience.',
 	SEATS_INFO: 'Informations sur les places assises',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Votre horaire est épuisé',
+		SELECT_CTA_TYPE: 'Trouver un autre créneau horaire',
+	},
 
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Détails de la prise en charge',

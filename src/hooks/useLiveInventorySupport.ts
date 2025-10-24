@@ -3,8 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { setCookie } from 'nookies';
 
 import { trackEvent } from 'Utils/analytics';
+import { getDateRangeForCombos } from 'Utils/bookingUtils';
 import { sendException } from 'Utils/coralogix/log';
-import dayjs from 'Utils/dayjsUtil';
 import { getPostRequest } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { getDateWeekRange } from 'Utils/pricingUtils';
@@ -141,37 +141,7 @@ export const useLiveInventorySupport = ({
 				),
 			);
 
-			// Resolving the earliest date for "fromDate" and the utmost date for "toDate".
-			const dateRange = tours.reduce(
-				(
-					acc: { fromDate?: string; toDate?: string } | null,
-					{ inventoryLocalDate }: LiveInventoryPropsType,
-				) => {
-					const dateRange = getDateWeekRange({
-						selectedDate: inventoryLocalDate,
-					});
-
-					if (!acc) {
-						return dateRange;
-					}
-
-					const fromDate = dayjs(acc.fromDate).isBefore(
-						dateRange.fromDate,
-					)
-						? acc.fromDate
-						: dateRange.fromDate;
-
-					const toDate = dayjs(acc.toDate).isBefore(dateRange.toDate)
-						? dateRange.toDate
-						: acc.toDate;
-
-					return {
-						fromDate,
-						toDate,
-					};
-				},
-				null,
-			);
+			const dateRange = getDateRangeForCombos(tours);
 
 			return Promise.all([
 				...calendarAPIFetchPromises,

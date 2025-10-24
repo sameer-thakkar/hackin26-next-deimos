@@ -2,7 +2,6 @@ import type { Ref } from 'react';
 import { createRef } from 'react';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
-import type { TSavedCardDetails } from 'src/types/pricing';
 
 import withCookies from 'HOC/withCookies';
 
@@ -21,10 +20,7 @@ import {
 	getCheckoutMetadataRequestObject,
 } from 'Utils/bookingFlowUtils';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
-import {
-	validateBookingData,
-	validateUserFieldsInBookingData,
-} from 'Utils/bookingValidationUtils';
+import { validateUserFieldsInBookingData } from 'Utils/bookingValidationUtils';
 import { getPricePayable, getRetailPriceInUSD } from 'Utils/breakupUtils';
 import {
 	getCancellationPolicyByTourId,
@@ -77,17 +73,8 @@ class SeatmapCheckout extends ProductMainCheckout {
 		windowWidth: 0,
 		windowHeight: 0,
 		checkoutStarted: false,
-		paymentMethod: null,
 		showLoader: false,
 		isBookNowClicked: false,
-		userSubscribed: true,
-		savedCardDetails: {
-			savedCardId: undefined,
-			tokenizedCvv: '',
-			isCvvRequired: false,
-			cardScheme: '',
-			cardBin: '',
-		},
 		isVendorSwipeSheetOpen: false,
 		hasSentCheckoutStartedForSavedCards: false,
 	};
@@ -132,15 +119,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 			product,
 			savedCards,
 			user,
-			isCheckoutFlowSDKEnabledForCard,
-		} = this.props as any;
-		const {
-			windowWidth,
-			windowHeight,
-			checkoutStarted,
 			paymentMethod,
 			savedCardDetails,
-		} = this.state;
+			isCheckoutFlowSDKEnabledForCard,
+		} = this.props as any;
+		const { windowWidth, windowHeight, checkoutStarted } = this.state;
 		const { supportedPaymentMethods: prevSupportedPaymentMethods } =
 			prevProps;
 
@@ -167,9 +150,9 @@ class SeatmapCheckout extends ProductMainCheckout {
 			) &&
 			!isSavedCardPresent
 		) {
-			this.setState({
-				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
-			});
+			this.props.setPaymentMethod(
+				supportedPaymentMethods[0]?.paymentMethod,
+			);
 		}
 
 		if (breakup) {
@@ -317,54 +300,12 @@ class SeatmapCheckout extends ProductMainCheckout {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	getBookingDataValidity = (
-		paymentMethod: TPaymentMethod,
-		savedCardDetails?: TSavedCardDetails,
-	) => {
-		const {
-			booking,
-			breakup,
-			paymentCard,
-			supportedPaymentMethods,
-			customPaymentFieldValues,
-			isCheckoutFlowSDKEnabledForCard,
-		} = this.props;
-
-		const finalPrice = getPricePayable(breakup);
-
-		const { paxAvailability, paxValidation, tour } =
-			this.getProcessedData();
-
-		const bookingDataValidity = validateBookingData({
-			booking,
-			paymentCard,
-			finalPrice,
-			paymentMethod,
-			supportedPaymentMethods,
-			customPaymentFieldValues,
-			isCombo: (this as any).isCombo,
-			paxAvailability,
-			paxValidation,
-			tour,
-			savedCardDetails,
-			isCheckoutFlowSDKEnabledForCard,
-		});
-
-		return bookingDataValidity;
-	};
-
-	validateBookingRequest = (
-		paymentMethod: TPaymentMethod,
-		savedCardDetails?: TSavedCardDetails,
-	) => {
+	validateBookingRequest = (paymentMethod: TPaymentMethod | null) => {
 		const { breakup, supportedPaymentMethods } = this.props;
 
 		const finalPrice = getPricePayable(breakup);
 
-		const bookingDataValidity = this.getBookingDataValidity(
-			paymentMethod,
-			savedCardDetails,
-		);
+		const bookingDataValidity = this.props.validateBookingRequest();
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -403,34 +344,27 @@ class SeatmapCheckout extends ProductMainCheckout {
 		return bookingDataValidity;
 	};
 
-	onMakeBooking = (
-		paymentMethod: TPaymentMethod,
-		savedCardDetails?: TSavedCardDetails,
-	) => {
-		const bookingDataValidity = this.validateBookingRequest(
-			paymentMethod,
-			savedCardDetails,
-		);
+	onMakeBooking = (paymentMethod: TPaymentMethod | null) => {
+		const bookingDataValidity = this.validateBookingRequest(paymentMethod);
 
 		if (!bookingDataValidity) return;
 
 		if (bookingDataValidity.isValid) {
-			return this.initiateBooking();
+			return this.props.initiateBooking();
 		}
 	};
 
 	onClickBook = () => {
-		const { isBookNowClicked, paymentMethod, savedCardDetails } =
-			this.state;
+		const { isBookNowClicked } = this.state;
+		const { paymentMethod, savedCardDetails } = this.props;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
+			this.props.setForceValidate(true);
 			this.setState(
 				{
 					isBookNowClicked: true,
-					forceValidate: true,
 				},
 				() => {
-					this.onMakeBooking(paymentMethod, savedCardDetails);
-
+					this.onMakeBooking(paymentMethod);
 					// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
 					if (
 						paymentMethod === PAYMENT_METHOD.CARD &&
@@ -479,32 +413,27 @@ class SeatmapCheckout extends ProductMainCheckout {
 		onClickCallback: () => void;
 		bookingStatus: string;
 	}) => {
-		const language = this.props.lang;
-
 		return (
 			<PaymentMethodButton
 				isApplePaySelected={isApplePaySelected}
 				isPayPalSelected={isPayPalSelected}
 				isPayPalPayLaterSelected={isPayPalPayLaterSelected}
 				isGooglePaySelected={isGooglePaySelected}
-				lang={language}
+				lang={this.props.lang}
 				onClick={onClickCallback}
 				paypalSDKOnClick={() =>
-					this.onMakeBooking(this.state.paymentMethod)
+					this.onMakeBooking(this.props.paymentMethod)
 				}
-				getBookingRequest={this.getBookingRequest}
-				onPaymentCapture={this.props.onStageChange}
+				getBookingRequest={this.props.getBookingRequest}
+				onPaymentCapture={this.props.onPaymentStageChange}
 				callToAction={callToAction}
 				disableButton={bookingStatus === BOOKING_STATUS.PENDING}
 				validateRequest={() => {
 					this.setState({
-						forceValidate: true,
 						isBookNowClicked: true,
 					});
-					return this.getBookingDataValidity(
-						this.state.paymentMethod,
-						this.state.savedCardDetails,
-					);
+					this.props.setForceValidate(true);
+					return this.props.validateBookingRequest();
 				}}
 				dataQaId={'seatmap-checkout-cta-button'}
 				dataQaMarker={'seatmap-checkout-cta-button'}
@@ -513,14 +442,11 @@ class SeatmapCheckout extends ProductMainCheckout {
 	};
 
 	render() {
+		const { isKeyBoardOpen, showLoader, isVendorSwipeSheetOpen } =
+			this.state;
 		const {
-			forceValidate,
-			isKeyBoardOpen,
 			paymentMethod,
-			showLoader,
-			isVendorSwipeSheetOpen,
-		} = this.state;
-		const {
+			forceValidate,
 			booking,
 			host,
 			onPromoCodeInputChange,
@@ -619,7 +545,7 @@ class SeatmapCheckout extends ProductMainCheckout {
 					<CheckoutFootnote
 						onCheckboxToggle={this.onCheckboxToggle}
 						host={host}
-						checkboxState={!this.state.userSubscribed}
+						checkboxState={!this.props.userSubscribed}
 						openVendorSwipesheet={() => {
 							trackEvent({
 								eventName: 'SP Details Swipesheet Opened',

@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import Lottie from 'react-lottie';
 import { useRouter } from 'next/router';
+import Cookies from 'js-cookie';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -9,17 +10,20 @@ import { Button } from '@headout/eevee';
 
 import Modal from 'Components/common/modal';
 import RenderOneOf from 'Components/common/renderOneOf';
+import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import SlideUpPopup from 'Components/mobile/slideUpPopup';
 
 import LoaderLottie from 'Assets/lottie/loader.json';
 import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 import { trackEvent } from 'Utils/analytics';
+import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
 import { getQueryFromURLByName } from 'Utils/urlUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
+	COOKIE,
 	MODAL_CLOSE_REASON,
 	PAYMENT_METHOD,
 	QUERY_PARAM,
@@ -138,9 +142,11 @@ const PaymentFailureModal = ({
 	location,
 	isMobile,
 	paymentMethod,
+	isRetryPage,
 }: any) => {
 	const router = useRouter();
-	const { paymentError, userFields } = booking;
+	const { paymentError, userFields, id } = booking;
+	const { getStage } = useBookingCardCheckoutContext({ id });
 	const [eventTriggered, setEventTriggered] = useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
 	const redirectType = getQueryFromURLByName(
@@ -159,6 +165,9 @@ const PaymentFailureModal = ({
 	const [isOpen, setIsOpen] = useState(
 		isBookingStatusPending || paymentError,
 	);
+
+	const shouldRedirectToSelectScreen =
+		paymentError?.redirectFlowType === BOOKING_STATUS.SELECT;
 
 	useEffect(() => {
 		setIsPending(isBookingStatusPending);
@@ -211,56 +220,80 @@ const PaymentFailureModal = ({
 		});
 
 		setPaymentError({ id, error: null });
+
+		if (shouldRedirectToSelectScreen) {
+			if (isRetryPage) {
+				Cookies.remove(COOKIE.RETRY_PAYMENT);
+				Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_URL);
+			}
+
+			const selectScreenUrl = getBookingFlowUrl({
+				id,
+				lang: router?.query?.lang ?? 'en',
+				stage: getStage({ isMobile }),
+			});
+
+			return window.location.replace(selectScreenUrl);
+		}
 	};
 
-	const getModalContent = () => (
-		<div>
-			<RenderOneOf
-				positionalConditions={[paymentError, isPending]}
-				noDefault
-			>
-				<>
-					<AlertIconSvg className='alert-icon' />
-					<span className='modal-heading'>
-						{strings.TRANSACTION_FAILED}
-					</span>
-					<p className='modal-subtext'>
-						{/* @ts-ignore-next-line. To be fixed by the code owner */}
-						{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
-							paymentError?.code
-						] || paymentError?.message}
-					</p>
-					<div className='button-wrapper'>
-						<Button
-							as={'button'}
-							btnType='primary'
-							primaryText={strings.RETRY}
-							onClick={() => closeModal('CTA')}
-							role='button'
-							aria-label={strings.RETRY}
-						/>
-					</div>
-				</>
-				<>
-					<div className='loader'>
-						<Lottie
-							options={{
-								animationData: LoaderLottie,
-								renderSettings: {
-									preserveAspectRatio: 'xMidYMid slice',
-								},
-							}}
-							height={50}
-						/>
-					</div>
-					<span className='modal-heading'>
-						{strings.TRANSACTION_PROCESSING}
-					</span>
-					<p className='modal-subtext'>{strings.DO_NOT_REFRESH}</p>
-				</>
-			</RenderOneOf>
-		</div>
-	);
+	const getModalContent = () => {
+		const modalHeading = shouldRedirectToSelectScreen
+			? strings.PAYMENT_FAILURE_MODAL.INVENTORY_FAILURE_HEADING
+			: strings.TRANSACTION_FAILED;
+
+		const ctaCopy = shouldRedirectToSelectScreen
+			? strings.PAYMENT_FAILURE_MODAL.SELECT_CTA_TYPE
+			: strings.RETRY;
+
+		return (
+			<div>
+				<RenderOneOf
+					positionalConditions={[paymentError, isPending]}
+					noDefault
+				>
+					<>
+						<AlertIconSvg className='alert-icon' />
+						<span className='modal-heading'>{modalHeading}</span>
+						<p className='modal-subtext'>
+							{strings.PAYMENT_FAILURE_ERROR_MESSAGES[
+								paymentError?.code as keyof typeof strings.PAYMENT_FAILURE_ERROR_MESSAGES
+							] ?? paymentError?.message}
+						</p>
+						<div className='button-wrapper'>
+							<Button
+								as={'button'}
+								btnType='primary'
+								primaryText={ctaCopy}
+								onClick={() => closeModal('CTA')}
+								role='button'
+								aria-label={ctaCopy}
+							/>
+						</div>
+					</>
+					<>
+						<div className='loader'>
+							<Lottie
+								options={{
+									animationData: LoaderLottie,
+									renderSettings: {
+										preserveAspectRatio: 'xMidYMid slice',
+									},
+								}}
+								height={50}
+							/>
+						</div>
+						<span className='modal-heading'>
+							{strings.TRANSACTION_PROCESSING}
+						</span>
+						<p className='modal-subtext'>
+							{strings.DO_NOT_REFRESH}
+						</p>
+					</>
+				</RenderOneOf>
+			</div>
+		);
+	};
 
 	return (
 		<PaymentStatusModal isPending={isPending} hasErrored={!!paymentError}>

@@ -47,10 +47,12 @@ import {
 	localDateTimeToDayJSDate,
 	localDateTimetoJSDate,
 } from 'Utils/dateUtils';
+import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, isNonEmptyObject, isWhatsAppUser } from 'Utils/gen';
 import {
 	getAvailableInventory,
 	getClientCurrency,
+	getDateWeekRange,
 	getInventoriesForTuple,
 	getMinPriceTag,
 	getTour,
@@ -2449,3 +2451,34 @@ export const shouldTriggerDateAnimation = (
 			selectedTourDate
 		);
 	});
+
+// Resolving the earliest date for "fromDate" and the utmost date for "toDate".
+export const getDateRangeForCombos = (tours: any[]) => {
+	const dateRange = tours.reduce(
+		(acc: { fromDate?: string; toDate?: string } | null, tour: any) => {
+			const dateRange = getDateWeekRange({
+				selectedDate: tour?.inventoryLocalDate,
+			});
+
+			if (!acc) {
+				return dateRange;
+			}
+
+			const fromDate = dayjs(acc.fromDate).isBefore(dateRange.fromDate)
+				? acc.fromDate
+				: dateRange.fromDate;
+
+			const toDate = dayjs(acc.toDate).isBefore(dateRange.toDate)
+				? dateRange.toDate
+				: acc.toDate;
+
+			return {
+				fromDate,
+				toDate,
+			};
+		},
+		null,
+	);
+
+	return dateRange;
+};

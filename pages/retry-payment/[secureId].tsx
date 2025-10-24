@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import Head from 'next/head';
 import cookie from 'nookies';
 
@@ -34,8 +34,17 @@ type TItineraryDetails = {
 		tourId: string;
 		id: string;
 		tourGroupId: number;
+		itineraryExtraCharges: Array<Record<string, any>>;
 	}>;
 	whatsappOptIn: boolean;
+	failedReason?: {
+		code?: string;
+		title?: string;
+		message?: string;
+		localisedMessage?: string;
+		metadata?: null;
+		traceToken?: string;
+	};
 };
 
 type TPaymentRetryProps = {
@@ -46,18 +55,31 @@ type TPaymentRetryProps = {
 const PaymentRetry = (props: TPaymentRetryProps) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const { itineraryDetails, secureId } = props;
-	const { coupon, bookings, whatsappOptIn } = itineraryDetails ?? {};
+	const { coupon, bookings, whatsappOptIn, failedReason } =
+		itineraryDetails ?? {};
 	const bookingId = bookings?.[0]?.id;
 	const { product } = useBookingState();
 	const title = getProductPageTitle(product);
+	const fetchBreakupWithInsurance = useMemo(
+		() =>
+			bookings?.[0]?.itineraryExtraCharges?.find(
+				extraCharge =>
+					extraCharge?.extraChargeCode ===
+					'CANCELLATION_INSURANCE_FEE',
+			),
+		[bookings],
+	);
 
 	useFetchAndSetFingerprint();
 	usePaymentGateway();
-	usePromoParity(coupon);
+	usePromoParity(coupon, !!fetchBreakupWithInsurance);
 	useUserFieldsParity(bookings);
 	useFetchAndSetSavedCards();
 	useCheckoutPageInfo();
-	const { errorMessage } = useHandleGatewayParams(secureId);
+	const { errorMessage } = useHandleGatewayParams({
+		secureId,
+		localizedErrorMessageFromAPI: failedReason?.localisedMessage,
+	});
 
 	useEffect(() => {
 		trackPageView({

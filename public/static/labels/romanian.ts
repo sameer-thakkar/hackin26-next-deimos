@@ -2306,6 +2306,10 @@ export const RO = {
 		SEAT_NAVIGATION: 'Locul {0} din {1}',
 		VIEW_FROM_SEAT: 'Vedere de la loc',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Locul dvs. tocmai s-a epuizat',
+		SELECT_CTA_TYPE: 'Găsiți un alt interval',
+	},
 	CURRENCY_TOOLTIP:
 		'Vizualizați prețurile în USD ($). Schimbați moneda aici.',
 };

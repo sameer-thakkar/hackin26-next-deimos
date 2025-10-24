@@ -3820,6 +3820,10 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 	},
 	SEATS_INFO: 'Informações sobre os lugares',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Seu horário acabou de esgotar.',
+		SELECT_CTA_TYPE: 'Encontre outro horário.',
+	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Mais de {0} reservas em um mês',
 		SEE_MORE: 'Ver mais {0}',

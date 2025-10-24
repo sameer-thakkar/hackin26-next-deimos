@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
 import { useSelector } from 'react-redux';
-import Link from 'next/link';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
 
@@ -62,6 +61,8 @@ import { strings } from 'Constants/strings';
 import { EN } from 'Static/labels/english';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
+
+import LinkWrapper from './linkWrapper';
 
 const Container = styled.div`
 	${ModalWrapper} {
@@ -191,11 +192,13 @@ const LivePriceModal = ({
 	onCheckout,
 	onClose,
 	isDesktop = false,
+	isPaymentRetryPage = false,
 }: {
 	id: string;
 	onCheckout: () => void;
 	onClose: (args?: { noTrack?: boolean }) => void;
 	isDesktop?: boolean;
+	isPaymentRetryPage?: boolean;
 }) => {
 	const {
 		booking,
@@ -436,9 +439,15 @@ const LivePriceModal = ({
 					<Button onClick={onContinue}>{strings.CONTINUE}</Button>
 					<Conditional if={hasPriceIncreased}>
 						<SecondaryButton onClick={onPickAnotherDate}>
-							<Link href={selectPageUrl} className='block'>
+							<LinkWrapper
+								url={selectPageUrl}
+								isExternalLink={isPaymentRetryPage}
+								openExternalLinkInNewTab={false}
+								prefetch
+								className='block'
+							>
 								{strings.PICK_ANOTHER_DATE}
-							</Link>
+							</LinkWrapper>
 						</SecondaryButton>
 					</Conditional>
 				</CTAWrapper>

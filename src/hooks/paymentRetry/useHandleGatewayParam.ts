@@ -22,11 +22,16 @@ import {
 import { strings } from 'Constants/strings';
 
 // This handles failures for Checkout cards and iDeal
-export const useHandleGatewayParams = (secureId: string) => {
-	const errorMessageFromCookies = Cookies.get(
-		COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
+export const useHandleGatewayParams = ({
+	secureId,
+	localizedErrorMessageFromAPI,
+}: {
+	secureId: string;
+	localizedErrorMessageFromAPI?: string;
+}) => {
+	const [errorMessage, setErrorMessage] = useState(
+		localizedErrorMessageFromAPI,
 	);
-	const [errorMessage, setErrorMessage] = useState(errorMessageFromCookies);
 	const dispatch = useDispatch();
 	const { query } = useRouter();
 	const { id } = useBookingState();
@@ -61,14 +66,12 @@ export const useHandleGatewayParams = (secureId: string) => {
 					: undefined;
 
 			if (showLocalizedMessage) {
-				Cookies.set(
-					COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
-					localizedErrorMessage as string,
-				);
 				setErrorMessage(localizedErrorMessage as string);
 			} else {
-				Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
-				setErrorMessage(strings.RETRY_PAYMENT.PAYMENT_FAILED_DESC);
+				setErrorMessage(
+					localizedErrorMessageFromAPI ??
+						strings.RETRY_PAYMENT.PAYMENT_FAILED_DESC,
+				);
 			}
 
 			sendCoralogixLog({

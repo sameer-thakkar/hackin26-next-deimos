@@ -411,3 +411,33 @@ export const getOrderedSeatSelection = (seats: any, validationData: any) => {
 	});
 	return seats;
 };
+
+export const syncAndProcessSeatmapInventoryToStore = ({
+	bookables,
+	seatMapInfo,
+}: {
+	bookables: any;
+	seatMapInfo: any;
+}) => {
+	return seatMapInfo.map((seatInfo: any) => {
+		const currentBookable = bookables.find(
+			(bookable: any) => bookable?.venueBookableId === seatInfo?.id,
+		);
+
+		if (currentBookable) {
+			return {
+				...seatInfo,
+				id: currentBookable?.venueBookableId,
+				remaining: currentBookable?.remaining,
+				description: currentBookable?.metadata?.seatDescription,
+				inventorySlotId: currentBookable?.id,
+				price: currentBookable?.price,
+				originalPrice: currentBookable?.originalPrice,
+				discounted:
+					currentBookable?.originalPrice > currentBookable?.price,
+			};
+		}
+
+		return seatInfo;
+	});
+};

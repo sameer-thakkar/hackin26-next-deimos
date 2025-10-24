@@ -1,15 +1,17 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 
 import { BrandLoader } from 'Components/common/brandLoader';
+import { useInvokeBookingRequest } from 'Components/mobile/retryPayment/hooks/useInvokeBookingRequest';
 import SeatmapCheckout from 'Components/mobile/seatmapCheckout';
 
-import { bookingFlowPush } from 'Utils/bookingFlowUtils';
+import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 
-import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { POST_CHECKOUT_STAGES } from 'Constants/constants';
 
 function propsGetterWrapper(WrappedComponent: any) {
 	class PropsGetterComponent extends React.Component {
@@ -32,14 +34,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			paymentCard: PropTypes.object,
 		};
 
-		componentDidMount() {
-			this.triggerStageChange();
-		}
-
-		componentDidUpdate() {
-			this.triggerStageChange();
-		}
-
 		onDateChange = (date: any) => {
 			const {
 				// @ts-expect-error TS(2339): Property 'onDateChange' does not exist on type 'Re... Remove this comment to see the full error message
@@ -57,36 +51,13 @@ function propsGetterWrapper(WrappedComponent: any) {
 			onPeopleChange({ id, pricing, people });
 		};
 
-		onStageChange = () => {
-			// @ts-expect-error TS(2339): Property 'onStageChange' does not exist on type 'R... Remove this comment to see the full error message
-			const { onStageChange, product } = this.props;
-			const { id } = product;
-			onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
-		};
-
 		getWrappedComponent = () => (
 			<WrappedComponent
 				{...this.props}
 				onDateChange={this.onDateChange}
 				onPeopleChange={this.onPeopleChange}
-				onStageChange={this.onStageChange}
 			/>
 		);
-
-		triggerStageChange = () => {
-			// @ts-expect-error TS(2339): Property 'booking' does not exist on type 'Readonl... Remove this comment to see the full error message
-			const { booking, instantCheckout } = this.props;
-			const { stage, bookingResponse } = booking;
-			if (this.hasStageChanged(stage)) {
-				const { secureId } = bookingResponse;
-				bookingFlowPush({
-					stage,
-					key: secureId,
-					trackConversion: true,
-					instantCheckout,
-				});
-			}
-		};
 
 		hasStageChanged = (stage: any) => POST_CHECKOUT_STAGES.includes(stage);
 
@@ -107,4 +78,44 @@ function propsGetterWrapper(WrappedComponent: any) {
 
 const SeatmapCheckoutScreen = propsGetterWrapper(SeatmapCheckout);
 
-export default SeatmapCheckoutScreen;
+const FunctionalSeatmapCheckoutScreen = (props: any) => {
+	const [paymentMethod, setPaymentMethod] = useState<
+		TPaymentMethod | undefined
+	>(undefined);
+	const [forceValidate, setForceValidate] = useState(false);
+	const { savedCardDetails, setSavedCardDetails } =
+		useSavedCardStateHandler();
+	const [userSubscribed, setUserSubscribed] = useState(true);
+
+	const {
+		validateBookingRequest,
+		initiateBookingRequest,
+		onStageChange,
+		getBookingRequest,
+	} = useInvokeBookingRequest({
+		paymentMethod,
+		setForceValidate,
+		savedCardDetails,
+		whatsappOptIn: userSubscribed,
+	});
+
+	return (
+		<SeatmapCheckoutScreen
+			{...props}
+			validateBookingRequest={validateBookingRequest}
+			initiateBooking={initiateBookingRequest}
+			onPaymentStageChange={onStageChange}
+			getBookingRequest={getBookingRequest}
+			forceValidate={forceValidate}
+			setForceValidate={setForceValidate}
+			paymentMethod={paymentMethod}
+			setPaymentMethod={setPaymentMethod}
+			savedCardDetails={savedCardDetails}
+			setSavedCardDetails={setSavedCardDetails}
+			userSubscribed={userSubscribed}
+			setUserSubscribed={setUserSubscribed}
+		/>
+	);
+};
+
+export default FunctionalSeatmapCheckoutScreen;

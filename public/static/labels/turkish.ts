@@ -2288,6 +2288,10 @@ export const TR = {
 		SEAT_NAVIGATION: 'Koltuk: {0} / {1}',
 		VIEW_FROM_SEAT: 'Koltuktan sahne görüşü',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Seçiminiz tükendi',
+		SELECT_CTA_TYPE: 'Farklı bir zaman dilimi bul',
+	},
 	CURRENCY_TOOLTIP:
 		'Fiyatları USD ($) cinsinden görüntülüyorsunuz. Para birimini buradan değiştirin.',
 };

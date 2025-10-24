@@ -29,6 +29,7 @@ import {
 import {
 	getBreakup,
 	getCurrentLanguageCode,
+	getProduct,
 	getProductFeatureFlags,
 	getSupportedPaymentMethods,
 } from 'Utils/stateUtils';
@@ -180,18 +181,14 @@ export const handleBookingError =
 			const { redirectFlowType, publicItineraryId } = metadata ?? {};
 			const isRedirectFlowType =
 				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
+			const product = getProduct(getState(), id);
 
-			if (isRedirectFlowType && shouldAllowPaymentRetry(getState(), id)) {
+			if (
+				isRedirectFlowType &&
+				shouldAllowPaymentRetry(product?.flowType)
+			) {
 				Cookies.remove(COOKIE.RETRY_PAYMENT);
 				Cookies.set(COOKIE.RETRY_PAYMENT, publicItineraryId);
-				if (err.localisedMessage || err.message) {
-					Cookies.set(
-						COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
-						err.localisedMessage || err.message,
-					);
-				} else {
-					Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
-				}
 				if (!window?.location.href.includes('/retry-payment')) {
 					Cookies.set(
 						COOKIE.RETRY_PAYMENT_FAILURE_URL,
@@ -215,6 +212,7 @@ export const handleBookingError =
 								err.message ||
 								strings.FAILED_PAYMENT_RETRY,
 							code: err.code,
+							redirectFlowType,
 						},
 					}),
 				);
@@ -354,8 +352,7 @@ const createBooking =
 
 		const state = getState();
 		const shouldAllowPaymentRetryRedirect = shouldAllowPaymentRetry(
-			state,
-			tgid,
+			product?.flowType,
 		);
 		const supportedPaymentMethods = getSupportedPaymentMethods(state);
 		const paymentMethodInfo = getPaymentMethodInfo({
@@ -446,7 +443,12 @@ const sendBookingRequest =
 				);
 			})
 			.catch(
-				(error: { localisedMessage: any; message: any; code: any }) => {
+				(error: {
+					localisedMessage: any;
+					message: any;
+					code: any;
+					metadata: any;
+				}) => {
 					dispatch(
 						madeBooking({
 							id: booking.id,
@@ -460,6 +462,8 @@ const sendBookingRequest =
 								message:
 									error.localisedMessage || error.message,
 								code: error.code,
+								redirectFlowType:
+									error?.metadata?.redirectFlowType,
 							},
 						}),
 					);

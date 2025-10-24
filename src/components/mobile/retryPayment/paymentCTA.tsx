@@ -1,6 +1,7 @@
 import { memo, useMemo } from 'react';
 import type { RootStateOrAny } from 'react-redux';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 import { CurrencyDecisionSource } from 'src/types/booking';
@@ -10,7 +11,9 @@ import CrossIcon from '@headout/onix/web/ui/cross/Cross';
 import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
+import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { PaymentMethodButton } from 'Components/common/paymentMethodButton';
+import { useBookingCardCheckoutContext } from 'Components/desktop/bookingItineraryCard/hooks/useBookingCardCheckoutContext';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 import SlimModal from 'Components/desktop/genericSlimModal';
@@ -22,27 +25,32 @@ import { useBodyScrollLock } from 'Hooks/useBodyScrollLock';
 import { useKeyboardOpen } from 'Hooks/useKeyboardOpen';
 import { trackEvent } from 'Utils/analytics';
 import {
-	bookingFlowReplace,
 	getAnalyticsFlowType,
+	getBookingFlowUrl,
 } from 'Utils/bookingFlowUtils';
 import { getCurrencyDecisionSource } from 'Utils/breakupUtils';
+import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
 import { getBreakup, hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
+import { getLocationObjectFromRouter } from 'Utils/urlUtils';
+
+import { setPaymentError } from 'Actions/booking';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import type { TPaymentMethod } from 'Constants/constants';
-import {
-	BOOKING_FLOW_STAGE,
-	COOKIE,
-	PAYMENT_METHOD,
-} from 'Constants/constants';
+import { COOKIE, PAYMENT_METHOD } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { CardCurrencyChangeInfo } from '../compactBookingItineraryCard/components/CardCurrencyChangeInfo';
 import PopUpSlide from '../popUpSlide';
 
-import { useInvokeBookingRequest } from './hooks/useInvokeBookingRequest';
-
+const LivePriceModal = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LivePriceModal' */
+			'Components/common/livePriceModal'
+		),
+);
 const wrapper = (isKeyboardOpen: boolean) =>
 	css({
 		position: isKeyboardOpen ? 'static' : 'fixed',
@@ -122,7 +130,10 @@ export const CancelBookingLayer = ({
 	isDesktop?: boolean;
 	onClose: () => void;
 }) => {
-	const { id, lang, selectedDate } = useBookingState();
+	const { id } = useBookingState();
+	const { lang, selectedDate, getStage } = useBookingCardCheckoutContext({
+		id,
+	});
 	useBodyScrollLock(isDesktop);
 
 	const moveToBookingFlow = () => {
@@ -133,13 +144,15 @@ export const CancelBookingLayer = ({
 		});
 		Cookies.remove(COOKIE.RETRY_PAYMENT);
 		Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_URL);
-		Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
-		return bookingFlowReplace({
+
+		const selectScreenUrl = getBookingFlowUrl({
 			id,
 			lang,
-			stage: BOOKING_FLOW_STAGE.SELECT,
+			stage: getStage({ isMobile: !isDesktop }),
 			date: selectedDate,
 		});
+
+		return window.location.replace(selectScreenUrl);
 	};
 
 	const Modal = useMemo(
@@ -216,22 +229,46 @@ export const CancelBookingLayer = ({
 export const PaymentCTA = memo(
 	({
 		paymentMethod,
+		isCancelBookingOpen,
+		supportedPaymentMethods,
+		shouldInvokeLivePriceCheck,
+		livePriceCheckInProgress,
+		showLivePricePopup,
+		savedCardDetails,
+		openSwipeSheet,
+		validateBookingRequest,
+		initiateBookingRequest,
+		performLivePriceCheck,
+		getBookingRequest,
 		setForceValidate,
 		setIsCancelBookingOpen,
-		isCancelBookingOpen,
-		savedCardDetails,
-		whatsappOptIn,
-		openSwipeSheet,
+		onLivePriceModalClose,
+		onStageChange,
+		validateRequestWithToastMessage,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
+		supportedPaymentMethods: TSupportedPaymentMethods[];
+		isCancelBookingOpen: boolean;
+		shouldInvokeLivePriceCheck: boolean;
+		livePriceCheckInProgress: boolean;
+		showLivePricePopup: boolean;
+		savedCardDetails: TSavedCardState;
+		validateBookingRequest: () => { isValid: boolean; error: any };
+		initiateBookingRequest: () => Promise<unknown> | undefined;
+		performLivePriceCheck: () => Promise<unknown> | undefined;
+		getBookingRequest: () => any;
+		onLivePriceModalClose: () => void;
+		onStageChange: () => void;
+		validateRequestWithToastMessage: () => {
+			isValid: boolean;
+			error: string;
+		};
 		setForceValidate: (arg: boolean) => void;
 		setIsCancelBookingOpen: (arg: boolean) => void;
-		isCancelBookingOpen: boolean;
-		savedCardDetails: TSavedCardState;
-		whatsappOptIn: boolean;
 		openSwipeSheet: (position: string) => void;
 	}) => {
-		const { query } = useRouter();
+		const { query, asPath, pathname } = useRouter();
+		const dispatch = useDispatch();
 		const isCheckoutFlowSDKEnabledForCard = useSelector(
 			hasCheckoutFlowSDKEnabledForCard,
 		);
@@ -250,19 +287,6 @@ export const PaymentCTA = memo(
 			});
 
 		const flowType = getAnalyticsFlowType(product);
-		const {
-			validateBookingRequest,
-			initiateBookingRequest,
-			onStageChange,
-			getBookingRequest,
-			supportedPaymentMethods,
-			validateRequestWithToastMessage,
-		} = useInvokeBookingRequest({
-			paymentMethod,
-			setForceValidate,
-			savedCardDetails,
-			whatsappOptIn,
-		});
 
 		const onRetryPayment = () =>
 			onRetryCTAClicked({
@@ -271,11 +295,13 @@ export const PaymentCTA = memo(
 				paymentMethod,
 				query,
 				supportedPaymentMethods,
+				shouldInvokeLivePriceCheck,
 				isReserveNowPayLaterSelected:
 					booking?.isReserveNowPayLaterSelected,
 				setForceValidate,
 				validateBookingRequest,
 				initiateBookingRequest,
+				performLivePriceCheck,
 				isCheckoutFlowSDKEnabledForCard,
 				savedCardDetails,
 			});
@@ -335,6 +361,46 @@ export const PaymentCTA = memo(
 						setIsCancelBookingOpen(false);
 					}}
 				/>
+				<Conditional
+					if={
+						paymentMethod !== PAYMENT_METHOD.APPLE_PAY ||
+						livePriceCheckInProgress
+					}
+				>
+					<PaymentFailureModal
+						booking={booking}
+						bookingStatus={booking?.bookingResponse?.status}
+						setPaymentError={({ id, error }: any) => {
+							dispatch(setPaymentError({ id, error }));
+						}}
+						location={getLocationObjectFromRouter(
+							query,
+							pathname,
+							asPath,
+						)}
+						paymentMethod={paymentMethod}
+						isMobile
+						isRetryPage
+					/>
+				</Conditional>
+				<Conditional if={showLivePricePopup}>
+					<LivePriceModal
+						id={id}
+						onCheckout={() => {
+							if (
+								paymentMethod === PAYMENT_METHOD.PAYPAL ||
+								paymentMethod ===
+									PAYMENT_METHOD.PAYPAL_PAY_LATER
+							) {
+								onLivePriceModalClose();
+							} else {
+								onRetryPayment();
+							}
+						}}
+						onClose={onLivePriceModalClose}
+						isPaymentRetryPage
+					/>
+				</Conditional>
 			</>
 		);
 	},

@@ -2,10 +2,7 @@ import type { RootStateOrAny } from 'react-redux';
 
 import { notify } from 'Components/common/notify';
 
-import {
-	isComboVariant,
-	isExternalSeatmapProduct,
-} from 'Utils/bookingFlowUtils';
+import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { getBreakupRequest, getComboBreakupRequest } from 'Utils/bookingUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
@@ -80,6 +77,7 @@ export const fetchBreakup =
 		applyingPromo = true,
 		shouldShowErrorToast = true,
 		fetchBreakupForAllBookings = false,
+		flexiCancellationOptInOverride = false,
 	}: {
 		id: number | string;
 		booking: any;
@@ -88,6 +86,7 @@ export const fetchBreakup =
 		isComboUpsell?: boolean;
 		shouldShowErrorToast?: boolean;
 		fetchBreakupForAllBookings?: boolean;
+		flexiCancellationOptInOverride?: boolean;
 	}) =>
 	(dispatch: any, getState: () => any) => {
 		const promoCode = booking?.promoObject?.promoCode;
@@ -109,8 +108,6 @@ export const fetchBreakup =
 		const cardBin = isUnderCardCurrencyChargeExperiment
 			? state?.paymentCard?.cardBin
 			: undefined;
-
-		const isExternalSeatmap = isExternalSeatmapProduct(product);
 
 		const { addOnEnabled, crossSellEnabled } = getProductFeatureFlags(
 			state,
@@ -138,6 +135,7 @@ export const fetchBreakup =
 						fetchBreakupForAllBookings,
 					insuranceConfigs,
 					cardBin,
+					flexiCancellationOptInOverride,
 			  });
 
 		if (!breakupRequest) return;

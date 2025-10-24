@@ -5,7 +5,9 @@ import type { TSavedCard } from 'src/types/pricing';
 
 import CheckoutPaymentFieldsWrapper from 'Components/common/paymentFields/checkoutPaymentFieldsWrapper';
 import BookingPaymentDetails from 'Components/mobile/bookingPaymentDetails';
+import type { TLivePricingState } from 'Components/mobile/retryPayment/hooks/useInvokeBookingRequest';
 
+import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import {
 	doesCurrentTimeslotHaveLikelyToSellOutBooster,
 	doesCurrentTimeslotHaveTicketsRemainingBooster,
@@ -17,7 +19,6 @@ import {
 } from 'Utils/analytics';
 import { getAnalyticsFlowType, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
-	getCustomerEmail,
 	getPriceProfile,
 	getPricesWithSelections,
 	getScheduleInfo,
@@ -48,30 +49,16 @@ import {
 	experienceDateTimeToUTC,
 } from 'Utils/dateUtils';
 import { debounce, formatPrice } from 'Utils/gen';
-import { getHostPrimaryDomainName } from 'Utils/hostUtils';
-import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
-import { error } from 'Utils/logUtils';
 import type { TSupportedPaymentMethods } from 'Utils/mappedProps';
 import {
 	checkWhichPaymentMethod,
-	getGooglePayClient,
-	getGooglePayTokenizationSpecifications,
 	getPaymentGatewayCredentials,
 	getPaymentMethodInfo,
 	hasRedirectedFromPaymentFlow,
 	identifyCardProvider,
-	validateApplePayMerchant,
 } from 'Utils/paymentUtils';
 import { getTour } from 'Utils/pricingUtils';
-import {
-	getAddressAsString,
-	getTourCityCode,
-	getTourCountryCode,
-} from 'Utils/productUtils';
-import {
-	getRecaptchaToken,
-	isRecaptchaEnabledTGID,
-} from 'Utils/recaptchaUtils';
+import { getAddressAsString, getTourCityCode } from 'Utils/productUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import { isSurveyDone, markSurveyShown } from 'Utils/surveyUtils';
 import { isFreeGuidedTour } from 'Utils/tourUtils';
@@ -92,13 +79,11 @@ import {
 import type {
 	TExpressCheckoutOptions,
 	TPaymentGatewayType,
+	TPaymentMethod,
 } from 'Constants/constants';
 import {
-	APPLE_PAY,
 	BOOKING_FLOW_TYPE,
-	COUNTRY_CODES,
 	EXPRESS_CHECKOUT_OPTIONS,
-	GOOGLE_PAY,
 	PAGE_TYPE,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
@@ -154,7 +139,7 @@ type Props = {
 	makeBooking: (...args: any[]) => any;
 	availableSeatsMap?: any;
 	onContinueToPay?: (...args: any[]) => any;
-	onStageChange: (...args: any[]) => any;
+	onPaymentStageChange: (...args: any[]) => any;
 	setPaymentError: (...args: any[]) => any;
 	bookingFlowStage?: number;
 	supportedPaymentMethods?: TSupportedPaymentMethods;
@@ -191,13 +176,32 @@ type Props = {
 		pricing: any;
 		product: any;
 	}) => Promise<{ priceDelta: number }>;
-	livePricingReady?: boolean;
 	flowType: string;
 	numberOfBookingTGIDs: number;
 	citiesMap?: any;
 	savedCards?: TSavedCard[];
 	isCancellableTourId?: boolean;
 	paxTypes?: PaxTypes;
+	//props from the useInvokeBookingRequest hook
+	validateBookingRequest: () => { isValid: boolean; error: string };
+	initiateBooking: (applePaySession?: any) => Promise<unknown> | undefined;
+	getBookingRequest: () => TGetBookingRequestReturn;
+	paymentMethod: TPaymentMethod | null;
+	setPaymentMethod: (paymentMethod: TPaymentMethod) => void;
+	savedCardDetails: TSavedCardState;
+	setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
+	forceValidate: boolean;
+	setForceValidate: (forceValidate: boolean) => void;
+	userSubscribed: boolean;
+	setUserSubscribed: (userSubscribed: boolean) => void;
+	performLivePriceCheck: () => Promise<unknown>;
+	setLivePricingState: React.Dispatch<
+		React.SetStateAction<TLivePricingState>
+	>;
+	livePricingReady: boolean;
+	showLivePricePopup: boolean;
+	livePriceCheckInProgress: boolean;
+	onLivePriceModalClose: (arg?: { noTrack?: boolean }) => void;
 	isCheckoutFlowSDKEnabledForCard?: boolean;
 };
 
@@ -227,27 +231,13 @@ export class ProductMainCheckout extends Component<Props, State> {
 	componentMountTimeRef!: number;
 
 	state = {
-		forceValidate: false,
 		exitSurveyVisible: false,
-		userSubscribed: true,
 		checkoutStarted: false,
-		paymentMethod: null,
 		showBookButton: true,
 		isBroadwaySessionExpired: undefined,
-		livePricingReady: false,
-		showLivePricePopup: false,
-		showPriceChangeStrip: false,
 		showLoader: true,
 		isTimeUpTracked: false,
-		livePriceCheckInProgress: false,
 		isReserveNowPayLaterDisabled: false,
-		savedCardDetails: {
-			savedCardId: undefined,
-			tokenizedCvv: '',
-			isCvvRequired: false,
-			cardScheme: '',
-			cardBin: '',
-		},
 		hasSentCheckoutStartedForSavedCards: false,
 		checkoutStartedLoadTime: undefined,
 	};
@@ -266,7 +256,7 @@ export class ProductMainCheckout extends Component<Props, State> {
 			savedCards,
 		} = this.props;
 
-		const { paymentMethod } = this.state;
+		const { paymentMethod } = this.props;
 		const {
 			selectedVariantId,
 			id: bookingProductId,
@@ -329,17 +319,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			const selectedPaymentMethod =
 				supportedPaymentMethods[0]?.paymentMethod;
 
-			this.setState(
-				{
-					paymentMethod: selectedPaymentMethod,
-				},
-				() => {
-					this.sendPaymentSelectedEvent(
-						selectedPaymentMethod,
-						supportedPaymentMethods,
-						TRIGGERED_BY.AUTOMATIC,
-					);
-				},
+			this.props.setPaymentMethod(selectedPaymentMethod);
+			this.sendPaymentSelectedEvent(
+				selectedPaymentMethod,
+				supportedPaymentMethods,
+				TRIGGERED_BY.AUTOMATIC,
 			);
 		}
 
@@ -400,16 +384,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 	};
 
 	onCheckboxToggle = () => {
-		this.setState(
-			{
-				userSubscribed: !this.state.userSubscribed,
-			},
-			this.setUserSubscriptionStatus,
-		);
+		this.props.setUserSubscribed(!this.props.userSubscribed);
+		this.setUserSubscriptionStatus();
 	};
 
 	setUserSubscriptionStatus = () => {
-		const { userSubscribed } = this.state;
+		const { userSubscribed } = this.props;
 		sendVariableToDataLayer({
 			name: 'userSubscribed',
 			value: userSubscribed,
@@ -431,10 +411,12 @@ export class ProductMainCheckout extends Component<Props, State> {
 			booking,
 			isCancellableTourId,
 			paymentCard: { saveCardCheckboxState },
+			paymentMethod,
+			savedCardDetails,
+			userSubscribed,
 			isCheckoutFlowSDKEnabledForCard,
 		} = this.props;
 		const { id } = product;
-		const { paymentMethod, userSubscribed, savedCardDetails } = this.state;
 		const flowType = getAnalyticsFlowType(product);
 		const isFGT = isFreeGuidedTour(String(id), booking?.selectedTourId);
 		const paymentMethodInfo = getPaymentMethodInfo({
@@ -599,8 +581,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 			breakup,
 			currencies,
 			paxTypes,
-			citiesMap,
-			currentCity,
 		} = this.props;
 		const {
 			name,
@@ -815,18 +795,15 @@ export class ProductMainCheckout extends Component<Props, State> {
 			changeEncryptedCardDetails,
 			setCardValidity,
 			setCheckoutPaymentFieldValidities,
-			onStageChange,
+			onPaymentStageChange,
 			paymentCard,
 			supportedPaymentMethods,
 			paymentGatewayCredentials,
-			booking,
-			isCheckoutFlowSDKEnabledForCard,
-		} = this.props;
-		const {
-			forceValidate,
 			paymentMethod: selectedPaymentMethod,
 			savedCardDetails: { savedCardId },
-		} = this.state;
+			forceValidate,
+			isCheckoutFlowSDKEnabledForCard,
+		} = this.props;
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod: PAYMENT_METHOD.CARD,
@@ -838,15 +815,13 @@ export class ProductMainCheckout extends Component<Props, State> {
 
 		const deSelectSavedCard = () => {
 			if (selectedPaymentMethod === PAYMENT_METHOD.CARD && savedCardId) {
-				this.setState({
-					paymentMethod: PAYMENT_METHOD.CARD,
-					savedCardDetails: {
-						savedCardId: undefined,
-						tokenizedCvv: undefined,
-						isCvvRequired: false,
-						cardScheme: undefined,
-						cardBin: undefined,
-					},
+				this.props.setPaymentMethod(PAYMENT_METHOD.CARD);
+				this.props.setSavedCardDetails({
+					savedCardId: undefined,
+					tokenizedCvv: undefined,
+					isCvvRequired: false,
+					cardScheme: undefined,
+					cardBin: undefined,
 				});
 			}
 		};
@@ -869,8 +844,8 @@ export class ProductMainCheckout extends Component<Props, State> {
 					onCardLast4Change={onCardLast4Change}
 					forceValidate={forceValidate}
 					clientKey={publicKey}
-					getBookingRequest={this.getBookingRequest}
-					onPaymentCapture={onStageChange}
+					getBookingRequest={this.props.getBookingRequest}
+					onPaymentCapture={onPaymentStageChange}
 					isMobile
 				/>
 			);
@@ -894,9 +869,6 @@ export class ProductMainCheckout extends Component<Props, State> {
 					isMobile
 					onFieldFocusCb={deSelectSavedCard}
 					resetCardDetails={resetCardDetails()}
-					disableSaveCardsCheckbox={
-						!!booking?.isReserveNowPayLaterSelected
-					}
 					useFlow={isCheckoutFlowSDKEnabledForCard}
 					checkoutStartedLoadTime={this.state.checkoutStartedLoadTime}
 				/>
@@ -919,9 +891,11 @@ export class ProductMainCheckout extends Component<Props, State> {
 			customPaymentFieldValues,
 			savedCards,
 			booking,
+			paymentMethod,
+			savedCardDetails,
+			forceValidate,
 			onCardBinChange,
 		} = this.props;
-		const { forceValidate, paymentMethod, savedCardDetails } = this.state;
 
 		return (
 			<div>
@@ -940,25 +914,23 @@ export class ProductMainCheckout extends Component<Props, State> {
 						cardBin,
 					}: TOnSelectPaymentMethodProps) => {
 						// Check if payment method or saved card has changed before sending event
-						const currentPaymentMethod = this.state.paymentMethod;
+						const currentPaymentMethod = this.props.paymentMethod;
 						const currentSavedCardId =
-							this.state.savedCardDetails?.savedCardId;
+							this.props.savedCardDetails?.savedCardId;
 						const hasPaymentMethodChanged =
 							paymentMethod !== currentPaymentMethod;
 						const hasSavedCardChanged =
 							savedCardId !== currentSavedCardId;
 
-						this.setState({
-							paymentMethod,
-							forceValidate: false,
-							savedCardDetails: {
-								savedCardId,
-								tokenizedCvv,
-								isCvvRequired,
-								cardScheme,
-								cardBin,
-							},
+						this.props.setPaymentMethod(paymentMethod);
+						this.props.setSavedCardDetails({
+							savedCardId,
+							tokenizedCvv,
+							isCvvRequired,
+							cardScheme,
+							cardBin,
 						});
+						this.props.setForceValidate(false);
 
 						// if last selection was card, reset the card bin & breakup store
 						if (
@@ -1131,304 +1103,5 @@ export class ProductMainCheckout extends Component<Props, State> {
 	handlePromoCodeApply = (promoObject: any) => {
 		const { onPromoCodeApply } = this.props;
 		onPromoCodeApply(promoObject);
-	};
-
-	makeGooglePayBooking = async ({
-		totalAmount,
-		currencyCode,
-		callback,
-		onError,
-	}: any) => {
-		const { host, supportedPaymentMethods, paymentGatewayCredentials } =
-			this.props;
-		const paymentMethodInfo = getPaymentMethodInfo({
-			supportedPaymentMethods,
-			paymentMethod: PAYMENT_METHOD.GOOGLE_PAY,
-		});
-		const { publicKey, googlePayMerchantID, googlePaySignedJwt } =
-			getPaymentGatewayCredentials({
-				paymentGatewayCredentials,
-				paymentGateway: paymentMethodInfo?.paymentGateway,
-			});
-		const {
-			API_VERSION,
-			API_VERSION_MINOR,
-			CARD_PAYMENT_METHOD: GPAY_CARD_PAYMENT_METHOD,
-			HEADOUT_ACQUIRER_BANK_COUNTRY_CODE: COUNTRY_CODE,
-			MERCHANT_NAME,
-		} = GOOGLE_PAY;
-		const merchantOrigin = host;
-
-		const gPayPaymentRequest = {
-			apiVersion: API_VERSION,
-			apiVersionMinor: API_VERSION_MINOR,
-			allowedPaymentMethods: [
-				{
-					...GPAY_CARD_PAYMENT_METHOD,
-					tokenizationSpecification:
-						getGooglePayTokenizationSpecifications(publicKey),
-				},
-			],
-			transactionInfo: {
-				totalPriceStatus: 'FINAL',
-				totalPrice: totalAmount.toString(),
-				currencyCode,
-				countryCode: COUNTRY_CODE, // This is the acquirer bank country code and not the users country code
-			},
-			merchantInfo: {
-				merchantName: MERCHANT_NAME,
-				merchantId: googlePayMerchantID,
-				authJwt: googlePaySignedJwt,
-				merchantOrigin,
-			},
-		};
-		const googlePayClient = getGooglePayClient();
-		try {
-			const gPayResponse = await googlePayClient.loadPaymentData(
-				gPayPaymentRequest,
-			);
-			const gPayInfo = JSON.parse(
-				gPayResponse.paymentMethodData.tokenizationData.token,
-			);
-
-			// TODO: Add gpay success/failure events
-			callback(
-				() => {},
-				() => {},
-				gPayInfo,
-			);
-		} catch (err) {
-			onError?.();
-			error(err);
-		}
-	};
-
-	getApplePayRequestObject = () => {
-		const { product, userGeoLocation, host } = this.props as any;
-		const { userCountryCode } = userGeoLocation || {};
-		const tourCountry = getTourCountryCode(product);
-		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
-		const { billablePrice, billableCurrency } = this.getProcessedData();
-		const { code } = billableCurrency ?? {};
-
-		return {
-			countryCode:
-				userCountryCode || tourCountry || COUNTRY_CODES.US.ISO2,
-			currencyCode: code,
-			supportedNetworks: APPLE_PAY.SUPPORTED_NETWORKS,
-			merchantCapabilities: APPLE_PAY.MERCHANT_CAPABILITIES,
-			total: { label: merchantLabel, amount: billablePrice },
-		};
-	};
-
-	makeApplePayBooking = ({
-		totalAmount,
-		currencyCode,
-		applePaySession,
-		callback,
-		onError,
-	}: any) => {
-		const { product, host, supportedPaymentMethods } = this.props;
-		const { id } = product;
-		const tourCountry = getTourCountryCode(product);
-		const paymentMethodInfo = getPaymentMethodInfo({
-			supportedPaymentMethods,
-			paymentMethod: PAYMENT_METHOD.APPLE_PAY,
-		});
-		const merchantLabel = getHostPrimaryDomainName(host) || 'Headout';
-		const request = this.getApplePayRequestObject();
-		let session = applePaySession;
-
-		try {
-			if (!session) {
-				session = new (window as any).ApplePaySession(
-					APPLE_PAY.VERSION,
-					request,
-				);
-			}
-			session.onvalidatemerchant = validateApplePayMerchant({
-				session,
-				tourCountry,
-				merchantLabel,
-				paymentGateway: paymentMethodInfo?.paymentGateway,
-			});
-			session.begin();
-			const onSuccess = () =>
-				session.completePayment({
-					status: 0,
-				});
-			const onFailure = () => {
-				onError?.();
-				session.completePayment({
-					status: 1,
-				});
-			};
-			session.onpaymentauthorized = (event: any) => {
-				const externalPaymentSourceInfo = {
-					applePayInfo: JSON.stringify(
-						event.payment.token.paymentData,
-					),
-				};
-				trackEvent({
-					eventName: 'Apple Pay Auth Successful',
-					'Tour Group ID': id,
-					'Currency Code': currencyCode,
-					'Cart Value': totalAmount,
-				});
-				callback(onSuccess, onFailure, externalPaymentSourceInfo);
-			};
-			session.oncancel = () => {
-				onError?.();
-				trackEvent({
-					eventName: 'Apple Pay UI Dismissed',
-					'Tour Group ID': id,
-					'Currency Code': currencyCode,
-					'Cart Value': totalAmount,
-				});
-			};
-		} catch (e) {
-			onError?.();
-			error(e);
-		}
-	};
-
-	getBookingRequest = (): TGetBookingRequestReturn => {
-		const {
-			product,
-			pricing,
-			booking,
-			paymentCard,
-			user,
-			supportedPaymentMethods,
-			paymentGatewayCredentials,
-			customPaymentFieldValues,
-		} = this.props;
-
-		const {
-			paymentMethod,
-			userSubscribed,
-			savedCardDetails: { savedCardId, tokenizedCvv },
-		} = this.state;
-
-		const paymentMethodInfo = getPaymentMethodInfo({
-			supportedPaymentMethods,
-			paymentMethod,
-		});
-		const { publicKey } = getPaymentGatewayCredentials({
-			paymentGatewayCredentials,
-			paymentGateway: paymentMethodInfo?.paymentGateway,
-		});
-
-		const externalPaymentSourceInfo = {
-			...(paymentMethod && customPaymentFieldValues?.[paymentMethod]
-				? customPaymentFieldValues[paymentMethod]
-				: {}),
-			...(tokenizedCvv ? { tokenizedCvv } : {}),
-		};
-		const subscriptions = {
-			whatsApp: userSubscribed,
-		};
-
-		return {
-			id: product?.id,
-			product,
-			pricing,
-			booking,
-			paymentCard,
-			customerEmail: getCustomerEmail(user, booking),
-			comment: (this as any).comment,
-			paymentGateway: paymentMethodInfo?.paymentGateway,
-			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
-			publicKey,
-			paymentMethod,
-			externalPaymentSourceInfo:
-				Object.keys(externalPaymentSourceInfo).length === 0
-					? null
-					: externalPaymentSourceInfo,
-			subscriptions,
-			savedCardId,
-		};
-	};
-
-	initiateBooking = async (applePaySession: any = null) => {
-		const { product, makeBooking, onStageChange, resetBookingStatus } =
-			this.props;
-		const { paymentMethod } = this.state;
-		const { livePricingSupported } = product;
-		const { billableCurrency, billablePrice } = this.getProcessedData();
-		const { code } = billableCurrency ?? {};
-
-		const isLivePricingEnabled = checkIsLivePricingEnabled(
-			PAGE_TYPE.CHECKOUT,
-			livePricingSupported,
-		);
-
-		let securityParam = null;
-		if (
-			isRecaptchaEnabledTGID(product?.id) &&
-			paymentMethod !== PAYMENT_METHOD.APPLE_PAY
-		) {
-			const recaptchaToken = await getRecaptchaToken();
-			securityParam = {
-				recaptchaToken,
-			};
-		}
-
-		const bookingRequest = { ...this.getBookingRequest(), securityParam };
-
-		const makeCustomBooking = (
-			onSuccess: any,
-			onFailure: any,
-			externalPaymentSourceInfo: TExternalPaymentSourceInfo | null,
-		) =>
-			makeBooking({
-				bookingRequest: {
-					...bookingRequest,
-					externalPaymentSourceInfo,
-				},
-				successCallback: () => {
-					onSuccess();
-					onStageChange();
-				},
-				failureCallback: onFailure,
-			});
-
-		if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-			this.makeApplePayBooking({
-				totalAmount: billablePrice,
-				currencyCode: code,
-				callback: makeCustomBooking,
-				applePaySession,
-				onError: () => {
-					if (isLivePricingEnabled) {
-						resetBookingStatus?.(bookingRequest.id);
-					}
-				},
-			});
-		} else if (paymentMethod === PAYMENT_METHOD.GOOGLE_PAY) {
-			this.makeGooglePayBooking({
-				totalAmount: billablePrice,
-				currencyCode: code,
-				callback: makeCustomBooking,
-				onError: () => {
-					if (isLivePricingEnabled) {
-						resetBookingStatus?.(bookingRequest.id);
-					}
-				},
-			});
-		} else if (
-			paymentMethod === PAYMENT_METHOD.PAYPAL ||
-			paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER
-		) {
-			return new Promise((resolve, reject) => {
-				makeBooking({
-					bookingRequest,
-					successCallback: (json: any) => resolve(json),
-					failureCallback: () => reject(null),
-				});
-			});
-		} else {
-			makeBooking({ bookingRequest, successCallback: onStageChange });
-		}
 	};
 }

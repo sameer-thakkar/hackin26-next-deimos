@@ -69,15 +69,13 @@ import {
 	validateRequiredCvvForSavedCard,
 } from 'Utils/validationUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	ANALYTICS_FLOW_TYPE,
-	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
 	BOOKING_STATUS,
 	EXPRESS_CHECKOUT_OPTIONS,
-	LIVE_PRICING,
 	PAGE_TYPE,
 	PAYMENT_METHOD,
 	RESERVATION_SESSION_STORAGE_KEY,
@@ -169,21 +167,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		windowHeight: typeof window !== 'undefined' ? window.innerHeight : null,
 		isBookNowClicked: false,
 		checkoutStarted: false,
-		paymentMethod: null,
 		showBookButton: true,
-		userSubscribed: true,
-		showLivePricePopup: false,
-		livePricingReady: false,
 		showLoader: true,
-		livePriceCheckInProgress: false,
 		isVendorSwipeSheetOpen: false,
 		isReserveNowPayLaterDisabled: false,
-		savedCardDetails: {
-			savedCardId: undefined,
-			tokenizedCvv: '',
-			isCvvRequired: false,
-			cardScheme: '',
-		},
 		hasSentCheckoutStartedForSavedCards: false,
 	};
 
@@ -257,6 +244,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			breakup,
 			savedCards,
 			user,
+			paymentMethod,
+			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
 		} = this.props as any;
 
@@ -265,10 +254,8 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			windowWidth,
 			windowHeight,
 			checkoutStarted,
-			paymentMethod,
-			savedCardDetails,
 		} = this.state;
-		const { paymentMethod: prevPaymentMethod } = prevState;
+		const { paymentMethod: prevPaymentMethod } = prevProps;
 		const {
 			booking: prevBooking,
 			paymentCard: prevPaymentCard,
@@ -283,9 +270,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			pricePayable === 0 &&
 			(promoCodeDiscount !== 0 || walletCreditsUsed > 0)
 		) {
-			this.setState({
-				paymentMethod: PAYMENT_METHOD.CARD,
-			});
+			this.props.setPaymentMethod(PAYMENT_METHOD.CARD);
 		}
 
 		const isSavedCardPresent =
@@ -305,9 +290,9 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			) &&
 			!isSavedCardPresent
 		) {
-			this.setState({
-				paymentMethod: supportedPaymentMethods[0]?.paymentMethod,
-			});
+			this.props.setPaymentMethod(
+				supportedPaymentMethods[0]?.paymentMethod,
+			);
 		}
 		const finalPrice = getPricePayable(breakup);
 		const { paxValidation, paxAvailability, tour } =
@@ -498,96 +483,11 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 
 	getBookingStatus = (booking: any) => booking?.bookingResponse?.status;
 
-	performLivePriceCheck = async () => {
-		const { onValidateBookingLivePriceBreakup, booking, pricing, product } =
-			this.props;
-
-		let applePaySession: any = null;
-		if (this.state.paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
-			const request = this.getApplePayRequestObject();
-			applePaySession = new (window as any).ApplePaySession(
-				APPLE_PAY.VERSION,
-				request,
-			);
-			this.setState({
-				livePriceCheckInProgress: true,
-			});
-		}
-
-		const { priceDelta } = await onValidateBookingLivePriceBreakup({
-			booking,
-			pricing,
-			product,
-		});
-
-		if (priceDelta && priceDelta !== 0) {
-			this.setState({
-				showLivePricePopup: true,
-				livePricingReady: true,
-				livePriceCheckInProgress: false,
-			});
-
-			return LIVE_PRICING.PRICE_CHANGED;
-		} else {
-			// If Prices have not changed, proceed to make booking.
-			this.setState({
-				livePricingReady: true,
-				livePriceCheckInProgress: false,
-			});
-
-			return this.initiateBooking(applePaySession);
-		}
-	};
-
-	onLivePriceModalClose = ({ noTrack }: { noTrack?: boolean } = {}) => {
-		if (!noTrack)
-			trackEvent({
-				eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.POPUP_CLOSED,
-				[ANALYTICS_PROPERTIES.POPUP_TYPE]: 'Live Pricing',
-			});
-		this.setState({
-			livePricingReady: false,
-			showLivePricePopup: false,
-		});
-	};
-
-	getBookingDataValidity = () => {
-		const {
-			booking,
-			paymentCard,
-			supportedPaymentMethods,
-			customPaymentFieldValues,
-			breakup,
-			isCheckoutFlowSDKEnabledForCard,
-		} = this.props;
-		const { paymentMethod, savedCardDetails } = this.state;
-		const finalPrice = getPricePayable(breakup);
-		const { paxValidation, paxAvailability, tour } =
-			this.getProcessedData();
-		const bookingDataValidity = validateBookingData({
-			booking,
-			paymentCard,
-			finalPrice,
-			paymentMethod,
-			paxValidation,
-			paxAvailability,
-			supportedPaymentMethods,
-			customPaymentFieldValues,
-			isCombo: (this as any).isCombo,
-			tour,
-			savedCardDetails,
-			isCheckoutFlowSDKEnabledForCard,
-		});
-
-		return bookingDataValidity;
-	};
-
 	validateBookingRequest = () => {
-		const { supportedPaymentMethods, breakup } = this.props;
-		const { paymentMethod } = this.state;
+		const { supportedPaymentMethods, breakup, paymentMethod } = this.props;
 		const finalPrice = getPricePayable(breakup);
 
-		const bookingDataValidity = this.getBookingDataValidity();
+		const bookingDataValidity = this.props.validateBookingRequest();
 
 		this.sendBookButtonClickedEvent({
 			isValid: bookingDataValidity.isValid,
@@ -643,25 +543,23 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		}
 
 		if (bookingDataValidity.isValid) {
-			if (isLivePricingEnabled && !this.state.livePricingReady) {
-				return this.performLivePriceCheck();
+			if (isLivePricingEnabled && !this.props.livePricingReady) {
+				return this.props.performLivePriceCheck();
 			}
 
-			return this.initiateBooking(applePaySession);
+			return this.props.initiateBooking(applePaySession);
 		}
 	};
 
 	onClickBook = () => {
-		const {
-			isBookNowClicked,
-			paymentMethod,
-			savedCardDetails: { savedCardId },
-		} = this.state;
+		const { isBookNowClicked } = this.state;
+		const { paymentMethod, savedCardDetails } = this.props;
 		if (!isBookNowClicked || !this.checkIfAlreadyMadeSuccessfulBooking()) {
+			this.props.setForceValidate(true);
+
 			this.setState(
 				{
 					isBookNowClicked: true,
-					forceValidate: true,
 				},
 				() => {
 					this.onMakeBooking();
@@ -669,7 +567,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					// if the payment method is card and the saved card id is not present and the checkout flow sdk is present, then tokenize the card to check for the card errors
 					if (
 						paymentMethod === PAYMENT_METHOD.CARD &&
-						!savedCardId &&
+						!savedCardDetails?.savedCardId &&
 						(window as any).CheckoutFlow
 					) {
 						(window as any).CheckoutFlow.tokenizeCard();
@@ -799,18 +697,18 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		onClickCallback: () => void;
 		dataQaMarker?: string;
 	}) => {
-		const { lang, onStageChange } = this.props;
+		const { lang, onPaymentStageChange, getBookingRequest } = this.props;
 
 		return (
 			<PaymentMethodButton
 				lang={lang}
 				onClick={onClickCallback}
 				paypalSDKOnClick={this.onMakeBooking as any}
-				getBookingRequest={this.getBookingRequest}
-				onPaymentCapture={onStageChange}
+				getBookingRequest={getBookingRequest}
+				onPaymentCapture={onPaymentStageChange}
 				validateRequest={() => {
+					this.props.setForceValidate(true);
 					this.setState({
-						forceValidate: true,
 						isBookNowClicked: true,
 					});
 					return this.validateBookingRequest();
@@ -838,6 +736,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 			supportedPaymentMethods,
 			pricing,
 			lang,
+			forceValidate,
+			paymentMethod,
+			showLivePricePopup,
+			livePriceCheckInProgress,
 			isUserFieldsRevampExperiment,
 		} = this.props as any;
 
@@ -846,15 +748,10 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 		const {
 			isKeyBoardOpen,
 			isErrorCardShown,
-			paymentMethod,
 			showBookButton,
-			// @ts-expect-error TS(2339): Property 'forceValidate' does not exist on type '{... Remove this comment to see the full error message
-			forceValidate,
 			// @ts-expect-error TS(2339): Property 'hasReservedSessionExpired' does not exist ... Remove this comment to see the full error message
 			hasReservedSessionExpired,
-			showLivePricePopup,
 			showLoader,
-			livePriceCheckInProgress,
 			isVendorSwipeSheetOpen,
 		} = this.state;
 
@@ -1062,7 +959,7 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<CheckoutFootnote
 						onCheckboxToggle={this.onCheckboxToggle}
 						host={host}
-						checkboxState={!this.state.userSubscribed}
+						checkboxState={!this.props.userSubscribed}
 						isCombo={(this as any).isCombo}
 						openVendorSwipesheet={() => {
 							trackEvent({
@@ -1097,14 +994,14 @@ class ProductMainCheckout extends ProductMainCheckoutBase {
 					<Conditional if={showLivePricePopup}>
 						<LivePriceModal
 							id={id}
-							onClose={this.onLivePriceModalClose}
+							onClose={this.props.onLivePriceModalClose}
 							onCheckout={() => {
 								if (
 									(isPayPalSelected ||
 										isPayPalPayLaterSelected) &&
 									shouldRenderPaypalViaSDK
 								) {
-									this.onLivePriceModalClose();
+									this.props.onLivePriceModalClose();
 								} else {
 									onClickCallback();
 								}

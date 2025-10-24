@@ -3802,6 +3802,10 @@ export const IT = {
 	},
 	MIN_PAX_ERROR: 'Seleziona almeno {0} persone per questa esperienza',
 	SEATS_INFO: 'Informazioni sui posti a sedere',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Il tuo orario è esaurito',
+		SELECT_CTA_TYPE: 'Trova un altro orario',
+	},
 
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Incontrarsi a in:',

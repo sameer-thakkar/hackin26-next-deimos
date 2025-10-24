@@ -2305,5 +2305,10 @@ export const PL = {
 		SEAT_NAVIGATION: 'Miejsce {0} z {1}',
 		VIEW_FROM_SEAT: 'Widok z miejsca',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING:
+			'Twój przedział czasowy właśnie został wyprzedany',
+		SELECT_CTA_TYPE: 'Znajdź inny przedział czasowy',
+	},
 	CURRENCY_TOOLTIP: 'Widzisz ceny w USD ($). Zmień walutę tutaj.',
 };

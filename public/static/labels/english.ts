@@ -3425,6 +3425,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	},
 	MIN_PAX_ERROR: 'Please select a minimum of {0} guests for the experience',
 	SEATS_INFO: 'Seats info',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Your slot just sold out',
+		SELECT_CTA_TYPE: 'Find another slot',
+	},
 
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Meet at:',

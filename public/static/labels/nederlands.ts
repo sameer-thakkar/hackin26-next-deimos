@@ -3206,6 +3206,10 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	MIN_PAX_ERROR: 'Kies minstens {0} personen voor deze ervaring.',
 	SEATS_INFO: 'Informatie over zitplaatsen',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Je plek is net uitverkocht.',
+		SELECT_CTA_TYPE: 'Zoek een andere plek',
+	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: '{0}+ boekingen in een maand',
 		SEE_MORE: 'Zie {0} andere',

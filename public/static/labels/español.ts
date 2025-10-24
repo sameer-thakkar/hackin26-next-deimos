@@ -3802,6 +3802,10 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	MIN_PAX_ERROR:
 		'Selecciona al menos {0} participantes para esta experiencia.',
 	SEATS_INFO: 'Información sobre los asientos',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Esta franja horaria está completa',
+		SELECT_CTA_TYPE: 'Seleccionar otro horario',
+	},
 	TOFU: {
 		BOOKINGS_LAST_MONTH: 'Más de {0} reservas en un mes',
 		SEE_MORE: 'Ver {0} más',

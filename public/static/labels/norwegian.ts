@@ -2272,5 +2272,9 @@ export const NO = {
 		SEAT_NAVIGATION: 'Plass {0} av {1}',
 		VIEW_FROM_SEAT: 'Utsikt fra plassen',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Tidspunktet ditt ble nettopp utsolgt',
+		SELECT_CTA_TYPE: 'Finn et annet tidspunkt',
+	},
 	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Du kan bytte valuta her.',
 };

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
+import dynamic from 'next/dynamic';
 import { useRouter } from 'next/router';
 
 import { Button } from '@headout/eevee';
@@ -19,6 +20,7 @@ import { PaymentMethods } from 'Components/mobile/retryPayment/paymentMethods';
 import { Transition } from 'Components/mobile/retryPayment/transition';
 
 import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
+import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { trackEvent } from 'Utils/analytics';
 import { getAnalyticsFlowType } from 'Utils/bookingFlowUtils';
 import { onRetryCTAClicked } from 'Utils/paymentUtils';
@@ -86,6 +88,14 @@ const paymentButtonLayout = css({
 	},
 });
 
+const LivePriceModal = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LivePriceModal' */
+			'Components/common/livePriceModal'
+		),
+);
+
 export const RetryPayment = ({
 	bookingId,
 	errorMessage,
@@ -113,6 +123,7 @@ export const RetryPayment = ({
 	const { showTermsSection } = useTermsAndConditionContext({ id });
 	const { savedCardDetails, setSavedCardDetails } =
 		useSavedCardStateHandler();
+	const { pricePayableToday: rnplPricePayableToday } = useRnpl();
 	const isCheckoutFlowSDKEnabledForCard = useSelector(
 		hasCheckoutFlowSDKEnabledForCard,
 	);
@@ -124,8 +135,13 @@ export const RetryPayment = ({
 		initiateBookingRequest,
 		onStageChange,
 		getBookingRequest,
-		supportedPaymentMethods,
 		validateRequestWithToastMessage,
+		performLivePriceCheck,
+		onLivePriceModalClose,
+		supportedPaymentMethods,
+		shouldInvokeLivePriceCheck,
+		showLivePricePopup,
+		livePriceCheckInProgress,
 	} = useInvokeBookingRequest({
 		paymentMethod,
 		setForceValidate,
@@ -140,10 +156,12 @@ export const RetryPayment = ({
 			paymentMethod,
 			query,
 			supportedPaymentMethods,
+			shouldInvokeLivePriceCheck,
 			isReserveNowPayLaterSelected: booking?.isReserveNowPayLaterSelected,
 			setForceValidate,
 			validateBookingRequest,
 			initiateBookingRequest,
+			performLivePriceCheck,
 			isCheckoutFlowSDKEnabledForCard,
 			savedCardDetails,
 		});
@@ -181,6 +199,8 @@ export const RetryPayment = ({
 							isDesktop
 							savedCardDetails={savedCardDetails}
 							setSavedCardDetails={setSavedCardDetails}
+							getBookingRequest={getBookingRequest}
+							onStageChange={onStageChange}
 						/>
 						<TotalPayable />
 						<Conditional if={showTermsSection}>
@@ -208,7 +228,15 @@ export const RetryPayment = ({
 										validateRequestWithToastMessage
 									}
 									callToAction={
-										strings.RETRY_PAYMENT.RETRY_PAYMENT_CTA
+										booking?.isReserveNowPayLaterSelected
+											? strings.formatString(
+													strings
+														.RESERVE_NOW_PAY_LATER
+														.BOOK_NOW_AT,
+													rnplPricePayableToday,
+											  )
+											: strings.RETRY_PAYMENT
+													.RETRY_PAYMENT_CTA
 									}
 									isApplePaySelected={
 										paymentMethod ===
@@ -286,7 +314,12 @@ export const RetryPayment = ({
 				/>
 			</Conditional>
 
-			<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
+			<Conditional
+				if={
+					paymentMethod !== PAYMENT_METHOD.APPLE_PAY ||
+					livePriceCheckInProgress
+				}
+			>
 				<PaymentFailureModal
 					booking={booking}
 					bookingStatus={booking?.bookingResponse?.status}
@@ -299,6 +332,25 @@ export const RetryPayment = ({
 						asPath,
 					)}
 					paymentMethod={paymentMethod}
+					isRetryPage
+				/>
+			</Conditional>
+			<Conditional if={showLivePricePopup}>
+				<LivePriceModal
+					id={id}
+					onCheckout={() => {
+						if (
+							paymentMethod === PAYMENT_METHOD.PAYPAL ||
+							paymentMethod === PAYMENT_METHOD.PAYPAL_PAY_LATER
+						) {
+							onLivePriceModalClose();
+						} else {
+							onRetryPaymentCTAClick();
+						}
+					}}
+					onClose={onLivePriceModalClose}
+					isDesktop
+					isPaymentRetryPage
 				/>
 			</Conditional>
 			<Conditional if={!hasTransitioned}>

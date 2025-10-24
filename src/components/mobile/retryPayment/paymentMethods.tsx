@@ -42,6 +42,8 @@ export const PaymentMethods = memo(
 		isDesktop,
 		savedCardDetails,
 		setSavedCardDetails,
+		getBookingRequest,
+		onStageChange,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setPaymentMethod: (paymentMethod: TPaymentMethod) => void;
@@ -49,6 +51,8 @@ export const PaymentMethods = memo(
 		isDesktop?: boolean;
 		savedCardDetails: TSavedCardState;
 		setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
+		getBookingRequest: () => any;
+		onStageChange: () => void;
 	}) => {
 		const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 		const customPaymentFieldValues = useSelector(
@@ -209,6 +213,8 @@ export const PaymentMethods = memo(
 							setSavedCardDetails={setSavedCardDetails}
 							savedCardDetails={savedCardDetails}
 							paymentMethod={paymentMethod}
+							getBookingRequest={getBookingRequest}
+							onStageChange={onStageChange}
 						/>
 					)}
 					renderAffirmPromotionalMessage={() => <></>}

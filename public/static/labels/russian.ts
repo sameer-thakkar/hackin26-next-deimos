@@ -2301,6 +2301,11 @@ export const RU = {
 		SEAT_NAVIGATION: 'Место {0} из {1}',
 		VIEW_FROM_SEAT: 'Вид с вашего места',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING:
+			'Ваш временной интервал только что был продан',
+		SELECT_CTA_TYPE: 'Найти другое время',
+	},
 	CURRENCY_TOOLTIP:
 		'Вы смотрите цены в долларах США ($). Поменяйте валюту здесь.',
 };

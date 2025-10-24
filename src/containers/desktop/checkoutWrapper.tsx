@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 
@@ -7,17 +7,17 @@ import { useFetchAndUpdateBreakupStore } from 'Components/common/paymentFields/h
 import type { TPaymentCard } from 'Components/common/paymentFields/interface';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
+import { useInvokeBookingRequest } from 'Components/mobile/retryPayment/hooks/useInvokeBookingRequest';
 
+import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
-import {
-	bookingFlowPush,
-	getCheckoutMetadataRequestObject,
-} from 'Utils/bookingFlowUtils';
+import { getCheckoutMetadataRequestObject } from 'Utils/bookingFlowUtils';
 import { read } from 'Utils/localStorageUtils';
 import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import { getIsApplied } from 'Utils/promoUtils';
 
-import { BOOKING_FLOW_STAGE, POST_CHECKOUT_STAGES } from 'Constants/constants';
+import type { TPaymentMethod } from 'Constants/constants';
+import { POST_CHECKOUT_STAGES } from 'Constants/constants';
 
 import CheckoutScreen from './checkoutScreen';
 
@@ -40,7 +40,7 @@ type Props = {
 	onTimeChange: (...args: any[]) => any;
 	onSlotChange: (...args: any[]) => any;
 	onPeopleChange: (...args: any[]) => any;
-	onStageChange: (...args: any[]) => any;
+	onPaymentStageChange: (...args: any[]) => any;
 	onUserDetailsChange: (...args: any[]) => any;
 	onPromoCodeInputChange: (...args: any[]) => any;
 	onPromoCodeApply: (...args: any[]) => any;
@@ -67,7 +67,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	componentDidMount() {
 		// @ts-expect-error TS(2339): Property 'onFetchCheckoutMetadata' does not exist ... Remove this comment to see the full error message
 		const { pricing, booking, onFetchCheckoutMetadata } = this.props;
-		this.triggerStageChange();
 		const checkoutMetadataRequestObject = getCheckoutMetadataRequestObject({
 			booking,
 			pricing,
@@ -77,7 +76,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 	}
 
 	componentDidUpdate() {
-		this.triggerStageChange();
 		const {
 			booking = {},
 			breakup,
@@ -120,12 +118,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		}
 	}
 
-	onStageChange = () => {
-		const { onStageChange, product } = this.props;
-		const { id } = product;
-		onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
-	};
-
 	onDateChange = (date: any) => {
 		const { onDateChange, product } = this.props;
 		const { id } = product;
@@ -149,48 +141,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 		fetchAndUpdateBreakupStore();
 	};
 
-	triggerStageChange = () => {
-		const {
-			product = {},
-			booking = {},
-			onUrgencyBannerRemove,
-			onUrgencyBannerCouponApplied,
-			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
-			router: {
-				query: { lang, couponCode },
-			},
-		} = this.props;
-		const { id } = product;
-		const { stage, bookingResponse, instantCheckout } = booking;
-		const urgencyBannerInfoFromStore = read('@UrgencyBanner');
-		if (this.hasStageChanged(booking)) {
-			/**
-			 * Checking if the applied coupon code is the urgencyBanner coupon code
-			 * If yes, dispatch an action to remove it from localStorage before moving to confirmation page
-			 */
-			if (
-				urgencyBannerInfoFromStore?.c &&
-				booking.promoObject.appliedPromoCode ===
-					urgencyBannerInfoFromStore?.c
-			) {
-				//remove the biLink banner from localStorage
-				onUrgencyBannerRemove(true);
-				onUrgencyBannerCouponApplied(false);
-			}
-
-			const { secureId } = bookingResponse;
-			bookingFlowPush({
-				id,
-				stage,
-				lang,
-				key: secureId,
-				trackConversion: true,
-				instantCheckout,
-				couponCode,
-			});
-		}
-	};
-
 	render() {
 		const { booking, isCardCurrencyChargeEnabled } = this.props;
 
@@ -205,7 +155,6 @@ class CheckoutWrapper extends React.Component<Props, State> {
 					// @ts-expect-error TS(2769): No overload matches this call.
 					onDateChange={this.onDateChange}
 					onPeopleChange={this.onPeopleChange}
-					onStageChange={this.onStageChange}
 					onCardBinChange={this.onCardBinChange}
 					isCardCurrencyChargeEnabled={isCardCurrencyChargeEnabled}
 				/>
@@ -219,6 +168,30 @@ const CheckoutWrapperWithRouter = withRouter(
 );
 
 const FunctionalCheckoutWrapper = (props: any) => {
+	const [paymentMethod, setPaymentMethod] = useState<
+		TPaymentMethod | undefined
+	>(undefined);
+	const [forceValidate, setForceValidate] = useState(false);
+	const { savedCardDetails, setSavedCardDetails } =
+		useSavedCardStateHandler();
+	const [userSubscribed, setUserSubscribed] = useState(true);
+
+	const {
+		validateBookingRequest,
+		initiateBookingRequest,
+		onStageChange,
+		getBookingRequest,
+		setLivePricingState,
+		performLivePriceCheck,
+		onLivePriceModalClose,
+		livePricingState,
+	} = useInvokeBookingRequest({
+		paymentMethod,
+		setForceValidate,
+		savedCardDetails,
+		whatsappOptIn: userSubscribed,
+	});
+
 	const { isReserveNowPayLaterFlowEnabled } = useRnpl(true);
 	const { selectedTourId } = useBookingState();
 	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
@@ -232,6 +205,24 @@ const FunctionalCheckoutWrapper = (props: any) => {
 			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
 				selectedTourId,
 			)}
+			validateBookingRequest={validateBookingRequest}
+			initiateBooking={initiateBookingRequest}
+			onPaymentStageChange={onStageChange}
+			getBookingRequest={getBookingRequest}
+			forceValidate={forceValidate}
+			setForceValidate={setForceValidate}
+			paymentMethod={paymentMethod}
+			setPaymentMethod={setPaymentMethod}
+			savedCardDetails={savedCardDetails}
+			setSavedCardDetails={setSavedCardDetails}
+			userSubscribed={userSubscribed}
+			setUserSubscribed={setUserSubscribed}
+			livePricingReady={livePricingState.livePricingReady}
+			showLivePricePopup={livePricingState.showLivePricePopup}
+			livePriceCheckInProgress={livePricingState.livePriceCheckInProgress}
+			setLivePricingState={setLivePricingState}
+			performLivePriceCheck={performLivePriceCheck}
+			onLivePriceModalClose={onLivePriceModalClose}
 			fetchAndUpdateBreakupStore={fetchAndUpdateBreakupStore}
 			isCardCurrencyChargeEnabled={
 				isCardCurrencyChargeExperimentTreatment

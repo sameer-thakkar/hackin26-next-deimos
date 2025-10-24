@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { connect } from 'react-redux';
 import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
@@ -7,7 +7,9 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import { useFetchAndUpdateBreakupStore } from 'Components/common/paymentFields/hooks/useFetchAndUpdateBreakupStore';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import ProductMainCheckout from 'Components/mobile/productMainCheckout';
+import { useInvokeBookingRequest } from 'Components/mobile/retryPayment/hooks/useInvokeBookingRequest';
 
+import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
 import { bookingFlowPush } from 'Utils/bookingFlowUtils';
 import { getImgixCompressedImageUrl } from 'Utils/imageUtils';
@@ -16,8 +18,8 @@ import { mapDispatchToProps, mapStateToProps } from 'Utils/mappedProps';
 import PlatformUtils from 'Utils/platformUtils';
 import { getIsApplied } from 'Utils/promoUtils';
 
+import type { TPaymentMethod } from 'Constants/constants';
 import {
-	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	FLAGS_IMAGE,
 	POST_CHECKOUT_STAGES,
@@ -32,7 +34,7 @@ function propsGetterWrapper(WrappedComponent: any) {
 			booking: PropTypes.object,
 			onPromoCodeInputChange: PropTypes.func,
 			onPeopleChange: PropTypes.func,
-			onStageChange: PropTypes.func,
+			onPaymentStageChange: PropTypes.func,
 			onFetchPricing: PropTypes.func,
 			product: PropTypes.object,
 			location: PropTypes.object,
@@ -195,14 +197,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			const { id } = product;
 			onPeopleChange({ id, pricing, people });
 		};
-
-		onStageChange = () => {
-			// @ts-expect-error TS(2339): Property 'onStageChange' does not exist on type 'R... Remove this comment to see the full error message
-			const { onStageChange, product } = this.props;
-			const { id } = product;
-			onStageChange({ id, stage: BOOKING_FLOW_STAGE.CONFIRMATION });
-		};
-
 		onCardBinChange = (cardBin: any) => {
 			// @ts-expect-error TS(2339): Property 'fetchAndUpdateBreakupStore' does not exist on type 'Readonly<{}>... Remove this comment to see the full error message
 			const { fetchAndUpdateBreakupStore, onCardBinChange } = this.props;
@@ -214,7 +208,6 @@ function propsGetterWrapper(WrappedComponent: any) {
 			<WrappedComponent
 				{...this.props}
 				onPeopleChange={this.onPeopleChange}
-				onStageChange={this.onStageChange}
 				onCardBinChange={this.onCardBinChange}
 			/>
 		);
@@ -241,12 +234,55 @@ const FunctionalOldCheckoutScreen = (props: any) => {
 	const { selectedTourId } = useBookingState();
 	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
 
+	const [paymentMethod, setPaymentMethod] = useState<
+		TPaymentMethod | undefined
+	>(undefined);
+	const [forceValidate, setForceValidate] = useState(false);
+	const { savedCardDetails, setSavedCardDetails } =
+		useSavedCardStateHandler();
+	const [userSubscribed, setUserSubscribed] = useState(true);
+
+	const {
+		validateBookingRequest,
+		initiateBookingRequest,
+		onStageChange,
+		getBookingRequest,
+		setLivePricingState,
+		performLivePriceCheck,
+		onLivePriceModalClose,
+		livePricingState,
+	} = useInvokeBookingRequest({
+		paymentMethod,
+		setForceValidate,
+		savedCardDetails,
+		whatsappOptIn: userSubscribed,
+		shouldSkipStageChange: true,
+	});
+
 	return (
 		<OldCheckoutScreen
 			{...props}
 			isCancellableTourId={isReserveNowPayLaterFlowEnabled(
 				selectedTourId,
 			)}
+			validateBookingRequest={validateBookingRequest}
+			initiateBooking={initiateBookingRequest}
+			onPaymentStageChange={onStageChange}
+			getBookingRequest={getBookingRequest}
+			forceValidate={forceValidate}
+			setForceValidate={setForceValidate}
+			paymentMethod={paymentMethod}
+			setPaymentMethod={setPaymentMethod}
+			savedCardDetails={savedCardDetails}
+			setSavedCardDetails={setSavedCardDetails}
+			userSubscribed={userSubscribed}
+			setUserSubscribed={setUserSubscribed}
+			livePricingReady={livePricingState.livePricingReady}
+			showLivePricePopup={livePricingState.showLivePricePopup}
+			livePriceCheckInProgress={livePricingState.livePriceCheckInProgress}
+			setLivePricingState={setLivePricingState}
+			performLivePriceCheck={performLivePriceCheck}
+			onLivePriceModalClose={onLivePriceModalClose}
 			fetchAndUpdateBreakupStore={fetchAndUpdateBreakupStore}
 		/>
 	);

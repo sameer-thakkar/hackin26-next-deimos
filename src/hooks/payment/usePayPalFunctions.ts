@@ -152,6 +152,7 @@ export const usePayPalFunctions = ({
 
 			return response?.chargeAction?.actionData?.partner_order_id;
 		} catch (err) {
+			shouldInvokeErrorFlow.current = false;
 			return null;
 		}
 	}, [paypalSDKOnClick, getBookingRequest, dispatch]);

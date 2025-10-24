@@ -86,8 +86,8 @@ describe('Handle Post Redirection Flow: 3DS Payment', () => {
 		const { query } = mockRouter;
 		expect(query).toHaveProperty('redirect', '3DS_FAILURE');
 	});
-
-	it('shows error message for 3DS payment failure', async () => {
+	//  TODO: Error messages are moved to retry screen
+	xit('shows error message for 3DS payment failure', async () => {
 		setupConfirmPaymentHandlerFailure();
 
 		await waitFor(() => {
@@ -127,7 +127,8 @@ describe('Handle Post Redirection Flow: 3DS Payment', () => {
 	});
 });
 
-test('Handle Post Redirection Flow: 3DS Payment > shows error message when there is a failure from PG', async () => {
+//TODO: Error messages are moved to retry screen
+test.skip('Handle Post Redirection Flow: 3DS Payment > shows error message when there is a failure from PG', async () => {
 	setupCheckoutPageWithThreeDSPayFail();
 
 	await waitFor(() => {

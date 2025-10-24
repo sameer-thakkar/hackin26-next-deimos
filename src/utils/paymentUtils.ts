@@ -1,5 +1,4 @@
 import type { Dispatch } from 'react';
-import { type RootStateOrAny } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 import cardValidator from 'card-validator';
 import Cookies from 'js-cookie';
@@ -31,6 +30,7 @@ import type { TPaymentMethod } from 'Constants/constants';
 import {
 	ADYEN,
 	APPLE_PAY,
+	BOOKING_FLOW_TYPE,
 	COOKIE,
 	customEvents,
 	ERROR_LOG_TAGS,
@@ -41,7 +41,6 @@ import {
 	PAYMENT_METHOD,
 	PAYPAL_SDK,
 	QUERY_PARAM,
-	RETRY_EXPERIMENT_TGIDS,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -631,17 +630,13 @@ export const getGooglePayMerchantInfo = ({
 	return null;
 };
 
-export const isPartOfPaymentRetryExperiment = (id?: string | number) =>
-	RETRY_EXPERIMENT_TGIDS.includes(Number(id));
-
-export const shouldAllowPaymentRetry = (
-	// keeping it as this will be used for disabling specific flow products like BNPL in future
-	_state: RootStateOrAny,
-	id: string | number,
-) => {
-	const isPartOfTheExperiment = isPartOfPaymentRetryExperiment(id);
-
-	return isPartOfTheExperiment;
+export const shouldAllowPaymentRetry = (flowType: string) => {
+	return (
+		flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
+		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
+		flowType !== BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP &&
+		flowType !== BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER
+	);
 };
 
 export const onRetryCTAClicked = ({
@@ -650,10 +645,12 @@ export const onRetryCTAClicked = ({
 	paymentMethod,
 	query,
 	supportedPaymentMethods,
+	shouldInvokeLivePriceCheck,
 	isReserveNowPayLaterSelected,
 	setForceValidate,
 	validateBookingRequest,
 	initiateBookingRequest,
+	performLivePriceCheck,
 	isCheckoutFlowSDKEnabledForCard,
 	savedCardDetails,
 }: {
@@ -663,9 +660,11 @@ export const onRetryCTAClicked = ({
 	paymentMethod?: TPaymentMethod | null;
 	query: ParsedUrlQuery;
 	supportedPaymentMethods: any;
+	shouldInvokeLivePriceCheck: boolean;
 	setForceValidate: (arg: boolean) => void;
 	validateBookingRequest: () => { isValid: boolean; error: any };
 	initiateBookingRequest: () => Promise<unknown> | undefined;
+	performLivePriceCheck: () => Promise<unknown> | undefined;
 	isCheckoutFlowSDKEnabledForCard: boolean;
 	savedCardDetails?: TSavedCardState;
 }) => {
@@ -734,6 +733,10 @@ export const onRetryCTAClicked = ({
 			() => scrollToFirstInputError({ isMobile: true }),
 			100,
 		);
+	}
+
+	if (shouldInvokeLivePriceCheck) {
+		return performLivePriceCheck();
 	}
 
 	return initiateBookingRequest();

@@ -35,12 +35,16 @@ export const PaymentCardSection = ({
 	paymentMethod,
 	savedCardDetails,
 	setSavedCardDetails,
+	getBookingRequest,
+	onStageChange,
 }: {
 	forceValidate?: boolean;
 	isMobile?: boolean;
 	paymentMethod?: string;
 	savedCardDetails: TSavedCardState;
 	setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
+	getBookingRequest: () => any;
+	onStageChange: () => void;
 }) => {
 	const dispatch = useDispatch();
 	const { lang, booking } = useBookingState();
@@ -127,9 +131,8 @@ export const PaymentCardSection = ({
 				onCardLast4Change={onCardLast4Change}
 				forceValidate={!!forceValidate}
 				clientKey={publicKey}
-				//the below props are used for native 3ds
-				getBookingRequest={() => ({} as any)}
-				onPaymentCapture={() => null}
+				getBookingRequest={getBookingRequest}
+				onPaymentCapture={onStageChange}
 				isMobile={isMobile}
 			/>
 		);
@@ -151,9 +154,6 @@ export const PaymentCardSection = ({
 				paymentGateway={paymentMethodInfo?.paymentGateway}
 				isMobile={isMobile}
 				onFieldFocusCb={deSelectSavedCard}
-				disableSaveCardsCheckbox={
-					!!booking?.isReserveNowPayLaterSelected
-				}
 				resetCardDetails={resetCardDetails()}
 				useFlow={isCheckoutFlowSDKEnabledForCard}
 			/>

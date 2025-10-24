@@ -1,8 +1,6 @@
 import type { MutableRefObject } from 'react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { RootStateOrAny } from 'react-redux';
-import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
+import { useDispatch } from 'react-redux';
 import AdyenCheckout from '@adyen/adyen-web';
 
 import Icon from '@headout/aer/src/atoms/Icon';
@@ -28,6 +26,7 @@ import {
 	SecurityTextWrapper,
 	SecurityWrapper,
 } from 'Components/common/paymentFields/styles';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 import { ErrorIcon } from 'Assets/svg/checkout/error';
@@ -42,7 +41,6 @@ import { subscribeEvent, unSubscribeEvent } from 'Utils/eventUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getAdyenEnv } from 'Utils/paymentUtils';
-import { getBooking } from 'Utils/stateUtils';
 
 import { setBookingBrowserInfo, setCardBin } from 'Actions/booking';
 
@@ -137,11 +135,7 @@ const AdyenPaymentFields = ({
 	const encryptedSecurityCodeTrackedRef = useRef(false);
 	const encryptedExpiryDateTrackedRef = useRef(false);
 	const [isChallengeModalOpen, setIsChallengeModalOpen] = useState(false);
-	const {
-		query: { id },
-	} = useRouter() as unknown as {
-		query: { id: string };
-	};
+	const { id, booking } = useBookingState();
 
 	const isActiveCardNumberField =
 		activeField === ADYEN.FIELD_TYPE.CARD_NUMBER;
@@ -149,9 +143,6 @@ const AdyenPaymentFields = ({
 	const isActiveCVVField = activeField === ADYEN.FIELD_TYPE.CVV;
 	const customFormWrapperWidth = !isMobile ? '62%' : null;
 	const dispatch = useDispatch();
-	const booking = useSelector((state: RootStateOrAny) =>
-		getBooking(state, id),
-	);
 
 	const { cardCurrencyChargeExperiment } = useCardCurrencyCharge({
 		skipExperimentTracking: true,

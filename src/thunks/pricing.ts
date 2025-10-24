@@ -276,3 +276,32 @@ export const fetchBulkUserFields = async (
 
 	return userFieldsResponse;
 };
+
+// This is the same as the seatmap.js file from absolute - seatmap.js
+export const fetchSeatmapInventory = async ({
+	state,
+	id,
+	includeExtraCharges,
+	date,
+	time,
+	currencyCode,
+}: {
+	state: RootStateOrAny;
+	id: string;
+	includeExtraCharges?: boolean;
+	date: string;
+	time: string;
+	currencyCode: string;
+}) => {
+	const url = `${getApiCDNBaseUrl({
+		state,
+	})}/api/v1/seatmap/inventory?tourGroupId=${id}&inventory-date=${date}&inventory-start-time=${time}${
+		currencyCode ? `&currency=${currencyCode}` : ''
+	}${includeExtraCharges ? '&includeExtraCharges=true' : ''}`;
+
+	const response = await fetch(url);
+
+	const inventory = await response.json();
+
+	return inventory;
+};

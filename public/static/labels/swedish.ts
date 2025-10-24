@@ -2284,5 +2284,9 @@ export const SV = {
 		SEAT_NAVIGATION: 'Sittplats {0} av {1}',
 		VIEW_FROM_SEAT: 'Vy från sittplatsen',
 	},
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: 'Tiden blev precis fullbokad',
+		SELECT_CTA_TYPE: 'Hitta en annan tid',
+	},
 	CURRENCY_TOOLTIP: 'Priserna visas i USD ($). Ändra valuta här.',
 };

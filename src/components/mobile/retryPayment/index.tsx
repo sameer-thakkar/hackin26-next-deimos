@@ -1,26 +1,17 @@
 import { useState } from 'react';
-import { useDispatch } from 'react-redux';
-import { useRouter } from 'next/router';
 
 import { css } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
-import PaymentFailureModal from 'Components/common/paymentFailureModal';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 import { PaymentSection } from 'Components/mobile/reserveNowPayLater/paymentSection';
 
 import { useSavedCardStateHandler } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { trackEvent } from 'Utils/analytics';
-import { getLocationObjectFromRouter } from 'Utils/urlUtils';
 
-import { setPaymentError } from 'Actions/booking';
+import { PAGE_TYPE, type TPaymentMethod } from 'Constants/constants';
 
-import {
-	PAGE_TYPE,
-	PAYMENT_METHOD,
-	type TPaymentMethod,
-} from 'Constants/constants';
-
+import { useInvokeBookingRequest } from './hooks/useInvokeBookingRequest';
 import { useTimer } from './hooks/useTimer';
 import { Banner } from './banner';
 import { ItineraryDetailWithTimer } from './ItineraryDetailWithTimer';
@@ -45,8 +36,6 @@ export const RetryPayment = ({
 }) => {
 	const [hasTransitioned, setHasTransitioned] = useState(false);
 	const [isCancelBookingOpen, setIsCancelBookingOpen] = useState(false);
-	const { query, asPath, pathname } = useRouter();
-	const dispatch = useDispatch();
 	const { booking } = useBookingState();
 	const { itineraryTimer, stickyTimer } = useTimer();
 	const [paymentMethod, setPaymentMethod] = useState<
@@ -57,6 +46,25 @@ export const RetryPayment = ({
 		useSavedCardStateHandler();
 	const [isPaymentDetailsSwipeSheetOpen, setIsPaymentDetailsSwipeSheetOpen] =
 		useState(false);
+
+	const {
+		validateBookingRequest,
+		initiateBookingRequest,
+		onStageChange,
+		getBookingRequest,
+		validateRequestWithToastMessage,
+		performLivePriceCheck,
+		onLivePriceModalClose,
+		supportedPaymentMethods,
+		shouldInvokeLivePriceCheck,
+		showLivePricePopup,
+		livePriceCheckInProgress,
+	} = useInvokeBookingRequest({
+		paymentMethod,
+		setForceValidate,
+		savedCardDetails,
+		whatsappOptIn,
+	});
 
 	const cancelBooking = () => {
 		trackEvent({
@@ -122,6 +130,8 @@ export const RetryPayment = ({
 							forceValidate={forceValidate}
 							savedCardDetails={savedCardDetails}
 							setSavedCardDetails={setSavedCardDetails}
+							getBookingRequest={getBookingRequest}
+							onStageChange={onStageChange}
 						/>
 					</div>
 					<PaymentCTA
@@ -129,28 +139,23 @@ export const RetryPayment = ({
 						setForceValidate={setForceValidate}
 						setIsCancelBookingOpen={setIsCancelBookingOpen}
 						isCancelBookingOpen={isCancelBookingOpen}
-						savedCardDetails={savedCardDetails}
-						whatsappOptIn={whatsappOptIn}
+						supportedPaymentMethods={supportedPaymentMethods}
+						shouldInvokeLivePriceCheck={shouldInvokeLivePriceCheck}
+						livePriceCheckInProgress={livePriceCheckInProgress}
+						showLivePricePopup={showLivePricePopup}
+						validateBookingRequest={validateBookingRequest}
+						initiateBookingRequest={initiateBookingRequest}
+						performLivePriceCheck={performLivePriceCheck}
+						getBookingRequest={getBookingRequest}
+						onLivePriceModalClose={onLivePriceModalClose}
+						onStageChange={onStageChange}
+						validateRequestWithToastMessage={
+							validateRequestWithToastMessage
+						}
 						openSwipeSheet={openSwipeSheet}
+						savedCardDetails={savedCardDetails}
 					/>
 				</>
-			</Conditional>
-
-			<Conditional if={paymentMethod !== PAYMENT_METHOD.APPLE_PAY}>
-				<PaymentFailureModal
-					booking={booking}
-					bookingStatus={booking?.bookingResponse?.status}
-					setPaymentError={({ id, error }: any) => {
-						dispatch(setPaymentError({ id, error }));
-					}}
-					location={getLocationObjectFromRouter(
-						query,
-						pathname,
-						asPath,
-					)}
-					paymentMethod={paymentMethod}
-					isMobile
-				/>
 			</Conditional>
 
 			{!hasTransitioned && (

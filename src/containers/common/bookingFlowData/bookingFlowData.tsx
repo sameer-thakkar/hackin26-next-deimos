@@ -754,13 +754,7 @@ class BookingFlowData extends Component<
 		);
 	};
 
-	redirectToPaymentRetry = ({
-		secureId,
-		localizedErrorMessage,
-	}: {
-		secureId: any;
-		localizedErrorMessage: any;
-	}) => {
+	redirectToPaymentRetry = ({ secureId }: { secureId: string }) => {
 		const { lang, shouldInvokePaymentRetry } = this.props;
 
 		if (shouldInvokePaymentRetry) {
@@ -770,14 +764,6 @@ class BookingFlowData extends Component<
 				COOKIE.RETRY_PAYMENT_FAILURE_URL,
 				window?.location.href,
 			);
-			if (localizedErrorMessage) {
-				Cookies.set(
-					COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE,
-					localizedErrorMessage,
-				);
-			} else {
-				Cookies.remove(COOKIE.RETRY_PAYMENT_FAILURE_MESSAGE);
-			}
 
 			return bookingFlowReplace({
 				lang,
@@ -949,8 +935,7 @@ class BookingFlowData extends Component<
 
 			if (!skipRedirectToPaymentFailure) {
 				this.redirectToPaymentRetry({
-					secureId,
-					localizedErrorMessage,
+					secureId: secureId as string,
 				});
 			}
 
@@ -984,14 +969,8 @@ class BookingFlowData extends Component<
 		try {
 			const requestData = getPostRequest();
 			await fetch(url, requestData).finally(() => {
-				const localizedErrorMessage = getQueryFromURLByName(
-					location,
-					QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
-				);
-
 				this.redirectToPaymentRetry({
 					secureId,
-					localizedErrorMessage,
 				});
 				onPaymentError({
 					id,
@@ -1095,7 +1074,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		getCalendarInventories(state, id, tourId);
 
 	const hsid = getSandboxID(state);
-	const shouldInvokePaymentRetry = shouldAllowPaymentRetry(state, id);
+	const shouldInvokePaymentRetry = shouldAllowPaymentRetry(product?.flowType);
 
 	return {
 		id,
