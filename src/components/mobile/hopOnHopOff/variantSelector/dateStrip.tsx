@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic';
 import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { useInitialCalendarStateOnSelect } from 'Hooks/useInitialCalendarStateOnSelect';
+
 import { strings } from 'Constants/strings';
 
 const DateList = dynamic(
@@ -21,7 +23,9 @@ const ExperimentalDateStrip = ({
 	id: string;
 	onDateChange: (date: string) => void;
 }) => {
-	const [isCalendarOpen, toggleCalendar] = useState(false);
+	const isCalendarInitiallyOpen = useInitialCalendarStateOnSelect(id ?? '');
+
+	const [isCalendarOpen, toggleCalendar] = useState(isCalendarInitiallyOpen);
 
 	const onMoreDatesClick = () => {
 		toggleCalendar(true);

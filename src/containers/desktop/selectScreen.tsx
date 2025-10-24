@@ -38,6 +38,7 @@ import TourSelectionBar from 'Components/desktop/tourSelectionBar';
 import { PointFinger } from 'Assets/svg/selectScreen';
 
 import useDidUpdateEffect from 'Hooks/useDidUpdateEffect';
+import { useInitialCalendarStateOnSelect } from 'Hooks/useInitialCalendarStateOnSelect';
 import { useLiveInventorySupport } from 'Hooks/useLiveInventorySupport';
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -596,6 +597,8 @@ const SelectScreen = ({
 			});
 	}, [pageLoadTracked, pricing, product]);
 
+	const isCalendarInitiallyOpen = useInitialCalendarStateOnSelect(id ?? '');
+
 	const getFilters = useCallback(() => {
 		if (!showFilters || !id) return null;
 		return (
@@ -988,7 +991,10 @@ const SelectScreen = ({
 						<DateListWrapper
 							inventoryData={inventoryData}
 							id={id}
-							calendarOpenByDefault={isLtt && !selectedDate}
+							calendarOpenByDefault={
+								(isLtt && !selectedDate) ||
+								isCalendarInitiallyOpen
+							}
 							isLtt={isLtt}
 						/>
 						<RnplBanner />

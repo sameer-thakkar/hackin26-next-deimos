@@ -599,6 +599,45 @@ const Calendar = ({
 		sendCalendarOpenedEvent(id, type);
 	}, [id, sendCalendarOpenedEvent, type]);
 
+	// This effect is used to scroll to the month of a selected date instantly
+	// when the calendar is opened (but not when closing)
+	useEffect(() => {
+		if (
+			selectedDate &&
+			truncatedInvListsMap.size > 0 &&
+			!isCalendarClosing
+		) {
+			const selectedDateElement =
+				document.querySelector('.selected-date');
+			if (selectedDateElement) {
+				const monthWrapper = selectedDateElement.closest(
+					'[class*="MonthWrapper"]',
+				);
+
+				if (monthWrapper) {
+					const scrollContainer =
+						monthWrapper.closest('.calendar-wrapper');
+					if (scrollContainer) {
+						const containerRect =
+							scrollContainer.getBoundingClientRect();
+						const monthRect = monthWrapper.getBoundingClientRect();
+
+						const marginOffset = 80;
+						const scrollTop =
+							scrollContainer.scrollTop +
+							(monthRect.top - containerRect.top) -
+							marginOffset;
+
+						scrollContainer.scrollTo({
+							top: scrollTop,
+							behavior: 'instant',
+						});
+					}
+				}
+			}
+		}
+	}, [selectedDate, truncatedInvListsMap, isCalendarClosing]);
+
 	if (!truncatedInvListsMap) {
 		return (
 			<DummyCalendar

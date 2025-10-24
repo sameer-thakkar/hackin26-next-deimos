@@ -20,8 +20,10 @@ const SELECT_FLOW_EXPERIMENT = 'select-flow-experiment';
 const VARIANT_DESCRIPTORS_EXPERIMENT = 'variant-descriptors-experiment';
 const USER_FIELDS_REVAMP = 'User Fields Revamp';
 const CARD_CURRENCY_CHARGE_EXPERIMENT = 'card-currency-charge';
+const CALENDAR_OPEN_ON_SELECT_PAGE = 'calendar-open-on-select-page';
 
 export const EXPERIMENT_NAMES = {
+	CALENDAR_OPEN_ON_SELECT_PAGE,
 	CARD_CURRENCY_CHARGE_EXPERIMENT,
 	GUIDE_PROFILES_EXPERIMENT,
 	SCARCITY_BOOSTERS,

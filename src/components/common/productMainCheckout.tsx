@@ -334,6 +334,10 @@ export class ProductMainCheckout extends Component<Props, State> {
 		}
 
 		window.addEventListener('popstate', e => {
+			if (typeof window !== 'undefined') {
+				sessionStorage.setItem('isBackForwardFromCheckout', 'true');
+			}
+
 			// If dropoff, show survey
 			if (
 				e.state !== null &&

@@ -28,6 +28,7 @@ import SingleTimeSingleVariantCard from 'Components/common/SingleTimeSingleVaria
 
 import { CalendarIconSvg } from 'Assets/svg/mobile/bookingPage';
 
+import { useInitialCalendarStateOnSelect } from 'Hooks/useInitialCalendarStateOnSelect';
 import { useLiveInventoryPopup } from 'Hooks/useLiveInventoryPopup';
 import {
 	returnScarcityBoostersConfig,
@@ -262,13 +263,14 @@ type SelectScreenProps = {
 	showLiveInventoryPopup?: boolean;
 	showCancellationPolicyForTourId?: string | number;
 	currencyCode?: string;
+	isCalendarInitiallyOpen?: boolean;
 };
 
 type SelectScreenState = any;
 
 class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 	state = {
-		isCalendarOpen: false,
+		isCalendarOpen: this.props.isCalendarInitiallyOpen || false,
 		calendarComp: null,
 		showLoader: false,
 		isNextAvailableDateClick: false,
@@ -280,11 +282,21 @@ class SelectScreen extends Component<SelectScreenProps, SelectScreenState> {
 	};
 
 	componentDidMount() {
-		// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
-		const { pricing, product, router, domainConfig, priorityFilterType } =
-			this.props;
+		const {
+			pricing,
+			product,
+			router,
+			// @ts-expect-error TS(2339): Property 'router' does not exist on type 'Readonly... Remove this comment to see the full error message
+			domainConfig,
+			priorityFilterType,
+			isCalendarInitiallyOpen,
+		} = this.props;
 		const { couponCode } = router.query;
 		if (couponCode) this.setState({ showPromoBanner: true });
+
+		if (isCalendarInitiallyOpen) {
+			this.onMoreDatesClick();
+		}
 		const { listingPrice, id, livePricingSupported } = product;
 		if (!listingPrice) return;
 
@@ -1371,8 +1383,22 @@ const SelectPageWithLiveInventory = (props: SelectScreenProps) => {
 	);
 };
 
+// Wrapper component to add calendar state functionality
+const SelectPageWithCalendarState = (props: any) => {
+	const isCalendarInitiallyOpen = useInitialCalendarStateOnSelect(
+		props.id ?? '',
+	);
+
+	return (
+		<SelectPageWithLiveInventory
+			{...props}
+			isCalendarInitiallyOpen={isCalendarInitiallyOpen}
+		/>
+	);
+};
+
 const SelectPage = withRouter(
-	connect(mapStateToProps, mapDispatchToProps)(SelectPageWithLiveInventory),
+	connect(mapStateToProps, mapDispatchToProps)(SelectPageWithCalendarState),
 );
 
 export default SelectPage;
