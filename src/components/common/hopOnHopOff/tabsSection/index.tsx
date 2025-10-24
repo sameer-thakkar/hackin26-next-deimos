@@ -47,18 +47,27 @@ const TabContainer: React.FC<TTabContainerProps> = ({
 	const handleScroll = useCallback(() => {
 		if (isScrollingRef.current) return;
 
-		const datePickerHeader = document.getElementById('date-picker-header');
+		const contentSectionWrapper = document.getElementById(
+			'content-section-wrapper',
+		) as HTMLElement | null;
+
+		// Fallback to Options element if content-section-wrapper is not found
+		const fallbackElement = document.getElementById(
+			'Options',
+		) as HTMLElement | null;
+
 		const tabSections = document.querySelectorAll<TTabSection>(
 			'.tab-detail-section',
 		);
 
-		if (datePickerHeader) {
-			setHasScrolled(
-				datePickerHeader.getBoundingClientRect().bottom <=
-					SCROLL_OFFSET,
-			);
-		}
+		if (contentSectionWrapper || fallbackElement) {
+			const referencePosition =
+				(contentSectionWrapper
+					? contentSectionWrapper?.getBoundingClientRect?.()?.top - 32 // 32px buffer to account for reviews text at top of content section
+					: fallbackElement?.getBoundingClientRect?.()?.bottom) ?? 0;
 
+			setHasScrolled(referencePosition <= SCROLL_OFFSET);
+		}
 		const topMostSection = Array.from(tabSections).reduce(
 			(acc, section) => {
 				const { top } = section.getBoundingClientRect();
