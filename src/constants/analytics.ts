@@ -541,6 +541,9 @@ export const ANALYTICS_EVENTS = {
 		GUIDE_VIEWED: 'Guide Viewed',
 		GUIDE_POPUP_COMPONENT_CLICKED: 'Guide Popup Component Clicked',
 	},
+	CALENDAR_OPEN_ON_SELECT_PAGE: {
+		EXPERIMENT_VIEWED: 'Experiment Viewed',
+	},
 };
 
 export const SELECT_PAGE = {
