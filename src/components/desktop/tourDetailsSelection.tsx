@@ -293,7 +293,7 @@ const TourDetailsSelection = ({
 											},
 											'& li': {
 												'&:first-child': {
-													marginTop: 'space.4',
+													marginTop: '0px !important',
 												},
 											},
 										})}

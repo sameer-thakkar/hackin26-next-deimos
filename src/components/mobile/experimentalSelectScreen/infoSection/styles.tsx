@@ -108,8 +108,15 @@ export const InfoBox = styled.div<{
 						? getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_MEDIUM)
 						: getFontDetailsByLabel(TYPE_LABELS.PARAGRAPH_REGULAR)};
 				position: relative;
-				padding-left: ${({ $isSingleItem }) =>
-					$isSingleItem ? '0' : '0.625rem'};
+				${({ $isSingleItem }) =>
+					$isSingleItem
+						? `
+							padding-left: 0;
+						`
+						: `
+							line-height: 20px;
+							padding-left: 0.625rem;
+						`}
 
 				a {
 					${({ $isDesktop }) =>
