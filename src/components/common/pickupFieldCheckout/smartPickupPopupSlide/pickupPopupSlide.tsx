@@ -4,6 +4,7 @@ import { Box, Swipesheet, Text } from '@headout/eevee';
 
 import Conditional from 'Components/common/conditional';
 import SlideCommonContent from 'Components/common/pickupFieldCheckout/common/slideCommonContent';
+import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupSlideCloseButtonStyles,
@@ -16,8 +17,10 @@ import type { TPickupPopupSlideProps } from 'Components/common/pickupFieldChecko
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
 import { usePickupBodyScrollLock } from 'Hooks/usePickupBodyScrollLock';
+import { trackEvent } from 'Utils/analytics';
 import {
 	isAreaLocationPickup,
+	isPredefinedLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 
@@ -30,6 +33,7 @@ const PickupPopupSlide = ({
 }: TPickupPopupSlideProps) => {
 	const {
 		showPickupSlide,
+		isMapView,
 		setShowPickupSlide,
 		setSelectedLocation,
 		pickupLocationField,
@@ -49,6 +53,17 @@ const PickupPopupSlide = ({
 
 	const handleSwipeSheetOpen = (bool: boolean) => {
 		if (!bool) {
+			trackEvent({
+				eventName: EVENT.NAME.SMART_PICKUPS_SECTION_CLOSED,
+				[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+					pickupLocationField,
+				)
+					? EVENT.TYPE.PREDEFINED
+					: EVENT.TYPE.AREA,
+				[EVENT.PROPERTY.VIEW]: isMapView
+					? EVENT.VIEW.MAP_VIEW
+					: EVENT.VIEW.LIST_VIEW,
+			});
 			setShowPickupSlide(false);
 			setSearchQuery('');
 			if (isAreaLocationPickup(pickupLocationField)) {

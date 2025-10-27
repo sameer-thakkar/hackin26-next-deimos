@@ -103,6 +103,7 @@ export const EVENT = {
 	NAME: {
 		SMART_PICKUPS_SECTION_CLICKED: 'Smart Pickups Section Clicked',
 		SMART_PICKUPS_SECTION_VIEWED: 'Smart Pickups Section Viewed',
+		SMART_PICKUPS_SECTION_CLOSED: 'Smart Pickups Section Closed',
 		SMART_PICKUPS_LOCATION_DESELECTED: 'Smart Pickups Location Deselected',
 		SMART_PICKUPS_LOCATION_MAP_AREA_CLICKED:
 			'Smart Pickups Location Map Area Clicked',

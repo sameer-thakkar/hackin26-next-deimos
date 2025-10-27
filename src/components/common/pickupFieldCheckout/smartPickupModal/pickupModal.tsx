@@ -6,6 +6,7 @@ import { Modal } from '@headout/espeon/components/common/Modal';
 
 import Conditional from 'Components/common/conditional';
 import SlideCommonContent from 'Components/common/pickupFieldCheckout/common/slideCommonContent';
+import { EVENT } from 'Components/common/pickupFieldCheckout/constants';
 import { usePickupContext } from 'Components/common/pickupFieldCheckout/contexts/pickupContext';
 import {
 	pickupModalBodyStyles,
@@ -21,8 +22,10 @@ import type { TPickupModalProps } from 'Components/common/pickupFieldCheckout/ty
 
 import { CloseIcon } from 'Assets/svg/checkout/CloseIcon';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	isAreaLocationPickup,
+	isPredefinedLocationPickup,
 	setIsMapViewUtil,
 } from 'Utils/pickupFieldCheckoutScreen';
 
@@ -38,6 +41,7 @@ const PickupModal = ({
 		setShowPickupSlide,
 		setSelectedLocation,
 		pickupLocationField,
+		isMapView,
 		setIsMapView,
 		confirmedLocation,
 		selectedLocation,
@@ -70,6 +74,17 @@ const PickupModal = ({
 	}, [confirmedLocation, modalRef?.current?.isOpen]);
 
 	const handleCloseModal = () => {
+		trackEvent({
+			eventName: EVENT.NAME.SMART_PICKUPS_SECTION_CLOSED,
+			[EVENT.PROPERTY.TYPE]: isPredefinedLocationPickup(
+				pickupLocationField,
+			)
+				? EVENT.TYPE.PREDEFINED
+				: EVENT.TYPE.AREA,
+			[EVENT.PROPERTY.VIEW]: isMapView
+				? EVENT.VIEW.MAP_VIEW
+				: EVENT.VIEW.LIST_VIEW,
+		});
 		setShowPickupSlide(false);
 		setSearchQuery('');
 		if (isAreaLocationPickup(pickupLocationField)) {
