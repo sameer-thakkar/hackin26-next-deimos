@@ -13,17 +13,11 @@ require('dd-trace').init({
 });
 const express = require('express');
 const next = require('next');
-const promClient = require('prom-client');
 // @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
 const port = parseInt(process.env.PORT, 10) || 4000;
 const dev = process.env.APP_ENV === 'development';
 const app = next({ dev });
 const handle = app.getRequestHandler();
-
-const registry = new promClient.Registry();
-promClient.collectDefaultMetrics({
-	register: registry,
-});
 
 const TIME = {
 	SECONDS_IN_DAY: 60 * 60 * 24,
@@ -134,11 +128,6 @@ app.prepare().then(() => {
 		res.status(200).json({
 			status: 'Ok',
 		});
-	});
-
-	// @ts-expect-error TS(2304): Cannot find name 'server'.
-	server.get('/metrics', async (_, res) => {
-		return res.send(await registry.metrics());
 	});
 
 	server.get('/:lang?/attractions/*', (req, res, next) => {

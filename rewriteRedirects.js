@@ -1,5 +1,9 @@
 const apiRewrites = [
 	{
+		source: '/metrics',
+		destination: '/api/metrics',
+	},
+	{
 		source: '/feapi/:path*/',
 		destination: '/api/:path*',
 	},
