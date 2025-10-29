@@ -2635,6 +2635,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -2668,6 +2669,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             6,240
                           </span>
@@ -2790,6 +2792,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -2823,6 +2826,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             27,436
                           </span>
@@ -2986,6 +2990,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <span
@@ -3145,6 +3150,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -3178,6 +3184,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             853
                           </span>
@@ -3351,6 +3358,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <span
@@ -3510,6 +3518,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -3543,6 +3552,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             553
                           </span>
@@ -3708,6 +3718,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -3741,6 +3752,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             84
                           </span>
@@ -3898,6 +3910,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -3931,6 +3944,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             340
                           </span>
@@ -4088,6 +4102,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -4121,6 +4136,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             1,160
                           </span>
@@ -4278,6 +4294,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -4311,6 +4328,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             37
                           </span>
@@ -4484,6 +4502,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -4517,6 +4536,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             21,247
                           </span>
@@ -4680,6 +4700,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <span
@@ -4833,6 +4854,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -4866,6 +4888,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             1,790
                           </span>
@@ -5023,6 +5046,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <span
@@ -5175,6 +5199,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -5208,6 +5233,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             7,691
                           </span>
@@ -5381,6 +5407,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -5414,6 +5441,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             9,348
                           </span>
@@ -6905,6 +6933,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -6938,6 +6967,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             32,764
                           </span>
@@ -7110,6 +7140,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -7143,6 +7174,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             2,925
                           </span>
@@ -7299,6 +7331,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -7332,6 +7365,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             32,221
                           </span>
@@ -7458,6 +7492,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -7491,6 +7526,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             204
                           </span>
@@ -7663,6 +7699,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -7696,6 +7733,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             1,603
                           </span>
@@ -7852,6 +7890,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -7885,6 +7924,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             4,225
                           </span>
@@ -8047,6 +8087,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8080,6 +8121,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             60
                           </span>
@@ -8236,6 +8278,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8269,6 +8312,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             6,227
                           </span>
@@ -8431,6 +8475,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8464,6 +8509,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             723
                           </span>
@@ -8583,6 +8629,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8616,6 +8663,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             2,681
                           </span>
@@ -8778,6 +8826,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8811,6 +8860,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             505
                           </span>
@@ -8966,6 +9016,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -8999,6 +9050,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             101
                           </span>
@@ -9148,6 +9200,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -9181,6 +9234,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             78,935
                           </span>
@@ -9343,6 +9397,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -9376,6 +9431,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             245
                           </span>
@@ -9525,6 +9581,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -9558,6 +9615,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             3,229
                           </span>
@@ -9720,6 +9778,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -9753,6 +9812,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             1,640
                           </span>
@@ -9909,6 +9969,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                   >
                     <div
                       class="d_flex flex_row items_center gap_space.4 flex-wrap_nowrap"
+                      data-qa-marker="star-rating"
                       data-testid="star-rating"
                     >
                       <div
@@ -9942,6 +10003,7 @@ exports[`Mobile >> Home Page should render the HOME Page successfully 1`] = `
                           (
                           <span
                             class="p_0 mx_0 my_0 text-align_initial d_inline tracking_0 white-space_nowrap shrink_0 textStyle_ui.label.small text_semantic.link.candy"
+                            data-qa-marker="star-rating-average-rating-count"
                           >
                             13,742
                           </span>
