@@ -17,6 +17,7 @@ import {
 	getTotalPassengersFromBooking,
 } from 'Utils/bookingUtils';
 import { validateBookingData } from 'Utils/bookingValidationUtils';
+import { getUserBillablePrice } from 'Utils/breakupUtils';
 import { getHostPrimaryDomainName } from 'Utils/hostUtils';
 import { checkIsLivePricingEnabled } from 'Utils/livePricingUtils';
 import { read } from 'Utils/localStorageUtils';
@@ -90,8 +91,25 @@ export const useInvokeBookingRequest = ({
 		host,
 		userCountryCode,
 	} = useBookingState();
-	const { pricePayable, billablePrice, billableCurrency } =
-		useBreakupContext();
+	const {
+		pricePayable,
+		billablePrice: billablePriceFromHook,
+		billableCurrency: billableCurrencyFromHook,
+		userBillableCurrencyCode,
+		currencyMap,
+		currency,
+		breakup,
+	} = useBreakupContext();
+
+	let billablePrice = billablePriceFromHook;
+	let billableCurrency = billableCurrencyFromHook;
+	if (currency?.code !== userBillableCurrencyCode) {
+		// If user billable currency is different from client currency,
+		// show user billable currency and price
+		billablePrice = getUserBillablePrice(breakup);
+		billableCurrency = currencyMap?.[userBillableCurrencyCode];
+	}
+
 	const { code } = billableCurrency ?? {};
 
 	const isCombo = isComboVariant(pricing, selectedVariantId);

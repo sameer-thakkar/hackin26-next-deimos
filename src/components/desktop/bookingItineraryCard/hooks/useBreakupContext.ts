@@ -100,6 +100,7 @@ export const useBreakupContext = ({
 	return {
 		breakup,
 		currency,
+		currencyMap,
 		priceAsString,
 		billableCurrency,
 		billablePriceAsString,
