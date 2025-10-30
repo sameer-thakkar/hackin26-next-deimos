@@ -8,9 +8,11 @@ import {
 	getCityDisplayName,
 	getURLSlugForEntity as getCanonicalURLfromProductUtils,
 } from 'Utils/productUtils';
+import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReview } from 'ReduxTypes/review';
 
+import { HEADOUT_REVIEWER_TAG } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import { addQueryParamsToUrl, getApiCDNBaseUrlV2 } from './urlUtils';
@@ -229,4 +231,14 @@ export const getTopReviews = (allReviews: TReview[], limit = 5) => {
 
 export const getPinnedReviewsConfig = (state: any, id: string) => {
 	return state?.reviewStore?.pinnedReviewsConfig?.[id];
+};
+
+export const getCapitalizedReviewerFirstName = (nonCustomerName?: string) => {
+	const normalizedName = nonCustomerName?.toLowerCase()?.trim() ?? '';
+	// If the name contains "headout" (case-insensitive), treat it as the default reviewer name
+	if (normalizedName.includes(HEADOUT_REVIEWER_TAG)) {
+		return capitalizeFirstLetter(normalizedName);
+	}
+	// otherwise extract and capitalize the first name.
+	return capitalizeFirstLetter(getFirstName(normalizedName));
 };

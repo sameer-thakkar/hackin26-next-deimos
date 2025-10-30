@@ -2822,7 +2822,7 @@ export const COLLECTION_CARD_RANK_FONTS = [
 export const CITY_PAGE_PRODUCT_FEED_FETCH_LIMIT = 20;
 export const CITY_PAGE_APIS_INITIAL_OFFSET = 0;
 
-export const DEFAULT_REVIEWER_NAME = 'headout guest';
+export const HEADOUT_REVIEWER_TAG = 'headout';
 
 export const DEFAULT_TOP_REVIEWS_COUNT = 5;
 

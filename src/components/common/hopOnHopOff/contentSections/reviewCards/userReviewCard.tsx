@@ -10,13 +10,14 @@ import Rating from 'Components/common/rating';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import dayjs from 'Utils/dayjsUtil';
-import { getRandomImage } from 'Utils/reviewUtils';
-import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
+import {
+	getCapitalizedReviewerFirstName,
+	getRandomImage,
+} from 'Utils/reviewUtils';
 
 import type { TReview } from 'ReduxTypes/review';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import { DEFAULT_REVIEWER_NAME } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 interface ReviewProps {
@@ -43,15 +44,6 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 		content,
 		translatedContent,
 	} = review;
-
-	const getCapitalizedFirstName = (nonCustomerName: string) => {
-		return capitalizeFirstLetter(
-			(nonCustomerName ?? '').toLowerCase().trim() ===
-				DEFAULT_REVIEWER_NAME
-				? nonCustomerName ?? ''
-				: getFirstName(nonCustomerName),
-		);
-	};
 
 	const profileImage =
 		reviewerImgUrl || getRandomImage(nonCustomerName || '');
@@ -141,7 +133,7 @@ export const UserReviewCard: React.FC<ReviewProps> = ({
 
 				<Box width='100%'>
 					<Text className='reviewer-name'>
-						{getCapitalizedFirstName(nonCustomerName)}
+						{getCapitalizedReviewerFirstName(nonCustomerName)}
 					</Text>
 					<Box className='review-details'>
 						<Text className='review-date'>{formattedDate}</Text>

@@ -20,15 +20,16 @@ import dayjs from 'Utils/dayjsUtil';
 import { onEnterKeyPress } from 'Utils/gen';
 import { getCountryFlagUrl } from 'Utils/imageUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getRandomImage } from 'Utils/reviewUtils';
+import {
+	getCapitalizedReviewerFirstName,
+	getRandomImage,
+} from 'Utils/reviewUtils';
 import { getCurrentPage } from 'Utils/stateUtils';
-import { capitalizeFirstLetter, getFirstName } from 'Utils/stringUtils';
 
 import type { TReviewMedia } from 'ReduxTypes/review';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
-	DEFAULT_REVIEWER_NAME,
 	LANGUAGE_SORT_ORDER,
 	PAGE_TYPE,
 } from 'Constants/constants';
@@ -96,15 +97,6 @@ export default function ReviewElement({
 	const isSupportedLanguage =
 		sourceLanguage &&
 		LANGUAGE_SORT_ORDER.includes(sourceLanguage.toLowerCase());
-
-	const getCapitalizedFirstName = () => {
-		return capitalizeFirstLetter(
-			(nonCustomerName ?? '').toLowerCase().trim() ===
-				DEFAULT_REVIEWER_NAME
-				? nonCustomerName ?? ''
-				: getFirstName(nonCustomerName),
-		);
-	};
 
 	const toggleReviewContent = () => {
 		const shouldTranslate = reviewContent === content;
@@ -243,7 +235,9 @@ export default function ReviewElement({
 
 						<ReviewInfo>
 							<LP className='reviewer-name block'>
-								{getCapitalizedFirstName()}
+								{getCapitalizedReviewerFirstName(
+									nonCustomerName,
+								)}
 							</LP>
 
 							<ReviewDateTime>
@@ -309,7 +303,9 @@ export default function ReviewElement({
 
 						<LP className='reviewer-name block'>
 							<Text textStyle={'ui.label.medium.heavy'}>
-								{getCapitalizedFirstName()}
+								{getCapitalizedReviewerFirstName(
+									nonCustomerName,
+								)}
 							</Text>
 						</LP>
 
