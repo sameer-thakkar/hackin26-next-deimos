@@ -3032,13 +3032,10 @@ export const sectionList = [
 
 export const NEARBY_CITIES_DEFAULT_LIMIT = 11;
 
-export const RAMADAN_RIVE_DWEB =
-	'https://cdn-imgix-open.headout.com/rive/holiday-theming/ramadan/ramadan-gradient-ho-dweb.riv';
-
-export const RAMADAN_RIVE_MWEB =
-	'https://cdn-imgix-open.headout.com/rive/holiday-theming/ramadan/ramadan-lights-gradient-mweb.riv';
-
-export const MARKET_WISE_COUNTRIES: Record<string, string[]> = {
+export const MARKET_WISE_COUNTRIES: Record<
+	'MENA' | 'APAC' | 'EUROPE' | 'AMERICA' | 'OCEANIA',
+	string[]
+> = {
 	MENA: ['AE', 'TR', 'EG', 'MA'],
 	APAC: ['ID', 'TH', 'VN', 'JP', 'HK', 'MY', 'KR', 'SG'],
 	EUROPE: [
