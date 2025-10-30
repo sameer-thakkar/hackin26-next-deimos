@@ -190,7 +190,13 @@ const DropdownField = memo<DropdownFieldProps>(
 					<Dropdown.Content
 						style={{
 							width: 'var(--radix-dropdown-menu-trigger-width)',
+							maxHeight:
+								'var(--radix-dropdown-menu-content-available-height)',
 							padding: '0',
+						}}
+						collisionPadding={{
+							top: 100,
+							bottom: 16,
 						}}
 					>
 						{dropdownOptions}
