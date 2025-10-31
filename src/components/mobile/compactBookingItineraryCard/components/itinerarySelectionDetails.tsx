@@ -1,6 +1,5 @@
 import { useCallback } from 'react';
 import { useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
 
 import { Icon } from '@headout/eevee';
 import SvgDirectionalArrowTopRight from '@headout/onix/web/ui/arrow/stroke/DirectionalArrowTopRight';
@@ -37,9 +36,7 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 
-import { getExperiment } from 'Reducers/experiments';
 import { getAllPaxTypes } from 'Reducers/paxStore';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -48,7 +45,6 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 import {
@@ -81,7 +77,6 @@ export const ItinerarySelectionDetails = ({
 	viewOnSwipesheet?: boolean;
 	showDateSection?: boolean;
 }) => {
-	const router = useRouter();
 	const {
 		booking,
 		checkoutMetadata,
@@ -140,21 +135,11 @@ export const ItinerarySelectionDetails = ({
 		[ticketValidity, experienceTimeZone],
 	);
 
-	const { servicePoints } = useVariantDescriptors({
-		tourId: booking?.selectedTourId,
-		time: booking?.selectedTime,
-	});
-
-	const showVariantDescriptors = useSelector(
-		state =>
-			!checkSelectPageExperimentEligibility({
-				product,
-				currentUrl: router.asPath,
-			}) &&
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-			) === VARIANTS.TREATMENT,
+	const { servicePoints, showMeetingPointDescriptor } = useVariantDescriptors(
+		{
+			tourId: booking?.selectedTourId,
+			time: booking?.selectedTime,
+		},
 	);
 
 	const getFiltersDisplayLabel = useCallback(
@@ -300,10 +285,10 @@ export const ItinerarySelectionDetails = ({
 		() => (
 			<Conditional
 				if={
+					showMeetingPointDescriptor &&
 					servicePoints &&
 					servicePoints?.length &&
-					servicePoints?.[0]?.googleMapLink &&
-					showVariantDescriptors
+					servicePoints?.[0]?.googleMapLink
 				}
 			>
 				<RowLayout>

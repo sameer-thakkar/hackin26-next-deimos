@@ -1,5 +1,4 @@
 import { useEffect, useMemo } from 'react';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
@@ -26,14 +25,9 @@ import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { trackEvent } from 'Utils/analytics';
 import { getDurationInHours, getHumanReadableDate } from 'Utils/dateUtils';
 import { getTour } from 'Utils/pricingUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
-import { getProduct } from 'Utils/stateUtils';
-
-import { getExperiment } from 'Reducers/experiments';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { INVENTORY_TYPE } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 const DetailsRow = ({
 	icon,
@@ -340,7 +334,7 @@ const Content = ({
 	tourId: string | number | null | undefined;
 }) => {
 	const router = useRouter();
-	const { id, lang = 'en' } =
+	const { lang = 'en' } =
 		(router.query as { id: string; lang: string }) ?? {};
 	const {
 		inventoryType,
@@ -351,6 +345,8 @@ const Content = ({
 		showRnplDescriptor,
 		isPickupEnabled,
 		cancellableUpToMinDate,
+		showDurationDescriptor,
+		showMeetingPointDescriptor,
 	} = useVariantDescriptors({ tourId });
 
 	const cancellableUpToHours = useMemo(() => {
@@ -393,18 +389,6 @@ const Content = ({
 		return {};
 	}, [inventoryType, durationValue]);
 
-	const showVariantDescriptors = useSelector(
-		state =>
-			!checkSelectPageExperimentEligibility({
-				product: getProduct(state, id),
-				currentUrl: router.asPath,
-			}) &&
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-			) === VARIANTS.TREATMENT,
-	);
-
 	const cancelableDescriptor = useMemo(() => {
 		if (!cancellable) return null;
 		if (cancellableUpToHours === 0) {
@@ -435,9 +419,7 @@ const Content = ({
 					gap: 'space.24',
 				})}
 			>
-				<Conditional
-					if={Boolean(cancellable) && showVariantDescriptors}
-				>
+				<Conditional if={Boolean(cancellable)}>
 					<DetailsRow
 						icon={SvgShieldTickFilled}
 						label={strings?.PPD_FREE_CANCEL}
@@ -462,7 +444,7 @@ const Content = ({
 				</Conditional>
 
 				<Conditional
-					if={Boolean(durationDescriptor) && showVariantDescriptors}
+					if={Boolean(durationDescriptor) && showDurationDescriptor}
 				>
 					<DetailsRow
 						icon={SvgClockFilled}
@@ -476,8 +458,8 @@ const Content = ({
 
 				<Conditional
 					if={
-						Boolean(servicePoints?.length || isPickupEnabled) &&
-						showVariantDescriptors
+						showMeetingPointDescriptor &&
+						Boolean(servicePoints?.length || isPickupEnabled)
 					}
 				>
 					<MeetingPointRow

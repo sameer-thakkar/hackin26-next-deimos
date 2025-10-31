@@ -1,6 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
-import { useRouter } from 'next/router';
+import { useSelector } from 'react-redux';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -32,19 +31,13 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { getSelectedDate, getSelectPageExperimentFlow } from 'Utils/stateUtils';
 
-import { setExperimentTracked } from 'Actions/experiments';
-import { getExperiment, getExperimentTracked } from 'Reducers/experiments';
-
-import { ANALYTICS_PROPERTIES, SELECT_PAGE } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
 	FLEXIBLE_START_TIME,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 export const StyledWrapper = styled.div`
@@ -98,10 +91,8 @@ const VariantCardList = ({
 	pointToPointTransferState,
 	isNewSelectPage = false,
 }: any) => {
-	const router = useRouter();
 	const previousSelectedDate = useRef<string | null>(null);
 	const currentSlide = useRef<number>(0);
-	const dispatch = useDispatch();
 	/*
 		In all the cases time, tour id will be taken from the tour item when we will click on it.
 		In case we have single tour then we have only checkout button which will have the tour id,
@@ -141,28 +132,15 @@ const VariantCardList = ({
 
 	const { skipFilterSelection } = usePriorityFilter({ id });
 
-	const {
-		selectedDate,
-		isSelectPageExperimentalFlow,
-		variantDescriptorsVariant,
-		isVariantDescriptorsTracked,
-	} = useSelector(state => ({
-		selectedDate: getSelectedDate(state, id),
-		isSelectPageExperimentalFlow: getSelectPageExperimentFlow(state, id),
-		variantDescriptorsVariant: !checkSelectPageExperimentEligibility({
-			product,
-			currentUrl: router.asPath,
-		})
-			? getExperiment(
-					state,
-					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-			  )
-			: null,
-		isVariantDescriptorsTracked: getExperimentTracked(
-			state,
-			EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-		),
-	}));
+	const { selectedDate, isSelectPageExperimentalFlow } = useSelector(
+		state => ({
+			selectedDate: getSelectedDate(state, id),
+			isSelectPageExperimentalFlow: getSelectPageExperimentFlow(
+				state,
+				id,
+			),
+		}),
+	);
 
 	const [scrollToPos, setScrollPos] = useState<number | null>(null);
 	const [showLoading, toggleLoading] = useState(false);
@@ -427,23 +405,6 @@ const VariantCardList = ({
 			setScrollPos(0);
 		if (selectedVariantId) previousSelectedDate.current = selectedDate;
 	}, [selectedDate, selectedVariantId]);
-
-	useEffect(() => {
-		if (variantDescriptorsVariant && !isVariantDescriptorsTracked) {
-			trackEvent({
-				eventName: SELECT_PAGE.EXPERIMENT_VIEWED,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
-					variantDescriptorsVariant,
-			});
-			dispatch(
-				setExperimentTracked(
-					EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-				),
-			);
-		}
-	}, []);
 
 	if (!selectedDate) {
 		return <LSpan>{strings.SELECT_DATE_AND_TIME}</LSpan>;

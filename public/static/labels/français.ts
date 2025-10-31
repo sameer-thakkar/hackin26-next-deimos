@@ -3565,7 +3565,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 	},
 
-	BETWEEN: 'Entre {time} – {time}',
+	BETWEEN: 'Entre',
 	CANCEL_FREE_TILL_START:
 		'Vous pouvez annuler gratuitement jusqu’à l’approche du début de l’expérience.',
 	CANCEL_FREE_UNTIL: "Annulez gratuitement jusqu'au",

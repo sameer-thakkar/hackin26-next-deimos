@@ -2259,7 +2259,7 @@ export const RU = {
 		},
 	},
 
-	BETWEEN: 'Между {временем} - {временем}',
+	BETWEEN: 'Между',
 	CANCEL_FREE_TILL_START: 'Отмените бесплатно до самого начала мероприятия',
 	CANCEL_FREE_UNTIL: 'Отмените бесплатно до',
 	CANCEL_FREE: 'Отмените бесплатно',

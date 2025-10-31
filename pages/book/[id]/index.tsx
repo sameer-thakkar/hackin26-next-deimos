@@ -11,10 +11,8 @@ import { renderError } from 'Server/errors';
 import BookingFlowData from 'Containers/common/bookingFlowData/bookingFlowData';
 import BookingFlowRoute from 'Containers/common/bookingFlowRoute';
 
-import { getAndSetExperimentsFromHeaders } from 'Hooks/useGetSetExperiment';
 import usePriorityFilter from 'Hooks/usePriorityFilter';
 import { parseQueryParams } from 'Utils/airportTransfers/index';
-import { trackEvent } from 'Utils/analytics';
 import {
 	determineLanguageFilter,
 	getAdditionalProperty,
@@ -64,9 +62,9 @@ import {
 	hasMultipleAvailableVariants,
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
+	isHopOnHopOffFlow,
 } from 'Utils/productUtils';
 import { isReservationFlow } from 'Utils/reserveUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import {
 	getBooking,
 	getCalendarInventories,
@@ -127,11 +125,8 @@ import {
 	setVariantFlow,
 } from 'Actions/booking';
 import { changeCity } from 'Actions/city';
-import { setExperimentTracked } from 'Actions/experiments';
 import { changePage } from 'Actions/page';
-import { getExperiment, getExperimentTracked } from 'Reducers/experiments';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_SUBSTAGE,
@@ -146,7 +141,6 @@ import {
 	PAGE_TYPE,
 	QUERY_PARAM,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 const SmartLook = dynamic(
@@ -195,42 +189,21 @@ const BookingFlow = (props: any) => {
 
 	const { instantCheckout, variantFromUrl } =
 		getSelectionInfoFromUrl(location);
-	const {
-		booking,
-		pricing,
-		isPriceFetchInProgress,
-		product,
-		experimentVariant,
-		isEligibleForSelectPageExperiment,
-		selectPageExperimentTracked,
-	} = useSelector(state => {
-		const booking = getBooking(state, id) ?? {};
-		const pricing = getPricing(state, id) ?? {};
-		const product = getProduct(state, id) ?? {};
-		const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
-		const experimentVariant = getExperiment(
-			state,
-			EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-		);
-		const isEligibleForSelectPageExperiment =
-			checkSelectPageExperimentEligibility({
-				product,
-				currentUrl: router.asPath,
-			});
+	const { booking, pricing, isPriceFetchInProgress, product } = useSelector(
+		state => {
+			const booking = getBooking(state, id) ?? {};
+			const pricing = getPricing(state, id) ?? {};
+			const product = getProduct(state, id) ?? {};
+			const isPriceFetchInProgress = getPriceFetchingStatus(state, id);
 
-		return {
-			product,
-			booking,
-			pricing,
-			isPriceFetchInProgress,
-			experimentVariant,
-			isEligibleForSelectPageExperiment,
-			selectPageExperimentTracked: getExperimentTracked(
-				state,
-				EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-			),
-		};
-	});
+			return {
+				product,
+				booking,
+				pricing,
+				isPriceFetchInProgress,
+			};
+		},
+	);
 
 	const { priorityFilterType, skipFilterSelection } = usePriorityFilter({
 		id,
@@ -366,24 +339,6 @@ const BookingFlow = (props: any) => {
 		}
 	}, []);
 
-	useEffect(() => {
-		if (
-			isEligibleForSelectPageExperiment &&
-			experimentVariant &&
-			!selectPageExperimentTracked
-		) {
-			trackEvent({
-				eventName: 'Experiment Viewed',
-				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
-					EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT,
-				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]: experimentVariant,
-			});
-			dispatch(
-				setExperimentTracked(EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT),
-			);
-		}
-	}, [isEligibleForSelectPageExperiment]);
-
 	return (
 		<>
 			<HelmetUtilities {...helmetFunctions} />
@@ -506,12 +461,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		productFeatureFlags: any;
 
 	store.dispatch(changePage(PAGE_TYPE.BOOKING));
-
-	const experiments = getAndSetExperimentsFromHeaders({
-		headers: req?.headers as any,
-		dispatch: store.dispatch,
-	});
-
 	if (isServer) {
 		await Promise.all([
 			store.dispatch(
@@ -544,11 +493,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 		);
 
 		product = getProduct(store.getState(), id);
-		const isEligibleForSelectPageExperiment =
-			checkSelectPageExperimentEligibility({
-				product,
-				currentUrl,
-			});
 
 		const shouldShowNewSelectPageIfNotEligible = () => {
 			if (isTourGroupOpenDated(product)) {
@@ -557,14 +501,12 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 			return (
 				product.flowType === BOOKING_FLOW_TYPE.NORMAL ||
 				isFilterPropertiesFlow(product) ||
-				isGuidedTourFlow(product)
+				isGuidedTourFlow(product) ||
+				isHopOnHopOffFlow(product)
 			);
 		};
 
-		const showNewSelectPage = isEligibleForSelectPageExperiment
-			? experiments[EXPERIMENT_NAMES.SELECT_FLOW_EXPERIMENT] ===
-			  VARIANTS.TREATMENT
-			: shouldShowNewSelectPageIfNotEligible();
+		const showNewSelectPage = shouldShowNewSelectPageIfNotEligible();
 
 		store.dispatch(
 			setVariantFlow({
@@ -914,10 +856,6 @@ BookingFlow.getInitialProps = async (ctx: any) => {
 
 	const experimentVariants = {
 		showCartPage,
-		showSelectPageExperiment: checkSelectPageExperimentEligibility({
-			product,
-			currentUrl,
-		}),
 	};
 
 	// @ts-expect-error TS(7031): Binding element 'id' implicitly has an 'any' type.

@@ -3859,7 +3859,7 @@ export const IT = {
 		},
 	},
 
-	BETWEEN: 'Tra le ore {time} e le ore {time}',
+	BETWEEN: 'Tra',
 	CANCEL_FREE_TILL_START:
 		"Cancella gratis fino a poco prima dell'inizio dell'esperienza",
 	CANCEL_FREE_UNTIL: 'Cancella gratis fino al giorno',

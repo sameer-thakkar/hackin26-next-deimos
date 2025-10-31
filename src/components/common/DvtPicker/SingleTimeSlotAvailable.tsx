@@ -1,8 +1,10 @@
 import { memo, useEffect, useRef } from 'react';
+import { useSelector } from 'react-redux';
 
 import { HourGlass } from 'Assets/svg/selectScreen';
 
 import { getHumanReadableTime } from 'Utils/dateUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import {
 	INVENTORY_DURATION_TYPE,
@@ -37,6 +39,10 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 			isSelectPageExperimentalFlow,
 			selectedTourId,
 		} = props;
+
+		const { lang } = useSelector(state => ({
+			lang: getCurrentLanguageCode(state),
+		}));
 
 		const timerItemRef = useRef<HTMLDivElement>(null);
 
@@ -80,7 +86,9 @@ const SingleTimeSlotAvailable: React.FC<ISingleTimeSlotAvailable> = memo(
 				<LP className='only-available'>
 					{strings.AVAILABLE_ONLY_ON_TIME}
 				</LP>
-				<p className='time-slot'>{getHumanReadableTime(startTime)}</p>
+				<p className='time-slot'>
+					{getHumanReadableTime(startTime, lang)}
+				</p>
 
 				<Conditional
 					if={

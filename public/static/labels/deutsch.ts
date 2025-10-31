@@ -3807,7 +3807,7 @@ export const DE = {
 		},
 	},
 
-	BETWEEN: 'Zwischen {time} und {time}',
+	BETWEEN: 'Zwischen',
 	CANCEL_FREE_TILL_START: 'Kostenlos stornieren bis kurz vor Erlebnisbeginn',
 	CANCEL_FREE_UNTIL: 'Kostenlos stornieren bis zum ',
 	CANCEL_FREE: 'Kostenlos stornieren',

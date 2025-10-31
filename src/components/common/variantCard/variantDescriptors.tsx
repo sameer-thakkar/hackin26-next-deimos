@@ -1,6 +1,5 @@
 import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 
 import { strings } from '@headout/aqua';
@@ -16,12 +15,6 @@ import { RnplVariantDescriptorIcon } from 'Assets/svg/rnpl';
 
 import { useVariantDescriptors } from 'Hooks/useVariantDescriptors';
 import { getHumanReadableDate } from 'Utils/dateUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
-import { getProduct } from 'Utils/stateUtils';
-
-import { getExperiment } from 'Reducers/experiments';
-
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 
 import VariantDescriptorsDetails from './variantDescriptorsDetails';
 
@@ -37,7 +30,7 @@ const VariantDescriptors = ({
 	tourId: string | number | null | undefined;
 }) => {
 	const router = useRouter();
-	const { id, lang = 'en' } =
+	const { lang = 'en' } =
 		(router.query as { id: string; lang: string }) ?? {};
 	const {
 		durationDescriptor,
@@ -46,6 +39,8 @@ const VariantDescriptors = ({
 		cancellable,
 		showRnplDescriptor,
 		isPickupEnabled,
+		showDurationDescriptor,
+		showMeetingPointDescriptor,
 	} = useVariantDescriptors({ tourId });
 
 	const [isVariantDescriptorsOpen, setIsVariantDescriptorsOpen] =
@@ -64,18 +59,6 @@ const VariantDescriptors = ({
 		showRnplDescriptor ||
 		(servicePoints && servicePoints.length > 0) ||
 		isPickupEnabled;
-
-	const showVariantDescriptors = useSelector(
-		state =>
-			!checkSelectPageExperimentEligibility({
-				product: getProduct(state, id),
-				currentUrl: router.asPath,
-			}) &&
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-			) === VARIANTS.TREATMENT,
-	);
 
 	const pickupDescriptor = isPickupEnabled
 		? strings?.PICKUP_AVAILABLE
@@ -102,9 +85,7 @@ const VariantDescriptors = ({
 				})}
 			>
 				{/* Cancellation Descriptor */}
-				<Conditional
-					if={Boolean(cancellable) && showVariantDescriptors}
-				>
+				<Conditional if={Boolean(cancellable)}>
 					<Box as='li' className={rowStyles}>
 						<Icon
 							svg={SvgShieldTickFilled}
@@ -179,7 +160,7 @@ const VariantDescriptors = ({
 
 				{/* Duration Descriptor */}
 				<Conditional
-					if={Boolean(durationDescriptor) && showVariantDescriptors}
+					if={Boolean(durationDescriptor) && showDurationDescriptor}
 				>
 					<Box as='li' className={rowStyles}>
 						<Icon
@@ -200,10 +181,11 @@ const VariantDescriptors = ({
 				{/* Meeting Points Descriptor */}
 				<Conditional
 					if={
+						showMeetingPointDescriptor &&
 						Boolean(
 							(servicePoints && servicePoints.length > 0) ||
 								isPickupEnabled,
-						) && showVariantDescriptors
+						)
 					}
 				>
 					<Box as='li' className={rowStyles}>
@@ -234,7 +216,7 @@ const VariantDescriptors = ({
 			</Box>
 			{/* Details Modal / Swipesheet */}
 			{typeof window !== 'undefined' &&
-				(showVariantDescriptors || showRnplDescriptor) &&
+				openDetails &&
 				createPortal(
 					<VariantDescriptorsDetails
 						open={isVariantDescriptorsOpen}

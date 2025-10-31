@@ -38,11 +38,8 @@ import {
 	isFilterPropertiesFlow,
 	isGuidedTourFlow,
 } from 'Utils/productUtils';
-import { checkSelectPageExperimentEligibility } from 'Utils/select';
 import { getHost } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
-
-import { getExperiment } from 'Reducers/experiments';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import {
@@ -50,7 +47,6 @@ import {
 	HARRY_POTTER_CURSED_CHILD_TGID,
 	VALIDITY_TYPES,
 } from 'Constants/constants';
-import { EXPERIMENT_NAMES, VARIANTS } from 'Constants/experiments';
 import { QA_MARKERS } from 'Constants/qaMarkers';
 import { strings } from 'Constants/strings';
 
@@ -350,7 +346,6 @@ export const Selection = ({
 	isOnRetryPage?: boolean;
 	isOnSelectPage?: boolean;
 }) => {
-	const router = useRouter();
 	const {
 		booking,
 		pricing,
@@ -458,21 +453,14 @@ export const Selection = ({
 	const isFirstAvailableDateSelected =
 		pricing?.sortedInventoryDates?.[0] === selectedDate;
 
-	const { servicePoints } = useVariantDescriptors({
-		tourId: selectedTourId,
-		time: selectedTime,
-	});
+	const { servicePoints, showMeetingPointDescriptor } = useVariantDescriptors(
+		{
+			tourId: selectedTourId,
+			time: selectedTime,
+		},
+	);
 
-	const { showVariantDescriptors, host } = useSelector((state: any) => ({
-		showVariantDescriptors:
-			!checkSelectPageExperimentEligibility({
-				product,
-				currentUrl: router.asPath,
-			}) &&
-			getExperiment(
-				state,
-				EXPERIMENT_NAMES.VARIANT_DESCRIPTORS_EXPERIMENT,
-			) === VARIANTS.TREATMENT,
+	const { host } = useSelector((state: any) => ({
 		host: getHost(state),
 	}));
 
@@ -653,7 +641,7 @@ export const Selection = ({
 						selectedTime &&
 						servicePoints &&
 						servicePoints?.length > 0 &&
-						showVariantDescriptors &&
+						showMeetingPointDescriptor &&
 						!isOnSelectPage
 					}
 				>

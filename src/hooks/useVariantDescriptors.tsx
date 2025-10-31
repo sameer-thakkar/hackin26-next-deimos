@@ -11,7 +11,7 @@ import {
 import { getTour } from 'Utils/pricingUtils';
 import { isNumber } from 'Utils/validationUtils';
 
-import { INVENTORY_TYPE } from 'Constants/constants';
+import { BOOKING_FLOW_TYPE, INVENTORY_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export type TServicePoint = {
@@ -33,6 +33,27 @@ export type TServicePoint = {
 	vendorId: number;
 };
 
+const hideDurationDescriptorFlowTypes = [
+	BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
+	BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT,
+	BOOKING_FLOW_TYPE.SEATMAP,
+	BOOKING_FLOW_TYPE.RESERVATION,
+	BOOKING_FLOW_TYPE.SVG,
+	BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP,
+];
+const hideMeetingPointDescriptorFlowTypes = [
+	BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF,
+	BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER,
+	BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT,
+	BOOKING_FLOW_TYPE.SEATMAP,
+	BOOKING_FLOW_TYPE.RESERVATION,
+	BOOKING_FLOW_TYPE.SVG,
+	BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP,
+];
+
 export const useVariantDescriptors = ({
 	tourId,
 	time,
@@ -41,6 +62,12 @@ export const useVariantDescriptors = ({
 	time?: string;
 }) => {
 	const { pricing, selectedDate, lang = 'en', product } = useBookingState();
+
+	const showDurationDescriptor = !hideDurationDescriptorFlowTypes.includes(
+		product?.flowType,
+	);
+	const showMeetingPointDescriptor =
+		!hideMeetingPointDescriptorFlowTypes.includes(product?.flowType);
 
 	const tourIdNumber = Number(tourId);
 	const isEmptyStringTourId =
@@ -148,10 +175,13 @@ export const useVariantDescriptors = ({
 						startTime: string;
 						endTime: string;
 					}) => {
-						const duration = dayjs(endTime, 'HH:mm:ss').diff(
-							dayjs(startTime, 'HH:mm:ss'),
-							'milliseconds',
-						);
+						// If startTime is greater than endTime, endTime is on the next day
+						let end = dayjs(endTime, 'HH:mm:ss');
+						let start = dayjs(startTime, 'HH:mm:ss');
+						if (start.isAfter(end)) {
+							end = end.add(1, 'day');
+						}
+						const duration = end.diff(start, 'milliseconds');
 						if (!startTime || !endTime || !duration) return null;
 						return {
 							startTime,
@@ -194,7 +224,9 @@ export const useVariantDescriptors = ({
 					INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION ||
 				inventoryType === INVENTORY_TYPE.FIXED_START_FIXED_DURATION
 			) {
-				const durations = inventoryDurations.map(item => item.duration);
+				const durations = inventoryDurations
+					.map(item => item.duration)
+					.filter(duration => duration > 0);
 				const minDuration = Math.min(...durations);
 				const maxDuration = Math.max(...durations);
 				if (minDuration === maxDuration) {
@@ -334,5 +366,7 @@ export const useVariantDescriptors = ({
 		...vendorRules,
 		showRnplDescriptor,
 		trackingProperties,
+		showDurationDescriptor,
+		showMeetingPointDescriptor,
 	};
 };
