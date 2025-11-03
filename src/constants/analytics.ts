@@ -252,6 +252,8 @@ export const ANALYTICS_PROPERTIES = {
 	CURRENT_COUNT: 'Current Count',
 	NEW_COUNT: 'New Count',
 	PAYMENT_SDK_TYPE: 'Payment SDK Type',
+	SDK_NAME: 'SDK Name',
+	ERROR_MESSAGE: 'Error Message',
 };
 
 export const ANALYTICS_EVENTS = {

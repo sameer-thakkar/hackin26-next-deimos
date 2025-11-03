@@ -16,6 +16,7 @@ import { usePaymentGateway } from 'Hooks/paymentRetry/usePaymentGateway';
 import { usePromoParity } from 'Hooks/paymentRetry/usePromoParity';
 import { useUserFieldsParity } from 'Hooks/paymentRetry/useUserFieldsParity';
 import { useFetchAndSetFingerprint } from 'Hooks/useFetchAndSetFingerprint';
+import { useRiskifiedBeacon } from 'Hooks/useRiskifiedBeacon';
 import { trackPageView } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getProductPageTitle } from 'Utils/productUtils';
@@ -80,6 +81,9 @@ const PaymentRetry = (props: TPaymentRetryProps) => {
 		secureId,
 		localizedErrorMessageFromAPI: failedReason?.localisedMessage,
 	});
+
+	// Load Riskified beacon on payment pages (checkout/retry-payment)
+	useRiskifiedBeacon();
 
 	useEffect(() => {
 		trackPageView({

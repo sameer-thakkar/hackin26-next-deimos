@@ -10,6 +10,7 @@ import { notify } from 'Components/common/notify';
 
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
+import { useRiskifiedBeacon } from 'Hooks/useRiskifiedBeacon';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,
@@ -485,6 +486,9 @@ const BookingFlowRouteScreen = ({
 			fetchAndSetFingerprintDetails();
 		}
 	}, []);
+
+	// Load Riskified beacon on payment pages (checkout/retry-payment)
+	useRiskifiedBeacon();
 
 	useEffect(() => {
 		let { stage } = getStagesAsPerQuery();
