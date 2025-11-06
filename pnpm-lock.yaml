@@ -27,11 +27,8 @@ importers:
         specifier: headout/aer#97cc59800b7b755891e636b14659610f8bc5beca
         version: git+https://git@github.com:headout/aer.git#97cc59800b7b755891e636b14659610f8bc5beca(@babel/core@7.26.0(supports-color@8.1.1))(@types/react@18.3.5)(prop-types@15.8.1)(react-is@19.1.0)(react@18.3.1)(supports-color@8.1.1)(ts-node@10.9.2(@types/node@17.0.45)(typescript@5.7.3))
       '@headout/aqua':
-        specifier: 1.95.1
-        version: 1.95.1(d1d445a6d63f19f6095734e2172a3434)
-      '@headout/brok':
-        specifier: 1.2.1
-        version: 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+        specifier: 1.97.0
+        version: 1.97.0(8128aeeb0c2148289cb0a52c67724115)
       '@headout/eevee':
         specifier: 5.0.2
         version: 5.0.2(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1940,17 +1937,16 @@ packages:
       prop-types: ^15.7.2
       react: ^17.0.2
 
-  '@headout/aqua@1.95.1':
-    resolution: {integrity: sha512-clK8DhP423YW5IWyePjj+on3D8zU1Q/ZAUdzF5jyQ8g7MEb7M7uazdQR2EYnQhv/dchdLAFHZLw5+iyYFUA48A==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.95.1/a18ac1cf4ca890d7d31eb4518f5b048ce214afc3}
+  '@headout/aqua@1.97.0':
+    resolution: {integrity: sha512-WU23hGtMIOJvGyTArpNRWAo+dhzgikTzjZFqgDxUoQv8pJKCcEWZBz3RMSpGmXkk6y6dk7IjlJVNZlaKLbjQzg==, tarball: https://npm.pkg.github.com/download/@headout/aqua/1.97.0/0ec3c6807dc159c113117e071523ff7031f10b74}
     peerDependencies:
-      '@headout/brok': '*'
       '@headout/fresh-aer': '*'
       '@react-native-community/netinfo': ^9.3.0
       '@react-native-firebase/analytics': 15.4.0
       '@react-native-firebase/app': 15.4.0
       '@react-navigation/native': '*'
-      '@sentry/react-native': ^4.2.4
-      '@tanstack/query-core': ^5.59.17
+      '@sentry/react-native': 6.14.0
+      '@tanstack/query-core': 5.77.2
       jotai: ^2.7.1
       jotai-redux: ^0.2.1
       jotai-tanstack-query: ^0.9.0
@@ -1975,7 +1971,7 @@ packages:
       react-native-inappbrowser-reborn: '*'
       react-native-linear-gradient: '*'
       react-native-maps: 0.27.1
-      react-native-mmkv: ^2.12.1
+      react-native-mmkv: ^2.12.2
       react-native-pager-view: ^6.5.1
       react-native-passkit-wallet: ^0.1.6
       react-native-render-html: '*'
@@ -1983,18 +1979,6 @@ packages:
       react-native-svg: '*'
       react-native-video: 6.8.0
       react-native-webengage: ^1.2.12
-
-  '@headout/brok@1.2.1':
-    resolution: {integrity: sha512-/g+N6zHiZyJGIRyDAe45W7bIhiOBHo+iaUtNUHUG0cN+mv0HulRo1kpqAs+yyJAxy3O2+avFM66pJ23zNTMOKg==, tarball: https://npm.pkg.github.com/download/@headout/brok/1.2.1/ddab92f4c83a833b4584f0d9cbbd88097f0cd294}
-    engines: {node: '>= 16.0.0'}
-    peerDependencies:
-      '@sentry/react-native': ^5.3.1
-      react: '*'
-      react-native: '*'
-      react-native-config: ^1.5.1
-      react-native-fs: ^2.20.0
-      react-native-logs: ^5.0.1
-      react-native-mmkv: ^2.12.1
 
   '@headout/eevee-scripts@1.1.0':
     resolution: {integrity: sha512-lYxKGcr63S1e5ZCHDKhTw3Yw1YnhKQiN64MwJjaiMM4D/cqIIXkSuLhsc4gUJRnnsLxT6zeQESpWE9FSWk3FCA==, tarball: https://npm.pkg.github.com/download/@headout/eevee-scripts/1.1.0/81f6c2256e33738856b43cc62e88621da734c4bd}
@@ -3215,6 +3199,111 @@ packages:
     peerDependencies:
       semantic-release: '>=18.0.0-beta.1'
 
+  '@sentry-internal/browser-utils@8.54.0':
+    resolution: {integrity: sha512-DKWCqb4YQosKn6aD45fhKyzhkdG7N6goGFDeyTaJFREJDFVDXiNDsYZu30nJ6BxMM7uQIaARhPAC5BXfoED3pQ==, tarball: https://registry.npmjs.org/@sentry-internal/browser-utils/-/browser-utils-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry-internal/feedback@8.54.0':
+    resolution: {integrity: sha512-nQqRacOXoElpE0L0ADxUUII0I3A94niqG9Z4Fmsw6057QvyrV/LvTiMQBop6r5qLjwMqK+T33iR4/NQI5RhsXQ==, tarball: https://registry.npmjs.org/@sentry-internal/feedback/-/feedback-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry-internal/replay-canvas@8.54.0':
+    resolution: {integrity: sha512-K/On3OAUBeq/TV2n+1EvObKC+WMV9npVXpVyJqCCyn8HYMm8FUGzuxeajzm0mlW4wDTPCQor6mK9/IgOquUzCw==, tarball: https://registry.npmjs.org/@sentry-internal/replay-canvas/-/replay-canvas-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry-internal/replay@8.54.0':
+    resolution: {integrity: sha512-8xuBe06IaYIGJec53wUC12tY2q4z2Z0RPS2s1sLtbA00EvK1YDGuXp96IDD+HB9mnDMrQ/jW5f97g9TvPsPQUg==, tarball: https://registry.npmjs.org/@sentry-internal/replay/-/replay-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry/babel-plugin-component-annotate@3.4.0':
+    resolution: {integrity: sha512-tSzfc3aE7m0PM0Aj7HBDet5llH9AB9oc+tBQ8AvOqUSnWodLrNCuWeQszJ7mIBovD3figgCU3h0cvI6U5cDtsg==, tarball: https://registry.npmjs.org/@sentry/babel-plugin-component-annotate/-/babel-plugin-component-annotate-3.4.0.tgz}
+    engines: {node: '>= 14'}
+
+  '@sentry/browser@8.54.0':
+    resolution: {integrity: sha512-BgUtvxFHin0fS0CmJVKTLXXZcke0Av729IVfi+2fJ4COX8HO7/HAP02RKaSQGmL2HmvWYTfNZ7529AnUtrM4Rg==, tarball: https://registry.npmjs.org/@sentry/browser/-/browser-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry/cli-darwin@2.45.0':
+    resolution: {integrity: sha512-p4Uxfv/L2fQdP3/wYnKVVz9gzZJf/1Xp9D+6raax/3Bu5y87yHYUqcdt98y/VAXQD4ofp2QgmhGUVPofvQNZmg==, tarball: https://registry.npmjs.org/@sentry/cli-darwin/-/cli-darwin-2.45.0.tgz}
+    engines: {node: '>=10'}
+    os: [darwin]
+
+  '@sentry/cli-linux-arm64@2.45.0':
+    resolution: {integrity: sha512-gUcLoEjzg7AIc4QQGEZwRHri+EHf3Gcms9zAR1VHiNF3/C/jL4WeDPJF2YiWAQt6EtH84tHiyhw1Ab/R8XFClg==, tarball: https://registry.npmjs.org/@sentry/cli-linux-arm64/-/cli-linux-arm64-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [arm64]
+    os: [linux, freebsd]
+
+  '@sentry/cli-linux-arm@2.45.0':
+    resolution: {integrity: sha512-6sEskFLlFKJ+e0MOYgIclBTUX5jYMyYhHIxXahEkI/4vx6JO0uvpyRAkUJRpJkRh/lPog0FM+tbP3so+VxB2qQ==, tarball: https://registry.npmjs.org/@sentry/cli-linux-arm/-/cli-linux-arm-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [arm]
+    os: [linux, freebsd]
+
+  '@sentry/cli-linux-i686@2.45.0':
+    resolution: {integrity: sha512-VmmOaEAzSW23YdGNdy/+oQjCNAMY+HmOGA77A25/ep/9AV7PQB6FI7xO5Y1PVvlkxZFJ23e373njSsEeg4uDZw==, tarball: https://registry.npmjs.org/@sentry/cli-linux-i686/-/cli-linux-i686-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [x86, ia32]
+    os: [linux, freebsd]
+
+  '@sentry/cli-linux-x64@2.45.0':
+    resolution: {integrity: sha512-a0Oj68mrb25a0WjX/ShZ6AAd4PPiuLcgyzQr7bl2+DvYxIOajwkGbR+CZFEhOVZcfhTnixKy/qIXEzApEPHPQg==, tarball: https://registry.npmjs.org/@sentry/cli-linux-x64/-/cli-linux-x64-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [x64]
+    os: [linux, freebsd]
+
+  '@sentry/cli-win32-arm64@2.45.0':
+    resolution: {integrity: sha512-vn+CwS4p+52pQSLNPoi20ZOrQmv01ZgAmuMnjkh1oUZfTyBAwWLrAh6Cy4cztcN8DfL5dOWKQBo8DBKURE4ttg==, tarball: https://registry.npmjs.org/@sentry/cli-win32-arm64/-/cli-win32-arm64-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [arm64]
+    os: [win32]
+
+  '@sentry/cli-win32-i686@2.45.0':
+    resolution: {integrity: sha512-8mMoDdlwxtcdNIMtteMK7dbi7054jak8wKSHJ5yzMw8UmWxC5thc/gXBc1uPduiaI56VjoJV+phWHBKCD+6I4w==, tarball: https://registry.npmjs.org/@sentry/cli-win32-i686/-/cli-win32-i686-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [x86, ia32]
+    os: [win32]
+
+  '@sentry/cli-win32-x64@2.45.0':
+    resolution: {integrity: sha512-ZvK9cIqFaq7vZ0jkHJ/xh5au6902Dr+AUxSk6L6vCL7JCe2p93KGL/4d8VFB5PD/P7Y9b+105G/e0QIFKzpeOw==, tarball: https://registry.npmjs.org/@sentry/cli-win32-x64/-/cli-win32-x64-2.45.0.tgz}
+    engines: {node: '>=10'}
+    cpu: [x64]
+    os: [win32]
+
+  '@sentry/cli@2.45.0':
+    resolution: {integrity: sha512-4sWu7zgzgHAjIxIjXUA/66qgeEf5ZOlloO+/JaGD5qXNSW0G7KMTR6iYjReNKMgdBCTH6bUUt9qiuA+Ex9Masw==, tarball: https://registry.npmjs.org/@sentry/cli/-/cli-2.45.0.tgz}
+    engines: {node: '>= 10'}
+    hasBin: true
+
+  '@sentry/core@8.54.0':
+    resolution: {integrity: sha512-03bWf+D1j28unOocY/5FDB6bUHtYlm6m6ollVejhg45ZmK9iPjdtxNWbrLsjT1WRym0Tjzowu+A3p+eebYEv0Q==, tarball: https://registry.npmjs.org/@sentry/core/-/core-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry/react-native@6.14.0':
+    resolution: {integrity: sha512-BBqixN6oV6tCNp1ABXfzvD531zxj1fUAH0HDPvOR/jX0h9f9pYfxCyI64B+DoQbVZKFsg8nte0QIHkZDhRAW9A==, tarball: https://registry.npmjs.org/@sentry/react-native/-/react-native-6.14.0.tgz}
+    hasBin: true
+    peerDependencies:
+      expo: '>=49.0.0'
+      react: '>=17.0.0'
+      react-native: '>=0.65.0'
+    peerDependenciesMeta:
+      expo:
+        optional: true
+
+  '@sentry/react@8.54.0':
+    resolution: {integrity: sha512-42T/fp8snYN19Fy/2P0Mwotu4gcdy+1Lx+uYCNcYP1o7wNGigJ7qb27sW7W34GyCCHjoCCfQgeOqDQsyY8LC9w==, tarball: https://registry.npmjs.org/@sentry/react/-/react-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+    peerDependencies:
+      react: ^16.14.0 || 17.x || 18.x || 19.x
+
+  '@sentry/types@8.54.0':
+    resolution: {integrity: sha512-wztdtr7dOXQKi0iRvKc8XJhJ7HaAfOv8lGu0yqFOFwBZucO/SHnu87GOPi8mvrTiy1bentQO5l+zXWAaMvG4uw==, tarball: https://registry.npmjs.org/@sentry/types/-/types-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
+  '@sentry/utils@8.54.0':
+    resolution: {integrity: sha512-JL8UDjrsKxKclTdLXfuHfE7B3KbrAPEYP7tMyN/xiO2vsF6D84fjwYyalO0ZMtuFZE6vpSze8ZOLEh6hLnPYsw==, tarball: https://registry.npmjs.org/@sentry/utils/-/utils-8.54.0.tgz}
+    engines: {node: '>=14.18'}
+
   '@sinclair/typebox@0.27.8':
     resolution: {integrity: sha512-+Fj43pSMwJs4KRrH/938Uf+uAELIgVBmQzg/q1YG10djyfA3TnrU8N8XzqCh/okZdszqBQTZf96idMfE5lnwTA==, tarball: https://registry.npmjs.org/@sinclair/typebox/-/typebox-0.27.8.tgz}
 
@@ -3540,8 +3629,8 @@ packages:
   '@tanstack/query-core@4.27.0':
     resolution: {integrity: sha512-sm+QncWaPmM73IPwFlmWSKPqjdTXZeFf/7aEmWh00z7yl2FjqophPt0dE1EHW9P1giMC5rMviv7OUbSDmWzXXA==, tarball: https://registry.npmjs.org/@tanstack/query-core/-/query-core-4.27.0.tgz}
 
-  '@tanstack/query-core@4.36.1':
-    resolution: {integrity: sha512-DJSilV5+ytBP1FbFcEJovv4rnnm/CokuVvrBEtW/Va9DvuJ3HksbXUJEpI0aV1KtuL4ZoO9AVE6PyNLzF7tLeA==, tarball: https://registry.npmjs.org/@tanstack/query-core/-/query-core-4.36.1.tgz}
+  '@tanstack/query-core@5.77.2':
+    resolution: {integrity: sha512-1lqJwPsR6GX6nZFw06erRt518O19tWU6Q+x0fJUygl4lxHCYF2nhzBPwLKk2NPjYOrpR0K567hxPc5K++xDe9Q==, tarball: https://registry.npmjs.org/@tanstack/query-core/-/query-core-5.77.2.tgz}
 
   '@tanstack/react-query@4.28.0':
     resolution: {integrity: sha512-8cGBV5300RHlvYdS4ea+G1JcZIt5CIuprXYFnsWggkmGoC0b5JaqG0fIX3qwDL9PTNkKvG76NGThIWbpXivMrQ==, tarball: https://registry.npmjs.org/@tanstack/react-query/-/react-query-4.28.0.tgz}
@@ -3554,6 +3643,11 @@ packages:
         optional: true
       react-native:
         optional: true
+
+  '@tanstack/react-query@5.77.2':
+    resolution: {integrity: sha512-BRHxWdy1mHmgAcYA/qy2IPLylT81oebLgkm9K85viN2Qol/Vq48t1dzDFeDIVQjTWDV96AmqsLNPlH5HjyKCxA==, tarball: https://registry.npmjs.org/@tanstack/react-query/-/react-query-5.77.2.tgz}
+    peerDependencies:
+      react: ^18 || ^19
 
   '@testing-library/dom@8.20.1':
     resolution: {integrity: sha512-/DiOQ5xBxgdYRC8LNk7U+RWat0S3qRLeIw3ZIkMQ9kkVlRmwD/Eg8k8CqIpD6GW7u20JIUOfMKbxtiLutpjQ4g==, tarball: https://registry.npmjs.org/@testing-library/dom/-/dom-8.20.1.tgz}
@@ -4796,9 +4890,6 @@ packages:
 
   axios@1.12.2:
     resolution: {integrity: sha512-vMJzPewAlRyOgxV2dU0Cuz2O8zzzx9VYtbJOaBgXFeLc4IV/Eg50n4LowmehOOR61S8ZMpc2K5Sa7g6A4jfkUw==, tarball: https://registry.npmjs.org/axios/-/axios-1.12.2.tgz}
-
-  axios@1.7.7:
-    resolution: {integrity: sha512-S4kL7XrjgBmvdGut0sN3yJxqYzrDOnivkBiN0OFs6hLiUam3UPvswUo0kqGyhqUZGEOytHyumEdXsAkgCOUf3Q==, tarball: https://registry.npmjs.org/axios/-/axios-1.7.7.tgz}
 
   axobject-query@4.1.0:
     resolution: {integrity: sha512-qIj0G9wZbMGNLjLmg1PT6v2mE9AH2zlnADJD/2tC6E00hgmhUOfEB6greHPAfLRSufHqROIUTkw6E+M3lH0PTQ==, tarball: https://registry.npmjs.org/axobject-query/-/axobject-query-4.1.0.tgz}
@@ -9802,6 +9893,10 @@ packages:
   process-nextick-args@2.0.1:
     resolution: {integrity: sha512-3ouUOpQhtgrbOa17J7+uxOTpITYWaGP7/AhoR3+A+/1e9skrzelGi/dXzEYyvbxubEF6Wn2ypscTKiKJFFn1ag==, tarball: https://registry.npmjs.org/process-nextick-args/-/process-nextick-args-2.0.1.tgz}
 
+  progress@2.0.3:
+    resolution: {integrity: sha512-7PiHtLll5LdnKIMw100I+8xJXR5gW2QwWYkT6iJva0bXitZKa/XMrSbdmg3r2Xnaidz9Qumd0VPaMrZlF9V9sA==, tarball: https://registry.npmjs.org/progress/-/progress-2.0.3.tgz}
+    engines: {node: '>=0.4.0'}
+
   prom-client@14.2.0:
     resolution: {integrity: sha512-sF308EhTenb/pDRPakm+WgiN+VdM/T1RaHj1x+MvAuT8UiQP8JmOEbxVqtkbfR4LrvOg5n7ic01kRBDGXjYikA==, tarball: https://registry.npmjs.org/prom-client/-/prom-client-14.2.0.tgz}
     engines: {node: '>=10'}
@@ -10084,19 +10179,18 @@ packages:
       react: '*'
       react-native: '*'
 
+  react-native-config@1.4.6:
+    resolution: {integrity: sha512-cSLdOfva2IPCxh6HjHN1IDVW9ratAvNnnAUx6ar2Byvr8KQU7++ysdFYPaoNVuJURuYoAKgvjab8ZcnwGZIO6Q==, tarball: https://registry.npmjs.org/react-native-config/-/react-native-config-1.4.6.tgz}
+    peerDependencies:
+      react-native-windows: '>=0.61'
+    peerDependenciesMeta:
+      react-native-windows:
+        optional: true
+
   react-native-device-info@11.1.0:
     resolution: {integrity: sha512-hzXJSObJdezEz0hF7MAJ3tGeoesuQWenXXt9mrQR9Mjb8kXpZ09rqSsZ/quNpJdZpQ3rYiFa3/0GFG5KNn9PBg==, tarball: https://registry.npmjs.org/react-native-device-info/-/react-native-device-info-11.1.0.tgz}
     peerDependencies:
       react-native: '*'
-
-  react-native-fs@2.20.0:
-    resolution: {integrity: sha512-VkTBzs7fIDUiy/XajOSNk0XazFE9l+QlMAce7lGuebZcag5CnjszB+u4BdqzwaQOdcYb5wsJIsqq4kxInIRpJQ==, tarball: https://registry.npmjs.org/react-native-fs/-/react-native-fs-2.20.0.tgz}
-    peerDependencies:
-      react-native: '*'
-      react-native-windows: '*'
-    peerDependenciesMeta:
-      react-native-windows:
-        optional: true
 
   react-native-haptic-feedback@2.2.0:
     resolution: {integrity: sha512-3tqJOjCguWhIrX0nkURn4yw6kXdsSDjjrvZCRjKXYGlL28hdQmoW2okAHduDTD9FWj9lA+lHgwFWgGs4aFNN7A==, tarball: https://registry.npmjs.org/react-native-haptic-feedback/-/react-native-haptic-feedback-2.2.0.tgz}
@@ -10116,9 +10210,6 @@ packages:
     peerDependencies:
       react: '*'
       react-native: '*'
-
-  react-native-logs@5.3.0:
-    resolution: {integrity: sha512-tq4S0JFy06ggu1D/udYeV80qPy5koURNNcKrVJmv0Hf3x44akysctaE4ARybD5Pv7MnFD8fP1VFhycSLjqXHQw==, tarball: https://registry.npmjs.org/react-native-logs/-/react-native-logs-5.3.0.tgz}
 
   react-native-maps@0.27.1:
     resolution: {integrity: sha512-HygBkZBecTnIVRYrSiLRAvu4OmXOYso/A7c6Cy73HkOh9CgGV8Ap5eBea24tvmFGptjj5Hg8AJ94/YbmWK1Okw==, tarball: https://registry.npmjs.org/react-native-maps/-/react-native-maps-0.27.1.tgz}
@@ -11847,9 +11938,6 @@ packages:
   use@3.1.1:
     resolution: {integrity: sha512-cwESVXlO3url9YWlFW/TA9cshCEhtu7IKJ/p5soJ/gGpj7vbvFrAY/eIioQ6Dw23KjZhYgiIo8HOs1nQ2vr/oQ==, tarball: https://registry.npmjs.org/use/-/use-3.1.1.tgz}
     engines: {node: '>=0.10.0'}
-
-  utf8@3.0.0:
-    resolution: {integrity: sha512-E8VjFIQ/TyQgp+TZfS6l8yp/xWppSAHzidGiRrqe4bK4XP9pTRyKFgGJpO3SN7zdX4DeomTrwaseCHovfpFcqQ==, tarball: https://registry.npmjs.org/utf8/-/utf8-3.0.0.tgz}
 
   util-deprecate@1.0.2:
     resolution: {integrity: sha512-EPD5q1uXyFxJpCrLnCc1nHnq3gOa6DZBocAIiI2TaSCA7VCJ1UJDMagCzIkXNsUYfD1daK//LTEQ8xiIbrHtcw==, tarball: https://registry.npmjs.org/util-deprecate/-/util-deprecate-1.0.2.tgz}
@@ -14628,23 +14716,23 @@ snapshots:
       - supports-color
       - ts-node
 
-  '@headout/aqua@1.95.1(d1d445a6d63f19f6095734e2172a3434)':
+  '@headout/aqua@1.97.0(8128aeeb0c2148289cb0a52c67724115)':
     dependencies:
-      '@headout/brok': 1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/fresh-aer': 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@react-native-async-storage/async-storage': 1.24.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       '@react-native-community/netinfo': 9.5.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       '@react-native-firebase/analytics': 15.4.0(@react-native-firebase/app@15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1))
       '@react-native-firebase/app': 15.4.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
       '@react-navigation/native': 7.0.14(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
-      '@tanstack/query-core': 4.36.1
-      '@tanstack/react-query': 4.28.0(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      '@sentry/react-native': 6.14.0(encoding@0.1.13)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)
+      '@tanstack/query-core': 5.77.2
+      '@tanstack/react-query': 5.77.2(react@18.3.1)
       axios: 0.26.1
       dayjs: 1.11.13
       fuse.js: 6.6.2
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
       jotai-redux: 0.2.1(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
-      jotai-tanstack-query: 0.9.0(@tanstack/query-core@4.36.1)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
+      jotai-tanstack-query: 0.9.0(@tanstack/query-core@5.77.2)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1))
       lodash.isequal: 4.5.0
       lottie-ios: 3.1.8
       lottie-react: 2.3.1(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -14660,6 +14748,7 @@ snapshots:
       react-native-blob-util: 0.16.4(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-branch: 5.8.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-color-matrix-image-filters: 7.0.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
+      react-native-config: 1.4.6
       react-native-device-info: 11.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       react-native-in-app-review: 4.3.3
       react-native-inappbrowser-reborn: 3.7.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
@@ -14673,18 +14762,6 @@ snapshots:
       react-native-share: 10.2.1
       react-native-video: 6.8.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       react-native-webengage: 1.5.3(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
-    transitivePeerDependencies:
-      - debug
-      - react-dom
-
-  '@headout/brok@1.2.1(react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native-logs@5.3.0)(react-native-mmkv@2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
-    dependencies:
-      axios: 1.7.7
-      react: 18.3.1
-      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-      react-native-fs: 2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
-      react-native-logs: 5.3.0
-      react-native-mmkv: 2.12.2(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
     transitivePeerDependencies:
       - debug
 
@@ -16275,6 +16352,110 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@sentry-internal/browser-utils@8.54.0':
+    dependencies:
+      '@sentry/core': 8.54.0
+
+  '@sentry-internal/feedback@8.54.0':
+    dependencies:
+      '@sentry/core': 8.54.0
+
+  '@sentry-internal/replay-canvas@8.54.0':
+    dependencies:
+      '@sentry-internal/replay': 8.54.0
+      '@sentry/core': 8.54.0
+
+  '@sentry-internal/replay@8.54.0':
+    dependencies:
+      '@sentry-internal/browser-utils': 8.54.0
+      '@sentry/core': 8.54.0
+
+  '@sentry/babel-plugin-component-annotate@3.4.0': {}
+
+  '@sentry/browser@8.54.0':
+    dependencies:
+      '@sentry-internal/browser-utils': 8.54.0
+      '@sentry-internal/feedback': 8.54.0
+      '@sentry-internal/replay': 8.54.0
+      '@sentry-internal/replay-canvas': 8.54.0
+      '@sentry/core': 8.54.0
+
+  '@sentry/cli-darwin@2.45.0':
+    optional: true
+
+  '@sentry/cli-linux-arm64@2.45.0':
+    optional: true
+
+  '@sentry/cli-linux-arm@2.45.0':
+    optional: true
+
+  '@sentry/cli-linux-i686@2.45.0':
+    optional: true
+
+  '@sentry/cli-linux-x64@2.45.0':
+    optional: true
+
+  '@sentry/cli-win32-arm64@2.45.0':
+    optional: true
+
+  '@sentry/cli-win32-i686@2.45.0':
+    optional: true
+
+  '@sentry/cli-win32-x64@2.45.0':
+    optional: true
+
+  '@sentry/cli@2.45.0(encoding@0.1.13)(supports-color@8.1.1)':
+    dependencies:
+      https-proxy-agent: 5.0.1(supports-color@8.1.1)
+      node-fetch: 2.7.0(encoding@0.1.13)
+      progress: 2.0.3
+      proxy-from-env: 1.1.0
+      which: 2.0.2
+    optionalDependencies:
+      '@sentry/cli-darwin': 2.45.0
+      '@sentry/cli-linux-arm': 2.45.0
+      '@sentry/cli-linux-arm64': 2.45.0
+      '@sentry/cli-linux-i686': 2.45.0
+      '@sentry/cli-linux-x64': 2.45.0
+      '@sentry/cli-win32-arm64': 2.45.0
+      '@sentry/cli-win32-i686': 2.45.0
+      '@sentry/cli-win32-x64': 2.45.0
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
+
+  '@sentry/core@8.54.0': {}
+
+  '@sentry/react-native@6.14.0(encoding@0.1.13)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)(supports-color@8.1.1)':
+    dependencies:
+      '@sentry/babel-plugin-component-annotate': 3.4.0
+      '@sentry/browser': 8.54.0
+      '@sentry/cli': 2.45.0(encoding@0.1.13)(supports-color@8.1.1)
+      '@sentry/core': 8.54.0
+      '@sentry/react': 8.54.0(react@18.3.1)
+      '@sentry/types': 8.54.0
+      '@sentry/utils': 8.54.0
+      react: 18.3.1
+      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+    transitivePeerDependencies:
+      - encoding
+      - supports-color
+
+  '@sentry/react@8.54.0(react@18.3.1)':
+    dependencies:
+      '@sentry/browser': 8.54.0
+      '@sentry/core': 8.54.0
+      hoist-non-react-statics: 3.3.2
+      react: 18.3.1
+
+  '@sentry/types@8.54.0':
+    dependencies:
+      '@sentry/core': 8.54.0
+
+  '@sentry/utils@8.54.0':
+    dependencies:
+      '@sentry/core': 8.54.0
+
   '@sinclair/typebox@0.27.8': {}
 
   '@sinclair/typebox@0.34.41': {}
@@ -16760,7 +16941,7 @@ snapshots:
 
   '@tanstack/query-core@4.27.0': {}
 
-  '@tanstack/query-core@4.36.1': {}
+  '@tanstack/query-core@5.77.2': {}
 
   '@tanstack/react-query@4.28.0(react-dom@18.3.1(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)':
     dependencies:
@@ -16770,6 +16951,11 @@ snapshots:
     optionalDependencies:
       react-dom: 18.3.1(react@18.3.1)
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
+
+  '@tanstack/react-query@5.77.2(react@18.3.1)':
+    dependencies:
+      '@tanstack/query-core': 5.77.2
+      react: 18.3.1
 
   '@testing-library/dom@8.20.1':
     dependencies:
@@ -18897,14 +19083,6 @@ snapshots:
     dependencies:
       follow-redirects: 1.15.9(debug@4.4.1(supports-color@8.1.1))
       form-data: 4.0.4
-      proxy-from-env: 1.1.0
-    transitivePeerDependencies:
-      - debug
-
-  axios@1.7.7:
-    dependencies:
-      follow-redirects: 1.15.9(debug@4.4.1(supports-color@8.1.1))
-      form-data: 4.0.0
       proxy-from-env: 1.1.0
     transitivePeerDependencies:
       - debug
@@ -22971,9 +23149,9 @@ snapshots:
     dependencies:
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
 
-  jotai-tanstack-query@0.9.0(@tanstack/query-core@4.36.1)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1)):
+  jotai-tanstack-query@0.9.0(@tanstack/query-core@5.77.2)(jotai@2.10.3(@types/react@18.3.5)(react@18.3.1)):
     dependencies:
-      '@tanstack/query-core': 4.36.1
+      '@tanstack/query-core': 5.77.2
       jotai: 2.10.3(@types/react@18.3.5)(react@18.3.1)
 
   jotai@2.10.3(@types/react@18.3.5)(react@18.3.1):
@@ -24996,6 +25174,8 @@ snapshots:
 
   process-nextick-args@2.0.1: {}
 
+  progress@2.0.3: {}
+
   prom-client@14.2.0:
     dependencies:
       tdigest: 0.1.2
@@ -25331,15 +25511,11 @@ snapshots:
       rn-color-matrices: 4.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))
       ts-tiny-invariant: 2.0.5
 
+  react-native-config@1.4.6: {}
+
   react-native-device-info@11.1.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-
-  react-native-fs@2.20.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
-    dependencies:
-      base-64: 0.1.0
-      react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-      utf8: 3.0.0
 
   react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)):
     dependencies:
@@ -25357,8 +25533,6 @@ snapshots:
     dependencies:
       react: 18.3.1
       react-native: 0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)
-
-  react-native-logs@5.3.0: {}
 
   react-native-maps@0.27.1(prop-types@15.8.1)(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1):
     dependencies:
@@ -27308,8 +27482,6 @@ snapshots:
       react: 18.3.1
 
   use@3.1.1: {}
-
-  utf8@3.0.0: {}
 
   util-deprecate@1.0.2: {}
 

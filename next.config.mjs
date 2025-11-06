@@ -35,7 +35,6 @@ const withTM = moduleTranspiler([
 	'@headout/aer',
 	'@headout/aqua',
 	'@headout/fresh-aer',
-	'@headout/brok',
 	'@headout/eevee',
 	'@headout/espeon',
 	'react-native-shadow-2',
