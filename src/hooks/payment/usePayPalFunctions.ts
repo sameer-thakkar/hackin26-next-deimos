@@ -15,6 +15,7 @@ import {
 	LIVE_PRICING,
 	LOG_CATEGORIES,
 	LOG_LEVELS,
+	PAYMENT_METHOD,
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
@@ -111,8 +112,12 @@ export const usePayPalFunctions = ({
 			successPaymentStatusCb: () => {
 				onSuccess(bookingRequest);
 			},
+			paymentType:
+				buttonType === 'payLater'
+					? PAYMENT_METHOD.PAYPAL_PAY_LATER
+					: PAYMENT_METHOD.PAYPAL,
 		});
-	}, [getBookingRequest, onFail, onSuccess]);
+	}, [getBookingRequest, onFail, onSuccess, buttonType]);
 
 	const onApprove = useCallback(async () => {
 		try {

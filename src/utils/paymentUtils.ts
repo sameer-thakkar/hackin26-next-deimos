@@ -762,3 +762,21 @@ export const getPaymentSectionHeading = ({
 			return strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION;
 	}
 };
+
+/**
+ * Tracks payment polling completion with load time measurement.
+ * Returns a callback that fires 'Polling Completed' event when invoked.
+ */
+export const trackPollingCompleted = (paymentType: TPaymentMethod) => {
+	const startTime = performance.now();
+	return () => {
+		const endTime = performance.now();
+		const loadTime = endTime - startTime;
+
+		trackEvent({
+			eventName: 'Polling Completed',
+			[ANALYTICS_PROPERTIES.PAYMENT_TYPE]: paymentType,
+			[ANALYTICS_PROPERTIES.LOAD_TIME]: loadTime,
+		});
+	};
+};

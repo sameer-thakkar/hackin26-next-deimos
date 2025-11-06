@@ -2,9 +2,14 @@ import type { TSavedCardsResponse } from 'src/types/pricing';
 
 import fetch from 'Utils/fetchWrapper';
 
-import { CUSTOM_HEADER, PAYMENT_POLLING_STATE } from 'Constants/constants';
+import {
+	CUSTOM_HEADER,
+	PAYMENT_POLLING_STATE,
+	type TPaymentMethod,
+} from 'Constants/constants';
 
 import { getApiLanguageParameter } from './fetchUtils';
+import { trackPollingCompleted } from './paymentUtils';
 import { getApiBaseUrl } from './urlUtils';
 
 const delay = (delay: number) =>
@@ -23,14 +28,17 @@ export const pollPaymentStatusService = async ({
 	secureId,
 	maxPollingAttempts = 10, // Max number of polling attempts
 	pollingInterval = 3000, // Polling interval in milliseconds
+	paymentType,
 }: {
 	failPaymentStatusCb: () => Promise<void> | void;
 	successPaymentStatusCb: () => Promise<void> | void;
 	secureId: string;
 	maxPollingAttempts?: number;
 	pollingInterval?: number;
+	paymentType: TPaymentMethod;
 }) => {
 	let pollingCount = 0;
+	const trackCompleted = trackPollingCompleted(paymentType);
 
 	// Define the polling function
 	const poll = async (): Promise<void> => {
@@ -41,6 +49,7 @@ export const pollPaymentStatusService = async ({
 			const { pollingState, data } = await paymentStatusResponse;
 
 			if (pollingState === PAYMENT_POLLING_STATE.STOP) {
+				trackCompleted();
 				if (data?.paymentSuccessful) {
 					return successPaymentStatusCb();
 				} else {
@@ -55,9 +64,11 @@ export const pollPaymentStatusService = async ({
 				await delay(pollingInterval);
 				return poll();
 			} else {
+				trackCompleted();
 				return failPaymentStatusCb();
 			}
 		} catch (error) {
+			trackCompleted();
 			return failPaymentStatusCb();
 		}
 	};

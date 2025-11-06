@@ -45,6 +45,7 @@ import {
 	getGooglePayMerchantInfo,
 	isPaymentGatewaySupported,
 	shouldAllowPaymentRetry,
+	trackPollingCompleted,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -796,7 +797,7 @@ class BookingFlowData extends Component<
 
 		let skipRedirectToPaymentFailure = false;
 
-		const verificationHandler = async () => {
+		const verificationHandler = async (successCallback?: () => void) => {
 			const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`;
 			try {
 				const response = await fetch(url);
@@ -806,6 +807,11 @@ class BookingFlowData extends Component<
 					const wasAuthSuccessful = !!result;
 
 					if (wasAuthSuccessful) {
+						// Call success callback before redirect (if provided)
+						if (successCallback) {
+							successCallback();
+						}
+
 						// Redirect to the confirmation page
 						await bookingFlowReplace({
 							id,
@@ -845,15 +851,19 @@ class BookingFlowData extends Component<
 			const pollingInterval = 3000; // Poll every 3 seconds
 			let pollingCount = 0;
 			let stageChanged = false;
+			const trackCompleted = trackPollingCompleted(
+				PAYMENT_METHOD.FPX_ONLINE_BANKING,
+			);
 
 			const poll = async () => {
-				stageChanged = await verificationHandler();
+				stageChanged = await verificationHandler(trackCompleted);
 				pollingCount++;
 
 				if (!stageChanged) {
 					if (pollingCount < maxPollingAttempts) {
 						setTimeout(poll, pollingInterval);
 					} else {
+						trackCompleted();
 						await this.forceFailPayment(secureId, redirectResult);
 					}
 				}
@@ -881,6 +891,7 @@ class BookingFlowData extends Component<
 							trackConversion: true,
 						});
 					},
+					paymentType: PAYMENT_METHOD.AFFIRM,
 				});
 			}
 		};
