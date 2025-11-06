@@ -47,7 +47,7 @@ describe('Mobile >> Checkout Footnote', () => {
 				invertLogo: false,
 				showPoweredLogo: false,
 				logoUrl:
-					'https://cdn-imgix-open.headout.com/logo/svg/Headout_logo_purps.svg',
+					'https://cdn-imgix-open.headout.com/logo/svg/Headout_purps.svg',
 				redirectLink: '/',
 			},
 			showHelpLink: true,

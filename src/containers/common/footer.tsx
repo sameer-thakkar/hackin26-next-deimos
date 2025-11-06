@@ -107,7 +107,7 @@ const FooterBottom = styled.div<{
 		border-top: ${({ isDarkBg }) =>
 			isDarkBg ? 'none' : `1px solid ${tokens.colors.GRAY.G6}`};
 		grid-column: 1 / span all;
-		max-width: 78rem;
+		max-width: 77rem;
 		display: flex;
 		justify-content: space-between;
 		margin-top: 0rem;
@@ -213,9 +213,9 @@ const FooterHeader = styled.div`
 	width: 100%;
 
 	@media (min-width: ${breakpoint}px) {
-		max-width: 78rem;
+		max-width: 77rem;
 		justify-items: flex-start;
-		padding: 4rem 1.5rem 2.5rem;
+		padding: 4rem 1rem 2.5rem;
 	}
 
 	@media (max-width: ${breakpoint}px) {
@@ -257,7 +257,7 @@ const FooterContent = styled.div<{ $isCollectionPage?: boolean }>`
 			'help-1 cities-2 company-3 partner-4'
 			'downloads-5 hide-6 hide-7 payments-8';
 		column-gap: 5rem;
-		max-width: 78rem;
+		max-width: 77rem;
 		justify-items: flex-start;
 	}
 	@media (max-width: ${breakpoint}px) {

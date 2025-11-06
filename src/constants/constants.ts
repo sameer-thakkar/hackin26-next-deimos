@@ -833,9 +833,6 @@ export const READ_MORE_BOX_MAX_HEIGHT = '4000px';
 
 export const SALES_TRACKER_ID = 'xKAt5wZBBFuxqR7H2oMHEdeZksNqY2VL';
 
-export const POWERED_BY_HEADOUT =
-	'https://cdn-imgix-open.headout.com/logo/powered-by-headout-desktop-33467732.png?w=240&h=40&fit=fill';
-
 export const UserProfileTypes = {
 	CUSTOMER: 'CUSTOMER',
 	DISTRIBUTION_PARTNER: 'DISTRIBUTION_PARTNER',
@@ -3239,6 +3236,6 @@ export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
 export const MEXICO_COUNTRY_CODE = 'MX';
 
 export const DEX_BY_HEADOUT_LOGO_URL =
-	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo.svg';
+	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo-dark.svg';
 
 export const HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS = [37513];

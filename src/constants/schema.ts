@@ -5,8 +5,8 @@ import { HEADOUT_SUPPORT_LINE } from 'Constants/constants';
 export const ORGANIZATION = {
 	NAME: 'Headout',
 	URL: getBaseUrl(),
-	LOGO: 'https://cdn-imgix-open.headout.com/logo/headout-logo.png',
-	IMAGE: 'https://cdn-imgix-open.headout.com/logo/headout-logo.png',
+	LOGO: 'https://cdn-imgix-open.headout.com/logo/png/Headout_purps512.png',
+	IMAGE: 'https://cdn-imgix-open.headout.com/logo/png/Headout_purps512.png',
 	DESCRIPTION:
 		'Headout Inc. is an on-demand mobile concierge service that helps travelers and natives to discover and book tours, local experiences and various other activities on the go.',
 	ADDRESS: {

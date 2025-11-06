@@ -23,7 +23,7 @@ import {
 } from './styles';
 
 const LOGO_URL =
-	'https://cdn-imgix.headout.com/assets/images/cross-sell/headout.png';
+	'https://cdn-imgix-open.headout.com/logo/png/Headout_grey2.png';
 
 interface IHeroBanner {
 	showAddOnBanner: boolean;
