@@ -33,8 +33,8 @@ importers:
         specifier: 5.0.2
         version: 5.0.2(@headout/pixie@2.1.1)(@types/react-dom@18.3.0)(@types/react@18.3.5)(country-telephone-data@0.6.3)(libphonenumber-js@1.11.13)(react-dom@18.3.1(react@18.3.1))(react-hook-form@7.62.0(react@18.3.1))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
       '@headout/espeon':
-        specifier: 2.31.5
-        version: 2.31.5(db1f8cdc8b5e6abd8891027b7c499c9e)
+        specifier: 2.31.7
+        version: 2.31.7(db1f8cdc8b5e6abd8891027b7c499c9e)
       '@headout/fresh-aer':
         specifier: 2.7.3-3
         version: 2.7.3-3(react-native-haptic-feedback@2.2.0(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1)))(react-native@0.63.4(@babel/core@7.26.0(supports-color@8.1.1))(encoding@0.1.13)(react@18.3.1)(supports-color@8.1.1))(react@18.3.1)
@@ -1993,8 +1993,8 @@ packages:
       react-dom: ^18.3.1
       react-hook-form: ^7.54.2
 
-  '@headout/espeon@2.31.5':
-    resolution: {integrity: sha512-XI5sgCESu12Avkymky5+pkU2rFQAKFFC6rnReSEmi3sG91khxai89xtyfyo5ZKl4UqkxOCDpu2Ck1JNzzAWSTw==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.31.5/86a69a21eb6b50b0c076fa02edd1e25d8abaf142}
+  '@headout/espeon@2.31.7':
+    resolution: {integrity: sha512-INR9RwX0yp6cQDOnP9JAGdlBXSf57J+nDUEr9EN9/fBjRg8FMdqk4zqXAnRwUPBa8QeVA+bqzsafZOxSBOltRg==, tarball: https://npm.pkg.github.com/download/@headout/espeon/2.31.7/aa3a2893b71daaeceae9680556604c122715dd38}
     peerDependencies:
       '@headout/eevee': 4.6.0
       '@headout/onix': 4.0.3
@@ -14790,7 +14790,7 @@ snapshots:
       - react-native
       - react-native-svg
 
-  '@headout/espeon@2.31.5(db1f8cdc8b5e6abd8891027b7c499c9e)':
+  '@headout/espeon@2.31.7(db1f8cdc8b5e6abd8891027b7c499c9e)':
     dependencies:
       '@googlemaps/js-api-loader': 1.16.8
       '@googlemaps/polyline-codec': 1.0.28

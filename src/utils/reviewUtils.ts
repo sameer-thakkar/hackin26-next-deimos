@@ -237,7 +237,7 @@ export const getCapitalizedReviewerFirstName = (nonCustomerName?: string) => {
 	const normalizedName = nonCustomerName?.toLowerCase()?.trim() ?? '';
 	// If the name contains "headout" (case-insensitive), treat it as the default reviewer name
 	if (normalizedName.includes(HEADOUT_REVIEWER_TAG)) {
-		return capitalizeFirstLetter(normalizedName);
+		return nonCustomerName;
 	}
 	// otherwise extract and capitalize the first name.
 	return capitalizeFirstLetter(getFirstName(normalizedName));

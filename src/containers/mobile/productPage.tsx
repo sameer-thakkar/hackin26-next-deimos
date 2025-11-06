@@ -1321,7 +1321,9 @@ class ProductPageElements extends ProductPageBase {
 
 		const isDiscounted =
 			listingPrice &&
-			listingPrice.originalPrice > listingPrice.finalPrice;
+			listingPrice.bestDiscount &&
+			listingPrice.originalPrice > listingPrice.finalPrice &&
+			listingPrice.bestDiscount > 0;
 		const topThingsToDoHeading = strings.formatString(
 			strings.TOP_ATTRACTION.CITY,
 			cityDisplayName,
@@ -1942,7 +1944,9 @@ class ProductPageElements extends ProductPageBase {
 						$isDiscounted={isDiscounted}
 						id='book-now-cta'
 					>
-						<Conditional if={listingPrice?.bestDiscount}>
+						<Conditional
+							if={isDiscounted}
+						>
 							<DiscountSliver
 								bestDiscount={listingPrice?.bestDiscount}
 							/>
