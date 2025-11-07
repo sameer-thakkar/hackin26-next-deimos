@@ -10,7 +10,7 @@
 		"dev": "pnpm setupEnvLocal && NODE_OPTIONS=--max-old-space-size=10240 concurrently \"next dev -p 4000\" \"panda --watch\"",
 		"build": "pnpm setupEnvLocal && NODE_OPTIONS=--max-old-space-size=8192 next build",
 		"build:with-sourcemaps": "pnpm setupEnvLocal && CI_SOURCEMAPS=true NODE_OPTIONS=--max-old-space-size=8192 next build",
-		"upload-sourcemaps": "datadog-ci sourcemaps upload .next/static/chunks --service=$DD_SERVICE --release-version=$DD_VERSION --minified-path-prefix=/_next/static/chunks/ && datadog-ci sourcemaps upload .next/server --service=$DD_SERVICE --release-version=$DD_VERSION --minified-path-prefix=/opt/app/.next/server/",
+		"upload-sourcemaps:datadog": "datadog-ci sourcemaps upload .next/static/chunks --service=$DD_SERVICE --release-version=$DD_VERSION --minified-path-prefix=/_next/static/chunks/ && datadog-ci sourcemaps upload .next/server --service=$DD_SERVICE --release-version=$DD_VERSION --minified-path-prefix=/opt/app/.next/server/",
 		"ode-start": "npm run ode-init && npm run start",
 		"ode-init": "node ./ci/scripts/ode-init.js",
 		"setupEnvLocal": "./ci/scripts/setupEnvLocal.sh",
