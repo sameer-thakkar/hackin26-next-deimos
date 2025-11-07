@@ -53,6 +53,86 @@
 				}
 			}
 		},
+		"tickets-florence.it": {
+			"tgids": {
+				"7632": {
+					"variantIds": ["76000"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/manuel_1762503341447.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Manuel",
+					"guideIds": [
+						"guide_35",
+						"guide_36",
+						"guide_37",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_35",
+						"review_36",
+						"review_37",
+						"review_38"
+					]
+				},
+				"7600": {
+					"variantIds": ["75996"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sandra.jpeg?h=40&w=40&fit=facearea&facepad=2&faceindex=1",
+					"productCardGuideName": "Sandra",
+					"guideIds": [
+						"guide_39",
+						"guide_35",
+						"guide_40",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_39",
+						"review_35",
+						"review_40",
+						"review_38"
+					]
+				}
+			}
+		},
+		"accademia-tickets.com": {
+			"tgids": {
+				"7600": {
+					"variantIds": ["75996"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sandra.jpeg?h=40&w=40&fit=facearea&facepad=2&faceindex=1",
+					"productCardGuideName": "Sandra",
+					"guideIds": [
+						"guide_39",
+						"guide_35",
+						"guide_40",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_39",
+						"review_35",
+						"review_40",
+						"review_38"
+					]
+				}
+			}
+		},
+		"seville-cathedral-tickets.com": {
+			"tgids": {
+				"11698": {
+					"variantIds": ["61990"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/valeria.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Valeria",
+					"guideIds": [
+						"guide_41",
+						"guide_44",
+						"guide_46",
+						"guide_48"
+					],
+					"reviewIds": [
+						"review_41",
+						"review_44",
+						"review_46",
+						"review_48"
+					]
+				}
+			}
+		},
 		"localhost": {
 			"tgids": {
 				"6732": {
@@ -82,6 +162,57 @@
 						"review_11",
 						"review_12",
 						"review_13"
+					]
+				},
+				"7632": {
+					"variantIds": ["76000"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/manuel_1762503341447.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Manuel",
+					"guideIds": [
+						"guide_35",
+						"guide_36",
+						"guide_37",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_35",
+						"review_36",
+						"review_37",
+						"review_38"
+					]
+				},
+				"7600": {
+					"variantIds": ["75996"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sandra.jpeg?h=40&w=40&fit=facearea&facepad=2&faceindex=1",
+					"productCardGuideName": "Sandra",
+					"guideIds": [
+						"guide_39",
+						"guide_35",
+						"guide_40",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_39",
+						"review_35",
+						"review_40",
+						"review_38"
+					]
+				},
+				"11698": {
+					"variantIds": ["61990"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/valeria.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Valeria",
+					"guideIds": [
+						"guide_41",
+						"guide_44",
+						"guide_46",
+						"guide_48"
+					],
+					"reviewIds": [
+						"review_41",
+						"review_44",
+						"review_46",
+						"review_48"
 					]
 				}
 			}
@@ -115,6 +246,57 @@
 						"review_11",
 						"review_12",
 						"review_13"
+					]
+				},
+				"7632": {
+					"variantIds": ["76000"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/manuel_1762503341447.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Manuel",
+					"guideIds": [
+						"guide_35",
+						"guide_36",
+						"guide_37",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_35",
+						"review_36",
+						"review_37",
+						"review_38"
+					]
+				},
+				"7600": {
+					"variantIds": ["75996"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sandra.jpeg?h=40&w=40&fit=facearea&facepad=2&faceindex=1",
+					"productCardGuideName": "Sandra",
+					"guideIds": [
+						"guide_39",
+						"guide_35",
+						"guide_40",
+						"guide_38"
+					],
+					"reviewIds": [
+						"review_39",
+						"review_35",
+						"review_40",
+						"review_38"
+					]
+				},
+				"11698": {
+					"variantIds": ["61990"],
+					"productCardGuideAvatarUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/valeria.png?h=40&w=40&fit=facearea&facepad=3&faceindex=1",
+					"productCardGuideName": "Valeria",
+					"guideIds": [
+						"guide_41",
+						"guide_44",
+						"guide_46",
+						"guide_48"
+					],
+					"reviewIds": [
+						"review_41",
+						"review_44",
+						"review_46",
+						"review_48"
 					]
 				}
 			}
@@ -211,14 +393,14 @@
 		},
 		"guide_18": {
 			"id": "guide_18",
-			"name": "Lucilla P. Favino ",
+			"name": "Lucilla P. Favino",
 			"descriptors": ["Guide for 24 years", "Arts major", "Kids love me"],
 			"bio": "I love involving children and families in my fun games so that the tour feels like an adventure!",
 			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/lucilla_expanded.png?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
 		},
 		"guide_19": {
 			"id": "guide_19",
-			"name": "Francesco Macioci ",
+			"name": "Francesco Macioci",
 			"descriptors": [
 				"Guide for 11 years",
 				"Photo spots expert",
@@ -229,7 +411,7 @@
 		},
 		"guide_20": {
 			"id": "guide_20",
-			"name": "Ian Sutton ",
+			"name": "Ian Sutton",
 			"descriptors": [
 				"Guide for 12 years",
 				"Foodie guide",
@@ -237,6 +419,112 @@
 			],
 			"bio": "I have bene in tourism all my life, first as a manager and now guide. I like to keep my tours funny.",
 			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/ian_expanded.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_35": {
+			"id": "guide_35",
+			"name": "Manuel",
+			"descriptors": [
+				"Guide for 7 years",
+				"Florence local",
+				"Story-driven"
+			],
+			"bio": "Consider myself the luckiest to be able to explain what I love, history and the arts. ",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/manuel_1762503341447.png?h=248&w=398&fit=facearea&facepad=4&faceindex=1"
+		},
+		"guide_36": {
+			"id": "guide_36",
+			"name": "Nuria",
+			"descriptors": [
+				"Guide for 11 years",
+				"Florence local",
+				"Loves art"
+			],
+			"bio": "I always stop at Botticelli’s Venus, still gives me goosebumps every time.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/nuria.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_37": {
+			"id": "guide_37",
+			"name": "Rachel",
+			"descriptors": [
+				"Guide for 11 years",
+				"Florence local",
+				"Arts major"
+			],
+			"bio": "At Uffizi I explain the stories behind paintings, not just who made them.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Rachel%20Uffizi.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_38": {
+			"id": "guide_38",
+			"name": "Emmanuela",
+			"descriptors": [
+				"Guide for 8 years",
+				"Photo spots expert",
+				"Kids love me"
+			],
+			"bio": "Guided tours save time, I take you to the most famous works first.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Emmanuella%20uffizi.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_39": {
+			"id": "guide_39",
+			"name": "Sandra Vazquez",
+			"descriptors": ["Guide for 6 years", "Arts major", "Kids love me"],
+			"bio": "I’ve been working in Florence for 6 years, mixing history, art and culture in every tour. ",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sandra.jpeg?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
+		},
+		"guide_40": {
+			"id": "guide_40",
+			"name": "Sabrina Arnó",
+			"descriptors": [
+				"Guide for 14 years",
+				"Photo spots expert",
+				"Arts major"
+			],
+			"bio": "My passion is art and museums, I always try to get people involved stimulating their curiosity and interest. ",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sabrina.jpeg?h=248&w=398&fit=facearea&facepad=5&faceindex=1"
+		},
+		"guide_41": {
+			"id": "guide_41",
+			"name": "Valeria Borri",
+			"descriptors": [
+				"Guide for 10 years",
+				"History major",
+				"Chill vibes"
+			],
+			"bio": "Behind the cathedral choir there’s a small view most people never notice, I love pointing it out.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/valeria.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_44": {
+			"id": "guide_44",
+			"name": "Ian Sutton",
+			"descriptors": [
+				"Guide for 12 years",
+				"Foodie guide",
+				"Funny stories"
+			],
+			"bio": "I explain things like a story at the Cathedral, and not like a history book. People love that about me!",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/ian_expanded.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_46": {
+			"id": "guide_46",
+			"name": "Rachel",
+			"descriptors": [
+				"Guide for 11 years",
+				"Seville local",
+				"Arts major"
+			],
+			"bio": "I love climbing the Giralda tower with my group, you can see all of Seville breathing below.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/Rachel%20Uffizi.png?h=248&w=398&fit=facearea&facepad=10&faceindex=1"
+		},
+		"guide_48": {
+			"id": "guide_48",
+			"name": "Sam",
+			"descriptors": [
+				"Guide for 7 years",
+				"Food tips",
+				"Photo spots expert"
+			],
+			"bio": "History has been my passion since forever, I enjoy making it simple for people.",
+			"profilePhotoUrl": "https://cdn-imgix.headout.com/tmp/guide-profiles-experiment/images/sam_expanded.png?h=248&w=398&fit=facearea&facepad=9&faceindex=1"
 		}
 	},
 	"reviews": {
@@ -302,6 +590,86 @@
 			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_10.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
 			"reviewTime": "2025-06-01",
 			"content": "The guide Alba super good super knowledgeable, nice, kind made our experience very nice and positive.",
+			"rating": ""
+		},
+		"review_35": {
+			"id": "review_35",
+			"nonCustomerName": "Sebastian",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_8.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "Great tour guide Manuel, given loads of information, quick entry despite being really busy.",
+			"rating": ""
+		},
+		"review_36": {
+			"id": "review_36",
+			"nonCustomerName": "Marina",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_17.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-10-01",
+			"content": "Our guide Nuria was amazing! It was one of the best guided walking tour I've ever been to. ",
+			"rating": ""
+		},
+		"review_37": {
+			"id": "review_37",
+			"nonCustomerName": "Matthew",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_23.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-10-01",
+			"content": "Rachel was brilliant, so enthusiastic and knew so much of the history and interesting facts to share. ",
+			"rating": ""
+		},
+		"review_38": {
+			"id": "review_38",
+			"nonCustomerName": "Claire",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_12.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-08-01",
+			"content": "Our guide Emanuela was fabulous. She was very knowledgeable and had a great sense of humour.",
+			"rating": ""
+		},
+		"review_39": {
+			"id": "review_39",
+			"nonCustomerName": "Biljana",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_1.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-08-01",
+			"content": "Our tour guide Sandra was excellent. Early entry was fantastic and very well organised.",
+			"rating": ""
+		},
+		"review_40": {
+			"id": "review_40",
+			"nonCustomerName": "Roberto",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_4.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "The guide Sabrina made the experience very interesting and was very thorough in her descriptions.",
+			"rating": ""
+		},
+		"review_41": {
+			"id": "review_41",
+			"nonCustomerName": "Juana",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_7.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "We loved every minute of our tour due to the amazing guide Valeria, she was equally witty, funny, and sweet.",
+			"rating": ""
+		},
+		"review_44": {
+			"id": "review_44",
+			"nonCustomerName": "Lucy",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_2.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "Ian is exceptional, very knowledgeable, competent passionate, accompanied us on the tour of the Seville Cathedral.",
+			"rating": ""
+		},
+		"review_46": {
+			"id": "review_46",
+			"nonCustomerName": "Parker",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_21.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-09-01",
+			"content": "Rachel's sense of humor, knowledge about the history of the Cathedral made our tour unforgettable. Highly recommend!",
+			"rating": ""
+		},
+		"review_48": {
+			"id": "review_48",
+			"nonCustomerName": "Fabio",
+			"reviewerImageUrl": "https://cdn-imgix.headout.com/reviews/avatars/Avatar_14.svg?auto=format&w=63&h=63&q=112.5&crop=faces&fit=crop",
+			"reviewTime": "2025-08-01",
+			"content": "What I loved the most about this experience was our guide Sam explained everything with details and he was very friendly.",
 			"rating": ""
 		}
 	}

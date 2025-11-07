@@ -3230,7 +3230,9 @@ export const CARD_DISCOUNT_CODE_BINS_MAPPING = {
 };
 export const SUB_CATEGORY_ID_DAY_TRIPS = '1143';
 
-export const eligibleVariantIdsForGuideProfiles = [33832, 65339];
+export const eligibleVariantIdsForGuideProfiles = [
+	33832, 65339, 76000, 75996, 61990,
+];
 
 export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
 
