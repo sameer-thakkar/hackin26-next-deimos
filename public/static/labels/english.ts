@@ -2209,6 +2209,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INTREPID_MEUSEUM: 'Intrepid museum',
 		SEAT_RESERVATION_FEE: 'Seat reservation fee',
 		AUDIO_GUIDE_FEE: 'Audio guide',
+		GUIDEBOOK: 'Guidebook',
 		FEE: 'Booking fee',
 	},
 

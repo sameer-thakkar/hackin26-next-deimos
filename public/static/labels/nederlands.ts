@@ -2109,6 +2109,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		VENDOR_SERVICE_FEE: 'Servicekosten verkoper',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Stoelreservering',
+		GUIDEBOOK: 'Digitale reisgids',
 		FEE: 'Boekingskosten',
 	},
 

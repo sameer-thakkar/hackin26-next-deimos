@@ -2689,6 +2689,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		INTREPID_MEUSEUM: 'Museu Intrepid',
 		SEAT_RESERVATION_FEE: 'Taxa de reserva de assento',
 		AUDIO_GUIDE_FEE: 'Taxa do audioguia',
+		GUIDEBOOK: 'Guia digital',
 		FEE: 'Taxa de reserva',
 	},
 

@@ -2705,6 +2705,7 @@ export const IT = {
 		VENDOR_SERVICE_FEE: 'Tassa di servizio del fornitore',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Costo di prenotazione dei posti',
+		GUIDEBOOK: 'Guida',
 		FEE: 'Costo prenotazione',
 	},
 

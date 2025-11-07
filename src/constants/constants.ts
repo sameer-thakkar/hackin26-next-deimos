@@ -2668,6 +2668,7 @@ export const FEE_LABELS = {
 	SEAT_RESERVATION_FEE: 'seat reservation fee',
 	FEE: 'fee',
 	AUDIO_GUIDE_FEE: 'audio guide',
+	GUIDEBOOK: 'guidebook',
 };
 
 // this is also getting used to control the checkout screen experiment

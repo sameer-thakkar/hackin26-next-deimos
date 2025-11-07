@@ -2303,6 +2303,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		VENDOR_SERVICE_FEE: 'Frais de service du vendeur',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Frais de réservation de siège',
+		GUIDEBOOK: 'Guide numérique',
 		TAX: 'Taxe',
 		FEE: 'Frais de dossier',
 	},

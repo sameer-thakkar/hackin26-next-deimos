@@ -1816,6 +1816,7 @@ export const TR = {
 		VENDOR_SERVICE_FEE: 'Bayi hizmet bedeli',
 		INTREPID_MEUSEUM: 'Intrepid Müzesi',
 		SEAT_RESERVATION_FEE: 'Koltuk rezervasyon ücreti',
+		GUIDEBOOK: 'Guidebook',
 		FEE: 'Rezervasyon Ücreti',
 	},
 	COMMON_PAX_AVAILABILITY:

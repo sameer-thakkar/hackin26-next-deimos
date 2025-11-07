@@ -2573,6 +2573,7 @@ export const DE = {
 		VENDOR_SERVICE_FEE: 'Servicegebühr des Anbieters',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Sitzplatzreservierung',
+		GUIDEBOOK: 'Reiseführer',
 		FEE: 'Buchungsgebühr',
 	},
 

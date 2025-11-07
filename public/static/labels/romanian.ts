@@ -1836,6 +1836,7 @@ export const RO = {
 		VENDOR_SERVICE_FEE: 'Taxă de servicii pentru furnizor',
 		INTREPID_MEUSEUM: 'Muzeul Intrepid',
 		SEAT_RESERVATION_FEE: 'Taxă de rezervare a locurilor',
+		GUIDEBOOK: 'Guidebook',
 		FEE: 'Taxă de rezervare',
 	},
 	COMMON_PAX_AVAILABILITY:
