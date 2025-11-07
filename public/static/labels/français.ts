@@ -1637,7 +1637,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'Ces billets ne peuvent pas être annulés. Toutefois, ils peuvent être reportés jusqu’à {0} le {1}.',
 
 		CANCELLABLE_UNTIL_TIME:
-			'Vous pouvez annuler gratuitement jusqu’à {0} le {1}.',
+			"Vous pouvez annuler gratuitement jusqu'au {0} le {1}.",
 	},
 
 	VALIDITY: {
