@@ -1839,7 +1839,7 @@ export const RU = {
 		VENDOR_SERVICE_FEE: 'Сбор за услуги поставщика',
 		INTREPID_MEUSEUM: 'Музей Интрепид',
 		SEAT_RESERVATION_FEE: 'Плата за резервирование места',
-		GUIDEBOOK: 'Guidebook',
+		GUIDEBOOK: 'Путеводитель',
 		FEE: 'Сбор за бронирование',
 	},
 	COMMON_PAX_AVAILABILITY:

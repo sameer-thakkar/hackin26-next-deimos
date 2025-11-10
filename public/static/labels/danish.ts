@@ -1821,7 +1821,7 @@ export const DA = {
 		VENDOR_SERVICE_FEE: 'Serviceudbyderens gebyr',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Pladsreserveringsgebyr',
-		GUIDEBOOK: 'Guidebook',
+		GUIDEBOOK: 'Guidebog',
 		FEE: 'Bookinggebyr',
 	},
 	COMMON_PAX_AVAILABILITY:

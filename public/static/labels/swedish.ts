@@ -1812,7 +1812,7 @@ export const SV = {
 		VENDOR_SERVICE_FEE: 'Säljarens serviceavgift',
 		INTREPID_MEUSEUM: 'Intrepid Museum',
 		SEAT_RESERVATION_FEE: 'Avgift för platsreservation',
-		GUIDEBOOK: 'Guidebook',
+		GUIDEBOOK: 'Reseguide',
 		FEE: 'Avgift för bokning',
 	},
 	COMMON_PAX_AVAILABILITY:

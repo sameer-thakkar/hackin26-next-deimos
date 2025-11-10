@@ -1809,7 +1809,7 @@ export const NO = {
 		VENDOR_SERVICE_FEE: 'Leverandørens ekspedisjonsgebyr',
 		INTREPID_MEUSEUM: 'Intrepid museum',
 		SEAT_RESERVATION_FEE: 'Setereservasjonsavgift',
-		GUIDEBOOK: 'Guidebook',
+		GUIDEBOOK: 'Reiseguide',
 		FEE: 'Bestillingsavgift',
 	},
 	COMMON_PAX_AVAILABILITY:

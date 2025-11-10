@@ -1844,7 +1844,7 @@ export const PL = {
 		VENDOR_SERVICE_FEE: 'Opłata za usługę sprzedawcy',
 		INTREPID_MEUSEUM: 'Muzeum Intrepid',
 		SEAT_RESERVATION_FEE: 'Opłata za rezerwację miejsca',
-		GUIDEBOOK: 'Guidebook',
+		GUIDEBOOK: 'Przewodnik tekstowy',
 		FEE: 'Opłata rezerwacyjna',
 	},
 	COMMON_PAX_AVAILABILITY:
