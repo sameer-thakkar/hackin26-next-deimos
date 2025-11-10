@@ -1,5 +1,7 @@
 require('dd-trace').init({
 	version: process.env.DD_VERSION,
+	// Enable runtime metrics collection
+	runtimeMetrics: true,
 	// AppSec stack trace configuration
 	appsec: {
 		stackTrace: {
@@ -10,6 +12,9 @@ require('dd-trace').init({
 				parseInt(process.env.DD_APPSEC_MAX_STACK_TRACES) || 2,
 		},
 	},
+
+	// Report hostname for better host identification
+	reportHostname: true,
 });
 const express = require('express');
 const next = require('next');
