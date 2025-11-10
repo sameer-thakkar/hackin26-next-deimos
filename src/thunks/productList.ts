@@ -53,6 +53,7 @@ import {
 	QUERY_PARAM,
 	RECENTLY_VIEWED_ENTITIES,
 	SORT_MODE_KEY,
+	SORT_ORDER_KEY,
 	SORT_TYPE,
 	SORT_TYPE_RECENTLY_VIEWED,
 } from 'Constants/constants';
@@ -167,6 +168,8 @@ export const fetchProductListByCategoryId =
 		lang = 'en',
 		req,
 		subCategoryIds = [],
+		defaultSortType = SORT_MODE_KEY.POPULARITY,
+		defaultSortOrder = SORT_ORDER_KEY.DESC,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
@@ -188,6 +191,18 @@ export const fetchProductListByCategoryId =
 			[QUERY_PARAM.SRC_VERSION]:
 				AUTOMATED_PRODUCT_RANKING_BY_CATEGORY_VERSION,
 		};
+
+		const hasSortParams =
+			parsedQueryParams['sort-type'] !== undefined ||
+			parsedQueryParams['sort-order'] !== undefined;
+
+		if (!hasSortParams) {
+			parsedQueryParams = {
+				...parsedQueryParams,
+				'sort-type': defaultSortType,
+				'sort-order': defaultSortOrder,
+			};
+		}
 
 		if (
 			parsedQueryParams[QUERY_PARAM.LIMIT] &&
@@ -260,6 +275,8 @@ export const fetchProductListBySubCategoryId =
 		limit = NEXT_NEW_PRODUCTS_PAGINATION,
 		lang = 'en',
 		req,
+		defaultSortType = SORT_MODE_KEY.POPULARITY,
+		defaultSortOrder = SORT_ORDER_KEY.DESC,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
@@ -279,6 +296,18 @@ export const fetchProductListBySubCategoryId =
 			[QUERY_PARAM.SRC_VERSION]:
 				AUTOMATED_PRODUCT_RANKING_BY_SUBCATEGORY_VERSION,
 		};
+
+		const hasSortParams =
+			parsedQueryParams['sort-type'] !== undefined ||
+			parsedQueryParams['sort-order'] !== undefined;
+
+		if (!hasSortParams) {
+			parsedQueryParams = {
+				...parsedQueryParams,
+				'sort-type': defaultSortType,
+				'sort-order': defaultSortOrder,
+			};
+		}
 
 		if (
 			parsedQueryParams[QUERY_PARAM.LIMIT] &&

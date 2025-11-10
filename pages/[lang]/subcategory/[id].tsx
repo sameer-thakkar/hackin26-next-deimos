@@ -149,16 +149,9 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 	const sanitizedQueryParams: Record<string, string> =
 		getSanitizedQueryParams(query, [QUERY_PARAM.LIMIT, QUERY_PARAM.OFFSET]);
 
-	// Inject default POPULARITY sorting on SSR when not present in URL
-	const hasSortParams =
-		query['sort-type'] !== undefined || query['sort-order'] !== undefined;
 	const pageSortingParams = getStringifiedQueryFromObject({
 		subCategoryId: id,
 		...addFilterAndSortingKeys(sanitizedQueryParams),
-		...(!hasSortParams && {
-			'sort-type': 'POPULARITY',
-			'sort-order': 'DESC',
-		}),
 	});
 	const isCityNoIndex =
 		cityCode && cityCode !== GLOBAL_CITY_CODE
