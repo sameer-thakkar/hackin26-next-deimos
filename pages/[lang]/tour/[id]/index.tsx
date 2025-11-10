@@ -375,8 +375,11 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			? urlSlugs?.[apiLang]
 			: urlSlugs?.EN;
 	if (currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+		// Decode URI before re-encoding, to compare both sides as once-encoded browser form
+		const normalizedCurrentPath = encodeURI(
+			decodeURI(normalizeUrl(currentUrlPath)),
+		);
+		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctLangUrl));
 
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
 			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);

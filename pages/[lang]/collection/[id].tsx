@@ -532,8 +532,10 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 
 	const correctUrlSlug = urlSlugsMutable[getApiString(lang) || 'EN'];
 
-	const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-	const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
+	const normalizedCurrentPath = encodeURI(
+		decodeURI(normalizeUrl(currentUrlPath)),
+	);
+	const normalizedCorrectUrl = encodeURI(normalizeUrl(correctUrlSlug));
 
 	if (normalizedCurrentPath !== normalizedCorrectUrl) {
 		return redirectTo(

@@ -1944,9 +1944,7 @@ class ProductPageElements extends ProductPageBase {
 						$isDiscounted={isDiscounted}
 						id='book-now-cta'
 					>
-						<Conditional
-							if={isDiscounted}
-						>
+						<Conditional if={isDiscounted}>
 							<DiscountSliver
 								bestDiscount={listingPrice?.bestDiscount}
 							/>

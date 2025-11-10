@@ -323,8 +323,10 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	const { heading, metaTitle, metaDescription, urlSlugs } = categoryInfo;
 	const correctUrlSlug = urlSlugs?.[getApiString(lang) || 'EN'];
 	if (correctUrlSlug !== currentUrlPath) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctUrlSlug);
+		const normalizedCurrentPath = encodeURI(
+			decodeURI(normalizeUrl(currentUrlPath)),
+		);
+		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctUrlSlug));
 
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
 			return redirectTo(res, `${correctUrlSlug}`, 301);

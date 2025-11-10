@@ -857,11 +857,13 @@ export const getFaviconUrl = (
 };
 
 /**
- * Normalizes a URL by removing trailing slashes for comparison purposes
+ * Normalizes a URL by removing trailing slashes and collapsing multiple consecutive slashes
  * @param url - The URL to normalize
- * @returns The normalized URL without trailing slashes
+ * @returns The normalized URL without trailing slashes and with consecutive slashes collapsed
  */
 export const normalizeUrl = (url: string): string => {
 	if (!url) return '';
-	return url.replace(/\/$/, '');
+	return url
+		.replace(/\/+/g, '/') // Collapse multiple consecutive slashes to a single slash
+		.replace(/\/$/, ''); // Remove trailing slash
 };

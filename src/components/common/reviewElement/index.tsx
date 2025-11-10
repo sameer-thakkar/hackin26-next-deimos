@@ -29,10 +29,7 @@ import { getCurrentPage } from 'Utils/stateUtils';
 import type { TReviewMedia } from 'ReduxTypes/review';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
-import {
-	LANGUAGE_SORT_ORDER,
-	PAGE_TYPE,
-} from 'Constants/constants';
+import { LANGUAGE_SORT_ORDER, PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';

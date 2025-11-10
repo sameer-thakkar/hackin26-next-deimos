@@ -59,6 +59,17 @@ const internalRewrites = [
 		source: '/:lang/bilink-generator',
 		destination: '/bilink-generator',
 	},
+	// Experience page - handle direct /:lang/-e-:id patterns for valid languages
+	// This must come BEFORE the fallback rule to prevent treating language codes as slugs;
+	// Resolves multiple 301-302 loop
+	{
+		source: '/:lang/-e-:id(\\d+)',
+		destination: '/:lang/tour/:id',
+	},
+	{
+		source: '/:lang/e-:id(\\d+)',
+		destination: '/:lang/tour/:id',
+	},
 	{
 		source: '/:slug/(.*)e-:id(\\d+)',
 		destination: '/en/tour/:id?isRWFallbackLang=true',

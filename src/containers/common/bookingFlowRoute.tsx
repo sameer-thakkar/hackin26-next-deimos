@@ -8,9 +8,9 @@ import withCookies from 'HOC/withCookies';
 import { BrandLoader } from 'Components/common/brandLoader';
 import { notify } from 'Components/common/notify';
 
+import { useRiskifiedBeacon } from 'Hooks/useRiskifiedBeacon';
 import { useSetUserCustomField } from 'Hooks/useSetUserCustomField';
 import { getFingerprintVisitorId, trackEvent } from 'Utils/analytics';
-import { useRiskifiedBeacon } from 'Hooks/useRiskifiedBeacon';
 import {
 	isExternalSeatmapProduct,
 	isTourGroupOpenDated,

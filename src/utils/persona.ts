@@ -129,8 +129,10 @@ export const getInitialProps = async (ctx: any) => {
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
 		// Normalize URLs by removing trailing slashes for comparison
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+		const normalizedCurrentPath = encodeURI(
+			decodeURI(normalizeUrl(currentUrlPath)),
+		);
+		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctLangUrl));
 
 		// Only redirect if the normalized URLs are actually different
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
