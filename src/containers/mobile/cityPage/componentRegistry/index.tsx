@@ -81,7 +81,7 @@ const HorizontalCityCardGallery = dynamic(
 );
 
 const ThingsToDoSection = dynamic(
-	/* webpackChunkName: 'ThingsToDoSection' */
+	/* webpackChunkName: 'thingsToDoSection' */
 	() => import('Components/mobile/thingsToDoSection'),
 );
 

@@ -33,7 +33,7 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "BlogsSection" */ 'Components/common/blogsSection'
+			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
 const HorizontalCityCardList = dynamic(
@@ -45,13 +45,13 @@ const HorizontalCityCardList = dynamic(
 const LongFormContent = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
 		),
 );
 const ThingsToDoSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "ThingsToDoSection" */ 'Components/common/thingsToDoSection'
+			/* webpackChunkName: "thingsToDoSection" */ 'Components/common/thingsToDoSection'
 		),
 );
 const DownloadSection = dynamic(

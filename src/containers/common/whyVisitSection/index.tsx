@@ -40,7 +40,7 @@ const NavigationButtons = dynamic(
 const PopUpSlide = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/mobile/popUpSlide'
+			/* webpackChunkName: 'popUpSlide' */ 'Components/mobile/popUpSlide'
 		),
 	{
 		ssr: false,

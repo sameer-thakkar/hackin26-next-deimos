@@ -67,7 +67,7 @@ import { SHOW_CONTENT_PAGE_HASH } from './cityPage';
 const PopUpSlide = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'PopUpSlide' */ 'Components/mobile/popUpSlide'
+			/* webpackChunkName: 'popUpSlide' */ 'Components/mobile/popUpSlide'
 		),
 	{
 		ssr: false,

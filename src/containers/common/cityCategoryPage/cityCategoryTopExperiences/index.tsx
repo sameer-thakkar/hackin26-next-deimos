@@ -45,17 +45,10 @@ const MultiSelectionFilter = dynamic(
 			/* webpackChunkName: 'MultiSelectionFilter' */ 'Components/common/multiSelectionFilter'
 		),
 );
-const ProductListSortAndCountDesktop = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ProductListSortAndCountDesktop' */ 'Containers/desktop/cityCategory/productListSortAndCount'
-		),
-);
-const ProductListSortAndCountMobile = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'ProductListSortAndCountMobile' */ 'Containers/mobile/cityCategory/productListSortAndCount'
-		),
+const ProductListSortAndCount = dynamic(() =>
+	import(
+		/* webpackChunkName: 'ProductListSortAndCount' */ 'Components/common/productListSortAndCount'
+	).then(mod => mod.ProductListSortAndCount),
 );
 
 const FILTERS_TO_SHOW_OUTSIDE = 5;
@@ -154,6 +147,49 @@ const CityCategoryTopExperiences = ({
 			cityCode,
 			subCategoryId,
 			language,
+			categoryId,
+			selectedSubCategoryIds,
+		],
+	);
+
+	// Adapter to match ProductListSortAndCount expected signature without using any
+	const fetchTopExperiencesProductsAdapter = useCallback(
+		({
+			cityCode: adapterCityCode,
+			queryParams,
+			nextPageUrl,
+		}: {
+			cityCode: string;
+			queryParams: string;
+			nextPageUrl: string | null;
+		}) => {
+			if (isSubCategoryPage) {
+				dispatch(
+					fetchProductListBySubCategoryId({
+						params: queryParams,
+						cityCode: adapterCityCode,
+						subCategoryId: Number(subCategoryId),
+						lang: language,
+						nextPageUrl,
+					}),
+				);
+			} else {
+				dispatch(
+					fetchProductListByCategoryId({
+						params: queryParams,
+						cityCode: adapterCityCode,
+						categoryId: categoryId,
+						subCategoryIds: selectedSubCategoryIds ?? [],
+						nextPageUrl,
+					}),
+				);
+			}
+		},
+		[
+			isSubCategoryPage,
+			dispatch,
+			language,
+			subCategoryId,
 			categoryId,
 			selectedSubCategoryIds,
 		],
@@ -275,8 +311,7 @@ const CityCategoryTopExperiences = ({
 			<RenderOneOf
 				positionalConditions={[
 					!isSubCategoryPage && subCategoryFilterOptions?.length >= 3,
-					Boolean(isSubCategoryPage && isDesktop),
-					Boolean(isSubCategoryPage && !isDesktop),
+					Boolean(isSubCategoryPage),
 				]}
 				noDefault
 			>
@@ -295,23 +330,18 @@ const CityCategoryTopExperiences = ({
 						useUrlUpdates
 					/>
 				</div>
-				<ProductListSortAndCountDesktop
+				<ProductListSortAndCount
+					isLoading={isLoading}
 					totalItems={totalItems}
 					cityCode={cityCode}
-					categoryId={categoryId}
 					productIds={productIds}
 					location={location}
-					subCategoryId={subCategoryId!}
 					pageSortingParams={pageSortingParams}
 					setPageSortingParams={setPageSortingParams}
-					fetchTopExperiencesProducts={fetchTopExperiencesProducts}
-				/>
-				<ProductListSortAndCountMobile
-					totalItems={totalItems}
-					location={location}
-					setPageSortingParams={setPageSortingParams}
-					fetchTopExperiencesProducts={fetchTopExperiencesProducts}
-					cityName={cityDisplayName}
+					fetchTopExperiencesProducts={
+						fetchTopExperiencesProductsAdapter
+					}
+					isMobile={!isDesktop}
 				/>
 			</RenderOneOf>
 

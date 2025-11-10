@@ -37,7 +37,7 @@ import { CITY_PAGE_PRE_LOAD_SECTION_COUNT } from './constants';
 import { breadCrumbContainerStyles, cityPageWrapper } from './styles';
 
 const DownloadAppSection = dynamic(
-	/* webpackChunkName: "DownloadAppSection" */
+	/* webpackChunkName: "downloadAppSection" */
 	() => import('Components/common/downloadAppSection'),
 );
 const WhyHeadoutStrip = dynamic(

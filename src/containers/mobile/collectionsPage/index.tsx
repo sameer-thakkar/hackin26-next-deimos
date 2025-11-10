@@ -144,7 +144,7 @@ const ProductCardGrid = dynamic(
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "blogs-section" */ 'Components/common/blogsSection'
+			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
 const HorizontalCityCardList = dynamic(

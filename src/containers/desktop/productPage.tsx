@@ -123,7 +123,7 @@ const Summary = dynamic(
 const ThingsToDoSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+			/* webpackChunkName: 'thingsToDoSection' */ 'Components/common/thingsToDoSection'
 		),
 );
 const ComboVariantCardList = dynamic(

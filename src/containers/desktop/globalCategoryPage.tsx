@@ -1,9 +1,9 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { connect, useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
-import styled from 'styled-components';
+import styled, { css } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 
@@ -15,7 +15,6 @@ import Conditional from 'Components/common/conditional';
 import LazyComponent from 'Components/common/lazyComponent';
 import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
-import { SortOrders } from 'Components/desktop/sortOrders';
 
 import { trackPageView } from 'Utils/analytics';
 import { getProductListCatSubcatId } from 'Utils/categoryUtils';
@@ -63,29 +62,63 @@ import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
 const PopularAttractionSection = dynamic(
-	() => import('Containers/desktop/popularAttractionsSection'),
+	() =>
+		import(
+			/* webpackChunkName: "popularAttractionsSection" */ 'Containers/desktop/popularAttractionsSection'
+		),
 );
 const ProductCardGrid = dynamic(
-	() => import('Components/common/productCardGrid'),
+	() =>
+		import(
+			/* webpackChunkName: "productCardGrid" */ 'Components/common/productCardGrid'
+		),
 );
 const ProductsNotFound = dynamic(
-	() => import('Components/desktop/productsNotFound'),
+	() =>
+		import(
+			/* webpackChunkName: "productsNotFound" */ 'Components/desktop/productsNotFound'
+		),
 );
-const BlogsSection = dynamic(() => import('Components/common/blogsSection'));
+const BlogsSection = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
+		),
+);
 const LongFormContent = dynamic(
-	() => import('Components/common/longFormContent'),
+	() =>
+		import(
+			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
+		),
 );
 const SubCategoryCarousel = dynamic(
-	() => import('Components/common/subCategoryCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "subCategoryCarousel" */ 'Components/common/subCategoryCarousel'
+		),
 );
 const ThingsToDoSection = dynamic(
-	() => import('Components/common/thingsToDoSection'),
+	() =>
+		import(
+			/* webpackChunkName: "thingsToDoSection" */ 'Components/common/thingsToDoSection'
+		),
 );
 const DownloadAppSection = dynamic(
-	() => import('Components/common/downloadAppSection'),
+	() =>
+		import(
+			/* webpackChunkName: "downloadAppSection" */ 'Components/common/downloadAppSection'
+		),
 );
 const NearByCitiesCarousel = dynamic(
-	() => import('Components/desktop/nearByCitiesCarousel'),
+	() =>
+		import(
+			/* webpackChunkName: "nearByCitiesCarousel" */ 'Components/desktop/nearByCitiesCarousel'
+		),
+);
+const ProductListSortAndCount = dynamic(() =>
+	import(
+		/* webpackChunkName: "productListSortAndCount" */ 'Components/common/productListSortAndCount'
+	).then(mod => mod.ProductListSortAndCount),
 );
 
 /* types */
@@ -159,7 +192,7 @@ const CategoryPageWrapper = styled.div`
 	}
 `;
 
-const CategoryNameContainer = styled.div`
+const CategoryNameContainer = styled.div<{ $isTourListPage: boolean }>`
 	display: flex;
 	justify-content: space-between;
 	position: relative;
@@ -167,24 +200,12 @@ const CategoryNameContainer = styled.div`
 	.category-name {
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.DISPLAY_SMALL)};
-	}
-`;
 
-const ProductCountAndSortingContainer = styled.div`
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	margin-bottom: -0.25rem;
-`;
-
-const ProductCountContainer = styled.div`
-	&.tour-list-page {
-		margin-top: 1.5rem;
-	}
-
-	.product-count-text {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
+		${({ $isTourListPage }) =>
+			$isTourListPage &&
+			css`
+				margin-bottom: 16px;
+			`}
 	}
 `;
 
@@ -226,7 +247,7 @@ const GlobalCategoryPageElements = ({
 	blogPosts,
 	nearByCityCodes,
 }: TGlobalCategoryPageProps) => {
-	const [pageSortingParams, setPageSortingParams] = React.useState(
+	const [pageSortingParams, setPageSortingParams] = useState(
 		pageSortingParamsProp,
 	);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
@@ -337,7 +358,7 @@ const GlobalCategoryPageElements = ({
 				</BreadCrumbContainer>
 				<div className='pane-wrapper'>
 					<div className='main-content-wrapper'>
-						<CategoryNameContainer>
+						<CategoryNameContainer $isTourListPage={isTourListPage}>
 							<LH1 className={'category-name'}>
 								{heading ??
 									strings.formatString(
@@ -377,34 +398,23 @@ const GlobalCategoryPageElements = ({
 									: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
 							</LH2>
 						</Conditional>
-						<ProductCountAndSortingContainer>
-							<ProductCountContainer
-								className={
-									isTourListPage ? 'tour-list-page' : ''
-								}
-							>
-								<span className={'product-count-text'}>
-									{isLoading
-										? strings.LOADING
-										: strings.formatString(
-												strings.CATEGORY_PAGE
-													.NUMBERS_OF_EXPERIENCES,
-												totalItems || 0,
-										  )}
-								</span>
-							</ProductCountContainer>
-							<SortOrders
-								cityCode={cityCode}
-								categoryId={categoryId}
-								productIds={productIds}
-								location={location}
-								onFetchProductList={onFetchProductListCallback}
-								subCategoryId={subCategoryId}
-								pageSortingParams={pageSortingParams}
-								setPageSortingParams={setPageSortingParams}
-								totalItems={totalItems}
-							/>
-						</ProductCountAndSortingContainer>
+						<ProductListSortAndCount
+							isLoading={isLoading}
+							totalItems={totalItems}
+							cityCode={cityCode}
+							productIds={productIds}
+							location={location}
+							pageSortingParams={pageSortingParams}
+							setPageSortingParams={setPageSortingParams}
+							fetchTopExperiencesProducts={
+								onFetchProductListCallback
+							}
+							showRecommended={isTourListPage}
+							defaultSortMode={
+								isTourListPage ? 'RECOMMENDED' : 'POPULARITY'
+							}
+						/>
+
 						<div className='products-wrapper'>
 							{productsNotFound ? (
 								<ProductsNotFound location={location} />

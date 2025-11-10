@@ -23,7 +23,6 @@ import LH1 from 'Components/common/localizedTags/localizedHeading1';
 import LH2 from 'Components/common/localizedTags/localizedHeading2';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import SortOrders from 'Components/mobile/sortOrders';
 
 import { NotfoundSvg } from 'Assets/svg/alert/NotfoundSvg';
 import { CrossSvg } from 'Assets/svg/crossIcon';
@@ -55,12 +54,7 @@ import {
 	getSubCategoriesInfoById,
 	isBot as isBotFromStateUtils,
 } from 'Utils/stateUtils';
-import {
-	getFilters,
-	getStringifiedQueryFromObject,
-	removePageQuery,
-	replacePageQuery,
-} from 'Utils/urlUtils';
+import { removePageQuery } from 'Utils/urlUtils';
 
 /* Redux Store / Actions */
 import {
@@ -96,16 +90,15 @@ const TopAttractionCarousel = dynamic(
 			/* webpackChunkName: "top-attraction-carousel" */ 'Components/mobile/topAttractionCarousel'
 		),
 );
-const FloatingButton = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: "floating-button" */ 'Components/common/floatingButton'
-		),
+const ProductListSortAndCount = dynamic(() =>
+	import(
+		/* webpackChunkName: "ProductListSortAndCount" */ 'Components/common/productListSortAndCount'
+	).then(mod => mod.ProductListSortAndCount),
 );
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "blogs-section" */ 'Components/common/blogsSection'
+			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
 const HorizontalCityCardList = dynamic(
@@ -249,23 +242,6 @@ const TopAttractionsWrapper = styled.div`
 	}
 `;
 
-const ResultsDataAndCityName = styled.div`
-	display: flex;
-	margin: 2rem 1.5rem 0;
-	justify-content: space-between;
-	align-items: flex-end;
-
-	.city-name {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.HEADING_XS)};
-	}
-
-	.numbers-info {
-		color: ${colors.GREY['66']};
-		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_SMALL)};
-	}
-`;
-
 const ProductsNotFoundContainer = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -282,39 +258,6 @@ const ProductsNotFoundContainer = styled.div`
 		color: ${colors.GREY['44']};
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)};
 	}
-`;
-
-export const CategoryModalContent = styled.div`
-	display: flex;
-	flex-direction: column;
-	margin-bottom: 0.75rem;
-
-	.modal-heading-section {
-		margin: 0;
-	}
-`;
-
-export const CategoryHeadingSection = styled.div`
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	margin: 1rem 1.5rem;
-
-	svg {
-		width: 1rem;
-		height: 1rem;
-
-		path {
-			stroke: ${colors.GREY['44']};
-		}
-	}
-`;
-
-const Divider = styled.div`
-	width: calc(100vw - 3rem);
-	height: 1px;
-	background: ${colors.GREY['E2']};
-	margin: auto;
 `;
 
 const BreadCrumbContainer = styled.div`
@@ -363,40 +306,54 @@ const GlobalCategoryPageElements = ({
 	...props
 }: TGlobalCategoryPageProps) => {
 	const productCardGridRef = useRef(null);
-	const [filters, setFilters] = useState(getFilters(location) || {});
-	const [isFilterModalOpen, toggleFilterModal] = useState(
-		props?.query?.[QUERY_PARAM.OPEN_FILTER_TRAY],
-	);
+
 	const [isCategoryModalOpen, toggleCategoriesModal] = useState(
 		props?.query?.[QUERY_PARAM.OPEN_CATEGORIES_TRAY],
 	);
 	const [pageSortingParams, setPageSortingParams] = useState(
 		props.pageSortingParams,
 	);
-	const [isFloatingButtonVisible, setFloatingButtonVisible] = useState(true);
 	const isBot = useSelector(state => isBotFromStateUtils(state));
 	const country = useSelector(state => getCountryFromCurrentCity(state));
 	const { code: countryCode } = country || {};
 
 	useEffect(() => {
 		sendPageViewEvent();
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				setFloatingButtonVisible(entry.isIntersecting);
-			},
-			{ threshold: 0 },
-		);
-
-		if (productCardGridRef.current) {
-			observer.observe(productCardGridRef.current);
-		}
-
-		return () => {
-			if (productCardGridRef.current) {
-				observer.unobserve(productCardGridRef.current);
-			}
-		};
 	}, []);
+
+	// Ensure initial fetch occurs for the exact pageSortingParams key if data is missing
+	const hasTriggeredInitialFetchRef = useRef(false);
+	useEffect(() => {
+		if (hasTriggeredInitialFetchRef.current) return;
+		// cityCode is derived below; compute locally for this effect
+		let effectiveCityCode = GLOBAL_CITY_CODE;
+		if (city) {
+			const { cityCode: currentCityCode } = city as any;
+			effectiveCityCode = currentCityCode;
+		}
+		const { productIds: initialIds, isLoading: initialLoading } =
+			getProductListCatSubcatId(
+				productListInfo,
+				pageSortingParams,
+				subCategoryId,
+				categoryId,
+			);
+		if (initialLoading && initialIds.length === 0) {
+			onFetchProductList({
+				cityCode: effectiveCityCode,
+				queryParams: pageSortingParams,
+				nextPageUrl: null,
+			});
+			hasTriggeredInitialFetchRef.current = true;
+		}
+	}, [
+		city,
+		pageSortingParams,
+		productListInfo,
+		subCategoryId,
+		categoryId,
+		onFetchProductList,
+	]);
 
 	const inferredPageNo = useMemo(() => {
 		try {
@@ -433,50 +390,6 @@ const GlobalCategoryPageElements = ({
 		});
 	};
 
-	const onSortFiltersChanged = (sortType: any, sortOrder: any) => {
-		let newFilters = { ...filters };
-		if (!sortType || !sortOrder) {
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			delete newFilters['sort-order'];
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			delete newFilters['sort-type'];
-		}
-		newFilters = {
-			...newFilters,
-			'sort-type': sortType,
-			'sort-order': sortOrder,
-		};
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		if (!sortOrder) delete newFilters['sort-order'];
-		// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-		if (!sortType) delete newFilters['sort-type'];
-		applyFilter(newFilters);
-	};
-
-	const applyFilter = (newFilters: any) => {
-		setFilters(newFilters);
-		const newQueryObj = Object.assign({}, newFilters);
-		const newQuery = getStringifiedQueryFromObject(newQueryObj);
-		setPageSortingParams(newQuery);
-		// @ts-expect-error TS(2554): Expected 3 arguments, but got 2.
-		replacePageQuery(newQueryObj, false);
-		onFetchProductList({
-			cityCode,
-			queryParams: newQuery,
-			nextPageUrl: null,
-		});
-		onFilterClose();
-	};
-
-	const onFilterFabClick = () => {
-		toggleFilterModal(true);
-	};
-
-	const onFilterClose = () => {
-		toggleFilterModal(false);
-		removePageQuery(QUERY_PARAM.OPEN_FILTER_TRAY);
-	};
-
 	const onShowCategoriesModalClick = () => {
 		toggleCategoriesModal(true);
 	};
@@ -502,12 +415,10 @@ const GlobalCategoryPageElements = ({
 	}
 	let cityCode = GLOBAL_CITY_CODE;
 	let cityDisplayName;
-	let regionName = strings.CATEGORY_PAGE.WORLDWIDE;
 	let cityUrlSlugs;
 	let cityId;
 	if (city) {
 		const { displayName, cityCode: currentCityCode, id } = city;
-		regionName = displayName;
 		cityDisplayName = displayName;
 		cityCode = currentCityCode;
 		cityUrlSlugs = city.urlSlugs;
@@ -595,10 +506,7 @@ const GlobalCategoryPageElements = ({
 				// @ts-expect-error TS(2769): No overload matches this call.
 				hasCollections={collectionIds?.length >= 3}
 			>
-				<GlobalStyle
-					// @ts-expect-error TS(2322): Type '{ showModal: any; }' is not assignable to ty... Remove this comment to see the full error message
-					showModal={isCategoryModalOpen || isFilterModalOpen}
-				/>
+				<GlobalStyle />
 				<HelmetUtilities
 					{...helmetFunctions}
 					pageSortingParams={pageSortingParams}
@@ -626,7 +534,7 @@ const GlobalCategoryPageElements = ({
 							? heading
 							: strings.formatString(
 									strings.CTP_CFP_TOP_EXP_IN_CITY.title,
-									cityDisplayName,
+									cityDisplayName ?? '',
 							  )}
 					</LH1>
 					<ChevronDownSvg />
@@ -674,18 +582,17 @@ const GlobalCategoryPageElements = ({
 							: strings.COLLECTIONS_PAGE.TOP_EXPERIENCES}
 					</LH2>
 				</Conditional>
-				<ResultsDataAndCityName>
-					<LSpan className='city-name'>{regionName}</LSpan>
-
-					<Conditional if={!isLoading}>
-						<LSpan className='numbers-info'>
-							{strings.formatString(
-								strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCES,
-								totalItems || 0,
-							)}
-						</LSpan>
-					</Conditional>
-				</ResultsDataAndCityName>
+				<ProductListSortAndCount
+					totalItems={totalItems}
+					cityCode={cityCode}
+					productIds={productIds}
+					location={location}
+					pageSortingParams={pageSortingParams}
+					setPageSortingParams={setPageSortingParams}
+					fetchTopExperiencesProducts={onFetchProductList}
+					isMobile={true}
+					isLoading={isLoading}
+				/>
 
 				<div className='feed-container' ref={productCardGridRef}>
 					{!doesCategoryHaveProducts && !isLoading ? (
@@ -719,7 +626,6 @@ const GlobalCategoryPageElements = ({
 								)}
 								cardsToLoad={PRODUCT_LIST_LIMIT}
 							/>
-							<Divider />
 						</>
 					)}
 				</div>
@@ -732,29 +638,23 @@ const GlobalCategoryPageElements = ({
 					allowTouchEvents
 					zIndex={100001} //header's zIndex
 				>
-					<CategoryModalContent>
-						<CategoryHeadingSection>
-							<HeadingSection className={'modal-heading-section'}>
-								<LH2 className={'name'}>
-									{cityCode && cityCode !== GLOBAL_CITY_CODE
-										? strings.formatString(
-												strings.CATEGORY_PAGE
-													.CATEGORIES_CITY,
-												cityDisplayName,
-										  )
-										: strings.CATEGORY_PAGE
-												.CATEGORIES_GLOBAL}
-								</LH2>
-							</HeadingSection>
-							<CrossSvg onClick={onHideCategoriesModalClick} />
-						</CategoryHeadingSection>
-						<Divider />
-						<CategoriesGridSection>
+					<HeadingSection className={'modal-heading-section'}>
+						<LH2 className={'name'}>
 							{cityCode && cityCode !== GLOBAL_CITY_CODE
-								? categoriesGridByCityCode
-								: categoriesGridWorldWide}
-						</CategoriesGridSection>
-					</CategoryModalContent>
+								? strings.formatString(
+										strings.CATEGORY_PAGE.CATEGORIES_CITY,
+										cityDisplayName,
+								  )
+								: strings.CATEGORY_PAGE.CATEGORIES_GLOBAL}
+						</LH2>
+					</HeadingSection>
+					<CrossSvg onClick={onHideCategoriesModalClick} />
+
+					<CategoriesGridSection>
+						{cityCode && cityCode !== GLOBAL_CITY_CODE
+							? categoriesGridByCityCode
+							: categoriesGridWorldWide}
+					</CategoriesGridSection>
 				</PopUpSlide>
 
 				<Conditional if={blogPosts.length && isBlogSupportedLang(lang)}>
@@ -800,35 +700,6 @@ const GlobalCategoryPageElements = ({
 					</LazyComponent>
 				</Conditional>
 
-				<Conditional if={totalItems > 1 && isFloatingButtonVisible}>
-					<FloatingButton clickCallback={onFilterFabClick} />
-				</Conditional>
-				<Conditional if={isFilterModalOpen}>
-					<PopUpSlide
-						visible={isFilterModalOpen}
-						onClose={onFilterClose}
-						isFiltersModal
-					>
-						<CategoryModalContent>
-							<CategoryHeadingSection>
-								<HeadingSection
-									className={'modal-heading-section'}
-								>
-									<LH2 className={'name'}>
-										{strings.CPF_SORT_BY}
-									</LH2>
-								</HeadingSection>
-								<CrossSvg onClick={onFilterClose} />
-							</CategoryHeadingSection>
-							<Divider />
-							<SortOrders
-								onChange={onSortFiltersChanged}
-								filters={filters}
-								productIds={productIds}
-							/>
-						</CategoryModalContent>
-					</PopUpSlide>
-				</Conditional>
 				<LazyComponent>
 					<DownloadSection />
 				</LazyComponent>

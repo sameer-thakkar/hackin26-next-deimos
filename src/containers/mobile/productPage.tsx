@@ -130,7 +130,7 @@ const Summary = dynamic(
 const ThingsToDoSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+			/* webpackChunkName: 'thingsToDoSection' */ 'Components/common/thingsToDoSection'
 		),
 );
 const ComboVariantCardList = dynamic(
@@ -148,7 +148,7 @@ const ContentBookButton = dynamic(
 const CustomHeader = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'CustomHeader' */ 'Components/mobile/customHeader'
+			/* webpackChunkName: 'customHeader' */ 'Components/mobile/customHeader'
 		),
 );
 const ProductPageCardGrid = dynamic(

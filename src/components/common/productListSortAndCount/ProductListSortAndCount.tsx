@@ -1,26 +1,30 @@
-import type { TProductListSortAndCountProps } from 'Containers/desktop/cityCategory/productListSortAndCount/interface';
-import { StyledProductListSortAndCountContainer } from 'Containers/desktop/cityCategory/productListSortAndCount/styles';
+import { Box, Text } from '@headout/eevee';
 
-import LP from 'Components/common/localizedTags/localizedParagraph';
-import { SortOrders } from 'Components/desktop/sortOrders';
+import { SortOrder } from 'Components/common/productListSortAndCount/components/sortOrder';
 
 import { strings } from 'Constants/strings';
+
+import { productListSortAndCountStyles } from './styles';
+import type { TProductListSortAndCountProps } from './types';
 
 const ProductListSortAndCount = ({
 	isLoading,
 	totalItems,
 	cityCode,
-	categoryId,
 	productIds,
 	location,
-	subCategoryId,
 	pageSortingParams,
 	setPageSortingParams,
 	fetchTopExperiencesProducts,
+	isMobile = false,
+	showRecommended = false,
+	defaultSortMode = 'POPULARITY',
 }: TProductListSortAndCountProps) => {
+	const styles = productListSortAndCountStyles({ isMobile });
+
 	return (
-		<StyledProductListSortAndCountContainer>
-			<LP className='product-count-text'>
+		<Box className={styles.container}>
+			<Text as='p' className={styles.countText}>
 				{isLoading
 					? strings.LOADING
 					: totalItems > 1
@@ -32,20 +36,23 @@ const ProductListSortAndCount = ({
 							strings.CATEGORY_PAGE.NUMBERS_OF_EXPERIENCE,
 							totalItems || 0,
 					  )}
-			</LP>
-			<SortOrders
+			</Text>
+			<SortOrder
 				cityCode={cityCode}
-				categoryId={categoryId}
-				productIds={productIds}
+				productIds={productIds.map(String)}
 				location={location}
 				onFetchProductList={fetchTopExperiencesProducts}
-				subCategoryId={subCategoryId}
 				pageSortingParams={pageSortingParams}
 				setPageSortingParams={setPageSortingParams}
 				totalItems={totalItems}
+				isMobile={isMobile}
+				showRecommended={showRecommended}
+				defaultSortMode={defaultSortMode}
 			/>
-		</StyledProductListSortAndCountContainer>
+		</Box>
 	);
 };
+
+ProductListSortAndCount.displayName = 'ProductListSortAndCount';
 
 export default ProductListSortAndCount;

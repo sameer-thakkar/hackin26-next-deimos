@@ -28,7 +28,7 @@ import { strings } from 'Constants/strings';
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "BlogsSection" */ 'Components/common/blogsSection'
+			/* webpackChunkName: "blogsSection" */ 'Components/common/blogsSection'
 		),
 );
 const HorizontalCityCardList = dynamic(
@@ -40,13 +40,13 @@ const HorizontalCityCardList = dynamic(
 const NearByCitiesCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "NearByCitiesCarousel" */ 'Components/desktop/nearByCitiesCarousel'
+			/* webpackChunkName: "nearByCitiesCarousel" */ 'Components/desktop/nearByCitiesCarousel'
 		),
 );
 const LongFormContent = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: "LongFormContent" */ 'Components/common/longFormContent'
+			/* webpackChunkName: "longFormContent" */ 'Components/common/longFormContent'
 		),
 );
 const AppDownloadSection = dynamic(

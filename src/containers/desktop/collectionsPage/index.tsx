@@ -117,19 +117,19 @@ const FullWidthProductCard = dynamic(
 const ProductCardGrid = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ProductCardGrid' */ 'Components/common/productCardGrid'
+			/* webpackChunkName: 'productCardGrid' */ 'Components/common/productCardGrid'
 		),
 );
 const BlogsSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'BlogsSection' */ 'Components/common/blogsSection'
+			/* webpackChunkName: 'blogsSection' */ 'Components/common/blogsSection'
 		),
 );
 const LongFormContent = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'LongFormContent' */ 'Components/common/longFormContent'
+			/* webpackChunkName: 'longFormContent' */ 'Components/common/longFormContent'
 		),
 );
 const Video = dynamic(
@@ -156,19 +156,19 @@ const ReviewSection = dynamic(
 const ThingsToDoSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'ThingsToDoSection' */ 'Components/common/thingsToDoSection'
+			/* webpackChunkName: 'thingsToDoSection' */ 'Components/common/thingsToDoSection'
 		),
 );
 const DownloadAppSection = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'DownloadAppSection' */ 'Components/common/downloadAppSection'
+			/* webpackChunkName: 'downloadAppSection' */ 'Components/common/downloadAppSection'
 		),
 );
 const NearByCitiesCarousel = dynamic(
 	() =>
 		import(
-			/* webpackChunkName: 'NearByCitiesCarousel' */ 'Components/desktop/nearByCitiesCarousel'
+			/* webpackChunkName: 'nearByCitiesCarousel' */ 'Components/desktop/nearByCitiesCarousel'
 		),
 );
 const NavigationButtons = dynamic(
