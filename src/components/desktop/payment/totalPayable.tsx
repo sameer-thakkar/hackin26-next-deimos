@@ -113,7 +113,8 @@ export const TotalPayable = ({
 				if={
 					(billableCurrencyCode !== currencyCode ||
 						showUserBillableCurrency) &&
-					!booking?.isReserveNowPayLaterSelected
+					!booking?.isReserveNowPayLaterSelected &&
+					!isPaymentPage
 				}
 			>
 				{getMessageWithTooltip(toolTipMessage, toolTipDescription)}

@@ -27,12 +27,13 @@ export const useItineraryInfo = ({
 	const itineraryDetails = booking?.itineraryDetails;
 
 	// Extract final price information
-	const pricePayable = itineraryDetails?.pricePayable;
+	const pricePayable = itineraryDetails?.bnpl?.amount?.value;
 
-	const currencyCode = itineraryDetails?.pricePayableCurrencyCode;
-	const currency = currencyMap?.[currencyCode];
+	const currencyCode = itineraryDetails?.bnpl?.amount?.currencyCode;
+	const currency = currencyCode ? currencyMap?.[currencyCode] : null;
 
-	const pricePayableAsString = formatPrice(pricePayable, currency);
+	const pricePayableAsString =
+		pricePayable && currency ? formatPrice(pricePayable, currency) : '';
 
 	return {
 		booking,

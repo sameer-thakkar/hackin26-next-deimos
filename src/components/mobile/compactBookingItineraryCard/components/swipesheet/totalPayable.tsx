@@ -188,7 +188,9 @@ export const TotalPayable = ({
 						<Text data-qa-marker='ot-total-payable-text'>
 							{strings.CP_TOTAL_PAYABLE}
 						</Text>
-						<Conditional if={!renderReserveNowPayLater}>
+						<Conditional
+							if={!renderReserveNowPayLater && !isPaymentPage}
+						>
 							<CurrencyChangeInfo
 								id={id}
 								containerStyles={css({
@@ -230,6 +232,7 @@ export const TotalPayable = ({
 					id={id}
 					elRefToHighlight={totalPayableRef}
 					onPriceDetailsCallback={onPriceDetailsCallback}
+					isPaymentPage={isPaymentPage}
 				/>
 			</Conditional>
 		</>

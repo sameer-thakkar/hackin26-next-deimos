@@ -450,7 +450,8 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 					<PricePayable
 						$addBottomSpacing={
 							isReserveNowPayLaterSelected &&
-							!isReserveNowPayLaterDisabled
+							!isReserveNowPayLaterDisabled &&
+							!isPaymentPage
 						}
 					>
 						<Box>

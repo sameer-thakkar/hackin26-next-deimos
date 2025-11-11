@@ -62,10 +62,12 @@ export const OverflowTotalPayable = ({
 	elRefToHighlight,
 	onPriceDetailsCallback,
 	id,
+	isPaymentPage,
 }: {
 	elRefToHighlight: MutableRefObject<HTMLDivElement | null>;
 	onPriceDetailsCallback: () => void;
 	id: string;
+	isPaymentPage?: boolean;
 }) => {
 	const {
 		billableCurrency,
@@ -115,7 +117,12 @@ export const OverflowTotalPayable = ({
 				</Heading>
 				<PriceBlock>
 					<Heading>{priceAsString}</Heading>
-					<Conditional if={billableCurrency?.code !== currency?.code}>
+					<Conditional
+						if={
+							billableCurrency?.code !== currency?.code &&
+							!isPaymentPage
+						}
+					>
 						<TooltipText
 							onClick={() => {
 								onPriceDetailsCallback();

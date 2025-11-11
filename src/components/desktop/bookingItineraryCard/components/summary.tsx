@@ -415,8 +415,9 @@ export const Summary = ({
 					</FlexLayout>
 					<Conditional
 						if={
-							billableCurrencyCode !== currencyCode ||
-							showUserBillableCurrency
+							(billableCurrencyCode !== currencyCode ||
+								showUserBillableCurrency) &&
+							!isPaymentPage
 						}
 					>
 						{getMessageWithTooltip(
