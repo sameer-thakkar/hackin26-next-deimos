@@ -776,7 +776,6 @@ export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	// 'zh-hant',
 	'ar',
 	'id',
-	'ru',
 	'da',
 	'no',
 	'ro',
