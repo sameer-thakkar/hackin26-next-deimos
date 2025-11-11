@@ -115,7 +115,9 @@ const LanguageList = (props: any) => {
 			LANGUAGE_SORT_ORDER.indexOf(bL.code),
 	);
 
-	return languageMap.map((language: any) => {
+	const filteredLanguageMap = languageMap.filter((language: any) => LANGUAGE_SORT_ORDER.includes(language.code));
+
+	return filteredLanguageMap.map((language: any) => {
 		const { code, displayName } = language;
 		const isFallback = !(isStudentDiscountPage || isSitemapPage)
 			? !supportedLanguages?.includes(code?.toUpperCase?.())
