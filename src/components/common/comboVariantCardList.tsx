@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -71,6 +71,7 @@ type Props = {
 	selectVariant: (...args: any[]) => any;
 	selectedVariantId?: string;
 	isMultiLayout?: boolean;
+	onReady?: () => void;
 };
 
 const ComboVariantCardList = ({
@@ -78,7 +79,12 @@ const ComboVariantCardList = ({
 	selectVariant,
 	selectedVariantId,
 	isMultiLayout,
+	onReady,
 }: Props) => {
+	useEffect(() => {
+		onReady?.();
+	}, [onReady]);
+
 	const areaWidth = isMultiLayout
 		? multiLayoutAreaWidth
 		: singleLayoutAreaWidth;

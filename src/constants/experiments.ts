@@ -9,10 +9,12 @@ export const VARIANTS = {
 	CONTROL: 'Control',
 	HIDE_SCARCITY_BOOSTERS: 'Control',
 	SHOW_GUIDE_PROFILES: 'Treatment',
+	SHOW_PRODUCT_FLOW: 'Treatment',
 	SHOW_SCARCITY_BOOSTERS: 'Treatment',
 	TREATMENT: 'Treatment',
 };
 const GUIDE_PROFILES_EXPERIMENT = 'guide_profiles_experiment';
+const PRODUCT_FLOW_EXPERIMENT = 'product_flow_experiment';
 const SCARCITY_BOOSTERS = 'Scarcity Boosters Experiment';
 const USER_RECORDING_SCRIPT_RANDOMIZATION =
 	'user-recording-script-randomization';
@@ -24,6 +26,7 @@ export const EXPERIMENT_NAMES = {
 	CALENDAR_OPEN_ON_SELECT_PAGE,
 	CARD_CURRENCY_CHARGE_EXPERIMENT,
 	GUIDE_PROFILES_EXPERIMENT,
+	PRODUCT_FLOW_EXPERIMENT,
 	SCARCITY_BOOSTERS,
 	USER_FIELDS_REVAMP,
 	USER_RECORDING_SCRIPT_RANDOMIZATION,

@@ -133,6 +133,7 @@ export const ANALYTICS_PROPERTIES = {
 	VARIANT_ID: 'Variant Id',
 	BANNER: 'Banner',
 	PRODUCT_CARD: 'Product Card',
+	PRODUCT_LIST: 'Product List',
 	BROWSE_BY_THEMES: {
 		LABEL: 'Label',
 		RANK: 'Rank',
@@ -550,6 +551,8 @@ export const ANALYTICS_EVENTS = {
 	CALENDAR_OPEN_ON_SELECT_PAGE: {
 		EXPERIMENT_VIEWED: 'Experiment Viewed',
 	},
+	EXPERIENCE_MORE_DETAILS_VIEWED: 'More Details Viewed',
+	CHECK_AVAILABILITY_CLICKED: 'Check Availability Clicked',
 };
 
 export const SELECT_PAGE = {

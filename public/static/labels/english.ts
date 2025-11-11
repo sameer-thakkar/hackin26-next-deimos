@@ -143,6 +143,8 @@ export const LABELS = {
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Highlights',
+	PP_HEADING_VARIANT_SECTION: 'variant-section',
+	PP_PINNED_REVIEWS_SECTION: 'pinned-reviews-section',
 
 	PP_HEADING_INCLUSIONS: 'Inclusions',
 	PP_HEADING_EXCLUSIONS: 'Exclusions',

@@ -794,6 +794,41 @@ export const getInitialBookingStage = (pricing: any) => {
 	return BOOKING_FLOW_STAGE.SELECT;
 };
 
+/**
+ * Maps BOOKING_FLOW_TYPE to appropriate BOOKING_FLOW_STAGE for basic URL generation
+ * @param flowType - The product flow type
+ * @param hasDateQueryParam - Whether date is already selected (affects seatmap/svg flows)
+ * @returns The appropriate booking flow stage
+ */
+export const getBasicStageFromFlowType = (
+	flowType: string,
+	hasDateQueryParam: boolean = false,
+): string => {
+	switch (flowType) {
+		case BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP:
+			return BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT;
+		case BOOKING_FLOW_TYPE.SEATMAP:
+			return hasDateQueryParam
+				? BOOKING_FLOW_STAGE.SEATMAP_VARIANT
+				: BOOKING_FLOW_STAGE.SEATMAP_SELECT;
+		case BOOKING_FLOW_TYPE.SVG:
+			return hasDateQueryParam
+				? BOOKING_FLOW_STAGE.SVG_VARIANT
+				: BOOKING_FLOW_STAGE.SVG_SELECT;
+		case BOOKING_FLOW_TYPE.RESERVATION:
+		case BOOKING_FLOW_TYPE.COMBO:
+		case BOOKING_FLOW_TYPE.NORMAL:
+		case BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER:
+		case BOOKING_FLOW_TYPE.SHARED_AIRPORT_TRANSFER:
+		case BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF:
+		case BOOKING_FLOW_TYPE.GUIDED_TOUR_PROPERTY_SELECTION:
+		case BOOKING_FLOW_TYPE.PROPERTY_SELECTION:
+		case BOOKING_FLOW_TYPE.POINT_TO_POINT_TRANSPORT:
+		default:
+			return BOOKING_FLOW_STAGE.SELECT;
+	}
+};
+
 export const resetBookingFlow = ({ lang, pricing }: any) => {
 	bookingFlowReplace({
 		// @ts-expect-error TS(2693): 'any' only refers to a type, but is being used as ... Remove this comment to see the full error message

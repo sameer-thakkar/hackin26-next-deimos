@@ -25,6 +25,8 @@ import { CalloutBannerTypes } from 'Components/common/callout/interface';
 import Conditional from 'Components/common/conditional';
 import DangerousHTML from 'Components/common/dangerousHTML';
 import DownloadAppSection from 'Components/common/downloadAppSection';
+// used static import to prevent layout shift during autoscroll
+import HtmlSection from 'Components/common/htmlSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import MapSection from 'Components/common/mapSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
@@ -112,12 +114,7 @@ import TYPE_LABELS from 'Static/typography/labels';
 const Alert = dynamic(
 	() => import(/* webpackChunkName: 'Alert' */ 'Components/common/alert'),
 );
-const HtmlSection = dynamic(
-	() =>
-		import(
-			/* webpackChunkName: 'HtmlSection' */ 'Components/common/htmlSection'
-		),
-);
+
 const ProductPageContentSkeleton = dynamic(
 	() =>
 		import(
@@ -605,10 +602,6 @@ const VariantListHeading = styled.div`
 	scroll-margin-top: 5rem;
 `;
 
-const PinnedReviewsSectionWrapper = styled.div`
-	margin-top: 1.5rem;
-`;
-
 class ProductPageElements extends ProductPageBase {
 	static propTypes = {
 		product: PropTypes.object, // product might not exist on navigation from one product to another
@@ -653,6 +646,7 @@ class ProductPageElements extends ProductPageBase {
 		reviewSortType: EReviewSortType.MostRelevant,
 		mediaFilter: false,
 		showInitialReviewProps: true,
+		hasScrolled: false,
 	};
 
 	componentDidMount() {
@@ -701,6 +695,10 @@ class ProductPageElements extends ProductPageBase {
 		}
 
 		if (product) this.initialiseSectionNavigator();
+
+		if (!checkIfMultiVariantComboProduct(product)) {
+			this.handleAutoScrollToSection();
+		}
 	}
 
 	componentWillUnmount() {
@@ -767,6 +765,49 @@ class ProductPageElements extends ProductPageBase {
 		this.setState({
 			userReviews: reviews,
 		});
+	};
+
+	scrollToSection = (element: HTMLElement) => {
+		const headerOffset = 80;
+
+		const elementPosition = element.getBoundingClientRect().top;
+		const offsetPosition = elementPosition + window.scrollY - headerOffset;
+		setTimeout(() => {
+			window.scrollTo({
+				top: offsetPosition,
+				behavior: 'smooth',
+			});
+			this.setState({ hasScrolled: true });
+		}, 0);
+		return;
+	};
+
+	handleAutoScrollToSection = () => {
+		const { location } = this.props;
+		const { hasScrolled } = this.state;
+		const { search } = location;
+
+		if (!hasScrolled && search.includes('scrollTo')) {
+			const searchParams = new URLSearchParams(search);
+			const sectionId = searchParams.get('scrollTo');
+			if (!sectionId) return;
+
+			// Special handling for highlights section to show both pinned reviews and highlights
+			if (sectionId === strings.PP_HEADING_HIGHLIGHTS) {
+				const pinnedReviewsElement = document.getElementById(
+					strings.PP_PINNED_REVIEWS_SECTION,
+				);
+
+				if (pinnedReviewsElement) {
+					this.scrollToSection(pinnedReviewsElement);
+					return;
+				}
+			}
+			const scrollElement = document.getElementById(sectionId);
+			if (scrollElement) {
+				this.scrollToSection(scrollElement);
+			}
+		}
 	};
 
 	getBanners = () => {
@@ -868,7 +909,7 @@ class ProductPageElements extends ProductPageBase {
 	renderReviewsOverlay = () => {
 		// TODO: This is the only reason why I have to stick with review api still being fetched in common
 		// for every page (desktop, amp and mobile). This needs to be transitioned to a async fetch when overlay is opened.
-		const { product, reviews, lang } = this.props;
+		const { product, lang } = this.props;
 		this.trackShowMoreReviewsClicks();
 		// product might not exist on navigation from one product to another
 		if (!product) {
@@ -880,7 +921,6 @@ class ProductPageElements extends ProductPageBase {
 			ratingsCount,
 			averageRating,
 			ratingsSplit,
-			showRatings,
 			reviewCountries,
 		} = reviewsDetails;
 		const kFormattedRatingsCount = getLocalizedCount(ratingsCount, lang);
@@ -1476,6 +1516,7 @@ class ProductPageElements extends ProductPageBase {
 								// @ts-expect-error TS(2769): No overload matches this call.
 								ref={this.variantSection}
 								className='variant-selection-heading'
+								id={strings.PP_HEADING_VARIANT_SECTION}
 							>
 								{strings.SELECT_OPTION}
 							</VariantListHeading>
@@ -1496,6 +1537,7 @@ class ProductPageElements extends ProductPageBase {
 								}}
 								// @ts-expect-error TS(2322): Type '{ variants: any; selectVariant: (selectedVar... Remove this comment to see the full error message
 								selectedVariantId={variantId}
+								onReady={this.handleAutoScrollToSection}
 							/>
 						</Conditional>
 
@@ -1525,25 +1567,27 @@ class ProductPageElements extends ProductPageBase {
 						<Conditional if={shouldShowPinnedReviews}>
 							<>
 								<Box height='24px' />
-								<PinnedReviewsSection
-									reviews={pinnedReviews || []}
-									isMobile={true}
-									strings={pinnedReviewsLabels}
-									shouldFocusProductCardOnCTAClick={true}
-									lang={lang}
-									onCTAClick={() => {}}
-									trackingContext={getPinnedReviewsTrackingContext(
-										{ product },
-									)}
-									rating={averageRating}
-									ratingsCount={reviewsCount}
-									{...(exposeLoadMore && {
-										onSeeMoreClick: () => {
-											this.showRatingReviewOverlay();
-										},
-									})}
-									reviewCardTrackingContext={getPinnedReviewsCardTrackingContext()}
-								/>
+								<div id={strings.PP_PINNED_REVIEWS_SECTION}>
+									<PinnedReviewsSection
+										reviews={pinnedReviews || []}
+										isMobile={true}
+										strings={pinnedReviewsLabels}
+										shouldFocusProductCardOnCTAClick={true}
+										lang={lang}
+										onCTAClick={() => {}}
+										trackingContext={getPinnedReviewsTrackingContext(
+											{ product },
+										)}
+										rating={averageRating}
+										ratingsCount={reviewsCount}
+										{...(exposeLoadMore && {
+											onSeeMoreClick: () => {
+												this.showRatingReviewOverlay();
+											},
+										})}
+										reviewCardTrackingContext={getPinnedReviewsCardTrackingContext()}
+									/>
+								</div>
 							</>
 						</Conditional>
 						<Conditional if={highlights}>

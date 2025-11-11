@@ -923,3 +923,40 @@ export const getPersonaAffinityTrackingContext = (sectionHeading: string) => {
 		},
 	};
 };
+
+type TProductCommonProperties = {
+	primaryCategory: { id: number; displayName: string };
+	primaryCollection: { id: number; displayName: string };
+	primarySubCategory: { id: number; displayName: string };
+	reviewsDetails: { averageRating: number; ratingsCount: number };
+};
+
+export const getProductCommonProperties = ({
+	primaryCategory,
+	primaryCollection,
+	primarySubCategory,
+	reviewsDetails,
+}: TProductCommonProperties) => {
+	return {
+		...(primaryCategory && {
+			[ANALYTICS_PROPERTIES.CATEGORY_ID]: primaryCategory?.id,
+			[ANALYTICS_PROPERTIES.CATEGORY_NAME]: primaryCategory?.displayName,
+		}),
+		...(primarySubCategory && {
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_ID]: primarySubCategory?.id,
+			[ANALYTICS_PROPERTIES.SUB_CATEGORY_NAME]:
+				primarySubCategory?.displayName,
+		}),
+		...(primaryCollection && {
+			[ANALYTICS_PROPERTIES.COLLECTION_ID]: primaryCollection?.id,
+			[ANALYTICS_PROPERTIES.COLLECTION_NAME]:
+				primaryCollection?.displayName,
+		}),
+		...(reviewsDetails && {
+			[ANALYTICS_PROPERTIES.AVERAGE_RATING]:
+				reviewsDetails?.averageRating,
+			[ANALYTICS_PROPERTIES.NUMBER_OF_RATINGS]:
+				reviewsDetails?.ratingsCount,
+		}),
+	};
+};

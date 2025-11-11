@@ -1,11 +1,28 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, {
+	useCallback,
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+} from 'react';
 import { connect } from 'react-redux';
 import { useRouter, withRouter } from 'next/router';
 
 import type { TLanguageCode } from '@headout/aqua';
+import { Button } from '@headout/eevee';
 import { HorizontalProductCardMweb } from '@headout/espeon/components/HorizontalProductCard/HorizontalProductCardMweb';
+import { css } from '@headout/pixie/css';
 
 import { trackEvent } from 'Utils/analytics';
+import {
+	getBasicStageFromFlowType,
+	getBookingFlowUrl,
+} from 'Utils/bookingFlowUtils';
+import {
+	getProductCardLabels,
+	PRODUCT_CARD_EVENTS,
+	trackProductCardEvent,
+} from 'Utils/CollectionProductCardUtils';
 import { checkIsDexTGID } from 'Utils/dex/dexUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
 import {
@@ -13,12 +30,14 @@ import {
 	getCurrenciesMap,
 	getCurrentCityCode,
 	getProductCard,
+	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
+import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
 
 interface Props {
@@ -44,6 +63,8 @@ interface Props {
 	pageType?: typeof PAGE_TYPE;
 	onInfoClick?: (productId: number) => void;
 	disableRatingsLabel?: boolean;
+	enableProductFlowExperiment?: boolean;
+	isMultiVariantComboProduct?: boolean;
 }
 
 const DATA_SECTION_MAP = {
@@ -51,6 +72,12 @@ const DATA_SECTION_MAP = {
 	media: 'Media Swiper',
 	pricing: 'Pricing Unit',
 };
+
+const mainContentOverrideStyles = css.raw({
+	_mobile: {
+		gap: 'space.8',
+	},
+});
 
 const CollectionProductCardComponent = (props: Props) => {
 	const router = useRouter();
@@ -73,8 +100,9 @@ const CollectionProductCardComponent = (props: Props) => {
 		isDesktop = false,
 		showMetaLabel = true,
 		overrideDescriptors = false,
-		pageType = PAGE_TYPE.COLLECTION,
 		disableRatingsLabel = false,
+		enableProductFlowExperiment = false,
+		isMultiVariantComboProduct = false,
 	} = props;
 
 	let productCardInfo = productCardInfoProps;
@@ -163,9 +191,81 @@ const CollectionProductCardComponent = (props: Props) => {
 		onInfoClick?.(productId);
 	};
 
+	const generateBookingFlowUrl = () => {
+		const stage = getBasicStageFromFlowType(productCardInfo?.flowType);
+
+		return getBookingFlowUrl({
+			id: productId,
+			lang: lang,
+			stage,
+			flowType: productCardInfo?.flowType,
+		});
+	};
+
+	const getMoreDetailsCTA = () => {
+		const onClick: React.MouseEventHandler<HTMLButtonElement> = event => {
+			event.stopPropagation();
+			event.preventDefault();
+
+			router.push({
+				pathname: clickUrl,
+				query: { scrollTo: strings.PP_HEADING_HIGHLIGHTS },
+			});
+			trackProductCardEvent(
+				PRODUCT_CARD_EVENTS.MORE_DETAILS,
+				productCardInfo,
+				productCardPosition,
+				lang,
+			);
+		};
+		return (
+			<Button
+				as='button'
+				variant='tertiary'
+				size='medium'
+				onClick={onClick}
+				primaryText={
+					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS
+				}
+			/>
+		);
+	};
+
+	const getCheckAvailabilityCTA = () => {
+		const onClick: React.MouseEventHandler<HTMLButtonElement> = event => {
+			event.stopPropagation();
+			event.preventDefault();
+
+			if (isMultiVariantComboProduct) {
+				router.push({
+					pathname: clickUrl,
+					query: { scrollTo: strings.PP_HEADING_VARIANT_SECTION },
+				});
+			} else {
+				const bookingFlowUrl = generateBookingFlowUrl();
+				window.location.href = bookingFlowUrl;
+			}
+			trackProductCardEvent(
+				PRODUCT_CARD_EVENTS.CHECK_AVAILABILITY,
+				productCardInfo,
+				productCardPosition,
+				lang,
+			);
+		};
+		return (
+			<Button
+				as='button'
+				primaryText={strings.CBB_CHECK_AVAIL}
+				onClick={onClick}
+			/>
+		);
+	};
+
 	useEffect(() => {
 		if (!isTrackerInitialized) setIsTrackerInitialized(true);
 	}, []);
+
+	const labels = useMemo(() => getProductCardLabels(), []);
 
 	// if (!cityInfo) return null;
 
@@ -177,53 +277,24 @@ const CollectionProductCardComponent = (props: Props) => {
 			productUrl={clickUrl}
 			currenciesMap={currenciesMap}
 			isPinnedCard={userPickPinnedCard}
-			labels={{
-				mainCta: strings.CBB_CHECK_AVAIL,
-				highlightsMoreDetails:
-					strings.COLLECTIONS_PAGE.COMPARISON_TABLE.MORE_DETAILS,
-				ratingsNew: strings.CMN_NEW,
-				pricing: {
-					from: strings.FROM,
-					offPercentage: strings.HOHO.OFF_PERCENT,
-					cashbackText: strings.GET_CASHBACK,
-				},
-				more: strings.MORE,
-				yourPick: strings.PRODUCT_CARD.YOUR_PICK,
-				descriptors: {
-					FREE_CANCELLATION: strings.PPD_FREE_CANCEL,
-					BOOK_NOW_PAY_LATER:
-						strings.RESERVE_NOW_PAY_LATER.BOOK_NOW_PAY_LATER,
-					EXTENDED_VALIDITY: strings.PPD_VALIDITY,
-					DURATION: strings.DURATION,
-					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION,
-					FLEXIBLE_DURATION_LABEL: strings.FLEXIBLE_DURATION,
-					AUDIO_GUIDE: strings.PPD_AUDIO_GUIDE,
-					GUIDED_TOUR: strings.PPD_GUIDED_TOUR,
-					TRANSFERS: strings.PPD_RETURN_TRANSFERS,
-					HOTEL_PICKUP: strings.PPD_HOTEL_PICKUP,
-					MEALS_INCLUDED: strings.PPD_MEALS_INCLUDED,
-				},
-				longDescriptorTexts: {
-					FREE_CANCELLATION_HOURS:
-						strings.FREE_CANCELLATION_BANNER
-							.CANCELLATION_BEFORE_X_HOURS,
-					FREE_CANCELLATION_DAYS:
-						strings.FREE_CANCELLATION_BANNER
-							.CANCELLATION_BEFORE_X_DAYS,
-					EXTENDED_VALIDITY: strings.PPD_EXTENDED_VALIDITY,
-					FLEXIBLE_DURATION: strings.PPD_FLEXIBLE_DURATION_SUBTEXT,
-					BOOK_NOW_PAY_LATER_SUBTEXT:
-						strings.RESERVE_NOW_PAY_LATER
-							.BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT,
-				},
-			}}
+			labels={labels}
 			productCardPosition={productCardPosition}
-			onCardClick={handleClick}
 			onSwiperChange={trackMediaSwiper}
 			showMetaLabel={showMetaLabel}
 			overrideDescriptors={overrideDescriptors}
 			onMoreInfoClick={onInfoClick ? handleMoreInfo : undefined}
 			disableRatingsLabel={disableRatingsLabel}
+			{...(enableProductFlowExperiment
+				? {
+						ctas: [getCheckAvailabilityCTA(), getMoreDetailsCTA()],
+						isCardClickable: false,
+						overrideStyles: {
+							mainContent: mainContentOverrideStyles,
+						},
+				  }
+				: {
+						onCardClick: handleClick,
+				  })}
 			aiGuideBoosterText={
 				checkIsDexTGID(productId)
 					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
@@ -246,6 +317,10 @@ const mapStateToProps = (state: any, ownProps: any) => {
 	const cityInfo = getCity(state, cityCode);
 	const currentCityCode = getCurrentCityCode(state);
 	const currenciesMap = getCurrenciesMap(state);
+	const isMultiVariantComboProduct =
+		productCardInfo.combo && productCardInfo.multiVariant;
+	const enableProductFlowExperiment =
+		getProductFlowExperimentBucket(state) === VARIANTS.SHOW_PRODUCT_FLOW;
 
 	return {
 		productCardInfo,
@@ -253,6 +328,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		lang,
 		currentCityCode,
 		currenciesMap,
+		enableProductFlowExperiment,
+		isMultiVariantComboProduct,
 	};
 };
 

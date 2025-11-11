@@ -301,6 +301,8 @@ export const FR: FR_LABELS = {
 
 	// productPage.jsx, PP
 	PP_HEADING_HIGHLIGHTS: 'Points forts',
+	PP_HEADING_VARIANT_SECTION: 'variant-section',
+	PP_PINNED_REVIEWS_SECTION: 'pinned-reviews-section',
 
 	PP_HEADING_INCLUSIONS: 'Inclus',
 	PP_HEADING_EXCLUSIONS: 'Non inclus',

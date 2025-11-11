@@ -456,7 +456,7 @@ class ProductPageElements extends ProductPageBase {
 	componentDidUpdate(prevProps, prevState) {
 		// @ts-expect-error TS(2554): Expected 1 arguments, but got 2.
 		super.componentDidUpdate(prevProps, prevState);
-		const { product, inventoryData, pinnedReviewsConfig } = this.props;
+		const { product, inventoryData } = this.props;
 		const { inventoryData: prevInventoryData } = prevProps;
 		const { isSwitchedToOriginalLang } = prevState;
 		if (
@@ -486,7 +486,7 @@ class ProductPageElements extends ProductPageBase {
 			// Special handling for highlights section to show both pinned reviews and highlights
 			if (sectionId === strings.PP_HEADING_HIGHLIGHTS) {
 				const pinnedReviewsElement = document.getElementById(
-					'pinned-reviews-section',
+					strings.PP_PINNED_REVIEWS_SECTION,
 				);
 				if (pinnedReviewsElement) {
 					const elementPosition =
@@ -1139,6 +1139,7 @@ class ProductPageElements extends ProductPageBase {
 									<div
 										ref={this.variantSection}
 										className='variant-section'
+										id={strings.PP_HEADING_VARIANT_SECTION}
 									>
 										<VariantListHeading>
 											{strings.SELECT_OPTION}
@@ -1198,7 +1199,9 @@ class ProductPageElements extends ProductPageBase {
 									/>
 								</Conditional>
 								<Conditional if={showPinnedReviews}>
-									<PinnedReviewsSectionWrapper id='pinned-reviews-section'>
+									<PinnedReviewsSectionWrapper
+										id={strings.PP_PINNED_REVIEWS_SECTION}
+									>
 										<PinnedReviewsSection
 											reviews={pinnedReviews || []}
 											isMobile={false}
