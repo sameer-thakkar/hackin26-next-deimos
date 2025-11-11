@@ -7,16 +7,16 @@ import { css } from '@headout/pixie/css';
 import { CurrencyChangeInfoIcon } from 'Components/common/currencyChangeInfo/CurrencyChangeInfoIcon';
 import LP from 'Components/common/localizedTags/localizedParagraph';
 import PriceBreakupItemTooltip from 'Components/common/priceBreakupItemWithTooltip';
+import { getBillableCurrencyMessageAndDescription } from 'Components/desktop/bookingItineraryCard/components/billableCurrencyUtil';
+import { billableCurrencyStyles } from 'Components/desktop/bookingItineraryCard/components/summary';
+import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
+import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
+import { useCardCurrencyCharge } from 'Components/desktop/bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 
 import { strings } from 'Constants/strings';
-
-import { getBillableCurrencyMessageAndDescription } from '../bookingItineraryCard/components/billableCurrencyUtil';
-import { billableCurrencyStyles } from '../bookingItineraryCard/components/summary';
-import { useBookingState } from '../bookingItineraryCard/hooks/useBookingState';
-import { useBreakupContext } from '../bookingItineraryCard/hooks/useBreakupContext';
-import { useCardCurrencyCharge } from '../bookingItineraryCard/hooks/useCardCurrencyCharge';
 
 const layout = css({
 	display: 'flex',
@@ -26,7 +26,13 @@ const layout = css({
 	borderBottom: '1px solid #EBEBEB',
 });
 
-export const TotalPayable = () => {
+export const TotalPayable = ({
+	isPaymentPage,
+	id,
+}: {
+	isPaymentPage?: boolean;
+	id: string;
+}) => {
 	const {
 		priceAsString,
 		billableCurrency,
@@ -38,7 +44,7 @@ export const TotalPayable = () => {
 		userBillablePriceV2,
 		isDiscountedTour,
 	} = useBreakupContext();
-	const { booking } = useBookingState();
+	const { booking } = useBookingState({ id });
 	const { pricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
@@ -82,6 +88,13 @@ export const TotalPayable = () => {
 				isCardCurrencyChargeExperimentTreatment,
 		});
 
+	const { pricePayableAsString: pricePayableAsStringFromItinerary } =
+		useItineraryInfo({ id: id ?? '' });
+
+	const pricePayableAsString = isPaymentPage
+		? pricePayableAsStringFromItinerary
+		: priceAsString;
+
 	return (
 		<div className={layout}>
 			<Text textStyle='heading.regular' color='#545454'>
@@ -92,7 +105,7 @@ export const TotalPayable = () => {
 				}: ${
 					booking?.isReserveNowPayLaterSelected
 						? pricePayableToday
-						: priceAsString
+						: pricePayableAsString
 				}`}
 			</Text>
 

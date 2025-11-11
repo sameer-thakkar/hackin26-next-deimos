@@ -113,6 +113,13 @@ export const RescheduleCTAContainer = styled.div`
 			text-align: center;
 		}
 	}
+
+	@media (min-width: 1024px) and (max-width: 1280px) {
+		max-width: 61.9531rem;
+	}
+	@media (min-width: 1280px) and (max-width: 1400px) {
+		max-width: 55.0688rem;
+	}
 `;
 
 export const buttonStyles = (lang: string) => {

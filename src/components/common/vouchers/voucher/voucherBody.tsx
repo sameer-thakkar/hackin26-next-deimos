@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import { useRouter } from 'next/router';
 import dayjs from 'dayjs';
 
 import type { IRedemptionInstruction } from '@headout/aqua';
@@ -34,6 +35,8 @@ import VoucherGridDetails, {
 	VoucherPartnerDetailsGrid,
 } from 'Components/common/voucherGrid/voucherGridDetails';
 
+import { getHumanReadableDate, getHumanReadableTime } from 'Utils/dateUtils';
+import { formatPrice } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
 import { getBaseUrl } from 'Utils/urlUtils';
 import {
@@ -87,6 +90,7 @@ const VoucherBody = ({
 	currentPage = 1,
 }: TVoucherData) => {
 	const isDesktop = PlatformUtils.isDesktop();
+	const router = useRouter();
 
 	const {
 		extraInformationHtml,
@@ -130,6 +134,8 @@ const VoucherBody = ({
 		voucherVisibility,
 		locationDetails,
 		redemptionInstructionV2,
+		bnpl,
+		secureItineraryID,
 	} = bookingDetails;
 	const {
 		parentTourGroupName,
@@ -262,6 +268,30 @@ const VoucherBody = ({
 			pickupDetailsImportantNotes?.length
 		);
 	}, [redemptionInstructionV2, locationDetails, language]);
+	const isEligibleForPayNow = bnpl?.isEligibleForPayNow;
+	const isScheduleChargeInProgress = bnpl?.isScheduledChargeInProgress;
+	const [chargeDate, chargeTime] =
+		bnpl?.scheduledCharge?.timestampLocal?.timestamp?.split('T') ?? [];
+
+	const bnplChargeDate = getHumanReadableDate(chargeDate, language);
+	const bnplChargeTime = getHumanReadableTime(chargeTime, language);
+	const bnplChargeDeadline = bnpl?.chargeDeadline?.timestampLocal?.timestamp;
+	const bnplChargeDeadlineDate = getHumanReadableDate(
+		bnplChargeDeadline ?? '',
+		language,
+	);
+	const bnplChargeDeadlineTime = getHumanReadableTime(
+		bnplChargeDeadline,
+		language,
+	);
+	const bnplDisplayPrice = formatPrice(bnpl?.amount?.value as number, {
+		code: bnpl?.amount?.currencyCode as string,
+		precision: 2,
+		currencyName: bnpl?.amount?.currencyCode as string,
+		symbol: bnpl?.amount?.currencyCode as string,
+		localSymbol: bnpl?.amount?.currencyLocalSymbol as string,
+		currency: bnpl?.amount?.currencyCode as string,
+	});
 
 	return (
 		<VoucherContainer data-testid='qaid-voucher-container'>
@@ -349,11 +379,111 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-
+			<Conditional if={isEligibleForPayNow || isScheduleChargeInProgress}>
+				<hr />
+				<Box
+					display='flex'
+					flexDirection='column'
+					gap='space.8'
+					className={css({
+						'@media (max-width: 768px)': { gap: 'space.12' },
+					})}
+				>
+					<Text
+						textStyle='heading.regular'
+						color='semantic.text.grey.1'
+						className={css({
+							fontSize: 'font.size.21',
+						})}
+					>
+						{isScheduleChargeInProgress
+							? strings.SCHEDULE_PAYMENT_FAILED
+							: strings.PAYMENT_DUE}
+					</Text>
+					<Box
+						display='flex'
+						gap='100px'
+						justifyContent='space-between'
+					>
+						<Box flex='1'>
+							<Text
+								textStyle='para.regular'
+								color='semantic.text.grey.2'
+								dangerouslySetInnerHTML={{
+									__html:
+										isScheduleChargeInProgress &&
+										bnplChargeDeadline
+											? strings.formatString(
+													strings.SCHEDULE_PAYMENT_FAILED_DESCRIPTION,
+													bnplChargeDeadlineDate ??
+														'',
+													bnplChargeDeadlineTime ??
+														'',
+											  )
+											: strings.formatString(
+													strings.VOUCHER_BNPL_PAY_NOW,
+													bnplDisplayPrice ?? '',
+													bnplChargeDate ?? '',
+													bnplChargeTime ?? '',
+											  ),
+								}}
+								className={css({
+									'& .emphasis': {
+										color: 'semantic.text.grey.2',
+										textStyle: 'ui.label.regular.heavy',
+									},
+								})}
+							/>
+						</Box>
+						<Conditional if={isDesktop}>
+							<a
+								href={`${
+									typeof window !== 'undefined'
+										? window.location.origin
+										: ''
+								}/${language.toLowerCase()}/payment/${secureItineraryID}?source=voucher`}
+								target='_self'
+							>
+								<Button
+									primaryText={
+										strings.RESERVE_NOW_PAY_LATER.PAY_NOW
+									}
+									variant='primary'
+									size='small'
+									as='button'
+									width='fit-content'
+									className={css({
+										height: '36px',
+										'@media (min-width: 768px)': {
+											width: '86px',
+										},
+									})}
+								/>
+							</a>
+						</Conditional>
+					</Box>
+					<Conditional if={!isDesktop}>
+						<Button
+							primaryText='Pay now'
+							variant='primary'
+							size='medium'
+							as='button'
+							onClick={() => {
+								window.location.replace(
+									`${
+										window.location.origin
+									}/${language.toLowerCase()}/payment/${secureItineraryID}?source=voucher`,
+								);
+							}}
+						/>
+					</Conditional>
+				</Box>
+			</Conditional>
 			<VoucherPaxDetails
 				data-testid='qaid-voucher-pax-details'
 				className={css({ marginTop: '24px' })}
 			>
+				<hr className='my-24' />
 				<Conditional if={!!calloutInstructionsHtml && !hideCallout}>
 					<CalloutBanner
 						type={CalloutBannerTypes.isHTMLBasedContent}
@@ -587,6 +717,7 @@ const VoucherBody = ({
 						doesTicketRequireUnlocking={doesTicketRequireUnlocking}
 						hideProtectedTicket={hideProtectedTicket}
 						hideUntilProtectedTicket={hideUntilProtectedTicket}
+						isEligibleForPayNow={isEligibleForPayNow}
 					/>
 				</Conditional>
 			</VoucherTicketContainer>
@@ -809,6 +940,7 @@ const VoucherBody = ({
 							: undefined
 					}
 					ticket={ticketType}
+					isEligibleForPayNow={isEligibleForPayNow}
 				/>
 			</Conditional>
 		</VoucherContainer>

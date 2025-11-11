@@ -2903,6 +2903,8 @@ export const IT = {
 		CHOSEN_BY_TRAVELERS:
 			'Scelto da centinaia di viaggiatori la settimana scorsa',
 		HEADOUT_PROTECTS: 'headout PROTEGGE',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'I tuoi biglietti sono confermati! Saranno visibili dopo il pagamento.',
 	},
 	CHOOSE_OPTION: "Scegli un'opzione",
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2929,6 +2931,8 @@ export const IT = {
 	OPTIONS: 'Opzioni',
 	MEETING_POINT: "Punto d'incontro",
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			"Abbiamo provato ad addebitare l'importo sulla tua carta il {0} alle {1}, ma il pagamento non è andato a buon fine. Riprogrammeremo la tua prenotazione, ma ti preghiamo di assicurarti di effettuare il pagamento manualmente prima del {2} per evitare la cancellazione della prenotazione.",
 		BOOK_NOW_PAY_LATER: 'Prenota ora, paga dopo',
 		CANCEL_BEFORE:
 			"Prenota ora. Oggi non paghi nulla e puoi cancellare gratis fino a {0} ore prima dell'esperienza.",
@@ -3906,4 +3910,17 @@ export const IT = {
 			'Viste generate con IA per un’anteprima accurata.',
 	},
 	CURRENCY_TOOLTIP: 'Il prezzo che vedi è in USD ($). Cambia la valuta qui.',
+	PAY_NOW: {
+		HEADING: 'Paga ora con',
+		BNPL_SAVED_CARD_TITLE: 'Carta usata per confermare la prenotazione',
+		OTHER_PAYMENT_METHOD_TITLE: 'Altri metodi di pagamento',
+		EXPIRES_ON: 'Scadenza ',
+	},
+	PAYMENT_DUE: 'Totale da pagare',
+	VOUCHER_BNPL_PAY_NOW:
+		'Addebiteremo <span class="emphasis">{0}, {1}</span> sulla tua carta il giorno <span class="emphasis">{1}</span> alle <span class="emphasis">{2}</span>, ora locale. Tocca <span class="emphasis">Paga ora</span> se vuoi completare il pagamento.',
+	SCHEDULE_PAYMENT_FAILED:
+		'Il pagamento programmato non è andato a buon fine.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Evita che la prenotazione venga cancellata pagando prima del giorno <span class="emphasis">{0}, {1}</span>, ora locale.',
 };

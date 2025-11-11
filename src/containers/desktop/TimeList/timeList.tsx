@@ -34,7 +34,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { takeOutKeys } from 'Utils/gen';
-import { getMinPriceTag } from 'Utils/pricingUtils';
+import { getMinPriceTag, getPriceTag } from 'Utils/pricingUtils';
 import {
 	getFirstAvailableTour,
 	hasMultipleAvailableVariants,
@@ -95,6 +95,14 @@ export const Shimmer = styled.div`
 	border-radius: 8px;
 `;
 
+export interface TrackTimeChangeDesktopFuncProps {
+	tourId?: string;
+	price?: string;
+	currency?: string;
+	triggeredBy?: 'Automatic' | 'User';
+	time?: string;
+}
+
 type TimeListProps = {
 	id?: string;
 	pricing?: any;
@@ -115,6 +123,7 @@ type TimeListProps = {
 	isTimeDropdownOpen?: boolean;
 	filterType?: string;
 	customLabel?: string;
+	trackTimeChangeFunc?: (args: TrackTimeChangeDesktopFuncProps) => void;
 };
 
 type TimeListState = any;
@@ -327,19 +336,25 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 		this.selectFirstAvailableTimeSlot(prevProps);
 	}
 
-	onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
+	onTimeSlotClick = ({
+		selectedTimeKey,
+		defaultSelection,
+		price,
+		currency,
+	}: any) => {
 		const {
 			onTimeChange,
 			id,
 			trackSelectionEventName,
 			booking: { selectedDate },
+			trackTimeChangeFunc,
 		} = this.props;
 		onTimeChange?.({
 			id,
 			time: selectedTimeKey,
 			defaultSelection,
 		});
-		if (trackSelectionEventName)
+		if (trackSelectionEventName) {
 			trackEvent({
 				eventName: trackSelectionEventName,
 				[ANALYTICS_PROPERTIES.SELECTED_DATE]: selectedDate,
@@ -347,6 +362,14 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 					? 'Automatic'
 					: 'User',
 			});
+		}
+		trackTimeChangeFunc?.({
+			time: selectedTimeKey,
+			price: price,
+			currency: currency,
+			triggeredBy: defaultSelection ? 'Automatic' : 'User',
+			tourId: this.props.booking?.selectedTourId,
+		});
 	};
 
 	onDropdownOpen = () => {
@@ -425,8 +448,12 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 		this.setState({ isDropdownOpen: false });
 	};
 
-	onDropDownItemSelect = (selectedTimeKey: any) => {
-		this.onTimeSlotClick({ selectedTimeKey });
+	onDropDownItemSelect = (
+		selectedTimeKey: any,
+		price?: string,
+		currency?: string,
+	) => {
+		this.onTimeSlotClick({ selectedTimeKey, price, currency });
 	};
 
 	/*
@@ -589,6 +616,12 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 		if (!disableAutoSelect || !selectedTime) {
 			// Always select the first timeslot by default
 			let selectedTimeKey = firstTimeSlot;
+			const priceTag = getPriceTag(
+				this.timeInventoryMap?.find(
+					i => i?.startTime === firstTimeSlot,
+				),
+				pricing?.currency,
+			);
 
 			const isSharedAirportTransferFlow =
 				this.props.product?.flowType ===
@@ -607,6 +640,9 @@ class TimeList extends Component<TimeListProps, TimeListState> {
 			this.onTimeSlotClick({
 				selectedTimeKey,
 				defaultSelection: true,
+				price: priceTag?.price,
+				currency: pricing?.currency?.code,
+				tourId: selectedTourId,
 			});
 		}
 	}

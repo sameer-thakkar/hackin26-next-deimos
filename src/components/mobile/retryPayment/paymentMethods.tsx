@@ -2,8 +2,6 @@ import { memo, useEffect } from 'react';
 import type { RootStateOrAny } from 'react-redux';
 import { useDispatch, useSelector } from 'react-redux';
 
-import { css } from '@headout/pixie/css';
-
 import { PaymentCardSection } from 'Components/common/paymentCardSection';
 import type { TOnSelectPaymentMethodProps } from 'Components/common/paymentMethods/multiPaymentMethodSelection';
 import MultiPaymentMethodSelection from 'Components/common/paymentMethods/multiPaymentMethodSelection';
@@ -44,6 +42,9 @@ export const PaymentMethods = memo(
 		setSavedCardDetails,
 		getBookingRequest,
 		onStageChange,
+		isPayNowPage,
+		isRetryFlow,
+		showBnplSavedCard,
 	}: {
 		paymentMethod: TPaymentMethod | undefined;
 		setPaymentMethod: (paymentMethod: TPaymentMethod) => void;
@@ -53,6 +54,9 @@ export const PaymentMethods = memo(
 		setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
 		getBookingRequest: () => any;
 		onStageChange: () => void;
+		isPayNowPage?: boolean;
+		isRetryFlow?: boolean;
+		showBnplSavedCard?: boolean;
 	}) => {
 		const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 		const customPaymentFieldValues = useSelector(
@@ -89,7 +93,9 @@ export const PaymentMethods = memo(
 
 			trackEvent({
 				eventName: 'Payment Option Selected',
-				'Page Type': PAGE_TYPE.PAYMENT_RETRY,
+				'Page Type': isPayNowPage
+					? PAGE_TYPE.PAYMENT
+					: PAGE_TYPE.PAYMENT_RETRY,
 				[ANALYTICS_PROPERTIES.PAYMENT_TYPE]:
 					eventPaymentType ?? selectedPaymentMethod,
 				[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
@@ -117,7 +123,9 @@ export const PaymentMethods = memo(
 				'Tour Group ID': id,
 				'Flow Type': getAnalyticsFlowType(product),
 				'Payment Type': paymentMethod,
-				'Page Type': PAGE_TYPE.PAYMENT_RETRY,
+				'Page Type': isPayNowPage
+					? PAGE_TYPE.PAYMENT
+					: PAGE_TYPE.PAYMENT_RETRY,
 				...(paymentMethod === PAYMENT_METHOD.CARD && {
 					'Card Name': identifyCardProvider(paymentCard?.cardNumber),
 					'Name On Card': paymentCard?.cardHolderName,
@@ -168,65 +176,62 @@ export const PaymentMethods = memo(
 		};
 
 		return (
-			<div
-				className={css({
-					marginBottom: isDesktop ? 'space.16' : '125px',
-					marginTop: isDesktop ? 'space.32' : '',
-				})}
-			>
-				<MultiPaymentMethodSelection
-					selectedPaymentMethod={paymentMethod}
-					selectedSavedCardId={savedCardDetails?.savedCardId}
-					userInputCvv={savedCardDetails?.tokenizedCvv}
-					onChange={({
-						paymentMethod,
-						triggeredBy = TRIGGERED_BY.USER,
+			<MultiPaymentMethodSelection
+				selectedPaymentMethod={paymentMethod}
+				selectedSavedCardId={savedCardDetails?.savedCardId}
+				userInputCvv={savedCardDetails?.tokenizedCvv}
+				onChange={({
+					paymentMethod,
+					triggeredBy = TRIGGERED_BY.USER,
+					savedCardId,
+					tokenizedCvv,
+					isCvvRequired,
+					cardScheme,
+					cardBin,
+				}: TOnSelectPaymentMethodProps) => {
+					setPaymentMethod(paymentMethod);
+					setSavedCardDetails({
 						savedCardId,
 						tokenizedCvv,
 						isCvvRequired,
 						cardScheme,
 						cardBin,
-					}: TOnSelectPaymentMethodProps) => {
-						setPaymentMethod(paymentMethod);
-						setSavedCardDetails({
-							savedCardId,
-							tokenizedCvv,
-							isCvvRequired,
-							cardScheme,
-							cardBin,
-						});
-						sendPaymentSelectedEvent(
-							paymentMethod,
-							supportedPaymentMethods,
-							triggeredBy,
-							savedCardId ? 'SAVED_CARD' : paymentMethod,
-						);
-					}}
-					supportedPaymentMethods={supportedPaymentMethods}
-					setFieldValue={onSettingCustomPaymentFieldValue}
-					customFieldValues={customPaymentFieldValues}
-					trackPaymentDetailsAdded={debouncedTrackPaymentDetailsAdded}
-					renderCardDetails={() => (
-						<PaymentCardSection
-							forceValidate={forceValidate}
-							isMobile={!isDesktop}
-							setSavedCardDetails={setSavedCardDetails}
-							savedCardDetails={savedCardDetails}
-							paymentMethod={paymentMethod}
-							getBookingRequest={getBookingRequest}
-							onStageChange={onStageChange}
-						/>
-					)}
-					renderAffirmPromotionalMessage={() => <></>}
-					checkoutAmount={billablePrice}
-					isMobile={!isDesktop}
-					savedCards={savedCards}
-					isReserveNowPayLaterSelected={
-						booking?.isReserveNowPayLaterSelected
-					}
-					isRetryFlow
-				/>
-			</div>
+					});
+					sendPaymentSelectedEvent(
+						paymentMethod,
+						supportedPaymentMethods,
+						triggeredBy,
+						savedCardId ? 'SAVED_CARD' : paymentMethod,
+					);
+				}}
+				supportedPaymentMethods={supportedPaymentMethods}
+				setFieldValue={onSettingCustomPaymentFieldValue}
+				customFieldValues={customPaymentFieldValues}
+				trackPaymentDetailsAdded={debouncedTrackPaymentDetailsAdded}
+				renderCardDetails={() => (
+					<PaymentCardSection
+						forceValidate={forceValidate}
+						isMobile={!isDesktop}
+						setSavedCardDetails={setSavedCardDetails}
+						savedCardDetails={savedCardDetails}
+						paymentMethod={paymentMethod}
+						getBookingRequest={getBookingRequest}
+						onStageChange={onStageChange}
+						shouldRedirectToRetryPage={!isPayNowPage}
+						resetBookingResponseOnError={!isPayNowPage}
+					/>
+				)}
+				renderAffirmPromotionalMessage={() => <></>}
+				checkoutAmount={billablePrice}
+				isMobile={!isDesktop}
+				savedCards={savedCards}
+				isReserveNowPayLaterSelected={
+					booking?.isReserveNowPayLaterSelected
+				}
+				isRetryFlow={isRetryFlow}
+				isPayNowPage={isPayNowPage}
+				showBnplSavedCard={showBnplSavedCard}
+			/>
 		);
 	},
 );

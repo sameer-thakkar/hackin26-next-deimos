@@ -2030,6 +2030,8 @@ export const TR = {
 		ONLY_PERCENTAGE_OF_TOTAL: `Toplam tutarın sadece %{0}'u`,
 		CHOSEN_BY_TRAVELERS: 'Geçen hafta yüzlerce gezgin tarafından seçildi',
 		HEADOUT_PROTECTS: 'headout KORUR',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Biletleriniz onaylandı! Ödeme tamamlandığında biletlerinizi görüntüleyebilirsiniz.',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Gerçek deneyimlere dayanan gerçek yorumlar.  Dünyanın dört bir yanındaki gezginler bize güveniyor.',
@@ -2051,6 +2053,8 @@ export const TR = {
 	},
 	MEETING_POINT: 'Buluşma Noktası',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Kartınızdan {0} tarihinde, {1} saatinde ödeme işlemini gerçekleştiremedik. Rezervasyonunuz yeniden planlanıyor; lütfen iptal olmaması için ödemeyi {2} tarihine kadar manuel olarak tamamlayın.',
 		BOOK_NOW_PAY_LATER: 'Rezervasyonu şimdi yap, sonra öde',
 		CANCEL_BEFORE:
 			'Bugün ödemesiz rezervasyonunu tamamla, {0} saat kala deneyimi iptal etme fırsatından yararlan!',
@@ -2295,4 +2299,17 @@ export const TR = {
 	},
 	CURRENCY_TOOLTIP:
 		'Fiyatları USD ($) cinsinden görüntülüyorsunuz. Para birimini buradan değiştirin.',
+	PAY_NOW: {
+		HEADING: 'Şimdi öde',
+		BNPL_SAVED_CARD_TITLE:
+			'Rezervasyonunuzu onaylamak için kullanılan kart',
+		OTHER_PAYMENT_METHOD_TITLE: 'Diğer ödeme seçenekleri',
+		EXPIRES_ON: 'Son kullanma tarihi ',
+	},
+	PAYMENT_DUE: 'Son ödeme tarihi',
+	VOUCHER_BNPL_PAY_NOW:
+		'Kartınızdan <span class="emphasis">{1}</span> tarihinde, <span class="emphasis">{2}</span> yerel saatinde toplam <span class="emphasis">{0}, {1}</span> tutarında ödeme tahsil edilecektir. Erken ödeme yapmak istiyorsanız <span class="emphasis">Şimdi öde</span> seçeneğine tıklayın.',
+	SCHEDULE_PAYMENT_FAILED: 'Planlanmış ödeme işlemi gerçekleştirilemedi.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Endişelenmeyin, <span class="emphasis">{0}, {1}</span> tarih ve saatinden önce ödeme yaparak rezervasyonunuzun iptal edilmesini önleyebilirsiniz.',
 };

@@ -2776,6 +2776,8 @@ export const DE = {
 		ONLY_PERCENTAGE_OF_TOTAL: 'Nur {0} % des Gesamtbetrags',
 		CHOSEN_BY_TRAVELERS: 'Gewählt von Hunderten Reisenden letzte Woche',
 		HEADOUT_PROTECTS: 'headout SCHÜTZT',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Ihre Tickets sind bestätigt. Nach erfolgreicher Zahlung werden Ihre Tickets angezeigt.',
 	},
 	CHOOSE_OPTION: 'Option wählen',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2878,6 +2880,8 @@ export const DE = {
 	OPTIONS: 'Optionen',
 	MEETING_POINT: 'Treffpunkt',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Wir haben am {0} um {1} versucht, den Betrag abzubuchen. Leider ist die Zahlung fehlgeschlagen. Wir werden die Reservierung umbuchen. Bitte zahlen Sie vor dem {2}, um eine Stornierung der Buchung zu vermeiden.',
 		BOOK_NOW_PAY_LATER: 'Jetzt buchen, später zahlen',
 		CANCEL_BEFORE:
 			'Sichern Sie sich Ihren Platz, zahlen Sie heute nichts und stornieren Sie kostenlos bis zu {0} Stunden vor dem Erlebnis.',
@@ -3853,4 +3857,16 @@ export const DE = {
 	},
 	CURRENCY_TOOLTIP:
 		'Sie sehen die Preise in USD ($). Ändern Sie die Währung hier.',
+	PAY_NOW: {
+		HEADING: 'Jetzt bezahlen mit',
+		BNPL_SAVED_CARD_TITLE: 'Karte, mit der die Buchung bestätigt wurde',
+		OTHER_PAYMENT_METHOD_TITLE: 'Andere Zahlungsoptionen',
+		EXPIRES_ON: 'Ablaufdatum: ',
+	},
+	PAYMENT_DUE: 'Fälliger Betrag',
+	VOUCHER_BNPL_PAY_NOW:
+		'<span class="emphasis">{0}, {1}</span> werden am <span class="emphasis">{1}</span> um <span class="emphasis">{2}</span> Ortszeit abgebucht. Klicken Sie auf <span class="emphasis">Jetzt bezahlen</span>, um früher zu zahlen.',
+	SCHEDULE_PAYMENT_FAILED: 'Die geplante Zahlung ist fehlgeschlagen.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Zahlen Sie vor dem <span class="emphasis">{0}, {1}</span> um <span class="emphasis">{1}</span> Ortszeit, um die Stornierung der Buchung zu verhindern.',
 };

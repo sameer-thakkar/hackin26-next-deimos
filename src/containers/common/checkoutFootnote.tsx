@@ -1,5 +1,6 @@
 import React, { useId } from 'react';
 import { useSelector } from 'react-redux';
+import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
 
@@ -55,12 +56,19 @@ const CheckoutFootnote = ({
 	const showUserSubscriptionCheckbox =
 		domainConfig?.userSubscriptionBox?.show;
 	const showTermsSection = domainConfig?.termsOfUsage?.show;
+	const route = useRouter();
+	let position = ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.CHECKOUT_FORM;
+	if (route.pathname.includes('/payment')) {
+		position = ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.PAY_NOW_PAGE;
+	} else if (route.pathname.includes('/payment/retry')) {
+		position = ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.RETRY_PAGE;
+	}
 
 	const onCheckboxToggleHander = () => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CHECKOUT_PAGE.OFFER_OPT_OUT,
 			Toggle: !checkboxState,
-			Position: ANALYTICS_EVENTS.OFFER_OPT_OUT_POSITION.CHECKOUT_FORM,
+			Position: position,
 		});
 
 		onCheckboxToggle?.();

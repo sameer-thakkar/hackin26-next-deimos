@@ -30,7 +30,7 @@ const BiLinkBanner = ({
 		checkRouteMatch('/apps', location) ||
 		checkRouteMatch('/recommendations', location) ||
 		checkRouteMatch('/choose-alternative', location) ||
-		checkRouteMatch('/retry-payment', location)
+		checkRouteMatch('/payment', location)
 	);
 
 	if (!canCurrentPageShowSticky) {

@@ -470,6 +470,12 @@ export const setBookingResponseData = ({
 	type: ActionTypes.SET_BOOKING_RESPONSE_DATA,
 });
 
+export const setPaymentResponseData = ({ id, paymentResponse }: any) => ({
+	id: String(id),
+	paymentResponse,
+	type: ActionTypes.SET_PAYMENT_RESPONSE_DATA,
+});
+
 export const setBookingId = ({ id, json, resetBookingId = false }: any) => ({
 	id: String(id),
 	bookingResponse: json,

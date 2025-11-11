@@ -2063,6 +2063,8 @@ export const RU = {
 		CHOSEN_BY_TRAVELERS:
 			'Выбрано сотнями путешественников на прошлой неделе',
 		HEADOUT_PROTECTS: 'headout ЗАЩИЩАЕТ',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Ваши билеты подтверждены! Билеты будут доступны после успешной оплаты.',
 	},
 	TRUST_TOOLTIP_HEADER: 'Как мы собираем отзывы?',
 	TRUST_TOOLTIP_CONTENT:
@@ -2112,6 +2114,8 @@ export const RU = {
 	},
 	MEETING_POINT: 'Место встречи',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Мы попытались списать средства с вашей карты {0} в {1}, но оплата не прошла. Пока мы переносим ваше бронирование, просьба убедиться, что вы проведёте оплату вручную до {2}, чтобы избежать отмены бронирования.',
 		BOOK_NOW_PAY_LATER: 'Бронируйте сейчас, платите потом',
 		CANCEL_BEFORE:
 			'Бронируйте место, без предоплаты сегодня, бесплатная отмена до {0} часов до начала мероприятия.',
@@ -2408,6 +2412,19 @@ export const RU = {
 	},
 	CURRENCY_TOOLTIP:
 		'Вы смотрите цены в долларах США ($). Поменяйте валюту здесь.',
+	PAY_NOW: {
+		HEADING: 'Заплатить сейчас по',
+		BNPL_SAVED_CARD_TITLE:
+			'Карта, которую вы использовали для подтверждения бронирования',
+		OTHER_PAYMENT_METHOD_TITLE: 'Другие методы оплаты',
+		EXPIRES_ON: 'Срок действия до ',
+	},
+	PAYMENT_DUE: 'Платеж к оплате',
+	VOUCHER_BNPL_PAY_NOW:
+		'Мы спишем с вашей карты <span class="emphasis">{0}, {1}</span>, <span class="emphasis">{1}</span>, в <span class="emphasis">{2}</span> по местному времени. Нажмите <span class="emphasis">Заплатить сейчас</span>, если вы хотите заплатить раньше.',
+	SCHEDULE_PAYMENT_FAILED: 'Запланированная оплата не прошла',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Не беспокойтесь, вы можете избежать отмены бронирования, оплатив до <span class="emphasis">{0}, {1}</span> по местному времени.',
 	BEST_KEPT_SECRETS: 'Самые сокровенные тайны...',
 	BUCKET_LIST_EXPERIENCES: 'Впечатления из списка самого интересного',
 	COMBOS_EQUAL_PAX_ERROR:

@@ -288,6 +288,8 @@ export const ANALYTICS_EVENTS = {
 	OFFER_OPT_OUT_POSITION: {
 		ITINERARY_CARD: 'Itinerary Card',
 		CHECKOUT_FORM: 'Checkout Form',
+		PAY_NOW_PAGE: 'Pay Now Page',
+		RETRY_PAGE: 'Retry Page',
 	},
 	HOME_PAGE: {
 		SECTION_VIEWED: 'Home Page Section Viewed',
@@ -505,6 +507,8 @@ export const ANALYTICS_EVENTS = {
 	RESCHEDULE_PAGE: {
 		ERROR_RESCHEDULING: 'Reschedule Failed',
 		SUCCESS_RESCHEDULING: 'Reschedule Success',
+		PAGE_VIEWED: 'Reschedule Page Viewed',
+		CONFIRM_RESCHEDULE: 'Confirm Reschedule Clicked',
 	},
 	ACCOUNT_DELETION_INITIATED: 'Account Deletion Initiated',
 	ACCOUNT_DELETION_SUCCESS: 'Account Deletion Success',

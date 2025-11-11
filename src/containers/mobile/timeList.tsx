@@ -53,6 +53,14 @@ const TimeListContainer = styled.div<{
 	padding-top: 3.375rem;`}
 `;
 
+export interface TrackTimeChangeFuncProps {
+	time?: string;
+	price?: string;
+	currency?: string;
+	triggeredBy?: string;
+	tourId?: string;
+}
+
 type VerticalTimeListProps = {
 	id: any;
 	showFrom?: any;
@@ -68,6 +76,7 @@ type VerticalTimeListProps = {
 	preventPaddingBottom?: boolean;
 	paginateTimeSlots?: boolean;
 	disableDefaultSelection?: boolean;
+	trackTimeChangeFunc?: (args: TrackTimeChangeFuncProps) => void;
 };
 
 const TimeList: React.FC<VerticalTimeListProps> = ({
@@ -82,6 +91,7 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 	preventMarginTop,
 	preventPaddingBottom,
 	paginateTimeSlots = false,
+	trackTimeChangeFunc,
 }) => {
 	const dispatch = useDispatch();
 	const timeoutRef = useRef<NodeJS.Timeout | null>(null);
@@ -93,9 +103,11 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 			selectedTourId,
 			selectedTime,
 			isExperimentalFlow,
+			isDefaultTime,
 		},
 		pricing,
 		product,
+		booking,
 	} = useSelector(state => {
 		return {
 			booking: getBooking(state, id),
@@ -273,7 +285,39 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 		selectedTourId,
 	]);
 
-	const onTimeSlotClick = ({ selectedTimeKey, defaultSelection }: any) => {
+	useEffect(() => {
+		try {
+			if (selectedTime && trackTimeChangeFunc) {
+				const selectedTimeSlot = getPriceTag(
+					getTimeSlots()?.find(
+						(inv: { startTime: string }) =>
+							inv?.startTime === selectedTime,
+					),
+					pricing?.currency,
+				);
+				if (selectedTimeSlot) {
+					trackTimeChangeFunc?.({
+						time: selectedTime,
+						price: selectedTimeSlot?.price,
+						currency: selectedTimeSlot?.currency?.code,
+						tourId: selectedTourId,
+						triggeredBy: isDefaultTime ? 'Automatic' : 'User',
+					});
+				}
+			}
+		} catch (error) {
+			// do nothing
+		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+	}, [selectedTime, selectedDate, isDefaultTime]);
+
+	const onTimeSlotClick = ({
+		selectedTimeKey,
+		defaultSelection,
+	}: {
+		selectedTimeKey: string;
+		defaultSelection?: boolean;
+	}) => {
 		onTimeChange({
 			id,
 			time: selectedTimeKey,
@@ -328,7 +372,9 @@ const TimeList: React.FC<VerticalTimeListProps> = ({
 										})
 								: null
 							: selectedTimeKey =>
-									onTimeSlotClick({ selectedTimeKey })
+									onTimeSlotClick({
+										selectedTimeKey,
+									})
 					}
 					duration={duration}
 					inventoryType={inventoryType}

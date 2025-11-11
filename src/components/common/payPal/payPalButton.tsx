@@ -15,6 +15,8 @@ type PaypalButtonPropsType = {
 	validateRequest: () => { isValid: boolean; error: any } | undefined;
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 };
 
 export const failureMessage = {
@@ -27,6 +29,8 @@ const PayPalButton = ({
 	validateRequest,
 	getBookingRequest,
 	onPaymentCapture,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: PaypalButtonPropsType) => {
 	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 
@@ -37,6 +41,8 @@ const PayPalButton = ({
 			getBookingRequest,
 			onPaymentCapture,
 			buttonType: 'paypal',
+			shouldRedirectToRetryPage,
+			resetBookingResponseOnError,
 		});
 
 	const paypalConfig = useMemo(

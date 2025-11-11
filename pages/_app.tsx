@@ -790,6 +790,10 @@ class AppElementsClass extends App<Props> {
 			'/privacy-policy',
 			location,
 		);
+		const isRescheduleFlow = doesCurrentRouteIncludeString(
+			'/choose-alternative/',
+			location,
+		);
 		const isSeatmapSelectPage =
 			doesCurrentRouteIncludeString(
 				BOOKING_FLOW_STAGE.SEATMAP_SELECT,
@@ -822,8 +826,8 @@ class AppElementsClass extends App<Props> {
 			'/recommendations',
 			location,
 		);
-		const isPaymentRetryPage = doesCurrentRouteIncludeString(
-			'/retry-payment',
+		const isPaymentPage = doesCurrentRouteIncludeString(
+			'/payment',
 			location,
 		);
 
@@ -839,7 +843,7 @@ class AppElementsClass extends App<Props> {
 			isExternalSeatmap ||
 			isCheckoutPage ||
 			isRecommendationsPage ||
-			isPaymentRetryPage;
+			isPaymentPage;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
 
@@ -849,7 +853,7 @@ class AppElementsClass extends App<Props> {
 			isRecommendationsPage ||
 			isCheckoutPage ||
 			isFeedbackPage ||
-			isPaymentRetryPage;
+			isPaymentPage;
 
 		const isDev = isDevelopmentEnvironment();
 
@@ -866,10 +870,11 @@ class AppElementsClass extends App<Props> {
 			!shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
-			'content-main': !isPaymentProofPage && !isBookingPage,
+			'content-main':
+				!isPaymentProofPage && !isBookingPage && !isRescheduleFlow,
 		});
 		const headerClassMobile = classNames({
-			'content-main': !isHomePage && !isBookingPage,
+			'content-main': !isHomePage && !isBookingPage && !isRescheduleFlow,
 			'no-padding': true,
 			'bg-white': isHelpPage,
 		});
@@ -884,7 +889,7 @@ class AppElementsClass extends App<Props> {
 							<ToastProvider>
 								<ExperimentProvider>
 									{this.getLanguageBasedGlobalStyling(lang)}
-									{(isCheckoutPage || isPaymentRetryPage) && (
+									{(isCheckoutPage || isPaymentPage) && (
 										<ReactSelectStyles />
 									)}
 									<AccessibilityGlobalStyle />
@@ -899,7 +904,7 @@ class AppElementsClass extends App<Props> {
 											if={
 												!isSignedIn(cookies) &&
 												!isBookingPage &&
-												!isPaymentRetryPage
+												!isPaymentPage
 											}
 										>
 											<GoogleOneTapSignin />

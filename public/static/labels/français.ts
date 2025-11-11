@@ -2520,6 +2520,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		CHOSEN_BY_TRAVELERS:
 			'Choisi par des centaines de voyageurs la semaine dernière',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Vos billets sont confirmés ! Ils seront visibles une fois le paiement effectué.',
 	},
 	CHOOSE_OPTION: 'Choisissez une option',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2547,6 +2549,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	OPTIONS: 'Options',
 	MEETING_POINT: 'Point de rencontre',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			"Nous avons essayé de débiter votre carte le {0} à {1}, mais le paiement n'a pas abouti. Nous allons reprogrammer votre expérience, mais assurez-vous d'effectuer le paiement manuellement avant le {2} afin d'éviter l'annulation de la réservation.",
 		BOOK_NOW_PAY_LATER: 'Réservez maintenant, payez plus tard',
 		CANCEL_BEFORE:
 			"Réservez votre place, ne payez rien aujourd'hui et annulez jusqu'à {0} heures à l'avance.",
@@ -3621,4 +3625,17 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'You’ll be matched with the best available guide. Meet some of them here.',
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
+	PAY_NOW: {
+		HEADING: 'Payer maintenant avec',
+		BNPL_SAVED_CARD_TITLE:
+			'La carte utilisée pour confirmer votre réservation',
+		OTHER_PAYMENT_METHOD_TITLE: 'Une autre méthode de paiement',
+		EXPIRES_ON: 'Expire le ',
+	},
+	PAYMENT_DUE: 'Paiement en attente',
+	VOUCHER_BNPL_PAY_NOW:
+		'Votre carte sera débitée de <span class="emphasis">{0}, {1}</span> le <span class="emphasis">{1}, {2}</span> heure locale. Pour régler immédiatement, cliquez sur <span class="emphasis">Payer maintenant</span>.',
+	SCHEDULE_PAYMENT_FAILED: 'Le paiement prévu a échoué',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Pas d\'inquiétude : votre réservation ne sera pas annulée si vous réglez avant le <span class="emphasis">{0}, {1}</span>, heure locale.',
 };

@@ -61,6 +61,7 @@ export const ItinerarySwipeSheet = ({
 	isReserveNowPayLaterDisabled,
 	isReserveNowPayLaterSelected,
 	isRetryPage,
+	isPaymentPage,
 }: {
 	isOpen: boolean;
 	isCombo: boolean;
@@ -72,6 +73,7 @@ export const ItinerarySwipeSheet = ({
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryPage?: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const [scrollTriggeredByUser, setScrollTriggeredByUser] = useState(false);
 	const [scrollTriggeredByMachine, setScrollTriggeredByMachine] =
@@ -182,6 +184,7 @@ export const ItinerarySwipeSheet = ({
 							tourName={tourName}
 							imageUrl={imageUrl}
 							tooltipRef={tooltipRef}
+							isPaymentPage={isPaymentPage}
 						/>
 					</RenderOneOf>
 					<TotalPayable
@@ -200,6 +203,7 @@ export const ItinerarySwipeSheet = ({
 						isReserveNowPayLaterSelected={
 							isReserveNowPayLaterSelected
 						}
+						isPaymentPage={isPaymentPage}
 					/>
 				</div>
 				<Conditional

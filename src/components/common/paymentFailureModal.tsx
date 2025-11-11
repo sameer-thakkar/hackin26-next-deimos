@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import Lottie from 'react-lottie';
+import { useSelector } from 'react-redux';
 import { useRouter } from 'next/router';
 import Cookies from 'js-cookie';
 /* eslint-disable-next-line no-restricted-imports */
@@ -18,13 +19,18 @@ import { AlertIconSvg } from 'Assets/svg/alert/AlertIconSvg';
 
 import { trackEvent } from 'Utils/analytics';
 import { getBookingFlowUrl } from 'Utils/bookingFlowUtils';
+import { subscribeEvent, unSubscribeEvent } from 'Utils/eventUtils';
+import { getPaymentMethodInfo } from 'Utils/paymentUtils';
+import { getSupportedPaymentMethods } from 'Utils/stateUtils';
 import { getQueryFromURLByName } from 'Utils/urlUtils';
 
 import {
 	BOOKING_FLOW_STAGE,
 	BOOKING_STATUS,
 	COOKIE,
+	customEvents,
 	MODAL_CLOSE_REASON,
+	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	QUERY_PARAM,
 } from 'Constants/constants';
@@ -143,12 +149,18 @@ const PaymentFailureModal = ({
 	isMobile,
 	paymentMethod,
 	isRetryPage,
+	isPaymentPage,
 }: any) => {
 	const router = useRouter();
 	const { paymentError, userFields, id } = booking;
 	const { getStage } = useBookingCardCheckoutContext({ id });
 	const [eventTriggered, setEventTriggered] = useState(false);
 	const [nameObject, phoneObject, emailObject] = userFields?.[0] || [];
+	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
+	const paymentMethodInfo = getPaymentMethodInfo({
+		supportedPaymentMethods,
+		paymentMethod: paymentMethod ?? null,
+	});
 	const redirectType = getQueryFromURLByName(
 		typeof window !== 'undefined' ? window?.location : location,
 		QUERY_PARAM.REDIRECT,
@@ -190,6 +202,40 @@ const PaymentFailureModal = ({
 			}
 		}
 	}, [isOpen]);
+
+	useEffect(() => {
+		if (
+			!isPaymentPage ||
+			bookingStatus !== BOOKING_STATUS.PENDING ||
+			paymentMethod !== PAYMENT_METHOD.CARD ||
+			paymentMethodInfo?.paymentGatewayType !== PAYMENT_GATEWAY_TYPE.ADYEN
+		)
+			return;
+		const openLoadingModal = () => {
+			setIsOpen(true);
+		};
+		const closeLoadingModal = () => {
+			setIsOpen(false);
+		};
+		subscribeEvent(
+			customEvents.ADTEN_CHALLENGE_MODAL_OPEN,
+			closeLoadingModal,
+		);
+		subscribeEvent(
+			customEvents.ADTEN_CHALLENGE_MODAL_CLOSE,
+			openLoadingModal,
+		);
+		return () => {
+			unSubscribeEvent(
+				customEvents.ADTEN_CHALLENGE_MODAL_OPEN,
+				closeLoadingModal,
+			);
+			unSubscribeEvent(
+				customEvents.ADTEN_CHALLENGE_MODAL_CLOSE,
+				openLoadingModal,
+			);
+		};
+	}, [isPaymentPage, bookingStatus, paymentMethod, paymentMethodInfo]);
 
 	const shouldAllowUserToClosePopup = () => {
 		const isSeatmapSelectPage =

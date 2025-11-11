@@ -15,6 +15,34 @@ export type BookingDetailsPayload = {
 	airportTransferQuoteId?: string;
 };
 
+export type ItineraryDetails = {
+	bnpl: {
+		amount: {
+			value: number;
+			currencyCode: string;
+			currencyLocalSymbol: string;
+		};
+		scheduledCharge: {
+			timestampUTC: string;
+			timestampLocal: {
+				timestamp: string;
+				timezone: string;
+			};
+		};
+		status: string;
+		isEligibleForPayNow: boolean;
+		chargeBeforeCancellationDeadlineHours: number;
+		isScheduledChargeInProgress: boolean;
+		chargeDeadline: {
+			timestampUTC: string;
+			timestampLocal: {
+				timestamp: string;
+				timezone: string;
+			};
+		};
+	} | null;
+};
+
 export type Booking = {
 	bookingId: null;
 	bookingResponse: BookingResponse;
@@ -26,7 +54,7 @@ export type Booking = {
 	instantCheckout: boolean;
 	isBookButtonLocked: boolean;
 	itineraryComment: null;
-	itineraryDetails: null;
+	itineraryDetails: ItineraryDetails;
 	language: null | string;
 	paymentError: null;
 	paymentCard: null;

@@ -17,6 +17,7 @@ const DateListWrapper = ({
 	isLtt = false,
 	calendarOpenByDefault,
 	closeDateChangedBanner,
+	trackDateChangeFunc,
 }: any) => {
 	const [isCalendarOpen, toggleCalendar] = React.useState(
 		calendarOpenByDefault,
@@ -57,6 +58,7 @@ const DateListWrapper = ({
 					isAltFlow={isAltFlow}
 					isLtt={isLtt}
 					closeDateChangedBanner={closeDateChangedBanner}
+					trackDateChangeFunc={trackDateChangeFunc}
 				/>
 			)}
 		</div>

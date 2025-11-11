@@ -8,7 +8,10 @@ import { isComboVariant } from 'Utils/bookingFlowUtils';
 import { setAllBookingUserFields } from 'Actions/booking';
 
 export const useUserFieldsParity = (
-	bookings: Array<{ bookingUserFields: []; tourId: string }>,
+	bookings: Array<{
+		bookingUserFields: Record<string, any>[];
+		tourId: string;
+	}>,
 ) => {
 	const { id, pricing, selectedVariantId } = useBookingState();
 	const isCombo = isComboVariant(pricing, selectedVariantId);

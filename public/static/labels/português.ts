@@ -2890,6 +2890,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		CHOSEN_BY_TRAVELERS:
 			'Escolhido por centenas de viajantes na semana passada',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Seus ingressos estão confirmados! Os ingressos ficarão visíveis após a aprovação do pagamento.',
 	},
 	CHOOSE_OPTION: 'Escolha uma opção',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2963,6 +2965,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	OPTIONS: 'Opções',
 	MEETING_POINT: 'Ponto de encontro',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Tentamos cobrar seu cartão em {0}, {1}, mas o pagamento não foi aprovado. Enquanto remarcamos sua reserva, certifique-se de pagar manualmente antes de {2} para evitar o cancelamento.',
 		BOOK_NOW_PAY_LATER: 'Reserve agora, pague depois',
 		CANCEL_BEFORE:
 			'Garanta seu lugar, não pague nada hoje e cancele gratuitamente até {0} horas antes da experiência',
@@ -3937,4 +3941,16 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 	CURRENCY_TOOLTIP:
 		'Você está vendo os preços em USD ($). Mude a moeda aqui.',
+	PAY_NOW: {
+		HEADING: 'Pagar agora com',
+		BNPL_SAVED_CARD_TITLE: 'Cartão utilizado para confirmar sua reserva',
+		OTHER_PAYMENT_METHOD_TITLE: 'Outros métodos de pagamento',
+		EXPIRES_ON: 'Expira em ',
+	},
+	PAYMENT_DUE: 'Pagamento pendente',
+	VOUCHER_BNPL_PAY_NOW:
+		'Cobraremos <span class="emphasis">{0}, {1}</span> do seu cartão em <span class="emphasis">{1}, {2}</span> no horário local. Se quiser pagar agora, é só clicar em <span class="emphasis">Pagar agora</span>.',
+	SCHEDULE_PAYMENT_FAILED: 'O pagamento agendado falhou.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Não se preocupe, você pode evitar o cancelamento da reserva pagando antes de <span class="emphasis">{0}, {1}</span> no horário local.',
 };

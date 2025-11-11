@@ -37,8 +37,7 @@ export const savedCardStyles = {
 		display: 'flex',
 		gap: 'space.12',
 		'@media (max-width: 768px)': {
-			justifyContent: 'space-between',
-			gap: 'initial',
+			gap: 'space.14',
 		},
 	}),
 
@@ -53,6 +52,7 @@ export const savedCardStyles = {
 		gap: 'space.4',
 		'@media (max-width: 768px)': {
 			gap: 'initial',
+			flex: 1,
 		},
 	}),
 
@@ -61,6 +61,7 @@ export const savedCardStyles = {
 		gap: 'space.8',
 		'@media (max-width: 768px)': {
 			gap: 'initial',
+			justifyContent: 'space-between',
 		},
 	}),
 };
@@ -85,8 +86,11 @@ export const cardTextStyles = {
 		borderWidth: '0.5px',
 		borderColor: 'semantic.surface.light.grey.3',
 		borderRadius: 'radius.4',
-		padding: '6px 6px 6px 4px',
-		height: 'fit-content',
+		padding: '3px 6px 3px 4px',
+		maxHeight: '24px',
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
 	}),
 };
 

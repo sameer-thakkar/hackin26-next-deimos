@@ -2027,6 +2027,8 @@ export const SV = {
 		ONLY_PERCENTAGE_OF_TOTAL: 'Endast {0} % av totalbeloppet',
 		CHOSEN_BY_TRAVELERS: 'Vald av hundratals resenärer förra veckan',
 		HEADOUT_PROTECTS: 'headout SKYDAR',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Dina biljetter är bekräftade! Biljetterna visas efter genomförd betalning.',
 	},
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
 		'Verkliga recensioner av verkliga erfarenheter. Betrodda av upptäcktsresande överallt.',
@@ -2067,6 +2069,8 @@ export const SV = {
 	},
 	MEETING_POINT: 'Mötesplats',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Vi försökte att debitera ditt kort den {0} kl. {1}, men betalningen gick inte igenom. Vi kommer att omplanera din bokning men se till att du betalar manuellt före {2} för att undvika avbokning.',
 		BOOK_NOW_PAY_LATER: 'Boka nu och betala senare',
 		CANCEL_BEFORE:
 			'Lock in your spot, pay nothing today, and cancel for free up to {0} hours before the experience.',
@@ -2290,4 +2294,17 @@ export const SV = {
 		SELECT_CTA_TYPE: 'Hitta en annan tid',
 	},
 	CURRENCY_TOOLTIP: 'Priserna visas i USD ($). Ändra valuta här.',
+	PAY_NOW: {
+		HEADING: 'Betala nu med',
+		BNPL_SAVED_CARD_TITLE:
+			'Kortet som användes för att bekräfta din bokning',
+		OTHER_PAYMENT_METHOD_TITLE: 'Andra betalningsmetoder',
+		EXPIRES_ON: 'Giltigt fram till ',
+	},
+	PAYMENT_DUE: 'Betalningen förfaller',
+	VOUCHER_BNPL_PAY_NOW:
+		'Vi debiterar ditt kort med <span class="emphasis">{0}, {1}</span> den <span class="emphasis">{1}</span>, <span class="emphasis">{2}</span> lokal tid. Tryck på <span class="emphasis">Betala nu</span> om du vill betala direkt.',
+	SCHEDULE_PAYMENT_FAILED: 'Det gick inte att schemalägga betalningen.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Oroa dig inte. Se bara till att betala före <span class="emphasis">{0}, {1}</span> lokal tid så att bokningen inte avbokas.',
 };

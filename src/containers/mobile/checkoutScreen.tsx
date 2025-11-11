@@ -258,7 +258,6 @@ const FunctionalOldCheckoutScreen = (props: any) => {
 		whatsappOptIn: userSubscribed,
 		shouldSkipStageChange: true,
 	});
-
 	return (
 		<OldCheckoutScreen
 			{...props}

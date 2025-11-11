@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import type { TOnSelectPaymentMethodProps } from 'src/components/common/paymentMethods/multiPaymentMethodSelection';
 import { RadioButton } from 'src/components/common/radioButton';
@@ -5,7 +6,7 @@ import type { TSavedCard } from 'src/types/pricing';
 
 import Icon from '@headout/aer/src/atoms/Icon';
 import { Text } from '@headout/eevee';
-import { css } from '@headout/pixie/css';
+import { css, cx } from '@headout/pixie/css';
 
 import Conditional from 'Components/common/conditional';
 import { CvvInputBox } from 'Components/common/paymentMethods/cvvInputBox';
@@ -27,26 +28,34 @@ import {
 } from './savedCardSelectionStyles';
 
 export type TSavedCardSelectionProps = {
+	title?: string;
 	savedCards: TSavedCard[];
 	setCardForPayment: (args: TOnSelectPaymentMethodProps) => void;
 	selectedSavedCardId?: string;
-	userInputCvv: string;
-	onEnterCvv: (cvvInput: TCvvInputParams) => void;
+	userInputCvv?: string;
+	onEnterCvv?: (cvvInput: TCvvInputParams) => void;
 	isMobile?: boolean;
+	isBnplSavedCard?: boolean;
 };
 
 export const SavedCardSelection = ({
+	title,
 	savedCards,
 	setCardForPayment,
 	selectedSavedCardId,
 	userInputCvv,
 	onEnterCvv,
 	isMobile = false,
+	isBnplSavedCard = false,
 }: TSavedCardSelectionProps) => {
 	const isSaveCardEnabled = useIsSaveCardEnabled();
 	const user = useSelector((state: any) => getUser(state));
 
-	if (!savedCards?.length || !isSaveCardEnabled || !user) return null;
+	if (
+		(!savedCards?.length || !isSaveCardEnabled || !user) &&
+		!isBnplSavedCard
+	)
+		return null;
 
 	const onSavedCardSelection = ({
 		cardScheme,
@@ -57,7 +66,7 @@ export const SavedCardSelection = ({
 		savedCardId: string;
 		isCvvRequired: boolean;
 		cardScheme: string;
-		cardBin: string;
+		cardBin?: string;
 	}) => {
 		setCardForPayment({
 			paymentMethod: PAYMENT_METHOD.CARD,
@@ -72,7 +81,7 @@ export const SavedCardSelection = ({
 	return (
 		<div className={savedCardStyles.container}>
 			<Text align='left' css={savedCardStyles.titleText}>
-				{strings.SAVED_CARDS.TITLE}
+				{title}
 			</Text>
 			<div className={savedCardStyles.cardContainer}>
 				{savedCards.map((card, index) => (
@@ -91,7 +100,7 @@ export const SavedCardSelection = ({
 						showDivider={index !== savedCards.length - 1}
 						userInputCvv={userInputCvv}
 						onEnterCvv={(cvv: string) =>
-							onEnterCvv({
+							onEnterCvv?.({
 								isCvvRequired: card.isCvvRequired,
 								cvv: cvv,
 								cardScheme: card.cardScheme,
@@ -99,6 +108,7 @@ export const SavedCardSelection = ({
 							})
 						}
 						isMobile={isMobile}
+						isBnplSavedCard={isBnplSavedCard}
 					/>
 				))}
 			</div>
@@ -111,9 +121,10 @@ type SavedCardItemProps = {
 	isSelected: boolean;
 	onSelect: () => void;
 	showDivider: boolean;
-	userInputCvv: string;
-	onEnterCvv: (cvv: string) => void;
+	userInputCvv?: string;
+	onEnterCvv?: (cvv: string) => void;
 	isMobile?: boolean;
+	isBnplSavedCard?: boolean;
 };
 
 const SavedCardItem = ({
@@ -124,27 +135,35 @@ const SavedCardItem = ({
 	userInputCvv,
 	onEnterCvv,
 	isMobile = false,
-}: SavedCardItemProps) => (
-	<>
-		<CardContent
-			card={card}
-			isSelected={isSelected}
-			onSelect={onSelect}
-			userInputCvv={userInputCvv}
-			onEnterCvv={onEnterCvv}
-			isMobile={isMobile}
-		/>
-		{showDivider && <HorizontalLine />}
-	</>
-);
+	isBnplSavedCard = false,
+}: SavedCardItemProps) => {
+	useEffect(() => {
+		if (isBnplSavedCard) onSelect();
+	}, []);
+	return (
+		<>
+			<CardContent
+				card={card}
+				isSelected={isSelected}
+				onSelect={onSelect}
+				userInputCvv={userInputCvv}
+				onEnterCvv={onEnterCvv}
+				isMobile={isMobile}
+				isBNPLSavedCard={isBnplSavedCard}
+			/>
+			{showDivider && <HorizontalLine />}
+		</>
+	);
+};
 
 type CardContentProps = {
 	card: TSavedCard;
 	isSelected: boolean;
 	onSelect: () => void;
-	userInputCvv: string;
-	onEnterCvv: (cvv: string) => void;
+	userInputCvv?: string;
+	onEnterCvv?: (cvv: string) => void;
 	isMobile?: boolean;
+	isBNPLSavedCard?: boolean;
 };
 
 const CardContent = ({
@@ -154,6 +173,7 @@ const CardContent = ({
 	userInputCvv,
 	onEnterCvv,
 	isMobile = false,
+	isBNPLSavedCard = false,
 }: CardContentProps) => {
 	const {
 		displayName,
@@ -189,9 +209,15 @@ const CardContent = ({
 								expiryMonth={expiryMonth}
 								expiryYear={expiryYear}
 								isMobile={isMobile}
+								isBNPLSavedCard={isBNPLSavedCard}
 							/>
 						</div>
-						<div className={cardTextStyles.iconContainer}>
+						<div
+							className={cx(
+								cardTextStyles.iconContainer,
+								css({ marginLeft: 'auto' }),
+							)}
+						>
 							<Icon src={getBrandIcon(cardScheme)} />
 						</div>
 					</>
@@ -204,13 +230,14 @@ const CardContent = ({
 						expiryYear={expiryYear}
 						cardScheme={cardScheme}
 						isMobile={isMobile}
+						isBNPLSavedCard={isBNPLSavedCard}
 					/>
 				)}
 			</div>
 			<Conditional if={isCvvRequired && isSelected}>
 				<CvvInputBox
-					onCvvChange={onEnterCvv}
-					cvvValue={userInputCvv}
+					onCvvChange={onEnterCvv ?? (() => {})}
+					cvvValue={userInputCvv ?? ''}
 					showTitle={!isMobile}
 					isMobile={isMobile}
 					cardScheme={cardScheme}
@@ -228,6 +255,7 @@ const CardContentInner = ({
 	expiryYear,
 	cardScheme,
 	isMobile,
+	isBNPLSavedCard = false,
 }: {
 	isSelected: boolean;
 	displayName: string;
@@ -236,6 +264,7 @@ const CardContentInner = ({
 	expiryYear: number;
 	cardScheme?: string;
 	isMobile: boolean;
+	isBNPLSavedCard?: boolean;
 }) => (
 	<>
 		<RadioButtonWrapper isSelected={isSelected} />
@@ -246,7 +275,8 @@ const CardContentInner = ({
 			expiryYear={expiryYear}
 			cardScheme={!isMobile ? cardScheme : undefined}
 			isMobile={isMobile}
-			area={'checkout'}
+			area='checkout'
+			isBNPLSavedCard={isBNPLSavedCard}
 		/>
 	</>
 );
@@ -259,6 +289,7 @@ type CardDetailsProps = {
 	cardScheme?: string;
 	isMobile?: boolean;
 	area?: 'checkout' | 'profile';
+	isBNPLSavedCard?: boolean;
 };
 
 export const CardDetails = ({
@@ -269,39 +300,48 @@ export const CardDetails = ({
 	cardScheme,
 	isMobile = false,
 	area = 'checkout',
-}: CardDetailsProps) => (
-	<div
-		className={savedCardStyles.cardDetailsContainer}
-		data-qa-marker='saved-card-details'
-	>
-		<div className={savedCardStyles.cardNameContainer}>
-			<Text
-				className={
-					area === 'profile'
-						? cardTextStyles.cardNameSmall
-						: cardTextStyles.cardNameRegular
-				}
-				data-qa-marker='saved-card-name'
-			>
-				{displayName}
-			</Text>
-			{!isMobile && cardScheme && (
-				<div
-					className={cardTextStyles.iconContainer}
-					data-qa-marker='saved-card-scheme-icon'
-				>
-					<Icon height={2} src={getBrandIcon(cardScheme)} />
-				</div>
-			)}
-		</div>
-		<Text
-			className={cardTextStyles.cardDetails}
-			data-qa-marker='saved-card-number-expiry'
+	isBNPLSavedCard = false,
+}: CardDetailsProps) => {
+	const title = isBNPLSavedCard
+		? `XXXX XXXX XXXX ${lastFourDigits}`
+		: displayName;
+	const content = isBNPLSavedCard
+		? strings.PAY_NOW.EXPIRES_ON + formatExpiryDate(expiryMonth, expiryYear)
+		: `XX ${lastFourDigits} • ${formatExpiryDate(expiryMonth, expiryYear)}`;
+	return (
+		<div
+			className={savedCardStyles.cardDetailsContainer}
+			data-qa-marker='saved-card-details'
 		>
-			XX {lastFourDigits} • {formatExpiryDate(expiryMonth, expiryYear)}
-		</Text>
-	</div>
-);
+			<div className={savedCardStyles.cardNameContainer}>
+				<Text
+					className={
+						area === 'profile'
+							? cardTextStyles.cardNameSmall
+							: cardTextStyles.cardNameRegular
+					}
+					data-qa-marker='saved-card-name'
+				>
+					{title}
+				</Text>
+				{!isMobile && cardScheme && (
+					<div
+						className={cardTextStyles.iconContainer}
+						data-qa-marker='saved-card-scheme-icon'
+					>
+						<Icon height={2} src={getBrandIcon(cardScheme)} />
+					</div>
+				)}
+			</div>
+			<Text
+				className={cardTextStyles.cardDetails}
+				data-qa-marker='saved-card-number-expiry'
+			>
+				{content}
+			</Text>
+		</div>
+	);
+};
 
 const RadioButtonWrapper = ({ isSelected }: { isSelected: boolean }) => (
 	<div className={radioButtonWrapperStyles}>

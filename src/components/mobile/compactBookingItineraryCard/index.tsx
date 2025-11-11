@@ -20,6 +20,7 @@ import { CartOrderDetailsSwipeSheet } from 'Components/mobile/crossSell/orderDet
 
 import { useBackButtonSwipeSheet } from 'Hooks/useBackAddressableSheet';
 import { useHasScrolled } from 'Hooks/useHasScrolled';
+import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import useOnScreen from 'Hooks/useOnScreen';
 import {
 	shouldTriggerScarcityBoosterExperiment,
@@ -131,26 +132,28 @@ const TimerWrapper = styled.div`
 
 type BookingItineraryCardPropsType = {
 	seatNumbers?: string[];
-	isCombo: boolean;
-	renderPaymentButton: () => ReactElement | null;
+	isCombo?: boolean;
+	renderPaymentButton?: () => ReactElement | null;
 	renderCheckoutTimeRemaining?: () => ReactElement | null;
 	showTimerStrip?: boolean;
 	isKeyBoardOpen: boolean;
 	id: string;
 	isReserveNowPayLaterSelected?: boolean;
 	isReserveNowPayLaterDisabled?: boolean;
+	isPaymentPage?: boolean;
 };
 
 export const BookingItineraryCard = ({
 	id,
 	seatNumbers,
-	isCombo,
+	isCombo = false,
 	renderPaymentButton,
 	isKeyBoardOpen,
 	showTimerStrip,
 	renderCheckoutTimeRemaining,
 	isReserveNowPayLaterSelected,
 	isReserveNowPayLaterDisabled,
+	isPaymentPage,
 }: BookingItineraryCardPropsType) => {
 	const {
 		isAddOnFlow,
@@ -158,7 +161,12 @@ export const BookingItineraryCard = ({
 		getBookingCardInfo,
 		priceSavedAsString,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
-	const { priceAsString } = useBreakupContext({ id });
+	const { priceAsString: breakupPriceAsString } = useBreakupContext({ id });
+	const { pricePayableAsString: itineraryPricePayableAsString } =
+		useItineraryInfo({ id });
+	const priceAsString = isPaymentPage
+		? itineraryPricePayableAsString
+		: breakupPriceAsString;
 	const { isOpen, setIsOpen } = useBackButtonSwipeSheet(false, 'info');
 	const wrapperRef = useRef<HTMLDivElement | null>(null);
 	const hasScrolled = useHasScrolled(wrapperRef.current as HTMLElement);
@@ -182,7 +190,7 @@ export const BookingItineraryCard = ({
 	});
 
 	const { imageUrl, name } = getBookingCardInfo();
-	const paymentButton = renderPaymentButton();
+	const paymentButton = renderPaymentButton?.();
 	const { bookingTgids } = useSelector(state => ({
 		bookingTgids: getBookingTgids(state),
 	}));
@@ -285,6 +293,7 @@ export const BookingItineraryCard = ({
 					showClubbedItinerary={isAddOnFlow || isCrossSellFlow}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 					isReserveNowPayLaterDisabled={isReserveNowPayLaterDisabled}
+					isPaymentPage={isPaymentPage}
 				/>
 			</Wrapper>
 			<Conditional
@@ -313,6 +322,7 @@ export const BookingItineraryCard = ({
 					closeSwipeSheet={closeSwipeSheet}
 					isReserveNowPayLaterDisabled={isReserveNowPayLaterDisabled}
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
+					isPaymentPage={isPaymentPage}
 				/>
 				<CartOrderDetailsSwipeSheet
 					baseTgid={id}

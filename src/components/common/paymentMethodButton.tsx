@@ -24,6 +24,8 @@ interface PaymentMethodButtonProps {
 	isGooglePaySelected: boolean;
 	disableButton?: boolean;
 	dataQaId?: string;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 }
 
 export const PaymentMethodButton = ({
@@ -40,6 +42,8 @@ export const PaymentMethodButton = ({
 	isPayPalPayLaterSelected,
 	isGooglePaySelected,
 	dataQaId,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: PaymentMethodButtonProps) => {
 	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
 
@@ -63,12 +67,15 @@ export const PaymentMethodButton = ({
 				validateRequest={validateRequest}
 				getBookingRequest={getBookingRequest}
 				onPaymentCapture={onPaymentCapture}
+				shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+				resetBookingResponseOnError={resetBookingResponseOnError}
 			/>
 			<PayPalPayLaterButton
 				paypalSDKOnClick={paypalSDKOnClick}
 				validateRequest={validateRequest}
 				getBookingRequest={getBookingRequest}
 				onPaymentCapture={onPaymentCapture}
+				resetBookingResponseOnError={resetBookingResponseOnError}
 			/>
 			<GooglePayButton
 				disabled={isButtonLoading}

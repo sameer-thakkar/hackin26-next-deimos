@@ -37,7 +37,11 @@ import {
 	getBrandIcon,
 	getDefaultPaymentFieldErrorLabel,
 } from 'Utils/cardUtils';
-import { subscribeEvent, unSubscribeEvent } from 'Utils/eventUtils';
+import {
+	dispatchEvent,
+	subscribeEvent,
+	unSubscribeEvent,
+} from 'Utils/eventUtils';
 import { isNonEmptyObject } from 'Utils/gen';
 import { getImgixUrl } from 'Utils/imageUtils';
 import { getAdyenEnv } from 'Utils/paymentUtils';
@@ -105,6 +109,8 @@ type TAdyenPaymentFields = {
 	getBookingRequest: () => TGetBookingRequestReturn;
 	onPaymentCapture: () => void;
 	isReserveNowPayLaterSelected?: boolean;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 };
 
 const AdyenPaymentFields = ({
@@ -122,6 +128,8 @@ const AdyenPaymentFields = ({
 	getBookingRequest,
 	onPaymentCapture,
 	isReserveNowPayLaterSelected,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: TAdyenPaymentFields) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
@@ -449,6 +457,11 @@ const AdyenPaymentFields = ({
 		mountFields();
 	}, [lang]);
 
+	const onCloseChallengeModal = () => {
+		setIsChallengeModalOpen(false);
+		dispatchEvent(customEvents.ADTEN_CHALLENGE_MODAL_CLOSE);
+	};
+
 	useEffect(() => {
 		const getFieldErrorLabel = (fieldType: string) =>
 			!validityInfo?.[fieldType]
@@ -568,13 +581,17 @@ const AdyenPaymentFields = ({
 				</PaymentFieldLayout>
 				<Conditional if={isChallengeModalOpen}>
 					<ChallengeModal
-						onClose={() => setIsChallengeModalOpen(false)}
+						onClose={onCloseChallengeModal}
 						id={id}
 						publicKey={clientKey}
 						lang={lang}
 						getBookingRequest={getBookingRequest}
 						onPaymentCapture={onPaymentCapture}
 						isMobile
+						shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+						resetBookingResponseOnError={
+							resetBookingResponseOnError
+						}
 					/>
 				</Conditional>
 			</>
@@ -776,12 +793,14 @@ const AdyenPaymentFields = ({
 			</div>
 			<Conditional if={isChallengeModalOpen}>
 				<ChallengeModal
-					onClose={() => setIsChallengeModalOpen(false)}
+					onClose={onCloseChallengeModal}
 					id={id}
 					publicKey={clientKey}
 					lang={lang}
 					getBookingRequest={getBookingRequest}
 					onPaymentCapture={onPaymentCapture}
+					shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+					resetBookingResponseOnError={resetBookingResponseOnError}
 				/>
 			</Conditional>
 		</div>

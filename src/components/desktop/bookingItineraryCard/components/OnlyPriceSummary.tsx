@@ -19,6 +19,7 @@ import type { TPaymentMethod } from 'Constants/constants';
 import { useGetPriceAndDiscount } from '../hooks/useGetPriceAndDiscount';
 
 interface OnlyPriceSummaryProps {
+	shouldRedirectToRetryPage?: boolean;
 	onBookNowClick: () => void;
 	bookButtonText: string;
 	paymentMethod?: TPaymentMethod;
@@ -35,6 +36,7 @@ interface OnlyPriceSummaryProps {
 	isDeactivated?: boolean;
 	productID: string;
 	maxPaxException?: string | null;
+	resetBookingResponseOnError?: boolean;
 }
 
 export const OnlyPriceSummary = ({
@@ -51,6 +53,8 @@ export const OnlyPriceSummary = ({
 	isDeactivated,
 	productID,
 	maxPaxException,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: OnlyPriceSummaryProps) => {
 	const { product, selectedVariantId } = useSelector(state => ({
 		product: getProduct(state, productID),
@@ -193,6 +197,8 @@ export const OnlyPriceSummary = ({
 					paypalOnClick={paypalOnClick}
 					onPaymentCapture={onPaymentCapture}
 					maxPaxException={maxPaxException}
+					shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+					resetBookingResponseOnError={resetBookingResponseOnError}
 				/>
 			</Box>
 		</Box>

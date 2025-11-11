@@ -108,7 +108,8 @@ export const BOOKING_FLOW_STAGE = {
 	CONFIRMATION: 'confirmation',
 	/* SEPARATED-ROUTES */
 	RECOMMENDATIONS: 'recommendations',
-	RETRY_PAYMENT: 'retry-payment',
+	PAYMENT: 'payment',
+	MANAGE_BOOKING: 'manage-booking',
 };
 
 export const POST_CHECKOUT_STAGES = [BOOKING_FLOW_STAGE.CONFIRMATION];
@@ -125,7 +126,7 @@ export const BOOKING_FLOW_CHECKOUT_STAGES = [
 
 export const BOOKING_FLOW_TOP_LEVEL_ROUTES = [
 	'book',
-	BOOKING_FLOW_STAGE.RETRY_PAYMENT,
+	BOOKING_FLOW_STAGE.PAYMENT,
 	...POST_CHECKOUT_STAGES,
 ];
 
@@ -134,6 +135,7 @@ export const BOOKING_FLOW_SUBSTAGE = {
 	PAX: 'pax',
 	VARIANT: 'variant',
 	RESERVATION_DETAILS: 'reservation-details',
+	RETRY_PAYMENT: 'retry',
 };
 
 export const BOOKING_STATUS = {
@@ -203,6 +205,7 @@ export const PAGE_TYPE = {
 	APP_PUSH_PAGE: 'App Download Nudge Page',
 	RECOMMENDATIONS: 'Recommendations Page',
 	PAYMENT_RETRY: 'Payment Retry Page',
+	PAYMENT: 'Payment Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -2698,6 +2701,7 @@ export const SKIP_FLEXI_DESCRIPTOR_LIST = [
 
 export const customEvents = {
 	ADTEN_CHALLENGE_MODAL_OPEN: 'adyen::challengeModal:open',
+	ADTEN_CHALLENGE_MODAL_CLOSE: 'adyen::challengeModal:close',
 } as const;
 
 export const CONFETTI_LOTTIE = `https://tourlandish.s3.amazonaws.com/assets/lottie/confetti.json?fslkafjd`;
@@ -3254,8 +3258,21 @@ export const eligibleVariantIdsForGuideProfiles = [
 export const FREE_GUIDED_TOUR_GROUP_EXPERIMENT = {};
 
 export const MEXICO_COUNTRY_CODE = 'MX';
+export const BNPL_SAVED_CARD_ID = 'BNPL_SAVED_CARD';
+
+export enum BOOKING_TYPE {
+	PAYLATER_CARD_VERIFICATION = 'PAYLATER_CARD_VERIFICATION',
+	BOOKING = 'BOOKING',
+	PAYLATER_ORIGINAL_INSTRUMENT = 'PAYLATER_ORIGINAL_INSTRUMENT',
+	PAYLATER_NEW_INSTRUMENT = 'PAYLATER_NEW_INSTRUMENT',
+}
 
 export const DEX_BY_HEADOUT_LOGO_URL =
 	'https://cdn-imgix-open.headout.com/dex-assets/dex-headout-logo-dark.svg';
 
 export const HIDE_UNAVAILABLE_SECTIONS_FOR_SVG_TGIDS = [37513];
+
+export enum POST_PAYMENT_REDIRECTION_TYPE {
+	MANAGE_BOOKING = 'MANAGE_BOOKING',
+	CONFIRMATION = 'CONFIRMATION',
+}

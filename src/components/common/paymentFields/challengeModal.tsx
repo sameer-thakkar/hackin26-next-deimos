@@ -101,6 +101,8 @@ export const ChallengeModal = ({
 	onClose,
 	getBookingRequest,
 	onPaymentCapture,
+	shouldRedirectToRetryPage = true,
+	resetBookingResponseOnError = true,
 }: {
 	id: string;
 	lang?: string;
@@ -109,6 +111,8 @@ export const ChallengeModal = ({
 	onClose: () => void;
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 }) => {
 	const dispatch = useDispatch();
 	const { booking, hostName } = useSelector((state: RootStateOrAny) => ({
@@ -144,16 +148,19 @@ export const ChallengeModal = ({
 				hostName,
 				err: {
 					...failureMessage,
-					metadata: {
-						redirectFlowType: BOOKING_STATUS.RETRY,
-						publicItineraryId: secureId,
-					},
+					metadata: shouldRedirectToRetryPage
+						? {
+								redirectFlowType: BOOKING_STATUS.RETRY,
+								publicItineraryId: secureId,
+						  }
+						: err?.metadata,
 				},
 				customAction: () => {
 					adyenInstanceRef.current?.unmount();
 					onClose();
 				},
 				shouldInvokeFailItinerary,
+				resetBookingResponse: resetBookingResponseOnError,
 			});
 		}
 	};

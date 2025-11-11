@@ -335,15 +335,14 @@ export const Selection = ({
 	id,
 	showDefaultVariantWhenNoSelection = false,
 	isEditButtonHyperLink = true,
-	isOnRetryPage = false,
+	shouldShowEditLink = true,
 	isOnSelectPage = false,
 }: {
 	seatNumbers?: string[];
 	id: string;
 	showDefaultVariantWhenNoSelection?: boolean;
 	isEditButtonHyperLink?: boolean;
-	onEditButtonClick?: (index: number) => void;
-	isOnRetryPage?: boolean;
+	shouldShowEditLink?: boolean;
 	isOnSelectPage?: boolean;
 }) => {
 	const {
@@ -509,7 +508,7 @@ export const Selection = ({
 					<SelectionLayout
 						description={getTourFilterList()}
 						shouldShowEditLink={
-							!booking.instantCheckout && !isOnRetryPage
+							!booking.instantCheckout && shouldShowEditLink
 						}
 						isEditHyperLink={!isOnSelectPage}
 						ariaLabel='property preference'
@@ -557,7 +556,7 @@ export const Selection = ({
 						ariaLabel='variant preference'
 						shouldShowEditLink={
 							!booking.instantCheckout &&
-							!isOnRetryPage &&
+							shouldShowEditLink &&
 							shouldShowEditLinkForTicketDescription
 						}
 						shouldTruncateDescription={shouldTruncateDescription}
@@ -599,7 +598,7 @@ export const Selection = ({
 						}
 						shouldShowEditLink={
 							!checkIfGrandPrixProduct(product?.id) &&
-							!isOnRetryPage
+							shouldShowEditLink
 						}
 						onClick={() => {
 							scrollToElement(

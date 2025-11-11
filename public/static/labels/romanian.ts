@@ -2048,6 +2048,8 @@ export const RO = {
 		ONLY_PERCENTAGE_OF_TOTAL: 'Doar {0}% din prețul total',
 		CHOSEN_BY_TRAVELERS: 'Ales de sute de călători săptămâna trecută',
 		HEADOUT_PROTECTS: 'headout PROTEAZĂ',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Biletele dvs. sunt confirmate! Acestea vor fi vizibile după finalizarea plății.',
 	},
 	TRUST_TOOLTIP_HEADER: 'Cum colectăm recenziile?',
 	TRUST_TOOLTIP_CONTENT:
@@ -2091,6 +2093,8 @@ export const RO = {
 	},
 	MEETING_POINT: 'Punct de întâlnire',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Am încercat să debităm cardul dvs. pe {0}, la {1}, însă plata nu a fost procesată. În timp ce reprogramăm rezervarea dvs., vă rugăm să efectuați plata manual înainte de {2} pentru a evita anularea acesteia.',
 		BOOK_NOW_PAY_LATER: 'Rezervare acum, plată mai târziu',
 		CANCEL_BEFORE:
 			'Rezervați locul astăzi, gratuit, și anultați anulați gratuit cu până la {0} ore înainte.',
@@ -2313,4 +2317,16 @@ export const RO = {
 	},
 	CURRENCY_TOOLTIP:
 		'Vizualizați prețurile în USD ($). Schimbați moneda aici.',
+	PAY_NOW: {
+		HEADING: 'Plătiți acum cu',
+		BNPL_SAVED_CARD_TITLE: 'Card utilizat pentru confirmarea rezervării',
+		OTHER_PAYMENT_METHOD_TITLE: 'Alte metode de plată',
+		EXPIRES_ON: 'Expiră la ',
+	},
+	PAYMENT_DUE: 'Scadența plății',
+	VOUCHER_BNPL_PAY_NOW:
+		'Vă vom debita cardul cu <span class="emphasis">{0}, {1}</span> pe <span class="emphasis">{1}</span>, la <span class="emphasis">{2}</span>, ora locală. Atingeți <span class="emphasis">Plătiți acum</span> dacă doriți să achitați mai devreme.',
+	SCHEDULE_PAYMENT_FAILED: 'Plata programată a eșuat',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Nu vă faceți griji, puteți evita anularea rezervării efectuând plata înainte de <span class="emphasis">{0}, {1}</span>, ora locală.',
 };

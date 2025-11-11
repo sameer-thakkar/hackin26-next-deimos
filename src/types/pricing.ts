@@ -196,7 +196,7 @@ export type TSavedCard = {
 	expiryYear: number;
 	isCvvRequired: boolean;
 	paymentGatewayType: TPaymentGatewayType;
-	cardBin: string;
+	cardBin?: string;
 };
 
 export type TSavedCardsResponse = {

@@ -14,6 +14,7 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 import { Info } from 'Assets/svg/checkout/Info';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { getSelectedTourId } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
@@ -150,6 +151,7 @@ export const TotalPayable = ({
 	isAddOn = false,
 	isReserveNowPayLaterDisabled,
 	isReserveNowPayLaterSelected,
+	isPaymentPage = false,
 }: {
 	id: string;
 	isTourTotalPayableVisible?: boolean;
@@ -162,12 +164,18 @@ export const TotalPayable = ({
 	isAddOn?: boolean;
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
+	isPaymentPage?: boolean;
 }) => {
-	const { priceAsString } = useBreakupContext({ id });
+	const { priceAsString: breakupPriceAsString } = useBreakupContext({ id });
 	const { selectedTourId } = useSelector(state => ({
 		selectedTourId: getSelectedTourId(state, id),
 	}));
 	const { pricePayableToday } = useRnpl();
+	const { pricePayableAsString: itineraryPricePayableAsString } =
+		useItineraryInfo({ id });
+	const priceAsString = isPaymentPage
+		? itineraryPricePayableAsString
+		: breakupPriceAsString;
 
 	const renderReserveNowPayLater =
 		isReserveNowPayLaterSelected && !isReserveNowPayLaterDisabled;
@@ -198,7 +206,7 @@ export const TotalPayable = ({
 							: priceAsString}
 					</Text>
 				</Layout>
-				<Conditional if={renderReserveNowPayLater}>
+				<Conditional if={renderReserveNowPayLater && !isPaymentPage}>
 					<RnplContainer>
 						<Layout>
 							<RnplText data-qa-marker='rnpl-checkout-payable-today-bottom'>

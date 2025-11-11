@@ -167,16 +167,16 @@ export const getBookingFlowRoute = ({
 	const isPostCheckoutStage = POST_CHECKOUT_STAGES.includes(stage);
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
-	const isPaymentRetryStage = stage === BOOKING_FLOW_STAGE.RETRY_PAYMENT;
+	const isPaymentStage = stage === BOOKING_FLOW_STAGE.PAYMENT;
 	const isRouteDynamic =
-		!isPostCheckoutStage && !isRecommendationsStage && !isPaymentRetryStage;
+		!isPostCheckoutStage && !isRecommendationsStage && !isPaymentStage;
 	const includeStageInRoute = isPostCheckoutStage || isRecommendationsStage;
 	const routeWithId = isRouteDynamic ? `/book/[id]` : '';
 	const flowStage = includeStageInRoute ? `/${stage}` : '/[...slug]';
 	const keySuffix = isPostCheckoutStage ? '/[piid]' : '';
 
 	const selectionStateQuery =
-		!isRecommendationsStage && !isPaymentRetryStage
+		!isRecommendationsStage && !isPaymentStage
 			? getSelectionStateQuery({
 					date,
 					time,
@@ -240,11 +240,11 @@ export const getBookingFlowUrl = ({
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
-	const isPaymentRetryStage = stage === BOOKING_FLOW_STAGE.RETRY_PAYMENT;
+	const isPaymentStage = stage === BOOKING_FLOW_STAGE.PAYMENT;
 	const isRouteDynamic =
 		!POST_CHECKOUT_STAGES.includes(stage) &&
 		!isRecommendationsStage &&
-		!isPaymentRetryStage;
+		!isPaymentStage;
 	const langPrefix = lang && lang !== 'en' ? `/${lang}` : '';
 	const routeWithId = isRouteDynamic ? `/book/${id}` : '';
 	const flowSubStage = subStage ? `/${subStage}` : '';
@@ -252,7 +252,7 @@ export const getBookingFlowUrl = ({
 	const keySuffix = key ? `/${key}` : '';
 
 	const selectionStateQuery =
-		!isRecommendationsStage && !isPaymentRetryStage
+		!isRecommendationsStage && !isPaymentStage
 			? getSelectionStateQuery({
 					date,
 					time,
@@ -415,7 +415,11 @@ export const bookingFlowReplace = ({
 };
 
 export const isBookingStageValid = (stage: any) => {
-	return stage && Object.values(BOOKING_FLOW_STAGE).includes(stage);
+	return (
+		stage &&
+		Object.values(BOOKING_FLOW_STAGE).includes(stage) &&
+		stage !== BOOKING_FLOW_STAGE.MANAGE_BOOKING
+	);
 };
 
 export const doesStageHaveASecureLink = (stage: any) =>

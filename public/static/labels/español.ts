@@ -2915,6 +2915,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		ONLY_PERCENTAGE_OF_TOTAL: 'Sólo el {0} % del precio total',
 		CHOSEN_BY_TRAVELERS: 'Elegido por cientos de viajeros la semana pasada',
 		HEADOUT_PROTECTS: 'headout PROTEGE',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'¡Ya se han confirmado tus entradas! Estas serán visibles una vez se haya completado el pago.',
 	},
 	CHOOSE_OPTION: 'Elige una opción',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2942,6 +2944,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	OPTIONS: 'Opciones',
 	MEETING_POINT: 'Punto de encuentro',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Hemos intentado realizar el cargo en tu tarjeta el {0} a las {1}, pero no se ha podido realizar el pago. Reprogramaremos tu reserva, pero asegúrate de realizar el pago manualmente antes del {2} para evitar que se cancele la reserva.',
 		BOOK_NOW_PAY_LATER: 'Reserva ahora, paga más tarde',
 		CANCEL_BEFORE:
 			'Reserva ahora sin pagar nada. Puedes cancelar gratis hasta {0} horas antes de la experiencia.',
@@ -3909,4 +3913,16 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 	CURRENCY_TOOLTIP:
 		'Estás viendo los precios en USD ($). Cambia de moneda aquí.',
+	PAY_NOW: {
+		HEADING: 'Opciones de pago inmediato',
+		BNPL_SAVED_CARD_TITLE: 'Tarjeta con la que se confirmó la reserva',
+		OTHER_PAYMENT_METHOD_TITLE: 'Otros métodos de pago',
+		EXPIRES_ON: 'Caduca en ',
+	},
+	PAYMENT_DUE: 'Pago pendiente',
+	VOUCHER_BNPL_PAY_NOW:
+		'Cargaremos <span class="emphasis">{0}, {1}</span> en tu tarjeta el <span class="emphasis">{1}</span> a las <span class="emphasis">{2}</span>, hora local. Si quieres pagar inmediatamente, pulsa en <span class="emphasis">Pagar ahora</span>.',
+	SCHEDULE_PAYMENT_FAILED: 'El pago programado ha fallado.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Si pagas antes del <span class="emphasis">{0}, {1}</span> a las <span class="emphasis">{1}</span> (hora local), no se cancelará tu reserva.',
 };

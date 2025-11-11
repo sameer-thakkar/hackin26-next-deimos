@@ -22,6 +22,7 @@ import CheckoutBookButton from 'Components/desktop/checkoutBookButton';
 import { VendorDetailCard } from 'Components/mobile/compactBookingItineraryCard/components/swipesheet/vendorDetailCard';
 
 import { useRnpl } from 'Hooks/reserveNowPayLater/useRnpl';
+import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import type { TSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { useSupplyPartnersLegalInfo } from 'Hooks/useSupplyPartnersLegalInfo';
 import { getVendorIdsForTours } from 'Utils/bookingUtils';
@@ -176,6 +177,9 @@ export const Summary = ({
 	isReserveNowPayLaterSelected,
 	isRetryFlow,
 	onCancelBooking,
+	isPaymentPage,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: {
 	onBookNowClick: () => void;
 	bookButtonText: string;
@@ -200,6 +204,9 @@ export const Summary = ({
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryFlow?: boolean;
 	onCancelBooking?: () => void;
+	isPaymentPage?: boolean;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 }) => {
 	const {
 		lang,
@@ -229,6 +236,8 @@ export const Summary = ({
 		userBillableCurrency,
 		userBillablePriceV2,
 	} = useBreakupContext({ id });
+	const { pricePayableAsString: pricePayableAsStringFromItinerary } =
+		useItineraryInfo({ id });
 	const { pricePayableToday: rnplPricePayableToday } = useRnpl();
 	const { currencyName: billableCurrencyName, code: billableCurrencyCode } =
 		billableCurrency ?? {};
@@ -356,7 +365,9 @@ export const Summary = ({
 				onPaymentCapture={onPaymentCapture}
 				lang={lang}
 				maxPaxException={maxPaxException}
+				shouldRedirectToRetryPage={shouldRedirectToRetryPage}
 				isDeactivated={isDeactivated() || !hasValidSelections()}
+				resetBookingResponseOnError={resetBookingResponseOnError}
 			/>
 		);
 	}
@@ -396,7 +407,11 @@ export const Summary = ({
 						}
 					>
 						<StyledText>{strings.CP_TOTAL_PAYABLE}</StyledText>
-						<StyledText>{priceAsString}</StyledText>
+						<StyledText>
+							{isPaymentPage
+								? pricePayableAsStringFromItinerary
+								: priceAsString}
+						</StyledText>
 					</FlexLayout>
 					<Conditional
 						if={
@@ -503,7 +518,9 @@ export const Summary = ({
 								  )
 								: bookButtonText
 						}
-						showLock={!isOnSelectPage && !isRetryFlow}
+						showLock={
+							!isOnSelectPage && !isRetryFlow && !isPaymentPage
+						}
 						paymentMethod={paymentMethod}
 						deactivated={isDeactivated() || !hasValidSelections()}
 						clickToActionLoadingState={clickToActionLoadingState}
@@ -513,6 +530,7 @@ export const Summary = ({
 						onPaymentCapture={onPaymentCapture}
 						maxPaxException={maxPaxException}
 						position='Itinerary Card'
+						shouldRedirectToRetryPage={shouldRedirectToRetryPage}
 					/>
 					<Conditional if={isRetryFlow}>
 						<Button

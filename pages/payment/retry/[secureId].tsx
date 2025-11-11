@@ -6,7 +6,7 @@ import { renderError } from 'Server/errors';
 
 import RenderOneOf from 'Components/common/renderOneOf';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
-import { RetryPayment as DesktopRetryPayment } from 'Components/desktop/retryPayment';
+import { RetryPayment as DesktopRetryPayment } from 'Components/desktop/payment/retryPage';
 import { RetryPayment } from 'Components/mobile/retryPayment';
 
 import { useCheckoutPageInfo } from 'Hooks/paymentRetry/useCheckoutPageInfo';
@@ -21,32 +21,13 @@ import { trackPageView } from 'Utils/analytics';
 import PlatformUtils from 'Utils/platformUtils';
 import { getProductPageTitle } from 'Utils/productUtils';
 
-import { fetchItineraryDetails } from 'Thunks/itinerary';
+import {
+	fetchItineraryDetails,
+	type TItineraryDetails,
+} from 'Thunks/itinerary';
 import { changePage } from 'Actions/page';
 
 import { COOKIE, PAGE_TYPE } from 'Constants/constants';
-
-type TItineraryDetails = {
-	coupon: {
-		code: string;
-	} | null;
-	bookings: Array<{
-		bookingUserFields: [];
-		tourId: string;
-		id: string;
-		tourGroupId: number;
-		itineraryExtraCharges: Array<Record<string, any>>;
-	}>;
-	whatsappOptIn: boolean;
-	failedReason?: {
-		code?: string;
-		title?: string;
-		message?: string;
-		localisedMessage?: string;
-		metadata?: null;
-		traceToken?: string;
-	};
-};
 
 type TPaymentRetryProps = {
 	secureId: string;
@@ -138,7 +119,7 @@ PaymentRetry.getInitialProps = async (ctx: any) => {
 			fetchItineraryDetails({
 				lang,
 				piid: secureIdFromQuery,
-				isPaymentRetryPage: true,
+				isPaymentPage: true,
 				callback: (json: any) => {
 					itineraryDetails = json;
 				},

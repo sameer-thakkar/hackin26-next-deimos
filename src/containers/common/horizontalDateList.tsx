@@ -317,6 +317,16 @@ const {
 } = HORIZONTAL_DATE_LIST;
 const SHOW_MAX_DATES_COMPARISION_TABLE = 4;
 
+export interface TrackDateChangeFuncArgs {
+	date: string;
+	prevDate?: string;
+	isDefaultDate: boolean;
+	price?: string;
+	currency?: string;
+	placement?: string;
+	tourId?: string;
+}
+
 type HorizontalDateListProps = {
 	id?: string;
 	pricing?: any;
@@ -327,13 +337,13 @@ type HorizontalDateListProps = {
 	onClickMoreDates?: (...args: any[]) => any;
 	trackDateChangeFunc?: ({
 		date,
+		tourId,
 		prevDate,
 		isDefaultDate,
-	}: {
-		date: string;
-		prevDate?: string;
-		isDefaultDate: boolean;
-	}) => any;
+		price,
+		currency,
+		placement,
+	}: TrackDateChangeFuncArgs) => void;
 	onClose?: (...args: any[]) => any;
 	isCalendarOpen?: boolean;
 	cookies?: any;
@@ -459,6 +469,26 @@ class HorizontalDateList extends PureComponent<
 				isOnMount: true,
 			});
 		}
+		try {
+			if (selectedDate && this.props.trackDateChangeFunc) {
+				let minInventoryMap = new Map(Object.entries(inventoryMap));
+				const minInventory = minInventoryMap.get(selectedDate);
+				const priceTag = getPriceTagFromCalendarInv(
+					minInventory,
+					inventoryData.currency,
+				);
+				this.props.trackDateChangeFunc?.({
+					date: selectedDate,
+					isDefaultDate: true,
+					currency:
+						this.props.currenciesMap[inventoryData.currency]?.code,
+					price: priceTag?.price,
+					tourId: this.props.booking?.selectedTourId,
+				});
+			}
+		} catch (error) {
+			// do nothing
+		}
 	}
 
 	componentDidUpdate(): void {
@@ -502,6 +532,8 @@ class HorizontalDateList extends PureComponent<
 		selectedDateKey,
 		defaultSelection,
 		isOnMount,
+		price,
+		currency,
 	}: any) => {
 		const {
 			id,
@@ -560,6 +592,8 @@ class HorizontalDateList extends PureComponent<
 				date: selectedDateKey,
 				prevDate,
 				isDefaultDate: defaultSelection,
+				price,
+				currency,
 			});
 		}
 
@@ -702,7 +736,11 @@ class HorizontalDateList extends PureComponent<
 					isAvailable={Boolean(inventory)}
 					isSoldOut={isSoldOut}
 					onClick={() =>
-						this.onDateBlockClick({ selectedDateKey: dateStr })
+						this.onDateBlockClick({
+							selectedDateKey: dateStr,
+							price: priceTag?.price,
+							currency: priceTag?.currency,
+						})
 					}
 					isHighlighted={selectedDate === dateStr}
 					price={priceAsString}
@@ -851,6 +889,7 @@ class HorizontalDateList extends PureComponent<
 			closeDateChangedBanner,
 			isSelectPageExperiment,
 			selectPageExperimentFlow,
+			trackDateChangeFunc,
 		} = this.props;
 
 		if (!inventoryData) return null;
@@ -893,6 +932,23 @@ class HorizontalDateList extends PureComponent<
 						highlightSelectedDate={highlightSelectedDateInCalendar}
 						closeDateChangedBanner={closeDateChangedBanner}
 						showLoader={isSelectPageExperiment}
+						trackDateSelected={
+							trackDateChangeFunc
+								? ({
+										date,
+										price,
+										currency,
+								  }: TrackDateChangeFuncArgs) => {
+										trackDateChangeFunc({
+											date,
+											price,
+											currency,
+											isDefaultDate: false,
+											placement: 'Calendar',
+										});
+								  }
+								: undefined
+						}
 					/>
 				</Conditional>
 			</DateListWrapper>

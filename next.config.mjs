@@ -113,8 +113,12 @@ const nextConfig = {
 		];
 	},
 	webpack(config, options) {
-		// Enable source maps for server-side code in production
-		if (options.isServer && process.env.CI_SOURCEMAPS === 'true') {
+		// Enable source maps for server-side code in production/ondemand
+		if (
+			options.isServer &&
+			(process.env.CI_SOURCEMAPS === 'true' ||
+				process.env.NEXT_PUBLIC_NODE_ENV === 'ondemand')
+		) {
 			config.devtool = 'source-map';
 		}
 

@@ -60,7 +60,11 @@ type TProps = {
 	isOpen: boolean;
 	onOpen: () => void;
 	onClose: () => void;
-	onItemSelect: (selectedTimeKey: any) => void;
+	onItemSelect: (
+		selectedTimeKey: any,
+		price?: string,
+		currency?: string,
+	) => void;
 	tourId?: string;
 	isUserTriggered?: boolean;
 	setIsTimeDropdownOpen: (open: boolean) => void;
@@ -458,7 +462,12 @@ const TimeListDropdown = ({
 											key={timeSlot.timeSlot}
 											className='list-item'
 											onSelect={() => {
-												onItemSelect(timeSlot.timeSlot);
+												onItemSelect(
+													timeSlot.timeSlot,
+													timeSlot.priceTag?.price,
+													timeSlot.priceTag?.currency
+														?.code,
+												);
 												onClose();
 											}}
 										>

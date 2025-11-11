@@ -29,11 +29,14 @@ import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { onEnterKeyPress } from 'Utils/gen';
 import {
+	getBnplSavedCard,
 	getPaymentMethodDisplayName,
+	getPaymentMethodInfo,
 	getPaymentSectionHeading,
 } from 'Utils/paymentUtils';
 import { hasCheckoutFlowSDKEnabledForCard } from 'Utils/stateUtils';
 
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	PAYMENT_METHOD,
 	PAYMENT_METHODS_CONTAINER_ID,
@@ -130,7 +133,7 @@ export type TCvvInputParams = {
 	cvv: string;
 	isCvvRequired: boolean;
 	cardScheme: string;
-	cardBin: string;
+	cardBin?: string;
 };
 
 const MobileMultiPaymentMethodSelection = ({
@@ -152,10 +155,12 @@ const MobileMultiPaymentMethodSelection = ({
 	isRetryFlow,
 	onSelectSavedCard,
 	cardKey,
+	isPayNowPage,
+	showBnplSavedCard,
 }: {
 	availablePaymentMethods?: TAvailablePaymentMethod[];
 	supportedPaymentMethods?: Array<any>;
-	selectedPaymentMethod?: string;
+	selectedPaymentMethod?: TPaymentMethod;
 	onPaymentMethodSelected: (...arg: any) => void;
 	customFieldsSection?: ReactElement;
 	renderCardDetails: ((...args: any[]) => any) | undefined;
@@ -171,10 +176,22 @@ const MobileMultiPaymentMethodSelection = ({
 	isRetryFlow?: boolean;
 	onSelectSavedCard: (args: TOnSelectPaymentMethodProps) => void;
 	cardKey: number;
+	isPayNowPage?: boolean;
+	showBnplSavedCard?: boolean;
 }) => {
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
 
 	const containerRef = useRef<HTMLDivElement | null>(null);
+	const paymentMethodInfo = getPaymentMethodInfo({
+		supportedPaymentMethods,
+		paymentMethod: selectedPaymentMethod ?? null,
+	});
+	const { bnplSavedCard } = useSelector((state: any) => ({
+		bnplSavedCard: getBnplSavedCard(
+			state,
+			paymentMethodInfo?.paymentGatewayType as TPaymentGatewayType,
+		),
+	}));
 
 	const isInView = useOnScreen({
 		ref: containerRef,
@@ -212,6 +229,7 @@ const MobileMultiPaymentMethodSelection = ({
 							hasOnlySinglePaymentMethod,
 							isReserveNowPayLaterSelected,
 							isRetryFlow,
+							isPayNowPage,
 						})}
 					</h3>
 				</Heading>
@@ -234,6 +252,16 @@ const MobileMultiPaymentMethodSelection = ({
 					gap: 'space.24',
 				})}
 			>
+				<Conditional if={bnplSavedCard && showBnplSavedCard}>
+					<MobileSavedCardSelection
+						savedCards={[bnplSavedCard] as any}
+						setCardForPayment={onSelectSavedCard}
+						selectedSavedCardId={selectedSavedCardId}
+						isMobile={isMobile}
+						isBnplSavedCard
+						title={strings.PAY_NOW.BNPL_SAVED_CARD_TITLE}
+					/>
+				</Conditional>
 				<MobileSavedCardSelection
 					savedCards={savedCards ?? []}
 					setCardForPayment={onSelectSavedCard}
@@ -241,6 +269,7 @@ const MobileMultiPaymentMethodSelection = ({
 					userInputCvv={userInputCvv ?? ''}
 					onEnterCvv={onEnterCvv}
 					isMobile={isMobile}
+					title={strings.SAVED_CARDS.TITLE}
 				/>
 
 				<OtherPaymentMethodSelection

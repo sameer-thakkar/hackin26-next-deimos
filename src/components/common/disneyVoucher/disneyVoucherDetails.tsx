@@ -13,7 +13,11 @@ import TicketSection from '../ticketSection/ticketSection';
 
 import { StyleWrapper } from './style';
 
-const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
+const DisneyVoucherDetails = ({
+	bookingPurchaseDate,
+	ticket,
+	isEligibleForPayNow,
+}: any) => (
 	<StyleWrapper>
 		<NewLH2
 			testId='qaid-disclaimer-heading'
@@ -49,6 +53,7 @@ const DisneyVoucherDetails = ({ bookingPurchaseDate, ticket }: any) => (
 				isDummy={false}
 				doesTicketRequireUnlocking={false}
 				isDisneyVoucher={true}
+				isEligibleForPayNow={isEligibleForPayNow}
 			/>
 		</div>
 	</StyleWrapper>

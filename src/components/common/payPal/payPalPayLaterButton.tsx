@@ -20,6 +20,8 @@ type PayPalPayLaterButtonPropsType = {
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
 	position?: 'Checkout Form' | 'Itinerary Card';
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 };
 
 export const PayPalPayLaterButton = ({
@@ -28,6 +30,8 @@ export const PayPalPayLaterButton = ({
 	getBookingRequest,
 	onPaymentCapture,
 	position = 'Checkout Form',
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: PayPalPayLaterButtonPropsType) => {
 	const supportedPaymentMethods = useSelector(getSupportedPaymentMethods);
 
@@ -38,6 +42,8 @@ export const PayPalPayLaterButton = ({
 			getBookingRequest,
 			onPaymentCapture,
 			buttonType: 'payLater',
+			shouldRedirectToRetryPage,
+			resetBookingResponseOnError,
 		});
 
 	const paypalPayLaterConfig = useMemo(

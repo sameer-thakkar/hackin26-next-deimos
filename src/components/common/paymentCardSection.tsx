@@ -37,6 +37,8 @@ export const PaymentCardSection = ({
 	setSavedCardDetails,
 	getBookingRequest,
 	onStageChange,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: {
 	forceValidate?: boolean;
 	isMobile?: boolean;
@@ -45,9 +47,11 @@ export const PaymentCardSection = ({
 	setSavedCardDetails: (savedCardDetails: TSavedCardState) => void;
 	getBookingRequest: () => any;
 	onStageChange: () => void;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 }) => {
 	const dispatch = useDispatch();
-	const { lang, booking } = useBookingState();
+	const { lang } = useBookingState();
 	const paymentCard = useSelector(
 		(state: RootStateOrAny) => state?.paymentCard,
 	);
@@ -134,6 +138,8 @@ export const PaymentCardSection = ({
 				getBookingRequest={getBookingRequest}
 				onPaymentCapture={onStageChange}
 				isMobile={isMobile}
+				shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+				resetBookingResponseOnError={resetBookingResponseOnError}
 			/>
 		);
 	}

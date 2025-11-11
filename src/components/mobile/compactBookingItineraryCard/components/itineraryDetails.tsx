@@ -204,6 +204,7 @@ interface IItinerary {
 	showDeleteIcon?: boolean;
 	showTimeSection: boolean;
 	tourName: string;
+	isPaymentPage?: boolean;
 }
 
 const Itinerary = (props: IItinerary) => {
@@ -217,6 +218,7 @@ const Itinerary = (props: IItinerary) => {
 		showDeleteIcon,
 		showTimeSection,
 		tourName,
+		isPaymentPage,
 	} = props;
 	const isAirportTransfersFlow =
 		product?.flowType === BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER;
@@ -266,6 +268,7 @@ const Itinerary = (props: IItinerary) => {
 					id={id}
 					showTimeSection={showTimeSection}
 					showOldDateLayout={showOldDateLayout}
+					isPaymentPage={isPaymentPage}
 				/>
 			</RenderOneOf>
 		</Section>
@@ -365,6 +368,7 @@ interface IItineraryDetails {
 	isReserveNowPayLaterDisabled?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryPage?: boolean;
+	isPaymentPage?: boolean;
 }
 
 export const ItineraryDetails = (props: IItineraryDetails) => {
@@ -390,6 +394,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 		isReserveNowPayLaterDisabled,
 		isReserveNowPayLaterSelected,
 		isRetryPage,
+		isPaymentPage,
 	} = props;
 
 	const { product, priceSavedAsString } = useBookingCardCheckoutContext({
@@ -438,6 +443,7 @@ export const ItineraryDetails = (props: IItineraryDetails) => {
 						showDeleteIcon={showDeleteIcon}
 						showTimeSection={showTimeSection}
 						tourName={tourName}
+						isPaymentPage={isPaymentPage}
 					/>
 				</RenderOneOf>
 				<PricePayableWrapper>

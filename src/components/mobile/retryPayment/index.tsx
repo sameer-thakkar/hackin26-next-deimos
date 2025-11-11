@@ -124,15 +124,22 @@ export const RetryPayment = ({
 							}
 							isReserveNowPayLaterDisabled={false}
 						/>
-						<PaymentMethods
-							paymentMethod={paymentMethod}
-							setPaymentMethod={setPaymentMethod}
-							forceValidate={forceValidate}
-							savedCardDetails={savedCardDetails}
-							setSavedCardDetails={setSavedCardDetails}
-							getBookingRequest={getBookingRequest}
-							onStageChange={onStageChange}
-						/>
+						<div
+							className={css({
+								marginBottom: '125px',
+							})}
+						>
+							<PaymentMethods
+								paymentMethod={paymentMethod}
+								setPaymentMethod={setPaymentMethod}
+								forceValidate={forceValidate}
+								savedCardDetails={savedCardDetails}
+								setSavedCardDetails={setSavedCardDetails}
+								getBookingRequest={getBookingRequest}
+								onStageChange={onStageChange}
+								isRetryFlow
+							/>
+						</div>
 					</div>
 					<PaymentCTA
 						paymentMethod={paymentMethod}

@@ -45,7 +45,7 @@ import {
 import { fetchProduct } from './product';
 
 const hydrateNonComboApplicationState =
-	({ json, lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
+	({ json, lang, piid, callback, bookingId, isPaymentPage }: any) =>
 	(dispatch: any, getState: any) => {
 		const {
 			bookings,
@@ -99,9 +99,9 @@ const hydrateNonComboApplicationState =
 			paxSelections = groupSize ? { GROUP: groupSize } : selectionMap;
 		}
 
-		let seatMapInfo: any[] | null = isPaymentRetryPage ? null : [];
+		let seatMapInfo: any[] | null = isPaymentPage ? null : [];
 		if (isSeatmap) {
-			if (isPaymentRetryPage) {
+			if (isPaymentPage) {
 				seatMapInfo = guestNumbers.map(
 					({
 						userSellingPrice: price,
@@ -155,7 +155,7 @@ const hydrateNonComboApplicationState =
 
 		return Promise.all([
 			...[
-				isSeatmap && isPaymentRetryPage
+				isSeatmap && isPaymentPage
 					? fetchSeatmapInventory({
 							state: getState(),
 							id,
@@ -217,7 +217,7 @@ const hydrateNonComboApplicationState =
 						cityCode: getProduct(getState(), id)?.city?.code,
 					}),
 				);
-				if (!isPaymentRetryPage) {
+				if (!isPaymentPage) {
 					dispatch(changePage(PAGE_TYPE.BOOKING));
 				}
 				dispatch(setBookingLang({ id, lang }));
@@ -271,7 +271,7 @@ const hydrateNonComboApplicationState =
 	};
 
 const hydrateComboApplicationState =
-	({ json, lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
+	({ json, lang, piid, callback, bookingId, isPaymentPage }: any) =>
 	(dispatch: any, getState: any) => {
 		const {
 			bookings,
@@ -289,7 +289,7 @@ const hydrateComboApplicationState =
 		}
 		const couponCode = coupon ? coupon.code : null;
 		let { fromDate, toDate } = getDateWeekRange({ selectedDate });
-		if (isPaymentRetryPage) {
+		if (isPaymentPage) {
 			const dateRange = getDateRangeForCombos(bookings);
 			fromDate = fromDate ?? dateRange?.fromDate;
 			toDate = toDate ?? dateRange?.toDate;
@@ -354,7 +354,7 @@ const hydrateComboApplicationState =
 						cityCode: getProduct(getState(), id)?.city?.code,
 					}),
 				);
-				if (!isPaymentRetryPage) {
+				if (!isPaymentPage) {
 					dispatch(changePage(PAGE_TYPE.BOOKING));
 				}
 				dispatch(setBookingLang({ id, lang }));
@@ -471,11 +471,40 @@ const handleDataFetchError = (err: any) => (dispatch: any) => {
 	return Promise.reject(err);
 };
 
-export const triggerItineraryRequest = async (piid: string) => {
+export const triggerItineraryRequest = async (
+	piid?: string,
+	includeCardDetails: boolean = false,
+) => {
 	const response = await fetch(
-		`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}`,
+		`${getApiBaseUrl()}/api/v3/booking/itinerary/${piid}?include-card-details=${includeCardDetails}`,
 	);
 	return response.json();
+};
+
+export type TItineraryDetails = {
+	bnpl?: {
+		isEligibleForPayNow: boolean;
+	};
+	coupon: {
+		code: string;
+	} | null;
+	bookings: Array<{
+		bookingUserFields: Record<string, any>[];
+		tourId: string;
+		id: string;
+		tourGroupId: number;
+		itineraryExtraCharges: Array<Record<string, any>>;
+		secureId: string;
+	}>;
+	whatsappOptIn: boolean;
+	failedReason?: {
+		code?: string;
+		title?: string;
+		message?: string;
+		localisedMessage?: string;
+		metadata?: null;
+		traceToken?: string;
+	};
 };
 
 /**
@@ -486,10 +515,24 @@ export const triggerItineraryRequest = async (piid: string) => {
  * @param bookingId - Calls pricing API with the variantId filter corresponding to the bookingId passed (Optional)
  */
 export const fetchItineraryDetails =
-	({ lang, piid, callback, bookingId, isPaymentRetryPage }: any) =>
+	({
+		lang,
+		piid,
+		callback,
+		bookingId,
+		isPaymentPage,
+		includeCardDetails = false,
+	}: {
+		lang?: string;
+		piid?: string;
+		callback?: any;
+		bookingId?: string;
+		isPaymentPage?: boolean;
+		includeCardDetails?: boolean;
+	}) =>
 	(dispatch: any) => {
 		dispatch(incrementAPICount());
-		return triggerItineraryRequest(piid)
+		return triggerItineraryRequest(piid, includeCardDetails)
 			.then(json => {
 				const { bookings } = json;
 				const isCombo = bookings.length > 1;
@@ -503,7 +546,7 @@ export const fetchItineraryDetails =
 						piid,
 						callback,
 						bookingId,
-						isPaymentRetryPage,
+						isPaymentPage,
 					}),
 				);
 			})

@@ -43,6 +43,7 @@ import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { BOOKING_FLOW_STAGE, ORDER_STATUS_TYPES } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { BNPLChargeInfo } from './components/BNPLChargeInfo';
 import { ComboPageRescheduleSelection } from './components/ComboPageRescheduleSelection';
 import { NonComboPageRescheduleSelection } from './components/NonComboPageRescheduleSelection';
 import {
@@ -51,7 +52,7 @@ import {
 	RescheduleCTAContainer,
 	styles,
 } from './styles';
-import { findTourEntry } from './utils';
+import { findTourEntry, trackConfirmReschedule } from './utils';
 
 const ChooseAlternativePage = ({
 	id,
@@ -83,6 +84,8 @@ const ChooseAlternativePage = ({
 
 		return { timeZone };
 	});
+
+	const isBnplBooking = !!booking?.itineraryDetails?.bnpl;
 
 	const {
 		sortedInventoryDatesByTour,
@@ -212,7 +215,7 @@ const ChooseAlternativePage = ({
 				}),
 			);
 		}
-	}, [booking, pricing, timeZone]);
+	}, [booking, dispatch, id, inventoryData, lang, pricing, timeZone]);
 
 	useEffect(() => {
 		if (isPageReady && bookingId && booking) {
@@ -237,6 +240,16 @@ const ChooseAlternativePage = ({
 		isRescheduleFlow,
 		redirectToConfirmationPage,
 	]);
+
+	useEffect(() => {
+		if (isPageReady && bookingId) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.RESCHEDULE_PAGE.PAGE_VIEWED,
+				'Is BNPL Booking': isBnplBooking,
+				'Booking ID': bookingId,
+			});
+		}
+	}, [isBnplBooking, isPageReady, bookingId]);
 
 	const { date, time, formattedDateAndTime } = useMemo(() => {
 		if (!booking) return {};
@@ -263,12 +276,29 @@ const ChooseAlternativePage = ({
 		);
 
 		return { date, time, formattedDateAndTime };
-	}, [findTourEntry, booking]);
+	}, [booking, isCombo, comboSelections, bookingId]);
 
 	const handleClick = useCallback(() => {
 		if (slotConfirmed) return;
 
 		let scopedTime = time;
+
+		try {
+			trackConfirmReschedule({
+				pricing,
+				scopedTime,
+				originalDate,
+				originalTime,
+				date,
+				selectedDate: booking?.selectedDate,
+				selectedTourId: booking?.selectedTourId,
+				originalPrice: booking?.itineraryDetails?.bnpl?.amount?.value,
+				originalCurrency:
+					booking?.itineraryDetails?.bnpl?.amount?.currencyCode,
+			});
+		} catch (error) {
+			// do nothing
+		}
 
 		if (date === originalDate && time === originalTime) {
 			notify.show({
@@ -297,12 +327,12 @@ const ChooseAlternativePage = ({
 			trackEvent({
 				eventName:
 					ANALYTICS_EVENTS.RESCHEDULE_PAGE.SUCCESS_RESCHEDULING,
-				bookingId,
-				email,
-				date,
-				scopedTime,
-				originalDate,
-				originalTime,
+				'Booking ID': bookingId,
+				Email: email,
+				Date: date,
+				Time: scopedTime,
+				'Original Date': originalDate,
+				'Original Time': originalTime,
 			});
 
 			setTimeout(redirectToBookingDetails, 3000);
@@ -387,12 +417,12 @@ const ChooseAlternativePage = ({
 			});
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.RESCHEDULE_PAGE.ERROR_RESCHEDULING,
-				bookingId,
-				email,
-				date,
-				time,
-				originalDate,
-				originalTime,
+				'Booking ID': bookingId,
+				Email: email,
+				Date: date,
+				Time: time,
+				'Original Date': originalDate,
+				'Original Time': originalTime,
 			});
 		};
 
@@ -421,18 +451,31 @@ const ChooseAlternativePage = ({
 			});
 		}
 	}, [
-		pricing,
-		booking,
+		slotConfirmed,
+		time,
+		date,
 		originalDate,
 		originalTime,
-		inventoryData,
-		piid,
-		bookingId,
-		date,
-		time,
-		email,
+		pricing,
 		tourId,
+		isRescheduleFlow,
+		booking?.selectedTourId,
+		booking?.selectedDate,
+		booking?.itineraryDetails?.bnpl?.amount?.value,
+		booking?.itineraryDetails?.bnpl?.amount?.currencyCode,
+		bookingId,
+		email,
+		redirectToBookingDetails,
+		inventoryMapByTourDate,
+		inventoryData?.inventoryMap,
+		dispatch,
+		id,
+		isCombo,
+		rescheduleBooking,
+		secureBookingId,
+		confirmAlternateSlot,
 		token,
+		piid,
 	]);
 
 	if (!isPageReady || !bookingId || !token || isPriceFetchInProgress)
@@ -466,32 +509,49 @@ const ChooseAlternativePage = ({
 						id={id}
 					/>
 				</Conditional>
-
-				<RescheduleCTAContainer>
-					<Box className={styles.newBookingDetails}>
-						<Text className={styles.newBookingtourFullName}>
-							{tourFullName}
-						</Text>
-						<Text className={styles.newBookingDateAndTime}>
-							{formattedDateAndTime}
-						</Text>
-					</Box>
-					<Box className={styles.rescheduleCTA}>
-						<Button
-							as='button'
-							size='medium'
-							btnType='primary'
-							primaryText={
-								strings.RESCHEDULE_PAGE.CONFIRM_RESCHEDULE
+				<Box>
+					<Conditional if={isBnplBooking}>
+						<BNPLChargeInfo
+							bnplInfo={booking?.itineraryDetails?.bnpl}
+							cancellableUptoInMinutes={
+								booking?.itineraryDetails?.cancellationPolicy?.[
+									booking.bookingId
+								]?.cancellableUpTo
 							}
-							onClick={handleClick}
-							disabled={slotConfirmed}
-							data-qa-marker='next-button'
-							overrideStyles={buttonStyles(lang)}
-							state={isLoading ? 'loading' : 'default'}
+							chargeCancellationDeadlineHours={
+								booking?.itineraryDetails?.bnpl
+									?.chargeBeforeCancellationDeadlineHours
+							}
+							selectedDate={date}
+							selectedTime={time ?? originalTime}
 						/>
-					</Box>
-				</RescheduleCTAContainer>
+					</Conditional>
+					<RescheduleCTAContainer>
+						<Box className={styles.newBookingDetails}>
+							<Text className={styles.newBookingtourFullName}>
+								{tourFullName}
+							</Text>
+							<Text className={styles.newBookingDateAndTime}>
+								{formattedDateAndTime}
+							</Text>
+						</Box>
+						<Box className={styles.rescheduleCTA}>
+							<Button
+								as='button'
+								size='medium'
+								btnType='primary'
+								primaryText={
+									strings.RESCHEDULE_PAGE.CONFIRM_RESCHEDULE
+								}
+								onClick={handleClick}
+								disabled={slotConfirmed}
+								data-qa-marker='next-button'
+								overrideStyles={buttonStyles(lang)}
+								state={isLoading ? 'loading' : 'default'}
+							/>
+						</Box>
+					</RescheduleCTAContainer>
+				</Box>
 			</PageWrapper>
 		</>
 	);

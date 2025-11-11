@@ -9,10 +9,12 @@ import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/u
 import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks/useBreakupContext';
 
 import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
+import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { identifyGuestUser, trackEvent } from 'Utils/analytics';
 import { bookingFlowPush, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCustomerEmail,
+	getManageBookingUrl,
 	getSelectedInventory,
 	getTotalPassengersFromBooking,
 } from 'Utils/bookingUtils';
@@ -31,6 +33,7 @@ import {
 } from 'Utils/paymentUtils';
 import { getTour } from 'Utils/pricingUtils';
 import { getTourCountryCode } from 'Utils/productUtils';
+import { scrollToFirstInputError } from 'Utils/scrollUtils';
 import { getSeatDetails } from 'Utils/seatmapUtils';
 import {
 	getCustomPaymentFieldValues,
@@ -39,14 +42,22 @@ import {
 	hasCheckoutFlowSDKEnabledForCard,
 } from 'Utils/stateUtils';
 
-import { makeBooking, validateBookingLivePriceBreakup } from 'Thunks/booking';
+import {
+	makeBooking,
+	makePayment,
+	validateBookingLivePriceBreakup,
+} from 'Thunks/booking';
 import {
 	setShouldRemoveUrgencyBanner,
 	setUrgencyBannerCouponApplied,
 } from 'Actions/biLink';
 import { madeBooking, setBookingStage } from 'Actions/booking';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	SELECTED_PAYMENT_TIME_OPTIONS,
+} from 'Constants/analytics';
 import {
 	APPLE_PAY,
 	BOOKING_FLOW_STAGE,
@@ -59,6 +70,7 @@ import {
 	POST_CHECKOUT_STAGES,
 	type TPaymentMethod,
 } from 'Constants/constants';
+import { strings } from 'Constants/strings';
 
 export type TLivePricingState = {
 	livePricingReady: boolean;
@@ -72,6 +84,7 @@ export const useInvokeBookingRequest = ({
 	savedCardDetails,
 	whatsappOptIn,
 	shouldSkipStageChange = false,
+	isPaymentPage = false,
 }: {
 	paymentMethod?: TPaymentMethod;
 	applePaySession?: any;
@@ -79,9 +92,10 @@ export const useInvokeBookingRequest = ({
 	savedCardDetails: TSavedCardState;
 	whatsappOptIn: boolean;
 	shouldSkipStageChange?: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const dispatch = useDispatch();
-	const { query } = useRouter();
+	const { query, push } = useRouter();
 	const {
 		booking,
 		pricing,
@@ -92,17 +106,27 @@ export const useInvokeBookingRequest = ({
 		userCountryCode,
 	} = useBookingState();
 	const {
-		pricePayable,
-		billablePrice: billablePriceFromHook,
-		billableCurrency: billableCurrencyFromHook,
+		pricePayable: pricePayableFromBreakup,
+		billablePrice: billablePriceFromBreakup,
+		billableCurrency: billableCurrencyFromBreakup,
 		userBillableCurrencyCode,
 		currencyMap,
 		currency,
 		breakup,
 	} = useBreakupContext();
-
-	let billablePrice = billablePriceFromHook;
-	let billableCurrency = billableCurrencyFromHook;
+	const {
+		pricePayable: pricePayableFromItinerary,
+		currency: currencyFromItinerary,
+	} = useItineraryInfo({ id: product?.id });
+	const pricePayable = isPaymentPage
+		? pricePayableFromItinerary
+		: pricePayableFromBreakup;
+	let billablePrice = isPaymentPage
+		? pricePayableFromItinerary
+		: billablePriceFromBreakup;
+	let billableCurrency = isPaymentPage
+		? currencyFromItinerary
+		: billableCurrencyFromBreakup;
 	if (currency?.code !== userBillableCurrencyCode) {
 		// If user billable currency is different from client currency,
 		// show user billable currency and price
@@ -221,6 +245,15 @@ export const useInvokeBookingRequest = ({
 		}
 	};
 
+	const getSecureId = () => {
+		const { secureId: secureIdFromQuery } = query ?? {};
+		const { secureId: secureIdFromBookingResponse } =
+			booking?.bookingResponse ?? {};
+		if (!secureIdFromQuery && !secureIdFromBookingResponse) {
+			return null;
+		}
+		return isPaymentPage ? secureIdFromQuery : secureIdFromBookingResponse;
+	};
 	const getBookingRequest = (): any & {
 		securityParam: null;
 	} => {
@@ -425,7 +458,9 @@ export const useInvokeBookingRequest = ({
 		dispatch(
 			setBookingStage({
 				id: product?.id,
-				stage: BOOKING_FLOW_STAGE.CONFIRMATION,
+				stage: isPaymentPage
+					? BOOKING_FLOW_STAGE.MANAGE_BOOKING
+					: BOOKING_FLOW_STAGE.CONFIRMATION,
 			}),
 		);
 	};
@@ -450,7 +485,8 @@ export const useInvokeBookingRequest = ({
 	useEffect(() => {
 		if (
 			!shouldSkipStageChange &&
-			POST_CHECKOUT_STAGES.includes(booking?.stage)
+			(POST_CHECKOUT_STAGES.includes(booking?.stage) ||
+				booking?.stage === BOOKING_FLOW_STAGE.MANAGE_BOOKING)
 		) {
 			const urgencyBannerInfoFromStore = read('@UrgencyBanner');
 			/**
@@ -458,6 +494,7 @@ export const useInvokeBookingRequest = ({
 			 * If yes, dispatch an action to remove it from localStorage before moving to confirmation page
 			 */
 			if (
+				!isPaymentPage &&
 				urgencyBannerInfoFromStore?.c &&
 				booking.promoObject.appliedPromoCode ===
 					urgencyBannerInfoFromStore?.c
@@ -467,8 +504,16 @@ export const useInvokeBookingRequest = ({
 				dispatch(setUrgencyBannerCouponApplied(false));
 			}
 
-			const { secureId } = booking?.bookingResponse ?? {};
-			if (secureId) {
+			const secureId = getSecureId();
+
+			if (isPaymentPage) {
+				const redirectUrl = getManageBookingUrl({
+					itineraryDetails: booking.itineraryDetails,
+				});
+				if (redirectUrl) {
+					push(redirectUrl);
+				}
+			} else if (secureId) {
 				Cookies.remove(COOKIE.RETRY_PAYMENT);
 				bookingFlowPush({
 					id: product?.id,
@@ -486,6 +531,8 @@ export const useInvokeBookingRequest = ({
 
 	const initiateBookingRequest = (applePaySession?: any) => {
 		const bookingRequest = bookingRequestRef.current;
+		const secureId = getSecureId();
+		const handleBooking = isPaymentPage ? makePayment : makeBooking;
 
 		const resetBookingStatus = (id: string) => {
 			dispatch(
@@ -502,7 +549,7 @@ export const useInvokeBookingRequest = ({
 			externalPaymentSourceInfo: { bic: string } | null,
 		) =>
 			dispatch(
-				makeBooking({
+				handleBooking({
 					bookingRequest: {
 						...bookingRequest,
 						externalPaymentSourceInfo,
@@ -512,6 +559,7 @@ export const useInvokeBookingRequest = ({
 						onStageChange();
 					},
 					failureCallback: onFailure,
+					secureItineraryId: secureId,
 				}),
 			);
 
@@ -544,19 +592,21 @@ export const useInvokeBookingRequest = ({
 		) {
 			return new Promise((resolve, reject) => {
 				dispatch(
-					makeBooking({
+					handleBooking({
 						bookingRequest,
 						successCallback: (json: any) => resolve(json),
 						failureCallback: () => reject(null),
+						secureItineraryId: secureId,
 					}),
 				);
 			});
 		} else {
 			dispatch(
-				makeBooking({
+				handleBooking({
 					bookingRequest,
 					successCallback: onStageChange,
 					failureCallback: () => {},
+					secureItineraryId: secureId,
 				}),
 			);
 		}
@@ -564,7 +614,6 @@ export const useInvokeBookingRequest = ({
 
 	const validateRequestWithToastMessage = () => {
 		setForceValidate(true);
-
 		const bookingRequestData = validateBookingRequest();
 		const { isValid, error: errorMessage } = bookingRequestData;
 
@@ -591,6 +640,62 @@ export const useInvokeBookingRequest = ({
 		}));
 	};
 
+	const onPayNowCtaClick = ({
+		id,
+		flowType,
+	}: {
+		id: string;
+		flowType: string;
+	}) => {
+		if (paymentMethod === undefined) {
+			return notify.show({
+				text: strings.SELECT_PAYMENT_METHOD,
+				type: 'error',
+				timeout: 3000,
+			});
+		}
+
+		const paymentMethodInfo = getPaymentMethodInfo({
+			supportedPaymentMethods,
+			paymentMethod,
+		});
+
+		setForceValidate(true);
+
+		const { isValid, error: errorMessage } = validateBookingRequest();
+
+		trackEvent({
+			eventName: 'Pay Now Clicked',
+			Placement: 'Pay Now page',
+			'Payment Attempt': 'Pay Now',
+			'Tour Group ID': id,
+			'Flow Type': flowType,
+			'Details Valid': isValid,
+			'Payment Method': paymentMethod,
+			[ANALYTICS_PROPERTIES.POSITION]: 'Pay Now',
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY_TYPE]:
+				paymentMethodInfo?.paymentGatewayType,
+			[ANALYTICS_PROPERTIES.PAYMENT_GATEWAY]:
+				paymentMethodInfo?.paymentGateway,
+			[ANALYTICS_PROPERTIES.SELECTED_PAYMENT_TIME]:
+				SELECTED_PAYMENT_TIME_OPTIONS.PAY_NOW,
+		});
+
+		if (!isValid) {
+			notify.show({
+				text: errorMessage,
+				type: 'error',
+				timeout: 3000,
+			});
+			return setTimeout(
+				() => scrollToFirstInputError({ isMobile: true }),
+				100,
+			);
+		}
+
+		return initiateBookingRequest();
+	};
+
 	return {
 		validateBookingRequest,
 		initiateBookingRequest,
@@ -606,5 +711,6 @@ export const useInvokeBookingRequest = ({
 		showLivePricePopup: livePricingState.showLivePricePopup,
 		livePriceCheckInProgress: livePricingState.livePriceCheckInProgress,
 		livePricingState,
+		onPayNowCtaClick,
 	};
 };

@@ -25,6 +25,8 @@ type UsePayPalFunctionsProps = {
 	getBookingRequest: () => any;
 	onPaymentCapture: () => void;
 	buttonType: 'paypal' | 'payLater';
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 };
 
 export const failureMessage = {
@@ -38,6 +40,8 @@ export const usePayPalFunctions = ({
 	getBookingRequest,
 	onPaymentCapture,
 	buttonType,
+	shouldRedirectToRetryPage = true,
+	resetBookingResponseOnError = true,
 }: UsePayPalFunctionsProps) => {
 	const dispatch = useDispatch();
 	const shouldInvokeErrorFlow = useRef<boolean>(true);
@@ -63,11 +67,14 @@ export const usePayPalFunctions = ({
 					dispatch,
 					err: {
 						...(err ?? {}),
-						metadata: {
-							redirectFlowType: BOOKING_STATUS.RETRY,
-							publicItineraryId: secureId,
-						},
+						metadata: shouldRedirectToRetryPage
+							? {
+									redirectFlowType: BOOKING_STATUS.RETRY,
+									publicItineraryId: secureId,
+							  }
+							: err?.metadata,
 					},
+					resetBookingResponse: resetBookingResponseOnError,
 				});
 			}
 

@@ -2,7 +2,6 @@ import React, { Component } from 'react';
 import { connect } from 'react-redux';
 import dynamic from 'next/dynamic';
 import Router, { withRouter } from 'next/router';
-import Cookies from 'js-cookie';
 
 import withCookies from 'HOC/withCookies';
 
@@ -18,7 +17,6 @@ import {
 } from 'Hooks/useScarcityBoosters';
 import { trackDateSelected, trackEvent } from 'Utils/analytics';
 import {
-	bookingFlowReplace,
 	getAnalyticsFlowType,
 	getAvailableToursCount,
 	getCurrentBookingStage,
@@ -30,22 +28,21 @@ import {
 } from 'Utils/bookingFlowUtils';
 import { getPriceProfile, getSelectedInventory } from 'Utils/bookingUtils';
 import { isCalendarDataAvailable } from 'Utils/calendarUtils';
-import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
 	computeDaysTillExperience,
 	computeDaysTillExperienceWithTime,
 } from 'Utils/dateUtils';
-import { getPostRequest } from 'Utils/fetchUtils';
 import { isHeadoutHost } from 'Utils/hostUtils';
 import { write } from 'Utils/localStorageUtils';
-import { log } from 'Utils/logUtils';
-import { pollPaymentStatusService } from 'Utils/paymentServices';
 import {
-	confirmPayment,
+	handlePostRedirectionParams as handlePostRedirectionParamsService,
+	isGooglePayTestHost,
+	removeRedirectQueryParams as removeRedirectQueryParamsService,
+} from 'Utils/paymentServices';
+import {
 	getGooglePayMerchantInfo,
 	isPaymentGatewaySupported,
 	shouldAllowPaymentRetry,
-	trackPollingCompleted,
 } from 'Utils/paymentUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
@@ -69,15 +66,7 @@ import {
 	getUser,
 	getUserGeoLocation,
 } from 'Utils/stateUtils';
-import {
-	getApiBaseUrl,
-	getLocationObjectFromRouter,
-	getQueryFromURLByName,
-	getRedirectResultFromUrl,
-	getSecureIdFromUrl,
-	getSourceFromUrl,
-	removeMultiplePageQueries,
-} from 'Utils/urlUtils';
+import { getLocationObjectFromRouter, getSourceFromUrl } from 'Utils/urlUtils';
 
 import { fetchCalendarInventories } from 'Thunks/calendar';
 import type { TFetchavedCardsProps } from 'Thunks/paymentGateway';
@@ -91,22 +80,11 @@ import {
 	BOOKING_FLOW_CHECKOUT_STAGES,
 	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TYPE,
-	COOKIE,
-	FAIL_ITINERARY_API,
 	FLEXIBLE_START_TIME,
-	FPX_FAILURE_CASES,
-	IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE,
-	LOG_CATEGORIES,
-	LOG_LEVELS,
 	PAYMENT_GATEWAY_TYPE,
-	PAYMENT_METHOD,
 	PLATFORM,
 	POST_CHECKOUT_STAGES,
-	QUERY_PARAM,
-	THREE_DS_REDIRECT_TYPE,
-	VERIFICATION_PAYMENT_API_FAILURE,
 } from 'Constants/constants';
-import { strings } from 'Constants/strings';
 
 import 'Utils/gen';
 
@@ -194,7 +172,6 @@ class BookingFlowData extends Component<
 			onSetBookingLang,
 			// @ts-expect-error TS(2339): Property 'hasCalendarData' does not exist on type ... Remove this comment to see the full error message
 			hasCalendarData,
-			location,
 			userGeoLocation,
 			citiesMap,
 			router,
@@ -211,7 +188,7 @@ class BookingFlowData extends Component<
 		window.scrollTo(0, 0);
 		this.updateDocumentTitle();
 
-		this.handlePostRedirectionParams(location);
+		this.handlePostRedirectionParams();
 		onSetBookingLang({ id, lang });
 		if (
 			isPaymentGatewaySupported({
@@ -314,7 +291,7 @@ class BookingFlowData extends Component<
 			supportedPaymentMethods &&
 			paymentGatewayCredentials &&
 			host &&
-			this.isGooglePayTestHost(host)
+			isGooglePayTestHost(host)
 		) {
 			this.setState(
 				{
@@ -343,21 +320,6 @@ class BookingFlowData extends Component<
 			);
 		}
 	}
-
-	/**
-	 * This is a potential fix proposed by Google Pay team to solve the ranking issue (PAY-48).
-	 * To verify if the solution is working on prod or not, we are enabling these only for few MBs.
-	 * @see https://headout.atlassian.net/browse/PAY-48
-	 */
-	isGooglePayTestHost = (currentHost: string): boolean => {
-		const allowedHosts = [
-			'book.lakegenevatickets.com',
-			'book.tours-belfast.com',
-			'book.malta-tours.com',
-			'book.boston-ticket.com',
-		];
-		return allowedHosts.includes(currentHost);
-	};
 
 	sendAnalyticsEvents = (prevBooking: any) => {
 		const {
@@ -651,7 +613,7 @@ class BookingFlowData extends Component<
 	};
 
 	updateDocumentTitle = () => {
-		const { product, host } = this.props;
+		const { product } = this.props;
 		document.title = getProductPageTitle(product) || document.title;
 	};
 
@@ -755,282 +717,19 @@ class BookingFlowData extends Component<
 		);
 	};
 
-	redirectToPaymentRetry = ({ secureId }: { secureId: string }) => {
-		const { lang, shouldInvokePaymentRetry } = this.props;
-
-		if (shouldInvokePaymentRetry) {
-			this.removeRedirectQueryParams();
-			Cookies.set(COOKIE.RETRY_PAYMENT, secureId);
-			Cookies.set(
-				COOKIE.RETRY_PAYMENT_FAILURE_URL,
-				window?.location.href,
-			);
-
-			return bookingFlowReplace({
-				lang,
-				stage: BOOKING_FLOW_STAGE.RETRY_PAYMENT,
-				key: secureId,
-			});
-		}
-	};
-
-	handlePostRedirectionParams = async (location: any) => {
-		const { id, lang, onPaymentError } = this.props;
-		const secureId = getSecureIdFromUrl(location);
-		const redirectResult = getRedirectResultFromUrl(location);
-		const redirectType = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.REDIRECT,
-		);
-		const resultCode = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.RESULT_CODE,
-		);
-		const ckoSessionId = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.CKO_SESSION_ID,
-		);
-		const localizedErrorMessage = getQueryFromURLByName(
-			location,
-			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
-		);
-
-		let skipRedirectToPaymentFailure = false;
-
-		const verificationHandler = async (successCallback?: () => void) => {
-			const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`;
-			try {
-				const response = await fetch(url);
-
-				if (response.ok) {
-					const result = await response.json();
-					const wasAuthSuccessful = !!result;
-
-					if (wasAuthSuccessful) {
-						// Call success callback before redirect (if provided)
-						if (successCallback) {
-							successCallback();
-						}
-
-						// Redirect to the confirmation page
-						await bookingFlowReplace({
-							id,
-							lang,
-							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-							key: secureId,
-							trackConversion: true,
-						});
-						return true;
-					}
-				}
-			} catch (error: unknown) {
-				log('Error occurred while verifying payment.', error);
-
-				const errorDetails = {
-					url: url,
-					...(error instanceof TypeError
-						? { type: 'Network error', message: error?.message }
-						: error ?? {}),
-				};
-
-				sendCoralogixLog({
-					title: VERIFICATION_PAYMENT_API_FAILURE,
-					severity: LOG_LEVELS.ERROR as any,
-					id: String(id),
-					methodName: 'verificationHandler',
-					category: LOG_CATEGORIES.API_ERROR,
-					metaData: errorDetails,
-				});
-			}
-
-			return false;
-		};
-
-		const pollPaymentVerification = async () => {
-			const maxPollingAttempts = 15; // Number of polling attempts
-			const pollingInterval = 3000; // Poll every 3 seconds
-			let pollingCount = 0;
-			let stageChanged = false;
-			const trackCompleted = trackPollingCompleted(
-				PAYMENT_METHOD.FPX_ONLINE_BANKING,
-			);
-
-			const poll = async () => {
-				stageChanged = await verificationHandler(trackCompleted);
-				pollingCount++;
-
-				if (!stageChanged) {
-					if (pollingCount < maxPollingAttempts) {
-						setTimeout(poll, pollingInterval);
-					} else {
-						trackCompleted();
-						await this.forceFailPayment(secureId, redirectResult);
-					}
-				}
-			};
-
-			await poll();
-		};
-
-		const pollPaymentVerificationAffirm = async () => {
-			const verificationSuccessful = await verificationHandler();
-
-			// if verification fails, we want to poll payment-status API
-			if (!verificationSuccessful) {
-				await pollPaymentStatusService({
-					secureId: secureId as string,
-					failPaymentStatusCb: async () => {
-						await this.forceFailPayment(secureId, redirectResult);
-					},
-					successPaymentStatusCb: async () => {
-						await bookingFlowReplace({
-							id,
-							lang,
-							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
-							key: secureId,
-							trackConversion: true,
-						});
-					},
-					paymentType: PAYMENT_METHOD.AFFIRM,
-				});
-			}
-		};
-
-		if (secureId && redirectResult) {
-			if (redirectType === PAYMENT_METHOD.FPX_ONLINE_BANKING) {
-				// @ts-expect-error TS(2345): Argument of type 'string | undefined' is not assig... Remove this comment to see the full error message
-				if (!FPX_FAILURE_CASES.includes(resultCode)) {
-					await pollPaymentVerification();
-				} else {
-					await this.forceFailPayment(secureId, redirectResult);
-				}
-			} else if (redirectType === PAYMENT_METHOD.AFFIRM) {
-				await pollPaymentVerificationAffirm();
-			} else {
-				skipRedirectToPaymentFailure = await verificationHandler();
-			}
-		}
-
-		if (
-			redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
-			redirectType === PAYMENT_METHOD.IDEAL ||
-			redirectType === PAYMENT_METHOD.GOOGLE_PAY
-		) {
-			if (secureId && ckoSessionId) {
-				const status = 'fail';
-				await confirmPayment({
-					secureId,
-					sessionId: ckoSessionId,
-					status,
-				});
-			}
-
-			const showLocalizedMessage =
-				(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
-					redirectType === PAYMENT_METHOD.GOOGLE_PAY) &&
-				localizedErrorMessage
-					? localizedErrorMessage
-					: undefined;
-
-			sendCoralogixLog({
-				title: IDEAL_3DS_FAIL_PAYMENT_ERROR_MESSAGE,
-				severity: LOG_LEVELS.INFO as any,
-				id: String(id),
-				metaData: {
-					message: strings.THREE_DS_FAILURE,
-					code: 8000,
-					redirectType,
-				},
-				methodName: 'handlePostRedirectionParams',
-			});
-
-			if (!skipRedirectToPaymentFailure) {
-				this.redirectToPaymentRetry({
-					secureId: secureId as string,
-				});
-			}
-
-			onPaymentError({
-				id,
-				error: {
-					message: showLocalizedMessage ?? strings.THREE_DS_FAILURE,
-					code: 8000,
-				},
-			});
-		}
-
-		/**
-		 *  @TODO:- Review the conditions here in this IF block to see if we can remove these conditions
-		 */
-		if (
-			redirectType !== PAYMENT_METHOD.FPX_ONLINE_BANKING &&
-			redirectType !== PAYMENT_METHOD.AFFIRM &&
-			(redirectType === THREE_DS_REDIRECT_TYPE.FAILURE ||
-				redirectType === PAYMENT_METHOD.GOOGLE_PAY ||
-				ckoSessionId ||
-				redirectResult)
-		) {
-			this.removeRedirectQueryParams();
-		}
-	};
-
-	forceFailPayment = async (secureId: any, redirectResult: any) => {
-		const { id, onPaymentError } = this.props;
-		const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${redirectResult}`;
-		try {
-			const requestData = getPostRequest();
-			await fetch(url, requestData).finally(() => {
-				this.redirectToPaymentRetry({
-					secureId,
-				});
-				onPaymentError({
-					id,
-					error: {
-						message: strings.FAILED_PAYMENT_RETRY,
-						code: 8000,
-					},
-				});
-				sendCoralogixLog({
-					title: FAIL_ITINERARY_API.USER_MESSAGE,
-					severity: LOG_LEVELS.INFO as any,
-					id: String(id),
-					metaData: {
-						message: strings.FAILED_PAYMENT_RETRY,
-					},
-					methodName: 'forceFailPayment',
-				});
-			});
-		} catch (error: unknown) {
-			log('Error occurred while forcing payment failure.', error);
-
-			const errorDetails = {
-				url: url,
-				...(error instanceof TypeError
-					? { type: 'Network error', message: error?.message }
-					: error ?? {}),
-			};
-
-			sendCoralogixLog({
-				title: FAIL_ITINERARY_API.API_FAILURE,
-				severity: LOG_LEVELS.ERROR as any,
-				id: String(id),
-				methodName: 'forceFailPayment',
-				category: LOG_CATEGORIES.API_ERROR,
-				metaData: errorDetails,
-			});
-		}
-		this.removeRedirectQueryParams();
+	handlePostRedirectionParams = async () => {
+		const { id, lang, onPaymentError, shouldInvokePaymentRetry } =
+			this.props;
+		await handlePostRedirectionParamsService({
+			id,
+			lang,
+			onPaymentError,
+			shouldInvokePaymentRetry: !!shouldInvokePaymentRetry,
+		});
 	};
 
 	removeRedirectQueryParams = () => {
-		removeMultiplePageQueries([
-			QUERY_PARAM.REDIRECT,
-			QUERY_PARAM.SECURE_ID,
-			QUERY_PARAM.CKO_SESSION_ID,
-			QUERY_PARAM.REDIRECT_RESULT,
-			QUERY_PARAM.RESULT_CODE,
-			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
-		]);
+		removeRedirectQueryParamsService();
 	};
 
 	render() {

@@ -70,6 +70,9 @@ type BookingItineraryCardPropsType = {
 	shouldSkipFetchBreakup?: boolean;
 	showComboDiscountApplicationBanner?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
+	isPaymentPage?: boolean;
+	shouldRedirectToRetryPage?: boolean;
+	resetBookingResponseOnError?: boolean;
 };
 
 type TBookingItineraryCard =
@@ -125,6 +128,9 @@ export const BookingItineraryCard = ({
 	isReserveNowPayLaterSelected,
 	isRetryFlow,
 	onCancelBooking,
+	isPaymentPage,
+	shouldRedirectToRetryPage,
+	resetBookingResponseOnError,
 }: TBookingItineraryCard) => {
 	const { booking, pricing, product, priceSavedAsString } =
 		useBookingCardCheckoutContext({ id });
@@ -196,6 +202,7 @@ export const BookingItineraryCard = ({
 						scrollToTour={scrollToTour}
 						id={id}
 						isOnRetryPage={isRetryFlow}
+						isPaymentPage={isPaymentPage}
 						hasDiscountSection={
 							!!(priceSavedAsString && !hidePricingBlock)
 						}
@@ -208,14 +215,15 @@ export const BookingItineraryCard = ({
 								showDefaultVariantWhenNoSelection
 							}
 							isEditButtonHyperLink={isEditButtonHyperLink}
-							isOnRetryPage={isRetryFlow}
+							shouldShowEditLink={!isRetryFlow && !isPaymentPage}
 							isOnSelectPage={isOnSelectPage}
 						/>
 						<Conditional
 							if={
 								(areSelectionValidated ||
 									isExternalSeatmapProduct(product)) &&
-								summaryVariant !== 'onlyPrice'
+								summaryVariant !== 'onlyPrice' &&
+								!isPaymentPage
 							}
 						>
 							<PaxDetail
@@ -259,6 +267,9 @@ export const BookingItineraryCard = ({
 					isReserveNowPayLaterSelected={isReserveNowPayLaterSelected}
 					isRetryFlow={isRetryFlow}
 					onCancelBooking={onCancelBooking}
+					isPaymentPage={isPaymentPage}
+					shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+					resetBookingResponseOnError={resetBookingResponseOnError}
 				/>
 			</BookingItineraryCardContainer>
 			<Conditional if={!isOnSelectPage}>

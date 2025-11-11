@@ -364,6 +364,7 @@ const TourSelectionAndPax = ({
 	id,
 	isOnRetryPage,
 	shouldTriggerDateAnimation,
+	isPaymentPage,
 }: {
 	tourId: string;
 	id: string;
@@ -377,6 +378,7 @@ const TourSelectionAndPax = ({
 	scrollToTour?: (index: number) => void;
 	isOnRetryPage?: boolean;
 	shouldTriggerDateAnimation: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const tour = getTour(pricing, tourId);
 	const selectionState = getTourSelectionState(booking, tourId);
@@ -407,7 +409,7 @@ const TourSelectionAndPax = ({
 				scrollToTour={scrollToTour}
 				shouldTriggerDateAnimation={shouldTriggerDateAnimation}
 			/>
-			<Conditional if={selectionState}>
+			<Conditional if={selectionState && !isPaymentPage}>
 				<LayoutWithoutBackground>
 					<DescriptionLayout
 						$removeBottomPadding={removeBottomPadding}
@@ -432,12 +434,14 @@ export const ComboSelection = ({
 	scrollToTour,
 	id,
 	hasDiscountSection,
+	isPaymentPage,
 }: {
 	isOnSelectPage?: boolean;
 	isOnRetryPage?: boolean;
 	id: string;
 	scrollToTour?: (index: number) => void;
 	hasDiscountSection: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const { pricing, booking, product, breakup } =
 		useBookingCardCheckoutContext({ id });
@@ -477,9 +481,10 @@ export const ComboSelection = ({
 							scrollToTour={scrollToTour}
 							isOnRetryPage={isOnRetryPage}
 							shouldTriggerDateAnimation={triggerDateAnimation}
+							isPaymentPage={isPaymentPage}
 						/>
 					))}
-					<Conditional if={totalFees > 0}>
+					<Conditional if={totalFees > 0 && !isPaymentPage}>
 						<TourFeeSection
 							pricing={pricing}
 							currency={product?.currency}

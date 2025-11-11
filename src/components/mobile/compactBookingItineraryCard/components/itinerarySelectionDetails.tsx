@@ -69,6 +69,7 @@ export const ItinerarySelectionDetails = ({
 	stackedSeatsLayout,
 	viewOnSwipesheet = false,
 	showDateSection = true,
+	isPayNowPage = false,
 }: {
 	id: string;
 	seatNumbers?: string[];
@@ -76,6 +77,7 @@ export const ItinerarySelectionDetails = ({
 	stackedSeatsLayout?: boolean;
 	viewOnSwipesheet?: boolean;
 	showDateSection?: boolean;
+	isPayNowPage?: boolean;
 }) => {
 	const {
 		booking,
@@ -216,7 +218,9 @@ export const ItinerarySelectionDetails = ({
 
 	const paxSection = useCallback(
 		() => (
-			<Conditional if={!viewOnSwipesheet && !isSeatNameAndNumber}>
+			<Conditional
+				if={(!viewOnSwipesheet || isPayNowPage) && !isSeatNameAndNumber}
+			>
 				<RowLayout>
 					<Icon
 						svg={Users}

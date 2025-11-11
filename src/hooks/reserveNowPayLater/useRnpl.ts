@@ -69,7 +69,7 @@ export const useRnpl = (shouldTrack = false) => {
 	const isSelectPage = asPath?.includes('select');
 	const isPaxSelectionMwebPage =
 		!isDesktop && asPath?.includes('/select/pax/');
-	const isRetryPage = asPath?.includes('/retry-payment/');
+	const isRetryPage = asPath?.includes('/payment/retry/');
 
 	const { lang, cancellationPolicyInfo } = useSelector(
 		(state: RootStateOrAny) => ({

@@ -30,6 +30,7 @@ interface ITicketSection {
 	hideProtectedTicket?: boolean;
 	hideUntilProtectedTicket?: string;
 	doesTicketRequireUnlocking: boolean;
+	isEligibleForPayNow?: boolean;
 }
 
 export default function TicketSection({
@@ -42,6 +43,7 @@ export default function TicketSection({
 	hideProtectedTicket,
 	hideUntilProtectedTicket,
 	doesTicketRequireUnlocking,
+	isEligibleForPayNow,
 }: ITicketSection) {
 	const { pdf, qr, barcode, text } = ticketType;
 	const isQRSectionVisible = qr?.length >= 1;
@@ -69,7 +71,10 @@ export default function TicketSection({
 							},
 						})}
 					>
-						{strings.FLEXIBLE_CANCELLATION.TICKETS_CONFIRMED}
+						{isEligibleForPayNow
+							? strings.FLEXIBLE_CANCELLATION
+									.TICKETS_CONFIRMED_WITH_BNPL
+							: strings.FLEXIBLE_CANCELLATION.TICKETS_CONFIRMED}
 					</Text>
 
 					<div className='grid-element' key={`qr`}>

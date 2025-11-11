@@ -3,8 +3,13 @@ import React, { memo } from 'react';
 import TextBlock from '@headout/aer/src/atoms/TextBlock';
 import { Box, Text } from '@headout/eevee';
 
-import DesktopTimeList from 'Containers/desktop/TimeList/timeList';
-import MobileTimeList from 'Containers/mobile/timeList';
+import type { TrackDateChangeFuncArgs } from 'Containers/common/horizontalDateList';
+import DesktopTimeList, {
+	type TrackTimeChangeDesktopFuncProps,
+} from 'Containers/desktop/TimeList/timeList';
+import MobileTimeList, {
+	type TrackTimeChangeFuncProps,
+} from 'Containers/mobile/timeList';
 
 import Conditional from 'Components/common/conditional';
 import DateList from 'Components/common/dateListWrapper';
@@ -17,7 +22,9 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
+import { useHandleBNPLReschedule } from '../hooks/useHandleBNPLReschedule';
 import { Section, SingleTourTimeList, styles } from '../styles';
+import { trackDateChange, trackTimeChange } from '../utils';
 
 import { CurrentBookingStrip } from './CurrentBookingStrip';
 
@@ -34,12 +41,17 @@ export const NonComboPageRescheduleSelection = memo(
 		originalTime,
 		id,
 	}: any) => {
+		useHandleBNPLReschedule({ booking, inventoryData, id });
+
 		const { selectedTourId: tourId } = booking;
 		const isSingleDate = sortedInventoryDatesByTour?.[tourId]?.length === 1;
 		const isSingleTime = doesTourHaveSingleTimeSlot(
 			inventoryMapByTourDate,
 			tourId,
 		);
+		const bnplAmount = booking?.itineraryDetails?.bnpl?.amount;
+		const bnplOriginalPrice = bnplAmount?.value;
+		const bnplOriginalCurrency = bnplAmount?.currencyCode;
 
 		return (
 			<>
@@ -74,6 +86,15 @@ export const NonComboPageRescheduleSelection = memo(
 							id={id}
 							lang={lang}
 							isAltFlow
+							trackDateChangeFunc={(
+								args: TrackDateChangeFuncArgs,
+							) =>
+								trackDateChange({
+									...args,
+									originalPrice: bnplOriginalPrice,
+									originalCurrency: bnplOriginalCurrency,
+								})
+							}
 						/>
 					</Section>
 
@@ -86,7 +107,20 @@ export const NonComboPageRescheduleSelection = memo(
 												.SELECT_REVISED_TIME
 										: null}
 								</Text>
-								<MobileTimeList id={id} tourId={tourId} />
+								<MobileTimeList
+									id={id}
+									tourId={tourId}
+									trackTimeChangeFunc={(
+										args: TrackTimeChangeFuncProps,
+									) =>
+										trackTimeChange({
+											...args,
+											originalPrice: bnplOriginalPrice,
+											originalCurrency:
+												bnplOriginalCurrency,
+										})
+									}
+								/>
 							</SingleTourTimeList>
 						) : (
 							<Section>
@@ -98,6 +132,16 @@ export const NonComboPageRescheduleSelection = memo(
 									customLabel={
 										strings.RESCHEDULE_PAGE
 											.SELECT_REVISED_TIME
+									}
+									trackTimeChangeFunc={(
+										args: TrackTimeChangeDesktopFuncProps,
+									) =>
+										trackTimeChange({
+											...args,
+											originalPrice: bnplOriginalPrice,
+											originalCurrency:
+												bnplOriginalCurrency,
+										})
 									}
 								/>
 							</Section>

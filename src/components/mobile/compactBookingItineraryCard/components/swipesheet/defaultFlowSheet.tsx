@@ -54,6 +54,7 @@ export const DefaultFlowSheet = ({
 	tooltipRef,
 	isCustomBreakupCard = false,
 	isCrossSell = false,
+	isPaymentPage = false,
 }: {
 	id: string;
 	imageUrl: string;
@@ -66,6 +67,7 @@ export const DefaultFlowSheet = ({
 	} | null>;
 	isCustomBreakupCard?: boolean;
 	isCrossSell?: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const { product } = useBookingCardCheckoutContext({
 		seatNumbers,
@@ -96,11 +98,12 @@ export const DefaultFlowSheet = ({
 							showTimeSection={showTimeSection}
 							stackedSeatsLayout
 							viewOnSwipesheet
+							isPayNowPage={isPaymentPage}
 						/>
 					</RenderOneOf>
 				</ItinerarySelection>
 			</TopSection>
-			<Conditional if={!isAirportTransfersFlow}>
+			<Conditional if={!isAirportTransfersFlow && !isPaymentPage}>
 				<SelectionContainer $hasDiscountSection={hasFeeDiscountSection}>
 					<PaxDetail
 						seatNumbers={seatNumbers}
@@ -114,7 +117,9 @@ export const DefaultFlowSheet = ({
 					/>
 				</SelectionContainer>
 			</Conditional>
-			<Conditional if={hasFeeDiscountSection && !isCrossSell}>
+			<Conditional
+				if={hasFeeDiscountSection && !isCrossSell && !isPaymentPage}
+			>
 				<DiscountContainer
 					$isAirportTransferFlow={isAirportTransfersFlow}
 				>

@@ -2442,6 +2442,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		FLEXIBLE_CANCELLATION_FEE: 'Flexible cancellation fee',
 		TICKETS_CONFIRMED:
 			'Your tickets are confirmed! To keep your booking safe, the tickets will be visible 24 hours before the experience start time.',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Your tickets are confirmed! The tickets will be visible after successful payment.',
 		PROTECTED_UNTIL: 'Protected until {0}',
 		UNSURE_TRAVEL_PLANS: 'Unsure of your travel plans?',
 		REFUND_GUARANTEED: '100% refund guaranteed',
@@ -2576,6 +2578,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 				},
 			],
 		},
+		BNPL_CHARGE_SCHEDULED:
+			'We tried charging your card on {0}, {1}, but the payment didn’t go through. While we’ll reschedule your booking, please ensure that you’re paying manually before {2} to avoid booking cancellation.',
 	},
 
 	COMPANY_DETAILS_CONTENT: {
@@ -3430,6 +3434,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		INVENTORY_FAILURE_HEADING: 'Your slot just sold out',
 		SELECT_CTA_TYPE: 'Find another slot',
 	},
+	PAY_NOW: {
+		HEADING: 'Pay now with',
+		BNPL_SAVED_CARD_TITLE: 'Card used to confirm your booking',
+		OTHER_PAYMENT_METHOD_TITLE: 'Other payment methods',
+		EXPIRES_ON: 'Expires on ',
+	},
 
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Meet at:',
@@ -3536,6 +3546,12 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
+	PAYMENT_DUE: 'Payment due',
+	VOUCHER_BNPL_PAY_NOW:
+		'We’ll charge your card <span class="emphasis">{0} on {1}, {2}</span> local time. Tap on <span class="emphasis">Pay now</span> if you’d like to settle early.',
+	SCHEDULE_PAYMENT_FAILED: 'Scheduled payment has failed',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Don\'t worry, you can avoid booking cancellation by paying before <span class="emphasis">{0}, {1}</span> local time.',
 };
 
 export const EN = {

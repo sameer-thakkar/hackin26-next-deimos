@@ -209,9 +209,36 @@ export interface IDexRedemptionDetail {
 	dexUrl: string;
 	venueDetails: IDexVenueDetails;
 }
+export type TBnplDetails = {
+	amount: {
+		value: number;
+		currencyCode: string;
+		currencyLocalSymbol: string;
+	};
+	scheduledCharge: {
+		timestampUTC: string;
+		timestampLocal: {
+			timestamp: string;
+			timezone: string;
+		};
+	};
+	status: 'SCHEDULED' | 'SUCCESSFUL';
+	isEligibleForPayNow: boolean;
+	chargeBeforeCancellationDeadlineHours: number;
+	isScheduledChargeInProgress: boolean;
+	chargeDeadline: {
+		timestampUTC: string;
+		timestampLocal: {
+			timestamp: string;
+			timezone: string;
+		};
+	};
+};
 
 export interface TVoucherData {
 	bookingDetails: {
+		secureItineraryID: string;
+		bnpl?: TBnplDetails;
 		status: BOOKING_STATUS;
 		extraInformationHtml: string;
 		additionalInfo: string;

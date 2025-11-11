@@ -16,6 +16,7 @@ import { strings } from 'Constants/strings';
 import lock from 'Static/svg/desktop/lock.svg';
 
 type TCheckoutBookButton = {
+	resetBookingResponseOnError?: boolean;
 	lang?: string;
 	onBookNowClick?: () => void;
 	bookButtonText?: string;
@@ -32,8 +33,10 @@ type TCheckoutBookButton = {
 	onPaymentCapture?: () => void;
 	maxPaxException?: string | null;
 	position?: 'Checkout Form' | 'Itinerary Card';
+	shouldRedirectToRetryPage?: boolean;
 };
 const CheckoutBookButton = ({
+	resetBookingResponseOnError = true,
 	lang,
 	onBookNowClick = () => null,
 	bookButtonText,
@@ -50,6 +53,7 @@ const CheckoutBookButton = ({
 	onPaymentCapture = () => null,
 	maxPaxException = null,
 	position = 'Checkout Form',
+	shouldRedirectToRetryPage = true,
 }: TCheckoutBookButton) => {
 	let bookingButtonText = bookButtonText || strings.CPCB_CONFIRM_N_PAY;
 	const { isButtonDisabled, isButtonLoading } = useGetButtonState();
@@ -80,6 +84,8 @@ const CheckoutBookButton = ({
 					validateRequest={validateBookingRequest}
 					getBookingRequest={getBookingRequest}
 					onPaymentCapture={onPaymentCapture}
+					shouldRedirectToRetryPage={shouldRedirectToRetryPage}
+					resetBookingResponseOnError={resetBookingResponseOnError}
 				/>
 			);
 
@@ -91,6 +97,7 @@ const CheckoutBookButton = ({
 					getBookingRequest={getBookingRequest}
 					onPaymentCapture={onPaymentCapture}
 					position={position}
+					resetBookingResponseOnError={resetBookingResponseOnError}
 				/>
 			);
 

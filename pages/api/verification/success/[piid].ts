@@ -1,12 +1,19 @@
+import redirectToLandingPage from 'src/html/redirect3DS';
+
 import {
 	getBookingFlowUrl,
 	getConfirmationPageDeepLink,
 } from 'Utils/bookingFlowUtils';
+import { getManageBookingUrl } from 'Utils/bookingUtils';
 import { confirmPayment } from 'Utils/paymentUtils';
 
-import { BOOKING_FLOW_STAGE, QUERY_PARAM } from 'Constants/constants';
+import { triggerItineraryRequest } from 'Thunks/itinerary';
 
-import redirectToLandingPage from '../../../../src/html/redirect3DS';
+import {
+	BOOKING_FLOW_STAGE,
+	POST_PAYMENT_REDIRECTION_TYPE,
+	QUERY_PARAM,
+} from 'Constants/constants';
 
 const appendQueryParam = (urlString: string, key: string, value: string) => {
 	try {
@@ -23,7 +30,7 @@ const appendQueryParam = (urlString: string, key: string, value: string) => {
 
 async function handler(req: any, res: any) {
 	const {
-		query: { piid: secureId, source },
+		query: { piid: secureId, source, redirect },
 	} = req;
 	const sessionId = req.query['cko-session-id'];
 	const status = 'success';
@@ -45,6 +52,12 @@ async function handler(req: any, res: any) {
 			confirmPaymentResponse?.failedResponse?.localizedMessage,
 		);
 		return res.send(redirectToLandingPage(finalFailureUrl));
+	}
+
+	if (redirect === POST_PAYMENT_REDIRECTION_TYPE.MANAGE_BOOKING) {
+		const itineraryDetails = await triggerItineraryRequest(secureId);
+		const redirectUrl = getManageBookingUrl({ itineraryDetails });
+		return res.send(redirectToLandingPage(redirectUrl));
 	}
 
 	let confirmationUrl = getBookingFlowUrl({

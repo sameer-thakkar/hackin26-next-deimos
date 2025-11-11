@@ -26,10 +26,11 @@ import {
 	ANALYTICS_PROPERTIES,
 	SELECTED_PAYMENT_TIME_OPTIONS,
 } from 'Constants/analytics';
-import type { TPaymentMethod } from 'Constants/constants';
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	ADYEN,
 	APPLE_PAY,
+	BNPL_SAVED_CARD_ID,
 	BOOKING_FLOW_TYPE,
 	COOKIE,
 	customEvents,
@@ -45,6 +46,7 @@ import {
 import { strings } from 'Constants/strings';
 
 import { sendException } from './coralogix/log';
+import { getItineraryDetailsFromBooking } from './bookingUtils';
 import { dispatchEvent } from './eventUtils';
 import { getPatchRequest, getPostRequest } from './fetchUtils';
 import fetch from './fetchWrapper';
@@ -514,6 +516,7 @@ export const handleBookingErrorState = async ({
 	err,
 	customAction,
 	shouldInvokeFailItinerary = true,
+	resetBookingResponse = true,
 }: {
 	bookingResponse: Record<string, any>;
 	bookingRequest: any;
@@ -522,6 +525,7 @@ export const handleBookingErrorState = async ({
 	err: any;
 	customAction?: () => void;
 	shouldInvokeFailItinerary?: boolean;
+	resetBookingResponse?: boolean;
 }) => {
 	try {
 		const secureId = bookingResponse?.secureId;
@@ -540,19 +544,21 @@ export const handleBookingErrorState = async ({
 			},
 		});
 	} finally {
-		dispatch(
-			setBookingId({
-				id: bookingRequest.id,
-				json: bookingResponse,
-				resetBookingId: true,
-			}),
-		);
-		dispatch(
-			setBookingResponseData({
-				id: bookingRequest.id,
-				resetBookingResponse: true,
-			}),
-		);
+		if (resetBookingResponse) {
+			dispatch(
+				setBookingId({
+					id: bookingRequest.id,
+					json: bookingResponse,
+					resetBookingId: true,
+				}),
+			);
+			dispatch(
+				setBookingResponseData({
+					id: bookingRequest.id,
+					resetBookingResponse: true,
+				}),
+			);
+		}
 		dispatch(handleBookingError({ err, bookingRequest }));
 		customAction?.();
 	}
@@ -746,12 +752,16 @@ export const getPaymentSectionHeading = ({
 	hasOnlySinglePaymentMethod,
 	isReserveNowPayLaterSelected,
 	isRetryFlow,
+	isPayNowPage,
 }: {
 	hasOnlySinglePaymentMethod?: boolean;
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryFlow?: boolean;
+	isPayNowPage?: boolean;
 }): string => {
 	switch (true) {
+		case isPayNowPage:
+			return strings.PAY_NOW.HEADING;
 		case isReserveNowPayLaterSelected:
 			return strings.RESERVE_NOW_PAY_LATER.PAYMENT_HEADING;
 		case hasOnlySinglePaymentMethod:
@@ -761,6 +771,34 @@ export const getPaymentSectionHeading = ({
 		default:
 			return strings.CHECKOUT_PAGE.SELECT_PAYMENT_OPTION;
 	}
+};
+
+export const getBnplSavedCard = (
+	state: any,
+	paymentGatewayType: TPaymentGatewayType,
+) => {
+	const itineraryDetails = getItineraryDetailsFromBooking(state);
+	const cardDetails: {
+		cardType: string;
+		brand: string;
+		lastFourDigits: string;
+		expiryMonth: number;
+		expiryYear: number;
+		country: string;
+	} = itineraryDetails?.cardDetails;
+	if (!cardDetails || !cardDetails?.lastFourDigits) return null;
+	return {
+		cardType: cardDetails?.cardType,
+		cardScheme: cardDetails?.brand,
+		lastFourDigits: cardDetails?.lastFourDigits,
+		expiryMonth: cardDetails?.expiryMonth,
+		expiryYear: cardDetails?.expiryYear,
+		country: cardDetails?.country,
+		id: BNPL_SAVED_CARD_ID,
+		displayName: 'BNPL Saved Card',
+		isCvvRequired: false,
+		paymentGatewayType,
+	};
 };
 
 /**

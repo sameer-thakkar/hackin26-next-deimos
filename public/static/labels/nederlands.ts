@@ -2303,6 +2303,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		ONLY_PERCENTAGE_OF_TOTAL: 'Slechts {0}% van de totale prijs',
 		CHOSEN_BY_TRAVELERS: ' Gekozen door honderden reizigers vorige week',
 		HEADOUT_PROTECTS: 'headout BESCHERMT',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Je tickets zijn bevestigd! Je kunt ze zien na betaling.',
 	},
 	CHOOSE_OPTION: 'Kies een optie',
 	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
@@ -2329,6 +2331,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	OPTIONS: 'Opties',
 	MEETING_POINT: 'Ontmoetingspunt',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'We hebben geprobeerd je kaart te belasten op {0}, {1}, maar de betaling is niet gelukt. We plannen je boeking opnieuw in, maar zorg ervoor dat je handmatig betaalt vóór {2} om te voorkomen dat de boeking wordt geannuleerd.',
 		BOOK_NOW_PAY_LATER: 'Boek nu, betaal later',
 		CANCEL_BEFORE:
 			'Reserveer je plek, betaal vandaag nog niks en annuleer gratis tot {0} uur voor de ervaring.',
@@ -3321,4 +3325,16 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	CURRENCY_TOOLTIP:
 		'Je bekijkt de prijzen in USD ($). Wissel hier van valuta.',
+	PAY_NOW: {
+		HEADING: 'Nu betalen met',
+		BNPL_SAVED_CARD_TITLE: 'Kaart gebruikt om je boeking te bevestigen',
+		OTHER_PAYMENT_METHOD_TITLE: 'Andere betaalmethoden',
+		EXPIRES_ON: 'Vervalt op ',
+	},
+	PAYMENT_DUE: 'Te betalen bedrag',
+	VOUCHER_BNPL_PAY_NOW:
+		'We rekenen <span class="emphasis">{0} op {1}, {2}</span> lokale tijd van je kaart af. Tik op <span class="emphasis">Nu betalen</span> als je het bedrag eerder wilt betalen.',
+	SCHEDULE_PAYMENT_FAILED: 'De geplande betaling is mislukt.',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Geen zorgen, je kunt annulering van je boeking voorkomen als je voor <span class="emphasis">{0}, {1}</span> lokale tijd betaalt.',
 };

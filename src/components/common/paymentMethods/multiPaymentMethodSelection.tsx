@@ -41,6 +41,7 @@ import {
 import { onEnterKeyPress } from 'Utils/gen';
 import { modifyPaymentMethodsParams } from 'Utils/paymentMethods/modifyPaymentMethod';
 import {
+	getBnplSavedCard,
 	getCustomPaymentFieldLabel,
 	getPaymentMethodDisplayName,
 	getPaymentMethodInfo,
@@ -60,7 +61,7 @@ import {
 	SELECTED_PAYMENT_TIME_OPTIONS,
 	TRIGGERED_BY,
 } from 'Constants/analytics';
-import type { TPaymentMethod } from 'Constants/constants';
+import type { TPaymentGatewayType, TPaymentMethod } from 'Constants/constants';
 import {
 	DROPDOWN_TYPES,
 	PAYMENT_GATEWAY_TYPE,
@@ -78,7 +79,7 @@ import {
 } from '../affirmPromotionalMessages';
 import { RadioButton } from '../radioButton';
 
-const StyledPaymentMethodCard = styled.div<{
+export const StyledPaymentMethodCard = styled.div<{
 	isSelected?: boolean;
 	$hasOnlySinglePaymentMethod?: boolean;
 	$decreaseOpacity?: boolean;
@@ -177,7 +178,7 @@ const StyledPaymentMethodCard = styled.div<{
 	}
 `;
 
-const StyledPaymentMethodsWrapper = styled.div<{ $isRetryFlow?: boolean }>`
+const StyledPaymentMethodsWrapper = styled.div<{ $removeTopMargin?: boolean }>`
 	margin-top: 6.25rem;
 	display: flex;
 	flex-direction: column;
@@ -187,10 +188,10 @@ const StyledPaymentMethodsWrapper = styled.div<{ $isRetryFlow?: boolean }>`
 		margin-top: 2rem;
 	}
 
-	${({ $isRetryFlow }) => $isRetryFlow && `margin-top: 0;`}
+	${({ $removeTopMargin }) => $removeTopMargin && `margin-top: 0;`}
 `;
 
-const otherPaymentMethodStyles = {
+export const otherPaymentMethodStyles = {
 	container: css({
 		display: 'flex',
 		flexDirection: 'column',
@@ -247,6 +248,8 @@ type Props = {
 	userInputCvv?: string;
 	isReserveNowPayLaterSelected?: boolean;
 	isRetryFlow?: boolean;
+	isPayNowPage?: boolean;
+	showBnplSavedCard?: boolean;
 };
 
 export const PAYMENT_METHOD_ICONS = {
@@ -331,13 +334,13 @@ const MultiPaymentMethodSelection = ({
 	selectedSavedCardId,
 	userInputCvv,
 	isRetryFlow,
+	isPayNowPage,
+	showBnplSavedCard,
 }: Props) => {
 	const [cardKey, setCardKey] = useState<number>(Date.now());
 	const isCheckoutFlowSDKEnabledForCard = useSelector(
 		hasCheckoutFlowSDKEnabledForCard,
 	);
-
-	const user = useSelector((state: any) => getUser(state));
 
 	const availablePaymentMethods = getPaymentOptions(
 		supportedPaymentMethods,
@@ -347,6 +350,13 @@ const MultiPaymentMethodSelection = ({
 		supportedPaymentMethods,
 		paymentMethod: selectedPaymentMethod ?? null,
 	});
+	const { user, bnplSavedCard } = useSelector((state: any) => ({
+		user: getUser(state),
+		bnplSavedCard: getBnplSavedCard(
+			state,
+			paymentMethodInfo?.paymentGatewayType as TPaymentGatewayType,
+		),
+	}));
 	const isSaveCardEnabled = useIsSaveCardEnabled();
 
 	const hasOnlySinglePaymentMethod = availablePaymentMethods?.length === 1;
@@ -678,14 +688,16 @@ const MultiPaymentMethodSelection = ({
 	};
 
 	const showLabelForOtherPaymentMethod =
-		isSaveCardEnabled &&
-		!!savedCards?.length &&
-		supportedPaymentMethods?.some(
-			method =>
-				method?.paymentMethod === PAYMENT_METHOD.CARD &&
-				method?.paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT,
-		) &&
-		!!user;
+		(isPayNowPage ? bnplSavedCard : false) ||
+		(isSaveCardEnabled &&
+			!!savedCards?.length &&
+			supportedPaymentMethods?.some(
+				method =>
+					method?.paymentMethod === PAYMENT_METHOD.CARD &&
+					method?.paymentGatewayType ===
+						PAYMENT_GATEWAY_TYPE.CHECKOUT,
+			) &&
+			!!user);
 
 	const labelToShowForOtherPaymentMethod =
 		hasOnlySinglePaymentMethod &&
@@ -720,6 +732,8 @@ const MultiPaymentMethodSelection = ({
 				isRetryFlow={isRetryFlow}
 				onSelectSavedCard={onSelectSavedCard}
 				cardKey={cardKey}
+				isPayNowPage={isPayNowPage}
+				showBnplSavedCard={showBnplSavedCard}
 			/>
 		);
 	}
@@ -727,7 +741,7 @@ const MultiPaymentMethodSelection = ({
 	return (
 		<StyledPaymentMethodsWrapper
 			id={PAYMENT_METHODS_CONTAINER_ID}
-			$isRetryFlow={isRetryFlow}
+			$removeTopMargin={isRetryFlow || isPayNowPage}
 		>
 			<div
 				className={css({
@@ -746,6 +760,7 @@ const MultiPaymentMethodSelection = ({
 						hasOnlySinglePaymentMethod,
 						isReserveNowPayLaterSelected,
 						isRetryFlow,
+						isPayNowPage,
 					})}
 				</Text>
 				<Conditional if={isReserveNowPayLaterSelected}>
@@ -767,14 +782,23 @@ const MultiPaymentMethodSelection = ({
 					gap: '2rem',
 				})}
 			>
+				<Conditional if={bnplSavedCard && showBnplSavedCard}>
+					<DesktopSavedCardSelection
+						savedCards={[bnplSavedCard] as unknown as TSavedCard[]}
+						setCardForPayment={onSelectSavedCard}
+						selectedSavedCardId={selectedSavedCardId}
+						isBnplSavedCard
+						title={strings.PAY_NOW.BNPL_SAVED_CARD_TITLE}
+					/>
+				</Conditional>
 				<DesktopSavedCardSelection
 					savedCards={savedCards ?? []}
 					setCardForPayment={onSelectSavedCard}
 					selectedSavedCardId={selectedSavedCardId}
 					userInputCvv={userInputCvv ?? ''}
 					onEnterCvv={onEnterCvv}
+					title={strings.SAVED_CARDS.TITLE}
 				/>
-
 				<div className={otherPaymentMethodStyles.container}>
 					<Conditional if={showLabelForOtherPaymentMethod}>
 						<Text

@@ -26,11 +26,13 @@ export const ItinerarySelectionDetailsWithCard = ({
 	seatNumbers,
 	showTimeSection = true,
 	showOldDateLayout = false,
+	isPaymentPage = false,
 }: {
 	id: string;
 	seatNumbers?: string[];
 	showTimeSection?: boolean;
 	showOldDateLayout?: boolean;
+	isPaymentPage?: boolean;
 }) => {
 	const { selectedDate, pricing } = useBookingCardCheckoutContext({
 		seatNumbers,
@@ -58,6 +60,7 @@ export const ItinerarySelectionDetailsWithCard = ({
 					id={id}
 					showTimeSection={showTimeSection}
 					showDateSection={showOldDateLayout}
+					isPayNowPage={isPaymentPage}
 				/>
 			</div>
 		</div>

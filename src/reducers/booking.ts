@@ -1021,6 +1021,25 @@ export const bookings = (state: any = {}, action: any) => {
 				[id]: booking,
 			};
 		}
+		case ActionTypes.SET_PAYMENT_RESPONSE_DATA: {
+			const { id, paymentResponse } = action;
+			let booking = state?.[id];
+			if (booking) {
+				booking = {
+					...booking,
+					bookingResponse: {
+						...(booking?.bookingResponse || {}),
+						...paymentResponse,
+					},
+				};
+			} else {
+				throw new Error('Booking object not set');
+			}
+			return {
+				...state,
+				[id]: booking,
+			};
+		}
 		case ActionTypes.SET_BOOKING_ID: {
 			const { id, bookingResponse, resetBookingId = false } = action;
 			let booking = state?.[id];

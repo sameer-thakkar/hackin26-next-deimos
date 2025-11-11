@@ -38,7 +38,7 @@ describe('BiLinkBanner Component', () => {
 			'/apps',
 			'/recommendations',
 			'/choose-alternative',
-			'/retry-payment',
+			'/payment/retry',
 		];
 
 		excludedRoutes.forEach(route => {

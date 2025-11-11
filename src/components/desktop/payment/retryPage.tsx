@@ -192,17 +192,25 @@ export const RetryPayment = ({
 							}
 							isRetryPage
 						/>
-						<PaymentMethods
-							paymentMethod={paymentMethod}
-							setPaymentMethod={setPaymentMethod}
-							forceValidate={forceValidate}
-							isDesktop
-							savedCardDetails={savedCardDetails}
-							setSavedCardDetails={setSavedCardDetails}
-							getBookingRequest={getBookingRequest}
-							onStageChange={onStageChange}
-						/>
-						<TotalPayable />
+						<div
+							className={css({
+								marginBottom: 'space.16',
+								marginTop: 'space.32',
+							})}
+						>
+							<PaymentMethods
+								paymentMethod={paymentMethod}
+								setPaymentMethod={setPaymentMethod}
+								forceValidate={forceValidate}
+								isDesktop
+								savedCardDetails={savedCardDetails}
+								setSavedCardDetails={setSavedCardDetails}
+								getBookingRequest={getBookingRequest}
+								onStageChange={onStageChange}
+								isRetryFlow
+							/>
+						</div>
+						<TotalPayable id={id} />
 						<Conditional if={showTermsSection}>
 							<div className={termsSectionLayout}>
 								<TermsSection
@@ -253,6 +261,7 @@ export const RetryPayment = ({
 										paymentMethod ===
 										PAYMENT_METHOD.PAYPAL_PAY_LATER
 									}
+									shouldRedirectToRetryPage={false}
 								/>
 								<Button
 									as='button'
@@ -293,6 +302,7 @@ export const RetryPayment = ({
 							onCancelBooking={() =>
 								cancelBooking('Cancel Booking')
 							}
+							shouldRedirectToRetryPage={false}
 						/>
 					</div>
 				</div>

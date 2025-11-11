@@ -2034,6 +2034,8 @@ export const DA = {
 		ONLY_PERCENTAGE_OF_TOTAL: 'Kun {0} % af den samlede pris',
 		CHOSEN_BY_TRAVELERS: 'Valgt af hundreder af rejsende sidste uge',
 		HEADOUT_PROTECTS: 'headout BESKYTTER',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Dine billetter er bekræftet! Billetterne er synlige efter gennemført betaling.',
 	},
 	TRUST_TOOLTIP_HEADER: 'Hvordan indsamler vi anmeldelser?',
 	TRUST_TOOLTIP_CONTENT:
@@ -2076,6 +2078,8 @@ export const DA = {
 	},
 	MEETING_POINT: 'Mødested',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Vi prøvede at trække beløbet på dit kort {0} kl. {1}. Betalingen mislykkedes. Vi ombooker din booking, men du skal sørge for manuel betaling inden {2} for at undgå annullering af bookingen.',
 		BOOK_NOW_PAY_LATER: 'Book nu, betal senere',
 		CANCEL_BEFORE:
 			'Book din plads uden at betale noget i dag, og afbestil gratis op til {0} timer før oplevelsen.',
@@ -2295,4 +2299,17 @@ export const DA = {
 		SELECT_CTA_TYPE: 'Find et andet tidspunkt',
 	},
 	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Skift valuta her.',
+
+	PAY_NOW: {
+		HEADING: 'Betal nu med',
+		BNPL_SAVED_CARD_TITLE: 'Kort anvendt til at bekræfte din booking',
+		OTHER_PAYMENT_METHOD_TITLE: 'Andre betalingsmetoder',
+		EXPIRES_ON: 'Udløber ',
+	},
+	PAYMENT_DUE: 'Forfalden betaling',
+	VOUCHER_BNPL_PAY_NOW:
+		'Vi trækker <span class="emphasis">{0}, {1}</span> den <span class="emphasis">{1}</span> kl. <span class="emphasis">{2}</span> lokal tid på dit kort. Tryk på <span class="emphasis">Betal nu</span>, hvis du vil betale før tid.',
+	SCHEDULE_PAYMENT_FAILED: 'Planlagt betaling mislykkedes',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Bare rolig, du kan undgå at annullere din booking ved at betale før <span class="emphasis">{0}, {1}</span> lokal tid.',
 };

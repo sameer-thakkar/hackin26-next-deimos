@@ -2066,6 +2066,8 @@ export const PL = {
 		CHOSEN_BY_TRAVELERS:
 			'Wybrane przez setki podróżników w zeszłym tygodniu',
 		HEADOUT_PROTECTS: 'headout CHRONI',
+		TICKETS_CONFIRMED_WITH_BNPL:
+			'Twoje bilety są potwierdzone! Będą one widoczne po dokonaniu płatności.',
 	},
 	TRUST_TOOLTIP_HEADER: 'Jak zbieramy recenzje?',
 	TRUST_TOOLTIP_CONTENT:
@@ -2115,6 +2117,8 @@ export const PL = {
 	},
 	MEETING_POINT: 'Punkt spotkania',
 	RESERVE_NOW_PAY_LATER: {
+		BNPL_CHARGE_SCHEDULED:
+			'Próbowaliśmy obciążyć Twoją kartę {0} o {1}, ale płatność nie powiodła się. Przełożymy Twoją rezerwację, jednak prosimy o ręczne dokonanie płatności przed {2}, aby uniknąć anulowania.',
 		BOOK_NOW_PAY_LATER: 'Rezerwuj teraz, zapłać później',
 		CANCEL_BEFORE:
 			'Zarezerwuj miejsce, nic dziś nie płacąc, i anuluj za darmo do {0} godz. przed aktywnością.',
@@ -2408,6 +2412,18 @@ export const PL = {
 		SELECT_CTA_TYPE: 'Znajdź inny przedział czasowy',
 	},
 	CURRENCY_TOOLTIP: 'Widzisz ceny w USD ($). Zmień walutę tutaj.',
+	PAY_NOW: {
+		HEADING: 'Zapłać teraz za pomocą',
+		BNPL_SAVED_CARD_TITLE: 'Karta użyta do potwierdzenia rezerwacji',
+		OTHER_PAYMENT_METHOD_TITLE: 'Inne sposoby płatności',
+		EXPIRES_ON: 'Wygasa ',
+	},
+	PAYMENT_DUE: 'Do zapłaty',
+	VOUCHER_BNPL_PAY_NOW:
+		'Obciążymy kartę opłatą w wysokości <span class="emphasis">{0}, {1}</span> w dniu <span class="emphasis">{1}</span> o godz. <span class="emphasis">{2}</span> lokalnego czasu. Stuknij <span class="emphasis">Zapłać teraz</span>, jeśli chcesz uiścić płatność wcześniej.',
+	SCHEDULE_PAYMENT_FAILED: 'Zaplanowane pobranie płatności nie powiodło się',
+	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
+		'Nie przejmuj się, możesz uniknąć anulowania rezerwacji, uiszczając płatność do <span class="emphasis">{0}, {1}</span> lokalnego czasu.',
 	BEST_KEPT_SECRETS: 'Najlepiej strzeżone tajemnice, ciii...',
 	BUCKET_LIST_EXPERIENCES: 'Jedyne w swoim rodzaju wycieczki',
 	COMBOS_EQUAL_PAX_ERROR:

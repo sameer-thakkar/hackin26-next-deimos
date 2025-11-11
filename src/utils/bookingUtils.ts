@@ -66,6 +66,7 @@ import {
 import { read } from 'Utils/sessionStoreUtil';
 import { capitalizeFirstLetter } from 'Utils/stringUtils';
 
+import { type TItineraryDetails } from 'Thunks/itinerary';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
@@ -73,6 +74,7 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
 	BOOKING_FLOW_TYPE,
+	BOOKING_TYPE,
 	COOKIE,
 	DAY_MONTH_DATE_YEAR_FORMAT,
 	DE_TIME_SUFFIX,
@@ -1509,6 +1511,7 @@ export const getBookingData = ({
 	securityParam,
 	shouldAllowPaymentRetryRedirect,
 	paymentGatewayType,
+	bookingType,
 }: any) => {
 	const booking = bookings[product?.id];
 	const pricing = pricingMap[product?.id];
@@ -1530,7 +1533,9 @@ export const getBookingData = ({
 		paymentMethod === PAYMENT_METHOD.CARD
 			? THREE_DS_REDIRECT_TYPE.FAILURE
 			: paymentMethod;
-	const isRetryPaymentPage = window?.location.href.includes('/retry-payment');
+	const isRetryPaymentPage = window?.location.href.includes('/payment/retry');
+	const isPaymentPage =
+		window?.location.href.includes('/payment') && !isRetryPaymentPage;
 	const redirectUrlFromCookie = isRetryPaymentPage
 		? Cookies.get(COOKIE.RETRY_PAYMENT_FAILURE_URL)
 		: null;
@@ -1542,6 +1547,7 @@ export const getBookingData = ({
 		shouldAllowPaymentRetryRedirect &&
 		!isRnplBooking &&
 		paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT &&
+		!isPaymentPage &&
 		(paymentMethod === PAYMENT_METHOD.IDEAL ||
 			paymentMethod === PAYMENT_METHOD.CARD)
 	) {
@@ -1568,25 +1574,40 @@ export const getBookingData = ({
 		redirectUrl.searchParams.delete('_gl');
 		redirectUrl.searchParams.delete(QUERY_PARAM.REDIRECT_RESULT);
 	}
-
 	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);
+
+	let threeDSFailureRedirectUrl = redirectUrl.toString();
+	if (redirectDirectlyToPaymentRetry) {
+		threeDSFailureRedirectUrl = `${
+			window.location.origin
+		}/${language.toLowerCase()}/payment/retry/{secureId}/?${
+			QUERY_PARAM.REDIRECT
+		}=${redirectType}`;
+	}
+	if (isPaymentPage) {
+		threeDSFailureRedirectUrl = `${
+			window.location.origin
+		}/${language.toLowerCase()}/payment/{secureId}/?${
+			QUERY_PARAM.REDIRECT
+		}=${redirectType}`;
+	}
+
 	const paymentDetails = {
 		cardDetails:
 			paymentMethod === PAYMENT_METHOD.CARD && finalPrice !== 0
 				? paymentInfo
 				: null,
 		type:
-			booking?.isReserveNowPayLaterSelected && finalPrice !== 0
-				? 'PAYLATER_CARD_VERIFICATION'
-				: 'BOOKING',
+			bookingType ??
+			(booking?.isReserveNowPayLaterSelected && finalPrice !== 0
+				? BOOKING_TYPE.PAYLATER_CARD_VERIFICATION
+				: BOOKING_TYPE.BOOKING),
 		paymentGateway,
 		paymentMethod,
 		usingHeadoutWalletPay: true,
 		couponCode,
 		externalPaymentSourceInfo,
-		threeDSFailureRedirectUrl: redirectDirectlyToPaymentRetry
-			? `${window.location.origin}/retry-payment/{secureId}/?${QUERY_PARAM.REDIRECT}=${redirectType}`
-			: redirectUrl.toString(),
+		threeDSFailureRedirectUrl,
 		browserInfo: browserInfo ?? null,
 		...(billableCurrencyCode !== userBillableCurrencyCode &&
 			userBillableCurrencyCode &&
@@ -2451,6 +2472,52 @@ export const shouldTriggerDateAnimation = (
 			selectedTourDate
 		);
 	});
+
+export const getItineraryDetailsFromBooking = (state: any) => {
+	return (Object.values(state.bookings || {})?.[0] as any)?.itineraryDetails;
+};
+
+export const getManageBookingUrl = ({
+	itineraryDetails,
+	host,
+	lang,
+}: {
+	itineraryDetails: TItineraryDetails;
+	host?: string;
+	lang?: string;
+}) => {
+	const hostPrefix = host ? `https://${host}` : '';
+	const langPrefix = lang ? `/${lang}` : '';
+	const routePrefix = `${hostPrefix}${langPrefix}`;
+	const bookings = itineraryDetails.bookings;
+	let email = null,
+		bookingId = null,
+		secureId = null;
+	if (bookings && bookings.length > 0) {
+		const bookingUserFields = bookings[0].bookingUserFields;
+		secureId = bookings[0].secureId;
+		if (Array.isArray(bookingUserFields) && bookingUserFields.length > 0) {
+			const userFields = bookingUserFields[0];
+			if (Array.isArray(userFields)) {
+				const emailField = userFields.find(
+					(field: any) =>
+						field &&
+						(field.name === 'Email' ||
+							(field.tourUserFieldType &&
+								field.tourUserFieldType.name === 'EMAIL')),
+				);
+				if (emailField && emailField.value) {
+					email = emailField.value;
+					bookingId = emailField.bookingId;
+				}
+			}
+		}
+	}
+	if (!email || !bookingId || !secureId) {
+		return null;
+	}
+	return `${routePrefix}/manage-booking?bookingId=${bookingId}&emailId=${email}&secureBookingId=${secureId}`;
+};
 
 // Resolving the earliest date for "fromDate" and the utmost date for "toDate".
 export const getDateRangeForCombos = (tours: any[]) => {

@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 import classNames from 'classnames';
@@ -7,7 +6,6 @@ import classNames from 'classnames';
 import { isBookingFlowPage } from 'Utils/bookingFlowUtils';
 import { deseparatelyGetDomEl } from 'Utils/gen';
 import PlatformUtils from 'Utils/platformUtils';
-import { getCurrentCityCode } from 'Utils/stateUtils';
 import {
 	doesCurrentRouteIncludeString,
 	getLocationObjectFromRouter,
@@ -47,7 +45,7 @@ const shouldHideDesktopHeader = ({ currentPage, location }: any) =>
 		location,
 	) ||
 	doesCurrentRouteIncludeString('supply-partner', location) ||
-	doesCurrentRouteIncludeString('/payment/payment-proof', location);
+	doesCurrentRouteIncludeString('/payment/', location);
 
 const getOptions = (isDesktop: boolean) => ({
 	rootMargin: isDesktop ? '-130px 0px 0px 0px' : '-30px 0px 0px 0px',
@@ -58,7 +56,6 @@ const CommonHeader = (props: any) => {
 		router: { query, pathname, asPath },
 		currentPage,
 	} = props;
-	const cityCode = useSelector(state => getCurrentCityCode(state));
 	const location = getLocationObjectFromRouter(query, pathname, asPath);
 	const { lang = 'en' } = query;
 

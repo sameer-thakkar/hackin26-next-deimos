@@ -209,9 +209,9 @@ const Calendar = ({
 	);
 
 	// @ts-expect-error TS(7006): Parameter 'date' implicitly has an 'any' type.
-	const sendDateSelectedEvent = (date, type, isMinPrice) => {
+	const sendDateSelectedEvent = (date, type, isMinPrice, price, currency) => {
 		if (trackDateSelected) {
-			trackDateSelected({ date, tourId, id });
+			trackDateSelected({ date, tourId, id, price, currency });
 		}
 		if (trackCalendarDateSelected)
 			trackEvent({
@@ -243,7 +243,13 @@ const Calendar = ({
 		if (selectedDateAsString === fullDateAsString && !showTimeSlots) {
 			closeCalendar({ isDelayed: !isSeatmap });
 		} else if (priceTag) {
-			sendDateSelectedEvent(date, type, isMinPrice);
+			sendDateSelectedEvent(
+				date,
+				type,
+				isMinPrice,
+				priceTag?.price,
+				priceTag?.currency,
+			);
 
 			if (isCombo) {
 				changeTourDate({ id, date, tourId }, true);
