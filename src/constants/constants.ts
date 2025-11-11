@@ -767,8 +767,6 @@ export const SEO_INDEXABLE_LANGUAGE_CODES = [
 	'es',
 	'pt',
 	'nl',
-	'ru',
-	'pl',
 ];
 
 export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
@@ -777,7 +775,9 @@ export const SEO_NON_INDEXABLE_LANGUAGE_CODES = [
 	// 'zh-hans',
 	// 'zh-hant',
 	'ar',
+	'pl',
 	'id',
+	'ru',
 	'da',
 	'no',
 	'ro',
@@ -790,17 +790,7 @@ export const ACTIVE_LANGUAGE_CODES = [
 	...SEO_NON_INDEXABLE_LANGUAGE_CODES,
 ];
 
-export const LANGUAGE_SORT_ORDER = [
-	'en',
-	'es',
-	'fr',
-	'it',
-	'de',
-	'pt',
-	'nl',
-	'pl',
-	'ru',
-];
+export const LANGUAGE_SORT_ORDER = ['en', 'es', 'fr', 'it', 'de', 'pt', 'nl'];
 
 export const CALENDAR = {
 	GOOGLE: 'GOOGLE',
@@ -1475,8 +1465,6 @@ export const PRISMIC_LOCALE_MAP = {
 	fr: 'fr-fr',
 	pt: 'pt-pt',
 	nl: 'nl-nl',
-	pl: 'pl-pl',
-	ru: 'ru-ru',
 	de: 'de-de',
 	ja: 'ja-jp',
 	'zh-hans': 'zh-cn',
@@ -1866,8 +1854,6 @@ export const LOCALE_MAP = {
 	it: 'it_IT',
 	nl: 'nl_NL',
 	pt: 'pt_PT',
-	ru: 'ru_RU',
-	pl: 'pl_PL',
 };
 
 export const APPLE_SIGN_IN = {
@@ -2020,8 +2006,6 @@ export const STUDENTBEANS_CONNECT_LINK = {
 	// We will use en for PT and NL because localisation is tied to the territories we sign up for.
 	pt: 'https://connect.studentbeans.com/v4/headout/us',
 	nl: 'https://connect.studentbeans.com/v4/headout/us',
-	pl: 'https://connect.studentbeans.com/v4/headout/us',
-	ru: 'https://connect.studentbeans.com/v4/headout/us',
 };
 
 export const PARTNERS_IMAGES = {
@@ -2265,7 +2249,6 @@ export const ADYEN = {
 		ar: 'ar',
 		ko: 'ko-KR',
 		pl: 'pl-PL',
-		ru: 'ru-RU',
 	},
 	FIELD_TYPE: {
 		CARD_NUMBER: 'encryptedCardNumber',

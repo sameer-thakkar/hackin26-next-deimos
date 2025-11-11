@@ -169,10 +169,8 @@ const loadForDesktop = async (ctx: any) => {
 	const host = getHost(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = encodeURI(
-			decodeURI(normalizeUrl(currentUrlPath)),
-		);
-		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctLangUrl));
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
 
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
 			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
@@ -322,12 +320,9 @@ const loadForMobile = async (ctx: any) => {
 	const { noIndex } = citiesMap?.[cityCode] || {};
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = encodeURI(
-			decodeURI(normalizeUrl(currentUrlPath)),
-		);
-		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctLangUrl));
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
 
-		// Canonical redirect fix for utf8 (Cyrillic etc) slugs
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
 			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
 		}

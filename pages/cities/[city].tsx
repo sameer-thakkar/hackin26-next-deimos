@@ -186,10 +186,8 @@ CityPage.getInitialProps = async (ctx: any) => {
 	const isBot = checkIfBot(store.getState());
 
 	if (correctLangUrl && currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = encodeURI(
-			decodeURI(normalizeUrl(currentUrlPath)),
-		);
-		const normalizedCorrectUrl = encodeURI(normalizeUrl(correctLangUrl));
+		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
 
 		if (normalizedCurrentPath !== normalizedCorrectUrl) {
 			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
