@@ -86,7 +86,11 @@ const VariantDescriptors = ({
 			>
 				{/* Cancellation Descriptor */}
 				<Conditional if={Boolean(cancellable)}>
-					<Box as='li' className={rowStyles}>
+					<Box
+						as='li'
+						className={rowStyles}
+						data-qa-marker='variant-descriptors-cancellation-descriptor'
+					>
 						<Icon
 							svg={SvgShieldTickFilled}
 							width={12}
@@ -162,7 +166,11 @@ const VariantDescriptors = ({
 				<Conditional
 					if={Boolean(durationDescriptor) && showDurationDescriptor}
 				>
-					<Box as='li' className={rowStyles}>
+					<Box
+						as='li'
+						className={rowStyles}
+						data-qa-marker='variant-descriptors-duration-descriptor'
+					>
 						<Icon
 							svg={Clock}
 							width={12}
@@ -188,7 +196,11 @@ const VariantDescriptors = ({
 						)
 					}
 				>
-					<Box as='li' className={rowStyles}>
+					<Box
+						as='li'
+						className={rowStyles}
+						data-qa-marker='variant-descriptors-meeting-point-descriptor'
+					>
 						<Icon
 							svg={Location}
 							width={12}

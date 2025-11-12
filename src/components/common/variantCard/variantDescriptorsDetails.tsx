@@ -36,6 +36,7 @@ const DetailsRow = ({
 	iconColor,
 	iconBackgroundColor,
 	isDescriptionPrimary = false,
+	descriptorType,
 }: {
 	icon: any;
 	iconColor?: string;
@@ -43,6 +44,7 @@ const DetailsRow = ({
 	label: string;
 	description?: string | null;
 	isDescriptionPrimary?: boolean;
+	descriptorType: string;
 }) => (
 	<Box as='li' className={css({ display: 'flex', gap: 'space.8' })}>
 		<Box
@@ -83,14 +85,14 @@ const DetailsRow = ({
 						? 'semantic.text.grey.3'
 						: 'semantic.text.grey.2'
 				}
-				data-qa-marker='rnpl-descriptor-modal-heading'
+				data-qa-marker={`${descriptorType}-descriptor-modal-heading`}
 			>
 				{label}
 			</Text>
 			<Conditional if={Boolean(description)}>
 				<Text
 					as='span'
-					data-qa-marker='rnpl-descriptor-modal-description'
+					data-qa-marker={`${descriptorType}-descriptor-modal-description`}
 					textStyle={
 						isDescriptionPrimary
 							? 'ui.label.medium.heavy'
@@ -167,6 +169,7 @@ const MeetingPointRow = ({
 						as='span'
 						textStyle='ui.label.medium.heavy'
 						color='semantic.text.grey.2'
+						data-qa-marker='pickup-descriptor-modal-heading'
 					>
 						{strings?.PICKUP_AVAILABLE}
 					</Text>
@@ -174,6 +177,7 @@ const MeetingPointRow = ({
 						as='span'
 						textStyle='ui.label.small'
 						color='semantic.text.grey.3'
+						data-qa-marker='pickup-descriptor-modal-description'
 					>
 						{strings?.PICKUP_DESCRIPTION}
 					</Text>
@@ -190,6 +194,7 @@ const MeetingPointRow = ({
 						as='span'
 						textStyle='ui.label.medium.heavy'
 						color='semantic.text.grey.2'
+						data-qa-marker='meeting-point-descriptor-modal-heading'
 					>
 						{strings?.MEETING_POINT}
 					</Text>
@@ -197,6 +202,7 @@ const MeetingPointRow = ({
 						as='span'
 						textStyle='ui.label.small'
 						color='semantic.text.grey.3'
+						data-qa-marker='meeting-point-descriptor-modal-description'
 					>
 						{strings?.MEETING_POINT_DETAILS}
 					</Text>
@@ -426,6 +432,7 @@ const Content = ({
 						iconColor='semantic.surface.dark.success.1'
 						iconBackgroundColor='semantic.surface.light.success.1'
 						description={cancelableDescriptor}
+						descriptorType='cancellation'
 					/>
 				</Conditional>
 
@@ -440,6 +447,7 @@ const Content = ({
 							strings?.BNPL_DESCRIPTION,
 							cancellableUpToHours,
 						)}
+						descriptorType='rnpl'
 					/>
 				</Conditional>
 
@@ -453,6 +461,7 @@ const Content = ({
 						iconBackgroundColor='semantic.surface.light.warning'
 						description={durationDescriptor ?? ''}
 						isDescriptionPrimary={isDescriptionPrimary}
+						descriptorType='duration'
 					/>
 				</Conditional>
 
