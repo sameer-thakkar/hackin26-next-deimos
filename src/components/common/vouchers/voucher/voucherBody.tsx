@@ -379,7 +379,7 @@ const VoucherBody = ({
 					</VendorImage>
 				</Conditional>
 			</VoucherHeaderContainer>
-			<Conditional if={isEligibleForPayNow || isScheduleChargeInProgress}>
+			<Conditional if={isEligibleForPayNow}>
 				<hr />
 				<Box
 					display='flex'
@@ -441,8 +441,12 @@ const VoucherBody = ({
 									typeof window !== 'undefined'
 										? window.location.origin
 										: ''
-								}/${language.toLowerCase()}/payment/${secureItineraryID}?source=voucher`}
+								}/${language?.toLowerCase()}/payment/${secureItineraryID}?source=voucher`}
 								target='_self'
+								className={css({
+									color: 'none',
+									textDecoration: 'none',
+								})}
 							>
 								<Button
 									primaryText={
