@@ -553,6 +553,7 @@ export const ANALYTICS_EVENTS = {
 	},
 	EXPERIENCE_MORE_DETAILS_VIEWED: 'More Details Viewed',
 	CHECK_AVAILABILITY_CLICKED: 'Check Availability Clicked',
+	EXPERIMENT_VIEWED: 'Experiment Viewed',
 };
 
 export const SELECT_PAGE = {
@@ -696,4 +697,8 @@ export const SORT_TYPE_LABELS = {
 	POPULARITY: 'CP_SORT_POPULARITY',
 	PRICE_LOW_TO_HIGH: 'CP_PRICE_LOW_HIGH',
 	PRICE_HIGH_TO_LOW: 'CP_PRICE_HIGH_LOW',
+};
+
+export const EXPERIMENT_NAMES = {
+	PRODUCT_FLOW_EXPERIMENT: 'Product Flow Experiment',
 };

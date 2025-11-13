@@ -25,6 +25,7 @@ import { useSwiperArrows } from 'Hooks/useSwiperArrows';
 import {
 	sendVariableToDataLayer,
 	storeLastVisitedCollection,
+	trackEvent,
 } from 'Utils/analytics';
 import { getProductListDetails } from 'Utils/categoryUtils';
 import { getSectionContainerId } from 'Utils/cityUtils';
@@ -43,11 +44,17 @@ import {
 	getCollectionReviews,
 	getCurrentCity,
 	getProductCard,
+	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
 
 import { ECollectionType, type Videos } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES, PLATFORM_NAME } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	EXPERIMENT_NAMES,
+	PLATFORM_NAME,
+} from 'Constants/analytics';
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
@@ -463,6 +470,22 @@ const CollectionsPage = ({
 		collectionName: displayName,
 		isMobile: false,
 	});
+
+	const productFlowExperimentVariant = useSelector(state =>
+		getProductFlowExperimentBucket(state),
+	);
+
+	useEffect(() => {
+		if (productFlowExperimentVariant) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.PRODUCT_FLOW_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					productFlowExperimentVariant,
+			});
+		}
+	}, [productFlowExperimentVariant]);
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
