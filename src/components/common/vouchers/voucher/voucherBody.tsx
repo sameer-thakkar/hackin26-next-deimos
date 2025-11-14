@@ -444,8 +444,7 @@ const VoucherBody = ({
 								}/${language?.toLowerCase()}/payment/${secureItineraryID}?source=voucher`}
 								target='_self'
 								className={css({
-									color: 'none',
-									textDecoration: 'none',
+									textDecoration: 'none !important',
 								})}
 							>
 								<Button
