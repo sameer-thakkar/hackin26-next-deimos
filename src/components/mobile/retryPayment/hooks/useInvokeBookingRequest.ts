@@ -185,6 +185,7 @@ export const useInvokeBookingRequest = ({
 			tour,
 			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
+			isPaymentPage,
 		});
 
 	const getApplePayRequestObject = () => {

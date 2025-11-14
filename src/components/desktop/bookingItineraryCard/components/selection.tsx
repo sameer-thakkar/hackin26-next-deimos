@@ -337,6 +337,7 @@ export const Selection = ({
 	isEditButtonHyperLink = true,
 	shouldShowEditLink = true,
 	isOnSelectPage = false,
+	isPayNowPage = false,
 }: {
 	seatNumbers?: string[];
 	id: string;
@@ -344,6 +345,7 @@ export const Selection = ({
 	isEditButtonHyperLink?: boolean;
 	shouldShowEditLink?: boolean;
 	isOnSelectPage?: boolean;
+	isPayNowPage?: boolean;
 }) => {
 	const {
 		booking,
@@ -358,11 +360,12 @@ export const Selection = ({
 		getBookingCardInfo,
 		getTicketValidityForOpenDated,
 	} = useBookingCardCheckoutContext({ seatNumbers, id });
-	const { date, time } = getSelectSlotDateTime(
+	const { date, time } = getSelectSlotDateTime({
 		booking,
 		pricing,
-		lang as string,
-	);
+		lang: lang as string,
+		useItineraryDetails: isPayNowPage,
+	});
 	const showOldDateLayout =
 		product?.flowType === BOOKING_FLOW_TYPE.SEATMAP &&
 		product?.id !== Number(HARRY_POTTER_CURSED_CHILD_TGID);

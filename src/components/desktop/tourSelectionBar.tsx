@@ -263,11 +263,11 @@ const TourSelectionBarElements = ({
 
 	const dayJSTime = dayjs(selectedTime, 'HH:mm:ss');
 
-	const { time: formattedTime } = getSelectSlotDateTime(
+	const { time: formattedTime } = getSelectSlotDateTime({
 		booking,
 		pricing,
-		lang,
-	);
+		lang: lang,
+	});
 
 	// Harry Potter Cursed Child Harcoded Time
 	const partTwoTime = hpPartTwoTime(selectedTime);

@@ -346,6 +346,7 @@ export const validateBookingDataOnCheckoutPage = ({
 	tour,
 	savedCardDetails,
 	isCheckoutFlowSDKEnabledForCard = false,
+	isPaymentPage = false,
 }: any): { isValid: boolean; error: string } => {
 	const bookingError = () => (booking ? '' : UNKNOWN_ERROR);
 
@@ -494,6 +495,14 @@ export const validateBookingDataOnCheckoutPage = ({
 		return '';
 	};
 
+	if (isPaymentPage) {
+		const error =
+			bookingError() ||
+			paymentDetailsError() ||
+			customPaymentFieldError();
+		return { isValid: !error, error };
+	}
+
 	const error =
 		bookingError() ||
 		numberOfTixError() ||
@@ -522,6 +531,7 @@ export const validateBookingData = ({
 	tour,
 	savedCardDetails,
 	isCheckoutFlowSDKEnabledForCard = false,
+	isPaymentPage = false,
 }: any): { isValid: boolean; error: any } => {
 	const selectPageError = () => {
 		const selectPageValidity = isCombo
@@ -543,6 +553,7 @@ export const validateBookingData = ({
 			tour,
 			savedCardDetails,
 			isCheckoutFlowSDKEnabledForCard,
+			isPaymentPage,
 		});
 		return checkoutPageValidity.isValid ? '' : checkoutPageValidity.error;
 	};

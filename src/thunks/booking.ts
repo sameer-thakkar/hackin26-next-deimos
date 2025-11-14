@@ -11,7 +11,12 @@ import {
 	trackOrderFailure,
 } from 'Utils/analytics';
 import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
-import { getBookingData, getVariantBookingRequest } from 'Utils/bookingUtils';
+import {
+	getBookingData,
+	getItineraryDetailsFromBooking,
+	getPaymentData,
+	getVariantBookingRequest,
+} from 'Utils/bookingUtils';
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
@@ -436,13 +441,11 @@ const createPayment =
 		const {
 			id: tgid,
 			product,
-			comment,
 			booking,
 			paymentGateway,
 			paymentCard,
 			paymentMethod,
 			externalPaymentSourceInfo,
-			subscriptions,
 			securityParam,
 			savedCardId,
 		} = bookingRequest;
@@ -477,37 +480,21 @@ const createPayment =
 				saveCard: saveCardCheckboxState,
 			}),
 		};
-		const {
-			affiliateMetadata,
-			affiliatePublicKey,
-			impactClickId,
-			partnerTraceID,
-		} = getAffiliateData();
-
 		const state = getState();
-		const shouldAllowPaymentRetryRedirect = shouldAllowPaymentRetry(
-			product?.flowType,
-		);
 		const supportedPaymentMethods = getSupportedPaymentMethods(state);
 		const paymentMethodInfo = getPaymentMethodInfo({
 			supportedPaymentMethods,
 			paymentMethod,
 		});
 
-		const { paymentDetails, fingerPrintDetails } = getBookingData({
+		const { paymentDetails, fingerPrintDetails } = getPaymentData({
 			product,
-			pricingMap: state.pricingStore.byProductId,
 			bookings: state.bookings,
-			breakup: getBreakupObject(state),
-			paymentInfo,
-			comment,
-			affiliateMetadata,
-			paymentGateway,
 			paymentMethod,
+			paymentInfo,
 			externalPaymentSourceInfo,
-			subscriptions,
+			paymentGateway,
 			securityParam,
-			shouldAllowPaymentRetryRedirect,
 			paymentGatewayType: paymentMethodInfo?.paymentGatewayType,
 			bookingType: isBnplCard
 				? BOOKING_TYPE.PAYLATER_ORIGINAL_INSTRUMENT
@@ -516,12 +503,6 @@ const createPayment =
 		});
 
 		const reqHeaders = {
-			...(affiliatePublicKey && {
-				[CUSTOM_HEADER.AFFILIATE_CODE]: affiliatePublicKey,
-			}),
-			...(partnerTraceID && {
-				[CUSTOM_HEADER.PARTNER_TRACE_ID]: partnerTraceID,
-			}),
 			[CUSTOM_HEADER.ORIGIN]: window.location.origin,
 			[CUSTOM_HEADER.FINGERPRINT]:
 				booking?.fingerprintVisitorDetails?.sealedResult ?? '',
@@ -540,13 +521,6 @@ const createPayment =
 		)
 			.then((response: Response) => response.json())
 			.then(json => {
-				// Attribute conversion to impact for the first successful booking
-				if (impactClickId) {
-					destroyCookie(null, COOKIE.IMPACT_CLICK_ID, {
-						path: '/',
-					});
-				}
-
 				return Promise.resolve({ json, paymentInfo });
 			})
 			.catch((err: unknown) =>
@@ -627,9 +601,8 @@ const sendPaymentRequest =
 	(bookingRequest: TBookingRequest, secureItineraryId: string) =>
 	(dispatch: any, getState: () => any) => {
 		const { booking, paymentMethod, savedCardId } = bookingRequest;
-		const breakup = getState().breakupStore.breakupResponse;
-		const finalPrice = getPricePayable(breakup);
-
+		const finalPrice = getItineraryDetailsFromBooking(getState()).bnpl
+			?.amount?.value;
 		const isUsingSavedCard =
 			!!savedCardId && paymentMethod === PAYMENT_METHOD.CARD;
 

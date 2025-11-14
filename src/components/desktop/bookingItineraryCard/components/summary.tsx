@@ -523,7 +523,10 @@ export const Summary = ({
 							!isOnSelectPage && !isRetryFlow && !isPaymentPage
 						}
 						paymentMethod={paymentMethod}
-						deactivated={isDeactivated() || !hasValidSelections()}
+						deactivated={
+							(isDeactivated() || !hasValidSelections()) &&
+							!isPaymentPage
+						}
 						clickToActionLoadingState={clickToActionLoadingState}
 						validateBookingRequest={validateBookingRequest}
 						getBookingRequest={getBookingRequest}

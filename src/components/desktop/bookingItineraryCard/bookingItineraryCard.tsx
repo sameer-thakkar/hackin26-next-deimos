@@ -217,6 +217,7 @@ export const BookingItineraryCard = ({
 							isEditButtonHyperLink={isEditButtonHyperLink}
 							shouldShowEditLink={!isRetryFlow && !isPaymentPage}
 							isOnSelectPage={isOnSelectPage}
+							isPayNowPage={isPaymentPage}
 						/>
 						<Conditional
 							if={

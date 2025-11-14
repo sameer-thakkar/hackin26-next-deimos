@@ -99,11 +99,12 @@ export const ItinerarySelectionDetails = ({
 			? product?.name
 			: ticketDescription;
 
-	const { date, time } = getSelectSlotDateTime(
+	const { date, time } = getSelectSlotDateTime({
 		booking,
 		pricing,
-		lang as string,
-	);
+		lang: lang as string,
+		useItineraryDetails: isPayNowPage,
+	});
 	const isMultiPartShow =
 		product?.id === Number(HARRY_POTTER_CURSED_CHILD_TGID);
 
@@ -219,7 +220,7 @@ export const ItinerarySelectionDetails = ({
 	const paxSection = useCallback(
 		() => (
 			<Conditional
-				if={(!viewOnSwipesheet || isPayNowPage) && !isSeatNameAndNumber}
+				if={viewOnSwipesheet && !isSeatNameAndNumber && !isPayNowPage}
 			>
 				<RowLayout>
 					<Icon

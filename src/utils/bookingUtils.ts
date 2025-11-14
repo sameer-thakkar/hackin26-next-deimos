@@ -255,7 +255,12 @@ export const getSelectSlotDateTimeString = (
 	lang = 'en',
 	displayTime = true,
 ) => {
-	const { date, time } = getSelectSlotDateTime(booking, pricing, lang, false);
+	const { date, time } = getSelectSlotDateTime({
+		booking,
+		pricing,
+		lang,
+		showFlexiStartAndEndTime: false,
+	});
 
 	return time && displayTime ? `${date}, ${time}` : `${date}`;
 };
@@ -303,19 +308,27 @@ export const getComboTourTime = ({
 		: `${formattedSelectedTourTime}${trailingText}`;
 };
 
-export const getSelectSlotDateTime = (
-	booking: any,
-	pricing: any,
+export const getSelectSlotDateTime = ({
+	booking,
+	pricing,
 	lang = 'en',
 	showFlexiStartAndEndTime = true,
-) => {
+	useItineraryDetails = false,
+}: {
+	booking: any;
+	pricing: any;
+	lang?: string;
+	showFlexiStartAndEndTime?: boolean;
+	useItineraryDetails?: boolean;
+}) => {
 	const trailingText = getTrailingText(lang);
 	const { selectedDate, selectedTime, selectedTourId: tourId } = booking;
 	const dateTime = localDateTimeToDayJSDate(selectedDate, selectedTime);
 
-	const date = formatUsingDayJS(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
-	const time = formatUsingDayJS(dateTime, 'LT');
-	const tour = getTour(pricing, tourId);
+	const itineraryDetails = booking?.itineraryDetails;
+	let date = formatUsingDayJS(dateTime, DAY_MONTH_DATE_YEAR_FORMAT);
+	let time = formatUsingDayJS(dateTime, 'LT');
+	let tour = getTour(pricing, tourId);
 	let isFixedStart;
 	if (tour) {
 		const { inventoryType } = tour;
@@ -329,12 +342,29 @@ export const getSelectSlotDateTime = (
 			inventoryType === INVENTORY_TYPE.FLEXIBLE_START_FIXED_DURATION;
 
 		if (showFlexiStartAndEndTime && isFlexiTimeTour) {
-			const inventory =
-				getAvailableInventory(
-					{ date: selectedDate, time: selectedTime, tourId },
-					pricing,
-				) ?? {};
-			const { startTime, endTime } = inventory;
+			let startTime, endTime;
+
+			if (
+				useItineraryDetails &&
+				itineraryDetails &&
+				Array.isArray(itineraryDetails.bookings) &&
+				itineraryDetails.bookings.length > 0
+			) {
+				const matchingBooking =
+					itineraryDetails.bookings.find(
+						(b: any) => b.tourId === tourId,
+					) || itineraryDetails.bookings[0];
+				startTime = selectedTime;
+				endTime = matchingBooking?.inventoryLocalEndTime;
+			} else {
+				const inventory =
+					getAvailableInventory(
+						{ date: selectedDate, time: selectedTime, tourId },
+						pricing,
+					) ?? {};
+				startTime = inventory.startTime;
+				endTime = inventory.endTime;
+			}
 
 			const formattedStartTime = getHumanReadableTime(startTime);
 			const formattedEndTime = getHumanReadableTime(endTime);
@@ -1584,13 +1614,6 @@ export const getBookingData = ({
 			QUERY_PARAM.REDIRECT
 		}=${redirectType}`;
 	}
-	if (isPaymentPage) {
-		threeDSFailureRedirectUrl = `${
-			window.location.origin
-		}/${language.toLowerCase()}/payment/{secureId}/?${
-			QUERY_PARAM.REDIRECT
-		}=${redirectType}`;
-	}
 
 	const paymentDetails = {
 		cardDetails:
@@ -1651,6 +1674,64 @@ export const getBookingData = ({
 		subscriptions,
 		fingerPrintDetails,
 		securityParam,
+	};
+};
+
+export const getPaymentData = ({
+	bookingType,
+	bookings,
+	product,
+	paymentMethod,
+	paymentInfo,
+	externalPaymentSourceInfo,
+	paymentGateway,
+	savedCardId,
+}: any) => {
+	const booking = bookings[product?.id];
+	const { language, fingerprintVisitorDetails, browserInfo } = booking;
+	const redirectType =
+		paymentMethod === PAYMENT_METHOD.CARD
+			? THREE_DS_REDIRECT_TYPE.FAILURE
+			: paymentMethod;
+	const threeDSFailureRedirectUrl = `${
+		window.location.origin
+	}/${language.toLowerCase()}/payment/{secureId}/?${
+		QUERY_PARAM.REDIRECT
+	}=${redirectType}`;
+
+	const paymentDetails = {
+		cardDetails: paymentMethod === PAYMENT_METHOD.CARD ? paymentInfo : null,
+		type: bookingType,
+		paymentGateway,
+		paymentMethod,
+		usingHeadoutWalletPay: true,
+		externalPaymentSourceInfo,
+		threeDSFailureRedirectUrl,
+		browserInfo: browserInfo ?? null,
+		...(savedCardId && { savedCardId }),
+	};
+	let fingerPrintDetails = null;
+	if (fingerprintVisitorDetails) {
+		const {
+			incognito,
+			ip,
+			visitorId,
+			requestId,
+			browserName,
+			sealedResult,
+		} = fingerprintVisitorDetails;
+		fingerPrintDetails = {
+			visitorId,
+			requestId,
+			sealedResult,
+			browser: browserName,
+			isIncognito: incognito,
+			ipAddress: ip,
+		};
+	}
+	return {
+		paymentDetails,
+		fingerPrintDetails,
 	};
 };
 
