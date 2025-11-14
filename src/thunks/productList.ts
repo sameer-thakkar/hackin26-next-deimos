@@ -19,8 +19,9 @@ import {
 	addQueryParamsToUrl,
 	addQueryParamToString,
 	getApiCDNBaseUrlV2,
+	mergeQueryParams,
 } from 'Utils/urlUtils';
-import { isNumber } from 'Utils/validationUtils';
+import { sanitizePaginationParam } from 'Utils/validationUtils';
 
 import { decrementAPICount } from 'Actions/apiCount';
 import {
@@ -76,16 +77,42 @@ export const fetchProductList =
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
 		const unavailableTours = '&include-unavailable=true';
-		const sanitizedLimit = isNumber(String(limit))
-			? limit
-			: NEXT_NEW_PRODUCTS_PAGINATION;
-		const limitParam =
-			params.indexOf('limit=') > -1 ? '' : `&limit=${sanitizedLimit}`;
+
+		// Parse and sanitize limit/offset params
+		let parsedParams = queryParser.parse(params);
+		const existingLimit = parsedParams[QUERY_PARAM.LIMIT];
+		const sanitizedLimit = sanitizePaginationParam(
+			existingLimit ?? limit,
+			NEXT_NEW_PRODUCTS_PAGINATION,
+		);
+		parsedParams[QUERY_PARAM.LIMIT] = String(sanitizedLimit);
+
+		if (parsedParams[QUERY_PARAM.OFFSET] !== undefined) {
+			parsedParams[QUERY_PARAM.OFFSET] = String(
+				sanitizePaginationParam(
+					parsedParams[QUERY_PARAM.OFFSET] as
+						| string
+						| number
+						| undefined,
+					PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				),
+			);
+		}
+
+		// Merge additional params to avoid duplicates
+		parsedParams = mergeQueryParams(parsedParams, [
+			currencyParam,
+			langParam,
+			unavailableTours,
+		]);
+
+		const sanitizedParams = queryParser.stringify(parsedParams);
+
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${params}${limitParam}${currencyParam}${langParam}${unavailableTours}`;
+			  })}/api/v6/tour-groups/list-by/city/${cityCode}?${sanitizedParams}`;
 
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
@@ -179,8 +206,6 @@ export const fetchProductListByCategoryId =
 			cityCode && cityCode !== GLOBAL_CITY_CODE
 				? `&city=${cityCode}`
 				: '';
-		const limitParam =
-			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		const subCategoryFilterParam = subCategoryIds.length
 			? `&subCategoryIds=${subCategoryIds.join(', ')}`
 			: '';
@@ -204,22 +229,34 @@ export const fetchProductListByCategoryId =
 			};
 		}
 
-		if (
-			parsedQueryParams[QUERY_PARAM.LIMIT] &&
-			!isNumber(parsedQueryParams[QUERY_PARAM.LIMIT] as string)
-		) {
-			parsedQueryParams[QUERY_PARAM.LIMIT] =
-				NEXT_NEW_PRODUCTS_PAGINATION.toString();
-		}
+		// Sanitize limit and offset params - always set limit (from params or function parameter)
+		const existingLimit = parsedQueryParams[QUERY_PARAM.LIMIT];
+		parsedQueryParams[QUERY_PARAM.LIMIT] = String(
+			sanitizePaginationParam(
+				existingLimit ?? limit,
+				NEXT_NEW_PRODUCTS_PAGINATION,
+			),
+		);
 
-		if (
-			parsedQueryParams[QUERY_PARAM.OFFSET] &&
-			!isNumber(parsedQueryParams[QUERY_PARAM.OFFSET] as string)
-		) {
+		if (parsedQueryParams[QUERY_PARAM.OFFSET] !== undefined) {
 			parsedQueryParams[QUERY_PARAM.OFFSET] = String(
-				PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				sanitizePaginationParam(
+					parsedQueryParams[QUERY_PARAM.OFFSET] as
+						| string
+						| number
+						| undefined,
+					PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				),
 			);
 		}
+
+		// Merge additional params to avoid duplicates
+		parsedQueryParams = mergeQueryParams(parsedQueryParams, [
+			cityParams,
+			currencyParam,
+			langParam,
+			subCategoryFilterParam,
+		]);
 
 		const parsedQueryParamsString =
 			queryParser.stringify(parsedQueryParams);
@@ -228,7 +265,7 @@ export const fetchProductListByCategoryId =
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${subCategoryFilterParam}`;
+			  })}/api/v6/tour-groups/list-by/category/${categoryId}?${parsedQueryParamsString}`;
 		if (!params.includes('categoryId')) {
 			//adding categoryId here to be used as redux key
 			params = addQueryParamToString(params, { categoryId });
@@ -287,8 +324,6 @@ export const fetchProductListBySubCategoryId =
 				? `&city=${cityCode}`
 				: '';
 		const useSeatMap = `&use-seatmap-prices=1`;
-		const limitParam =
-			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
 		let parsedQueryParams = queryParser.parse(params);
 
 		parsedQueryParams = {
@@ -309,22 +344,34 @@ export const fetchProductListBySubCategoryId =
 			};
 		}
 
-		if (
-			parsedQueryParams[QUERY_PARAM.LIMIT] &&
-			!isNumber(parsedQueryParams[QUERY_PARAM.LIMIT] as string)
-		) {
-			parsedQueryParams[QUERY_PARAM.LIMIT] =
-				NEXT_NEW_PRODUCTS_PAGINATION.toString();
-		}
+		// Sanitize limit and offset params - always set limit (from params or function parameter)
+		const existingLimit = parsedQueryParams[QUERY_PARAM.LIMIT];
+		parsedQueryParams[QUERY_PARAM.LIMIT] = String(
+			sanitizePaginationParam(
+				existingLimit ?? limit,
+				NEXT_NEW_PRODUCTS_PAGINATION,
+			),
+		);
 
-		if (
-			parsedQueryParams[QUERY_PARAM.OFFSET] &&
-			!isNumber(parsedQueryParams[QUERY_PARAM.OFFSET] as string)
-		) {
+		if (parsedQueryParams[QUERY_PARAM.OFFSET] !== undefined) {
 			parsedQueryParams[QUERY_PARAM.OFFSET] = String(
-				PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				sanitizePaginationParam(
+					parsedQueryParams[QUERY_PARAM.OFFSET] as
+						| string
+						| number
+						| undefined,
+					PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				),
 			);
 		}
+
+		// Merge additional params to avoid duplicates
+		parsedQueryParams = mergeQueryParams(parsedQueryParams, [
+			cityParams,
+			currencyParam,
+			langParam,
+			useSeatMap,
+		]);
 
 		const parsedQueryParamsString =
 			queryParser.stringify(parsedQueryParams);
@@ -333,7 +380,7 @@ export const fetchProductListBySubCategoryId =
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}${cityParams}${limitParam}${currencyParam}${langParam}${useSeatMap}`;
+			  })}/api/v6/tour-groups/list-by/sub-category/${subCategoryId}?${parsedQueryParamsString}`;
 
 		if (!params.includes('subCategoryId')) {
 			//adding subCateogryId here to be used as redux key
@@ -382,13 +429,41 @@ export const fetchProductListByTag =
 		const currencyCode = getCurrentCurrency(getState());
 		const currencyParam = getApiCurrencyParameter(getState(), currencyCode);
 		const langParam = getApiLanguageParameter(lang);
-		const limitParam =
-			params.indexOf('limit=') > -1 ? '' : `&limit=${limit}`;
+
+		// Parse and sanitize limit/offset params
+		let parsedParams = queryParser.parse(params);
+		const existingLimit = parsedParams[QUERY_PARAM.LIMIT];
+		const sanitizedLimit = sanitizePaginationParam(
+			existingLimit ?? limit,
+			24,
+		);
+		parsedParams[QUERY_PARAM.LIMIT] = String(sanitizedLimit);
+
+		if (parsedParams[QUERY_PARAM.OFFSET] !== undefined) {
+			parsedParams[QUERY_PARAM.OFFSET] = String(
+				sanitizePaginationParam(
+					parsedParams[QUERY_PARAM.OFFSET] as
+						| string
+						| number
+						| undefined,
+					PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+				),
+			);
+		}
+
+		// Merge additional params to avoid duplicates
+		parsedParams = mergeQueryParams(parsedParams, [
+			currencyParam,
+			langParam,
+		]);
+
+		const sanitizedParams = queryParser.stringify(parsedParams);
+
 		const url = nextPageUrl
 			? `${getApiCDNBaseUrlV2({ state: getState() })}${nextPageUrl}`
 			: `${getApiCDNBaseUrlV2({
 					state: getState(),
-			  })}/api/v6/tour-groups/list-by/tag/${tag}?${params}${limitParam}${currencyParam}${langParam}`;
+			  })}/api/v6/tour-groups/list-by/tag/${tag}?${sanitizedParams}`;
 		dispatch(requestProductList({ cityCode, params }));
 		const requestOptions = req
 			? { headers: { cookie: req.headers.cookie } }
@@ -444,12 +519,11 @@ export const fetchProductListByPersonaId =
 			'include-hidden': includeHidden,
 			'include-unavailable': includeUnavailable,
 			language: lang,
-			offset: isNumber(String(offset))
-				? offset
-				: PRODUCTS_PAGINATION_OFFSET_FALLBACK,
-			limit: isNumber(String(limit))
-				? limit
-				: NEXT_NEW_PRODUCTS_PAGINATION,
+			offset: sanitizePaginationParam(
+				offset,
+				PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+			),
+			limit: sanitizePaginationParam(limit, NEXT_NEW_PRODUCTS_PAGINATION),
 			categoryIds: categories.join(','),
 			subCategoryIds: subCategories.join(','),
 		})!}${currencyParam}`;
@@ -513,12 +587,11 @@ export const fetchProductListByCollectionId =
 
 		const url = `${addQueryParamsToUrl(urlBase, {
 			language: lang,
-			offset: isNumber(String(offset))
-				? offset
-				: PRODUCTS_PAGINATION_OFFSET_FALLBACK,
-			limit: isNumber(String(limit))
-				? limit
-				: NEXT_NEW_PRODUCTS_PAGINATION,
+			offset: sanitizePaginationParam(
+				offset,
+				PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+			),
+			limit: sanitizePaginationParam(limit, NEXT_NEW_PRODUCTS_PAGINATION),
 			'use-seatmap-prices': useSeatMapPrices ? 1 : 0,
 			'include-hidden': includeHidden,
 			'include-unavailable': includeUnavailable,
@@ -578,10 +651,18 @@ export const fetchProductCardsByCityCode =
 			state,
 		})}/api/v3/cities/${cityCode}/product-cards/`;
 
+		const sanitizedOffset = sanitizePaginationParam(
+			offset,
+			PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+		);
+		const sanitizedLimit = sanitizePaginationParam(
+			limit,
+			NEXT_NEW_PRODUCTS_PAGINATION,
+		);
 		const url = `${addQueryParamsToUrl(urlBase, {
 			language: lang,
-			offset,
-			limit,
+			offset: sanitizedOffset,
+			limit: sanitizedLimit,
 			subcategories: subCategories?.join(',') || '',
 			'sort-type': sortType,
 			...(filterType && { 'filter-type': filterType }),
@@ -618,7 +699,7 @@ export const fetchProductCardsByCityCode =
 					trackEvent({
 						eventName: ANALYTICS_EVENTS.INFINITE_SCROLL_PAGE_LOAD,
 						[ANALYTICS_PROPERTIES.PAGE_NUMBER]: pageNumber,
-						[ANALYTICS_PROPERTIES.LIMIT]: limit,
+						[ANALYTICS_PROPERTIES.LIMIT]: sanitizedLimit,
 						[ANALYTICS_PROPERTIES.TOTAL_CARDS]: total,
 					});
 				}
@@ -650,10 +731,18 @@ export const fetchProductCardsByCollectionId =
 			state,
 		})}/api/v2/collections/${collectionId}/product-cards/`;
 
+		const sanitizedOffset = sanitizePaginationParam(
+			offset,
+			PRODUCTS_PAGINATION_OFFSET_FALLBACK,
+		);
+		const sanitizedLimit = sanitizePaginationParam(
+			limit,
+			NEXT_NEW_PRODUCTS_PAGINATION,
+		);
 		const url = `${addQueryParamsToUrl(urlBase, {
 			language: lang,
-			offset,
-			limit,
+			offset: sanitizedOffset,
+			limit: sanitizedLimit,
 			'sort-type': sortType,
 			'src-version': AUTOMATED_PRODUCT_RANKING_VERSION,
 		})!}${currencyParam}`;

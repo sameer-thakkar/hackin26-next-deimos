@@ -463,3 +463,33 @@ export const validateAllSelections = ({ booking, pricing }: any) => {
 export const isNumber = (value: string) => {
 	return !isNaN(Number(value));
 };
+
+/**
+ * Sanitizes a pagination parameter (limit or offset) to ensure it's a valid number.
+ * If the value is not a valid number, returns the default fallback value.
+ *
+ * @param value - The value to sanitize (can be string, number, or undefined)
+ * @param defaultValue - The default value to return if the input is invalid
+ * @returns A valid number (either the parsed value or the default)
+ */
+export const sanitizePaginationParam = (
+	value: string | number | undefined,
+	defaultValue: number,
+): number => {
+	if (value === undefined || value === null) {
+		return defaultValue;
+	}
+
+	const stringValue = String(value);
+	if (!isNumber(stringValue)) {
+		return defaultValue;
+	}
+
+	const numValue = Number(stringValue);
+	// Ensure it's a non-negative integer
+	if (numValue < 0 || !Number.isInteger(numValue)) {
+		return defaultValue;
+	}
+
+	return numValue;
+};

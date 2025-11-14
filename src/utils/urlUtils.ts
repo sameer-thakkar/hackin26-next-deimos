@@ -865,3 +865,38 @@ export const normalizeUrl = (url: string): string => {
 	if (!url) return '';
 	return url.replace(/\/$/, '');
 };
+
+/**
+ * Merges additional query param strings (e.g., "&currency=USD", "&language=en") into a parsed params object.
+ * This prevents duplicate params when building the final query string.
+ *
+ * @param parsedParams - The parsed query params object
+ * @param additionalParams - Array of param strings to merge (e.g., ["&currency=USD", "&language=en"])
+ * @returns The merged params object
+ */
+export const mergeQueryParams = (
+	parsedParams: queryParser.ParsedQuery<string>,
+	additionalParams: string[],
+): queryParser.ParsedQuery<string> => {
+	const merged = { ...parsedParams };
+
+	additionalParams.forEach(paramString => {
+		// Skip empty strings or strings that don't start with '&'
+		if (!paramString || !paramString.startsWith('&')) {
+			return;
+		}
+
+		// Remove the leading '&' and parse the param string
+		const paramStringWithoutAmpersand = paramString.substring(1);
+		if (!paramStringWithoutAmpersand) {
+			return;
+		}
+
+		const parsedAdditional = queryParser.parse(paramStringWithoutAmpersand);
+
+		// Merge into the main params object (overwrites existing values)
+		Object.assign(merged, parsedAdditional);
+	});
+
+	return merged;
+};
