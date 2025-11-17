@@ -104,6 +104,7 @@ const CheckoutPaymentFields = ({
 	onFieldFocusCb,
 	resetCardDetails,
 	disableSaveCardsCheckbox = false,
+	isPayNowPaymentPage = false,
 }: CheckoutProps) => {
 	const [activeField, switchActiveField] = useState(null);
 	const activeFieldRef = useRef(null);
@@ -142,7 +143,9 @@ const CheckoutPaymentFields = ({
 
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 
-	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore({
+		skipFetchBreakup: isPayNowPaymentPage,
+	});
 	const { cardCurrencyChargeExperiment } = useCardCurrencyCharge({
 		skipExperimentTracking: true,
 	});

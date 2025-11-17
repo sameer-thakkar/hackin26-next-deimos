@@ -219,6 +219,7 @@ export const PaymentMethods = memo(
 						onStageChange={onStageChange}
 						shouldRedirectToRetryPage={!isPayNowPage}
 						resetBookingResponseOnError={!isPayNowPage}
+						isPayNowPaymentPage={isPayNowPage}
 					/>
 				)}
 				renderAffirmPromotionalMessage={() => <></>}

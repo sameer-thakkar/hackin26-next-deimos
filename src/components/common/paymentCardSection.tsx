@@ -39,6 +39,7 @@ export const PaymentCardSection = ({
 	onStageChange,
 	shouldRedirectToRetryPage,
 	resetBookingResponseOnError,
+	isPayNowPaymentPage = false,
 }: {
 	forceValidate?: boolean;
 	isMobile?: boolean;
@@ -49,6 +50,7 @@ export const PaymentCardSection = ({
 	onStageChange: () => void;
 	shouldRedirectToRetryPage?: boolean;
 	resetBookingResponseOnError?: boolean;
+	isPayNowPaymentPage?: boolean;
 }) => {
 	const dispatch = useDispatch();
 	const { lang } = useBookingState();
@@ -140,6 +142,7 @@ export const PaymentCardSection = ({
 				isMobile={isMobile}
 				shouldRedirectToRetryPage={shouldRedirectToRetryPage}
 				resetBookingResponseOnError={resetBookingResponseOnError}
+				isPayNowPaymentPage={isPayNowPaymentPage}
 			/>
 		);
 	}
@@ -162,6 +165,7 @@ export const PaymentCardSection = ({
 				onFieldFocusCb={deSelectSavedCard}
 				resetCardDetails={resetCardDetails()}
 				useFlow={isCheckoutFlowSDKEnabledForCard}
+				isPayNowPaymentPage={isPayNowPaymentPage}
 			/>
 		);
 	}

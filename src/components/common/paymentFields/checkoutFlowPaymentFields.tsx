@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { type RootStateOrAny, useDispatch, useSelector } from 'react-redux';
 
 import { Box } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
@@ -7,12 +7,16 @@ import { css } from '@headout/pixie/css';
 import { UserFieldsLayout as PaymentFieldLayout } from 'Containers/mobile/customFields.style';
 
 import { CardPaymentFieldLoader } from 'Components/common/paymentFields/cardPaymentFieldLoader';
-import type { CheckoutProps } from 'Components/common/paymentFields/interface';
+import type {
+	CheckoutProps,
+	TPaymentCard,
+} from 'Components/common/paymentFields/interface';
 import { FormWrapper } from 'Components/common/paymentFields/styles';
 
 import { trackEvent } from 'Utils/analytics';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import {
+	getBreakup,
 	getPaymentSessionApiData,
 	getPaymentSessionApiError,
 	getPaymentSessionApiLoading,
@@ -26,6 +30,7 @@ import { strings } from 'Constants/strings';
 
 import { fontFaceList } from '../font';
 
+import { useFetchAndUpdateBreakupStore } from './hooks/useFetchAndUpdateBreakupStore';
 import { useIsSaveCardSupportedForBrand } from './saveCardCheckbox/hook/useIsSaveCardSupported';
 import { SaveCardCheckbox } from './saveCardCheckbox/saveCardCheckbox';
 import {
@@ -72,6 +77,7 @@ const CheckoutFlowPaymentFields = ({
 	resetCardDetails,
 	disableSaveCardsCheckbox = false,
 	checkoutStartedLoadTime,
+	isPayNowPaymentPage = false,
 }: CheckoutProps) => {
 	const [cardComponent, setCardComponent] = useState<any>(null); // Store card component for tokenization
 	const [checkoutInstance, setCheckoutInstance] = useState<any>(null);
@@ -90,13 +96,44 @@ const CheckoutFlowPaymentFields = ({
 	const paymentSessionData = useSelector(getPaymentSessionApiData);
 	const isPaymentSessionLoading = useSelector(getPaymentSessionApiLoading);
 	const paymentSessionError = useSelector(getPaymentSessionApiError);
-
+	const isCardValid = useSelector(
+		(state: RootStateOrAny) =>
+			(state?.paymentCard as TPaymentCard)?.isValid,
+	);
 	const { cardHolderName, saveCardCheckboxState } = paymentCard;
 	const isSaveCardSupportedForBrand = useIsSaveCardSupportedForBrand(brand);
+	const isClientCurrencyDifferentFromChargeCurrency = useSelector(
+		(state: RootStateOrAny) => {
+			const breakup = getBreakup(state);
+			const priceBreakupCurrencyCode =
+				breakup?.priceBreakup?.currency?.code;
+			const billableCurrencyCode =
+				breakup?.userBillableCurrencyV2?.currency;
+
+			if (!priceBreakupCurrencyCode || !billableCurrencyCode)
+				return false;
+
+			return priceBreakupCurrencyCode !== billableCurrencyCode;
+		},
+	);
+
+	const isCardValidRef = useRef(isCardValid);
+	const isClientCurrencyDifferentFromChargeCurrencyRef = useRef(
+		isClientCurrencyDifferentFromChargeCurrency,
+	);
+	useEffect(() => {
+		isCardValidRef.current = isCardValid;
+		isClientCurrencyDifferentFromChargeCurrencyRef.current =
+			isClientCurrencyDifferentFromChargeCurrency;
+	}, [isCardValid, isClientCurrencyDifferentFromChargeCurrency]);
 
 	const localizedContentLanguageCode = useSelector(
 		(state: any) => state.languageStore.localizedContentLanguageCode,
 	);
+
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore({
+		skipFetchBreakup: isPayNowPaymentPage,
+	});
 
 	// Update ref when onFieldFocusCb changes
 	useEffect(() => {
@@ -179,6 +216,12 @@ const CheckoutFlowPaymentFields = ({
 			if (cardMetadata?.bin) {
 				dispatch(setCardBin(cardMetadata.bin));
 				onFieldFocusCbRef.current?.();
+				if (
+					isClientCurrencyDifferentFromChargeCurrencyRef.current &&
+					isCardValidRef.current
+				) {
+					fetchAndUpdateBreakupStore();
+				}
 			}
 
 			// Set brand if available in cardMetadata
@@ -196,6 +239,13 @@ const CheckoutFlowPaymentFields = ({
 		setIsCardNumberValid(true);
 		setCardValidity(true);
 	};
+
+	useEffect(() => {
+		if (isCardValid) {
+			fetchAndUpdateBreakupStore();
+			return;
+		}
+	}, [isCardValid, fetchAndUpdateBreakupStore]);
 
 	const invalidCardComponent = () => {
 		setIsCardNumberValid(false);

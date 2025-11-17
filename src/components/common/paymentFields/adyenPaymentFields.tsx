@@ -111,6 +111,7 @@ type TAdyenPaymentFields = {
 	isReserveNowPayLaterSelected?: boolean;
 	shouldRedirectToRetryPage?: boolean;
 	resetBookingResponseOnError?: boolean;
+	isPayNowPaymentPage?: boolean;
 };
 
 const AdyenPaymentFields = ({
@@ -130,6 +131,7 @@ const AdyenPaymentFields = ({
 	isReserveNowPayLaterSelected,
 	shouldRedirectToRetryPage,
 	resetBookingResponseOnError,
+	isPayNowPaymentPage = false,
 }: TAdyenPaymentFields) => {
 	const [activeField, switchActiveField] = useState(null);
 	const [brand, setBrand] = useState('');
@@ -359,7 +361,9 @@ const AdyenPaymentFields = ({
 
 	const onBrandIdentification = ({ brand }: any) => setBrand(brand);
 
-	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore();
+	const { fetchAndUpdateBreakupStore } = useFetchAndUpdateBreakupStore({
+		skipFetchBreakup: isPayNowPaymentPage,
+	});
 
 	const storeBinValue = ({ binValue }: any) => {
 		if (binValue.length === CARD_BIN_LENGTH) {

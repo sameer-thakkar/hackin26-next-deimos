@@ -8,7 +8,11 @@ import { sendCoralogixLog } from 'Utils/coralogix/log';
 
 import { fetchBreakup, fetchSeatmapBreakup } from 'Thunks/breakup';
 
-export const useFetchAndUpdateBreakupStore = () => {
+export const useFetchAndUpdateBreakupStore = ({
+	skipFetchBreakup = false,
+}: {
+	skipFetchBreakup?: boolean;
+} = {}) => {
 	const dispatch = useDispatch();
 
 	const { id: productId, booking, pricing } = useBookingState();
@@ -42,6 +46,10 @@ export const useFetchAndUpdateBreakupStore = () => {
 	}, [dispatch, isSeatmapProduct]);
 
 	const fetchAndUpdateBreakupStore = useCallback(async () => {
+		if (skipFetchBreakup) {
+			return;
+		}
+
 		try {
 			onFetchBreakup();
 		} catch (error) {
@@ -53,7 +61,7 @@ export const useFetchAndUpdateBreakupStore = () => {
 				},
 			});
 		}
-	}, [onFetchBreakup]);
+	}, [onFetchBreakup, skipFetchBreakup]);
 
 	return {
 		fetchAndUpdateBreakupStore,

@@ -14,6 +14,7 @@ export type CheckoutProps = {
 	resetCardDetails?: boolean;
 	disableSaveCardsCheckbox?: boolean;
 	checkoutStartedLoadTime?: number;
+	isPayNowPaymentPage?: boolean;
 };
 
 export type TPaymentCard = {
