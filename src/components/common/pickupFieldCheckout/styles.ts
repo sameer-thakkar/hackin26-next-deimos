@@ -142,6 +142,7 @@ export const pickupSlideContentMobileStyles = cx(
 
 export const pickupFieldInputStyles = css({
 	cursor: 'auto',
+	paddingRight: 'space.40 !important',
 });
 
 /** Pickup field footer styles: Start*/
