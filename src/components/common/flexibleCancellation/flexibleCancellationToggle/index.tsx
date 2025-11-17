@@ -64,6 +64,7 @@ import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
 import { getSelectedInventory } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
+import { getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
 import { isWhitelabel } from 'Utils/hostUtils';
 import {
@@ -400,11 +401,7 @@ export const FlexibleCancellationToggle = ({
 		const dateOptions: Intl.DateTimeFormatOptions = {
 			month: 'short',
 			day: 'numeric',
-		};
-		const timeOptions: Intl.DateTimeFormatOptions = {
-			hour: 'numeric',
-			minute: '2-digit',
-			hour12: true,
+			year: 'numeric',
 		};
 
 		const locale = currentLanguage || 'en';
@@ -414,9 +411,10 @@ export const FlexibleCancellationToggle = ({
 		const date = deadlineTimeInUserTz
 			.toDate()
 			.toLocaleDateString(locale, dateOptions);
-		const time = deadlineTimeInUserTz
-			.toDate()
-			.toLocaleTimeString(locale, timeOptions);
+		const time = getHumanReadableTime(
+			deadlineTimeInUserTz.toDate().toTimeString(),
+			locale,
+		);
 
 		return { date, time };
 	};
