@@ -343,6 +343,7 @@ export const knowMoreLinkStyles = css({
 	cursor: 'pointer',
 	textAlign: 'left',
 	textStyle: 'ui.label.underline.regular.heavy',
+	width: 'fit-content',
 
 	'&:hover': {
 		color: 'core.brand.purps.700',
