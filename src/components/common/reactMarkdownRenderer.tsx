@@ -77,7 +77,11 @@ const Content = styled.div<{ $hasTopBorder: boolean; $hasTopPadding: boolean }>`
 	}
 
 	p {
-		display: none; //only render lists + nested lists; paras are not allowed
+		display: none; // Hide standalone paragraphs; only render lists (paras in list items are shown via li > p rule below)
+	}
+
+	li > p {
+		display: block; // ReactMarkdown wraps list item content in <p> tags, show these nested paragraphs
 	}
 `;
 
