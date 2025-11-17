@@ -811,6 +811,10 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 					floatingLabel={isMobile}
 					label={label}
 					bottomBar={bottomBar}
+					{...(type === 'email' && {
+						autoCapitalize: 'none',
+						inputMode: 'email',
+					})}
 				/>
 			</Box>
 		);

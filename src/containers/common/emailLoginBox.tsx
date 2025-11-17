@@ -161,6 +161,8 @@ class EmailLoginBoxSection extends React.Component<
 					forceValidate={false}
 					validationFunc={checkEmail}
 					type='email'
+					autoCapitalize='none'
+					inputMode='email'
 					clarityMask
 					handleKeyDown={this.onClickingSend}
 				/>

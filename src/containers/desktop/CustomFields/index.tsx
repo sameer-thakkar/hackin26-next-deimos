@@ -868,6 +868,8 @@ const ConfirmEmailField = memo<{
 							{...field}
 							type='email'
 							autoComplete='new-password'
+							autoCapitalize='none'
+							inputMode='email'
 							aria-invalid={!!error}
 							inputSize='large'
 							aria-required={isRequired}

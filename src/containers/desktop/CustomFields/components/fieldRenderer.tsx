@@ -532,6 +532,10 @@ const ConditionalValidationInput = memo<ConditionalValidationInputProps>(
 					disablePaste={disablePaste}
 					errorQaMarker={errorQaMarker}
 					aria-describedby={error || undefined}
+					{...(type === 'email' && {
+						autoCapitalize: 'none',
+						inputMode: 'email',
+					})}
 				/>
 			</Box>
 		);
