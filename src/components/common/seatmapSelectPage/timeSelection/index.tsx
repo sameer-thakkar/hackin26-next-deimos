@@ -224,7 +224,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 		}
 		if (this.props.routeToBookingFlow && !this.props.isBroadwayTimeSlot)
 			this.routeToBookingFlow(
-				this.props.filteredTime,
+				time || this.props.filteredTime,
 				!(isSeatmapPage || isExternalSeatmap),
 			);
 	};
@@ -420,7 +420,7 @@ class FilterTimeComponent extends Component<FilterTimeProps> {
 					isInDateTimeDrawer={isInDateTimeDrawer}
 					onClick={() => {
 						this.onFilterTimeClick({ time: timeSlot?.startTime });
-						this.onConfirm();
+						this.onConfirm(timeSlot?.startTime);
 					}}
 					isBroadwayTimeSlot={isBroadwayTimeSlot}
 					data-qa-marker={`calendar-time-slot-${index}`}
