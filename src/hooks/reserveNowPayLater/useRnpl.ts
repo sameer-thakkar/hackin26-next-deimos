@@ -204,7 +204,7 @@ export const useRnpl = (shouldTrack = false) => {
 			tourId?: string | number,
 			valuesInsteadOfString: T = false as T,
 		): TGetChargedOnDate<T> => {
-			const dateFormat = lang === 'de' ? 'DD. MMM YYYY' : 'MMM DD, YYYY';
+			const dateFormat = 'll';
 			const tourIdToCheck = getTourIdToCheck(tourId);
 
 			const chargeOnUnFormatted =

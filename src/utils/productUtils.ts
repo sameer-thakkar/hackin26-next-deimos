@@ -62,6 +62,7 @@ import {
 	getDayJSLocaleAndHumanReadableDate,
 	getDurationInDays,
 	getDurationInHours,
+	getHumanReadableDate,
 	getHumanReadableDateTime,
 	getHumanReadableTime,
 	isDateValid,
@@ -1335,11 +1336,13 @@ export const getCancellationPolicyString = ({
 				: reschedulableUptoHours,
 		});
 		amendableTime = time;
-		const dateFormat = lang === 'de' ? 'DD. MMM YYYY' : 'MMM DD, YYYY';
-		amendableDate = dayjs(
+		const dateFormat = 'll';
+		amendableDate = getHumanReadableDate(
 			`${date} ${month}, ${year}`,
+			lang as string,
+			dateFormat,
 			'D MMMM, YYYY',
-		).format(dateFormat);
+		);
 	}
 
 	if (!cancellable && !reschedulable) {
