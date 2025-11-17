@@ -132,7 +132,7 @@ export const PL = {
 	PPRS_RATINGS_AND_REVIEWS: 'Oceny i recenzje',
 	PPPR_SHOW_MORE_CTA: 'Pokaż więcej recenzji',
 	PPRS_AGGREGATED_COUNTRIES:
-		'Odwiedzającym z następujących krajów podobała się ta aktywoność: <strong>(0)</strong>, <strong> + {1}</strong>!',
+		'Odwiedzającym z następujących krajów podobała się ta aktywoność: <strong>{0}</strong>, <strong> + {1}</strong>!',
 	RATING_LEVEL: {
 		'1': 'Fatalnie',
 		'2': 'Kiepsko',
@@ -501,6 +501,8 @@ export const PL = {
 		DESCRIPTION:
 			'Płacisz w {0}, a całkowita cena wynosi {1}. Całkowita cena do zapłaty może nieznacznie się różnić w zależności od kursu wymiany Twojego banku.',
 		YOU_PAY: 'Zapłacisz {0}',
+		DESCRIPTION_WITH_USER_CURRENCY:
+			'Płatność w {0} pozwala uniknąć dodatkowych opłat bankowych.',
 	},
 	CP_TOTAL_PAYABLE: 'Razem do zapłaty',
 	CPTI_SUPPORT: 'Wsparcie 24/7',
@@ -847,6 +849,7 @@ export const PL = {
 		FAQ_SHORT: 'Często zadawane pytania',
 		MY_ACCOUNT: 'Moje konto',
 		PRICE_MARKUP: 'Narzut cenowy',
+		DELETE_ACCOUNT: 'Usuń konto',
 	},
 	CVRB: {
 		SELL_OUT_SOON: 'Może się wyprzedać',
@@ -905,6 +908,7 @@ export const PL = {
 		BOOK_WITH: 'Zarezerwuj z ',
 		PAY_WITH_CARD: 'Zapłać kartą',
 		OTHER_PAYMENT_OPTIONS: 'Inne opcje płatności',
+		OR_USE_ANOTHER_CARD: 'Lub użyj innej karty',
 	},
 	SEATMAP_SEATS_SELECTION: {
 		UNAVAILABLE: 'To miejsce nie jest już dostępne.',
@@ -919,6 +923,8 @@ export const PL = {
 		INVALID_QUANTITY_SELECTED:
 			'Rezerwacja wybranych miejsc nie jest obecnie możliwa. Wybierz inne miejsca.',
 		ERROR_MESSAGE: 'Ten wybór nie jest dostępny. Dokonaj innego wyboru.',
+		LEAVING_SINGLE_EMPTY:
+			'Pojedyncze miejsce nie może pozostać puste obok wybranych miejsc. Zmień swój wybór.',
 	},
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
@@ -1196,6 +1202,7 @@ export const PL = {
 			TIME_SELECTION_HEADER: 'Którą godzinę preferujesz?',
 			PAX_SELECTION_HEADER: 'Ile biletów?',
 			SEAT_SELECTION_HEADER: 'Gdzie chcesz usiąść?',
+			YOUR_PREFERENCES: 'Twoje preferencje',
 		},
 		BUTTON_CONFIRM: 'Potwierdź',
 		BUTTON_PROCEED_TO_PAYMENT: 'Przejdź do płatności',
@@ -1337,12 +1344,16 @@ export const PL = {
 	SELECT_PAYMENT_METHOD: 'Wybierz metodę płatności, aby kontynuować.',
 	SIMILAR_EXPERIENCES: 'Podobne aktywności, które przypadną Ci do gustu',
 	NUMBER_OF_PAYMENT_METHODS: 'Dostępne opcje: {0}',
-	EACH: 'each',
+	EACH: 'sztuka',
 	RESCHEDULE_PAGE: {
 		RESCHEDULE_IN_PROGRESS: 'Zmiana terminu w toku',
 		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
 			'Nasz zespół ds. rezerwacji już się tym zajmuje. Spodziewaj się aktualizacji w ciągu najbliższej godziny. Oto zmiany, o które poprosiłeś(-aś)',
 		RESCHEDULE_SHEET_CTA: 'Okej',
+		CONFIRM_RESCHEDULE: 'Potwierdź zmianę terminu',
+		CURRENT_DETAILS: 'Bieżąca rezerwacja',
+		SELECT_REVISED_DATE: 'Wybierz zmienioną datę',
+		SELECT_REVISED_TIME: 'Wybierz zmienioną godzinę',
 	},
 	PLEASE_SELECT_DATE: 'Wybierz datę, aby kontynuować',
 	DISCOUNTED_SEATS_AVAILABLE: 'Daty z ofertami specjalnymi',
@@ -1679,6 +1690,7 @@ export const PL = {
 			'Dostępne jest tylko jedno miejsce docelowe',
 		ONLY_ONE_AIRPORT_AVAILABLE: 'Dostępne jest tylko jedno lotnisko',
 		SELECT_YOUR_TICKET: 'Wybierz bilet',
+		PRIVATE_TRANSFER: 'Prywatny transfer',
 	},
 	PRIVATE_AIRPORT_TRANSFER: {
 		SEARCH: 'Szukaj',
@@ -1815,6 +1827,7 @@ export const PL = {
 		},
 		TIMMINGS: 'Godziny',
 		BOARDING_POINTS: 'Punkty wejścia na pokład: {0}',
+		ALL_PHOTOS: 'Wszystkie zdjęcia',
 	},
 	BROADWAY_FEE: 'Cena zawiera opłatę serwisową w wysokości {0}',
 	FEE_TYPES: {
@@ -1925,6 +1938,7 @@ export const PL = {
 			},
 		},
 		NEAR_BY_DESTINATIONS_TITLE: '{0}: odkryj więcej celów podróży',
+		FROM_DESTINATION: 'Jednodniowe wycieczki z: {0}',
 	},
 	MANAGE_BOOKING_TITLE: 'Headout: Strona zarządzania rezerwacją',
 	CROSS_SELL_DISCOUNT: {
@@ -1981,6 +1995,8 @@ export const PL = {
 		EMAIL_BOOKING_ERROR: 'Wprowadź swój adres e-mail lub ID rezerwacji',
 		PLEASE_ENTER_FEEDBACK:
 			'Wprowadź swoją opinię zawierającą przynajmniej 30 znaków.',
+		BOOKING_ID: 'ID rezerwacji Headout',
+		EMAIL_ID: 'Adres e-mail',
 	},
 	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0}: przewodnik turystyczny',
 
@@ -1990,7 +2006,6 @@ export const PL = {
 	AND: 'and',
 	TIMEZONE_INFO:
 		'Godziny otwarcia są wyświetlane w strefie czasowej obiektu.',
-
 	SCARCITY_BOOSTERS: {
 		LIKELY_TO_SELL_OUT: {
 			DATE_LEVEL:
@@ -2005,6 +2020,11 @@ export const PL = {
 				'Zostały ostatnie bilety: {0}! Zdobądź swoje, póki są dostępne.',
 			X_TICKETS_LEFT_SINGULAR: 'Ostatnie bilety: {0}',
 			X_TICKETS_LEFT: 'Ostatnie bilety: {0}',
+		},
+		FREE_GUIDED_TOUR: {
+			EXCLUSIVE: 'Ekskluzywne',
+			TIP_GUIDE_LATER:
+				'Teraz zapłać tylko za bilety i daj napiwek przewodnikowi, jeśli wycieczka będzie Ci się podobać.',
 		},
 	},
 	FLEXIBLE_CANCELLATION: {
@@ -2059,6 +2079,13 @@ export const PL = {
 	COMBO_DISCOUNT_BANNER: 'Zestaw z {0}% zniżki dostępny po dokonaniu wyborów',
 	PARTNER_INFO: {
 		SUPPLIED_BY: 'Dostarczone przez',
+		COMPANY_NUMBER: 'Numer rejestracji firmy',
+		EIN_NUMBER: 'Numer EIN',
+		EMAIL_ADDRESS: 'Adres e-mail',
+		PHONE_NUMBER: 'Numer telefonu',
+		REGISTERED_ADDRESS: 'Adres siedziby',
+		VAT_NUMBER: 'Numer VAT',
+		X_MORE: '{0} więcej',
 	},
 	ENTERTAINMENT_COLLECTIONS: {
 		OPENING_ON: 'Premiera',
@@ -2072,7 +2099,6 @@ export const PL = {
 		SEE_MORE_CTA_LABEL: 'Zobacz {0} więcej',
 	},
 	UNKNOWN_ERROR: 'Wystąpił nieznany błąd',
-
 	RETRY_PAYMENT: {
 		HEADER_TITLE: 'ID REZERWACJI: {0}',
 		PAYMENT_FAILED: 'Płatność się nie powiodła',
@@ -2116,8 +2142,77 @@ export const PL = {
 			'Zapłacisz kwotę {1} w {0}. Całkowita zapłacona kwota może się nieco różnić ze względu na kurs wymiany walut Twojego banku.',
 		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
 			'Zarezerwuj teraz bez płacenia. Zrezygnuj za darmo, jeśli Twoje plany się zmienią.',
+		BNPL_TERMS_CONTENT: {
+			TITLE: 'Regulamin usługi „Rezerwuj teraz, zapłać później”',
+			TERMS_OF_USE: 'Warunki korzystania',
+			INTRO: 'Niniejsze Warunki korzystania z usługi „Rezerwuj teraz, zapłać później” („Warunki”) regulują wszystkie Rezerwacje dokonywane przez Użytkownika podczas korzystania z funkcji „Rezerwuj teraz, zapłać później” („RTZP”) dostępnej na Platformie. Niniejsze Warunki należy czytać wraz z dokumentem {0}, a wszystkie terminy pisane wielką literą, które nie zostały zdefiniowane w niniejszych warunkach, będą miały znaczenie przypisane im w dokumencie {1}. W przypadku nakładania się lub braku zgodności w zakresie interpretacji, ostateczna decyzja zawsze będzie podejmowana przez Headout, a Użytkownik nie będzie interpretował warunków według własnego uznania.',
+			SECTIONS: [
+				{
+					TITLE: '1. Czym jest usługa RTZP?',
+					CONTENT:
+						'„Rezerwuj teraz, zapłać później” („RTZP”) to usługa odroczonej płatności oferowana przez Headout, która umożliwia kwalifikującym się użytkownikom rezerwowanie wycieczek bez dokonywania płatności z góry w momencie rezerwacji. Po wybraniu opcji RTZP podczas procesu finalizacji zamówienia rezerwacja użytkownika zostanie potwierdzona i zarejestrowana jako ważna rezerwacja, z zastrzeżeniem warunków określonych w niniejszym dokumencie. W ramach usługi RTZP:',
+					SUB_POINTS: [
+						'W momencie dokonywania rezerwacji nie jest wymagana płatność z góry.',
+						'W momencie dokonywania rezerwacji użytkownik musi podać prawidłowe dane karty, a Headout zainicjuje automatyczne obciążenie (płatność automatyczną) podanego instrumentu płatniczego w dniu i o godzinie określonej w momencie dokonywania rezerwacji, zazwyczaj przed upływem okresu, w którym możliwe jest anulowanie.',
+						'Użytkownik może anulować rezerwację w dowolnym momencie przed zaplanowaną płatnością automatyczną bez ponoszenia jakichkolwiek zobowiązań płatniczych.',
+					],
+				},
+				{
+					TITLE: '2. Jakie są warunki kwalifikacji?',
+					SUB_POINTS: [
+						'Usługa RTZP jest dostępna tylko w przypadku rezerwacji dokonanych co najmniej cztery (4) dni przed datą wycieczki.',
+						'Kwalifikują się tylko wybrane wycieczki z możliwością anulowania.',
+						'Headout zastrzega sobie prawo do wyboru kwalifikujących się wycieczek.',
+					],
+				},
+				{
+					TITLE: '3. Na czym polega proces rezerwacji i płatności?',
+					SUB_POINTS: [
+						'Po wybraniu opcji RTZP rezerwacja jest potwierdzana i zostaje natychmiast utworzona.',
+						'W momencie rezerwacji wymagane będzie podanie prawidłowych danych karty. Na tym etapie nie zostanie pobrana żadna płatność.',
+						'Płatność zostanie pobrana z karty na 12-24 godziny przed zakończeniem okresu, gdy możliwe jest anulowanie. Dokładny termin zostanie podany podczas finalizacji płatności i w wiadomości e-mail z potwierdzeniem. Jeśli rezerwacja zostanie anulowana przed obciążeniem karty, Użytkownik nie będzie zobowiązany do dokonania żadnej płatności za taką rezerwację (rezerwacje).',
+						'Jeśli płatność się powiedzie, bilety zostaną odblokowane i udostępnione za pośrednictwem zarejestrowanego konta/adresu e-mail.',
+						'Jeśli płatność się nie powiedzie, rezerwacja zostanie automatycznie anulowana, a Użytkownik zostanie o tym powiadomiony za pośrednictwem wiadomości e-mail.',
+						'Możesz anulować swoją rezerwację RTZP w dowolnym momencie przed zakończeniem okresu, gdy możliwe jest anulowanie, zgodnie z polityką anulowania wycieczki.',
+						'Jeśli anulowanie nastąpi po przetworzeniu płatności, odpowiedni zwrot będzie podlegał naszej standardowej polityce anulowania.',
+					],
+				},
+				{
+					TITLE: '4. Co nie jest objęte usługą?',
+					CONTENT: 'RTZP nie ma zastosowania do:',
+					SUB_POINTS: [
+						'Wycieczki bez możliwości anulowania',
+						'Wycieczki, które mają się odbyć w ciągu czterech (4) dni od daty rezerwacji.',
+					],
+				},
+				{
+					TITLE: '5. Inne warunki:',
+					SUB_POINTS: [
+						'Dane karty są tokenizowane i bezpiecznie przechowywane przez naszego dostawcę usług płatniczych (DUP) zgodnie z obowiązującymi przepisami prawa.',
+						'Użytkownik upoważnia nas do zainicjowania jednorazowej opłaty w zaplanowanym dniu płatności automatycznej.',
+						'Użytkownik będzie otrzymywać potwierdzenia, przypomnienia i aktualizacje związane z rezerwacją RTZP za pośrednictwem wiadomości e-mail i/lub powiadomień push.',
+						'Wiadomości e-mail z przypomnieniem będą wysyłane 24 godziny przed planowaną płatnością automatyczną',
+						'Zastrzegamy sobie prawo do ograniczenia lub zawieszenia dostępu do usługi RTZP dla użytkowników, którzy nadużywają systemu.',
+					],
+				},
+				{
+					TITLE: '6. Ograniczenia odpowiedzialności',
+					CONTENT:
+						'Headout działa wyłącznie jako platforma pośrednicząca i nie jest dostawcą wycieczek. Nasza odpowiedzialność ogranicza się do zwrotu Zapłaconej Kwoty. Zrzekamy się odpowiedzialności za wszelkie straty pośrednie.',
+				},
+				{
+					TITLE: '7. Modyfikacje',
+					CONTENT:
+						'Headout może zmodyfikować lub zaprzestać stosowania RTZP i niniejszych Warunków w dowolnym momencie. Najnowsza wersja będzie zawsze dostępna na naszej stronie internetowej. Dalsze korzystanie po aktualizacjach Warunków oznacza ich akceptację.',
+				},
+				{
+					TITLE: '8. Kontakt',
+					CONTENT:
+						'Aby uzyskać wsparcie związane z RTZP, skontaktuj się z nami pod adresem support@headout.com',
+				},
+			],
+		},
 	},
-
 	COMPANY_DETAILS_CONTENT: {
 		title: 'Dane firmy',
 		LEGAL_INFO: {
@@ -2141,7 +2236,6 @@ export const PL = {
 				'Firma Headout nie jest skłonna ani zobowiązana do udziału w postępowaniu w sprawie rozstrzygania sporów przed komisją arbitrażową ds. konsumentów. Jednakże, zgodnie z przepisami UE, użytkownik może uzyskać dostęp do platformy internetowego rozstrzygania sporów (ODR) Komisji Europejskiej za pośrednictwem poniższego łącza:',
 		},
 	},
-
 	SAVED_CARDS: {
 		TITLE: 'Zapisane karty',
 		CHECKBOX: {
@@ -2182,7 +2276,6 @@ export const PL = {
 			SUBTITLE: 'Dla bezpiecznej i szybszej realizacji płatności.',
 		},
 	},
-
 	SUCCESSFULLY_SIGNED_IN: 'Logowanie zakończone pomyślnie!',
 	SIGN_IN_FAILED: 'Logowanie nie powiodło się. Spróbuj ponownie.',
 	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: 'Wybierz jedną z poniższych opcji',
@@ -2206,9 +2299,11 @@ export const PL = {
 		LOVED_BY: 'Uwielbiane przez',
 		GUESTS_WORLDWIDE: 'odwiedzających na całym świecie',
 		HEAR_FROM_OUR_GUESTS: 'Co mają do powiedzenia',
+		GUEST_SNAPSHOTS: 'Udostępnione zdjęcia',
+		READ_MORE: 'Pokaż wszystkie recenzje',
+		VERIFIED_BOOKING: 'Zweryfikowana rezerwacja',
 	},
-	SCROLL_TO_DETAILS: 'Przewiń w dół, aby poznać szczegóły',
-
+	SCROLL_TO_DETAILS: 'Przewiń, aby dowiedzieć się więcej',
 	TOFU: {
 		BOOKINGS_LAST_MONTH: '{0}+ rezerwacji w zeszłym miesiącu',
 		SEE_MORE: 'Zobacz jeszcze {0}',
@@ -2219,7 +2314,6 @@ export const PL = {
 	MEETING_POINT_ON_NEXT_STEP: 'Meeting point will be shared on next step',
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
 	MEET_AT: 'Spotkaj się w w:',
-
 	PICKUP_FIELD_CHECKOUT: {
 		HEADER_TITLE: 'Szczegóły odbioru',
 		HEADER_SUBTITLE: 'Możesz wyszukać hotel, punkt orientacyjny lub adres',
@@ -2265,8 +2359,10 @@ export const PL = {
 			READ_MORE: 'Czytaj więcej',
 			READ_LESS: 'Czytaj mniej',
 		},
+		PICKUP_SEARCH_RESULT: {
+			DISTANCE_TEXT: '{0} dalej',
+		},
 	},
-
 	BETWEEN: 'Pomiędzy',
 	CANCEL_FREE_TILL_START:
 		'Anuluj bezpłatnie do momentu przed rozpoczęciem wycieczki',
