@@ -740,7 +740,7 @@ export const IT = {
 	CPPC_CASHBACK_APPLIED:
 		'{0} è stato applicato. Riceverai un Cashback aggiuntivo di {1}',
 
-	CPUD_NAME_HELPER_TEXT: 'come sul documento di identità',
+	CPUD_NAME_HELPER_TEXT: 'Come sul documento di identità',
 	USER_FIELDS_NAME_DESCRIPTION: 'Come sul documento di identità',
 
 	LEAD_GUEST_DETAILS: "Dettagli dell'ospite principale",
