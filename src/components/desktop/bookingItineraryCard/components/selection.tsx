@@ -503,6 +503,60 @@ export const Selection = ({
 			<div>
 				<Conditional
 					if={
+						!booking.instantCheckout &&
+						(isOpenDated || !!slotDescription)
+					}
+				>
+					<SelectionLayout
+						description={slotDescription}
+						ariaLabel='date and time'
+						isEditHyperLink={
+							isEditButtonHyperLink && !isOnSelectPage
+						}
+						isOpenDated={isOpenDated}
+						getTicketValidityForOpenDated={
+							getTicketValidityForOpenDated
+						}
+						shouldShowEditLink={
+							!checkIfGrandPrixProduct(product?.id) &&
+							shouldShowEditLink
+						}
+						onClick={() => {
+							scrollToElement(
+								isOnSelectPage && !selectedTime
+									? null
+									: '.time-slot-section',
+							);
+							trackAnalytics({
+								type: 'Datetime',
+								id: product?.id,
+							});
+						}}
+						isMultiPartShow={
+							product?.id ===
+							Number(HARRY_POTTER_CURSED_CHILD_TGID)
+						}
+						booking={booking}
+						qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
+					>
+						{isOnSelectPage || showOldDateLayout || isOpenDated ? (
+							<Icon
+								svg={Calendar}
+								height={16}
+								width={16}
+								className={iconAlignment}
+							/>
+						) : (
+							<Icon
+								svg={Clock}
+								width={16}
+								className={iconAlignment}
+							/>
+						)}
+					</SelectionLayout>
+				</Conditional>
+				<Conditional
+					if={
 						(booking?.filterValue || tourFilters?.length) &&
 						(isFilterPropertiesFlow(product) ||
 							isGuidedTourFlow(product))
@@ -580,61 +634,6 @@ export const Selection = ({
 							aria-label='tour preference'
 							className={iconAlignment}
 						/>
-					</SelectionLayout>
-				</Conditional>
-
-				<Conditional
-					if={
-						!booking.instantCheckout &&
-						(isOpenDated || !!slotDescription)
-					}
-				>
-					<SelectionLayout
-						description={slotDescription}
-						ariaLabel='date and time'
-						isEditHyperLink={
-							isEditButtonHyperLink && !isOnSelectPage
-						}
-						isOpenDated={isOpenDated}
-						getTicketValidityForOpenDated={
-							getTicketValidityForOpenDated
-						}
-						shouldShowEditLink={
-							!checkIfGrandPrixProduct(product?.id) &&
-							shouldShowEditLink
-						}
-						onClick={() => {
-							scrollToElement(
-								isOnSelectPage && !selectedTime
-									? null
-									: '.time-slot-section',
-							);
-							trackAnalytics({
-								type: 'Datetime',
-								id: product?.id,
-							});
-						}}
-						isMultiPartShow={
-							product?.id ===
-							Number(HARRY_POTTER_CURSED_CHILD_TGID)
-						}
-						booking={booking}
-						qaMarker={QA_MARKERS.CHECKOUT_PAGE.ITINERARY_CARD.DATE}
-					>
-						{isOnSelectPage || showOldDateLayout || isOpenDated ? (
-							<Icon
-								svg={Calendar}
-								height={16}
-								width={16}
-								className={iconAlignment}
-							/>
-						) : (
-							<Icon
-								svg={Clock}
-								width={16}
-								className={iconAlignment}
-							/>
-						)}
 					</SelectionLayout>
 				</Conditional>
 				<Conditional
