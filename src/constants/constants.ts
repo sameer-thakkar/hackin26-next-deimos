@@ -1164,6 +1164,13 @@ export const QUERY_PARAM = {
 	GOOGLE_CAMPAIGN_ID: 'gclid',
 	FACEBOOK_CAMPAIGN_ID: 'fbclid',
 	BING_CAMPAIGN_ID: 'msclkid',
+	GOOGLE_GBRAID: 'gbraid',
+	APPLE_WBRAID: 'wbraid',
+	TTOCLID: 'ttoclid',
+	CAMPAIGN_ID: 'campaign_id',
+	ADGROUP_ID: 'adgroup_id',
+	DEVICE: 'device',
+	KEYWORD: 'keyword',
 	PAYMENT_PLAN: 'paymentPlan',
 	SRC_VERSION: 'src-version',
 };

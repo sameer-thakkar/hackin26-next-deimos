@@ -12,6 +12,13 @@ type THOAttribution = {
 	ref?: string; // Referrer
 	lp: string; // Landing Page
 	ts: number; // Timestamp
+	gbraid?: string | null; // Google Braid
+	wbraid?: string | null; // Apple Braid
+	campaignId?: string | null; // Campaign ID
+	adgroupId?: string | null; // Adgroup ID
+	device?: string | null; // Device
+	keyword?: string | null; // Keyword
+	ttoclid?: string | null; // TTOCLID
 };
 
 const MAX_ATTRIBUTION_LENGTH = 10;
@@ -39,6 +46,13 @@ const useAttribution = () => {
 			QUERY_PARAM.FACEBOOK_CAMPAIGN_ID,
 		);
 		const bingCampaignId = searchParams.get(QUERY_PARAM.BING_CAMPAIGN_ID);
+		const gbraid = searchParams.get(QUERY_PARAM.GOOGLE_GBRAID);
+		const wbraid = searchParams.get(QUERY_PARAM.APPLE_WBRAID);
+		const ttoclid = searchParams.get(QUERY_PARAM.TTOCLID);
+		const campaignId = searchParams.get(QUERY_PARAM.CAMPAIGN_ID);
+		const adgroupId = searchParams.get(QUERY_PARAM.ADGROUP_ID);
+		const device = searchParams.get(QUERY_PARAM.DEVICE);
+		const keywordParam = searchParams.get(QUERY_PARAM.KEYWORD);
 
 		const currentHost = getNakedDomain(host);
 		/**
@@ -56,6 +70,27 @@ const useAttribution = () => {
 			}),
 			...(bingCampaignId && {
 				[QUERY_PARAM.BING_CAMPAIGN_ID]: bingCampaignId,
+			}),
+			...(gbraid && {
+				[QUERY_PARAM.GOOGLE_GBRAID]: gbraid,
+			}),
+			...(wbraid && {
+				[QUERY_PARAM.APPLE_WBRAID]: wbraid,
+			}),
+			...(ttoclid && {
+				[QUERY_PARAM.TTOCLID]: ttoclid,
+			}),
+			...(campaignId && {
+				[QUERY_PARAM.CAMPAIGN_ID]: campaignId,
+			}),
+			...(adgroupId && {
+				[QUERY_PARAM.ADGROUP_ID]: adgroupId,
+			}),
+			...(device && {
+				[QUERY_PARAM.DEVICE]: device,
+			}),
+			...(keywordParam && {
+				[QUERY_PARAM.KEYWORD]: keywordParam,
 			}),
 		};
 
