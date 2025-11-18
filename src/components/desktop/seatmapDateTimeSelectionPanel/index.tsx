@@ -224,9 +224,8 @@ const SeatMapSelectionPanel = ({
 				<Conditional if={!isSingleDateTour}>
 					<SelectDateTitleBlock>
 						<TextBlock
-							as='h2'
 							className='block'
-							typeSetLabel={TYPE_LABELS.HEADING_XS}
+							typeSetLabel={TYPE_LABELS.UI_LABEL_MEDIUM_HEAVY}
 						>
 							{strings.VP_TITLE_SELECT_DATE}
 						</TextBlock>
