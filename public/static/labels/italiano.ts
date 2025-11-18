@@ -860,7 +860,7 @@ export const IT = {
 
 	PMPCMN_TERMS_2: 'condizioni generali',
 	PMPCMN_TERMS_3: 'e la nostra',
-	PMPCMN_TERMS_4: "L'informativa sulla privacy",
+	PMPCMN_TERMS_4: 'Informativa sulla privacy',
 	PMPCMN_PAY_PRICE: 'SOMMA DA PAGARE {0}',
 	PMP_TRUST_ENCRYPTION:
 		'I dati sensibili della tua carta verranno criptati tramite SSL prima di essere trasmessi al nostro fidato fornitore di servizi di pagamento.',

@@ -5,6 +5,7 @@ import styled from 'styled-components';
 
 import { css } from '@headout/pixie/css';
 
+import Conditional from 'Components/common/conditional';
 import LinkCTA from 'Components/common/linkCTA';
 
 import { isWhitelabel as isWhitelabelledHost } from 'Utils/hostUtils';
@@ -95,6 +96,11 @@ const TermsSection = ({
 					</LinkWrapper>,
 
 					<LinkWrapper>
+						<Conditional if={language === 'it'}>
+							<span className={typographyStyles({ isDesktop })}>
+								l'
+							</span>
+						</Conditional>
 						<LinkCTA
 							as='anchor'
 							href={
@@ -132,6 +138,11 @@ const TermsSection = ({
 						/>
 					</LinkWrapper>,
 					<LinkWrapper>
+						<Conditional if={language === 'it'}>
+							<span className={typographyStyles({ isDesktop })}>
+								l'
+							</span>
+						</Conditional>
 						<LinkCTA
 							as='anchor'
 							href={
