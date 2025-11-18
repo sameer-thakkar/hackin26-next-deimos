@@ -98,6 +98,7 @@ const VariantDescriptors = ({
 							ariaLabel={strings?.CANCEL_FREE}
 							className={css({
 								color: 'semantic.surface.dark.success.1',
+								marginTop: 'space.1',
 							})}
 						/>
 						<Text
@@ -133,7 +134,7 @@ const VariantDescriptors = ({
 							width={12}
 							height={12}
 							className={css({
-								marginTop: 'space.3',
+								marginTop: 'space.2',
 							})}
 							ariaLabel={
 								strings?.RESERVE_NOW_PAY_LATER
@@ -157,6 +158,7 @@ const VariantDescriptors = ({
 							}
 							className={css({
 								marginLeft: '-space.4',
+								marginTop: 'space.2',
 							})}
 						/>
 					</Box>
@@ -176,6 +178,9 @@ const VariantDescriptors = ({
 							width={12}
 							height={12}
 							ariaLabel={strings?.DURATION}
+							className={css({
+								marginTop: 'space.1',
+							})}
 						/>
 						<Text
 							color='semantic.text.grey.2'
@@ -206,6 +211,9 @@ const VariantDescriptors = ({
 							width={12}
 							height={12}
 							ariaLabel={pickupDescriptor}
+							className={css({
+								marginTop: 'space.1',
+							})}
 						/>
 						<Text
 							as='span'
@@ -221,6 +229,7 @@ const VariantDescriptors = ({
 							ariaLabel={pickupDescriptor}
 							className={css({
 								marginLeft: '-space.4',
+								marginTop: 'space.2',
 							})}
 						/>
 					</Box>
