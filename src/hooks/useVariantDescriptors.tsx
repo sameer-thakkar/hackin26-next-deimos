@@ -11,7 +11,11 @@ import {
 import { getTour } from 'Utils/pricingUtils';
 import { isNumber } from 'Utils/validationUtils';
 
-import { BOOKING_FLOW_TYPE, INVENTORY_TYPE } from 'Constants/constants';
+import {
+	BOOKING_FLOW_TYPE,
+	INVENTORY_TYPE,
+	SUB_CATEGORY,
+} from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 export type TServicePoint = {
@@ -53,7 +57,10 @@ const hideMeetingPointDescriptorFlowTypes = [
 	BOOKING_FLOW_TYPE.SVG,
 	BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP,
 ];
-
+const hideDurationDescriptorSubCategory = [
+	SUB_CATEGORY.PASSES,
+	SUB_CATEGORY.SIM_WIFI,
+];
 export const useVariantDescriptors = ({
 	tourId,
 	time,
@@ -62,10 +69,17 @@ export const useVariantDescriptors = ({
 	time?: string;
 }) => {
 	const { pricing, selectedDate, lang = 'en', product } = useBookingState();
+	const showDurationDescriptor = useMemo(() => {
+		return (
+			!hideDurationDescriptorFlowTypes.includes(product?.flowType) &&
+			!hideDurationDescriptorSubCategory.some(cat =>
+				product?.primarySubCategory?.name
+					?.toLowerCase()
+					.includes(cat.toLowerCase()),
+			)
+		);
+	}, [product?.flowType, product?.primarySubCategory?.name]);
 
-	const showDurationDescriptor = !hideDurationDescriptorFlowTypes.includes(
-		product?.flowType,
-	);
 	const showMeetingPointDescriptor =
 		!hideMeetingPointDescriptorFlowTypes.includes(product?.flowType);
 
