@@ -194,6 +194,7 @@ export const ES = {
 	PP_HEADING_INCLUSIONS: 'Incluye',
 	PP_HEADING_EXCLUSIONS: 'No incluye',
 	PP_HEADING_WHERE: '¿Dónde?',
+	PP_HEADING_MEETING_POINT: 'Ubicación',
 	PP_LABEL_VIEW_GMAP: 'Ver en Google Maps',
 	PP_TRENDING: 'Tendencias',
 
@@ -3913,6 +3914,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	},
 	CURRENCY_TOOLTIP:
 		'Estás viendo los precios en USD ($). Cambia de moneda aquí.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Utiliza los dedos para mover el mapa',
 	PAY_NOW: {
 		HEADING: 'Opciones de pago inmediato',
 		BNPL_SAVED_CARD_TITLE: 'Tarjeta con la que se confirmó la reserva',

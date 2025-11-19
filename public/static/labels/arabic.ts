@@ -109,6 +109,7 @@ export const AR = {
 	PP_HEADING_ADD_INFO: 'معلومات اضافية',
 	PP_HEADING_MY_TICKETS: 'تذاكري',
 	PP_HEADING_WHERE: 'أين؟',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: 'عرض في خرائط جوجل',
 	PP_TRENDING: 'الأكثر رواجا',
 

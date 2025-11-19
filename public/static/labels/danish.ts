@@ -114,6 +114,7 @@ export const DA = {
 	PP_HEADING_ADD_INFO: 'Yderligere information',
 	PP_HEADING_MY_TICKETS: 'Mine billetter',
 	PP_HEADING_WHERE: 'Hvor?',
+	PP_HEADING_MEETING_POINT: 'Beliggenhed',
 	PP_LABEL_VIEW_GMAP: 'Se på Google Maps',
 	PP_TRENDING: 'Tendenser',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2299,7 +2300,8 @@ export const DA = {
 		SELECT_CTA_TYPE: 'Find et andet tidspunkt',
 	},
 	CURRENCY_TOOLTIP: 'Du ser priser i USD ($). Skift valuta her.',
-
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Brug to fingre til at flytte kortet',
 	PAY_NOW: {
 		HEADING: 'Betal nu med',
 		BNPL_SAVED_CARD_TITLE: 'Kort anvendt til at bekræfte din booking',

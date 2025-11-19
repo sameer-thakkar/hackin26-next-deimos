@@ -3,6 +3,8 @@ import dynamic from 'next/dynamic';
 import { withRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box } from '@headout/eevee';
@@ -93,6 +95,13 @@ import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
 import TYPE_LABELS from 'Static/typography/labels';
 
+const ProductMeetingPointMap = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductMeetingPointMap' */ '@headout/espeon/components/common/ProductMeetingPointMap'
+		).then(mod => mod.ProductMeetingPointMap),
+	{ ssr: false },
+);
 const LongDescriptors = dynamic(
 	() =>
 		import(
@@ -887,7 +896,11 @@ class ProductPageElements extends ProductPageBase {
 			citiesMap,
 			pinnedReviews,
 			pinnedReviewsConfig,
+			zState: { productMeetingPointDetails },
 		} = this.props;
+
+		const productMeetingPointDetailsData =
+			productMeetingPointDetails[String(product.id)] ?? null;
 
 		if (!product || !currentCity) {
 			return <BrandLoader isLoading />;
@@ -996,6 +1009,8 @@ class ProductPageElements extends ProductPageBase {
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
+		const showMeetingPointSection =
+			productMeetingPointDetailsData?.displayConfig?.showSection || false;
 
 		const { exposeLoadMore = false, exposePinnedReviews = false } =
 			pinnedReviewsConfig ?? {};
@@ -1552,12 +1567,14 @@ class ProductPageElements extends ProductPageBase {
 										}
 									/>
 								</Conditional>
-								<Conditional if={(this as any).address}>
+								<Conditional if={showMeetingPointSection}>
 									<AccordionContentSection
 										containerDataQAMarker='qaid-product-page-where-section'
-										heading={strings.PP_HEADING_WHERE}
+										heading={
+											strings.PP_HEADING_MEETING_POINT
+										}
 										sectionLabel={
-											PRODUCT_PAGE.PP_HEADING_WHERE
+											PRODUCT_PAGE.PP_HEADING_MEETING_POINT
 										}
 										isAccordionPanelOpen
 										trackSectionViews={
@@ -1567,13 +1584,39 @@ class ProductPageElements extends ProductPageBase {
 											this.trackSectionInteraction
 										}
 									>
-										{/* @ts-expect-error TS(2741): Property 'onAddressClick' is missing in type '{ ad... Remove this comment to see the full error message */}
-										<MapSection
-											address={(this as any).address}
-											disableTranslate={disableTranslate}
-											latitude={latitude}
-											longitude={longitude}
-										/>
+										<Conditional
+											if={
+												!!productMeetingPointDetailsData
+											}
+										>
+											<ProductMeetingPointMap
+												coordinates={
+													productMeetingPointDetailsData
+														.location?.coordinates
+												}
+												address={
+													productMeetingPointDetailsData
+														.location?.address
+												}
+												radius={
+													productMeetingPointDetailsData
+														.location?.radius
+												}
+												displayConfig={
+													productMeetingPointDetailsData.displayConfig
+												}
+												text={
+													productMeetingPointDetailsData.localisedCopy
+												}
+												placeId={
+													productMeetingPointDetailsData
+														.location?.placeId
+												}
+												mapInteractionBlockingOverlayText={
+													strings.MAP_INTERACTION_BLOCKING_OVERLAY_TEXT
+												}
+											/>
+										</Conditional>
 									</AccordionContentSection>
 								</Conditional>
 
@@ -1706,6 +1749,13 @@ const SimilarProductList = ({
 	);
 };
 
-const ProductPage = connectProductPage(ProductPageElements);
+const ProductPage = withZustandStore<
+	React.ComponentProps<typeof ProductPageElements>,
+	TProductMeetingPointDetailsSliceState
+>(connectProductPage(ProductPageElements), {
+	selector: state => ({
+		productMeetingPointDetails: state.productMeetingPointDetails,
+	}),
+});
 
 export default withRouter(ProductPage);

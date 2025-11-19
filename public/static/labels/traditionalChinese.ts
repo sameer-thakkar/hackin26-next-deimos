@@ -89,6 +89,7 @@ export const ZH_HANT = {
 	PP_HEADING_ADD_INFO: '附加信息',
 	PP_HEADING_MY_TICKETS: '我的票券',
 	PP_HEADING_WHERE: '在哪裏？',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: '使用谷歌地圖查看',
 	PP_TRENDING: '正在流行',
 

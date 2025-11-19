@@ -117,6 +117,7 @@ export const RU = {
 	PP_HEADING_ADD_INFO: 'Дополнительная информация',
 	PP_HEADING_MY_TICKETS: 'Мои билеты',
 	PP_HEADING_WHERE: 'Где?',
+	PP_HEADING_MEETING_POINT: 'Местоположение',
 	PP_LABEL_VIEW_GMAP: 'Просмотр в Google Maps',
 	PP_TRENDING: 'В тренде',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2412,6 +2413,8 @@ export const RU = {
 	},
 	CURRENCY_TOOLTIP:
 		'Вы смотрите цены в долларах США ($). Поменяйте валюту здесь.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Используйте два пальца, чтобы переместить карту',
 	PAY_NOW: {
 		HEADING: 'Заплатить сейчас по',
 		BNPL_SAVED_CARD_TITLE:

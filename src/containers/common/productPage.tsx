@@ -1,7 +1,7 @@
-import React from 'react';
-import type { ConnectedProps } from 'react-redux';
+import { Component } from 'react';
 import { connect } from 'react-redux';
 import type { NextRouter } from 'next/router';
+import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import type { TPinnedReviewsConfig, TReview } from '@headout/espeon/types';
 
@@ -56,8 +56,6 @@ import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-type TProductPageStoreProps = ConnectedProps<typeof connectProductPage>;
-
 type ProductPageElementsProps = {
 	citiesMap?: any;
 	currentCity?: any;
@@ -97,9 +95,12 @@ type ProductPageElementsProps = {
 	booking?: any;
 	pinnedReviews?: TReview[];
 	pinnedReviewsConfig?: TPinnedReviewsConfig;
+	zState: {
+		productMeetingPointDetails: TProductMeetingPointDetailsSliceState['productMeetingPointDetails'];
+	};
 };
 
-class ProductPageElements extends React.Component<ProductPageElementsProps> {
+class ProductPageElements extends Component<ProductPageElementsProps> {
 	onComponentMount = (secondaryCity?: string) => {
 		const {
 			id,

@@ -70,6 +70,7 @@ export const KO = {
 	PP_HEADING_ADD_INFO: '추가정보',
 	PP_HEADING_MY_TICKETS: '나의 티켓',
 	PP_HEADING_WHERE: '위치',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: '구글 맵으로 보기',
 	PP_TRENDING: 'Trending',
 	PPRM_READ_MORE: '더 읽어보기',

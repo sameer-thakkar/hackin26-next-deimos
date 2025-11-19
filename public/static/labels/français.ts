@@ -309,6 +309,7 @@ export const FR: FR_LABELS = {
 	PP_HEADING_ADD_INFO: 'Informations supplémentaires',
 	PP_HEADING_MY_TICKETS: 'Mes billets',
 	PP_HEADING_WHERE: 'Où ça ?',
+	PP_HEADING_MEETING_POINT: 'Emplacement',
 	PP_LABEL_VIEW_GMAP: 'Afficher dans Google Maps',
 	PP_TRENDING: 'En vogue',
 
@@ -3634,6 +3635,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		OTHER_PAYMENT_METHOD_TITLE: 'Une autre méthode de paiement',
 		EXPIRES_ON: 'Expire le ',
 	},
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Utilisez deux doigts pour déplacer la carte',
 	PAYMENT_DUE: 'Paiement en attente',
 	VOUCHER_BNPL_PAY_NOW:
 		'Votre carte sera débitée de <span class="emphasis">{0}, {1}</span> le <span class="emphasis">{1}, {2}</span> heure locale. Pour régler immédiatement, cliquez sur <span class="emphasis">Payer maintenant</span>.',

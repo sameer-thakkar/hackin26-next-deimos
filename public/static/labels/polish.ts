@@ -117,6 +117,7 @@ export const PL = {
 	PP_HEADING_ADD_INFO: 'Informacje dodatkowe',
 	PP_HEADING_MY_TICKETS: 'Moje bilety',
 	PP_HEADING_WHERE: 'Gdzie?',
+	PP_HEADING_MEETING_POINT: 'Lokalizacja',
 	PP_LABEL_VIEW_GMAP: 'Zobacz w Mapach Google',
 	PP_TRENDING: 'Na czasie',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2412,6 +2413,8 @@ export const PL = {
 		SELECT_CTA_TYPE: 'Znajdź inny przedział czasowy',
 	},
 	CURRENCY_TOOLTIP: 'Widzisz ceny w USD ($). Zmień walutę tutaj.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Użyj dwóch palców, aby przesunąć mapę',
 	PAY_NOW: {
 		HEADING: 'Zapłać teraz za pomocą',
 		BNPL_SAVED_CARD_TITLE: 'Karta użyta do potwierdzenia rezerwacji',

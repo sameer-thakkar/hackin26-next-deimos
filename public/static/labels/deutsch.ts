@@ -166,6 +166,7 @@ export const DE = {
 	PP_HEADING_ADD_INFO: 'Weitere Informationen',
 	PP_HEADING_MY_TICKETS: 'Ticketinformationen',
 	PP_HEADING_WHERE: 'Adresse',
+	PP_HEADING_MEETING_POINT: 'Standort',
 	PP_LABEL_VIEW_GMAP: 'Auf Google Maps einsehen',
 	PP_TRENDING: 'Im Trend',
 
@@ -3857,6 +3858,7 @@ export const DE = {
 	},
 	CURRENCY_TOOLTIP:
 		'Sie sehen die Preise in USD ($). Ändern Sie die Währung hier.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT: 'Die Karte mit zwei Fingern bewegen',
 	PAY_NOW: {
 		HEADING: 'Jetzt bezahlen mit',
 		BNPL_SAVED_CARD_TITLE: 'Karte, mit der die Buchung bestätigt wurde',

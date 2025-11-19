@@ -114,6 +114,7 @@ export const SV = {
 	PP_HEADING_ADD_INFO: 'Ytterligare information',
 	PP_HEADING_MY_TICKETS: 'Mina biljetter',
 	PP_HEADING_WHERE: 'Var?',
+	PP_HEADING_MEETING_POINT: 'Plats',
 	PP_LABEL_VIEW_GMAP: 'Visa i Google Maps',
 	PP_TRENDING: 'Trendande',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2294,6 +2295,8 @@ export const SV = {
 		SELECT_CTA_TYPE: 'Hitta en annan tid',
 	},
 	CURRENCY_TOOLTIP: 'Priserna visas i USD ($). Ändra valuta här.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Flytta kartan genom att använda två fingrar',
 	PAY_NOW: {
 		HEADING: 'Betala nu med',
 		BNPL_SAVED_CARD_TITLE:

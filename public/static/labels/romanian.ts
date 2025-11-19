@@ -116,6 +116,7 @@ export const RO = {
 	PP_HEADING_ADD_INFO: 'Informații suplimentare',
 	PP_HEADING_MY_TICKETS: 'Biletele mele',
 	PP_HEADING_WHERE: 'Unde?',
+	PP_HEADING_MEETING_POINT: 'Locație',
 	PP_LABEL_VIEW_GMAP: 'Vizualizați în Google Maps',
 	PP_TRENDING: 'În tendințe',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2317,6 +2318,8 @@ export const RO = {
 	},
 	CURRENCY_TOOLTIP:
 		'Vizualizați prețurile în USD ($). Schimbați moneda aici.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Utilizați două degete pentru a deplasa harta',
 	PAY_NOW: {
 		HEADING: 'Plătiți acum cu',
 		BNPL_SAVED_CARD_TITLE: 'Card utilizat pentru confirmarea rezervării',

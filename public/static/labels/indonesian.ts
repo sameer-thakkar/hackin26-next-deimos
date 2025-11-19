@@ -96,6 +96,7 @@ export const ID = {
 	PP_HEADING_ADD_INFO: 'Informasi Tambahan',
 	PP_HEADING_MY_TICKETS: 'Tiket Saya',
 	PP_HEADING_WHERE: 'Di mana??',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: 'Lihat di Google Maps',
 	PP_TRENDING: 'Trending',
 	PPRM_READ_MORE: '+ Baca selengkapnya',

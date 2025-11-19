@@ -151,6 +151,7 @@ export const LABELS = {
 	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_HEADING_MY_TICKETS: 'My tickets',
 	PP_HEADING_WHERE: 'Where?',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: 'View in Google Maps',
 	PP_TRENDING: 'Trending',
 
@@ -3548,6 +3549,7 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT: 'Use two fingers to move the map',
 	PAYMENT_DUE: 'Payment due',
 	VOUCHER_BNPL_PAY_NOW:
 		'We’ll charge your card <span class="emphasis">{0} on {1}, {2}</span> local time. Tap on <span class="emphasis">Pay now</span> if you’d like to settle early.',

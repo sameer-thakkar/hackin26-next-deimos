@@ -89,6 +89,7 @@ export const JA = {
 	PP_HEADING_ADD_INFO: 'ご注意',
 	PP_HEADING_MY_TICKETS: 'チケット',
 	PP_HEADING_WHERE: '場所',
+	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: 'googleマップで閲覧する',
 	PP_TRENDING: 'ヒット',
 

@@ -4,6 +4,7 @@ import React from 'react';
 import dynamic from 'next/dynamic';
 import cookie from 'nookies';
 import Error from 'pages/_error';
+import type { TStoreState } from 'Zustand/type';
 
 import { renderError } from 'Server/errors';
 
@@ -246,7 +247,16 @@ ProductPageElements.getMetaScript = ({
 };
 
 ProductPageElements.getInitialProps = async (ctx: any) => {
-	const { store, query, req, pathname, asPath, res, localizedStrings } = ctx;
+	const {
+		store,
+		query,
+		req,
+		pathname,
+		asPath,
+		res,
+		localizedStrings,
+		zStore,
+	} = ctx;
 	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
 	const isBot = req
 		? req.headers['x-bot'] === 'true'
@@ -316,6 +326,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 	const currentCityCode = state?.city?.currentCityCode;
 	const currentCity = state?.city?.citiesMap?.[currentCityCode];
 	const { noIndex: isCityNoIndex } = currentCity || {};
+	const zustandState: TStoreState = zStore.getState();
 
 	/* PreRender Server Functions */
 	await Promise.all([
@@ -330,6 +341,7 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 				message: `product page - server - ${url}`,
 			}),
 		),
+		zustandState.loadProductMeetingPointDetails(id, lang),
 		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
 		store.dispatch(fetchSimilarProducts({ id, lang, req })),
 		store.dispatch(fetchSlots({ id, forDays: 10 })),

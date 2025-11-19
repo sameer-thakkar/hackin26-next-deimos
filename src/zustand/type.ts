@@ -13,6 +13,7 @@ import type { TNearByCitiesSlice } from './slices/nearByCities';
 import type { TPersonasSlice } from './slices/personas';
 import type { TProductSlice } from './slices/product';
 import type { TProductListSlice } from './slices/productList';
+import type { TProductMeetingPointDetailsSlice } from './slices/productMeetingPointDetails';
 import type { TReviewListSlice } from './slices/reviewList';
 import type { TReviewsSlice } from './slices/reviews';
 import type { TStarredCategoriesAndSubCategoriesSlice } from './slices/starredCategoriesAndSubCategories';
@@ -36,7 +37,8 @@ export type TStoreState = TProductSlice &
 	TReviewListSlice &
 	TBlogsSlice &
 	TCitiesSlice &
-	TNearByCitiesSlice;
+	TNearByCitiesSlice &
+	TProductMeetingPointDetailsSlice;
 
 export type TStateCreator<T> = StateCreator<
 	TStoreState,

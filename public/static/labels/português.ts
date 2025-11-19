@@ -188,6 +188,7 @@ export const PT = {
 	PP_HEADING_MY_TICKETS: 'Meus ingressos',
 
 	PP_HEADING_WHERE: 'Onde?',
+	PP_HEADING_MEETING_POINT: 'Local',
 	PP_LABEL_VIEW_GMAP: 'Veja no Google Maps',
 	PP_TRENDING: 'Em alta',
 
@@ -3941,6 +3942,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	},
 	CURRENCY_TOOLTIP:
 		'Você está vendo os preços em USD ($). Mude a moeda aqui.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT: 'Use dois dedos para mover o mapa',
 	PAY_NOW: {
 		HEADING: 'Pagar agora com',
 		BNPL_SAVED_CARD_TITLE: 'Cartão utilizado para confirmar sua reserva',

@@ -628,6 +628,7 @@ export const PRODUCT_PAGE = {
 	PPRS_RATINGS_AND_REVIEWS: 'Ratings & Reviews',
 	PP_HEADING_ADD_INFO: 'Additional information',
 	PP_OPERATING_HOURS: 'Operating hours',
+	PP_HEADING_MEETING_POINT: 'Location',
 };
 
 export const COLLECTION_PAGE = {

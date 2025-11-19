@@ -151,6 +151,7 @@ export const NL = {
 	PP_HEADING_ADD_INFO: 'Extra Informatie',
 	PP_HEADING_MY_TICKETS: 'Mijn kaartjes',
 	PP_HEADING_WHERE: 'Waar?',
+	PP_HEADING_MEETING_POINT: 'Locatie',
 	PP_LABEL_VIEW_GMAP: 'Bekijk in Google Maps',
 	PP_TRENDING: 'Trending',
 
@@ -3325,6 +3326,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	},
 	CURRENCY_TOOLTIP:
 		'Je bekijkt de prijzen in USD ($). Wissel hier van valuta.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Gebruik twee vingers om de kaart te verplaatsen',
 	PAY_NOW: {
 		HEADING: 'Nu betalen met',
 		BNPL_SAVED_CARD_TITLE: 'Kaart gebruikt om je boeking te bevestigen',

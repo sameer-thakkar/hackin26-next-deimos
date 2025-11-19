@@ -5,6 +5,8 @@ import { withRouter } from 'next/router';
 import PropTypes from 'prop-types';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { css } from 'styled-components';
+import { withZustandStore } from 'Zustand/hocs/withZustandStore';
+import type { TProductMeetingPointDetailsSliceState } from 'Zustand/slices/productMeetingPointDetails/type';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { Box } from '@headout/eevee';
@@ -28,7 +30,6 @@ import DownloadAppSection from 'Components/common/downloadAppSection';
 // used static import to prevent layout shift during autoscroll
 import HtmlSection from 'Components/common/htmlSection';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
-import MapSection from 'Components/common/mapSection';
 import HorizontalCityCardList from 'Components/mobile/horizontalCityCardList';
 import ProductBannerCarousel from 'Components/mobile/productBannerCarousel';
 import ProductBannerContent from 'Components/mobile/productBannerContent';
@@ -217,6 +218,13 @@ const PinnedReviewsSection = dynamic(() =>
 	import(
 		/* webpackChunkName: 'PinnedReviewsSection' */ '@headout/espeon/components/ReviewsSection'
 	).then(m => m.PinnedReviewsSection),
+);
+const ProductMeetingPointMap = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ProductMeetingPointMap' */ '@headout/espeon/components/common/ProductMeetingPointMap'
+		).then(mod => mod.ProductMeetingPointMap),
+	{ ssr: false },
 );
 
 const ProductPageWrapper = styled.div<{
@@ -995,31 +1003,37 @@ class ProductPageElements extends ProductPageBase {
 	};
 
 	showAddress = () => {
-		const { product } = this.props;
+		const { product, zState } = this.props;
 		if (!product) return;
-		const { startLocation } = product;
-		const { longitude, latitude } = startLocation;
-		const address = getAddressAsString(product);
-		const disableTranslate = this.shouldDisableTranslate();
+
+		const productMeetingPointDetails =
+			zState.productMeetingPointDetails[String(product.id)] ?? null;
 
 		return (
 			<AccordionContentSection
 				containerDataQAMarker='qaid-product-page-where-section'
-				heading={strings.PP_HEADING_WHERE}
-				sectionLabel={PRODUCT_PAGE.PP_HEADING_WHERE}
+				heading={strings.PP_HEADING_MEETING_POINT}
+				sectionLabel={PRODUCT_PAGE.PP_HEADING_MEETING_POINT}
 				trackSectionViews={this.trackSectionViews}
 				trackSectionClick={this.trackSectionInteraction}
 				isAccordionPanelOpen
 			>
-				<MapSection
-					disableTranslate={disableTranslate}
-					latitude={latitude}
-					longitude={longitude}
-					address={address}
-					showMap={false}
-					onAddressClick={() => this.showOverlay('map')}
-					isMobile
-				/>
+				<Conditional if={!!productMeetingPointDetails}>
+					<ProductMeetingPointMap
+						coordinates={
+							productMeetingPointDetails.location?.coordinates
+						}
+						address={productMeetingPointDetails.location?.address}
+						radius={productMeetingPointDetails.location?.radius}
+						displayConfig={productMeetingPointDetails.displayConfig}
+						text={productMeetingPointDetails.localisedCopy}
+						isMobile={true}
+						placeId={productMeetingPointDetails.location?.placeId}
+						mapInteractionBlockingOverlayText={
+							strings.MAP_INTERACTION_BLOCKING_OVERLAY_TEXT
+						}
+					/>
+				</Conditional>
 			</AccordionContentSection>
 		);
 	};
@@ -1267,7 +1281,11 @@ class ProductPageElements extends ProductPageBase {
 			isBot,
 			pinnedReviews,
 			pinnedReviewsConfig,
+			zState: { productMeetingPointDetails },
 		} = this.props;
+
+		const productMeetingPointDetailsData =
+			productMeetingPointDetails[String(product?.id)] ?? null;
 		const {
 			overlayVisible,
 			overlayHeaderClass,
@@ -1376,6 +1394,8 @@ class ProductPageElements extends ProductPageBase {
 		const itinerarySectionHeading = this.getItinerarySectionHeading();
 		const isItineraryInPreviewMode = this.isItineraryInPreviewMode();
 		const itineraryPreviewId = this.getItineraryPreviewId();
+		const showMeetingPointSection =
+			productMeetingPointDetailsData?.displayConfig?.showSection || false;
 		const itineraryPortalContainer =
 			typeof window !== 'undefined'
 				? (document.getElementById(
@@ -1840,7 +1860,9 @@ class ProductPageElements extends ProductPageBase {
 							/>
 						</Conditional>
 
-						{this.showAddress()}
+						<Conditional if={showMeetingPointSection}>
+							{this.showAddress()}
+						</Conditional>
 
 						<Conditional if={additionalInfo}>
 							<AccordionContentSection
@@ -2127,6 +2149,14 @@ class ProductPageElements extends ProductPageBase {
 	}
 }
 
-const ProductPage = connectProductPage(ProductPageElements);
+const ProductPage = withZustandStore<
+	React.ComponentProps<typeof ProductPageElements>,
+	TProductMeetingPointDetailsSliceState
+>(connectProductPage(ProductPageElements), {
+	selector: state => ({
+		productMeetingPointDetails: state.productMeetingPointDetails,
+	}),
+});
+
 // @ts-expect-error TS(2345): Argument of type 'typeof (Anonymous class)' is not... Remove this comment to see the full error message
 export default withRouter(withCookies(ProductPage));

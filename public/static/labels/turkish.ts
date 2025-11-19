@@ -117,6 +117,7 @@ export const TR = {
 	PP_HEADING_ADD_INFO: 'Ek Bilgi',
 	PP_HEADING_MY_TICKETS: 'Biletlerim',
 	PP_HEADING_WHERE: 'Nerede?',
+	PP_HEADING_MEETING_POINT: 'Konum',
 	PP_LABEL_VIEW_GMAP: "Google Haritalar'da görüntüle",
 	PP_TRENDING: 'Gündemdekiler',
 	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
@@ -2299,6 +2300,8 @@ export const TR = {
 	},
 	CURRENCY_TOOLTIP:
 		'Fiyatları USD ($) cinsinden görüntülüyorsunuz. Para birimini buradan değiştirin.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Haritayı hareket ettirmek için iki parmağınızı kullanın',
 	PAY_NOW: {
 		HEADING: 'Şimdi öde',
 		BNPL_SAVED_CARD_TITLE:

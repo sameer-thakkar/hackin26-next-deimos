@@ -246,6 +246,7 @@ export const IT = {
 	PP_HEADING_ADD_INFO: 'Informazioni aggiuntive',
 	PP_HEADING_MY_TICKETS: 'I Miei Biglietti',
 	PP_HEADING_WHERE: 'Dove?',
+	PP_HEADING_MEETING_POINT: 'Posizione',
 	PP_LABEL_VIEW_GMAP: 'Visualizza su Google Maps',
 	PP_TRENDING: 'Ultime Tendenze',
 
@@ -3910,6 +3911,8 @@ export const IT = {
 			'Viste generate con IA per un’anteprima accurata.',
 	},
 	CURRENCY_TOOLTIP: 'Il prezzo che vedi è in USD ($). Cambia la valuta qui.',
+	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT:
+		'Usa due dita per spostarti sulla mappa',
 	PAY_NOW: {
 		HEADING: 'Paga ora con',
 		BNPL_SAVED_CARD_TITLE: 'Carta usata per confermare la prenotazione',
