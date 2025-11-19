@@ -6,6 +6,7 @@ import { useRouter } from 'next/router';
 import { useBookingState } from 'Components/desktop/bookingItineraryCard/hooks/useBookingState';
 
 import { trackEvent } from 'Utils/analytics';
+import { getTrailingText } from 'Utils/bookingUtils';
 import {
 	getCancellationPolicyByTourId,
 	getTicketValidityByTourId,
@@ -217,7 +218,12 @@ export const useRnpl = (shouldTrack = false) => {
 				lang,
 				dateFormat,
 			);
-			const humanReadableTime = getHumanReadableTime(time);
+			let humanReadableTime = getHumanReadableTime(time);
+			if (humanReadableTime) {
+				humanReadableTime = `${humanReadableTime}${getTrailingText(
+					lang,
+				)}`;
+			}
 
 			if (valuesInsteadOfString) {
 				return {

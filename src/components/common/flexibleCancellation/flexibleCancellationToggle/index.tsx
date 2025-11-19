@@ -62,7 +62,7 @@ import PopUpSlide from 'Components/mobile/popUpSlide';
 import useOnScreen from 'Hooks/useOnScreen';
 import { trackEvent } from 'Utils/analytics';
 import { isSeatmap } from 'Utils/bookingFlowUtils';
-import { getSelectedInventory } from 'Utils/bookingUtils';
+import { getSelectedInventory, getTrailingText } from 'Utils/bookingUtils';
 import { getCurrency } from 'Utils/breakupUtils';
 import { getHumanReadableTime } from 'Utils/dateUtils';
 import { formatPrice } from 'Utils/gen';
@@ -411,10 +411,10 @@ export const FlexibleCancellationToggle = ({
 		const date = deadlineTimeInUserTz
 			.toDate()
 			.toLocaleDateString(locale, dateOptions);
-		const time = getHumanReadableTime(
+		const time = `${getHumanReadableTime(
 			deadlineTimeInUserTz.toDate().toTimeString(),
 			locale,
-		);
+		)}${getTrailingText(locale)}`;
 
 		return { date, time };
 	};

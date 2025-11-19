@@ -48,7 +48,7 @@ import {
 	isSeatmap,
 	isTourGroupOpenDated,
 } from './bookingFlowUtils';
-import { getPriceProfile } from './bookingUtils';
+import { getPriceProfile, getTrailingText } from './bookingUtils';
 import { getExtraChargesList } from './breakupUtils';
 import { getCityUrlAsPath, getGlobalPageUrlAsPath } from './cityUtils';
 import { getAllPlacesToVisitURL } from './collectionsUtils';
@@ -1335,7 +1335,7 @@ export const getCancellationPolicyString = ({
 				? cancellableUptoHours
 				: reschedulableUptoHours,
 		});
-		amendableTime = time;
+		amendableTime = `${time}${getTrailingText(lang as string)}`;
 		const dateFormat = 'll';
 		amendableDate = getHumanReadableDate(
 			`${date} ${month}, ${year}`,
