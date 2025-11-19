@@ -21,7 +21,7 @@ export const FR: FR_LABELS = {
 	GET_INSPIRED: 'Get Inspired',
 
 	PICKUP_ON_NEXT_STEP: 'Pickup will be shared on next step',
-	MEET_AT: 'Meet at: ',
+	MEET_AT: 'Rendez-vous :',
 
 	BLOG: {
 		SECTION_HEADING: 'Travel guides and tips',
