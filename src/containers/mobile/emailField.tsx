@@ -107,6 +107,9 @@ export const EmailField = ({
 					ariaDescribedBy='primary-email-error'
 					required
 					unStyled
+					type='email'
+					autoCapitalize='none'
+					inputMode='email'
 					data-qa-marker='email-input'
 				/>
 			</FloatingTextField>
