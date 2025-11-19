@@ -856,6 +856,17 @@ export const getFaviconUrl = (
 	return `https://www.headout.com/static/favicons/favicon-${size}.png`;
 };
 
+export const getWhiteLabelFaviconUrl = (size: 16 | 32 | 48): string => {
+	// Headout favicons for white-labels
+	const HO_FAVICONS: Record<16 | 32 | 48, string> = {
+		16: 'https://cdn-imgix-open.headout.com/logo/ho-favicon-16.png',
+		32: 'https://cdn-imgix-open.headout.com/logo/ho-favicon-32.png',
+		48: 'https://cdn-imgix-open.headout.com/logo/ho-favicon-48.png',
+	};
+
+	return HO_FAVICONS[size];
+};
+
 /**
  * Normalizes a URL by removing trailing slashes for comparison purposes
  * @param url - The URL to normalize

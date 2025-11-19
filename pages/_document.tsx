@@ -24,8 +24,12 @@ import {
 } from 'Utils/keyUtils';
 import { getSchemaMetaData } from 'Utils/metaTagUtils';
 import PlatformUtils from 'Utils/platformUtils';
-import { getConfigs, getHost } from 'Utils/stateUtils';
-import { getFaviconUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
+import { getHost } from 'Utils/stateUtils';
+import {
+	getFaviconUrl,
+	getSEOLanguageLabel,
+	getWhiteLabelFaviconUrl,
+} from 'Utils/urlUtils';
 
 import {
 	APP_DEEP_LINKS,
@@ -77,7 +81,7 @@ class MyDocument extends Document {
 				});
 			const deviceType = PlatformUtils.cdnDetectDevice(req);
 			const host = getHost(store.getState());
-			const favicon = getConfigs(store.getState())?.faviconUrl;
+			const favicon = getWhiteLabelFaviconUrl(48); // Default favicon for whitelabels/MBs
 			const initialProps = await Document.getInitialProps(ctx);
 			let stylesElement = (
 				<>
