@@ -228,8 +228,8 @@ export const TR = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'BAŞLANGIÇ NOKTASI',
-				END: 'VARIŞ NOKTASI',
+				START: 'Başlangıç noktası',
+				END: 'Bitiş noktası',
 				STARTING_POINT: 'BAŞLANGIÇ NOKTASI',
 				STOP: 'DURUŞ NOKTASI',
 				ENDING_POINT: 'VARIŞ NOKTASI',
@@ -277,6 +277,9 @@ export const TR = {
 		BOARDING_POINTS: 'Kalkış noktaları',
 		LANDMARKS: 'Simgesel Yapılar',
 		VIEW_IN_MAPS: 'Haritada görüntüle',
+		KM: 'km',
+		MIN: 'dk.',
+		BY: 'ulaşım aracı',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

@@ -424,8 +424,8 @@ export const IT = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'INIZIO',
-				END: 'FINE',
+				START: 'Inizio',
+				END: 'Fine',
 				STARTING_POINT: 'INIZIO',
 				STOP: 'FERMATA',
 				ENDING_POINT: 'FINE',
@@ -472,6 +472,9 @@ export const IT = {
 		LANDMARKS: 'Punti di interesse',
 		VIEW_IN_MAPS: 'Vedi sulla mappa',
 		VIEW_ALL_STOPS: 'Vedi tutte le fermate',
+		KM: 'km',
+		MIN: 'min.',
+		BY: 'in',
 	},
 
 	BPOC_STATUS: {

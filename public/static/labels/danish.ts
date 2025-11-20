@@ -225,8 +225,8 @@ export const DA = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'STARTSTED',
-				END: 'SLUTSTED',
+				START: 'Startsted',
+				END: 'Slutsted',
 				STARTING_POINT: 'STARTSTED',
 				STOP: 'STOP',
 				ENDING_POINT: 'SLUTSTED',
@@ -273,6 +273,9 @@ export const DA = {
 		BOARDING_POINTS: 'Påstigningssteder',
 		LANDMARKS: 'Vartegn',
 		VIEW_IN_MAPS: 'Se på kort',
+		KM: 'km',
+		MIN: 'min.',
+		BY: 'med',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

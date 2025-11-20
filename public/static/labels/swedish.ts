@@ -224,8 +224,8 @@ export const SV = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'STARTPUNKT',
-				END: 'SLUTPUNKT',
+				START: 'Startpunkt',
+				END: 'Slutpunkt',
 				STARTING_POINT: 'STARTPUNKT',
 				STOP: 'STOPP',
 				ENDING_POINT: 'SLUTPUNKT',
@@ -272,6 +272,9 @@ export const SV = {
 		BOARDING_POINTS: 'Ombordstigningsplatser',
 		LANDMARKS: 'Landmärken',
 		VIEW_IN_MAPS: 'Visa i kartor',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'med',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

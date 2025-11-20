@@ -400,8 +400,8 @@ export const DE = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'STARTPUNKT',
-				END: 'ENDPUNKT',
+				START: 'Startpunkt',
+				END: 'Endpunkt',
 				STARTING_POINT: 'STARTPUNKT',
 				STOP: 'HALTEPUNKT',
 				ENDING_POINT: 'ENDPUNKT',
@@ -449,6 +449,9 @@ export const DE = {
 		LANDMARKS: 'Sehenswürdigkeiten',
 		VIEW_IN_MAPS: 'Kartenansicht',
 		VIEW_ALL_STOPS: 'Alle Haltestellen anzeigen',
+		KM: 'km',
+		MIN: 'Min.',
+		BY: ':',
 	},
 
 	/* ************** Checkout Page ******************* */

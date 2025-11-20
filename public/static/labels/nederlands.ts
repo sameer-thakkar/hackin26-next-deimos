@@ -342,8 +342,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'STARTPUNT',
-				END: 'EINDPUNT',
+				START: 'Startpunt',
+				END: 'Eindpunt',
 				STARTING_POINT: 'STARTPUNT',
 				STOP: 'STOPPUNT',
 				ENDING_POINT: 'EINDPUNT',
@@ -354,7 +354,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 				END: '{0} eindpunten beschikbaar',
 			},
 		},
-		GET_DIRECTION: 'Cómo llegar',
+		GET_DIRECTION: 'Routebeschrijving',
 		DESCRIPTORS: {
 			DURATION: {
 				FULL: '{0} uur {1} minuten',
@@ -390,6 +390,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		LANDMARKS: 'Bezienswaardigheden',
 		VIEW_IN_MAPS: 'Bekijk op de kaart',
 		VIEW_ALL_STOPS: 'Bekijk alle haltes',
+		KM: 'km',
+		MIN: 'min.',
+		BY: 'per',
 	},
 
 	/* ************** Checkout Page ******************* */

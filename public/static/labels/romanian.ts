@@ -226,8 +226,8 @@ export const RO = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'PUNCT DE PORNIRE',
-				END: 'PUNCT DE OPRIRE',
+				START: 'Punct de pornire',
+				END: 'Punct final',
 				STARTING_POINT: 'PUNCT DE PORNIRE',
 				STOP: 'OPRIRE',
 				ENDING_POINT: 'PUNCT DE OPRIRE',
@@ -273,6 +273,9 @@ export const RO = {
 		BOARDING_POINTS: 'Puncte de îmbarcare',
 		LANDMARKS: 'Repere',
 		VIEW_IN_MAPS: 'Vizualizațipe hărți',
+		KM: 'km',
+		MIN: 'min.',
+		BY: 'cu',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

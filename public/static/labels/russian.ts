@@ -229,8 +229,8 @@ export const RU = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'МЕСТО ОТПРАВЛЕНИЯ',
-				END: 'МЕСТО ПРИБЫТИЯ',
+				START: 'Место старта',
+				END: 'Конечный пункт',
 				STARTING_POINT: 'МЕСТО ОТПРАВЛЕНИЯ',
 				STOP: 'ОСТАНОВКА',
 				ENDING_POINT: 'МЕСТО ПРИБЫТИЯ',
@@ -278,6 +278,9 @@ export const RU = {
 		LANDMARKS: 'Достопримечательности',
 		VIEW_IN_MAPS: 'Просмотр в Google Maps',
 		VIEW_ALL_STOPS: 'Просмотреть все остановки',
+		KM: 'км',
+		MIN: 'мин.',
+		BY: 'на',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

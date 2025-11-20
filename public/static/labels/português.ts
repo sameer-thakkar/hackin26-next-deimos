@@ -446,8 +446,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'PONTO DE PARTIDA',
-				END: 'PONTO FINAL',
+				START: 'Ponto de partida',
+				END: 'Ponto de chegada',
 				STARTING_POINT: 'PONTO DE PARTIDA',
 				STOP: 'PARADA',
 				ENDING_POINT: 'PONTO FINAL',
@@ -493,6 +493,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		LANDMARKS: 'Pontos turísticos',
 		VIEW_IN_MAPS: 'Ver no mapa',
 		VIEW_ALL_STOPS: 'Ver todas as paradas',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'em',
 	},
 
 	/* ************** Checkout Page ******************* */

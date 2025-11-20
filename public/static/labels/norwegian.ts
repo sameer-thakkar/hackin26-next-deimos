@@ -224,8 +224,8 @@ export const NO = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'STARTSTED',
-				END: 'ENDESTED',
+				START: 'Startsted',
+				END: 'Endested',
 				STARTING_POINT: 'STARTSTED',
 				STOP: 'STOPP',
 				ENDING_POINT: 'ENDESTED',
@@ -271,6 +271,9 @@ export const NO = {
 		BOARDING_POINTS: 'Ombordstigningssteder',
 		LANDMARKS: 'Landemerker',
 		VIEW_IN_MAPS: 'Vis i kart',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'med',
 	},
 	COOKIE_CONSENT: {
 		BASIC_DESCRIPTION:

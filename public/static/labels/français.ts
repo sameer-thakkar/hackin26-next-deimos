@@ -500,8 +500,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'Point de départ',
-				END: "Point d'arrivée",
+				START: 'Départ',
+				END: 'Arrivée',
 				STARTING_POINT: 'POINT DE DÉPART',
 				STOP: 'ARRÊT',
 				ENDING_POINT: "POINT D'ARRIVÉE",
@@ -548,6 +548,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		LANDMARKS: 'Monuments',
 		VIEW_IN_MAPS: 'Voir sur la carte',
 		VIEW_ALL_STOPS: 'Voir tous les arrêts',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'en',
 	},
 
 	/* ************** Checkout Page ******************* */

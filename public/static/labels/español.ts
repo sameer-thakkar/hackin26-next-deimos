@@ -453,8 +453,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'LUGAR DE SALIDA',
-				END: 'LUGAR DE LLEGADA',
+				START: 'Punto de salida',
+				END: 'Punto de llegada',
 				STARTING_POINT: 'PUNTO DE PARTIDA',
 				STOP: 'PARADA',
 				ENDING_POINT: 'PUNTO DE LLEGADA',
@@ -501,6 +501,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		LANDMARKS: 'Sitios de interés',
 		VIEW_IN_MAPS: 'Ver en el mapa',
 		VIEW_ALL_STOPS: 'Ver todas las paradas',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'en',
 	},
 
 	/* ************** Checkout Page ******************* */

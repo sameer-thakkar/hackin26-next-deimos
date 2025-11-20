@@ -308,8 +308,8 @@ export const LABELS = {
 		},
 		STOP_CARD: {
 			TITLE: {
-				START: 'START POINT',
-				END: 'END POINT',
+				START: 'Start point',
+				END: 'End Point',
 				STARTING_POINT: 'STARTING POINT',
 				STOP: 'STOP',
 				ENDING_POINT: 'ENDING POINT',
@@ -356,6 +356,9 @@ export const LABELS = {
 		LANDMARKS: 'Landmarks',
 		VIEW_IN_MAPS: 'View in maps',
 		VIEW_ALL_STOPS: 'View all stops',
+		KM: 'km',
+		MIN: 'min',
+		BY: 'by',
 	},
 
 	COOKIE_CONSENT: {
