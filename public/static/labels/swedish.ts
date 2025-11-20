@@ -1187,6 +1187,8 @@ export const SV = {
 			TIME_SELECTION_HEADER: 'Vilken tid föredrar du?',
 			PAX_SELECTION_HEADER: 'Hur många biljetter?',
 			SEAT_SELECTION_HEADER: 'Var skulle du vilja sitta?',
+			DATE_TIME_HEADING: 'Datum & tid',
+			NO_OF_TICKETS_HEADING: 'Antal biljetter',
 		},
 		BUTTON_CONFIRM: 'Bekräfta',
 		BUTTON_PROCEED_TO_PAYMENT: 'Fortsätt till betalning',

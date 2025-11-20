@@ -2410,6 +2410,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			PAX_SELECTION_HEADER: `Número de entradas`,
 			SEAT_SELECTION_HEADER: 'Seleccionar asiento',
 			YOUR_PREFERENCES: 'Tu elección',
+			DATE_TIME_HEADING: 'Fecha & hora',
+			NO_OF_TICKETS_HEADING: 'Número de entradas',
 		},
 		PROCEED_WITH_SELECTION: '¿Deseas continuar con tu elección?',
 

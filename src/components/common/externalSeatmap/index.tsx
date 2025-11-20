@@ -65,7 +65,7 @@ export const ExternalIframeWrapper: FC<
 				</SlimModal>
 			</Conditional>
 			<Conditional if={!iframeLoaded}>
-				<BrandLoader isLoading />
+				<BrandLoader isLoading zIndex={999} />
 			</Conditional>
 			<IframeWrapper>
 				<Conditional if={iframeLoaded && !isMobile}>

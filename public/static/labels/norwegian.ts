@@ -1184,6 +1184,8 @@ export const NO = {
 			TIME_SELECTION_HEADER: 'Hvilket tidspunkt foretrekker du?',
 			PAX_SELECTION_HEADER: 'Hvor mange billetter?',
 			SEAT_SELECTION_HEADER: 'Hvor vil du sitte?',
+			DATE_TIME_HEADING: 'Dato & tid',
+			NO_OF_TICKETS_HEADING: 'Antall billetter',
 		},
 		BUTTON_CONFIRM: 'Bekreft',
 		BUTTON_PROCEED_TO_PAYMENT: 'Fortsett til betaling',

@@ -1190,6 +1190,8 @@ export const TR = {
 			TIME_SELECTION_HEADER: 'Hangi saati tercih edersiniz?',
 			PAX_SELECTION_HEADER: 'Kaç adet bilet istersiniz?',
 			SEAT_SELECTION_HEADER: 'Nereye oturmak istersiniz?',
+			DATE_TIME_HEADING: 'Tarih & Saat',
+			NO_OF_TICKETS_HEADING: 'Adet bilet',
 		},
 		BUTTON_CONFIRM: 'Onayla',
 		BUTTON_PROCEED_TO_PAYMENT: 'Ödemeye geç',

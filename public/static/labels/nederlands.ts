@@ -1864,6 +1864,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			PAX_SELECTION_HEADER: 'Aantal tickets',
 			SEAT_SELECTION_HEADER: 'Kies zitplaats',
 			YOUR_PREFERENCES: 'Jouw voorkeur',
+			DATE_TIME_HEADING: 'Datum & tijd',
+			NO_OF_TICKETS_HEADING: 'Aantal tickets',
 		},
 
 		BUTTON_CONFIRM: 'Bevestigen',

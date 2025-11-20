@@ -2407,6 +2407,8 @@ export const IT = {
 			PAX_SELECTION_HEADER: `Quanti biglietti?`,
 			SEAT_SELECTION_HEADER: 'Dove vorresti sederti?',
 			YOUR_PREFERENCES: 'La tua scelta',
+			DATE_TIME_HEADING: 'Data & ora',
+			NO_OF_TICKETS_HEADING: 'Numero di biglietti',
 		},
 
 		BUTTON_CONFIRM: 'Conferma',

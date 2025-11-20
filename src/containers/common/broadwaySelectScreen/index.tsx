@@ -504,7 +504,10 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 						>
 							<Conditional if={isDesktop}>
 								<SelectionFieldDesktop
-									heading='Date & Time'
+									heading={
+										strings.BROADWAY_SELECT.HEADERS
+											.DATE_TIME_HEADING
+									}
 									content={[
 										getHumanReadableDate(selectedDate),
 										getHumanReadableTime(selectedTime),
@@ -522,7 +525,10 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 									}
 								/>
 								<SelectionFieldDesktop
-									heading='No of tickets'
+									heading={
+										strings.BROADWAY_SELECT.HEADERS
+											.NO_OF_TICKETS_HEADING
+									}
 									content={[getTotalGuestCount(booking)]}
 									clickHandler={() => {
 										toggleCalendar(true);
@@ -539,7 +545,10 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 							</Conditional>
 							<Conditional if={!isDesktop}>
 								<SelectionFieldMobile
-									heading='Date & Time'
+									heading={
+										strings.BROADWAY_SELECT.HEADERS
+											.DATE_TIME_HEADING
+									}
 									content={[
 										getHumanReadableDate(selectedDate),
 										getHumanReadableTime(selectedTime) ||
@@ -568,7 +577,10 @@ const BroadwaySelectScreen: React.FC<BroadwaySelectScreenProps> = ({
 									<div className={delimiterMwebStyles} />
 								</Conditional>
 								<SelectionFieldMobile
-									heading='No of tickets'
+									heading={
+										strings.BROADWAY_SELECT.HEADERS
+											.NO_OF_TICKETS_HEADING
+									}
 									content={[getTotalGuestCount(booking)]}
 									clickHandler={() => {
 										if (isDesktop) {

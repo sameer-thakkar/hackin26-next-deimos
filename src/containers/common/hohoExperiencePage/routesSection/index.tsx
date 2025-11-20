@@ -25,6 +25,8 @@ import {
 } from 'Utils/productUtils';
 import { getItineraries, getProduct } from 'Utils/stateUtils';
 
+import { BOOKING_FLOW_TYPE, PAGE_TYPE } from 'Constants/constants';
+
 const RoutesSection = () => {
 	const { query } = useRouter();
 	const { id, lang } = query;
@@ -85,7 +87,9 @@ const RoutesSection = () => {
 					trackEventFn={trackEvent}
 					isMobile={isMobile}
 					isBot={false}
-					isHohoItinerary={true}
+					isHohoItinerary={
+						product?.flowType === BOOKING_FLOW_TYPE.HOP_ON_HOP_OFF
+					}
 					showTitle={false}
 					additionalTrackingProperties={{
 						currency: product.currency,
@@ -99,7 +103,7 @@ const RoutesSection = () => {
 						country,
 						experienceName: product.name,
 						tgid: product.id,
-						pageType: 'Hop-On Hop-Off',
+						pageType: PAGE_TYPE.SELECT,
 					}}
 				/>
 			</Box>

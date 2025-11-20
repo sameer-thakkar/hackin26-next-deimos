@@ -1451,6 +1451,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			PAX_SELECTION_HEADER: `How many tickets?`,
 			SEAT_SELECTION_HEADER: 'Where would you want to sit?',
 			YOUR_PREFERENCES: 'Your preferences',
+			DATE_TIME_HEADING: 'Date & Time',
+			NO_OF_TICKETS_HEADING: 'No of tickets',
 		},
 
 		BUTTON_CONFIRM: 'Confirm',

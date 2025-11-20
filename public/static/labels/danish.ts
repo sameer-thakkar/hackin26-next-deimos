@@ -1188,6 +1188,8 @@ export const DA = {
 			TIME_SELECTION_HEADER: 'Hvilket tidspunkt foretrækker du?',
 			PAX_SELECTION_HEADER: 'Hvor mange billetter?',
 			SEAT_SELECTION_HEADER: 'Hvor vil du gerne sidde?',
+			DATE_TIME_HEADING: 'Dato & tid',
+			NO_OF_TICKETS_HEADING: 'Antal billetter',
 		},
 		BUTTON_CONFIRM: 'Bekræft',
 		BUTTON_PROCEED_TO_PAYMENT: 'Fortsæt til betaling',

@@ -1199,6 +1199,8 @@ export const RO = {
 			TIME_SELECTION_HEADER: 'La ce oră preferați?',
 			PAX_SELECTION_HEADER: 'Câte bilete?',
 			SEAT_SELECTION_HEADER: 'Unde ați dori să vă așezați?',
+			DATE_TIME_HEADING: 'Data & oră',
+			NO_OF_TICKETS_HEADING: 'Număr de bilete',
 		},
 		BUTTON_CONFIRM: 'Confirmare',
 		BUTTON_PROCEED_TO_PAYMENT: 'Treceți la plată',

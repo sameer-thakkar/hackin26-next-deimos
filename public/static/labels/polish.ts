@@ -1203,6 +1203,8 @@ export const PL = {
 			TIME_SELECTION_HEADER: 'Którą godzinę preferujesz?',
 			PAX_SELECTION_HEADER: 'Ile biletów?',
 			SEAT_SELECTION_HEADER: 'Gdzie chcesz usiąść?',
+			DATE_TIME_HEADING: 'Data & godzina',
+			NO_OF_TICKETS_HEADING: 'Liczba biletów',
 			YOUR_PREFERENCES: 'Twoje preferencje',
 		},
 		BUTTON_CONFIRM: 'Potwierdź',

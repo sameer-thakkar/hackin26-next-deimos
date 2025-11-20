@@ -1202,6 +1202,8 @@ export const RU = {
 			TIME_SELECTION_HEADER: 'Какое время для вас удобно?',
 			PAX_SELECTION_HEADER: 'Сколько билетов?',
 			SEAT_SELECTION_HEADER: 'Где бы вы хотели сидеть?',
+			DATE_TIME_HEADING: 'Дата & время',
+			NO_OF_TICKETS_HEADING: 'Количество билетов',
 			YOUR_PREFERENCES: 'Ваши предпочтения',
 		},
 		BUTTON_CONFIRM: 'Подтвердить',
