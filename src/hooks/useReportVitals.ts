@@ -15,6 +15,8 @@ type TVitalsPayload = {
 	fcp: number;
 	cls: number;
 	ttfb: number;
+	nextHydrationTime: number;
+	nextBeforeHydrationTime?: number;
 };
 
 const useReportVitals = () => {
@@ -25,12 +27,43 @@ const useReportVitals = () => {
 		cls: 0,
 		worstInp: 0,
 		ttfb: 0,
+		nextHydrationTime: 0,
+		nextBeforeHydrationTime: 0,
 	};
 
 	const trackerRef = useRef<TVitalsPayload>(initialValues);
 
 	useEffect(() => {
 		if (PlatformUtils.isIPhone()) return;
+
+		// Observe Next.js-specific performance metrics
+		const observeNextMetrics = () => {
+			if (typeof window === 'undefined' || !window.performance) return;
+
+			const observer = new PerformanceObserver(list => {
+				list.getEntries().forEach(entry => {
+					if (entry.name === 'Next.js-hydration') {
+						trackerRef.current.nextHydrationTime = Number(
+							entry.duration.toFixed(1),
+						);
+					} else if (entry.name === 'Next.js-before-hydration') {
+						trackerRef.current.nextBeforeHydrationTime = Number(
+							entry.duration.toFixed(1),
+						);
+					}
+				});
+			});
+
+			try {
+				observer.observe({ type: 'measure', buffered: true });
+			} catch (e) {
+				// Browser doesn't support this type of observation
+			}
+
+			return observer;
+		};
+
+		const metricsObserver = observeNextMetrics();
 
 		onTTFB(metric => {
 			trackerRef.current.ttfb = metric.value;
@@ -86,14 +119,27 @@ const useReportVitals = () => {
 				reportAllChanges: true,
 			},
 		);
+
+		return () => {
+			metricsObserver?.disconnect();
+		};
 	}, []);
 
 	useEffect(() => {
 		if (PlatformUtils.isIPhone()) return;
 
 		const timer = setTimeout(() => {
-			const { cls, fcp, fid, lcp, ttfb, worstInp, worstInpMeta } =
-				trackerRef.current;
+			const {
+				cls,
+				fcp,
+				fid,
+				lcp,
+				ttfb,
+				worstInp,
+				worstInpMeta,
+				nextHydrationTime,
+				nextBeforeHydrationTime,
+			} = trackerRef.current;
 			const metrics = {
 				LCP: lcp || null,
 				FCP: fcp || null,
@@ -103,6 +149,8 @@ const useReportVitals = () => {
 				INP: worstInp || null,
 				'INP Element': worstInpMeta?.element || null,
 				'INP Event': worstInpMeta?.event || null,
+				'Hydration Time': nextHydrationTime || null,
+				'Before Hydration Time': nextBeforeHydrationTime || null,
 			};
 
 			trackEvent({
