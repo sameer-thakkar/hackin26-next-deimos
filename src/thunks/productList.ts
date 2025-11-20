@@ -196,7 +196,7 @@ export const fetchProductListByCategoryId =
 		req,
 		subCategoryIds = [],
 		defaultSortType = SORT_MODE_KEY.POPULARITY,
-		defaultSortOrder = SORT_ORDER_KEY.DESC,
+		defaultSortOrder = SORT_ORDER_KEY.ASC,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());
@@ -313,7 +313,7 @@ export const fetchProductListBySubCategoryId =
 		lang = 'en',
 		req,
 		defaultSortType = SORT_MODE_KEY.POPULARITY,
-		defaultSortOrder = SORT_ORDER_KEY.DESC,
+		defaultSortOrder = SORT_ORDER_KEY.ASC,
 	}: any) =>
 	(dispatch: any, getState: any) => {
 		const currencyCode = getCurrentCurrency(getState());

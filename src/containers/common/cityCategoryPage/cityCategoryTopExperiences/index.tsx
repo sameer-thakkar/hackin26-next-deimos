@@ -285,6 +285,7 @@ const CityCategoryTopExperiences = ({
 			},
 		);
 
+	// TODO: Danger code ahead. This is a hack to fetch products on Show more click. Need to fix this.
 	useEffect(() => {
 		fetchTopExperiencesProducts(location.query ?? {});
 	}, [fetchTopExperiencesProducts]);

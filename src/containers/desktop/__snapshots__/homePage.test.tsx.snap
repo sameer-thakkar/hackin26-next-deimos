@@ -461,6 +461,7 @@ exports[`Desktop >> Home Page should render the HOME Page successfully 1`] = `
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  line-height: 22px;
 }
 
 .c53 {

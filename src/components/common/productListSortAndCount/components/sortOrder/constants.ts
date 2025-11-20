@@ -18,7 +18,7 @@ export const AVAILABLE_SORT_MODES: Record<string, TSortOrderMode> = {
 		key: SORT_MODE_KEY.POPULARITY,
 		label: 'CP_SORT_POPULARITY',
 		type: SORT_TYPE_MODES.POPULARITY,
-		order: SORT_ORDER_KEY.DESC,
+		order: SORT_ORDER_KEY.ASC,
 	},
 	PRICE_LOW_TO_HIGH: {
 		key: SORT_MODE_KEY.PRICE_LOW_TO_HIGH,

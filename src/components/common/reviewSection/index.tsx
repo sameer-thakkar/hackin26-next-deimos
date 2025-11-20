@@ -4,6 +4,7 @@ import { useRouter } from 'next/router';
 
 import { Text } from '@headout/eevee';
 import { ReviewsSection as EspeonReviewsSection } from '@headout/espeon/components/ReviewsSection';
+import { applyStylesOverride } from '@headout/espeon/utils/css';
 
 import { reviewSectionStylesRecipe } from 'Components/common/reviewSection/styles';
 
@@ -36,6 +37,7 @@ const ReviewSection = ({
 	persona,
 	categoryId,
 	subCategoryId,
+	overrideStyles,
 }: TReviewSectionProps) => {
 	const router = useRouter();
 	const containerRef = useRef<HTMLDivElement | null>(null);
@@ -74,7 +76,7 @@ const ReviewSection = ({
 	const styles = reviewSectionStylesRecipe();
 
 	return (
-		<div className={styles.root}>
+		<div className={applyStylesOverride(styles.root, overrideStyles?.root)}>
 			<EspeonReviewsSection
 				reviews={reviews}
 				shouldFocusProductCardOnCTAClick

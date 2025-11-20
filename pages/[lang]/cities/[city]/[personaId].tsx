@@ -6,6 +6,7 @@ import Error from 'pages/_error';
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import FilterBox from 'Containers/common/personaAffinity/filterBox';
 import Header from 'Containers/common/personaAffinity/header';
@@ -180,14 +181,18 @@ const PersonaPage = ({
 				paginationParams={paginationParams}
 			/>
 			<Conditional if={shouldShowReviewSection}>
-				<Conditional if={!isDesktop}>
-					<SpaceBlock space={4.8} />
-				</Conditional>
 				<ReviewSection
 					city={cityCode}
 					lang={lang}
 					isMobile={!isDesktop}
 					persona={personaId}
+					overrideStyles={{
+						root: css.raw({
+							'@media (max-width: 768px)': {
+								marginTop: '0',
+							},
+						}),
+					}}
 				/>
 			</Conditional>
 			<ThingsToDoSection

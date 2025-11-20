@@ -74,6 +74,7 @@ export const CollectionName = styled.div`
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;
 		overflow: hidden;
+		line-height: 22px;
 	}
 `;
 
