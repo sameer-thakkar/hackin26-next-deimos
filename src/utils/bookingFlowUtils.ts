@@ -69,6 +69,7 @@ import {
 	getApiCDNBaseUrl,
 	getCouponCodeFromUrl,
 	getQueryFromURLByName,
+	getSanitizedPaxQuery,
 	getStringifiedQueryFromObject,
 } from 'Utils/urlUtils';
 
@@ -990,8 +991,14 @@ export const getRoutingInfo = ({
 	product?: any;
 	deviceType?: string;
 }) => {
-	const { selectedVariantId, selectedDate, selectedTime, selectedTourId } =
-		booking;
+	const {
+		selectedVariantId,
+		selectedDate,
+		selectedTime,
+		selectedTourId,
+		selectionMap,
+		groupSize,
+	} = booking;
 
 	let flowStage;
 	if (deviceType === DEVICE_TYPE.DESKTOP) {
@@ -1008,6 +1015,7 @@ export const getRoutingInfo = ({
 		date: date || selectedDate,
 		time: time || selectedTime,
 		tourId: tourId || selectedTourId,
+		pax: getSanitizedPaxQuery({ selectionMap, groupSize }),
 	});
 
 	const queryString = isNonEmptyObject(query)
