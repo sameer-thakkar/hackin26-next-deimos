@@ -166,11 +166,6 @@ const CityCategoryAdditionalContentSections = ({
 					<AppDownloadSection />
 				</div>
 			</LazyComponent>
-			<Conditional if={!isDesktop}>
-				<LazyComponent>
-					<MobWhyHeadoutStrip />
-				</LazyComponent>
-			</Conditional>
 			<LazyComponent>
 				<ReviewSection
 					city={cityCode}
@@ -180,6 +175,11 @@ const CityCategoryAdditionalContentSections = ({
 					subCategoryId={subCategoryId}
 				/>
 			</LazyComponent>
+			<Conditional if={!isDesktop}>
+				<LazyComponent>
+					<MobWhyHeadoutStrip />
+				</LazyComponent>
+			</Conditional>
 		</StyledCityCategoryAdditionalContentSectionsWrapper>
 	);
 };
