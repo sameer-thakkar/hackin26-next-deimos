@@ -1370,7 +1370,8 @@ export const DE = {
 		PAY_WITH_CARD: 'Mit Karte zahlen',
 		SELECT_PAYMENT_OPTION: 'Wählen Sie Ihre Zahlungsmethode',
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Ich möchte keine Updates und Angebote erhalten',
+			DEFAULT:
+				'Ich möchte keine personalisierten Angebote oder wichtige Updates per E-Mail erhalten.',
 			WHATSAPP:
 				'Ich möchte keine personalisierten Angebote per E-Mail oder wichtige Updates per WhatsApp erhalten.',
 		},

@@ -1098,7 +1098,8 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: "I don't want to receive updates and offers",
+			DEFAULT:
+				'I do not wish to receive personalized offers or important updates via email.',
 			WHATSAPP:
 				'I do not wish to receive personalized offers via email or important updates via WhatsApp.',
 		},

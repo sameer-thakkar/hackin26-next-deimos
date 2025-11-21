@@ -100,6 +100,7 @@ const CheckoutFootnote = ({
 							height: '1.25rem',
 							width: '1.25rem',
 						},
+						justifyContent: 'flex-start',
 					}}
 				/>
 			</Conditional>

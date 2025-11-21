@@ -661,7 +661,8 @@ export const KO = {
 
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: '업데이트 및 제안을 받지 않습니다.',
+			DEFAULT:
+				'이메일을 통해 개인화된 제안이나 중요한 업데이트를 받고 싶지 않습니다.',
 			WHATSAPP:
 				'이메일 또는 Whatsapp으로 업데이트 및 제안을 받지 않습니다.',
 		},

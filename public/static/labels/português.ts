@@ -1417,7 +1417,8 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		BOOK_WITH: 'Reservar com  ',
 		PAY_WITH_CARD: 'Pagar com cartão',
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Não desejo receber atualizações e ofertas',
+			DEFAULT:
+				'Não desejo receber ofertas personalizadas nem atualizações importantes por e-mail.',
 			WHATSAPP:
 				'Não desejo receber ofertas personalizadas por e-mail nem atualizações importantes por WhatsApp.',
 		},

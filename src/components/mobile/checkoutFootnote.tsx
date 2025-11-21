@@ -135,6 +135,7 @@ export const CheckoutFootnote = ({
 							},
 							width: '100%',
 							alignItems: 'flex-start',
+							justifyContent: 'flex-start',
 						}}
 					/>
 				</CheckBoxContainer>

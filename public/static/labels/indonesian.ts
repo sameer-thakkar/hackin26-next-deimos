@@ -787,7 +787,7 @@ export const ID = {
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
 			DEFAULT:
-				'Saya tidak ingin menerima informasi terkini dan penawaran',
+				'Saya tidak ingin menerima penawaran yang dipersonalisasi atau pembaruan penting melalui email.',
 			WHATSAPP:
 				'Jangan kirimi saya penawaran melalui email atau informasi terkini di Whatsapp',
 		},

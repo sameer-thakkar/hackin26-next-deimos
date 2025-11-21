@@ -1075,7 +1075,8 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		PAY_WITH_CARD: 'Met kaart betalen',
 		SELECT_PAYMENT_OPTION: 'Kies je betaalmethode',
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Ik wil geen updates en aanbiedingen meer ontvangen',
+			DEFAULT:
+				'Ik wil geen persoonlijke aanbiedingen of belangrijke updates via e-mail ontvangen.',
 			WHATSAPP:
 				'Ik wil geen gepersonaliseerde aanbiedingen per e-mail of belangrijke updates per WhatsApp ontvangen.',
 		},

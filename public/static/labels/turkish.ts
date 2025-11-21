@@ -894,7 +894,8 @@ export const TR = {
 	},
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Güncellemeleri ve teklifleri almak istemiyorum',
+			DEFAULT:
+				'E-posta yoluyla kişiselleştirilmiş teklifleri veya önemli güncellemeleri almak istemiyorum.',
 			WHATSAPP:
 				'E-posta yoluyla kişiselleştirilmiş teklifleri veya WhatsApp üzerinden önemli güncellemeleri almak istemiyorum.',
 		},

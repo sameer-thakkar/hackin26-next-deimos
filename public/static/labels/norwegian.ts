@@ -886,7 +886,8 @@ export const NO = {
 	},
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Jeg ønsker ikke å motta oppdateringer og tilbud',
+			DEFAULT:
+				'Jeg ønsker ikke å motta personlig tilpassede tilbud eller viktige oppdateringer via e-post.',
 			WHATSAPP:
 				'Jeg ønsker ikke å motta personlig tilpassede tilbud via e-post eller viktige oppdateringer via WhatsApp.',
 		},

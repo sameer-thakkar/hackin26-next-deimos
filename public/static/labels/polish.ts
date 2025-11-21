@@ -904,7 +904,8 @@ export const PL = {
 	},
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'Nie chcę otrzymywać aktualizacji i ofert',
+			DEFAULT:
+				'Nie chcę otrzymywać spersonalizowanych ofert ani ważnych aktualizacji na e-mail.',
 			WHATSAPP:
 				'Nie chcę otrzymywać spersonalizowanych ofert na pocztę e-mail ani ważnych uaktualnień na WhatsAppa.',
 		},

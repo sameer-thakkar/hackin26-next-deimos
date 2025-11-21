@@ -1251,7 +1251,8 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		PAY_WITH_CARD: 'Payer par carte',
 		SELECT_PAYMENT_OPTION: 'Sélectionnez votre mode de paiement',
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: "Je ne souhaite pas recevoir de mises à jour ni d'offres",
+			DEFAULT:
+				"Je ne souhaite pas recevoir d'offres personnalisées ou de mises à jour importantes par e-mail.",
 			WHATSAPP:
 				"Je ne souhaite pas recevoir d'offres personnalisées par e-mail ou de mises à jour importantes via WhatsApp.",
 		},

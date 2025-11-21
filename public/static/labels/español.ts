@@ -1450,7 +1450,8 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	CHECKOUT_PAGE: {
 		SELECT_PAYMENT_OPTION: 'Selecciona el método de pago',
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'No deseo recibir actualizaciones ni ofertas',
+			DEFAULT:
+				'No deseo recibir ofertas personalizadas ni actualizaciones importantes por correo electrónico.',
 			WHATSAPP:
 				'No deseo recibir ofertas personalizadas por correo electrónico ni actualizaciones importantes a través de WhatsApp.',
 		},

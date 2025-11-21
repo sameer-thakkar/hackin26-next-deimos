@@ -859,7 +859,8 @@ export const AR = {
 	// Checkout Page
 	CHECKOUT_PAGE: {
 		UNSUB_CHECKBOX_TEXT: {
-			DEFAULT: 'لا أرغب في تلقي التحديثات والعروض',
+			DEFAULT:
+				'لا أرغب في تلقي عروض مخصّصة أو تحديثات مهمة عبر البريد الإلكتروني.',
 			WHATSAPP:
 				'لا ترسل لي العروض عبر البريد الإلكتروني أو التحديثات على Whatsapp',
 		},
