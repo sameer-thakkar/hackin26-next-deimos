@@ -1,3 +1,5 @@
+import { sanitiseURLProtocol } from 'Utils/imageUtils';
+import PlatformUtils from 'Utils/platformUtils';
 import {
 	addQueryParamToString,
 	getApiString,
@@ -169,4 +171,39 @@ export const getProductListDetails = (
 
 export const checkIfTicketCategory = (categoryDetails: Partial<TCategory>) => {
 	return Number(categoryDetails.id) === TICKET_CATEGORY_ID;
+};
+
+export const getCatSubCatOGImageParams = ({
+	store,
+	url,
+	title,
+	cityCode,
+}: {
+	store: any;
+	url: string;
+	title: string;
+	cityCode: string;
+}) => {
+	const state = store.getState();
+	const imageUrl = state?.city?.citiesMap?.[cityCode]?.imageURL;
+	const isDesktop = PlatformUtils.isDesktop();
+	const height = isDesktop ? 319 : 895;
+	const width = 768;
+	const imageData = imageUrl
+		? {
+				imageUrl: sanitiseURLProtocol(
+					imageUrl,
+					`auto=compress&w=${width}&h=${height}&fit=min`,
+				),
+				width,
+				height,
+		  }
+		: {};
+	return {
+		title,
+		url,
+		...(imageData?.imageUrl && {
+			imageData: imageData,
+		}),
+	};
 };

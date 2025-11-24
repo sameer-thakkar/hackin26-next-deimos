@@ -86,7 +86,7 @@ const HelmetUtilities = (props: any) => {
 		const { imageData, title, url } = openGraphImageParamters;
 		const isDesktop = PlatformUtils.isDesktop();
 		let cardImageData = imageData;
-		if (!imageData?.image)
+		if (!imageData?.imageUrl)
 			cardImageData = getBannerImage({
 				imageUrl: isDesktop
 					? BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP[0]

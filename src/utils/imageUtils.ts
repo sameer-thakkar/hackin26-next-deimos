@@ -133,11 +133,15 @@ export const makeIMGIXUrl = ({
 
 export const sanitiseURLProtocol = (url: string, queryString = '') => {
 	const trimmedUrl = url.trim();
-	return trimmedUrl && !trimmedUrl.startsWith('/')
-		? `https://${trimmedUrl.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
+	const isProtocolRelative = trimmedUrl.startsWith('//');
+	const urlToProcess = isProtocolRelative
+		? `https:${trimmedUrl}`
+		: trimmedUrl;
+	return urlToProcess && !urlToProcess.startsWith('/')
+		? `https://${urlToProcess.replace(/(http)?[s]?(:)?(\/\/)?/i, '')}${
 				queryString ? `?${queryString}` : ''
 		  }`
-		: trimmedUrl;
+		: urlToProcess;
 };
 
 export const sanitiseImageUrl = ({ url }: { url: string }) => {

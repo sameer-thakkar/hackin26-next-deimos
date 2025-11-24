@@ -6,7 +6,6 @@ import { getApiString, getBaseUrl, getSEOLanguageLabel } from 'Utils/urlUtils';
 import {
 	BANNER_IMAGE_URLS_CITY_PAGE_DESKTOP,
 	BANNER_IMAGE_URLS_CITY_PAGE_MOBILE,
-	BANNERS_PLATFORM,
 	SEO_INDEXABLE_LANGUAGE_CODES,
 } from 'Constants/constants';
 
@@ -61,15 +60,7 @@ const getOGimage = ({ store }: any) => {
 	const state = store.getState();
 	const cityCode = state?.city?.currentCityCode;
 	const isDesktop = PlatformUtils.isDesktop();
-	const platform = isDesktop
-		? BANNERS_PLATFORM.DESKTOP
-		: BANNERS_PLATFORM.MOBILE;
-
-	let imageUrl;
-
-	const banners =
-		state?.banners?.[cityCode]?.[`platform=${platform}`]?.bannersList;
-	if (banners?.length) imageUrl = banners[0].imageUrl;
+	let imageUrl = state?.city?.citiesMap?.[cityCode]?.imageURL;
 
 	if (!imageUrl) {
 		imageUrl = isDesktop

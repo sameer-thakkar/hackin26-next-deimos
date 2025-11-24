@@ -7,6 +7,7 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
+import { getCatSubCatOGImageParams } from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getLangAlternateTags,
@@ -297,6 +298,12 @@ SubCategoryPage.getInitialProps = async (ctx: any) => {
 				urlSlugs,
 				lang,
 			})}`,
+			openGraphImageParamters: getCatSubCatOGImageParams({
+				store,
+				url: currentUrl,
+				title: metaTitle || `${heading} | Headout`,
+				cityCode,
+			}),
 			isNoIndex: isSubcategoryNoIndex,
 			metaTags: getLangAlternateTags({
 				urlSlugs,

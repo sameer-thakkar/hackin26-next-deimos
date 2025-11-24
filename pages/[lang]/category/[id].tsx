@@ -7,7 +7,10 @@ import { BrandLoader } from 'Components/common/brandLoader';
 import RenderOneOf from 'Components/common/renderOneOf';
 
 import useCSRLongform from 'Hooks/useCSRLongform';
-import { checkIfTicketCategory } from 'Utils/categoryUtils';
+import {
+	checkIfTicketCategory,
+	getCatSubCatOGImageParams,
+} from 'Utils/categoryUtils';
 import { isCityCodeNotGlobal } from 'Utils/cityUtils';
 import {
 	getCategoryCanonicalUrl,
@@ -374,6 +377,12 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 				urlSlugs,
 				lang,
 				queryParamsString,
+			}),
+			openGraphImageParamters: getCatSubCatOGImageParams({
+				store,
+				url: currentUrl,
+				title: metaTitle || `${heading} | Headout`,
+				cityCode,
 			}),
 			currentUrl,
 			scripts: [

@@ -316,7 +316,7 @@ export const getBannerImage = ({
 	desktopImageHeight,
 	mobileImageHeight,
 }: {
-	imageUrl: string;
+	imageUrl?: string;
 	width?: string | number;
 	desktopImageHeight?: string | number;
 	mobileImageHeight?: string | number;

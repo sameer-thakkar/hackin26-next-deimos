@@ -131,7 +131,7 @@ const getCollectionImageData = ({ state, id }: any) => {
 const getOpenGraphImageParamters = ({ state, id, url, title }) => {
 	const imageData = getCollectionImageData({ state, id });
 	let params = { url, title, imageData: {} };
-	if ((imageData as any)?.image) {
+	if ((imageData as any)?.imageUrl) {
 		params.imageData = imageData;
 	}
 	return params;
