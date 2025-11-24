@@ -1015,7 +1015,8 @@ class ProductPageElements extends ProductPageBase {
 		const { exposeLoadMore = false, exposePinnedReviews = false } =
 			pinnedReviewsConfig ?? {};
 
-		const showPinnedReviews = pinnedReviews && exposePinnedReviews;
+		const showPinnedReviews =
+			pinnedReviews && exposePinnedReviews && showRatings;
 
 		const pinnedReviewsLabels = {
 			...pickByKeys(strings, ['REVIEWS_SECTION']),

@@ -300,7 +300,7 @@ export const FR: FR_LABELS = {
 		'Utilisez-les pour économiser davantage sur votre prochaine réservation',
 
 	// productPage.jsx, PP
-	PP_HEADING_HIGHLIGHTS: 'Points forts',
+	PP_HEADING_HIGHLIGHTS: 'Résumé',
 	PP_HEADING_VARIANT_SECTION: 'variant-section',
 	PP_PINNED_REVIEWS_SECTION: 'pinned-reviews-section',
 
@@ -342,7 +342,7 @@ export const FR: FR_LABELS = {
 		2: 'Mauvais',
 		1: 'Très mauvais',
 	},
-	REVIEW_COUNT: '{0} commentaires ',
+	REVIEW_COUNT: '{0} avis ',
 	SORT_BY: 'Trier par',
 	MOST_RELEVANT: 'Le plus pertinent',
 	RATING_HIGH_TO_LOW: 'Évaluation : par ordre décroissant',
@@ -1139,7 +1139,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	DEALS: 'Promos',
 
 	REVIEWS: {
-		plural: 'Commentaires',
+		plural: 'Avis',
 	},
 	INVENTORY_UNAVAILABLE: {
 		HEADING: 'Oups, nous avons un problème',

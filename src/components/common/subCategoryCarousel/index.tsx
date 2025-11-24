@@ -230,7 +230,7 @@ const SubCategoryCarousel: FC<
 	useEffect(() => {
 		//slide to active index on mount
 		computeActiveTab();
-	}, []);
+	}, [subCategoryId]);
 
 	useEffect(() => {
 		//slide to active index on change of activeTab
@@ -254,6 +254,7 @@ const SubCategoryCarousel: FC<
 			<LinkContainer
 				key={id}
 				$variant={variant}
+				$isFirst={index === 0}
 				id={`subCategoryCarouselTab-${getSectionId(id)}`}
 			>
 				<SubCategoryCarouselTab

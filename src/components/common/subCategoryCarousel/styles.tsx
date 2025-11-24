@@ -1,8 +1,8 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled, { css as styledCss } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
-import { css as pandaCSS } from '@headout/pixie/css';
+import { css } from '@headout/pixie/css';
 
 import { SubCategoryCarouselTabVariant } from 'Components/common/subCategoryCarousel/interface';
 
@@ -17,7 +17,7 @@ export const SubCategoryCarouselWrapper = styled.div<{
 
 	${({ $sticky }) =>
 		$sticky &&
-		css`
+		styledCss`
 			position: sticky;
 			top: 3.5rem;
 			z-index: 99;
@@ -28,7 +28,7 @@ export const SubCategoryCarouselWrapper = styled.div<{
 	${({ $sticky, $hasBoxShadow }) =>
 		$sticky &&
 		$hasBoxShadow &&
-		css`
+		styledCss`
 			box-shadow: rgba(0, 0, 0, 0.1) 0px 2px 8px 0px,
 				rgba(0, 0, 0, 0.1) 0px 0px 1px 0px;
 		`};
@@ -36,7 +36,7 @@ export const SubCategoryCarouselWrapper = styled.div<{
 	@media only screen and (min-width: 768px), print {
 		${({ $sticky }) =>
 			$sticky &&
-			css`
+			styledCss`
 				position: sticky;
 				top: 8rem;
 			`};
@@ -102,7 +102,7 @@ export const SubCategoryCarouselContainer = styled.div<{
 
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-		css`
+		styledCss`
 			border-bottom: 0.0625rem solid ${colors.GREY.E2};
 			position: relative;
 
@@ -113,7 +113,7 @@ export const SubCategoryCarouselContainer = styled.div<{
 
 	${({ $sticky }) =>
 		$sticky &&
-		css`
+		styledCss`
 			margin: 0 auto;
 		`};
 `;
@@ -130,12 +130,12 @@ export const MobileSubCategoryCarouselContainer = styled.div<{
 	}
 
 	.custom-swiper-slides-wrapper {
-		padding-left: 1.5rem;
+		padding-right: 1.5rem;
 	}
 
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-		css`
+		styledCss`
 			padding: 0.125rem 0 0 0;
 			position: relative;
 
@@ -176,7 +176,7 @@ export const SubCategoryCardContainer = styled.div<{
 	}
 	${({ $variant }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-		css`
+		styledCss`
 			border: unset;
 			padding: 0.5rem 0 0.75rem 0;
 			border-radius: unset;
@@ -214,7 +214,7 @@ export const SubCategoryCardContainer = styled.div<{
 		}
 		${({ $variant }) =>
 			$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-			css`
+			styledCss`
 				padding: 0.75rem 0;
 				&:hover {
 					border: unset;
@@ -229,17 +229,18 @@ export const SubCategoryCardContainer = styled.div<{
 
 export const LinkContainer = styled.li<{
 	$variant?: SubCategoryCarouselTabVariant;
+	$isFirst?: boolean;
 }>`
 	margin-right: 0.5rem;
 	height: 100%;
 
-	${({ $variant }) =>
+	${({ $variant, $isFirst }) =>
 		$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-		css`
+		styledCss`
 			border-width: 0 0 0.0625rem 0;
 			border-bottom: 0.0625rem solid ${colors.GREY.E2};
 			margin-right: 0;
-			padding-right: 1.25rem;
+			padding-left: ${$isFirst ? '0' : '1.5rem'};
 		`};
 
 	@media only screen and (min-width: 768px), print {
@@ -247,7 +248,7 @@ export const LinkContainer = styled.li<{
 
 		${({ $variant }) =>
 			$variant === SubCategoryCarouselTabVariant.UNDERLINED &&
-			css`
+			styledCss`
 				border-width: 0;
 				margin-right: 0;
 				padding-right: 1.5rem;
@@ -255,7 +256,7 @@ export const LinkContainer = styled.li<{
 	}
 `;
 
-export const mobileSubCategorySlidesWrapperOverrideStyles = pandaCSS.raw({
+export const mobileSubCategorySlidesWrapperOverrideStyles = css.raw({
 	'& > div:first-child': {
 		paddingLeft: 'space.24',
 	},
