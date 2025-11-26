@@ -1031,120 +1031,160 @@ const AppElements = (props: any) => {
 AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 	const { query, store, req, res, pathname, asPath } = ctx;
 	const isServer = !!req;
-	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
-	const isUABot = req
-		? req.headers['x-bot'] === 'true'
-		: PlatformUtils.isBot(userAgent);
-	const cookies = req ? cookie.get(ctx) : cookie.get();
-	const { cookieBanner } = query;
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const cookieLang = cookies[COOKIE.CONTENT_LANG];
-	const paramLang = query.lang;
-	const isRewriteFallbackLang = query.isRWFallbackLang;
-	const languageFromUrl = getLanguageFromUrl(location);
-	const cookieHSID = cookies[COOKIE.SANDBOX_ID];
-	const { host } = req ? req.headers : window.location;
-	const zStore = createZStore();
+	const tracer = isServer ? require('dd-trace') : null;
+	const activeSpan = tracer?.scope()?.active();
+	const parentSpan = tracer
+		? tracer.startSpan(
+				'_app_getInitialProps',
+				activeSpan ? { childOf: activeSpan } : {},
+		  )
+		: null;
 
-	if (cookieHSID) {
-		store.dispatch(setSandboxID({ hsid: cookieHSID }));
-	}
+	try {
+		const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
+		const isUABot = req
+			? req.headers['x-bot'] === 'true'
+			: PlatformUtils.isBot(userAgent);
+		const cookies = req ? cookie.get(ctx) : cookie.get();
+		const { cookieBanner } = query;
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const cookieLang = cookies[COOKIE.CONTENT_LANG];
+		const paramLang = query.lang;
+		const isRewriteFallbackLang = query.isRWFallbackLang;
+		const languageFromUrl = getLanguageFromUrl(location);
+		const cookieHSID = cookies[COOKIE.SANDBOX_ID];
+		const { host } = req ? req.headers : window.location;
+		const zStore = createZStore();
 
-	if (query?.amp) {
-		return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
-	}
-
-	// TTD Promo Handler
-	const ttdProductId = query?.product_id;
-	if (ttdProductId) {
-		const activeTTDTgid =
-			pathname.includes('/tour') || pathname.includes('/collection')
-				? ttdProductId || query?.id
-				: null;
-		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
-		const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
-		let updatedTgids = [...currentTgids];
-
-		if (activeTTDTgid) {
-			const isTgidAlreadyPresent = currentTgids.includes(activeTTDTgid);
-			// If tgid is already present, move it to the end of the array to maintain the order
-			updatedTgids = isTgidAlreadyPresent
-				? [
-						...currentTgids.filter(tgid => tgid !== activeTTDTgid),
-						activeTTDTgid,
-				  ]
-				: [...currentTgids, activeTTDTgid];
-			setCookie(ctx, COOKIE.TTD_TGIDS, updatedTgids.join(','), {
-				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
-				path: '/',
-			});
-		}
-		cookies[COOKIE.TTD_TGIDS] = updatedTgids.join(',');
-	}
-	if (cookies[COOKIE.TTD_TGIDS]) {
-		const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
-		const tgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
-		store.dispatch(setPromoDetails({ ttd: { tourGroupIds: tgids } }));
-	}
-
-	if (location.asPath.includes(`/audio-guide/deeplink`)) {
-		return redirectTo(res, `/audio-guide`, 301);
-	}
-
-	if (hasValidLanguageCode(languageFromUrl, paramLang)) {
-		let [asPath, queryParam] = location.asPath?.split('?') ?? [];
-		if (queryParam) {
-			let queryParamObj = new URLSearchParams(queryParam);
-			queryParamObj.delete(QUERY_PARAM.LANGUAGE_CODE);
-			queryParam = queryParamObj.toString()
-				? `?${queryParamObj.toString()}`
-				: '';
+		if (cookieHSID) {
+			store.dispatch(setSandboxID({ hsid: cookieHSID }));
 		}
 
-		store.dispatch(
-			changeLanguage({
-				code: languageFromUrl,
-				context: ctx,
-			}),
-		);
-		const updatedPath = `/${languageFromUrl}/${asPath.replace(
-			`/${paramLang}/`,
-			'',
-		)}${queryParam}`;
+		if (query?.amp) {
+			return redirectTo(res, location.asPath.replace('?amp=1', ''), 301);
+		}
 
-		return redirectTo(res, updatedPath);
-	} else if (paramLang) {
-		if (
-			!isRewriteFallbackLang &&
-			ACTIVE_LANGUAGE_CODES.includes(paramLang)
-		) {
+		// TTD Promo Handler
+		const ttdProductId = query?.product_id;
+		if (ttdProductId) {
+			const activeTTDTgid =
+				pathname.includes('/tour') || pathname.includes('/collection')
+					? ttdProductId || query?.id
+					: null;
+			const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
+			const currentTgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+			let updatedTgids = [...currentTgids];
+
+			if (activeTTDTgid) {
+				const isTgidAlreadyPresent =
+					currentTgids.includes(activeTTDTgid);
+				// If tgid is already present, move it to the end of the array to maintain the order
+				updatedTgids = isTgidAlreadyPresent
+					? [
+							...currentTgids.filter(
+								tgid => tgid !== activeTTDTgid,
+							),
+							activeTTDTgid,
+					  ]
+					: [...currentTgids, activeTTDTgid];
+				setCookie(ctx, COOKIE.TTD_TGIDS, updatedTgids.join(','), {
+					expires: new Date(Date.now() + TIME.IN_DAYS * 30),
+					path: '/',
+				});
+			}
+			cookies[COOKIE.TTD_TGIDS] = updatedTgids.join(',');
+		}
+		if (cookies[COOKIE.TTD_TGIDS]) {
+			const ttdTgidCookie = cookies[COOKIE.TTD_TGIDS];
+			const tgids = ttdTgidCookie ? ttdTgidCookie.split(',') : [];
+			store.dispatch(setPromoDetails({ ttd: { tourGroupIds: tgids } }));
+		}
+
+		if (location.asPath.includes(`/audio-guide/deeplink`)) {
+			return redirectTo(res, `/audio-guide`, 301);
+		}
+
+		if (hasValidLanguageCode(languageFromUrl, paramLang)) {
+			let [asPath, queryParam] = location.asPath?.split('?') ?? [];
+			if (queryParam) {
+				let queryParamObj = new URLSearchParams(queryParam);
+				queryParamObj.delete(QUERY_PARAM.LANGUAGE_CODE);
+				queryParam = queryParamObj.toString()
+					? `?${queryParamObj.toString()}`
+					: '';
+			}
+
 			store.dispatch(
 				changeLanguage({
-					code: paramLang,
+					code: languageFromUrl,
 					context: ctx,
 				}),
 			);
-			// causing problems in dummy voucher so added an exception below
-			if (paramLang === 'en' && !location.pathname.includes('/voucher')) {
-				return redirectTo(
-					res,
-					`${location.asPath.replace(`/${paramLang}/`, '/')}`,
-				);
-			}
-			// todo - revert once voucher BE starts supporting ar, pl, ko, id langs
+			const updatedPath = `/${languageFromUrl}/${asPath.replace(
+				`/${paramLang}/`,
+				'',
+			)}${queryParam}`;
+
+			return redirectTo(res, updatedPath);
+		} else if (paramLang) {
 			if (
-				location.pathname.includes('/voucher') &&
-				!SEO_INDEXABLE_LANGUAGE_CODES.includes(paramLang)
+				!isRewriteFallbackLang &&
+				ACTIVE_LANGUAGE_CODES.includes(paramLang)
 			) {
+				store.dispatch(
+					changeLanguage({
+						code: paramLang,
+						context: ctx,
+					}),
+				);
+				// causing problems in dummy voucher so added an exception below
+				if (
+					paramLang === 'en' &&
+					!location.pathname.includes('/voucher')
+				) {
+					return redirectTo(
+						res,
+						`${location.asPath.replace(`/${paramLang}/`, '/')}`,
+					);
+				}
+				// todo - revert once voucher BE starts supporting ar, pl, ko, id langs
+				if (
+					location.pathname.includes('/voucher') &&
+					!SEO_INDEXABLE_LANGUAGE_CODES.includes(paramLang)
+				) {
+					return redirectTo(
+						res,
+						`${location.asPath.replace(`/${paramLang}/`, '/en/')}`,
+					);
+				}
+			} else if (
+				cookieLang &&
+				ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
+				cookieLang !== 'en'
+			) {
+				store.dispatch(
+					changeLanguage({
+						code: cookieLang,
+						context: ctx,
+					}),
+				);
 				return redirectTo(
 					res,
-					`${location.asPath.replace(`/${paramLang}/`, '/en/')}`,
+					`/${cookieLang}${location.asPath.replace(
+						`/${paramLang}`,
+						'',
+					)}`,
 				);
+			} else {
+				// show 404 if paramLang is invalid.
+				if (!ACTIVE_LANGUAGE_CODES.includes(paramLang))
+					renderError(res, 404);
 			}
 		} else if (
 			cookieLang &&
 			ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
-			cookieLang !== 'en'
+			cookieLang !== 'en' &&
+			!location?.asPath?.includes?.(`/${cookieLang}/`) // avoid infinite locale redirects on 404 (query is empty in such cases)
 		) {
 			store.dispatch(
 				changeLanguage({
@@ -1152,278 +1192,312 @@ AppElements.getInitialProps = async ({ Component, ctx }: any) => {
 					context: ctx,
 				}),
 			);
-			return redirectTo(
-				res,
-				`/${cookieLang}${location.asPath.replace(`/${paramLang}`, '')}`,
-			);
-		} else {
-			// show 404 if paramLang is invalid.
-			if (!ACTIVE_LANGUAGE_CODES.includes(paramLang))
-				renderError(res, 404);
+			return redirectTo(res, `/${cookieLang}${location.asPath}`);
 		}
-	} else if (
-		cookieLang &&
-		ACTIVE_LANGUAGE_CODES.includes(cookieLang) &&
-		cookieLang !== 'en' &&
-		!location?.asPath?.includes?.(`/${cookieLang}/`) // avoid infinite locale redirects on 404 (query is empty in such cases)
-	) {
-		store.dispatch(
-			changeLanguage({
-				code: cookieLang,
-				context: ctx,
-			}),
-		);
-		return redirectTo(res, `/${cookieLang}${location.asPath}`);
-	}
 
-	if (isWhitelabel({ host })) {
-		if (
-			!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
-				pathname?.includes(`/${route}/`),
-			) &&
-			!TGID_INDEPENDENT_BOOKING_FLOW_STAGES.some(route =>
-				pathname?.includes(`/${route}`),
-			)
-		) {
-			if (host.startsWith('book.')) {
-				return redirectTo(
-					res,
-					`https://${host.replace('book.', 'www.')}`,
+		if (isWhitelabel({ host })) {
+			if (
+				!BOOKING_FLOW_TOP_LEVEL_ROUTES.some(route =>
+					pathname?.includes(`/${route}/`),
+				) &&
+				!TGID_INDEPENDENT_BOOKING_FLOW_STAGES.some(route =>
+					pathname?.includes(`/${route}`),
+				)
+			) {
+				if (host.startsWith('book.')) {
+					return redirectTo(
+						res,
+						`https://${host.replace('book.', 'www.')}`,
+					);
+				}
+				if (host.startsWith('barcelonapass.')) {
+					return redirectTo(res, BARCELONA_PASS_URL);
+				}
+			}
+		}
+
+		// lang set in url slug takes precedence over cookie value
+		// as cookie gets set *after* the user has manually changed language
+		// which happens via url slug
+		const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
+		let localizedStrings = null;
+
+		const assignLocalizationLabels = async (spanParent?: any) => {
+			const localizationSpan =
+				spanParent || parentSpan
+					? tracer.startSpan('fetch_localization_labels', {
+							childOf: spanParent || parentSpan,
+					  })
+					: null;
+			localizedStrings = await getLocalizationLabels({
+				lang,
+			});
+			localizationSpan?.finish();
+		};
+
+		if (isServer) {
+			const cookieInitSpan = parentSpan
+				? tracer.startSpan('init_cookies', { childOf: parentSpan })
+				: null;
+			try {
+				await initCookies(req, res, ctx);
+			} catch (e) {
+				//
+			}
+			cookieInitSpan?.finish();
+
+			const currencyFromUrl = getCurrencyFromUrl(location);
+			const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
+			const countryCode =
+				req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE] ||
+				query.countryCode;
+
+			const headerChannel =
+				req.headers[CUSTOM_HEADER.CHANNEL] || query['channel'];
+			let cookieChannel = cookies[COOKIE.CURRENT_CHANNEL];
+
+			if (headerChannel && cookieChannel !== headerChannel) {
+				setCookie(ctx, COOKIE.CURRENT_CHANNEL, headerChannel, {
+					expires: new Date(Date.now() + TIME.IN_DAYS * 30),
+					path: '/',
+					domain: getNakedDomain(host),
+				});
+				cookieChannel = headerChannel;
+			}
+
+			if (countryCode) {
+				const cookieCountry = cookies[COOKIE.COUNTRY_CODE];
+				if (cookieCountry !== countryCode) {
+					setCookie(ctx, COOKIE.COUNTRY_CODE, countryCode);
+				}
+				// Store CloudFront country code in Redux
+				store.dispatch(setCloudFrontCountry(countryCode));
+			}
+
+			// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
+			const deviceType = PlatformUtils.cdnDetectDevice(req);
+
+			const parallelFetchesSpan = parentSpan
+				? tracer.startSpan(
+						'parallel_api_fetches_and_localization_label_init',
+						{ childOf: parentSpan },
+				  )
+				: null;
+			await Promise.all([
+				store.dispatch(getDomainConfig(`https://${host}`)),
+				store.dispatch(fetchGuestCount()),
+				store.dispatch(fetchCities(parallelFetchesSpan?.context())),
+				store.dispatch(
+					fetchCurrencies({
+						cookieCurrency,
+						countryCode,
+						currencyFromUrl,
+						skipLocationBased: isUABot,
+						spanContext: parallelFetchesSpan?.context(),
+					}),
+				),
+				store.dispatch(fetchLanguages()),
+				assignLocalizationLabels(parallelFetchesSpan),
+			]);
+			parallelFetchesSpan?.finish();
+
+			const currencyCodesList = getCurrencyCodesList(store.getState());
+			const currencyCode =
+				(currencyCodesList.includes(currencyFromUrl) &&
+					currencyFromUrl) ||
+				cookieCurrency;
+
+			if (currencyCodesList.includes(currencyCode)) {
+				store.dispatch(
+					changeCurrency({
+						currencyCode,
+						context: ctx,
+					}),
 				);
 			}
-			if (host.startsWith('barcelonapass.')) {
-				return redirectTo(res, BARCELONA_PASS_URL);
+
+			const cookieCityCode = cookies?.[COOKIE.CURRENT_CITY_CODE];
+			if (
+				cookieCityCode &&
+				cookieCityCode !== 'undefined' &&
+				cookieCityCode !== 'null'
+			) {
+				store.dispatch(
+					changeCity({
+						cityCode: cookieCityCode,
+						context: ctx,
+					}),
+				);
 			}
-		}
-	}
 
-	// lang set in url slug takes precedence over cookie value
-	// as cookie gets set *after* the user has manually changed language
-	// which happens via url slug
-	const lang = getFirstValidLocale([paramLang, cookieLang, 'en']);
-	let localizedStrings = null;
-
-	const assignLocalizationLabels = async () => {
-		localizedStrings = await getLocalizationLabels({
-			lang,
-		});
-	};
-
-	if (isServer) {
-		try {
-			await initCookies(req, res, ctx);
-		} catch (e) {
-			//
-		}
-
-		const currencyFromUrl = getCurrencyFromUrl(location);
-		const cookieCurrency = cookies[COOKIE.CURRENT_CURRENCY];
-		const countryCode =
-			req.headers[HEADER.CLOUDFRONT_COUNTRY_CODE] || query.countryCode;
-
-		const headerChannel =
-			req.headers[CUSTOM_HEADER.CHANNEL] || query['channel'];
-		let cookieChannel = cookies[COOKIE.CURRENT_CHANNEL];
-
-		if (headerChannel && cookieChannel !== headerChannel) {
-			setCookie(ctx, COOKIE.CURRENT_CHANNEL, headerChannel, {
-				expires: new Date(Date.now() + TIME.IN_DAYS * 30),
-				path: '/',
-				domain: getNakedDomain(host),
-			});
-			cookieChannel = headerChannel;
-		}
-
-		if (countryCode) {
-			const cookieCountry = cookies[COOKIE.COUNTRY_CODE];
-			if (cookieCountry !== countryCode) {
-				setCookie(ctx, COOKIE.COUNTRY_CODE, countryCode);
-			}
-			// Store CloudFront country code in Redux
-			store.dispatch(setCloudFrontCountry(countryCode));
-		}
-
-		// Set the correct user-agent/platform on the server. For PlatformUtils.isDesktop() to work correctly
-		const deviceType = PlatformUtils.cdnDetectDevice(req);
-
-		await Promise.all([
-			store.dispatch(getDomainConfig(`https://${host}`)),
-			store.dispatch(fetchGuestCount()),
-			store.dispatch(fetchCities()),
 			store.dispatch(
-				fetchCurrencies({
-					cookieCurrency,
+				changeUserProfileType({
+					userProfileType:
+						cookies[COOKIE.USER_PROFILE_TYPE] ||
+						UserProfileTypes.ANONYMOUS,
+				}),
+			);
+			store.dispatch(
+				setUserAgent({
+					userAgent,
+					host,
+					deviceType,
 					countryCode,
-					currencyFromUrl,
-					skipLocationBased: isUABot,
-				}),
-			),
-			store.dispatch(fetchLanguages()),
-			assignLocalizationLabels(),
-		]);
-
-		const currencyCodesList = getCurrencyCodesList(store.getState());
-		const currencyCode =
-			(currencyCodesList.includes(currencyFromUrl) && currencyFromUrl) ||
-			cookieCurrency;
-
-		if (currencyCodesList.includes(currencyCode)) {
-			store.dispatch(
-				changeCurrency({
-					currencyCode,
-					context: ctx,
+					isUABot,
+					channel: cookieChannel,
 				}),
 			);
 		}
 
-		const cookieCityCode = cookies?.[COOKIE.CURRENT_CITY_CODE];
-		if (
-			cookieCityCode &&
-			cookieCityCode !== 'undefined' &&
-			cookieCityCode !== 'null'
-		) {
-			store.dispatch(
-				changeCity({
-					cityCode: cookieCityCode,
-					context: ctx,
-				}),
-			);
+		const promiseList = [];
+
+		if (!localizedStrings) {
+			promiseList.push(assignLocalizationLabels());
+		}
+		if (!isServer) {
+			promiseList.push(store.dispatch(fetchCities()));
 		}
 
-		store.dispatch(
-			changeUserProfileType({
-				userProfileType:
-					cookies[COOKIE.USER_PROFILE_TYPE] ||
-					UserProfileTypes.ANONYMOUS,
-			}),
-		);
-		store.dispatch(
-			setUserAgent({
-				userAgent,
-				host,
-				deviceType,
-				countryCode,
-				isUABot,
-				channel: cookieChannel,
-			}),
-		);
-	}
+		await Promise.all(promiseList);
 
-	const promiseList = [];
+		const componentPropsSpan = parentSpan
+			? tracer.startSpan('component_getInitialProps', {
+					childOf: parentSpan,
+			  })
+			: null;
+		const pageProps = Component.getInitialProps
+			? await Component.getInitialProps({
+					...ctx,
+					localizedStrings,
+					isBot: isUABot,
+					zStore,
+					spanContext: componentPropsSpan?.context(),
+			  })
+			: {};
+		componentPropsSpan?.finish();
 
-	if (!localizedStrings) {
-		promiseList.push(assignLocalizationLabels());
-	}
-	if (!isServer) {
-		promiseList.push(store.dispatch(fetchCities()));
-	}
-	await Promise.all(promiseList);
+		const state = store.getState();
+		const currentPage = getCurrentPage(state);
 
-	const pageProps = Component.getInitialProps
-		? await Component.getInitialProps({
-				...ctx,
-				localizedStrings,
-				isBot: isUABot,
-				zStore,
-		  })
-		: {};
+		// Trimming cities on server for all pages except cities sitemap
+		if (isServer && currentPage !== PAGE_TYPE.CITIES_SITEMAP) {
+			const trimCitiesSpan = parentSpan
+				? tracer.startSpan('trim_cities_array', { childOf: parentSpan })
+				: null;
+			const retainCities = [
+				PAGE_TYPE.HOME,
+				PAGE_TYPE.ACCOUNT,
+				PAGE_TYPE.ERROR,
+			].some(page => page === currentPage);
+			store.dispatch(
+				trimCities({
+					retainCityCount: retainCities ? 30 : 0,
+				}),
+			);
+			trimCitiesSpan?.finish();
+		}
 
-	const state = store.getState();
-	const currentPage = getCurrentPage(state);
+		const url = req ? req.url : window?.location.href;
+		const pageStatusCode = res ? res.statusCode : null;
+		const APIServerStatus = getAPIServerError(state);
+		const APIServerStatusCode = APIServerStatus.statusCode;
+		const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
 
-	// Trimming cities on server for all pages except cities sitemap
-	if (isServer && currentPage !== PAGE_TYPE.CITIES_SITEMAP) {
-		const retainCities = [
-			PAGE_TYPE.HOME,
-			PAGE_TYPE.ACCOUNT,
-			PAGE_TYPE.ERROR,
-		].some(page => page === currentPage);
-		store.dispatch(
-			trimCities({
-				retainCityCount: retainCities ? 30 : 0,
-			}),
-		);
-	}
+		await store.dispatch(setServerPageStatus(url, pageStatusCode));
 
-	const url = req ? req.url : window?.location.href;
-	const pageStatusCode = res ? res.statusCode : null;
-	const APIServerStatus = getAPIServerError(state);
-	const APIServerStatusCode = APIServerStatus.statusCode;
-	const serverStatusCode = ErrorCode(pageStatusCode, APIServerStatusCode);
+		if (res && serverStatusCode) {
+			res.statusCode = serverStatusCode;
+		}
+		if (serverStatusCode) {
+			store.dispatch(changePage(PAGE_TYPE.ERROR));
+		}
 
-	await store.dispatch(setServerPageStatus(url, pageStatusCode));
-
-	if (res && serverStatusCode) {
-		res.statusCode = serverStatusCode;
-	}
-	if (serverStatusCode) {
-		store.dispatch(changePage(PAGE_TYPE.ERROR));
-	}
-
-	const isNoIndexPage =
-		pageProps?.helmetFunctions?.isNoIndex ||
-		SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);
-	const transformedPageProps = Object.assign(
-		{},
-		{
-			...pageProps,
-			helmetFunctions: {
-				...pageProps?.helmetFunctions,
-				isNoIndex: isNoIndexPage,
+		const pagePropsTransformSpan = parentSpan
+			? tracer.startSpan('transform_page_props', { childOf: parentSpan })
+			: null;
+		const isNoIndexPage =
+			pageProps?.helmetFunctions?.isNoIndex ||
+			SEO_NON_INDEXABLE_LANGUAGE_CODES.includes(lang);
+		const transformedPageProps = Object.assign(
+			{},
+			{
+				...pageProps,
+				helmetFunctions: {
+					...pageProps?.helmetFunctions,
+					isNoIndex: isNoIndexPage,
+				},
 			},
-		},
-	);
+		);
 
-	const experiments = pageProps?.experiments ?? [];
+		const experiments = pageProps?.experiments ?? [];
 
-	initGlobalLocale({ lang, cookies });
+		initGlobalLocale({ lang, cookies });
+		pagePropsTransformSpan?.finish();
 
-	//Redirects for evanevans.headout.com and other affiliate specific sub-domains
-	const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
-	if (whitelistedCategoryUrl) {
-		switch (currentPage) {
-			case PAGE_TYPE.EXPERIENCE:
-				const { primaryCollection } =
-					getProduct(state, query?.id) ?? {};
-				if (primaryCollection?.id !== LTD_COLLECTION_ID) {
+		const affiliateRedirectSpan = parentSpan
+			? tracer.startSpan('affiliate_redirect_check', {
+					childOf: parentSpan,
+			  })
+			: null;
+		//Redirects for evanevans.headout.com and other affiliate specific sub-domains
+		const whitelistedCategoryUrl = getWhitelistedCategoryUrl({ host });
+		if (whitelistedCategoryUrl) {
+			switch (currentPage) {
+				case PAGE_TYPE.EXPERIENCE:
+					const { primaryCollection } =
+						getProduct(state, query?.id) ?? {};
+					if (primaryCollection?.id !== LTD_COLLECTION_ID) {
+						affiliateRedirectSpan?.finish();
+						return redirectTo(res, whitelistedCategoryUrl, 301);
+					}
+					break;
+				case PAGE_TYPE.COLLECTION:
+					if (Number(query?.id) !== LTD_COLLECTION_ID) {
+						affiliateRedirectSpan?.finish();
+						return redirectTo(res, whitelistedCategoryUrl, 301);
+					}
+					break;
+				case PAGE_TYPE.CITY:
+				case PAGE_TYPE.HOME:
+				case PAGE_TYPE.CATEGORY:
+				case PAGE_TYPE.SUB_CATEGORY:
+					affiliateRedirectSpan?.finish();
 					return redirectTo(res, whitelistedCategoryUrl, 301);
-				}
-				break;
-			case PAGE_TYPE.COLLECTION:
-				if (Number(query?.id) !== LTD_COLLECTION_ID) {
-					return redirectTo(res, whitelistedCategoryUrl, 301);
-				}
-				break;
-			case PAGE_TYPE.CITY:
-			case PAGE_TYPE.HOME:
-			case PAGE_TYPE.CATEGORY:
-			case PAGE_TYPE.SUB_CATEGORY:
-				return redirectTo(res, whitelistedCategoryUrl, 301);
+			}
 		}
+		affiliateRedirectSpan?.finish();
+
+		const zStoreFilterSpan = parentSpan
+			? tracer.startSpan('filter_zustand_store_state', {
+					childOf: parentSpan,
+			  })
+			: null;
+		const zStoreState = Object.fromEntries(
+			Object.entries(zStore.getState()).filter(
+				([_, v]) => typeof v !== 'function',
+			),
+		);
+		zStoreFilterSpan?.finish();
+
+		return {
+			lang,
+			pageProps: transformedPageProps,
+			cookies,
+			currentPage,
+			isServer,
+			location,
+			serverStatusCode,
+			host,
+			localizedStrings,
+			isBot: isUABot,
+			isCookieBannerShown: cookieBanner !== 'false',
+			err: ctx.err,
+			experiments,
+			zStore: zStoreState,
+		};
+	} finally {
+		parentSpan?.finish();
 	}
-
-	const zStoreState = Object.fromEntries(
-		Object.entries(zStore.getState()).filter(
-			([_, v]) => typeof v !== 'function',
-		),
-	);
-
-	return {
-		lang,
-		pageProps: transformedPageProps,
-		cookies,
-		currentPage,
-		isServer,
-		location,
-		serverStatusCode,
-		host,
-		localizedStrings,
-		isBot: isUABot,
-		isCookieBannerShown: cookieBanner !== 'false',
-		err: ctx.err,
-		experiments,
-		zStore: zStoreState,
-	};
 };
 
 export default withRedux(configureStore)(AppElements);

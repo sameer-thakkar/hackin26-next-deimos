@@ -130,7 +130,17 @@ const nextConfig = {
 				tls: false,
 				winston: false,
 				colors: false,
+				// dd-trace Node.js-only modules
+				worker_threads: false,
+				diagnostics_channel: false,
+				async_hooks: false,
 			};
+
+			// Completely exclude dd-trace from client bundle
+			config.externals = config.externals || [];
+			if (Array.isArray(config.externals)) {
+				config.externals.push('dd-trace');
+			}
 		}
 
 		config.optimization.splitChunks = {

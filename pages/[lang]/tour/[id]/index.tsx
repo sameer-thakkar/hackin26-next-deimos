@@ -256,213 +256,236 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 		res,
 		localizedStrings,
 		zStore,
+		spanContext,
 	} = ctx;
-	const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
-	const isBot = req
-		? req.headers['x-bot'] === 'true'
-		: PlatformUtils.isBot(userAgent);
-	const allCookies = req ? cookie.get(ctx) : cookie.get();
-	const { id, lang, bypassCache, itineraryPreviewId } = query;
-	const currentUrl = req ? getCurrentUrl(req) : window.location.href;
-	const currentUrlPath = asPath.split('?')[0];
-	const location = getLocationObjectFromRouter(query, pathname, asPath);
-	const url = `${location.href}${location.search}`;
-
-	if (!isNumericProductId(id)) {
-		return renderError(res, 404);
-	}
-
-	const apiLang = getApiString(lang);
-
-	if (localizedStrings) {
-		strings.setContent({
-			default: localizedStrings,
-		});
-	}
-
-	const cityParam = location.query?.city;
-	let isSecondaryCity;
-
-	/* PrePush Server Functions */
+	const tracer = isServer() ? require('dd-trace') : null;
+	const parentSpan = tracer?.startSpan('product_page_getInitialProps', {
+		childOf: spanContext,
+	});
 	try {
-		const response = await fetch(
-			`${getApiCDNBaseUrlV2({
-				state: store.getState(),
-			})}/api/v2/tour-group/basic-info/get/id/${id}`,
-		);
-		const json = await response.json();
-		const { city, allTags, url: sanitizedUrl, secondaryCities } = json;
+		const userAgent = req ? req.headers['user-agent'] : navigator.userAgent;
+		const isBot = req
+			? req.headers['x-bot'] === 'true'
+			: PlatformUtils.isBot(userAgent);
+		const allCookies = req ? cookie.get(ctx) : cookie.get();
+		const { id, lang, bypassCache, itineraryPreviewId } = query;
+		const currentUrl = req ? getCurrentUrl(req) : window.location.href;
+		const currentUrlPath = asPath.split('?')[0];
+		const location = getLocationObjectFromRouter(query, pathname, asPath);
+		const url = `${location.href}${location.search}`;
 
-		isSecondaryCity =
-			secondaryCities &&
-			secondaryCities.length &&
-			secondaryCities.includes(cityParam);
-
-		const cityCode = isSecondaryCity ? cityParam : city.code;
-		store.dispatch(changeCity({ cityCode, context: ctx }));
-
-		const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
-
-		if (isOneTimeEvent) {
-			const computedUrl = `${getBookingLandingStageUrl(sanitizedUrl)}${
-				location.search
-			}`;
-
-			return redirectTo(res, computedUrl);
-		}
-
-		const langParam = lang ? `/${lang.toLowerCase()}` : '';
-		const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
-
-		if (computedUrl === url) return Promise.resolve();
-	} catch (err) {
-		if (err && (err as any).status === 404) {
+		if (!isNumericProductId(id)) {
 			return renderError(res, 404);
 		}
-		return renderError(res, 500);
-	}
 
-	const state = store.getState();
-	const currentCityCode = state?.city?.currentCityCode;
-	const currentCity = state?.city?.citiesMap?.[currentCityCode];
-	const { noIndex: isCityNoIndex } = currentCity || {};
-	const zustandState: TStoreState = zStore.getState();
+		const apiLang = getApiString(lang);
 
-	/* PreRender Server Functions */
-	await Promise.all([
-		store.dispatch(changePage(PAGE_TYPE.EXPERIENCE)),
-		store.dispatch(resetBookingStore({ id })),
-		store.dispatch(
-			fetchProduct({
-				id,
-				lang,
-				req,
-				secondaryCity: isSecondaryCity ? cityParam : '',
-				message: `product page - server - ${url}`,
-			}),
-		),
-		zustandState.loadProductMeetingPointDetails(id, lang),
-		// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
-		store.dispatch(fetchSimilarProducts({ id, lang, req })),
-		store.dispatch(fetchSlots({ id, forDays: 10 })),
-		store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 5 })),
-		store.dispatch(
-			fetchPoiInfo({ tourgroupId: id, operatingSchedules: true }),
-		),
-		store.dispatch(
-			fetchCollections({
-				cityCode: currentCityCode,
-				lang,
-				limit: 12,
-			}),
-		),
-		store.dispatch(
-			fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
-		),
-		store.dispatch(
-			fetchNearByCities({
-				cityCode: currentCityCode,
-			}),
-		),
-		store.dispatch(
-			fetchItineraryData({
-				id,
-				sections: true,
-				lang,
-				bypassCache: bypassCache === 'true' && !!itineraryPreviewId,
-			}),
-		),
-		store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
-	]);
-	const product = getProduct(store.getState(), id);
-	if (!product) {
-		return renderError(res, 404);
-	}
-	const country = getCountryFromCurrentCity(store.getState());
-	const { code: countryCode } = country || {};
-	const { urlSlugs, canonicalUrl } = product;
-	// In case of multiple nested url and english lang. Lang will be coming wrong.
-	const correctLangUrl =
-		typeof urlSlugs?.[apiLang] !== 'undefined'
-			? urlSlugs?.[apiLang]
-			: urlSlugs?.EN;
-	if (currentUrlPath !== correctLangUrl) {
-		const normalizedCurrentPath = normalizeUrl(currentUrlPath);
-		const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
-
-		if (normalizedCurrentPath !== normalizedCorrectUrl) {
-			return redirectTo(res, `${correctLangUrl}${location.search}`, 301);
+		if (localizedStrings) {
+			const setContentSpan = tracer?.startSpan('strings_set_content', {
+				childOf: parentSpan,
+			});
+			strings.setContent({
+				default: localizedStrings,
+			});
+			setContentSpan?.finish();
 		}
-	}
-	const getTitle = ({ store, params }: any) => {
-		return getProductPageTitle(getProduct(store.getState(), params.id));
-	};
-	const getExperienceUrl = ({ store, params }: any) => {
-		const product = getProduct(store.getState(), params.id);
-		return `${getBaseUrl()}${product?.urlSlugs?.[apiLang || 'EN']}`;
-	};
-	const getMetaDescription = ({ store, params }: any) =>
-		getProductMetaDescription(getProduct(store.getState(), params.id));
-	const getMetaTags = ({ store, params }: any) =>
-		getProductMetaTags({
-			product: getProduct(store.getState(), params.id),
-			paramLang: params.lang,
-		});
 
-	const getMetaScript = ({ store, params, localizedStrings }: any) => {
-		const product = getProduct(store.getState(), params.id);
-		const slots = getSlots(store.getState(), params.id);
-		const categoriesAndSubCategoriesInfo =
-			getCategoriesAndSubCategoriesInfo(store.getState(), {
-				cityCode: currentCityCode,
-				lang,
+		const cityParam = location.query?.city;
+		let isSecondaryCity;
+
+		/* PrePush Server Functions */
+		try {
+			const response = await fetch(
+				`${getApiCDNBaseUrlV2({
+					state: store.getState(),
+				})}/api/v2/tour-group/basic-info/get/id/${id}`,
+			);
+			const json = await response.json();
+			const { city, allTags, url: sanitizedUrl, secondaryCities } = json;
+
+			isSecondaryCity =
+				secondaryCities &&
+				secondaryCities.length &&
+				secondaryCities.includes(cityParam);
+
+			const cityCode = isSecondaryCity ? cityParam : city.code;
+			store.dispatch(changeCity({ cityCode, context: ctx }));
+
+			const isOneTimeEvent = allTags.indexOf(TOUR_TYPE.ONE_TIME) !== -1;
+
+			if (isOneTimeEvent) {
+				const computedUrl = `${getBookingLandingStageUrl(
+					sanitizedUrl,
+				)}${location.search}`;
+
+				return redirectTo(res, computedUrl);
+			}
+
+			const langParam = lang ? `/${lang.toLowerCase()}` : '';
+			const computedUrl = `${langParam}${sanitizedUrl}${location.search}`;
+
+			if (computedUrl === url) return Promise.resolve();
+		} catch (err) {
+			if (err && (err as any).status === 404) {
+				return renderError(res, 404);
+			}
+			return renderError(res, 500);
+		}
+
+		const getStateSpan = tracer?.startSpan('get_states', {
+			childOf: parentSpan,
+		});
+		const state = store.getState();
+		const currentCityCode = state?.city?.currentCityCode;
+		const currentCity = state?.city?.citiesMap?.[currentCityCode];
+		const { noIndex: isCityNoIndex } = currentCity || {};
+		const zustandState: TStoreState = zStore.getState();
+		getStateSpan?.finish();
+
+		/* PreRender Server Functions */
+		await Promise.all([
+			store.dispatch(changePage(PAGE_TYPE.EXPERIENCE)),
+			store.dispatch(resetBookingStore({ id })),
+			store.dispatch(
+				fetchProduct({
+					id,
+					lang,
+					req,
+					secondaryCity: isSecondaryCity ? cityParam : '',
+					message: `product page - server - ${url}`,
+				}),
+			),
+			zustandState.loadProductMeetingPointDetails(id, lang),
+			// @ts-expect-error TS(2345): Argument of type '{ id: any; lang: any; req: any; ... Remove this comment to see the full error message
+			store.dispatch(fetchSimilarProducts({ id, lang, req })),
+			store.dispatch(fetchSlots({ id, forDays: 10 })),
+			store.dispatch(fetchReviewsByTgid({ tgId: id, lang, limit: 5 })),
+			store.dispatch(
+				fetchPoiInfo({ tourgroupId: id, operatingSchedules: true }),
+			),
+			store.dispatch(
+				fetchCollections({
+					cityCode: currentCityCode,
+					lang,
+					limit: 12,
+				}),
+			),
+			store.dispatch(
+				fetchCategoriesByCityCode({ cityCode: currentCityCode, lang }),
+			),
+			store.dispatch(
+				fetchNearByCities({
+					cityCode: currentCityCode,
+				}),
+			),
+			store.dispatch(
+				fetchItineraryData({
+					id,
+					sections: true,
+					lang,
+					bypassCache: bypassCache === 'true' && !!itineraryPreviewId,
+				}),
+			),
+			store.dispatch(fetchPinnedReviewsByTgid({ tgId: id, lang })),
+		]);
+		const product = getProduct(store.getState(), id);
+		if (!product) {
+			return renderError(res, 404);
+		}
+		const country = getCountryFromCurrentCity(store.getState());
+		const { code: countryCode } = country || {};
+		const { urlSlugs, canonicalUrl } = product;
+		// In case of multiple nested url and english lang. Lang will be coming wrong.
+		const correctLangUrl =
+			typeof urlSlugs?.[apiLang] !== 'undefined'
+				? urlSlugs?.[apiLang]
+				: urlSlugs?.EN;
+		if (currentUrlPath !== correctLangUrl) {
+			const normalizedCurrentPath = normalizeUrl(currentUrlPath);
+			const normalizedCorrectUrl = normalizeUrl(correctLangUrl);
+
+			if (normalizedCurrentPath !== normalizedCorrectUrl) {
+				return redirectTo(
+					res,
+					`${correctLangUrl}${location.search}`,
+					301,
+				);
+			}
+		}
+		const getTitle = ({ store, params }: any) => {
+			return getProductPageTitle(getProduct(store.getState(), params.id));
+		};
+		const getExperienceUrl = ({ store, params }: any) => {
+			const product = getProduct(store.getState(), params.id);
+			return `${getBaseUrl()}${product?.urlSlugs?.[apiLang || 'EN']}`;
+		};
+		const getMetaDescription = ({ store, params }: any) =>
+			getProductMetaDescription(getProduct(store.getState(), params.id));
+		const getMetaTags = ({ store, params }: any) =>
+			getProductMetaTags({
+				product: getProduct(store.getState(), params.id),
+				paramLang: params.lang,
 			});
 
-		if (!product || !currentCity) {
-			return null;
-		}
-		return ProductPageElements.getMetaScript({
-			currentCity,
+		const getMetaScript = ({ store, params, localizedStrings }: any) => {
+			const product = getProduct(store.getState(), params.id);
+			const slots = getSlots(store.getState(), params.id);
+			const categoriesAndSubCategoriesInfo =
+				getCategoriesAndSubCategoriesInfo(store.getState(), {
+					cityCode: currentCityCode,
+					lang,
+				});
+
+			if (!product || !currentCity) {
+				return null;
+			}
+			return ProductPageElements.getMetaScript({
+				currentCity,
+				product,
+				lang: params.lang,
+				slots,
+				categoriesAndSubCategoriesInfo,
+				localizedStrings,
+			});
+		};
+
+		const isProductNoIndex = isNoIndex({
 			product,
-			lang: params.lang,
-			slots,
-			categoriesAndSubCategoriesInfo,
-			localizedStrings,
+			paramLang: query?.lang || 'en',
+			isCityNoIndex,
 		});
-	};
+		const scripts = [
+			getMetaScript({ store, params: query, localizedStrings }),
+		];
 
-	const isProductNoIndex = isNoIndex({
-		product,
-		paramLang: query?.lang || 'en',
-		isCityNoIndex,
-	});
-	const scripts = [getMetaScript({ store, params: query, localizedStrings })];
+		// Slots are only used for generating Meta.
+		if (isServer()) {
+			store.dispatch(resetSlots({ productId: id }));
+		}
 
-	// Slots are only used for generating Meta.
-	if (isServer()) {
-		store.dispatch(resetSlots({ productId: id }));
+		return {
+			id,
+			lang: lang || 'en',
+			query,
+			location,
+			cookies: allCookies,
+			helmetFunctions: {
+				title: getTitle({ store, params: query }),
+				canonicalUrl: canonicalUrl
+					? canonicalUrl
+					: getExperienceUrl({ store, params: query }),
+				metaDescription: getMetaDescription({ store, params: query }),
+				metaTagString: getMetaTags({ store, params: query }),
+				isNoIndex: isProductNoIndex,
+				scripts,
+				currentUrl,
+			},
+			isBot,
+			countryCode,
+		};
+	} finally {
+		parentSpan?.finish();
 	}
-
-	return {
-		id,
-		lang: lang || 'en',
-		query,
-		location,
-		cookies: allCookies,
-		helmetFunctions: {
-			title: getTitle({ store, params: query }),
-			canonicalUrl: canonicalUrl
-				? canonicalUrl
-				: getExperienceUrl({ store, params: query }),
-			metaDescription: getMetaDescription({ store, params: query }),
-			metaTagString: getMetaTags({ store, params: query }),
-			isNoIndex: isProductNoIndex,
-			scripts,
-			currentUrl,
-		},
-		isBot,
-		countryCode,
-	};
 };
 
 const ProductPage = connectProductPage(ProductPageElements);

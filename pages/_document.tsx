@@ -63,6 +63,17 @@ class MyDocument extends Document {
 	static async getInitialProps(ctx: any) {
 		const { store, req, query, pathname } = ctx;
 		const { lang } = query;
+		const isServer = !!req;
+		// Only import dd-trace on server-side to avoid client bundle bloat
+		const tracer = isServer ? require('dd-trace') : null;
+		// Get the active span (automatic HTTP request trace) to attach our custom spans to it
+		const activeSpan = tracer ? tracer.scope().active() : null;
+		const parentSpan = tracer
+			? tracer.startSpan('_document_getInitialProps', {
+					childOf: activeSpan,
+			  })
+			: null;
+
 		const sheet = new ServerStyleSheet();
 		const originalRenderPage = ctx.renderPage;
 
@@ -74,6 +85,11 @@ class MyDocument extends Document {
 		).getApplication(appName);
 
 		try {
+			const renderPageSpan = parentSpan
+				? tracer.startSpan('render_page_with_styles', {
+						childOf: parentSpan,
+				  })
+				: null;
 			ctx.renderPage = () =>
 				originalRenderPage({
 					enhanceApp: (App: any) => (props: any) =>
@@ -83,6 +99,13 @@ class MyDocument extends Document {
 			const host = getHost(store.getState());
 			const favicon = getWhiteLabelFaviconUrl(48); // Default favicon for whitelabels/MBs
 			const initialProps = await Document.getInitialProps(ctx);
+			renderPageSpan?.finish();
+
+			const gatherStylesSpan = parentSpan
+				? tracer.startSpan('gather_style_elements', {
+						childOf: parentSpan,
+				  })
+				: null;
 			let stylesElement = (
 				<>
 					{initialProps.styles}
@@ -91,6 +114,7 @@ class MyDocument extends Document {
 					{getBreakpointResponsiveStyleElement()}
 				</>
 			);
+			gatherStylesSpan?.finish();
 
 			return {
 				...initialProps,
@@ -103,6 +127,7 @@ class MyDocument extends Document {
 			};
 		} finally {
 			sheet.seal();
+			parentSpan?.finish();
 		}
 	}
 

@@ -1,6 +1,7 @@
 import { notify } from 'Components/common/notify';
 
 import { sendCoralogixLog } from 'Utils/coralogix/log';
+import { isServer } from 'Utils/envUtils';
 import { getBaseRequestOptions } from 'Utils/fetchUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
@@ -41,31 +42,45 @@ const shouldFetchCities = (state: any, currentUrl: string) => {
 	);
 };
 
-export const fetchCities = () => (dispatch: any, getState: any) => {
-	const state = getState();
-	const isDesktop = PlatformUtils.isDesktop();
-	const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
-	const currentLanguageCode = getCurrentLanguageCode(state);
+export const fetchCities =
+	(spanContext?: any) => (dispatch: any, getState: any) => {
+		const state = getState();
+		const isDesktop = PlatformUtils.isDesktop();
+		const platformParam = isDesktop ? 'DESKTOP' : 'WEB';
+		const currentLanguageCode = getCurrentLanguageCode(state);
 
-	const url = `${getApiCDNBaseUrlV2({
-		state,
-	})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
+		const url = `${getApiCDNBaseUrlV2({
+			state,
+		})}/api/v2/city/list/?platform=${platformParam}&language=${currentLanguageCode}`;
 
-	dispatch(requestCities());
-	const options = getBaseRequestOptions(state);
+		dispatch(requestCities());
+		const options = getBaseRequestOptions(state);
 
-	if (!shouldFetchCities(state, url)) return Promise.resolve();
+		if (!shouldFetchCities(state, url)) return Promise.resolve();
+		const tracer = isServer() ? require('dd-trace') : null;
+		const activeSpan = tracer?.scope()?.active();
 
-	return fetch(url, options)
-		.then(response => response.json())
-		.then(citiesList => dispatch(receiveCities(citiesList, url)))
-		.catch(err => {
-			dispatch(setAPIServerAPIStatus(url, err.status));
-			error(err);
-			dispatch(decrementAPICount());
-			notify.showNetworkError(err);
-		});
-};
+		return fetch(url, options)
+			.then(response => response.json())
+			.then(citiesList => {
+				const childSpan = activeSpan
+					? tracer?.startSpan('receive_cities_list', {
+							childOf: spanContext ?? activeSpan,
+					  })
+					: null;
+				try {
+					return dispatch(receiveCities(citiesList, url));
+				} finally {
+					childSpan?.finish();
+				}
+			})
+			.catch(err => {
+				dispatch(setAPIServerAPIStatus(url, err.status));
+				error(err);
+				dispatch(decrementAPICount());
+				notify.showNetworkError(err);
+			});
+	};
 
 export const fetchNearByCities =
 	// @ts-expect-error TS(7031): Binding element 'cityLatitude' implicitly has an '... Remove this comment to see the full error message

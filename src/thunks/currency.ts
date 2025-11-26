@@ -1,5 +1,6 @@
 import { notify } from 'Components/common/notify';
 
+import { isServer } from 'Utils/envUtils';
 import fetch from 'Utils/fetchWrapper';
 import { error } from 'Utils/logUtils';
 import { getApiCDNBaseUrlV2 } from 'Utils/urlUtils';
@@ -18,14 +19,19 @@ export const fetchCurrencies =
 		countryCode,
 		currencyFromUrl,
 		skipLocationBased = false,
+		spanContext,
 	}: {
 		cookieCurrency?: string;
 		countryCode?: string;
 		currencyFromUrl?: string;
 		skipLocationBased?: boolean;
+		spanContext?: any;
 	} = {}) =>
 	(dispatch: any, getState: any) => {
 		dispatch(requestCurrencies());
+		const tracer = isServer() ? require('dd-trace') : null;
+		const activeSpan = tracer?.scope()?.active();
+
 		const fetchCurrencyMap = () => {
 			const url = `${getApiCDNBaseUrlV2({
 				state: getState(),
@@ -34,7 +40,19 @@ export const fetchCurrencies =
 			return fetch(url)
 				.then(response => response.json())
 				.then(json => {
-					dispatch(receiveCurrencies({ currenciesList: json, url }));
+					const childSpan =
+						spanContext || activeSpan
+							? tracer?.startSpan('receive_currencies_list', {
+									childOf: spanContext ?? activeSpan,
+							  })
+							: null;
+					try {
+						return dispatch(
+							receiveCurrencies({ currenciesList: json, url }),
+						);
+					} finally {
+						childSpan?.finish();
+					}
 				})
 				.catch(err => {
 					dispatch(setAPIServerAPIStatus(url, err.status));
