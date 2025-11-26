@@ -50,6 +50,8 @@ export const initGlobalLocale = ({
 		localeCode = 'zh-cn';
 	} else if (localeCode === 'zh-hant') {
 		localeCode = 'zh-tw';
+	} else if (localeCode === 'no') {
+		localeCode = 'nb';
 	}
 	// Set language from dayJS
 	dayjs.locale(localeCode);
