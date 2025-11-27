@@ -61,14 +61,14 @@ export const fetchCities =
 		const activeSpan = tracer?.scope()?.active();
 
 		return fetch(url, options)
-			.then(response => {
+			.then(async response => {
 				const responseJsonChildSpan = tracer
 					? tracer?.startSpan('city_list_response_to_json', {
 							childOf: spanContext ?? activeSpan,
 					  })
 					: null;
 				try {
-					return response.json();
+					return await response.json();
 				} finally {
 					responseJsonChildSpan?.finish();
 				}
