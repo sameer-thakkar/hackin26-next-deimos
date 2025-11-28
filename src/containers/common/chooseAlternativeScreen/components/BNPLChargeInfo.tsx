@@ -26,6 +26,8 @@ export const container = css({
 	transition: 'transform 0.3s ease-out, opacity 0.3s ease-out',
 	opacity: 1,
 	color: 'core.grey.900',
+	zIndex: 2,
+	boxShadow: '0px -2px 6px rgba(0,0,0,0.1)',
 });
 
 export const containerHidden = css({
@@ -150,6 +152,8 @@ export const BNPLChargeInfo = ({
 				paddingBottom: 'space.16',
 				display: 'flex',
 				alignItems: 'center',
+				maxWidth: '49.5rem',
+				textWrap: 'wrap',
 			})}
 			data-qa-marker='bnpl-charge-info-container'
 		>
@@ -164,7 +168,7 @@ export const BNPLChargeInfo = ({
 			/>
 			<Text
 				as='p'
-				textStyle='ui.label.medium.heavy'
+				textStyle='ui.label.regular.heavy'
 				data-qa-marker='bnpl-charge-info-text'
 			>
 				{getBnplChargeInfoText()}
