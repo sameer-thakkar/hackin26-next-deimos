@@ -261,11 +261,7 @@ const ProductsNotFoundContainer = styled.div`
 `;
 
 const BreadCrumbContainer = styled.div`
-	margin: 0.5rem 0 0;
-
-	.bread-crumb-wrapper {
-		padding: 0 1.5rem;
-	}
+	margin: 0.5rem 1.5rem 0;
 `;
 
 const FeedSectionContainer = styled.div`

@@ -108,16 +108,39 @@ const CommonHeader = (props: any) => {
 	}, [isHomePage, isExperiencePage, isCityPage]);
 
 	useEffect(() => {
+		let rafId: number | null = null;
+		let lastScrollY = window.scrollY;
+		let ticking = false;
+
 		const checkIfAtTop = () => {
-			if (window.scrollY <= 0) {
-				setIsAtTop(true);
-			} else if (window.scrollY > 0 && isAtTop) {
-				setIsAtTop(false);
+			const scrollY = window.scrollY;
+			// Only update state if scroll position actually changed
+			if (scrollY !== lastScrollY) {
+				setIsAtTop(scrollY <= 0);
+				lastScrollY = scrollY;
+			}
+			ticking = false;
+		};
+
+		const handleScroll = () => {
+			if (!ticking) {
+				ticking = true;
+				// Use requestAnimationFrame for smooth throttling
+				rafId = requestAnimationFrame(checkIfAtTop);
 			}
 		};
-		window.addEventListener('scroll', checkIfAtTop);
 
-		return () => window.removeEventListener('scroll', checkIfAtTop);
+		// Check initial scroll position immediately
+		checkIfAtTop();
+
+		window.addEventListener('scroll', handleScroll, { passive: true });
+
+		return () => {
+			window.removeEventListener('scroll', handleScroll);
+			if (rafId !== null) {
+				cancelAnimationFrame(rafId);
+			}
+		};
 	}, []);
 
 	const desktopHeader = !shouldHideDesktopHeader({

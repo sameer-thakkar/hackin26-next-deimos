@@ -118,10 +118,11 @@ const StyledMobileHeader = styled.header<{
 		top: 0;
 		width: 100%;
 		height: 3.5rem;
-		background-color: ${({ $transparentBg }) =>
-			!$transparentBg && colors.WHITE};
-		background: ${({ $transparentBg, $isTravelGuidePage }) =>
-			!$isTravelGuidePage ? $transparentBg && transparentBgGradient : ''};
+		background: ${({ $transparentBg, $isTravelGuidePage }) => {
+			if ($isTravelGuidePage) return 'transparent';
+			if ($transparentBg) return transparentBgGradient;
+			return colors.WHITE;
+		}};
 		z-index: ${({ $currentPage }) =>
 			$currentPage === PAGE_TYPE.SEARCH_LIST ||
 			$currentPage === PAGE_TYPE.MANAGE_BOOKING
@@ -135,8 +136,12 @@ const StyledMobileHeader = styled.header<{
 		outline-width: ${({ $isAtTop, $transparentBg }) =>
 			$isAtTop || $transparentBg ? '0' : '1px'};
 		outline-style: solid;
-		transition: outline-width 0.1s cubic-bezier(0.7, 0, 0.3, 1);
-		box-shadow: ${({ $transparentBg }) => $transparentBg && 'none'};
+		transition: background 0.2s ease-out, outline-width 0.2s ease-out,
+			outline-color 0.2s ease-out, box-shadow 0.2s ease-out;
+		/* Optimize rendering performance */
+		will-change: background, outline-width;
+		box-shadow: ${({ $transparentBg }) =>
+			$transparentBg ? 'none' : undefined};
 
 		&.with-box-shadow {
 			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
