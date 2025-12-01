@@ -428,25 +428,33 @@ ProductPageElements.getInitialProps = async (ctx: any) => {
 			});
 
 		const getMetaScript = ({ store, params, localizedStrings }: any) => {
-			const product = getProduct(store.getState(), params.id);
-			const slots = getSlots(store.getState(), params.id);
-			const categoriesAndSubCategoriesInfo =
-				getCategoriesAndSubCategoriesInfo(store.getState(), {
-					cityCode: currentCityCode,
-					lang,
-				});
-
-			if (!product || !currentCity) {
-				return null;
-			}
-			return ProductPageElements.getMetaScript({
-				currentCity,
-				product,
-				lang: params.lang,
-				slots,
-				categoriesAndSubCategoriesInfo,
-				localizedStrings,
+			const getMetaScriptSpan = tracer?.startSpan('get_meta_script', {
+				childOf: parentSpan,
 			});
+			try {
+				const product = getProduct(store.getState(), params.id);
+				const slots = getSlots(store.getState(), params.id);
+				const categoriesAndSubCategoriesInfo =
+					getCategoriesAndSubCategoriesInfo(store.getState(), {
+						cityCode: currentCityCode,
+						lang,
+						parentSpan: getMetaScriptSpan?.context(),
+					});
+
+				if (!product || !currentCity) {
+					return null;
+				}
+				return ProductPageElements.getMetaScript({
+					currentCity,
+					product,
+					lang: params.lang,
+					slots,
+					categoriesAndSubCategoriesInfo,
+					localizedStrings,
+				});
+			} finally {
+				getMetaScriptSpan?.finish();
+			}
 		};
 
 		const isProductNoIndex = isNoIndex({

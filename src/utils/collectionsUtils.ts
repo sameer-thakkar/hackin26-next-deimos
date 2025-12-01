@@ -64,6 +64,8 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
+import { isServer } from './envUtils';
+
 type OwnPropsType = {
 	id?: string;
 	cityCode?: string;
@@ -75,6 +77,7 @@ type OwnPropsType = {
 	isOnCollectionPage?: boolean;
 	isOnTicketedSubCategoryPage?: boolean;
 	primaryCategory?: string | number;
+	parentSpan?: any;
 };
 
 export const mapStateToProps = (state: object, ownProps: OwnPropsType) => ({
@@ -145,110 +148,128 @@ export const getCategoriesAndSubCategoriesInfo = (
 		subCategoryCarousel,
 		lang,
 		isOnTicketedSubCategoryPage,
+		parentSpan,
 	} = ownProps;
-	let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
-	const cityId = getCityIdByCityCode(state, cityCode);
-	let categoriesAndSubCategoriesInfo = [];
+	const tracer = isServer() ? require('dd-trace') : null;
+	const activeSpan = tracer?.scope()?.active();
+	const getCategoriesAndSubCategoriesInfoSpan = tracer?.startSpan(
+		'get_categories_and_subcategories_info',
+		{
+			childOf: parentSpan ?? activeSpan,
+		},
+	);
+	try {
+		let categoriesByCityCode = getCategoriesInfoByCityCode(state, cityCode);
+		const cityId = getCityIdByCityCode(state, cityCode);
+		let categoriesAndSubCategoriesInfo = [];
 
-	if (isHeaderDropdown) {
-		categoriesAndSubCategoriesInfo.push({
-			name:
-				cityCode === GLOBAL_CITY_CODE
-					? strings?.TOP_ATTRACTION.GLOBAL
-					: strings?.formatString(
-							strings?.TOP_ATTRACTION.CITY,
-							state?.city?.citiesMap?.[cityCode]?.displayName,
-					  ),
-			id: ALL_COLLECTIONS,
-			isCategory: true,
-			as: getAllPlacesToVisitURL({ lang, cityCode }),
-			actualName: '',
-		});
-	}
-
-	if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
-		categoriesAndSubCategoriesInfo.push({
-			name: strings.CATEGORY_PAGE.ALL,
-			id: ALL_COLLECTIONS,
-			isCategory: true,
-			href: getTourListPageHref({ lang }),
-			as: getTourListPageAsPath({ lang, cityCode }),
-			actualName: '',
-		});
-	}
-
-	categoriesByCityCode &&
-		categoriesByCityCode.map((id: any) => {
-			const categoryInfoById = getCategoriesInfoById(state, id, cityCode);
-			const { name, subCategories, urlSlugs, displayName, heading } =
-				categoryInfoById || {};
-			const categoryUrlAsPath = getCategoryUrlAsPath({
-				urlSlugs,
-				lang,
-			});
-			const categoryUrlHref = getCategoryUrlHref({
-				id,
-				lang,
-				cityId,
-			});
+		if (isHeaderDropdown) {
 			categoriesAndSubCategoriesInfo.push({
-				actualName: name,
-				name: displayName || name,
-				id,
+				name:
+					cityCode === GLOBAL_CITY_CODE
+						? strings?.TOP_ATTRACTION.GLOBAL
+						: strings?.formatString(
+								strings?.TOP_ATTRACTION.CITY,
+								state?.city?.citiesMap?.[cityCode]?.displayName,
+						  ),
+				id: ALL_COLLECTIONS,
 				isCategory: true,
-				href: categoryUrlHref,
-				as: categoryUrlAsPath,
-				subCategories,
-				heading,
+				as: getAllPlacesToVisitURL({ lang, cityCode }),
+				actualName: '',
 			});
-			if (subCategoryCarousel) {
-				categoriesAndSubCategoriesInfo.push({
-					name: strings.CATEGORY_PAGE.ALL,
-					id: ALL_SUB_CATEGORIES,
-					isCategory: false,
-					href: categoryUrlHref,
-					as: categoryUrlAsPath,
-					categoryId: id,
-					actualName: '',
-				});
-			}
-			subCategories?.forEach((subCategory: any) => {
-				const subCategoryInfoById = getSubCategoriesInfoById(
+		}
+
+		if (isFilters && cityCode && cityCode !== GLOBAL_CITY_CODE) {
+			categoriesAndSubCategoriesInfo.push({
+				name: strings.CATEGORY_PAGE.ALL,
+				id: ALL_COLLECTIONS,
+				isCategory: true,
+				href: getTourListPageHref({ lang }),
+				as: getTourListPageAsPath({ lang, cityCode }),
+				actualName: '',
+			});
+		}
+
+		categoriesByCityCode &&
+			categoriesByCityCode.map((id: any) => {
+				const categoryInfoById = getCategoriesInfoById(
 					state,
-					subCategory,
+					id,
 					cityCode,
 				);
-				const { name, urlSlugs, displayName, heading } =
-					subCategoryInfoById || {};
-				const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
+				const { name, subCategories, urlSlugs, displayName, heading } =
+					categoryInfoById || {};
+				const categoryUrlAsPath = getCategoryUrlAsPath({
 					urlSlugs,
 					lang,
 				});
-				const subCategoryUrlHref = getSubCategoryUrlHref({
-					id: subCategory,
+				const categoryUrlHref = getCategoryUrlHref({
+					id,
 					lang,
 					cityId,
 				});
 				categoriesAndSubCategoriesInfo.push({
 					actualName: name,
 					name: displayName || name,
-					id: subCategory,
-					isCategory: false,
-					href: subCategoryUrlHref,
-					as: subCategoryUrlAsPath,
-					categoryId: id,
+					id,
+					isCategory: true,
+					href: categoryUrlHref,
+					as: categoryUrlAsPath,
+					subCategories,
 					heading,
 				});
+				if (subCategoryCarousel) {
+					categoriesAndSubCategoriesInfo.push({
+						name: strings.CATEGORY_PAGE.ALL,
+						id: ALL_SUB_CATEGORIES,
+						isCategory: false,
+						href: categoryUrlHref,
+						as: categoryUrlAsPath,
+						categoryId: id,
+						actualName: '',
+					});
+				}
+				subCategories?.forEach((subCategory: any) => {
+					const subCategoryInfoById = getSubCategoriesInfoById(
+						state,
+						subCategory,
+						cityCode,
+					);
+					const { name, urlSlugs, displayName, heading } =
+						subCategoryInfoById || {};
+					const subCategoryUrlAsPath = getSubCategoryUrlAsPath({
+						urlSlugs,
+						lang,
+					});
+					const subCategoryUrlHref = getSubCategoryUrlHref({
+						id: subCategory,
+						lang,
+						cityId,
+					});
+					categoriesAndSubCategoriesInfo.push({
+						actualName: name,
+						name: displayName || name,
+						id: subCategory,
+						isCategory: false,
+						href: subCategoryUrlHref,
+						as: subCategoryUrlAsPath,
+						categoryId: id,
+						heading,
+					});
+				});
 			});
-		});
 
-	if (isOnTicketedSubCategoryPage) {
-		categoriesAndSubCategoriesInfo = categoriesAndSubCategoriesInfo.filter(
-			({ id }) => id !== ALL_SUB_CATEGORIES,
-		);
+		if (isOnTicketedSubCategoryPage) {
+			categoriesAndSubCategoriesInfo =
+				categoriesAndSubCategoriesInfo.filter(
+					({ id }) => id !== ALL_SUB_CATEGORIES,
+				);
+		}
+
+		return categoriesAndSubCategoriesInfo;
+	} finally {
+		getCategoriesAndSubCategoriesInfoSpan?.finish();
 	}
-
-	return categoriesAndSubCategoriesInfo;
 };
 
 export const getSubCategoriesInfoByCategoryId = (
