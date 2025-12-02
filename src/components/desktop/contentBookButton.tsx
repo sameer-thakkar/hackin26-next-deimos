@@ -18,6 +18,7 @@ import {
 } from 'Utils/bookingFlowUtils';
 import {
 	checkIfMultiVariantComboProduct,
+	getAvailableVariants,
 	hasComboVariants,
 	hasMultipleAvailableVariants,
 } from 'Utils/productUtils';
@@ -164,13 +165,25 @@ const ContentBookButton = ({
 					!(product?.flowType === BOOKING_FLOW_TYPE.RESERVATION);
 
 				if (isRouteToBookingFlow) {
+					const isSingleOpenDatedVariant =
+						isTourGroupOpenDated(product) &&
+						!hasMultipleAvailableVariants(product);
+
+					const firstVariant = isSingleOpenDatedVariant
+						? getAvailableVariants(product)?.[0]
+						: null;
+
+					const variantId = firstVariant?.id ?? selectedVariantId;
+					const tourId = firstVariant?.tours?.[0]?.id;
+
 					setIsButtonLoading(true);
 					routeToBookingFlow(
 						id,
 						booking,
 						{
 							lang,
-							variantId: selectedVariantId,
+							variantId,
+							tourId,
 						},
 						true,
 						product,

@@ -969,11 +969,8 @@ export const getMobileFlowStage = (
 			: BOOKING_FLOW_SUBSTAGE.TIME;
 		flowStage = `${flowStage}/${subStage}`;
 	}
-	if (isOpenDatedProduct && !pax) {
-		flowStage = `${BOOKING_FLOW_STAGE.CHECKOUT}/${BOOKING_FLOW_SUBSTAGE.PAX}`;
-		if (hasMultipleAvailableVariants(product) && !(date || time || pax)) {
-			flowStage = BOOKING_FLOW_STAGE.SELECT;
-		}
+	if (isOpenDatedProduct && !(date || time || pax)) {
+		flowStage = BOOKING_FLOW_STAGE.SELECT;
 	}
 	return flowStage;
 };
@@ -1044,12 +1041,16 @@ export const routeToBookingFlow = (
 	product: any,
 	deviceType?: any,
 ) => {
-	const { lang } = selectionInfo;
+	const { lang, variantId, date, time, tourId } = selectionInfo;
 	const { route, pathname, query } = getRoutingInfo({
 		id,
 		booking,
 		validSelectionInfo: {
 			lang,
+			variantId,
+			date,
+			time,
+			tourId,
 		},
 		product,
 		deviceType: deviceType,
