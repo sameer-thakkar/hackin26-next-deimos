@@ -6,11 +6,7 @@ import Image from 'Components/common/image';
 
 import { strings } from 'Constants/strings';
 
-import {
-	CityCountryName,
-	CityDisplayName,
-	StyledCityCardContainer,
-} from './styles';
+import { CityCountryName, cityTitle, StyledCityCardContainer } from './styles';
 import type { TCityCardV2Props } from './types';
 
 const CityCard: React.FC<TCityCardV2Props> = ({
@@ -59,20 +55,17 @@ const CityCard: React.FC<TCityCardV2Props> = ({
 							width={180}
 							height={180}
 							density={2.1}
-							alt={displayName}
+							alt={''}
 						/>
 					</div>
 					<div className='city-bottom-wrapper'>
-						<div className='city-title'>
-							<Link href={pageHref} aria-label={displayText}>
-								<CityDisplayName
-									className='city-display-name'
-									onClick={e => e.stopPropagation()}
-								>
-									{displayText}
-								</CityDisplayName>
-							</Link>
-						</div>
+						<Link
+							href={pageHref}
+							aria-label={displayText}
+							className={cityTitle}
+						>
+							{displayText}
+						</Link>
 						<div className='city-tag-line'>
 							<CityCountryName className='city-country-name'>
 								{countryDisplayName}

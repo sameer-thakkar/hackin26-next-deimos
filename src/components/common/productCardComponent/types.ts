@@ -41,4 +41,5 @@ export type Props = {
 	showDescriptors?: boolean;
 	dataQAMarker?: string;
 	customHandleClick?: () => void;
+	isVisibleInCarousel?: boolean;
 };

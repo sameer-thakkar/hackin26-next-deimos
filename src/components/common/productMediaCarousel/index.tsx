@@ -50,6 +50,8 @@ type Props = {
 	priority?: boolean;
 	shouldDisablePointerEvents: boolean;
 	sectionDataPayload?: Record<string, any>;
+	ariaLabel?: string;
+	isVisibleInCarousel?: boolean;
 };
 
 const dotsLimit = 5;
@@ -68,6 +70,8 @@ const ProductCardMediaCarousel = ({
 	priority = false,
 	shouldDisablePointerEvents = false,
 	sectionDataPayload = {},
+	ariaLabel,
+	isVisibleInCarousel = true,
 }: Props) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const { isBot } = useSelector(state => ({
@@ -178,6 +182,8 @@ const ProductCardMediaCarousel = ({
 		<StyledContainer ref={containerRef}>
 			<Swiper
 				loop
+				hideFromFocusOrder={!isVisibleInCarousel}
+				slideFocusable={false}
 				swiperRef={slider}
 				paginationDots={isCardActive}
 				isTimed={!isDesktop}
@@ -196,6 +202,7 @@ const ProductCardMediaCarousel = ({
 						? productMediaSlidesWrapperOverrideStyles
 						: {}
 				}
+				ariaLabel={ariaLabel}
 			>
 				{productImages.map((image, i) =>
 					video?.url && i === 0 ? (

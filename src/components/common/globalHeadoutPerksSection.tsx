@@ -68,7 +68,7 @@ const StyledLogo = styled.div<{ $color: string }>`
 		margin-bottom: 1rem;
 	}
 `;
-const StyledTitle = styled.p`
+const StyledTitle = styled.h2`
 	${getFontDetailsByLabel(TYPE_LABELS.SUBHEADING_LARGE)}
 	color: ${colors.GREY_DS.G2};
 	margin-bottom: 0.25rem;
@@ -119,11 +119,18 @@ const WhyHeadoutSection = () => {
 		const containerEle = lottieContainerRef.current;
 		import('lottie-web').then(lottieWebInstance => {
 			for (let i = 0; i < (containerEle as any).children.length; i++) {
+				const perk = globalPerks[i];
 				const animation = lottieWebInstance.default.loadAnimation({
 					autoplay: false,
 					loop: true,
 					path: WHY_HEADOUT_LIST_DATA[i].url,
 					container: (containerEle as any).children[i].firstChild,
+					...(perk && {
+						rendererSettings: {
+							title: perk.title,
+							description: perk.text,
+						},
+					}),
 				});
 				lottieWebAnimations.current.push(animation);
 			}
@@ -166,7 +173,8 @@ const WhyHeadoutSection = () => {
 				>
 					<StyledLogo
 						$color={WHY_HEADOUT_LIST_DATA[index].color}
-						role='none'
+						role='presentation'
+						aria-hidden='true'
 					/>
 					<StyledTitle className={'block'}>{title}</StyledTitle>
 					<StyledText className={'block'}>{text}</StyledText>

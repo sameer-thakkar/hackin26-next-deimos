@@ -4,6 +4,7 @@ import { Text } from '@headout/eevee';
 import { css, cx } from '@headout/pixie/css';
 
 import useCaptureClickOutside from 'Hooks/useCaptureClickOutside';
+import { useFocusTrap } from 'Hooks/useFocusTrap';
 
 import { strings } from 'Constants/strings';
 
@@ -78,9 +79,16 @@ const LanguageCurrencyPicker = ({
 	languageCode,
 	location,
 	currencyCode,
+	isOpen = true,
 }: any) => {
 	const pickerRef = useRef(null);
 	useCaptureClickOutside(pickerRef, onCloseModal);
+
+	useFocusTrap(pickerRef, {
+		isActive: isOpen,
+		onEscape: onCloseModal,
+	});
+
 	return (
 		<div ref={pickerRef} className={container}>
 			<div

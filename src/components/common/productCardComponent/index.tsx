@@ -2,20 +2,23 @@ import React, {
 	forwardRef,
 	useCallback,
 	useEffect,
+	useId,
+	useMemo,
 	useRef,
 	useState,
 } from 'react';
 import { useSelector } from 'react-redux';
 import dynamic from 'next/dynamic';
+import Link from 'next/link';
 import { useRouter } from 'next/router';
 import classNames from 'classnames';
 import isEqual from 'lodash.isequal';
 
+import { ScreenReaderOnlyText } from '@headout/espeon/components/common/ScreenReaderOnlyText';
 import { StarRating } from '@headout/espeon/components/StarRating';
 
 import Conditional from 'Components/common/conditional';
 import L1Booster from 'Components/common/l1Booster';
-import LinkCTA from 'Components/common/linkCTA';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import PriceBlock from 'Components/common/priceBlock';
 import ProductCardMediaCarousel from 'Components/common/productMediaCarousel';
@@ -25,6 +28,7 @@ import { InstantConfirmationSvg } from 'Assets/svg/product';
 import useOnScreen from 'Hooks/useOnScreen';
 import { useProductCardContext } from 'Contexts/productCardContext';
 import { trackEvent } from 'Utils/analytics';
+import { getLocalisedPrice } from 'Utils/currencyUtils';
 import PlatformUtils from 'Utils/platformUtils';
 import {
 	getDescriptorByType,
@@ -35,6 +39,7 @@ import {
 } from 'Utils/productUtils';
 import {
 	getCity,
+	getCurrenciesMap,
 	getCurrentCityCode,
 	getCurrentLanguageCode,
 	getCurrentPage,
@@ -66,6 +71,8 @@ import RenderOneOf from '../renderOneOf';
 
 import {
 	CardContainer,
+	cardTitle,
+	cardWrapper,
 	Descriptor,
 	Descriptors,
 	L2Booster,
@@ -123,6 +130,7 @@ const ProductCardComponent = ({
 	showDescriptors = true,
 	dataQAMarker,
 	customHandleClick,
+	isVisibleInCarousel = true,
 }: Props) => {
 	const isDesktop = PlatformUtils.isDesktop();
 	const isSafari = PlatformUtils.isSafari(
@@ -135,6 +143,7 @@ const ProductCardComponent = ({
 			threshold: 0.5,
 		},
 	});
+	const screenReaderOnlyTextId = useId();
 	const { pathname, query } = router;
 	const { lang: paramLang } = query as { lang: string };
 
@@ -149,6 +158,7 @@ const ProductCardComponent = ({
 		pageType,
 		currentCityCode,
 		currentLang,
+		currenciesMap,
 	} = useSelector(state => {
 		let productCard = cardData ? cardData : getProductCard(state, id);
 		const productCityCode = productCard?.cityCode;
@@ -157,7 +167,7 @@ const ProductCardComponent = ({
 		const currentCityCode = getCurrentCityCode(state);
 		const currentPage = getCurrentPage(state);
 		const currentLang = getCurrentLanguageCode(state);
-
+		const currenciesMap = getCurrenciesMap(state);
 		if (transformProductCard) {
 			productCard = transformProductCard(productCard);
 		}
@@ -170,10 +180,26 @@ const ProductCardComponent = ({
 			currentCityCode,
 			currentPage,
 			currentLang,
+			currenciesMap,
 		};
 	});
 
 	const productCardUniqueIdentifier = `${parentIdentifier}-${id}`;
+
+	const {
+		name,
+		listingPrice,
+		averageRating,
+		primaryCollection,
+		productURL,
+		descriptors,
+		ratingCount,
+		media: { productImages },
+		microBrandsHighlight,
+		showRatings = true,
+		cityDisplayName,
+		subText,
+	} = productCard;
 
 	const handleIsActiveProductCard = useCallback(
 		(isActive: boolean) => {
@@ -244,11 +270,26 @@ const ProductCardComponent = ({
 		}
 	}, [isOnScreen, productCard, id]);
 
+	const productHref = useMemo(() => {
+		return (
+			productURL ||
+			getProductCardClickUrl({
+				productCard,
+				paramLang,
+				paramCity:
+					currentCityCode !== productCityCode &&
+					currentCityCode !== GLOBAL_CITY_CODE
+						? currentCityCode
+						: null,
+			})
+		);
+	}, [productURL, productCard, paramLang, currentCityCode, productCityCode]);
+
 	const handleClick = (e: any) => {
 		e.stopPropagation();
 		e.preventDefault();
 
-		const { productURL, clickEvent, id: tourId } = productCard;
+		const { productURL, clickEvent } = productCard;
 
 		clickEvent?.();
 		sendAnalyticsEvent();
@@ -342,33 +383,22 @@ const ProductCardComponent = ({
 			...sectionDataPayload,
 		});
 	};
-
-	const {
-		name,
-		listingPrice,
-		averageRating,
-		primaryCollection,
-		productURL,
-		descriptors,
-		ratingCount,
-		media: { productImages },
-		microBrandsHighlight,
-		showRatings = true,
-		cityDisplayName,
-		subText,
-	} = productCard;
 	const { l1Booster, l2Booster } = getProductBoosters({
 		productCard,
 		productCityDisplayName: cityDisplayName,
 		pageType,
 	});
-
-	let productUrl =
-		productURL ||
-		getProductCardClickUrl({
-			productCard,
-			paramLang,
-		});
+	const { currencyCode, finalPrice } = listingPrice;
+	const currency = currenciesMap?.[currencyCode];
+	const images = useMemo(() => {
+		return renderAllImages ? productImages : productImages.slice(0, 1);
+	}, [productImages, renderAllImages]);
+	const rating = useMemo(() => {
+		return parseInt(String(ratingCount).replace(/,/g, ''));
+	}, [ratingCount]);
+	const addOfferMetaData = useMemo(() => {
+		return !(isListPageUrl(pathname) || isCityPageUrl);
+	}, [pathname]);
 	const hasInstantConfirmation =
 		getDescriptorByType({
 			descriptorType: DESCRIPTORS.INSTANT_CONFIRMATION,
@@ -385,7 +415,6 @@ const ProductCardComponent = ({
 	const cashback = getProductCashback(productCard);
 	const hasDescriptors =
 		showDescriptors && !!listingPrice && hasInstantConfirmation;
-	const ratingsPresent = averageRating > 0 && ratingCount > 0 && showRatings;
 	const hasSpecialOffer =
 		!!listingPrice &&
 		productHasSpecialOffer({
@@ -394,178 +423,176 @@ const ProductCardComponent = ({
 	const isLttProduct = primaryCollection?.id === 167;
 
 	const hasSubtext = !!subText;
+	if (!currency) return null;
 
 	return (
-		<ProductCard
-			data-qa-marker={dataQAMarker}
-			ref={productCardRef}
-			className={classNames('product-card-wrap', className)}
-			highlighted={highlightedCard}
-			onClick={handleClick}
-			isComparisonTable={isComparisonTable}
-			fullWidthCards={fullWidthCards}
-			isTopPicks={isTopPicks}
-			verticalGapBetweenCard={verticalGapBetweenCard}
-			isProductPage={isProductPage}
-			data-unique-id={productCardUniqueIdentifier}
-			onTouchStart={handleTouchStart}
-			onTouchEnd={handleTouchEnd}
-			onTouchMove={handleTouchMove}
-			onMouseEnter={
-				isDesktop ? () => handleIsActiveProductCard(true) : undefined
-			}
-			onMouseLeave={
-				isDesktop ? () => handleIsActiveProductCard(false) : undefined
-			}
-			isCardShrinked={cardShrinked}
-		>
-			<Conditional if={highlightedCard}>
-				<StyledYourPickContainer>
-					<YourPickBadge />
-					<div className='your-pick-text'>
-						<YourPickStar />
-						<span className='block'>
-							{strings.PRODUCT_CARD.YOUR_PICK}
-						</span>
-					</div>
-				</StyledYourPickContainer>
-			</Conditional>
-			<CardContainer
-				className='product-card'
-				fullWidthCards={fullWidthCards}
-				isComparisonTable={isComparisonTable}
+		<>
+			<Link
+				href={productHref}
+				onClick={handleClick}
+				tabIndex={isVisibleInCarousel ? 0 : -1}
+				aria-hidden={!isVisibleInCarousel}
+				className={cardWrapper}
+				aria-labelledby={screenReaderOnlyTextId}
 			>
-				<RenderOneOf
-					positionalConditions={[
-						Boolean(l1Booster),
-						hasFreeCancellationBooster,
-					]}
-					noDefault
-				>
-					<L1Booster boosterText={l1Booster} />
-					<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
-				</RenderOneOf>
-				<Conditional if={hasSpecialOffer && isLttProduct}>
-					<L1Booster boosterText={'🤑 ' + strings.SPECIAL_OFFER} />
-				</Conditional>
-				<ProductImage
-					$fullWidthCards={fullWidthCards}
-					$carousel={carousel}
-					$isPinnedCard={isPinnedCard}
-					isTopPicks={isTopPicks}
+				<ProductCard
+					data-qa-marker={dataQAMarker}
+					ref={productCardRef}
+					className={classNames('product-card-wrap', className)}
+					highlighted={highlightedCard}
 					isComparisonTable={isComparisonTable}
-					className={'product-card-image'}
-					data-qa-marker='qaid-product-card-image'
-				>
-					<ProductCardMediaCarousel
-						isCardActive={isProductCardActive}
-						shouldDisablePointerEvents={!fullWidthCards}
-						images={
-							renderAllImages
-								? productImages
-								: productImages.slice(0, 1)
-						}
-						video={video}
-						width={327}
-						height={204}
-						id={id}
-						priority={priority}
-						sectionDataPayload={sectionDataPayloadFromProps}
-					/>
-				</ProductImage>
-				<ProductContent
-					hasDescriptors={hasDescriptors}
+					fullWidthCards={fullWidthCards}
 					isTopPicks={isTopPicks}
-					$hasSubtext={hasSubtext}
+					verticalGapBetweenCard={verticalGapBetweenCard}
+					isProductPage={isProductPage}
+					data-unique-id={productCardUniqueIdentifier}
+					onTouchStart={handleTouchStart}
+					onTouchEnd={handleTouchEnd}
+					onTouchMove={handleTouchMove}
+					{...(isDesktop && {
+						onMouseEnter: () => handleIsActiveProductCard(true),
+						onMouseLeave: () => handleIsActiveProductCard(false),
+						onFocus: () => handleIsActiveProductCard(true),
+						onBlur: () => handleIsActiveProductCard(false),
+					})}
+					isCardShrinked={cardShrinked}
 				>
-					<Conditional if={showBooster && l2Booster}>
-						<L2Booster>
-							<LSpan
-								data-qa-marker='qaid-l2-booster'
-								className='block l2-booster-label'
-							>
-								{l2Booster}
-							</LSpan>
-						</L2Booster>
-					</Conditional>
-					<StyledProductCardTitleWrapper
-						data-qa-marker='qaid-product-card-title'
-						$hasSubtext={hasSubtext}
-					>
-						<LinkCTA
-							as='anchor'
-							href={productUrl}
-							target='_blank'
-							rel='noopener noreferrer'
-							onClick={handleClick}
-							text={name}
-							underline={false}
-							prefetch={false}
-							heavy
-							size='large'
-						/>
-					</StyledProductCardTitleWrapper>
-
-					<Conditional if={hasDescriptors && !isTopPicks}>
-						<Descriptors data-qa-marker='qaid-product-card-descriptors'>
-							<Conditional if={hasInstantConfirmation}>
-								<Descriptor key={'instant-confirmation'}>
-									<InstantConfirmationSvg />
-									<LSpan className='descriptor-text'>
-										{strings.PPD_INSTANT_CONFIRMATION}
-									</LSpan>
-								</Descriptor>
-							</Conditional>
-						</Descriptors>
-					</Conditional>
-					<ProductRatingContainer
-						data-qa-marker='qaid-product-card-rating'
-						className='product-review-wrapper'
-						$isSafari={!!isSafari}
-					>
-						<Ratings>
-							<StarRating
-								rating={averageRating}
-								ratingCount={parseInt(
-									String(ratingCount).replace(/,/g, ''),
-								)}
-								size={'small'}
-								multipleStars={false}
-								lang={currentLang}
-								showNewLabel={!showRatings}
-								ratingLabelText={strings.CMN_NEW}
-							/>
-
-							<Conditional if={ratingsPresent}>
-								<span className='sr-only'>
-									Rated {averageRating} out of 5.0 from{' '}
-									{ratingCount} {strings.RATINGS.plural}.
+					<Conditional if={highlightedCard}>
+						<StyledYourPickContainer>
+							<YourPickBadge />
+							<div className='your-pick-text'>
+								<YourPickStar />
+								<span className='block'>
+									{strings.PRODUCT_CARD.YOUR_PICK}
 								</span>
-							</Conditional>
-						</Ratings>
-					</ProductRatingContainer>
-					<Conditional if={hasSubtext}>
-						<ProductSubText>{subText}</ProductSubText>
+							</div>
+						</StyledYourPickContainer>
 					</Conditional>
-
-					<PriceContainer
-						data-qa-marker='qaid-product-card-price'
-						$hasSubtext={hasSubtext}
+					<CardContainer
+						className='product-card'
+						fullWidthCards={fullWidthCards}
+						isComparisonTable={isComparisonTable}
 					>
-						<PriceBlock
-							listingPrice={listingPrice}
-							showSavings={true}
-							showBestDiscount
-							cashback={cashback}
-							addOfferMetaData={
-								!(isListPageUrl(pathname) || isCityPageUrl)
-							}
-							newDiscountTag={showUpdatedProductCard}
-						/>
-					</PriceContainer>
-				</ProductContent>
-			</CardContainer>
-		</ProductCard>
+						<RenderOneOf
+							positionalConditions={[
+								Boolean(l1Booster),
+								hasFreeCancellationBooster,
+							]}
+							noDefault
+						>
+							<L1Booster boosterText={l1Booster} />
+							<L1Booster boosterText={strings.PPD_FREE_CANCEL} />
+						</RenderOneOf>
+						<Conditional if={hasSpecialOffer && isLttProduct}>
+							<L1Booster
+								boosterText={'🤑 ' + strings.SPECIAL_OFFER}
+							/>
+						</Conditional>
+						<ProductImage
+							$fullWidthCards={fullWidthCards}
+							$carousel={carousel}
+							$isPinnedCard={isPinnedCard}
+							isTopPicks={isTopPicks}
+							isComparisonTable={isComparisonTable}
+							className={'product-card-image'}
+							data-qa-marker='qaid-product-card-image'
+						>
+							<ProductCardMediaCarousel
+								isVisibleInCarousel={isVisibleInCarousel}
+								isCardActive={isProductCardActive}
+								shouldDisablePointerEvents={!fullWidthCards}
+								images={images}
+								video={video}
+								width={327}
+								height={204}
+								id={id}
+								priority={priority}
+								sectionDataPayload={sectionDataPayloadFromProps}
+								ariaLabel={`${name} media`}
+							/>
+						</ProductImage>
+						<ProductContent
+							hasDescriptors={hasDescriptors}
+							isTopPicks={isTopPicks}
+							$hasSubtext={hasSubtext}
+						>
+							<Conditional if={showBooster && l2Booster}>
+								<L2Booster>
+									<LSpan
+										data-qa-marker='qaid-l2-booster'
+										className='block l2-booster-label'
+									>
+										{l2Booster}
+									</LSpan>
+								</L2Booster>
+							</Conditional>
+							<StyledProductCardTitleWrapper
+								data-qa-marker='qaid-product-card-title'
+								$hasSubtext={hasSubtext}
+							>
+								<span className={cardTitle}>{name}</span>
+							</StyledProductCardTitleWrapper>
+
+							<Conditional if={hasDescriptors && !isTopPicks}>
+								<Descriptors data-qa-marker='qaid-product-card-descriptors'>
+									<Conditional if={hasInstantConfirmation}>
+										<Descriptor
+											key={'instant-confirmation'}
+										>
+											<InstantConfirmationSvg />
+											<LSpan className='descriptor-text'>
+												{
+													strings.PPD_INSTANT_CONFIRMATION
+												}
+											</LSpan>
+										</Descriptor>
+									</Conditional>
+								</Descriptors>
+							</Conditional>
+							<ProductRatingContainer
+								data-qa-marker='qaid-product-card-rating'
+								className='product-review-wrapper'
+								$isSafari={!!isSafari}
+							>
+								<Ratings>
+									<StarRating
+										rating={averageRating}
+										ratingCount={rating}
+										size={'small'}
+										multipleStars={false}
+										lang={currentLang}
+										showNewLabel={!showRatings}
+										ratingLabelText={strings.CMN_NEW}
+									/>
+								</Ratings>
+							</ProductRatingContainer>
+							<Conditional if={hasSubtext}>
+								<ProductSubText>{subText}</ProductSubText>
+							</Conditional>
+
+							<PriceContainer
+								data-qa-marker='qaid-product-card-price'
+								$hasSubtext={hasSubtext}
+							>
+								<PriceBlock
+									listingPrice={listingPrice}
+									showSavings={true}
+									showBestDiscount
+									cashback={cashback}
+									addOfferMetaData={addOfferMetaData}
+									newDiscountTag={showUpdatedProductCard}
+								/>
+							</PriceContainer>
+						</ProductContent>
+					</CardContainer>
+				</ProductCard>
+			</Link>
+			<ScreenReaderOnlyText id={screenReaderOnlyTextId}>
+				{name}. Rated {averageRating} out of 5 from {ratingCount}{' '}
+				{strings.RATINGS.plural}. From{' '}
+				{getLocalisedPrice(finalPrice, currency)}
+			</ScreenReaderOnlyText>
+		</>
 	);
 };
 

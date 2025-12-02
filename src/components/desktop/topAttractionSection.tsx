@@ -73,6 +73,7 @@ type TopAttractionSectionProps = {
 	showCityNameInHeading?: boolean;
 	attractionsCountLimit?: number;
 	useSimilarCollections?: boolean;
+	ariaListLabel?: string;
 };
 
 const TopAttractionSection = ({
@@ -88,6 +89,7 @@ const TopAttractionSection = ({
 	showCityNameInHeading = true,
 	attractionsCountLimit,
 	useSimilarCollections = false,
+	ariaListLabel,
 }: TopAttractionSectionProps) => {
 	const attractionsCarouselRef = useRef<TSwiperRefActions>(null);
 	const { showLeftArrow, showRightArrow, onSlideChanged } = useSwiperArrows();
@@ -191,6 +193,8 @@ const TopAttractionSection = ({
 						attractionsCountLimit={attractionsCountLimit}
 						parentIdentifier={sectionIdentifier}
 						useSimilarCollections={useSimilarCollections}
+						pageHeading={pageHeading}
+						ariaListLabel={ariaListLabel}
 					/>
 				</TopAttractionSectionContainer>
 			</TopAttractionSectionWrapper>

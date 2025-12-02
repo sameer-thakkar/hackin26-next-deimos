@@ -2,6 +2,7 @@
 import styled from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
@@ -28,3 +29,15 @@ export const StyledCityCardContainer = styled.div`
 		margin: 0.625rem 1.5rem 1.5rem 0;
 	}
 `;
+
+export const cityTitle = css({
+	textStyle: 'ui.label.large.heavy',
+	color: 'semantic.text.grey.2',
+	_focusVisible: {
+		outlineColor: 'core.primary.purps',
+		outlineWidth: '[0.2rem]',
+		outlineStyle: 'solid',
+		boxShadow: 'none',
+		borderRadius: '[0.4rem]',
+	},
+});

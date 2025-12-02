@@ -5,6 +5,8 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Router from 'next/router';
 
+import { ScreenReaderOnlyText } from '@headout/espeon/components/common/ScreenReaderOnlyText';
+
 import Conditional from 'Components/common/conditional';
 import LSpan from 'Components/common/localizedTags/localizedSpan';
 import RenderOneOf from 'Components/common/renderOneOf';
@@ -51,6 +53,7 @@ import {
 	StyledUniversalSearchWrapper,
 	UniversalSearchResultsDropdown,
 } from './style';
+import { generateSearchAnnouncement } from './utils';
 
 const SearchResults = dynamic(() => import('Components/common/searchResults'), {
 	ssr: false,
@@ -85,6 +88,8 @@ const UniversalSearch = ({
 	const [hoveredItem, setHoveredItem] = useState(0);
 	const [shouldFetchClosebyCities, setShouldFetchClosebyCities] =
 		useState(false);
+	const [searchResultsAnnouncement, setSearchResultsAnnouncement] =
+		useState('');
 
 	const {
 		isFetchingResults,
@@ -286,10 +291,48 @@ const UniversalSearch = ({
 	const showSearchResultsPageLink =
 		universalInputValue && combinedSearchResults.length;
 	const noResultsFound =
-		universalInputValue &&
+		!universalInputValue.length &&
 		!isFetchingResults &&
 		!combinedSearchResults.length;
 	const isLeftLayout = searchLocation === SEARCH_LOCATION.LEFT;
+
+	// Update ARIA live region announcements for search results
+	useEffect(() => {
+		if (!isUniversalSearchInputFocused) {
+			setSearchResultsAnnouncement('');
+			return;
+		}
+
+		if (isFetchingResults && universalInputValue) {
+			setSearchResultsAnnouncement('Loading search results');
+			return;
+		}
+
+		const announcement = generateSearchAnnouncement({
+			showCloseByCities,
+			closeByCities,
+			showRecentSearches,
+			recentCitySearches,
+			universalInputValue,
+			noResultsFound,
+			combinedSearchResults,
+			maxResults: MAX_RESULTS_SEARCH_DROPDOWN,
+		});
+
+		if (announcement) {
+			setSearchResultsAnnouncement(announcement);
+		}
+	}, [
+		isUniversalSearchInputFocused,
+		isFetchingResults,
+		universalInputValue,
+		showCloseByCities,
+		showRecentSearches,
+		noResultsFound,
+		combinedSearchResults.length,
+		closeByCities?.length,
+		recentCitySearches?.length,
+	]);
 
 	if (!showCitiesList) return null;
 
@@ -336,15 +379,29 @@ const UniversalSearch = ({
 					/>
 					<CloseSVGIcon
 						onClick={handleClearInput}
+						role='button'
 						className={'search-helper-icon'}
 					/>
 				</RenderOneOf>
 			</StyledUniversalSearchWrapper>
 
+			{/* ARIA live region for announcing dynamic search result changes */}
+			<ScreenReaderOnlyText
+				props={{
+					'aria-live': 'polite',
+					'aria-atomic': true,
+					'aria-relevant': 'additions text',
+				}}
+			>
+				{searchResultsAnnouncement}
+			</ScreenReaderOnlyText>
+
 			<Conditional if={isUniversalSearchInputFocused}>
 				<UniversalSearchResultsDropdown
 					$leftLayout={isLeftLayout}
 					$isSearchFocused={isUniversalSearchInputFocused}
+					role='region'
+					aria-label='Search results'
 				>
 					<Conditional if={showCloseByCities}>
 						<SearchResults

@@ -45,6 +45,7 @@ type OwnProps = {
 	arrowIconTopPosition?: string;
 	sectionDataPayload?: Record<string, any>;
 	customHandleClick?: () => void;
+	ariaListLabel?: string;
 };
 
 const ProductCardList = ({
@@ -58,6 +59,7 @@ const ProductCardList = ({
 	arrowIconTopPosition = '50%',
 	sectionDataPayload = {},
 	customHandleClick,
+	ariaListLabel,
 }: OwnProps) => {
 	const isMobile = !PlatformUtils.isDesktop();
 	const cardClassName = productIds.length
@@ -118,6 +120,8 @@ const ProductCardList = ({
 				nextPrevControlPosY={arrowIconTopPosition}
 				isMobile={isMobile}
 				onChevronClick={handleSwiperArrowClick}
+				ariaLabel={ariaListLabel}
+				slideFocusable={false}
 			>
 				{productCardComponents}
 			</Swiper>

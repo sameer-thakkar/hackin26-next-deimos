@@ -81,7 +81,6 @@ const NavigationButtons = ({
 				disabled={!showLeftArrow}
 				onClick={prevSlide}
 				aria-label={strings.PREVIOUS}
-				aria-disabled={!showLeftArrow}
 				$size={size}
 			>
 				<LeftArrowSvg />
@@ -90,7 +89,6 @@ const NavigationButtons = ({
 				disabled={!showRightArrow}
 				onClick={nextSlide}
 				aria-label={strings.NEXT}
-				aria-disabled={!showRightArrow}
 				$size={size}
 			>
 				<RightArrowSvg />

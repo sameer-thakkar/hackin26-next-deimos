@@ -212,7 +212,7 @@ export const SubCategory = styled.a`
 	}
 `;
 
-export const Tab = styled.li<{
+export const Tab = styled.button<{
 	$isActive: boolean;
 	$isLast: boolean;
 	$isFirst: boolean;
@@ -227,6 +227,20 @@ export const Tab = styled.li<{
 	transition: all 0.7s ease;
 	position: relative;
 	padding-right: ${({ $isLast }) => ($isLast ? '' : '1.75rem')};
+	border: none;
+	background: transparent;
+	min-height: 2.0938rem;
+
+	&:focus-visible {
+		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS} !important;
+		outline-offset: -0.125rem;
+		border-radius: 0.25rem;
+		box-shadow: none;
+	}
+
+	&:focus {
+		outline: none;
+	}
 
 	.categoryText {
 		${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_MEDIUM)};
@@ -256,25 +270,6 @@ export const Tab = styled.li<{
 		.categoryText {
 			${getFontDetailsByLabel(TYPE_LABELS.UI_LABEL_REGULAR)}
 		}
-	}
-`;
-
-export const TabContentContainer = styled.button`
-	min-height: 2.0938rem;
-	display: flex;
-	align-items: center;
-	position: relative;
-	height: 100%;
-
-	&:focus-visible {
-		outline: 0.125rem solid ${colors.BRAND_COLORS.PURPS} !important;
-		outline-offset: -0.125rem;
-		border-radius: 0.25rem;
-		box-shadow: none;
-	}
-
-	&:focus {
-		outline: none;
 	}
 `;
 

@@ -151,6 +151,7 @@ const HomePage = ({
 				<CityCardList
 					renderImagesInServer
 					isHomePage
+					ariaLabel="Explore world's top destinations carousel. Use left and right arrow keys to navigate through destinations."
 					paramLang={lang}
 					citiesCarouselRef={citiesCarouselRef}
 					onSlideChanged={citiesSwiperProps.onSlideChanged}
@@ -180,9 +181,11 @@ const HomePage = ({
 					parentIdentifier={createSanitisedIdentifer(
 						strings.CTP_CFP_HEADOUT_PICKS.title,
 					)}
+					ariaListLabel="Headout's top recommendations carousel. Use left and right arrow keys to navigate through recommendations."
 				/>
 			</div>
 			<TopAttractionSection
+				ariaListLabel='Top Things To Do Worldwide carousel. Use left and right arrow keys to navigate through slides.'
 				lang={lang}
 				isGlobalHomePage
 				cityCode={GLOBAL_CITY_CODE}

@@ -53,6 +53,7 @@ const SocialMedia = ({
 		{
 			href: SOCIAL_LINKS.LINKEDIN_URL,
 			icon: <Icon svg={LinkedinFilled} key='linkedin' />,
+			label: 'Headout LinkedIn',
 		},
 		{
 			href:
@@ -60,18 +61,22 @@ const SocialMedia = ({
 					? SOCIAL_LINKS.INSTAGRAM_HEADOUT_DUBAI_URL
 					: SOCIAL_LINKS.INSTAGRAM_HEADOUT_URL,
 			icon: <Icon svg={InstagramFilled} key={'instagram'} />,
+			label: 'Headout Instagram',
 		},
 		{
 			href: SOCIAL_LINKS.YOUTUBE_URL,
 			icon: <Icon svg={YoutubeFilled} key={'youtube'} />,
+			label: 'Headout Youtube',
 		},
 		{
 			href: SOCIAL_LINKS.FB_URL,
 			icon: <Icon svg={FacebookFilled} key={'facebook'} />,
+			label: 'Headout Facebook',
 		},
 		{
 			href: SOCIAL_LINKS.TWITTER_URL,
 			icon: <Icon svg={XFilled} key={'twitter'} />,
+			label: 'Headout X (formerly Twitter)',
 		},
 	];
 
@@ -93,6 +98,7 @@ const SocialMedia = ({
 							href={item.href}
 							text=''
 							leadingIcon={item.icon}
+							aria-label={item.label}
 						/>
 					</li>
 				);

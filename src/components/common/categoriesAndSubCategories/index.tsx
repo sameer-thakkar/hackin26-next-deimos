@@ -2,7 +2,7 @@ import type { MouseEventHandler } from 'react';
 import React, { forwardRef, useMemo, useState } from 'react';
 import dynamic from 'next/dynamic';
 
-import { Box, Icon } from '@headout/eevee';
+import { Box, Icon, Text } from '@headout/eevee';
 import { getEntityIcon } from '@headout/onix/web/utils/index';
 
 import type { ICategoriesAndSubCategoriesProps } from 'Components/common/categoriesAndSubCategories/interface';
@@ -12,7 +12,6 @@ import {
 	StyledSubCategoryLinkCTA,
 	SubCategoriesContainer,
 	Tab,
-	TabContentContainer,
 	TabHighlight,
 } from 'Components/common/categoriesAndSubCategories/style';
 import Conditional from 'Components/common/conditional';
@@ -65,6 +64,68 @@ const CategoriesAndSubCategories = forwardRef<
 			setActiveCategory(id);
 		};
 
+		const handleKeyDown = (
+			event: React.KeyboardEvent,
+			categoryId: number,
+		) => {
+			const currentIndex = categoryAndSubcategoryArray.findIndex(
+				({ entityDetails }) => entityDetails.id === categoryId,
+			);
+			let nextIndex = currentIndex;
+
+			switch (event.key) {
+				case 'ArrowLeft':
+					event.preventDefault();
+					nextIndex =
+						(currentIndex -
+							1 +
+							categoryAndSubcategoryArray.length) %
+						categoryAndSubcategoryArray.length;
+					break;
+				case 'ArrowRight':
+					event.preventDefault();
+					nextIndex =
+						(currentIndex + 1) % categoryAndSubcategoryArray.length;
+					break;
+				case 'Home':
+					event.preventDefault();
+					nextIndex = 0;
+					break;
+				case 'End':
+					event.preventDefault();
+					nextIndex = categoryAndSubcategoryArray.length - 1;
+					break;
+				case 'Enter':
+				case ' ': // Space key
+					event.preventDefault();
+					const { entityDetails } =
+						categoryAndSubcategoryArray[currentIndex];
+					trackClickCategory(entityDetails.actualName as string);
+					changeActiveCategory(+entityDetails.id);
+					return;
+				default:
+					return;
+			}
+
+			// Focus and activate the next tab
+			const nextTab = categoryAndSubcategoryArray[nextIndex];
+			if (nextTab) {
+				const { entityDetails } = nextTab;
+				trackClickCategory(entityDetails.actualName as string);
+				changeActiveCategory(+entityDetails.id);
+
+				// Focus the next tab element
+				setTimeout(() => {
+					const nextTabElement = document.querySelector(
+						`[data-tab-id="${entityDetails.id}"]`,
+					) as HTMLElement;
+					if (nextTabElement) {
+						nextTabElement.focus();
+					}
+				}, 0);
+			}
+		};
+
 		const getCategoryTabs = (): React.ReactNode[] => {
 			const lastIndex = categoryAndSubcategoryArray.length - 1;
 
@@ -75,45 +136,57 @@ const CategoriesAndSubCategories = forwardRef<
 						entityId: id,
 						isCategory: true,
 					});
-					const onClick: MouseEventHandler<HTMLLIElement> = () => {
+					const onClick: MouseEventHandler<
+						HTMLButtonElement
+					> = () => {
 						trackClickCategory(actualName as string);
 						changeActiveCategory(+id);
 					};
 					const title = city ? heading : name;
+					const isActive = activeCategory === id;
+					const tabPanelId = `tabpanel-${id}`;
 
 					return (
 						<Tab
-							$isActive={activeCategory === id}
+							$isActive={isActive}
 							onClick={onClick}
+							onKeyDown={event => handleKeyDown(event, +id)}
 							role='tab'
-							aria-selected={
-								activeCategory === id ? 'true' : 'false'
-							}
+							aria-selected={isActive}
+							aria-controls={tabPanelId}
+							id={`tab-${id}`}
+							tabIndex={0}
+							data-tab-id={id}
 							key={id}
 							$isLast={index === lastIndex}
 							$isFirst={index === 0}
+							aria-label={`${title} category`}
 						>
-							<TabContentContainer>
-								<Box
-									marginRight={'space.4'}
-									color={
-										activeCategory === id
-											? 'semantic.icon.primary'
-											: 'semantic.icon.grey.1'
-									}
-								>
-									<Icon
-										svg={catIcon}
-										width={isMobile ? 14 : 18}
-										height={isMobile ? 14 : 18}
-										ariaLabel={title!}
-									/>
-								</Box>
-								<span className='categoryText'>{title}</span>
-								<Conditional if={activeCategory === id}>
-									<TabHighlight />
-								</Conditional>
-							</TabContentContainer>
+							<Box
+								marginRight={'space.4'}
+								color={
+									isActive
+										? 'semantic.icon.primary'
+										: 'semantic.icon.grey.1'
+								}
+							>
+								<Icon
+									svg={catIcon}
+									width={isMobile ? 14 : 18}
+									height={isMobile ? 14 : 18}
+									ariaLabel=''
+								/>
+							</Box>
+							<Text
+								as='span'
+								className='categoryText'
+								aria-hidden='true'
+							>
+								{title}
+							</Text>
+							<Conditional if={isActive}>
+								<TabHighlight />
+							</Conditional>
 						</Tab>
 					);
 				},
@@ -132,6 +205,11 @@ const CategoriesAndSubCategories = forwardRef<
 						nextPrevControlSize='small'
 						nextPrevControlPosX='0.3rem'
 						isMobile={isMobile}
+						slideFocusable={false}
+						hideFromFocusOrder
+						role='tablist'
+						ariaRoleDescription=''
+						ariaLabel='Browse themes'
 					>
 						{getCategoryTabs()}
 					</Swiper>
@@ -166,6 +244,9 @@ const CategoriesAndSubCategories = forwardRef<
 								<SubCategoriesContainer
 									className={subcategoryContainerClassName}
 									$isActive={activeCategory === categoryId}
+									role='tabpanel'
+									id={`tabpanel-${categoryId}`}
+									aria-labelledby={`tab-${categoryId}`}
 									key={`sub_cat_${categoryId}`}
 								>
 									{subCategories &&

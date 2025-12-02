@@ -26,7 +26,7 @@ import { strings } from 'Constants/strings';
 import colors from 'Static/typography/colors';
 import TYPE_LABELS from 'Static/typography/labels';
 
-const StyledPickerItem = styled.div<{ $isActive: boolean }>`
+const StyledPickerItem = styled.button<{ $isActive: boolean }>`
 	padding: 0.5rem;
 	width: 100%;
 	max-width: 235px;

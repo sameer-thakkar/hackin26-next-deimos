@@ -75,7 +75,9 @@ const RecentlyViewedListWrapper = ({
 		slidesToScrollBy: elementsToSlide,
 		swiperRef: recentlyViewedCarouselRef,
 		nextPrevControls: 'hide',
-		onSlideChanged,
+		onSlideChanged: onSlideChanged,
+		ariaLabel: `Continue booking carousel. Use left and right arrow keys to navigate through experiences.`,
+		slideFocusable: false,
 	};
 
 	const handlePrev = () => {

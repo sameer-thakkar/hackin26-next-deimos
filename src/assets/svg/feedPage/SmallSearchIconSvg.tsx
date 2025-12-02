@@ -8,6 +8,7 @@ export const SmallSearchIconSvg = (props: any) => {
 			height='24'
 			fill='none'
 			viewBox='0 0 24 24'
+			aria-hidden='true'
 			{...props}
 		>
 			<path

@@ -63,6 +63,13 @@ export const getPageDataFromLocation = (state: any, location: any) => {
 			const cityCode = getCityCodeFromCityId({ state, cityId });
 			return getSubCategoriesInfoById(state, subCategoryId, cityCode);
 		}
+		case NEXT_LOCATION_PAGE_PATH.HOME_PAGE: {
+			return {
+				supportedLanguages: state?.languageStore?.languages?.map(
+					(language: any) => language?.code?.toUpperCase(),
+				),
+			};
+		}
 	}
 	return null;
 };

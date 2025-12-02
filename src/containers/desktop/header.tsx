@@ -1136,6 +1136,7 @@ class HeaderElements extends React.Component<
 											this.setShowLanguageDropdown()
 										}
 										primaryText={`${languageText} / ${currency}`}
+										aria-label={`Language and Currency - ${languageText} / ${currency}`}
 										size='small'
 										state='default'
 										variant={
@@ -1151,6 +1152,8 @@ class HeaderElements extends React.Component<
 												? languageCurrencySelectorDarkStylesOverride
 												: languageCurrencySelectorLightStylesOverride
 										}
+										aria-haspopup='listbox' // tells screen readers this triggers a dropdown
+										aria-expanded={showLanguageDropdown}
 									/>
 									<CurrencyDisclaimerTooltip />
 									<DropdownContainer
@@ -1165,6 +1168,7 @@ class HeaderElements extends React.Component<
 											paramLang={paramLang}
 											languageCode={languageCode}
 											currencyCode={currency}
+											isOpen={showLanguageDropdown}
 											onCloseModal={() =>
 												this.setShowLanguageDropdown(
 													false,

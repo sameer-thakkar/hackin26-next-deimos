@@ -54,6 +54,7 @@ type CityCardListElementsProps = {
 	requestCities?: (...args: any[]) => any;
 	citiesCarouselRef?: MutableRefObject<TSwiperRefActions>;
 	onSlideChanged?: (props: TSwiperSlideChangedCbProps) => void;
+	ariaLabel?: string;
 };
 
 class CityCardListElements extends Component<CityCardListElementsProps> {
@@ -83,6 +84,7 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			isNearByCitiesSection,
 			citiesCarouselRef,
 			onSlideChanged,
+			ariaLabel,
 		} = this.props;
 		const cityCodesToShow = preCalculatedCityCodes
 			? preCalculatedCityCodes
@@ -118,6 +120,8 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			swiperRef: citiesCarouselRef,
 			nextPrevControls: hideArrows ? 'hide' : 'show',
 			onSlideChanged,
+			ariaLabel,
+			slideFocusable: false,
 		};
 
 		return (

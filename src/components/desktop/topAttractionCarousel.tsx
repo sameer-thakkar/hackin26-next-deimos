@@ -33,6 +33,8 @@ interface ITopAttractionCarouselElement {
 	attractionsCountLimit?: number;
 	parentIdentifier?: string;
 	useSimilarCollections?: boolean;
+	pageHeading?: string;
+	ariaListLabel?: string;
 }
 
 const topAttractionsCarouselWrapperStyles = css({
@@ -51,6 +53,8 @@ const TopAttractionCarouselElement = ({
 	attractionsCountLimit,
 	parentIdentifier,
 	useSimilarCollections = false,
+	pageHeading,
+	ariaListLabel,
 }: ITopAttractionCarouselElement) => {
 	const isCardsArrowsRequired = collectionIds.length > 6;
 	let collectionCards = collectionIds
@@ -81,6 +85,8 @@ const TopAttractionCarouselElement = ({
 		swiperRef: attractionsCarouselRef,
 		nextPrevControls: hideArrows ? 'hide' : 'show',
 		onSlideChanged: onSlideChanged,
+		ariaLabel: ariaListLabel ?? pageHeading,
+		slideFocusable: false,
 	};
 
 	const containerClass = cx(

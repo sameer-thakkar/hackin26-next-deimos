@@ -111,13 +111,9 @@ const CollectionCard = ({
 						aria-label={displayName}
 						target='_blank'
 						onClick={e => e.preventDefault()}
+						className='collection-name'
 					>
-						<LSpan
-							className='collection-name'
-							onClick={e => e.stopPropagation()}
-						>
-							{displayName}
-						</LSpan>
+						{displayName}
 					</Link>
 				</CollectionName>
 

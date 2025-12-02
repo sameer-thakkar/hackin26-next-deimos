@@ -1,8 +1,9 @@
 /* eslint-disable-next-line no-restricted-imports */
-import styled, { css } from 'styled-components';
+import styled, { css as styledCss } from 'styled-components';
 
 import getFontDetailsByLabel from '@headout/aer/src/tokens/typography';
 import { COLORS } from '@headout/fresh-aer';
+import { css } from '@headout/pixie/css';
 
 import colors from 'Static/typography/colors';
 import fonts from 'Static/typography/fonts';
@@ -38,7 +39,7 @@ export const ProductCard = styled.div<{
 
 	${({ isCardShrinked }) =>
 		isCardShrinked &&
-		css`
+		styledCss`
 			transform: scale(0.96);
 		`}
 
@@ -66,7 +67,7 @@ export const ProductCard = styled.div<{
 
 	${({ highlighted }) =>
 		highlighted &&
-		css`
+		styledCss`
 			width: 100% !important;
 			padding: 0.75rem;
 			background-color: ${COLORS.BACKGROUND.FLOATING_PURPS};
@@ -333,3 +334,19 @@ export const StyledProductCardTitleWrapper = styled.div<{
 		word-break: break-word;
 	}
 `;
+
+export const cardTitle = css({
+	textStyle: 'ui.label.large.heavy',
+});
+
+export const cardWrapper = css({
+	_focusVisible: {
+		display: 'block',
+		outlineColor: 'core.primary.purps',
+		outlineWidth: '[0.2rem]',
+		outlineStyle: 'solid',
+		outlineOffset: '[-0.2rem]',
+		boxShadow: 'none',
+		borderRadius: '[0.4rem]',
+	},
+});
