@@ -30,6 +30,7 @@ import {
 	SORT_TYPE_RECENTLY_VIEWED,
 	UserProfileTypes,
 } from 'Constants/constants';
+import { EXPERIMENT_NAMES } from 'Constants/experiments';
 
 import type { MCartStore, MCrossSellRecommendations } from './crossSell/types';
 import { getCollectionListSortKey } from './collectionsUtils';
@@ -1426,4 +1427,24 @@ export const getProductFlowExperimentBucket = (
 	state: any,
 ): 'Control' | 'Treatment' | undefined => {
 	return state?.experiments?.experiments?.['product_flow_experiment'];
+};
+
+export type TProductBoostersExperimentBucket =
+	| 'Control'
+	| 'L1_Lifetime'
+	| 'L1_Monthly'
+	| 'L2_Lifetime'
+	| 'L2_Monthly'
+	| undefined;
+
+export const getProductBoostersExperimentBucket = (
+	state: any,
+): TProductBoostersExperimentBucket => {
+	return state?.experiments?.experiments[
+		EXPERIMENT_NAMES.PRODUCT_BOOSTERS_EXPERIMENT
+	];
+};
+
+export const getExperimentsLoading = (state: any): boolean => {
+	return state?.experiments?.isLoading ?? true;
 };

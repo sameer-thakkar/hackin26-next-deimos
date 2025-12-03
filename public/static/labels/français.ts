@@ -3634,6 +3634,10 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			'You’ll be matched with the best available guide. Meet some of them here.',
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
+	PRODUCT_BOOSTERS: {
+		MONTHLY_BOOSTER: '{0} booked last month',
+		LIFETIME_BOOSTER: '{0} booked this',
+	},
 	PAY_NOW: {
 		HEADING: 'Payer maintenant avec',
 		BNPL_SAVED_CARD_TITLE:

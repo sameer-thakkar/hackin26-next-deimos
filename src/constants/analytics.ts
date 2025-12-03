@@ -255,6 +255,10 @@ export const ANALYTICS_PROPERTIES = {
 	PAYMENT_SDK_TYPE: 'Payment SDK Type',
 	SDK_NAME: 'SDK Name',
 	ERROR_MESSAGE: 'Error Message',
+	BOOSTERS_AVAILABLE: 'Boosters Available',
+	HAS_BOOSTER: 'Has Booster',
+	BOOSTER_TIMEFRAME: 'Booster Timeframe',
+	BOOSTER_VOLUME: 'Booster Volume',
 };
 
 export const ANALYTICS_EVENTS = {
@@ -678,6 +682,11 @@ export const PLATFORM_NAME = {
 	MOBILE: 'MWeb',
 };
 
+export const BOOLEAN_VALUES = {
+	TRUE: 'TRUE',
+	FALSE: 'FALSE',
+};
+
 export const SELECTED_PAYMENT_TIME_OPTIONS = {
 	RNPL: 'BNPL',
 	PAY_NOW: 'Pay now',
@@ -702,4 +711,5 @@ export const SORT_TYPE_LABELS = {
 
 export const EXPERIMENT_NAMES = {
 	PRODUCT_FLOW_EXPERIMENT: 'Product Flow Experiment',
+	PRODUCT_BOOSTERS_EXPERIMENT: 'Product Boosters Experiment',
 };

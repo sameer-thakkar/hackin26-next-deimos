@@ -43,6 +43,7 @@ import {
 	getCollectionCitiesRanking,
 	getCollectionReviews,
 	getCurrentCity,
+	getProductBoostersExperimentBucket,
 	getProductCard,
 	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
@@ -58,6 +59,7 @@ import {
 import {
 	BROADWAY_COLLECTION_ID,
 	COLLECTION_PAGE_SECTIONS,
+	DEFAULT_LANG,
 	LAZY_COMPONENT_SECTION_WRAPPER_PREFIX,
 	LTD_COLLECTION_ID,
 	PAGE_TYPE,
@@ -475,6 +477,10 @@ const CollectionsPage = ({
 		getProductFlowExperimentBucket(state),
 	);
 
+	const productBoostersExperimentVariant = useSelector(state =>
+		getProductBoostersExperimentBucket(state),
+	);
+
 	useEffect(() => {
 		if (productFlowExperimentVariant) {
 			trackEvent({
@@ -485,7 +491,16 @@ const CollectionsPage = ({
 					productFlowExperimentVariant,
 			});
 		}
-	}, [productFlowExperimentVariant]);
+		if (productBoostersExperimentVariant && lang === DEFAULT_LANG) {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.EXPERIMENT_VIEWED,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_NAME]:
+					EXPERIMENT_NAMES.PRODUCT_BOOSTERS_EXPERIMENT,
+				[ANALYTICS_PROPERTIES.EXPERIMENT_VARIANT]:
+					productBoostersExperimentVariant,
+			});
+		}
+	}, [productFlowExperimentVariant, productBoostersExperimentVariant, lang]);
 
 	const styles = collectionsPageRecipe({
 		isDesktop: true,
@@ -596,6 +611,7 @@ const CollectionsPage = ({
 								}
 								productCardPosition={index + 1}
 								disableRatingsLabel={!ratingsInfo.showLabel}
+								collectionId={id}
 							/>
 						))}
 					</SectionContainer>

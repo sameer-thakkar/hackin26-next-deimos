@@ -2522,4 +2522,8 @@ export const PL = {
 	singleTimeSingleVariantCard: {
 		availability: 'Ta aktywność jest dostępna tylko o tej godzinie',
 	},
+	PRODUCT_BOOSTERS: {
+		MONTHLY_BOOSTER: '{0} booked last month',
+		LIFETIME_BOOSTER: '{0} booked this',
+	},
 };

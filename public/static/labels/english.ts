@@ -3554,6 +3554,10 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 			'You’ll be matched with the best available guide. Meet some of them here.',
 		REVIEWS_SECTION_TITLE: 'Hear from our guests',
 	},
+	PRODUCT_BOOSTERS: {
+		MONTHLY_BOOSTER: '{0} booked last month',
+		LIFETIME_BOOSTER: '{0} booked this',
+	},
 	CURRENCY_TOOLTIP: "You're viewing prices in USD ($). Change currency here.",
 	MAP_INTERACTION_BLOCKING_OVERLAY_TEXT: 'Use two fingers to move the map',
 	PAYMENT_DUE: 'Payment due',

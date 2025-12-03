@@ -3289,3 +3289,5 @@ export const SUB_CATEGORY = {
 	PASSES: 'Passes',
 	SIM_WIFI: 'Wifi & SIM Cards',
 };
+
+export const MIN_BOOKINGS_FOR_PRODUCT_BOOSTERS = 100;

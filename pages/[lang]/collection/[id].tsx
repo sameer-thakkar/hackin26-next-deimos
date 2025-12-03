@@ -40,6 +40,7 @@ import {
 	getVideoScriptMeta,
 } from 'Utils/metaTagUtils';
 import { getPrismicSlicesFromApi } from 'Utils/prismicUtils';
+import { checkProductBoostersAvailability } from 'Utils/productBoostersUtils';
 import { getProductFeedSortKey } from 'Utils/productUtils';
 import { redirectTo } from 'Utils/redirectUtils';
 import {
@@ -48,7 +49,9 @@ import {
 	getCollectionCitiesRanking,
 	getCurrentCity,
 	getDeviceType,
+	getExperimentsLoading,
 	getPoiInfo,
+	getProductBoostersExperimentBucket,
 	getProductCard,
 	getProductIdListByCollectionId,
 	getProductListByParams,
@@ -95,11 +98,12 @@ import {
 	type Video,
 } from 'ReduxTypes/collection';
 
-import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import { ANALYTICS_PROPERTIES, BOOLEAN_VALUES } from 'Constants/analytics';
 import {
 	COLLECTION_PAGE_PRODUCT_CARD_COUNT,
 	COLLECTION_PAGE_SECTIONS,
 	COLLECTION_TYPE,
+	DEFAULT_LANG,
 	DEVICE_TYPE,
 	ENTERTAINMENT_COLLECTION_IDS,
 	LFC_SLICE_TYPES,
@@ -185,29 +189,40 @@ const CollectionsPage = (props: any) => {
 		prismicLongFormUID,
 		collectionType,
 		countryCode,
+		productIds = [],
 	} = props;
 	const { serverPrismicLongFormContent, ...pagePropsWithoutLFC } = props;
 	const { lang = 'en' } = query;
 
-	const { isDesktop, collectionInfo, currentCity, collectionRank } =
-		useSelector(state => {
-			const currentCity = getCurrentCity(state);
-			const citiesRanking: number[] = getCollectionCitiesRanking(
-				state,
-				currentCity.cityCode,
-			);
-			const collectionRank =
-				citiesRanking?.findIndex(
-					(rank: number) => rank === Number(id),
-				) || 0;
+	const {
+		isDesktop,
+		collectionInfo,
+		currentCity,
+		collectionRank,
+		productBoostersExperimentVariant,
+		experimentsLoading,
+	} = useSelector(state => {
+		const currentCity = getCurrentCity(state);
+		const citiesRanking: number[] = getCollectionCitiesRanking(
+			state,
+			currentCity.cityCode,
+		);
+		const collectionRank =
+			citiesRanking?.findIndex((rank: number) => rank === Number(id)) ||
+			0;
 
-			return {
-				isDesktop: getDeviceType(state) === DEVICE_TYPE.DESKTOP,
-				collectionInfo: getCollectionById(state, id),
-				currentCity,
-				collectionRank,
-			};
-		});
+		const productBoostersExperimentVariant =
+			getProductBoostersExperimentBucket(state);
+
+		return {
+			isDesktop: getDeviceType(state) === DEVICE_TYPE.DESKTOP,
+			collectionInfo: getCollectionById(state, id),
+			currentCity,
+			collectionRank,
+			productBoostersExperimentVariant,
+			experimentsLoading: getExperimentsLoading(state),
+		};
+	});
 
 	const prismicLongFormContent = useCSRLongform(
 		prismicLongFormUID,
@@ -219,7 +234,7 @@ const CollectionsPage = (props: any) => {
 	};
 
 	useEffect(() => {
-		if (id && collectionInfo) {
+		if (id && collectionInfo && !experimentsLoading) {
 			const {
 				id,
 				displayName,
@@ -262,7 +277,16 @@ const CollectionsPage = (props: any) => {
 
 			const isRankedInCity =
 				collectionType === ECollectionType.POI && collectionRank > 0;
-
+			const shouldEnableProductBoosters =
+				productBoostersExperimentVariant && lang === DEFAULT_LANG;
+			let boostersAvailable = false;
+			if (shouldEnableProductBoosters) {
+				boostersAvailable = checkProductBoostersAvailability(
+					id,
+					productIds,
+					productBoostersExperimentVariant,
+				);
+			}
 			let pageViewedDataPayload = {
 				'Layout Type': COLLECTION_TYPE.POI,
 				...(isRankedInCity && {
@@ -274,6 +298,11 @@ const CollectionsPage = (props: any) => {
 					}),
 				...(countryCode && {
 					[ANALYTICS_PROPERTIES.COUNTRY_CODE]: countryCode,
+				}),
+				...(shouldEnableProductBoosters && {
+					[ANALYTICS_PROPERTIES.BOOSTERS_AVAILABLE]: boostersAvailable
+						? BOOLEAN_VALUES.TRUE
+						: BOOLEAN_VALUES.FALSE,
 				}),
 			};
 
@@ -329,7 +358,7 @@ const CollectionsPage = (props: any) => {
 				...pageViewedDataPayload,
 			});
 		}
-	}, [id]);
+	}, [id, experimentsLoading]);
 
 	if (error) return <Error statusCode={statusCode} />;
 
@@ -797,6 +826,7 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		serverPrismicLongFormContent,
 		collectionBannerMedia,
 		collectionType,
+		productIds: productList.productIds,
 		helmetFunctions: {
 			title,
 			metaDescription,

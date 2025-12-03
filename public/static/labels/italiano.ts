@@ -3932,4 +3932,8 @@ export const IT = {
 		'Il pagamento programmato non è andato a buon fine.',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Evita che la prenotazione venga cancellata pagando prima del giorno <span class="emphasis">{0}, {1}</span>, ora locale.',
+	PRODUCT_BOOSTERS: {
+		MONTHLY_BOOSTER: '{0} booked last month',
+		LIFETIME_BOOSTER: '{0} booked this',
+	},
 };

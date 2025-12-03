@@ -24,18 +24,25 @@ import {
 	trackProductCardEvent,
 } from 'Utils/CollectionProductCardUtils';
 import { checkIsDexTGID } from 'Utils/dex/dexUtils';
+import { getProductBoosters } from 'Utils/productBoostersUtils';
 import { getProductCardClickUrl } from 'Utils/productUtils';
+import type { TProductBoostersExperimentBucket } from 'Utils/stateUtils';
 import {
 	getCity,
 	getCurrenciesMap,
 	getCurrentCityCode,
+	getProductBoostersExperimentBucket,
 	getProductCard,
 	getProductFlowExperimentBucket,
 } from 'Utils/stateUtils';
 
 import type { TCurrency } from 'ReduxTypes/generics';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	BOOLEAN_VALUES,
+} from 'Constants/analytics';
 import { PAGE_TYPE } from 'Constants/constants';
 import { VARIANTS } from 'Constants/experiments';
 import { strings } from 'Constants/strings';
@@ -65,6 +72,8 @@ interface Props {
 	disableRatingsLabel?: boolean;
 	enableProductFlowExperiment?: boolean;
 	isMultiVariantComboProduct?: boolean;
+	collectionId: number;
+	socialProofBoostersVariant?: TProductBoostersExperimentBucket;
 }
 
 const DATA_SECTION_MAP = {
@@ -103,6 +112,8 @@ const CollectionProductCardComponent = (props: Props) => {
 		disableRatingsLabel = false,
 		enableProductFlowExperiment = false,
 		isMultiVariantComboProduct = false,
+		collectionId,
+		socialProofBoostersVariant,
 	} = props;
 
 	let productCardInfo = productCardInfoProps;
@@ -128,6 +139,17 @@ const CollectionProductCardComponent = (props: Props) => {
 			eventName: ANALYTICS_EVENTS.EXPERIENCE_CARD_CLICKED,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
 			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
+			...(hasBooster !== undefined && {
+				[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
+					? BOOLEAN_VALUES.TRUE
+					: BOOLEAN_VALUES.FALSE,
+			}),
+			...(boosterTimeframe && {
+				[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
+			}),
+			...(boosterVolume && {
+				[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
+			}),
 		};
 
 		if (section) {
@@ -187,6 +209,17 @@ const CollectionProductCardComponent = (props: Props) => {
 			eventName: 'Product Card More Info Clicked',
 			[ANALYTICS_PROPERTIES.POSITION]: productCardPosition,
 			[ANALYTICS_PROPERTIES.TGID]: Number(productId),
+			...(hasBooster !== undefined && {
+				[ANALYTICS_PROPERTIES.HAS_BOOSTER]: hasBooster
+					? BOOLEAN_VALUES.TRUE
+					: BOOLEAN_VALUES.FALSE,
+			}),
+			...(boosterTimeframe && {
+				[ANALYTICS_PROPERTIES.BOOSTER_TIMEFRAME]: boosterTimeframe,
+			}),
+			...(boosterVolume && {
+				[ANALYTICS_PROPERTIES.BOOSTER_VOLUME]: boosterVolume,
+			}),
 		});
 		onInfoClick?.(productId);
 	};
@@ -267,6 +300,24 @@ const CollectionProductCardComponent = (props: Props) => {
 
 	const labels = useMemo(() => getProductCardLabels(), []);
 
+	const {
+		l1BoosterLabel,
+		l2BoosterLabel,
+		hasBooster,
+		boosterTimeframe,
+		boosterVolume,
+	} =
+		useMemo(
+			() =>
+				getProductBoosters(
+					collectionId,
+					productId,
+					socialProofBoostersVariant,
+					lang,
+				),
+			[collectionId, productId, socialProofBoostersVariant, lang],
+		) ?? {};
+
 	// if (!cityInfo) return null;
 
 	return (
@@ -300,6 +351,8 @@ const CollectionProductCardComponent = (props: Props) => {
 					? strings.DEX_AUDIOGUIDE.AI_GUIDE_BOOSTER_TEXT
 					: null
 			}
+			l1BoosterText={l1BoosterLabel}
+			l2BoosterText={l2BoosterLabel}
 		/>
 	);
 };
@@ -321,6 +374,8 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		productCardInfo.combo && productCardInfo.multiVariant;
 	const enableProductFlowExperiment =
 		getProductFlowExperimentBucket(state) === VARIANTS.SHOW_PRODUCT_FLOW;
+	const socialProofBoostersVariant =
+		getProductBoostersExperimentBucket(state);
 
 	return {
 		productCardInfo,
@@ -330,6 +385,7 @@ const mapStateToProps = (state: any, ownProps: any) => {
 		currenciesMap,
 		enableProductFlowExperiment,
 		isMultiVariantComboProduct,
+		socialProofBoostersVariant,
 	};
 };
 
