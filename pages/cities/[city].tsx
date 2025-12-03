@@ -248,13 +248,14 @@ CityPage.getInitialProps = async (ctx: any) => {
 	];
 
 	const prismicLongFormUID = `city-${cityCode}`;
+	const host = req ? req.headers.host : window.location.host;
 	if (isServer && isBot) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
-				currentUrl,
+				host,
 			}),
 		);
 	}

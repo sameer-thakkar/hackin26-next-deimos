@@ -28,9 +28,11 @@ export const LfcWrapper: React.FC<TLfcWrapperProps> = ({
 
 	const prismicLongFormUID = `city-${currentCityCode}`;
 	const fetcher = useCallback(async () => {
+		const host = window?.location?.host || '';
 		return getPrismicSlicesFromApi({
 			uid: prismicLongFormUID,
 			lang,
+			host,
 		});
 	}, [prismicLongFormUID, lang]);
 	const res = useFetchQuery([prismicLongFormUID], fetcher, {

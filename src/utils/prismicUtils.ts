@@ -10,6 +10,7 @@ import {
 import { PrismicClient } from '../../config/prismic-config';
 
 import { sendCoralogixLog } from './coralogix/log';
+import { isWhitelabel } from './hostUtils';
 
 class Stack extends Array {
 	peek() {
@@ -227,65 +228,98 @@ export const getPrismicSlicesForEntity = async ({
 	id: string;
 	lang: string;
 	req: any;
-}): Promise<SlicesData> =>
-	(await PrismicClient(req)
-		.getByUID(PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT, id?.toLowerCase(), {
-			// @ts-expect-error TS(7053): Element implicitly has an 'any' type because expre... Remove this comment to see the full error message
-			lang: PRISMIC_LOCALE_MAP[lang || 'en'] || PRISMIC_LOCALE_MAP.en,
-		})
-		.then(async (prismicDoc: Document) => {
-			if (!prismicDoc) return;
-			// @ts-ignore
-			const { data: categoryBody } = prismicDoc;
-			if (categoryBody && categoryBody.content_framework.id) {
+}): Promise<SlicesData> => {
+	try {
+		const client = PrismicClient(req);
+		const lowerId = id?.toLowerCase();
+		const prismicLang =
+			PRISMIC_LOCALE_MAP[
+				(lang as keyof typeof PRISMIC_LOCALE_MAP) || 'en'
+			] || PRISMIC_LOCALE_MAP.en;
+
+		// Use getAllByUIDs to query by UID
+		// Note: Prismic API intentionally matches historical slugs (e.g. 'untitled-document') to support redirects.
+		// We filter the results to find the exact UID match, avoiding false positives.
+		const response = await client.getAllByUIDs(
+			PRISMIC_CUSTOM_TYPES.HO_CATEGORY_CONTENT,
+			[lowerId],
+			{
+				lang: prismicLang,
+			},
+		);
+
+		// Find the document that exactly matches the requested UID
+		const prismicDoc = response?.find(
+			(doc: any) => doc.uid?.toLowerCase() === lowerId,
+		);
+
+		if (!prismicDoc) {
+			// Added log for datadog tracking
+			// eslint-disable-next-line no-console
+			console.error(
+				`[Prismic] Document not found for UID: ${lowerId} (lang: ${lang})`,
+			);
+			return {};
+		}
+
+		// @ts-ignore
+		const { data: categoryBody } = prismicDoc;
+
+		if (categoryBody && categoryBody.content_framework.id) {
+			const {
+				meta_description_override: metaDescriptionOverride,
+				meta_title_override: metaTitleOverride,
+				category_heading_override: entityHeadingOverride,
+				category_subtext_override: entitySubtextOverride,
+				lfc_suffix_override: lfcSuffixOverride,
+				use_accordion_as_faq_schema: wrapInFAQSchema,
+			} = categoryBody;
+			const contentFramework = await client.getByID(
+				categoryBody.content_framework.id,
+			);
+			let slices;
+			if (contentFramework) {
 				const {
-					meta_description_override: metaDescriptionOverride,
-					meta_title_override: metaTitleOverride,
-					category_heading_override: entityHeadingOverride,
-					category_subtext_override: entitySubtextOverride,
-					lfc_suffix_override: lfcSuffixOverride,
-					use_accordion_as_faq_schema: wrapInFAQSchema,
-				} = categoryBody;
-				const contentFramework = await PrismicClient(req).getByID(
-					categoryBody.content_framework.id,
-				);
-				let slices;
-				if (contentFramework) {
-					const {
-						data: { body: cfBody },
-					} = contentFramework;
-					slices = groupSlices(cfBody);
-				}
-				return {
-					slices,
-					metaDescriptionOverride,
-					metaTitleOverride,
-					entityHeadingOverride,
-					entitySubtextOverride,
-					lfcSuffixOverride,
-					wrapInFAQSchema,
-					id,
-				};
+					data: { body: cfBody },
+				} = contentFramework;
+				slices = groupSlices(cfBody);
 			}
-		})
-		.catch((error: any) => {
-			return { error };
-		})) || {};
+			return {
+				slices,
+				metaDescriptionOverride,
+				metaTitleOverride,
+				entityHeadingOverride,
+				entitySubtextOverride,
+				lfcSuffixOverride,
+				wrapInFAQSchema,
+				id,
+			};
+		}
+
+		return {};
+	} catch (error: any) {
+		return { error };
+	}
+};
 
 export const getPrismicSlicesFromApi = async ({
 	uid,
 	lang,
 	bypassCache = '',
+	host,
 }: {
 	uid: string;
 	lang: string;
 	bypassCache?: string;
-	currentUrl?: string;
+	host: string;
 }): Promise<SlicesData> => {
 	try {
+		// Use domain only if it's a whitelabel host, otherwise use relative path
 		const domain = process.env.NEXT_PUBLIC_BASE_URL;
+		const isWhitelabelHost = isWhitelabel({ host });
+		const baseUrl = isWhitelabelHost && domain ? domain : '';
 		const bypassCache̦Param = bypassCache ? '?bypassCache=true' : '';
-		const endPoint = `${domain}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
+		const endPoint = `${baseUrl}/feapi/prismic/${uid}/${lang}/${bypassCache̦Param}`;
 
 		const response = await fetch(endPoint);
 		const slices = await response.json();

@@ -244,7 +244,7 @@ const loadForDesktop = async (ctx: any) => {
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
-				currentUrl,
+				host,
 			}),
 		);
 	}
@@ -393,13 +393,14 @@ const loadForMobile = async (ctx: any) => {
 	// === LOAD PRISMIC LONGFORM CONTENT ===
 	let serverPrismicLongFormContent: any = {};
 	const prismicLongFormUID = `city-${cityCode}`;
+	const host = req ? req.headers.host : window.location.host;
 	if (isServer && isBot) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
-				currentUrl,
+				host,
 			})
 				.then(res => {
 					serverPrismicLongFormContent = res;

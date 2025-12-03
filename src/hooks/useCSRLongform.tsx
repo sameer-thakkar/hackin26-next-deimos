@@ -19,11 +19,12 @@ const useCSRLongform = (currentLFCUID: any, serverLFC: any) => {
 	useEffect(() => {
 		if (!currentLFCUID || serverLFC?.id === currentLFCUID) return;
 
+		const host = window?.location?.host || '';
 		getPrismicSlicesFromApi({
 			uid: currentLFCUID,
 			lang: lang as string,
 			bypassCache: bypassCache as string,
-			currentUrl: window?.location?.href,
+			host,
 		}).then(setLfcContent);
 	}, []);
 

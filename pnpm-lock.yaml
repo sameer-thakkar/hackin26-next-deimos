@@ -47,6 +47,9 @@ importers:
       '@next/bundle-analyzer':
         specifier: ^12.1.0
         version: 12.3.4
+      '@prismicio/client':
+        specifier: ^6.7.1
+        version: 6.9.0
       '@radix-ui/react-dropdown-menu':
         specifier: ^2.1.2
         version: 2.1.2(@types/react-dom@18.3.0)(@types/react@18.3.5)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
@@ -158,9 +161,6 @@ importers:
       plyr:
         specifier: ^3.7.8
         version: 3.7.8
-      prismic-javascript:
-        specifier: ^3.0.1
-        version: 3.0.2(encoding@0.1.13)
       prismic-reactjs:
         specifier: ^1.3.4
         version: 1.3.4(react@18.3.1)
@@ -2544,6 +2544,22 @@ packages:
 
   '@polka/url@1.0.0-next.25':
     resolution: {integrity: sha512-j7P6Rgr3mmtdkeDGTe0E/aYyWEWVtc5yFXtHCRHs28/jptDEWfaVOc5T7cblqy1XKPPfCxJc/8DwQ5YgLOZOVQ==, tarball: https://registry.npmjs.org/@polka/url/-/url-1.0.0-next.25.tgz}
+
+  '@prismicio/client@6.9.0':
+    resolution: {integrity: sha512-0vEjrywd65ivCa49WHly/c/DdxK2uEZ4w7Vg2ajrG8n7Q3RxQubO26AtGs0eJ2+jPjAnROI78iNS0f5qMBor5Q==, tarball: https://registry.npmjs.org/@prismicio/client/-/client-6.9.0.tgz}
+    engines: {node: '>=12.13.0'}
+
+  '@prismicio/helpers@2.3.9':
+    resolution: {integrity: sha512-p7Y1sG83A2YPZvptfAzuZA8xH1bdM2wGRjqSKW9Qa0rAnBq2OfVKRvwl9OMCZML4eLUMxSEUAEWRVSoKpQnJvA==, tarball: https://registry.npmjs.org/@prismicio/helpers/-/helpers-2.3.9.tgz}
+    engines: {node: '>=12.7.0'}
+
+  '@prismicio/richtext@2.1.5':
+    resolution: {integrity: sha512-Sf6iCsciPmfK3uQeFmeY9RTRSuhrCVzyU39OkiJ1VJn8O0531pKapGoWS+5WGxouJtE5+jGqV8L+L2mKP7NkXQ==, tarball: https://registry.npmjs.org/@prismicio/richtext/-/richtext-2.1.5.tgz}
+    engines: {node: '>=12.7.0'}
+
+  '@prismicio/types@0.2.9':
+    resolution: {integrity: sha512-1uhHnZTiGeCi+rmO507B8jtnUTCNetdgrC5sfZEw9zsCplfgBELt0+BN1RFsXWLbZbyvR9xzHcrJ87Ykqa8JZA==, tarball: https://registry.npmjs.org/@prismicio/types/-/types-0.2.9.tgz}
+    engines: {node: '>=12.7.0'}
 
   '@protobufjs/aspromise@1.1.2':
     resolution: {integrity: sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==, tarball: https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz}
@@ -7301,6 +7317,10 @@ packages:
     engines: {node: '>=4.0'}
     hasBin: true
 
+  imgix-url-builder@0.0.3:
+    resolution: {integrity: sha512-8Oc2Cn4+jF06sEfJcVPlWYfD2F6RjrwIMbk1xEzux8unoB5LsvFc/GL1BQ47HPaeE12ReX2nMUcjUslGYWLxHA==, tarball: https://registry.npmjs.org/imgix-url-builder/-/imgix-url-builder-0.0.3.tgz}
+    engines: {node: '>=12.7.0'}
+
   immediate@3.0.6:
     resolution: {integrity: sha512-XXOFtyqDjNDAQxVfYxuF7g9Il/IbWmmlQg2MYKOH8ExIT1qg6xc4zyS3HaEEATgs1btfzxq15ciUiY7gjSXRGQ==, tarball: https://registry.npmjs.org/immediate/-/immediate-3.0.6.tgz}
 
@@ -9912,10 +9932,6 @@ packages:
 
   prismic-helpers@1.0.3:
     resolution: {integrity: sha512-eGCSflFwsWeXe7BdqWWGjjoaq1SPr61Y55xIUkgYumKFmfJsK9TVcSkRp0rdwW0hGnnDSRvjJwIo2kkDwG7KxA==, tarball: https://registry.npmjs.org/prismic-helpers/-/prismic-helpers-1.0.3.tgz}
-
-  prismic-javascript@3.0.2:
-    resolution: {integrity: sha512-9RpituEVE/eZAlj+vUVy61z2IQJdL0zRYuy+IHdiUA7/37zoiCE/Z0AbI0zAWyi5UDXizgQ2TuQTLkOm62KGwA==, tarball: https://registry.npmjs.org/prismic-javascript/-/prismic-javascript-3.0.2.tgz}
-    deprecated: 'prismic-javascript has moved to @prismicio/client! No worries, you''re safe to stay on prismic-javascript but it will no longer receive updates nor fixes (excluding security ones). Upgrading to @prismicio/client should be seamless for most users, if any doubt check out the changelog: https://github.com/prismicio/prismic-javascript/releases or reach out to us on our community forum: https://community.prismic.io'
 
   prismic-reactjs@1.3.4:
     resolution: {integrity: sha512-f2k8VOC5p8F9QOS1DIfXgU9HBRQgoj3vpPIzbUlKo6PvEW+jbcJIN2MOCscuvgh7JDB2npUS3nHe4lhjbSRofA==, tarball: https://registry.npmjs.org/prismic-reactjs/-/prismic-reactjs-1.3.4.tgz}
@@ -15658,6 +15674,23 @@ snapshots:
       config-chain: 1.1.13
 
   '@polka/url@1.0.0-next.25': {}
+
+  '@prismicio/client@6.9.0':
+    dependencies:
+      '@prismicio/helpers': 2.3.9
+      '@prismicio/types': 0.2.9
+
+  '@prismicio/helpers@2.3.9':
+    dependencies:
+      '@prismicio/richtext': 2.1.5
+      '@prismicio/types': 0.2.9
+      imgix-url-builder: 0.0.3
+
+  '@prismicio/richtext@2.1.5':
+    dependencies:
+      '@prismicio/types': 0.2.9
+
+  '@prismicio/types@0.2.9': {}
 
   '@protobufjs/aspromise@1.1.2': {}
 
@@ -22254,6 +22287,8 @@ snapshots:
 
   image-size@0.6.3: {}
 
+  imgix-url-builder@0.0.3: {}
+
   immediate@3.0.6: {}
 
   immer@10.1.3: {}
@@ -25302,12 +25337,6 @@ snapshots:
   pretty-hrtime@1.0.3: {}
 
   prismic-helpers@1.0.3: {}
-
-  prismic-javascript@3.0.2(encoding@0.1.13):
-    dependencies:
-      cross-fetch: 3.1.8(encoding@0.1.13)
-    transitivePeerDependencies:
-      - encoding
 
   prismic-reactjs@1.3.4(react@18.3.1):
     dependencies:

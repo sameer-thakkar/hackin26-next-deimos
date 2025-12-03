@@ -696,11 +696,12 @@ CollectionsPage.getInitialProps = async (ctx: any) => {
 		!UNSUPPORTED_PRISMIC_COLLECTION_LFC_LANGUAGES.includes(lang);
 
 	if (shouldFetchPrismicLongFormContent) {
+		const host = req ? req.headers.host : window.location.host;
 		serverPrismicLongFormContent = await getPrismicSlicesFromApi({
 			uid: prismicLongFormUID,
 			lang,
 			bypassCache,
-			currentUrl,
+			host,
 		});
 	}
 

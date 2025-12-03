@@ -301,13 +301,14 @@ CategoryPage.getInitialProps = async (ctx: any) => {
 	);
 	const prismicLongFormUID =
 		cityCode === GLOBAL_CITY_CODE ? `glca-${id}` : `ca-${id}-${cityId}`;
+	const host = req ? req.headers.host : window.location.host;
 	if (isServer && !isUser) {
 		pagePromisesList.push(
 			getPrismicSlicesFromApi({
 				uid: prismicLongFormUID,
 				lang,
 				bypassCache,
-				currentUrl,
+				host,
 			}),
 		);
 	}
