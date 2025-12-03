@@ -388,7 +388,7 @@ const ProductCardComponent = ({
 		productCityDisplayName: cityDisplayName,
 		pageType,
 	});
-	const { currencyCode, finalPrice } = listingPrice;
+	const { currencyCode, finalPrice } = listingPrice ?? {};
 	const currency = currenciesMap?.[currencyCode];
 	const images = useMemo(() => {
 		return renderAllImages ? productImages : productImages.slice(0, 1);
@@ -423,7 +423,6 @@ const ProductCardComponent = ({
 	const isLttProduct = primaryCollection?.id === 167;
 
 	const hasSubtext = !!subText;
-	if (!currency) return null;
 
 	return (
 		<>
@@ -589,8 +588,10 @@ const ProductCardComponent = ({
 			</Link>
 			<ScreenReaderOnlyText id={screenReaderOnlyTextId}>
 				{name}. Rated {averageRating} out of 5 from {ratingCount}{' '}
-				{strings.RATINGS.plural}. From{' '}
-				{getLocalisedPrice(finalPrice, currency)}
+				{strings.RATINGS.plural}.
+				{finalPrice &&
+					currency &&
+					`From ${getLocalisedPrice(finalPrice, currency)}`}
 			</ScreenReaderOnlyText>
 		</>
 	);
