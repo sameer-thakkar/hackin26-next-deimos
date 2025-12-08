@@ -153,7 +153,7 @@ app.prepare().then(() => {
 	// @ts-expect-error TS(2304): Cannot find name 'server'.
 	server.get('/:lang/*', (req, res, next) => {
 		const lang = req?.params?.lang;
-		const UNSUPPORTED_LANGUAGE_CODES = ['ja', 'zh-hans', 'zh-hant'];
+		const UNSUPPORTED_LANGUAGE_CODES = ['zh-hant'];
 
 		if (UNSUPPORTED_LANGUAGE_CODES.includes(lang)) {
 			return res.sendStatus(404);

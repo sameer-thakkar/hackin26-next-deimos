@@ -3,87 +3,105 @@ import { ZH_HANS as ZH_HANS_AQUA } from '@headout/aqua/src/constants/labels/simp
 export const ZH_HANS = {
 	...ZH_HANS_AQUA,
 	OR: '或者',
-	AT: 'at',
-
+	AT: '于',
 	CTP_CFP_TOP_EXP_IN_CITY: {
-		title: '在{0}的最佳体验',
+		title: '顶级体验 {0}',
 	},
-
+	CITY_PAGE_TOP_EXP: '顶级体验',
+	CITY_PAGE_TOP_ATTR: '热门景点',
+	TOP_TRENDING_THINGS_TO_DO: '{0} 最受欢迎的活动',
+	ONE_EXP_TO_EXPLORE: '{0} 体验探索',
+	TOTAL_EXPS_TO_EXPLORE: '{0} 探索体验',
+	TOTAL_WAYS_TO_FALL_IN_LOVE_WITH_CITY: '{0} 爱上 {1}',
+	ONE_WAY_TO_FALL_IN_LOVE_WITH_CITY: '{0} 如何爱上 {1}',
+	CTP_CFP_RECENTLY_CHECKED: '您最近查看了',
 	CTP_CFP_HEADOUT_PICKS: {
 		title: 'Headout精选',
 	},
-
-	/* ************* Tourlist Page *************** */
-
-	// mobile categoryPage.jsx, image - https://imgur.com/MKkLkKK.jpg
 	CP_SORT_POPULARITY: '受欢迎度',
-
 	CP_PICKED_FOR_YOU: '我们的推荐',
 	CP_PRICE_LOW_HIGH: '价格 (从低到高)',
 	CP_PRICE_HIGH_LOW: '价格 (从高到低)',
 	CPEX_VIEW_ALL: '浏览所有体验',
-
-	// filters.jsx , image - https://imgur.com/YOtHkS2.jpg
 	CPF_TITLE: '筛选',
-
 	CPF_SORT_BY: '筛选条件',
 	CPF_PRICE_RANGE: '价格范围',
 	CPF_EVENT_TIME: '体验时间',
 	CPF_EVENT_DATE: '体验日期',
 	CPF_RESET: '清空选择',
-
-	// timeFilters.jsx, image - https://imgur.com/eMd94jf.jpg
 	CPTF_MORNING: '上午',
-
 	CPTF_NOON: '下午',
 	CPTF_EVE: '傍晚',
 	CPTF_NIGHT: '夜晚',
-
-	// Mobile Sticky Footer, image - https://imgur.com/jgvZWiO.jpg
+	TIME_ONWARDS: '{0} 以后',
+	FROM_TO_TIME: '{0} 至 {1}',
 	STICKY_FOOTER: {
 		HEADING: {
 			CITIES: '城市',
 			EXPLORE: '探索',
 			SEARCH: '搜索',
 			ACCOUNT: '帐户',
+			CATEGORIES: '分类',
+			GETHELP: '全天候获取帮助',
+			ACCEPTED_PAYMENTS: '我们接受',
 		},
 	},
-
 	CT_HEADER: '热门城市',
-	BBC_CTA_SELECT_DATE: '选择日期',
+	BBC_SAVE_DISCOUNT: '您可节省{0}%。',
+	BBC_CTA_SELECT_DATE: '选择一个日期',
 	BBC_CTA_PICK_DATE: '选择日期',
 	BBC_BEST_PRICE: '最优价格保障',
-
 	BBC_CASHBACK_INFO:
-		'预定成功后，您将得到{0}现金返还。 ' +
-		'返还的现金将以积分形式自动打入您的Headout账号,在后续预定时可直接使用。',
-
+		'预订此体验，您将获得{0} 现金返还。您的现金返还将自动存入您的 Headout 账户，并可用于今后在 Headout 的任何预订。',
 	BBC_LOGIN_INFO:
-		'您必须登入Headout账号以积分形式获取{0}现金返还。' +
-		' 该积分可在未来任何预定中使用。',
-
-	// contentBookButton.jsx
+		'注册即可获得{0} 现金返还，作为 Headout Credits 积分。使用它们可为您的下一次体验节省费用。永久有效。',
+	LAST_ENTRY: '最后一条',
+	CLOSED: '关闭',
+	OPERATING_HOURS: '工作时间',
+	SELECT_SCHEDULE: '选择时间表',
+	PRODUCT_CARD: {
+		CASHBACK: '{0} 现金返还',
+		SAVE: '保存{0}%',
+		YOUR_PICK: '您的选择',
+	},
 	CBB_CHECK_AVAIL: '查看有效期',
-
-	// supportcard.jsx, PPSC , pp-> Product page
+	CBB_BOOK_NOW: '立即预订',
 	PPSC_CONTACT_TITLE: '有任何疑问？',
-
 	PPSC_CONTACT_DESC: '请随时联系我们24小时客服',
 	PPHP_PITCH_1: '每月超过10万用户使用的可信赖平台',
 	PPHP_PITCH_2: '获享最优价格和当天可预定服务',
 	PPHP_PITCH_3: '探索超过1万多款体验',
-	PPHP_PITCH_4: '浏览认证评论和专业摄影',
-	RATINGS: { singular: '评分', plural: '评分' },
+	PPHP_PITCH_4: '浏览认证用户评价和专业摄影',
+	RATINGS: {
+		singular: '评分',
+		plural: '评分',
+	},
+	PPD_MOBILE_TICKET: '移动车票',
 	PPD_HOTEL_PICKUP: '酒店接送',
 	PPD_INSTANT_CONFIRMATION: '即刻确认',
 	PPD_SKIP_LINE: '免排队并节省时间',
 	FLEXIBLE_DURATION: '弹性参观时间',
-	PPD_FREE_CANCEL: '免费取消',
-	GET_CASHBACK: '多达{0}现金返还',
-
-	// productPage.jsx, PP
+	PPD_FLEXIBLE_DURATION: '按自己的节奏探索',
+	PPD_FLEXIBLE_DURATION_SUBTEXT: '选择进入时间，想待多久就待多久',
+	PPD_FREE_CANCEL: '可免费取消',
+	PPD_AUDIO_GUIDE: '音频指南',
+	PPD_AUDIO_GUIDE_SUBTEXT: '多语种语音导游为您带来更多体验',
+	PPD_GUIDED_TOUR: '导游',
+	PPD_RETURN_TRANSFERS: '包括接送服务',
+	PPD_MEALS_INCLUDED: '包括膳食',
+	PPD_MEALS_INCLUDED_SUBTEXT: '尽情享用丰盛的餐点，作为体验的一部分',
+	PPD_VALIDITY: '延长有效期',
+	PPD_GROUP_SIZE: '组员人数 {0}',
+	PPD_VIEW_TIMINGS: '查看时间',
+	PPD_OPEN_TODAY: '今天开放',
+	PPD_OPENS_TOMORROW: '明天开放',
+	PPD_OPENS_ON: '开放 {0}',
+	PPD_EXTENDED_VALIDITY: '{0} 之前随时访问，无需担心今天的约会',
+	GET_CASHBACK: '获取{0} 现金返还',
+	GET_CASHBACK_LONG: '预订此体验可获得{0} 现金返还',
+	GET_CASHBACK_HEADER: '将{0} 现金返还作为 Headout 积分',
+	GET_CASHBACK_INFO: '使用它们可在下次预订时节省更多费用',
 	PP_HEADING_HIGHLIGHTS: '亮点特色',
-
 	PP_HEADING_INCLUSIONS: '费用包含',
 	PP_HEADING_EXCLUSIONS: '费用不包含',
 	PP_HEADING_ADD_INFO: '附加信息',
@@ -92,164 +110,392 @@ export const ZH_HANS = {
 	PP_HEADING_MEETING_POINT: 'Location',
 	PP_LABEL_VIEW_GMAP: '使用谷歌地图查看',
 	PP_TRENDING: '正在流行',
-
-	// readMoreBox.jsx, PPRM
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_TRANSLATED:
+		'本页部分内容已自动翻译。',
+	PP_MACHINE_TRANSLATED_CALLOUT_HEADING_ORIGINAL: '本页内容为原文。',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_ORIGINAL: '查看英文原文',
+	PP_MACHINE_TRANSLATED_CALLOUT_CTA_TEXT_TRANSLATED: '请参阅 {0}',
+	PP_SCROLL_TO_TOP: '滚动到顶部',
 	PPRM_READ_MORE: '+ 阅读更多',
-
-	// reviewSection.jsx, image - https://imgur.com/bQPs06G.jpg
-	PPRS_RATINGS_AND_REVIEWS: '评分与评价',
-
+	PPRS_RATINGS_AND_REVIEWS: '评级与用户评价',
 	PPPR_SHOW_MORE_CTA: '查看更多评价',
-
+	PPRS_AGGREGATED_COUNTRIES:
+		'来自<strong>{0}</strong> 和<strong>以及{1} 国家的客人</strong> 都非常喜欢这种体验',
 	RATING_LEVEL: {
-		5: '精彩完美',
-		4: '非常好',
-		3: '一般',
-		2: '差劲',
-		1: '糟糕至极',
+		'1': '糟糕至极',
+		'2': '差劲',
+		'3': '一般',
+		'4': '非常好',
+		'5': '精彩完美',
 	},
-
-	// productBottomTrustInfo.jsx PBTI
+	REVIEW_COUNT: '{0} 用户评价',
+	SORT_BY: '筛选条件',
+	MOST_RELEVANT: '最相关',
+	RATING_HIGH_TO_LOW: '评级：从高到低',
+	RATING_LOW_TO_HIGH: '评级：从低到高',
+	APPLY: '申请',
+	RESET: '重置',
+	SEE_MORE: '查看更多',
+	SEE_LESS: '查看更少',
+	VIEW_ALL_IMAGES: '查看所有图片',
 	PBTI_TITLE_1: '百分之百支付保障',
-
 	PBTI_TITLE_2: '可信支付',
 	PBTI_TITLE_3: '有任何疑问？',
 	PBTI_TITLE_4: '随时随地预定',
-	PBTI_DESC_1: '接受所有主流银行卡和信用卡',
+	PBTI_DESC_1: '所有主要信用卡接受借记卡',
 	PBTI_DESC_2: '百分之百支付保护和最优价保障',
 	PBTI_DESC_3: '随时与我们的24小时当地专业客服联系或者浏览我们的常见问题页面',
 	PBTI_DESC_4: '下载手机App，获取手机App专项产品。',
-
-	// missingAnyInfo.jsx
 	YES: '是',
-
 	NO: '否',
 	PPMI_MISSING_ANY_INFO: '遗漏任何信息？',
 	PPMO_LET_US_KNOW: '如有任何遗漏，请与我们联系',
-
-	// image - https://imgur.com/AFMdJpF.jpg
-	// selectScreen.jsx
+	PPMI_CHAT: '聊天',
+	PPMI_THANKS: '感谢您的反馈。',
 	VP_TITLE_DATE: '活动日期',
-
 	VP_TITLE_SELECT_DATE: '选择一个日期',
 	VP_TITLE_TIME: '活动开始时间',
 	VP_TITLE_SHOWTIME: '选择秀场时间',
+	VP_TITLE_SELECT_TIME_SLOT: '选择时段',
 	VP_TITLE_SELECT_PREFERENCE: '选择您的偏好',
-
-	// dateButton.jsx
-	VPDB_TODAY: '今天',
-
-	VPDB_TOM: '明天',
-	VPSM_YOUR_SEATS: 'Select a seat',
-
-	VPSM_SEATS_SELECTED: {
-		SINGLE: '已选择{0}',
-		PLURAL: '一选择{0}',
+	VP_DATE_CHANGED: '选定日期已改为',
+	BOOKING_PAGE_TIME: {
+		HOUR: ' hr',
+		HOURS: ' hr',
+		MINUTE: ' 分钟',
+		MINUTES: ' 分钟',
 	},
-
+	SOLD_OUT: '售罄',
+	REMOVE: '移除',
+	VPDB_TODAY: '今天',
+	VPDB_TOM: '明天',
+	VPSM_YOUR_SEATS: '选择座位',
+	VPSM_SEATS_SELECTED: {
+		SINGLE: '{0} 已选座位',
+		PLURAL: '{0} 已选座位',
+	},
 	VPSM_SEAT_REMOVED: '座位已移除',
 	VPSM_ISI: '我们的智能系统将自动选择您意向区间的最佳位置。',
-
-	// horizontalDateList.jsx
 	HORIZONTAL_DATE_LIST: {
 		MORE_DATES: '更多日期',
-		FOOTNOTE: '所有价格在{0}内',
+		FOOTNOTE: '所有价格均以 {0}',
 		WHICH_DAY: '哪天?',
 	},
-
-	// timeListItem.jsx
 	VPTLI_ENTER_INFO: '可在运营时段内任意时间入场',
-
-	// priceInfo.jsx
-	VPPI_DISCOUNT: '{0}%折扣',
-
-	// tourItem.jsx
-	VPVI_TICKETS_LEFT: '仅剩{0}张门票',
-
+	VPPI_DISCOUNT: '{0}% OFF',
+	VPVI_TICKETS_LEFT: '仅剩{0} 门票',
 	VPVI_TICKET_LEFT: '仅剩1张门票',
 	VPVI_SELLING_FAST: '即将售罄！',
 	VPVI_NEXT_AVAIL: '下一个可预定时段为',
 	VPVI_FLEX_ENTRY: '灵活入场',
-
-	// tourUtils.js
-	VPVD_FIXED: '可使用期间： {0}',
-
+	VPVD_FIXED: '持续时间 {0}',
 	VPVD_FIX_FLEXI: '可使用期间： 灵活时段',
 	VPVD_FLEXI_FLEXI: '可使用期间： 任意时段',
-	VPVS_CLOSES_AT: '关闭时间： {0}',
-	VPVS_OPERATING_HOURS: '运营时间：\n{0} - {1}',
-
-	// FromPrice.jsx
-	SAVE_PERCENT: '节省{0}%',
-
-	// bottomBar.jsx
+	STARTS_AT: '起点： {0}',
+	OPENS_AT: '在 {0}',
+	VPVS_CLOSES_AT: '关闭时间 {0}',
+	VPVS_OPERATING_HOURS: '工作时间 {0} - {1}',
+	SAVE_PERCENT: '保存{0}%',
 	NEXT: '下一步',
-
-	/* ************** Checkout Page ******************* */
+	PREVIOUS: '上一页',
+	ITINERARY: {
+		TAB: '行程',
+		HEADING: '体验行程',
+		VIEW_ITINERARY: '查看行程',
+		VIEW_DETAILS: '查看详情',
+		PASSES_BY_SECTION_HEADING: '经过',
+		SUB_SECTION_HEADING: {
+			HIGHLIGHTS: '亮点特色',
+			NEARBY_THINGS_TO_DO: '附近的活动',
+			THINGS_TO_DO: '可做的事情',
+		},
+		STOP_CARD: {
+			TITLE: {
+				START: '起点',
+				END: '终点',
+				STARTING_POINT: '起点',
+				STOP: '停止',
+				ENDING_POINT: '终点',
+				PASSING_BY: '通过',
+			},
+			MULTI_POINTS_AVAILABLE: {
+				START: '{0} 可提供的起始点',
+				END: '{0} 结束点',
+			},
+		},
+		GET_DIRECTION: '获取方向',
+		DESCRIPTORS: {
+			DURATION: {
+				FULL: '{0} 小时{1} 分钟',
+				WITHOUT_HOURS: '{0} 分钟',
+				WITHOUT_MINS: '{0} 时数',
+			},
+			ATTRACTIONS_COUNT: '{0} 景点',
+			ATTRACTION_COUNT: '{0} 吸引力',
+			ACTIVITIES_COUNT: '{0} 活动',
+			ACTIVITY_COUNT: '{0} 活动',
+			TOTAL_DURATION: '总时长',
+			FREQUENCY: '频率',
+			FIRST_DEPARTURE: '首航',
+			LAST_DEPARTURE: '最后起飞',
+			FIRST_DEPARTURE_TIME: '首航时间',
+			LAST_DEPARTURE_TIME: '最后出发时间',
+			MODE_OF_TRANSPORT: '转运方式',
+			FOOD_AND_DRINKS: '食品与饮料',
+		},
+		WALK_DURATION: '{0} 开步',
+		MORE: '{0} 更多',
+		TIMELINE_VIEW: '时间表',
+		MAP_VIEW: '地图',
+		MAP_OVERLAY: '使用 CTRL/⌘ + 滚动移动地图',
+		VIEW_EXPERIENCE_MAPPED_OUT: '查看您的所有体验。',
+		OPEN_MAP_VIEW: '打开地图',
+		START_POINT_SAME_AS_END_POINT: '终点与起点相同',
+		ROUTES: '路线',
+		SIGHTS_COVERED: '涵盖的景点',
+		BOARDING_POINT: '登机点',
+		BOARDING_POINTS: '登机点',
+		LANDMARKS: '地标',
+		VIEW_IN_MAPS: '在地图中查看',
+		VIEW_ALL_STOPS: '查看所有站点',
+	},
+	COOKIE_CONSENT: {
+		BASIC_DESCRIPTION:
+			'我们使用 cookie 和类似技术有多种目的，包括改善您在我们网站上的体验和广告。',
+		MANAGE_PREFERENCES: '管理',
+		COOKIES: '饼干',
+		ACCEPT: '好的',
+		PREFERNCES_SAVED: '您的首选项已保存',
+		ALLOW_ALL: '允许所有',
+		DENY_ALL: '拒绝所有',
+		HEADING: '我们重视您的隐私，始终',
+		DESCRIPTION:
+			'*   Cookie 是网站/平台放置在您的电脑、移动设备或任何其他设备上的小文件，其中包含您浏览历史的详细信息及其多种用途。\n*   我们使用不同类型的 cookie 来跟踪您对我们平台的使用情况，并存储某些信息，以进一步帮助我们为您提供更加个性化的服务。由于您使用我们平台上提供的任何服务，您的设备上可能会放置某些 cookies。\n*   大体上，我们在这个标题下使用了两套不同的技术：\n    *   **Cookies 或浏览器 Cookies。** ，它是您访问我们的平台时自动放置在您的设备上的一个小文件。您可以指示浏览器拒绝所有 Cookie。如果您不接受我们的 Cookie，您可能无法使用我们平台的某些部分。\n    *   **网络信标。** 也称为透明 gifs、像素标签和单像素 gifs，附在我们平台的各个部分和我们的电子邮件中，允许我们监控和了解用户的活动。\n*   这些存储在您设备上的 Cookie 可以是 "持久 "或 "会话 "Cookie。持久 Cookie 是指即使您下线也会保留在设备上的 Cookie，而 Session Cookie 会在您关闭网络浏览器后自动删除。\n*   我们使用会话 Cookie 和永久 Cookie，目的如下：\n    *   必要/基本 Cookie\n        *   类型：_ 会话 Cookie\n        *   目的：_ 这些 Cookies 对于您访问平台的不同部分至关重要，如果不允许使用这些 Cookies，您可能无法访问平台上提供的服务。这些 cookie 进一步帮助我们验证用户身份，防止平台上出现任何形式的欺诈活动。\n    *   Cookies 政策/通知 接受 Cookies\n        *   类型：_ 持久 Cookie\n        *   目的：_ 这些 Cookie 可识别用户是否已接受 Cookie 的使用。\n    *   功能 Cookie\n        *   类型：_ 持久 Cookie\n        *   目的：_ 这些 Cookies 使我们能够记住您在使用平台时所作的选择，例如记住您的登录信息或语言偏好。这些 Cookies 的主要目的是在您每次使用平台时为您提供更加个性化的体验。\n\n以上使用的所有大写术语在《隐私政策》中均有定义。如需详细了解，请参阅[隐私政策](/privacy-policy/)',
+	},
 	CP_PERSON_TYPES: {
-		ADULT: { singular: '成人', plural: '成人' },
-		CHILD: { singular: '儿童', plural: '儿童' },
-		YOUTH: { singular: '青少年', plural: '青少年' },
-		INFANT: { singular: '婴儿', plural: '婴儿' },
-		SENIOR: { singular: '老年人', plural: '老年人' },
-		STUDENT: { singular: '学生', plural: '学生' },
-		MILITARY: { singular: '军人', plural: '军人' },
-		MALE: { singular: '男性', plural: '男性' },
-		FEMALE: { singular: '女性', plural: '女性' },
-		COUPLE: { singular: '情侣', plural: '情侣' },
-		GENERAL: { singular: '普通', plural: '普通' },
-		EUR_STUDENT: { singular: '欧盟学生', plural: '欧盟学生' },
+		ADULT: {
+			singular: '成人',
+			plural: '成人',
+		},
+		CHILD: {
+			singular: '儿童',
+			plural: '儿童',
+		},
+		YOUTH: {
+			singular: '青少年',
+			plural: '青少年',
+		},
+		INFANT: {
+			singular: '婴儿',
+			plural: '婴儿',
+		},
+		SENIOR: {
+			singular: '老年人',
+			plural: '老年人',
+		},
+		STUDENT: {
+			singular: '学生',
+			plural: '学生',
+		},
+		MILITARY: {
+			singular: '军人',
+			plural: '军人',
+		},
+		MALE: {
+			singular: '男性',
+			plural: '男性',
+		},
+		FEMALE: {
+			singular: '女性',
+			plural: '女性',
+		},
+		COUPLE: {
+			singular: '情侣',
+			plural: '情侣',
+		},
+		GENERAL: {
+			singular: '普通',
+			plural: '客人',
+		},
+		EUR_STUDENT: {
+			singular: '欧盟学生',
+			plural: '欧盟学生',
+		},
 		NON_EUR_STUDENT: {
 			singular: '非欧盟学生',
 			plural: '非欧盟学生',
 		},
-		EUR_CHILD: { singular: '欧盟儿童', plural: '欧盟儿童' },
-		EUR_ADULT: { singular: '欧盟成人', plural: '欧盟成人' },
-		NON_EUR_CHILD: { singular: '非欧盟儿童', plural: '非欧盟儿童' },
-		NON_EUR_ADULT: { singular: '非欧盟成人', plural: '非欧盟成人' },
-		FAMILY: { singular: '家庭', plural: '家庭' },
+		EUR_CHILD: {
+			singular: '欧盟儿童',
+			plural: '欧盟儿童',
+		},
+		EUR_ADULT: {
+			singular: '欧盟成人',
+			plural: '欧盟成人',
+		},
+		NON_EUR_CHILD: {
+			singular: '非欧盟儿童',
+			plural: '非欧盟儿童',
+		},
+		NON_EUR_ADULT: {
+			singular: '非欧盟成人',
+			plural: '非欧盟成人',
+		},
+		FAMILY: {
+			singular: '家庭',
+			plural: '家庭',
+		},
+		RESIDENT_IN_CATALONIA: {
+			singular: '加泰罗尼亚居民',
+			plural: '加泰罗尼亚居民',
+		},
+		ADULT_REFUNDABLE: {
+			singular: '成人可退款',
+			plural: '成人 可退款',
+		},
+		CHILD_REFUNDABLE: {
+			singular: '儿童退款',
+			plural: '儿童退费',
+		},
+		GENERAL_REFUNDABLE: {
+			singular: '一般退款',
+			plural: '可退款人数',
+		},
+		SENIOR_REFUNDABLE: {
+			singular: '高级退款',
+			plural: '可退还的老年人',
+		},
+		RESIDENT: {
+			singular: '居民',
+			plural: '居民',
+		},
+		TOURIST: {
+			singular: '游客',
+			plural: '游客',
+		},
+		DISCOUNTED_TICKETS: {
+			singular: '打折票',
+			plural: '打折票',
+		},
+		GROUP: {
+			singular: '组别',
+			plural: '组别',
+		},
+		PRIVATE_GROUP: {
+			singular: '私人团体',
+			plural: '私人团体',
+		},
+		SMALL_GROUP: {
+			singular: '小组',
+			plural: '小组',
+		},
+		UNEMPLOYED: {
+			singular: '失业',
+			plural: '失业',
+		},
+		REDUCED_PRICE: {
+			singular: '降价',
+			plural: '降价',
+		},
+		DISABLED_PERSON: {
+			singular: '残疾人',
+			plural: '残疾人',
+		},
+		FAMILY_2_ADULT_1_CHILD: {
+			singular: '家庭（2 名成人 + 1 名儿童）',
+			plural: '家庭（2 名成人 + 1 名儿童）',
+		},
+		FAMILY_2_ADULT_2_CHILDREN: {
+			singular: '家庭（2 名成人 + 2 名儿童）',
+			plural: '家庭（2 名成人 + 2 名儿童）',
+		},
+		FAMILY_2_ADULT_3_CHILDREN: {
+			singular: '家庭（2 名成人 + 3 名儿童）',
+			plural: '家庭（2 名成人 + 3 名儿童）',
+		},
+		FAMILY_2_ADULT_4_CHILDREN: {
+			singular: '家庭（2 名成人 + 4 名儿童）',
+			plural: '家庭（2 名成人 + 4 名儿童）',
+		},
+		SWISS_TRAVEL_PASS: {
+			singular: '瑞士旅行通行证',
+			plural: '瑞士旅行通行证',
+		},
+		SWISS_HALF_FARE_CARD: {
+			singular: '瑞士半价卡或 SBB G.A.',
+			plural: '瑞士半价卡或 SBB G.A.',
+		},
+		PRIMARY_STUDENT: {
+			singular: '小学生',
+			plural: '小学生',
+		},
+		SECONDARY_STUDENT: {
+			singular: '中学生',
+			plural: '中学生',
+		},
+		EURAIL_PASS_HOLDER: {
+			singular: '欧洲铁路通票持有者',
+			plural: '欧洲铁路通票持有者',
+		},
+		MALAYSIAN_ADULT: {
+			singular: '马来西亚成人',
+			plural: '马来西亚成年人',
+		},
+		NON_MALAYSIAN_ADULT: {
+			singular: '非马来西亚成年人',
+			plural: '非马来西亚成年人',
+		},
+		MALAYSIAN_CHILD: {
+			singular: '马来西亚儿童',
+			plural: '马来西亚儿童',
+		},
+		NON_MALAYSIAN_CHILD: {
+			singular: '非马来西亚儿童',
+			plural: '非马来西亚儿童',
+		},
 	},
-
-	CP_ABOVE_X_YEAR: '{0}岁以上',
-	CP_X_TO_Y_YEAR: '{0}岁到{1}岁',
-	CP_UNDER_X_YEAR: '{0}岁以下',
-
+	CP_ABOVE_X_YEAR: '{0} 岁及以上',
+	CP_X_TO_Y_YEAR: '{0} 至{1} 年',
+	CP_UNDER_X_YEAR: '{0} 以下',
 	CP_BREAKUP_SECTION_TYPES: {
 		CASHBACK: {
-			GUEST: '现金返还',
+			GUEST: '注册即可获得{0} 现金返还！',
+			LOGGED_IN: '您将获得{0} 现金返还！',
 		},
-
 		CASHBACK_UNDERLINED: {
-			LOGGED_IN: "You'll get <u>{0} as cashback!</u>",
+			LOGGED_IN: '您将获得<u>{0} 现金返还！</u>',
 		},
-
+		CASHBACK_BLOCK_SUBHEADING: '使用您的返现预订全球 80 多个城市的体验！',
 		DISCOUNT: '折扣',
-		FEES_FOR: 'Fees for {0}',
+		FEES_FOR: '费用 {0}',
 	},
-
 	CP_SELECT_NUMBER_OF_TIX: '选择票券数量',
+	MIN_PAX_MESSAGE: '请至少选择{0} 门票',
 	CP_ANY_AGE: '任何年龄',
-	CP_VALIDATION_TEXT: '请至少选择 {0} {1}以继续预定',
-
-	// bookingSummaryCard.jsx
-	CP_RECEIVE_CASHBACK: '您将收到{0}现金返还',
-
-	CP_BILLABLE: {
-		CURRENCY: '您将支付{0}',
-		DESCRIPTION: '此处显示的价格基于当前汇率以{0}表示。您将以{1}支付。',
+	CP_PAX_RATIO_VALIDATION_TEXT: '您至少需要选择{0} 位客人参加此次体验。',
+	CP_VALIDATION_TEXT: {
+		SINGULAR: '请至少选择一张机票以继续',
+		PLURAL: '请选择至少{0} 门票以继续',
 	},
-
+	CP_YOU_PAY: '您将支付 {0}',
+	CP_RECEIVE_CASHBACK: '您将获得{0} 现金返还',
+	CP_BILLABLE: {
+		CURRENCY: '您的银行卡将在 {0}',
+		DESCRIPTION:
+			'您的付款单位是{0} ，您的付款总额是{1} 。您支付的总额可能会因银行汇率不同而略有差异。',
+		DESCRIPTION_WITH_USER_CURRENCY: '使用{0} 付款可避免银行收取额外费用。',
+		YOU_PAY: '您将支付 {0}',
+	},
 	CP_TOTAL_PAYABLE: '应付款总计',
 	CPTI_SUPPORT: '24小时客服',
-
-	//checkoutDetailsComponent.jx
 	CPCD_PROMO_CODE_APPLIED: '促销码已用',
-
-	// press.jsx , image- https://imgur.com/K0tyAht.jpg
 	CPPT_ENTRIES: [
-		{ title: '苹果', description: '"被誉为2016年度最佳旅游类App"' },
 		{
-			title: 'CNN财经 ',
+			title: '苹果',
+			description: '"被誉为2016年度最佳旅游类App"',
+		},
+		{
+			title: 'CNN财经',
 			description: '"专为最后一刻预定设计的随身行App。"',
 		},
 		{
@@ -257,175 +503,163 @@ export const ZH_HANS = {
 			description: '"一个可放置口袋中带有礼宾服务的旅游App。"',
 		},
 	],
-
-	// promoCode.jsx
 	CPPC_HAVE_COUPON: '有优惠码？',
-
 	CPPC_ENTER_PROMO: '输入优惠码',
 	CPPC_COPY_CODE: '复制代码',
-
+	COPY: '复制',
+	COPIED: '复制的',
 	CPPC_USE_CODE: {
-		withoutTitle: '结算时使用代码 <strong>{0}</strong>',
+		withoutTitle: '结账时使用代码<strong>{0}</strong> ',
 	},
-
 	CPPC_USE_CODE_CHECKOUT: {
-		WITHOUT_TITLE: '结算时使用代码 <strong>{0}</strong>',
+		WITHOUT_TITLE: '结账时使用代码<strong>{0}</strong> ',
 	},
-
 	CPPC_USE_CODE_DISCOUNT: {
-		WITHOUT_TITLE: '使用代码 <strong>{0}</strong> 享有折扣',
+		WITHOUT_TITLE: '使用代码<strong>{0}</strong> 可享受折扣',
 	},
-
 	CPPC_APPLY: '申请',
+	CPPC_APPLIED: '应用',
 	CPPC_HURRY_LIMITED_TIME: '限时优惠，请尽快',
-
 	CPPC_DISCOUNT_CASHBACK_APPLIED:
-		'已使用{0}. 您节省了{1}并获得{2}额外现金返还',
-
-	CPPC_DISCOUNT_APPLIED: '已使用{0}。您节省了{1}',
-	CPPC_CASHBACK_APPLIED: '已使用{0}。您将获得{1}额外现金返还',
+		'应用{0}. 您节省了{1} 并将获得{2} 额外现金返还',
+	CPPC_DISCOUNT_APPLIED: '应用{0}. 哇哦，你救了{1} ！🥳',
+	CPPC_CASHBACK_APPLIED: '应用{0}. 您将获得{1} 额外现金返还',
 	CPUD_ENTER_DETAILS: '输入客人详情',
-	LEAD_GUEST_DETAILS: 'Lead guest details',
+	LEAD_GUEST_DETAILS: '主宾详细信息',
 	CPUD_YOUR_TICKETS_SENT_HERE: '您的预定详情将被发送至这里',
 	CPUD_MENTION_COUNTRY: '请输入国家区号',
 	CPUD_ERROR_NAME: '请输入正确的姓名',
 	CPUD_ERROR_EMAIL: '请输入正确电子邮件地址',
+	CPUD_ERROR_EMAIL_INVALID_CHARACTERS: '输入有效字符（发现无效字符：{0})',
 	CPUD_DROPDOWN_HELP: '搜索或选择您的选项',
 	CPUD_NAME_HELPER_TEXT: '与您ID上的一致',
-
-	USER_FIELDS_UNQIUE_NAME: 'Enter a unique name for each guest.',
-
+	USER_FIELDS_UNQIUE_NAME: '为每位客人输入唯一的姓名',
 	PMPCMN_ADD_PMPCMN_FULL_NAME: '添加全名',
 	CPUD_ERROR_WEIGHT: '请输入体重',
-	CPUD_ERROR_MAX_PAX: '此行程最多{0}人出行',
+	CPUD_ERROR_MAX_PAX: '本游览项目最多可容纳{0} 人',
 	CARD_HOLDER_NAME_ERROR: '添加与信用卡上一致的姓名',
 	CPUD_ENTER_VALID_CARD: '输入有效卡',
 	CPUD_MIN_CVV_ERROR: '至少需要3个字符',
+	CPUD_MIN_CVV_ERROR_GENERIC_MESSAGE: '输入 3 或 4 位 CVV',
+	CPUD_MIN_CVV_ERROR_FOR_AMEX: '至少需要 4 个字符',
 	CPUD_EXPIRED_CARD_ERROR: '此卡已失效，请使用其他银行卡',
-
+	CPUD_ERROR_VALUE: '输入有效的促销代码',
+	ERROR_IS_REQUIRED: '该字段为必填字段',
+	SIGN_IN_TO_APPLY: {
+		message: '您需要{0} 才能使用此优惠券。',
+		sign_in: '登录',
+	},
+	CPUD_CARD_ERROR_NAME: '请输入有效的持卡人姓名',
+	CPUD_CARD_ERROR_NUMBER: '请输入有效的卡号',
+	CPUD_CARD_ERROR_MONTH: '无效月份',
+	CPUD_CARD_ERROR_YEAR: '年份无效',
+	CPUD_CARD_ERROR_CVV: '无效 CVV',
 	PHONE_INPUT_FIELD: {
 		displayname: '电话号码',
+		COUNTRY_CODE_PLACEHOLDER: '键入国家名称或国家代码',
+		SEARCH_COUNTRY_CODE: '搜索国家代码',
 	},
-
-	//checkoutScreen.jsx
 	CPPM_CONTEXT_ERROR_BOARD: {
 		title: '糟糕，该价格已不再有效',
-		description: '由于该活动十分受欢迎，多人预定中，您可否尝试重新预定？',
+		description: '看来这种经验很受欢迎。您能再次尝试预订吗？',
 		ctxtext: '重新预定',
 	},
-
-	/* ***************** Payment Page ************** */
-	PMPCMN_RATING: '{1}个用户的{0}星评价',
-
+	PMPCMN_RATING: '{0}{1} 客户的星级评价',
 	GUESTS: '客人',
 	PMPCMN_NO_TICKETS_ERROR: '请至少选择一张票卷以继续您的预订.',
 	PMPCMN_NO_TICKETS_MESSAGE: '未选择票卷',
 	PMPCMN_CONFIRM_EMAIL: '确认邮件',
-	PMPCMN_VERIFY_EMAIL_ERROR: `糟糕! 邮件ID不匹配`,
+	PMPCMN_VERIFY_EMAIL_ERROR: '糟糕! 邮件ID不匹配',
 	PMPCMN_PHONE_NO_ERROR: '添加有效手机号码',
+	PMPCMN_NUMBER_ERROR: '添加有效数值',
 	PMPCMN_FULL_NAME: '全名',
 	PMPCMN_CARD_SECURE_TEXT: '您的银行卡详细信息使用2048位SSL加密进行保护.',
 	CPUD_EMAIL_HELPER_TEXT: '我们将发送您的票卷到这里',
-
+	CPUD_CONFIRM_EMAIL_HELPER_TEXT: '为了确保我们的理解正确',
 	PHONE_HELPER_TEXT: {
 		DEFAULT: '若有任何更新，我们可能会与您取得联系',
-		WHATSAPP: 'We may reach out for booking updates here over SMS/Whatsapp',
+		WHATSAPP: '我们可能会通过短信/WhatsApp联系您了解最新预订情况。',
 	},
-
-	CPUD_ERROR: '',
+	CPUD_ERROR: '错误 ：',
 	CPUD_ERROR_PHONE: '请输入一个有效的电话号码',
-
-	TERMS_AND_CONDITION:
-		'By continuing, you agree to the {0}, {1} and the {2}.',
-
+	CP_CONFIRM_NAVIGATION:
+		'您的预订正在进行中，如果您离开此页面，您的预订将受到影响。',
+	TERMS_AND_CONDITION: '继续访问即表示您同意{0} 、{1} 和{2} 。',
 	PMPCMN_TERMS_2: '一般条例',
 	PMPCMN_TERMS_4: '隐私政策',
-
-	// paymentCardComponent.jsx
 	PMP_CARD_NUMBER: {
 		title: '银行卡号',
 	},
-
-	PMP_CARD_EXPIRY: { title: '有效期截止', hint: '月/年' },
-
+	PMP_CARD_EXPIRY: {
+		title: '有效期截止',
+		hint: '月/年',
+	},
 	PMP_CARD_CVV: {
 		title: 'CVV代码',
 	},
-
 	PMP_HOLDER_NAME: {
 		title: '持卡人姓名',
 	},
-
-	// addTocalender.jsx
+	CONFIRMATION_PAGE_TITLE: 'Headout：确认页面',
 	CNF_ADD_TO_CALENDER: '添加至日历',
-
-	// askForLogin.jsx
 	CNF_CONTINUE: {
 		TITLE: {
 			GOOGLE: '用谷歌登陆继续',
+			APPLE: '继续与苹果公司合作',
 			EMAIL: '用邮件登陆继续',
 		},
-		DESCRIPTION: '可以访问订单状态，愿望清单以及更多其他现金返还',
+		DESCRIPTION: '访问订单状态 & 更多额外返现',
 	},
-
-	// seatmapConfirmation.jsx
-	CNFSM_YOU_GOT_CASHBACK: '恭喜！您获得{0}现金返还。',
-
-	// cashbackMissed.jsx
-	JUST_MISSED_CASHBACK: '您错过了{0}现金返还！',
-
+	UPCOMING_MONTHS_STRIP: '日期不详 {0}',
+	UPCOMING_MONTHS_STRIP_SINGLE_MONTH: '日期不详 {0}',
+	LIMITED_DATES_AVAILABLE: '日期有限',
+	CNFSM_YOU_GOT_CASHBACK: '耶您获得了{0} 现金返还。',
+	JUST_MISSED_CASHBACK: '您刚刚错过了{0} 的现金返还！',
 	CLAIM_CASHBACK: '立即获取',
 	CASHBACK_SIGN_IN: '现在马上登陆，您将获得 {0}现金返还',
-
-	// cashbackEligible.jsx
-	CNF_CASHBACK_CONGRATS: '祝贺{0}！',
-
-	CNF_CASHBACK_ELIGIBLE: '您将获取{0}现金返还',
-
-	/* ********** Generic ******************* */
-	// whyHeadoutStrip.jsx
+	CNF_CASHBACK_CONGRATS: '祝贺{0} ！',
+	CNF_CASHBACK_ELIGIBLE: '您有资格获得{0} 现金返还',
 	GMHS_WHY_HEADOUT: '为什么选择Headout？',
-
-	GWHS_TITLE_DESKTOP: '我们已经为超过五百万客户服务，我们在此专门为您服务',
-
+	GWHS_TITLE_DESKTOP: '我们已为{0} 多万宾客提供过服务，我们将竭诚为您服务',
 	GWHS_ITEMS_DESKTOP: [
 		{
-			title: '超过五百万客户',
+			title: '{0} 百万+',
 			description: '超过10,000种体验的满意客户',
 		},
 		{
 			title: '',
-			description: '超过五千条来自用户的认证评价，满意率高达90%',
+			description: '超过五千条认证评价和高达90%的评分',
 		},
 		{
 			title: '媒体评论',
-			description: '受到最佳品牌的推荐。',
+			description: '被最佳媒体报道及推荐',
 		},
 		{
 			title: '24小时服务中心',
 			description: '有疑问？随时随地联系我们的专业在线客服。',
 		},
 	],
-
 	GWHS_ITEMS_MOBILE: [
-		{ title: '超过五百万', description: '超过10,000种体验的满意客户' },
-		{ title: '', description: '超过五千条认证评价和高达90%的评分' },
-		{ title: '媒体评论', description: '被最佳媒体报道及推荐' },
+		{
+			title: '{0} 百万+',
+			description: '超过10,000种体验的满意客户',
+		},
+		{
+			title: '',
+			description: '超过五千条认证评价和高达90%的评分',
+		},
+		{
+			title: '媒体评论',
+			description: '被最佳媒体报道及推荐',
+		},
 	],
-
-	//* ---------Desktop--------- *//
-	/* ********** Category Page ******************* */
-	// ProductNotFound.jsx
 	DPCP_PRODUCT_NOT_FOUND: {
 		withFilter: '该筛选条件下无相关产品。',
 		withoutFilter: '无相关产品。',
 	},
-
 	DPCP_SIDE_BAR_ALL_EXP: '所有体验',
 	DPCP_SIDE_BAR_BEST_SELLING: '热销体验',
 	DPCP_SIDE_BAR_TRENDING_NOW: '热门产品',
-
-	/* ********** Profile Page ******************* */
 	PROFILE_PAGE: {
 		MARKUP_SECTION: {
 			TITLE: '利润类型',
@@ -437,30 +671,23 @@ export const ZH_HANS = {
 				PERCENTAGE: '百分比',
 			},
 		},
-
 		CREDITS_SECTION: {
 			EMPTY_CREDITS: {
 				TITLE: '总积分',
 			},
 			INFO: {
 				TITLE: '如何使用Headout积分？',
-				DESC:
-					'您可以使用这些积分在Headout上购买任何地方的任何体验，同时节省预算' +
-					'它们将在结算时自动应用。您还在等什么？',
+				DESC: '您可以使用这些信用点数在世界任何地方购买 Headout 上的任何体验，从而节省开支。它们将在结账时自动应用。还等什么？',
+				MESSAGE: '积分有效期为自发放之日起一年。',
 			},
 			EXPLORE: '探索热门城市',
 			BROWSE: '浏览Headout精选',
 		},
+		CITY: '城市',
 	},
-
-	DBPOC_OPEN_UNTIL: '营业至{0}.',
-
-	// timesHeader.jsx
+	DBPOC_OPEN_UNTIL: '开放至 {0}',
 	VPTP_CHOOSE_ONE_OF_THE_BELOW: '请选择以下选项',
-
-	CPCB_CONFIRM_N_PAY: '确认 & 支付',
-
-	// conciergeOnRequest.jsx
+	CPCB_CONFIRM_N_PAY: '确认 & 工资',
 	CPCOR_LIMITED_AVAILABILITY: {
 		header: '该日期的门票即将售罄',
 		content: {
@@ -469,22 +696,31 @@ export const ZH_HANS = {
 			line3: '无需排队等待直接致电我们',
 		},
 	},
-
-	// customFields.jsx
 	CPCF_EMAIL: {
 		displayname: '电子邮件',
 	},
-
 	RP_SHOW_ALL_REVIEWS: '显示所有评价',
 	HD_BEST_SELLERS: '热卖活动',
-	FT_CAREERS: '招聘',
 	FT_PRIVACY_POLICY: '隐私政策',
 	FT_TERMS_USE: '使用条款',
-	FT_MADE_WITH_LOVE_IN_HEADOUT: 'Made with ❤️\u00A0all over the 🌎',
-
-	//* ---------Common (Header/footer/extras)--------- *//
+	FT_MADE_WITH_LOVE_IN_HEADOUT: '❤️ 制作。🌎',
+	FT_HELP_CENTER: '帮助中心',
+	FT_CHAT: '与我们聊天',
+	FT_CALL: '致电我们',
+	FT_CALL_DISCLAIMER:
+		'我们将竭诚为您服务。对于与预订相关的问题，使用与预订相关的电话号码会更快，但任何号码都可以。',
+	FT_SUPPORT_MAIL: 'support@headout.com',
+	FT_PRIVACY_MAIL: 'privacy@headout.com',
+	FT_OUR_STORY: '我们的故事',
+	FT_CAREERS: '招聘',
+	FT_NEWSROOM: '新闻室',
+	FT_COMPANY_BLOG: '公司博客',
+	FT_TRAVEL_BLOG: '旅游博客',
+	FT_EXP_PROVIDERS: '经验提供者',
+	FT_AFFILIATES_PORTAL: '附属机构',
+	CREATORS_AND_INFLUENCERS: '创作者与影响者',
 	CMN_GO_HOME: '回主页',
-
+	CMN_HEADOUT: 'Headout',
 	CMN_ABOUT_US: '有关我们',
 	CMN_SIGN_IN: '登录',
 	CMN_DOWNLOAD_APP: '下载应用程序',
@@ -497,143 +733,156 @@ export const ZH_HANS = {
 	CMN_HEADOUT_DISCOUNT: 'Headout折扣',
 	CMN_HEADOUT_WALLET: 'Headout钱包',
 	CMN_LIVE_CHAT: '遇到问题？请与我们的24小时客服联系。',
+	CMN_NEW: '新',
 	CMN_UNAVAILABLE: '无效',
 	FROM: '从',
-	CMN_SAVE_UPTO_PERCENT: '节省高达{0}%',
+	CMN_SAVE_UPTO_PERCENT: '节省高达{0}% 的费用',
+	OFF_PERCENT: '{0}%折扣',
 	CMN_NOTE: '提示：',
 	CMN_NEXT: '下一个',
 	CMN_SELECT: '选择',
 	CMN_SOLD_OUT: '售罄',
-
 	CMN_DETAILS: {
 		view: '查看详情',
 	},
-
+	CMN_PARTNERS: '合作伙伴',
+	CMN_DOWNLOAD_HEADOUT: '下载 Headout 应用程序',
 	CMN_CONTACT: {
 		help: '帮助',
 		chat: '聊天',
 		liveChat: '在线聊天',
-		call: '拨打{0}',
+		call: '致电 {0}',
 		email: '电子邮件',
 		emailUs: '通过电子邮件联系我们',
-		facebookMessenger: '脸书 Messenger',
+		facebookMessenger: 'Facebook Messenger',
 		whatsapp: 'WhatsApp',
 	},
-
 	HELP: '帮助',
-
 	PRODUCT_META_DESCRIPTION:
-		'立即预定您的{0} {1}票券！我们为{0}提供最优价格。更多信息，时间，评价及照片请在这里查看',
-
+		'立即预订{0} {1} 机票！{0} 的最佳价格和优惠。点击此处了解更多信息、时间、用户评价和照片。',
+	COLLECTIONS_SITEMAP_META_TITLE_BASE: 'Headout 上最值得做的事',
+	COLLECTIONS_SITEMAP_META_TITLE_FILTER_PAGE: 'Headout |{0} | p{1}',
+	COLLECTIONS_SITEMAP_META_DESCRIPTION:
+		'在 Headout 上发现并预订世界各地最棒的活动。从标志性景点到非同寻常的体验，从遗愿清单上的项目到城中最新的表演。',
+	CITIES_SITEMAP_META_TITLE_WORLD_BASE: '全球最值得游览的城市 - Headout',
+	CITIES_SITEMAP_META_TITLE_FILTER_PAGE:
+		'{0} 最值得游览的城市 - Headout - p{1}',
+	CITIES_SITEMAP_META_DESCRIPTION:
+		'看看我们列出的值得一游的城市--从标志性地标到难忘的经历，这些目的地都是您下一次探险的完美选择。',
 	TICKETS: '票券',
+	SEAT_SELECTION: '选择座位',
 	TOURS: '一日游',
 	CATEGORIES: '分类',
 	DEALS: '交易数',
-	REVIEWS: '评价',
-
+	REVIEWS: {
+		plural: '评论',
+	},
+	INVENTORY_UNAVAILABLE: {
+		HEADING: '哦，出问题了',
+		MESSAGE:
+			'抱歉！该日期的所有体验均已售罄或\n\t\t不可用。但在其他日期，我们还有很多空位。全部\n\t\t你要做的就是灵活变通。',
+		CTA: '查看所有日期',
+	},
 	INVENTORY_ALERT: {
 		ALERT_HEADER: '有新活动上线时通知我',
 		ALERT_CONTENT: '抱歉! 若票卷可卖我们将会第一时间通知您.',
 		BUTTON_TEXT: '提醒设置',
-		INPUT_PLACEHOLDER: 'Your email',
+		INPUT_PLACEHOLDER: '您的电子邮件',
 	},
-
 	LANGUAGE: '语言',
 	CURRENCY: '货币',
-
-	// Search Bar
+	POPULAR_CURRENCIES: '流行货币',
+	MORE_CURRENCIES: '更多货币',
+	SELECT_LANGUAGE: '选择语言',
+	SELECT_CURRENCY: '选择货币',
 	SEARCH_BAR: {
 		SELECT: '选择城市',
 	},
-
-	// User Profile Page
 	UPP_TABS: {
 		RESERVATIONS: '我的预定',
 		CREDITS: '积分',
 		SIGN_OUT: '登出',
+		SETTINGS: '设置',
+		LEGAL: '法律',
+		FAQ_SHORT: '常见问题',
+		MY_ACCOUNT: '我的账户',
+		PRICE_MARKUP: '加价',
+		DELETE_ACCOUNT: '删除账户',
 	},
-
-	// CVR Boosters
 	CVRB: {
 		SELL_OUT_SOON: '有可能即将售罄',
 		NO_ADDITIONAL_FEE: '无附加费用',
 	},
-
 	RESET_PASSWORD: {
 		OLD_PASSWORD: '旧密码',
 		NEW_PASSWORD: '新密码',
 		CONFIRM_NEW_PASSWORD: '确定新密码',
 		ERROR_TEXT: '不匹配',
 	},
-
-	// Free Tours
 	FREE_TOUR_CONTENT: {
 		POPUP_COPY: '复制代码',
 		MOBILE_BANNER_TITLE: '免费参观',
 	},
-
-	// World Wide Search
 	SEARCH_LIST_PAGE: {
 		WORLD_COLLECTION: '世界范围内的收集',
 		WORLD_EXPERIENCES: '全球体验',
-		SHOWING_RESULTS: 'Showing results for',
+		SHOWING_RESULTS: '显示结果为',
+		NO_RESULT_FOUND: '嗯，没有找到结果。',
+		NO_RESULT_SUBTEXT: '我们什么也找不到。试试别的？',
+		GO_HOME: '回主页',
 	},
-
-	// Browser not supported popup
 	NOT_SUPPORTED_POPUP: {
 		TITLE: '啊哦.不支持此浏览器',
-		DESC:
-			'很抱歉, 不支持此浏览器.\n' +
-			'为获得最佳体验,请下载最新版本谷歌浏览器, Safari, 火狐或微软浏览器.',
+		DESC: '很遗憾，我们不支持该浏览器。\n为获得最佳体验，请下载最新版本的 Google Chrome、Safari、Firefox 或 Microsoft Edge。',
 	},
-
-	//bookingSummaryCard.jsx, bookingSummarySeatmapCard.jsx
 	YOU_SAVED: '你已保存',
-
-	//variantCardList.jsx
 	SELECT_DATE_AND_TIME: '选择日期和时间',
-
-	//singleDate.jsx
+	singleTimeSingleVariantCard: {
+		availability: '此体验仅在此时提供',
+	},
 	NOT_AVAILABLE: '无法使用',
-
-	//svgTourScreen.jsx
 	SCREEN_TITLE: {
 		DATE: '日期',
 		TIME: '时间',
 		PREFERENCE: '偏好',
+		START_TIME: '开始时间',
 	},
-
-	//bookingCardBooking.jsx
 	CARD_BOOKING_TITLE: {
 		BOOKING_DETAILS: '预订详情',
 		DATE: '日期',
 		TIME: '时间',
 		SEATS: '座位',
 	},
-
-	// Selector Modal
+	SELECT_SCREEN_PROMOCODE_NOTE: '促销代码可在结账时使用',
 	SELECTOR_MODAL: {
-		CURRENCY_CHANGE: '货币已改为{0}',
-		LANGUAGE_CHANGE: '语言已改为{0}',
+		CURRENCY_CHANGE: '货币改为 {0}',
+		LANGUAGE_CHANGE: '语言改为 {0}',
 	},
-
-	// Checkout Page
 	CHECKOUT_PAGE: {
-		PAY_WITH_CARD: 'Pay with card',
-		SELECT_PAYMENT_OPTION: 'Select your payment option',
-		BOOK_WITH: 'Book with ',
+		UNSUB_CHECKBOX_TEXT: {
+			DEFAULT: '我不想接收更新和优惠信息',
+			WHATSAPP:
+				'我不希望通过电子邮件接收个性化报价或通过 WhatsApp 接收重要更新。',
+		},
+		SELECT_PAYMENT_OPTION: '选择付款方式',
+		BOOK_WITH: '与 ',
+		PAY_WITH_CARD: '用卡支付',
+		OTHER_PAYMENT_OPTIONS: '其他付款方式',
+		OR_USE_ANOTHER_CARD: '或使用另一张卡',
 	},
-
-	// Don't change the keyNames as API provides that
 	SEATMAP_SEATS_SELECTION: {
+		LEAVING_SINGLE_EMPTY:
+			'您所选座位的旁边不能空出一个座位。请调整您的选择。',
 		UNAVAILABLE: '该座位已被预定',
 		SIDE_SEAT_LEFT_NOT_SELECTED:
-			'您当前选择的座位旁有一个空位。请选择另一个。',
+			'您当前的选择会在旁边留下一个空的单人座位。请选择另一个。',
 		SIDE_SEAT_RIGHT_NOT_SELECTED:
-			'您当前选择的座位旁有一个空位。请选择另一个。',
-		ERROR_MESSAGE: '此选择不可用。请重新选择',
+			'您当前的选择会在旁边留下一个空的单人座位。请选择另一个。',
+		ALL_SEATS_AT_TABLE_NOT_SELECTED: '请注意，您需要购买桌边的所有座位。',
+		NON_CONTINUOUS_SELECTED: '请选择相邻座位继续预订。',
+		INVALID_QUANTITY_SELECTED: '您只能为该演出选择最少{0} 最多{1} 的座位',
+		ERROR_MESSAGE: '此选项不可用。请另选一个。',
 	},
-
 	PRICE_MARKUP: {
 		BUTTON_STATE: {
 			APPLYING: '申请中',
@@ -642,104 +891,2116 @@ export const ZH_HANS = {
 		SUCCESS_MESSAGE: '价格标记已成功',
 		ERROR_MESSAGE: '价格标记不能低于0',
 	},
-
 	EXTRA_CHARGES: {
 		SERVICE_FEE: {
 			TEXT: '服务费',
-
 			TOOLTIP_TEXT:
 				'费用包括付款处理费和与供应有关的费用。它可以帮助我们提供24/7礼宾服务，并运营一个安全的全球市场。',
 		},
 	},
-
-	// COVID-19 SANITARY ALERT
 	SANITARY_ALERT: {
 		TITLE: '您的安全是我们的首要任务',
 		DESCRIPTION:
-			'我们已采取重要行动，定期对表面进行清洁，以提高清洁度。同时人群管控以防止交通拥堵。',
+			'我们已采取重大措施，使用消毒剂，全面、频繁地清洁表面，以提高清洁度。为防止拥堵，还对人群进行了控制。',
 		READ_MORE: '阅读更多',
 	},
-
 	FREE_CANCELLATION_BANNER: {
-		CANCELLATION_BEFORE_X_HOURS: '出行前{0}小时免费取消',
+		CANCELLATION_BEFORE_X_HOURS: '在体验开始前{0} 小时内可免费取消体验',
+		CANCELLATION_BEFORE_X_DAYS: '在体验开始前{0} 天内可免费取消体验',
 		CANCELLATION_ANYTIME: '出行前任意时间免费取消',
 	},
-
-	DOWNLOAD_APPS: {
-		TITLE: '轻轻一点开启全世界',
-		SUB_HEADING:
-			'现在下载Headout APP用手机即可购买票卷并享受APP专属优惠，获取双赢',
+	LOGIN_MODAL: {
+		TITLE: '欢迎访问 Headout',
+		SUBTITLE: '登录或注册，获取会员专享优惠、个性化推荐以及更多信息',
+		CONTINUE_BROWSING: '继续浏览',
 	},
-
-	REQUEST_TIMEOUT_TRY_AGAIN: 'Request took too long. Try again in some time.',
-
-	// Choose Alternative Slots
-	CHOOSE_ALTERNATIVE: {
-		INVALID_LINK:
-			'Looks like this link is invalid.\n' +
-			'Please reply back to the original email with slots that work for you.',
-		DATE_NOT_AVAILABLE: 'The date selected is not available',
-		TIME_NOT_AVAILABLE: 'The time selected is not available',
-		PLEASE_SELECT_VALID_SLOT: 'Please select a valid slot',
-		SLOT_UPDATED_SUCCESS:
-			'The slot has been updated successfully. You should receive your tickets shortly.',
+	EMAIL_LOGIN: {
+		PLACEHOLDER: '电子邮件',
+		INPUT_ERROR: '请输入有效的电子邮件地址',
+		INVALID: '无效电子邮件地址',
+		FIELD_DESC: '我们会向您的电子邮件发送一个链接，让您立即登录',
+		SEND_LINK: '发送链接',
+		CHECK: '查看您的电子邮件！',
+		EMAIL_SENT: '发送电子邮件',
+		INSTRUCTIONS: '要登录，请点击我们发送到以下地址的电子邮件中的按钮 {0}',
 	},
-
-	BOOK_NOW_GO_LATER_BANNER: {
-		HEADER: 'We love flexibility',
-		DESCRIPTION: {
-			WITHOUT_VALIDITY:
-				'Enjoy the freedom to book without having to pick a date',
-			WITH_VALIDITY: 'Enjoy the freedom to go anytime on or before',
-			TRAVEL_BEFORE: 'Travel before',
+	ATTRACTION_TRACKER_PAGE: {
+		CONTENT: {
+			TOP: '这是一份世界重要景点和文化热点及其现状的清单。日本、澳大利亚、意大利等国的主题公园、博物馆和旅游景点已开始采用新的票务和安全准则。',
+			MIDDLE: '虽然有些地标仍处于关闭状态，但我们已经迫不及待地想看到它们的状态变成开放的绿色。届时，"头条新闻 "一定会助您一臂之力，体验最精彩的内容。',
+			END: '在此之前，请注意安全，保持健康。',
+		},
+		OPEN_IN_NEW_TAB: '在新标签页中打开',
+		LIVE: '实时状态更新',
+	},
+	CITY_SEARCH_PAGE: {
+		HEADING: '搜索所有体验和目的地',
+		HEADING_MOBILE: '搜索经验',
+		CLOSE_CITIES: '您附近的热门目的地',
+		RECENT_SEARCHES: '最近搜索',
+	},
+	HOME_PAGE: {
+		CITIES_HEADING: '探索世界顶级旅游目的地',
+	},
+	HEADER: {
+		MORE_ELEMENTS_SECTION: {
+			AFFILIATE_LOGIN: '联属会员登录',
+			BLOG: '博客',
+			PARTNER: '合作伙伴',
+			ABOUT_US: '有关我们',
+			DOWNLOAD_APP: '下载应用程序',
 		},
 	},
-
-	B1G1: 'Buy 1 Get 1 Free',
-	LESS_IS_MORE_TITLE: 'Less is more',
-
-	LESS_IS_MORE_TEXT:
-		'At Headout, you only find the best. We do the dirty work so you don’t have to.',
-
-	GREED_IS_GOOD_TITLE: 'Greed is good',
-
+	SELECT_OPTION: '选择一个选项',
+	SELECT_YOUR_OPTION: '选择您的选项',
+	PLEASE_SELECT: '请选择',
+	TOP_THINGS_TO_DO_WORLDWIDE: '全球最值得做的事',
+	COLLECTIONS_IN: '收藏于 {0}',
+	EXPERIENCES_IN: '{0} 在 {1}',
+	DOWNLOAD_APPS: {
+		TITLE: '轻轻一点开启全世界',
+		SUB_HEADING: '享受专享优惠，离线访问您的门票&... 实时更新预订情况。',
+	},
+	ALL_CATEGORIES: '所有类别',
+	COLLECTIONS_PAGE: {
+		TOP_EXPERIENCES: '顶级体验',
+		COMPARISON_TABLE: {
+			SELECT_DATE: '选择日期',
+			DURATION: '持续时间',
+			FLEXIBLE_DURATION: '灵活',
+			INCLUSIONS: '费用包含',
+			MORE_DETAILS: '更多详情',
+			MORE_INCLUSIONS: '更多内容',
+			LESS_INCLUSIONS: '减少夹杂物',
+			NEXT_AVAILABLE: '下一个可用',
+		},
+		HEADER: {
+			EXPERIENCE_ONLY_THE_BEST: '体验最好的 {0}',
+			OUT_OF: '#{0} out of{1} in{2}',
+			DESCRIPTION:
+				'我们已经完成了艰巨的工作--从数百个{0} 体验中找出最佳体验，让您轻松选择。',
+			RATINGS_LABEL: '{0}+ 旅客喜欢这个',
+			RATINGS_DESCRIPTION: '看看他们怎么说',
+			OVERVIEW_LABEL: '游客指南',
+			OVERVIEW_DESCRIPTION: '必看亮点& 关键信息',
+		},
+	},
+	TOP_ATTRACTION: {
+		GLOBAL: '全球最值得做的事',
+		CITY: '最值得去的地方 {0}',
+		SIMILAR_COLLECTION: '类似的活动 {0}',
+		NO_CITY: '最值得做的事情',
+	},
+	PLACES_TO_VISIT: {
+		TITLE: '旅游景点 {0}',
+	},
+	THINGS_TO_DO: {
+		CITY: '按主题浏览',
+	},
+	CATEGORY_PAGE: {
+		RESET: '重置',
+		ALL: '全部',
+		APPLY: '申请',
+		CATEGORIES_CITY: '类别 {0}',
+		CATEGORIES_GLOBAL: '全球分类',
+		WORLDWIDE: '全球',
+		NUMBERS_OF_EXPERIENCES: '{0} 经验',
+		NUMBERS_OF_EXPERIENCE: '{0} 经历',
+		NO_RESULTS_FOUND: '没有可用产品，请扩大搜索范围',
+		ALL_CATEGORIES: '所有体验',
+		MIN_PRICE: '最低价格',
+		MAX_PRICE: '最高价格',
+	},
+	SHOW_MORE: '显示更多',
+	COLLAPSE_ALL: '全部折叠',
+	BREADCRUMB_HOME: '首页',
+	PAYMENT_METHOD: {
+		CARD: '信用卡或借记卡',
+	},
+	WISHLIST_BTN_SAVED: '{0} 节省',
+	LOADING: '正在加载...',
+	PLUS_MORE: '+{0} 更多',
+	MORE: '更多',
+	ALL_DATES: '所有日期',
+	TODAY: '今天',
+	TOMORROW: '明天',
+	SELECT_PREFERRED_DATE: '选择您喜欢的日期',
+	SELECT_PREFERRED_TIME: '选择时间',
+	SELECT_PREFERRED_LANGUAGE: '选择语言',
+	CHOOSE_LANGUAGE: '选择语言',
+	CHOOSE_OPTION: '选择一个选项',
+	SINGLE_TIME: '时间',
+	SELECT_TIME: '选择时间',
+	SELECT_TICKET_TYPE: '选择机票类型',
+	PROCEED_TO_PAYMENT: '继续付款',
+	HERE: '这里',
+	ITINERARY_ID: '行程 ID',
+	AVAILABLE_ONLY_ON_DATE: '此体验仅在此日期提供',
+	AVAILABLE_ONLY_ON_TIME: '此体验仅在此时提供',
+	AVAILABLE_ONLY_IN_LANGUAGE: '该导游服务仅在',
+	AVAILABLE_ONLY_ON_DATE_TIME: '此体验仅在此日期和时间提供',
+	SHOW_TIMINGS: '演出时间',
+	PART_ONE: '第一部分',
+	PART_TWO: '第二部分',
+	DURATION: '持续时间',
+	TWO_PART_SHOW: {
+		SELECTED_SEATS_DESCRIPTION: '所选座位可观看两部分演出',
+	},
+	UNAVAILABLE_ON_DATE: '此日期不可用',
+	GROUP_PRICE_DISPLAYED: '显示的价格是整个团体的集体付款总额。',
+	GROUP_OF: '组别 {0}',
+	PRIMARY_GUEST: '主要客人',
+	LEAD_GUEST: '主宾',
+	GUEST_NUMBER: '游客 {0}',
+	SELECTED: '精选',
+	NEXT_AVAILABLE: '下一次可在',
+	PREV_AVAILABLE: '最近的可用性',
+	LFC_FALLBACK_SUFFIX: '{0} 指南',
+	BOOSTERS: {
+		COMBO: '组合',
+		SELLING_OUT_FAST: '快速售罄',
+	},
+	REQUEST_TIMEOUT_TRY_AGAIN: '请求时间太长。过段时间再试试。',
+	CHOOSE_ALTERNATIVE: {
+		INVALID_LINK: '看来这个链接无效。\n请将适合您的时段回复到原始邮件中。',
+		DATE_NOT_AVAILABLE: '所选日期不可用',
+		TIME_NOT_AVAILABLE: '所选时间不可用',
+		PLEASE_SELECT_VALID_SLOT: '请选择一个有效时段',
+		SLOT_UPDATED_SUCCESS: '插槽已成功更新。您将很快收到门票。',
+	},
+	PAGE_NO_META: '(Page{0})',
+	BANNER: {
+		HEADING: '世界之最在等着你。',
+		SUBHEADING:
+			'查找由专家精心策划的非凡真实体验。获得最后一分钟折扣、现金返还等更多优惠。',
+	},
+	BANNER_CITY: {
+		HEADING: '最值得做的事 {0}',
+		VIDEO_HEADING: '发现在 {0}',
+		SUB_HEADING:
+			'查找由专家策划的最佳{0} 。获取最后一分钟折扣、即时机票和现金返还等更多信息。',
+	},
+	WHO_ALL: '都有谁？',
+	WHAT_TIME: '您喜欢什么时间？',
+	SELECT_DATE_TO_PROCEED: '请选择日期',
+	SELECT_DATE: '选择一个日期',
+	CANCELLATION_CONFIRMATION_TEXT: '请确认是否要取消退款。',
+	CANCELLATION_BUTTON_TEXT: '取消预订',
+	CANCELLATION_CONFIRMED_TEXT:
+		'您的预订已被取消。您将在 30 分钟内收到确认退款的电子邮件。',
+	EARLIER_DATE_UNAVAILABLE: '之前选择的日期不可用',
+	THINGS_TO_DO_IN_CITY: '可做的事 {0}',
+	TOP_EXPERIENCES_IN_CITY: '顶级体验 {0}',
+	IMPORTANT_INFORMATION: '重要信息',
+	POPULAR_THINGS_TO_DO: '热门活动',
+	PAYMENT_FAILURE_ERROR_MESSAGES: {
+		'PAY-0700': '支付网关出现未知错误',
+		'PAY-0701': '未找到卡，请尝试其他卡',
+		'PAY-0740':
+			'您的银行已拒绝此交易。当您旅行或花费比平时多时，就会出现这种情况。请致电银行将该交易列入白名单或使用其他银行卡。',
+		'PAY-0741':
+			'您的银行卡未配置用于此交易。请致电银行将该交易列入白名单或使用其他银行卡。',
+		'PAY-0742': '您的银行卡资金不足。请使用另一张卡。',
+		'PAY-0743': '您的 CVV 号码不正确。请使用正确的号码重试。',
+		'PAY-0744': '您的银行卡信息无效。请重试或使用其他卡。',
+		'PAY-0745': '您已超过银行规定的该卡取款限额。请换一张卡试试。',
+		'PAY-0746':
+			'您的银行已拒绝此交易。当您旅行或花费比平时多时，就会出现这种情况。请致电银行将该交易列入白名单或使用其他银行卡。',
+		'PAY-0748': '付款捕获失败',
+		'PAY-0749': '退款失败',
+		'PAY-0750': '不允许付款作废',
+		'PAY-0751': '付款失效',
+		'PAY-0752':
+			'您使用的是旧版本的应用程序。请更新应用程序或访问 www.headout.com 订票。',
+		'PAY-0753':
+			'支付失败：预订时使用的电子邮件 ID 可能被我们的支付网关列入黑名单。请使用不同的电子邮件 ID 重试。',
+		'PAY-0301': '未标明风险的付款交易。',
+		'PAY-0302': '付款交易已过期。',
+		'PAY-0300': '不支持货币。',
+	},
+	INVALID_CARD_DETAILS: '无效的银行卡信息',
+	ENTER_VALID_CARD_DETAILS_TO_CONTINUE: '输入有效的银行卡信息以继续',
+	TRANSACTION_PROCESSING: '我们正在处理您的交易！',
+	DO_NOT_REFRESH: '请不要关闭或刷新本页面。',
+	TRANSACTION_FAILED: '交易失败',
+	RETRY: '重试',
+	FAILED_PAYMENT_RETRY: '请重试或选择其他付款方式完成预订',
+	PAYMENT_FAILED_RETRY: '付款失败，请重试或使用其他方式。',
+	THREE_DS_FAILURE: '请重试或选择其他付款方式完成预订',
+	MUST_DO_THINGS_IN_CITY: '必须在 {0}',
+	SEE_TICKETS: '查看门票',
+	BROADWAY_SELECT: {
+		HEADERS: {
+			DATE_SELECTION_HEADER: '你想什么时候去？',
+			TIME_SELECTION_HEADER: '您喜欢什么时间？',
+			PAX_SELECTION_HEADER: '有多少张票？',
+			SEAT_SELECTION_HEADER: '你想坐在哪里？',
+			YOUR_PREFERENCES: '您的偏好',
+		},
+		BUTTON_CONFIRM: '确认',
+		BUTTON_PROCEED_TO_PAYMENT: '继续付款',
+		BUTTON_GET_SEATS: '获取座位',
+		BUTTON_CANCEL: '取消',
+		BEST_AVAILABLE: '最佳可用性',
+		SLOT_UNAVAILABLE: '无效',
+		BEST_SEAT_DISCLAIMER:
+			'您将收到在此步骤中所选区域和价格的最佳可用座位。一起购买的门票将安排在一起就座。',
+		COUNTDOWN_TIMER_TEXT: '我们为您保留座位',
+		YOUR_SEATS: '您的座位',
+		RELEASE_SEATS_CONFIRMATION_HEADING: '释放座椅？',
+		RELEASE_SEATS_CONFIRMATION_TEXT:
+			'修改订单将释放您目前持有的座位。这些座位将提供给其他客户。',
+		RELEASE_SEATS_CONFIRM_CTA_TEXT: '发布',
+		RELEASE_SEATS_DENY_CTA_TEXT: '保持',
+		TIMEOUT_HEADING: '对不起，时间到了！',
+		TIMEOUT_TEXT:
+			'我们再也坐不住了。在你们喜欢的座位售罄之前，让我们再选一个时段吧。',
+		TIMEOUT_CTA_TEXT: '我们走',
+		SOLDOUT_HEADING: '售罄',
+		SOLDOUT_TEXT: '您选择的部分已售罄，请选择其他日期或部分并继续。 ',
+		SOLDOUT_CTA_TEXT: '好的',
+		LOADER_HEADING: '我们正在为您寻找最好的座位，请抓紧了！',
+		LOADER_TEXT: '请不要关闭或刷新本页面。',
+	},
+	PARTNERS_SECTION_HEADING: '我们拥有最好的合作伙伴',
+	CANCELLATION_POLICY_HEADING: '取消政策',
+	CANCELLATION_POLICY: {
+		NON_CANCELLABLE_NON_RESCHEDULABLE: '这些机票不能取消或改期。',
+		VALID_UNTIL_DATE:
+			'这些机票不能取消。不过，在{0} 之前，您可以随时使用它们。',
+		VALID_WITHIN_NEXT_DAYS:
+			'这些机票不能取消。不过，您可以在接下来的{0} 天内随时使用。',
+		VALID_WITHIN_NEXT_MONTHS:
+			'这些机票不能取消。不过，您可以在接下来的{0} 个月内随时使用。',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'这些机票不能取消。不过，它们的有效期较长。',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE:
+			'这些机票不能取消。不过，可以在体验开始前最多{0} 小时重新安排。',
+		CANCELLABLE_HOURS:
+			'您可以在体验开始前{0} 小时内取消这些门票，并获得全额退款。',
+		CANCELLABLE_DAYS:
+			'您最多可在体验开始前{0} 天取消这些门票并获得全额退款。',
+		NON_CANCELLABLE_BUT_RESCHEDULABLE_BEFORE_TIME:
+			'这些机票不能取消。不过，可在{1} 当地时间{0} 之前重新安排。',
+		CANCELLABLE_UNTIL_TIME: '您可以在{0} （当地时间{1} ）之前免费取消。',
+	},
+	VALIDITY: {
+		HEADING: '门票有效期',
+		UNTIL_DATE: '这些门票的有效期至{0} 。',
+		UNTIL_DAYS_FROM_PURCHASE: '这些门票自购买之日起{0} 天内有效。',
+		UNTIL_MONTHS_FROM_PURCHASE: '这些门票自购买之日起{0} 个月内有效。',
+		EXTENDED_BUT_UNKNOWN_VALIDITY:
+			'这些门票的有效期较长。具体细节将在门票上标明。',
+		VALID_UNTIL: '有效期至 {0}',
+	},
+	READ_MORE: '更多信息',
+	GET_INSPIRED: '获得灵感',
+	CONTINUE: '继续',
+	PICK_ANOTHER_DATE: '另选日期',
+	LIVE_PRICE: {
+		PRICE_DECREASE: {
+			TITLE: '恭喜您，您刚刚多节省了{0} ！🎉',
+			SUB_TEXT:
+				'这种体验的价格已经下降。请尽情享受优惠，感谢您选择我们。',
+		},
+		PRICE_INCREASE: {
+			TITLE: '请注意！体验价格已更新。',
+			SUB_TEXT:
+				'价格上涨了{0} 。这有时是由于当地合作伙伴在最后一刻改变了价格。请放心，这是您所选时段的最低价格。',
+		},
+		DISCLAIMER: {
+			DESCRIPTION:
+				'由于需求和季节性原因，该体验的价格可能会在预订时发生变化。',
+		},
+	},
+	BLOG: {
+		SECTION_HEADING: '旅游指南和小贴士',
+		CITY_SECTION_HEADING: '获取访问{0} 的灵感',
+		CITY_EXPLORE_LOCAL_HEADING: '像当地人一样游览{0} ',
+		BROADWAY_SECTION_HEADING: '关于百老汇演出的更多信息',
+		LTD_SECTION_HEADING: '关于西区演出的更多信息',
+		CITY_HEADING: '{0} 旅游指南',
+		BROADWAY_HEADING: '百老汇剧院指南',
+		LTD_HEADING: '伦敦剧院指南',
+		CITY_DESCRIPTION:
+			'最值得做的事情、预算小贴士、公共交通、最佳餐厅和美食酒店, 文化小贴士 & 更多内容',
+		BROADWAY_DESCRIPTION: '新手指南，让您了解百老汇的一切。',
+		LTD_DESCRIPTION: '初来乍到者的西区旅游指南。',
+		CITY_BLOG_HEADINGS: {
+			ITINERARIES: '{0} 详细行程',
+			BEST_TIME_TO_VISIT: '最佳旅游时间 {0}',
+			DAY_TRIPS: '一日游 {0}',
+			TIPS: '{0} 旅行小贴士',
+		},
+		BROADWAY_BLOG_HEADINGS: {
+			SHOWS: '50+ 热门百老汇剧目',
+			CHEAP_TICKET: '如何抢购便宜的百老汇门票',
+			SEATING: '百老汇剧院座位图',
+			RESTAURANTS: '百老汇区 30 家最佳餐厅',
+		},
+		LTD_BLOG_HEADINGS: {
+			SHOWS: '50+ 西区热门演出',
+			CHEAP_TICKET: '如何抢购便宜的西区门票',
+			SEATING: '伦敦剧院座位图',
+			RESTAURANTS: '西区 30 家最佳餐厅',
+		},
+	},
+	NEARBY_CITIES_TO_EXPLORE: '附近可游览的城市',
+	PAYMENT_PROOF_LEAD_GUEST: '主宾',
+	PAYMENT_PROOF_DATE: '日期',
+	PAYMENT_PROOF_BOOKING_ID: '预订编号',
+	PAYMENT_PROOF_ITINERARY_ID: '行程 ID',
+	PAYMENT_PROOF_HEADING: '付款证明',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: '支付总额',
+	PAYMENT_PROOF_PAYMENT_RECIVED: '我们已收到',
+	PAYMENT_PROOF_FOOTER_ONE:
+		'入场券上将印有当地服务提供商或旅行社的名称。旅行社保留将旅游合同项下的权利和义务分配给第三方公司的权利。Headout Inc 对此没有任何影响。',
+	PAYMENT_PROOF_PLEASE_NOTE: '请注意',
+	PAYMENT_PROOF_FOOTER_TWO:
+		'这不是增值税发票。请注意，此文件仅为付款证明，并非您的门票，不能兑换所预订的体验。',
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351、',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: '纽约州纽约市 10038',
+	PAYMENT_PROOF_PHONE: '电话：+1 347 897 0100+1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+	PAYPAL: {
+		PAY_WITH: '支付方式',
+	},
+	SELECT_PAYMENT_METHOD: '请选择一种付款方式继续。',
+	SIMILAR_EXPERIENCES: '你会喜欢的类似体验',
+	NUMBER_OF_PAYMENT_METHODS: '{0} 可选项',
+	EACH: '每种',
+	RESCHEDULE_PAGE: {
+		RESCHEDULE_IN_PROGRESS: '改期中',
+		RESCHEDULE_IN_PROGRESS_PARAGRAPH:
+			'我们的预订团队正在处理。预计 1 小时内会有更新。以下是您要求的更改',
+		RESCHEDULE_SHEET_CTA: '好的',
+		SELECT_REVISED_DATE: '选择修订日期',
+		SELECT_REVISED_TIME: '选择修订时间',
+		CONFIRM_RESCHEDULE: '确认改期',
+		CURRENT_DETAILS: '您当前的预订',
+	},
+	PLEASE_SELECT_DATE: '请选择日期继续',
+	DISCOUNTED_SEATS_AVAILABLE: '优惠日期',
+	VOUCHER: {
+		DUMMY_CALLOUT_COPY: '本票仅供内部测试之用。无法使用。',
+		BOOKING_ID: '预订编号',
+		DOWNLOAD_AND_SHOW: '下载与入场券',
+		YOUR_TICKET: '您的机票',
+		CONFIRMATION_NUMBER: '显示确认编号',
+		SCAN_TICKETS: '扫描机票',
+		CLAIM_TICKETS: '申请门票',
+		DOWNLOAD_TICKETS: '下载机票',
+		UNLOCK_CODES_CTA: '查看票号',
+		UNLOCK_TICKETS:
+			'点击下面的按钮，解锁您的唯一注册 ID，在官方网站上注册并确保您的位置。',
+		START_REGISTRATION: '访问您的注册 ID',
+		ACCESS_TRACKING_LINK: '访问跟踪链接',
+		TRACKING_LINK: '跟踪链接',
+		ACCESS_DRIVER_AND_RIDE_DETAILS: '在此查看司机详细信息和集合点信息。',
+		DOWNLOAD_AND_SHOW_PARAGRAPH: '下载并在会场出示这些门票。',
+		ESCORTED_ENTRY_CALLOUT: {
+			TITLE: '重要',
+			PARAGRAPH:
+				'到达目的地后，请前往集合地点，而不是会场。然后，您的当地接待人员会从那里接手！向下滚动查看集合点详情。',
+		},
+		EXCHANGE_TICKET_NOTE: '在演出地点兑换此券，领取实体票。',
+		BOOKING_DETAILS: '预订详情',
+		IMPORTANT_INSTRUCTIONS: '重要说明',
+		CANCELLATION_POLICY: '取消政策',
+		NEED_HELP: '需要帮助吗？',
+		VISIT_HELP_PAGE: '访问我们的帮助页面',
+		URGENT_CALLS: '紧急问题？24x7 致电我们',
+		SCAN_CODES: '扫描代码',
+		GRID: {
+			PURCHASED_BY: '购买者',
+			GUEST: '客人',
+			SEATS: '座位',
+			EXPERIENCE_DATE: '体验日期',
+			DURATION: '持续时间',
+			TIME: '时间',
+			START_TIME: '开始时间',
+			CLOSING_TIME: '关闭时间',
+			OPENING_TIME: '开放时间',
+			VALID_UNTIL: '有效期至',
+			LOCATION_REACH_HERE: '地点（到达此处）',
+			PICKUP_LOCATION: '提货地点',
+			DIRECTIONS: '路线指引',
+			LOCAL_PARTNER_DETAILS: '当地合作伙伴详细信息',
+			PARTNER_REF_NUMBER: '合作伙伴编号',
+		},
+		COMMON_HELP_NOTE:
+			'注：如果您对此活动有任何疑问，或对您的预订有任何疑问，请访问我们的',
+		COMMON_HELP_CENTER: '帮助中心。',
+		PENDING: {
+			EVENT_DETAILS: '活动详情',
+			STATUS_PENDING: '状态： 待定待定',
+			RESERVATION_UNDER_PROGRESS:
+				'预订工作正在进行中。您的门票将很快通过电子邮件发送给您。',
+			KINDLY_REFRESH: '请随时刷新本页面，以查看您的机票。',
+		},
+		PSEUDO_OPEN_DATED: {
+			HEADING: '预订参观时段',
+			RESERVE_MESSAGE: {
+				FIRST_HALF: '预订您喜欢的时段，至少',
+				HOURS_BEFORE: '前小时',
+				SECOND_HALF: '您计划访问的地方。',
+			},
+			CHECK_SLOT_MESSAGE: '来查看可用插槽。',
+			CLICK_HERE: '点击此处',
+		},
+		CANCEL_RESERVATION_PENDING: '您的预订已被取消',
+		TICKET_PAX_COUNT: '门票{0} of{1}',
+		PURCHASE_DATE: '购买日期',
+		DISCLAIMER_HEADING: '免责声明',
+		PRICE: '价格',
+		CHECK_IN: '办理登机手续',
+		DISCLAIMER_PARAGRAPH:
+			'此门票可供一人进入上述公园或参加上述活动。  仅在指定日期有效。\n\t\t无日期的门票不能保证在当日公园拥挤的情况下进入公园。\n\t\t该人员有责任遵守入口处张贴的各区议事规则。\n\t\t未经授权，禁止转售机票。\n\t\t此外，除非另有约定，不得为任何广告或促销目的提供或使用门票，即彩票使用。\n\t\t没有巴黎迪士尼乐园序列号的门票无效。\n\t\tEURO DISNEY ASSOCIÉS S.A.S. - SIREN 397471822 - RCS MEAUX - 3 033 978 999.61 欧元 - 许可证 L-R-22-678、681、684、686、689、695、696、700、702、707、712、725、730、731 和 4484，L-D-22-3405、3420、3421、3422 和 3454 以及 L-R-25-2587 和 2588。',
+		SELECTED_OPTION: '已选择的选项',
+	},
+	BROWSE_BY_THEMES: {
+		VIEW_ALL_CATEGORY: '查看全部 {0}',
+	},
+	HOW_TO_ACCESS_AUDIO_GUIDE: '如何获取语音指南？',
+	FOLLOW_INSTRUCTIONS: '请按照以下说明访问音频指南',
+	STEP: '步骤',
+	INSTALL_OUR_APP: '安装我们的应用程序',
+	INSTALL_OUR_APP_DESC: '在智能手机上下载并安装 Headout 应用程序。',
+	GO_TO_ACCOUNT_PAGE: '进入账户页面',
+	GO_TO_ACCOUNT_PAGE_DESC: '点击应用程序导航栏中的账户图标。',
+	LOGIN_TO_ACCOUNT: '登录您的账户',
+	LOGIN_TO_ACCOUNT_DESC: '使用与预订相关的电子邮件地址登录。',
+	GO_TO_AUDIO_GUIDE: '转至音频指南页面',
+	GO_TO_AUDIO_GUIDE_DESC: '在账户屏幕上，导航至菜单并选择 "Audioguides"。',
+	START_THE_GUIDE: '启动指南',
+	START_THE_GUIDE_DESC: '找到您预订的体验项目，按下 "播放语音导游 "按钮。',
+	HAPPY_HEADOUTING: '快乐出头💜',
+	WE_HOPE_YOU_ENJOY_EXPERIENCE:
+		'我们希望您能享受与我们合作的经历。我迫不及待地想再见到你！',
+	BOOK_NOW_GO_LATER_BANNER: {
+		HEADER: '我们喜欢灵活性',
+		DESCRIPTION: {
+			WITHOUT_VALIDITY: '自由预订，无需选择日期',
+			WITH_VALIDITY: '享受随时出发的自由',
+			TRAVEL_BEFORE: '旅行前',
+		},
+	},
+	B1G1: '买一送一',
+	LESS_IS_MORE_TITLE: '只有最好的',
+	LESS_IS_MORE_TEXT: '在 Headout，你只能找到最好的。我们为您省去繁琐的工作。',
+	GREED_IS_GOOD_TITLE: '贪婪是好事',
 	GREED_IS_GOOD_TEXT:
-		'With quality, you also get lowest prices, last-minute availability and 24x7 support.',
-
-	WE_DONT_JUDGE_TITLE: 'We don’t judge',
-
+		'在保证质量的同时，您还能获得最低价格、最后一分钟可用性和 24x7 全天候支持。',
+	WE_DONT_JUDGE_TITLE: '体验各种风味',
 	WE_DONT_JUDGE_TEXT:
-		'Offbeat or mainstream, a tour or a show, a game or a museum - we have ‘em all.',
-
-	NO_PAIN_ONLY_GAIN_TITLE: 'No pain, only gain',
-
-	NO_PAIN_ONLY_GAIN_TEXT:
-		'Didn’t love it? We’ll give you your money back. Not cocky, just confident.',
-
-	HOME_PAGE_BANNER_HEADING:
-		"The world's best experiences curated just for you",
-
+		'非主流或主流、旅游或表演、游戏或博物馆--我们应有尽有。',
+	NO_PAIN_ONLY_GAIN_TITLE: '没有痛苦，只有收获',
+	NO_PAIN_ONLY_GAIN_TEXT: '不喜欢？我们会把钱退还给你。不自大，只是自信。',
+	HOME_PAGE_BANNER_HEADING: '专为您策划的全球最佳体验',
+	SEARCH_RESULTS: '搜索结果',
+	SEE_MORE_RESULTS_FOR: '查看更多结果',
+	COUNT_EXPERIENCE: '{0} 经历',
+	COUNT_EXPERIENCES: '{0} 经验',
+	SPECIAL_OFFER: '特别优惠',
+	REVIEW_LOC: {
+		VIEW_ORIGINAL: '在 {0}',
+		VIEW_ORIGINAL_NO_LANG: '此评论已翻译。显示原始评论。',
+		TRANSLATE: '翻译审查 {0}',
+		LANGUAGES: {
+			EN: '英语',
+			ES: '西班牙语',
+			FR: '法语',
+			IT: '意大利语',
+			DE: '德国',
+			PT: '葡萄牙语',
+			NL: '荷兰语',
+		},
+	},
+	COMBO_UPSELL: {
+		SCREEN_TITLE: '一起预订并获得',
+		SCREEN_TITLE_OFF_PERCENT: '{0}%折扣',
+		SCREEN_SUBTEXT:
+			'前往{0} ？从以下选项中进行选择，创造更多美好回忆，同时享受令人兴奋的折扣。',
+		PRODUCT_MORE_DETAILS: '更多详情',
+		SELECT_A_DATE: '选择一个日期',
+		SELECT_A_TIME: '选择时段',
+		OFF_WITH_PERCENT: '获取{0}% OFF',
+		RATINGS_TEXT: '{0} 评分',
+		CTA: {
+			PROCEED_TO_CHECKOUT: '继续结账',
+			SKIP: '我跳过',
+			SELECT_PRODUCT: '选择产品',
+		},
+		MORE_DETAILS: '更多详情',
+		PROCEED_TO_CHECKOUT: '继续结账',
+		FAILED_TO_LOAD: '加载页面失败',
+		TRY_AGAIN: '请重试或联系我们的支持团队。',
+		UH_OH: '啊哦',
+		INTERNET_DISCONNECTED: '您似乎没有连接到互联网。',
+		TRY_AGAIN_CTA: '再试一次',
+		CONFIRM_SELECTION: '确认选择',
+		TOTAL: '总计',
+		ERROR_MSGS: {
+			ALL_MISSING: '请选择日期、时间和人数',
+			DATE_AND_PAX_MISSING: '请选择日期和人数',
+			TIME_AND_PAX_MISSING: '请选择时间 & 人数',
+			PAX_MISSING: '请选择宾客人数以继续',
+		},
+		SELECT_PRODUCT: '选择经验',
+		OKAY: '明白',
+		WHO_COMING: '选择宾客人数',
+		PRICE_BREAKUP: '价格细目',
+	},
+	TRAVELER_MEDIA: '嘉宾剪影',
+	LTT: {
+		SELECT_TIME: '选择时间',
+		AVAILABLE_TIME: '可用时段',
+		EXPERIENCE_AVAILABLE_ONLY_AT: '该体验仅在以下时间提供',
+		TWO_PART_SHOW: '两部分节目',
+		INTERVAL: '间隔',
+		EDIT: '编辑',
+		CLEAR_ALL: '全部清除',
+		SELECTION_CLEARED: '选择已清除',
+		UNDO: '撤消',
+		TOTAL: '总计',
+		VIEW_SELECTED_SEATS: '查看所选座位',
+		BACK_TO_SEATMAP: '返回座位图',
+		SEATS_SELECTED: {
+			SINGLE: '{0} 选定座位',
+			PLURAL: '{0} 选定席位',
+		},
+	},
+	REVIEWS_SECTION: {
+		HEADING: '来自满意的客户',
+		HEADING_BOOSTER_TEXT: '受到 3500 多万人的喜爱',
+		SECTION_HEADING: '数百万人喜欢和我们一起出游',
+		SORTING: {
+			MOST_RELEVANT: '最相关',
+			MOST_RECENT: '最近',
+			SORT_BY: '筛选条件',
+		},
+		FILTERING: {
+			GREATER_THAN_4: '4+ 星级',
+			EQUAL_TO_3: '3 星级',
+			LESS_THAN_3: '< 3 星级',
+			WITH_IMAGES: '附图片',
+		},
+		EMPTY_STATE: {
+			SUB_HEADING: '我们无法找到符合您所选筛选条件的评论。',
+			CTA: '显示所有评价',
+		},
+		VERIFIED_REVIEW: '验证合作伙伴评论',
+		TRUST_VB_TAG: '确认预订',
+		REVIEW_SECTION_HEADER: '宾客感言',
+		SEE_MORE_BUTTON_TEXT: '显示所有{0} 评论',
+		REVIEW_CARD_MODAL_TITLE: '评论',
+	},
+	PERSONA_AFFINITY: {
+		SECTION_HEADING: '{0}你的方式',
+	},
+	USE_COUPON_CODE: '使用优惠券代码',
+	MINIMUM_10_OFF: '在 Headout App 上预订可享受最低九折优惠',
+	SCAN_ME: '扫描我',
+	BOOK_IN_APP: '在应用程序中预订',
+	APP_PAGE: {
+		CITY_LINE: '{0} 体验门票等着您',
+		DOWNLOAD_APP_TO_ACCESS_TICKETS: '立即下载应用程序，获取门票！',
+		ACCESS_TICKET_OFFLINE: '离线访问您的机票',
+		SCAN_TO_DOWNLOAD: '扫描下载',
+		GET_REAL_TIME_INFO: '随时随地获取实时更新',
+		GET_APP_ONLY_DEALS: '获取应用程序专属优惠',
+		AVAILABLE_ON: '可在',
+	},
+	DROPS_PAGE: {
+		EPIC_EXPERIENCE: '史诗般的体验，只需 49 迪拉姆',
+		DOWNLOAD_APP: '下载 Headout 应用程序',
+		JOIN_DAILY_AT: '每天在',
+		AT_TIME: ' 5pm ',
+		WIN: 'GST（迪拜标准时间），赢取您的经验',
+		BOOK_NOW: '现在预订，随时旅行',
+		SCAN_TO_DOWNLOAD: '扫描下载',
+		AVAILABLE_ON: '可在',
+	},
+	DROPS_PAGE_3: {
+		ON: '关于',
+		HEADING: '价格降至{0} 。每日。',
+		SUBHEADING:
+			'{0} 现在，您可以以高达{1} 的折扣获得最佳体验。每天都有新内容，只在 Headout 应用程序上提供',
+	},
+	SELECT_PAGE_REVAMP: {
+		SELECT_DATE: '选择',
+		PHOTO_GALLERY: '图片库',
+		HEADOUT_GALLERY: 'Headout 画廊',
+		GUEST_SNAPSHOTS: '来宾快照',
+	},
 	LIVE_INVENTORY: {
-		SLOT_UNAVAILABLE: 'This slot is not available anymore',
-		DIFFERENT_SLOT: 'Please select a different slot.',
-		CTA: 'Book another slot',
+		SLOT_UNAVAILABLE: '此机位已不可用。',
+		DIFFERENT_SLOT: '请选择其他时段。',
+		CTA: '预订另一个时段',
 	},
-
+	COOKIE_BANNER: {
+		DESKTOP: 'Headout 使用 cookie 一次一个字节地改进您的网站之旅。',
+		MOBILE: '工作中的饼干',
+		LEARN_MORE: '了解更多',
+	},
+	SEARCHBAR_TEXTS: {
+		SEARCH_FOR: '搜索',
+		EXPERIENCES_AND_CITIES: '经验和城市',
+		BURJ_KHALIFA: '哈里发塔',
+		DUBAI: '迪拜',
+		VATICAN_MUSEUMS: '梵蒂冈博物馆',
+		ROME: '罗马',
+		EIFFEl_TOWER: '埃菲尔铁塔',
+		PARIS: '巴黎',
+	},
+	TOP_100: '100 强',
+	ASIA: '亚洲',
+	AFRICA: '非洲',
+	EUROPE: '欧洲',
+	NORTH_AMERICA: '北美',
+	SOUTH_AMERICA: '南美洲',
+	OCEANIA: '大洋洲',
+	DISCOVER_ALL_CITIES_WORLDWIDE: '探索全球所有城市',
+	DISCOVER_TOP_THINGS_WORLDWIDE: '发现全球最值得做的事情',
+	SECTION: '部门',
+	SELECTION_LABEL: '本区最佳座位',
+	SELECTION_LABEL_SINGULAR: '本区最佳座位',
+	CLICK_ON_SEATMAP: '点击下方查看您的座位',
+	TICKET: '门票',
+	SELECT_GUESTS: '选择宾客',
+	ROW: '行',
+	EXTERNAL_SEATMAP: {
+		RESERVATION_FAILED: '您选择的座位已不再可用。请选择不同的座位。',
+		FETCH_FAILED: '未能取到座位。请再次选择所需的显示时间。',
+		LOADING_TEXT: '确认座位',
+	},
+	SHARED_AIRPORT_TRANSFER: {
+		ONE_WAY: '单程',
+		ROUND_TRIP: '往返',
+		FROM: '来自',
+		TO: '至',
+		STANDARD_TICKET: '标准票',
+		FIRST_CLASS: '头等舱',
+		SECOND_CLASS: '二等舱',
+		BUSINESS_FIRST_CLASS_TICKET: '商务头等舱机票',
+		DAY_TRANSFER: '日间交通',
+		NIGHT_TRANSFER: '夜间转移',
+		PRIVATE_TRANSFER: '私人接送',
+		TRAVEL_ANY_TIME: '工作时间内随时旅行',
+		ONE_WAY_TRANSFER: '单程转运',
+		ROUND_TRIP_TRANSFER: '往返接送',
+		WHERE_FROM: '从哪里来？',
+		WHERE_TO: '去哪里？',
+		TICKET_TYPE_UNAVAILABLE: '无效',
+		NO_TRIPS_FOUND: '未找到旅行',
+		TRY_RESETTING_FILTERS: '尝试重置过滤器以查看结果',
+		RESET_FILTERS: '重置过滤器',
+		READ_LESS: '更多信息',
+		ONLY_ONE_TICKET_TYPE_AVAILABLE: '只提供一种机票类型',
+		ONLY_ONE_DESTINATION_AVAILABLE: '只有一个目的地可用',
+		ONLY_ONE_AIRPORT_AVAILABLE: '只有一个机场可用',
+		SELECT_YOUR_TICKET: '选择您的机票',
+	},
+	PRIVATE_AIRPORT_TRANSFER: {
+		SEARCH: '搜索',
+		SELECT_PICKUP: '选择取件',
+		FROM: '从哪里来？',
+		TO: '去哪里？',
+		SELECT_DROPOFF: '选择下车地点',
+		ENTER_DESTINATION: '输入您的目的地',
+		PICKUP_DATE: '领取日期',
+		ONWARD_JOURNEY: '前行',
+		SELECT_DATE: '选择日期',
+		PICKUP_TIME: '领取时间',
+		SELECT_TIME: '选择时间',
+		GUEST: '普通',
+		GUESTS: '客人',
+		ADD_GUESTS: '添加客人',
+		SHOWING_TRANSFERS_FOR: '显示转让',
+		ALL_TRANSFERS_INCLUDE: '我们的所有接送服务包括',
+		AIRCON_VEHICLES: '空调车',
+		FREE_HOUR_WAITING: '免费 1 小时等候时间',
+		ENG_SPEAKING_DRIVER: '讲英语的司机',
+		HOW_THIS_WORKS: '如何操作',
+		BOOK_ONLINE: '在线预订',
+		RECIEVE_CONFIRMATION: '接收确认函和司机详细信息',
+		MEET_DRIVER: '与司机见面',
+		ENJOY_RIDE: '祝您旅途愉快',
+		NO_OPTIONS_SEARCH: '没有与您的搜索匹配的选项',
+		EDIT_SEARCH_NUDGE: '尝试编辑所选时间或地点，查看可用选项。',
+		EDIT_SELECTION: '编辑我的选择',
+	},
+	CREDITS_PAGE_LOGIN_SECTION: {
+		ACCESS_CREDITS: '使用 Headout 钱包获取积分',
+		CREDITS_SECURE_WITH_EMAIL:
+			'您的积分将安全地储存在您的 Headout 钱包中。要查看余额，请登录 ',
+		CREDITS_SECURE:
+			'您的积分将安全地储存在您的 Headout 钱包中。登录以查看钱包余额。',
+	},
+	PAYABLE_PER_PERSON: '按人付费',
+	UPCOMING_DESTINATIONS: '即将到达的目的地',
+	NEXT_ON_THE_MAP: '下一张地图',
+	CONTINUE_BOOKING: '继续预订',
+	NEW_SELECT_PAGE: {
+		SELECT_OPTIONS: '您的选择',
+		READ_MORE: '更多信息',
+		READ_LESS: '更多信息',
+		STAY_INFORMED: '很高兴知道',
+		SINGLE_TIME: '可用时段',
+		VISIT_ANYTIME: '随时进入',
+		SELECT_PAX: '选择客人',
+		GUEST: '来宾',
+		GUESTS: '宾客',
+		HIDE_INCLUSIONS: '隐藏夹杂物',
+		VIEW_INCLUSIONS: '查看内容',
+	},
 	MWEB_CHECKOUT_PAGE: {
-		REVIEW_AND_PAY: 'Review & pay',
-		AMOUNT_SAVED: 'Yay, you saved {0}!',
-		ORDER_DETAILS: 'Order details',
-
+		REVIEW_AND_PAY: '审查与工资',
+		AMOUNT_SAVED: '耶，你救了{0} ！',
+		ORDER_DETAILS: '订购详情',
 		BILLABLE_CURRENCY_WARNING:
-			'You are paying in {0} and the total is {1}. The total you pay could differ slightly depending on your bank’s exchange rates.',
-
-		VIEW_MORE: 'View more',
-		VIEW_LESS: 'View less',
-		EMAIL_DESTINATION: 'Your tickets will be sent to {0}',
-		UNAVAILABLE_OPTION: 'No option available',
-		COUPON_APPLIED_SUCCESS: '{0} applied successfully',
-		YAY: 'Yay!',
-		WITH: 'with',
-		PAY_WITH_CARD_TYPE: 'Pay with credit or debit card',
+			'您以{0} 支付，总额为{1} 。您支付的总额可能略有不同，这取决于您的银行汇率。',
+		VIEW_MORE: '查看更多',
+		VIEW_LESS: '查看更少',
+		EMAIL_DESTINATION: '您的门票将寄往 {0}',
+		UNAVAILABLE_OPTION: '无选项',
+		COUPON_APPLIED_SUCCESS: '{0} 成功申请',
+		YAY: '耶',
+		WITH: '与',
+		PAY_WITH_CARD_TYPE: '使用信用卡或借记卡付款',
+		ENTER_PROMO_CODE: '输入优惠码',
+		PROMO_CODE: '优惠码',
+		OTHER_PAYMENT_OPTIONS: '其他付款方式',
 	},
+	RECOMMENDED_DURATION: '建议持续时间',
+	ADDRESS: '地址',
+	ALSO_KNOWN_AS: '又称',
+	YEAR_OPENED: '开业年份',
+	FOUNDED_BY: '创立者',
+	VISITORS_PER_YEAR: '每年游客人数',
+	EXPECTED_WAIT_TIME_STANDARD: '预计等待时间 - 标准',
+	UNESCO_STATUS: '联合国教科文组织地位',
+	ARCHITECTURE_STYLE: '建筑风格',
+	PEAK_OFF_PEAK_WAIT_TIME: '{0} (高峰），{1} （非高峰）',
+	GREAT_FOR: '非常适合',
+	DID_YOU_KNOW: '你知道吗？',
+	ABOUT_POI_NAME: '关于 {0}',
+	WHY_VISIT_POI_NAME: '为何访问{0}?',
+	HIGHLIGHTS: '亮点特色',
+	PRO_TIPS_TO_PICK: '帮助您做出选择的专业建议',
+	PLAN_YOUR_VISIT: '计划参观',
+	GETTING_THERE: '到达目的地',
+	ENTRANCES: '入口',
+	TIMINGS: '时间安排',
+	AMENITIES: '便利设施',
+	ACCESSIBILITY: '无障碍环境',
+	RESCTRICTED_ITEMS: '受限制项目',
+	DRESS_CODE: '着装要求',
+	NEAREST_BUS_STOP: '最近的巴士站',
+	NEAREST_METRO_STATION: '最近的地铁站',
+	NEAREST_TRAIN_STATION: '最近的火车站',
+	NEAREST_PARKING: '最近的停车场',
+	NEAREST_TRAM_STATION: '最近的电车站',
+	NOT_ALLOWED: '不允许',
+	GUEST_GUIDELINES: '访客指南',
+	HOHO: {
+		STOPS_AND_ATTRACTIONS: '停靠站和附近景点',
+		HOP_ON_OFF_AT: '在以下{0} 站点上车或下车',
+		TIMINGS_FREQUENCY: '时间与频率',
+		TOUR_DURATION: '游览时间',
+		EVERY_X_MINS: '每一个 {0}',
+		VIEW_LOCATION: '查看位置',
+		TOP_ATTRACTIONS: '覆盖的主要景点',
+		ROUTES_SCHEDULES: '路线与时间安排',
+		NEED_TO_KNOW: '需要了解',
+		GALLERY: '画廊',
+		SELECT_PREFFERED_TOUR: '选择您喜欢的旅游线路',
+		SELECT_A_TOUR: '选择旅游',
+		SELECT_TOUR_TO_CONTINUE: '选择一个旅游项目继续',
+		HOP_ON_OFF_ANYTIME: '在以下两个时间段之间随时上下车',
+		SELECT_PREFFERED_TIME: '选择时间',
+		SELECT_TIMESLOT: '选择时段',
+		SELECT_TIMESLOT_TO_CONTINUE: '选择时间段继续',
+		SHOW_ALL_PHOTOS: '显示所有照片',
+		ALL_PHOTOS: '所有照片',
+		NEXT_ON: '下一页',
+		OFF_PERCENT: '{0}%折扣',
+		CONTENT_TABS: {
+			Selections: '选择',
+			Inclusions: '费用包含',
+			Routes: '路线',
+			Details: '详细信息',
+			Reviews: '评论',
+			Guest_Stories: '访客故事',
+		},
+		TIMMINGS: '时间安排',
+		BOARDING_POINTS: '{0} 登机点',
+	},
+	BROADWAY_FEE: '价格包括{0} 服务费',
+	FEE_TYPES: {
+		CANCELLATION_INSURANCE_FEE: '取消保险费',
+		CONVENIENCE_FEE: '便利费',
+		HELIPORT_FEE: '直升机场费用',
+		PRIORITY_BOARDING: '优先登机',
+		SERVICE_CHARGE: '服务费',
+		SERVICE_TAX: '服务税',
+		TAX: '税收',
+		VAT: '增值税',
+		VENDOR_SERVICE_FEE: '供应商服务费',
+		INTREPID_MEUSEUM: '无畏博物馆',
+		SEAT_RESERVATION_FEE: '座位预订费',
+		AUDIO_GUIDE_FEE: '音频指南',
+		GUIDEBOOK: '指南',
+		FEE: '预订费',
+	},
+	COMMON_PAX_AVAILABILITY: '很抱歉，您最多只能预订{0} 的门票。',
+	PAX_AVAILABILITY: '很抱歉，您最多只能预订{0} {1} 的门票。',
+	RECOMMENDATIONS_PAGE: {
+		DISCOUNT_REMOVAL_WARNING: '你确定吗？您将错过额外的{0}% 折扣。',
+		VIEW_DETAILS: '查看详情',
+		HIDE_DETAILS: '隐藏详细信息',
+		DISCOUNT_UNLOCKED_SUCCESSFULLY: '耶！您节省了额外的{0}%',
+		POWERED_BY: '由',
+		ADD_MORE_EXPERIENCES: '添加更多体验',
+		SELECT_PREFERENCE: '选择偏好',
+		EXPERIENCE_ADDED: '增加经验',
+		ADD: '添加',
+		SELECT: '选择',
+		ADD_GUESTS: '添加客人',
+		COULD_NOT_ADD_EXP: '无法增加经验。再试一次。',
+		REMOVE_EXPERIENCE: '删除体验',
+		EXPERIENCE_REMOVED: '经验删除',
+		REVIEW_PAY: '还剩一步！审核并付款。',
+		YOU_ARE_SAVING_X: '您正在通过 Headout 节省{0} ',
+		ALL_DONE: '全部完成！{0} 。',
+		ADD_ON_PRODUCT_REMOVED: '已删除附加组件',
+		REMOVE_ADD_ON: '删除附加组件？',
+		NO_LONGER_A_PART: '该附加组件将不再是您订单的一部分',
+		ELEVATE_YOUR_EXP_WITH: '提升您的体验',
+		ADD_ONS: '附加组件',
+		ADD_ONS_HEADING: '附加组件',
+		ORDER_SUMMARY: '订单摘要',
+		ADD_NOW_SAVE_BIG: '在{0} ，您一定会有更多的收获。立即添加，节省更多。',
+		LIMITED_OFFER: '限时优惠，仅限今日',
+		OFFER_DISCOUNT: '优惠折扣',
+	},
+	TOTAL_PAX_BROADWAY: {
+		SINGULAR: '{0} 门票总计',
+		PLURAL: '{0} 门票总计',
+	},
+	CHALLENGE_MODAL_HEADER: '付款验证',
+	DISCOUNT: {
+		CREDITS: 'Headout 荣誉',
+		PROMO: '促销代码折扣',
+	},
+	GOOGLE_AUTH_ERRORS: {
+		SIGNIN_CANCELLED: '签到取消。登录窗口已关闭。请重试。',
+		ACCOUNT_DISABLED:
+			'您的 Google 帐户已禁用或受限。请检查您的账户状态或尝试使用其他账户登录。',
+		PERMISSION_DENIED: '您拒绝了请求的权限。请在登录时授予权限，以便继续。',
+	},
+	USER_FIELDS: {
+		SUB_HEADING_PRIMARY: '代表朋友预订？请输入他们的详细信息。',
+		SUB_HEADING_REMAINING: '添加每位客人的姓名，实现无缝访问。',
+	},
+	RE_SEE_GO_WE: '你确定要离开我们吗？',
+	SAD_TO_SEE: '看到你离开，我们很难过！',
+	THINK_TWICE: '三思而后行--这一行动是永久性的',
+	ACCOUNT_DELETE_TEXT_1:
+		'删除账户后，您将失去预订历史、保存的详细信息、Headout 积分和任何其他优惠。一旦删除就无法恢复，但您可以随时创建新账户。',
+	ACCOUNT_DELETE_TEXT_2:
+		'任何待处理的预订或退款将无法再访问，如果预订或取消中存在未解决的问题，Headout 可能会延迟删除。活动预订和未决问题的通信将继续进行，直至过期。如有任何问题，请发送电子邮件至 support@headout.com。',
+	ACCOUNT_DELETE_TEXT_3:
+		'出于安全、防止欺诈、法律合规或法律要求的其他正当理由，Headout 可能会保留某些数据。',
+	PROCESSING_DELETION: '处理您的申请',
+	PLEASE_PAGE_DO_CLOSE: '请不要关闭或刷新本页面。',
+	REQUEST_SUCCESSFUL: '您的请求成功',
+	THANK_HEADING_YOU_FOR: '感谢您和我们一起出发！',
+	ACCOUNT_BE_DAYS_DELETED:
+		'账户将在 30 天内删除。如果再次使用同一电子邮件登录，将创建一个新账户。',
+	PLEASE_NOTE_USING_SIGN:
+		'请注意，如果您使用同一邮箱登录，我们将为您创建一个新账户。',
+	OKAY: '好的',
+	GOT_IT: '明白',
+	REQUEST_FAILED: '请求失败',
+	WERE_DELETION_INITIATE_REQUEST:
+		'由于错误，我们无法启动您的删除请求。请发送电子邮件至 privacy@headout.com，手动启动删除操作。',
+	DELETE_ACCOUNT: '删除帐户',
+	I_WILL_STAY: '我会留下来',
+	DELETE: '删除',
+	CANCEL: '取消',
+	SETTINGS: '设置',
+	DAY_TRIPS: {
+		JUMP_LINK_ITEMS: {
+			TESTIMONIALS: {
+				TITLE: '{0}M+ 旅客喜欢我们',
+				SUBTITLE_WITHOUT_REVIEWS: '提供一流的体验',
+			},
+		},
+		NEAR_BY_DESTINATIONS_TITLE: '探索更多目的地 {0}',
+		FROM_DESTINATION: '一日游 {0}',
+	},
+	MANAGE_BOOKING_TITLE: 'Headout：管理预订页面',
+	CROSS_SELL_DISCOUNT: {
+		PREFIX: '{0} 节省',
+		SUFFIX: '{0}适用的折扣百分比！',
+	},
+	USER_CURRENCY_PAYABLE: '您将支付 {0}',
+	STEAL_RECOMMENDATIONS_FROM_EXPERTS: '窃取专家建议',
+	PLAN_YOUR_TRIP: '计划行程',
+	YOUR_TRAVEL_GUIDE_FOR_CITY: '您的旅游指南 {0}',
+	TYPE_SOMETHING: '键入一些...',
+	EMAIL_HAS_BEEN_SUBMITTED_SUCCESSFULLY: '电子邮件已成功提交',
+	ERROR_SUBSCRIBING_TO_THE_NEWSLETTER: '订阅时事通讯：',
+	ENTER_A_VALID_EMAIL_ID: '请输入正确电子邮件地址',
+	SIGN_UP_FOR_THE_LATEST: '注册获取最新的{0} 旅游指南',
+	GET_A_FREE_CITY_GUIDE: '从 11K+ 篇文章中获取免费城市指南',
+	TRAVEL_TIPS_TO_YOUR_INBOX:
+		'{0} 的旅游提示、博客和行程直接发送到您的收件箱。',
+	HANDPICKED_ITINERARIES: '精心挑选的行程',
+	MOST_LOVED_ITINERARIES: '最受客人喜爱的行程',
+	DAY_PLAN: '日计划',
+	DAY: '日',
+	DAYS: '天数',
+	CITY_IN_FOCUS: '{0} 聚焦',
+	SAVE_AT_LEAST_10: '至少节省 10',
+	TOP_OFFERS: '最高优惠',
+	GUARANTEED_SAVINGS: '保证节约',
+	TOP_OFFERS_TODAY: '今日最热门优惠',
+	DEAL_OR_NO_DEAL: '成交还是不成交？',
+	DO_MORE_SAVE_MORE: '做得更多，节省更多',
+	BEST_KEPT_SECRETS: '最隐秘的秘密，嘘......',
+	BUCKET_LIST_EXPERIENCES: '遗愿清单上的经历',
+	EAT_LIKE_NO_ONE_WATCHING: '旁若无人地吃',
+	EXPLORE_CITY_LIKE_LOCAL: '像当地人一样游览{0}',
+	TIPS_TRICKS_AND_MORE: '技巧、窍门及更多',
+	BEST_SEATS: '本区最佳相邻座位',
+	DETAILED_DUBAI_ITINERARY: '{0} 详细行程',
+	FEEDBACK: {
+		OR: '或',
+		PLEASE_ENTER_NAME: '请输入您的全名',
+		FILE_SIZE_UPLOAD: '您最多只能上传 3 张图片/视频。',
+		MIN_CHARS: '*最少 30 个字符',
+		DRAG_AND_DROP_MESSAGE: '拖放文件或点击此处上传',
+		SUBMIT: '提交',
+		ENTER_NAME: '输入您的全名',
+		ENTER_BOOKING_ID: '输入您的预订编号',
+		THANKS_FEEDBACK: '感谢您的反馈。它可以帮助我们策划更好的体验。',
+		YOUR_FEEDBACK: '您的反馈有助于我们成长！',
+		EMAIL_BOOKING_ERROR: '请输入您的电子邮件 ID 或预订 ID',
+		PLEASE_ENTER_FEEDBACK: '请输入至少 30 个字符的反馈意见',
+		EMAIL_ID: '电子邮件 ID',
+		BOOKING_ID: 'Headout 预订 ID',
+		PHOTOS_SUBTITLES:
+			'分享照片，使您的评论更具影响力，并有助于改善未来的体验',
+		FEEDBACK_TITLE: '分享您的经验',
+		FEEDBACK_PLACEHOLDER:
+			'请告诉我们您喜欢什么，或者您的体验有哪些地方可以做得更好（最少 30 个字符）。',
+		PHOTOS: '添加照片',
+		MAX_SIZE: '最大 10MB',
+		ENTER_EMAIL: '输入预订时使用的电子邮件 ID',
+	},
+	CITY_UNWRAPPED_TRAVEL_GUIDE: '{0} 拆封：旅游指南',
+	CLOSED_ON: '关闭日期',
+	FREE_ENTRY_ON: '免费入场',
+	AND: '和',
+	TIMEZONE_INFO: '时间以场馆所在时区显示。',
+	SCARCITY_BOOSTERS: {
+		LIKELY_TO_SELL_OUT: {
+			DATE_LEVEL: '这些日期的机票已基本售罄，请尽快预订！',
+			SELLING_OUT_FAST: '快速售罄',
+			THESE_TICKETS_ARE_SELLING_OUT_FAST: '这些门票很快就会售罄！',
+			CONFIRM_YOUR_TICKETS: '在机票售罄前确认机票',
+		},
+		TICKETS_LEFT: {
+			X_TICKETS_LEFT_GET_YOURS: '仅剩{0} 张门票，请在门票售罄前抢购！',
+			X_TICKETS_LEFT_SINGULAR: '{0} 左票',
+			X_TICKETS_LEFT: '{0} 剩票',
+		},
+		FREE_GUIDED_TOUR: {
+			EXCLUSIVE: '独家',
+			TIP_GUIDE_LATER: '现在只需支付门票和导游小费，如果您喜欢导游的话。',
+		},
+	},
+	FREE_GT_VARIANT_INFO_HEADING: '免费游览为何与众不同？',
+	FLEXIBLE_CANCELLATION: {
+		TITLE: '灵活取消',
+		DESCRIPTOR_SUBTEXT:
+			'如果您在体验开始前{0} 小时取消体验，只需支付少量费用即可获得全额退款。',
+		KNOW_MORE: '了解更多',
+		FULL_REFUND: '全额退款',
+		INSTANT: '即时',
+		NO_QUESTIONS: '没有问题',
+		TNC: '条款和条件',
+		ELIGIBILITY: '资格：预订时必须选择并购买灵活取消计划。',
+		CANCELLATION_DEADLINE: '取消期限：可在体验开始前 24 小时内取消预订。',
+		REFUND_AMOUNT:
+			'退款金额：您将收到原支付预订金额（扣除取消保护费）的退款。 ',
+		NON_TRANSFERABLE: '不可转让：仅对本次预订有效。',
+		GUIDELINES:
+			'指导原则：如果客人在取消前兑换或使用了门票的任何部分，则本计划失效。在这种情况下，将适用标准的取消政策，并且不会额外退款。',
+		FLEXI_CANCEL_AT: '可灵活取消，仅限{0} ',
+		FLEXI_CANCEL_AT_DISABLED: '无法灵活取消',
+		INSTANT_REFUND: '如果您在体验开始前{0} 小时取消，可立即获得全额退款。 ',
+		INSTANT_REFUND_DISABLED: '这不适用，因为您的应付款总额超过了{0} 。 ',
+		FLEXIBLE_CANCELLATION_FEE: '灵活的取消费用',
+		TICKETS_CONFIRMED:
+			'您的门票已确认！为确保您的预订安全，门票将在体验开始前 24 小时显示。',
+		PROTECTED_UNTIL: '保护至 {0}',
+		UNSURE_TRAVEL_PLANS: '不确定您的旅行计划？',
+		REFUND_GUARANTEED: '保证 100% 退款',
+		NO_REFUND: '不退款',
+		SAFE_CHOICE: '安全的选择',
+		CANCELLABLE_UNTIL: '可取消，直至 {0}',
+		LOCAL_TIME: '当地时间',
+		NO_QUESTIONS_ASKED: '没有任何问题，任何理由都可以取消。',
+		IF_YOU_ARE_SURE: '如果你确定，我们也确定。请记住，不能退款。',
+		ONLY_PERCENTAGE_OF_TOTAL: '仅占总价的{0}',
+		CHOSEN_BY_TRAVELERS: '上周被数百名旅行者选中',
+		HEADOUT_PROTECTS: '出口保护',
+	},
+	TRUSTPILOT_WIDGET_CAPTION_DESKTOP:
+		'真实经历的真实用户评价。深受各地探险家的信赖。',
+	TRUSTPILOT_WIDGET_CAPTION_MOBILE: '各地探险者信赖的真实用户评价。',
+	TRUST_TOOLTIP_HEADER: '我们如何收集用户评价？',
+	TRUST_TOOLTIP_CONTENT:
+		'这些评分包括来自 Headout 客人和我们在当地经营该体验的可信赖合作伙伴的经过核实的用户评价。所有用户评价均来自于参加过此次体验的真实旅行者。',
+	TOFU_VERTICAL_COLLECTION_LAYOUT: {
+		EXPERIENCES_CARD_TITLE: '体验精彩',
+	},
+	COMBO_DISCOUNT_BANNER: '您的{0}% 组合交易在所有选择后解锁',
+	PARTNER_INFO: {
+		SUPPLIED_BY: '由',
+		REGISTERED_ADDRESS: '注册地址',
+		COMPANY_NUMBER: '公司注册号',
+		VAT_NUMBER: '增值税号',
+		EIN_NUMBER: 'EIN 号',
+		EMAIL_ADDRESS: '电子邮件',
+		PHONE_NUMBER: '电话号码',
+		X_MORE: '{0} 更多',
+		DELI: null,
+	},
+	SCROLL_TO_DETAILS: '滚动查看详情',
+	SELECT_OPTIONS: '选择选项',
+	OPTIONS: '选项',
+	MEETING_POINT: '会议地点',
+	SCROLL_TO_TOP: '已选择的选项',
+	RESERVE_NOW_PAY_LATER: {
+		BOOK_NOW_PAY_LATER: '现在预订，稍后付款',
+		CANCEL_BEFORE:
+			'今天就锁定您的位置，无需支付任何费用，并可在体验前{0} 小时内免费取消。',
+		KNOW_MORE: '了解更多',
+		KNOW_MORE_DETAILS:
+			'今天就在{0} 上预订您的体验。在体验开始前{1} 小时内免费取消。',
+		OPTION_AT_CHECKOUT: '您可以在结账时选择该选项。',
+		BOOK_NOW_PAY_LATER_AT_CHECKOUT: '现在预订，结账时再付款',
+		WHEN_TO_PAY: '选择支付时间',
+		PAY_NOW: '立即付款',
+		RESERVE_NOW_DESC:
+			'我们将从您的银行卡{0}{1} ,{2} 。您可以在{3} （当地时间{4} ）之前免费取消。',
+		PAYABLE_TODAY: '今天付款',
+		PAYMENT_HEADING: '使用信用卡或借记卡确认',
+		PAYMENT_TRUST: '今天不会从您的卡中扣款。',
+		SOUNDS_GOOD: '听起来不错',
+		BOOK_NOW_AT: '在 {0}',
+		BILLABLE_CURRENCY_WARNING:
+			'您将以{0} 支付，总计为{1} 。您支付的总额可能会因银行汇率不同而略有差异。',
+		BOOK_NOW_PAY_LATER_DESCRIPTOR_SUBTEXT:
+			'现在预订，无需支付任何费用。如果计划有变，可免费取消。',
+		BNPL_TERMS_CONTENT: {
+			TITLE: '立即预订，稍后付款条款和条件',
+			TERMS_OF_USE: '使用条款',
+			INTRO: '本 "立即预订，稍后付款 "条款和条件（以下简称 "条款"）适用于用户使用平台上提供的 "立即预订，稍后付款"（以下简称 "BNPL"）功能进行的所有预订。这些条款应与{0} 一并阅读，所有使用但未在此定义的大写术语应具有{1} 中赋予它们的相应含义。如在解释条款时出现任何重叠或不一致，最终决定权归 Headout 所有，您不得根据自己的方便解释条款。',
+			SECTIONS: [
+				{
+					TITLE: '1. 什么是 BNPL？',
+					CONTENT:
+						'即刻预订，稍后付款（"BNPL"）是由 Headout 提供的一项延期付款服务，让符合条件的用户在预订体验时无需支付预付款。在结账过程中选择 BNPL 后，用户的预订将被确认并记录为有效预订，但须遵守此处规定的条款。根据 BNPL 贷款机制：',
+					SUB_POINTS: [
+						'预订时无需预付款。',
+						'用户应在预订时提供有效的银行卡信息，而 Headout 将在预订时指定的日期和时间（通常在适用的取消窗口到期前）向用户提供的支付工具自动扣款（"自动付款"）。',
+						'用户可在预定自动付款之前随时取消预订，而无需承担任何付款义务。',
+					],
+				},
+				{
+					TITLE: '2. 资格条件是什么？',
+					SUB_POINTS: [
+						'BNPL 仅适用于在体验日期前至少四 (4) 天或更早进行的预订。',
+						'只有选定的、可取消的体验才有资格参加。',
+						'Headout 保留确定资格的权利。',
+					],
+				},
+				{
+					TITLE: '3. 预订和付款流程是什么？',
+					SUB_POINTS: [
+						'当您选择 BNPL 时，您的预订即被确认并立即创建预订。',
+						'预订时，您需要输入有效的银行卡信息。在此阶段不会扣款。',
+						'付款将在取消窗口关闭前 12-24 小时从您的银行卡中扣除。确切时间将在结账时和您的确认电子邮件中显示。如果在银行卡扣款前取消预订，则您无需为此类预订支付任何款项。',
+						'如果付款成功，您的机票将被解锁，并可通过您的注册账户/电子邮件访问。',
+						'如果付款失败，预订将自动取消，您将收到电子邮件通知。',
+						'根据体验的取消政策，您可以在取消窗口关闭前随时取消 BNPL 预订。',
+						'如果在处理付款后取消，则适用的退款将按照我们的常规取消政策执行。',
+					],
+				},
+				{
+					TITLE: '4. 不包括哪些内容？',
+					CONTENT: 'BNPL 不适用于：',
+					SUB_POINTS: [
+						'不可取消的体验',
+						'预定在预订日期后四（4）天内进行的体验。',
+					],
+				},
+				{
+					TITLE: '5. 其他条款：',
+					SUB_POINTS: [
+						'银行卡信息通过我们的支付服务提供商（PSP）进行标记化和安全存储，以符合适用的法律法规。',
+						'您授权我们在预定的自动付款日期一次性收取费用。',
+						'您将通过电子邮件和/或推送通知收到与 BNPL 预订相关的确认、提醒和更新。',
+						'将在预定自动付款前 24 小时发送提醒电子邮件',
+						'我们保留限制或暂停被发现滥用系统的用户访问 BNPL 的权利。',
+					],
+				},
+				{
+					TITLE: '6. 责任限制',
+					CONTENT:
+						'Headout 仅作为中介平台，并非体验的提供者。我们的责任仅限于退还承保金额。我们对所有间接损失概不负责。',
+				},
+				{
+					TITLE: '7. 修改',
+					CONTENT:
+						'Headout 可随时修改或终止 BNPL 和这些条款。最新版本可随时在我们的网站上查阅。更新后继续使用即表示您已接受。',
+				},
+				{
+					TITLE: '8. 联系我们',
+					CONTENT:
+						'如需有关 BNPL 的支持，请通过 support@headout.com 联系我们。',
+				},
+			],
+		},
+	},
+	COMPANY_DETAILS_CONTENT: {
+		title: '公司详情',
+		LEGAL_INFO: {
+			title: '法律信息',
+			ENTITY_NAME: '法律实体名称',
+			ADDRESS: '通信地址',
+			AUTH_REP: '授权代表',
+			REG_NO: '公司注册号',
+			TIN: '纳税识别号（TIN）',
+		},
+		LEGAL_NOTICE: {
+			title: '法律声明',
+			content:
+				'所有法律信函必须通过电子邮件或邮寄方式发送至我们的法律部：',
+			EMAIL_ADD: '电子邮件',
+			POSTAL_ADD: '邮政地址',
+		},
+		ODR: {
+			title: '在线争议解决（ODR）',
+			content:
+				'Headout 既不愿意也没有义务参与消费者仲裁委员会的争议解决程序。不过，根据欧盟法规，您可以通过以下链接访问欧盟委员会的在线争议解决 (ODR) 平台：',
+		},
+	},
+	TERMS_OF_USE_CONTENT: {
+		title: 'Headout：使用条款',
+		introduction: '本使用条款自上述最后更新日期（"使用条款"）起生效。',
+		lastUpdated: '2025 年 4 月 2 日',
+		sections: [
+			{
+				title: '定义',
+				items: [
+					'附加信息：Headout 可能会要求用户和所有其他预定人提供某些信息，以评估完成预定和/或获得相关服务的资格。',
+					'预订/预约：指用户在 Headout 平台/网站上预订服务。',
+					'预订确认：包括预订确认凭证/门票，以及用户完成预订付款后 Headout 发出的确认电子邮件。',
+					'体验/服务：包括观光旅游、休闲活动、景点门票及其他旅游和娱乐服务。',
+					'Headout/ We：Headout Inc. 是一家特拉华州公司，地址为 82 Nassau St #60351 New York, NY 10038，包括其附属公司、集团/相关公司、继承人和受让人。',
+					'Headout 账户：任何用户在 Headout 平台/网站注册时创建的账户。',
+					'Headout 账户凭证：指任何用户在创建 Headout 账户时设置的登录 ID 和密码。',
+					'Headout 积分：预订积分，可用于未来在平台上进行的预订。用户可通过定向营销活动或 Headout 自行决定的其他机制，获得取消预订或服务的退款。只有拥有有效 Headout 账户的用户才能使用 Headout 信用点数。',
+					'互动论坛：指讨论论坛、公告板、评论服务或其他论坛，您和本网站的其他用户可在其中发布用户内容。',
+					'列表：平台上列出的每项体验或服务。',
+					'平台/网站：通过 www.headout.com 访问 Headout 的互联网预订平台。它还包括相关网站、附属网站和合作伙伴网站、移动应用程序、工具、平台、链接的社交媒体账户或其他设施。',
+					'隐私政策：管理 Headout 隐私条款的法律文件。',
+					'退款金额：指供应商在取消预订时处理/退还的金额。',
+					'销售渠道：包括 Headout 的网站、移动应用程序、销售人员、呼叫中心、分公司、代理商等。',
+					'供应商：包括最终服务供应商，即旅游经营者、活动组织者、景点、旅行社和票务供应商。',
+					'供应商条款：由供应商指定的条款和条件，适用于供应商提供的服务和服务的使用。',
+					'使用条款：规范用户使用任何销售渠道的法律文件。',
+					'第三方网站：指由 Headout 以外的其他方运营的网站。',
+					'用户/您/您的: 任何访问/显示兴趣/使用 Headout 平台或通过其任何销售渠道提供的任何服务的人。',
+					'用户内容：指用户以多种不同方式在平台上发布的任何内容，包括但不限于撰写评论、发帖、上传和发布照片或视频、发表评论或建议、提交想法、对其他用户的贡献进行评级以及向本网站和/或 Headout 提交其他类似贡献或内容。平台的所有用户均可看到用户内容。',
+					'网站内容：指网站上提供的内容和信息，包括但不限于消息、数据、信息、文本、音乐、声音、照片、图形、视频、地图、图标、软件、代码或其他材料。',
+				],
+			},
+			{
+				title: '导言',
+				items: [
+					'本使用条款连同隐私政策构成用户与 Headout 之间具有约束力的合同。本使用条款适用于用户使用任何销售渠道，包括但不限于平台/网站。Headout 运营平台/网站，允许 (a) 供应商向用户提供平台上列出的体验/服务；(b) 用户与此类服务供应商直接签订合同。',
+					'Headout 并非旅行或旅游代理机构，也不单独提供此类体验或服务。当用户在平台上预订体验或服务时，用户直接从供应商处购买该体验或服务。Headout 通过其平台仅为购买体验门票提供便利。除协助用户向供应商付款外，Headout 也不会以任何身份担任用户的代理人。',
+				],
+			},
+			{
+				title: '平台的访问和使用',
+				items: [
+					'通过访问、注册和/或在平台上进行预订，用户同意使用条款中提及的各项条款，且不作任何修改。用户声明已阅读并理解使用条款。在所有预订中，预订人应被视为代表预订中指定的所有人接受这些使用条款。',
+					'Headout 可随时修订本使用条款。除非另有说明，否则修订版将自发布之日起生效。如果这些使用条款的变更/修订减少了您的权利或增加了您的责任，Headout 将在 Headout 网站上发布相关通知，或通过电子邮件通知其用户。在 Headout 对本使用条款进行更改后继续使用平台，即表示您同意遵守这些更改并受其约束。如果您不同意本文件中提及的任何条款，您不得使用或访问 Headout 的平台。',
+					'作为使用平台的条件，您声明并保证(i) 您在使用平台和/或完成预订过程中提供的所有信息均真实、准确、最新且完整，且 (ii) 您已年满 18 周岁。',
+					'如果您是未成年人，希望在平台上进行任何预订，您必须确保此类预订只能由达到法定年龄的人（父母、兄弟姐妹或法定监护人）进行。',
+					'您对网站的使用和预订仅允许用于个人、非商业用途和/或对网站上提供的体验进行预订的合法请求。您同意不使用本网站提出任何投机、虚假或欺诈性的预订请求。如 Headout 知悉任何此类情况，Headout 有权取消该等预订，而用户将无权向 Headout 索要任何赔偿。',
+					'您进一步声明并保证：(a) 您的 Headout 帐户目前未被暂停，且您之前未被 Headout 限制使用本网站；(b) 您并非代表 Headout 的竞争对手行事；(c) 您不得创建一个以上 Headout 账户；且 (d) 您有充分的权力和授权与 Headout 签订此具有法律约束力的协议，且在此过程中不会违反您作为一方的任何其他协议。',
+					'我们保留在任何时候以任何理由（包括但不限于违反本使用条款）拒绝任何人访问本网站的权利。',
+					'通过访问和使用本网站，您同意并确认 Headout 并不认可本网站上的任何列表或内容，且 Headout 不能保证其准确性。您还同意，Headout 仅提供一个市场平台，并非任何体验的实际供应商。因此，访问和使用本网站的风险由您自行承担。',
+					'您可能需要创建一个 Headout 账户，并提供您的相关信息，以使用网站上的某些功能，包括在您进行预订时。您有责任为您的 Headout 账户凭证保密。您还须对与您的 Headout 账户相关的所有活动（包括预订）承担全部责任。您同意在您的 Headout 账户出现任何未经授权的使用时，立即发送电子邮件至 support@headout.com 通知我们。您还同意，如果您的 Headout 账户遭到任何未经授权的使用，您不会向 Headout 提出任何索赔。作为本网站的用户，您了解并同意，对于使用您的 Headout 帐户和/或 Headout 帐户凭据进行的任何未经授权的预订，Headout 及其附属机构均不对您或他人承担任何责任。如果您发现任何未经授权使用您的 Headout 帐户的行为，您将立即 (1) 更改 Headout 帐户凭据并 (2) 通知 Headout 有关此类未经授权的使用。',
+					'我们可自行决定终止或暂停您访问您的 Headout 账户或使用本网站的全部或部分能力，无论出于任何理由或无理由，恕不另行通知或承担任何责任。例如，如果您滥用本网站，我们可能会终止或暂停您的 Headout 账户或使用本网站的能力。任何此类终止或暂停都可能阻止您访问您的 Headout 账户、网站、用户内容、网站内容和/或任何其他相关信息，包括但不限于您的有效预订。',
+					'您可随时联系我们，要求我们禁用您的 Headout 帐户，并停止使用本网站的任何及所有部分，从而暂停您的 Headout 帐户。如果您暂停您的 Headout 帐户，我们可能会继续显示您之前发布的用户内容，并且没有义务删除任何此类用户内容。',
+				],
+			},
+			{
+				title: '在 Headout 上搜索和预订',
+				items: [
+					'您可以使用网站上提供的各种选项或体验类型、旅行目的地等标准搜索体验。搜索结果基于与您的搜索和其他标准的相关性。',
+					'预订房源时，您同意支付房源中提到的价格、适用税费和其他适用费用，如 Headout 服务费和退房时确定的任何其他费用。除非另有说明，否则每次挂牌的价格将以每人为单位进行报价。价格以在平台上提供相关列表的供应商指定的费率为基础。Headout 不决定 "列表 "的定价。价格将以您在使用网站时选择的货币列出。预订付款所需的任何货币兑换将按照 Headout 确定的汇率进行。在进行预订之前，挂牌报价如有变更，恕不另行通知。',
+					'预订中包含的服务由供应商决定。列表中的报价仅包括列表页面上具体显示的服务。',
+					'本使用条款适用于您对网站的使用，包括您的预订请求，而供应商提供的服务和您对服务的使用则受供应商条款的约束。这些供应商条款可能在列表中指明，或在预订完成后通知您，或在供应商或相关体验的网站上提供。在根据预订使用服务之前，您同意阅读并理解供应商条款，并受其约束。尽管有上述规定，在您与 Headout 的法律关系方面，如果供应商条款与本使用条款相冲突，应以本使用条款为准。您与供应商之间的互动风险由您自行承担。',
+					'您进一步同意并确认，对于因(i) 未向您传达供应商条款而给您或任何其他人造成的任何损失、费用、损害（包括财产损失）或伤害，Headout不承担任何责任；(ii) 您未阅读和理解供应商条款；(iii) 供应商违反供应商条款；(iv) 供应商条款中的任何错误、缺陷或不准确之处；或 (v) 供应商的任何其他行为、遗漏、错误、陈述、保证、违约或疏忽。',
+					'预订某些列表需要您满足某些先决条件或标准，以确定您预订列表和使用相关服务的资格。您必须阅读并理解作为供应商条款一部分的前提条件或标准。我们甚至可能寻求某些附加信息，以评估用户完成预订和/或获得相关服务的资格。您同意准确提供附加信息。如果根据不准确的附加信息完成预订，且供应商认为您不符合获得服务的资格，则对于您因该预订而产生的任何损失、损害或费用，Headout概不负责。如果您因供应商发现您不符合获得服务的资格而无法从供应商处获得服务，则 Headout 也没有义务退还预订价格。',
+					'当您完成预订付款后，Headout 将向您发出预订确认函。在完成预订付款后，您和供应商之间直接形成了供应和购买服务的双方合同。',
+					'除本使用条款外，用户还应阅读 Headout 网站 "帮助 "部分的常见问题，以详细了解 Headout 提供的服务。用户同意，除本使用条款外，还受此类常见问题内容的约束。',
+				],
+			},
+			{
+				title: '付款',
+				items: [
+					'当您进行预订时，Headout会收集您的付款信息并处理付款，以确保您为预订支付的价格在扣除Headout费用（如有）后转存至供应商账户。在此过程中，Headout只负责向用户收取款项并将其转给供应商。除非另有规定，否则必须全额付款才能预订或确认预订。',
+					'预订价值可能需要缴纳关税、境外交易费、货币兑换费或其他适用于您居住国的费用。您的银行或支付卡公司可能会将付款兑换成当地货币（您居住国家的货币），并可能会收取费用，从而导致列表上显示的金额与最终向您收取的金额存在差异。如果您对任何适用的货币兑换或费用有任何疑问，Headout 建议您联系您的银行或信用卡公司。',
+					'Headout 信用点数可供 Headout 注册用户在今后预订时使用。Headout 优惠积分不可转让，不可退款或兑换现金。Headout 保留更改 Headout 信用额使用条款的权利，包括但不限于其价值、使用及有效性，恕不另行通知或通知。如果Headout发现您滥用Headout信用点数，意图给Headout造成非法损失，并给您自己带来利益，Headout将有权采取适当行动，包括但不限于撤销Headout信用点数和停用Headout账户。',
+					'Headout 作为一个在线市场，无法为用户的预订开具税务发票。不过，在用户的书面要求下，Headout 可为已完成的预订开具付款收据。收据内容应包括（但不限于）已付金额、已使用的任何 "出团奖励"、客人姓名以及相关旅行团详情。用户可联系 support@headout.com 索取收据，Headout 将尽力在收到请求后二十四 (24) 小时内签发收据。Headout 保留自行决定收据格式和内容的权利。',
+				],
+			},
+			{
+				title: '取消和修改预订',
+				items: [
+					'预订一旦完成，您不得更改或取消预订并退款，除非该列表或适用于该列表的供应商条款另有规定。',
+					'所有与取消和修改预订有关的事宜均由供应方决定和/或确定。鉴于购买体验是您与供应商之间的合同，除非 Headout 与相关供应商之间达成相反协议，否则 Headout 不会制定取消/修改预订的条款，也不会就取消/修改预订做出任何决定。',
+					'根据列表或供应商条款中规定的取消/修改条款，您可以(i) 选择取消或修改预订；或 (ii) 通过预订确认中指定的联系方式联系 Headout，询问取消/修改预订的可用选项。在收到此类请求后，如有需要，"今日头条 "可联系相关供应商，在取消/修改预订前获取信息或寻求确认。',
+					'如果您根据本条款及供应商的取消条款取消/修改了预订，在收到供应商退还的金额后，Headout将向您退还相应金额。Headout 澄清，在任何情况下，Headout 在收到供应商的退款之前，都不会向您支付退款金额。Headout 收到供应商的退款金额后，将尽力在收到供应商退款的七（7）天内启动退款。作为默认做法，Headout 会将退款金额处理到原始付款来源。不过，如果原始付款来源不可用，您可以选择以用户的 Headout 账户获得 Headout 积分形式的退款。这些 Headout Credits 不可转让，也不可退款或兑换现金。如前所述，目前预订不能使用部分 Headout Credits 积分。Headout 保留更改 Headout 信用额使用条款的权利，包括但不限于价值、使用和有效性，恕不另行通知或通知。',
+					'如果您使用促销代码进行预订，或者如果您在退房过程中接受了折扣或特价，您可以通过取消/修改预订使折扣或特价无效。在调整您预订时享受的折扣或特别优惠后，Headout 将向您退还任何款项。',
+					'一旦体验开始，或对于您已开始使用的任何体验套餐、住宿、餐饮或任何其他服务，均不退款。',
+					'供应商可能会在您购买后对预订进行变更，变更包括但不限于日期、价格、内含项目、承保范围、年龄要求和/或体验的任何其他特征和/或要求。当 Headout 知悉任何有关更改时，会尽快通知阁下。您与供应商之间有关此类变更的权利应受供应商条款管辖。对于因预订变更而产生的任何损失、费用、成本、损害或伤害，Headout 概不负责。',
+					'根据该等变更，如果供应商取消预订或允许您取消预订，则今日头条将尽力在收到供应商提供的退款后七（7）天内处理退款金额。如果供应商允许您根据变更修改预订，我们将在获知后立即通知您我们收到的任何相关信息。对于因或涉及（i）您无法修改预订，（ii）供应商未能就预订修改与我们或您进行沟通，或（iii）根据预订修改提供的服务而产生的任何损失、费用、成本或损害，Headout将不对您或任何其他人承担任何责任。',
+					'我们可以自行决定，为了保护我们的利益、供应商的利益和/或您的利益，撤销我们的服务，从而推翻供应商的取消政策。我们也可自行决定为您安排退还部分或全部费用。您同意我们对此类取消或退款不承担任何责任。',
+					'在任何取消预订的情况下，您同意并理解，Headout仅负责在收到供应商退还的预订金额后处理退款。您还同意，针对任何预订的所有责任均由供应商承担。Headout 不承担任何其他形式的责任，包括但不限于您遭受的任何附带损失。',
+				],
+			},
+			{
+				title: '您的责任和风险承担',
+				items: [
+					'您对自己的行为和疏忽负责，并对参与体验的任何人的行为和疏忽负责。例如，这意味着：(i) 您有责任在离开体验场所时保持与您到达时相同或基本相同的状态；(ii) 您必须诚信行事，尊重体验地点的其他人，始终遵守所有适用法律以及供应商可能规定的任何条款或规则。如果您未能遵守适用的当地法律或供应商规定的条款，供应商可能会要求您离开/退出体验或景点，或依法采取任何其他行动。',
+					'您承认预订后的活动具有固有风险，因此您同意，在适用法律允许的最大范围内，您承担因访问和使用平台、参与任何体验、在体验场所或在线与他人进行任何其他互动而产生的全部风险。这意味着您有责任分析并了解您所选择的预订体验是否适合您的所有方式和方法。例如，体验可能会带来疾病、身体伤害、残疾或死亡的风险，而您选择参与这些体验即自愿承担了这些风险。',
+				],
+			},
+			{
+				title: '网站违禁活动',
+				items: [
+					'网站内容以及用于提供此类网站内容的基础设施为本公司所有或根据有效许可授予本公司。您同意不以其他方式修改、拷贝、分发、传输、展示、执行、复制、出版、许可、创作衍生作品、转让或出售或再出售任何网站内容，或从本网站或通过本网站获得的任何产品或服务。对网站内容、产品和/或服务的任何其他使用，均需事先获得 Headout 的书面许可。',
+					{
+						text: '此外，您同意您不会也不会协助或使他人能够： 1：',
+						subItems: [
+							'将网站或网站内容用于任何商业或非法目的',
+							'使用任何机器人访问、监控或复制任何网站内容；在未经我们明确书面许可的情况下，为任何目的使用本网站或任何网站内容的spider、scraper或其他自动化手段或任何手动程序进行访问、搜刮、索引、检索或以其他方式使用本网站或任何网站内容',
+							'违反本网站的限制规定，或绕过或规避为防止或限制访问本网站而采取的其他措施',
+							'采取任何行动，对我们的基础设施造成或可能造成不合理或不成比例的巨大负荷，或对网站提出过高的流量要求。',
+							'未经我们事先书面授权，将本网站的任何部分 "框架化"、"镜像化 "或以其他方式并入任何其他网站',
+							'试图修改、翻译、改编、编辑、反编译、反汇编或逆向工程与本网站相关的任何软件',
+							'使用本网站威胁、跟踪、欺诈、煽动、骚扰或鼓动骚扰他人，或以其他方式干扰其他用户使用本网站',
+							'利用本网站宣扬对受保护群体的偏执或歧视',
+							'使用本网站侵犯任何第三方权利，包括任何违反保密、版权、商标、专利、商业秘密、道德权利、隐私权、公开权或任何其他知识产权或专有权利的行为',
+							'使用本网站提交或传播色情或非法内容',
+							'使用本网站向未成年人索取个人信息，或伤害或威胁伤害包括未成年人在内的任何人',
+							'试图通过黑客攻击、密码挖掘或任何其他手段，在未经授权的情况下访问网站、用户账户、计算机系统或与网站相连的网络',
+							'使用本网站传播任何计算机病毒、蠕虫、缺陷、特洛伊木马或其他具有破坏性的项目',
+							'使用任何干扰本网站正常工作或试图干扰本网站正常工作的设备、软件或例行程序',
+							'使用本网站侵犯任何计算机网络的安全，破解密码或安全加密代码',
+							'破坏或干扰本网站的安全，或以其他方式对本网站造成损害',
+							'删除、规避、禁用、破坏或以其他方式干扰网站的任何安全相关功能、防止或限制使用或复制网站内容的功能，或执行网站使用限制的功能',
+							'在网站上发布任何违反美利坚合众国法律或访问本网站所在国当地法律的内容，或这些法律明令禁止的内容。',
+						],
+					},
+				],
+			},
+			{
+				title: '欺诈活动',
+				items: [
+					'我们对任何欺诈活动采取零容忍政策。在某些情况下，如果我们怀疑发生了欺诈交易，我们可能会与您联系，要求您提供更多信息，以核实您预订的合法性，并确保您的预订与任何欺诈活动无关。如果您选择不提供所要求的信息，我们保留取消您预订的权利。请注意，这些行为完全符合所有用户和供应商的最佳利益，Headout 对任何此类取消概不负责。',
+					'欺诈者可能会使用不同的网络钓鱼技术来获取个人和机密信息，包括个人的付款详情，从而达到欺诈的目的。这些网络钓鱼技术可能涉及创建虚假网站、信息和电子邮件等。我们强烈建议您对这些网络钓鱼方法保持警惕和了解。如果您发现或成为以 Headout 名义进行的任何此类网络钓鱼企图的受害者，我们恳请您立即向 orm@headout.com 报告此类活动。我们还敦促您立即向您的银行或法律可能要求的任何其他机构报告此类交易。',
+				],
+			},
+			{
+				title: '电子通讯',
+				items: [
+					'当您使用 Headout 网站，或从您的桌面或移动设备向我们发送电子邮件、短信和其他通信信息时，您是在与我们进行电子通信，并同意我们可以通过多种方式与您通信，如电子邮件、应用内推送通知，或在网站上发布通知和信息。',
+					'您可以通过 support@headout.com 提出申请，取消订阅与营销相关的电子邮件。任何此类请求都将在收到请求后七（7）个工作日内得到处理。但是，Headout 可能会继续向您发送非营销信息，例如与任何即将到来的预订相关的信息。',
+					'如因用户就上述通讯提出错误投诉，或因用户因任何原因提供错误联络资料，而导致任何当地电讯监管机构或任何其他机构采取任何行动，或与此有关的任何/各类损失、开支、费用、损害或伤害，用户须向 Headout 作出弥偿。',
+				],
+			},
+			{
+				title: '内容',
+				items: [
+					'您和网站的其他用户可能会向 Headout 或在其网站上发布或提交一些用户内容。我们可能会以多种不同方式使用此类用户内容，包括但不限于在网站上展示、重新格式化、翻译成其他语言、编辑以确保清晰度和语法、将其纳入广告和其他作品、创作衍生作品、推广、  并进行分发。您还同意，Headout可能会联系您，让您发表评论和/或拍摄您所预订体验的视频或图片，这完全是可选的。如果您同意与 Headout 共享该用户内容，Headout 将拥有在其平台上使用、再利用或复制该用户内容的无限权利。Headout 无需就此类用户内容向您支付任何费用。',
+					'通过提交用户内容，您授予 Headout 及其子公司和/或附属公司全球性、非排他性、免版税、全额缴付、永久、可转让、不可撤销和可完全再许可的权利，以 (a) 出于任何目的，在全球范围内通过任何已知或今后设计的媒体使用、复制、修改、改编、翻译、分发、出版、创作衍生作品以及公开展示和执行该等用户内容；(b) 使用您提交的与此类用户内容相关的名称。您承认 Headout 可自行决定为您的用户内容提供归属。您承认并同意用户内容是非保密和非专有的。如果确定您保留用户内容的精神权利（包括署名权或完整性权利），您特此声明：(a) 您不要求在用户内容或其任何衍生作品或升级或更新中使用任何个人身份信息；(b) 您不反对 Headout 或其被许可人、继承人和受让人公布、使用、修改、删除和利用用户内容；(c) 您永远放弃并同意不要求或主张任何用户内容中作者的任何及所有精神权利；且 (d) 您永远免除 Headout 及其被许可人、继承人和受让人根据任何此类精神权利对 Headout 提出的任何索赔。',
+					'本网站还包含一些互动论坛，您应对使用此类互动论坛承担全部责任。您同意自行承担使用此类互动论坛的风险。通过使用任何此类  在互动论坛上，您明确同意不通过本网站张贴、上传、传输、分发、存储、创建或以其他方式发布由以下内容组成或包括以下内容的任何用户内容：',
+					{
+						text: '违禁内容包括',
+						subItems: [
+							'非法、诽谤、中伤、淫秽、色情、下流、淫荡、暗示、骚扰、威胁、侵犯隐私或公开权、辱骂、煽动、欺诈或其他令人反感的内容',
+							'构成、鼓励刑事犯罪或为刑事犯罪提供指示的内容，侵犯任何一方权利的内容，或以其他方式造成责任或违反任何适用法律的内容',
+							'可能侵犯任何一方的专利、商标、商业秘密、版权或其他知识产权或专有权利的内容',
+							'冒充任何个人或实体的内容，或以其他方式歪曲您与个人或实体的隶属关系的内容，包括 Headout',
+							'任何第三方的私人信息，包括但不限于姓名、地址、电话号码、电子邮件地址和信用卡号',
+							'病毒、损坏的数据或其他有害、破坏性或毁灭性文件',
+							'与张贴用户内容的互动区域主题无关的内容',
+							'根据 Headout 的唯一判断，(i) 违反本条款之前的分节，(ii) 令人反感，(iii) 限制或阻止任何其他人使用或享用互动区域或本网站，和/或 (iv) 可能使 Headout 或其附属机构或网站用户遭受任何伤害或承担任何类型的责任的内容或内容链接',
+						],
+					},
+					'您必须对您提交的用户内容负责。您承担与此类用户内容相关的所有风险，包括任何人对其准确性、完整性或实用性的依赖，或您披露此类用户内容中可识别您个人身份的任何信息。您声明您拥有或有必要的权限使用并授权使用此处所述的用户内容。您不得暗示此类用户内容是由 Headout 以任何方式赞助或认可的。',
+					'用户应对在平台上发布、存储或上传的任何用户内容，或对其造成的任何损失或损害承担全部责任。用户同意不发布任何可能构成诽谤、中伤、诋毁、遗漏、虚假、淫秽、色情、亵渎或以任何方式违反法律的用户内容。如果 Headout 因您在本网站上发布的任何用户内容而被任何法庭或任何政府机构追究责任，您同意就 Headout 蒙受的任何该等损失及/或损害向 Headout 作出赔偿。',
+					'Headout 可筛选、编辑或监控用户内容。Headout 保留权利及绝对酌情权，可在任何时间、以任何理由删除、筛选、翻译或编辑任何用户内容而无需通知，及/或由第三方代表 Headout 执行该等行动。Headout 没有义务保留或向您提供您的用户内容的副本。',
+					'如果任何用户在 Headout 平台上发现非法或违反适用法律的内容，可向 legal@headout.com 提交书面投诉。收到此类投诉后，"今日头条 "将尽最大努力在 3 个工作日内审查并解决该问题。  天。Headout 会在同一时限内将决定通知投诉人。Headout 保留采取其认为适当的任何行动的权利，包括但不限于删除或修改所报告的内容。',
+					'如果用户因 Headout 采取的内容审核行动而受到不利影响，可在该行动发生之日起六（6）个月内向 legal@headout.com 提交书面申请，提出争议。Headout 将审查该请求，并将其决定告知用户。如果用户对 Headout 的决定不满意，可根据适用法律诉诸庭外争议解决机制。',
+					'您对互动论坛或本网站其他部分的任何违反上述规定的使用均违反了本使用条款，并可能导致终止或暂停您使用互动论坛、本网站的权利和/或关闭您的 Headout 账户。',
+				],
+			},
+			{
+				title: '第三方网站链接',
+				items: [
+					'本网站可能包含指向第三方网站的超链接。这些超链接仅供参考。这些第三方网站出现在本网站上，并不表示 Headout 认可这些第三方网站上的材料，也不表示 Headout 与这些网站的运营商有任何关联。我们不控制第三方网站，也不对其内容或其所有者和运营者的隐私或其他做法负责。确保您选择的超链接和/或从任何此类第三方网站下载的软件不含病毒是您的全部责任。',
+					'在某些情况下，第三方网站可能会询问您是否希望将您的个人资料与平台 Headout 链接。选择这样做完全是自愿的。如果您决定链接您的个人资料，但后来希望禁用此类链接，您应联系相关第三方网站。',
+					'您可能会注意到 Headout 网站上的一些第三方网站链接。用户须自行承担访问该等链接的风险，若因访问该等链接及在该等链接上自愿分享个人信息而遭受任何损失或损害，Headout 概不负责。用户将受此类第三方网站的使用条款和隐私政策的约束，建议用户查看此类条款。',
+				],
+			},
+			{
+				title: '遵守《数字千年版权法',
+				items: [
+					'如果您认为我们的网站或我们的任何其他系统或网络以构成版权侵权的方式复制了您的作品，请致信 IP@headout.com。在根据本标题发送任何涉嫌侵权的通知时，请向 Headout 提供以下信息：',
+					{
+						text: '您的通知必须包括',
+						subItems: [
+							'受权代表版权权益所有人行事的人的电子签名或实物签名',
+							'关于您声称被侵权的版权作品的描述',
+							'说明您声称侵权的材料在网站上的位置',
+							'您的地址、电话号码和电子邮件地址',
+							'您的声明：您真诚地认为，所指控的使用未经版权所有者、其代理人或法律授权',
+							'您在作伪证的情况下做出的声明，证明您通知中的上述信息准确无误，并且您是版权所有者或受权代表版权所有者行事',
+						],
+					},
+					'Headout 只对基本符合上述要求的通知作出回应。我们将调查您的索赔，并通过您向我们提交通知时使用的联系方式通知您。',
+					'为确保您的通知符合《数字千年版权法案》的要求，请参阅《美国法典》第 17 卷第 2 条。§ 512(c)(3).',
+				],
+			},
+			{
+				title: '免责声明和责任限制',
+				items: [
+					'我们 "按原样 "提供本平台和所有网站内容，不作任何形式的保证，并且我们不作任何明示或暗示的保证。例如：(i) 我们不认可或保证任何供应商、列表或经验的存在、行为、性能、安全、质量、合法性或适宜性；(ii) 我们不保证网站的性能或不中断；以及 (iii) 我们不保证对列表或供应商（如有）进行的验证、身份或背景调查能够识别过去的不当行为或防止未来的不当行为。本使用条款中的免责声明在法律允许的最大范围内适用。如果您拥有我们无法否认的法定权利或保证，则任何此类法定权利或保证的期限将限制在法律允许的最大范围内。',
+					'尽管此处包含任何规定，在任何情况下，Headout均不对您或任何其他方的任何后果性、间接性、惩戒性、特殊性或惩罚性损害承担责任，无论其是否因违约、侵权（包括疏忽）或其他原因引起，也无论此类损害是否可预见，也无论Headout是否已被告知发生此类损害的可能性。',
+					'根据这些使用条款，Headout的总体责任不应超过您就构成本协议项下索赔标的的预订向Headout支付的金额。尽管任何有限补救措施的基本目的均已失效，但在适用法律允许的最大范围内，本条款中的免责声明和限制仍将适用。',
+				],
+			},
+			{
+				title: '不可抗力',
+				items: [
+					'用户同意，在某些特殊情况下，由于各种原因，如天灾、流行病、疫情、商业紧急状况、劳工动乱、破产、政府决定、恐怖活动、任何操作和技术问题，或 Headout 和/或供应商无法控制的任何其他原因，Headout 和/或供应商可能无法履行已确认的预订。',
+					'用户理解并同意，Headout 仅作为一个市场，在已进行预订的情况下，不对任何导致预订取消的不可抗力情况负责。然而，如果 "今日头条 "事先了解到任何可能导致预订取消或无法兑现的情况，则 "今日头条 "将承担有限责任，在扣除必要和适用的费用（如相关供应商退款）后退还预订金额。',
+					'用户进一步同意，如果预订因某些技术原因（如网络故障、第三方服务器问题、支付网关/银行问题等）或任何其他类似问题而未得到确认，则 Headout 只负责退还用户的预订金额（如有）。用户还同意，一旦上述退款得到处理，Headout 将免除所有责任。',
+					'如出现任何间接、惩罚性、附带、特殊或后果性损害，Headout 将不承担任何责任，用户也不得向 Headout 追讨任何此类损失。',
+				],
+			},
+			{
+				title: '赔偿',
+				items: [
+					'对于因 (i) 您违反本使用条款或供应商条款 (ii) 您在使用本网站或获取服务时未能遵守适用法律而引起的任何诉讼、索赔、诉讼、程序、要求、调查或指控，您应向 Headout 及其员工、董事、代理和供应商作出赔偿、为其辩护并使其免受损害；或 (iii) 您在使用本网站、参与体验活动或使用任何服务时的作为或不作为导致的任何人身伤害、财产损失或死亡。',
+				],
+			},
+			{
+				title: '总则',
+				items: [
+					'管辖法律和管辖权：本使用条款受纽约州法律管辖，并根据纽约州法律解释和执行，不适用法律冲突原则。对于本使用条款引起的或与之相关的任何争议，各方在此不可撤销地接受纽约州州法院和联邦法院的专属管辖。',
+					'禁令救济：您承认并同意，违反您在本条款中的某些义务可能会对 Headout 造成重大损害，而这些损害无法仅通过支付损害赔偿金来补救。因此，您特此同意，除针对任何此类违约行为可采取的所有其他补救措施外，Headout 还有权在可能发生损害的任何司法管辖区寻求初步和永久性禁令救济，且无需缴纳保证金。',
+					'任务；约束效力：未经 Headout 事先书面同意，您不得转让或委托这些使用条款或您在这些使用条款下的任何权利或义务，任何声称的转让均无效，且不具任何效力。Headout 可自行决定自由转让或委托这些使用条款或其任何许可、权利或职责。这些使用条款对 Headout、其继承人和允许的受让人具有约束力，并使其受益。',
+					'部分无效：如果本使用条款中的任何规定被有管辖权的法院认定为无效或不可执行，则其余规定仍将具有完全效力，且该规定将按其纳入本使用条款的形式进行修改，以实现该规定的原意。如果无法以可执行的方式进行修改，则该条款将从其余条款中分离出来，其余条款将继续有效。',
+					'不得弃权：除非获得 Headout 官员的书面同意，否则对本使用条款中任何条款或条件的弃权均无效，对 Headout 也不具约束力。Headout 在任何时候未能执行本使用条款的任何规定，或未能要求您在任何时候履行本使用条款的任何规定，均不得解释为现在或将来放弃该等规定，也不得以任何方式影响 Headout 此后执行每项该等规定的能力。',
+					'完整协议：在您和 Headout 之间，这些使用条款规定了与此处主题相关的完整协议和谅解，并取代所有先前和同期的通信、陈述、讨论以及与此类主题相关的协议。',
+					'如果本使用条款的英文版本与任何译文之间存在任何不一致或冲突，则以英文版本为准，并作为所有目的的管辖文件。',
+				],
+			},
+		],
+	},
+	PRIVACY_POLICY_CONTENT: {
+		title: 'Headout：隐私政策',
+		lastUpdated: '2025 年 4 月 2 日',
+		sections: [
+			{
+				title: '为什么要制定本隐私政策？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: 'Headout 对保护和管理您的个人信息保持警惕并作出承诺。因此，Headout 实施了本隐私政策，旨在保护您的个人信息。',
+							},
+							{
+								text: '本政策特别说明了 Headout 在以下情况下收集、处理、披露和保护您的个人信息的程序：您 i.) 作为用户访问我们的网站 www.headout.com 或其移动应用程序（"平台"）；或 ii.) 作为供应合作伙伴访问 https://hub.headout.com/（"Headout Hub"）；或 iii.) 作为联盟合作伙伴访问 https://partner.headout.com/affiliate/（"Headout 合作伙伴平台"）或 iv.) 作为创作者合作伙伴访问我们的创作者网站（"创作者平台"）[平台、供应合作伙伴平台、联盟合作伙伴平台和创作者平台统称为 "Headout 平台"]。本政策还旨在指导您了解自己的隐私权。根据本政策，我们还建议您在遇到任何问题/疑问时如何联系我们。',
+							},
+							{
+								text: '请注意，我们使用您的个人信息，主要是为了以最佳方式向您提供 Headout 平台上的服务，提高 Headout 平台的整体使用率，以及开展本政策中概述的其他处理活动。',
+							},
+							{
+								text: '本隐私政策不适用于与 Headout 平台链接的第三方网站/应用程序。用户应参阅相关第三方网站/应用程序的隐私政策，以了解这些网站/应用程序将如何收集和处理其个人信息。',
+							},
+							{
+								text: '本隐私政策应与 "使用条款"、"供应合作伙伴协议"、"联属合作伙伴条款 "和 "创作者条款 "一并阅读，所有使用但未在此定义的大写术语应具有上述不同条款中赋予它们的相应含义。如在解释条款时出现任何重叠或不一致，最终决定权归 Headout 所有，您不得根据自己的方便解释条款。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '您如何受本隐私政策条款的约束？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '通过使用或访问 Headout 平台，您同意根据本隐私政策收集和使用/处理个人信息。收集信息是提供 Headout 平台服务所必需的。如有任何疑问，请通过 privacy@headout.com 与我们联系。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '隐私政策中提及的条款',
+				content: [
+					{
+						type: '段落',
+						items: [
+							{
+								text: '就本隐私政策而言',
+							},
+						],
+					},
+					{
+						type: '清单',
+						items: [
+							{
+								text: '账户指在 Headout 平台上为您创建的唯一账户，用于访问我们的服务或部分服务。',
+							},
+							{
+								text: '公司（在本协议中称为 "Headout"、"本公司"、"我们 "或 "我们的"）指 Headout。Inc.、其附属机构、子公司和/或与 Headout 相关的任何其他法人团体。',
+							},
+							{
+								text: 'Cookies 是 Headout Platform 放置在您的电脑、移动设备或任何其他设备上的小文件，其中包含您浏览历史记录的详细信息。',
+							},
+							{
+								text: '设备指任何可用于访问 Headout 平台的设备，如电脑、手机或数字平板电脑。',
+							},
+							{
+								text: '个人信息是与您有关并有助于识别您身份的任何信息。个人信息由您在使用 Headout 平台提供的服务时共享。Headout 向您收集这些信息，是为了向您提供 Headout 平台上的服务，并履行其不同的法律义务。详细信息请参阅第5点（Headout收集哪些类型的信息？',
+							},
+							{
+								text: '隐私政策/方针是指并包括本文件以及将来可能对本文件做出的修订。这也应包括今后 Headout 围绕本政策可能出台的任何其他文件。',
+							},
+							{
+								text: '社交媒体平台是指 Facebook、Instagram 等平台。用于在不同情况下与公司沟通和/或在 Headout 平台上创建登录账户。',
+							},
+							{
+								text: '服务供应商是指在今日头条平台上列出的卖家/供应合作伙伴，包括联属会员和其他业务合作伙伴。',
+							},
+							{
+								text: '第三方供应商是指公司为确保 Headout 平台的顺利和无差错运行而聘用的第三方公司或个人。这些第三方也可能由本公司聘用，以更好地促进 Headout 平台提供的服务，包括分析您对 Headout 平台的使用情况。',
+							},
+							{
+								text: '用户是指访问/显示兴趣/使用平台提供的任何服务的任何人',
+							},
+							{
+								text: '网站指 www.headout.com',
+							},
+							{
+								text: '您/你们 "是指用户、服务提供商和创作伙伴',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Headout 为什么收集您的个人信息？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '我们收集个人信息和其他相关信息，主要是为了帮助我们向您提供 Headout 平台上提供的服务，以及开展本政策所述的其他处理活动。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: 'Headout 会收集哪类信息？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '个人信息：',
+								subItems: [
+									{
+										text: '我们收集的个人信息取决于各种变量，包括但不限于您与我们互动的背景、您使用的产品、服务和功能、您的位置以及适用法律。我们收集的个人信息可分为两类，即不可识别的个人信息和个人身份信息。',
+									},
+									{
+										text: '"无法识别的个人信息 "是指无法用于识别您或特定个人的信息。这些数据也可以是匿名的。这些数据包括但不限于有关平台服务使用情况的汇总数据、屏蔽 IP 地址等。\n"个人身份信息 "是指您的个人身份信息，可用于区分或追踪您的身份。我们收集这些信息也是为了让您使用 Headout Platform 的某些功能。这些信息包括但不限于姓名、社会保险号、出生日期和地点、电话号码、地址、电子邮件 ID、付款/卡详情等信息。',
+									},
+								],
+							},
+							{
+								text: '自动化信息：',
+								subItems: [
+									{
+										text: '当您访问 Headout 平台时，您的一些信息会被自动捕获。我们获取的这些自动信息属于非可识别个人信息类别。以下是自动获取的几大类信息：',
+										bulletPoints: [
+											'设备信息，如访问 Headout Platform 使用的浏览器、访问 Headout Platform 使用的设备、操作系统、应用程序版本号等。',
+											'当您访问 Headout 平台时，IP 信息也会被采集。',
+											'行为信息，即您如何访问 Headout 平台、您访问 Headout 平台的哪些不同部分、您的访问持续时间等。',
+											'您访问 Headout 平台的日期和时间。',
+										],
+									},
+									{
+										text: '所有上述自动获取的信息均用于以下目的：',
+										bulletPoints: [
+											'确保我们 IT 系统的安全，例如，防御针对我们系统的特定攻击，并识别攻击模式；',
+											'实现负载平衡，即在多个设备上分配对 Headout Platform 的访问，并为您提供最快的加载时间；',
+											'了解您的人口统计、兴趣和行为，以便为您提供最佳服务；',
+											'在有具体刑事犯罪迹象的情况下，以便进行刑事起诉、避免伤害或法律制裁；',
+										],
+									},
+								],
+							},
+							{
+								text: '饼干',
+								subItems: [
+									{
+										text: '此外，我们还使用不同类型的 Cookie 来跟踪您对 Headout 平台的使用情况，并存储某些信息，以进一步帮助我们为您提供更加个性化的服务。由于您使用 Headout 平台提供的任何服务，您的设备上可能会放置某些 cookies。',
+									},
+									{
+										text: '总的来说，我们在这一领域使用了两套不同的技术，即',
+										bulletPoints: [
+											'Cookies 或浏览器 Cookies。这是一个小文件，当您访问 Headout 平台时，它会自动放置在您的设备上。您可以指示您的浏览器拒绝所有 Cookie 或指示何时保存 Cookie。如果您不接受我们的 Cookies，您可能无法使用 Headout 平台的某些部分。',
+											'网络信标也称为透明gifs、像素标签和单像素gifs，附在 Headout 平台的不同部分和我们的电子邮件中，允许我们监控和了解用户的活动。',
+										],
+									},
+									{
+										text: '这些存储在您设备上的 Cookie 可以是 "持久 "或 "会话 "Cookie。持久 Cookie 是指即使您下线也会保留在设备上的 Cookie，而 Session Cookie 会在您关闭网络浏览器后自动删除。',
+									},
+									{
+										text: '我们使用会话 Cookie 和永久 Cookie，目的如下：',
+										bulletPoints: [
+											'必要/基本 Cookie\n类型会话 Cookie\n目的：这些Cookies对您访问Headout平台的不同部分至关重要，如果不允许使用这些Cookies，您可能无法访问Headout平台提供的服务。这些 cookie 进一步帮助我们验证您的身份，防止您在 Headout 平台上进行任何形式的欺诈活动。',
+											'Cookies 政策/通知 接受 Cookies\n类型持久 Cookie\n目的：这些 Cookies 可识别您是否接受 Cookies 的使用。',
+											'功能 Cookie\n类型持久 Cookie\n目的：这些 Cookies 允许我们记住您在使用 Headout 平台时所作的选择，例如记住您的登录信息或语言偏好。这些 Cookies 的主要目的是在您每次使用 Headout 平台时为您提供更加个性化的体验。',
+										],
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '我们如何使用您的个人信息？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '在您访问 Headout 平台时收集的您的个人信息仅用于合法目的，旨在为您提供服务。我们不会向任何人出售或出租这些信息，也不会与任何第三方共享您的信息，除非适用法律另有规定，且本隐私政策另有规定，以及/或为满足您的要求所必需。如果根据本隐私政策与第三方共享您的任何信息，并且如果第三方处理任何此类信息，则将根据其各自的隐私政策进行处理。我们要求您主动参考相关第三方的隐私政策。',
+							},
+							{
+								text: '从您那里收集的个人信息用于以下用途：',
+								subItems: [
+									{
+										text: '用于预订目的：我们使用您的个人信息，其中可能包括您和您的同行旅客的姓名、电子邮件 ID、付款详情等，以确保在 Headout 平台上进行的所有预订以令人满意的方式完成并享受。',
+									},
+									{
+										text: '用于营销目的：我们与服务提供商和/或任何其他第三方一起开展营销和促销活动，我们可能会使用个人信息（可能包括姓名、电子邮件 ID、联系方式等），以确保在此类营销和促销活动中向用户提供必要的优惠。此外，用户还可能收到有关营销活动、新闻通讯、奖励计划和提供特别优惠的独家促销活动的电子邮件/通知。在此条款下，我们还将使用内容创作者提交的内容为 Headout 开展推广活动。',
+									},
+									{
+										text: '客户服务：Headout 还使用服务提供商提供的信息（可能包括个人数据）来提供各种支持服务。这可能包括但不限于回应服务提供商或用户的请求、问题或疑虑。',
+									},
+									{
+										text: '注册和管理目的：Headout 还会使用联系方式和财务数据，以便有效管理与服务提供商的商业安排。任何信息，包括服务提供商的名称和地址，都将根据本政策以及与服务提供商签订的协议使用。',
+									},
+									{
+										text: '其他原因：我们还可能出于其他一些原因使用您的个人信息，这些原因包括但不限于',
+										bulletPoints: [
+											'提供、维护和改进我们的服务；',
+											'出于不同目的与您沟通，包括但不限于让您了解有关 Headout 平台所提供服务的任何更新；',
+											'Headout 平台上的任何更改；',
+											'用于客户服务；',
+											'用于寻求服务审查；',
+											'用于调查目的；',
+											'用于银行业务；',
+											'为您提供最佳服务的任何其他目的。',
+										],
+									},
+								],
+							},
+							{
+								text: '我们会出于下述目的与各种第三方（包括美国以外其他国家的第三方）共享您的信息：',
+								subItems: [
+									{
+										text: '与服务提供商：我们可能会与服务提供商共享用户的个人信息，以便向用户提供某些产品、服务或促销活动。',
+									},
+									{
+										text: '与第三方供应商：我们可能会与第三方供应商共享您的个人信息，以监控和分析我们服务的使用情况、与您联系或采取必要的适当行动为您提供我们的服务。',
+									},
+									{
+										text: '与关联公司：我们可能会与我们的附属机构共享您的个人信息，在这种情况下，我们将要求这些附属机构遵守本隐私政策。关联公司包括我们的母公司和任何其他子公司、合资伙伴或我们控制的或与我们处于共同控制下的其他公司。作为参考，我们在运营过程中可能与之共享您个人信息的子公司名单如下：',
+										bulletPoints: [
+											'Tourlandish Online Ventures Private Limited',
+											'Headout Europe GmbH',
+											'Headout Events Tickets LLC',
+											'英国 Headout 有限公司',
+										],
+									},
+									{
+										text: '与支付合作伙伴：为完成通过 Headout 平台提供的服务，您需要付款或与我们共享您的财务数据，如银行账户/银行卡详细信息。我们将根据在 Headout 平台上使用的服务，处理每种情况下所需的相关个人信息。同样，您的部分个人信息将由协助处理付款的各方处理，包括但不限于付款网关、银行合作伙伴或可能参与此类流程的任何其他第三方。',
+									},
+									{
+										text: '与公司：在进行任何合并、出售公司资产、融资或向另一家公司收购我们全部或部分业务时，我们可能会与一家公司共享或转让您的个人信息，或在谈判期间共享或转让您的个人信息。',
+									},
+									{
+										text: '与其他用户：当用户在平台或任何其他第三方/社交媒体平台上与其他用户分享个人信息或以其他方式进行公开互动时，此类信息可能会被所有用户查看，并可能公开传播到外部。如果用户通过第三方/社交媒体平台与其他用户互动或注册，用户在第三方/社交媒体平台上的联系人可能会看到用户的姓名、个人资料、图片及其活动描述。',
+									},
+									{
+										text: '除上述情况外，如有需要，您的个人信息可能会被进一步披露：',
+										bulletPoints: [
+											'根据法律、法院命令、任何执法机构或任何法律目的；',
+											'用于审计和合规目的；',
+											'符合您作为用户的更大利益的任何其他目的。',
+										],
+									},
+								],
+							},
+							{
+								text: '某些第三方/供应商可能会选择保留您的部分个人信息。然而，这仅限于为您提供符合本政策或任何其他条款的服务，这些条款可能通过 Headout 与您达成的单独安排而适用于您。请注意，这些第三方/供应商已通知我们，他们遵守各自的隐私法，并制定了详细的隐私政策。如果您想了解这些第三方/供应商的情况，可以通过 privacy@headout.com 写信提出要求，我们将尽可能满足您的要求。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '用户生成的内容和社交媒体平台：',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '用户在平台或任何社交媒体平台上上传、提交和/或发布的任何内容，包括但不限于评论、评级、聊天或讨论，统称为 "用户内容"。用户应对所有用户内容的真实性和正确性负全部责任。',
+							},
+							{
+								text: '任何用户发布的用户内容对访问平台或发布该用户内容的社交媒体平台的其他用户可见。用户同意对此不持异议。',
+							},
+							{
+								text: '我们可能允许用户使用其个人社交媒体账户（如 Facebook、Google 等）在平台上创建账户。在这种情况下，我们可能会从您的社交媒体账户中获取您的部分个人信息，如姓名、电子邮件地址、电话号码等。',
+							},
+							{
+								text: '此外，当您在社交媒体上或通过我们的帖子与我们互动时，我们可能会收集和处理您在此类互动中提供给我们的信息。当您在我们的社交媒体平台上 "赞"、"分享 "或 "转发 "一篇文章、留下评论或提交其他内容时，可能会发生这种情况。在这方面的数据处理符合相关隐私法，并为您提供最佳服务。还请注意，在使用社交媒体平台时，这些社交媒体平台的隐私政策和您在这些社交媒体平台上进行的隐私设置也将适用。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '收集儿童数据',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '根据我们的使用条款，我们建议只有达到法定年龄的人才能在平台上进行预订。不过，在某些情况下，年满法定年龄的人可能会为子女预订机票。对于这种情况，我们要声明，在 Headout，我们重视包括儿童在内的每个人的隐私。如果我们收到儿童/未成年人的个人信息，我们将确保合法处理此类信息，并在获得成年人士同意的情况下处理此类信息。如 Headout 知悉用户为未成年人或低于有关司法管辖区的法定同意年龄，Headout 保留权利终止向该用户/账户提供所有服务，而无须事先通知。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '我们会将您的个人信息保存多长时间？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '您的个人信息在我们服务器上的保留期限为满足收集此类信息的目的所需的时间。但是，如果法律要求，我们可能会将您的个人信息保留更长时间。下面的数据保留时间表进一步解释了从您那里收集的各类信息的保留期限：',
+								tableData: {
+									headers: ['信息', '保存期限'],
+									rows: [
+										[
+											'预订数据、入住数据、特殊要求数据',
+											'只要用户仍是客户',
+										],
+										['用户联系信息', '只要用户仍是客户'],
+										[
+											'付款信息',
+											'处理交易/预订所需的时间，包括可能出现的任何疑问。',
+										],
+										[
+											'系统日志',
+											'10 年或可能需要的更长期限',
+										],
+										[
+											'与供应合作伙伴或与我们进行商业交易的任何其他第三方有关的信息',
+											'合同期满或 7 年，以较晚者为准。',
+										],
+									],
+								},
+							},
+							{
+								text: '如果您行使以下第 12 条规定的权利，保留期可能会有所不同。',
+							},
+							{
+								text: '如果您有任何疑问，或者您认为上述保留时间表未涵盖某类信息，请致函我们的 DPO：dpo@headout.com。',
+							},
+							{
+								text: '如果不再需要您的个人数据，我们将确保安全删除，或以企业不再使用的格式存储。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '我们如何保护您的个人信息？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '我们已采取合理的安全措施来保护您的个人信息，防止任何形式的未经授权的访问。在保护您的个人信息的过程中，我们制定了安全协议，并对访问进行了技术和物理限制。请放心，只有经过授权的人员才能访问您的个人信息，这些人员在工作过程中被允许访问个人信息。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '我们在哪里存储您的个人信息？',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '您的个人信息保存在 Headout 的人事档案或电子记录中（在美国或其他国家的服务器上）。',
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '您对个人信息的权利',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '如果您有数据隐私要求，如访问或删除您的数据，请通过 privacy@headout.com 联系我们。我们将在适用的法定时限内处理您的请求并作出回复。您也可以向同一地址发送电子邮件，索取我们所持有的您的信息副本。如果您对个人信息的处理有任何投诉，请随时通过同一电子邮件 ID 与我们联系。如果您有任何需要我们的数据保护官（DPO）处理的询问或疑虑，请直接发送请求至 dpo@headout.com，我们的数据保护官将为您提供相应协助。在处理上述任何请求时，我们有权核对请求者的身份，以确保他/她是有权提出请求的人。如有任何投诉/争议，您有权联系您选择的监管机构。',
+							},
+							{
+								text: '此外，根据法律规定，您还享有以下权利。要行使这些权利，您可以通过写信给我们 privacy@headout.com 提出申请：',
+								subItems: [
+									{
+										text: '获取信息的权利\n您有权随时要求获得我们所持有的您的个人信息的完整摘要。',
+									},
+									{
+										text: '更正不准确数据的权利\n如果您认为我们保存的有关您的任何个人信息不正确或不完整，您可以要求及时更正。',
+									},
+									{
+										text: '删除权\n当您的个人数据不再需要用于其原始目的、被非法处理或存在适用的删除法律要求时，您有权要求我们删除您的个人数据。',
+									},
+									{
+										text: '限制处理的权利\n在相关法律规定的条件下，您可以要求我们限制处理您个人数据的方式。例如，如果您对您的数据的准确性提出质疑，或者如果您仅出于建立、行使或捍卫法律主张的目的而需要保留您的数据，则可以援引这项权利。',
+									},
+									{
+										text: '数据可携带权\n您有权以结构化、常用、机器可读的格式接收您提供给我们的个人信息，使您能够将这些数据传输给另一家服务提供商。',
+									},
+									{
+										text: '反对权\n您可以随时根据您的具体情况反对处理您的个人数据。在这种情况下，我们将停止处理您的数据，除非我们能证明有令人信服的合法理由继续使用您的数据，或者有必要行使或捍卫法律主张。',
+									},
+									{
+										text: '撤销同意的权利\n您有权随时撤销您之前就个人信息的处理所做出的任何同意。',
+									},
+								],
+							},
+						],
+					},
+				],
+			},
+			{
+				title: '隐私政策的解释和变更',
+				content: [
+					{
+						type: '清单',
+						items: [
+							{
+								text: '由于本隐私政策通常适用于我们的所有用户、供应合作伙伴、联属合作伙伴、创作合作伙伴等，因此应始终与[使用条款]、[供应合作伙伴协议]、[联属合作伙伴条款]和[创作合作伙伴条款]一起解释，以便更好地理解和解释。如果本政策的英文版本与任何译文之间存在任何差异、不一致或冲突，应以英文版本为准，并以其解释和执行为准。',
+							},
+							{
+								text: '我们可能会不时更新我们的隐私政策。如有任何变更，我们将在本页发布新的隐私政策，通知您。无论何时更新，我们都会在本政策顶部标注 "最后更新 "日期。建议您定期查看本隐私政策是否有任何变更。本隐私政策的变更在本页面上发布时生效。',
+							},
+						],
+					},
+				],
+			},
+		],
+	},
+	LAST_UPDATED: '最后更新',
+	DROPS: {
+		TITLE: '价格降至{0} 。每日。',
+		SUBTITLE:
+			'{0} 现在，您可以享受高达 80% 的折扣。每天都有新内容，仅限 Headout 应用程序。',
+		NUDGE_CTA: '获取应用程序',
+		CTA_BUTTON_MOBILE: '下载应用程序',
+		ON: '关于',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: '下载应用程序',
+			NOT_NOW: '我会抓住下一笔交易',
+		},
+		RIVE: {
+			ROME: {
+				MWEB_ExperienceName: [
+					'斗兽场',
+					'比萨制作课程',
+					'St. 彼得大教堂',
+				],
+				DWEB_ExperienceName: [
+					'漫步斗兽场的过去',
+					'像当地人一样制作披萨',
+					'惊叹于圣彼得大教堂',
+				],
+			},
+			PARIS: {
+				MWEB_ExperienceName: ['埃菲尔铁塔', '塞纳河游船', '巴黎圣母院'],
+				DWEB_ExperienceName: [
+					'埃菲尔铁塔的壮丽景色',
+					'塞纳河游船',
+					'探索雄伟的巴黎圣母院',
+				],
+			},
+		},
+	},
+	TOFU: {
+		BOOKINGS_LAST_MONTH: '{0}+ 上月预订量',
+		SEE_MORE: '参见{0} 更多',
+	},
+	ENTERTAINMENT_COLLECTIONS: {
+		OPENING_ON: '开幕日期',
+		TOP_SHOWS: '热门节目',
+		NEW: '新',
+		MUSICALS: '音乐剧',
+		PLAYS: '戏剧',
+		KIDS: '儿童',
+		IMMERSIVE_THEATRE: '身临其境',
+		MORE_SHOWS: '更多演出',
+		SEE_MORE_CTA_LABEL: '查看{0} 更多演出',
+	},
+	REVIEW_CARDS: {
+		LOVED_BY: '深受喜爱',
+		GUESTS_WORLDWIDE: '全球宾客',
+		READ_MORE: '显示所有评价',
+		HEAR_FROM_OUR_GUESTS: '他们要说的话',
+		GUEST_SNAPSHOTS: '他们分享的剪影',
+		VERIFIED_BOOKING: '确认预订',
+	},
+	RETRY_PAYMENT: {
+		HEADER_TITLE: '预订编号 {0}',
+		PAYMENT_FAILED: '付款失败',
+		PAYMENT_FAILED_DESC:
+			'由于技术问题，付款失败。请重试或选择其他付款方式继续。',
+		SECURED: '别紧张，你的位置已经被预订了！',
+		SPOT_RESERVED: '没有压力，您的位置已为',
+		RETRY_PAYMENT_CTA: '重试付款',
+		CANCEL_BOOKING_CTA: '取消预订',
+		KEEP_CTA: '保留我的预订',
+		BOOKING_DETAILS: '预订详情',
+		CANCEL_HEADING: '您确定要取消预订吗？',
+		CANCEL_DESC:
+			'这将释放您当前的位置，使其可供他人使用。您需要重新预订所需的时间段，而且不能保证未来的空闲时间。',
+		RETRY_PAYEMENT_WITH: '重试付款',
+	},
+	UNKNOWN_ERROR: '出现未知错误',
+	SAVED_CARDS: {
+		TITLE: '保存的卡片',
+		CHECKBOX: {
+			LABEL: '安全保存您的银行卡信息，以便日后支付。',
+			KNOW_MORE: '了解更多',
+		},
+		INFO: {
+			TEXT: '安全保存您的银行卡信息',
+			SUBTEXT1: '您的银行卡信息已加密，并以行业标准的保护措施安全存储。',
+			SUBTEXT2:
+				'您可以随时在 Headout 的 "账户 "设置中轻松删除已保存的卡片。',
+			SAFE_AND_TRUSTED: '安全与信任',
+			FASTER_CHECKOUT: '更快结账',
+		},
+		CVV_TOOLTIP: {
+			HEADER: '银行卡安全码',
+			CONTENT:
+				'大多数卡背面有 3 位数字代码（仅运通卡：正面有 4 位数字代码）',
+		},
+		DELETE_SAVED_CARD: {
+			SUCCESS_TOAST_MESSAGE: '取出保存的卡片',
+			FAILED_TOAST_MESSAGE: '您选择的卡无法取出。再试一次',
+			MODAL_TITLE: '您确定要删除这张卡？',
+			MODAL_SUBTITLE:
+				'这将从保存的付款方式中删除您的银行卡（以{0} 结尾）。以后付款时，您需要重新输入您的银行卡信息。',
+			REMOVE: '移除',
+			CANCEL: '取消',
+		},
+		NO_SAVED_CARD: {
+			TITLE: '您保存的卡片将显示在这里',
+			SUBTITLE: '您可以在结账时安全地保存您的银行卡信息，以便将来付款。',
+		},
+		LOGIN_MODAL: {
+			TITLE: '登录以保存银行卡详细信息',
+			SUBTITLE: '安全快捷的结账体验。',
+		},
+	},
+	SUCCESSFULLY_SIGNED_IN: '您已成功登录！',
+	SIGN_IN_FAILED: '登录失败。请重试。',
+	COMBOS_EQUAL_PAX_ERROR: '请在两种体验中选择相同人数的客人',
+	DROPDOWN_EMPTY_STATE_ERROR_MESSAGE: '请从以下选项中选择一个',
+	SELECT_PREFERENCE_TO_CONTINUE: '选择偏好继续',
+	SIGN_IN_BANNER: {
+		HEADING: '已有预订？',
+		SUBTEXT: '登录以查看机票、修改预订或向我们的团队寻求帮助。',
+		BUTTON: '登录',
+		MY_BOOKINGS_SUBTEXT:
+			'查看我的预订，查看您的机票、修改预订或向我们的团队寻求帮助。',
+		MY_BOOKINGS: '我的预订',
+	},
+	COUNTRIES: {
+		AUSTRALIA: '澳大利亚',
+		UAE: '阿联酋',
+		SPAIN: '西班牙',
+		SINGAPORE: '新加坡',
+		MALAYSIA: '马来西亚',
+		POLAND: '波兰',
+		FRANCE: '法国',
+		UNITED_KINGDOM: '英国',
+		ITALY: '意大利',
+		PORTUGAL: '葡萄牙',
+		UNITED_STATES: '美国',
+		GERMANY: '德国',
+	},
+	COUPON_CODE_DISCOUNT_ERROR: {
+		INVALID_PAYMENT_METHOD:
+			'此付款方式不享受优惠。请尝试使用 Visa 卡或移除优惠券以继续。',
+		INVALID_CARD:
+			'此卡不能与优惠同时使用。请尝试使用符合条件的 Visa 卡或移除优惠券以继续。',
+	},
+	MIN_PAX_ERROR: '请选择最少{0} 名参加体验的客人',
+	SEATS_INFO: '座位信息',
+	PAYMENT_FAILURE_MODAL: {
+		INVENTORY_FAILURE_HEADING: '您的时段刚刚售罄',
+		SELECT_CTA_TYPE: '另寻空档',
+	},
+	PICKUP_ON_NEXT_STEP: '将在下一步分享拾取情况',
+	MEET_AT: '在',
+	PICKUP_FIELD_CHECKOUT: {
+		HEADER_TITLE: '提货详情',
+		HEADER_SUBTITLE: '您可以搜索酒店、地标或地址',
+		MODAL_POPUP_TITLE: '选择提货地点',
+		PICKUP_AVAILABLE: '可提货',
+		PICKUP_NOT_AVAILABLE: '这里不提供提货服务。从附近的景点中选择。',
+		PICKUP_AVAILABLE_ANYWHERE: '可在突出显示区域内的任何地方取货。',
+		INPUT_LABEL: '提货地点',
+		INPUT_LABEL_COMBO: '领取地点 {0}',
+		INPUT_PLACEHOLDER: '选择提货地点',
+		SEARCH_CONTAINER: {
+			SEARCH_PLACEHOLDER_PREDEFINED: '输入您的地址，查找附近的提货点',
+			SEARCH_PLACEHOLDER_AREA: '搜索酒店、地标或地址',
+			SEARCH_CLEAR_TEXT: '清晰',
+			PREDEFINED_LOCATIONS: '{0} 地点',
+		},
+		PICKUP_CONFIRM_LOCATION_POPUP: {
+			TITLE: '您选择了',
+			SELECT_ANOTHER_LOCATION: '选择其他位置',
+			CONFIRM: '确认',
+			INVALID_LOCATION: '这里不提供提货服务。',
+			BANNER_TEXT: {
+				INVALID_LOCATION: '这里不提供提货服务。选择另一个位置。',
+				INVALID_LOCATION_AREA: '这里不提供提货服务。在高亮区域内选择。',
+			},
+		},
+		LOCATE_ON_MAP: '在地图上定位',
+		VIEW_ON_MAP: '在地图上查看',
+		VIEW_LIST: '查看列表',
+		TIMING_CONTENT: {
+			EXACT_TIME: '您将在 {0}',
+			ABSOLUTE_TIME_RANGE: '接您的时间为{0} - - - - - - - - 。{1}',
+			RELATIVE_TIME_RANGE: '在体验之前，{0} -{1} 。',
+		},
+		PICKUP_SEARCH_RESULT: {
+			DISTANCE_TEXT: '{0} 离开',
+		},
+		GLOBAL_NOTES: {
+			READ_MORE: '更多信息',
+			READ_LESS: '更多信息',
+		},
+	},
+	DEX_AUDIOGUIDE: {
+		TITLE: '身临其境的人工智能语音导览 {0}',
+		SUBTITLE: '门票包含',
+		CTA_BUTTON_MOBILE: '下载应用程序',
+		ON: '关于',
+		EXIT_INTENT: {
+			DOWNLOAD_APP: '下载应用程序',
+			NOT_NOW: '我会抓住下一笔交易',
+		},
+		DOWNLOAD_DEX: '下载 Dex，通过故事、地图和视频进行探索。音频',
+		COPIED: '已复制！',
+		INVITE_CODE: '邀请码 {0}',
+		ENTER_CODE: '在 Dex 中输入代码，解锁 audioguide。也请与您的朋友分享！',
+		AI_GUIDE_BOOSTER_TEXT: '包括人工智能语音指南',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: '包括身临其境的人工智能语音导览',
+		DESCRIPTOR: {
+			TITLE: '包括身临其境的人工智能语音导览',
+			DESCRIPTION: '下载 Dex，获得包含故事、地图和视频的互动体验。音频',
+		},
+	},
+	VIEW_FROM_SEATS: {
+		MWEB_BANNER: '轻点任何座位，查看其视图',
+		DWEB_BANNER: '将鼠标悬停在任何座位上，查看其视图',
+		SEAT_NAVIGATION: '{0} 的座位{1}',
+		VIEW_FROM_SEAT: '从座位上看',
+		VIEW_FROM_SEATS_AI_GENERATED_IMAGE:
+			'座位视图由人工智能生成，可提供准确的预览。',
+	},
+	BETWEEN: '之间',
+	CANCEL_FREE_TILL_START: '体验开始前可免费取消',
+	CANCEL_FREE_UNTIL: '可免费取消，直至',
+	CANCEL_FREE: '可免费取消',
+	UNTIL: '直到',
+	BNPL_DESCRIPTION:
+		'今天就免费锁定您的位置。在体验开始前{0} 小时内可免费取消。您可以在结账时选择该选项。',
+	MEETING_POINT_DETAILS: '下一页将根据您的选择显示确切的集合地点。',
+	PICKUP_AVAILABLE: '可提货',
+	STAY_UNTIL_CLOSING: '逗留和游览直至',
+	PICKUP_DESCRIPTION: '您可以在下一页选择您喜欢的上车点。',
+	GUIDE_PROFILES: {
+		BADGE_TITLE: '专家指南',
+		BANNER_TITLE: '与我们的导游见面',
+		KNOW_MORE: '了解更多',
+		MODAL_TITLE: '参观背后的专家',
+		MODAL_SUBTITLE: '我们会为您匹配最好的导游。在这里认识他们中的一些人。',
+		REVIEWS_SECTION_TITLE: '聆听嘉宾的心声',
+	},
+	CURRENCY_TOOLTIP: '您正在查看的价格单位为美元 ($)。在此更改货币。',
 };

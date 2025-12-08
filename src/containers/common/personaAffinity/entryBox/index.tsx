@@ -36,6 +36,7 @@ import {
 	getPersonas,
 } from 'Utils/stateUtils';
 import { capitalizeOnlyFirstLetter } from 'Utils/stringUtils';
+import { getApiString } from 'Utils/urlUtils';
 
 import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
 import { DEVICE_TYPE } from 'Constants/constants';
@@ -53,8 +54,9 @@ const GalleryItem = ({
 	lang,
 	rank,
 }: TGalleryItemProps) => {
+	const url = urlSlugs[getApiString(lang) || 'EN'];
 	const handleClick = () => {
-		window.open(urlSlugs[lang], '_blank');
+		window.open(url, '_blank');
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.PERSONA.SELECTED,
 			[ANALYTICS_PROPERTIES.RANKING]: rank,
@@ -73,7 +75,7 @@ const GalleryItem = ({
 				height={IMAGE_HEIGHT}
 				width={IMAGE_WIDTH}
 				alt={image?.metadata?.altText ?? heading}
-				url={urlSlugs[lang]}
+				url={url}
 				useAsLink
 			/>
 		</StyledGalleryItem>
