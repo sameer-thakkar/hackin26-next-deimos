@@ -5,7 +5,10 @@ import { useDispatch, useSelector } from 'react-redux';
 import { sendException } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import { pollPaymentStatusService } from 'Utils/paymentServices';
-import { handleBookingErrorState } from 'Utils/paymentUtils';
+import {
+	handleBookingErrorState,
+	isPaymentVerificationFlowEnabled,
+} from 'Utils/paymentUtils';
 import { getApiCDNBaseUrl } from 'Utils/urlUtils';
 
 import { madeBooking } from 'Actions/booking';
@@ -126,23 +129,29 @@ export const usePayPalFunctions = ({
 		});
 	}, [getBookingRequest, onFail, onSuccess, buttonType]);
 
+	const handleVerificationFlow = useCallback(async () => {
+		const bookingRequest = getBookingRequest();
+		const bookingResponse = bookingRequest?.booking?.bookingResponse;
+		const paymentContextId =
+			bookingResponse?.chargeAction?.actionData?.payment_context_id;
+		const secureId = bookingResponse?.secureId;
+
+		// Verify payment inline
+		await fetch(
+			`${hostName}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${encodeURIComponent(
+				paymentContextId,
+			)}`,
+		);
+		await validatePaymentStatus();
+	}, [hostName, validatePaymentStatus]);
+
 	const onApprove = useCallback(async () => {
 		try {
-			const bookingRequest = getBookingRequest();
-			const bookingResponse = bookingRequest?.booking?.bookingResponse;
-			const paymentContextId =
-				bookingResponse?.chargeAction?.actionData?.payment_context_id;
-			const secureId = bookingResponse?.secureId;
-
-			await fetch(
-				`${hostName}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${paymentContextId}`,
-			);
-
-			await validatePaymentStatus();
+			await handleVerificationFlow();
 		} catch (e: any) {
 			onFail(e);
 		}
-	}, [getBookingRequest, hostName, onFail, validatePaymentStatus]);
+	}, [getBookingRequest, handleVerificationFlow, onFail]);
 
 	const createOrder = useCallback(async () => {
 		try {

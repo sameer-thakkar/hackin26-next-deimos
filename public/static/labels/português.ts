@@ -3710,7 +3710,7 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		PAYMENT_FAILED: 'Falha no pagamento',
 		PAYMENT_FAILED_DESC:
 			'Problema técnico ao processar o pagamento. Tente novamente ou escolha outro método de pagamento para continuar.',
-		SECURED: 'Fique tranquilo, seu lugar está reservado!',
+		SECURED: 'Não se preocupe, sua reserva está garantida!',
 		SPOT_RESERVED: 'Seu lugar está garantido por',
 		RETRY_PAYMENT_CTA: 'Repetir pagamento',
 		CANCEL_BOOKING_CTA: 'Cancelar a reserva',
@@ -3964,5 +3964,18 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 	PRODUCT_BOOSTERS: {
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
+	},
+	PROCESSING_YOUR_PAYMENT: 'Processando o pagamento',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Essa experiência é',
+		POWERED_BY: 'elaborada por',
+		CURATED_EXPERIENCE_MESSAGE:
+			'A Headout é o lar de <gradient>milhares de experiências selecionadas</gradient> ao redor do mundo',
+		TRUST_METRICS_MESSAGE:
+			'Com <gradient>{0}M de clientes</gradient> e <gradient>5 milhões</gradient> de avaliações verificadas',
+		PAYMENT_SUCCESSFUL: 'Pagamento realizado com sucesso',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0}M de viajantes</gradient> confiam na Headout. São mais de <gradient>10 mil experiências</gradient> pelo mundo',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Sua próxima aventura te espera',
 	},
 };

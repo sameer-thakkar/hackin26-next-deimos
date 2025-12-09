@@ -4,8 +4,11 @@ import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
 import RenderOneOf from 'Components/common/renderOneOf';
+import { AnimatedCanvasBackground } from 'Components/desktop/verificationPage/components/animatedCanvasBackground';
 
 import { ExclamationMark } from 'Assets/svg/paymentRetry';
+
+import PlatformUtils from 'Utils/platformUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -17,7 +20,7 @@ const container = css({
 	justifyContent: 'center',
 	alignItems: 'center',
 	flexDirection: 'column',
-	gap: 'space.8',
+	gap: 'space.4',
 	position: 'absolute',
 	top: 0,
 	zIndex: 102,
@@ -26,7 +29,6 @@ const container = css({
 const header = css({
 	display: 'flex',
 	flexDirection: 'column',
-	gap: 'space.8',
 	color: '#9F6B00',
 	alignItems: 'center',
 	animation: `paymentFailedAnimation 700ms ease-out`,
@@ -34,6 +36,13 @@ const header = css({
 
 const secondaryText = css({
 	animation: `paymentFailedAnimation 700ms ease-out`,
+	width: '312px',
+	paddingInline: 'space.32',
+	textAlign: 'center !important',
+});
+
+const animatedCanvasBackground = css({
+	zIndex: '999 !important',
 });
 
 export const Transition = ({
@@ -41,6 +50,8 @@ export const Transition = ({
 }: {
 	onTransitionEnd: () => void;
 }) => {
+	const isDesktop = PlatformUtils.isDesktop();
+
 	const [beginSecondaryTextAnimation, setBeginSecondaryTextAnimation] =
 		useState(false);
 	const clearTransitionRef = useRef<ReturnType<typeof setTimeout> | null>(
@@ -72,48 +83,65 @@ export const Transition = ({
 	}, []);
 
 	return (
-		<div className={`${container}`}>
-			<div
-				className={header}
-				onAnimationEnd={() => {
-					if (clearSecondaryTransitionRef.current) {
-						clearTimeout(clearSecondaryTransitionRef.current);
-					}
-
-					setBeginSecondaryTextAnimation(true);
-				}}
-			>
-				<div>
-					<ExclamationMark />
-				</div>
-				<Text textStyle='heading.small'>
-					{strings.RETRY_PAYMENT.PAYMENT_FAILED}
-				</Text>
-			</div>
-			<RenderOneOf positionalConditions={[beginSecondaryTextAnimation]}>
-				<Text
-					key='secondary-text'
-					textStyle='heading.regular'
-					color='semantic.text.grey.2'
-					className={secondaryText}
-				>
-					{strings.RETRY_PAYMENT.SECURED}
-				</Text>
-				{/** This is dummy to have a space for the transition */}
+		<>
+			<div className={`${container}`}>
 				<div
-					className={css({
-						visibility: 'hidden',
-					})}
-					key='secondary-text-dummy'
+					className={header}
+					onAnimationEnd={() => {
+						if (clearSecondaryTransitionRef.current) {
+							clearTimeout(clearSecondaryTransitionRef.current);
+						}
+
+						setBeginSecondaryTextAnimation(true);
+					}}
+				>
+					<div>
+						<ExclamationMark
+							height={isDesktop ? 200 : 205}
+							width={isDesktop ? 184 : 189}
+						/>
+					</div>
+					<Text
+						textStyle={
+							isDesktop ? 'heading.medium' : 'heading.regular'
+						}
+						marginTop={isDesktop ? 'space.0' : '-space.12'}
+					>
+						{strings.RETRY_PAYMENT.PAYMENT_FAILED}
+					</Text>
+				</div>
+				<RenderOneOf
+					positionalConditions={[beginSecondaryTextAnimation]}
 				>
 					<Text
-						textStyle='heading.regular'
+						key='secondary-text'
+						textStyle={'heading.large'}
 						color='semantic.text.grey.2'
+						className={secondaryText}
 					>
 						{strings.RETRY_PAYMENT.SECURED}
 					</Text>
-				</div>
-			</RenderOneOf>
-		</div>
+					{/** This is dummy to have a space for the transition */}
+					<div
+						className={css({
+							visibility: 'hidden',
+						})}
+						key='secondary-text-dummy'
+					>
+						<Text
+							textStyle={'heading.large'}
+							color='semantic.text.grey.2'
+						>
+							{strings.RETRY_PAYMENT.SECURED}
+						</Text>
+					</div>
+				</RenderOneOf>
+			</div>
+			{/* Animated Canvas Background with dynamic colors */}
+			<AnimatedCanvasBackground
+				className={animatedCanvasBackground}
+				colorCombination={'failure'}
+			/>
+		</>
 	);
 };

@@ -2526,4 +2526,17 @@ export const RU = {
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
 	},
+	PROCESSING_YOUR_PAYMENT: 'Оплата идет',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Этот опыт',
+		POWERED_BY: 'на основе',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout - это <gradient>коллекция тысяч захватывающих впечатлений</gradient> по всему миру',
+		TRUST_METRICS_MESSAGE:
+			'Нам доверяют <gradient>{0} миллиона гостей</gradient> и <gradient>5 миллионов</gradient> проверенных отзывов',
+		PAYMENT_SUCCESSFUL: 'Оплата прошла успешно',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} миллиона гостей</gradient> доверяют Headout, более <gradient>10 000 впечатлений</gradient> по всему миру',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Ваше следующее впечатление ждёт вас',
+	},
 };

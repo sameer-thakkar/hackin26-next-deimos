@@ -106,13 +106,17 @@ export const BOOKING_FLOW_STAGE = {
 	SEATMAP_CHECKOUT: 'seatmap-checkout',
 	/* POST-CHECKOUT */
 	CONFIRMATION: 'confirmation',
+	PAYMENT_VERIFICATION: 'payment-verification',
 	/* SEPARATED-ROUTES */
 	RECOMMENDATIONS: 'recommendations',
 	PAYMENT: 'payment',
 	MANAGE_BOOKING: 'manage-booking',
 };
 
-export const POST_CHECKOUT_STAGES = [BOOKING_FLOW_STAGE.CONFIRMATION];
+export const POST_CHECKOUT_STAGES = [
+	BOOKING_FLOW_STAGE.CONFIRMATION,
+	BOOKING_FLOW_STAGE.PAYMENT_VERIFICATION,
+];
 
 export const TGID_INDEPENDENT_BOOKING_FLOW_STAGES = [
 	BOOKING_FLOW_STAGE.RECOMMENDATIONS,
@@ -206,6 +210,7 @@ export const PAGE_TYPE = {
 	RECOMMENDATIONS: 'Recommendations Page',
 	PAYMENT_RETRY: 'Payment Retry Page',
 	PAYMENT: 'Payment Page',
+	PAYMENT_VERIFICATION: 'Payment Verification Page',
 };
 
 export const COLLECTION_TYPE = {
@@ -422,6 +427,7 @@ export const COOKIE = {
 	COUNTRY_CODE: 'countryCode',
 	RETRY_PAYMENT: 'retry-payment',
 	RETRY_PAYMENT_FAILURE_URL: 'retry-payment-failure-url',
+	PAYMENT_VERIFICATION: 'payment-verification',
 	MIXPANEL_REPLAY: 'mixpanel-replay',
 	IS_LOGGED_IN: 'is-logged-in',
 	EXPERIMENT_ID: 'headout-exp-id',
@@ -1010,6 +1016,15 @@ export const BROADWAY_ACCORDION = {
 };
 
 export const RESERVATION_SESSION_STORAGE_KEY = 'reservationSessions';
+export const ADYEN_NATIVE3DS_RESULT_SESSION_KEY = '@h0_pv_n3ds_rtk_v2';
+/**
+ * Session storage key used to indicate that the confirmation page should show the spinner loader.
+ * This flag is set when the new payment verification flow is enabled for a TGID and the payment method is Apple Pay.
+ * In the proj-post-purchase-revamp, we need to show the new loader to the user on the confirmation page
+ * while the itinerary API is in progress. Using sessionStorage, we can determine on the /confirmation page
+ * whether to show the spinner loader.
+ */
+export const CONFIRMATION_SPINNER_LOADER_FLAG = '@h0_cf_sp_ldr_flg';
 export const CURRENCY_TOOLTIP_LOCAL_STORAGE_KEY =
 	'currency-tooltip-disclaimer-shown';
 
@@ -1173,6 +1188,7 @@ export const QUERY_PARAM = {
 	KEYWORD: 'keyword',
 	PAYMENT_PLAN: 'paymentPlan',
 	SRC_VERSION: 'src-version',
+	VERIFICATION_STATUS: 'verificationStatus',
 };
 
 export const LSCACHE_PARAM = {
@@ -2953,7 +2969,7 @@ export const HOHO_ORDERED_ATTRACTIONS: Record<number, string[]> = {
 		'Buckingham Palace',
 		'Big Ben',
 		'Tower of London',
-		'St Paul’s Cathedral',
+		"St Paul's Cathedral",
 		'London Bridge',
 		'Trafalgar Square',
 		'Borough Market',
@@ -3012,7 +3028,7 @@ export const HOME_CURRENCY_COUNTRY_LIST = [
 	'PT',
 ];
 
-export const FALLBACK_GUEST_COUNT = 32;
+export const FALLBACK_GUEST_COUNT = 45;
 
 export const DEFAULT_LANG = 'en';
 
@@ -3285,6 +3301,15 @@ export enum POST_PAYMENT_REDIRECTION_TYPE {
 	MANAGE_BOOKING = 'MANAGE_BOOKING',
 	CONFIRMATION = 'CONFIRMATION',
 }
+
+/**
+ * TGIDs for which the new payment verification flow is enabled
+ * This allows redirecting to /payment/verification page instead of direct confirmation
+ */
+export const NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS: string[] = [
+	'10441',
+	'17108',
+];
 export const SUB_CATEGORY = {
 	PASSES: 'Passes',
 	SIM_WIFI: 'Wifi & SIM Cards',

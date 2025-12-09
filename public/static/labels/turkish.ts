@@ -2321,4 +2321,17 @@ export const TR = {
 	SCHEDULE_PAYMENT_FAILED: 'Planlanmış ödeme işlemi gerçekleştirilemedi.',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Endişelenmeyin, <span class="emphasis">{0}, {1}</span> tarih ve saatinden önce ödeme yaparak rezervasyonunuzun iptal edilmesini önleyebilirsiniz.',
+	PROCESSING_YOUR_PAYMENT: 'Ödeme gerçekleştiriyor',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Bu deneyim',
+		POWERED_BY: 'powered by',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout, dünyanın her köşesinden <gradient>özenle seçilmiş deneyimleri</gradient> bir araya getiriyor',
+		TRUST_METRICS_MESSAGE:
+			'<gradient>5 milyon</gradient> doğrulanmış değerlendirme ile <gradient>{0} milyon misafirin</gradient> tercihi',
+		PAYMENT_SUCCESSFUL: 'Ödeme başarılı',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} milyon misafir</gradient>, <gradient>10.000’i aşkın deneyimi</gradient> <gradient>Headout ile güvenle satın alıyor</gradient>',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Bir sonraki deneyiminiz sizi bekliyor',
+	},
 };

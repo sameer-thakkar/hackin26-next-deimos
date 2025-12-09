@@ -15,6 +15,7 @@ import { createZStore } from 'Zustand/createStore';
 import { ZustandProvider } from 'Zustand/ZustandProvider';
 
 import { ToastProvider } from '@headout/eevee';
+import { cx } from '@headout/pixie/css';
 
 import { ErrorCode, renderError } from 'Server/errors';
 import { initializeClarity } from 'Server/initializeTrackingScripts';
@@ -25,10 +26,17 @@ import CommonHeader from 'Containers/common/commonHeader';
 import Footer from 'Containers/common/footer';
 
 import Analytics from 'Components/common/analytics';
-import { BrandLoader } from 'Components/common/brandLoader';
 import Conditional from 'Components/common/conditional';
 import { HIDE_COOKIE_BANNER_KEY } from 'Components/common/cookieBanner';
 import HasOffers from 'Components/common/hasOffers';
+import {
+	BrandLoaderOverlay,
+	VerificationLoaderOverlay,
+} from 'Components/common/loaderOverlay';
+import {
+	mainContentHiddenStyles,
+	mainContentVisibleStyles,
+} from 'Components/common/loaderOverlay/styles';
 import ServiceWorker from 'Components/common/serviceWorker';
 
 import { ProductCardProvider } from 'Contexts/productCardContext';
@@ -100,6 +108,7 @@ import {
 	isHomePageUrl,
 	removeMultiplePageQueries,
 	saveAffiliateParamsToCookies,
+	shouldShowVerificationLoader,
 } from 'Utils/urlUtils';
 import { isSignedIn } from 'Utils/userUtils';
 
@@ -334,6 +343,7 @@ class AppElementsClass extends App<Props> {
 		pageLoaded: true,
 		hsidReady: false,
 		showCookieBanner: false,
+		showVerificationLoader: false,
 	};
 
 	changeCookieBannerState = (state = false) => {
@@ -366,22 +376,35 @@ class AppElementsClass extends App<Props> {
 		},
 	) => {
 		if (!shallow) {
+			const previousRoute = window.location.pathname;
+			const showVerificationLoader =
+				shouldShowVerificationLoader(previousRoute);
+
 			window.scrollTo({
 				top: 0,
 				left: 0,
 				behavior: 'smooth',
 			});
-			this.setState({ pageLoaded: false });
+			this.setState({
+				showVerificationLoader,
+				pageLoaded: false,
+			});
 		}
 	};
 
 	componentMountedRouteStopHandler = () => {
-		this.setState({ pageLoaded: true });
+		this.setState({
+			showVerificationLoader: false,
+			pageLoaded: true,
+		});
 	};
 
 	routeChangeErrorHandler = (error: Error & { cancelled?: boolean }) => {
 		if (error.cancelled) {
-			this.setState({ pageLoaded: true });
+			this.setState({
+				showVerificationLoader: false,
+				pageLoaded: true,
+			});
 			return;
 		}
 	};
@@ -445,11 +468,13 @@ class AppElementsClass extends App<Props> {
 			Cookies.remove(COOKIE.LOGIN_SUCCESS_TRACKER);
 		}
 
-		this.setState({ pageLoaded: true });
+		this.setState({ showVerificationLoader: false, pageLoaded: true });
+
 		Router.events.on(
 			'routeChangeStart',
 			this.componentMountedRouteStartHandler,
 		);
+
 		Router.events.on(
 			'routeChangeComplete',
 			this.componentMountedRouteStopHandler,
@@ -520,11 +545,13 @@ class AppElementsClass extends App<Props> {
 		// Add pageshow event handler for bfcache
 		window.addEventListener('pageshow', event => {
 			if (event.persisted) {
-				this.setState({ pageLoaded: true });
+				this.setState({
+					showVerificationLoader: false,
+					pageLoaded: true,
+				});
 			}
 		});
 
-		// adds loader for browser routing
 		window.addEventListener('beforeunload', () => {
 			this.componentMountedRouteStartHandler('', { shallow: false });
 		});
@@ -546,6 +573,7 @@ class AppElementsClass extends App<Props> {
 			'routeChangeStart',
 			this.componentMountedRouteStartHandler,
 		);
+
 		Router.events.off(
 			'routeChangeComplete',
 			this.componentMountedRouteStopHandler,
@@ -760,8 +788,14 @@ class AppElementsClass extends App<Props> {
 			zStore,
 		} = this.props as Record<string, any>;
 		const showComponent = !serverStatusCode;
-		const { showTimerPopUp, pageLoaded, hsidReady, showCookieBanner } =
-			this.state;
+		const {
+			showTimerPopUp,
+			pageLoaded,
+			hsidReady,
+			showCookieBanner,
+			showVerificationLoader,
+		} = this.state;
+
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
@@ -835,7 +869,21 @@ class AppElementsClass extends App<Props> {
 			'/feedback',
 			location,
 		);
-		// to hide footer
+
+		// Prevent server-side rendering of confirmation page
+		const isConfirmationPageOnServer =
+			isConfirmationPage && typeof window === 'undefined';
+
+		// Hide header/footer/main during animation on client-side
+		// Animation is running when _pv_state !== '1' (or not present)
+		const isConfirmationPageDuringAnimation =
+			isConfirmationPage &&
+			typeof window !== 'undefined' &&
+			query?._pv_state !== '1';
+
+		const shouldHideConfirmationPageContent =
+			isConfirmationPageOnServer || isConfirmationPageDuringAnimation;
+
 		const hideCommonFooter =
 			isPaymentProofPage ||
 			isVoucherPage ||
@@ -843,7 +891,8 @@ class AppElementsClass extends App<Props> {
 			isExternalSeatmap ||
 			isCheckoutPage ||
 			isRecommendationsPage ||
-			isPaymentPage;
+			isPaymentPage ||
+			shouldHideConfirmationPageContent;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
 
@@ -853,7 +902,8 @@ class AppElementsClass extends App<Props> {
 			isRecommendationsPage ||
 			isCheckoutPage ||
 			isFeedbackPage ||
-			isPaymentPage;
+			isPaymentPage ||
+			shouldHideConfirmationPageContent;
 
 		const isDev = isDevelopmentEnvironment();
 
@@ -909,14 +959,29 @@ class AppElementsClass extends App<Props> {
 										>
 											<GoogleOneTapSignin />
 										</Conditional>
-										<Conditional if={!pageLoaded}>
-											<BrandLoader isLoading />
-										</Conditional>
+										{/* 
+											Loader Overlays - Always rendered but visibility controlled via CSS.
+											This prevents flicker by avoiding mount/unmount delays during route changes.
+											Both loaders stay in the DOM and only their visibility changes.
+										*/}
+										<VerificationLoaderOverlay
+											isVisible={
+												showVerificationLoader &&
+												!pageLoaded
+											}
+										/>
+										<BrandLoaderOverlay
+											isVisible={
+												!showVerificationLoader &&
+												!pageLoaded
+											}
+										/>
 										<NotificationToast />
 										<ConditionalBiLinkBanner
 											showBiLinkBanner={
 												!isBiLinkGeneratorPage &&
-												pageLoaded
+												pageLoaded &&
+												!shouldHideConfirmationPageContent
 											}
 											location={location}
 											setShowTimerPopUp={
@@ -939,25 +1004,28 @@ class AppElementsClass extends App<Props> {
 											}
 										/>
 
-										<Conditional
-											if={showComponent && pageLoaded}
+										<main
+											key='content-main'
+											className={cx(
+												PlatformUtils.isDesktop()
+													? headerClassDesktop
+													: headerClassMobile,
+												showComponent &&
+													pageLoaded &&
+													!showVerificationLoader
+													? mainContentVisibleStyles
+													: mainContentHiddenStyles,
+											)}
+											// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
+											ref={this.selfRef}
 										>
-											<main
-												key='content-main'
-												className={
-													PlatformUtils.isDesktop()
-														? headerClassDesktop
-														: headerClassMobile
-												}
-												// @ts-expect-error TS(2322): Type 'RefObject<unknown>' is not assignable to typ... Remove this comment to see the full error message
-												ref={this.selfRef}
-											>
+											{!isConfirmationPageOnServer && (
 												<Component
 													{...pageProps}
 													deviceType={deviceType}
 												/>
-											</main>
-										</Conditional>
+											)}
+										</main>
 
 										<Conditional
 											if={

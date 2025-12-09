@@ -266,7 +266,7 @@ class MyDocument extends Document {
 					{PlatformUtils.isDesktop() ? null : (
 						<meta
 							name='viewport'
-							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no'
+							content='initial-scale=1.0,minimum-scale=1.0,maximum-scale=1.0,width=device-width,user-scalable=no,viewport-fit=cover'
 						/>
 					)}
 					{isWhitelabelHost ? null : (

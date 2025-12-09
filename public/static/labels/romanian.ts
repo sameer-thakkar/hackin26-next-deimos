@@ -2338,4 +2338,17 @@ export const RO = {
 	SCHEDULE_PAYMENT_FAILED: 'Plata programată a eșuat',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Nu vă faceți griji, puteți evita anularea rezervării efectuând plata înainte de <span class="emphasis">{0}, {1}</span>, ora locală.',
+	PROCESSING_YOUR_PAYMENT: 'Plăți în curs',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Această experiență este',
+		POWERED_BY: 'oferit de',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout găzduiește <gradient>mii de experiențe atent selectate</gradient> din întreaga lume',
+		TRUST_METRICS_MESSAGE:
+			'apreciată de <gradient>{0} de milioane de oaspeți</gradient> și <gradient>5 milioane</gradient> de recenzii verificate',
+		PAYMENT_SUCCESSFUL: 'Plata a fost efectuată cu succes',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} de milioane de oaspeți</gradient> rezervă peste <gradient>10.000 de experiențe</gradient> cu Headout',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Următoarea experiență vă așteaptă',
+	},
 };

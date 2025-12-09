@@ -460,6 +460,15 @@ class HeaderElements extends React.Component<
 	shouldHideHeader = () => {
 		const { currentPage, location } = this.props;
 
+		// Check if confirmation page should hide header
+		// Exclude if _pv_state=1 is present (payment verification flow)
+		const isConfirmationPage = doesCurrentRouteIncludeString(
+			'/confirmation',
+			location,
+		);
+		const shouldHideConfirmationHeader =
+			isConfirmationPage && location?.query?._pv_state !== '1';
+
 		return (
 			this.hideOnBookingFlow(currentPage, location) ||
 			doesCurrentRouteIncludeString('buy-gift-credits', location) ||
@@ -469,7 +478,8 @@ class HeaderElements extends React.Component<
 				location,
 			) ||
 			doesCurrentRouteIncludeString('supply-partner', location) ||
-			doesCurrentRouteIncludeString('/profile/saved-cards', location)
+			doesCurrentRouteIncludeString('/profile/saved-cards', location) ||
+			shouldHideConfirmationHeader
 		);
 	};
 

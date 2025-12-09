@@ -3566,6 +3566,19 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 	SCHEDULE_PAYMENT_FAILED: 'Scheduled payment has failed',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Don\'t worry, you can avoid booking cancellation by paying before <span class="emphasis">{0}, {1}</span> local time.',
+	PROCESSING_YOUR_PAYMENT: 'Processing your payment',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'This experience is',
+		POWERED_BY: 'powered by',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout is home to <gradient>thousands of curated experiences</gradient> around the world',
+		TRUST_METRICS_MESSAGE:
+			'Trusted by <gradient>{0}\u00A0million guests</gradient> with <gradient> 5\u00A0million</gradient> verified reviews',
+		PAYMENT_SUCCESSFUL: 'Payment successful',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0}\u00A0million guests</gradient> trust Headout to book <gradient>10,000+ experiences</gradient> worldwide',
+		FOR_YOUR_NEXT_EXPERIENCE: 'For your next experience',
+	},
 };
 
 export const EN = {

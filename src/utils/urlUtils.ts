@@ -107,10 +107,12 @@ export const addQueryParamToString = (
 	return queryParser.stringify(parsed);
 };
 
-export const getPathnameFromUrl = (url?: string) => {
-	if (!url) return '';
-	if (url.includes('?')) return url.slice(0, url.indexOf('?'));
-	return url;
+export const getPathnameFromUrl = (url: string) => {
+	try {
+		return new URL(url).pathname;
+	} catch {
+		return url;
+	}
 };
 
 export const getBookingLandingStageUrl = (url: any) => {
@@ -607,6 +609,47 @@ export const saveAffiliateParamsToCookies = () => {
 	}
 };
 
+// Extract parameters from URL for payment verification
+export const extractUrlParams = (location?: Location) => {
+	const urlLocation =
+		location || (typeof window !== 'undefined' ? window.location : null);
+
+	if (!urlLocation) {
+		return {
+			secureId: null,
+			redirectResult: null,
+			redirectType: null,
+			resultCode: null,
+			ckoSessionId: null,
+			localizedErrorMessage: null,
+		};
+	}
+
+	// Helper function to ensure we return string or null
+	const getQueryString = (param: string): string | null => {
+		const value = getQueryFromURLByName(urlLocation, param);
+		if (typeof value === 'string') {
+			return value;
+		}
+		if (Array.isArray(value) && value.length > 0) {
+			const firstValue = value[0];
+			return typeof firstValue === 'string' ? firstValue : null;
+		}
+		return null;
+	};
+
+	return {
+		secureId: getSecureIdFromUrl(urlLocation),
+		redirectResult: getRedirectResultFromUrl(urlLocation),
+		redirectType: getQueryString(QUERY_PARAM.REDIRECT),
+		resultCode: getQueryString(QUERY_PARAM.RESULT_CODE),
+		ckoSessionId: getQueryString(QUERY_PARAM.CKO_SESSION_ID),
+		localizedErrorMessage: getQueryString(
+			QUERY_PARAM.LOCALIZED_ERROR_MESSAGE,
+		),
+	};
+};
+
 export const removeMultiplePageQueries = (queryParams: string[] = []) => {
 	const currentQuery = getQueryObjectFromUrl(
 		typeof window !== 'undefined' ? window.location?.href : Router.asPath,
@@ -788,6 +831,17 @@ export const getNakedDomain = (hostname: string) => {
 export const isManageBookingPageUrl = (pathname: string) =>
 	Boolean(pathname?.includes('/manage-booking/'));
 
+export const isPayNowPageUrl = (pathnameOrUrl?: string): boolean => {
+	const urlToCheck =
+		pathnameOrUrl ||
+		(typeof window !== 'undefined' ? window.location.pathname : '');
+	return (
+		Boolean(urlToCheck?.includes('/payment/')) &&
+		!urlToCheck?.includes('/payment/retry/') &&
+		!urlToCheck?.includes('/payment/verification/')
+	);
+};
+
 export const isHelpPageUrl = (pathname: string): boolean =>
 	Boolean(pathname?.includes('/help'));
 
@@ -875,6 +929,16 @@ export const getWhiteLabelFaviconUrl = (size: 16 | 32 | 48): string => {
 export const normalizeUrl = (url: string): string => {
 	if (!url) return '';
 	return url.replace(/\/$/, '');
+};
+
+export const shouldShowVerificationLoader = (
+	previousRoute: string,
+): boolean => {
+	if (previousRoute && previousRoute.includes('/payment/verification')) {
+		return true;
+	}
+
+	return false;
 };
 
 /**

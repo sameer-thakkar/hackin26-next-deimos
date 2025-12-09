@@ -2526,4 +2526,17 @@ export const PL = {
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
 	},
+	PROCESSING_YOUR_PAYMENT: 'Płatność w toku',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'To doświadczenie jest',
+		POWERED_BY: 'obsługiwane przez',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout oferuje <gradient>tysiące wyselekcjonowanych wycieczek</gradient> na całym świecie',
+		TRUST_METRICS_MESSAGE:
+			'Zaufało nam <gradient>{0} mln osób</gradient>, które wystawiły <gradient>5 mln</gradient> recenzji',
+		PAYMENT_SUCCESSFUL: 'Płatność powiodła się',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} miliony osób</gradient> zaufało Headout, rezerwując ponad <gradient>10 000 wycieczek</gradient>',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Twoja następna wycieczka czeka',
+	},
 };

@@ -1,0 +1,27 @@
+<svg width="217" height="214" viewBox="0 0 217 214" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_2480_13199)">
+<ellipse cx="108.5" cy="184" rx="94.5" ry="16" fill="url(#paint0_radial_2480_13199)" fill-opacity="0.3"/>
+</g>
+<path d="M177 41.6855L177 141.487C177 148.541 172.719 154.888 166.18 157.531L121.178 175.719C113.051 179.003 103.964 178.986 95.8496 175.671L50.7598 157.249C44.2525 154.59 40 148.259 40 141.229L40 41.4824C40 34.4264 44.2841 28.0767 50.8271 25.4355L95.8516 7.26172C103.961 3.98844 113.027 4.00223 121.127 7.2998L166.221 25.6582C172.738 28.3118 177 34.6484 177 41.6855Z" fill="white" stroke="url(#paint1_linear_2480_13199)" stroke-width="4"/>
+<path d="M117.261 166.574L159.752 149.969C164.726 148.025 168 143.23 168 137.889L168 44.768C168 39.3997 164.693 34.5862 159.681 32.6613L117.043 16.2831C111.54 14.169 105.449 14.1599 99.9394 16.2575L57.355 32.4689C52.3247 34.3839 49 39.207 49 44.5895L49 137.664C49 142.986 52.2519 147.768 57.2018 149.725L99.7445 166.541C105.37 168.764 111.628 168.776 117.261 166.574Z" fill="url(#paint2_radial_2480_13199)"/>
+<path d="M88.4023 94.6853L101.094 107.377L129.016 76.917" stroke="#078842" stroke-width="5.97293" stroke-linecap="round" stroke-linejoin="round"/>
+<defs>
+<filter id="filter0_f_2480_13199" x="0" y="154" width="217" height="60" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="7" result="effect1_foregroundBlur_2480_13199"/>
+</filter>
+<radialGradient id="paint0_radial_2480_13199" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(108.5 184) scale(94.5 16)">
+<stop stop-color="#C7EBD4"/>
+<stop offset="1" stop-color="#2A9431" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_2480_13199" x1="68" y1="56" x2="179" y2="166" gradientUnits="userSpaceOnUse">
+<stop stop-color="#5DFF70"/>
+<stop offset="1" stop-color="#E0FFE4"/>
+</linearGradient>
+<radialGradient id="paint2_radial_2480_13199" cx="0" cy="0" r="1" gradientTransform="matrix(-108.5 -49.8148 65.1261 -140.8 157.5 116.12)" gradientUnits="userSpaceOnUse">
+<stop stop-color="#D9FFDF"/>
+<stop offset="1" stop-color="#8DFF9A"/>
+</radialGradient>
+</defs>
+</svg>

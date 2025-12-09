@@ -2,6 +2,8 @@ import { defineConfig } from '@pandacss/dev';
 
 import Preset from '@headout/eevee/tokens';
 
+import { verificationPageKeyframeTokens } from 'Components/desktop/verificationPage/styles';
+
 import { globalStyles, keyframeTokens } from 'Static/globalStyles';
 
 export default defineConfig({
@@ -38,6 +40,7 @@ export default defineConfig({
 					'50%': { transform: 'rotate(-12deg)' },
 					'100%': { transform: 'rotate(0)' },
 				},
+				...verificationPageKeyframeTokens,
 			},
 		},
 	},

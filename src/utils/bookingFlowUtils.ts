@@ -238,10 +238,12 @@ export const getBookingFlowUrl = ({
 	currencyCode = null,
 	isAddOnFlow = false,
 	showPaymentDetails = false,
+	secureId,
 }: any) => {
 	const isRecommendationsStage = stage === BOOKING_FLOW_STAGE.RECOMMENDATIONS;
 	const isConfirmationStage = stage === BOOKING_FLOW_STAGE.CONFIRMATION;
 	const isPaymentStage = stage === BOOKING_FLOW_STAGE.PAYMENT;
+	const isCheckoutStage = stage === BOOKING_FLOW_STAGE.CHECKOUT;
 	const isRouteDynamic =
 		!POST_CHECKOUT_STAGES.includes(stage) &&
 		!isRecommendationsStage &&
@@ -284,6 +286,7 @@ export const getBookingFlowUrl = ({
 	const miscQuery = {
 		...(source && { source }),
 		...(showFullScreenPax && { showFullScreenPax }),
+		...(secureId && isCheckoutStage && { secureId }),
 	};
 
 	const queryString = getStringifiedQueryFromObject(

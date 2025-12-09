@@ -2316,4 +2316,17 @@ export const SV = {
 	SCHEDULE_PAYMENT_FAILED: 'Det gick inte att schemalägga betalningen.',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Oroa dig inte. Se bara till att betala före <span class="emphasis">{0}, {1}</span> lokal tid så att bokningen inte avbokas.',
+	PROCESSING_YOUR_PAYMENT: 'Betalningen behandlas',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Denna upplevelse är',
+		POWERED_BY: 'drivs av',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout samlar <gradient>tusentals noggrant utvalda upplevelser</gradient> världen över',
+		TRUST_METRICS_MESSAGE:
+			'Betrodd av <gradient>{0} miljoner gäster</gradient> med <gradient>5 miljoner</gradient> verifierade recensioner',
+		PAYMENT_SUCCESSFUL: 'Betalningen har genomförts',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'Över <gradient>{0} miljoner gäster</gradient> litar på Headout när de bokar fler än <gradient>10 000 upplevelser</gradient> världen över',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Nästa upplevelse väntar',
+	},
 };

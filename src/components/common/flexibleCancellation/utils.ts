@@ -58,7 +58,6 @@ export const getBreakupJson = async ({
 		);
 		return response;
 	} catch (error) {
-		// console.log(error);
 		return null;
 	}
 };

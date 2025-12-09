@@ -3653,4 +3653,17 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	SCHEDULE_PAYMENT_FAILED: 'Le paiement prévu a échoué',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Pas d\'inquiétude : votre réservation ne sera pas annulée si vous réglez avant le <span class="emphasis">{0}, {1}</span>, heure locale.',
+	PROCESSING_YOUR_PAYMENT: 'Paiement en cours',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Cette expérience proposée',
+		POWERED_BY: 'par',
+		CURATED_EXPERIENCE_MESSAGE:
+			"Headout propose <gradient>des milliers d'expériences</gradient> dans le monde entier",
+		TRUST_METRICS_MESSAGE:
+			"<gradient>{0} millions de visiteurs</gradient> ravis et <gradient>5 millions</gradient> d'avis vérifiés",
+		PAYMENT_SUCCESSFUL: 'Paiement réussi',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} millions de visiteurs</gradient> font confiance à Headout pour <gradient>plus de 10 000 expériences</gradient>',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Votre prochaine expérience vous attend !',
+	},
 };

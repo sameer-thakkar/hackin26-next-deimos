@@ -2320,4 +2320,17 @@ export const DA = {
 	SCHEDULE_PAYMENT_FAILED: 'Planlagt betaling mislykkedes',
 	SCHEDULE_PAYMENT_FAILED_DESCRIPTION:
 		'Bare rolig, du kan undgå at annullere din booking ved at betale før <span class="emphasis">{0}, {1}</span> lokal tid.',
+	PROCESSING_YOUR_PAYMENT: 'Betaling i gang',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Denne oplevelse er',
+		POWERED_BY: 'fra',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout tilbyder <gradient>tusindvis af kuraterede oplevelser</gradient> rundt om i verden',
+		TRUST_METRICS_MESSAGE:
+			'<gradient>{0} millioner gæster</gradient> med <gradient>5 millioner</gradient> verificerede anmeldelser',
+		PAYMENT_SUCCESSFUL: 'Betaling gennemført',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} millioner gæster</gradient> booker over <gradient>10.000 oplevelser</gradient> globalt med Headout',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Din næste oplevelse venter',
+	},
 };

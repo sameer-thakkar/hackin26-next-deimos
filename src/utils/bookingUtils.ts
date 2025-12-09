@@ -49,6 +49,7 @@ import {
 } from 'Utils/dateUtils';
 import dayjs from 'Utils/dayjsUtil';
 import { formatPrice, isNonEmptyObject, isWhatsAppUser } from 'Utils/gen';
+import { isPaymentVerificationFlowEnabled } from 'Utils/paymentUtils';
 import {
 	getAvailableInventory,
 	getClientCurrency,
@@ -70,6 +71,7 @@ import { type TItineraryDetails } from 'Thunks/itinerary';
 import type { PaxTypes } from 'ReduxTypes/paxStore';
 
 import { ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import type { TPaymentMethod } from 'Constants/constants';
 import {
 	ANALYTICS_FLOW_TYPE,
 	AVAILABILITY_TYPE,
@@ -111,6 +113,7 @@ import {
 	getTimeFromUrl,
 	getTourFromUrl,
 	getVariantFromUrl,
+	isPayNowPageUrl,
 } from './urlUtils';
 
 export const getTotalPassengersFromBooking = (booking: any) => {
@@ -1353,6 +1356,143 @@ export const getComboBreakupRequest = ({
 	};
 };
 
+const shouldAddVerificationStatusParam = (
+	paymentMethod: TPaymentMethod,
+	paymentGatewayType?: string,
+): boolean => {
+	return (
+		paymentGatewayType === PAYMENT_GATEWAY_TYPE.CHECKOUT &&
+		(paymentMethod === PAYMENT_METHOD.CARD ||
+			paymentMethod === PAYMENT_METHOD.IDEAL ||
+			paymentMethod === PAYMENT_METHOD.GOOGLE_PAY)
+	);
+};
+
+const buildRedirectUrlWithVerificationStatus = (
+	baseUrl: string,
+	paymentMethod: TPaymentMethod,
+	paymentGatewayType?: string,
+	verificationStatus?: 'fail' | 'success',
+): string => {
+	if (
+		verificationStatus &&
+		shouldAddVerificationStatusParam(paymentMethod, paymentGatewayType)
+	) {
+		const separator = baseUrl.includes('?') ? '&' : '?';
+		return `${baseUrl}${separator}${QUERY_PARAM.VERIFICATION_STATUS}=${verificationStatus}`;
+	}
+	return baseUrl;
+};
+
+const getThreeDSFailureRedirectUrl = ({
+	product,
+	redirectDirectlyToPaymentRetry,
+	redirectUrl,
+	paymentMethod,
+	redirectType,
+	isPaymentPage,
+	language,
+	paymentGatewayType,
+}: {
+	product: any;
+	redirectDirectlyToPaymentRetry: boolean;
+	redirectUrl: URL;
+	paymentMethod: TPaymentMethod;
+	redirectType: string;
+	isPaymentPage: boolean;
+	language: string;
+	paymentGatewayType?: string;
+}): {
+	threeDSFailureRedirectUrl: string;
+	successUrl?: string;
+} => {
+	const isVerificationFlowEnabled =
+		!isPaymentPage &&
+		isPaymentVerificationFlowEnabled({
+			tgid: product?.id,
+			paymentMethod,
+		});
+
+	if (isPaymentPage) {
+		const basePaymentPageUrl = `${
+			window.location.origin
+		}/${language.toLowerCase()}/payment/{secureId}/?${
+			QUERY_PARAM.REDIRECT
+		}=${redirectType}`;
+
+		const threeDSFailureRedirectUrl =
+			buildRedirectUrlWithVerificationStatus(
+				basePaymentPageUrl,
+				paymentMethod,
+				paymentGatewayType,
+				'fail',
+			);
+
+		return {
+			threeDSFailureRedirectUrl,
+		};
+	}
+
+	if (isVerificationFlowEnabled) {
+		const baseUrl = `${
+			window.location.origin
+		}/${language.toLowerCase()}/payment/verification/{secureId}/`;
+
+		const queryParams = new URLSearchParams();
+		queryParams.set('redirectType', redirectType);
+
+		if (!redirectDirectlyToPaymentRetry) {
+			const currentUrl = new URL(window.location.href);
+			currentUrl.searchParams.forEach((value, key) => {
+				if (key !== 'bi') {
+					queryParams.set(key, value);
+				}
+			});
+		}
+
+		const baseUrlWithParams = `${baseUrl}?${queryParams.toString()}`;
+
+		const threeDSFailureRedirectUrl =
+			buildRedirectUrlWithVerificationStatus(
+				baseUrlWithParams,
+				paymentMethod,
+				paymentGatewayType,
+				'fail',
+			);
+
+		const successUrl = buildRedirectUrlWithVerificationStatus(
+			baseUrlWithParams,
+			paymentMethod,
+			paymentGatewayType,
+			'success',
+		);
+
+		return {
+			threeDSFailureRedirectUrl,
+			successUrl,
+		};
+	}
+
+	const legacyBaseUrl = redirectDirectlyToPaymentRetry
+		? `${
+				window.location.origin
+		  }/${language.toLowerCase()}/payment/retry/{secureId}/?${
+				QUERY_PARAM.REDIRECT
+		  }=${redirectType}`
+		: redirectUrl.toString();
+
+	const threeDSFailureRedirectUrl = buildRedirectUrlWithVerificationStatus(
+		legacyBaseUrl,
+		paymentMethod,
+		paymentGatewayType,
+		'fail',
+	);
+
+	return {
+		threeDSFailureRedirectUrl,
+	};
+};
+
 export const getVariantBookingRequest = ({
 	comment,
 	product,
@@ -1564,8 +1704,7 @@ export const getBookingData = ({
 			? THREE_DS_REDIRECT_TYPE.FAILURE
 			: paymentMethod;
 	const isRetryPaymentPage = window?.location.href.includes('/payment/retry');
-	const isPaymentPage =
-		window?.location.href.includes('/payment') && !isRetryPaymentPage;
+	const isPaymentPage = isPayNowPageUrl();
 	const redirectUrlFromCookie = isRetryPaymentPage
 		? Cookies.get(COOKIE.RETRY_PAYMENT_FAILURE_URL)
 		: null;
@@ -1606,14 +1745,24 @@ export const getBookingData = ({
 	}
 	redirectUrl.searchParams.set(QUERY_PARAM.REDIRECT, redirectType);
 
-	let threeDSFailureRedirectUrl = redirectUrl.toString();
-	if (redirectDirectlyToPaymentRetry) {
-		threeDSFailureRedirectUrl = `${
-			window.location.origin
-		}/${language.toLowerCase()}/payment/retry/{secureId}/?${
-			QUERY_PARAM.REDIRECT
-		}=${redirectType}`;
-	}
+	const { threeDSFailureRedirectUrl, successUrl } =
+		getThreeDSFailureRedirectUrl({
+			product,
+			redirectDirectlyToPaymentRetry,
+			redirectUrl,
+			paymentMethod,
+			redirectType,
+			isPaymentPage,
+			language,
+			paymentGatewayType,
+		});
+
+	const isVerificationFlowEnabled =
+		!isPaymentPage &&
+		isPaymentVerificationFlowEnabled({
+			tgid: product?.id,
+			paymentMethod,
+		});
 
 	const paymentDetails = {
 		cardDetails:
@@ -1631,6 +1780,7 @@ export const getBookingData = ({
 		couponCode,
 		externalPaymentSourceInfo,
 		threeDSFailureRedirectUrl,
+		...(isVerificationFlowEnabled && successUrl && { successUrl }),
 		browserInfo: browserInfo ?? null,
 		...(billableCurrencyCode !== userBillableCurrencyCode &&
 			userBillableCurrencyCode &&

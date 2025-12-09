@@ -23,8 +23,7 @@ const appendQueryParam = (urlString: string, key: string, value: string) => {
 
 		return url.toString();
 	} catch (error) {
-		// eslint-disable-next-line no-console
-		console.error('Invalid URL provided:', error);
+		return urlString;
 	}
 };
 

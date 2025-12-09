@@ -3938,4 +3938,17 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
 	},
+	PROCESSING_YOUR_PAYMENT: 'Procesando el pago',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Esta experiencia ha sido',
+		POWERED_BY: 'organizada por',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout ofrece <gradient>miles de experiencias</gradient> en todo el mundo',
+		TRUST_METRICS_MESSAGE:
+			'<gradient>{0} M de personas</gradient> satisfechas y <gradient>5 M</gradient> de opiniones verificadas',
+		PAYMENT_SUCCESSFUL: 'Pago realizado con éxito',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'<gradient>{0} M de personas</gradient> satisfechas y <gradient>5 M</gradient> de opiniones verificadas',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Tu próxima experiencia te espera',
+	},
 };

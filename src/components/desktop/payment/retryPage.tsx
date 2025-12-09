@@ -177,8 +177,8 @@ export const RetryPayment = ({
 
 	return (
 		<>
-			<BookingFlowHeader />
 			<Conditional if={hasTransitioned}>
+				<BookingFlowHeader />
 				<div className={layout}>
 					<div className={leftLayout}>
 						<BannerWithTimer

@@ -3350,4 +3350,17 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		MONTHLY_BOOSTER: '{0} booked last month',
 		LIFETIME_BOOSTER: '{0} booked this',
 	},
+	PROCESSING_YOUR_PAYMENT: 'Betaling wordt verwerkt',
+	CONFIRMATION_PAGE_ANIMATION: {
+		THIS_EXPERIENCE_IS: 'Deze ervaring wordt',
+		POWERED_BY: 'aangeboden door',
+		CURATED_EXPERIENCE_MESSAGE:
+			'Headout biedt <gradient>duizenden leuke ervaringen</gradient> over de hele wereld',
+		TRUST_METRICS_MESSAGE:
+			'Vertrouwd door <gradient>{0} mln gasten</gradient>, <gradient>5 mln</gradient> echte reviews',
+		PAYMENT_SUCCESSFUL: 'Betaling gelukt',
+		WORLD_WIDE_EXPERIENCES_MESSAGE:
+			'Vertrouwd door <gradient>{0} miljoen mensen</gradient> voor ruim <gradient>10.000 unieke ervaringen</gradient>',
+		FOR_YOUR_NEXT_EXPERIENCE: 'Ontdek je volgende avontuur',
+	},
 };

@@ -11,6 +11,7 @@ import {
 	trackOrderFailure,
 } from 'Utils/analytics';
 import { bookingFlowReplace } from 'Utils/bookingFlowUtils';
+
 import {
 	getBookingData,
 	getItineraryDetailsFromBooking,
@@ -20,7 +21,6 @@ import {
 import { getBreakupObject, getPricePayable } from 'Utils/breakupUtils';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import { getBaseRequestOptions, getPostRequest } from 'Utils/fetchUtils';
-import fetch from 'Utils/fetchWrapper';
 import { isNonEmptyObject } from 'Utils/gen';
 import { error as logError } from 'Utils/logUtils';
 import {
@@ -29,6 +29,7 @@ import {
 	fetchPaymentToken,
 	getPaymentMethodInfo,
 	handleChargeAction,
+	isPaymentVerificationFlowEnabled,
 	shouldAllowPaymentRetry,
 } from 'Utils/paymentUtils';
 import {
@@ -192,30 +193,29 @@ export const handleBookingError =
 		trackOrderFailure(bookingRequest, getBreakup(state), err);
 		if (err) {
 			logError(err);
-			const { metadata } = err;
+
+			const { metadata, code: errorCode } = err;
 			const { redirectFlowType, publicItineraryId } = metadata ?? {};
 			const isRedirectFlowType =
 				redirectFlowType === BOOKING_STATUS.RETRY && publicItineraryId;
 			const product = getProduct(getState(), id);
+			const errorMessage =
+				err.localisedMessage ||
+				err.message ||
+				strings.FAILED_PAYMENT_RETRY;
 
-			if (
-				isRedirectFlowType &&
-				shouldAllowPaymentRetry(product?.flowType)
-			) {
-				Cookies.remove(COOKIE.RETRY_PAYMENT);
-				Cookies.set(COOKIE.RETRY_PAYMENT, publicItineraryId);
-				if (!window?.location.href.includes('/payment/retry')) {
-					Cookies.set(
-						COOKIE.RETRY_PAYMENT_FAILURE_URL,
-						window?.location.href,
-					);
+			// Handle payment retry flow
+			if (isRedirectFlowType) {
+				if (shouldAllowPaymentRetry(product?.flowType)) {
+					// Existing retry payment flow for non-verification enabled TGIDs
+					setRetryPaymentCookies(publicItineraryId);
+					return bookingFlowReplace({
+						lang: getCurrentLanguageCode(getState()),
+						stage: BOOKING_FLOW_STAGE.PAYMENT,
+						subStage: BOOKING_FLOW_SUBSTAGE.RETRY_PAYMENT,
+						key: publicItineraryId,
+					});
 				}
-				return bookingFlowReplace({
-					lang: getCurrentLanguageCode(getState()),
-					stage: BOOKING_FLOW_STAGE.PAYMENT,
-					subStage: BOOKING_FLOW_SUBSTAGE.RETRY_PAYMENT,
-					key: publicItineraryId,
-				});
 			}
 
 			if (paymentMethod !== PAYMENT_METHOD.APPLE_PAY) {
@@ -223,11 +223,8 @@ export const handleBookingError =
 					setPaymentError({
 						id,
 						error: {
-							message:
-								err.localisedMessage ||
-								err.message ||
-								strings.FAILED_PAYMENT_RETRY,
-							code: err.code,
+							message: errorMessage,
+							code: errorCode,
 							redirectFlowType,
 						},
 					}),
@@ -247,10 +244,7 @@ export const handleBookingError =
 				...(error instanceof TypeError
 					? {
 							type: 'Network error',
-							message:
-								err.localisedMessage ||
-								err.message ||
-								strings.FAILED_PAYMENT_RETRY,
+							message: errorMessage,
 					  }
 					: error),
 			};
@@ -306,6 +300,18 @@ const getAffiliateData = () => {
 		impactClickId,
 		partnerTraceID,
 	};
+};
+
+/**
+ * Sets retry payment cookies
+ * @param publicItineraryId - The public itinerary ID
+ */
+export const setRetryPaymentCookies = (publicItineraryId: string) => {
+	Cookies.remove(COOKIE.RETRY_PAYMENT);
+	Cookies.set(COOKIE.RETRY_PAYMENT, publicItineraryId);
+	if (!window?.location.href.includes('/payment/retry')) {
+		Cookies.set(COOKIE.RETRY_PAYMENT_FAILURE_URL, window?.location.href);
+	}
 };
 
 const createBooking =
@@ -413,6 +419,10 @@ const createBooking =
 		return fetch(`${getApiBaseUrl()}/api/v5/booking`, request)
 			.then((response: Response) => response.json())
 			.then(json => {
+				if (json?.error) {
+					return Promise.reject(json.error);
+				}
+
 				// Attribute conversion to impact for the first successful booking
 				if (impactClickId) {
 					destroyCookie(null, COOKIE.IMPACT_CLICK_ID, {

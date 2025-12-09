@@ -31,6 +31,8 @@ import {
 	ADYEN,
 	APPLE_PAY,
 	BNPL_SAVED_CARD_ID,
+	BOOKING_FLOW_STAGE,
+	BOOKING_FLOW_SUBSTAGE,
 	BOOKING_FLOW_TYPE,
 	COOKIE,
 	customEvents,
@@ -38,6 +40,7 @@ import {
 	GOOGLE_PAY,
 	HEADOUT_DOMAIN,
 	LOG_CATEGORIES,
+	NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS,
 	PAYMENT_GATEWAY_TYPE,
 	PAYMENT_METHOD,
 	PAYPAL_SDK,
@@ -636,13 +639,53 @@ export const getGooglePayMerchantInfo = ({
 	return null;
 };
 
-export const shouldAllowPaymentRetry = (flowType: string) => {
+export const shouldAllowPaymentRetry = (flowType?: string): boolean => {
+	if (!flowType) return true;
+
 	return (
 		flowType !== BOOKING_FLOW_TYPE.SEATMAP &&
 		flowType !== BOOKING_FLOW_TYPE.RESERVATION &&
 		flowType !== BOOKING_FLOW_TYPE.EXTERNAL_SEATMAP &&
 		flowType !== BOOKING_FLOW_TYPE.PRIVATE_AIRPORT_TRANSFER
 	);
+};
+
+export const getPaymentFailureRedirectConfig = (
+	flowType?: string,
+): {
+	stage: string;
+	subStage?: string;
+} => {
+	return shouldAllowPaymentRetry(flowType)
+		? {
+				stage: BOOKING_FLOW_STAGE.PAYMENT,
+				subStage: BOOKING_FLOW_SUBSTAGE.RETRY_PAYMENT,
+		  }
+		: {
+				stage: BOOKING_FLOW_STAGE.CHECKOUT,
+		  };
+};
+
+/**
+ * Checks if the new payment verification flow is enabled for a given TGID
+ * @param params - Object containing tgid and optional paymentMethod
+ * @param params.tgid - Tour Group ID
+ * @param params.paymentMethod - Optional payment method to check
+ * @returns boolean indicating if verification flow should be used
+ */
+export const isPaymentVerificationFlowEnabled = ({
+	tgid,
+	paymentMethod,
+}: {
+	tgid: string | number;
+	paymentMethod?: TPaymentMethod;
+}): boolean => {
+	// Disable payment verification flow for Apple Pay
+	if (paymentMethod === PAYMENT_METHOD.APPLE_PAY) {
+		return false;
+	}
+
+	return NEW_PAYMENT_VERIFICATION_FLOW_ENABLED_TGIDS.includes(String(tgid));
 };
 
 export const onRetryCTAClicked = ({

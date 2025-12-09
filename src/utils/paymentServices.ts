@@ -4,7 +4,13 @@ import type { TSavedCardsResponse } from 'src/types/pricing';
 import { sendCoralogixLog } from 'Utils/coralogix/log';
 import fetch from 'Utils/fetchWrapper';
 import { log } from 'Utils/logUtils';
-import { confirmPayment, trackPollingCompleted } from 'Utils/paymentUtils';
+import {
+	confirmPayment,
+	isPaymentVerificationFlowEnabled,
+	trackPollingCompleted,
+} from 'Utils/paymentUtils';
+
+import { triggerItineraryRequest } from 'Thunks/itinerary';
 
 import type { TPaymentMethod } from 'Constants/constants';
 import {
@@ -26,13 +32,14 @@ import {
 } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
-import { bookingFlowReplace } from './bookingFlowUtils';
+import { bookingFlowReplace, getBookingFlowUrl } from './bookingFlowUtils';
 import { getApiLanguageParameter, getPostRequest } from './fetchUtils';
 import {
 	getApiBaseUrl,
 	getQueryFromURLByName,
 	getRedirectResultFromUrl,
 	getSecureIdFromUrl,
+	isPayNowPageUrl,
 	removeMultiplePageQueries,
 } from './urlUtils';
 
@@ -71,7 +78,6 @@ export const pollPaymentStatusService = async ({
 		try {
 			const paymentStatusResponse = await getPaymentStatus(secureId);
 			const { pollingState, data } = await paymentStatusResponse;
-
 			if (pollingState === PAYMENT_POLLING_STATE.STOP) {
 				trackCompleted();
 				if (data?.paymentSuccessful) {
@@ -163,7 +169,9 @@ export const handlePostRedirectionParams = async ({
 	const verificationHandler = async (
 		successCallback?: () => void,
 	): Promise<boolean> => {
-		const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${redirectResult}`;
+		const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/verify-payment?redirectResult=${encodeURIComponent(
+			redirectResult,
+		)}`;
 		try {
 			const response = await fetch(url);
 
@@ -179,15 +187,16 @@ export const handlePostRedirectionParams = async ({
 					if (
 						postPaymentRedirect ===
 						POST_PAYMENT_REDIRECTION_TYPE.CONFIRMATION
-					)
-						await bookingFlowReplace({
+					) {
+						const confirmationUrl = getBookingFlowUrl({
 							id,
 							lang,
 							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
 							key: secureId,
 							trackConversion: true,
 						});
-					else if (
+						window.location.replace(confirmationUrl);
+					} else if (
 						postPaymentRedirect ===
 							POST_PAYMENT_REDIRECTION_TYPE.MANAGE_BOOKING &&
 						manageBookingUrl
@@ -204,9 +213,9 @@ export const handlePostRedirectionParams = async ({
 				...(error instanceof TypeError
 					? {
 							type: 'Network error',
-							message: (error as TypeError)?.message,
+							message: error?.message,
 					  }
-					: (error as any) ?? {}),
+					: error ?? {}),
 			};
 
 			sendCoralogixLog({
@@ -275,15 +284,16 @@ export const handlePostRedirectionParams = async ({
 					if (
 						postPaymentRedirect ===
 						POST_PAYMENT_REDIRECTION_TYPE.CONFIRMATION
-					)
-						await bookingFlowReplace({
+					) {
+						const confirmationUrl = getBookingFlowUrl({
 							id,
 							lang,
 							stage: BOOKING_FLOW_STAGE.CONFIRMATION,
 							key: secureId,
 							trackConversion: true,
 						});
-					else if (
+						window.location.replace(confirmationUrl);
+					} else if (
 						postPaymentRedirect ===
 							POST_PAYMENT_REDIRECTION_TYPE.MANAGE_BOOKING &&
 						manageBookingUrl
@@ -365,6 +375,26 @@ export const handlePostRedirectionParams = async ({
 				code: 8000,
 			},
 		});
+	} else if (
+		secureId &&
+		!isPayNowPageUrl() &&
+		isPaymentVerificationFlowEnabled({
+			tgid: id,
+			paymentMethod: redirectType as TPaymentMethod,
+		})
+	) {
+		const itineraryDetails = await triggerItineraryRequest(secureId);
+		const errorMessage =
+			itineraryDetails?.failedReason?.localisedMessage ??
+			strings.THREE_DS_FAILURE;
+
+		onPaymentError({
+			id,
+			error: {
+				message: errorMessage,
+				code: 8000,
+			},
+		});
 	}
 
 	// Cleanup redirect query params
@@ -443,7 +473,9 @@ export const forceFailPayment = async ({
 	lang: string;
 	shouldInvokePaymentRetry: boolean;
 }) => {
-	const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${redirectResult}`;
+	const url = `${getApiBaseUrl()}/api/v1/itineraries/${secureId}/fail-itinerary?redirectResult=${encodeURIComponent(
+		redirectResult,
+	)}`;
 	try {
 		const requestData = getPostRequest();
 		await fetch(url, requestData).finally(() => {

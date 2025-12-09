@@ -11,7 +11,7 @@ import { useBreakupContext } from 'Components/desktop/bookingItineraryCard/hooks
 import type { TSavedCardState } from 'Hooks/paymentRetry/useSavedCardStateHandler';
 import { useItineraryInfo } from 'Hooks/useItineararyInfo';
 import { identifyGuestUser, trackEvent } from 'Utils/analytics';
-import { bookingFlowPush, isComboVariant } from 'Utils/bookingFlowUtils';
+import { getBookingFlowUrl, isComboVariant } from 'Utils/bookingFlowUtils';
 import {
 	getCustomerEmail,
 	getManageBookingUrl,
@@ -456,12 +456,20 @@ export const useInvokeBookingRequest = ({
 	};
 
 	const onStageChange = () => {
+		// Determine booking stage based on current page
+		let bookingStage: string;
+		if (isPaymentPage) {
+			// If on payment page, redirect to manage booking
+			bookingStage = BOOKING_FLOW_STAGE.MANAGE_BOOKING;
+		} else {
+			// Default to confirmation stage
+			bookingStage = BOOKING_FLOW_STAGE.CONFIRMATION;
+		}
+
 		dispatch(
 			setBookingStage({
 				id: product?.id,
-				stage: isPaymentPage
-					? BOOKING_FLOW_STAGE.MANAGE_BOOKING
-					: BOOKING_FLOW_STAGE.CONFIRMATION,
+				stage: bookingStage,
 			}),
 		);
 	};
@@ -513,19 +521,26 @@ export const useInvokeBookingRequest = ({
 				});
 				if (redirectUrl) {
 					push(redirectUrl);
+					return;
 				}
-			} else if (secureId) {
-				Cookies.remove(COOKIE.RETRY_PAYMENT);
-				bookingFlowPush({
-					id: product?.id,
-					stage: booking?.stage,
-					lang: query?.lang ?? 'en',
-					key: secureId,
-					trackConversion: true,
-					instantCheckout: booking?.instantCheckout,
-					couponCode: query?.couponCode,
-				});
 			}
+
+			if (!secureId) return;
+
+			Cookies.remove(COOKIE.RETRY_PAYMENT);
+
+			// Handle confirmation flow
+			const confirmationUrl = getBookingFlowUrl({
+				id: product?.id,
+				stage: booking?.stage,
+				lang: query?.lang ?? 'en',
+				key: secureId,
+				trackConversion: true,
+				instantCheckout: booking?.instantCheckout,
+				couponCode: query?.couponCode,
+			});
+
+			window.location.replace(confirmationUrl);
 		}
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [booking?.stage]);

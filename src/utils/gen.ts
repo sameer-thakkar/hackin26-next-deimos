@@ -1,3 +1,4 @@
+// eslint-disable-next-line import/no-named-as-default
 import Router from 'next/router';
 
 import { format, getDateMonth, localDateToJsDate } from 'Utils/dateUtils';
@@ -137,6 +138,14 @@ export const truncateNumber = (num = 0, truncateAfter = 3) => {
 export const toFixedWithPrecision = (num: any, precision: any) => {
 	const precisionExp = 10 ** precision;
 	return Math.trunc(Math.round(num * precisionExp)) / precisionExp;
+};
+
+/**
+ * Convert a number to millions (e.g., 32000000 -> 32, 3200000 -> 3.2, 320000 -> 0.32)
+ */
+export const convertToMillions = (count: number | string): number => {
+	const numCount = typeof count === 'string' ? parseInt(count, 10) : count;
+	return numCount / 1_000_000;
 };
 
 /* @deprecated */

@@ -194,9 +194,11 @@ export const ChallengeModal = ({
 			const bookingRequest = getBookingRequest();
 			const bookingResponse = bookingRequest?.booking?.bookingResponse;
 			const secureId = bookingResponse?.secureId;
+			const threeDSResult = state?.data?.details?.threeDSResult;
+
+			// Verify inline
 			const baseOptions = getPostRequest({
-				nativeThreeDsRedirectResult:
-					state?.data?.details?.threeDSResult,
+				nativeThreeDsRedirectResult: threeDSResult,
 			});
 
 			const response = await fetch(
