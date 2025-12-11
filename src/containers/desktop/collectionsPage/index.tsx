@@ -249,6 +249,9 @@ const CollectionsPage = ({
 }) => {
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
+	useEffect(() => {
+		setPageSortingParams(paginationParams);
+	}, [paginationParams]);
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const experiencesSectionRef = useRef<HTMLDivElement>(null);

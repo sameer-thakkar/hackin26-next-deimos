@@ -537,6 +537,9 @@ const CollectionsPage = ({
 	const isUser = useSelector(state => !isBot(state));
 	const [pageSortingParams, setPageSortingParams] =
 		useState(paginationParams);
+	useEffect(() => {
+		setPageSortingParams(paginationParams);
+	}, [paginationParams]);
 	const { isLoading, nextPageUrl, productIds, totalItems } =
 		getProductListDetails(productListInfo, pageSortingParams);
 	const [productFilter, setProductFilter] = useState<ECollectionCardFilter>(
