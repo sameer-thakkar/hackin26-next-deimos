@@ -2274,7 +2274,7 @@ export const DA = {
 	PICKUP_DESCRIPTION:
 		'Du kan vælge dit foretrukne afhentningssted på næste side.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -2286,14 +2286,15 @@ export const DA = {
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
-		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audioguide',
-		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Includes immersive AI audioguide',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audio guide',
+		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Includes immersive AI audio guide',
 		DESCRIPTOR: {
-			TITLE: 'Includes immersive AI audioguide',
+			TITLE: 'Includes immersive AI audio guide',
 			DESCRIPTION:
 				'Download Dex for an interactive experience with stories, maps, & audio.',
 		},
+		WITH: 'Med',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tryk på en plads for at se udsynet',

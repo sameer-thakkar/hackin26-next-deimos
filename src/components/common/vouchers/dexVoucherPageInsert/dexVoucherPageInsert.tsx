@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { useSelector } from 'react-redux';
 import Image from 'next/image';
 
 import { Box, Button, Text } from '@headout/eevee';
@@ -6,11 +7,13 @@ import Copy from '@headout/onix/web/ui/stroke/Copy';
 import Share from '@headout/onix/web/ui/stroke/Share';
 import { css } from '@headout/pixie/css';
 
+import { trackEvent } from 'Utils/analytics';
 import {
 	DEX_REDEMPTION_INSTRUCTIONS,
 	generateDexShareMessage,
 	HEADPHONE_IMAGE,
 } from 'Utils/dexUtils';
+import { getCurrentLanguageCode } from 'Utils/stateUtils';
 
 import { strings } from 'Constants/strings';
 
@@ -34,6 +37,37 @@ export const DexVoucherPageInsert = (props: IDexVoucherPageInsertProps) => {
 
 	const [copied, setCopied] = useState(false);
 	const [isAnimating, setIsAnimating] = useState(false);
+	const containerRef = useRef<HTMLDivElement>(null);
+	const hasTrackedView = useRef(false);
+	const language = useSelector(state => getCurrentLanguageCode(state));
+
+	useEffect(() => {
+		if (!eligible || !containerRef.current) return;
+
+		const observer = new IntersectionObserver(
+			entries => {
+				const [entry] = entries;
+				if (entry.isIntersecting && !hasTrackedView.current) {
+					hasTrackedView.current = true;
+					trackEvent({
+						eventName: 'Dex Redemption Banner Viewed',
+						properties: {
+							'Banner Position': 'Voucher',
+							'Platform Name': 'Desktop',
+							Language: language,
+						},
+					});
+				}
+			},
+			{ threshold: 0.5 },
+		);
+
+		observer.observe(containerRef.current);
+
+		return () => {
+			observer.disconnect();
+		};
+	}, [eligible, language]);
 
 	const handleCopyPress = () => {
 		if (!eligible || !redemptionCode || copied || isAnimating) return;
@@ -43,6 +77,17 @@ export const DexVoucherPageInsert = (props: IDexVoucherPageInsertProps) => {
 		if (navigator.clipboard) {
 			navigator.clipboard.writeText(redemptionCode);
 		}
+
+		trackEvent({
+			eventName: 'Dex Redemption CTA Clicked',
+			properties: {
+				'Banner Position': 'Voucher',
+				'Platform Name': 'Web',
+				Language: language,
+				'CTA Type': 'Copy Code',
+				'Banner Type': 'Full Banner',
+			},
+		});
 
 		setCopied(true);
 
@@ -54,11 +99,31 @@ export const DexVoucherPageInsert = (props: IDexVoucherPageInsertProps) => {
 
 	const handleDownloadAudioguide = () => {
 		if (!eligible || !dexUrl) return;
+		trackEvent({
+			eventName: 'Dex Redemption CTA Clicked',
+			properties: {
+				'Banner Position': 'Voucher',
+				'Platform Name': 'Web',
+				Language: language,
+				'CTA Type': 'Download Audioguide',
+				'Banner Type': 'Full Banner',
+			},
+		});
 		window.open(dexUrl, '_blank');
 	};
 
 	const handleShareInvite = async () => {
 		if (navigator.share) {
+			trackEvent({
+				eventName: 'Dex Redemption CTA Clicked',
+				properties: {
+					'Banner Position': 'Voucher',
+					'Platform Name': 'Web',
+					Language: language,
+					'CTA Type': 'Share Audioguide',
+					'Banner Type': 'Full Banner',
+				},
+			});
 			await navigator
 				.share({
 					title: strings.formatString(
@@ -79,6 +144,7 @@ export const DexVoucherPageInsert = (props: IDexVoucherPageInsertProps) => {
 
 	return (
 		<Box
+			ref={containerRef as unknown as React.LegacyRef<React.ElementType>}
 			position='relative'
 			borderRadius='radius.12'
 			padding='space.2'

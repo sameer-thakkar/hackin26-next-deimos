@@ -3594,7 +3594,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 	PICKUP_DESCRIPTION:
 		'Vous pouvez sélectionner votre point de prise en charge préféré sur la page suivante.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -3606,7 +3606,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
 		AI_GUIDE_BOOSTER_TEXT: 'Audioguide IA inclus',
 		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Comprend un audioguide IA immersif',
 		DESCRIPTOR: {
@@ -3614,6 +3614,7 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 			DESCRIPTION:
 				'Téléchargez Dex pour une expérience interactive avec des histoires, des cartes et audio.',
 		},
+		WITH: 'avec',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: "Cliquez sur n'importe quel siège pour vérifier sa vue",

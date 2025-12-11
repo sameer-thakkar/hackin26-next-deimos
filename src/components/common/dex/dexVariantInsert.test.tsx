@@ -47,11 +47,12 @@ jest.mock('Constants/strings', () => ({
 		DEX_AUDIOGUIDE: {
 			IMMERSIVE_AI_GUIDE_BOOSTER_TEXT:
 				'Experience immersive AI-powered audio guide',
+			WITH: 'With',
 		},
 	},
 }));
 
-describe('DexVariantInsert', () => {
+describe('Dex Variant Insert', () => {
 	it('should render component successfully', () => {
 		const { container } = render(<DexVariantInsert />);
 
@@ -128,7 +129,6 @@ describe('DexVariantInsert', () => {
 
 	it('should have proper text styles for title', () => {
 		render(<DexVariantInsert />);
-
 		const titleElement = screen.getByText(
 			'Experience immersive AI-powered audio guide',
 		);
@@ -137,7 +137,6 @@ describe('DexVariantInsert', () => {
 
 	it('should have proper text styles for "With" text', () => {
 		render(<DexVariantInsert />);
-
 		const withText = screen.getByText('With');
 		expect(withText).toBeInTheDocument();
 	});
@@ -148,7 +147,6 @@ describe('DexVariantInsert', () => {
 
 	it('should be accessible', () => {
 		render(<DexVariantInsert />);
-
 		const logoImage = screen.getByTestId('dex-logo');
 		expect(logoImage).toHaveAttribute('alt', 'DEX by Headout');
 	});

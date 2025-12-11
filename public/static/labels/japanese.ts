@@ -3078,6 +3078,7 @@ export const JA = {
 			DESCRIPTION:
 				'Dexをダウンロードすれば、ストーリー、地図、そして、インタラクティブな体験ができる。オーディオ',
 		},
+		WITH: 'With',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: '任意の座席をタップして、その座席の景色を確認する',

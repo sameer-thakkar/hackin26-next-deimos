@@ -1,7 +1,7 @@
-const DEX_VARIANT_ID = ['78365'];
-const DEX_TOUR_ID = ['76077'];
+const DEX_VARIANT_ID = ['78365', '84177'];
+const DEX_TOUR_ID = ['76077', '81410'];
 
-const DEX_TGIDS = ['3291'];
+const DEX_TGIDS = ['3291', '2998'];
 
 /**
  * Check if the variant is a DEX variant

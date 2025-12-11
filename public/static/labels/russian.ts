@@ -2384,7 +2384,7 @@ export const RU = {
 	PICKUP_DESCRIPTION:
 		'Вы можете выбрать предпочитаемый вами пункт самовывоза на следующей странице.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -2396,8 +2396,8 @@ export const RU = {
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
-		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audioguide',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
+		AI_GUIDE_BOOSTER_TEXT: 'Includes AI audio guide',
 		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT:
 			'Включен иммерсивный аудиогид с искусственным интеллектом',
 		DESCRIPTOR: {
@@ -2405,6 +2405,7 @@ export const RU = {
 			DESCRIPTION:
 				'Скачай Dex, чтобы получить интерактивный опыт с историями, картами и аудио.',
 		},
+		WITH: 'С',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Нажмите на любое место чтобы проверить вид',

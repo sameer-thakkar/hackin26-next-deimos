@@ -3886,7 +3886,7 @@ export const IT = {
 	PICKUP_DESCRIPTION:
 		'Puoi selezionare il tuo punto di prelievo preferito nella pagina successiva.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -3898,7 +3898,7 @@ export const IT = {
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
 		AI_GUIDE_BOOSTER_TEXT: "Include un'audioguida con IA",
 		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT:
 			'Include una coinvolgente audioguida con IA',
@@ -3907,6 +3907,7 @@ export const IT = {
 			DESCRIPTION:
 				"Scarica Dex per un'esperienza interattiva con storie, mappe e audio.",
 		},
+		WITH: 'With',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Tocca un posto per controllare la vista',

@@ -21,7 +21,7 @@ export const DexVariantInsert = () => {
 			</Text>
 			<Box className={styles.logoContainer}>
 				<Text textStyle='ui.label.small' color='semantic.text.grey.3'>
-					With
+					{strings.DEX_AUDIOGUIDE.WITH}
 				</Text>
 				<Image
 					src={DEX_BY_HEADOUT_LOGO_URL}

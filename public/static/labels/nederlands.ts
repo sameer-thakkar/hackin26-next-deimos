@@ -3299,7 +3299,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 	PICKUP_DESCRIPTION:
 		'U kunt uw voorkeursopstappunt op de volgende pagina selecteren.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -3311,7 +3311,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
 		AI_GUIDE_BOOSTER_TEXT: 'Inclusief AI-audiogids',
 		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Inclusief meeslepende AI-audiogids',
 		DESCRIPTOR: {
@@ -3319,6 +3319,7 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 			DESCRIPTION:
 				'Download Dex voor een interactieve ervaring met verhalen, kaarten en audio.',
 		},
+		WITH: 'Met',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER:

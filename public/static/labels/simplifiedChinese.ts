@@ -2974,6 +2974,7 @@ export const ZH_HANS = {
 			TITLE: '包括身临其境的人工智能语音导览',
 			DESCRIPTION: '下载 Dex，获得包含故事、地图和视频的互动体验。音频',
 		},
+		WITH: 'With',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: '轻点任何座位，查看其视图',

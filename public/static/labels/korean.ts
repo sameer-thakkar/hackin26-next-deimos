@@ -3082,6 +3082,7 @@ export const KO = {
 			DESCRIPTION:
 				'스토리, 지도 및 인터랙티브한 경험을 위해 Dex를 다운로드하세요. 오디오.',
 		},
+		WITH: 'With',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: '좌석을 탭하여 보기를 확인합니다',

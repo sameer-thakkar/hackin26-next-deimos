@@ -3888,7 +3888,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 	PICKUP_DESCRIPTION:
 		'Puede seleccionar su punto de recogida preferido en la página siguiente.',
 	DEX_AUDIOGUIDE: {
-		TITLE: 'Immersive AI audioguide for {0}',
+		TITLE: 'Immersive AI audio guide for {0}',
 		SUBTITLE: 'Included with your ticket',
 		CTA_BUTTON_MOBILE: 'Download the app',
 		ON: 'on',
@@ -3900,7 +3900,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		COPIED: 'Copied!',
 		INVITE_CODE: 'Invite code: {0}',
 		ENTER_CODE:
-			'Enter the code in Dex to unlock audioguide. Share with your friends too!',
+			'Enter the code in Dex to unlock audio guide. Share with your friends too!',
 		AI_GUIDE_BOOSTER_TEXT: 'Incluye audioguía IA',
 		IMMERSIVE_AI_GUIDE_BOOSTER_TEXT: 'Incluye audioguía de IA inmersiva',
 		DESCRIPTOR: {
@@ -3908,6 +3908,7 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 			DESCRIPTION:
 				'Descarga Dex para disfrutar de una experiencia interactiva con historias, mapas y audio.',
 		},
+		WITH: 'Con',
 	},
 	VIEW_FROM_SEATS: {
 		MWEB_BANNER: 'Toca el asiento para comprobar su visibilidad',

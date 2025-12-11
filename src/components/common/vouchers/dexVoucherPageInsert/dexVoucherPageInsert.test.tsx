@@ -3,6 +3,19 @@ import userEvent from '@testing-library/user-event';
 
 import { DexVoucherPageInsert } from './dexVoucherPageInsert';
 
+const mockTrackEvent = jest.fn();
+jest.mock('Utils/analytics', () => ({
+	trackEvent: (args: unknown) => mockTrackEvent(args),
+}));
+
+jest.mock('react-redux', () => ({
+	useSelector: jest.fn(() => 'en'),
+}));
+
+jest.mock('Utils/stateUtils', () => ({
+	getCurrentLanguageCode: jest.fn(() => 'en'),
+}));
+
 jest.mock('next/image', () => ({
 	__esModule: true,
 	default: ({ src, alt, width, height }: any) => (
@@ -136,6 +149,7 @@ describe('DexVoucherPageInsert', () => {
 
 	beforeEach(() => {
 		jest.clearAllMocks();
+		mockTrackEvent.mockClear();
 
 		Object.defineProperty(navigator, 'clipboard', {
 			value: { writeText: mockWriteText },
@@ -462,5 +476,65 @@ describe('DexVoucherPageInsert', () => {
 		await user.click(shareButton);
 
 		expect(navigator.share).toBeUndefined();
+	});
+
+	it('should track Dex Redemption CTA Clicked event on copy', async () => {
+		render(<DexVoucherPageInsert {...mockProps} />);
+
+		const copyButton = screen.getByRole('button', {
+			name: /copy invite code/i,
+		});
+		fireEvent.click(copyButton);
+
+		expect(mockTrackEvent).toHaveBeenCalledWith({
+			eventName: 'Dex Redemption CTA Clicked',
+			properties: {
+				'Banner Position': 'Voucher',
+				'Platform Name': 'Web',
+				Language: 'en',
+				'CTA Type': 'Copy Code',
+				'Banner Type': 'Full Banner',
+			},
+		});
+	});
+
+	it('should track Dex Redemption CTA Clicked event on download', async () => {
+		const user = userEvent.setup();
+		render(<DexVoucherPageInsert {...mockProps} />);
+
+		const downloadButton = screen.getByText('Download audioguide');
+		await user.click(downloadButton);
+
+		expect(mockTrackEvent).toHaveBeenCalledWith({
+			eventName: 'Dex Redemption CTA Clicked',
+			properties: {
+				'Banner Position': 'Voucher',
+				'Platform Name': 'Web',
+				Language: 'en',
+				'CTA Type': 'Download Audioguide',
+				'Banner Type': 'Full Banner',
+			},
+		});
+	});
+
+	it('should track Dex Redemption CTA Clicked event on share', async () => {
+		const user = userEvent.setup();
+		mockShare.mockResolvedValue(undefined);
+
+		render(<DexVoucherPageInsert {...mockProps} />);
+
+		const shareButton = screen.getByText('Share code');
+		await user.click(shareButton);
+
+		expect(mockTrackEvent).toHaveBeenCalledWith({
+			eventName: 'Dex Redemption CTA Clicked',
+			properties: {
+				'Banner Position': 'Voucher',
+				'Platform Name': 'Web',
+				Language: 'en',
+				'CTA Type': 'Share Audioguide',
+				'Banner Type': 'Full Banner',
+			},
+		});
 	});
 });
