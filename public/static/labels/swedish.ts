@@ -861,6 +861,9 @@ export const SV = {
 		WORLD_EXPERIENCES: 'Världsomspännande upplevelser',
 		SHOWING_RESULTS: 'Visar resultat för',
 		NO_RESULT_FOUND: 'Hmm, inga resultat hittades.',
+		NO_RESULT_TITLE: 'Vi är lika förbryllade som du.',
+		NO_RESULT_SUBTITLE:
+			'Testa andra sökord eller utforska våra bästa upplevelser.',
 		NO_RESULT_SUBTEXT:
 			'Vi kunde inte hitta något. Vill du prova något annat?',
 		GO_HOME: 'Gå till Hem',

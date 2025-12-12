@@ -1319,7 +1319,9 @@ export const DE = {
 		SHOWING_RESULTS: 'Suchergebnisse für',
 		NOTHING_FOUND: 'Keine Ergebnisse für {0}',
 		NO_RESULT_FOUND: 'Keine Ergebnisse gefunden',
-
+		NO_RESULT_TITLE: 'Wir sind ebenso verwirrt wie Sie',
+		NO_RESULT_SUBTITLE:
+			'Versuchen Sie es mit anderen Suchbegriffen oder durchstöbern Sie unsere Top-Erlebnisse.',
 		NO_RESULT_SUBTEXT:
 			'Wir konnten keine Erlebnisse zu Ihrer Suche finden.',
 

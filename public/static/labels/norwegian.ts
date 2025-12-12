@@ -857,6 +857,9 @@ export const NO = {
 		WORLD_EXPERIENCES: 'Opplevelser over hele verden',
 		SHOWING_RESULTS: 'Viser resultater for',
 		NO_RESULT_FOUND: 'Hmm, ingen resultater.',
+		NO_RESULT_TITLE: 'Vi er like forundret som du er',
+		NO_RESULT_SUBTITLE:
+			'Prøv andre søkeord, eller ta en titt på de beste opplevelsene våre i stedet.',
 		NO_RESULT_SUBTEXT: 'Vi kunne ikke finne noe. Vil du prøve noe annet?',
 		GO_HOME: 'Tilbake til hjemmesiden',
 	},

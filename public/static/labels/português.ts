@@ -1366,6 +1366,9 @@ _Todos os termos em maiúsculas utilizados acima estão definidos na Política d
 		WORLD_EXPERIENCES: 'Experiências pelo mundo',
 		SHOWING_RESULTS: 'Resultados para',
 		NO_RESULT_FOUND: 'Não foi encontrado nenhum resultado',
+		NO_RESULT_TITLE: 'Estamos tão surpresos quanto você',
+		NO_RESULT_SUBTITLE:
+			'Tente usar palavras-chave diferentes ou explore nossas principais experiências.',
 	},
 
 	// Browser not supported popup

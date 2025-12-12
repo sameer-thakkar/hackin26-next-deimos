@@ -874,6 +874,9 @@ export const PL = {
 		WORLD_EXPERIENCES: 'Aktywności na całym świecie',
 		SHOWING_RESULTS: 'Wyświetlanie wyników dla:',
 		NO_RESULT_FOUND: 'Hmm, nie znaleziono wyników.',
+		NO_RESULT_TITLE: 'Jesteśmy tak samo zdziwieni jak Ty',
+		NO_RESULT_SUBTITLE:
+			'Wypróbuj inne słowa kluczowe lub zapoznaj się z naszymi popularnymi wycieczkami.',
 		NO_RESULT_SUBTEXT: 'Nie mogliśmy nic znaleźć. Spróbować czegoś innego?',
 		GO_HOME: 'Wróć na stronę główną',
 	},

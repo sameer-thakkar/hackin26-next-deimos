@@ -1406,7 +1406,9 @@ export const IT = {
 		WORLD_EXPERIENCES: 'Esperienze in tutto il mondo',
 		SHOWING_RESULTS: 'Risultati per',
 		NO_RESULT_FOUND: 'Non è stato trovato nessun risultato',
-
+		NO_RESULT_TITLE: 'Anche noi siamo perplessi',
+		NO_RESULT_SUBTITLE:
+			'Prova con parole chiave diverse o scopri le nostre migliori esperienze.',
 		NO_RESULT_SUBTEXT:
 			'Non abbiamo trovato nessuna esperienza che corrisponda alla tua ricerca.',
 

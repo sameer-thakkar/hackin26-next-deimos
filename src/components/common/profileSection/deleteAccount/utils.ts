@@ -1,2 +1,2 @@
-export const DELETE_ACCOUNT_ICON_URL =
-	'https://cdn-imgix.headout.com/assets/images/profile-page/man-statue.png';
+export const DELETE_ACCOUNT_MEDIA_URL =
+	'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/delete-account.png';

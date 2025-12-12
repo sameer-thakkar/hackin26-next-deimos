@@ -1045,6 +1045,9 @@ All capitalized terms used above are defined in the Privacy Policy. For a detail
 		WORLD_EXPERIENCES: 'World Wide Experiences',
 		SHOWING_RESULTS: 'Showing results for',
 		NO_RESULT_FOUND: 'Hmm, no results found.',
+		NO_RESULT_TITLE: "We're as puzzled as you are",
+		NO_RESULT_SUBTITLE:
+			'Try different keywords or explore our top experiences instead.',
 		NO_RESULT_SUBTEXT: 'We couldn’t find anything. Try something else?',
 		GO_HOME: 'Go Home',
 	},

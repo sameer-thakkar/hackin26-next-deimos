@@ -3259,8 +3259,8 @@ export const SUPPORT_PHONE_NUMBERS = [
 
 export const SIGN_IN_BANNER_IMAGE_URL = {
 	DESKTOP:
-		'https://cdn-imgix.headout.com/assets/images/help-page/dweb-banner.png',
-	MOBILE: 'https://cdn-imgix.headout.com/assets/images/help-page/mweb-banner.png',
+		'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/help-dweb.png',
+	MOBILE: 'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/help-mweb.png',
 };
 
 export const POMPEII_CHECK_IN_URL = (bookingId: string) =>
@@ -3316,3 +3316,15 @@ export const SUB_CATEGORY = {
 };
 
 export const MIN_BOOKINGS_FOR_PRODUCT_BOOSTERS = 100;
+
+export const EMPTY_STATE_IMAGS = {
+	LIVE_INVENTORY:
+		'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/slot-not-found.png',
+	NO_SAVED_CARD:
+		'https://cdn-imgix-open.headout.com/app/portal-illustrations/emptystates/saved-cards.png',
+	NO_SAVED_CARD_BG:
+		'https://cdn-imgix-open.headout.com/portal-illustrations/gradients/gradient-pink.png',
+	NO_SAVED_CARD_DESKTOP: '/static/svg/desktop/cardImg.svg',
+	NO_SEARCH_RESULTS:
+		'https://cdn-imgix-open.headout.com/portal-illustrations/search-results-not-found.png',
+};

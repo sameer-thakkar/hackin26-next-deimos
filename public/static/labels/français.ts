@@ -1203,6 +1203,9 @@ _Tous les termes en majuscules utilisés ci-dessus sont définis dans la politiq
 		WORLD_EXPERIENCES: 'Expériences dans le monde entier',
 		SHOWING_RESULTS: 'Résultats pour',
 		NO_RESULT_FOUND: 'Aucun résultat trouvé',
+		NO_RESULT_TITLE: 'Nous sommes aussi confus que vous...',
+		NO_RESULT_SUBTITLE:
+			"Essayez d'autres mots-clés ou découvrez nos meilleures expériences à la place.",
 		NO_RESULT_SUBTEXT: `Nous n'avons pas trouvé d'expériences correspondant à votre recherche.`,
 		GO_HOME: 'Retour au menu principal',
 	},

@@ -1400,7 +1400,9 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 		WORLD_EXPERIENCES: 'Experiencias alrededor del mundo',
 		SHOWING_RESULTS: 'Resultados para',
 		NO_RESULT_FOUND: 'No se ha encontrado ningún resultado',
-
+		NO_RESULT_TITLE: 'A nosotros nos sorprende tanto como a ti.',
+		NO_RESULT_SUBTITLE:
+			'Prueba con otras palabras clave o consulta nuestras experiencias más populares.',
 		NO_RESULT_SUBTEXT:
 			'No hemos podido encontrar ninguna experiencia que coincida con tu búsqueda.',
 

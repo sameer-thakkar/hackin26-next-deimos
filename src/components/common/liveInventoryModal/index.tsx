@@ -14,6 +14,7 @@ import SlimModal, {
 
 import { trackEvent } from 'Utils/analytics';
 
+import { EMPTY_STATE_IMAGS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
@@ -61,6 +62,7 @@ const TextLayout = styled.div`
 	flex-direction: column;
 	align-items: center;
 	gap: 0.25rem;
+	margin-top: 1rem;
 `;
 
 const drawerContainerStyles = css`
@@ -100,10 +102,10 @@ export const LiveInventoryModal = ({
 			>
 				<ContentContainer $isMobile={isMobile}>
 					<Image
-						src='https://cdn-imgix.headout.com/assets/images/common/unavailable_tour.png'
-						alt='liveInventoryIllustration'
-						width={isMobile ? 327 : 352}
-						height={isMobile ? 181 : 195}
+						src={EMPTY_STATE_IMAGS.LIVE_INVENTORY}
+						alt='Live inventory illustration'
+						width={300}
+						height={180}
 					/>
 					<TextLayout>
 						<Heading $isMobile={isMobile}>

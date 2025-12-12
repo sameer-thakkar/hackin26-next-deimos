@@ -1024,7 +1024,9 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 		WORLD_EXPERIENCES: 'Wereldwijde Ervaringen',
 		SHOWING_RESULTS: 'Toon resultaten voor',
 		NO_RESULT_FOUND: 'Geen resulaten gevonden',
-
+		NO_RESULT_TITLE: 'We zijn net zo verbaasd als jij',
+		NO_RESULT_SUBTITLE:
+			'Probeer andere zoekwoorden of bekijk onze topervaringen.',
 		NO_RESULT_SUBTEXT:
 			'We konden geen ervaringen vinden die aan je zoekopdracht voldeden.',
 

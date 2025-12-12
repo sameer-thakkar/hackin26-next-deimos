@@ -869,6 +869,9 @@ export const RO = {
 		WORLD_EXPERIENCES: 'Experiențe la nivel mondial',
 		SHOWING_RESULTS: 'Afișarea rezultatelor pentru',
 		NO_RESULT_FOUND: 'Hmm, nu am găsit niciun rezultat.',
+		NO_RESULT_TITLE: 'Suntem la fel de nedumeriți ca și dvs.',
+		NO_RESULT_SUBTITLE:
+			'Încercați cuvinte cheie diferite sau explorați experiențele noastre de top în schimb.',
 		NO_RESULT_SUBTEXT: 'Nu am putut găsi nimic. Încercați altceva?',
 		GO_HOME: 'Mergeți la pagina principală',
 	},

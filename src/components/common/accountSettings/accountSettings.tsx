@@ -4,7 +4,7 @@ import { useRouter } from 'next/router';
 /* eslint-disable-next-line no-restricted-imports */
 import styled, { keyframes } from 'styled-components';
 
-import { Button } from '@headout/eevee';
+import { Box, Button } from '@headout/eevee';
 import { Conditional } from '@headout/espeon/components/common/Conditional';
 import { DraggableBottomSheet } from '@headout/espeon/components/common/DraggableBottomSheet';
 import { Image } from '@headout/espeon/components/common/Image';
@@ -22,7 +22,7 @@ import { strings } from 'Constants/strings';
 
 import colors from 'Static/typography/colors';
 
-import { DELETE_ACCOUNT_ICON_URL } from '../profileSection/deleteAccount/utils';
+import { DELETE_ACCOUNT_MEDIA_URL } from '../profileSection/deleteAccount/utils';
 
 const spinAnimation = keyframes`
 	0% { transform: rotate(0deg); }
@@ -75,18 +75,35 @@ const AccountSettings = () => {
 				return (
 					<div className={deleteConfirmationModalContainer}>
 						<div className={scrollableContent}>
-							<Image
-								url={DELETE_ACCOUNT_ICON_URL}
-								alt='Delete Apple Icon'
-								width={120}
-								height={120}
-							/>
-							<div className={legalTextHeadingWithMargin}>
-								{strings.RE_SEE_GO_WE}
-							</div>
-							<div className={legalTextHeading}>
-								{strings.SAD_TO_SEE}
-							</div>
+							<Box
+								display='flex'
+								width='100%'
+								alignItems='center'
+								justifyContent='center'
+								paddingTop={24}
+							>
+								<Image
+									url={DELETE_ACCOUNT_MEDIA_URL}
+									alt='Delete Account Illustration'
+									width={300}
+									height={180}
+									data-qa-marker='delete-account-icon'
+									fetchPriority='high'
+									className={pixiecss({
+										textAlign: 'center',
+
+										'& img': {
+											display: 'inline-block',
+										},
+									})}
+								/>
+							</Box>
+							<h2
+								className={legalTextHeadingWithMargin}
+								data-qa-marker='delete-account-title'
+							>
+								{strings.THINK_TWICE}
+							</h2>
 							<div className={cx(legalText, legalTextMargin)}>
 								{strings.ACCOUNT_DELETE_TEXT_1}
 							</div>
@@ -200,6 +217,7 @@ const AccountSettings = () => {
 					onCloseCompletion={() => setModalVisibleName(null)}
 					sheetHeight='auto'
 					enableDrag={modalVisibleName !== 'LOADING-MODAL'}
+					zIndex={100001} //modal needs to appear on top of header
 				>
 					{renderBottomSheetContent()}
 				</DraggableBottomSheet>

@@ -108,10 +108,10 @@ const signInBannerStyle = css({
 	width: '100%',
 	maxWidth: '75rem',
 	margin: '2rem auto 0 auto',
-	padding: '0 1.5rem',
+	padding: '0 0 0 1.5rem',
 	height: '176px',
 	background:
-		'radial-gradient(616.17% 161.3% at 50.13% 0%, rgba(249, 241, 255, 0) 0%, #F9F1FF 100%)',
+		'linear-gradient(96deg, token(colors.core.primary.white) 0.68%, #E2F6FF 106.25%)',
 	borderRadius: '16px',
 	position: 'relative',
 	'&::before': {
@@ -120,8 +120,7 @@ const signInBannerStyle = css({
 		inset: 0,
 		padding: '1px',
 		borderRadius: '16px',
-		background:
-			'linear-gradient(180deg, rgba(128, 0, 255, 0.15) 0%, rgba(128, 0, 255, 0.03) 100%)',
+		background: 'linear-gradient(180deg, #E0F6FF 0%, #A5E5FF 100%)',
 		WebkitMask:
 			'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
 		WebkitMaskComposite: 'xor',
@@ -136,11 +135,14 @@ const signInBannerStyle = css({
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		height: '100%',
+		gap: 16,
 	},
 	'& .banner-text': {
 		display: 'flex',
 		flexDirection: 'column',
 		justifyContent: 'center',
+		flexShrink: 1,
+		flexGrow: 0,
 	},
 	'& .banner-heading': {
 		textStyle: 'display.small',
@@ -157,9 +159,11 @@ const signInBannerStyle = css({
 		marginTop: '1.125rem',
 	},
 	'& .banner-image': {
-		width: '280px',
+		width: '450px',
 		objectFit: 'contain',
-		marginTop: '40px',
+		marginTop: '-25px',
+		height: 'calc(100% + 25px)',
+		flexShrink: 0,
 	},
 	'& .banner-link': {
 		color: 'semantic.text.candy',
@@ -169,10 +173,10 @@ const signInBannerStyle = css({
 		},
 	},
 	'@media (max-width: 768px)': {
-		height: '150px',
-		padding: '1rem',
+		height: 'fit-content',
+		padding: '1rem 0 1rem 1rem',
 		margin: 0,
-		marginTop: '1rem',
+		marginTop: 0,
 		maxWidth: '100%',
 		border: 'none',
 		borderRadius: '0',
@@ -180,6 +184,7 @@ const signInBannerStyle = css({
 			display: 'none',
 		},
 		'& .banner-content': {
+			gap: 0,
 			'& .banner-heading': {
 				textStyle: 'heading.regular',
 			},
@@ -188,9 +193,12 @@ const signInBannerStyle = css({
 				maxWidth: '210px',
 			},
 			'& .banner-image': {
-				width: '140px',
+				width: 142,
+				height: 120,
+				marginBottom: -50,
+			},
+			'& .banner-image > img': {
 				objectFit: 'contain',
-				marginTop: '30px',
 			},
 		},
 	},

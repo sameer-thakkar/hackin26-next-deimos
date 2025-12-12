@@ -1,7 +1,7 @@
 import { useDispatch } from 'react-redux';
 import Link from 'next/link';
 
-import { Button } from '@headout/eevee';
+import { Box, Button } from '@headout/eevee';
 import { Image } from '@headout/espeon/components/common/Image';
 import { css } from '@headout/pixie/css';
 
@@ -15,7 +15,7 @@ import { ANALYTICS_EVENTS } from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { DELETE_ACCOUNT_MODAL_TYPE } from '../deleteAccountSection';
-import { DELETE_ACCOUNT_ICON_URL } from '../utils';
+import { DELETE_ACCOUNT_MEDIA_URL } from '../utils';
 
 interface DeleteConfirmationContainerProps {
 	onClose: () => void;
@@ -60,13 +60,26 @@ export const DeleteConfirmationContent = ({
 			data-qa-marker='delete-account-confirmation-content'
 		>
 			<div>
-				<Image
-					url={DELETE_ACCOUNT_ICON_URL}
-					alt='Delete Apple Icon'
-					width={140}
-					height={140}
-					data-qa-marker='delete-account-icon'
-				/>
+				<Box
+					display='flex'
+					width='100%'
+					alignItems='center'
+					justifyContent='center'
+				>
+					<Image
+						url={DELETE_ACCOUNT_MEDIA_URL}
+						alt='Delete Account Illustration'
+						width={300}
+						height={180}
+						data-qa-marker='delete-account-icon'
+						className={css({
+							textAlign: 'center',
+							'& img': {
+								display: 'inline-block',
+							},
+						})}
+					/>
+				</Box>
 				<h2
 					className={legalTextHeadingWithMargin}
 					data-qa-marker='delete-account-title'

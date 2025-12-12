@@ -3,6 +3,9 @@ import Image from 'next/image';
 import { Text } from '@headout/eevee';
 import { css } from '@headout/pixie/css';
 
+import { EmptyStateIllustration } from 'Components/mobile/emptyStateIllustration';
+
+import { EMPTY_STATE_IMAGS } from 'Constants/constants';
 import { strings } from 'Constants/strings';
 
 interface NoSavedCardProps {
@@ -24,15 +27,14 @@ const styles = {
 			gap: '0',
 			justifyContent: 'center',
 			textAlign: 'center',
-			minHeight: '300px',
-			margin: 'auto',
-			width: '16.875rem',
+			width: '100vw',
 			position: 'absolute',
 			top: '50%',
 			left: '50%',
 			transform: 'translate(-50%, -50%)',
 			border: 'none',
 			padding: 0,
+			borderRadius: 0,
 		},
 	}),
 };
@@ -46,6 +48,8 @@ const textStyles = {
 		'@media (max-width: 768px)': {
 			alignItems: 'center',
 			gap: 'space.8',
+			paddingX: 'space.16',
+			paddingTop: 'space.6',
 		},
 	}),
 
@@ -70,12 +74,19 @@ const textStyles = {
 export const NoSavedCard = ({ isMobile }: NoSavedCardProps) => {
 	return (
 		<div className={styles.container} data-qa-marker='no-saved-cards'>
-			<Image
-				src={'/static/svg/desktop/cardImg.svg'}
-				alt='card'
-				width={isMobile ? 185.26 : 70}
-				height={isMobile ? 165 : 63}
-			/>
+			{isMobile ? (
+				<EmptyStateIllustration
+					imgUrl={EMPTY_STATE_IMAGS.NO_SAVED_CARD}
+					backgroundImgUrl={EMPTY_STATE_IMAGS.NO_SAVED_CARD_BG}
+				/>
+			) : (
+				<Image
+					src={EMPTY_STATE_IMAGS.NO_SAVED_CARD_DESKTOP}
+					alt='no saved cards'
+					width={70}
+					height={63}
+				/>
+			)}
 			<div className={textStyles.contentWrapper}>
 				<Text className={textStyles.title}>
 					{strings.SAVED_CARDS.NO_SAVED_CARD.TITLE}

@@ -864,6 +864,9 @@ export const TR = {
 		WORLD_EXPERIENCES: 'Dünya Çapındaki Deneyimler',
 		SHOWING_RESULTS: 'Arama sonuçları',
 		NO_RESULT_FOUND: 'Maalesef bir sonuç bulunamadı.',
+		NO_RESULT_TITLE: 'Biz de sizin kadar şaşkınız',
+		NO_RESULT_SUBTITLE:
+			'Farklı arama terimleri kullanın ya da popüler deneyimlerimizi inceleyin.',
 		NO_RESULT_SUBTEXT: 'Sonuç bulamadık. Farklı bir arama yapalım mı?',
 		GO_HOME: 'Ana Sayfaya Git',
 	},

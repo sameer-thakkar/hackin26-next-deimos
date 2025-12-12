@@ -16,7 +16,7 @@ describe('should render the modal successfully', () => {
 			screen.getByText('Please select a different slot.'),
 		).toBeInTheDocument();
 		expect(
-			screen.getByAltText('liveInventoryIllustration'),
+			screen.getByAltText('Live inventory illustration'),
 		).toBeInTheDocument();
 
 		const ctaButton = screen.getByLabelText('Book another slot');
