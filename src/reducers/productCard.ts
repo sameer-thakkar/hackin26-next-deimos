@@ -18,7 +18,13 @@ export const initialState: State = {
 
 export const getElementFromUniqueId = (id: string | null) => {
 	if (!id) return null;
-	return document?.querySelector(`[data-unique-id="${id}"]`);
+	let escapedAttributeVal = id
+
+	if (typeof CSS !== 'undefined' && typeof CSS.escape === 'function') {
+		escapedAttributeVal = CSS.escape(escapedAttributeVal);
+	}
+	const selector = `[data-unique-id="${escapedAttributeVal}"]`;
+	return document?.querySelector(selector);
 };
 
 const getCardPositionFromTop = (cardElement: Element | null) => {
