@@ -49,8 +49,6 @@ import {
 } from 'Utils/analytics';
 import {
 	getAnalyticsFlowType,
-	hasValidLanguageCode,
-	isBookingFlowPage,
 	isTourGroupOpenDated,
 } from 'Utils/bookingFlowUtils';
 import { getWhitelistedCategoryUrl } from 'Utils/categoryUtils';
@@ -79,6 +77,7 @@ import initCookies from 'Utils/initialiseCookies';
 import {
 	getFirstValidLocale,
 	getLocalizationLabels,
+	hasValidLanguageCode,
 	initGlobalLocale,
 } from 'Utils/localizationUtils';
 import { read, write } from 'Utils/localStorageUtils';
@@ -136,7 +135,6 @@ import {
 	ANALYTICS_FLOW_TYPE,
 	ANALYTICS_PLATFORM,
 	BARCELONA_PASS_URL,
-	BOOKING_FLOW_STAGE,
 	BOOKING_FLOW_TOP_LEVEL_ROUTES,
 	COLLECTION_TYPE,
 	COOKIE,
@@ -172,12 +170,6 @@ const ArabicGlobalStyle = dynamic(() =>
 	).then(module => module.ArabicGlobalStyle),
 );
 
-const ReactSelectStyles = dynamic(() =>
-	import(
-		/* webpackChunkName: 'ReactSelectStyles' */ 'Static/globalStyles/reactSelect'
-	).then(module => module.ReactSelectStyles),
-);
-
 const ConsentBanner = dynamic(
 	() =>
 		import(
@@ -185,43 +177,81 @@ const ConsentBanner = dynamic(
 		),
 	{ ssr: false },
 );
-const LoginModal = dynamic(() => import('Containers/common/loginModal'), {
-	ssr: false,
-});
-const ConditionalBiLinkBanner = dynamic(
-	() => import('Containers/common/biLinkBanner/conditionalBiLinkBanner'),
+const LoginModal = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'LoginModal' */ 'Containers/common/loginModal'
+		),
 	{
 		ssr: false,
 	},
 );
-const BiLinkPopup = dynamic(() => import('Containers/common/biLinkPopup'), {
-	ssr: false,
-});
+const ConditionalBiLinkBanner = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ConditionalBiLinkBanner' */ 'Containers/common/biLinkBanner/conditionalBiLinkBanner'
+		),
+	{
+		ssr: false,
+	},
+);
+const BiLinkPopup = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'BiLinkPopup' */ 'Containers/common/biLinkPopup'
+		),
+	{
+		ssr: false,
+	},
+);
 const GoogleOneTapSignin = dynamic(
-	() => import('Containers/common/googleOneTapSignin'),
+	() =>
+		import(
+			/* webpackChunkName: 'GoogleOneTapSignin' */ 'Containers/common/googleOneTapSignin'
+		),
 	{ ssr: false },
 );
 
-const SiftAnalytics = dynamic(() => import('Components/common/siftAnalytics'), {
-	ssr: false,
-});
-const ZendeskChat = dynamic(() => import('Components/common/zendeskChat'), {
-	ssr: false,
-});
-const Error = dynamic(() => import('pages/_error'));
+const SiftAnalytics = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'SiftAnalytics' */ 'Components/common/siftAnalytics'
+		),
+	{
+		ssr: false,
+	},
+);
+const ZendeskChat = dynamic(
+	() =>
+		import(
+			/* webpackChunkName: 'ZendeskChat' */ 'Components/common/zendeskChat'
+		),
+	{
+		ssr: false,
+	},
+);
+const Error = dynamic(
+	() => import(/* webpackChunkName: 'Error' */ 'pages/_error'),
+);
 const NotificationToast = dynamic(
-	() => import('Components/common/headoutToast'),
+	() =>
+		import(
+			/* webpackChunkName: 'NotificationToast' */ 'Components/common/headoutToast'
+		),
 	{ ssr: false },
 );
 const WhyHeadoutStrip = dynamic(
-	() => import('Components/desktop/whyHeadoutStrip'),
+	() =>
+		import(
+			/* webpackChunkName: 'WhyHeadoutStrip' */ 'Components/desktop/whyHeadoutStrip'
+		),
 );
 
 const PerformanceMonitor = dynamic(
 	() =>
-		import('Components/common/performanceMonitor').then(
-			m => m.PerformanceMonitor,
-		),
+		import(
+			/* webpackChunkName: 'PerformanceMonitor' */ 'Components/common/performanceMonitor'
+		).then(m => m.PerformanceMonitor),
 	{ ssr: false },
 );
 
@@ -590,9 +620,6 @@ class AppElementsClass extends App<Props> {
 		const { id } = query ?? {};
 		switch (currentPage) {
 			case PAGE_TYPE.EXPERIENCE:
-			case PAGE_TYPE.CHECKOUT:
-			case PAGE_TYPE.SELECT:
-			case PAGE_TYPE.BOOKING:
 				const product = getProduct(state, id);
 				const isOpenDated = isTourGroupOpenDated(product);
 				const isMultiVariant = hasMultipleAvailableVariants(product);
@@ -747,8 +774,7 @@ class AppElementsClass extends App<Props> {
 		}
 		const elem = this.selfRef.current;
 		const mobileHeaderHeight = getHeightForContainerInPixels(
-			getNodeFromClassName('mobile-header') ||
-				getNodeFromClassName('booking-flow-header'),
+			getNodeFromClassName('mobile-header'),
 		);
 		if (elem) {
 			(elem as any).style.paddingTop = `${
@@ -784,7 +810,6 @@ class AppElementsClass extends App<Props> {
 			serverStatusCode,
 			isBot,
 			err,
-			localizedStrings,
 			zStore,
 		} = this.props as Record<string, any>;
 		const showComponent = !serverStatusCode;
@@ -799,17 +824,12 @@ class AppElementsClass extends App<Props> {
 		const { query } = location;
 		const { lang = 'en' } = query;
 		const isHelpPage = doesCurrentRouteIncludeString('/help', location);
-		const isBookingPage = doesCurrentRouteIncludeString('/book/', location);
 		const isConfirmationPage = doesCurrentRouteIncludeString(
 			'/confirmation',
 			location,
 		);
 		const isManageBookingPage = doesCurrentRouteIncludeString(
 			'/manage-booking',
-			location,
-		);
-		const isPaymentProofPage = doesCurrentRouteIncludeString(
-			'/payment/payment-proof',
 			location,
 		);
 		const isAppTicketsPage = doesCurrentRouteIncludeString(
@@ -828,21 +848,8 @@ class AppElementsClass extends App<Props> {
 			'/choose-alternative/',
 			location,
 		);
-		const isSeatmapSelectPage =
-			doesCurrentRouteIncludeString(
-				BOOKING_FLOW_STAGE.SEATMAP_SELECT,
-				location,
-			) ||
-			doesCurrentRouteIncludeString(
-				BOOKING_FLOW_STAGE.SEATMAP_VARIANT,
-				location,
-			);
-		const isHomePage = isHomePageUrl(location.pathname);
 
-		const isExternalSeatmap = doesCurrentRouteIncludeString(
-			BOOKING_FLOW_STAGE.EXTERNAL_SEATMAP_SELECT,
-			location,
-		);
+		const isHomePage = isHomePageUrl(location.pathname);
 
 		const isSupplyPartnerPage = doesCurrentRouteIncludeString(
 			'supply-partner',
@@ -852,21 +859,12 @@ class AppElementsClass extends App<Props> {
 			'bilink-generator',
 			location,
 		);
-		const isCheckoutPage = doesCurrentRouteIncludeString(
-			'checkout',
-			location,
-		);
-		const isRecommendationsPage = doesCurrentRouteIncludeString(
-			'/recommendations',
-			location,
-		);
-		const isPaymentPage = doesCurrentRouteIncludeString(
-			'/payment',
-			location,
-		);
-
 		const isFeedbackPage = doesCurrentRouteIncludeString(
 			'/feedback',
+			location,
+		);
+		const isPaymentProofPage = doesCurrentRouteIncludeString(
+			'/payment/payment-proof',
 			location,
 		);
 
@@ -884,14 +882,10 @@ class AppElementsClass extends App<Props> {
 		const shouldHideConfirmationPageContent =
 			isConfirmationPageOnServer || isConfirmationPageDuringAnimation;
 
+		// to hide footer
 		const hideCommonFooter =
-			isPaymentProofPage ||
 			isVoucherPage ||
-			isSeatmapSelectPage ||
-			isExternalSeatmap ||
-			isCheckoutPage ||
-			isRecommendationsPage ||
-			isPaymentPage ||
+			isPaymentProofPage ||
 			shouldHideConfirmationPageContent;
 
 		const hideWhyHeadoutStrip = isAppTicketsPage;
@@ -899,10 +893,7 @@ class AppElementsClass extends App<Props> {
 		// to hide Header
 		const hideCommonHeader =
 			isVoucherPage ||
-			isRecommendationsPage ||
-			isCheckoutPage ||
 			isFeedbackPage ||
-			isPaymentPage ||
 			shouldHideConfirmationPageContent;
 
 		const isDev = isDevelopmentEnvironment();
@@ -911,7 +902,6 @@ class AppElementsClass extends App<Props> {
 			showCookieBanner && !isPrivacyPolicyPage && !isBiLinkGeneratorPage;
 
 		const isZendeskChatEnabled =
-			!isBookingFlowPage({ currentPage, location }) &&
 			!isSupplyPartnerPage &&
 			!isHelpPage &&
 			!isManageBookingPage &&
@@ -920,11 +910,10 @@ class AppElementsClass extends App<Props> {
 			!shouldShowCookieBanner;
 
 		const headerClassDesktop = classNames({
-			'content-main':
-				!isPaymentProofPage && !isBookingPage && !isRescheduleFlow,
+			'content-main': !isRescheduleFlow && !isPaymentProofPage,
 		});
 		const headerClassMobile = classNames({
-			'content-main': !isHomePage && !isBookingPage && !isRescheduleFlow,
+			'content-main': !isHomePage && !isRescheduleFlow,
 			'no-padding': true,
 			'bg-white': isHelpPage,
 		});
@@ -939,9 +928,6 @@ class AppElementsClass extends App<Props> {
 							<ToastProvider>
 								<ExperimentProvider>
 									{this.getLanguageBasedGlobalStyling(lang)}
-									{(isCheckoutPage || isPaymentPage) && (
-										<ReactSelectStyles />
-									)}
 									<AccessibilityGlobalStyle />
 									<GlobalFocusStyle />
 									<AquaGlobalStyleObject />
@@ -950,16 +936,10 @@ class AppElementsClass extends App<Props> {
 										<Conditional if={hsidReady}>
 											<SiftAnalytics cookies={cookies} />
 										</Conditional>
-										<Conditional
-											if={
-												!isSignedIn(cookies) &&
-												!isBookingPage &&
-												!isPaymentPage
-											}
-										>
+										<Conditional if={!isSignedIn(cookies)}>
 											<GoogleOneTapSignin />
 										</Conditional>
-										{/* 
+										{/*
 											Loader Overlays - Always rendered but visibility controlled via CSS.
 											This prevents flicker by avoiding mount/unmount delays during route changes.
 											Both loaders stay in the DOM and only their visibility changes.
@@ -1078,9 +1058,7 @@ class AppElementsClass extends App<Props> {
 											isPageLoaded={pageLoaded}
 										/>
 									</Conditional>
-									<Conditional if={!isSeatmapSelectPage}>
-										<PerformanceMonitor />
-									</Conditional>
+									<PerformanceMonitor />
 								</ExperimentProvider>
 							</ToastProvider>
 						</ZustandProvider>

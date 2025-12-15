@@ -211,3 +211,8 @@ export const getValueFormattedLabels = (
 		return acc;
 	}, {});
 };
+
+export const hasValidLanguageCode = (language: any, currentLanguageCode: any) =>
+	language &&
+	ACTIVE_LANGUAGE_CODES.includes(language) &&
+	currentLanguageCode !== language;
