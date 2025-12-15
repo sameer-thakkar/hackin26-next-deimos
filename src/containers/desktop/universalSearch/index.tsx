@@ -291,7 +291,7 @@ const UniversalSearch = ({
 	const showSearchResultsPageLink =
 		universalInputValue && combinedSearchResults.length;
 	const noResultsFound =
-		!universalInputValue.length &&
+		universalInputValue.length > 0 &&
 		!isFetchingResults &&
 		!combinedSearchResults.length;
 	const isLeftLayout = searchLocation === SEARCH_LOCATION.LEFT;

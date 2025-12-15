@@ -58,6 +58,7 @@ const FinalPriceText = styled.div`
 	font-size: 1.5rem;
 	font-weight: 500;
 	color: ${colors.GREY['44']};
+	line-height: 1.65rem;
 
 	.banner-final-price-text {
 		font-size: 1.25rem;
