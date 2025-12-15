@@ -1951,6 +1951,29 @@ export const IT = {
 
 	NEARBY_CITIES_TO_EXPLORE: 'Città vicine da esplorare',
 
+	PAYMENT_PROOF_LEAD_GUEST: 'Ospite principale',
+	PAYMENT_PROOF_DATE: 'Data',
+	PAYMENT_PROOF_BOOKING_ID: 'ID prenotazione',
+	PAYMENT_PROOF_ITINERARY_ID: 'ID itinerario',
+	PAYMENT_PROOF_HEADING: 'Prova di pagamento',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Importo totale pagato',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'Abbiamo ricevuto il pagamento di',
+
+	PAYMENT_PROOF_FOOTER_ONE:
+		'Il nome del fornitore locale o del tour operator sarà riportato sul biglietto di ingresso. Il tour operator si riserva il diritto di affidare a terze parti i diritti e gli obblighi previsti dal contratto di viaggio. Headout Inc. non ha alcuna influenza su ciò.',
+
+	PAYMENT_PROOF_PLEASE_NOTE: 'Nota bene:',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		"Questo non è una fattura ai fini IVA. Questo documento è solo una prova di pagamento. Non è il tuo biglietto e non può essere utilizzato per accedere all'esperienza prenotata.",
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Telefono: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
 	PAYPAL: {
 		PAY_WITH: 'Paga con',
 	},

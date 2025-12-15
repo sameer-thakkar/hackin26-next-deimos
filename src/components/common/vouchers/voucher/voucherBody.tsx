@@ -942,6 +942,8 @@ const VoucherBody = ({
 							? dayjs(bookingCreationDate).format('MMM DD, YYYY')
 							: undefined
 					}
+					hideProtectedTicket={hideProtectedTicket}
+					hideUntilProtectedTicket={hideUntilProtectedTicket}
 					ticket={ticketType}
 					isEligibleForPayNow={isEligibleForPayNow}
 				/>

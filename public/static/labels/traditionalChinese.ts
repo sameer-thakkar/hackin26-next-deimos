@@ -720,6 +720,29 @@ export const ZH_HANT = {
 	HOME_PAGE_BANNER_HEADING:
 		"The world's best experiences curated just for you",
 
+	PAYMENT_PROOF_LEAD_GUEST: '主要旅客',
+	PAYMENT_PROOF_DATE: '日期',
+	PAYMENT_PROOF_BOOKING_ID: '訂單編號',
+	PAYMENT_PROOF_ITINERARY_ID: '行程 ID',
+	PAYMENT_PROOF_HEADING: '付款證明',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: '支付總金額',
+	PAYMENT_PROOF_PAYMENT_RECIVED: '我們已收到',
+
+	PAYMENT_PROOF_FOOTER_ONE:
+		'當地服務提供商或旅遊營運商的名稱將會顯示在入場票上。旅遊營運商保留將旅遊合約的權利與義務委任第三方公司的權利。Headout Inc. 無法影響此事。',
+
+	PAYMENT_PROOF_PLEASE_NOTE: '請注意：',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		'此文件非增值稅發票。此文件僅為付款證明，並非您的門票，不能用來兌換已預訂的體驗。',
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: '電話：+1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
 	LIVE_INVENTORY: {
 		SLOT_UNAVAILABLE: 'This slot is not available anymore',
 		DIFFERENT_SLOT: 'Please select a different slot.',

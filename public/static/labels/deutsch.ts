@@ -1858,6 +1858,29 @@ export const DE = {
 
 	NEARBY_CITIES_TO_EXPLORE: 'Städte in der Nähe erkunden',
 
+	PAYMENT_PROOF_LEAD_GUEST: 'Hauptgast',
+	PAYMENT_PROOF_DATE: 'Datum',
+	PAYMENT_PROOF_BOOKING_ID: 'Buchungsnummer',
+	PAYMENT_PROOF_ITINERARY_ID: 'Reiseplan-ID',
+	PAYMENT_PROOF_HEADING: 'Zahlungsnachweis',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Gesamtbetrag bezahlt',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'Wir haben die Zahlung über erhalten',
+
+	PAYMENT_PROOF_FOOTER_ONE:
+		'Der Name des lokalen Dienstleisters oder Reiseveranstalters steht auf dem Eintrittsticket. Der Reiseveranstalter behält sich das Recht vor, Drittunternehmen mit den Rechten und Pflichten aus dem Reisevertrag zu beauftragen. Headout Inc. hat darauf keinen Einfluss.',
+
+	PAYMENT_PROOF_PLEASE_NOTE: 'Bitte beachten:',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		'Dies ist keine Rechnung für Mehrwertsteuerzwecke. Dieses Dokument ist lediglich ein Zahlungsnachweis. Es ist nicht Ihr Ticket und kann nicht für die gebuchte Leistung eingelöst werden.',
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Telefon: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
 	PAYPAL: {
 		PAY: 'Mit',
 		WITH: 'zahlen',

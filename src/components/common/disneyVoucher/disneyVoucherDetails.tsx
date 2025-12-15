@@ -15,6 +15,8 @@ import { StyleWrapper } from './style';
 
 const DisneyVoucherDetails = ({
 	bookingPurchaseDate,
+	hideProtectedTicket,
+	hideUntilProtectedTicket,
 	ticket,
 	isEligibleForPayNow,
 }: any) => (
@@ -48,6 +50,8 @@ const DisneyVoucherDetails = ({
 		</Conditional>
 		<div className='ticket-container' data-testid='qaid-ticket-container'>
 			<TicketSection
+				hideProtectedTicket={hideProtectedTicket}
+				hideUntilProtectedTicket={hideUntilProtectedTicket}
 				ticketType={ticket}
 				multipleTickets={false}
 				isDummy={false}

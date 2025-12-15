@@ -1939,6 +1939,29 @@ _Todos los términos utilizados en mayúsculas se definen en la Política de pri
 
 	NEARBY_CITIES_TO_EXPLORE: 'Ciudades cercanas para explorar',
 
+	PAYMENT_PROOF_LEAD_GUEST: 'Huésped principal',
+	PAYMENT_PROOF_DATE: 'Fecha',
+	PAYMENT_PROOF_BOOKING_ID: 'ID de reserva',
+	PAYMENT_PROOF_ITINERARY_ID: 'ID del itinerario',
+	PAYMENT_PROOF_HEADING: 'Comprobante de pago',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Importe total pagado',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'Hemos recibido el pago de',
+
+	PAYMENT_PROOF_FOOTER_ONE:
+		'El nombre del proveedor local o del operador turístico aparecerá en el billete de acceso. El operador turístico se reserva el derecho de asignar a terceras empresas los derechos y obligaciones del contrato de viaje. Headout Inc. no tiene influencia en esto.',
+
+	PAYMENT_PROOF_PLEASE_NOTE: 'Tenga en cuenta:',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		'Este no es un documento fiscal a efectos de IVA. Este documento es solo un comprobante de pago. No es su entrada y no se puede canjear para la experiencia reservada.',
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Teléfono: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
 	PAYPAL: {
 		PAY_WITH: 'Pagar con',
 	},

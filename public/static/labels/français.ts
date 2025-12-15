@@ -56,25 +56,25 @@ export const FR: FR_LABELS = {
 		},
 	},
 
-	PAYMENT_PROOF_LEAD_GUEST: 'Lead Guest',
+	PAYMENT_PROOF_LEAD_GUEST: 'Voyageur principal',
 	PAYMENT_PROOF_DATE: 'Date',
-	PAYMENT_PROOF_BOOKING_ID: 'Booking ID',
-	PAYMENT_PROOF_ITINERARY_ID: 'Itinerary ID',
-	PAYMENT_PROOF_HEADING: 'Proof of Payment',
-	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Total Amount Paid',
-	PAYMENT_PROOF_PAYMENT_RECIVED: 'We have received the payment of',
+	PAYMENT_PROOF_BOOKING_ID: 'Numéro de réservation',
+	PAYMENT_PROOF_ITINERARY_ID: "Identifiant de l'itinéraire",
+	PAYMENT_PROOF_HEADING: 'Justificatif de paiement',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Montant total payé',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'Nous avons reçu le paiement de',
 	PAYMENT_PROOF_FOOTER_ONE:
-		'The name of the local service provider or tour operator will be present on the admission ticket. The tour operator reserves the right to assign third party companies with the rights and duties under the travel contract. Headout Inc has no influence over this.',
+		"Le nom du prestataire local ou de l'opérateur touristique figurera sur le billet d'entrée. L'opérateur se réserve le droit de confier à des tiers les droits et obligations prévus par le contrat de voyage. Headout Inc. n'a aucune influence là-dessus.",
 
-	PAYMENT_PROOF_PLEASE_NOTE: 'Please Note:',
+	PAYMENT_PROOF_PLEASE_NOTE: 'Veuillez noter :',
 
 	PAYMENT_PROOF_FOOTER_TWO:
-		'This is not an invoice for VAT purposes. Please note that this document is proof of payment only.It is not your ticket and cannot be redeemed against the experience booked.',
+		"Ce document ne constitue pas une facture au regard de la TVA. Il sert uniquement de justificatif de paiement. Ce n'est pas votre billet et il ne peut pas être utilisé pour accéder à l'expérience réservée.",
 
 	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
 	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
 	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
-	PAYMENT_PROOF_PHONE: 'Phone: +1 347 897 0100',
+	PAYMENT_PROOF_PHONE: 'Téléphone : +1 347 897 0100',
 	PAYMENT_PROOF_EMAIL: 'support@headout.com',
 	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
 

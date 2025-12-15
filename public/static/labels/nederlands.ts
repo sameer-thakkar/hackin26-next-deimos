@@ -1476,6 +1476,29 @@ _Alle met een hoofdletter geschreven termen die hierboven worden gebruikt, worde
 
 	NEARBY_CITIES_TO_EXPLORE: 'Steden in de buurt om te verkennen',
 
+	PAYMENT_PROOF_LEAD_GUEST: 'Hoofdgast',
+	PAYMENT_PROOF_DATE: 'Datum',
+	PAYMENT_PROOF_BOOKING_ID: 'Boekingsnummer',
+	PAYMENT_PROOF_ITINERARY_ID: 'Reisschema-ID',
+	PAYMENT_PROOF_HEADING: 'Betalingsbewijs',
+	PAYMENT_PROOF_TOTAL_AMOUNT_PAID: 'Totaal betaald bedrag',
+	PAYMENT_PROOF_PAYMENT_RECIVED: 'We hebben de betaling ontvangen van',
+
+	PAYMENT_PROOF_FOOTER_ONE:
+		'De naam van de lokale dienstverlener of touroperator staat op het toegangsticket. De touroperator behoudt zich het recht voor om derde partijen aan te wijzen met de rechten en plichten uit het reiscontract. Headout Inc. heeft hier geen invloed op.',
+
+	PAYMENT_PROOF_PLEASE_NOTE: 'Let op:',
+
+	PAYMENT_PROOF_FOOTER_TWO:
+		'Dit is geen factuur voor btw-doeleinden. Dit document is alleen een betalingsbewijs. Het is niet je ticket en kan niet worden ingewisseld voor de geboekte ervaring.',
+
+	PAYMENT_PROOF_HEADOUT: 'Headout Inc.',
+	PAYMENT_PROOF_ADDRESS_LINE_ONE: '82 Nassau St #60351,',
+	PAYMENT_PROOF_ADDRESS_LINE_TWO: 'New York, NY 10038',
+	PAYMENT_PROOF_PHONE: 'Telefoon: +1 347 897 0100',
+	PAYMENT_PROOF_EMAIL: 'support@headout.com',
+	PAYMENT_PROOF_WEBSITE: 'www.headout.com',
+
 	PAYPAL: {
 		PAY_WITH: 'Betaal met',
 	},
