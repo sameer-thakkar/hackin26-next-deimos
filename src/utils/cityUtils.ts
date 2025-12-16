@@ -48,6 +48,9 @@ export const getPhoneNumber = (city: any) => city?.phoneNumber;
 export const getCityDisplayName = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.displayName;
 
+export const getCityName = (citiesMap: any, cityCode: any) =>
+	citiesMap?.[cityCode]?.name;
+
 export const getCityImage = (citiesMap: any, cityCode: any) =>
 	citiesMap?.[cityCode]?.imageURL;
 

@@ -142,6 +142,7 @@ const CitiesSitemap: React.FC<
 							(cityCode: any, index: number) => (
 								<CityCard
 									city={citiesMap?.[cityCode]}
+									ranking={index + 1}
 									key={index}
 									pageHref={getCityUrl({
 										city: citiesMap?.[cityCode],

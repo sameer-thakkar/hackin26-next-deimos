@@ -15,7 +15,11 @@ import { trackEvent } from 'Utils/analytics';
 import { getCityUrl } from 'Utils/cityUtils';
 import { getCurrentCityCode, getCurrentLanguageCode } from 'Utils/stateUtils';
 
-import { ANALYTICS_EVENTS, ANALYTICS_PROPERTIES } from 'Constants/analytics';
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import {
@@ -63,14 +67,15 @@ export const HorizontalCityCardGallery = ({
 
 	const onClick = useCallback(
 		(id: string, index: number, href?: string) => {
-			const cityDisplayName = nearbyCities.find(
+			const cityName = nearbyCities.find(
 				city => city.cityCode === id,
-			)?.displayName;
+			)?.name;
 			trackEvent({
 				eventName: ANALYTICS_EVENTS.SITEMAP.CITY_CARD_CLICKED,
-				[ANALYTICS_PROPERTIES.CITY]: cityDisplayName,
+				[ANALYTICS_PROPERTIES.CITY]: cityName,
 				[ANALYTICS_PROPERTIES.RANKING]: index + 1,
 				[ANALYTICS_PROPERTIES.CITY_CODE]: id,
+				[ANALYTICS_PROPERTIES.SECTION]: CITY_PAGE.NEARBY_CITIES,
 			});
 			if (href) {
 				router.push(href);
@@ -82,9 +87,9 @@ export const HorizontalCityCardGallery = ({
 	const trackSeeAllCitiesClicked = useCallback(() => {
 		trackEvent({
 			eventName: ANALYTICS_EVENTS.CITY_PAGE.SEE_ALL_CITIES_CLICKED,
-			[ANALYTICS_PROPERTIES.SECTION]: sectionTitle,
+			[ANALYTICS_PROPERTIES.SECTION]: CITY_PAGE.NEARBY_CITIES,
 		});
-	}, [sectionTitle]);
+	}, []);
 
 	const showMoreElement = (
 		<Link

@@ -4,6 +4,13 @@ import { useRouter } from 'next/router';
 
 import Image from 'Components/common/image';
 
+import { trackEvent } from 'Utils/analytics';
+
+import {
+	ANALYTICS_EVENTS,
+	ANALYTICS_PROPERTIES,
+	CITY_PAGE,
+} from 'Constants/analytics';
 import { strings } from 'Constants/strings';
 
 import { CityCountryName, cityTitle, StyledCityCardContainer } from './styles';
@@ -15,17 +22,27 @@ const CityCard: React.FC<TCityCardV2Props> = ({
 	pageHref = '',
 	onClick,
 	showDiscoverableOnly = true,
+	ranking,
+	sectionName,
 }) => {
 	const router = useRouter();
 
 	const handleClick = useCallback(
 		(e: MouseEvent<HTMLDivElement>) => {
+			trackEvent({
+				eventName: ANALYTICS_EVENTS.SITEMAP.CITY_CARD_CLICKED,
+				[ANALYTICS_PROPERTIES.CITY]: city?.name,
+				[ANALYTICS_PROPERTIES.RANKING]: ranking,
+				[ANALYTICS_PROPERTIES.CITY_CODE]: city?.cityCode,
+				[ANALYTICS_PROPERTIES.SECTION]:
+					sectionName ?? CITY_PAGE.NEARBY_CITIES,
+			});
 			if (pageHref) {
 				router.push(pageHref);
 			}
 			onClick?.(e);
 		},
-		[router, onClick, pageHref],
+		[router, onClick, pageHref, city, ranking],
 	);
 
 	if (!city || (showDiscoverableOnly && !city?.discoverable)) return null;

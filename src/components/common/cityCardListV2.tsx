@@ -24,6 +24,7 @@ import {
 
 import { fetchCities } from 'Thunks/city';
 
+import { HOME_PAGE } from 'Constants/analytics';
 import {
 	NEAR_BY_CITIES_COUNT,
 	TOP_DESTINATIONS_COUNT,
@@ -103,12 +104,15 @@ class CityCardListElements extends Component<CityCardListElementsProps> {
 			.map((city: any, index: any) => (
 				<CityCard
 					city={city}
+					ranking={index + 1}
 					key={index}
+					{...(isHomePage && {
+						sectionName: HOME_PAGE.TOP_DESTINATIONS,
+					})}
 					pageHref={getCityUrl({
 						city,
 						paramLang,
 					})}
-					// @ts-expect-error TS(2769): No overload matches this call.
 					renderImageInServer={true}
 					className={showAllCards ? 'margin-to-right' : ''}
 				/>

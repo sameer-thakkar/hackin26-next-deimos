@@ -660,6 +660,7 @@ export const COLLECTION_PAGE = {
 	REVIEWS: 'Reviews',
 	FLOATING_ACTION_BUTTON: 'Sticky Action Button',
 	TOP_SHOWS: 'Top Shows',
+	NEARBY_CITIES: 'Nearby Cities',
 };
 
 export const TRIGGERED_BY = {

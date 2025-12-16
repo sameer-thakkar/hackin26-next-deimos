@@ -59,6 +59,9 @@ type OwnProps = {
 	clickUrl?: string;
 	moreText?: string;
 	renderImageInServer?: boolean;
+	trackingContext?: {
+		onCardClick?: () => void;
+	};
 };
 
 // @ts-expect-error TS(2456): Type alias 'Props' circularly references itself.
@@ -73,10 +76,12 @@ const HorizontalCard = ({
 	renderImageInServer,
 	countryName,
 	marginX,
+	trackingContext,
 }: Props) => {
 	const router = useRouter();
 
 	const handleClick = () => {
+		trackingContext?.onCardClick?.();
 		router.push(href);
 	};
 

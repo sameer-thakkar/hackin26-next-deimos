@@ -7,4 +7,6 @@ export type TCityCardV2Props = {
 	pageHref?: string;
 	onClick?: MouseEventHandler<HTMLDivElement>;
 	showDiscoverableOnly?: boolean;
+	ranking?: number;
+	sectionName?: string;
 };
