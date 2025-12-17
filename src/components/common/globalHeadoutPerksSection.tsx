@@ -1,4 +1,4 @@
-import React, { memo, useEffect, useRef } from 'react';
+import React, { useEffect, useRef } from 'react';
 import type { AnimationItem } from 'lottie-web';
 /* eslint-disable-next-line no-restricted-imports */
 import styled from 'styled-components';
@@ -185,4 +185,4 @@ const WhyHeadoutSection = () => {
 	);
 };
 
-export default memo(WhyHeadoutSection);
+export default WhyHeadoutSection;
